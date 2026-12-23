@@ -5,8 +5,8 @@ using System.Text.RegularExpressions;
 using Smithbox.Parity.VisualFxModel;
 using SoulsFormats;
 using StudioCore.Editors.FxEditor.Model;
+using static Smithbox.Parity.VisualFxModel.OlderMake;
 using static SoulsFormats.FXR1;
-using Function = SoulsFormats.FxrPropertyFunction;
 using Hash = Smithbox.Parity.VisualFxModel.Hash;
 
 namespace Smithbox.Parity.VisualFxModelFxr1;
@@ -41,7 +41,7 @@ public sealed class VisualFxModelFxr1 : IFixtureGenerator
         foreach (var path in Directory.GetFiles(Path.Join(fixtures.Directory, "../../../sb-fx/tests/fixtures/fxr1"), "*.bin"))
             _files.Add($"fxr1-{Path.GetFileNameWithoutExtension(path)}", File.ReadAllBytes(path));
         for (var seed = 0; seed < RandomFiles; seed++)
-            _files.Add($"random-{seed}", Stored($"random_{seed}", Fxr1Make.File(new Rng(20000 + (ulong)seed), GameOf(seed), _schema, seed >= FirstOdd)));
+            _files.Add($"random-{seed}", Stored($"random_{seed}", RandomFile(seed)));
 
         Files();
         Readable();
@@ -49,11 +49,23 @@ public sealed class VisualFxModelFxr1 : IFixtureGenerator
         foreach (var game in Games)
             Edits($"typed_{game}", TypedActions(game), game);
         foreach (var game in Games[..2])
-            Edits($"records_{game}", Records(game), game);
+            Edits($"records_{game}", Stored($"records_{game}", Records(game)), game);
         FileEdits();
         Structure();
         Templates();
         Faults();
+    }
+
+    /// <summary>The first that is small, as the others only make the fixtures larger, and that stays the same when it is read and written.</summary>
+    private FXR1 RandomFile(int seed)
+    {
+        for (var rngSeed = 20000 + (ulong)seed; ; rngSeed += 1000)
+        {
+            var file = Fxr1Make.File(new Rng(rngSeed), GameOf(seed), _schema, seed >= FirstOdd);
+            var bytes = FXR1.Read(file.Write()).Write();
+            if (bytes.Length < (file.RootFXNode is FXNode.EffectCreateNode134 ? 6000 : 2800) && IsStable(bytes))
+                return file;
+        }
     }
 
     /// <summary>
@@ -77,13 +89,21 @@ public sealed class VisualFxModelFxr1 : IFixtureGenerator
     private void Text(string name, IEnumerable<string> lines) =>
         _fixtures.Bytes($"fx_model_fxr1/{name}.txt", Encoding.UTF8.GetBytes(string.Join("\n", lines) + "\n"));
 
+    /// <summary>One that was made can be laid out in another way than one that was read.</summary>
+    private static byte[] AsRead(FXR1 file)
+    {
+        var bytes = FXR1.Read(file.Write()).Write();
+        if (!IsStable(bytes))
+            throw new Exception("A file changes when it is read and written");
+        return bytes;
+    }
+
+    private static bool IsStable(byte[] bytes) => FXR1.Read(bytes).Write().AsSpan().SequenceEqual(bytes);
+
     private byte[] Stored(string name, FXR1 file)
     {
-        // One that was made can be laid out in another way than one that was read
-        var bytes = FXR1.Read(file.Write()).Write();
+        var bytes = AsRead(file);
         _fixtures.Bytes($"fx_model_fxr1/{name}.bin", bytes);
-        if (!FXR1.Read(bytes).Write().AsSpan().SequenceEqual(bytes))
-            throw new Exception($"{name} changes when it is read and written");
         return bytes;
     }
 
@@ -175,32 +195,43 @@ public sealed class VisualFxModelFxr1 : IFixtureGenerator
 
     #region Edits of values
 
-    /// <summary>An effect with every action of the schema, with every number of values that it can have.</summary>
-    private FXR1 TypedActions(FfxGame game)
+    /// <summary>
+    /// An effect with every action of the schema, with every number of values that it can have. Only a few values of each
+    /// type are made, and they are stored as those of one action, in the order in which they are first used.
+    /// </summary>
+    private byte[] TypedActions(FfxGame game)
     {
         var rng = new Rng((ulong)game);
-        var make = new Fxr1Make(rng, game, _schema, false);
-        // A few of each type, since all of their own would be a large file
-        var pools = new Dictionary<int, List<FXNode>>();
-        var actions = new List<FXAction>();
+        var make = new Fxr1Make(new Rng(200 + (ulong)game), game, _schema, false);
+        var values = new List<FXNode>();
+        var pools = new Dictionary<int, List<int?>>();
+        var actions = new List<(int Id, List<int?> Values)>();
         foreach (var id in _schema.Actions.Keys.Order())
             foreach (var count in _schema.Layout(id, game)?.ParamCounts ?? [])
             {
-                var slots = _schema.Layout(id, game, count).Params;
-                var nodes = new List<FXNode>();
-                foreach (var types in slots.Take(count).Select(s => s.Types))
+                var used = new List<int?>();
+                foreach (var types in _schema.Layout(id, game, count).Params.Take(count).Select(s => s.Types))
                 {
                     var type = types[rng.Below(types.Length)];
                     if (!pools.TryGetValue(type, out var pool))
                         pools[type] = pool = [];
-                    var node = rng.Below(20) == 0 ? null : pool.Find(n => !nodes.Contains(n));
-                    if (node == null)
-                        pool.Insert(0, node = make.Node(type, 3));
-                    nodes.Add(node);
+                    var value = rng.Below(50) == 0 ? null : pool.Find(v => !used.Contains(v));
+                    if (value == null)
+                    {
+                        pool.Insert(0, value = values.Count);
+                        values.Add(make.Node(type, 3));
+                    }
+                    used.Add(value);
                 }
-                actions.Add(new FXAction { ActionType = id, Container = new FXContainer { FXNodes = nodes } });
+                actions.Add((id, used));
             }
-        return Fxr1Make.Alone(game, new FXState { Actions = actions, Transitions = [] });
+
+        FXAction Action(int id, IEnumerable<FXNode> nodes) =>
+            new() { ActionType = id, Container = new FXContainer { FXNodes = nodes.ToList() } };
+        FXR1 With(IEnumerable<FXAction> all) => Fxr1Make.Alone(game, new FXState { Actions = all.ToList(), Transitions = [] });
+        var stored = FXR1.Read(Stored($"values_{game}", With([Action(0, values)])));
+        values = Fxr1Structure.Roots(stored)[0].States[0].Actions[0].Container.FXNodes;
+        return AsRead(With(actions.Select(a => Action(a.Id, a.Values.Select(v => values[v.Value])))));
     }
 
     /// <summary>An effect with every type of record, whose fields are of every type.</summary>
@@ -210,20 +241,19 @@ public sealed class VisualFxModelFxr1 : IFixtureGenerator
         var number = 0;
         return Fxr1Make.Records(game, type =>
         {
-            var record = Fxr1Make.Fill(type, _ => Fxr1Make.Field(rng, number++ % 16), () => Fxr1Make.Int(rng));
+            var record = Fxr1Make.Fill(type, _ => Fxr1Make.Field(rng, number++ % 16), () => Int(rng));
             if (record is FXActionData data)
-                data.Resources = [new ResourceEntry { Unk = Fxr1Make.Int(rng), Data = Fxr1Make.Field(rng, number++ % 16) }];
+                data.Resources = [new ResourceEntry { Unk = Int(rng), Data = Fxr1Make.Field(rng, number++ % 16) }];
             return record;
         });
     }
 
-    /// <summary>The model and the file at each step, for each action of a file by itself.</summary>
-    private void Edits(string name, FXR1 made, FfxGame game)
+    /// <summary>The file, and the model and the file at each step, for each action of it by itself.</summary>
+    private void Edits(string name, byte[] first, FfxGame game)
     {
-        var first = Stored(name, made);
         var file = FXR1.Read(first);
         var count = Fxr1Text.Actions(Open(file, game)).Count;
-        var lines = new List<string>();
+        var lines = new List<string> { Hash.Of(first) };
         for (var number = 0; number < count; number++)
         {
             var rng = new Rng((ulong)number * 8 + (ulong)game);
@@ -239,7 +269,7 @@ public sealed class VisualFxModelFxr1 : IFixtureGenerator
                 ("some", Enumerable.Range(0, values == 0 ? 0 : 8).Select(_ => rng.Below(values)).ToList())
             })
             {
-                var done = string.Concat(indices.Select(i => Fxr1Edit.Value(rng, Fxr1Text.Values(action)[i])));
+                var done = string.Concat(indices.Select(i => OlderEdit.Value(rng, Fxr1Text.Values(action)[i])));
                 result.Add(Hash.Of($"{label}-{step}", [done, .. Fxr1Text.Action(action)]));
                 result.Add(Bytes(file));
                 file = FXR1.Read(first);
@@ -266,9 +296,9 @@ public sealed class VisualFxModelFxr1 : IFixtureGenerator
             {
                 var values = Fxr1Text.Values(actions[rng.Below(actions.Count)]);
                 if (values.Count > 0)
-                    done.Append(Fxr1Edit.Value(rng, values[rng.Below(values.Count)]));
+                    done.Append(OlderEdit.Value(rng, values[rng.Below(values.Count)]));
                 if (exits.Count > 0)
-                    done.Append(Fxr1Edit.Exit(rng, (IFxEditableTransition)exits[rng.Below(exits.Count)]));
+                    done.Append(OlderEdit.Exit(rng, (IFxEditableTransition)exits[rng.Below(exits.Count)]));
             }
             var label = $"fxr1-edits-{seed}";
             var diff = Fxr1Text.Diff(Open(Random(seed)), effect);
@@ -550,17 +580,6 @@ internal sealed class Fxr1Make(Rng rng, FfxGame game, FfxSchema schema, bool isO
     private static IEnumerable<FieldInfo> Fields(Type type) =>
         type.GetFields(BindingFlags.Public | BindingFlags.Instance).OrderBy(f => f.MetadataToken);
 
-    /// <summary>Small ones are common, since those are the numbers of the schema's actions.</summary>
-    public static int Int(Rng rng) => rng.Below(8) switch
-    {
-        0 => 0,
-        1 => int.MaxValue,
-        2 => int.MinValue,
-        3 => -1,
-        4 => rng.Below(100000),
-        _ => rng.Below(100)
-    };
-
     private static List<T> List<T>(int count, Func<T> make) => Enumerable.Range(0, count).Select(_ => make()).ToList();
 
     /// <summary>What a field of an object that doesn't refer to others can have.</summary>
@@ -803,123 +822,6 @@ internal sealed class Fxr1Make(Rng rng, FfxGame game, FfxSchema schema, bool isO
     }
 }
 
-/// <summary>Random changes of values and exits. Each gives a letter for what was done.</summary>
-internal static class Fxr1Edit
-{
-    public static string Value(Rng rng, IFxValue value)
-    {
-        while (value is IFxWrappedValue { Inner: { } inner })
-            value = inner;
-        switch (value.Kind)
-        {
-            case FxValueKind.Curve:
-                var curves = (IFxCurveValue)value;
-                var (curve, letter) = Curve(rng, curves.GetCurve(), value.Components);
-                curves.SetCurve(curve);
-                return letter;
-            case FxValueKind.IntList:
-                var list = ((IFxListValue)value).GetList();
-                if (rng.Below(4) != 0)
-                    list.Insert(rng.Below(list.Count + 1), Fxr1Make.Int(rng));
-                ((IFxListValue)value).SetList(list);
-                return "l";
-            case FxValueKind.Other:
-                return "-";
-        }
-        var numbers = value.Get();
-        for (var i = 0; i < numbers.Length; i++)
-            if (rng.Below(3) != 0)
-                numbers[i] = Number(rng);
-        value.Set(numbers);
-        return "n";
-    }
-
-    private static double Number(Rng rng) => rng.Below(20) switch
-    {
-        0 => 0,
-        1 => 1,
-        2 => 0.5,
-        3 => 1.5,
-        4 => -2.5,
-        5 => 3e9,
-        6 => -1e20,
-        7 => BitConverter.UInt64BitsToDouble(0x7FF8000000000000),
-        8 => -0.0,
-        9 => 123456789,
-        _ => (rng.Below(2000001) - 1000000) / 1000.0
-    };
-
-    private static (FxrCurve, string) Curve(Rng rng, FxrCurve curve, int components)
-    {
-        switch (rng.Below(7))
-        {
-            case 0:
-                return (curve, "s");
-            case 1:
-                // C# leaves the value as it is then
-                curve.Function = curve.Function == Function.Linear ? Function.Bezier : Function.Linear;
-                return (curve, "f");
-            case 2:
-                curve.Loop = !curve.Loop;
-                return (curve, "f");
-            case 3 when curve.Keyframes.Count > 0:
-                curve.Keyframes.RemoveAt(rng.Below(curve.Keyframes.Count));
-                return (curve, "r");
-            case 4 or 5:
-                var hasTangents = rng.Below(2) == 0;
-                curve.Keyframes.Insert(rng.Below(curve.Keyframes.Count + 1), new FxrKeyframe
-                {
-                    Position = VisualFxModel.Make.Float(rng),
-                    // Too few are filled with 0
-                    Value = VisualFxModel.Make.Floats(rng, rng.Below(4) == 0 ? components - 1 : components),
-                    In = hasTangents ? VisualFxModel.Make.Floats(rng, components) : null,
-                    Out = hasTangents ? VisualFxModel.Make.Floats(rng, components) : null
-                });
-                return (curve, "a");
-            default:
-                VisualFxModel.Edit.Tweak(rng, curve);
-                return (curve, "t");
-        }
-    }
-
-    public static string Exit(Rng rng, IFxEditableTransition exit)
-    {
-        if (rng.Below(4) == 0)
-        {
-            var target = rng.Below(exit.StateCount + 1);
-            exit.SetTarget(target);
-            return target < exit.StateCount ? "t" : "x";
-        }
-        var parts = new List<IFxExpression>();
-        void Add(IFxExpression e)
-        {
-            parts.Add(e);
-            foreach (var operand in e.Operands)
-                Add(operand);
-        }
-        Add(((IFxTransition)exit).Condition);
-        var part = parts[rng.Below(parts.Count)];
-        // Null in the conditions that are one node
-        var editable = part as IFxEditableExpression;
-        switch (part.Kind)
-        {
-            case FxExpressionKind.Compare or FxExpressionKind.And or FxExpressionKind.Or:
-                string[] operators = ["==", "!=", "<", "<=", ">", ">=", "&&", "||", "?"];
-                var op = operators[rng.Below(operators.Length)];
-                editable?.SetOperator(op);
-                return editable?.Operators.Contains(op) == true ? "o" : "x";
-            case FxExpressionKind.Constant:
-                editable?.SetValue(Fxr1Make.Int(rng));
-                return editable == null ? "x" : "c";
-            case FxExpressionKind.ArgumentA or FxExpressionKind.ArgumentB:
-                editable.SetArgument(Fxr1Make.Int(rng), Fxr1Make.Int(rng));
-                return "a";
-            default:
-                return "-";
-        }
-    }
-}
-
 /// <summary>The model as lines of text, with all that the interfaces tell. The Rust tests write the same.</summary>
 internal static class Fxr1Text
 {
@@ -996,7 +898,7 @@ internal static class Fxr1Text
             {
                 lines.Add($"state {state.Index}");
                 foreach (var exit in state.Transitions)
-                    lines.Add($"exit {exit.TargetState} {((IFxEditableTransition)exit).StateCount} {Expression(exit.Condition)}");
+                    lines.Add(OlderText.Exit(exit));
                 AddLines(lines, done, state.Actions);
             }
         }
@@ -1015,65 +917,18 @@ internal static class Fxr1Text
         }
     }
 
-    private static string Expression(IFxExpression e) => $"{e.Kind}[{e.Operator ?? "-"} {(e.Value is { } value ? value : "-")} {e.Index} " +
-        $"{string.Join(',', (e as IFxEditableExpression)?.Operators ?? [])}{string.Concat(e.Operands.Select(o => " " + Expression(o)))}]";
-
     public static IEnumerable<string> Action(IFxAction action)
     {
-        var role = action switch
-        {
-            IFxEffectParams list => list.ListIndex.ToString(),
-            IFxPacked record => record.Kind.ToString(),
-            _ => "-"
-        };
-        yield return string.Join('|', $"action {action.TypeId}", action.Name ?? "-", action.Slot ?? "-", Flag(action.IsAppearance, 'a') +
-            Flag(action.HasLayout, 'l') + Flag(action.IsTyped, 't'), role,
-            (action as IFxProxy)?.TargetEffect.ToString() ?? "-", string.Join(',', action.Calls.Select(c => c.TypeId)), action.Description ?? "-");
+        yield return OlderText.Action(action);
         var values = Values(action);
         for (var i = 0; i < values.Count; i++)
         {
             // Those that are there twice have the name of the place that was asked for last
             if (values[i] is Fxr1ValueAdapter value)
                 At.Invoke(value, [action, i]);
-            yield return "  " + Value(values[i]);
+            yield return "  " + OlderText.Value(values[i]);
         }
     }
-
-    private static string Flag(bool value, char flag) => value ? flag.ToString() : "";
-
-    private static string Value(IFxValue v)
-    {
-        var flags = Flag(v.IsUnknown, 'u') + Flag(v.IsStored, 's') + Flag(v.IsConverted, 'c') + Flag(v.IsColor, 'k') + Flag(v is IFxFixedCurveShape, 'f');
-        var members = string.Join(',', v.EnumMembers.Select(m => $"{m.Name}={m.Value}={m.Description ?? "-"}"));
-        var type = (IFxTypedValue)v;
-        return string.Join('|', v.Name, v.Kind, v.Components, flags, $"{type.FileType}={type.TypeName ?? "-"}", v.Resource ?? "-",
-            v.TextureType ?? "-", v.Argument ?? "-", v.Enum ?? "-", members, v.Description ?? "-", Content(v));
-    }
-
-    private static string Content(IFxValue v)
-    {
-        switch (v.Kind)
-        {
-            case FxValueKind.Curve:
-                var c = (IFxCurveValue)v;
-                return $"{ModelText.Curve(c.GetCurve())} factors={ModelText.Floats(c.DisplayFactors)} modifiers={string.Join(',', c.ModifierTypes)}";
-            case FxValueKind.IntList:
-                return $"[{string.Join(',', ((IFxListValue)v).GetList())}]";
-            case FxValueKind.Other:
-                if (v is not Fxr1ValueAdapter value)
-                    return "-";
-                if (value.IsArgument)
-                    return $"argument {value.ArgumentIndex} {string.Join(',', value.Extra)}";
-                if (value.Call is { } call)
-                    return $"call {call.TypeId}";
-                return value.Inner is { } inner ? $"{Numbers(value.Factor)} * {Value(inner)}" : "-";
-            default:
-                return Numbers(v.Get());
-        }
-    }
-
-    private static string Numbers(IEnumerable<double> numbers) =>
-        string.Join(',', numbers.Select(n => double.IsNaN(n) ? "nan" : $"{BitConverter.DoubleToUInt64Bits(n):x}"));
 
     /// <summary>
     /// The texts of the comparison. C# has "argument -1 ()" for every value without a number, and so does the test. The

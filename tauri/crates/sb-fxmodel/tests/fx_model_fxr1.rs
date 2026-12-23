@@ -23,10 +23,10 @@ mod unusual;
 use older::text as texts;
 use older::{assert_is_fixture, bytes, edit, fields, fixture_bytes, game, rows, sb_fx_file, schema};
 use sb_fx::ffxdlse::FfxGame;
-use sb_fx::fxr1::Fxr1;
+use sb_fx::fxr1::{Fxr1, NodeId};
 use sb_fxmodel::fx_model::{FxActionRole, FxContent, FxEffect, Fxr1Effect, ItemId};
 use sb_io::SoulsFile;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use support::{check, Rng};
 
 /// Where the fixtures are.
@@ -126,24 +126,64 @@ fn values_of_records_have_their_names() {
     }
 }
 
+/// An effect with every action of the schema, with every number of values that it can have. The values are stored as those
+/// of one action, in the order in which they are first used.
+fn typed(game: FfxGame, game_number: u64) -> Fxr1 {
+    let schema = schema();
+    let mut file = stored(&format!("values_{game:?}"));
+    let state = build::first_state(&file);
+    let [only] = std::mem::take(&mut file.states.get_mut(state).unwrap().actions)[..] else { panic!() };
+    let list = file.actions.get(only).unwrap().container;
+    let mut values = file.containers.get(list).unwrap().nodes.clone().into_iter().flatten();
+
+    let mut rng = Rng(game_number);
+    let mut pools: HashMap<i32, Vec<NodeId>> = HashMap::new();
+    let ids: BTreeSet<i32> = schema.actions.keys().copied().collect();
+    let layouts = ids.into_iter().filter_map(|id| Some((id, schema.layout(id, game)?)));
+    for (id, count, layout) in
+        layouts.flat_map(|(id, layout)| layout.param_counts.iter().map(move |&count| (id, count as usize, layout)))
+    {
+        let mut nodes = Vec::new();
+        for def in layout.for_count(count).iter().take(count) {
+            let pool = pools.entry(def.types[rng.below(def.types.len())]).or_default();
+            let is_new = rng.below(50) == 0;
+            let known = pool.iter().copied().find(|node| !is_new && !nodes.contains(node));
+            nodes.push(known.unwrap_or_else(|| {
+                let new = values.next().unwrap();
+                pool.insert(0, new);
+                new
+            }));
+        }
+        let container = build::container(&mut file, &nodes);
+        let action = build::add_action(&mut file, state, container);
+        file.actions.get_mut(action).unwrap().action_type = id;
+    }
+    assert!(values.next().is_none());
+    Fxr1::from_bytes(&file.to_bytes().unwrap()).unwrap()
+}
+
 #[test]
 fn edits_every_action_and_record() {
     let mut count = 0;
-    for name in ["typed_DS1", "typed_DS1R", "typed_BB", "records_DS1", "records_DS1R"] {
-        let game_name = name.split_once('_').unwrap().1;
-        // Its number in C#
-        let game_number = [("DS1", 3), ("DS1R", 4), ("BB", 5)].into_iter().find(|(name, _)| *name == game_name);
-        let mut effect = FxEffect::from(open(stored(name), game(game_name)));
-        let first = build::fxr1(&effect).file().clone();
-        let actions = text::actions(&effect);
-        let rows = rows(&format!("{name}.txt"));
-        assert_eq!(rows.len(), actions.len());
-        count += rows.len();
-        for (number, (row, action)) in rows.iter().zip(actions).enumerate() {
-            assert_eq!(row[0], number.to_string());
-            let mut rng = Rng(number as u64 * 8 + game_number.unwrap().1);
-            edits_one_action(&mut effect, action, &mut rng, &format!("fxr1-{name}-{number}"), &row[1..]);
-            assert_eq!(build::fxr1(&effect).file(), &first, "{name} {number}");
+    // With the numbers of the games in C#
+    for (game_number, game) in (3..).zip(GAMES) {
+        let typed = [("typed", typed(game, game_number))];
+        let records = (game != FfxGame::BB).then(|| ("records", stored(&format!("records_{game:?}"))));
+        for (kind, file) in typed.into_iter().chain(records) {
+            let name = format!("{kind}_{game:?}");
+            let rows = rows(&format!("{name}.txt"));
+            let mut effect = FxEffect::from(open(file, game));
+            assert_eq!(bytes(&effect), rows[0][0], "{name}");
+            let first = build::fxr1(&effect).file().clone();
+            let actions = text::actions(&effect);
+            assert_eq!(rows.len() - 1, actions.len());
+            count += actions.len();
+            for (number, (row, action)) in rows[1..].iter().zip(actions).enumerate() {
+                assert_eq!(row[0], number.to_string());
+                let mut rng = Rng(number as u64 * 8 + game_number);
+                edits_one_action(&mut effect, action, &mut rng, &format!("fxr1-{name}-{number}"), &row[1..]);
+                assert_eq!(build::fxr1(&effect).file(), &first, "{name} {number}");
+            }
         }
     }
     assert!(count > 400, "{count}");
