@@ -3647,6 +3647,7 @@ dependencies = [
  "sb-fields",
  "sb-io",
  "sb-msb",
+ "sb-params",
  "sb-project",
  "sb-settings",
  "serde",
@@ -3667,6 +3668,7 @@ dependencies = [
 name = "sb-nav"
 version = "3.0.0"
 dependencies = [
+ "sb-fields",
  "sb-io",
  "serde",
  "serde_json",
