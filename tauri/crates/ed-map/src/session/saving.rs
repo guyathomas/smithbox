@@ -1,0 +1,205 @@
+//! Writes the maps to the project (`MapUniverse.SaveMap`, `SaveMSB`, `SaveAllMaps`).
+
+use std::sync::Arc;
+
+use parking_lot::Mutex;
+use sb_contract::{DocId, InFile, Project, Result, SaveReport, TaskContext};
+use sb_edit::{Edit, PendingFile};
+use sb_maps::read::MapFile;
+use sb_msb::Msb;
+use sb_settings::{Localization, Settings};
+use serde::Serialize;
+use ts_rs::TS;
+
+use super::banks::{banks, guarded};
+use super::loading::{log_duplicate_ids, MapLoads};
+use super::snapshot::{references_to, Contents};
+use super::{FileKind, MapSession, OpenMap};
+
+/// Why the last save of a map failed (`MapContainer.SaveError`). It is kept until one works.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct SaveError {
+    pub message: String,
+    pub missing: Option<MissingName>,
+}
+
+/// A reference to an object that isn't there. The user can clear it or go to the object that has it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct MissingName {
+    pub object: u32,
+    /// The paths of the fields that have the name. Empty when it is that of a part's model.
+    pub fields: Vec<String>,
+    pub name: String,
+}
+
+/// What a save finds out while it writes, noted in the project afterwards.
+#[derive(Default)]
+struct Outcome {
+    errors: Mutex<Vec<(DocId, SaveError)>>,
+    /// Unsaved files that a line in the log is for when they were written.
+    announced: Mutex<Vec<Announced>>,
+}
+
+struct Announced {
+    key: &'static str,
+    map: String,
+    docs: Vec<DocId>,
+}
+
+/// Saves the editor (`MapEditorScreen.Save`): every open map, whatever a view shows. `map/save` saves only some.
+pub(super) fn save(cx: &TaskContext) -> Result<SaveReport> {
+    if sb_edit::is_automatic_save() {
+        let is_enabled = cx.shared().get::<Settings>().map_editor.MapEditor_Allow_Automatic_Save;
+        // One that is running can write for minutes. The next automatic save has what it left
+        let is_due = is_enabled && !cx.read(|project| Ok(project.is_saving()))?;
+        if !is_due {
+            return Ok(SaveReport::default());
+        }
+    }
+    save_maps(cx, None)
+}
+
+/// Saves the unsaved files of these maps, or of all that are open. With `MapEditor_Allow_Unmodified_Save` it saves the
+/// others too. One that fails doesn't keep the others from being saved.
+pub fn save_maps(cx: &TaskContext, names: Option<&[String]>) -> Result<SaveReport> {
+    let outcome = Arc::new(Outcome::default());
+    let mut report = sb_edit::save(cx, |project| pending_files(project, names, &outcome))?;
+    if cx.shared().get::<Settings>().map_editor.MapEditor_IgnoreSaveExceptions {
+        // Each is in the log, and the map list marks the map
+        report.warnings.extend(report.failed.drain(..).map(|failed| format!("{}: {}", failed.name, failed.error)));
+    }
+    let noted = cx.uncancellable().edit(|project| note(project, &outcome));
+    // The project can have been closed since. Its files are written
+    if let Err(error) = noted {
+        tracing::debug!("The result of a save wasn't noted: {error}");
+    }
+    Ok(report)
+}
+
+fn note(project: &mut Project, outcome: &Outcome) -> Result<()> {
+    for (map, error) in outcome.errors.lock().drain(..) {
+        let session = project.parts.get_mut::<MapSession>()?;
+        if session.map(map).is_ok() {
+            session.save_errors.insert(map, error);
+        }
+    }
+    let words = project.shared.get::<Localization>();
+    for Announced { key, map, docs } in outcome.announced.lock().iter() {
+        if docs.iter().any(|doc| !project.documents().is_unsaved(*doc)) {
+            tracing::info!("{}", words.format(key, &[map]));
+        }
+    }
+    Ok(())
+}
+
+/// The files to write, by maps in the order of the list of files.
+fn pending_files(project: &Project, names: Option<&[String]>, outcome: &Arc<Outcome>) -> Result<Vec<PendingFile>> {
+    let session = project.parts.get::<MapSession>()?;
+    let words = project.shared.get::<Localization>();
+    let is_wanted = |name: &str| names.is_none_or(|names| names.iter().any(|wanted| wanted == name));
+    for (_, loading) in project.parts.get::<MapLoads>()?.running(&project.shared) {
+        if names.is_some() && is_wanted(loading) {
+            tracing::error!("{}", words.format("MAP_Universe_Log_Save_While_Loading", &[&loading]));
+        }
+    }
+    let mut files = Vec::new();
+    for map in session.in_file_order(project)?.into_iter().filter(|map| is_wanted(map.name())) {
+        files.extend(files_of(project, map, outcome));
+    }
+    Ok(files)
+}
+
+fn files_of(project: &Project, map: &OpenMap, outcome: &Arc<Outcome>) -> Vec<PendingFile> {
+    let words = project.shared.get::<Localization>();
+    let documents = project.documents();
+    let is_always = project.shared.get::<Settings>().map_editor.MapEditor_Allow_Unmodified_Save;
+    let is_due = |doc: &DocId| is_always || documents.is_unsaved(*doc);
+    if !map.docs().any(|doc| is_due(&doc)) {
+        tracing::info!("{}", words.format("EDITOR_Data_Skip_File_Save", &[&map.name()]));
+        return Vec::new();
+    }
+    announce(project, map, outcome);
+
+    let mut files = Vec::new();
+    for bank in banks(&project.shared) {
+        let of_kind = map.files().iter().filter(|file| file.kind == bank.kind()).map(|file| file.doc);
+        let due: Vec<_> = of_kind.filter(is_due).collect();
+        if !due.is_empty() {
+            match guarded(|| bank.save(project, map, &due)) {
+                Ok(pending) => files.extend(pending),
+                Err(error) => files.push(PendingFile::failed(map.name(), due, error)),
+            }
+        }
+    }
+    if is_due(&map.id()) {
+        files.push(msb_file(project, map, outcome.clone()));
+    }
+    files
+}
+
+/// Notes the unsaved nav meshes and collisions, which have one line in the log for all their files.
+fn announce(project: &Project, map: &OpenMap, outcome: &Outcome) {
+    use FileKind::{Collision, Edge, Navmesh, Wall, NVA, NVC, NVVA};
+    let lines: [(_, &[FileKind]); 2] = [
+        ("MAP_Universe_Save_Navmesh_PASS", &[NVA, NVVA, Navmesh, NVC]),
+        ("MAP_Universe_Save_Collision_PASS", &[Collision, Wall, Edge]),
+    ];
+    for (key, kinds) in lines {
+        let unsaved = map.files().iter().filter(|file| kinds.contains(&file.kind)).map(|file| file.doc);
+        let docs = unsaved.filter(|doc| project.documents().is_unsaved(*doc)).collect();
+        outcome.announced.lock().push(Announced { key, map: map.name().to_owned(), docs });
+    }
+}
+
+/// The MSB of a map with the objects it has now, and what banks write with it. Building and compressing it is done when
+/// it is written.
+fn msb_file(project: &Project, map: &OpenMap, outcome: Arc<Outcome>) -> PendingFile {
+    let doc = map.id();
+    let banks = banks(&project.shared).into_iter();
+    let others = banks.filter_map(|bank| guarded(|| bank.save_with_msb(project, map)).transpose());
+    let others = match others.collect::<Result<Vec<_>>>() {
+        Ok(others) => others,
+        Err(error) => {
+            outcome.errors.lock().push((doc, SaveError { message: error.message.clone(), missing: None }));
+            return PendingFile::failed(map.name(), vec![doc], error);
+        }
+    };
+    let (path, contents) = (map.info().path.clone(), Contents::new(map));
+    let docs = [doc].into_iter().chain(others.iter().flat_map(|other| other.docs.clone())).collect();
+    let paths = [path.clone()].into_iter().chain(others.iter().flat_map(|other| other.paths.clone())).collect();
+    let file = PendingFile::new(map.name(), docs, paths, move |files| {
+        let msb = contents.to_file();
+        let data = msb.as_ref().map_err(Clone::clone).and_then(MapFile::to_compressed_bytes);
+        let written = data.in_file(path.as_str()).and_then(|data| files.write(&path, &data));
+        let written = written.and_then(|()| others.into_iter().try_for_each(|other| (other.write)(files)));
+        written.inspect_err(|error| {
+            let missing = msb.ok().and_then(|msb| missing_name(&contents, &msb));
+            outcome.errors.lock().push((doc, SaveError { message: error.message.clone(), missing }));
+        })
+    });
+    file.on_saved(move |project| {
+        let Ok(session) = project.parts.get_mut::<MapSession>() else { return };
+        session.save_errors.remove(&doc);
+        let Ok(map) = session.map(doc) else { return };
+        log_duplicate_ids(&project.shared, map);
+        let words = project.shared.get::<Localization>();
+        tracing::info!("{}", words.format("MAP_Universe_Save_Map_PASS", &[&map.name()]));
+    })
+}
+
+/// The first reference that keeps a map from being written.
+fn missing_name(contents: &Contents, file: &MapFile) -> Option<MissingName> {
+    let missing = file.missing_references().ok()?.into_iter().next()?;
+    let (_, object, entry) = contents.referrer(&missing)?;
+    let fields = references_to(entry.as_ref(), &missing.name).iter().map(ToString::to_string).collect();
+    Some(MissingName { object, fields, name: missing.name })
+}
+
+impl MapSession {
+    /// Of the last save, if it failed.
+    pub fn save_error(&self, map: DocId) -> Option<&SaveError> {
+        self.save_errors.get(&map)
+    }
+}

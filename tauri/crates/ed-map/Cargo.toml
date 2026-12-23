@@ -1,0 +1,36 @@
+[package]
+name = "ed-map"
+description = "The Map Editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints.cargo]
+# Until its packages are written. The integrator removes what is still unused at the end of the wave
+unused_dependencies = "allow"
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-edit.workspace = true
+sb-core.workspace = true
+sb-maps.workspace = true
+sb-assets.workspace = true
+sb-containers.workspace = true
+sb-fields.workspace = true
+sb-io.workspace = true
+sb-msb.workspace = true
+sb-mapfiles.workspace = true
+sb-params.workspace = true
+ed-param.workspace = true
+indexmap.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+sb-nav.workspace = true

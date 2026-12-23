@@ -20,6 +20,7 @@ pub fn register(r: &mut Registry) {
     sb_process::register(r);
     ed_text::register(r);
     sb_render::register(r);
+    ed_map::register(r);
     ed_model::register(r);
     ed_param::register(r);
     ed_project::register(r);

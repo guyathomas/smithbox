@@ -1,0 +1,455 @@
+{
+  "Game": "SDT",
+  "Map": "sdt/full",
+  "Transforms": {
+    "Count": 114,
+    "Rounds": [
+      "89d217cf01273f2c",
+      "26fde7c55a6115b2",
+      "bf6a0912342d7fc8",
+      "31e22e343f6dc309",
+      "aa2450356401ac77",
+      "570fc44d81dc4640",
+      "8f32e3ccb4286b88",
+      "6a2bb0a0ff976e38",
+      "189feb45364a543e",
+      "571cd356db4662bd",
+      "f1974dd3be2b49f3",
+      "a948e3a09eaa6ecd"
+    ],
+    "Kinds": "455409a785635bc9",
+    "Samples": {
+      "3": "4459549CC379D70AC3999C083F40189E3F28EDDD3BE82DC0BD1BB8243F80000040079DB23F68F5C3 C02A112EBEE1808B3FB6BE34 C02A112FBEE180963FB6BE34 C3BBFA5E43394F1BC31D8D503F2EDB2D3EEC380EBF092DE53E3B54F03F8000003F8000003F800000 C3CCAFE144658CDDC440555CBE7B74AA3F0296BDBDA9AF0EBF51F44E3F80000040079DB23F68F5C3 3F489B47BEFB99A1BEC299D000000000BE2806CC3F8FB0F6BFE514F5000000003F0F98813F210A173EAFB14300000000C3CCAFE344658CDEC440555B3F800000 B40000003EDE4EA4BF669C1C000000003F53895CBF01E1A8BE7A692700000000BF102E74BF3E8E67BEB7B21800000000C3BBFA5E43394F1BC31D8D503F800000 4512187644AC381843EB325BBF0CF848BF53FA78BDA3EACA3D8C967F40050E56000000004126D7E1 Position=4512187644AC381843EB325B Rotation=C1E5548FC31847CD42809156 Scale=40050E56000000004126D7E1 Position=4294570AC319B3B6C443AB12 Rotation=402F1AF14299BC34C23F7997 keep",
+      "28": "C3BB3B85C17849BAC46A3BD73E5BF602BF48C0DDBEDDE77EBEC6FECF3F8000000000000000000000 BF8140F7400E2A0833C00000 BF8140F8400E2A0933C00000 C3BBFA5E43394F1BC31D8D503F2EDB2D3EEC380EBF092DE53E3B54F03F8000003F8000003F800000 430AE948443600944401EE393EC9BA8EBF00F2A23F4382A2BDB4C4DA3F8000000000000000000000 3EE578743EA8A6083F54BF39000000000000000000000000800000000000000000000000000000008000000000000000430AE950443600944401EE3A3F800000 B40000003EDE4EA4BF669C1C000000003F53895CBF01E1A8BE7A692700000000BF102E74BF3E8E67BEB7B21800000000C3BBFA5E43394F1BC31D8D503F800000 C4FF1EC043AA1A06C4D3F86F3F20C05DBE56CBA7BF35ECA2BE73CD403E2DE0050000000000000000 Position=C4FF1EC043AA1A06C4D3F86F Rotation=C30F36E442BF485540898F7A Position=4134F5C3424A199A442714AC Rotation=4308F95742BAFC2F4299BC35 keep",
+      "53": "438D1127C41EEAB0C3E2CEB8BE972CEC3E7949A3BF367C243F1675593F8000003F8000003F800000 40490FDBC016CBE4BFB08325 40490FDBC016CBE2BFB08325 C3BBFA5E43394F1BC31D8D503F2EDB2D3EEC380EBF092DE53E3B54F03F8000003F8000003F800000 C4216F2B4471FDF7C2BB04533F0BBC81BEA8A8CEBF3F7314BE3D8A463F8000003F8000003F800000 BF6317853EADAA5F3EA05115000000003E6F09463F6A2FF4BEA8C62800000000BECBE745BE6095A7BF64031200000000C4216F2C4471FDF7C2BB04523F800000 B40000003EDE4EA4BF669C1C000000003F53895CBF01E1A8BE7A692700000000BF102E74BF3E8E67BEB7B21800000000C3BBFA5E43394F1BC31D8D503F800000 C52788E645035A55C4D6D27F3E88EDA83EF98C84BE7C507CBF4B3A0B41F7AAAA7F80000040395810 Position=C52788E645035A55C4D6D27F Rotation=C16136C2C2676C0B4222BE56 Position=442E9FDFC310ECCD44233D1F Rotation=C30A44D6C1B30CE1423380F2 keep",
+      "78": "0000000000000000000000000000000000000000000000003F8000003F8000003F8000003F800000 800000008000000000000000 800000008000000000000000 C3BBFA5E43394F1BC31D8D503F2EDB2D3EEC380EBF092DE53E3B54F03F8000003F8000003F800000 C3BBFA5E43394F1BC31D8D503F2EDB2D3EEC380EBF092DE53E3B54F03F8000003F8000003F800000 B40000003EDE4EA4BF669C1C000000003F53895CBF01E1A8BE7A692700000000BF102E74BF3E8E67BEB7B21800000000C3BBFA5E43394F1BC31D8D503F800000 B40000003EDE4EA4BF669C1C000000003F53895CBF01E1A8BE7A692700000000BF102E74BF3E8E67BEB7B21800000000C3BBFA5E43394F1BC31D8D503F800000 C24141D0C51D96C1432D62D43E928DA83F014B8FBF48E5B23E5E561E3ECF4BF87F80000000000000 keep",
+      "103": "C37F20C5443EC010C261CBC73F27BBB33F1AAEEE3EE81C8CBC190380404EF9DB000000003F333333 C0013EECBFE666673F666667 C0013EECBFE666693F666667 C41FB2F243E376C8C47BE7AEBF297376BEA61E7BBF20D6BA3E7EB1FA3F8000003F8000003F800000 C2DCE400C2F8F2A8C495886ABD81D1963E87A0303E9CAB503F698884404EF9DB000000003F333333 C05D989B4149EB353F14D8BD00000000000000000000000080000000000000003FDF8D293E62ACF04007815B0000000044E9C494454D20BB43FDCB9A3F800000 BF748C04BF5EB39240537B27000000003FB5F2A54059D0EC3FA7490C00000000C0752CC73FEB6F48BF1F8BC20000000043A2CCCC440DC9B1439F231A3F800000 451A58904454C79FC4B9FA203E825495BE83E326BF550794BED7075740B0E70E000000003F3B160B Position=451A58904454C79FC4B9FA20 Rotation=C00FBED940100E6D3F1A96AF Scale=40B0E70E000000003F3B160B Position=C371A39643D1A76D424FED91 Rotation=C016B498BF9A6C36BFABB94F keep"
+    }
+  },
+  "References": {
+    "Renamed": [
+      "60=ConnectCollisions b",
+      "18=Others b",
+      "30=Collisions b",
+      "54=Treasures a",
+      "4=Sounds a",
+      "72=ActivationAreas a",
+      "81=ConnectCollisions b",
+      "43=Talks a",
+      "15=Players a",
+      "22=ConnectCollisions b",
+      "81=MufflingPlanes a",
+      "26=PatrolInfo a",
+      "11=SoundSpaceOverrides a",
+      "81=GrassLodParams a",
+      "71=WindSFX a",
+      "23=Others b",
+      "13=AutoDrawGroupPoints b",
+      "62=AutoDrawGroupCollisions a",
+      "20=ConnectCollisions b",
+      "68=ConnectCollisions b",
+      "26=PartsGroupAreas a",
+      "13=ConnectCollisions b",
+      "24=Collisions a",
+      "8=ConnectCollisions b"
+    ],
+    "From": {
+      "3": [
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Collisions b=9,30,9,30"
+      ],
+      "5": [
+        "Collisions b=9,30",
+        "PatrolInfo b=65"
+      ],
+      "11": [
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Collisions b=9,30,9,30"
+      ],
+      "13": [
+        "Collisions b=9,30",
+        "PatrolInfo b=65"
+      ],
+      "15": [
+        "Collisions b=9,30"
+      ],
+      "17": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "19": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "21": [
+        "Others b=18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83",
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "23": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "25": [
+        "Others b=18,23,55,83",
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "27": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "29": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "31": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "33": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "35": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "37": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "39": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "41": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "43": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "45": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "47": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "49": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "51": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "53": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "55": [
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "57": [
+        "ConnectCollisions b=8,13,20,22,60,68,8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "59": [
+        "Others b=18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83",
+        "ConnectCollisions b=8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68"
+      ],
+      "61": [
+        "ConnectCollisions b=8,13,20,22,60,68,8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "63": [
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "65": [
+        "Others b=18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83,18,23,55,83",
+        "ConnectCollisions b=8,13,20,22,60,68"
+      ],
+      "67": [
+        "ConnectCollisions b=8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68,8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "69": [
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "71": [
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "73": [
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "75": [
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "77": [
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "79": [
+        "Enemies b=5,5,5,5,5",
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "81": [
+        "AutoDrawGroupPoints b=53",
+        "Collisions b=9,30",
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Others b=18,23,55,83"
+      ],
+      "83": [
+        "ConnectCollisions b=8,13,20,22,60,68",
+        "Others b=18,23,55"
+      ]
+    },
+    "To": {
+      "5": "79",
+      "8": "3,11,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83",
+      "9": "3,5,11,13,15,81",
+      "13": "3,11,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83",
+      "18": "21,25,57,59,61,63,65,67,69,71,73,75,77,79,81,83",
+      "20": "3,11,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83",
+      "22": "3,11,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83",
+      "23": "21,25,57,59,61,63,65,67,69,71,73,75,77,79,81,83",
+      "30": "3,5,11,13,15,81",
+      "53": "81",
+      "55": "21,25,57,59,61,63,65,67,69,71,73,75,77,79,81,83",
+      "60": "3,11,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83",
+      "65": "5,13",
+      "68": "3,11,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83",
+      "83": "21,25,57,59,61,63,65,67,69,71,73,75,77,79,81"
+    },
+    "Exact": [
+      "3 ObjPartName1 8",
+      "3 ObjPartName2 9",
+      "3 ObjPartName3 9",
+      "5 CollisionPartName 9",
+      "5 WalkRouteName 65",
+      "11 ObjPartName1 8",
+      "11 ObjPartName2 9",
+      "11 ObjPartName3 9",
+      "13 CollisionPartName 9",
+      "13 WalkRouteName 65",
+      "15 CollisionName 9",
+      "17 ActivationPartName 8",
+      "19 ActivationPartName 8",
+      "21 ChildRegionNames[0] 18",
+      "21 ChildRegionNames[2] 18",
+      "21 ChildRegionNames[3] 18",
+      "21 ChildRegionNames[5] 18",
+      "21 ChildRegionNames[6] 18",
+      "21 ChildRegionNames[8] 18",
+      "21 ChildRegionNames[9] 18",
+      "21 ChildRegionNames[10] 18",
+      "21 ChildRegionNames[12] 18",
+      "21 ChildRegionNames[13] 18",
+      "21 ChildRegionNames[15] 18",
+      "21 ActivationPartName 8",
+      "23 ActivationPartName 8",
+      "25 WindAreaName 18",
+      "25 ActivationPartName 8",
+      "27 ActivationPartName 8",
+      "29 ActivationPartName 8",
+      "31 ActivationPartName 8",
+      "33 ActivationPartName 8",
+      "35 ActivationPartName 8",
+      "37 ActivationPartName 8",
+      "39 ActivationPartName 8",
+      "41 ActivationPartName 8",
+      "43 ActivationPartName 8",
+      "45 ActivationPartName 8",
+      "47 ActivationPartName 8",
+      "49 ActivationPartName 8",
+      "51 ActivationPartName 8",
+      "53 ActivationPartName 8",
+      "55 ActivationPartName 8",
+      "57 TreasurePartName 8",
+      "57 PartName 8",
+      "57 RegionName 18",
+      "59 SpawnRegionNames[0] 18",
+      "59 SpawnRegionNames[2] 18",
+      "59 SpawnRegionNames[3] 18",
+      "59 SpawnRegionNames[5] 18",
+      "59 SpawnRegionNames[6] 18",
+      "59 SpawnPartNames[0] 8",
+      "59 SpawnPartNames[2] 8",
+      "59 SpawnPartNames[3] 8",
+      "59 SpawnPartNames[5] 8",
+      "59 SpawnPartNames[6] 8",
+      "59 SpawnPartNames[8] 8",
+      "59 SpawnPartNames[9] 8",
+      "59 SpawnPartNames[10] 8",
+      "59 SpawnPartNames[12] 8",
+      "59 SpawnPartNames[13] 8",
+      "59 SpawnPartNames[15] 8",
+      "59 SpawnPartNames[16] 8",
+      "59 SpawnPartNames[18] 8",
+      "59 SpawnPartNames[19] 8",
+      "59 SpawnPartNames[20] 8",
+      "59 SpawnPartNames[22] 8",
+      "59 SpawnPartNames[23] 8",
+      "59 SpawnPartNames[25] 8",
+      "59 SpawnPartNames[26] 8",
+      "59 SpawnPartNames[28] 8",
+      "59 SpawnPartNames[29] 8",
+      "59 SpawnPartNames[30] 8",
+      "59 PartName 8",
+      "59 RegionName 18",
+      "61 ObjActPartName 8",
+      "61 PartName 8",
+      "61 RegionName 18",
+      "63 PartName 8",
+      "63 RegionName 18",
+      "65 WalkRegionNames[0] 18",
+      "65 WalkRegionNames[2] 18",
+      "65 WalkRegionNames[3] 18",
+      "65 WalkRegionNames[5] 18",
+      "65 WalkRegionNames[6] 18",
+      "65 WalkRegionNames[8] 18",
+      "65 WalkRegionNames[9] 18",
+      "65 WalkRegionNames[10] 18",
+      "65 WalkRegionNames[12] 18",
+      "65 WalkRegionNames[13] 18",
+      "65 WalkRegionNames[15] 18",
+      "65 WalkRegionNames[16] 18",
+      "65 WalkRegionNames[18] 18",
+      "65 WalkRegionNames[19] 18",
+      "65 WalkRegionNames[20] 18",
+      "65 WalkRegionNames[22] 18",
+      "65 WalkRegionNames[23] 18",
+      "65 WalkRegionNames[25] 18",
+      "65 WalkRegionNames[26] 18",
+      "65 WalkRegionNames[28] 18",
+      "65 WalkRegionNames[29] 18",
+      "65 WalkRegionNames[30] 18",
+      "65 PartName 8",
+      "65 RegionName 18",
+      "67 GroupPartNames[0] 8",
+      "67 GroupPartNames[2] 8",
+      "67 GroupPartNames[3] 8",
+      "67 GroupPartNames[5] 8",
+      "67 GroupPartNames[6] 8",
+      "67 GroupPartNames[8] 8",
+      "67 GroupPartNames[9] 8",
+      "67 GroupPartNames[10] 8",
+      "67 GroupPartNames[12] 8",
+      "67 GroupPartNames[13] 8",
+      "67 GroupPartNames[15] 8",
+      "67 GroupPartNames[16] 8",
+      "67 GroupPartNames[18] 8",
+      "67 GroupPartNames[19] 8",
+      "67 GroupPartNames[20] 8",
+      "67 GroupPartNames[22] 8",
+      "67 GroupPartNames[23] 8",
+      "67 GroupPartNames[25] 8",
+      "67 GroupPartNames[26] 8",
+      "67 GroupPartNames[28] 8",
+      "67 GroupPartNames[29] 8",
+      "67 GroupPartNames[30] 8",
+      "67 PartName 8",
+      "67 RegionName 18",
+      "69 PartName 8",
+      "69 RegionName 18",
+      "71 PartName 8",
+      "71 RegionName 18",
+      "73 PartName 8",
+      "73 RegionName 18",
+      "75 PartName 8",
+      "75 RegionName 18",
+      "77 PartName 8",
+      "77 RegionName 18",
+      "79 EnemyNames[0] 5",
+      "79 EnemyNames[2] 5",
+      "79 EnemyNames[3] 5",
+      "79 EnemyNames[5] 5",
+      "79 EnemyNames[6] 5",
+      "79 PartName 8",
+      "79 RegionName 18",
+      "81 AutoDrawGroupPointName 53",
+      "81 OwningCollisionName 9",
+      "81 PartName 8",
+      "81 RegionName 18",
+      "83 PartName 8",
+      "83 RegionName 18"
+    ]
+  },
+  "Fields": {
+    "Names": "ActionButtonID ActivationPartIndex ActivationPartName AmbientDiffuseIntensity AmbientSpecularIntensity AnimID AntiExposureRate ArrivalAnimID ArrivalWaitTime AtlasID AutoDrawGroupPointIndex AutoDrawGroupPointName BackupEventAnimID BakesIrradianceVolumeDirect BakesIrradianceVolumeIndirect BakesShadow BoundsMax BoundsMin BreakTerm ByteValue CachesShadow CastShadows CharaInitID ChildRegionNames Children Coefficients CollisionIndex CollisionMask CollisionName CollisionNumber CollisionPartIndex CollisionPartName CollisionPosition ColorMapName Condition Condition1 Condition2 ConnectedNavmeshIndex ConnectedNavmeshes Depth DiffuseColor DiffusePower DisableBonfireEntityID DisablePointLightEffect DisableStart DispGroups DisplayDataStruct DisplayDistance DisplayGroupStruct DisplayGroups DrawByReflectCam DrawGroups DrawOnlyReflectCam Edges EffectID EnableOnAboveShadow End EnemyNames EntityGroupIDs EntityID EnvMapID EventFlagCompareState EventFlagID EventID EventIDs FaceCount FaceDataIndex FadeDistance Flags08 FlickerBrightnessMult FlickerIntervalMax FlickerIntervalMin FloatValue FogID FogParamID GateNodes GenType GparamConfig GrassConfigStruct GrassLodRangeParamID GrassTypeParamID0 GrassTypeParamID1 GrassTypeParamID2 GrassTypeParamID3 GrassTypeParamID4 GrassTypeParamID5 GroupPartNames Guid Height HeightMapName HitFilterID HorizontalFov ID InChest InitAnimIDType InitialSpawnCount IntValue IrradianceVolumeDirectScale IrradianceVolumeIndirectScale IsCascade3ShadowSrc IsPointLightShadowSrc IsShadowDest IsShadowOnly IsShadowSrc IsStaticShadowSrc ItemLotID LanternID LightMask LightScatteringID LightSetID LightingModel LimitNum LockCamParamID LodParamID MapID MapNameID MapStudioLayer MapVisibility MaterialName MaxGenNum MaxInterval MaxNum MaxSpawnDelay MinGenNum MinInterval MinSpawnDelay ModelID ModelIndex ModelName ModelSfxParamRelativeID NPCParamID Name NameID NavmeshID NearDistance NeighbourGateNodeCosts NetSyncType NodeSubID ObjActEntityID ObjActID ObjActPartIndex ObjActPartName ObjPartIndex1 ObjPartIndex2 ObjPartIndex3 ObjPartName1 ObjPartName2 ObjPartName3 OverridesScatteringG OwningCollisionIndex OwningCollisionName ParallaxCorrection PartIndex PartName PatrolType PickupAnimID PlacementGroupEnemyNames PlatoonID PlatoonIDScriptActive PlayRegionID Position PositionW Priority Probes ProjectionTextureName Properties Radius ReflectPlaneHeight RegionIndex RegionName ResourceItemLotParamID Rotation RotationW RotationY Scale ScaleW ScatteringFlickerInfluence ScatteringG ScatteringScale SceneGparamConfig SetMainObjStructureBooleans ShadowColor ShadowDepthBias ShadowIntensity ShadowModelCullFlip ShadowSpecLevel Shape SibPath SoundID SoundSpaceType SoundType SourceRadius SpawnPartNames SpawnRegionNames SpecularColor SpecularPower Start StartDisabled State StateType TalkIDs TextureName3 ThinkParamID TransitionTime TranslucencyIntensity TranslucencyPower TreasurePartName Type UVOffset UVScale UniqueIdPart1 UniqueIdPart2 UniqueIdPart3 UniqueIdTime Unk0C Unk10 Unk14 Unk18 Unk1A Unk1C Unk20 Unk24 Unk26 Unk28 Unk2C Unk30 Unk34 Unk3C Unk44 Unk48 Unk4C Unk50 Unk54 Unk58 Unk5C Unk64 Unk68 Unk70 Unk84 Unk88 Unk90 Unk94 Unk95 Unk96 UnkA UnkA1 UnkB UnkE04 UnkE05 UnkE06 UnkE09 UnkE0B UnkE0F UnkE10 UnkE17 UnkE18 UnkE3C UnkE40 UnkE5 UnkE8 UnkEC UnkT00 UnkT01 UnkT04 UnkT05 UnkT06 UnkT07 UnkT0A UnkT0C UnkT0E UnkT10 UnkT14 UnkT17 UnkT18 UnkT1A UnkT1C UnkT20 UnkT24 UnkT25 UnkT26 UnkT28 UnkT3C UnkT40 UnkT44 UnkT46 UnkT48 UnkT4C UnkT50 UnkT54 UnkT78 UnkT84 UnkVector UsesProjectionTexture VerticalFov ViewDistance WREntries WalkRegionNames WalkRouteIndex WalkRouteName Width WindAreaIndex WindAreaName unkShapeSubtractType",
+    "Found": [
+      {
+        "Inside": "DisplayDataStruct.CollisionMask DisplayDataStruct.Condition1 DisplayDataStruct.Condition2 DisplayDataStruct.DisplayGroups DisplayDataStruct.DrawGroups GparamConfig.EnvMapID GparamConfig.FogParamID GrassConfigStruct.GrassTypeParamID0 GrassConfigStruct.GrassTypeParamID1 GrassConfigStruct.GrassTypeParamID2 GrassConfigStruct.GrassTypeParamID3 GrassConfigStruct.GrassTypeParamID4 GrassConfigStruct.GrassTypeParamID5 GparamConfig.LightScatteringID GparamConfig.LightSetID",
+        "Objects": "0:35"
+      },
+      {
+        "Inside": "DisplayDataStruct.CollisionMask DisplayDataStruct.Condition1 DisplayDataStruct.Condition2 DisplayDataStruct.DisplayGroups DisplayDataStruct.DrawGroups GparamConfig.EnvMapID GparamConfig.FogParamID GparamConfig.LightScatteringID GparamConfig.LightSetID",
+        "Objects": "2:47 4:53"
+      },
+      {
+        "Inside": "",
+        "Objects": "6:32 23:14 47:13 56:13 58:19 60:13 62:9 66:10 68:8 70:8 72:12 74:8 76:7 78:13 80:11 82:7 84:60 87:2 89:2 91:11 93:4 98:5 100:17 102:19 104:6"
+      },
+      {
+        "Inside": "DisplayDataStruct.CollisionMask DisplayGroupStruct.Condition DisplayDataStruct.Condition1 DisplayDataStruct.Condition2 DisplayGroupStruct.DispGroups DisplayDataStruct.DisplayGroups DisplayDataStruct.DrawGroups GparamConfig.EnvMapID SceneGparamConfig.EventIDs GparamConfig.FogParamID GparamConfig.LightScatteringID GparamConfig.LightSetID SceneGparamConfig.TransitionTime DisplayGroupStruct.Unk24 DisplayGroupStruct.Unk26",
+        "Objects": "8:56"
+      },
+      {
+        "Inside": "GparamConfig.EnvMapID GparamConfig.FogParamID GparamConfig.LightScatteringID GparamConfig.LightSetID",
+        "Objects": "10:46 12:52"
+      },
+      {
+        "Inside": "DisplayGroupStruct.Condition DisplayGroupStruct.DispGroups DisplayGroupStruct.Unk24 DisplayGroupStruct.Unk26",
+        "Objects": "14:36"
+      },
+      {
+        "Inside": "Shape.Radius",
+        "Objects": "16:12 17:12 19:21 20:15 24:15 27:11 28:11 37:11 49:11 52:12"
+      },
+      {
+        "Inside": "Shape.Depth Shape.Height Shape.Width",
+        "Objects": "18:21 22:14 31:11 32:11 34:11 39:19 42:12 44:12 48:11 50:12"
+      },
+      {
+        "Inside": "Shape.Children Shape.Children[0].RegionName Shape.Children[0].unkShapeSubtractType",
+        "Objects": "25:15 26:11 35:11 36:11 40:11 45:12 51:12"
+      },
+      {
+        "Inside": "Shape.Depth Shape.Width",
+        "Objects": "29:11 38:19 41:11 46:13 53:12 54:11"
+      },
+      {
+        "Inside": "Shape.Height Shape.Radius",
+        "Objects": "30:11 43:12 55:11"
+      },
+      {
+        "Inside": "WREntries[0].ArrivalAnimID WREntries[0].ArrivalWaitTime",
+        "Objects": "64:10"
+      },
+      {
+        "Inside": "Edges[0].End Edges[0].Height Edges[0].Start Edges[0].UnkVector",
+        "Objects": "92:7"
+      }
+    ]
+  },
+  "Ids": {
+    "Enemies": "-1 -1 -1 -1 -1 -1 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 5 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "EnemiesInGroups": "4 -1 -1 -1 -1 -1 4 -1 -1 -1 -1 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 5 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Assets": "-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 3 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Regions": "27 45 -1 16 -1 26 25 -1 -1 50 31 -1 -1 -1 42 22 -1 37 46 -1 47 24 17 49 18 -1 -1 20 -1 38 40 -1 35 43 55 54 33 19 21 23 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Collisions": "-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 8 -1 -1 -1 -1 -1 -1 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Unique": {
+      "BreakTerm": "1 1 7 200 255",
+      "EnableOnAboveShadow": "1 1 7 200 255",
+      "HitFilterID": "1 1 8 200 255",
+      "InitialSpawnCount": "1 1 7 200 255",
+      "IsCascade3ShadowSrc": "1 1 7 200 255",
+      "IsStaticShadowSrc": "1 1 7 200 255",
+      "LanternID": "1 1 7 200 255",
+      "LightingModel": "1 1 7 200 255",
+      "LodParamID": "1 1 7 200 255",
+      "MapVisibility": "1 1 7 200 255",
+      "MaxNum": "0 2 7 200 255",
+      "ParallaxCorrection": "1 1 7 200 255",
+      "Priority": "1 1 7 200 255",
+      "ShadowSpecLevel": "1 1 7 200 255",
+      "SoundSpaceType": "1 1 7 200 255",
+      "StateType": "1 1 7 200 255",
+      "Unk94": "1 1 7 200 255",
+      "Unk95": "1 1 7 200 255",
+      "Unk96": "1 1 7 200 255",
+      "UnkA1": "1 1 7 200 255"
+    }
+  }
+}
