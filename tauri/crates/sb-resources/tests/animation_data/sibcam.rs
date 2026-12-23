@@ -26,3 +26,26 @@ fn cameras_in_both_byte_orders() {
     }
     values.finish();
 }
+
+/// A camera animation whose cameras all have the same keys.
+fn shared_keys(cameras: i32, keys: i32) -> Vec<u8> {
+    let cameras_end = 33 + 61 * cameras;
+    let mut numbers = vec![0; (cameras_end + 2 + 8 * keys + 3) as usize];
+    // The offsets are in bytes
+    numbers[..11].copy_from_slice(&[1, 8, 12, 0x2005_1014, 0, 90, 33 * 4, cameras, (cameras_end + 2) * 4, 0, 1]);
+    for camera in 0..cameras {
+        numbers[(33 + 61 * camera + 14) as usize] = cameras_end * 4;
+    }
+    numbers[cameras_end as usize..][..2].copy_from_slice(&[(cameras_end + 2) * 4, keys]);
+    numbers.iter().flat_map(|number: &i32| number.to_le_bytes()).collect()
+}
+
+#[test]
+fn cameras_that_share_keys() {
+    let camera = Sibcam::read(&shared_keys(3, 4)).unwrap().unwrap();
+    // Every camera starts after the last frame of the one before
+    assert_eq!((camera.key_count(), camera.last_key_frame()), (12, 2));
+    // A small file could ask for any number of keys this way
+    let error = Sibcam::read(&shared_keys(300, 3000)).unwrap_err();
+    assert_eq!(error.to_string(), "The camera animation has more keys than fit in it.");
+}

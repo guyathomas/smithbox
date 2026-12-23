@@ -3,6 +3,7 @@
 use crate::packages::{Files, Log};
 use crate::{file, game, json, list, path, reader, text, OPTIONS};
 use sb_contract::ProjectType;
+use sb_havok::{HavokDocument, HavokProfile, Record, Value};
 use sb_project::vfs::{FileSystem, VfsPath};
 use sb_resources::animation_data::{
     AnimatedModel, AnimationPackage, Clip, ModelKind, ModelPose, ModelRig, PoseLayer, RootMotionScale, Sibcam,
@@ -162,4 +163,39 @@ fn cameras() {
         }
     }
     assert!(read > 100, "{read}");
+}
+
+/// A small file can bind a large clip to thousands of skeletons, each of which would get one of its own.
+#[test]
+fn scenes_that_repeat_a_clip() {
+    let profile = HavokProfile::from_game("DS3").unwrap();
+    let mut document = HavokDocument::read(&unpacked("clips/ds3_interleaved.hkx.dcx"), profile, None).unwrap();
+    let find = |document: &HavokDocument, class: &str| {
+        document.objects.iter().find(|(_, record)| record.ty().is_a(class)).unwrap().0
+    };
+    let skeleton = find(&document, "hkaSkeleton");
+    let binding = find(&document, "hkaAnimationBinding");
+    let animation = find(&document, "hkaInterleavedUncompressedAnimation");
+    let container = find(&document, "hkaAnimationContainer");
+
+    let name = document.objects.get(skeleton).unwrap().get("name").unwrap().clone();
+    document.objects.get_mut(binding).unwrap().set("originalSkeletonName", name).unwrap();
+    let transforms = document.objects.get_mut(animation).unwrap().list_mut::<Record>("transforms").unwrap();
+    // Makes a clip of 0.8 MB
+    transforms.extend(vec![transforms[0].clone(); 20_000]);
+
+    let reader = reader(ProjectType::DS3);
+    let mut scene = |more: usize| {
+        for _ in 0..more {
+            let copy = document.objects.get(skeleton).unwrap().clone();
+            let copy = document.objects.add(copy);
+            let container = document.objects.get_mut(container).unwrap();
+            container.list_mut("skeletons").unwrap().push(Value::Pointer(Some(copy)));
+        }
+        reader.scene(&document.write().unwrap(), None)
+    };
+    let few = scene(3).unwrap();
+    assert_eq!(few.len(), 4);
+    assert!(few.iter().all(|track| track.clip.is_some()));
+    assert_eq!(scene(400).unwrap_err().to_string(), "The file binds one animation to too many skeletons.");
 }

@@ -269,8 +269,9 @@ fn crossfade(from: &QsTransform, to: &QsTransform, weight: f32) -> QsTransform {
     }
 }
 
-/// `a * b`, with the same bits. These products are most of the work of a pose, and `f32::mul_add` in them is a slow call
-/// of a function where the compiler can't count on the instruction for it. Nearly every x86 processor has it, though.
+/// `a * b`, with the same bits. These products are most of the work of a pose, and `f32::mul_add` in them is a slow
+/// call of a function where the compiler can't count on the instruction for it. Nearly every x86 processor has it,
+/// though.
 fn product(a: &Matrix4x4, b: &Matrix4x4) -> Matrix4x4 {
     #[cfg(target_arch = "x86_64")]
     if is_x86_feature_detected!("fma") {
