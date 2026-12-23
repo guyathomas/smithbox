@@ -2,13 +2,15 @@ use std::collections::HashSet;
 
 use sb_contract::{AppError, DocId, Project, Result};
 use sb_fields::{FieldPath, ObjectValue, Value};
+use sb_io::Vector3;
 use sb_maps::read::MapFile;
 use sb_settings::Localization;
 
+use super::ids::{IdOptions, UsedIds};
 use super::loose::Loose;
 use super::names::{PartNumbers, UsedNames};
 use super::places::{home_for, Place, Placing};
-use super::step::{Change, MapStep};
+use super::step::{Change, MapStep, Placement};
 use super::texts;
 use crate::session::{EntityData, EntityKind, MapSession, NewEntity, OpenMap};
 
@@ -19,17 +21,35 @@ pub struct Added {
     pub objects: Vec<u32>,
 }
 
-/// Adds objects at the end of a map as they are (`EntAddAction`), under `parent` or where such objects belong. `None`
-/// without any. Their names may have to be made [unique](super::UsedNames::unique) before.
-pub fn add(project: &Project, map: DocId, objects: Vec<NewEntity>, parent: Option<u32>) -> Result<Option<Added>> {
+/// Adds objects at the end of a map (`EntAddAction`), under `parent` or where such objects belong. `None` without any.
+/// Their names may have to be made [unique](super::UsedNames::unique) before. `ids` changes their numbers, as the
+/// settings want it for a prefab. The objects under them stay as they are.
+pub fn add(
+    project: &Project,
+    map: DocId,
+    objects: Vec<NewEntity>,
+    parent: Option<u32>,
+    ids: &IdOptions,
+) -> Result<Option<Added>> {
     let map = project.parts.get::<MapSession>()?.map(map)?;
     let mut placing = Placing::new(map);
     let (mut added, mut names) = (Vec::new(), Vec::new());
-    for object in objects {
+    let mut used = (*ids != IdOptions::default()).then(|| UsedIds::of(map));
+    // The C# looks for the numbers in use when the first part is in the map with its old one
+    let first_part = objects.iter().find(|object| object.kind == EntityKind::Part).map(|part| &part.data);
+    if let (Some(used), Some(EntityData::Entry(part))) = (&mut used, first_part) {
+        used.take_instance_id(part.as_ref());
+    }
+    for mut object in objects {
         let parent = match parent {
             Some(parent) => map.entity(parent).map(|_| parent)?,
             None => home_for(project, map, object.kind, None)?,
         };
+        if let (Some(used), EntityData::Entry(_)) = (&mut used, &object.data) {
+            let mut data = Loose::copy_of(&object.data)?;
+            ids.apply(&mut data, used)?;
+            object.data = data.into_data();
+        }
         names.push(name_of(&object.data));
         added.push(add_tree(project, &mut placing, object, parent));
     }
@@ -90,13 +110,15 @@ pub fn new_object(map: &OpenMap, kind: EntityKind, class: &str) -> Result<NewEnt
 }
 
 /// Creates one object with some values (`CreateAction.AddNewEntity`), and names it: a part after its model, as the game
-/// does it. Anything else keeps the name it has, with a number if that is taken, or else is named after its class.
+/// does it. Anything else keeps the name it has, with a number if that is taken, or else is named after its class. It
+/// goes to the point `at` in the world, where the user places things, if there is one.
 pub fn create(
     project: &Project,
     map: DocId,
     object: NewEntity,
     values: Vec<(FieldPath, Value)>,
     parent: Option<u32>,
+    at: Option<Vector3>,
 ) -> Result<Option<Added>> {
     let open = project.parts.get::<MapSession>()?.map(map)?;
     let mut data = Loose::copy_of(&object.data)?;
@@ -124,5 +146,11 @@ pub fn create(
         }
     };
     data.set_name(name)?;
-    add(project, map, vec![NewEntity { data: data.into_data(), ..object }], parent)
+    let object = NewEntity { data: data.into_data(), ..object };
+    // The part's number is free and in its name, so the settings for prefabs don't count here
+    let added = add(project, map, vec![object], parent, &IdOptions::default())?;
+    Ok(added.map(|Added { step, objects }| {
+        let placed = at.and_then(|point| Some(Placement::At { object: *objects.first()?, point }));
+        Added { step: placed.into_iter().fold(step, MapStep::placing), objects }
+    }))
 }

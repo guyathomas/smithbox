@@ -2,7 +2,9 @@ use std::sync::Arc;
 
 use sb_contract::{AppError, Result};
 use sb_fields::{FieldPath, Object, Step, Value};
+use sb_io::Vector3;
 use sb_maps::read::{MapEntry, MapObject};
+use sb_msb::ParamId;
 
 use crate::session::EntityData;
 
@@ -52,6 +54,19 @@ impl Loose {
             path.set(self.get_mut()?, Value::String(name))?;
         }
         Ok(())
+    }
+
+    /// Does nothing when it has none.
+    pub fn set_position(&mut self, position: Vector3) -> Result<()> {
+        let path: FieldPath = vec![Step::Field("Position".to_owned())].into();
+        if matches!(path.get(self.get()), Ok(Value::Vector3(_))) {
+            path.set(self.get_mut()?, position.into())?;
+        }
+        Ok(())
+    }
+
+    pub fn is_part(&self) -> bool {
+        matches!(self, Self::Entry(entry) if entry.param() == ParamId::Parts)
     }
 
     pub fn into_data(self) -> EntityData {

@@ -9,11 +9,11 @@ use sb_settings::{Localization, Settings};
 
 use super::delete::by_map;
 use super::loose::name_path;
-use super::names::{name_clashes, PartNumbers, UsedNames};
+use super::names::{model_of, name_clashes, PartNumbers, UsedNames};
 use super::places::placed_objects;
 use super::step::{Change, MapStep};
 use super::texts;
-use crate::session::{EntityData, EntityKind, MapSession, OpenMap};
+use crate::session::{EntityKind, MapSession, OpenMap};
 
 /// Renames objects (`EntRenameAction`). `None` when they have these names already.
 ///
@@ -45,7 +45,7 @@ pub fn rename_all(project: &Project, objects: &[u32], name: &str, follow: bool) 
     let mut counts: HashMap<String, usize> = HashMap::new();
     let mut names = Vec::with_capacity(objects.len());
     for object in objects {
-        let class = if follow { format!("-{}", class_of(session.map_of(object)?, object)) } else { String::new() };
+        let class = if follow { format!("-{}", session.map_of(object)?.type_name(object)?) } else { String::new() };
         let count = counts.entry(class.clone()).or_default();
         names.push((object, format!("{name}{class}_{count}")));
         *count += 1;
@@ -132,28 +132,34 @@ fn follow_in_lists(project: &Project, names: &[(u32, String)]) -> Result<Vec<Cha
     let session: &MapSession = project.parts.get()?;
     // It isn't there while the lists are loading
     let Ok(data) = project.parts.get::<MapData>() else { return Ok(Vec::new()) };
-    let is_grouped = project.shared.get::<Settings>().map_editor.MapEditor_MapContentGroup_AutoAdjustName;
-    let [mut taken, mut given] = [(); 2].map(|()| Vec::new());
+    // First all are taken, so that objects can trade their names
+    let (mut taken, mut given) = (Vec::new(), Vec::new());
+    let mut renamed: Vec<(&OpenMap, HashMap<String, String>)> = Vec::new();
     for (object, new) in names {
         let map = session.map_of(*object)?;
         let old = map.name_of(*object).into_owned();
         if old.is_empty() || new.is_empty() {
             continue;
         }
-        let map = map.name().to_owned();
-        if let Some(name) = data.object_names.get(&map, &old) {
-            let name = name.to_owned();
+        if let Some(name) = data.object_names.get(map.name(), &old) {
+            let (map, name) = (map.name().to_owned(), name.to_owned());
             taken.push(Change::CommunityName { map: map.clone(), object: old.clone(), name: String::new() });
-            given.push(Change::CommunityName { map: map.clone(), object: new.clone(), name });
+            given.push(Change::CommunityName { map, object: new.clone(), name });
         }
-        if is_grouped {
-            let between = format!("\0{new}");
-            taken.push(Change::NameInGroups { map: map.clone(), old, new: between.clone() });
-            given.push(Change::NameInGroups { map, old: between, new: new.clone() });
+        match renamed.iter_mut().find(|(other, _)| other.id() == map.id()) {
+            Some((_, names)) => drop(names.entry(old).or_insert_with(|| new.clone())),
+            None => renamed.push((map, HashMap::from([(old, new.clone())]))),
         }
     }
-    // First all are taken, so that objects can swap their names
     taken.append(&mut given);
+    if project.shared.get::<Settings>().map_editor.MapEditor_MapContentGroup_AutoAdjustName {
+        for (map, names) in renamed {
+            let names = data.groups.renamed(map.name(), &names);
+            if !names.is_empty() {
+                taken.push(Change::NamesInGroups { map: map.name().to_owned(), names });
+            }
+        }
+    }
     Ok(taken)
 }
 
@@ -178,28 +184,6 @@ fn free_names(session: &MapSession, names: Vec<(u32, String)>) -> Result<Vec<(u3
         free.push((object, used.unique(&name)));
     }
     Ok(free)
-}
-
-/// `Enemy`, or `Light` for an object that isn't in the MSB.
-fn class_of(map: &OpenMap, object: u32) -> String {
-    match map.entity(object).ok().map(|entity| entity.data()) {
-        Some(EntityData::Entry(entry)) => entry.kind().name.to_owned(),
-        _ => {
-            let ty = map.fields(object).map(|fields| fields.object_type());
-            let class = ty.as_ref().and_then(|ty| ty.name.rsplit(['+', '.']).next());
-            class.unwrap_or_default().to_owned()
-        }
-    }
-}
-
-fn model_of(map: &OpenMap, object: u32) -> Option<String> {
-    if map.entity(object).ok()?.kind() != EntityKind::Part {
-        return None;
-    }
-    match map.value(object, "ModelName").ok()? {
-        Value::String(model) if !model.is_empty() => Some(model),
-        _ => None,
-    }
 }
 
 /// Whether a part is named `{model}_{nnnn}`, with the number that is its instance ID in the games where it is one.

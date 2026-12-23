@@ -4,14 +4,12 @@ use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
-use sb_contract::{AppError, Result};
-use sb_fields::{FieldDesc, FieldPath, FieldType, Items, Node, Object, Step, TypeDesc, Value};
-use sb_io::encoding::to_lower_invariant;
-use sb_maps::read::MapEntry;
-use sb_msb::{MsbParam, ParamId};
+use sb_fields::FieldPath;
+use sb_msb::MsbParam;
 
-use super::per_type::PerType;
-use crate::session::{EntityKind, NewValue, OpenMap};
+use super::reference_fields::{for_each_name, visit_references, Holds, REFERENCE_FIELDS};
+use super::targets::Targets;
+use crate::session::{EntityKind, OpenMap};
 
 /// Who refers to whom in one version of a map (`Entity.BuildReferenceMaps`), to show and to go to.
 ///
@@ -47,12 +45,16 @@ impl References {
         }
         let rest = map.rest();
         let shared = [rest.parts(), rest.regions(), rest.events()].map(shared_fields);
-        let names = Names::of(map);
+        let exact = Targets::of(map);
         let mut references = Self::default();
         let mut already = HashSet::new();
         for id in map.objects() {
             let Some(object) = map.fields(*id) else { continue };
-            let plan = PLANS.of(&object.object_type());
+            let fields = REFERENCE_FIELDS.of(&object.object_type());
+            let own = fields.iter().filter_map(|(field, holds)| match holds {
+                Holds::Names(scope) => Some((*field, scope)),
+                Holds::Objects => None,
+            });
             let shared = match map.entity(*id).map(|entity| entity.kind()) {
                 Ok(EntityKind::Part) => shared[0],
                 Ok(EntityKind::Region) => shared[1],
@@ -60,16 +62,16 @@ impl References {
                 _ => 0,
             };
             // Reflection gives the fields of a class before those of what it is based on
-            let (first, last): (Vec<_>, Vec<_>) = plan.own.iter().partition(|(field, _)| *field >= shared);
+            let (first, last): (Vec<_>, Vec<_>) = own.partition(|(field, _)| *field >= shared);
             let mut found: Vec<Reference> = Vec::new();
             for (field, scope) in first.into_iter().chain(last) {
-                for_each_name(object, *field, &mut |_, name| {
+                for_each_name(object, field, &mut |_, name| {
                     let numbered;
                     let targets = match by_name.get(name) {
                         Some(targets) => targets.as_slice(),
                         // Events can share a name, and then have a number in references. The C# finds nothing here
                         None => {
-                            numbered = scope.as_ref().and_then(|scope| names.find(scope, name));
+                            numbered = scope.as_ref().and_then(|scope| exact.find(scope, name));
                             numbered.as_slice()
                         }
                     };
@@ -125,229 +127,28 @@ pub struct Use {
     pub target: u32,
 }
 
-/// All fields that refer to one of these objects, in the order of the map (`MsbReferences.FindReferencesTo`).
+/// All fields that refer to one of these objects, in the order of the map (`MsbReferences.FindReferencesTo`), but not
+/// those that an object has to itself.
 pub fn references_to(map: &OpenMap, targets: &[u32]) -> Vec<Use> {
     let targets: HashSet<_> = targets.iter().collect();
-    uses(map, map.objects(), &|target| targets.contains(&target))
+    uses(map, map.objects(), |target| targets.contains(&target))
 }
 
-/// All fields of these objects that refer to something (`MsbReferences.FindReferencesFrom`).
+/// All fields of these objects that refer to others (`MsbReferences.FindReferencesFrom`).
 pub fn references_from(map: &OpenMap, objects: &[u32]) -> Vec<Use> {
-    uses(map, objects, &|_| true)
+    uses(map, objects, |_| true)
 }
 
-fn uses(map: &OpenMap, objects: &[u32], is_wanted: &dyn Fn(u32) -> bool) -> Vec<Use> {
-    let names = Names::of(map);
+fn uses(map: &OpenMap, objects: &[u32], is_wanted: impl Fn(u32) -> bool) -> Vec<Use> {
+    let targets = Targets::of(map);
     let mut uses = Vec::new();
     for object in objects {
-        let Some(fields) = map.fields(*object) else { continue };
-        visit(fields, &mut Vec::new(), &mut |steps, scope, name| {
-            if let Some(target) = names.find(scope, name).filter(|target| target != object && is_wanted(*target)) {
+        let Some(entry) = map.entity(*object).ok().and_then(|entity| entity.entry()) else { continue };
+        visit_references(entry, &mut |steps, scope, name| {
+            if let Some(target) = targets.find(scope, name).filter(|target| target != object && is_wanted(*target)) {
                 uses.push(Use { object: *object, path: steps.to_vec().into(), name: name.to_owned(), target });
             }
         });
     }
     uses
-}
-
-/// What fields have to say so that they refer to the same objects as now after objects got new names: those that refer
-/// to a renamed one, and those to events that get another number by it. Changes nothing itself.
-///
-/// Refuses names with which an object couldn't be referred to any more.
-pub fn follow_names(map: &OpenMap, renamed: &HashMap<u32, String>) -> Result<Vec<NewValue>> {
-    let before = Names::of(map);
-    let after = Names::new(map, renamed);
-    let mut values = Vec::new();
-    let mut lost = None;
-    for object in map.objects() {
-        let Some(fields) = map.fields(*object) else { continue };
-        visit(fields, &mut Vec::new(), &mut |steps, scope, name| {
-            let Some(target) = before.find(scope, name) else { return };
-            let new_name = renamed.get(&target);
-            if new_name.is_none() && after.find(scope, name) == Some(target) {
-                return;
-            }
-            let target_name = new_name.map_or_else(|| map.name_of(target), Cow::from);
-            match after.reference_to(scope, target, &target_name) {
-                Some(new) if new == name => {}
-                Some(new) => {
-                    values.push(NewValue { object: *object, path: steps.to_vec().into(), value: new.into() });
-                }
-                None => lost = lost.take().or_else(|| Some((*object, target_name.into_owned()))),
-            }
-        });
-    }
-    let Some((object, name)) = lost else { return Ok(values) };
-    let referrer = map.name_of(object);
-    Err(AppError::refused(format!("\"{referrer}\" couldn't refer to \"{name}\", as another object has this name")))
-}
-
-/// Which list a field refers to, and for events also which kind: they are numbered among those of their kind.
-#[derive(Debug, Clone, PartialEq, Eq)]
-struct Scope {
-    list: ParamId,
-    kind: Option<String>,
-}
-
-impl Scope {
-    /// `None` for a field that refers to nothing, or to a model. Models aren't objects, and are saved by name alone.
-    fn of(field: &FieldDesc) -> Option<Self> {
-        let ty = field.attribute("MSBReference")?.arg("ReferenceType")?;
-        let mut classes = ty.split('+').skip(1);
-        let (list, kind) = match classes.next() {
-            Some("Part") => (ParamId::Parts, None),
-            Some("Region") => (ParamId::Regions, None),
-            Some("Event") => (ParamId::Events, classes.next().map(str::to_owned)),
-            None if ty.ends_with(".IMsbRegion") => (ParamId::Regions, None),
-            _ => return None,
-        };
-        Some(Self { list, kind })
-    }
-}
-
-/// Where a type has references.
-#[derive(Debug, Default)]
-struct Plan {
-    /// The fields of its own that hold names, by index. Those for models have no scope.
-    own: Vec<(usize, Option<Scope>)>,
-    /// The fields with objects inside that may have some.
-    inside: Vec<usize>,
-}
-
-static PLANS: PerType<Arc<Plan>> = PerType::new(|ty| Arc::new(Plan::new(ty)));
-
-impl Plan {
-    fn new(ty: &TypeDesc) -> Self {
-        let mut plan = Self::default();
-        for (index, field) in ty.visible() {
-            if field.attribute("MSBReference").is_some() {
-                plan.own.push((index, Scope::of(field)));
-            } else if has_references(&field.ty) {
-                plan.inside.push(index);
-            }
-        }
-        plan
-    }
-
-    fn is_empty(&self) -> bool {
-        self.own.is_empty() && self.inside.is_empty()
-    }
-}
-
-fn has_references(ty: &FieldType) -> bool {
-    match ty {
-        FieldType::Object(ty) => !PLANS.of(ty).is_empty(),
-        FieldType::AnyOf(_, types) => types.iter().any(|ty| !PLANS.of(ty).is_empty()),
-        FieldType::Optional(ty) | FieldType::List(ty) | FieldType::Array(ty, _) => has_references(ty),
-        _ => false,
-    }
-}
-
-/// Calls `visit` with the names in a field, each with its index if there can be several. Empty ones refer to nothing.
-fn for_each_name(object: &dyn Object, field: usize, visit: &mut dyn FnMut(Option<usize>, &str)) {
-    let mut name = |index, value: &Value| {
-        if let Some(name) = value.as_str().filter(|name| !name.is_empty()) {
-            visit(index, name);
-        }
-    };
-    match object.get_at(field) {
-        Some(Value::Array(values)) => values.iter().enumerate().for_each(|(index, value)| name(Some(index), value)),
-        Some(value) => name(None, &value),
-        None => {}
-    }
-}
-
-type Visit<'a> = dyn FnMut(&[Step], &Scope, &str) + 'a;
-
-/// Calls `visit` with every name in the object that refers to a part, region or event.
-fn visit(object: &dyn Object, steps: &mut Vec<Step>, visitor: &mut Visit) {
-    let ty = object.object_type();
-    let plan = PLANS.of(&ty);
-    let step = |field: usize| ty.fields.get(field).map(|field| Step::Field(field.name.to_string()));
-    for (field, scope) in &plan.own {
-        let (Some(scope), Some(step)) = (scope, step(*field)) else { continue };
-        steps.push(step);
-        for_each_name(object, *field, &mut |index, name| {
-            steps.extend(index.map(Step::Index));
-            visitor(steps, scope, name);
-            steps.truncate(steps.len() - usize::from(index.is_some()));
-        });
-        steps.pop();
-    }
-    for field in &plan.inside {
-        let Some(step) = step(*field) else { continue };
-        steps.push(step);
-        match object.node_at(*field) {
-            Node::Object(inner) => visit(inner, steps, visitor),
-            Node::Items(items) => visit_items(items, steps, visitor),
-            Node::Leaf => {}
-        }
-        steps.pop();
-    }
-}
-
-fn visit_items(items: &dyn Items, steps: &mut Vec<Step>, visitor: &mut Visit) {
-    for index in 0..items.len() {
-        if let Node::Object(inner) = items.node_item(index) {
-            steps.push(Step::Index(index));
-            visit(inner, steps, visitor);
-            steps.pop();
-        }
-    }
-}
-
-/// The parts, regions and events of a map by their names in lower case, each group in the order of the map.
-#[derive(Debug, Default)]
-struct Names(HashMap<(ParamId, String), Vec<Named>>);
-
-#[derive(Debug, Clone)]
-struct Named {
-    id: u32,
-    name: String,
-    kind: &'static str,
-}
-
-impl Names {
-    fn of(map: &OpenMap) -> Arc<Self> {
-        map.derived(|map| Self::new(map, &HashMap::new()))
-    }
-
-    /// `renamed` has the names to use instead of those that objects have.
-    fn new(map: &OpenMap, renamed: &HashMap<u32, String>) -> Self {
-        let mut names = Self::default();
-        for (id, _, entry) in map.entries() {
-            let name = renamed.get(&id).map_or(entry.name(), String::as_str);
-            let named = Named { id, name: name.to_owned(), kind: entry.kind().name };
-            names.0.entry((MapEntry::param(entry), to_lower_invariant(name))).or_default().push(named);
-        }
-        names
-    }
-
-    /// The object that a reference finds when the map is saved: the first with the name, or else the first whose name
-    /// only differs by case, or else the one with the number.
-    fn find(&self, scope: &Scope, name: &str) -> Option<u32> {
-        let mut like = self.like(scope, name).peekable();
-        let first = like.peek().map(|named| named.id);
-        like.find(|named| named.name == name).map(|named| named.id).or(first).or_else(|| {
-            let (name, number) = name.strip_suffix('}')?.rsplit_once(" {")?;
-            let mut called = self.like(scope, name).filter(|named| named.name == name);
-            called.nth(number.parse::<usize>().ok()?.checked_sub(1)?).map(|named| named.id)
-        })
-    }
-
-    /// What finds an object with this name. `None` when nothing does.
-    fn reference_to(&self, scope: &Scope, target: u32, name: &str) -> Option<String> {
-        let earlier = self.like(scope, name).filter(|named| named.name == name).position(|named| named.id == target)?;
-        let reference = match earlier {
-            0 if !name.is_empty() => name.to_owned(),
-            earlier => format!("{name} {{{}}}", earlier + 1),
-        };
-        (self.find(scope, &reference) == Some(target)).then_some(reference)
-    }
-
-    /// The objects that a field can mean, with a name in any case.
-    fn like<'a>(&'a self, scope: &'a Scope, name: &str) -> impl Iterator<Item = &'a Named> {
-        let group = self.0.get(&(scope.list, to_lower_invariant(name))).into_iter().flatten();
-        group.filter(|named| scope.kind.as_deref().is_none_or(|kind| named.kind == kind))
-    }
 }

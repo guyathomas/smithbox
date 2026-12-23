@@ -1,5 +1,7 @@
 use sb_contract::{Changes, DocId, Project, PropertyEdit, Registry, Result};
 use sb_edit::Edit;
+use sb_io::Vector3;
+use sb_maps::query_core::Random;
 use sb_settings::{Localization, Settings};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -10,11 +12,13 @@ use super::delete::{broken_by_deleting, clear_references, delete, describe_refer
 use super::duplicate::{duplicate, DuplicateOptions};
 use super::fields::{copy_array, edit_property, edited, set_groups, NewGroups};
 use super::order::{reorder, Direction};
-use super::places::placed_objects;
-use super::references::{references_to, Reference};
 use super::relocate::{broken_by_moving, move_objects, MoveOptions};
 use super::rename::{rename_after_models, rename_all};
+use super::replicate::{replicate, ReplicateOptions};
 use super::step::MapStep;
+use super::transforms::{apply_saved, Saved};
+use super::{atlas_commands, clipboard};
+use crate::entities::FieldUse;
 use crate::session::{EntityData, EntityKind, MapSession};
 
 /// All edits answer null when there was nothing to change.
@@ -30,12 +34,33 @@ pub fn register(r: &mut Registry) {
         run(project, |project| delete(project, &args.objects, args.clear_references))
     });
     r.edit("map/object/duplicate", |project, args: Duplicate| {
-        let options = DuplicateOptions { map: args.map, node: args.node, at_end: args.at_end };
-        run(project, |project| Ok(duplicate(project, &args.objects, &options)?.map(|copies| copies.step)))
+        run(project, |project| {
+            let settings = project.shared.get::<Settings>();
+            let options = DuplicateOptions::from_settings(&settings, args.map);
+            let options = DuplicateOptions { node: args.node, group: args.group, ..options };
+            Ok(duplicate(project, &args.objects, &options, &mut Random::new())?.map(|copies| copies.step))
+        })
+    });
+    r.edit("map/object/replicate", |project, args: OfObjects| {
+        run(project, |project| {
+            let options = ReplicateOptions::from_settings(&project.shared.get::<Settings>());
+            Ok(replicate(project, &args.objects, &options, &mut Random::new())?.map(|copies| copies.step))
+        })
     });
     r.edit("map/object/move", |project, args: MoveObjects| {
-        let options = MoveOptions { map: args.map, node: args.node, clear_references: args.clear_references };
-        run(project, |project| move_objects(project, &args.objects, &options))
+        run(project, |project| {
+            let settings = project.shared.get::<Settings>();
+            let options = MoveOptions {
+                map: args.map,
+                node: args.node,
+                clear_references: args.clear_references,
+                keep_world: settings.map_editor.MapEditor_Keep_World_Position_Across_Maps,
+            };
+            move_objects(project, &args.objects, &options)
+        })
+    });
+    r.edit("map/object/apply-saved", |project, args: ApplySaved| {
+        run(project, |project| apply_saved(project, &args.objects, args.value))
     });
     r.edit("map/object/reorder", |project, args: Reorder| {
         run(project, |project| reorder(project, &args.objects, args.direction))
@@ -53,15 +78,9 @@ pub fn register(r: &mut Registry) {
     r.edit("map/object/rename-after-model", |project, args: OfObjects| {
         run(project, |project| rename_after_models(project, &args.objects, follows(project)))
     });
-    r.query("map/object/references", |project, args: OfObjects| {
-        let session: &MapSession = project.parts.get()?;
-        let mut found = Vec::new();
-        for (map, objects) in super::delete::by_map(session, &placed_objects(session, &args.objects)?)? {
-            found.extend(references_to(map, &objects));
-        }
-        Ok(References::of(session, found, None))
-    });
     r.query("map/object/broken-references", broken_references);
+    clipboard::register(r);
+    atlas_commands::register(r);
 
     r.edit("map/field/edit", |project, args: EditField| {
         project.take_back()?;
@@ -113,6 +132,13 @@ pub struct Classes {
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
+pub struct ApplySaved {
+    pub objects: Vec<u32>,
+    /// Which of the values in the settings.
+    pub value: Saved,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
 pub struct Create {
     pub map: DocId,
     /// `Part`, `Region` or `Event`.
@@ -121,6 +147,8 @@ pub struct Create {
     pub class: String,
     /// Values that differ from those of a new object, such as the model of a part, which it is named after.
     pub fields: Vec<PropertyEdit>,
+    /// Where the user places things in the viewport. Null without one.
+    pub at: Option<[f32; 3]>,
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -131,16 +159,16 @@ pub struct Delete {
     pub clear_references: bool,
 }
 
+/// The rest is in the settings of the Duplicate tool.
 #[derive(Debug, Clone, Deserialize, TS)]
-#[serde(rename_all = "camelCase")]
 pub struct Duplicate {
     pub objects: Vec<u32>,
     /// Null for the map that each is in.
     pub map: Option<DocId>,
     /// The node of the light file that lights go to. Another map needs it for them.
     pub node: Option<u32>,
-    /// Behind the others of their class, instead of right behind the originals.
-    pub at_end: bool,
+    /// Makes a selection group of the copies.
+    pub group: bool,
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -184,22 +212,9 @@ pub struct BrokenBy {
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 pub struct References {
-    pub references: Vec<ReferenceInfo>,
-    /// Whether to empty them too, to ask the user. Null when there are none, and for what isn't about to happen.
+    pub references: Vec<FieldUse>,
+    /// Whether to empty them too, to ask the user. Null when there are none.
     pub question: Option<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, TS)]
-#[serde(rename_all = "camelCase")]
-pub struct ReferenceInfo {
-    /// The object that has the field.
-    pub referrer: u32,
-    pub referrer_name: String,
-    /// `PartNames[2]`
-    pub path: String,
-    /// What the field holds.
-    pub text: String,
-    pub target: u32,
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -243,24 +258,11 @@ pub struct FieldOf {
     pub path: String,
 }
 
-impl References {
-    fn of(session: &MapSession, references: Vec<Reference>, question: Option<String>) -> Self {
-        let info = |reference: Reference| ReferenceInfo {
-            referrer: reference.referrer,
-            referrer_name: session
-                .map_of(reference.referrer)
-                .map(|map| map.name_of(reference.referrer).into_owned())
-                .unwrap_or_default(),
-            path: reference.path.to_string(),
-            text: reference.text,
-            target: reference.target,
-        };
-        Self { references: references.into_iter().map(info).collect(), question }
-    }
-}
-
 /// Makes a step and does it. A live value is taken back first, or the step would keep it as the old one.
-fn run(project: &mut Project, make: impl FnOnce(&Project) -> Result<Option<MapStep>>) -> Result<Option<Changes>> {
+pub(super) fn run(
+    project: &mut Project,
+    make: impl FnOnce(&Project) -> Result<Option<MapStep>>,
+) -> Result<Option<Changes>> {
     project.take_back()?;
     make(project)?.map(|step| step.run(project)).transpose()
 }
@@ -282,7 +284,8 @@ fn create_object(project: &mut Project, args: Create) -> Result<Option<Changes>>
                 }
             }
         }
-        Ok(create(project, args.map, object, fields, None)?.map(|added| added.step))
+        let at = args.at.map(|[x, y, z]| Vector3::new(x, y, z));
+        Ok(create(project, args.map, object, fields, None, at)?.map(|added| added.step))
     })
 }
 
@@ -307,5 +310,5 @@ fn broken_references(project: &Project, args: BrokenBy) -> Result<References> {
     let words = project.shared.get::<Localization>();
     let question = || words.format(key, &[&broken.len(), &describe_references(session, &broken)]);
     let question = (!broken.is_empty()).then(question);
-    Ok(References::of(session, broken, question))
+    Ok(References { references: broken.into_iter().map(FieldUse::from).collect(), question })
 }

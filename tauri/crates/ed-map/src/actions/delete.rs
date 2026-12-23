@@ -5,9 +5,9 @@ use sb_fields::{FieldPath, Value};
 use sb_settings::Localization;
 
 use super::places::{check_own, placed_objects};
-use super::references::{references_to, Reference};
 use super::step::{Change, MapStep};
 use super::texts;
+use crate::entities::{references_to, Use};
 use crate::session::{EntityData, MapSession, OpenMap};
 
 /// Deletes objects with everything under them (`EntDeleteAction`), also of several maps. `None` when none of them can
@@ -38,14 +38,14 @@ pub fn delete(project: &Project, objects: &[u32], clear_references: bool) -> Res
 }
 
 /// The references that mean something no longer when these objects are deleted.
-pub fn broken_by_deleting(session: &MapSession, objects: &[u32]) -> Result<Vec<Reference>> {
+pub fn broken_by_deleting(session: &MapSession, objects: &[u32]) -> Result<Vec<Use>> {
     let objects = placed_objects(session, objects)?;
     let deleted: HashSet<_> = objects.iter().copied().collect();
     let mut broken = Vec::new();
     for (map, objects) in by_map(session, &objects)? {
         broken.extend(references_to(map, &objects));
     }
-    broken.retain(|reference| !deleted.contains(&reference.referrer));
+    broken.retain(|reference| !deleted.contains(&reference.object));
     Ok(broken)
 }
 
@@ -58,10 +58,10 @@ pub fn clear_references(project: &Project, references: &[(u32, FieldPath)]) -> R
 }
 
 /// The references for a question to the user, one in a line: `c1000_0000.CollisionName → h000100`.
-pub fn describe_references(session: &MapSession, references: &[Reference]) -> String {
+pub fn describe_references(session: &MapSession, references: &[Use]) -> String {
     const MAX_LINES: usize = 10;
-    let name = |id: u32| session.map_of(id).map(|map| map.name_of(id)).unwrap_or_default();
-    let line = |Reference { referrer, path, text, .. }: &Reference| format!("{}.{path} → {text}", name(*referrer));
+    let name_of = |id: u32| session.map_of(id).map(|map| map.name_of(id)).unwrap_or_default();
+    let line = |Use { object, path, name, .. }: &Use| format!("{}.{path} → {name}", name_of(*object));
     let mut lines: Vec<_> = references.iter().take(MAX_LINES).map(line).collect();
     if references.len() > MAX_LINES {
         lines.push(format!("… (+{})", references.len() - MAX_LINES));
@@ -73,7 +73,7 @@ pub fn describe_references(session: &MapSession, references: &[Reference]) -> St
 pub(super) fn with_cleared(
     project: &Project,
     view: u32,
-    references: &[Reference],
+    references: &[Use],
     mut changes: Vec<Change>,
     name: String,
 ) -> Option<MapStep> {
@@ -82,7 +82,7 @@ pub(super) fn with_cleared(
     }
     let name = texts::with_more(project, &cleared_name(project, references.len()), 1);
     // At the end, because objects that move are put in with what they had before
-    changes.extend(references.iter().map(|reference| cleared(reference.referrer, &reference.path)));
+    changes.extend(references.iter().map(|reference| cleared(reference.object, &reference.path)));
     MapStep::new(view, changes, name)
 }
 

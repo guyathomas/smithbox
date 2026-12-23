@@ -3,7 +3,7 @@ use sb_io::{Matrix4x4, Quaternion, Vector3};
 const PI: f32 = std::f32::consts::PI;
 /// As the C# has them: `180f / Pi` is one bit off `f32::to_degrees`.
 pub(super) const DEGREES: f32 = 180.0 / PI;
-const RADIANS: f32 = PI / 180.0;
+pub(super) const RADIANS: f32 = PI / 180.0;
 
 /// Where an object is, turned and scaled (`Transform`), relative to its parents unless something else is said.
 #[derive(Debug, Clone, Copy, PartialEq)]

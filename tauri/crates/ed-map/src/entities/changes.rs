@@ -1,8 +1,8 @@
 use sb_contract::Result;
-use sb_fields::{FieldPath, Step, Value};
+use sb_fields::{FieldPath, Object, Step, Value};
 use sb_io::{Matrix4x4, Quaternion, Vector3};
 
-use super::placement::{Layout, LimitEdge, Places};
+use super::placement::{vector_at, Layout, LimitEdge, Places};
 use super::{rows, transform, Transform};
 use crate::session::{EntityData, EntityKind, NewValue};
 
@@ -32,15 +32,8 @@ impl Places<'_> {
                 return Ok(edge_changes(id, &edge, to, with_scale));
             }
         }
-        let layout = Layout::of(object);
-        let ty = object.object_type();
-        let changes = [
-            layout.position.map(|index| (index, to.position)),
-            layout.rotation.map(|rotation| (rotation.index, rotation.write(to))),
-            layout.scale.filter(|_| with_scale).map(|index| (index, to.scale)),
-        ];
-        let field = |(index, vector): (usize, Vector3)| Some(value(id, &ty.fields.get(index)?.name, vector.into()));
-        Ok(changes.into_iter().flatten().filter_map(field).collect())
+        let of_object = |(path, value)| NewValue { object: id, path, value };
+        Ok(transform_values(object, to, with_scale).into_iter().map(of_object).collect())
     }
 
     fn row_changes(&self, id: u32, row: u32, location: Option<u32>, to: &Transform) -> Vec<NewValue> {
@@ -92,6 +85,30 @@ impl Places<'_> {
         let index = Layout::of(object).position?;
         Some(object.object_type().fields.get(index)?.name.to_string())
     }
+}
+
+/// The fields that put an object where the transform says, when it has them, also before it is in a map.
+pub(crate) fn transform_values(object: &dyn Object, to: &Transform, with_scale: bool) -> Vec<(FieldPath, Value)> {
+    let layout = Layout::of(object);
+    let values = [
+        layout.position.map(|index| (index, to.position)),
+        layout.rotation.map(|rotation| (rotation.index, rotation.write(to))),
+        layout.scale.filter(|_| with_scale).map(|index| (index, to.scale)),
+    ];
+    let ty = object.object_type();
+    let field = |(index, vector): (usize, Vector3)| {
+        let name = ty.fields.get(index)?.name.to_string();
+        Some((FieldPath::from(vec![Step::Field(name)]), vector.into()))
+    };
+    values.into_iter().flatten().filter_map(field).collect()
+}
+
+/// Adds degrees to the rotation of an object, for each axis. `None` when it has none.
+pub(crate) fn turned_by(object: &dyn Object, degrees: Vector3) -> Option<(FieldPath, Value)> {
+    let rotation = Layout::of(object).rotation?;
+    let turn = if rotation.radians { degrees * transform::RADIANS } else { degrees };
+    let name = object.object_type().fields.get(rotation.index)?.name.to_string();
+    Some((vec![Step::Field(name)].into(), (vector_at(object, rotation.index) + turn).into()))
 }
 
 /// The ends follow the position and the turn around Y, and with the scale also the length and the height. An end that

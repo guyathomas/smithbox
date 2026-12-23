@@ -3,11 +3,14 @@ use std::collections::HashSet;
 use sb_contract::{Action, ChangedIds, Changes, Description, DocId, HistoryId, Project, Result, Reveal};
 use sb_edit::Edit;
 use sb_fields::{FieldPath, Value};
-use sb_maps::meta::MapData;
+use sb_io::{Matrix4x4, Vector3};
+use sb_maps::meta::{MapData, MapGroupEntry, RenamedInGroup};
 
+use super::light_atlas::AtlasParts;
 use super::lists::ChangedLists;
-use super::references::Meanings;
-use crate::session::{history, EntityData, MapSession, MapViews, OpenMap, Placed, EDITOR};
+use super::meanings::Meanings;
+use super::transforms;
+use crate::session::{history, EntityData, MapSession, MapViews, NewValue, OpenMap, Placed, EDITOR};
 
 /// One undoable edit of the open maps. The functions of [`actions`](super) make it, and [`run`](Self::run) does it.
 /// Make it right before: it keeps what the maps hold now.
@@ -19,8 +22,28 @@ pub struct MapStep {
     /// The objects that are selected after doing it. `None` leaves the selection.
     select_done: Option<Vec<u32>>,
     select_undone: Option<Vec<u32>>,
-    /// Until it was done once.
-    references: Option<KeptReferences>,
+    /// Until it was done once. Then what follows is among the changes.
+    follow: Option<Follow>,
+}
+
+/// What follows from the changes of a step, beside the entries in the light atlases. It is worked out once they are
+/// done.
+#[derive(Default)]
+struct Follow {
+    /// The references of the maps have to mean the same objects afterwards as before, but not those to these objects.
+    references: Option<HashSet<u32>>,
+    placements: Vec<Placement>,
+}
+
+/// Where objects go that came into another map, or that are new.
+#[derive(Debug, Clone)]
+pub(super) enum Placement {
+    /// They stay where they were in the world. Each comes with the world matrix that its parents had.
+    InWorld(Vec<(u32, Matrix4x4)>),
+    /// The middle of their positions comes to a point in the world, and they stay as they are to each other.
+    Around { objects: Vec<u32>, point: Vector3 },
+    /// One goes to a point in the world.
+    At { object: u32, point: Vector3 },
 }
 
 /// Something that changes and can be put back: doing it gives its opposite.
@@ -64,18 +87,26 @@ pub(super) enum Change {
         object: String,
         name: String,
     },
-    /// The name of an object in the groups that the user made.
-    NameInGroups {
+    /// The names of objects in the groups that the user made, all of a step at once.
+    NamesInGroups {
         map: String,
-        old: String,
-        new: String,
+        names: Vec<RenamedInGroup>,
+    },
+    /// A new group for the user.
+    AddGroup {
+        map: String,
+        group: MapGroupEntry,
+    },
+    RemoveGroup {
+        map: String,
+        guid: String,
     },
 }
 
-/// The references of the maps have to mean the same objects afterwards as before.
-struct KeptReferences {
-    /// But not those to these objects.
-    except: HashSet<u32>,
+impl From<NewValue> for Change {
+    fn from(NewValue { object, path, value }: NewValue) -> Self {
+        Self::Set { object, path, value }
+    }
 }
 
 /// What a change touched.
@@ -90,8 +121,15 @@ impl MapStep {
     /// `None` without changes: then there is nothing to undo.
     pub(super) fn new(view: u32, changes: Vec<Change>, name: String) -> Option<Self> {
         let description = Description::new(name);
-        let step = Self { changes, view, description, select_done: None, select_undone: None, references: None };
+        let follow = Some(Follow::default());
+        let step = Self { changes, view, description, select_done: None, select_undone: None, follow };
         (!step.changes.is_empty()).then_some(step)
+    }
+
+    /// Does more changes after those it has.
+    pub(super) fn with_more(mut self, changes: impl IntoIterator<Item = Change>) -> Self {
+        self.changes.extend(changes);
+        self
     }
 
     /// Selects these objects after doing it, and those after undoing it.
@@ -108,7 +146,17 @@ impl MapStep {
     /// Gives a reference another name or number if it would mean another object afterwards, or none. This is how
     /// references follow a new name. Those to the objects in `except` stay as they are.
     pub(super) fn keeping_references(mut self, except: impl IntoIterator<Item = u32>) -> Self {
-        self.references = Some(KeptReferences { except: except.into_iter().collect() });
+        if let Some(follow) = &mut self.follow {
+            follow.references = Some(except.into_iter().collect());
+        }
+        self
+    }
+
+    /// Puts objects in their places at the end.
+    pub(super) fn placing(mut self, placement: Placement) -> Self {
+        if let Some(follow) = &mut self.follow {
+            follow.placements.push(placement);
+        }
         self
     }
 
@@ -140,28 +188,23 @@ impl MapStep {
     /// Does all changes, last one first when they are undone, and keeps their opposites in the same places. After an
     /// error everything is as before.
     fn swap(&mut self, project: &mut Project, is_undo: bool) -> Result<Changes> {
-        let kept = self.references.take_if(|_| !is_undo);
-        let meanings = match &kept {
-            Some(_) => Some(Meanings::of(project.parts.get::<MapSession>()?, &self.changes)?),
-            None => None,
+        let follow = self.follow.as_ref().filter(|_| !is_undo);
+        let mut doing =
+            Doing { project, opposites: Vec::with_capacity(self.changes.len()), touched: Touched::default() };
+        let result = match follow {
+            Some(follow) => doing.do_first(&self.changes, follow),
+            None if is_undo => doing.do_all(self.changes.iter().rev()),
+            None => doing.do_all(&self.changes),
         };
-        let mut touched = Touched::default();
-        let changes: Box<dyn Iterator<Item = &Change>> =
-            if is_undo { Box::new(self.changes.iter().rev()) } else { Box::new(self.changes.iter()) };
-        let result = do_all(project, changes, Vec::new(), &mut touched).and_then(|opposites| {
-            let (Some(kept), Some(meanings)) = (&kept, meanings) else { return Ok(opposites) };
-            let lost = meanings.lost(project.parts.get::<MapSession>()?, &kept.except);
-            do_all(project, lost.iter(), opposites, &mut touched)
-        });
-        let mut opposites = match result {
-            Ok(opposites) => opposites,
-            Err(error) => {
-                self.references = kept;
-                return Err(error);
-            }
-        };
+        if let Err(error) = result {
+            doing.take_back();
+            return Err(error);
+        }
+        let Doing { project, mut opposites, touched } = doing;
         if is_undo {
             opposites.reverse();
+        } else {
+            self.follow = None;
         }
         self.changes = opposites;
 
@@ -191,27 +234,52 @@ impl Action for MapStep {
     }
 }
 
-/// Does changes after others, whose opposites these are, and adds their opposites. When one fails, all are undone.
-fn do_all<'a>(
-    project: &mut Project,
-    changes: impl Iterator<Item = &'a Change>,
-    mut opposites: Vec<Change>,
-    touched: &mut Touched,
-) -> Result<Vec<Change>> {
-    for change in changes {
-        match change.clone().run(project, touched) {
-            Ok(opposite) => opposites.push(opposite),
-            Err(error) => {
-                for opposite in opposites.into_iter().rev() {
-                    if let Err(error) = opposite.run(project, touched) {
-                        tracing::error!("A failed edit of a map couldn't be taken back: {error}");
-                    }
-                }
-                return Err(error);
+/// Changes that are done one after the other, until one fails.
+struct Doing<'a> {
+    project: &'a mut Project,
+    /// Of those that were done.
+    opposites: Vec<Change>,
+    touched: Touched,
+}
+
+impl Doing<'_> {
+    fn do_all<'c>(&mut self, changes: impl IntoIterator<Item = &'c Change>) -> Result<()> {
+        for change in changes {
+            let opposite = change.clone().run(self.project, &mut self.touched)?;
+            self.opposites.push(opposite);
+        }
+        Ok(())
+    }
+
+    /// With what follows from the changes.
+    fn do_first(&mut self, changes: &[Change], follow: &Follow) -> Result<()> {
+        let session = self.project.parts.get::<MapSession>()?;
+        let meanings = follow.references.as_ref().map(|_| Meanings::of(session, changes)).transpose()?;
+        let parts = AtlasParts::of(session, changes);
+        self.do_all(changes)?;
+        if let (Some(meanings), Some(except)) = (meanings, &follow.references) {
+            let lost = meanings.lost(self.project.parts.get()?, except);
+            self.do_all(&lost)?;
+        }
+        if let Some(parts) = parts {
+            let entries = parts.changes(self.project)?;
+            self.do_all(&entries)?;
+        }
+        for placement in &follow.placements {
+            let values = transforms::placed(self.project, placement)?;
+            self.do_all(&values.into_iter().map(Change::from).collect::<Vec<_>>())?;
+        }
+        Ok(())
+    }
+
+    fn take_back(self) {
+        let mut touched = self.touched;
+        for opposite in self.opposites.into_iter().rev() {
+            if let Err(error) = opposite.run(self.project, &mut touched) {
+                tracing::error!("A failed edit of a map couldn't be taken back: {error}");
             }
         }
     }
-    Ok(opposites)
 }
 
 impl Change {
@@ -274,13 +342,29 @@ impl Change {
                 }
                 Self::CommunityName { map, object, name: old }
             }
-            Self::NameInGroups { map, old, new } => {
+            Self::NamesInGroups { map, names } => {
+                let mut back = Vec::new();
                 if let Ok(data) = project.parts.get_mut::<MapData>() {
-                    if data.groups.rename_object(&map, &old, &new) {
-                        project.parts.get_or_default::<ChangedLists>().groups = true;
-                    }
+                    back = data.groups.rename(&map, names);
+                    project.parts.get_or_default::<ChangedLists>().groups = true;
                 }
-                Self::NameInGroups { map, old: new, new: old }
+                Self::NamesInGroups { map, names: back }
+            }
+            Self::AddGroup { map, group } => {
+                let guid = group.guid.clone();
+                let data = project.parts.get_mut::<MapData>()?;
+                data.groups.add(&map, group);
+                project.parts.get_or_default::<ChangedLists>().groups = true;
+                Self::RemoveGroup { map, guid }
+            }
+            Self::RemoveGroup { map, guid } => {
+                let group = project.parts.get_mut::<MapData>()?.groups.remove(&map, &guid);
+                project.parts.get_or_default::<ChangedLists>().groups = true;
+                match group {
+                    Some(group) => Self::AddGroup { map, group },
+                    // The user deleted it since
+                    None => Self::RemoveGroup { map, guid },
+                }
             }
         })
     }

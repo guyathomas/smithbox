@@ -8,7 +8,7 @@ use sb_fields::{FieldPath, Value};
 use sb_maps::read::MapEntry;
 
 use super::names::UsedNames;
-use super::references::{Names, ReferenceFields, Scope};
+use crate::entities::{visit_references, Scope, Targets};
 use crate::session::{EntityKind, OpenMap};
 
 /// Renames an entry with all references to it (`MsbUtils.RenameWithRefs`).
@@ -41,11 +41,11 @@ pub fn make_entries_unique(entries: &mut [Arc<dyn MapEntry>], map: &OpenMap) -> 
 
 /// Empties the references of an entry that mean none of these (`StripMsbReference`).
 pub fn strip_references(entry: &mut Arc<dyn MapEntry>, kept: &[Arc<dyn MapEntry>]) -> Result<()> {
-    let names = names_of(kept);
+    let targets = targets_in(kept);
     let mut lost = Vec::new();
-    ReferenceFields::default().visit(entry.as_ref(), &mut |path, scope, text| {
-        if names.find(scope, text).is_none() {
-            lost.push((path(), Value::Null));
+    visit_references(entry.as_ref(), &mut |path, scope, name| {
+        if targets.find(scope, name).is_none() {
+            lost.push((path.to_vec().into(), Value::Null));
         }
     });
     set_all(entry, lost)
@@ -56,7 +56,7 @@ struct Meant {
     index: usize,
     path: FieldPath,
     scope: Scope,
-    text: String,
+    name: String,
     target: usize,
 }
 
@@ -64,13 +64,13 @@ fn rename_all(entries: &mut [Arc<dyn MapEntry>], names: &HashMap<usize, String>)
     if names.is_empty() {
         return Ok(());
     }
-    let before = names_of(entries);
+    let before = targets_in(entries);
     let mut meant = Vec::new();
-    let mut fields = ReferenceFields::default();
     for (index, entry) in entries.iter().enumerate() {
-        fields.visit(entry.as_ref(), &mut |path, scope, text| {
-            if let Some(target) = before.find(scope, text) {
-                meant.push(Meant { index, path: path(), scope: scope.clone(), text: text.to_owned(), target });
+        visit_references(entry.as_ref(), &mut |path, scope, name| {
+            if let Some(target) = before.find(scope, name) {
+                let (path, scope, name) = (path.to_vec().into(), scope.clone(), name.to_owned());
+                meant.push(Meant { index, path, scope, name, target });
             }
         });
     }
@@ -79,19 +79,18 @@ fn rename_all(entries: &mut [Arc<dyn MapEntry>], names: &HashMap<usize, String>)
             set_all(entry, vec![("Name".parse()?, Value::String(name.clone()))])?;
         }
     }
-    let after = names_of(entries);
-    for Meant { index, path, scope, text: old, target } in meant {
-        let text = entries.get(target).and_then(|entry| after.text_for(&scope, target, entry.name()));
-        if let (Some(entry), Some(text)) = (entries.get_mut(index), text.filter(|text| *text != old)) {
-            set_all(entry, vec![(path, Value::String(text))])?;
+    let after = targets_in(entries);
+    for Meant { index, path, scope, name: old, target } in meant {
+        let name = entries.get(target).and_then(|entry| after.text_for(&scope, target, entry.name()));
+        if let (Some(entry), Some(name)) = (entries.get_mut(index), name.filter(|name| *name != old)) {
+            set_all(entry, vec![(path, Value::String(name))])?;
         }
     }
     Ok(())
 }
 
-fn names_of(entries: &[Arc<dyn MapEntry>]) -> Names<usize> {
-    let kind = |entry: &dyn MapEntry| EntityKind::of(entry).unwrap_or(EntityKind::Models);
-    Names::new(entries.iter().enumerate().map(|(index, entry)| (index, kind(entry.as_ref()), entry.as_ref())))
+fn targets_in(entries: &[Arc<dyn MapEntry>]) -> Targets<usize> {
+    Targets::new(entries.iter().enumerate().map(|(index, entry)| (index, entry.as_ref())))
 }
 
 fn set_all(entry: &mut Arc<dyn MapEntry>, values: Vec<(FieldPath, Value)>) -> Result<()> {

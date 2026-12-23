@@ -1,5 +1,6 @@
 use std::collections::{HashMap, HashSet};
 
+use sb_fields::Value;
 use sb_io::encoding::to_lower_invariant;
 use sb_maps::read::MapFile;
 
@@ -102,6 +103,17 @@ fn split_digits(name: &str) -> Option<(&str, usize, u32)> {
     let digits = name.get(base.len()..)?;
     let is_counted = base.ends_with('_') && (1..=MAX_DIGITS).contains(&digits.len());
     Some((base, digits.len(), digits.parse().ok().filter(|_| is_counted)?))
+}
+
+/// The model of a part. `None` without one, and for what is no part.
+pub(super) fn model_of(map: &OpenMap, object: u32) -> Option<String> {
+    if map.entity(object).ok()?.kind() != EntityKind::Part {
+        return None;
+    }
+    match map.value(object, "ModelName").ok()? {
+        Value::String(model) if !model.is_empty() => Some(model),
+        _ => None,
+    }
 }
 
 /// The other objects that have a name already, in the list of an object. None for an empty name.

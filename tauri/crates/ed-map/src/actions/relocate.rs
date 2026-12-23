@@ -6,9 +6,9 @@ use sb_settings::Localization;
 use super::delete::{by_map, with_cleared};
 use super::names::UsedNames;
 use super::places::{check_own, home_for, placed_objects, Place, Placing};
-use super::references::{references_from, references_to, Reference};
-use super::step::{Change, MapStep};
+use super::step::{Change, MapStep, Placement};
 use super::texts;
+use crate::entities::{references_from, references_to, Places, Use};
 use crate::session::{EntityKind, MapSession, OpenMap};
 
 /// Where objects go.
@@ -21,13 +21,13 @@ pub struct MoveOptions {
     /// Empties the references between the objects and those that stay, in both directions. They mean nothing otherwise,
     /// or something else in the other map. [`broken_by_moving`] has them, to ask the user first.
     pub clear_references: bool,
+    /// In another map they stay where they are in the world. Otherwise they keep their positions, which mean another
+    /// place in a map with another offset.
+    pub keep_world: bool,
 }
 
 /// Moves objects to the end of a map (`EntMoveAction`, `MoveToMapAction`). They keep their ids, and are selected after
 /// it and after an undo. Refused when a name is taken in the list where the object goes. `None` when none can be moved.
-///
-/// They keep their positions, which mean another place in a map with another offset. What corrects that runs after the
-/// step in the same [`group`](sb_edit::Edit::group), with the transforms of the parents from before.
 pub fn move_objects(project: &Project, objects: &[u32], options: &MoveOptions) -> Result<Option<MapStep>> {
     let session: &MapSession = project.parts.get()?;
     let objects = placed_objects(session, objects)?;
@@ -38,11 +38,15 @@ pub fn move_objects(project: &Project, objects: &[u32], options: &MoveOptions) -
     }
 
     let mut placings: Vec<Placing> = Vec::new();
+    let mut frames = Vec::new();
     for object in &objects {
         let map = session.map_of(*object)?;
         let entity = map.entity(*object)?;
         check_own(entity)?;
         let target = options.map.map_or(Ok(map), |target| session.map(target))?;
+        if options.keep_world && target.id() != map.id() {
+            frames.push((*object, Places::of(project, map).parent_world(*object)?));
+        }
         let node = options.node.filter(|_| entity.kind() == EntityKind::Light);
         let parent = match entity.parent() {
             Some(parent) if options.map.is_none() && node.is_none() => parent,
@@ -78,7 +82,8 @@ pub fn move_objects(project: &Project, objects: &[u32], options: &MoveOptions) -
         None => texts::about(project, "MAP_History_Move", &objects)?,
     };
     let step = with_cleared(project, session.map_of(*first)?.view(), &cleared, changes, name);
-    Ok(step.map(|step| step.selecting(objects.clone(), objects).keeping_references([])))
+    let finish = |step: MapStep| step.selecting(objects.clone(), objects).keeping_references([]);
+    Ok(step.map(|step| finish(step).placing(Placement::InWorld(frames))))
 }
 
 /// Puts an object at the end, with everything under it.
@@ -92,12 +97,12 @@ fn place(placing: &mut Placing, map: &OpenMap, object: u32, parent: u32) -> Resu
 }
 
 /// The references that don't mean the same when objects go to another map: those between them and what stays.
-pub fn broken_by_moving(session: &MapSession, objects: &[u32], target: DocId) -> Result<Vec<Reference>> {
+pub fn broken_by_moving(session: &MapSession, objects: &[u32], target: DocId) -> Result<Vec<Use>> {
     let objects = placed_objects(session, objects)?;
     let moved: HashSet<_> = objects.iter().copied().collect();
     let mut broken = Vec::new();
     for (map, objects) in by_map(session, &objects)?.into_iter().filter(|(map, _)| map.id() != target) {
-        let to = references_to(map, &objects).into_iter().filter(|reference| !moved.contains(&reference.referrer));
+        let to = references_to(map, &objects).into_iter().filter(|reference| !moved.contains(&reference.object));
         let from = references_from(map, &objects).into_iter().filter(|reference| !moved.contains(&reference.target));
         broken.extend(to.chain(from));
     }
