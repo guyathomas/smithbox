@@ -3,15 +3,16 @@
 
 mod support;
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::ffi::OsString;
 use std::io::{BufRead, BufReader, Read, Write};
+use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering::SeqCst};
 use std::sync::mpsc::{channel, Receiver};
 use std::sync::Arc;
 use std::time::Duration;
-use std::{fs, thread};
+use std::{env, fs, thread};
 
 use sb_contract::*;
 use sb_core::app_host::{log, Projects};
@@ -1196,8 +1197,55 @@ fn capture_in(folder: &TempFolder, arguments: &[&str]) -> Option<u8> {
     capture(arguments, "3.0.0", |shared| Host::new(shared, registry(|_| {})))
 }
 
+/// What is in a folder.
+fn tree(folder: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
+    let entries = fs::read_dir(folder).unwrap().map(|entry| entry.unwrap().path());
+    entries
+        .flat_map(
+            |path| if path.is_dir() { tree(&path) } else { BTreeMap::from([(path.clone(), fs::read(path).unwrap())]) },
+        )
+        .collect()
+}
+
+/// For the capture mode in a process of its own: whether the settings that it finds want loose files.
+const CHILD: &str = "MCP_HOST_CAPTURE";
+
+/// A user whose settings are read, but in whose folder nothing changes.
 #[test]
 fn the_capture_mode() {
+    if let Ok(prefers_loose) = env::var(CHILD) {
+        return the_capture_mode_of_a_user(prefers_loose == "true");
+    }
+    let user = TempFolder::new();
+    let smithbox =
+        user.0.join(if cfg!(target_os = "macos") { "Library/Application Support/Smithbox" } else { "Smithbox" });
+    let write = |name: &str, text: &str| {
+        let path = smithbox.join(name);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    };
+    let run = |prefers_loose: bool| {
+        let before = tree(&user.0);
+        let output = Command::new(env::current_exe().unwrap())
+            .args(["the_capture_mode", "--exact", "--nocapture"])
+            .envs(["LOCALAPPDATA", "XDG_DATA_HOME", "HOME"].map(|name| (name, &user.0)))
+            .env(CHILD, prefers_loose.to_string())
+            .env_remove("SMITHBOX_APP_DATA")
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+        assert_eq!(tree(&user.0), before);
+    };
+    // Only Smithbox 2 was used so far
+    write("Projects/a.json", "{}");
+    write("Configuration/Configuration.json", r#"{"Project_VFS_Prefer_Loose_Files": true}"#);
+    run(true);
+    // Version 3 has settings that are damaged
+    write("v3/Configuration/Configuration.json", "{");
+    run(false);
+}
+
+fn the_capture_mode_of_a_user(prefers_loose: bool) {
     let folder = TempFolder::with_files();
     // The game's own files, as nobody changed them
     let game = folder.0.join("game");
@@ -1222,6 +1270,8 @@ fn the_capture_mode() {
         );
         let allowed = ["allowEdits", "allowSaving", "allowFileAccess"].map(|key| status[key] == true);
         assert_eq!(allowed, [true, false, false]);
+        let info = session.value("get_project_info", json!({}));
+        assert_eq!(info["settings"]["preferLooseFiles"], prefers_loose);
 
         let row = json!({ "editor": "params", "file": "Bullet", "item": "100" });
         assert_eq!(session.value("compare_vanilla", row)["status"], "unchanged");
@@ -1233,6 +1283,8 @@ fn the_capture_mode() {
     assert!(!is_reachable(port));
     let log = fs::read_to_string(folder.0.join("capture/mcp-capture.log")).unwrap();
     assert!(log.contains("SDT: ready in 00:0") && log.trim_end().ends_with("Done"), "{log}");
+    // Also for a crash log
+    assert_eq!(sb_settings::AppData::root(), folder.0.join("capture/.app"));
 }
 
 #[test]

@@ -4,6 +4,7 @@
 //! `--mcp-capture <GAME> --game-data <file> [--mcp-port <port>] [--mcp-root <folder>] [--mcp-idle-minutes <n>]
 //! [--mcp-allow-file-access]`
 
+use std::env;
 use std::ffi::OsString;
 use std::fs::{self, File};
 use std::io::Write;
@@ -17,7 +18,6 @@ use parking_lot::Mutex;
 use sb_contract::{Call, Descriptor, Host, ProjectType, Result, Shared, TaskId, TaskState};
 use sb_core::app_host::{testing, Version};
 use sb_project::project_model::{new_descriptor, Descriptors};
-use sb_settings::Settings;
 use serde_json::json;
 
 use super::catalog::ToolSource;
@@ -27,6 +27,8 @@ use super::tool::{Hints, Tool};
 const PORT: u16 = 22731;
 const IDLE_MINUTES: f64 = 30.0;
 const LOAD_TIMEOUT: Duration = Duration::from_secs(600);
+const APP_DATA: &str = "SMITHBOX_APP_DATA";
+const SETTINGS: &str = "Configuration/Configuration.json";
 
 /// A shared value. The settings of the MCP server don't count while it is active.
 #[derive(Clone, Default)]
@@ -136,7 +138,7 @@ fn parse(arguments: &[String]) -> Option<Result<Options, String>> {
             }
         };
         let root = value("--mcp-root").map(PathBuf::from);
-        let root = root.unwrap_or_else(|| std::env::temp_dir().join("Smithbox MCP Capture"));
+        let root = root.unwrap_or_else(|| env::temp_dir().join("Smithbox MCP Capture"));
         Ok(Options {
             game,
             game_data: value("--game-data").map(PathBuf::from),
@@ -167,8 +169,8 @@ fn say(text: &str) {
 }
 
 /// Runs the capture mode if the command line, `env::args_os().skip(1)`, asks for it, and gives the exit code of the
-/// program at its end. Call it before anything of the user is loaded: it writes no settings and no project list. `host`
-/// makes the host with all commands.
+/// program at its end. Call it before anything of the user is loaded and before other threads run, because it sets
+/// `SMITHBOX_APP_DATA`. `host` makes the host with all commands.
 pub fn capture(
     arguments: impl Iterator<Item = OsString>,
     version: &str,
@@ -218,6 +220,12 @@ fn run(
     progress: &mut Progress,
 ) -> Result<bool> {
     let app_data = options.root.join(".app");
+    // As the user has them. From here on the user's folder isn't touched, not even by a crash log
+    let settings = user_settings().and_then(|file| fs::read(file).ok()).unwrap_or_else(|| b"{}".to_vec());
+    fs::create_dir_all(app_data.join("Configuration"))?;
+    fs::write(app_data.join(SETTINGS), settings)?;
+    env::set_var(APP_DATA, &app_data);
+
     let project = temporary_project(options);
     if let Ok(project) = &project {
         fs::create_dir_all(&project.project_path)?;
@@ -226,10 +234,6 @@ fn run(
     let host = host(Shared::default());
     let shared = &host.shared;
     testing::start_in(&host, &app_data)?;
-    // As the user has them, but whatever is saved goes to the folder of this mode
-    let of_user = Shared::default();
-    sb_settings::load_all(&of_user);
-    shared.update(|settings: &mut Settings| *settings = Settings::clone(&of_user.get()));
     shared.update(|current: &mut Version| current.0 = version.to_owned());
 
     let (sender, shutdown) = channel();
@@ -305,6 +309,29 @@ fn run(
     std::thread::sleep(Duration::from_millis(300));
     server.stop();
     Ok(is_open)
+}
+
+/// Where they are, if there are any. `AppData` isn't asked, because it would copy the folder of Smithbox 2, for good.
+fn user_settings() -> Option<PathBuf> {
+    if let Some(folder) = env::var_os(APP_DATA).filter(|folder| !folder.is_empty()) {
+        return Some(Path::new(&folder).join(SETTINGS));
+    }
+    let smithbox = local_app_data()?.join("Smithbox");
+    // Those of Smithbox 2, as long as version 3 was never started
+    let root = Some(smithbox.join("v3")).filter(|root| root.is_dir()).unwrap_or(smithbox);
+    Some(root.join(SETTINGS))
+}
+
+/// What `AppData` takes for it.
+fn local_app_data() -> Option<PathBuf> {
+    if cfg!(windows) {
+        return env::var_os("LOCALAPPDATA").map(PathBuf::from);
+    }
+    if cfg!(target_os = "macos") {
+        return Some(env::home_dir()?.join("Library/Application Support"));
+    }
+    let folder = env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|folder| folder.is_absolute());
+    folder.or_else(|| Some(env::home_dir()?.join(".local/share")))
 }
 
 fn open(host: &Arc<Host>, guid: &str) -> Result<TaskId> {
