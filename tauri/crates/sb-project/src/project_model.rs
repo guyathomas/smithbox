@@ -97,7 +97,7 @@ impl ProjectModel {
         text: &Text,
         mut on_step: impl FnMut(Step) -> Result<()>,
     ) -> Result<(Self, Vec<Warning>)> {
-        check(descriptor, text)?;
+        Self::check(descriptor, text)?;
         let options = OpenOptions {
             prefer_loose: settings.project.Project_VFS_Prefer_Loose_Files,
             dictionaries: Assets::path("UXM Dictionaries"),
@@ -114,21 +114,22 @@ impl ProjectModel {
         let profile = GameProfile::of(descriptor.project_type);
         Ok((Self { descriptor: descriptor.clone(), files, locator, aliases, profile }, warnings))
     }
-}
 
-/// `ProjectEntry.ValidateForInit`: without the game's folder every vanilla file would seem to be missing.
-fn check(descriptor: &Descriptor, text: &Text) -> Result<()> {
-    if descriptor.project_type == ProjectType::Undefined {
-        return Err(AppError::invalid(text("PROJECT_Setup_Failed_Init_Undefined_Type", &[])));
-    }
-    for (path, key) in [
-        (&descriptor.project_path, "PROJECT_Setup_Failed_Init_Bad_Project_Path"),
-        (&descriptor.data_path, "PROJECT_Setup_Failed_Init_Bad_Data_Path"),
-    ] {
-        if path.trim().is_empty() || !Path::new(path).is_dir() {
-            let error = AppError::from(std::io::Error::from(std::io::ErrorKind::NotFound));
-            return Err(AppError { message: text(key, &[path]), ..error.with_details(path) });
+    /// Whether the project can be opened (`ProjectEntry.ValidateForInit`): without the game's folder every vanilla file
+    /// would seem to be missing.
+    pub fn check(descriptor: &Descriptor, text: &Text) -> Result<()> {
+        if descriptor.project_type == ProjectType::Undefined {
+            return Err(AppError::invalid(text("PROJECT_Setup_Failed_Init_Undefined_Type", &[])));
         }
+        for (path, key) in [
+            (&descriptor.project_path, "PROJECT_Setup_Failed_Init_Bad_Project_Path"),
+            (&descriptor.data_path, "PROJECT_Setup_Failed_Init_Bad_Data_Path"),
+        ] {
+            if path.trim().is_empty() || !Path::new(path).is_dir() {
+                let error = AppError::from(std::io::Error::from(std::io::ErrorKind::NotFound));
+                return Err(AppError { message: text(key, &[path]), ..error.with_details(path) });
+            }
+        }
+        Ok(())
     }
-    Ok(())
 }
