@@ -6919,3 +6919,20 @@ version = "0.100.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b39de7c7fe78858b0144c50c3fc000bab3be17d5e9b85b1053871693c7f7415"
 
+[[package]]
+name = "ed-lua"
+version = "3.0.0"
+dependencies = [
+ "ed-param",
+ "indexmap",
+ "sb-contract",
+ "sb-edit",
+ "sb-lua",
+ "sb-params",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.23",
+]
+

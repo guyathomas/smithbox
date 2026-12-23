@@ -32,7 +32,7 @@ Havok annotations. With the additions above, none of it had to look at the text 
 ## Remaining risks
 
 - No script of a game was available. The scripts compared are made up, or Lua 5.0.2's own test scripts.
-- The calls into the compiler and the decompiler aren't in the code yet. The compiler's branch fits the code in "Left to wire up" from reading it. I compiled neither part.
+- The calls into the compiler and the decompiler came after this check; see "Compiling and decompiling" in the report.
 - Nothing ran on Windows. The culture comparisons depend on the version of ICU .NET finds there, and the stack use can differ. The 8 KB for each level leave about twice what was measured.
 - With a `Get` followed by one of 27 Arabic and other letters, the readable name differs from the C#'s. The comparison showed it once on the final code, in a script that can't be saved in Shift-JIS.
 - The fixtures take 347,550 of the 350,000 bytes, so new cases need others to go. "many uses" was cut from 60 to 35 uses for this. The sort it was there for now has lists of its own.

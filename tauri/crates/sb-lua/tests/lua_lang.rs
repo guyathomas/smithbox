@@ -5,8 +5,8 @@ mod describe;
 
 use describe::{check_names, differences, Fnv};
 use sb_lua::lua_lang::{
-    chars, compile, decompile, parse, shift_jis, structure, tokenize, LuaArgument, LuaMessage, LuaNear, LuaParseResult,
-    LuaReferences, LuaSource,
+    chars, parse, shift_jis, structure, tokenize, LuaArgument, LuaMessage, LuaNear, LuaParseResult, LuaReferences,
+    LuaSource,
 };
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
@@ -129,35 +129,6 @@ fn problems_can_be_localized() {
     let bad = shift_jis::encode("a\n b = \"é\"").unwrap_err();
     let text = texts[shift_jis::LuaUnencodable::KEY];
     assert_eq!(text.replace("{0}", "2").replace("{1}", "7").replace("{2}", "é"), bad.to_string());
-}
-
-/// What the compiler is given, and what is made of the decompiler's text.
-#[test]
-fn text_goes_to_and_from_bytecode() {
-    assert_eq!(compile::compiler_source("x = \"表\" -- 表"), Ok(b"x = \"\x95\x5C\x5C\" -- \x95\x5C".to_vec()));
-    let bad = compile::compiler_source("x = \"表\" y = \"表😀\"").unwrap_err();
-    assert_eq!((bad.line, bad.column, bad.character), (1, 15, '😀'));
-
-    assert!(decompile::is_bytecode(b"\x1bLua"));
-    assert!(decompile::is_bytecode(b"\x1bLuaP\x01"));
-    assert!(!decompile::is_bytecode(b"\x1bLu"));
-    assert!(!decompile::is_bytecode(b"Lua = 1"));
-
-    let text = "local f1_local0 = ai:GetDist(TARGET_ENE_0)\r\nx = 1";
-    assert_eq!(decompile::decompiled_text(text, true), "local targetDist = ai:GetDist(TARGET_ENE_0)\nx = 1");
-    assert_eq!(decompile::decompiled_text(text, false), text.replace('\r', ""));
-    assert_eq!(decompile::decompiled_text("a = 1\r\n-- \r", false), "a = 1\n-- \r");
-    assert!(compile::is_complete(text));
-    assert!(!compile::is_complete("x = "));
-    assert!(!compile::is_complete("-- Warning: block_1 was not used in code generation\nx = 1"));
-
-    // SETGLOBAL of constants 1, 0, 1 and one that isn't there, with other instructions between, and half of one after them
-    let set = |constant: u32| 7 | constant << 6 | 5 << 24;
-    let instructions = [set(1), 1, set(0), 0xFFFF_FFC8, set(1), set(0x3FFFF)];
-    let mut code: Vec<u8> = instructions.iter().flat_map(|i| i.to_le_bytes()).collect();
-    code.extend([7, 0]);
-    let globals: Vec<_> = decompile::set_globals(&code, |i| ["a", "b"].get(i).copied()).collect();
-    assert_eq!(globals, ["b", "a", "b"]);
 }
 
 /// What code that goes through scripts itself needs: the line and text of a part, and .NET's kinds of characters.
