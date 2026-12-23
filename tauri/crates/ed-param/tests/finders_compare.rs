@@ -98,11 +98,11 @@ struct World {
 
 impl World {
     fn new() -> Self {
-        Self::with(&[])
+        Self::with::<&str>(&[])
     }
 
-    /// With these files besides the params.
-    fn with(files: &[(&str, &str)]) -> Self {
+    /// With these files besides the params, or in place of them.
+    fn with<T: AsRef<[u8]>>(files: &[(&str, T)]) -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let name = format!("param-finders-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
         let folder = std::env::temp_dir().join(name);
@@ -113,7 +113,7 @@ impl World {
         for (path, data) in fixture::<BTreeMap<String, String>>("files.json") {
             put(&path, &from_base64(&data));
         }
-        files.iter().for_each(|(path, text)| put(path, text.as_bytes()));
+        files.iter().for_each(|(path, data)| put(path, data.as_ref()));
 
         let mut registry = Registry::default();
         sb_contract::register(&mut registry);
@@ -168,10 +168,29 @@ impl World {
         Ok(serde_json::from_str(&answer.into_json()?).unwrap())
     }
 
+    fn start(&self, name: &str, args: Json) -> Result<TaskId> {
+        Ok(TaskId(serde_json::from_value(self.call(name, args)?).unwrap()))
+    }
+
+    fn wait(&self, task: TaskId) -> Result<Json> {
+        Ok(serde_json::from_str(&self.host.shared.tasks().wait(task)?.into_json()?).unwrap())
+    }
+
     /// Waits for the answer of a task.
     fn task(&self, name: &str, args: Json) -> Result<Json> {
-        let task = TaskId(serde_json::from_value(self.call(name, args)?).unwrap());
-        Ok(serde_json::from_str(&self.host.shared.tasks().wait(task)?.into_json()?).unwrap())
+        self.wait(self.start(name, args)?)
+    }
+
+    /// The other projects that are loaded, as name and guid.
+    fn loaded(&self) -> Vec<(String, String)> {
+        let projects = self.call("param/compare/projects", Json::Null).unwrap();
+        let text = |value: &Json| value.as_str().unwrap_or_default().to_owned();
+        projects["loaded"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|other| (text(&other["name"]), text(&other["guid"])))
+            .collect()
     }
 
     fn banks<R>(&self, read: impl FnOnce(&ParamBanks) -> R) -> R {
@@ -272,6 +291,14 @@ impl World {
 impl Drop for World {
     fn drop(&mut self) {
         let _ = fs::remove_dir_all(&self.folder);
+    }
+}
+
+fn until(is_so: impl Fn() -> bool) {
+    let start = std::time::Instant::now();
+    while !is_so() {
+        assert!(start.elapsed().as_secs() < 60, "It never came");
+        std::thread::yield_now();
     }
 }
 
@@ -469,6 +496,58 @@ fn says_what_was_searched() {
     assert_eq!(names, json!(["EquipMtrlSetParam", "EquipParamAccessory", "GrassTypeParam", "SpEffectSetParam"]));
 }
 
+/// "Search for References" uses the finder as the user has set it.
+#[test]
+fn a_value_is_found_with_the_options_of_the_finder() {
+    let world = World::new();
+    let find = |args: Json| world.task("param/find/value", args).unwrap();
+    let everywhere = world.results(&find(json!({ "value": "300" })));
+    let state = find(json!({ "value": "300", "firstOnly": true, "targets": ["EquipParamAccessory"] }));
+    assert_eq!((&state["targets"], &state["search"]["firstOnly"]), (&json!(["EquipParamAccessory"]), &json!(true)));
+    let some = world.results(&state);
+    assert!(some.iter().all(|found| found.starts_with("EquipParamAccessory|") && everywhere.contains(found)));
+    // 400 has the value in two fields
+    let of_400 = |found: &[String]| found.iter().filter(|found| found.contains("|400|")).count();
+    assert_eq!((of_400(&everywhere), of_400(&some)), (2, 1));
+}
+
+/// The state says why there are fewer in the list than were found.
+#[test]
+fn results_whose_rows_were_deleted_are_counted() {
+    let world = World::new();
+    let found = world.task("param/find/value", json!({ "value": "300" })).unwrap();
+    let state = || world.call("param/find/state", json!({ "finder": "FieldValues" })).unwrap();
+    let all = world.results(&found);
+    assert_eq!(state()["gone"], 0);
+    world.call("param/row/delete", json!({ "view": 0, "rows": [world.row("EquipParamAccessory", 4)] })).unwrap();
+    let left: Vec<_> = all.iter().filter(|found| !found.contains("|400|")).cloned().collect();
+    assert_eq!(world.results(&found), left);
+    let (total, gone) = (all.len(), all.len() - left.len());
+    assert_eq!((&state()["total"], &state()["gone"]), (&json!(total), &json!(gone)));
+    world.call("edit/undo", json!({ "editor": "param", "view": 0 })).unwrap();
+    assert_eq!((world.results(&found), state()), (all, found.clone()));
+}
+
+/// Also when the one that was started before it takes longer.
+#[test]
+fn the_search_that_was_started_last_is_kept() {
+    let world = World::new();
+    world.add("EquipParamAccessory", 10_000..40_000);
+    let find = |text: &str, targets: Json| {
+        let search =
+            json!({ "kind": "FieldValues", "text": text, "range": false, "start": "", "end": "", "firstOnly": false });
+        world.start("param/find/run", json!({ "search": search, "targets": targets })).unwrap()
+    };
+    let slow = find("300", json!([]));
+    let info = || world.host.shared.tasks().list().into_iter().find(|task| task.id == slow).unwrap();
+    until(|| info().message == "EquipParamAccessory");
+    let last = world.wait(find("5", json!(["GrassTypeParam"]))).unwrap();
+    assert_eq!(info().state, TaskState::Running, "The first was too quick to tell");
+    let first = world.wait(slow).unwrap();
+    assert!(first["run"].as_u64() < last["run"].as_u64());
+    assert_eq!(world.call("param/find/state", json!({ "finder": "FieldValues" })).unwrap(), last);
+}
+
 /// More than a list has room for are counted, and the state says so.
 #[test]
 fn long_results_are_cut_and_say_so() {
@@ -577,6 +656,25 @@ fn rules_can_be_changed() {
         let panel = world.filter(json!({ "kind": "Edit", "rule": second, "rows": selector })).unwrap();
         let error = panel["rules"][1]["error"].as_str().unwrap();
         assert!(error.ends_with("the Modified Filter can't be used here"), "{error}");
+        assert_eq!(panel["rows"], 1);
+    }
+
+    // Mass edit finds nothing with these, and with a `!` everything, without a word
+    for (selector, name) in [
+        ("Sword", "Sword"),
+        ("NAME Sword", "NAME"),
+        ("!Sword", "Sword"),
+        ("! id 100", ""),
+        ("id 100 && Sword of Night", "Sword"),
+        ("!semijoin refId EquipParamAccessory ID semijoin refId EquipParamAccessory ID Sword", "Sword"),
+    ] {
+        let panel = world.filter(json!({ "kind": "Edit", "rule": second, "rows": selector })).unwrap();
+        let error = format!("there is no search command named \"{name}\"");
+        assert_eq!(
+            (&panel["rules"][1]["error"], &panel["rules"][1]["count"]),
+            (&json!(error), &json!(0)),
+            "{selector}"
+        );
         assert_eq!(panel["rows"], 1);
     }
 
@@ -749,6 +847,26 @@ fn rows_and_params_are_marked() {
     assert_eq!(world.call("param/filter/marks", json!({})).unwrap(), nothing);
 }
 
+/// A conflict is a row that both changed, and not in the same way. A row that the project added can be one, too.
+#[test]
+fn the_same_change_is_no_conflict() {
+    let world = World::new();
+    let conflicts = || {
+        let rows: Vec<_> = (0..10).map(|index| world.row("EquipParamAccessory", index)).collect();
+        let args = json!({ "param": world.doc("EquipParamAccessory"), "rows": rows });
+        let marks = world.call("param/filter/marks", args).unwrap()["rows"].as_array().unwrap().clone();
+        let is_conflict = |mark: &&Json| mark["others"] == "Conflict";
+        marks.iter().filter(is_conflict).map(|mark| mark["row"].clone()).collect::<Vec<_>>()
+    };
+    // The project itself, as it was saved
+    world.task("param/compare/load", json!({ "guid": "twin" })).unwrap();
+    assert_eq!(conflicts(), [0; 0]);
+    let added = world.row("EquipParamAccessory", 4);
+    assert_eq!(world.banks(|banks| banks.status(added)), VanillaStatus::Added);
+    world.set("EquipParamAccessory", 4, "sellValue", "7");
+    assert_eq!(conflicts(), [added]);
+}
+
 #[test]
 fn matches_are_listed_by_param() {
     let world = World::new();
@@ -832,6 +950,55 @@ fn other_projects_can_be_loaded() {
     assert_eq!(world.call("param/compare/projects", Json::Null).unwrap()["loaded"], json!([]));
 }
 
+/// Once the params are there everybody has to hear of them, and a cancel is too late.
+#[test]
+fn a_cancelled_load_leaves_nothing_half_done() {
+    let world = World::new();
+    let cancel = |task| world.host.shared.tasks().cancel(task).unwrap();
+    for _ in 0..2 {
+        world.changes();
+        let task = world.start("param/compare/load", json!({ "guid": "other" })).unwrap();
+        until(|| world.banks(|banks| !banks.others.is_empty()));
+        cancel(task);
+        let projects = world.wait(task).unwrap();
+        assert_eq!(projects["loaded"], json!([{ "name": "other", "guid": "other", "version": "1.16.0.1000" }]));
+        assert_eq!(projects["available"][0]["loaded"], true);
+        assert!(world.changes().contains(&event::ViewChange::Filter));
+        world.call("param/compare/unload", json!({})).unwrap();
+    }
+    // Before that nothing is loaded, and the name is free
+    let task = world.start("param/compare/load", json!({ "guid": "other" })).unwrap();
+    cancel(task);
+    if let Err(error) = world.wait(task) {
+        assert_eq!((error.code, world.loaded()), (ErrorCode::Cancelled, Vec::new()));
+        world.task("param/compare/load", json!({ "guid": "twin" })).unwrap();
+        assert_eq!(world.loaded(), [("other".to_owned(), "twin".to_owned())]);
+    }
+}
+
+/// They have the same name, so one could take the place of the other.
+#[test]
+fn projects_can_be_loaded_at_once() {
+    let world = World::new();
+    let load = json!({ "guid": "twin" });
+    for (command, args) in [("param/compare/load", load), ("param/report/make", json!({ "against": "twin" }))] {
+        for _ in 0..2 {
+            let first = world.start("param/compare/load", json!({ "guid": "other" })).unwrap();
+            let second = world.start(command, args.clone()).unwrap();
+            world.wait(first).unwrap();
+            world.wait(second).unwrap();
+            let mut loaded = world.loaded();
+            loaded.sort();
+            let names: Vec<_> = loaded.iter().map(|(name, _)| name.as_str()).collect();
+            assert_eq!(names, ["other", "other (2)"]);
+            loaded.sort_by(|a, b| a.1.cmp(&b.1));
+            let guids: Vec<_> = loaded.iter().map(|(_, guid)| guid.as_str()).collect();
+            assert_eq!(guids, ["other", "twin"]);
+            world.call("param/compare/unload", json!({})).unwrap();
+        }
+    }
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "PascalCase")]
 struct Report {
@@ -877,6 +1044,38 @@ fn reports_what_csharp_reports() {
     assert_eq!(names(), before);
     world.call("param/report/clear", Json::Null).unwrap();
     assert_eq!(world.call("param/report/state", Json::Null).unwrap(), Json::Null);
+}
+
+/// The C# ends with an error there.
+#[test]
+fn a_report_names_the_fields_that_one_version_does_not_have() {
+    #[derive(Deserialize)]
+    #[serde(rename_all = "PascalCase")]
+    struct Versions {
+        old: String,
+        new: String,
+    }
+    let Versions { old, new } = fixture("versions.json");
+    let (old, new) = (from_base64(&old), from_base64(&new));
+    let report = |own: &[u8], other: &[u8]| {
+        let world = World::with(&[("project/regulation.bin", own), ("other/regulation.bin", other)]);
+        let state = world.task("param/report/make", json!({ "against": "other" })).unwrap();
+        let lines = world.list("param/report", json!({ "run": state["run"] })).1.iter().map(cells).collect::<Vec<_>>();
+        // Without the heading
+        (state, lines[2..].join("\n"))
+    };
+    let fields = "disableMount_ThrowingWep, canMountWep_HandToHand, canMountWep_PerfumeBottle, canMountWep_ThrustingShield, \
+        canMountWep_ThrowingWeapon, canMountWep_ReverseHandSword, canMountWep_LightGreatsword, canMountWep_GreatKatana, \
+        canMountWep_BeastClaw";
+    for (own, other, without, change) in [(&new, &old, "other", "2 -> 3"), (&old, &new, "project", "3 -> 2")] {
+        let (state, text) = report(own, other);
+        // 100 is different only in one of the fields
+        let missing = format!("  Not compared, because [{without}] doesn't have these fields: {fields}");
+        assert_eq!(text, format!("\n[-- EquipParamGem --]\n{missing}\n\n  200:\n    [sortId]: {change}\n"));
+        let warning = "project and other have different versions of some params. Fields that only one of them has \
+            aren't compared. The report says which.";
+        assert_eq!((&state["different"], &state["warnings"]), (&json!(1), &json!([warning])));
+    }
 }
 
 #[test]

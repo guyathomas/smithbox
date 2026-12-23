@@ -31,6 +31,10 @@
       "Text": "Only the first {0} results are listed. Add target params or search for something narrower to see the others."
     },
     {
+      "Key": "PARAM_Find_Results_Gone",
+      "Text": "{0} of these results aren't listed any more, because their rows were deleted."
+    },
+    {
       "Key": "PARAM_Find_Unknown_Targets",
       "Text": "There are no such params: {0}"
     },
@@ -130,6 +134,14 @@
     {
       "Key": "PARAM_ComparisonReport_Names_TT",
       "Text": "Name the rows in the report with the names that come with Smithbox. The rows themselves keep their names."
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Missing_Fields",
+      "Text": "  Not compared, because [{0}] doesn't have these fields: {1}"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Other_Fields",
+      "Text": "{0} and {1} have different versions of some params. Fields that only one of them has aren't compared. The report says which."
     },
     {
       "Key": "PARAM_ComparisonReport_Close_TT",

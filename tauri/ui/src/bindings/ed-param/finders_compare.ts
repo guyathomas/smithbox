@@ -114,15 +114,23 @@ unknown: Array<string>,
  */
 params: number, total: number, 
 /**
- * How many of `total` are in the list. The first ones.
+ * How many of `total` were listed. The first ones.
  */
-listed: number, };
+listed: number, 
+/**
+ * How many of those aren't in the list now, because their rows were deleted. It changes with the project's params.
+ */
+gone: number, };
 
 export type FindValue = { 
 /**
  * A whole number. A text, because it can be larger than the page's numbers.
  */
-value: string, };
+value: string, 
+/**
+ * Only the first field of each row.
+ */
+firstOnly: boolean, targets: Array<string>, };
 
 export type Finder = "FieldNames" | "FieldValues" | "RowNames" | "RowIds" | "ValueSets" | "IdSets";
 
@@ -204,7 +212,7 @@ unknown: Array<string>,
  */
 params: number, different: number, lines: number, 
 /**
- * What didn't work, such as names that couldn't be read.
+ * What the user has to know, such as that names couldn't be read or that some fields weren't compared.
  */
 warnings: Array<string>, };
 

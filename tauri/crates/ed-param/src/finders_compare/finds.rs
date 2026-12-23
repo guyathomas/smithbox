@@ -22,10 +22,12 @@ pub fn register(r: &mut Registry) {
     r.task("param/find/value", |cx, args: FindValue| {
         let words = cx.shared().get::<Localization>();
         let wrong = |_| AppError::invalid(words.format("PARAM_Find_Error_Not_A_Value", &[&args.value]));
-        find_value(&cx, sb_params::parse_integer(&args.value).map_err(wrong)?)
+        find_value(&cx, sb_params::parse_integer(&args.value).map_err(wrong)?, args.first_only, args.targets)
     });
     r.query("param/find/state", |project, args: OfFinder| {
-        Ok(found(project, args.finder).map(|found| found.state.clone()))
+        let Some(found) = found(project, args.finder) else { return Ok(None) };
+        let gone = found.hits.len() - found.there(project.parts.get()?).rows.len();
+        Ok(Some(FindState { gone, ..found.state.clone() }))
     });
     r.query("param/find/params", |project, (): ()| {
         Ok(in_order(project.parts.get()?).into_iter().map(|doc| doc.name.clone()).collect::<Vec<_>>())
@@ -50,9 +52,15 @@ pub struct Find {
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
 pub struct FindValue {
     /// A whole number. A text, because it can be larger than the page's numbers.
     pub value: String,
+    /// Only the first field of each row.
+    #[serde(default)]
+    pub first_only: bool,
+    #[serde(default)]
+    pub targets: Vec<String>,
 }
 
 #[derive(Debug, Clone, Copy, Deserialize, TS)]
@@ -91,8 +99,10 @@ pub struct FindState {
     /// How many params were searched.
     pub params: usize,
     pub total: usize,
-    /// How many of `total` are in the list. The first ones.
+    /// How many of `total` were listed. The first ones.
     pub listed: usize,
+    /// How many of those aren't in the list now, because their rows were deleted. It changes with the project's params.
+    pub gone: usize,
 }
 
 struct Found {
@@ -102,6 +112,24 @@ struct Found {
     hits: Vec<Hit>,
     /// The result that was gone to last.
     chosen: Option<u32>,
+}
+
+impl Found {
+    /// The results whose rows are there, by their places, and the params that they are in.
+    fn there(&self, banks: &ParamBanks) -> ListContent {
+        let mut content = ListContent::default();
+        // Those of a param are one after the other
+        let mut next = 0;
+        for hits in self.hits.chunk_by(|a, b| a.doc == b.doc) {
+            let first = next;
+            next += hits.len() as u32;
+            let Some(doc) = banks.doc(hits[0].doc) else { continue };
+            let is_there = |hit: &Hit| hit.row.is_none_or(|row| doc.index(row).is_some());
+            content.rows.extend((first..).zip(hits).filter(|(_, hit)| is_there(hit)).map(|(id, _)| id));
+            content.docs.push(doc.id);
+        }
+        content
+    }
 }
 
 /// What each finder found last.
@@ -183,6 +211,7 @@ pub fn find(cx: &TaskContext, search: Search, targets: Vec<String>) -> Result<Fi
         params: targets.docs.len(),
         total,
         listed: hits.len(),
+        gone: 0,
     };
     let found = Found { state: state.clone(), searched: targets.docs.first().copied(), hits, chosen: None };
     cx.edit(|project| {
@@ -195,17 +224,17 @@ pub fn find(cx: &TaskContext, search: Search, targets: Vec<String>) -> Result<Fi
     Ok(state)
 }
 
-/// Finds a value, such as an ID or an event flag, in every field of the project's params, for "Search for References" and
+/// Finds a value, such as an ID or an event flag, in the fields of the project's params, for "Search for References" and
 /// the like. The result is that of the finder of field values.
-pub fn find_value(cx: &TaskContext, value: i64) -> Result<FindState> {
+pub fn find_value(cx: &TaskContext, value: i64, first_only: bool, targets: Vec<String>) -> Result<FindState> {
     let search = Search::FieldValues {
         text: value.to_string(),
         range: false,
         start: String::new(),
         end: String::new(),
-        first_only: false,
+        first_only,
     };
-    find(cx, search, Vec::new())
+    find(cx, search, targets)
 }
 
 /// The names of the fields come along when a search is for them.
@@ -270,19 +299,7 @@ impl FindList {
 impl ListSource for FindList {
     fn build(&self, project: &Project, args: &Json) -> Result<ListContent> {
         let Some((found, _)) = Self::found(project, args)? else { return Ok(ListContent::default()) };
-        let banks = project.parts.get::<ParamBanks>()?;
-        let mut content = ListContent::default();
-        // Those of a param are one after the other
-        let mut next = 0;
-        for hits in found.hits.chunk_by(|a, b| a.doc == b.doc) {
-            let first = next;
-            next += hits.len() as u32;
-            let Some(doc) = banks.doc(hits[0].doc) else { continue };
-            let is_there = |hit: &Hit| hit.row.is_none_or(|row| doc.index(row).is_some());
-            content.rows.extend((first..).zip(hits).filter(|(_, hit)| is_there(hit)).map(|(id, _)| id));
-            content.docs.push(doc.id);
-        }
-        Ok(content)
+        Ok(found.there(project.parts.get()?))
     }
 
     fn rows(&self, project: &Project, args: &Json, ids: &[u32]) -> Result<Vec<ListRow>> {

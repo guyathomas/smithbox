@@ -16,7 +16,7 @@ use super::filter_list::ResultList;
 use super::refresh_views;
 use crate::bank::{Against, ParamBanks, ParamDoc};
 use crate::edit_core::ParamViews;
-use crate::search_engine::{ParamSearch, RowRef, RowSearch, SearchContext};
+use crate::search_engine::{help, ParamSearch, RowRef, RowSearch, SearchContext, SearchKind};
 
 pub fn register(r: &mut Registry) {
     r.task("param/filter/load", |cx, (): ()| {
@@ -162,10 +162,30 @@ fn run_rule(project: &Project, rule: &Rule, doc: &ParamDoc, modified: &[u32]) ->
     if rows.is_empty() {
         return Ok(modified.to_vec());
     }
+    if let Some(name) = unknown_command(rows) {
+        return Err(AppError::invalid(cx.texts.format("PARAM_SE_Error_Unknown_Command", &[&name])));
+    }
     let modified = modified.iter().filter_map(|row| RowRef::new(doc, doc.index(*row)?)).collect();
     // Without the project, so `modifiedfilter` in a rule is an error and doesn't lead back here
     let found = RowSearch::parse(rows, false).run_on(&cx, doc, modified)?;
     Ok(found.iter().filter_map(RowRef::uid).collect())
+}
+
+/// The first word in a row selector that stands in place of a command's name. To the strict search that is no mistake, but a
+/// condition that no row matches.
+fn unknown_command(rows: &str) -> Option<&str> {
+    let known: Vec<_> = help().into_iter().filter(|command| command.kind == SearchKind::Rows).collect();
+    let mut conditions = rows.split("&&").map(str::trim).take_while(|condition| !condition.is_empty());
+    conditions.find_map(|mut condition| loop {
+        let text = condition.strip_prefix('!').unwrap_or(condition);
+        let (name, args) = text.split_once(' ').unwrap_or((text, ""));
+        if name.is_empty() || !known.iter().any(|command| command.name == name) {
+            return Some(name);
+        }
+        // Its last argument is another condition
+        let inner = args.splitn(4, ' ').nth(3).map(str::trim);
+        condition = inner.filter(|inner| name == "semijoin" && !inner.is_empty())?;
+    })
 }
 
 /// The state of the filter with its counts. It changes with `docs`, and with `view-changed` for `Filter`.

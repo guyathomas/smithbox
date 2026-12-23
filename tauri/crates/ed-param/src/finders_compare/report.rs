@@ -1,6 +1,6 @@
 //! What differs between the project's params and those of the game or another project, as text (`GenerateReport`).
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fmt::Write;
 use std::sync::Arc;
 
@@ -8,7 +8,8 @@ use sb_contract::list::ListContent;
 use sb_contract::services::Platform;
 use sb_contract::{AppError, ListRow, ListSource, Part, Project, ProjectType, Registry, Result, TaskContext};
 use sb_core::app_host;
-use sb_params::DefType;
+use sb_params::{Column, DefType};
+use sb_settings::localization::Argument;
 use sb_settings::settings::json::NEWLINE;
 use sb_settings::{Assets, Localization, Settings};
 use serde::{Deserialize, Serialize};
@@ -60,7 +61,7 @@ pub struct ReportState {
     pub params: usize,
     pub different: usize,
     pub lines: usize,
-    /// What didn't work, such as names that couldn't be read.
+    /// What the user has to know, such as that names couldn't be read or that some fields weren't compared.
     pub warnings: Vec<String>,
 }
 
@@ -147,8 +148,8 @@ fn make(cx: &TaskContext, args: MakeReport) -> Result<ReportState> {
     cx.title(words.get("PARAM_ComparisonReport_Generating_Report"));
     let cx = &cx.part(from, 1.0);
     let sides = cx.read(|project| Sides::of(project, &words, &args))?;
-    let mut writer =
-        Writer { words: &words, sides: &sides, names: Names::read(cx, &sides, &args), text: String::new() };
+    let names = Names::read(cx, &sides, &args);
+    let mut writer = Writer { words: &words, sides: &sides, names, text: String::new(), has_other_fields: false };
     let mut different = 0;
     writer.line(&words.format("PARAM_Comparison_Report_Hint", &[&sides.other_name, &sides.own_name]));
     for (done, (own, other)) in sides.params.iter().enumerate() {
@@ -164,7 +165,11 @@ fn make(cx: &TaskContext, args: MakeReport) -> Result<ReportState> {
         cx.progress(done + 1, sides.params.len())?;
     }
 
-    let warnings = writer.names.warnings;
+    let mut warnings = writer.names.warnings;
+    if writer.has_other_fields {
+        let names: [&dyn Argument; 2] = [&sides.own_name, &sides.other_name];
+        warnings.push(words.format("PARAM_ComparisonReport_Other_Fields", &names));
+    }
     let text = Lines::new(writer.text);
     let params = sides.params.len();
     let Sides { other_name: against, targets: Targets { given: targets, unknown, .. }, .. } = sides;
@@ -229,6 +234,8 @@ struct Writer<'a> {
     sides: &'a Sides,
     names: Names,
     text: String,
+    /// Whether some params have fields that weren't compared.
+    has_other_fields: bool,
 }
 
 impl Writer<'_> {
@@ -242,9 +249,27 @@ impl Writer<'_> {
         let heading = format!("\n[-- {} --]\n", own.name);
         self.text.push_str(&heading);
         let start = self.text.len();
+        let sides = self.sides;
+        self.missing_fields(own, other, &sides.other_name);
+        self.missing_fields(other, own, &sides.own_name);
+        if self.text.len() > start {
+            self.has_other_fields = true;
+            self.text.push('\n');
+        }
         self.rows(own, other);
         if self.text.len() == start {
             self.text.truncate(before);
+        }
+    }
+
+    /// Names the fields that a param doesn't have on the other side, which has another version of the params.
+    fn missing_fields(&mut self, of: &ParamDoc, there: &ParamDoc, side: &str) {
+        let known: HashSet<_> = there.param().columns().iter().map(Column::field_index).collect();
+        let missing = fields(of).filter(|(_, column)| !known.contains(&column.field_index()));
+        let missing: Vec<_> = missing.map(|(name, _)| name).collect();
+        if !missing.is_empty() {
+            let line = self.words.format("PARAM_ComparisonReport_Missing_Fields", &[&side, &missing.join(", ")]);
+            self.line(&line);
         }
     }
 
@@ -263,8 +288,7 @@ impl Writer<'_> {
                         self.words.format("PARAM_Comparison_Report_Missing_Row_ID", &[&row.id, &self.sides.other_name])
                     }
                     _ => {
-                        let args: [&dyn sb_settings::localization::Argument; 3] =
-                            [&row.id, &name, &self.sides.other_name];
+                        let args: [&dyn Argument; 3] = [&row.id, &name, &self.sides.other_name];
                         self.words.format("PARAM_Comparison_Report_Missing_Row_ID_With_Name", &args)
                     }
                 };
@@ -296,18 +320,18 @@ impl Writer<'_> {
     }
 }
 
-type Common<'a> = (&'a str, &'a sb_params::Column, &'a sb_params::Column);
+/// The fields of a param with their names, without those that only fill space.
+fn fields(doc: &ParamDoc) -> impl Iterator<Item = (&str, &Column)> {
+    let def = doc.param().applied_paramdef();
+    let columns = doc.param().columns().iter().filter(|column| column.display_type() != DefType::Dummy8);
+    columns.filter_map(move |column| Some((column.field(def?)?.internal_name.as_str(), column)))
+}
 
-/// The fields that both versions of a param have, without those that only fill space.
-fn common_fields<'a>(own: &'a ParamDoc, other: &'a ParamDoc) -> Vec<Common<'a>> {
-    let Some(def) = own.param().applied_paramdef() else { return Vec::new() };
+/// The fields that both versions of a param have.
+fn common_fields<'a>(own: &'a ParamDoc, other: &'a ParamDoc) -> Vec<(&'a str, &'a Column, &'a Column)> {
     let theirs: HashMap<_, _> = other.param().columns().iter().map(|column| (column.field_index(), column)).collect();
-    let field = |column: &'a sb_params::Column| {
-        let name = column.field(def)?.internal_name.as_str();
-        Some((name, column, *theirs.get(&column.field_index())?))
-    };
-    let columns = own.param().columns().iter().filter(|column| column.display_type() != DefType::Dummy8);
-    columns.filter_map(field).collect()
+    let both = |(name, ours): (&'a str, &'a Column)| Some((name, ours, *theirs.get(&ours.field_index())?));
+    fields(own).filter_map(both).collect()
 }
 
 /// Puts the whole text on the clipboard. It can be too long to pass through the page.

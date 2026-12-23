@@ -52,6 +52,7 @@ public sealed class ParamFindersCompare : IFixtureGenerator
             }
             var view = View(temp);
             fixtures.Json("finders_compare/files.json", files);
+            fixtures.Json("finders_compare/versions.json", new { Old = Convert.ToBase64String(Gems(10501000)), New = Convert.ToBase64String(Gems(11601000)) });
             fixtures.Json("finders_compare/finds.json", Finds(view));
             fixtures.Json("finders_compare/filters.json", Filters(view));
             // Last, because it can rename the rows
@@ -270,37 +271,49 @@ public sealed class ParamFindersCompare : IFixtureGenerator
     // ---- Params ----
 
     /// <summary>Three versions of the same params. Rows have what their ID and the folder say, so that some differ.</summary>
-    private static byte[] Regulation(string folder)
+    private static byte[] Regulation(string folder) =>
+        Regulation(11601000, Params.Where(name => folder != "other" || name != "SpEffectSetParam"), (param, name) => Add(param, name, folder));
+
+    /// <summary>A param with fields that an old version doesn't have. A row of the new one differs only there. The C# ends the report about them with an error.</summary>
+    private static byte[] Gems(ulong version) => Regulation(version, ["EquipParamGem"], (param, _) =>
     {
-        var names = Params.Where(name => folder != "other" || name != "SpEffectSetParam");
+        var isNew = version > 11210015;
+        AddRow(param, 100, "Quickstep", isNew ? [("sortId", 1), ("canMountWep_HandToHand", 1)] : [("sortId", 1)]);
+        AddRow(param, 200, null, ("sortId", isNew ? 3 : 2));
+    });
+
+    private static byte[] Regulation(ulong version, IEnumerable<string> names, Action<Param, string> add)
+    {
         var files = names.Select((name, index) =>
         {
             var def = PARAMDEF.XmlDeserialize(Path.Join("Assets", "PARAM", "ER", "Defs", $"{name}.xml"), true);
-            var param = new Param(def, false, 11601000)
+            var param = new Param(def, false, version)
             {
                 Format2D = Param.FormatFlags1.Flag01 | Param.FormatFlags1.LongDataOffset | Param.FormatFlags1.OffsetParamType,
                 Format2E = Param.FormatFlags2.UnicodeRowNames | Param.FormatFlags2.Flag02 | Param.FormatFlags2.Flag04,
                 ParamdefFormatVersion = 203
             };
-            Add(param, name, folder);
+            add(param, name);
             return new BinderFile(Binder.FileFlags.Flag1, index, $"N:/GAME/data/param/{name}.param", param.Write());
         }).ToList();
-        var binder = new BND4 { Files = files, Version = "11601000", Compression = DCXType.DCX_ZSTD };
+        var binder = new BND4 { Files = files, Version = $"{version}", Compression = DCXType.DCX_ZSTD };
         return SFUtil.EncryptERRegulation(binder, new byte[16]);
+    }
+
+    private static void AddRow(Param param, int id, string name, params (string Field, object Value)[] values)
+    {
+        var row = new Param.Row(id, name, param);
+        foreach (var (field, value) in values)
+        {
+            var column = param[field];
+            column.SetValue(row, value is byte[] ? value : Convert.ChangeType(value, column.ValueType, CultureInfo.InvariantCulture));
+        }
+        param.AddRow(row);
     }
 
     private static void Add(Param param, string name, string folder)
     {
-        void Row(int id, string rowName, params (string Field, object Value)[] values)
-        {
-            var row = new Param.Row(id, rowName, param);
-            foreach (var (field, value) in values)
-            {
-                var column = param[field];
-                column.SetValue(row, value is byte[] ? value : Convert.ChangeType(value, column.ValueType, CultureInfo.InvariantCulture));
-            }
-            param.AddRow(row);
-        }
+        void Row(int id, string rowName, params (string Field, object Value)[] values) => AddRow(param, id, rowName, values);
         var (isProject, isOther) = (folder == "project", folder == "other");
         switch (name)
         {

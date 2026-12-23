@@ -21,9 +21,14 @@
 //! - Fields with a yes or no (`b32`) ended the search with an error. `angle32` and `f64` weren't searched.
 //! - A field without a community name was listed with that of the field before, or with the param's name.
 //! - A set of values compared texts, so `1.50` wasn't 1.5, and ended with an error in a param with two fields of the same name.
+//! - The results of a search stayed as they were found, also when their rows were deleted and a click led nowhere. Those are
+//!   left out and counted, and the others show the value that the field has now, so one sees which were changed since.
+//! - A row selector in the Modified Filter that has no command, such as `Sword` for `name Sword`, matched nothing, and with a
+//!   `!` every modified row, without a word. It is a mistake that the rule shows.
 //! - A report against a project that wasn't loaded was silently one against the game, and one against the game said it was
 //!   against the project itself. Importing names for a report renamed the rows of the project, without undo.
-//! - A field that only one version of the params has was read from the wrong place. It isn't in the report.
+//! - A report ended with an error at a field that only one of the two versions of the params has. Now it says which fields it
+//!   leaves out for that.
 
 mod compare;
 mod filter;

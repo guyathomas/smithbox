@@ -18,7 +18,8 @@ pub fn register(r: &mut Registry) {
     r.query("param/compare/projects", |project, (): ()| projects(project));
     r.task("param/compare/load", |cx, args: OtherProject| {
         load(&cx, &args.guid)?;
-        cx.read(projects)
+        // A cancel came too late
+        cx.uncancellable().read(projects)
     });
     r.edit("param/compare/unload", unload);
 }
@@ -62,11 +63,52 @@ pub struct AvailableProject {
     pub loaded: bool,
 }
 
-/// The project of each loaded bank, by the name of the bank.
+/// The projects that are loaded or are being loaded, by guid.
 #[derive(Debug, Default)]
-struct Loaded(HashMap<String, String>);
+struct Loaded(HashMap<String, LoadedAs>);
+
+#[derive(Debug)]
+struct LoadedAs {
+    /// That of its bank. Chosen before the files are read, so that no other project takes it meanwhile.
+    name: String,
+    /// How many tasks are reading it.
+    tasks: usize,
+}
 
 impl Part for Loaded {}
+
+impl Loaded {
+    /// The name to load a project with: its own, unless another project has that. `banks` are the names of the loaded ones.
+    fn begin(&mut self, other: &Descriptor, banks: &[String]) -> String {
+        self.tidy(banks);
+        if let Some(loaded) = self.0.get_mut(&other.project_guid) {
+            loaded.tasks += 1;
+            return loaded.name.clone();
+        }
+        let is_taken = |name: &String| banks.contains(name) || self.0.values().any(|loaded| loaded.name == *name);
+        let name = &other.project_name;
+        let numbered = (2..).map(|number| format!("{name} ({number})"));
+        let name = std::iter::once(name.clone()).chain(numbered).find(|name| !is_taken(name)).unwrap_or_default();
+        self.0.insert(other.project_guid.clone(), LoadedAs { name: name.clone(), tasks: 1 });
+        name
+    }
+
+    fn end(&mut self, guid: &str, banks: &[String]) {
+        if let Some(loaded) = self.0.get_mut(guid) {
+            loaded.tasks -= 1;
+        }
+        self.tidy(banks);
+    }
+
+    /// Forgets those that aren't loaded and that no task is reading.
+    fn tidy(&mut self, banks: &[String]) {
+        self.0.retain(|_, loaded| loaded.tasks > 0 || banks.contains(&loaded.name));
+    }
+}
+
+fn names(banks: &ParamBanks) -> Vec<String> {
+    banks.others.iter().map(|bank| bank.name().to_owned()).collect()
+}
 
 pub(super) fn version(bank: &Bank) -> Option<String> {
     Some(bank.version()).filter(|version| *version > 0).map(|version| {
@@ -78,8 +120,8 @@ pub(super) fn version(bank: &Bank) -> Option<String> {
 /// The name that a project is loaded with, if it is.
 pub(super) fn loaded_as<'a>(project: &'a Project, guid: &str) -> Option<&'a Bank> {
     let banks = project.parts.get::<ParamBanks>().ok()?;
-    let names = &project.parts.get::<Loaded>().ok()?.0;
-    banks.others.iter().find(|bank| names.get(bank.name()).is_some_and(|of| of == guid))
+    let name = &project.parts.get::<Loaded>().ok()?.0.get(guid)?.name;
+    banks.others.iter().find(|bank| bank.name() == name)
 }
 
 fn others(project: &Project) -> Result<Vec<Arc<Descriptor>>> {
@@ -91,9 +133,13 @@ fn others(project: &Project) -> Result<Vec<Arc<Descriptor>>> {
 
 fn projects(project: &Project) -> Result<CompareProjects> {
     let banks = project.parts.get::<ParamBanks>()?;
+    let guid = |name: &str| {
+        let (guid, _) = project.parts.get::<Loaded>().ok()?.0.iter().find(|(_, loaded)| loaded.name == name)?;
+        Some(guid.clone())
+    };
     let loaded = banks.others.iter().map(|bank| LoadedProject {
         name: bank.name().to_owned(),
-        guid: project.parts.get::<Loaded>().ok().and_then(|loaded| loaded.0.get(bank.name()).cloned()),
+        guid: guid(bank.name()),
         version: version(bank),
     });
     let available = others(project)?.into_iter().map(|other| AvailableProject {
@@ -111,33 +157,37 @@ fn projects(project: &Project) -> Result<CompareProjects> {
 }
 
 /// Reads the params of another project of the same game, again if they were read before, from its files as they were last
-/// saved. Gives the name they are found with.
-pub(super) fn load(cx: &TaskContext, guid: &str) -> Result<String> {
+/// saved. It can be cancelled until they are there.
+pub(super) fn load(cx: &TaskContext, guid: &str) -> Result<()> {
     let words = cx.shared().get::<Localization>();
-    let (other, name) = cx.read(|project| {
+    let (other, name) = cx.edit(|project| {
         let others = others(project)?;
         let other = others.iter().find(|other| other.project_guid == guid);
         let other = other.ok_or_else(|| AppError::not_found(words.get("PARAM_Compare_Error_No_Project")))?;
-        Ok((other.clone(), free_name(project, other)))
+        let banks = names(project.parts.get()?);
+        Ok((other.clone(), project.parts.get_or_default::<Loaded>().begin(other, &banks)))
     })?;
     cx.title(words.format("PARAM_Compare_Loading", &[&other.project_name]));
-    let failed = |error: AppError| match error.code {
+    let read = files_of(&cx.part(0.0, 0.5), &other).and_then(|files| load_other(cx, &name, &files));
+    // Everybody has to hear of what is there now, also when it was cancelled at this very moment
+    let cx = &cx.part(0.8, 1.0).uncancellable();
+    cx.edit(|project| {
+        let banks = names(project.parts.get()?);
+        project.parts.get_or_default::<Loaded>().end(guid, &banks);
+        Ok(())
+    })?;
+    read.map_err(|error| match error.code {
         ErrorCode::Cancelled => error,
         _ => {
             let message = words.format("PARAM_Data_Setup_AuxBank_FAIL", &[&other.project_name]);
             AppError { message: format!("{message} {}", error.message), ..error }
         }
-    };
-    let files = files_of(&cx.part(0.0, 0.5), &other).map_err(failed)?;
-    load_other(cx, &name, &files).map_err(failed)?;
-    let docs = cx.edit(|project| {
-        project.parts.get_or_default::<Loaded>().0.insert(name.clone(), guid.to_owned());
-        let banks = project.parts.get::<ParamBanks>()?;
-        let bank = banks.others.iter().find(|bank| bank.name() == name);
-        Ok(bank.into_iter().flat_map(Bank::docs).map(|doc| doc.id).collect::<Vec<_>>())
     })?;
     // Before the lists ask, and not all under one lock
-    let cx = &cx.part(0.8, 1.0);
+    let docs: Vec<_> = cx.read(|project| {
+        let bank = loaded_as(project, guid);
+        Ok(bank.into_iter().flat_map(Bank::docs).map(|doc| doc.id).collect())
+    })?;
     for (done, doc) in docs.iter().enumerate() {
         cx.read(|project| {
             let banks = project.parts.get::<ParamBanks>()?;
@@ -149,19 +199,7 @@ pub(super) fn load(cx: &TaskContext, guid: &str) -> Result<String> {
     }
     cx.edit(refresh_views)?;
     tracing::info!("{}", words.format("PARAM_Data_Setup_AuxBank_PASS", &[&other.project_name]));
-    Ok(name)
-}
-
-/// The project's name, unless another project is loaded with it.
-fn free_name(project: &Project, other: &Descriptor) -> String {
-    if let Some(bank) = loaded_as(project, &other.project_guid) {
-        return bank.name().to_owned();
-    }
-    let banks = project.parts.get::<ParamBanks>();
-    let is_taken = |name: &str| banks.as_ref().is_ok_and(|banks| banks.others.iter().any(|bank| bank.name() == name));
-    let name = &other.project_name;
-    let numbered = (2..).map(|number| format!("{name} ({number})"));
-    std::iter::once(name.clone()).chain(numbered).find(|name| !is_taken(name)).unwrap_or_default()
+    Ok(())
 }
 
 fn files_of(cx: &TaskContext, other: &Descriptor) -> Result<ProjectFiles> {
@@ -190,11 +228,10 @@ fn files_of(cx: &TaskContext, other: &Descriptor) -> Result<ProjectFiles> {
 
 fn unload(project: &mut Project, args: UnloadProject) -> Result<()> {
     let banks = project.parts.get_mut::<ParamBanks>()?;
-    let names: Vec<_> = banks.others.iter().map(|bank| bank.name().to_owned()).collect();
-    for name in names.into_iter().filter(|name| args.name.as_ref().is_none_or(|wanted| wanted == name)) {
-        banks.remove_other(&name);
+    for name in names(banks).iter().filter(|name| args.name.as_ref().is_none_or(|wanted| wanted == *name)) {
+        banks.remove_other(name);
     }
-    let left: Vec<_> = banks.others.iter().map(|bank| bank.name().to_owned()).collect();
-    project.parts.get_or_default::<Loaded>().0.retain(|name, _| left.contains(name));
+    let left = names(banks);
+    project.parts.get_or_default::<Loaded>().tidy(&left);
     refresh_views(project)
 }
