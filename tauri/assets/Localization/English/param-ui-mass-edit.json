@@ -1,5 +1,20 @@
 {
   "Entries": [
+    { "Key": "PARAM_MassEdit_Toggle_Section", "Text": "Show or hide: {0}" },
+    { "Key": "PARAM_MassEdit_Running", "Text": "A script is running." },
+    { "Key": "PARAM_MassEdit_No_Templates", "Text": "No templates" },
+    { "Key": "PARAM_MassEdit_Quick_Commands_Filter", "Text": "Filter quick commands" },
+    { "Key": "PARAM_MassEdit_Quick_Command_Remove", "Text": "Remove this quick command." },
+    { "Key": "PARAM_MassEdit_Page_Back", "Text": "Previous page" },
+    { "Key": "PARAM_MassEdit_Page_Forward", "Text": "Next page" },
+    { "Key": "PARAM_MassEdit_AutoFill_Back", "Text": "Back to the step before" },
+    { "Key": "PARAM_MassEdit_AutoFill_Fill_Argument", "Text": "Choose a value for {0}" },
+    { "Key": "PARAM_MassEdit_AutoFill_Missing_Arguments", "Text": "Fill in its values first." },
+    { "Key": "PARAM_MassEdit_AutoFill_Default_Not_Inverted", "Text": "The default filter can't be inverted." },
+
+    { "Key": "PARAM_StructuredMassEdit_Comparison", "Text": "Comparison" },
+    { "Key": "PARAM_StructuredMassEdit_Operator", "Text": "Change" },
+    { "Key": "PARAM_StructuredMassEdit_Changes_Outdated", "Text": "The preview is being updated." },
     {
       "Key": "PARAM_StructuredMassEdit_Skip_No_Whole_Number",
       "Text": "there is no whole number between {0} and {1}"

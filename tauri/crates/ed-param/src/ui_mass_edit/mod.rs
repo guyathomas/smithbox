@@ -1,18 +1,32 @@
 //! The mass edit window: writing and running scripts, and finding and editing without the language. Package
-//! `param-ui-mass-edit` (`Mass Edit/Structured/*`, `MassEditToolMenu.cs`, `Autofill Engine/*`).
+//! `param-ui-mass-edit` (`Mass Edit/Structured/*`, `MassEditToolMenu.cs`, `MassEditPopupMenu.cs`, `Autofill Engine/*`).
 //!
 //! A view finds rows (`param/structured/find`), works out what steps make of them (`plan`), and applies that (`apply`,
 //! `delete`). The rows and the changes stay here, in [`Structured`], and the page gets them as lists. The steps are done with
-//! the operations of the script engine, so each gives the same as its command.
+//! the operations of the script engine, so each gives the same as its command. What the user wrote stays in the page, for each
+//! view, until the view is closed.
 //!
 //! Different from the C#, where the results were clearly not meant:
 //! - A random whole number between two numbers without one between them, such as 1.2 and 1.8, was the 2 above them. Now the
 //!   row is skipped, with the reason.
 //! - A field that a param has twice counted twice in "in 1 of 3".
 //! - A script that couldn't be read left a hole in the list of templates, which then failed whenever it was opened.
+//! - The filter of the quick commands looked only at those on the page, and a page of 0 commands failed.
+//! - The shortcut to apply a script applied a text that nobody could write. Now it applies what is written, and shows the result.
+//! - Editing a template of the project proposed `Project: name` for it, which can't be the name of a file.
+//! - All autofill menus shared what was filled in and ticked: rows inverted for the search bar were also inverted in a
+//!   command, where nothing showed it. A tick to invert was ignored by the default filter; now that can't be chosen with it.
+//! - A link with a script (`param/menu/massEditRegex/<script>`) lost what came after a slash.
 //!
-//! And by choice: a click on a row found shows exactly that row, also when others have its ID; and rows that were deleted since
-//! leave the list.
+//! And by choice:
+//! - A click on a row found shows exactly that row, also when others have its ID; and rows that were deleted since leave the
+//!   list. All rows that a change skips can be seen, not only the first 200.
+//! - The popup opens with what was written before, unless the link has a script. The C# cleared it.
+//! - Autofill goes step by step with a way back, instead of menus inside menus.
+//! - The folder for templates is made when one is saved or the folder is opened, not when the list is read.
+//!
+//! Not there: the tooltips of the entries in the lists of scopes, comparisons, operations and fields. The one that is chosen has
+//! its tooltip.
 
 mod planner;
 mod scripts;
