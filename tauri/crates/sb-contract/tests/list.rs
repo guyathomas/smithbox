@@ -124,6 +124,9 @@ fn selecting_rows() {
     assert_eq!(select(json!({ "kind": "One", "id": cedar })).unwrap(), (vec![cedar], Some(cedar)));
     let range = select(json!({ "kind": "Range", "from": cedar, "to": birch })).unwrap();
     assert_eq!(range, (vec![birch, id("Beech"), cedar], Some(birch)));
+    // Where it began can be gone
+    let range = select(json!({ "kind": "Range", "from": 999, "to": birch })).unwrap();
+    assert_eq!(range, (vec![birch], Some(birch)));
     assert_eq!(select(json!({ "kind": "All" })).unwrap().0.len(), 5);
     assert_eq!(select(json!({ "kind": "Nothing" })).unwrap(), (vec![], None));
     assert_eq!(select(json!({ "kind": "One", "id": 999 })).unwrap_err().code, ErrorCode::NotFound);
