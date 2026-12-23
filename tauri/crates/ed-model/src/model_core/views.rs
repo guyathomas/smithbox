@@ -369,7 +369,8 @@ impl ModelViews {
 
     /// The models that views show, load or keep.
     fn used(&self) -> BTreeSet<DocId> {
-        let of_view = |view: &ModelView| view.parked.iter().map(|parked| parked.model).chain(view.model).collect::<Vec<_>>();
+        let of_view =
+            |view: &ModelView| view.parked.iter().map(|parked| parked.model).chain(view.model).collect::<Vec<_>>();
         self.open_views().flat_map(|(_, view)| of_view(view)).collect()
     }
 
@@ -377,7 +378,8 @@ impl ModelViews {
     pub(super) fn close_unused(project: &mut Project, model: DocId) -> Result<()> {
         let is_used = project.parts.get::<Self>().is_ok_and(|views| views.used().contains(&model));
         let is_open = project.parts.get::<ModelBank>()?.doc(model).is_some();
-        if is_open && !is_used && !project.documents().is_unsaved(model) && !project.docs_in_history().contains(&model) {
+        if is_open && !is_used && !project.documents().is_unsaved(model) && !project.docs_in_history().contains(&model)
+        {
             ModelBank::close_doc(project, model)?;
         }
         Ok(())

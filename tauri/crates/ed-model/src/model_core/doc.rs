@@ -7,7 +7,7 @@ use std::sync::Arc;
 use sb_assets::flver::flver2::{Flver2, Material, Mesh, SkeletonSet};
 use sb_assets::flver::{Dummy, Node};
 use sb_containers::DcxType;
-use sb_contract::{AppError, DocId, Project, Result};
+use sb_contract::{AppError, DocId, Result};
 use sb_fields::Object;
 use sb_havok::HavokDocument;
 use sb_io::numerics::Matrix4x4;
@@ -18,7 +18,7 @@ use sb_mapfiles::grass::Grass;
 use sb_mapfiles::hkxpwv::Hkxpwv;
 
 use super::flver0::Flver0Origin;
-use super::reading::ModelFiles;
+use super::reading::{FileRead, ModelFiles};
 use super::ObjectKind;
 
 /// A model with the files beside it. Every object has an id of the project that stays with it, wherever it moves in its
@@ -40,6 +40,8 @@ pub struct ModelDoc {
     pub(super) file: Option<String>,
     ids: Ids,
     places: HashMap<u32, (ObjectKind, usize)>,
+    /// How often the whole model was replaced.
+    pub(super) version: u32,
     pub(super) clm2: Option<Sidecar<Clm2>>,
     pub(super) hkxpwv: Option<Sidecar<Hkxpwv>>,
     pub(super) edge: Option<Sidecar<Edge>>,
@@ -66,11 +68,31 @@ struct Ids {
     skeletons: Option<u32>,
 }
 
+impl Ids {
+    fn new(flver: &Flver2, ids: &mut Range<u32>) -> Self {
+        let mut take = |count: usize| ids.by_ref().take(count).collect::<Vec<_>>();
+        Self {
+            materials: take(flver.materials.len()),
+            nodes: take(flver.nodes.len()),
+            dummies: take(flver.dummies.len()),
+            meshes: take(flver.meshes.len()),
+            skeletons: flver.skeletons.as_ref().and_then(|_| ids.next()),
+        }
+    }
+}
+
+/// How many ids a model needs, with those of the files beside it.
+pub(super) fn object_count(flver: &Flver2) -> usize {
+    const SKELETONS_AND_FILES: usize = 7;
+    flver.materials.len() + flver.nodes.len() + flver.dummies.len() + flver.meshes.len() + SKELETONS_AND_FILES
+}
+
 /// A file that goes with a model.
 #[derive(Debug, Clone)]
 pub struct Sidecar<T> {
     pub object: u32,
     pub data: Arc<T>,
+    pub(super) compression: DcxType,
     /// Its name in the binder, in lower case. `None` for one of a map, which isn't saved with the model, and for one that is
     /// new.
     pub(super) file: Option<String>,
@@ -132,8 +154,9 @@ impl ModelObject {
 }
 
 impl<T> Sidecar<T> {
-    fn new(ids: &mut Range<u32>, (data, file): (T, Option<String>)) -> Option<Self> {
-        Some(Self { object: ids.next()?, data: Arc::new(data), file, is_new: false })
+    fn new(ids: &mut Range<u32>, file: Option<FileRead<T>>) -> Option<Self> {
+        let FileRead { data, compression, file } = file?;
+        Some(Self { object: ids.next()?, data: Arc::new(data), compression, file, is_new: false })
     }
 
     /// Not in the binder yet.
@@ -142,47 +165,41 @@ impl<T> Sidecar<T> {
     }
 }
 
+impl<T: Clone> Sidecar<T> {
+    pub fn data_mut(&mut self) -> &mut T {
+        Arc::make_mut(&mut self.data)
+    }
+}
+
 impl ModelDoc {
-    /// Gives the objects their ids. The caller opens the document and puts the ids into its blocks.
-    pub(super) fn new(project: &Project, id: DocId, container: u32, name: String, files: ModelFiles) -> (Self, Range<u32>) {
+    /// `ids` has one for every object, as many as [`object_count`].
+    pub(super) fn new(id: DocId, container: u32, name: String, files: ModelFiles, mut ids: Range<u32>) -> Self {
         let ModelFiles { model, file, clm2, hkxpwv, edge, grass, acb, collision, edge_placements } = files;
         let flver = model.flver;
-        let listed = flver.materials.len() + flver.nodes.len() + flver.dummies.len() + flver.meshes.len();
-        // One for each file beside it, and the skeletons
-        let count = u32::try_from(listed + 7).unwrap_or(u32::MAX);
-        let block = project.ids(count);
-        let mut ids = block.clone();
-        let mut take = |count: usize| ids.by_ref().take(count).collect::<Vec<_>>();
-        let lists = Ids {
-            materials: take(flver.materials.len()),
-            nodes: take(flver.nodes.len()),
-            dummies: take(flver.dummies.len()),
-            meshes: take(flver.meshes.len()),
-            skeletons: flver.skeletons.as_ref().and_then(|_| ids.next()),
-        };
+        let lists = Ids::new(&flver, &mut ids);
         let mut doc = Self {
             id,
             container,
             name,
+            mesh_sources: lists.meshes.iter().copied().zip(0..).collect(),
             flver: Arc::new(flver),
             origin: model.origin,
             compression: model.compression,
             file,
             ids: lists,
             places: HashMap::new(),
-            clm2: clm2.and_then(|file| Sidecar::new(&mut ids, file)),
-            hkxpwv: hkxpwv.and_then(|file| Sidecar::new(&mut ids, file)),
-            edge: edge.and_then(|file| Sidecar::new(&mut ids, file)),
-            grass: grass.and_then(|file| Sidecar::new(&mut ids, file)),
-            acb: acb.and_then(|file| Sidecar::new(&mut ids, file)),
+            version: 0,
+            clm2: Sidecar::new(&mut ids, clm2),
+            hkxpwv: Sidecar::new(&mut ids, hkxpwv),
+            edge: Sidecar::new(&mut ids, edge),
+            grass: Sidecar::new(&mut ids, grass),
+            acb: Sidecar::new(&mut ids, acb),
             collision: collision.and_then(|collision| Some((ids.next()?, collision))),
             edge_placements,
             edge_placement: 0,
-            mesh_sources: HashMap::new(),
         };
-        doc.mesh_sources = doc.ids.meshes.iter().copied().zip(0..).collect();
         doc.find_places();
-        (doc, block)
+        doc
     }
 
     pub fn flver(&self) -> &Arc<Flver2> {
@@ -239,9 +256,7 @@ impl ModelDoc {
             ObjectKind::Edge => object(&self.edge),
             ObjectKind::Grass => object(&self.grass),
             ObjectKind::Acb => object(&self.acb),
-            ObjectKind::Collision => {
-                self.collision.as_ref().map_or(&[], |(object, _)| std::slice::from_ref(object))
-            }
+            ObjectKind::Collision => self.collision.as_ref().map_or(&[], |(object, _)| std::slice::from_ref(object)),
             ObjectKind::Material => &self.ids.materials,
             ObjectKind::Node => &self.ids.nodes,
             ObjectKind::Dummy => &self.ids.dummies,
@@ -287,11 +302,11 @@ impl ModelDoc {
     pub fn object_mut(&mut self, object: u32) -> Option<&mut dyn Object> {
         let (kind, index) = self.place(object)?;
         Some(match kind {
-            ObjectKind::Clm2 => Arc::make_mut(&mut self.clm2.as_mut()?.data),
-            ObjectKind::Hkxpwv => Arc::make_mut(&mut self.hkxpwv.as_mut()?.data),
-            ObjectKind::Edge => Arc::make_mut(&mut self.edge.as_mut()?.data),
-            ObjectKind::Grass => Arc::make_mut(&mut self.grass.as_mut()?.data),
-            ObjectKind::Acb => Arc::make_mut(&mut self.acb.as_mut()?.data),
+            ObjectKind::Clm2 => self.clm2.as_mut()?.data_mut(),
+            ObjectKind::Hkxpwv => self.hkxpwv.as_mut()?.data_mut(),
+            ObjectKind::Edge => self.edge.as_mut()?.data_mut(),
+            ObjectKind::Grass => self.grass.as_mut()?.data_mut(),
+            ObjectKind::Acb => self.acb.as_mut()?.data_mut(),
             ObjectKind::Collision => return None,
             ObjectKind::Material => self.flver_mut().materials.get_mut(index)?,
             ObjectKind::Node => self.flver_mut().nodes.get_mut(index)?,
@@ -403,7 +418,8 @@ impl ModelDoc {
             }
         }
         let place = self.place(object).filter(|(kind, _)| kind.is_listed() && to < self.objects(*kind).len());
-        let (kind, from) = place.ok_or_else(|| AppError::internal(format!("Object {object} can't be moved to {to}")))?;
+        let (kind, from) =
+            place.ok_or_else(|| AppError::internal(format!("Object {object} can't be moved to {to}")))?;
         let flver = Arc::make_mut(&mut self.flver);
         match kind {
             ObjectKind::Material => {
@@ -455,22 +471,12 @@ impl ModelDoc {
     }
 
     /// Replaces the model itself, as `Revert to Vanilla` does. Its objects are new ones, and none is in the stored file.
-    pub(super) fn replace_flver(&mut self, project: &Project, flver: Flver2) -> Range<u32> {
-        let listed = flver.materials.len() + flver.nodes.len() + flver.dummies.len() + flver.meshes.len();
-        let block = project.ids(u32::try_from(listed + 1).unwrap_or(u32::MAX));
-        let mut ids = block.clone();
-        let mut take = |count: usize| ids.by_ref().take(count).collect::<Vec<_>>();
-        self.ids = Ids {
-            materials: take(flver.materials.len()),
-            nodes: take(flver.nodes.len()),
-            dummies: take(flver.dummies.len()),
-            meshes: take(flver.meshes.len()),
-            skeletons: flver.skeletons.as_ref().and_then(|_| ids.next()),
-        };
+    pub(super) fn replace_flver(&mut self, flver: Flver2, mut ids: Range<u32>) {
+        self.ids = Ids::new(&flver, &mut ids);
         self.flver = Arc::new(flver);
+        self.version += 1;
         self.mesh_sources.clear();
         self.find_places();
-        block
     }
 }
 

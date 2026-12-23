@@ -1,0 +1,369 @@
+//! Writes models back into their files (`PrepareSave` in `ModelBank.cs`). A binder is read again and only the files of the
+//! models are replaced, so that everything else in it stays.
+
+use std::sync::Arc;
+
+use indexmap::IndexMap;
+use parking_lot::Mutex;
+use sb_assets::flver::flver2::Flver2;
+use sb_containers::binder::FileFlags;
+use sb_containers::{BinderFile, DcxType};
+use sb_contract::{AppError, DocId, Project, ProjectType, Result, SaveScope};
+use sb_edit::{Edit, PendingFile, SaveFiles};
+use sb_io::SoulsFile;
+use sb_mapfiles::acb::Acb;
+use sb_mapfiles::clm2::Clm2;
+use sb_mapfiles::edge::Edge;
+use sb_mapfiles::grass::Grass;
+use sb_mapfiles::hkxpwv::Hkxpwv;
+use sb_project::project_model::names::pure_file_name;
+
+use super::binder::{self, is_model, name_of, FileForm, ModelBinder, Reading};
+use super::doc::Sidecar;
+use super::flver0::{self, only_flver_file, Flver0Origin};
+use super::reading::{has_grass, is_same, Source};
+use super::{text, ModelBank, ModelContainer, ModelDoc, ModelViews};
+
+/// The files of the unsaved models. A file with several is written once.
+pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingFile>> {
+    let bank = project.parts.get::<ModelBank>()?;
+    let source = Arc::new(Source::of(project)?);
+    let always = source.settings.model_editor.ModelEditor_Allow_Unmodified_Save;
+    let documents = project.documents();
+    let is_due = |doc: &&ModelDoc| always || documents.is_unsaved(doc.id);
+    let docs: Vec<&ModelDoc> = match scope {
+        SaveScope::All => bank.docs().filter(is_due).collect(),
+        SaveScope::Current { view } => {
+            let shown = project.parts.get::<ModelViews>()?.get(view)?;
+            if let Some(loading) = shown.loading() {
+                return Err(AppError::refused(text(project, "MODEL_Data_Save_While_Loading", &[&loading.name])));
+            }
+            shown.model().and_then(|model| bank.doc(model)).filter(is_due).into_iter().collect()
+        }
+    };
+    let mut by_file: IndexMap<u32, Vec<Model>> = IndexMap::new();
+    for doc in docs {
+        let container = bank.container(doc.container)?;
+        by_file.entry(doc.container).or_default().push(Model::new(doc, container, source.game()));
+    }
+    by_file.into_iter().map(|(container, models)| pending_file(&source, bank.container(container)?, models)).collect()
+}
+
+fn pending_file(source: &Arc<Source>, container: &ModelContainer, models: Vec<Model>) -> Result<PendingFile> {
+    let docs: Vec<_> = models.iter().map(|model| model.id).collect();
+    let written: Vec<_> = models.iter().map(Model::written).collect();
+    let (source, path, form) = (source.clone(), container.path.clone(), container.form);
+    let paths = binder::written_paths(&path)?;
+    let write = move |files: &SaveFiles| match (form, &models[..]) {
+        (FileForm::Loose, [model]) => files.write(&path, &model.flver_bytes(&source, path.as_str())?),
+        (FileForm::Loose, _) => Err(AppError::internal("A file that is a model has one")),
+        _ => write_binder(&source, files, &path, &models),
+    };
+    Ok(PendingFile::new(container.path.relative().to_owned(), docs, paths, write)
+        .on_saved(move |project| written.into_iter().for_each(|written| written.note(project))))
+}
+
+/// A model as it was when the save began.
+struct Model {
+    id: DocId,
+    name: String,
+    flver: Arc<Flver2>,
+    origin: Option<Arc<Flver0Origin>>,
+    compression: DcxType,
+    file: Option<String>,
+    version: u32,
+    meshes: Vec<u32>,
+    clm2: Option<Sidecar<Clm2>>,
+    hkxpwv: Option<Sidecar<Hkxpwv>>,
+    edge: Option<Sidecar<Edge>>,
+    grass: Option<Sidecar<Grass>>,
+    acb: Option<Sidecar<Acb>>,
+    /// What new files are called in the binder.
+    new_edge: NewName,
+    new_grass: NewName,
+}
+
+/// Known once the file is in the binder.
+type NewName = Arc<Mutex<Option<String>>>;
+
+impl Model {
+    fn new(doc: &ModelDoc, container: &ModelContainer, game: ProjectType) -> Self {
+        // One that was made here is only for some files, as the game doesn't look for it in others
+        let edge = doc.edge().filter(|edge| !edge.is_new || can_have_edge(container, game));
+        let grass = doc.grass().filter(|grass| !grass.is_new || can_have_grass(container, game));
+        Self {
+            id: doc.id,
+            name: doc.name.clone(),
+            flver: doc.flver().clone(),
+            origin: doc.origin.clone(),
+            compression: doc.compression,
+            file: doc.file.clone(),
+            version: doc.version,
+            meshes: doc.objects(super::ObjectKind::Mesh).to_vec(),
+            clm2: doc.clm2().cloned(),
+            hkxpwv: doc.hkxpwv().cloned(),
+            edge: edge.cloned(),
+            grass: grass.cloned(),
+            acb: doc.acb().cloned(),
+            new_edge: NewName::default(),
+            new_grass: NewName::default(),
+        }
+    }
+
+    fn written(&self) -> Written {
+        let new = |object: Option<u32>, name: &NewName| object.map(|object| (object, name.clone()));
+        Written {
+            id: self.id,
+            version: self.version,
+            meshes: self.meshes.clone(),
+            edge: new(self.edge.as_ref().filter(|edge| edge.is_new).map(|edge| edge.object), &self.new_edge),
+            grass: new(self.grass.as_ref().filter(|grass| grass.is_new).map(|grass| grass.object), &self.new_grass),
+        }
+    }
+
+    fn flver_bytes(&self, source: &Source, path: &str) -> Result<Vec<u8>> {
+        flver0::write(source.game(), &self.flver, self.origin.as_deref(), self.compression)
+            .map_err(|error| source.failed("MODEL_Data_Failed_To_Write_FLVER", path, error))
+    }
+}
+
+/// What to remember of a model once it is written.
+struct Written {
+    id: DocId,
+    version: u32,
+    meshes: Vec<u32>,
+    edge: Option<(u32, NewName)>,
+    grass: Option<(u32, NewName)>,
+}
+
+impl Written {
+    fn note(self, project: &mut Project) {
+        if let Some(doc) = project.parts.get_mut::<ModelBank>().ok().and_then(|bank| bank.open_mut(self.id).ok()) {
+            if doc.version == self.version {
+                doc.meshes_were_written(&self.meshes);
+            }
+            is_written(&mut doc.edge, self.edge);
+            is_written(&mut doc.grass, self.grass);
+        }
+        if let Err(error) = ModelViews::close_unused(project, self.id) {
+            tracing::error!("A model that was saved couldn't be closed: {error}");
+        }
+    }
+}
+
+fn is_written<T>(file: &mut Option<Sidecar<T>>, written: Option<(u32, NewName)>) {
+    let Some((object, name)) = written else { return };
+    // Another one can have taken its place since
+    let name = name.lock().take();
+    if let (Some(file), Some(name)) = (file.as_mut().filter(|file| file.object == object), name) {
+        file.file = Some(name);
+        file.is_new = false;
+    }
+}
+
+/// `CanEditEdge`: the game's objects have theirs in the binder. That of a map piece is in the map's.
+pub fn can_have_edge(container: &ModelContainer, game: ProjectType) -> bool {
+    game == ProjectType::SDT && container.has_end(".objbnd.dcx")
+}
+
+/// `CanBuildGrass`.
+pub fn can_have_grass(container: &ModelContainer, game: ProjectType) -> bool {
+    let is_map_piece = container.has_end(".mapbnd.dcx");
+    match game {
+        ProjectType::SDT => is_map_piece && container.map.as_deref().is_some_and(|map| !map.is_empty()),
+        ProjectType::ER | ProjectType::NR => is_map_piece || container.has_end(".geombnd.dcx"),
+        ProjectType::AC6 => container.has_end(".geombnd.dcx"),
+        _ => false,
+    }
+}
+
+/// A file that can't be written doesn't hold the others. The answer is the first error then, so that the models stay
+/// unsaved.
+fn write_binder(source: &Source, files: &SaveFiles, path: &sb_project::vfs::VfsPath, models: &[Model]) -> Result<()> {
+    let reading = Reading::new(source.game(), &source.settings)?;
+    let read = ModelBinder::read(files.files().fs(), path, &reading)
+        .map_err(|error| source.failed("MODEL_Data_Failed_To_Read_Binder_File", path.as_str(), error))?;
+    let mut binder =
+        read.filter(|binder| !binder.files().is_empty()).ok_or_else(|| binder::missing(path, &source.text))?;
+    let mut entries = Entries { files: binder.files_mut(), source, path: path.as_str(), errors: Vec::new(), count: 0 };
+    for model in models {
+        entries.put(model, files);
+    }
+    let Entries { errors, count, .. } = entries;
+    if count > 0 {
+        binder.write(files, path)?;
+    }
+    let mut errors = errors.into_iter();
+    let Some(first) = errors.next() else { return Ok(()) };
+    errors.for_each(|error| tracing::error!("{error}"));
+    Err(first)
+}
+
+/// The files of a binder while models are put into it.
+struct Entries<'a> {
+    files: &'a mut Vec<BinderFile>,
+    source: &'a Source,
+    path: &'a str,
+    errors: Vec<AppError>,
+    /// How many were replaced or added.
+    count: usize,
+}
+
+impl Entries<'_> {
+    fn put(&mut self, model: &Model, files: &SaveFiles) {
+        let game = self.source.game();
+        self.put_flver(model);
+        self.put_file(&model.clm2, "CLM2", files);
+        self.put_file(&model.hkxpwv, "HKXPWV", files);
+        self.put_file(&model.acb, "ACB", files);
+        if game == ProjectType::SDT {
+            self.put_file(&model.edge, "EDGE", files);
+        }
+        if has_grass(game) {
+            self.put_file(&model.grass, "GRASS", files);
+        }
+        self.add_edge(model);
+        self.add_grass(model);
+    }
+
+    /// Goes where the model was read from. When that is gone, to every file with its name, or the only one there is.
+    fn put_flver(&mut self, model: &Model) {
+        let bytes = match model.flver_bytes(self.source, self.path) {
+            Ok(bytes) => bytes,
+            Err(error) => return self.errors.push(error),
+        };
+        let is_named = |file: &&mut BinderFile, name: &str| name_of(file).to_lowercase() == name;
+        let mut places: Vec<&mut BinderFile> = match &model.file {
+            Some(name) => self.files.iter_mut().filter(|file| is_named(file, name)).collect(),
+            None => Vec::new(),
+        };
+        if places.is_empty() {
+            let has_name = |file: &BinderFile| {
+                is_model(&name_of(file).to_lowercase()) && is_same(pure_file_name(name_of(file)), &model.name)
+            };
+            let only = only_flver_file(self.files).filter(|_| !self.files.iter().any(has_name));
+            let is_it = |(index, file): &(usize, &mut BinderFile)| Some(*index) == only || has_name(file);
+            places = self.files.iter_mut().enumerate().filter(is_it).map(|(_, file)| file).collect();
+        }
+        if places.is_empty() {
+            let gone = AppError::not_found(format!("The model {} isn't in the file anymore", model.name));
+            return self.errors.push(self.source.failed("MODEL_Data_Failed_To_Write_FLVER", self.path, gone));
+        }
+        for file in places {
+            tracing::info!("{}", (self.source.text)("MODEL_Data_Write_FLVER_Log", &[name_of(file)]));
+            file.bytes.clone_from(&bytes);
+            self.count += 1;
+        }
+    }
+
+    /// A file goes back to where it was read from: a binder can have those of several models, which are told apart only by
+    /// that.
+    fn put_file<T: SoulsFile>(&mut self, file: &Option<Sidecar<T>>, kind: &str, files: &SaveFiles) {
+        let Some((sidecar, name)) = file.as_ref().and_then(|file| Some((file, file.file.as_ref()?))) else { return };
+        let key = format!("MODEL_Data_Failed_To_Write_{kind}");
+        let bytes = match sidecar.bytes() {
+            Ok(bytes) => bytes,
+            Err(error) => return self.errors.push(self.source.failed(&key, name, error)),
+        };
+        let places = self.files.iter_mut().filter(|file| name_of(file).to_lowercase() == *name);
+        let mut is_there = false;
+        for place in places {
+            place.bytes.clone_from(&bytes);
+            self.count += 1;
+            is_there = true;
+        }
+        if is_there {
+            tracing::info!("{}", (self.source.text)(&format!("MODEL_Data_Write_{kind}_Log"), &[name]));
+        } else {
+            // Someone else took it out. C# says nothing
+            files.warn((self.source.text)(&key, &[name]));
+        }
+    }
+
+    /// A new EDGE file of an object, as the game's have theirs (`EdgeAuthoring.ObjectDefaults.AddToBinder`): beside the
+    /// model, with the first free ID from 1300.
+    fn add_edge(&mut self, model: &Model) {
+        let Some(edge) = model.edge.as_ref().filter(|edge| edge.is_new) else { return };
+        let added = edge.bytes().and_then(|bytes| {
+            let number = object_number(&model.name).ok_or_else(|| AppError::invalid("The object has no number"))?;
+            let folder = self.model_file(&model.name).or(self.model_file("")).map_or("", |file| folder(name_of(file)));
+            let name = format!("{folder}e{number:06}.edge");
+            if let Some(file) = self.files.iter_mut().find(|file| is_same(name_of(file), &name)) {
+                file.bytes = bytes;
+                return Ok(name_of(file).to_owned());
+            }
+            let mut id = 1300;
+            while self.files.iter().any(|file| file.id == id) {
+                id += 1;
+            }
+            self.files.push(new_file(id, name.clone(), bytes));
+            self.files.sort_by_key(|file| file.id);
+            Ok(name)
+        });
+        self.note_added(added, &model.new_edge, "EDGE");
+    }
+
+    /// A new GRASS file (`GrassBuilder.AddToBinder`): beside the model, with its ID and 1000.
+    fn add_grass(&mut self, model: &Model) {
+        let Some(grass) = model.grass.as_ref().filter(|grass| grass.is_new) else { return };
+        // One that was put there outside of the program stays
+        if self.files.iter().any(|file| name_of(file).to_lowercase().ends_with(".grass")) {
+            let message = (self.source.text)("MODEL_Data_Grass_Already_In_Binder", &[self.path]);
+            return self.errors.push(AppError::refused(message));
+        }
+        let added = grass.bytes().and_then(|bytes| {
+            let beside = self.model_file(&model.name).filter(|_| !model.name.is_empty());
+            let beside = beside.ok_or_else(|| AppError::not_found("The model isn't in the file"))?;
+            let stem = &name_of(beside)[..name_of(beside).len() - ".flver".len()];
+            let file = new_file(beside.id + 1000, format!("{stem}.grass"), bytes);
+            let name = name_of(&file).to_owned();
+            let at = self.files.iter().position(|other| other.id > file.id).unwrap_or(self.files.len());
+            self.files.insert(at, file);
+            Ok(name)
+        });
+        self.note_added(added, &model.new_grass, "GRASS");
+    }
+
+    fn note_added(&mut self, added: Result<String>, new: &NewName, kind: &str) {
+        match added {
+            Ok(name) => {
+                tracing::info!("{}", (self.source.text)(&format!("MODEL_Data_Write_{kind}_Log"), &[&name]));
+                *new.lock() = Some(name.to_lowercase());
+                self.count += 1;
+            }
+            Err(error) => {
+                self.errors.push(self.source.failed(&format!("MODEL_Data_Failed_To_Write_{kind}"), self.path, error))
+            }
+        }
+    }
+
+    /// The first `.flver` file of a model, or of any with an empty name.
+    fn model_file(&self, model: &str) -> Option<&BinderFile> {
+        let is_it = |file: &&BinderFile| {
+            let name = name_of(file);
+            let stem = name[folder(name).len()..].split('.').next().unwrap_or_default();
+            name.to_lowercase().ends_with(".flver") && (model.is_empty() || is_same(stem, model))
+        };
+        self.files.iter().find(is_it)
+    }
+}
+
+impl<T: SoulsFile> Sidecar<T> {
+    fn bytes(&self) -> Result<Vec<u8>> {
+        Ok(sb_containers::write_file(&*self.data, self.compression)?)
+    }
+}
+
+/// With the last backslash.
+fn folder(name: &str) -> &str {
+    name.rfind('\\').map_or("", |at| &name[..=at])
+}
+
+fn new_file(id: i32, name: String, bytes: Vec<u8>) -> BinderFile {
+    BinderFile { flags: FileFlags::FLAG1, id, name: Some(name), bytes, compression_type: DcxType::Zlib }
+}
+
+/// 500 of `o000500`.
+fn object_number(name: &str) -> Option<i32> {
+    name.get(1..)?.parse().ok()
+}

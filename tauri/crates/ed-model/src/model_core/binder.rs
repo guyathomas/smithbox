@@ -1,5 +1,7 @@
 //! The binders that models are in (`ModelContainerWrapper` in `ModelBank.cs`).
 
+use std::borrow::Cow;
+
 use sb_containers::{BinderFile, Bnd3, Bnd4, Bxf3, Bxf4, DcxType, Game, ReadOptions};
 use sb_contract::{AppError, ProjectType, Result};
 use sb_edit::SaveFiles;
@@ -7,6 +9,8 @@ use sb_io::SoulsFile;
 use sb_project::project_model::{containers_game, read_options};
 use sb_project::vfs::{FileSystem, VfsPath};
 use sb_settings::Settings;
+
+use super::flver0::ModelFile;
 
 /// How a file holds its models.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -49,6 +53,19 @@ impl Reading {
     /// A file in a binder or a loose one, with its compression.
     pub fn file<T: SoulsFile>(&self, data: &[u8]) -> Result<(T, DcxType)> {
         Ok(sb_containers::read_file_with(data, &self.options)?)
+    }
+
+    pub fn options(&self) -> ReadOptions {
+        self.options
+    }
+
+    /// The contents without their compression.
+    pub fn plain<'a>(&self, data: &'a [u8]) -> Result<Cow<'a, [u8]>> {
+        Ok(sb_containers::unwrap_dcx(data, &self.options)?.0)
+    }
+
+    pub fn model(&self, game: ProjectType, data: &[u8]) -> Result<ModelFile> {
+        ModelFile::read(game, data, &self.options)
     }
 
     /// Up to Dark Souls Remastered binders have version 3.
@@ -98,12 +115,7 @@ impl ModelBinder {
     }
 
     /// `None` when one of the two isn't there or has nothing in it.
-    pub fn read_pair(
-        fs: &dyn FileSystem,
-        header: &VfsPath,
-        data: &VfsPath,
-        reading: &Reading,
-    ) -> Result<Option<Self>> {
+    pub fn read_pair(fs: &dyn FileSystem, header: &VfsPath, data: &VfsPath, reading: &Reading) -> Result<Option<Self>> {
         let (Some(header), Some(data)) = (fs.try_read(header)?, fs.try_read(data)?) else { return Ok(None) };
         if header.is_empty() || data.is_empty() {
             return Ok(None);
@@ -137,12 +149,8 @@ impl ModelBinder {
     /// Writes it to the project, both files of a split one.
     pub fn write(&self, files: &SaveFiles, path: &VfsPath) -> Result<()> {
         let (header, data) = match &self.binder {
-            AnyBinder::Bnd3(binder) => {
-                return files.write(path, &sb_containers::write_file(binder, self.compression)?)
-            }
-            AnyBinder::Bnd4(binder) => {
-                return files.write(path, &sb_containers::write_file(binder, self.compression)?)
-            }
+            AnyBinder::Bnd3(binder) => return files.write(path, &sb_containers::write_file(binder, self.compression)?),
+            AnyBinder::Bnd4(binder) => return files.write(path, &sb_containers::write_file(binder, self.compression)?),
             AnyBinder::Bxf3(binder) => binder.write()?,
             AnyBinder::Bxf4(binder) => binder.write()?,
         };

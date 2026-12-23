@@ -4,13 +4,14 @@ use std::collections::HashMap;
 use std::ops::Range;
 
 use indexmap::IndexMap;
+use sb_assets::flver::flver2::Flver2;
 use sb_contract::{AppError, DocId, Part, Project, ProjectType, Result};
 use sb_edit::{DocKey, Edit, IdBlocks, UnsavedRule};
 use sb_project::project_model::{FileEntry, Locator};
 use sb_project::vfs::VfsPath;
 
 use super::binder::FileForm;
-use super::doc::ModelDoc;
+use super::doc::{object_count, ModelDoc};
 use super::reading::{is_same, ModelFiles};
 use super::{ModelList, EDITOR};
 
@@ -139,11 +140,28 @@ impl ModelBank {
         // A file can have several models
         let key = format!("{}|{}", bank.container(container)?.path.key(), name.to_lowercase());
         let id = project.open_doc(DocKey::new(EDITOR, key), UnsavedRule::AnyEdit)?;
-        let (doc, objects) = ModelDoc::new(project, id, container, name.to_owned(), files);
-        let bank = project.parts.get_mut::<Self>()?;
-        bank.objects.insert(objects, id);
-        bank.docs.insert(id, doc);
+        let ids = Self::new_objects(project, id, object_count(&files.model.flver))?;
+        let doc = ModelDoc::new(id, container, name.to_owned(), files, ids);
+        project.parts.get_mut::<Self>()?.docs.insert(id, doc);
         Ok(id)
+    }
+
+    /// Replaces an open model and the files beside it by what was read. For `Edit::replace`.
+    pub(super) fn replace_doc(project: &mut Project, doc: DocId, files: ModelFiles) -> Result<()> {
+        let open = project.parts.get::<Self>()?.open(doc)?;
+        let (container, name, version) = (open.container, open.name.clone(), open.version + 1);
+        let ids = Self::new_objects(project, doc, object_count(&files.model.flver))?;
+        let mut new = ModelDoc::new(doc, container, name, files, ids);
+        new.version = version;
+        project.parts.get_mut::<Self>()?.docs.insert(doc, new);
+        Ok(())
+    }
+
+    /// The same for the model alone.
+    pub(super) fn replace_flver(project: &mut Project, doc: DocId, flver: Flver2) -> Result<()> {
+        let ids = Self::new_objects(project, doc, object_count(&flver))?;
+        project.parts.get_mut::<Self>()?.open_mut(doc)?.replace_flver(flver, ids);
+        Ok(())
     }
 
     /// Closes a model with the undo steps that touched it, and gives their number.
@@ -153,11 +171,6 @@ impl ModelBank {
         bank.docs.shift_remove(&doc);
         bank.objects.retain(|owner| *owner != doc);
         Ok(dropped)
-    }
-
-    /// For objects that got their ids elsewhere.
-    pub(super) fn own_objects(&mut self, ids: Range<u32>, doc: DocId) {
-        self.objects.insert(ids, doc);
     }
 }
 

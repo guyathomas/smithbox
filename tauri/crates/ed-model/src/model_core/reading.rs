@@ -1,21 +1,23 @@
 //! Reads a model with the files beside it (`ModelWrapper.LoadFromStorage`). Without locks: loading and other tools use it.
 
+use std::f32::consts::PI;
 use std::sync::Arc;
 
 use sb_assets::flver::flver2::Flver2;
+use sb_containers::{BinderFile, DcxType};
 use sb_contract::{AppError, ProjectType, Result};
 use sb_havok::{HavokDocument, HavokProfile};
-use sb_io::numerics::{Matrix4x4, Vector3};
 use sb_io::SoulsFile;
+use sb_io::{Matrix4x4, Quaternion, Vector3};
 use sb_mapfiles::acb::Acb;
 use sb_mapfiles::clm2::Clm2;
 use sb_mapfiles::edge::Edge;
 use sb_mapfiles::grass::Grass;
 use sb_mapfiles::hkxpwv::Hkxpwv;
-use sb_msb::sdt;
+use sb_msb::sdt::{self, parts::Part, parts::PartData};
 use sb_project::project_model::names::pure_file_name;
 use sb_project::project_model::{FileKind, ProjectModel};
-use sb_project::vfs::{FileSystem, Text, VfsPath};
+use sb_project::vfs::{Text, VfsPath};
 use sb_settings::settings::HavokCollisionType;
 use sb_settings::Settings;
 
@@ -24,19 +26,25 @@ use super::binder::{self, is_model, name_of, FileForm, ModelBinder, Reading};
 use super::doc::{Collision, EdgePlacement};
 use super::flver0::{only_flver_file, ModelFile};
 
-/// A file and its name in the binder, in lower case.
-type Named<T> = Option<(T, Option<String>)>;
+/// A file beside a model that was read.
+#[derive(Debug)]
+pub(super) struct FileRead<T> {
+    pub data: T,
+    pub compression: DcxType,
+    /// Its name in the binder, in lower case. `None` for one of a map.
+    pub file: Option<String>,
+}
 
 /// Everything that belongs to one model.
 #[derive(Debug)]
 pub struct ModelFiles {
     pub model: ModelFile,
     pub(super) file: Option<String>,
-    pub(super) clm2: Named<Clm2>,
-    pub(super) hkxpwv: Named<Hkxpwv>,
-    pub(super) edge: Named<Edge>,
-    pub(super) grass: Named<Grass>,
-    pub(super) acb: Named<Acb>,
+    pub(super) clm2: Option<FileRead<Clm2>>,
+    pub(super) hkxpwv: Option<FileRead<Hkxpwv>>,
+    pub(super) edge: Option<FileRead<Edge>>,
+    pub(super) grass: Option<FileRead<Grass>>,
+    pub(super) acb: Option<FileRead<Acb>>,
     pub(super) collision: Option<Collision>,
     pub(super) edge_placements: Vec<EdgePlacement>,
 }
@@ -54,13 +62,33 @@ impl Source {
         self.model.descriptor.project_type
     }
 
-    fn reading(&self) -> Reading {
+    pub(super) fn reading(&self) -> Result<Reading> {
         Reading::new(self.game(), &self.settings)
     }
 
-    /// A file that can't be read is left out, and the log says so.
+    /// An error with the text that C# has for it. What went wrong is in the details.
+    pub(super) fn failed(&self, key: &str, name: &str, error: AppError) -> AppError {
+        let details = match error.details {
+            Some(details) => format!("{}\n{details}", error.message),
+            None => error.message,
+        };
+        AppError { code: error.code, message: (self.text)(key, &[name]), details: Some(details) }
+    }
+
+    /// Something beside the model that can't be read is left out, and the log says so.
     fn note<T>(&self, key: &str, name: &str, result: Result<T>) -> Option<T> {
-        result.map_err(|error| tracing::error!("{}: {error}", (self.text)(key, &[name]))).ok()
+        result.map_err(|error| tracing::error!("{}", self.failed(key, name, error))).ok()
+    }
+
+    fn model(&self, name: &str, data: &[u8]) -> Result<ModelFile> {
+        let read = self.reading()?.model(self.game(), data);
+        read.map_err(|error| self.failed("MODEL_Data_Failed_To_Read_FLVER", name, error))
+    }
+
+    /// A file of the binder that goes with the model.
+    fn read_beside<T: SoulsFile>(&self, key: &str, name: &str, data: &[u8]) -> Option<FileRead<T>> {
+        let (data, compression) = self.note(key, name, self.reading().and_then(|reading| reading.file(data)))?;
+        Some(FileRead { data, compression, file: Some(name.to_owned()) })
     }
 }
 
@@ -69,8 +97,7 @@ pub fn model_names(source: &Source, container: &ModelContainer) -> Result<Vec<St
     if container.form == FileForm::Loose {
         return Ok(vec![container.name.clone()]);
     }
-    let fs = source.model.files.fs();
-    let binder = read_binder(source, fs, &container.path)?;
+    let binder = read_binder(source, &container.path)?;
     Ok(names(&binder))
 }
 
@@ -87,12 +114,10 @@ fn names(binder: &ModelBinder) -> Vec<String> {
     names
 }
 
-fn read_binder(source: &Source, fs: &dyn FileSystem, path: &VfsPath) -> Result<ModelBinder> {
-    let read = ModelBinder::read(fs, path, &source.reading()).map_err(|error| {
-        let message = (source.text)("MODEL_Data_Failed_To_Read_Binder_File", &[path.as_str()]);
-        AppError { message, ..error.clone() }.with_details(error.message)
-    });
-    read?.ok_or_else(|| binder::missing(path, &source.text))
+fn read_binder(source: &Source, path: &VfsPath) -> Result<ModelBinder> {
+    let read = source.reading().and_then(|reading| ModelBinder::read(source.model.files.fs(), path, &reading));
+    let read = read.map_err(|error| source.failed("MODEL_Data_Failed_To_Read_Binder_File", path.as_str(), error))?;
+    read.ok_or_else(|| binder::missing(path, &source.text))
 }
 
 /// Ignores case, as the names of files do.
@@ -100,55 +125,51 @@ pub(super) fn is_same(a: &str, b: &str) -> bool {
     a.to_lowercase() == b.to_lowercase()
 }
 
+/// `IsGrassGame`
+pub fn has_grass(game: ProjectType) -> bool {
+    matches!(game, ProjectType::SDT | ProjectType::ER | ProjectType::AC6 | ProjectType::NR)
+}
+
 /// Reads a model and its files. A file beside the model that can't be read is left out; without the model it fails.
 pub fn read_model(source: &Source, container: &ModelContainer, name: &str) -> Result<ModelFiles> {
-    let fs = source.model.files.fs();
     let game = source.game();
     if container.form == FileForm::Loose {
-        let model = ModelFile::read(game, &fs.read(&container.path)?).map_err(|error| unreadable(source, name, error))?;
+        let model = source.model(name, &source.model.files.fs().read(&container.path)?)?;
         return Ok(ModelFiles::only(model, None));
     }
-    let binder = read_binder(source, fs, &container.path)?;
-    let (model, file) = find_model(source, &binder, name)?;
-    let mut files = ModelFiles::only(model, file);
+    let binder = read_binder(source, &container.path)?;
+    let (model, file) = find_model(source, &binder, name)?.ok_or_else(|| no_model(name))?;
+    let mut files = ModelFiles::only(model, Some(file));
     let models = names(&binder);
-    let has_grass = matches!(game, ProjectType::SDT | ProjectType::ER | ProjectType::AC6 | ProjectType::NR);
+    // Of two files that fit it is the last one that can be read, as in C#
     for file in binder.files() {
         let (full, bytes) = (name_of(file).to_lowercase(), &file.bytes[..]);
         let pure = pure_file_name(name_of(file));
-        let named = || Some(full.clone());
         // `o0000.hkx`, or `o00_0100_h.hkx` in Dark Souls II. Others are its skeleton, animations and broken pieces
-        if full.contains(".hkx") && !full.contains(".hkxpwv") && (is_same(pure, name) || is_same(pure, &format!("{name}_h")))
-        {
-            files.collision = Some(read_collision(game, pure, None, bytes));
+        let is_collision = is_same(pure, name) || is_same(pure, &format!("{name}_h"));
+        if full.contains(".hkx") && !full.contains(".hkxpwv") && is_collision {
+            files.collision = Some(read_collision(source, pure, None, bytes));
         }
         if full.contains(".clm2") && pure.contains(name) {
-            let read = source.note("MODEL_Data_Failed_To_Read_CLM2", &full, read(source, bytes));
-            files.clm2 = read.map(|clm2| (clm2, named())).or(files.clm2);
+            files.clm2 = source.read_beside("MODEL_Data_Failed_To_Read_CLM2", &full, bytes).or(files.clm2);
         }
         if full.contains(".hkxpwv") && pure == name {
-            let read = source.note("MODEL_Data_Failed_To_Read_HKXPWV", &full, read(source, bytes));
-            files.hkxpwv = read.map(|hkxpwv| (hkxpwv, named())).or(files.hkxpwv);
+            files.hkxpwv = source.read_beside("MODEL_Data_Failed_To_Read_HKXPWV", &full, bytes).or(files.hkxpwv);
         }
-        if has_grass && full.contains(".grass") && is_same(pure, name) {
-            let read = source.note("MODEL_Data_Failed_To_Read_GRASS", &full, read(source, bytes));
-            files.grass = read.map(|grass| (grass, named())).or(files.grass);
+        if has_grass(game) && full.contains(".grass") && is_same(pure, name) {
+            files.grass = source.read_beside("MODEL_Data_Failed_To_Read_GRASS", &full, bytes).or(files.grass);
         }
         // An object has one. That of a map piece isn't in its binder
         if game == ProjectType::SDT && full.contains(".edge") {
-            let read = source.note("MODEL_Data_Failed_To_Read_EDGE", &full, read(source, bytes));
-            files.edge = read.map(|edge| (edge, named())).or(files.edge);
+            files.edge = source.read_beside("MODEL_Data_Failed_To_Read_EDGE", &full, bytes).or(files.edge);
         }
         if full.ends_with(".acb") && files.acb.is_none() && has_acb(container, &models, name) {
-            let read = source.note("MODEL_Data_Failed_To_Read_ACB", &full, read(source, bytes));
-            files.acb = read.map(|acb| (acb, named()));
+            files.acb = source.read_beside("MODEL_Data_Failed_To_Read_ACB", &full, bytes);
         }
     }
-    if let Some(collision) = read_asset_collision(source, container, name) {
-        files.collision = Some(collision);
-    }
+    files.collision = read_asset_collision(source, container, name).or(files.collision);
     if let Some((edge, placements)) = read_map_edge(source, container, name) {
-        files.edge = Some((edge, None));
+        files.edge = Some(edge);
         files.edge_placements = placements;
     }
     Ok(files)
@@ -170,63 +191,55 @@ impl ModelFiles {
     }
 }
 
-fn read<T: SoulsFile>(source: &Source, bytes: &[u8]) -> Result<T> {
-    Ok(sb_containers::read_file_with::<T>(bytes, &source.reading().options)?.0)
+fn no_model(name: &str) -> AppError {
+    AppError::not_found(format!("There is no model \"{name}\" in the file"))
 }
 
-fn unreadable(source: &Source, name: &str, error: AppError) -> AppError {
-    let message = (source.text)("MODEL_Data_Failed_To_Read_FLVER", &[name]);
-    AppError { message, ..error.clone() }.with_details(error.message)
-}
-
-/// The model by its name, and its name in the binder. Of two with the name it is the last one, as in C#.
-fn find_model(source: &Source, binder: &ModelBinder, name: &str) -> Result<(ModelFile, Option<String>)> {
+/// The model by its name, and its name in the binder in lower case. Of two with the name it is the last one, as in C#.
+fn find_model(source: &Source, binder: &ModelBinder, name: &str) -> Result<Option<(ModelFile, String)>> {
     let files = binder.files();
-    let game = source.game();
+    let read = |file: &BinderFile| {
+        let model = source.model(name_of(file), &file.bytes)?;
+        Ok((model, name_of(file).to_lowercase()))
+    };
+    let is_it =
+        |file: &&BinderFile| is_model(&name_of(file).to_lowercase()) && is_same(pure_file_name(name_of(file)), name);
     let mut failure = None;
-    let is_it = |full: &str| is_model(&full.to_lowercase()) && is_same(pure_file_name(full), name);
-    for file in files.iter().rev().filter(|file| is_it(name_of(file))) {
-        match ModelFile::read(game, &file.bytes) {
-            Ok(model) => return Ok((model, Some(name_of(file).to_lowercase()))),
-            Err(error) => failure = failure.or(Some(unreadable(source, name_of(file), error))),
+    for file in files.iter().rev().filter(is_it) {
+        match read(file) {
+            Ok(model) => return Ok(Some(model)),
+            Err(error) => failure = failure.or(Some(error)),
         }
     }
-    // Demon's Souls: `am_f_0000_l` holds `AM_F_0000.flver`
-    if let (None, Some(file)) = (&failure, only_flver_file(game, files).and_then(|index| files.get(index))) {
-        let model = ModelFile::read(game, &file.bytes).map_err(|error| unreadable(source, name_of(file), error))?;
-        return Ok((model, Some(name_of(file).to_lowercase())));
+    match failure {
+        Some(error) => Err(error),
+        // Demon's Souls: `am_f_0000_l` holds `AM_F_0000.flver`
+        None => only_flver_file(files).map(|index| read(&files[index])).transpose(),
     }
-    Err(failure.unwrap_or_else(|| AppError::not_found(format!("There is no model \"{name}\" in the file"))))
 }
 
 /// Only the model, as the game has it (`ModelWrapper.ReadVanillaFlver`). `None` when the game has no such file.
 pub fn read_vanilla(source: &Source, container: &ModelContainer, name: &str) -> Result<Option<Flver2>> {
     let fs = source.model.files.vanilla();
-    let game = source.game();
-    if container.form == FileForm::Loose {
-        let Some(data) = fs.try_read(&container.path)? else { return Ok(None) };
-        return Ok(Some(ModelFile::read(game, &data).map_err(|error| unreadable(source, name, error))?.flver));
-    }
-    let Some(binder) = ModelBinder::read(fs, &container.path, &source.reading())? else { return Ok(None) };
-    let has_it = binder.files().iter().any(|file| is_model(&name_of(file).to_lowercase()));
-    if !has_it {
-        return Ok(None);
-    }
-    match find_model(source, &binder, name) {
-        Ok((model, _)) => Ok(Some(model.flver)),
-        Err(error) if error.code == sb_contract::ErrorCode::NotFound => Ok(None),
-        Err(error) => Err(error),
-    }
+    let model = if container.form == FileForm::Loose {
+        fs.try_read(&container.path)?.map(|data| source.model(name, &data)).transpose()?
+    } else {
+        match ModelBinder::read(fs, &container.path, &source.reading()?)? {
+            Some(binder) => find_model(source, &binder, name)?.map(|(model, _)| model),
+            None => None,
+        }
+    };
+    Ok(model.map(|model| model.flver))
 }
 
 /// Only the model, from the project's files. For tools that look at many without opening them.
 pub fn read_flver(source: &Source, container: &ModelContainer, name: &str) -> Result<Flver2> {
-    let fs = source.model.files.fs();
-    if container.form == FileForm::Loose {
-        let model = ModelFile::read(source.game(), &fs.read(&container.path)?);
-        return Ok(model.map_err(|error| unreadable(source, name, error))?.flver);
-    }
-    Ok(find_model(source, &read_binder(source, fs, &container.path)?, name)?.0.flver)
+    let model = if container.form == FileForm::Loose {
+        source.model(name, &source.model.files.fs().read(&container.path)?)?
+    } else {
+        find_model(source, &read_binder(source, &container.path)?, name)?.ok_or_else(|| no_model(name))?.0
+    };
+    Ok(model.flver)
 }
 
 /// Dark Souls II has one ACB in a binder. It goes with the model that is named as the binder, or with the first one. That of
@@ -239,10 +252,10 @@ fn has_acb(container: &ModelContainer, models: &[String], name: &str) -> bool {
     owner.is_some_and(|owner| is_same(owner, name))
 }
 
-fn read_collision(game: ProjectType, name: &str, binder: Option<String>, bytes: &[u8]) -> Collision {
+fn read_collision(source: &Source, name: &str, binder: Option<String>, bytes: &[u8]) -> Collision {
     let read = || {
-        let profile = HavokProfile::from_game(&format!("{game:?}"))?;
-        let data = sb_containers::unwrap_dcx(bytes, &Default::default()).ok()?.0;
+        let profile = HavokProfile::from_game(source.game().folder())?;
+        let data = source.reading().ok()?.plain(bytes).ok()?;
         HavokDocument::read(&data, profile, None).ok()
     };
     Collision { name: name.to_owned(), binder, document: read().map(Arc::new) }
@@ -253,35 +266,37 @@ fn read_asset_collision(source: &Source, container: &ModelContainer, name: &str)
     if !container.has_end(".geombnd.dcx") {
         return None;
     }
-    let fs = source.model.files.fs();
     let suffixes = match source.settings.viewport.CurrentHavokCollisionType {
         HavokCollisionType::High => ["h", "l"],
         _ => ["l", "h"],
     };
-    for suffix in suffixes {
+    let read = |suffix: &str| {
         let binder_name = format!("{}_{suffix}", container.name);
-        let Ok(path) = container.path.parent().join(&format!("{binder_name}.geomhkxbnd.dcx")) else { continue };
-        let read = ModelBinder::read(fs, &path, &source.reading());
-        let Some(Some(binder)) = source.note("MODEL_Data_Failed_To_Read_Binder_File", path.as_str(), read) else {
-            continue;
-        };
+        let path = container.path.parent().join(&format!("{binder_name}.geomhkxbnd.dcx")).ok()?;
+        let read = source.reading();
+        let read = read.and_then(|reading| ModelBinder::read(source.model.files.fs(), &path, &reading));
+        let binder = source.note("MODEL_Data_Failed_To_Read_Binder_File", path.as_str(), read)??;
         let entry = format!("{name}_{suffix}");
-        if let Some(file) = binder.files().iter().find(|file| is_same(pure_file_name(name_of(file)), &entry)) {
-            return Some(read_collision(source.game(), pure_file_name(name_of(file)), Some(binder_name), &file.bytes));
-        }
-    }
-    None
+        let file = binder.files().iter().find(|file| is_same(pure_file_name(name_of(file)), &entry))?;
+        Some(read_collision(source, pure_file_name(name_of(file)), Some(binder_name), &file.bytes))
+    };
+    suffixes.into_iter().find_map(read)
 }
 
 /// Sekiro: a map keeps the EDGE file of each collision, under the number that the map piece has too.
-fn read_map_edge(source: &Source, container: &ModelContainer, name: &str) -> Option<(Edge, Vec<EdgePlacement>)> {
+fn read_map_edge(
+    source: &Source,
+    container: &ModelContainer,
+    name: &str,
+) -> Option<(FileRead<Edge>, Vec<EdgePlacement>)> {
     let map = container.map.as_deref().filter(|map| !map.is_empty())?;
     if source.game() != ProjectType::SDT || !container.has_end(".mapbnd.dcx") {
         return None;
     }
     let path = |extension| VfsPath::new(&format!("/map/{map}/{map}.{extension}")).ok();
     let (header, data) = (path("edgebhd")?, path("edgebdt")?);
-    let read = ModelBinder::read_pair(source.model.files.fs(), &header, &data, &source.reading());
+    let read = source.reading();
+    let read = read.and_then(|reading| ModelBinder::read_pair(source.model.files.fs(), &header, &data, &reading));
     let binder = source.note("MODEL_Data_Failed_To_Read_EDGE", header.as_str(), read)??;
     // `m11_00_00_00_000200.edge.dcx`
     let is_it = |file: &str| {
@@ -289,10 +304,10 @@ fn read_map_edge(source: &Source, container: &ModelContainer, name: &str) -> Opt
         file.split('.').next().is_some_and(|stem| is_same(stem, name)) && file.to_lowercase().contains(".edge")
     };
     let file = binder.files().iter().find(|file| is_it(name_of(file)))?;
-    let edge = source.note("MODEL_Data_Failed_To_Read_EDGE", header.as_str(), self::read(source, &file.bytes))?;
+    let edge = source.read_beside("MODEL_Data_Failed_To_Read_EDGE", header.as_str(), &file.bytes)?;
     let number = name.rsplit('_').next().unwrap_or(name);
     let placements = source.note("MODEL_Data_Failed_To_Read_Edge_Placement", map, edge_placements(source, map, number));
-    Some((edge, placements.unwrap_or_default()))
+    Some((FileRead { file: None, ..edge }, placements.unwrap_or_default()))
 }
 
 /// Every map piece `m<number>` of a map with the first collision `h<number>`. The collision has the points of the EDGE file,
@@ -301,11 +316,34 @@ fn edge_placements(source: &Source, map: &str, number: &str) -> Result<Vec<EdgeP
     let maps = source.model.locator.list(FileKind::Maps);
     let Some(entry) = maps.iter().find(|entry| entry.name == map) else { return Ok(Vec::new()) };
     let Some(data) = source.model.files.fs().try_read(&entry.path)? else { return Ok(Vec::new()) };
-    let map: sdt::MapFile = read(source, &data)?;
+    let (map, _) = source.reading()?.file::<sdt::MapFile>(&data)?;
     Ok(placements(&map, number))
 }
 
-fn placements(_: &sdt::MapFile, _: &str) -> Vec<EdgePlacement> {
-    let _ = (Matrix4x4::IDENTITY, Vector3::ZERO);
-    Vec::new()
+fn placements(map: &sdt::MapFile, number: &str) -> Vec<EdgePlacement> {
+    let is_of = |part: &Part, kind: char| {
+        part.model_name.as_deref().is_some_and(|model| is_same(model, &format!("{kind}{number}")))
+    };
+    let parts = &map.parts.entries;
+    let mut collisions = parts.iter().filter(|part| matches!(part.data, PartData::Collision(_)));
+    let Some(collision) = collisions.find(|part| is_of(part, 'h')) else { return Vec::new() };
+    let world = world_of(collision);
+    let pieces = parts.iter().filter(|part| matches!(part.data, PartData::MapPiece(_)) && is_of(part, 'm'));
+    pieces
+        .filter_map(|piece| {
+            let to_model = world * world_of(piece).invert()?;
+            Some(EdgePlacement { map_piece: piece.name.clone(), collision: collision.name.clone(), to_model })
+        })
+        .collect()
+}
+
+/// Where a part is in the map (`GetPartWorld`).
+fn world_of(part: &Part) -> Matrix4x4 {
+    let angle = |axis, degrees: f32| Quaternion::from_axis_angle(axis, degrees * PI / 180.0);
+    let turn = |x, y, z| Vector3::new(x, y, z);
+    let rotation = angle(turn(0.0, 1.0, 0.0), part.rotation.y)
+        * angle(turn(0.0, 0.0, 1.0), part.rotation.z)
+        * angle(turn(1.0, 0.0, 0.0), part.rotation.x);
+    let scale = if part.scale == Vector3::ZERO { Vector3::ONE } else { part.scale };
+    Matrix4x4::from_scale(scale) * Matrix4x4::from_quaternion(rotation) * Matrix4x4::from_translation(part.position)
 }

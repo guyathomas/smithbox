@@ -7,8 +7,8 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use ed_model::model_core::flver0::{only_flver_file, ModelFile};
-use ed_model::model_core::meta::{ModelClass, ModelMeta};
 use ed_model::model_core::transfer::{TransferDummy, TransferFile, TransferMaterial, TransferTexture};
+use ed_model::model_core::{ModelClass, ModelMeta};
 use sb_assets::flver::flver0::Flver0;
 use sb_assets::flver::flver2::{FaceSet, Flver2, Material, Texture};
 use sb_assets::flver::Dummy;
