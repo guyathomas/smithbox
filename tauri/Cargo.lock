@@ -1040,6 +1040,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-esd"
+version = "3.0.0"
+dependencies = [
+ "chrono",
+ "ed-param",
+ "ed-project",
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fx",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-map"
 version = "3.0.0"
 dependencies = [
@@ -1844,6 +1869,7 @@ name = "headless"
 version = "3.0.0"
 dependencies = [
  "ed-emevd",
+ "ed-esd",
  "ed-map",
  "ed-model",
  "ed-param",

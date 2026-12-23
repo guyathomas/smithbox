@@ -1,0 +1,386 @@
+{
+  "Game": "DS3",
+  "Files": {
+    "game/script/talk/m30_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEq8AAALNRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VjPbxJBFP5gKRBitOmJ4x48eLGimJZ4KkhjYyhiaSqajQKlhEaFRtakN689eGgvntmL4egf4MGbePPo0YOHajVprKYm1q6Z3Zl093WHbRsaY8Ij8Ob75v2YN5mdtyGTz16FJQGEAEzZAInJ7OTcBHCe426QW+nMCmhwzOxN0zQ/RWws9KsgUAPw3mET47GE7sQAZj4R6BMnBiwBeOGwOcf9he6MAXUAewEgj2vQcANpzGIaGmqoQEcFGtpYxBMsYwU6NIt7hIfQ8BhJJPAACfKr4RJ0a459LiOBcSyhbVU12CzLaKKOFsahYxU6Tq+KK6dYxUGWpCuLLWv8vDA1Go1C4XwAsMbPN94G2fj17ssdxtcvbv1m/MbYu13uakm9XcwJH/adB7AaAcIAZng8lc8xHAWQ4mcuDuAsyw/bvhe2x42IbcfiwKFZrE2xUIewuEzEFPNnwmKAn1GnBMQzRPwE3jfNZ0z3uKGoV2CTz3fEMyjOPcGsHqd/fMSNZ0bc9mJ9tL4PJE6ZxFn3iXNGwvvhLok76Lp+kThvSJxtnzgy/rh4UOs5aX4Zpnw8QvaZYHF+o+H+67xJ/GT5LhC73BH9UsQuT/A216rPOguS+vz2b06SL+WTr3TCfPci3vdEwSdfmfiNBo+Wr0r8xL3YCB/mPyvez80XCf9dAdY84uxI7H9I+G8Sfk8Buh7x/0js9yX8Vwm/JeF/SnjTg58n+7tAsEbwfYJrBNcJ3uQDlTeekuLGdH5d6Y97ooHZr4JIcb3CdZfrj1xnjLSRMTLGdSNrTBnpQ9r9luWWZktXK011upj9N/0/x2twyrD/H+wPE3qeh/2//30qZNj/3fsy7P//T/9n96JX/58Nefe9vIRfCHn3/zsS+5KEvy3hyyHv/l+R2FclfEHC35LwdyX8ogc/7P9Jx/8TbqkXizm1+lRXmy32EvAXYvzVVw==",
+    "game/script/talk/m31_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACXoAAAItRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZbNaxNRFMV/rTYTRaTLLLMQqZsaUWxw1cQUi9QQ2iJFBm1qDC1qGswsumuXXfZPcHb5M1xmJX6C+AEu/FpJUReuHHkzd2ByO8+pJQ9mzpzz7j33vTvJzFTrtUuEY4xxYDYilGZqM4uX4YzwnTGJ8o6H2BBu4oMgCD45EY/RxLeA3UTMSfGKsXsCTPh3oM4VXK5R4QZzuLRo4tHEpcddHrFBFw831B5wH5eHXOQCdyhRGjq7nMcL5wwz52nu0QtXM9oqG3Ros8k0Hlt40Z6kL6aXk/k8QkM0x9mfUz8MP7f29Jfh7d7SgsFjciwDWw7kgHnJKcqc4XmgLD0sAKdNHaL4QS66XneiOONDAo3XM7lODuOL1EDyzTAeyL1LjnhPfZUX8z9BsG1wkOhFkgcy/1gmYj/NzX6S+YWJYT4/MRwfr0/v743yWVU+exk+pyx6Fu8r31Hv67fyeaJ89jN8bPr/8lGt56j1bVzrBUf1WfH495vP/Xud11Werd6Uils4ZF5ZxdUV3xcsZqyzYdlfVv8WLfXKGfVWjljvlpP+nGhk1FtVeZPjh6u3pvLi5+J67qD+3En/37yw6G8d2E3xeWeJf2/RX1t0837tp/h/tsR/seivLPpLi/7Bon9N0ZdVf28q7ip+W/GW4m3Fv8lFUV48K4Ix1/N7al7zQfwCiz5tKAt2BfuCHwWrfsWv+lX/ql/zZ/3KARz++hgenU2v2OwU55ZqfwEXx+6O",
+    "game/script/talk/m32_00_00_00.talkesdbnd.dcx": "bm8gYmluZGVy",
+    "project/.smithbox/Project/ESD/Comments/m30_00_00_00.talkesdbnd.json": "ewogICJ0MzAwMDEwIjogeyAiMSI6IHsgIjAiOiAiYSBzdGF0ZSIsICIwL2VudHJ5LzEiOiAiYSBjb21tYW5kIiwgIjAvZXhpdC8wIjogIiIsICIwL2MwIjogImEgdHJhbnNpdGlvbiIsICIwL2MwL2MxIjogImluIGl0IiwgIjEvYzAvYzAvcDAiOiAiaXRzIGNvbW1hbmQiLCAiMS9jMSI6ICJzaGFyZWQiLCAiMC9jOSI6ICJsb3N0IiwgIngiOiAibG9zdCB0b28iLCAiMC9jMC9wNSI6ICJubyBzdWNoIGNvbW1hbmQiLCAiMC9lbnRyeS8wLzEiOiAidG9vIGxvbmciLCAiMC9jMC9jMC9wMC9jMCI6ICJ0b28iLCAiMTIvd2hpbGUvMCI6ICJ3aGlsZSIsICIxIjogIiAiLCAiXHVGRkZEIjogImFmdGVyIHRoZSBuZXh0IiwgIvCfmIAiOiAiaW4gVVRGLTE2IiwgIjEyICI6ICJzcGFjZXMiIH0sCiAgICAiMjE0NzQ4MzY0NyI6IHsgIjAiOiAieDAiIH0sICIwMSI6IHsgIjAiOiAid3JpdHRlbiBpbiBhbm90aGVyIHdheSIgfSwgIjc3IjogeyAiNSI6ICJubyBtYWNoaW5lIiwgIjIiOiAiaW4gdGhpcyBvcmRlciIgfSB9LAogICJ0MzAwMDMwIjogeyAiMSI6IHsgImIiOiAia2VwdCIsICJhIjogbnVsbCB9LCAiMyI6IG51bGwgfSwKICAidDMwMDAyMCI6IG51bGwsCiAgImdvbmUiOiB7ICIxIjogeyAiMCI6ICJkcm9wcGVkIiB9IH0KfQ==",
+    "project/.smithbox/Project/ESD/Comments/m31_00_00_00.talkesdbnd.json": "eyBkYW1hZ2Vk",
+    "project/menu/menu.menuesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAEKIAAAJURENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VVNTxNRFD1Q6DS2MSy7EB03ChtESaRxRccSiaENAWKImQhD2qYuGEwYiDt3xiU/wXHVpUs/E+JH0gXo1qVx5ZIlK2uecx+0t+92kBATQ2/S3jnnfr33MvOOUypMjE8WJudvAgGABIAdHNkUgB9WxJUB1Agr/hyAlynAAvCU8GF+CqgAeEG4dMu9ky9Ou2Uv8Ny1ir/pXlP/y95YZaNsij70q+tjwePAFCuqSudPZXVjYbaP1q1+iwC2LCAJYAaAitkUUzgFIEdrzQI4D2AIUX4jGT3XrGhPqg9avOr1Ko0OU31BM0D1ysihyUz1UVZndRr/ajafKN+gxH7iNW5S/DkFdD+O1X5a67OD7XhmsD1fr4/v7xvrs8L6bMf0yQh8HK6zvqe9rwPWZ4f12Y/pI/F/i09rPSedL2HOZy12zgzr9zeV7L7Ou6xOmjfC8maPWZdjeSWG98nbMeucE/YXd37zwrxczLylE867b5nvibmYeSusbqj/ePNWWZ2+F2vJTv512vzdvBH4D2ngmaHPRyH/k8C/F/jdNFA39N8T8r8I/DuBfyvwnwX+q4FfZOd7j2GX4QcMlxmuMvyTHmwSnqVEO+bx7UR33NACNhC5HPlH5Ovkv5N3wnzohE54OyyEU2G+w6+hAh+bWIYHbv56YHu+Pb1QoL39Y/2/oMWsxXr6f3Q+yvj73NP/7veptp7+t59LT///H/1X96JJ/4czZt27KPBXMmb9vyrkjwj8ZYEfz5j1/7qQf0PgbYG/JPCjAj9h4M+6/hcP9d8B8BsQNo4h",
+    "project/script/talk/m31_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEfQAAAKhRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VjNaxNBFP/FNNlYtFk9Rb3kIFIvNVqxwVMTUyxaQ2mLFFm0qWloUdPS7KE3rx77J3T9gKD15sfVY06ee/TgwWNRkYLgytudwd2XfVktVRDyIHnz+837mDc7mbekXK1chCcJJAGM+wCFscrYzCXgtMLmIWVlD3h6J+Fjsndd1/1o+Fhrsq8D2A7YDKpYWtOAzI8nesQZBJYArCeAKi7DwlWUcAMTsFBHDTZqsNDCXaxjBWuwYXncfdyDhQcYxXncQQGF0LeFc7C9OUL0PYIltLwVH2yWFTTRwCpGYGMDNv5eFRdCVeyp50OPzcxkoKCHaXzmy/BnwmcX338l/P3o9W8012jNThFOqs8cgA0DSAOYVL55NUc4A6ConmkOwBDlg2/fSfvjZcO3ozgIaIq1lUWXUFyoHFD+JBQD6pwERdfWZn4a/3Ddh6Q7gT0JYlfNb+kzruY5pnqC/rlUGE+mwvZ6fby+HRZngcXZjIlzRODjcJvFPei69licdyzObkwcif9TfFDr2W9+CXM+Z7B9Zlif30y69zqvMT8p3zCzm/pNvyKzqzK8q3Q+Zp3TQn1x+zcj5CvG5JvfZ75bRvQ9MR2Tb4H56Z4Zl2+R+el7cTndzTvZ6N/NY4F/ngUeRcR5IdhvC/wzgX+VBdoR8V8L9m8E/qnAPxH4lwL/NoKfY/t7k2GL4dsM1xluMPxJDfKq8cwnw5jPbyZ7445uYP6rFopKryndVvqD0mWn5JSdsnPFqTjjTqlLh990wtJctfO1Zn5itqJq+8f9f4AMmPT7/6/9IeHnud//e9+nWvr9P7wv/f7///R/uhej+n/KjO57aYEfMqP7f1awNwX+sMDnzOj+f0KwPynwGYE3BP6YwJ+K4Pv9fzTwHwHwE20BrfQ=",
+    "project/script/talk/m99_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACXoAAAIuRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZa7b9NQFMZ/LTQJCKFKWTJmYGAqQUIkZWpCKipUoqitUIUsaEqIWgFpRDx0gzG8pIrHgnh5y5/BmI2FgZGBgQWUkQmjax9LzkkuLlWuZH/+vnvOd+49iR+VWvUCwZhhFlgKCYVitbh2Ec4IfzQjUe7xAOvCTbzv+/73dMgjNPFNoBeLOSleEXZOgAn/BdS4hMMVylxjGYcmDVwaOHS5zQN26eDiBNo97uJwn0UWuUWBwsjZ4RxuMGfYeQoscIdusJrpVtmlTYs9FnDZxw33JH0xvZzPZBAaoDm2vwzfGF78/LNleKu7vmrwmBwbwH4aUsCK5ORlzvAMUJIe5oDTpg5h/CAVXu+kwzjjQwyNVy/L2DC+SA0k3wzjgfx28RHtqa/yIv7H9x8aHMR6Eee+zH+UichPc7OfeH5ubpSvzI3GR+vT+/uqfLaUz0GCzymLnsT7ynfa+/qtfD4pn2GCj03/Xz6t9Ry1vo1rPZdWfVY8+v9mUv9e51WVZ6t3VsWtHjKvpOJqig8F8wnrrFv2l9S/NUu9UkK9zSPWu5Ge/JyoJ9TbUnnzs4ert63youfiTmpcf5ydfN88segvstCb4PPSEv/Koj+36G+z0J/g/84S/96iP7PoTy36a4v+YYK+ofp7XXFH8ZuKNxVvKf5DLvLy4tkUjLieP1Dzmg+iF1j4aUNJsCPYF/wmWPHKXsWreJe9qrfklcdw9OtjdLT33HyjnV9er/4FhGXr2w=="
+  },
+  "Steps": [
+    {
+      "Step": "open m30_00_00_00.talkesdbnd",
+      "Answer": {
+        "Alias": "",
+        "Error": null,
+        "Files": [
+          {
+            "Name": "t300010",
+            "EntryName": "t300010.esd",
+            "Alias": "",
+            "IsDlse": false,
+            "Data": "1a46cc84e5d08c57",
+            "Compression": "None",
+            "Machines": [
+              "1 1 3 ",
+              "2147483647 x0 1 ",
+              "2147483646 x1 2 "
+            ],
+            "States": [],
+            "Comments": {
+              "1": {
+                "0": "a state",
+                "0/c0": "a transition",
+                "0/c0/c1": "in it",
+                "0/c1": "shared",
+                "0/entry/1": "a command",
+                "1/c0/c0/p0": "its command",
+                "12": "spaces",
+                "12/while/0": "while"
+              },
+              "2147483646": {
+                "0/c1": "shared"
+              },
+              "2147483647": {
+                "0": "x0"
+              }
+            }
+          },
+          {
+            "Name": "t300020",
+            "EntryName": "t300020.esd",
+            "Alias": "Interactable: Path of the Dragon Gesture Pickup",
+            "IsDlse": false,
+            "Data": "567e767764ffa1dd",
+            "Compression": "None",
+            "Machines": [
+              "1 1 3 ",
+              "2147483647 x0 1 ",
+              "2147483646 x1 2 "
+            ],
+            "States": [],
+            "Comments": {}
+          },
+          {
+            "Name": "t300030",
+            "EntryName": "t300030.esd",
+            "Error": "ESD Editor: couldn't read t300030.esd in /script/talk/m30_00_00_00.talkesdbnd.dcx."
+          }
+        ]
+      },
+      "Messages": [
+        "ESD Editor: couldn't read t300030.esd in /script/talk/m30_00_00_00.talkesdbnd.dcx."
+      ],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project : "
+      ],
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "open m32_00_00_00.talkesdbnd",
+      "Answer": {
+        "Alias": "",
+        "Error": "ESD Editor: couldn't read /script/talk/m32_00_00_00.talkesdbnd.dcx.",
+        "Files": []
+      },
+      "Messages": [
+        "ESD Editor: couldn't read /script/talk/m32_00_00_00.talkesdbnd.dcx."
+      ],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game failed : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project : "
+      ],
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "open menu.menuesdbnd",
+      "Answer": {
+        "Alias": "",
+        "Error": null,
+        "Files": [
+          {
+            "Name": "menu_a",
+            "EntryName": "menu_a.esd",
+            "Alias": "",
+            "IsDlse": false,
+            "Data": "1b68788213a23166",
+            "Compression": "None",
+            "Machines": [
+              "1 1 3 ",
+              "2147483647 x0 1 ",
+              "2147483646 x1 2 "
+            ],
+            "States": [],
+            "Comments": {}
+          },
+          {
+            "Name": "Menu_B",
+            "EntryName": "Menu_B.esd",
+            "Alias": "",
+            "IsDlse": false,
+            "Data": "406ae9d76d363784",
+            "Compression": "None",
+            "Machines": [
+              "1 1 3 ",
+              "2147483647 x0 1 ",
+              "2147483646 x1 2 "
+            ],
+            "States": [],
+            "Comments": {}
+          }
+        ]
+      },
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game failed : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a Menu_B"
+      ],
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "header m30_00_00_00.talkesdbnd t300010 5",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game unsaved read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game failed : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a Menu_B"
+      ],
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "undo",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game failed : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a Menu_B"
+      ],
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "redo",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game unsaved read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game failed : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a Menu_B"
+      ],
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "removeEntry m30_00_00_00.talkesdbnd t300010 1 0 0",
+      "Answer": null,
+      "Messages": [],
+      "List": null,
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "comment m30_00_00_00.talkesdbnd t300010 1 0/c1 new",
+      "Answer": null,
+      "Messages": [],
+      "List": null,
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "comment m30_00_00_00.talkesdbnd t300020 1 12 end ",
+      "Answer": null,
+      "Messages": [],
+      "List": null,
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "save",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game failed : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a Menu_B"
+      ],
+      "Unsaved": [],
+      "Written": {
+        "project/.smithbox/Project/ESD/Comments/m30_00_00_00.talkesdbnd.json": "ewogICJ0MzAwMDEwIjogewogICAgIjEiOiB7CiAgICAgICIwIjogImEgc3RhdGUiLAogICAgICAiMC9jMCI6ICJhIHRyYW5zaXRpb24iLAogICAgICAiMC9jMC9jMC9wMC9jMCI6ICJ0b28iLAogICAgICAiMC9jMC9jMSI6ICJpbiBpdCIsCiAgICAgICIwL2MwL3A1IjogIm5vIHN1Y2ggY29tbWFuZCIsCiAgICAgICIwL2MxIjogIm5ldyIsCiAgICAgICIwL2M5IjogImxvc3QiLAogICAgICAiMC9lbnRyeS8wIjogImEgY29tbWFuZCIsCiAgICAgICIwL2VudHJ5LzAvMSI6ICJ0b28gbG9uZyIsCiAgICAgICIxL2MwL2MwL3AwIjogIml0cyBjb21tYW5kIiwKICAgICAgIjEyIjogInNwYWNlcyIsCiAgICAgICIxMi93aGlsZS8wIjogIndoaWxlIiwKICAgICAgIngiOiAibG9zdCB0b28iLAogICAgICAiXHVEODNEXHVERTAwIjogImluIFVURi0xNiIsCiAgICAgICJcdUZGRkQiOiAiYWZ0ZXIgdGhlIG5leHQiCiAgICB9LAogICAgIjIxNDc0ODM2NDYiOiB7CiAgICAgICIwL2MxIjogIm5ldyIKICAgIH0sCiAgICAiMjE0NzQ4MzY0NyI6IHsKICAgICAgIjAiOiAieDAiCiAgICB9LAogICAgIjc3IjogewogICAgICAiNSI6ICJubyBtYWNoaW5lIiwKICAgICAgIjIiOiAiaW4gdGhpcyBvcmRlciIKICAgIH0KICB9LAogICJ0MzAwMDIwIjogewogICAgIjEiOiB7CiAgICAgICIxMiI6ICJlbmQiCiAgICB9CiAgfSwKICAidDMwMDAzMCI6IHsKICAgICIxIjogewogICAgICAiYiI6ICJrZXB0IiwKICAgICAgImEiOiBudWxsCiAgICB9LAogICAgIjMiOiBudWxsCiAgfQp9",
+        "project/script/talk/m30_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEm8AAAM4RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja1VjNTxNxEH39oG2IH4QYQ4wxG0OMMYpVDDTGA9QSiSm1UoJoGm35aCBqaWRNuHnl4AEununF9Ogf4IGbePPIkYMHFE2aoMFEZM1vO5u2ww5b1mL0R2D2vZ1585vN7r4N0UTsGszlgR9AXwUg3BvrHe4BOgmXvJSlqyxgmrDKNwzDKAUpj+IbLzAJ4ENNTitpWTHTCqj0Hk815yPVW7HQCkwBeFWTc5zqrZhpB3IAdjxAAteRxi30YwgDSGMSWejIIo05TOAZZlCAjrTJPcFjpPEU3QjjEcLsbxqXoZvn1M8VhNGFKcyZUzW3ywzyyGEWXdAxDx2HN8XVQ5yi2qW7rktlLdD9okJbKAQf8R7APH659M6rjt9uv95SfO7S5k/FL7W/36ZSc+XmUnGrRv2OALgRBAIABklPo3MKhwBE6J7rAHBU9QfMe30xUDm+GKzkKR3URKXVgr1L6aplzaDq1VIaoHu0dikd89lgdRbeNYwXKq5SojWvhQ06v2w9g3SeYzVPbX1HSz0ebKnPt/bH51tmOhlWN++gc0TgnfAi0232XCtMp8R01hx0JP6guFn7cdtfwpxfZ/trC7L9Uiw77LOd1Un9yqzfiQbrwPJOMlymGArsv88OYT6n63dK6Kc59NNc9jsbtH9PRBz6dbK6Nm9j/c6xOqW/4QOSgb38J5/9c/NZ4LcE/pvAfxX4HR9QsNnPLyF/V+C/CPymwH8XeMOGP82u4xmGzzN8geENOtDIQMZ89ZifX/Ttj1ctI6p80iFCsUCxRHGdYrTYX4wWo8WbxVixr9hvRuu4/kupuvKzupbNawOpmOzf8wfw72Pk3yp/lfx7mvxb6aAmKq047X0//1b1/4J/q3ma4XNrgn97BZ9tln+XBP9u1lw/mM4K0yn/Zf/+0/247S9hJz8bFPzGyRdvN+jD/P0Vb7AuwvISLv006dJPh4V+Tn465rLfA8G/kw79Mi79e9zGv9V7cdrGL4f89s9NQuBH/cCCjc49IX9M4O8KfMYPlGz0s0L+uMAnBf6OwN8X+AkbfoRd31GG0ww/ZHiS4dx/4Pu1sf7/C/Url0rFtfHnupafVR8BvwHJPcqZ"
+      },
+      "Gone": []
+    },
+    {
+      "Step": "undo",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game failed : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a Menu_B"
+      ],
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "comment m30_00_00_00.talkesdbnd t300020 1 12 ",
+      "Answer": null,
+      "Messages": [],
+      "List": null,
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "save",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game failed : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a Menu_B"
+      ],
+      "Unsaved": [],
+      "Written": {
+        "project/.smithbox/Project/ESD/Comments/m30_00_00_00.talkesdbnd.json": "ewogICJ0MzAwMDEwIjogewogICAgIjEiOiB7CiAgICAgICIwIjogImEgc3RhdGUiLAogICAgICAiMC9jMCI6ICJhIHRyYW5zaXRpb24iLAogICAgICAiMC9jMC9jMC9wMC9jMCI6ICJ0b28iLAogICAgICAiMC9jMC9jMSI6ICJpbiBpdCIsCiAgICAgICIwL2MwL3A1IjogIm5vIHN1Y2ggY29tbWFuZCIsCiAgICAgICIwL2MxIjogIm5ldyIsCiAgICAgICIwL2M5IjogImxvc3QiLAogICAgICAiMC9lbnRyeS8wLzEiOiAidG9vIGxvbmciLAogICAgICAiMC9lbnRyeS8xIjogImEgY29tbWFuZCIsCiAgICAgICIxL2MwL2MwL3AwIjogIml0cyBjb21tYW5kIiwKICAgICAgIjEyIjogInNwYWNlcyIsCiAgICAgICIxMi93aGlsZS8wIjogIndoaWxlIiwKICAgICAgIngiOiAibG9zdCB0b28iLAogICAgICAiXHVEODNEXHVERTAwIjogImluIFVURi0xNiIsCiAgICAgICJcdUZGRkQiOiAiYWZ0ZXIgdGhlIG5leHQiCiAgICB9LAogICAgIjIxNDc0ODM2NDYiOiB7CiAgICAgICIwL2MxIjogIm5ldyIKICAgIH0sCiAgICAiMjE0NzQ4MzY0NyI6IHsKICAgICAgIjAiOiAieDAiCiAgICB9LAogICAgIjc3IjogewogICAgICAiNSI6ICJubyBtYWNoaW5lIiwKICAgICAgIjIiOiAiaW4gdGhpcyBvcmRlciIKICAgIH0KICB9LAogICJ0MzAwMDMwIjogewogICAgIjEiOiB7CiAgICAgICJiIjogImtlcHQiLAogICAgICAiYSI6IG51bGwKICAgIH0sCiAgICAiMyI6IG51bGwKICB9Cn0=",
+        "project/script/talk/m30_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEq8AAALORENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7Vi/b9NQEP4S55ciBFWnjB4YWCiBoDZiakIqKpSG0FQlIAuSNI1SAUlFjNSNtQNDuzDHC8rIH8DARtgYGRkYCgWpoqAiUWr04vdU++IXt1UqhJSLkvP3+e4739Ozz0o6l7mKnvkQADBtAcSnMlPzk8B5jjt+HqWzKKDOMYs3TdP8FLaw8K/8QBXAe1tMlGsJ344CLHzSN0AnCiwDeGGLOcfzhW+PAzUA+z4gh2vQcAMpzGEGGqooQ0cZGlpYwhOsYBU6tB73CA+h4TESiOMB4uRXwyXovXPscxlxTGAZrV5Xw62yggZqaGICOtag4/S6uHKKXRxWSTiqWLbO9wtzY5EIFM77gN7x8823fnb8eu/lLuNrF7d/M35z/N0eT+1ZrVXIihz2XQCwFgZCAGa5nsrPMRwBkOR7LgbgLKsPK74bso7rYSuO6cDmmVYQ/cZ0mYkeWD4zpgG+R+3mE/cQyRP4wDSfMd/lgaJfgU1+vi3uQbHvCWb92PNjQSeeDTrjxfXR/j4QnRLR2fDQOSPhvXCH6A67r19E5w3R2fHQkfHHxcO6npPWl2HKx8JknQkW+zcSGnydN0merN4FEpc9Yl6SxOUI3uFe9bjOvKQ/r/Wbl9RLetQrnrDevbD7cyLvUa9E8sb8R6tXIXlMf0sB6qF+/rPift98kfDfFWDdRWdXEv9Dwn+T8PsK0HHR/yOJP5DwXyX8toT/KeFNF36BrO8iwRrB9wmuElwjeIsfqHzwFBUnpuc3lMG4KwaY9SqIJPer3He4/8h92kgZaSNtXDcyxrSR6vPOtyynNZq6Wm6oM4XMv5n/Wd6D3Ubz/3B9mNH9PJr/g5+nwkbz37kuo/n//8x/9lx0m/9zAfe5l5PwiwH3+X9HEl+U8LclfCngPv/LkviKhM9L+FsS/q6EX3LhR/M/Yft/wmm1QiGrVp7qaqPJXgL+Amez1HE="
+      },
+      "Gone": []
+    },
+    {
+      "Step": "header menu.menuesdbnd Menu_B 6",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game failed : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project unsaved read : menu_a Menu_B"
+      ],
+      "Unsaved": [
+        "/menu/menu.menuesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "save",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game read : t300010 t300020 t300030",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m32_00_00_00.talkesdbnd /script/talk/m32_00_00_00.talkesdbnd.dcx game failed : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a Menu_B"
+      ],
+      "Unsaved": [],
+      "Written": {
+        "project/menu/menu.menuesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAEKIAAAJURENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VVNTxNRFD1S6TR0Ylh2oThuADeIkkjjio4lEEMbAsQQMxHGtE1dMJgwGHfuiEt+guOqS5eKmBA+ki782Lo0rlyydGXNc+4Ac/tuBwkxMfYm7e05795z33uZzrHLxbHR8eL43G3AB5ACsIPjmADwzQi5CoA6YcX3AXidAQwAG4SP6jNAFcArwuU7zlShNOlUXN91VqreunNDfS+5I9W1im71sVdbHfGf+bq1kuq0f3fW1uZnLtC+1WcBwFMDSAOYBqDWLFpTOAMgT3vNAbgEoB9hfTMd/q4b4ZmUDk5kpfUmi7ZQuqAZoH4VlNBioXRUNFhfhH+2Ws9VblJhD/ERbtH6S1qI9DhW5znZn+uN4+neeH20P36+L0xnmelsJuiYAp+EG0z3vM/1g+nsMJ3DBB2J/1N8Xvs563wJcz5nsHtmOHp+M+nO+7zH+qR5w6xu5pR9eVZXZviQspWwz1nhfEn3NyfMyyfMWzzjvAeG/j0xmzBvmfX195xu3iPWF70X6+l2/m1W/7/ZEvjdLPBCo7Mn1O8L/HuB/5AFGhr9j0L9J4HfFvh3An8g8J81/AK73/sMOww/ZLjCcI3h7/TDIuNZTMUxX99MdcbNyMAuhilP+QnlBuWvlO2gENiBHdwNisFEUGjLK6jCwzqW4IKHt+pbrmdNzhfpbH/Z/+nRiUXX/4/vRwV/nrv+3/l9GkXX/+P30vX/f8f/L5t6/79i6n1vQOAHTb3/Dwn1wwJ/TeBHTb3/3xTqbwm8JfBXBf66wI9p+P/d/0tH/m8D+AUTD43/"
+      },
+      "Gone": []
+    },
+    {
+      "Step": "comment menu.menuesdbnd menu_a 1 0 written at once",
+      "Answer": null,
+      "Messages": [],
+      "List": null,
+      "Unsaved": [],
+      "Written": {
+        "project/.smithbox/Project/ESD/Comments/menu.menuesdbnd.json": "ewogICJtZW51X2EiOiB7CiAgICAiMSI6IHsKICAgICAgIjAiOiAid3JpdHRlbiBhdCBvbmNlIgogICAgfQogIH0KfQ=="
+      },
+      "Gone": []
+    },
+    {
+      "Step": "comment menu.menuesdbnd Menu_B 1 0 of the second",
+      "Answer": null,
+      "Messages": [],
+      "List": null,
+      "Unsaved": [],
+      "Written": {
+        "project/.smithbox/Project/ESD/Comments/menu.menuesdbnd.json": "ewogICJNZW51X0IiOiB7CiAgICAiMSI6IHsKICAgICAgIjAiOiAib2YgdGhlIHNlY29uZCIKICAgIH0KICB9LAogICJtZW51X2EiOiB7CiAgICAiMSI6IHsKICAgICAgIjAiOiAid3JpdHRlbiBhdCBvbmNlIgogICAgfQogIH0KfQ=="
+      },
+      "Gone": []
+    },
+    {
+      "Step": "comment menu.menuesdbnd Menu_B 1 0 ",
+      "Answer": null,
+      "Messages": [],
+      "List": null,
+      "Unsaved": [],
+      "Written": {
+        "project/.smithbox/Project/ESD/Comments/menu.menuesdbnd.json": "ewogICJtZW51X2EiOiB7CiAgICAiMSI6IHsKICAgICAgIjAiOiAid3JpdHRlbiBhdCBvbmNlIgogICAgfQogIH0KfQ=="
+      },
+      "Gone": []
+    },
+    {
+      "Step": "comment menu.menuesdbnd menu_a 1 0 ",
+      "Answer": null,
+      "Messages": [],
+      "List": null,
+      "Unsaved": [],
+      "Written": {
+        "project/.smithbox/Project/ESD/Comments/.archive/menu.menuesdbndTIME.json": "ewogICJtZW51X2EiOiB7CiAgICAiMSI6IHsKICAgICAgIjAiOiAid3JpdHRlbiBhdCBvbmNlIgogICAgfQogIH0KfQ=="
+      },
+      "Gone": [
+        "project/.smithbox/Project/ESD/Comments/menu.menuesdbnd.json"
+      ]
+    }
+  ]
+}

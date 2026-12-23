@@ -1,0 +1,611 @@
+{
+  "Game": "DS3",
+  "Files": {
+    "game/chr/c0000.esd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAB+AAAAF8RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarVW7TgJBFD0+WIgxhm4pKS0ttxS0IIYYosQQYwxRQyhRsPERG18ln+B0+xmWfIKlpSWllWsm3EngsNdBwiXk7Dn33nNnJvtodQ+rSwBW5F8H0MsCAYAKAJsrSs7yHIAIwBqAAoANAHmM6gfB6Lot/dYHY2i9OiGmwvpCZkD6bVgPGwmF9bERU5/jP0nyYHEghcuiO55I/k0Szo+53c94fyEzySuZyXq3Pt7fB/k0yafv8VlXdB+PyXfR+/omn3fyGXp8NP2/fFHrmXe+xlkvZOmcibv7Nxf8vc496tPmbVJddca+iOr2iQ8Fi5511pT9+c7vQJkXeeY15px3nE1/T9Q885rUl1+ebd4Z9bn3YjuY1i/D9OfmStFvQuA1xedWqb9T9GtFfwyBOMX/Sal/VvSeoncV/V7RX1L0Op3vEfET4qfEL4i3iH/JRVE+PA1BxznfpzzzgfuArY4gEuwIxoKfgmVTMmVTNjtm12yb0hSeY0t+wC+QYa+j",
+    "game/script/talk/m30_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACXoAAAIvRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZY/b9NgEMZ/TWgSEEIdM2ZgYCpBIBoxNSEVFSpV1FaoQhY0EKJWQBoRD91g7MBQvgFeUD4EAxv5CIwMDOWvKgqCAWp09vtKzjUvLlUuSs7Pc3fPve/ZsV1brF8isgkywGwMKM/UZ5Yuw1mDn06YLP9E5BsGS34YhuH7fIytl/wWsJ3IOWW0rO+eBEn/CixyBY9rVLnBHB4tmvg08ehxj8ds0MXHi7iHPMDjERcpc4ey+vU4jx/F5HOBMtPcpxetZrxdNujQZpNpfLbw4z2ZucgspwqFyFuT42fP32Qk5dXPl/vCtXvLC4Kz5rsCbOUhB8xHZwVKJia4AFTMDIvAGelDnD/Ixcfr+ThPdEh40doVIWWiK2ZDUi8mGphzlzSzRfqqzuKDMHwifpCYRRKHJv7CBKyexrKfZH1xchjPTw7n2/Xp/b1VOmtKZydF57SDT8N9pTvuff1SOq+Vzl6Kjov/Xzyu9Ry3vwtrvphXc1bYXr+F3L/XeV3VufqdU3kLR6yrqLxFhfeML6Wss+HYX9r8lhz9Kin9Vo/Z71Z+9H2ikdJvTdVNZY7W766qs/fF9dxh/kN29P/mo4P/loXtETr7jvzvDv6Lg/+dhf4I/T+O/AMH/9nBf3LwPxx8OIJfUfO9qbCn8G2FWwq3Fd41ByXz4Fk13mId31FxjQf2ARa/2lAxvmt83/h3xteCalALasHVoB7MBtVDfvjtY9g6m36p2SnNLdf/AjBL8Gk=",
+    "game/script/talk/m31_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACXoAAAItRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZbNaxNRFMV/rTYTRaTLLLMQqZsaUWxw1cQUi9QQ2iJFBm1qDC1qGswsumuXXfZPcHb5M1xmJX6C+AEu/FpJUReuHHkzd2ByO8+pJQ9mzpzz7j33vTvJzFTrtUuEY4xxYDYilGZqM4uX4YzwnTGJ8o6H2BBu4oMgCD45EY/RxLeA3UTMSfGKsXsCTPh3oM4VXK5R4QZzuLRo4tHEpcddHrFBFw831B5wH5eHXOQCdyhRGjq7nMcL5wwz52nu0QtXM9oqG3Ros8k0Hlt40Z6kL6aXk/k8QkM0x9mfUz8MP7f29Jfh7d7SgsFjciwDWw7kgHnJKcqc4XmgLD0sAKdNHaL4QS66XneiOONDAo3XM7lODuOL1EDyzTAeyL1LjnhPfZUX8z9BsG1wkOhFkgcy/1gmYj/NzX6S+YWJYT4/MRwfr0/v743yWVU+exk+pyx6Fu8r31Hv67fyeaJ89jN8bPr/8lGt56j1bVzrBUf1WfH495vP/Xud11Werd6Uils4ZF5ZxdUV3xcsZqyzYdlfVv8WLfXKGfVWjljvlpP+nGhk1FtVeZPjh6u3pvLi5+J67qD+3En/37yw6G8d2E3xeWeJf2/RX1t0837tp/h/tsR/seivLPpLi/7Bon9N0ZdVf28q7ip+W/GW4m3Fv8lFUV48K4Ix1/N7al7zQfwCiz5tKAt2BfuCHwWrfsWv+lX/ql/zZ/3KARz++hgenU2v2OwU55ZqfwEXx+6O",
+    "project/.smithbox/Project/ESD/Comments/m97_00_00_00.talkesdbnd.json": "eyAidDk3MDAwMCI6IHsgIjEiOiB7ICIwIjogImxlZnQiLCAiMC9lbnRyeS8wIjogImxvc3QiIH0gfSB9",
+    "project/script/talk/m31_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEfQAAAKhRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VjNaxNBFP/FNNlYtFk9Rb3kIFIvNVqxwVMTUyxaQ2mLFFm0qWloUdPS7KE3rx77J3T9gKD15sfVY06ee/TgwWNRkYLgytudwd2XfVktVRDyIHnz+837mDc7mbekXK1chCcJJAGM+wCFscrYzCXgtMLmIWVlD3h6J+Fjsndd1/1o+Fhrsq8D2A7YDKpYWtOAzI8nesQZBJYArCeAKi7DwlWUcAMTsFBHDTZqsNDCXaxjBWuwYXncfdyDhQcYxXncQQGF0LeFc7C9OUL0PYIltLwVH2yWFTTRwCpGYGMDNv5eFRdCVeyp50OPzcxkoKCHaXzmy/BnwmcX338l/P3o9W8012jNThFOqs8cgA0DSAOYVL55NUc4A6ConmkOwBDlg2/fSfvjZcO3ozgIaIq1lUWXUFyoHFD+JBQD6pwERdfWZn4a/3Ddh6Q7gT0JYlfNb+kzruY5pnqC/rlUGE+mwvZ6fby+HRZngcXZjIlzRODjcJvFPei69licdyzObkwcif9TfFDr2W9+CXM+Z7B9Zlif30y69zqvMT8p3zCzm/pNvyKzqzK8q3Q+Zp3TQn1x+zcj5CvG5JvfZ75bRvQ9MR2Tb4H56Z4Zl2+R+el7cTndzTvZ6N/NY4F/ngUeRcR5IdhvC/wzgX+VBdoR8V8L9m8E/qnAPxH4lwL/NoKfY/t7k2GL4dsM1xluMPxJDfKq8cwnw5jPbyZ7445uYP6rFopKryndVvqD0mWn5JSdsnPFqTjjTqlLh990wtJctfO1Zn5itqJq+8f9f4AMmPT7/6/9IeHnud//e9+nWvr9P7wv/f7///R/uhej+n/KjO57aYEfMqP7f1awNwX+sMDnzOj+f0KwPynwGYE3BP6YwJ+K4Pv9fzTwHwHwE20BrfQ=",
+    "project/script/talk/m99_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACXoAAAIuRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZa7b9NQFMZ/LTQJCKFKWTJmYGAqQUIkZWpCKipUoqitUIUsaEqIWgFpRDx0gzG8pIrHgnh5y5/BmI2FgZGBgQWUkQmjax9LzkkuLlWuZH/+vnvOd+49iR+VWvUCwZhhFlgKCYVitbh2Ec4IfzQjUe7xAOvCTbzv+/73dMgjNPFNoBeLOSleEXZOgAn/BdS4hMMVylxjGYcmDVwaOHS5zQN26eDiBNo97uJwn0UWuUWBwsjZ4RxuMGfYeQoscIdusJrpVtmlTYs9FnDZxw33JH0xvZzPZBAaoDm2vwzfGF78/LNleKu7vmrwmBwbwH4aUsCK5ORlzvAMUJIe5oDTpg5h/CAVXu+kwzjjQwyNVy/L2DC+SA0k3wzjgfx28RHtqa/yIv7H9x8aHMR6Eee+zH+UichPc7OfeH5ubpSvzI3GR+vT+/uqfLaUz0GCzymLnsT7ynfa+/qtfD4pn2GCj03/Xz6t9Ry1vo1rPZdWfVY8+v9mUv9e51WVZ6t3VsWtHjKvpOJqig8F8wnrrFv2l9S/NUu9UkK9zSPWu5Ge/JyoJ9TbUnnzs4ert63youfiTmpcf5ydfN88segvstCb4PPSEv/Koj+36G+z0J/g/84S/96iP7PoTy36a4v+YYK+ofp7XXFH8ZuKNxVvKf5DLvLy4tkUjLieP1Dzmg+iF1j4aUNJsCPYF/wmWPHKXsWreJe9qrfklcdw9OtjdLT33HyjnV9er/4FhGXr2w=="
+  },
+  "Steps": [
+    {
+      "Step": "suggest m30_00_00_00.talkesdbnd",
+      "Answer": "m30_00_00_01",
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game : ",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Chr c0000 /chr/c0000.esd.dcx game : "
+      ],
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "suggest m99_00_00_00.talkesdbnd",
+      "Answer": "m99_00_00_01",
+      "Messages": [],
+      "List": null,
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "suggest c0000",
+      "Answer": "c0000_copy",
+      "Messages": [],
+      "List": null,
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "duplicate m30_00_00_00.talkesdbnd m31_00_00_00",
+      "Answer": null,
+      "Messages": [
+        "m31_00_00_00 is already in this binder."
+      ],
+      "List": null,
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "duplicate m30_00_00_00.talkesdbnd map",
+      "Answer": null,
+      "Messages": [
+        "Talk binders are named after their map: mAA_BB_CC_DD (e.g. m10_00_00_00)."
+      ],
+      "List": null,
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "duplicate m30_00_00_00.talkesdbnd m98_00_00_00",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx new unsaved read : t300010",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Chr c0000 /chr/c0000.esd.dcx game : "
+      ],
+      "Unsaved": [
+        "/script/talk/m98_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "undo",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Chr c0000 /chr/c0000.esd.dcx game : "
+      ],
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "redo",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx new unsaved read : t300010",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Chr c0000 /chr/c0000.esd.dcx game : "
+      ],
+      "Unsaved": [
+        "/script/talk/m98_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "new m30_00_00_00.talkesdbnd m97_00_00_00 menu",
+      "Answer": null,
+      "Messages": [
+        "Talk ESDs are named t followed by the talk ID (e.g. t100010000)."
+      ],
+      "List": null,
+      "Unsaved": [
+        "/script/talk/m98_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "new m30_00_00_00.talkesdbnd m97_00_00_00 t970000",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx new unsaved read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx new unsaved read : t300010",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Chr c0000 /chr/c0000.esd.dcx game : "
+      ],
+      "Unsaved": [
+        "/script/talk/m97_00_00_00.talkesdbnd.dcx",
+        "/script/talk/m98_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "new c0000 x t1",
+      "Answer": null,
+      "Messages": [
+        "Only ESDs inside a binder (.talkesdbnd, .chresdbnd, .menuesdbnd) can be duplicated or deleted here."
+      ],
+      "List": null,
+      "Unsaved": [
+        "/script/talk/m97_00_00_00.talkesdbnd.dcx",
+        "/script/talk/m98_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "duplicate c0000 c0001",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx new unsaved read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx new unsaved read : t300010",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx new unsaved read : c0001"
+      ],
+      "Unsaved": [
+        "/script/talk/m97_00_00_00.talkesdbnd.dcx",
+        "/script/talk/m98_00_00_00.talkesdbnd.dcx",
+        "/chr/c0001.esd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "save",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game : ",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [],
+      "Written": {
+        "project/chr/c0001.esd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAB+AAAAF+RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarVW7TgJRED2iLMQYQ7eUlJbabSloQQwxRIkhxhiihlCiYOMjNr5KPsHb7WdQ8gmWlpaUVq65MjeBw46LhCHk7Dkzc+bem300O4eVJQDL8q8B6GYAD0AZgM0VJGd5FkAAYBVAHsA6gBxG9QNvdN2SfuuDMbRebR9TYX0hMyD9NqyHjYjC+tgIqc/x7yh6sDiQwpTojkeSf5OE82Nu9zPen09P8nJ6st6tj/f3Tj4N8ukl+KwpehIPyXfR+/oinz75DBN8NP2/fFHrmXe+xlnPZ+icibv7N+v9vc496tPmbVBdZca+gOr2iQ8FCwnrrCr7Szq/A2VekDCvPue840z8e6KaMK9BfbnUbPPOqM+9F1vetH7pxz83V4p+4wOvMT63Sv2dol8r+qMPhDH+T0r9s6J3Fb2j6PeK/hKj1+h8j4ifED8lfkG8SfxTLgry4akLOs75HuWZD9wHbGUEgWBbMBT8ECyZoimZktkxu2bbFKfwHJu/vy0AP5Blr6Q=",
+        "project/script/talk/m97_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAA5YAAAE1RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZOxS8NAFMZ/V6WGTh0dMzjXgGLVqZUUO2gR6xiQYC0WNS3mho6ORRx01M3/wNXVRfAv6X8RucsLnAGhFF+4fHx33/vuvdzloBduY0NRAVo5IWiGzdMd2BB+r0SlVy2eCDf6LMuymuhqjn4NmDmaqtkAKPBJwQCYAz32iTikzTEdIgbEaGIiUi64Y8QETWTnbrgm4pYtAs4JSu+ITUYkDBnTQDNFL+m/R/MPf23XAnkaXJLaTmAi38W0WPc8hFo04/H5y3b/8fn9Yngy1n6c+J1+mOuGaf/IzK/IOANeFVSBrnj4gl3R7Apfl73qglOV1/GgwBMfHDQwNwalML7FOpJvwnggZ+lGobsSrJQ4Tj2ub5HPglwtmVfm/1XP+4K6mXMnTLSKf0ew/fb7PsEPHvW1jQ==",
+        "project/script/talk/m98_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACXoAAAI2RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZY9bxNBEIaf2MQ2CKGULl1QUIVDIHJQxcYREQqWlUQoQieIwViJAMeKr0gHZQqK8A+4Cvf8ATpcU1EiRBE+FfEhUUAO7d2udJ7ccsHKSPbs+87MO7tz9t3VGvULRDZBDpiNAc5MfWbxIpzW+PGEzvKPRb6pscoPwzB8X4yx8Sq/DWwnck5oLeN7x0GlfwUaXMbjKlWuM4dHmxY+LTz63GWTdXr4eBH3gPt4POQSLrdxcEa+Pc7icz5aO5zDYZp79KPdjNNFKaV3WadLhw2m8dnCj8+k56JmOVUqRd6YWj95+iqnUl6/e/FccZ3+0oLCef1ZBraKUADmo6sCFR1TuAS4eoZl4JTqQ5w/LMTrtWKcp3RIeKW1q4SEKV1lJqTqlSkN9LVLmj4iA1Fn8H4YPlJ+mJhFEoc6/kwHjJ7E6jzJ+vLkKJ6fHM03+5PneyN0VoXOTobOSQufhQdC96jP9UvovBQ6exk6Nv5/8VHtZ9z+Niz5clHMWWDz+y0V/r3Pa6LO1u+MyFs4ZJ0r8hoC72lfydhn03K+rPktWvq5Gf1Wxux3s5h+n2hm9FsVdVO5w/W7I+rMfXGtcJD/kE//33y08N/ysJ2i892S/8PCf7Hwv/MwSNH/Y8nft/CfLfwnC//Twocp/LKY7w2BPYFvCdwWuCPwrl5U9INnRXuDZXxHxCUemgdY/GqDq31P+4H2b7WvBdWgFtSCK0E9mA2qB/zo28eodTf8SqtbmVuq/wW65PA5"
+      },
+      "Gone": []
+    },
+    {
+      "Step": "delete m30_00_00_00.talkesdbnd",
+      "Answer": null,
+      "Messages": [
+        "Only the game has this file. The project has no copy to remove, and the game would still load it."
+      ],
+      "List": null,
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "blankFile m31_00_00_00.talkesdbnd t1",
+      "Answer": null,
+      "Messages": [
+        "Only ESDs inside a binder (.talkesdbnd, .chresdbnd, .menuesdbnd) can be duplicated or deleted here."
+      ],
+      "List": null,
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "open m31_00_00_00.talkesdbnd",
+      "Answer": {
+        "Alias": "",
+        "Error": null,
+        "Files": [
+          {
+            "Name": "t310010",
+            "EntryName": "t310010.esd",
+            "Alias": "",
+            "IsDlse": false,
+            "Data": "533934621321c2c2",
+            "Compression": "None",
+            "Machines": [
+              "1 1 3 ",
+              "2147483647 x0 1 ",
+              "2147483646 x1 2 "
+            ],
+            "States": [],
+            "Comments": {}
+          },
+          {
+            "Name": "t310020",
+            "EntryName": "t310020.esd",
+            "Alias": "Interactable: Sacrificial Altar",
+            "IsDlse": false,
+            "Data": "d358e0895bd9ad40",
+            "Compression": "None",
+            "Machines": [
+              "1 1 3 ",
+              "2147483647 x0 1 ",
+              "2147483646 x1 2 "
+            ],
+            "States": [],
+            "Comments": {}
+          }
+        ]
+      },
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game read : t310010 t310020",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "delete m31_00_00_00.talkesdbnd",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game reverting unsaved read : t310010 t310020",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [
+        "/script/talk/m31_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "delete m31_00_00_00.talkesdbnd",
+      "Answer": null,
+      "Messages": [
+        "Already deleted: the project copy moves to the backup folder on save."
+      ],
+      "List": null,
+      "Unsaved": [
+        "/script/talk/m31_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "delete m99_00_00_00.talkesdbnd",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game reverting unsaved read : t310010 t310020",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [
+        "/script/talk/m31_00_00_00.talkesdbnd.dcx",
+        "/script/talk/m99_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "undo",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game reverting unsaved read : t310010 t310020",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Talk m99_00_00_00.talkesdbnd /script/talk/m99_00_00_00.talkesdbnd.dcx project : ",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [
+        "/script/talk/m31_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "redo",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx project game reverting unsaved read : t310010 t310020",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [
+        "/script/talk/m31_00_00_00.talkesdbnd.dcx",
+        "/script/talk/m99_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "duplicate m30_00_00_00.talkesdbnd m99_00_00_00",
+      "Answer": null,
+      "Messages": [
+        "m99_00_00_00 is already in this binder."
+      ],
+      "List": null,
+      "Unsaved": [
+        "/script/talk/m31_00_00_00.talkesdbnd.dcx",
+        "/script/talk/m99_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "save",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx game : ",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [],
+      "Written": {
+        "project/.backup/TIME_deleted/script/talk/m31_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEfQAAAKhRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VjNaxNBFP/FNNlYtFk9Rb3kIFIvNVqxwVMTUyxaQ2mLFFm0qWloUdPS7KE3rx77J3T9gKD15sfVY06ee/TgwWNRkYLgytudwd2XfVktVRDyIHnz+837mDc7mbekXK1chCcJJAGM+wCFscrYzCXgtMLmIWVlD3h6J+Fjsndd1/1o+Fhrsq8D2A7YDKpYWtOAzI8nesQZBJYArCeAKi7DwlWUcAMTsFBHDTZqsNDCXaxjBWuwYXncfdyDhQcYxXncQQGF0LeFc7C9OUL0PYIltLwVH2yWFTTRwCpGYGMDNv5eFRdCVeyp50OPzcxkoKCHaXzmy/BnwmcX338l/P3o9W8012jNThFOqs8cgA0DSAOYVL55NUc4A6ConmkOwBDlg2/fSfvjZcO3ozgIaIq1lUWXUFyoHFD+JBQD6pwERdfWZn4a/3Ddh6Q7gT0JYlfNb+kzruY5pnqC/rlUGE+mwvZ6fby+HRZngcXZjIlzRODjcJvFPei69licdyzObkwcif9TfFDr2W9+CXM+Z7B9Zlif30y69zqvMT8p3zCzm/pNvyKzqzK8q3Q+Zp3TQn1x+zcj5CvG5JvfZ75bRvQ9MR2Tb4H56Z4Zl2+R+el7cTndzTvZ6N/NY4F/ngUeRcR5IdhvC/wzgX+VBdoR8V8L9m8E/qnAPxH4lwL/NoKfY/t7k2GL4dsM1xluMPxJDfKq8cwnw5jPbyZ7445uYP6rFopKryndVvqD0mWn5JSdsnPFqTjjTqlLh990wtJctfO1Zn5itqJq+8f9f4AMmPT7/6/9IeHnud//e9+nWvr9P7wv/f7///R/uhej+n/KjO57aYEfMqP7f1awNwX+sMDnzOj+f0KwPynwGYE3BP6YwJ+K4Pv9fzTwHwHwE20BrfQ=",
+        "project/.backup/TIME_deleted/script/talk/m99_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACXoAAAIuRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZa7b9NQFMZ/LTQJCKFKWTJmYGAqQUIkZWpCKipUoqitUIUsaEqIWgFpRDx0gzG8pIrHgnh5y5/BmI2FgZGBgQWUkQmjax9LzkkuLlWuZH/+vnvOd+49iR+VWvUCwZhhFlgKCYVitbh2Ec4IfzQjUe7xAOvCTbzv+/73dMgjNPFNoBeLOSleEXZOgAn/BdS4hMMVylxjGYcmDVwaOHS5zQN26eDiBNo97uJwn0UWuUWBwsjZ4RxuMGfYeQoscIdusJrpVtmlTYs9FnDZxw33JH0xvZzPZBAaoDm2vwzfGF78/LNleKu7vmrwmBwbwH4aUsCK5ORlzvAMUJIe5oDTpg5h/CAVXu+kwzjjQwyNVy/L2DC+SA0k3wzjgfx28RHtqa/yIv7H9x8aHMR6Eee+zH+UichPc7OfeH5ubpSvzI3GR+vT+/uqfLaUz0GCzymLnsT7ynfa+/qtfD4pn2GCj03/Xz6t9Ry1vo1rPZdWfVY8+v9mUv9e51WVZ6t3VsWtHjKvpOJqig8F8wnrrFv2l9S/NUu9UkK9zSPWu5Ge/JyoJ9TbUnnzs4ert63youfiTmpcf5ydfN88segvstCb4PPSEv/Koj+36G+z0J/g/84S/96iP7PoTy36a4v+YYK+ofp7XXFH8ZuKNxVvKf5DLvLy4tkUjLieP1Dzmg+iF1j4aUNJsCPYF/wmWPHKXsWreJe9qrfklcdw9OtjdLT33HyjnV9er/4FhGXr2w=="
+      },
+      "Gone": [
+        "project/script/talk/m31_00_00_00.talkesdbnd.dcx",
+        "project/script/talk/m99_00_00_00.talkesdbnd.dcx"
+      ]
+    },
+    {
+      "Step": "open m31_00_00_00.talkesdbnd",
+      "Answer": {
+        "Alias": "",
+        "Error": null,
+        "Files": [
+          {
+            "Name": "t310010",
+            "EntryName": "t310010.esd",
+            "Alias": "",
+            "IsDlse": false,
+            "Data": "59fbda058ced6dba",
+            "Compression": "None",
+            "Machines": [
+              "1 1 3 ",
+              "2147483647 x0 1 ",
+              "2147483646 x1 2 "
+            ],
+            "States": [],
+            "Comments": {}
+          }
+        ]
+      },
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx game read : t310010",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "duplicate m31_00_00_00.talkesdbnd m31_00_00_01",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx game read : t310010",
+        "Talk m31_00_00_01.talkesdbnd /script/talk/m31_00_00_01.talkesdbnd.dcx new unsaved read : t310010",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [
+        "/script/talk/m31_00_00_01.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "delete m31_00_00_01.talkesdbnd",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx game read : t310010",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "undo",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx game read : t310010",
+        "Talk m31_00_00_01.talkesdbnd /script/talk/m31_00_00_01.talkesdbnd.dcx new unsaved read : t310010",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000",
+        "Chr c0001 /chr/c0001.esd.dcx project read : c0001"
+      ],
+      "Unsaved": [
+        "/script/talk/m31_00_00_01.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "delete c0001",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx game read : t310010",
+        "Talk m31_00_00_01.talkesdbnd /script/talk/m31_00_00_01.talkesdbnd.dcx new unsaved read : t310010",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000"
+      ],
+      "Unsaved": [
+        "/script/talk/m31_00_00_01.talkesdbnd.dcx",
+        "/chr/c0001.esd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "save",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx game read : t310010",
+        "Talk m31_00_00_01.talkesdbnd /script/talk/m31_00_00_01.talkesdbnd.dcx project read : t310010",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000"
+      ],
+      "Unsaved": [],
+      "Written": {
+        "project/.backup/TIME_deleted/chr/c0001.esd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAB+AAAAF+RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarVW7TgJRED2iLMQYQ7eUlJbabSloQQwxRIkhxhiihlCiYOMjNr5KPsHb7WdQ8gmWlpaUVq65MjeBw46LhCHk7Dkzc+bem300O4eVJQDL8q8B6GYAD0AZgM0VJGd5FkAAYBVAHsA6gBxG9QNvdN2SfuuDMbRebR9TYX0hMyD9NqyHjYjC+tgIqc/x7yh6sDiQwpTojkeSf5OE82Nu9zPen09P8nJ6st6tj/f3Tj4N8ukl+KwpehIPyXfR+/oinz75DBN8NP2/fFHrmXe+xlnPZ+icibv7N+v9vc496tPmbVBdZca+gOr2iQ8FCwnrrCr7Szq/A2VekDCvPue840z8e6KaMK9BfbnUbPPOqM+9F1vetH7pxz83V4p+4wOvMT63Sv2dol8r+qMPhDH+T0r9s6J3Fb2j6PeK/hKj1+h8j4ifED8lfkG8SfxTLgry4akLOs75HuWZD9wHbGUEgWBbMBT8ECyZoimZktkxu2bbFKfwHJu/vy0AP5Blr6Q=",
+        "project/script/talk/m31_00_00_01.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACXoAAAIxRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZa9b9NQFMV/LTQOCKGOGTMwlKWkAtGIqQmpqFCJorZCFVjQlBC1AtKIeOgGYurYPwFv+TMYMyE+JcSHxMDXVHXowITRs68l59YPlypPis8759177rsvie1qvXaJcIwxDsxFhNJsbXbpMpwT/nRMoryTITaEm/ggCIJvTsRjNPEtYCcRc1q8YuyeAhO+B9S5gss1KtxgHpcWTTyauPS4x2M26eLhhtpDHuDyiIvMcJcSpcR1BpcLeOGa0cx1mvv0wt2MqkoprLJJhzZbTOOxjRf1JOdiznIyn5dOI27G7WdTPYPn118emNB2b3nR4An5rADbDuSAhfBbgaKsGW4cy3KGBeCsqUMUP8hF8w0nijM+JNB4vZJ5chhfpAaSb0a8+0ANaZG+yov5nyB4YnCQOIskD2T9uSzEfpqbfpL5hYlhvjAxHB/vT/f3QfmsKZ/dDJ8zFj2L95XvqPv6rXxeKJ/9DB+b/r98VPs5bn0b13rBUeesePz7zef+vc/rKs9Wb0rFLR4xr6zi6orvCxYz9tmw9Jd1fkuWeuWMeqvHrHfLSb9PNDLqram8yfGj1VtXefF9cSN3WH/tpP9v3lj0jw7spPh8ssR/tujvLbp5vvZT/L9b4n9Y9HcW/a1F/2LRf6boK+p8byruKn5H8ZbibcV/yaQoD55VwZjr9V21rvkgfoBFrzaUBbuCfcGvglW/4lf9qn/Vr/lzfuUQDr99DI/Olldsdorzy7W/OqHt0w=="
+      },
+      "Gone": [
+        "project/chr/c0001.esd.dcx"
+      ]
+    },
+    {
+      "Step": "open m97_00_00_00.talkesdbnd",
+      "Answer": {
+        "Alias": "",
+        "Error": null,
+        "Files": [
+          {
+            "Name": "t970000",
+            "EntryName": "t970000.esd",
+            "Alias": "",
+            "IsDlse": false,
+            "Data": "b39e088c6ec3d47e",
+            "Compression": "None",
+            "Machines": [
+              "1 1 2 "
+            ],
+            "States": [],
+            "Comments": {
+              "1": {
+                "0": "left"
+              }
+            }
+          }
+        ]
+      },
+      "Messages": [],
+      "List": null,
+      "Unsaved": [],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "header m97_00_00_00.talkesdbnd t970000 3",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx game read : t310010",
+        "Talk m31_00_00_01.talkesdbnd /script/talk/m31_00_00_01.talkesdbnd.dcx project read : t310010",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project unsaved read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000"
+      ],
+      "Unsaved": [
+        "/script/talk/m97_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "comment m97_00_00_00.talkesdbnd t970000 1 1 new",
+      "Answer": null,
+      "Messages": [],
+      "List": null,
+      "Unsaved": [
+        "/script/talk/m97_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "save",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010",
+        "Talk m31_00_00_00.talkesdbnd /script/talk/m31_00_00_00.talkesdbnd.dcx game read : t310010",
+        "Talk m31_00_00_01.talkesdbnd /script/talk/m31_00_00_01.talkesdbnd.dcx project read : t310010",
+        "Talk m97_00_00_00.talkesdbnd /script/talk/m97_00_00_00.talkesdbnd.dcx project read : t970000",
+        "Talk m98_00_00_00.talkesdbnd /script/talk/m98_00_00_00.talkesdbnd.dcx project read : t300010",
+        "Chr c0000 /chr/c0000.esd.dcx game read : c0000"
+      ],
+      "Unsaved": [],
+      "Written": {
+        "project/.smithbox/Project/ESD/Comments/m97_00_00_00.talkesdbnd.json": "ewogICJ0OTcwMDAwIjogewogICAgIjEiOiB7CiAgICAgICIwIjogImxlZnQiLAogICAgICAiMC9lbnRyeS8wIjogImxvc3QiLAogICAgICAiMSI6ICJuZXciCiAgICB9CiAgfQp9",
+        "project/script/talk/m97_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAA5YAAAE0RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZOxS8NAFMZ/V6WGTh0dMzjXgGLVqZUUO2gR6xiQYC0WNS3mho6ORRx0tJv/gauri+Bf4n8RucsLnAGhFF+4fHx33/veu9zloBduY0NRAVo5IWiGzdMd2BB+r0SlVy2eCDf6LMuymuhqjn4NmDmaqikAFPikYAB8Az32iTikzTEdIgbEaGIiUi64Y8QETWTnbrgm4pYtAs4JSu+ITUYkDBnTQDNFL+m/R/MPf23XAnkaXJLancBEvovZYt3zEGrRjMfnT7v794+vF8OTsfbjxO/0w1w3TPtHZn5FxhkwV1AFuuLhC3ZFsyt8XWrVBacq7+NBgSc+OFjUKYfxLdaRfBPGAzlLNwrdlWClxHH6cX2LfBbkasm8Mv+vft4W1M2cO2GiVfw7gu3X3/cJfgCu6rSl"
+      },
+      "Gone": []
+    }
+  ]
+}

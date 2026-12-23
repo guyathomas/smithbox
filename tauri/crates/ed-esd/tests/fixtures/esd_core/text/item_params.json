@@ -1,0 +1,15 @@
+[
+{"name":"Weapon","param":"EquipParamWeapon"},
+{"name":"PROTECTOR","param":"EquipParamProtector"},
+{"name":"armor","param":"EquipParamProtector"},
+{"name":"Accessory","param":"EquipParamAccessory"},
+{"name":"ring","param":"EquipParamAccessory"},
+{"name":"Talisman","param":"EquipParamAccessory"},
+{"name":"goods","param":"EquipParamGoods"},
+{"name":"Item","param":"EquipParamGoods"},
+{"name":"Gem","param":"EquipParamGem"},
+{"name":"AshOfWar","param":"EquipParamGem"},
+{"name":"Ash of War"},
+{"name":""},
+{"name":"weapons"}
+]
