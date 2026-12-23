@@ -2,4 +2,5 @@
 //! source.
 
 pub mod luadec_core;
+pub mod luadec_hks;
 pub mod luadec_passes;
