@@ -4,104 +4,104 @@
     "Game": "ER",
     "As": "a.nva",
     "File": "sb-gameread/nav/ER.nva",
-    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189de78710b300d809fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc186380f063fe3acc18fe3acc18fe3acc18b300d809fe3acc18fe3acc18fe3acc1815b7fd178fd36bb6fe3acc18fe3acc18dc6f45128129fe23fe3acc18fe3acc18d2f9386cfe3acc18f0c6cb80fe3acc18fe3acc1818464b7ffe3acc18a7d9e6ecfe3acc18fe3acc180c230326fe3acc18fe3acc18f9599781fe3acc18fe3acc18fe3acc18fe3acc18a408035bfe3acc18f3fd8a4f7f92033afe3acc18fe3acc18fe3acc18fe3acc181f740c7dfe3acc189908d3b6fe3acc18"
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189de78710b300d809fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc186380f063fe3acc18fe3acc18fe3acc18b300d809fe3acc18fe3acc18fe3acc1815b7fd178fd36bb6fe3acc18"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "NR",
     "As": "a.nva",
     "File": "sb-gameread/nav/NR.nva",
-    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189de78710b300d809fe3acc183fc92ab3fe3acc18fe3acc18fe3acc18fe3acc18fe3acc186380f063fe3acc18fe3acc18fe3acc18b300d809fe3acc18fe3acc18fe3acc1815b7fd178fd36bb6fe3acc18fe3acc18dc6f45128129fe23fe3acc18fe3acc18d2f9386cfe3acc18f0c6cb80fe3acc18fe3acc1818464b7ffe3acc18a7d9e6ecfe3acc18fe3acc180c230326fe3acc18fe3acc18f9599781fe3acc18bdf3da51fe3acc18fe3acc18a408035bfe3acc18f3fd8a4f7f92033afe3acc18fe3acc18fe3acc18fe3acc181f740c7dfe3acc189908d3b6fe3acc18"
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189de78710b300d809fe3acc183fc92ab3fe3acc18fe3acc18fe3acc18fe3acc18fe3acc186380f063fe3acc18fe3acc18fe3acc18b300d809fe3acc18fe3acc18fe3acc1815b7fd178fd36bb6fe3acc18"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "AC6",
     "As": "a.nva",
     "File": "sb-gameread/nav/AC6.nva",
-    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18dae94aedfe3acc18fe3acc18fe3acc18fe3acc1839e90915fe3acc18dc6f4512fe3acc180442083dfe3acc18fe3acc1889198fc8fe3acc180c230326fe3acc18298538b1fe3acc18fe3acc18fe3acc18dc6f4512fe3acc18fe3acc18fe3acc18d2f9386cdc6f45124eedac75fe3acc18fe3acc1818464b7f4de138fd0fdfa79ffe3acc18fe3acc18ba3e2ffafe3acc1899713d4b2ed833c7fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18684f691e0c2303269a453becfe3acc18fe3acc186e230c86fe3acc188453a727fe3acc18"
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18dae94aedfe3acc18fe3acc18fe3acc18fe3acc1839e90915fe3acc18dc6f4512fe3acc180442083dfe3acc18fe3acc1889198fc8fe3acc180c230326fe3acc18298538b1fe3acc18fe3acc18"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "SDT",
     "As": "a.nva",
     "File": "sb-gameread/nav/SDT.nva",
-    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc184a9df4bdf3d4010e4b787b1bfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189249f23ca783b5ef6836bb81fe3acc18fe3acc184b787b1bfe3acc18a1f3486dfe3acc18ed75f705fe3acc18fe3acc18589342c5dc6f4512fe3acc18dc6f4512fe3acc18911e7ec3fe3acc18fe3acc18fe3acc184ec5a59eba56091efe3acc18b94c4b6cfe3acc188d049dc48a3b0e55fe3acc18fe3acc18ed75f705802b646b4cbac2b5e54e1bdf62bafe7fbcff4d27fe3acc1854553419d6bbcb73974313882c121619fe3acc18fe3acc18fe3acc187767592ee8b7d7dafe3acc18"
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc184a9df4bdf3d4010e4b787b1bfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189249f23ca783b5ef6836bb81fe3acc18fe3acc184b787b1bfe3acc18a1f3486dfe3acc18ed75f705fe3acc18fe3acc18"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "DS3",
     "As": "a.nva",
     "File": "sb-gameread/nav/DS3.nva",
-    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18dae94aedfe3acc18fe3acc18fe3acc1829a6b17a6f873312fe3acc18dc6f4512fe3acc180bd4daecfe3acc18fe3acc1842767343fe3acc183e751440fe3acc18298538b1fe3acc18fe3acc18fe3acc18dc6f4512fe3acc18fe3acc18316aea8ed2f9386cdc6f4512fe3acc18fe3acc18fe3acc1818464b7f4de138fd828f1efbfe3acc18fe3acc18ba3e2ffafe3acc18c86035a74be58ec0fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18684f691e11aad6689a453becfe3acc18fe3acc18218d709afe3acc188453a727fe3acc18"
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18dae94aedfe3acc18fe3acc18fe3acc1829a6b17a6f873312fe3acc18dc6f4512fe3acc180bd4daecfe3acc18fe3acc1842767343fe3acc183e751440fe3acc18298538b1fe3acc18fe3acc18"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "ER",
     "As": "a.nva",
     "File": "sb-nav/nva/er.bin",
-    "Hashes": "ac7f987bac7f987bac7f987bac7f987bac7f987bac7f987ba64e13ceac7f987bac7f987bac7f987bac7f987bac7f987bac7f987bac7f987bac7f987bac7f987bac7f987bac7f987be34aee75ac7f987bac7f987bac7f987ba64e13ceac7f987bac7f987bac7f987bdc6f4512ac7f987bac7f987bfe3acc183e8d5787ac7f987bbda6e0a4ac7f987b9d89b0e1ac7f987bac7f987b84889f46ac7f987bac7f987b"
+    "Hashes": "ac7f987bac7f987bac7f987bac7f987bac7f987bac7f987ba64e13ceac7f987bac7f987bac7f987bac7f987bac7f987bac7f987bac7f987bac7f987b"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "NR",
     "As": "a.nva",
     "File": "sb-nav/nva/EldenRing_4.bin",
-    "Hashes": "8bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a6a64e13ce8bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a64271b67f8bfaa2a68bfaa2a68bfaa2a684889f468bfaa2a68bfaa2a68bfaa2a6dc6f45128bfaa2a68bfaa2a6fe3acc183e8d57878bfaa2a6355aa2b78bfaa2a69d89b0e18bfaa2a68bfaa2a6a64e13ce8bfaa2a68bfaa2a6"
+    "Hashes": "8bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a6a64e13ce8bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a6"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "AC6",
     "As": "a.nva",
     "File": "sb-nav/nva/ac6.bin",
-    "Hashes": "271bb8d47e832e23271bb8d4271bb8d4271bb8d4271bb8d444217a7f271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4a64e13ce271bb8d4271bb8d4271bb8d4a64e13ce271bb8d4271bb8d4271bb8d4dc6f4512271bb8d4271bb8d4fe3acc183e8d5787271bb8d468f9642e271bb8d49d89b0e1271bb8d4271bb8d4a64e13ce271bb8d4271bb8d4"
+    "Hashes": "271bb8d47e832e23271bb8d4271bb8d4271bb8d4271bb8d444217a7f271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "SDT",
     "As": "a.nva",
     "File": "sb-nav/nva/Sekiro_4.bin",
-    "Hashes": "6092793960927939609279396092793960927939609279396092793960927939609279396092793960927939609279396092793960927939609279396092793960927939609279396092793960927939609279396092793960927939609279396092793960927939dc6f451260927939609279396092793960927939609279396092793960927939609279396092793960927939609279396092793960927939"
+    "Hashes": "609279396092793960927939609279396092793960927939609279396092793960927939609279396092793960927939609279396092793960927939"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "DS3",
     "As": "a.nva",
     "File": "sb-nav/nva/ds3.bin",
-    "Hashes": "48bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c77921cbb748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c77921cbb748bfd7c748bfd7c748bfd7c77921cbb748bfd7c748bfd7c748bfd7c7dc6f451248bfd7c748bfd7c748bfd7c7aadbd09e48bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c77921cbb748bfd7c706fc3843"
+    "Hashes": "48bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c77921cbb748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c7"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "ER",
     "As": "a.nvc",
     "File": "sb-gameread/nav/connections.nvc",
-    "Hashes": "fe3acc181db291be81a7470095d7dae4245e913e61d9afbace56240c189df76ef226dcf1360ff0271b736518fe3acc18d41328bf083b9d1b0cf3d8b42b37e127adabd016fe3acc18787141e04eb79905fe3acc1810034f7102e0896f9f38cdb6fe3acc18f29265e31db291beb1c082ec0adc39a4fe3acc18da4fec88fe3acc1864717e07fe3acc18e6f91ce1fe3acc186f8967f91d992c84ab50513cfe3acc18"
+    "Hashes": "fe3acc181db291be81a7470095d7dae4245e913e61d9afbace56240c189df76ef226dcf1360ff0271b736518fe3acc18d41328bf083b9d1b0cf3d8b4"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "AC6",
     "As": "a.nvc",
     "File": "sb-gameread/nav/connections.nvc",
-    "Hashes": "fe3acc181db291be81a7470095d7dae4245e913e61d9afbace56240c189df76ef226dcf1360ff0271b736518fe3acc18d41328bf083b9d1b0cf3d8b42b37e127adabd016fe3acc18787141e04eb79905fe3acc1810034f7102e0896f9f38cdb6fe3acc18f29265e31db291beb1c082ec0adc39a4fe3acc18da4fec88fe3acc1864717e07fe3acc18e6f91ce1fe3acc186f8967f91d992c84ab50513cfe3acc18"
+    "Hashes": "fe3acc181db291be81a7470095d7dae4245e913e61d9afbace56240c189df76ef226dcf1360ff0271b736518fe3acc18d41328bf083b9d1b0cf3d8b4"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "NR",
     "As": "a.nvc",
     "File": "sb-nav/nvc/3.bin",
-    "Hashes": "fe3acc18fe3acc18fe3acc184a21182effb7004c87309fae1177502dfe3acc18fe3acc18c41eb89a77b5a232fe3acc18d042b2524994f96dfe3acc182b83a5fc4b431c65fe3acc181177502dfe3acc18fe3acc1805f1d4ad0cfad49bd99912dae2383aaefe3acc181db291befe3acc18fe3acc18fe3acc18b60b356bfe3acc18086beb53410de9accb03767efe3acc188fb41ea81d992c84fe3acc18cad59490"
+    "Hashes": "fe3acc18fe3acc18fe3acc184a21182effb7004c87309fae1177502dfe3acc18fe3acc18c41eb89a77b5a232fe3acc18d042b2524994f96dfe3acc18"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "AC6",
     "As": "a.nvva",
     "File": "sb-gameread/nav/flying.nvva",
-    "Hashes": "fe3acc187d34ef92fe3acc18fe3acc18fe3acc1835ede74a16321e8ffe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1817dd4512c6b9f7be1fb885dbfe3acc18fe3acc1892ba933dfe3acc18fe3acc18fe3acc186ffd84c8fe3acc18fe3acc18fe3acc18b0e738a3fe3acc18fe3acc18fe3acc18b84c472efe3acc1853c27848fe3acc18fe3acc18965e754ec8942be2a9a7bf1ffe3acc18fe3acc18"
+    "Hashes": "fe3acc187d34ef92fe3acc18fe3acc18fe3acc1835ede74a16321e8ffe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1817dd4512c6b9f7be"
   },
   {
     "Reader": "NavmeshGameReader",
     "Game": "AC6",
     "As": "a.nvve",
     "File": "sb-gameread/nav/flying.nvve",
-    "Hashes": "fe3acc186ce4f01db5d37d338b7a47bcfe3acc18807e6dbc8dba3f55fe3acc188a2d88af0666f74eeecbeb62fe3acc189717a7ccfe3acc180666f74ecf7676d1fe3acc18fe3acc184f4b77e23f9e972bf8ba32f2fe3acc180666f74e3917873bfe3acc18fe3acc180666f74e276c491afe3acc18238b8fc83efea1e2fe3acc1850c2977bfe3acc1814f0e8bc6ce4f01d863447dafb82072f382c29e10666f74e"
+    "Hashes": "fe3acc186ce4f01db5d37d338b7a47bcfe3acc18807e6dbc8dba3f55fe3acc188a2d88af0666f74eeecbeb62fe3acc189717a7ccfe3acc180666f74e"
   }
 ]

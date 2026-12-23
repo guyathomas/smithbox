@@ -14,18 +14,6 @@
   {
     "Name": "a usual archive",
     "Reader": "AnibndTaeReader",
-    "Game": "SDT",
-    "As": "c1000.anibnd",
-    "File": "sb-gameread/anibnd-tae/usual.anibnd",
-    "Length": 1680,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "a usual archive",
-    "Reader": "AnibndTaeReader",
     "Game": "DS2S",
     "As": "c1000.anibnd",
     "File": "sb-gameread/anibnd-tae/usual.anibnd",
@@ -127,7 +115,7 @@
     "Edits": [
       {
         "At": 240,
-        "Bytes": "9006"
+        "Bytes": "8F06"
       }
     ],
     "Report": [
@@ -327,6 +315,24 @@
     ]
   },
   {
+    "Name": "a marker with another name at the end",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 272,
+        "Bytes": "7F9698"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-FileId -1 a07.TAE has the file ID 9999999. The game only takes files with IDs from 3000000 to 3000998 as time acts, so it ignores this one.",
+      "loads"
+    ]
+  },
+  {
     "Name": "a marker for new IDs",
     "Reader": "AnibndTaeReader",
     "Game": "ER",
@@ -376,24 +382,6 @@
     ]
   },
   {
-    "Name": "two time acts with the same ID",
-    "Reader": "AnibndTaeReader",
-    "Game": "ER",
-    "As": "c1000.anibnd",
-    "File": "sb-gameread/anibnd-tae/usual.anibnd",
-    "Length": 1680,
-    "Edits": [
-      {
-        "At": 236,
-        "Bytes": "C0"
-      }
-    ],
-    "Report": [
-      "- Wrong TAE-ImportMissing 768 Animation 7000000 imports animation 1000300, which is not in this file. The game gives it no events, and no motion but its own.",
-      "loads"
-    ]
-  },
-  {
     "Name": "a time act outside the archive",
     "Reader": "AnibndTaeReader",
     "Game": "ER",
@@ -420,11 +408,42 @@
     "Length": 1680,
     "Edits": [
       {
-        "At": 216,
-        "Bytes": "3700"
+        "At": 188,
+        "Bytes": "2700"
       }
     ],
     "Report": [
+      "- Wrong TAE-ImportMissing 1184 Animation 1000300 imports animation 100, which is not in this file. The game gives it no events, and no motion but its own.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a time act of 0x37 bytes",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/shortest.anibnd",
+    "Length": 232,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "37"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a time act of 0x38 bytes",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/shortest.anibnd",
+    "Length": 232,
+    "Edits": [],
+    "Report": [
+      "- Wrong TAE-IdRange 216 Animation 1000000 in a01.tae is over 999,999. The game never finds it: only the first time act can hold larger IDs.",
       "loads"
     ]
   },
@@ -439,6 +458,48 @@
       {
         "At": 390,
         "Bytes": "78"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-ImportMissing 768 Animation 7000000 imports animation 1000300, which is not in this file. The game gives it no events, and no motion but its own.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an import of something missing",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 920,
+        "Bytes": "2B0200"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-ImportMissing 752 Animation 100 imports animation 555, which is not in this file. The game gives it no events, and no motion but its own.",
+      "- Wrong TAE-ImportMissing 1184 Animation 1000300 imports animation 555, which is not in this file. The game gives it no events, and no motion but its own.",
+      "- Wrong TAE-ImportMissing 768 Animation 7000000 imports animation 555, which is not in this file. The game gives it no events, and no motion but its own.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "two time acts with the same ID",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 236,
+        "Bytes": "C0"
+      },
+      {
+        "At": 920,
+        "Bytes": "2B0200"
       }
     ],
     "Report": [
@@ -465,7 +526,7 @@
     ]
   },
   {
-    "Name": "fewer animations than there are",
+    "Name": "a range with too many animations",
     "Reader": "AnibndTaeReader",
     "Game": "ER",
     "As": "c1000.anibnd",
@@ -473,8 +534,12 @@
     "Length": 1680,
     "Edits": [
       {
-        "At": 628,
-        "Bytes": "01"
+        "At": 708,
+        "Bytes": "6E"
+      },
+      {
+        "At": 992,
+        "Bytes": "2B0200"
       }
     ],
     "Report": [
@@ -483,7 +548,7 @@
     ]
   },
   {
-    "Name": "ranges outside the file",
+    "Name": "more ranges than fit",
     "Reader": "AnibndTaeReader",
     "Game": "ER",
     "As": "c1000.anibnd",
@@ -492,7 +557,59 @@
     "Edits": [
       {
         "At": 672,
-        "Bytes": "0010"
+        "Bytes": "14"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-ImportMissing 1184 Animation 1000300 imports animation 100, which is not in this file. The game gives it no events, and no motion but its own.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no groups of ranges",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 560,
+        "Bytes": "01"
+      },
+      {
+        "At": 568,
+        "Bytes": "90"
+      },
+      {
+        "At": 640,
+        "Bytes": "00"
+      },
+      {
+        "At": 920,
+        "Bytes": "2B0200"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-ImportMissing 1184 Animation 1000300 imports animation 100, which is not in this file. The game gives it no events, and no motion but its own.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "groups a byte past the end",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 640,
+        "Bytes": "A901"
+      },
+      {
+        "At": 920,
+        "Bytes": "2B0200"
       }
     ],
     "Report": [
@@ -509,11 +626,24 @@
     "Length": 1680,
     "Edits": [
       {
-        "At": 688,
+        "At": 628,
         "Bytes": "01"
+      },
+      {
+        "At": 704,
+        "Bytes": "66"
+      },
+      {
+        "At": 920,
+        "Bytes": "2B0200"
+      },
+      {
+        "At": 992,
+        "Bytes": "2B0200"
       }
     ],
     "Report": [
+      "- Wrong TAE-ImportMissing 1184 Animation 1000300 imports animation 100, which is not in this file. The game gives it no events, and no motion but its own.",
       "loads"
     ]
   },
@@ -541,7 +671,7 @@
     ]
   },
   {
-    "Name": "animations outside the file",
+    "Name": "an animation a byte past the end",
     "Reader": "AnibndTaeReader",
     "Game": "ER",
     "As": "c1000.anibnd",
@@ -550,7 +680,7 @@
     "Edits": [
       {
         "At": 712,
-        "Bytes": "FFFFFF7F"
+        "Bytes": "A901"
       }
     ],
     "Report": [
@@ -579,7 +709,7 @@
     ]
   },
   {
-    "Name": "an animation outside the file",
+    "Name": "values of an animation at offset 0",
     "Reader": "AnibndTaeReader",
     "Game": "ER",
     "As": "c1000.anibnd",
@@ -588,7 +718,26 @@
     "Edits": [
       {
         "At": 760,
-        "Bytes": "FFFFFFFFFFFFFFFF"
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-ImportMissing 1184 Animation 1000300 imports animation 100, which is not in this file. The game gives it no events, and no motion but its own.",
+      "- Wrong TAE-ImportMissing 768 Animation 7000000 imports animation 100, which is not in this file. The game gives it no events, and no motion but its own.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "values of an animation a byte past the end",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 760,
+        "Bytes": "91"
       }
     ],
     "Report": [
@@ -608,6 +757,10 @@
       {
         "At": 904,
         "Bytes": "FFFFFF7F"
+      },
+      {
+        "At": 920,
+        "Bytes": "2B0200"
       }
     ],
     "Report": [
@@ -625,6 +778,106 @@
       {
         "At": 896,
         "Bytes": "02"
+      },
+      {
+        "At": 920,
+        "Bytes": "2B0200"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an import at offset 0",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 560,
+        "Bytes": "01"
+      },
+      {
+        "At": 568,
+        "Bytes": "6001"
+      },
+      {
+        "At": 880,
+        "Bytes": "0000"
+      },
+      {
+        "At": 920,
+        "Bytes": "2B0200"
+      },
+      {
+        "At": 976,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an import near the end of the time act",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 880,
+        "Bytes": "AC"
+      },
+      {
+        "At": 988,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an import past the end of the time act",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 188,
+        "Bytes": "B7"
+      },
+      {
+        "At": 992,
+        "Bytes": "2B0200"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a number of events in the upper half of its field",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 890,
+        "Bytes": "01"
+      },
+      {
+        "At": 892,
+        "Bytes": "02"
       }
     ],
     "Report": [
@@ -640,14 +893,6 @@
     "Length": 1000,
     "Edits": [
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
         "At": 464,
         "Bytes": "32"
       },
@@ -664,24 +909,12 @@
         "Bytes": "33"
       },
       {
-        "At": 496,
-        "Bytes": "01"
-      },
-      {
         "At": 512,
         "Bytes": "32"
       },
       {
         "At": 528,
         "Bytes": "33"
-      },
-      {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
-        "At": 608,
-        "Bytes": "09000000"
       }
     ],
     "Report": [
@@ -697,14 +930,6 @@
     "Length": 1000,
     "Edits": [
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
         "At": 464,
         "Bytes": "32"
       },
@@ -719,10 +944,6 @@
       {
         "At": 484,
         "Bytes": "33"
-      },
-      {
-        "At": 496,
-        "Bytes": "01"
       },
       {
         "At": 512,
@@ -741,12 +962,8 @@
         "Bytes": "02"
       },
       {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
         "At": 608,
-        "Bytes": "08000000"
+        "Bytes": "08"
       }
     ],
     "Report": [
@@ -763,42 +980,6 @@
     "Length": 1000,
     "Edits": [
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
-        "At": 464,
-        "Bytes": "02"
-      },
-      {
-        "At": 468,
-        "Bytes": "02"
-      },
-      {
-        "At": 480,
-        "Bytes": "32"
-      },
-      {
-        "At": 484,
-        "Bytes": "32"
-      },
-      {
-        "At": 496,
-        "Bytes": "01"
-      },
-      {
-        "At": 512,
-        "Bytes": "02"
-      },
-      {
-        "At": 528,
-        "Bytes": "32"
-      },
-      {
         "At": 576,
         "Bytes": "01"
       },
@@ -807,12 +988,8 @@
         "Bytes": "02"
       },
       {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
         "At": 608,
-        "Bytes": "02000000"
+        "Bytes": "02"
       }
     ],
     "Report": [
@@ -829,14 +1006,6 @@
     "Length": 1000,
     "Edits": [
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
         "At": 464,
         "Bytes": "32"
       },
@@ -851,10 +1020,6 @@
       {
         "At": 484,
         "Bytes": "33"
-      },
-      {
-        "At": 496,
-        "Bytes": "01"
       },
       {
         "At": 512,
@@ -871,14 +1036,6 @@
       {
         "At": 580,
         "Bytes": "02"
-      },
-      {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
-        "At": 608,
-        "Bytes": "09000000"
       }
     ],
     "Report": [
@@ -895,14 +1052,6 @@
     "Length": 1000,
     "Edits": [
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
         "At": 464,
         "Bytes": "32"
       },
@@ -919,10 +1068,6 @@
         "Bytes": "33"
       },
       {
-        "At": 496,
-        "Bytes": "01"
-      },
-      {
         "At": 512,
         "Bytes": "32"
       },
@@ -931,16 +1076,53 @@
         "Bytes": "33"
       },
       {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
         "At": 608,
-        "Bytes": "01000000"
+        "Bytes": "01"
       }
     ],
     "Report": [
       "- Wrong TAE-ImportLoop 496 Animation 1 imports animations that import each other, or more than 30 in a row. It gets no events.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "two ranges with the same ID",
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-tae/imports.anibnd",
+    "Length": 1000,
+    "Edits": [
+      {
+        "At": 464,
+        "Bytes": "01"
+      },
+      {
+        "At": 468,
+        "Bytes": "01"
+      },
+      {
+        "At": 512,
+        "Bytes": "01"
+      },
+      {
+        "At": 584,
+        "Bytes": "00"
+      },
+      {
+        "At": 608,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 656,
+        "Bytes": "01"
+      },
+      {
+        "At": 680,
+        "Bytes": "08000000"
+      }
+    ],
+    "Report": [
       "loads"
     ]
   },
@@ -953,22 +1135,6 @@
     "Length": 1000,
     "Edits": [
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
-        "At": 464,
-        "Bytes": "02"
-      },
-      {
-        "At": 468,
-        "Bytes": "02"
-      },
-      {
         "At": 480,
         "Bytes": "03"
       },
@@ -977,24 +1143,12 @@
         "Bytes": "03"
       },
       {
-        "At": 496,
-        "Bytes": "01"
-      },
-      {
-        "At": 512,
-        "Bytes": "02"
-      },
-      {
         "At": 528,
         "Bytes": "03"
       },
       {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
         "At": 608,
-        "Bytes": "02000000"
+        "Bytes": "02"
       },
       {
         "At": 656,
@@ -1029,48 +1183,8 @@
     "Length": 1000,
     "Edits": [
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
-        "At": 464,
-        "Bytes": "02"
-      },
-      {
-        "At": 468,
-        "Bytes": "02"
-      },
-      {
-        "At": 480,
-        "Bytes": "32"
-      },
-      {
-        "At": 484,
-        "Bytes": "32"
-      },
-      {
-        "At": 496,
-        "Bytes": "01"
-      },
-      {
-        "At": 512,
-        "Bytes": "02"
-      },
-      {
-        "At": 528,
-        "Bytes": "32"
-      },
-      {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
         "At": 608,
-        "Bytes": "02000000"
+        "Bytes": "02"
       },
       {
         "At": 656,
@@ -1128,6 +1242,14 @@
         "Bytes": "FFFFFFFF"
       },
       {
+        "At": 584,
+        "Bytes": "00"
+      },
+      {
+        "At": 608,
+        "Bytes": "FFFFFFFF"
+      },
+      {
         "At": 728,
         "Bytes": "01"
       },
@@ -1178,14 +1300,6 @@
         "Bytes": "46420F"
       },
       {
-        "At": 480,
-        "Bytes": "32"
-      },
-      {
-        "At": 484,
-        "Bytes": "32"
-      },
-      {
         "At": 496,
         "Bytes": "45420F"
       },
@@ -1194,8 +1308,12 @@
         "Bytes": "46420F"
       },
       {
-        "At": 528,
-        "Bytes": "32"
+        "At": 584,
+        "Bytes": "00"
+      },
+      {
+        "At": 608,
+        "Bytes": "FFFFFFFF"
       },
       {
         "At": 656,
@@ -1232,14 +1350,6 @@
         "Bytes": "D7"
       },
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
         "At": 464,
         "Bytes": "32"
       },
@@ -1256,10 +1366,6 @@
         "Bytes": "33"
       },
       {
-        "At": 496,
-        "Bytes": "01"
-      },
-      {
         "At": 512,
         "Bytes": "32"
       },
@@ -1268,12 +1374,8 @@
         "Bytes": "33"
       },
       {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
         "At": 608,
-        "Bytes": "8B750000"
+        "Bytes": "8B75"
       },
       {
         "At": 896,
@@ -1315,14 +1417,6 @@
         "Bytes": "D7"
       },
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
         "At": 464,
         "Bytes": "32"
       },
@@ -1339,10 +1433,6 @@
         "Bytes": "33"
       },
       {
-        "At": 496,
-        "Bytes": "01"
-      },
-      {
         "At": 512,
         "Bytes": "32"
       },
@@ -1351,12 +1441,8 @@
         "Bytes": "33"
       },
       {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
         "At": 608,
-        "Bytes": "8B750000"
+        "Bytes": "8B75"
       },
       {
         "At": 896,
@@ -1394,14 +1480,6 @@
     "Length": 1000,
     "Edits": [
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
         "At": 464,
         "Bytes": "32"
       },
@@ -1418,10 +1496,6 @@
         "Bytes": "33"
       },
       {
-        "At": 496,
-        "Bytes": "01"
-      },
-      {
         "At": 512,
         "Bytes": "32"
       },
@@ -1430,12 +1504,8 @@
         "Bytes": "33"
       },
       {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
         "At": 608,
-        "Bytes": "08000000"
+        "Bytes": "08"
       }
     ],
     "Report": [
@@ -1452,14 +1522,6 @@
     "Length": 1000,
     "Edits": [
       {
-        "At": 448,
-        "Bytes": "01"
-      },
-      {
-        "At": 452,
-        "Bytes": "01"
-      },
-      {
         "At": 464,
         "Bytes": "32"
       },
@@ -1476,10 +1538,6 @@
         "Bytes": "33"
       },
       {
-        "At": 496,
-        "Bytes": "01"
-      },
-      {
         "At": 512,
         "Bytes": "32"
       },
@@ -1488,12 +1546,8 @@
         "Bytes": "33"
       },
       {
-        "At": 584,
-        "Bytes": "01"
-      },
-      {
         "At": 608,
-        "Bytes": "08000000"
+        "Bytes": "08"
       }
     ],
     "Report": [
@@ -1628,6 +1682,150 @@
     "Report": [
       "- Wrong TAE-FileId -1 a00.tae has the file ID 3000000. The game only takes files with IDs from 5000000 to 5000299 as time acts, so it ignores this one.",
       "- Wrong TAE-FileId -1 a01.tae has the file ID 3000001. The game only takes files with IDs from 5000000 to 5000299 as time acts, so it ignores this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a marker that is not at the end",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 44,
+        "Bytes": "7F9698"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-ImportMissing 396 Animation 100 plays the motion of animation 100, which is not in this file. The game has nothing to play for it.",
+      "- Wrong TAE-ImportMissing 704 Animation 10005 plays the motion of animation 102, which is not in this file. The game has nothing to play for it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an import of a motion with too large an ID",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 44,
+        "Bytes": "40420F"
+      },
+      {
+        "At": 464,
+        "Bytes": "40420F"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-ImportMissing 396 Animation 100 plays the motion of animation 1000000, which is not in this file. The game has nothing to play for it.",
+      "- Wrong TAE-ImportMissing 704 Animation 10005 plays the motion of animation 102, which is not in this file. The game has nothing to play for it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "two ranges with the same ID",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 692,
+        "Bytes": "05"
+      },
+      {
+        "At": 696,
+        "Bytes": "05"
+      },
+      {
+        "At": 712,
+        "Bytes": "05"
+      },
+      {
+        "At": 761,
+        "Bytes": "00"
+      },
+      {
+        "At": 764,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 809,
+        "Bytes": "01"
+      },
+      {
+        "At": 812,
+        "Bytes": "66000000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an import past the end of the time act",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 108,
+        "Bytes": "EF"
+      },
+      {
+        "At": 124,
+        "Bytes": "EF"
+      },
+      {
+        "At": 680,
+        "Bytes": "06"
+      },
+      {
+        "At": 684,
+        "Bytes": "06"
+      },
+      {
+        "At": 692,
+        "Bytes": "05"
+      },
+      {
+        "At": 696,
+        "Bytes": "05"
+      },
+      {
+        "At": 704,
+        "Bytes": "06"
+      },
+      {
+        "At": 712,
+        "Bytes": "05"
+      },
+      {
+        "At": 761,
+        "Bytes": "00"
+      },
+      {
+        "At": 764,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 809,
+        "Bytes": "01"
+      },
+      {
+        "At": 812,
+        "Bytes": "66000000"
+      }
+    ],
+    "Report": [
       "loads"
     ]
   },
@@ -1807,7 +2005,188 @@
     ]
   },
   {
-    "Name": "another format",
+    "Name": "something else than an import, of type 1",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 748,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "something else than an import, of type 2",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 748,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more ranges than fit",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 672,
+        "Bytes": "0C"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no animations",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 596,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no groups of ranges",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 576,
+        "Bytes": "01"
+      },
+      {
+        "At": 580,
+        "Bytes": "68"
+      },
+      {
+        "At": 652,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation a byte past the end",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 688,
+        "Bytes": "E9"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "values of animations at offset 0, and past the end",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 583,
+        "Bytes": "01"
+      },
+      {
+        "At": 708,
+        "Bytes": "00"
+      },
+      {
+        "At": 716,
+        "Bytes": "D5"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no values of the import",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 580,
+        "Bytes": "B4"
+      },
+      {
+        "At": 744,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no source of the import",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 581,
+        "Bytes": "01"
+      },
+      {
+        "At": 584,
+        "Bytes": "66"
+      },
+      {
+        "At": 752,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an archive that says it has format 0x44",
     "Reader": "AnibndTaeReader",
     "Game": "DS1R",
     "As": "c1000.anibnd",
@@ -1821,6 +2200,91 @@
     ],
     "Report": [
       "loads"
+    ]
+  },
+  {
+    "Name": "an archive that says it has format 0x7C",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "7C"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an archive of format 0x60",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/format-60.bnd3",
+    "Length": 236,
+    "Edits": [],
+    "Report": [
+      "- Wrong TAE-ImportMissing 180 Animation 10005 plays the motion of animation 102, which is not in this file. The game has nothing to play for it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an archive of format 0x50",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/format-50.bnd3",
+    "Length": 236,
+    "Edits": [],
+    "Report": [
+      "- Wrong TAE-ImportMissing 180 Animation 10005 plays the motion of animation 102, which is not in this file. The game has nothing to play for it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an archive of format 0x70",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/format-70.bnd3",
+    "Length": 236,
+    "Edits": [],
+    "Report": [
+      "- Wrong TAE-ImportMissing 180 Animation 10005 plays the motion of animation 102, which is not in this file. The game has nothing to play for it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a name outside the archive",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 817,
+    "Edits": [
+      {
+        "At": 120,
+        "Bytes": "3103"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "cut off in its header",
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Length": 31,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
     ]
   },
   {

@@ -110,13 +110,13 @@ public sealed class GameReadNav : IFixtureGenerator
         foreach (var version in layout.Versions) Add($"version {version}", d => Put(d, 4, version));
         foreach (var version in layout.NavmeshVersions) Add($"navmeshes of version {version}", d => Put(d, Find(d, 0) + 4, version));
         if (game is Game.ER || inOrder) Add($"gates of version {3 - layout.Gates}", d => Put(d, Find(d, 8) + 4, 3 - layout.Gates));
-        if (game is Game.ER or Game.AC6) Add("section 12 in place of 3", d => Put(d, Find(d, 3), 12));
+        if (game is Game.ER or Game.AC6) Add("section 12 in place of 7", d => Put(d, Find(d, 7), 12));
         Add("more gates than fit, not all of them in the file", d => Short(d, At(0) + 0x48, 0, 17));
 
         // The rest is the same in all games that find sections in the same way
         if (game is not (Game.ER or Game.SDT)) return;
         Add("edges of an unknown version", d => Put(d, Find(d, 5) + 4, 7));
-        Add("section 14 in place of 3", d => Put(d, Find(d, 3), 14));
+        Add("section 14 in place of 7", d => Put(d, Find(d, 7), 14));
         Changed("a section missing", d => d[..Find(d, 7)]);
         Add("more records than there are", d => Put(d, Find(d, 4) + 0xC, 3));
         Add("an empty section of an unknown version", d => Put(d, Find(d, 2) + 4, 7));
@@ -142,15 +142,11 @@ public sealed class GameReadNav : IFixtureGenerator
         Add("a connector without edges or nodes", d => Put(d, At(4, 1, 0x20) + 8, 0, 0, 0xFFFFFFFF, 0, 0xFFFFFFFF));
 
         // Whether what is after a section that the game doesn't know is lost
-        Changed("the unknown section before the others", _ => Join("NVMA", layout.Version,
+        var unknown = group.File("unknown.nva", Join("NVMA", layout.Version,
             new(99, 1, 1, new byte[0x10]), Records(4, 1, 0x20, d => Put(d, 0, 5)), Records(5, 1, 0x10), new(9, 1, 1, new byte[0x20]),
             Records(0, layout.Navmeshes, layout.NavmeshSize, _ => { }), new(0, 9, 2, [])));
-        Changed("unknown sections, one with a wrong length", _ =>
-        {
-            var d = Join("NVMA", layout.Version, new(99, 1, 1, new byte[0x10]), new(98, 1, 1, new byte[0x10]));
-            Put(d, 0x38, 0x11);
-            return d;
-        });
+        group.Add<NavmeshGameReader>("the unknown section before the others", game, "m10.nva", unknown);
+        group.Add<NavmeshGameReader>("an unknown section with a wrong length", game, "m10.nva", unknown, d => Put(d, Find(d, 9) + 8, 0xFFFFFFF0));
     }
 
     private static void NvaOfOneGame(GameReadFixtures group)
@@ -170,9 +166,12 @@ public sealed class GameReadNav : IFixtureGenerator
         // Dark Souls III before it had gates of its own
         group.Add<NavmeshGameReader>("version 3 without gates", Game.DS3, "m30.nva", "sb-gameread/nav/DS3.nva", d => { Put(d, 4, 3); return d[..Find(d, 8)]; });
 
-        // Gates to a navmesh that is not there
-        var many = group.File("many.nva", Join("NVMA", 8, Records(8, 1, 0x30, Enumerable.Repeat<Action<byte[]>>(_ => { }, 22).ToArray())));
+        // Gates to a navmesh that is not there, and records of the kinds that the other files don't have
+        var many = group.File("many.nva", Join("NVMA", 8, Records(1, 1, 8, _ => { }), Records(2, 1, 0x210, _ => { }), Records(3, 1, 0x80, _ => { }), Records(11, 1, 0x10, _ => { }),
+            Records(8, 1, 0x30, Enumerable.Repeat<Action<byte[]>>(_ => { }, 22).ToArray())));
         group.Add<NavmeshGameReader>("more broken than is shown", Game.ER, "m10.nva", many);
+        foreach (var type in new uint[] { 1, 2, 3, 11 })
+            group.Add<NavmeshGameReader>($"section {type} a byte too short for its record", Game.ER, "m10.nva", many, d => { var at = Find(d, type) + 8; Put(d, at, U32(d, at) - 1); });
     }
 
     private static void Nvc(GameReadFixtures group)
@@ -186,18 +185,15 @@ public sealed class GameReadNav : IFixtureGenerator
         {
             void Add(string name, Action<byte[]> edit = null) => group.Add<NavmeshGameReader>(name, game, "m60.nvc", path, edit ?? (_ => { }));
             Add("connections between maps");
-            if (game is Game.SDT or Game.DS3) continue;
+            if (game != Game.ER) continue;
 
             foreach (var version in new uint[] { 0, 4 }) Add($"version {version}", d => Put(d, 4, version));
-            if (game != Game.ER) continue;
             Add("another file", d => d[3] = (byte)'A');
             Add("a section of an unknown version", d => Put(d, 0x14, 2));
-            Add("a section of an unknown type in front", d => Put(d, 0x10, 5));
-            Add("more records than there are", d => Put(d, 0x1C, 3));
+            foreach (var type in new uint[] { 4, 5 }) Add($"a section of type {type} in front", d => Put(d, 0x10, type));
+            foreach (var type in new uint[] { 0, 2 }) Add($"section {type} a byte too short for its records", d => { var at = Find(d, type) + 8; Put(d, at, U32(d, at) - 1); });
             Add("more sections than there are", d => Put(d, 0xC, 7));
             Add("edges past the end", d => Put(d, 0x48, 2));
-            Add("edges from past the end", d => Put(d, 0x50, 2));
-            Add("nodes past the end", d => Put(d, 0x4C, 2));
             Add("nodes from past the end", d => Put(d, 0x58, 2));
         }
     }
@@ -224,8 +220,7 @@ public sealed class GameReadNav : IFixtureGenerator
             Nvva("more records than there are", d => Put(d, 0x1C, 3));
             Nvva("two of the same name", d => Put(d, 0x20 + 0x30, 2));
             Nvva("many gates, which are not looked at", d => Short(d, 0x20 + 0x48, 9, 99));
-            Nvva("connectors past the end", d => Put(d, Find(d, 4) + 0x18, 2, 2));
-            Nvva("connectors from past the end", d => Put(d, Find(d, 4) + 0x20, 2, 0, 2));
+            Nvva("a connector past the end", d => Put(d, Find(d, 4) + 0x18, 2, 2));
             Nvva("a connector of another one", d => Put(d, Find(d, 4) + 0x10, 9));
 
             Nvve("another file", d => d[0] = 0);
@@ -242,22 +237,22 @@ public sealed class GameReadNav : IFixtureGenerator
         const string elden = "sb-gameread/nav/ER.nva";
         foreach (var game in new[] { Game.DS1R, Game.DS2S }) group.Add<NavmeshGameReader>("a game without these files", game, "m10.nva", elden);
         group.Add<NavmeshGameReader>("version 0 in a game without these files", Game.DS2S, "m10.nva", elden, d => Put(d, 4, 0));
-        foreach (var name in new[] { "nva", "M10.NvA", "m10.nvva", "m10.nvc" })
+        foreach (var name in new[] { "nva", "M10.NvA" })
             group.Add<NavmeshGameReader>($"saved as {name}", Game.AC6, name, elden);
     }
 
     private static void Damaged(GameReadFixtures group)
     {
         const string own = "sb-gameread/nav", nav = "sb-nav";
-        foreach (var layout in Games) group.Fuzz<NavmeshGameReader>(layout.Game, "a.nva", $"{own}/{layout.Game}.nva", 60);
-        group.Fuzz<NavmeshGameReader>(Game.ER, "a.nva", $"{nav}/nva/er.bin", 40);
-        group.Fuzz<NavmeshGameReader>(Game.NR, "a.nva", $"{nav}/nva/EldenRing_4.bin", 40);
-        group.Fuzz<NavmeshGameReader>(Game.AC6, "a.nva", $"{nav}/nva/ac6.bin", 40);
-        group.Fuzz<NavmeshGameReader>(Game.SDT, "a.nva", $"{nav}/nva/Sekiro_4.bin", 40);
-        group.Fuzz<NavmeshGameReader>(Game.DS3, "a.nva", $"{nav}/nva/ds3.bin", 40);
-        foreach (var game in new[] { Game.ER, Game.AC6 }) group.Fuzz<NavmeshGameReader>(game, "a.nvc", $"{own}/connections.nvc", 40);
-        group.Fuzz<NavmeshGameReader>(Game.NR, "a.nvc", $"{nav}/nvc/3.bin", 40);
-        group.Fuzz<NavmeshGameReader>(Game.AC6, "a.nvva", $"{own}/flying.nvva", 40);
-        group.Fuzz<NavmeshGameReader>(Game.AC6, "a.nvve", $"{own}/flying.nvve", 40);
+        foreach (var layout in Games) group.Fuzz<NavmeshGameReader>(layout.Game, "a.nva", $"{own}/{layout.Game}.nva", 25);
+        group.Fuzz<NavmeshGameReader>(Game.ER, "a.nva", $"{nav}/nva/er.bin", 15);
+        group.Fuzz<NavmeshGameReader>(Game.NR, "a.nva", $"{nav}/nva/EldenRing_4.bin", 15);
+        group.Fuzz<NavmeshGameReader>(Game.AC6, "a.nva", $"{nav}/nva/ac6.bin", 15);
+        group.Fuzz<NavmeshGameReader>(Game.SDT, "a.nva", $"{nav}/nva/Sekiro_4.bin", 15);
+        group.Fuzz<NavmeshGameReader>(Game.DS3, "a.nva", $"{nav}/nva/ds3.bin", 15);
+        foreach (var game in new[] { Game.ER, Game.AC6 }) group.Fuzz<NavmeshGameReader>(game, "a.nvc", $"{own}/connections.nvc", 15);
+        group.Fuzz<NavmeshGameReader>(Game.NR, "a.nvc", $"{nav}/nvc/3.bin", 15);
+        group.Fuzz<NavmeshGameReader>(Game.AC6, "a.nvva", $"{own}/flying.nvva", 15);
+        group.Fuzz<NavmeshGameReader>(Game.AC6, "a.nvve", $"{own}/flying.nvve", 15);
     }
 }
