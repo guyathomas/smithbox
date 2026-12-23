@@ -1,0 +1,62 @@
+{
+  "Surface": {
+    "Standard": 0,
+    "Unlit": 1,
+    "Water": 2,
+    "Fur": 3,
+    "Snow": 4,
+    "ReflectWater": 5,
+    "Laser": 6
+  },
+  "Deformer": {
+    "None": 0,
+    "Vat": 1,
+    "Sway": 2,
+    "WindBend": 3,
+    "WindPivot": 4,
+    "VatLoop": 5,
+    "Swing": 6,
+    "Birds": 7,
+    "DirectionalWave": 8,
+    "VatFrame": 9,
+    "Laser": 10
+  },
+  "Blending": {
+    "Opaque": 0,
+    "Alpha": 1,
+    "Add": 2,
+    "Subtract": 3,
+    "Multiply": 4
+  },
+  "Customize": {
+    "Hair": 1,
+    "Skin": 2,
+    "Eye": 3,
+    "Shade": 4,
+    "BodyHair": 5,
+    "EyePatch": 6,
+    "FaceGen": 7,
+    "HairTint": 8,
+    "EyeTint": 9,
+    "Paint": 10
+  },
+  "BlendMode": {
+    "Edge": 1,
+    "Alpha": 2,
+    "Add": 4,
+    "Subtract": 5
+  },
+  "Source": {
+    "Extended": 32,
+    "DetailSecondUv": 64,
+    "Facing": 65536,
+    "FacingShift": 17,
+    "Add": 128,
+    "AddShift": 8,
+    "ScaleAlpha": 2048,
+    "Mixed": 4096,
+    "Scaled": 8192,
+    "Bias": 32768,
+    "Adjusted": 16384
+  }
+}

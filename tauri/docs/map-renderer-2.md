@@ -25,7 +25,7 @@ Read [map-renderer.md](map-renderer.md) first: the decision, the pipeline, state
   (keypad 9), `Reset`; optional switch to orthographic.
 - Slice (`Viewport_Toggle_Slice`): Alt+wheel thickness, Alt+Shift+wheel moves the focus.
 - Frame a box or position, camera shake, FOV override (cutscenes), camera clip sphere, near and far clip.
-- Start at (0, 0.25, -5); left-handed view.
+- Starts at the origin, and a reset puts it at (0, 0.25, -5); left-handed view.
 
 ### 7.3 Selecting, gizmos, grids
 
