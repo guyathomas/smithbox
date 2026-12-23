@@ -5,11 +5,12 @@ use std::sync::Arc;
 use sb_containers::binder::FileFlags;
 use sb_containers::{BinderFile, Bnd4, DcxType, Game, ReadOptions};
 use sb_contract::{AppError, Project, ProjectType, Registry, Result, SaveReport, TaskContext};
+use sb_core::app_host::text;
 use sb_edit::{DocKey, Edit, PendingFile, UnsavedRule};
 use sb_io::SoulsFile;
 use sb_params::parse_integer;
-use sb_project::project_model::ProjectModel;
-use sb_project::vfs::{FileSystem, VfsPath};
+use sb_project::project_model::{compress_for_save, read_options, ProjectModel};
+use sb_project::vfs::{FileSystem, Text, VfsPath};
 use sb_settings::{Localization, Settings};
 
 use super::designs::{read_all, Change, Designs};
@@ -39,17 +40,14 @@ struct Access {
     path: VfsPath,
     options: ReadOptions,
     words: Arc<Localization>,
+    text: Text,
 }
 
 impl Access {
     fn new(project: &Project) -> Result<Self> {
-        let settings = project.shared.get::<Settings>();
-        let fallback = settings.program.System_Apply_DCX_Heuristic.then(|| DcxType::fallback_for(Game::Ac6));
-        let options = ReadOptions {
-            ignore_asserts: settings.program.System_Ignore_Read_Asserts,
-            dcx_fallback: fallback.flatten(),
-        };
-        Ok(Self { path: path()?, options, words: project.shared.get() })
+        let shared = &project.shared;
+        let options = read_options(Game::Ac6, &shared.get::<Settings>());
+        Ok(Self { path: path()?, options, words: shared.get(), text: text(shared) })
     }
 
     /// The project's, or else the game's.
@@ -62,20 +60,6 @@ impl Access {
             let message = self.words.format("PARAM_AcAssembly_Error_Read_Binder", &[&error.message]);
             AppError { message, ..error }
         })
-    }
-
-    fn write(&self, binder: &Bnd4, compression: DcxType) -> Result<Vec<u8>> {
-        let plain = binder.to_bytes()?;
-        if compression == DcxType::None {
-            return Ok(plain);
-        }
-        let data = sb_containers::compress(&plain, compression)?;
-        // Another program's library did it
-        let is_kraken = matches!(compression, DcxType::DcxKrak | DcxType::DcxKrakMax);
-        if is_kraken && sb_containers::decompress(&data)?.0 != plain {
-            return Err(AppError::internal(self.words.get("PARAM_Save_Compression_Failed")));
-        }
-        Ok(data)
     }
 }
 
@@ -169,7 +153,7 @@ pub fn pending_file(project: &Project) -> Result<Option<PendingFile>> {
     let job = PendingFile::new(FILE, vec![doc], vec![access.path.clone()], move |files| {
         let (mut binder, compression) = access.read(files.files().fs())?;
         replace(&mut binder.files, &changes, &access.words)?;
-        files.write(&access.path, &access.write(&binder, compression)?)?;
+        files.write(&access.path, &compress_for_save(binder.to_bytes()?, compression, &access.text)?)?;
         tracing::info!("{}", access.words.format("PARAM_AcAssembly_Saved", &[&access.path.as_str()]));
         Ok(())
     });

@@ -4,11 +4,11 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use indexmap::{IndexMap, IndexSet};
-use sb_containers::{decrypt_regulation, Bnd4, DcxType, Game, ReadOptions};
+use sb_containers::{decrypt_regulation, Bnd4, Game, ReadOptions};
 use sb_contract::{AppError, Project, ProjectType, Result};
 use sb_io::SoulsFile;
 use sb_params::{parse_integer, Param, ParamDef};
-use sb_project::project_model::ProjectModel;
+use sb_project::project_model::{containers_game, read_options, ProjectModel};
 use sb_settings::{Localization, Settings};
 
 use crate::assets::source::in_parallel;
@@ -55,15 +55,11 @@ impl Context {
         let assets = project.parts.get::<ParamAssets>()?;
         let settings = project.shared.get::<Settings>();
         let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
-        let fallback = settings.program.System_Apply_DCX_Heuristic;
         Ok(Self {
             game,
             defs: assets.defs.clone(),
             type_info: assets.type_info.clone(),
-            options: ReadOptions {
-                ignore_asserts: settings.program.System_Ignore_Read_Asserts,
-                dcx_fallback: regulation_game(game).filter(|_| fallback).and_then(DcxType::fallback_for),
-            },
+            options: read_options(containers_game(game)?, &settings),
             words: project.shared.get::<Localization>(),
         })
     }
