@@ -57,7 +57,7 @@ Not kept:
 - A gizmo dragged with Alt held also begins a box that never ends. The next click is swallowed, or the next box begins at the old place. Here a drag is forgotten while `is_enabled` is false.
 - A pause is lost that is asked for after the last one ran out, but before the viewport's next frame.
 - The image begins 3 pixels below its window's top, but a box counts from the window, so it selects what is 3 pixels beside it. Here both count from `ViewportRect`.
-- A compound undoes its actions in the order they were done, which leaves wrong data in 17 places. Here the last one is undone first. `../undo-order.md` lists the places, and what no order repairs. `quirks.json` has one of them, run through the classes of the Model Editor (`AttachBone`), and two `PropChangeAction` on one field (`SameValue`), which come out right in either order.
+- A compound undoes its actions in the order they were done, which leaves something wrong in 17 places. Here the last one is undone first. `../undo-order.md` lists the places, and what no order repairs. `quirks.json` has one of them, run through the classes of the Model Editor (`AttachBone`), and two `PropChangeAction` on one field (`SameValue`), which come out right in either order.
 - A compound without actions becomes a step "Edit" and clears redo. One whose second action fails keeps the first, without a step.
 - Seen while reading: changing a region's shape or a light's type in the properties takes away its outline, although it stays selected.
 
