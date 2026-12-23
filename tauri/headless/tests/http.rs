@@ -1,6 +1,9 @@
+use std::fs;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{SocketAddr, TcpListener, TcpStream};
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::process::{Child, Command, Stdio};
+use std::time::{Duration, Instant};
 
 use sb_contract::{assert_bindings, Host, Registry, Shared};
 use serde_json::{json, Value};
@@ -8,6 +11,7 @@ use serde_json::{json, Value};
 #[test]
 fn bindings() {
     assert_bindings("headless/demo", headless::demo::register);
+    assert_bindings("headless/platform", headless::platform::register);
 }
 
 #[test]
@@ -95,4 +99,88 @@ fn only_this_machine_and_only_the_folder() {
     assert_eq!(get("/Cargo.toml", "\r\nOrigin: https://example.com"), 403);
     assert_eq!(send(address, "GET /Cargo.toml HTTP/1.1\r\nHost: example.com", "").0, 403);
     assert_eq!(send(address, "PUT /Cargo.toml HTTP/1.1\r\nHost: localhost", "").0, 405);
+}
+
+/// The program itself, with folders of its own.
+struct Program {
+    process: Child,
+    folder: PathBuf,
+    address: SocketAddr,
+}
+
+impl Program {
+    fn start(folder: PathBuf) -> Self {
+        let mut process = Command::new(env!("CARGO_BIN_EXE_headless"))
+            .args(["--port", "0", "--demo", "--data"])
+            .arg(folder.join("data"))
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut line = String::new();
+        BufReader::new(process.stdout.take().unwrap()).read_line(&mut line).unwrap();
+        let address = line.trim().trim_start_matches("http://").parse().unwrap();
+        Self { process, folder, address }
+    }
+
+    fn call(&self, name: &str, args: Value) -> Value {
+        let (status, answer) = call(self.address, json!({ "name": name, "args": args }));
+        assert_eq!(status, 200, "{name}: {answer}");
+        answer
+    }
+
+    fn task(&self, name: &str, args: Value) -> Value {
+        let task = self.call(name, args);
+        let end = Instant::now() + Duration::from_secs(20);
+        loop {
+            let (status, answer) = call(self.address, json!({ "name": "task/result", "args": { "task": task } }));
+            if status != 200 || answer["state"] != "Running" {
+                return answer;
+            }
+            assert!(Instant::now() < end, "{name} takes too long");
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+}
+
+impl Drop for Program {
+    fn drop(&mut self) {
+        let _ = self.process.kill();
+        let _ = self.process.wait();
+        let _ = fs::remove_dir_all(&self.folder);
+    }
+}
+
+#[test]
+fn a_project_from_start_to_end() {
+    let folder = std::env::temp_dir().join(format!("sb-headless-{}", std::process::id()));
+    let file = folder.join("data/Projects/00000000-0000-0000-0000-000000000001.json");
+    for folder in [&folder.join("mod"), &folder.join("game"), file.parent().unwrap()] {
+        fs::create_dir_all(folder).unwrap();
+    }
+    let project = json!({
+        "ProjectGUID": "00000000-0000-0000-0000-000000000001", "ProjectName": "a", "ProjectType": 2,
+        "ProjectPath": folder.join("mod"), "DataPath": folder.join("game"), "AutoSelect": true,
+    });
+    fs::write(&file, project.to_string()).unwrap();
+    let program = Program::start(folder);
+
+    let end = Instant::now() + Duration::from_secs(60);
+    while program.call("project/list", json!(null))["selected"].is_null() {
+        assert!(Instant::now() < end, "the project isn't opened at the start");
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    let list = program.call("project/list", json!(null));
+    let id = &list["open"][0]["id"];
+    let reloaded = program.task("project/reload", json!({ "project": id }));
+    assert_ne!(&reloaded["result"], id, "{reloaded}");
+
+    program.task("test/answer-dialogs", json!([{ "kind": "Paths", "paths": ["/game"] }]));
+    assert_eq!(program.task("platform/pick-folder", json!({ "title": "Game" }))["result"], "/game");
+    assert_eq!(program.task("test/dialogs", json!(null))["result"], json!(["pick_folder Game"]));
+
+    program.task("app/exit", json!({}));
+    assert_eq!(program.call("project/list", json!(null))["open"], json!([]));
+    let descriptor: Value = serde_json::from_slice(&fs::read(&file).unwrap()).unwrap();
+    assert_eq!(descriptor["AutoSelect"], true);
+    assert!(program.folder.join("data/Logs/Smithbox.log").exists());
 }

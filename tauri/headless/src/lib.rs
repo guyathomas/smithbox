@@ -2,6 +2,7 @@
 //! serves it over HTTP to a browser.
 
 pub mod demo;
+pub mod platform;
 pub mod server;
 
 use std::sync::Arc;

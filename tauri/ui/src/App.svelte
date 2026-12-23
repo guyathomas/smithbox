@@ -1,28 +1,13 @@
-<!-- Stands in for the shell until core-shell-ui is done. It shows whether the page reaches Rust. -->
 <script lang="ts">
-  import { callApp } from '$lib/api'
+  import { ErrorPanel, t } from '$lib/kit'
+  import { Shell } from '$lib/shell'
 
-  const answer = callApp('task/list')
+  /** Why there is nothing to show. */
+  let { failure }: { failure?: unknown } = $props()
 </script>
 
-<main>
-  <h1>Smithbox</h1>
-  {#await answer then}
-    <p>The page and the program are connected. There is nothing else to see yet.</p>
-  {:catch error}
-    <p role="alert">The page can't reach the program: {error.message}</p>
-  {/await}
-</main>
-
-<style>
-  :global(body) {
-    margin: 0;
-    background: #1e1e1e;
-    color: #ddd;
-    font-family: system-ui, sans-serif;
-  }
-
-  main {
-    padding: 2rem;
-  }
-</style>
+{#if failure}
+  <ErrorPanel error={failure} title={t('SHELL_Not_Connected')} onretry={() => location.reload()} />
+{:else}
+  <Shell />
+{/if}

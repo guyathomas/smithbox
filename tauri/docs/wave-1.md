@@ -297,9 +297,37 @@ every field type; wrong text shows its message and changes nothing; an edit afte
 
 `ui/src/lib/shell`. map-core-2 §13.1, §13.2. C#: `EditorRail.cs`, `Logger/GUI`, `UnsavedChangesPrompt.cs`, popups and menus of `Smithbox.cs`.
 
-Exports `definePanels`, `defineTools`, `defineShortcuts([{ id, context, whileTyping?, run }])`, `<EditorHost>`, `openPanel`, `useView()`. The rail, menu bar, project switcher,
-docking with a layout per editor in `tauri-layout.json`, log lines and window, task progress, unsaved-changes prompt, and an error panel
-for each editor that fails. `whileTyping` as in §10.
+The rail, menu bar, project switcher, docking with a layout per editor in `tauri-layout.json`, log lines and window, task progress,
+unsaved-changes prompt, and an error panel in place of each panel that fails. Import from `$lib/shell`:
+
+```ts
+// src/editors/param/param_ui/panels.ts. The page finds the file; titles are localization keys
+definePanels({ 'param/rows': { title, dock?: 'left' | 'center' | 'right' | 'bottom', size?, behind?, open?, closable?, shared?, load } })
+defineTools({ 'param/csv': { title, category?, load } })             // pages of the shared panel `param/tools`, which the shell adds
+defineViews('param', { list?, open, close, onactive? })              // an editor with several views; without it there is one view 0
+defineShortcuts([{ id, context?, whileTyping?, repeat?, run }])      // run(context) -> false: not for me, ask the next one
+defineMenus({ editor, file?, edit?, view?, more? })                  // items after those of the shell; more: menus of its own
+defineDrafts(() => [{ guid, project, name, files, save }])           // in a component: unsaved things that only the page has
+
+const view = useView()       // in a panel: editor, panel, view, history, active, current, describe(text), close()
+openPanel(id, { view?, focus? }), openTool(id), activateEditor(id), navigate('param/select/new/NpcParam/100', project?)
+saveCurrent(), saveAll(), undo(), redo(), keyText('Save'), report(error)
+closeProject(open), reloadProject(open), removeProject(listed), exitProgram()    // ask about unsaved changes; false when cancelled
+```
+
+- `defineShortcuts` and `defineMenus` in a component last as long as it does, and act only for its own view of the shown project. Elsewhere,
+  as in `panels.ts`, they act always and return what removes them.
+- `context` is a panel, an editor, or a `data-focus="map/viewport"` inside a panel; left out, everywhere. Of several actions for a key the
+  one with the most modifiers runs, then the closest one. Save, the tools, undo and redo are the shell's: define them again only for
+  a context where they do something else. `whileTyping` as in §10.
+- A panel's component takes no props. It is made once per view and stays while another tab, editor or project is shown. A `shared` one, and so
+  every tool, follows the active view: read `view.view` where it is used, never once at the start.
+- An editor is on the rail when it has panels and `project/editors` says that it is available.
+- Never call `project/close`, `reload`, `remove` or `app/exit` directly: they refuse while something is unsaved.
+- `report(error)` is for a failure that nothing on screen shows. Rejections nobody catches get there by themselves.
+- Component tests: `fakeProgram()` in `shell/testing.ts` is core-app-host in the page. `ui/shell.html` shows the shell with made-up editors
+  (`?theme=Parchment`, `?labels`, `?empty`).
+
 **Used by** core-project-ui and all editor interfaces. **Tests**: every default edit binding with a focused field; the layout survives a
 restart; closing with unsaved files; two projects open at once.
 

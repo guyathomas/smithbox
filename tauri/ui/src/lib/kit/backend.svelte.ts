@@ -2,8 +2,7 @@
  * What the kit takes from core-settings: the theme, the texts and the few settings that change how it looks. Everything the
  * kit knows about those commands is in this file.
  */
-import { ApiError, onEvent, onMissedEvents } from '$lib/api'
-import { send } from '$lib/api/send'
+import { ApiError, callApp, onEvent, onMissedEvents } from '$lib/api'
 import { format } from './format'
 
 /** As `settings/theme` gives it: red, green, blue and opacity from 0 to 1, by the C# name. */
@@ -65,18 +64,16 @@ export function setTheme(colors: Colors) {
 
 const css = ([r, g, b, a]: Colors[string]) => `rgb(${r * 100}% ${g * 100}% ${b * 100}% / ${a})`
 
-const ask = <R>(name: string, args: unknown = null) => send({ name, project: null, args }) as Promise<R>
-
 async function loadTheme() {
-  setTheme((await ask<{ colors: Colors }>('settings/theme')).colors)
+  setTheme((await callApp('settings/theme')).colors)
 }
 
 async function loadTexts() {
-  setTexts((await ask<{ texts: Record<string, string> }>('settings/localization')).texts)
+  setTexts((await callApp('settings/localization')).texts)
 }
 
 async function loadLook() {
-  setLook(await ask<Partial<Look>>('settings/get', { keys: Object.keys(state) }))
+  setLook(await callApp('settings/get', { keys: Object.keys(state) as (keyof Look)[] }))
 }
 
 /**

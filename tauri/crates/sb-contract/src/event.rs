@@ -19,6 +19,8 @@ pub enum Event {
     Log(LogLine),
     SettingsChanged(SettingsChanged),
     LocaleChanged,
+    /// The user wants to close the program. The page asks about what is unsaved and then calls `app/exit`.
+    CloseRequested,
 }
 
 /// Receives every event. Called on the thread that caused it, one event at a time, so hand it on quickly.

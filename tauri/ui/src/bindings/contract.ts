@@ -86,7 +86,7 @@ export type ErrorCode = "Invalid" | "NotFound" | "NotLoaded" | "Refused" | "Conf
 /**
  * Tells the page, the viewport and the servers that something changed. Events are small: whoever needs more asks.
  */
-export type Event = { "kind": "doc-changed" } & DocChanged | { "kind": "view-changed" } & ViewChanged | { "kind": "files-changed" } & FilesChanged | { "kind": "task" } & TaskInfo | { "kind": "navigate" } & Navigate | { "kind": "projects-changed" } & ProjectsChanged | { "kind": "log" } & LogLine | { "kind": "settings-changed" } & SettingsChanged | { "kind": "locale-changed" };
+export type Event = { "kind": "doc-changed" } & DocChanged | { "kind": "view-changed" } & ViewChanged | { "kind": "files-changed" } & FilesChanged | { "kind": "task" } & TaskInfo | { "kind": "navigate" } & Navigate | { "kind": "projects-changed" } & ProjectsChanged | { "kind": "log" } & LogLine | { "kind": "settings-changed" } & SettingsChanged | { "kind": "locale-changed" } | { "kind": "close-requested" };
 
 export type FailedFile = { name: string, error: AppError, };
 

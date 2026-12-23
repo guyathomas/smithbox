@@ -1,0 +1,670 @@
+[
+  {
+    "id": "MoveForward",
+    "bindings": [{ "key": 105, "code": "KeyW", "ctrl": false, "shift": false, "alt": false, "text": "W" }]
+  },
+  {
+    "id": "MoveBackward",
+    "bindings": [{ "key": 101, "code": "KeyS", "ctrl": false, "shift": false, "alt": false, "text": "S" }]
+  },
+  {
+    "id": "MoveLeft",
+    "bindings": [{ "key": 83, "code": "KeyA", "ctrl": false, "shift": false, "alt": false, "text": "A" }]
+  },
+  {
+    "id": "MoveRight",
+    "bindings": [{ "key": 86, "code": "KeyD", "ctrl": false, "shift": false, "alt": false, "text": "D" }]
+  },
+  {
+    "id": "MoveUp",
+    "bindings": [{ "key": 99, "code": "KeyQ", "ctrl": false, "shift": false, "alt": false, "text": "Q" }]
+  },
+  {
+    "id": "MoveDown",
+    "bindings": [{ "key": 87, "code": "KeyE", "ctrl": false, "shift": false, "alt": false, "text": "E" }]
+  },
+  {
+    "id": "Frame",
+    "bindings": [{ "key": 88, "code": "KeyF", "ctrl": false, "shift": false, "alt": false, "text": "F" }]
+  },
+  {
+    "id": "Pull",
+    "bindings": [{ "key": 106, "code": "KeyX", "ctrl": false, "shift": false, "alt": false, "text": "X" }]
+  },
+  {
+    "id": "Reset",
+    "bindings": [{ "key": 100, "code": "KeyR", "ctrl": false, "shift": false, "alt": false, "text": "R" }]
+  },
+  {
+    "id": "Cycle_Gizmo_Translation_Mode",
+    "bindings": [{ "key": 105, "code": "KeyW", "ctrl": false, "shift": true, "alt": false, "text": "Shift+W" }]
+  },
+  {
+    "id": "Cycle_Gizmo_Rotation_Mode",
+    "bindings": [{ "key": 87, "code": "KeyE", "ctrl": false, "shift": true, "alt": false, "text": "Shift+E" }]
+  },
+  {
+    "id": "Cycle_Gizmo_Scale_Mode",
+    "bindings": [{ "key": 89, "code": "KeyG", "ctrl": false, "shift": true, "alt": false, "text": "Shift+G" }]
+  },
+  {
+    "id": "Cycle_Gizmo_Origin_Mode",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "Cycle_Gizmo_Space_Mode",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "Cycle_Render_Outline_Mode",
+    "bindings": [{ "key": 110, "code": "Digit1", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Number1" }]
+  },
+  {
+    "id": "Viewport_View_Top",
+    "bindings": [{ "key": 74, "code": "Numpad7", "ctrl": false, "shift": false, "alt": false, "text": "Keypad7" }]
+  },
+  {
+    "id": "Viewport_View_Bottom",
+    "bindings": [{ "key": 74, "code": "Numpad7", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Keypad7" }]
+  },
+  {
+    "id": "Viewport_View_Front",
+    "bindings": [{ "key": 68, "code": "Numpad1", "ctrl": false, "shift": false, "alt": false, "text": "Keypad1" }]
+  },
+  {
+    "id": "Viewport_View_Back",
+    "bindings": [{ "key": 68, "code": "Numpad1", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Keypad1" }]
+  },
+  {
+    "id": "Viewport_View_Right",
+    "bindings": [{ "key": 70, "code": "Numpad3", "ctrl": false, "shift": false, "alt": false, "text": "Keypad3" }]
+  },
+  {
+    "id": "Viewport_View_Left",
+    "bindings": [{ "key": 70, "code": "Numpad3", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Keypad3" }]
+  },
+  {
+    "id": "Viewport_Snap_View_To_Axis",
+    "bindings": [{ "key": 76, "code": "Numpad9", "ctrl": false, "shift": false, "alt": false, "text": "Keypad9" }]
+  },
+  {
+    "id": "Viewport_Cycle_View_Mode",
+    "bindings": [{ "key": 72, "code": "Numpad5", "ctrl": false, "shift": false, "alt": false, "text": "Keypad5" }]
+  },
+  {
+    "id": "Viewport_Toggle_Slice",
+    "bindings": [{ "key": 67, "code": "Numpad0", "ctrl": false, "shift": false, "alt": false, "text": "Keypad0" }]
+  },
+  {
+    "id": "Save",
+    "bindings": [{ "key": 101, "code": "KeyS", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+S" }]
+  },
+  {
+    "id": "Undo",
+    "bindings": [{ "key": 108, "code": "KeyZ", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+Z" }]
+  },
+  {
+    "id": "Redo",
+    "bindings": [{ "key": 107, "code": "KeyY", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+Y" }]
+  },
+  {
+    "id": "Undo_Repeat",
+    "bindings": [{ "key": 108, "code": "KeyZ", "ctrl": true, "shift": false, "alt": true, "text": "Ctrl+Alt+Z" }]
+  },
+  {
+    "id": "Redo_Repeat",
+    "bindings": [{ "key": 107, "code": "KeyY", "ctrl": true, "shift": false, "alt": true, "text": "Ctrl+Alt+Y" }]
+  },
+  {
+    "id": "Up",
+    "bindings": [{ "key": 45, "code": "ArrowUp", "ctrl": false, "shift": false, "alt": false, "text": "Up" }]
+  },
+  {
+    "id": "Down",
+    "bindings": [{ "key": 46, "code": "ArrowDown", "ctrl": false, "shift": false, "alt": false, "text": "Down" }]
+  },
+  {
+    "id": "Left",
+    "bindings": [{ "key": 47, "code": "ArrowLeft", "ctrl": false, "shift": false, "alt": false, "text": "Left" }]
+  },
+  {
+    "id": "Right",
+    "bindings": [{ "key": 48, "code": "ArrowRight", "ctrl": false, "shift": false, "alt": false, "text": "Right" }]
+  },
+  {
+    "id": "Add",
+    "bindings": [{ "key": 107, "code": "KeyY", "ctrl": false, "shift": true, "alt": false, "text": "Shift+Y" }]
+  },
+  {
+    "id": "SelectAll",
+    "bindings": [{ "key": 83, "code": "KeyA", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+A" }]
+  },
+  {
+    "id": "Copy",
+    "bindings": [{ "key": 85, "code": "KeyC", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+C" }]
+  },
+  {
+    "id": "Paste",
+    "bindings": [{ "key": 104, "code": "KeyV", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+V" }]
+  },
+  {
+    "id": "Duplicate",
+    "bindings": [{ "key": 86, "code": "KeyD", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+D" }]
+  },
+  {
+    "id": "Delete",
+    "bindings": [{ "key": 55, "code": "Delete", "ctrl": false, "shift": false, "alt": false, "text": "Delete" }]
+  },
+  {
+    "id": "Jump",
+    "bindings": [{ "key": 99, "code": "KeyQ", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+Q" }]
+  },
+  {
+    "id": "Find",
+    "bindings": [{ "key": 89, "code": "KeyG", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+G" }]
+  },
+  {
+    "id": "Reorder_Up",
+    "bindings": [{ "key": 45, "code": "ArrowUp", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Up" }]
+  },
+  {
+    "id": "Reorder_Down",
+    "bindings": [{ "key": 46, "code": "ArrowDown", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Down" }]
+  },
+  {
+    "id": "Reorder_Top",
+    "bindings": [{ "key": 45, "code": "ArrowUp", "ctrl": true, "shift": false, "alt": true, "text": "Ctrl+Alt+Up" }]
+  },
+  {
+    "id": "Reorder_Bottom",
+    "bindings": [{ "key": 46, "code": "ArrowDown", "ctrl": true, "shift": false, "alt": true, "text": "Ctrl+Alt+Down" }]
+  },
+  {
+    "id": "Apply_to_All",
+    "bindings": [{ "key": 83, "code": "KeyA", "ctrl": false, "shift": true, "alt": false, "text": "Shift+A" }]
+  },
+  {
+    "id": "Toggle_Tools_Menu",
+    "bindings": [{ "key": 68, "code": "Numpad1", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+Keypad1" }]
+  },
+  {
+    "id": "MapEditor_Toggle_World_Map_Menu",
+    "bindings": [{ "key": 95, "code": "KeyM", "ctrl": false, "shift": false, "alt": false, "text": "M" }]
+  },
+  {
+    "id": "MapEditor_Reset_World_Map_Zoom_Level",
+    "bindings": [{ "key": 100, "code": "KeyR", "ctrl": false, "shift": false, "alt": false, "text": "R" }]
+  },
+  {
+    "id": "MapEditor_Create_Map_Object",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Duplicate_To_Map",
+    "bindings": [{ "key": 86, "code": "KeyD", "ctrl": false, "shift": false, "alt": true, "text": "Alt+D" }]
+  },
+  {
+    "id": "MapEditor_Rotate_X_Axis",
+    "bindings": [{ "key": 100, "code": "KeyR", "ctrl": false, "shift": false, "alt": true, "text": "Alt+R" }]
+  },
+  {
+    "id": "MapEditor_Rotate_Y_Axis",
+    "bindings": [{ "key": 100, "code": "KeyR", "ctrl": false, "shift": true, "alt": false, "text": "Shift+R" }]
+  },
+  {
+    "id": "MapEditor_Rotate_Pivot_Y_Axis",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Rotate_Minus_X_Axis",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Rotate_Minus_Y_Axis",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Rotate_Minus_Pivot_Y_Axis",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Rotate_Fixed_Angle",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Reset_Rotation",
+    "bindings": [{ "key": 100, "code": "KeyR", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+R" }]
+  },
+  {
+    "id": "MapEditor_Scramble",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Replicate",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Make_Dummy_Object",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Make_Normal_Object",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_CollisionEditor_Raise",
+    "bindings": [{ "key": 99, "code": "KeyQ", "ctrl": false, "shift": false, "alt": false, "text": "Q" }]
+  },
+  {
+    "id": "MapEditor_CollisionEditor_Lower",
+    "bindings": [{ "key": 87, "code": "KeyE", "ctrl": false, "shift": false, "alt": false, "text": "E" }]
+  },
+  {
+    "id": "MapEditor_CollisionEditor_Drag",
+    "bindings": [{ "key": 89, "code": "KeyG", "ctrl": false, "shift": false, "alt": false, "text": "G" }]
+  },
+  {
+    "id": "MapEditor_CollisionEditor_Smooth",
+    "bindings": [{ "key": 102, "code": "KeyT", "ctrl": false, "shift": false, "alt": false, "text": "T" }]
+  },
+  {
+    "id": "MapEditor_CollisionEditor_Paint_Material",
+    "bindings": [{ "key": 84, "code": "KeyB", "ctrl": false, "shift": false, "alt": false, "text": "B" }]
+  },
+  {
+    "id": "MapEditor_CollisionEditor_Pick_Material",
+    "bindings": [{ "key": 91, "code": "KeyI", "ctrl": false, "shift": false, "alt": false, "text": "I" }]
+  },
+  {
+    "id": "MapEditor_CollisionEditor_Select_Material",
+    "bindings": [{ "key": 104, "code": "KeyV", "ctrl": false, "shift": false, "alt": false, "text": "V" }]
+  },
+  {
+    "id": "MapEditor_NavigationEditor_Raise",
+    "bindings": [{ "key": 99, "code": "KeyQ", "ctrl": false, "shift": false, "alt": false, "text": "Q" }]
+  },
+  {
+    "id": "MapEditor_NavigationEditor_Lower",
+    "bindings": [{ "key": 87, "code": "KeyE", "ctrl": false, "shift": false, "alt": false, "text": "E" }]
+  },
+  {
+    "id": "MapEditor_NavigationEditor_Drag",
+    "bindings": [{ "key": 89, "code": "KeyG", "ctrl": false, "shift": false, "alt": false, "text": "G" }]
+  },
+  {
+    "id": "MapEditor_NavigationEditor_Smooth",
+    "bindings": [{ "key": 102, "code": "KeyT", "ctrl": false, "shift": false, "alt": false, "text": "T" }]
+  },
+  {
+    "id": "MapEditor_FirstPerson_Jump",
+    "bindings": [{ "key": 51, "code": "Space", "ctrl": false, "shift": false, "alt": false, "text": "Space" }]
+  },
+  {
+    "id": "MapEditor_FirstPerson_Run",
+    "bindings": [{ "key": 1, "code": "ShiftLeft", "ctrl": false, "shift": false, "alt": false, "text": "ShiftLeft" }]
+  },
+  {
+    "id": "MapEditor_FirstPerson_Release",
+    "bindings": [{ "key": 50, "code": "Escape", "ctrl": false, "shift": false, "alt": false, "text": "Escape" }]
+  },
+  {
+    "id": "MapEditor_Camera_Record_Toggle",
+    "bindings": [{ "key": 110, "code": "Digit1", "ctrl": false, "shift": false, "alt": false, "text": "Number1" }]
+  },
+  {
+    "id": "MapEditor_FirstPerson_Noclip",
+    "bindings": [{ "key": 96, "code": "KeyN", "ctrl": false, "shift": false, "alt": false, "text": "N" }]
+  },
+  {
+    "id": "MapEditor_FirstPerson_Teleport",
+    "bindings": [{ "key": 102, "code": "KeyT", "ctrl": false, "shift": false, "alt": false, "text": "T" }]
+  },
+  {
+    "id": "LuaEditor_FirstPerson_Roll",
+    "bindings": [{ "key": 88, "code": "KeyF", "ctrl": false, "shift": false, "alt": false, "text": "F" }]
+  },
+  {
+    "id": "LuaEditor_FirstPerson_Estus",
+    "bindings": [{ "key": 89, "code": "KeyG", "ctrl": false, "shift": false, "alt": false, "text": "G" }]
+  },
+  {
+    "id": "MapEditor_Enable_Game_Presence",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Disable_Game_Presence",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Visibility_Flip",
+    "bindings": [{ "key": 108, "code": "KeyZ", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Z" }]
+  },
+  {
+    "id": "MapEditor_Visibility_Enable",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Visibility_Disable",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Global_Visibility_Flip",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Global_Visibility_Enable",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Global_Visibility_Disable",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Configure_Grid_Placement",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Cycle_Selected_Grid_Type",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Move_to_Primary_Grid",
+    "bindings": [{ "key": 106, "code": "KeyX", "ctrl": false, "shift": true, "alt": false, "text": "Shift+X" }]
+  },
+  {
+    "id": "MapEditor_Move_to_Secondary_Grid",
+    "bindings": [{ "key": 106, "code": "KeyX", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+X" }]
+  },
+  {
+    "id": "MapEditor_Move_to_Tertiary_Grid",
+    "bindings": [{ "key": 106, "code": "KeyX", "ctrl": false, "shift": false, "alt": true, "text": "Alt+X" }]
+  },
+  {
+    "id": "MapEditor_SelectAll_Configurable",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_SelectAll_ObjectType",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_SelectAll_ModelName",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_SelectAll_Ceremony",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_0",
+    "bindings": [{ "key": 109, "code": "Digit0", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Number0" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_1",
+    "bindings": [{ "key": 110, "code": "Digit1", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Number1" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_2",
+    "bindings": [{ "key": 111, "code": "Digit2", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Number2" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_3",
+    "bindings": [{ "key": 112, "code": "Digit3", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Number3" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_4",
+    "bindings": [{ "key": 113, "code": "Digit4", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Number4" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_5",
+    "bindings": [{ "key": 114, "code": "Digit5", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Number5" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_6",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": true, "text": "Alt+Unknown" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_7",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": true, "text": "Alt+Unknown" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_8",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": true, "text": "Alt+Unknown" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_9",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": true, "text": "Alt+Unknown" }]
+  },
+  {
+    "id": "MapEditor_Select_Group_10",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": true, "text": "Alt+Unknown" }]
+  },
+  {
+    "id": "MapEditor_Rotation_Increment_Cycle_Type",
+    "bindings": [{ "key": 11, "code": "F2", "ctrl": false, "shift": false, "alt": false, "text": "F2" }]
+  },
+  {
+    "id": "MapEditor_Rotation_Increment_Cycle_Type_Backwards",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Position_Increment_Cycle_Type",
+    "bindings": [{ "key": 10, "code": "F1", "ctrl": false, "shift": false, "alt": false, "text": "F1" }]
+  },
+  {
+    "id": "MapEditor_Position_Increment_Toggle_Discrete_Mode",
+    "bindings": [{ "key": 12, "code": "F3", "ctrl": false, "shift": false, "alt": false, "text": "F3" }]
+  },
+  {
+    "id": "MapEditor_Position_Increment_Positive_X",
+    "bindings": [{ "key": 48, "code": "ArrowRight", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+Right" }]
+  },
+  {
+    "id": "MapEditor_Position_Increment_Negative_X",
+    "bindings": [{ "key": 47, "code": "ArrowLeft", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+Left" }]
+  },
+  {
+    "id": "MapEditor_Position_Increment_Positive_Y",
+    "bindings": [{ "key": 45, "code": "ArrowUp", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+Up" }]
+  },
+  {
+    "id": "MapEditor_Position_Increment_Negative_Y",
+    "bindings": [{ "key": 46, "code": "ArrowDown", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+Down" }]
+  },
+  {
+    "id": "MapEditor_Position_Increment_Positive_Z",
+    "bindings": [{ "key": 45, "code": "ArrowUp", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Up" }]
+  },
+  {
+    "id": "MapEditor_Position_Increment_Negative_Z",
+    "bindings": [{ "key": 46, "code": "ArrowDown", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Down" }]
+  },
+  {
+    "id": "MapEditor_Toggle_Patrol_Route_Visuals",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_View_Display_Group",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_View_Draw_Group",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Apply_Display_Group",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Apply_Draw_Group",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Hide_All_Display_Groups",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Show_All_Display_Groups",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Select_Display_Group_Highlights",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "MapEditor_Select_Collision_References",
+    "bindings": [{ "key": 103, "code": "KeyU", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+U" }]
+  },
+  {
+    "id": "MapEditor_Select_Referenced_Collision",
+    "bindings": [{ "key": 103, "code": "KeyU", "ctrl": false, "shift": false, "alt": true, "text": "Alt+U" }]
+  },
+  {
+    "id": "MapEditor_Deselect_All",
+    "bindings": [{ "key": 50, "code": "Escape", "ctrl": false, "shift": false, "alt": false, "text": "Escape" }]
+  },
+  {
+    "id": "MapEditor_Create_Map_Group_Entry",
+    "bindings": [{ "key": 121, "code": "Equal", "ctrl": false, "shift": false, "alt": false, "text": "Plus" }]
+  },
+  {
+    "id": "ModelEditor_Select_Primitives_Only",
+    "bindings": [{ "key": 108, "code": "KeyZ", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+Z" }]
+  },
+  {
+    "id": "ParamEditor_Focus_Searchbar",
+    "bindings": [{ "key": 88, "code": "KeyF", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+F" }]
+  },
+  {
+    "id": "ParamEditor_Apply_Mass_Edit",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_View_Mass_Edit",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_Import_CSV",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_Export_CSV",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_Export_CSV_Names",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_Export_CSV_Param",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_Export_CSV_All_Rows",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_Export_CSV_Modified_Rows",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_Export_CSV_Selected_Rows",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_Reload_All_Params",
+    "bindings": [{ "key": 15, "code": "F6", "ctrl": false, "shift": false, "alt": false, "text": "F6" }]
+  },
+  {
+    "id": "ParamEditor_Reload_Selected_Param",
+    "bindings": [{ "key": 14, "code": "F5", "ctrl": false, "shift": false, "alt": false, "text": "F5" }]
+  },
+  {
+    "id": "ParamEditor_RowList_Sort_Rows",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_RowList_Jump_to_Row_ID",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "ParamEditor_RowList_Inherit_Referenced_Row_Name",
+    "bindings": [{ "key": 0, "code": null, "ctrl": false, "shift": false, "alt": false, "text": "Unknown" }]
+  },
+  {
+    "id": "TextEditor_Focus_Searchbar",
+    "bindings": [{ "key": 88, "code": "KeyF", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+F" }]
+  },
+  {
+    "id": "TextEditor_Configurable_Duplicate",
+    "bindings": [{ "key": 86, "code": "KeyD", "ctrl": false, "shift": false, "alt": true, "text": "Alt+D" }]
+  },
+  {
+    "id": "TextEditor_Create_New_Entry",
+    "bindings": [{ "key": 54, "code": "Insert", "ctrl": false, "shift": false, "alt": false, "text": "Insert" }]
+  },
+  {
+    "id": "TextEditor_Paste_As_New_Entries",
+    "bindings": [{ "key": 104, "code": "KeyV", "ctrl": true, "shift": true, "alt": false, "text": "Ctrl+Shift+V" }]
+  },
+  {
+    "id": "TextureViewer_Export_Texture",
+    "bindings": [{ "key": 106, "code": "KeyX", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+X" }]
+  },
+  {
+    "id": "TextureViewer_Reset_Zoom_Level",
+    "bindings": [{ "key": 100, "code": "KeyR", "ctrl": true, "shift": false, "alt": false, "text": "Ctrl+R" }]
+  },
+  {
+    "id": "HavokEditor_Navigate_Back",
+    "bindings": [{ "key": 47, "code": "ArrowLeft", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Left" }]
+  },
+  {
+    "id": "HavokEditor_Navigate_Forward",
+    "bindings": [{ "key": 48, "code": "ArrowRight", "ctrl": false, "shift": false, "alt": true, "text": "Alt+Right" }]
+  },
+  {
+    "id": "ProjectileEditor_Toggle_Playback",
+    "bindings": [{ "key": 51, "code": "Space", "ctrl": false, "shift": false, "alt": false, "text": "Space" }]
+  },
+  {
+    "id": "AnimationEditor_Zero_Key_First_Frame",
+    "bindings": [{ "key": 92, "code": "KeyJ", "ctrl": false, "shift": true, "alt": false, "text": "Shift+J" }]
+  },
+  {
+    "id": "AnimationEditor_Zero_Key_Current_Frame",
+    "bindings": [{ "key": 93, "code": "KeyK", "ctrl": false, "shift": true, "alt": false, "text": "Shift+K" }]
+  },
+  {
+    "id": "AnimationEditor_Zero_Key_Last_Frame",
+    "bindings": [{ "key": 94, "code": "KeyL", "ctrl": false, "shift": true, "alt": false, "text": "Shift+L" }]
+  },
+  {
+    "id": "AnimationEditor_Apply_Key_First_Frame",
+    "bindings": [{ "key": 92, "code": "KeyJ", "ctrl": false, "shift": false, "alt": false, "text": "J" }]
+  },
+  {
+    "id": "AnimationEditor_Apply_Key_Current_Frame",
+    "bindings": [{ "key": 93, "code": "KeyK", "ctrl": false, "shift": false, "alt": false, "text": "K" }]
+  },
+  {
+    "id": "AnimationEditor_Apply_Key_Last_Frame",
+    "bindings": [{ "key": 94, "code": "KeyL", "ctrl": false, "shift": false, "alt": false, "text": "L" }]
+  },
+  {
+    "id": "AnimationEditor_Copy_Pose",
+    "bindings": [{ "key": 85, "code": "KeyC", "ctrl": true, "shift": true, "alt": false, "text": "Ctrl+Shift+C" }]
+  },
+  {
+    "id": "AnimationEditor_Paste_Offsets",
+    "bindings": [{ "key": 104, "code": "KeyV", "ctrl": true, "shift": true, "alt": false, "text": "Ctrl+Shift+V" }]
+  },
+  {
+    "id": "CutsceneEditor_Deselect",
+    "bindings": [{ "key": 50, "code": "Escape", "ctrl": false, "shift": false, "alt": false, "text": "Escape" }]
+  },
+  {
+    "id": "CaptureThumbnailImage",
+    "bindings": [{ "key": 17, "code": "F8", "ctrl": false, "shift": false, "alt": false, "text": "F8" }]
+  }
+]
