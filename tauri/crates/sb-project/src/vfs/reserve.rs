@@ -58,7 +58,8 @@ impl Reservation {
         is_free.then(|| Self::insert(&mut pending, files))
     }
 
-    /// Runs the save on this thread. Reads in it don't wait for any file.
+    /// Runs the save on this thread. Reads in it don't wait for any file. A thread it starts isn't part of it (rayon's neither): that
+    /// one waits for the reserved files, forever if the save waits for it. So read first and give those threads the bytes.
     pub fn run<T>(&self, save: impl FnOnce() -> T) -> T {
         struct Leave;
         impl Drop for Leave {

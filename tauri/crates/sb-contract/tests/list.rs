@@ -128,3 +128,41 @@ fn selecting_rows() {
     assert_eq!(select(json!({ "kind": "Nothing" })).unwrap(), (vec![], None));
     assert_eq!(select(json!({ "kind": "One", "id": 999 })).unwrap_err().code, ErrorCode::NotFound);
 }
+
+/// While it is refreshed the page closes it.
+#[derive(Default)]
+struct ClosedMeanwhile(std::sync::Mutex<Option<(std::sync::Weak<Host>, u64)>>);
+impl ListSource for ClosedMeanwhile {
+    fn build(&self, project: &Project, _: &Value) -> Result<ListContent> {
+        if let Some((host, list)) = self.0.lock().unwrap().take() {
+            let (host, project) = (host.upgrade().unwrap(), Some(project.id));
+            let call = Call { name: "list/close".to_owned(), project, args: json!({ "list": list }) };
+            std::thread::spawn(move || host.call(call)).join().unwrap().unwrap();
+        }
+        Ok(ListContent::default())
+    }
+
+    fn rows(&self, _: &Project, _: &Value, _: &[u32]) -> Result<Vec<ListRow>> {
+        Ok(Vec::new())
+    }
+}
+
+#[test]
+fn a_refresh_does_not_bring_back_a_closed_list() {
+    let source = Arc::new(ClosedMeanwhile::default());
+    let mut registry = Registry::default();
+    sb_contract::register(&mut registry);
+    registry.list("test/closed", source.clone());
+    let host = Host::new(Shared::default(), registry);
+    let project = host.add_project(|_| Ok(())).unwrap();
+    let call = |name: &str, args: Value| {
+        let answer = host.call(Call { name: name.to_owned(), project: Some(project), args })?;
+        Ok::<Value, AppError>(serde_json::from_str(&answer.into_json()?).unwrap())
+    };
+    let list = call("list/open", json!({ "source": "test/closed" })).unwrap()["list"].as_u64().unwrap();
+    *source.0.lock().unwrap() = Some((Arc::downgrade(&host), list));
+    for command in ["list/refresh", "list/refresh"] {
+        assert_eq!(call(command, json!({ "list": list })).unwrap_err().code, ErrorCode::NotFound);
+    }
+    assert!(call("list/window", json!({ "list": list, "first": 0, "count": 1 })).is_err());
+}
