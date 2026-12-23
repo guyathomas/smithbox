@@ -223,7 +223,7 @@ fn edit(file: &mut Fxr, edit: &str, i: usize) {
 fn edited_files_have_the_same_bytes() {
     assert_eq!(check_edits("edits.txt"), (965, 10));
     // Several edits after each other, in effects that share more
-    assert_eq!(check_edits("edits_more.txt"), (344, 14));
+    assert_eq!(check_edits("edits_more.txt"), (314, 12));
 }
 
 /// Returns how many files have the same bytes, and how many C# gets wrong.

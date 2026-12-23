@@ -21,11 +21,12 @@ What the agent that checked it reported. No fault was found in reading or in the
 
 - Each C# file line by line beside the Rust: reading, writing, helpers, curves, evaluation, schema, views, conversions, and the application's FxClone.
 - Both C# writer bugs are as reported: a shortened shared block overwrites what follows, and a modifier stored twice gets no fields for its second record. C# reads all 631 files that Rust writes for such edits, with the right values.
+- The report says that the bytes are the same wherever C# did no harm. That isn't quite so: if the shortened block is the last one, C# leaves the rest of the old copy in the padding after the fields, and Rust has 0 there. No record points at it. The generator clears that padding before it hashes a file in edits_more.
 - Correcting them doesn't change unedited files: in all files here that C# writes correctly, the bytes are the same.
 - The limits (512 deep, 8 times the size) were only reached by files made to be damaged.
 - The reader has no asserts, so "Ignore asserts" changes nothing.
 
-Beyond the crate's own tests, a scratch copy of the generator ran with five seeds, against the Rust before the fixes above:
+Beyond the crate's own tests, a scratch copy of the generator ran with five seeds. The Rust was the author's, except for the last seed's effects, edits and named values, which also ran after the fixes above:
 
 - About 40 random effects per seed with shared blocks, unused words, left-over offsets and shared modifiers, in all games.
 - Edits: 24 of each kind and 150 sequences of up to six for most files, about 17,000 per seed.

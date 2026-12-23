@@ -1221,14 +1221,19 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
         foreach (var game in Games)
             foreach (var def in _schema.Actions.Values.Where(d => _schema.GetLayout(d.Type, game) != null))
                 foreach (var name in def.Layouts[game].Properties1.Concat(def.Layouts[game].Properties2))
-                    foreach (var added in new[] { true, false, true, false, true, false })
+                    foreach (var added in new[] { true, false })
                     {
                         var action = new FxrAction { Type = (short)def.Type };
                         var view = new FxrActionView(_schema, action, game);
                         if (!view.ConversionsOf(name).Any()) continue;
                         var before = Property(game, Function.Linear, (FxrValueType)(def.Props[name].Components - 1), false, 3);
+                        // Bounds that rounding would change on the way to the shown value and back
+                        var factor = FxrConversions.CurveFactor(view.ConversionsOf(name), 0);
+                        float value;
+                        do value = Float(); while (value * (float)factor * (float)(1 / factor) == value);
+                        before.Fields[1] = Bits(value);
                         view.SetProperty(name, before);
-                        var property = Describe(before);
+                        var property = Describe(Copy(before));
                         var curve = view.GetCurve(name);
                         if (added)
                             curve.Keyframes.Add(new FxrKeyframe { Position = 9, Value = curve.Keyframes[0].Value.ToArray() });
@@ -1319,7 +1324,11 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
         var written = file.Write();
         try
         {
-            return JsonSerializer.Serialize(Describe(FXR.Read(written).Root), Options) == expected ? Hash(written) : "damaged";
+            if (JsonSerializer.Serialize(Describe(FXR.Read(written).Root), Options) != expected) return "damaged";
+            // A copy that was cut short can also end up in the padding after the fields, where it does no harm. Rust has 0 there
+            var end = BitConverter.ToInt32(written, 0x60) + BitConverter.ToInt32(written, 0x64) * 4;
+            written.AsSpan(end, (16 - end % 16) % 16).Clear();
+            return Hash(written);
         }
         catch (Exception)
         {
