@@ -9,6 +9,7 @@
 //!   of two, and ignoring case takes `ſ` for an `s`.
 //! - Not supported, with a message: groups that balance (`(?<a-b>..)`), two groups with one name, blocks (`\p{IsGreek}`),
 //!   halves of a character (`\uD83D` alone).
+//! - A group in a loop has what it matched last. In .NET that can be nothing, when the loop ends with an empty pass: `(a*)*`.
 //! - Most patterns take time in proportion to the text, so `(a+)+$` has an answer where .NET gives up after 250 ms. Those with
 //!   back references or lookarounds can still take forever: they end after [`STEPS`] steps for one text, and a search ends
 //!   with an error once its patterns have used [`LIMIT`].
@@ -144,17 +145,16 @@ impl Replacer {
             let (mut from, mut copied) = (0, 0);
             while from <= text.len() {
                 let found = regex.captures_from_pos(text, from).map_err(|_| PatternError::TooSlow)?;
-                let Some((found, range)) =
-                    found.and_then(|found| found.get(0).map(|all| all.range()).map(|r| (found, r)))
-                else {
-                    break;
-                };
+                let Some(found) = found else { break };
+                let range = found.get(0).map_or(from..from, |all| all.range());
                 out.push_str(&text[copied..range.start]);
                 self.push(&mut out, text, &found, &range);
                 copied = range.end;
-                // Behind an empty match the next one starts a character further
-                let skipped = text[range.end..].chars().next().filter(|_| range.is_empty());
-                from = range.end + skipped.map_or(usize::from(range.is_empty()), char::len_utf8);
+                from = range.end;
+                if range.is_empty() {
+                    // The next one starts a character further
+                    from += text[from..].chars().next().map_or(1, char::len_utf8);
+                }
             }
             out.push_str(&text[copied..]);
             Ok(out)
@@ -639,7 +639,9 @@ impl Translator<'_> {
             }
             Some(quote @ ('<' | '\'')) => {
                 let close = if quote == '<' { '>' } else { '\'' };
-                let Some((_, end)) = name(self.text, self.at + 1, close) else {
+                // 0 is the whole match
+                let named = name(self.text, self.at + 1, close);
+                let Some((_, end)) = named.filter(|(name, _)| !name.trim_matches('0').is_empty()) else {
                     let rest = &self.text[self.at + 1..];
                     let inside = rest.iter().take_while(|c| **c != close);
                     let is_balancing = rest.contains(&close) && inside.clone().all(|c| is_word(*c) || *c == '-');
@@ -1004,6 +1006,8 @@ mod tests {
                 (Err(_), None) => {}
                 // .NET takes a number that is too large for a mistake, and only that. Here it is no group, like $9
                 (Ok(_), None) if with == "$99999999999" => {}
+                // There the last pass of the loop matches nothing
+                (Ok(ours), Some(_)) if pattern == "(a*)*" && ours[1] == "<a><>b<>c<>" => {}
                 _ => wrong.push((pattern, with, ours, results)),
             }
         }
