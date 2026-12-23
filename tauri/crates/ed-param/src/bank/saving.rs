@@ -174,9 +174,20 @@ impl Save {
         self.always || self.from_vanilla
     }
 
-    /// The first step of every job.
-    fn begin(&self, files: &SaveFiles) -> Result<()> {
+    /// The first step of every job, before it writes anything.
+    fn begin(&self, files: &SaveFiles, docs: &[Doc]) -> Result<()> {
         self.warnings.lock().drain(..).for_each(|warning| files.warn(warning));
+        for doc in docs {
+            let count = doc.param.rows().len();
+            // C# writes one without rows, and can't read it again: the size of a row isn't in the file
+            if count == 0 {
+                return Err(AppError::refused((self.text)("PARAM_Save_No_Rows", &[&doc.name])));
+            }
+            if count > usize::from(u16::MAX) {
+                let (count, most) = (count.to_string(), u16::MAX.to_string());
+                return Err(AppError::refused((self.text)("PARAM_Save_Too_Many_Rows", &[&doc.name, &count, &most])));
+            }
+        }
         match self.are_names_safe.load(Ordering::Relaxed) {
             true => Ok(()),
             false => Err(AppError::refused((self.text)("PARAM_Save_Names_Not_Written", &[]))),
@@ -206,37 +217,54 @@ impl Save {
         })
     }
 
-    /// Replaces the params in a binder. Of entries with the same name it is the first one that was loaded. A param that has
-    /// changes but no entry would be lost, so that is an error, unless the binder is one of a newer version.
+    /// Replaces the params in a binder. Of entries with the same name it is the first one that can be read, as when loading,
+    /// and those that are its copies: nobody knows which one the game takes. C# also replaces the ones that differ. A param
+    /// that has changes but no entry would be lost, so that is an error, unless the binder is one of a newer version.
     fn replace(&self, entries: &mut [BinderFile], docs: &[&Doc]) -> Result<()> {
-        let mut places: HashMap<String, usize> = HashMap::with_capacity(entries.len());
+        let mut places: HashMap<String, Vec<usize>> = HashMap::with_capacity(entries.len());
         for (index, entry) in entries.iter().enumerate() {
             if let Some(name) = param_name(entry) {
-                places.entry(name).or_insert(index);
+                places.entry(name).or_default().push(index);
             }
         }
         let mut found = Vec::with_capacity(docs.len());
         for doc in docs {
             match places.get(&to_lower_invariant(&doc.name)) {
-                Some(index) => found.push((*index, *doc)),
+                Some(indices) => found.push((self.copies(entries, indices), *doc)),
                 None if self.from_vanilla || !doc.is_unsaved => {}
                 None => return Err(AppError::not_found((self.text)("PARAM_Save_Param_Gone", &[&doc.name]))),
             }
         }
-        for ((index, _), bytes) in found.iter().zip(in_parallel(&found, |(_, doc)| self.param_bytes(doc))) {
-            entries[*index].bytes = bytes?;
+        for ((indices, _), bytes) in found.iter().zip(in_parallel(&found, |(_, doc)| self.param_bytes(doc))) {
+            let bytes = bytes?;
+            for index in indices {
+                entries[*index].bytes.clone_from(&bytes);
+            }
         }
         Ok(())
     }
 
+    /// Of entries with the same name, the one that was loaded and those with the same content.
+    fn copies(&self, entries: &[BinderFile], indices: &[usize]) -> Vec<usize> {
+        if indices.len() < 2 {
+            return indices.to_vec();
+        }
+        let is_readable =
+            |index: &&usize| Param::from_bytes_with(&entries[**index].bytes, self.options.ignore_asserts).is_ok();
+        let loaded = indices.iter().find(is_readable).unwrap_or(&indices[0]);
+        let bytes = &entries[*loaded].bytes;
+        indices.iter().copied().filter(|index| entries[*index].bytes == *bytes).collect()
+    }
+
     /// The compression to write a file with. The user's choice isn't for files that have none: the games read those
-    /// from where they don't look for one.
-    fn compression_for(&self, used: DcxType) -> DcxType {
-        self.compression.filter(|_| used != DcxType::None).unwrap_or(used)
+    /// from where they don't look for one. An encrypted regulation has none only because the user chose that before.
+    fn compression_for(&self, kind: Kind, used: DcxType) -> DcxType {
+        let is_free = used != DcxType::None || kind == Kind::Regulation && !matches!(self.game, Game::Ds2 | Game::Ds2s);
+        self.compression.filter(|_| is_free).unwrap_or(used)
     }
 
     fn binder_bytes(&self, binder: &AnyBinder, kind: Kind, used: DcxType) -> Result<Vec<u8>> {
-        let compression = self.compression_for(used);
+        let compression = self.compression_for(kind, used);
         let data = binder.write(kind, self.game, compression)?;
         // Another program's library did it
         if is_kraken(compression) {
@@ -252,7 +280,7 @@ impl Save {
 
     fn write_param(&self, files: &SaveFiles, path: &VfsPath, doc: &Doc) -> Result<()> {
         let plain = self.param_bytes(doc)?;
-        let compression = self.compression_for(doc.compression);
+        let compression = self.compression_for(Kind::Loose, doc.compression);
         if compression == DcxType::None {
             return files.write(path, &plain);
         }
@@ -299,13 +327,13 @@ fn file_job(save: &Arc<Save>, file: ParamFile, docs: Vec<Doc>, game: ProjectType
     if game == ProjectType::DES && file.role == Role::Game {
         let paths = DES_GAME.iter().map(|path| VfsPath::new(path)).collect::<Result<Vec<_>>>()?;
         return Ok(PendingFile::new(name, ids, paths.clone(), move |files| {
-            save.begin(files)?;
+            save.begin(files, &docs)?;
             save_des(&save, files, &paths, &docs)
         }));
     }
     let paths = [file.path.clone()].into_iter().chain(file.write_to.clone()).collect();
     Ok(PendingFile::new(name, ids, paths, move |files| {
-        save.begin(files)?;
+        save.begin(files, &docs)?;
         if file.kind == Kind::Loose {
             return docs.iter().try_for_each(|doc| save.write_param(files, &file.path, doc));
         }
@@ -364,7 +392,7 @@ fn ds2_job(save: &Arc<Save>, bank_files: &[ParamFile], docs: Vec<Doc>, settings:
     let is_repacked = settings.param_editor.ParamEditor_Repack_Loose_Params_DS2;
 
     Ok(PendingFile::new(name, ids(&docs), paths, move |files| {
-        save.begin(files)?;
+        save.begin(files, &docs)?;
         let fs = files.files().fs();
         let read = |fs: &dyn FileSystem| -> Result<_> {
             let data = fs.try_read(&path)?.ok_or_else(|| save.missing(Role::Game))?;
@@ -384,8 +412,14 @@ fn ds2_job(save: &Arc<Save>, bank_files: &[ParamFile], docs: Vec<Doc>, settings:
 
         let in_binder: HashSet<String> = binder.files().iter().filter_map(param_name).collect();
         let is_in = |doc: &Doc| in_binder.contains(&to_lower_invariant(&doc.name));
-        for (doc, path) in docs.iter().zip(&loose) {
+        // A file of its own that couldn't be read. Neither it nor the param of the regulation is touched until that is edited
+        let is_kept = |(doc, path): (&Doc, &VfsPath)| {
+            is_loose && !save.always && !doc.is_unsaved && doc.file == regulation && is_in(doc) && fs.exists(path)
+        };
+        let kept: Vec<bool> = docs.iter().zip(&loose).map(is_kept).collect();
+        for ((doc, path), is_kept) in docs.iter().zip(&loose).zip(&kept) {
             let is_written = match is_loose {
+                _ if *is_kept => false,
                 // Those that are taken out of the regulation below must not be lost. C# doesn't write them
                 true => save.always || doc.is_unsaved || doc.file == regulation && is_in(doc),
                 false => (save.always || doc.is_unsaved) && !is_in(doc),
@@ -396,7 +430,8 @@ fn ds2_job(save: &Arc<Save>, bank_files: &[ParamFile], docs: Vec<Doc>, settings:
         }
         if is_loose {
             // Those that couldn't be loaded stay. C# loses them
-            let taken: Vec<_> = docs.iter().map(|doc| to_lower_invariant(&doc.name)).collect();
+            let taken = docs.iter().zip(&kept).filter(|(_, is_kept)| !**is_kept);
+            let taken: HashSet<_> = taken.map(|(doc, _)| to_lower_invariant(&doc.name)).collect();
             let entries = binder.files_mut();
             let count = entries.len();
             entries.retain(|entry| param_name(entry).is_none_or(|name| !taken.contains(&name)));
@@ -437,7 +472,7 @@ fn ds3_job(
     let file = if is_loose && docs.iter().any(|doc| doc.is_unsaved) { &loose } else { &packed };
     let name = file.relative().to_owned();
     Ok(PendingFile::new(name, ids, vec![packed.clone(), loose.clone()], move |files| {
-        save.begin(files)?;
+        save.begin(files, &docs)?;
         let project = files.files();
         let fs = if save.from_vanilla { project.vanilla() } else { project.fs() };
         let data = fs.try_read(&packed)?.ok_or_else(|| save.missing(Role::Game))?;
