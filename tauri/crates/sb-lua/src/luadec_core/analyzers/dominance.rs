@@ -80,6 +80,8 @@ impl DominanceAnalyzer {
             }
         }
 
+        // The C# loses blocks of some frontiers in functions with 97 blocks or more, and reads memory that other files
+        // left behind instead (BitSetArray.CopySetIndicesToSpan). These are the right ones.
         let mut frontier = vec![Vec::new(); blocks.len()];
         let mut frontier_size = 0;
         for (i, &block) in blocks.iter().enumerate() {
