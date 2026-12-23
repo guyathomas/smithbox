@@ -1,0 +1,63 @@
+{
+  "ClickAfterGizmo": [
+    false,
+    true
+  ],
+  "BoxAfterGizmo": [
+    200,
+    250
+  ],
+  "LostPause": false,
+  "WindowOffset": -3,
+  "EmptyCompound": {
+    "Undo": [
+      "Edit"
+    ],
+    "Redo": []
+  },
+  "FailedCompound": {
+    "Left": [
+      "a"
+    ],
+    "Undo": []
+  },
+  "SameValue": [
+    3,
+    1,
+    3
+  ],
+  "AttachBone": [
+    [
+      5,
+      true
+    ],
+    [
+      -1,
+      false
+    ],
+    [
+      5,
+      false
+    ]
+  ],
+  "Colors": {
+    "Line": [
+      [
+        128,
+        128,
+        255,
+        255
+      ]
+    ],
+    "Filling": [
+      [
+        0,
+        128,
+        255,
+        38
+      ]
+    ],
+    "LineWidth": 2
+  },
+  "Cooldown": 0.25
+}
