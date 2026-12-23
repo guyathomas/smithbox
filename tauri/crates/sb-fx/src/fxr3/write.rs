@@ -5,6 +5,7 @@ use std::collections::HashMap;
 /// Two passes: the first gives every record and block of fields its offset, in the order the game's files have them. The
 /// second writes them.
 pub(super) fn write(fxr: &Fxr) -> Result<Vec<u8>> {
+    check(fxr)?;
     let mut layout = Layout::new(fxr);
     layout.run()?;
     if i32::try_from(layout.cursor).is_err() {
@@ -13,6 +14,36 @@ pub(super) fn write(fxr: &Fxr) -> Result<Vec<u8>> {
     let mut out = Output(vec![0; layout.cursor]);
     layout.emit(&mut out);
     Ok(out.0)
+}
+
+/// Fails for values that would be stored as others, or not at all. C# doesn't notice them. The lists of the header are left
+/// out in version 4, as editors fill them in for every game.
+fn check(fxr: &Fxr) -> Result<()> {
+    let invalid = |what: String| Err(Error::invalid_operation(what));
+    for condition in fxr.states.iter().flat_map(|state| &state.conditions) {
+        if condition.operator > 0b11 || condition.unk1 > 0b11 {
+            return invalid(format!(
+                "A condition can't have the operator {} and unk1 {}: both go up to 3",
+                condition.operator, condition.unk1
+            ));
+        }
+    }
+    let check_function = |property: &FxrProperty| match property.function {
+        FxrPropertyFunction::Unknown(function) if function > 0xF => {
+            invalid(format!("A property can't have the function {function}: they go up to 15"))
+        }
+        _ => Ok(()),
+    };
+    for property in fxr.all_actions().flat_map(FxrAction::properties) {
+        check_function(property)?;
+        for property in property.modifiers.iter().flat_map(|modifier| &modifier.properties) {
+            check_function(property)?;
+            if !property.modifiers.is_empty() {
+                return invalid("The property of a modifier can't have modifiers".to_owned());
+            }
+        }
+    }
+    Ok(())
 }
 
 /// The contents of a block of fields.

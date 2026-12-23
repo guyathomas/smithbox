@@ -53,6 +53,7 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
         Schema();
         Conversions();
         Views();
+        More();
     }
 
     #region Helpers
@@ -650,6 +651,10 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
                 if (modifier == null) return false;
                 property.Modifiers.RemoveAt(0);
                 return true;
+            case "modifier_clear":
+                if (modifier == null) return false;
+                property.Modifiers.Clear();
+                return true;
             case "modifier_insert":
                 property?.Modifiers.Insert(0, new FxrModifier { TypeEnumA = 0xD050, Fields = { 1 } });
                 return property != null;
@@ -815,52 +820,54 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
 
     #region Curves
 
+    private object CurveCase(FxrProperty property)
+    {
+        var curve = FxrCurve.Decode(property);
+        var duration = curve.SequenceDuration;
+        var positions = new List<float> { 0, -0f, -1, duration, duration + 0.5f, duration * 2.7f, -duration * 1.3f, float.NaN };
+        for (var i = 0; i < 5; i++) positions.Add(duration * (i + 0.5f) / 5);
+        if (curve.Keyframes.Count > 0) positions.Add(curve.Keyframes[0].Position);
+
+        List<uint> Encode(bool recompute, bool fromLast)
+        {
+            var copy = Copy(property);
+            var again = FxrCurve.Decode(property);
+            again.ComponentBoundsFromLast = fromLast;
+            again.EncodeInto(copy, recompute);
+            return copy.Fields;
+        }
+
+        // Left out when nothing changes
+        List<uint> Same(List<uint> fields) => fields.SequenceEqual(property.Fields) ? null : fields;
+
+        var component = _random.Next(curve.Components);
+        var factor = _random.Next(3) == 0 ? -1 : _random.NextDouble() * 3;
+        var scaled = FxrCurve.Decode(property);
+        scaled.ScaleComponent(component, factor);
+        var scaledProperty = Copy(property);
+        scaled.EncodeInto(scaledProperty, false);
+
+        return new
+        {
+            property = Describe(property),
+            duration = Bits(duration),
+            same = curve.SameShape(FxrCurve.Decode(property)),
+            same_scaled = curve.SameShape(scaled),
+            positions = positions.Select(Bits),
+            values = positions.SelectMany(p => curve.Evaluate(p)).Select(Bits),
+            kept = Same(Encode(false, true)),
+            from_last = Same(Encode(true, true)),
+            from_all = Same(Encode(true, false)),
+            component,
+            factor = BitConverter.DoubleToUInt64Bits(factor),
+            scaled = scaledProperty.Fields
+        };
+    }
+
     private void Curves()
     {
         var list = new List<object>();
-        void Add(FxrProperty property)
-        {
-            var curve = FxrCurve.Decode(property);
-            var duration = curve.SequenceDuration;
-            var positions = new List<float> { 0, -0f, -1, duration, duration + 0.5f, duration * 2.7f, -duration * 1.3f, float.NaN };
-            for (var i = 0; i < 5; i++) positions.Add(duration * (i + 0.5f) / 5);
-            if (curve.Keyframes.Count > 0) positions.Add(curve.Keyframes[0].Position);
-
-            List<uint> Encode(bool recompute, bool fromLast)
-            {
-                var copy = Copy(property);
-                var again = FxrCurve.Decode(property);
-                again.ComponentBoundsFromLast = fromLast;
-                again.EncodeInto(copy, recompute);
-                return copy.Fields;
-            }
-
-            // Left out when nothing changes
-            List<uint> Same(List<uint> fields) => fields.SequenceEqual(property.Fields) ? null : fields;
-
-            var component = _random.Next(curve.Components);
-            var factor = _random.Next(3) == 0 ? -1 : _random.NextDouble() * 3;
-            var scaled = FxrCurve.Decode(property);
-            scaled.ScaleComponent(component, factor);
-            var scaledProperty = Copy(property);
-            scaled.EncodeInto(scaledProperty, false);
-
-            list.Add(new
-            {
-                property = Describe(property),
-                duration = Bits(duration),
-                same = curve.SameShape(FxrCurve.Decode(property)),
-                same_scaled = curve.SameShape(scaled),
-                positions = positions.Select(Bits),
-                values = positions.SelectMany(p => curve.Evaluate(p)).Select(Bits),
-                kept = Same(Encode(false, true)),
-                from_last = Same(Encode(true, true)),
-                from_all = Same(Encode(true, false)),
-                component,
-                factor = BitConverter.DoubleToUInt64Bits(factor),
-                scaled = scaledProperty.Fields
-            });
-        }
+        void Add(FxrProperty property) => list.Add(CurveCase(property));
 
         foreach (var function in Enum.GetValues<Function>())
             foreach (var type in Enum.GetValues<FxrValueType>())
@@ -1163,6 +1170,197 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
                 return new { action, name, list };
             }
         }
+    }
+
+    #endregion
+
+    #region Added by the check
+
+    private void More()
+    {
+        _random = new Random(40005);
+        OddCurves();
+        AddedKeyframes();
+        OddNames();
+        Mixed();
+    }
+
+    /// <summary>Values without a number, and bounds that are zeros of both signs.</summary>
+    private void OddCurves()
+    {
+        var list = new List<object>();
+        foreach (var (low, high) in new[] { (0f, -0f), (-0f, 0f), (float.NaN, 1), (1, float.NaN) })
+            foreach (var function in new[] { Function.Linear, Function.ComponentHermite })
+            {
+                var property = Property(FxrGame.NR, function, FxrValueType.Scalar);
+                var bounds = function == Function.Linear ? 1 : 2;
+                (property.Fields[bounds], property.Fields[bounds + 1]) = (Bits(low), Bits(high));
+                list.Add(CurveCase(Copy(property)));
+                var curve = FxrCurve.Decode(property);
+                (curve.ComponentKeyframes?[0] ?? curve.Keyframes)[0].Value[0] = float.NaN;
+                curve.EncodeInto(property);
+                list.Add(CurveCase(property));
+            }
+        Json("odd_curves.json", list);
+
+        // The last value of each is NaN, as both bounds are. Only the true bounds aren't
+        var file = FXR.Create(FxrGame.NR, 1);
+        var last = Property(FxrGame.NR, Function.ComponentHermite, FxrValueType.Scalar, false, 2);
+        var values = FxrCurve.Decode(last);
+        values.ComponentKeyframes[0][1].Value[0] = float.NaN;
+        values.EncodeInto(last);
+        var all = Property(FxrGame.NR, Function.ComponentHermite, FxrValueType.Scalar, false, 3, false);
+        file.Root.Actions.Add(new FxrAction { Type = 600, Properties1 = { last, all } });
+        File("bounds_nan", file);
+    }
+
+    /// <summary>Curves that are shown in another unit, with a keyframe more or less but the same bounds.</summary>
+    private void AddedKeyframes()
+    {
+        var list = new List<object>();
+        foreach (var game in Games)
+            foreach (var def in _schema.Actions.Values.Where(d => _schema.GetLayout(d.Type, game) != null))
+                foreach (var name in def.Layouts[game].Properties1.Concat(def.Layouts[game].Properties2))
+                    foreach (var added in new[] { true, false })
+                    {
+                        var action = new FxrAction { Type = (short)def.Type };
+                        var view = new FxrActionView(_schema, action, game);
+                        if (!view.ConversionsOf(name).Any()) continue;
+                        var before = Property(game, Function.Linear, (FxrValueType)(def.Props[name].Components - 1), false, 3);
+                        // Bounds that rounding would change on the way to the shown value and back
+                        var factor = FxrConversions.CurveFactor(view.ConversionsOf(name), 0);
+                        float value;
+                        do value = Float(); while (value * (float)factor * (float)(1 / factor) == value);
+                        before.Fields[1] = Bits(value);
+                        view.SetProperty(name, before);
+                        var property = Describe(Copy(before));
+                        var curve = view.GetCurve(name);
+                        if (added)
+                            curve.Keyframes.Add(new FxrKeyframe { Position = 9, Value = curve.Keyframes[0].Value.ToArray() });
+                        else
+                            curve.Keyframes.RemoveAt(1);
+                        var shown = Describe(Raw(curve));
+                        view.SetCurve(name, curve, false);
+                        list.Add(new { game = game.ToString(), type = def.Type, name, property, curve = shown, fields = view.GetProperty(name).Fields });
+                    }
+        if (list.Count == 0) throw new Exception("No curve is converted");
+        Json("added_keyframes.json", list);
+    }
+
+    /// <summary>Resources that aren't whole numbers, and what only counts for DS3's Tracers in other games.</summary>
+    private void OddNames()
+    {
+        var resources = new List<object>();
+        foreach (var def in _schema.Actions.Values.Where(d => _schema.GetLayout(d.Type, FxrGame.ER) != null))
+            foreach (var name in def.Layouts[FxrGame.ER].Properties1.Where(n => def.Props.GetValueOrDefault(n)?.Resource != null))
+                foreach (var value in new[] { 0.5f, 1.5f, 2.5f, -0.5f, -1.5f, 1e10f, float.NaN })
+                {
+                    var file = FXR.Create(FxrGame.ER, 1);
+                    var action = new FxrAction { Type = (short)def.Type };
+                    new FxrActionView(_schema, action, FxrGame.ER).SetProperty(name, FxrActionView.ConstantProperty([Bits(value)], FxrGame.ER));
+                    file.Root.Actions.Add(action);
+                    var ids = FxrResources.Collect(file, _schema, FxrGame.ER).Select(r => r.Id);
+                    resources.Add(new { type = def.Type, name, value = Bits(value), ids });
+                }
+        if (resources.Count == 0) throw new Exception("No property has a resource");
+
+        var tracers = Games.Where(g => _schema.GetLayout(10012, g) != null).Select(game =>
+        {
+            var view = new FxrActionView(_schema, new FxrAction { Type = 10012, Fields2 = { unchecked((uint)-2), 5, 6 } }, game);
+            return new
+            {
+                game = game.ToString(), typed = view.IsTyped, words = view.Layout.Fields2.Select(f => view.GetWords(f.Name)),
+                stored = view.Layout.Fields2.Select(f => view.IsStored(f.Name))
+            };
+        });
+        Json("odd_names.json", new { resources, tracers });
+    }
+
+    /// <summary>Effects where any block can be part of an earlier one, and several edits after each other.</summary>
+    private void Mixed()
+    {
+        string[] edits =
+        [
+            "fields", "add", "list", "list_add", "property", "property_empty", "property_shorter", "property_remove", "modifier", "modifier_property",
+            "modifier_remove", "modifier_clear", "modifier_insert", "operand", "operand_remove", "action_copy", "action_move", "child_remove", "child_copy"
+        ];
+        foreach (var game in new[] { FxrGame.ER, FxrGame.AC6, FxrGame.NR })
+        {
+            var file = Effect(game, 9, 1);
+            Mix(file);
+            File($"mixed_{game}", file);
+        }
+
+        var text = new StringBuilder();
+        foreach (var (name, data) in _files.Where(f => f.Key.StartsWith("mixed") || f.Key.StartsWith("shared") || f.Key.StartsWith("modifiers")))
+        {
+            text.Append($">{name}\n");
+            for (var n = 0; n < 60; n++)
+            {
+                var file = FXR.Read(data);
+                var done = "";
+                for (var k = n % 5; k >= 0; k--)
+                {
+                    var (edit, i) = (edits[_random.Next(edits.Length)], _random.Next(12));
+                    if (Edit(file, edit, i)) done += $"{edit} {i} ";
+                }
+                if (done == "") continue;
+                text.Append($"{done}{Outcome(file)}\n");
+            }
+            // Offsets that lead to modifiers that aren't there any more
+            for (var i = 0; i < 12; i++)
+            {
+                var file = FXR.Read(data);
+                if (Edit(file, "modifier_clear", i)) text.Append($"modifier_clear {i} {Outcome(file)}\n");
+            }
+        }
+        _fixtures.Bytes("fxr3/edits_more.txt", Encoding.ASCII.GetBytes(text.ToString()));
+    }
+
+    private static string Outcome(FXR file)
+    {
+        if (HasSplitModifiers(file)) return "split";
+        var expected = JsonSerializer.Serialize(Describe(file.Root), Options);
+        var written = file.Write();
+        try
+        {
+            if (JsonSerializer.Serialize(Describe(FXR.Read(written).Root), Options) != expected) return "damaged";
+            // A copy that was cut short can also end up in the padding after the fields, where it does no harm. Rust has 0 there
+            var end = BitConverter.ToInt32(written, 0x60) + BitConverter.ToInt32(written, 0x64) * 4;
+            written.AsSpan(end, (16 - end % 16) % 16).Clear();
+            return Hash(written);
+        }
+        catch (Exception)
+        {
+            return "damaged";
+        }
+    }
+
+    private void Mix(FXR file)
+    {
+        // Blocks in any order: those whose owner comes later aren't shared when they are written
+        var actions = file.AllActions().ToList();
+        var properties = Properties(file);
+        var modifiers = properties.SelectMany(p => p.Modifiers).ToList();
+        var blocks = actions.Cast<object>().Concat(properties).Concat(modifiers).Concat(modifiers.SelectMany(m => m.Properties)).ToList();
+        foreach (var block in blocks.Where(b => b is not FxrProperty { Function: Function.ComponentHermite }))
+        {
+            if (_random.Next(3) != 0) continue;
+            var owner = blocks[_random.Next(blocks.Count)];
+            var words = owner switch { FxrAction a => a.Fields1.Concat(a.Fields2).ToList(), FxrProperty p => p.Fields, _ => ((FxrModifier)owner).Fields };
+            if (words.Count == 0 || owner == block) continue;
+            var word = _random.Next(words.Count);
+            var part = words.Skip(word).Take(_random.Next(1, words.Count - word + 1)).ToList();
+            switch (block)
+            {
+                case FxrAction a: (a.Fields1, a.Fields2) = (part.Take(1).ToList(), part.Skip(1).ToList()); break;
+                case FxrProperty p: p.Fields = part; break;
+                case FxrModifier m: m.Fields = part; break;
+            }
+            Set(block, "_share", NewShare(owner, word, part.Select(w => _random.Next(5) == 0 ? 7 : w).ToList()));
+        }
+        foreach (var property in properties.Where(p => p.Modifiers.Count == 0))
+            Set(property, "_modsAlias", properties[_random.Next(properties.Count)]);
     }
 
     #endregion

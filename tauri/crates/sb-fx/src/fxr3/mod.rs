@@ -256,7 +256,7 @@ pub struct FxrProperty {
     /// [`FxrProperty::pack_type_enum_b`] in DS3, SDT and ER, 0 in NR, either in AC6.
     pub type_enum_b: i32,
     pub fields: Vec<u32>,
-    /// Not stored for the properties of modifiers.
+    /// The properties of modifiers can't have any: such an effect can't be written.
     ///
     /// Properties can share a modifier, which is then one record in the file. `Arc::make_mut` ends that;
     /// [`Fxr::replace_modifier`] changes it everywhere.
