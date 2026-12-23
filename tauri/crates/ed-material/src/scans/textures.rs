@@ -288,6 +288,6 @@ mod tests {
         assert_eq!(scan.to_json().unwrap(), text);
         let broken = r#"{"ScannedAt":"2026-01-02T03:04:05Z","Containers":["a"],"Names":{"b":[0,1]}}"#;
         let scan = Scan::kept(serde_json::from_str(broken).unwrap(), false);
-        assert_eq!(scan.of(&scan.names.values().next().unwrap()).collect::<Vec<_>>(), ["a"]);
+        assert_eq!(scan.of(scan.names.values().next().unwrap()).collect::<Vec<_>>(), ["a"]);
     }
 }
