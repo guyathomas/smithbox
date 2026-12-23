@@ -673,6 +673,7 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
             File($"bank/{version}", WwiseFile(version, Objects(version), [20]));
         // As long as the streamed file that is replaced, or a byte shorter
         File("bank/streamed_sizes", WwiseFile(135, null, [100, 200, 10, 10, 199, 3]));
+        File("bank/empty_last", WwiseFile(135, null, [5, 0]));
         File("bank/many_media", WwiseFile(135, null, Enumerable.Repeat(3, 120).ToArray()));
         File("bank/two_of_each", new Data().Chunk("BKHD", new Data().U(135, 1).Bytes).Chunk("DATA", Junk(40)).Chunk("DIDX", new Data().U(100).I(0, 5).U(200).I(8, 20).Bytes)
             .Chunk("DATA", Junk(60)).Chunk("DIDX", new Data().U(300).I(4, 10).Bytes).Bytes);
@@ -685,6 +686,8 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
             Object(11, 6, places[..4])), []));
         File("bank/object_after_chunk", new Data().Chunk("BKHD", new Data().U(135, 1).Bytes).Chunk("HIRC", new Data().I(1).B(2).I(17).Bytes)
             .Chunk("JUNK", new Data().B(0).U(100).I(64).D(Junk(9)).Bytes).Bytes);
+        File("bank/object_start_after_chunk", new Data().Chunk("BKHD", new Data().U(135, 1).Bytes).Chunk("HIRC", new Data().I(1).B(2, 17, 0, 0).Bytes)
+            .Chunk("\0UNK", new Data().B(0, 0).U(100).I(64).D(Junk(9)).Bytes).Bytes);
         File("bank/negative_size", WwiseFile(135, Hirc(Object(2, 1, Concat(Source(100, 1, size: -5), Base(135, 0))), Object(2, 2, Concat(Source(100, 0, size: -5), Base(135, 0)))), []));
         // Counts and sizes that only fit in 32 bits because they wrap, and ones that lead back
         File("bank/wrapping_counts", WwiseFile(135, Hirc(
