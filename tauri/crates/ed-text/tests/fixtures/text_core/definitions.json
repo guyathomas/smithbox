@@ -1,0 +1,181 @@
+{
+  "Games": [
+    {
+      "Game": "DES",
+      "Groups": "210fe38c0513a9dd",
+      "Descriptors": "82652bbbfe191cdd",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 5
+    },
+    {
+      "Game": "DS1",
+      "Groups": "773125d5903857c3",
+      "Descriptors": "243228c1ae7e5db7",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 10
+    },
+    {
+      "Game": "DS1R",
+      "Groups": "773125d5903857c3",
+      "Descriptors": "cb559af1859c0c7b",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 10
+    },
+    {
+      "Game": "DS2S",
+      "Groups": "cbf29ce484222325",
+      "Descriptors": "c6ac70f7f43cc5aa",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 0
+    },
+    {
+      "Game": "DS3",
+      "Groups": "7d26bf2910ecad09",
+      "Descriptors": "1ec593da5b91c900",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 15
+    },
+    {
+      "Game": "BB",
+      "Groups": "7eda2a90acbc65da",
+      "Descriptors": "b2f70d38a3c73dc7",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 6
+    },
+    {
+      "Game": "SDT",
+      "Groups": "cc1ae2c0b5e1331c",
+      "Descriptors": "bbcaeaa80a29af95",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 4
+    },
+    {
+      "Game": "ER",
+      "Groups": "fd44feb88e5fc363",
+      "Descriptors": "cdb840a8975a3b3b",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 30
+    },
+    {
+      "Game": "AC6",
+      "Groups": "3f2dc4128dccdbac",
+      "Descriptors": "22d87270d2551581",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 10
+    },
+    {
+      "Game": "DS2",
+      "Groups": "cbf29ce484222325",
+      "Descriptors": "c6ac70f7f43cc5aa",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 0
+    },
+    {
+      "Game": "NR",
+      "Groups": "74db60dc09297adf",
+      "Descriptors": "574194def9286cd9",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 24
+    },
+    {
+      "Game": "DB_NT",
+      "Groups": "cd3ee194b9057078",
+      "Descriptors": "0ec03763a0f27d88",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 16
+    },
+    {
+      "Game": "DB",
+      "Groups": "cbf29ce484222325",
+      "Descriptors": "4eb6c0138cac1209",
+      "Templates": "bc4ca71b972055dc",
+      "Count": 0
+    }
+  ],
+  "Files": {
+    "ER/Text Entry Groups.json": "{ \"Groups\": [\n  { \"Name\": \"Good\", \"Slots\": [ { \"Meaning\": \" title \", \"FmgID\": 10 }, { \"Meaning\": \"Something Else\", \"FmgID\": 20 } ] },\n  { \"Name\": null, \"Slots\": [ { \"Meaning\": \"Title\", \"FmgID\": 10 }, { \"Meaning\": \"Lore\", \"FmgID\": 11 } ] },\n  { \"Name\": \"Dropped\", \"Slots\": [ { \"Meaning\": \"Title\", \"FmgID\": 30 }, null, { \"Meaning\": \" \", \"FmgID\": 31 }, { \"FmgID\": 32 }, { \"Meaning\": \"Again\", \"FmgID\": 30 } ] },\n  { \"Name\": \"Long\", \"Slots\": [ { \"Meaning\": \"A\", \"FmgID\": 101 }, { \"Meaning\": \"B\", \"FmgID\": 102 }, { \"Meaning\": \"C\", \"FmgID\": 103 }, { \"Meaning\": \"D\", \"FmgID\": 104 },\n    { \"Meaning\": \"E\", \"FmgID\": 105 }, { \"Meaning\": \"F\", \"FmgID\": 106 }, { \"Meaning\": \"G\", \"FmgID\": 107 }, { \"Meaning\": \"H\", \"FmgID\": 108 }, { \"Meaning\": \"I\", \"FmgID\": 109 },\n    { \"Meaning\": \"J\", \"FmgID\": 110 }, { \"Meaning\": \"K\", \"FmgID\": 111 }, { \"Meaning\": \"L\", \"FmgID\": 112 } ] },\n  { \"Name\": \"None\", \"Slots\": null }, { \"Name\": \"Empty\", \"Slots\": [] }, null\n] }",
+    "NR/Text Entry Groups.json": "{ \"Groups\": [ { \"Name\": ",
+    "SDT/Text Entry Groups.json": "null",
+    "ER/FMG Descriptor Registry.json": "{ \"ProjectType\": 8, \"Languages\": [ { \"Abbreviation\": \"engus\", \"Language\": \"English\", \"LanguageKey\": \"TEXT_Language_English\" } ],\n  \"Containers\": [ { \"FullName\": \"item.msgbnd.dcx\", \"SimpleName\": \"item\", \"ContainerName\": \"Item\", \"VariantName\": \"Vanilla\", \"DisplayName\": \"Item\", \"Obsolete\": true } ],\n  \"List\": [ { \"ID\": 10, \"DisplayName\": \"Goods\", \"Domain\": \"Goods\", \"Container\": \"Item\", \"Role\": \"Title\", \"Variant\": \"Vanilla\" }, { \"ID\": 11 } ], \"Unknown\": 3 }",
+    "SDT/FMG Descriptor Registry.json": "[]",
+    "Templates/B.json": "{ \"OrderID\": 1, \"Name\": \"B\", \"LocalizationKey\": \"KEY\", \"ApplyAsPrefix\": true, \"Amount\": 2, \"IncrementID\": 100, \"Entries\": [ \"+1\", \"+2\" ] }",
+    "Templates/a.json": "{ \"OrderID\": 2, \"Name\": \"A\" }",
+    "Templates/null.json": "null",
+    "Templates/broken.json": "{"
+  },
+  "Broken": [
+    {
+      "Game": "ER",
+      "Groups": [
+        "Good: title=10 [title]!, Something Else=20 [Something Else]",
+        ": Title=10 [Title]!, Lore=11 [Lore]",
+        "Dropped: Title=30 [Title]!",
+        "Long: A=101 [A], B=102 [B], C=103 [C], D=104 [D], E=105 [E], F=106 [F], G=107 [G], H=108 [H], I=109 [I], J=110 [J]"
+      ],
+      "Descriptors": [
+        "8",
+        "engus|English|TEXT_Language_English",
+        "item.msgbnd.dcx|item|Item|Vanilla|Item|True",
+        "10|Goods|Goods||Item|Title|Vanilla",
+        "11||||||"
+      ],
+      "Templates": [
+        "1|B|KEY|True|2|100|+1,+2",
+        "2|A||False|0|0|"
+      ],
+      "Log": [
+        "Error: Failed to read an incremental template: //Assets/FMG/Templates/broken.json",
+        "Error: Failed to read an incremental template: //Assets/FMG/Templates/null.json",
+        "Warning: Text entry group 'Dropped': ignored 4 slot(s) that have no meaning or whose FMG is already in the group.",
+        "Warning: Text entry group 'Long' has 12 slots; only the first 10 are used."
+      ]
+    },
+    {
+      "Game": "NR",
+      "Groups": [],
+      "Descriptors": [
+        "0"
+      ],
+      "Templates": [
+        "1|B|KEY|True|2|100|+1,+2",
+        "2|A||False|0|0|"
+      ],
+      "Log": [
+        "Error: Failed to read an incremental template: //Assets/FMG/Templates/broken.json",
+        "Error: Failed to read an incremental template: //Assets/FMG/Templates/null.json",
+        "Error: Failed to read the text entry groups: /Assets/FMG/NR/Text Entry Groups.json"
+      ]
+    },
+    {
+      "Game": "SDT",
+      "Groups": [],
+      "Descriptors": [
+        "0"
+      ],
+      "Templates": [
+        "1|B|KEY|True|2|100|+1,+2",
+        "2|A||False|0|0|"
+      ],
+      "Log": [
+        "Error: Failed to read an incremental template: //Assets/FMG/Templates/broken.json",
+        "Error: Failed to read an incremental template: //Assets/FMG/Templates/null.json",
+        "Error: Failed to read the FMG descriptor registry: //Assets/FMG/SDT/FMG Descriptor Registry.json"
+      ]
+    },
+    {
+      "Game": "AC6",
+      "Groups": [],
+      "Descriptors": [
+        "0"
+      ],
+      "Templates": [
+        "1|B|KEY|True|2|100|+1,+2",
+        "2|A||False|0|0|"
+      ],
+      "Log": [
+        "Error: Failed to read an incremental template: //Assets/FMG/Templates/broken.json",
+        "Error: Failed to read an incremental template: //Assets/FMG/Templates/null.json"
+      ]
+    }
+  ]
+}

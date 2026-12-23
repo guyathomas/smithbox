@@ -6,6 +6,7 @@
 mod aliases;
 mod backups;
 mod conditions;
+mod containers;
 mod descriptors;
 mod draft;
 mod locator;
@@ -29,6 +30,9 @@ pub use backups::{
     BackupFolder,
 };
 pub use conditions::{available, supports, supports_fx_playback, uses_bhv_behaviors, uses_wwise};
+pub use containers::{
+    compress_for_save, compression_override, containers_game, is_kraken, read_options, save_compression,
+};
 pub use descriptors::{import_legacy, Descriptors};
 pub use draft::{
     apply_configuration, effective_name, enable_all_editors, has_same_configuration, new_descriptor,

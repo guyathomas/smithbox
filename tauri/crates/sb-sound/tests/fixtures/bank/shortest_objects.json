@@ -1,0 +1,73 @@
+{
+  "file": {
+    "version": 135,
+    "bank_id": 3237998215,
+    "in_bank_media": [],
+    "sounds": [
+      {
+        "id": 1,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 100,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 2,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 100,
+        "in_memory_size": 184549440,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      }
+    ],
+    "event_ids": [],
+    "bank_names": {},
+    "hirc_body": 40
+  },
+  "hirc": {
+    "version": 135,
+    "nodes": {},
+    "actions": {},
+    "events": [],
+    "parse_errors": 6
+  },
+  "written": [
+    {
+      "size": 169,
+      "hash": 3539134105,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 169,
+      "hash": 4141924913,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 2,
+      "changed": true
+    },
+    {
+      "size": 169,
+      "hash": 3539134105,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 169,
+      "hash": 1373261689,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 2,
+      "changed": true
+    }
+  ]
+}

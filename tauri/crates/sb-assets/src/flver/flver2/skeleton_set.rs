@@ -22,6 +22,13 @@ pub struct SkeletonBone {
     pub node_index: i32,
 }
 
+/// Of the first node, and beside no other bone.
+impl Default for SkeletonBone {
+    fn default() -> Self {
+        Self::new(0)
+    }
+}
+
 impl SkeletonBone {
     pub fn new(node_index: i32) -> Self {
         Self { parent_index: -1, first_child_index: -1, next_sibling_index: -1, previous_sibling_index: -1, node_index }
