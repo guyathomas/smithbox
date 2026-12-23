@@ -43,6 +43,11 @@ pub struct Target {
     /// `param/row`, `map/entity`, `hkx/object`.
     pub source: String,
     pub objects: Vec<u32>,
+    /// The view of the editor it is shown in, for a provider whose rows depend on that: on a search, or on an object that is
+    /// compared. An edit doesn't depend on it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub view: Option<u32>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, TS)]

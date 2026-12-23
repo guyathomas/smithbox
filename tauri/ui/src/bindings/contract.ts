@@ -235,7 +235,12 @@ export type Target = {
 /**
  * `param/row`, `map/entity`, `hkx/object`.
  */
-source: string, objects: Array<number>, };
+source: string, objects: Array<number>, 
+/**
+ * The view of the editor it is shown in, for a provider whose rows depend on that: on a search, or on an object that is
+ * compared. An edit doesn't depend on it.
+ */
+view?: number, };
 
 export type TaskId = number;
 
