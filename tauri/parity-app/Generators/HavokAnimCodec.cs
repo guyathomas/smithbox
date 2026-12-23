@@ -40,6 +40,7 @@ public sealed class HavokAnimCodec : IFixtureGenerator
         fixtures.Bytes("anim_codec/spline_values.bin", Files.Join(spline.Select(c => c.Values())));
         fixtures.Json("anim_codec/layout.json", spline.Where(c => !c.BigEndian).Take(6).Select(c => c.Layout()));
         fixtures.Bytes("anim_codec/spline_damaged.bin", Files.Join(spline.Select((c, i) => c.Damaged(i, DamagedCopies))));
+        fixtures.Bytes("anim_codec/spline_odd.bin", Files.Join(SplineCases.Odd().Select(c => c.WithHashes())));
         var quantized = QuantizedCases.All(QuantizedClips);
         fixtures.Bytes("anim_codec/quantized.bin", Files.Join(quantized.Select(c => c.ToBytes())));
         fixtures.Bytes("anim_codec/quantized_values.bin", Files.Join(quantized.Select(c => c.Values())));
@@ -377,6 +378,31 @@ internal static class EncodedCases
         Add("near no rotation only on average", 20, new() { RotationTolerance = 0.1f }, [new MotionTrack().With(5, new Motion(0, 0.008))]);
         cases.Add(Encode("no time between frames", new MotionClip { FrameDuration = 0, Tracks = [turning] }, new()));
 
+        // At a ratio of exactly 1 the clip is good enough. Between the frames nothing can follow it.
+        Add("an error of exactly the tolerance", 50, new() { FloatTolerance = 3f / 8192 }, [], new Motion(0, 1, 5, 1));
+        Add("two frames, exact", 2, new() { PositionTolerance = 0, FloatTolerance = 0, SamplesPerFrame = 1 }, [new MotionTrack().With(0, wave)], wave);
+        Add("turning from no rotation, exact", 20, new() { RotationTolerance = 0, SamplesPerFrame = 1 }, [new MotionTrack().With(5, new Motion(0, 0.01))]);
+        Add("a tolerance that isn't a number", 20, new() { PositionTolerance = float.NaN, FloatTolerance = float.NaN }, [new MotionTrack().With(0, wave)], wave);
+        Add("quaternions of about half the length", 20, new(),
+        [
+            new MotionTrack { Rotates = false }.With(3, new(0.25, 0.001), new(0.25), new(-0.25), new(0.15)),
+            new MotionTrack { Rotates = false }.With(3, new(0.3, 0.001), new(0.3), new(-0.3), new(0.05))
+        ]);
+        Add("rotations of no length, wide tolerance", 20, new() { RotationTolerance = 2 },
+            [new MotionTrack { Rotates = false }.With(3, new Motion(0), new(0), new(0), new(0))]);
+        Add("rotations of hardly any length", 20, character,
+        [
+            new MotionTrack { Rotates = false }.With(5, new Motion(0, 1e-12), new Motion(5e-12)),
+            new MotionTrack { Rotates = false }.With(5, new Motion(0, 1e-14), new Motion(5e-13))
+        ]);
+        Add("rotations with two largest components", 20, character,
+            [new MotionTrack().With(3, new Motion(1), new Motion(-1), new Motion(0), new Motion(0)), new MotionTrack().With(3, new Motion(-1))]);
+        Add("a rotation that is still but finer than it is stored", 20, new() { RotationQuantization = SplineCompressedEncoder.ThreeComp40 },
+            [new MotionTrack().With(3, new(0.1), new(0.2), new(0.3), new(0.4))]);
+        Add("far travel needs blocks of a middle size", 200, new() { PositionTolerance = 0.001f, SamplesPerFrame = 1 },
+            [new MotionTrack().With(0, new Motion(0, 1, 30, 11))]);
+        cases.Add(Encode("time that goes back", new MotionClip { FrameDuration = -1, Tracks = [turning] }, new()));
+
         for (var i = 0; i < random; i++)
         {
             var numbers = new Numbers((ulong)i + 1000);
@@ -549,11 +575,7 @@ internal sealed record SplineCase
     private static object Group(RotationGroup g) =>
         new { g.Flags, g.Quantization, g.Degree, Knots = Convert.ToHexString(g.Knots), Points = Convert.ToHexString(g.Points.SelectMany(p => p).ToArray()) };
 
-
-    /// <summary>
-    /// Two hashes for each damaged copy, or 0 if C# fails: the values it has, and its data once the layout has read it
-    /// and written it again.
-    /// </summary>
+    /// <summary>The hashes of each damaged copy.</summary>
     public byte[] Damaged(int number, int copies)
     {
         var file = new Files.Writer();
@@ -568,20 +590,35 @@ internal sealed record SplineCase
             uint Offset(uint offset) => numbers.Next(3) switch { 0 => numbers.Next() >> numbers.Next(32), 1 => 0u - numbers.Next() % 64, _ => offset };
             if (numbers.OneIn(8)) damaged.BlockOffsets = damaged.BlockOffsets.Select(Offset).ToArray();
             if (numbers.OneIn(8)) damaged.FloatBlockOffsets = damaged.FloatBlockOffsets.Select(Offset).ToArray();
-            var values = damaged.Values();
-            file.Int(values.Length == 0 ? 0 : (int)Files.Hash(values));
-            try
-            {
-                var blocks = Read(damaged.Data, damaged.TrackCount, damaged.FloatCount, damaged.BlockOffsets, damaged.FloatBlockOffsets);
-                file.Int((int)Files.Hash(Write(blocks).Data));
-            }
-            catch (Exception)
-            {
-                file.Int(0);
-            }
+            damaged.Hashes(file);
         }
 
         return file.ToArray();
+    }
+
+    /// <summary>
+    /// Two hashes, or 0 if C# fails: of the values, and of the data once the layout has read it and written it again.
+    /// </summary>
+    private void Hashes(Files.Writer file)
+    {
+        var values = Values();
+        file.Int(values.Length == 0 ? 0 : (int)Files.Hash(values));
+        try
+        {
+            file.Int((int)Files.Hash(Write(Read(Data, TrackCount, FloatCount, BlockOffsets, FloatBlockOffsets)).Data));
+        }
+        catch (Exception)
+        {
+            file.Int(0);
+        }
+    }
+
+    /// <summary>The clip, then its hashes.</summary>
+    public byte[] WithHashes()
+    {
+        var file = new Files.Writer();
+        Hashes(file);
+        return [.. ToBytes(), .. file.ToArray()];
     }
 }
 
@@ -589,6 +626,50 @@ internal sealed record SplineCase
 internal static class SplineCases
 {
     public static List<SplineCase> All(int count) => Enumerable.Range(0, count).Select(i => New(new Numbers((ulong)i + 1), i % 3 == 2)).ToList();
+
+    /// <summary>Clips with one odd thing each, which random damage rarely hits.</summary>
+    public static List<SplineCase> Odd()
+    {
+        const int position = 1, rotation = 2;
+        // One transform track of one block with a spline in one place
+        SplineCase Spline(int part, int quantization, int items, int degree, byte[] knots, int size)
+        {
+            var file = new Files.Writer();
+            for (var i = 0; i < 4; i++) file.Byte(i == 0 ? quantization : i == part ? 0x10 : 0);
+            foreach (var value in (byte[])[(byte)items, (byte)(items >> 8), (byte)degree, .. knots]) file.Byte(value);
+            for (var i = 0; i < size; i++) file.Byte(i % 5 * 9 + 1);
+            while (file.Length % 16 != 0) file.Byte(0);
+            return new SplineCase { TrackCount = 1, BlockCount = 1, Data = file.ToArray(), BlockOffsets = [0], FloatBlockOffsets = [0] };
+        }
+
+        // Float tracks alone. The first mask is that of a static value, and also the lowest byte of the first float.
+        SplineCase Floats(uint[] blocks, uint[] floats, int tracks = 0) => new()
+        {
+            TrackCount = tracks, FloatCount = 1, Data = [1, 2, 3, 0x40, .. Enumerable.Range(0, 28).Select(i => (byte)(i % 4 == 0 ? 1 : i))],
+            BlockOffsets = blocks, FloatBlockOffsets = floats
+        };
+
+        byte[] ends = [0, 0, 0, 0, 0, 0, 9, 9, 9, 9, 9, 9];
+        List<SplineCase> cases =
+        [
+            // Fewer than no control points
+            Spline(position, 1, -2, 0, [], 40), Spline(rotation, 5 << 2, -2, 0, [], 40), Spline(position, 1, -2, 3, [0, 0, 9], 40),
+            // Degrees that no clip has
+            Spline(position, 1, 5, 5, ends, 60), Spline(rotation, 5 << 2, 5, 5, ends, 120), Spline(position, 1, 5, 4, ends[..11], 60),
+            // Rotations that the layout knows and the decoder doesn't: THREECOMP24 and STRAIGHT16
+            Spline(rotation, 3 << 2, 1, 1, [0, 0, 9, 9], 6), Spline(rotation, 4 << 2, 0, 1, [0, 0, 9], 2), Spline(rotation, 4 << 2, 1, 1, [0, 0, 9, 9], 4),
+            // A negative number of float tracks counts as none
+            Spline(position, 1, 1, 1, [0, 0, 9, 9], 40) with { FloatCount = -5 },
+            // Positions are 32-bit, and padded in different ways before they are
+            Floats([0], [uint.MaxValue]), Floats([0], [uint.MaxValue - 4]), Floats([0], [uint.MaxValue - 7]), Floats([16], [int.MaxValue]),
+            Floats([uint.MaxValue - 7], [8], 2), Floats([uint.MaxValue - 7], [7], 2),
+            // Fewer float offsets than blocks
+            Floats([0, 16], [4]), Floats([0, 16], []),
+            // More offsets than blocks, which are then not looked at
+            Spline(position, 1, 1, 1, [0, 0, 9, 9], 40) with { BlockOffsets = [16, 16] }
+        ];
+        return cases.Select(c => c with { Times = [0, 0.5f, 4, 9, 300, float.NaN] }).ToList();
+    }
 
     private static SplineCase New(Numbers numbers, bool bigEndian)
     {
@@ -871,11 +952,45 @@ internal sealed record QuantizedCase
 
 internal static class QuantizedCases
 {
-    public static List<QuantizedCase> All(int count) => Enumerable.Range(0, count).Select(i =>
+    public static List<QuantizedCase> All(int count) =>
+    [
+        .. Enumerable.Range(0, count).Select(i =>
+        {
+            var numbers = new Numbers((ulong)i + 1);
+            return i % 3 == 0 ? Hk2014(numbers) : Des(numbers, i % 3 == 1 ? HavokQuantizedCodec.Delta : HavokQuantizedCodec.Wavelet);
+        }),
+        ShortRotationsDes(), ShortRotationsHk2014()
+    ];
+
+    /// <summary>One frame of static rotations. A squared length of up to 1e-12 counts as no rotation.</summary>
+    private static QuantizedCase ShortRotationsDes()
     {
-        var numbers = new Numbers((ulong)i + 1);
-        return i % 3 == 0 ? Hk2014(numbers) : Des(numbers, i % 3 == 1 ? HavokQuantizedCodec.Delta : HavokQuantizedCodec.Wavelet);
-    }).ToList();
+        Quaternion[] rotations = [new(0, 9e-7f, 0, 0), new(0, 2e-6f, 0, 0), new(0, 0, 0.001f, 0.002f), new(0.6f, 0, 0, 2.00009f), new(0.6f, 0, 0, 2.00011f)];
+        var file = new Files.Writer();
+        // The position and the scale are left out
+        foreach (var _ in rotations) { file.Byte(2 | 1 << 2 | 2 << 4); file.Byte(0); }
+        var values = file.Length;
+        foreach (var q in rotations) { file.Float(q.X); file.Float(q.Y); file.Float(q.Z); file.Float(q.W); }
+        var data = file.ToArray();
+        int[] fields = [rotations.Length, 1, 1, 1, 0, 0, 0, 0, 0, values, 0, 0, 0];
+        return new QuantizedCase { Des = QuantizedCase.Layout(HavokQuantizedCodec.Delta, fields, data), Data = data };
+    }
+
+    /// <summary>One frame of rotations taken apart into scalars. Those near a length of 0 or 1 are kept as they are.</summary>
+    private static QuantizedCase ShortRotationsHk2014()
+    {
+        float[] lengths = [5e-7f, 5e-6f, 0.5f, 1.00005f, 1.0005f, 0.99995f, 0.9995f];
+        var file = new Files.Writer();
+        void Short(int value) { file.Byte(value); file.Byte(value >> 8); }
+        var indices = 0x28;
+        var values = indices + lengths.Length * 8;
+        var end = values + lengths.Length * 16;
+        int[] header = [end, lengths.Length, 0, 1, 0, 0, lengths.Length * 4, 0, 0, 0, 0, 0, 0, 0, 0, indices, values, values, end, end];
+        foreach (var value in header) Short(value);
+        for (var i = 0; i < lengths.Length * 4; i++) Short(i / 4 * 12 + 4 + i % 4);
+        foreach (var length in lengths) { file.Float(length * 0.6f); file.Float(0); file.Float(0); file.Float(length * 0.8f); }
+        return new QuantizedCase { Data = file.ToArray() };
+    }
 
     public static QuantizedCase Des(Numbers numbers, HavokQuantizedCodec codec)
     {
@@ -1006,9 +1121,11 @@ internal static class Documents
         ("er", HavokProfile.ER), ("nr", HavokProfile.NR), ("db_nt", HavokProfile.DB_NT), ("ac6", HavokProfile.AC6)
     ];
 
+    /// <summary>The games for which there is a second file, one for each kind of SDK that can be edited.</summary>
+    private static readonly string[] WithSharedParts = ["des", "ds3", "ds1r", "sdt", "er", "ac6"];
+
     public static void Write(Fixtures fixtures)
     {
-        var results = new List<object>();
         var motion = new MotionClip
         {
             Tracks =
@@ -1019,19 +1136,26 @@ internal static class Documents
             ],
             Floats = [new Motion(0.75, 0, 0.1, 11)]
         };
-        foreach (var (name, profile) in Profiles)
+
+        object Add(string name, HavokProfile profile, byte[] data, Action<DocumentEdits> edits, HavokCompendium compendium = null)
         {
-            var data = new DocumentBuilder(profile).Build();
             fixtures.Bytes($"anim_codec/{name}.hkx", data);
-            results.Add(new { Name = name, profile.Game, Views = Views(data, profile), Edits = Edits(data, profile, motion) });
+            var results = new DocumentEdits(data, profile, compendium, motion);
+            edits(results);
+            return new { Name = name, profile.Game, Views = Views(HavokFile.Read(data, profile, compendium)), Edits = results.Results };
         }
 
-        fixtures.Json("anim_codec/documents.json", new { Clip = motion.Describe(), Files = results });
+        var files = Profiles.Select(p => Add(p.Name, p.Profile, new DocumentBuilder(p.Profile).Build(), e => e.Usual())).ToList();
+        var shared = Profiles.Where(p => WithSharedParts.Contains(p.Name))
+            .Select(p => Add($"{p.Name}_shared", p.Profile, new DocumentBuilder(p.Profile).BuildShared(), e => e.Shared())).ToList();
+        var (data, types) = new DocumentBuilder(HavokProfile.ER).BuildWithCompendium();
+        fixtures.Bytes("anim_codec/er.compendium", types);
+        var compendium = Add("er_compendium", HavokProfile.ER, data, e => e.Usual(), HavokFile.ReadCompendium(types, HavokProfile.ER));
+        fixtures.Json("anim_codec/documents.json", new { Clip = motion.Describe(), Files = files, Shared = shared, Compendium = compendium });
     }
 
-    private static object Views(byte[] data, HavokProfile profile)
+    private static object Views(HavokDocument document)
     {
-        var document = HavokFile.Read(data, profile);
         string Transform(HavokQsTransform t) => Files.Text(t.Translation.X, t.Translation.Y, t.Translation.Z, t.Rotation.X, t.Rotation.Y,
             t.Rotation.Z, t.Rotation.W, t.Scale.X, t.Scale.Y, t.Scale.Z);
         string Vector(Vector4 v) => Files.Text(v.X, v.Y, v.Z, v.W);
@@ -1080,73 +1204,81 @@ internal static class Documents
         };
     }
 
-    /// <summary>The file's size and hash after an edit, or C#'s message. The Rust test makes the same edits.</summary>
-    private static List<object> Edits(byte[] data, HavokProfile profile, MotionClip clip)
+}
+
+/// <summary>The file's size and hash after each edit, or C#'s message. The Rust test makes the same edits.</summary>
+internal sealed class DocumentEdits(byte[] data, HavokProfile profile, HavokCompendium compendium, MotionClip clip)
+{
+    public List<object> Results { get; } = [];
+
+    private readonly HavokReferenceFrameContent _frame = new()
     {
-        var edits = new List<object>();
-        var frame = new HavokReferenceFrameContent
+        Up = new Vector4(0, 1, 0, 0), Forward = new Vector4(1, 0, 0, 0), Duration = 1.5f, Samples = [new(0, 0, 0, 0), new(1, 0, 2, 0.5f)]
+    };
+
+    private void Edit(string name, Func<HavokDocument, HavokClipWriteResult> edit)
+    {
+        var document = HavokFile.Read(data, profile, compendium);
+        try
         {
-            Up = new Vector4(0, 1, 0, 0), Forward = new Vector4(1, 0, 0, 0), Duration = 1.5f, Samples = [new(0, 0, 0, 0), new(1, 0, 2, 0.5f)]
-        };
+            var written = edit(document);
+            var file = HavokFile.Write(document);
+            Results.Add(new { Name = name, Written = written, Size = file.Length, Hash = Files.Hash(file) });
+        }
+        catch (Exception e) when (e is ArgumentException or InvalidOperationException or NotSupportedException)
+        {
+            // What .NET adds for the name of a parameter isn't kept
+            Results.Add(new { Name = name, Error = e.Message.Split(" (Parameter ")[0] });
+        }
+    }
+
+    private HavokClipWriteResult Replace(HavokDocument document, string skeleton, HavokClipFormat format, HavokReferenceFrameContent motion = null,
+        SplineEncodeSettings settings = null, int tracks = 2, int frames = 20) =>
+        HavokClipWriter.ReplaceClip(document, skeleton, frames, tracks, clip.Floats.Length, clip.Transform, clip.Float,
+            clip.FrameDuration, format, settings, motion);
+
+    // As the clip writer finds it
+    private static IHavokAnimationContainer Container(HavokDocument document) => document.ObjectsOf<IHavokAnimationContainer>().FirstOrDefault()
+        ?? throw new InvalidOperationException("The file has no animation container.");
+
+    private static IHavokAnimationBinding AddActor(HavokDocument document) => Container(document).AddSkeletonBinding(
+        new HavokNewSkeleton("actor", ["root", "arm"], [-1, 0],
+        [
+            new(new Vector3(1, 2, 3), Quaternion.Identity, Vector3.One), new(Vector3.UnitX, new Quaternion(0.6f, 0, 0, 0.8f), new Vector3(1, 1, 2))
+        ]));
+
+    /// <summary>For the files of <see cref="DocumentBuilder.Build" />.</summary>
+    public void Usual()
+    {
         var tight = SplineEncodeSettings.ForCharacterClips();
         tight.PositionTolerance = 1e-7f;
 
-        void Edit(string name, Func<HavokDocument, HavokClipWriteResult> edit)
-        {
-            var document = HavokFile.Read(data, profile);
-            try
-            {
-                var written = edit(document);
-                var file = HavokFile.Write(document);
-                edits.Add(new { Name = name, Written = written, Size = file.Length, Hash = Files.Hash(file) });
-            }
-            catch (Exception e) when (e is ArgumentException or InvalidOperationException or NotSupportedException)
-            {
-                // What .NET adds for the name of a parameter isn't kept
-                edits.Add(new { Name = name, Error = e.Message.Split(" (Parameter ")[0] });
-            }
-        }
-
-        HavokClipWriteResult Replace(HavokDocument document, string skeleton, HavokClipFormat format, HavokReferenceFrameContent motion = null,
-            SplineEncodeSettings settings = null, int tracks = 2, int frames = 20) =>
-            HavokClipWriter.ReplaceClip(document, skeleton, frames, tracks, clip.Floats.Length, clip.Transform, clip.Float,
-                clip.FrameDuration, format, settings, motion);
-
-        // As the clip writer finds it
-        IHavokAnimationContainer Container(HavokDocument document) => document.ObjectsOf<IHavokAnimationContainer>().FirstOrDefault()
-                                                                      ?? throw new InvalidOperationException("The file has no animation container.");
-
-        IHavokAnimationBinding Add(HavokDocument document) => Container(document).AddSkeletonBinding(new HavokNewSkeleton("actor", ["root", "arm"], [-1, 0],
-            [
-                new(new Vector3(1, 2, 3), Quaternion.Identity, Vector3.One), new(Vector3.UnitX, new Quaternion(0.6f, 0, 0, 0.8f), new Vector3(1, 1, 2))
-            ]));
-
         Edit("unchanged", _ => null);
         Edit("spline", d => Replace(d, null, HavokClipFormat.Spline));
-        Edit("spline with root motion", d => Replace(d, null, HavokClipFormat.Spline, frame));
+        Edit("spline with root motion", d => Replace(d, null, HavokClipFormat.Spline, _frame));
         Edit("interleaved", d => Replace(d, null, HavokClipFormat.Interleaved));
-        Edit("interleaved with root motion", d => Replace(d, null, HavokClipFormat.Interleaved, frame));
+        Edit("interleaved with root motion", d => Replace(d, null, HavokClipFormat.Interleaved, _frame));
         Edit("auto", d => Replace(d, null, HavokClipFormat.Auto, null, SplineEncodeSettings.ForCharacterClips()));
         Edit("auto out of tolerance", d => Replace(d, null, HavokClipFormat.Auto, null, tight));
         Edit("second skeleton", d => Replace(d, "second", HavokClipFormat.Auto));
-        Edit("second skeleton with root motion", d => Replace(d, "second", HavokClipFormat.Auto, frame));
-        Edit("no animation yet", d => Replace(d, "third", HavokClipFormat.Auto, frame));
+        Edit("second skeleton with root motion", d => Replace(d, "second", HavokClipFormat.Auto, _frame));
+        Edit("no animation yet", d => Replace(d, "third", HavokClipFormat.Auto, _frame));
         Edit("unknown skeleton", d => Replace(d, "nobody", HavokClipFormat.Auto));
         Edit("too many tracks", d => Replace(d, null, HavokClipFormat.Auto, null, null, 3));
         Edit("no frames", d => Replace(d, null, HavokClipFormat.Interleaved, null, null, 2, 0));
         Edit("twice", d =>
         {
-            Replace(d, null, HavokClipFormat.Auto, frame);
+            Replace(d, null, HavokClipFormat.Auto, _frame);
             return Replace(d, "second", HavokClipFormat.Auto);
         });
         Edit("new skeleton", d =>
         {
-            Add(d);
+            AddActor(d);
             return null;
         });
         Edit("new actor", d =>
         {
-            var binding = Add(d);
+            var binding = AddActor(d);
             var written = Replace(d, "actor", HavokClipFormat.Spline);
             Container(d).SetTrackNames(binding, ["root", "arm"]);
             return written;
@@ -1161,7 +1293,40 @@ internal static class Documents
             Container(d).SetTrackNames(Container(d).Bindings[2], ["one"]);
             return null;
         });
-        return edits;
+    }
+
+    /// <summary>For the files of <see cref="DocumentBuilder.BuildShared" />.</summary>
+    public void Shared()
+    {
+        // The last binding of the file is one of the second container's
+        IHavokAnimationBinding Elsewhere(HavokDocument d) => d.ObjectsOf<IHavokAnimationBinding>().Last();
+
+        Edit("unchanged", _ => null);
+        Edit("binding without a name", d => Replace(d, null, HavokClipFormat.Auto));
+        Edit("binding without a name, with root motion", d => Replace(d, null, HavokClipFormat.Auto, _frame));
+        Edit("first of two bindings", d => Replace(d, "twice", HavokClipFormat.Auto));
+        Edit("both animations", d =>
+        {
+            Replace(d, null, HavokClipFormat.Auto, _frame);
+            return Replace(d, "twice", HavokClipFormat.Auto, _frame);
+        });
+        Edit("too many float slots", d => Replace(d, "floats", HavokClipFormat.Auto));
+        Edit("skeleton of another container", d => Replace(d, "elsewhere", HavokClipFormat.Auto));
+        Edit("binding of another container", d =>
+        {
+            Container(d).ReplaceAnimation(Elsewhere(d), Container(d).WritesSpline ? new HavokSplineContent() : new HavokInterleavedContent());
+            return null;
+        });
+        Edit("track names of another container", d =>
+        {
+            Container(d).SetTrackNames(Elsewhere(d), ["one"]);
+            return null;
+        });
+        Edit("new actor with root motion", d =>
+        {
+            AddActor(d);
+            return Replace(d, "actor", HavokClipFormat.Auto, _frame);
+        });
     }
 }
 
@@ -1175,6 +1340,9 @@ internal sealed class DocumentBuilder(HavokProfile profile)
 
     private readonly IHavokClassSet _set = HavokFile.ClassSetFor(profile);
     private readonly Numbers _numbers = new(77);
+
+    /// <summary>Whether the animations have annotation tracks.</summary>
+    private bool _annotated = true;
 
     private bool Has(string identity) => _set.Registry.GetType(identity) is { Type: not null };
 
@@ -1214,26 +1382,25 @@ internal sealed class DocumentBuilder(HavokProfile profile)
     private object Transform(float x) => New("hkQsTransform", ("translation", new Vector4(x, 2, 3, 0.5f)),
         ("rotation", new Quaternion(0, 0.6f, 0, 0.8f)), ("scale", new Vector4(1, 1, 1.5f, 0.25f)));
 
-    private object Skeleton(string name, int bones) => New("hkaSkeleton", ("name", name),
+    private object Skeleton(string name, int bones, params float[] floats) => New("hkaSkeleton", ("name", name),
         // The third lacks its parents
         ("parentIndices", name == "third" ? [] : Enumerable.Range(-1, bones).ToArray()),
         ("bones", Enumerable.Range(0, bones).Select(i => New("hkaBone", ("name", $"{name}_{i}"))).ToArray()),
         ("referencePose", Enumerable.Range(0, bones).Select(i => Transform(i)).ToArray()),
-        ("floatSlots", new[] { $"{name}_FOV" }), ("referenceFloats", new[] { 0.75f }));
+        ("floatSlots", new[] { $"{name}_FOV" }), ("referenceFloats", floats));
 
     /// <summary>The fields every kind of animation has.</summary>
     private (string, object)[] Common(int type, int tracks, int floats, object motion, params (string, object)[] fields) =>
     [
         ("type", type), ("duration", 0.5f), ("numberOfTransformTracks", profile == HavokProfile.DES_51 ? 0 : tracks), ("numberOfTracks", tracks),
         ("numberOfFloatTracks", floats), ("extractedMotion", motion),
-        ("annotationTracks", new[]
+        ("annotationTracks", !_annotated ? Array.Empty<object>() : new[]
         {
             New("hkaAnnotationTrack", ("trackName", "first_0"), ("name", "first_0"),
                 ("annotations", new[] { New("hkaAnnotationTrack::Annotation", ("time", 0.25f), ("text", "step")) })),
             New("hkaAnnotationTrack", ("trackName", "first_1"), ("name", "first_1"))
         }), .. fields
     ];
-
 
     private object Spline(object motion)
     {
@@ -1248,13 +1415,13 @@ internal sealed class DocumentBuilder(HavokProfile profile)
     private object Interleaved(string identity) => New(identity, Common(1, 1, 2, null,
         ("transforms", Enumerable.Range(0, 3).Select(i => Transform(i)).ToArray()), ("floats", new[] { 1f, 2, 3, 4, 5, 6 })));
 
-    private object Quantized(string identity, object motion)
+    private object Quantized(string identity, object motion, int endian = 0)
     {
         if (identity == "hkaQuantizedAnimation")
         {
             var data = QuantizedCases.Hk2014(_numbers).Data;
             var header = HavokQuantizedAnimation2014Codec.ReadLayout(data);
-            return New(identity, Common(4, header.TransformTracks, header.FloatTracks, motion, ("data", data), ("endian", 0)));
+            return New(identity, Common(4, header.TransformTracks, header.FloatTracks, motion, ("data", data), ("endian", endian)));
         }
 
         var codec = identity == "hkaWaveletSkeletalAnimation" ? HavokQuantizedCodec.Wavelet : HavokQuantizedCodec.Delta;
@@ -1284,7 +1451,7 @@ internal sealed class DocumentBuilder(HavokProfile profile)
             ("animation", animation), ("transformTrackToBoneIndices", bones), ("animationTrackToBoneIndices", bones),
             ("floatTrackToFloatSlotIndices", slots), ("blendHint", animation == second ? 1 : 0));
 
-        object[] skeletons = [Skeleton("first", 3), Skeleton("second", 2), Skeleton("third", 1)];
+        object[] skeletons = [Skeleton("first", 3, 0.75f), Skeleton("second", 2, 0.75f), Skeleton("third", 1, 0.75f)];
         var bindings = new List<object> { Binding("first", first, [2, 0], [0]), Binding("second", second, [], []), Binding("third", null, [], []) };
         if (frames != null) bindings.Add(Binding("fourth", Interleaved(frames), [0], [1, 0]));
         // With nothing in the place of the third's
@@ -1295,6 +1462,57 @@ internal sealed class DocumentBuilder(HavokProfile profile)
         // for both, which a tagfile holds only once. The Rust library has a list for each, so this is left out there.
         if (profile.Sdk <= HavokSdk.Hk2014) variants.Add(Variant("The first animation again", "hkaAnimation", first));
         return Serialize(New("hkRootLevelContainer", ("namedVariants", variants)));
+    }
+
+    /// <summary>
+    /// Makes a file whose parts are used more than once: two containers, animations and a root motion that several
+    /// bindings share, an animation that is listed twice, empty entries, and bindings with the same name or none. The
+    /// root motion is of another class than the clip writer's where the game has one.
+    /// </summary>
+    public byte[] BuildShared()
+    {
+        // The difference between C# and Rust that Build describes
+        _annotated = profile.Sdk <= HavokSdk.Hk2014;
+        // A root motion of another class makes way for a new one, but a derived one takes the new values
+        object Motion(params string[] classes) => New(classes.Append("hkaDefaultAnimatedReferenceFrame").First(Has), ("up", Vector4.UnitZ),
+            ("forward", Vector4.UnitX), ("duration", 0.5f), ("frameType", 1), ("referenceFrameSamples", new[] { Vector4.One }));
+        // Only these can write an object of this class, which has nothing of its own
+        var other = profile.Sdk is HavokSdk.Hk5x or HavokSdk.Hk2014 ? Motion("hkaAnimatedReferenceFrame") : Motion();
+        var derived = Motion("hkaParameterizedAnimationReferenceFrame");
+        var first = Has("hkaSplineCompressedAnimation") ? Spline(other) : Quantized("hkaWaveletSkeletalAnimation", other);
+        // The byte order of a spline clip goes over to a new one, but not that of another kind
+        var second = Has("hkaQuantizedAnimation") ? Quantized("hkaQuantizedAnimation", derived, 1)
+            : Has("hkaInterleavedUncompressedAnimation") ? Interleaved("hkaInterleavedUncompressedAnimation") : first;
+
+        object Binding(string skeleton, object animation, params short[] slots) => New("hkaAnimationBinding", ("originalSkeletonName", skeleton),
+            ("animation", animation), ("floatTrackToFloatSlotIndices", slots));
+        object Container(object[] animations, params object[] bindings) => New("hkaAnimationContainer",
+            ("skeletons", new[] { null, Skeleton("shared", 2) }), ("animations", animations), ("bindings", bindings));
+
+        var twice = Binding("twice", second, 0);
+        var one = Container([null, first, second, first], null, Binding(null, first), twice, twice, Binding("twice", first), Binding("floats", first, 1, 0));
+        var two = Container([second], Binding("elsewhere", second));
+        return Serialize(New("hkRootLevelContainer", ("namedVariants", new[]
+        {
+            Variant("One", "hkaAnimationContainer", one), Variant("Two", "hkaAnimationContainer", two)
+        })));
+    }
+
+    /// <summary>The file of <see cref="Build" /> with its types in a compendium, which also has those of an edited file.</summary>
+    public (byte[] Data, byte[] Compendium) BuildWithCompendium()
+    {
+        var document = HavokFile.Read(Build(), profile);
+        var edited = HavokFile.Read(Build(), profile);
+        HavokClipWriter.ReplaceClip(edited, null, 1, 2, 1, (_, _) => new HavokTransformData { Rotation = Quaternion.Identity }, (_, _) => 0, 1);
+        var types = new[] { document, edited }.SelectMany(d => HavokTagfileSerializer.ReadTypeDescriptions(HavokFile.Write(d)).Skip(1))
+            .Select(t => _set.Registry.GetType(t.Identity)).Where(t => t != null).Distinct().ToList();
+        var serializer = new HavokTagfileSerializer(_set, HavokFile.DialectFor(profile.Sdk));
+        var compendium = serializer.WriteCompendium(new HavokCompendium([0x1122334455667788], types, profile.Sdk)
+        {
+            TopLevelTypes = types.Where(t => t.Hash != null).ToList()
+        });
+        serializer.LoadCompendium(serializer.ReadCompendium(compendium));
+        return (serializer.Write(document.Root), compendium);
     }
 
     private object Variant(string name, string className, object target)

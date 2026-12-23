@@ -1,6 +1,10 @@
 //! The animation classes of every SDK, read through one set of types.
 //!
 //! The views borrow from the document's objects. What a class of an SDK doesn't have reads as 0 or as an empty list.
+//!
+//! After an edit [`skeletons`], [`bindings`], [`animations`] and [`reference_frames`] also give what is new, and what
+//! nothing refers to any more: that is only left out of the file.
+//! [`container_bindings`](crate::edit::container_bindings) gives the bindings as they are.
 
 use crate::quantized::{des, hk2014, Poses};
 use crate::QsTransform;

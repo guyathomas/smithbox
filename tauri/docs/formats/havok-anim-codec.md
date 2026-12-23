@@ -41,6 +41,8 @@ edit::{writes_spline, writes_interleaved, container_bindings, replace_animation,
 layout::read(&spline)?, layout::write(&blocks)?   // the stored values, to change some and keep the rest
 ```
 
+- After an edit the four functions of `views` also give what is new and what nothing refers to any more. C#'s `ObjectsOf` gives the
+  objects as they were read. `container_bindings` gives the bindings as they are.
 - Playing doesn't allocate. A part of a damaged clip that has no value at a time is NaN. Some of the games' own clips have NaN too,
   so the renderer has to replace it, as `HavokSplineClip.Sample` does.
 - The samplers are `FnMut`: called block by block, track by track, with the time going up. Everything is sampled again with
@@ -68,19 +70,21 @@ layout::read(&spline)?, layout::write(&blocks)?   // the stored values, to chang
   (frames times tracks). What `replace_animation` stores is at most 4 GB for a spline and 2 GB interleaved.
 - An annotation list belongs to one animation in `sb-havok`. If the old animation stays in the file because something else points at it,
   C# writes the list once into a tagfile and here each animation has its own. The content is the same.
+- `layout::write` refuses a static rotation that doesn't have exactly one stored value. C# writes the first one, whatever its size.
 - `replace_animation` with a kind of clip the file can't hold gives the clip writer's message, not one with a C# class name. Through
   `replace_clip` the messages are the same, without .NET's "(Parameter 'x')".
 - Poses and floats of a quantized clip are decoded in one call.
 
 ## Verified
 
-- Bit for bit against C# in the fixtures: 89 encoded clips (bytes and all numbers; the error ratio to 1e-12, because it comes from an
+- Bit for bit against C# in the fixtures: 100 encoded clips (bytes and all numbers; the error ratio to 1e-12, because it comes from an
   arc tangent), 40 spline clips of random content in both byte orders (POLAR32, THREECOMP40 and 48, uncompressed, 8 and 16 bits,
-  degrees 0 to 4), 30 delta, wavelet and hkaQuantizedAnimation clips, 1,750 damaged copies of those, and 18 edits of a file of each
-  of the twelve games' registries.
-- The same comparison, once, with 4,000 other clips to encode (half of them with NaN, infinite and denormal samples or odd tolerances) and
-  more than 600,000 damaged copies: no difference but the limits above.
-- 100 tracks of 600 frames encode in 0.35 to 0.4 s (C#: 1.6 to 2.5 s). Reading is 5 times as fast, playing 4 to 6 times.
+  degrees 0 to 4) and 19 with one odd thing each, 32 delta, wavelet and hkaQuantizedAnimation clips, and 1,800 damaged copies.
+- Bytes of the written file: 18 edits of a file of each of the twelve games' registries and of one with a compendium, and 10 edits of
+  six files whose parts are shared (two containers, animations that several bindings use, bindings with the same name or none).
+- Once, with far more random clips, documents and damaged copies: [havok-anim-codec-check.md](havok-anim-codec-check.md). No difference
+  but the limits and the annotation lists above.
+- 100 tracks of 600 frames encode in 0.3 to 0.5 s (C#: 1.6 to 2.5 s). Reading is 5 times as fast, playing 4 to 6 times.
 
 ## Not verified
 

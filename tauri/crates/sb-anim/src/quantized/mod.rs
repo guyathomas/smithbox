@@ -15,7 +15,7 @@ pub struct Poses {
     pub floats: Vec<f32>,
 }
 
-/// The most numbers a clip may decode to: 6 minutes at 30 frames a second with 600 tracks. A few damaged bytes can ask
+/// The most numbers a clip may decode to: 5 minutes at 30 frames a second with 600 tracks. A few damaged bytes can ask
 /// for billions of frames without any data behind them.
 const MAX_VALUES: u64 = 1 << 26;
 

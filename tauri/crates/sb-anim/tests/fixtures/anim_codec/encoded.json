@@ -2388,6 +2388,613 @@
     }
   },
   {
+    "Name": "an error of exactly the tolerance",
+    "Clip": {
+      "FrameCount": 50,
+      "FrameDuration": 0.033333335,
+      "Tracks": [],
+      "Floats": [
+        "0 1 5 1 0"
+      ]
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.0005,
+      "RotationTolerance": 0.0001,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 0.00036621094,
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 0,
+      "FloatTrackCount": 1,
+      "FrameCount": 50,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 4,
+      "Duration": 1.6333334,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 1,
+      "WorstErrorRatio": 1,
+      "DataSize": 176,
+      "Data": 211204214,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "4"
+    }
+  },
+  {
+    "Name": "two frames, exact",
+    "Clip": {
+      "FrameCount": 2,
+      "FrameDuration": 0.033333335,
+      "Tracks": [
+        {
+          "Rotates": true,
+          "Channels": [
+            "1 0 0.5 21 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": [
+        "1 0 0.5 21 0"
+      ]
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0,
+      "RotationTolerance": 0.0001,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 0,
+      "SamplesPerFrame": 1,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 1,
+      "FloatTrackCount": 1,
+      "FrameCount": 2,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 8,
+      "Duration": 0.033333335,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 0,
+      "WorstErrorRatio": 0,
+      "DataSize": 48,
+      "Data": 1224803614,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "28"
+    }
+  },
+  {
+    "Name": "turning from no rotation, exact",
+    "Clip": {
+      "FrameCount": 20,
+      "FrameDuration": 0.033333335,
+      "Tracks": [
+        {
+          "Rotates": true,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0.01 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": []
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.0005,
+      "RotationTolerance": 0,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 1,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 1,
+      "FloatTrackCount": 0,
+      "FrameCount": 20,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 4,
+      "Duration": 0.6333334,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 1,
+      "WorstErrorRatio": 0,
+      "DataSize": 352,
+      "Data": 3243199046,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "352"
+    }
+  },
+  {
+    "Name": "a tolerance that isn't a number",
+    "Clip": {
+      "FrameCount": 20,
+      "FrameDuration": 0.033333335,
+      "Tracks": [
+        {
+          "Rotates": true,
+          "Channels": [
+            "1 0 0.5 21 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": [
+        "1 0 0.5 21 0"
+      ]
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": "NaN",
+      "RotationTolerance": 0.0001,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": "NaN",
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 1,
+      "FloatTrackCount": 1,
+      "FrameCount": 20,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 8,
+      "Duration": 0.6333334,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 2,
+      "WorstErrorRatio": 0,
+      "DataSize": 256,
+      "Data": 514132265,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "180"
+    }
+  },
+  {
+    "Name": "quaternions of about half the length",
+    "Clip": {
+      "FrameCount": 20,
+      "FrameDuration": 0.033333335,
+      "Tracks": [
+        {
+          "Rotates": false,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0.25 0.001 0 1 0",
+            "0.25 0 0 1 0",
+            "-0.25 0 0 1 0",
+            "0.15 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        },
+        {
+          "Rotates": false,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0.3 0.001 0 1 0",
+            "0.3 0 0 1 0",
+            "-0.3 0 0 1 0",
+            "0.05 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": []
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.0005,
+      "RotationTolerance": 0.0001,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 2,
+      "FloatTrackCount": 0,
+      "FrameCount": 20,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 8,
+      "Duration": 0.6333334,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 1,
+      "WorstErrorRatio": "Infinity",
+      "DataSize": 400,
+      "Data": 3245178169,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "396"
+    }
+  },
+  {
+    "Name": "rotations of no length, wide tolerance",
+    "Clip": {
+      "FrameCount": 20,
+      "FrameDuration": 0.033333335,
+      "Tracks": [
+        {
+          "Rotates": false,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": []
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.0005,
+      "RotationTolerance": 2,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 1,
+      "FloatTrackCount": 0,
+      "FrameCount": 20,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 4,
+      "Duration": 0.6333334,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 1,
+      "WorstErrorRatio": 8.988465674311579E+307,
+      "DataSize": 352,
+      "Data": 3843137912,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "352"
+    }
+  },
+  {
+    "Name": "rotations of hardly any length",
+    "Clip": {
+      "FrameCount": 20,
+      "FrameDuration": 0.033333335,
+      "Tracks": [
+        {
+          "Rotates": false,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 1E-12 0 1 0",
+            "5E-12 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        },
+        {
+          "Rotates": false,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 1E-14 0 1 0",
+            "5E-13 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": []
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.001,
+      "RotationTolerance": 0.001,
+      "ScaleTolerance": 0.001,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 1
+    },
+    "Result": {
+      "TransformTrackCount": 2,
+      "FloatTrackCount": 0,
+      "FrameCount": 20,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 8,
+      "Duration": 0.6333334,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 2,
+      "WorstErrorRatio": 3141.5925043721563,
+      "DataSize": 272,
+      "Data": 3483785750,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "264"
+    }
+  },
+  {
+    "Name": "rotations with two largest components",
+    "Clip": {
+      "FrameCount": 20,
+      "FrameDuration": 0.033333335,
+      "Tracks": [
+        {
+          "Rotates": true,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "1 0 0 1 0",
+            "-1 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        },
+        {
+          "Rotates": true,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "-1 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": []
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.001,
+      "RotationTolerance": 0.001,
+      "ScaleTolerance": 0.001,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 1
+    },
+    "Result": {
+      "TransformTrackCount": 2,
+      "FloatTrackCount": 0,
+      "FrameCount": 20,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 8,
+      "Duration": 0.6333334,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 0,
+      "WorstErrorRatio": 0,
+      "DataSize": 32,
+      "Data": 1842930548,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "24"
+    }
+  },
+  {
+    "Name": "a rotation that is still but finer than it is stored",
+    "Clip": {
+      "FrameCount": 20,
+      "FrameDuration": 0.033333335,
+      "Tracks": [
+        {
+          "Rotates": true,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0.1 0 0 1 0",
+            "0.2 0 0 1 0",
+            "0.3 0 0 1 0",
+            "0.4 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": []
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.0005,
+      "RotationTolerance": 0.0001,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 1
+    },
+    "Result": {
+      "TransformTrackCount": 1,
+      "FloatTrackCount": 0,
+      "FrameCount": 20,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 4,
+      "Duration": 0.6333334,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 1,
+      "WorstErrorRatio": 2.523108881491395,
+      "DataSize": 144,
+      "Data": 1131394171,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "132"
+    }
+  },
+  {
+    "Name": "far travel needs blocks of a middle size",
+    "Clip": {
+      "FrameCount": 200,
+      "FrameDuration": 0.033333335,
+      "Tracks": [
+        {
+          "Rotates": true,
+          "Channels": [
+            "0 1 30 11 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": []
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.001,
+      "RotationTolerance": 0.0001,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 1,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 1,
+      "FloatTrackCount": 0,
+      "FrameCount": 200,
+      "BlockCount": 4,
+      "MaxFramesPerBlock": 64,
+      "MaskAndQuantizationSize": 4,
+      "Duration": 6.6333337,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 2.1000001,
+      "BlockInverseDuration": 0.47619045,
+      "MissedGroups": 0,
+      "WorstErrorRatio": 0.6942748693674632,
+      "DataSize": 736,
+      "Data": 2664051419,
+      "BlockOffsets": "0 224 448 672",
+      "FloatBlockOffsets": "212 212 212 52"
+    }
+  },
+  {
+    "Name": "time that goes back",
+    "Clip": {
+      "FrameCount": 30,
+      "FrameDuration": -1,
+      "Tracks": [
+        {
+          "Rotates": true,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0.1 0 0 1 0",
+            "0 0.01 0 1 0",
+            "0.2 0 0.3 17 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": []
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.0005,
+      "RotationTolerance": 0.0001,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 1,
+      "FloatTrackCount": 0,
+      "FrameCount": 30,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 4,
+      "Duration": -29,
+      "FrameDuration": -1,
+      "BlockDuration": -255,
+      "BlockInverseDuration": 0,
+      "MissedGroups": 1,
+      "WorstErrorRatio": 1.2794688489523278E-12,
+      "DataSize": 528,
+      "Data": 93734919,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "520"
+    }
+  },
+  {
     "Name": "random 0",
     "Clip": {
       "FrameCount": 224,

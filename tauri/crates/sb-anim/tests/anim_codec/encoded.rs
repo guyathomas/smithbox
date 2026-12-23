@@ -1,9 +1,10 @@
 //! Clips encoded from the same samples as in C#: the same bytes, and the same numbers.
 
 use crate::motion::MotionClip;
-use crate::{hash, json, list, number};
+use crate::{fixture, hash, json, list, number};
 use sb_anim::spline::{encode, ClipShape, EncodedClip, RotationFormat, SplineEncodeSettings};
-use sb_anim::QsTransform;
+use sb_anim::{replace_clip, ClipFormat, ClipOptions, QsTransform};
+use sb_havok::{profile, HavokDocument};
 use sb_io::Result;
 use serde_json::{json, Value};
 
@@ -70,6 +71,27 @@ fn encoded_clips_match() {
         });
         assert_eq!(Value::Object(expected), actual, "{name}");
     }
+}
+
+#[test]
+fn default_settings_match() {
+    // The first two cases have the settings that C# makes for a camera and for a character
+    let cases = json("encoded.json");
+    assert_eq!(settings(&cases[0]["Settings"]), SplineEncodeSettings::default());
+    assert_eq!(settings(&cases[1]["Settings"]), SplineEncodeSettings::for_character_clips());
+}
+
+#[test]
+fn a_clip_at_its_tolerance_stays_a_spline() {
+    let cases = json("encoded.json");
+    let case = list(&cases).iter().find(|case| case["Name"] == "an error of exactly the tolerance").unwrap();
+    let clip = MotionClip::new(&case["Clip"]);
+    let options = ClipOptions { settings: settings(&case["Settings"]), ..Default::default() };
+    let mut document = HavokDocument::read(&fixture("er.hkx"), &profile::ER, None).unwrap();
+    let transform = |track, frame| clip.transform(track, frame);
+    let float = |track, frame| clip.float(track, frame);
+    let written = replace_clip(&mut document, Some("third"), clip.shape(), transform, float, options).unwrap();
+    assert_eq!((written.format, written.worst_error_ratio), (ClipFormat::Spline, 1.0));
 }
 
 #[test]

@@ -110,10 +110,8 @@ pub fn decode(layout: &Layout) -> Result<Vec<QsTransform>> {
     for track in 0..tracks {
         let mask = u16_at(layout.data, i64::from(layout.static_mask_idx) + track as i64 * 2)?;
         let position = cursor.components(mask & 3, mask, POSITION_BITS, 0.0)?;
-        let mut rotation = cursor.components((mask >> 2) & 3, mask, ROTATION_BITS, 0.0)?;
-        if (mask >> 2) & 3 == 2 {
-            rotation[3].constant = 1.0;
-        }
+        // A rotation that is left out has a length of 0, which rebuild_rotation takes for none
+        let rotation = cursor.components((mask >> 2) & 3, mask, ROTATION_BITS, 0.0)?;
         let scale = cursor.components((mask >> 4) & 3, mask, SCALE_BITS, 1.0)?;
 
         for frame in 0..poses {
