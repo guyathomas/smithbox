@@ -65,7 +65,9 @@ impl Edits {
 
 impl MediaEdit {
     fn new(wem: Arc<[u8]>, plugin_id: u32, label: String, stream_path: Option<VfsPath>) -> Self {
-        let format = WemHeader::read(&wem).as_ref().map(SoundFormat::of);
+        let format = WemHeader::read(&wem)
+            .as_ref()
+            .map(|header| SoundFormat { is_approximate: false, ..SoundFormat::of(header) });
         Self {
             wem,
             plugin_id,
@@ -230,7 +232,10 @@ pub(super) fn save(cx: &TaskContext) -> Result<SaveReport> {
         return Ok(SaveReport::default());
     }
     find_banks(&cx.part(0.0, 0.5))?;
-    sb_edit::save(&cx.part(0.5, 1.0), pending_files)
+    let mut report = sb_edit::save(&cx.part(0.5, 1.0), pending_files)?;
+    // What a save has to do beside its files has no name
+    report.saved.retain(|name| !name.is_empty());
+    Ok(report)
 }
 
 type WriteFile = Box<dyn FnOnce(&Saving, &sb_edit::SaveFiles) -> Result<()> + Send>;
@@ -264,7 +269,9 @@ fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
     });
 
     let doc = sounds.edits_doc;
-    let left = AtomicUsize::new(by_bank.len() + streamed.len() + usize::from(warning.is_some()));
+    // Without any file, such as after another program took the sound out of the bank, the edits are dropped as well
+    let has_more = warning.is_some() || by_bank.is_empty() && streamed.is_empty();
+    let left = AtomicUsize::new(by_bank.len() + streamed.len() + usize::from(has_more));
     let saving = Arc::new(Saving { files: files.clone(), edits, left });
     let mut jobs = Vec::new();
     let mut add = |name: &str, paths, write: WriteFile| {
@@ -292,15 +299,12 @@ fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
             add(path.as_str(), vec![files.project_path(&path)], Box::new(write));
         }
     }
-    if let Some(warning) = warning {
-        add(
-            "",
-            Vec::new(),
-            Box::new(move |_, to| {
-                to.warn(warning);
-                Ok(())
-            }),
-        );
+    if has_more {
+        let warn = move |_: &Saving, to: &sb_edit::SaveFiles| {
+            warning.into_iter().for_each(|warning| to.warn(warning));
+            Ok(())
+        };
+        add("", Vec::new(), Box::new(warn));
     }
     Ok(jobs)
 }
@@ -341,10 +345,11 @@ impl Saving {
                 sounds.edits.set(key, None);
             }
         }
+        let (mut docs, edits_doc) = (sounds.docs(), sounds.edits_doc);
         for bank in banks {
             sounds.unload_bank(bank);
+            docs.push(DocId(self.files.banks[bank].id));
         }
-        let (docs, edits_doc) = (sounds.docs(), sounds.edits_doc);
         announce(project, docs, ChangedIds::All);
         // They would bring back what the files had before
         if let Err(error) = project.drop_touching(edits_doc) {

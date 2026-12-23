@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs;
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU32, AtomicUsize, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering::Relaxed};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -477,8 +477,6 @@ fn open_bank(world: &World, path: &str) -> Opened {
             let data = source.as_ref().map(|source| source.data.read().unwrap());
             let is_not_audio = sound.place == Place::NotAudio;
             assert_eq!(source.is_some(), sound.can_play());
-            let mut played_by = sound.played_by.clone();
-            played_by.sort_unstable();
             [
                 index.to_string(),
                 sound.media.to_string(),
@@ -503,7 +501,7 @@ fn open_bank(world: &World, path: &str) -> Opened {
                 text(source.as_ref().map(|source| source.extension)),
                 source.as_ref().map_or(0, |source| source.number).to_string(),
                 text(data.map(|data| digest(&data))),
-                numbers(&played_by),
+                numbers(&sound.played_by),
             ]
             .join("|")
         });
@@ -841,6 +839,48 @@ fn a_save_that_failed_in_part_is_done_later() {
     assert_eq!(world.unsaved(), [""; 0]);
 }
 
+/// Another program took the sound out of the project's bank. The edit goes with the save as in C#, or it would stay for good.
+#[test]
+fn an_edit_that_no_file_needs() {
+    let (world, _) = elden_ring_world();
+    // The only bank with this sound
+    let sound = world.sound(BOSS, 888);
+    fs::copy(world.folder.join("game/cs_smain.bnk"), world.folder.join("project/sd/cs_c3250.bnk")).unwrap();
+    world.task("sound/revert", json!({ "history": HISTORY, "sound": sound }));
+    assert_eq!(world.save(), SaveReport::default());
+    let is_unsaved = world.read(|project, sounds| project.documents().is_unsaved(sounds.edits_doc()));
+    assert_eq!((world.call("sound/overview", Value::Null)["editCount"].clone(), is_unsaved), (json!(0), false));
+}
+
+#[test]
+fn an_edit_during_a_save_stays() {
+    for _ in 0..5 {
+        let (world, _) = elden_ring_world();
+        let sound = world.sound(MAIN, 15243803);
+        world.revert(MAIN, 15243803);
+        world.task("sound/find-edited-banks", Value::Null);
+        world.events.lock().unwrap().clear();
+        let again = thread::scope(|scope| {
+            let saving = scope.spawn(|| world.save());
+            let is_saving = || world.read(|project, _| project.is_saving()) || saving.is_finished();
+            until(is_saving, |is_saving| *is_saving);
+            // Fails when the save was quicker, as the bank has to be read again then
+            let again = world.try_task("sound/revert", json!({ "history": HISTORY, "sound": sound }));
+            assert_eq!(saving.join().unwrap().failed, []);
+            again
+        });
+        assert_eq!(world.read(|_, sounds| sounds.edit_count()), usize::from(again.is_ok()));
+        // Who shows the bank hears that it has to be read again
+        let bank = DocId(world.bank(MAIN));
+        let events = world.events.lock().unwrap();
+        let mut changes = events.iter().filter_map(|event| match event {
+            sb_contract::Event::DocChanged(change) => Some(change),
+            _ => None,
+        });
+        assert!(changes.any(|change| change.docs.contains(&bank)));
+    }
+}
+
 #[test]
 fn sounds_that_cannot_be_brought_back() {
     let (world, _) = elden_ring_world();
@@ -973,6 +1013,88 @@ fn a_sound_that_plays_is_replaced() {
     assert_eq!(info.duration, 394.0 * 4.0 / f64::from(RATE));
     SoundEditor.load(&world.cx()).unwrap();
     until(|| world.speaker.is_open(), |is_open| !is_open);
+}
+
+/// A device that ends when its thread does, and calls the player until then. Those of the system do so.
+#[derive(Default)]
+struct Busy {
+    opened: Arc<AtomicUsize>,
+    closed: Arc<AtomicUsize>,
+}
+
+struct BusyStream {
+    is_over: Arc<AtomicBool>,
+    thread: Option<thread::JoinHandle<()>>,
+    closed: Arc<AtomicUsize>,
+}
+
+impl AudioStream for BusyStream {}
+
+impl Drop for BusyStream {
+    fn drop(&mut self) {
+        self.is_over.store(true, Relaxed);
+        self.thread.take().unwrap().join().unwrap();
+        self.closed.fetch_add(1, Relaxed);
+    }
+}
+
+impl AudioOutput for Busy {
+    fn open(&self, format: AudioFormat, mut fill: Fill, _: OnLost) -> Result<Box<dyn AudioStream>> {
+        self.opened.fetch_add(1, Relaxed);
+        let is_over = Arc::<AtomicBool>::default();
+        let over = is_over.clone();
+        let thread = thread::spawn(move || {
+            let mut buffer = vec![0.0; format.channels];
+            while !over.load(Relaxed) {
+                fill(&mut buffer, Duration::ZERO);
+            }
+        });
+        Ok(Box::new(BusyStream { is_over, thread: Some(thread), closed: self.closed.clone() }))
+    }
+}
+
+/// The player must not hold its lock while it closes the device, or both wait for each other for good.
+#[test]
+fn a_device_that_waits_when_it_is_closed() {
+    let (done, is_done) = std::sync::mpsc::channel();
+    // Not with `until`: a player that hangs can't be asked or dropped
+    thread::spawn(move || {
+        let busy = Busy::default();
+        let (opened, closed) = (busy.opened.clone(), busy.closed.clone());
+        let player = Player::new(Arc::new(Numbers::default()), Arc::new(busy), || {});
+        let wait = |count: &AtomicUsize, round: usize| {
+            while count.load(Relaxed) < round {
+                thread::sleep(Duration::from_millis(1));
+            }
+        };
+        for round in 1..=40 {
+            player.play(1, source("busy", 1, b"01"));
+            if round % 2 == 0 {
+                wait(&opened, round);
+                player.stop();
+            }
+            wait(&closed, round);
+        }
+        done.send(player.info().state).unwrap();
+    });
+    let state = is_done.recv_timeout(Duration::from_secs(20)).expect("the player hangs");
+    assert_eq!(state, PlayerState::Stopped);
+}
+
+#[test]
+fn a_number_that_is_stopped_before_it_is_found() {
+    for _ in 0..5 {
+        let (world, _) = elden_ring_world();
+        let task = serde_json::from_value(world.call("sound/play-number", json!({ "number": 325008100 }))).unwrap();
+        world.call("sound/stop", Value::Null);
+        let result = world.host.shared.tasks().wait(task).unwrap();
+        let info: Value = serde_json::from_str(&result.into_json().unwrap()).unwrap();
+        // The stop may have come before the task began
+        if info["state"] == "Stopped" {
+            assert_eq!(world.player().state, PlayerState::Stopped);
+            assert_eq!(world.speaker.opened.load(Relaxed), 0);
+        }
+    }
 }
 
 #[test]
@@ -1347,9 +1469,14 @@ mod vgmstream {
 
     use super::*;
 
+    /// Only one at a time: while another test starts a program, that has the file of a new script open for a moment, and
+    /// then the script can't be started ("Text file busy").
+    static ALONE: Mutex<()> = Mutex::new(());
+
     struct Fake {
         folder: PathBuf,
         decoder: Vgmstream,
+        _alone: std::sync::MutexGuard<'static, ()>,
     }
 
     impl Drop for Fake {
@@ -1360,13 +1487,14 @@ mod vgmstream {
 
     impl Fake {
         fn new(name: &str, script: &str) -> Self {
+            let alone = ALONE.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
             let folder = std::env::temp_dir().join(format!("sound vgmstream-{name}-{}", std::process::id()));
             fs::create_dir_all(&folder).unwrap();
             let program = folder.join("vgmstream-cli");
             fs::write(&program, format!("#!/bin/sh\nfor a in \"$@\"; do echo \"$a\" >> asked; done\n{script}\n"))
                 .unwrap();
             fs::set_permissions(&program, fs::Permissions::from_mode(0o755)).unwrap();
-            Self { folder, decoder: Vgmstream::at(program) }
+            Self { folder, decoder: Vgmstream::at(program), _alone: alone }
         }
 
         /// The arguments since the last time.
@@ -1389,14 +1517,14 @@ mod vgmstream {
         assert_eq!(decode(&source("/sound/a; rm.fsb #3", 3, b"of 3")), b"of 3");
         let asked = fake.asked();
         assert_eq!(asked[..4], ["-i", "-p", "-s", "3"]);
-        assert!(asked[4].ends_with("/7-0.fsb") && asked.len() == 5, "{asked:?}");
+        assert!(asked[4].ends_with("/0.fsb") && asked.len() == 5, "{asked:?}");
         // The same bank isn't written again, also when another sound of it is decoded
         assert_eq!(decode(&source("/sound/a.fsb #1", 1, b"not asked for")), b"of 3");
         assert_eq!(fake.asked()[2..], ["-s", "1", &asked[4]]);
         let wem = Source { extension: "wem", key: SourceKey { stamp: 8, part: 12 }, ..source("/x.wem", 0, b"wem") };
         assert_eq!(decode(&wem), b"wem");
         let of_wem = fake.asked();
-        assert!(of_wem.len() == 3 && of_wem[2].ends_with("/8-12.wem"), "{of_wem:?}");
+        assert!(of_wem.len() == 3 && of_wem[2].ends_with("/1.wem"), "{of_wem:?}");
 
         // A few files stay for the next time
         for stamp in 100..108 {
@@ -1406,6 +1534,24 @@ mod vgmstream {
         assert_eq!(fs::read_dir(&folder).unwrap().count(), 8);
         drop(fake);
         assert!(!folder.exists());
+    }
+
+    /// Eight other files push out the one that is in use, so the same bank is written once more.
+    #[test]
+    fn a_file_stays_while_it_is_read() {
+        let fake = Fake::new("slow", "for file; do :; done; echo; sleep 0.3; cat \"$file\"");
+        let decode = |stamp| {
+            let source = Source { key: SourceKey { stamp, part: 0 }, ..source("bank", 0, b"the bank") };
+            fake.decoder.decode(&source).unwrap()
+        };
+        let first = decode(1);
+        let others: Vec<_> = (2..10).map(decode).collect();
+        let mut second = decode(1);
+        drop(first);
+        let mut text = String::new();
+        second.read_to_string(&mut text).unwrap();
+        assert_eq!(text, "\nthe bank");
+        drop(others);
     }
 
     #[test]

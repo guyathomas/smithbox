@@ -145,7 +145,9 @@ pub(super) fn export(
 
 /// Goes to a file beside it first, so that no half of a sound stays.
 fn write_wav(cx: &TaskContext, decoder: &dyn Decoder, item: &Item, path: &Path) -> Result<()> {
-    let part = path.with_extension("wav.part");
+    // Another export may write the same sound to the same folder
+    static NEXT: AtomicUsize = AtomicUsize::new(0);
+    let part = path.with_extension(format!("wav.{}.part", NEXT.fetch_add(1, Relaxed)));
     let written = decode_to(cx, decoder, item, &part).and_then(|()| fs::rename(&part, path).in_file(path));
     if written.is_err() {
         // It may not be there

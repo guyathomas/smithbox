@@ -348,12 +348,14 @@ impl Inner {
 
     /// Returns when the sound is over or the session is.
     fn play(self: &Arc<Self>, session: u64) -> Result<()> {
+        // Made before the lock is taken, so that the device is closed after it is released: closing waits for a `fill` that
+        // is running, and that waits for the lock
+        let mut output = Output { inner: self, session, stream: None, lost: 0 };
         let mut playing = self.playing.lock();
         if playing.session != session {
             return Ok(());
         }
         let source = playing.source.as_ref().filter(|_| !playing.pcm.is_complete).map(|(_, source)| source.clone());
-        let mut output = Output { inner: self, session, stream: None, lost: 0 };
         if let Some(source) = source {
             drop(playing);
             self.decode(&source, &mut output)?;

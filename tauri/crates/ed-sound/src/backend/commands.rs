@@ -21,7 +21,9 @@ use super::export::{self, ExportFormat, ExportReport, Item};
 use super::files::{BankKind, SoundFiles};
 use super::index::SoundMatch;
 use super::player::{Player, PlayerInfo};
-use super::{announce, edits, file_name, load_bank, name_of_bank, name_of_sound, sanitize, LoadedBank, Sounds};
+use super::{
+    announce, current, edits, file_name, load_bank, name_of_bank, name_of_sound, sanitize, LoadedBank, Sounds,
+};
 
 pub fn register(r: &mut Registry) {
     r.query("sound/overview", |project, (): ()| overview(project));
@@ -51,8 +53,14 @@ pub fn register(r: &mut Registry) {
         play_event(project, bank, &loaded, index)
     });
     r.task("sound/play-number", |cx, what: SoundNumber| play_number(&cx, &what));
-    r.edit("sound/pause", |project, (): ()| control(project, Player::toggle));
-    r.edit("sound/stop", |project, (): ()| control(project, Player::stop));
+    r.edit("sound/pause", |project, (): ()| {
+        project.parts.get_mut::<Sounds>()?.requests += 1;
+        control(project, Player::toggle)
+    });
+    r.edit("sound/stop", |project, (): ()| {
+        project.parts.get_mut::<Sounds>()?.requests += 1;
+        control(project, Player::stop)
+    });
     r.edit("sound/seek", |project, seconds: f64| control(project, |player| player.seek(seconds)));
     r.edit("sound/set-volume", |project, volume: f32| {
         let info = control(project, |player| player.set_volume(volume))?;
@@ -237,7 +245,8 @@ fn setting_changed(project: &Project, key: &str) {
 }
 
 fn play(project: &mut Project, bank: usize, loaded: &Arc<LoadedBank>, index: usize) -> Result<PlayerInfo> {
-    let sounds = project.parts.get::<Sounds>()?;
+    let sounds = project.parts.get_mut::<Sounds>()?;
+    sounds.requests += 1;
     sounds.player.decoder().check()?;
     let source = sounds.source(bank, loaded, index);
     let source = source.ok_or_else(|| AppError::unsupported("There is nothing to hear in this sound"))?;
@@ -255,9 +264,15 @@ fn play_event(project: &mut Project, bank: usize, loaded: &Arc<LoadedBank>, even
     }
 }
 
-/// For the button beside a field with the number of a sound. It plays without a view of the Sound Editor.
+/// For the button beside a field with the number of a sound. It plays without a view of the Sound Editor. When the user
+/// stops it or plays something else before it is found, it isn't played.
 fn play_number(cx: &TaskContext, what: &SoundNumber) -> Result<PlayerInfo> {
-    cx.edit(|project| control(project, Player::stop))?;
+    let request = cx.edit(|project| {
+        control(project, Player::stop)?;
+        let sounds = project.parts.get_mut::<Sounds>()?;
+        sounds.requests += 1;
+        Ok(sounds.requests)
+    })?;
     let (files, _) = index(cx)?;
     let text = cx.read(|project| Ok(project.shared.get::<Localization>()))?;
     let matches = find(&files, what);
@@ -268,7 +283,13 @@ fn play_number(cx: &TaskContext, what: &SoundNumber) -> Result<PlayerInfo> {
     let event = loaded
         .find_event(&first.event)
         .ok_or_else(|| AppError::not_found(text.format("SOUND_Log_Event_Not_Found", &[&first.event, &bank.name])))?;
-    cx.edit(|project| play_event(project, first.bank, &loaded, event))
+    cx.edit(|project| {
+        let sounds = current(project, &files)?;
+        if sounds.requests != request {
+            return Ok(sounds.player.info());
+        }
+        play_event(project, first.bank, &loaded, event)
+    })
 }
 
 #[derive(Debug, Clone, Copy, Deserialize, TS)]

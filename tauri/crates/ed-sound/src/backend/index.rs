@@ -134,12 +134,12 @@ impl SoundFiles {
 struct FmodEvents(IndexMap<String, Vec<usize>>);
 
 impl FmodEvents {
-    /// Only names of events count, such as `c107001001`.
+    /// Only names of events count, such as `c107001001`. Banks don't list those with a capital letter.
     fn add(&mut self, name: &str, bank: usize) {
-        let number = name.strip_prefix(|letter: char| letter.is_ascii_alphabetic());
+        let number = name.strip_prefix(|letter: char| letter.is_ascii_lowercase());
         let is_name = |number: &str| matches!(number.len(), 9 | 10) && number.bytes().all(|b| b.is_ascii_digit());
         if number.is_some_and(is_name) {
-            let banks = self.0.entry(name.to_ascii_lowercase()).or_default();
+            let banks = self.0.entry(name.to_owned()).or_default();
             if !banks.contains(&bank) {
                 banks.push(bank);
             }
@@ -237,5 +237,23 @@ impl SoundIndex {
             }
         }
         found
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn which_names_are_events() {
+        let mut events = FmodEvents::default();
+        for name in ["c107001001", "c1070010010", "C100000001", "c10700100", "c10700100100", "7107001001", "cc07001001"]
+        {
+            events.add(name, 0);
+        }
+        events.add("c107001001", 1);
+        events.add("c107001001", 0);
+        let expected = [("c107001001".to_owned(), vec![0, 1]), ("c1070010010".to_owned(), vec![0])];
+        assert_eq!(events.0.into_iter().collect::<Vec<_>>(), expected);
     }
 }

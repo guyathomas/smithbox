@@ -510,16 +510,16 @@ impl LoadedBank {
         for event in &mut self.events {
             event.sound_id = parse_sound_id(&event.name);
         }
-        // Those that play come first, and those without a name last
-        self.sort_events(|event| {
-            let name = upper(&event.display_name());
-            (name.starts_with("STOP_"), event.name_source == NameSource::Unknown, name)
-        });
         for (index, event) in self.events.iter().enumerate() {
             for sound in &event.sounds {
                 self.sounds[*sound].played_by.push(index);
             }
         }
+        // Those that play come first, and those without a name last
+        self.sort_events(|event| {
+            let name = upper(&event.display_name());
+            (name.starts_with("STOP_"), event.name_source == NameSource::Unknown, name)
+        });
     }
 
     /// Keeps what `played_by` had right.

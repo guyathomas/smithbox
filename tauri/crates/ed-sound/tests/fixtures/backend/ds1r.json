@@ -20,7 +20,7 @@
       "InProject": false,
       "Sounds": [
         "0|0|c224000000.wav||c|224000000|||MPEG|44100|1|4582193057602340302|False|0|99|False||0|False|True|/sound/frpg_c2240.fsb #1|fsb|1|568:3980200342|1,4",
-        "1|0|c224000001.wav||c|224000001|||MPEG|44100|1|4578996625213753079|False|-1|-1|False||0|False|True|/sound/frpg_c2240.fsb #2|fsb|2|568:3980200342|0,1,2,4",
+        "1|0|c224000001.wav||c|224000001|||MPEG|44100|1|4578996625213753079|False|-1|-1|False||0|False|True|/sound/frpg_c2240.fsb #2|fsb|2|568:3980200342|2,0,1,4",
         "2|0|c224000001.wav||c|224000001|||MPEG|44100|1|4576382290736186533|False|-1|-1|False||0|False|True|/sound/frpg_c2240.fsb #3|fsb|3|568:3980200342|",
         "3|0|other||||||MPEG|44100|1|0|False|-1|-1|False||0|False|False|||0||"
       ],
@@ -48,7 +48,7 @@
       "Status": "Unchanged Unchanged",
       "InProject": false,
       "Sounds": [
-        "0|0|m100000000.wav||m|100000000|||MPEG|44100|1|4582193057602340302|False|-1|-1|False||0|False|True|/sound/frpg_m10.fsb #1|fsb|1|228:3563713725|0,1,2"
+        "0|0|m100000000.wav||m|100000000|||MPEG|44100|1|4582193057602340302|False|-1|-1|False||0|False|True|/sound/frpg_m10.fsb #1|fsb|1|228:3563713725|2,1,0"
       ],
       "Events": [
         "0|755|c224000009|Fev|c|224000009||1|0|0|1|True|2|False|/c2240/none,/m10/m100000000|0",

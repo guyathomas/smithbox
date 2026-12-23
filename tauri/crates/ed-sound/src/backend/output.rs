@@ -225,7 +225,8 @@ fn gains(from: usize, to: usize) -> Vec<f32> {
     use Speaker::*;
     const HALF: f32 = std::f32::consts::FRAC_1_SQRT_2;
     let mut gains = vec![0.0; from * to];
-    let (sources, targets) = (speakers(from), speakers(to));
+    // Devices with more channels have the usual ones first
+    let (sources, targets) = (speakers(from), speakers(to.min(8)));
     if sources.is_empty() || targets.is_empty() || from == to {
         // Nobody knows what they are for
         (0..from.min(to)).for_each(|channel| gains[channel * from + channel] = 1.0);
@@ -311,12 +312,23 @@ mod device {
             let times = info.timestamp();
             buffer.resize(out.len(), 0.0);
             converter.write(&mut buffer, times.playback.duration_since(times.callback));
-            out.iter_mut().zip(&buffer).for_each(|(out, sample)| *out = T::from_sample(*sample));
+            // Between two loud samples the filter can go beyond 1, where 24 bits would begin again at the other end
+            const LOUDEST: f32 = 1.0 - f32::EPSILON / 2.0;
+            out.iter_mut().zip(&buffer).for_each(|(out, sample)| *out = T::from_sample(sample.clamp(-1.0, LOUDEST)));
         };
-        let on_error = move |error: cpal::Error| match error.kind() {
-            cpal::ErrorKind::DeviceNotAvailable | cpal::ErrorKind::StreamInvalidated => on_lost(failed(error)),
-            // It goes on
-            _ => tracing::debug!("The audio device says: {error}"),
+        let on_error = move |error: cpal::Error| {
+            use cpal::ErrorKind::*;
+            let is_over = match error.kind() {
+                DeviceNotAvailable | StreamInvalidated => true,
+                Xrun | RealtimeDenied | DeviceChanged => false,
+                // cpal ends its thread after any other error on Windows, and goes on elsewhere
+                _ => cfg!(windows),
+            };
+            if is_over {
+                on_lost(failed(error));
+            } else {
+                tracing::debug!("The audio device says: {error}");
+            }
         };
         let stream = device.build_output_stream(config, write, on_error, None).map_err(failed)?;
         stream.play().map_err(failed)?;
@@ -403,5 +415,6 @@ mod tests {
         }
         // More than anybody knows
         assert_eq!(gains(12, 2).iter().sum::<f32>(), 2.0);
+        assert_eq!(gains(1, 16)[..3], [1.0, 1.0, 0.0]);
     }
 }

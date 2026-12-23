@@ -3,8 +3,9 @@
 //! Dark Souls has two such projects for most of its banks, and Scholar of the First Sin has 16 in one binder. A bank's own
 //! project, which has its name, isn't among them.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 
+use indexmap::{IndexMap, IndexSet};
 use sb_contract::Result;
 use sb_io::encoding::to_lower_invariant;
 use sb_project::vfs::VfsPath;
@@ -17,11 +18,11 @@ use super::files::{named, SoundFiles};
 pub(super) struct EventProjects {
     projects: Vec<EventProject>,
     /// The projects of a bank, by its name in lower case.
-    by_bank: HashMap<String, Vec<usize>>,
+    by_bank: IndexMap<String, Vec<usize>>,
 }
 
 pub(super) struct EventProject {
-    /// `frpg.fev`
+    /// `frpg.fev`, with a lower case ending like in C#.
     pub name: String,
     data: Vec<u8>,
     parsed: Cached<FevFile>,
@@ -68,7 +69,7 @@ impl EventProjects {
             }
         }
         if !seen.is_empty() {
-            self.projects.push(EventProject { name: name.to_owned(), data, parsed: Cached::default() });
+            self.projects.push(EventProject { name: format!("{own}.fev"), data, parsed: Cached::default() });
         }
     }
 
@@ -78,13 +79,31 @@ impl EventProjects {
         projects.iter().map(|project| &self.projects[*project])
     }
 
+    /// All of them, by the first bank that has them: the first one with an event is the one that plays.
     pub fn all(&self) -> impl Iterator<Item = &EventProject> {
-        self.projects.iter()
+        let order: IndexSet<usize> = self.by_bank.values().flatten().copied().collect();
+        order.into_iter().map(|project| &self.projects[project])
     }
 }
 
 impl EventProject {
     pub fn read(&self) -> Result<&FevFile> {
         self.parsed.get_or_build(&|| Ok(()), || Ok(FevFile::read(&self.data)?))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn projects_come_by_their_first_bank() {
+        let project = |name: &str| EventProject { name: name.to_owned(), data: Vec::new(), parsed: Cached::default() };
+        // The first and the last one have a bank together
+        let found = EventProjects {
+            projects: ["a", "b", "c"].map(project).into(),
+            by_bank: IndexMap::from([("x".to_owned(), vec![0, 2]), ("y".to_owned(), vec![1, 2])]),
+        };
+        assert_eq!(found.all().map(|project| project.name.as_str()).collect::<Vec<_>>(), ["a", "c", "b"]);
     }
 }

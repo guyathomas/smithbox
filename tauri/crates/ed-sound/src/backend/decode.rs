@@ -95,6 +95,9 @@ pub struct Vgmstream {
     folder: PathBuf,
     /// The files written for it that may be needed again, the last used at the end. A bank is one file for all its sounds.
     files: Mutex<VecDeque<Arc<Slot>>>,
+    /// How many files were written, for their names. One that isn't kept any more may still be read when the same source is
+    /// written again.
+    written: AtomicU64,
 }
 
 struct Slot {
@@ -128,7 +131,7 @@ impl Vgmstream {
         static NEXT: AtomicU64 = AtomicU64::new(0);
         let own = format!("{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
         let folder = std::env::temp_dir().join("Smithbox").join("Sound").join(own);
-        Self { program, folder, files: Mutex::default() }
+        Self { program, folder, files: Mutex::default(), written: AtomicU64::new(0) }
     }
 
     /// The file with the data of a source. It stays as long as somebody has it.
@@ -150,8 +153,8 @@ impl Vgmstream {
         }
         let data = source.data.read()?;
         fs::create_dir_all(&self.folder).in_file(&self.folder)?;
-        let SourceKey { stamp, part } = source.key;
-        let written = Arc::new(TempFile(self.folder.join(format!("{stamp}-{part}.{}", source.extension))));
+        let number = self.written.fetch_add(1, Relaxed);
+        let written = Arc::new(TempFile(self.folder.join(format!("{number}.{}", source.extension))));
         fs::write(&written.0, &data).in_file(&written.0)?;
         Ok(file.insert(written).clone())
     }

@@ -69,6 +69,8 @@ pub struct Sounds {
     objects: IdBlocks<(usize, ObjectKind)>,
     edits: Edits,
     player: Arc<Player>,
+    /// Goes up whenever the user starts or stops a sound, so that a request that takes longer sees that it is out of date.
+    requests: u64,
     index_reader: IndexReader,
     /// The document that stands for the list of banks.
     list: DocId,
@@ -460,6 +462,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
             edits: Edits::default(),
             index_reader: IndexReader::new(host),
             player: Arc::new(player),
+            requests: 0,
             list,
             edits_doc,
             player_doc,

@@ -205,7 +205,7 @@ public sealed class ScriptSoundBackend : IFixtureGenerator
             Sounds = bank.Entries.Select(e => string.Join("|", e.Index, e.MediaId, e.DisplayName, e.SourceFile, e.SoundType, e.SoundId, e.Alias, e.InnerFile, e.IsNotAudio ? "" : e.Codec, e.SampleRate,
                 e.Channels, BitConverter.DoubleToInt64Bits(e.Seconds), e.SecondsApprox, e.LoopStart, e.LoopEnd, e.IsStreamed, e.StreamPath, e.SoundObjectCount, e.IsNotAudio, e.CanPlay,
                 e.CanPlay ? e.Source.Name : "", e.CanPlay ? e.Source.Extension : "", e.CanPlay ? e.Source.Subsong : 0, e.CanPlay ? Digest(e.Source.ReadBytes()) : "",
-                string.Join(",", e.PlayedBy.Select(p => p.Index).Order()))).ToArray(),
+                string.Join(",", e.PlayedBy.Select(p => p.Index)))).ToArray(),
             Events = bank.Events.Select(e => string.Join("|", e.Index, e.Id, e.DisplayName, e.NameSource, e.SoundType, e.SoundId, e.Alias, e.PlayActions, e.StopActions, e.OtherActions, e.ExternalTargets,
                 e.FromFev, e.LayerCount, e.LayersUnread, string.Join(",", e.SoundDefs), string.Join(",", e.Entries.Select(s => s.Index)))).ToArray(),
             Exported = plans

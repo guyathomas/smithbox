@@ -47,10 +47,32 @@ files, and the files that a save writes, byte for byte.
 - An event project in a binder that can't be read is left out alone. In C# those after it are missing, too.
 - The length of a sound that plays comes from the header that the decoder writes first.
 - A sound in Elden Ring that is in a bank twice under one number is the first one, as in the rest of the program.
-- An export makes names that Windows allows on every system, and writes a WAV file under another name until it is complete.
-- After a save the steps before it are gone, since undoing one would bring back what the file no longer has.
+- An export leaves out the characters that Windows doesn't allow on every system (names such as `NUL` stay, as in C#), and writes
+  a WAV file under another name until it is complete.
 - If the audio device disappears, the sound goes on with the system's next one, three times at most.
 - If the game's copy of a bank can't be read, its sounds have no colour. In C# all of them are "added".
+- A Dark Souls II binder with two `.fsb` files of one name: each sound comes from its own file. C# plays those of the first one
+  from the second.
+- A Wwise bank opens although one number is in its list of sounds twice, or a sound is partly outside the file. C# refuses the
+  whole bank.
+- C# takes a project's own sounds for those of an `sd` archive when the name of the project's folder begins with `sd`.
+- The low channel of a sound with six is left out on a device that has none.
+
+As in C#: after a save the steps before it are gone, since undoing one would bring back what the file no longer has. An edit
+made while a save runs stays, but can't be undone after it.
+
+## Known gaps
+
+All of them are small. How they were found is in [sound-backend-check.md](sound-backend-check.md).
+
+- A decoder that writes nothing isn't ended when the user stops the sound, only when it writes or ends. C# ends the process at
+  once. It only matters if vgmstream hangs on a damaged file.
+- The files for the decoder (`<temp>/Smithbox/Sound/<process>-<n>`) stay when the program ends while a sound is being
+  decoded, or crashes. Nothing clears old ones.
+- On a Linux device that has nothing but a very large buffer, a pause, a seek or another volume is heard only after the buffer.
+- When the device is lost, what it had already got is skipped on the next one.
+- `sound/play` and `sound/overview` look whether the decoder is there, and unloading the editor removes up to eight temporary files,
+  while they hold the project's lock.
 
 ## Needed to ship it (core-updater-release)
 

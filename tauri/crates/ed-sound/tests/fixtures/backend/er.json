@@ -77,7 +77,7 @@
       "InProject": true,
       "Sounds": [
         "0|15243803|c325008100_01|cs_c3250\\c325008100_01.wav|c|325008100|Loud Roar||PCM|32000|1|4581421828931458171|True|-1|-1|False||1|False|True|/cs_main.bnk#15243803|wem|0|254:1421924109|1,2",
-        "1|900|900||||||PCM|48000|2|4569832565890358095|True|-1|-1|False||1|False|True|/cs_main.bnk#900|wem|0|174:3583869113|0,2",
+        "1|900|900||||||PCM|48000|2|4569832565890358095|True|-1|-1|False||1|False|True|/cs_main.bnk#900|wem|0|174:3583869113|2,0",
         "2|1003515668|Aster_Normal|cs_smain\\Aster_Normal.wav|||||Vorbis|0|0|0|False|-1|-1|True|/wem/10/1003515668.wem|1|False|True|/wem/10/1003515668.wem|wem|0|1494:2069368283|2",
         "3|901|901||||||Opus|24000|1|4602678819172646912|False|-1|-1|False||1|False|True|/cs_main.bnk#901|wem|0|294:4284988193|",
         "4|902|902||||||PCM|48000|2|4569832565890358095|True|-1|-1|False||0|False|True|/cs_main.bnk#902|wem|0|174:3583869113|"
@@ -270,7 +270,7 @@
         "InProject": true,
         "Sounds": [
           "0|15243803|c325008100_01|cs_c3250\\c325008100_01.wav|c|325008100|Loud Roar||Vorbis|48000|2|4611686018427387904|False|-1|-1|False||1|False|True|/cs_main.bnk#15243803|wem|0|394:2373020429|1,2",
-          "1|900|900||||||PCM|48000|2|4569832565890358095|True|-1|-1|False||1|False|True|/cs_main.bnk#900|wem|0|174:3583869113|0,2",
+          "1|900|900||||||PCM|48000|2|4569832565890358095|True|-1|-1|False||1|False|True|/cs_main.bnk#900|wem|0|174:3583869113|2,0",
           "2|1003515668|Aster_Normal|cs_smain\\Aster_Normal.wav|||||Vorbis|44100|1|4607182418800017408|False|-1|-1|True|/wem/10/1003515668.wem|1|False|True|/wem/10/1003515668.wem|wem|0|994:1302757748|2",
           "3|901|901||||||Opus|24000|1|4602678819172646912|False|-1|-1|False||1|False|True|/cs_main.bnk#901|wem|0|294:4284988193|",
           "4|902|902||||||PCM|48000|2|4569832565890358095|True|-1|-1|False||0|False|True|/cs_main.bnk#902|wem|0|174:3583869113|"
@@ -432,7 +432,7 @@
         "InProject": true,
         "Sounds": [
           "0|15243803|c325008100_01|cs_c3250\\c325008100_01.wav|c|325008100|Loud Roar||Vorbis|48000|2|4611686018427387904|False|-1|-1|False||1|False|True|/cs_main.bnk#15243803|wem|0|394:2373020429|1,2",
-          "1|900|900||||||PCM|48000|2|4569832565890358095|True|-1|-1|False||1|False|True|/cs_main.bnk#900|wem|0|174:3583869113|0,2",
+          "1|900|900||||||PCM|48000|2|4569832565890358095|True|-1|-1|False||1|False|True|/cs_main.bnk#900|wem|0|174:3583869113|2,0",
           "2|1003515668|Aster_Normal|cs_smain\\Aster_Normal.wav|||||Vorbis|0|0|0|False|-1|-1|True|/wem/10/1003515668.wem|1|False|True|/wem/10/1003515668.wem|wem|0|994:1302757748|2",
           "3|901|901||||||Opus|24000|1|4602678819172646912|False|-1|-1|False||1|False|True|/cs_main.bnk#901|wem|0|294:4284988193|",
           "4|902|902||||||PCM|48000|2|4569832565890358095|True|-1|-1|False||0|False|True|/cs_main.bnk#902|wem|0|174:3583869113|"
