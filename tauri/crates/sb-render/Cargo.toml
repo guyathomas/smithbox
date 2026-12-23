@@ -1,0 +1,25 @@
+[package]
+name = "sb-render"
+description = "The 3D view: draws maps and models with wgpu into textures, without a window"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-core.workspace = true
+parking_lot.workspace = true
+pollster = "1"
+thiserror.workspace = true
+tracing.workspace = true
+
+[dependencies.wgpu]
+version = "31"
+default-features = false
+# Vulkan as in the C# program, and what each system has besides. No OpenGL: it lacks the texture tables
+features = ["std", "vulkan", "dx12", "metal", "wgsl", "naga-ir"]
+
+[dev-dependencies]
+bytemuck = { version = "1.25", features = ["derive"] }
+log = "0.4"
+png = "0.18"
