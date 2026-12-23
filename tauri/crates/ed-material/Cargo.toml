@@ -1,0 +1,28 @@
+[package]
+name = "ed-material"
+description = "The Material Editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-edit.workspace = true
+sb-core.workspace = true
+sb-assets = { path = "../sb-assets" }
+sb-containers.workspace = true
+sb-fields.workspace = true
+sb-io.workspace = true
+sb-params.workspace = true
+sb-texture = { path = "../sb-texture" }
+chrono.workspace = true
+indexmap.workspace = true
+parking_lot.workspace = true
+rayon = "1.10"
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
