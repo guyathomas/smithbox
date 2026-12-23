@@ -796,7 +796,9 @@ impl ToolSource for OddTools {
         });
         let progress = Tool::reads("progress", "", "").runs(|call| {
             call.progress("a", Some(0.5));
-            call.progress("b", None);
+            for text in ["b", "b", "c"] {
+                call.progress(text, None);
+            }
             Ok(json!({}))
         });
         let panics = Tool::reads("panics", "", "").runs(|call| -> ToolResult<Value> { panic!("{}", call.text("why")) });
@@ -857,8 +859,10 @@ fn what_tools_can_answer() {
     let steps: Vec<_> = reply.messages.iter().filter(|message| message["method"] == "notifications/progress").collect();
     let step = |index: usize| steps[index]["params"].clone();
     assert_eq!(step(0), json!({ "progressToken": "p", "progress": 0.5, "total": 1.0, "message": "a" }));
-    assert_eq!(step(1), json!({ "progressToken": "p", "progress": 0.0, "message": "b" }));
-    assert_eq!((steps.len(), &reply.messages.last().unwrap()["id"]), (2, &json!(9)));
+    // Its steps, when it doesn't know how far it is, and none for a text that the client has
+    assert_eq!(step(1), json!({ "progressToken": "p", "progress": 1.0, "message": "b" }));
+    assert_eq!(step(2), json!({ "progressToken": "p", "progress": 2.0, "message": "c" }));
+    assert_eq!((steps.len(), &reply.messages.last().unwrap()["id"]), (3, &json!(9)));
 }
 
 /// An editor of a later package, with its data loaded.

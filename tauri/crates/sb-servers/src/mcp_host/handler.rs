@@ -160,16 +160,17 @@ impl Handler {
             tool.run(&call).map(Outcome::Done)
         });
         let mut work = std::pin::pin!(work);
+        let mut told = Told::default();
         let outcome = loop {
             tokio::select! {
                 biased;
-                Some(step) = steps.recv() => tell(&context, step).await,
+                Some(step) = steps.recv() => told.tell(&context, step).await,
                 outcome = &mut work => break outcome,
             }
         };
         // The tool can have ended between the two
         while let Ok(step) = steps.try_recv() {
-            tell(&context, step).await;
+            told.tell(&context, step).await;
         }
         match outcome {
             Some(Ok(Outcome::Refused(reason))) => CallToolResult::error(vec![ContentBlock::text(reason)]),
@@ -192,13 +193,32 @@ impl Handler {
     }
 }
 
-/// Only when the client asked for it.
-async fn tell(context: &RequestContext<RoleServer>, (message, done): Step) {
-    let Some(token) = context.meta.get_progress_token() else { return };
-    let step = ProgressNotificationParam::new(token, done.unwrap_or_default().into()).with_message(message);
-    let step = if done.is_some() { step.with_total(1.0) } else { step };
-    // The client went away. The tool finishes all the same
-    let _ = context.peer.notify_progress(step).await;
+/// What the client heard of a tool's progress.
+#[derive(Default)]
+struct Told {
+    last: Option<String>,
+    steps: u32,
+}
+
+impl Told {
+    /// Only when the client asked for it, and when there is something new. The protocol wants numbers that go up, so a tool
+    /// that doesn't know how far it is counts its steps.
+    async fn tell(&mut self, context: &RequestContext<RoleServer>, (message, done): Step) {
+        let Some(token) = context.meta.get_progress_token() else { return };
+        if self.last.as_ref() == Some(&message) {
+            return;
+        }
+        self.last = Some(message.clone());
+        let step = match done {
+            Some(done) => ProgressNotificationParam::new(token, done.into()).with_total(1.0),
+            None => {
+                self.steps += 1;
+                ProgressNotificationParam::new(token, self.steps.into())
+            }
+        };
+        // The client went away. The tool finishes all the same
+        let _ = context.peer.notify_progress(step.with_message(message)).await;
+    }
 }
 
 fn error(tool: &str, message: Option<&str>) -> CallToolResult {
