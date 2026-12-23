@@ -118,7 +118,7 @@ impl FieldType {
             Self::Quaternion => Quaternion::convert(value)?.into(),
             Self::Color => Color::convert(value)?.into(),
             Self::Enum(ty) => match whole(&value).and_then(|whole| i64::try_from(whole).ok()) {
-                Some(number) if ty.repr.contains(number) => EnumValue { ty: ty.clone(), value: number }.into(),
+                Some(number) if ty.accepts(number) => EnumValue { ty: ty.clone(), value: number }.into(),
                 _ => return Err(FieldError::mismatch(self, value)),
             },
             Self::Array(element, len) => {

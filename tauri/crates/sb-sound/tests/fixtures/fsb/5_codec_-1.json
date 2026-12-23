@@ -1,0 +1,20 @@
+{
+  "version": "FSB5",
+  "codec": "Codec -1",
+  "was_encrypted": false,
+  "samples": [
+    {
+      "name": "c107000000.wav",
+      "sample_rate": 4000,
+      "channels": 1,
+      "sample_count": 843255156,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "Codec -1",
+      "data_size": 16384,
+      "has_data": true,
+      "seconds": 4686483519472352100
+    }
+  ],
+  "bytes": 2902171911
+}

@@ -1,0 +1,20 @@
+{
+  "file": {
+    "strings": [],
+    "sound_defs": [],
+    "events": [],
+    "error": "No STRR or LGCY chunk",
+    "legacy": false,
+    "bank_names": [],
+    "events_for_bank": [
+      [],
+      []
+    ]
+  },
+  "bank_names": [
+    "frpg_c1070",
+    "frpg-c1080",
+    "sprj_c1020_eng"
+  ],
+  "strings": []
+}

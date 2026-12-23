@@ -1,0 +1,394 @@
+{
+  "Aliases": [
+    {
+      "ID": "c10",
+      "Name": "",
+      "Description": "Höhle",
+      "Tags": [
+        "one",
+        "zwei & drei"
+      ]
+    },
+    {
+      "ID": "C2",
+      "Name": "Zoë's \"C2\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "c1",
+      "Name": "Zoë's \"c1\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "m10_00_00_00",
+      "Name": "",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "m10_00_00_00_",
+      "Name": "Zoë's \"m10_00_00_00_\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": [
+        "one",
+        "zwei & drei"
+      ]
+    },
+    {
+      "ID": "m2_0",
+      "Name": "Zoë's \"m2_0\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "Höhle",
+      "Tags": []
+    },
+    {
+      "ID": "",
+      "Name": "",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "0011",
+      "Name": "Zoë's \"0011\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "9",
+      "Name": "Zoë's \"9\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": [
+        "one",
+        "zwei & drei"
+      ]
+    },
+    {
+      "ID": "10",
+      "Name": "",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "a_b",
+      "Name": "Zoë's \"a_b\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "Höhle",
+      "Tags": []
+    },
+    {
+      "ID": "aC",
+      "Name": "Zoë's \"aC\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "ab",
+      "Name": "",
+      "Description": "",
+      "Tags": [
+        "one",
+        "zwei & drei"
+      ]
+    },
+    {
+      "ID": "a-b",
+      "Name": "Zoë's \"a-b\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "é1",
+      "Name": "Zoë's \"é1\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "e2",
+      "Name": "",
+      "Description": "Höhle",
+      "Tags": []
+    },
+    {
+      "ID": "c003",
+      "Name": "Zoë's \"c003\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": [
+        "one",
+        "zwei & drei"
+      ]
+    },
+    {
+      "ID": "c01_2",
+      "Name": "Zoë's \"c01_2\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "99999999999999999999",
+      "Name": "",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "100000000000000000000",
+      "Name": "Zoë's \"100000000000000000000\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "日本",
+      "Name": "Zoë's \"日本\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "Höhle",
+      "Tags": [
+        "one",
+        "zwei & drei"
+      ]
+    },
+    {
+      "ID": "x 1",
+      "Name": "",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "x  1",
+      "Name": "Zoë's \"x  1\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "x12y3",
+      "Name": "Zoë's \"x12y3\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "x12Y2",
+      "Name": "",
+      "Description": "",
+      "Tags": [
+        "one",
+        "zwei & drei"
+      ]
+    },
+    {
+      "ID": "Z",
+      "Name": "Zoë's \"Z\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "Höhle",
+      "Tags": []
+    },
+    {
+      "ID": "_",
+      "Name": "Zoë's \"_\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "~",
+      "Name": "",
+      "Description": "",
+      "Tags": []
+    },
+    {
+      "ID": "123:7",
+      "Name": "Zoë's \"123:7\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": [
+        "one",
+        "zwei & drei"
+      ]
+    },
+    {
+      "ID": "123:2147483648",
+      "Name": "Zoë's \"123:2147483648\" <&> \\ / + ` \t \uD83D\uDE00",
+      "Description": "",
+      "Tags": []
+    }
+  ],
+  "Enums": [
+    {
+      "Key": "MY_ENUM",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Mine"
+        },
+        {
+          "Language": "日本語",
+          "Text": "列挙"
+        }
+      ],
+      "Options": [
+        {
+          "Key": "10",
+          "Names": [
+            {
+              "Language": "English",
+              "Text": "Is 10"
+            },
+            {
+              "Language": "Français",
+              "Text": "été"
+            }
+          ]
+        },
+        {
+          "Key": "-1",
+          "Names": [
+            {
+              "Language": "English",
+              "Text": "Is -1"
+            },
+            {
+              "Language": "Français",
+              "Text": "été"
+            }
+          ],
+          "Descriptions": [
+            {
+              "Language": "English",
+              "Text": "Less than <nothing>"
+            }
+          ]
+        },
+        {
+          "Key": "9",
+          "Names": [
+            {
+              "Language": "English",
+              "Text": "Is 9"
+            },
+            {
+              "Language": "Français",
+              "Text": "été"
+            }
+          ]
+        },
+        {
+          "Key": "+3",
+          "Names": [
+            {
+              "Language": "English",
+              "Text": "Is +3"
+            },
+            {
+              "Language": "Français",
+              "Text": "été"
+            }
+          ]
+        },
+        {
+          "Key": " 4 ",
+          "Names": [
+            {
+              "Language": "English",
+              "Text": "Is  4 "
+            },
+            {
+              "Language": "Français",
+              "Text": "été"
+            }
+          ]
+        },
+        {
+          "Key": "2147483647",
+          "Names": [
+            {
+              "Language": "English",
+              "Text": "Is 2147483647"
+            },
+            {
+              "Language": "Français",
+              "Text": "été"
+            }
+          ]
+        },
+        {
+          "Key": "0",
+          "Names": [
+            {
+              "Language": "English",
+              "Text": "Is 0"
+            },
+            {
+              "Language": "Français",
+              "Text": "été"
+            }
+          ]
+        },
+        {
+          "Key": "007",
+          "Names": [
+            {
+              "Language": "English",
+              "Text": "Is 007"
+            },
+            {
+              "Language": "Français",
+              "Text": "été"
+            }
+          ]
+        },
+        {
+          "Key": "-2147483648",
+          "Names": [
+            {
+              "Language": "English",
+              "Text": "Is -2147483648"
+            },
+            {
+              "Language": "Français",
+              "Text": "été"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Key": "WORDS",
+      "Names": [],
+      "Options": [
+        {
+          "Key": "b",
+          "Names": []
+        },
+        {
+          "Key": "A",
+          "Names": []
+        },
+        {
+          "Key": "a_1",
+          "Names": []
+        },
+        {
+          "Key": "B2",
+          "Names": []
+        },
+        {
+          "Key": "a",
+          "Names": []
+        },
+        {
+          "Key": "é",
+          "Names": []
+        },
+        {
+          "Key": "f",
+          "Names": []
+        },
+        {
+          "Key": "1.5",
+          "Names": []
+        },
+        {
+          "Key": "a-1",
+          "Names": []
+        },
+        {
+          "Key": "99999999999",
+          "Names": []
+        }
+      ]
+    }
+  ]
+}

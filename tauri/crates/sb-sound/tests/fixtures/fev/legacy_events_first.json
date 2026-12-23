@@ -1,0 +1,83 @@
+{
+  "file": {
+    "strings": [],
+    "sound_defs": [
+      {
+        "name": "/c",
+        "property_index": 0,
+        "waveforms": []
+      },
+      {
+        "name": "/b",
+        "property_index": 1,
+        "waveforms": [
+          {
+            "weight": 100,
+            "path": "plain",
+            "bank": -1,
+            "bank_name": "frpg_main",
+            "index": 3,
+            "length_ms": 66,
+            "file_stem": "plain"
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "name": "c107000000",
+        "offset": 8,
+        "layer_count": 1,
+        "first_layer_instances": 1,
+        "def_indices": [
+          0
+        ],
+        "layers_found": 1,
+        "partial": false,
+        "complete": true
+      },
+      {
+        "name": "other_name",
+        "offset": 199,
+        "layer_count": 2,
+        "first_layer_instances": 1,
+        "def_indices": [
+          1,
+          0
+        ],
+        "layers_found": 2,
+        "partial": false,
+        "complete": true
+      },
+      {
+        "name": "s123456789",
+        "offset": 631,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c1070000001",
+        "offset": 1014,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      }
+    ],
+    "error": null,
+    "legacy": true,
+    "bank_names": [],
+    "events_for_bank": [
+      [],
+      []
+    ]
+  },
+  "bank_names": [],
+  "strings": []
+}
