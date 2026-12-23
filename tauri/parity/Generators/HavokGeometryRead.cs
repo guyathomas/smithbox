@@ -5,6 +5,7 @@ using Havok.Files;
 using Havok.Formats;
 using Havok.Formats.Packfile;
 using Havok.Formats.Tagfile;
+using Havok.Reflection;
 using Havok.Shared;
 
 namespace Smithbox.Parity;
@@ -31,11 +32,14 @@ public sealed class HavokGeometryRead : IFixtureGenerator
             new[] { (0, 0, 0), (3, 17, 1), (300, 255, 1), (70000, 100, 0) }.Select(k =>
                 new { Bits = bits, Section = k.Item1, Primitive = k.Item2, Half = k.Item3, Key = CollisionGeometry.ShapeKey(bits, k.Item1, k.Item2, k.Item3) })));
 
+        WriteClasses();
+
         foreach (var (name, profile) in new[] { ("ds3", HavokProfile.DS3), ("sdt", HavokProfile.SDT), ("er", HavokProfile.ER), ("ac6", HavokProfile.AC6) })
         {
             Start(name, profile);
             for (var i = 0; i < 3; i++) WriteCollision($"collision/{name}_{i}", KnpRoot(i));
             WriteNavigation(name);
+            if (name is "ds3" or "er") WriteCollision($"collision/{name}_special", SpecialKnpRoot());
         }
 
         foreach (var (name, profile) in new[] { ("des", HavokProfile.DES), ("ds1", HavokProfile.DS1), ("ds2", HavokProfile.DS2), ("ds2s", HavokProfile.DS2S), ("ds1r", HavokProfile.DS1R) })
@@ -44,7 +48,30 @@ public sealed class HavokGeometryRead : IFixtureGenerator
             WriteCollision($"collision/{name}_map", MapRoot());
             WriteCollision($"collision/{name}_object", ObjectRoot(round: false));
             if (name is "des" or "ds2" or "ds2s") WriteCollision($"collision/{name}_round", ObjectRoot(round: true));
+            if (name == "ds2s") WriteCollision($"collision/{name}_special", SpecialHkpRoot());
         }
+    }
+
+    /// <summary>
+    /// For each game: the classes that CollisionGeometry has triangles for, whether a face tree at the root counts, and
+    /// whether query mediators do.
+    /// </summary>
+    private void WriteClasses()
+    {
+        HavokProfile[] profiles = [HavokProfile.DES, HavokProfile.DES_51, HavokProfile.DS1, HavokProfile.DS1R, HavokProfile.DS2, HavokProfile.DS2S, HavokProfile.BB,
+            HavokProfile.DS3, HavokProfile.SDT, HavokProfile.ER, HavokProfile.NR, HavokProfile.DB_NT, HavokProfile.DB, HavokProfile.AC6];
+        _fixtures.Json("classes.json", profiles.Select(profile =>
+        {
+            Start("", profile);
+            var classes = _set.Registry.Types.Where(t => t is { Type.IsAbstract: false, Kind: HavokType.TypeKind.Record });
+            var shapes = classes.Where(t => CollisionGeometry.AppendTriangles(t.Instantiate(), Matrix4x4.Identity, new List<Vector3>()));
+            return new
+            {
+                Shapes = shapes.Select(t => t.Identity).Order(StringComparer.Ordinal),
+                LooseTree = Has("hkcdStaticAabbTree") && (object)Root(New("hkcdStaticAabbTree")) is IHavokRootContainerEdit { LooseFaceTrees.Count: 1 },
+                Mediator = Has("hkaiStaticTreeNavMeshQueryMediator") && (object)New("hkaiStaticTreeNavMeshQueryMediator") is IHavokNavMeshQueryMediator,
+            };
+        }));
     }
 
     private void Start(string name, HavokProfile profile)
@@ -215,20 +242,7 @@ public sealed class HavokGeometryRead : IFixtureGenerator
             // Past the end, or so far that the index is negative, which fails
             if (variant == 1 && _random.Next(6) == 0) firstPacked = int.MinValue + 5;
             if (variant == 1 && _random.Next(6) == 0) first += 9;
-            if (_profile.Sdk >= HavokSdk.Hk2018)
-            {
-                section.m_firstPackedVertexIndex = (uint)firstPacked;
-                section.m_numPackedVertices = (byte)packed;
-                section.m_firstSharedVertexIndex = (uint)_random.Next(20);
-                section.m_firstPrimitiveIndex = (uint)first;
-                section.m_numPrimitives = (byte)count;
-            }
-            else
-            {
-                section.m_firstPackedVertex = (uint)firstPacked;
-                section.m_sharedVertices.m_data = (uint)(_random.Next(20) << 8 | packed);
-                section.m_primitives.m_data = (uint)(first << 8 | count);
-            }
+            FillSection(section, firstPacked, packed, _random.Next(20), first, count);
 
             for (var p = 0; p < count; p++)
             {
@@ -242,6 +256,93 @@ public sealed class HavokGeometryRead : IFixtureGenerator
                 indices.CopyTo(Add(tree.m_primitives).m_indices, 0);
             }
         }
+        return shape;
+    }
+
+    private void FillSection(dynamic section, int firstPacked, int packed, int firstShared, int first, int count)
+    {
+        if (_profile.Sdk >= HavokSdk.Hk2018)
+        {
+            section.m_firstPackedVertexIndex = (uint)firstPacked;
+            section.m_numPackedVertices = (byte)packed;
+            section.m_firstSharedVertexIndex = (uint)firstShared;
+            section.m_firstPrimitiveIndex = (uint)first;
+            section.m_numPrimitives = (byte)count;
+        }
+        else
+        {
+            section.m_firstPackedVertex = (uint)firstPacked;
+            section.m_sharedVertices.m_data = (uint)(firstShared << 8 | packed);
+            section.m_primitives.m_data = (uint)(first << 8 | count);
+        }
+    }
+
+    /// <summary>What the random files leave out.</summary>
+    private dynamic SpecialKnpRoot()
+    {
+        var system = New("hknpPhysicsSystemData");
+        void AddBody(object shape, Quaternion orientation)
+        {
+            var body = Add(system.m_bodyCinfos);
+            body.m_shape = (dynamic)shape;
+            body.m_position = Point();
+            body.m_orientation = orientation;
+        }
+
+        // Many vertices, and vertices of one kind only
+        AddBody(SpecialMesh(210, 60), Rotation());
+        AddBody(SpecialMesh(20, 0), Rotation());
+        // A rotation so small that it counts as none
+        AddBody(SpecialMesh(0, 40), new Quaternion(7e-4f, 0, 0, 0));
+        var compound = New("hknpCompoundShape");
+        PlaceWithPadding(compound.m_instances.m_elements, Polygons(0));
+        AddBody(compound, Rotation());
+        if (_profile.Sdk >= HavokSdk.Hk2018)
+        {
+            var mesh = New("hknpCompressedMeshShape");
+            PlaceWithPadding(mesh.m_externShapes, Polygons(0));
+            AddBody(mesh, Rotation());
+        }
+        return Root(system);
+    }
+
+    /// <summary>With numbers in the whole fourth column.</summary>
+    private void PlaceWithPadding(dynamic list, dynamic shape)
+    {
+        Place(list, shape, clean: false);
+        list[0].m_transform = WithPadding(list[0].m_transform);
+    }
+
+    private static Matrix4x4 WithPadding(Matrix4x4 m)
+    {
+        (m.M14, m.M24, m.M34, m.M44) = (0.5f, -2, 3, 1);
+        return m;
+    }
+
+    private dynamic SpecialMesh(int packed, int shared)
+    {
+        var shape = New("hknpCompressedMeshShape");
+        var data = New("hknpCompressedMeshShapeData");
+        shape.m_data = data;
+        var tree = data.m_meshTree;
+        tree.m_bitsPerKey = 17;
+        tree.m_domain.m_min = new Vector4(-9, -8, -7, 1);
+        tree.m_domain.m_max = new Vector4(5, 6, 7, 1);
+        for (var i = 0; i < packed; i++) tree.m_packedVertices.Add((uint)_random.NextInt64(1L << 32));
+        for (var i = 0; i < shared; i++)
+        {
+            tree.m_sharedVertices.Add((ulong)_random.NextInt64(long.MinValue, long.MaxValue));
+            tree.m_sharedVerticesIndex.Add((ushort)i);
+        }
+        // Convex pieces of three points, which is taken for a triangle, and of four
+        if (shared > 0) (tree.m_sharedVerticesIndex[0], tree.m_sharedVerticesIndex[2]) = ((ushort)(3 << 8), (ushort)(4 << 8));
+
+        // The third is a marker, which is skipped though it has all its vertices in the first mesh
+        byte[][] primitives = [[1, 2, 3, 3], [4, 5, 6, 7], [0xDE, 0xAD, 0xDE, 0xAD], [0, 1, 1, 1], [2, 1, 1, 1], [230, 209, 8, 8]];
+        var section = Add(tree.m_sections);
+        for (var i = 0; i < 6; i++) section.m_codecParms[i] = i < 3 ? Real() : Real(0.01f);
+        FillSection(section, 0, packed, 0, 0, primitives.Length);
+        foreach (var indices in primitives) indices.CopyTo(Add(tree.m_primitives).m_indices, 0);
         return shape;
     }
 
@@ -310,6 +411,17 @@ public sealed class HavokGeometryRead : IFixtureGenerator
     {
         var body = RigidBody(Mopp(MeshStorage()));
         return Root(body, MeshStorage(), RigidBody(Sphere()));
+    }
+
+    /// <summary>Bodies next to a mesh without triangles, and padding in a transform shape.</summary>
+    private dynamic SpecialHkpRoot()
+    {
+        var empty = New("hkpStorageExtendedMeshShape");
+        Add(empty.m_meshstorage).m_vertices.Add(Point());
+        var transform = New("hkpTransformShape");
+        transform.m_childShape.m_childShape = Box();
+        transform.m_transform = WithPadding(Transform());
+        return Root(empty, RigidBody(Box()), RigidBody(transform));
     }
 
     /// <summary>Primitive shapes only: their round ones use the C runtime's sine, so they are compared less strictly.</summary>

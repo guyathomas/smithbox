@@ -2,11 +2,11 @@
 
 use std::path::PathBuf;
 
-use sb_havok::{profile, HavokDocument, HavokProfile, ObjectGraph, ObjectId};
+use sb_havok::{profile, HavokDocument, HavokProfile, ObjectGraph, ObjectId, Record};
 use sb_hkgeom::collision::{self, BodyRef};
 use sb_hkgeom::nav::{self, edge_flags, user_edge_direction, ClearanceCache, DirectedGraph, FaceTree, NavMesh};
 use sb_hkgeom::{hull, shapes};
-use sb_io::{Vector3, Vector4};
+use sb_io::{Matrix4x4, Vector3, Vector4};
 use serde_json::{json, Value};
 
 fn fixture(name: &str) -> Vec<u8> {
@@ -38,16 +38,36 @@ impl Values<'_> {
     }
 }
 
-const FILES: [(&str, &HavokProfile); 25] = [
+/// In the order of classes.json.
+const PROFILES: [&HavokProfile; 14] = [
+    &profile::DES,
+    &profile::DES_51,
+    &profile::DS1,
+    &profile::DS1R,
+    &profile::DS2,
+    &profile::DS2S,
+    &profile::BB,
+    &profile::DS3,
+    &profile::SDT,
+    &profile::ER,
+    &profile::NR,
+    &profile::DB_NT,
+    &profile::DB,
+    &profile::AC6,
+];
+
+const FILES: [(&str, &HavokProfile); 28] = [
     ("ds3_0", &profile::DS3),
     ("ds3_1", &profile::DS3),
     ("ds3_2", &profile::DS3),
+    ("ds3_special", &profile::DS3),
     ("sdt_0", &profile::SDT),
     ("sdt_1", &profile::SDT),
     ("sdt_2", &profile::SDT),
     ("er_0", &profile::ER),
     ("er_1", &profile::ER),
     ("er_2", &profile::ER),
+    ("er_special", &profile::ER),
     ("ac6_0", &profile::AC6),
     ("ac6_1", &profile::AC6),
     ("ac6_2", &profile::AC6),
@@ -62,6 +82,7 @@ const FILES: [(&str, &HavokProfile); 25] = [
     ("ds2s_map", &profile::DS2S),
     ("ds2s_object", &profile::DS2S),
     ("ds2s_round", &profile::DS2S),
+    ("ds2s_special", &profile::DS2S),
     ("ds1r_map", &profile::DS1R),
     ("ds1r_object", &profile::DS1R),
 ];
@@ -131,6 +152,56 @@ fn collision_matches() {
             }
         }
         assert!(expected.0.is_empty(), "{name}: the fixture has more than was compared");
+    }
+}
+
+/// Every game has the classes and fields the views look for, whether the other fixtures have a file of it or not.
+#[test]
+fn classes_match() {
+    let classes: Vec<Value> = serde_json::from_slice(&fixture("classes.json")).unwrap();
+    assert_eq!(classes.len(), PROFILES.len());
+    for (game, expected) in PROFILES.iter().zip(classes) {
+        let mut graph = ObjectGraph::new(game.registry());
+        let mut shapes = Vec::new();
+        for ty in game.registry().types() {
+            let Ok(id) = graph.create(&ty.to_string()) else { continue };
+            if collision::append_triangles(&graph, id, &Matrix4x4::IDENTITY, &mut Vec::new()).unwrap() {
+                shapes.push(ty.to_string());
+            }
+            let is = |identity: &str| graph[id].ty().is_a(identity);
+            if is("hkaiNavMesh") {
+                NavMesh::read(&graph, id).unwrap().write(&mut graph, id).unwrap();
+            } else if is("hkaiNavMeshClearanceCache") {
+                ClearanceCache::read(&graph, id).unwrap().write(&mut graph, id).unwrap();
+            } else if is("hkaiDirectedGraphExplicitCost") {
+                DirectedGraph::read(&graph, id).unwrap().write(&mut graph, id).unwrap();
+            } else if is("hkcdStaticAabbTree") {
+                assert!(FaceTree::read(&graph, id).unwrap().is_none());
+            }
+        }
+        shapes.sort();
+        assert_eq!(expected["Shapes"], json!(shapes), "{}", game.game);
+
+        // A file of a face tree and a query mediator
+        let mut graph = ObjectGraph::new(game.registry());
+        let root = graph.create("hkRootLevelContainer").unwrap();
+        for (identity, view) in
+            [("hkcdStaticAabbTree", "LooseTree"), ("hkaiStaticTreeNavMeshQueryMediator", "Mediator")]
+        {
+            let Ok(id) = graph.create(identity) else {
+                assert_eq!(expected[view], false, "{}: {view}", game.game);
+                continue;
+            };
+            let mut variant = graph.new_record("hkRootLevelContainer::NamedVariant").unwrap();
+            variant.set("variant", id).unwrap();
+            graph[root].list_mut::<Record>("namedVariants").unwrap().push(variant);
+            let found = if view == "Mediator" {
+                nav::query_mediators(&graph)
+            } else {
+                nav::loose_face_trees(&graph, root).unwrap()
+            };
+            assert_eq!(expected[view], !found.is_empty(), "{}: {view}", game.game);
+        }
     }
 }
 
@@ -431,9 +502,9 @@ fn endless_shapes_are_an_error() {
     for _ in 0..8 {
         let mut child = graph.new_record("hkpListShapeChildInfo").unwrap();
         child.set("shape", list).unwrap();
-        graph[list].list_mut::<sb_havok::Record>("childInfo").unwrap().push(child);
+        graph[list].list_mut::<Record>("childInfo").unwrap().push(child);
     }
-    let result = collision::append_triangles(graph, list, &sb_io::Matrix4x4::IDENTITY, &mut Vec::new());
+    let result = collision::append_triangles(graph, list, &Matrix4x4::IDENTITY, &mut Vec::new());
     assert!(result.is_err());
 }
 
