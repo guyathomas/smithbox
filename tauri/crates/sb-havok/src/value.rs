@@ -26,6 +26,9 @@ pub enum Value {
     /// file whose strings were shared keeps sharing exactly those.
     String(Option<Arc<str>>),
     Pointer(Option<ObjectId>),
+    /// What a pointer to something other than an object points at (AC6's ACL-compressed animations have one to an
+    /// array). Files that hold any can be read, but not written: the C# library can't either.
+    PointedValues(Box<Items>),
     Vector4(Vector4),
     Quaternion(Quaternion),
     /// Rows. The fourth column is padding, but is kept.
@@ -292,6 +295,7 @@ impl Value {
             Self::Float(_) | Self::Double(_) => "a float",
             Self::String(_) => "a string",
             Self::Pointer(_) => "a pointer",
+            Self::PointedValues(_) => "a pointer to values that aren't objects",
             Self::Vector4(_) => "a vector",
             Self::Quaternion(_) => "a quaternion",
             Self::Matrix3(_) | Self::Matrix4(_) => "a matrix",

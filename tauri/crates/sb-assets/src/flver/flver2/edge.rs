@@ -106,6 +106,11 @@ impl EdgeIndexGroup {
         })
     }
 
+    /// The number of vertices in the buffers.
+    pub fn vertex_count(&self) -> i64 {
+        self.index_buffers.iter().map(|b| i64::from(b.spu_config_info.num_vertexes)).sum()
+    }
+
     pub fn read_vertex_buffers(&self, br: &mut Reader, start: i64) -> Result<Vec<EdgeVertexBuffer>> {
         let read = |buffer: &EdgeIndexBuffer| {
             br.at(start + i64::from(buffer.edge_vertex_buffer_offset), |br| {

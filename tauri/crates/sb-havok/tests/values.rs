@@ -133,3 +133,20 @@ fn games_of_one_sdk_have_different_fields() {
     assert!(file::has_field(binding(&profile::DES), "m_floatTrackToFloatSlotIndices"));
     assert!(!file::has_field(binding(&profile::DES_51), "floatTrackToFloatSlotIndices"));
 }
+
+/// AC6's ACL-compressed animations point at an array instead of an object. C# reads such a file, but can't write it.
+#[test]
+fn pointers_to_arrays_can_be_read() {
+    let data = std::fs::read("tests/fixtures/pointer_to_array.hkx").unwrap();
+    let document = HavokDocument::read(&data, &profile::AC6, None).unwrap();
+    let mut found = 0;
+    for (_, object) in document.objects.iter() {
+        if let Some(Value::PointedValues(items)) = object.get("pSerializedCompressedTracks") {
+            assert_eq!(items.len(), 1);
+            found += 1;
+        }
+    }
+    assert_eq!(found, 1);
+    let error = document.write().unwrap_err().to_string();
+    assert!(error.contains("a pointer to values that aren't objects"), "{error}");
+}

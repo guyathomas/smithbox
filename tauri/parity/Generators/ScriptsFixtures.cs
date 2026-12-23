@@ -732,6 +732,10 @@ public sealed class ScriptsFixtures : IFixtureGenerator
                     SetField(header, "DesImportsByte", (byte)(header.ImportsHKX ? 0x8C : 0));
                     SetField(header, "DesLeftoverBytes", (ushort)0xEEEF);
                 }
+                // C# takes the next animation's body for parameters of a last event without groups after it. The Rust
+                // tests cover what it should be
+                if (format == TAE.TAEFormat.DES && animation.EventGroups.Count == 0)
+                    animation.Events.Clear();
             }
             Save($"tae/{name}_odd", odd, TaeValues);
 
