@@ -14,14 +14,14 @@ mod scene;
 mod tables;
 
 use std::net::TcpListener;
+use std::env;
 use std::path::Path;
 use std::sync::Arc;
-use std::{env, thread};
 
 use sb_contract::{Host, Registry, Shared};
 use sb_core::app_host::{crash, log};
 use tauri::webview::{PermissionKind, PermissionResponse};
-use tauri::{App, WebviewUrl, WebviewWindowBuilder};
+use tauri::{App, DynRuntime, WebviewUrl, WebviewWindowBuilder};
 
 const PAGE: &str = "frame-speed.html";
 /// As in the program (`src/window.rs`)
@@ -71,11 +71,11 @@ fn show(host: &Arc<Host>) {
         .manage(page)
         .invoke_handler(tauri::generate_handler![page::call, page::bytes, page::events])
         .setup(|app| {
-            window(app, "main", PAGE, BROWSER_ARGS)?.maximized(true).build()?;
+            window(app, "main", PAGE, BROWSER_ARGS).maximized(true).build()?;
             // Two web views with other arguments can't share a folder
             let folder = env::temp_dir().join("smithbox-frame-speed");
-            let strict = window(app, "strict", &format!("{PAGE}#strict"), STRICT_ARGS)?;
-            if let Err(error) = strict.visible(false).data_directory(folder).build() {
+            let strict = window(app, "strict", &format!("{PAGE}#strict"), STRICT_ARGS).visible(false);
+            if let Err(error) = strict.data_directory(folder).build() {
                 eprintln!("The second window can't be opened: {error}");
             }
             Ok(())
@@ -88,4 +88,25 @@ fn show(host: &Arc<Host>) {
         })
         .run(tauri::generate_context!("examples/frame_speed/tauri.conf.json"))
         .expect("the window can be opened");
+}
+
+fn window<'a>(app: &'a App, label: &str, page: &str, browser_args: &str) -> WebviewWindowBuilder<'a, DynRuntime, App> {
+    WebviewWindowBuilder::new(app, label, WebviewUrl::App(page.into()))
+        .title("Smithbox - speed of the 3D view")
+        .inner_size(1600.0, 900.0)
+        .additional_browser_args(browser_args)
+        .on_permission_request(|_, kind| match kind {
+            PermissionKind::Other => PermissionResponse::Allow,
+            _ => PermissionResponse::Default,
+        })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bindings() {
+        sb_contract::assert_bindings("app/frame-speed", commands::register);
+    }
 }

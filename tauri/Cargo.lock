@@ -73,6 +73,7 @@ dependencies = [
  "parking_lot",
  "sb-contract",
  "sb-core",
+ "sb-render",
  "sb-settings",
  "serde",
  "serde_json",
@@ -82,6 +83,7 @@ dependencies = [
  "tauri-runtime-wry",
  "tokio",
  "tracing",
+ "ts-rs",
  "webview2-com",
  "windows",
 ]
@@ -1690,6 +1692,7 @@ dependencies = [
  "sb-core",
  "sb-edit",
  "sb-project",
+ "sb-render",
  "sb-settings",
  "serde",
  "serde_json",

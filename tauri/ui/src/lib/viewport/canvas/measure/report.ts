@@ -1,0 +1,62 @@
+import type { Opened, TableSpeed } from '../../../../bindings/app/frame-speed'
+import type { Result, Setup } from './measure'
+
+export interface Report {
+  opened: Opened
+  refresh: number
+  results: (Result | { setup: Setup; error: string })[]
+  tables: TableSpeed[]
+  strict: string | null
+  /** The window was hidden for a time, so the numbers are too low. */
+  wasHidden: boolean
+}
+
+const short = (value: number) => (value < 10 ? value.toFixed(1) : value.toFixed(0))
+
+export const heads = ['fps', 'delay', 'slowest', 'gap', 'draw', 'card', 'paint'] as const
+
+export function numbers(result: Result): string[] {
+  const { fps, latency, latencySlow, gap, draw, wait, paint } = result
+  return [fps, latency, latencySlow, gap, draw, wait, paint].map(short)
+}
+
+export function nameOf({ name, planes, ahead }: Setup): string {
+  return `${name}, ${planes ? 'planes' : 'RGBA'}, ${ahead} ahead`
+}
+
+/** At 1080p: 45 new pictures a second (tauri/docs/map-renderer.md §1.3). */
+export function isFastEnough({ results, refresh }: Report): boolean {
+  const best = results.flatMap((result) => ('fps' in result && result.setup.name === '1080p' ? [result.fps] : []))
+  // A screen can be slower than that
+  return Math.max(0, ...best) >= Math.min(45, refresh * 0.9)
+}
+
+export function write(report: Report): string {
+  const { opened, refresh, results, tables, strict, wasHidden } = report
+  const line = (name: string, cells: string[]) => name.padEnd(48) + cells.map((cell) => cell.padStart(9)).join('')
+  return [
+    'Smithbox: speed of the 3D view',
+    '',
+    `Program   ${opened.version}`,
+    `Card      ${opened.card}`,
+    `Features  ${opened.features.join(', ')}`,
+    `Browser   ${navigator.userAgent}`,
+    `Screen    ${screen.width} x ${screen.height} at ${devicePixelRatio}, ${refresh.toFixed(0)} Hz`,
+    `Scene     ${opened.objects} objects, ${opened.triangles} triangles`,
+    `Socket with the browser's checks of the local network: ${strict ?? 'no answer'}`,
+    ...(wasHidden ? ['The window was hidden for a time, so the numbers are too low.'] : []),
+    '',
+    `Fast enough (45 fps at 1080p): ${isFastEnough(report) ? 'yes' : 'NO'}`,
+    '',
+    line('Pictures, times in ms', [...heads]),
+    ...results.map((result) =>
+      line(nameOf(result.setup), 'error' in result ? [`  ${result.error}`] : numbers(result)),
+    ),
+    '',
+    line('Tables of textures, times in ms', ['make', '1 pass', '8 passes']),
+    ...tables.map((table) =>
+      line(`${table.textures} textures`, [table.make, table.onePass, table.eightPasses].map((time) => time.toFixed(2))),
+    ),
+    '',
+  ].join('\r\n')
+}

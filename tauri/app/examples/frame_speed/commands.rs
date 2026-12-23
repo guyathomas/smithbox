@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::scene::{self, Stones};
-use crate::tables::{self, TableSpeed};
+use crate::tables;
 
 pub fn register(r: &mut Registry) {
     r.app_query("frame-speed/open", open);

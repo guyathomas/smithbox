@@ -25,7 +25,7 @@ const GAP: f32 = 3.0;
 
 pub struct Stones {
     gpu: Arc<Gpu>,
-    pipeline: Arc<wgpu::RenderPipeline>,
+    pipeline: wgpu::RenderPipeline,
     camera_buffer: wgpu::Buffer,
     camera_group: wgpu::BindGroup,
     stone_layout: wgpu::BindGroupLayout,
