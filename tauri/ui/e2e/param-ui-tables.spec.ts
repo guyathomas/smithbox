@@ -248,6 +248,8 @@ test('the groups of a table param', async ({ page }) => {
 test('a name that is not saved is asked about', async ({ page }) => {
   test.setTimeout(60_000)
   await stop()
+  // The settings of the test before are written once a second, so its last ones can be missing
+  rmSync(join(folder, 'data/Configuration'), { recursive: true, force: true })
   await page.goto(await start())
   await page.getByText('Prosthetics').first().dblclick()
   await page.locator('[data-rail=param]').click({ timeout: 60_000 })
