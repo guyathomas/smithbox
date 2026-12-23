@@ -90,7 +90,7 @@ pub fn replace_regulation(project: &mut Project, params: IndexMap<String, Arc<Pa
 
     // The fields of the copied rows can be somewhere else now
     project.parts.remove::<Clipboard>();
-    ParamViews::deselect(project, &removed_rows);
+    ParamViews::deselect_ids(project, &removed_rows);
     if !gone.is_empty() {
         let gone: Vec<_> = gone.into_iter().map(|(_, doc)| doc.id).collect();
         close(project, gone.iter().copied())?;
@@ -155,13 +155,14 @@ fn close(project: &mut Project, docs: impl IntoIterator<Item = DocId>) -> Result
     docs.into_iter().try_for_each(|doc| project.close_doc(doc).map(drop))
 }
 
-/// The rows of the project's params that the new ones don't have.
-fn removed_rows(project: &Project, docs: &IndexMap<String, ParamDoc>) -> Vec<u32> {
-    let Ok(banks) = project.parts.get::<ParamBanks>() else { return Vec::new() };
+/// The rows of the project's params that the new ones don't have, with their IDs.
+fn removed_rows(project: &Project, docs: &IndexMap<String, ParamDoc>) -> HashMap<u32, i32> {
+    let Ok(banks) = project.parts.get::<ParamBanks>() else { return HashMap::new() };
     let removed = docs.iter().filter_map(|(key, doc)| {
         let old = banks.primary.docs.get(key)?;
         let kept: HashSet<_> = doc.rows().iter().collect();
-        Some(old.rows().iter().filter(|row| !kept.contains(row)).copied().collect::<Vec<_>>())
+        let old = old.rows().iter().zip(old.param().rows()).map(|(row, data)| (*row, data.id));
+        Some(old.filter(|(row, _)| !kept.contains(row)).collect::<Vec<_>>())
     });
     removed.flatten().collect()
 }

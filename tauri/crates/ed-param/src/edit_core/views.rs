@@ -369,14 +369,18 @@ impl ParamViews {
     /// Rows that were removed can't stay selected, whatever view has them. Actions that remove rows call it with what
     /// [`DocEdit::remove`](crate::bank::DocEdit::remove) returned.
     pub fn deselect(project: &mut Project, removed: &[(usize, u32, DetachedRow)]) {
-        let ids: HashMap<_, _> = removed.iter().map(|(_, row, data)| (*row, data.id)).collect();
+        Self::deselect_ids(project, &removed.iter().map(|(_, row, data)| (*row, data.id)).collect());
+    }
+
+    /// [`deselect`](Self::deselect) for rows and the IDs they had.
+    pub(crate) fn deselect_ids(project: &mut Project, ids: &HashMap<u32, i32>) {
         let Ok(views) = project.parts.get_mut::<Self>() else { return };
         let mut changed = Vec::new();
         for (number, view) in (0..).zip(&mut views.views) {
             let Some(view) = view else { continue };
             let shown = view.param;
             for (doc, state) in &mut view.states {
-                if state.remove(&ids) && Some(*doc) == shown {
+                if state.remove(ids) && Some(*doc) == shown {
                     changed.push(number);
                 }
             }
