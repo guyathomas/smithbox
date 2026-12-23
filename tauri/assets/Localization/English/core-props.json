@@ -1,0 +1,30 @@
+{
+  "Entries": [
+    { "Key": "PROPS_Invalid_Value", "Text": "\"{0}\" isn't a value for this field." },
+    { "Key": "PROPS_Invalid_Integer", "Text": "\"{0}\" isn't a whole number from {1} to {2}." },
+    { "Key": "PROPS_Invalid_Number", "Text": "\"{0}\" isn't a number that fits in this field." },
+    { "Key": "PROPS_Invalid_Bool", "Text": "\"{0}\" is neither True nor False." },
+    { "Key": "PROPS_Invalid_Option", "Text": "\"{0}\" isn't one of the options, nor a number that fits in this field." },
+    { "Key": "PROPS_Invalid_Bytes", "Text": "\"{0}\" isn't a list of bytes in hexadecimal, such as 00 FF 1A." },
+    { "Key": "PROPS_Invalid_Bytes_Count", "Text": "\"{0}\" isn't {1} bytes in hexadecimal, such as 00 FF 1A." },
+    { "Key": "PROPS_Read_Only", "Text": "This field can't be edited." },
+    { "Key": "PROPS_Fixed_Length", "Text": "Entries can't be added to or removed from this list." },
+    { "Key": "PROPS_No_Field", "Text": "There is no field {0} any more." },
+    { "Key": "PROPS_No_Vanilla", "Text": "The game's own data has nothing to go back to here." },
+    { "Key": "PROPS_Bytes", "Text": "{0} bytes" },
+    { "Key": "PROPS_Value", "Text": "Value" },
+    { "Key": "PROPS_Field", "Text": "Field" },
+    { "Key": "PROPS_Nothing_Selected", "Text": "Nothing is selected." },
+    { "Key": "PROPS_Gone", "Text": "What was selected isn't there any more." },
+    { "Key": "PROPS_Empty", "Text": "There are no fields to show." },
+    { "Key": "PROPS_Open", "Text": "Show what is inside {0}" },
+    { "Key": "PROPS_Close", "Text": "Hide what is inside {0}" },
+    { "Key": "PROPS_Flags", "Text": "Choose the flags" },
+    { "Key": "PROPS_Flags_Mixed", "Text": "The selected objects have different values. Type a number to give all of them the same one." },
+    { "Key": "PROPS_Copy_Value", "Text": "Copy Value" },
+    { "Key": "PROPS_Copy_Name", "Text": "Copy Name" },
+    { "Key": "PROPS_Copy_Path", "Text": "Copy Path" },
+    { "Key": "PROPS_Revert", "Text": "Reset to Vanilla" },
+    { "Key": "PROPS_Unknown_Part", "Text": "This version of the program has nothing to show \"{0}\" with." }
+  ]
+}

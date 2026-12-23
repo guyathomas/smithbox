@@ -1,0 +1,9 @@
+{
+  "Entries": [
+    { "Key": "PARAM_FieldWindow_Col_Compared", "Text": "Row {0}" },
+    { "Key": "PARAM_FieldWindow_Context_Action_Pin_Up", "Text": "Move Pin Up" },
+    { "Key": "PARAM_FieldWindow_Context_Action_Pin_Down", "Text": "Move Pin Down" },
+    { "Key": "PARAM_FieldWindow_Options", "Text": "Options" },
+    { "Key": "PARAM_FieldWindow_Search_Label", "Text": "Search the fields" }
+  ]
+}

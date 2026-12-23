@@ -1,0 +1,20 @@
+{
+  "Entries": [
+    { "Key": "PARAM_SE_Error_Unknown_Command", "Text": "there is no search command named \"{0}\"" },
+    { "Key": "PARAM_SE_Error_Not_A_Number", "Text": "\"{0}\" isn't a number" },
+    { "Key": "PARAM_SE_Error_Not_Numeric", "Text": "the field \"{0}\" doesn't hold a number: {1}" },
+    { "Key": "PARAM_SE_Error_Too_Deep", "Text": "there are too many searches inside of each other" },
+    { "Key": "PARAM_SE_Error_No_Texts", "Text": "searching the game's texts isn't possible yet" },
+    { "Key": "PARAM_SE_Error_No_Modified_Filter", "Text": "the Modified Filter isn't there yet" },
+    { "Key": "PARAM_SE_Pattern_Trailing_Backslash", "Text": "the pattern ends with a \\, which needs a character behind it" },
+    { "Key": "PARAM_SE_Pattern_Parentheses", "Text": "the pattern has a ( or ) without the other one. Write \\( or \\) to search for one" },
+    { "Key": "PARAM_SE_Pattern_Class", "Text": "the pattern has a [ without its ]. Write \\[ to search for one" },
+    { "Key": "PARAM_SE_Pattern_Quantifier", "Text": "in the pattern, *, + and ? need something in front of them that they repeat. Write \\*, \\+ or \\? to search for one" },
+    { "Key": "PARAM_SE_Pattern_Range", "Text": "the pattern has a range whose end comes before its start" },
+    { "Key": "PARAM_SE_Pattern_Escape", "Text": "\"{0}\" means nothing in a pattern. Write \\\\ to search for a \\" },
+    { "Key": "PARAM_SE_Pattern_Group", "Text": "\"{0}\" means nothing in a pattern. Write \\( to search for a (" },
+    { "Key": "PARAM_SE_Pattern_Unsupported", "Text": "\"{0}\" can't be used in a pattern here" },
+    { "Key": "PARAM_SE_Pattern_Too_Slow", "Text": "the pattern takes too long. Make it simpler, with fewer * and + inside of each other" },
+    { "Key": "PARAM_SE_Pattern_Other", "Text": "the pattern can't be used: {0}" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "PinnedParams": [
+    "NpcParam"
+  ],
+  "PinnedRows": {
+    "NpcParam": [
+      1,
+      2
+    ],
+    "Bullet": []
+  },
+  "PinnedFields": {
+    "NpcParam": [
+      "hp"
+    ]
+  },
+  "DirectMergeSources": [],
+  "DirectMergeOutputPath": "",
+  "ProjectGUID": "0f8fad5b-d9cb-469f-a165-70867728950e",
+  "ProjectName": "Old",
+  "ProjectPath": "",
+  "DataPath": "C:\\Game",
+  "ProjectType": 5,
+  "ImportedParamRowNames": false,
+  "AutoSelect": false,
+  "FolderTag": "",
+  "EnableExternalMaterialData": true,
+  "EnableMapEditor": true,
+  "EnableModelEditor": true,
+  "EnableTextEditor": true,
+  "EnableParamEditor": true,
+  "EnableGparamEditor": true,
+  "EnableMaterialEditor": true,
+  "EnableTextureViewer": true,
+  "EnableFileBrowser": true,
+  "EnableHavokEditor": true,
+  "EnableFxEditor": true,
+  "EnableCutsceneEditor": true,
+  "EnableAnimationEditor": true,
+  "EnableProjectileEditor": true,
+  "EnableFaceGenEditor": true,
+  "EnableBehaviorEditor": true,
+  "EnableEmevdEditor": true,
+  "EnableEsdEditor": true,
+  "EnableLuaEditor": true,
+  "EnableSoundEditor": true,
+  "EnableTimeActEditor": true
+}

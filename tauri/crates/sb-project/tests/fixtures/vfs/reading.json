@@ -1,0 +1,433 @@
+{
+  "Game": {
+    "Data1.bdt": "424446342064617461000000000000004461746131000000000000000000000044435800000100000000001800000024000000440000004C44435300000000250000002D4443500044464C54000000200900000000000000000000000000000000010100444341000000000878DA2BC94855284ECC4D5548492C49D45148CECF2D284A2D2E4E4D51C8CC532829CF57284FAC2C0600FE3F0D9800000000000000756E6B6E6F776E",
+    "Data1.bhd": "42484435FF00000001000000A800000002000000200000000400000073616C74010000003000000002000000580000005AC2529D050000001000000000000000000000000000000000000000000000000500000000000000932BE1D07900000020000000000000000000000000000000000000000000000079000000000000002D919CDF07000000A000000000000000000000000000000000000000000000000700000000000000",
+    "Data2.bdt": "4244463420646174610000000000000044617461320000000000000000000000446174613220706172616D000000000073616D65",
+    "Data2.bhd": "42484435FF00000001000000A800000002000000200000000400000073616C74020000003000000001000000800000005AC2529D0500000010000000000000000000000000000000000000000000000005000000000000008015F42E0B0000002000000000000000000000000000000000000000000000000B0000000000000013449647040000003000000000000000000000000000000000000000000000000400000000000000",
+    "param/gameparam/gameparam.parambnd.dcx": "6C6F6F736520706172616D",
+    "regulation.bin": "6C6F6F736520726567756C6174696F6E"
+  },
+  "Project": {
+    ".smithbox/Project/x.json": "7B7D",
+    "chr/c1000.chrbnd.dcx": "44435800000100000000001800000024000000240000002C44435300000000250000002D4443500044464C54000000200900000000000000000000000000000000010100444341000000000878DA2BC94855284ECC4D5548492C49D45148CECF2D284A2D2E4E4D51C8CC532829CF57284FAC2C0600FE3F0D98",
+    "chr/c1000.texbnd.dcx": "73616D65",
+    "chr/new.bin": "6E6577",
+    "regulation.bin": "6D6F6420726567756C6174696F6E"
+  },
+  "Cases": [
+    {
+      "PreferLoose": false,
+      "Files": [
+        {
+          "Path": "/chr/c1000.anibnd.dcx",
+          "Merged": "4461746131",
+          "Vanilla": "4461746131",
+          "Project": null,
+          "GameFolder": null,
+          "Archives": "4461746131",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/chr/c1000.chrbnd.dcx",
+          "Merged": "44435800000100000000001800000024000000240000002C44435300000000250000002D4443500044464C54000000200900000000000000000000000000000000010100444341000000000878DA2BC94855284ECC4D5548492C49D45148CECF2D284A2D2E4E4D51C8CC532829CF57284FAC2C0600FE3F0D98",
+          "Vanilla": "44435800000100000000001800000024000000440000004C44435300000000250000002D4443500044464C54000000200900000000000000000000000000000000010100444341000000000878DA2BC94855284ECC4D5548492C49D45148CECF2D284A2D2E4E4D51C8CC532829CF57284FAC2C0600FE3F0D98",
+          "Project": "44435800000100000000001800000024000000240000002C44435300000000250000002D4443500044464C54000000200900000000000000000000000000000000010100444341000000000878DA2BC94855284ECC4D5548492C49D45148CECF2D284A2D2E4E4D51C8CC532829CF57284FAC2C0600FE3F0D98",
+          "GameFolder": null,
+          "Archives": "44435800000100000000001800000024000000440000004C44435300000000250000002D4443500044464C54000000200900000000000000000000000000000000010100444341000000000878DA2BC94855284ECC4D5548492C49D45148CECF2D284A2D2E4E4D51C8CC532829CF57284FAC2C0600FE3F0D98",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/param/gameparam/gameparam.parambnd.dcx",
+          "Merged": "446174613220706172616D",
+          "Vanilla": "446174613220706172616D",
+          "Project": null,
+          "GameFolder": "6C6F6F736520706172616D",
+          "Archives": "446174613220706172616D",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/unknown/file.bin",
+          "Merged": "756E6B6E6F776E",
+          "Vanilla": "756E6B6E6F776E",
+          "Project": null,
+          "GameFolder": null,
+          "Archives": "756E6B6E6F776E",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/chr/c1000.texbnd.dcx",
+          "Merged": "73616D65",
+          "Vanilla": "73616D65",
+          "Project": "73616D65",
+          "GameFolder": null,
+          "Archives": "73616D65",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/chr/new.bin",
+          "Merged": "6E6577",
+          "Vanilla": null,
+          "Project": "6E6577",
+          "GameFolder": null,
+          "Archives": null,
+          "Status": "Added"
+        },
+        {
+          "Path": "regulation.bin",
+          "Merged": "6D6F6420726567756C6174696F6E",
+          "Vanilla": "6C6F6F736520726567756C6174696F6E",
+          "Project": "6D6F6420726567756C6174696F6E",
+          "GameFolder": "6C6F6F736520726567756C6174696F6E",
+          "Archives": null,
+          "Status": "Modified"
+        },
+        {
+          "Path": "\\Chr\\C1000.ANIBND.dcx",
+          "Merged": "4461746131",
+          "Vanilla": "4461746131",
+          "Project": null,
+          "GameFolder": null,
+          "Archives": "4461746131",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/chr//c1000.anibnd.dcx/",
+          "Merged": "4461746131",
+          "Vanilla": "4461746131",
+          "Project": null,
+          "GameFolder": null,
+          "Archives": "4461746131",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/missing.bin",
+          "Merged": null,
+          "Vanilla": null,
+          "Project": null,
+          "GameFolder": null,
+          "Archives": null,
+          "Status": "None"
+        },
+        {
+          "Path": "/chr",
+          "Merged": null,
+          "Vanilla": null,
+          "Project": null,
+          "GameFolder": null,
+          "Archives": null,
+          "Status": "None"
+        }
+      ],
+      "Folders": [
+        {
+          "Path": "/",
+          "Merged": {
+            "Folders": [
+              ".smithbox",
+              "chr",
+              "param"
+            ],
+            "Files": [
+              "Data1.bdt",
+              "Data1.bhd",
+              "Data2.bdt",
+              "Data2.bhd",
+              "regulation.bin"
+            ]
+          },
+          "Vanilla": {
+            "Folders": [
+              "chr",
+              "param"
+            ],
+            "Files": [
+              "Data1.bdt",
+              "Data1.bhd",
+              "Data2.bdt",
+              "Data2.bhd",
+              "regulation.bin"
+            ]
+          }
+        },
+        {
+          "Path": "/chr",
+          "Merged": {
+            "Folders": [],
+            "Files": [
+              "c1000.anibnd.dcx",
+              "c1000.chrbnd.dcx",
+              "c1000.texbnd.dcx",
+              "new.bin"
+            ]
+          },
+          "Vanilla": {
+            "Folders": [],
+            "Files": [
+              "c1000.anibnd.dcx",
+              "c1000.chrbnd.dcx"
+            ]
+          }
+        },
+        {
+          "Path": "/param",
+          "Merged": {
+            "Folders": [
+              "gameparam"
+            ],
+            "Files": []
+          },
+          "Vanilla": {
+            "Folders": [
+              "gameparam"
+            ],
+            "Files": []
+          }
+        },
+        {
+          "Path": "/param/gameparam",
+          "Merged": {
+            "Folders": [],
+            "Files": [
+              "gameparam.parambnd.dcx"
+            ]
+          },
+          "Vanilla": {
+            "Folders": [],
+            "Files": [
+              "gameparam.parambnd.dcx"
+            ]
+          }
+        },
+        {
+          "Path": "/missing",
+          "Merged": {
+            "Folders": [],
+            "Files": []
+          },
+          "Vanilla": {
+            "Folders": [],
+            "Files": []
+          }
+        },
+        {
+          "Path": "/unknown",
+          "Merged": {
+            "Folders": [],
+            "Files": []
+          },
+          "Vanilla": {
+            "Folders": [],
+            "Files": []
+          }
+        }
+      ]
+    },
+    {
+      "PreferLoose": true,
+      "Files": [
+        {
+          "Path": "/chr/c1000.anibnd.dcx",
+          "Merged": "4461746131",
+          "Vanilla": "4461746131",
+          "Project": null,
+          "GameFolder": null,
+          "Archives": "4461746131",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/chr/c1000.chrbnd.dcx",
+          "Merged": "44435800000100000000001800000024000000240000002C44435300000000250000002D4443500044464C54000000200900000000000000000000000000000000010100444341000000000878DA2BC94855284ECC4D5548492C49D45148CECF2D284A2D2E4E4D51C8CC532829CF57284FAC2C0600FE3F0D98",
+          "Vanilla": "44435800000100000000001800000024000000440000004C44435300000000250000002D4443500044464C54000000200900000000000000000000000000000000010100444341000000000878DA2BC94855284ECC4D5548492C49D45148CECF2D284A2D2E4E4D51C8CC532829CF57284FAC2C0600FE3F0D98",
+          "Project": "44435800000100000000001800000024000000240000002C44435300000000250000002D4443500044464C54000000200900000000000000000000000000000000010100444341000000000878DA2BC94855284ECC4D5548492C49D45148CECF2D284A2D2E4E4D51C8CC532829CF57284FAC2C0600FE3F0D98",
+          "GameFolder": null,
+          "Archives": "44435800000100000000001800000024000000440000004C44435300000000250000002D4443500044464C54000000200900000000000000000000000000000000010100444341000000000878DA2BC94855284ECC4D5548492C49D45148CECF2D284A2D2E4E4D51C8CC532829CF57284FAC2C0600FE3F0D98",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/param/gameparam/gameparam.parambnd.dcx",
+          "Merged": "6C6F6F736520706172616D",
+          "Vanilla": "446174613220706172616D",
+          "Project": null,
+          "GameFolder": "6C6F6F736520706172616D",
+          "Archives": "446174613220706172616D",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/unknown/file.bin",
+          "Merged": "756E6B6E6F776E",
+          "Vanilla": "756E6B6E6F776E",
+          "Project": null,
+          "GameFolder": null,
+          "Archives": "756E6B6E6F776E",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/chr/c1000.texbnd.dcx",
+          "Merged": "73616D65",
+          "Vanilla": "73616D65",
+          "Project": "73616D65",
+          "GameFolder": null,
+          "Archives": "73616D65",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/chr/new.bin",
+          "Merged": "6E6577",
+          "Vanilla": null,
+          "Project": "6E6577",
+          "GameFolder": null,
+          "Archives": null,
+          "Status": "Added"
+        },
+        {
+          "Path": "regulation.bin",
+          "Merged": "6D6F6420726567756C6174696F6E",
+          "Vanilla": "6C6F6F736520726567756C6174696F6E",
+          "Project": "6D6F6420726567756C6174696F6E",
+          "GameFolder": "6C6F6F736520726567756C6174696F6E",
+          "Archives": null,
+          "Status": "Modified"
+        },
+        {
+          "Path": "\\Chr\\C1000.ANIBND.dcx",
+          "Merged": "4461746131",
+          "Vanilla": "4461746131",
+          "Project": null,
+          "GameFolder": null,
+          "Archives": "4461746131",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/chr//c1000.anibnd.dcx/",
+          "Merged": "4461746131",
+          "Vanilla": "4461746131",
+          "Project": null,
+          "GameFolder": null,
+          "Archives": "4461746131",
+          "Status": "Unchanged"
+        },
+        {
+          "Path": "/missing.bin",
+          "Merged": null,
+          "Vanilla": null,
+          "Project": null,
+          "GameFolder": null,
+          "Archives": null,
+          "Status": "None"
+        },
+        {
+          "Path": "/chr",
+          "Merged": null,
+          "Vanilla": null,
+          "Project": null,
+          "GameFolder": null,
+          "Archives": null,
+          "Status": "None"
+        }
+      ],
+      "Folders": [
+        {
+          "Path": "/",
+          "Merged": {
+            "Folders": [
+              ".smithbox",
+              "chr",
+              "param"
+            ],
+            "Files": [
+              "Data1.bdt",
+              "Data1.bhd",
+              "Data2.bdt",
+              "Data2.bhd",
+              "regulation.bin"
+            ]
+          },
+          "Vanilla": {
+            "Folders": [
+              "chr",
+              "param"
+            ],
+            "Files": [
+              "Data1.bdt",
+              "Data1.bhd",
+              "Data2.bdt",
+              "Data2.bhd",
+              "regulation.bin"
+            ]
+          }
+        },
+        {
+          "Path": "/chr",
+          "Merged": {
+            "Folders": [],
+            "Files": [
+              "c1000.anibnd.dcx",
+              "c1000.chrbnd.dcx",
+              "c1000.texbnd.dcx",
+              "new.bin"
+            ]
+          },
+          "Vanilla": {
+            "Folders": [],
+            "Files": [
+              "c1000.anibnd.dcx",
+              "c1000.chrbnd.dcx"
+            ]
+          }
+        },
+        {
+          "Path": "/param",
+          "Merged": {
+            "Folders": [
+              "gameparam"
+            ],
+            "Files": []
+          },
+          "Vanilla": {
+            "Folders": [
+              "gameparam"
+            ],
+            "Files": []
+          }
+        },
+        {
+          "Path": "/param/gameparam",
+          "Merged": {
+            "Folders": [],
+            "Files": [
+              "gameparam.parambnd.dcx"
+            ]
+          },
+          "Vanilla": {
+            "Folders": [],
+            "Files": [
+              "gameparam.parambnd.dcx"
+            ]
+          }
+        },
+        {
+          "Path": "/missing",
+          "Merged": {
+            "Folders": [],
+            "Files": []
+          },
+          "Vanilla": {
+            "Folders": [],
+            "Files": []
+          }
+        },
+        {
+          "Path": "/unknown",
+          "Merged": {
+            "Folders": [],
+            "Files": []
+          },
+          "Vanilla": {
+            "Folders": [],
+            "Files": []
+          }
+        }
+      ]
+    }
+  ]
+}

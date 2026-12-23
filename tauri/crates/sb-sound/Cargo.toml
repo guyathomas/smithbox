@@ -11,7 +11,7 @@ sb-io.workspace = true
 # Names are shared between a table and what refers to them (Arc)
 serde = { workspace = true, features = ["rc"] }
 regex = "1"
-indexmap = { version = "2", features = ["serde"] }
+indexmap.workspace = true
 
 [dev-dependencies]
 serde_json.workspace = true

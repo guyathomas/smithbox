@@ -1,0 +1,100 @@
+{
+  "Entries": {
+    "Viewport_Enable_Viewport_Movement": [
+      {
+        "Key": 2,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Viewport_Picking_Action": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Viewport_Gizmo_Interaction_Action": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Box_Drag_Start": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Box_Drag_End": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Display_Viewport_Context_Menu": [
+      {
+        "Key": 3,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Select_Map_In_World_Map": [
+      {
+        "Key": 2,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_World_Map_Drag_Start": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_World_Map_Drag_End": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Map_Information_Paint": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Map_Information_Pick": [
+      {
+        "Key": 2,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Map_Information_Pan": [
+      {
+        "Key": 1,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ]
+  }
+}

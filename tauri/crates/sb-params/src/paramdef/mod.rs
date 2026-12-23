@@ -5,7 +5,7 @@ mod field;
 mod xml;
 
 pub use field::{DefType, EditFlags, Field};
-pub use xml::CURRENT_XML_VERSION;
+pub use xml::{xml_text, CURRENT_XML_VERSION};
 
 use crate::param_util::{bit_limit, is_array_type, is_bit_type, value_size};
 use sb_io::{Error, Reader, Result, SoulsFile, Writer};
