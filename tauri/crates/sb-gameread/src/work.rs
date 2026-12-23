@@ -13,9 +13,9 @@ impl Work {
     /// What even an empty file may need.
     pub const LEAST: i64 = 1 << 22;
 
-    /// For a file of this many bytes. An undamaged one needs less than one read for each byte.
+    /// For a file of this many bytes. An undamaged one needs one read for each byte at most.
     pub fn new(length: usize) -> Self {
-        Self { left: Cell::new(Self::LEAST + 16 * length as i64) }
+        Self { left: Cell::new(Self::LEAST + 8 * length as i64) }
     }
 
     /// Before this many values are read.

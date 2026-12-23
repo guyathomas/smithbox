@@ -506,8 +506,8 @@ impl<'a, 'r> Model<'a, 'r> {
             return Ok(None);
         }
 
-        self.file.count(count as usize)?;
         let indices = self.file.span(data + at, length)?;
+        self.file.count(count as usize)?;
         // The restart marker splits strips
         Ok(if bytes == 2 {
             let indices = indices.as_chunks().0.iter().map(|index| u16::from_le_bytes(*index));
@@ -858,11 +858,12 @@ mod tests {
         data[mesh + 0x28..][..4].copy_from_slice(&0xFFFF_u32.to_le_bytes());
         data[mesh + 0x2C..][..4].copy_from_slice(&end.to_le_bytes());
 
+        let mut check = |work| Model::open(GameFile::new(&data, work), &mut report).unwrap().unwrap().check();
         let work = Work::new(data.len());
-        let mut check = || Model::open(GameFile::new(&data, &work), &mut report).unwrap().unwrap().check();
-        assert_eq!(check(), Ok(()));
+        assert_eq!(check(&work), Ok(()));
         // As if the buffer had a million vertices, which would take a while here
+        let work = Work::new(data.len());
         work.take(Work::LEAST).unwrap();
-        assert!(matches!(check(), Err(ReadError::Failed(_))));
+        assert!(matches!(check(&work), Err(ReadError::Failed(_))));
     }
 }

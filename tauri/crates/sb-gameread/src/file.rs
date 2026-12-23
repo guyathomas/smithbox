@@ -52,7 +52,8 @@ impl<'a> GameFile<'a> {
         Self { data, ..self }
     }
 
-    /// Before this many values are looked at without a call for each.
+    /// Before this many values are looked at without a call for each. They must be in the file, or a damaged number ends the
+    /// check when the game would crash.
     pub fn count(self, values: usize) -> Result<(), ReadError> {
         self.work.take(values as i64)
     }

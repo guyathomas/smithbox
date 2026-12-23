@@ -518,11 +518,16 @@ fn the_page_is_told_of_a_file_that_is_held_again() {
     world.find("blocked", &[FATAL]);
     world.save("blocked", b"new");
     world.wait_for_event();
-    let answer = world.save_these(world.held()).unwrap();
-    assert_eq!(answer["held"], json!(["blocked"]));
-    assert_eq!(answer, world.saves());
-    // Once when the check listed it as written, and once when it couldn't be
-    until(|| world.told().len() == 2);
+    // Once when the check listed it as written, and once when it couldn't be. It is told of both at once if the first is late
+    until(|| {
+        world.events.lock().clear();
+        let (mut answer, mut saves) = (world.save_these(world.held()).unwrap(), world.saves());
+        assert_eq!(answer["held"], json!(["blocked"]));
+        assert!(answer["version"].take().as_u64() <= saves["version"].take().as_u64());
+        assert_eq!(answer, saves);
+        thread::sleep(Duration::from_millis(20));
+        world.told().len() == 2
+    });
 }
 
 /// The first check of a file that is written anyway lists it with its problems. The next one may do nothing.
