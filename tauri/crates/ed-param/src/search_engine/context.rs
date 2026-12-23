@@ -10,6 +10,7 @@ use sb_settings::{Localization, Settings};
 use super::pattern::{Clock, Pattern, PatternError};
 use crate::assets::ParamAssets;
 use crate::bank::{ParamBanks, ParamDoc};
+use crate::edit_core::{ParamField, ParamViews};
 
 /// The variables of mass edit (`newvar`), in the order they were made. Their values are a whole number (`I32`), a number
 /// (`F64`) or a text.
@@ -35,13 +36,13 @@ pub struct SearchContext<'a> {
 
 impl<'a> SearchContext<'a> {
     /// `NotFound` when there is no such view.
-    pub fn new(project: &'a Project, _view: u32) -> Result<Self> {
+    pub fn new(project: &'a Project, view: u32) -> Result<Self> {
         Ok(Self {
             banks: project.parts.get()?,
             assets: project.parts.get()?,
             texts: project.shared.get(),
             language: project.shared.get::<Settings>().param_editor.ParamEditor_Annotation_Language.clone(),
-            selected: Vec::new(),
+            selected: project.parts.get::<ParamViews>()?.get(view)?.rows().to_vec(),
             variables: project.parts.get().ok(),
             clock: Clock::default(),
             depth: AtomicU32::new(0),
@@ -102,7 +103,15 @@ impl<'a> RowRef<'a> {
         self.index.map(|index| self.doc.row_uid(index))
     }
 
-    pub fn value(&self, column: &Column) -> Result<Value> {
+    pub fn value(&self, field: &ParamField) -> Result<Value> {
+        Ok(match field {
+            ParamField::Id => Value::I32(self.id),
+            ParamField::Name => Value::Text(self.name.unwrap_or_default().to_owned()),
+            ParamField::Column(column) => self.column_value(column)?,
+        })
+    }
+
+    pub(super) fn column_value(&self, column: &Column) -> Result<Value> {
         Ok(column.read(self.data, self.doc.param().big_endian)?)
     }
 

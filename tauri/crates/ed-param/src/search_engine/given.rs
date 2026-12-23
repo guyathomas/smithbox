@@ -1,12 +1,13 @@
 //! Rows that the user chose before: `selection` and `clipboard`, with a row search behind `&&`
 //! (`ParamAndRowSearchEngine.cs`, `MultiStageSearchEngine.cs`).
 
-use sb_contract::Result;
+use sb_contract::{Project, Result};
 
 use super::context::{RowRef, SearchContext};
 use super::language::{self, handles, Command, Condition, Given, Outcome, Test};
 use super::rows::RowSearch;
-use crate::bank::ParamDoc;
+use crate::bank::{ParamBanks, ParamDoc};
+use crate::edit_core::{Clipboard, ParamViews};
 
 pub(super) const COMMANDS: &[Command] = &[
     Command::new("selection", &[], "PARAM_PARSE_Selection_TT"),
@@ -27,6 +28,25 @@ pub struct GivenRows<'a> {
     /// The param of the project that they are in or were copied from.
     pub doc: &'a ParamDoc,
     pub rows: Vec<RowRef<'a>>,
+}
+
+impl<'a> GivenRows<'a> {
+    /// The selection of a view.
+    pub fn selected(project: &'a Project, view: u32) -> Result<Option<Self>> {
+        let view = project.parts.get::<ParamViews>()?.get(view)?;
+        let doc = view.param().and_then(|param| project.parts.get::<ParamBanks>().ok()?.doc(param));
+        Ok(doc.map(|doc| {
+            let rows = view.rows().iter().filter_map(|row| RowRef::new(doc, doc.index(*row)?)).collect();
+            Self { doc, rows }
+        }))
+    }
+
+    /// What was copied last.
+    pub fn copied(project: &'a Project) -> Option<Self> {
+        let clipboard = project.parts.get::<Clipboard>().ok()?;
+        let doc = project.parts.get::<ParamBanks>().ok()?.doc(clipboard.param?)?;
+        Some(Self { doc, rows: clipboard.rows.iter().map(|row| RowRef::copied(doc, row)).collect() })
+    }
 }
 
 impl GivenRowSearch {

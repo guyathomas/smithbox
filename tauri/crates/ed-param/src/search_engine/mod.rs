@@ -39,7 +39,7 @@ mod vars;
 use sb_contract::Registry;
 
 pub use context::{RowRef, SearchContext, Variables};
-pub use fields::{FieldSearch, PreparedFields, SearchField};
+pub use fields::{FieldSearch, PreparedFields};
 pub use given::{GivenRowSearch, GivenRows};
 pub use help::{help, CommandHelp, SearchKind};
 pub use params::ParamSearch;

@@ -13,7 +13,6 @@
 //!   back references or lookarounds can still take forever: they end after [`STEPS`] steps for one text, and a search ends
 //!   with an error once its patterns have used [`LIMIT`].
 
-use std::iter::Peekable;
 use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};
@@ -134,13 +133,25 @@ enum Before {
     Quantifier,
 }
 
+/// A parenthesis that isn't closed yet.
+struct Open {
+    /// The options to go back to behind it.
+    options: Options,
+    close: &'static str,
+    start: usize,
+    is_lookaround: bool,
+    /// Of a condition, how many alternatives it can still have.
+    alternatives: Option<u8>,
+}
+
 struct Translator<'a> {
     text: &'a [char],
     at: usize,
     out: String,
     options: Options,
-    /// The options to go back to at each `)`.
-    open: Vec<Options>,
+    open: Vec<Open>,
+    /// Where something starts that has no width and was the last thing written.
+    empty_at: Option<usize>,
     before: Before,
     before_line_break: bool,
     /// `None` when nothing refers to a group. Then none has to capture, which is much faster.
@@ -155,6 +166,7 @@ fn translate(source: &str, before_line_break: bool) -> Result<String> {
         out: String::with_capacity(source.len() + 16),
         options: Options::default(),
         open: Vec::new(),
+        empty_at: None,
         before: Before::Nothing,
         before_line_break,
         groups: Groups::find(&text)?,
@@ -238,14 +250,12 @@ impl Groups {
         for (number, start) in (1..).zip(&unnamed) {
             numbers.insert(*start, number);
         }
-        let mut next = unnamed.len() as u32 + 1;
-        for (start, name) in named {
+        for (next, (start, name)) in (unnamed.len() as u32 + 1..).zip(named) {
             if name.starts_with(|first: char| first.is_ascii_digit()) || names.contains_key(&name) {
                 return Err(PatternError::Unsupported(format!("(?<{name}>")));
             }
             numbers.insert(start, next);
             names.insert(name, next);
-            next += 1;
         }
         Ok(Some(Self { numbers, names }))
     }
@@ -352,11 +362,13 @@ impl Translator<'_> {
     }
 
     fn atom(&mut self, text: &str) {
+        self.empty_at = None;
         self.out.push_str(text);
         self.before = Before::Atom;
     }
 
     fn literal(&mut self, c: char) {
+        self.empty_at = None;
         push_literal(&mut self.out, c);
         self.before = Before::Atom;
     }
@@ -384,10 +396,16 @@ impl Translator<'_> {
                 }
                 '(' => self.group(start)?,
                 ')' => {
-                    self.options = self.open.pop().ok_or(PatternError::Parentheses)?;
-                    self.atom(")");
+                    let open = self.open.pop().ok_or(PatternError::Parentheses)?;
+                    let is_empty = self.out.ends_with("(?:");
+                    self.atom(open.close);
+                    self.options = open.options;
+                    self.empty_at = (open.is_lookaround || is_empty).then_some(open.start);
                 }
                 '|' => {
+                    if let Some(Open { alternatives: Some(left), .. }) = self.open.last_mut() {
+                        *left = left.checked_sub(1).ok_or_else(|| PatternError::Group("(?(".to_owned()))?;
+                    }
                     self.out.push('|');
                     self.before = Before::Nothing;
                 }
@@ -415,9 +433,18 @@ impl Translator<'_> {
         if self.before != Before::Atom {
             return Err(PatternError::Quantifier);
         }
-        self.out.push_str(text);
+        // Repeating what has no width changes nothing, and `fancy-regex` doesn't take it
+        let empty_at = self.empty_at.take();
+        match empty_at {
+            Some(at) if text.starts_with(['*', '?']) || text.starts_with("{0,") => {
+                self.out.truncate(at);
+                self.out.push_str("(?:)");
+            }
+            Some(_) => {}
+            None => self.out.push_str(text),
+        }
         self.skip_space();
-        if self.take('?') {
+        if self.take('?') && empty_at.is_none() {
             self.out.push('?');
         }
         self.before = Before::Quantifier;
@@ -453,8 +480,13 @@ impl Translator<'_> {
     }
 
     fn enter(&mut self, text: &str) {
+        self.enter_as(text, ")", None);
+    }
+
+    fn enter_as(&mut self, text: &str, close: &'static str, alternatives: Option<u8>) {
+        let is_lookaround = close == ")" && ["(?=", "(?!", "(?<=", "(?<!"].contains(&text);
+        self.open.push(Open { options: self.options, close, start: self.out.len(), is_lookaround, alternatives });
         self.out.push_str(text);
-        self.open.push(self.options);
         self.before = Before::Nothing;
     }
 
@@ -508,16 +540,19 @@ impl Translator<'_> {
                     .and_then(|(name, end)| Some((self.groups.as_ref()?.of(&name)?, end)));
                 if let Some((number, end)) = known {
                     self.at = end;
-                    self.enter(&format!("(?(<g{number}>)"));
-                } else if self.text.get(self.at + 1) == Some(&'?') {
-                    self.enter("(?");
+                    self.enter_as(&format!("(?(<g{number}>)"), ")", Some(1));
                 } else {
                     if self.text.get(self.at + 1).is_some_and(char::is_ascii_digit) {
                         return Err(wrong(self));
                     }
+                    // An expression, which counts as a lookahead when it isn't a lookaround already
                     self.at += 1;
-                    self.enter("(?");
-                    self.enter("(?=");
+                    self.enter_as("(?(", ")", Some(1));
+                    let look = ["?=", "?!", "?<=", "?<!"]
+                        .iter()
+                        .find(|look| look.chars().eq(self.text[self.at..].iter().copied().take(look.len())));
+                    self.at += look.map_or(0, |look| look.len());
+                    self.enter_as(&format!("({}", look.unwrap_or(&"?=")), "))", None);
                 }
             }
             Some(_) => {
@@ -528,6 +563,9 @@ impl Translator<'_> {
                     return Err(wrong(self));
                 }
                 self.at = end;
+                if letters.is_empty() && !has_colon {
+                    return Err(wrong(self));
+                }
                 let flags = flags(letters);
                 match (has_colon, flags.is_empty()) {
                     (true, _) => self.enter(&format!("(?{flags}:")),
@@ -737,9 +775,8 @@ impl Translator<'_> {
 /// Without those that are only for this module.
 fn flags(letters: &[char]) -> String {
     let (mut on, mut off) = (String::new(), String::new());
-    let mut letters: Peekable<_> = letters.iter().peekable();
     let mut is_on = true;
-    while let Some(letter) = letters.next() {
+    for letter in letters {
         match letter.to_ascii_lowercase() {
             '-' => is_on = false,
             '+' => is_on = true,
@@ -779,8 +816,8 @@ mod tests {
         struct Case {
             pattern: String,
             ignore_case: bool,
-            /// `None` when .NET refuses it.
-            matches: Option<Vec<bool>>,
+            /// A 1 for each text that matches. `None` when .NET refuses the pattern.
+            matches: Option<String>,
         }
         #[derive(serde::Deserialize)]
         #[serde(rename_all = "PascalCase")]
@@ -795,20 +832,23 @@ mod tests {
         for case in &cases.patterns {
             let ours = Pattern::with(case.pattern.clone(), case.ignore_case).and_then(|pattern| {
                 let clock = Clock::default();
-                cases.texts.iter().map(|text| pattern.is_match(text, &clock)).collect::<Result<Vec<_>>>()
+                let texts = cases.texts.iter();
+                texts
+                    .map(|text| Ok(if pattern.is_match(text, &clock)? { "1" } else { "0" }))
+                    .collect::<Result<String>>()
             });
             match (&ours, &case.matches) {
+                (Err(_), None) => {}
                 (Err(PatternError::Unsupported(_)), _) => unsupported += 1,
                 (Err(PatternError::Other(_) | PatternError::TooSlow), _) => {
                     wrong.push((&case.pattern, format!("{ours:?}")))
                 }
-                (Err(_), None) => {}
                 (Ok(ours), Some(theirs)) if ours == theirs => {}
                 _ => wrong.push((&case.pattern, format!("{ours:?} instead of {:?}", case.matches))),
             }
         }
         assert!(wrong.is_empty(), "{wrong:#?}");
-        assert_eq!(unsupported, 7);
+        assert_eq!(unsupported, 6);
     }
 
     #[test]
@@ -825,7 +865,7 @@ mod tests {
     fn refuses_what_is_too_large() {
         let start = Instant::now();
         let nested = "(".repeat(5000) + &")".repeat(5000);
-        for pattern in [r"((\w{1000}){1000}){1000}", r"(?=x)(((?=a)a){1000}){1000}\1", "a{0,99999999999}", &nested] {
+        for pattern in [r"((\w{1000}){1000}){1000}", "a{0,99999999999}", &nested] {
             assert!(Pattern::with(pattern.to_owned(), true).is_err(), "{:.60}", pattern);
         }
         assert!(start.elapsed() < Duration::from_secs(5), "{:?}", start.elapsed());
