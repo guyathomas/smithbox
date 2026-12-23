@@ -3,7 +3,7 @@
   import { Icon, Menu, t, type MenuItem } from '$lib/kit'
   import { PROJECT } from './editors'
   import { report } from './report'
-  import { shell } from './shell.svelte'
+  import { shell } from './state.svelte'
   import { closeProject, reloadProject } from './unsaved.svelte'
 
   const project = $derived(shell.project)

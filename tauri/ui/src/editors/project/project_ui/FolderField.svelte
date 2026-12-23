@@ -6,7 +6,7 @@
   import { report } from '$lib/shell'
   import type { FormCheck, Game } from '../../../bindings/ed-project/project_ui'
   import Field from './Field.svelte'
-  import { cleanPath, pickFolder, type FolderKind } from './projects.svelte'
+  import { cleanPath, pickFolder, type FolderKind } from './store.svelte'
 
   interface Props {
     kind: FolderKind

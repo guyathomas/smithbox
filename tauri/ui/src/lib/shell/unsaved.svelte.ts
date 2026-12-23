@@ -11,7 +11,7 @@ import { editorInfo } from './editors'
 import { groupBy } from './group'
 import { addLine } from './log.svelte'
 import { report } from './report'
-import { shell } from './shell.svelte'
+import { shell } from './state.svelte'
 
 export type UnsavedAction = 'Exit' | 'Unload' | 'Reload' | 'Remove'
 

@@ -2,7 +2,7 @@
 <script lang="ts">
   import { Button, Checkbox, t } from '$lib/kit'
   import type { Game } from '../../../bindings/ed-project/project_ui'
-  import { editor, editorSwitches } from './projects.svelte'
+  import { editor, editorSwitches } from './store.svelte'
 
   interface Props {
     game: Game | undefined

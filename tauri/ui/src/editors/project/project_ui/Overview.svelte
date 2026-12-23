@@ -9,7 +9,7 @@
   import FolderField from './FolderField.svelte'
   import Maintenance from './Maintenance.svelte'
   import Me3 from './Me3.svelte'
-  import { check, editor, editorName, gameName, guidOf, pickFolder, type FolderKind } from './projects.svelte'
+  import { check, editor, editorName, gameName, guidOf, pickFolder, type FolderKind } from './store.svelte'
   import { recheck } from './recheck.svelte'
   import Section from './Section.svelte'
 

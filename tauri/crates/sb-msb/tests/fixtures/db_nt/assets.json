@@ -1,0 +1,25 @@
+{"types": [
+["SoulsFormats.MSB_DB_NT+Model+Asset", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSB_DB_NT+Part+Asset", "Name", "InstanceID", "ModelName", "Position", "Rotation", "Scale", "Unk44", "MapStudioLayer", "SibPath", "EntityData", "DisplayData", "DisplayGroupData", "GparamData", "SceneGparamData", "GrassData", "Unk88Data", "Unk90Data", "TileData", "UnkA0Data", "UnkA8Data", "InnerStruct68", "InnerStruct70", "InnerStruct78", "InnerStruct80", "Unk00", "Unk01", "Unk04", "Unk10", "Unk11", "Unk12", "Unk14", "AssetSfxParamRelativeID", "ItemLotParamMapID", "PartIndex1", "Unk3C", "PartIndex2", "PartIndex3", "PartIndex4", "PartIndex5", "PartIndex6", "Unk58", "PartName1", "PartName2", "PartName3", "PartName4", "PartName5", "PartName6"],
+["SoulsFormats.MSB_DB_NT+Part+EntityStruct", "EntityID", "Unk04", "Unk05", "Unk08", "Unk0C", "Unk0D", "Unk0E", "Unk0F", "Unk10", "Unk11", "Unk14", "Unk15", "Unk16", "Unk17", "Unk1A", "Unk1B", "EntityGroupIDs", "Unk3C", "Unk3E", "RandomAppearParamID", "Unk44", "Unk4C"],
+["SoulsFormats.MSB_DB_NT+Part+DisplayStruct", "DisplayGroups", "AltDisplayGroups", "AltDisplayGroupsMask", "DrawGroups", "AltDrawGroups", "AltDrawGroupsMask", "NoAltGroupMerge", "UseAltGroups"],
+["SoulsFormats.MSB_DB_NT+Part+DisplayGroupStruct", "Unk00", "DispGroups"],
+["SoulsFormats.MSB_DB_NT+Part+GparamStruct", "LightID", "FogID"],
+["SoulsFormats.MSB_DB_NT+Part+SceneGparamStruct", "TransitionTime", "Unk18", "Unk1D", "Unk20"],
+["SoulsFormats.MSB_DB_NT+Part+GrassStruct", "GrassParamIds", "Unk18", "Unk1C"],
+["SoulsFormats.MSB_DB_NT+Part+Unk90Struct", "Unk00"],
+["SoulsFormats.MSB_DB_NT+Part+TileStruct", "MapID", "Unk04", "Unk08", "Unk0C", "Unk14", "Unk18"],
+["SoulsFormats.MSB_DB_NT+Part+UnkA0Struct"],
+["SoulsFormats.MSB_DB_NT+Part+UnkA8Struct", "Unk00", "Unk02", "Unk04"]],
+"params": [
+{"name": "Models", "version": 66, "lists": {
+"Assets": [
+[0,"",0,"AEG001_001"]]}},
+{"name": "Parts", "version": 78, "lists": {
+"Assets": [
+[1,"a",-1,null,[0,0,0],[0,0,0],[1,1,1],0,-1,"",[2,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,[0,0,0,0,0,0,0,0],-1,0,0,-1,0],[3,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],0,0],[4,-1,[0,0,0,0,0,0,0,0]],[5,-1,-1],[6,-1,-1,-1,-1],[7,[0,0,0,0,0,0],-1,0],null,[8,0],[9,[0,0,0,0],0,0,-1,-1,0],[10],[11,-1,-1,-1],null,null,null,null,0,0,-1,0,0,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,null,null,null,null,null,null],
+[1,"b",25,"AEG001_001",[11,46,77],[65,43,35],[94,10,64],3,25,"",[2,32,98,68,65,28,61,70,70,95,10,16,38,79,17,79,31,[82,88,56,71,70,2,99,80],86,7,51,53,28],[3,[99,69,39,43,67,68,47,25],[35,53,17,35,69,40,16,95],[9,97,49,64,5,12,22,9],[31,55,31,99,87,79,22,10],[18,43,95,40,77,94,13,49],[32,7,47,36,39,37,1,62],83,85],[4,77,[9,3,88,23,87,48,30,13]],[5,13,37],[6,48,37,56,31],[7,[7,17,27,44,75,18],14,85],null,[8,99],[9,[32,98,65,85],70,94,54,69,16],[10],[11,2,3,14],null,null,null,null,35,53,18,99,87,6,36,82,70,31,85,87,47,29,74,80,38,null,null,null,null,null,null]]}},
+{"name": "Events", "version": 66, "lists": {}},
+{"name": "Regions", "version": 66, "lists": {}},
+{"name": "Routes", "version": 66, "lists": {}},
+{"name": "Layers", "version": 66, "lists": {}}]}

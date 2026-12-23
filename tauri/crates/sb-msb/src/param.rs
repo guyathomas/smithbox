@@ -1,8 +1,9 @@
-use crate::file::{write_text, Layout, ReadCx, WriteCx};
+use crate::file::{write_text, Layout, ReadCx, Sections, WriteCx};
 use crate::names::{disambiguate, reambiguate, ParamId};
 use crate::Shape;
 use sb_fields::{FieldError, Object, ObjectValue, TypeRef};
 use sb_io::{Error, Reader, Result, Writer};
+use std::collections::HashSet;
 use std::fmt::Debug;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -79,6 +80,8 @@ pub trait Entry: Object + Layout + Clone + Debug + PartialEq {
     const VERSION: i32;
     const NAME_ENCODING: Encoding;
     const NAMES: Names;
+    /// How many offsets come before that of the name.
+    const NAME_AT: i64 = 0;
     /// In the order they are written.
     const KINDS: &'static [Kind];
 
@@ -112,6 +115,14 @@ pub trait Entry: Object + Layout + Clone + Debug + PartialEq {
         None
     }
 
+    /// The sections that the file lacked though the kind has them: a bit for each, and above them the kind, as another
+    /// kind may need them. 0 for none.
+    fn missing_blocks(&self) -> i64 {
+        0
+    }
+
+    fn set_missing_blocks(&mut self, _blocks: i64) {}
+
     fn kind(&self) -> &'static Kind {
         &Self::KINDS[self.kind_index()]
     }
@@ -134,6 +145,42 @@ pub trait Entry: Object + Layout + Clone + Debug + PartialEq {
         sb_fields::copy_matching(self, &mut entry);
         entry
     }
+}
+
+fn missing_mark(kind: usize, section: u32) -> i64 {
+    ((kind as i64 + 1) << 32) | (1 << section)
+}
+
+/// Remembers that the file lacks a section, if the entry should have it.
+#[doc(hidden)]
+pub fn note_missing<S>(entry: &mut (impl Entry + Sections<S>), section: S, number: u32) {
+    if entry.has(section) {
+        entry.set_missing_blocks(entry.missing_blocks() | missing_mark(entry.kind_index(), number));
+    }
+}
+
+/// Whether the file lacked a section, and nothing was put in it since.
+#[doc(hidden)]
+pub fn is_missing<S: Copy, E: Entry + Sections<S>>(
+    entry: &E,
+    section: S,
+    number: u32,
+    w: &Writer,
+    cx: &mut WriteCx,
+) -> Result<bool> {
+    let (kind, blocks) = (entry.kind_index(), entry.missing_blocks());
+    if blocks >> 32 != kind as i64 + 1 || blocks & (1 << number) == 0 {
+        return Ok(false);
+    }
+    cx.try_out(|cx| {
+        let mut bytes = |entry: &E| {
+            let mut copy = Writer::new(w.big_endian);
+            copy.varint_long = w.varint_long;
+            entry.write_section(section, &mut copy, cx)?;
+            Ok::<_, Error>(copy.data().to_vec())
+        };
+        Ok(bytes(entry)? == bytes(&E::new_of(kind))?)
+    })
 }
 
 /// A list of entries of one sort. They are written by kind, in the order of `Entry::KINDS`, whatever their order here.
@@ -295,7 +342,8 @@ fn min_size<E: Entry>() -> usize {
 }
 
 impl<E: Entry> FileParam for Param<E> {
-    type Scan = Vec<(i64, usize, String)>;
+    /// Where each entry starts, its kind and its name, and where the next param starts.
+    type Scan = (Vec<(i64, usize, String)>, i64);
 
     fn scan(&mut self, format: &Format, r: &mut Reader, cx: &mut ReadCx) -> Result<Self::Scan> {
         let header = read_header(format, r, E::VERSION, E::PARAM_NAME)?;
@@ -320,8 +368,8 @@ impl<E: Entry> FileParam for Param<E> {
                 names.push(String::new());
                 continue;
             }
-            // Every entry with a name begins with its offset
-            r.set_position(start);
+            // Every entry with a name begins with offsets, one of which is that of the name
+            r.set_position(start.checked_add(E::NAME_AT * r.varint_size()).unwrap_or(-1));
             let name = r.read_varint()?;
             r.set_position(start.checked_add(name).unwrap_or(-1));
             names.push(cx.text(r, E::NAME_ENCODING)?);
@@ -330,16 +378,23 @@ impl<E: Entry> FileParam for Param<E> {
             disambiguate(&mut names);
         }
         cx.set_names(E::PARAM, names.iter().cloned().zip(kinds.iter().map(|&kind| E::KINDS[kind].name)).collect());
+        if E::NAMES == Names::AsIs && !format.last_name_wins {
+            cx.tell_apart(E::PARAM);
+        }
         r.set_position(next);
-        Ok(header.entries.into_iter().zip(kinds).zip(names).map(|((start, kind), name)| (start, kind, name)).collect())
+        let entries = header.entries.into_iter().zip(kinds).zip(names);
+        Ok((entries.map(|((start, kind), name)| (start, kind, name)).collect(), next))
     }
 
-    fn read(&mut self, scan: Self::Scan, r: &mut Reader, cx: &mut ReadCx) -> Result<()> {
+    fn read(&mut self, (scan, next): Self::Scan, r: &mut Reader, cx: &mut ReadCx) -> Result<()> {
         cx.version = self.version;
         self.entries = Vec::with_capacity(scan.len());
+        let mut ends: Vec<_> = scan.iter().map(|(start, ..)| *start).chain([next, r.length()]).collect();
+        ends.sort_unstable();
         for (start, kind, name) in scan {
             r.set_position(start);
-            cx.begin_entry(name);
+            let end = ends.get(ends.partition_point(|&end| end <= start)).copied().unwrap_or(start);
+            cx.begin_entry(name, start, end);
             let mut entry = E::new_of(kind);
             entry.read(r, cx)?;
             self.entries.push(entry);
@@ -353,6 +408,9 @@ impl<E: Entry> FileParam for Param<E> {
             E::PARAM,
             self.ordered().into_iter().map(|(_, entry)| (entry.name(), entry.kind().name)).collect(),
         );
+        if E::NAMES == Names::AsIs {
+            cx.tell_apart(E::PARAM);
+        }
         cx.count_instances(self.entries.iter().filter_map(|entry| entry.model_name()));
     }
 
@@ -397,18 +455,19 @@ impl FileParam for EmptyParam {
     }
 }
 
-/// The names of bones that poses refer to by index. Like C#, writes only those that are used, in the order of their use.
-/// Must come after the poses.
+/// The names of bones that poses refer to by index. They are written in the order of their use. Must come after the poses.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BoneNames {
     name: &'static str,
     reambiguate: bool,
+    /// The names in the file. Those that no bone uses are written last, where C# loses them.
+    pub names: Vec<String>,
 }
 
 impl BoneNames {
     /// `reambiguate` says whether the ` {2}` of a name is removed when writing.
     pub const fn new(name: &'static str, reambiguate: bool) -> Self {
-        Self { name, reambiguate }
+        Self { name, reambiguate, names: Vec::new() }
     }
 }
 
@@ -424,6 +483,7 @@ impl FileParam for BoneNames {
             names.push(cx.text(r, Encoding::Utf16)?);
         }
         disambiguate(&mut names);
+        self.names = names.clone();
         cx.set_names(ParamId::BoneNames, names.into_iter().map(|name| (name, "BoneName")).collect());
         r.set_position(next);
         Ok(())
@@ -434,8 +494,19 @@ impl FileParam for BoneNames {
     }
 
     fn write(&self, format: &Format, w: &mut Writer, cx: &mut WriteCx) -> Result<()> {
-        write_header(format, w, 0, self.name, cx.bone_names().len())?;
-        for (i, name) in cx.bone_names().iter().enumerate() {
+        let mut names = cx.bone_names().to_vec();
+        // The name of a bone without one is the first blank one, not another
+        let mut blank = names.iter().any(|name| name.is_empty());
+        let used: HashSet<_> = cx.bone_names().iter().collect();
+        for name in self.names.iter().filter(|name| !used.contains(name)) {
+            if blank && reambiguate(name).is_empty() {
+                blank = false;
+                continue;
+            }
+            names.push(name.clone());
+        }
+        write_header(format, w, 0, self.name, names.len())?;
+        for (i, name) in names.iter().enumerate() {
             let position = w.position();
             w.fill_varint(format!("EntryOffset{i}"), position)?;
             write_text(w, Encoding::Utf16, &if self.reambiguate { reambiguate(name) } else { name.clone() });

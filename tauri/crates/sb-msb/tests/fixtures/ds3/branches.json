@@ -1,0 +1,28 @@
+{"types": [
+["SoulsFormats.MSB3+Region+EnvironmentMapPoint", "Name", "Unk2C", "Shape", "MapStudioLayer", "Position", "Rotation", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "SaveTypeData", "UnkT00"],
+["SoulsFormats.MSB+Shape+Point"],
+["SoulsFormats.MSB3+Region+MufflingBox", "Name", "Unk2C", "Shape", "MapStudioLayer", "Position", "Rotation", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "UnkT00"],
+["SoulsFormats.MSB3+Part+Object", "Name", "SibPath", "ModelName", "ModelIndex", "Position", "Rotation", "Scale", "MapStudioLayer", "DrawGroups", "DispGroups", "BackreadGroups", "EntityID", "EntityGroups", "UnkE04", "UnkE05", "LanternID", "LodParamID", "UnkE0E", "PointLightShadowSource", "ShadowSource", "ShadowDest", "IsShadowOnly", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect", "UnkE18", "GparamConfig", "CollisionName", "CollisionPartIndex", "BreakTerm", "NetSyncType", "CollisionFilter", "SetMainObjStructureBooleans", "AnimIDs", "ModelSfxParamRelativeIDs"],
+["SoulsFormats.MSB3+Part+GparamConfig", "LightSetID", "FogParamID", "LightScatteringID", "EnvMapID"],
+["SoulsFormats.MSB3+PartsPose", "PartName", "Bones"],
+["SoulsFormats.MSB3+PartsPose+Bone", "Name", "Translation", "Rotation", "Scale"]],
+"params": [
+{"name": "Models", "version": 3, "lists": {}},
+{"name": "Events", "version": 3, "lists": {}},
+{"name": "Regions", "version": 3, "lists": {
+"EnvironmentMapPoints": [
+[0,"with",0,[1],4294967295,[0,0,0],[0,0,0],[],[],null,-1,-1,true,256],
+[0,"without",0,[1],4294967295,[0,0,0],[0,0,0],[],[],null,-1,-1,false,0]],
+"MufflingBoxes": [
+[2,"box",0,[1],4294967295,[0,0,0],[0,0,0],[1,2,3],[-4,5],null,-1,-1,5]]}},
+{"name": "Routes", "version": null, "lists": {}},
+{"name": "Layers", "version": null, "lists": {}},
+{"name": "Parts", "version": 3, "lists": {
+"Objects": [
+[3,"a","",null,-1,[0,0,0],[0,0,0],[1,1,1],4294967295,[4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295],-1,[-1,-1,-1,-1,-1,-1,-1,-1],0,0,0,0,0,false,false,false,false,false,false,false,false,0,[4,0,0,0,0],null,-1,0,false,false,false,[-1,-1,-1,-1],[-1,-1,-1,-1]],
+[3,"b","path",null,-1,[0,0,0],[0,0,0],[1,1,1],4294967295,[4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295],-1,[-1,-1,-1,-1,-1,-1,-1,-1],0,0,0,0,0,false,false,false,false,false,false,false,false,0,[4,0,0,0,0],null,-1,0,false,false,false,[-1,-1,-1,-1],[-1,-1,-1,-1]]]}},
+{"name": "PartsPoses", "version": null, "lists": {
+"PartsPoses": [
+[5,"b",[[6,"Master",[0,0,0.5],[0,2,3],[1,0,1]],[6,"Spine",[1,0,0.5],[0,2,3],[1,0,1]],[6,"Master",[2,0,0.5],[0,2,3],[1,0,1]]]],
+[5,null,[]],
+[5,"a",[[6,"Neck",[0,2,0.5],[2,2,3],[1,2,1]],[6,null,[1,2,0.5],[2,2,3],[1,2,1]],[6,"Spine",[2,2,0.5],[2,2,3],[1,2,1]],[6,null,[3,2,0.5],[2,2,3],[1,2,1]],[6,"首",[4,2,0.5],[2,2,3],[1,2,1]]]]]}}]}

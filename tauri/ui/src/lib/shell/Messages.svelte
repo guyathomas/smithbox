@@ -2,7 +2,7 @@
 <script lang="ts">
   import { Dialog, ErrorPanel, t } from '$lib/kit'
   import { loud } from './log.svelte'
-  import { settings, unsaved } from './shell.svelte'
+  import { settings, unsaved } from './state.svelte'
   import { prompt } from './unsaved.svelte'
 
   $effect(() => {

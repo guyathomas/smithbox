@@ -316,6 +316,10 @@ fn content(game: &str, path: &str, data: &[u8]) -> (DcxType, bool, Vec<u8>) {
     } else {
         (data.to_vec(), DcxType::None)
     };
+    if path.ends_with(".json") {
+        // C# writes the line endings of the system it runs on
+        plain.retain(|&byte| byte != b'\r');
+    }
     if path.ends_with("gameparam_dlc2.parambnd.dcx") {
         // Has the time it was made
         plain[0x18..0x20].fill(0);

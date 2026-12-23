@@ -1,0 +1,343 @@
+{"types": [
+["SoulsFormats.MSB_NR+Model+MapPiece", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSB_NR+Model+Enemy", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSB_NR+Model+Player", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSB_NR+Model+Collision", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSB_NR+Model+UniqueCharacter", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSB_NR+Model+UniqueAsset", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSB_NR+Model+Asset", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSB_NR+Event+Treasure", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "ItemLotID", "UncommonItemLotID", "PickupAnimID", "InChest", "StartDisabled", "Unk42", "Unk43", "Unk44", "Unk48", "Unk4A", "TreasurePartName"],
+["SoulsFormats.MSB_NR+Event+Generator", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "MaxNum", "GenType", "LimitNum", "MinGenNum", "MaxGenNum", "MinInterval", "MaxInterval", "InitialSpawnCount", "MinSpawnDelay", "MaxSpawnDelay", "SpawnRegionNames", "SpawnPartNames"],
+["SoulsFormats.MSB_NR+Event+ObjAct", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "ObjActEntityId", "ObjActParamId", "StateType", "EventFlagID", "ObjActPartName"],
+["SoulsFormats.MSB_NR+Event+MapOffset", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name"],
+["SoulsFormats.MSB_NR+Event+PseudoMultiplayer", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name"],
+["SoulsFormats.MSB_NR+Event+PatrolInfo", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name"],
+["SoulsFormats.MSB_NR+Event+PlatoonInfo", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "PlatoonScriptId", "State", "EnableDeactiveMove", "UseMemberEntityIDs", "MemberEntityIDs", "GroupPartsNames"],
+["SoulsFormats.MSB_NR+Event+PatrolRoute", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "PatrolType", "UseAllWalkRegions", "RegionNames"],
+["SoulsFormats.MSB_NR+Event+Riding", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "RiderPartName", "MountPartName"],
+["SoulsFormats.MSB_NR+Event+SignPuddle", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name"],
+["SoulsFormats.MSB_NR+Event+RetryPoint", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name"],
+["SoulsFormats.MSB_NR+Event+BirdRoute", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "Unk04", "Unk08", "Unk0C", "RegionNames"],
+["SoulsFormats.MSB_NR+Event+TalkInfo", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "TalkEntries", "Unk44", "Unk45", "Unk46", "EnemyPartNames"],
+["SoulsFormats.MSB_NR+Event+TeamFight", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "TargetEntityGroupID", "ItemLot_Standard", "ItemLot_Cataclysm", "LeaderEntityID", "ItemLot_DeepNight", "OverrideItemLotEventFlagID0", "OverrideItemLotParamID0", "OverrideItemLotEventFlagID1", "OverrideItemLotParamID1"],
+["SoulsFormats.MSB_NR+Event+Other", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name"],
+["SoulsFormats.MSB_NR+Region+EntryPoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "Priority"],
+["SoulsFormats.MSB+Shape+Point"],
+["SoulsFormats.MSB_NR+Region+EnvMapPoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "Unk00", "Unk04", "Unk08", "Unk0D", "Unk0E", "Unk0F", "Unk10", "Unk14", "UnkMapID", "Unk20", "Unk24", "Unk28", "Unk2C", "Unk2D"],
+["SoulsFormats.MSB+Shape+Circle", "Radius"],
+["SoulsFormats.MSB_NR+Region+RespawnPoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "Unk00", "Unk04"],
+["SoulsFormats.MSB+Shape+Sphere", "Radius"],
+["SoulsFormats.MSB_NR+Region+Sound", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "SoundType", "SoundID", "Unk48", "Unk49", "Unk4A", "ChildRegionNames"],
+["SoulsFormats.MSB+Shape+Cylinder", "Radius", "Height"],
+["SoulsFormats.MSB_NR+Region+SFX", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "EffectID", "StartDisabled", "Unk05"],
+["SoulsFormats.MSB+Shape+Rectangle", "Width", "Depth"],
+["SoulsFormats.MSB_NR+Region+WindSFX", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "EffectID", "Unk08", "WindAreaName"],
+["SoulsFormats.MSB+Shape+Box", "Width", "Depth", "Height"],
+["SoulsFormats.MSB_NR+Region+ReturnPoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB+Shape+Composite", "Children"],
+["SoulsFormats.MSB+Shape+Composite+Child", "RegionName", "unkShapeSubtractType"],
+["SoulsFormats.MSB_NR+Region+Message", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "MessageID", "UnkT02", "Hidden", "ItemLotParamID", "MessageSfxID", "EnableEventFlagID", "CharacterModelName", "NPCParamID", "AnimationID", "CharaInitParamID"],
+["SoulsFormats.MSB_NR+Region+EnvMapEffectBox", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "DisplayDistance", "FadeDistance", "ApplyParallaxCorrection", "LegacyPriority", "EnvMapNumber", "BoundsExpandNegative", "BoundsExpandPositive", "AmbientSpecularIntensity", "AmbientDiffuseIntensity", "UnkT2C", "UnkT2D", "IsModifyLight", "UnkT2F", "AdditionalEnvMapNumber", "UnkT32", "UnkT33", "Priority", "UnkT36"],
+["SoulsFormats.MSB_NR+Region+WindPlacement", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+MapConnection", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "ConnectionMapID"],
+["SoulsFormats.MSB_NR+Region+SourceWaypoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+BuddySummonPoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+RollingObjectOverride", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "RollingObjLotParamID"],
+["SoulsFormats.MSB_NR+Region+OcclusionBox", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "BoxNumber"],
+["SoulsFormats.MSB_NR+Region+OcclusionPortal", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "BoxNumber"],
+["SoulsFormats.MSB_NR+Region+SoundRegion", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "ReverbType", "WaterType", "WaterID", "OutdoorIndoorType", "WwiseEnvPlaceTypeID", "EnvPlaceInfo", "CommonPlaceType", "DisableAutoCliffWind"],
+["SoulsFormats.MSB_NR+Region+MufflingPlane", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+PatrolPoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "ActionID"],
+["SoulsFormats.MSB_NR+Region+WorldMapPoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "WorldMapPointParamID", "DiscoveryRegionName", "DiscoveryExpandRangeXZ", "DiscoveryExpandRangeY", "ReentryRegionName", "ReentryExpandRangeXZ", "ReentryExpandRangeY"],
+["SoulsFormats.MSB_NR+Region+WeatherLotRegion", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "WeatherLotParamID", "UnkT04", "UnkT08"],
+["SoulsFormats.MSB_NR+Region+AutoDrawGroupSample", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+GroupPlacementPoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "RandomAppearParamID", "PlatoonEventNames", "PartNames", "LinkedAssetNames", "UnkT54", "UnkT58"],
+["SoulsFormats.MSB_NR+Region+WorldMapDiscoveryPoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+WorldMapReentryPoint", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+HitSetting", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+FastTravelOverride", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "EnableFastTravelEventFlagID"],
+["SoulsFormats.MSB_NR+Region+WeatherAssetGeneration", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+PlayRegion", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+MidRangeEnvMapOutput", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+RideJump", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "JumpHeight", "SfxID", "UnkT08"],
+["SoulsFormats.MSB_NR+Region+SoundDummy", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "DummyPointIndex"],
+["SoulsFormats.MSB_NR+Region+FallPreventionOverride", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+NavmeshCutting", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+MapPlaceNameOverride", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "LocationTextID"],
+["SoulsFormats.MSB_NR+Region+BigJumpExit", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+MountOverride", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+SmallBaseAttach", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+BirdRoute", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "Unk00"],
+["SoulsFormats.MSB_NR+Region+ClearInfo", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+RespawnOverride", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "TargetEntityID"],
+["SoulsFormats.MSB_NR+Region+UserEdgeRemovalInner", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+UserEdgeRemovalOuter", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Region+DlcRideJump", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName", "JumpHeight", "SfxID", "EnableEventFlagID", "DisabledSfxID", "UnkT10", "UnkT14"],
+["SoulsFormats.MSB_NR+Region+Other", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB_NR+Route+MufflingPortalLink", "Name", "PortalA", "PortalB"],
+["SoulsFormats.MSB_NR+Route+MufflingBoxLink", "Name", "PortalA", "PortalB"],
+["SoulsFormats.MSB_NR+Route+Other", "Name", "PortalA", "PortalB"],
+["SoulsFormats.MSB_NR+Part+MapPiece", "Name", "InstanceID", "ModelName", "Position", "Rotation", "Scale", "MapStudioLayer", "SibPath", "EntityData", "DisplayData", "GparamData", "GrassData", "Unk88Data", "Unk90Data", "TileData", "UnkA0Data"],
+["SoulsFormats.MSB_NR+Part+EntityStruct", "EntityID", "isUsePartsDrawParamID", "VariationAlsoPlus10", "PartsDrawParamID", "OverridePointLightShadowSrc", "IsPointLightShadowSrc", "OverrideDirLightShadowSrc", "IsDirLightShadowSrc", "OverrideShadowDest", "IsShadowDest", "OverrideShadowOnly", "IsShadowOnly", "OverrideDrawByReflectCam", "DrawByReflectCam", "OverrideDrawOnlyReflectCam", "DrawOnlyReflectCam", "EntityGroupIDs", "Unk3C", "Unk3E", "DisableRTAO", "RandomAppearParamID", "Variation"],
+["SoulsFormats.MSB_NR+Part+DisplayStruct", "DisplayGroups", "AltDisplayGroups", "AltDisplayGroupsMask", "DrawGroups", "AltDrawGroups", "AltDrawGroupsMask", "NoAltGroupMerge", "UseAltGroups"],
+["SoulsFormats.MSB_NR+Part+GparamStruct", "LightID", "FogID"],
+["SoulsFormats.MSB_NR+Part+GrassStruct", "GrassParamIds"],
+["SoulsFormats.MSB_NR+Part+Unk88Struct"],
+["SoulsFormats.MSB_NR+Part+Unk90Struct", "Unk00"],
+["SoulsFormats.MSB_NR+Part+TileStruct", "MapID", "NamePrefixLength", "Unk0C", "SourceInstanceID"],
+["SoulsFormats.MSB_NR+Part+UnkA0Struct"],
+["SoulsFormats.MSB_NR+Part+Enemy", "Name", "InstanceID", "ModelName", "Position", "Rotation", "Scale", "MapStudioLayer", "SibPath", "EntityData", "DisplayData", "GparamData", "Unk88Data", "TileData", "UnkA8Data", "NpcThinkParamId", "NpcParamId", "TalkID", "Unk15", "PlatoonId", "CharaInitParamId", "ScenarioPlacementParamID", "CondemnedSpEffectSetParamIds", "BackupEventAnimID", "Unk3C", "Unk3E", "SpEffectSetParamIds", "OverrideItemLotEventFlagID0", "OverrideItemLotParamID0", "OverrideItemLotEventFlagID1", "OverrideItemLotParamID1", "AltNpcParamId", "HitPartName", "PatrolRouteName"],
+["SoulsFormats.MSB_NR+Part+UnkA8Struct", "ScenarioPlacementKey0", "ScenarioPlacementKey1", "ScenarioPlacementStep"],
+["SoulsFormats.MSB_NR+Part+Player", "Name", "InstanceID", "ModelName", "Position", "Rotation", "Scale", "MapStudioLayer", "SibPath", "EntityData", "DisplayData", "Unk88Data", "TileData"],
+["SoulsFormats.MSB_NR+Part+Collision", "Name", "InstanceID", "ModelName", "Position", "Rotation", "Scale", "MapStudioLayer", "SibPath", "EntityData", "DisplayData", "DisplayGroupData", "GparamData", "SceneGparamData", "Unk88Data", "TileData", "UnkA0Data", "HitFilterID", "OutdoorIndoorType", "EasyOcclusionID", "Unk04", "PlayerLightScale", "LocationTextID", "Unk1C", "PlayRegionID", "Unk26", "Unk34", "GparamOverride", "Unk3C", "UnkT4C", "TimezonePlayerLightScaleOverride", "OpenChrActivateThreshold"],
+["SoulsFormats.MSB_NR+Part+DisplayGroupStruct", "Condition", "DispGroups"],
+["SoulsFormats.MSB_NR+Part+SceneGparamStruct", "TransitionTime", "Unk18", "Unk1D", "Unk20"],
+["SoulsFormats.MSB_NR+Part+DummyAsset", "Name", "InstanceID", "ModelName", "Position", "Rotation", "Scale", "MapStudioLayer", "SibPath", "EntityData", "DisplayData", "GparamData", "Unk88Data", "TileData"],
+["SoulsFormats.MSB_NR+Part+DummyEnemy", "Name", "InstanceID", "ModelName", "Position", "Rotation", "Scale", "MapStudioLayer", "SibPath", "EntityData", "DisplayData", "GparamData", "Unk88Data", "TileData", "UnkA8Data", "NpcThinkParamId", "NpcParamId", "TalkID", "Unk15", "PlatoonId", "CharaInitParamId", "ScenarioPlacementParamID", "CondemnedSpEffectSetParamIds", "BackupEventAnimID", "Unk3C", "Unk3E", "SpEffectSetParamIds", "OverrideItemLotEventFlagID0", "OverrideItemLotParamID0", "OverrideItemLotEventFlagID1", "OverrideItemLotParamID1", "AltNpcParamId", "HitPartName", "PatrolRouteName"],
+["SoulsFormats.MSB_NR+Part+ConnectCollision", "Name", "InstanceID", "ModelName", "Position", "Rotation", "Scale", "MapStudioLayer", "SibPath", "EntityData", "DisplayData", "DisplayGroupData", "Unk88Data", "TileData", "UnkA0Data", "MapID", "ParentHitName"],
+["SoulsFormats.MSB_NR+Part+Asset", "Name", "InstanceID", "ModelName", "Position", "Rotation", "Scale", "MapStudioLayer", "SibPath", "EntityData", "DisplayData", "DisplayGroupData", "GparamData", "GrassData", "Unk88Data", "Unk90Data", "TileData", "UnkA0Data", "UnkA8Data", "CollisionSettings", "InnerStruct70", "GparamSettings", "SoundSettings", "Unk00", "CollisionTypeOverride", "Unk04", "Unk10", "Unk11", "Unk14", "AssetSfxParamRelativeID", "PickUpItemLotParamID", "BreakItemLotParamID", "PartIndex1", "PartIndex2", "PartIndex3", "PartIndex4", "PartIndex5", "PartIndex6", "Unk58", "PartName1", "PartName2", "PartName3", "PartName4", "PartName5", "PartName6"],
+["SoulsFormats.MSB_NR+Part+Asset+AssetCollisionSettings", "OverrideCollisionSettings", "CollisionSettings_Unk04", "CollisionSettings_Unk14", "LocationTextID", "CollisionSettings_Unk28", "PlayRegionID"],
+["SoulsFormats.MSB_NR+Part+Asset+AssetUnkStruct70", "UnkStruct70_Unk04", "UnkStruct70_Unk14", "UnkStruct70_Unk1C"],
+["SoulsFormats.MSB_NR+Part+Asset+AssetGparamSettings", "OverrideCollisionGparamSettings", "GparamSettings_Unk04", "GparamOverride", "GparamSettings_Unk0A", "GparamSettings_Unk0B", "GparamSettings_Unk0C", "GparamSettings_Unk0E", "TimezonePlayerLightScaleOverride"],
+["SoulsFormats.MSB_NR+Part+Asset+AssetSoundSettings", "OverrideCollisionSoundSettings", "OutdoorIndoorType", "EasyOcclusionID"]],
+"params": [
+{"name": "Models", "version": 78, "lists": {
+"MapPieces": [
+[0,"",0,"MapPieces a"],
+[0,"text 2 ä火",70003,"MapPieces b"]],
+"Enemies": [
+[1,"",0,"Enemies a"],
+[1,"text 5 ä火",70006,"Enemies b"]],
+"Players": [
+[2,"",0,"Players a"],
+[2,"text 8 ä火",70009,"Players b"]],
+"Collisions": [
+[3,"",0,"Collisions a"],
+[3,"text 11 ä火",70012,"Collisions b"]],
+"UniqueCharacters": [
+[4,"",0,"UniqueCharacters a"],
+[4,"text 14 ä火",70015,"UniqueCharacters b"]],
+"UniqueAssets": [
+[5,"",0,"UniqueAssets a"],
+[5,"text 17 ä火",70018,"UniqueAssets b"]],
+"Assets": [
+[6,"",0,"Assets a"],
+[6,"text 20 ä火",70021,"Assets b"]]}},
+{"name": "Events", "version": 80, "lists": {
+"Treasures": [
+[7,-1,0,-1,null,null,"Treasures a",-1,-1,-1,1,0,0,1,-1,-1,0,null],
+[7,70035,3999999964,70037,"Assets b","Others b","Treasures b",-100038,70039,-100040,42,170,44,172,70045,-47,47,"Assets b"]],
+"Generators": [
+[8,-1,0,-1,null,null,"Generators a",1,0,-1,1,1,0,0,-1,0,0,[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]],
+[8,70061,3999999938,70063,"Assets b","Others b","Generators b",192,66,-67,67,-69,69.25,70.25,72,72.25,73.25,["Others b",null,"Others b","Others b",null,"Others b","Others b",null],["Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b","Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b","Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b","Assets b",null]]],
+"ObjActs": [
+[9,-1,0,-1,null,null,"ObjActs a",0,0,5,0,null],
+[9,70081,3999999918,70083,"Assets b","Others b","ObjActs b",3999999916,70085,214,70087,"Assets b"]],
+"MapOffsets": [
+[10,-1,0,-1,null,null,"MapOffsets a"],
+[10,70091,3999999908,70093,"Assets b","Others b","MapOffsets b"]],
+"PseudoMultiplayers": [
+[11,-1,0,-1,null,null,"PseudoMultiplayers a"],
+[11,70097,3999999902,70099,"Assets b","Others b","PseudoMultiplayers b"]],
+"PatrolInfos": [
+[12,-1,0,-1,null,null,"PatrolInfos a"],
+[12,70103,3999999896,70105,"Assets b","Others b","PatrolInfos b"]],
+"PlatoonInfos": [
+[13,-1,0,-1,null,null,"PlatoonInfos a",-1,0,0,0,[0,0],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]],
+[13,70115,3999999884,70117,"Assets b","Others b","PlatoonInfos b",-100118,120,248,122,[-100122,70123],["Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b","Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b","Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b","Assets b",null]]],
+"PatrolRoutes": [
+[14,-1,0,-1,null,null,"PatrolRoutes a",0,1,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]],
+[14,70129,3999999870,70131,"Assets b","Others b","PatrolRoutes b",133,8,["Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b"]]],
+"Ridings": [
+[15,-1,0,-1,null,null,"Ridings a",null,null],
+[15,70137,3999999862,70139,"Assets b","Others b","Ridings b","Assets b","Assets b"]],
+"SignPuddles": [
+[16,-1,0,-1,null,null,"SignPuddles a"],
+[16,70143,3999999856,70145,"Assets b","Others b","SignPuddles b"]],
+"RetryPoints": [
+[17,-1,0,-1,null,null,"RetryPoints a"],
+[17,70149,3999999850,70151,"Assets b","Others b","RetryPoints b"]],
+"BirdRoutes": [
+[18,-1,0,-1,null,null,"BirdRoutes a",0,0,0,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]],
+[18,-100158,70159,-100160,"Assets b","Others b","BirdRoutes b",70161,-100162,70163,["Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null]]],
+"TalkInfos": [
+[19,-1,0,-1,null,null,"TalkInfos a",[0,0,0],0,0,0,[null,null,null,null]],
+[19,70173,3999999826,70175,"Assets b","Others b","TalkInfos b",[-100176,70177,-100178],54,181,56,["Enemies b",null,"Enemies b","Enemies b"]]],
+"TeamFights": [
+[20,-1,0,-1,null,null,"TeamFights a",0,0,-1,0,-1,0,-1,0,-1],
+[20,-100194,70195,-100196,"Assets b","Others b","TeamFights b",70197,-100198,70199,-100200,70201,-100202,70203,-100204,70205]],
+"Others": [
+[21,-1,0,-1,null,null,"Others a"],
+[21,70209,3999999790,70211,"Assets b","Others b","Others b"]]}},
+{"name": "Regions", "version": 78, "lists": {
+"EntryPoints": [
+[22,"EntryPoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0],
+[22,"EntryPoints b",[23],[220.5,-220,220.75],[221.5,-221,221.75],-100222,70223,[-225,225,-227],[227,-229,229],3999999770,70231,-100232,"Assets b",70233]],
+"EnvMapPoints": [
+[24,"EnvMapPoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,1,4,-1,0,0,0,1,1,[0,0,0,2],0,0,0,0,0],
+[24,"EnvMapPoints b",[25,258.25],[259.5,-259,259.75],[260.5,-260,260.75],70261,3999999738,[263,-265,265],[-267,267,-269],70269,-100270,70271,"Assets b",272.25,70273,-100274,24,150,26,278.25,279.25,[154,30,156,32],-100284,70285,-100286,36,162]],
+"RespawnPoints": [
+[26,"RespawnPoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0,0],
+[26,"RespawnPoints b",[27,298.25],[299.5,-299,299.75],[300.5,-300,300.75],70301,3999999698,[303,-305,305],[-307,307,-309],70309,-100310,70311,"Assets b",-100312,70313]],
+"Sounds": [
+[28,"Sounds a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0,0,0,0,0,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]],
+[28,"Sounds b",[29,326.25,327.25],[328.5,-328,328.75],[329.5,-329,329.75],-100330,70331,[-333,333,-335],[335,-337,337],3999999662,70339,-100340,"Assets b",70341,-100342,92,218,345,["Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b"]]],
+"SFX": [
+[30,"SFX a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0,0,0],
+[30,"SFX b",[31,356.25,357.25],[358.5,-358,358.75],[359.5,-359,359.75],-100360,70361,[-363,363,-365],[365,-367,367],3999999632,70369,-100370,"Assets b",70371,246,122]],
+"WindSFX": [
+[32,"WindSFX a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,808006,-1,null],
+[32,"WindSFX b",[33,383.25,384.25,385.25],[386.5,-386,386.75],[387.5,-387,387.75],-100388,70389,[-391,391,-393],[393,-395,395],3999999604,70397,-100398,"Assets b",70399,400.25,"Others b"]],
+"ReturnPoints": [
+[34,"ReturnPoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[34,"ReturnPoints b",[35,[[36,null,0],[36,"EnvMapPoints b",408],[36,null,0],[36,"Sounds b",409],[36,null,0],[36,"WindSFX b",410],[36,null,0],[36,"Messages b",411]]],[412.5,-412,412.75],[413.5,-413,413.75],-100414,70415,[-417,417,-419],[419,-421,421],3999999578,70423,-100424,"Assets b"]],
+"Messages": [
+[37,"Messages a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,-1,0,false,0,0,0,0,0,0,0],
+[37,"Messages b",[23],[442.5,-442,442.75],[443.5,-443,443.75],-100444,70445,[-447,447,-449],[449,-451,451],3999999548,70453,-100454,"Assets b",455,-457,true,-100458,70459,3999999540,70461,-100462,70463,-100464]],
+"EnvMapEffectBoxs": [
+[38,"EnvMapEffectBoxs a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0,0,0,10,-1,[0,0,0],[0,0,0],1,1,0,0,1,1,-1,0,1,10,1],
+[38,"EnvMapEffectBoxs b",[25,490.25],[491.5,-491,491.75],[492.5,-492,492.75],70493,3999999506,[495,-497,497],[-499,499,-501],70501,-100502,70503,"Assets b",504.25,505.25,253,4,-509,[509.5,-509,509.75],[510.5,-510,510.75],511.25,512.25,10,134,12,136,517,138,16,-521,18]],
+"WindPlacements": [
+[39,"WindPlacements a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[39,"WindPlacements b",[27,529.25],[530.5,-530,530.75],[531.5,-531,531.75],-100532,70533,[-535,535,-537],[537,-539,539],3999999460,70541,-100542,"Assets b"]],
+"MapConnections": [
+[40,"MapConnections a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,[0,0,0,0]],
+[40,"MapConnections b",[29,554.25,555.25],[556.5,-556,556.75],[557.5,-557,557.75],-100558,70559,[-561,561,-563],[563,-565,565],3999999434,70567,-100568,"Assets b",[66,-59,68,-61]]],
+"SourceWaypoints": [
+[41,"SourceWaypoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[41,"SourceWaypoints b",[31,580.25,581.25],[582.5,-582,582.75],[583.5,-583,583.75],-100584,70585,[-587,587,-589],[589,-591,591],3999999408,70593,-100594,"Assets b"]],
+"BuddySummonPoints": [
+[42,"BuddySummonPoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[42,"BuddySummonPoints b",[33,602.25,603.25,604.25],[605.5,-605,605.75],[606.5,-606,606.75],70607,3999999392,[609,-611,611],[-613,613,-615],70615,-100616,70617,"Assets b"]],
+"RollingObjectOverrides": [
+[43,"RollingObjectOverrides a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,-1],
+[43,"RollingObjectOverrides b",[35,[[36,null,0],[36,"EnvMapPoints b",626],[36,null,0],[36,"Sounds b",627],[36,null,0],[36,"WindSFX b",628],[36,null,0],[36,"Messages b",629]]],[630.5,-630,630.75],[631.5,-631,631.75],-100632,70633,[-635,635,-637],[637,-639,639],3999999360,70641,-100642,"Assets b",70643]],
+"OcclusionBoxes": [
+[44,"OcclusionBoxes a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0],
+[44,"OcclusionBoxes b",[23],[652.5,-652,652.75],[653.5,-653,653.75],-100654,70655,[-657,657,-659],[659,-661,661],3999999338,70663,-100664,"Assets b",70665]],
+"OcclusionPortals": [
+[45,"OcclusionPortals a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0],
+[45,"OcclusionPortals b",[25,674.25],[675.5,-675,675.75],[676.5,-676,676.75],70677,3999999322,[679,-681,681],[-683,683,-685],70685,-100686,70687,"Assets b",-100688]],
+"SoundRegions": [
+[46,"SoundRegions a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,-1,0,0,-1,-1,-1,-1,-1],
+[46,"SoundRegions b",[27,704.25],[705.5,-705,705.75],[706.5,-706,706.75],70707,3999999292,[709,-711,711],[-713,713,-715],70715,-100716,70717,"Assets b",-79,90,213,92,-100722,723,-725,96]],
+"MufflingPlanes": [
+[47,"MufflingPlanes a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[47,"MufflingPlanes b",[29,733.25,734.25],[735.5,-735,735.75],[736.5,-736,736.75],70737,3999999262,[739,-741,741],[-743,743,-745],70745,-100746,70747,"Assets b"]],
+"PatrolPoints": [
+[48,"PatrolPoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,-1],
+[48,"PatrolPoints b",[31,756.25,757.25],[758.5,-758,758.75],[759.5,-759,759.75],-100760,70761,[-763,763,-765],[765,-767,767],3999999232,70769,-100770,"Assets b",70771]],
+"WorldMapPoints": [
+[49,"WorldMapPoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,-1,null,-1,-1,null,-1,-1],
+[49,"WorldMapPoints b",[33,784.25,785.25,786.25],[787.5,-787,787.75],[788.5,-788,788.75],70789,3999999210,[791,-793,793],[-795,795,-797],70797,-100798,70799,"Assets b",-100800,"Others b",801.25,802.25,"Others b",803.25,804.25]],
+"WeatherLotRegions": [
+[50,"WeatherLotRegions a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,-1,-1,0],
+[50,"WeatherLotRegions b",[35,[[36,null,0],[36,"EnvMapPoints b",815],[36,null,0],[36,"Sounds b",816],[36,null,0],[36,"WindSFX b",817],[36,null,0],[36,"Messages b",818]]],[819.5,-819,819.75],[820.5,-820,820.75],70821,3999999178,[823,-825,825],[-827,827,-829],70829,-100830,70831,"Assets b",-100832,70833,-100834]],
+"AutoDrawGroupSamples": [
+[51,"AutoDrawGroupSamples a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[51,"AutoDrawGroupSamples b",[23],[842.5,-842,842.75],[843.5,-843,843.75],-100844,70845,[-847,847,-849],[849,-851,851],3999999148,70853,-100854,"Assets b"]],
+"GroupPlacementPoints": [
+[52,"GroupPlacementPoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0,[null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],-1,0],
+[52,"GroupPlacementPoints b",[25,865.25],[866.5,-866,866.75],[867.5,-867,867.75],-100868,70869,[-871,871,-873],[873,-875,875],3999999124,70877,-100878,"Assets b",70879,["Others b",null,"Others b","Others b"],["Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b",null],["Assets b",null,"Assets b","Assets b",null,"Assets b","Assets b",null],-100880,70881]],
+"WorldMapDiscoveryPoints": [
+[53,"WorldMapDiscoveryPoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[53,"WorldMapDiscoveryPoints b",[27,889.25],[890.5,-890,890.75],[891.5,-891,891.75],-100892,70893,[-895,895,-897],[897,-899,899],3999999100,70901,-100902,"Assets b"]],
+"WorldMapReentryPoints": [
+[54,"WorldMapReentryPoints a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[54,"WorldMapReentryPoints b",[29,910.25,911.25],[912.5,-912,912.75],[913.5,-913,913.75],-100914,70915,[-917,917,-919],[919,-921,921],3999999078,70923,-100924,"Assets b"]],
+"HitSettings": [
+[55,"HitSettings a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[55,"HitSettings b",[31,932.25,933.25],[934.5,-934,934.75],[935.5,-935,935.75],-100936,70937,[-939,939,-941],[941,-943,943],3999999056,70945,-100946,"Assets b"]],
+"FastTravelOverrides": [
+[56,"FastTravelOverrides a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0],
+[56,"FastTravelOverrides b",[33,955.25,956.25,957.25],[958.5,-958,958.75],[959.5,-959,959.75],-100960,70961,[-963,963,-965],[965,-967,967],3999999032,70969,-100970,"Assets b",70971]],
+"WeatherAssetGenerations": [
+[57,"WeatherAssetGenerations a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[57,"WeatherAssetGenerations b",[35,[[36,null,0],[36,"EnvMapPoints b",979],[36,null,0],[36,"Sounds b",980],[36,null,0],[36,"WindSFX b",981],[36,null,0],[36,"Messages b",982]]],[983.5,-983,983.75],[984.5,-984,984.75],70985,3999999014,[987,-989,989],[-991,991,-993],70993,-100994,70995,"Assets b"]],
+"PlayRegions": [
+[58,"PlayRegions a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[58,"PlayRegions b",[23],[1003.5,-1003,1003.75],[1004.5,-1004,1004.75],71005,3999998994,[1007,-1009,1009],[-1011,1011,-1013],71013,-101014,71015,"Assets b"]],
+"MidRangeEnvMapOutputs": [
+[59,"MidRangeEnvMapOutputs a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[59,"MidRangeEnvMapOutputs b",[25,1023.25],[1024.5,-1024,1024.75],[1025.5,-1025,1025.75],-101026,71027,[-1029,1029,-1031],[1031,-1033,1033],3999998966,71035,-101036,"Assets b"]],
+"RideJumps": [
+[60,"RideJumps a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,10,807100,200],
+[60,"RideJumps b",[27,1047.25],[1048.5,-1048,1048.75],[1049.5,-1049,1049.75],-101050,71051,[-1053,1053,-1055],[1055,-1057,1057],3999998942,71059,-101060,"Assets b",1061.25,-101062,71063]],
+"SoundDummys": [
+[61,"SoundDummys a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0],
+[61,"SoundDummys b",[29,1072.25,1073.25],[1074.5,-1074,1074.75],[1075.5,-1075,1075.75],-101076,71077,[-1079,1079,-1081],[1081,-1083,1083],3999998916,71085,-101086,"Assets b",80]],
+"FallPreventionOverrides": [
+[62,"FallPreventionOverrides a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[62,"FallPreventionOverrides b",[31,1095.25,1096.25],[1097.5,-1097,1097.75],[1098.5,-1098,1098.75],71099,3999998900,[1101,-1103,1103],[-1105,1105,-1107],71107,-101108,71109,"Assets b"]],
+"NavmeshCuttings": [
+[63,"NavmeshCuttings a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[63,"NavmeshCuttings b",[33,1117.25,1118.25,1119.25],[1120.5,-1120,1120.75],[1121.5,-1121,1121.75],-101122,71123,[-1125,1125,-1127],[1127,-1129,1129],3999998870,71131,-101132,"Assets b"]],
+"MapPlaceNameOverrides": [
+[64,"MapPlaceNameOverrides a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,-1],
+[64,"MapPlaceNameOverrides b",[35,[[36,null,0],[36,"EnvMapPoints b",1141],[36,null,0],[36,"Sounds b",1142],[36,null,0],[36,"WindSFX b",1143],[36,null,0],[36,"Messages b",1144]]],[1145.5,-1145,1145.75],[1146.5,-1146,1146.75],71147,3999998852,[1149,-1151,1151],[-1153,1153,-1155],71155,-101156,71157,"Assets b",-101158]],
+"BigJumpExits": [
+[65,"BigJumpExits a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[65,"BigJumpExits b",[23],[1166.5,-1166,1166.75],[1167.5,-1167,1167.75],-101168,71169,[-1171,1171,-1173],[1173,-1175,1175],3999998824,71177,-101178,"Assets b"]],
+"MountOverrides": [
+[66,"MountOverrides a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[66,"MountOverrides b",[25,1186.25],[1187.5,-1187,1187.75],[1188.5,-1188,1188.75],71189,3999998810,[1191,-1193,1193],[-1195,1195,-1197],71197,-101198,71199,"Assets b"]],
+"SmallBaseAttachs": [
+[67,"SmallBaseAttachs a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[67,"SmallBaseAttachs b",[27,1207.25],[1208.5,-1208,1208.75],[1209.5,-1209,1209.75],-101210,71211,[-1213,1213,-1215],[1215,-1217,1217],3999998782,71219,-101220,"Assets b"]],
+"BirdRoutes": [
+[68,"BirdRoutes a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0],
+[68,"BirdRoutes b",[29,1229.25,1230.25],[1231.5,-1231,1231.75],[1232.5,-1232,1232.75],71233,3999998766,[1235,-1237,1237],[-1239,1239,-1241],71241,-101242,71243,"Assets b",-101244]],
+"ClearInfos": [
+[69,"ClearInfos a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[69,"ClearInfos b",[31,1252.25,1253.25],[1254.5,-1254,1254.75],[1255.5,-1255,1255.75],-101256,71257,[-1259,1259,-1261],[1261,-1263,1263],3999998736,71265,-101266,"Assets b"]],
+"RespawnOverrides": [
+[70,"RespawnOverrides a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0],
+[70,"RespawnOverrides b",[33,1275.25,1276.25,1277.25],[1278.5,-1278,1278.75],[1279.5,-1279,1279.75],-101280,71281,[-1283,1283,-1285],[1285,-1287,1287],3999998712,71289,-101290,"Assets b",71291]],
+"UserEdgeRemovalInners": [
+[71,"UserEdgeRemovalInners a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[71,"UserEdgeRemovalInners b",[35,[[36,null,0],[36,"EnvMapPoints b",1299],[36,null,0],[36,"Sounds b",1300],[36,null,0],[36,"WindSFX b",1301],[36,null,0],[36,"Messages b",1302]]],[1303.5,-1303,1303.75],[1304.5,-1304,1304.75],71305,3999998694,[1307,-1309,1309],[-1311,1311,-1313],71313,-101314,71315,"Assets b"]],
+"UserEdgeRemovalOuters": [
+[72,"UserEdgeRemovalOuters a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[72,"UserEdgeRemovalOuters b",[23],[1323.5,-1323,1323.75],[1324.5,-1324,1324.75],71325,3999998674,[1327,-1329,1329],[-1331,1331,-1333],71333,-101334,71335,"Assets b"]],
+"DlcRideJumps": [
+[73,"DlcRideJumps a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null,0,-1,0,-1,0,0],
+[73,"DlcRideJumps b",[25,1349.25],[1350.5,-1350,1350.75],[1351.5,-1351,1351.75],-101352,71353,[-1355,1355,-1357],[1357,-1359,1359],3999998640,71361,-101362,"Assets b",1363.25,-101364,71365,-101366,71367,-101368]],
+"Others": [
+[74,"Others a",[23],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null],
+[74,"Others b",[27,1376.25],[1377.5,-1377,1377.75],[1378.5,-1378,1378.75],71379,3999998620,[1381,-1383,1383],[-1385,1385,-1387],71387,-101388,71389,"Assets b"]]}},
+{"name": "Routes", "version": 73, "lists": {
+"MufflingPortalLinks": [
+[75,"MufflingPortalLinks a",0,0],
+[75,"MufflingPortalLinks b",-101392,71393]],
+"MufflingBoxLinks": [
+[76,"MufflingBoxLinks a",0,0],
+[76,"MufflingBoxLinks b",-101396,71397]],
+"Others": [
+[77,"Others a",0,0],
+[77,"Others b",-101400,71401]]}},
+{"name": "Parts", "version": 78, "lists": {
+"MapPieces": [
+[78,"MapPieces a",-1,null,[0,0,0],[0,0,0],[1,1,1],-1,"",[79,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,[0,0,0,0,0,0,0,0],-1,0,0,0,-1],[80,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],0,0],[81,-1,-1],[82,[0,0,0,0,0,0]],[83],[84,0],[85,[0,0,0,0],0,-1,-1],[86]],
+[78,"MapPieces b",-101502,"Assets b",[1503.5,-1503,1503.75],[1504.5,-1504,1504.75],[1505.5,-1505,1505.75],-101506,"text 1507 ä火",[79,71508,240,125,-101511,1,244,3,246,5,248,7,250,9,252,11,254,[71524,3999998475,71526,3999998473,71528,3999998471,71530,3999998469],1532,137,23,-101535,71536],[80,[3999998463,71538,3999998461,71540,3999998459,71542,3999998457,71544],[3999998455,71546,3999998453,71548,3999998451,71550,3999998449,71552],[3999998447,71554,3999998445,71556,3999998443,71558,3999998441,71560],[3999998439,71562,3999998437,71564,3999998435,71566,3999998433,71568],[3999998431,71570,3999998429,71572,3999998427,71574,3999998425,71576],[3999998423,71578,3999998421,71580,3999998419,71582,3999998417,71584],189,75],[81,-101587,71588],[82,[-101589,71590,-101591,71592,-101593,71594]],[83],[84,-101595],[85,[85,-62,87,-64],89,-101601,71602],[86]]],
+"Enemies": [
+[87,"Enemies a",-1,null,[0,0,0],[0,0,0],[1,1,1],-1,"",[79,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,[0,0,0,0,0,0,0,0],-1,0,0,0,-1],[80,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],0,0],[81,-1,-1],[83],[85,[0,0,0,0],0,-1,-1],[88,-1,-1,-1],0,0,0,0,0,-1,-1,[0,0,0,0],-1,-1,-1,[0,0,0,0],0,-1,0,-1,0,null,null],
+[87,"Enemies b",71722,"Assets b",[1723.5,-1723,1723.75],[1724.5,-1724,1724.75],[1725.5,-1725,1725.75],71726,"text 1727 ä火",[79,3999998272,92,207,71731,209,96,211,98,213,100,215,102,217,104,219,106,[3999998256,71745,3999998254,71747,3999998252,71749,3999998250,71751],-1753,116,231,71755,-101756],[80,[71757,3999998242,71759,3999998240,71761,3999998238,71763,3999998236],[71765,3999998234,71767,3999998232,71769,3999998230,71771,3999998228],[71773,3999998226,71775,3999998224,71777,3999998222,71779,3999998220],[71781,3999998218,71783,3999998216,71785,3999998214,71787,3999998212],[71789,3999998210,71791,3999998208,71793,3999998206,71795,3999998204],[71797,3999998202,71799,3999998200,71801,3999998198,71803,3999998196],42,156],[81,71807,-101808],[83],[85,[46,-19,48,-21],50,-101814,71815],[88,-1817,1817,-1819],71819,-101820,71821,172,1823,-101824,1825,[-101826,71827,-101828,71829],-101830,68,-1833,[71833,-101834,71835,-101836],71837,-101838,71839,-101840,71841,"Collisions b","PatrolRoutes b"]],
+"Players": [
+[89,"Players a",-1,null,[0,0,0],[0,0,0],[1,1,1],-1,"",[79,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,[0,0,0,0,0,0,0,0],-1,0,0,0,-1],[80,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],0,0],[83],[85,[0,0,0,0],0,-1,-1]],
+[89,"Players b",71933,"Assets b",[1934.5,-1934,1934.75],[1935.5,-1935,1935.75],[1936.5,-1936,1936.75],71937,"text 1938 ä火",[79,3999998061,51,164,71942,166,55,168,57,170,59,172,61,174,63,176,65,[3999998045,71956,3999998043,71958,3999998041,71960,3999998039,71962],-1964,75,188,71966,-101967],[80,[71968,3999998031,71970,3999998029,71972,3999998027,71974,3999998025],[71976,3999998023,71978,3999998021,71980,3999998019,71982,3999998017],[71984,3999998015,71986,3999998013,71988,3999998011,71990,3999998009],[71992,3999998007,71994,3999998005,71996,3999998003,71998,3999998001],[72000,3999997999,72002,3999997997,72004,3999997995,72006,3999997993],[72008,3999997991,72010,3999997989,72012,3999997987,72014,3999997985],1,240],[83],[85,[3,-100,5,-102],7,-102023,72024]]],
+"Collisions": [
+[90,"Collisions a",-1,null,[0,0,0],[0,0,0],[1,1,1],-1,"",[79,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,[0,0,0,0,0,0,0,0],-1,0,0,0,-1],[80,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],0,0],[91,-1,[0,0,0,0,0,0,0,0]],[81,-1,-1],[92,-1,-1,-1,-1],[83],[85,[0,0,0,0],0,-1,-1],[86],8,-1,0,0,-1,-1,-1,-1,0,0,-1,-1,0,0,-1],
+[90,"Collisions b",72146,"Assets b",[2147.5,-2147,2147.75],[2148.5,-2148,2148.75],[2149.5,-2149,2149.75],72150,"text 2151 ä火",[79,3999997848,12,250,72155,252,16,254,18,129,20,131,22,133,24,135,26,[3999997832,72169,3999997830,72171,3999997828,72173,3999997826,72175],-2177,36,147,72179,-102180],[80,[72181,3999997818,72183,3999997816,72185,3999997814,72187,3999997812],[72189,3999997810,72191,3999997808,72193,3999997806,72195,3999997804],[72197,3999997802,72199,3999997800,72201,3999997798,72203,3999997796],[72205,3999997794,72207,3999997792,72209,3999997790,72211,3999997788],[72213,3999997786,72215,3999997784,72217,3999997782,72219,3999997780],[72221,3999997778,72223,3999997776,72225,3999997774,72227,3999997772],88,199],[91,72231,[3999997768,72233,3999997766,72235,3999997764,72237,3999997762,72239]],[81,-102240,72241],[92,2242.25,102,-69,2245],[83],[85,[-71,106,-73,108],219,72251,-102252],[86],112,-79,114,2256.25,2257.25,-102258,72259,-102260,120,231,122,-2265,124,235,2267]],
+"DummyAssets": [
+[93,"DummyAssets a",-1,null,[0,0,0],[0,0,0],[1,1,1],-1,"",[79,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,[0,0,0,0,0,0,0,0],-1,0,0,0,-1],[80,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],0,0],[81,-1,-1],[83],[85,[0,0,0,0],0,-1,-1]],
+[93,"DummyAssets b",72361,"Assets b",[2362.5,-2362,2362.75],[2363.5,-2363,2363.75],[2364.5,-2364,2364.75],72365,"text 2366 ä火",[79,3999997633,101,211,72370,213,105,215,107,217,109,219,111,221,113,223,115,[3999997617,72384,3999997615,72386,3999997613,72388,3999997611,72390],-2392,125,235,72394,-102395],[80,[72396,3999997603,72398,3999997601,72400,3999997599,72402,3999997597],[72404,3999997595,72406,3999997593,72408,3999997591,72410,3999997589],[72412,3999997587,72414,3999997585,72416,3999997583,72418,3999997581],[72420,3999997579,72422,3999997577,72424,3999997575,72426,3999997573],[72428,3999997571,72430,3999997569,72432,3999997567,72434,3999997565],[72436,3999997563,72438,3999997561,72440,3999997559,72442,3999997557],51,160],[81,72446,-102447],[83],[85,[55,-18,57,-20],59,-102453,72454]]],
+"DummyEnemies": [
+[94,"DummyEnemies a",-1,null,[0,0,0],[0,0,0],[1,1,1],-1,"",[79,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,[0,0,0,0,0,0,0,0],-1,0,0,0,-1],[80,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],0,0],[81,-1,-1],[83],[85,[0,0,0,0],0,-1,-1],null,0,0,0,0,0,-1,-1,[0,0,0,0],-1,-1,-1,[0,0,0,0],0,-1,0,-1,0,null,null],
+[94,"DummyEnemies b",72574,"Assets b",[2575.5,-2575,2575.75],[2576.5,-2576,2576.75],[2577.5,-2577,2577.75],72578,"text 2579 ä火",[79,3999997420,62,170,72583,172,66,174,68,176,70,178,72,180,74,182,76,[3999997404,72597,3999997402,72599,3999997400,72601,3999997398,72603],-2605,86,194,72607,-102608],[80,[72609,3999997390,72611,3999997388,72613,3999997386,72615,3999997384],[72617,3999997382,72619,3999997380,72621,3999997378,72623,3999997376],[72625,3999997374,72627,3999997372,72629,3999997370,72631,3999997368],[72633,3999997366,72635,3999997364,72637,3999997362,72639,3999997360],[72641,3999997358,72643,3999997356,72645,3999997354,72647,3999997352],[72649,3999997350,72651,3999997348,72653,3999997346,72655,3999997344],12,246],[81,72659,-102660],[83],[85,[16,-103,18,-105],20,-102666,72667],null,72671,-102672,72673,135,2675,-102676,2677,[-102678,72679,-102680,72681],-102682,38,-2685,[72685,-102686,72687,-102688],72689,-102690,72691,-102692,72693,"Collisions b","PatrolRoutes b"]],
+"ConnectCollisions": [
+[95,"ConnectCollisions a",-1,null,[0,0,0],[0,0,0],[1,1,1],-1,"",[79,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,[0,0,0,0,0,0,0,0],-1,0,0,0,-1],[80,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],0,0],[91,-1,[0,0,0,0,0,0,0,0]],[83],[85,[0,0,0,0],0,-1,-1],[86],[0,0,0,0],null],
+[95,"ConnectCollisions b",-102798,"Assets b",[2799.5,-2799,2799.75],[2800.5,-2800,2800.75],[2801.5,-2801,2801.75],-102802,"text 2803 ä火",[79,72804,139,35,-102807,37,143,39,145,41,147,43,149,45,151,47,153,[72820,3999997179,72822,3999997177,72824,3999997175,72826,3999997173],2828,163,59,-102831,72832],[80,[3999997167,72834,3999997165,72836,3999997163,72838,3999997161,72840],[3999997159,72842,3999997157,72844,3999997155,72846,3999997153,72848],[3999997151,72850,3999997149,72852,3999997147,72854,3999997145,72856],[3999997143,72858,3999997141,72860,3999997139,72862,3999997137,72864],[3999997135,72866,3999997133,72868,3999997131,72870,3999997129,72872],[3999997127,72874,3999997125,72876,3999997123,72878,3999997121,72880],215,111],[91,-102883,[72884,3999997115,72886,3999997113,72888,3999997111,72890,3999997109]],[83],[85,[121,-78,123,-80],125,-102897,72898],[86],[-84,3,-86,5],"Collisions b"]],
+"Assets": [
+[96,"Assets a",-1,null,[0,0,0],[0,0,0],[1,1,1],-1,"",[79,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,[0,0,0,0,0,0,0,0],-1,0,0,0,-1],[80,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],0,0],[91,-1,[0,0,0,0,0,0,0,0]],[81,-1,-1],[82,[0,0,0,0,0,0]],[83],[84,0],[85,[0,0,0,0],0,-1,-1],[86],[88,-1,-1,-1],[97,0,0,-1,-1,-1,-1],[98,-1,0,-1],[99,0,0,-1,0,-1,-1,0,0],[100,0,-1,0],0,0,-1,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,null,null,null,null,null,null],
+[96,"Assets b",-103051,"Assets b",[3052.5,-3052,3052.75],[3053.5,-3053,3053.75],[3054.5,-3054,3054.75],-103055,"text 3056 ä火",[79,73057,138,36,-103060,38,142,40,144,42,146,44,148,46,150,48,152,[73073,3999996926,73075,3999996924,73077,3999996922,73079,3999996920],3081,162,60,-103084,73085],[80,[3999996914,73087,3999996912,73089,3999996910,73091,3999996908,73093],[3999996906,73095,3999996904,73097,3999996902,73099,3999996900,73101],[3999996898,73103,3999996896,73105,3999996894,73107,3999996892,73109],[3999996890,73111,3999996888,73113,3999996886,73115,3999996884,73117],[3999996882,73119,3999996880,73121,3999996878,73123,3999996876,73125],[3999996874,73127,3999996872,73129,3999996870,73131,3999996868,73133],214,112],[91,-103136,[73137,3999996862,73139,3999996860,73141,3999996858,73143,3999996856]],[81,73145,-103146],[82,[73147,-103148,73149,-103150,73151,-103152]],[83],[84,73153],[85,[-83,6,-85,8],238,73159,-103160],[86],[88,3161,-3163,3163],[97,244,16,-3167,73167,-103168,73169],[98,-103170,3171.25,-101],[99,24,3174.25,26,129,28,-3179,30,133],[100,32,-111,34],137,36,-103186,38,141,73189,-3191,73191,-103192,15,15,15,15,15,15,73199,"Assets b","Assets b","Assets b","Assets b","Assets b","Assets b"]]}},
+{"name": "Layers", "version": 35, "lists": {}}]}

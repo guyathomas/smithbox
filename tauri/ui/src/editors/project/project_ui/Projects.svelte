@@ -6,7 +6,7 @@
   import { defineDrafts, report, shell } from '$lib/shell'
   import Create from './Create.svelte'
   import Overview from './Overview.svelte'
-  import { editor, guidOf } from './projects.svelte'
+  import { editor, guidOf } from './store.svelte'
   import Sidebar from './Sidebar.svelte'
   import { steadyClicks } from './steady'
   import Welcome from './Welcome.svelte'

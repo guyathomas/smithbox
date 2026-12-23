@@ -35,7 +35,7 @@ export {
   saveCurrent,
   shell,
   undo,
-} from './shell.svelte'
+} from './state.svelte'
 export { keyText } from './shortcuts.svelte'
 export { startShell } from './start'
 export { closeProject, defineDrafts, exitProgram, reloadProject, removeProject, type Draft } from './unsaved.svelte'

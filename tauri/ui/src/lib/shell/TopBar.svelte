@@ -7,7 +7,7 @@
   import LogLine from './LogLine.svelte'
   import ProjectSwitcher from './ProjectSwitcher.svelte'
   import { report } from './report'
-  import { activeContext, redo, saveAll, saveCurrent, settings, shell, undo } from './shell.svelte'
+  import { activeContext, redo, saveAll, saveCurrent, settings, shell, undo } from './state.svelte'
   import { keyText } from './shortcuts.svelte'
   import TaskStatus from './TaskStatus.svelte'
   import { exitProgram } from './unsaved.svelte'

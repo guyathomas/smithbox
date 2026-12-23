@@ -1,0 +1,116 @@
+{"types": [
+["SoulsFormats.MSBD+Model+MapPiece", "Name", "SibPath"],
+["SoulsFormats.MSBD+Model+Object", "Name", "SibPath"],
+["SoulsFormats.MSBD+Model+Enemy", "Name", "SibPath"],
+["SoulsFormats.MSBD+Model+Player", "Name", "SibPath"],
+["SoulsFormats.MSBD+Model+Collision", "Name", "SibPath"],
+["SoulsFormats.MSBD+Model+Navmesh", "Name", "SibPath"],
+["SoulsFormats.MSBD+Model+DummyObject", "Name", "SibPath"],
+["SoulsFormats.MSBD+Model+DummyEnemy", "Name", "SibPath"],
+["SoulsFormats.MSBD+Event+Light", "Name", "EventID", "PartName", "RegionName", "EntityID", "PointLightID", "PointLightBankID"],
+["SoulsFormats.MSBD+Event+Sound", "Name", "EventID", "PartName", "RegionName", "EntityID", "UnkT00", "SoundType", "SoundID"],
+["SoulsFormats.MSBD+Event+SFX", "Name", "EventID", "PartName", "RegionName", "EntityID", "UnkT00", "EffectID"],
+["SoulsFormats.MSBD+Event+Wind", "Name", "EventID", "PartName", "RegionName", "EntityID", "WindVecMin", "UnkT0C", "WindVecMax", "UnkT1C", "WindSwingCycle0", "WindSwingCycle1", "WindSwingCycle2", "WindSwingCycle3", "WindSwingPow0", "WindSwingPow1", "WindSwingPow2", "WindSwingPow3"],
+["SoulsFormats.MSBD+Event+Treasure", "Name", "EventID", "PartName", "RegionName", "EntityID", "TreasurePartName", "ItemLots"],
+["SoulsFormats.MSBD+Event+Generator", "Name", "EventID", "PartName", "RegionName", "EntityID", "MaxNum", "GenType", "LimitNum", "MinGenNum", "MaxGenNum", "MinInterval", "MaxInterval", "InitialSpawnCount", "SpawnPointNames", "SpawnPartNames"],
+["SoulsFormats.MSBD+Event+Message", "Name", "EventID", "PartName", "RegionName", "EntityID", "UnkT00", "MessageID", "MessageParam"],
+["SoulsFormats.MSBD+Region", "Name", "Shape", "Position", "Rotation", "EntityID"],
+["SoulsFormats.MSB+Shape+Point"],
+["SoulsFormats.MSBD+Part+MapPiece", "Name", "ModelName", "SibPath", "Position", "Rotation", "Scale", "DrawGroups", "DispGroups", "EntityID", "LightID", "FogID", "ScatterID", "LensFlareID", "ShadowID", "DofID", "ToneMapID", "ToneCorrectID", "LanternID", "IsShadowSrc", "IsShadowDest", "IsShadowOnly", "UnkE10", "UnkE11", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect"],
+["SoulsFormats.MSBD+Part+Object", "Name", "ModelName", "SibPath", "Position", "Rotation", "Scale", "DrawGroups", "DispGroups", "EntityID", "LightID", "FogID", "ScatterID", "LensFlareID", "ShadowID", "DofID", "ToneMapID", "ToneCorrectID", "LanternID", "IsShadowSrc", "IsShadowDest", "IsShadowOnly", "UnkE10", "UnkE11", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect", "BreakTerm", "NetSyncType", "InitAnimID", "UnkT0E", "UnkT10"],
+["SoulsFormats.MSBD+Part+Enemy", "Name", "ModelName", "SibPath", "Position", "Rotation", "Scale", "DrawGroups", "DispGroups", "EntityID", "LightID", "FogID", "ScatterID", "LensFlareID", "ShadowID", "DofID", "ToneMapID", "ToneCorrectID", "LanternID", "IsShadowSrc", "IsShadowDest", "IsShadowOnly", "UnkE10", "UnkE11", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect", "UnkT00", "UnkT04", "UnkT08", "NPCParamID", "TalkID", "PointMoveType", "PlatoonID", "CharaInitID", "CollisionName", "MovePointNames", "InitAnimID", "DamageAnimID"],
+["SoulsFormats.MSBD+Part+Player", "Name", "ModelName", "SibPath", "Position", "Rotation", "Scale", "DrawGroups", "DispGroups", "EntityID", "LightID", "FogID", "ScatterID", "LensFlareID", "ShadowID", "DofID", "ToneMapID", "ToneCorrectID", "LanternID", "IsShadowSrc", "IsShadowDest", "IsShadowOnly", "UnkE10", "UnkE11", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect", "UnkT00"],
+["SoulsFormats.MSBD+Part+Collision", "Name", "ModelName", "SibPath", "Position", "Rotation", "Scale", "DrawGroups", "DispGroups", "EntityID", "LightID", "FogID", "ScatterID", "LensFlareID", "ShadowID", "DofID", "ToneMapID", "ToneCorrectID", "LanternID", "IsShadowSrc", "IsShadowDest", "IsShadowOnly", "UnkE10", "UnkE11", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect", "HitFilterID", "SoundSpaceType", "EnvLightMapSpotIndex", "ReflectPlaneHeight", "NvmGroups", "RefTexIDs", "UnkT38", "MapNameID"],
+["SoulsFormats.MSBD+Part+Protoboss", "Name", "ModelName", "SibPath", "Position", "Rotation", "Scale", "DrawGroups", "DispGroups", "EntityID", "LightID", "FogID", "ScatterID", "LensFlareID", "ShadowID", "DofID", "ToneMapID", "ToneCorrectID", "LanternID", "IsShadowSrc", "IsShadowDest", "IsShadowOnly", "UnkE10", "UnkE11", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect", "UnkT00", "UnkT04", "UnkT08", "UnkT0C", "UnkT10", "UnkT14", "UnkT18", "UnkT1C", "UnkT20", "UnkT24", "UnkT28", "UnkT2C", "UnkT30"],
+["SoulsFormats.MSBD+Part+Navmesh", "Name", "ModelName", "SibPath", "Position", "Rotation", "Scale", "DrawGroups", "DispGroups", "EntityID", "LightID", "FogID", "ScatterID", "LensFlareID", "ShadowID", "DofID", "ToneMapID", "ToneCorrectID", "LanternID", "IsShadowSrc", "IsShadowDest", "IsShadowOnly", "UnkE10", "UnkE11", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect", "NvmGroups"],
+["SoulsFormats.MSBD+Part+DummyObject", "Name", "ModelName", "SibPath", "Position", "Rotation", "Scale", "DrawGroups", "DispGroups", "EntityID", "LightID", "FogID", "ScatterID", "LensFlareID", "ShadowID", "DofID", "ToneMapID", "ToneCorrectID", "LanternID", "IsShadowSrc", "IsShadowDest", "IsShadowOnly", "UnkE10", "UnkE11", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect", "BreakTerm", "NetSyncType", "InitAnimID", "UnkT0E", "UnkT10"],
+["SoulsFormats.MSBD+Part+DummyEnemy", "Name", "ModelName", "SibPath", "Position", "Rotation", "Scale", "DrawGroups", "DispGroups", "EntityID", "LightID", "FogID", "ScatterID", "LensFlareID", "ShadowID", "DofID", "ToneMapID", "ToneCorrectID", "LanternID", "IsShadowSrc", "IsShadowDest", "IsShadowOnly", "UnkE10", "UnkE11", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect", "UnkT00", "UnkT04", "UnkT08", "NPCParamID", "TalkID", "PointMoveType", "PlatoonID", "CharaInitID", "CollisionName", "MovePointNames", "InitAnimID", "DamageAnimID"],
+["SoulsFormats.MSBD+Part+ConnectCollision", "Name", "ModelName", "SibPath", "Position", "Rotation", "Scale", "DrawGroups", "DispGroups", "EntityID", "LightID", "FogID", "ScatterID", "LensFlareID", "ShadowID", "DofID", "ToneMapID", "ToneCorrectID", "LanternID", "IsShadowSrc", "IsShadowDest", "IsShadowOnly", "UnkE10", "UnkE11", "DrawByReflectCam", "DrawOnlyReflectCam", "UseDepthBiasFloat", "DisablePointLightEffect", "CollisionName", "MapID"],
+["SoulsFormats.MSBD+Tree", "Unk00", "Unk04", "Unk08", "Unk0C", "Unk10", "Unk14", "Unk18", "Unk1C", "Unk20", "Unk24", "Unk28", "Unk2C", "Unk30", "UnkShorts"]],
+"params": [
+{"name": "Models", "version": null, "lists": {
+"MapPieces": [
+[0,"MapPieces a",""],
+[0,"MapPieces b","text 1"]],
+"Objects": [
+[1,"Objects a",""],
+[1,"Objects b","text 2"]],
+"Enemies": [
+[2,"Enemies a",""],
+[2,"Enemies b","text 3"]],
+"Players": [
+[3,"Players a",""],
+[3,"Players b","text 4"]],
+"Collisions": [
+[4,"Collisions a",""],
+[4,"Collisions b","text 5"]],
+"Navmeshes": [
+[5,"Navmeshes a",""],
+[5,"Navmeshes b","text 6"]],
+"DummyObjects": [
+[6,"DummyObjects a",""],
+[6,"DummyObjects b","text 7"]],
+"DummyEnemies": [
+[7,"DummyEnemies a",""],
+[7,"DummyEnemies b","text 8"]]}},
+{"name": "Events", "version": null, "lists": {
+"Lights": [
+[8,"Lights a",-1,null,null,-1,0,0],
+[8,"Lights b",-100013,"ConnectCollisions b","Regions b",70014,-100015,70016]],
+"Sounds": [
+[9,"Sounds a",-1,null,null,-1,0,0,0],
+[9,"Sounds b",70022,"ConnectCollisions b","Regions b",-100023,70024,-100025,70026]],
+"SFX": [
+[10,"SFX a",-1,null,null,-1,0,0],
+[10,"SFX b",-100031,"ConnectCollisions b","Regions b",70032,-100033,70034]],
+"Wind": [
+[11,"Wind a",-1,null,null,-1,[0,0,0],0,[0,0,0],0,0,0,0,0,0,0,0,0],
+[11,"Wind b",-100049,"ConnectCollisions b","Regions b",70050,[51.5,-51,51.75],52.25,[53.5,-53,53.75],54.25,55.25,56.25,57.25,58.25,59.25,60.25,61.25,62.25]],
+"Treasures": [
+[12,"Treasures a",-1,null,null,-1,null,[-1,-1,-1,-1,-1]],
+[12,"Treasures b",70070,"ConnectCollisions b","Regions b",-100071,"ConnectCollisions b",[70072,-100073,70074,-100075,70076]]],
+"Generators": [
+[13,"Generators a",-1,null,null,-1,1,0,-1,1,1,0,0,0,[null,null,null,null],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]],
+[13,"Generators b",-100087,"ConnectCollisions b","Regions b",70088,217,91,-92,92,-94,94.25,95.25,97,["Regions b",null,"Regions b","Regions b"],["ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b","ConnectCollisions b",null]]],
+"Messages": [
+[14,"Messages a",-1,null,null,-1,0,0,0],
+[14,"Messages b",70102,"ConnectCollisions b","Regions b",-100103,104,-106,70106]]}},
+{"name": "Regions", "version": null, "lists": {
+"Regions": [
+[15,"Regions a",[16],[0,0,0],[0,0,0],-1],
+[15,"Regions b",[16],[110.5,-110,110.75],[111.5,-111,111.75],70112]]}},
+{"name": "Parts", "version": null, "lists": {
+"MapPieces": [
+[17,"MapPieces a",null,"",[0,0,0],[0,0,0],[1,1,1],[4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295],-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+[17,"MapPieces b","DummyEnemies b","text 143",[144.5,-144,144.75],[145.5,-145,145.75],[146.5,-146,146.75],[70147,3999999852,70149,3999999850],[70151,3999999848,70153,3999999846],70155,157,32,159,34,161,36,163,38,165,40,167,42,169,44,171,46,173,48]],
+"Objects": [
+[18,"Objects a",null,"",[0,0,0],[0,0,0],[1,1,1],[4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295],-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+[18,"Objects b","DummyEnemies b","text 209",[210.5,-210,210.75],[211.5,-211,211.75],[212.5,-212,212.75],[3999999787,70214,3999999785,70216],[3999999783,70218,3999999781,70220],-100221,97,224,99,226,101,228,103,230,105,232,107,234,109,236,111,238,113,240,115,-114,242,-244,70244]],
+"Enemies": [
+[19,"Enemies a",null,"",[0,0,0],[0,0,0],[1,1,1],[4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295],-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,0,0,-1,null,[null,null,null,null,null,null,null,null],0,0],
+[19,"Enemies b","DummyEnemies b","text 285",[286.5,-286,286.75],[287.5,-287,287.75],[288.5,-288,288.75],[70289,3999999710,70291,3999999708],[70293,3999999706,70295,3999999704],70297,172,48,174,50,176,52,178,54,180,56,182,58,184,60,186,62,188,64,-100316,70317,318.25,70319,-100320,70,64678,70323,"Collisions b",["Regions b",null,"Regions b","Regions b",null,"Regions b","Regions b",null],-100324,70325]],
+"Players": [
+[20,"Players a",null,"",[0,0,0],[0,0,0],[1,1,1],[4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295],-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+[20,"Players b","DummyEnemies b","text 357",[358.5,-358,358.75],[359.5,-359,359.75],[360.5,-360,360.75],[3999999639,70362,3999999637,70364],[3999999635,70366,3999999633,70368],-100369,119,245,121,247,123,249,125,251,1,253,3,128,5,130,7,132,9,134,11]],
+"Collisions": [
+[21,"Collisions a",null,"",[0,0,0],[0,0,0],[1,1,1],[4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295],-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,[4294967295,4294967295,4294967295,4294967295],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],0,-1],
+[21,"Collisions b","DummyEnemies b","text 445",[446.5,-446,446.75],[447.5,-447,447.75],[448.5,-448,448.75],[70449,3999999550,70451,3999999548],[70453,3999999546,70455,3999999544],70457,205,82,207,84,209,86,211,88,213,90,215,92,217,94,219,96,221,98,223,100,-479,479.25,[3999999520,70481,3999999518,70483],[-485,485,-487,487,-489,489,-491,491,-493,493,-495,495,-497,497,-499,499],-501,501]],
+"Protobosses": [
+[22,"Protobosses a",null,"",[0,0,0],[0,0,0],[1,1,1],[4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295],-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+[22,"Protobosses b","DummyEnemies b","text 545",[546.5,-546,546.75],[547.5,-547,547.75],[548.5,-548,548.75],[3999999451,70550,3999999449,70552],[3999999447,70554,3999999445,70556],-100557,55,179,57,181,59,183,61,185,63,187,65,189,67,191,69,193,71,195,576.25,577.25,578.25,579.25,70580,-100581,582.25,583.25,70584,-100585,586.25,-100587,70588]],
+"Navmeshes": [
+[23,"Navmeshes a",null,"",[0,0,0],[0,0,0],[1,1,1],[4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295],-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,[4294967295,4294967295,4294967295,4294967295]],
+[23,"Navmeshes b","DummyEnemies b","text 623",[624.5,-624,624.75],[625.5,-625,625.75],[626.5,-626,626.75],[70627,3999999372,70629,3999999370],[70631,3999999368,70633,3999999366],70635,129,8,131,10,133,12,135,14,137,16,139,18,141,20,143,22,145,24,[3999999346,70655,3999999344,70657]]],
+"DummyObjects": [
+[24,"DummyObjects a",null,"",[0,0,0],[0,0,0],[1,1,1],[4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295],-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+[24,"DummyObjects b","DummyEnemies b","text 693",[694.5,-694,694.75],[695.5,-695,695.75],[696.5,-696,696.75],[3999999303,70698,3999999301,70700],[3999999299,70702,3999999297,70704],-100705,77,200,79,202,81,204,83,206,85,208,87,210,89,212,91,214,93,216,95,-86,726,-728,70728]],
+"DummyEnemies": [
+[25,"DummyEnemies a",null,"",[0,0,0],[0,0,0],[1,1,1],[4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295],-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,0,0,-1,null,[null,null,null,null,null,null,null,null],0,0],
+[25,"DummyEnemies b","DummyEnemies b","text 769",[770.5,-770,770.75],[771.5,-771,771.75],[772.5,-772,772.75],[70773,3999999226,70775,3999999224],[70777,3999999222,70779,3999999220],70781,148,28,150,30,152,32,154,34,156,36,158,38,160,40,162,42,164,44,-100800,70801,802.25,70803,-100804,50,64194,70807,"Collisions b",["Regions b",null,"Regions b","Regions b",null,"Regions b","Regions b",null],-100808,70809]],
+"ConnectCollisions": [
+[26,"ConnectCollisions a",null,"",[0,0,0],[0,0,0],[1,1,1],[4294967295,4294967295,4294967295,4294967295],[4294967295,4294967295,4294967295,4294967295],-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,[10,2,0,0]],
+[26,"ConnectCollisions b","DummyEnemies b","text 844",[845.5,-845,845.75],[846.5,-846,846.75],[847.5,-847,847.75],[70848,3999999151,70850,3999999149],[70852,3999999147,70854,3999999145],70856,223,103,225,105,227,107,229,109,231,111,233,113,235,115,237,117,239,119,"Collisions b",[241,121,243,123]]]}},
+{"name": "Trees", "version": null, "lists": {
+"Trees": [
+[27,0,0,0,0,0,0,0,0,0,0,0,0,0,[]],
+[27,892.25,893.25,894.25,-100895,896.25,897.25,898.25,-100899,900.25,901.25,902.25,-100903,904.25,[-906,906,-908]]]}}]}

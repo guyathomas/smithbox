@@ -3,7 +3,7 @@
   import { drag, Icon, t, tooltip } from '$lib/kit'
   import type { EditorInfo } from './define'
   import { moved, projectEditor, settingsEditor } from './editors'
-  import { setSetting, settings, shell } from './shell.svelte'
+  import { setSetting, settings, shell } from './state.svelte'
 
   const labels = $derived(settings.Interface_Editor_Rail_Text_Labels)
   const scale = $derived(Math.min(Math.max(settings.Interface_Editor_Rail_Icon_Scale || 1, 0.5), 3))

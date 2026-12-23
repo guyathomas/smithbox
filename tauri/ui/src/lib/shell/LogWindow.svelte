@@ -5,7 +5,7 @@
   import { Button, IconButton, Rows, t, Tabs } from '$lib/kit'
   import { clearLog, lineText, log, type LogName } from './log.svelte'
   import { report } from './report'
-  import { settings, shell } from './shell.svelte'
+  import { settings, shell } from './state.svelte'
 
   const name = $derived<LogName>(shell.logOpen ?? 'actions')
   const entries = $derived(log[name])

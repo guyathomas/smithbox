@@ -5,7 +5,7 @@
   import { toolsOf, type Tool } from './define'
   import { groupBy } from './group'
   import { crash } from './report'
-  import { openTools, setSetting, settings } from './shell.svelte'
+  import { openTools, setSetting, settings } from './state.svelte'
   import { useView } from './view'
 
   const view = useView()

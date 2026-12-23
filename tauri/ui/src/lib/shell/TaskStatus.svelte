@@ -1,7 +1,7 @@
 <!-- What the program is busy with. A press shows all of it, with a way to cancel. -->
 <script lang="ts">
   import { Popup, Progress, t } from '$lib/kit'
-  import { shell } from './shell.svelte'
+  import { shell } from './state.svelte'
 
   let open = $state(false)
   let button = $state<HTMLButtonElement>()

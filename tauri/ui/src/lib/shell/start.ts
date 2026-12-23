@@ -3,7 +3,7 @@ import { defineShortcuts, panels, toolsPanel } from './define'
 import { flushLayout, loadLayout } from './layout'
 import { startLog } from './log.svelte'
 import { report, reportAll } from './report'
-import { redo, saveCurrent, shell, undo } from './shell.svelte'
+import { redo, saveCurrent, shell, undo } from './state.svelte'
 import { startShortcuts } from './shortcuts.svelte'
 import { watchClosing } from './unsaved.svelte'
 

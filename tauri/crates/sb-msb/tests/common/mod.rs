@@ -106,17 +106,26 @@ pub fn check_except<M: MapFile>(name: &str, different: &[&str]) -> M {
             let entry = param.remove(i).unwrap();
             let json = serde_json::to_string(&entry).unwrap();
             let mut read = ObjectValue::from_json(&entry.ty, &serde_json::from_str(&json).unwrap()).unwrap();
-            // Hidden fields aren't in JSON
-            for (index, field) in entry.ty.fields.iter().enumerate().filter(|(_, field)| field.access == Access::Hidden)
-            {
-                assert_eq!(read.fields[index], field.default);
-                read.fields[index] = entry.fields[index].clone();
-            }
+            restore_hidden(&mut read, &entry);
             param.insert(i, &read).unwrap();
         }
     }
     assert!(rebuilt == msb, "{name}: JSON changes something");
     msb
+}
+
+/// Hidden fields aren't in JSON.
+fn restore_hidden(read: &mut ObjectValue, entry: &ObjectValue) {
+    for (index, field) in entry.ty.fields.iter().enumerate() {
+        match (&mut read.fields[index], &entry.fields[index]) {
+            (read, value) if field.access == Access::Hidden => {
+                assert_eq!(*read, field.default);
+                *read = value.clone();
+            }
+            (Value::Object(read), Value::Object(value)) => restore_hidden(read, value),
+            _ => {}
+        }
+    }
 }
 
 /// Compares new entries of every kind with those of the C#. `different` are properties that are deliberately other.
@@ -257,6 +266,24 @@ fn is_cut_in_csharp(error: &str) -> bool {
 /// Makes the same changes as `MsbFixtures.WriteDamaged` and compares what comes of them. `excused` gets the error and the
 /// damaged file where only the Rust fails, and says whether it should.
 pub fn check_damaged_like_csharp<M: MapFile>(folder: &str, excused: impl Fn(&str, &[u8]) -> bool) {
+    check_damaged_except::<M>(folder, excused, |_, _, _| false);
+}
+
+/// `lose` takes out of a map what is deliberately kept and C# loses.
+pub fn check_damaged_with<M: MapFile>(folder: &str, lose: impl Fn(&mut M), excused: impl Fn(&str, &[u8]) -> bool) {
+    check_damaged_except::<M>(folder, excused, |msb, _, _| {
+        lose(msb);
+        false
+    });
+}
+
+/// The same for a game where the Rust deliberately does something else. `different` gets each map that could be read and
+/// what the C# made of it, and whether asserts are ignored. It can change the map to what the C# has then, or say that they don't have to be the same.
+pub fn check_damaged_except<M: MapFile>(
+    folder: &str,
+    excused: impl Fn(&str, &[u8]) -> bool,
+    different: impl Fn(&mut M, &str, bool) -> bool,
+) {
     let list = String::from_utf8(fixture(&format!("{folder}/damaged.txt"))).unwrap();
     let (mut name, mut data) = ("", Vec::new());
     let (mut count, mut written) = (0, 0);
@@ -277,7 +304,11 @@ pub fn check_damaged_like_csharp<M: MapFile>(folder: &str, excused: impl Fn(&str
                 damaged[position + i] = u8::from_str_radix(std::str::from_utf8(digits).unwrap(), 16).unwrap();
             }
         }
-        let result = M::from_bytes_with(&damaged, words.len() == 4).and_then(|msb| msb.to_bytes());
+        let mut deliberate = false;
+        let result = M::from_bytes_with(&damaged, words.len() == 4).and_then(|mut msb| {
+            deliberate = different(&mut msb, words[2], words.len() == 4);
+            msb.to_bytes()
+        });
         count += 1;
         let same = match &result {
             Ok(bytes) => {
@@ -291,7 +322,7 @@ pub fn check_damaged_like_csharp<M: MapFile>(folder: &str, excused: impl Fn(&str
                     || excused(&error.to_string(), &damaged)
             }
         };
-        if !same {
+        if !same && !deliberate {
             wrong.push(format!("{name} {line}: {:?}", result.map(|bytes| bytes.len())));
         }
     }

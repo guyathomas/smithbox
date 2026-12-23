@@ -7,7 +7,7 @@
   import type { EditorDock } from './dock.svelte'
   import { editorInfo } from './editors'
   import { crash, report } from './report'
-  import { shell } from './shell.svelte'
+  import { shell } from './state.svelte'
   import type { PanelView } from './view'
 
   let { dock, id, slot }: { dock: EditorDock; id: string; slot: number | undefined } = $props()

@@ -4,7 +4,7 @@ import { finishEdits, isDialogOpen, isTextEntry } from '$lib/kit'
 import type { BindingInfo, KeybindId } from '../../bindings/sb-settings/settings'
 import { shortcuts, type Shortcut } from './define'
 import { report } from './report'
-import { activeContext, shell } from './shell.svelte'
+import { activeContext, shell } from './state.svelte'
 
 let bindings = $state.raw<Partial<Record<KeybindId, BindingInfo[]>>>({})
 

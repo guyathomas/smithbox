@@ -5,7 +5,7 @@
   import { Button, ContextMenu, Icon, SearchField, t, tooltip, type MenuItem } from '$lib/kit'
   import { report, shell } from '$lib/shell'
   import type { ListedProject } from '../../../bindings/sb-core/app_host'
-  import { editor, gameName, guidOf } from './projects.svelte'
+  import { editor, gameName, guidOf } from './store.svelte'
   import { groupProjects } from './sidebar'
 
   let filter = $state({ text: '', exact: false })

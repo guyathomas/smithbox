@@ -4,7 +4,7 @@ namespace Smithbox.Parity.MsbTables;
 public sealed record Hook(string Name, string Type, string Read, string Write);
 
 /// <summary>Makes one list of steps out of what the reader and the writer do. Whatever doesn't match becomes a hook.</summary>
-public sealed class Merge(string place, string typeName, List<Hook> hooks, Action<string> report)
+public sealed class Merge(string place, string typeName, List<Hook> hooks, Action<string> report, Action<string> use)
 {
     private int _count;
 
@@ -151,6 +151,8 @@ public sealed class Merge(string place, string typeName, List<Hook> hooks, Actio
 
     private static int Size(string rust) => rust switch { "i8" or "u8" or "bool" => 1, "i16" or "u16" => 2, "i64" or "u64" or "f64" => 8, "varint" => 0, _ => 4 };
 
+    private static IEnumerable<string> Lines(Op op) => [op.Source, .. (op.Body ?? []).SelectMany(Lines)];
+
     /// <summary>Joins constants in a row, which the reader and the writer may divide differently.</summary>
     private static List<Op> Runs(List<Op> ops)
     {
@@ -190,10 +192,19 @@ public sealed class Merge(string place, string typeName, List<Hook> hooks, Actio
                 return;
             if (Zip(gapRead, gapWrite) is { } pairs)
                 result.AddRange(pairs);
+            else if (gapRead.Count == 0 && gapWrite.All(op => op.Is("fields") && op.Key.StartsWith("f:")))
+            {
+                foreach (var name in gapWrite.Select(op => op.Key.Split(':')[1]))
+                {
+                    report($"the reader leaves out {name}, so the C# moves what follows it each time it saves. It is read here");
+                    use(name);
+                }
+                result.AddRange(gapWrite);
+            }
             else
             {
                 var name = _count++ == 0 ? place : $"{place}_{_count}";
-                hooks.Add(new Hook(name, typeName, string.Join("\n", gapRead.Select(op => op.Source)), string.Join("\n", gapWrite.Select(op => op.Source))));
+                hooks.Add(new Hook(name, typeName, string.Join("\n", gapRead.SelectMany(Lines)), string.Join("\n", gapWrite.SelectMany(Lines))));
                 result.Add(new Op { Text = $"hook({name})" });
             }
             gapRead = [];

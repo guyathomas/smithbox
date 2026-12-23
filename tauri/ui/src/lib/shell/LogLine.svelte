@@ -2,7 +2,7 @@
 <script lang="ts">
   import { Icon, t, tooltip } from '$lib/kit'
   import { log, type Entry, type LogName } from './log.svelte'
-  import { settings, shell } from './shell.svelte'
+  import { settings, shell } from './state.svelte'
 
   let { name }: { name: LogName } = $props()
 

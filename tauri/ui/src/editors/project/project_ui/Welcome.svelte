@@ -1,7 +1,7 @@
 <!-- With no projects: what a project is, and the ways to make one. -->
 <script lang="ts">
   import { Button, EmptyState, t, tooltip } from '$lib/kit'
-  import { editor, gameName } from './projects.svelte'
+  import { editor, gameName } from './store.svelte'
 
   const installed = $derived(editor.games?.games.filter((game) => game.installed) ?? [])
 </script>

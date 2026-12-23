@@ -10,7 +10,7 @@ import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
 import type { FormCheck, NewProject } from '../../../bindings/ed-project/project_ui'
 import type { ListedProject, ProjectConfiguration } from '../../../bindings/sb-core/app_host'
 import own from '../../../../../assets/Localization/English/core-project-ui.json'
-import { cleanPath, editor } from './projects.svelte'
+import { cleanPath, editor } from './store.svelte'
 import Projects from './Projects.svelte'
 import { groupProjects } from './sidebar'
 

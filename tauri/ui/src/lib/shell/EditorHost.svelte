@@ -7,7 +7,7 @@
   import DockArea from './DockArea.svelte'
   import { editorInfo } from './editors'
   import { report } from './report'
-  import { shell } from './shell.svelte'
+  import { shell } from './state.svelte'
   import { reloadProject } from './unsaved.svelte'
 
   const editor = $derived(shell.editor)

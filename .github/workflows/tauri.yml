@@ -96,6 +96,9 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm exec playwright install --with-deps chromium
 
+      - name: File names that Windows can tell apart
+        run: sh ../ci/check-names.sh
+
       - name: Format
         run: pnpm format:check
 

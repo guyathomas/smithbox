@@ -12,7 +12,7 @@ import { panels, views } from '../define'
 import { demoViews, defineDemo } from '../demo/panels'
 import { inOrder, moved, editors } from '../editors'
 import { defaultKeys, fakeProgram, type FakeProgram } from '../testing'
-import { unsaved } from '../shell.svelte'
+import { unsaved } from '../state.svelte'
 import { answerPrompt, closeProject, exitProgram, prompt } from '../unsaved.svelte'
 
 let program: FakeProgram

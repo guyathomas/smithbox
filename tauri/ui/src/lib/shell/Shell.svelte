@@ -4,7 +4,7 @@
   import LogDrawer from './LogDrawer.svelte'
   import Messages from './Messages.svelte'
   import Rail from './Rail.svelte'
-  import { shell } from './shell.svelte'
+  import { shell } from './state.svelte'
   import TopBar from './TopBar.svelte'
   import UnsavedPrompt from './UnsavedPrompt.svelte'
 </script>

@@ -1,0 +1,220 @@
+{"types": [
+["SoulsFormats.MSBS+Model+MapPiece", "SibPath", "Unk1C", "Name", "UnkT00", "UnkT01", "UnkT02", "UnkT04", "UnkT08", "UnkT0C", "UnkT10", "UnkT14", "UnkT18"],
+["SoulsFormats.MSBS+Model+Object", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSBS+Model+Enemy", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSBS+Model+Player", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSBS+Model+Collision", "SibPath", "Unk1C", "Name"],
+["SoulsFormats.MSBS+Event+Treasure", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "TreasurePartName", "ItemLotID", "ActionButtonID", "PickupAnimID", "InChest", "StartDisabled"],
+["SoulsFormats.MSBS+Event+Generator", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "MaxNum", "GenType", "LimitNum", "MinGenNum", "MaxGenNum", "MinInterval", "MaxInterval", "InitialSpawnCount", "MinSpawnDelay", "MaxSpawnDelay", "SpawnRegionNames", "SpawnPartNames"],
+["SoulsFormats.MSBS+Event+ObjAct", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "ObjActEntityID", "ObjActPartName", "ObjActPartIndex", "ObjActID", "StateType", "EventFlagID"],
+["SoulsFormats.MSBS+Event+MapOffset", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "Position", "RotationY"],
+["SoulsFormats.MSBS+Event+PatrolInfo", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "PatrolType", "WalkRegionNames", "WREntries"],
+["SoulsFormats.MSBS+Event+PatrolInfo+WREntry", "RegionName", "ArrivalAnimID", "ArrivalWaitTime"],
+["SoulsFormats.MSBS+Event+PlatoonInfo", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "PlatoonIDScriptActive", "State", "GroupPartNames"],
+["SoulsFormats.MSBS+Event+ResourceItemInfo", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "ResourceItemLotParamID"],
+["SoulsFormats.MSBS+Event+GrassLodParam", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "GrassLodRangeParamID"],
+["SoulsFormats.MSBS+Event+SkitInfo", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "UnkT00", "UnkT04", "UnkT05", "UnkT06", "UnkT07"],
+["SoulsFormats.MSBS+Event+PlacementGroup", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "PlacementGroupEnemyNames"],
+["SoulsFormats.MSBS+Event+PartsGroup", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name"],
+["SoulsFormats.MSBS+Event+Talk", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "UnkT00", "EnemyNames", "TalkIDs", "UnkT44", "UnkT46", "UnkT48"],
+["SoulsFormats.MSBS+Event+AutoDrawGroupCollision", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name", "AutoDrawGroupPointName", "AutoDrawGroupPointIndex", "OwningCollisionName", "OwningCollisionIndex"],
+["SoulsFormats.MSBS+Event+Other", "EventID", "PartName", "PartIndex", "RegionName", "RegionIndex", "EntityID", "Name"],
+["SoulsFormats.MSBS+Region+InvasionPoint", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "Priority"],
+["SoulsFormats.MSB+Shape+Point"],
+["SoulsFormats.MSBS+Region+EnvironmentMapPoint", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "UnkT00", "UnkT04", "UnkT0C", "UnkT10", "UnkT14", "UnkT18", "UnkT1C", "UnkT20", "UnkT24", "UnkT28"],
+["SoulsFormats.MSB+Shape+Circle", "Radius"],
+["SoulsFormats.MSBS+Region+Sound", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "SoundType", "SoundID", "ChildRegionNames", "UnkT48"],
+["SoulsFormats.MSB+Shape+Sphere", "Radius"],
+["SoulsFormats.MSBS+Region+SFX", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "EffectID", "UnkT04", "StartDisabled"],
+["SoulsFormats.MSB+Shape+Cylinder", "Radius", "Height"],
+["SoulsFormats.MSBS+Region+WindSFX", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "EffectID", "WindAreaName", "WindAreaIndex", "UnkT18"],
+["SoulsFormats.MSB+Shape+Rectangle", "Width", "Depth"],
+["SoulsFormats.MSBS+Region+SpawnPoint", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID"],
+["SoulsFormats.MSB+Shape+Box", "Width", "Depth", "Height"],
+["SoulsFormats.MSBS+Region+PatrolRoute", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID"],
+["SoulsFormats.MSB+Shape+Composite", "Children"],
+["SoulsFormats.MSB+Shape+Composite+Child", "RegionName", "unkShapeSubtractType"],
+["SoulsFormats.MSBS+Region+WarpPoint", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID"],
+["SoulsFormats.MSBS+Region+ActivationArea", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID"],
+["SoulsFormats.MSBS+Region+Event", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID"],
+["SoulsFormats.MSBS+Region+Logic", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID"],
+["SoulsFormats.MSBS+Region+EnvironmentMapEffectBox", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "DisplayDistance", "FadeDistance", "ParallaxCorrection", "Priority", "UnkT0A", "UnkT24", "AmbientDiffuseIntensity", "AmbientSpecularIntensity"],
+["SoulsFormats.MSBS+Region+WindArea", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID"],
+["SoulsFormats.MSBS+Region+MufflingBox", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "UnkT00"],
+["SoulsFormats.MSBS+Region+MufflingPortal", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "UnkT00"],
+["SoulsFormats.MSBS+Region+SoundSpaceOverride", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "UnkT00", "UnkT01"],
+["SoulsFormats.MSBS+Region+MufflingPlane", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID"],
+["SoulsFormats.MSBS+Region+PartsGroupArea", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "UnkT00"],
+["SoulsFormats.MSBS+Region+AutoDrawGroupPoint", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID", "UnkT00"],
+["SoulsFormats.MSBS+Region+Other", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID"],
+["SoulsFormats.MSBS+Route+MufflingPortalLink", "Name", "Unk08", "Unk0C"],
+["SoulsFormats.MSBS+Route+MufflingBoxLink", "Name", "Unk08", "Unk0C"],
+["SoulsFormats.MSBS+Part+MapPiece", "Name", "ModelName", "ModelIndex", "SibPath", "Position", "Rotation", "Scale", "EntityID", "UnkE04", "UnkE05", "UnkE06", "LanternID", "LodParamID", "UnkE09", "IsPointLightShadowSrc", "UnkE0B", "IsShadowSrc", "IsStaticShadowSrc", "IsCascade3ShadowSrc", "UnkE0F", "UnkE10", "IsShadowDest", "IsShadowOnly", "DrawByReflectCam", "DrawOnlyReflectCam", "EnableOnAboveShadow", "DisablePointLightEffect", "UnkE17", "UnkE18", "EntityGroupIDs", "UnkE3C", "UnkE40", "DisplayDataStruct", "GparamConfig", "GrassConfigStruct"],
+["SoulsFormats.MSBS+Part+DisplayDataStruct", "DisplayGroups", "DrawGroups", "CollisionMask", "Condition1", "Condition2"],
+["SoulsFormats.MSBS+Part+GparamConfig", "LightSetID", "FogParamID", "LightScatteringID", "EnvMapID"],
+["SoulsFormats.MSBS+Part+GrassConfigStruct", "GrassTypeParamID0", "GrassTypeParamID1", "GrassTypeParamID2", "GrassTypeParamID3", "GrassTypeParamID4", "GrassTypeParamID5"],
+["SoulsFormats.MSBS+Part+Object", "Name", "ModelName", "ModelIndex", "SibPath", "Position", "Rotation", "Scale", "EntityID", "UnkE04", "UnkE05", "UnkE06", "LanternID", "LodParamID", "UnkE09", "IsPointLightShadowSrc", "UnkE0B", "IsShadowSrc", "IsStaticShadowSrc", "IsCascade3ShadowSrc", "UnkE0F", "UnkE10", "IsShadowDest", "IsShadowOnly", "DrawByReflectCam", "DrawOnlyReflectCam", "EnableOnAboveShadow", "DisablePointLightEffect", "UnkE17", "UnkE18", "EntityGroupIDs", "UnkE3C", "UnkE40", "GparamConfig", "ObjPartName1", "ObjPartIndex1", "BreakTerm", "NetSyncType", "UnkT0E", "SetMainObjStructureBooleans", "AnimID", "ModelSfxParamRelativeID", "UnkT1A", "ObjPartName2", "ObjPartIndex2", "ObjPartName3", "ObjPartIndex3", "DisplayDataStruct"],
+["SoulsFormats.MSBS+Part+Enemy", "Name", "ModelName", "ModelIndex", "SibPath", "Position", "Rotation", "Scale", "EntityID", "UnkE04", "UnkE05", "UnkE06", "LanternID", "LodParamID", "UnkE09", "IsPointLightShadowSrc", "UnkE0B", "IsShadowSrc", "IsStaticShadowSrc", "IsCascade3ShadowSrc", "UnkE0F", "UnkE10", "IsShadowDest", "IsShadowOnly", "DrawByReflectCam", "DrawOnlyReflectCam", "EnableOnAboveShadow", "DisablePointLightEffect", "UnkE17", "UnkE18", "EntityGroupIDs", "UnkE3C", "UnkE40", "GparamConfig", "ThinkParamID", "NPCParamID", "UnkT10", "PlatoonID", "CharaInitID", "CollisionPartName", "CollisionPartIndex", "WalkRouteName", "WalkRouteIndex", "InitAnimIDType", "UnkT24", "BackupEventAnimID", "EventFlagID", "EventFlagCompareState", "UnkT48", "UnkT4C", "UnkT50", "UnkT78", "UnkT84", "DisplayDataStruct"],
+["SoulsFormats.MSBS+Part+Player", "Name", "ModelName", "ModelIndex", "SibPath", "Position", "Rotation", "Scale", "EntityID", "UnkE04", "UnkE05", "UnkE06", "LanternID", "LodParamID", "UnkE09", "IsPointLightShadowSrc", "UnkE0B", "IsShadowSrc", "IsStaticShadowSrc", "IsCascade3ShadowSrc", "UnkE0F", "UnkE10", "IsShadowDest", "IsShadowOnly", "DrawByReflectCam", "DrawOnlyReflectCam", "EnableOnAboveShadow", "DisablePointLightEffect", "UnkE17", "UnkE18", "EntityGroupIDs", "UnkE3C", "UnkE40"],
+["SoulsFormats.MSBS+Part+Collision", "Name", "ModelName", "ModelIndex", "SibPath", "Position", "Rotation", "Scale", "EntityID", "UnkE04", "UnkE05", "UnkE06", "LanternID", "LodParamID", "UnkE09", "IsPointLightShadowSrc", "UnkE0B", "IsShadowSrc", "IsStaticShadowSrc", "IsCascade3ShadowSrc", "UnkE0F", "UnkE10", "IsShadowDest", "IsShadowOnly", "DrawByReflectCam", "DrawOnlyReflectCam", "EnableOnAboveShadow", "DisablePointLightEffect", "UnkE17", "UnkE18", "EntityGroupIDs", "UnkE3C", "UnkE40", "DisplayDataStruct", "DisplayGroupStruct", "GparamConfig", "SceneGparamConfig", "HitFilterID", "SoundSpaceType", "ReflectPlaneHeight", "MapNameID", "DisableStart", "UnkT17", "DisableBonfireEntityID", "UnkT24", "UnkT25", "UnkT26", "MapVisibility", "PlayRegionID", "LockCamParamID", "UnkT3C", "UnkT40", "UnkT44", "UnkT48", "UnkT4C", "UnkT50", "UnkT54"],
+["SoulsFormats.MSBS+Part+DisplayGroupStruct", "Condition", "DispGroups", "Unk24", "Unk26"],
+["SoulsFormats.MSBS+Part+SceneGparamConfig", "EventIDs", "TransitionTime"],
+["SoulsFormats.MSBS+Part+DummyObject", "Name", "ModelName", "ModelIndex", "SibPath", "Position", "Rotation", "Scale", "EntityID", "UnkE04", "UnkE05", "UnkE06", "LanternID", "LodParamID", "UnkE09", "IsPointLightShadowSrc", "UnkE0B", "IsShadowSrc", "IsStaticShadowSrc", "IsCascade3ShadowSrc", "UnkE0F", "UnkE10", "IsShadowDest", "IsShadowOnly", "DrawByReflectCam", "DrawOnlyReflectCam", "EnableOnAboveShadow", "DisablePointLightEffect", "UnkE17", "UnkE18", "EntityGroupIDs", "UnkE3C", "UnkE40", "GparamConfig", "ObjPartName1", "ObjPartIndex1", "BreakTerm", "NetSyncType", "UnkT0E", "SetMainObjStructureBooleans", "AnimID", "ModelSfxParamRelativeID", "UnkT1A", "ObjPartName2", "ObjPartIndex2", "ObjPartName3", "ObjPartIndex3"],
+["SoulsFormats.MSBS+Part+DummyEnemy", "Name", "ModelName", "ModelIndex", "SibPath", "Position", "Rotation", "Scale", "EntityID", "UnkE04", "UnkE05", "UnkE06", "LanternID", "LodParamID", "UnkE09", "IsPointLightShadowSrc", "UnkE0B", "IsShadowSrc", "IsStaticShadowSrc", "IsCascade3ShadowSrc", "UnkE0F", "UnkE10", "IsShadowDest", "IsShadowOnly", "DrawByReflectCam", "DrawOnlyReflectCam", "EnableOnAboveShadow", "DisablePointLightEffect", "UnkE17", "UnkE18", "EntityGroupIDs", "UnkE3C", "UnkE40", "GparamConfig", "ThinkParamID", "NPCParamID", "UnkT10", "PlatoonID", "CharaInitID", "CollisionPartName", "CollisionPartIndex", "WalkRouteName", "WalkRouteIndex", "InitAnimIDType", "UnkT24", "BackupEventAnimID", "EventFlagID", "EventFlagCompareState", "UnkT48", "UnkT4C", "UnkT50", "UnkT78", "UnkT84"],
+["SoulsFormats.MSBS+Part+ConnectCollision", "Name", "ModelName", "ModelIndex", "SibPath", "Position", "Rotation", "Scale", "EntityID", "UnkE04", "UnkE05", "UnkE06", "LanternID", "LodParamID", "UnkE09", "IsPointLightShadowSrc", "UnkE0B", "IsShadowSrc", "IsStaticShadowSrc", "IsCascade3ShadowSrc", "UnkE0F", "UnkE10", "IsShadowDest", "IsShadowOnly", "DrawByReflectCam", "DrawOnlyReflectCam", "EnableOnAboveShadow", "DisablePointLightEffect", "UnkE17", "UnkE18", "EntityGroupIDs", "UnkE3C", "UnkE40", "DisplayGroupStruct", "CollisionName", "CollisionIndex", "MapID"]],
+"params": [
+{"name": "Models", "version": 35, "lists": {
+"MapPieces": [
+[0,"",0,"MapPieces a",false,false,false,0,0,0,0,0,0],
+[0,"text 11 ä火",-100012,"MapPieces b",true,true,true,16.25,17.25,18.25,19.25,20.25,21.25]],
+"Objects": [
+[1,"",0,"Objects a"],
+[1,"text 23 ä火",70024,"Objects b"]],
+"Enemies": [
+[2,"",0,"Enemies a"],
+[2,"text 26 ä火",70027,"Enemies b"]],
+"Players": [
+[3,"",0,"Players a"],
+[3,"text 29 ä火",70030,"Players b"]],
+"Collisions": [
+[4,"",0,"Collisions a"],
+[4,"text 32 ä火",70033,"Collisions b"]]}},
+{"name": "Events", "version": 35, "lists": {
+"Treasures": [
+[5,-1,null,-1,null,-1,-1,"Treasures a",null,-1,-1,-1,false,false],
+[5,70043,"ConnectCollisions b",15,"Others b",39,-100046,"Treasures b","ConnectCollisions b",70047,-100048,70049,true,true]],
+"Generators": [
+[6,-1,null,-1,null,-1,-1,"Generators a",1,0,-1,1,1,0,0,0,0,0,[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]],
+[6,-100066,"ConnectCollisions b",15,"Others b",39,70069,"Generators b",198,72,-73,73,-75,75.25,76.25,78,78.25,79.25,["Others b",null,"Others b","Others b",null,"Others b","Others b",null],["ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b","ConnectCollisions b",null]]],
+"ObjActs": [
+[7,-1,null,-1,null,-1,-1,"ObjActs a",-1,null,-1,-1,0,-1],
+[7,70089,"ConnectCollisions b",15,"Others b",39,-100092,"ObjActs b",70093,"ConnectCollisions b",15,70095,224,70097]],
+"MapOffsets": [
+[8,-1,null,-1,null,-1,-1,"MapOffsets a",[0,0,0],0],
+[8,-100104,"ConnectCollisions b",15,"Others b",39,70107,"MapOffsets b",[108.5,-108,108.75],109.25]],
+"PatrolInfo": [
+[9,-1,null,-1,null,-1,-1,"PatrolInfo a",0,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[[10,null,0,0],[10,null,0,0],[10,null,0,0],[10,null,0,0],[10,null,0,0]]],
+[9,70125,"ConnectCollisions b",15,"Others b",39,-100128,"PatrolInfo b",70129,["Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null],[[10,"Others b",-100130,70131],[10,"Others b",-100132,70133],[10,"Others b",-100134,70135],[10,"Others b",-100136,70137],[10,"Others b",-100138,70139]]]],
+"PlatoonInfo": [
+[11,-1,null,-1,null,-1,-1,"PlatoonInfo a",0,0,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]],
+[11,-100146,"ConnectCollisions b",15,"Others b",39,70149,"PlatoonInfo b",-100150,70151,["ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b",null,"ConnectCollisions b","ConnectCollisions b","ConnectCollisions b",null]]],
+"ResourceItemInfo": [
+[12,-1,null,-1,null,-1,-1,"ResourceItemInfo a",0],
+[12,70157,"ConnectCollisions b",15,"Others b",39,-100160,"ResourceItemInfo b",70161]],
+"GrassLodParams": [
+[13,-1,null,-1,null,-1,-1,"GrassLodParams a",0],
+[13,70167,"ConnectCollisions b",15,"Others b",39,-100170,"GrassLodParams b",70171]],
+"SkitInfo": [
+[14,-1,null,-1,null,-1,-1,"SkitInfo a",0,0,0,0,0],
+[14,70181,"ConnectCollisions b",15,"Others b",39,-100184,"SkitInfo b",70185,187,62,189,64]],
+"PlacementGroups": [
+[15,-1,null,-1,null,-1,-1,"PlacementGroups a",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]],
+[15,-100194,"ConnectCollisions b",15,"Others b",39,70197,"PlacementGroups b",["DummyEnemies b",null,"DummyEnemies b","DummyEnemies b",null,"DummyEnemies b","DummyEnemies b",null,"DummyEnemies b","DummyEnemies b","DummyEnemies b",null,"DummyEnemies b","DummyEnemies b",null,"DummyEnemies b","DummyEnemies b",null,"DummyEnemies b","DummyEnemies b","DummyEnemies b",null,"DummyEnemies b","DummyEnemies b",null,"DummyEnemies b","DummyEnemies b",null,"DummyEnemies b","DummyEnemies b","DummyEnemies b",null]]],
+"PartsGroups": [
+[16,-1,null,-1,null,-1,-1,"PartsGroups a"],
+[16,-100202,"ConnectCollisions b",15,"Others b",39,70205,"PartsGroups b"]],
+"Talks": [
+[17,-1,null,-1,null,-1,-1,"Talks a",0,[null,null,null,null,null,null,null,null],[0,0,0,0,0,0,0,0],0,0,0],
+[17,-100222,"ConnectCollisions b",15,"Others b",39,70225,"Talks b",-100226,["Enemies b",null,"Enemies b","Enemies b",null,"Enemies b","Enemies b",null],[70227,-100228,70229,-100230,70231,-100232,70233,-100234],235,-237,70237]],
+"AutoDrawGroupCollisions": [
+[18,-1,null,-1,null,-1,-1,"AutoDrawGroupCollisions a",null,-1,null,-1],
+[18,-100244,"ConnectCollisions b",15,"Others b",39,70247,"AutoDrawGroupCollisions b","AutoDrawGroupPoints b",1,"Collisions b",1]],
+"Others": [
+[19,-1,null,-1,null,-1,-1,"Others a"],
+[19,-100254,"ConnectCollisions b",15,"Others b",39,70257,"Others b"]]}},
+{"name": "Regions", "version": 35, "lists": {
+"InvasionPoints": [
+[20,"InvasionPoints a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0],
+[20,"InvasionPoints b",[21],[265.5,-265,265.75],[266.5,-266,266.75],70267,3999999732,[269,-271,271],[-273,273,-275],"ConnectCollisions b",15,-100276,70277]],
+"EnvironmentMapPoints": [
+[22,"EnvironmentMapPoints a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0,0,0,0,0,0,0,0,0,0],
+[22,"EnvironmentMapPoints b",[23,294.25],[295.5,-295,295.75],[296.5,-296,296.75],70297,3999999702,[299,-301,301],[-303,303,-305],"ConnectCollisions b",15,-100306,307.25,-100308,70309,310.25,311.25,-100312,70313,-100314,70315,-100316]],
+"Sounds": [
+[24,"Sounds a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0,0,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],0],
+[24,"Sounds b",[25,326.25],[327.5,-327,327.75],[328.5,-328,328.75],70329,3999999670,[331,-333,333],[-335,335,-337],"ConnectCollisions b",15,-100338,70339,-100340,["Others b",null,"Others b","Others b",null,"Others b","Others b",null,"Others b","Others b","Others b",null,"Others b","Others b",null,"Others b"],70341]],
+"SFX": [
+[26,"SFX a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0,0,0],
+[26,"SFX b",[27,351.25,352.25],[353.5,-353,353.75],[354.5,-354,354.75],70355,3999999644,[357,-359,359],[-361,361,-363],"ConnectCollisions b",15,-100364,70365,-100366,70367]],
+"WindSFX": [
+[28,"WindSFX a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0,null,-1,0],
+[28,"WindSFX b",[29,377.25,378.25],[379.5,-379,379.75],[380.5,-380,380.75],70381,3999999618,[383,-385,385],[-387,387,-389],"ConnectCollisions b",15,-100390,70391,"Others b",39,393.25]],
+"SpawnPoints": [
+[30,"SpawnPoints a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1],
+[30,"SpawnPoints b",[31,400.25,401.25,402.25],[403.5,-403,403.75],[404.5,-404,404.75],70405,3999999594,[407,-409,409],[-411,411,-413],"ConnectCollisions b",15,-100414]],
+"PatrolRoutes": [
+[32,"PatrolRoutes a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1],
+[32,"PatrolRoutes b",[33,[[34,null,0],[34,"EnvironmentMapPoints b",421],[34,null,0],[34,"SFX b",422],[34,null,0],[34,"SpawnPoints b",423],[34,null,0],[34,"WarpPoints b",424]]],[425.5,-425,425.75],[426.5,-426,426.75],70427,3999999572,[429,-431,431],[-433,433,-435],"ConnectCollisions b",15,-100436]],
+"WarpPoints": [
+[35,"WarpPoints a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1],
+[35,"WarpPoints b",[21],[443.5,-443,443.75],[444.5,-444,444.75],70445,3999999554,[447,-449,449],[-451,451,-453],"ConnectCollisions b",15,-100454]],
+"ActivationAreas": [
+[36,"ActivationAreas a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1],
+[36,"ActivationAreas b",[23,461.25],[462.5,-462,462.75],[463.5,-463,463.75],-100464,70465,[-467,467,-469],[469,-471,471],"ConnectCollisions b",15,70473]],
+"Events": [
+[37,"Events a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1],
+[37,"Events b",[25,480.25],[481.5,-481,481.75],[482.5,-482,482.75],70483,3999999516,[485,-487,487],[-489,489,-491],"ConnectCollisions b",15,-100492]],
+"Logic": [
+[38,"Logic a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1],
+[38,"Logic b",[27,499.25,500.25],[501.5,-501,501.75],[502.5,-502,502.75],70503,3999999496,[505,-507,507],[-509,509,-511],"ConnectCollisions b",15,-100512]],
+"EnvironmentMapEffectBoxes": [
+[39,"EnvironmentMapEffectBoxes a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0,0,0,0,0,0,0,0],
+[39,"EnvironmentMapEffectBoxes b",[29,527.25,528.25],[529.5,-529,529.75],[530.5,-530,530.75],70531,3999999468,[533,-535,535],[-537,537,-539],"ConnectCollisions b",15,-100540,541.25,542.25,40,164,545,-100546,547.25,548.25]],
+"WindAreas": [
+[40,"WindAreas a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1],
+[40,"WindAreas b",[31,555.25,556.25,557.25],[558.5,-558,558.75],[559.5,-559,559.75],-100560,70561,[-563,563,-565],[565,-567,567],"ConnectCollisions b",15,70569]],
+"MufflingBoxes": [
+[41,"MufflingBoxes a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0],
+[41,"MufflingBoxes b",[33,[[34,null,0],[34,"EnvironmentMapPoints b",577],[34,null,0],[34,"SFX b",578],[34,null,0],[34,"SpawnPoints b",579],[34,null,0],[34,"WarpPoints b",580]]],[581.5,-581,581.75],[582.5,-582,582.75],70583,3999999416,[585,-587,587],[-589,589,-591],"ConnectCollisions b",15,-100592,70593]],
+"MufflingPortals": [
+[42,"MufflingPortals a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0],
+[42,"MufflingPortals b",[21],[601.5,-601,601.75],[602.5,-602,602.75],70603,3999999396,[605,-607,607],[-609,609,-611],"ConnectCollisions b",15,-100612,70613]],
+"SoundSpaceOverrides": [
+[43,"SoundSpaceOverrides a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0,0],
+[43,"SoundSpaceOverrides b",[23,622.25],[623.5,-623,623.75],[624.5,-624,624.75],70625,3999999374,[627,-629,629],[-631,631,-633],"ConnectCollisions b",15,-100634,6,129]],
+"MufflingPlanes": [
+[44,"MufflingPlanes a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1],
+[44,"MufflingPlanes b",[25,643.25],[644.5,-644,644.75],[645.5,-645,645.75],-100646,70647,[-649,649,-651],[651,-653,653],"ConnectCollisions b",15,70655]],
+"PartsGroupAreas": [
+[45,"PartsGroupAreas a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0],
+[45,"PartsGroupAreas b",[27,663.25,664.25],[665.5,-665,665.75],[666.5,-666,666.75],70667,3999999332,[669,-671,671],[-673,673,-675],"ConnectCollisions b",15,-100676,5000000677]],
+"AutoDrawGroupPoints": [
+[46,"AutoDrawGroupPoints a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1,0],
+[46,"AutoDrawGroupPoints b",[29,685.25,686.25],[687.5,-687,687.75],[688.5,-688,688.75],70689,3999999310,[691,-693,693],[-695,695,-697],"ConnectCollisions b",15,-100698,5000000699]],
+"Others": [
+[47,"Others a",[21],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1],
+[47,"Others b",[31,706.25,707.25,708.25],[709.5,-709,709.75],[710.5,-710,710.75],70711,3999999288,[713,-715,715],[-717,717,-719],"ConnectCollisions b",15,-100720]]}},
+{"name": "Routes", "version": 35, "lists": {
+"MufflingPortalLinks": [
+[48,"MufflingPortalLinks a",0,0],
+[48,"MufflingPortalLinks b",70723,-100724]],
+"MufflingBoxLinks": [
+[49,"MufflingBoxLinks a",0,0],
+[49,"MufflingBoxLinks b",70727,-100728]]}},
+{"name": "Parts", "version": 35, "lists": {
+"MapPieces": [
+[50,"MapPieces a",null,-1,"",[0,0,0],[0,0,0],[1,1,1],-1,0,0,0,0,0,0,false,0,false,0,0,0,0,false,false,false,false,0,false,0,0,[-1,-1,-1,-1,-1,-1,-1,-1],0,0,[51,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,0],[52,0,0,0,0],[53,0,0,0,0,0,0]],
+[50,"MapPieces b","Collisions b",9,"text 826 ä火",[827.5,-827,827.75],[828.5,-828,828.75],[829.5,-829,829.75],70830,197,77,199,79,201,81,true,83,true,85,207,87,209,true,true,true,true,93,true,95,-100851,[70852,-100853,70854,-100855,70856,-100857,70858,-100859],70860,-100861,[51,[70862,3999999137,70864,3999999135,70866,3999999133,70868,3999999131],[70870,3999999129,70872,3999999127,70874,3999999125,70876,3999999123],[70878,3999999121,70880,3999999119,70882,3999999117,70884,3999999115,70886,3999999113,70888,3999999111,70890,3999999109,70892,3999999107,70894,3999999105,70896,3999999103,70898,3999999101,70900,3999999099,70902,3999999097,70904,3999999095,70906,3999999093,70908,3999999091],29,150],[52,70912,-100913,70914,-100915],[53,70916,-100917,70918,-100919,70920,-100921]]],
+"Objects": [
+[54,"Objects a",null,-1,"",[0,0,0],[0,0,0],[1,1,1],-1,0,0,0,0,0,0,false,0,false,0,0,0,0,false,false,false,false,0,false,0,0,[-1,-1,-1,-1,-1,-1,-1,-1],0,0,[52,0,0,0,0],null,-1,0,false,0,false,0,0,0,null,-1,null,-1,[51,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,0]],
+[54,"Objects b","Collisions b",9,"text 1023 ä火",[1024.5,-1024,1024.75],[1025.5,-1025,1025.75],[1026.5,-1026,1026.75],71027,140,22,142,24,144,26,true,28,true,30,150,32,152,true,true,true,true,38,true,40,-101048,[71049,-101050,71051,-101052,71053,-101054,71055,-101056],71057,-101058,[52,71059,-101060,71061,-101062],"ConnectCollisions b",15,176,true,178,true,-1069,1069,-1071,"Collisions b",9,"Collisions b",9,[51,[71073,3999998926,71075,3999998924,71077,3999998922,71079,3999998920],[71081,3999998918,71083,3999998916,71085,3999998914,71087,3999998912],[71089,3999998910,71091,3999998908,71093,3999998906,71095,3999998904,71097,3999998902,71099,3999998900,71101,3999998898,71103,3999998896,71105,3999998894,71107,3999998892,71109,3999998890,71111,3999998888,71113,3999998886,71115,3999998884,71117,3999998882,71119,3999998880],114,234]]],
+"Enemies": [
+[55,"Enemies a",null,-1,"",[0,0,0],[0,0,0],[1,1,1],-1,0,0,0,0,0,0,false,0,false,0,0,0,0,false,false,false,false,0,false,0,0,[-1,-1,-1,-1,-1,-1,-1,-1],0,0,[52,0,0,0,0],-1,-1,-1,0,-1,null,-1,null,-1,0,0,-1,-1,0,0,0,0,0,0,[51,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,0]],
+[55,"Enemies b","Collisions b",9,"text 1231 ä火",[1232.5,-1232,1232.75],[1233.5,-1233,1233.75],[1234.5,-1234,1234.75],-101235,103,222,105,224,107,226,true,228,true,230,113,232,115,true,true,true,true,238,true,240,71256,[-101257,71258,-101259,71260,-101261,71262,-101263,71264],-101265,71266,[52,-101267,71268,-101269,71270],-101271,71272,-101273,1274,-101275,"Collisions b",9,"PatrolInfo b",1,1278,-101279,71280,-101281,71282,-101283,71284,-101285,71286,1287.25,[51,[71288,3999998711,71290,3999998709,71292,3999998707,71294,3999998705],[71296,3999998703,71298,3999998701,71300,3999998699,71302,3999998697],[71304,3999998695,71306,3999998693,71308,3999998691,71310,3999998689,71312,3999998687,71314,3999998685,71316,3999998683,71318,3999998681,71320,3999998679,71322,3999998677,71324,3999998675,71326,3999998673,71328,3999998671,71330,3999998669,71332,3999998667,71334,3999998665],77,195]]],
+"Players": [
+[56,"Players a",null,-1,"",[0,0,0],[0,0,0],[1,1,1],-1,0,0,0,0,0,0,false,0,false,0,0,0,0,false,false,false,false,0,false,0,0,[-1,-1,-1,-1,-1,-1,-1,-1],0,0],
+[56,"Players b","Collisions b",9,"text 1375 ä火",[1376.5,-1376,1376.75],[1377.5,-1377,1377.75],[1378.5,-1378,1378.75],71379,238,122,240,124,242,126,true,2,true,4,248,6,250,true,true,true,true,12,true,14,-101400,[71401,-101402,71403,-101404,71405,-101406,71407,-101408],71409,-101410]],
+"Collisions": [
+[57,"Collisions a",null,-1,"",[0,0,0],[0,0,0],[1,1,1],-1,0,0,0,0,0,0,false,0,false,0,0,0,0,false,false,false,false,0,false,0,0,[-1,-1,-1,-1,-1,-1,-1,-1],0,0,[51,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,0],[58,0,[0,0,0,0,0,0,0,0],0,0],[52,0,0,0,0],[59,[0,0,0,0],0],0,0,0,0,false,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0],
+[57,"Collisions b","Collisions b",9,"text 1538 ä火",[1539.5,-1539,1539.75],[1540.5,-1540,1540.75],[1541.5,-1541,1541.75],71542,147,33,149,35,151,37,true,39,true,41,157,43,159,true,true,true,true,49,true,51,-101563,[71564,-101565,71566,-101567,71568,-101569,71570,-101571],71572,-101573,[51,[71574,3999998425,71576,3999998423,71578,3999998421,71580,3999998419],[71582,3999998417,71584,3999998415,71586,3999998413,71588,3999998411],[71590,3999998409,71592,3999998407,71594,3999998405,71596,3999998403,71598,3999998401,71600,3999998399,71602,3999998397,71604,3999998395,71606,3999998393,71608,3999998391,71610,3999998389,71612,3999998387,71614,3999998385,71616,3999998383,71618,3999998381,71620,3999998379],111,227],[58,71624,[-101625,71626,-101627,71628,-101629,71630,-101631,71632],-1634,1634],[52,-101635,71636,-101637,71638],[59,[-104,3,-106,5],1643.25],7,249,1646.25,-1648,true,253,71650,128,15,130,17,-101655,1656,-101657,71658,1659.25,1660.25,-101661,1662.25,1663.25]],
+"DummyObjects": [
+[60,"DummyObjects a",null,-1,"",[0,0,0],[0,0,0],[1,1,1],-1,0,0,0,0,0,0,false,0,false,0,0,0,0,false,false,false,false,0,false,0,0,[-1,-1,-1,-1,-1,-1,-1,-1],0,0,[52,0,0,0,0],null,-1,0,false,0,false,0,0,0,null,-1,null,-1],
+[60,"DummyObjects b","Collisions b",9,"text 1715 ä火",[1716.5,-1716,1716.75],[1717.5,-1717,1717.75],[1718.5,-1718,1718.75],71719,197,84,199,86,201,88,true,90,true,92,207,94,209,true,true,true,true,100,true,102,-101740,[71741,-101742,71743,-101744,71745,-101746,71747,-101748],71749,-101750,[52,71751,-101752,71753,-101754],"ConnectCollisions b",15,233,true,235,true,-1761,1761,-1763,"Collisions b",9,"Collisions b",9]],
+"DummyEnemies": [
+[61,"DummyEnemies a",null,-1,"",[0,0,0],[0,0,0],[1,1,1],-1,0,0,0,0,0,0,false,0,false,0,0,0,0,false,false,false,false,0,false,0,0,[-1,-1,-1,-1,-1,-1,-1,-1],0,0,[52,0,0,0,0],-1,-1,-1,0,-1,null,-1,null,-1,0,0,-1,-1,0,0,0,0,0,0],
+[61,"DummyEnemies b","Collisions b",9,"text 1823 ä火",[1824.5,-1824,1824.75],[1825.5,-1825,1825.75],[1826.5,-1826,1826.75],-101827,65,179,67,181,69,183,true,185,true,187,75,189,77,true,true,true,true,195,true,197,71848,[-101849,71850,-101851,71852,-101853,71854,-101855,71856],-101857,71858,[52,-101859,71860,-101861,71862],-101863,71864,-101865,1866,-101867,"Collisions b",9,"PatrolInfo b",1,1870,-101871,71872,-101873,71874,-101875,71876,-101877,71878,1879.25]],
+"ConnectCollisions": [
+[62,"ConnectCollisions a",null,-1,"",[0,0,0],[0,0,0],[1,1,1],-1,0,0,0,0,0,0,false,0,false,0,0,0,0,false,false,false,false,0,false,0,0,[-1,-1,-1,-1,-1,-1,-1,-1],0,0,[58,0,[0,0,0,0,0,0,0,0],0,0],null,-1,[0,0,0,0]],
+[62,"ConnectCollisions b","Collisions b",9,"text 1933 ä火",[1934.5,-1934,1934.75],[1935.5,-1935,1935.75],[1936.5,-1936,1936.75],71937,161,50,163,52,165,54,true,56,true,58,171,60,173,true,true,true,true,66,true,68,-101958,[71959,-101960,71961,-101962,71963,-101964,71965,-101966],71967,-101968,[58,71969,[-101970,71971,-101972,71973,-101974,71975,-101976,71977],-1979,1979],"Collisions b",1,[92,205,94,207]]]}},
+{"name": "Layers", "version": 35, "lists": {}},
+{"name": "PartsPoses", "version": 0, "lists": {}},
+{"name": "BoneNames", "version": 0, "lists": {}}]}

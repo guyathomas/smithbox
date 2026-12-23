@@ -43,6 +43,6 @@ test('the built page reaches the program', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
-  await expect(page.getByText('No project')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'No project', exact: true })).toBeVisible()
   expect(errors).toEqual([])
 })

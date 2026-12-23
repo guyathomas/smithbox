@@ -88,11 +88,11 @@ tungstenite (with the socket for frames), wgpu 31, bytemuck, glam, image, cpal, 
 ## 13. Waves
 
 [packages.tsv](packages.tsv) is the plan: one line per package with its crate, its wave and what it waits for.
-[waves.md](waves.md) lists the same packages by pull request.
+[waves.md](waves.md) lists the same packages in the order of the work.
 
 - **A package starts when the packages it depends on are merged into the wave's branch.** Waves don't hold anything back: a
   package of a later wave may start early if its dependencies are there, on its own branch.
-- Waves group packages into pull requests. No package depends on one of a later wave.
+- Waves are the order of the work. What goes into one pull request is decided as it is ready (waves.md). No package depends on one of a later wave.
 - When more can start than there are agents, take the package the most others wait for. The check script prints that number:
   after wave 1 it is map-read, renderer-locators, renderer-gpu-core, map-meta and renderer-textures.
 - The longest chain is 16 packages. It runs through the renderer, so the renderer starts as early as it can.

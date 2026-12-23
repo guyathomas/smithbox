@@ -3,7 +3,7 @@
   import { ApiError, startAppTask } from '$lib/api'
   import { Button, confirm, ErrorPanel, t } from '$lib/kit'
   import type { BackupKind, FoundBackups } from '../../../bindings/ed-project/project_ui'
-  import { editor } from './projects.svelte'
+  import { editor } from './store.svelte'
   import Section from './Section.svelte'
 
   let { guid }: { guid: string } = $props()

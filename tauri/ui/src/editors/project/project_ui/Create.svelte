@@ -6,7 +6,7 @@
   import EditorSwitches from './EditorSwitches.svelte'
   import Field from './Field.svelte'
   import FolderField from './FolderField.svelte'
-  import { check, editor, gameName } from './projects.svelte'
+  import { check, editor, gameName } from './store.svelte'
   import Section from './Section.svelte'
   import { recheck } from './recheck.svelte'
 
