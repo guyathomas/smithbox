@@ -20,7 +20,8 @@ mod zlib;
 pub use document::FbxDocument;
 pub use export::{export, FbxExportResult, FbxExportSettings, FbxTimestamp};
 pub use import::{
-    normalise_name, root_motion_candidates, FbxImportSettings, FbxImportedJoint, FbxImportedRootMotion, FbxImportedTake,
+    is_leaf_bone, normalise_name, root_motion_candidates, FbxImportSettings, FbxImportedJoint, FbxImportedRootMotion,
+    FbxImportedTake,
 };
 pub use node::{FbxNode, FbxProperty, FbxValue};
 pub use numerics::Matrix4x4;

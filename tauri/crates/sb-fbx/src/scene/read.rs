@@ -2,7 +2,8 @@
 
 use super::properties::{first_number, read_properties};
 use super::{
-    CurveNode, FbxAnimationStack, FbxAxes, FbxAxis, FbxCurve, FbxModel, FbxProperties, FbxPropertyValue, FbxScene,
+    CurveNode, CurveNodesByProperty, FbxAnimationStack, FbxAxes, FbxAxis, FbxCurve, FbxModel, FbxProperties,
+    FbxPropertyValue, FbxScene,
 };
 use crate::document::FbxDocument;
 use crate::node::{FbxNode, FbxProperty};
@@ -131,8 +132,26 @@ impl FbxScene {
 
         self.curve_nodes = curve_nodes.into_values().collect();
         self.curves = curves;
+        self.give_curve_nodes_to_stacks(nodes_of_layers);
+    }
+
+    /// Gives each take the curve nodes of its first layer, and counts those that are only on others.
+    fn give_curve_nodes_to_stacks(&mut self, mut nodes_of_layers: HashMap<i64, Vec<usize>>) {
+        // Later nodes replace earlier ones that drive the same property
+        nodes_of_layers.values_mut().for_each(|nodes| nodes.sort_unstable());
+        let mut driven = HashMap::new();
         for stack in &mut self.stacks {
-            stack.collect_curve_nodes(&self.curve_nodes, &mut nodes_of_layers);
+            let Some((&base_layer, other_layers)) = stack.layers.split_first() else {
+                continue;
+            };
+            let nodes_of = |layer: &i64| nodes_of_layers.get(layer).map_or(&[][..], Vec::as_slice);
+            let base = nodes_of(&base_layer);
+            let of_base = driven.entry(base_layer).or_insert_with(|| Arc::new(driven_by(base, &self.curve_nodes)));
+            stack.base = of_base.clone();
+
+            let mut others: HashSet<usize> = other_layers.iter().flat_map(nodes_of).copied().collect();
+            others.retain(|index| self.curve_nodes[*index].model.is_some() && base.binary_search(index).is_err());
+            stack.curve_nodes_on_other_layers = others.len();
             if stack.stop <= stack.start {
                 stack.take_span_of_keys(&self.curve_nodes, &self.curves);
             }
@@ -166,30 +185,18 @@ impl FbxScene {
     }
 }
 
-impl FbxAnimationStack {
-    fn collect_curve_nodes(&mut self, nodes: &[CurveNode], nodes_of_layers: &mut HashMap<i64, Vec<usize>>) {
-        let Some((base_layer, other_layers)) = self.layers.split_first() else {
-            return;
-        };
-        let mut of_layer = |layer| {
-            let indices = nodes_of_layers.entry(layer).or_default();
-            // Later nodes replace earlier ones that drive the same property
-            indices.sort_unstable();
-            indices.dedup();
-            indices.clone()
-        };
-
-        let base = of_layer(*base_layer);
-        for &index in &base {
-            if let CurveNode { model: Some(model), property, .. } = &nodes[index] {
-                self.base.entry(*model).or_default().insert(property.clone(), index);
-            }
+/// The curve nodes with these indices by the model and the property that they drive.
+fn driven_by(indices: &[usize], nodes: &[CurveNode]) -> CurveNodesByProperty {
+    let mut driven = CurveNodesByProperty::new();
+    for &index in indices {
+        if let CurveNode { model: Some(model), property, .. } = &nodes[index] {
+            driven.entry(*model).or_default().insert(property.clone(), index);
         }
-        let mut others: HashSet<usize> = other_layers.iter().flat_map(|&layer| of_layer(layer)).collect();
-        others.retain(|&index| nodes[index].model.is_some() && base.binary_search(&index).is_err());
-        self.curve_nodes_on_other_layers = others.len();
     }
+    driven
+}
 
+impl FbxAnimationStack {
     /// For a take that doesn't say when it starts and ends.
     fn take_span_of_keys(&mut self, nodes: &[CurveNode], curves: &IndexMap<i64, FbxCurve>) {
         let nodes = self.base.values().flat_map(HashMap::values).map(|&index| &nodes[index]);

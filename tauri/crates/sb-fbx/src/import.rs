@@ -151,10 +151,9 @@ pub fn root_motion_candidates(scene: &FbxScene) -> Vec<String> {
     names.into_iter().map(str::to_owned).collect()
 }
 
-/// Whether this is one of the bones that Blender adds at the ends of chains on export.
-fn is_leaf_bone(model: &FbxModel) -> bool {
-    let name = model.name.as_bytes();
-    name.last_chunk::<4>().is_some_and(|end| end.eq_ignore_ascii_case(b"_end"))
+/// Whether a joint, by its name, is one of those that Blender adds at the ends of chains on export.
+pub fn is_leaf_bone(name: &str) -> bool {
+    name.as_bytes().last_chunk::<4>().is_some_and(|end| end.eq_ignore_ascii_case(b"_end"))
 }
 
 struct Sampler<'a> {
@@ -257,7 +256,7 @@ impl<'a> Sampler<'a> {
     }
 
     fn read_skeleton(&self, take: &mut FbxImportedTake) {
-        let is_joint = |model: &FbxModel| model.is_joint() && !is_leaf_bone(model);
+        let is_joint = |model: &FbxModel| model.is_joint() && !is_leaf_bone(&model.name);
         let joints: Vec<(&str, usize)> = self
             .models
             .iter()
@@ -277,25 +276,30 @@ impl<'a> Sampler<'a> {
 
         take.rest_from_bind_pose = from_bind_pose;
 
-        // A joint after the joints above it that haven't come yet
+        // The nearest joint above each model
+        let mut above: Vec<Option<usize>> = vec![None; self.scene.models.len()];
+        for &model in &self.scene.parents_first {
+            above[model] = self.scene.models[model].parent.and_then(|parent| {
+                if joint_names.contains_key(&parent) {
+                    Some(parent)
+                } else {
+                    above[parent]
+                }
+            });
+        }
+
+        // Each joint after those above it that haven't come yet
         let mut positions: HashMap<usize, usize> = HashMap::new();
         for &(_, joint) in &joints {
-            let above = std::iter::successors(Some(joint), |&m| self.scene.models[m].parent);
-            let mut missing: Vec<usize> = Vec::new();
-            let mut parent = None;
-            for model in above.filter(|m| joint_names.contains_key(m)) {
-                parent = positions.get(&model).copied();
-                if parent.is_some() {
-                    break;
-                }
-                missing.push(model);
-            }
+            let chain = std::iter::successors(Some(joint), |&model| above[model]);
+            let missing: Vec<usize> = chain.take_while(|model| !positions.contains_key(model)).collect();
             for model in missing.into_iter().rev() {
-                let rest = self.to_game(rest(model) * root_inverse);
-                let index = take.joints.len();
-                take.joints.push(FbxImportedJoint { name: joint_names[&model].to_owned(), parent, rest });
-                positions.insert(model, index);
-                parent = Some(index);
+                positions.insert(model, take.joints.len());
+                take.joints.push(FbxImportedJoint {
+                    name: joint_names[&model].to_owned(),
+                    parent: above[model].map(|parent| positions[&parent]),
+                    rest: self.to_game(rest(model) * root_inverse),
+                });
             }
         }
     }

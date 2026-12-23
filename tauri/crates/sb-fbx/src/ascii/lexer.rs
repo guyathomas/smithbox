@@ -27,7 +27,7 @@ impl fmt::Display for Token<'_> {
         match self {
             Self::End => write!(f, "the end of the file"),
             Self::Name(text) => write!(f, "'{text}:'"),
-            Self::Text(text) => write!(f, "\"{text}\""),
+            Self::Text(_) => write!(f, "a text in quotes"),
             Self::Number(text) | Self::Word(text) => write!(f, "'{text}'"),
             Self::Comma => write!(f, "','"),
             Self::Open => write!(f, "'{{'"),

@@ -11,6 +11,7 @@ use crate::numerics::Matrix4x4;
 use indexmap::IndexMap;
 use sb_io::Vector3;
 use std::collections::HashMap;
+use std::sync::Arc;
 
 pub use curve::{FbxCurve, FbxKey};
 pub(crate) use evaluate::Channel;
@@ -35,7 +36,7 @@ pub struct FbxScene {
     curve_nodes: Vec<CurveNode>,
     curves: IndexMap<i64, FbxCurve>,
     /// Indices of all models, parents before their children.
-    parents_first: Vec<usize>,
+    pub(crate) parents_first: Vec<usize>,
 }
 
 /// Which axes of the file are up, front and across.
@@ -102,9 +103,12 @@ pub struct FbxAnimationStack {
     /// How many of its curve nodes aren't on the base layer. They are ignored.
     pub curve_nodes_on_other_layers: usize,
     layers: Vec<i64>,
-    /// The base layer's curve nodes by the model and the property that they drive.
-    base: HashMap<usize, HashMap<String, usize>>,
+    /// The base layer's curve nodes. Takes may share a layer.
+    base: Arc<CurveNodesByProperty>,
 }
+
+/// Indices of curve nodes by the model and the property that they drive.
+type CurveNodesByProperty = HashMap<usize, HashMap<String, usize>>;
 
 impl FbxAnimationStack {
     /// The properties of a model that the take animates.
