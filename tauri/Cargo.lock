@@ -6958,3 +6958,20 @@ dependencies = [
  "tracing",
 ]
 
+[[package]]
+name = "ed-gparam"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "sb-containers",
+ "sb-contract",
+ "sb-edit",
+ "sb-io",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+

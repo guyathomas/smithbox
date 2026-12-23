@@ -41,6 +41,7 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-gameread` | Checks files the way the games read them, before they are written |
 | `crates/sb-core` | Opening projects, logs, the property grid's commands, filters |
 | `crates/sb-process` | The link to the running game: its memory, reloading its world and characters |
+| `crates/ed-gparam` | GPARAM Editor |
 | `crates/ed-param` | Param Editor |
 | `crates/ed-project` | Project Editor |
 | `crates/ed-emevd` | EMEVD Editor |

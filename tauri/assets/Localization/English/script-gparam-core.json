@@ -1,0 +1,27 @@
+{
+  "Entries": [
+    { "Key": "GPARAM_Action_Name_Add_Groups", "Text": "Add Groups" },
+    { "Key": "GPARAM_Action_Name_Add_Fields", "Text": "Add Fields" },
+    { "Key": "GPARAM_Action_Name_Add_Values", "Text": "Add Values" },
+    { "Key": "GPARAM_Action_Name_Duplicate_Values", "Text": "Duplicate Values" },
+    { "Key": "GPARAM_Action_Name_Delete_Groups", "Text": "Delete Groups" },
+    { "Key": "GPARAM_Action_Name_Delete_Fields", "Text": "Delete Fields" },
+    { "Key": "GPARAM_Action_Name_Delete_Values", "Text": "Delete Values" },
+    { "Key": "GPARAM_Action_Name_Edit_Value", "Text": "Edit Value" },
+    { "Key": "GPARAM_Action_Name_Edit_ID", "Text": "Edit ID" },
+    { "Key": "GPARAM_Action_Name_Edit_Time_of_Day", "Text": "Edit Time of Day" },
+    { "Key": "GPARAM_Action_Name_Mass_Edit", "Text": "Mass Edit" },
+    { "Key": "GPARAM_Action_Name_Import_Value", "Text": "Import Value" },
+    { "Key": "GPARAM_Action_Name_Import_Field", "Text": "Import Field" },
+    { "Key": "GPARAM_Action_Name_Import_Group", "Text": "Import Group" },
+    { "Key": "GPARAM_Action_Name_Import_File", "Text": "Import File" },
+    { "Key": "GPARAM_Action_Name_Replace_Values", "Text": "Replace Values" },
+    { "Key": "GPARAM_Edit_Target_Gone", "Text": "This was deleted or closed in the meantime." },
+    { "Key": "GPARAM_Edit_Unknown_Type", "Text": "The annotations give {0} the type \"{1}\", which doesn't exist." },
+    { "Key": "GPARAM_Edit_Other_Type", "Text": "A value of the type {0} can't go into a field of the type {1}." },
+    { "Key": "GPARAM_Edit_Value_Does_Not_Fit", "Text": "This isn't a value for a field of the type {0}, or it is too large or too small." },
+    { "Key": "GPARAM_File_Not_In_List", "Text": "{0} isn't in the list of GPARAM files. If it was added after the project was opened, close the project and open it again." },
+    { "Key": "GPARAM_Save_Too_Many_Values", "Text": "{0} in {1} has {2} values, but a field can only have {3}. Delete some of them." },
+    { "Key": "GPARAM_Save_Compression_Failed", "Text": "The compressed file can't be read back, so the old one was kept. Check the Oodle library." }
+  ]
+}
