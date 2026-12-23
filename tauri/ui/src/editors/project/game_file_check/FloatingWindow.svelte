@@ -36,9 +36,15 @@
     if (order !== highest) order = ++highest
   }
 
+  export const hasFocus = () => box.contains(document.activeElement)
+
+  export function focus() {
+    box.focus({ preventScroll: true })
+  }
+
   /** Closes it. If the focus was in it, the editor gets it back. */
   export function close() {
-    if (box.contains(document.activeElement)) shell.dock?.focus()
+    if (hasFocus()) shell.dock?.focus()
     onclose()
   }
 
