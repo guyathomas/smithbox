@@ -1,0 +1,1312 @@
+{
+  "Game": "DS1",
+  "Primary": "English",
+  "Files": {
+    "game/msg/ENGLISH/item.msgbnd": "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RQBOAEcATABJAFMASAAgADEAMQAxACAAMQAxADAANQAgAAAARQBOAEcATABJAFMASAAgADEAMQAxACAAMQAyADAANQAgAAAARQBOAEcATABJAFMASAAgADEAMQAxACAAMQAzADAAMAAgAAAARQBOAEcATABJAFMASAAgADEAMQAxACAAMQA0ADAAMAAgAAAAAAAAAAAAAQAsAQAAAQAAAAYAAAAHAAAAZAAAAAAAAAAAAAAAZAAAAGUAAAACAAAAaQAAAGkAAAADAAAAaQAAAGkAAAAEAAAAzQAAAM0AAAAFAAAALAEAACwBAAAGAAAAkAEAAJABAACAAAAAAAAAAKIAAADQAAAA/gAAACABAAAiAQAARQBOAEcATABJAFMASAAgADEAMQA5ACAAMQAwADAAIAAAAEUATgBHAEwASQBTAEgAIAAxADEAOQAgADEAMAA1ACAA6QANVD3YoNwgADIAAABFAE4ARwBMAEkAUwBIACAAMQAxADkAIAAxADAANQAgAOkADVQ92KDcIAAzAAAARQBOAEcATABJAFMASAAgADEAMQA5ACAAMgAwADUAIAAAAAAAZwBvAG4AZQAAAA==",
+    "game/msg/ENGLISH/menu.msgbnd": "Qk5EMzA3RDdSNgAAdAAAAAQAAAATAQAAAAAAAAAAAABAAAAAHAEAACABAAABAAAAgAAAABwBAABAAAAACgAAAEACAACzFQAAqAAAAAoAAABAAAAAJAEAAFACAAAhAAAAvwAAACQBAABAAAAANAEAAIADAAAoIwAA6AAAADQBAABOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMS5mbWcATjpcR0FNRVxkYXRhXG90aGVyLmJpbgBOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMzMuZm1nAE46XEdBTUVcZGF0YVxNc2dcRGF0YV9FTkdMSVNIXEZtZ185MDAwLmZtZwAAAAAAAAAAAAAAAAAAAAABABwBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAngAAAMgAAADyAAAAEAEAABIBAABFAE4ARwBMAEkAUwBIACAAMQAgADEAMAAwACAAAABFAE4ARwBMAEkAUwBIACAAMQAgADEAMAA1ACAA6QANVD3YoNwgADIAAABFAE4ARwBMAEkAUwBIACAAMQAgADEAMAA1ACAA6QANVD3YoNwgADMAAABFAE4ARwBMAEkAUwBIACAAMQAgADIAMAA1ACAAAAAAAGcAbwBuAGUAAAAAAAAAbm90IGFuIEZNRwAAAAAAAAAAAQAkAQAAAQAAAAYAAAAHAAAAZAAAAAAAAAAAAAAAZAAAAGUAAAACAAAAaQAAAGkAAAADAAAAaQAAAGkAAAAEAAAAzQAAAM0AAAAFAAAALAEAACwBAAAGAAAAkAEAAJABAACAAAAAAAAAAKAAAADMAAAA+AAAABgBAAAaAQAARQBOAEcATABJAFMASAAgADMAMwAgADEAMAAwACAAAABFAE4ARwBMAEkAUwBIACAAMwAzACAAMQAwADUAIADpAA1UPdig3CAAMgAAAEUATgBHAEwASQBTAEgAIAAzADMAIAAxADAANQAgAOkADVQ92KDcIAAzAAAARQBOAEcATABJAFMASAAgADMAMwAgADIAMAA1ACAAAAAAAGcAbwBuAGUAAAAAAAAAAAAAAAAAAAAAAAEANAEAAAEAAAAGAAAABwAAAGQAAAAAAAAAAAAAAGQAAABlAAAAAgAAAGkAAABpAAAAAwAAAGkAAABpAAAABAAAAM0AAADNAAAABQAAACwBAAAsAQAABgAAAJABAACQAQAAgAAAAAAAAACkAAAA1AAAAAQBAAAoAQAAKgEAAEUATgBHAEwASQBTAEgAIAA5ADAAMAAwACAAMQAwADAAIAAAAEUATgBHAEwASQBTAEgAIAA5ADAAMAAwACAAMQAwADUAIADpAA1UPdig3CAAMgAAAEUATgBHAEwASQBTAEgAIAA5ADAAMAAwACAAMQAwADUAIADpAA1UPdig3CAAMwAAAEUATgBHAEwASQBTAEgAIAA5ADAAMAAwACAAMgAwADUAIAAAAAAAZwBvAG4AZQAAAA==",
+    "game/msg/FRENCH/item.msgbnd": "Qk5EMzA3RDdSNgAAdAAAAAkAAABbAgAAAAAAAAAAAABAAAAAHAEAAGACAAAKAAAA+AAAABwBAABAAAAACgAAAIADAACzFQAAIQEAAAoAAABAAAAAHAEAAJADAAALAAAAOAEAABwBAABAAAAAHAEAALAEAAASAAAAYQEAABwBAABAAAAAHAEAANAFAAAUAAAAigEAABwBAABAAAAAHAEAAPAGAAAYAAAAswEAABwBAABAAAAALAEAABAIAABAHwAA3AEAACwBAABAAAAAbgEAAEAJAABvAAAABwIAAG4BAABAAAAAJAEAALAKAAB3AAAAMQIAACQBAABOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMTAuZm1nAE46XEdBTUVcZGF0YVxvdGhlci5iaW4ATjpcR0FNRVxkYXRhXE1zZ1xEYXRhX0VOR0xJU0hcRm1nXzExLmZtZwBOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMTguZm1nAE46XEdBTUVcZGF0YVxNc2dcRGF0YV9FTkdMSVNIXEZtZ18yMC5mbWcATjpcR0FNRVxkYXRhXE1zZ1xEYXRhX0VOR0xJU0hcRm1nXzI0LmZtZwBOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfODAwMC5mbWcATjpcR0FNRVxkYXRhXE1zZ1xEYXRhX0VOR0xJU0hcRm1nXzExMS5mbWcATjpcR0FNRVxkYXRhXE1zZ1xEYXRhX0VOR0xJU0hcRm1nXzExOS5mbWcAAAAAAAAAAAEAHAEAAAEAAAAGAAAABwAAAGQAAAAAAAAAAAAAAGQAAABlAAAAAgAAAGkAAABpAAAAAwAAAGkAAABpAAAABAAAAM0AAADNAAAABQAAACwBAAAsAQAABgAAAJABAACQAQAAgAAAAAAAAACeAAAAyAAAAPIAAAAQAQAAEgEAAEYAUgBFAE4AQwBIACAAMQAwACAAMQAwADAAIAAAAEYAUgBFAE4AQwBIACAAMQAwACAAMQAwADUAIADpAA1UPdig3CAAMgAAAEYAUgBFAE4AQwBIACAAMQAwACAAMQAwADUAIADpAA1UPdig3CAAMwAAAEYAUgBFAE4AQwBIACAAMQAwACAAMgAwADUAIAAAAAAAZwBvAG4AZQAAAAAAAABub3QgYW4gRk1HAAAAAAAAAAABABwBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAngAAAMgAAADyAAAAEAEAABIBAABGAFIARQBOAEMASAAgADEAMQAgADEAMAAwACAAAABGAFIARQBOAEMASAAgADEAMQAgADEAMAA1ACAA6QANVD3YoNwgADIAAABGAFIARQBOAEMASAAgADEAMQAgADEAMAA1ACAA6QANVD3YoNwgADMAAABGAFIARQBOAEMASAAgADEAMQAgADIAMAA1ACAAAAAAAGcAbwBuAGUAAAAAAAAAAAABABwBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAngAAAMgAAADyAAAAEAEAABIBAABGAFIARQBOAEMASAAgADEAOAAgADEAMAAwACAAAABGAFIARQBOAEMASAAgADEAOAAgADEAMAA1ACAA6QANVD3YoNwgADIAAABGAFIARQBOAEMASAAgADEAOAAgADEAMAA1ACAA6QANVD3YoNwgADMAAABGAFIARQBOAEMASAAgADEAOAAgADIAMAA1ACAAAAAAAGcAbwBuAGUAAAAAAAAAAAABABwBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAngAAAMgAAADyAAAAEAEAABIBAABGAFIARQBOAEMASAAgADIAMAAgADEAMAAwACAAAABGAFIARQBOAEMASAAgADIAMAAgADEAMAA1ACAA6QANVD3YoNwgADIAAABGAFIARQBOAEMASAAgADIAMAAgADEAMAA1ACAA6QANVD3YoNwgADMAAABGAFIARQBOAEMASAAgADIAMAAgADIAMAA1ACAAAAAAAGcAbwBuAGUAAAAAAAAAAAABABwBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAngAAAMgAAADyAAAAEAEAABIBAABGAFIARQBOAEMASAAgADIANAAgADEAMAAwACAAAABGAFIARQBOAEMASAAgADIANAAgADEAMAA1ACAA6QANVD3YoNwgADIAAABGAFIARQBOAEMASAAgADIANAAgADEAMAA1ACAA6QANVD3YoNwgADMAAABGAFIARQBOAEMASAAgADIANAAgADIAMAA1ACAAAAAAAGcAbwBuAGUAAAAAAAAAAAABACwBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAogAAANAAAAD+AAAAIAEAACIBAABGAFIARQBOAEMASAAgADgAMAAwADAAIAAxADAAMAAgAAAARgBSAEUATgBDAEgAIAA4ADAAMAAwACAAMQAwADUAIADpAA1UPdig3CAAMgAAAEYAUgBFAE4AQwBIACAAOAAwADAAMAAgADEAMAA1ACAA6QANVD3YoNwgADMAAABGAFIARQBOAEMASAAgADgAMAAwADAAIAAyADAANQAgAAAAAABnAG8AbgBlAAAAAAAAAAAAAQBuAQAAAQAAAAYAAAAHAAAAZAAAAAAAAAAAAAAATAQAAE0EAAACAAAAUQQAAFEEAAADAAAAUQQAAFEEAAAEAAAAtQQAALUEAAAFAAAAFAUAABQFAAAGAAAAeAUAAHgFAACAAAAAogAAAMQAAADmAAAACAEAACoBAABMAQAARgBSAEUATgBDAEgAIAAxADEAMQAgADEAMQAwADAAIAAAAEYAUgBFAE4AQwBIACAAMQAxADEAIAAxADEAMAAxACAAAABGAFIARQBOAEMASAAgADEAMQAxACAAMQAxADAANQAgAAAARgBSAEUATgBDAEgAIAAxADEAMQAgADEAMQAwADUAIAAAAEYAUgBFAE4AQwBIACAAMQAxADEAIAAxADIAMAA1ACAAAABGAFIARQBOAEMASAAgADEAMQAxACAAMQAzADAAMAAgAAAARgBSAEUATgBDAEgAIAAxADEAMQAgADEANAAwADAAIAAAAAAAAAABACQBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAoAAAAMwAAAD4AAAAGAEAABoBAABGAFIARQBOAEMASAAgADEAMQA5ACAAMQAwADAAIAAAAEYAUgBFAE4AQwBIACAAMQAxADkAIAAxADAANQAgAOkADVQ92KDcIAAyAAAARgBSAEUATgBDAEgAIAAxADEAOQAgADEAMAA1ACAA6QANVD3YoNwgADMAAABGAFIARQBOAEMASAAgADEAMQA5ACAAMgAwADUAIAAAAAAAZwBvAG4AZQAAAA==",
+    "game/msg/JAPANESE/menu.msgbnd": "Qk5EMzA3RDdSNgAAdAAAAAQAAAATAQAAAAAAAAAAAABAAAAAJAEAACABAAABAAAAgAAAACQBAABAAAAACgAAAFACAACzFQAAqAAAAAoAAABAAAAALAEAAGACAAAhAAAAvwAAACwBAABAAAAAPAEAAJADAAAoIwAA6AAAADwBAABOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMS5mbWcATjpcR0FNRVxkYXRhXG90aGVyLmJpbgBOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMzMuZm1nAE46XEdBTUVcZGF0YVxNc2dcRGF0YV9FTkdMSVNIXEZtZ185MDAwLmZtZwAAAAAAAAAAAAAAAAAAAAABACQBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAoAAAAMwAAAD4AAAAGAEAABoBAABKAEEAUABBAE4ARQBTAEUAIAAxACAAMQAwADAAIAAAAEoAQQBQAEEATgBFAFMARQAgADEAIAAxADAANQAgAOkADVQ92KDcIAAyAAAASgBBAFAAQQBOAEUAUwBFACAAMQAgADEAMAA1ACAA6QANVD3YoNwgADMAAABKAEEAUABBAE4ARQBTAEUAIAAxACAAMgAwADUAIAAAAAAAZwBvAG4AZQAAAAAAAAAAAAAAAAAAAG5vdCBhbiBGTUcAAAAAAAAAAAEALAEAAAEAAAAGAAAABwAAAGQAAAAAAAAAAAAAAGQAAABlAAAAAgAAAGkAAABpAAAAAwAAAGkAAABpAAAABAAAAM0AAADNAAAABQAAACwBAAAsAQAABgAAAJABAACQAQAAgAAAAAAAAACiAAAA0AAAAP4AAAAgAQAAIgEAAEoAQQBQAEEATgBFAFMARQAgADMAMwAgADEAMAAwACAAAABKAEEAUABBAE4ARQBTAEUAIAAzADMAIAAxADAANQAgAOkADVQ92KDcIAAyAAAASgBBAFAAQQBOAEUAUwBFACAAMwAzACAAMQAwADUAIADpAA1UPdig3CAAMwAAAEoAQQBQAEEATgBFAFMARQAgADMAMwAgADIAMAA1ACAAAAAAAGcAbwBuAGUAAAAAAAAAAAABADwBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAApgAAANgAAAAKAQAAMAEAADIBAABKAEEAUABBAE4ARQBTAEUAIAA5ADAAMAAwACAAMQAwADAAIAAAAEoAQQBQAEEATgBFAFMARQAgADkAMAAwADAAIAAxADAANQAgAOkADVQ92KDcIAAyAAAASgBBAFAAQQBOAEUAUwBFACAAOQAwADAAMAAgADEAMAA1ACAA6QANVD3YoNwgADMAAABKAEEAUABBAE4ARQBTAEUAIAA5ADAAMAAwACAAMgAwADUAIAAAAAAAZwBvAG4AZQAAAA==",
+    "project/msg/ENGLISH/item.msgbnd": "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UwBIACAAOAAwADAAMAAgADIAMAAwACAAAAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAAAAAAAAAAAAAAAAAAEAfAEAAAEAAAAGAAAABwAAAGQAAAAAAAAAAAAAAEwEAABNBAAAAgAAAFEEAABRBAAAAwAAAFEEAABRBAAABAAAALAEAACwBAAABQAAABQFAAAUBQAABgAAAHgFAAB4BQAAgAAAAKQAAADIAAAA7AAAABABAAA0AQAAWAEAAEUATgBHAEwASQBTAEgAIAAxADEAMQAgADEAMQAwADAAIAAAAEUATgBHAEwASQBTAEgAIAAxADEAMQAgADEAMQAwADEAIAAAAEUATgBHAEwASQBTAEgAIAAxADEAMQAgADEAMQAwADUAIAAAAEUATgBHAEwASQBTAEgAIAAxADEAMQAgADEAMQAwADUAIAAAAEUATgBHAEwASQBTAEgAIAAxADEAMQAgADEAMgAwADAAIAAAAEUATgBHAEwASQBTAEgAIAAxADEAMQAgADEAMwAwADAAIAAAAEUATgBHAEwASQBTAEgAIAAxADEAMQAgADEANAAwADAAIAAAAAAAAAAAAAEAXgEAAAEAAAAGAAAABwAAAGQAAAAAAAAAAAAAAGQAAABlAAAAAgAAAGkAAABpAAAAAwAAAGkAAABpAAAABAAAAMgAAADIAAAABQAAACwBAAAsAQAABgAAAJABAACQAQAAgAAAAAAAAADAAAAA7gAAABwBAAA+AQAAAAAAAEUATgBHAEwASQBTAEgAIAAxADEAOQAgADEAMAAwACAAIABiAHkAIAB0AGgAZQAgAHAAcgBvAGoAZQBjAHQAAABFAE4ARwBMAEkAUwBIACAAMQAxADkAIAAxADAANQAgAOkADVQ92KDcIAAyAAAARQBOAEcATABJAFMASAAgADEAMQA5ACAAMQAwADUAIADpAA1UPdig3CAAMwAAAEUATgBHAEwASQBTAEgAIAAxADEAOQAgADIAMAAwACAAAAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAAAAAAABAGYBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADIAAAAyAAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAwgAAAPIAAAAiAQAARgEAAAAAAABFAE4ARwBMAEkAUwBIACAAOQA1ADAAMAAgADEAMAAwACAAIABiAHkAIAB0AGgAZQAgAHAAcgBvAGoAZQBjAHQAAABFAE4ARwBMAEkAUwBIACAAOQA1ADAAMAAgADEAMAA1ACAA6QANVD3YoNwgADIAAABFAE4ARwBMAEkAUwBIACAAOQA1ADAAMAAgADEAMAA1ACAA6QANVD3YoNwgADMAAABFAE4ARwBMAEkAUwBIACAAOQA1ADAAMAAgADIAMAAwACAAAAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAA==",
+    "project/msg/JAPANESE/menu.msgbnd": "Qk5EMzA3RDdSNgAAdAAAAAUAAABWAQAAAAAAAAAAAABAAAAAVgEAAGABAAABAAAAmAAAAFYBAABAAAAACgAAAMACAACzFQAAwAAAAAoAAABAAAAAXgEAANACAAAhAAAA1wAAAF4BAABAAAAAbgEAADAEAAAoIwAAAAEAAG4BAABAAAAAbgEAAKAFAAAcJQAAKwEAAG4BAABOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMS5mbWcATjpcR0FNRVxkYXRhXG90aGVyLmJpbgBOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMzMuZm1nAE46XEdBTUVcZGF0YVxNc2dcRGF0YV9FTkdMSVNIXEZtZ185MDAwLmZtZwBOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfOTUwMC5mbWcAAAAAAAAAAAAAAAAAAQBWAQAAAQAAAAYAAAAHAAAAZAAAAAAAAAAAAAAAZAAAAGUAAAACAAAAaQAAAGkAAAADAAAAaQAAAGkAAAAEAAAAyAAAAMgAAAAFAAAALAEAACwBAAAGAAAAkAEAAJABAACAAAAAAAAAAL4AAADqAAAAFgEAADYBAAAAAAAASgBBAFAAQQBOAEUAUwBFACAAMQAgADEAMAAwACAAIABiAHkAIAB0AGgAZQAgAHAAcgBvAGoAZQBjAHQAAABKAEEAUABBAE4ARQBTAEUAIAAxACAAMQAwADUAIADpAA1UPdig3CAAMgAAAEoAQQBQAEEATgBFAFMARQAgADEAIAAxADAANQAgAOkADVQ92KDcIAAzAAAASgBBAFAAQQBOAEUAUwBFACAAMQAgADIAMAAwACAAAAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAAAAAAAAAAAAAABub3QgYW4gRk1HAAAAAAAAAAABAF4BAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADIAAAAyAAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAwAAAAO4AAAAcAQAAPgEAAAAAAABKAEEAUABBAE4ARQBTAEUAIAAzADMAIAAxADAAMAAgACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAASgBBAFAAQQBOAEUAUwBFACAAMwAzACAAMQAwADUAIADpAA1UPdig3CAAMgAAAEoAQQBQAEEATgBFAFMARQAgADMAMwAgADEAMAA1ACAA6QANVD3YoNwgADMAAABKAEEAUABBAE4ARQBTAEUAIAAzADMAIAAyADAAMAAgAAAAIABiAHkAIAB0AGgAZQAgAHAAcgBvAGoAZQBjAHQAAAAAAAAAAQBuAQAAAQAAAAYAAAAHAAAAZAAAAAAAAAAAAAAAZAAAAGUAAAACAAAAaQAAAGkAAAADAAAAaQAAAGkAAAAEAAAAyAAAAMgAAAAFAAAALAEAACwBAAAGAAAAkAEAAJABAACAAAAAAAAAAMQAAAD2AAAAKAEAAE4BAAAAAAAASgBBAFAAQQBOAEUAUwBFACAAOQAwADAAMAAgADEAMAAwACAAIABiAHkAIAB0AGgAZQAgAHAAcgBvAGoAZQBjAHQAAABKAEEAUABBAE4ARQBTAEUAIAA5ADAAMAAwACAAMQAwADUAIADpAA1UPdig3CAAMgAAAEoAQQBQAEEATgBFAFMARQAgADkAMAAwADAAIAAxADAANQAgAOkADVQ92KDcIAAzAAAASgBBAFAAQQBOAEUAUwBFACAAOQAwADAAMAAgADIAMAAwACAAAAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAAAAAAABAG4BAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADIAAAAyAAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAxAAAAPYAAAAoAQAATgEAAAAAAABKAEEAUABBAE4ARQBTAEUAIAA5ADUAMAAwACAAMQAwADAAIAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAEoAQQBQAEEATgBFAFMARQAgADkANQAwADAAIAAxADAANQAgAOkADVQ92KDcIAAyAAAASgBBAFAAQQBOAEUAUwBFACAAOQA1ADAAMAAgADEAMAA1ACAA6QANVD3YoNwgADMAAABKAEEAUABBAE4ARQBTAEUAIAA5ADUAMAAwACAAMgAwADAAIAAAACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAA"
+  },
+  "Known": [
+    {
+      "Path": "/msg/ENGLISH/item.msgbnd",
+      "Count": 9
+    },
+    {
+      "Path": "/msg/ENGLISH/menu.msgbnd",
+      "Count": 3
+    },
+    {
+      "Path": "/msg/FRENCH/item.msgbnd",
+      "Count": 0
+    },
+    {
+      "Path": "/msg/JAPANESE/menu.msgbnd",
+      "Count": 0
+    }
+  ],
+  "Log": [],
+  "Failed": [],
+  "Loaded": [
+    {
+      "Path": "/msg/ENGLISH/item.msgbnd",
+      "Language": "English",
+      "Sub": "None",
+      "Compression": "None",
+      "Name": "Item",
+      "Fmgs": [
+        {
+          "ID": 10,
+          "Name": "Fmg_10.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 10 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 10 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 10 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 10 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 10 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 11,
+          "Name": "Fmg_11.fmg",
+          "Display": "Weapons",
+          "Internal": "Title_Weapons",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 11 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 11 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 11 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 11 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 11 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 18,
+          "Name": "Fmg_18.fmg",
+          "Display": "Characters",
+          "Internal": "Title_Characters",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 18 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 18 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 18 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 18 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 18 200 ",
+              "Added"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 20,
+          "Name": "Fmg_20.fmg",
+          "Display": "Goods",
+          "Internal": "Summary_Goods",
+          "Group": "Summary",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 20 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 20 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 20 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 20 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 20 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 24,
+          "Name": "Fmg_24.fmg",
+          "Display": "Goods",
+          "Internal": "Description_Goods",
+          "Group": "Description",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 24 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 24 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 24 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 24 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 24 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 8000,
+          "Name": "Fmg_8000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 8000 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 8000 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 8000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 8000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 8000 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 111,
+          "Name": "Fmg_111.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods_DLC",
+          "Group": "Title",
+          "Dlc": "DLC 1",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              1205,
+              "ENGLISH 111 1205 "
+            ]
+          ],
+          "Entries": [
+            [
+              1100,
+              "ENGLISH 111 1100 ",
+              "Unchanged"
+            ],
+            [
+              1101,
+              "ENGLISH 111 1101 ",
+              "Unchanged"
+            ],
+            [
+              1105,
+              "ENGLISH 111 1105 ",
+              "Unchanged"
+            ],
+            [
+              1105,
+              "ENGLISH 111 1105 ",
+              "Unchanged"
+            ],
+            [
+              1200,
+              "ENGLISH 111 1200 ",
+              "Added"
+            ],
+            [
+              1300,
+              "ENGLISH 111 1300 ",
+              "Unchanged"
+            ],
+            [
+              1400,
+              "ENGLISH 111 1400 ",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 119,
+          "Name": "Fmg_119.fmg",
+          "Display": "Characters",
+          "Internal": "Title_Characters_DLC",
+          "Group": "Common",
+          "Dlc": "DLC 1",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 119 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 119 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 119 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 119 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 119 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 9500,
+          "Name": "Fmg_9500.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Added",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 9500 100  by the project",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 9500 105 é名\uD83D\uDCA0 2",
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 9500 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 9500 200 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              " by the project",
+              "Unchanged"
+            ],
+            [
+              400,
+              null,
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/msg/ENGLISH/menu.msgbnd",
+      "Language": "English",
+      "Sub": "None",
+      "Compression": "None",
+      "Name": "Menu",
+      "Fmgs": [
+        {
+          "ID": 1,
+          "Name": "Fmg_1.fmg",
+          "Display": "Talk Messages",
+          "Internal": "Talk_Messages",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 1 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 1 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 1 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "ENGLISH 1 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 33,
+          "Name": "Fmg_33.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 33 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 33 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 33 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "ENGLISH 33 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 9000,
+          "Name": "Fmg_9000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 9000 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 9000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 9000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "ENGLISH 9000 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/msg/FRENCH/item.msgbnd",
+      "Language": "French",
+      "Sub": "None",
+      "Compression": "None",
+      "Name": "Item",
+      "Fmgs": [
+        {
+          "ID": 10,
+          "Name": "Fmg_10.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "FRENCH 10 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "FRENCH 10 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "FRENCH 10 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "FRENCH 10 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 11,
+          "Name": "Fmg_11.fmg",
+          "Display": "Weapons",
+          "Internal": "Title_Weapons",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "FRENCH 11 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "FRENCH 11 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "FRENCH 11 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "FRENCH 11 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 18,
+          "Name": "Fmg_18.fmg",
+          "Display": "Characters",
+          "Internal": "Title_Characters",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "FRENCH 18 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "FRENCH 18 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "FRENCH 18 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "FRENCH 18 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 20,
+          "Name": "Fmg_20.fmg",
+          "Display": "Goods",
+          "Internal": "Summary_Goods",
+          "Group": "Summary",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "FRENCH 20 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "FRENCH 20 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "FRENCH 20 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "FRENCH 20 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 24,
+          "Name": "Fmg_24.fmg",
+          "Display": "Goods",
+          "Internal": "Description_Goods",
+          "Group": "Description",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "FRENCH 24 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "FRENCH 24 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "FRENCH 24 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "FRENCH 24 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 8000,
+          "Name": "Fmg_8000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "FRENCH 8000 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "FRENCH 8000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "FRENCH 8000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "FRENCH 8000 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 111,
+          "Name": "Fmg_111.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods_DLC",
+          "Group": "Title",
+          "Dlc": "DLC 1",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              1100,
+              "FRENCH 111 1100 ",
+              "Unchanged"
+            ],
+            [
+              1101,
+              "FRENCH 111 1101 ",
+              "Unchanged"
+            ],
+            [
+              1105,
+              "FRENCH 111 1105 ",
+              "Unchanged"
+            ],
+            [
+              1105,
+              "FRENCH 111 1105 ",
+              "Unchanged"
+            ],
+            [
+              1205,
+              "FRENCH 111 1205 ",
+              "Unchanged"
+            ],
+            [
+              1300,
+              "FRENCH 111 1300 ",
+              "Unchanged"
+            ],
+            [
+              1400,
+              "FRENCH 111 1400 ",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 119,
+          "Name": "Fmg_119.fmg",
+          "Display": "Characters",
+          "Internal": "Title_Characters_DLC",
+          "Group": "Common",
+          "Dlc": "DLC 1",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "FRENCH 119 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "FRENCH 119 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "FRENCH 119 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "FRENCH 119 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/msg/JAPANESE/menu.msgbnd",
+      "Language": "Japanese",
+      "Sub": "None",
+      "Compression": "None",
+      "Name": "Menu",
+      "Fmgs": [
+        {
+          "ID": 1,
+          "Name": "Fmg_1.fmg",
+          "Display": "Talk Messages",
+          "Internal": "Talk_Messages",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "JAPANESE 1 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "JAPANESE 1 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "JAPANESE 1 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "JAPANESE 1 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "JAPANESE 1 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 33,
+          "Name": "Fmg_33.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "JAPANESE 33 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "JAPANESE 33 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "JAPANESE 33 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "JAPANESE 33 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "JAPANESE 33 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 9000,
+          "Name": "Fmg_9000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "JAPANESE 9000 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "JAPANESE 9000 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "JAPANESE 9000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "JAPANESE 9000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "JAPANESE 9000 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 9500,
+          "Name": "Fmg_9500.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Added",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "JAPANESE 9500 100  by the project",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "JAPANESE 9500 105 é名\uD83D\uDCA0 2",
+              "Unchanged"
+            ],
+            [
+              105,
+              "JAPANESE 9500 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "JAPANESE 9500 200 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              " by the project",
+              "Unchanged"
+            ],
+            [
+              400,
+              null,
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "Edits": [
+    {
+      "Kind": "Text",
+      "File": "/msg/ENGLISH/item.msgbnd",
+      "Fmg": 10,
+      "Index": 1,
+      "Id": 0,
+      "Text": "changed 名\nline"
+    },
+    {
+      "Kind": "Text",
+      "File": "/msg/ENGLISH/item.msgbnd",
+      "Fmg": 11,
+      "Index": 0,
+      "Id": 0,
+      "Text": null
+    },
+    {
+      "Kind": "Add",
+      "File": "/msg/ENGLISH/item.msgbnd",
+      "Fmg": 10,
+      "Index": -1,
+      "Id": 102,
+      "Text": "new"
+    },
+    {
+      "Kind": "Id",
+      "File": "/msg/ENGLISH/item.msgbnd",
+      "Fmg": 11,
+      "Index": 1,
+      "Id": 900,
+      "Text": null
+    },
+    {
+      "Kind": "Delete",
+      "File": "/msg/ENGLISH/menu.msgbnd",
+      "Fmg": 1,
+      "Index": 0,
+      "Id": 0,
+      "Text": null
+    },
+    {
+      "Kind": "Duplicate",
+      "File": "/msg/ENGLISH/menu.msgbnd",
+      "Fmg": 1,
+      "Index": 1,
+      "Id": 104,
+      "Text": null
+    }
+  ],
+  "Unsaved": [
+    "/msg/ENGLISH/item.msgbnd|10",
+    "/msg/ENGLISH/item.msgbnd|11",
+    "/msg/ENGLISH/menu.msgbnd|1"
+  ],
+  "Saved": {
+    "project/msg/ENGLISH/item.msgbnd": "Qk5EMzA3RDdSNgAAdAAAAAoAAACeAgAAAAAAAAAAAABAAAAAgAEAAKACAAAKAAAAEAEAAIABAABAAAAACgAAACAEAACzFQAAOQEAAAoAAABAAAAAJAEAADAEAAALAAAAUAEAACQBAABAAAAAJAEAAGAFAAASAAAAeQEAACQBAABAAAAAVgEAAJAGAAAUAAAAogEAAFYBAABAAAAAVgEAAPAHAAAYAAAAywEAAFYBAABAAAAAZgEAAFAJAABAHwAA9AEAAGYBAABAAAAAfAEAAMAKAABvAAAAHwIAAHwBAABAAAAAXgEAAEAMAAB3AAAASQIAAF4BAABAAAAAZgEAAKANAAAcJQAAcwIAAGYBAABOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMTAuZm1nAE46XEdBTUVcZGF0YVxvdGhlci5iaW4ATjpcR0FNRVxkYXRhXE1zZ1xEYXRhX0VOR0xJU0hcRm1nXzExLmZtZwBOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMTguZm1nAE46XEdBTUVcZGF0YVxNc2dcRGF0YV9FTkdMSVNIXEZtZ18yMC5mbWcATjpcR0FNRVxkYXRhXE1zZ1xEYXRhX0VOR0xJU0hcRm1nXzI0LmZtZwBOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfODAwMC5mbWcATjpcR0FNRVxkYXRhXE1zZ1xEYXRhX0VOR0xJU0hcRm1nXzExMS5mbWcATjpcR0FNRVxkYXRhXE1zZ1xEYXRhX0VOR0xJU0hcRm1nXzExOS5mbWcATjpcR0FNRVxkYXRhXE1zZ1xEYXRhX0VOR0xJU0hcRm1nXzk1MDAuZm1nAAAAAAABAIABAAABAAAABgAAAAgAAABkAAAAAAAAAAAAAABkAAAAZgAAAAMAAABpAAAAaQAAAAQAAABpAAAAaQAAAAUAAADIAAAAyAAAAAYAAAAsAQAALAEAAAcAAACQAQAAkAEAAIQAAADCAAAA4AAAAOgAAAAUAQAAQAEAAGABAAAAAAAARQBOAEcATABJAFMASAAgADEAMAAgADEAMAAwACAAIABiAHkAIAB0AGgAZQAgAHAAcgBvAGoAZQBjAHQAAABjAGgAYQBuAGcAZQBkACAADVQKAGwAaQBuAGUAAABuAGUAdwAAAEUATgBHAEwASQBTAEgAIAAxADAAIAAxADAANQAgAOkADVQ92KDcIAAyAAAARQBOAEcATABJAFMASAAgADEAMAAgADEAMAA1ACAA6QANVD3YoNwgADMAAABFAE4ARwBMAEkAUwBIACAAMQAwACAAMgAwADAAIAAAACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAAbm90IGFuIEZNRwAAAAAAAAAAAQAkAQAAAQAAAAcAAAAHAAAAcAAAAAAAAAAAAAAAZAAAAGQAAAABAAAAaQAAAGkAAAACAAAAaQAAAGkAAAADAAAAyAAAAMgAAAAEAAAALAEAACwBAAAFAAAAkAEAAJABAAAGAAAAhAMAAIQDAAAAAAAAjAAAALgAAADkAAAABAEAAAAAAAAAAAAARQBOAEcATABJAFMASAAgADEAMQAgADEAMAA1ACAA6QANVD3YoNwgADIAAABFAE4ARwBMAEkAUwBIACAAMQAxACAAMQAwADUAIADpAA1UPdig3CAAMwAAAEUATgBHAEwASQBTAEgAIAAxADEAIAAyADAAMAAgAAAAIABiAHkAIAB0AGgAZQAgAHAAcgBvAGoAZQBjAHQAAAAAAAAAAAAAAAAAAAAAAAEAJAEAAAEAAAAGAAAABwAAAGQAAAAAAAAAAAAAAGQAAABlAAAAAgAAAGkAAABpAAAAAwAAAGkAAABpAAAABAAAAMgAAADIAAAABQAAACwBAAAsAQAABgAAAJABAACQAQAAgAAAAAAAAACgAAAAzAAAAPgAAAAYAQAAGgEAAEUATgBHAEwASQBTAEgAIAAxADgAIAAxADAAMAAgAAAARQBOAEcATABJAFMASAAgADEAOAAgADEAMAA1ACAA6QANVD3YoNwgADIAAABFAE4ARwBMAEkAUwBIACAAMQA4ACAAMQAwADUAIADpAA1UPdig3CAAMwAAAEUATgBHAEwASQBTAEgAIAAxADgAIAAyADAAMAAgAAAAAABnAG8AbgBlAAAAAAAAAAAAAAAAAAAAAAABAFYBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADIAAAAyAAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAAvgAAAOoAAAAWAQAANgEAAAAAAABFAE4ARwBMAEkAUwBIACAAMgAwACAAMQAwADAAIAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAEUATgBHAEwASQBTAEgAIAAyADAAIAAxADAANQAgAOkADVQ92KDcIAAyAAAARQBOAEcATABJAFMASAAgADIAMAAgADEAMAA1ACAA6QANVD3YoNwgADMAAABFAE4ARwBMAEkAUwBIACAAMgAwACAAMgAwADAAIAAAACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAAAAAAAAAAAAAAAAAAAQBWAQAAAQAAAAYAAAAHAAAAZAAAAAAAAAAAAAAAZAAAAGUAAAACAAAAaQAAAGkAAAADAAAAaQAAAGkAAAAEAAAAyAAAAMgAAAAFAAAALAEAACwBAAAGAAAAkAEAAJABAACAAAAAAAAAAL4AAADqAAAAFgEAADYBAAAAAAAARQBOAEcATABJAFMASAAgADIANAAgADEAMAAwACAAIABiAHkAIAB0AGgAZQAgAHAAcgBvAGoAZQBjAHQAAABFAE4ARwBMAEkAUwBIACAAMgA0ACAAMQAwADUAIADpAA1UPdig3CAAMgAAAEUATgBHAEwASQBTAEgAIAAyADQAIAAxADAANQAgAOkADVQ92KDcIAAzAAAARQBOAEcATABJAFMASAAgADIANAAgADIAMAAwACAAAAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAAAAAAAAAAAAAAAAAAEAZgEAAAEAAAAGAAAABwAAAGQAAAAAAAAAAAAAAGQAAABlAAAAAgAAAGkAAABpAAAAAwAAAGkAAABpAAAABAAAAMgAAADIAAAABQAAACwBAAAsAQAABgAAAJABAACQAQAAgAAAAAAAAADCAAAA8gAAACIBAABGAQAAAAAAAEUATgBHAEwASQBTAEgAIAA4ADAAMAAwACAAMQAwADAAIAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAEUATgBHAEwASQBTAEgAIAA4ADAAMAAwACAAMQAwADUAIADpAA1UPdig3CAAMgAAAEUATgBHAEwASQBTAEgAIAA4ADAAMAAwACAAMQAwADUAIADpAA1UPdig3CAAMwAAAEUATgBHAEwASQBTAEgAIAA4ADAAMAAwACAAMgAwADAAIAAAACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAAAAAAAAAAAAAAAAAAAQB8AQAAAQAAAAYAAAAHAAAAZAAAAAAAAAAAAAAATAQAAE0EAAACAAAAUQQAAFEEAAADAAAAUQQAAFEEAAAEAAAAsAQAALAEAAAFAAAAFAUAABQFAAAGAAAAeAUAAHgFAACAAAAApAAAAMgAAADsAAAAEAEAADQBAABYAQAARQBOAEcATABJAFMASAAgADEAMQAxACAAMQAxADAAMAAgAAAARQBOAEcATABJAFMASAAgADEAMQAxACAAMQAxADAAMQAgAAAARQBOAEcATABJAFMASAAgADEAMQAxACAAMQAxADAANQAgAAAARQBOAEcATABJAFMASAAgADEAMQAxACAAMQAxADAANQAgAAAARQBOAEcATABJAFMASAAgADEAMQAxACAAMQAyADAAMAAgAAAARQBOAEcATABJAFMASAAgADEAMQAxACAAMQAzADAAMAAgAAAARQBOAEcATABJAFMASAAgADEAMQAxACAAMQA0ADAAMAAgAAAAAAAAAAAAAQBeAQAAAQAAAAYAAAAHAAAAZAAAAAAAAAAAAAAAZAAAAGUAAAACAAAAaQAAAGkAAAADAAAAaQAAAGkAAAAEAAAAyAAAAMgAAAAFAAAALAEAACwBAAAGAAAAkAEAAJABAACAAAAAAAAAAMAAAADuAAAAHAEAAD4BAAAAAAAARQBOAEcATABJAFMASAAgADEAMQA5ACAAMQAwADAAIAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAEUATgBHAEwASQBTAEgAIAAxADEAOQAgADEAMAA1ACAA6QANVD3YoNwgADIAAABFAE4ARwBMAEkAUwBIACAAMQAxADkAIAAxADAANQAgAOkADVQ92KDcIAAzAAAARQBOAEcATABJAFMASAAgADEAMQA5ACAAMgAwADAAIAAAACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAAAAAAAAEAZgEAAAEAAAAGAAAABwAAAGQAAAAAAAAAAAAAAGQAAABlAAAAAgAAAGkAAABpAAAAAwAAAGkAAABpAAAABAAAAMgAAADIAAAABQAAACwBAAAsAQAABgAAAJABAACQAQAAgAAAAAAAAADCAAAA8gAAACIBAABGAQAAAAAAAEUATgBHAEwASQBTAEgAIAA5ADUAMAAwACAAMQAwADAAIAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAEUATgBHAEwASQBTAEgAIAA5ADUAMAAwACAAMQAwADUAIADpAA1UPdig3CAAMgAAAEUATgBHAEwASQBTAEgAIAA5ADUAMAAwACAAMQAwADUAIADpAA1UPdig3CAAMwAAAEUATgBHAEwASQBTAEgAIAA5ADUAMAAwACAAMgAwADAAIAAAACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAA",
+    "project/msg/ENGLISH/menu.msgbnd": "Qk5EMzA3RDdSNgAAdAAAAAQAAAATAQAAAAAAAAAAAABAAAAAKAEAACABAAABAAAAgAAAACgBAABAAAAACgAAAFACAACzFQAAqAAAAAoAAABAAAAAJAEAAGACAAAhAAAAvwAAACQBAABAAAAANAEAAJADAAAoIwAA6AAAADQBAABOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMS5mbWcATjpcR0FNRVxkYXRhXG90aGVyLmJpbgBOOlxHQU1FXGRhdGFcTXNnXERhdGFfRU5HTElTSFxGbWdfMzMuZm1nAE46XEdBTUVcZGF0YVxNc2dcRGF0YV9FTkdMSVNIXEZtZ185MDAwLmZtZwAAAAAAAAAAAAAAAAAAAAABACgBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABlAAAAZQAAAAEAAABoAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAAAAAACAAAAAqgAAANQAAAD+AAAAHAEAAB4BAABFAE4ARwBMAEkAUwBIACAAMQAgADEAMAA1ACAA6QANVD3YoNwgADIAAABFAE4ARwBMAEkAUwBIACAAMQAgADEAMAA1ACAA6QANVD3YoNwgADIAAABFAE4ARwBMAEkAUwBIACAAMQAgADEAMAA1ACAA6QANVD3YoNwgADMAAABFAE4ARwBMAEkAUwBIACAAMQAgADIAMAA1ACAAAAAAAGcAbwBuAGUAAAAAAAAAAAAAAG5vdCBhbiBGTUcAAAAAAAAAAAEAJAEAAAEAAAAGAAAABwAAAGQAAAAAAAAAAAAAAGQAAABlAAAAAgAAAGkAAABpAAAAAwAAAGkAAABpAAAABAAAAM0AAADNAAAABQAAACwBAAAsAQAABgAAAJABAACQAQAAgAAAAAAAAACgAAAAzAAAAPgAAAAYAQAAGgEAAEUATgBHAEwASQBTAEgAIAAzADMAIAAxADAAMAAgAAAARQBOAEcATABJAFMASAAgADMAMwAgADEAMAA1ACAA6QANVD3YoNwgADIAAABFAE4ARwBMAEkAUwBIACAAMwAzACAAMQAwADUAIADpAA1UPdig3CAAMwAAAEUATgBHAEwASQBTAEgAIAAzADMAIAAyADAANQAgAAAAAABnAG8AbgBlAAAAAAAAAAAAAAAAAAAAAAABADQBAAABAAAABgAAAAcAAABkAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAABpAAAAaQAAAAQAAADNAAAAzQAAAAUAAAAsAQAALAEAAAYAAACQAQAAkAEAAIAAAAAAAAAApAAAANQAAAAEAQAAKAEAACoBAABFAE4ARwBMAEkAUwBIACAAOQAwADAAMAAgADEAMAAwACAAAABFAE4ARwBMAEkAUwBIACAAOQAwADAAMAAgADEAMAA1ACAA6QANVD3YoNwgADIAAABFAE4ARwBMAEkAUwBIACAAOQAwADAAMAAgADEAMAA1ACAA6QANVD3YoNwgADMAAABFAE4ARwBMAEkAUwBIACAAOQAwADAAMAAgADIAMAA1ACAAAAAAAGcAbwBuAGUAAAA="
+  }
+}

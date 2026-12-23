@@ -1,0 +1,16 @@
+{
+  "file": {
+    "strings": [],
+    "sound_defs": [],
+    "events": [],
+    "error": "No STRR or LGCY chunk",
+    "legacy": false,
+    "bank_names": [],
+    "events_for_bank": [
+      [],
+      []
+    ]
+  },
+  "bank_names": [],
+  "strings": []
+}
