@@ -8,6 +8,8 @@ license.workspace = true
 
 [dependencies]
 sb-io.workspace = true
+sb-scripts = { path = "../sb-scripts" }
+thiserror.workspace = true
 
 [dev-dependencies]
 serde_json.workspace = true

@@ -2,3 +2,4 @@
 //! source.
 
 pub mod lua50_compiler;
+pub mod lua_lang;

@@ -19,8 +19,8 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 13 of 42 | |
-| 3 | Editor backends, param tools, first viewport | 3 of 59 | |
+| 2 | Engines, shared services, renderer core | 16 of 42 | |
+| 3 | Editor backends, param tools, first viewport | 7 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
 | 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
@@ -52,28 +52,30 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 
 | Stream | Packages | State |
 |---|---|---|
-| Lua | script-lua50-compiler, script-luadec-core, -passes, -hks, script-lua-lang | script-lua50-compiler merged, #29 |
+| Lua | script-lua50-compiler, script-luadec-core, -passes, -hks, script-lua-lang | script-lua50-compiler merged, #29; script-lua-lang merged, #37 |
 | Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | merged, #18, #30 and #35 |
 | Recast and nav mesh | maptools-recast, then maptools-nav-* after havok-geometry-read | started |
 | Animation and textures | havok-anim-codec, visual-texture-codec | started |
 | Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | visual-fbx merged, #19 |
 | Sound | script-sound-formats | merged, #11 |
-| 3D frame speed | renderer-gpu-core, renderer-presenter | started |
+| 3D frame speed | renderer-gpu-core, renderer-presenter | renderer-gpu-core merged, #25 |
 | Code editor and timeline | core-code-editor, core-timeline | started |
 | Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | merged, #16 and #27 |
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
 | Text backend and MCP server | script-text-core, core-mcp-host | script-text-core merged, #31 |
 | Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21; camera and material definitions merged, #26 |
-| Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17; map-query-core is written, #33 |
+| Map loading (wave 3) | map-read, map-meta, map-query-core | merged, #17 and #33; fields of the files beside a map merged, #44 |
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
 | Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
-| Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | started |
+| Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | merged, #39 |
 | References between params, texts and events (wave 3) | core-reference-helpers, param-references | core-reference-helpers merged, #32 |
-| ESD (wave 3) | script-esd-dlse-edd, script-esd-core | started |
+| ESD (wave 3) | script-esd-dlse-edd, script-esd-core | script-esd-dlse-edd merged, #40 |
 | Time act (wave 3) | script-tae-data, script-tae-edit | script-tae-data merged, #36 |
 | GPARAM (wave 3) | script-gparam-core | started |
 | Model Editor's backend (wave 3) | visual-model-core, visual-model-edits | started; models by property names merged, #23 |
-| Havok documents (wave 3) | havok-doc-model, havok-bank | started |
+| Havok documents (wave 3) | havok-doc-model, havok-bank, havok-bhv-backend | started |
+| Event scripts (wave 3) | script-emevd-core | started |
+| Projectile simulation (wave 3) | visual-projectile-sim | started |
 
 Shared by several streams:
 
@@ -102,6 +104,9 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W10 | Models and textures are found when their names are in other case than in the game's list. Tested on Linux only | all loading of models and textures |
 | W11 | With the first viewport: the camera feels as in the C# program (speed, wheel, turning, framing). Dragging an orthographic view with the middle button starts with a jump, as in C# | one line in `controls.rs`, if the jump should go |
 | W12 | An alias file that another program holds open, or that is read-only: the page says so and keeps the change | aliases, enums and names given in other editors |
+| W13 | `Smithbox-Frame-Speed`, which comes with the next pull request of the 3D view, opens and draws on a real card with DX12, and on one with Vulkan | the whole 3D view: only a card in software on Linux has drawn so far |
+| W14 | Param patches of the C# program show up in the list, and those exported here can be imported there; both use the same folder | patches |
+| W15 | In AC Assembly, dragging in the colour picker changes the swatches at once, and one undo takes the whole drag back | AC Assembly, later colour fields |
 
 ### With real game files, for each game you have
 
@@ -137,6 +142,12 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G28 | In the Time Act Editor, once it has its window: a character of Sekiro, Elden Ring, Armored Core VI and Nightreign opens (needs the real Oodle library), and so does the player, c0000, whose time acts are spread over several files | Time Act Editor |
 | G29 | How long it takes to list all time acts of Elden Ring after the project is loaded | nothing; it tells whether the list has to be made faster |
 | G30 | An event of a time act, changed and saved, shows in the game | saving time acts |
+| G31 | A copy of an older Elden Ring project: check for conflicts, upgrade, save, start the game, and compare some rows with what the C# program makes of it. The same for Armored Core VI and Nightreign | param upgrader |
+| G32 | Upgrade data can be made from an older `regulation.bin` | param upgrader |
+| G33 | A patch with all params exports and imports in good time, with the same result as in C# | patches |
+| G34 | Armored Core VI: names, parts and colours of a design are those of the C# program, and a changed and a new design show in the game | AC Assembly |
+| G35 | Demon's Souls: a talk script with one changed value, saved here, shows only that change in the C# program. Can be tried once there is an ESD Editor | saving talk scripts of that game |
+| G36 | AI scripts of each game show no syntax problems, and Japanese text is right. Can be tried once there is a Lua Editor | Lua Editor, battle simulation |
 
 ### With the real Oodle library
 
@@ -146,6 +157,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | O2 | The same games accept a saved file: Kraken is written | all saves for these games |
 | O3 | A map of Armored Core VI can be saved. Without the library that fails with a message and writes nothing | saving any map of that game |
 | O4 | Text files of Elden Ring, Sekiro, Armored Core VI and Nightreign are read and written | texts of these games |
+| O5 | An upgraded regulation, and the design file of Armored Core VI, are accepted by the games | param upgrader, AC Assembly |
 
 ## What the local checks can't show
 
