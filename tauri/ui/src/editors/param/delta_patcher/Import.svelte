@@ -1,8 +1,9 @@
 <!-- The patches in the folder, and how one of them is put into the params. -->
 <script lang="ts">
-  import { onMount } from 'svelte'
+  import { onDestroy, onMount } from 'svelte'
   import { callApp, platform, resource, useProject, type Event, type ListRow } from '$lib/api'
   import {
+    afterSelecting,
     Button,
     Checkbox,
     confirm,
@@ -27,7 +28,8 @@
   let { form }: { form: Form } = $props()
 
   const api = useProject()
-  const work = new Worker()
+  const work = new Worker(api)
+  onDestroy(() => work.end())
 
   const showAll = 'ParamEditor_DeltaPatcher_Import_Display_All_Entries'
   /** `conditional`: "Insert and Overwrite" takes every row for an added one. */
@@ -82,7 +84,6 @@
   /** What the last import did. */
   let done = $state<string>()
   let isRead = $state(false)
-  let shown = $state.raw<PatchPreview>()
   let edited = $state.raw<ListRow>()
 
   /** The list as Rust has it now. */
@@ -99,20 +100,24 @@
     })
   onMount(() => void read())
 
-  const preview = (file: number) =>
+  /** Without a file it is for the one that is selected. */
+  const preview = (file?: number) =>
     work.attempt(async () => {
       done = undefined
-      shown = await work.run((options) => api.startTask('param/delta/preview/import', { file }, options))
+      // The panel can still have the one before
+      file ??= (await afterSelecting(() => api.call('param/delta/files/panel'))).selected ?? undefined
+      if (file === undefined) return
+      const args = { file }
+      await work.show((options) => api.startTask('param/delta/preview/import', args, options))
     })
 
-  async function apply(preview: number) {
-    const name = shown?.name
+  async function apply({ preview, name }: PatchPreview) {
     const args = { preview, mode: form.mode }
     const counts = await work.run((options) => api.startTask('param/delta/import', args, options))
     done = resultOf(name, counts)
   }
 
-  const resultOf = (name: string | undefined, { params, changed, added, deleted }: ImportCounts) =>
+  const resultOf = (name: string, { params, changed, added, deleted }: ImportCounts) =>
     params
       ? t('PARAM_DeltaPatcher_Import_Result', name, params, changed, added, deleted)
       : t('PARAM_DeltaPatcher_Import_Nothing_Changed', name)
@@ -259,12 +264,12 @@
         icon="Download"
         disabled={panel?.selected == null && t('PARAM_DeltaPatcher_No_Selection')}
         tip={t('PARAM_DeltaPatcher_Action_Import_Delta_TT')}
-        onclick={() => panel?.selected != null && void preview(panel.selected)}
+        onclick={() => void preview()}
       >
         {t('PARAM_DeltaPatcher_Action_Import_Delta')}...
       </Button>
     </div>
-    {#if work.progress && !shown}
+    {#if work.progress && !work.shown}
       <Progress
         value={work.progress.progress}
         label={work.progress.title || t('PARAM_DeltaPatcher_Phase_Processing')}
@@ -278,12 +283,10 @@
 </div>
 
 <Preview
-  preview={shown}
   title={t('PARAM_DeltaPatcher_Import_Preview_Modal')}
   accept={t('PARAM_DeltaPatcher_Preview_Action_Import')}
   {work}
   onapply={apply}
-  onclose={() => (shown = undefined)}
 />
 <RenameDialog file={edited} {rename} onclose={() => (edited = undefined)} />
 

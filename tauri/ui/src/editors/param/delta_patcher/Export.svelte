@@ -1,5 +1,6 @@
 <!-- What goes into a new patch. -->
 <script lang="ts">
+  import { onDestroy } from 'svelte'
   import { callApp, platform, resource, useProject } from '$lib/api'
   import { afterSelecting, Button, Checkbox, ErrorPanel, Progress, Select, t, TextField, tooltip } from '$lib/kit'
   import { useView } from '$lib/shell'
@@ -12,7 +13,8 @@
 
   const api = useProject()
   const view = useView()
-  const work = new Worker()
+  const work = new Worker(api)
+  onDestroy(() => work.end())
 
   const ignoreTables = 'ParamEditor_DeltaPatcher_Export_Ignore_Indexed_Rows'
   const settings = settingsOf([ignoreTables])
@@ -31,7 +33,6 @@
   let refused = $state.raw<{ name: string; reason: string }>()
   /** The name of the patch that was written. */
   let written = $state<string>()
-  let shown = $state.raw<PatchPreview>()
   /** The user has agreed that the file of the preview is overwritten. */
   let agreed = false
 
@@ -41,10 +42,12 @@
       const { name, tag, params, rows } = form
       const at = view.view
       try {
-        shown = await overwriting((overwrite) => {
+        await overwriting((overwrite) => {
           agreed = overwrite
           const args = { view: at, name, tag, params, rows, overwrite }
-          return afterSelecting(() => work.run((options) => api.startTask('param/delta/preview/export', args, options)))
+          return afterSelecting(() =>
+            work.show((options) => api.startTask('param/delta/preview/export', args, options)),
+          )
         })
       } catch (error) {
         if (!failedAs(error, 'Invalid')) throw error
@@ -52,8 +55,7 @@
       }
     })
 
-  async function apply(preview: number) {
-    const name = shown?.name
+  async function apply({ preview, name }: PatchPreview) {
     // Another program can have made the file meanwhile
     const isWritten = await overwriting(async (overwrite) => {
       const args = { preview, overwrite: overwrite || agreed }
@@ -142,7 +144,7 @@
       {t('PARAM_DeltaPatcher_Action_Open_Delta_Folder')}
     </Button>
   </div>
-  {#if work.progress && !shown}
+  {#if work.progress && !work.shown}
     <Progress
       value={work.progress.progress}
       label={work.progress.title}
@@ -155,12 +157,10 @@
 </div>
 
 <Preview
-  preview={shown}
   title={t('PARAM_DeltaPatcher_Export_Preview_Modal')}
   accept={t('PARAM_DeltaPatcher_Preview_Action_Export')}
   {work}
   onapply={apply}
-  onclose={() => (shown = undefined)}
 />
 
 <style>

@@ -1,7 +1,7 @@
-import { ApiError, type ProjectId, type Task, type TaskInfo, type TaskOptions } from '$lib/api'
+import { ApiError, type ProjectApi, type ProjectId, type Task, type TaskInfo, type TaskOptions } from '$lib/api'
 import { confirm, t } from '$lib/kit'
 import { report } from '$lib/shell'
-import type { ExportParams, ExportRows, ImportMode } from '../../../bindings/ed-param/delta_patcher'
+import type { ExportParams, ExportRows, ImportMode, PatchPreview } from '../../../bindings/ed-param/delta_patcher'
 
 /** What the tool is set to. It stays while another tool is shown. */
 export class Form {
@@ -26,14 +26,22 @@ export function formOf(project: ProjectId): Form {
 export const failedAs = (error: unknown, code: ApiError['code']): error is ApiError =>
   error instanceof ApiError && error.code === code
 
-/** What a page of the tool does: one task after another, with the progress of the one that runs. */
+/** What a page of the tool does: one task after another, with the progress of the one that runs, and the patch it shows. */
 export class Worker {
   /** Only of a task that takes a while. */
   progress = $state.raw<TaskInfo>()
   /** Why the last `attempt` failed. */
   error = $state.raw<unknown>()
+  /** The patch in the dialog. */
+  shown = $state.raw<PatchPreview>()
   cancel = () => {}
+  #api: ProjectApi
   #last = Promise.resolve()
+  #isOver = false
+
+  constructor(api: ProjectApi) {
+    this.#api = api
+  }
 
   async run<T>(start: (options: TaskOptions) => Task<T>): Promise<T> {
     const began = performance.now()
@@ -47,12 +55,34 @@ export class Worker {
       return await task.done
     } finally {
       this.progress = undefined
+      this.cancel = () => {}
     }
+  }
+
+  /** Shows the patch that a task reads or makes. */
+  async show(start: (options: TaskOptions) => Task<PatchPreview>) {
+    this.shown = await this.run(start)
+    if (this.#isOver) this.close()
+  }
+
+  close() {
+    const preview = this.shown?.preview
+    this.shown = undefined
+    // Rust has done it already when the patch was applied, or when the project was closed
+    if (preview !== undefined) this.#api.startTask('param/delta/preview/close', { preview }).done.catch(() => {})
+  }
+
+  /** For when the page goes, which it can do while a patch is read. */
+  end() {
+    this.#isOver = true
+    this.cancel()
+    this.close()
   }
 
   /** After what was begun before. */
   attempt(act: () => Promise<unknown>): Promise<void> {
     this.#last = this.#last.then(async () => {
+      if (this.#isOver) return
       this.error = undefined
       try {
         await act()

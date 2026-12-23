@@ -8,37 +8,29 @@
   import { failedAs, type Worker } from './shared.svelte'
 
   interface Props {
-    /** Without one the dialog is closed. */
-    preview: PatchPreview | undefined
     title: string
     accept: string
-    /** Runs `onapply`. */
+    /** Has the patch, and runs `onapply`. */
     work: Worker
     /** Writes or applies the patch. The dialog stays open after `false`. */
-    onapply: (preview: number) => Promise<unknown>
-    onclose: () => void
+    onapply: (preview: PatchPreview) => Promise<unknown>
   }
 
-  let { preview, title, accept, work, onapply, onclose }: Props = $props()
+  let { title, accept, work, onapply }: Props = $props()
 
   const api = useProject()
+  const preview = $derived(work.shown)
   let tree = $state<ReturnType<typeof Tree>>()
   /** How many params are on. */
   let on = $derived(preview?.params ?? 0)
 
   async function apply() {
     try {
-      return preview && (await onapply(preview.preview))
+      return preview && (await onapply(preview))
     } catch (error) {
       if (failedAs(error, 'Cancelled')) return false
       throw error
     }
-  }
-
-  function close() {
-    // After Apply Rust has done it already
-    if (preview) void api.startTask('param/delta/preview/close', { preview: preview.preview }).done.catch(report)
-    onclose()
   }
 
   async function turn(line: number | null, to: boolean) {
@@ -58,10 +50,13 @@
     if (stateOf(row)) void turn(row.id, stateOf(row) === 'off').catch(report)
   }
 
-  function open(event: MouseEvent, row: ListRow) {
-    if (row.open === null) return
+  /** On a line with something in it, a double click does what the arrow does. The list takes it for Enter, which switches. */
+  function open(event: MouseEvent) {
+    const target = event.target as Element
+    const line = target.closest<HTMLElement>('[role=treeitem][aria-expanded]')
+    if (!line || target.closest('label, [data-twisty]')) return
     event.stopPropagation()
-    void expand(row.id, !row.open).catch(report)
+    void expand(Number(line.dataset.id), line.ariaExpanded !== 'true').catch(report)
   }
 </script>
 
@@ -77,11 +72,8 @@
       tip={isGroup ? t('PARAM_DeltaPatcher_Preview_Group_Toggle_TT') : undefined}
     />
   {/if}
-  <!-- Another way for what the arrow does -->
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
   <span
     class={['kit-cut', { off: stateOf(row) === 'off' }]}
-    ondblclick={(event) => open(event, row)}
     {@attach tooltip({ text: row.cells[0] ?? '', wide: true })}
   >
     {row.cells[0]}
@@ -92,7 +84,7 @@
 {/snippet}
 
 <Dialog
-  bind:open={() => !!preview, (open) => !open && close()}
+  bind:open={() => !!preview, (open) => !open && work.close()}
   {title}
   apply={accept}
   onapply={apply}
@@ -119,7 +111,8 @@
         {t('PARAM_DeltaPatcher_Preview_Action_Disable_All')}
       </Button>
     </div>
-    <div class="tree">
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div class="tree" ondblclickcapture={open}>
       <Tree
         bind:this={tree}
         source="param/delta/preview"

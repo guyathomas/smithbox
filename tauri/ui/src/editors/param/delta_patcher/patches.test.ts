@@ -200,3 +200,59 @@ test('an export asks before it overwrites, and keeps what was typed', async () =
   // It was agreed to already
   expect(sent('param/delta/export')).toEqual([{ preview: 40, overwrite: true }])
 })
+
+test('a double click anywhere on a line opens it', async () => {
+  const { sent, dialog, file } = await setup()
+  await file('balance').dblClick()
+  const line = dialog.getByRole('treeitem', { name: /Added. Group/ })
+  await expect.element(line).toBeVisible()
+  const { width, height } = line.element().getBoundingClientRect()
+  for (const x of [3, width - 3]) await line.dblClick({ position: { x, y: height / 2 } })
+  await vi.waitFor(() =>
+    expect(sent('param/delta/preview/expand')).toEqual([
+      { preview: 40, line: 102, open: true },
+      { preview: 40, line: 102, open: true },
+    ]),
+  )
+  // There is nothing in this one, so it is switched
+  await dialog.getByText(/Modified. ID=1/).dblClick()
+  await vi.waitFor(() => expect(sent('param/delta/preview/switch')).toEqual([{ preview: 40, line: 101, on: false }]))
+  // The box and the arrow do only what they do for a click
+  await dialog.getByRole('checkbox', { name: /Added. Group/ }).dblClick()
+  expect(sent('param/delta/preview/expand')).toHaveLength(2)
+})
+
+test('the button imports the patch that was selected last', async () => {
+  let selected = 6
+  const { sent, button, file } = await setup({
+    'param/delta/files/panel': async () => {
+      const answer = { selected, hidden: 0 }
+      await new Promise((done) => setTimeout(done, 200))
+      return answer
+    },
+    'list/select': ({ rows }) => {
+      selected = (rows as { id: number }).id
+      return null
+    },
+  })
+  await expect.element(button('PARAM_DeltaPatcher_Action_Import_Delta')).not.toHaveAttribute('aria-disabled', 'true')
+  await file('broken').click()
+  await button('PARAM_DeltaPatcher_Action_Import_Delta').click()
+  await vi.waitFor(() => expect(sent('param/delta/preview/import')).toEqual([{ file: 7 }]))
+})
+
+test('a patch that is still read when the user leaves is not shown', async () => {
+  let read = () => {}
+  const { page, sent, dialog, file } = await setup({
+    'param/delta/preview/import': () => new Promise<PatchPreview>((done) => (read = () => done(preview))),
+    // It comes too late
+    'task/cancel': () => null,
+  })
+  await file('balance').dblClick()
+  await vi.waitFor(() => expect(sent('param/delta/preview/import')).toHaveLength(1))
+  await page.getByRole('tab', { name: 'PARAM_DeltaPatcher_Tab_Export' }).click()
+  await vi.waitFor(() => expect(sent('task/cancel')).toHaveLength(1))
+  read()
+  await vi.waitFor(() => expect(sent('param/delta/preview/close')).toEqual([{ preview: 40 }]))
+  await expect.element(dialog).not.toBeInTheDocument()
+})
