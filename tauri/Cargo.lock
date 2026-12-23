@@ -3543,6 +3543,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-anim"
+version = "3.0.0"
+dependencies = [
+ "sb-havok",
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-assets"
 version = "3.0.0"
 dependencies = [
