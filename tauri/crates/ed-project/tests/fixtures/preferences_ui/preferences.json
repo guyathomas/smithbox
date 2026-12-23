@@ -1,0 +1,3205 @@
+{
+  "tabs": {
+    "GparamEditor": [
+      {
+        "title": "PREF_Category_GparamEditor_Group_List",
+        "items": [
+          {
+            "title": "PREF_GparamEditor_Group_List_Display_Descriptions",
+            "tip": "PREF_GparamEditor_Group_List_Display_Descriptions_TT",
+            "games": [],
+            "settings": [
+              "GparamEditor_Group_List_Display_Descriptions"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_GparamEditor_Field_List",
+        "items": [
+          {
+            "title": "PREF_GparamEditor_Field_List_Display_Descriptions",
+            "tip": "PREF_GparamEditor_Field_List_Display_Descriptions_TT",
+            "games": [],
+            "settings": [
+              "GparamEditor_Field_List_Display_Descriptions"
+            ]
+          },
+          {
+            "title": "PREF_GparamEditor_Highlight_Viewport_Fields",
+            "tip": "PREF_GparamEditor_Highlight_Viewport_Fields_TT",
+            "games": [],
+            "settings": [
+              "GparamEditor_Highlight_Viewport_Fields"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_GparamEditor_Value_List",
+        "items": [
+          {
+            "title": "PREF_GparamEditor_Value_List_Display_Color_Edit_V4",
+            "tip": "PREF_GparamEditor_Value_List_Display_Color_Edit_V4_TT",
+            "games": [],
+            "settings": [
+              "GparamEditor_Value_List_Display_Color_Edit_V4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_GparamEditor_Color_Edit",
+        "items": [
+          {
+            "title": "PREF_GparamEditor_Color_Edit_Mode",
+            "tip": "PREF_GparamEditor_Color_Edit_Mode_TT",
+            "games": [],
+            "settings": [
+              "GparamEditor_Color_Edit_Mode"
+            ]
+          }
+        ]
+      }
+    ],
+    "Interface": [
+      {
+        "title": "PREF_Category_General",
+        "items": [
+          {
+            "title": "PREF_Interface_UI_Scale",
+            "tip": "PREF_Interface_UI_Scale_TT",
+            "games": [],
+            "settings": [
+              "Interface_UI_Scale"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Scale_by_DPI",
+            "tip": "PREF_Interface_Scale_by_DPI_TT",
+            "games": [],
+            "settings": [
+              "Interface_Scale_by_DPI"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Font_Size",
+            "tip": "PREF_Interface_Font_Size_TT",
+            "games": [],
+            "settings": [
+              "Interface_Font_Size"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Alias_Wordwrap_General",
+            "tip": "PREF_Interface_Alias_Wordwrap_General_TT",
+            "games": [],
+            "settings": [
+              "Interface_Alias_Wordwrap_General"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Alias_Wordwrap_Map_Editor",
+            "tip": "PREF_Interface_Alias_Wordwrap_Map_Editor_TT",
+            "games": [],
+            "settings": [
+              "Interface_Alias_Wordwrap_Map_Editor"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Alias_Wordwrap_Model_Editor",
+            "tip": "PREF_Interface_Alias_Wordwrap_Model_Editor_TT",
+            "games": [],
+            "settings": [
+              "Interface_Alias_Wordwrap_Model_Editor"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Alias_Wordwrap_Animation_Editor",
+            "tip": "PREF_Interface_Alias_Wordwrap_Animation_Editor_TT",
+            "games": [],
+            "settings": [
+              "Interface_Alias_Wordwrap_Animation_Editor"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Allow_Window_Movement",
+            "tip": "PREF_Interface_Allow_Window_Movement_TT",
+            "games": [],
+            "settings": [
+              "Interface_Allow_Window_Movement"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_UI_Editor_Presentation",
+        "items": [
+          {
+            "title": "PREF_Interface_Display_Title_Headers",
+            "tip": "PREF_Interface_Display_Title_Headers_TT",
+            "games": [],
+            "settings": [
+              "Interface_Display_Title_Headers"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Display_Searchbar_Minimize",
+            "tip": "PREF_Interface_Display_Searchbar_Minimize_TT",
+            "games": [],
+            "settings": [
+              "Interface_Display_Searchbar_Minimize"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Vanilla_Highlight",
+            "tip": "PREF_Interface_Vanilla_Highlight_TT",
+            "games": [],
+            "settings": [
+              "Interface_Vanilla_Highlight"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_UI_Editor_Rail",
+        "items": [
+          {
+            "title": "PREF_Interface_Editor_Rail_Text_Labels",
+            "tip": "PREF_Interface_Editor_Rail_Text_Labels_TT",
+            "games": [],
+            "settings": [
+              "Interface_Editor_Rail_Text_Labels"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Editor_Rail_Icon_Scale",
+            "tip": "PREF_Interface_Editor_Rail_Icon_Scale_TT",
+            "games": [],
+            "settings": [
+              "Interface_Editor_Rail_Icon_Scale"
+            ]
+          },
+          {
+            "title": "PREF_Interface_Editor_Rail_Order",
+            "tip": "PREF_Interface_Editor_Rail_Order_TT",
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "PREF_Interface_Editor_Rail_Colors",
+            "tip": "PREF_Interface_Editor_Rail_Colors_TT",
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "PROJECT_Editor_Title",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "FILE_FileBrowser_Stub",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "MAP_Editor_Stub",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "MODEL_Window_Model_Editor",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "MAT_Editor_Stub",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "TEXVIEW_Texture_Viewer_Stub",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "FX_Window_Fx_Editor",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "HAVOK_Window_Havok_Editor",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "TAE_Editor_Title",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "CUTSCENE_Window_Cutscene_Editor",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "ANIM_Window_Animation_Editor",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "BHV_Editor_Stub",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "PARAM_Window_Param_Editor",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "PROJECTILE_Window_Projectile_Editor",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "FACEGEN_Window_FaceGen_Editor",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "TEXT_Window_TextEditor",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "GPARAM_Editor_Stub",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "EMEVD_Editor_Stub",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "ESD_Editor_Stub",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "LUA_Editor_Stub",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "SOUND_Editor_Stub",
+            "tip": null,
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "SETTINGS_Editor_Title",
+            "tip": null,
+            "games": [],
+            "settings": []
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_UI_Fonts",
+        "items": [
+          {
+            "title": "PREF_English_Font",
+            "tip": "PREF_English_Font_TT",
+            "games": [],
+            "settings": [
+              "English_Font"
+            ]
+          },
+          {
+            "title": "PREF_Arabic_Font",
+            "tip": "PREF_Arabic_Font_TT",
+            "games": [],
+            "settings": [
+              "Arabic_Font"
+            ]
+          },
+          {
+            "title": "PREF_Additional_Font_1",
+            "tip": "PREF_Additional_Font_1_TT",
+            "games": [],
+            "settings": [
+              "Additional_Font_1"
+            ]
+          },
+          {
+            "title": "PREF_Additional_Font_2",
+            "tip": "PREF_Additional_Font_2_TT",
+            "games": [],
+            "settings": [
+              "Additional_Font_2"
+            ]
+          },
+          {
+            "title": "PREF_Additional_Font_3",
+            "tip": "PREF_Additional_Font_3_TT",
+            "games": [],
+            "settings": [
+              "Additional_Font_3"
+            ]
+          },
+          {
+            "title": "PREF_Additional_Font_4",
+            "tip": "PREF_Additional_Font_4_TT",
+            "games": [],
+            "settings": [
+              "Additional_Font_4"
+            ]
+          },
+          {
+            "title": "PREF_Additional_Font_5",
+            "tip": "PREF_Additional_Font_5_TT",
+            "games": [],
+            "settings": [
+              "Additional_Font_5"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_UI_Theme",
+        "items": [
+          {
+            "title": "PREF_Theme_Selection",
+            "tip": "PREF_Theme_Selection_TT",
+            "games": [],
+            "settings": [
+              "Interface_Selected_Theme"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_UI_Theme_Builder",
+        "items": [
+          {
+            "title": "PREF_Theme_Builder",
+            "tip": "SYS_Blank",
+            "games": [],
+            "settings": []
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_UI_Code_Editor",
+        "items": [
+          {
+            "title": "PREF_Code_Editor_Tab_Size",
+            "tip": "PREF_Code_Editor_Tab_Size_TT",
+            "games": [],
+            "settings": [
+              "Interface_CodeEditor_TabSize"
+            ]
+          },
+          {
+            "title": "PREF_Code_Editor_Insert_Spaces",
+            "tip": "PREF_Code_Editor_Insert_Spaces_TT",
+            "games": [],
+            "settings": [
+              "Interface_CodeEditor_InsertSpaces"
+            ]
+          },
+          {
+            "title": "PREF_Code_Editor_Show_Whitespace",
+            "tip": "PREF_Code_Editor_Show_Whitespace_TT",
+            "games": [],
+            "settings": [
+              "Interface_CodeEditor_ShowWhitespace"
+            ]
+          },
+          {
+            "title": "PREF_Code_Editor_AutoComplete",
+            "tip": "PREF_Code_Editor_AutoComplete_TT",
+            "games": [],
+            "settings": [
+              "Interface_CodeEditor_AutoComplete"
+            ]
+          },
+          {
+            "title": "PREF_Code_Editor_HoverDocs",
+            "tip": "PREF_Code_Editor_HoverDocs_TT",
+            "games": [],
+            "settings": [
+              "Interface_CodeEditor_HoverDocs"
+            ]
+          }
+        ]
+      }
+    ],
+    "MapEditor": [
+      {
+        "title": "PREF_Category_MapEditor_General",
+        "items": [
+          {
+            "title": "PREF_MapEditor_SkipHavokLoad",
+            "tip": "PREF_MapEditor_SkipHavokLoad_TT",
+            "games": [
+              "ER",
+              "NR",
+              "DB_NT",
+              "DB"
+            ],
+            "settings": [
+              "MapEditor_SkipHavokLoad"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_IgnoreSaveExceptions",
+            "tip": "PREF_MapEditor_IgnoreSaveExceptions_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_IgnoreSaveExceptions"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_MapEditor_Map_List",
+        "items": [
+          {
+            "title": "PREF_MapEditor_Map_List_Enable_Load_on_Double_Click",
+            "tip": "PREF_MapEditor_Map_List_Enable_Load_on_Double_Click_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Map_List_Enable_Load_on_Double_Click"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Map_List_Display_Map_Aliases",
+            "tip": "PREF_MapEditor_Map_List_Display_Map_Aliases_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Map_List_Display_Map_Aliases"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_MapEditor_Map_Contents",
+        "items": [
+          {
+            "title": "PREF_MapEditor_Map_Contents_Display_Character_Aliases",
+            "tip": "PREF_MapEditor_Map_Contents_Display_Character_Aliases_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Map_Contents_Display_Character_Aliases"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Map_Contents_Display_Asset_Aliases",
+            "tip": "PREF_MapEditor_Map_Contents_Display_Asset_Aliases_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Map_Contents_Display_Asset_Aliases"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Map_Contents_Display_Map_Piece_Aliases",
+            "tip": "PREF_MapEditor_Map_Contents_Display_Map_Piece_Aliases_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Map_Contents_Display_Map_Piece_Aliases"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Map_Contents_Display_Treasure_Aliases",
+            "tip": "PREF_MapEditor_Map_Contents_Display_Treasure_Aliases_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Map_Contents_Display_Treasure_Aliases"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_MapEditor_Map_Object_Properties",
+        "items": [
+          {
+            "title": "PREF_MapEditor_Properties_Enable_Referenced_Rename",
+            "tip": "PREF_MapEditor_Properties_Enable_Referenced_Rename_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Properties_Enable_Referenced_Rename"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Properties_Display_Property_Attributes",
+            "tip": "PREF_MapEditor_Properties_Display_Property_Attributes_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Properties_Display_Property_Attributes"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_MapEditor_Additional_Property_Information",
+        "items": [
+          {
+            "title": "PREF_MapEditor_Properties_Display_Additional_Information_at_Top",
+            "tip": "PREF_MapEditor_Properties_Display_Additional_Information_at_Top_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Properties_Display_Additional_Information_at_Top"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Properties_Display_Behavior_Information",
+            "tip": "PREF_MapEditor_Properties_Display_Behavior_Information_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Properties_Display_Behavior_Information"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Properties_Display_Reference_Information",
+            "tip": "PREF_MapEditor_Properties_Display_Reference_Information_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Properties_Display_Reference_Information"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Properties_Display_Reference_Name",
+            "tip": "PREF_MapEditor_Properties_Display_Reference_Name_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Properties_Display_Reference_Name"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Properties_Display_Reference_Entity_ID",
+            "tip": "PREF_MapEditor_Properties_Display_Reference_Entity_ID_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Properties_Display_Reference_Entity_ID"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Properties_Display_Reference_Alias",
+            "tip": "PREF_MapEditor_Properties_Display_Reference_Alias_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Properties_Display_Reference_Alias"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_MapEditor_Character_Substitution",
+        "items": [
+          {
+            "title": "PREF_MapEditor_Enable_Character_Substitution",
+            "tip": "PREF_MapEditor_Enable_Character_Substitution_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Enable_Character_Substitution"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Character_Substitution_ID",
+            "tip": "PREF_MapEditor_Character_Substitution_ID_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Character_Substitution_ID"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Enable_Character_Composition",
+            "tip": "PREF_MapEditor_Enable_Character_Composition_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Enable_Character_Composition"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_MapEditor_Model_Selector",
+        "items": [
+          {
+            "title": "PREF_MapEditor_Model_Selector_Display_Aliases",
+            "tip": "PREF_MapEditor_Model_Selector_Display_Aliases_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Model_Selector_Display_Aliases"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Model_Selector_Display_Tags",
+            "tip": "PREF_MapEditor_Model_Selector_Display_Tags_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Model_Selector_Display_Tags"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Model_Selector_Display_Low_Detail_Entries",
+            "tip": "PREF_MapEditor_Model_Selector_Display_Low_Detail_Entries_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Model_Selector_Display_Low_Detail_Entries"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_MapEditor_Selection_Groups",
+        "items": [
+          {
+            "title": "PREF_MapEditor_Selection_Group_Enable_Shortcuts",
+            "tip": "PREF_MapEditor_Selection_Group_Enable_Shortcuts_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Selection_Group_Enable_Shortcuts"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Selection_Group_Frame_Selection_On_Use",
+            "tip": "PREF_MapEditor_Selection_Group_Frame_Selection_On_Use_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Selection_Group_Frame_Selection_On_Use"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Selection_Group_Enable_Quick_Creation",
+            "tip": "PREF_MapEditor_Selection_Group_Enable_Quick_Creation_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Selection_Group_Enable_Quick_Creation"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Selection_Group_Confirm_Delete",
+            "tip": "PREF_MapEditor_Selection_Group_Confirm_Delete_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Selection_Group_Confirm_Delete"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Selection_Group_Show_Keybind",
+            "tip": "PREF_MapEditor_Selection_Group_Show_Keybind_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Selection_Group_Show_Keybind"
+            ]
+          },
+          {
+            "title": "PREF_MapEditor_Selection_Group_Show_Tags",
+            "tip": "PREF_MapEditor_Selection_Group_Show_Tags_TT",
+            "games": [],
+            "settings": [
+              "MapEditor_Selection_Group_Show_Tags"
+            ]
+          }
+        ]
+      }
+    ],
+    "MaterialEditor": [],
+    "ModelEditor": [],
+    "ParamEditor": [
+      {
+        "title": "PREF_Category_General",
+        "items": [
+          {
+            "title": "PREF_ParamEditor_Annotation_Language",
+            "tip": "PREF_ParamEditor_Annotation_Language_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Annotation_Language"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Import_Language",
+            "tip": "PREF_ParamEditor_Import_Language_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Import_Language"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Enable_Compact_Mode",
+            "tip": "PREF_ParamEditor_Enable_Compact_Mode_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Enable_Compact_Mode"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Enable_Table_Borders",
+            "tip": "PREF_ParamEditor_Enable_Table_Borders_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Enable_Table_Borders"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Regulation",
+        "items": [
+          {
+            "title": "PREF_ParamEditor_Loose_Param_Mode_DS2",
+            "tip": "PREF_ParamEditor_Loose_Param_Mode_DS2_TT",
+            "games": [
+              "DS2",
+              "DS2S"
+            ],
+            "settings": [
+              "ParamEditor_Loose_Param_Mode_DS2"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Name_Strip_DES",
+            "tip": "PREF_ParamEditor_Row_Name_Strip_DES_TT",
+            "games": [
+              "DES"
+            ],
+            "settings": [
+              "ParamEditor_Row_Name_Strip_DES"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Name_Strip_DS1",
+            "tip": "PREF_ParamEditor_Row_Name_Strip_DS1_TT",
+            "games": [
+              "DS1",
+              "DS1R"
+            ],
+            "settings": [
+              "ParamEditor_Row_Name_Strip_DS1"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Name_Strip_DS2",
+            "tip": "PREF_ParamEditor_Row_Name_Strip_DS2_TT",
+            "games": [
+              "DS2",
+              "DS2S"
+            ],
+            "settings": [
+              "ParamEditor_Row_Name_Strip_DS2"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Name_Strip_BB",
+            "tip": "PREF_ParamEditor_Row_Name_Strip_BB_TT",
+            "games": [
+              "BB"
+            ],
+            "settings": [
+              "ParamEditor_Row_Name_Strip_BB"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Name_Strip_DS3",
+            "tip": "PREF_ParamEditor_Row_Name_Strip_DS3_TT",
+            "games": [
+              "DS3"
+            ],
+            "settings": [
+              "ParamEditor_Row_Name_Strip_DS3"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Name_Strip_SDT",
+            "tip": "PREF_ParamEditor_Row_Name_Strip_SDT_TT",
+            "games": [
+              "SDT"
+            ],
+            "settings": [
+              "ParamEditor_Row_Name_Strip_SDT"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Name_Strip_ER",
+            "tip": "PREF_ParamEditor_Row_Name_Strip_ER_TT",
+            "games": [
+              "ER"
+            ],
+            "settings": [
+              "ParamEditor_Row_Name_Strip_ER"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Name_Strip_AC6e",
+            "tip": "PREF_ParamEditor_Row_Name_Strip_AC6_TT",
+            "games": [
+              "AC6"
+            ],
+            "settings": [
+              "ParamEditor_Row_Name_Strip_AC6"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Name_Strip_NR",
+            "tip": "PREF_ParamEditor_Row_Name_Strip_NR_TT",
+            "games": [
+              "NR"
+            ],
+            "settings": [
+              "ParamEditor_Row_Name_Strip_NR"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Repack_Loose_Params_DS2",
+            "tip": "PREF_ParamEditor_Repack_Loose_Params_DS2_TT",
+            "games": [
+              "DS2",
+              "DS2S"
+            ],
+            "settings": [
+              "ParamEditor_Repack_Loose_Params_DS2"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Stripped_Row_Name_Load_DES",
+            "tip": "PREF_ParamEditor_Stripped_Row_Name_Load_DES_TT",
+            "games": [
+              "DES"
+            ],
+            "settings": [
+              "ParamEditor_Stripped_Row_Name_Load_DES"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Stripped_Row_Name_Load_DS1",
+            "tip": "PREF_ParamEditor_Stripped_Row_Name_Load_DS1_TT",
+            "games": [
+              "DS1",
+              "DS1R"
+            ],
+            "settings": [
+              "ParamEditor_Stripped_Row_Name_Load_DS1"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Stripped_Row_Name_Load_DS2",
+            "tip": "PREF_ParamEditor_Stripped_Row_Name_Load_DS2_TT",
+            "games": [
+              "DS2",
+              "DS2S"
+            ],
+            "settings": [
+              "ParamEditor_Stripped_Row_Name_Load_DS2"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Stripped_Row_Name_Load_BB",
+            "tip": "PREF_ParamEditor_Stripped_Row_Name_Load_BB_TT",
+            "games": [
+              "BB"
+            ],
+            "settings": [
+              "ParamEditor_Stripped_Row_Name_Load_BB"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Stripped_Row_Name_Load_DS3",
+            "tip": "PREF_ParamEditor_Stripped_Row_Name_Load_DS3_TT",
+            "games": [
+              "DS3"
+            ],
+            "settings": [
+              "ParamEditor_Stripped_Row_Name_Load_DS3"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Stripped_Row_Name_Load_SDT",
+            "tip": "PREF_ParamEditor_Stripped_Row_Name_Load_SDT_TT",
+            "games": [
+              "SDT"
+            ],
+            "settings": [
+              "ParamEditor_Stripped_Row_Name_Load_SDT"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Stripped_Row_Name_Load_ER",
+            "tip": "PREF_ParamEditor_Stripped_Row_Name_Load_ER_TT",
+            "games": [
+              "ER"
+            ],
+            "settings": [
+              "ParamEditor_Stripped_Row_Name_Load_ER"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Stripped_Row_Name_Load_AC6",
+            "tip": "PREF_ParamEditor_Stripped_Row_Name_Load_AC6_TT",
+            "games": [
+              "AC6"
+            ],
+            "settings": [
+              "ParamEditor_Stripped_Row_Name_Load_AC6"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Stripped_Row_Name_Load_NR",
+            "tip": "PREF_ParamEditor_Stripped_Row_Name_Load_NR_TT",
+            "games": [
+              "NR"
+            ],
+            "settings": [
+              "ParamEditor_Stripped_Row_Name_Load_NR"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Loose_Param_Mode_DS3",
+            "tip": "PREF_ParamEditor_Loose_Param_Mode_DS3_TT",
+            "games": [
+              "DS3"
+            ],
+            "settings": [
+              "ParamEditor_Loose_Param_Mode_DS3"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_CompressionOverride",
+            "tip": "PREF_ParamEditor_CompressionOverride_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_CompressionOverride"
+            ]
+          },
+          {
+            "title": "PREF_Project_Enable_Timestamp_Backup_Saves",
+            "tip": "PREF_Project_Enable_Timestamp_Backup_Saves_TT",
+            "games": [],
+            "settings": [
+              "Project_Enable_Comprehensive_Backups"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Upgrader_Keep_Regulation_Snapshots",
+            "tip": "PREF_ParamEditor_Upgrader_Keep_Regulation_Snapshots_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Upgrader_Keep_Regulation_Snapshots"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Param_List",
+        "items": [
+          {
+            "title": "PREF_ParamEditor_Param_List_Pinned_Stay_Visible",
+            "tip": "PREF_ParamEditor_Param_List_Pinned_Stay_Visible_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Param_List_Pinned_Stay_Visible"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Param_List_Sort_Alphabetically",
+            "tip": "PREF_ParamEditor_Param_List_Sort_Alphabetically_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Param_List_Sort_Alphabetically"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Row_List",
+        "items": [
+          {
+            "title": "PREF_ParamEditor_Row_List_Pinned_Stay_Visible",
+            "tip": "PREF_ParamEditor_Row_List_Pinned_Stay_Visible_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_List_Pinned_Stay_Visible"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_List_Enable_Line_Wrapping",
+            "tip": "PREF_ParamEditor_Row_List_Enable_Line_Wrapping_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_List_Enable_Line_Wrapping"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_List_Enable_Row_Grouping",
+            "tip": "PREF_ParamEditor_Row_List_Enable_Row_Grouping_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_List_Enable_Row_Grouping"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_List_Row_FMG_Prefer_Base",
+            "tip": "PREF_ParamEditor_Row_List_Row_FMG_Prefer_Base_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_List_Row_FMG_Prefer_Base"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Field_List",
+        "items": [
+          {
+            "title": "PREF_ParamEditor_FieldNameMode",
+            "tip": "PREF_ParamEditor_FieldNameMode_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_FieldNameMode"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Pinned_Stay_Visible",
+            "tip": "PREF_ParamEditor_Field_List_Pinned_Stay_Visible_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Pinned_Stay_Visible"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Allow_Rearrangement",
+            "tip": "PREF_ParamEditor_Field_List_Allow_Rearrangement_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Allow_Rearrangement"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Display_Color_Picker",
+            "tip": "PREF_ParamEditor_Field_List_Display_Color_Picker_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Display_Color_Picker"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Display_Graph",
+            "tip": "PREF_ParamEditor_Field_List_Display_Graph_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Display_Graph"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Display_Map_Link",
+            "tip": "PREF_ParamEditor_Field_List_Display_Map_Link_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Display_Map_Link"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Display_Model_Link",
+            "tip": "PREF_ParamEditor_Field_List_Display_Model_Link_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Display_Model_Link"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Display_Decorators",
+            "tip": "PREF_ParamEditor_Field_List_Display_Decorators_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Display_Decorators"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Display_References",
+            "tip": "PREF_ParamEditor_Field_List_Display_References_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Display_References"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Display_Enums",
+            "tip": "PREF_ParamEditor_Field_List_Display_Enums_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Display_Enums"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Display_Field_Attributes",
+            "tip": "PREF_ParamEditor_Field_List_Display_Field_Attributes_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Display_Field_Attributes"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Display_Icon_Preview",
+            "tip": "PREF_ParamEditor_Field_List_Display_Icon_Preview_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Display_Icon_Preview"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Icon_Preview_Scale",
+            "tip": "PREF_ParamEditor_Field_List_Icon_Preview_Scale_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Icon_Preview_Scale"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Tooltip_Mode",
+            "tip": "PREF_ParamEditor_Field_List_Tooltip_Mode_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Tooltip_Mode"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_GroupReference_DisplayCommunityName",
+            "tip": "PREF_ParamEditor_Field_List_GroupReference_DisplayCommunityName_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_GroupReference_DisplayCommunityName"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Field_Input",
+        "items": [
+          {
+            "title": "PREF_ParamEditor_Field_Input_Display_Traditional_Percentage",
+            "tip": "PREF_ParamEditor_Field_Input_Display_Traditional_Percentage_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Input_Display_Traditional_Percentage"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_Input_Clamp_Out_Of_Range",
+            "tip": "PREF_ParamEditor_Field_Input_Clamp_Out_Of_Range_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Input_Clamp_Out_Of_Range"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Row_Context_Menu",
+        "items": [
+          {
+            "title": "PREF_ParamEditor_Row_Context_Display_Row_Name_Input",
+            "tip": "PREF_ParamEditor_Row_Context_Display_Row_Name_Input_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_Context_Display_Row_Name_Input"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Context_Display_Shortcut_Tools",
+            "tip": "PREF_ParamEditor_Row_Context_Display_Shortcut_Tools_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_Context_Display_Shortcut_Tools"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Context_Display_Pin_Options",
+            "tip": "PREF_ParamEditor_Row_Context_Display_Pin_Options_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_Context_Display_Pin_Options"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Context_Display_Comparison_Options",
+            "tip": "PREF_ParamEditor_Row_Context_Display_Comparison_Options_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_Context_Display_Comparison_Options"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Context_Display_Reverse_Lookup",
+            "tip": "PREF_ParamEditor_Row_Context_Display_Reverse_Lookup_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_Context_Display_Reverse_Lookup"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Context_Display_Proliferate_Name",
+            "tip": "PREF_ParamEditor_Row_Context_Display_Proliferate_Name_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_Context_Display_Proliferate_Name"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Context_Display_Inherit_Name",
+            "tip": "PREF_ParamEditor_Row_Context_Display_Inherit_Name_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_Context_Display_Inherit_Name"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Row_Context_Display_Row_Name_Tools",
+            "tip": "PREF_ParamEditor_Row_Context_Display_Row_Name_Tools_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Row_Context_Display_Row_Name_Tools"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Field_Context_Menu",
+        "items": [
+          {
+            "title": "PREF_ParamEditor_Field_Context_Display_Field_Name",
+            "tip": "PREF_ParamEditor_Field_Context_Display_Field_Name_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Context_Display_Field_Name"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_Context_Display_Field_Description",
+            "tip": "PREF_ParamEditor_Field_Context_Display_Field_Description_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Context_Display_Field_Description"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_Context_Display_Field_Attributes",
+            "tip": "PREF_ParamEditor_Field_Context_Display_Field_Attributes_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Context_Display_Field_Attributes"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_Context_Display_Pin_Options",
+            "tip": "PREF_ParamEditor_Field_Context_Display_Pin_Options_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Context_Display_Pin_Options"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_Context_Display_Comparison_Options",
+            "tip": "PREF_ParamEditor_Field_Context_Display_Comparison_Options_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Context_Display_Comparison_Options"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_Context_Display_Field_Value_Distribution",
+            "tip": "PREF_ParamEditor_Field_Context_Display_Field_Value_Distribution_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Context_Display_Field_Value_Distribution"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_Context_Display_Searchbar_Options",
+            "tip": "PREF_ParamEditor_Field_Context_Display_Searchbar_Options_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Context_Display_Searchbar_Options"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_Context_Display_References",
+            "tip": "PREF_ParamEditor_Field_Context_Display_References_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Context_Display_References"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_Context_Display_Reference_Search",
+            "tip": "PREF_ParamEditor_Field_Context_Display_Reference_Search_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_Context_Display_Reference_Search"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Mass_Edit",
+        "items": [
+          {
+            "title": "PREF_ParamEditor_Show_Advanced_Mass_Edit_Commands",
+            "tip": "PREF_ParamEditor_Show_Advanced_Mass_Edit_Commands_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Show_Advanced_Mass_Edit_Commands"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Param_Reloader",
+        "items": [
+          {
+            "title": "PREF_ParamReloader_Use_Latest_Offset",
+            "tip": "PREF_ParamReloader_Use_Latest_Offset_TT",
+            "games": [
+              "DS1",
+              "DS1R",
+              "DS2S",
+              "DS3",
+              "SDT",
+              "ER",
+              "AC6",
+              "NR"
+            ],
+            "settings": [
+              "ParamReloader_Use_Latest_Offset"
+            ]
+          },
+          {
+            "title": "PREF_ParamReloader_Current_Offsets",
+            "tip": "PREF_ParamReloader_Current_Offsets_TT",
+            "games": [
+              "DS1",
+              "DS1R",
+              "DS2S",
+              "DS3",
+              "SDT",
+              "ER",
+              "AC6",
+              "NR"
+            ],
+            "settings": [
+              "ParamReloader_Current_Offsets"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Metadata",
+        "items": [
+          {
+            "title": "PREF_Param_Editor_Enable_Param_Meta_Override",
+            "tip": "PREF_Param_Editor_Enable_Param_Meta_Override_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Param_Meta_Override"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Param_Enum_Addition",
+            "tip": "PREF_Param_Editor_Enable_Param_Enum_Addition_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Param_Enum_Addition"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Param_Enum_Override",
+            "tip": "PREF_Param_Editor_Enable_Param_Enum_Override_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Param_Enum_Override"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Param_Category_Addition",
+            "tip": "PREF_Param_Editor_Enable_Param_Category_Addition_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Param_Category_Addition"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Param_Category_Override",
+            "tip": "PREF_Param_Editor_Enable_Param_Category_Override_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Param_Category_Override"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Param_Commutativity_Group_Addition",
+            "tip": "PREF_Param_Editor_Enable_Param_Commutativity_Group_Addition_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Param_Commutativity_Group_Addition"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Param_Commutativity_Group_Override",
+            "tip": "PREF_Param_Editor_Enable_Param_Commutativity_Group_Override_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Param_Commutativity_Group_Override"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Param_Field_Reference_Group_Addition",
+            "tip": "PREF_Param_Editor_Enable_Param_Field_Reference_Group_Addition_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Param_Field_Reference_Group_Addition"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Param_Field_Reference_Group_Override",
+            "tip": "PREF_Param_Editor_Enable_Param_Field_Reference_Group_Override_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Param_Field_Reference_Group_Override"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Field_Layout_Addition",
+            "tip": "PREF_Param_Editor_Enable_Field_Layout_Addition_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Field_Layout_Addition"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Param_Field_Layout_Override",
+            "tip": "PREF_Param_Editor_Enable_Param_Field_Layout_Override_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Param_Field_Layout_Override"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Icon_Configuration_Addition",
+            "tip": "PREF_Param_Editor_Enable_Icon_Configuration_Addition_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Icon_Configuration_Addition"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Icon_Configuration_Override",
+            "tip": "PREF_Param_Editor_Enable_Icon_Configuration_Override_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Icon_Configuration_Override"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Graph_Annotation_Addition",
+            "tip": "PREF_Param_Editor_Enable_Graph_Annotation_Addition_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Graph_Annotation_Addition"
+            ]
+          },
+          {
+            "title": "PREF_Param_Editor_Enable_Graph_Annotation_Override",
+            "tip": "PREF_Param_Editor_Enable_Graph_Annotation_Override_TT",
+            "games": [],
+            "settings": [
+              "Param_Editor_Enable_Graph_Annotation_Override"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ParamEditor_Field_Layouts",
+        "items": [
+          {
+            "title": "PREF_ParamEditor_Field_List_Enable_Field_Layout_Category_Names",
+            "tip": "PREF_ParamEditor_Field_List_Enable_Field_Layout_Category_Names_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Enable_Field_Layout_Category_Names"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Enable_Field_Layout_Chance_Hints",
+            "tip": "PREF_ParamEditor_Field_List_Enable_Field_Layout_Chance_Hints_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Enable_Field_Layout_Chance_Hints"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Field_Layout_Display_Type",
+            "tip": "PREF_ParamEditor_Field_List_Field_Layout_Display_Type_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Field_Layout_Display_Type"
+            ]
+          },
+          {
+            "title": "PREF_ParamEditor_Field_List_Unsorted_Field_Placement",
+            "tip": "PREF_ParamEditor_Field_List_Unsorted_Field_Placement_TT",
+            "games": [],
+            "settings": [
+              "ParamEditor_Field_List_Unsorted_Field_Placement"
+            ]
+          }
+        ]
+      }
+    ],
+    "Project": [
+      {
+        "title": "PREF_Category_General",
+        "items": [
+          {
+            "title": "PREF_Project_Enable_Auto_Load",
+            "tip": "PREF_Project_Enable_Auto_Load_TT",
+            "games": [],
+            "settings": [
+              "Project_Enable_Auto_Load"
+            ]
+          },
+          {
+            "title": "PREF_Project_Enable_Automatic_Auto_Load_Assignment",
+            "tip": "PREF_Project_Enable_Automatic_Auto_Load_Assignment_TT",
+            "games": [],
+            "settings": [
+              "Project_Enable_Automatic_Auto_Load_Assignment"
+            ]
+          },
+          {
+            "title": "PREF_Project_Enable_Backup_Saves",
+            "tip": "PREF_Project_Enable_Backup_Saves_TT",
+            "games": [],
+            "settings": [
+              "Project_Enable_Backup_Saves"
+            ]
+          },
+          {
+            "title": "PREF_Project_Check_Files_On_Save",
+            "tip": "PREF_Project_Check_Files_On_Save_TT",
+            "games": [],
+            "settings": [
+              "Project_Check_Files_On_Save"
+            ]
+          },
+          {
+            "title": "PREF_Project_Default_Mod_Directory",
+            "tip": "PREF_Project_Default_Mod_Directory_TT",
+            "games": [],
+            "settings": [
+              "Project_Default_Mod_Directory"
+            ]
+          },
+          {
+            "title": "PREF_Project_Default_Data_Directory",
+            "tip": "PREF_Project_Default_Data_Directory_TT",
+            "games": [],
+            "settings": [
+              "Project_Default_Data_Directory"
+            ]
+          },
+          {
+            "title": "PREF_Project_Scan_Directory_For_Additions",
+            "tip": "PREF_Project_Scan_Directory_For_Additions_TT",
+            "games": [],
+            "settings": [
+              "Project_Scan_Directory_For_Additions"
+            ]
+          },
+          {
+            "title": "PREF_Project_Scan_Directory_Strict_Mode",
+            "tip": "PREF_Project_Scan_Directory_Strict_Mode_TT",
+            "games": [],
+            "settings": [
+              "Project_Scan_Directory_Strict_Mode"
+            ]
+          },
+          {
+            "title": "PREF_Project_VFS_Prefer_Loose_Files",
+            "tip": "PREF_Project_VFS_Prefer_Loose_Files_TT",
+            "games": [],
+            "settings": [
+              "Project_VFS_Prefer_Loose_Files"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_Automatic_Save",
+        "items": [
+          {
+            "title": "PREF_Project_Enable_Automatic_Save",
+            "tip": "PREF_Project_Enable_Automatic_Save_TT",
+            "games": [],
+            "settings": [
+              "Project_Enable_Automatic_Save"
+            ]
+          },
+          {
+            "title": "PREF_Project_Automatic_Save_Interval",
+            "tip": "PREF_Project_Automatic_Save_Interval_TT",
+            "games": [],
+            "settings": [
+              "Project_Automatic_Save_Interval"
+            ]
+          },
+          {
+            "title": "PREF_Project_Automatic_Save_Include_Map_Editor",
+            "tip": "PREF_Project_Automatic_Save_Include_Map_Editor_TT",
+            "games": [],
+            "settings": [
+              "Project_Automatic_Save_Include_Map_Editor"
+            ]
+          },
+          {
+            "title": "PREF_Project_Automatic_Save_Include_Param_Editor",
+            "tip": "PREF_Project_Automatic_Save_Include_Param_Editor_TT",
+            "games": [],
+            "settings": [
+              "Project_Automatic_Save_Include_Param_Editor"
+            ]
+          },
+          {
+            "title": "PREF_Project_Automatic_Save_Include_Text_Editor",
+            "tip": "PREF_Project_Automatic_Save_Include_Text_Editor_TT",
+            "games": [],
+            "settings": [
+              "Project_Automatic_Save_Include_Text_Editor"
+            ]
+          },
+          {
+            "title": "PREF_Project_Automatic_Save_Include_Gparam_Editor",
+            "tip": "PREF_Project_Automatic_Save_Include_Gparam_Editor_TT",
+            "games": [],
+            "settings": [
+              "Project_Automatic_Save_Include_Gparam_Editor"
+            ]
+          },
+          {
+            "title": "PREF_Project_Automatic_Save_Include_Material_Editor",
+            "tip": "PREF_Project_Automatic_Save_Include_Material_Editor_TT",
+            "games": [],
+            "settings": [
+              "Project_Automatic_Save_Include_Material_Editor"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_ME3",
+        "items": [
+          {
+            "title": "PREF_Project_ME3_Profile_Directory",
+            "tip": "PREF_Project_ME3_Profile_Directory_TT",
+            "games": [],
+            "settings": [
+              "Project_ME3_Profile_Directory"
+            ]
+          },
+          {
+            "title": "PREF_Project_ME3_Executable_Path",
+            "tip": "PREF_Project_ME3_Executable_Path_TT",
+            "games": [],
+            "settings": [
+              "Project_ME3_Executable_Path"
+            ]
+          }
+        ]
+      }
+    ],
+    "System": [
+      {
+        "title": "PREF_Category_General",
+        "items": [
+          {
+            "title": "PREF_Program_Language",
+            "tip": "PREF_Program_Language_TT",
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "PREF_System_Ignore_Read_Asserts",
+            "tip": "PREF_System_Ignore_Read_Asserts_TT",
+            "games": [],
+            "settings": [
+              "System_Ignore_Read_Asserts"
+            ]
+          },
+          {
+            "title": "PREF_System_Apply_DCX_Heuristic",
+            "tip": "PREF_System_Apply_DCX_Heuristic_TT",
+            "games": [],
+            "settings": [
+              "System_Apply_DCX_Heuristic"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_Developer",
+        "items": [
+          {
+            "title": "PREF_Developer_Enable_Tools",
+            "tip": "PREF_Developer_Enable_Tools_TT",
+            "games": [],
+            "settings": [
+              "Developer_Enable_Tools"
+            ]
+          },
+          {
+            "title": "PREF_Developer_Smithbox_Build_Folder",
+            "tip": "PREF_Developer_Smithbox_Build_Folder_TT",
+            "games": [],
+            "settings": [
+              "Developer_Smithbox_Build_Folder"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_Loggers",
+        "items": [
+          {
+            "title": "PREF_Logger_Enable_Action_Log",
+            "tip": "PREF_Logger_Enable_Action_Log_TT",
+            "games": [],
+            "settings": [
+              "Logger_Enable_Action_Log"
+            ]
+          },
+          {
+            "title": "PREF_Logger_Enable_Warning_Log",
+            "tip": "PREF_Logger_Enable_Warning_Log_TT",
+            "games": [],
+            "settings": [
+              "Logger_Enable_Warning_Log"
+            ]
+          },
+          {
+            "title": "PREF_Logger_Action_Fade_Time",
+            "tip": "PREF_Logger_Action_Fade_Time_TT",
+            "games": [],
+            "settings": [
+              "Logger_Action_Fade_Time"
+            ]
+          },
+          {
+            "title": "PREF_Logger_Warning_Fade_Time",
+            "tip": "PREF_Logger_Warning_Fade_Time_TT",
+            "games": [],
+            "settings": [
+              "Logger_Warning_Fade_Time"
+            ]
+          },
+          {
+            "title": "PREF_Logger_Enable_Color_Fade",
+            "tip": "PREF_Logger_Enable_Color_Fade_TT",
+            "games": [],
+            "settings": [
+              "Logger_Enable_Color_Fade"
+            ]
+          },
+          {
+            "title": "PREF_Logger_Enable_Log_Popups",
+            "tip": "PREF_Logger_Enable_Log_Popups_TT",
+            "games": [],
+            "settings": [
+              "Logger_Enable_Log_Popups"
+            ]
+          },
+          {
+            "title": "PREF_Logger_Enable_Scope_Logging",
+            "tip": "PREF_Logger_Enable_Scope_Logging_TT",
+            "games": [],
+            "settings": [
+              "Logger_Enable_Scope_Logging"
+            ]
+          },
+          {
+            "title": "PREF_Logger_Hide_File_Dictionary_Warnings",
+            "tip": "PREF_Logger_Hide_File_Dictionary_Warnings_TT",
+            "games": [],
+            "settings": [
+              "Logger_Hide_File_Dictionary_Warnings"
+            ]
+          },
+          {
+            "title": "PREF_Logger_Enable_Project_Load_Log",
+            "tip": "PREF_Logger_Enable_Project_Load_Log_TT",
+            "games": [],
+            "settings": [
+              "Logger_Enable_Project_Load_Log"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_MCP_Server",
+        "items": [
+          {
+            "title": "PREF_Mcp_Enable_Server",
+            "tip": "PREF_Mcp_Enable_Server_TT",
+            "games": [],
+            "settings": [
+              "Mcp_Enable_Server"
+            ]
+          },
+          {
+            "title": "PREF_Mcp_Port",
+            "tip": "PREF_Mcp_Port_TT",
+            "games": [],
+            "settings": [
+              "Mcp_Port"
+            ]
+          },
+          {
+            "title": "PREF_Mcp_Allow_Edits",
+            "tip": "PREF_Mcp_Allow_Edits_TT",
+            "games": [],
+            "settings": [
+              "Mcp_Allow_Edits"
+            ]
+          },
+          {
+            "title": "PREF_Mcp_Allow_Saving",
+            "tip": "PREF_Mcp_Allow_Saving_TT",
+            "games": [],
+            "settings": [
+              "Mcp_Allow_Saving"
+            ]
+          },
+          {
+            "title": "PREF_Mcp_Allow_File_Access",
+            "tip": "PREF_Mcp_Allow_File_Access_TT",
+            "games": [],
+            "settings": [
+              "Mcp_Allow_File_Access"
+            ]
+          },
+          {
+            "title": "PREF_Mcp_Tool_Groups",
+            "tip": "PREF_Mcp_Tool_Groups_TT",
+            "games": [],
+            "settings": []
+          },
+          {
+            "title": "PREF_Mcp_Status",
+            "tip": "PREF_Mcp_Status_TT",
+            "games": [],
+            "settings": [
+              "Mcp_Enable_Server",
+              "Mcp_Port"
+            ]
+          }
+        ]
+      }
+    ],
+    "TextEditor": [
+      {
+        "title": "PREF_Category_General",
+        "items": [
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "DES"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "DS1"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "DS1R"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "DS2"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "DS2S"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "BB"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "DS3"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "SDT"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "ER"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "AC6"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "NR"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "DB"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Primary_Language",
+            "tip": "PREF_TextEditor_Primary_Language_TT",
+            "games": [
+              "DB_NT"
+            ],
+            "settings": [
+              "TextEditor_Primary_Language_DB_NT"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Include_Vanilla_Cache",
+            "tip": "PREF_TextEditor_Include_Vanilla_Cache_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Include_Vanilla_Cache"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_TextEditor_Container_List",
+        "items": [
+          {
+            "title": "PREF_TextEditor_Container_List_Display_Obsolete_Containers",
+            "tip": "PREF_TextEditor_Container_List_Display_Obsolete_Containers_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Container_List_Display_Obsolete_Containers"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Container_List_Hide_Unused_Containers",
+            "tip": "PREF_TextEditor_Container_List_Hide_Unused_Containers_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Container_List_Hide_Unused_Containers"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Container_List_Display_Community_Names",
+            "tip": "PREF_TextEditor_Container_List_Display_Community_Names_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Container_List_Display_Community_Names"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Container_List_Display_Source_Path",
+            "tip": "PREF_TextEditor_Container_List_Display_Source_Path_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Container_List_Display_Source_Path"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_TextEditor_Text_File_List",
+        "items": [
+          {
+            "title": "PREF_TextEditor_Text_File_List_Display_ID",
+            "tip": "PREF_TextEditor_Text_File_List_Display_ID_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_File_List_Display_ID"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Text_File_List_Display_Community_Names",
+            "tip": "PREF_TextEditor_Text_File_List_Display_Community_Names_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_File_List_Display_Community_Names"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_TextEditor_Text_Entry_List",
+        "items": [
+          {
+            "title": "PREF_TextEditor_Text_Entry_List_Display_Null_Text",
+            "tip": "PREF_TextEditor_Text_Entry_List_Display_Null_Text_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_Entry_List_Display_Null_Text"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Text_Entry_List_Truncate_Name",
+            "tip": "PREF_TextEditor_Text_Entry_List_Truncate_Name_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_Entry_List_Truncate_Name"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Text_Entry_List_Ignore_ID_Check",
+            "tip": "PREF_TextEditor_Text_Entry_List_Ignore_ID_Check_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_Entry_List_Ignore_ID_Check"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_TextEditor_Text_Entries",
+        "items": [
+          {
+            "title": "PREF_TextEditor_Text_Entry_Enable_Grouped_Entries",
+            "tip": "PREF_TextEditor_Text_Entry_Enable_Grouped_Entries_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_Entry_Enable_Grouped_Entries"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Text_Entry_Allow_Duplicate_ID",
+            "tip": "PREF_TextEditor_Text_Entry_Allow_Duplicate_ID_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_Entry_Allow_Duplicate_ID"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_TextEditor_Text_Export",
+        "items": [
+          {
+            "title": "PREF_TextEditor_Text_Export_Include_Grouped_Entries",
+            "tip": "PREF_TextEditor_Text_Export_Include_Grouped_Entries_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_Export_Include_Grouped_Entries"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Text_Export_Enable_Quick_Export",
+            "tip": "PREF_TextEditor_Text_Export_Enable_Quick_Export_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_Export_Enable_Quick_Export"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_TextEditor_Language_Sync",
+        "items": [
+          {
+            "title": "PREF_TextEditor_Language_Sync_Display_Primary_Only",
+            "tip": "PREF_TextEditor_Language_Sync_Display_Primary_Only_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Language_Sync_Display_Primary_Only"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_TextEditor_Text_Clipboard",
+        "items": [
+          {
+            "title": "PREF_TextEditor_Text_Clipboard_Include_ID",
+            "tip": "PREF_TextEditor_Text_Clipboard_Include_ID_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_Clipboard_Include_ID"
+            ]
+          },
+          {
+            "title": "PREF_TextEditor_Text_Clipboard_Escape_New_Lines",
+            "tip": "PREF_TextEditor_Text_Clipboard_Escape_New_Lines_TT",
+            "games": [],
+            "settings": [
+              "TextEditor_Text_Clipboard_Escape_New_Lines"
+            ]
+          }
+        ]
+      }
+    ],
+    "TextureViewer": [
+      {
+        "title": "PREF_Category_TextureViewer_File_List",
+        "items": [
+          {
+            "title": "PREF_TextureViewer_File_List_Display_Character_Aliases",
+            "tip": "PREF_TextureViewer_File_List_Display_Character_Aliases_TT",
+            "games": [],
+            "settings": [
+              "TextureViewer_File_List_Display_Character_Aliases"
+            ]
+          },
+          {
+            "title": "PREF_TextureViewer_File_List_Display_Asset_Aliases",
+            "tip": "PREF_TextureViewer_File_List_Display_Asset_Aliases_TT",
+            "games": [],
+            "settings": [
+              "TextureViewer_File_List_Display_Asset_Aliases"
+            ]
+          },
+          {
+            "title": "PREF_TextureViewer_File_List_Display_Part_Aliases",
+            "tip": "PREF_TextureViewer_File_List_Display_Part_Aliases_TT",
+            "games": [],
+            "settings": [
+              "TextureViewer_File_List_Display_Part_Aliases"
+            ]
+          },
+          {
+            "title": "PREF_TextureViewer_File_List_Display_Low_Detail_Entries",
+            "tip": "PREF_TextureViewer_File_List_Display_Low_Detail_Entries_TT",
+            "games": [],
+            "settings": [
+              "TextureViewer_File_List_Display_Low_Detail_Entries"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_TextureViewer_Texture_List",
+        "items": [
+          {
+            "title": "PREF_TextureViewer_File_List_Display_Particle_Aliases",
+            "tip": "PREF_TextureViewer_File_List_Display_Particle_Aliases_TT",
+            "games": [],
+            "settings": [
+              "TextureViewer_File_List_Display_Particle_Aliases"
+            ]
+          }
+        ]
+      }
+    ],
+    "TimeActEditor": [
+      {
+        "title": "PREF_Category_TimeActEditor_Event_Graph",
+        "items": [
+          {
+            "title": "PREF_TimeActEditor_Graph_Frame_Width",
+            "tip": "PREF_TimeActEditor_Graph_Frame_Width_TT",
+            "games": [],
+            "settings": [
+              "TimeActEditor_Graph_Frame_Width"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_TimeActEditor_Event_Display",
+        "items": [
+          {
+            "title": "PREF_TimeActEditor_Event_Marker_Size",
+            "tip": "PREF_TimeActEditor_Event_Marker_Size_TT",
+            "games": [],
+            "settings": [
+              "TimeActEditor_Event_Marker_Size"
+            ]
+          }
+        ]
+      }
+    ],
+    "Viewport": [
+      {
+        "title": "PREF_Category_General",
+        "items": [
+          {
+            "title": "PREF_Viewport_Frame_Rate",
+            "tip": "PREF_Viewport_Frame_Rate_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Frame_Rate"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_Viewport_Rendering",
+        "items": [
+          {
+            "title": "PREF_Viewport_Limit_Buffer_Indirect_Draw",
+            "tip": "PREF_Viewport_Limit_Buffer_Indirect_Draw_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Limit_Buffer_Indirect_Draw"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_Limit_Buffer_Flver_Bone",
+            "tip": "PREF_Viewport_Limit_Buffer_Flver_Bone_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Limit_Buffer_Flver_Bone"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_GPU_Wait_After_Submit",
+            "tip": "PREF_Viewport_GPU_Wait_After_Submit_TT",
+            "games": [],
+            "settings": [
+              "Viewport_GPU_Wait_After_Submit"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_Viewport_Resource_Loading",
+        "items": [
+          {
+            "title": "PREF_Viewport_Load_Memory_Profile",
+            "tip": "PREF_Viewport_Load_Memory_Profile_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Load_Memory_Profile"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_Load_Memory_Budget_MB",
+            "tip": "PREF_Viewport_Load_Memory_Budget_MB_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Load_Memory_Profile",
+              "Viewport_Load_Memory_Budget_MB"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_Load_Container_Readers",
+            "tip": "PREF_Viewport_Load_Container_Readers_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Load_Memory_Profile",
+              "Viewport_Load_Container_Readers"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_Viewport_Model_Rendering",
+        "items": [
+          {
+            "title": "PREF_Viewport_Enable_LOD_Facesets",
+            "tip": "PREF_Viewport_Enable_LOD_Facesets_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Enable_LOD_Facesets"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_Flat_Model_Brightness",
+            "tip": "PREF_Viewport_Flat_Model_Brightness_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Flat_Model_Brightness"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_Flat_Model_Saturation",
+            "tip": "PREF_Viewport_Flat_Model_Saturation_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Flat_Model_Saturation"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_Viewport_Selection",
+        "items": [
+          {
+            "title": "PREF_Viewport_Enable_Selection_Outline",
+            "tip": "PREF_Viewport_Enable_Selection_Outline_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Enable_Selection_Outline"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_Enable_Selection_Tint",
+            "tip": "PREF_Viewport_Enable_Selection_Tint_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Enable_Selection_Tint"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_Enable_Selection_Dithering",
+            "tip": "PREF_Viewport_Enable_Selection_Dithering_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Enable_Selection_Dithering"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_Selection_Dither_Opacity",
+            "tip": "PREF_Viewport_Selection_Dither_Opacity_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Selection_Dither_Opacity"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_Frame_Distance",
+            "tip": "PREF_Viewport_Frame_Distance_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Frame_Distance"
+            ]
+          },
+          {
+            "title": "PREF_Viewport_Frame_Offset",
+            "tip": "PREF_Viewport_Frame_Offset_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Frame_Offset"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_Viewport_Coloring",
+        "items": [
+          {
+            "title": "PREF_Viewport_Wireframe_Color_Variance",
+            "tip": "PREF_Viewport_Wireframe_Color_Variance_TT",
+            "games": [],
+            "settings": [
+              "Viewport_Wireframe_Color_Variance"
+            ]
+          },
+          {
+            "title": "SYS_Blank",
+            "tip": "SYS_Blank",
+            "games": [],
+            "settings": [
+              "Viewport_Bg_Color",
+              "Viewport_Selection_Outline_Color",
+              "Viewport_Selection_Tint_Color",
+              "Viewport_Untextured_Selection_Tint_Color",
+              "Viewport_Selection_Tint_Strength"
+            ]
+          },
+          {
+            "title": "SYS_Blank",
+            "tip": "SYS_Blank",
+            "games": [],
+            "settings": [
+              "Viewport_Gizmo_X_Base_Color",
+              "Viewport_Gizmo_X_Highlight_Color",
+              "Viewport_Gizmo_Y_Base_Color",
+              "Viewport_Gizmo_Y_Highlight_Color",
+              "Viewport_Gizmo_Z_Base_Color",
+              "Viewport_Gizmo_Z_Highlight_Color"
+            ]
+          },
+          {
+            "title": "SYS_Blank",
+            "tip": "SYS_Blank",
+            "games": [],
+            "settings": [
+              "Viewport_Collision_Color",
+              "Viewport_High_Collision_Color",
+              "Viewport_FallProtection_Collision_Color",
+              "Viewport_Connect_Collision_Color",
+              "Viewport_Navmesh_Color",
+              "Viewport_Navmesh_Gate_Color",
+              "Viewport_Collision_Color_By_Hit_Filter",
+              "Viewport_Collision_Opacity"
+            ]
+          },
+          {
+            "title": "SYS_Blank",
+            "tip": "SYS_Blank",
+            "games": [],
+            "settings": [
+              "Viewport_Box_Region_Base_Color",
+              "Viewport_Box_Region_Highlight_Color",
+              "Viewport_Cylinder_Region_Base_Color",
+              "Viewport_Cylinder_Region_Highlight_Color",
+              "Viewport_Sphere_Region_Base_Color",
+              "Viewport_Sphere_Region_Highlight_Color",
+              "Viewport_Point_Region_Base_Color",
+              "Viewport_Point_Region_Highlight_Color",
+              "GFX_Renderable_LightProbeSphere_BaseColor",
+              "GFX_Renderable_LightProbeSphere_HighlightColor",
+              "Viewport_Region_Selection_Fill_Alpha",
+              "Viewport_Dummy_Polygon_Base_Color",
+              "Viewport_Dummy_Polygon_Highlight_Color",
+              "Viewport_Dummy_Polygon_Alpha",
+              "Viewport_Bone_Marker_Base_Color",
+              "Viewport_Bone_Marker_Highlight_Color",
+              "Viewport_Bone_Marker_Alpha",
+              "Viewport_Character_Marker_Base_Color",
+              "Viewport_Character_Marker_Highlight_Color",
+              "Viewport_Character_Marker_Alpha",
+              "Viewport_Object_Marker_Base_Color",
+              "Viewport_Object_Marker_Highlight_Color",
+              "Viewport_Object_Marker_Alpha",
+              "Viewport_Player_Marker_Base_Color",
+              "Viewport_Player_Marker_Highlight_Color",
+              "Viewport_Player_Marker_Alpha",
+              "Viewport_Other_Marker_Base_Color",
+              "Viewport_Other_Marker_Highlight_Color",
+              "Viewport_Other_Marker_Alpha",
+              "Viewport_Point_Light_Highlight_Color",
+              "Viewport_Spot_Light_Highlight_Color",
+              "Viewport_Directional_Light_Highlight_Color",
+              "Viewport_Auto_Invade_Marker_Base_Color",
+              "Viewport_Auto_Invade_Marker_Highlight_Color",
+              "Viewport_MultiPlayer_Wall_Base_Color",
+              "Viewport_MultiPlayer_Wall_Highlight_Color",
+              "Viewport_Map_Limit_Wall_Base_Color",
+              "Viewport_Fog_Volume_Base_Color",
+              "Viewport_Fog_Volume_Highlight_Color",
+              "Viewport_Map_Limit_Wall_Highlight_Color",
+              "Viewport_Level_Connector_Marker_Base_Color",
+              "Viewport_Level_Connector_Marker_Highlight_Color"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PREF_Category_Viewport_Filter_Presets",
+        "items": [
+          {
+            "title": "SYS_Blank",
+            "tip": "SYS_Blank",
+            "games": [],
+            "settings": [
+              "Viewport_Filter_Preset_1",
+              "Viewport_Filter_Preset_2",
+              "Viewport_Filter_Preset_3",
+              "Viewport_Filter_Preset_4",
+              "Viewport_Filter_Preset_5",
+              "Viewport_Filter_Preset_6"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "choices": {
+    "CurrentHavokCollisionType": [
+      "MAP_MapCollisionEditType_Low",
+      "MAP_MapCollisionEditType_High",
+      "MAP_MapCollisionEditType_FallProtection"
+    ],
+    "FileBrowser_Export_Texture_Type": [
+      "TEXVIEW_TexExport_Type_DDS",
+      "TEXVIEW_TexExport_Type_PNG",
+      "TEXVIEW_TexExport_Type_BMP",
+      "TEXVIEW_TexExport_Type_TGA",
+      "TEXVIEW_TexExport_Type_TIFF",
+      "TEXVIEW_TexExport_Type_JPEG",
+      "TEXVIEW_TexExport_Type_WEBP"
+    ],
+    "GparamEditor_Color_Edit_Mode": [
+      "GPARAM_ENUM_RGB",
+      "GPARAM_ENUM_DECIMAL",
+      "GPARAM_ENUM_HSV"
+    ],
+    "GparamEditor_Transfer_Field_Mode": [
+      "MatchKey",
+      "AddMissing",
+      "ReplaceSelected"
+    ],
+    "GparamEditor_Transfer_File_Mode": [
+      "ReplaceAll",
+      "Merge"
+    ],
+    "GparamEditor_Transfer_Group_Mode": [
+      "MatchKey",
+      "AddMissing",
+      "ReplaceSelected"
+    ],
+    "GparamEditor_Transfer_Values_Mode": [
+      "InsertAfter",
+      "ReplaceSelection",
+      "ReplaceById"
+    ],
+    "Interface_AnimationEditor_Compare": [
+      "None",
+      "Anibnd",
+      "Vanilla"
+    ],
+    "Interface_MapEditor_EditorDisplayType": [
+      "Windows",
+      "TabbedPanels"
+    ],
+    "Interface_ModelEditor_EditorDisplayType": [
+      "Windows",
+      "TabbedPanels"
+    ],
+    "MapEditor_CollisionEditor_Brush_Mode": [
+      "MAP_CollisionEditor_Brush_Mode_Raise",
+      "MAP_CollisionEditor_Brush_Mode_Lower",
+      "MAP_CollisionEditor_Brush_Mode_Drag",
+      "MAP_CollisionEditor_Brush_Mode_Smooth"
+    ],
+    "MapEditor_CollisionEditor_Fall_Direction": [
+      "MAP_CollisionEditor_Fall_Direction_All",
+      "MAP_CollisionEditor_Fall_Direction_North",
+      "MAP_CollisionEditor_Fall_Direction_East",
+      "MAP_CollisionEditor_Fall_Direction_South",
+      "MAP_CollisionEditor_Fall_Direction_West"
+    ],
+    "MapEditor_CollisionEditor_Fall_Source": [
+      "MAP_MapCollisionEditType_Low",
+      "MAP_MapCollisionEditType_High",
+      "MAP_MapCollisionEditType_FallProtection"
+    ],
+    "MapEditor_CollisionEditor_Layer": [
+      "MAP_MapCollisionEditType_Low",
+      "MAP_MapCollisionEditType_High",
+      "MAP_MapCollisionEditType_FallProtection"
+    ],
+    "MapEditor_CollisionEditor_User_Mode": [
+      "MAP_CollisionEditor_User_Mode_Line",
+      "MAP_CollisionEditor_User_Mode_Plane",
+      "MAP_CollisionEditor_User_Mode_Box"
+    ],
+    "MapEditor_CollisionEditor_User_Placement": [
+      "MAP_CollisionEditor_User_Placement_Raycast",
+      "MAP_CollisionEditor_User_Placement_Gizmo"
+    ],
+    "MapEditor_FirstPerson_Layer": [
+      "MAP_MapCollisionEditType_Low",
+      "MAP_MapCollisionEditType_High",
+      "MAP_MapCollisionEditType_FallProtection"
+    ],
+    "MapEditor_LightShell_Placement": [
+      "MAP_CollisionEditor_User_Placement_Raycast",
+      "MAP_CollisionEditor_User_Placement_Gizmo"
+    ],
+    "MapEditor_MapExtraction_TextureFormat": [
+      "PNG",
+      "DDS"
+    ],
+    "MapEditor_MapObjectName_DisplayType": [
+      "Internal",
+      "Community",
+      "Internal_Community",
+      "Internal_FMG",
+      "Community_FMG",
+      "Internal_Community_FMG"
+    ],
+    "MapEditor_ModelDataExtraction_Type": [
+      "Loose",
+      "Contained"
+    ],
+    "ModelEditor_CollisionTool_Layer": [
+      "MAP_MapCollisionEditType_Low",
+      "MAP_MapCollisionEditType_High",
+      "MAP_MapCollisionEditType_FallProtection"
+    ],
+    "ModelExport_ForwardAxis": [
+      "MODEL_ModelExport_Axis_PosX",
+      "MODEL_ModelExport_Axis_NegX",
+      "MODEL_ModelExport_Axis_PosY",
+      "MODEL_ModelExport_Axis_NegY",
+      "MODEL_ModelExport_Axis_PosZ",
+      "MODEL_ModelExport_Axis_NegZ"
+    ],
+    "ModelExport_UpAxis": [
+      "MODEL_ModelExport_Axis_PosX",
+      "MODEL_ModelExport_Axis_NegX",
+      "MODEL_ModelExport_Axis_PosY",
+      "MODEL_ModelExport_Axis_NegY",
+      "MODEL_ModelExport_Axis_PosZ",
+      "MODEL_ModelExport_Axis_NegZ"
+    ],
+    "ParamEditor_CompressionOverride": [
+      "Default",
+      "None",
+      "ZLIB",
+      "DCP-EDGE",
+      "DCP-DEFLATE",
+      "ZSTD [ER:SOTE]",
+      "EDGE [DES]",
+      "DEFLATE (10000.24.9) [DS1/DS2]",
+      "DEFLATE (10000.44.9) [BB/DS3]",
+      "DEFLATE (11000.44.8) [DS3]",
+      "DEFLATE (11000.44.9) [SDT]",
+      "DEFLATE (11000.44.9.15) [ER]",
+      "KRAK",
+      "KRAK-MAX"
+    ],
+    "ParamEditor_FieldNameMode": [
+      "PARAM_ENUM_Field_Name_Mode_Source",
+      "PARAM_ENUM_Field_Name_Mode_Community",
+      "PARAM_ENUM_Field_Name_Mode_Source_Community",
+      "PARAM_ENUM_Field_Name_Mode_Community_Source"
+    ],
+    "ParamEditor_Field_List_Field_Layout_Display_Type": [
+      "PARAM_ENUM_Field_Layout_Mode_Collapsible",
+      "PARAM_ENUM_Field_Layout_Mode_Simple",
+      "PARAM_ENUM_Field_Layout_Mode_Separator"
+    ],
+    "ParamEditor_Field_List_Tooltip_Mode": [
+      "PARAM_ENUM_Param_Tooltip_Mode_Click",
+      "PARAM_ENUM_Param_Tooltip_Mode_Hover"
+    ],
+    "ParamEditor_Field_List_Unsorted_Field_Placement": [
+      "PARAM_ENUM_Field_Layout_Placement_Unsorted_Top",
+      "PARAM_ENUM_Field_Layout_Placement_Unsorted_Bottom"
+    ],
+    "Param_RowCopyBehavior": [
+      "PARAM_ENUM_ParamRowCopyBehavior_ID",
+      "PARAM_ENUM_ParamRowCopyBehavior_Name",
+      "PARAM_ENUM_ParamRowCopyBehavior_ID_and_Name"
+    ],
+    "ProjectileEditor_Orientation": [
+      "Forward",
+      "Down",
+      "Up"
+    ],
+    "ProjectileEditor_Surface": [
+      "Map",
+      "Character",
+      "Water"
+    ],
+    "ProjectileEditor_TargetMotion": [
+      "Still",
+      "Strafe",
+      "Advance",
+      "Circle"
+    ],
+    "TextEditor_Contents_Reference_Category": [
+      "TEXT_Language_None",
+      "TEXT_Language_Common",
+      "TEXT_Language_English",
+      "TEXT_Language_French",
+      "TEXT_Language_FrenchCanadian",
+      "TEXT_Language_German",
+      "TEXT_Language_Italian",
+      "TEXT_Language_Japanese",
+      "TEXT_Language_Korean",
+      "TEXT_Language_Polish",
+      "TEXT_Language_Russian",
+      "TEXT_Language_Spanish",
+      "TEXT_Language_TraditionalChinese",
+      "TEXT_Language_SpanishNeutral",
+      "TEXT_Language_Portuguese",
+      "TEXT_Language_SpanishLatin",
+      "TEXT_Language_SimplifiedChinese",
+      "TEXT_Language_Danish",
+      "TEXT_Language_EnglishUK",
+      "TEXT_Language_Finnish",
+      "TEXT_Language_Dutch",
+      "TEXT_Language_Norwegian",
+      "TEXT_Language_PortugueseLatin",
+      "TEXT_Language_Swedish",
+      "TEXT_Language_Turkish",
+      "TEXT_Language_Thai",
+      "TEXT_Language_Arabic",
+      "TEXT_Language_Sell_Region"
+    ],
+    "TextEditor_DataTransfer_Export_Filter": [
+      "TEXT_ENUM_ExportModifier_All",
+      "TEXT_ENUM_ExportModifier_Modified_Only",
+      "TEXT_ENUM_ExportModifier_Unique_Only"
+    ],
+    "TextEditor_DataTransfer_Export_Scope": [
+      "TEXT_ENUM_TransferScope_Container",
+      "TEXT_ENUM_TransferScope_Text_File",
+      "TEXT_ENUM_TransferScope_Text_Entries"
+    ],
+    "TextEditor_DataTransfer_Import_Mode": [
+      "TEXT_ENUM_ImportBehavior_Append",
+      "TEXT_ENUM_ImportBehavior_Replace"
+    ],
+    "TextEditor_DataTransfer_Import_Scope": [
+      "TEXT_ENUM_TransferScope_Container",
+      "TEXT_ENUM_TransferScope_Text_File",
+      "TEXT_ENUM_TransferScope_Text_Entries"
+    ],
+    "TextEditor_Primary_Category": [
+      "TEXT_Language_None",
+      "TEXT_Language_Common",
+      "TEXT_Language_English",
+      "TEXT_Language_French",
+      "TEXT_Language_FrenchCanadian",
+      "TEXT_Language_German",
+      "TEXT_Language_Italian",
+      "TEXT_Language_Japanese",
+      "TEXT_Language_Korean",
+      "TEXT_Language_Polish",
+      "TEXT_Language_Russian",
+      "TEXT_Language_Spanish",
+      "TEXT_Language_TraditionalChinese",
+      "TEXT_Language_SpanishNeutral",
+      "TEXT_Language_Portuguese",
+      "TEXT_Language_SpanishLatin",
+      "TEXT_Language_SimplifiedChinese",
+      "TEXT_Language_Danish",
+      "TEXT_Language_EnglishUK",
+      "TEXT_Language_Finnish",
+      "TEXT_Language_Dutch",
+      "TEXT_Language_Norwegian",
+      "TEXT_Language_PortugueseLatin",
+      "TEXT_Language_Swedish",
+      "TEXT_Language_Turkish",
+      "TEXT_Language_Thai",
+      "TEXT_Language_Arabic",
+      "TEXT_Language_Sell_Region"
+    ],
+    "TextureViewerToolbar_ExportTextureType": [
+      "TEXVIEW_TexExport_Type_DDS",
+      "TEXVIEW_TexExport_Type_PNG",
+      "TEXVIEW_TexExport_Type_BMP",
+      "TEXVIEW_TexExport_Type_TGA",
+      "TEXVIEW_TexExport_Type_TIFF",
+      "TEXVIEW_TexExport_Type_JPEG",
+      "TEXVIEW_TexExport_Type_WEBP"
+    ],
+    "TimeActEditor_Animation_List_Alias_Display": [
+      "Wrap",
+      "Truncate",
+      "Hide"
+    ],
+    "TimeActEditor_Field_Name_Mode": [
+      "Annotation",
+      "Internal"
+    ],
+    "Toolbar_Duplicate_Randomise_Rotation_Dir": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "Viewport_Gizmo_Mode": [
+      "Translate",
+      "Rotate",
+      "Scale"
+    ],
+    "Viewport_Gizmo_Origin": [
+      "World",
+      "BoundingBox",
+      "Parent"
+    ],
+    "Viewport_Gizmo_Space": [
+      "Local",
+      "World"
+    ]
+  },
+  "numbers": {
+    "Interface_CodeEditor_TabSize": {
+      "widget": "InputInt",
+      "values": []
+    },
+    "Interface_Editor_Rail_Icon_Scale": {
+      "widget": "SliderFloat",
+      "values": [
+        0.5,
+        3
+      ]
+    },
+    "Interface_Font_Size": {
+      "widget": "SliderFloat",
+      "values": [
+        8,
+        32
+      ]
+    },
+    "Logger_Action_Fade_Time": {
+      "widget": "InputInt",
+      "values": []
+    },
+    "Logger_Warning_Fade_Time": {
+      "widget": "InputInt",
+      "values": []
+    },
+    "Mcp_Port": {
+      "widget": "InputInt",
+      "values": [
+        0,
+        0
+      ]
+    },
+    "ParamEditor_Field_List_Icon_Preview_Scale": {
+      "widget": "DragFloat",
+      "values": [
+        0.1,
+        0.1,
+        10
+      ]
+    },
+    "Project_Automatic_Save_Interval": {
+      "widget": "SliderFloat",
+      "values": [
+        5,
+        3600
+      ]
+    },
+    "TimeActEditor_Event_Marker_Size": {
+      "widget": "DragFloat",
+      "values": [
+        0.05,
+        0.1,
+        10
+      ]
+    },
+    "TimeActEditor_Graph_Frame_Width": {
+      "widget": "DragFloat",
+      "values": [
+        0.5,
+        1,
+        100
+      ]
+    },
+    "Viewport_Bone_Marker_Alpha": {
+      "widget": "DragFloat",
+      "values": [
+        1,
+        1,
+        100
+      ]
+    },
+    "Viewport_Character_Marker_Alpha": {
+      "widget": "DragFloat",
+      "values": [
+        1,
+        1,
+        100
+      ]
+    },
+    "Viewport_Collision_Opacity": {
+      "widget": "SliderFloat",
+      "values": [
+        0,
+        1
+      ]
+    },
+    "Viewport_Dummy_Polygon_Alpha": {
+      "widget": "DragFloat",
+      "values": [
+        1,
+        1,
+        100
+      ]
+    },
+    "Viewport_Flat_Model_Brightness": {
+      "widget": "InputFloat",
+      "values": []
+    },
+    "Viewport_Flat_Model_Saturation": {
+      "widget": "InputFloat",
+      "values": []
+    },
+    "Viewport_Frame_Distance": {
+      "widget": "DragFloat3",
+      "values": []
+    },
+    "Viewport_Frame_Offset": {
+      "widget": "DragFloat3",
+      "values": []
+    },
+    "Viewport_Frame_Rate": {
+      "widget": "SliderFloat",
+      "values": [
+        20,
+        240
+      ]
+    },
+    "Viewport_Limit_Buffer_Flver_Bone": {
+      "widget": "ImGui_InputUint",
+      "values": []
+    },
+    "Viewport_Limit_Buffer_Indirect_Draw": {
+      "widget": "ImGui_InputUint",
+      "values": []
+    },
+    "Viewport_Load_Container_Readers": {
+      "widget": "InputInt",
+      "values": [
+        1,
+        4
+      ]
+    },
+    "Viewport_Load_Memory_Budget_MB": {
+      "widget": "InputInt",
+      "values": [
+        256,
+        1024
+      ]
+    },
+    "Viewport_Object_Marker_Alpha": {
+      "widget": "DragFloat",
+      "values": [
+        1,
+        1,
+        100
+      ]
+    },
+    "Viewport_Other_Marker_Alpha": {
+      "widget": "DragFloat",
+      "values": [
+        1,
+        1,
+        100
+      ]
+    },
+    "Viewport_Player_Marker_Alpha": {
+      "widget": "DragFloat",
+      "values": [
+        1,
+        1,
+        100
+      ]
+    },
+    "Viewport_Region_Selection_Fill_Alpha": {
+      "widget": "DragFloat",
+      "values": [
+        1,
+        1,
+        100
+      ]
+    },
+    "Viewport_Selection_Dither_Opacity": {
+      "widget": "DragFloat",
+      "values": []
+    },
+    "Viewport_Selection_Tint_Strength": {
+      "widget": "DragFloat",
+      "values": [
+        0,
+        1
+      ]
+    },
+    "Viewport_Wireframe_Color_Variance": {
+      "widget": "SliderFloat",
+      "values": [
+        0,
+        1
+      ]
+    }
+  },
+  "filters": [
+    "VIEWPORT_ENUM_RenderFilter_Debug",
+    "VIEWPORT_ENUM_RenderFilter_Editor",
+    "VIEWPORT_ENUM_RenderFilter_MapPiece",
+    "VIEWPORT_ENUM_RenderFilter_Collision",
+    "VIEWPORT_ENUM_RenderFilter_Character",
+    "VIEWPORT_ENUM_RenderFilter_Object",
+    "VIEWPORT_ENUM_RenderFilter_Navmesh",
+    "VIEWPORT_ENUM_RenderFilter_Region",
+    "VIEWPORT_ENUM_RenderFilter_Light",
+    "VIEWPORT_ENUM_RenderFilter_SpeedTree",
+    "VIEWPORT_ENUM_RenderFilter_AutoInvade",
+    "VIEWPORT_ENUM_RenderFilter_Meshes",
+    "VIEWPORT_ENUM_RenderFilter_Dummies",
+    "VIEWPORT_ENUM_RenderFilter_Nodes",
+    "VIEWPORT_ENUM_RenderFilter_LightProbe",
+    "VIEWPORT_ENUM_RenderFilter_ConnectCollision",
+    "VIEWPORT_ENUM_RenderFilter_ObjectCollision",
+    "VIEWPORT_ENUM_RenderFilter_Grass",
+    "VIEWPORT_ENUM_RenderFilter_EdgePoint",
+    "VIEWPORT_ENUM_RenderFilter_DummyEnemy",
+    "VIEWPORT_ENUM_RenderFilter_DummyAsset",
+    "VIEWPORT_ENUM_RenderFilter_Wall",
+    "VIEWPORT_ENUM_RenderFilter_MultiPlayerWall",
+    "VIEWPORT_ENUM_RenderFilter_NavVolume",
+    "VIEWPORT_ENUM_RenderFilter_MapLimit",
+    "VIEWPORT_ENUM_RenderFilter_FogVolume",
+    "VIEWPORT_ENUM_RenderFilter_All"
+  ],
+  "toolGroups": [
+    {
+      "Key": "params",
+      "LocKey": "PREF_Mcp_Group_Params"
+    },
+    {
+      "Key": "text",
+      "LocKey": "PREF_Mcp_Group_Text"
+    },
+    {
+      "Key": "maps",
+      "LocKey": "PREF_Mcp_Group_Maps"
+    },
+    {
+      "Key": "gparams",
+      "LocKey": "PREF_Mcp_Group_Gparams"
+    },
+    {
+      "Key": "timeacts",
+      "LocKey": "PREF_Mcp_Group_TimeActs"
+    },
+    {
+      "Key": "emevd",
+      "LocKey": "PREF_Mcp_Group_Emevd"
+    },
+    {
+      "Key": "esd",
+      "LocKey": "PREF_Mcp_Group_Esd"
+    },
+    {
+      "Key": "lua",
+      "LocKey": "PREF_Mcp_Group_Lua"
+    },
+    {
+      "Key": "materials",
+      "LocKey": "PREF_Mcp_Group_Materials"
+    },
+    {
+      "Key": "behaviors",
+      "LocKey": "PREF_Mcp_Group_Behaviors"
+    },
+    {
+      "Key": "textures",
+      "LocKey": "PREF_Mcp_Group_Textures"
+    },
+    {
+      "Key": "models",
+      "LocKey": "PREF_Mcp_Group_Models"
+    },
+    {
+      "Key": "views",
+      "LocKey": "PREF_Mcp_Group_Views"
+    },
+    {
+      "Key": "cutscenes",
+      "LocKey": "PREF_Mcp_Group_Cutscenes"
+    },
+    {
+      "Key": "fx",
+      "LocKey": "PREF_Mcp_Group_Fx"
+    },
+    {
+      "Key": "projectiles",
+      "LocKey": "PREF_Mcp_Group_Projectiles"
+    },
+    {
+      "Key": "havok",
+      "LocKey": "PREF_Mcp_Group_Havok"
+    },
+    {
+      "Key": "sounds",
+      "LocKey": "PREF_Mcp_Group_Sounds"
+    },
+    {
+      "Key": "animations",
+      "LocKey": "PREF_Mcp_Group_Animations"
+    },
+    {
+      "Key": "faces",
+      "LocKey": "PREF_Mcp_Group_Faces"
+    },
+    {
+      "Key": "bhv",
+      "LocKey": "PREF_Mcp_Group_Bhv"
+    }
+  ]
+}

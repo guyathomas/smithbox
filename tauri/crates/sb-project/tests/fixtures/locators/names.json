@@ -1,0 +1,270 @@
+{
+  "Names": [
+    {
+      "Name": "",
+      "Normalized": "",
+      "File": "",
+      "IsTpf": false
+    },
+    {
+      "Name": "a",
+      "Normalized": "a",
+      "File": "a",
+      "IsTpf": false
+    },
+    {
+      "Name": "A.DCX",
+      "Normalized": "a",
+      "File": "A.DCX",
+      "IsTpf": false
+    },
+    {
+      "Name": "N:\\GR\\data\\Model\\chr\\c1234.flver.dcx",
+      "Normalized": "c1234",
+      "File": "c1234.flver.dcx",
+      "IsTpf": false
+    },
+    {
+      "Name": "c1234.flver",
+      "Normalized": "c1234",
+      "File": "c1234.flver",
+      "IsTpf": false
+    },
+    {
+      "Name": "C1234",
+      "Normalized": "c1234",
+      "File": "C1234",
+      "IsTpf": false
+    },
+    {
+      "Name": "a/b\\c.tga",
+      "Normalized": "c",
+      "File": "c.tga",
+      "IsTpf": false
+    },
+    {
+      "Name": "a\\b/c.TGA",
+      "Normalized": "c",
+      "File": "c.TGA",
+      "IsTpf": false
+    },
+    {
+      "Name": "a/",
+      "Normalized": "",
+      "File": "",
+      "IsTpf": false
+    },
+    {
+      "Name": "a\\",
+      "Normalized": "",
+      "File": "",
+      "IsTpf": false
+    },
+    {
+      "Name": ".dds",
+      "Normalized": ".dds",
+      "File": ".dds",
+      "IsTpf": false
+    },
+    {
+      "Name": ".dcx.dds",
+      "Normalized": ".dcx",
+      "File": ".dcx.dds",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.dds.dds",
+      "Normalized": "a",
+      "File": "a.dds.dds",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.tif",
+      "Normalized": "a",
+      "File": "a.tif",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.tiff",
+      "Normalized": "a",
+      "File": "a.tiff",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.jpeg",
+      "Normalized": "a.jpeg",
+      "File": "a.jpeg",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.b",
+      "Normalized": "a.b",
+      "File": "a.b",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.b.png.bmp.jpg",
+      "Normalized": "a.b",
+      "File": "a.b.png.bmp.jpg",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.tpf",
+      "Normalized": "a",
+      "File": "a.tpf",
+      "IsTpf": true
+    },
+    {
+      "Name": "a.tpf.dcx",
+      "Normalized": "a",
+      "File": "a.tpf.dcx",
+      "IsTpf": true
+    },
+    {
+      "Name": ".tpf",
+      "Normalized": ".tpf",
+      "File": ".tpf",
+      "IsTpf": true
+    },
+    {
+      "Name": "tpf",
+      "Normalized": "tpf",
+      "File": "tpf",
+      "IsTpf": false
+    },
+    {
+      "Name": "x.TPF.DCX",
+      "Normalized": "x",
+      "File": "x.TPF.DCX",
+      "IsTpf": true
+    },
+    {
+      "Name": "a.tpfbhd",
+      "Normalized": "a.tpfbhd",
+      "File": "a.tpfbhd",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.hkx.",
+      "Normalized": "a.hkx.",
+      "File": "a.hkx.",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.nvm.flv",
+      "Normalized": "a",
+      "File": "a.nvm.flv",
+      "IsTpf": false
+    },
+    {
+      "Name": "É.DDS",
+      "Normalized": "é",
+      "File": "É.DDS",
+      "IsTpf": false
+    },
+    {
+      "Name": "Ｗ.dds",
+      "Normalized": "ｗ",
+      "File": "Ｗ.dds",
+      "IsTpf": false
+    },
+    {
+      "Name": "İ.dds",
+      "Normalized": "İ",
+      "File": "İ.dds",
+      "IsTpf": false
+    },
+    {
+      "Name": "ΑΣ.dds",
+      "Normalized": "ασ",
+      "File": "ΑΣ.dds",
+      "IsTpf": false
+    },
+    {
+      "Name": "\uD801\uDC00.tga",
+      "Normalized": "\uD801\uDC28",
+      "File": "\uD801\uDC00.tga",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.ddſ",
+      "Normalized": "a.ddſ",
+      "File": "a.ddſ",
+      "IsTpf": false
+    },
+    {
+      "Name": "a.dcx ",
+      "Normalized": "a.dcx ",
+      "File": "a.dcx ",
+      "IsTpf": false
+    },
+    {
+      "Name": "WP_A_0100_n.tif.dds",
+      "Normalized": "wp_a_0100_n",
+      "File": "WP_A_0100_n.tif.dds",
+      "IsTpf": false
+    }
+  ],
+  "Nested": [
+    {
+      "Binder": "chr/c1202.chrbnd.dcx",
+      "Header": "c1202.chrtpfbhd",
+      "Data": "chr/c1202.chrtpfbdt"
+    },
+    {
+      "Binder": "/chr/c1202.chrbnd",
+      "Header": "N:\\x\\C1202.CHRTPFBHD.DCX",
+      "Data": "/chr/C1202.CHRTPFbdt"
+    },
+    {
+      "Binder": "C:\\Game\\chr\\c1202.chrbnd",
+      "Header": "c1202.chrtpfbhd",
+      "Data": "C:\\Game\\chr\\c1202.chrtpfbdt"
+    },
+    {
+      "Binder": "c1202.chrbnd",
+      "Header": "a.tpfbhd",
+      "Data": "a.tpfbdt"
+    },
+    {
+      "Binder": "a/b",
+      "Header": "bhdbhd",
+      "Data": "a/bhdbdt"
+    },
+    {
+      "Binder": "a/b",
+      "Header": "é_bhd_x",
+      "Data": "a/é_bdt_x"
+    },
+    {
+      "Binder": "a/b",
+      "Header": "none",
+      "Data": "a/none"
+    },
+    {
+      "Binder": "a/b",
+      "Header": ".dcx",
+      "Data": "a/"
+    },
+    {
+      "Binder": "a/b",
+      "Header": "",
+      "Data": "a/"
+    },
+    {
+      "Binder": "",
+      "Header": "a.bhd",
+      "Data": "a.bdt"
+    },
+    {
+      "Binder": "a/",
+      "Header": "a.bhd",
+      "Data": "a/a.bdt"
+    },
+    {
+      "Binder": "a\\b/c\\d",
+      "Header": "x/a.bhd",
+      "Data": "a\\b/c\\a.bdt"
+    }
+  ]
+}
