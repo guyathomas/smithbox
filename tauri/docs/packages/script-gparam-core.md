@@ -35,8 +35,9 @@ GparamAnnotations                                          // a Part: names, des
 
 Documents are `DocKey::new("gparam", path)`, histories `HistoryId { editor: "gparam", view }`. Groups, fields and rows have ids of the
 project, which come back with an undo; after `reload` and `import_file` they are new. Look at a file, make an edit from it and run
-it under one lock. An edit for something that is gone by then is refused with `NotFound`. Several edits as one step: `project.group(..)`,
-each made from what those before it left. A dragged value: `take_back()`, make the edit, `live(..)`.
+it under one lock. When the file was closed or read again since, the edit is refused with `NotFound`; when what it changes was
+only deleted, it runs without a visible change. Several edits as one step: `project.group(..)`, each made from what those before
+it left. A dragged value: `take_back()`, make the edit, `live(..)`.
 
 The file has a list for each group of the IDs that the game uses (`unk_param_extras`). Every edit keeps the lists right; only a
 merge has more to do. Take `lists_before()` first, run the edits in one `project.group(..)`, and end it with `rebuild_lists`: C#
@@ -67,7 +68,7 @@ Two views of one file, each with its own undo steps:
 - `Actions/GparamMergeAction.cs` goes with script-gparam-merge, as it needs `Tools/Merge/GparamMerge.cs`. The edits for it are here. The
   Full Mod merge works on files that aren't open, and needs the rule for the lists (`extras.rs`) for a plain `Gparam`.
 - "Copy As" in the list of files, which writes an open file under another name, also in its binder: script-gparam-ui, with
-  `to_gparam()` and `compression()`.
+  `to_gparam()` and `compression()`. In a binder that is the compression of the entry; the binder's own comes from reading it again.
 - After a save C# empties what the viewports keep of these files: `FogVolumeBank.ClearSettingsCache`, `GparamLightingBank.ClearCache`
   and `ExistingViewportEnvironment.Invalidate`. Whoever ports those watches the documents, or uses `PendingFile::on_saved`.
 - The reloader (`JSON/GparamReloaderOffsets.cs`) goes with script-gparam-reloader.

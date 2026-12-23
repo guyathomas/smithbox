@@ -1505,20 +1505,21 @@ fn a_save_while_a_file_is_read_again() {
     }
 }
 
-/// The first one is slow, and the file is edited and saved after the second.
+/// While a file is slowly opened or read again, another task does so too, and then edits and saves it.
 #[test]
-fn a_file_is_read_again_twice_at_once() {
+fn a_file_is_read_twice_at_once() {
     let path = path_of(ProjectType::ER);
     let data = sample(GparamVersion::V5).to_bytes().unwrap();
     let files = [format!("game/{path}"), format!("project/{path}")];
     let world = World::new(ProjectType::ER, &[(&files[0], &data), (&files[1], &data)]);
     let doc = world.open(path);
-    let add = |id| {
+    let add = |doc, id| {
         let x = ids(&world, doc, 0).1[0].0;
         world.run(HISTORY, |project| GparamEdit::add_rows(project, x, vec![float(id, 0.0, 0.0)])).unwrap();
         assert_eq!(world.save().saved.len(), 1);
     };
-    add(50);
+    let saved = || Gparam::from_bytes(&fs::read(world.folder.join("project").join(path)).unwrap()).unwrap();
+    add(doc, 50);
     let reserve = |part: &str, path: &str| {
         let folder = Descriptor {
             project_type: ProjectType::Undefined,
@@ -1536,13 +1537,28 @@ fn a_file_is_read_again_twice_at_once() {
         assert!(!slow.is_finished());
         // With a reservation of its own it doesn't wait for the other
         reserve("project", "other").run(|| reload(&world.cx(), doc)).unwrap();
-        add(60);
+        add(doc, 60);
         drop(hold);
         slow.join().unwrap().unwrap();
     });
-    let saved = Gparam::from_bytes(&fs::read(world.folder.join("project").join(path)).unwrap()).unwrap();
-    assert_eq!(saved.params[0].fields[0].values.len(), 5);
-    assert_eq!(world.gparam(doc), saved);
+    assert_eq!(saved().params[0].fields[0].values.len(), 5);
+    assert_eq!(world.gparam(doc), saved());
+
+    // The other one also closes it, so that only the slow one has it in the end
+    world.edit(|project| close(project, doc));
+    let hold = reserve("game", path);
+    let doc = std::thread::scope(|scope| {
+        let slow = scope.spawn(|| world.open(path));
+        std::thread::sleep(std::time::Duration::from_millis(300));
+        assert!(!slow.is_finished());
+        let doc = reserve("project", "other").run(|| world.open(path));
+        add(doc, 70);
+        world.edit(|project| close(project, doc));
+        drop(hold);
+        slow.join().unwrap()
+    });
+    assert_eq!(saved().params[0].fields[0].values.len(), 6);
+    assert_eq!(world.gparam(doc), saved());
 }
 
 /// `Project_VFS_Prefer_Loose_Files`: a changed file of the game that isn't in its archive is still compared with that one.

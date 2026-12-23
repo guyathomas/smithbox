@@ -1,4 +1,4 @@
-use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
+use std::sync::atomic::Ordering::Relaxed;
 use std::sync::Arc;
 
 use sb_containers::DcxType;
@@ -36,11 +36,11 @@ pub fn pending_files(project: &Project, which: Which) -> Result<Vec<PendingFile>
     };
     let mut pending = Vec::new();
     for doc in files.docs().filter(|doc| is_due(doc.id)) {
+        doc.saves.fetch_add(1, Relaxed);
         let save = Save {
             file: doc.file.clone(),
             gparam: doc.to_gparam(),
             compression: doc.origin.compression,
-            writes: doc.writes.clone(),
             reader: Reader::new(project)?,
             words: project.shared.get::<Localization>(),
         };
@@ -54,14 +54,12 @@ struct Save {
     file: FileEntry,
     gparam: Gparam,
     compression: DcxType,
-    writes: Arc<AtomicU64>,
     reader: Reader,
     words: Arc<Localization>,
 }
 
 impl Save {
     fn write(self, files: &SaveFiles) -> Result<()> {
-        self.writes.fetch_add(1, Relaxed);
         let path = &self.file.path;
         let is_binder = is_binder(&self.file);
         let gone = match is_binder {

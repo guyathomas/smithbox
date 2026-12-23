@@ -1,7 +1,8 @@
 //! Which files are open, and how they are opened (`GparamBank.cs`).
 
+use std::collections::HashMap;
 use std::ops::Range;
-use std::sync::atomic::Ordering::Relaxed;
+use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 use std::sync::Arc;
 
 use indexmap::IndexMap;
@@ -23,6 +24,9 @@ pub struct GparamFiles {
     docs: IndexMap<DocId, GparamDoc>,
     /// The file of each group, field and row.
     blocks: IdBlocks<DocId>,
+    /// How often each file was about to be saved, by its path. It stays when a file is closed: a task that began to read it
+    /// before the save has the old content.
+    saves: HashMap<String, Arc<AtomicU64>>,
 }
 
 impl Part for GparamFiles {}
@@ -51,10 +55,15 @@ impl GparamFiles {
     }
 
     /// Also in place of what was read before.
-    fn insert(&mut self, doc: GparamDoc) {
+    fn insert(&mut self, mut doc: GparamDoc) {
         self.blocks.retain(|owner| *owner != doc.id);
         self.add_blocks(doc.id, doc.blocks());
+        doc.saves.clone_from(self.saves.entry(doc.file.path.as_str().to_owned()).or_default());
         self.docs.insert(doc.id, doc);
+    }
+
+    fn saves_of(&self, path: &VfsPath) -> u64 {
+        self.saves.get(path.as_str()).map_or(0, |saves| saves.load(Relaxed))
     }
 
     fn remove(&mut self, doc: DocId) {
@@ -183,14 +192,25 @@ fn find_open(project: &Project, path: &VfsPath) -> Option<DocId> {
 
 /// Opens one of the files in the [`list`], unless it is open already. It stays open until the editor is unloaded.
 pub fn open(cx: &TaskContext, path: &VfsPath) -> Result<DocId> {
+    // Again when another task opened, saved and closed it while it was read
+    loop {
+        if let Some(doc) = try_open(cx, path)? {
+            return Ok(doc);
+        }
+        cx.check()?;
+    }
+}
+
+fn try_open(cx: &TaskContext, path: &VfsPath) -> Result<Option<DocId>> {
     let read = cx.read(|project| {
-        project.parts.get::<GparamFiles>()?;
+        // The read waits for a save that has begun before this
+        let saves = project.parts.get::<GparamFiles>()?.saves_of(path);
         if let Some(doc) = find_open(project, path) {
             return Ok(Err(doc));
         }
         let reader = Reader::new(project)?;
         match list(project)?.iter().find(|file| file.path == *path) {
-            Some(file) => Ok(Ok((reader, file.clone()))),
+            Some(file) => Ok(Ok((reader, file.clone(), saves))),
             // The list is from when the project was opened
             None if reader.model.files.fs().exists(path) => {
                 Err(AppError::invalid(reader.words.format("GPARAM_File_Not_In_List", &[&path.as_str()])))
@@ -198,21 +218,24 @@ pub fn open(cx: &TaskContext, path: &VfsPath) -> Result<DocId> {
             None => Err(reader.model.files.fs().missing(path)),
         }
     })?;
-    let (reader, file) = match read {
+    let (reader, file, saves) = match read {
         Ok(read) => read,
-        Err(doc) => return Ok(doc),
+        Err(doc) => return Ok(Some(doc)),
     };
     let (gparam, origin) = reader.load(&file)?;
     cx.edit(|project| {
-        project.parts.get::<GparamFiles>()?;
+        let is_saved = project.parts.get::<GparamFiles>()?.saves_of(path) != saves;
         // Meanwhile
         if let Some(doc) = find_open(project, path) {
-            return Ok(doc);
+            return Ok(Some(doc));
+        }
+        if is_saved {
+            return Ok(None);
         }
         let id = project.open_doc(DocKey::new(EDITOR, path.as_str()), UnsavedRule::AnyEdit)?;
         let doc = GparamDoc::new(project, id, file, gparam, origin)?;
         project.parts.get_mut::<GparamFiles>()?.insert(doc);
-        Ok(id)
+        Ok(Some(id))
     })
 }
 
@@ -228,13 +251,13 @@ pub fn reload(cx: &TaskContext, doc: DocId) -> Result<()> {
 
 fn try_reload(cx: &TaskContext, doc: DocId) -> Result<bool> {
     wait_for_saves(cx)?;
-    // How often it was written, as long as no save runs
-    let writes = |project: &Project| -> Result<Option<u64>> {
+    // As long as no save runs
+    let saves = |project: &Project| -> Result<Option<u64>> {
         let open = project.parts.get::<GparamFiles>()?.doc(doc).ok_or_else(|| gone(project))?;
-        Ok((!project.is_saving()).then(|| open.writes.load(Relaxed)))
+        Ok((!project.is_saving()).then(|| open.saves.load(Relaxed)))
     };
     let (reader, file, before) = cx.read(|project| {
-        let before = writes(project)?;
+        let before = saves(project)?;
         let file = project.parts.get::<GparamFiles>()?.doc(doc).ok_or_else(|| gone(project))?.file.clone();
         Ok((Reader::new(project)?, file, before))
     })?;
@@ -243,12 +266,10 @@ fn try_reload(cx: &TaskContext, doc: DocId) -> Result<bool> {
     }
     let (gparam, origin) = reader.load(&file)?;
     cx.edit(|project| {
-        if writes(project)? != before {
+        if saves(project)? != before {
             return Ok(false);
         }
-        let mut new = GparamDoc::new(project, doc, file, gparam, origin)?;
-        // For another one that reads it at the same time
-        new.writes.clone_from(&project.parts.get::<GparamFiles>()?.doc(doc).ok_or_else(|| gone(project))?.writes);
+        let new = GparamDoc::new(project, doc, file, gparam, origin)?;
         project.replace(&[doc], |project| {
             project.parts.get_mut::<GparamFiles>()?.insert(new);
             Ok(Replaced::AsSaved)

@@ -239,7 +239,7 @@ impl Value {
     }
 
     /// This value after an edit. `incoming` has to be of the same type. Integers wrap around, as in C#.
-    pub(super) fn changed(&self, change: Change, incoming: &Self) -> Self {
+    pub fn changed(&self, change: Change, incoming: &Self) -> Self {
         macro_rules! integer {
             ($name:ident, $old:expr, $new:expr) => {
                 Self::$name(match change {

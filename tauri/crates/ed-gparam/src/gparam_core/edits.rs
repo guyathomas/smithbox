@@ -37,7 +37,8 @@ pub enum RowPlace {
     End,
 }
 
-/// Which IDs a field has at which times of day. It has each of them once, except in some files of Dark Souls II.
+/// Which IDs a field has at which times of day. It has each of them once, except in some files of Dark Souls II, and until the
+/// user gives a row the ID of another.
 ///
 /// For a preview it can also be of a file that isn't open, with [`ValueType::from_file`].
 #[derive(Debug, Clone, Default)]

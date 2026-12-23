@@ -201,8 +201,8 @@ pub struct GparamDoc {
     /// A number for what is in it: another one after each edit, and the old one again when it is exactly as it was.
     content: u64,
     last_content: u64,
-    /// How often a save began to write the file.
-    pub(super) writes: Arc<AtomicU64>,
+    /// How often the file was about to be saved. [`GparamFiles`](super::GparamFiles) has it too.
+    pub(super) saves: Arc<AtomicU64>,
 }
 
 impl GparamDoc {
@@ -218,7 +218,7 @@ impl GparamDoc {
             statuses: OnceLock::new(),
             content: 0,
             last_content: 0,
-            writes: Arc::default(),
+            saves: Arc::default(),
         })
     }
 
@@ -238,7 +238,8 @@ impl GparamDoc {
         self.header().version >= GparamVersion::V5
     }
 
-    /// As the file was when it was read. A save uses the same one.
+    /// The one that the GPARAM file had when it was read, for the save. In a binder that is the one of the entry, not of the
+    /// binder itself.
     pub fn compression(&self) -> DcxType {
         self.origin.compression
     }
