@@ -4,10 +4,10 @@ What is done, what is being worked on and what comes next. Every pull request of
 says where the work is. The order and content of the packages is in [waves.md](waves.md) and [packages.tsv](packages.tsv);
 how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
-**Now:** wave 1, the first version that runs. The foundation is there and checked. The lists of params and rows are written and
-come in the next pull request; without them the Param Editor can't be used.
+**Now:** wave 1, the first version that runs, is complete. The maintainer tests it on Windows with real game files; what to check is at
+the end of [wave-1.md](wave-1.md).
 
-**Next:** the lists, then a Windows build for the maintainer to test. Beside that, the parts of wave 2 that are listed below.
+**Next:** the faults that this test finds, and wave 2, of which the parts below already run side by side.
 
 ## Waves
 
@@ -17,7 +17,7 @@ come in the next pull request; without them the Param Editor can't be used.
 | | Plan, maps of the C# code, design | | Merged: #4, #5 |
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
-| 1 | Foundation, window, project screen, Param Editor | 16 of 16 written, 15 checked | In progress: #7 |
+| 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | #7 merged; the lists follow in their own pull request |
 | 2 | Engines, shared services, renderer core | 0 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 0 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
@@ -44,7 +44,7 @@ come in the next pull request; without them the Param Editor can't be used.
 | param-bank | Loading and saving params | yes | yes |
 | param-edit-core | Editing fields and rows | yes | yes |
 | param-search-engine | Search in params, rows and fields | yes | yes |
-| param-ui-shell-lists | Lists of params and rows | yes, not merged | |
+| param-ui-shell-lists | Lists of params and rows | yes | yes |
 | param-ui-fields | The fields of a row | yes | yes |
 
 ## Wave 2: running side by side
@@ -53,12 +53,12 @@ come in the next pull request; without them the Param Editor can't be used.
 |---|---|---|
 | Lua | script-lua50-compiler, script-luadec-core, -passes, -hks, script-lua-lang | started |
 | Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | started |
-| Recast and nav mesh | maptools-recast, then maptools-nav-* after Havok geometry | started |
+| Recast and nav mesh | maptools-recast, then maptools-nav-* after havok-geometry-read | started |
 | Animation and textures | havok-anim-codec, visual-texture-codec | started |
 | Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | started |
 | Sound | script-sound-formats | started |
 | 3D frame speed | renderer-gpu-core, renderer-presenter | started |
-| Code editor and timeline | core-code-editor, core-timeline | after #7 |
+| Code editor and timeline | core-code-editor, core-timeline | starts after #7 |
 
 ## Never tried yet
 
@@ -79,4 +79,6 @@ The maintainer tests these with the first usable Windows build. What to check is
 | Text typed in the field search less than 150 ms before another param is chosen may land on that param | param-ui-fields |
 | When the check for unsaved changes fails at exit, the program asks before it closes; C# closes. **For the maintainer to confirm** | core-shell-ui |
 | The tooltips of Save All and Cancel in that question are missing | core-ui-kit |
+| The Edit dialog of a row makes two undo steps when both ID and name change | param-ui-shell-lists |
+| Selected rows that a search hides stay selected, so Delete removes them too, as in C#. The row menu shows the count | param-ui-shell-lists |
 | References to a renamed map event must follow the new name | map-entities, wave 3 |
