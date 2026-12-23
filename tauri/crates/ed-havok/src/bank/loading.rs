@@ -13,7 +13,8 @@ use super::binder::{gone, places, read_entries, BinderEntry, Original, Stored};
 use super::container::{compendium, is_compendium, read_document, Container};
 use super::names::stem;
 use super::source::{From, Source};
-use super::{Category, HavokBank, HavokBinder, Shown};
+use super::{Category, HavokBank, HavokBinder, Shown, BEHAVIOR};
+use crate::behavior_core::BehaviorFiles;
 use crate::doc_model::{Comparison, HavokDocs};
 
 /// Reads which files a binder has, and closes the binders that nothing needs any more (`HavokBank.PopulateFiles`). The view,
@@ -319,6 +320,7 @@ impl HavokBank {
 
     fn close(&mut self, project: &mut Project, path: &VfsPath) -> Result<()> {
         let Some(mut binder) = self.binders.remove(path) else { return Ok(()) };
+        BehaviorFiles::closed(project, &binder);
         self.blocks.retain(|owner| owner != path);
         for uid in binder.open.keys().copied().collect::<Vec<_>>() {
             binder.close_file(project, uid)?;
@@ -328,6 +330,9 @@ impl HavokBank {
 
     /// Closes the binders that only this editor opened with all that is unsaved in them. Undo steps that touched them are dropped.
     pub(super) fn close_all(project: &mut Project, editor: &str) -> Result<()> {
+        if editor == BEHAVIOR {
+            project.parts.remove::<BehaviorFiles>();
+        }
         if !project.parts.contains::<Self>() {
             return Ok(());
         }

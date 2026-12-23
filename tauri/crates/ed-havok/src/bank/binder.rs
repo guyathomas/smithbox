@@ -179,6 +179,14 @@ impl HavokBinder {
         self.originals.get(&file)
     }
 
+    /// What the list has now of each file that is in the binder on the disk, by the name there. `None` for one that was deleted.
+    pub(crate) fn saved_files(&self) -> impl Iterator<Item = (&Arc<str>, Option<&BinderEntry>)> {
+        self.stored.iter().filter_map(|(uid, stored)| match stored {
+            Stored::Disk { name, nth: 0 } => Some((name, self.file(*uid))),
+            _ => None,
+        })
+    }
+
     pub(super) fn existing(&self, file: u32) -> Result<&BinderEntry> {
         self.file(file).ok_or_else(gone)
     }
