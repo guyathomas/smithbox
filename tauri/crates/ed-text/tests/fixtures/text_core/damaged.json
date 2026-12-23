@@ -2,6 +2,7 @@
   "Game": "ER",
   "Primary": "English",
   "Files": {
+    "game/msg/deude/item_dlc02.msgbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABTIAAAGRRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0ACEUMANbVPjFQdzYDQGGDSlw1XuXCTqRVi7JPdYKGo8qOf833NMK772gEIJPDVk5snCJAhRAZEblTMwAwACwAMTf4yVYvmMSCMUTaVDMjcGs3n8kGOms0AqODC6xF3Ch6FvRJn5aqsG0bCjXiAUcbVi5VJLsauyM9np6MFfn1SoI8jS1xRQnr9SpmtHiR1XVixyokytZX7pcL+zqxVSLrK0RXRwkwW67J1JxcHpwQ2ZD+2VKJ4Nmvlf4kuR4cayvFU5SxDrbr/Rib0U3p7QYOABiz0YJqhmLgqOg5T/axWhSmjjN9XrfpdotqGhL2qReNvjHrI/QycICdFZWHk1I5QDgHQyDgimTGOT92Agu4IYEA7jUt5wQw4Bqw+ZZDBB647EPZ7Sc2C5kSWKKYDXpO9BfpsbWjdG/38w1jOh4A0pu9AtiQuJxMfL8to6ro8Hq5Fpb4llgptowdOABHxltrmRjAAZQAwzYvunNk4oYYMsMI",
     "game/msg/engus/item.msgbnd.dcx": "",
     "game/msg/engus/item_dlc01.msgbnd.dcx": "dGhpcyBpcyBub3QgYSBjb250YWluZXIgb2YgYW55IGtpbmQ=",
     "game/msg/engus/item_dlc02.msgbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABTIAAAGRRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0ACEUMANbVPjFQdzYDQGGDSlw1XuXCTqRVi7JPdYKGo8qOf833NMK772gEIJPDVk5snCJAhRAZEblTMwAwACwAMTf4yVYvmMSCMUTaVDMjcGs3n8kGOms0AqODC6xF3Ch6FvRJn5aqsG0bCjXiAUcbVi5VJLsauyM9np6MFfn1SoI8jS1xRQnr9SpmtHiR1XVixyokytZX7pcL+zqxVSLrK0RXRwkwW67J1JxcHpwQ2ZD+2VKJ4Nmvlf4kuR4cayvFU5SxDrbr/Rib0U3p7QYOABiz0YJqhmLgqOg5T/axWhSmjjN9XrfpdotqGhL2qReNvjHrI/QycICdFZWHk1I5QDgHQyDgimTGOT92Agu4IYEA7jUt5wQw4Bqw+ZZDBB647EPZ7Sc2C5kSWKKYDXpO9BfpsbWjdG/38w1jOh4A0pu9AtiQuJxMfL8to6ro8Hq5Fpb4llgptowdOABHxltrmRjAAZQAwzYvunNk4oYYMsMIspgF5iBQ+R60cQj4gAGwGZmm5AYGZ5APv7AWAAAA",
@@ -34,6 +35,8 @@
     "Error: Failed to load FMG container: item.msgbnd at /msg/engus/item.msgbnd.dcx for Vanilla",
     "Error: Failed to load FMG container: item_dlc01.msgbnd at /msg/engus/item_dlc01.msgbnd.dcx for Primary",
     "Error: Failed to load FMG container: item_dlc01.msgbnd at /msg/engus/item_dlc01.msgbnd.dcx for Vanilla",
+    "Error: Failed to load FMG container: item_dlc02.msgbnd at /msg/deude/item_dlc02.msgbnd.dcx for Primary",
+    "Error: Failed to load FMG container: item_dlc02.msgbnd at /msg/deude/item_dlc02.msgbnd.dcx for Vanilla",
     "Error: Failed to load FMG container: menu_dlc02.msgbnd at /msg/engus/menu_dlc02.msgbnd.dcx for Primary",
     "Error: Failed to load FMG container: menu_dlc02.msgbnd at /msg/engus/menu_dlc02.msgbnd.dcx for Vanilla",
     "Error: Failed to load FMG container: ngword.msgbnd at /msg/engus/ngword.msgbnd.dcx for Primary",

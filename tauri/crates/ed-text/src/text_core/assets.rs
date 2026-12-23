@@ -10,6 +10,8 @@ use sb_project::vfs::{Text, Warning};
 use sb_settings::{json, Localization};
 use serde::{Deserialize, Serialize};
 
+use super::TextFolder;
+
 /// Beyond these the slots of a group are left out.
 pub const MAX_SLOTS: usize = 10;
 
@@ -53,7 +55,7 @@ json! {
         display_name: Option<String>,
         /// The name of its group, such as `Goods`.
         domain: Option<String>,
-        /// Dark Souls II: `Common`, `BloodMessages` or `Talk`.
+        /// Dark Souls II: the folder that the file is in, `Common`, `Blood Messages` or `Talk`.
         secondary_domain: Option<String>,
         /// `Item`; in Dark Souls II the name of the file.
         container: Option<String>,
@@ -178,9 +180,17 @@ impl TextAssets {
         self.groups.iter().find(|group| group.slots.iter().any(|slot| slot.fmg_id == fmg_id))
     }
 
-    /// Dark Souls II: what is known about a file.
-    pub fn file_descriptor(&self, name: &str) -> Option<&FmgDescriptor> {
-        self.descriptors.list.iter().find(|fmg| fmg.container.as_deref() == Some(name))
+    /// Dark Souls II: what is known about a file. Several names are there twice, for blood messages and for talks.
+    pub fn file_descriptor(&self, folder: TextFolder, name: &str) -> Option<&FmgDescriptor> {
+        let folder = match folder {
+            TextFolder::Common => "Common",
+            TextFolder::BloodMessage => "Blood Messages",
+            TextFolder::Talk => "Talk",
+        };
+        let is_it = |fmg: &&FmgDescriptor| {
+            (fmg.secondary_domain.as_deref(), fmg.container.as_deref()) == (Some(folder), Some(name))
+        };
+        self.descriptors.list.iter().find(is_it)
     }
 }
 

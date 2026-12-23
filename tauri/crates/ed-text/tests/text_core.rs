@@ -1182,7 +1182,16 @@ fn paths_of(log: &[String], bank: &str) -> BTreeSet<String> {
 fn damaged_files_are_left_out() {
     let case: Case = fixture("damaged");
     let world = World::of(&case);
-    check_known("damaged", &case, &world);
+    // C# opens the compression of all languages with the editor, and leaves this one out. Here it is found when it is read
+    let damaged = "/msg/deude/item_dlc02.msgbnd.dcx";
+    let mut found = case.known.iter().map(|one| one.path.as_str()).collect::<BTreeSet<_>>();
+    assert!(found.insert(damaged));
+    world.read(|_, banks| {
+        assert_eq!(found, banks.primary.containers().iter().map(|one| one.file.path.as_str()).collect());
+        for known in case.known.iter().filter(|one| one.path.contains("engus")) {
+            assert_eq!(container_at(banks, &known.path).fmgs().len(), known.count, "{}", known.path);
+        }
+    });
     let there: BTreeSet<_> = case.files.keys().map(|path| path["game".len()..].to_owned()).collect();
     let known: BTreeSet<_> = case.known.iter().map(|one| one.path.clone()).collect();
     assert_eq!(there.difference(&known).cloned().collect::<BTreeSet<_>>(), paths_of(&case.log, "Primary"));
@@ -1190,16 +1199,22 @@ fn damaged_files_are_left_out() {
         // The game's own copies are known, and why there is nothing in them
         let broken = banks.vanilla.containers().iter().filter(|one| one.problem().is_some());
         let broken: BTreeSet<_> = broken.map(|one| one.file.path.as_str().to_owned()).collect();
-        assert_eq!(broken, paths_of(&case.log, "Vanilla"));
+        let mut theirs = paths_of(&case.log, "Vanilla");
+        assert!(theirs.remove(damaged));
+        assert_eq!(broken, theirs);
     });
 
-    // One of another language stays in the list
+    // Those of other languages stay in the list, with the reason
     world.read_all();
     world.read(|_, banks| {
         let broken: Vec<_> = banks.primary.containers().iter().filter(|one| !one.is_read()).collect();
-        assert_eq!(broken.len(), 1);
-        assert_eq!(BTreeSet::from([broken[0].file.path.as_str().to_owned()]), paths_of(&case.failed, "Primary"));
-        assert!(broken[0].problem().unwrap().message.starts_with("Broken.fmg: "), "{:?}", broken[0].problem());
+        let paths: BTreeSet<_> = broken.iter().map(|one| one.file.path.as_str().to_owned()).collect();
+        let mut theirs = paths_of(&case.failed, "Primary");
+        assert!(theirs.insert(damaged.to_owned()));
+        assert_eq!(paths, theirs);
+        let problem = |path: &str| container_at(banks, path).problem().unwrap().message.clone();
+        assert!(problem("/msg/frafr/item_dlc02.msgbnd.dcx").starts_with("Broken.fmg: "));
+        assert!(!problem(damaged).is_empty());
         // An empty binder is one that was read
         assert!(container_at(banks, "/msg/engus/menu.msgbnd.dcx").is_read());
         let names: Vec<_> = container_at(banks, ITEM).fmgs().iter().map(|fmg| fmg.name.as_str()).collect();
@@ -2100,6 +2115,31 @@ fn files_of_dark_souls_2() {
     assert_eq!(world.call("text/find", json!({ "role": "itemname", "id": 100 })).unwrap()["path"], path);
     let folders: BTreeSet<_> = containers.iter().map(|one| one["folder"].to_string()).collect();
     assert_eq!(folders.into_iter().collect::<Vec<_>>(), ["\"BloodMessage\"", "\"Common\"", "\"Talk\""]);
+
+    // Many files have the same name in two folders
+    let (assets, _) = TextAssets::load(&sb_settings::Assets::path("FMG"), ProjectType::DS2S, &english());
+    let name = |folder, file| assets.file_descriptor(folder, file).and_then(|fmg| fmg.display_name.as_deref());
+    assert_eq!(name(TextFolder::BloodMessage, "m10_15_00_00"), Some("Aldia's Kee"));
+    assert_eq!(name(TextFolder::Talk, "m10_15_00_00"), Some("Aldia's Keep"));
+    assert_eq!(name(TextFolder::Common, "m10_15_00_00"), None);
+    for fmg in &assets.descriptors.list {
+        let folders = [TextFolder::Common, TextFolder::BloodMessage, TextFolder::Talk];
+        let found = folders.map(|folder| assets.file_descriptor(folder, fmg.container.as_deref().unwrap()));
+        assert!(found.contains(&Some(fmg)), "{fmg:?}");
+    }
+}
+
+/// The preferences call the language of the folder `portuguese` otherwise than its containers do.
+#[test]
+fn portuguese_in_dark_souls_2() {
+    let files = fixture::<Case>("ds2s").files();
+    let english = files["game/menu/text/english/itemname.fmg"].clone();
+    let files = ["english", "portuguese"].map(|name| (format!("game/menu/text/{name}/itemname.fmg"), english.clone()));
+    let set = |all: &mut TextEditorSettings| all.TextEditor_Primary_Language_DS2S = "Portuguese".to_owned();
+    let world = World::new(ProjectType::DS2S, &BTreeMap::from(files), set);
+    load(&world.cx()).unwrap();
+    let found = world.call("text/find", json!({ "role": "itemname", "id": 100 })).unwrap();
+    assert_eq!(found["path"], "/menu/text/portuguese/itemname.fmg");
 }
 
 #[test]

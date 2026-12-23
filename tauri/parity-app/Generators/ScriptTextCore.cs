@@ -693,7 +693,7 @@ internal static class Projects
             [new("Text", file, -1, 1, 0, "changed 名"), new("Add", file, -1, -1, 103, "new"), new("Delete", "/menu/text/english/common.fmg", -1, 0, 0, null)]);
     }
 
-    /// <summary>One container that isn't one, one with a broken FMG, one of another language, an FMG that the game doesn't have.</summary>
+    /// <summary>One container that isn't one, one with a broken FMG, two of other languages, an FMG that the game doesn't have.</summary>
     private static Project Damaged()
     {
         var good = Named4(Zstd, ("GoodsName.fmg", 10, List(100)), ("Unknown.fmg", 7777, List(200, 201)), ("Second.fmg", 7777, List(300)), ("notes.FMG", 20, List(5)), ("a.fmg.bak", 21, List(5)));
@@ -704,7 +704,8 @@ internal static class Projects
             new("msg/engus/item_dlc02.msgbnd.dcx", false, good), new("msg/engus/menu_dlc02.msgbnd.dcx", false, good[..^30]),
             new("msg/engus/ngword.msgbnd.dcx", false, Named4(New, ("GoodsName.fmg", 10, List(100)), ("Broken.fmg", 11, broken))), new("msg/engus/item.msgbnd.dcx", false, []),
             new("msg/engus/item_dlc01.msgbnd.dcx", false, Encoding.ASCII.GetBytes("this is not a container of any kind")),
-            new("msg/frafr/item_dlc02.msgbnd.dcx", false, Named4(New, ("Broken.fmg", 11, broken))), new("msg/frafr/menu_dlc02.msgbnd.dcx", false, good), new("msg/engus/menu.msgbnd.dcx", false, Named4(New))
+            new("msg/frafr/item_dlc02.msgbnd.dcx", false, Named4(New, ("Broken.fmg", 11, broken))), new("msg/deude/item_dlc02.msgbnd.dcx", false, good[..^30]),
+            new("msg/frafr/menu_dlc02.msgbnd.dcx", false, good), new("msg/engus/menu.msgbnd.dcx", false, Named4(New))
         ];
         return new("damaged", ProjectType.ER, files, [], [new("Text", EditedFile, 7777, 0, 0, "changed")]);
     }
