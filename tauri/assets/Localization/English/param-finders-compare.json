@@ -1,0 +1,22 @@
+{
+  "Entries": [
+    { "Key": "PARAM_Find_Error_Nothing_Given", "Text": "Enter at least one value to look for." },
+    { "Key": "PARAM_Find_Error_Not_An_ID", "Text": "\"{0}\" isn't a row ID." },
+    { "Key": "PARAM_Find_Error_Not_A_Value", "Text": "\"{0}\" isn't a whole number." },
+    { "Key": "PARAM_Find_Error_Loaded_Again", "Text": "The params were loaded again during the search." },
+    { "Key": "PARAM_ModifiedFilter_Not_Here", "Text": "the Modified Filter can't be used here" },
+    {
+      "Key": "PARAM_ModifiedFilter_File_Damaged",
+      "Text": "Not all of the rules could be read. {0} is kept as it is, with .bak at the end of its name, when you change a rule. {1}"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_File_Changed",
+      "Text": "Another program changed the rules. They were read again and your last change wasn't made."
+    },
+    { "Key": "PARAM_ModifiedFilter_File_Not_Saved", "Text": "The rules couldn't be saved in {0}: {1}" },
+    { "Key": "PARAM_ModifiedFilter_Rule_Gone", "Text": "The rule isn't there any more." },
+    { "Key": "PARAM_Compare_Loading", "Text": "Loading the params of {0}" },
+    { "Key": "PARAM_Compare_Error_No_Project", "Text": "There is no such project of this game any more." },
+    { "Key": "PARAM_ComparisonReport_Error_No_Report", "Text": "There is no report yet." }
+  ]
+}
