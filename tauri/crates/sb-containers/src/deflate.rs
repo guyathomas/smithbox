@@ -160,7 +160,7 @@ mod tests {
             let data: Vec<u8> = (0..size)
                 .map(|i: u32| {
                     x = x.wrapping_mul(1664525).wrapping_add(1013904223);
-                    if (i / 1000) % 3 == 0 {
+                    if (i / 1000).is_multiple_of(3) {
                         (x >> 24) as u8
                     } else {
                         ((x >> 28) + (i >> 9)) as u8
