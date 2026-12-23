@@ -19,7 +19,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 5 of 42 | |
+| 2 | Engines, shared services, renderer core | 7 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 2 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
@@ -63,7 +63,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | settings and shortcuts merged, #16 |
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
 | Text backend and MCP server | script-text-core, core-mcp-host | started |
-| Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21 |
+| Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21; camera and material definitions merged, #26 |
 | Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17 |
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
 | Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
@@ -98,8 +98,9 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W6 | A setting, a theme and shortcuts changed here stay after a restart, and the C# Smithbox reads the same files | settings |
 | W7 | Shortcuts can be bound to Ctrl+Shift with a key, a function key, held Space and the mouse's back button | shortcuts |
 | W8 | The folder and file buttons beside the path settings open the system's dialogs | every file dialog |
-| W9 | The tests of `sb-fbx` pass on Windows, where they compare angles by a tolerance. The next build started by hand shows it | nothing in the program yet |
+| W9 | The tests of `sb-fbx`, `sb-viewport` and `sb-resources` pass on Windows, where sines and tangents can differ in the last bit and the tests allow for it. The next build started by hand shows it | nothing in the program yet |
 | W10 | Models and textures are found when their names are in other case than in the game's list. Tested on Linux only | all loading of models and textures |
+| W11 | With the first viewport: the camera feels as in the C# program (speed, wheel, turning, framing). Dragging an orthographic view with the middle button starts with a jump, as in C# | one line in `controls.rs`, if the jump should go |
 
 ### With real game files, for each game you have
 
@@ -119,6 +120,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G12 | Dark Souls II shows leg armor. C# looks in `/model/parts`, the shipped file lists have all 442 files in `/model/parts/leg`, so the Rust looks there | one line in `path_builder.rs` |
 | G13 | Sound banks, event projects and Wwise banks of each game open and list the same sounds and events as the C# program. Can be tried once there is a Sound Editor | Sound Editor, sound links in params and time acts |
 | G14 | A sound replaced in Elden Ring, Nightreign or Armored Core VI plays in the game, also one that several banks have | saving in the Sound Editor |
+| G15 | The materials of each game look as in the C# program. Every shader of the shipped tables was compared, but no material of an installed game | how every model is drawn |
 
 ### With the real Oodle library
 
