@@ -1,0 +1,226 @@
+[
+  {
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001A.flver",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1818220c4f946519bcd6a6f0f7fe3acc186768e536fe3acc18fe3acc18fe3acc1887cde9f3fe3acc181a98d2560b9e831afe3acc18613acb4cfe3acc18234c8dc8fe3acc18aa12a1446886850ffe3acc18fe3acc1815285d5afe3acc18fe3acc18b3837f4f93bbe9a7fe3acc181d25c686fe3acc1824246206a87a8034fe3acc185ba8c417fe3acc18fe3acc18fe3acc18fe3acc185ae89c339ad96429fe3acc18fe3acc18fe3acc18fe3acc181957602afe3acc18fe3acc18fe3acc18ec04e525ea719f20cb6cc7f3fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc186771b267fe3acc18fe3acc18fe3acc181a155544fe3acc186768e536fe3acc18fe3acc187b429215b975746f15285d5afe3acc18a5962d12fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2000C.flver",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1833b52b8dfe3acc18fe3acc187cae4959fe3acc18fe3acc18fe3acc1887cde9f3e41340df0e62221de9c17c43fe3acc189d485a64fe3acc18fe3acc18fe3acc18d867cfd1fe3acc18fdda041afe3acc1815285d5afe3acc18fe3acc18496911465b5b9a17fe3acc18a60b576bfe3acc185b1b9806fe3acc1838a74713d3648cfbfe3acc18fe3acc18fe3acc18fe3acc185ae89c33656e368dfe3acc18fe3acc18fe3acc18fe3acc1889632275fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18c68cb92cfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18c0104128fe3acc18fe3acc18fe3acc1881d45617fe3acc187cae4959fe3acc18fe3acc187d9da237fe3acc1815285d5afe3acc1861abfd01fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS2",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/20010.flver",
+    "Hashes": "fe3acc18fe3acc18fe3acc1865d7b558fe4aa360886bd2e9295c7e3afe3acc18fe3acc18ebd0d661fe3acc18fe3acc18fe3acc1887cde9f3fe3acc18fe3acc18ff46d3e7fe3acc18a211251afe3acc188d7581c9fe3acc18b7e8fb51fe3acc180eeae3cafe3acc1815285d5afe3acc18fe3acc181301607daed5daa1fe3acc18fd708b90fe3acc18fe3acc18fe3acc18fe3acc18dc273da1fe3acc18fe3acc18fe3acc18fe3acc185ae89c33d867cfd1fe3acc18fe3acc18fe3acc18fe3acc18916ac137fe3acc18fe3acc18fe3acc18fe3acc18fe3acc180007d973fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1815285d5afe3acc18fe3acc18fe3acc18d3027b89fe3acc18ebd0d661fe3acc18fe3acc18b3a8d8cdfe3acc1815285d5afe3acc18d31992b8fe3acc18fe3acc18fe3acc18c42c03d5fe3acc18"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "NR",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/20021.flver",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18edcf0402df55bda7a1b12e1ffe3acc18f9b5bd61fe3acc18fe3acc18fe3acc1887cde9f3cb6586fdfe3acc18fc1e1eb8fe3acc18a43417cefe3acc18234c8dc8fe3acc18d4097400fe3acc18fe3acc18fe3acc1815285d5afe3acc18fe3acc18d4d346a79f67360ffe3acc184f52dd9dfe3acc18fe3acc18fe3acc18263e24bd404bcc9dfe3acc18ca0d4afcfe3acc18fe3acc185ae89c33078ce106fe3acc18fe3acc18fe3acc18fe3acc18d78d9002fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18cb6cc7f3fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1859f4f940fe3acc18fe3acc18fe3acc185c4f8452fe3acc18f9b5bd61fe3acc18fe3acc186bd436e3b975746f15285d5afe3acc1864971e12fe3acc18fe3acc18fe3acc1885dc957bfe3acc18"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "AC6",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001B.flver",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1862a32a34df55bda7a1b12e1ffe3acc18cf9c8ddcfe3acc18fe3acc18fe3acc1887cde9f3a34e5da1fe3acc18fc1e1eb8fe3acc18a43417cefe3acc18234c8dc8fe3acc18d4097400fe3acc18fe3acc18fe3acc1815285d5afe3acc18fe3acc1812702b0cb8b8e88efe3acc18a57ba0edfe3acc18fe3acc18fe3acc1847ad87a3404bcc9dfe3acc18ca0d4afcfe3acc18fe3acc185ae89c33078ce106fe3acc18fe3acc18fe3acc18fe3acc1864db4dd8fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18cb6cc7f3fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1859f4f940fe3acc18fe3acc18fe3acc185c4f8452fe3acc18cf9c8ddcfe3acc18fe3acc18f4e7e39bb975746f15285d5afe3acc1864971e12fe3acc18fe3acc18fe3acc1885dc957bfe3acc18"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "SDT",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001A.flver",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1818220c4f946519bcd6a6f0f7fe3acc186768e536fe3acc18fe3acc18fe3acc1887cde9f3fe3acc181a98d2560b9e831afe3acc18613acb4cfe3acc18234c8dc8fe3acc18aa12a144bffc953cfe3acc18fe3acc1815285d5afe3acc18fe3acc18b3837f4f93bbe9a7fe3acc18e1979d43fe3acc18242462067faf41edfe3acc185ba8c417fe3acc18fe3acc18fe3acc18fe3acc185ae89c339ad96429fe3acc18fe3acc18fe3acc18fe3acc181957602afe3acc18fe3acc18fe3acc18ec04e525ea719f20cb6cc7f3fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc186771b267fe3acc18fe3acc18fe3acc181a155544fe3acc186768e536fe3acc18fe3acc1828ed4e11b975746f15285d5afe3acc18a5962d12fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS3",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/20014.flver",
+    "Hashes": "fe3acc18fe3acc18fe3acc1865d7b558fe4aa360303a272a66b611f1fe3acc18fe3acc18013c48d6fe3acc18fe3acc18fe3acc1887cde9f3fe3acc18fe3acc18ff46d3e7fe3acc18a804f9bdfe3acc18234c8dc8fe3acc188d828749fe3acc180eeae3cafe3acc1815285d5afe3acc18fe3acc18c26e92008f3a0a51fe3acc184de1b894fe3acc18fe3acc18fe3acc18fe3acc18eefb5942fe3acc18fe3acc1889ac5576fe3acc185ae89c33203beb93fe3acc18fe3acc18fe3acc18fe3acc18916ac137fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18cb6cc7f3fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1815285d5afe3acc18fe3acc18fe3acc18d3027b89fe3acc18013c48d6fe3acc18fe3acc18510030f8b975746f15285d5afe3acc18e3de9fbbfe3acc18fe3acc18fe3acc18c42c03d5fe3acc18"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS2S",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/20010.flver",
+    "Hashes": "fe3acc18fe3acc18fe3acc1865d7b558fe4aa360886bd2e9295c7e3afe3acc18fe3acc18ebd0d661fe3acc18fe3acc18fe3acc1887cde9f3fe3acc18fe3acc18ff46d3e7fe3acc18a211251afe3acc188d7581c9fe3acc18b7e8fb51fe3acc180eeae3cafe3acc1815285d5afe3acc18fe3acc181301607daed5daa1fe3acc18fd708b90fe3acc18fe3acc18fe3acc18fe3acc18dc273da1fe3acc18fe3acc18fe3acc18fe3acc185ae89c33d867cfd1fe3acc18fe3acc18fe3acc18fe3acc18916ac137fe3acc18fe3acc18fe3acc18fe3acc18fe3acc180007d973fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1815285d5afe3acc18fe3acc18fe3acc18d3027b89fe3acc18ebd0d661fe3acc18fe3acc18b3a8d8cdfe3acc1815285d5afe3acc18d31992b8fe3acc18fe3acc18fe3acc18c42c03d5fe3acc18"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/20014_le.bin",
+    "Hashes": "9a1b99eb9a1b99eb9a1b99ebfcc225d94a8392440ebf42f066b611f19a1b99eb9a1b99eb47807c68"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/20017_le.bin",
+    "Hashes": "7a5f45c9509a98307a5f45c97a5f45c9fcd53c7f61a1998d15285d5a7a5f45c97a5f45c99523fee5"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/indices32_20014.bin",
+    "Hashes": "249edea3249edea3249edea3a4d576d47b3bf0b0bc6d60edcbe3d937249edea3249edea3bd23dde2"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/uneven_2001A_le.bin",
+    "Hashes": "bba91b4e45cd87dbbba91b4ebba91b4ebba91b4e79d7e145eb67f0d186bf9b1fbba91b4e8a91b7a8"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/speedtree_le.bin",
+    "Hashes": "f173acf6f173acf6f173acf6f173acf64038217eb0c9f7bd0f15bbcaf173acf6f173acf694f85910"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/empty_mesh.bin",
+    "Hashes": "0fb2f7cd15285d5a7efafbfca109324e0fb2f7cd7ee18dc615285d5a0fb2f7cd0fb2f7cd42a7e2e4"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "NR",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/2001A_le.bin",
+    "Hashes": "f789577cf789577cf789577cf789577cf789577ccf23f024946519bcd6a6f0f7f789577c7d47bbff"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "NR",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/20021_le.bin",
+    "Hashes": "e83d85d74555a0cce83d85d7e83d85d7e83d85d7d106cc3f013b39b41ab2cffee83d85d7f2cf4a66"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/20009_le.bin",
+    "Hashes": "7c433d637c433d637c433d637c433d637c433d637c433d6348d9b0b27c433d637c433d63825c5900"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/2000D_le.bin",
+    "Hashes": "625191e3625191e3625191e3625191e3625191e3625191e348d9b0b2625191e3625191e33a8a2e55"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/indices32_2000D.bin",
+    "Hashes": "a2a1cce9a2a1cce9a2a1cce9a2a1cce9b3c9f48e81f242d7f84bf5e3a2a1cce9a2a1cce908593bf0"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/uneven_2000C_le.bin",
+    "Hashes": "4ab09b344ab09b344ab09b344ab09b344ab09b3489fffe3209147fe34ab09b344ab09b34f69ef656"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/larger.bin",
+    "Hashes": "43d39e169a10dcfe43d39e1643d39e1643d39e1643d39e166ee9723143d39e1643d39e16e2c4969d"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/edge.bin",
+    "Hashes": "e917fb8ce917fb8ce917fb8ce917fb8ce917fb8ce917fb8ce917fb8ce917fb8ce917fb8ce917fb8c"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS2",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/20009_le.bin",
+    "Hashes": "6eb1ac806eb1ac806eb1ac806eb1ac806eb1ac80d520ac7eda0c0fb06eb1ac806eb1ac803b99b9f9"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS2",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/2000D_le.bin",
+    "Hashes": "6fcdfa006fcdfa006fcdfa006fcdfa006fcdfa005a292886da0c0fb06fcdfa006fcdfa00bb40bd2d"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS2",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/indices32_2000D.bin",
+    "Hashes": "e447763ce447763ce447763ce447763c46e7617453466f49f84bf5e3e447763ce447763cc48175c8"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS2S",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/20009_le.bin",
+    "Hashes": "7a0667f07a0667f07a0667f07a0667f07a0667f01efa2463da0c0fb07a0667f07a0667f03b99b9f9"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS2S",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/smaller.bin",
+    "Hashes": "03b114a18d239c9303b114a103b114a103b114a133990bc26ee9723103b114a103b114a1f3650470"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS2S",
+    "As": "a.flver",
+    "File": "sb-assets/flver2/indices32_2000D.bin",
+    "Hashes": "982efa0e982efa0e982efa0e982efa0e04b07769f1c06a89f84bf5e3982efa0e982efa0ec48175c8"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/types_ER_0.flver",
+    "Hashes": "29ca95c0c4dd5a0d29ca95c03ba1a7ef4fe991d829ca95c0019f5c388d9b38d7d019154441e6e8dc"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/types_ER_18.flver",
+    "Hashes": "535e24c4c4dd5a0d535e24c477eb48e8e7eaa7af535e24c4019f5c388d9b38d7cd1a163a41e6e8dc"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS2",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/types_DS2_0.flver",
+    "Hashes": "02a5bd6c898604a102a5bd6c2a373f761ca6ad0802a5bd6c29f6c1d202a5bd6c34a2cbd37f4336b4"
+  },
+  {
+    "Reader": "FlverGameReader",
+    "Game": "DS2",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/types_DS2_18.flver",
+    "Hashes": "ddffccb2898604a1ddffccb2ff10709b5d70dca1ddffccb229f6c1d2ddffccb27d1de7cb7f4336b4"
+  }
+]
