@@ -1,0 +1,12 @@
+States = 1
+State 0/Exits = 6
+State 0/Exit 0 = (StateTime[-1] != Unknown[-2]) -> 0
+State 0/Exit 1 = (StateTime[-1] == 1.9668126106262207) -> end
+State 0/Exit 2 = (13.785017013549805 <= StateTime[-1]) -> 2
+State 0/Exit 3 = (Unknown[-2] == Unknown[-2]) -> 2
+State 0/Exit 4 = (External[10008] != 7.897891998291016) -> 0
+State 0/Exit 5 = (StateTime[-1] <= StateTime[-1]) -> 0
+State 0/Actions = 
+Root/Type = Root 2000
+Root/Actions = 
+Root/Children = 0
