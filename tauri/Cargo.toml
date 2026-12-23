@@ -22,6 +22,7 @@ sb-io = { path = "crates/sb-io" }
 sb-mapfiles = { path = "crates/sb-mapfiles" }
 sb-msb = { path = "crates/sb-msb" }
 sb-params = { path = "crates/sb-params" }
+sb-process = { path = "crates/sb-process" }
 sb-project = { path = "crates/sb-project" }
 sb-scripts = { path = "crates/sb-scripts" }
 sb-servers = { path = "crates/sb-servers" }
