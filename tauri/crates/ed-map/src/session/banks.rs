@@ -19,7 +19,8 @@ pub type Publish = Box<dyn FnOnce(&mut Project, DocId) -> Result<()> + Send>;
 /// Writes the files that belong to an MSB. It runs without the lock of the project.
 pub type WriteWithMsb = Box<dyn FnOnce(&SaveFiles) -> Result<()> + Send>;
 
-/// Reads and writes one kind of file beside the MSB. Registered with `r.service::<dyn MapBank>(Arc::new(..))`.
+/// Reads and writes one kind of file beside the MSB. Registered with `r.service::<dyn MapBank>(Arc::new(..))`, one for
+/// each kind.
 ///
 /// A file that is missing or damaged isn't an error of the bank: it logs it and goes on with the others. When a method
 /// fails or panics all the same, that is logged and the map loads without the bank.

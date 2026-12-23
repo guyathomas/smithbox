@@ -10,6 +10,7 @@ mod edit;
 mod editor;
 mod entity;
 mod kinds;
+mod lights;
 mod loading;
 mod navigate;
 mod nested;
@@ -158,7 +159,12 @@ impl MapSession {
     /// Adds a file to an open map, and gives its document.
     pub fn open_file(project: &mut Project, map: DocId, file: NewFile) -> Result<DocId> {
         project.parts.get::<Self>()?.map(map)?;
-        let doc = project.open_doc(DocKey::new(EDITOR, file.path.as_str()), UnsavedRule::default())?;
+        // Dark Souls II has files of several kinds in one binder, and each is saved by itself
+        let name = match file.path.has_extension(".gibhd") {
+            true => format!("{} ({:?})", file.path, file.kind),
+            false => file.path.to_string(),
+        };
+        let doc = project.open_doc(DocKey::new(EDITOR, name), UnsavedRule::default())?;
         // Taken out, because the ids for its objects come from the project
         let mut session = std::mem::take(project.parts.get_mut::<Self>()?);
         if let Some(open) = session.maps.iter_mut().find(|other| other.id == map) {

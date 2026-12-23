@@ -9,7 +9,7 @@ use std::sync::Arc;
 use ed_map::session::*;
 use ed_param::bank::ParamBanks;
 use parking_lot::{Condvar, Mutex};
-use sb_containers::{dcx, ReadOptions};
+use sb_containers::{dcx, Bxf4, ReadOptions};
 use sb_contract::list::SelectMode;
 use sb_contract::services::OpenMaps;
 use sb_contract::*;
@@ -180,14 +180,14 @@ impl MapBank for TestBank {
     fn read(&self, _: &TaskContext, source: &MapSource) -> Result<Option<Publish>> {
         let (kind, map) = (self.kind, source.map.name.clone());
         self.gate.note(format!("read {kind:?} {map}"));
-        if kind == FileKind::BTL {
+        if kind == FileKind::AIP {
             self.gate.wait(&map);
             if self.gate.is(&map, Broken::Read) {
                 return Err(AppError::invalid("the file is damaged"));
             }
             assert!(!self.gate.is(&map, Broken::ReadPanics), "told to panic");
         }
-        let is_broken = kind == FileKind::BTL && self.gate.is(&map, Broken::Publish);
+        let is_broken = kind == FileKind::AIP && self.gate.is(&map, Broken::Publish);
         Ok(Some(Box::new(move |project, doc| {
             if is_broken {
                 return Err(AppError::invalid("nothing to show"));
@@ -267,6 +267,11 @@ struct World {
 impl World {
     /// A project with these maps, and the Map Editor loaded. The banks are registered in the wrong order.
     fn new(game: ProjectType, maps: &[(&str, &[u8])], banks: &[FileKind]) -> Self {
+        let files: Vec<_> = maps.iter().map(|(name, data)| (map_path(game, name), data.to_vec())).collect();
+        Self::with_files(game, &files, banks)
+    }
+
+    fn with_files(game: ProjectType, files: &[(String, Vec<u8>)], banks: &[FileKind]) -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         sb_core::app_host::log::init();
         let name = format!("ed-map-session-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
@@ -274,8 +279,8 @@ impl World {
         for part in ["game", "project"] {
             fs::create_dir_all(folder.join(part)).unwrap();
         }
-        for (name, data) in maps {
-            let file = folder.join("project").join(map_path(game, name));
+        for (path, data) in files {
+            let file = folder.join("project").join(path.trim_start_matches('/'));
             fs::create_dir_all(file.parent().unwrap()).unwrap();
             fs::write(file, data).unwrap();
         }
@@ -316,7 +321,7 @@ impl World {
     /// Three small maps of Elden Ring, with lights that can be held up.
     fn small() -> Self {
         let map = small_map();
-        Self::new(ProjectType::ER, &[A, B, C].map(|name| (name, map.as_slice())), &[FileKind::BTL])
+        Self::new(ProjectType::ER, &[A, B, C].map(|name| (name, map.as_slice())), &[FileKind::AIP])
     }
 
     fn cx(&self) -> TaskContext {
@@ -868,7 +873,7 @@ fn a_list_of_maps_starts_with_the_preferred_one() {
 fn a_map_that_fails_does_not_stop_the_others() {
     let small = small_map();
     let maps: [(&str, &[u8]); 3] = [(A, b"not a map"), (B, &small), (C, &small)];
-    let world = World::new(ProjectType::ER, &maps, &[FileKind::BTL]);
+    let world = World::new(ProjectType::ER, &maps, &[FileKind::AIP]);
     world.gate.hold(&[A]);
     let error = world.try_edit(|project| load_map(project, 0, "m99_99_99_99", LoadOptions::default())).unwrap_err();
     assert_eq!(error.code, ErrorCode::NotFound);
@@ -939,7 +944,7 @@ fn a_load_that_is_cancelled_is_over() {
     let names: Vec<_> = (0..=limit).map(|index| format!("m40_{index:02}_00_00")).collect();
     let map = small_map();
     let maps: Vec<_> = names.iter().map(|name| (name.as_str(), map.as_slice())).collect();
-    let world = World::new(ProjectType::ER, &maps, &[FileKind::BTL]);
+    let world = World::new(ProjectType::ER, &maps, &[FileKind::AIP]);
     world.gate.hold(&names.iter().map(String::as_str).collect::<Vec<_>>());
     for name in &names {
         world.edit(|project| load_map(project, 0, name, LoadOptions { select: false, at_once: true }));
@@ -1028,15 +1033,15 @@ fn regions_with_the_same_id_are_in_the_log() {
 
 #[test]
 fn banks_take_part_in_the_order_of_their_files() {
-    let kinds = [FileKind::MSB, FileKind::NVA, FileKind::BTL, FileKind::Collision];
+    let kinds = [FileKind::MSB, FileKind::NVA, FileKind::AIP, FileKind::Collision];
     let world = World::new(ProjectType::ER, &[(A, &small_map())], &kinds);
     let doc = world.open(A);
     let done = || std::mem::take(&mut *world.gate.done.lock());
-    assert_eq!(done(), ["BTL", "NVA", "Collision", "MSB"].map(|kind| format!("read {kind} {A}")));
+    assert_eq!(done(), ["AIP", "NVA", "Collision", "MSB"].map(|kind| format!("read {kind} {A}")));
     let files: Vec<_> = world.map(A, |map| map.files().iter().map(|file| (file.kind, file.doc)).collect());
     assert_eq!(
         files.iter().map(|(kind, _)| *kind).collect::<Vec<_>>(),
-        [FileKind::BTL, FileKind::NVA, FileKind::Collision]
+        [FileKind::AIP, FileKind::NVA, FileKind::Collision]
     );
 
     // Only what is unsaved is written
@@ -1044,10 +1049,10 @@ fn banks_take_part_in_the_order_of_their_files() {
     world.edit(|project| project.execute(history(0), Set::text(light, "Name", "lamp")));
     assert_eq!((world.is_unsaved(doc), world.is_unsaved(files[0].1)), (false, true));
     let names = |world: &World| world.read(|project| world.editor().unsaved(project)).into_iter().map(|file| file.name);
-    assert_eq!(names(&world).collect::<Vec<_>>(), [format!("/other/{A}.BTL")]);
+    assert_eq!(names(&world).collect::<Vec<_>>(), [format!("/other/{A}.AIP")]);
     let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
-    assert_eq!(report.saved, ["BTL"]);
-    assert_eq!(done(), ["save BTL", "saved BTL"].map(|text| format!("{text} {A}")));
+    assert_eq!(report.saved, ["AIP"]);
+    assert_eq!(done(), ["save AIP", "saved AIP"].map(|text| format!("{text} {A}")));
     assert_eq!(names(&world).count(), 0);
 
     // All of them, with the MSB and what belongs to it last. What was unsaved is in the log
@@ -1057,8 +1062,8 @@ fn banks_take_part_in_the_order_of_their_files() {
     });
     world.settings(|settings| settings.MapEditor_Allow_Unmodified_Save = true);
     let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
-    assert_eq!(report.saved, ["BTL", "NVA", "Collision", A]);
-    let text = ["save BTL", "save NVA", "save Collision", "write with", "saved BTL", "saved NVA", "saved Collision"];
+    assert_eq!(report.saved, ["AIP", "NVA", "Collision", A]);
+    let text = ["save AIP", "save NVA", "save Collision", "write with", "saved AIP", "saved NVA", "saved Collision"];
     assert_eq!(
         done(),
         text.map(|text| if text == "write with" { format!("{text} {A}: true") } else { format!("{text} {A}") })
@@ -1066,17 +1071,17 @@ fn banks_take_part_in_the_order_of_their_files() {
     assert_eq!(fs::read(world.folder.join(format!("project/other/{A}.MSB"))).unwrap(), b"generators");
 
     world.call("map/unload", json!({ "maps": [A], "answer": null })).unwrap();
-    assert_eq!(done(), ["BTL", "NVA", "Collision", "MSB"].map(|kind| format!("unload {kind} {}", doc.0)));
+    assert_eq!(done(), ["AIP", "NVA", "Collision", "MSB"].map(|kind| format!("unload {kind} {}", doc.0)));
 }
 
 #[test]
 fn a_bank_that_cannot_save_leaves_its_file_unsaved() {
-    let world = World::new(ProjectType::ER, &[(A, &small_map())], &[FileKind::BTL]);
+    let world = World::new(ProjectType::ER, &[(A, &small_map())], &[FileKind::AIP]);
     let doc = world.open(A);
     let light = world.map(A, |map| map.objects()[6]);
     world.edit(|project| project.execute(history(0), Set::text(light, "Name", "lamp")));
     world.rename(A, "first", "renamed");
-    let btl = world.map(A, |map| map.files()[0].doc);
+    let file = world.map(A, |map| map.files()[0].doc);
     for broken in [Broken::Prepare, Broken::Write] {
         world.gate.broken.lock().insert(A.to_owned(), broken);
         world.edit(|project| {
@@ -1085,7 +1090,7 @@ fn a_bank_that_cannot_save_leaves_its_file_unsaved() {
         });
         let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
         assert_eq!((report.saved.as_slice(), report.failed.len()), (&[A.to_owned()][..], 1), "{broken:?}");
-        assert_eq!((world.is_unsaved(doc), world.is_unsaved(btl)), (false, true), "{broken:?}");
+        assert_eq!((world.is_unsaved(doc), world.is_unsaved(file)), (false, true), "{broken:?}");
         // Only the MSB marks the map in the list
         assert_eq!(world.save_error(A), None);
     }
@@ -1133,7 +1138,7 @@ fn a_save_writes_what_is_unsaved() {
     world.settings(|settings| settings.MapEditor_Allow_Unmodified_Save = true);
     let report = world.call("map/save", json!({ "maps": [C, B, A] })).unwrap();
     // Each with its lights, in the order of the list of files
-    assert_eq!(report["saved"], json!(["BTL", A, "BTL", B]));
+    assert_eq!(report["saved"], json!(["AIP", A, "AIP", B]));
 }
 
 #[test]
@@ -1289,6 +1294,223 @@ fn everything_open_is_unsaved_after_a_fault() {
     assert_eq!(unsaved.iter().filter(|file| file.name == A).count(), 1);
 }
 
+// ---- Lights ----
+
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct LightCase {
+    #[serde(deserialize_with = "game")]
+    game: ProjectType,
+    name: String,
+    nodes: Vec<LightNode>,
+    files: Vec<String>,
+    /// Without their folders.
+    written: Vec<String>,
+}
+
+#[derive(Debug, PartialEq, Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct LightNode {
+    name: String,
+    is_under_offset: bool,
+    lights: Vec<String>,
+    /// Among all objects of the map.
+    places: Vec<usize>,
+}
+
+fn light_cases() -> Vec<LightCase> {
+    serde_json::from_slice(&fs::read(fixture("lights.json")).unwrap()).unwrap()
+}
+
+/// A file with lights as the C# had it. Of a binder the header, and then the data.
+fn light_file(case: &LightCase, path: &str, state: &str) -> Vec<(String, Vec<u8>)> {
+    let read = |path: &str| {
+        let (name, extension) = path.rsplit('/').next().unwrap().split_once('.').unwrap();
+        let data = fs::read(fixture(&format!("lights/{}_{name}_{state}.{extension}", case.name))).unwrap();
+        (path.to_owned(), data)
+    };
+    let data = path.ends_with(".gibhd").then(|| read(&path.replace(".gibhd", ".gibdt")));
+    [read(path)].into_iter().chain(data).collect()
+}
+
+/// A project with the map and its lights, which is open.
+fn world_with_lights(case: &LightCase, change: impl FnOnce(&mut Vec<(String, Vec<u8>)>)) -> World {
+    let mut files: Vec<_> = case.files.iter().flat_map(|path| light_file(case, path, "original")).collect();
+    files.push((map_path(case.game, MAP), original(&case.name)));
+    change(&mut files);
+    let world = World::with_files(case.game, &files, &[]);
+    world.edit(|project| {
+        project.parts.insert(ParamBanks::default());
+        Ok(())
+    });
+    world.open(MAP);
+    world
+}
+
+/// Does with the lights of the first file what the C# did: changes one, takes one out and puts a copy in.
+fn edit_lights(world: &World) -> DocId {
+    let (map, file) = world.map(MAP, |map| (map.id(), map.files()[0].clone()));
+    world.edit(|project| {
+        let new = project.new_id();
+        let mut map = project.parts.get_mut::<MapSession>()?.edit(map)?;
+        let node = file.node.unwrap();
+        let lights = map.map().entity(node)?.children().to_vec();
+        for (field, value) in [
+            ("Name", Value::String("edited".into())),
+            ("Radius", Value::F32(12.5)),
+            ("Position", Value::Vector3(Vector3 { x: 1.0, y: -2.0, z: 0.1 })),
+        ] {
+            map.set(lights[1], &field.parse()?, value)?;
+        }
+        map.remove(&[lights[2]])?;
+        let (kind, data) = (EntityKind::Light, map.map().entity(lights[0])?.data().clone());
+        let index = map.map().index_of(lights[1])?;
+        map.insert(vec![Placed { id: new, index, parent: node, child_index: 1, kind, data }])?;
+        map.set(new, &"Name".parse()?, Value::String("copy".into()))?;
+        project.mark_unsaved(file.doc);
+        Ok(())
+    });
+    file.doc
+}
+
+/// What is in a file with lights, apart from how it was compressed.
+fn light_contents(files: &[(String, Vec<u8>)]) -> impl PartialEq + std::fmt::Debug {
+    let unpacked = |data: &[u8]| dcx::decompress(data).unwrap();
+    match files {
+        [(_, header), (_, data)] => {
+            let mut binder = Bxf4::read(header, data).unwrap();
+            let (lights, compression) = unpacked(&std::mem::take(&mut binder.files[1].bytes));
+            (lights, compression, Some(binder))
+        }
+        [(_, data)] => {
+            let (lights, compression) = unpacked(data);
+            (lights, compression, None)
+        }
+        _ => panic!("{} files", files.len()),
+    }
+}
+
+#[test]
+fn lights_are_those_of_the_reference() {
+    let cases = light_cases();
+    assert_eq!(cases.len(), 5);
+    for case in cases {
+        let name = &case.name;
+        let world = world_with_lights(&case, |_| ());
+        let nodes = |map: &OpenMap| {
+            let node = |file: &OpenFile| {
+                let node = map.entity(file.node.unwrap()).unwrap();
+                let lights = node.children().iter();
+                assert!(lights.clone().all(|id| map.entity(*id).unwrap().kind() == EntityKind::Light));
+                LightNode {
+                    name: map.name_of(file.node.unwrap()).into_owned(),
+                    is_under_offset: node.parent() == Some(map.offset()),
+                    lights: lights.clone().map(|id| map.name_of(*id).into_owned()).collect(),
+                    places: lights.map(|id| map.index_of(*id).unwrap()).collect(),
+                }
+            };
+            map.files().iter().map(node).collect::<Vec<_>>()
+        };
+        assert_eq!(world.map(MAP, nodes), case.nodes, "{name}");
+
+        let on_disk = |path: &str| -> Vec<(String, Vec<u8>)> {
+            let files = light_file(&case, path, "original").into_iter().map(|(path, _)| path);
+            files.map(|path| (path.clone(), fs::read(world.folder.join(format!("project{path}"))).unwrap())).collect()
+        };
+        let times = || {
+            let files: Vec<_> = case.files.iter().flat_map(|path| on_disk(path)).map(|(path, _)| path).collect();
+            let time = |path: &String| fs::metadata(world.folder.join(format!("project{path}"))).unwrap().modified();
+            files.iter().map(|path| (path.clone(), time(path).unwrap())).collect::<Vec<_>>()
+        };
+        let before = times();
+        let save = || world.call("map/save", json!({ "maps": [MAP] })).unwrap();
+        // Without an edit nothing is written, although the user wants every file to be saved
+        world.settings(|settings| settings.MapEditor_Allow_Unmodified_Save = true);
+        let report = save();
+        assert!(report["saved"].as_array().unwrap().len() >= case.nodes.len(), "{name}: {report}");
+        assert_eq!(times(), before, "{name}");
+        world.settings(|settings| settings.MapEditor_Allow_Unmodified_Save = false);
+
+        let doc = edit_lights(&world);
+        let shown = if name == "ds2s" { format!("{} (BTL)", case.files[0]) } else { case.files[0].clone() };
+        let unsaved = world.read(|project| world.editor().unsaved(project));
+        assert_eq!(unsaved.iter().map(|file| (&file.name, file.doc)).collect::<Vec<_>>(), [(&shown, Some(doc))]);
+        assert_eq!(save(), json!({ "saved": [shown], "failed": [], "warnings": [] }), "{name}");
+        assert!(!world.is_unsaved(doc), "{name}");
+        let expected = light_file(&case, &case.files[0], "edited");
+        assert_eq!(light_contents(&on_disk(&case.files[0])), light_contents(&expected), "{name}");
+        let mut written: Vec<_> = times().into_iter().zip(before).filter(|(new, old)| new != old).collect();
+        written.sort();
+        let written = written.iter().map(|((path, _), _)| path.rsplit('/').next().unwrap());
+        assert_eq!(written.collect::<Vec<_>>(), case.written, "{name}");
+        assert!(logged(&format!("Saved map BTL file: {}", case.files[0])) > 0, "{name}");
+    }
+}
+
+#[test]
+fn lights_that_cannot_be_read_are_left_out() {
+    let cases = light_cases();
+    let case = |name: &str| cases.iter().find(|case| case.name == name).unwrap();
+    // The others of the map are there
+    let damaged = |files: &mut Vec<(String, Vec<u8>)>| files[0].1 = b"not lights".to_vec();
+    let world = world_with_lights(case("er"), damaged);
+    let names = |world: &World| world.map(MAP, |map| map.files().iter().map(|file| file.path.to_string()).collect());
+    let expected: Vec<String> = vec![case("er").files[1].clone()];
+    assert_eq!(names(&world), expected);
+    assert!(logged(&format!("Failed to read BTL file: {}", case("er").files[0])) > 0);
+
+    // The binder of Dark Souls II without its data, with a damaged header, and without lights
+    let path = &case("ds2s").files[0];
+    let no_lights = Bxf4::default().write().unwrap();
+    let none: Vec<String> = Vec::new();
+    for (change, message) in [
+        (Box::new(|files: &mut Vec<_>| drop(files.remove(1))) as Box<dyn Fn(&mut Vec<(String, Vec<u8>)>)>, "find GI"),
+        (Box::new(damaged), "read GI"),
+        (Box::new(move |files| (files[0].1, files[1].1) = no_lights.clone()), "find light.btl.dcx"),
+    ] {
+        let message = format!("Failed to {message} file: {path}");
+        let before = logged(&message);
+        let world = world_with_lights(case("ds2s"), change);
+        assert_eq!((names(&world), logged(&message) - before), (none.clone(), 1), "{message}");
+    }
+}
+
+#[test]
+fn lights_that_cannot_be_saved_stay_unsaved() {
+    let case = light_cases().into_iter().find(|case| case.name == "ds3").unwrap();
+    let world = world_with_lights(&case, |_| ());
+    let doc = edit_lights(&world);
+    let file = world.folder.join(format!("project{}", case.files[0]));
+    let save = |reason: &str| {
+        let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
+        let error = &report.failed[0].error;
+        assert_eq!((report.saved.len(), report.failed.len(), world.is_unsaved(doc)), (0, 1, true));
+        assert_eq!(error.message, format!("Failed to save map BTL file: {}", case.files[0]));
+        assert!(error.details.as_ref().unwrap().contains(reason), "{error:?}");
+    };
+    // The file is read again for the save
+    let original = fs::read(&file).unwrap();
+    fs::write(&file, b"not lights").unwrap();
+    save("Failed to read BTL file");
+    assert_eq!(fs::read(&file).unwrap(), b"not lights");
+    fs::write(&file, &original).unwrap();
+
+    // Something else came among the lights
+    let node = world.map(MAP, |map| map.files()[0].node.unwrap());
+    let other = world.edit(|project| {
+        let id = project.new_id();
+        let data = EntityData::object(Node { name: "a node".into(), ..Node::default() });
+        let mut map = project.parts.get_mut::<MapSession>()?.edit_map_of(node)?;
+        map.insert(vec![Placed { id, index: 0, parent: node, child_index: 0, kind: EntityKind::Light, data }])?;
+        Ok(id)
+    });
+    save("a node is not a BTL Light");
+    assert!(fs::read(&file).unwrap() == original);
+    world.edit(|project| project.parts.get_mut::<MapSession>()?.edit_map_of(other)?.remove(&[other]));
+    world.editor().save(&world.cx(), SaveScope::All).unwrap();
+    assert!(!world.is_unsaved(doc));
+}
+
 // ---- Unloading ----
 
 fn unload(world: &World, maps: &[&str], answer: Option<&str>) -> Result<serde_json::Value> {
@@ -1326,7 +1548,7 @@ fn unloading_asks_about_what_is_unsaved() {
     assert_eq!(world.states(0), "");
     let saved = read_map(ProjectType::ER, &world.written(ProjectType::ER, A));
     assert!(sb_maps::read::entries(saved.regions()).any(|entry| entry.name() == "renamed"));
-    assert!(world.folder.join(format!("project/other/{B}.BTL")).exists());
+    assert!(world.folder.join(format!("project/other/{B}.AIP")).exists());
     // Nothing to ask about
     assert_eq!(unload(&world, &[A, "nothing"], None).unwrap(), done());
 }

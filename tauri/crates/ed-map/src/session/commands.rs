@@ -10,12 +10,13 @@ use sb_project::project_model::ProjectModel;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
+use super::lights::LightBank;
 use super::loading::{self, load_map, load_maps, LoadOptions, MapLoads};
 use super::saving::{save_maps, SaveError};
 use super::selection::select;
 use super::services::Snapshots;
 use super::unloading::{close_view, unload_all, unload_maps, UnsavedAnswer};
-use super::{editor::MapEditor, MapSession, MapViews, OpenMap};
+use super::{editor::MapEditor, MapBank, MapSession, MapViews, OpenMap};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
 pub enum MapState {
@@ -130,6 +131,7 @@ struct SelectArgs {
 pub(super) fn register(r: &mut Registry) {
     r.editor(Arc::new(MapEditor));
     r.service::<dyn OpenMaps>(Arc::new(Snapshots));
+    r.service::<dyn MapBank>(Arc::new(LightBank));
 
     r.query("map/maps", |project, args: InView| map_items(project, args.view));
     r.query("map/load-progress", |project, args: InView| {

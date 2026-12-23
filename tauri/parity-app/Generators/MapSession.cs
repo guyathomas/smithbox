@@ -1,3 +1,4 @@
+using Andre.IO.VFS;
 using Microsoft.Extensions.Logging.Abstractions;
 using SoulsFormats;
 using StudioCore;
@@ -61,6 +62,7 @@ public sealed class MapSession : IFixtureGenerator
             return new { Game = game.Type.ToString(), game.Name, Objects = Objects(Load(game.Type, original)), Edits = edits };
         }).ToArray());
         fixtures.Json("session/offsets.json", Offsets());
+        fixtures.Json("session/lights.json", LightGames.Select(game => Lights(fixtures, game, File.ReadAllBytes(Path.Join(maps, $"{game.Name}_original.msb.dcx")))).ToArray());
     }
 
     private static MapContainer NewContainer(ProjectType game)
@@ -209,5 +211,114 @@ public sealed class MapSession : IFixtureGenerator
             Case(ProjectType.SDT, new MSBS(), y => new MSBS.Event.MapOffset { RotationY = y }, "Position"),
             Case(ProjectType.AC6, new MSB_AC6(), y => new MSB_AC6.Event.MapOffset { Rotation = y }, "Translation"),
         };
+    }
+
+    ///------------------------------------------------------------
+    /// Lights
+    ///------------------------------------------------------------
+    /// <summary>With the version and size of the lights that the game has.</summary>
+    private static readonly (ProjectType Type, string Name, int Version, int Size)[] LightGames =
+    [
+        (ProjectType.DS2S, "ds2s", 2, 0xC0), (ProjectType.BB, "bb", 5, 0xC0), (ProjectType.DS3, "ds3", 6, 0xC8),
+        (ProjectType.ER, "er", 18, 0xE8), (ProjectType.AC6, "ac6", 18, 0xE8),
+    ];
+
+    /// <summary>MapUniverse.LoadLights, edits to the lights of the first file, and SaveBTL. Two files are of the map and one isn't.</summary>
+    private static object Lights(Fixtures fixtures, (ProjectType Type, string Name, int Version, int Size) game, byte[] file)
+    {
+        var folder = Directory.CreateTempSubdirectory("smithbox-map-session-").FullName;
+        try
+        {
+            var files = new RealVirtualFileSystem(folder, false);
+            var isDs2 = game.Type is ProjectType.DS2S;
+            var entries = new HashSet<FileDictionaryEntry>();
+            foreach (var name in isDs2 ? ["g24_01_00_00", "g24_02_00_00"] : new[] { $"{MapName}_0000", $"{MapName}_0001", "m24_02_00_00_0000" })
+            {
+                var path = isDs2 ? $"/model/map/{name}.gibhd" : $"/map/{MapName}/{name}.btl.dcx";
+                var lights = new BTL { Version = game.Version, LightSize = game.Size, LongOffsets = game.Size != 0xC0, Compression = DCX.Type.DCX_DFLT_10000_44_9 };
+                lights.Lights.AddRange(Enumerable.Range(0, 4).Select(index => NewLight($"{name[^4..]} {index}", index)));
+                WriteLights(files, path, lights.Write());
+                entries.Add(new() { Path = path, Filename = name, Extension = isDs2 ? "gibhd" : "btl", Folder = Path.GetDirectoryName(path).Replace('\\', '/') });
+            }
+            foreach (var entry in entries)
+                KeepLights(fixtures, files, entry, $"{game.Name}_{entry.Filename}_original");
+
+            var map = Load(game.Type, file);
+            var view = map.OwnerView;
+            var project = view.Project;
+            project.VFS = new ProjectVFS(project) { FS = files, ProjectFS = files };
+            project.Locator = new ProjectFileLocator(project);
+            (isDs2 ? project.Locator.DS2_LightFiles : project.Locator.LightFiles).Entries = entries;
+            project.Handler = (ProjectEditorHandler)RuntimeHelpers.GetUninitializedObject(typeof(ProjectEditorHandler));
+            project.Handler.MapData = (MapData)RuntimeHelpers.GetUninitializedObject(typeof(MapData));
+            project.Handler.MapData.PrimaryBank = new MapBank("Primary", project, files);
+            var universe = (MapUniverse)RuntimeHelpers.GetUninitializedObject(typeof(MapUniverse));
+            (universe.View, universe.Project) = (view, project);
+
+            universe.LoadLights(map);
+            var nodes = map.BTLParents.Select(node => new
+            {
+                Name = (string)node.WrappedObject,
+                IsUnderOffset = node.Parent == map.MapOffsetNode,
+                Lights = node.Children.Select(light => ((BTL.Light)light.WrappedObject).Name).ToArray(),
+                Places = node.Children.Select(light => map.Objects.IndexOf(light)).ToArray(),
+            }).ToArray();
+
+            // Nothing is written without an edit
+            var written = new List<string>();
+            files.FileWritten += path => written.Add(path);
+            if (!universe.SaveBTL(view, map) || written.Count > 0)
+                throw new InvalidDataException("Lights were written without an edit");
+
+            var children = map.BTLParents[0].Children;
+            var edited = (BTL.Light)children[1].WrappedObject;
+            (edited.Name, edited.Radius, edited.Position) = ("edited", 12.5f, new Vector3(1, -2, 0.1f));
+            var copy = ((BTL.Light)children[0].WrappedObject).Clone();
+            copy.Name = "copy";
+            map.BTLParents[0].RemoveChild(children[2]);
+            map.BTLParents[0].AddChild(new MsbEntity(null, map, copy, MsbEntityType.Light), 1);
+            if (!universe.SaveBTL(view, map))
+                throw new InvalidDataException("The lights weren't saved");
+            var first = entries.First();
+            KeepLights(fixtures, files, first, $"{game.Name}_{first.Filename}_edited");
+            return new
+            {
+                Game = game.Type.ToString(), game.Name, Nodes = nodes,
+                Files = entries.Select(entry => entry.Path), Written = written.Select(path => Path.GetFileName(path)).Distinct().Order(StringComparer.Ordinal),
+            };
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
+    private static BTL.Light NewLight(string name, int index) => new()
+    {
+        Name = name, Type = (BTL.LightType)(index % 3), Position = new(index, 0.5f * index, -index), Rotation = new(0, index, 0), Radius = 5 + index,
+        DiffusePower = 0.3f * index, CastShadows = index == 1, EventID = 100 + index, UniqueIdTime = 1, UniqueIdPart1 = 2, UniqueIdPart2 = 3, UniqueIdPart3 = (uint)index,
+    };
+
+    /// <summary>In Dark Souls II between other files, which stay as they are.</summary>
+    private static void WriteLights(VirtualFileSystem files, string path, byte[] lights)
+    {
+        if (!path.EndsWith(".gibhd"))
+        {
+            files.WriteFile(path, lights);
+            return;
+        }
+        var binder = new BXF4 { Version = "07D7R6" };
+        foreach (var (name, data) in new[] { ("atlas.btab.dcx", new byte[] { 1, 2, 3 }), ("light.btl.dcx", lights), ("probe.btpb.dcx", new byte[] { 4 }) })
+            binder.Files.Add(new BinderFile(SoulsFormats.Binder.FileFlags.Flag1, binder.Files.Count, $@"N:\FRPG2\{name}", data));
+        binder.Write(out byte[] header, out byte[] contents);
+        files.WriteFile(path, header);
+        files.WriteFile(path.Replace(".gibhd", ".gibdt"), contents);
+    }
+
+    private static void KeepLights(Fixtures fixtures, VirtualFileSystem files, FileDictionaryEntry entry, string name)
+    {
+        fixtures.Bytes($"session/lights/{name}.{(entry.Extension == "gibhd" ? "gibhd" : "btl.dcx")}", files.ReadFile(entry.Path).Value.Span);
+        if (entry.Extension == "gibhd")
+            fixtures.Bytes($"session/lights/{name}.gibdt", files.ReadFile(entry.Path.Replace(".gibhd", ".gibdt")).Value.Span);
     }
 }
