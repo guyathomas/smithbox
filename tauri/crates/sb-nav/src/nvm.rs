@@ -4,6 +4,9 @@ use serde::{Deserialize, Serialize};
 
 const VERTICES_OFFSET: i32 = 0x80;
 
+/// The highest obstacle count of a triangle, which has 14 bits in the file.
+pub const MAX_OBSTACLES: i32 = 0x3FFF;
+
 /// A navmesh of DeS or DS1. The game finds it by its exact file name. Extension: .nvm
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Nvm {
@@ -32,7 +35,7 @@ pub struct Triangle {
     pub edge_index2: i32,
     /// The triangle at the edge from vertex 1 to 3, if any.
     pub edge_index3: i32,
-    /// Number of breakable objects on this triangle. Has 14 bits in the file, and more spill into the flags.
+    /// Number of breakable objects on this triangle, up to [`MAX_OBSTACLES`].
     pub obstacle_count: i32,
     /// A combination of the [`triangle_flags`].
     pub flags: u16,
@@ -124,6 +127,19 @@ impl SoulsFile for Nvm {
         Ok(Self { big_endian, vertices, triangles, root_box, entities, trailing_data: trailing_data(br, end)? })
     }
 
+    /// SoulsFormats writes a count that doesn't fit over the flags.
+    fn validate(&self) -> Result<()> {
+        for (i, triangle) in self.triangles.iter().enumerate() {
+            if !(0..=MAX_OBSTACLES).contains(&triangle.obstacle_count) {
+                return Err(Error::invalid_operation(format!(
+                    "Triangle {i} has {} obstacles, but {MAX_OBSTACLES} are the most it can have",
+                    triangle.obstacle_count
+                )));
+            }
+        }
+        Ok(())
+    }
+
     fn write_to(&self, bw: &mut Writer) -> Result<()> {
         bw.big_endian = self.big_endian;
         bw.write_i32s(&[1, len32(&self.vertices)?, VERTICES_OFFSET, len32(&self.triangles)?]);
@@ -181,7 +197,7 @@ impl Triangle {
                 "The lowest 2 bits of a triangle's flags are set: 0x{packed:08X}"
             )));
         }
-        triangle.obstacle_count = (packed >> 2) & 0x3FFF;
+        triangle.obstacle_count = (packed >> 2) & MAX_OBSTACLES;
         triangle.flags = (packed >> 16) as u16;
         Ok(triangle)
     }

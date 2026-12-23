@@ -63,14 +63,9 @@ pub struct Section<T> {
 }
 
 impl<T> Section<T> {
+    /// Has no default, as a file with navmeshes of version 1 couldn't be read again.
     pub fn new(version: i32) -> Self {
         Self { version, entries: Vec::new() }
-    }
-}
-
-impl<T> Default for Section<T> {
-    fn default() -> Self {
-        Self::new(1)
     }
 }
 
@@ -294,15 +289,15 @@ impl Default for Nva {
         Self {
             version: NvaVersion::EldenRing,
             navmeshes: Some(Section::new(4)),
-            face_datas: Some(Section::default()),
-            node_banks: Some(Section::default()),
-            entries3: Some(Section::default()),
-            connectors: Some(Section::default()),
-            level_connectors: Some(Section::default()),
-            entries9: Some(Section::default()),
-            entries10: Some(Section::default()),
-            entries11: Some(Section::default()),
-            entries13: Some(Section::default()),
+            face_datas: Some(Section::new(1)),
+            node_banks: Some(Section::new(1)),
+            entries3: Some(Section::new(1)),
+            connectors: Some(Section::new(1)),
+            level_connectors: Some(Section::new(1)),
+            entries9: Some(Section::new(1)),
+            entries10: Some(Section::new(1)),
+            entries11: Some(Section::new(1)),
+            entries13: Some(Section::new(1)),
             has_section12: true,
             ..Self::without_sections(NvaVersion::EldenRing)
         }

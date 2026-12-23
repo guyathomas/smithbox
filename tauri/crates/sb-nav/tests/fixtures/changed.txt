@@ -1,0 +1,142 @@
+>nva/DarkSouls3_2
+ArmoredCore6NavVolume unwritable
+OldBloodborne 99258558
+DarkSouls3 455AB60E
+Sekiro 9CBDEA3F
+ArmoredCore6 unwritable
+EldenRing DF54B3C2
+Duskbloods ADA3B42A
+short_ArmoredCore6NavVolume 2DC8AE8C
+short_OldBloodborne 25DCC935
+short_DarkSouls3 4B15AAFB
+short_Sekiro FF9ACEDE
+short_ArmoredCore6 D34DA445
+short_EldenRing E4A7BCA7
+short_Duskbloods 3F219A8C
+clear_gate_nodes EAB2EBCF
+insert_navmesh 2186D03E
+add_navmesh CF1C8B8D
+remove_connectors 39DCC2BF
+toggle_section12 F45E83ED
+>nva/ArmoredCore6_3
+ArmoredCore6NavVolume 2468C8F9
+OldBloodborne 5E540E41
+DarkSouls3 1D23C31C
+Sekiro 28C8A5D7
+ArmoredCore6 6044B040
+EldenRing BE1E0218
+Duskbloods B677E3C1
+short_ArmoredCore6NavVolume 2468C8F9
+short_OldBloodborne 5E540E41
+short_DarkSouls3 1D23C31C
+short_Sekiro 28C8A5D7
+short_ArmoredCore6 6044B040
+short_EldenRing BE1E0218
+short_Duskbloods B677E3C1
+clear_gate_nodes 97ABE342
+insert_navmesh E5C55E70
+add_navmesh 0CC511F3
+remove_connectors 0B12B5CD
+toggle_section12 6B42CB6E
+>nva/EldenRing_4
+ArmoredCore6NavVolume BAB0BC23
+OldBloodborne 59E8F926
+DarkSouls3 77D76DED
+Sekiro AA26FA5A
+ArmoredCore6 FB5912DE
+EldenRing 2D7B6F09
+Duskbloods FCE00C80
+short_ArmoredCore6NavVolume BAB0BC23
+short_OldBloodborne 59E8F926
+short_DarkSouls3 77D76DED
+short_Sekiro AA26FA5A
+short_ArmoredCore6 FB5912DE
+short_EldenRing 2D7B6F09
+short_Duskbloods FCE00C80
+clear_gate_nodes 753A3F45
+insert_navmesh A7E2F721
+add_navmesh 3C26E1CE
+remove_connectors 81EFB971
+toggle_section12 00108B30
+>nva/Sekiro_3
+ArmoredCore6NavVolume unwritable
+OldBloodborne unwritable
+DarkSouls3 unwritable
+Sekiro 69C16471
+ArmoredCore6 unwritable
+EldenRing unwritable
+Duskbloods CFF557B1
+short_ArmoredCore6NavVolume 4E9D20D4
+short_OldBloodborne 7116CEE0
+short_DarkSouls3 2F939589
+short_Sekiro C8D7151B
+short_ArmoredCore6 8C26ABF5
+short_EldenRing E66A9535
+short_Duskbloods E283998B
+clear_gate_nodes 5C8F9AD0
+insert_navmesh 18D8C8C6
+add_navmesh E18865F0
+remove_connectors 4C0B9BBA
+toggle_section12 036F327F
+>nva/Duskbloods_4
+ArmoredCore6NavVolume unwritable
+OldBloodborne unwritable
+DarkSouls3 unwritable
+Sekiro 977BD26B
+ArmoredCore6 unwritable
+EldenRing unwritable
+Duskbloods 00996304
+short_ArmoredCore6NavVolume 82CA82C8
+short_OldBloodborne D0531DFE
+short_DarkSouls3 E2B039E6
+short_Sekiro 54C4D3F0
+short_ArmoredCore6 F211CB45
+short_EldenRing EDA38A22
+short_Duskbloods 34D376DC
+clear_gate_nodes 7093C5E6
+insert_navmesh 3457E03F
+add_navmesh 2FB610A9
+remove_connectors 1D2F236D
+toggle_section12 00996304
+>nvc/3
+version_1 0E11563A
+remove_first D0BE3424
+add 61B8C280
+>nvm/le_trailing
+byte_order 81186E2B
+remove_entity 0C3C04C2
+clear_root AF3BD89E
+>mcp/le_trailing
+byte_order E2DB9C02
+add 036E3AD3
+remove_last 7586DFFF
+remove_used unwritable
+>mcg/le_trailing
+byte_order 209E281A
+add 15FB4C5A
+remove_last A9099ABB
+remove_used unwritable
+>nvm/be_trailing
+byte_order 6540438F
+remove_entity 993292C0
+clear_root E9237386
+>mcp/be_trailing
+byte_order D119F9A9
+add CB7475C4
+remove_last 856409F4
+remove_used unwritable
+>mcg/be_trailing
+byte_order FE97076E
+add 3AF287A6
+remove_last 1A7A2A30
+remove_used unwritable
+>ngp/Vanilla_be
+byte_order 8C57E1A3
+version 95A07E5F
+add_mesh E997543E
+swap_children E40373EC
+>ngp/Scholar_le
+byte_order A4B4BA2B
+version F1E3CD0F
+add_mesh 276FDB6C
+swap_children E5D77F3A

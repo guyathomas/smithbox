@@ -310,6 +310,20 @@ impl SoulsFile for Ngp {
         Ok(Self { big_endian, version, map_id, gates, gate_links, gate_edge_refs, mesh_gate_indices, meshes })
     }
 
+    /// The file has one count for both lists, so SoulsFormats writes a file that is read wrongly if they differ.
+    fn validate(&self) -> Result<()> {
+        for (i, mesh) in self.meshes.iter().enumerate() {
+            if mesh.faces.len() != mesh.face_flags.len() {
+                return Err(Error::invalid_operation(format!(
+                    "Mesh {i} has {} faces, but flags for {}",
+                    mesh.faces.len(),
+                    mesh.face_flags.len()
+                )));
+            }
+        }
+        Ok(())
+    }
+
     fn write_to(&self, bw: &mut Writer) -> Result<()> {
         bw.big_endian = self.big_endian;
         bw.varint_long = self.version == NgpVersion::Scholar;

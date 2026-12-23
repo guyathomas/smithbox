@@ -77,18 +77,38 @@ fn outcome_of(name: &str, data: &[u8], lenient: bool) -> (String, String) {
     }
 }
 
+/// Whether an NVA or NVC has a negative number of sections, or an NVC one of entries in a section.
+fn has_negative_count(name: &str, data: &[u8]) -> bool {
+    let sections = get(data, 0xC);
+    if name.starts_with("nva/") || sections < 0 {
+        return sections < 0;
+    }
+    let mut section = 0x10;
+    for _ in 0..sections {
+        if get(data, section + 0xC) < 0 {
+            return true;
+        }
+        section = (section as i64 + 0x10 + i64::from(get(data, section + 8))) as usize;
+    }
+    false
+}
+
 /// C# cuts 64-bit offsets to their lower half, and so reads files that point to nowhere. It also takes a negative number
 /// of sections, or of entries in a section of an NVC, for none, and would leave them out when saving.
 fn is_only_noticed_here(name: &str, damaged: &[u8], error: &str) -> bool {
-    let has_sections = name.starts_with("nvc/") || name.starts_with("nva/") && get(damaged, 0xC) < 0;
-    has_sections && error.starts_with("Negative count")
-        || error.split([' ', ')']).any(|word| {
-            let number = match word.strip_prefix("0x") {
-                Some(hex) => i128::from_str_radix(hex, 16),
-                None => word.parse(),
-            };
-            number.is_ok_and(|n| n.unsigned_abs() > i32::MAX as u128)
-        })
+    let has_sections = name.starts_with("nva/") || name.starts_with("nvc/");
+    has_sections && error.starts_with("Negative count") && has_negative_count(name, damaged)
+        || has_long_offsets(name)
+            && error.starts_with("read of")
+            && error
+                .split(' ')
+                .filter_map(|word| word.strip_prefix("0x"))
+                .any(|hex| u64::from_str_radix(hex, 16).is_ok_and(|offset| offset > i32::MAX as u64))
+}
+
+/// Only the files of these versions have 64-bit offsets.
+fn has_long_offsets(name: &str) -> bool {
+    name.starts_with("nva/Duskbloods") || name.starts_with("ngp/Scholar")
 }
 
 /// Makes the same changes as the C# generator, and compares what comes of them.

@@ -52,6 +52,8 @@ public sealed class NavFixtures : IFixtureGenerator
         McgFiles();
         NgpFiles();
         Damaged();
+        Changed();
+        Matches();
     }
 
     #region Helpers
@@ -682,6 +684,91 @@ public sealed class NavFixtures : IFixtureGenerator
 
     #endregion
 
+    #region Changed files
+
+    /// <summary>
+    /// What C# writes after an edit, as a hash like those of the damaged files. Covers what a file of one version loses
+    /// when it is saved as another, and entries that are added or removed.
+    /// </summary>
+    private void Changed()
+    {
+        var text = new StringBuilder();
+        void Edit<T>(string name, params (string Name, Action<T> Apply)[] edits) where T : SoulsFile<T>, new()
+        {
+            text.Append($">{name}\n");
+            var bytes = System.IO.File.ReadAllBytes(Path.Join(_fixtures.Directory, name + ".bin"));
+            foreach (var (edit, apply) in edits)
+                text.Append($"{edit} {Outcome(bytes, apply)}\n");
+        }
+
+        var versions = Enum.GetValues<NVAVersion>()
+            .Select(version => (version.ToString(), (Action<NVA>)(nva => nva.Version = version))).ToArray();
+        // C# can only write few of the full files as another version, as their lists are too long
+        void Shorten(NVA nva)
+        {
+            foreach (var navmesh in nva.Navmeshes)
+            {
+                navmesh.ConnectedNavmeshes = navmesh.ConnectedNavmeshes.Take(12).ToList();
+                foreach (var node in navmesh.GateNodes)
+                    node.NeighbourGateNodeCosts = node.NeighbourGateNodeCosts.Take(16).ToList();
+            }
+        }
+        var shortened = versions.Select(v => ("short_" + v.Item1, (Action<NVA>)Shorten + v.Item2)).ToArray();
+        foreach (var name in new[] { "DarkSouls3_2", "ArmoredCore6_3", "EldenRing_4", "Sekiro_3", "Duskbloods_4" })
+        {
+            Edit("nva/" + name, [
+                ..versions, ..shortened,
+                ("clear_gate_nodes", nva => nva.Navmeshes.ForEach(navmesh => navmesh.GateNodes.Clear())),
+                ("insert_navmesh", nva => nva.Navmeshes.Insert(0, new NVA.Navmesh { GateNodes = [new NVA.GateNode()] })),
+                ("add_navmesh", nva => nva.Navmeshes.Add(new NVA.Navmesh())),
+                ("remove_connectors", nva => nva.Connectors = null),
+                ("toggle_section12", nva => nva.HasSection12 = !nva.HasSection12)
+            ]);
+        }
+        Edit<NVC>("nvc/3", ("version_1", nvc => nvc.Version = 1), ("remove_first", nvc => nvc.Connectors.RemoveAt(0)),
+            ("add", nvc => nvc.Connectors.Add(new NVC.Connector { GraphConnections = [new()] })));
+        foreach (var order in new[] { "le", "be" })
+        {
+            Edit<NVM>($"nvm/{order}_trailing", ("byte_order", nvm => nvm.BigEndian = !nvm.BigEndian),
+                ("remove_entity", nvm => nvm.Entities.RemoveAt(2)),
+                ("clear_root", nvm => nvm.RootBox.TriangleIndices.Clear()));
+            Edit<MCP>($"mcp/{order}_trailing", ("byte_order", mcp => mcp.BigEndian = !mcp.BigEndian),
+                ("add", mcp => mcp.Rooms.Add(new MCP.Room())), ("remove_last", mcp => mcp.Rooms.RemoveAt(3)),
+                ("remove_used", mcp => mcp.Rooms.RemoveRange(2, 2)));
+            Edit<MCG>($"mcg/{order}_trailing", ("byte_order", mcg => mcg.BigEndian = !mcg.BigEndian),
+                ("add", mcg => { mcg.Nodes.Add(new MCG.Node()); mcg.Edges.Add(new MCG.Edge()); }),
+                ("remove_last", mcg => mcg.Edges.RemoveAt(2)), ("remove_used", mcg => mcg.Edges.RemoveRange(1, 2)));
+        }
+        foreach (var name in new[] { "ngp/Vanilla_be", "ngp/Scholar_le" })
+        {
+            Edit<NGP>(name, ("byte_order", ngp => ngp.BigEndian = !ngp.BigEndian),
+                ("version", ngp => ngp.Version = ngp.Version == NGPVersion.Vanilla ? NGPVersion.Scholar : NGPVersion.Vanilla),
+                ("add_mesh", ngp => ngp.Meshes.Add(new NGP.Mesh())),
+                ("swap_children", ngp => ngp.Meshes.ForEach(mesh =>
+                    (mesh.SplitTreeRoot.Left, mesh.SplitTreeRoot.Right) = (mesh.SplitTreeRoot.Right, mesh.SplitTreeRoot.Left))));
+        }
+        _fixtures.Bytes("changed.txt", Encoding.ASCII.GetBytes(text.ToString()));
+    }
+
+    /// <summary>For the start of a file at every length, whether C# takes it for one of the format.</summary>
+    private void Matches()
+    {
+        var text = new StringBuilder();
+        void Lengths<T>(string name) where T : SoulsFile<T>, new()
+        {
+            var bytes = System.IO.File.ReadAllBytes(Path.Join(_fixtures.Directory, name + ".bin"));
+            var results = Enumerable.Range(0, 0x14).Select(length => SoulsFile<T>.Is(bytes[..length]) ? '1' : '0');
+            text.Append($"{name} {string.Concat(results)}\n");
+        }
+        Lengths<NVA>("nva/default");
+        Lengths<NVA>("nva/ArmoredCore6NavVolume_4");
+        Lengths<NVC>("nvc/empty");
+        Lengths<NGP>("ngp/Scholar_le");
+        _fixtures.Bytes("matches.txt", Encoding.ASCII.GetBytes(text.ToString()));
+    }
+
+    #endregion
+
     #region Damaged files
 
     /// <summary>
@@ -761,7 +848,7 @@ public sealed class NavFixtures : IFixtureGenerator
         _fixtures.Bytes("damaged.txt", Encoding.ASCII.GetBytes(text.ToString()));
     }
 
-    private static string Outcome<T>(byte[] bytes) where T : SoulsFile<T>, new()
+    private static string Outcome<T>(byte[] bytes, Action<T> edit = null) where T : SoulsFile<T>, new()
     {
         T file;
         try
@@ -774,6 +861,7 @@ public sealed class NavFixtures : IFixtureGenerator
         }
         try
         {
+            edit?.Invoke(file);
             uint hash = 2166136261;
             foreach (var b in file.Write())
                 hash = (hash ^ b) * 16777619;

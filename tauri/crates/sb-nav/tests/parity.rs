@@ -2,8 +2,9 @@
 
 use sb_io::{SoulsFile, Vector4};
 use sb_nav::{mcg, mcp, ngp, nva, nvm, Mcg, Mcp, Ngp, Nva, Nvc, Nvm};
-use serde::Serialize;
+use serde::{de::DeserializeOwned, Serialize};
 use serde_json::Value;
+use std::fmt::Debug;
 use std::path::PathBuf;
 
 fn path(name: &str) -> PathBuf {
@@ -54,7 +55,9 @@ fn compare(expected: &Value, actual: &Value, path: &str, differences: &mut Vec<S
             }
         }
         (Value::Number(a), Value::Number(b)) if a.is_f64() || b.is_f64() => {
-            if a.as_f64().map(|v| v as f32) != b.as_f64().map(|v| v as f32) {
+            // By their bits, as 0 and -0 are not the same in a file
+            let bits = |number: &serde_json::Number| number.as_f64().map(|v| (v as f32).to_bits());
+            if bits(a) != bits(b) {
                 differences.push(format!("{path}: {a} in C#, {b} here"));
             }
         }
@@ -81,7 +84,10 @@ fn assert_bytes(name: &str, expected: &[u8], actual: &[u8]) {
 
 /// Reads every file of a folder, compares its values and what is written with C#'s, and returns their names.
 /// `differs` lists those where this crate is meant to do something else.
-fn check_files<T: SoulsFile + Serialize>(folder: &str, differs: &[&str]) -> Vec<String> {
+fn check_files<T: SoulsFile + Serialize + DeserializeOwned + PartialEq + Debug>(
+    folder: &str,
+    differs: &[&str],
+) -> Vec<String> {
     let mut names: Vec<String> = std::fs::read_dir(path(folder))
         .unwrap()
         .filter_map(|entry| entry.unwrap().file_name().into_string().unwrap().strip_suffix(".json").map(String::from))
@@ -101,6 +107,8 @@ fn check_files<T: SoulsFile + Serialize>(folder: &str, differs: &[&str]) -> Vec<
 
         let file = T::from_bytes(&data).unwrap_or_else(|e| panic!("{name}: {e}"));
         assert_same(&name, &expected["value"], &file);
+        let text = serde_json::to_string(&file).unwrap();
+        assert_eq!(serde_json::from_str::<T>(&text).unwrap(), file, "{name} from JSON");
         let changed = path(&format!("{name}.written"));
         let expected = if changed.exists() { std::fs::read(changed).unwrap() } else { data };
         assert_bytes(&name, &expected, &file.to_bytes().unwrap_or_else(|e| panic!("{name}: {e}")));
@@ -244,7 +252,16 @@ fn files_that_cannot_be_written() {
         Ngp { meshes: vec![mesh], ..Ngp::default() }.to_bytes()
     };
     let leaf = |count| Some(Box::new(ngp::SplitNode { face_indices: Some(vec![1; count]), ..Default::default() }));
-    fails(&|| mesh(&|mesh| mesh.faces = vec![ngp::Face::default(); 0x8000]));
+    let faces = |count| {
+        mesh(&|mesh| {
+            mesh.faces = vec![ngp::Face::default(); count];
+            mesh.face_flags = vec![0; count];
+        })
+    };
+    assert!(faces(0x7FFF).is_ok());
+    fails(&|| faces(0x8000));
+    fails(&|| mesh(&|mesh| mesh.faces = vec![ngp::Face::default()]));
+    fails(&|| mesh(&|mesh| mesh.face_flags = vec![0]));
     fails(&|| mesh(&|mesh| mesh.edges = vec![ngp::Edge::default(); 0x8000]));
     fails(&|| mesh(&|mesh| mesh.split_tree_root.left = leaf(0x8000)));
     let deep = |levels| {
@@ -265,14 +282,17 @@ fn files_that_cannot_be_written() {
     assert_eq!(Ngp::from_bytes(&leaves(9).to_bytes().unwrap()).unwrap(), leaves(9));
 }
 
-/// More obstacles than fit become flags.
+/// SoulsFormats lets a count that doesn't fit change the flags.
 #[test]
-fn nvm_triangles() {
-    let triangle = nvm::Triangle { obstacle_count: 0x4001, flags: nvm::triangle_flags::DISABLE, ..Default::default() };
-    let file = Nvm { triangles: vec![triangle.clone()], ..Nvm::default() };
-    let read = Nvm::from_bytes(&file.to_bytes().unwrap()).unwrap();
-    let flags = nvm::triangle_flags::DISABLE | nvm::triangle_flags::INSIDE_WALL;
-    assert_eq!(read.triangles, [nvm::Triangle { obstacle_count: 1, flags, ..triangle }]);
+fn obstacle_counts_do_not_change_flags() {
+    let file = |obstacle_count| {
+        let triangle = nvm::Triangle { obstacle_count, flags: nvm::triangle_flags::DISABLE, ..Default::default() };
+        Nvm { triangles: vec![triangle], ..Nvm::default() }
+    };
+    let most = file(nvm::MAX_OBSTACLES);
+    assert_eq!(Nvm::from_bytes(&most.to_bytes().unwrap()).unwrap(), most);
+    assert!(file(nvm::MAX_OBSTACLES + 1).to_bytes().is_err());
+    assert!(file(-1).to_bytes().is_err());
 }
 
 /// A gate node index without gate nodes is only kept while there are none.
@@ -289,4 +309,132 @@ fn empty_gate_node_index() {
     assert_eq!(index_of(&file, 2), 3);
     file.navmeshes.as_mut().unwrap().entries[2].gate_nodes.clear();
     assert_eq!(index_of(&file, 2), -7);
+}
+
+/// Lists the lines of a fixture by the file they are about, which is in a line of its own.
+fn by_file(list: &str) -> Vec<(&str, Vec<(&str, &str)>)> {
+    let mut files: Vec<(&str, Vec<(&str, &str)>)> = Vec::new();
+    for line in list.lines() {
+        match line.strip_prefix('>') {
+            Some(name) => files.push((name, Vec::new())),
+            None => files.last_mut().unwrap().1.push(line.split_once(' ').unwrap()),
+        }
+    }
+    files
+}
+
+/// Edits a file as the generator does, and compares what is written with C#'s by its hash.
+fn check_edits<T: SoulsFile>(name: &str, edits: &[(&str, &str)], apply: impl Fn(&mut T, &str)) {
+    for &(edit, expected) in edits {
+        let mut file: T = load(&format!("{name}.bin"));
+        apply(&mut file, edit);
+        let actual = file.to_bytes().map_or("unwritable".to_owned(), |data| {
+            format!("{:08X}", data.iter().fold(2166136261u32, |h, &b| (h ^ u32::from(b)).wrapping_mul(16777619)))
+        });
+        assert_eq!(actual, expected, "{name} {edit}");
+    }
+}
+
+/// Also what a file loses when it is saved as another version.
+#[test]
+fn edited_files() {
+    let edit_nva = |nva: &mut Nva, edit: &str| {
+        let navmeshes = &mut nva.navmeshes.as_mut().unwrap().entries;
+        match edit {
+            "clear_gate_nodes" => navmeshes.iter_mut().for_each(|navmesh| navmesh.gate_nodes.clear()),
+            "insert_navmesh" => {
+                navmeshes.insert(0, nva::Navmesh { gate_nodes: vec![Default::default()], ..Default::default() })
+            }
+            "add_navmesh" => navmeshes.push(nva::Navmesh::default()),
+            "remove_connectors" => nva.connectors = None,
+            "toggle_section12" => nva.has_section12 = !nva.has_section12,
+            _ => {
+                let version = edit.strip_prefix("short_").unwrap_or(edit);
+                if version != edit {
+                    for navmesh in navmeshes {
+                        navmesh.connected_navmeshes.truncate(12);
+                        navmesh.gate_nodes.iter_mut().for_each(|node| node.neighbour_gate_node_costs.truncate(16));
+                    }
+                }
+                nva.version = serde_json::from_value(version.into()).unwrap();
+            }
+        }
+    };
+    let edit_nvc = |nvc: &mut Nvc, edit: &str| match edit {
+        "version_1" => nvc.version = 1,
+        "remove_first" => drop(nvc.connectors.remove(0)),
+        "add" => {
+            nvc.connectors.push(nva::Connector { graph_connections: vec![Default::default()], ..Default::default() })
+        }
+        _ => panic!("{edit}"),
+    };
+    let edit_nvm = |nvm: &mut Nvm, edit: &str| match edit {
+        "byte_order" => nvm.big_endian = !nvm.big_endian,
+        "remove_entity" => drop(nvm.entities.remove(2)),
+        "clear_root" => nvm.root_box.triangle_indices.clear(),
+        _ => panic!("{edit}"),
+    };
+    let edit_mcp = |mcp: &mut Mcp, edit: &str| match edit {
+        "byte_order" => mcp.big_endian = !mcp.big_endian,
+        "add" => mcp.rooms.push(mcp::Room::default()),
+        "remove_last" => mcp.rooms.truncate(3),
+        "remove_used" => mcp.rooms.truncate(2),
+        _ => panic!("{edit}"),
+    };
+    let edit_mcg = |mcg: &mut Mcg, edit: &str| match edit {
+        "byte_order" => mcg.big_endian = !mcg.big_endian,
+        "add" => {
+            mcg.nodes.push(mcg::Node::default());
+            mcg.edges.push(mcg::Edge::default());
+        }
+        "remove_last" => mcg.edges.truncate(2),
+        "remove_used" => mcg.edges.truncate(1),
+        _ => panic!("{edit}"),
+    };
+    let edit_ngp = |ngp: &mut Ngp, edit: &str| match edit {
+        "byte_order" => ngp.big_endian = !ngp.big_endian,
+        "version" if ngp.version == ngp::NgpVersion::Vanilla => ngp.version = ngp::NgpVersion::Scholar,
+        "version" => ngp.version = ngp::NgpVersion::Vanilla,
+        "add_mesh" => ngp.meshes.push(ngp::Mesh::default()),
+        "swap_children" => {
+            for ngp::Mesh { split_tree_root: root, .. } in &mut ngp.meshes {
+                std::mem::swap(&mut root.left, &mut root.right);
+            }
+        }
+        _ => panic!("{edit}"),
+    };
+
+    let list = String::from_utf8(fixture("changed.txt")).unwrap();
+    let files = by_file(&list);
+    assert_eq!(files.len(), 5 + 1 + 6 + 2);
+    for (name, edits) in files {
+        match name.split('/').next().unwrap() {
+            "nva" => check_edits(name, &edits, edit_nva),
+            "nvc" => check_edits(name, &edits, edit_nvc),
+            "nvm" => check_edits(name, &edits, edit_nvm),
+            "mcp" => check_edits(name, &edits, edit_mcp),
+            "mcg" => check_edits(name, &edits, edit_mcg),
+            "ngp" => check_edits(name, &edits, edit_ngp),
+            _ => panic!("{name} has no type"),
+        }
+    }
+}
+
+/// The start of a file is told by its magic, and an NVC also by its length.
+#[test]
+fn starts_of_files() {
+    let list = String::from_utf8(fixture("matches.txt")).unwrap();
+    for line in list.lines() {
+        let (name, expected) = line.split_once(' ').unwrap();
+        let data = fixture(&format!("{name}.bin"));
+        for (length, expected) in expected.bytes().enumerate() {
+            let start = &data[..length];
+            let actual = match name.split('/').next().unwrap() {
+                "nva" => Nva::is(start),
+                "nvc" => Nvc::is(start),
+                _ => Ngp::is(start),
+            };
+            assert_eq!(actual, expected == b'1', "{name} with {length} bytes");
+        }
+    }
 }
