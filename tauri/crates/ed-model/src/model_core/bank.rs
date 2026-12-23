@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::ops::Range;
 
 use indexmap::IndexMap;
+use parking_lot::Mutex;
 use sb_contract::{AppError, DocId, Part, Project, ProjectType, Result};
 use sb_edit::{DocKey, Edit, IdBlocks, UnsavedRule};
 use sb_project::project_model::{FileEntry, Locator};
@@ -15,7 +16,8 @@ use super::flver0::ModelFile;
 use super::reading::{is_same, ModelFiles};
 use super::{ModelList, EDITOR};
 
-/// The models of a project. A model is open as long as a view shows or keeps it, or it has edits that aren't saved.
+/// The models of a project. A model is open as long as a view shows or keeps it, an undo step needs it, or it has edits that
+/// aren't saved. One that a tool opened can be open without any of these.
 #[derive(Debug, Default)]
 pub struct ModelBank {
     containers: IndexMap<u32, ModelContainer>,
@@ -23,8 +25,8 @@ pub struct ModelBank {
     lists: [Vec<u32>; ModelList::ALL.len()],
     docs: IndexMap<DocId, ModelDoc>,
     objects: IdBlocks<DocId>,
-    /// The files that tools are reading models from.
-    reads: Vec<u32>,
+    /// How often a save of each file has begun.
+    saves: Mutex<HashMap<u32, u32>>,
 }
 
 impl Part for ModelBank {}
@@ -133,24 +135,15 @@ impl ModelBank {
         Ok(ids)
     }
 
-    /// The model if it is open. Otherwise its file is to be read, until [`end_read`](Self::end_read).
-    pub(super) fn begin_read(&mut self, container: u32, name: &str) -> Result<Option<DocId>> {
-        self.container(container)?;
-        let open = self.find(container, name).map(|doc| doc.id);
-        if open.is_none() {
-            self.reads.push(container);
-        }
-        Ok(open)
+    /// A save of a file begins, and has reserved it before the lock of the project is given back.
+    pub(super) fn note_save(&self, container: u32) {
+        *self.saves.lock().entry(container).or_default() += 1;
     }
 
-    pub(super) fn end_read(&mut self, container: u32) {
-        if let Some(at) = self.reads.iter().position(|read| *read == container) {
-            self.reads.swap_remove(at);
-        }
-    }
-
-    pub(super) fn reads(&self) -> &[u32] {
-        &self.reads
+    /// Goes up with every save of a file. With another value than before a read, the read may have got the old file. Ask it
+    /// with the project locked for a change: under a shared lock a save can be between its note and its reservation.
+    pub(super) fn saves(&mut self, container: u32) -> u32 {
+        self.saves.get_mut().get(&container).copied().unwrap_or_default()
     }
 
     /// Opens a model that was read. One that is open already stays as it is.
@@ -171,11 +164,9 @@ impl ModelBank {
 
     /// Replaces an open model and the files beside it by what was read. For `Edit::replace`.
     pub(super) fn replace_doc(project: &mut Project, doc: DocId, files: ModelFiles) -> Result<()> {
-        let open = project.parts.get::<Self>()?.open(doc)?;
-        let (container, version) = (open.container, open.version + 1);
+        let container = project.parts.get::<Self>()?.open(doc)?.container;
         let ids = Self::new_objects(project, doc, object_count(&files.model.flver))?;
-        let mut new = ModelDoc::new(doc, container, files, ids);
-        new.version = version;
+        let new = ModelDoc::new(doc, container, files, ids);
         project.parts.get_mut::<Self>()?.docs.insert(doc, new);
         Ok(())
     }

@@ -41,8 +41,6 @@ pub struct ModelDoc {
     pub(super) file: Option<String>,
     ids: Ids,
     places: HashMap<u32, (ObjectKind, usize)>,
-    /// How often the whole model was replaced.
-    pub(super) version: u32,
     pub(super) clm2: Option<Sidecar<Clm2>>,
     pub(super) hkxpwv: Option<Sidecar<Hkxpwv>>,
     pub(super) edge: Option<Sidecar<Edge>>,
@@ -56,10 +54,13 @@ pub struct ModelDoc {
     /// Turns the model in the viewport. It is never saved. In C# it belongs to the view (`ModelDisplayRotationTool.cs`), which
     /// gives it to every model that it shows.
     pub display_rotation: Quaternion,
-    /// The place each mesh has in the stored file, which the viewport draws it from. A copy has that of the mesh it was
-    /// copied from, a new mesh none.
-    mesh_sources: HashMap<u32, usize>,
+    mesh_sources: MeshSources,
 }
+
+/// The place each mesh has in the stored file, which the viewport draws it from. A copy has that of the mesh it was copied
+/// from, a new mesh none. A save changes them as soon as the file is written, because the model can still stay unsaved when
+/// another file of it failed. A model that is replaced gets new ones, which a save of the one before doesn't have.
+pub(super) type MeshSources = Arc<Mutex<HashMap<u32, usize>>>;
 
 /// The ids of the objects, in the order of the lists of the model.
 #[derive(Debug, Clone, Default)]
@@ -231,14 +232,13 @@ impl ModelDoc {
             id,
             container,
             name,
-            mesh_sources: lists.meshes.iter().copied().zip(0..).collect(),
+            mesh_sources: Arc::new(Mutex::new(lists.meshes.iter().copied().zip(0..).collect())),
             flver: Arc::new(flver),
             origin: model.origin,
             compression: model.compression,
             file,
             ids: lists,
             places: HashMap::new(),
-            version: 0,
             clm2: Sidecar::new(&mut ids, clm2),
             hkxpwv: Sidecar::new(&mut ids, hkxpwv),
             edge: Sidecar::new(&mut ids, edge),
@@ -379,14 +379,20 @@ impl ModelDoc {
 
     /// The submesh of the stored file that a mesh is drawn from.
     pub fn mesh_source(&self, mesh: u32) -> Option<usize> {
-        self.mesh_sources.get(&mesh).copied()
+        self.mesh_sources.lock().get(&mesh).copied()
+    }
+
+    /// For [`meshes_were_written`].
+    pub(super) fn mesh_sources(&self) -> &MeshSources {
+        &self.mesh_sources
     }
 
     /// For a copy of a mesh.
     pub fn set_mesh_source(&mut self, mesh: u32, source: Option<usize>) {
+        let mut sources = self.mesh_sources.lock();
         match source {
-            Some(source) => self.mesh_sources.insert(mesh, source),
-            None => self.mesh_sources.remove(&mesh),
+            Some(source) => sources.insert(mesh, source),
+            None => sources.remove(&mesh),
         };
     }
 
@@ -513,34 +519,34 @@ impl ModelDoc {
         self.places = places;
     }
 
-    /// After a save: each mesh that was written is drawn from its new place, and a copy that was made since from that of the
-    /// mesh it was copied from (`ModelWrapper.SetMeshSourceIndices`).
-    pub(super) fn meshes_were_written(&mut self, written: &[u32]) {
-        let mut moved = HashMap::new();
-        for (index, mesh) in written.iter().enumerate() {
-            if let Some(old) = self.mesh_sources.get(mesh) {
-                moved.entry(*old).or_insert(index);
-            }
-        }
-        let mut sources: HashMap<u32, usize> = written.iter().copied().zip(0..).collect();
-        for (mesh, old) in &self.mesh_sources {
-            if let (false, Some(index)) = (sources.contains_key(mesh), moved.get(old)) {
-                sources.insert(*mesh, *index);
-            }
-        }
-        self.mesh_sources = sources;
-    }
-
     /// Replaces the model itself, as `Revert to Vanilla` does. Its objects are new ones, and none is in the stored file.
     pub(super) fn replace_model(&mut self, model: ModelFile, mut ids: Range<u32>) {
         self.ids = Ids::new(&model.flver, &mut ids);
         self.flver = Arc::new(model.flver);
         self.origin = model.origin;
         self.compression = model.compression;
-        self.version += 1;
-        self.mesh_sources.clear();
+        self.mesh_sources = MeshSources::default();
         self.find_places();
     }
+}
+
+/// Once a file is written: each mesh in it is drawn from its new place, and a copy that was made since from that of the mesh
+/// it was copied from (`ModelWrapper.SetMeshSourceIndices`).
+pub(super) fn meshes_were_written(sources: &MeshSources, written: &[u32]) {
+    let mut sources = sources.lock();
+    let mut moved = HashMap::new();
+    for (index, mesh) in written.iter().enumerate() {
+        if let Some(old) = sources.get(mesh) {
+            moved.entry(*old).or_insert(index);
+        }
+    }
+    let mut new: HashMap<u32, usize> = written.iter().copied().zip(0..).collect();
+    for (mesh, old) in &*sources {
+        if let (false, Some(index)) = (new.contains_key(mesh), moved.get(old)) {
+            new.insert(*mesh, *index);
+        }
+    }
+    *sources = new;
 }
 
 fn object<T>(file: &Option<Sidecar<T>>) -> &[u32] {

@@ -3,8 +3,12 @@
 
 mod world;
 
+use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use std::time::Duration;
+
 use ed_model::model_core::*;
-use ed_model::model_edits::{DuplicateObjects, EditFields, FieldEdit};
+use ed_model::model_edits::{DeleteObjects, DuplicateObjects, EditFields, FieldEdit};
 use sb_assets::flver::flver2::Flver2;
 use sb_containers::binder::{Bnd4, FileFlags};
 use sb_containers::BinderFile;
@@ -19,13 +23,16 @@ use world::*;
 
 /// Gives the first material another name.
 fn rename(world: &World, view: u32, name: &str) {
-    let model = shown(world, view).unwrap();
-    let material = world.objects(model, ObjectKind::Material)[0];
-    world.edit(|project| {
+    try_rename(world, view, shown(world, view).unwrap(), name).unwrap();
+}
+
+fn try_rename(world: &World, view: u32, model: DocId, name: &str) -> Result<Changes> {
+    world.try_edit(|project| {
+        let material = bank(project).open(model)?.objects(ObjectKind::Material)[0];
         let edit = FieldEdit::set_field(material, "Name", name.to_owned());
         let edit = EditFields::new(project, model, vec![edit])?.unwrap();
         project.execute(history(view), Box::new(edit))
-    });
+    })
 }
 
 fn shown(world: &World, view: u32) -> Option<DocId> {
@@ -313,19 +320,11 @@ fn a_load_that_is_cancelled_ends() {
 fn a_model_that_is_read_again_is_not_edited_or_saved() {
     let (world, model) = World::with_model();
     rename(&world, 0, "One");
-    let edit = || {
-        let material = world.objects(model, ObjectKind::Material)[0];
-        world.try_edit(|project| {
-            let edit = FieldEdit::set_field(material, "Name", "Late".to_owned());
-            let edit = EditFields::new(project, model, vec![edit])?.unwrap();
-            project.execute(history(0), Box::new(edit))
-        })
-    };
     for is_cancelled in [true, false] {
         let held = world.hold("/chr/c1000.chrbnd.dcx");
         let task: TaskId = world.call("model/view/reload", serde_json::json!({ "view": 0 })).unwrap();
         world.wait_for_load(0);
-        assert_eq!(edit().unwrap_err().code, ErrorCode::Refused);
+        assert_eq!(try_rename(&world, 0, model, "Late").unwrap_err().code, ErrorCode::Refused);
         assert_eq!(world.try_edit(|project| project.undo(history(0))).unwrap_err().code, ErrorCode::Refused);
         let refused = ModelEditor.save(&world.cx(), SaveScope::Current { view: 0 }).unwrap_err();
         assert_eq!(refused.message, world.text("MODEL_Data_Save_While_Loading", &[&"c1000"]));
@@ -348,6 +347,89 @@ fn a_model_that_is_read_again_is_not_edited_or_saved() {
             world.edit(|project| project.redo(history(0)));
         }
     }
+}
+
+/// Its history isn't the one that waits for the reload. The user gave up what was there before, and not this.
+#[test]
+fn an_edit_of_another_view_ends_a_reload() {
+    let (world, model) = World::with_model();
+    rename(&world, 0, "One");
+    let other = world.edit(ModelViews::open);
+    let held = world.hold("/chr/c1000.chrbnd.dcx");
+    let task: TaskId = world.call("model/view/reload", serde_json::json!({ "view": 0 })).unwrap();
+    world.wait_for_load(0);
+    try_rename(&world, other, model, "Late").unwrap();
+    drop(held);
+    assert_eq!(world.host.shared.tasks().wait(task).err().unwrap().code, ErrorCode::Conflict);
+    assert!(world.view(0, |view| view.loading().is_none()));
+    assert_eq!((shown(&world, 0), &*material(&world, 0)), (Some(model), "Late"));
+    assert!(undo(&world, other) && undo(&world, 0));
+}
+
+/// The new views begin with nothing, and an old load is none of theirs.
+#[test]
+fn a_load_ends_when_the_editor_is_loaded_again() {
+    let world = World::characters();
+    let begin = |name: &str| -> TaskId {
+        let args = serde_json::json!({ "view": 0, "file": world.file(name), "name": name });
+        let task = world.call("model/view/load", args).unwrap();
+        world.wait_for_load(0);
+        task
+    };
+    let held = world.hold("/chr/c1000.chrbnd.dcx");
+    let old = begin("c1000");
+    ModelEditor.load(&world.cx()).unwrap();
+    let held_too = world.hold("/chr/c1010.chrbnd.dcx");
+    let new = begin("c1010");
+    drop(held);
+    // Its file is in no list anymore
+    let _ = world.host.shared.tasks().wait(old);
+    assert!(world.view(0, |view| view.loading().is_some_and(|loading| loading.name == "c1010")));
+    drop(held_too);
+    world.host.shared.tasks().wait(new).unwrap();
+    let model = shown(&world, 0).unwrap();
+    assert_eq!(world.doc(model, |doc| doc.name.clone()), "c1010");
+}
+
+/// Panics at the first error in the log.
+struct PanicAtError(AtomicBool);
+
+impl tracing::Subscriber for PanicAtError {
+    fn enabled(&self, _: &tracing::Metadata<'_>) -> bool {
+        true
+    }
+    fn new_span(&self, _: &tracing::span::Attributes<'_>) -> tracing::span::Id {
+        tracing::span::Id::from_u64(1)
+    }
+    fn record(&self, _: &tracing::span::Id, _: &tracing::span::Record<'_>) {}
+    fn record_follows_from(&self, _: &tracing::span::Id, _: &tracing::span::Id) {}
+    fn event(&self, event: &tracing::Event<'_>) {
+        if *event.metadata().level() == tracing::Level::ERROR && !self.0.swap(true, Relaxed) {
+            panic!("while a file is read");
+        }
+    }
+    fn enter(&self, _: &tracing::span::Id) {}
+    fn exit(&self, _: &tracing::span::Id) {}
+}
+
+/// Nothing was changed yet, so the host mustn't hear of it while it has the project locked: it would mark every model unsaved.
+#[test]
+fn a_panic_while_a_file_is_read_ends_the_load() {
+    let mut files = Bnd4::from_bytes(&binder(&[("c1000", model())])).unwrap();
+    files.files.push(BinderFile::new(FileFlags::FLAG1, 700, Some("c1000.clm2".to_owned()), vec![1; 7]));
+    let world = World::new(&[
+        ("chr/c1000.chrbnd.dcx", files.to_bytes().unwrap()),
+        ("chr/c1010.chrbnd.dcx", binder(&[("c1010", model())])),
+    ]);
+    let other = world.show(0, "c1010").unwrap().unwrap();
+    let view = world.edit(ModelViews::open);
+    let (cx, file) = (world.cx(), world.file("c1000"));
+    let end = tracing::subscriber::with_default(PanicAtError(AtomicBool::new(false)), || {
+        catch_unwind(AssertUnwindSafe(|| show_model(&cx, view, file, "c1000")))
+    });
+    assert!(end.is_err());
+    assert!(world.view(view, |view| view.loading().is_none() && view.model().is_none()));
+    assert!(!world.is_unsaved(other));
 }
 
 /// Another model that is chosen meanwhile is shown, and the edits of the first one stay.
@@ -379,6 +461,8 @@ fn a_model_is_open_once_by_whatever_name() {
     rename(&world, 0, "One");
     assert_eq!(load(0, "c1000_l").unwrap(), Some(first));
     assert_eq!((&*material(&world, 0), kept(&world, 0).len()), ("One", 0));
+    let read = flver_for_reading(&world.cx(), world.file("c1000"), "c1000_l").unwrap();
+    assert_eq!(read.materials[0].name, "One");
     assert!(undo(&world, 0));
 
     let view = world.edit(ModelViews::open);
@@ -394,6 +478,26 @@ fn a_model_is_open_once_by_whatever_name() {
         assert_eq!(world.doc(model, |doc| doc.name.clone()), "c1000");
     }
     assert_eq!(world.read(|project| bank(project).docs().count()), 1);
+}
+
+/// It is put away until its file tells its name, and that costs no other model its place.
+#[test]
+fn the_shown_model_by_another_name_drops_no_history() {
+    let world = World::characters();
+    world.set(|settings| settings.ModelEditor_History_Parked_Limit = 1);
+    world.show(0, "c1010").unwrap();
+    rename(&world, 0, "Kept");
+    let model = world.show(0, "c1000").unwrap();
+    rename(&world, 0, "Shown");
+    assert_eq!(show_model(&world.cx(), 0, world.file("c1000"), "c1000_l").unwrap(), model);
+    assert_eq!(kept(&world, 0), ["c1010"]);
+
+    // A load that fails keeps no more than others
+    show_model(&world.cx(), 0, world.file("c1020"), "c1020").unwrap();
+    assert_eq!(kept(&world, 0), ["c1000"]);
+    rename(&world, 0, "Third");
+    world.show(0, "c1030").unwrap_err();
+    assert_eq!(kept(&world, 0), ["c1020"]);
 }
 
 /// Gives the first material of each model another name, in one step.
@@ -452,6 +556,21 @@ fn a_model_stays_open_as_long_as_a_step_needs_it() {
     world.save(SaveScope::All);
     world.edit(|project| ModelViews::close(project, view));
     assert!(!is_open(&world, third) && !is_open(&world, hidden));
+
+    // A step that is dropped when its history comes back, as another view read one of its models again
+    world.show(0, "c1000").unwrap();
+    let second = begin("Five");
+    let first = shown(&world, 0).unwrap();
+    let third = load_for_edit(&world.cx(), world.file("c1020"), "c1020").unwrap();
+    rename_all(&world, 0, &[first, second, third], "Six");
+    world.save(SaveScope::All);
+    world.show(0, "c1030").unwrap_err();
+    let view = world.edit(ModelViews::open);
+    assert_eq!(world.show(view, "c1010").unwrap(), Some(second));
+    reload_from_disk(&world.cx(), view).unwrap();
+    assert!(is_open(&world, third));
+    world.show(0, "c1000").unwrap();
+    assert!(!is_open(&world, third));
 }
 
 /// When a new edit drops the steps to redo, nobody closes what only they needed. The next load does.
@@ -470,25 +589,29 @@ fn a_model_that_nothing_needs_is_read_again() {
     assert_eq!(material(&world, 0), "Outside");
 }
 
-/// What was read before a save must not be opened after it.
+/// The model is read here before the save, and the binders with its collisions after it. By its other name the view doesn't
+/// know that it is open.
 #[test]
-fn a_model_stays_open_while_its_file_is_read() {
-    let world = World::new(&[("chr/c1000.chrbnd.dcx", binder(&[("c1000", model()), ("c1001", model())]))]);
-    let file = world.file("c1000");
-    let first = show_model(&world.cx(), 0, file, "c1000").unwrap().unwrap();
-    let held = world.hold("/chr/c1000.chrbnd.dcx");
+fn what_was_read_before_a_save_is_read_again() {
+    let path = "asset/aeg/aeg001/aeg001_003.geombnd.dcx";
+    let world = World::of(ProjectType::ER, &[(path, binder(&[("aeg001_003", model())]))], &[]);
+    let file = world.file("aeg001_003");
+    show_model(&world.cx(), 0, file, "aeg001_003").unwrap();
+    let held = ["l", "h"].map(|end| world.hold(&format!("/asset/aeg/aeg001/aeg001_003_{end}.geomhkxbnd.dcx")));
     let cx = world.cx();
     let view = world.edit(ModelViews::open);
     std::thread::scope(|scope| {
-        let load = scope.spawn(|| show_model(&cx, view, file, "c1001"));
+        let load = scope.spawn(|| show_model(&cx, view, file, "aeg001_003_x"));
         world.wait_for_load(view);
+        std::thread::sleep(Duration::from_millis(200));
+        rename(&world, 0, "Saved");
+        assert_eq!(written(&world, SaveScope::All), [path]);
         world.edit(|project| ModelViews::unload(project, 0));
-        assert!(is_open(&world, first));
+        assert_eq!(world.read(|project| bank(project).docs().count()), 0);
         drop(held);
         assert!(load.join().unwrap().unwrap().is_some());
     });
-    assert!(!is_open(&world, first));
-    assert_eq!(world.read(|project| bank(project).docs().count()), 1);
+    assert_eq!(material(&world, view), "Saved");
 }
 
 /// `LoadModel` clears the history of the view when nothing was shown, too.
@@ -611,6 +734,26 @@ fn a_tool_opens_a_model_without_showing_it() {
     assert!(undo(&world, 0));
 }
 
+/// It opens the models one after the other before it changes them, and a view can load others of the same file.
+#[test]
+fn models_that_tools_opened_stay_open() {
+    let world =
+        World::new(&[("chr/c1000.chrbnd.dcx", binder(&["c1000", "c1001", "c1002"].map(|name| (name, model()))))]);
+    let file = world.file("c1000");
+    let held = world.hold("/chr/c1000.chrbnd.dcx");
+    let cx = world.cx();
+    let mut models: Vec<DocId> = std::thread::scope(|scope| {
+        let loads = [0; 2].map(|_| scope.spawn(|| load_for_edit(&cx, file, "c1000").unwrap()));
+        std::thread::sleep(Duration::from_millis(100));
+        drop(held);
+        loads.map(|load| load.join().unwrap()).to_vec()
+    });
+    assert_eq!(models[0], models[1]);
+    models[1] = load_for_edit(&cx, file, "c1001").unwrap();
+    show_model(&cx, 0, file, "c1002").unwrap();
+    rename_all(&world, 0, &models, "Both");
+}
+
 #[test]
 fn unloading_the_editor_closes_everything() {
     let (world, model) = World::with_model();
@@ -655,6 +798,12 @@ fn a_file_that_goes_back_after_half_a_save_is_written() {
         let file = Bnd4::from_bytes(&world.saved(path)).unwrap().files.pop().unwrap();
         Clm2::from_bytes(&file.bytes).unwrap().meshes.len()
     };
+    // The viewport draws the meshes from the file as it is now, too
+    let meshes = world.objects(model, ObjectKind::Mesh);
+    world.edit(|project| {
+        let delete = DeleteObjects::new(project, model, &meshes[..1])?.unwrap();
+        project.execute(history(0), Box::new(delete))
+    });
     let old = world.doc(model, |doc| doc.clm2().unwrap().clone());
     let mut new = old.clone();
     *new.data_mut() = clm2(2);
@@ -663,6 +812,7 @@ fn a_file_that_goes_back_after_half_a_save_is_written() {
     put(ModelObject::Edge(Sidecar::created(Edge { id: 1, edges: vec![EdgeEntry::default()] })));
     let report = world.save(SaveScope::All);
     assert_eq!((report.failed.len(), in_file(), world.is_unsaved(model)), (1, 2, true));
+    assert_eq!(world.doc(model, |doc| doc.mesh_source(meshes[1])), Some(0));
 
     let edge = world.objects(model, ObjectKind::Edge)[0];
     world.edit(|project| project.parts.get_mut::<ModelBank>()?.open_mut(model)?.remove(edge));

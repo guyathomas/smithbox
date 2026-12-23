@@ -235,14 +235,15 @@ pub fn read_vanilla(source: &Source, container: &ModelContainer, name: &str) -> 
     })
 }
 
-/// Only the model, from the project's files. For tools that look at many without opening them.
-pub fn read_flver(source: &Source, container: &ModelContainer, name: &str) -> Result<Flver2> {
-    let model = if container.form == FileForm::Loose {
-        source.model(name, &source.model.files.fs().read(&container.path)?)?
-    } else {
-        find_model(source, &read_binder(source, &container.path)?, name)?.ok_or_else(|| no_model(name))?.0
-    };
-    Ok(model.flver)
+/// Only the model, from the project's files, with its own name. For tools that look at many without opening them.
+pub fn read_flver(source: &Source, container: &ModelContainer, name: &str) -> Result<(String, Flver2)> {
+    if container.form == FileForm::Loose {
+        let model = source.model(name, &source.model.files.fs().read(&container.path)?)?;
+        return Ok((container.name.clone(), model.flver));
+    }
+    let binder = read_binder(source, &container.path)?;
+    let (model, file) = find_model(source, &binder, name)?.ok_or_else(|| no_model(name))?;
+    Ok((pure_file_name(&file).to_owned(), model.flver))
 }
 
 /// Dark Souls II has one ACB in a binder. It goes with the model that is named as the binder, or with the first one. That of

@@ -18,7 +18,7 @@ use sb_mapfiles::hkxpwv::Hkxpwv;
 use sb_project::project_model::names::pure_file_name;
 
 use super::binder::{self, is_model, name_of, FileForm, ModelBinder, Reading};
-use super::doc::Sidecar;
+use super::doc::{meshes_were_written, MeshSources, Sidecar};
 use super::flver0::{self, only_flver_file, Flver0Origin};
 use super::reading::{has_grass, is_same, Source};
 use super::sidecar_index::{SidecarIndex, SidecarKind};
@@ -56,6 +56,7 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
         let container = bank.container(doc.container)?;
         by_file.entry(doc.container).or_default().push(Model::new(doc, container, source.game()));
     }
+    by_file.keys().for_each(|container| bank.note_save(*container));
     by_file.into_iter().map(|(container, models)| pending_file(&source, bank.container(container)?, models)).collect()
 }
 
@@ -65,7 +66,11 @@ fn pending_file(source: &Arc<Source>, container: &ModelContainer, models: Vec<Mo
     let (source, path, form) = (source.clone(), container.path.clone(), container.form);
     let paths = binder::written_paths(&path)?;
     let write = move |files: &SaveFiles| match (form, &models[..]) {
-        (FileForm::Loose, [model]) => files.write(&path, &model.flver_bytes(&source, path.as_str())?),
+        (FileForm::Loose, [model]) => {
+            files.write(&path, &model.flver_bytes(&source, path.as_str())?)?;
+            model.note_meshes();
+            Ok(())
+        }
         (FileForm::Loose, _) => Err(AppError::internal("A file that is a model has one")),
         _ => write_binder(&source, files, &path, &models),
     };
@@ -82,8 +87,8 @@ struct Model {
     origin: Option<Arc<Flver0Origin>>,
     compression: DcxType,
     file: Option<String>,
-    version: u32,
     meshes: Vec<u32>,
+    mesh_sources: MeshSources,
     clm2: Option<Sidecar<Clm2>>,
     hkxpwv: Option<Sidecar<Hkxpwv>>,
     edge: Option<Sidecar<Edge>>,
@@ -104,8 +109,8 @@ impl Model {
             origin: doc.origin.clone(),
             compression: doc.compression,
             file: doc.file.clone(),
-            version: doc.version,
             meshes: doc.objects(super::ObjectKind::Mesh).to_vec(),
+            mesh_sources: doc.mesh_sources().clone(),
             clm2: doc.clm2().cloned(),
             hkxpwv: doc.hkxpwv().cloned(),
             edge: edge.cloned(),
@@ -118,11 +123,14 @@ impl Model {
         Written {
             id: self.id,
             container: self.container,
-            version: self.version,
-            meshes: self.meshes.clone(),
             has_edge: self.edge.is_some(),
             has_grass: self.grass.is_some(),
         }
+    }
+
+    /// The model is in its file now.
+    fn note_meshes(&self) {
+        meshes_were_written(&self.mesh_sources, &self.meshes);
     }
 
     fn flver_bytes(&self, source: &Source, path: &str) -> Result<Vec<u8>> {
@@ -135,8 +143,6 @@ impl Model {
 struct Written {
     id: DocId,
     container: u32,
-    version: u32,
-    meshes: Vec<u32>,
     has_edge: bool,
     has_grass: bool,
 }
@@ -149,11 +155,7 @@ impl Written {
             let grass = self.has_grass.then_some(SidecarKind::Grass);
             edge.into_iter().chain(grass).for_each(|kind| index.add(self.container, kind));
         }
-        if let Some(doc) = project.parts.get_mut::<ModelBank>().ok().and_then(|bank| bank.open_mut(self.id).ok()) {
-            if doc.version == self.version {
-                doc.meshes_were_written(&self.meshes);
-            }
-        }
+
         if let Err(error) = ModelViews::close_unused(project, self.id) {
             tracing::error!("A model that was saved couldn't be closed: {error}");
         }
@@ -218,7 +220,7 @@ struct Entries<'a, 'm> {
     source: &'a Source,
     path: &'a str,
     errors: Vec<AppError>,
-    /// What to remember of the files beside the models once the binder is written.
+    /// What to remember of the models and the files beside them once the binder is written.
     done: Vec<Box<dyn FnOnce() + 'm>>,
     /// How many were replaced or added.
     count: usize,
@@ -242,7 +244,7 @@ impl<'m> Entries<'_, 'm> {
     }
 
     /// Goes where the model was read from. When that is gone, to every file with its name, or the only one there is.
-    fn put_flver(&mut self, model: &Model) {
+    fn put_flver(&mut self, model: &'m Model) {
         let bytes = match model.flver_bytes(self.source, self.path) {
             Ok(bytes) => bytes,
             Err(error) => return self.errors.push(error),
@@ -269,6 +271,7 @@ impl<'m> Entries<'_, 'm> {
             file.bytes.clone_from(&bytes);
             self.count += 1;
         }
+        self.done.push(Box::new(|| model.note_meshes()));
     }
 
     /// A file goes back to where it was read from: a binder can have those of several models, which are told apart only by

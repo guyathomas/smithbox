@@ -16,15 +16,13 @@ use super::{text, ModelBank, EDITOR};
 pub struct ModelViews {
     views: Vec<Option<ModelView>>,
     active: u32,
-    /// The last load that began.
-    ticket: u64,
 }
 
 impl Part for ModelViews {}
 
 impl Default for ModelViews {
     fn default() -> Self {
-        Self { views: vec![Some(ModelView::default())], active: 0, ticket: 0 }
+        Self { views: vec![Some(ModelView::default())], active: 0 }
     }
 }
 
@@ -45,14 +43,19 @@ pub struct ModelView {
 pub struct Loading {
     pub container: u32,
     pub name: String,
-    ticket: u64,
+    /// Tells it from every other load of the project, also after the editor was loaded again.
+    ticket: u32,
 }
 
-impl Loading {
+/// What a view needs to read its model again.
+pub(super) struct Reload {
+    pub model: DocId,
+    pub container: u32,
+    pub name: String,
+    /// Of the project, when it began.
+    pub version: u32,
     /// For [`ModelViews::end_load`].
-    pub(super) fn ticket(&self) -> u64 {
-        self.ticket
-    }
+    pub ticket: u32,
 }
 
 /// A model that a view showed before, with its history and selection.
@@ -68,7 +71,7 @@ pub(super) enum Begun {
     /// The view shows it already.
     Shown(DocId),
     /// Its files are to be read, for [`ModelViews::end_load`].
-    Reading(u64),
+    Reading(u32),
 }
 
 impl Parked {
@@ -249,7 +252,7 @@ impl ModelViews {
         let open = bank.find(container, name).map(|doc| doc.id);
         bank.container(container)?;
         let views = project.parts.get::<Self>()?;
-        let shown = views.get(view)?.model;
+        let before = views.get(view)?.model;
         let is_it = |shown: &ModelView| {
             let is_loading = |loading: &Loading| loading.container == container && is_same(&loading.name, name);
             open.is_some() && shown.model == open || shown.loading.as_ref().is_some_and(is_loading)
@@ -265,47 +268,50 @@ impl ModelViews {
         }
 
         Self::release(project, |project| {
-            project.parts.get_mut::<Self>()?.get_mut(view)?.loading = None;
-            match shown {
-                Some(shown) => Self::put_away(project, view, shown, open == Some(shown)),
+            let shown = project.parts.get_mut::<Self>()?.get_mut(view)?;
+            shown.loading = None;
+            let kept = shown.parked.iter().position(|parked| Some(parked.model) == open);
+            let kept = kept.map(|at| shown.parked.remove(at));
+            match before {
+                Some(before) => Self::put_away(project, view, before, open == Some(before))?,
                 // A tool can have edited a model here
-                None => project.keep_only(history(view), open.as_slice()),
+                None => project.keep_only(history(view), open.as_slice())?,
             }
+            let shown = project.parts.get_mut::<Self>()?.get_mut(view)?;
+            shown.set_selection([]);
+            let Some(Parked { model, history: steps, selection }) = kept else { return Ok(()) };
+            shown.model = Some(model);
+            let count = steps.len();
+            project.restore(history(view), steps)?;
+            tracing::info!("{}", text(project, "MODEL_History_Restored", &[&name, &count]));
+            Self::select(project, view, &selection, SelectMode::Replace)
         })?;
         if let Some(open) = open {
             // One that something else needed until now. Its file can have changed since
             Self::close_unused(project, open)?;
         }
-        let limit = parked_limit(project);
-        let shown = project.parts.get_mut::<Self>()?.get_mut(view)?;
-        shown.set_selection([]);
-        let kept = shown.parked.iter().position(|parked| Some(parked.model) == open);
-        let begun = if let Some(Parked { model, history: steps, selection }) = kept.map(|at| shown.parked.remove(at)) {
-            shown.model = Some(model);
-            let count = steps.len();
-            project.restore(history(view), steps)?;
-            tracing::info!("{}", text(project, "MODEL_History_Restored", &[&name, &count]));
-            Self::select(project, view, &selection, SelectMode::Replace)?;
-            Begun::Shown(model)
-        } else if let Some(model) = open.filter(|model| project.documents().is_open(*model)) {
-            // With edits that aren't in the file, or that a step can undo
-            project.parts.get_mut::<Self>()?.get_mut(view)?.model = Some(model);
-            Begun::Shown(model)
-        } else {
-            let views = project.parts.get_mut::<Self>()?;
-            views.ticket += 1;
-            let ticket = views.ticket;
-            views.get_mut(view)?.loading = Some(Loading { container, name: name.to_owned(), ticket });
-            Begun::Reading(ticket)
+        let begun = match open.filter(|model| project.documents().is_open(*model)) {
+            // The view kept it, it has edits that aren't saved, or a step of another view needs it
+            Some(model) => {
+                project.parts.get_mut::<Self>()?.get_mut(view)?.model = Some(model);
+                Self::enforce_limit(project, view)?;
+                Begun::Shown(model)
+            }
+            None => {
+                let ticket = project.new_id();
+                let loading = Loading { container, name: name.to_owned(), ticket };
+                project.parts.get_mut::<Self>()?.get_mut(view)?.loading = Some(loading);
+                Begun::Reading(ticket)
+            }
         };
-        Self::enforce_limit(project, view, limit)?;
         emit(project, view, ViewChange::Active);
         Ok(begun)
     }
 
-    /// The model that a view shows is to be read again. Until [`end_load`](Self::end_load) it can't be edited or saved, as what
-    /// is unsaved in it goes (`ReloadModelFromDisk` unloads it first).
-    pub(super) fn begin_reload(project: &mut Project, view: u32) -> Result<(DocId, Loading)> {
+    /// The model that a view shows is to be read again, and what is unsaved in it goes. Until [`end_load`](Self::end_load) the
+    /// view can't edit it, and it isn't saved (`ReloadModelFromDisk` unloads it first). A step of another view can still change
+    /// it, which its version tells.
+    pub(super) fn begin_reload(project: &mut Project, view: u32) -> Result<Reload> {
         project.take_back()?;
         let shown = project.parts.get::<Self>()?.get(view)?;
         if let Some(loading) = shown.loading() {
@@ -314,12 +320,11 @@ impl ModelViews {
         let model = shown.model().ok_or_else(|| AppError::not_found("The view shows no model"))?;
         let doc = project.parts.get::<ModelBank>()?.open(model)?;
         let (container, name) = (doc.container, doc.name.clone());
-        let views = project.parts.get_mut::<Self>()?;
-        views.ticket += 1;
-        let loading = Loading { container, name, ticket: views.ticket };
-        views.get_mut(view)?.loading = Some(loading.clone());
+        let ticket = project.new_id();
+        let loading = Loading { container, name: name.clone(), ticket };
+        project.parts.get_mut::<Self>()?.get_mut(view)?.loading = Some(loading);
         emit(project, view, ViewChange::Active);
-        Ok((model, loading))
+        Ok(Reload { model, container, name, version: project.version(), ticket })
     }
 
     /// Whether the model is being read again for the view that shows it.
@@ -327,8 +332,9 @@ impl ModelViews {
         self.open_views().any(|(_, view)| view.model == Some(model) && view.loading.is_some())
     }
 
-    /// Whether the files that were read for a view are still wanted. It ends the load.
-    pub(super) fn end_load(project: &mut Project, view: u32, ticket: u64) -> bool {
+    /// Whether the files that were read for a view are still wanted. It ends the load. Call
+    /// [`enforce_limit`](Self::enforce_limit) once the view shows the model.
+    pub(super) fn end_load(project: &mut Project, view: u32, ticket: u32) -> bool {
         let shown = project.parts.get_mut::<Self>().and_then(|views| views.get_mut(view));
         let Ok(shown) = shown else { return false };
         let is_wanted = shown.loading.as_ref().is_some_and(|loading| loading.ticket == ticket);
@@ -366,6 +372,7 @@ impl ModelViews {
             shown.set_selection([]);
             project.forget(history(view))
         })?;
+        Self::enforce_limit(project, view)?;
         emit(project, view, ViewChange::Active);
         Ok(())
     }
@@ -404,11 +411,12 @@ impl ModelViews {
         Ok(())
     }
 
-    /// Drops the oldest models over the limit, those without unsaved edits first.
-    fn enforce_limit(project: &mut Project, view: u32, limit: usize) -> Result<()> {
+    /// Drops the oldest models over the limit, those without unsaved edits first. A load only does it at its end, as by its
+    /// own name the model can turn out to be one that is kept.
+    pub(super) fn enforce_limit(project: &mut Project, view: u32) -> Result<()> {
         loop {
             let parked = project.parts.get::<Self>()?.get(view)?.parked();
-            if parked.len() <= limit {
+            if parked.len() <= parked_limit(project) {
                 return Ok(());
             }
             let documents = project.documents();
@@ -418,21 +426,13 @@ impl ModelViews {
         }
     }
 
-    /// The models that views show or keep, those that a step of a history needs, and those of the files that are being read.
+    /// The models that views show or keep, and those that a step of a history needs.
     fn used(project: &Project) -> BTreeSet<DocId> {
         let mut used = project.docs_in_history();
-        let (Ok(views), Ok(bank)) = (project.parts.get::<Self>(), project.parts.get::<ModelBank>()) else {
-            return used;
-        };
-        let mut read: HashSet<u32> = bank.reads().iter().copied().collect();
-        for (_, view) in views.open_views() {
+        for (_, view) in project.parts.get::<Self>().iter().flat_map(|views| views.open_views()) {
             used.extend(view.model);
             used.extend(view.parked.iter().flat_map(Parked::docs));
-            read.extend(view.loading().map(|loading| loading.container));
         }
-        // While a file is read, one of its models can be opened, edited and saved elsewhere. It is taken then, instead of
-        // what was read before the save
-        used.extend(bank.docs().filter(|doc| read.contains(&doc.container)).map(|doc| doc.id));
         used
     }
 
