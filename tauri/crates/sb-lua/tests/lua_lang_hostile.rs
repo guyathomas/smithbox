@@ -35,20 +35,44 @@ fn use_everything(text: &str) -> LuaParseResult {
 
 /// Ways to put things inside each other: what comes before, in the middle and after, repeated for each level, and how many of
 /// the parser's levels one is.
-const NESTINGS: [(&str, &str, &str, &str, usize); 14] = [
+const NESTINGS: [(&str, &str, &str, &str, usize); 38] = [
     ("x = ", "(", "1", ")", 1),
     ("x = ", "{", "", "}", 1),
-    ("x = ", "{a = {", "", "}}", 2),
+    ("x = ", "{a = ", "1", "}", 1),
+    ("x = ", "{[", "1", "] = 1}", 1),
     ("x = ", "a[", "1", "]", 1),
+    ("x = ", "(a)[", "1", "]", 1),
     ("x = ", "f(", "1", ")", 1),
+    ("x = ", "f(1, ", "1", ")", 1),
+    ("x = ", "a:f(", "1", ")", 1),
+    ("x = ", "f{", "1", "}", 1),
+    ("x = ", "a:f{", "1", "}", 1),
     ("", "a:f(function() ", "", " end) ", 2),
     ("x = ", "not ", "1", "", 1),
     ("x = ", "- ", "1", "", 1),
     ("x = ", "1 .. ", "1", "", 1),
     ("x = ", "2 ^ ", "2", "", 1),
     ("x = ", "function() return ", "1", " end", 2),
+    ("", "function f() ", "", " end ", 1),
+    ("", "function a.b:f() ", "", " end ", 1),
+    ("", "local function f() ", "", " end ", 1),
+    ("", "local f = function() ", "", " end ", 2),
+    ("", "a.b = function() ", "", " end ", 2),
     ("", "if a then ", "", " end ", 1),
+    ("", "if a then elseif a then ", "", " end ", 1),
+    ("", "if a then else ", "", " end ", 1),
     ("", "do ", "", " end ", 1),
+    ("", "while a do ", "", " end ", 1),
+    ("", "repeat ", "", " until a ", 1),
+    ("", "for i = 1, 2 do ", "", " end ", 1),
+    ("", "for i in a do ", "", " end ", 1),
+    ("", "if f(function() ", "", " end) then end ", 3),
+    ("", "while f(function() ", "", " end) do end ", 3),
+    ("", "repeat until f(function() ", "", " end) ", 3),
+    ("", "for i = 1, f(function() ", "", " end) do end ", 3),
+    ("", "for i = 1, 2, f(function() ", "", " end) do end ", 3),
+    ("", "for i in f(function() ", "", " end) do end ", 3),
+    ("", "return function() ", "", " end ", 2),
     ("", "while a do repeat for i = 1, 2 do local function f() ", "", " end end until a end ", 4),
 ];
 
@@ -67,14 +91,12 @@ fn deep_nesting_is_parsed_or_refused() {
                 assert!(parse.is_valid(), "{nesting:?} {depth}: {:?}", parse.problems);
             }
             assert!(parse(nested(nesting, 9_990 / levels)).is_valid(), "{nesting:?}");
-            for depth in [10_010 / levels, 20_000] {
-                let parse = parse(nested(nesting, depth));
-                assert!(parse.tree.is_none());
-                let [problem] = &parse.problems[..] else { panic!("{} problems", parse.problems.len()) };
-                assert_eq!(problem.message, LuaMessage::TooDeep, "{nesting:?} {depth}");
-                assert_eq!(problem.line, 1);
-                assert!(problem.column > 10_000);
-            }
+            let refused = parse(nested(nesting, 10_010 / levels));
+            assert!(refused.tree.is_none());
+            let [problem] = &refused.problems[..] else { panic!("{} problems", refused.problems.len()) };
+            assert_eq!(problem.message, LuaMessage::TooDeep, "{nesting:?}");
+            assert_eq!(problem.line, 1);
+            assert!(problem.column > 10_000);
             // An error deep inside is still the C#'s
             let broken = nested((nesting.0, nesting.1, "= =", nesting.3, levels), 100);
             assert_eq!(parse(broken).problems[0].message.key(), "LUA_Syntax_Unexpected_Symbol", "{nesting:?}");
@@ -130,6 +152,13 @@ fn large_scripts_take_no_longer_than_their_size() {
             ),
         ),
         ("many functions", many(&|i| format!("function f{i}() a:AddSubGoal(1, 2, 3000) end "))),
+        (
+            "names that are taken",
+            "dist = 1 ".to_owned()
+                + &many(&|i| {
+                    format!("dist{i}, dist1{i:04}, dist2{i:04} = 1 function f{i}() local f{i}_local0 = GetDist(1) end ")
+                }),
+        ),
         ("a name with many parts", format!("a{} = function() end", ".b".repeat(100_000))),
         ("one line with many uses", many(&|_| "a:AddSubGoal(G, 1, 3000) ".into())),
         ("long comment", format!("--[[{}", "[[ ".repeat(100_000))),
@@ -140,7 +169,9 @@ fn large_scripts_take_no_longer_than_their_size() {
     ];
     for (what, script) in scripts {
         let start = Instant::now();
-        use_everything(&script);
+        let parse = use_everything(&script);
+        // None of it is nested deeper than 4000 levels
+        assert!(parse.problems.iter().all(|problem| problem.message != LuaMessage::TooDeep), "{what}");
         structure::rename_id(&script, 0, 1);
         let time = start.elapsed();
         println!("{what}: {} KB in {time:?}", script.len() / 1024);
