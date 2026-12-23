@@ -1,0 +1,17 @@
+{
+  "AsciiDecode": "A??",
+  "AsciiEncodeSurrogatePair": [
+    97,
+    63,
+    63,
+    63
+  ],
+  "ShiftJisEncodeSurrogatePair": [
+    97,
+    63,
+    63,
+    101
+  ],
+  "Utf16OddLength": "A�",
+  "Utf16LoneSurrogate": "�A"
+}

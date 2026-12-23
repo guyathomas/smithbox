@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "3.0.0"
+edition = "2021"
+rust-version = "1.95"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+sb-io = { path = "crates/sb-io" }
+sb-containers = { path = "crates/sb-containers" }
+sb-params = { path = "crates/sb-params" }
+sb-scripts = { path = "crates/sb-scripts" }
+sb-assets = { path = "crates/sb-assets" }
+sb-havok = { path = "crates/sb-havok" }
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Game archives are far too slow to decompress or decrypt unoptimized
+[profile.dev.package."*"]
+opt-level = 2
