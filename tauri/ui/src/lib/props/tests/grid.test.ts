@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest'
+import { expect, onTestFinished, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import type { ProjectApi, Widget } from '$lib/api'
@@ -364,6 +364,136 @@ test('what a value leads to: labels, links, and entries of the menu', async () =
   await page.getByRole('menuitem', { name: 'Search everything' }).click()
   await vi.waitFor(() => expect(onnavigate).toHaveBeenLastCalledWith('esd/select/all/t7'))
   expect(mock.calls.find((call) => call.name === 'references/search')?.args).toEqual({ link, id: 7 })
+})
+
+const smoke: FakeRow = {
+  path: 'Ref',
+  widget: number,
+  value: ['5'],
+  decorations: [
+    { kind: 'Label', text: '<Npc>', active: true },
+    { kind: 'Pick', label: 'Pick', link: { kind: 'Effect' } },
+    { kind: 'Search', label: 'Search', link: { kind: 'Effect' }, id: 7 },
+    { kind: 'Action', label: 'Copy the name', command: 'live/cancel', args: { from: 1 } },
+  ],
+}
+
+/** Failures that no field is left for. */
+function lostErrors(): string[] {
+  const lost: string[] = []
+  const see = (event: PromiseRejectionEvent) => {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    lost.push((event.reason as Error).message)
+  }
+  addEventListener('unhandledrejection', see, true)
+  onTestFinished(() => removeEventListener('unhandledrejection', see, true))
+  return lost
+}
+
+test('the menu of a field opens on its value, with the mouse and with the keys', async () => {
+  const { page, field, mock } = await setup([smoke, { path: 'HP', widget: number, value: ['1'] }])
+  const entry = page.getByRole('menuitem', { name: 'Pick' })
+  await field('Ref').click({ button: 'right' })
+  await expect.element(entry).toBeVisible()
+  await userEvent.keyboard('{Escape}')
+  await expect.element(entry).not.toBeInTheDocument()
+  await field('Ref').click()
+  await userEvent.keyboard('{Shift>}{F10}{/Shift}')
+  await expect.element(entry).toBeVisible()
+  await page.getByRole('menuitem', { name: 'Copy the name' }).click()
+  await vi.waitFor(() => expect(mock.calls.at(-1)).toMatchObject({ name: 'live/cancel', args: { from: 1 } }))
+})
+
+test('what a value leads to is asked for again when anything changed', async () => {
+  const { page, mock, field, fake } = await setup([smoke])
+  await expect.element(field('Ref')).toBeVisible()
+  const other = (kind: 'Replace' | 'Live') => {
+    const cause = kind === 'Live' ? { kind, history: { editor: 'other', view: 0 } } : { kind }
+    mock.emit({ kind: 'doc-changed', project: 1, cause, version: 50, docs: [], ids: 'All' })
+  }
+  const asked = () => mock.calls.filter(({ name }) => name === 'props/rows').length
+  const before = asked()
+  other('Live')
+  other('Replace')
+  await vi.waitFor(() => expect(asked()).toBe(before + 1))
+  // Without a link there is nothing to ask for
+  fake.objects[1] = [{ path: 'HP', widget: number, value: ['1'] }]
+  fake.changed(mock)
+  await expect.element(field('HP')).toBeVisible()
+  const last = asked()
+  other('Replace')
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  expect(asked()).toBe(last)
+  await expect.element(page.getByText('<Npc>')).not.toBeInTheDocument()
+})
+
+test('a box to pick from goes with the rows, and a refusal stays with its object', async () => {
+  const lost = lostErrors()
+  const { page, field, fake, edits } = await setup([smoke])
+  const pick = async () => {
+    await field('Ref').click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Pick' }).click()
+    await expect.element(page.getByRole('option')).toBeVisible()
+  }
+  await pick()
+  page.component.select()
+  await expect.element(page.getByRole('option')).not.toBeInTheDocument()
+  page.component.select(2)
+  await expect.element(field('Ref')).toHaveValue('50')
+  await expect.element(page.getByRole('option')).not.toBeInTheDocument()
+
+  fake.check = (edit) => {
+    if (edit.kind === 'Set' && edit.text[0] === '12') throw refusal('12 is too much')
+  }
+  await pick()
+  await page.getByRole('option').click()
+  await expect.element(page.getByRole('alert')).toHaveTextContent('12 is too much')
+  await field('Ref').fill('8')
+  await userEvent.keyboard('{Enter}')
+  await expect.element(page.getByRole('alert')).not.toBeInTheDocument()
+
+  // For the second object, while the first is shown
+  await pick()
+  page.component.select(1)
+  await expect.element(field('Ref')).toHaveValue('5')
+  await page.getByRole('option').click()
+  await vi.waitFor(() => expect(lost).toEqual(['12 is too much']))
+  expect(edits().at(-1)?.objects).toEqual([2])
+  await expect.element(page.getByRole('alert')).not.toBeInTheDocument()
+})
+
+test('a search for what a value leads to runs once, and ends with its object', async () => {
+  const onnavigate = vi.fn()
+  const { page, field, mock } = await setup([smoke], { onnavigate })
+  let answer = () => {}
+  mock.use({ 'references/search': () => new Promise((resolve) => (answer = () => resolve('esd/select/all/t7'))) })
+  const entry = page.getByRole('menuitem', { name: 'Search' })
+  await field('Ref').click({ button: 'right' })
+  await entry.click()
+  await vi.waitFor(() => expect(mock.calls.at(-1)?.name).toBe('references/search'))
+  await field('Ref').click({ button: 'right' })
+  await expect.element(entry).toHaveAttribute('aria-disabled', 'true')
+  await userEvent.keyboard('{Escape}')
+  page.component.select(2)
+  await expect.element(field('Ref')).toHaveValue('50')
+  answer()
+  await field('Ref').click({ button: 'right' })
+  await expect.element(entry).not.toHaveAttribute('aria-disabled', 'true')
+  expect(onnavigate).not.toHaveBeenCalled()
+  await expect.element(page.getByRole('alert')).not.toBeInTheDocument()
+})
+
+test('Ctrl+click in the list of a field chooses from it', async () => {
+  const onnavigate = vi.fn()
+  const options = { Inline: ['1', '2'].map((value) => ({ value, label: `Option ${value}` })) }
+  const decorations: FakeRow['decorations'] = [{ kind: 'Reference', text: 'Row 1', command: 'param/select/1' }]
+  const row: FakeRow = { path: 'Kind', widget: { kind: 'Enum', options }, value: ['1'], decorations }
+  const { page, edits } = await setup([row], { onnavigate })
+  await page.getByRole('combobox', { name: 'Kind: Option 1' }).click()
+  await page.getByRole('option', { name: 'Option 2' }).click({ modifiers: ['Control'] })
+  await vi.waitFor(() => expect(edits().at(-1)?.edit).toEqual({ kind: 'Set', path: 'Kind', text: ['2'] }))
+  expect(onnavigate).not.toHaveBeenCalled()
 })
 
 test('only the rows on screen exist, and the one that is edited', async () => {

@@ -169,6 +169,7 @@
     label={row.label}
     mixed={cell.mixed}
     {tone}
+    error={isNumber ? undefined : problem}
     onselect={set}
   />
 {:else if widget.kind === 'Flags'}
