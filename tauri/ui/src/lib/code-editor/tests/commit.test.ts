@@ -254,6 +254,20 @@ test('the text of an own edit comes back written anew', async () => {
   expect(oncommit).toHaveBeenCalledOnce()
 })
 
+test('markers of a text that is written anew wait until it is shown', async () => {
+  const { screen, click, set, other } = await open({ oncommit: rust(applied(2)) })
+  const marked = () => [...screen.container.querySelectorAll('.code-marker')].map((mark) => mark.textContent)
+  await click(4)
+  await keys('  x')
+  finishEdits()
+  const items = [{ line: 1, column: 2, severity: 'error' as const, message: 'Bad' }]
+  await set({ doc: doc('one\nx two', 2), markers: { version: 2, items } })
+  await settled()
+  expect(marked()).toEqual([])
+  await other()
+  expect(marked()).toEqual(['two'])
+})
+
 test('the same text again keeps caret, undo and what is typed; its version counts', async () => {
   const { click, set, oncommit, shown } = await open({ oncommit: rust(applied(2)) })
   await click(1)

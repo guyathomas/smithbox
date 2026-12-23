@@ -180,7 +180,9 @@ export class Session<T> {
       })
     // As long as an edit is refused, only what is wrong with it counts
     if (this.refused) found = place(this.refused.markers, this.refused.text, this.refused.since)
-    else if (markers?.version === this.base.version) found = place(markers.items, this.base.text, this.since)
+    // Nor when they belong to the text that Rust has written anew, which isn't shown yet
+    else if (markers?.version === this.base.version && this.waiting?.version !== markers.version)
+      found = place(markers.items, this.base.text, this.since)
     this.options.core.view.dispatch({ effects: setMarkers.of(found) })
   }
 
