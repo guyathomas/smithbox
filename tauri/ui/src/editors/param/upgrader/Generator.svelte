@@ -32,8 +32,8 @@
     { value: 'File', label: t('PARAM_Upgrader_Generator_Source_File') },
   ])
 
-  /** `Game`, `File`, or the version of a copy that was kept. */
-  let olderChoice = $derived(kept.value?.at(-1)?.version ?? 'File')
+  /** `Game`, `File`, or the version of a copy that was kept. The copy of the game as it is now is no older one. */
+  let olderChoice = $derived(kept.value?.findLast(({ text }) => text !== gameVersion)?.version ?? 'File')
   let newerChoice = $state('Game')
   let olderFile = $state('')
   let newerFile = $state('')

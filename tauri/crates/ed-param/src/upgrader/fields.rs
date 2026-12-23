@@ -297,3 +297,30 @@ pub fn empty_param(def: &Arc<ParamDef>, version: u64, header: &Param) -> Result<
     param.paramdef_data_version = header.paramdef_data_version;
     Ok(param)
 }
+
+#[cfg(test)]
+mod tests {
+    use sb_settings::Assets;
+
+    use super::*;
+
+    /// No paramdef read from a file has two fields of one version with the same name.
+    #[test]
+    fn fields_with_the_same_name() {
+        let xml = std::fs::read(Assets::path("PARAM").join("ER/Defs/EquipParamAccessory.xml")).unwrap();
+        let mut def = ParamDef::from_xml(&xml, true).unwrap();
+        let numbers: Vec<_> =
+            (0..def.fields.len()).filter(|index| def.fields[*index].display_type == DefType::S32).collect();
+        for index in &numbers[..3] {
+            def.fields[*index].internal_name = "same".to_owned();
+        }
+        let layout = ParamLayout::of(&Param::from_paramdef(Arc::new(def), false, 0).unwrap());
+        let keys: Vec<_> = layout.fields.iter().map(|field| &field.key).filter(|key| key.starts_with("same")).collect();
+        assert_eq!(keys, ["same", "same#2", "same#3"]);
+        // Each is in its own place
+        let mut row = vec![0; layout.row_size as usize];
+        layout.get("same#2").unwrap().write(&mut row, &Value::I32(7)).unwrap();
+        let read = |key: &str| layout.get(key).unwrap().read(&row).unwrap().to_i32().unwrap();
+        assert_eq!([read("same"), read("same#2"), read("same#3")], [0, 7, 0]);
+    }
+}

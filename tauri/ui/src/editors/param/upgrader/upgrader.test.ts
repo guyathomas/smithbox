@@ -46,6 +46,7 @@ async function setup(change: Partial<Upgrade> = {}, more: MockHandlers = {}) {
     'param/upgrade/snapshots': () => [
       { version: '11500000', text: '1.15.0' },
       { version: '11600000', text: '1.16.0' },
+      { version: '11610000', text: '1.16.1' },
     ],
     'param/upgrade/check': () => {
       state.check = ready

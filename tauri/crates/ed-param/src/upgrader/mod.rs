@@ -16,6 +16,8 @@
 //!   the row.
 //! - A diff whose name leads from a version to itself or back is left out: C# never stops looking for a way. One that isn't for
 //!   the versions in its name is an error.
+//! - The older side of a new diff begins at the newest copy that isn't of the game's own version. In C# it is often that one,
+//!   which can't be the older side.
 //! - Copied rows are dropped by an upgrade, since their fields can be in other places afterwards.
 //! - Messages that are English only in C#, such as the notes about a new diff, can be translated.
 //! - A version that isn't made of 8 digits is shown as the number it is, not as "Unknown Version".
