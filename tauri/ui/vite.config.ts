@@ -30,9 +30,7 @@ export default defineConfig(({ mode }) => ({
   // Found up front: one found while tests run makes Vite reload, and the tests that load then fail
   optimizeDeps: {
     include: [
-      '@codemirror/autocomplete',
       '@codemirror/commands',
-      '@codemirror/language',
       '@codemirror/state',
       '@codemirror/view',
       '@tanstack/virtual-core',
