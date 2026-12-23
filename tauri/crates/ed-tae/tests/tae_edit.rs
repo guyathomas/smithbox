@@ -880,14 +880,15 @@ fn plan(world: &World, edit: Value) {
 
 /// Each time act as it would be saved, by its name.
 fn contents(world: &World) -> BTreeMap<String, String> {
-    let entries = ["c0000", "c3000", "c3001"].map(|source| {
-        let entries = world.entries(source).into_iter();
-        let line = |entry: TimeActEntry| {
-            (format!("{source} {}", entry.file.name), hash(&entry.time_act.unwrap().to_bytes().unwrap()))
-        };
-        entries.map(line).collect::<Vec<_>>()
-    });
-    entries.into_iter().flatten().collect()
+    world.read(|_, banks| {
+        let entries = banks.model_sources().flat_map(|source| {
+            source.entries().iter().map(|entry| {
+                let bytes = entry.time_act.as_ref().unwrap().to_bytes().unwrap();
+                (format!("{} {}", source.name, entry.file.name), hash(&bytes))
+            })
+        });
+        entries.collect()
+    })
 }
 
 #[test]
@@ -1461,6 +1462,66 @@ fn files_below(root: &std::path::Path, folder: &str) -> BTreeMap<String, Vec<u8>
         }
     }
     files
+}
+
+#[test]
+fn a_step_and_its_undo_are_saved() {
+    for (game, name) in [(ProjectType::ER, "er"), (ProjectType::DES, "des")] {
+        let world = World::of(game, &fixture(&format!("tae_data/{name}")));
+        // What a program that is started after the save finds
+        let saved = || {
+            let report = world.save(SaveScope::All);
+            assert!(report.failed.is_empty(), "{name}");
+            assert_eq!(world.unsaved(), [""; 0], "{name}");
+            let mut files = files_below(&world.folder, "game");
+            files.extend(files_below(&world.folder, "project"));
+            let found = contents(&World::new(game, &files).opened());
+            assert_eq!(found, contents(&world), "{name}: the files hold what the editor shows");
+            found
+        };
+        let source = world.read(|_, banks| {
+            let most = banks.model_sources().max_by_key(|source| source.entries().len()).unwrap();
+            most.name.clone()
+        });
+        world.show(&source);
+        let entries = world.entries(&source);
+        assert!(entries.len() > 1);
+        let animation = entries[0].time_act.as_ref().unwrap().animations[0].clone();
+        world.select(animation.uid, &[]);
+        let event = animation.events[0].uid;
+        let start = saved();
+        let steps: [(&str, &dyn Fn()); 6] = [
+            ("event", &|| drop(world.act(|project| EditEvents::times(project, VIEW, &[(event, 0.5, 1.5)])))),
+            ("delete events", &|| drop(world.act(|project| DeleteEvents::new(project, VIEW, &[event])))),
+            ("delete animation", &|| {
+                drop(world.act(|project| DeleteAnimations::new(project, VIEW, animation.uid).map(Some)));
+            }),
+            ("rename", &|| {
+                drop(
+                    edit(&world, "tae/time-act/rename", json!({ "timeAct": entries[1].uid, "name": "a077" })).unwrap(),
+                );
+            }),
+            ("delete time act", &|| {
+                drop(edit(&world, "tae/time-act/delete", json!({ "timeAct": entries[1].uid })).unwrap());
+            }),
+            ("mass edit", &|| {
+                let filter = serde_json::from_value(json!({ "target": "Animations" })).unwrap();
+                mass_edit::find(&world.cx(), VIEW, FindScope::AllSources, &filter).unwrap();
+                plan(&world, json!({ "kind": "copy", "offset": "500", "takeNextFree": true }));
+                assert!(mass_edit::apply(&world.cx(), VIEW).unwrap().count > 0);
+            }),
+        ];
+        for (step, make) in steps {
+            make();
+            let changed = saved();
+            assert_ne!(changed, start, "{name} {step}");
+            world.undo().unwrap();
+            assert_eq!(saved(), start, "{name} {step}: undone");
+            world.edit(|project| project.redo(history(VIEW))).unwrap();
+            assert_eq!(saved(), changed, "{name} {step}: done again");
+            world.undo().unwrap();
+        }
+    }
 }
 
 #[test]
