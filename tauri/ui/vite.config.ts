@@ -27,6 +27,8 @@ export default defineConfig(({ mode }) => ({
       input: (mode === 'e2e' ? testPages() : ['index.html']).map(at),
     },
   },
+  // Found up front: one found while tests run makes Vite reload, and the tests that load then fail
+  optimizeDeps: { include: ['@tanstack/virtual-core', '@tauri-apps/api/core', 'dockview-core'] },
   server: {
     host: '127.0.0.1',
     port: 5173,

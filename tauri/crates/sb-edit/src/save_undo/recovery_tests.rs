@@ -72,7 +72,7 @@ fn saves_beside_the_project() {
 
     let (host, id) = open(&root.join("a"), &["good", "bad"]);
     let lines = run(&host, id, second);
-    let recovered = folders(&root.join("a/.recovery"));
+    let recovered = folders(&root.join("a").join(".recovery"));
     assert_eq!(recovered.len(), 1);
     assert_eq!(lines.len(), 3, "{lines:?}");
     assert!(lines[0].contains("My: mod") && lines[0].contains(&recovered[0].display().to_string()));
@@ -106,7 +106,7 @@ fn saves_beside_the_project() {
     });
     begun.recv().unwrap();
     assert_eq!(run(&host, id, Duration::from_millis(50)).len(), 2);
-    assert_eq!(folders(&root.join("c/.recovery")).len(), 1);
+    assert_eq!(folders(&root.join("c").join(".recovery")).len(), 1);
     drop(send);
     thread.join().unwrap().unwrap();
 

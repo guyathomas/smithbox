@@ -288,6 +288,7 @@ impl DocState {
 
 A step that is dropped with another file needs no call: it stays the latest in this list, so undoing an older one doesn't match it.
 
+A save that wrote only some of a document's files leaves it unsaved until a full save, also after undoing to the last one.
 A document that is only unloaded drops its state with it. `UnsavedRule::AnyEdit` is the rule of `EditState`: any edit is unsaved
 until saved. An editor with marks of its own clears them in `PendingFile::on_saved` and calls `update_unsaved` after changing them.
 `files-changed` is sent by `sb-edit` whenever the answers of `Editor::unsaved` change.
