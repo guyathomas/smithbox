@@ -16,6 +16,7 @@ use super::reading::{read_bank, Reading};
 use super::{names, pending_files, text_of, Bank, ParamBanks, ParamDoc, Which};
 use crate::assets::ParamAssets;
 use crate::edit_core::{navigate, reveal, Clipboard, ParamViews};
+use crate::upgrader::keep_regulation;
 
 /// The editor's id, also for the keys of its documents.
 const EDITOR: &str = "param";
@@ -90,6 +91,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
     if let Err(error) = ParamBanks::refresh_diffs(cx, &docs) {
         tracing::debug!("Params weren't compared: {error}");
     }
+    keep_regulation(cx);
     cx.progress(4, 4)
 }
 
