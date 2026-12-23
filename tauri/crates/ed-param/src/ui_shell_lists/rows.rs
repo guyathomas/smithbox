@@ -24,9 +24,16 @@ pub fn register(r: &mut Registry) {
     r.list("param/rows", Arc::new(RowList));
     r.query("param/rows/panel", panel);
     r.query("param/rows/text", text);
+    r.query("param/rows/selected", |project, args: Of| {
+        Ok(project.parts.get::<ParamViews>()?.get(args.view)?.rows().to_vec())
+    });
     r.edit("param/rows/pin", pin);
     r.edit("param/rows/select-all", select_all);
     r.edit("param/rows/select-id", select_id);
+    // Unlike `param/view/compare` it leaves the field that is compared
+    r.edit("param/rows/compare", |project, args: CompareRow| {
+        ParamViews::update(project, args.view, |view| view.set_compare_row(args.row))
+    });
     r.edit("param/rows/step", step);
 }
 
@@ -127,6 +134,24 @@ fn found(project: &Project, view: u32, doc: &ParamDoc, search: &str) -> Result<(
         Ok(rows) => (rows, None),
         Err(error) => (doc.rows().to_vec(), Some(error.message)),
     })
+}
+
+/// The rows of the main list, in their order. The pinned ones are in a list of their own unless the setting is off; then they
+/// are here, before the others, wherever they are in the param.
+struct Shown {
+    pins: Vec<u32>,
+    others: Vec<u32>,
+}
+
+fn in_list(project: &Project, view: u32, doc: &ParamDoc, search: &str) -> Result<Shown> {
+    let (mut others, _) = found(project, view, doc, search)?;
+    let mut pins = Vec::new();
+    if !project.shared.get::<Settings>().param_editor.ParamEditor_Row_List_Pinned_Stay_Visible {
+        pins = pinned(project, doc)?;
+        let hidden: HashSet<_> = pins.iter().collect();
+        others.retain(|row| !hidden.contains(row));
+    }
+    Ok(Shown { pins, others })
 }
 
 /// Pins are IDs. Of several rows with one, the first is shown.
@@ -256,17 +281,25 @@ fn select_id(project: &mut Project, args: SelectId) -> Result<Option<u32>> {
 }
 
 #[derive(Debug, Clone, Copy, Deserialize, TS)]
+pub struct CompareRow {
+    pub view: u32,
+    /// Null ends the comparison.
+    pub row: Option<u32>,
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
 pub struct StepRows {
     pub view: u32,
     pub down: bool,
 }
 
-/// Moves the selected rows, as one block, past the next row that the search shows. Null when there is none.
+/// Moves the selected rows, as one block, past the next row that the search shows. Null when there is none. Pinned rows at
+/// the top of the list aren't in their place, so nothing moves past them.
 fn step(project: &mut Project, args: StepRows) -> Result<Option<Changes>> {
     project.take_back()?;
     let view = project.parts.get::<ParamViews>()?.get(args.view)?;
     let Some(doc) = shown(project, view)? else { return Ok(None) };
-    let (rows, _) = found(project, args.view, doc, view.row_search())?;
+    let rows = in_list(project, args.view, doc, view.row_search())?.others;
     let is_selected = |row: &u32| view.is_selected(*row);
     let neighbour = match args.down {
         true => rows.iter().rposition(is_selected).and_then(|last| rows.get(last + 1)),
@@ -296,19 +329,13 @@ impl ListSource for RowList {
         let args: ListArgs = parsed(args)?;
         let doc = args.param.and_then(|param| project.parts.get::<ParamBanks>().ok()?.doc(param));
         let Some(doc) = doc else { return Ok(ListContent::default()) };
-        let pins = pinned(project, doc)?;
-        let rows = if args.pinned {
-            pins
-        } else {
-            let (mut rows, _) = found(project, args.view, doc, &args.search)?;
-            // In a list of their own unless the setting is off
-            let settings = project.shared.get::<Settings>();
-            if !settings.param_editor.ParamEditor_Row_List_Pinned_Stay_Visible && !pins.is_empty() {
-                let on_top: HashSet<_> = pins.iter().copied().collect();
-                rows.retain(|row| !on_top.contains(row));
-                rows.splice(..0, pins);
+        let rows = match args.pinned {
+            true => pinned(project, doc)?,
+            false => {
+                let Shown { mut pins, others } = in_list(project, args.view, doc, &args.search)?;
+                pins.extend(others);
+                pins
             }
-            rows
         };
         Ok(ListContent { rows, docs: vec![doc.id] })
     }
@@ -351,8 +378,13 @@ impl ListSource for RowList {
         let args: ListArgs = parsed(args)?;
         let view = project.parts.get::<ParamViews>()?.get(args.view)?;
         let Some(doc) = shown(project, view)?.filter(|doc| Some(doc.id) == args.param) else { return Ok(()) };
-        let rows: Vec<_> = selection.ids.iter().copied().filter(|row| doc.index(*row).is_some()).collect();
-        if rows.is_empty() && !selection.ids.is_empty() {
+        let is_all = selection.active.is_none() && !selection.ids.is_empty();
+        let rows: Vec<_> = match is_all && !args.pinned {
+            // What is searched for now, which the list may not show yet: the next key can be Delete
+            true => found(project, args.view, doc, view.row_search())?.0,
+            false => selection.ids.iter().copied().filter(|row| doc.index(*row).is_some()).collect(),
+        };
+        if rows.is_empty() && !selection.ids.is_empty() && !is_all {
             return Ok(());
         }
         ParamViews::update(project, args.view, |view| view.select(&rows, selection.mode, selection.active))?;

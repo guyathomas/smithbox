@@ -338,6 +338,11 @@ fn rows_beside_the_games() {
 
     world.call("param/fields/compare", json!({ "view": 0, "param": "EquipParamWeapon", "path": "weight" })).unwrap();
     assert!(world.panel("rows")["compareField"].as_str().unwrap().ends_with("(weight)"));
+    for row in [&rows[1]["id"], &Json::Null] {
+        world.call("param/rows/compare", json!({ "view": 0, "row": row })).unwrap();
+        assert_eq!(world.panel("rows")["compareRow"]["row"], *row);
+        assert!(world.panel("rows")["compareField"].is_string());
+    }
     assert_eq!(world.row_list("EquipParamWeapon", "").1[0]["cells"].as_array().unwrap().len(), 3);
 }
 
@@ -462,4 +467,56 @@ fn the_most_rows_a_file_can_have() {
     let took = started.elapsed();
     assert!(took < Duration::from_secs(10), "{took:?}");
     println!("{took:?}");
+}
+
+#[test]
+fn select_all_right_after_a_search_takes_only_what_it_finds() {
+    let world = World::new();
+    world.show("EquipParamWeapon");
+    // The page hasn't asked for the new rows yet
+    let (list, _) = world.row_list("EquipParamWeapon", "");
+    let all = || {
+        let args = json!({ "list": list, "rows": { "kind": "All" }, "mode": "Replace" });
+        world.call("list/select", args).unwrap();
+        world.panel("rows")["selected"].clone()
+    };
+    assert_eq!(all(), 5);
+    world.call("param/view/search", json!({ "view": 0, "rows": "id 2000" })).unwrap();
+    assert_eq!(all(), 2);
+    world.call("param/row/delete", json!({ "view": 0, "rows": null })).unwrap();
+    assert_eq!(world.ids("EquipParamWeapon", ""), ["1000", "3000", "3500"]);
+    world.call("param/view/search", json!({ "view": 0, "rows": "id 77" })).unwrap();
+    assert_eq!(all(), 0);
+}
+
+#[test]
+fn the_selected_rows_are_known_by_their_ids() {
+    let world = World::new();
+    world.show("EquipParamWeapon");
+    world.select("EquipParamWeapon", &[2, 0]);
+    let selected = world.call("param/rows/selected", json!({ "view": 0 })).unwrap();
+    // An edit of them stays with them when another param is shown and other rows are selected
+    world.show("NpcParam");
+    world.select("NpcParam", &[0]);
+    world.call("param/row/rename", json!({ "view": 0, "rows": selected, "name": "X" })).unwrap();
+    let (_, rows) = world.row_list("EquipParamWeapon", "");
+    let names: Vec<_> = rows.iter().map(|row| row["cells"][1].as_str().unwrap()).collect();
+    assert_eq!(names, ["X", "Mortal Blade", "X", "Axe", "New"]);
+    assert_eq!(world.row_list("NpcParam", "").1[0]["cells"][1], "Wolf");
+}
+
+#[test]
+fn nothing_moves_past_a_pinned_row_at_the_top() {
+    let world = World::new();
+    let step = |down: bool| world.call("param/rows/step", json!({ "view": 0, "down": down })).unwrap();
+    world.show("EquipParamWeapon");
+    world.select("EquipParamWeapon", &[3]);
+    world.call("param/rows/pin", json!({ "view": 0, "change": "Pin" })).unwrap();
+    world.settings(|settings| settings.ParamEditor_Row_List_Pinned_Stay_Visible = false);
+    assert_eq!(world.ids("EquipParamWeapon", ""), ["3000", "1000", "2000", "2000", "3500"]);
+    assert_eq!((step(true), step(false)), (Json::Null, Json::Null));
+    // Down from the row before the pinned one: past the next one that is seen
+    world.select("EquipParamWeapon", &[3]);
+    step(true);
+    assert_eq!(world.ids("EquipParamWeapon", ""), ["3000", "1000", "2000", "3500", "2000"]);
 }

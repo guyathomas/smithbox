@@ -510,11 +510,13 @@ filter, colours for added and modified, context menus, all shortcuts of the tabl
 - Lists for `list/open`: `param/params { view, search, closed: ids of headings, pinned }` and `param/rows { view, param, search, pinned }`. The
   panels take `search` and `param` from `param/params/panel` and `param/rows/panel` and pass them on, so a search for fields moves no list.
   A search that fails gives every row; the reason is in the panel's `searchError`.
-- Commands: `param/params/{panel, search, pin, export}` and `param/rows/{panel, text, pin, select-all, select-id, step}`. Everything else is
+- Commands: `param/params/{panel, search, pin, export}` and `param/rows/{panel, text, selected, pin, select-all, select-id, step, compare}`. Everything else is
   param-edit-core's. The search for params is kept per view, that for rows is `param/view/search`.
 - Entries for the menu of a row or a param go into `menus.ts` (`rowMenu`, `paramMenu`). Shortcuts for the selected rows act in the three
   panels `param/params`, `param/rows` and `param/fields`.
 - The third cell of a row in `param/rows` is the field that is compared.
+- What acts on the selected rows (`rows: null`) goes through `afterSelecting` of the kit, or it can overtake a selection by key. A dialog keeps the ids of
+  `param/rows/selected` from when it was opened.
 - Left out so far: the tools for pin groups and for editing categories, table groups, FMG names beside row names, colours of other projects.
 
 **Tests**: against `headless` with a synthetic project: search, select, duplicate, undo, save. A list of 406 rows scrolls there; `tests/ui_shell_lists.rs` reads one of 65,535, the most a file can have.

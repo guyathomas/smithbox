@@ -289,3 +289,105 @@ test('a long list, and a second view', async ({ page }) => {
   await page.keyboard.press('Control+z')
   await expect(panel('rows', 1).getByRole('option').filter({ hasText: 'Pellet' })).toBeVisible()
 })
+
+test('keys and dialogs reach the rows that were meant', async ({ page }) => {
+  test.setTimeout(120_000)
+  await stop()
+  cpSync(files, folder, { recursive: true })
+  // An answer takes a while, as with a big param
+  await page.route('**/*', async (route) => {
+    if (/"list\/(refresh|select|window)"/.test(route.request().postData() ?? '')) {
+      await new Promise((resolve) => setTimeout(resolve, 40))
+    }
+    await route.continue()
+  })
+  await page.goto(await start())
+  await page.getByText('Prosthetics').first().dblclick()
+  await page.locator('[data-rail=param]').click({ timeout: 60_000 })
+  const params = page.locator('[data-panel="param/params@0"]')
+  const rows = page.locator('[data-panel="param/rows@0"]')
+  const list = rows.getByRole('listbox', { name: 'Rows' })
+  const row = (text: string) => list.getByRole('option').filter({ hasText: text })
+  const selected = () => shown(list).then(() => list.getByRole('option', { selected: true }).allInnerTexts())
+  const search = rows.getByRole('search').getByRole('textbox')
+  const dialog = page.getByRole('dialog')
+  await params.getByRole('option').filter({ hasText: 'EquipParamWeapon' }).click({ timeout: 30_000 })
+  const original = [
+    '1000 Kusabimaru',
+    '2000 Mortal Blade',
+    '2000 Mortal Blade (second)',
+    '3000 Shuriken Wheel',
+    '3500 New',
+  ]
+  await expect.poll(() => shown(list)).toEqual(original)
+
+  // The second of two rows with one ID, reached by keys that don't wait
+  await row('Kusabimaru').click()
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Delete')
+  await expect.poll(() => shown(list)).toEqual(original.filter((name) => !name.includes('second')))
+  await expect(row('3000')).toHaveAttribute('aria-selected', 'true')
+  await page.keyboard.press('Control+z')
+  await expect.poll(() => shown(list)).toEqual(original)
+  await expect(row('second')).toHaveAttribute('aria-selected', 'true')
+  expect(await selected()).toHaveLength(1)
+
+  // All that a search finds, before the list shows it
+  await search.fill('id 2000')
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Control+a')
+  await page.keyboard.press('Delete')
+  await expect(rows.getByRole('status')).toHaveText('0 / 3 rows')
+  await page.keyboard.press('Control+z')
+  await expect.poll(() => shown(list)).toEqual(original.slice(1, 3))
+  await search.fill('')
+
+  // Keys in a field are for its text
+  await search.fill('Blade')
+  await search.press('Home')
+  await search.press('Delete')
+  await expect(search).toHaveValue('lade')
+  await search.press('Escape')
+  await expect.poll(() => shown(list)).toEqual(original)
+
+  // Escape and Cancel
+  await row('3000').click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'Edit ID and Name' }).click()
+  await dialog.getByRole('textbox', { name: 'Name' }).fill('Wrong')
+  await dialog.getByRole('button', { name: 'Cancel' }).click()
+  await expect(dialog).toHaveCount(0)
+  await row('3000').click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'Edit ID and Name' }).click()
+  await dialog.getByRole('textbox', { name: 'Name' }).fill('Wrong')
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Delete')
+  await page.keyboard.press('Control+d')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect.poll(() => shown(list)).toEqual(original)
+
+  // Copied rows only fit their own param
+  await row('3000').click()
+  await page.keyboard.press('Control+c')
+  await params.getByRole('option').filter({ hasText: 'ItemLotParam' }).click()
+  await page.keyboard.press('Control+v')
+  await expect(dialog.getByRole('button', { name: 'Submit' })).toHaveCount(0)
+  await dialog.getByRole('button', { name: 'Go to EquipParamWeapon' }).click()
+  await expect(dialog.getByRole('button', { name: 'Submit' })).toBeVisible()
+  await dialog.getByRole('button', { name: 'Submit' }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect.poll(() => shown(list)).toEqual([...original.slice(0, 4), '3001 Shuriken Wheel_1', '3500 New'])
+  await expect(row('3001')).toHaveAttribute('aria-selected', 'true')
+  await page.keyboard.press('Control+z')
+  await expect.poll(() => shown(list)).toEqual(original)
+
+  // A range begins at the row that is active in this param
+  await params.getByRole('option').filter({ hasText: 'ItemLotParam' }).click()
+  await row('Pellet').click()
+  await params.getByRole('option').filter({ hasText: 'EquipParamWeapon' }).click()
+  await expect(row('3000')).toHaveAttribute('aria-selected', 'true')
+  await row('second').click({ modifiers: ['Shift'] })
+  await expect(list.getByRole('option', { selected: true })).toHaveCount(2)
+  await expect(row('second')).toHaveAttribute('aria-selected', 'true')
+})

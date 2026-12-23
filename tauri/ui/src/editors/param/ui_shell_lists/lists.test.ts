@@ -6,6 +6,7 @@ import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import type { ParamsPanel, RowsPanel } from '../../../bindings/ed-param/ui_shell_lists'
+import FindDialog from './FindDialog.svelte'
 import { rowMenu } from './menus'
 import Panel from './Panel.test.svelte'
 import { listOutdated, wholeNumber } from './shared'
@@ -59,6 +60,7 @@ async function setup(which: 'params' | 'rows' | 'history', change: object = {}, 
     ],
   })
   lists.selected.add(11)
+  lists.active = 11
   const settings: Record<string, unknown> = {
     Param_PasteThenSelect: true,
     Param_PasteAfterSelection: false,
@@ -72,6 +74,7 @@ async function setup(which: 'params' | 'rows' | 'history', change: object = {}, 
     'param/params/search': () => null,
     'param/view/search': () => null,
     'param/row/duplicate-options': () => ({ fields: [{ field: 'spEffectID0', kinds: ['SpEffect'] }], targets: [] }),
+    'param/rows/selected': () => [...lists.selected],
     'param/row/set-id': () => null,
     'param/row/rename': () => null,
     'param/row/paste': () => null,
@@ -87,7 +90,14 @@ async function setup(which: 'params' | 'rows' | 'history', change: object = {}, 
   })
   const page = await render(Panel, { which })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
-  return { mock, page, sent, settings, row: (name: string) => page.getByRole('option', { name: new RegExp(name) }) }
+  return {
+    mock,
+    page,
+    sent,
+    settings,
+    lists,
+    row: (name: string) => page.getByRole('option', { name: new RegExp(name) }),
+  }
 }
 
 test('a search that fails keeps every param and says why', async () => {
@@ -167,7 +177,8 @@ test('a refused ID keeps the field and shows the reason', async () => {
 })
 
 test('the ID and name of several rows are set only by Apply, and only what was changed', async () => {
-  const { page, row, sent } = await setup('rows', { selected: 2 })
+  const { page, row, sent, lists } = await setup('rows', { selected: 2 })
+  lists.selected.add(13)
   await row('Wolf').click({ button: 'right' })
   await page.getByText('PARAM_RowWindow_Edit_Row').click()
   const dialog = page.getByRole('dialog')
@@ -175,8 +186,10 @@ test('the ID and name of several rows are set only by Apply, and only what was c
   await userEvent.keyboard('{Tab}')
   await expect.element(dialog.getByText('All 2')).toBeVisible()
   expect(sent('param/row/set-id')).toEqual([])
+  // Whatever is selected meanwhile
+  lists.selected.clear()
   await dialog.getByRole('button', { name: 'KIT_Apply' }).click()
-  await vi.waitFor(() => expect(sent('param/row/set-id')).toEqual([{ view: 0, rows: null, id: '5' }]))
+  await vi.waitFor(() => expect(sent('param/row/set-id')).toEqual([{ view: 0, rows: [11, 13], id: '5' }]))
   expect(sent('param/row/rename')).toEqual([])
 })
 
@@ -219,15 +232,16 @@ test('rows of another param are not pasted', async () => {
 })
 
 test('duplicating with options keeps them in the settings', async () => {
-  const { page, row, sent, settings } = await setup('rows')
+  const { page, row, sent, settings, lists } = await setup('rows')
   await row('Wolf').click({ button: 'right' })
   await page.getByText('PARAM_RowWindow_Duplicate_Options').click()
   const dialog = page.getByRole('dialog')
   await expect.element(dialog.getByRole('textbox').first()).toHaveValue('1')
   await dialog.getByRole('textbox').first().fill('100')
   await dialog.getByText('PARAM_Duplicate_Reference_SpEffect').click()
+  lists.selected.clear()
   await dialog.getByRole('button', { name: 'PARAM_RowWindow_Context_Duplicate_Header' }).click()
-  await vi.waitFor(() => expect(sent('param/row/duplicate')).toEqual([{ view: 0, rows: null }]))
+  await vi.waitFor(() => expect(sent('param/row/duplicate')).toEqual([{ view: 0, rows: [11] }]))
   expect(settings).toMatchObject({
     Param_Toolbar_Duplicate_Offset: 100,
     Param_Toolbar_Duplicate_AffectSpEffectField: true,
@@ -286,4 +300,75 @@ test('a search for fields leaves the lists as they are', () => {
 
 test('whole numbers', () => {
   expect(['5', ' -3 ', '+4', '1.5', '', '1e3', 'x'].map(wholeNumber)).toEqual([5, -3, 4, ...Array(4).fill(undefined)])
+})
+
+test('a pinned row is edited where it was clicked, and only there', async () => {
+  const { page, sent } = await setup('rows', { pins: [1, 2, 3] })
+  const pinned = page.getByRole('listbox', { name: 'PARAM_RowWindow_Pinned' })
+  await pinned.getByText('Dog').click({ modifiers: ['Alt'] })
+  const fields = page.getByRole('textbox', { name: 'PARAM_RowWindow_Col_Name' })
+  await expect.element(fields).toHaveFocus()
+  expect(pinned.getByRole('textbox').elements()).toHaveLength(1)
+  await fields.fill('Cat')
+  await userEvent.keyboard('{Enter}')
+  await vi.waitFor(() => expect(sent('param/row/rename')).toEqual([{ view: 0, rows: [12], name: 'Cat' }]))
+})
+
+test('comparing with a row leaves the field that is compared', async () => {
+  const { page, row, sent } = await setup('rows', {}, { 'param/rows/compare': () => null })
+  await row('Dog').click({ button: 'right' })
+  await page.getByText('PARAM_RowWindow_Context_Comparison_Header').click()
+  await page.getByText('PARAM_RowWindow_Context_Action_Set_Compare_Row', { exact: true }).click()
+  await vi.waitFor(() => expect(sent('param/rows/compare')).toEqual([{ view: 0, row: 12 }]))
+})
+
+test('the list gets a search before the panel says so', async () => {
+  const { page, sent } = await setup('rows')
+  await expect.element(page.getByText('Wolf')).toBeVisible()
+  await page.getByRole('search').getByRole('textbox').fill('dog')
+  await userEvent.keyboard('{Enter}')
+  await vi.waitFor(() => expect(sent('list/refresh').at(-1)).toMatchObject({ args: { param: 7, search: 'dog' } }))
+  expect(sent('param/view/search')).toEqual([{ view: 0, rows: 'dog', fields: null }])
+})
+
+test('nothing is dropped beside a pinned row that is at the top only because it is pinned', async () => {
+  const { page, row, sent } = await setup(
+    'rows',
+    { pins: [1] },
+    {
+      'settings/get': () => ({ ParamEditor_Row_List_Pinned_Stay_Visible: false }),
+      'param/row/move': () => null,
+    },
+  )
+  await expect.element(row('Wolf')).toBeVisible()
+  await expect.element(page.getByRole('listbox', { name: 'PARAM_RowWindow_Pinned' })).not.toBeInTheDocument()
+  page.getByRole('listbox').element().setPointerCapture = () => {}
+  const at = (name: string) => {
+    const box = row(name).element().getBoundingClientRect()
+    return { clientX: box.left + 20, clientY: box.bottom - 2 }
+  }
+  const send = (type: string, target: EventTarget, place: { clientX: number; clientY: number }) => {
+    const buttons = type === 'pointerup' ? 0 : 1
+    target.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, pointerId: 1, buttons, ...place }))
+  }
+  const drag = (from: string, to: string) => {
+    send('pointerdown', row(from).element(), at(from))
+    send('pointermove', window, { ...at(to), clientX: at(to).clientX + 9 })
+    send('pointermove', window, at(to))
+    send('pointerup', window, at(to))
+  }
+  drag('3', 'Wolf')
+  drag('3', 'Dog')
+  await vi.waitFor(() => expect(sent('param/row/move')).toHaveLength(1))
+  expect(sent('param/row/move')).toMatchObject([{ target: 12, after: true }])
+})
+
+test('an ID that no row can have is said to be missing', async () => {
+  const find = vi.fn(() => null)
+  setTexts({ PARAM_RowWindow_Find_Row_Missing: 'no {0}' })
+  const page = await render(FindDialog, { open: true, find: async () => find() !== null })
+  await page.getByRole('textbox').fill('3000000000')
+  await userEvent.keyboard('{Enter}')
+  await expect.element(page.getByText('no 3000000000')).toBeVisible()
+  expect(find).not.toHaveBeenCalled()
 })

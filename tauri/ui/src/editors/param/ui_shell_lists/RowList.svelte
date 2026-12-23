@@ -3,6 +3,7 @@
   import { tick } from 'svelte'
   import { onEvent, platform, resource, useProject, type ListRow } from '$lib/api'
   import {
+    afterSelecting,
     confirm,
     EmptyState,
     ErrorPanel,
@@ -48,13 +49,31 @@
   let field = $state<ReturnType<typeof SearchField>>()
   let list = $state<ReturnType<typeof VirtualList>>()
 
-  const search = (text: string) => api.call('param/view/search', { view: view.view, rows: text, fields: null })
+  /** A search on its way to the panel. The list gets it at once, so that the next key is for what it finds. */
+  let asked = $state.raw<{ param: number | null; text: string }>()
+  async function search(text: string) {
+    const mine = { param, text }
+    asked = mine
+    const done = () => asked === mine && (asked = undefined)
+    try {
+      await api.call('param/view/search', { view: view.view, rows: text, fields: null })
+      // Another search can have come after it, as from a link
+      setTimeout(done, 1000)
+    } catch (error) {
+      done()
+      throw error
+    }
+  }
+  const searched = $derived(asked?.param === param ? asked.text : (panel?.search ?? ''))
+  $effect(() => {
+    if (asked?.text === panel?.search) asked = undefined
+  })
   const filter: Filter = {
     is: (text) => panel?.search === text,
     toggle: (text) => void search(panel?.search === text ? '' : text).catch(report),
   }
 
-  /** The selected rows of this view. */
+  /** The rows this view has selected when the command arrives. Only within `afterSelecting`. */
   const selected = () => ({ view: view.view, rows: null })
 
   async function copy() {
@@ -69,13 +88,27 @@
     pasting = true
   }
 
+  // A dialog is for the rows it was opened for, whatever is selected or shown by the time of Apply
+  const chosen = () => api.call('param/rows/selected', { view: view.view })
+  let duplicated = $state.raw<number[]>([])
   let duplicating = $state(false)
+  async function askDuplicate() {
+    duplicated = await chosen()
+    duplicating = duplicated.length > 0
+  }
+
   let finding = $state(false)
-  let edited = $state.raw<{ row: ListRow; count: number }>()
+  let edited = $state.raw<{ row: ListRow; rows: number[] }>()
+  async function askEdit(row: ListRow) {
+    const rows = await chosen()
+    edited = { row, rows: rows.includes(row.id) ? rows : [row.id] }
+  }
 
   async function rename({ id, name }: { id?: string; name?: string }) {
-    if (id !== undefined) await api.call('param/row/set-id', { ...selected(), id })
-    if (name !== undefined) await api.call('param/row/rename', { ...selected(), name })
+    if (!edited) return
+    const of = { view: view.view, rows: edited.rows }
+    if (id !== undefined) await api.call('param/row/set-id', { ...of, id })
+    if (name !== undefined) await api.call('param/row/rename', { ...of, name })
   }
 
   async function copyText(text: 'Ids' | 'Names' | 'IdsAndNames') {
@@ -87,19 +120,20 @@
   }
 
   const run = (done: Promise<unknown>) => void done.catch(report)
+  const onSelected = (act: () => Promise<unknown>) => run(afterSelecting(act))
   const actions: RowActions = {
-    add: () => run(api.call('param/row/add', { view: view.view, id: null })),
-    edit: (row) => (edited = { row, count: row.selected ? (panel?.selected ?? 1) : 1 }),
-    copy: () => run(copy()),
-    paste: () => run(askPaste()),
-    remove: () => run(api.call('param/row/delete', selected())),
-    duplicate: () => run(api.call('param/row/duplicate', selected())),
-    duplicateWith: () => (duplicating = true),
-    duplicateTo: (target) => run(api.call('param/row/duplicate-to', { ...selected(), target })),
-    revert: () => run(api.call('param/row/reset', selected())),
-    pin: (change) => run(api.call('param/rows/pin', { view: view.view, change })),
-    compare: (row) => run(api.call('param/view/compare', { view: view.view, row, field: null })),
-    copyText: (text) => run(copyText(text)),
+    add: () => onSelected(() => api.call('param/row/add', { view: view.view, id: null })),
+    edit: (row) => onSelected(() => askEdit(row)),
+    copy: () => onSelected(copy),
+    paste: () => onSelected(askPaste),
+    remove: () => onSelected(() => api.call('param/row/delete', selected())),
+    duplicate: () => onSelected(() => api.call('param/row/duplicate', selected())),
+    duplicateWith: () => onSelected(askDuplicate),
+    duplicateTo: (target) => onSelected(() => api.call('param/row/duplicate-to', { ...selected(), target })),
+    revert: () => onSelected(() => api.call('param/row/reset', selected())),
+    pin: (change) => onSelected(() => api.call('param/rows/pin', { view: view.view, change })),
+    compare: (row) => run(api.call('param/rows/compare', { view: view.view, row })),
+    copyText: (text) => onSelected(() => copyText(text)),
     jump,
   }
 
@@ -114,33 +148,33 @@
   }
 
   // Alt+click on an ID or a name edits it in the list
-  let inline = $state.raw<{ row: number; column: 0 | 1 }>()
+  let inline = $state.raw<{ row: number; column: 0 | 1; pinned: boolean }>()
   let input = $state<ReturnType<typeof TextField>>()
-  let isSending = false
+  let sending: typeof inline
 
-  async function editInline(event: MouseEvent, row: ListRow, column: 0 | 1) {
+  async function editInline(event: MouseEvent, row: ListRow, column: 0 | 1, pinned: boolean) {
     if (!event.altKey) return
-    inline = { row: row.id, column }
+    inline = { row: row.id, column, pinned }
     await tick()
     input?.focus()
   }
 
   function endInline(focusList: boolean) {
-    if (isSending || !inline) return
+    if (!inline || inline === sending) return
     inline = undefined
     if (focusList) list?.focus()
   }
 
   async function sendInline(row: number, column: 0 | 1, text: string) {
-    isSending = true
+    const mine = (sending = inline)
     const rows = { view: view.view, rows: [row] }
     try {
       if (column === 0) await api.call('param/row/set-id', { ...rows, id: text })
       else await api.call('param/row/rename', { ...rows, name: text })
-      isSending = false
-      if (inline?.row === row) endInline(document.activeElement?.closest('.inline') !== null)
+      if (sending === mine) sending = undefined
+      if (inline === mine) endInline(document.activeElement?.closest('.inline') !== null)
     } finally {
-      isSending = false
+      if (sending === mine) sending = undefined
     }
   }
 
@@ -158,7 +192,12 @@
           label: t('PARAM_RowWindow_Row_Drag_TT', row.cells[0]),
         }
   const over = (data: unknown, row: ListRow | undefined, where: DropWhere) =>
-    isDragged(data) && data.param === param && !!row && where !== 'into'
+    isDragged(data) &&
+    data.param === param &&
+    !!row &&
+    where !== 'into' &&
+    // At the top of this list they aren't in their place
+    (pinsApart || !panel?.pins.includes(Number(row.cells[0])))
   function drop(data: unknown, row: ListRow | undefined, where: DropWhere) {
     if (!isDragged(data) || !row) return
     run(api.call('param/row/move', { view: view.view, rows: data.rows, target: row.id, after: where === 'after' }))
@@ -182,7 +221,7 @@
   const withRows = (act: () => void) => () => (param === null ? false : act())
   const step = (down: boolean) =>
     withRows(() => {
-      if (!inline) run(api.call('param/rows/step', { view: view.view, down }))
+      if (!inline) onSelected(() => api.call('param/rows/step', { view: view.view, down }))
     })
   defineShortcuts([
     { id: 'ParamEditor_Focus_Searchbar', context: 'param/rows', run: () => (field ? field.focus() : false) },
@@ -234,8 +273,8 @@
   })
 </script>
 
-{#snippet cell(row: ListRow, column: 0 | 1)}
-  {#if inline?.row === row.id && inline.column === column}
+{#snippet cell(row: ListRow, column: 0 | 1, pinned: boolean)}
+  {#if inline?.row === row.id && inline.column === column && inline.pinned === pinned}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <span
       class="inline"
@@ -255,19 +294,23 @@
     </span>
   {:else}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <span class="kit-cut" onclick={(event) => void editInline(event, row, column)}>
+    <span class="kit-cut" onclick={(event) => void editInline(event, row, column, pinned)}>
       <VanillaMark status={row.vanilla} enabled={!hasBackground}>{row.cells[column] || '\u00a0'}</VanillaMark>
     </span>
   {/if}
 {/snippet}
 
-{#snippet line(row: ListRow)}
+{#snippet cells(row: ListRow, pinned: boolean)}
   <span class={['line', isComparing && 'comparing', hasBackground && 'marked']} data-status={row.vanilla}>
-    {@render cell(row, 0)}
-    {@render cell(row, 1)}
+    {@render cell(row, 0, pinned)}
+    {@render cell(row, 1, pinned)}
     {#if isComparing}<span class="kit-cut">{row.cells[2]}</span>{/if}
   </span>
 {/snippet}
+
+<!-- A row can be in both lists -->
+{#snippet line(row: ListRow)}{@render cells(row, false)}{/snippet}
+{#snippet pinnedLine(row: ListRow)}{@render cells(row, true)}{/snippet}
 
 {#if answer.error && !panel}
   <ErrorPanel error={answer.error} onretry={answer.refresh} />
@@ -343,7 +386,7 @@
           source="param/rows"
           args={{ view: view.view, param, pinned: true, pins: panel.pins }}
           label={t('PARAM_RowWindow_Pinned')}
-          row={line}
+          row={pinnedLine}
           {rowHeight}
           {outdated}
           {menu}
@@ -354,7 +397,7 @@
       <VirtualList
         bind:this={list}
         source="param/rows"
-        args={{ view: view.view, param, search: panel.search, pins: pinsApart ? [] : panel.pins }}
+        args={{ view: view.view, param, search: searched, pins: pinsApart ? [] : panel.pins }}
         label={t('PARAM_Window_Rows')}
         row={line}
         active={panel.active?.row}
@@ -373,7 +416,7 @@
   </div>
 {/if}
 
-<EditDialog row={edited?.row} count={edited?.count ?? 1} onclose={() => (edited = undefined)} onapply={rename} />
+<EditDialog row={edited?.row} count={edited?.rows.length ?? 1} onclose={() => (edited = undefined)} onapply={rename} />
 <PasteDialog
   bind:open={pasting}
   {clipboard}
@@ -384,7 +427,7 @@
 <DuplicateDialog
   bind:open={duplicating}
   options={answered.value}
-  duplicate={() => api.call('param/row/duplicate', selected())}
+  duplicate={() => api.call('param/row/duplicate', { view: view.view, rows: duplicated })}
 />
 <FindDialog
   bind:open={finding}

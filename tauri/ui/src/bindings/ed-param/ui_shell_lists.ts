@@ -2,6 +2,12 @@
 
 import type { ChangedIds, Changes, DocId, Reveal } from '../contract'
 
+export type CompareRow = { view: number, 
+/**
+ * Null ends the comparison.
+ */
+row: number | null, };
+
 export type ExportParam = { param: DocId, };
 
 export type ParamsOf = { view: number, };
@@ -113,9 +119,11 @@ export const kinds = {
   'param/params/export': 'task',
   'param/rows/panel': 'query',
   'param/rows/text': 'query',
+  'param/rows/selected': 'query',
   'param/rows/pin': 'edit',
   'param/rows/select-all': 'edit',
   'param/rows/select-id': 'edit',
+  'param/rows/compare': 'edit',
   'param/rows/step': 'edit',
 } as const
 
@@ -126,9 +134,11 @@ declare module '$lib/api' {
     'param/params/pin': { args: PinParam; result: null }
     'param/rows/panel': { args: RowsOf; result: RowsPanel }
     'param/rows/text': { args: TextOfRows; result: string }
+    'param/rows/selected': { args: RowsOf; result: Array<number> }
     'param/rows/pin': { args: PinRows; result: null }
     'param/rows/select-all': { args: RowsOf; result: null }
     'param/rows/select-id': { args: SelectId; result: number | null }
+    'param/rows/compare': { args: CompareRow; result: null }
     'param/rows/step': { args: StepRows; result: Changes | null }
   }
   interface ProjectTasks {

@@ -23,6 +23,8 @@
     const number = wholeNumber(text)
     missing = undefined
     if (number === undefined) return
+    // No row can have it
+    if (number < -0x80000000 || number > 0x7fffffff) return void (missing = number)
     if (await find(number)) open = false
     else missing = number
   }
