@@ -92,9 +92,8 @@ impl Handler {
         }
         let Some(arguments) = tool.bind(given) else { return error(name, None) };
 
-        let token = context.meta.get_progress_token();
         let (sender, mut steps) = mpsc::unbounded_channel::<Step>();
-        let progress = token.is_some().then(|| -> Progress {
+        let progress = context.meta.get_progress_token().map(|_| -> Progress {
             Box::new(move |message, done| {
                 // Fails when nobody waits any more
                 let _ = sender.send((message.to_owned(), done));
@@ -108,17 +107,14 @@ impl Handler {
         let outcome = loop {
             tokio::select! {
                 biased;
-                Some((message, done)) = steps.recv() => {
-                    let Some(token) = token.clone() else { continue };
-                    let step = ProgressNotificationParam::new(token, done.unwrap_or_default().into());
-                    let step = step.with_message(message);
-                    let step = if done.is_some() { step.with_total(1.0) } else { step };
-                    // The client went away. The tool finishes all the same
-                    let _ = context.peer.notify_progress(step).await;
-                }
+                Some(step) = steps.recv() => tell(&context, step).await,
                 outcome = &mut work => break outcome,
             }
         };
+        // The tool can have ended between the two
+        while let Ok(step) = steps.try_recv() {
+            tell(&context, step).await;
+        }
         match outcome {
             Some(Ok(reply)) => {
                 let mut result = CallToolResult::success(reply.0.into_iter().map(content).collect());
@@ -136,6 +132,15 @@ impl Handler {
             None => error(name, None),
         }
     }
+}
+
+/// Only when the client asked for it.
+async fn tell(context: &RequestContext<RoleServer>, (message, done): Step) {
+    let Some(token) = context.meta.get_progress_token() else { return };
+    let step = ProgressNotificationParam::new(token, done.unwrap_or_default().into()).with_message(message);
+    let step = if done.is_some() { step.with_total(1.0) } else { step };
+    // The client went away. The tool finishes all the same
+    let _ = context.peer.notify_progress(step).await;
 }
 
 fn error(tool: &str, message: Option<&str>) -> CallToolResult {
