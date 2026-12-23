@@ -105,8 +105,8 @@ this version of Smithbox doesn't have its part yet.
 
 ## To check
 
-1. Settings > System > MCP Server isn't in the window yet: close Smithbox, set `"Mcp_Enable_Server": true` in `Configuration/Configuration.json` of its
-   app data and start it. The log says "The MCP server is running at http://127.0.0.1:22730/mcp."
+1. Settings > System > MCP Server: turn on "Enable MCP Server". The status says "Running at http://127.0.0.1:22730/mcp" within a second, and after
+   another port is set, that one. "Copy Address" and "Copy Command Setup" give what 2. needs.
 2. Connect a client by that address (Streamable HTTP), such as `npx @modelcontextprotocol/inspector`. Or one that starts a command:
    `{ "mcpServers": { "smithbox": { "command": "<folder>\\Smithbox.Mcp.exe", "args": ["--port", "22730"] } } }`.
 3. Ask for the status, for what uses a param row, and to compare a param and an FMG with the game's. Let it revert a row, and undo that in
