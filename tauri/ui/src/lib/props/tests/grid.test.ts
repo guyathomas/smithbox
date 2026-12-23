@@ -158,7 +158,10 @@ test('the names of options follow an edit in another editor', async () => {
   const { page, mock } = await setup([
     { path: 'Sound', widget: { kind: 'Enum', options: { Named: 'sounds' } }, value: ['2'] },
   ])
-  await expect.element(page.getByRole('combobox', { name: 'Sound: sounds 2' })).toBeVisible()
+  // Its list was open once: those names aren't kept either
+  await page.getByRole('combobox', { name: 'Sound: sounds 2' }).click()
+  await expect.element(page.getByRole('option').first()).toBeVisible()
+  await userEvent.keyboard('{Escape}')
   let asked = 0
   mock.use({
     'props/options': async () => {
@@ -185,6 +188,23 @@ test('the names of options follow an edit in another editor', async () => {
   await expect.element(page.getByRole('combobox', { name: 'Sound: Thunder' })).toBeVisible()
   await new Promise((resolve) => setTimeout(resolve, 60))
   expect(asked).toBe(2)
+})
+
+test('a number can be typed also when an option has no number yet', async () => {
+  const options = {
+    Inline: [
+      { value: '2', label: 'Rain' },
+      { value: 'NEW_ID', label: 'New Option' },
+    ],
+  }
+  const text = { Inline: ['A', 'B'].map((value) => ({ value, label: value })) }
+  const { page } = await setup([
+    { path: 'Sound', widget: { kind: 'Enum', options }, value: ['2'] },
+    { path: 'Kind', widget: { kind: 'Enum', options: text }, value: ['A'] },
+  ])
+  await expect.element(page.getByRole('textbox', { name: 'Sound', exact: true })).toHaveValue('2')
+  await expect.element(page.getByRole('combobox', { name: 'Kind: A' })).toBeVisible()
+  await expect.element(page.getByRole('textbox', { name: 'Kind', exact: true })).not.toBeInTheDocument()
 })
 
 test('flags: quick clicks add up', async () => {
