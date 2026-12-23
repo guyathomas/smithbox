@@ -95,6 +95,8 @@ pub(super) fn object_count(flver: &Flver2) -> usize {
 pub struct Sidecar<T> {
     pub object: u32,
     pub data: Arc<T>,
+    /// The same data as long as it is that of the file. `None` for one that isn't in it.
+    pub(super) stored: Option<Arc<T>>,
     pub(super) compression: DcxType,
     /// Its name in the binder, in lower case. `None` for one of a map, which isn't saved with the model, and for one that was
     /// made here.
@@ -113,7 +115,7 @@ pub struct Collision {
     pub name: String,
     /// The binder beside the model's own that has it, without folder and extension.
     pub binder: Option<String>,
-    /// `None` when it can't be read, as those of Dark Souls II.
+    /// `None` when it can't be read.
     pub document: Option<Arc<HavokDocument>>,
 }
 
@@ -163,7 +165,8 @@ impl ModelObject {
 impl<T> Sidecar<T> {
     fn new(ids: &mut Range<u32>, file: Option<FileRead<T>>) -> Option<Self> {
         let FileRead { data, compression, file } = file?;
-        Some(Self { object: ids.next()?, data: Arc::new(data), compression, file, added: None })
+        let data = Arc::new(data);
+        Some(Self { object: ids.next()?, stored: Some(data.clone()), data, compression, file, added: None })
     }
 
     /// One that is made here. A save puts it in the binder (`SetCreatedEdgeFile`, `SetCreatedGrassFile`), if the file can have
@@ -172,10 +175,16 @@ impl<T> Sidecar<T> {
         Self {
             object: 0,
             data: Arc::new(data),
+            stored: None,
             compression: DcxType::None,
             file: None,
             added: Some(NewName::default()),
         }
+    }
+
+    /// Whether it has edits that aren't in its file.
+    pub(super) fn is_changed(&self) -> bool {
+        !self.stored.as_ref().is_some_and(|stored| Arc::ptr_eq(stored, &self.data))
     }
 
     /// Not in the binder yet.

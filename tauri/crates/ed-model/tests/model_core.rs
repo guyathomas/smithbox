@@ -6,12 +6,14 @@ mod world;
 use ed_model::model_core::*;
 use ed_model::model_edits::{DuplicateObjects, EditFields, FieldEdit};
 use sb_assets::flver::flver2::Flver2;
-use sb_containers::binder::Bnd4;
+use sb_containers::binder::{Bnd4, FileFlags};
+use sb_containers::BinderFile;
 use sb_contract::event::ViewChange;
 use sb_contract::list::SelectMode;
 use sb_contract::*;
 use sb_edit::Edit;
 use sb_io::{SoulsFile, Vector3};
+use sb_mapfiles::edge::{Edge, EdgeEntry};
 use world::*;
 
 /// Gives the first material another name.
@@ -308,11 +310,13 @@ fn a_save_writes_the_unsaved_models() {
     assert_eq!((&*files[0].1.materials[0].name, files[1].1.meshes.len()), ("One", 3));
     assert!(!world.is_unsaved(first));
 
+    // The setting to write models without edits is for the one that is shown
     world.set(|settings| settings.ModelEditor_Allow_Unmodified_Save = true);
     world.edit(|project| ModelViews::unload(project, view));
     assert!(!is_open(&world, second));
     world.show(view, "c1010").unwrap();
-    assert_eq!(written(&world, SaveScope::All), ["chr/c1000.chrbnd.dcx", "chr/c1010.chrbnd.dcx"]);
+    assert!(written(&world, SaveScope::All).is_empty());
+    assert_eq!(written(&world, SaveScope::Current { view }), ["chr/c1010.chrbnd.dcx"]);
 
     // A model without a view is closed once it is saved
     world.set(|settings| settings.ModelEditor_Allow_Unmodified_Save = false);
@@ -397,4 +401,48 @@ fn unloading_the_editor_closes_everything() {
     });
     assert!(world.read(|project| project.parts.get::<ModelBank>().is_err()));
     assert!(world.read(|project| ModelEditor.unsaved(project)).is_empty());
+}
+
+#[test]
+fn models_that_share_a_file_keep_each_others_edits() {
+    let mut files = Bnd4::from_bytes(&binder(&[("o000100", model()), ("o000100_1", model())])).unwrap();
+    let edge = Edge { id: 1, edges: vec![EdgeEntry::default()] }.to_bytes().unwrap();
+    files.files.push(BinderFile::new(FileFlags::FLAG1, 1300, Some("e000100.edge".to_owned()), edge));
+    let path = "obj/o000100.objbnd.dcx";
+    let world = World::new(&[(path, files.to_bytes().unwrap())]);
+    let file = world.file("o000100");
+    let first = show_model(&world.cx(), 0, file, "o000100").unwrap().unwrap();
+    let view = world.edit(ModelViews::open);
+    let second = show_model(&world.cx(), view, file, "o000100_1").unwrap().unwrap();
+    let set_id = |view: u32, model: DocId, id: i32| {
+        let edge = world.objects(model, ObjectKind::Edge)[0];
+        world.edit(|project| {
+            let edit = EditFields::new(project, model, vec![FieldEdit::set_field(edge, "ID", id)])?.unwrap();
+            project.execute(history(view), Box::new(edit))
+        });
+    };
+    let id = || {
+        let data = std::fs::read(world.folder.join("project").join(path)).unwrap();
+        let file = Bnd4::from_bytes(&data).unwrap().files.pop().unwrap();
+        Edge::from_bytes(&file.bytes).unwrap().id
+    };
+
+    // Each has the EDGE file of the object, and only the first changes it
+    set_id(0, first, 2);
+    rename(&world, view, "Other");
+    assert_eq!(written(&world, SaveScope::All), [path]);
+    assert_eq!(id(), 2);
+    rename(&world, view, "Another");
+    assert_eq!(written(&world, SaveScope::All), [path]);
+    assert_eq!(id(), 2);
+    // Undoing what was saved is an edit too
+    assert!(undo(&world, 0));
+    assert_eq!(written(&world, SaveScope::All), [path]);
+    assert_eq!(id(), 1);
+    set_id(view, second, 3);
+    set_id(0, first, 4);
+    written(&world, SaveScope::Current { view });
+    assert_eq!(id(), 3);
+    written(&world, SaveScope::Current { view: 0 });
+    assert_eq!(id(), 4);
 }

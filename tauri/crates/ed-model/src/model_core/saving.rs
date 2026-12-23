@@ -111,14 +111,16 @@ impl Model {
     }
 
     fn written(&self) -> Written {
-        let edge = self.edge.as_ref().map(|_| SidecarKind::Edge);
-        let grass = self.grass.as_ref().map(|_| SidecarKind::Grass);
         Written {
             id: self.id,
             container: self.container,
             version: self.version,
             meshes: self.meshes.clone(),
-            sidecars: edge.into_iter().chain(grass).collect(),
+            clm2: self.clm2.clone(),
+            hkxpwv: self.hkxpwv.clone(),
+            edge: self.edge.clone(),
+            grass: self.grass.clone(),
+            acb: self.acb.clone(),
         }
     }
 
@@ -134,22 +136,42 @@ struct Written {
     container: u32,
     version: u32,
     meshes: Vec<u32>,
-    sidecars: Vec<SidecarKind>,
+    clm2: Option<Sidecar<Clm2>>,
+    hkxpwv: Option<Sidecar<Hkxpwv>>,
+    edge: Option<Sidecar<Edge>>,
+    grass: Option<Sidecar<Grass>>,
+    acb: Option<Sidecar<Acb>>,
 }
 
 impl Written {
     fn note(self, project: &mut Project) {
         if let Ok(index) = project.parts.get::<SidecarIndex>() {
             // Some may be new in the file
-            self.sidecars.iter().for_each(|kind| index.add(self.container, *kind));
+            let edge = self.edge.as_ref().map(|_| SidecarKind::Edge);
+            let grass = self.grass.as_ref().map(|_| SidecarKind::Grass);
+            edge.into_iter().chain(grass).for_each(|kind| index.add(self.container, kind));
         }
         if let Some(doc) = project.parts.get_mut::<ModelBank>().ok().and_then(|bank| bank.open_mut(self.id).ok()) {
             if doc.version == self.version {
                 doc.meshes_were_written(&self.meshes);
             }
+            is_stored(&mut doc.clm2, self.clm2);
+            is_stored(&mut doc.hkxpwv, self.hkxpwv);
+            is_stored(&mut doc.edge, self.edge);
+            is_stored(&mut doc.grass, self.grass);
+            is_stored(&mut doc.acb, self.acb);
         }
         if let Err(error) = ModelViews::close_unused(project, self.id) {
             tracing::error!("A model that was saved couldn't be closed: {error}");
+        }
+    }
+}
+
+fn is_stored<T>(file: &mut Option<Sidecar<T>>, written: Option<Sidecar<T>>) {
+    if let (Some(file), Some(written)) = (file, written) {
+        // Another one can have taken its place since
+        if file.object == written.object {
+            file.stored = Some(written.data);
         }
     }
 }
@@ -265,24 +287,28 @@ impl Entries<'_> {
     }
 
     /// A file goes back to where it was read from: a binder can have those of several models, which are told apart only by
-    /// that.
+    /// that. One without edits stays as it is. Two models of an object of Sekiro share an EDGE file, and in C# the edits of
+    /// the first are lost to the second, which writes what it once read.
     fn put_file<T: SoulsFile>(&mut self, file: &Option<Sidecar<T>>, kind: &str, files: &SaveFiles) {
         let Some((sidecar, name)) = file.as_ref().and_then(|file| Some((file, file.file()?))) else { return };
         let key = format!("MODEL_Data_Failed_To_Write_{kind}");
-        let bytes = match sidecar.bytes() {
+        let bytes = sidecar.is_changed().then(|| sidecar.bytes()).transpose();
+        let bytes = match bytes {
             Ok(bytes) => bytes,
             Err(error) => return self.errors.push(self.source.failed(&key, &name, error)),
         };
         let places = self.files.iter_mut().filter(|file| name_of(file).to_lowercase() == name);
         let mut is_there = false;
         for place in places {
-            place.bytes.clone_from(&bytes);
-            self.count += 1;
             is_there = true;
+            if let Some(bytes) = &bytes {
+                place.bytes.clone_from(bytes);
+                self.count += 1;
+            }
         }
-        if is_there {
+        if is_there && bytes.is_some() {
             tracing::info!("{}", (self.source.text)(&format!("MODEL_Data_Write_{kind}_Log"), &[&name]));
-        } else {
+        } else if !is_there {
             // Someone else took it out. C# says nothing
             files.warn((self.source.text)(&key, &[&name]));
         }

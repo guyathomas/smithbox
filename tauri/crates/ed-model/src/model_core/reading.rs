@@ -218,7 +218,8 @@ fn find_model(source: &Source, binder: &ModelBinder, name: &str) -> Result<Optio
     }
 }
 
-/// Only the model, as the game has it (`ModelWrapper.ReadVanillaFlver`). `None` when the game has no such file.
+/// Only the model, as the game has it (`ModelWrapper.ReadVanillaFlver`). `None` when the game has no such file. Of two with
+/// the name it is the one that a load takes; C# takes the other one here.
 pub fn read_vanilla(source: &Source, container: &ModelContainer, name: &str) -> Result<Option<Flver2>> {
     let fs = source.model.files.vanilla();
     let model = if container.form == FileForm::Loose {
