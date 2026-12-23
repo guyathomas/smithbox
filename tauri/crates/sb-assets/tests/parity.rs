@@ -2,12 +2,12 @@
 
 use sb_assets::flver::edge_geom::decompress_indexes;
 use sb_assets::flver::{
-    compute_bone_world_matrix, flver0::Flver0, flver2::Flver2, LayoutMember, LayoutSemantic, LayoutType, Matrix4x4,
-    Node, Vertex, VertexColor, WriteQueue,
+    compute_bone_world_matrix, flver0::Flver0, flver2::Flver2, LayoutMember, LayoutSemantic, LayoutType, Node, Vertex,
+    VertexColor, WriteQueue,
 };
 use sb_assets::tpf::{texture_format, Dds, DxgiFormat, HeaderDxt10, Platform, TexHeader, TexType, Texture};
 use sb_assets::{Btab, Btl, Enfl, EnflEntry, Light, Matbin, Mtd, Tpf};
-use sb_io::{Reader, Result, SoulsFile, Vector3, Vector4, Writer};
+use sb_io::{Matrix4x4, Reader, Result, SoulsFile, Vector3, Vector4, Writer};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_json::Value;
 use std::path::PathBuf;
@@ -328,12 +328,14 @@ fn node(value: &Value) -> Node {
     }
 }
 
-/// Sines and cosines may differ in the last bit.
+/// Bit for bit on Linux, where the fixtures were made. Elsewhere the C runtime's sines may differ in the last bit.
 fn assert_matrix(expected: &Value, actual: Matrix4x4) {
     let expected: Vec<f32> = expected.as_array().unwrap().iter().map(|v| v.as_f64().unwrap() as f32).collect();
-    let actual = actual.concat();
-    let is_close = expected.iter().zip(&actual).all(|(a, b)| (a - b).abs() < 1e-5);
-    assert!(is_close && expected.len() == actual.len(), "{expected:?} in C#, {actual:?} here");
+    let actual: Vec<f32> = actual.rows().into_iter().flat_map(|row| [row.x, row.y, row.z, row.w]).collect();
+    let is_same =
+        |(a, b): (&f32, &f32)| a.to_bits() == b.to_bits() || !cfg!(target_os = "linux") && (a - b).abs() < 1e-5;
+    assert_eq!(expected.len(), actual.len());
+    assert!(expected.iter().zip(&actual).all(is_same), "{expected:?} in C#, {actual:?} here");
 }
 
 // ---------------------------------------------------------------------------------------------------------- Textures

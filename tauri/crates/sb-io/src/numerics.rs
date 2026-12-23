@@ -440,6 +440,34 @@ impl Neg for Quaternion {
     }
 }
 
+/// `System.Numerics.Plane`: the points where the dot product with `normal` plus `d` is 0.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Plane {
+    pub normal: Vector3,
+    pub d: f32,
+}
+
+impl Plane {
+    pub const fn new(normal: Vector3, d: f32) -> Self {
+        Self { normal, d }
+    }
+
+    /// `Plane.Normalize`: a normal of length 1. A normal too long to measure gives a plane of zeros.
+    pub fn normalize(self) -> Self {
+        let length_squared = self.normal.length_squared();
+        if length_squared == f32::INFINITY {
+            return Self::default();
+        }
+        let length = length_squared.sqrt();
+        Self { normal: self.normal / length, d: self.d / length }
+    }
+
+    /// `Plane.DotCoordinate`: the distance of a point from a normalized plane, positive on the side of the normal.
+    pub fn dot_coordinate(self, value: Vector3) -> f32 {
+        self.normal.extend(self.d).dot(value.extend(1.0))
+    }
+}
+
 /// `System.Numerics.Matrix4x4`: `m41`, `m42` and `m43` are the translation.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 #[repr(C)]

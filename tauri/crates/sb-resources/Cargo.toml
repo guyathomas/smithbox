@@ -1,0 +1,17 @@
+[package]
+name = "sb-resources"
+description = "What the renderer needs to know about the game's data before it draws it. No GPU"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-assets.workspace = true
+sb-contract.workspace = true
+sb-io.workspace = true
+sb-params.workspace = true
+sb-settings.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true

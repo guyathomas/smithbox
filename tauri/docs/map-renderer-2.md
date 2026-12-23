@@ -25,7 +25,7 @@ Read [map-renderer.md](map-renderer.md) first: the decision, the pipeline, state
   (keypad 9), `Reset`; optional switch to orthographic.
 - Slice (`Viewport_Toggle_Slice`): Alt+wheel thickness, Alt+Shift+wheel moves the focus.
 - Frame a box or position, camera shake, FOV override (cutscenes), camera clip sphere, near and far clip.
-- Start at (0, 0.25, -5); left-handed view.
+- Starts at the origin, and a reset puts it at (0, 0.25, -5); left-handed view.
 
 ### 7.3 Selecting, gizmos, grids
 
@@ -166,7 +166,7 @@ Editor with textures, camera and picking, without the lighting, shadow, fog and 
 ### 10.1 Notes and how to prove each
 
 - **math-camera**: C# generator writes JSON of matrices, Euler conversions, frustum tests, camera moves; compare to 1e-5.
-- **undo-selection**: port `UndoStackTests`; a unit test for the forward order of compound undo.
+- **undo-selection**: port `UndoStackTests`; a unit test that a compound undoes the last action first (`undo-order.md`).
 - **gpu-core**: headless tests on lavapipe. Allocator tested against a C# trace of allocate and free.
 - **presenter**: the only package whose result is numbers. Report per platform: fps, latency, CPU, at 720p, 1080p, 1440p.
 - **scene-core, pipeline**: sort keys, instance bytes, draw grouping and culled sets as fixtures; `SceneParam` byte layout against C#.

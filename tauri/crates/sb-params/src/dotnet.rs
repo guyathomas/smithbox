@@ -93,22 +93,28 @@ fn normalize_float(text: &str) -> Option<String> {
     check_number_end(&bytes[i.min(bytes.len())..]).then_some(out)
 }
 
+/// NaN as .NET reads it, whatever its sign in the text. Rust's own has another sign bit, and the bits get into files.
+const NAN_F32: f32 = f32::from_bits(0xFFC0_0000);
+const NAN_F64: f64 = f64::from_bits(0xFFF8_0000_0000_0000);
+
 /// The names of the values that aren't numbers, in any letter case.
 fn parse_non_finite(text: &str) -> Option<f64> {
     let text = text.trim().to_ascii_lowercase();
     match text.as_str() {
         "infinity" | "+infinity" => Some(f64::INFINITY),
         "-infinity" => Some(f64::NEG_INFINITY),
-        "nan" | "+nan" | "-nan" => Some(f64::NAN),
+        "nan" | "+nan" | "-nan" => Some(NAN_F64),
         _ => None,
     }
 }
 
 /// `float.Parse`. Values out of range become infinite.
-pub(crate) fn parse_f32(text: &str) -> Result<f32> {
+pub fn parse_f32(text: &str) -> Result<f32> {
     match normalize_float(text) {
         Some(number) => number.parse().map_err(|_| not_a_number(text)),
-        None => parse_non_finite(text).map(|v| v as f32).ok_or_else(|| not_a_number(text)),
+        None => parse_non_finite(text)
+            .map(|v| if v.is_nan() { NAN_F32 } else { v as f32 })
+            .ok_or_else(|| not_a_number(text)),
     }
 }
 

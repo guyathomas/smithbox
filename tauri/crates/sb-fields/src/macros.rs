@@ -189,6 +189,7 @@ macro_rules! named_values {
                     name: $crate::private::Cow::Borrowed($label),
                     value: $value,
                 }),*]),
+                closed: false,
             };
 
             /// The C# name of the value, if it has one.

@@ -1,0 +1,24 @@
+[package]
+name = "sb-maps"
+description = "Map files for every editor: the list of maps, reading one, field metadata, search and mass edit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-core.workspace = true
+sb-containers.workspace = true
+sb-fields.workspace = true
+sb-io.workspace = true
+sb-msb.workspace = true
+sb-params.workspace = true
+indexmap.workspace = true
+parking_lot.workspace = true
+roxmltree.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true

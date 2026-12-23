@@ -1,0 +1,47 @@
+{
+  "file": {
+    "strings": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "sound_defs": [
+      {
+        "name": "a",
+        "property_index": 0,
+        "waveforms": [
+          {
+            "weight": 100,
+            "path": "a",
+            "bank": 0,
+            "bank_name": "ab",
+            "index": 0,
+            "length_ms": 18769,
+            "file_stem": "a"
+          }
+        ]
+      }
+    ],
+    "events": [],
+    "error": null,
+    "legacy": false,
+    "bank_names": [
+      "ab"
+    ],
+    "events_for_bank": [
+      [],
+      [],
+      []
+    ]
+  },
+  "bank_names": [
+    "ab"
+  ],
+  "strings": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ]
+}

@@ -31,16 +31,31 @@ export interface ListOptions {
 /** Steps to a row that isn't loaded yet, and selections that wait for an earlier one: those of every list on the page. */
 const steps = new Set<Promise<unknown>>()
 const flushes = new Set<() => void>()
+/** What `afterSelecting` holds back, each until it is on its way. */
+const held = new Set<Promise<void>>()
 
 /**
  * Runs `act`, which is for the selected rows, after everything the user has selected up to now. Without this a key such as
  * Delete, pressed right after an arrow key, is for the row before.
  */
 export async function afterSelecting<T>(act: () => Promise<T>): Promise<T> {
-  if (steps.size) await Promise.allSettled([...steps])
-  flushes.forEach((flush) => flush())
-  return act()
+  let sent = () => {}
+  if (steps.size) {
+    const mine = new Promise<void>((resolve) => (sent = resolve))
+    held.add(mine)
+    await Promise.allSettled([...steps])
+    held.delete(mine)
+  }
+  try {
+    flushes.forEach((flush) => flush())
+    return act()
+  } finally {
+    sent()
+  }
 }
+
+/** What is for the rows that are selected now and still waits: a later key must not select others before it is sent. */
+export const heldBack = (): Promise<unknown> | undefined => (held.size ? Promise.all(held) : undefined)
 
 export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOptions) {
   let count = $state(0)
@@ -58,6 +73,8 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
   let because: 'args' | 'change' = 'change'
   let rowsStale = false
   let sourceStale = false
+  /** How often the rows of this very range were asked for and didn't come. */
+  let tries = 0
   /** Changes that came while the list was being made, when it wasn't known yet which documents it is made from. */
   let early: DocChanged[] | undefined
 
@@ -111,7 +128,7 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
   async function work() {
     pumping = true
     let retried = false
-    let tries = 0
+    tries = 0
     while (!ended) {
       try {
         if (sourceStale) {
@@ -223,6 +240,8 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
     row: (index: number): ListRow | undefined => loaded.rows[index - loaded.first],
 
     setRange(first: number, last: number) {
+      // Answers for where the list was before are no reason to give up on where it is now
+      if (first !== range.first || last !== range.last) tries = 0
       range = { first, last }
       pump()
     },

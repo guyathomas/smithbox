@@ -11,6 +11,7 @@ import {
   defineOverlays,
   definePanels,
   defineShortcuts,
+  defineTools,
   navigate,
   openTool,
   Shell,
@@ -20,7 +21,8 @@ import {
 } from '..'
 import { clearLog, log } from '../log.svelte'
 import { texts } from '../demo/assets'
-import { overlays, panels, views } from '../define'
+import { overlays, panels, tools, views } from '../define'
+import Notice from './Notice.test.svelte'
 import { demoViews, defineDemo } from '../demo/panels'
 import { inOrder, moved, editors } from '../editors'
 import { defaultKeys, fakeProgram, type FakeProgram } from '../testing'
@@ -63,6 +65,9 @@ afterEach(async () => {
   shell.logOpen = undefined
   unsaved.failed = []
   panels.delete('param/newer')
+  panels.delete('project/more')
+  tools.delete('param/designs')
+  tools.delete('param/draft')
   overlays.clear()
 })
 
@@ -412,6 +417,85 @@ test('views have their own panels, and the tools follow the active one', async (
   expect(openTool('param/none')).toBe(false)
 })
 
+test('a tool that only some projects have', async () => {
+  const has = new Map<number, () => Promise<boolean>>()
+  await start((program) => {
+    defineTools({
+      'param/designs': {
+        title: 'Designs',
+        load: () => import('../demo/Note.svelte'),
+        available: (api) => has.get(api.id)!(),
+      },
+    })
+    for (const name of ['One', 'Two', 'Three']) program.addProject(name)
+  })
+  let answer = (_: boolean) => {}
+  has.set(3, () => new Promise((resolve) => (answer = resolve)))
+  has.set(2, async () => true)
+  has.set(1, async () => {
+    throw new ApiError({ code: 'Refused', message: 'No answer', details: null })
+  })
+  const names = () => shell.toolsOf('param', shell.selected!).map(([id]) => id)
+  const others = ['param/mass-edit', 'param/csv', 'param/find']
+  const said = vi.fn()
+  const remove = defineShortcuts([
+    { id: 'Copy', run: said },
+    { id: 'Copy', context: 'param', run: () => openTool('param/designs') },
+  ])
+  const copy = () => press(panel('param/rows@0')!, 'KeyC', { ctrlKey: true })
+
+  // None is shown before it is known which there are
+  await show('param', 'param/rows@0')
+  expect(names()).toEqual([])
+  answer(false)
+  await vi.waitFor(() => expect(names()).toEqual(others))
+  copy()
+  expect(said).toHaveBeenCalledOnce()
+
+  await shell.select(2)
+  await vi.waitFor(() => expect(names()).toEqual([...others, 'param/designs']))
+  await vi.waitFor(() => expect(panel('param/rows@0')?.childElementCount).toBeGreaterThan(0))
+  copy()
+  expect(said).toHaveBeenCalledOnce()
+  await vi.waitFor(() => expect(panel('param/tools')!.textContent).toContain('Designs'))
+
+  await shell.select(1)
+  await vi.waitFor(() => expect(names()).toEqual(others))
+  expect(log.warnings.at(-1)?.text).toBe('No answer')
+  remove()
+})
+
+test('a tool stays as it is while another editor or project is shown', async () => {
+  await start((program) => {
+    defineTools({
+      'param/draft': { title: 'Draft', load: () => import('./Draft.test.svelte') },
+      'param/designs': {
+        title: 'Designs',
+        load: () => import('../demo/Note.svelte'),
+        available: async () => (await new Promise((resolve) => setTimeout(resolve, 5)), false),
+      },
+    })
+    for (const name of ['One', 'Two']) program.addProject(name)
+  })
+  await show('param', 'param/rows@0')
+  openTool('param/draft')
+  const draft = () => panel('param/tools')?.querySelector<HTMLInputElement>('[aria-label=Draft]')
+  await vi.waitFor(() => expect(draft()).toBeTruthy())
+  const before = draft()!
+  before.value = 'half a text'
+  const asked = () => new Promise((resolve) => setTimeout(resolve, 60))
+  shell.activate('project')
+  await asked()
+  await show('param', 'param/rows@0')
+  await asked()
+  expect(draft()).toBe(before)
+  await shell.select(1)
+  await asked()
+  await shell.select(2)
+  await asked()
+  expect(draft()).toBe(before)
+})
+
 test('a panel that fails leaves the others alone', async () => {
   await start((program) => program.addProject('One'))
   await show('param', 'param/fields@0')
@@ -518,6 +602,22 @@ test('files that can’t be saved are shown', async () => {
   await contains(page.getByRole('dialog'), 'Another program has the file open.')
 })
 
+test('a view menu with nothing but the layout has no line above it', async () => {
+  const load = () => import('../demo/Note.svelte')
+  await start(() =>
+    // As the Project Editor, whose panels can't be closed
+    definePanels({
+      'project/projects': { title: 'Projects', closable: false, load },
+      'project/more': { title: 'More', closable: false, load },
+    }),
+  )
+  await page.getByRole('menuitem', { name: 'View' }).click()
+  const menu = page.getByRole('menu', { name: 'View' })
+  await expect.element(menu.getByRole('menuitem')).toHaveTextContent(texts.SHELL_Reset_Layout!)
+  await expect.element(menu.getByRole('separator')).not.toBeInTheDocument()
+  await userEvent.keyboard('{Escape}')
+})
+
 test('tasks and the menus of an editor', async () => {
   await start((program) => program.addProject('One'))
   await show('param', 'param/rows@0')
@@ -542,6 +642,40 @@ test('tasks and the menus of an editor', async () => {
   expect(run).toHaveBeenCalledOnce()
   shell.activate('project')
   await expect.element(page.getByRole('menuitem', { name: 'Extra' })).not.toBeInTheDocument()
+  remove()
+})
+
+test('a notice is after the menus of its editor, for the shown project', async () => {
+  const load = vi.fn(async () => ({ default: Notice as never }))
+  const remove = defineMenus({ editor: 'param', notice: load })
+  await start((program) => {
+    program.addProject('One')
+    program.addProject('Two')
+  })
+  const notice = (project: number) => page.getByRole('status').filter({ hasText: `Notice for ${project}` })
+  expect(load).not.toHaveBeenCalled()
+  await show('param', 'param/rows@0')
+  await expect.element(notice(2)).toBeVisible()
+  // However long it is, the logs can be opened, also beside a task
+  program.task({ id: 4, title: 'Loading the map', progress: 0.5 })
+  const text = notice(2).element().firstElementChild ?? notice(2).element()
+  text.append(' and more'.repeat(100))
+  for (const width of [1200, 800]) {
+    await page.viewport(width, 700)
+    document.querySelector<HTMLElement>('header.bar')!.style.width = `${width}px`
+    await vi.waitFor(() => {
+      const { left, width, y, height } = document.querySelector('.logs')!.getBoundingClientRect()
+      expect(width).toBeGreaterThan(100)
+      expect(document.elementFromPoint(left + 5, y + height / 2)?.closest('.logs')).toBeTruthy()
+      const task = page.getByRole('button', { name: 'Running tasks' }).element().getBoundingClientRect()
+      expect(task.right).toBeLessThanOrEqual(innerWidth)
+    })
+  }
+  await shell.select(1)
+  await expect.element(notice(1)).toBeVisible()
+  await expect.element(notice(2)).not.toBeInTheDocument()
+  shell.activate('project')
+  await expect.element(notice(1)).not.toBeInTheDocument()
   remove()
 })
 
@@ -592,4 +726,44 @@ test('an overlay lies over every editor and leaves it the keyboard', async () =>
   program.changed()
   await expect.element(overlay).not.toBeInTheDocument()
   expect(log.warnings.some(({ text }) => text.includes('An overlay that is missing'))).toBe(true)
+})
+
+test('an overlay that fails starts anew once in each project, and the shell goes on', async () => {
+  await start((program) => {
+    program.addProject('One')
+    program.addProject('Two')
+    program.addProject('Three')
+    defineOverlays({
+      'project/findings': { load: () => import('../demo/Floating.svelte') },
+      'project/others': { load: () => import('../demo/Note.svelte') },
+      'project/broken': {
+        load: () => {
+          throw new Error('An overlay that is not even loaded')
+        },
+      },
+    })
+  })
+  const overlay = page.getByRole('region', { name: 'Findings' })
+  const errors = () => log.warnings.map((line) => line.text)
+  const goTo = async (project: number) => {
+    await shell.select(project)
+    await contains(overlay, `Project ${project}`)
+    await show('param', 'param/rows@0')
+    expect(shell.dock?.api?.id).toBe(project)
+  }
+  await goTo(3)
+  await button('Break it').click()
+  await vi.waitFor(() => expect(errors()).toContain('An overlay that fails'))
+  await contains(overlay, 'Project 3')
+  await button('Break it').click()
+  await expect.element(overlay).not.toBeInTheDocument()
+  expect(panel('param/rows@0')!.querySelector('[role=listbox]')).not.toBeNull()
+
+  await goTo(2)
+  await button('Break it later').click()
+  await goTo(1)
+  await goTo(3)
+  for (const text of ['An overlay that fails when it goes', 'An overlay that is not even loaded']) {
+    await vi.waitFor(() => expect(errors()).toContain(text))
+  }
 })
