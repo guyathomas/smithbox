@@ -65,6 +65,8 @@ pub fn check_clip(clip: Option<&Clip>, skeleton: &SkeletonData, expected: &Value
         (Some(motion), Some(count)) => {
             assert_eq!(motion.samples().len() as u64, count, "{name}");
             values.check(&vector(motion.sample_raw(0.3)), Match::Exact, || format!("{name}: root motion"));
+            let up = motion.up();
+            assert_same(&[up.x, up.y, up.z], &floats(&expected["Up"]), Match::Exact, || format!("{name}: up"));
         }
         (motion, _) => panic!("{name} has the root motion {motion:?}."),
     }

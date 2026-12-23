@@ -25,7 +25,8 @@
       "BoneToTrack": "4 -1 0 -1 3 -1 -1",
       "SlotToFloatTrack": "",
       "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 0 1"
     },
     "Scene": [
       {
@@ -103,7 +104,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -129,7 +131,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -160,7 +163,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 1 0"
     },
     "Scene": [
       {
@@ -186,7 +190,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -217,7 +222,8 @@
       "BoneToTrack": "0 1 2 3 4 5 -1",
       "SlotToFloatTrack": "",
       "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 0 1"
     },
     "Scene": [
       {
@@ -295,7 +301,8 @@
       "BoneToTrack": "0 1 2 3 -1 -1 -1",
       "SlotToFloatTrack": "",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -321,7 +328,8 @@
           "BoneToTrack": "0 1 2 3 -1 -1 -1",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -352,7 +360,8 @@
       "BoneToTrack": "0 1 2 3 -1 -1 -1",
       "SlotToFloatTrack": "",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 1 0"
     },
     "Scene": [
       {
@@ -378,7 +387,8 @@
           "BoneToTrack": "0 1 2 3 -1 -1 -1",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -412,7 +422,8 @@
       "BoneToTrack": "4 -1 0 -1 3 -1 -1",
       "SlotToFloatTrack": "1 0",
       "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 0 1"
     },
     "Scene": [
       {
@@ -441,7 +452,8 @@
           "BoneToTrack": "4 -1 0 -1 3 -1 -1",
           "SlotToFloatTrack": "1 0",
           "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -462,7 +474,8 @@
           "BoneToTrack": "0 1",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 3.75 4 7.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -484,7 +497,8 @@
           "BoneToTrack": "0",
           "SlotToFloatTrack": "0",
           "Times": "0 0.4 1 3.75 8 8.5 10.75 11 14.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -528,7 +542,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -557,7 +572,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -591,7 +607,8 @@
       "BoneToTrack": "4 -1 0 -1 3 -1 -1",
       "SlotToFloatTrack": "1 0",
       "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 0 1"
     },
     "Scene": [
       {
@@ -620,7 +637,8 @@
           "BoneToTrack": "4 -1 0 -1 3 -1 -1",
           "SlotToFloatTrack": "1 0",
           "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -641,7 +659,8 @@
           "BoneToTrack": "0 1",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 3.75 4 7.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -663,7 +682,8 @@
           "BoneToTrack": "0",
           "SlotToFloatTrack": "0",
           "Times": "0 0.4 1 3.75 8 8.5 10.75 11 14.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -707,7 +727,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -736,7 +757,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -770,7 +792,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -799,7 +822,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -833,7 +857,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 1 0"
     },
     "Scene": [
       {
@@ -862,7 +887,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -896,7 +922,8 @@
       "BoneToTrack": "4 -1 0 -1 3 -1 -1",
       "SlotToFloatTrack": "1 0",
       "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 0 1"
     },
     "Scene": [
       {
@@ -925,7 +952,8 @@
           "BoneToTrack": "4 -1 0 -1 3 -1 -1",
           "SlotToFloatTrack": "1 0",
           "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -946,7 +974,8 @@
           "BoneToTrack": "0 1",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 3.75 4 7.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -968,7 +997,8 @@
           "BoneToTrack": "0",
           "SlotToFloatTrack": "0",
           "Times": "0 0.4 1 3.75 8 8.5 10.75 11 14.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -1012,7 +1042,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -1041,7 +1072,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -1075,7 +1107,8 @@
       "BoneToTrack": "0 1 2 3 4 5 6",
       "SlotToFloatTrack": "0 1",
       "Times": "0 0.4 1 3.75 8 8.5 4.75 5 8.5 -0.75 NaN",
-      "RootMotion": 2
+      "RootMotion": 2,
+      "Up": "0 1 0"
     },
     "Scene": [
       {
@@ -1128,7 +1161,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -1157,7 +1191,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -1191,7 +1226,8 @@
       "BoneToTrack": "0 1 2 3 4 5 6",
       "SlotToFloatTrack": "0 1",
       "Times": "0 0.4 1 3.75 8 8.5 4.75 5 8.5 -0.75 NaN",
-      "RootMotion": 2
+      "RootMotion": 2,
+      "Up": "0 1 0"
     },
     "Scene": [
       {
@@ -1244,7 +1280,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 1 0"
     },
     "Scene": [
       {
@@ -1273,7 +1310,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -1307,7 +1345,8 @@
       "BoneToTrack": "0 1 2 3 4 5 6",
       "SlotToFloatTrack": "0 1",
       "Times": "0 0.4 1 3.75 8 8.5 4.75 5 8.5 -0.75 NaN",
-      "RootMotion": 2
+      "RootMotion": 2,
+      "Up": "0 1 0"
     },
     "Scene": [
       {
@@ -1357,7 +1396,8 @@
       "BoneToTrack": "4 -1 0 -1 3 -1 -1",
       "SlotToFloatTrack": "",
       "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 0 1"
     },
     "Scene": [
       {
@@ -1383,7 +1423,8 @@
           "BoneToTrack": "4 -1 0 -1 3 -1 -1",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -1404,7 +1445,8 @@
           "BoneToTrack": "0 1",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 3.75 4 7.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -1424,7 +1466,8 @@
           "BoneToTrack": "0",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 10.75 11 14.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -1465,7 +1508,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -1491,7 +1535,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -1525,7 +1570,8 @@
       "BoneToTrack": "4 -1 0 -1 3 -1 -1",
       "SlotToFloatTrack": "1 0",
       "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 0 1"
     },
     "Scene": [
       {
@@ -1554,7 +1600,8 @@
           "BoneToTrack": "4 -1 0 -1 3 -1 -1",
           "SlotToFloatTrack": "1 0",
           "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -1575,7 +1622,8 @@
           "BoneToTrack": "0 1",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 3.75 4 7.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -1597,7 +1645,8 @@
           "BoneToTrack": "0",
           "SlotToFloatTrack": "0",
           "Times": "0 0.4 1 3.75 8 8.5 10.75 11 14.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -1641,7 +1690,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -1670,7 +1720,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -1704,7 +1755,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -1733,7 +1785,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -1767,7 +1820,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 1 0"
     },
     "Scene": [
       {
@@ -1796,7 +1850,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -1830,7 +1885,8 @@
       "BoneToTrack": "4 -1 0 -1 3 -1 -1",
       "SlotToFloatTrack": "1 0",
       "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 0 1"
     },
     "Scene": [
       {
@@ -1859,7 +1915,8 @@
           "BoneToTrack": "4 -1 0 -1 3 -1 -1",
           "SlotToFloatTrack": "1 0",
           "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -1880,7 +1937,8 @@
           "BoneToTrack": "0 1",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 3.75 4 7.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -1902,7 +1960,8 @@
           "BoneToTrack": "0",
           "SlotToFloatTrack": "0",
           "Times": "0 0.4 1 3.75 8 8.5 10.75 11 14.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -1946,7 +2005,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -1975,7 +2035,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -2009,7 +2070,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -2038,7 +2100,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -2072,7 +2135,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 1 0"
     },
     "Scene": [
       {
@@ -2101,7 +2165,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -2135,7 +2200,8 @@
       "BoneToTrack": "4 -1 0 -1 3 -1 -1",
       "SlotToFloatTrack": "1 0",
       "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 0 1"
     },
     "Scene": [
       {
@@ -2164,7 +2230,8 @@
           "BoneToTrack": "4 -1 0 -1 3 -1 -1",
           "SlotToFloatTrack": "1 0",
           "Times": "0 0.4 1 3.75 8 8.5 19.75 20 23.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -2185,7 +2252,8 @@
           "BoneToTrack": "0 1",
           "SlotToFloatTrack": "",
           "Times": "0 0.4 1 3.75 8 8.5 3.75 4 7.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -2207,7 +2275,8 @@
           "BoneToTrack": "0",
           "SlotToFloatTrack": "0",
           "Times": "0 0.4 1 3.75 8 8.5 10.75 11 14.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       },
       {
@@ -2251,7 +2320,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -2280,7 +2350,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -2314,7 +2385,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": null
+      "RootMotion": null,
+      "Up": null
     },
     "Scene": [
       {
@@ -2343,7 +2415,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]
@@ -2377,7 +2450,8 @@
       "BoneToTrack": "-1 2 3 -1 -1 1 0",
       "SlotToFloatTrack": "0 -1",
       "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-      "RootMotion": 4
+      "RootMotion": 4,
+      "Up": "0 1 0"
     },
     "Scene": [
       {
@@ -2406,7 +2480,8 @@
           "BoneToTrack": "-1 2 3 -1 -1 1 0",
           "SlotToFloatTrack": "0 -1",
           "Times": "0 0.4 1 3.75 8 8.5 5.75 6 9.5 -0.75 NaN",
-          "RootMotion": null
+          "RootMotion": null,
+          "Up": null
         }
       }
     ]

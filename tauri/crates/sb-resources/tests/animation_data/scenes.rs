@@ -88,6 +88,14 @@ fn scenes_of_large_clips() {
     assert_eq!(scene.read().unwrap_err().to_string(), TOO_LARGE);
 }
 
+/// No clip of so many tracks can be decoded, so that it isn't too large but none at all, as in the C#.
+#[test]
+fn quantized_clip_of_too_many_tracks() {
+    let mut scene = Scene::new("clips/ds3_quantized.hkx.dcx", "hkaQuantizedAnimation");
+    scene.object(scene.animation).set("numberOfTransformTracks", Value::Int(i32::MAX.into())).unwrap();
+    assert_eq!(scene.read().unwrap()[0].clip, None);
+}
+
 /// What a file names twice or not at all.
 #[test]
 fn names_of_a_scene() {

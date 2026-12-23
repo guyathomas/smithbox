@@ -661,7 +661,8 @@ internal static class Clips
         return new
         {
             IsSpline = clip is HavokSplineClip, clip.Duration, clip.FrameDuration, clip.FrameCount, clip.BlendMode, BoneToTrack = Text.Of(clip.BoneToTrack),
-            SlotToFloatTrack = Text.Of(clip.SlotToFloatTrack), Times = Text.Of(times), RootMotion = clip.RootMotion?.SampleCount
+            SlotToFloatTrack = Text.Of(clip.SlotToFloatTrack), Times = Text.Of(times), RootMotion = clip.RootMotion?.SampleCount,
+            Up = clip.RootMotion?.Up is { } up ? Text.Of(up.X, up.Y, up.Z) : null
         };
     }
 }
@@ -789,7 +790,7 @@ internal static class Models
         Vector3 Direction() => numbers.OneIn(2) ? numbers.Pick(odd) : numbers.Vector(2);
         return Enumerable.Range(0, 12).Select(_ => new FLVER.Dummy
         {
-            Position = numbers.Vector(3), Forward = Direction(), Upward = Direction(), ReferenceID = (short)numbers.Next(8),
+            Position = numbers.Vector(3), Forward = Direction(), Upward = Direction(), ReferenceID = (short)(numbers.Next(8) * 8000 - 30000),
             ParentBoneIndex = (short)(numbers.Next(12) - 2), AttachBoneIndex = (short)(numbers.Next(12) - 2), UseUpwardVector = !numbers.OneIn(3)
         }).ToList();
     }
@@ -1011,9 +1012,10 @@ internal static class Packages
         foreach (var name in new[] { "c2040", "c2049", "c9990", "c1000" })
             Load("des", ProjectType.DES, AnimatedModelKind.Character, name, $"/chr/{name}.chrbnd.dcx");
 
-        // Dark Souls: the variant has a skeleton of its own
+        // Dark Souls: the variant has a skeleton of its own, and so has a character without clips whose animations it could share
         var ds1 = new HavokFileBuilder(HavokProfile.DS1);
         Put("ds1/chr/c2041.anibnd", Binders.Write(ProjectType.DS1, Binders.File(1000000, "Skeleton.hkx", ds1.Build([own], []))));
+        Put("ds1/chr/c2040.anibnd", Binders.Write(ProjectType.DS1, Binders.File(1000000, "Skeleton.hkx", ds1.Build([coarse], []))));
         Put("ds1/chr/c2000.anibnd", Binders.Write(ProjectType.DS1, Binders.File(1000000, "Skeleton.hkx", ds1.Build([body], [])),
             Binders.File(3000, "a00_3000.hkx", ds1.Build([], [new("", Clip(ClipKind.Spline, 3), [1, 0], [])]))));
         Load("ds1", ProjectType.DS1, AnimatedModelKind.Character, "c2041", "chr/c2041.chrbnd");
@@ -1034,6 +1036,7 @@ internal static class Packages
         Put("ds1r/chr/c3300.anibnd.dcx", Binders.Write(ProjectType.DS1R, Binders.File(1000000, "Skeleton.hkx", ds1r.Build([body], [])),
             Binders.File(3000, "a00_3000.hkx", ds1r.Build([], [new("", Clip(ClipKind.Spline, 15), [], [])]))));
         foreach (var name in new[] { "c3290", "c3291", "c3301", "c3302" }) Load("ds1r", ProjectType.DS1R, AnimatedModelKind.Character, name, $"/chr/{name}.chrbnd.dcx");
+        Load("ds1r", ProjectType.DS1R, AnimatedModelKind.Character, "C3290", "/chr/c3290.chrbnd.dcx");
 
         // Dark Souls III: clips in several binders, the animations of another character, and objects
         var ds3 = new HavokFileBuilder(HavokProfile.DS3);
@@ -1058,7 +1061,7 @@ internal static class Packages
         // Sekiro: binders with a version marker have their skeleton elsewhere
         var sdt = new HavokFileBuilder(HavokProfile.SDT);
         Put("sdt/chr/c0000.anibnd.dcx", Binders.Write(ProjectType.SDT, Binders.File(1000000, "old.hkx", sdt.Build([own], [])),
-            Binders.File(4000000, "skeleton.hkx", sdt.Build([body], [])), Binders.File(First + 3000, "a000_003000.hkx", sdt.Build([], [new("", Clip(ClipKind.Spline, 11), [], [])]))));
+            Binders.File(4000000, "skeleton.hkx", sdt.Build([body], [])), Binders.File(4000000, "second.hkx", sdt.Build([own], [])), Binders.File(First + 3000, "a000_003000.hkx", sdt.Build([], [new("", Clip(ClipKind.Spline, 11), [], [])]))));
         Load("sdt", ProjectType.SDT, AnimatedModelKind.Character, "c0000", "/chr/c0000.chrbnd.dcx");
 
         // Elden Ring: the types are in a compendium
