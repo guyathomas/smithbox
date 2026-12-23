@@ -8,6 +8,7 @@ use uuid::Uuid;
 
 use super::delete::by_map;
 use super::ids::{IdOptions, UsedIds};
+use super::lists::ListChange;
 use super::loose::Loose;
 use super::names::UsedNames;
 use super::places::{check_own, Place, Placing};
@@ -165,7 +166,7 @@ impl<'a> Copier<'a> {
             let guid = Uuid::new_v4().hyphenated().to_string();
             let group = MapGroupEntry { guid, name: "Untitled".to_owned(), objects, ..MapGroupEntry::default() };
             let map = target.map.name().to_owned();
-            (!group.objects.is_empty()).then_some(Change::AddGroup { map, group })
+            (!group.objects.is_empty()).then_some(Change::List { map, change: ListChange::AddGroup(group) })
         };
         self.targets.iter().enumerate().filter_map(group).collect()
     }

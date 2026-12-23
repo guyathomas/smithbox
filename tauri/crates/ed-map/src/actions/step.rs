@@ -4,10 +4,9 @@ use sb_contract::{Action, ChangedIds, Changes, Description, DocId, HistoryId, Pr
 use sb_edit::Edit;
 use sb_fields::{FieldPath, Value};
 use sb_io::{Matrix4x4, Vector3};
-use sb_maps::meta::{MapData, MapGroupEntry, RenamedInGroup};
 
 use super::light_atlas::AtlasParts;
-use super::lists::ChangedLists;
+use super::lists::ListChange;
 use super::meanings::Meanings;
 use super::transforms;
 use crate::session::{history, EntityData, MapSession, MapViews, NewValue, OpenMap, Placed, EDITOR};
@@ -81,25 +80,10 @@ pub(super) enum Change {
         map: DocId,
         order: Vec<u32>,
     },
-    /// The community name that a map has for an object of this name. Empty for none.
-    CommunityName {
+    /// In what the project keeps about a map.
+    List {
         map: String,
-        object: String,
-        name: String,
-    },
-    /// The names of objects in the groups that the user made, all of a step at once.
-    NamesInGroups {
-        map: String,
-        names: Vec<RenamedInGroup>,
-    },
-    /// A new group for the user.
-    AddGroup {
-        map: String,
-        group: MapGroupEntry,
-    },
-    RemoveGroup {
-        map: String,
-        guid: String,
+        change: ListChange,
     },
 }
 
@@ -332,39 +316,9 @@ impl Change {
                 touched.add(session.map(map)?, &moved.collect::<Vec<_>>())?;
                 Self::Order { map, order: old }
             }
-            // The lists of a project can still be loading. Its names are nothing that a step could fail for
-            Self::CommunityName { map, object, name } => {
-                let mut old = name.clone();
-                if let Ok(data) = project.parts.get_mut::<MapData>() {
-                    data.object_names.get(&map, &object).unwrap_or_default().clone_into(&mut old);
-                    data.object_names.set(&map, &object, &name);
-                    project.parts.get_or_default::<ChangedLists>().object_names.insert(map.clone(), object.clone());
-                }
-                Self::CommunityName { map, object, name: old }
-            }
-            Self::NamesInGroups { map, names } => {
-                let mut back = Vec::new();
-                if let Ok(data) = project.parts.get_mut::<MapData>() {
-                    back = data.groups.rename(&map, names);
-                    project.parts.get_or_default::<ChangedLists>().groups = true;
-                }
-                Self::NamesInGroups { map, names: back }
-            }
-            Self::AddGroup { map, group } => {
-                let guid = group.guid.clone();
-                let data = project.parts.get_mut::<MapData>()?;
-                data.groups.add(&map, group);
-                project.parts.get_or_default::<ChangedLists>().groups = true;
-                Self::RemoveGroup { map, guid }
-            }
-            Self::RemoveGroup { map, guid } => {
-                let group = project.parts.get_mut::<MapData>()?.groups.remove(&map, &guid);
-                project.parts.get_or_default::<ChangedLists>().groups = true;
-                match group {
-                    Some(group) => Self::AddGroup { map, group },
-                    // The user deleted it since
-                    None => Self::RemoveGroup { map, guid },
-                }
+            Self::List { map, change } => {
+                let change = change.run(project, &map)?;
+                Self::List { map, change }
             }
         })
     }

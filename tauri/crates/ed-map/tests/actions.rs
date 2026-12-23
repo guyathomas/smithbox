@@ -1313,7 +1313,7 @@ fn the_lists_of_the_project_follow_a_name() {
     let sets =
         |all: [&[&str]; 2]| all.map(|names| names.iter().map(|name| (*name).to_owned()).collect::<BTreeSet<_>>());
     let of = |names: [&str; 3]| names.map(str::to_owned);
-    assert_eq!(ChangedLists::take(&mut world.project), UnsavedLists::default());
+    assert_eq!(ChangedLists::unsaved(&world.project, &map), None);
 
     // They can swap theirs
     let swapped = vec![(a, "b".into()), (b, "a".into())];
@@ -1331,9 +1331,10 @@ fn the_lists_of_the_project_follow_a_name() {
     assert_eq!(groups(&world), sets([&["b", "c", "piece"], &["c"]]));
 
     // What was changed is written once
-    let unsaved = ChangedLists::take(&mut world.project);
-    assert_eq!((unsaved.object_names.len(), unsaved.groups.is_some()), (1, true));
-    assert_eq!(ChangedLists::take(&mut world.project), UnsavedLists::default());
+    let unsaved = ChangedLists::unsaved(&world.project, &map).unwrap();
+    assert!(unsaved.object_names.is_some() && unsaved.groups.is_some());
+    unsaved.on_saved()(&mut world.project);
+    assert_eq!(ChangedLists::unsaved(&world.project, &map), None);
     let folder = TempFolder(std::env::temp_dir().join(format!("ed-map-actions-{}", std::process::id())));
     fs::create_dir_all(&folder.0).unwrap();
     let descriptor = Descriptor {
@@ -1344,7 +1345,7 @@ fn the_lists_of_the_project_follow_a_name() {
     };
     let options = OpenOptions { prefer_loose: false, dictionaries: PathBuf::new(), text: english() };
     let files = ProjectFiles::open(&descriptor, &options, |_, _| Ok(())).unwrap().0;
-    unsaved.save(&files).unwrap();
+    unsaved.write(&files).unwrap();
     let read = |path: &str| fs::read_to_string(folder.0.join(".smithbox/MSB").join(path)).unwrap();
     assert!(read("Map Groups.json").contains("\"c\""));
     let mut found = Vec::new();
@@ -1361,7 +1362,7 @@ fn the_lists_of_the_project_follow_a_name() {
     let step = rename_all(&world.project, &[piece], "stone", true).unwrap().unwrap();
     world.run(step);
     assert_eq!(groups(&world), sets([&["b", "c", "piece"], &["c"]]));
-    assert_eq!(ChangedLists::take(&mut world.project), UnsavedLists::default());
+    assert_eq!(ChangedLists::unsaved(&world.project, &map), None);
 }
 
 /// Every file in a folder.

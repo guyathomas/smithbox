@@ -11,10 +11,11 @@ use sb_settings::{Localization, Settings};
 use serde::Serialize;
 use ts_rs::TS;
 
-use super::banks::{banks, guarded};
+use super::banks::{banks, guarded, WithMsb};
 use super::loading::{log_duplicate_ids, MapLoads};
 use super::snapshot::{references_to, Contents};
 use super::{FileKind, MapSession, OpenMap};
+use crate::actions::{ChangedLists, UnsavedLists};
 
 /// Why the last save of a map failed (`MapContainer.SaveError`). It is kept until one works.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
@@ -133,10 +134,25 @@ fn files_of(project: &Project, map: &OpenMap, outcome: &Arc<Outcome>) -> Vec<Pen
             }
         }
     }
+    let lists = ChangedLists::unsaved(project, map.name());
     if is_due(&map.id()) {
-        files.push(msb_file(project, map, outcome.clone()));
+        files.push(msb_file(project, map, lists, outcome.clone()));
+    } else if let Some(lists) = lists {
+        // A light was renamed, which isn't in the MSB
+        files.push(lists_file(map, map.docs().filter(is_due).collect(), lists));
     }
     files
+}
+
+/// What the project keeps about the objects of a map, when its MSB isn't written. The map stays unsaved without it.
+fn lists_file(map: &OpenMap, docs: Vec<DocId>, lists: UnsavedLists) -> PendingFile {
+    let on_saved = lists.on_saved();
+    match lists.paths() {
+        Ok(paths) => {
+            PendingFile::new(map.name(), docs, paths, move |files| lists.write(files.files())).on_saved(on_saved)
+        }
+        Err(error) => PendingFile::failed(map.name(), docs, error),
+    }
 }
 
 /// Notes the unsaved nav meshes and collisions, which have one line in the log for all their files.
@@ -153,13 +169,15 @@ fn announce(project: &Project, map: &OpenMap, outcome: &Outcome) {
     }
 }
 
-/// The MSB of a map with the objects it has now, and what banks write with it. Building and compressing it is done when
+/// The MSB of a map with the objects it has now, and what banks and the lists of the project write with it. Building and compressing it is done when
 /// it is written.
-fn msb_file(project: &Project, map: &OpenMap, outcome: Arc<Outcome>) -> PendingFile {
+fn msb_file(project: &Project, map: &OpenMap, lists: Option<UnsavedLists>, outcome: Arc<Outcome>) -> PendingFile {
     let doc = map.id();
     let banks = banks(&project.shared).into_iter();
     let others = banks.filter_map(|bank| guarded(|| bank.save_with_msb(project, map)).transpose());
-    let others = match others.collect::<Result<Vec<_>>>() {
+    let lists_saved = lists.as_ref().map(UnsavedLists::on_saved);
+    let lists = lists.map(with_msb);
+    let others = match others.chain(lists).collect::<Result<Vec<_>>>() {
         Ok(others) => others,
         Err(error) => {
             outcome.errors.lock().push((doc, SaveError { message: error.message.clone(), missing: None }));
@@ -180,6 +198,9 @@ fn msb_file(project: &Project, map: &OpenMap, outcome: Arc<Outcome>) -> PendingF
         })
     });
     file.on_saved(move |project| {
+        if let Some(lists_saved) = lists_saved {
+            lists_saved(project);
+        }
         let Ok(session) = project.parts.get_mut::<MapSession>() else { return };
         session.save_errors.remove(&doc);
         let Ok(map) = session.map(doc) else { return };
@@ -187,6 +208,11 @@ fn msb_file(project: &Project, map: &OpenMap, outcome: Arc<Outcome>) -> PendingF
         let words = project.shared.get::<Localization>();
         tracing::info!("{}", words.format("MAP_Universe_Save_Map_PASS", &[&map.name()]));
     })
+}
+
+fn with_msb(lists: UnsavedLists) -> Result<WithMsb> {
+    let paths = lists.paths()?;
+    Ok(WithMsb { docs: Vec::new(), paths, write: Box::new(move |files| lists.write(files.files())) })
 }
 
 /// The first reference that keeps a map from being written.

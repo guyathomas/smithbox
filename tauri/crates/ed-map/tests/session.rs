@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
 
+use ed_map::actions::rename;
 use ed_map::session::*;
 use ed_param::bank::ParamBanks;
 use parking_lot::{Condvar, Mutex};
@@ -17,6 +18,7 @@ use sb_contract::*;
 use sb_edit::{Edit, PendingFile, SaveFiles};
 use sb_fields::{ObjectValue, Value};
 use sb_io::Vector3;
+use sb_maps::meta::{MapData, MapGroupEntry, MapGroupsList, MapObjectNames};
 use sb_maps::query_core::{Category, EditorMaps, OpenState};
 use sb_maps::read::MapFile;
 use sb_msb::ds2;
@@ -2021,4 +2023,129 @@ fn the_editor_is_there_for_every_game_unless_it_is_off() {
     }
     descriptor.enable_map_editor = false;
     assert_eq!(world.editor().available(&descriptor), Availability::Off);
+}
+
+// ---- Community names and groups ----
+
+/// Both maps have a named light and a named asset, which is in a group.
+fn world_with_lists() -> World {
+    let map = small_map();
+    let world =
+        World::new(ProjectType::ER, &[A, B].map(|name| (name, map.as_slice())), &[FileKind::AIP, FileKind::MSB]);
+    let files = world.read(|project| project.parts.get::<ProjectModel>().unwrap().files.clone());
+    let mut data = MapData::load(ProjectType::ER, &files, &sb_project::vfs::english()).0;
+    for map in [A, B] {
+        data.object_names.set(map, "AEG001_001_9000", "Barrel");
+        data.object_names.set(map, "light", "Lamp");
+        let objects = vec!["AEG001_001_9000".to_owned()];
+        data.groups.add(map, MapGroupEntry { guid: map.into(), objects, ..MapGroupEntry::default() });
+    }
+    world.edit(|project| {
+        project.parts.insert(data);
+        Ok(())
+    });
+    world.open_all(&[A, B]);
+    world
+}
+
+impl World {
+    /// As the user renames an object, with all that follows.
+    fn rename_with_lists(&self, map: &str, name: &str, to: &str) {
+        let object = self.object(map, name);
+        self.edit(|project| rename(project, vec![(object, to.to_owned())], true)?.unwrap().run(project).map(drop));
+    }
+
+    /// The names of the objects in the group of each map, as they are now and in the file.
+    fn groups(&self) -> [Option<[String; 2]>; 2] {
+        let of = |groups: &MapGroupsList| [A, B].map(|map| groups.of(map)[0].objects.join(" "));
+        let now = self.read(|project| of(&project.parts.get::<MapData>().unwrap().groups));
+        let file = fs::read(self.folder.join("project/.smithbox/MSB/Map Groups.json")).ok();
+        [Some(now), file.map(|data| of(&serde_json::from_slice(&data).unwrap()))]
+    }
+
+    /// The object that has a community name, as it is now and in the file.
+    fn named(&self, map: &str, name: &str) -> [Option<String>; 2] {
+        let of = |names: &MapObjectNames| {
+            names.entries.iter().find(|entry| entry.name == name).map(|entry| entry.id.clone()).unwrap_or_default()
+        };
+        let names = self.read(|project| project.parts.get::<MapData>().unwrap().object_names.of(map).cloned()).unwrap();
+        let file = fs::read(self.folder.join("project").join(names.path().unwrap().as_str().trim_start_matches('/')));
+        [Some(of(&names)), file.ok().map(|data| of(&serde_json::from_slice(&data).unwrap()))]
+    }
+}
+
+fn both(first: &str, second: &str) -> Option<[String; 2]> {
+    Some([first.to_owned(), second.to_owned()])
+}
+
+#[test]
+fn names_and_groups_are_saved_with_their_map() {
+    let world = world_with_lists();
+    let old = "AEG001_001_9000";
+    world.rename_with_lists(A, old, "first_a");
+    world.rename_with_lists(B, old, "first_b");
+    assert_eq!(world.groups(), [both("first_a", "first_b"), None]);
+    assert_eq!(world.named(A, "Barrel"), [Some("first_a".into()), None]);
+
+    // The file of the groups is that of all maps, and has the other as it was
+    let report = world.call("map/save", json!({ "maps": [A] })).unwrap();
+    assert_eq!(report, json!({ "saved": [A], "failed": [], "warnings": [] }));
+    assert_eq!(world.groups(), [both("first_a", "first_b"), both("first_a", old)]);
+    assert_eq!(world.named(A, "Barrel"), [Some("first_a".into()), Some("first_a".into())]);
+    assert_eq!(world.named(B, "Barrel"), [Some("first_b".into()), None]);
+
+    // Closed without saving, a map has the names of its file again. What is saved stays
+    unload(&world, &[A, B], Some("Discard")).unwrap();
+    assert_eq!(world.groups(), [both("first_a", old), both("first_a", old)]);
+    assert_eq!(world.named(B, "Barrel"), [Some(old.into()), None]);
+    assert_eq!(world.named(A, "Barrel")[0], Some("first_a".into()));
+
+    // An undo after a save is a change again
+    world.open(B);
+    world.rename_with_lists(B, old, "second");
+    world.call("map/save", json!({ "maps": [B] })).unwrap();
+    world.edit(|project| project.undo(history(0)));
+    assert_eq!(world.groups(), [both("first_a", old), both("first_a", "second")]);
+    world.call("map/save", json!({ "maps": [B] })).unwrap();
+    assert_eq!(world.groups(), [both("first_a", old), both("first_a", old)]);
+    assert_eq!(world.named(B, "Barrel"), [Some(old.into()), Some(old.into())]);
+}
+
+#[test]
+fn a_save_that_fails_leaves_the_names_for_the_next_one() {
+    let world = world_with_lists();
+    let old = "AEG001_001_9000";
+    world.rename_with_lists(A, old, "first_a");
+    world.gate.broken.lock().insert(A.into(), Broken::WithMsb);
+    let report = world.call("map/save", json!({ "maps": [A] })).unwrap();
+    assert_eq!(report["failed"].as_array().unwrap().len(), 1);
+    assert_eq!(world.groups(), [both("first_a", old), None]);
+    assert!(world.is_unsaved(world.doc(A)));
+    world.gate.broken.lock().clear();
+
+    // A file that can't be written keeps the map unsaved
+    let folder = world.folder.join("project/.smithbox/MSB/Map Groups.json");
+    fs::create_dir_all(&folder).unwrap();
+    let report = world.call("map/save", json!({ "maps": [A] })).unwrap();
+    assert_eq!(report["failed"].as_array().unwrap().len(), 1, "{report}");
+    assert!(world.is_unsaved(world.doc(A)));
+    fs::remove_dir(&folder).unwrap();
+
+    world.call("map/save", json!({ "maps": [A] })).unwrap();
+    assert_eq!(world.groups(), [both("first_a", old), both("first_a", old)]);
+    assert!(!world.is_unsaved(world.doc(A)));
+}
+
+#[test]
+fn the_name_of_a_light_is_saved_without_the_msb() {
+    let world = world_with_lists();
+    let before = world.written(ProjectType::ER, A);
+    world.rename_with_lists(A, "light", "torch");
+    assert!(!world.is_unsaved(world.doc(A)));
+    let report = world.call("map/save", json!({ "maps": [A] })).unwrap();
+    assert_eq!(report["failed"], json!([]));
+    assert_eq!(world.named(A, "Lamp"), [Some("torch".into()), Some("torch".into())]);
+    assert_eq!(world.groups()[1], None);
+    assert!(world.written(ProjectType::ER, A) == before);
+    assert!(world.read(|project| project.documents().unsaved("map").next().is_none()));
 }

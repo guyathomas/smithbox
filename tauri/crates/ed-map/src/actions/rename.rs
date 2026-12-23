@@ -8,6 +8,7 @@ use sb_maps::read::MapFile;
 use sb_settings::{Localization, Settings};
 
 use super::delete::by_map;
+use super::lists::ListChange;
 use super::loose::name_path;
 use super::names::{model_of, name_clashes, PartNumbers, UsedNames};
 use super::places::placed_objects;
@@ -142,9 +143,9 @@ fn follow_in_lists(project: &Project, names: &[(u32, String)]) -> Result<Vec<Cha
             continue;
         }
         if let Some(name) = data.object_names.get(map.name(), &old) {
-            let (map, name) = (map.name().to_owned(), name.to_owned());
-            taken.push(Change::CommunityName { map: map.clone(), object: old.clone(), name: String::new() });
-            given.push(Change::CommunityName { map, object: new.clone(), name });
+            let of_map = |change| Change::List { map: map.name().to_owned(), change };
+            taken.push(of_map(ListChange::CommunityName { object: old.clone(), name: String::new() }));
+            given.push(of_map(ListChange::CommunityName { object: new.clone(), name: name.to_owned() }));
         }
         match renamed.iter_mut().find(|(other, _)| other.id() == map.id()) {
             Some((_, names)) => drop(names.entry(old).or_insert_with(|| new.clone())),
@@ -156,7 +157,7 @@ fn follow_in_lists(project: &Project, names: &[(u32, String)]) -> Result<Vec<Cha
         for (map, names) in renamed {
             let names = data.groups.renamed(map.name(), &names);
             if !names.is_empty() {
-                taken.push(Change::NamesInGroups { map: map.name().to_owned(), names });
+                taken.push(Change::List { map: map.name().to_owned(), change: ListChange::NamesInGroups(names) });
             }
         }
     }

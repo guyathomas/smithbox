@@ -249,8 +249,8 @@ fn copies_get_entries_and_a_group() {
         atlases.file(0),
         "m1_0000:a1 m1_0002:x2 m1_0001:a3 m1_0001:b4 m1_0002:a3 m1_0002:b4 m2_0000:c5 m2_0001:d6 m2_0002:d6"
     );
-    let changed = ChangedLists::take(&mut atlases.world.project);
-    assert!(changed.groups.is_some() && changed.object_names.is_empty());
+    let changed = ChangedLists::unsaved(&atlases.world.project, "m10_00_00_00").unwrap();
+    assert!(changed.groups.is_some() && changed.object_names.is_none());
     atlases.world.undo();
     assert_eq!(atlases.lists().0.len(), 2);
 
