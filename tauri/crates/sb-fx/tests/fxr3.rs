@@ -56,7 +56,7 @@ fn properties(file: &Fxr) -> Vec<&FxrProperty> {
 fn files_have_the_same_values_and_bytes() {
     let names = files();
     let names: Vec<_> = names.iter().filter(|name| !name.starts_with("view_")).collect();
-    assert_eq!(names.len(), 67);
+    assert_eq!(names.len(), 71);
     for name in names {
         let data = fixture(&format!("{name}.fxr"));
         assert!(Fxr::is(&data));
@@ -188,6 +188,7 @@ fn edit(file: &mut Fxr, edit: &str, i: usize) {
         "modifier_remove" => property_mut(file, i, |p| {
             p.modifiers.remove(0);
         }),
+        "modifier_clear" => property_mut(file, i, |p| p.modifiers.clear()),
         "modifier_insert" => property_mut(file, i, |p| {
             p.modifiers.insert(0, Arc::new(FxrModifier { type_enum_a: 0xD050, fields: vec![1], ..Default::default() }))
         }),
@@ -220,7 +221,14 @@ fn edit(file: &mut Fxr, edit: &str, i: usize) {
 
 #[test]
 fn edited_files_have_the_same_bytes() {
-    let list = text("edits.txt");
+    assert_eq!(check_edits("edits.txt"), (965, 10));
+    // Several edits after each other, in effects that share more
+    assert_eq!(check_edits("edits_more.txt"), (344, 14));
+}
+
+/// Returns how many files have the same bytes, and how many C# gets wrong.
+fn check_edits(list: &str) -> (usize, usize) {
+    let list = text(list);
     let (mut name, mut data) = ("", Vec::new());
     let (mut same, mut corrected) = (0, 0);
     for line in list.lines() {
@@ -230,10 +238,13 @@ fn edited_files_have_the_same_bytes() {
         }
         let words: Vec<&str> = line.split(' ').collect();
         let mut file = Fxr::from_bytes(&data).unwrap();
-        edit(&mut file, words[0], words[1].parse().unwrap());
+        let Some((outcome, edits)) = words.split_last() else { panic!("{line}") };
+        for change in edits.chunks(2) {
+            edit(&mut file, change[0], change[1].parse().unwrap());
+        }
         let written = file.to_bytes().unwrap();
         assert_eq!(Fxr::from_bytes(&written).unwrap().root, file.root, "{name} {line}");
-        match words[2] {
+        match *outcome {
             // C# writes files with other values, or that can't be read
             "damaged" | "split" => corrected += 1,
             expected => {
@@ -242,7 +253,7 @@ fn edited_files_have_the_same_bytes() {
             }
         }
     }
-    assert!(same > 900 && corrected == 10, "{same} {corrected}");
+    (same, corrected)
 }
 
 /// Properties that have the same modifiers in other orders. C# can't read what it writes for them.
@@ -292,8 +303,9 @@ struct CurveCase {
 
 #[test]
 fn curves_have_the_same_values() {
-    let cases: Vec<CurveCase> = json("curves.json");
+    let mut cases: Vec<CurveCase> = json("curves.json");
     assert!(cases.len() > 150);
+    cases.extend(json::<Vec<CurveCase>>("odd_curves.json"));
     for (i, case) in cases.iter().enumerate() {
         let what = format!("curve {i}, {:?}", case.property);
         let curve = FxrCurve::decode(&case.property).unwrap();
@@ -340,6 +352,7 @@ fn incomplete_curves_are_not_stored() {
     let old = FxrProperty { function: FxrPropertyFunction::Constant, fields: vec![5], ..FxrProperty::default() };
     let keyframe = FxrKeyframe { value: vec![1.0], ..FxrKeyframe::default() };
     let curves = [
+        FxrCurve { function: FxrPropertyFunction::Unknown(8), ..FxrCurve::default() },
         FxrCurve { function: FxrPropertyFunction::Constant, ..FxrCurve::default() },
         FxrCurve { function: FxrPropertyFunction::ComponentHermite, ..FxrCurve::default() },
         FxrCurve {
@@ -356,6 +369,61 @@ fn incomplete_curves_are_not_stored() {
         curve.evaluate(0.5);
         curve.compute_bounds();
     }
+}
+
+#[test]
+fn bounds_that_are_not_stored_do_not_matter() {
+    let keyframe = |value: &[f32]| FxrKeyframe { value: value.to_vec(), ..FxrKeyframe::default() };
+    // The bounds are from before the curve got another component
+    let curve = FxrCurve {
+        function: FxrPropertyFunction::Linear,
+        value_type: FxrValueType::Vector2,
+        keyframes: vec![keyframe(&[1.0, 5.0]), keyframe(&[2.0, 4.0])],
+        min: Some(vec![1.0]),
+        max: Some(vec![2.0]),
+        ..FxrCurve::default()
+    };
+    let mut property = FxrProperty::default();
+    assert!(curve.clone().encode_into(&mut property, false).is_err());
+    curve.clone().encode_into(&mut property, true).unwrap();
+    assert_eq!(property.fields[..5], [2, 1f32.to_bits(), 4f32.to_bits(), 2f32.to_bits(), 5f32.to_bits()]);
+
+    let expected = property.clone();
+    let without = FxrCurve { min: None, ..curve.clone() };
+    without.clone().encode_into(&mut property, false).unwrap();
+    assert_eq!(property, expected);
+
+    let mut constant =
+        FxrCurve { function: FxrPropertyFunction::Constant, constant: Some(vec![1.0, 2.0]), ..curve.clone() };
+    constant.encode_into(&mut property, false).unwrap();
+    assert_eq!(property.fields, [1f32.to_bits(), 2f32.to_bits()]);
+
+    assert!(!curve.same_shape(&FxrCurve { duration: 1.0, ..curve.clone() }));
+}
+
+#[test]
+fn values_that_can_not_be_stored_fail() {
+    let condition = |operator, unk1| {
+        let conditions = vec![FxrStateCondition { operator, unk1, ..FxrStateCondition::default() }];
+        Fxr { states: vec![FxrState { conditions }], ..Fxr::default() }.to_bytes()
+    };
+    assert!(condition(3, 3).is_ok());
+    assert!(condition(4, 2).is_err() && condition(0, 4).is_err());
+
+    let write = |property: FxrProperty| {
+        let mut file = Fxr::default();
+        file.root.actions.push(FxrAction { properties2: vec![property], ..FxrAction::default() });
+        file.to_bytes()
+    };
+    let function =
+        |function| FxrProperty { function: FxrPropertyFunction::Unknown(function), ..FxrProperty::default() };
+    let modified = |property| {
+        let modifier = FxrModifier { properties: vec![property], ..FxrModifier::default() };
+        FxrProperty { modifiers: vec![Arc::new(modifier)], ..FxrProperty::default() }
+    };
+    assert!(write(function(15)).is_ok() && write(modified(function(15))).is_ok());
+    assert!(write(function(16)).is_err() && write(modified(function(16))).is_err());
+    assert!(write(modified(modified(FxrProperty::default()))).is_err());
 }
 
 // ---- Schema ----
@@ -633,5 +701,77 @@ fn values_have_names() {
             }
         }
         assert!(file.to_bytes().unwrap() == fixture(&format!("view_{}.edited", game.name())), "{}", game.name());
+    }
+}
+
+fn game(name: &str) -> FxrGame {
+    FxrGame::ALL.into_iter().find(|game| game.name() == name).unwrap()
+}
+
+/// The bounds are still those from before, but the keyframes don't belong to the stored ones any more.
+#[test]
+fn converted_curves_can_get_other_keyframes() {
+    #[derive(Deserialize)]
+    struct Case {
+        game: String,
+        r#type: i16,
+        name: String,
+        property: FxrProperty,
+        curve: FxrProperty,
+        fields: Vec<u32>,
+    }
+    let schema = schema();
+    let cases: Vec<Case> = json("added_keyframes.json");
+    assert!(cases.len() > 10);
+    for case in cases {
+        let action = FxrAction { r#type: case.r#type, ..FxrAction::default() };
+        let mut view = FxrActionView::new(&schema, action, game(&case.game));
+        view.set_property(&case.name, case.property).unwrap();
+        view.set_curve(&case.name, &FxrCurve::decode(&case.curve).unwrap(), Some(false)).unwrap();
+        let property = view.get_property(&case.name).unwrap().unwrap();
+        assert_eq!(case.fields, property.fields, "{} {} {}", case.game, case.r#type, case.name);
+    }
+}
+
+#[test]
+fn odd_values_have_the_same_names() {
+    #[derive(Deserialize)]
+    struct Resource {
+        r#type: i16,
+        name: String,
+        value: u32,
+        ids: Vec<i32>,
+    }
+    #[derive(Deserialize)]
+    struct Tracer {
+        game: String,
+        typed: bool,
+        words: Vec<Vec<u32>>,
+        stored: Vec<bool>,
+    }
+    #[derive(Deserialize)]
+    struct Cases {
+        resources: Vec<Resource>,
+        tracers: Vec<Tracer>,
+    }
+    let schema = schema();
+    let cases: Cases = json("odd_names.json");
+    for case in cases.resources {
+        let mut file = Fxr::new(FxrGame::Er, 1);
+        file.root.actions.push(FxrAction { r#type: case.r#type, ..FxrAction::default() });
+        let mut view = FxrActionView::new(&schema, &mut file.root.actions[0], FxrGame::Er);
+        view.set_property(&case.name, FxrProperty::constant(&[case.value], FxrGame::Er)).unwrap();
+        let ids: Vec<i32> = file.resources(&schema, FxrGame::Er).unwrap().iter().map(|r| r.id).collect();
+        assert_eq!(case.ids, ids, "{} {} {}", case.r#type, case.name, f32::from_bits(case.value));
+    }
+    assert!(cases.tracers.len() > 1);
+    for case in cases.tracers {
+        let action = FxrAction { r#type: 10012, fields2: vec![-2i32 as u32, 5, 6], ..FxrAction::default() };
+        let view = FxrActionView::new(&schema, action, game(&case.game));
+        assert_eq!(case.typed, view.is_typed(), "{}", case.game);
+        let names: Vec<&str> = view.layout().unwrap().fields2.iter().map(|slot| slot.name.as_str()).collect();
+        let words: Vec<_> = names.iter().map(|name| view.get_words(name).unwrap()).collect();
+        assert_eq!(case.words, words, "{}", case.game);
+        assert_eq!(case.stored, names.iter().map(|name| view.is_stored(name)).collect::<Vec<_>>(), "{}", case.game);
     }
 }

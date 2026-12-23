@@ -1,0 +1,338 @@
+>mixed_AC6
+operand_remove 2 D013F856
+action_copy 5 property 6 B1463E73
+fields 10 property_empty 2 property_empty 0 ABFE76EB
+add 6 fields 5 property_empty 11 75A5DBBF
+list_add 4 4ED9F8A3
+add 4 modifier_property 10 4BF80F66
+property_empty 10 property 9 73C7D6A3
+property_remove 2 list_add 5 list_add 0 CA2DFBC5
+property_empty 10 64E7B5AE
+action_copy 1 list 10 85215018
+modifier_remove 1 operand 2 817AD0C8
+action_copy 11 fields 4 A300EE4D
+add 6 F29F47D2
+list_add 3 678092B6
+list 8 list_add 10 B92333C4
+modifier 2 DA36286C
+modifier_property 10 list_add 10 B9A9779C
+fields 7 E9A009C8
+modifier_insert 2 3267174E
+fields 11 16BF5354
+modifier_property 10 property 9 property_empty 2 F9A4805A
+action_copy 2 03A7B70C
+modifier 2 DA36286C
+modifier_clear 9 action_copy 4 55D19CC4
+property_empty 10 64E7B5AE
+list_add 6 fields 10 9D84AF03
+fields 9 list 8 60526C02
+modifier_remove 10 AE298F19
+property_shorter 8 add 10 damaged
+action_copy 0 BFF573F1
+list 9 589E9FE0
+property 7 3C73AAB8
+list_add 3 678092B6
+property 1 modifier 2 8B643745
+modifier_insert 1 add 11 1AEF316A
+property 9 modifier_clear 10 FA4E543B
+modifier_insert 11 470D9E75
+add 3 property_empty 3 list 8 operand_remove 1 2E5F8F30
+child_copy 1 property_remove 3 modifier_insert 1 property 11 C83343C9
+modifier_insert 10 modifier_insert 7 67CA8F2E
+add 0 list_add 4 property 9 3085866E
+property_shorter 6 property 10 fields 9 modifier_insert 2 A161825B
+property_shorter 2 add 6 list_add 11 add 5 7CF7A246
+property_shorter 4 6DB51D97
+property_remove 8 7052D1F7
+add 2 property 1 344AD7DE
+modifier_remove 4 action_copy 10 F95586AE
+list 8 child_remove 0 list_add 4 action_copy 1 5B6AD84B
+fields 10 FC6DF0FC
+property_empty 7 add 6 D49914D5
+list_add 11 modifier 10 EE37AFB3
+property_empty 7 modifier 4 list 1 765A3C2A
+modifier_clear 1 322D2719
+modifier_clear 2 E03B2D2D
+modifier_clear 4 6799FC1E
+modifier_clear 9 D11DA62F
+modifier_clear 10 BC39A53A
+>mixed_ER
+list_add 1 FC24723A
+property_shorter 0 child_copy 1 4349A61C
+fields 4 list 4 7C23232E
+property_shorter 2 C9FC825E
+child_copy 0 3CC6C530
+property_remove 4 930778E4
+fields 6 action_copy 5 6A4C9EE8
+modifier_insert 1 BE6D3646
+list 4 fields 6 8C4FBFA7
+action_copy 3 fields 2 2A4B66A9
+add 3 list_add 0 0D7F59E9
+child_copy 1 DBDE1562
+property_empty 2 72181EE6
+property_empty 2 72181EE6
+modifier_clear 1 E9A5FB86
+property 0 modifier_insert 2 7F1EC653
+property_shorter 1 B2E55DA2
+child_remove 0 604CCC98
+modifier_insert 3 8EF2618C
+property_empty 2 72181EE6
+list_add 3 54A8BF20
+list_add 4 2F77DD0C
+modifier_insert 0 add 0 EAA92D21
+action_copy 2 modifier_clear 1 4A31AD06
+property 1 A2605B0F
+property_shorter 2 C9FC825E
+operand_remove 2 add 4 3582B613
+list 3 action_copy 4 3B23185E
+property_empty 2 72181EE6
+modifier_property 3 property_remove 4 F098F02D
+property 1 list 6 7BF401DA
+list 1 07EAAD97
+fields 4 6D1C7E03
+modifier 1 action_copy 1 A57B449C
+add 2 C81A8BAB
+property 2 action_copy 5 2CF6004A
+modifier_clear 1 E9A5FB86
+modifier_clear 3 452F42B0
+>mixed_NR
+property_empty 0 32CD3A74
+fields 4 2C947F73
+modifier_clear 4 action_copy 0 list_add 0 97561103
+modifier_remove 1 modifier_insert 0 list_add 1 551FFE68
+action_copy 1 633CA1DF
+fields 1 DDA0C437
+property_empty 2 action_copy 3 A016C57D
+modifier_insert 4 action_copy 4 0CEC04D8
+list_add 0 operand_remove 1 47DD110E
+property_empty 1 BF32C539
+modifier_remove 1 C7CC4EA8
+property_empty 0 modifier_insert 3 B04BD232
+modifier 3 A7FE589B
+modifier_remove 3 A8D890BB
+modifier_clear 0 property 0 7E47D21B
+property_shorter 5 70E07555
+fields 1 DDA0C437
+add 3 modifier_remove 4 E4298EA5
+add 1 list_add 5 modifier_insert 0 6B12E769
+modifier 4 ED3F42FB
+add 4 845DBEA5
+fields 4 2C947F73
+modifier_insert 0 child_remove 0 8BF97B85
+add 1 DD3A2017
+list_add 1 99A6F605
+fields 5 23942427
+modifier_remove 0 6F740AB2
+fields 0 action_copy 2 B4469144
+action_copy 3 A016C57D
+operand_remove 1 5C4BB104
+add 0 8DFE96E5
+property 3 child_remove 0 70BC1AF1
+action_copy 3 A016C57D
+modifier_remove 1 C7CC4EA8
+modifier_insert 5 1F253CDF
+modifier_clear 3 AEAAC31A
+fields 4 child_remove 0 F7B10C49
+modifier_remove 1 C7CC4EA8
+list_add 0 C9AC8304
+modifier_insert 0 8944A277
+modifier_clear 0 640B58ED
+modifier_clear 1 DA100103
+modifier_clear 2 32FCB400
+modifier_clear 3 AEAAC31A
+modifier_clear 4 B3D06A75
+>modifiers_AC6
+property 6 20A4C264
+modifier_remove 3 AC2A4F06
+modifier_insert 3 split
+property_empty 2 C26A3619
+modifier_clear 6 8D1C040B
+modifier 3 property_empty 7 property 6 899A3311
+modifier_insert 2 split
+modifier_remove 4 property 0 E3FCC8AB
+modifier_insert 2 split
+add 0 E8F1BD4D
+property 6 property_empty 0 6711B57C
+property 2 986AA464
+property 4 0FB22364
+modifier_insert 3 split
+modifier_remove 1 split
+property 7 888843D4
+modifier_clear 1 309D94A3
+modifier_clear 2 modifier_clear 3 9E33C83E
+property_empty 1 4A4B9689
+action_copy 0 9DB349E1
+add 0 property_empty 3 EF05C327
+property_empty 2 modifier 6 C57F8E48
+modifier_insert 2 split
+modifier_insert 2 split
+modifier_clear 1 309D94A3
+list_add 0 06A9A373
+modifier_clear 1 309D94A3
+modifier_clear 2 E32C1F2D
+modifier_clear 3 AC2A4F06
+modifier_clear 4 C9D30E3E
+modifier_clear 6 8D1C040B
+>modifiers_ER
+property_empty 6 966F9271
+property 4 25C7739D
+property_empty 0 modifier_remove 1 split
+modifier_remove 3 A9D9577D
+property_empty 7 50495E69
+modifier_clear 2 E203D0F6
+modifier_insert 4 modifier_remove 6 split
+property 2 property_empty 3 BF99262C
+action_copy 0 F66A426C
+modifier_remove 4 ABA3080D
+modifier_remove 3 A9D9577D
+modifier_insert 3 split
+property_empty 0 5C884FE1
+property_empty 4 84018E39
+property_empty 5 E5A31021
+property_empty 0 5C884FE1
+list_add 0 1437BB82
+property_empty 7 50495E69
+property_empty 4 84018E39
+property_empty 5 E5A31021
+property_empty 4 84018E39
+modifier_insert 5 5B76A02D
+property_empty 5 E5A31021
+property_empty 5 E5A31021
+property_empty 6 966F9271
+property 2 7DC7E29D
+modifier_clear 2 E203D0F6
+modifier_clear 3 property_empty 7 00FB27B4
+add 0 B093D841
+modifier_remove 1 modifier 1 split
+modifier_clear 1 317860EE
+modifier_clear 2 E203D0F6
+modifier_clear 3 A9D9577D
+modifier_clear 4 ABA3080D
+modifier_clear 6 CA80BEE6
+>shared_AC6
+property_empty 5 1D6F11E6
+add 2 list 1 2C805843
+operand 1 modifier_insert 5 C3BEA30D
+modifier_insert 4 property_shorter 9 modifier_clear 4 9DD00669
+property 6 8F65251E
+list_add 3 89470F44
+property_empty 4 list_add 2 property_remove 1 A3045CCA
+list_add 2 modifier_property 5 D4761AB2
+property 7 BAD44A9A
+property_shorter 6 39668A06
+list_add 2 84E0F8B9
+property 5 FD14B464
+property_shorter 2 damaged
+property 3 list_add 1 property_shorter 7 7E15B643
+list_add 2 84E0F8B9
+property 5 operand_remove 1 modifier 0 43117CFE
+property_empty 5 1D6F11E6
+action_copy 1 DA1D571C
+fields 0 list_add 3 D34FB22F
+property_remove 2 list_add 0 modifier 4 property_empty 2 list 1 64161C09
+add 2 7C5E48DA
+list 1 17B513C2
+modifier_remove 0 594C1F3F
+operand_remove 1 DBF0DA94
+fields 3 modifier_insert 8 EB61ABA0
+property_shorter 8 property_shorter 9 9976088A
+property_empty 5 1D6F11E6
+property_empty 6 4257D614
+property 1 B41335B2
+property_shorter 4 list_add 3 0CEF0301
+modifier_insert 0 76CB7116
+property_shorter 9 modifier_insert 3 15922CB9
+property_shorter 8 507168EA
+property 3 add 0 DCED4FB0
+property 2 action_copy 0 property 7 9C0EB160
+property 3 8906D21B
+modifier_remove 5 F29F208B
+action_copy 0 B75F8A7D
+modifier_clear 0 594C1F3F
+modifier_clear 5 F29F208B
+>shared_ER
+property_empty 8 9551B0BF
+fields 3 B8877659
+property 1 property_empty 1 758BC1C5
+modifier 5 fields 0 85BC4162
+modifier_insert 2 44AF8A15
+property_shorter 3 modifier_insert 8 67766236
+property_empty 9 B8A3D057
+property_remove 2 5571DFA5
+fields 2 list 2 4D32C8C7
+modifier 0 property_shorter 7 list 3 24FFA0CF
+modifier_insert 4 list_add 3 property_remove 1 99BA9BC1
+property_shorter 1 property_empty 8 list_add 0 EC48A163
+property 9 property_empty 0 modifier 0 3B344FD8
+modifier_clear 5 property 4 C62B27C6
+list 1 property_empty 9 FE9F8278
+property 8 367C8819
+add 1 B0DD0A0A
+property_empty 9 B8A3D057
+property_remove 3 list 2 D150C5CA
+property_shorter 4 property_shorter 7 076F7DFD
+property_empty 4 property 6 property_remove 2 5EB36BFB
+modifier_clear 5 D42ABC29
+modifier 0 AE11438E
+modifier_property 0 modifier_insert 3 property_empty 4 5913FFF5
+modifier_insert 0 property_shorter 5 C1A5B128
+list_add 2 B3AB2B2C
+modifier_insert 6 6D33EB18
+property_shorter 0 F51C9D6D
+list_add 2 B3AB2B2C
+action_move 0 list_add 1 1CA7F2BD
+fields 2 C41DCBB3
+property 3 property_remove 2 5571DFA5
+property_shorter 3 property 3 9F89E5AB
+property_shorter 4 64084208
+modifier_clear 0 5F58DC27
+action_copy 3 D967F536
+property_empty 8 9551B0BF
+action_move 2 9D4D49BD
+property_empty 0 7EE3EED4
+modifier_insert 2 44AF8A15
+list_add 3 031AB1DB
+property 8 property_shorter 4 modifier_insert 4 damaged
+modifier_clear 0 5F58DC27
+modifier_clear 5 D42ABC29
+>shared_NR
+list 2 modifier_insert 0 84048FEF
+property 9 action_move 2 7B5D9DBA
+list 2 0048394B
+modifier_clear 0 property 7 64416C96
+modifier_insert 4 modifier_clear 5 modifier_insert 6 D42EFCF9
+list_add 3 3A278A2A
+modifier_insert 6 AB0EEAC8
+property_empty 9 20BBEF04
+property_shorter 9 modifier_clear 0 51C98A15
+modifier_clear 5 action_move 2 add 2 add 2 FC0D3A63
+modifier 0 A1F5D0AD
+property 2 F8220E3C
+property 9 modifier_clear 5 property 8 FCB1F70B
+fields 0 property_empty 2 modifier_insert 3 F9CEC6A0
+list 2 0048394B
+action_copy 2 property 4 1379A6EB
+property_empty 4 71E073C3
+property_shorter 2 action_move 0 785FE255
+modifier_clear 0 38074F2F
+property_empty 7 property 3 modifier_insert 8 98E5F2D2
+property 2 F8220E3C
+add 3 2EE355EF
+modifier_insert 8 8E2927E8
+fields 2 0B789E50
+add 3 2EE355EF
+list_add 3 property_shorter 9 3683D022
+fields 1 5921AFC8
+property_empty 7 property 3 6F561563
+property_shorter 7 modifier_remove 0 D03BAB8F
+property 3 modifier_insert 7 property 0 BDC57696
+property_shorter 4 79630B8E
+property_empty 1 modifier_insert 2 4B410B91
+property 0 add 0 2C20D958
+property_empty 1 1CFD8B54
+add 2 6041EFE0
+modifier 0 modifier_clear 0 modifier_insert 2 03D75F6A
+property_shorter 2 F3B6B85A
+property 0 modifier_insert 8 modifier_remove 0 modifier_remove 5 A4E20ABB
+modifier_clear 0 38074F2F
+modifier_clear 5 37AE6589

@@ -209,8 +209,8 @@ impl FxrCurve {
         Ok(curve)
     }
 
-    /// Fails if a list doesn't have a value for each component.
-    fn check(&self) -> Result<()> {
+    /// Fails if a list that is stored doesn't have a value for each component.
+    fn check(&self, uses_bounds: bool) -> Result<()> {
         let components = self.components();
         let fits = |list: &[f32], count: usize| list.len() == count;
         let fit = |keyframes: &[FxrKeyframe], count: usize| {
@@ -221,7 +221,8 @@ impl FxrCurve {
             })
         };
         let is_complete = match self.function {
-            Function::Zero | Function::One | Function::Unknown(_) => true,
+            Function::Zero | Function::One => true,
+            Function::Unknown(_) => false,
             Function::Constant => self.constant.as_ref().is_some_and(|list| fits(list, components)),
             Function::ComponentHermite => {
                 let lists = self.component_keyframes.as_ref();
@@ -230,7 +231,7 @@ impl FxrCurve {
             _ => fit(&self.keyframes, components),
         };
         let mut bounds = [&self.min, &self.max].into_iter().flatten();
-        if !is_complete || !bounds.all(|list| fits(list, components)) {
+        if !is_complete || uses_bounds && !bounds.all(|list| fits(list, components)) {
             return Err(Error::invalid_operation("The curve doesn't have a value for each component"));
         }
         Ok(())
@@ -239,13 +240,15 @@ impl FxrCurve {
     /// Stores the curve in a property, whose modifiers and `type_enum_b` stay. Without `recompute_bounds`, the curve's
     /// bounds are stored if it has any. The property isn't changed if the curve is incomplete.
     pub fn encode_into(&mut self, property: &mut FxrProperty, recompute_bounds: bool) -> Result<()> {
-        self.check()?;
+        let has_keyframes = !matches!(self.function, Function::Zero | Function::One | Function::Constant);
+        let recompute_bounds = recompute_bounds || self.min.is_none() || self.max.is_none();
+        self.check(has_keyframes && !recompute_bounds)?;
         property.function = self.function;
         property.value_type = self.value_type;
         property.r#loop = self.r#loop;
         let fields = &mut property.fields;
         fields.clear();
-        if matches!(self.function, Function::Zero | Function::One | Function::Unknown(_)) {
+        if matches!(self.function, Function::Zero | Function::One) {
             return Ok(());
         }
         if self.function == Function::Constant {
@@ -253,7 +256,7 @@ impl FxrCurve {
             return Ok(());
         }
 
-        if recompute_bounds || self.min.is_none() || self.max.is_none() {
+        if recompute_bounds {
             self.compute_bounds();
         }
         let bounds = [&self.min, &self.max].into_iter().flatten().flatten().map(|v| v.to_bits());
