@@ -1,7 +1,8 @@
 use sb_contract::{AppError, Result};
-use sb_havok::reflection::{Type, TypeKind};
-use sb_havok::{HavokDocument, Items, ObjectGraph, ObjectId, Record, Value};
+use sb_havok::reflection::{ArrayShape, Type, TypeKind};
+use sb_havok::{Array, HavokDocument, Items, ObjectGraph, ObjectId, Record, Value};
 
+use super::moves::{Move, Moves, Steps, Taken, Target};
 use super::place::{is_fixed, item, Objects, Place, Step};
 
 /// The smallest edits, of which all others are made. [`Draft`](super::Draft) makes them and
@@ -28,26 +29,9 @@ pub enum Change {
 /// Objects that can be changed.
 pub(super) trait ObjectsMut: Objects {
     fn object_mut(&mut self, id: ObjectId) -> Option<&mut Record>;
-}
 
-/// The objects of a document with those that an edit is about to add. Only the former can be changed.
-struct Growing<'a> {
-    graph: &'a mut ObjectGraph,
-    new: &'a [Record],
-}
-
-impl Objects for Growing<'_> {
-    fn object(&self, id: ObjectId) -> Option<&Record> {
-        match (id.0 as usize).checked_sub(self.graph.len()) {
-            Some(index) => self.new.get(index),
-            None => self.graph.get(id),
-        }
-    }
-}
-
-impl ObjectsMut for Growing<'_> {
-    fn object_mut(&mut self, id: ObjectId) -> Option<&mut Record> {
-        self.graph.get_mut(id)
+    fn taken_mut(&mut self, _: ObjectId) -> Option<&mut Taken> {
+        None
     }
 }
 
@@ -68,30 +52,49 @@ impl Change {
         matches!(value, Value::Pointer(_) | Value::Record(_) | Value::Array(_) | Value::PointedValues(_))
     }
 
-    /// Makes the change, and gives the one that takes it back. After an error nothing has changed.
-    fn make(&self, objects: &mut impl ObjectsMut) -> Result<Self> {
+    /// What it does to the places in the document. `None` when they all stay right.
+    pub(super) fn as_move(&self) -> Option<Move> {
+        let (at, enters, leaves) = match self {
+            Self::Set { at, value: Value::Record(_) | Value::Array(_) } => (at.clone(), Some(NEW), Some(GONE)),
+            Self::Set { .. } => return None,
+            Self::Insert { list, index, .. } => (list.item(*index), Some(NEW), None),
+            Self::Remove { list, index } => (list.item(*index), None, Some(GONE)),
+        };
+        Some(Move { at, enters, leaves })
+    }
+
+    fn object_mut(&mut self) -> &mut ObjectId {
         match self {
-            Self::Set { at, value } => {
-                let old = set(objects, at, value.clone())?;
-                Ok(Self::Set { at: at.clone(), value: old })
-            }
-            Self::Insert { list, index, value } => {
-                insert(objects, list, *index, value.clone())?;
-                Ok(Self::Remove { list: list.clone(), index: *index })
-            }
-            Self::Remove { list, index } => {
-                let value = remove(objects, list, *index)?;
-                Ok(Self::Insert { list: list.clone(), index: *index, value })
+            Self::Set { at: place, .. } | Self::Insert { list: place, .. } | Self::Remove { list: place, .. } => {
+                &mut place.object
             }
         }
     }
 }
 
+/// What a change that isn't done yet puts in or takes out, for which no id is needed.
+const NEW: ObjectId = ObjectId(u32::MAX - 1);
+const GONE: ObjectId = ObjectId(u32::MAX);
+
+/// Where a place is after some moves. `None` when what was there is gone.
+pub(super) fn carry<'a>(moves: impl IntoIterator<Item = &'a Move>, place: &Place) -> Option<Place> {
+    let mut place = place.clone();
+    for step in moves {
+        step.carry(&mut place);
+        if place.object == GONE {
+            return None;
+        }
+    }
+    Some(place)
+}
+
 /// What an edit does to one document: the objects that it adds, and the changes to those that are there. A
 /// [`Draft`](super::Draft) gives it.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Edits {
-    /// How many objects the document must have, because the new ones get the ids after them.
+    /// The state of the open document that it was made for, when it was made for one.
+    pub(super) state: Option<u64>,
+    /// How many objects the document had. The new ones get the ids after them.
     pub(super) first: u32,
     pub(super) new: Vec<Record>,
     pub(super) changes: Vec<Change>,
@@ -123,21 +126,54 @@ impl Edits {
         Ok(())
     }
 
+    /// Where a place of the document from before the edit is after it. `None` when the edit removes what is there.
+    pub fn now(&self, place: &Place) -> Option<Place> {
+        let moves: Vec<_> = self.changes.iter().filter_map(Change::as_move).collect();
+        carry(&moves, place)
+    }
+
     /// Does it to a document that isn't open in an editor: a copy, to see what it leads to or to plan the next edit with.
     pub fn apply_to(&self, document: &mut HavokDocument) -> Result<()> {
         self.check(&document.objects)?;
-        run(&mut document.objects, &self.new, &self.changes)?;
-        for record in &self.new {
-            document.objects.add(record.clone());
+        let mut new = self.new.clone();
+        let graph = &mut document.objects;
+        Steps::first(&self.changes, &mut Target { graph, new: &mut new, moves: &mut Moves::default() })?;
+        for record in new {
+            document.objects.add(record);
         }
         Ok(())
     }
 
-    pub(super) fn check(&self, graph: &ObjectGraph) -> Result<()> {
+    fn check(&self, graph: &ObjectGraph) -> Result<()> {
         match graph.len() == self.first as usize {
             true => Ok(()),
-            false => Err(AppError::conflict("The file was changed in the meantime")),
+            false => Err(changed()),
         }
+    }
+
+    /// Gets it ready for an open document. `Conflict` when that isn't as it was when the edit was made. It can have more
+    /// objects, though, that a step added and that nothing leads to after it was undone.
+    pub(super) fn prepare(&mut self, graph: &ObjectGraph, state: u64) -> Result<()> {
+        match self.state {
+            Some(made_for) if made_for != state => return Err(changed()),
+            Some(_) => {}
+            None => self.check(graph)?,
+        }
+        let (old, added) = (self.first, graph.len() as u32 - self.first);
+        if added > 0 {
+            let renumber = |id: &mut ObjectId| id.0 += if id.0 >= old { added } else { 0 };
+            self.new
+                .iter_mut()
+                .for_each(|record| record.visit_pointers_mut(&mut |id| id.iter_mut().for_each(renumber)));
+            for change in &mut self.changes {
+                renumber(change.object_mut());
+                if let Change::Set { value, .. } | Change::Insert { value, .. } = change {
+                    pointers_mut(value, &renumber);
+                }
+            }
+            self.first += added;
+        }
+        Ok(())
     }
 
     /// Whether lists of objects stay as they are. Several changes in one step always count as structural, as in
@@ -147,24 +183,23 @@ impl Edits {
     }
 }
 
-/// Makes changes one after another, and gives those that take them back, in the order to do that in. When one fails, those
-/// before it are taken back. `new` are the objects that will be added.
-pub(super) fn run(graph: &mut ObjectGraph, new: &[Record], changes: &[Change]) -> Result<Vec<Change>> {
-    let mut objects = Growing { graph, new };
-    let mut back = Vec::with_capacity(changes.len());
-    for change in changes {
-        match change.make(&mut objects) {
-            Ok(inverse) => back.push(inverse),
-            Err(error) => {
-                for inverse in back.iter().rev() {
-                    inverse.make(&mut objects)?;
-                }
-                return Err(error);
-            }
-        }
+fn pointers_mut(value: &mut Value, change: &impl Fn(&mut ObjectId)) {
+    match value {
+        Value::Pointer(id) => id.iter_mut().for_each(change),
+        Value::Record(record) => record.visit_pointers_mut(&mut |id| id.iter_mut().for_each(change)),
+        Value::Array(array) => match &mut array.items {
+            Items::Records(records) => records
+                .iter_mut()
+                .for_each(|record| record.visit_pointers_mut(&mut |id| id.iter_mut().for_each(change))),
+            Items::Values(values) => values.iter_mut().for_each(|value| pointers_mut(value, change)),
+            _ => {}
+        },
+        _ => {}
     }
-    back.reverse();
-    Ok(back)
+}
+
+fn changed() -> AppError {
+    AppError::conflict("The file was changed in the meantime")
 }
 
 pub(super) fn gone() -> AppError {
@@ -185,7 +220,10 @@ enum Inner<'a> {
 }
 
 fn walk<'a>(objects: &'a mut impl ObjectsMut, place: &Place) -> Option<Inner<'a>> {
-    let mut inner = Inner::Record(objects.object_mut(place.object)?);
+    let mut inner = match objects.object(place.object).is_some() {
+        true => Inner::Record(objects.object_mut(place.object)?),
+        false => Inner::Value(&mut objects.taken_mut(place.object)?.value),
+    };
     for step in &place.steps {
         inner = match (step, inner) {
             (Step::Field(field), Inner::Record(record)) => Inner::Value(field_mut(record, *field)?),
@@ -225,11 +263,20 @@ fn items_mut<'a>(objects: &'a mut impl ObjectsMut, list: &Place) -> Option<&'a m
 pub(super) fn set(objects: &mut impl ObjectsMut, at: &Place, value: Value) -> Result<Value> {
     let ty = at.ty(objects).ok_or_else(gone)?;
     check_pointers(objects, ty, &value)?;
-    let (outer, last) = at.split_last().ok_or_else(|| AppError::internal("A whole object can't be set"))?;
+    let Some((outer, last)) = at.split_last() else {
+        // An element that isn't in its list at the moment
+        let taken = objects.taken_mut(at.object).ok_or_else(|| AppError::internal("A whole object can't be set"))?;
+        let value = item(&one(value, ty)?, 0).ok_or_else(gone)?;
+        return Ok(std::mem::replace(&mut taken.value, value));
+    };
     match last {
         Step::Field(field) => {
             let record = record_mut(objects, &outer).ok_or_else(gone)?;
             let name = &*record.ty().data().fields.get(usize::from(field)).ok_or_else(gone)?.name;
+            if matches!(value, Value::PointedValues(_)) && ty.kind() == TypeKind::Pointer {
+                // From the undo, since nothing else has such a value. `Record::set` doesn't take it.
+                return Ok(std::mem::replace(record.get_mut(name).ok_or_else(gone)?, value));
+            }
             let old = record.get(name).ok_or_else(gone)?.clone();
             record.set(name, value)?;
             Ok(old)
@@ -346,10 +393,39 @@ fn one(value: Value, ty: Type<'static>) -> Result<Items> {
         (Items::F32(_), Value::Double(value)) => Some(Items::F32(vec![value as f32])),
         (Items::Vector4(_), Value::Vector4(value)) => Some(Items::Vector4(vec![value])),
         (Items::Records(_), Value::Record(record)) if is_same(record.ty(), ty) => Some(Items::Records(vec![*record])),
-        (Items::Values(_), value) if std::mem::discriminant(&value) == usual => Some(Items::Values(vec![value])),
+        (Items::Values(_), value) if std::mem::discriminant(&value) == usual => {
+            fit(value, ty).map(|value| Items::Values(vec![value]))
+        }
         _ => None,
     };
     items.ok_or_else(|| AppError::invalid(format!("A list of {ty} can't have this element")))
+}
+
+/// A value that has the form of a type already. When it is a list, its elements must have the right type too.
+fn fit(value: Value, ty: Type<'static>) -> Option<Value> {
+    let Value::Array(array) = value else { return Some(value) };
+    let Array { items, flags } = *array;
+    if matches!(ty.array_shape(), ArrayShape::Fixed(count) if count != items.len()) {
+        return None;
+    }
+    let element = ty.inherited_sub_type()?;
+    let items = match (items, Items::empty(element)) {
+        // Nothing tells what an empty list was meant to hold
+        (items, empty) if items.is_empty() => empty,
+        (Items::Records(records), Items::Records(_)) => {
+            Items::Records(records.iter().all(|record| is_same(record.ty(), element)).then_some(records)?)
+        }
+        (Items::Values(values), Items::Values(_)) => {
+            let usual = std::mem::discriminant(&Value::default_of(element));
+            let values = values
+                .into_iter()
+                .map(|value| (std::mem::discriminant(&value) == usual).then(|| fit(value, element)).flatten());
+            Items::Values(values.collect::<Option<_>>()?)
+        }
+        (items, empty) if std::mem::discriminant(&items) == std::mem::discriminant(&empty) => items,
+        _ => return None,
+    };
+    Some(Value::Array(Box::new(Array { items, flags })))
 }
 
 /// Puts elements in the place of others.

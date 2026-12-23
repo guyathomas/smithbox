@@ -6,6 +6,10 @@ use sb_contract::{AppError, DocId, Part, Project, Result};
 use sb_edit::{DocKey, Edit, IdBlocks, IdMap, UnsavedRule};
 use sb_havok::{HavokDocument, ObjectGraph, ObjectId, Record};
 
+use super::action::States;
+use super::draft::Draft;
+use super::moves::{Moves, Target};
+
 /// An open Havok file, with an id of the project for each object.
 #[derive(Debug, Clone)]
 pub struct HavokDoc {
@@ -14,11 +18,18 @@ pub struct HavokDoc {
     ids: IdMap,
     changes: u64,
     structure: u64,
+    state: u64,
+    moves: Moves,
 }
 
 impl HavokDoc {
     pub fn document(&self) -> &HavokDocument {
         &self.document
+    }
+
+    /// Starts an edit of the document as it is now.
+    pub fn draft(&self) -> Draft<'_> {
+        Draft::of_state(&self.document, self.state)
     }
 
     /// The document as it is now, for a save or a search that runs outside of the project's lock. Cheap.
@@ -54,13 +65,28 @@ impl HavokDoc {
         &self.document.objects
     }
 
-    pub(super) fn graph_mut(&mut self) -> &mut ObjectGraph {
+    fn graph_mut(&mut self) -> &mut ObjectGraph {
         &mut Arc::make_mut(&mut self.document).objects
     }
 
-    pub(super) fn changed(&mut self, is_value: bool) {
+    pub(super) fn target<'a>(&'a mut self, new: &'a mut [Record]) -> Target<'a> {
+        Target { graph: &mut Arc::make_mut(&mut self.document).objects, new, moves: &mut self.moves }
+    }
+
+    /// A number for what is in the document. After an undo it is the one from before the step again, unless another step came
+    /// between them.
+    pub(super) fn state(&self) -> u64 {
+        self.state
+    }
+
+    /// For each step that was done or undone.
+    pub(super) fn changed(&mut self, is_value: bool, states: &mut States) {
         self.changes += 1;
         self.structure += u64::from(!is_value);
+        // `changes` was never as high, so it is no state that was there
+        let state = if self.state == states.after { states.before } else { self.changes };
+        *states = States { before: self.state, after: state };
+        self.state = state;
     }
 }
 
@@ -84,7 +110,18 @@ impl HavokDocs {
         ids.add(uids.clone());
         let docs = project.parts.get_or_default::<Self>();
         docs.blocks.insert(uids, id);
-        docs.docs.insert(id, HavokDoc { id, document: Arc::new(document), ids, changes: 0, structure: 0 });
+        docs.docs.insert(
+            id,
+            HavokDoc {
+                id,
+                document: Arc::new(document),
+                ids,
+                changes: 0,
+                structure: 0,
+                state: 0,
+                moves: Moves::default(),
+            },
+        );
         Ok(id)
     }
 

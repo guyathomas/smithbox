@@ -5,18 +5,20 @@ use sb_contract::VanillaStatus;
 use sb_havok::{HavokDocument, Items, ObjectId, Record, Value};
 
 use super::classes::{class_of, Link};
-use super::place::{item, Place, Step};
+use super::place::{item, Found, Place, Step};
 
 /// The fields of a Havok file against those of the game's copy of it (`HavokFieldCompare.cs`).
 ///
 /// The two are paired by going through them together from the root: the same field of paired objects, and the same index of
 /// paired lists. An object without a pair is `Added`. A value is `Modified` when it differs from its pair, and an object, list
 /// or record when anything below it does. That a pointer leads to another object doesn't count while that object is the same as
-/// its own pair, as in C#.
+/// its own pair, as in C#. Lists of lists are compared as well, where C# calls each of them `Modified` as soon as it has
+/// elements.
 ///
-/// Made for one state of a document: [`HavokDoc::changes`](super::HavokDoc::changes) says when it has to be made again.
+/// Made for one state of a document, which it doesn't keep: [`HavokDoc::changes`](super::HavokDoc::changes) says when it has
+/// to be made again.
+#[derive(Debug)]
 pub struct Comparison {
-    ours: Arc<HavokDocument>,
     /// `None` when the game doesn't have the file.
     vanilla: Option<Arc<HavokDocument>>,
     pairs: HashMap<ObjectId, ObjectId>,
@@ -28,14 +30,12 @@ pub struct Comparison {
 type Pair<'a> = (Option<ObjectId>, &'a Record, Option<ObjectId>, &'a Record);
 
 impl Comparison {
-    pub fn new(ours: Arc<HavokDocument>, vanilla: Option<Arc<HavokDocument>>) -> Self {
-        let mut comparison = Self { ours, vanilla, pairs: HashMap::new(), modified: Vec::new() };
+    pub fn new(ours: &HavokDocument, vanilla: Option<Arc<HavokDocument>>) -> Self {
+        let mut comparison = Self { vanilla, pairs: HashMap::new(), modified: Vec::new() };
         // C# has other classes for each SDK, so nothing pairs up
-        if let Some(vanilla) =
-            comparison.vanilla.clone().filter(|vanilla| vanilla.profile.sdk == comparison.ours.profile.sdk)
-        {
-            comparison.pairs = pair(&comparison.ours, &vanilla);
-            comparison.modified = comparison.find_modified(&vanilla);
+        if let Some(vanilla) = comparison.vanilla.clone().filter(|vanilla| vanilla.profile.sdk == ours.profile.sdk) {
+            comparison.pairs = pair(ours, &vanilla);
+            comparison.modified = comparison.find_modified(ours, &vanilla);
         }
         comparison
     }
@@ -45,23 +45,22 @@ impl Comparison {
         self.pairs.get(&object).copied()
     }
 
-    /// A field, an element, a record or an object. What a pointer leads to counts for it, so an added object makes the pointer
-    /// `Modified`.
-    pub fn status(&self, place: &Place) -> VanillaStatus {
+    /// A field, an element, a record or an object of the document that this was made for. What a pointer leads to counts for
+    /// it, so an added object makes the pointer `Modified`.
+    pub fn status(&self, document: &HavokDocument, place: &Place) -> VanillaStatus {
         let Some(vanilla) = &self.vanilla else { return VanillaStatus::Added };
         let Some(pair) = self.pair(place.object) else { return VanillaStatus::Added };
         if place.steps().is_empty() {
             return self.changed_if(self.modified[place.object.0 as usize]);
         }
-        let Some(ours) = place.value(&*self.ours) else { return VanillaStatus::None };
-        let theirs = match self.ours.objects[place.object].ty().data() as *const _ == vanilla.objects[pair].ty().data()
-        {
+        let Some(ours) = place.find(document) else { return VanillaStatus::None };
+        let theirs = match std::ptr::eq(document.objects[place.object].ty().data(), vanilla.objects[pair].ty().data()) {
             true => Some(Place { object: pair, steps: place.steps.clone() }),
             // The classes of two games of one SDK
-            false => place.path(&*self.ours).and_then(|path| Place::parse(&**vanilla, pair, &path)),
+            false => place.path(document).and_then(|path| Place::parse(&**vanilla, pair, &path)),
         };
-        match theirs.and_then(|theirs| theirs.value(&**vanilla)) {
-            Some(theirs) => self.changed_if(self.differs(&ours, &theirs, &mut |_| {})),
+        match theirs.as_ref().and_then(|theirs| theirs.find(&**vanilla)) {
+            Some(theirs) => self.changed_if(self.found_differ(ours, theirs)),
             None if matches!(place.steps().last(), Some(Step::Item(_))) => VanillaStatus::Added,
             // An element of a list that is behind the end of the game's
             None if place.steps().iter().any(|step| matches!(step, Step::Item(_))) => VanillaStatus::Added,
@@ -77,16 +76,16 @@ impl Comparison {
         }
     }
 
-    fn find_modified(&self, vanilla: &HavokDocument) -> Vec<bool> {
-        let mut modified = vec![false; self.ours.objects.len()];
+    fn find_modified(&self, ours: &HavokDocument, vanilla: &HavokDocument) -> Vec<bool> {
+        let mut modified = vec![false; ours.objects.len()];
         // Which objects lead to an object
         let mut from: HashMap<ObjectId, Vec<ObjectId>> = HashMap::new();
         let mut open = Vec::new();
-        for (ours, theirs) in &self.pairs {
-            let (a, b) = (&self.ours.objects[*ours], &vanilla.objects[*theirs]);
-            if self.records_differ(a, b, &mut |target| from.entry(target).or_default().push(*ours)) {
-                modified[ours.0 as usize] = true;
-                open.push(*ours);
+        for (object, pair) in &self.pairs {
+            let (a, b) = (&ours.objects[*object], &vanilla.objects[*pair]);
+            if self.records_differ(a, b, &mut |target| from.entry(target).or_default().push(*object)) {
+                modified[object.0 as usize] = true;
+                open.push(*object);
             }
         }
         while let Some(object) = open.pop() {
@@ -97,6 +96,16 @@ impl Comparison {
             }
         }
         modified
+    }
+
+    fn found_differ(&self, ours: Found, theirs: Found) -> bool {
+        if let (Some(ours), Some(theirs)) = (ours.record(), theirs.record()) {
+            return self.records_differ(ours, theirs, &mut |_| {});
+        }
+        match (ours.value(), theirs.value()) {
+            (Some(ours), Some(theirs)) => self.differs(&ours, &theirs, &mut |_| {}),
+            _ => true,
+        }
     }
 
     fn records_differ(&self, ours: &Record, theirs: &Record, leads_to: &mut impl FnMut(ObjectId)) -> bool {

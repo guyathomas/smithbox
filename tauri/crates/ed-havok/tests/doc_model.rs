@@ -179,8 +179,8 @@ fn comparisons_with_the_games_file() {
         let expected: Found = json(&format!("{name}.json"));
         let (ours, vanilla) = (document(name, profile), document(&format!("{name}_vanilla"), profile));
         let numbered = Numbered::new(&ours);
-        let comparison = Comparison::new(Arc::new(ours.clone()), Some(Arc::new(vanilla)));
-        let status = |place: &Place| format!("{:?}", comparison.status(place)).remove(0);
+        let comparison = Comparison::new(&ours, Some(Arc::new(vanilla)));
+        let status = |place: &Place| format!("{:?}", comparison.status(&ours, place)).remove(0);
         let statuses = numbered.places.iter().map(|place| {
             let mut text = format!("{} ", status(place));
             for field in &class_of(place.record(&ours).unwrap().ty()).fields {
@@ -197,10 +197,10 @@ fn comparisons_with_the_games_file() {
             assert_eq!(ours, expected, "{name} {number} {}", expected.len());
         }
         assert_eq!(statuses.len(), expected.compared.len(), "{name}");
-        let same = Comparison::new(Arc::new(ours.clone()), Some(Arc::new(ours.clone())));
-        assert!(numbered.places.iter().all(|place| same.status(place) == VanillaStatus::Unchanged), "{name}");
-        let alone = Comparison::new(Arc::new(ours), None);
-        assert!(numbered.places.iter().all(|place| alone.status(place) == VanillaStatus::Added), "{name}");
+        let same = Comparison::new(&ours, Some(Arc::new(ours.clone())));
+        assert!(numbered.places.iter().all(|place| same.status(&ours, place) == VanillaStatus::Unchanged), "{name}");
+        let alone = Comparison::new(&ours, None);
+        assert!(numbered.places.iter().all(|place| alone.status(&ours, place) == VanillaStatus::Added), "{name}");
     }
 }
 
@@ -342,7 +342,9 @@ fn aliases_of_the_app() {
             let aliases = FileAliases::read(&data).unwrap();
             let first = &aliases.aliases[0];
             assert!(!aliases.path.is_empty() && aliases.name(&first.id).is_some());
-            assert_eq!(FileAliases::read(aliases.write().unwrap().as_bytes()).unwrap(), aliases);
+            // Written by C#, with the line ends of Windows
+            let text = String::from_utf8(data).unwrap().replace("\r\n", "\n");
+            assert!(aliases.write().unwrap().replace("\r\n", "\n") == text.trim_start_matches('\u{feff}'));
             count += 1;
         }
     }

@@ -5,9 +5,14 @@ use std::sync::Arc;
 use sb_contract::{AppError, ProjectType, Shared};
 use sb_havok::profile::HavokSdk;
 use sb_settings::{json, Assets, Localization};
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer};
 
 use super::classes::Class;
+
+/// `null` is the same as nothing, as for the reader of the C# app.
+pub(super) fn or_default<'de, T: Deserialize<'de> + Default, D: Deserializer<'de>>(value: D) -> Result<T, D::Error> {
+    Ok(Option::deserialize(value)?.unwrap_or_default())
+}
 
 /// What an integer field is an index of or the id of.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -22,10 +27,12 @@ pub enum IndexRole {
 #[serde(default, rename_all = "PascalCase")]
 pub struct ClassMeta {
     /// With the library that it was written for: `HKLib.hk2018.hkbClipGenerator`.
-    #[serde(rename = "Type")]
+    #[serde(rename = "Type", deserialize_with = "or_default")]
     pub class: String,
     /// The field that has the name of an object, or nothing.
+    #[serde(deserialize_with = "or_default")]
     pub name_field: String,
+    #[serde(deserialize_with = "or_default")]
     pub fields: Vec<FieldMeta>,
     pub support_variable_bindings: bool,
 }
@@ -34,12 +41,17 @@ pub struct ClassMeta {
 #[serde(default, rename_all = "PascalCase")]
 pub struct FieldMeta {
     /// `m_animationName`.
+    #[serde(deserialize_with = "or_default")]
     pub field: String,
+    #[serde(deserialize_with = "or_default")]
     pub name: String,
+    #[serde(deserialize_with = "or_default")]
     pub description: String,
     pub is_raw_data: bool,
+    #[serde(deserialize_with = "or_default")]
     pub param_ref: String,
     /// The games whose files have the field, such as `NR`. Empty for all.
+    #[serde(deserialize_with = "or_default")]
     pub project_types: Vec<String>,
     pub clip_generator_flags: bool,
     #[serde(rename = "AnimationInternalID")]

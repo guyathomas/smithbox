@@ -3,7 +3,8 @@ use std::collections::HashMap;
 use sb_contract::{AppError, Result};
 use sb_havok::{HavokDocument, Items, ObjectId, Record, Value};
 
-use super::change::{gone, insert, pointers, record_mut, remove, set, Change, Edits, ObjectsMut};
+use super::change::{carry, gone, insert, pointers, record_mut, remove, set, Change, Edits, ObjectsMut};
+use super::moves::Move;
 use super::place::{Objects, Place, Step};
 
 /// An edit of one document that is being made.
@@ -17,11 +18,12 @@ use super::place::{Objects, Place, Step};
 /// - The index to insert at or to remove is that at that point of the edit. [`len`](Self::len) helps to add at the end.
 pub struct Draft<'a> {
     document: &'a HavokDocument,
+    state: Option<u64>,
     first: u32,
     new: Vec<Record>,
     changes: Vec<Change>,
-    /// The changes that move or replace what is in lists and records, by object.
-    shifts: HashMap<ObjectId, Vec<usize>>,
+    /// How the changes move or replace what was in lists and records, by object.
+    moves: HashMap<ObjectId, Vec<Move>>,
     /// The number of elements of the lists that were changed.
     lens: HashMap<Place, usize>,
 }
@@ -42,15 +44,22 @@ impl ObjectsMut for Draft<'_> {
 }
 
 impl<'a> Draft<'a> {
+    /// For a copy of a document. The edit of an open one starts with [`HavokDoc::draft`](super::HavokDoc::draft), so that it
+    /// is refused when the document has changed until it is done.
     pub fn new(document: &'a HavokDocument) -> Self {
         Self {
             document,
+            state: None,
             first: document.objects.len() as u32,
             new: Vec::new(),
             changes: Vec::new(),
-            shifts: HashMap::new(),
+            moves: HashMap::new(),
             lens: HashMap::new(),
         }
+    }
+
+    pub(super) fn of_state(document: &'a HavokDocument, state: u64) -> Self {
+        Self { state: Some(state), ..Self::new(document) }
     }
 
     /// The document as it is before the edit.
@@ -86,40 +95,12 @@ impl<'a> Draft<'a> {
     }
 
     /// Where a place of the document is after the changes so far. `None` when what was there was removed.
-    fn now(&self, place: &Place) -> Option<Place> {
-        let mut place = place.clone();
-        for index in self.shifts.get(&place.object).into_iter().flatten() {
-            let (list, at, is_added) = match &self.changes[*index] {
-                Change::Insert { list, index, .. } => (list, *index, true),
-                Change::Remove { list, index } => (list, *index, false),
-                // Another record or list, so what was in the old one is gone
-                Change::Set { at, .. } => {
-                    match place.steps.starts_with(&at.steps) && place.steps.len() > at.steps.len() {
-                        true => return None,
-                        false => continue,
-                    }
-                }
-            };
-            if !place.steps.starts_with(&list.steps) {
-                continue;
-            }
-            let Some(Step::Item(item)) = place.steps.get_mut(list.steps.len()) else { continue };
-            match (*item as usize).cmp(&at) {
-                std::cmp::Ordering::Less => {}
-                std::cmp::Ordering::Equal if !is_added => return None,
-                _ if is_added => *item += 1,
-                _ => *item -= 1,
-            }
-        }
-        Some(place)
+    pub fn now(&self, place: &Place) -> Option<Place> {
+        carry(self.moves.get(&place.object).into_iter().flatten(), place)
     }
 
     fn change(&mut self, change: Change) {
-        let is_value =
-            matches!(&change, Change::Set { value, .. } if !matches!(value, Value::Record(_) | Value::Array(_)));
-        if !is_value {
-            self.shifts.entry(change.object()).or_default().push(self.changes.len());
-        }
+        self.moves.entry(change.object()).or_default().extend(change.as_move());
         self.changes.push(change);
     }
 
@@ -155,7 +136,8 @@ impl<'a> Draft<'a> {
         Ok(())
     }
 
-    /// Sets a field of a record by its name.
+    /// Sets a field of a record by its name. Always of this record: C# looks for the object that has the field and can take one
+    /// below it when the field is an inherited one (`PropFinderUtil.FindFieldObject`), which isn't kept.
     pub fn set_field(&mut self, record: &Place, field: &str, value: impl Into<Value>) -> Result<()> {
         let place = record.field(self, field).ok_or_else(|| self.no_field(record, field))?;
         self.set(&place, value)
@@ -183,7 +165,12 @@ impl<'a> Draft<'a> {
         if self.is_new(list.object) {
             insert(self, list, index, value.into())?;
         } else if let Some(list) = self.now(list) {
-            self.change(Change::Insert { list, index, value: value.into() });
+            let change = Change::Insert { list, index, value: value.into() };
+            match index == len {
+                // No place of the document is behind it
+                true => self.changes.push(change),
+                false => self.change(change),
+            }
         }
         self.lens.insert(list.clone(), len + 1);
         Ok(())
@@ -216,6 +203,13 @@ impl<'a> Draft<'a> {
         Ok(())
     }
 
+    /// Removes the element that a place of the document names, wherever it is by now. Gives whether it was still there.
+    pub fn remove_item(&mut self, element: &Place) -> Result<bool> {
+        let place = self.now(element).and_then(|place| place.split_last());
+        let (Some((list, _)), Some((_, Step::Item(index)))) = (element.split_last(), place) else { return Ok(false) };
+        self.remove(&list, index as usize).map(|()| true)
+    }
+
     /// Fails when a new object refers to one that doesn't exist.
     pub fn finish(self) -> Result<Edits> {
         for record in &self.new {
@@ -226,6 +220,6 @@ impl<'a> Draft<'a> {
                 )));
             }
         }
-        Ok(Edits { first: self.first, new: self.new, changes: self.changes })
+        Ok(Edits { state: self.state, first: self.first, new: self.new, changes: self.changes })
     }
 }

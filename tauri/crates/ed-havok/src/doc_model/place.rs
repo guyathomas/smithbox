@@ -1,9 +1,19 @@
+use std::borrow::Cow;
+
 use sb_havok::reflection::{ArrayShape, Type, TypeKind};
 use sb_havok::{HavokDocument, Items, ObjectGraph, ObjectId, Record, Value};
+
+use super::moves::Taken;
 
 /// Something that has objects: a document, or an edit that is being made, with the objects that it will add.
 pub trait Objects {
     fn object(&self, id: ObjectId) -> Option<&Record>;
+
+    /// What a step took out of the document, which has an id like an object. Only the steps themselves know it.
+    #[doc(hidden)]
+    fn taken(&self, _: ObjectId) -> Option<&Taken> {
+        None
+    }
 }
 
 impl Objects for ObjectGraph {
@@ -45,14 +55,24 @@ impl From<ObjectId> for Place {
 
 /// A value, which most lists don't hold as a [`Value`].
 #[derive(Clone, Copy)]
-enum Found<'a> {
+pub(super) enum Found<'a> {
     Record(&'a Record),
     Value(&'a Value),
     Item(&'a Items, usize),
 }
 
 impl<'a> Found<'a> {
-    fn record(self) -> Option<&'a Record> {
+    /// A copy when it is a record or in a list that isn't of [`Value`]s.
+    pub fn value(self) -> Option<Cow<'a, Value>> {
+        match self {
+            Self::Value(value) => Some(Cow::Borrowed(value)),
+            Self::Item(Items::Values(values), index) => values.get(index).map(Cow::Borrowed),
+            Self::Record(record) => Some(Cow::Owned(record.clone().into())),
+            Self::Item(items, index) => item(items, index).map(Cow::Owned),
+        }
+    }
+
+    pub fn record(self) -> Option<&'a Record> {
         match self {
             Self::Record(record) => Some(record),
             Self::Value(Value::Record(record)) => Some(record),
@@ -115,8 +135,11 @@ impl Place {
         Some((Self { object: self.object, steps: steps.to_vec() }, *last))
     }
 
-    fn find<'a>(&self, objects: &'a impl Objects) -> Option<Found<'a>> {
-        let mut found = Found::Record(objects.object(self.object)?);
+    pub(super) fn find<'a>(&self, objects: &'a impl Objects) -> Option<Found<'a>> {
+        let mut found = match objects.object(self.object) {
+            Some(object) => Found::Record(object),
+            None => Found::Value(&objects.taken(self.object)?.value),
+        };
         for step in &self.steps {
             found = match step {
                 Step::Field(index) => Found::Value(field_at(found.record()?, usize::from(*index))?),
@@ -145,16 +168,15 @@ impl Place {
 
     /// A copy of the value here.
     pub fn value(&self, objects: &impl Objects) -> Option<Value> {
-        match self.find(objects)? {
-            Found::Record(record) => Some(record.clone().into()),
-            Found::Value(value) => Some(value.clone()),
-            Found::Item(items, index) => item(items, index),
-        }
+        self.find(objects)?.value().map(Cow::into_owned)
     }
 
     /// The type of the value here, also behind the end of a list.
     pub fn ty(&self, objects: &impl Objects) -> Option<Type<'static>> {
-        let mut ty = objects.object(self.object)?.ty();
+        let mut ty = match objects.object(self.object) {
+            Some(object) => object.ty(),
+            None => objects.taken(self.object)?.ty,
+        };
         for step in &self.steps {
             ty = match step {
                 Step::Field(index) => ty.field_type(ty.fields().get(usize::from(*index))?),
