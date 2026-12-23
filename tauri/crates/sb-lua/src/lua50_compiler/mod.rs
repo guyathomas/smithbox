@@ -14,7 +14,7 @@ mod object;
 mod opcodes;
 mod parser;
 
-use sb_io::encoding::{decode_shift_jis, encode_shift_jis};
+use crate::lua_lang::shift_jis::decode;
 use std::fmt;
 use std::rc::Rc;
 
@@ -47,18 +47,9 @@ impl CompileError {
 }
 
 impl fmt::Display for CompileError {
-    /// Read as the application reads scripts: what isn't a character in Shift JIS, such as half a one, or is written
-    /// with another code, becomes a question mark.
+    /// Read as the application reads scripts. Half a character becomes a question mark.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut rest = self.message.as_slice();
-        while let Some(first) = rest.first() {
-            let length = if matches!(first, 0x81..=0x9F | 0xE0..=0xFC) { 2 } else { 1 };
-            let (character, after) = rest.split_at(length.min(rest.len()));
-            let text = decode_shift_jis(character);
-            f.write_str(if encode_shift_jis(&text) == character { &text } else { "?" })?;
-            rest = after;
-        }
-        Ok(())
+        f.write_str(&decode(&self.message))
     }
 }
 

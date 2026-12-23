@@ -17,91 +17,32 @@ From `src/Smithbox.Program/Editors/Lua Editor/Framework/`:
 - LuaNames.cs: `names.rs`
 - LuaScriptStructure.cs: `structure.rs`
 - LuaReferences.cs: `references.rs`, with LuaAct.MinAnimationId, and .NET's `List.Sort` in `sort.rs`
-- LuaCompile.cs and LuaDecompile.cs, but for the calls into the compiler and decompiler: `compile.rs`, `decompile.rs`
+- LuaCompile.cs and LuaDecompile.cs: `compile.rs`, `decompile.rs`
 - `source.rs` is new: a script's text with positions in UTF-16 units
 
 ## Not ported
 
-- **Item:** LuaCompile.ToBytecode and CanReopen, LuaDecompile.ToText and BytecodeGlobals **Reason:** They call the compiler and the decompiler, which are ported separately. Everything around those calls is here; see "Left to wire up".
 - **Item:** LuaCompile.IsAvailable **Reason:** The compiler is always there now.
 - **Item:** The other files of the Lua Editor (LuaBattleGoal, LuaSituation, LuaScriptCommands and so on) **Reason:** Later packages.
 
-## Left to wire up
+## Compiling and decompiling
 
-When `lua50_compiler`, `luadec_core` and `luadec_passes` are in the crate. The names of the decompiler's items are those in its
-branch on 2026-12-23.
+`compile.rs` and `decompile.rs` call the compiler (`lua50-compiler.md`) and the decompiler (`luadec.md`) since those are in the crate.
+`compile::to_bytecode` is ToBytecode, `compile::can_reopen` CanReopen, `decompile::to_text` ToText and `decompile::bytecode_globals`
+BytecodeGlobals.
 
-In `compile.rs`. Tried in a scratch program with a copy of the compiler's unfinished branch: Japanese strings came through, and
-the error for `y = = 2` started with `bad.lua:2:`.
-
-```rust
-#[derive(Debug, thiserror::Error)]
-pub enum LuaCompileError {
-    #[error(transparent)]
-    Unencodable(#[from] LuaUnencodable),
-    /// Lua's own message
-    #[error("{0}")]
-    Lua(String),
-}
-
-pub fn to_bytecode(text: &str, entry_name: &str) -> Result<Vec<u8>, LuaCompileError> {
-    let chunk_name = encode(&format!("@{entry_name}"))?;
-    lua50_compiler::compile(&compiler_source(text)?, &chunk_name)
-        .map_err(|e| LuaCompileError::Lua(shift_jis::decode(&e.message)))
-}
-
-pub fn can_reopen(bytecode: &[u8]) -> bool {
-    decompile::to_text(bytecode, false).is_ok_and(|text| is_complete(&text))
-}
-```
-
-In `decompile.rs`. Not compiled or run:
-
-```rust
-#[derive(Debug, thiserror::Error)]
-pub enum LuaDecompileError {
-    #[error(transparent)]
-    Read(#[from] sb_io::Error), // or luadec_core's own error
-    /// LUA_Data_Not_Lua50
-    #[error("Not Lua 5.0 bytecode ({0:?}).")]
-    NotLua50(LuaVersion),
-    /// What the decompiler says (LUA_Data_Decompile_Failed if it says nothing)
-    #[error("{0}")]
-    Decompiler(String),
-}
-
-pub fn to_text(data: &[u8], readable_names: bool) -> Result<String, LuaDecompileError> {
-    if !is_bytecode(data) {
-        return Ok(shift_jis::decode(data));
-    }
-    let lua = LuaFile::read(data)?;
-    if lua.version() != LuaVersion::Lua50 {
-        return Err(LuaDecompileError::NotLua50(lua.version()));
-    }
-    let result = decompile_lua_function(DecompilationOptions::default(), &Lua50Decompiler, &lua)?;
-    let text = result.source.map_err(LuaDecompileError::Decompiler)?;
-    Ok(decompiled_text(&text, readable_names))
-}
-
-pub fn bytecode_globals(data: &[u8]) -> Result<Vec<String>, LuaDecompileError> {
-    let lua = LuaFile::read(data)?;
-    let mut names: Vec<String> = Vec::new();
-    let mut seen = HashSet::new();
-    let mut pending = vec![lua.main_function().function_id];
-    while let Some(function) = pending.pop().and_then(|id| lua.functions().get(id)) {
-        let constant = |i: usize| match function.constants.get(i)? {
-            Constant::String(text) => text.as_deref(),
-            _ => None,
-        };
-        names.extend(set_globals(&function.bytecode, constant).filter(|&name| seen.insert(name)).map(String::from));
-        pending.extend(function.child_functions.iter().rev());
-    }
-    Ok(names)
-}
-```
-
-Then port `LuaCompileTests.cs`, and check that `bytecode_globals(to_bytecode(text))` is `parse(text).globals`, which is what the
-.luagnl depends on.
+- `tests/lua_lang_bytecode.rs` has the C#'s LuaCompileTests, which only run on Windows there, and compares both ways to the globals of
+  the .luagnl for every fixture that compiles.
+- Compared with the C# outside the repository: the text with and without readable names, the globals and CanReopen for 11,687 files of
+  bytecode, 3,843 of them damaged. One differed: there the C# fails or not depending on what ran before it (see
+  BitSetArray.CopySetIndicesToSpan in `luadec.md`). 93 more files were left out because the C# doesn't end for them.
+- **Where the two forms of a script give another order (C# bug, kept):** the parser lists the globals of all nested functions in the
+  order of the text, but bytecode has those of a function before those of the functions in it, and `a, b = 1, 2` sets b first. So
+  Compile on Save can change the order of the .luagnl for `function f() g = function() h = 1 end end`. The names are the same.
+- **What the syntax check accepts, but Lua refuses (C# bug, kept):** names with letters outside ASCII (`表 = 1`), a call whose `(` is on
+  the next line ("ambiguous syntax"), and `break` outside a loop. Such a script can be saved as text, but not compiled.
+- Lua names an unexpected character by its first byte. In Shift-JIS that takes the closing quote with it, so the message ends
+  in ``near `?``. The C# shows the same.
 
 ## C# bugs
 
@@ -169,8 +110,10 @@ chars::{is_letter, is_digit, is_letter_or_digit, is_white_space, is_upper, is_lo
 names::apply(text) -> String
 shift_jis::{decode(bytes) -> String, encode(text) -> Result<Vec<u8>, LuaUnencodable>, find_unencodable(text) -> Option<LuaUnencodable>}
 LuaUnencodable { line, column, character }  LuaUnencodable::KEY
-compile::{compiler_source(text) -> Result<Vec<u8>, LuaUnencodable>, escape_trail_bytes(text), is_complete(decompiled)}
-decompile::{is_bytecode(data), is_incomplete(text), decompiled_text(text, readable_names), set_globals(bytecode, string_constant)}
+compile::{to_bytecode(text, entry_name) -> Result<Vec<u8>, LuaCompileError>, can_reopen(bytecode) -> bool,
+          compiler_source(text) -> Result<Vec<u8>, LuaUnencodable>, escape_trail_bytes(text)}
+decompile::{is_bytecode(data), is_incomplete(text), to_text(data, readable_names) -> Result<String, LuaDecompileError>,
+            bytecode_globals(data) -> Result<Vec<String>, LuaDecompileError>}
 structure::{registrations, list_constants, defined_functions, owns_goal, rename_id, contains_id, rename_ids, copy_constant_name,
             copy_registration_name, rename_script, insert_lines, remove_lines, is_identifier, battle_template, logic_template,
             GOAL_LIST_PREFIX, LOGIC_LIST_PREFIX, LuaRegistration, LuaListConstant}
@@ -186,8 +129,6 @@ For the packages on top of this:
 - A number's text is `sb_params`' `format_f64`.
 - In LuaSituation, the `IsCooldown` case of Eval looks up `Text(c.Arguments[2])` without asking `run.Foreign`, as the cases around it
   do. For a function of aicommon that reads the place from the wrong script. (From reading the code.)
-- The compiler's message must be read with `shift_jis::decode`, as the C# does, not with `sb_io`'s decoder: they differ
-  when the message was cut in the middle of a character.
 - None of the types implement serde's traits yet. The page gets what `ed-lua` makes of them.
 
 ## Changed existing
@@ -200,8 +141,8 @@ None new to the workspace. sb-lua now uses sb-scripts (for LuaInfo's Goal, in `o
 
 ## Tests
 
-`cargo test -p sb-lua --locked`: 12 passed, 7 in `tests/lua_lang.rs`, 4 in `tests/lua_lang_hostile.rs` and 1 in `sort.rs`. `cargo clippy -p sb-lua
---all-targets --locked -- -D warnings` and `cargo fmt --all --check` are clean.
+`cargo test -p sb-lua --locked`: 6 tests in `tests/lua_lang.rs`, 5 in `tests/lua_lang_bytecode.rs`, 4 in `tests/lua_lang_hostile.rs` and 1
+in `sort.rs`, all passed. `cargo clippy -p sb-lua --all-targets --locked -- -D warnings` and `cargo fmt --all --check` are clean.
 
 Fixtures (348 KB, from `parity-app/Generators/ScriptLuaLang.cs`; a second run gave the same bytes):
 
@@ -234,7 +175,6 @@ A 4 MB script (760,000 tokens) takes 0.14 s to parse and 0.17 s for the readable
 ## Unverified
 
 - No script of a game was read: there are none here.
-- The code in "Left to wire up" for the decompiler was never compiled, and `set_globals` only has a test with bytecode made by hand.
 - Whether the culture comparisons give the same on Windows, whose ICU can be another version. Only the two voicing marks matter.
 - The stack the parser needs was measured on Linux: up to 3.8 KB for one level in a debug build and up to 0.7 KB in a release build. The
   thread has 8 KB for each. It never ran on Windows.

@@ -36,6 +36,7 @@ pub fn base64(text: &str) -> Vec<u8> {
 }
 
 /// FNV-1a
+#[allow(dead_code, reason = "only some of the test files need it")]
 pub fn hash(data: &[u8]) -> String {
     let hash = data.iter().fold(2166136261, |hash: u32, &b| (hash ^ u32::from(b)).wrapping_mul(16777619));
     format!("{hash:08x}")
