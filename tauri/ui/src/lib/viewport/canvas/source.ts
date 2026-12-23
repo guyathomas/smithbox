@@ -83,6 +83,7 @@ const BUSY = 4
 const PATIENT_ANSWERS = 50
 
 function openCommands(viewport: ViewportId, listener: Listener, again: boolean): PictureSource {
+  const page = crypto.getRandomValues(new Uint32Array(1))[0]!
   let first = true
   let closed = false
   let empty = 0
@@ -93,7 +94,7 @@ function openCommands(viewport: ViewportId, listener: Listener, again: boolean):
     while (!closed) {
       const request = waiting
       waiting = { ...request, events: [] }
-      const args: PictureArgs = { viewport, first, again, request }
+      const args: PictureArgs = { viewport, page, first, again, request }
       first = false
       try {
         const data = await sendForBytes({ name: 'viewport/picture', project: null, args })

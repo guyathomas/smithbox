@@ -27,6 +27,10 @@ export type Modifiers = { ctrl: boolean, shift: boolean, alt: boolean, };
 
 export type PictureArgs = { viewport: ViewportId, 
 /**
+ * A number that the page has made up, so that no other page is taken for it
+ */
+page: number, 
+/**
  * The page has just begun to ask, so its counts start again
  */
 first: boolean, 
