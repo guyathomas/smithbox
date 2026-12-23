@@ -647,6 +647,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-fbx"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-fields"
 version = "3.0.0"
 dependencies = [
@@ -662,6 +670,17 @@ version = "3.0.0"
 dependencies = [
  "indexmap",
  "regex",
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-fxmodel"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "sb-fx",
  "sb-io",
  "serde",
  "serde_json",

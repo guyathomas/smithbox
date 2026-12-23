@@ -1,0 +1,57 @@
+use sb_fx::fxr3::{FxrConfig, FxrNode};
+use serde::{Deserialize, Serialize};
+
+/// An item of an open effect: a node, state, exit, config, action or call. It stays the same through edits, undo and
+/// redo, and no other item gets it while the effect is open. What it refers to depends on the format.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct ItemId(pub(crate) u32);
+
+/// Hands out the ids of an effect.
+#[derive(Debug, Clone, Default)]
+pub struct ItemIds {
+    next: u32,
+}
+
+impl ItemIds {
+    pub fn fresh(&mut self) -> ItemId {
+        self.next += 1;
+        ItemId(self.next)
+    }
+
+    fn many(&mut self, count: usize) -> Vec<ItemId> {
+        (0..count).map(|_| self.fresh()).collect()
+    }
+}
+
+/// The ids of an FXR node and all below it. The lists are as long as the node's own, in the same order.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NodeIds {
+    pub id: ItemId,
+    pub actions: Vec<ItemId>,
+    pub configs: Vec<ConfigIds>,
+    pub children: Vec<NodeIds>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ConfigIds {
+    pub id: ItemId,
+    pub actions: Vec<ItemId>,
+}
+
+impl NodeIds {
+    pub fn new(node: &FxrNode, ids: &mut ItemIds) -> Self {
+        Self {
+            id: ids.fresh(),
+            actions: ids.many(node.actions.len()),
+            configs: node.configs.iter().map(|config| ConfigIds::new(config, ids)).collect(),
+            children: node.children.iter().map(|child| Self::new(child, ids)).collect(),
+        }
+    }
+}
+
+impl ConfigIds {
+    pub fn new(config: &FxrConfig, ids: &mut ItemIds) -> Self {
+        Self { id: ids.fresh(), actions: ids.many(config.actions.len()) }
+    }
+}

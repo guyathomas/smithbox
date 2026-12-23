@@ -1,0 +1,13 @@
+[package]
+name = "sb-fbx"
+description = "FBX files (binary and ASCII), and animations and skinned meshes in them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

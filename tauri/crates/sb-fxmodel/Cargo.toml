@@ -1,0 +1,16 @@
+[package]
+name = "sb-fxmodel"
+description = "One model over the effect files of every game, and the simulation that previews them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-fx = { path = "../sb-fx" }
+sb-io.workspace = true
+serde.workspace = true
+indexmap = { version = "2", features = ["serde"] }
+
+[dev-dependencies]
+serde_json.workspace = true
