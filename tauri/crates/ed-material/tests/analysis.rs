@@ -7,7 +7,7 @@ use std::fs;
 
 use common::{matbin_param, World};
 use ed_material::edit::{history, EditMaterials};
-use ed_material::material::{key_of, Change, EntryField, EntryList, Field, FieldValue, Material, Value};
+use ed_material::material::{key_of, Change, Entry, EntryField, EntryList, Field, FieldValue, Material, Value};
 use sb_assets::matbin::{ParamValue, Sampler};
 use sb_assets::{mtd, Matbin, Mtd};
 use sb_containers::binder::FileFlags;
@@ -180,6 +180,34 @@ fn entries_are_found_again_after_they_moved() {
     assert_eq!(world.get("material/search/edit-values", in_other), json!({ "changed": 0, "skipped": 0 }));
     world.load().unwrap();
     assert_eq!(world.get("material/search/edit-values", edit), json!({ "changed": 0, "skipped": 0 }));
+}
+
+/// Each is edited once, also when they are found again by their name.
+#[test]
+fn entries_with_the_same_name_are_all_edited() {
+    let world = world();
+    let skin = world.file("Skin");
+    let param = |name: &str, value: i32| Entry::MatbinParam(matbin_param(name, ParamValue::Int(value)));
+    let change = |changes: Vec<Change>| {
+        let action = EditMaterials::of("Edit", skin, changes).unwrap();
+        world.edit(|project| project.execute(history(0), Box::new(action)).map(drop)).unwrap();
+    };
+    let insert = |name: &str, value: i32| Change::Insert(EntryList::Params, 0, param(name, value));
+    change(vec![insert("twin", 30), insert("twin", 20), insert("twin", 10)]);
+    world.get("material/view/select-source", json!({ "view": 0, "source": "MATBIN" }));
+    search(&world, json!({ "entry": "twin" }));
+    let edit = || world.get("material/search/edit-values", json!({ "view": 0, "operation": "add", "input": "1" }));
+    let twins = || {
+        let material = world.material(skin);
+        let twins = material.list(EntryList::Params).filter(|entry| entry.name() == "twin");
+        twins.map(|entry| entry.value().unwrap().text()).collect::<Vec<_>>()
+    };
+    change(vec![insert("other", 0)]);
+    assert_eq!(edit(), json!({ "changed": 3, "skipped": 0 }));
+    assert_eq!(twins(), ["11", "21", "31"]);
+    change(vec![Change::Remove(EntryList::Params, 1)]);
+    assert_eq!(edit(), json!({ "changed": 2, "skipped": 1 }));
+    assert_eq!(twins(), ["22", "32"]);
 }
 
 #[test]

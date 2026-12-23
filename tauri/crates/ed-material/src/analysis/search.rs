@@ -193,15 +193,22 @@ fn edit(
     let bank = project.parts.get::<MaterialBank>()?;
     let wanted = |found: &&Found| (found.list == EntryList::Params) == (field == EntryField::Value);
     let (mut changes, mut skipped, mut files) = (Vec::new(), 0, HashSet::new());
+    // Of several entries with one name, each is changed once
+    let mut places = HashSet::new();
     for found in found.iter().filter(wanted) {
-        let change = || {
+        let mut change = || {
             let (.., material) = bank.material(found.file).ok()?;
-            let is_it = |index: usize| material.entry(found.list, index).filter(|entry| entry.name() == &*found.name);
-            let index = match is_it(found.index) {
-                Some(_) => found.index,
-                None => material.list(found.list).position(|entry| entry.name() == &*found.name)?,
+            let is_it = |index: &usize| {
+                let entry = material.entry(found.list, *index);
+                entry.is_some_and(|entry| entry.name() == &*found.name)
+                    && !places.contains(&(found.file, found.list, *index))
             };
-            let value = new_value(is_it(index)?)?;
+            let index = match is_it(&found.index) {
+                true => found.index,
+                false => (0..material.len(found.list)?).find(is_it)?,
+            };
+            let value = new_value(material.entry(found.list, index)?)?;
+            places.insert((found.file, found.list, index));
             Some(FileChange::Content(found.file, Change::Set(Field::Entry(found.list, index, field), value)))
         };
         match change() {

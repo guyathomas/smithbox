@@ -10,6 +10,7 @@ What the agent that checked it reported.
 - **Where:** src/bank/mod.rs, change **Problem:** A step for a file that another view had added, and taken back for good, failed every time, and with it every older step of its view. Files that were removed are kept in the bank and are changed there.
 - **Where:** src/bank/binder.rs, saved **Problem:** A file that was deleted during a save counted as modified when it came back, though nothing was unsaved.
 - **Where:** src/edit/views.rs, close **Problem:** A new view gets the number of a closed one and had its search results: "edit the values found" changed what the closed view had found.
+- **Where:** src/analysis/search.rs, edit **Problem:** After entries had moved, a mass edit found each by its name. Of several with one name in a list the first was found every time, so the others kept their values and were counted as changed. Each is edited once now.
 - **Where:** tests **Problem:** Changing the Rust on purpose showed what no test noticed: the steps of a closed view, an intensity below 0, the search in the floats of a texture, two sizes of one picture and the largest size, a texture path without an extension, a param that only looks like a colour. Each has a test now. tests/random.rs is new: edits, undo, redo, saves and edits during saves in three views, in an order made by chance (`SEEDS=40` for more).
 
 ## Found and left
@@ -17,7 +18,6 @@ What the agent that checked it reported.
 - **ed-param has the same fault with loading** (crates/ed-param/src/bank/loading.rs, load): params that were edited and saved while they are loaded again are shown as before the save. Read, not tried, and outside this piece.
 - Undoing the addition of an entry or file that another view removed since is refused until that view brings it back. If that view was closed, this can't happen any more, and the older steps of the first view can't be undone either.
 - When two views change the same thing and undo in another order than they did it, undoing everything doesn't lead back to the beginning, and the file stays modified. As in C#.
-- After an entry moved, a mass edit finds it by its name. With several of one name in a list, the first is edited more than once and the others not.
 - Of several files with one name in a binder, another program may have changed how many there are. Then a save can take the bytes of one for another.
 - When the project's binder is gone, all materials are written, also those of the game. If one of those has an error (a param without a type), the save is refused.
 - MTD texts with letters that Shift-JIS doesn't have get a `?` on saving, without a message. As in C#.
