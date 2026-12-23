@@ -71,6 +71,11 @@ impl SidecarIndex {
         self.0.get(&list)
     }
 
+    /// A file that was made here is in the binder now.
+    pub(super) fn add(&self, container: u32, kind: SidecarKind) {
+        self.0.values().for_each(|index| index.add(container, kind));
+    }
+
     /// Whether a file has one beside a model: what its open models have now, or else what was found in it.
     pub fn has(&self, bank: &ModelBank, list: ModelList, container: u32, kind: SidecarKind) -> bool {
         let mut open = bank.docs().filter(|doc| doc.container == container).peekable();

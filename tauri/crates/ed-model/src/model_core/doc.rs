@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::ops::Range;
 use std::sync::Arc;
 
+use parking_lot::Mutex;
 use sb_assets::flver::flver2::{Flver2, Material, Mesh, SkeletonSet};
 use sb_assets::flver::{Dummy, Node};
 use sb_containers::DcxType;
@@ -93,12 +94,16 @@ pub struct Sidecar<T> {
     pub object: u32,
     pub data: Arc<T>,
     pub(super) compression: DcxType,
-    /// Its name in the binder, in lower case. `None` for one of a map, which isn't saved with the model, and for one that is
-    /// new.
-    pub(super) file: Option<String>,
-    /// Made here and not in the binder yet.
-    pub(super) is_new: bool,
+    /// Its name in the binder, in lower case. `None` for one of a map, which isn't saved with the model, and for one that was
+    /// made here.
+    file: Option<String>,
+    /// For one that was made here.
+    pub(super) added: Option<NewName>,
 }
+
+/// The name of a file that was made here, once a save has put it in the binder. It is known even when the model stays
+/// unsaved because another file failed: the next save must not add it again.
+pub(super) type NewName = Arc<Mutex<Option<String>>>;
 
 /// The collision of an object or asset.
 #[derive(Debug, Clone)]
@@ -156,12 +161,28 @@ impl ModelObject {
 impl<T> Sidecar<T> {
     fn new(ids: &mut Range<u32>, file: Option<FileRead<T>>) -> Option<Self> {
         let FileRead { data, compression, file } = file?;
-        Some(Self { object: ids.next()?, data: Arc::new(data), compression, file, is_new: false })
+        Some(Self { object: ids.next()?, data: Arc::new(data), compression, file, added: None })
+    }
+
+    /// One that is made here. A save puts it in the binder (`SetCreatedEdgeFile`, `SetCreatedGrassFile`), if the file can have
+    /// one: see `can_have_edge` and `can_have_grass`. [`ModelDoc::insert`] gives it its id.
+    pub fn created(data: T) -> Self {
+        Self {
+            object: 0,
+            data: Arc::new(data),
+            compression: DcxType::None,
+            file: None,
+            added: Some(NewName::default()),
+        }
     }
 
     /// Not in the binder yet.
     pub fn is_new(&self) -> bool {
-        self.is_new
+        self.added.is_some() && self.file().is_none()
+    }
+
+    pub(super) fn file(&self) -> Option<String> {
+        self.file.clone().or_else(|| self.added.as_ref()?.lock().clone())
     }
 }
 
@@ -239,7 +260,7 @@ impl ModelDoc {
 
     /// Sekiro: the EDGE file is that of the collision with the number of this map piece. It is only shown here.
     pub fn is_edge_of_map(&self) -> bool {
-        self.edge.as_ref().is_some_and(|edge| edge.file.is_none() && !edge.is_new)
+        self.edge.as_ref().is_some_and(|edge| edge.file.is_none() && edge.added.is_none())
     }
 
     /// From the space of the EDGE file to that of the model.

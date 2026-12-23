@@ -4,7 +4,6 @@
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use parking_lot::Mutex;
 use sb_assets::flver::flver2::Flver2;
 use sb_containers::binder::FileFlags;
 use sb_containers::{BinderFile, DcxType};
@@ -19,26 +18,33 @@ use sb_mapfiles::hkxpwv::Hkxpwv;
 use sb_project::project_model::names::pure_file_name;
 
 use super::binder::{self, is_model, name_of, FileForm, ModelBinder, Reading};
-use super::doc::Sidecar;
+use super::doc::{NewName, Sidecar};
 use super::flver0::{self, only_flver_file, Flver0Origin};
 use super::reading::{has_grass, is_same, Source};
+use super::sidecar_index::{SidecarIndex, SidecarKind};
 use super::{text, ModelBank, ModelContainer, ModelDoc, ModelViews};
 
-/// The files of the unsaved models. A file with several is written once.
+/// The files of the unsaved models. A file with several is written once. The setting to write a model without edits is for the
+/// shown one.
 pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingFile>> {
     let bank = project.parts.get::<ModelBank>()?;
     let source = Arc::new(Source::of(project)?);
     let always = source.settings.model_editor.ModelEditor_Allow_Unmodified_Save;
     let documents = project.documents();
-    let is_due = |doc: &&ModelDoc| always || documents.is_unsaved(doc.id);
+    let is_unsaved = |doc: &&ModelDoc| documents.is_unsaved(doc.id);
     let docs: Vec<&ModelDoc> = match scope {
-        SaveScope::All => bank.docs().filter(is_due).collect(),
+        SaveScope::All => bank.docs().filter(is_unsaved).collect(),
         SaveScope::Current { view } => {
             let shown = project.parts.get::<ModelViews>()?.get(view)?;
             if let Some(loading) = shown.loading() {
                 return Err(AppError::refused(text(project, "MODEL_Data_Save_While_Loading", &[&loading.name])));
             }
-            shown.model().and_then(|model| bank.doc(model)).filter(is_due).into_iter().collect()
+            shown
+                .model()
+                .and_then(|model| bank.doc(model))
+                .filter(|doc| always || is_unsaved(doc))
+                .into_iter()
+                .collect()
         }
     };
     let mut by_file: IndexMap<u32, Vec<Model>> = IndexMap::new();
@@ -66,6 +72,7 @@ fn pending_file(source: &Arc<Source>, container: &ModelContainer, models: Vec<Mo
 /// A model as it was when the save began.
 struct Model {
     id: DocId,
+    container: u32,
     name: String,
     flver: Arc<Flver2>,
     origin: Option<Arc<Flver0Origin>>,
@@ -78,21 +85,16 @@ struct Model {
     edge: Option<Sidecar<Edge>>,
     grass: Option<Sidecar<Grass>>,
     acb: Option<Sidecar<Acb>>,
-    /// What new files are called in the binder.
-    new_edge: NewName,
-    new_grass: NewName,
 }
-
-/// Known once the file is in the binder.
-type NewName = Arc<Mutex<Option<String>>>;
 
 impl Model {
     fn new(doc: &ModelDoc, container: &ModelContainer, game: ProjectType) -> Self {
         // One that was made here is only for some files, as the game doesn't look for it in others
-        let edge = doc.edge().filter(|edge| !edge.is_new || can_have_edge(container, game));
-        let grass = doc.grass().filter(|grass| !grass.is_new || can_have_grass(container, game));
+        let edge = doc.edge().filter(|edge| !edge.is_new() || can_have_edge(container, game));
+        let grass = doc.grass().filter(|grass| !grass.is_new() || can_have_grass(container, game));
         Self {
             id: doc.id,
+            container: container.id,
             name: doc.name.clone(),
             flver: doc.flver().clone(),
             origin: doc.origin.clone(),
@@ -105,19 +107,18 @@ impl Model {
             edge: edge.cloned(),
             grass: grass.cloned(),
             acb: doc.acb().cloned(),
-            new_edge: NewName::default(),
-            new_grass: NewName::default(),
         }
     }
 
     fn written(&self) -> Written {
-        let new = |object: Option<u32>, name: &NewName| object.map(|object| (object, name.clone()));
+        let edge = self.edge.as_ref().map(|_| SidecarKind::Edge);
+        let grass = self.grass.as_ref().map(|_| SidecarKind::Grass);
         Written {
             id: self.id,
+            container: self.container,
             version: self.version,
             meshes: self.meshes.clone(),
-            edge: new(self.edge.as_ref().filter(|edge| edge.is_new).map(|edge| edge.object), &self.new_edge),
-            grass: new(self.grass.as_ref().filter(|grass| grass.is_new).map(|grass| grass.object), &self.new_grass),
+            sidecars: edge.into_iter().chain(grass).collect(),
         }
     }
 
@@ -130,34 +131,26 @@ impl Model {
 /// What to remember of a model once it is written.
 struct Written {
     id: DocId,
+    container: u32,
     version: u32,
     meshes: Vec<u32>,
-    edge: Option<(u32, NewName)>,
-    grass: Option<(u32, NewName)>,
+    sidecars: Vec<SidecarKind>,
 }
 
 impl Written {
     fn note(self, project: &mut Project) {
+        if let Ok(index) = project.parts.get::<SidecarIndex>() {
+            // Some may be new in the file
+            self.sidecars.iter().for_each(|kind| index.add(self.container, *kind));
+        }
         if let Some(doc) = project.parts.get_mut::<ModelBank>().ok().and_then(|bank| bank.open_mut(self.id).ok()) {
             if doc.version == self.version {
                 doc.meshes_were_written(&self.meshes);
             }
-            is_written(&mut doc.edge, self.edge);
-            is_written(&mut doc.grass, self.grass);
         }
         if let Err(error) = ModelViews::close_unused(project, self.id) {
             tracing::error!("A model that was saved couldn't be closed: {error}");
         }
-    }
-}
-
-fn is_written<T>(file: &mut Option<Sidecar<T>>, written: Option<(u32, NewName)>) {
-    let Some((object, name)) = written else { return };
-    // Another one can have taken its place since
-    let name = name.lock().take();
-    if let (Some(file), Some(name)) = (file.as_mut().filter(|file| file.object == object), name) {
-        file.file = Some(name);
-        file.is_new = false;
     }
 }
 
@@ -185,13 +178,27 @@ fn write_binder(source: &Source, files: &SaveFiles, path: &sb_project::vfs::VfsP
         .map_err(|error| source.failed("MODEL_Data_Failed_To_Read_Binder_File", path.as_str(), error))?;
     let mut binder =
         read.filter(|binder| !binder.files().is_empty()).ok_or_else(|| binder::missing(path, &source.text))?;
-    let mut entries = Entries { files: binder.files_mut(), source, path: path.as_str(), errors: Vec::new(), count: 0 };
+    // In the order of the binder, as C# does: what several of them have, such as the EDGE file of an object, is that of the
+    // last one
+    let mut models: Vec<_> = models.iter().collect();
+    models.sort_by_cached_key(|model| {
+        binder.files().iter().position(|file| model.file.as_deref() == Some(&name_of(file).to_lowercase()))
+    });
+    let mut entries = Entries {
+        files: binder.files_mut(),
+        source,
+        path: path.as_str(),
+        errors: Vec::new(),
+        added: Vec::new(),
+        count: 0,
+    };
     for model in models {
         entries.put(model, files);
     }
-    let Entries { errors, count, .. } = entries;
+    let Entries { errors, added, count, .. } = entries;
     if count > 0 {
         binder.write(files, path)?;
+        added.into_iter().for_each(|(new, name)| *new.lock() = Some(name));
     }
     let mut errors = errors.into_iter();
     let Some(first) = errors.next() else { return Ok(()) };
@@ -205,6 +212,7 @@ struct Entries<'a> {
     source: &'a Source,
     path: &'a str,
     errors: Vec<AppError>,
+    added: Vec<(NewName, String)>,
     /// How many were replaced or added.
     count: usize,
 }
@@ -259,13 +267,13 @@ impl Entries<'_> {
     /// A file goes back to where it was read from: a binder can have those of several models, which are told apart only by
     /// that.
     fn put_file<T: SoulsFile>(&mut self, file: &Option<Sidecar<T>>, kind: &str, files: &SaveFiles) {
-        let Some((sidecar, name)) = file.as_ref().and_then(|file| Some((file, file.file.as_ref()?))) else { return };
+        let Some((sidecar, name)) = file.as_ref().and_then(|file| Some((file, file.file()?))) else { return };
         let key = format!("MODEL_Data_Failed_To_Write_{kind}");
         let bytes = match sidecar.bytes() {
             Ok(bytes) => bytes,
-            Err(error) => return self.errors.push(self.source.failed(&key, name, error)),
+            Err(error) => return self.errors.push(self.source.failed(&key, &name, error)),
         };
-        let places = self.files.iter_mut().filter(|file| name_of(file).to_lowercase() == *name);
+        let places = self.files.iter_mut().filter(|file| name_of(file).to_lowercase() == name);
         let mut is_there = false;
         for place in places {
             place.bytes.clone_from(&bytes);
@@ -273,17 +281,17 @@ impl Entries<'_> {
             is_there = true;
         }
         if is_there {
-            tracing::info!("{}", (self.source.text)(&format!("MODEL_Data_Write_{kind}_Log"), &[name]));
+            tracing::info!("{}", (self.source.text)(&format!("MODEL_Data_Write_{kind}_Log"), &[&name]));
         } else {
             // Someone else took it out. C# says nothing
-            files.warn((self.source.text)(&key, &[name]));
+            files.warn((self.source.text)(&key, &[&name]));
         }
     }
 
     /// A new EDGE file of an object, as the game's have theirs (`EdgeAuthoring.ObjectDefaults.AddToBinder`): beside the
     /// model, with the first free ID from 1300.
     fn add_edge(&mut self, model: &Model) {
-        let Some(edge) = model.edge.as_ref().filter(|edge| edge.is_new) else { return };
+        let Some(edge) = model.edge.as_ref().filter(|edge| edge.is_new()) else { return };
         let added = edge.bytes().and_then(|bytes| {
             let number = object_number(&model.name).ok_or_else(|| AppError::invalid("The object has no number"))?;
             let folder = self.model_file(&model.name).or(self.model_file("")).map_or("", |file| folder(name_of(file)));
@@ -300,12 +308,12 @@ impl Entries<'_> {
             self.files.sort_by_key(|file| file.id);
             Ok(name)
         });
-        self.note_added(added, &model.new_edge, "EDGE");
+        self.note_added(added, &edge.added, "EDGE");
     }
 
     /// A new GRASS file (`GrassBuilder.AddToBinder`): beside the model, with its ID and 1000.
     fn add_grass(&mut self, model: &Model) {
-        let Some(grass) = model.grass.as_ref().filter(|grass| grass.is_new) else { return };
+        let Some(grass) = model.grass.as_ref().filter(|grass| grass.is_new()) else { return };
         // One that was put there outside of the program stays
         if self.files.iter().any(|file| name_of(file).to_lowercase().ends_with(".grass")) {
             let message = (self.source.text)("MODEL_Data_Grass_Already_In_Binder", &[self.path]);
@@ -321,14 +329,14 @@ impl Entries<'_> {
             self.files.insert(at, file);
             Ok(name)
         });
-        self.note_added(added, &model.new_grass, "GRASS");
+        self.note_added(added, &grass.added, "GRASS");
     }
 
-    fn note_added(&mut self, added: Result<String>, new: &NewName, kind: &str) {
+    fn note_added(&mut self, added: Result<String>, new: &Option<NewName>, kind: &str) {
         match added {
             Ok(name) => {
                 tracing::info!("{}", (self.source.text)(&format!("MODEL_Data_Write_{kind}_Log"), &[&name]));
-                *new.lock() = Some(name.to_lowercase());
+                self.added.extend(new.clone().map(|new| (new, name.to_lowercase())));
                 self.count += 1;
             }
             Err(error) => {
