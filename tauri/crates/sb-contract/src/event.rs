@@ -80,6 +80,8 @@ pub enum ViewChange {
     Active,
     Selection,
     Filter,
+    /// Steps left its history or came back without an edit, such as when a file was closed.
+    History,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]

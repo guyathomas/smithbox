@@ -259,7 +259,7 @@ command: string | null, };
  */
 export type VanillaStatus = "None" | "NoVanilla" | "Unchanged" | "Modified" | "Added";
 
-export type ViewChange = "Opened" | "Closed" | "Active" | "Selection" | "Filter";
+export type ViewChange = "Opened" | "Closed" | "Active" | "Selection" | "Filter" | "History";
 
 export type ViewChanged = { project: ProjectId, editor: string, view: number, change: ViewChange, };
 
