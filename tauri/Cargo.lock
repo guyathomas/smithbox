@@ -3281,6 +3281,7 @@ dependencies = [
  "sb-fields",
  "sb-io",
  "sb-msb",
+ "sb-params",
  "sb-project",
  "sb-settings",
  "serde",

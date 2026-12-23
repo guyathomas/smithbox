@@ -449,7 +449,6 @@ fn every_entry_of_every_game_has_the_fields_of_csharp() {
 
 /// With the files that come with the program.
 #[test]
-#[ignore = "needs map-meta: MapMeta::load gives nothing yet"]
 fn every_entry_has_the_known_names_of_csharp() {
     let files: BTreeMap<String, FieldFile> = fixture("fields");
     let mut check = Check::default();
@@ -910,7 +909,6 @@ fn edits_write_the_maps_that_csharp_writes() {
 }
 
 #[test]
-#[ignore = "needs map-read: write_map doesn't make new models yet"]
 fn a_new_model_name_gives_the_map_a_model() {
     check_edits(|case| case.name == NEW_MODEL);
 }

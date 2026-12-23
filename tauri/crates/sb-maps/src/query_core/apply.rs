@@ -1,11 +1,10 @@
 use std::collections::{BTreeSet, HashSet};
 
 use indexmap::IndexMap;
-use sb_contract::{AppError, InFile, Result};
+use sb_contract::{AppError, Result};
 use sb_fields::Value;
 use sb_msb::MsbEntry;
 use sb_project::project_model::names::culture_key;
-use sb_project::project_model::ProjectModel;
 use sb_project::vfs::WriteOptions;
 
 use super::entry::{EntryKey, OpenEntry, Resolver};
@@ -13,7 +12,7 @@ use super::plan::{Plan, PlannedChange};
 use super::references::{explain, keep_references, Place};
 use super::run::{MapAccess, MapFailure, Monitor, QueryMatch};
 use super::source::{EditorMaps, OpenState};
-use crate::read::{find_map, MapFile, MapInfo};
+use crate::read::{find_map, write_map, MapFile};
 
 /// What an edit or a deletion did, and what is left for the Map Editor to do (`MsbMassEditApplier.Result`).
 #[derive(Debug, Clone, Default)]
@@ -261,11 +260,4 @@ fn delete_from_file(file: &mut MapFile, places: &BTreeSet<Place>) -> Result<()> 
         category.param_mut(file).remove(*index);
     }
     Ok(())
-}
-
-/// Saves a map that isn't open in the Map Editor (`MsbDirectWriter`).
-// map-read: replace with read::write_map, which also makes the models that parts have new names of
-fn write_map(project: &ProjectModel, map: &MapInfo, edited: &mut MapFile, options: &WriteOptions) -> Result<()> {
-    let data = edited.to_compressed_bytes().in_file(map.path.as_str())?;
-    project.files.write(&map.path, &data, options)
 }

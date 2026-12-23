@@ -4,8 +4,9 @@ use std::borrow::Cow;
 use std::ops::Deref;
 
 use sb_fields::{EnumValue, FieldType, Value};
+use sb_params::format_f64;
 
-use super::number::{is_plain_whole, parse_number, parse_numbers, push, push_f32, push_f64};
+use super::number::{is_plain_whole, parse_number, parse_numbers, push, push_f32};
 
 /// A value as text, with a number for an enum (`MsbQueryMatcher.FormatValue`): vectors and colors as their components
 /// split by commas. Null is empty.
@@ -40,7 +41,7 @@ fn push_value(out: &mut String, value: &Value) {
         Value::I64(value) => push(out, format_args!("{value}")),
         Value::U64(value) => push(out, format_args!("{value}")),
         Value::F32(value) => push_f32(out, *value),
-        Value::F64(value) => push_f64(out, *value),
+        Value::F64(value) => out.push_str(&format_f64(*value)),
         Value::String(value) => out.push_str(value),
         Value::Vector2(v) => push_components(out, &[v.x, v.y]),
         Value::Vector3(v) => push_components(out, &[v.x, v.y, v.z]),
