@@ -72,7 +72,7 @@ registry over HTTP and Server-Sent Events on 127.0.0.1, serving `ui/dist`.
 
 **CI** in `.github/workflows/tauri.yml`: a job for the UI (check, prettier, vitest, build), and a Windows job that builds `app` in release
 mode and uploads a folder `Smithbox-Tauri`: the program and the assets it reads (`PARAM`, `Aliases`, `File Dictionaries`, `UXM Dictionaries`,
-`Localization`, `Themes`, `Fonts`). That download is how the maintainer runs it. The Linux job installs WebKitGTK before it lints the
+`Localization`, `Themes`, `Fonts`, `Game Link`, `Character Reloader`). That download is how the maintainer runs it. The Linux job installs WebKitGTK before it lints the
 workspace; the macOS check leaves out `app`.
 
 **Done when** one query, edit, task and app command of a test module go from a Svelte test component through the mock and through
@@ -508,7 +508,20 @@ engine: every filter, `!`, `&&`, quotes, regular expressions, wrong input.
 
 Panels `param/params`, `param/rows`, `param/history`; the lists behind them through `list/open`; categories, pins (in the descriptor), search, modified
 filter, colours for added and modified, context menus, all shortcuts of the table above that have a feature, several views.
-**Tests**: against `headless` with a synthetic project: search, select, duplicate, undo, save. A param with 100,000 rows scrolls.
+
+- Lists for `list/open`: `param/params { view, search, closed: ids of headings, pinned }` and `param/rows { view, param, search, pinned }`. The
+  panels take `search` and `param` from `param/params/panel` and `param/rows/panel` and pass them on, so a search for fields moves no list.
+  A search that fails gives every row; the reason is in the panel's `searchError`.
+- Commands: `param/params/{panel, search, pin, export}` and `param/rows/{panel, text, selected, pin, select-all, select-id, step, compare}`. Everything else is
+  param-edit-core's. The search for params is kept per view, that for rows is `param/view/search`.
+- Entries for the menu of a row or a param go into `menus.ts` (`rowMenu`, `paramMenu`). Shortcuts for the selected rows act in the three
+  panels `param/params`, `param/rows` and `param/fields`.
+- The third cell of a row in `param/rows` is the field that is compared.
+- What acts on the selected rows (`rows: null`) goes through `afterSelecting` of the kit, or it can overtake a selection by key. A dialog keeps the ids of
+  `param/rows/selected` from when it was opened.
+- Left out so far: the tools for pin groups and for editing categories, table groups, FMG names beside row names, colours of other projects.
+
+**Tests**: against `headless` with a synthetic project: search, select, duplicate, undo, save. A list of 406 rows scrolls there; `tests/ui_shell_lists.rs` reads one of 65,535, the most a file can have.
 
 ## param-ui-fields
 

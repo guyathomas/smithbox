@@ -78,7 +78,8 @@ const show = async (editor: string, first: string) => {
 const button = (name: string) => page.getByRole('button', { name, exact: true })
 
 const contains = (locator: Locator, text: string) =>
-  vi.waitFor(() => expect(locator.element().textContent).toContain(text))
+  // The component may still be loading, which takes long beside a build
+  vi.waitFor(() => expect(locator.element().textContent).toContain(text), { timeout: 10_000 })
 
 function press(target: EventTarget, code: string, how: KeyboardEventInit = {}) {
   const event = new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true, composed: true, ...how })
@@ -641,4 +642,44 @@ test('an overlay lies over every editor and leaves it the keyboard', async () =>
   program.changed()
   await expect.element(overlay).not.toBeInTheDocument()
   expect(log.warnings.some(({ text }) => text.includes('An overlay that is missing'))).toBe(true)
+})
+
+test('an overlay that fails starts anew once in each project, and the shell goes on', async () => {
+  await start((program) => {
+    program.addProject('One')
+    program.addProject('Two')
+    program.addProject('Three')
+    defineOverlays({
+      'project/findings': { load: () => import('../demo/Floating.svelte') },
+      'project/others': { load: () => import('../demo/Note.svelte') },
+      'project/broken': {
+        load: () => {
+          throw new Error('An overlay that is not even loaded')
+        },
+      },
+    })
+  })
+  const overlay = page.getByRole('region', { name: 'Findings' })
+  const errors = () => log.warnings.map((line) => line.text)
+  const goTo = async (project: number) => {
+    await shell.select(project)
+    await contains(overlay, `Project ${project}`)
+    await show('param', 'param/rows@0')
+    expect(shell.dock?.api?.id).toBe(project)
+  }
+  await goTo(3)
+  await button('Break it').click()
+  await vi.waitFor(() => expect(errors()).toContain('An overlay that fails'))
+  await contains(overlay, 'Project 3')
+  await button('Break it').click()
+  await expect.element(overlay).not.toBeInTheDocument()
+  expect(panel('param/rows@0')!.querySelector('[role=listbox]')).not.toBeNull()
+
+  await goTo(2)
+  await button('Break it later').click()
+  await goTo(1)
+  await goTo(3)
+  for (const text of ['An overlay that fails when it goes', 'An overlay that is not even loaded']) {
+    await vi.waitFor(() => expect(errors()).toContain(text))
+  }
 })

@@ -2,9 +2,9 @@ import type { ComponentProps } from 'svelte'
 import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { ApiError } from '$lib/api'
+import { ApiError, projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
-import { setTexts } from '..'
+import { afterSelecting, setTexts } from '..'
 import { fakeLists, type FakeRow } from '../testing'
 import List from './List.svelte'
 
@@ -324,4 +324,67 @@ test('a filter that is kept in Rust: clearing it shows the selected row', async 
   lists.rows.test = rows
   filter(1)
   await expect.element(row('row 701 name 701')).toBeVisible()
+})
+
+test('an active row that the list gets only afterwards, as after a paste, is scrolled to', async () => {
+  const { page, mock, lists, row } = await setup(names(20), { active: 1 })
+  await expect.element(row('row 0 name 0')).toBeVisible()
+  await page.rerender({ active: 901 })
+  await new Promise((resolve) => setTimeout(resolve, 30))
+  lists.rows.test = names(1000)
+  lists.changed(mock)
+  await expect.element(row('row 900 name 900')).toBeVisible()
+})
+
+test('what is done with the selected rows waits for the keys before it', async () => {
+  const { row, lists, mock, calls } = await setup(names(500))
+  const select = lists.handlers['list/select']!
+  mock.use({
+    'list/select': async (args, context) => {
+      await new Promise((resolve) => setTimeout(resolve, 60))
+      return select(args, context)
+    },
+    'edit/undo': () => null as never,
+  })
+  await row('row 0 name 0').click()
+  await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+  const act = () => projectApi(1).call('edit/undo', { editor: 'test', view: 0 })
+  const done = afterSelecting(act)
+  // A later key is not for it
+  await userEvent.keyboard('{ArrowDown}')
+  await done
+  const order = mock.calls.filter(({ name }) => name === 'list/select' || name === 'edit/undo')
+  const before = order[order.findIndex(({ name }) => name === 'edit/undo') - 1]
+  expect(before?.args).toMatchObject({ rows: { id: 3 } })
+  await vi.waitFor(() => expect([...lists.selected]).toEqual([4]))
+  expect(calls('list/select').length).toBeGreaterThan(2)
+})
+
+test('Shift begins at the active row, also when that was selected elsewhere', async () => {
+  const { page, mock, row, lists } = await setup(names(20), { active: 1 })
+  await row('row 0 name 0').click()
+  await vi.waitFor(() => expect([...lists.selected]).toEqual([1]))
+  lists.selected = new Set([6])
+  lists.active = 6
+  mock.emit({ kind: 'view-changed', project: 1, editor: 'test', view: 0, change: 'Selection' })
+  await page.rerender({ active: 6 })
+  await expect.element(row('row 5 name 5')).toHaveAttribute('aria-selected', 'true')
+  await row('row 7 name 7').click({ modifiers: ['Shift'] })
+  await vi.waitFor(() => expect([...lists.selected]).toEqual([6, 7, 8]))
+})
+
+test('a key right after a filter is for what the filter finds', async () => {
+  const { page, mock, lists, row } = await setup(names(1000))
+  await row('row 3 name 3').click()
+  await vi.waitFor(() => expect([...lists.selected]).toEqual([4]))
+  const refresh = lists.handlers['list/refresh']!
+  mock.use({
+    'list/refresh': async (args, context) => {
+      await new Promise((resolve) => setTimeout(resolve, 80))
+      return refresh(args, context)
+    },
+  })
+  await page.rerender({ args: { filter: 'row 77' } })
+  await userEvent.keyboard('{ArrowDown}')
+  await vi.waitFor(() => expect([...lists.selected]).toEqual([78]))
 })

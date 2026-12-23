@@ -83,7 +83,12 @@
     args: () => args,
     view: () => view,
     outdated: () => outdated,
-    onrebuilt: (because) => void follow(because),
+    onrebuilt: (because) => {
+      const mine = follow(because).finally(() => {
+        if (following === mine) following = undefined
+      })
+      following = mine
+    },
   })
   onDestroy(() => list.end())
 
@@ -95,6 +100,10 @@
   let cursor = $state<{ index: number; id: number | undefined }>()
   /** Where a selection with Shift begins. */
   let anchor: number | undefined
+  /** Where the last one ended. Rust can make it the active row; the next still begins at the anchor. */
+  let ranged: number | undefined
+  /** While the cursor finds its row in a list that was made anew. */
+  let following: Promise<void> | undefined
   /** The active row as Rust last said. */
   let known: number | undefined
   /** The row that has the focus in it. It stays while it is scrolled away, or its field would go. */
@@ -116,9 +125,23 @@
     untrack(() => list.changed(what))
   })
 
+  /** An active row that the list has only once it is made anew, as after a paste. */
+  let missing: number | undefined
+  // Also when it was selected elsewhere, or the rows are those of something else
+  $effect(() => beginAt(active))
+
   $effect(() => {
-    if (active !== undefined && list.ready) void untrack(() => reveal(active))
+    if (active !== undefined && list.ready) void untrack(() => revealActive(active))
   })
+
+  function beginAt(row: number | undefined) {
+    if (row !== undefined && row !== ranged) anchor = row
+  }
+
+  async function revealActive(id: number) {
+    missing = id
+    if ((await reveal(id)) && missing === id) missing = undefined
+  }
 
   // Rust's answer moves the cursor to the active row, unless the user is ahead of it
   $effect(() => {
@@ -129,7 +152,7 @@
       const row = rows[at]
       if (row && row.id !== known) {
         known = row.id
-        anchor ??= row.id
+        beginAt(row.id)
         cursor = { index: first + at, id: row.id }
         return
       }
@@ -142,11 +165,15 @@
   async function follow(because: 'args' | 'change') {
     const [mine, theirs] = await Promise.all([cursor && list.indexOf(cursor.id), held && list.indexOf(held.row.id)])
     if (cursor) {
-      const index = mine ?? Math.min(cursor.index, list.count - 1)
+      // After a search the keyboard begins at the top
+      const index = mine ?? (because === 'args' ? -1 : Math.min(cursor.index, list.count - 1))
       cursor = index < 0 ? undefined : { index, id: mine === null ? undefined : cursor.id }
     }
     if (held) held = typeof theirs === 'number' ? { index: theirs, row: rowOf(theirs) ?? held.row } : undefined
-    if (because !== 'args') return
+    if (because !== 'args') {
+      if (missing !== undefined && missing === active) await revealActive(missing)
+      return
+    }
     // Clearing a search shows the selected row again
     await tick()
     const wanted = active ?? known
@@ -162,7 +189,8 @@
   /** Scrolls to a row if it is in the list, and says whether it is. */
   export async function reveal(id: number): Promise<boolean> {
     const index = await list.indexOf(id)
-    if (index === null) return false
+    // Rust may be ahead of what is shown here
+    if (index === null || index >= list.count) return false
     // The rows may not have been measured yet
     await tick()
     rows?.scrollTo(index)
@@ -181,20 +209,33 @@
     cursor = { index, id: row.id }
     if (!selectable || row.heading) return
     if (how === 'range' && multiple && anchor !== undefined && anchor !== row.id) {
+      ranged = row.id
       void list.select({ kind: 'Range', from: anchor, to: row.id }, 'Replace')
       return
     }
     anchor = row.id
+    ranged = undefined
     void list.select({ kind: 'One', id: row.id }, how === 'toggle' && multiple ? 'Toggle' : 'Replace')
   }
 
   let step = 0
+  /** The new rows, if others were asked for: a key pressed right after a search is for what it finds. */
+  async function current() {
+    while (list.rebuilding || following) await (list.rebuilding ?? following)
+  }
+
   /** Goes to an index, or to the next row in that direction that isn't a heading. */
-  async function go(index: number, direction: 1 | -1, how: Extend) {
+  const go = (index: () => number, direction: 1 | -1, how: Extend) => list.step(goNow(index, direction, how))
+
+  async function goNow(index: () => number, direction: 1 | -1, how: Extend) {
     const mine = ++step
+    if (list.rebuilding || following) {
+      await current()
+      if (mine !== step) return
+    }
     const last = list.count - 1
     if (last < 0) return
-    const start = Math.max(0, Math.min(index, last))
+    const start = Math.max(0, Math.min(index(), last))
     let at = start
     let way: number = direction
     let row = await list.fetch(at)
@@ -222,23 +263,28 @@
       const above = await list.fetchMany(first, end - first)
       const at = above.findLastIndex((row) => row.depth < depth)
       if (mine !== step) return
-      if (at >= 0) return go(first + at, -1, 'select')
+      if (at >= 0) return go(() => first + at, -1, 'select')
     }
   }
 
   let typed = ''
   let typedAt = 0
-  async function typeAhead(letter: string) {
+  const typeAhead = (letter: string) => list.step(typeAheadNow(letter))
+
+  async function typeAheadNow(letter: string) {
     const now = performance.now()
     const more = now - typedAt < 800 && typed !== ''
     typedAt = now
     // The same letter again goes to the next row that begins with it
     const again = more && typed === letter
     typed = more && !again ? typed + letter : letter
-    const from = cursor ? cursor.index + (typed.length === 1 ? 1 : 0) : 0
+    const text = typed
     const mine = ++step
-    const at = await list.find(typed, from)
-    if (at !== null && mine === step) await go(at, 1, 'select')
+    await current()
+    if (mine !== step) return
+    const from = cursor ? cursor.index + (text.length === 1 ? 1 : 0) : 0
+    const at = await list.find(text, from)
+    if (at !== null && mine === step) await goNow(() => at, 1, 'select')
   }
 
   function key(event: KeyboardEvent) {
@@ -261,37 +307,37 @@
       }
       if (key !== ' ' || !cursor) return false
     }
-    const at = cursor?.index ?? -1
+    const at = () => cursor?.index ?? -1
     const how = shift ? 'range' : 'select'
     const here = cursor && rowOf(cursor.index)
     switch (key) {
       case 'ArrowDown':
-        void go(at + 1, 1, how)
+        void go(() => at() + 1, 1, how)
         return true
       case 'ArrowUp':
-        void go(cursor ? at - 1 : 0, -1, how)
+        void go(() => at() - 1, -1, how)
         return true
       case 'PageDown':
-        void go(at + (rows?.pageSize() ?? 1), 1, how)
+        void go(() => at() + (rows?.pageSize() ?? 1), 1, how)
         return true
       case 'PageUp':
-        void go(at - (rows?.pageSize() ?? 1), -1, how)
+        void go(() => at() - (rows?.pageSize() ?? 1), -1, how)
         return true
       case 'Home':
-        void go(0, 1, how)
+        void go(() => 0, 1, how)
         return true
       case 'End':
-        void go(list.count - 1, -1, how)
+        void go(() => list.count - 1, -1, how)
         return true
       case 'ArrowRight':
         if (!here || here.open === null) return false
         if (!here.open) ontoggle?.(here, true)
-        else if (tree) void go(at + 1, 1, how)
+        else if (tree) void go(() => at() + 1, 1, how)
         return true
       case 'ArrowLeft':
         if (!here) return false
         if (here.open) ontoggle?.(here, false)
-        else if (tree && here.depth) void goToParent(at, here.depth)
+        else if (tree && here.depth) void goToParent(at(), here.depth)
         else return false
         return true
       case 'Enter':
@@ -304,7 +350,7 @@
         // Within a word it belongs to the word
         if (typed && !ctrl && performance.now() - typedAt < 800) void typeAhead(' ')
         else if (here?.heading) ontoggle?.(here, !here.open)
-        else if (here) choose(here, at, ctrl ? 'toggle' : how)
+        else if (here) choose(here, at(), ctrl ? 'toggle' : how)
         return true
     }
     if (key.length !== 1) return false
