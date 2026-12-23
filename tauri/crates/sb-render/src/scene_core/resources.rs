@@ -92,6 +92,8 @@ pub struct SharedGroups {
     pub samplers: BindGroup,
     /// 7
     pub bones: BindGroup,
+    /// For [`TextureTables::has_changes`], to find out whether a picture that was drawn with them is out of date
+    pub texture_version: u64,
 }
 
 impl SceneResources {
@@ -164,7 +166,7 @@ impl SceneResources {
             }
             self.gpu.queue.submit([encoder.finish()]);
         }
-        self.textures.update();
+        let texture_version = self.textures.update();
         SharedGroups {
             instances: self.instances.bind_group(&self.instance_layout),
             grass: grass.map(|grass| grass.bind_group(&self.instance_layout)),
@@ -173,6 +175,7 @@ impl SceneResources {
             materials: self.materials.bind_group(&self.material_layout),
             samplers: self.samplers.bind_group.clone(),
             bones: self.bones.bind_group(&self.bone_layout),
+            texture_version,
         }
     }
 }
