@@ -6,12 +6,12 @@ use std::thread;
 use std::time::Duration;
 
 use parking_lot::Mutex;
-use sb_containers::{Bnd3, Bnd4, DcxType, Game, ReadOptions};
+use sb_containers::{Bnd3, Bnd4, DcxType, ReadOptions};
 use sb_contract::event::{Cause, DocChanged};
 use sb_contract::{AppError, ChangedIds, DocId, Event, Project, ProjectType, Result, TaskContext};
 use sb_edit::{DocKey, Edit, UnsavedRule};
 use sb_io::SoulsFile;
-use sb_project::project_model::{FileEntry, ProjectModel};
+use sb_project::project_model::{containers_game, read_options, FileEntry, ProjectModel};
 use sb_project::vfs::Text;
 use sb_scripts::fmg::Fmg;
 use sb_settings::{Localization, Settings};
@@ -43,13 +43,7 @@ pub(super) struct Reader {
 
 impl Reader {
     pub fn new(game: ProjectType, settings: &Settings) -> Result<Self> {
-        let fallback =
-            settings.program.System_Apply_DCX_Heuristic.then(|| DcxType::fallback_for(containers_game(game)?));
-        let options = ReadOptions {
-            ignore_asserts: settings.program.System_Ignore_Read_Asserts,
-            dcx_fallback: fallback.flatten(),
-        };
-        Ok(Self { game, options })
+        Ok(Self { game, options: read_options(containers_game(game)?, settings) })
     }
 
     /// `ReadFmgWrappers` and `LoadFmg`. One FMG that can't be read makes the whole file one, as in C#.
@@ -107,25 +101,6 @@ pub(super) fn is_loose(file: &FileEntry) -> bool {
 pub(super) fn fmg_name(file: &sb_containers::BinderFile) -> Option<&str> {
     // Case counts, and it can be anywhere in the name, as in C#
     file.name.as_deref().filter(|name| name.contains(".fmg")).and_then(|name| name.rsplit(['/', '\\']).next())
-}
-
-fn containers_game(game: ProjectType) -> Option<Game> {
-    Some(match game {
-        ProjectType::DES => Game::Des,
-        ProjectType::DS1 => Game::Ds1,
-        ProjectType::DS1R => Game::Ds1r,
-        ProjectType::DS2 => Game::Ds2,
-        ProjectType::DS2S => Game::Ds2s,
-        ProjectType::DS3 => Game::Ds3,
-        ProjectType::BB => Game::Bb,
-        ProjectType::SDT => Game::Sdt,
-        ProjectType::ER => Game::Er,
-        ProjectType::AC6 => Game::Ac6,
-        ProjectType::NR => Game::Nr,
-        ProjectType::DB_NT => Game::DbNt,
-        ProjectType::DB => Game::Db,
-        ProjectType::Undefined => return None,
-    })
 }
 
 /// A binder of either kind.

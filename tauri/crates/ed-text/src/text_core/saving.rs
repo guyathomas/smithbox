@@ -7,7 +7,7 @@ use sb_containers::DcxType;
 use sb_contract::{AppError, DocId, ErrorCode, Project, Result, SaveReport, TaskContext};
 use sb_edit::{Edit, PendingFile, SaveFiles};
 use sb_io::SoulsFile;
-use sb_project::project_model::{FileEntry, ProjectModel};
+use sb_project::project_model::{compress_for_save, FileEntry, ProjectModel};
 use sb_project::vfs::Text;
 use sb_scripts::fmg::Fmg;
 use sb_settings::{Localization, Settings};
@@ -94,18 +94,8 @@ impl Save {
 
     fn write(&self, files: &SaveFiles) -> Result<()> {
         let plain = if self.is_loose { self.loose()? } else { self.binder(files)? };
-        let data = match self.compression {
-            DcxType::None => plain,
-            compression => {
-                let data = sb_containers::compress(&plain, compression)?;
-                // Another program's library did it
-                let is_kraken = matches!(compression, DcxType::DcxKrak | DcxType::DcxKrakMax);
-                if is_kraken && sb_containers::decompress(&data)?.0 != plain {
-                    return Err(AppError::internal((self.text)("TEXT_Save_Compression_Failed", &[])));
-                }
-                data
-            }
-        };
+        // That of the file. In C#, too, the setting for another one isn't for texts
+        let data = compress_for_save(plain, self.compression, &self.text)?;
         files.write(&self.file.path, &data)?;
         tracing::info!("{}", (self.text)("EDITOR_Data_Save_File", &[&self.file.name]));
         Ok(())
