@@ -36,9 +36,9 @@ declare module '$lib/api' {
   interface ProjectCommands {
     'game-read/saves': { args: null; result: GameReadSaves }
     'game-read/noticed': { args: number; result: null }
-    'game-read/drop-held': { args: null; result: null }
+    'game-read/drop-held': { args: Array<string>; result: GameReadSaves }
   }
   interface ProjectTasks {
-    'game-read/save-held': { args: null; result: boolean }
+    'game-read/save-held': { args: Array<string>; result: GameReadSaves }
   }
 }

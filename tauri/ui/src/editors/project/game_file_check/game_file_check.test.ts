@@ -13,7 +13,7 @@ import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
 import type { GameReadSaves } from '../../../bindings/sb-gameread/guard'
 import own from '../../../../../../src/Smithbox.Data/Assets/Localization/English/Project-GUI-Game-File-Check.json'
 import './panels'
-import { gameFileCheck } from './state.svelte'
+import { gameFileCheck, known } from './state.svelte'
 
 const SOURCE = 'game-read/findings'
 const words = { ...texts, ...Object.fromEntries(own.Entries.map(({ Key, Text }) => [Key, Text])) }
@@ -22,8 +22,10 @@ let program: FakeProgram
 let lists: FakeLists
 let saves: Omit<GameReadSaves, 'version' | 'docs'>
 let rows: FakeRow[]
-/** What Save Anyway answers. */
-let written: () => boolean | Promise<boolean>
+/** Of what the page was told last. Above the versions that the fake lists count. */
+let version = 1000
+/** What Save Anyway does with these files. */
+let write: (files: string[]) => void | Promise<void>
 let stops: (() => void)[] = []
 
 const finding = (id: number, severity: 'Fatal' | 'Wrong' | 'Notice', file: string, problem: string): FakeRow => ({
@@ -34,9 +36,8 @@ const finding = (id: number, severity: 'Fatal' | 'Wrong' | 'Notice', file: strin
 async function start() {
   saves = { isChecked: true, count: 0, held: [], attention: null }
   rows = []
-  written = () => {
-    saves = { ...saves, held: [] }
-    return true
+  write = (files) => {
+    saves = { ...saves, held: without(files) }
   }
   defineDemo()
   program = fakeProgram({ 'settings/localization': () => ({ language: 'English', texts: words }) })
@@ -46,7 +47,6 @@ async function start() {
     const { showNotes } = args as { showNotes: boolean }
     lists.rows[SOURCE] = rows.filter((row) => showNotes || row.cells[2] !== 'Notice')
   }
-  let version = 1
   program.mock.use({
     ...others,
     'list/open': (args, context) => {
@@ -57,23 +57,29 @@ async function start() {
       if (args.args) choose(args.args)
       return refresh!(args, context)
     },
-    'game-read/saves': () => ({ version: ++version, docs: [lists.doc], ...saves }),
+    'game-read/saves': answer,
     'game-read/noticed': (attention) => {
       if (saves.attention !== null && attention >= saves.attention) saves = { ...saves, attention: null }
       return null
     },
-    'game-read/drop-held': () => {
-      saves = { ...saves, count: saves.count - saves.held.length, held: [] }
-      lists.changed(program.mock)
-      return null
+    'game-read/drop-held': (files) => {
+      const held = without(files)
+      saves = { ...saves, count: saves.count - (saves.held.length - held.length), held }
+      tell()
+      return answer()
     },
-    'game-read/save-held': async () => {
-      const all = await written()
-      lists.changed(program.mock)
-      return all
+    'game-read/save-held': async (files) => {
+      await write(files)
+      tell()
+      return answer()
     },
   })
   program.addProject('One', ['param', 'text'])
+  await show()
+}
+
+/** Loads the page. */
+async function show() {
   const kit = await startKit()
   stops = [kit.stop, await startShell()]
   const { container, unmount } = await render(Shell)
@@ -84,11 +90,34 @@ async function start() {
   await vi.waitFor(() => expect(calls('game-read/saves')).not.toHaveLength(0))
 }
 
+const answer = (): GameReadSaves => ({ version, docs: [lists.doc], ...saves })
+const without = (files: string[]) => saves.held.filter((file) => !files.includes(file))
+
+function tell() {
+  const cause = { kind: 'Replace' } as const
+  program.mock.emit({ kind: 'doc-changed', project: 1, cause, version: ++version, docs: [lists.doc], ids: 'All' })
+}
+
 /** A save finds something, as the guard in Rust tells it. */
 function found(what: Partial<typeof saves>, findings: FakeRow[] = rows) {
   rows = findings
   saves = { ...saves, ...what }
-  lists.changed(program.mock)
+  tell()
+}
+
+/** The check lists the files as written, and then they are. Gives what ends that. */
+function writeSlowly() {
+  let end = (_?: Partial<typeof saves>) => {}
+  write = (files) => {
+    found({ held: without(files) })
+    return new Promise<void>((resolve) => {
+      end = (what = {}) => {
+        saves = { ...saves, ...what }
+        resolve()
+      }
+    })
+  }
+  return (what?: Partial<typeof saves>) => end(what)
 }
 
 const calls = (name: string) => program.mock.calls.filter((call) => call.name === name)
@@ -102,6 +131,7 @@ beforeEach(async () => {
   await page.viewport(1200, 700)
   gameFileCheck.open = gameFileCheck.showNotes = false
   gameFileCheck.place = undefined
+  known.clear()
   await start()
 })
 afterEach(() => {
@@ -158,31 +188,132 @@ test('held files are dropped or saved anyway', async () => {
 
   await button("Don't Save").click()
   await expect.element(dialog()).not.toBeInTheDocument()
-  expect(calls('game-read/drop-held')).toHaveLength(1)
+  expect(calls('game-read/drop-held').map(({ args }) => args)).toEqual([['map/m10.msb.dcx', 'map/m11.msb.dcx']])
   expect(calls('game-read/save-held')).toHaveLength(0)
 
   // One that can't be written keeps the window open
   found({ count: 1, held: ['map/m10.msb.dcx'], attention: 2 }, held)
-  let write = (_: boolean) => {}
-  written = () => new Promise<boolean>((resolve) => (write = resolve))
+  write = () => {}
   await button('Save Anyway').click()
-  await expect.element(button('Save Anyway')).toHaveAttribute('aria-disabled', 'true')
-  await expect.element(button("Don't Save")).toHaveAttribute('aria-disabled', 'true')
-  write(false)
+  await vi.waitFor(() => expect(calls('game-read/save-held').map(({ args }) => args)).toEqual([['map/m10.msb.dcx']]))
   await expect.element(button('Save Anyway')).not.toHaveAttribute('aria-disabled')
 
-  written = () => {
+  write = () => {
     throw new ApiError({ code: 'Io', message: 'The disk is full', details: null })
   }
   await button('Save Anyway').click()
   await vi.waitFor(() => expect(log.warnings.some(({ text }) => text.includes('The disk is full'))).toBe(true))
   await expect.element(button('Save Anyway')).toBeVisible()
 
-  written = () => {
+  write = () => {
     saves = { ...saves, held: [] }
-    return true
   }
   await button('Save Anyway').click()
+  await expect.element(dialog()).not.toBeInTheDocument()
+})
+
+const summary = () => document.querySelector('.held')?.textContent
+const isWaiting = () => expect.element(button('Save Anyway')).toHaveAttribute('aria-disabled', 'true')
+
+test('a file counts as held until it is really written, and the editor gets the focus back', async () => {
+  panel()!.focus()
+  found({ count: 1, held: ['a.msb'], attention: 1 }, [finding(1, 'Fatal', 'a.msb', 'Bad')])
+  const end = writeSlowly()
+  const before = calls('game-read/saves').length
+  await button('Save Anyway').click()
+  await isWaiting()
+  // The answer that lists the file as written
+  await vi.waitFor(() => expect(calls('game-read/saves').length).toBeGreaterThan(before))
+  await expect.element(button("Don't Save")).toHaveAttribute('aria-disabled', 'true')
+  expect(summary()).toContain('a.msb')
+  expect(document.activeElement).toBe(button('Save Anyway').element())
+  end()
+  await expect.element(dialog()).not.toBeInTheDocument()
+  expect(document.activeElement).toBe(panel())
+})
+
+test('the window comes back when a file could not be written after all', async () => {
+  found({ count: 1, held: ['a.msb'], attention: 1 }, [finding(1, 'Fatal', 'a.msb', 'Bad')])
+  const end = writeSlowly()
+  await button('Save Anyway').click()
+  await isWaiting()
+  await button('Close').click()
+  await expect.element(dialog()).not.toBeInTheDocument()
+  end({ held: ['a.msb'], attention: 2 })
+  await expect.element(dialog()).toBeVisible()
+  expect(summary()).toContain('a.msb')
+})
+
+test('it stays open for what comes while the files are written', async () => {
+  const bad = finding(1, 'Fatal', 'a.msb', 'Bad')
+  found({ count: 1, held: ['a.msb'], attention: 1 }, [bad])
+  const end = writeSlowly()
+  await button('Save Anyway').click()
+  await isWaiting()
+  found({ count: 2, attention: 2 }, [bad, finding(2, 'Wrong', 'b.msb', 'Odd')])
+  await vi.waitFor(() => expect(calls('game-read/noticed').map(({ args }) => args)).toEqual([1, 2]))
+  end()
+  await expect.element(dialog().getByText('2 files were saved with the problems below.')).toBeVisible()
+  // The button that had the focus is gone
+  await vi.waitFor(() => expect(document.activeElement).toBe(dialog().element()))
+
+  // A file that is held again with a problem that was seen before calls for no attention
+  found({ held: ['a.msb'], attention: 3 })
+  const endAgain = writeSlowly()
+  await button('Save Anyway').click()
+  await isWaiting()
+  endAgain({ held: ['b.msb'] })
+  await vi.waitFor(() => expect(summary()).toContain('b.msb'))
+  await expect.element(button('Save Anyway')).not.toHaveAttribute('aria-disabled')
+})
+
+test('another project that is shown while the files are written keeps its window', async () => {
+  found({ count: 1, held: ['a.msb'], attention: 1 }, [finding(1, 'Fatal', 'a.msb', 'Bad')])
+  const end = writeSlowly()
+  await button('Save Anyway').click()
+  await isWaiting()
+  saves = { isChecked: true, count: 1, held: ['of the second'], attention: 7 }
+  program.addProject('Two')
+  program.changed()
+  await vi.waitFor(() => expect(summary()).toContain('of the second'))
+  await expect.element(button('Save Anyway')).not.toHaveAttribute('aria-disabled')
+  end()
+  await vi.waitFor(() => expect(program.mock.calls.filter(({ name }) => name === 'game-read/noticed')).toHaveLength(2))
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  expect(summary()).toContain('of the second')
+  expect(log.warnings).toEqual([])
+})
+
+test('files that are held when the page is loaded again are asked about', async () => {
+  const reload = async () => {
+    stops
+      .splice(0)
+      .reverse()
+      .forEach((stop) => stop())
+    shell.docks.clear()
+    known.clear()
+    gameFileCheck.open = false
+    await show()
+  }
+  saves = { ...saves, count: 1, held: ['a.msb'] }
+  await reload()
+  await expect.element(dialog()).toBeVisible()
+
+  // Not each time the project is shown
+  await button('Close').click()
+  const asked = (project: number) => vi.waitFor(() => expect(calls('game-read/saves').at(-1)!.project).toBe(project))
+  known.add(program.addProject('Two').id)
+  program.changed()
+  await asked(2)
+  program.selected = 1
+  program.changed()
+  await asked(1)
+  // Time for the answer
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  await expect.element(dialog()).not.toBeInTheDocument()
+
+  saves = { ...saves, held: [] }
+  await reload()
   await expect.element(dialog()).not.toBeInTheDocument()
 })
 

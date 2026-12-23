@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 use parking_lot::Mutex;
 use sb_containers::{DcxType, ReadOptions};
 use sb_contract::event::{LogLevel, LogPriority};
+use sb_contract::services::ProjectExtension;
 use sb_contract::*;
 use sb_core::app_host::log;
 use sb_core::app_host::testing::start_in;
@@ -40,6 +41,8 @@ enum Found {
     Fails,
     Panics,
 }
+
+const FATAL: Finding = ("", "R", Fatal, "broken");
 
 /// What the check says of each file, by its path. Nothing about the others.
 type Script = Arc<Mutex<HashMap<String, Found>>>;
@@ -144,8 +147,24 @@ impl World {
         Ok(serde_json::from_str(&task.into_json()?)?)
     }
 
+    /// Save Anyway for all files that are held now. Whether none is afterwards.
     fn save_held(&self) -> bool {
-        self.task("game-read/save-held", Some(self.id), Value::Null).unwrap() == true
+        self.save_these(self.held()).unwrap()["held"] == json!([])
+    }
+
+    fn save_these(&self, files: Value) -> Result<Value> {
+        self.task("game-read/save-held", Some(self.id), files)
+    }
+
+    fn drop_held(&self) -> Value {
+        self.call("game-read/drop-held", self.held()).unwrap()
+    }
+
+    /// A folder is where the file should be written.
+    fn block(&self, path: &str) -> PathBuf {
+        let folder = self.folder.join("mod").join(path);
+        fs::create_dir(&folder).unwrap();
+        folder
     }
 
     /// As an editor does.
@@ -200,15 +219,22 @@ impl World {
         self.rows(show_notes).into_iter().map(|cells| format!("{}: {}", cells[3], cells[1])).collect()
     }
 
+    /// The versions of the findings that the page was told of.
+    fn told(&self) -> Vec<u32> {
+        let doc = self.saves()["docs"][0].take();
+        let events = self.events.lock();
+        let versions = events.iter().filter_map(|event| match event {
+            Event::DocChanged(changed) if json!(changed.docs) == json!([doc]) && changed.project == self.id => {
+                Some(changed.version)
+            }
+            _ => None,
+        });
+        versions.collect()
+    }
+
     /// Waits until the page was told of a change of the findings.
     fn wait_for_event(&self) {
-        let doc = self.saves()["docs"][0].take();
-        until(|| {
-            self.events.lock().iter().any(|event| match event {
-                Event::DocChanged(changed) => json!(changed.docs) == json!([doc]) && changed.project == self.id,
-                _ => false,
-            })
-        });
+        until(|| !self.told().is_empty());
         self.events.lock().clear();
     }
 }
@@ -295,8 +321,18 @@ fn a_game_without_rules_is_not_checked() {
     let nothing = json!({ "version": 0, "docs": [], "isChecked": false, "count": 0, "held": [], "attention": null });
     assert_eq!(world.saves(), nothing);
     assert!(world.rows(true).is_empty());
-    world.call("game-read/drop-held", Value::Null).unwrap();
-    assert!(world.save_held());
+    assert_eq!(world.drop_held(), nothing);
+    assert_eq!(world.save_these(json!(["a.dcx"])).unwrap(), nothing);
+}
+
+#[test]
+fn every_game_with_rules_is_checked() {
+    use ProjectType::*;
+    let checked = [DS1R, DS2, DS2S, DS3, SDT, ER, NR, AC6];
+    for game in ProjectType::GAMES {
+        let world = World::new(game.number());
+        assert_eq!(world.saves()["isChecked"], checked.contains(&game), "{game:?}");
+    }
 }
 
 #[test]
@@ -438,7 +474,7 @@ fn several_held_files_are_written_or_dropped_at_once() {
     world.find("c", &[("", "R", Wrong, "bad")]);
     world.save("c", b"c");
     world.wait_for_event();
-    world.call("game-read/drop-held", Value::Null).unwrap();
+    assert_eq!(world.drop_held(), world.saves());
     world.wait_for_event();
     assert_eq!((&world.saves()["count"], world.held()), (&json!(1), json!([])));
     assert_eq!(world.problems(true), ["c: bad"]);
@@ -457,20 +493,161 @@ fn several_held_files_are_written_or_dropped_at_once() {
 #[test]
 fn a_held_file_that_cannot_be_written_stays_held() {
     let world = World::scripted();
-    let blocked = world.folder.join("mod/blocked");
-    fs::create_dir(&blocked).unwrap();
-    for path in ["blocked", "free"] {
-        world.find(path, &[("", "R", Fatal, "broken")]);
+    let blocked = world.block("only here");
+    for path in ["only here", "free"] {
+        world.find(path, &[FATAL]);
         world.save(path, b"new");
     }
+    assert!(world.take_attention());
     assert!(!world.save_held());
     assert_eq!(world.text("free").as_deref(), Some("new"));
-    assert_eq!(world.held(), json!(["blocked"]));
-    assert_eq!(logged("Failed to save blocked"), [(LogLevel::Error, LogPriority::High)]);
+    assert_eq!(world.held(), json!(["only here"]));
+    assert_eq!(logged("Failed to save only here"), [(LogLevel::Error, LogPriority::High)]);
+    assert!(world.take_attention(), "the user may have closed the window meanwhile");
 
     fs::remove_dir(&blocked).unwrap();
     assert!(world.save_held());
-    assert_eq!(world.text("blocked").as_deref(), Some("new"));
+    assert_eq!(world.text("only here").as_deref(), Some("new"));
+    assert!(!world.take_attention());
+}
+
+#[test]
+fn the_page_is_told_of_a_file_that_is_held_again() {
+    let world = World::scripted();
+    world.block("blocked");
+    world.find("blocked", &[FATAL]);
+    world.save("blocked", b"new");
+    world.wait_for_event();
+    let answer = world.save_these(world.held()).unwrap();
+    assert_eq!(answer["held"], json!(["blocked"]));
+    assert_eq!(answer, world.saves());
+    // Once when the check listed it as written, and once when it couldn't be
+    until(|| world.told().len() == 2);
+}
+
+/// The first check of a file that is written anyway lists it with its problems. The next one may do nothing.
+#[test]
+fn a_held_file_without_findings_stays_held_too() {
+    let changes: [fn(&World); 3] = [
+        |world| world.settings(|settings| settings.project.Project_Check_Files_On_Save = false),
+        |world| drop(world.script.lock().insert("blocked".to_owned(), Found::Fails)),
+        |world| world.find("blocked", &[]),
+    ];
+    for change in changes {
+        let world = World::scripted();
+        let blocked = world.block("blocked");
+        world.find("blocked", &[FATAL]);
+        world.save("blocked", b"new");
+        change(&world);
+        assert!(!world.save_held());
+        assert_eq!((world.held(), world.rows(true).len()), (json!(["blocked"]), 0));
+        fs::remove_dir(&blocked).unwrap();
+        assert!(world.save_held());
+        assert_eq!(world.text("blocked").as_deref(), Some("new"));
+    }
+}
+
+#[test]
+fn a_file_that_could_not_be_written_is_not_allowed_yet() {
+    let world = World::scripted();
+    let blocked = world.block("blocked");
+    world.find("blocked", &[FATAL]);
+    world.save("blocked", b"new");
+    assert!(!world.save_held());
+    world.drop_held();
+    fs::remove_dir(&blocked).unwrap();
+    assert_eq!(automatic_save(|| world.save("blocked", b"new")).failed.len(), 1);
+    assert_eq!(world.text("blocked"), None, "the last thing the user said was Don't Save");
+}
+
+/// Another save may have been running when the user pressed the button.
+#[test]
+fn a_file_that_the_user_was_not_shown_stays_held() {
+    let world = World::scripted();
+    for path in ["dropped", "Later", "written"] {
+        world.find(path, &[FATAL]);
+        world.save(path, b"new");
+    }
+    let answer = world.save_these(json!(["WRITTEN", "unknown"])).unwrap();
+    assert_eq!(answer["held"], json!(["dropped", "Later"]));
+    let answer = world.call("game-read/drop-held", json!(["dropped", "written"])).unwrap();
+    assert_eq!((&answer["held"], &answer["count"]), (&json!(["Later"]), &json!(2)));
+    assert_eq!((world.text("dropped"), world.text("Later")), (None, None));
+    assert_eq!(world.text("written").as_deref(), Some("new"));
+    assert_eq!(world.save_these(json!(["../outside"])).unwrap_err().code, ErrorCode::Invalid);
+    assert_eq!(world.held(), json!(["Later"]));
+}
+
+/// The project is closed, or the user cancels: that must not look as if the file was written.
+#[test]
+fn save_anyway_that_does_not_come_to_an_end_is_an_error() {
+    let world = World::scripted();
+    world.find("a", &[FATAL]);
+    world.save("a", b"a");
+    let (is_saving, go_on) = (channel(), channel::<()>());
+    let (saving, wait) = (is_saving.0, Mutex::new(go_on.1));
+    thread::scope(|scope| {
+        let cx = TaskContext::detached(&world.host, Some(world.id));
+        scope.spawn(move || {
+            let write = move |_: &SaveFiles| {
+                saving.send(()).unwrap();
+                wait.lock().recv().unwrap();
+                Ok(())
+            };
+            save(&cx, |_| Ok(vec![PendingFile::new("slow", Vec::new(), vec![at("slow")], write)])).unwrap()
+        });
+        is_saving.1.recv().unwrap();
+        // It waits for the end of the other save
+        let call = Call { name: "game-read/save-held".to_owned(), project: Some(world.id), args: json!(["a"]) };
+        let task = serde_json::from_str(&world.host.call(call).unwrap().into_json().unwrap()).unwrap();
+        world.host.shared.tasks().cancel(task).unwrap();
+        assert_eq!(world.host.shared.tasks().wait(task).err().unwrap().code, ErrorCode::Cancelled);
+        go_on.0.send(()).unwrap();
+    });
+    assert_eq!((world.held(), world.text("a")), (json!(["a"]), None));
+}
+
+struct Edited(DocId);
+
+impl Action for Edited {
+    fn apply(&mut self, _: &mut Project, _: bool) -> Result<Changes> {
+        Ok(Changes { docs: vec![self.0], ids: ChangedIds::All, reveal: None })
+    }
+
+    fn undo(&mut self, project: &mut Project) -> Result<Changes> {
+        self.apply(project, false)
+    }
+
+    fn describe(&self) -> Description {
+        Description::new("edit")
+    }
+}
+
+/// The file on disk then holds what was undone.
+#[test]
+fn undoing_what_was_saved_anyway_is_unsaved() {
+    let world = World::scripted();
+    let history = HistoryId { editor: "param", view: 0 };
+    let doc =
+        world.host.edit_project(world.id, |project| project.open_doc(DocKey::new("test", "a"), UnsavedRule::Differs));
+    let doc = doc.unwrap();
+    let undo = || world.host.edit_project(world.id, |project| project.undo(history)).unwrap();
+    let cx = TaskContext::detached(&world.host, Some(world.id));
+    for (path, is_undone_first) in [("a", false), ("b", true)] {
+        world.host.edit_project(world.id, |project| project.execute(history, Box::new(Edited(doc)))).unwrap();
+        world.find(path, &[FATAL]);
+        let files = |_: &Project| Ok(vec![PendingFile::bytes("a", vec![doc], at(path), b"bad".to_vec())]);
+        assert_eq!(save(&cx, files).unwrap().failed.len(), 1);
+        if is_undone_first {
+            undo();
+        }
+        assert!(world.save_held());
+        if !is_undone_first {
+            undo();
+        }
+        assert_eq!(world.text(path).as_deref(), Some("bad"));
+        assert!(world.host.read_project(world.id, |project| Ok(project.documents().is_unsaved(doc))).unwrap());
+    }
 }
 
 #[test]
@@ -550,6 +727,73 @@ fn the_page_is_told_with_the_version_of_the_answer() {
         version > 0
     });
     assert_eq!(world.saves()["version"], version);
+}
+
+#[test]
+fn the_page_is_told_of_a_problem_that_is_gone() {
+    let world = World::scripted();
+    let fixes: [fn(&World); 2] = [
+        |world| world.find("a", &[]),
+        |world| world.settings(|settings| settings.project.Project_Check_Files_On_Save = false),
+    ];
+    for fix in fixes {
+        world.find("a", &[("", "R", Wrong, "bad")]);
+        world.save("a", b"a");
+        world.wait_for_event();
+        fix(&world);
+        world.save("a", b"a");
+        world.wait_for_event();
+        assert_eq!(world.saves()["count"], 0);
+    }
+}
+
+/// Writes a file before the host has the project.
+struct WritesEarly;
+
+impl ProjectExtension for WritesEarly {
+    fn opened(&self, _: &Arc<Host>, project: &mut Project) -> Result<()> {
+        let files = project.parts.get::<ProjectFiles>()?;
+        files.write(&at("early.dcx"), &broken_dcx(), &WriteOptions::default()).unwrap_err();
+        // Until the thread that tells the page has found no project
+        thread::sleep(Duration::from_millis(100));
+        Ok(())
+    }
+}
+
+#[test]
+fn a_write_while_the_project_opens_does_not_silence_the_guard() {
+    let mut world = World::new(DS3);
+    world.host.shared.provide::<dyn ProjectExtension>(Arc::new(WritesEarly));
+    let discard = json!({ "project": world.id, "discard": true });
+    world.id = serde_json::from_value(world.task("project/reload", None, discard).unwrap()).unwrap();
+    assert_eq!(world.held(), json!(["early.dcx"]));
+    world.events.lock().clear();
+    world.save("late.dcx", &broken_dcx());
+    world.wait_for_event();
+}
+
+/// Many saves on many threads, with decisions and queries beside them.
+#[test]
+fn nothing_hangs_and_the_page_ends_up_with_the_truth() {
+    let world = World::scripted();
+    let paths = ["f0", "f1", "f2", "f3"];
+    thread::scope(|scope| {
+        for path in paths {
+            let world = &world;
+            world.find(path, &[FATAL]);
+            scope.spawn(move || {
+                for step in 0..60 {
+                    match step % 5 {
+                        0 | 1 => drop(world.save(path, path.as_bytes())),
+                        2 => drop(world.save_held()),
+                        3 => drop(world.drop_held()),
+                        _ => drop(world.rows(true)),
+                    }
+                }
+            });
+        }
+    });
+    until(|| Some(&world.saves()["version"]) == world.told().last().map(|version| json!(version)).as_ref());
 }
 
 #[test]

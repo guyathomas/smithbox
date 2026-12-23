@@ -271,13 +271,16 @@ impl Guard {
         let guard = self.clone();
         let started = thread::Builder::new().name("game file check".to_owned()).spawn(move || {
             let Some(host) = guard.host.upgrade() else { return };
-            // Fails when the project was closed, and then nobody is there to be told
-            let _ = host.read_project(guard.project, |project| {
+            let told = host.read_project(guard.project, |project| {
                 // First: a check that comes now needs an event of its own
                 guard.is_telling.store(false, SeqCst);
                 guard.changed(project);
                 Ok(())
             });
+            // The project was closed, or isn't open yet. Then nobody has asked for the findings, but someone may later
+            if told.is_err() {
+                guard.is_telling.store(false, SeqCst);
+            }
         });
         if let Err(error) = started {
             self.is_telling.store(false, SeqCst);
@@ -300,27 +303,30 @@ impl Guard {
         }));
     }
 
-    /// The held files are never held again. Gives what the saves were about to write.
-    fn allow_held(&self) -> Vec<Written> {
+    /// Those of these files that are held are never held again. Gives what the saves were about to write.
+    fn allow_held(&self, files: &HashSet<VfsPath>) -> Vec<Written> {
         let mut state = self.state.lock();
-        let held = state.sorted().into_iter().filter(|save| save.is_held());
+        let held = state.sorted().into_iter().filter(|save| save.is_held() && files.contains(&save.path));
         let (paths, held): (Vec<_>, Vec<_>) = held.map(|save| (save.path.clone(), save.held.clone())).unzip();
         state.allowed.extend(paths);
         held
     }
 
-    /// The check lists a file as written just before it is. This one couldn't be.
-    fn hold_again(self: &Arc<Self>, files: &Written) {
+    /// The check lists a file as written just before it is. This one couldn't be, so the user decides again.
+    fn hold_again(&self, files: &Written) {
         let Some((path, _)) = files.first() else { return };
-        if let Some(save) = self.state.lock().saves.get_mut(path) {
-            save.held.clone_from(files);
-        }
-        self.tell_page();
+        let mut state = self.state.lock();
+        state.allowed.remove(path);
+        // The window may be closed by now
+        state.attention += 1;
+        // The check may have found nothing this time, or not have run
+        let nothing = || Save { path: path.clone(), findings: Vec::new(), held: Vec::new(), first_id: None };
+        state.saves.entry(path.clone()).or_insert_with(nothing).held.clone_from(files);
     }
 
     /// What was being saved is still unsaved in its editor.
-    fn drop_held(&self) {
-        self.state.lock().saves.retain(|_, save| !save.is_held());
+    fn drop_held(&self, files: &HashSet<VfsPath>) {
+        self.state.lock().saves.retain(|path, save| !save.is_held() || !files.contains(path));
     }
 }
 

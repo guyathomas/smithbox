@@ -5,26 +5,36 @@
   import { resource, useProject } from '$lib/api'
   import { Button, Checkbox, t, tooltip, VirtualList } from '$lib/kit'
   import { asksAboutHeld, report } from '$lib/shell'
+  import type { GameReadSaves } from '../../../bindings/sb-gameread/guard'
   import FloatingWindow from './FloatingWindow.svelte'
-  import { gameFileCheck } from './state.svelte'
+  import { gameFileCheck, known } from './state.svelte'
 
   const api = useProject()
   const saves = resource(() => api.call('game-read/saves'))
-  const held = $derived(saves.value?.held ?? [])
+  /** What the last decision led to, which may be there before the event about it. */
+  let decided = $state.raw<GameReadSaves>()
+  const found = $derived(decided && decided.version >= (saves.value?.version ?? 0) ? decided : saves.value)
+  /** The files that are being dropped or written. They are shown until that is done: before, they only seem to be saved. */
+  let deciding = $state.raw<string[]>()
+  const held = $derived(deciding ?? found?.held ?? [])
 
   let box = $state<ReturnType<typeof FloatingWindow>>()
-  let busy = $state(false)
   /** The last call for attention that was followed. The answer may still have it when the user has closed the window. */
   let noticed = 0
 
   $effect(() => {
-    const attention = saves.value?.attention ?? 0
-    if (attention <= noticed) return
-    noticed = attention
+    if (!found) return
+    const attention = found.attention ?? 0
+    // After the page was loaded again, files may wait that the user has seen before
+    const isWaiting = !known.has(api.id) && found.held.length > 0
+    known.add(api.id)
+    if (attention <= noticed && !isWaiting) return
     untrack(() => {
       gameFileCheck.open = true
       box?.toFront()
     })
+    if (attention <= noticed) return
+    noticed = attention
     api.call('game-read/noticed', attention).catch(report)
   })
 
@@ -40,27 +50,32 @@
   }
   $effect(() => asksAboutHeld(api.id, askAboutHeld))
 
-  /** Closes the window when it was done. */
-  async function decide(done: () => Promise<boolean>) {
-    busy = true
+  /** Closes the window, unless there is something new or still to decide. */
+  async function decide(run: (files: string[]) => Promise<GameReadSaves>) {
+    const [files, before, hadFocus] = [held, noticed, box?.hasFocus()]
+    deciding = files
     try {
-      if (await done()) box?.close()
+      decided = await run(files)
+      if (!decided.held.length && decided.attention === null && noticed === before) box?.close()
     } catch (error) {
       report(error)
     } finally {
-      busy = false
+      deciding = undefined
     }
+    await tick()
+    // The button that was pressed may be gone
+    if (hadFocus && document.activeElement === document.body) box?.focus()
   }
 
-  const drop = () => decide(() => api.call('game-read/drop-held').then(() => true))
-  const saveAnyway = () => decide(() => api.startTask('game-read/save-held').done)
+  const drop = () => decide((files) => api.call('game-read/drop-held', files))
+  const saveAnyway = () => decide((files) => api.startTask('game-read/save-held', files).done)
 </script>
 
 {#snippet header(key: string)}
   <h3><span {@attach tooltip(t(`${key}_TT`))}>{t(key)}</span></h3>
 {/snippet}
 
-{#if gameFileCheck.open && saves.value?.isChecked}
+{#if gameFileCheck.open && found?.isChecked}
   <FloatingWindow
     bind:this={box}
     bind:place={gameFileCheck.place}
@@ -72,8 +87,8 @@
     {@render header('PROJECT_GameRead_Summary_Header')}
     {#if held.length}
       <p class="held warning kit-selectable" role="alert">{t('PROJECT_GameRead_Summary_Held', held.join(', '))}</p>
-    {:else if saves.value.count}
-      <p>{t('PROJECT_GameRead_Summary_Saved', saves.value.count)}</p>
+    {:else if found.count}
+      <p>{t('PROJECT_GameRead_Summary_Saved', found.count)}</p>
     {:else}
       <p>{t('PROJECT_GameRead_Summary_None')}</p>
     {/if}
@@ -81,10 +96,10 @@
     {@render header('PROJECT_GameRead_Actions_Header')}
     <div class="actions">
       {#if held.length}
-        <Button disabled={busy} tip={t('PROJECT_GameRead_Dont_Save_TT')} onclick={drop}>
+        <Button disabled={!!deciding} tip={t('PROJECT_GameRead_Dont_Save_TT')} onclick={drop}>
           {t('PROJECT_GameRead_Dont_Save')}
         </Button>
-        <Button disabled={busy} tip={t('PROJECT_GameRead_Save_Anyway_TT')} onclick={saveAnyway}>
+        <Button disabled={!!deciding} tip={t('PROJECT_GameRead_Save_Anyway_TT')} onclick={saveAnyway}>
           {t('PROJECT_GameRead_Save_Anyway')}
         </Button>
       {:else}
@@ -92,7 +107,7 @@
       {/if}
     </div>
 
-    {#if saves.value.count}
+    {#if found.count}
       {@render header('PROJECT_GameRead_List_Header')}
       <div>
         <Checkbox
