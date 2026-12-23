@@ -185,10 +185,18 @@ impl Parser<'_> {
         Ok(())
     }
 
+    /// The jump that is known to be the furthest in a list.
+    fn known_tail(&self, list: i32) -> i32 {
+        match self.fs.tails[list as usize] {
+            NO_JUMP => list,
+            tail => tail,
+        }
+    }
+
     /// Adds the jumps of the second list to the first, and gives the list of both.
     ///
-    /// Lua walks through the first list to find its end, which takes minutes where thousands of jumps go to one place.
-    /// `tails` remembers how far each list was walked before.
+    /// Lua walks through the first list to find its end each time, which takes half a minute for 100,000 jumps to one
+    /// place, and four times as long for twice as many. `tails` remembers where that end is, or a jump near it.
     pub fn concat(&mut self, l1: i32, l2: i32) -> Result<i32> {
         if l2 == NO_JUMP {
             return Ok(l1);
@@ -196,7 +204,7 @@ impl Parser<'_> {
         if l1 == NO_JUMP {
             return Ok(l2);
         }
-        let mut list = self.fs.tails.get(&l1).copied().unwrap_or(l1);
+        let mut list = self.known_tail(l1);
         loop {
             match self.getjump(list) {
                 NO_JUMP => break,
@@ -204,7 +212,7 @@ impl Parser<'_> {
             }
         }
         self.fixjump(list, l2)?;
-        self.fs.tails.insert(l1, l2);
+        self.fs.tails[l1 as usize] = self.known_tail(l2);
         Ok(l1)
     }
 
@@ -611,6 +619,8 @@ impl Parser<'_> {
         fs.f.code.push(i);
         fs.f.lineinfo.truncate(fs.pc as usize);
         fs.f.lineinfo.push(line);
+        fs.tails.truncate(fs.pc as usize);
+        fs.tails.push(NO_JUMP);
         fs.pc += 1;
         Ok(fs.pc - 1)
     }

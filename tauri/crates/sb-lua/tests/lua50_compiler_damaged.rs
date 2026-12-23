@@ -131,6 +131,11 @@ fn many_jumps_to_one_place() {
         ("x = a", " or b and c", ""),
         ("if a then ", "elseif b then ", "end"),
         ("while a do ", "if b then break end ", "end"),
+        // The code of a loop's condition is moved, which must not lose where the lists around it end
+        ("while a do ", "if b then break end while c do end ", "end"),
+        ("if a then ", "elseif b then while c do end ", "end"),
+        // Each jump is the new start of a list that grows
+        ("if a then ", "elseif false and b == c then if false then end ", "end"),
     ] {
         let _ = compile(format!("{open}{}{close}", repeated.repeat(100_000)).as_bytes(), b"@a.lua");
     }

@@ -152,8 +152,9 @@ pub(super) struct FuncState {
     upvalues: Vec<ExpDesc>,
     /// The index in `locvars` of each active local variable, and of those being declared.
     actvar: Vec<usize>,
-    /// For the lists of jumps that were added to: a jump further along (see `concat`).
-    pub tails: HashMap<i32, i32>,
+    /// For each instruction in `code`, if it starts a list of jumps that was added to: a jump further along in that
+    /// list, or `NO_JUMP` (see `concat`).
+    pub tails: Vec<i32>,
 }
 
 impl FuncState {
@@ -171,7 +172,7 @@ impl FuncState {
             nactvar: 0,
             upvalues: Vec::new(),
             actvar: Vec::new(),
-            tails: HashMap::new(),
+            tails: Vec::new(),
         })
     }
 
@@ -928,7 +929,6 @@ impl Parser<'_> {
         // Takes the condition's code out
         let codeexp = self.fs.f.code.split_off(expinit as usize);
         self.fs.pc = expinit;
-        self.fs.tails.clear();
         self.enterblock(true);
         self.check(&Token::Do)?;
         let blockinit = self.getlabel();
