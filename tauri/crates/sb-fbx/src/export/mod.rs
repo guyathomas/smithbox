@@ -313,9 +313,14 @@ impl Builder {
         for (id, world) in pose {
             let pose_node = node.add(FbxNode::new("PoseNode"));
             pose_node.add_value("Node", id);
-            pose_node.add_value("Matrix", world.to_doubles());
+            pose_node.add_value("Matrix", numbers(world));
         }
     }
+}
+
+/// The numbers of a matrix, row by row.
+fn numbers(matrix: Matrix4x4) -> Vec<f64> {
+    matrix.rows.into_iter().flatten().map(f64::from).collect()
 }
 
 /// The start of a property, which its values follow.

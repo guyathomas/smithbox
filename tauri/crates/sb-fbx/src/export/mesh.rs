@@ -1,7 +1,8 @@
 //! Skinned meshes of an exported file.
 
-use super::{property, Builder};
+use super::{numbers, property, Builder};
 use crate::interchange::{InterchangeMesh, InterchangeTransform};
+use crate::inverse;
 use crate::node::{FbxNode, FbxProperty};
 use crate::numerics::Matrix4x4;
 use sb_io::{Error, Result, Vector3};
@@ -117,8 +118,8 @@ impl Builder {
         node.add(FbxNode::new("UserData").with("").with(""));
         node.add_value("Indexes", cluster.vertices.clone());
         node.add_value("Weights", cluster.weights.clone());
-        node.add_value("Transform", link.inverse().to_doubles());
-        node.add_value("TransformLink", link.to_doubles());
+        node.add_value("Transform", numbers(inverse(&link)));
+        node.add_value("TransformLink", numbers(link));
         self.connect(id, skin);
         self.connect(joint, id);
     }

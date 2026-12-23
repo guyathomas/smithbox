@@ -23,7 +23,7 @@ impl InterchangeTransform {
 
     pub fn to_matrix(&self) -> Matrix4x4 {
         Matrix4x4::from_scale(self.scale)
-            * Matrix4x4::from_rotation(self.rotation)
+            * Matrix4x4::from_quaternion(self.rotation)
             * Matrix4x4::from_translation(self.translation)
     }
 }

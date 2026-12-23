@@ -53,10 +53,9 @@ pub fn from_degrees(degrees: Vector3, order: i32) -> Quaternion {
     let half_angle = |degrees: f32| ((f64::from(degrees) / DEGREES) as f32 * 0.5).sin_cos();
     let ((sin_x, cos_x), (sin_y, cos_y), (sin_z, cos_z)) =
         (half_angle(degrees.x), half_angle(degrees.y), half_angle(degrees.z));
-    // The products with 0 matter for NaN and the sign of 0
-    let x = Quaternion::new(sin_x, 0.0 * sin_x, 0.0 * sin_x, cos_x);
-    let y = Quaternion::new(0.0 * sin_y, sin_y, 0.0 * sin_y, cos_y);
-    let z = Quaternion::new(0.0 * sin_z, 0.0 * sin_z, sin_z, cos_z);
+    let x = Quaternion::new(sin_x, 0.0, 0.0, cos_x);
+    let y = Quaternion::new(0.0, sin_y, 0.0, cos_y);
+    let z = Quaternion::new(0.0, 0.0, sin_z, cos_z);
     let [last, middle, first] = match order {
         1 => [y, z, x],
         2 => [x, z, y],

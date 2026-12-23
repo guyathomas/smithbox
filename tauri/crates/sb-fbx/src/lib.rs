@@ -41,3 +41,8 @@ pub const FLOATS_NODE: &str = "Smithbox_Floats";
 fn frame_ticks(frame_rate: f64) -> i64 {
     (TICKS_PER_SECOND as f64 / frame_rate).round_ties_even() as i64
 }
+
+/// The inverse of a matrix. Where there is none, it is .NET's NaN, which has the other sign than Rust's.
+fn inverse(matrix: &Matrix4x4) -> Matrix4x4 {
+    matrix.invert().unwrap_or(Matrix4x4 { rows: [[f32::from_bits(0xFFC0_0000); 4]; 4] })
+}

@@ -2,7 +2,7 @@
 
 use crate::common::{assert_same_text, has_same_math, parse_f32, text, Rng};
 use crate::dump;
-use sb_fbx::interchange::{InterchangeJoint, InterchangeSkeleton, InterchangeTransform};
+use sb_fbx::interchange::{InterchangeHandedness, InterchangeJoint, InterchangeSkeleton, InterchangeTransform};
 use sb_fbx::{euler, Matrix4x4};
 use sb_io::{Quaternion, Vector3};
 
@@ -36,6 +36,11 @@ impl<'a> Tokens<'a> {
     }
 }
 
+/// As C# gives it: all NaN where there is none.
+fn inverse(matrix: &Matrix4x4) -> Matrix4x4 {
+    matrix.invert().unwrap_or(Matrix4x4 { rows: [[f32::NAN; 4]; 4] })
+}
+
 /// These need no function of the system, so they are exact everywhere.
 #[test]
 fn matrices_have_the_same_bits() {
@@ -44,7 +49,7 @@ fn matrices_have_the_same_bits() {
         let (first, second) = (tokens.transform(), tokens.transform());
         let matrix = first.to_matrix();
         let product = matrix * second.to_matrix();
-        let actual = [matrix, product, product.inverse()].map(|m| dump::matrix(&m)).join(" ");
+        let actual = [matrix, product, inverse(&product)].map(|m| dump::matrix(&m)).join(" ");
         assert_eq!(actual, tokens.rest(), "{line}");
     }
 }
@@ -54,7 +59,7 @@ fn matrices_of_any_numbers_have_the_same_bits() {
     let mut rng = Rng(4);
     for line in text("matrices.txt").lines() {
         let [a, b] = [(); 2].map(|()| Matrix4x4 { rows: [(); 4].map(|()| [(); 4].map(|()| rng.float(2.0))) });
-        assert_eq!([a * b, a.inverse()].map(|m| dump::matrix(&m)).join(" "), line);
+        assert_eq!([a * b, inverse(&a)].map(|m| dump::matrix(&m)).join(" "), line);
     }
 }
 
@@ -84,6 +89,16 @@ fn euler_angles_have_the_same_bits() {
     let rotations =
         |text: &str| text.lines().filter(|l| l.starts_with("from")).map(|l| format!("{l}\n")).collect::<String>();
     assert_same_text("euler.txt", &rotations(&actual), &rotations(&expected));
+}
+
+#[test]
+fn mirrors_negate_one_axis() {
+    let (v, q) = (Vector3::new(1.0, 2.0, 3.0), Quaternion::new(1.0, 2.0, 3.0, 4.0));
+    let mirrored = |by: InterchangeHandedness| (by.mirror_vector(v), by.mirror_rotation(q));
+    let x = (Vector3::new(-1.0, 2.0, 3.0), Quaternion::new(1.0, -2.0, -3.0, 4.0));
+    let z = (Vector3::new(1.0, 2.0, -3.0), Quaternion::new(-1.0, -2.0, 3.0, 4.0));
+    assert_eq!(mirrored(InterchangeHandedness::FlipX), x);
+    assert_eq!(mirrored(InterchangeHandedness::FlipZ), z);
 }
 
 fn joint(parent: Option<usize>, x: f32) -> InterchangeJoint {

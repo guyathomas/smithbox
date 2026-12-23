@@ -54,8 +54,8 @@ impl<'a> ModelTransform<'a> {
             rotation: channel("Lcl Rotation", ZERO),
             scale: channel("Lcl Scaling", ONE),
             rotation_order: if is_active { model.properties.number("RotationOrder", 0.0) as i32 } else { 0 },
-            pre_rotation: Matrix4x4::from_rotation(extra_rotation("PreRotation")),
-            post_rotation_inverse: Matrix4x4::from_rotation(conjugate(extra_rotation("PostRotation"))),
+            pre_rotation: Matrix4x4::from_quaternion(extra_rotation("PreRotation")),
+            post_rotation_inverse: Matrix4x4::from_quaternion(conjugate(extra_rotation("PostRotation"))),
             rotation_offset: vector("RotationOffset"),
             rotation_pivot: vector("RotationPivot"),
             scale_offset: vector("ScalingOffset"),
@@ -72,7 +72,7 @@ impl<'a> ModelTransform<'a> {
             * translation(self.scale_offset)
             * translation(negate(self.rotation_pivot))
             * self.post_rotation_inverse
-            * Matrix4x4::from_rotation(rotation)
+            * Matrix4x4::from_quaternion(rotation)
             * self.pre_rotation
             * translation(self.rotation_pivot)
             * translation(self.rotation_offset)

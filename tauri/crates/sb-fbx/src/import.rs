@@ -4,7 +4,7 @@ use crate::dotnet::rounded_text;
 use crate::interchange::InterchangeHandedness;
 use crate::numerics::Matrix4x4;
 use crate::scene::{Channel, FbxAnimationStack, FbxModel, FbxScene};
-use crate::{frame_ticks, FLOATS_NODE, ROOT_MOTION_NODE};
+use crate::{frame_ticks, inverse, FLOATS_NODE, ROOT_MOTION_NODE};
 use indexmap::{IndexMap, IndexSet};
 use sb_io::{Error, Result, Vector3};
 use std::collections::{HashMap, HashSet};
@@ -215,7 +215,7 @@ impl<'a> Sampler<'a> {
             frame_count,
             frame_ticks,
             basis,
-            basis_inverse: basis.inverse(),
+            basis_inverse: inverse(&basis),
         })
     }
 
@@ -273,7 +273,7 @@ impl<'a> Sampler<'a> {
         let from_bind_pose = !joints.is_empty() && joints.iter().all(|&(_, m)| bind_pose_of(m).is_some());
         let pose = self.scene.world_at(None, 0);
         let rest = |model: usize| bind_pose_of(model).filter(|_| from_bind_pose).unwrap_or(pose[model]);
-        let root_inverse = self.root.map_or(Matrix4x4::IDENTITY, rest).inverse();
+        let root_inverse = inverse(&self.root.map_or(Matrix4x4::IDENTITY, rest));
 
         take.rest_from_bind_pose = from_bind_pose;
 
@@ -307,7 +307,7 @@ impl<'a> Sampler<'a> {
         let mut root_motion = Vec::new();
         for frame in 0..self.frame_count {
             let world = transforms.world_at(self.time_of(frame));
-            let root_inverse = self.root.map(|root| world[root].inverse());
+            let root_inverse = self.root.map(|root| inverse(&world[root]));
             for (track, &model) in tracks.iter_mut().zip(self.models.values()) {
                 track.push(self.to_game(root_inverse.map_or(world[model], |inverse| world[model] * inverse)));
             }

@@ -28,7 +28,7 @@ impl Matrix4x4 {
         matrix
     }
 
-    pub const fn from_rotation(rotation: Quaternion) -> Self {
+    pub const fn from_quaternion(rotation: Quaternion) -> Self {
         let Quaternion { x, y, z, w } = rotation;
         let (xx, yy, zz) = (x * x, y * y, z * z);
         let (xy, wz, xz, wy, yz, wx) = (x * y, z * w, z * x, y * w, y * z, x * w);
@@ -42,8 +42,8 @@ impl Matrix4x4 {
         }
     }
 
-    /// The inverse, or a matrix of NaN if there is none.
-    pub fn inverse(&self) -> Self {
+    /// The inverse, if there is one.
+    pub fn invert(&self) -> Option<Self> {
         let columns: [Row; 4] = std::array::from_fn(|c| self.rows.map(|row| row[c]));
         let [first, second, third, fourth] = columns;
         let upper = Minors(first, second);
@@ -57,15 +57,10 @@ impl Matrix4x4 {
 
         let determinant = dot(cofactors[0], first);
         if determinant == 0.0 {
-            return Self { rows: [[f32::NAN; 4]; 4] };
+            return None;
         }
         let factor = 1.0 / determinant;
-        Self { rows: cofactors.map(|row| row.map(|v| v * factor)) }
-    }
-
-    /// The numbers row by row.
-    pub(crate) fn to_doubles(self) -> Vec<f64> {
-        self.rows.into_iter().flatten().map(f64::from).collect()
+        Some(Self { rows: cofactors.map(|row| row.map(|v| v * factor)) })
     }
 }
 
