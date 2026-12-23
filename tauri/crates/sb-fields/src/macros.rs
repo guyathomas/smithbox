@@ -141,8 +141,11 @@ macro_rules! field_desc {
             $label,
             $crate::field_desc!(@access $($access)?),
             vec![$($($crate::Attribute {
-                name: stringify!($attribute),
-                args: &[$($((stringify!($arg), $value)),*)?],
+                name: $crate::private::Cow::Borrowed(stringify!($attribute)),
+                args: $crate::private::Cow::Borrowed(&[$($((
+                    $crate::private::Cow::Borrowed(stringify!($arg)),
+                    $crate::private::Cow::Borrowed($value),
+                )),*)?]),
             }),*)?],
         )
     };

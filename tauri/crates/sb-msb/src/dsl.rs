@@ -120,6 +120,7 @@ macro_rules! entries {
         }
 
         /// The kinds of entry, with what each adds.
+        #[allow(clippy::large_enum_variant)]
         #[derive(Debug, Clone, PartialEq)]
         pub enum $data {
             $($(#[$kind_meta])* $kind($kind_data),)*

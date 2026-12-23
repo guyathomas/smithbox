@@ -452,30 +452,17 @@ fn parses_text() {
 /// An object whose fields are only known at run time, such as a param row.
 #[test]
 fn run_time_types() {
-    struct Row(ObjectValue);
-
-    impl Object for Row {
-        fn object_type(&self) -> TypeRef {
-            self.0.ty.clone()
-        }
-
-        fn get_at(&self, index: usize) -> Option<Value> {
-            self.0.fields.get(index).cloned()
-        }
-
-        fn set_at(&mut self, index: usize, value: Value) -> Result<()> {
-            self.0.fields[index] = self.0.ty.fields[index].ty.convert(value)?;
-            Ok(())
-        }
-    }
-
-    let field = |name: &'static str, ty: FieldType| FieldDesc {
-        name: name.into(),
+    let field = |name: String, ty: FieldType| FieldDesc {
+        name: name.clone().into(),
         default: ty.default_value(),
         ty,
-        attributes: Vec::new(),
+        attributes: vec![Attribute {
+            name: "Label".into(),
+            args: vec![("Text".into(), format!("the {name}").into())].into(),
+        }],
         access: Access::ReadWrite,
     };
+    let field = |name: &str, ty| field(name.to_string(), ty);
     let nested = TypeDesc {
         name: "Nested".into(),
         variant_of: None,
@@ -490,7 +477,9 @@ fn run_time_types() {
             field("Point", FieldType::Vector2),
         ],
     }));
-    let mut row = Row(ObjectValue::new(ty));
+    let mut row = ObjectValue::new(ty);
+    let label = row.ty.field("Point").unwrap().attribute("Label").unwrap();
+    assert_eq!(label.arg("Text"), Some("the Point"));
     set(&mut row, "Id", Value::U8(3)).unwrap();
     insert(&mut row, "Items", 0, None).unwrap();
     set(&mut row, "Items[0].Values[1]", Value::I32(-9)).unwrap();
@@ -502,7 +491,33 @@ fn run_time_types() {
         serde_json::to_value(snapshot(&row)).unwrap(),
         json!({ "Id": 3, "Items": [{ "Values": [0, -9], "Text": "t" }], "Point": { "x": 0.0, "y": 2.0 } })
     );
+    assert_eq!(set(&mut row, "Nothing", Value::Null).unwrap_err().to_string(), "Row has no field \"Nothing\"");
+
+    let mut paths = Vec::new();
+    walk(&row, &mut |path, field, value| paths.push(format!("{path} {} {value}", field.name)));
+    let expected = ["Id Id 3", "Items[0].Values[0] Values 0", "Items[0].Values[1] Values -9", "Items[0].Text Text t"];
+    assert_eq!(paths[..4], expected);
+    assert_eq!(paths[4..], ["Point Point 0, 2"]);
+    let mut other = row.clone();
+    set(&mut other, "Items[0].Values[0]", Value::I32(1)).unwrap();
+    set(&mut other, "Id", Value::I32(4)).unwrap();
+    let found: Vec<_> = diff(&row, &other, 9).into_iter().map(|d| (d.path.to_string(), d.right)).collect();
+    assert_eq!(found, [("Id".into(), Value::I32(4)), ("Items[0].Values[0]".into(), Value::I16(1))]);
+
     remove(&mut row, "Items", 0).unwrap();
     assert_eq!(get(&row, "Items"), Ok(Value::Array(Vec::new())));
     assert!(remove(&mut row, "Items", 0).is_err());
+}
+
+#[test]
+fn explains_errors() {
+    let mut outer = sample();
+    let mut message = |path: &str, value: Value| set(&mut outer, path, value).unwrap_err().to_string();
+    assert_eq!(message("Data..X", Value::Null), "\"Data..X\" is not a field path");
+    assert_eq!(message("Dat", Value::Null), "Test.Outer has no field \"Dat\"");
+    assert_eq!(message("Name.X", Value::Null), "there is nothing at \"Name.X\"");
+    assert_eq!(message("Mask[4]", Value::U8(0)), "index 4 is out of range (there are 4)");
+    assert_eq!(message("Mask", Value::Bytes(vec![1])), "[1] is not a valid byte[4]");
+    assert_eq!(insert(&mut outer, "Mask", 0, None).unwrap_err().to_string(), "the number of items can't change");
+    assert_eq!(FieldType::I16.parse("70000").unwrap_err().to_string(), "\"70000\" is not a valid short");
 }

@@ -263,7 +263,7 @@ impl Serialize for FieldDesc {
         };
         map.serialize_entry("access", access)?;
         let attribute = |attribute: &Attribute| {
-            let args = attribute.args.iter().map(|(name, value)| (name.to_string(), Json::from(*value)));
+            let args = attribute.args.iter().map(|(name, value)| (name.to_string(), Json::from(value.as_ref())));
             serde_json::json!({ "name": attribute.name, "args": args.collect::<serde_json::Map<_, _>>() })
         };
         map.serialize_entry("attributes", &self.attributes.iter().map(attribute).collect::<Vec<_>>())?;
