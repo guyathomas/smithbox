@@ -220,7 +220,6 @@ impl<'a, 'r> Model<'a, 'r> {
     fn check_nodes(&mut self) -> Result<(), ReadError> {
         let is_file_order = self.report.game.flver_file_order;
         let count = self.nodes.count;
-        check_count(count)?;
         for i in 0..count {
             let o = self.nodes.at(i);
             self.check_name(o + 0x0C)?; // 141B082B0
@@ -444,7 +443,6 @@ impl<'a, 'r> Model<'a, 'r> {
 
     /// Gives the largest index of each face set, or None where it can't be read.
     fn check_face_sets(&mut self) -> Result<Vec<Option<u32>>, ReadError> {
-        check_count(self.face_sets.count)?;
         (0..self.face_sets.count).map(|i| self.check_face_set(i)).collect()
     }
 
@@ -830,34 +828,46 @@ impl Buffer {
     }
 }
 
-/// C# makes a list with a place for each entry before it reads them, and fails when it can't be that long.
-fn check_count(count: u32) -> Result<(), ReadError> {
-    const LONGEST: u32 = 0x7FFF_FFC7;
-    if count > LONGEST {
-        return Err(ReadError::Failed(format!("the model says it has {count} entries of one kind")));
-    }
-    Ok(())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::work::Work;
-    use crate::GameReadProfile;
+    use crate::{testing, GameReadProfile, GameReadSeverity};
     use sb_containers::Game;
+
+    fn model() -> Vec<u8> {
+        std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/flver/2001A.flver")).unwrap()
+    }
+
+    fn put(data: &mut [u8], at: usize, value: u32) {
+        data[at..][..4].copy_from_slice(&value.to_le_bytes());
+    }
+
+    fn new_report() -> GameReadReport {
+        GameReadReport::new("a.flver", GameReadProfile::of(Game::Er).unwrap(), "")
+    }
+
+    /// Where the first entry of a table is.
+    fn first(data: &[u8], table: impl Fn(&Model) -> Table) -> usize {
+        let work = Work::new(data.len());
+        table(&Model::open(GameFile::new(data, &work), &mut new_report()).unwrap().unwrap()).start as usize
+    }
+
+    fn fatal_rules(data: &[u8]) -> Vec<&'static str> {
+        let report = testing::read("FlverGameReader", Game::Er, "a.flver", data).unwrap().unwrap();
+        report.issues.iter().filter(|issue| issue.severity == GameReadSeverity::Fatal).map(|issue| issue.rule).collect()
+    }
 
     #[test]
     fn a_list_that_names_one_buffer_again_and_again_ends() {
-        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/flver/2001A.flver");
-        let mut data = std::fs::read(path).unwrap();
-        let end = data.len() as u32;
-        data.resize(data.len() + 0xFFFF * 4, 0);
-        let mut report = GameReadReport::new("a.flver", GameReadProfile::of(Game::Er).unwrap(), "");
-        let work = Work::new(data.len());
-        let mesh = Model::open(GameFile::new(&data, &work), &mut report).unwrap().unwrap().meshes.at(0) as usize;
-        data[mesh + 0x28..][..4].copy_from_slice(&0xFFFF_u32.to_le_bytes());
-        data[mesh + 0x2C..][..4].copy_from_slice(&end.to_le_bytes());
+        let mut data = model();
+        let end = data.len();
+        data.resize(end + 0xFFFF * 4, 0);
+        let mesh = first(&data, |model| model.meshes);
+        put(&mut data, mesh + 0x28, 0xFFFF);
+        put(&mut data, mesh + 0x2C, end as u32);
 
+        let mut report = new_report();
         let mut check = |work| Model::open(GameFile::new(&data, work), &mut report).unwrap().unwrap().check();
         let work = Work::new(data.len());
         assert_eq!(check(&work), Ok(()));
@@ -865,5 +875,24 @@ mod tests {
         let work = Work::new(data.len());
         work.take(Work::LEAST).unwrap();
         assert!(matches!(check(&work), Err(ReadError::Failed(_))));
+    }
+
+    /// C# makes a list with a place for each node first, and fails when it can't be that long.
+    #[test]
+    fn more_nodes_than_a_list_can_have_are_fatal() {
+        let mut data = model();
+        put(&mut data, 0x1C, u32::MAX);
+        assert_eq!(fatal_rules(&data), ["OutOfBounds"]);
+    }
+
+    /// They fit into the length that the model says its geometry has, so only reading them shows it.
+    #[test]
+    fn more_indices_than_the_file_has_are_fatal() {
+        let mut data = model();
+        put(&mut data, 0x10, u32::MAX);
+        let set = first(&data, |model| model.face_sets);
+        put(&mut data, set + 8, 0x4000_0001);
+        put(&mut data, set + 0xC, 0);
+        assert_eq!(fatal_rules(&data), ["FLVER-DataBlock", "OutOfBounds"]);
     }
 }

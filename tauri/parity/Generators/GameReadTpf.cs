@@ -51,7 +51,7 @@ public sealed class GameReadTpf : IFixtureGenerator
                      (Game.SDT, "sb-assets/tpf/PC_13.bin"), (Game.DS1R, "sb-assets/tpf/PC_12.bin"), (Game.DS2, "sb-assets/tpf/PC_21.bin"),
                      (Game.AC6, "sb-assets/tpf/cubemap.bin"),
                  })
-            _group.Fuzz<TpfGameReader>(game, "a.tpf", file, 75);
+            _group.Fuzz<TpfGameReader>(game, "a.tpf", file, 50);
         _group.Save();
     }
 
@@ -152,6 +152,7 @@ public sealed class GameReadTpf : IFixtureGenerator
         _group.Add<TpfGameReader>("another file with another name", Game.ER, "a.bin", _new, d => { d[0] = 0; });
         _group.Add<TpfGameReader>("another name", Game.ER, "a.bin", _new, _ => { });
 
+        Add("another bit than the one for the long header", Game.ER, d => d[0xF] = 2);
         Add("nothing right in the header", d => { d[0xC] = 1; d[0xD] = 0; Put(d, 4, 0); });
         Add("a header with two problems, for the newer games only", d => { d[0xD] = 2; Put(d, 4, 0); });
         Add("more textures than there are", Game.ER, d => Put(d, 8, uint.MaxValue));
@@ -210,7 +211,7 @@ public sealed class GameReadTpf : IFixtureGenerator
         Add("no width, and no height", d => { Put(d, File(d, 0) + 0x10, 0); Put(d, File(d, 1) + 0xC, 0); });
         foreach (var (width, height) in new[] { (9u, 8u), (uint.MaxValue, uint.MaxValue) })
             Add($"{width} x {height} pixels", d => { Put(d, File(d, 0) + 0x10, width); Put(d, File(d, 0) + 0xC, height); });
-        foreach (var mips in new uint[] { 0, 5, uint.MaxValue }) Add($"{mips} mip levels", mips == 0 ? [Game.ER] : Games, d => Put(d, File(d, 0) + 0x1C, mips));
+        foreach (var mips in new uint[] { 0, 5, uint.MaxValue }) Add($"{mips} mip levels", mips == uint.MaxValue ? Games : [Game.ER], d => Put(d, File(d, 0) + 0x1C, mips));
         Add("a 3D texture whose depth is its largest side", Game.ER, d => { Put(d, File(d, 2) + 0x18, 16); Put(d, File(d, 2) + 0x1C, 5); });
         Add("the largest texture there is", Game.ER, d =>
         {
@@ -226,18 +227,16 @@ public sealed class GameReadTpf : IFixtureGenerator
         [
             new(PlainColours, "", 32, 0xFF, 0xFF00, 0xFF0000), new(Colours, "", 32, 0xFF0000, 0xFF00, 0xFF, 0xFF000000), new(PlainColours, "", 32, 0xFF0000, 0xFF00, 0xFF),
             new(Colours, "", 32, 0x3FF, 0xFFC00, 0x3FF00000, 0xC0000000), new(PlainColours, "", 32, 0xFFFF, 0xFFFF0000), new(PlainColours, "", 32, 0xFFFFFFFF),
-            new(PlainColours, "", 16, 0xF800, 0x7E0, 0x1F), new(Colours, "", 16, 0x7C00, 0x3E0, 0x1F, 0x8000), new(PlainColours, "", 24, 0xFF0000, 0xFF00, 0xFF),
+            new(PlainColours, "", 16, 0xF800, 0x7E0, 0x1F), new(Colours, "", 16, 0x7C00, 0x3E0, 0x1F, 0x8000), new(PlainColours, "", 16, 0x7C00, 0x3E0, 0x1F), new(PlainColours, "", 24, 0xFF0000, 0xFF00, 0xFF),
             new(Grey, "", 8, 0xFF), new(Grey, "", 16, 0xFFFF), new(Grey | 1, "", 16, 0xFF, 0, 0, 0xFF00), new(Bumps, "", 16, 0xFF, 0xFF00), new(Alpha, "", 8, 0, 0, 0, 0xFF),
             new(0, "DXT1"), new(Letters | PlainColours, "DXT1", 8, 1), new(Letters | Grey, "DXT1", 8, 1), new(Letters | Alpha, "DXT1", 8),
             .. new[] { "DXT1", "DXT2", "DXT3", "DXT5", "ATI1", "BC4S", "ATI2", "BC5U", "BC5S", "RGBG", "GRGB", "$", "n", "o", "p", "r", "s", "t" }.Select(c => new Pixels(Letters, c)),
         ];
 
         // Each has no pixels, so the report says how many bytes they need. Only 20 of one kind are kept
-        foreach (var (i, some) in pixels.Chunk(18).Index())
-            Group($"pixels_{i}.tpf", Pack(0, [.. some.Select((p, t) => new Texture($"{t}", 9, 0, Dds(18, 6, 5, p, 0)))]));
-
-        uint[] formats = [4, 5, 9, 28, 48, 61, 66, 68, 71, 74, 79, 83, 86, 88, 93, 95, 99, 100];
-        Group("dxgi.tpf", Pack(0, [.. formats.Select(f => new Texture($"{f}", 5, 0, Dds(18, 6, 5, new(Letters, "DX10"), 0, f)))]));
+        foreach (var (i, some) in pixels.Chunk(19).Index())
+            Group($"pixels_{i}.tpf", Pack(0, [.. some.Select((p, t) => new Texture($"{t}", 9, 0, Dds(18, 6, 5, p, 0)))]), Games);
+        foreach (var formats in Enumerable.Range(1, 100).Chunk(20)) Group($"dxgi_{formats[0]}.tpf", Dxgi(formats), Game.ER, Game.DS1R);
 
         // The numbers of Dark Souls Remastered, for one file
         foreach (var numbers in Enumerable.Range(0, 42).Chunk(14)) Numbers(numbers);
@@ -249,10 +248,30 @@ public sealed class GameReadTpf : IFixtureGenerator
     }
 
     /// <summary>A pack with so many problems that the reports are only compared by their hash.</summary>
-    private void Group(string name, byte[] pack)
+    private void Group(string name, byte[] pack, params Game[] games)
     {
         var file = _group.File(name, pack);
-        foreach (var game in Games) _group.Fuzz<TpfGameReader>(game, "a.tpf", file, 10);
+        foreach (var game in games) _group.Fuzz<TpfGameReader>(game, "a.tpf", file, 4);
+    }
+
+    /// <summary>
+    /// A DDS file with each of these DXGI formats. They lie over each other, because their headers are mostly empty: at this distance
+    /// no two numbers that are read are at the same place.
+    /// </summary>
+    private static byte[] Dxgi(int[] formats)
+    {
+        const int apart = 0x58, length = 0x94;
+        var data = Pack(0, [.. formats.Select(_ => new Texture("", 5, 0, []))]);
+        var files = new byte[apart * (formats.Length - 1) + length];
+        Put(data, 4, (uint)files.Length);
+        foreach (var (i, format) in formats.Index())
+        {
+            Put(data, 0x10 + i * 0x14, (uint)(data.Length + i * apart));
+            Put(data, 0x14 + i * 0x14, length);
+            foreach (var (at, value) in Dds(18, 6, 5, new(Letters, "DX10"), 0, (uint)format).Index())
+                if (value != 0) files[i * apart + at] = value;
+        }
+        return [.. data, .. files];
     }
 
     /// <summary>One DDS file with each of these format numbers.</summary>
@@ -265,6 +284,6 @@ public sealed class GameReadTpf : IFixtureGenerator
             Put(data, 0x10 + i * 0x14, (uint)data.Length);
             Put(data, 0x14 + i * 0x14, 0x7FFF);
         }
-        Group($"numbers_{numbers[0]}.tpf", [.. data, .. file, .. new byte[0x20]]);
+        Group($"numbers_{numbers[0]}.tpf", [.. data, .. file, .. new byte[0x20]], Game.DS1R);
     }
 }

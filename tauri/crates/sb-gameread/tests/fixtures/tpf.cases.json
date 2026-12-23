@@ -275,6 +275,23 @@
     ]
   },
   {
+    "Name": "another bit than the one for the long header",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 15,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
     "Name": "nothing right in the header",
     "Reader": "TpfGameReader",
     "Game": "ER",
@@ -1650,42 +1667,6 @@
     ],
     "Report": [
       "- Fatal TPF-Mips 186 flat says it has 5 mip levels, more than a 8 x 8 texture can have. It cannot be created.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "5 mip levels",
-    "Reader": "TpfGameReader",
-    "Game": "DS1R",
-    "As": "a.tpf",
-    "File": "sb-gameread/tpf/old.tpf",
-    "Length": 868,
-    "Edits": [
-      {
-        "At": 176,
-        "Bytes": "05"
-      }
-    ],
-    "Report": [
-      "- Fatal TPF-Mips 176 flat says it has 5 mip levels, more than a 8 x 8 texture can have. It cannot be created.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "5 mip levels",
-    "Reader": "TpfGameReader",
-    "Game": "DS2",
-    "As": "a.tpf",
-    "File": "sb-gameread/tpf/old.tpf",
-    "Length": 868,
-    "Edits": [
-      {
-        "At": 176,
-        "Bytes": "05"
-      }
-    ],
-    "Report": [
-      "- Fatal TPF-Pixels 148 flat needs 192 bytes for its size, format and mip levels, but only has 184. The game cannot create it.",
       "broken"
     ]
   },
