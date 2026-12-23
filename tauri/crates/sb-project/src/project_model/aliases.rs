@@ -10,7 +10,7 @@ use sb_settings::Assets;
 use serde::{Deserialize, Deserializer, Serialize};
 use ts_rs::TS;
 
-use super::names::culture_key;
+use super::names::{culture_key, culture_order};
 use crate::vfs::{ProjectFiles, Text, VfsPath, Warning, WriteOptions};
 
 macro_rules! types {
@@ -85,7 +85,7 @@ pub struct Aliases(Arc<Lists>);
 
 #[derive(Default)]
 struct Lists {
-    by_type: BTreeMap<AliasType, List>,
+    by_type: BTreeMap<AliasType, Arc<List>>,
     protected: Vec<AliasType>,
 }
 
@@ -165,8 +165,17 @@ impl Aliases {
             }
         }
 
-        let by_type = lists.into_iter().map(|(alias_type, entries)| (alias_type, List::new(entries))).collect();
+        let by_type =
+            lists.into_iter().map(|(alias_type, entries)| (alias_type, Arc::new(List::new(entries)))).collect();
         (Self(Arc::new(Lists { by_type, protected })), warnings)
+    }
+
+    /// The same with another list of one type, as someone edited it. The other lists are shared.
+    #[must_use]
+    pub fn with(&self, alias_type: AliasType, entries: Vec<AliasEntry>) -> Self {
+        let mut by_type = self.0.by_type.clone();
+        by_type.insert(alias_type, Arc::new(List::new(entries)));
+        Self(Arc::new(Lists { by_type, protected: self.0.protected.clone() }))
     }
 
     /// In the order of the ids. Empty when the game has none of this type.
@@ -263,7 +272,10 @@ pub fn animation_sets(character: &str) -> Vec<String> {
 
 impl List {
     fn new(mut entries: Vec<AliasEntry>) -> Self {
-        entries.sort_by_cached_key(|entry| culture_key(&entry.id));
+        // An edited list mostly is in order, and asking costs a fraction of making tens of thousands of keys
+        if !entries.is_sorted_by(|a, b| culture_order(&a.id, &b.id).is_le()) {
+            entries.sort_by_cached_key(|entry| culture_key(&entry.id));
+        }
         let mut by_id = HashMap::with_capacity(entries.len());
         for (at, entry) in entries.iter().enumerate() {
             by_id.entry(to_lower_invariant(&entry.id)).or_insert(at);
@@ -300,4 +312,35 @@ fn keep_unreadable(files: &ProjectFiles, path: &VfsPath, data: &[u8]) -> Result<
     }
     // An older copy may be of a better file, so that is kept too
     files.write(&copy, data, &WriteOptions { prev: true, backup: false }).map_err(failed)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn one_list_is_replaced() {
+        let alias = |id: &str, name: &str| AliasEntry { id: id.into(), name: name.into(), ..AliasEntry::default() };
+        let ids = |aliases: &Aliases, of| aliases.list(of).iter().map(|entry| entry.id.clone()).collect::<Vec<_>>();
+        let old = Aliases(Arc::new(Lists { by_type: BTreeMap::new(), protected: vec![AliasType::Movies] }))
+            .with(AliasType::Parts, vec![alias("am_m_1000", "Vagabond")])
+            .with(AliasType::Characters, vec![alias("c2030", "Rennala")]);
+
+        let new =
+            old.with(AliasType::Characters, vec![alias("c4000", "Hound"), alias("C0000", ""), alias("c2030", "Queen")]);
+        assert_eq!(ids(&new, AliasType::Characters), ["C0000", "c2030", "c4000"], "in the order that loading gives");
+        assert_eq!(new.name(AliasType::Characters, "C2030"), Some("Queen"));
+        assert_eq!(new.name(AliasType::Characters, "c0000"), None);
+        assert_eq!(new.name(AliasType::Parts, "am_m_1000"), Some("Vagabond"));
+        assert!(new.is_protected(AliasType::Movies) && !new.is_protected(AliasType::Characters));
+        assert_eq!(
+            old.name(AliasType::Characters, "c2030"),
+            Some("Rennala"),
+            "someone else may still use the old ones"
+        );
+
+        let empty = new.with(AliasType::Characters, Vec::new());
+        assert!(empty.list(AliasType::Characters).is_empty());
+        assert_eq!(empty.name(AliasType::Characters, "c2030"), None);
+    }
 }
