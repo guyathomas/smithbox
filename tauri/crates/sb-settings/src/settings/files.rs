@@ -339,6 +339,10 @@ pub fn save_changed(shared: &Shared) -> Result<()> {
 
 fn save(files: &mut Files, shared: &Shared) -> Result<()> {
     let localization = shared.get::<Localization>();
+    // The colours became the user's own. Interface.json may hold older ones, also where these are those of the theme
+    if files.interface.replace && shared.get::<Theme>().name.is_empty() {
+        files.interface.complete = false;
+    }
     let keybinds = shared.get::<Keybinds>();
     [
         files.startup.save(shared.get(), &localization, Startup::to_object),
