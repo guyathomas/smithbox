@@ -55,10 +55,6 @@ value: number, };
  */
 export type AcPanel = { 
 /**
- * Only Armored Core VI has designs.
- */
-isAvailable: boolean, 
-/**
  * Whether `param/ac-assembly/load` has read them.
  */
 isLoaded: boolean, isUnsaved: boolean, 
@@ -177,6 +173,7 @@ row: number, id: string, };
 export const kinds = {
   'param/ac-assembly/load': 'task',
   'param/ac-assembly/save': 'task',
+  'param/ac-assembly/available': 'query',
   'param/ac-assembly/panel': 'query',
   'param/ac-assembly/create': 'edit',
   'param/ac-assembly/link': 'edit',
@@ -189,6 +186,7 @@ export const kinds = {
 
 declare module '$lib/api' {
   interface ProjectCommands {
+    'param/ac-assembly/available': { args: null; result: boolean }
     'param/ac-assembly/panel': { args: AcPanelOf; result: AcPanel }
     'param/ac-assembly/create': { args: CreateAcDesign; result: Changes }
     'param/ac-assembly/link': { args: LinkAcDesign; result: Changes | null }

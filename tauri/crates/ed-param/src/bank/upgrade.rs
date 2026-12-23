@@ -5,7 +5,6 @@ use std::sync::Arc;
 
 use indexmap::IndexMap;
 use sb_containers::DcxType;
-use sb_contract::list::SelectMode;
 use sb_contract::{AppError, DocId, Project, Result};
 use sb_edit::{DocKey, Edit, Replaced, UnsavedRule};
 use sb_io::encoding::to_lower_invariant;
@@ -14,7 +13,7 @@ use sb_params::Param;
 use super::doc::Origin;
 use super::files::{has_extension, stem, Kind, ParamFile};
 use super::{Bank, ParamBanks, ParamDoc, Which};
-use crate::edit_core::{Clipboard, ParamView, ParamViews, HISTORY};
+use crate::edit_core::{Clipboard, ParamViews, HISTORY};
 
 impl Bank {
     /// The params that are in its regulation, each with a copy that stays as it is. None for a game without one.
@@ -94,46 +93,9 @@ pub fn replace_regulation(project: &mut Project, params: IndexMap<String, Arc<Pa
     if !gone.is_empty() {
         let gone: Vec<_> = gone.into_iter().map(|(_, doc)| doc.id).collect();
         close(project, gone.iter().copied())?;
-        forget(project, &gone)?;
+        ParamViews::forget(project, &gone);
     }
     Ok(())
-}
-
-/// No view may lead to a param that is gone. One that does forgets what is selected, but for the param it shows. The others
-/// stay as they are.
-fn forget(project: &mut Project, gone: &[DocId]) -> Result<()> {
-    let Ok(views) = project.parts.get::<ParamViews>() else { return Ok(()) };
-    let leading = views.open_views().filter(|(_, view)| leads_to(view, gone));
-    let leading: Vec<_> = leading.map(|(number, _)| number).collect();
-    if leading.is_empty() {
-        return Ok(());
-    }
-    let banks = project.parts.get::<ParamBanks>()?;
-    let without = views.clone().moved(banks, banks);
-    for number in leading {
-        let new = without.get(number)?.clone();
-        ParamViews::update(project, number, |view| {
-            let old = std::mem::replace(view, new);
-            view.select(old.rows(), SelectMode::Replace, old.active_row());
-            view.set_compare_row(old.compare_row());
-        })?;
-    }
-    ParamViews::announce(project);
-    Ok(())
-}
-
-/// Whether a view shows one of these params, or did and Back goes there.
-fn leads_to(view: &ParamView, docs: &[DocId]) -> bool {
-    let mut view = view.clone();
-    loop {
-        if view.param().is_some_and(|param| docs.contains(&param)) {
-            return true;
-        }
-        if !view.can_go_back() {
-            return false;
-        }
-        view.back(|_| true);
-    }
 }
 
 /// All of them or none.

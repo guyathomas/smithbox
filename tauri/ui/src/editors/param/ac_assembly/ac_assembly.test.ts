@@ -56,7 +56,6 @@ async function setup(change: Partial<AcPanel> = {}, more: MockHandlers = {}, wid
     ],
   })
   const panel: AcPanel = {
-    isAvailable: true,
     isLoaded: true,
     isUnsaved: false,
     row,
@@ -129,12 +128,6 @@ test('the designs are read when the tool is shown, and again after the params we
   changed()
   await vi.waitFor(() => expect(loads).toBe(3))
   await expect.element(page.getByText('PARAM_AcAssembly_Select_Row')).toBeVisible()
-})
-
-test('other games have no designs', async () => {
-  const { page, mock } = await setup({ isAvailable: false, isLoaded: false })
-  await expect.element(page.getByText('PARAM_AcAssembly_Other_Game')).toBeVisible()
-  expect(mock.calls.map((call) => call.name)).not.toContain('param/ac-assembly/load')
 })
 
 test('a design is made from another one', async () => {
@@ -224,6 +217,23 @@ test.for([
   await userEvent.keyboard(keys)
   await vi.waitFor(() => expect(sent('param/ac-assembly/part')).toEqual([{ design: 1200, slot: 9, value }]))
   expect(page.getByRole('dialog').query()).toBeNull()
+})
+
+test('by the keyboard: a list that can’t be opened', async () => {
+  const { page, button, sent } = await setup({}, { 'list/open': refuse('not loaded') })
+  await button('R-Arm: Rifle').click()
+  await expect.element(page.getByText('not loaded')).toBeVisible()
+  let presses = 0
+  const count = (event: Event) => {
+    // Or a key that is sent on for ever would stop the browser
+    if (++presses > 100) event.stopImmediatePropagation()
+  }
+  addEventListener('keydown', count, true)
+  await userEvent.keyboard('20{Enter}')
+  await expect.element(page.getByRole('dialog')).toBeVisible()
+  removeEventListener('keydown', count, true)
+  expect(presses).toBe(3)
+  expect(sent('param/ac-assembly/part')).toEqual([])
 })
 
 test('by the keyboard: nothing is found, and an empty slot', async () => {

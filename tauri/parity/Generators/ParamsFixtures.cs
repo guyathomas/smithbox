@@ -180,8 +180,8 @@ public sealed class ParamsFixtures : IFixtureGenerator
             Int32 = Try(() => int.Parse(t)),
             UInt32 = Try(() => uint.Parse(t)),
             UInt64 = Try(() => ulong.Parse(t)),
-            Single = Try(() => BitConverter.SingleToUInt32Bits(NoSignedNaN(float.Parse(t, CultureInfo.InvariantCulture))).ToString("X8")),
-            Double = Try(() => BitConverter.DoubleToUInt64Bits(NoSignedNaN(double.Parse(t, CultureInfo.InvariantCulture))).ToString("X16"))
+            Single = Try(() => BitConverter.SingleToUInt32Bits(float.Parse(t, CultureInfo.InvariantCulture)).ToString("X8")),
+            Double = Try(() => BitConverter.DoubleToUInt64Bits(double.Parse(t, CultureInfo.InvariantCulture)).ToString("X16"))
         }));
 
         // A field name is allowed if \w matches all of it: the characters it does match, as ranges
@@ -198,10 +198,6 @@ public sealed class ParamsFixtures : IFixtureGenerator
         }
         fixtures.Bytes("word_characters.txt", Lines(ranges));
     }
-
-    private static float NoSignedNaN(float value) => float.IsNaN(value) ? BitConverter.UInt32BitsToSingle(0x7FC00000) : value;
-
-    private static double NoSignedNaN(double value) => double.IsNaN(value) ? BitConverter.UInt64BitsToDouble(0x7FF8000000000000) : value;
 
     // ---- ParamUtil ----
 
