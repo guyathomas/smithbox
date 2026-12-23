@@ -1,0 +1,122 @@
+{
+  "file": {
+    "version": 135,
+    "bank_id": 3237998215,
+    "in_bank_media": [],
+    "sounds": [
+      {
+        "id": 3,
+        "plugin_id": 6619138,
+        "stream_type": 0,
+        "source_id": 8,
+        "in_memory_size": 0,
+        "is_streamed": false,
+        "is_generated": true,
+        "plugin_name": "Silence (generated)"
+      },
+      {
+        "id": 4,
+        "plugin_id": 1179698,
+        "stream_type": 0,
+        "source_id": 9,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Plugin 0x00120032"
+      }
+    ],
+    "event_ids": [
+      5,
+      6
+    ],
+    "bank_names": {},
+    "hirc_body": 40
+  },
+  "hirc": {
+    "version": 135,
+    "nodes": {
+      "1": {
+        "kind": "MusicTrack",
+        "parent_id": 7,
+        "source_ids": [],
+        "children": []
+      },
+      "2": {
+        "kind": "MusicTrack",
+        "parent_id": 7,
+        "source_ids": [],
+        "children": []
+      },
+      "3": {
+        "kind": "Sound",
+        "parent_id": 131071,
+        "source_ids": [
+          8
+        ],
+        "children": []
+      },
+      "4": {
+        "kind": "Sound",
+        "parent_id": 7,
+        "source_ids": [
+          9
+        ],
+        "children": []
+      }
+    },
+    "actions": {},
+    "events": [
+      {
+        "id": 5,
+        "action_ids": [
+          1,
+          2
+        ],
+        "media": []
+      },
+      {
+        "id": 6,
+        "action_ids": [
+          1,
+          2
+        ],
+        "media": []
+      }
+    ],
+    "parse_errors": 0
+  },
+  "written": [
+    {
+      "size": 253,
+      "hash": 23525204,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 253,
+      "hash": 23525204,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 253,
+      "hash": 23525204,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 253,
+      "hash": 23525204,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "file": {
+    "version": 135,
+    "bank_id": 1,
+    "in_bank_media": [],
+    "sounds": [],
+    "event_ids": [],
+    "bank_names": {
+      "5": "caf?_\u0000b",
+      "6": ""
+    },
+    "hirc_body": null
+  },
+  "hirc": "none",
+  "written": [
+    {
+      "size": 91,
+      "hash": 3986568202,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 91,
+      "hash": 3986568202,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 91,
+      "hash": 3986568202,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 91,
+      "hash": 3986568202,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    }
+  ]
+}
