@@ -1018,8 +1018,10 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 name = "ed-param"
 version = "3.0.0"
 dependencies = [
+ "base64 0.22.1",
  "chrono",
  "fancy-regex",
+ "flate2",
  "icu_collator",
  "indexmap",
  "parking_lot",
@@ -1035,6 +1037,7 @@ dependencies = [
  "sb-settings",
  "serde",
  "serde_json",
+ "sha2",
  "thiserror 2.0.23",
  "tracing",
  "ts-rs",
@@ -1059,6 +1062,26 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.23",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
+name = "ed-tae"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-edit",
+ "sb-havok",
+ "sb-io",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
  "tracing",
  "ts-rs",
 ]
@@ -1709,6 +1732,7 @@ version = "3.0.0"
 dependencies = [
  "ed-param",
  "ed-project",
+ "ed-tae",
  "ed-text",
  "sb-contract",
  "sb-core",
@@ -3446,6 +3470,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-collision"
+version = "3.0.0"
+dependencies = [
+ "sb-assets",
+ "sb-containers",
+ "sb-havok",
+ "sb-hkgeom",
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-containers"
 version = "3.0.0"
 dependencies = [
@@ -3561,7 +3597,9 @@ version = "3.0.0"
 dependencies = [
  "indexmap",
  "regex",
+ "sb-containers",
  "sb-io",
+ "sb-scripts",
  "serde",
  "serde_json",
 ]
@@ -3619,7 +3657,9 @@ name = "sb-lua"
 version = "3.0.0"
 dependencies = [
  "sb-io",
+ "sb-scripts",
  "serde_json",
+ "thiserror 2.0.23",
 ]
 
 [[package]]

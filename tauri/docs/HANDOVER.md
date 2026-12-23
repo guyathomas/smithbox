@@ -68,6 +68,7 @@ measured. Do that before building on it (`renderer-presenter`).
 - TAE: when an animation's last event has no event group after it, its parameters are read too far. Some saved files can't
   be opened again, and some Demon's Souls files grow with every save (`TAE.cs`, `previousAnimNeedsParamGen`). Fixed in the
   Rust.
+- Time Act Editor: undoing the delete of a time act after a save loses it when another time act took its ID. Fixed in the Rust.
 - LUAINFO without goals and short LUAGNL with one name are written in a form that can't be read again. The Rust refuses.
 - Damaged compressed data is accepted without a message. The Rust does the same so far.
 - More, per format, in `formats/`.
