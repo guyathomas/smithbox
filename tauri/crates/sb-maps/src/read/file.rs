@@ -1,11 +1,12 @@
 use sb_containers::{dcx, DcxType, ReadOptions};
 use sb_contract::{AppError, ProjectType, Result};
 use sb_io::SoulsFile;
-use sb_msb::{ac6, bb, db_nt, des, ds1, ds2, ds3, er, nr, sdt, MissingReference, Msb, MsbEntry, MsbParam};
+use sb_msb::{ac6, bb, db_nt, des, ds1, ds2, ds3, er, nr, sdt};
+use sb_msb::{Entry, MissingReference, Msb, MsbEntry, MsbParam, Param};
 
 /// The map of any game (`IMsb`). [`Msb`] has what works for all of them.
 #[derive(Debug, Clone, PartialEq)]
-#[allow(non_camel_case_types, clippy::upper_case_acronyms, clippy::large_enum_variant)]
+#[allow(non_camel_case_types)]
 pub enum MapFile {
     DES(des::MapFile),
     /// Both versions of the first Dark Souls.
@@ -38,45 +39,80 @@ macro_rules! with_map {
         }
     };
 }
+pub(super) use with_map;
 
-/// Makes the variant of a game from an expression that has the type of its map.
-macro_rules! make_map {
-    ($game:expr, $value:expr) => {
-        match $game {
-            ProjectType::DES => MapFile::DES($value),
-            ProjectType::DS1 | ProjectType::DS1R => MapFile::DS1($value),
-            ProjectType::DS2 | ProjectType::DS2S => MapFile::DS2($value),
-            ProjectType::BB => MapFile::BB($value),
-            ProjectType::DS3 => MapFile::DS3($value),
-            ProjectType::SDT => MapFile::SDT($value),
-            ProjectType::ER => MapFile::ER($value),
-            ProjectType::NR => MapFile::NR($value),
-            ProjectType::AC6 => MapFile::AC6($value),
-            ProjectType::DB_NT => MapFile::DB_NT($value),
-            ProjectType::DB | ProjectType::Undefined => return Err(unsupported($game)),
+/// A map without the entries that the editor writes itself. All other fields are named, so that a new one can't be
+/// forgotten.
+macro_rules! without_entries {
+    ($game:ident, $msb:expr $(, poses: $poses:ident)? $(, keep: $($kept:ident),+)?) => {
+        $game::MapFile {
+            models: emptied(&$msb.models),
+            events: emptied(&$msb.events),
+            regions: emptied(&$msb.regions),
+            parts: emptied(&$msb.parts),
+            $($poses: emptied(&$msb.$poses),)?
+            $($($kept: $msb.$kept.clone(),)+)?
         }
     };
 }
 
-fn unsupported(game: ProjectType) -> AppError {
-    AppError::unsupported(format!("Maps of {game:?} can't be read"))
-}
-
 impl MapFile {
-    /// Whether the maps of a game can be read. Those of The Duskbloods can't yet, but for its network test.
+    /// Whether the maps of a game can be read. Those of The Duskbloods can't yet, only those of its network test.
     pub fn is_supported(game: ProjectType) -> bool {
         !matches!(game, ProjectType::DB | ProjectType::Undefined)
     }
 
     /// An empty map.
     pub fn new(game: ProjectType) -> Result<Self> {
-        Ok(make_map!(game, Default::default()))
+        Ok(match game {
+            ProjectType::DES => Self::DES(Default::default()),
+            ProjectType::DS1 | ProjectType::DS1R => Self::DS1(Default::default()),
+            ProjectType::DS2 | ProjectType::DS2S => Self::DS2(Default::default()),
+            ProjectType::BB => Self::BB(Default::default()),
+            ProjectType::DS3 => Self::DS3(Default::default()),
+            ProjectType::SDT => Self::SDT(Default::default()),
+            ProjectType::ER => Self::ER(Default::default()),
+            ProjectType::NR => Self::NR(Default::default()),
+            ProjectType::AC6 => Self::AC6(Default::default()),
+            ProjectType::DB_NT => Self::DB_NT(Default::default()),
+            ProjectType::DB | ProjectType::Undefined => {
+                return Err(AppError::unsupported(format!("Maps of {game:?} can't be read")));
+            }
+        })
+    }
+
+    /// The map to put the edited models, parts, regions and events into (`CreateForWrite`). What the editor doesn't
+    /// manage is carried over from the file as it was.
+    ///
+    /// The part poses of Dark Souls II and III are objects of the map in the editor, so they aren't in it either.
+    pub fn for_saving(original: &Self) -> Self {
+        // The C# forgets the format of a Dark Souls II map, the byte order of a Dark Souls map, the versions of params
+        // but for AC6, and the names of bones that no pose uses. The game may not read the map then
+        match original {
+            Self::DES(msb) => Self::DES(without_entries!(des, msb, keep: trees)),
+            Self::DS1(msb) => Self::DS1(without_entries!(ds1, msb, keep: big_endian)),
+            Self::DS2(msb) => {
+                Self::DS2(without_entries!(ds2, msb, poses: part_poses, keep: format, routes, layers, bone_names))
+            }
+            Self::BB(msb) => Self::BB(without_entries!(bb, msb)),
+            Self::DS3(msb) => {
+                Self::DS3(without_entries!(ds3, msb, poses: parts_poses, keep: routes, layers, bone_names))
+            }
+            Self::SDT(msb) => Self::SDT(without_entries!(sdt, msb, keep: routes, layers, parts_poses, bone_names)),
+            Self::ER(msb) => Self::ER(without_entries!(er, msb, keep: routes, layers)),
+            Self::NR(msb) => Self::NR(without_entries!(nr, msb, keep: routes, layers)),
+            Self::AC6(msb) => Self::AC6(without_entries!(ac6, msb, keep: routes, layers)),
+            Self::DB_NT(msb) => Self::DB_NT(without_entries!(db_nt, msb, keep: routes, layers)),
+        }
     }
 
     /// Reads a map file, compressed or not.
     pub fn read(game: ProjectType, data: &[u8], options: &ReadOptions) -> Result<Self> {
+        // This comes first, so that a game without support is what the error says, and not its compression
+        let mut map = Self::new(game)?;
         let (data, _) = dcx::unwrap_dcx(data, options)?;
-        Ok(make_map!(game, SoulsFile::from_bytes_with(&data, options.ignore_asserts)?))
+        with_map!(&mut map, msb => *msb = SoulsFile::from_bytes_with(&data, options.ignore_asserts)?);
+        Ok(map)
     }
 
     /// The file without compression.
@@ -148,6 +184,10 @@ impl Msb for MapFile {
     fn missing_references(&self) -> sb_io::Result<Vec<MissingReference>> {
         with_map!(self, msb => msb.missing_references())
     }
+}
+
+fn emptied<E: Entry>(param: &Param<E>) -> Param<E> {
+    Param { version: param.version, entries: Vec::new() }
 }
 
 /// The entries of a param in their order.
