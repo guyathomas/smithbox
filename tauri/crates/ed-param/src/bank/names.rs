@@ -143,14 +143,19 @@ pub(super) fn paths(param: &str) -> Result<[VfsPath; 2]> {
 /// Writes the names of params that are about to be saved without them.
 ///
 /// `are_complete`: that the names were restored when the params were loaded, so that a row without a name has none.
-/// Otherwise the file may know the name, and keeps it.
+/// Otherwise the file may know the name, and keeps it. The names of rows that aren't there any more stay too, unlike in C#:
+/// the params are written after this, and when that fails and the user gives up, the rows are still in them.
 pub(super) fn write(files: &SaveFiles, params: &[(String, Arc<Param>)], are_complete: bool) -> Result<()> {
     let project = files.files().project();
     for (name, param) in params {
         let [path, copy] = paths(name)?;
         let old = project.try_read(&path)?;
-        let known = match old.as_deref().map(read_json::<RowNames>) {
-            Some(Ok(names)) => by_id(names),
+        let mut old_ids = Vec::new();
+        let mut known = match old.as_deref().map(read_json::<RowNames>) {
+            Some(Ok(names)) => {
+                old_ids = names.entries.iter().map(|entry| entry.id).collect();
+                by_id(names)
+            }
             Some(Err(_)) => {
                 let data = old.as_deref().unwrap_or_default();
                 if !data.is_empty() && !project.exists(&copy) {
@@ -173,6 +178,10 @@ pub(super) fn write(files: &SaveFiles, params: &[(String, Arc<Param>)], are_comp
                 name = known.get(&row.id).and_then(|known| known.get(names.len())).cloned().unwrap_or_default();
             }
             names.push(name);
+        }
+        for id in old_ids.into_iter().filter(|id| !places.contains_key(id)) {
+            let names = known.remove(&id).filter(|names| names.iter().any(|name| !name.is_empty()));
+            entries.extend(names.map(|names| RowNameEntry { id, entries: names }));
         }
         let text = json::to_string(&RowNames { name: name.clone(), entries }, Encoder::Relaxed)?;
         if old.as_deref() != Some(text.as_bytes()) {

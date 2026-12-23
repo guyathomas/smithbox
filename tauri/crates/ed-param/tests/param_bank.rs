@@ -921,3 +921,187 @@ fn what_only_the_loose_file_of_ds3_has_stays() {
     let kept = binder.files.iter().filter(|file| file.bytes == b"mine");
     assert_eq!(kept.count(), 2);
 }
+
+/// Takes the last rows out until there are `count`, or puts new ones behind them.
+fn set_row_count(world: &World, param: &str, count: usize) {
+    world.edit(|project| {
+        let new = project.ids(count as u32);
+        let doc = project.parts.get::<ParamBanks>()?.primary.get(param).unwrap();
+        let (id, old) = (doc.id, doc.rows().len());
+        let empty = DetachedRow { id: 0, name: None, data: vec![] };
+        let rows: Vec<_> = match count < old {
+            true => doc.rows()[count..].iter().map(|uid| (0, *uid, empty.clone())).collect(),
+            false => (old..count).zip(new).map(|(i, uid)| (i, uid, doc.param().new_row(i as i32, None))).collect(),
+        };
+        project.execute(HISTORY, Box::new(Toggle { rows: Rows(id, rows), are_in: count < old })).map(drop)
+    });
+}
+
+/// The files of the project without the copies.
+fn own_files(world: &World) -> BTreeMap<String, Vec<u8>> {
+    let is_own = |path: &str| path.starts_with("project/") && !path.contains("/.smithbox/");
+    world.files().into_iter().filter(|(path, _)| is_own(path)).collect()
+}
+
+#[test]
+fn a_param_that_could_not_be_loaded_again_is_refused() {
+    let check = |name: &str| {
+        let case = fixture(name);
+        let world = World::of(&case);
+        world.load().unwrap();
+        for param in case.edits.iter().map(|edit| &edit.param) {
+            if world.read(|_, banks| banks.primary.get(param).is_none()) {
+                continue;
+            }
+            let before = own_files(&world);
+            set_row_count(&world, param, 0);
+            let report = world.save();
+            let error = &report.failed[0].error;
+            assert_eq!((report.failed.len(), error.code), (1, ErrorCode::Refused), "{name}: {report:?}");
+            assert!(error.message.contains(param.as_str()) && error.message.contains("no rows"), "{error:?}");
+            assert!(own_files(&world) == before, "{name}: {param}");
+            assert_eq!(&world.unsaved(), std::slice::from_ref(param), "{name}");
+            world.edit(|project| project.undo(HISTORY).map(drop));
+
+            // A single row is found in another way when reading
+            set_row_count(&world, param, 1);
+            assert!(world.save().failed.is_empty(), "{name}");
+            let edited = world.read(|_, banks| loaded(banks));
+            world.load().unwrap();
+            assert_eq!(world.read(|_, banks| loaded(banks)), edited, "{name}: {param}");
+        }
+    };
+    let names = [
+        "des",
+        "ds1",
+        "ds1r",
+        "ds2_encrypted",
+        "ds2s_first_loose",
+        "ds2s_plain",
+        "ds3",
+        "ds3_first_loose",
+        "bb",
+        "sdt",
+        "er_project",
+        "ac6",
+        "nr",
+        "db",
+        "db_nt",
+    ];
+    std::thread::scope(|scope| {
+        names.chunks(4).for_each(|names| drop(scope.spawn(|| names.iter().for_each(|n| check(n)))))
+    });
+
+    let world = world_of("er_project", |_| ());
+    world.load().unwrap();
+    let before = own_files(&world);
+    set_row_count(&world, "SeActivationRangeParam", 65_536);
+    let report = world.save();
+    assert!(report.failed[0].error.message.contains("65536 rows, but a param can only have 65535"), "{report:?}");
+    assert!(own_files(&world) == before);
+    world.edit(|project| project.undo(HISTORY).map(drop));
+    set_row_count(&world, "SeActivationRangeParam", 65_535);
+    assert!(world.save().failed.is_empty());
+    world.load().unwrap();
+    let count = world.read(|_, banks| banks.primary.get("SeActivationRangeParam").unwrap().rows().len());
+    assert_eq!(count, 65_535);
+}
+
+#[test]
+fn names_of_rows_survive_a_deletion_that_is_not_saved() {
+    let world = world_of("er_stripped", |_| ());
+    world.load().unwrap();
+    world.change("SeActivationRangeParam");
+    assert!(world.save().failed.is_empty());
+    let saved = world.read(|_, banks| loaded(banks));
+    set_row_count(&world, "SeActivationRangeParam", 2);
+    hook(&world, |path| match path.ends_with("regulation.bin") {
+        true => Err(AppError::refused("in use")),
+        false => Ok(()),
+    });
+    assert_eq!(world.save().failed.len(), 1);
+    // The user gives up
+    world.load().unwrap();
+    assert_eq!(world.read(|_, banks| loaded(banks)), saved);
+}
+
+#[test]
+fn the_compression_of_a_regulation_can_be_chosen_again() {
+    for name in ["er_project", "ds3", "ac6", "nr"] {
+        let case = fixture(name);
+        let world = World::of(&case);
+        world.load().unwrap();
+        let file = if case.game == "DS3" { "project/Data0.bdt" } else { "project/regulation.bin" };
+        let steps = [
+            (ParamSaveCompressionType::None, DcxType::None),
+            (ParamSaveCompressionType::DCX_DFLT_10000_44_9, DcxType::DcxDflt10000_44_9),
+        ];
+        for (setting, expected) in steps {
+            world.set_settings(|settings| settings.ParamEditor_CompressionOverride = setting);
+            world.change(&case.edits[0].param);
+            assert!(world.save().failed.is_empty());
+            let (compression, is_encrypted, _) = content(&case.game, file, &bytes_of(&world, file));
+            assert_eq!((compression, is_encrypted), (expected, true), "{name}");
+            world.load().unwrap();
+        }
+    }
+}
+
+/// Which of two entries with the same name a game takes isn't known.
+#[test]
+fn copies_of_a_param_in_a_binder_are_kept_the_same() {
+    let world = world_of("er_project", |_| ());
+    let path = world.folder.join("project/regulation.bin");
+    let read = || sb_containers::decrypt_regulation(&fs::read(&path).unwrap(), Game::Er, &Default::default()).unwrap();
+    let (mut binder, compression) = read();
+    let index = binder.files.iter().position(|file| file.name.as_ref().unwrap().contains("SeActivation")).unwrap();
+    let original = binder.files[index].clone();
+    binder.files.push(original.clone());
+    binder.files.push(sb_containers::BinderFile { bytes: b"another".to_vec(), ..original.clone() });
+    // The first one can't be read, so that the second is loaded
+    binder.files[index].bytes = b"damaged".to_vec();
+    binder.files.push(original.clone());
+    fs::write(&path, sb_containers::encrypt_regulation(&binder, compression, Game::Er, None).unwrap()).unwrap();
+
+    world.load().unwrap();
+    world.change("SeActivationRangeParam");
+    assert!(world.save().failed.is_empty());
+    let saved = world.read(|_, banks| banks.primary.get("SeActivationRangeParam").unwrap().param().to_bytes().unwrap());
+    let all: Vec<_> = read().0.files.into_iter().filter(|file| file.name == original.name).map(|f| f.bytes).collect();
+    assert_eq!(all, [b"damaged".to_vec(), saved.clone(), b"another".to_vec(), saved]);
+}
+
+/// Dark Souls II, loose mode: a file that couldn't be read isn't replaced by the regulation's param until that is edited.
+#[test]
+fn a_loose_param_that_cannot_be_read_stays() {
+    const FILE: &str = "project/Param/MapStateActParam.param";
+    let world = world_of("ds2s_first_loose", |_| ());
+    fs::create_dir_all(world.folder.join("project/Param")).unwrap();
+    fs::write(world.folder.join(FILE), b"damaged").unwrap();
+    world.load().unwrap();
+    let count = world.read(|_, banks| banks.primary.docs().len());
+    world.change("EnemyParam");
+    assert!(world.save().failed.is_empty());
+    assert_eq!(bytes_of(&world, FILE), b"damaged");
+    let in_regulation = || {
+        let data = bytes_of(&world, "project/enc_regulation.bnd.dcx");
+        let (binder, _) = sb_containers::read_file::<Bnd4>(&data).unwrap();
+        let names = binder.files.into_iter().filter_map(|file| file.name).filter(|name| name.contains(".param"));
+        names.collect::<Vec<_>>()
+    };
+    let left = in_regulation();
+    assert!(
+        left.len() == 1 && left[0].contains("MapStateActParam"),
+        "what has a file of its own is taken out: {left:?}"
+    );
+    world.load().unwrap();
+    assert_eq!(world.read(|_, banks| banks.primary.docs().len()), count, "it is still in the regulation");
+
+    world.change("MapStateActParam");
+    let edited = world.read(|_, banks| loaded(banks));
+    assert!(world.save().failed.is_empty());
+    assert_eq!(bytes_of(&world, &format!("{FILE}.prev")), b"damaged");
+    assert!(in_regulation().is_empty());
+    world.load().unwrap();
+    assert_eq!(world.read(|_, banks| loaded(banks)), edited);
+}
