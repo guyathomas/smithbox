@@ -1,0 +1,140 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_DataTransfer_Invalid_Delimiter",
+      "Text": "A quote or a line break can't be the delimiter. Choose another character in the CSV settings."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Open_Quote",
+      "Text": "The quote that begins in line {0} is never closed. Nothing was imported."
+    },
+    {
+      "Key": "PARAM_DataTransfer_File_Without_Param",
+      "Text": "This project has no param for {0}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Read_File_FAIL",
+      "Text": "Failed to read {0}: {1}"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Write_FAIL",
+      "Text": "Failed to write {0}: {1}"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Not_Text",
+      "Text": "{0} isn't a text file in UTF-8. Save it as \"CSV UTF-8\" or as text in UTF-8."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Invalid_File_Name",
+      "Text": "A file can't be called \"{0}\"."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Other_Param",
+      "Text": "Another param is shown now, so its selected rows aren't those of this one."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Export_Rows_Before",
+      "Text": "Rows in it that weren't asked for: {0}. They have the same ID as one behind them, which an import can only find with them."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Exported_Files",
+      "Text": "Wrote {0} files to {1}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Imported_Files",
+      "Text": "Imported {0} files."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Second_File",
+      "Text": "Another file is for {0} too, so this one was left out."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Lines_Repeated",
+      "Text": "Lines for a row that another line is for too: {0}. The last one counts."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Lines_Skipped",
+      "Text": "Lines that were left out because they aren't complete or valid: {0}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Rows_Ignored",
+      "Text": "Lines that were left out because their row is there already: {0}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Rows_Missing",
+      "Text": "Lines that were left out because the param doesn't have their row: {0}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Field_Twice",
+      "Text": "The CSV has the field {0} twice. Nothing was imported."
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Known_Field",
+      "Text": "The CSV has no field of {0}. Nothing was imported."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Unknown_Fields",
+      "Text": "{0} doesn't have these fields of the CSV, so they were left out: {1}"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Number_Range",
+      "Text": "It can be a whole number from {0} to {1}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Text_Too_Long",
+      "Text": "The text is too long, or has characters that the field can't hold."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Error_In_Line",
+      "Text": "Line {0}: {1} Nothing was imported."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Other_Delimiter",
+      "Text": "Its delimiter seems to be {0}, but the CSV settings have {1}."
+    },
+    {
+      "Key": "PARAM_RowNames_Step_Import",
+      "Text": "Import Row Names"
+    },
+    {
+      "Key": "PARAM_RowNames_Step_Export",
+      "Text": "Export Row Names"
+    },
+    {
+      "Key": "PARAM_RowNames_Step_Edit",
+      "Text": "Edit Row Names"
+    },
+    {
+      "Key": "PARAM_RowNames_Changed",
+      "Text": "Changed {0} names."
+    },
+    {
+      "Key": "PARAM_RowNames_Changed_In_Param",
+      "Text": "Changed {0} names in {1}."
+    },
+    {
+      "Key": "PARAM_RowNames_Changed_In_Params",
+      "Text": "Changed {0} names in {1} params."
+    },
+    {
+      "Key": "PARAM_RowNames_Names_Lost",
+      "Text": "Rows that have no name now, because the file has none for them: {0}."
+    },
+    {
+      "Key": "PARAM_RowNames_Missing_IDs",
+      "Text": "IDs that the param doesn't have: {0}."
+    },
+    {
+      "Key": "PARAM_RowNames_Shifted_Lines",
+      "Text": "Lines whose ID isn't that of the row in their place: {0}. Their names may belong to other rows; undo the import if they do."
+    },
+    {
+      "Key": "PARAM_RowNames_Without_Alias",
+      "Text": "Rows whose value has no alias: {0}."
+    },
+    {
+      "Key": "PARAM_RowNames_No_Aliases",
+      "Text": "The values of {0} have no aliases."
+    }
+  ]
+}
