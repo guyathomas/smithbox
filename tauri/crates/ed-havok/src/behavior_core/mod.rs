@@ -25,6 +25,7 @@ pub(crate) use bindings::same;
 pub use bindings::PathProblem;
 pub use bookmarks::{Bookmark, Bookmarks};
 pub use change_index::{load_changes, ChangeIndex, FileChanges};
+pub(crate) use copier::for_registry;
 pub use copier::Copier;
 pub use diff::{BehaviorChange, ChangeStatus, FieldChange, FieldText, Revert, Subject};
 pub use events::{EventUse, EventUseKind};

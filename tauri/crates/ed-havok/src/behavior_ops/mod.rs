@@ -7,18 +7,21 @@
 mod animations;
 mod binding;
 mod character;
+mod cross_file;
 mod deletion;
 mod duplicate;
 mod edit;
 mod events;
 mod modifiers;
 mod name_deletion;
+mod paste;
 mod placement;
 mod states;
 mod variables;
 
 pub use binding::BindableMember;
 pub use character::open_character_file;
+pub use cross_file::{GeneratorSnapshot, PastePlan, Pasted};
 pub use deletion::{DeletedPlace, GeneratorDeletion, Note};
 pub use duplicate::{Duplicate, NewAction};
 pub use edit::{BehaviorEdit, Context, Operation};

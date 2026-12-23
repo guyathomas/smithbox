@@ -3,13 +3,11 @@ use std::fmt;
 use std::sync::Arc;
 
 use sb_contract::Result;
-use sb_havok::profile::HavokSdk;
-use sb_havok::reflection::Type;
-use sb_havok::{ObjectId, Record, Value};
+use sb_havok::{HavokProfile, ObjectId, Record, Value};
 use sb_io::Vector4;
 
 use super::edit::{is_blank, Operation};
-use crate::behavior_core::Behavior;
+use crate::behavior_core::{for_registry, Behavior};
 use crate::doc_model::{IndexRole, Place};
 
 /// What kind a variable is of (`hkbVariableInfo::VariableType`). It is written as C# and Havok write it: `VARIABLE_TYPE_REAL`.
@@ -92,11 +90,11 @@ impl fmt::Display for VariableType {
 
 /// A variable with its data, to paste into any file of the same version of Havok (`HavokVariableSnapshot`). It has nothing of the
 /// file that it was made of.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct VariableSnapshot {
     pub name: Arc<str>,
     pub ty: VariableType,
-    sdk: HavokSdk,
+    profile: &'static HavokProfile,
     parts: Parts,
     /// What a pointer leads to, itself first. They refer to each other by their index here.
     objects: Vec<Record>,
@@ -147,7 +145,7 @@ impl Behavior<'_> {
             Some(Value::Pointer(Some(object))) => self.with_all_below(std::mem::replace(object, ObjectId(0))),
             _ => Vec::new(),
         };
-        Some(VariableSnapshot { name, ty: self.variable_type(index)?, sdk: self.document.profile.sdk, parts, objects })
+        Some(VariableSnapshot { name, ty: self.variable_type(index)?, profile: self.document.profile, parts, objects })
     }
 
     /// The value of a vector, quaternion or pointer variable, in the list that such values are in. `None` for other variables.
@@ -253,11 +251,24 @@ impl Operation<'_> {
     /// number.
     pub fn paste_variable(&mut self, variable: &VariableSnapshot) -> Result<i32> {
         let lists = self.variable_lists()?;
-        if variable.sdk != self.behavior.document.profile.sdk || !self.can_have(&variable.objects) {
-            return Err(self.refuse("HAVOK_BehaviorActions_Error_Paste_Version", &[]));
+        let profile = self.behavior.document.profile;
+        let other_version = || self.refuse("HAVOK_BehaviorActions_Error_Paste_Version", &[]);
+        if variable.profile.sdk != profile.sdk {
+            return Err(other_version());
         }
-        let mut parts = variable.parts.clone();
-        let copies: Vec<_> = variable.objects.iter().map(|object| self.draft.add(object.clone())).collect();
+        // Games with one version of Havok can have classes and fields of their own
+        let ours = |record: &Record| {
+            for_registry(record, variable.profile.registry(), profile.registry()).map_err(|_| other_version())
+        };
+        let objects = variable.objects.iter().map(ours).collect::<Result<Vec<_>>>()?;
+        let Parts { info, word, bounds, value } = &variable.parts;
+        let mut parts = Parts {
+            info: ours(info)?,
+            word: ours(word)?,
+            bounds: bounds.as_ref().map(ours).transpose()?,
+            value: value.clone(),
+        };
+        let copies: Vec<_> = objects.into_iter().map(|object| self.draft.add(object)).collect();
         let lead = |id: &mut ObjectId| *id = copies.get(id.0 as usize).copied().unwrap_or(*id);
         for copy in &copies {
             if let Some(copy) = self.draft.new_mut(&(*copy).into()) {
@@ -269,20 +280,6 @@ impl Operation<'_> {
         }
         let name = unique_name(&variable.name, |name| self.behavior.find_variable(name).is_some());
         self.insert_variable(&lists, name, variable.ty, parts)
-    }
-
-    /// Whether the classes of some objects are the same in this file. Games with one version of Havok can have fields of their own.
-    fn can_have(&self, objects: &[Record]) -> bool {
-        let registry = self.behavior.document.objects.registry();
-        let names = |ty: Type<'static>| ty.fields().iter().map(|field| &field.name);
-        let mut is_same = true;
-        for object in objects {
-            object.visit(&mut |record| {
-                let ty = registry.get(&record.ty().identity);
-                is_same &= ty.is_some_and(|ty| names(ty).eq(names(record.ty())));
-            });
-        }
-        is_same
     }
 
     fn insert_variable(

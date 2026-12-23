@@ -4,7 +4,7 @@ use super::symbols::Behavior;
 use crate::doc_model::IndexRole;
 
 /// A list of names that numbers in a behavior file stand for.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Default)]
 pub struct Names<'a>(&'a [Value]);
 
 impl<'a> Names<'a> {

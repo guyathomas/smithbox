@@ -576,10 +576,15 @@ fn a_copy_fits_only_the_same_classes() {
     let mut nightreign = nightreign();
     let clip = holding("hkbClipGenerator", "a000_003000");
     assert_eq!(nightreign.run(|op| op.paste_variable(&clip)).unwrap(), 0);
-    // The selectors of Nightreign have another field
+    // The selectors of Nightreign have another field, which gets its default value
     let selector = holding("CustomManualSelectorGenerator", "Attack3000_CMSG");
-    let error = nightreign.run(|op| op.paste_variable(&selector)).unwrap_err();
-    assert_eq!(error.message, version);
+    let mut another = self::nightreign();
+    assert_eq!(another.run(|op| op.paste_variable(&selector)).unwrap(), 0);
+    let copy = another.with(|behavior| behavior.listed_value(0)?.target(another.document())).unwrap();
+    let copy = copy.record(another.document()).unwrap();
+    assert_eq!(&*copy.ty().data().identity, "CustomManualSelectorGenerator");
+    let data = another.document().write().unwrap();
+    HavokDocument::read(&data, &profile::NR, None).unwrap();
 
     // C# can't paste one whose value isn't there
     let mut wrong = document.clone();

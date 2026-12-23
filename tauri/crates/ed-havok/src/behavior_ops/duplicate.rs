@@ -119,7 +119,7 @@ impl Operation<'_> {
                 };
                 let parts = AnimationName { category: new.category.unwrap_or(parts.category), ..parts };
                 let clip_copy = copier.copy_of(clip).ok_or_else(gone)?;
-                self.play(&clip_copy, clip, &parts.with_id(animation), parts.category)?;
+                self.play(&clip_copy, &parts.with_id(animation), parts.category)?;
             }
         }
 
