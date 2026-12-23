@@ -64,8 +64,9 @@ Times are frames, as numbers that may have a fraction. `types.ts` says what each
   `onpick`. Everything else (4 px until a press is a drag, Escape, what a click on a selected item does) is the same in all
   editors, on purpose.
 - **Keys.** The timeline takes only the keys that `actions` and `nudge` have something for, and only while it has the focus; during
-  a drag no shortcut acts. Delete, copy, undo and the like are the editor's shortcuts. The arrows move the selection when `nudge`
-  gives an item, and step otherwise.
+  a drag with the mouse no shortcut acts. Delete, copy, undo and the like are the editor's shortcuts. The arrows move the selection
+  when `nudge` gives an item, and step otherwise. A held arrow is one edit, which ends when it comes up, when another key goes
+  down (that key acts after it), or when something else gets the keyboard or is shown. Only Escape takes it back.
 - **The view belongs to the timeline**: each `viewKey` has its own zoom and place for as long as the component is there. It follows
   the playhead only while `playing`. When the user goes elsewhere it stops following until the playhead is in sight again or
   plays anew. After going to something from elsewhere (a search hit, a seek while paused) call `reveal({ row, from, to })`. During a
