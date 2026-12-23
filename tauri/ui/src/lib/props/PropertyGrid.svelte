@@ -2,6 +2,7 @@
      A field gives its edit to the objects it had when the edit began, whatever is selected by then. -->
 <script lang="ts">
   import { untrack } from 'svelte'
+  import { SvelteSet } from 'svelte/reactivity'
   import {
     ApiError,
     onEvent,
@@ -15,6 +16,7 @@
     type Target,
     type Task,
   } from '$lib/api'
+  import { kindOf } from '$lib/api/send'
   import {
     ContextMenu,
     EmptyState,
@@ -81,7 +83,8 @@
   const api = useProject()
   const grid = new GridEdits(api, () => onnavigate)
 
-  const isLink = ({ kind }: Decoration) => ['Label', 'Reference', 'Menu', 'Pick', 'Search'].includes(kind)
+  const isLink = ({ kind }: Decoration) =>
+    ['Label', 'Reference', 'IsReference', 'Menu', 'Pick', 'Search'].includes(kind)
 
   // As text, because a panel often makes a new object with the same content
   const asked = $derived(target?.objects.length ? JSON.stringify({ target, open }) : undefined)
@@ -210,7 +213,9 @@
     if (at === 0) {
       if (cell?.conflict) return 'conflict'
       if (cell?.differs) return background ? 'modified-back' : 'modified'
-      return row.decorations.some((decoration) => decoration.kind === 'Reference') ? 'reference' : undefined
+      return row.decorations.some(({ kind }) => kind === 'Reference' || kind === 'IsReference')
+        ? 'reference'
+        : undefined
     }
     if (kind !== 'Compared' && row.cells[0]?.conflict) return 'other-conflict'
     if (!cell?.differs) return 'other'
@@ -243,6 +248,25 @@
       if (ApiError.from(error).code !== 'Cancelled') throw error
     } finally {
       if (searching === task) searching = undefined
+    }
+  }
+
+  /** What the tasks of menu entries were started with, until they end. */
+  const running = new SvelteSet<string>()
+  const startedWith = (command: string, args: unknown) => JSON.stringify([command, args])
+
+  /** Runs what an entry of the menu names. The editor that made the entry knows that the arguments fit. */
+  async function act(command: string, args: unknown) {
+    if (kindOf(command) !== 'task') return api.call(command as never, args as never)
+    const key = startedWith(command, args)
+    if (running.has(key)) return
+    running.add(key)
+    try {
+      await api.startTask(command as never, args as never).done
+    } catch (error) {
+      if (ApiError.from(error).code !== 'Cancelled') throw error
+    } finally {
+      running.delete(key)
     }
   }
 
@@ -291,9 +315,8 @@
       }
       if (kind === 'Action') {
         const { label, tip, command, args } = decoration
-        // The editor that made it knows that they fit
-        const run = () => api.call(command as never, args as never)
-        return [{ label, tip, onselect: () => void grid.attempt(here, run) }]
+        const onselect = () => void grid.attempt(here, () => act(command, args))
+        return [{ label, tip, disabled: running.has(startedWith(command, args)), onselect }]
       }
       if (kind === 'Pick' && !row.readOnly) {
         const { label } = decoration

@@ -11,6 +11,7 @@ export const settingKeys = [
   'ParamEditor_Field_List_Display_Modified_Field_Bg',
   'ParamEditor_Field_List_Enable_Field_Layouts',
   'ParamEditor_Field_List_Pinned_Stay_Visible',
+  'ParamEditor_Field_Context_Display_Field_Value_Distribution',
   'Param_ShowVanillaColumn',
   'Param_ShowAuxColumn',
 ] as const satisfies readonly (keyof Settings)[]
@@ -84,6 +85,8 @@ export interface FieldActions {
   reset: (path: string) => void
   compare: (path: string | null) => void
   searchRows: (text: string) => void
+  /** Shows how often each value is there. Left out when the settings hide it. */
+  count?: (field: string) => void
 }
 
 /** What the menu of a field has above the entries of every grid. */
@@ -117,60 +120,64 @@ export function fieldMenu(row: PropertyRow, panel: FieldsPanel, act: FieldAction
           ],
     },
   ]
-  if (isField) {
-    items.push(
-      {
-        label: t('PARAM_FieldWindow_Context_Value_Header'),
-        items: [
+  const { count } = act
+  const ofValue: MenuItem[] = [
+    ...(isField
+      ? [
           {
             label: t('PARAM_FieldWindow_Context_Action_Reset_to_Vanilla_Count', panel.resettable),
             disabled: panel.resettable === 0,
             onselect: () => act.reset(row.path),
           },
-        ],
-      },
-      {
-        label: t('PARAM_FieldWindow_Context_Pin_Header'),
-        items: [
-          pin < 0
-            ? {
-                label: t('PARAM_FieldWindow_Context_Action_Pin'),
-                onselect: () => act.pin({ kind: 'Pin', field: name }),
-              }
-            : {
-                label: t('PARAM_FieldWindow_Context_Action_Unpin'),
-                onselect: () => act.pin({ kind: 'Unpin', field: name }),
+        ]
+      : []),
+    ...(count
+      ? [{ label: t('PARAM_FieldWindow_Context_Action_View_Value_Distribution'), onselect: () => count(name) }]
+      : []),
+  ]
+  if (ofValue.length) items.push({ label: t('PARAM_FieldWindow_Context_Value_Header'), items: ofValue })
+  if (isField) {
+    items.push({
+      label: t('PARAM_FieldWindow_Context_Pin_Header'),
+      items: [
+        pin < 0
+          ? {
+              label: t('PARAM_FieldWindow_Context_Action_Pin'),
+              onselect: () => act.pin({ kind: 'Pin', field: name }),
+            }
+          : {
+              label: t('PARAM_FieldWindow_Context_Action_Unpin'),
+              onselect: () => act.pin({ kind: 'Unpin', field: name }),
+            },
+        ...(pin > 0
+          ? [
+              {
+                label: t('PARAM_FieldWindow_Context_Action_Pin_Up'),
+                onselect: () => act.pin({ kind: 'Up', field: name }),
               },
-          ...(pin > 0
-            ? [
-                {
-                  label: t('PARAM_FieldWindow_Context_Action_Pin_Up'),
-                  onselect: () => act.pin({ kind: 'Up', field: name }),
-                },
-              ]
-            : []),
-          ...(pin >= 0 && pin < panel.pins.length - 1
-            ? [
-                {
-                  label: t('PARAM_FieldWindow_Context_Action_Pin_Down'),
-                  onselect: () => act.pin({ kind: 'Down', field: name }),
-                },
-              ]
-            : []),
-          {
-            label: t('PARAM_FieldWindow_Context_Action_Unpin_All'),
-            tip: t('PARAM_FieldWindow_Context_Action_Unpin_All_TT'),
-            disabled: !panel.pins.length,
-            onselect: () => act.pin({ kind: 'Clear' }),
-          },
-          {
-            label: t('PARAM_FieldWindow_Context_Action_Unpin_All_Params'),
-            tip: t('PARAM_FieldWindow_Context_Action_Unpin_All_Params_TT'),
-            onselect: () => act.pin({ kind: 'ClearAll' }),
-          },
-        ],
-      },
-    )
+            ]
+          : []),
+        ...(pin >= 0 && pin < panel.pins.length - 1
+          ? [
+              {
+                label: t('PARAM_FieldWindow_Context_Action_Pin_Down'),
+                onselect: () => act.pin({ kind: 'Down', field: name }),
+              },
+            ]
+          : []),
+        {
+          label: t('PARAM_FieldWindow_Context_Action_Unpin_All'),
+          tip: t('PARAM_FieldWindow_Context_Action_Unpin_All_TT'),
+          disabled: !panel.pins.length,
+          onselect: () => act.pin({ kind: 'Clear' }),
+        },
+        {
+          label: t('PARAM_FieldWindow_Context_Action_Unpin_All_Params'),
+          tip: t('PARAM_FieldWindow_Context_Action_Unpin_All_Params_TT'),
+          onselect: () => act.pin({ kind: 'ClearAll' }),
+        },
+      ],
+    })
   }
   items.push({
     label: t('PARAM_FieldWindow_Context_Comparison_Header'),

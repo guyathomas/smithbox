@@ -17,6 +17,7 @@ use super::{parsed, pins_changed};
 use crate::assets::ParamAssets;
 use crate::bank::{ParamBanks, ParamDoc};
 use crate::edit_core::{format_field, InputRules, ParamView, ParamViews, ReorderRows, HISTORY};
+use crate::references::RowTexts;
 use crate::search_engine::RowSearch;
 use crate::ui_fields::fields::Fields;
 
@@ -100,6 +101,7 @@ fn panel(project: &Project, args: Of) -> Result<RowsPanel> {
     };
     let Some(doc) = shown(project, view)? else { return Ok(panel) };
     let (found, error) = found(project, args.view, doc, view.row_search())?;
+    panel.docs.extend(searched(project, doc, view.row_search()));
     panel.param = Some(doc.id);
     panel.param_name = doc.name.clone();
     panel.search = view.row_search().to_owned();
@@ -117,6 +119,14 @@ fn panel(project: &Project, args: Of) -> Result<RowsPanel> {
     panel.pins = pinned(project, doc)?.iter().filter_map(ids).collect();
     panel.has_pins = app_host::descriptor(project)?.pinned_rows.values().any(|pins| !pins.is_empty());
     Ok(panel)
+}
+
+/// The texts that a search for rows looks in.
+fn searched(project: &Project, doc: &ParamDoc, search: &str) -> Vec<DocId> {
+    match search {
+        "" => Vec::new(),
+        _ => RowTexts::searched(project, &doc.name).docs().collect(),
+    }
 }
 
 /// The param whose rows a view shows.
@@ -310,8 +320,8 @@ fn step(project: &mut Project, args: StepRows) -> Result<Option<Changes>> {
     action.map(|action| project.execute(HISTORY, Box::new(action))).transpose()
 }
 
-/// The arguments of the list `param/rows`. The cells of a row are its ID, its name and the value of the field to compare,
-/// when there is one.
+/// The arguments of the list `param/rows`. The cells of a row are its ID, its name, the value of the field to compare, and
+/// the game's text for the row. The last two are empty or missing when there are none.
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(default)]
 struct ListArgs {
@@ -337,7 +347,10 @@ impl ListSource for RowList {
                 pins
             }
         };
-        Ok(ListContent { rows, docs: vec![doc.id] })
+        let mut docs = vec![doc.id];
+        docs.extend(RowTexts::shown(project, &doc.name).docs());
+        docs.extend(searched(project, doc, &args.search));
+        Ok(ListContent { rows, docs })
     }
 
     fn rows(&self, project: &Project, args: &Json, ids: &[u32]) -> Result<Vec<ListRow>> {
@@ -354,6 +367,7 @@ impl ListSource for RowList {
             true => compared(project, doc, view, &settings, &words)?,
             false => None,
         };
+        let texts = RowTexts::shown(project, &doc.name);
         let row = |id: &u32| {
             let Some(index) = doc.index(*id) else { return ListRow::gone(*id) };
             let row = &doc.param().rows()[index];
@@ -362,6 +376,10 @@ impl ListSource for RowList {
                 let rules = InputRules::of(&settings, fields.meta(*column));
                 let value = doc.param().value(index, &doc.param().columns()[*column]);
                 cells.push(value.map(|value| format_field(&value, rules)).unwrap_or_default());
+            }
+            if let Some(text) = texts.text(row.id) {
+                cells.resize(3, String::new());
+                cells.push(text.to_owned());
             }
             ListRow {
                 vanilla: banks.status(*id),

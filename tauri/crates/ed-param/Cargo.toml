@@ -20,6 +20,7 @@ sb-containers.workspace = true
 sb-fields.workspace = true
 sb-io.workspace = true
 sb-params.workspace = true
+ed-text.workspace = true
 chrono.workspace = true
 fancy-regex.workspace = true
 icu_collator.workspace = true
@@ -31,3 +32,6 @@ serde_json.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
+
+[dev-dependencies]
+sb-scripts.workspace = true

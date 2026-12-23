@@ -927,6 +927,7 @@ name = "ed-param"
 version = "3.0.0"
 dependencies = [
  "chrono",
+ "ed-text",
  "fancy-regex",
  "icu_collator",
  "indexmap",
@@ -940,6 +941,7 @@ dependencies = [
  "sb-io",
  "sb-params",
  "sb-project",
+ "sb-scripts",
  "sb-settings",
  "serde",
  "serde_json",
