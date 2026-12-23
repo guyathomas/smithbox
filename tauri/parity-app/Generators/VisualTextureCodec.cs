@@ -72,10 +72,10 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         var topics = new (string, Action<Topic>)[]
         {
             ("facts", Facts), ("read", Read), ("damaged", Damaged), ("write", Write), ("convert", Conversions),
-            ("compress", Compressions), ("scale", Scaling), ("decode", Decoding), ("encode", Encoding_),
-            ("patch", Patches), ("grow", Growing), ("resample", Resampling), ("images", ImageFiles), ("info", Info),
-            ("blocks", Blocks), ("encode_large", LargeEncoding), ("patch_large", LargePatches),
-            ("grow_large", LargeGrowing)
+            ("compress", Compressions), ("contrasts", Contrasts), ("scale", Scaling), ("decode", Decoding),
+            ("encode", Encoding_), ("patch", Patches), ("grow", Growing), ("resample", Resampling),
+            ("images", ImageFiles), ("info", Info), ("blocks", Blocks), ("encode_large", LargeEncoding),
+            ("patch_large", LargePatches), ("grow_large", LargeGrowing)
         };
         foreach (var (name, make) in topics)
         {
@@ -511,6 +511,68 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         PixelCase(topic, 27, 4, 4, Noise(64), [71],
             (source, target) => DirectXTex.Compress(source, 71, TexCompressFlags.Parallel, 0.5f, target));
         PixelCase(topic, 70, 4, 4, Noise(8), [Bytes], (source, target) => DirectXTex.Decompress(source, Bytes, target));
+    }
+
+    /// <summary>
+    /// Blocks with little and with much contrast: new format, old format, seed, digests of every 512 blocks. The test
+    /// makes the pixels from the seed.
+    /// </summary>
+    private void Contrasts(Topic topic)
+    {
+        const int digests = 8;
+        foreach (var format in new[] { 71, 74, 77, 80, 81, 83, 84 })
+        {
+            // 8 bits a channel, 16 bits, and 16 bits with a sign
+            foreach (var from in new[] { Bytes, 11, 13 })
+            {
+                var seed = (ulong)(format * 100 + from);
+                var channels = ContrastingPixels(seed, 512 * digests);
+                var pixels = from == Bytes ? channels.Select(value => (byte)(value >> 8)).ToArray()
+                    : MemoryMarshal.AsBytes(channels.AsSpan());
+                using var source = new Scratch(from, 4, 512 * digests * 4, pixels);
+                using var target = new Scratch();
+                DirectXTex.Compress(source.Image, format, TexCompressFlags.Parallel, 0.5f, &target.Get()->Value)
+                    .ThrowIf();
+                var blocks = target.Bytes();
+                topic.Case([format, from, seed,
+                    .. blocks.Chunk(blocks.Length / digests).Select(chunk => (object)$"{Digest(chunk):x16}")]);
+            }
+        }
+    }
+
+    /// <summary>Blocks of two colours, with noise of 0 to 15 bits in each channel. In some, red or alpha of one colour
+    /// is at an end of its range.</summary>
+    private static ushort[] ContrastingPixels(ulong state, int blocks)
+    {
+        var pixels = new ushort[blocks * 64];
+        for (var i = 0; i < pixels.Length; i += 64)
+        {
+            var first = SplitMix64(ref state);
+            var second = SplitMix64(ref state);
+            var kind = SplitMix64(ref state);
+            first = (kind >> 32 & 7) switch
+            {
+                0 => first & 0x0000_FFFF_FFFF_FFFF,
+                1 => first | 0xFFFF_0000_0000_0000,
+                2 => first & 0xFFFF_FFFF_FFFF_0000,
+                3 => first | 0x0000_0000_0000_FFFF,
+                4 => first & 0xFFFF_FFFF_FFFF_0000 | 0x7FFF,
+                5 => first & 0xFFFF_FFFF_FFFF_0000 | 0x8000,
+                _ => first
+            };
+            for (var pixel = 0; pixel < 16; pixel++)
+            {
+                var noise = SplitMix64(ref state);
+                var color = noise >> 62 == 0 && (kind >> 40 & 1) == 0 ? second : first;
+                for (var channel = 0; channel < 4; channel++)
+                {
+                    var bits = (int)(kind >> 4 * channel & 15);
+                    var value = (color >> 16 * channel & 0xFFFF) + (noise >> 15 * channel & (1u << bits) - 1);
+                    pixels[i + pixel * 4 + channel] = (ushort)Math.Min(value, 0xFFFF);
+                }
+            }
+        }
+        return pixels;
     }
 
     /// <summary>

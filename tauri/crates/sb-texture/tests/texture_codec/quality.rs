@@ -154,6 +154,12 @@ fn sky(x: f32, y: f32) -> Pixel {
     [0.2 + 0.3 * height + sun * 0.9, 0.35 + 0.25 * height + sun * 0.7, 0.8 - 0.2 * height + sun * 0.4, 1.0]
 }
 
+/// An evening sky, in which the colours of a block are only a few steps apart.
+fn dusk(x: f32, y: f32) -> Pixel {
+    let height = y / 64.0;
+    [0.9 + 0.1 * height + x / 4000.0, 0.6 + 0.06 * height, 0.4 - 0.03 * height, 1.0]
+}
+
 /// A photo with lights and deep shadows.
 fn lights(x: f32, y: f32) -> Pixel {
     let light = noise(x / 9.0, y / 9.0, 160, 2);
@@ -201,9 +207,11 @@ const IMAGES: [(&str, Picture, [f64; 2]); 12] = [
 /// For each image, the format it is encoded in and the highest root of the mean squared error, in steps from one
 /// half float to the next. DirectXTex's are behind.
 #[rustfmt::skip]
-const HDR_IMAGES: [(&str, Picture, DxgiFormat, f64); 6] = [
+const HDR_IMAGES: [(&str, Picture, DxgiFormat, f64); 8] = [
     ("sky", sky, BC6H, 13.7),                          // 16.8
     ("sky", sky, BC6H_SIGNED, 14.1),                   // 17.8
+    ("dusk", dusk, BC6H, 1.2),                         // 1.5
+    ("dusk", dusk, BC6H_SIGNED, 2.26),                 // 2.33
     ("lights", lights, BC6H, 48.0),                    // 58.6
     ("lights", lights, BC6H_SIGNED, 48.0),             // 60.7
     ("directions", directions, BC6H, 240.0),           // 266.1
@@ -328,7 +336,7 @@ fn the_same_is_encoded_everywhere() {
             pictures.iter().flat_map(|picture| compress(&draw(*picture), format).unwrap().into_pixels()).collect();
         digest(&blocks)
     };
-    let hdr = [sky, lights, directions];
+    let hdr = [sky, dusk, lights, directions];
     let digests = [encode(&IMAGES.map(|(_, picture, _)| picture), BC7), encode(&hdr, BC6H), encode(&hdr, BC6H_SIGNED)];
-    assert_eq!(digests, ["8447adc34d494989", "2fa5856fdeee835d", "259dc4f7095c4914"]);
+    assert_eq!(digests, ["8447adc34d494989", "779332c9086e9236", "3b370a1d9b1ed31d"]);
 }

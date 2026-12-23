@@ -48,8 +48,8 @@ cases, but for:
   resolution up to 74 at hard edges, on average 7, as ImageSharp repeats them and `image` interpolates. CMYK 1, YCCK 21.
   Bitmaps with 16 bits a pixel: 1.
 - **NaN** loses its payload bits.
-- **Encoded BC6H and BC7:** the bytes differ, the quality is at least as good. Headers, sizes, mipmaps before encoding, which
-  blocks a patch changes and everything about growing are the same.
+- **Encoded BC6H and BC7:** the bytes differ, the quality is better on average, though not in every block. Headers, sizes,
+  mipmaps before encoding, which blocks a patch changes and everything about growing are the same.
 
 ## C# bugs
 
@@ -90,8 +90,9 @@ Kept as it is: cells outside of the sheet but close to it still encode blocks of
 signed and unsigned included. The tests hold 4,096 of each mode by digest.
 
 **Encoding** has no bytes to match: the C# uses DirectXTex's shader on the graphics card, or its quick mode elsewhere. Here a
-line is fitted to the pixels of a block, in every mode and for the 4 most promising ways to divide it. The endpoints are
-improved twice for the indices found, and the best result is kept.
+line is fitted to the pixels of a block, in the modes that suit it and for the 4 most promising ways to divide it. The
+endpoints are improved twice for the indices found, and the best result is kept. BC6H also tries endpoints that are rounded
+away from each other, without which smooth skies would be worse than DirectXTex's.
 
 - Blocks of one colour are always exact, in BC6H too. DirectXTex is off by 1 in some.
 - Errors of alpha where it is 0 or 255 count 16 times as much. In a block that is opaque or clear throughout it is exact.
@@ -139,6 +140,7 @@ BC6H, root of the mean squared error in steps of a half float:
 | sky with sun | 16.7 | 13.8 | 17.2 | 14.2 |
 | photo | 12.1 | 11.8 | 12.5 | 12.2 |
 | lights | 67.3 | 53.9 | 68.7 | 54.2 |
+| evening sky, very smooth | 1.50 | 1.14 | 2.33 | 2.25 |
 | random | 1613 | 1295 | 1749 | 1299 |
 | positive and negative | 637 | 503 | 1221 | 953 |
 
@@ -161,6 +163,7 @@ a block is a third lower on average (geometric mean), and about one block in six
 
 - BC7 and BC6H took up to twice as long while others used the cores. On one core BC7 takes 13 to 17 s. Signed BC6H takes
   4,400 to compress and 74 to decode.
+- The times to compress and encode to BC6H were taken without the second way to round endpoints, which adds about 10%.
 - BC3 sRGB takes 473 to encode and 334 to patch. Mip levels alone take 28, in sRGB 148.
 - Writing and reading files: PNG 330 / 100, BMP 40 / 43, TGA 89 / 27, TIFF 17 / 33, JPEG 255 / 60, WEBP 106 / 164.
 

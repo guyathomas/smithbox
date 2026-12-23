@@ -145,10 +145,17 @@ impl Encoder {
         }
 
         for mode in MODES.iter().filter(|mode| mode.subsets == subsets) {
+            let step = (1 << (16 - mode.bits)) as f32;
             let mut lines = first_lines;
             let mut best_of_mode = f32::INFINITY;
             for _ in 0..=REFINEMENTS {
-                let Some(candidate) = self.round::<STEPS>(mode, shape, partition, &lines) else { break };
+                // Endpoints that lie close together can round to the same number, with nothing left between them.
+                // Rounding them away from each other helps then. With two subsets it isn't worth the time.
+                let [a, b] = &lines[0];
+                let close = subsets == 1 && (0..3).all(|c| (a[c] - b[c]).abs() < 16.0 * step);
+                let roundings: &[f32] = if close { &[0.0, 0.5 * step] } else { &[0.0] };
+                let rounded = roundings.iter().filter_map(|apart| self.round::<STEPS>(mode, shape, &lines, *apart));
+                let Some(candidate) = rounded.min_by(|a, b| a.error.total_cmp(&b.error)) else { break };
                 let (error, indices) = (candidate.error, candidate.indices);
                 if error < self.best.error {
                     self.best = candidate;
@@ -170,18 +177,28 @@ impl Encoder {
     }
 
     /// Rounds endpoints to what a mode can store and finds the best index of each pixel. None if they are too far apart
-    /// for the mode.
+    /// for the mode. The two of a subset are first moved away from each other by `apart` each.
     fn round<const STEPS: usize>(
         &self,
         mode: &'static Mode,
         shape: usize,
-        partition: Partition,
         lines: &[[[f32; 3]; 2]; 2],
+        apart: f32,
     ) -> Option<Candidate> {
+        let partition = Partition::new(mode.subsets, shape);
         let mut stored = [[0; 3]; 4];
-        for (i, point) in lines.as_flattened()[..2 * mode.subsets].iter().enumerate() {
+        let points = lines.as_flattened();
+        for (i, point) in points[..2 * mode.subsets].iter().enumerate() {
+            let other = points[i ^ 1];
             for c in 0..3 {
-                stored[i][c] = quantize(point[c], mode.bits, self.signed);
+                let away = if point[c] > other[c] {
+                    apart
+                } else if point[c] < other[c] {
+                    -apart
+                } else {
+                    0.0
+                };
+                stored[i][c] = quantize(point[c] + away, mode.bits, self.signed);
                 if mode.relative && i > 0 {
                     stored[i][c] -= stored[0][c];
                     let limit = 1 << (mode.other_bits[c] - 1);

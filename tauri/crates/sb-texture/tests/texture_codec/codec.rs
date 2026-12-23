@@ -1,6 +1,6 @@
 //! What comes from DirectXTex: formats, DDS files, conversion, block compression, scaling.
 
-use crate::common::{assert_bytes, assert_srgb_pixels, Case, Random, Topic, BYTES, BYTES_SRGB};
+use crate::common::{assert_bytes, assert_srgb_pixels, digest, Case, Random, Topic, BYTES, BYTES_SRGB};
 use sb_assets::tpf::DxgiFormat;
 use sb_texture::dds::{Dimension, HeaderStyle, Metadata, Texture};
 use sb_texture::{
@@ -156,6 +156,54 @@ fn blocks_match() {
             Ok(vec![if is_compressed(format) { compress(&image, format)? } else { decompress(&image, format)? }])
         };
         check_image(&case, run, |_| converted);
+    }
+}
+
+/// Blocks of two colours, with noise of 0 to 15 bits in each channel. In some, red or alpha of one colour is at an end
+/// of its range. The generator of the fixtures makes the same.
+fn contrasting_pixels(seed: u64, blocks: usize) -> Vec<u16> {
+    let mut random = Random(seed);
+    let mut pixels = Vec::with_capacity(blocks * 64);
+    for _ in 0..blocks {
+        let [mut first, second, kind] = [random.number(), random.number(), random.number()];
+        match kind >> 32 & 7 {
+            0 => first &= 0x0000_FFFF_FFFF_FFFF,
+            1 => first |= 0xFFFF_0000_0000_0000,
+            2 => first &= 0xFFFF_FFFF_FFFF_0000,
+            3 => first |= 0x0000_0000_0000_FFFF,
+            4 => first = first & 0xFFFF_FFFF_FFFF_0000 | 0x7FFF,
+            5 => first = first & 0xFFFF_FFFF_FFFF_0000 | 0x8000,
+            _ => {}
+        }
+        for _ in 0..16 {
+            let noise = random.number();
+            let color = if noise >> 62 == 0 && kind >> 40 & 1 == 0 { second } else { first };
+            for channel in 0..4 {
+                let bits = kind >> (4 * channel) & 15;
+                let value = (color >> (16 * channel) & 0xFFFF) + (noise >> (15 * channel) & ((1 << bits) - 1));
+                pixels.push(value.min(0xFFFF) as u16);
+            }
+        }
+    }
+    pixels
+}
+
+#[test]
+fn blocks_of_any_contrast_are_encoded_the_same() {
+    const BLOCKS: usize = 4096;
+    let topic = Topic::open("contrasts");
+    for case in topic.cases() {
+        let source = case.format(1);
+        let channels = contrasting_pixels(case.number(2), BLOCKS);
+        let pixels = if source == BYTES {
+            channels.iter().map(|value| (value >> 8) as u8).collect()
+        } else {
+            channels.into_iter().flat_map(u16::to_le_bytes).collect()
+        };
+        let image = Image::new(source, 4, BLOCKS * 4, pixels).unwrap();
+        let blocks = compress(&image, case.format(0)).unwrap().into_pixels();
+        let digests: Vec<String> = blocks.chunks(blocks.len() / 8).map(digest).collect();
+        assert_eq!(digests, case.words[3..], "{} from {}", case.words[0], case.words[1]);
     }
 }
 
