@@ -343,7 +343,9 @@ fn a_reload_doesnt_make_a_move_or_a_deletion_saved() {
     world.move_to(moved, &[&format!("/{MAP}")]);
     world.put(plain, &sample("rich_ER.fxr"));
     world.presence(&[deleted], false);
-    [moved, deleted, plain].map(|doc| world.edit(|project| reload(project, doc)));
+    for doc in [moved, deleted, plain] {
+        world.edit(|project| reload(project, doc));
+    }
     assert_eq!([moved, deleted, plain].map(|doc| world.is_unsaved(doc)), [true, true, false]);
     assert!(world.edit(|project| project.undo(HISTORY)).is_none(), "the steps are dropped");
     world.save_all();
