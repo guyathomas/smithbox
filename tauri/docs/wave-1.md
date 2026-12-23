@@ -180,13 +180,32 @@ The filter syntax itself (`|`, `+`, `!`) runs in Rust: `sb-core::filter`, writte
 `FilePathUtils.cs`, lookups in `AliasHelper.cs`, `ModEngineHandler.cs`.
 
 ```rust
-Descriptors::load(), save(&Descriptor), remove(guid), import_legacy(path)
+let descriptors = Descriptors::new();                   // keep one for the whole run: it writes only what changed since `load`
+descriptors.load(&text) -> (Vec<Descriptor>, Vec<Warning>); descriptors.save(&Descriptor); descriptors.remove(guid)
+descriptors.create(&template, &Settings, &text) -> (Descriptor, Vec<Warning>)     // gives it an id
+new_descriptor() -> Descriptor; import_legacy(path) -> Result<Descriptor>         // templates for `create`
+
+#[derive(Clone)]
 pub struct ProjectModel { pub descriptor, pub files: ProjectFiles, pub locator: Locator, pub aliases: Aliases, pub profile: &'static GameProfile }  // a Part
-locator.list(FileKind::Maps) -> &[FileEntry]; locator.find(path)
-aliases.name(AliasType::Characters, "c0000") -> Option<&str>
-available(editor, project_type) -> Availability          // EditorConditions.cs
-detect_games() -> Vec<(ProjectType, PathBuf)>; validate(&Draft) -> Vec<Problem>
+ProjectModel::open(&Descriptor, &Settings, &text, |step: Step| Ok(())) -> Result<(ProjectModel, Vec<Warning>)>   // an error from the closure cancels it
+
+locator.list(FileKind::Maps) -> &[FileEntry]; locator.find(&VfsPath) -> Option<&FileEntry>
+locator.find_new(&files, &settings.project, &text) -> (Vec<FileEntry>, Vec<Warning>); locator.add(found) -> usize
+aliases.name(AliasType::Characters, "c0000") -> Option<&str>; aliases.list(AliasType::Parts) -> &[AliasEntry]
+available(editor, &Descriptor) -> Availability; supports(editor, project_type) -> bool       // EditorConditions.cs
+detect_games() -> Vec<(ProjectType, PathBuf)>
+validate(&Draft { descriptor, is_new, others }) -> Vec<Problem>         // Problem { field, is_warning, key, arguments }
+find_backup_files(&Descriptor, &text) -> Result<BackupFiles>; delete_backup_files(&[BackupFile], &text) -> Vec<Warning>   // and the same for folders
+me3::{is_supported, find_profile, create_profile, launch}; names::{culture_order, natural_order, to_file_name, ..}
 ```
+
+- Nearly everything reads files, so call it in a task. `find_new` reads the project's folder: call it before `edit`, and `add` in it.
+- `ProjectModel`, `Locator` and `Aliases` are cheap to clone. A clone doesn't see files that are added later.
+- `locator.files()` has a file once for each archive it is in. `find` gives the copy in full detail.
+- `Problem` has the key and arguments of its text, because the interface localizes it.
+- `Aliases` doesn't keep unknown keys. core-metadata-ui has to read the file again before it saves, and must not save a type for which `is_protected` is true.
+- Lists that the user sees are sorted with `names::culture_order`, the order of the C# program.
+- Not here: `CommonData`, `ProjectEnums`, `ScriptDocs`, `FormatInformation` (the packages that show them), and names for entities, treasures and players (map packages).
 
 **Used by** core-app-host, param-assets, param-bank, core-project-ui. **Tests**: `ProjectFileLocator.golden.txt`, `EditorConditionsTests`, `GameProfileTests`; descriptors
 byte for byte with C#. `PathBuilder` isn't here: renderer-locators has it.
