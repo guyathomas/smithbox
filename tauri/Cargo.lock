@@ -3307,6 +3307,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-navmesh"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "sb-containers",
+ "sb-havok",
+ "sb-hkgeom",
+ "sb-io",
+ "sb-nav",
+ "sb-recast",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-params"
 version = "3.0.0"
 dependencies = [

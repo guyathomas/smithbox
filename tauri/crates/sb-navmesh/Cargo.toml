@@ -1,0 +1,19 @@
+[package]
+name = "sb-navmesh"
+description = "Navigation meshes of a map: joining their files, checking, editing and generating them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-containers.workspace = true
+sb-havok = { path = "../sb-havok" }
+sb-hkgeom = { path = "../sb-hkgeom" }
+sb-io.workspace = true
+sb-nav = { path = "../sb-nav" }
+sb-recast = { path = "../sb-recast" }
+indexmap.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

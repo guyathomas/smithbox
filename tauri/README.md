@@ -20,6 +20,7 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-gfx` | Scaleform movies (GFX) |
 | `crates/sb-nav` | Navmeshes and their graphs (NVA, NVC, NVM, MCP, MCG, NGP) |
 | `crates/sb-recast` | Walkable polygons from triangles, for generating navmeshes: a port of DotRecast |
+| `crates/sb-navmesh` | Navmeshes of a map: joining their files, checking, editing and generating them |
 | `crates/sb-mapfiles` | The smaller files that go with maps |
 | `crates/sb-fx` | Effects (FXR3, FXR1, FFXDLSE) and Demon's Souls' ESD |
 | `crates/sb-facegen` | FaceGen models (TRI, EGM, EGT, CTL) and FLVER2TRI |
