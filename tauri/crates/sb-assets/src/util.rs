@@ -24,6 +24,41 @@ macro_rules! file_enum {
 }
 pub(crate) use file_enum;
 
+/// Gives enums that only have their known values access by C# name.
+macro_rules! enums {
+    ($($type:ident: $repr:ident $desc:ident as $name:literal { $($option:ident)* })*) => {$(
+        static $desc: sb_fields::EnumDesc = sb_fields::EnumDesc {
+            name: std::borrow::Cow::Borrowed($name),
+            repr: sb_fields::EnumRepr::$repr,
+            options: std::borrow::Cow::Borrowed(&[$(sb_fields::EnumOption {
+                name: std::borrow::Cow::Borrowed(stringify!($option)),
+                value: $type::$option as i64,
+            }),*]),
+            closed: true,
+        };
+
+        impl sb_fields::Field for $type {
+            fn field_type() -> sb_fields::FieldType {
+                sb_fields::FieldType::Enum(sb_fields::EnumRef::Static(&$desc))
+            }
+
+            fn get(&self) -> sb_fields::Value {
+                sb_fields::EnumValue { ty: sb_fields::EnumRef::Static(&$desc), value: *self as i64 }.into()
+            }
+
+            fn set(&mut self, value: sb_fields::Value) -> sb_fields::Result<()> {
+                let number = Self::field_type().convert(value)?.as_integer();
+                // The conversion only lets these through
+                if let Some(known) = [$($type::$option),*].into_iter().find(|option| Some(*option as i128) == number) {
+                    *self = known;
+                }
+                Ok(())
+            }
+        }
+    )*};
+}
+pub(crate) use enums;
+
 /// A count or length from a file, which can't be negative.
 pub(crate) fn count(value: i32) -> Result<usize> {
     usize::try_from(value).map_err(|_| Error::invalid_data(format!("Negative count: {value}")))

@@ -1,0 +1,93 @@
+{
+  "Types": {
+    "SoulsFormats.MCP": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "BigEndian",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk04",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Rooms",
+          "Type": "List<SoulsFormats.MCP+Room>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "TrailingData",
+          "Type": "byte[]",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.MCP+Room": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "MapID",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "LocalIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "BoundingBoxMin",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "BoundingBoxMax",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "ConnectedRoomIndices",
+          "Type": "List<int>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    }
+  },
+  "Enums": {}
+}

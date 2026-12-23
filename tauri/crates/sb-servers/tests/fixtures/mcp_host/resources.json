@@ -1,0 +1,63 @@
+{
+  "List": {
+    "resources": [
+      {
+        "name": "mass_edit_syntax",
+        "title": "Param mass edit syntax",
+        "uri": "smithbox://reference/mass-edit",
+        "description": "The param mass edit syntax and every search, operation and argument command (as get_mass_edit_help).",
+        "mimeType": "text/plain"
+      },
+      {
+        "name": "emevd_instructions",
+        "title": "EMEVD instructions",
+        "uri": "smithbox://emevd/instructions",
+        "description": "Every EMEVD instruction of the project's game, by bank[id], with its arguments (type, enum, what it refers to), then the enums. The EMEVD Editor's instruction catalogue.",
+        "mimeType": "text/plain"
+      },
+      {
+        "name": "time_act_events",
+        "title": "Time act event types",
+        "uri": "smithbox://timeacts/events",
+        "description": "The time act event types of the project's game (the character event set): each type's ID, name and parameters, with their annotated names and descriptions, and the params or aliases they refer to.",
+        "mimeType": "text/plain"
+      }
+    ]
+  },
+  "Templates": {
+    "resourceTemplates": [
+      {
+        "name": "param_fields",
+        "title": "A param's fields",
+        "uriTemplate": "smithbox://params/{param}",
+        "description": "A param's fields with types, descriptions, enum values and references (as describe_param with enum values).",
+        "mimeType": "application/json"
+      },
+      {
+        "name": "esd_functions",
+        "title": "ESD commands and functions",
+        "uriTemplate": "smithbox://esd/{kind}",
+        "description": "The ESD commands (bank:id) and functions (id) of one script kind (talk, chr, menu, event or ai) for the project's game, with arguments and return values, then the enums. The ESD Editor's catalogue.",
+        "mimeType": "text/plain"
+      }
+    ]
+  },
+  "Unknown": {
+    "error": {
+      "code": -32002,
+      "message": "Unknown resource URI: 'smithbox://nothing'"
+    }
+  },
+  "WithoutProject": {
+    "error": {
+      "code": -32603,
+      "message": "No project is open in Smithbox. Ask the user to open or create a project."
+    }
+  },
+  "TemplateWithoutProject": {
+    "error": {
+      "code": -32603,
+      "message": "No project is open in Smithbox. Ask the user to open or create a project."
+    }
+  }
+}
