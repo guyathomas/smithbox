@@ -93,7 +93,7 @@ test('a search leads to its results', async ({ page }) => {
   await tools.getByRole('tab', { name: 'Row Names' }).click()
   await rows.getByRole('option', { name: 'Shuriken Wheel' }).click({ button: 'right' })
   await page.getByRole('menuitem', { name: 'Search' }).click()
-  await page.getByRole('menuitem', { name: /Search for References/ }).click()
+  await page.getByRole('menuitem', { name: /^Search for References in/ }).click()
   await expect(tools.getByRole('textbox', { name: 'Value' })).toHaveValue('3000')
   const lot = tools.getByRole('option', { name: /lotItemId01/ })
   await lot.click()
