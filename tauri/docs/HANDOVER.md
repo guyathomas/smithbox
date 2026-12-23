@@ -21,7 +21,7 @@ with a web interface on Tauri 3, with no .NET at the end. The C# application in 
 | Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | Merged, PR #3 |
 | `parity-app`: reference data from the C# application itself | The project is there, no generator yet |
 | Remaining file formats | Being written: `tauri/unfinished` on the branch `claude/tauri-handover`, not on main |
-| Shared design (`docs/architecture.md`) and order of work (`docs/waves.md`) | First version. Three critics found problems, some of them blocking: `docs/design-findings.md`. They aren't worked into the design yet |
+| Shared design (`docs/architecture.md`), order of work (`docs/waves.md`, `docs/packages.tsv`) | Settled. The critics' findings are worked in: `docs/design-findings.md` |
 | The application, every editor, the 3D view | Not started. There is nothing to run yet |
 
 No real game file has ever been read: none were available. Everything is compared with what the C# library writes.
@@ -49,24 +49,24 @@ root).
 - `map-<area>.md`: what the C# does in each area, with file names, formats and rules that existing projects depend on.
 - The work packages, 257 pieces that one agent can finish, with their dependencies and how to check them, are tables in
   the maps: `map-param.md`, and part 2 (`map-<area>-2.md`) of the other areas.
-- `architecture.md`: the design all pieces share. Read it before writing anything above the file formats.
-- `waves.md`: every package in the order to do them, and the pull request each group becomes.
-- `design-findings.md`: what is wrong with the first design and how to fix it.
+- `architecture.md` and `architecture/`: the design all pieces share. Read it before writing anything above the file formats.
+- `packages.tsv`: every package with its crate, wave and dependencies. `crates.txt` is the order of the crates. After a change run
+  `sh tauri/ci/check-packages.sh`.
+- `waves.md`: the same packages by pull request.
+- `wave-1.md`: what each package of wave 1 does, owns and exports, and what the maintainer checks at its end.
+- `design-findings.md`: what was wrong with the first design and where it was settled.
 - `formats/`: what was ported in each unfinished piece, C# bugs found on the way, and what wasn't verified.
 - `decisions.md`: choices the design has to fit.
 
 ### Next, in this order
 
-1. Work `design-findings.md` into `architecture.md` and `waves.md`.
-2. Finish `unfinished/`, have each piece checked by someone who didn't write it, and merge it as milestone 4.
-3. The map formats of the other games, in parallel once `sb-msb` works for Elden Ring: Nightreign and Duskbloods; AC6 and
+1. Finish `unfinished/`, have each piece checked by someone who didn't write it, and merge it as milestone 4.
+2. The map formats of the other games, in parallel once `sb-msb` works for Elden Ring: Nightreign and Duskbloods; AC6 and
    Dark Souls 2; Sekiro and Dark Souls 3; Bloodborne, Demon's Souls and Dark Souls 1.
-4. These need nothing but the crates above, so they can all run at once: `core-vfs`, `core-settings`, `param-assets`,
-   `maptools-recast`, `havok-anim-codec`, `havok-geometry-read`, `visual-texture-codec`, `visual-fbx`,
-   `renderer-gpu-core`, `script-luadec-core`, `script-lua50-compiler`, `script-sound-formats`.
-5. Wave 1 of `waves.md`: project loading and saving, undo, the Tauri window, the interface components, and the Param Editor
-   from end to end. `arch-scaffold` runs first and alone, since it creates every crate and folder. This is the first thing the maintainer can run, on Windows with real game files.
-6. The later waves, in parallel.
+3. Wave 1 of `waves.md`: project loading and saving, undo, the Tauri window, the interface components, and the Param Editor
+   from end to end. `arch-scaffold` runs first and alone: it writes the shared types and the crates of this wave (`wave-1.md`). This is the first thing the maintainer can run, on Windows with real game files.
+4. Beside wave 1, when an agent is free: the packages of wave 2 with nothing in the last column of `packages.tsv`, or only formats.
+5. The later waves. A package starts when those it depends on are merged.
 
 The 3D view: draw in Rust with wgpu and send finished frames to the page (`map-renderer.md`). How fast that is hasn't been
 measured. Do that before building on it (`renderer-presenter`).
@@ -74,7 +74,7 @@ measured. Do that before building on it (`renderer-presenter`).
 ## How to work on a piece
 
 1. Read `../README.md`, "Porting a format". It is the standard for all of this.
-2. Give each agent its own git worktree and its own `CARGO_TARGET_DIR`. A sparse checkout without `src/Smithbox.Data`
+2. Give each agent its own git worktree and one of three `CARGO_TARGET_DIR` slots (`architecture/working.md`). A sparse checkout without `src/Smithbox.Data`
    saves 550 MB each.
 3. Get reference data from the C#:
    - `parity` for the format libraries

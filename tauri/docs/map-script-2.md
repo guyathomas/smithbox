@@ -17,6 +17,9 @@ Features, rules and file formats: [map-script.md](map-script.md).
 
 ## 13. Packages
 
+Contents, notes and checks of each package are here. Where dependencies, order or crates differ, `packages.tsv` and
+`architecture.md` §14 are right.
+
 Lines are C# lines (counted with a script). Layer, difficulty and priority as in the workflow's schema. Paths are relative to the editor's folder.
 
 ### Shared by several editors
