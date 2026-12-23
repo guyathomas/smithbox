@@ -407,11 +407,11 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
     // ---- Files ----
 
     /// <summary>Writes a map as the C# writes it, and what the C# then reads from it.</summary>
-    public void Write(Fixtures fixtures, string name, T msb)
+    public void Write(Fixtures fixtures, string name, T msb, bool rewrites = true)
     {
         var bytes = msb.Write();
         var read = SoulsFile<T>.Read(bytes);
-        if (!read.Write().AsSpan().SequenceEqual(bytes))
+        if (rewrites && !read.Write().AsSpan().SequenceEqual(bytes))
             throw new InvalidDataException($"The C# doesn't write {name} the way it was");
         fixtures.Bytes(name + ".msb", bytes);
 
@@ -439,7 +439,11 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
     /// Writes what becomes of maps after a change, as <c>folder/damaged.txt</c>: a hash of what the C# writes after reading
     /// them, if it can. Damage it doesn't notice has to do the same in Rust.
     /// </summary>
-    public static void WriteDamaged(Fixtures fixtures, string folder, int times, params string[] names)
+    public static void WriteDamaged(Fixtures fixtures, string folder, int times, params string[] names) => WriteDamaged(fixtures, folder, times, names, []);
+
+    /// <summary>Also makes certain changes to the first map: a value somewhere from the start of an entry with a name, or
+    /// from where the offset there leads to.</summary>
+    public static void WriteDamaged(Fixtures fixtures, string folder, int times, string[] names, (string Entry, int? Offset, int At, byte[] Value)[] changes)
     {
         // A list gets the capacity that a damaged count says. Running out of memory counts as unreadable
         AppContext.SetData("GCHeapHardLimit", 1UL << 30);
@@ -473,8 +477,32 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
                 text.Append($"{position:X} {(cut ? "cut" : Convert.ToHexString(change))} {Outcome(damaged)}{(BinaryReaderEx.IgnoreAsserts ? " lenient" : "")}\n");
                 BinaryReaderEx.IgnoreAsserts = false;
             }
+            foreach (var (entry, offset, at, value) in name == names[0] ? changes : [])
+            {
+                var start = Start(bytes, entry);
+                var position = start + at + (offset is { } o ? (int)BitConverter.ToInt64(bytes, start + o) : 0);
+                var damaged = bytes.ToArray();
+                value.CopyTo(damaged, position);
+                foreach (var lenient in new[] { false, true })
+                {
+                    BinaryReaderEx.IgnoreAsserts = lenient;
+                    text.Append($"{position:X} {Convert.ToHexString(value)} {Outcome(damaged)}{(lenient ? " lenient" : "")}\n");
+                    BinaryReaderEx.IgnoreAsserts = false;
+                }
+            }
         }
         fixtures.Bytes($"{folder}/damaged.txt", Encoding.ASCII.GetBytes(text.ToString()));
+    }
+
+    /// <summary>Where the last entry with a name starts: its first value is the distance to that.</summary>
+    private static int Start(byte[] bytes, string name)
+    {
+        var text = Encoding.Unicode.GetBytes(name + "\0");
+        for (var at = bytes.AsSpan().LastIndexOf(text); at >= 0; at = bytes.AsSpan(0, at).LastIndexOf(text))
+            for (var start = at - 8; start >= 0 && start > at - 0x200; start -= 4)
+                if (BitConverter.ToInt64(bytes, start) == at - start)
+                    return start;
+        throw new ArgumentException($"No entry has the name {name}");
     }
 
     /// <summary>A hash of what a map becomes when read and written, or why it can't be.</summary>

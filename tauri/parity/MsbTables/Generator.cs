@@ -120,6 +120,15 @@ public sealed class Generator
             var number = type.GetProperty("Type", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)?.GetValue(entry);
             param.Kinds.Add(new Kind { List = list, Type = type, New = entry, Number = number == null ? 0 : Convert.ToInt64(number) });
         }
+        // Two kinds with one number can't be told apart, so one of them has the other's by mistake
+        foreach (var kind in param.Kinds.GroupBy(k => k.Number).Where(g => g.Count() > 1).SelectMany(g => g))
+        {
+            var type = kind.Type.GetProperty("Type", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)?.PropertyType;
+            if (type is not { IsEnum: true } || !Enum.TryParse(type, kind.Type.Name, out var own) || Convert.ToInt64(own) == kind.Number)
+                continue;
+            Report.Add(kind.Type, $"has the number of another kind, {kind.Number}, so the C# can't read one. It is {Convert.ToInt64(own)} here");
+            kind.Number = Convert.ToInt64(own);
+        }
     }
 
     private void Layouts(Param param)
@@ -214,7 +223,7 @@ public sealed class Generator
     public static IEnumerable<Op> Flat(IEnumerable<Op> ops) => ops.SelectMany(op => op.Body == null ? [op] : Flat(op.Body).Prepend(op));
 
     public List<Op> Merged(Type type, string place, List<Op> read, List<Op> write) =>
-        new Merge(place, type.FullName, Hooks, line => Report.Add(type, line)).Run(read, write);
+        new Merge(place, type.FullName, Hooks, line => Report.Add(type, line), name => _layout.Used.Add(Layout.Member(type, name))).Run(read, write);
 
     /// <summary>The name and version of a param in a new file.</summary>
     public (string, int) ParamName(Type param, object instance = null)

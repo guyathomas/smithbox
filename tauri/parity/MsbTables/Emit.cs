@@ -26,7 +26,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
 
     // ---- Fields ----
 
-    private sealed record Field(MemberInfo Member, string Type, string Default, string Access);
+    private sealed record Field(MemberInfo Member, string Type, string Default, string Access, bool IsNull = false);
 
     /// <summary>The public properties in the order of their declarations, then the hidden state that reaches the file.</summary>
     private List<Field> Fields(object instance, Func<Type, bool> declaring)
@@ -300,9 +300,15 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
     private List<Op> Unread(Type type, List<Field> fields, object instance)
     {
         var ops = new List<Op>();
-        foreach (var field in fields.Where(f => !layout.Used.Contains(f.Member)))
+        foreach (var field in fields.Where(f => f.IsNull || !layout.Used.Contains(f.Member)))
         {
             var member = Layout.TypeOf(field.Member);
+            if (field.IsNull)
+            {
+                report.Add(type, $"{field.Member.Name} isn't in the file, and is None in what was read, but not in a new one");
+                ops.Add(Op.Of($"unread({Names.Snake(field.Member.Name)} = None)", ""));
+                continue;
+            }
             var initial = source.HasInitializer(field.Member.DeclaringType, field.Member.Name);
             var value = initial ? field.Default : member == typeof(string) ? field.Type == "String" ? "String::new()" : "None"
                 : member.IsValueType ? Item(member, Activator.CreateInstance(member)) : field.Default;
@@ -352,7 +358,11 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             if (data == null || !_done.Add(data))
                 continue;
 
-            var fields = Fields(kind.New, t => !t.IsAssignableFrom(param.Entry));
+            var steps = Generator.Flat(kind.Layout.Sections.SelectMany(s => s.Ops)).Select(op => op.Text).ToHashSet();
+            // The reader leaves a struct null that it doesn't read, unless a hook has more to say
+            bool IsNull(Field f) => f.Default == f.Type + "::default()" && !steps.Contains($"nested({Names.Snake(f.Member.Name)})") && !generator.Hooks.Any(h => h.Read.Contains(f.Member.Name));
+            var fields = Fields(kind.New, t => !t.IsAssignableFrom(param.Entry))
+                .Select(f => IsNull(f) ? f with { Type = $"Option<{f.Type}>", Default = $"Some({f.Default})", IsNull = true } : f).ToList();
             var own = new StringBuilder("\nstructs! {\n");
             Doc(own, "    ", source.Summary(data));
             own.Append($"    pub struct {data.Name} as {Names.Quote(FullName(data))} {{\n");
@@ -512,7 +522,9 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             if (op.Is("offset"))
             {
                 var at = all.FirstOrDefault(o => o.Text == "at" && o.Label == op.Label);
-                var presence = at == null || op.Condition == null ? "any" : Presence(at).TrimEnd('?').Replace("any", "");
+                // A reader that only skips what isn't there says nothing about whether it should be
+                var skipped = op.Condition == null && System.Text.RegularExpressions.Regex.IsMatch(at?.ReadCondition ?? "", @"^\w+ != 0L?$");
+                var presence = at == null || (op.Condition == null && !skipped) ? "any" : Presence(at).TrimEnd('?').Replace("any", "");
                 op = Op.Of(presence == "" ? $"offset({op.Label})" : $"offset({op.Label}: {presence})", "");
             }
             else if (op.Text == "at")

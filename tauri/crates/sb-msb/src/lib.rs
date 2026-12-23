@@ -1,6 +1,6 @@
 //! MSB map files: the models, events, regions, routes and parts of a map.
 //!
-//! Each game has a module with its [`MapFile`](er::MapFile), Elden Ring so far. Entries are Rust structs, and at the same
+//! Each game has a module with its [`MapFile`](er::MapFile), see the modules. Entries are Rust structs, and at the same
 //! time objects whose fields can be reached by their C# names (see `sb-fields`). Code that works for every game uses
 //! [`Msb`].
 //!

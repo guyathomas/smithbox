@@ -1,0 +1,17 @@
+{"types": [
+["SoulsFormats.MSB_NR+Event+TeamFight", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "TargetEntityGroupID", "ItemLot_Standard", "ItemLot_Cataclysm", "LeaderEntityID", "ItemLot_DeepNight", "OverrideItemLotEventFlagID0", "OverrideItemLotParamID0", "OverrideItemLotEventFlagID1", "OverrideItemLotParamID1"],
+["SoulsFormats.MSB_NR+Region+Other", "Name", "Shape", "Position", "Rotation", "RegionID", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Common_EntityID", "Common_VariationID", "SourceRegionIndex", "Common_PartName"],
+["SoulsFormats.MSB+Shape+Composite", "Children"],
+["SoulsFormats.MSB+Shape+Composite+Child", "RegionName", "unkShapeSubtractType"]],
+"params": [
+{"name": "Models", "version": 1, "lists": {}},
+{"name": "Events", "version": -2, "lists": {
+"TeamFights": [
+[0,-1,0,-1,null,null,"Event: TeamFight",0,0,-1,0,-1,0,-1,0,-1],
+[0,-1,0,-1,null,null,"Event: TeamFight {2}",0,0,-1,0,-1,0,-1,0,-1]]}},
+{"name": "Regions", "version": 3, "lists": {
+"Others": [
+[1,"Region: Other",[2,[[3,null,0],[3,null,0],[3,null,0],[3,null,0],[3,null,0],[3,null,0],[3,null,0],[3,null,0]]],[0,0,0],[0,0,0],0,4294967295,[],[],0,-1,-1,null]]}},
+{"name": "Routes", "version": 4, "lists": {}},
+{"name": "Parts", "version": 6, "lists": {}},
+{"name": "Layers", "version": 5, "lists": {}}]}
