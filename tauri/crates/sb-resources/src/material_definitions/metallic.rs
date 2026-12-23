@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::names::contains_ignore_case;
-use super::{MaterialDefinition, Sampler, ShaderTable};
+use super::{MaterialDefinition, Sampler, ShaderKeys, ShaderTable};
 
 /// A glow that is one texture's red, tinted: `Mask1Map.r * color_0 * f3` in `M[Crystal]`. The texture is drawn as the
 /// emissive, its red for all three channels.
@@ -56,8 +56,8 @@ impl MaterialDefinition {
     }
 
     /// A material that has its own emissive map in the slot is left as it is, as the name already routes it.
-    pub(super) fn resolve_emissive_mask(&mut self, table: &ShaderTable, keys: &[String; 3]) {
-        let Some(mask) = ShaderTable::by_permutation(&table.emissive_masks, keys) else {
+    pub(super) fn resolve_emissive_mask(&mut self, table: &ShaderTable, keys: &ShaderKeys) {
+        let Some(mask) = keys.find(&table.emissive_masks) else {
             return;
         };
         let Some(sampler) = self.samplers.iter_mut().find(|sampler| sampler.slot == mask.slot) else {

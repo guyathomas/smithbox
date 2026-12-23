@@ -17,7 +17,7 @@ use super::sampler::Sampler;
 use super::slots::ResolvedSlots;
 use super::snow::{ResolvedReflectWater, ResolvedSnow};
 use super::surface::Surface;
-use super::table::{Deformer, ShaderEntry, ShaderTable};
+use super::table::{Deformer, ShaderEntry, ShaderKeys, ShaderTable};
 use super::values::Params;
 use super::water::ResolvedWater;
 
@@ -37,16 +37,16 @@ pub enum Source {
     Matbin,
 }
 
-/// How a material's color combines with what is behind it.
+/// How a material's color combines with what is behind it. The numbers are what the shader takes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 pub enum Blending {
-    Opaque,
-    Alpha,
-    Add,
-    Subtract,
+    Opaque = 0,
+    Alpha = 1,
+    Add = 2,
+    Subtract = 3,
     /// What is behind is multiplied by the material's unlit albedo (ER's `[EyeAO]`, the shade over the eyes). Only a
     /// [`SlotRecipe`](super::SlotRecipe) asks for it, as a `g_BlendMode` of 3 means water in the older games.
-    Multiply,
+    Multiply = 4,
 }
 
 /// A material is resolved once, so that nothing else needs to know how these files and tables are laid out. The parts
@@ -214,8 +214,7 @@ impl MaterialDefinition {
 
         // A static switch of the material picks one of the shader's permutations. The tables have the common ones
         let permutation = self.params.first("GXFT_SATStaticSwitch", 0.0) as i32;
-        let shader = &self.shader_name;
-        let keys = [format!("{shader}@{permutation}"), format!("{shader}@0"), shader.clone()];
+        let keys = ShaderKeys::new(&self.shader_name, permutation);
 
         self.resolve_blend_layers();
         self.resolve_tiling(table);

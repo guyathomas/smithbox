@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use super::names::{self, EMISSIVE, METALLIC};
 use super::values::{parse_int, split_number};
-use super::{MaterialDefinition, ShaderTable};
+use super::{MaterialDefinition, ShaderKeys, ShaderTable};
 
 /// A texture a material has a place for.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -106,8 +106,8 @@ impl MaterialDefinition {
 
     /// The tint and movement of each texture. Permutations change which textures a shader tints, and only the common
     /// ones are in the table: on any other the first is used, where the main textures are treated the same.
-    pub(super) fn resolve_texture_inputs(&mut self, table: &ShaderTable, keys: &[String; 3]) {
-        let candidates: Vec<_> = keys.iter().filter_map(|key| table.texture_inputs.get(key)).collect();
+    pub(super) fn resolve_texture_inputs(&mut self, table: &ShaderTable, keys: &ShaderKeys) {
+        let candidates: Vec<_> = keys.0.iter().filter_map(|key| table.texture_inputs.get(key)).collect();
         // MTD shaders scroll a whole UV set, and always the first here
         let set_scroll = self.params.get("g_TexScroll_0").and_then(|scroll| scroll.first_chunk().copied());
 

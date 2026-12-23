@@ -1,7 +1,6 @@
 //! The time and the wind that animated materials move by, and which of their features are on.
 
 use std::f32::consts::PI;
-use std::ops::BitOr;
 use std::time::{Duration, Instant};
 
 use sb_io::Vector4;
@@ -12,7 +11,6 @@ use sb_settings::ViewportSettings;
 pub struct MaterialFeatures(u32);
 
 impl MaterialFeatures {
-    pub const NONE: Self = Self(0);
     pub const WIND: Self = Self(1);
     pub const VERTEX_ANIMATION: Self = Self(2);
     pub const SWAY: Self = Self(4);
@@ -49,19 +47,11 @@ impl MaterialFeatures {
             (settings.Viewport_Material_UV_Scroll, Self::UV_SCROLL),
         ];
         let features = always.into_iter().chain(in_game.into_iter().filter(|_| is_game));
-        features.filter(|(on, _)| *on).fold(Self::NONE, |all, (_, feature)| all | feature)
+        Self(features.filter(|(on, _)| *on).fold(0, |all, (_, feature)| all | feature.0))
     }
 
     pub fn bits(self) -> u32 {
         self.0
-    }
-}
-
-impl BitOr for MaterialFeatures {
-    type Output = Self;
-
-    fn bitor(self, other: Self) -> Self {
-        Self(self.0 | other.0)
     }
 }
 

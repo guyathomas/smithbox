@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::{MaterialDefinition, ShaderTable};
+use super::{MaterialDefinition, ShaderKeys, ShaderTable};
 
 /// Two scrolling samples of one texture, where the red of one bends the UVs of a third. The third's blue, the green of
 /// the other and these values give the glow: `red * green * color * pow(blue * strength, (green + 0.5) * power)`, up to
@@ -62,8 +62,8 @@ impl Default for MagmaRecipe {
 
 impl MaterialDefinition {
     /// The glow is left out if the material doesn't give it a texture.
-    pub(super) fn resolve_magma(&mut self, table: &ShaderTable, keys: &[String; 3]) {
-        let Some(recipe) = ShaderTable::by_permutation(&table.magma, keys) else {
+    pub(super) fn resolve_magma(&mut self, table: &ShaderTable, keys: &ShaderKeys) {
+        let Some(recipe) = keys.find(&table.magma) else {
             return;
         };
         let Some(texture_type) = self.type_with_file(Some(recipe.texture)) else {

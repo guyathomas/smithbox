@@ -4,7 +4,7 @@ use super::values::parse_digits;
 
 /// The file name of a shader's path without its extension. The paths are those of a Windows network, whatever this
 /// runs on.
-pub(super) fn file_stem(path: &str) -> &str {
+pub fn file_stem(path: &str) -> &str {
     let file = path.rsplit(['\\', '/']).next().unwrap_or(path);
     file.rsplit_once('.').map_or(file, |(stem, _)| stem)
 }
@@ -32,12 +32,12 @@ pub(super) fn layers_of(token: &str) -> Option<i32> {
 }
 
 /// Strips the shader from a param's name: `M_Flag__Mb2__snp_0_float_20` is `snp_0_float_20`.
-pub(super) fn short_param(name: &str) -> &str {
+pub fn short_param(name: &str) -> &str {
     name.find("snp_").map_or(name, |start| &name[start..])
 }
 
-/// The slot of `C_AMSN__snp_Texture2D_7_AlbedoMap_0`, and what follows it.
-pub(super) fn texture_slot(name: &str) -> Option<(i32, &str)> {
+/// The slot in a sampler's type, and what follows it: 7 and `AlbedoMap_0` for `C_AMSN__snp_Texture2D_7_AlbedoMap_0`.
+pub fn texture_slot(name: &str) -> Option<(i32, &str)> {
     const SLOT: &str = "Texture2D_";
     name.match_indices(SLOT).find_map(|(at, _)| {
         let (slot, rest) = name[at + SLOT.len()..].split_once('_')?;

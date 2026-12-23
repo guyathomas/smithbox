@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::{MaterialDefinition, ShaderTable};
+use super::{MaterialDefinition, ShaderKeys, ShaderTable};
 
 /// The albedo is multiplied by `overlay * 4.55 * color`, as those textures average about 0.22, and the normal's offset
 /// from flat is added, scaled by `normal_strength`. The numbers of textures are their slots.
@@ -127,8 +127,8 @@ impl MaterialDefinition {
     ///
     /// The file can be the material's or the model's, which isn't known here. The renderer looks for both, and the shader
     /// leaves out an overlay whose texture isn't there.
-    pub(super) fn resolve_detail(&mut self, table: &ShaderTable, keys: &[String; 3]) {
-        let Some(recipe) = ShaderTable::by_permutation(&table.details, keys) else {
+    pub(super) fn resolve_detail(&mut self, table: &ShaderTable, keys: &ShaderKeys) {
+        let Some(recipe) = keys.find(&table.details) else {
             return;
         };
         let params = &self.params;

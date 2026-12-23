@@ -6,7 +6,7 @@ use sb_io::{Vector3, Vector4};
 use serde::{Deserialize, Serialize};
 
 use super::values::{parse_float, parse_int};
-use super::{BlendWeight, MaterialDefinition, Params, ShaderTable};
+use super::{BlendWeight, MaterialDefinition, Params, ShaderKeys, ShaderTable};
 
 /// How a paint shader builds its surface.
 ///
@@ -261,8 +261,8 @@ fn rgb(color: Vector4) -> Vector3 {
 impl MaterialDefinition {
     /// A paint shader's surface replaces what the other recipes made of the shader: its many albedos and normals aren't
     /// layers or overlays.
-    pub(super) fn resolve_paint(&mut self, table: &ShaderTable, keys: &[String; 3], permutation: i32) {
-        let [own, _, shader] = keys;
+    pub(super) fn resolve_paint(&mut self, table: &ShaderTable, keys: &ShaderKeys, permutation: i32) {
+        let ShaderKeys([own, _, shader]) = keys;
         let Some(recipe) = table.paint.get(own).or_else(|| table.paint.get(shader)) else {
             return;
         };

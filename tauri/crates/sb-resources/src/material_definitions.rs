@@ -43,6 +43,7 @@ pub use magma::{MagmaRecipe, ResolvedMagma};
 pub use mask_blend::ResolvedMaskBlend;
 pub use metallic::EmissiveMask;
 pub use metaparam::read_texture_groups;
+pub use names::{file_stem as shader_name, short_param, texture_slot};
 pub use paint::{PaintCamo, PaintLayer, PaintRecipe, PaintWeight, ResolvedPaint};
 pub use sampler::{Sampler, TextureInput};
 pub use slots::{
@@ -51,6 +52,6 @@ pub use slots::{
 };
 pub use snow::{ResolvedReflectWater, ResolvedSnow};
 pub use surface::Surface;
-pub use table::{Deformer, ShaderEntry, ShaderTable};
+pub use table::{Deformer, ShaderEntry, ShaderKeys, ShaderTable};
 pub use values::Params;
 pub use water::{ResolvedWater, WaterLayer, WaterRecipe};

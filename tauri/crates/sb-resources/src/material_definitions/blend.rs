@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use super::names::{self, ALBEDO, NORMAL};
 use super::sampler::Sampler;
 use super::values::parse_digits;
-use super::{MaterialDefinition, Params, ShaderTable};
+use super::{MaterialDefinition, Params, ShaderKeys, ShaderTable};
 
 /// Where the blend weight of a layered material comes from.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -280,8 +280,8 @@ impl MaterialDefinition {
 
     /// Replaces the layers worked out from the names of the textures with the ones the shader really uses. A material
     /// stays as it was if the recipe asks for a layer it can't provide.
-    pub(super) fn resolve_blend_recipe(&mut self, table: &ShaderTable, keys: &[String; 3]) {
-        let Some(recipe) = ShaderTable::by_permutation(&table.blends, keys) else {
+    pub(super) fn resolve_blend_recipe(&mut self, table: &ShaderTable, keys: &ShaderKeys) {
+        let Some(recipe) = keys.find(&table.blends) else {
             return;
         };
         let layers = &recipe.layers[..recipe.layers.len().min(ResolvedBlend::MAX_WEIGHTED)];

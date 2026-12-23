@@ -15,8 +15,7 @@ use super::sampler::TextureInput;
 use super::slots::SlotRecipe;
 use super::water::WaterRecipe;
 
-/// The tables of one game, by the shader's name. Where it says so, a key can also be `<shader>@<permutation>`: the material's
-/// static switch, then 0, then the name alone is looked up.
+/// The tables of one game, by the shader's name. Those that say "by permutation" are looked up with [`ShaderKeys`].
 #[derive(Debug, Clone, Default)]
 pub struct ShaderTable {
     pub shaders: HashMap<String, ShaderEntry>,
@@ -46,6 +45,22 @@ pub struct ShaderTable {
     pub laser: HashMap<String, LaserRecipe>,
 }
 
+/// The keys of one material in a table that is by permutation, in the order they are looked up in:
+/// `<shader>@<permutation>`, `<shader>@0` and the shader's name alone.
+pub struct ShaderKeys(pub(super) [String; 3]);
+
+impl ShaderKeys {
+    /// `permutation` is the material's static switch, its `GXFT_SATStaticSwitch`, or 0.
+    pub fn new(shader: &str, permutation: i32) -> Self {
+        Self([format!("{shader}@{permutation}"), format!("{shader}@0"), shader.to_owned()])
+    }
+
+    /// The entry of the first key that has one.
+    pub fn find<'a, T>(&self, table: &'a HashMap<String, T>) -> Option<&'a T> {
+        self.0.iter().find_map(|key| table.get(key))
+    }
+}
+
 /// How a shader moves its vertices, and where its blend weight comes from.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "PascalCase", default)]
@@ -58,40 +73,35 @@ pub struct ShaderEntry {
     pub textures: HashMap<String, i32>,
 }
 
-/// How a material moves its vertices.
+/// How a material moves its vertices. The numbers are what the shader takes.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Deformer {
     #[default]
-    None,
+    None = 0,
     /// Plays a baked vertex animation texture, one column per vertex and one row per frame.
-    Vat,
+    Vat = 1,
     /// Offsets vertices along a direction by a smoothed triangle wave.
-    Sway,
+    Sway = 2,
     /// Bends vertices over in the direction of the wind, by a strength stored per vertex.
-    WindBend,
+    WindBend = 3,
     /// Rotates vertices around a pivot stored per vertex, towards the wind.
-    WindPivot,
+    WindPivot = 4,
     /// As `Vat`, with the column one TEXCOORD earlier and no strength per vertex.
-    VatLoop,
+    VatLoop = 5,
     /// Rotates vertices back and forth around a pivot stored per vertex.
-    Swing,
+    Swing = 6,
     /// Flaps by a vertex animation while flying around an ellipse.
-    Birds,
+    Birds = 7,
     /// Leans around a pivot stored per vertex, and moves by a wave with its phase from a noise texture.
-    DirectionalWave,
+    DirectionalWave = 8,
     /// A cutscene's baked vertex animation (the `[VA_Frame]` shaders). The cutscene sets the textures and the frame;
     /// without them the model keeps its bind pose.
-    VatFrame,
+    VatFrame = 9,
     /// The swell of AC6's laser blades: out along the normal by TEXCOORD4, more where a scrolling noise texture is bright.
-    Laser,
+    Laser = 10,
 }
 
 impl ShaderTable {
-    /// The entry of the first of a shader's keys that has one.
-    pub(super) fn by_permutation<'a, T>(section: &'a HashMap<String, T>, keys: &[String; 3]) -> Option<&'a T> {
-        keys.iter().find_map(|key| section.get(key))
-    }
-
     /// Adds generated recipes for the shaders that have none. The checked-in ones win: the generator reproduces most of
     /// them, not all.
     pub(super) fn merge_blends(&mut self, generated: HashMap<String, BlendRecipe>) {

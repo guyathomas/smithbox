@@ -6,22 +6,22 @@ use super::names::{self, ALBEDO};
 use super::{blend_mode, MaterialDefinition, Sampler, Source};
 
 /// Shaders that can't be translated, as they rely on the game's scene: the depth buffer, a water simulation and the time
-/// of day. These stand in for them.
+/// of day. These stand in for them. The numbers are what the shader takes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 pub enum Surface {
-    Standard,
+    Standard = 0,
     /// Sky, clouds and flames: the texture as it is, with no lighting.
-    Unlit,
+    Unlit = 1,
     /// A smooth surface with moving ripples, see [`ResolvedWater`](super::ResolvedWater).
-    Water,
+    Water = 2,
     /// Cards of strands, cut out by a texture on top of the color of the character, see [`ResolvedFur`](super::ResolvedFur).
-    Fur,
+    Fur = 3,
     /// A surface covered by snow (or tar, mud, ash) where its vertex alpha says, see [`ResolvedSnow`](super::ResolvedSnow).
-    Snow,
+    Snow = 4,
     /// DS1R's see-through water, waved by a height, see [`ResolvedReflectWater`](super::ResolvedReflectWater).
-    ReflectWater,
+    ReflectWater = 5,
     /// AC6's laser blades and energy effects, unlit and additive, see [`ResolvedLaser`](super::ResolvedLaser).
-    Laser,
+    Laser = 6,
 }
 
 /// Sekiro's fog cards, whose only textures are density masks (`m99_CloudFog_3m`, a sheet of cloud banks the cards' UVs pick
