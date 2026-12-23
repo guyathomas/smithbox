@@ -21,5 +21,7 @@ pub use banks_info::SoundBanksInfo;
 pub use fev::{FevEvent, FevFile, SoundDef, Waveform};
 pub use fsb::{FsbFile, Sample};
 pub use hirc::{Action, HircEvent, Node, NodeType, WwiseHirc};
-pub use names::{bank_alias, event_name, match_event_names, parse_sound_id, BankAlias, EventNameMatches, SoundId};
+pub use names::{
+    bank_alias, event_name, file_stem, match_event_names, parse_sound_id, BankAlias, EventNameMatches, SoundId,
+};
 pub use wem::WemHeader;

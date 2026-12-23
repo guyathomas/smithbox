@@ -41,7 +41,7 @@ pub struct Sound {
 }
 
 impl Media {
-    /// The wem in the bank's file. Fails if it is outside.
+    /// The wem in the bank's file. Fails if it isn't all there; for [`WemHeader`](crate::WemHeader) its start is enough.
     pub fn data<'a>(&self, bank: &'a [u8]) -> Result<&'a [u8]> {
         Data(bank).bytes(self.offset, self.size.into())
     }

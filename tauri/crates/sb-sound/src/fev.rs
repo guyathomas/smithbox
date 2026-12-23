@@ -1,4 +1,5 @@
 use crate::data::Data;
+use crate::names::file_stem;
 use regex::Regex;
 use sb_io::{Error, Result};
 use serde::Serialize;
@@ -71,7 +72,7 @@ pub struct FevEvent {
     pub partial: bool,
 }
 
-/// The names events have in the games, such as c107001001. As in C#, a line feed at the end is let through.
+/// As in C#, a line feed at the end is let through.
 static EVENT_NAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[a-z][0-9]{9,10}\n?$").unwrap());
 
 static LANGUAGE: LazyLock<Regex> = LazyLock::new(|| {
@@ -88,8 +89,7 @@ const LAYER_HEADER_SIZE: i64 = 20;
 impl Waveform {
     /// The file name without its folder and extension, as the sample is called in the bank.
     pub fn file_stem(&self) -> &str {
-        let name = self.path.rsplit(['/', '\\']).next().unwrap_or_default();
-        name.rsplit_once('.').map_or(name, |(stem, _)| stem)
+        file_stem(&self.path)
     }
 }
 
@@ -141,6 +141,11 @@ impl FevFile {
         }
         fev.read_legacy_events(d, range)?;
         Ok(fev)
+    }
+
+    /// Whether a name is one the games' events have, such as c107001001. The string table has names of other things too.
+    pub fn is_event_name(name: &str) -> bool {
+        EVENT_NAME.is_match(name)
     }
 
     /// The bank a language's bank belongs to (BB sprj_c1020_eng: sprj_c1020, SDT vm10_enu: vm10). Such banks have no
@@ -240,7 +245,7 @@ impl FevFile {
     }
 
     fn read_events(&mut self, d: Data, range: Range<i64>) -> Result<()> {
-        let is_event: Vec<bool> = self.strings.iter().map(|name| EVENT_NAME.is_match(name)).collect();
+        let is_event: Vec<bool> = self.strings.iter().map(|name| Self::is_event_name(name)).collect();
         let mut starts = Vec::new();
         let mut q = range.start;
         while q + 0xC0 <= range.end {
@@ -288,7 +293,7 @@ impl FevFile {
             }
             let has_layer = (1..=64).contains(&d.i32(layers)?)
                 && LayerHeader::read(d, layers + 4, range.end, defs, false)?.is_some();
-            if has_layer || EVENT_NAME.is_match(&name) {
+            if has_layer || Self::is_event_name(&name) {
                 starts.push(Start { at, layers, name, has_layer });
                 q = layers;
             }

@@ -58,11 +58,25 @@ static VOICE_BANK: LazyLock<Regex> = LazyLock::new(|| regex(r"^vc(\d{3})\n?$"));
 
 const BANK_PREFIXES: [&str; 6] = ["cs_", "fdp_", "frpg2_", "frpg_", "sprj_", "fdlc_"];
 
+impl SoundId {
+    /// The name FMOD's events have, such as `c107001001`.
+    pub fn name(&self) -> String {
+        format!("{}{:09}", self.kind, self.number)
+    }
+}
+
 impl Display for SoundId {
     /// The number, as params have it.
     fn fmt(&self, f: &mut Formatter) -> fmt::Result {
         self.number.fmt(f)
     }
+}
+
+/// The name of a sample or source file without its folder (after `/` or `\\`) and extension. Names of samples and what
+/// refers to them are compared by it.
+pub fn file_stem(path: &str) -> &str {
+    let name = path.rsplit(['/', '\\']).next().unwrap_or_default();
+    name.rsplit_once('.').map_or(name, |(stem, _)| stem)
 }
 
 /// The sound a sample, wem or event is, from its name.
@@ -103,7 +117,7 @@ pub fn bank_alias(bank_name: &str) -> Option<BankAlias> {
 
 /// The name of the Wwise event that starts (`Play`) or ends (`Stop`) a sound, such as `Play_s000806100`.
 pub fn event_name(prefix: &str, id: SoundId) -> String {
-    format!("{prefix}_{}{:09}", id.kind, id.number)
+    format!("{prefix}_{}", id.name())
 }
 
 /// Finds the names of a bank's events that no list has a name for, by trying names.
