@@ -53,7 +53,8 @@ impl Contents {
     }
 
     /// The bytes of the file for those that read a map which isn't saved. References to names that don't exist keep a
-    /// map from being saved; here they are left empty, so that the rest can be read.
+    /// map from being saved, as do models that can't be made from their names. Here they are left empty, so that the
+    /// rest can be read.
     pub fn to_readable_bytes(&self) -> Result<Vec<u8>> {
         let file = self.to_file()?;
         let missing = file.missing_references()?;
@@ -65,7 +66,10 @@ impl Contents {
             let Some((place, id, entry)) = readable.referrer(missing) else { continue };
             let mut copy = entry.copy_entry();
             if let Some(entry) = Arc::get_mut(&mut copy) {
-                for path in references_to(entry, &missing.name) {
+                // The model of a part counts as well, but not as a reference that the user can clear
+                let model = "ModelName".parse::<FieldPath>()?;
+                let is_model = model.get(entry).is_ok_and(|name| name.as_str() == Some(&missing.name));
+                for path in references_to(entry, &missing.name).into_iter().chain(is_model.then_some(model)) {
                     path.set(entry, Value::Null)?;
                 }
             }

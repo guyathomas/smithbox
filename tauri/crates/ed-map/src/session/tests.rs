@@ -7,6 +7,7 @@ use sb_maps::read::{MapFile, MapInfo};
 use sb_msb::{er, Entry, MsbParam};
 use sb_project::vfs::VfsPath;
 
+use super::snapshot::Contents;
 use super::*;
 
 fn path(text: &str) -> VfsPath {
@@ -240,4 +241,59 @@ fn views_keep_what_is_selected_until_it_is_gone() {
     let last = project.parts.get::<MapViews>().unwrap().check_close(0);
     assert_eq!(last.unwrap_err().code, ErrorCode::Refused);
     assert_eq!(MapViews::close(&mut project, 0).unwrap_err().code, ErrorCode::Refused);
+}
+
+/// The maps of `sb-maps`, one of every format.
+fn every_format() -> impl Iterator<Item = (&'static str, MapFile)> {
+    use sb_contract::ProjectType::{AC6, BB, DB_NT, DES, DS1, DS2S, DS3, ER, NR, SDT};
+    let formats = [
+        ("des", DES),
+        ("ds1", DS1),
+        ("ds2s", DS2S),
+        ("bb", BB),
+        ("ds3", DS3),
+        ("sdt", SDT),
+        ("er", ER),
+        ("nr", NR),
+        ("ac6", AC6),
+        ("db_nt", DB_NT),
+    ];
+    formats.into_iter().map(|(name, game)| {
+        let file = format!("{}/../sb-maps/tests/fixtures/read/{name}_original.msb.dcx", env!("CARGO_MANIFEST_DIR"));
+        (name, MapFile::read(game, &std::fs::read(file).unwrap(), &Default::default()).unwrap())
+    })
+}
+
+#[test]
+fn a_map_can_be_read_whatever_name_is_missing() {
+    for (format, file) in every_format() {
+        let mut project = Project::new(ProjectId(1), Shared::default());
+        project.parts.insert(MapSession::default());
+        let info = MapInfo { name: "m24_01_00_00".into(), alias: String::new(), path: path("/map/m24_01_00_00.msb") };
+        let id = MapSession::open(&mut project, info, 0, file, Node::default()).unwrap();
+        let session = session(&mut project);
+        let mut names = Vec::new();
+        for (object, _, entry) in session.map(id).unwrap().entries() {
+            sb_fields::walk(entry, &mut |path, _, value| {
+                if value.as_str().is_some() && path.to_string() != "Name" {
+                    names.push((object, path.clone()));
+                }
+            });
+        }
+        let mut fields = std::collections::BTreeSet::new();
+        for (object, field) in names {
+            let old = session.edit(id).unwrap().set(object, &field, "gone".into()).unwrap();
+            let contents = Contents::new(session.map(id).unwrap());
+            if contents.to_file().unwrap().to_bytes().is_err() {
+                let bytes = contents.to_readable_bytes().unwrap_or_else(|error| panic!("{format} {field}: {error}"));
+                // As if the field had nothing
+                session.edit(id).unwrap().set(object, &field, Value::Null).unwrap();
+                let empty = Contents::new(session.map(id).unwrap()).to_file().unwrap().to_bytes().unwrap();
+                assert!(bytes == empty, "{format} {field}");
+                fields.insert(field.to_string());
+            }
+            session.edit(id).unwrap().set(object, &field, old).unwrap();
+        }
+        assert!(fields.contains("ModelName") && fields.len() > 2, "{format}: {fields:?}");
+    }
 }
