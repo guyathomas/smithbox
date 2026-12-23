@@ -6,6 +6,7 @@ mod world;
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::sync::Arc;
 
 use ed_model::model_core::flver0::{only_flver_file, ModelFile};
@@ -15,13 +16,13 @@ use ed_model::model_edits::DeleteObjects;
 use sb_assets::flver::flver0::Flver0;
 use sb_assets::flver::flver2::{FaceSet, Flver2, Material, Texture};
 use sb_assets::flver::Dummy;
-use sb_containers::binder::FileFlags;
+use sb_containers::binder::{Bxf4, FileFlags};
 use sb_containers::{decompress, write_file, BinderFile, Bnd3, DcxType, ReadOptions};
 use sb_contract::{ErrorCode, ProjectType, SaveScope};
 use sb_edit::Edit as _;
 use sb_io::{SoulsFile, Vector3};
-use sb_project::vfs::Text;
-use sb_settings::json;
+use sb_project::vfs::{self, FileSystem, Listed, Text, VfsPath};
+use sb_settings::{json, Settings};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Deserializer};
 use world::{bank, World};
@@ -310,6 +311,46 @@ fn the_only_model_of_a_binder() {
         assert_eq!(only_flver_file(&files), usize::try_from(binder.index).ok(), "{:?}", binder.names);
     }
     assert_eq!(only_flver_file(&[file(None), file(Some("a.flv".into()))]), Some(1));
+}
+
+/// Two files that are saved after the first read of one of them.
+struct SavedMeanwhile {
+    header: VfsPath,
+    before: [Arc<[u8]>; 2],
+    after: [Arc<[u8]>; 2],
+    reads: AtomicUsize,
+}
+
+impl FileSystem for SavedMeanwhile {
+    fn try_read(&self, path: &VfsPath) -> sb_contract::Result<Option<Arc<[u8]>>> {
+        let files = if self.reads.fetch_add(1, Relaxed) == 0 { &self.before } else { &self.after };
+        Ok(Some(files[usize::from(*path != self.header)].clone()))
+    }
+    fn exists(&self, _: &VfsPath) -> bool {
+        true
+    }
+    fn list(&self, _: &VfsPath) -> sb_contract::Result<Vec<Listed>> {
+        Ok(Vec::new())
+    }
+    fn source(&self, _: &VfsPath) -> Option<vfs::Source> {
+        None
+    }
+}
+
+/// The old header has other places than the new data.
+#[test]
+fn a_split_binder_that_is_saved_between_the_reads_of_its_files() {
+    let pair = |sizes: [usize; 2]| {
+        let file = |size| BinderFile::new(FileFlags::FLAG1, 0, Some("m10_0001.flv".into()), vec![7; size]);
+        let (header, data) = Bxf4 { files: sizes.map(file).to_vec(), ..Default::default() }.write().unwrap();
+        [header.into(), data.into()]
+    };
+    let header = VfsPath::new("model/map/m10_02_00_00.mapbhd").unwrap();
+    let files = SavedMeanwhile { header, before: pair([5000, 100]), after: pair([20, 30]), reads: AtomicUsize::new(0) };
+    let reading = Reading::new(ProjectType::DS2S, &Settings::default()).unwrap();
+    let binder = ModelBinder::read(&files, &files.header, &reading).unwrap().unwrap();
+    let read: Vec<_> = binder.files().iter().map(|file| file.bytes.len()).collect();
+    assert_eq!((read, files.reads.load(Relaxed)), (vec![20, 30], 6));
 }
 
 #[derive(Deserialize)]

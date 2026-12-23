@@ -387,10 +387,10 @@ impl ModelDoc {
         &self.mesh_sources
     }
 
-    /// For a copy of a mesh.
-    pub fn set_mesh_source(&mut self, mesh: u32, source: Option<usize>) {
+    /// A copy of a mesh is drawn from the same submesh.
+    pub fn copy_mesh_source(&mut self, mesh: u32, original: u32) {
         let mut sources = self.mesh_sources.lock();
-        match source {
+        match sources.get(&original).copied() {
             Some(source) => sources.insert(mesh, source),
             None => sources.remove(&mesh),
         };

@@ -86,7 +86,7 @@ pub fn models_in(cx: &TaskContext, container: u32) -> Result<Vec<String>> {
 
 /// Reads something of a file without holding the project, and then calls `end` once, also when the task was cancelled or the
 /// read panicked. It is read again when a save of the file began meanwhile: a model that was edited, saved and closed since
-/// the read must not be opened as it was before.
+/// the read must not be opened as it was before, and the two files of a split binder can be from before and after the save.
 fn read_then<T, R>(
     cx: &TaskContext,
     container: u32,
@@ -94,11 +94,11 @@ fn read_then<T, R>(
     end: impl Fn(&mut Project, Result<T>) -> Result<R>,
 ) -> Result<R> {
     loop {
-        let mut saves = 0;
+        let mut saves = None;
         let result = catch_unwind(AssertUnwindSafe(|| {
             let (source, file) = cx.edit(|project| {
                 let bank = project.parts.get_mut::<ModelBank>()?;
-                saves = bank.saves(container);
+                saves = Some(bank.saves(container));
                 let file = bank.container(container)?.clone();
                 Ok((Source::of(project)?, file))
             })?;
@@ -111,8 +111,9 @@ fn read_then<T, R>(
             Err(panic) => (Err(AppError::internal("A file couldn't be read")), Some(panic)),
         };
         let done = cx.uncancellable().edit(|project| {
-            let bank = project.parts.get_mut::<ModelBank>();
-            if result.is_ok() && bank.is_ok_and(|bank| bank.saves(container) != saves) {
+            let now = project.parts.get_mut::<ModelBank>().ok().map(|bank| bank.saves(container));
+            // The second time a task that was cancelled doesn't get so far
+            if panic.is_none() && saves.is_some() && now.is_some() && now != saves {
                 return Ok(None);
             }
             ModelViews::release(project, |project| end(project, result)).map(Some)
@@ -203,7 +204,8 @@ fn load_model(cx: &TaskContext, view: u32, container: u32, name: &str) -> Result
 
 /// Opens a model without showing it, for a tool that changes many (`LoadForEdit`). One with edits is closed by itself once it
 /// is saved and no undo step needs it anymore. When the tool changed nothing it has to call [`close_unused`]. As long as the
-/// model has no edits, a view that is told to show it reads it again, and the tool then gets `NotFound`.
+/// model has no edits the tool can lose it, and gets `NotFound` then: a view that is told to show it reads it again, and one
+/// that shows it closes it when it goes on to another.
 pub fn load_for_edit(cx: &TaskContext, container: u32, name: &str) -> Result<DocId> {
     let open = cx.read(|project| Ok(project.parts.get::<ModelBank>()?.find(container, name).map(|doc| doc.id)))?;
     if let Some(open) = open {

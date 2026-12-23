@@ -116,7 +116,13 @@ impl ModelBinder {
 
     /// `None` when one of the two isn't there or has nothing in it.
     pub fn read_pair(fs: &dyn FileSystem, header: &VfsPath, data: &VfsPath, reading: &Reading) -> Result<Option<Self>> {
-        let (Some(header), Some(data)) = (fs.try_read(header)?, fs.try_read(data)?) else { return Ok(None) };
+        let (header, data) = loop {
+            let (Some(first), Some(second)) = (fs.try_read(header)?, fs.try_read(data)?) else { return Ok(None) };
+            // A save writes both, and can do so between the two reads. The old header doesn't fit the new data
+            if fs.try_read(header)?.as_ref() == Some(&first) {
+                break (first, second);
+            }
+        };
         if header.is_empty() || data.is_empty() {
             return Ok(None);
         }

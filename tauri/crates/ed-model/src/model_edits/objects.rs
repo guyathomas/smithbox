@@ -193,7 +193,7 @@ impl Action for DuplicateObjects {
             let index = model.objects(kind).len();
             model.insert(index, *id, object)?;
             match kind {
-                ObjectKind::Mesh => model.set_mesh_source(*id, model.mesh_source(*original)),
+                ObjectKind::Mesh => model.copy_mesh_source(*id, *original),
                 ObjectKind::Node => nodes.extend(model.index(kind, *original).map(|original| (original, index))),
                 _ => {}
             }
