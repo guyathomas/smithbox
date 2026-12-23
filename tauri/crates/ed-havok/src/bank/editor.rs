@@ -38,7 +38,9 @@ impl Editor for HavokEditor {
         }
         cx.edit(|project| {
             HavokBank::close_all(project, self.id())?;
-            project.parts.get_or_default::<HavokBank>().names = names;
+            let bank = project.parts.get_or_default::<HavokBank>();
+            bank.names = names;
+            bank.statuses.clear();
             Ok(())
         })
     }
@@ -59,7 +61,7 @@ impl Editor for HavokEditor {
                 unsaved.push(UnsavedFile { editor: self.id().to_owned(), name, doc: Some(doc) });
             }
         };
-        for binder in bank.binders().filter(|binder| binder.category.editor() == self.id()) {
+        for binder in bank.binders().filter(|binder| binder.is_in(self.id())) {
             add(format!("{} : {}", binder.path, text.get("HAVOK_Data_Unsaved_File_Actions")), binder.id);
             binder.open_files().for_each(|(entry, doc)| add(binder.title(entry), doc));
         }
@@ -73,7 +75,7 @@ impl Editor for HavokEditor {
 
     fn mark_unsaved(&self, project: &mut Project) {
         let Ok(bank) = project.parts.get::<HavokBank>() else { return };
-        let binders = bank.binders().filter(|binder| binder.category.editor() == self.id());
+        let binders = bank.binders().filter(|binder| binder.is_in(self.id()));
         let docs: Vec<_> = binders.flat_map(|binder| binder.open_files().map(|(_, doc)| doc)).collect();
         docs.into_iter().for_each(|doc| project.mark_unsaved(doc));
     }

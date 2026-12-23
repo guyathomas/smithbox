@@ -1,10 +1,10 @@
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
 
 use parking_lot::Mutex;
 use sb_containers::binder::FileFlags;
 use sb_containers::{BinderFile, DcxType};
-use sb_contract::{AppError, DocId, Result, VanillaStatus};
+use sb_contract::{AppError, DocId, Result};
 use sb_havok::HavokDocument;
 use sb_project::vfs::VfsPath;
 
@@ -22,6 +22,8 @@ pub struct HavokBinder {
     pub name: String,
     /// That of the list it was opened from first.
     pub category: Category,
+    /// Those that opened it. Bloodborne's animations of a character are in one binder with its behaviors.
+    pub(super) editors: BTreeSet<&'static str>,
     /// The document that is unsaved when files were added, removed, renamed or compressed in another way.
     pub id: DocId,
     pub(super) entries: Arc<Vec<BinderEntry>>,
@@ -29,7 +31,6 @@ pub struct HavokBinder {
     pub(super) stored: HashMap<u32, Stored>,
     pub(super) open: BTreeMap<u32, DocId>,
     pub(super) version: u64,
-    pub(super) statuses: Option<HashMap<String, VanillaStatus>>,
     pub(super) originals: HashMap<u32, Original>,
 }
 
@@ -103,6 +104,11 @@ impl BinderEntry {
 }
 
 impl HavokBinder {
+    /// Whether an editor has opened it, and so lists and saves what is unsaved in it.
+    pub fn is_in(&self, editor: &str) -> bool {
+        self.editors.contains(editor)
+    }
+
     /// The files that a category lists, in the order of the binder. Of several with the same name it is the first.
     pub fn files(&self, category: Category) -> impl Iterator<Item = &BinderEntry> {
         let mut seen = HashSet::new();

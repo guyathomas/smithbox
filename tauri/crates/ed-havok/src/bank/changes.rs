@@ -8,7 +8,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use sb_containers::{is_dcx, DcxType};
+use sb_containers::{is_dcx, unwrap_dcx, DcxType};
 use sb_contract::{
     Action, AppError, ChangedIds, Changes, Description, DocId, HistoryId, InFile, Project, Result, TaskContext,
 };
@@ -26,6 +26,8 @@ use super::{HavokBank, HavokBinder};
 use crate::doc_model::HavokDocs;
 
 /// A change to the list of a binder's files. It is one step in the history of a view, and written with the next save.
+///
+/// As in C#, all files with the name of one that is chosen are changed with it, except by a deletion.
 #[derive(Debug, Clone)]
 pub enum FileChange {
     /// Copies files into the binder. One whose name is taken gets a number.
@@ -73,7 +75,8 @@ impl FileChange {
         }
     }
 
-    /// The answer is the files that were changed or added. None when there is nothing to change; then there is no step.
+    /// The answer is the files that were changed or added. None when there is nothing to change; then there is no step. An error
+    /// when nothing could be changed; what couldn't be changed beside others is in the log.
     pub fn execute(&self, cx: &TaskContext, view: HistoryId, binder: &VfsPath) -> Result<Vec<u32>> {
         let prepare = || {
             let files = cx.read(|project| Files::of(project, binder))?;
@@ -84,15 +87,19 @@ impl FileChange {
             self.plan(cx, files)
         };
         retry(cx, binder, prepare, |project, plan| {
-            let Some(plan) = plan else { return Ok(Vec::new()) };
             let changed = plan.action.changed.clone();
-            project.execute(view, Box::new(plan.action))?;
+            if !changed.is_empty() {
+                project.execute(view, Box::new(plan.action))?;
+            } else if let Some(error) = plan.failed.first() {
+                return Err(error.clone());
+            }
             plan.log.iter().for_each(|line| tracing::info!("{line}"));
+            plan.failed.iter().for_each(|error| tracing::error!("{error}"));
             Ok(changed)
         })
     }
 
-    fn plan(&self, cx: &TaskContext, files: Files) -> Result<Option<Plan>> {
+    fn plan(&self, cx: &TaskContext, files: Files) -> Result<Plan> {
         let mut plan = Plan::new(self, &files);
         let (source, text) = (&files.source, &files.source.text);
         let log = |key: &str, arguments: &[&str]| text(&format!("HAVOK_FileView_ContextAction_{key}"), arguments);
@@ -126,8 +133,11 @@ impl FileChange {
                     return Err(AppError::refused(log("Rename_Name_Taken", &[name, &files.name])));
                 }
                 if renamed != *entry.name {
-                    plan.log.push(log("Rename_Log", &[stem(&entry.name), stem(&renamed)]));
-                    plan.change(BinderEntry { name: renamed.into(), ..entry.clone() });
+                    let new: Arc<str> = renamed.into();
+                    for entry in files.with_names_of(&[*file])? {
+                        plan.log.push(log("Rename_Log", &[stem(&entry.name), stem(&new)]));
+                        plan.change(BinderEntry { name: new.clone(), ..entry.clone() });
+                    }
                 }
             }
             Self::Insert(inserted) => {
@@ -145,12 +155,18 @@ impl FileChange {
             Self::Compress(compressed) => {
                 let container = source.existing_container(From::Project, &files.path)?;
                 let compression = files.usual_compression(&container);
-                let failed = |error| source.explain("HAVOK_FileView_ContextAction_Compress_FAIL", &files.name, error);
-                check_compression(compression).map_err(failed)?;
-                for uid in compressed {
-                    let entry = files.entry(*uid)?;
-                    if entry.is_compressed() || is_dcx(files.content(&container, entry)?) {
+                for entry in files.with_names_of(compressed)? {
+                    let is_compressed = match entry.compression {
+                        Some(compression) => compression != DcxType::None,
+                        None => is_dcx(files.content(&container, entry)?),
+                    };
+                    if entry.is_compressed() || is_compressed {
                         plan.log.push(log("Compress_Skipped_Log", &[stem(&entry.name)]));
+                        continue;
+                    }
+                    if let Err(error) = check_compression(compression) {
+                        let key = "HAVOK_FileView_ContextAction_Compress_FAIL";
+                        plan.failed.push(source.explain(key, stem(&entry.name), error));
                         continue;
                     }
                     plan.log.push(log("Compress_Log", &[stem(&entry.name), &name_of(compression)]));
@@ -161,21 +177,31 @@ impl FileChange {
                 }
             }
             Self::Recompress(changed, compression) => {
-                let failed =
-                    |error| source.explain("HAVOK_FileView_ContextAction_ChangeCompression_FAIL", &files.name, error);
-                check_compression(*compression).map_err(failed)?;
                 let container = source.existing_container(From::Project, &files.path)?;
-                for uid in changed {
-                    let entry = files.entry(*uid)?;
+                for entry in files.with_names_of(changed)? {
                     let name = stem(&entry.name);
                     if !entry.is_compressed() {
                         plan.log.push(log("ChangeCompression_Skipped_Log", &[name]));
                         continue;
                     }
-                    let old = files.compression(&container, entry)?;
-                    if old == *compression {
-                        continue;
-                    }
+                    // The save compresses it anew, and must be able to
+                    let content = files.content(&container, entry)?;
+                    let old = unwrap_dcx(content, &source.options).map_err(AppError::from).and_then(|_| {
+                        let old = files.compression(&container, entry)?;
+                        if old != *compression {
+                            check_compression(*compression)?;
+                        }
+                        Ok(old)
+                    });
+                    let old = match old {
+                        Ok(old) if old == *compression => continue,
+                        Ok(old) => old,
+                        Err(error) => {
+                            let key = "HAVOK_FileView_ContextAction_ChangeCompression_FAIL";
+                            plan.failed.push(source.explain(key, name, error));
+                            continue;
+                        }
+                    };
                     let names = [name, &name_of(old), &name_of(*compression)];
                     plan.log.push(log("ChangeCompression_Log", &names));
                     plan.keep_undone(BinderEntry { compression: Some(old), ..entry.clone() });
@@ -183,9 +209,8 @@ impl FileChange {
                 }
             }
         }
-        let is_changed = !plan.action.changed.is_empty();
         plan.action.after = Arc::new(plan.after.split_off(0));
-        Ok(is_changed.then_some(plan))
+        Ok(plan)
     }
 }
 
@@ -227,6 +252,12 @@ impl Files {
 
     fn entry(&self, file: u32) -> Result<&BinderEntry> {
         self.entries.iter().find(|entry| entry.uid == file).ok_or_else(gone)
+    }
+
+    /// These files and all others with their names, in the order of the binder.
+    fn with_names_of(&self, files: &[u32]) -> Result<impl Iterator<Item = &BinderEntry>> {
+        let names: HashSet<_> = files.iter().map(|file| Ok(&*self.entry(*file)?.name)).collect::<Result<_>>()?;
+        Ok(self.entries.iter().filter(move |entry| names.contains(&*entry.name)))
     }
 
     fn content<'a>(&'a self, container: &'a Container, entry: &BinderEntry) -> Result<&'a [u8]> {
@@ -300,13 +331,11 @@ impl Copies {
     fn of(project: &Project, _: &Source, clipboard: &Clipboard) -> Result<Self> {
         let bank = project.parts.get::<HavokBank>()?;
         let open = bank.binder(&clipboard.binder).map(|binder| {
+            // Files that were renamed since then are copied all the same
+            let name = |(uid, name): &(u32, Arc<str>)| binder.file(*uid).map_or(name, |entry| &entry.name).clone();
+            let names: HashSet<Arc<str>> = clipboard.files.iter().map(name).collect();
             // In the order of the binder, as in C#
-            let is_copied = |entry: &&BinderEntry| {
-                clipboard
-                    .files
-                    .iter()
-                    .any(|(uid, name)| *uid == entry.uid || binder.file(*uid).is_none() && *name == entry.name)
-            };
+            let is_copied = |entry: &&BinderEntry| names.contains(&entry.name);
             binder.entries.iter().filter(is_copied).map(|entry| Copied::new(project, binder, entry)).collect()
         });
         Ok(Self {
@@ -334,6 +363,8 @@ struct Plan {
     action: ListChange,
     after: Vec<BinderEntry>,
     log: Vec<String>,
+    /// Why files can't be changed. The others are changed all the same.
+    failed: Vec<AppError>,
 }
 
 impl Plan {
@@ -347,7 +378,7 @@ impl Plan {
             added: Vec::new(),
             changed: Vec::new(),
         };
-        Self { action, after: files.entries.to_vec(), log: Vec::new() }
+        Self { action, after: files.entries.to_vec(), log: Vec::new(), failed: Vec::new() }
     }
 
     /// Adds a file at the end, with an ID above all others.

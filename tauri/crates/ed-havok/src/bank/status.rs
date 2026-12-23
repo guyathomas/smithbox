@@ -22,32 +22,57 @@ pub fn binder_status(files: &ProjectFiles, binder: &VfsPath) -> VanillaStatus {
     }
 }
 
-impl HavokBinder {
-    /// How a file, as it is saved, compares with the game's file of the same name (`HavokBank.EntryStatus`). `None` until
-    /// [`refresh_statuses`] has compared them, and for a file that isn't saved yet.
-    pub fn status(&self, files: &ProjectFiles, file: u32) -> VanillaStatus {
-        let Some(Stored::Disk { name, .. }) = self.stored.get(&file) else { return VanillaStatus::None };
-        let status = binder_status(files, &self.path);
-        if status != VanillaStatus::Modified {
-            return status;
+impl HavokBank {
+    /// How a file of a saved binder compares with the game's file of the same name (`HavokBank.EntryStatus`). The binder needn't
+    /// be open. `None` until [`refresh_statuses`] has compared them.
+    pub fn status(&self, files: &ProjectFiles, binder: &VfsPath, name: &str) -> VanillaStatus {
+        match binder_status(files, binder) {
+            VanillaStatus::Modified => {
+                let known = self.statuses.get(binder).and_then(|statuses| statuses.get(&to_lower_invariant(name)));
+                known.copied().unwrap_or(VanillaStatus::None)
+            }
+            status => status,
         }
-        let known = self.statuses.as_ref().and_then(|statuses| statuses.get(&to_lower_invariant(name)));
-        known.copied().unwrap_or(VanillaStatus::None)
+    }
+
+    /// The same for a file of an open binder, as it is saved. `None` for one that isn't saved yet.
+    pub fn status_of(&self, files: &ProjectFiles, file: u32) -> VanillaStatus {
+        let binder = self.binder_of(file).ok();
+        match binder.and_then(|binder| Some((binder, binder.stored.get(&file)?))) {
+            Some((binder, Stored::Disk { name, .. })) => self.status(files, &binder.path, name),
+            _ => VanillaStatus::None,
+        }
     }
 
     /// Whether [`refresh_statuses`] has something to do.
-    pub fn needs_statuses(&self, files: &ProjectFiles) -> bool {
-        self.statuses.is_none() && binder_status(files, &self.path) == VanillaStatus::Modified
+    pub fn needs_statuses(&self, files: &ProjectFiles, binder: &VfsPath) -> bool {
+        !self.statuses.contains_key(binder) && binder_status(files, binder) == VanillaStatus::Modified
     }
 }
 
-/// Compares the files of a saved binder with the game's. It reads both binders.
+/// Compares the files of a saved binder with the game's. It reads both binders. When one can't be read, that is in the log, and
+/// the files have no status until the binder is saved.
 pub fn refresh_statuses(cx: &TaskContext, binder: &VfsPath) -> Result<()> {
     let (source, version) = cx.read(|project| {
         let version = project.parts.get::<HavokBank>()?.binder(binder).map(HavokBinder::version);
         Ok((Source::of(project)?, version))
     })?;
-    let Some(ours) = source.container(From::Project, binder)? else { return Ok(()) };
+    let statuses = compare(&source, binder).unwrap_or_else(|error| {
+        tracing::error!("Failed to compare {binder} with the game's copy: {error}");
+        HashMap::new()
+    });
+    cx.edit(|project| {
+        let bank = project.parts.get_mut::<HavokBank>()?;
+        // Unless it was saved in the meantime
+        if bank.binder(binder).map(HavokBinder::version) == version {
+            bank.statuses.insert(binder.clone(), statuses);
+        }
+        Ok(())
+    })
+}
+
+fn compare(source: &Source, binder: &VfsPath) -> Result<HashMap<String, VanillaStatus>> {
+    let Some(ours) = source.container(From::Project, binder)? else { return Ok(HashMap::new()) };
     let game = source.container(From::Game, binder)?;
     let originals = game.as_ref().map(originals).unwrap_or_default();
     let status = |name: &str, data: &[u8]| match originals.get(name) {
@@ -61,12 +86,5 @@ pub fn refresh_statuses(cx: &TaskContext, binder: &VfsPath) -> Result<()> {
         let status = status(&name, &file.bytes);
         statuses.insert(name, status);
     }
-    cx.edit(|project| {
-        let binder = project.parts.get_mut::<HavokBank>()?.binders.get_mut(binder);
-        // Saved in the meantime
-        if let Some(binder) = binder.filter(|binder| Some(binder.version) == version) {
-            binder.statuses = Some(statuses);
-        }
-        Ok(())
-    })
+    Ok(statuses)
 }

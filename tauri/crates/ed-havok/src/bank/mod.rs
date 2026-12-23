@@ -23,10 +23,10 @@ mod saving;
 mod source;
 mod status;
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
-use sb_contract::{AppError, DocId, HistoryId, Part, Project, Registry, Result};
+use sb_contract::{AppError, DocId, HistoryId, Part, Project, Registry, Result, VanillaStatus};
 use sb_edit::{Edit, IdBlocks};
 use sb_project::vfs::VfsPath;
 
@@ -60,6 +60,8 @@ pub struct HavokBank {
     blocks: IdBlocks<VfsPath>,
     shown: BTreeMap<HistoryId, Shown>,
     pub names: ObjectNames,
+    /// How the files of saved binders compare with the game's, by name. Also of binders that aren't open.
+    statuses: HashMap<VfsPath, HashMap<String, VanillaStatus>>,
 }
 
 impl Part for HavokBank {}

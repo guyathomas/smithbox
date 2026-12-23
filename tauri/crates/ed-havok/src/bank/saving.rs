@@ -28,7 +28,7 @@ pub fn pending_files(project: &Project, editor: &'static str, scope: SaveScope) 
     let Ok(bank) = project.parts.get::<HavokBank>() else { return Ok(Vec::new()) };
     let source = Source::of(project)?;
     let SaveScope::Current { view } = scope else {
-        let binders = bank.binders().filter(|binder| binder.category.editor() == editor);
+        let binders = bank.binders().filter(|binder| binder.is_in(editor));
         let jobs = binders.map(|binder| Job::new(project, &source, binder, None));
         return Ok(jobs.collect::<Result<Vec<_>>>()?.into_iter().flatten().map(Job::into_file).collect());
     };
@@ -129,6 +129,7 @@ impl Job {
             if let Ok(bank) = project.parts.get_mut::<HavokBank>() {
                 if let Some(binder) = bank.binders.get_mut(&path).filter(|binder| binder.id == id) {
                     binder.saved(entries.as_deref(), written.deleted);
+                    bank.statuses.remove(&path);
                 }
             }
             written.failed.into_iter().for_each(|doc| project.mark_unsaved(doc));
@@ -246,7 +247,6 @@ impl HavokBinder {
             *count += 1;
         }
         self.stored.extend(deleted.into_iter().map(|(uid, data)| (uid, Stored::Memory(data))));
-        self.statuses = None;
         self.version += 1;
     }
 }

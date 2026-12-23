@@ -212,13 +212,13 @@ impl World {
         let binder = path(binder);
         for _ in 0..2000 {
             let files = self.read_files();
-            if self.read(|_, bank| bank.binder(&binder).unwrap().needs_statuses(&files)) {
+            if self.read(|_, bank| bank.needs_statuses(&files, &binder)) {
                 refresh_statuses(&self.cx(), &binder).unwrap();
             }
             let statuses: BTreeMap<_, _> = self.read(|_, bank| {
                 let binder = bank.binder(&binder).unwrap();
                 let entries = binder.files(binder.category);
-                entries.map(|entry| (entry.name.to_string(), binder.status(&files, entry.uid))).collect()
+                entries.map(|entry| (entry.name.to_string(), bank.status_of(&files, entry.uid))).collect()
             });
             if !statuses.values().any(|status| *status == VanillaStatus::None) {
                 return statuses.into_iter().map(|(name, status)| (name, format!("{status:?}"))).collect();
@@ -409,24 +409,100 @@ fn names_with_folders() {
     assert_eq!(saved.iter().map(|file| file.id).collect::<Vec<_>>(), [0, 1, 2, 3, 4, 5, 6]);
 }
 
+/// All files with the name of a chosen one are changed with it, except by a deletion.
+#[test]
+fn files_with_the_same_name() {
+    let files = [("x.hkx", vanilla()), ("a.hkx", vanilla()), ("x.hkx", b"second".to_vec())];
+    let world = World::new(&[(format!("project{CHARACTERS}"), binder(&files))].into());
+    world.open(CHARACTERS);
+    let x = world.uid(CHARACTERS, "x.hkx");
+    let all_names = || -> Vec<String> {
+        world.read(|_, bank| {
+            let entries = bank.binder(&path(CHARACTERS)).unwrap().all_files();
+            entries.map(|entry| entry.name.to_string()).collect()
+        })
+    };
+    let clipboard = world.read(|_, bank| Clipboard::copy(bank, &[x])).unwrap();
+    world.change(CHARACTERS, FileChange::Rename { file: x, name: "z".to_owned() }).unwrap();
+    assert_eq!(all_names(), ["z.hkx", "a.hkx", "z.hkx"]);
+    world.change(CHARACTERS, FileChange::Compress(vec![x])).unwrap();
+    assert_eq!(all_names(), ["z.hkx.dcx", "a.hkx", "z.hkx.dcx"]);
+    world.change(CHARACTERS, FileChange::Recompress(vec![x], DcxType::DcxDflt11000_44_9)).unwrap();
+    world.change(CHARACTERS, FileChange::Paste(clipboard)).unwrap();
+    assert_eq!(all_names(), ["z.hkx.dcx", "a.hkx", "z.hkx.dcx", "z_1.hkx.dcx", "z_2.hkx.dcx"]);
+    world.save(SaveScope::All);
+    let saved = world.saved(CHARACTERS);
+    let plain = |file: &BinderFile| sb_containers::decompress(&file.bytes).unwrap();
+    for (first, second) in [(0, 2), (3, 4)] {
+        assert_eq!(plain(&saved[first]), (vanilla(), DcxType::DcxDflt11000_44_9));
+        assert_eq!(plain(&saved[second]).0, b"second");
+    }
+    world.change(CHARACTERS, FileChange::Delete(vec![x])).unwrap();
+    assert_eq!(all_names(), ["a.hkx", "z.hkx.dcx", "z_1.hkx.dcx", "z_2.hkx.dcx"]);
+}
+
+#[test]
+fn compressed_again_after_an_undo() {
+    let world = World::new(&[(format!("project{CHARACTERS}"), binder(&[("x.hkx", vanilla())]))].into());
+    world.open(CHARACTERS);
+    let x = world.uid(CHARACTERS, "x.hkx");
+    world.change(CHARACTERS, FileChange::Compress(vec![x])).unwrap();
+    world.save(SaveScope::All);
+    world.undo();
+    assert_eq!(world.names(CHARACTERS), ["x.hkx"]);
+    assert_eq!(world.change(CHARACTERS, FileChange::Compress(vec![x])).unwrap(), [x]);
+    world.save(SaveScope::All);
+    let saved = world.saved(CHARACTERS).swap_remove(0);
+    assert_eq!(saved.name.as_deref(), Some("x.hkx.dcx"));
+    assert_eq!(sb_containers::decompress(&saved.bytes).unwrap().0, vanilla());
+}
+
+/// A file that can't be read is left alone, and the binder can still be saved.
+#[test]
+fn damaged_files_are_not_compressed_anew() {
+    let good = sb_containers::compress(&vanilla(), DcxType::DcxDflt10000_44_9).unwrap();
+    let mut bad = good.clone();
+    bad[90..150].fill(0xff);
+    let files = [("bad.hkx.dcx", bad.clone()), ("good.hkx.dcx", good)];
+    let world = World::new(&[(format!("project{CHARACTERS}"), binder(&files))].into());
+    world.open(CHARACTERS);
+    let [bad_file, good_file] = ["bad.hkx.dcx", "good.hkx.dcx"].map(|name| world.uid(CHARACTERS, name));
+    let recompress = |files: &[u32]| FileChange::Recompress(files.to_vec(), DcxType::DcxDflt11000_44_9);
+    let error = world.change(CHARACTERS, recompress(&[bad_file])).unwrap_err();
+    assert!(error.message.contains("bad.hkx"), "{error:?}");
+    assert!(world.unsaved().is_empty());
+    assert_eq!(world.change(CHARACTERS, recompress(&[bad_file, good_file])).unwrap(), [good_file]);
+    world.save(SaveScope::All);
+    let saved = world.saved(CHARACTERS);
+    assert_eq!(saved[0].bytes, bad);
+    assert_eq!(sb_containers::decompress(&saved[1].bytes).unwrap(), (vanilla(), DcxType::DcxDflt11000_44_9));
+}
+
 #[test]
 fn refused_changes() {
     let mut files: BTreeMap<_, _> = fixture().files.into_iter().map(|(p, data)| (p, from_base64(&data))).collect();
     files.insert("project/chr/c1000.behbnd.dcx".to_owned(), binder(&[]));
     let world = World::new(&files);
     world.open(CHARACTERS);
-    let file = world.uid(CHARACTERS, "a.hkx");
     let refused = |binder: &str, change: FileChange| {
         let error = world.change(binder, change).unwrap_err();
         assert!(world.unsaved().is_empty());
         error
     };
+    let file = world.uid(CHARACTERS, "a.hkx");
+    // It isn't compressed
+    assert!(world.change(CHARACTERS, FileChange::Recompress(vec![file], DcxType::DcxKrak)).unwrap().is_empty());
     for name in ["", "  ", "a/b", r"a\b", "a:b", "B"] {
         let error = refused(CHARACTERS, FileChange::Rename { file, name: name.to_owned() });
         assert_eq!(error.code, ErrorCode::Refused, "{name}: {error:?}");
     }
     // Oodle isn't here
-    refused(CHARACTERS, FileChange::Recompress(vec![file], DcxType::DcxKrak));
+    world.open(BEHAVIORS);
+    let compressed = world.uid(BEHAVIORS, "Behaviors/c0001.hkx.dcx");
+    let error = refused(BEHAVIORS, FileChange::Recompress(vec![compressed], DcxType::DcxKrak));
+    assert!(error.message.contains("c0001.hkx"), "{error:?}");
+    world.open(CHARACTERS);
+    let file = world.uid(CHARACTERS, "a.hkx");
     assert_eq!(refused(CHARACTERS, FileChange::Delete(vec![9999])).code, ErrorCode::NotFound);
     assert!(world.change(CHARACTERS, FileChange::Rename { file, name: "a".to_owned() }).unwrap().is_empty());
     assert!(world.read(|project, _| project.docs_in_history().is_empty()));
@@ -776,6 +852,63 @@ fn two_editors() {
     assert_eq!(saved_name(&world, PLAYER, GRAPH), "x");
     HavokEditor::Havok.load(&world.cx()).unwrap();
     assert!(world.read(|_, bank| bank.binder(&path(PLAYER)).is_some()));
+}
+
+/// Bloodborne has the animations and the behaviors of a character in one binder, which both editors list.
+#[test]
+fn a_binder_of_both_editors() {
+    let world = player();
+    let views = [HAVOK, BEHAVIOR].map(|editor| HistoryId { editor, view: 0 });
+    let open = |view: HistoryId, category| open_binder(&world.cx(), Some(view), category, &path(PLAYER)).unwrap();
+    let unsaved = |editor: HavokEditor| world.read(|project, _| editor.unsaved(project).len());
+    open(views[0], Category::Animation);
+    open(views[1], Category::Behavior);
+    for (name, editor) in [("x", HavokEditor::Behavior), ("y", HavokEditor::Havok)] {
+        world.rename_variant(world.uid(PLAYER, GRAPH), name);
+        assert_eq!([HavokEditor::Behavior, HavokEditor::Havok].map(unsaved), [1, 1]);
+        editor.save(&world.cx(), SaveScope::All).unwrap();
+        assert_eq!(saved_name(&world, PLAYER, GRAPH), name);
+        assert_eq!([HavokEditor::Behavior, HavokEditor::Havok].map(unsaved), [0, 0]);
+    }
+
+    world.rename_variant(world.uid(PLAYER, GRAPH), "z");
+    HavokEditor::Havok.load(&world.cx()).unwrap();
+    assert_eq!([HavokEditor::Behavior, HavokEditor::Havok].map(unsaved), [1, 0]);
+    HavokEditor::Behavior.load(&world.cx()).unwrap();
+    assert_eq!(world.read(|_, bank| bank.binders().len()), 0);
+}
+
+/// The Behavior Editor lists the files of binders that aren't open.
+#[test]
+fn statuses_of_closed_binders() {
+    let game = [("a.hkx", vanilla())];
+    let ours = [("a.hkx", vanilla()), ("c.hkx", vanilla())];
+    let mut files: BTreeMap<_, _> = [(format!("project{PLAYER}"), binder(&ours))].into();
+    files.insert(format!("game{PLAYER}"), binder(&game));
+    files.insert(format!("project{CHARACTERS}"), binder(&ours));
+    files.insert(format!("game{CHARACTERS}"), b"no binder".to_vec());
+    let world = World::new(&files);
+    let statuses = |binder: &str| {
+        let binder = path(binder);
+        let mut asked = 0;
+        for _ in 0..400 {
+            let files = world.read_files();
+            if world.read(|_, bank| bank.needs_statuses(&files, &binder)) {
+                asked += 1;
+                refresh_statuses(&world.cx(), &binder).unwrap();
+            }
+            let found = world.read(|_, bank| ["A.hkx", "c.hkx"].map(|name| bank.status(&files, &binder, name)));
+            if asked > 0 {
+                assert!(!world.read(|_, bank| bank.needs_statuses(&files, &binder)));
+                return found;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+        panic!("{binder} was never compared");
+    };
+    assert_eq!(statuses(PLAYER), [VanillaStatus::Unchanged, VanillaStatus::Added]);
+    assert_eq!(statuses(CHARACTERS), [VanillaStatus::None; 2], "the game's can't be read, which is asked once");
+    assert_eq!(world.read(|_, bank| bank.binders().len()), 0);
 }
 
 #[test]

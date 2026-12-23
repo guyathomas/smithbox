@@ -223,12 +223,12 @@ impl HavokBank {
                     path: path.clone(),
                     name: binder_name(project, path),
                     category,
+                    editors: BTreeSet::new(),
                     id,
                     entries: Arc::default(),
                     stored: HashMap::new(),
                     open: BTreeMap::new(),
                     version: 0,
-                    statuses: None,
                     originals: HashMap::new(),
                 };
                 self.binders.insert(path.clone(), binder);
@@ -240,6 +240,7 @@ impl HavokBank {
         }
         // They are read again when a view opens them
         let binder = self.binder_mut(path)?;
+        binder.editors.insert(category.editor());
         let unneeded: Vec<_> =
             binder.open.iter().filter(|(_, doc)| !needed.contains(doc)).map(|(uid, _)| *uid).collect();
         for uid in unneeded {
@@ -253,7 +254,7 @@ impl HavokBank {
         let needed = self.needed(project);
         let is_unneeded = |binder: &&HavokBinder| {
             binder.path != *except
-                && binder.category.editor() == editor
+                && binder.is_in(editor)
                 && !needed.contains(&binder.id)
                 && !binder.open.values().any(|doc| needed.contains(doc))
                 && !self.shown.values().any(|shown| shown.binder == binder.path)
@@ -271,18 +272,19 @@ impl HavokBank {
         project.close_doc(binder.id).map(drop)
     }
 
-    /// Closes the binders of an editor with all that is unsaved in them. Undo steps that touched them are dropped.
+    /// Closes the binders that only this editor opened with all that is unsaved in them. Undo steps that touched them are dropped.
     pub(super) fn close_all(project: &mut Project, editor: &str) -> Result<()> {
         if !project.parts.contains::<Self>() {
             return Ok(());
         }
         let mut bank = project.parts.remove::<Self>().unwrap_or_default();
         bank.shown.retain(|view, _| view.editor != editor);
-        let paths: Vec<_> = bank
-            .binders()
-            .filter(|binder| binder.category.editor() == editor)
-            .map(|binder| binder.path.clone())
-            .collect();
+        let mut paths = Vec::new();
+        for binder in bank.binders.values_mut() {
+            if binder.editors.remove(editor) && binder.editors.is_empty() {
+                paths.push(binder.path.clone());
+            }
+        }
         let result = paths.iter().try_for_each(|path| bank.close(project, path));
         project.parts.insert(bank);
         result
