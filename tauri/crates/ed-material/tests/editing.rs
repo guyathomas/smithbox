@@ -2,7 +2,7 @@
 
 mod common;
 
-use common::{project, signature, World};
+use common::{matbin_param, project, signature, World};
 use ed_material::bank::MaterialBank;
 use ed_material::edit::*;
 use ed_material::material::*;
@@ -518,12 +518,7 @@ fn decoration<'a>(row: &'a Json, name: &str) -> Option<&'a Json> {
 fn with_params(world: &World, params: &[(&str, matbin::ParamValue)]) -> u32 {
     let file = matbin(world, "c1000_Body");
     let mut material = matbin_of(world, file);
-    let param = |(name, value): &(&str, matbin::ParamValue)| matbin::Param {
-        name: (*name).into(),
-        key: key_of(name),
-        value: value.clone(),
-    };
-    material.params = params.iter().map(param).collect();
+    material.params = params.iter().map(|(name, value)| matbin_param(name, value.clone())).collect();
     let change = Change::Content(Box::new(Material::Matbin(material)));
     let action = EditMaterials::of("content", file, vec![change]).unwrap();
     world.edit(|project| project.execute(history(0), Box::new(action))).unwrap();
