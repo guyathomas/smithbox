@@ -23,6 +23,9 @@ pub enum Which {
 }
 
 /// The files to write (`GparamBank.SaveGraphicsParam`), for `sb_edit::save`.
+///
+/// After a save, C# also empties what the viewports keep of these files (`FogVolumeBank.ClearSettingsCache`,
+/// `GparamLightingBank.ClearCache`, `ExistingViewportEnvironment.Invalidate`). That is for the packages that have them.
 pub fn pending_files(project: &Project, which: Which) -> Result<Vec<PendingFile>> {
     let files = project.parts.get::<GparamFiles>()?;
     let documents = project.documents();
@@ -67,8 +70,9 @@ impl Save {
         };
         let fs = files.files().fs();
         // C# doesn't write one that was deleted in the meantime either
-        let current = fs.try_read(path)?;
-        let current = current.ok_or_else(|| AppError::not_found(self.words.format(gone, &[&path.as_str()])))?;
+        let current = fs
+            .try_read(path)?
+            .ok_or_else(|| AppError { message: self.words.format(gone, &[&path.as_str()]), ..fs.missing(path) })?;
         self.check_counts()?;
         let plain = self.gparam.to_bytes()?;
         let data = self.compress(plain, self.compression)?;
@@ -79,7 +83,7 @@ impl Save {
         let (mut binder, compression) = self.reader.read_binder(&self.file, &current)?;
         let name = &self.file.name;
         let entry = find_entry(&binder, name).ok_or_else(|| {
-            AppError::not_found(self.words.format("EDITOR_Data_Failed_Locate_Internal_File", &[&name.as_str()]))
+            AppError::invalid(self.words.format("EDITOR_Data_Failed_Locate_Internal_File", &[&name.as_str()]))
         })?;
         // The one that was loaded, and copies of it. C# replaces every file with its name before the extension
         let old = std::mem::take(&mut binder.files[entry].bytes);
@@ -108,7 +112,8 @@ impl Save {
     /// As it was: `ParamEditor_CompressionOverride` isn't for these files, as in C#.
     fn compress(&self, plain: Vec<u8>, compression: DcxType) -> Result<Vec<u8>> {
         let words = self.words.clone();
-        let text: Text = Arc::new(move |key, _| words.get(key).to_owned());
+        // Its own text is about that setting
+        let text: Text = Arc::new(move |_, _| words.get("GPARAM_Save_Compression_Failed").to_owned());
         compress_for_save(plain, compression, &text)
     }
 }

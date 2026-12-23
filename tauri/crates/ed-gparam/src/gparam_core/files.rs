@@ -50,8 +50,9 @@ impl GparamFiles {
         blocks.iter().for_each(|block| self.blocks.insert(block.clone(), doc));
     }
 
+    /// Also in place of what was read before.
     fn insert(&mut self, doc: GparamDoc) {
-        self.remove(doc.id);
+        self.blocks.retain(|owner| *owner != doc.id);
         self.add_blocks(doc.id, doc.blocks());
         self.docs.insert(doc.id, doc);
     }
@@ -97,6 +98,13 @@ impl Reader {
         Ok(self.read_from(self.model.files.fs(), file)?.0)
     }
 
+    /// As the game has it. `None` for a file that only the project has.
+    pub fn read_vanilla(&self, file: &FileEntry) -> Result<Option<Gparam>> {
+        let vanilla = self.model.files.vanilla();
+        let read = vanilla.exists(&file.path).then(|| self.read_from(vanilla, file)).transpose()?;
+        Ok(read.map(|(gparam, _)| gparam))
+    }
+
     fn read_from(&self, fs: &dyn FileSystem, file: &FileEntry) -> Result<(Gparam, DcxType)> {
         let failed = |key: &str, path: &str, error: AppError| self.failed(key, path, error);
         let path = file.path.as_str();
@@ -138,12 +146,10 @@ impl Reader {
     fn load(&self, file: &FileEntry) -> Result<(Gparam, Loaded)> {
         let files = &self.model.files;
         let (gparam, compression) = self.read_from(files.fs(), file)?;
-        let vanilla = if files.project().exists(&file.path) {
-            let vanilla = files.vanilla();
-            let read = vanilla.exists(&file.path).then(|| self.read_from(vanilla, file));
-            read.and_then(|read| read.inspect_err(|error| tracing::error!("{error}")).ok()).map(|(gparam, _)| gparam)
-        } else {
-            Some(gparam.clone())
+        // Loose files in the game's folder can come before its archives, but not for the comparison
+        let vanilla = match files.fs().source(&file.path) == files.vanilla().source(&file.path) {
+            true => Some(gparam.clone()),
+            false => self.read_vanilla(file).inspect_err(|error| tracing::error!("{error}")).ok().flatten(),
         };
         Ok((gparam, Loaded { compression, vanilla: vanilla.map(Arc::new) }))
     }
@@ -161,9 +167,14 @@ pub(super) fn is_named(entry: &BinderFile, name: &str) -> bool {
     entry.rsplit_once('.').map_or(entry, |(stem, _)| stem).eq_ignore_ascii_case(name)
 }
 
-/// The first one with this name.
+/// The first GPARAM file with this name, or else whatever has it.
 pub(super) fn find_entry(binder: &Bnd4, name: &str) -> Option<usize> {
-    binder.files.iter().position(|entry| is_named(entry, name))
+    let is_gparam = |entry: &BinderFile| {
+        let extension = entry.name.as_deref().unwrap_or_default().rsplit_once('.').map(|(_, extension)| extension);
+        extension.is_some_and(|extension| extension.eq_ignore_ascii_case("gparam"))
+    };
+    let mut named = (0..).zip(&binder.files).filter(|(_, entry)| is_named(entry, name));
+    named.clone().find(|(_, entry)| is_gparam(entry)).or_else(|| named.next()).map(|(index, _)| index)
 }
 
 fn find_open(project: &Project, path: &VfsPath) -> Option<DocId> {
@@ -177,10 +188,15 @@ pub fn open(cx: &TaskContext, path: &VfsPath) -> Result<DocId> {
         if let Some(doc) = find_open(project, path) {
             return Ok(Err(doc));
         }
-        let file = list(project)?.iter().find(|file| file.path == *path);
-        let file =
-            file.ok_or_else(|| project.parts.get::<ProjectModel>().map_or_else(|e| e, |m| m.files.fs().missing(path)))?;
-        Ok(Ok((Reader::new(project)?, file.clone())))
+        let reader = Reader::new(project)?;
+        match list(project)?.iter().find(|file| file.path == *path) {
+            Some(file) => Ok(Ok((reader, file.clone()))),
+            // The list is from when the project was opened
+            None if reader.model.files.fs().exists(path) => {
+                Err(AppError::invalid(reader.words.format("GPARAM_File_Not_In_List", &[&path.as_str()])))
+            }
+            None => Err(reader.model.files.fs().missing(path)),
+        }
     })?;
     let (reader, file) = match read {
         Ok(read) => read,
@@ -230,7 +246,9 @@ fn try_reload(cx: &TaskContext, doc: DocId) -> Result<bool> {
         if writes(project)? != before {
             return Ok(false);
         }
-        let new = GparamDoc::new(project, doc, file, gparam, origin)?;
+        let mut new = GparamDoc::new(project, doc, file, gparam, origin)?;
+        // For another one that reads it at the same time
+        new.writes.clone_from(&project.parts.get::<GparamFiles>()?.doc(doc).ok_or_else(|| gone(project))?.writes);
         project.replace(&[doc], |project| {
             project.parts.get_mut::<GparamFiles>()?.insert(new);
             Ok(Replaced::AsSaved)

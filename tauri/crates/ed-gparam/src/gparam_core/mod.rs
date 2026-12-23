@@ -27,7 +27,8 @@ pub use annotations::{
 pub use changes::GparamEdit;
 pub use doc::{Field, GparamDoc, Group};
 pub use editor::GparamEditor;
-pub use edits::{CopyTo, RowPlace};
+pub use edits::{CopyTo, RowPlace, Slots};
+pub use extras::ListsBefore;
 pub use files::{close, list, open, reload, GparamFiles, Reader};
 pub use saving::{pending_files, Which};
 pub use value::{Change, Value, ValueRow, ValueType};

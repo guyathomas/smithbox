@@ -74,7 +74,8 @@ macro_rules! value_types {
                 }
             }
 
-            pub(super) fn from_file(values: FieldValues) -> (Self, Vec<ValueRow>) {
+            /// The rows of a field of any file, also one that isn't open.
+            pub fn from_file(values: FieldValues) -> (Self, Vec<ValueRow>) {
                 match values {
                     $(FieldValues::$name(values) => (Self::$name, values.into_iter().map(|row| {
                         ValueRow { id: row.id, time_of_day: row.time_of_day, value: Value::$name(row.value) }

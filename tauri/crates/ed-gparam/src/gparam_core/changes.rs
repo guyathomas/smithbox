@@ -1,15 +1,18 @@
+use std::borrow::Cow;
+
 use sb_contract::{Action, ChangedIds, Changes, Description, DocId, Project, Result};
 
-use super::doc::{GparamDoc, Objects, State};
+use super::doc::{GparamDoc, Objects};
 use super::edits::gone;
-use super::extras::ListChanges;
+use super::extras::{ListChanges, ListsBefore};
 use super::files::GparamFiles;
 use super::value::Value;
 
-/// Which list an object is in: the groups of the file, the fields of a group, or the rows of a field.
+/// Which list an object is in: the groups of a [`State`](super::doc::State) of the file, the fields of a group, or the rows of
+/// a field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Place {
-    File,
+    File(u32),
     Group(u32),
     Field(u32),
 }
@@ -56,11 +59,20 @@ pub(super) enum Step {
     },
     /// The numbers of the file itself.
     Header {
+        state: u32,
         unk0d: bool,
         unk40: f32,
         unk50: f32,
     },
-    State(Box<State>),
+    /// Only for [`FileEdit::lists_before`].
+    Lists {
+        state: u32,
+    },
+    /// Replaces everything.
+    Show {
+        old: u32,
+        new: u32,
+    },
 }
 
 impl Step {
@@ -85,7 +97,7 @@ impl Step {
     fn objects(&self) -> impl Iterator<Item = u32> {
         let owner = match self.place() {
             Some(Place::Group(id) | Place::Field(id)) => Some(id),
-            Some(Place::File) | None => None,
+            Some(Place::File(_)) | None => None,
         };
         let changed = match self {
             Self::Insert { object, .. } | Self::Remove { object, .. } => [Some(*object), None],
@@ -94,9 +106,21 @@ impl Step {
                 [Some(*id), None]
             }
             Self::GroupTexts { group: id, .. } | Self::FieldTexts { field: id, .. } => [Some(*id), None],
-            Self::Header { .. } | Self::State(_) => [None; 2],
+            Self::Header { .. } | Self::Lists { .. } | Self::Show { .. } => [None; 2],
         };
         changed.into_iter().chain([owner]).flatten()
+    }
+
+    fn states(&self) -> impl Iterator<Item = u32> {
+        let states = match self {
+            Self::Header { state, .. } | Self::Lists { state } => [Some(*state), None],
+            Self::Show { old, new } => [Some(*old), Some(*new)],
+            _ => match self.place() {
+                Some(Place::File(state)) => [Some(state), None],
+                _ => [None; 2],
+            },
+        };
+        states.into_iter().flatten()
     }
 }
 
@@ -108,6 +132,8 @@ pub(super) struct FileEdit {
     pub are_ids_changed: bool,
     /// What the steps put in, until the document has it.
     pub objects: Objects,
+    /// In place of what is in the file when the edit is applied.
+    pub lists_before: Option<ListsBefore>,
     done: Option<Done>,
     was_done_before: bool,
 }
@@ -117,10 +143,13 @@ pub(super) struct FileEdit {
 struct Done {
     /// In the order they have to be made.
     undo: Vec<Step>,
-    lists: ListChanges,
+    /// With the state that they are of.
+    lists: Option<(u32, ListChanges)>,
     /// [`GparamDoc::content`] before and after.
     before: u64,
     after: u64,
+    /// Whether the undo gives what was there before, as long as nothing else changes.
+    is_exact: bool,
     is_first_time: bool,
 }
 
@@ -135,44 +164,54 @@ impl FileEdit {
         Self { are_ids_changed: true, ..Self::new(steps, objects) }
     }
 
-    /// Whether there was something to do.
-    fn apply(&mut self, doc: &mut GparamDoc) -> bool {
+    /// Whether the document has all that the steps name. It hasn't after it was read again, or while the undone edit of another
+    /// view has it.
+    fn is_known(&self, doc: &GparamDoc) -> bool {
+        let is_known = |id| self.objects.has(id) || doc.has_object(id);
+        self.steps.iter().all(|step| step.objects().chain(step.states()).all(is_known))
+    }
+
+    fn apply(&mut self, doc: &mut GparamDoc) {
         doc.add_objects(&mut self.objects);
         let before = doc.content();
-        let lists_before = self.are_ids_changed.then(|| doc.before_change(&self.steps));
+        let is_exact = !self.steps.iter().any(|step| doc.is_there(step));
+        let state = self.steps.iter().find_map(|step| doc.state_of_step(step)).filter(|_| self.are_ids_changed);
+        let lists = state.map(|state| match &self.lists_before {
+            Some(lists) => (state, Cow::Borrowed(lists)),
+            None => (state, Cow::Owned(doc.before_change(state, &self.steps))),
+        });
         let mut undo: Vec<_> = self.steps.iter().filter_map(|step| doc.apply(step)).collect();
         undo.reverse();
         self.done = (!undo.is_empty()).then(|| Done {
-            lists: lists_before.map_or_else(ListChanges::default, |lists| doc.rebuild_lists(&lists, &undo)),
+            lists: lists.map(|(state, before)| (state, doc.make_lists(state, &before, &undo))),
             undo,
             before,
             after: doc.next_content(),
+            is_exact,
             is_first_time: !self.was_done_before,
         });
         self.was_done_before = true;
-        self.done.is_some()
     }
 
     fn undo(&mut self, doc: &mut GparamDoc) {
         let Some(done) = self.done.take() else { return };
-        let is_unchanged = doc.content() == done.after;
-        let rows = (!is_unchanged).then(|| doc.row_ids(&done.lists));
         done.undo.iter().for_each(|step| drop(doc.apply(step)));
-        match rows {
-            None => {
-                doc.restore_lists(done.lists);
-                doc.set_content(done.before);
-                // Nothing knew them before, so that nothing does now. Otherwise each preview would leave its objects behind.
-                // After a redo, the undo or redo of another view may have put something into them
-                if done.is_first_time {
-                    doc.remove_objects(&mut self.objects);
-                }
+        if done.is_exact && doc.content() == done.after {
+            if let Some((state, lists)) = done.lists {
+                doc.restore_lists(state, lists);
             }
+            doc.set_content(done.before);
+            // Otherwise each preview would leave its objects behind. After a redo, the undo or redo of another view may have
+            // put something into them
+            if done.is_first_time {
+                doc.remove_objects(&mut self.objects);
+            }
+        } else {
             // Another view changed the file since. C# puts all lists back as they were, also those of that view's changes
-            Some(rows) => {
-                doc.take_back_lists(&done.lists, &rows);
-                doc.next_content();
+            if let Some((_, lists)) = done.lists {
+                doc.take_back_lists(lists);
             }
+            doc.next_content();
         }
     }
 }
@@ -181,10 +220,15 @@ impl FileEdit {
 /// action in `Actions/*.cs`; run it with `Edit::execute`, or with `Edit::live` while a value is dragged. Several in an
 /// `Edit::group` are one step, and each of them is made from what those before it left.
 ///
-/// `GparamMergeAction.cs` is such a group. It isn't here, as it needs the comparison of `script-gparam-merge`.
+/// `GparamMergeAction.cs` isn't here, as it needs the comparison of `script-gparam-merge`. It can be such a group, with
+/// [`rebuild_lists`](Self::rebuild_lists) as the last one.
 ///
-/// An undo only takes back what the edit did: when two views edit the same file, each has a history of its own. The selection
-/// stays as it is, as in C#; what an edit removed can't be found by its id any more.
+/// When two views edit the same file, each has a history of its own, and an undo leaves alone what the other view did to
+/// other rows, fields and groups. When both changed the same one, it puts back what it found, as in C#: after an ID was set in
+/// one view and then in the other, an undo in the first one gives the ID from before both. What the other view deleted or
+/// replaced isn't there to take back, and comes back with the undo of that; a redo and an undo take it out then.
+///
+/// The selection stays as it is, as in C#; what an edit removed can't be found by its id any more.
 #[derive(Debug)]
 pub struct GparamEdit {
     files: Vec<(DocId, FileEdit)>,
@@ -209,10 +253,10 @@ impl GparamEdit {
         self.files.iter().flat_map(|(_, edit)| &edit.steps).filter_map(Step::added)
     }
 
-    fn run(&mut self, project: &mut Project, mut run: impl FnMut(&mut FileEdit, &mut GparamDoc)) -> Result<Changes> {
+    fn run(&mut self, project: &mut Project, run: impl Fn(&mut FileEdit, &mut GparamDoc)) -> Result<Changes> {
         let files = project.parts.get_mut::<GparamFiles>()?;
-        // Before anything is changed
-        if self.files.iter().any(|(doc, _)| files.doc(*doc).is_none()) {
+        // Before anything is changed. After an error the step stays where it is in the history
+        if !self.files.iter().all(|(doc, edit)| files.doc(*doc).is_some_and(|doc| edit.is_known(doc))) {
             return Err(gone(project));
         }
         let mut ids = Vec::new();
@@ -222,7 +266,7 @@ impl GparamEdit {
             if let Some(doc) = files.doc_mut(*id) {
                 run(edit, doc);
             }
-            is_all |= edit.steps.iter().any(|step| matches!(step, Step::State(_)));
+            is_all |= edit.steps.iter().any(|step| matches!(step, Step::Show { .. }));
             ids.extend(edit.steps.iter().flat_map(Step::objects));
         }
         ids.sort_unstable();
@@ -236,15 +280,8 @@ impl GparamEdit {
 }
 
 impl Action for GparamEdit {
-    fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
-        let mut is_done = true;
-        let changes = self.run(project, |edit, doc| is_done &= edit.apply(doc))?;
-        // It was made before the file was read again. A redo may find that another view removed what it is for
-        if !is_done && !redo {
-            self.undo(project)?;
-            return Err(gone(project));
-        }
-        Ok(changes)
+    fn apply(&mut self, project: &mut Project, _redo: bool) -> Result<Changes> {
+        self.run(project, FileEdit::apply)
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {

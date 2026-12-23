@@ -13,11 +13,12 @@ use sb_settings::Localization;
 
 use super::annotations::{FieldAnnotation, GroupAnnotation};
 use super::changes::{FileEdit, GparamEdit, Place, Step};
-use super::doc::{GparamDoc, Objects, State};
+use super::doc::{GparamDoc, Objects};
+use super::extras::ListsBefore;
 use super::files::GparamFiles;
 use super::value::{float_key, Change, Value, ValueRow, ValueType};
 
-/// Which ID the copies of rows get. It moves up to the next one that is free at the row's time.
+/// Which ID the copies of rows get. It moves up to the next one that is free at the time of the copy.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum CopyTo {
     /// The one of the row plus this, at the same time.
@@ -36,27 +37,40 @@ pub enum RowPlace {
     End,
 }
 
-/// An ID and a time of day. A field has each of them once, except in some files of Dark Souls II.
-type Slot = (i32, u32);
+/// Which IDs a field has at which times of day. It has each of them once, except in some files of Dark Souls II.
+///
+/// For a preview it can also be of a file that isn't open, with [`ValueType::from_file`].
+#[derive(Debug, Clone, Default)]
+pub struct Slots(HashSet<(i32, u32)>);
 
-fn slot(id: i32, time_of_day: f32) -> Slot {
-    (id, float_key(time_of_day))
-}
-
-impl GparamDoc {
-    fn slots(&self, field: u32, except: Option<u32>) -> HashSet<Slot> {
-        let rows = self.rows(field).filter(|(row, _)| Some(*row) != except);
-        rows.map(|(_, row)| slot(row.id, row.time_of_day)).collect()
+impl Slots {
+    pub fn insert(&mut self, id: i32, time_of_day: f32) {
+        self.0.insert((id, float_key(time_of_day)));
     }
 
-    /// Whether a row of the field other than `except` has this ID at this time (`GparamUtils.IsSlotTaken`).
-    pub fn is_slot_taken(&self, field: u32, id: i32, time_of_day: f32, except: Option<u32>) -> bool {
-        self.slots(field, except).contains(&slot(id, time_of_day))
+    /// `GparamUtils.IsSlotTaken`
+    pub fn is_taken(&self, id: i32, time_of_day: f32) -> bool {
+        self.0.contains(&(id, float_key(time_of_day)))
     }
 
     /// The first ID from this one on, but at least 0, that is free at the time (`GparamUtils.NextFreeValueId`).
-    pub fn next_free_id(&self, field: u32, start: i32, time_of_day: f32, except: Option<u32>) -> i32 {
-        next_free(&self.slots(field, except), start, time_of_day)
+    pub fn next_free(&self, start: i32, time_of_day: f32) -> i32 {
+        // After the last one it goes on with the lowest, as in C#
+        let mut ids = (start.max(0)..=i32::MAX).chain(i32::MIN..0);
+        ids.find(|id| !self.is_taken(*id, time_of_day)).unwrap_or(start)
+    }
+}
+
+impl<'a> FromIterator<&'a ValueRow> for Slots {
+    fn from_iter<T: IntoIterator<Item = &'a ValueRow>>(rows: T) -> Self {
+        Self(rows.into_iter().map(|row| (row.id, float_key(row.time_of_day))).collect())
+    }
+}
+
+impl GparamDoc {
+    /// Those of all rows of a field but one.
+    pub fn slots(&self, field: u32, except: Option<u32>) -> Slots {
+        self.rows(field).filter(|(row, _)| Some(*row) != except).map(|(_, row)| row).collect()
     }
 
     fn time(&self, time_of_day: f32) -> f32 {
@@ -66,12 +80,6 @@ impl GparamDoc {
             0.0
         }
     }
-}
-
-fn next_free(taken: &HashSet<Slot>, start: i32, time_of_day: f32) -> i32 {
-    // After the last one it goes on with the lowest, as in C#
-    let ids = (start.max(0)..=i32::MAX).chain(i32::MIN..0);
-    ids.into_iter().find(|id| !taken.contains(&slot(*id, time_of_day))).unwrap_or(start)
 }
 
 fn text(project: &Project, key: &str, arguments: &[&dyn Argument]) -> String {
@@ -125,7 +133,7 @@ fn new_field(project: &Project, annotation: &FieldAnnotation) -> Result<gparam::
     Ok(gparam::Field::new(annotation.id.clone(), annotation.name.clone(), values))
 }
 
-/// What the user knows and the new object has not: a value that has another type than the field.
+/// An error when the value has another type than the field.
 fn check_type(project: &Project, field_type: ValueType, value: &Value) -> Result<()> {
     if value.value_type() == field_type {
         return Ok(());
@@ -145,9 +153,10 @@ impl GparamEdit {
         for group in groups.iter().filter(|group| keys.insert(&group.id)) {
             let fields = group.fields.iter().map(|field| new_field(project, field)).collect::<Result<_>>()?;
             let (key, name) = (group.id.clone(), group.name.clone());
-            added.push(objects.add_group(project, gparam::Param { fields, key, name, comments: Vec::new() })?);
+            let group = gparam::Param { fields, key, name, comments: Vec::new() };
+            added.push(objects.add_group(project, doc.shown_state(), group)?);
         }
-        let steps = insert_all(Place::File, doc.groups().len(), added);
+        let steps = insert_all(Place::File(doc.shown_state()), doc.groups().len(), added);
         let edit = FileEdit::of_ids(steps, objects);
         Ok(finish(project, "GPARAM_Action_Name_Add_Groups", vec![(doc.id, edit)]))
     }
@@ -203,8 +212,8 @@ impl GparamEdit {
         let mut taken = doc.slots(field, None);
         for row in &mut rows {
             row.time_of_day = doc.time(row.time_of_day);
-            row.id = next_free(&taken, row.id, row.time_of_day);
-            taken.insert(slot(row.id, row.time_of_day));
+            row.id = taken.next_free(row.id, row.time_of_day);
+            taken.insert(row.id, row.time_of_day);
         }
         let mut objects = Objects::for_file(doc.header());
         let added = objects.add_rows(project, field, rows)?;
@@ -215,7 +224,9 @@ impl GparamEdit {
 
     /// Deletes groups of any files (`DeleteGroupAction.cs`).
     pub fn delete_groups(project: &Project, groups: &[u32]) -> Result<Option<Self>> {
-        let find = |doc: &GparamDoc, id| Some((Place::File, doc.groups().iter().position(|group| *group == id)?));
+        let find = |doc: &GparamDoc, id| {
+            Some((Place::File(doc.shown_state()), doc.groups().iter().position(|group| *group == id)?))
+        };
         Self::delete(project, groups, find, "GPARAM_Action_Name_Delete_Groups")
     }
 
@@ -356,8 +367,9 @@ impl GparamEdit {
         };
         let mut row = ValueRow { time_of_day: doc.time(row.time_of_day), ..row };
         // C# leaves a negative ID as it is, unless it is taken
-        if doc.is_slot_taken(field, row.id, row.time_of_day, over) {
-            row.id = doc.next_free_id(field, row.id, row.time_of_day, over);
+        let taken = doc.slots(field, over);
+        if taken.is_taken(row.id, row.time_of_day) {
+            row.id = taken.next_free(row.id, row.time_of_day);
         }
         let mut objects = Objects::for_file(doc.header());
         let new = objects.add_rows(project, field, vec![row])?.start;
@@ -403,8 +415,8 @@ impl GparamEdit {
         }
         let old = replaced.or_else(|| doc.group_by_key(&group.key));
         let mut objects = Objects::for_file(doc.header());
-        let new = objects.add_group(project, group)?;
-        let steps = vec![Step::put(Place::File, old, new, doc.groups().len())];
+        let new = objects.add_group(project, doc.shown_state(), group)?;
+        let steps = vec![Step::put(Place::File(doc.shown_state()), old, new, doc.groups().len())];
         let edit = FileEdit::of_ids(steps, objects);
         Ok(finish(project, "GPARAM_Action_Name_Import_Group", vec![(doc.id, edit)]))
     }
@@ -413,10 +425,10 @@ impl GparamEdit {
     pub fn import_file(project: &Project, doc: DocId, gparam: Gparam) -> Result<Option<Self>> {
         let doc = files(project)?.doc(doc).ok_or_else(|| gone(project))?;
         let mut objects = Objects::for_file(&gparam);
-        // The bytes behind the content aren't part of an export
+        // `CopyGparamState` leaves the bytes behind the content as they are
         let padding = doc.header().padding.clone();
-        let state = State::new(project, &mut objects, Gparam { padding, ..gparam })?;
-        let edit = FileEdit::new(vec![Step::State(Box::new(state))], objects);
+        let new = objects.add_state(project, Gparam { padding, ..gparam })?;
+        let edit = FileEdit::new(vec![Step::Show { old: doc.shown_state(), new }], objects);
         Ok(finish(project, "GPARAM_Action_Name_Import_File", vec![(doc.id, edit)]))
     }
 
@@ -453,12 +465,15 @@ impl GparamEdit {
 
 /// For a merge, which takes over parts of another file: as they are, and without looking whether their keys or IDs are there
 /// already. An index is the place of the first one; what is behind the end goes to the end.
+///
+/// A merge is an `Edit::group` of these, with [`rebuild_lists`](Self::rebuild_lists) as the last one.
 impl GparamEdit {
     pub fn insert_group(project: &Project, doc: DocId, group: gparam::Param, index: usize) -> Result<Option<Self>> {
         let doc = files(project)?.doc(doc).ok_or_else(|| gone(project))?;
         let mut objects = Objects::for_file(doc.header());
-        let object = objects.add_group(project, group)?;
-        let edit = FileEdit::of_ids(vec![Step::Insert { place: Place::File, index, object }], objects);
+        let object = objects.add_group(project, doc.shown_state(), group)?;
+        let place = Place::File(doc.shown_state());
+        let edit = FileEdit::of_ids(vec![Step::Insert { place, index, object }], objects);
         Ok(finish(project, "GPARAM_Action_Name_Import_Group", vec![(doc.id, edit)]))
     }
 
@@ -506,8 +521,19 @@ impl GparamEdit {
         let old = doc.header();
         let bits = |unk40: f32, unk50: f32| (unk40.to_bits(), unk50.to_bits());
         let is_same = old.unk0d == unk0d && bits(old.unk40, old.unk50) == bits(unk40, unk50);
-        let step = (!is_same).then_some(Step::Header { unk0d, unk40, unk50 });
+        let step = (!is_same).then_some(Step::Header { state: doc.shown_state(), unk0d, unk40, unk50 });
         let edit = FileEdit::new(step.into_iter().collect(), Objects::default());
+        Ok(finish(project, "GPARAM_Action_Name_Import_File", vec![(doc.id, edit)]))
+    }
+
+    /// Makes the lists of the IDs that the game uses from those that the file had `before`, as if all changes since then were
+    /// one (`GparamUtils.RebuildParamExtras`). Each edit already does so for itself, but C# does it once for all of a merge,
+    /// also when nothing but the header changed: a value that it adds for an ID that the game ignores makes the game use the
+    /// ID, and one that goes and comes back keeps its place.
+    pub fn rebuild_lists(project: &Project, doc: DocId, before: ListsBefore) -> Result<Option<Self>> {
+        let doc = files(project)?.doc(doc).ok_or_else(|| gone(project))?;
+        let mut edit = FileEdit::of_ids(vec![Step::Lists { state: doc.shown_state() }], Objects::default());
+        edit.lists_before = Some(before);
         Ok(finish(project, "GPARAM_Action_Name_Import_File", vec![(doc.id, edit)]))
     }
 }
