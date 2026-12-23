@@ -45,7 +45,9 @@ ts-rs = { version = "12", features = ["indexmap-impl", "no-serde-warnings"] }
 uuid = { version = "1", features = ["v4"] }
 windows = "0.62"
 
+# Lightly optimised: it takes longer to build, but the tests run in a quarter of the time
 [profile.dev]
+opt-level = 1
 debug = "line-tables-only"
 
 # Game archives are far too slow to decompress or decrypt unoptimized
