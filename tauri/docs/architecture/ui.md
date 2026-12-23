@@ -69,13 +69,13 @@ can't be stopped until tao handles `applicationShouldTerminate:`; `RunEvent::Exi
 
 One contract for params, map entities, Havok objects, FLVER, materials, FX, events, lights. Text fields, reference jumps,
 colour pickers, "modified" marks, copy path and multi-edit are written once, in `core-props`. The types compile and
-text was parsed and set through `sb-fields`; no provider has been written yet. `sb-contract/src/props.rs` has all of it; this is the outline.
+text was parsed and set through `sb-fields`; the one provider so far is in the tests of core-props. `sb-contract/src/props.rs` has all of it; this is the outline.
 
 ```rust
 pub trait PropertyProvider: Send + Sync {
     fn rows(&self, project: &Project, target: &Target, open: &[String]) -> Result<Vec<PropertyRow>>;
-    /// The one action for this edit on every object of the target. Checks it; changes nothing
-    fn action(&self, project: &Project, target: &Target, edit: &PropertyEdit) -> Result<Box<dyn Action>>;
+    /// The one action for this edit on every object of the target, `None` if they have that value. Checks it; changes nothing
+    fn action(&self, project: &Project, target: &Target, edit: &PropertyEdit) -> Result<Option<Box<dyn Action>>>;
     fn docs(&self, project: &Project, target: &Target) -> Result<Vec<DocId>>;     // when the grid must ask again
     fn columns(&self, ..) -> Result<Vec<PropertyColumn>>;                         // one unless it is overridden
     fn options(&self, project: &Project, name: &str) -> Result<Vec<Choice>>;      // for `Options::Named`
@@ -91,7 +91,7 @@ pub struct PropertyRow {
     pub decorations: Vec<Decoration>,   // Hint Warning Reference Menu Custom
 }
 pub enum Options { Inline(Vec<Choice>), Named(String) }    // of Enum and Flags. Named: a long list, fetched once
-pub struct Cell { pub text: Vec<String>, pub mixed: bool, pub differs: bool }     // vectors have several parts
+pub struct Cell { pub text: Vec<String>, pub mixed: bool, pub differs: bool, pub conflict: bool }     // vectors have several parts
 pub enum PropertyEdit {
     Set { path, text: Vec<Option<String>> },    // null: leave this part, as in a vector with mixed values
     Step { path, part, steps },                 // a drag, counted from its start
@@ -104,7 +104,7 @@ A cell without text means that its column has no such object or field.
 - Editors register a provider per `source`; `props/rows`, `props/edit`, `props/live` and `props/options` are the only
   commands, and `<PropertyGrid {target} {history} />` the only view. An editor adds decorations through a
   `Decorator` trait and special rows with `Custom`, whose component it registers by name.
-- `rows` returns closed groups with a child count; the grid sends the paths that are open. Metadata (labels, help, order,
+- `rows` returns closed groups with a child count; the grid sends the paths of the groups that are not as they start. Metadata (labels, help, order,
   hidden, enums) is applied in the provider, using the C# names and files.
 - Text is parsed with `FieldType::parse`, which gives the message shown under the field. Numbers accept what the C# accepts.
   The page never does arithmetic on values: a drag sends `Step`, Rust adds the steps.

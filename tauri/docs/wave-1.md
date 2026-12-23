@@ -265,15 +265,30 @@ documents with one closed; an edit during a save; a live value during a save.
 `sb-core/src/props`, `sb-core/src/filter.rs`, `ui/src/lib/props`. §8. No single C# file: the common part of `ParamFieldWindow`, `HavokPropertyView`, `MapMsbPropertyView` and `EditorFilters.cs`.
 
 ```rust
-props/rows { target, open } -> { rows, columns, version, docs };  props/edit { target, history, edit };  props/live { .. }
+props/rows { target, open } -> { rows, columns, version, docs }
+props/edit { target, history, edit } -> Changes | null;  props/live { .. }        // null: it has that value already, so no undo step
 props/options { source, name } -> Vec<Choice>                                    // Options::Named
-pub fn rows_of(object: &dyn sb_fields::Object, options) -> Vec<PropertyRow>     // providers build on these
-pub fn parse(field: &FieldType, text) -> Result<Value>;  pub fn format(value) -> String
-pub mod filter { pub struct Filter; Filter::parse(text, exact); filter.matches(&Candidate) }
+pub fn rows_of(object: &dyn Object, &RowOptions { words, open, starts_open, read_only, others, vanilla, columns }) -> Vec<PropertyRow>
+pub fn widget_of(ty: &FieldType, attributes) -> Option<Widget>
+pub struct Cells { edited, vanilla, columns }    // .make(): the cells of a row that a provider makes by hand, with the marks of the C#
+pub struct FieldChange                           // ::of(object, edit, vanilla, words) -> Result<Option<_>>; .swap(object) does and undoes it
+pub fn parse(field: &FieldType, text, words) -> Result<Value>;  pub fn format(value) -> String
+pub fn step(ty, value, steps, size, range, words) -> Result<Value>;  step_size(ty);  integer_range(ty)
+pub mod filter { Filter::parse(text, exact).with_alternates(..); has_status_term(); matches(&Candidate) }
 ```
 
-`<PropertyGrid target history columns onnavigate />` with virtual rows, all widgets, columns that compare, decorations, context menu
-(copy value, copy name, copy path, revert), multi-edit and `mixed`.
+`<PropertyGrid target history onnavigate onclose bind:open frozen menu outdated background bind:shares onresized label />` with virtual
+rows, all widgets, columns that compare, decorations, context menu (copy value, name and path, revert), multi-edit and `mixed`. `grid.reveal(path)`
+scrolls to a row. `defineParts({ name: () => import(..) })` adds the components for `Custom`. `testing.ts` has a provider for component tests.
+
+For who writes a provider:
+- `action` gives `None` when nothing would change. The commands call `take_back()` before it, so it sees the value from before a drag.
+- `open` has the groups that aren't as they start: opened ones, or closed ones where groups start open (`starts_open`).
+- A `Group` with a label and no children is a heading, one without a label a line. Give `columns` a `kind`, because the colours follow it.
+- The search text of the fields and similar state lives in the view in Rust; its `view-changed` makes the grid ask again.
+- A param's byte arrays (`[0|0]`), FXR numbers (`f123`), and the ranges of bitfields aren't in `parse`; param-edit-core has them.
+- A bool field that is neither 0 nor 1 must be sent as a `Number`, or the checkbox hides its value.
+
 **Used by** param-ui-fields and param-ui-shell-lists (`filter`); later every property view. **Tests**: a test provider over a `fields!` struct with
 every field type; wrong text shows its message and changes nothing; an edit after the selection moved reaches the first object;
 `filter` against `EditorFilters.cs`.
