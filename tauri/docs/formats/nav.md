@@ -17,7 +17,7 @@ sb-nav (tauri/crates/sb-nav), generator parity/Generators/NavFixtures.cs
 ## Not ported
 
 - **Item:** NVM.fileName **Reason:** C# never reads or writes it; the caller has to keep the name
-- **Item:** ToString overrides, the RotationRadians attribute **Reason:** Display metadata for the C# property editor. That the rotation is in radians is in the doc comment
+- **Item:** ToString overrides **Reason:** Display text for the C# property editor. The RotationRadians attribute is in the field descriptions, `map_fields.rs`
 - **Item:** PointListSection.Index **Reason:** Follows from the field (point_lists11/12/13), so it can't be set wrongly
 - **Item:** Separate NVC.Connector class **Reason:** Same layout and fields as NVA.Connector, so nvc uses nva::Connector
 

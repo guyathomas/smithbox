@@ -1,0 +1,1228 @@
+{
+  "Queries": [
+    {
+      "Query": {
+        "Map": "m10"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 28,
+      "Hash": "9a5c1888df2f983f",
+      "Labels": [
+        "m10_00_00_00 Part 0: m000010_9000 <Rock>  [Part: MapPiece]",
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "limgrave"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 14,
+      "Hash": "aabd2de3f5dc4682",
+      "Labels": [
+        "m10_00_00_00 Part 0: m000010_9000 <Rock>  [Part: MapPiece]",
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "Limgrave",
+        "Exact": true
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 14,
+      "Hash": "aabd2de3f5dc4682",
+      "Labels": [
+        "m10_00_00_00 Part 0: m000010_9000 <Rock>  [Part: MapPiece]",
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10_00_00_0",
+        "Exact": true
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 0,
+      "Hash": "cbf29ce484222325",
+      "Labels": []
+    },
+    {
+      "Query": {
+        "Map": "!limgrave",
+        "Category": "Events"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 26,
+      "Hash": "81d8b1d7e1b58ebc",
+      "Labels": [
+        "m10_01_00_00 Event 0: Treasure  [Event: Treasure]",
+        "m10_01_00_00 Event 1: Patrol  [Event: PatrolInfo]",
+        "m60_00_00_00 Event 0: Treasures a  [Event: Treasure]",
+        "m60_00_00_00 Event 1: Treasures b  [Event: Treasure]",
+        "m60_00_00_00 Event 2: Generators a  [Event: Generator]",
+        "m60_00_00_00 Event 3: Generators b  [Event: Generator]"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10",
+        "Category": "Parts"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 18,
+      "Hash": "8966614e94c9249e",
+      "Labels": [
+        "m10_00_00_00 Part 0: m000010_9000 <Rock>  [Part: MapPiece]",
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10",
+        "Category": "Parts",
+        "IgnoreDummies": true
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 16,
+      "Hash": "48b0b95d3e9fd307",
+      "Labels": [
+        "m10_00_00_00 Part 0: m000010_9000 <Rock>  [Part: MapPiece]",
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Category": "Regions",
+        "Type": "sound"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 8,
+      "Hash": "66d2caf38e5d5340",
+      "Labels": [
+        "m10_00_00_00 Region 0: Sound of the 1042  [Region: Sound]",
+        "m10_01_00_00 Region 0: Sound of the 1042  [Region: Sound]",
+        "m60_00_00_00 Region 4: Sounds a  [Region: Sound]",
+        "m60_00_00_00 Region 5: Sounds b  [Region: Sound]",
+        "m60_00_00_00 Region 30: SoundRegions a  [Region: SoundRegion]",
+        "m60_00_00_00 Region 31: SoundRegions b  [Region: SoundRegion]"
+      ]
+    },
+    {
+      "Query": {
+        "Type": "Enemy",
+        "Exact": true
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 12,
+      "Hash": "91b8b1b05de6ad5e",
+      "Labels": [
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]",
+        "m10_01_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Type": "enemy"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 16,
+      "Hash": "3daf37a88a9a8e45",
+      "Labels": [
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 6: c1000_9100 <Soldier>  [Part: DummyEnemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Name": "soldier"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 8,
+      "Hash": "92a317905cb75fdd",
+      "Labels": [
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 6: c1000_9100 <Soldier>  [Part: DummyEnemy]",
+        "m10_01_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]",
+        "m10_01_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Name": "knight|chest"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 8,
+      "Hash": "407af02f003be615",
+      "Labels": [
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 7: AEG001_001_9000 <Chest>  [Part: Asset]",
+        "m10_00_00_00 Part 8: AEG001_001_9001 <Chest>  [Part: Asset]",
+        "m10_01_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]",
+        "m10_01_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Name": "c1000+9002"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 2,
+      "Hash": "0989722c9907e59a",
+      "Labels": [
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]",
+        "m10_01_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Name": "Rock",
+        "Exact": true
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 2,
+      "Hash": "6ee81212a51928e2",
+      "Labels": [
+        "m10_00_00_00 Part 0: m000010_9000 <Rock>  [Part: MapPiece]",
+        "m10_01_00_00 Part 0: m000010_9000 <Rock>  [Part: MapPiece]"
+      ]
+    },
+    {
+      "Query": {
+        "Name": "Not this"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 0,
+      "Hash": "cbf29ce484222325",
+      "Labels": []
+    },
+    {
+      "Query": {
+        "Name": "way"
+      },
+      "Max": 3,
+      "Truncated": true,
+      "Progress": 2,
+      "Count": 3,
+      "Hash": "533bbe256ddf3a9c",
+      "Labels": [
+        "m10_00_00_00 Region 1: Way 1  [Region: Other]",
+        "m10_00_00_00 Region 2: Way 2  [Region: Other]",
+        "m10_01_00_00 Region 1: Way 1  [Region: Other]"
+      ]
+    },
+    {
+      "Query": {
+        "Name": "way"
+      },
+      "Max": 4,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 4,
+      "Hash": "e4f23907c5f4f5f5",
+      "Labels": [
+        "m10_00_00_00 Region 1: Way 1  [Region: Other]",
+        "m10_00_00_00 Region 2: Way 2  [Region: Other]",
+        "m10_01_00_00 Region 1: Way 1  [Region: Other]",
+        "m10_01_00_00 Region 2: Way 2  [Region: Other]"
+      ]
+    },
+    {
+      "Query": {
+        "Map": " ",
+        "Name": "way"
+      },
+      "Max": 5,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 4,
+      "Hash": "e4f23907c5f4f5f5",
+      "Labels": [
+        "m10_00_00_00 Region 1: Way 1  [Region: Other]",
+        "m10_00_00_00 Region 2: Way 2  [Region: Other]",
+        "m10_01_00_00 Region 1: Way 1  [Region: Other]",
+        "m10_01_00_00 Region 2: Way 2  [Region: Other]"
+      ]
+    },
+    {
+      "Query": {
+        "Value": "1042"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 16,
+      "Hash": "e6c2da7fc35707a3",
+      "Labels": [
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]  EntityGroupIDs[0] = 1042",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  EntityGroupIDs[1] = 1042",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  EntityGroupIDs[2] = 1042",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  EntityGroupIDs[3] = 1042",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]  EntityGroupIDs[4] = 1042",
+        "m10_00_00_00 Part 8: AEG001_001_9001 <Chest>  [Part: Asset]  EntityID = 1042"
+      ]
+    },
+    {
+      "Query": {
+        "Value": "1042",
+        "Exact": true
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 16,
+      "Hash": "e6c2da7fc35707a3",
+      "Labels": [
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]  EntityGroupIDs[0] = 1042",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  EntityGroupIDs[1] = 1042",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  EntityGroupIDs[2] = 1042",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  EntityGroupIDs[3] = 1042",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]  EntityGroupIDs[4] = 1042",
+        "m10_00_00_00 Part 8: AEG001_001_9001 <Chest>  [Part: Asset]  EntityID = 1042"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10",
+        "Field": "EntityID"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 28,
+      "Hash": "d113b91f08c8291d",
+      "Labels": [
+        "m10_00_00_00 Part 0: m000010_9000 <Rock>  [Part: MapPiece]  EntityID = 0",
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]  EntityID = 1000",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  EntityID = 1001",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  EntityID = 1002",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  EntityID = 1003",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]  EntityID = 1004"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10",
+        "Field": "EntityID",
+        "Value": "1000",
+        "Comparison": "Greater"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 10,
+      "Hash": "8f36e97c2b7d10f4",
+      "Labels": [
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  EntityID = 1001",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  EntityID = 1002",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  EntityID = 1003",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]  EntityID = 1004",
+        "m10_00_00_00 Part 8: AEG001_001_9001 <Chest>  [Part: Asset]  EntityID = 1042",
+        "m10_01_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  EntityID = 1001"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10",
+        "Field": "NPCParamID",
+        "Value": "10000100",
+        "Comparison": "Between",
+        "Value2": "10000300"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 6,
+      "Hash": "4fa462ddd2d25478",
+      "Labels": [
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  NPCParamID = 10000100",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  NPCParamID = 10000200",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  NPCParamID = 10000300",
+        "m10_01_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  NPCParamID = 10000100",
+        "m10_01_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  NPCParamID = 10000200",
+        "m10_01_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  NPCParamID = 10000300"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10",
+        "Field": "NPCParamID",
+        "Comparison": "Between",
+        "Value2": "10000100"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 6,
+      "Hash": "eb061c9f632e40da",
+      "Labels": [
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]  NPCParamID = 10000000",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  NPCParamID = 10000100",
+        "m10_00_00_00 Part 6: c1000_9100 <Soldier>  [Part: DummyEnemy]  NPCParamID = 10000000",
+        "m10_01_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]  NPCParamID = 10000000",
+        "m10_01_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  NPCParamID = 10000100",
+        "m10_01_00_00 Part 6: c1000_9100 <Soldier>  [Part: DummyEnemy]  NPCParamID = 10000000"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10_00",
+        "Field": "Position",
+        "Value": "1,0.5,-1",
+        "Comparison": "Equals"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 1,
+      "Hash": "ed28d4339fcb0465",
+      "Labels": [
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  Position = 1, 0.5, -1"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10_00",
+        "Field": "position",
+        "Value": "2",
+        "Comparison": "Equals"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 2,
+      "Hash": "2e98b87202ede488",
+      "Labels": [
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  Position = 2, 1, -2",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]  Position = 4, 2, -4"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10_00",
+        "Field": "EntityGroupIDs[2]"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 9,
+      "Hash": "900cb485fe31d861",
+      "Labels": [
+        "m10_00_00_00 Part 0: m000010_9000 <Rock>  [Part: MapPiece]  EntityGroupIDs[2] = 0",
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]  EntityGroupIDs[2] = 0",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  EntityGroupIDs[2] = 0",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  EntityGroupIDs[2] = 1042",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  EntityGroupIDs[2] = 0",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]  EntityGroupIDs[2] = 0"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10_00",
+        "Field": "EntityGroupIDs[2]",
+        "Exact": true
+      },
+      "Max": 10,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 0,
+      "Hash": "cbf29ce484222325",
+      "Labels": []
+    },
+    {
+      "Query": {
+        "Map": "m10_00",
+        "Field": "Shape.Radius"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 1,
+      "Hash": "b27f211fdc07448c",
+      "Labels": [
+        "m10_00_00_00 Region 2: Way 2  [Region: Other]  Shape.Radius = 0.1"
+      ]
+    },
+    {
+      "Query": {
+        "Field": "WalkRegionNames",
+        "Value": "way 2"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 2,
+      "Hash": "a990e24efbb88400",
+      "Labels": [
+        "m10_00_00_00 Event 1: Patrol  [Event: PatrolInfo]  WalkRegionNames[1] = Way 2",
+        "m10_01_00_00 Event 1: Patrol  [Event: PatrolInfo]  WalkRegionNames[1] = Way 2"
+      ]
+    },
+    {
+      "Query": {
+        "Field": "Shape.Children[1].RegionName"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 5,
+      "Hash": "2feb1957ae263c5f",
+      "Labels": [
+        "m60_00_00_00 Region 13: Messages b  [Region: Message]  Shape.Children[1].RegionName = EnvironmentMapPoints b",
+        "m60_00_00_00 Region 27: OcclusionBoxes b  [Region: OcclusionBox]  Shape.Children[1].RegionName = EnvironmentMapPoints b",
+        "m60_00_00_00 Region 41: AutoDrawGroupPoints b  [Region: AutoDrawGroupPoint]  Shape.Children[1].RegionName = EnvironmentMapPoints b",
+        "m60_00_00_00 Region 55: PlayRegions b  [Region: PlayRegion]  Shape.Children[1].RegionName = EnvironmentMapPoints b",
+        "m60_00_00_00 Region 69: RideJumpoffs b  [Region: RideJumpoff]  Shape.Children[1].RegionName = EnvironmentMapPoints b"
+      ]
+    },
+    {
+      "Query": {
+        "Field": "Name",
+        "Exact": true
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 0,
+      "Hash": "cbf29ce484222325",
+      "Labels": []
+    },
+    {
+      "Query": {
+        "Type": "Treasure",
+        "Field": "ID+!Group+!Param+!Event"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 20,
+      "Hash": "db844815ecc027be",
+      "Labels": [
+        "m10_00_00_00 Event 0: Treasure  [Event: Treasure]  EntityID = 0",
+        "m10_00_00_00 Event 0: Treasure  [Event: Treasure]  MapID = 0",
+        "m10_00_00_00 Event 0: Treasure  [Event: Treasure]  ItemLotID = 1042",
+        "m10_00_00_00 Event 0: Treasure  [Event: Treasure]  ActionButtonID = -1",
+        "m10_00_00_00 Event 0: Treasure  [Event: Treasure]  PickupAnimID = -1",
+        "m10_01_00_00 Event 0: Treasure  [Event: Treasure]  EntityID = 0"
+      ]
+    },
+    {
+      "Query": {
+        "Type": "Enemy",
+        "Value": "true"
+      },
+      "Max": 7,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 4,
+      "Hash": "00daa2958dfd1873",
+      "Labels": [
+        "m60_00_00_00 Part 3: Enemies b  [Part: Enemy]  DisableRTAO = True",
+        "m60_00_00_00 Part 3: Enemies b  [Part: Enemy]  UnkT15 = True",
+        "m60_00_00_00 Part 11: DummyEnemies b  [Part: DummyEnemy]  DisableRTAO = True",
+        "m60_00_00_00 Part 11: DummyEnemies b  [Part: DummyEnemy]  UnkT15 = True"
+      ]
+    },
+    {
+      "Query": {
+        "Field": "nothing"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 0,
+      "Hash": "cbf29ce484222325",
+      "Labels": []
+    },
+    {
+      "Query": {
+        "Map": "m10_00",
+        "Field": "ModelName",
+        "Value": "c1000",
+        "Comparison": "NotEquals"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 5,
+      "Hash": "0692089a3225e91e",
+      "Labels": [
+        "m10_00_00_00 Part 0: m000010_9000 <Rock>  [Part: MapPiece]  ModelName = m000010",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  ModelName = c1001",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  ModelName = c1001",
+        "m10_00_00_00 Part 7: AEG001_001_9000 <Chest>  [Part: Asset]  ModelName = AEG001_001",
+        "m10_00_00_00 Part 8: AEG001_001_9001 <Chest>  [Part: Asset]  ModelName = AEG001_001"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m60",
+        "Type": "Enemy",
+        "Value": "0",
+        "Comparison": "Less"
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 48,
+      "Hash": "881a2f0f4b7e3659",
+      "Labels": [
+        "m60_00_00_00 Part 2: Enemies a  [Part: Enemy]  PartsDrawParamID = -1",
+        "m60_00_00_00 Part 2: Enemies a  [Part: Enemy]  ThinkParamID = -1",
+        "m60_00_00_00 Part 2: Enemies a  [Part: Enemy]  NPCParamID = -1",
+        "m60_00_00_00 Part 2: Enemies a  [Part: Enemy]  TalkID = -1",
+        "m60_00_00_00 Part 2: Enemies a  [Part: Enemy]  PlatoonID = -1",
+        "m60_00_00_00 Part 2: Enemies a  [Part: Enemy]  CharaInitID = -1"
+      ]
+    }
+  ],
+  "Finds": [
+    {
+      "Query": {
+        "Map": "m10_00",
+        "Category": "All",
+        "Type": "Enemy",
+        "Name": "",
+        "Conditions": []
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 6,
+      "Hash": "74d5cc59bc61f2df",
+      "Labels": [
+        "m10_00_00_00 Part 1: c1000_9000 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]",
+        "m10_00_00_00 Part 6: c1000_9100 <Soldier>  [Part: DummyEnemy]"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10_00",
+        "Category": "All",
+        "Type": "Enemy",
+        "Name": "",
+        "Conditions": [
+          {
+            "Field": "NPCParamID",
+            "Comparison": "Greater",
+            "Value": "10000100",
+            "Value2": ""
+          }
+        ]
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 3,
+      "Hash": "932f69891d3091e1",
+      "Labels": [
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  NPCParamID = 10000200",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  NPCParamID = 10000300",
+        "m10_00_00_00 Part 5: c1000_9004 <Soldier>  [Part: Enemy]  NPCParamID = 10000400"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "",
+        "Category": "All",
+        "Type": "",
+        "Name": "",
+        "Conditions": [
+          {
+            "Field": "EntityID",
+            "Comparison": "Between",
+            "Value": "1001",
+            "Value2": "1003"
+          },
+          {
+            "Field": "EntityGroupIDs",
+            "Comparison": "Equals",
+            "Value": "1042",
+            "Value2": ""
+          }
+        ]
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 6,
+      "Hash": "18335c64f283e6d4",
+      "Labels": [
+        "m10_00_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  EntityID = 1001  EntityGroupIDs[1] = 1042",
+        "m10_00_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  EntityID = 1002  EntityGroupIDs[2] = 1042",
+        "m10_00_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  EntityID = 1003  EntityGroupIDs[3] = 1042",
+        "m10_01_00_00 Part 2: c1001_9001 <Knight>  [Part: Enemy]  EntityID = 1001  EntityGroupIDs[1] = 1042",
+        "m10_01_00_00 Part 3: c1000_9002 <Soldier>  [Part: Enemy]  EntityID = 1002  EntityGroupIDs[2] = 1042",
+        "m10_01_00_00 Part 4: c1001_9003 <Knight>  [Part: Enemy]  EntityID = 1003  EntityGroupIDs[3] = 1042"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10",
+        "Category": "Regions",
+        "Type": "",
+        "Name": "",
+        "Conditions": [
+          {
+            "Field": "Shape",
+            "Comparison": "Contains",
+            "Value": "",
+            "Value2": ""
+          },
+          {
+            "Field": "",
+            "Comparison": "Equals",
+            "Value": "7",
+            "Value2": ""
+          }
+        ]
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 0,
+      "Hash": "cbf29ce484222325",
+      "Labels": []
+    },
+    {
+      "Query": {
+        "Map": "m10",
+        "Category": "All",
+        "Type": "",
+        "Name": "",
+        "Conditions": [
+          {
+            "Field": "Radius",
+            "Comparison": "Contains",
+            "Value": "",
+            "Value2": "x"
+          }
+        ]
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 2,
+      "Hash": "4b9671c3fc308df0",
+      "Labels": [
+        "m10_00_00_00 Region 2: Way 2  [Region: Other]  Shape.Radius = 0.1",
+        "m10_01_00_00 Region 2: Way 2  [Region: Other]  Shape.Radius = 0.1"
+      ]
+    },
+    {
+      "Query": {
+        "Map": "m10_00",
+        "Category": "All",
+        "Type": "",
+        "Name": "",
+        "Conditions": [
+          {
+            "Field": "EntityID",
+            "Comparison": "Between",
+            "Value": "",
+            "Value2": "10"
+          },
+          {
+            "Field": "nothing",
+            "Comparison": "Contains",
+            "Value": "",
+            "Value2": ""
+          }
+        ]
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 0,
+      "Hash": "cbf29ce484222325",
+      "Labels": []
+    },
+    {
+      "Query": {
+        "Map": "",
+        "Category": "All",
+        "Type": "Treasure",
+        "Name": "",
+        "Conditions": []
+      },
+      "Max": 0,
+      "Truncated": false,
+      "Progress": 5,
+      "Count": 4,
+      "Hash": "3efd225afee745f8",
+      "Labels": [
+        "m10_00_00_00 Event 0: Treasure  [Event: Treasure]",
+        "m10_01_00_00 Event 0: Treasure  [Event: Treasure]",
+        "m60_00_00_00 Event 0: Treasures a  [Event: Treasure]",
+        "m60_00_00_00 Event 1: Treasures b  [Event: Treasure]"
+      ]
+    }
+  ],
+  "Fields": [
+    {
+      "Count": 130,
+      "Hash": "fd171069ef1b32b8",
+      "Start": [
+        "ModelName|ModelName|String|Text|6",
+        "SibPath|SibPath|String|Text|6",
+        "Position|Place|Vector3|Vector|6",
+        "Rotation|Rotation|Vector3|Vector|6",
+        "Scale|Scale|Vector3|Vector|6"
+      ]
+    },
+    {
+      "Count": 130,
+      "Hash": "b995f13f5ed0e4b6",
+      "Start": [
+        "ModelName|ModelName|String|Text|3",
+        "SibPath|SibPath|String|Text|3",
+        "Position|Place|Vector3|Vector|3",
+        "Rotation|Rotation|Vector3|Vector|3",
+        "Scale|Scale|Vector3|Vector|3"
+      ]
+    },
+    {
+      "Count": 130,
+      "Hash": "fd171069ef1b32b8",
+      "Start": [
+        "ModelName|ModelName|String|Text|6",
+        "SibPath|SibPath|String|Text|6",
+        "Position|Place|Vector3|Vector|6",
+        "Rotation|Rotation|Vector3|Vector|6",
+        "Scale|Scale|Vector3|Vector|6"
+      ]
+    },
+    {
+      "Count": 0,
+      "Hash": "cbf29ce484222325",
+      "Start": []
+    },
+    {
+      "Count": 14,
+      "Hash": "03c2e03eb23ecd75",
+      "Start": [
+        "Shape.Radius|Radius|Single|Number|2",
+        "Position|Position|Vector3|Vector|2",
+        "Rotation|Rotation|Vector3|Vector|2",
+        "Unk40|Unk40|Int32|Number|2",
+        "MapStudioLayer|MapStudioLayer|UInt32|Number|2"
+      ]
+    },
+    {
+      "Count": 0,
+      "Hash": "cbf29ce484222325",
+      "Start": []
+    },
+    {
+      "Count": 19,
+      "Hash": "7eeb69f961bc6774",
+      "Start": [
+        "EventID|EventID|Int32|Number|4",
+        "PartName|PartName|String|Text|4",
+        "RegionName|RegionName|String|Text|4",
+        "EntityID|EntityID|UInt32|Number|4",
+        "Unk14|Unk14|Int32|Number|4"
+      ]
+    }
+  ],
+  "Plans": [
+    {
+      "Find": 0,
+      "Steps": [],
+      "Changes": [],
+      "Skips": [],
+      "Objects": 0,
+      "Unchanged": 0,
+      "MapCount": 0
+    },
+    {
+      "Find": 0,
+      "Steps": [
+        {
+          "Field": " ",
+          "Operator": "Set",
+          "Value": "1",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Objects": 0,
+      "Unchanged": 0,
+      "MapCount": 0
+    },
+    {
+      "Find": 0,
+      "Steps": [
+        {
+          "Field": "NPCParamID",
+          "Operator": "Add",
+          "Value": "5",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "m10_00_00_00 c1000_9000: NPCParamID 10000000 -> 10000005",
+        "m10_00_00_00 c1001_9001: NPCParamID 10000100 -> 10000105",
+        "m10_00_00_00 c1000_9002: NPCParamID 10000200 -> 10000205",
+        "m10_00_00_00 c1001_9003: NPCParamID 10000300 -> 10000305",
+        "m10_00_00_00 c1000_9004: NPCParamID 10000400 -> 10000405",
+        "m10_00_00_00 c1000_9100: NPCParamID 10000000 -> 10000005"
+      ],
+      "Skips": [],
+      "Objects": 6,
+      "Unchanged": 0,
+      "MapCount": 1
+    },
+    {
+      "Find": 0,
+      "Steps": [
+        {
+          "Field": "NPCParamID",
+          "Operator": "Set",
+          "Value": "10000100",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "m10_00_00_00 c1000_9000: NPCParamID 10000000 -> 10000100",
+        "m10_00_00_00 c1000_9002: NPCParamID 10000200 -> 10000100",
+        "m10_00_00_00 c1001_9003: NPCParamID 10000300 -> 10000100",
+        "m10_00_00_00 c1000_9004: NPCParamID 10000400 -> 10000100",
+        "m10_00_00_00 c1000_9100: NPCParamID 10000000 -> 10000100"
+      ],
+      "Skips": [],
+      "Objects": 5,
+      "Unchanged": 1,
+      "MapCount": 1
+    },
+    {
+      "Find": 0,
+      "Steps": [
+        {
+          "Field": "NPCParamID",
+          "Operator": "Add",
+          "Value": "5",
+          "Value2": ""
+        },
+        {
+          "Field": "Position",
+          "Operator": "MultiplyBy",
+          "Value": "2",
+          "Value2": ""
+        },
+        {
+          "Field": "NPCParamID",
+          "Operator": "MultiplyBy",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "m10_00_00_00 c1000_9000: NPCParamID 10000000 -> 20000010",
+        "m10_00_00_00 c1001_9001: NPCParamID 10000100 -> 20000210",
+        "m10_00_00_00 c1001_9001: Position 1, 0.5, -1 -> 2, 1, -2",
+        "m10_00_00_00 c1000_9002: NPCParamID 10000200 -> 20000410",
+        "m10_00_00_00 c1000_9002: Position 2, 1, -2 -> 4, 2, -4",
+        "m10_00_00_00 c1001_9003: NPCParamID 10000300 -> 20000610",
+        "m10_00_00_00 c1001_9003: Position 3, 1.5, -3 -> 6, 3, -6",
+        "m10_00_00_00 c1000_9004: NPCParamID 10000400 -> 20000810",
+        "m10_00_00_00 c1000_9004: Position 4, 2, -4 -> 8, 4, -8",
+        "m10_00_00_00 c1000_9100: NPCParamID 10000000 -> 20000010"
+      ],
+      "Skips": [],
+      "Objects": 6,
+      "Unchanged": 0,
+      "MapCount": 1
+    },
+    {
+      "Find": 0,
+      "Steps": [
+        {
+          "Field": "NPCParamID",
+          "Operator": "Add",
+          "Value": "5",
+          "Value2": ""
+        },
+        {
+          "Field": "NPCParamID",
+          "Operator": "Subtract",
+          "Value": "5",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Objects": 0,
+      "Unchanged": 6,
+      "MapCount": 0
+    },
+    {
+      "Find": 0,
+      "Steps": [
+        {
+          "Field": "ThinkParamID",
+          "Operator": "DivideBy",
+          "Value": "0",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "Set",
+          "Value": "0",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "m10_00_00_00 c1000_9000: Can't divide by zero",
+        "m10_00_00_00 c1001_9001: Can't divide by zero",
+        "m10_00_00_00 c1000_9002: Can't divide by zero",
+        "m10_00_00_00 c1001_9003: Can't divide by zero",
+        "m10_00_00_00 c1000_9004: Can't divide by zero",
+        "m10_00_00_00 c1000_9100: Can't divide by zero"
+      ],
+      "Objects": 0,
+      "Unchanged": 0,
+      "MapCount": 0
+    },
+    {
+      "Find": 0,
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Set",
+          "Value": "0",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "m10_00_00_00 c1000_9000: Has no field nothing",
+        "m10_00_00_00 c1001_9001: Has no field nothing",
+        "m10_00_00_00 c1000_9002: Has no field nothing",
+        "m10_00_00_00 c1001_9003: Has no field nothing",
+        "m10_00_00_00 c1000_9004: Has no field nothing",
+        "m10_00_00_00 c1000_9100: Has no field nothing"
+      ],
+      "Objects": 0,
+      "Unchanged": 0,
+      "MapCount": 0
+    },
+    {
+      "Find": 0,
+      "Steps": [
+        {
+          "Field": "EntityID",
+          "Operator": "Subtract",
+          "Value": "1002",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "m10_00_00_00 c1000_9002: EntityID 1002 -> 0",
+        "m10_00_00_00 c1001_9003: EntityID 1003 -> 1",
+        "m10_00_00_00 c1000_9004: EntityID 1004 -> 2"
+      ],
+      "Skips": [
+        "m10_00_00_00 c1000_9000: The result is outside the range of a UInt32",
+        "m10_00_00_00 c1001_9001: The result is outside the range of a UInt32",
+        "m10_00_00_00 c1000_9100: The result is outside the range of a UInt32"
+      ],
+      "Objects": 3,
+      "Unchanged": 0,
+      "MapCount": 1
+    },
+    {
+      "Find": 0,
+      "Steps": [
+        {
+          "Field": "ModelName",
+          "Operator": "Replace",
+          "Value": "c1001",
+          "Value2": "c1000"
+        },
+        {
+          "Field": "EntityGroupIDs[7]",
+          "Operator": "Set",
+          "Value": "9",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "m10_00_00_00 c1000_9000: EntityGroupIDs[7] 0 -> 9",
+        "m10_00_00_00 c1001_9001: ModelName c1001 -> c1000",
+        "m10_00_00_00 c1001_9001: EntityGroupIDs[7] 0 -> 9",
+        "m10_00_00_00 c1000_9002: EntityGroupIDs[7] 0 -> 9",
+        "m10_00_00_00 c1001_9003: ModelName c1001 -> c1000",
+        "m10_00_00_00 c1001_9003: EntityGroupIDs[7] 0 -> 9",
+        "m10_00_00_00 c1000_9004: EntityGroupIDs[7] 0 -> 9",
+        "m10_00_00_00 c1000_9100: EntityGroupIDs[7] 0 -> 9"
+      ],
+      "Skips": [],
+      "Objects": 6,
+      "Unchanged": 0,
+      "MapCount": 1
+    },
+    {
+      "Find": 3,
+      "Steps": [
+        {
+          "Field": "Shape.Radius",
+          "Operator": "Set",
+          "Value": "3",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Objects": 0,
+      "Unchanged": 0,
+      "MapCount": 0
+    },
+    {
+      "Find": 4,
+      "Steps": [
+        {
+          "Field": "Shape.Radius",
+          "Operator": "AtMost",
+          "Value": "0.05",
+          "Value2": ""
+        },
+        {
+          "Field": "Position",
+          "Operator": "Set",
+          "Value": "1,2,3",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "m10_00_00_00 Way 2: Shape.Radius 0.1 -> 0.05",
+        "m10_00_00_00 Way 2: Position 0, 0, 0 -> 1, 2, 3",
+        "m10_01_00_00 Way 2: Shape.Radius 0.1 -> 0.05",
+        "m10_01_00_00 Way 2: Position 0, 0, 0 -> 1, 2, 3"
+      ],
+      "Skips": [],
+      "Objects": 2,
+      "Unchanged": 0,
+      "MapCount": 2
+    },
+    {
+      "Find": 6,
+      "Steps": [
+        {
+          "Field": "TreasurePartName",
+          "Operator": "Set",
+          "Value": "",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "m10_00_00_00 Treasure: TreasurePartName AEG001_001_9001 -> ",
+        "m10_01_00_00 Treasure: TreasurePartName AEG001_001_9001 -> ",
+        "m60_00_00_00 Treasures a: TreasurePartName  -> ",
+        "m60_00_00_00 Treasures b: TreasurePartName Assets b -> "
+      ],
+      "Skips": [],
+      "Objects": 4,
+      "Unchanged": 0,
+      "MapCount": 3
+    },
+    {
+      "Find": 6,
+      "Steps": [
+        {
+          "Field": "InChest",
+          "Operator": "Set",
+          "Value": "1",
+          "Value2": ""
+        },
+        {
+          "Field": "StartDisabled",
+          "Operator": "Set",
+          "Value": "true",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "m10_00_00_00 Treasure: InChest 0 -> 1",
+        "m10_00_00_00 Treasure: StartDisabled 0 -> 1",
+        "m10_01_00_00 Treasure: InChest 0 -> 1",
+        "m10_01_00_00 Treasure: StartDisabled 0 -> 1",
+        "m60_00_00_00 Treasures a: InChest 0 -> 1",
+        "m60_00_00_00 Treasures a: StartDisabled 0 -> 1",
+        "m60_00_00_00 Treasures b: InChest 174 -> 1",
+        "m60_00_00_00 Treasures b: StartDisabled 48 -> 1"
+      ],
+      "Skips": [],
+      "Objects": 4,
+      "Unchanged": 0,
+      "MapCount": 3
+    }
+  ]
+}
