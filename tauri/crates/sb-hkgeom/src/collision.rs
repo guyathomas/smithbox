@@ -8,12 +8,26 @@ use sb_io::{Error, Matrix4x4, Quaternion, Result, Vector3};
 
 use crate::hull::convex_hull;
 use crate::shapes::{self, CompressedMesh, MeshSection, Shape, TriangleMesh};
-use crate::{nav, object};
+use crate::{nav, object, within, POINT_LIMIT};
 
-/// How deep shapes may be placed within each other, and how many placed shapes a body may have. Files are far below
-/// both. C# has no limits: shapes that hold themselves crash it.
+/// How deep shapes may be placed within each other, and how many bodies and placed shapes a file may have. Files are far
+/// below both. C# has no limits: shapes that hold themselves crash it.
 const DEPTH_LIMIT: usize = 64;
 const SHAPE_LIMIT: usize = 1 << 20;
+
+/// What has been made of a file's shapes.
+#[derive(Default)]
+struct Made {
+    shapes: usize,
+    points: usize,
+}
+
+impl Made {
+    fn add_points(&mut self, count: usize) -> Result<()> {
+        self.points += count;
+        within(self.points, POINT_LIMIT)
+    }
+}
 
 /// Where a body is kept.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -98,7 +112,9 @@ pub fn bodies(graph: &ObjectGraph) -> Result<Vec<Body>> {
 
     let mut bodies = Vec::new();
     for system in systems {
-        for (index, body) in object(graph, system)?.list::<Record>("bodyCinfos")?.iter().enumerate() {
+        let records = object(graph, system)?.list::<Record>("bodyCinfos")?;
+        within(bodies.len() + records.len(), SHAPE_LIMIT)?;
+        for (index, body) in records.iter().enumerate() {
             bodies.push(Body::of_system(system, index, body)?);
         }
     }
@@ -127,9 +143,9 @@ impl Submeshes {
         }
     }
 
-    fn add_bodies(&mut self, graph: &ObjectGraph, bodies: Result<Vec<Body>>) {
+    fn add_bodies(&mut self, graph: &ObjectGraph, bodies: Result<Vec<Body>>, made: &mut Made) {
         match bodies {
-            Ok(bodies) => bodies.iter().for_each(|body| self.add(body.shape, body_triangles(graph, body))),
+            Ok(bodies) => bodies.iter().for_each(|body| self.add(body.shape, triangles_within(graph, body, made))),
             Err(error) => self.errors.push((None, error)),
         }
     }
@@ -140,9 +156,10 @@ impl Submeshes {
 /// body.
 pub fn submeshes(graph: &ObjectGraph) -> Submeshes {
     let mut result = Submeshes::default();
+    let mut made = Made::default();
     let is_hknp = |identity| graph.objects_of(identity).next().is_some();
     if is_hknp("hknpPhysicsSceneData") || is_hknp("hknpPhysicsSystemData") {
-        result.add_bodies(graph, bodies(graph));
+        result.add_bodies(graph, bodies(graph), &mut made);
         return result;
     }
 
@@ -152,7 +169,7 @@ pub fn submeshes(graph: &ObjectGraph) -> Submeshes {
                 for storage in storages {
                     let mut triangles = Vec::new();
                     append_mesh(&storage, &Matrix4x4::IDENTITY, &mut triangles);
-                    result.add(Some(id), Ok(triangles));
+                    result.add(Some(id), made.add_points(triangles.len()).map(|()| triangles));
                 }
             }
             Ok(_) => {}
@@ -160,16 +177,20 @@ pub fn submeshes(graph: &ObjectGraph) -> Submeshes {
         }
     }
     if result.meshes.is_empty() {
-        result.add_bodies(graph, rigid_bodies(graph));
+        result.add_bodies(graph, rigid_bodies(graph), &mut made);
     }
     result
 }
 
 /// The triangles of a body in world space.
 pub fn body_triangles(graph: &ObjectGraph, body: &Body) -> Result<Vec<Vector3>> {
+    triangles_within(graph, body, &mut Made::default())
+}
+
+fn triangles_within(graph: &ObjectGraph, body: &Body, made: &mut Made) -> Result<Vec<Vector3>> {
     let mut triangles = Vec::new();
     if let Some(shape) = body.shape {
-        append_triangles(graph, shape, &body.transform(), &mut triangles)?;
+        Appender { graph, triangles: &mut triangles, made }.append(shape, &body.transform(), DEPTH_LIMIT)?;
     }
     Ok(triangles)
 }
@@ -181,28 +202,31 @@ pub fn append_triangles(
     transform: &Matrix4x4,
     triangles: &mut Vec<Vector3>,
 ) -> Result<bool> {
-    Appender { graph, triangles, shapes_left: SHAPE_LIMIT }.append(shape, transform, DEPTH_LIMIT)
+    Appender { graph, triangles, made: &mut Made::default() }.append(shape, transform, DEPTH_LIMIT)
 }
 
 struct Appender<'a> {
     graph: &'a ObjectGraph,
     triangles: &'a mut Vec<Vector3>,
-    shapes_left: usize,
+    made: &'a mut Made,
 }
 
 impl Appender<'_> {
     fn append(&mut self, shape: ObjectId, transform: &Matrix4x4, depth: usize) -> Result<bool> {
-        self.shapes_left = self.shapes_left.checked_sub(1).filter(|_| depth > 0).ok_or_else(|| {
-            Error::invalid_data("The shapes are placed within each other too deeply, or there are too many.")
-        })?;
+        if depth == 0 {
+            return Err(Error::invalid_data("The shapes are placed within each other too deeply."));
+        }
+        self.made.shapes += 1;
+        within(self.made.shapes, SHAPE_LIMIT)?;
         let Some(shape) = Shape::read(self.graph, shape)? else { return Ok(false) };
+        let start = self.triangles.len();
         match shape {
-            Shape::Compound(instances) => self.append_all(&instances, transform, depth)?,
+            Shape::Compound(instances) => return self.append_all(&instances, transform, depth),
             Shape::CompressedMesh(mesh) => {
                 for triangle in compressed_triangles(&mesh)? {
-                    self.triangles.extend(triangle.vertices.map(|v| v.transform(transform)));
+                    self.add(triangle.vertices, transform)?;
                 }
-                self.append_all(&mesh.extern_shapes, transform, depth)?;
+                return self.append_all(&mesh.extern_shapes, transform, depth);
             }
             Shape::MeshStorages(storages) => {
                 storages.iter().for_each(|storage| append_mesh(storage, transform, self.triangles));
@@ -226,19 +250,27 @@ impl Appender<'_> {
                     for i in 1..count - 1 {
                         let corners = [index(first)?, index(first + i)?, index(first + i + 1)?];
                         let [Some(&a), Some(&b), Some(&c)] = corners.map(|i| hull.vertices.get(i)) else { continue };
-                        self.triangles.extend([a, b, c].map(|v| v.transform(transform)));
+                        self.add([a, b, c], transform)?;
                     }
                 }
+                return Ok(true);
             }
         }
+        self.made.add_points(self.triangles.len() - start)?;
         Ok(true)
     }
 
-    fn append_all(&mut self, instances: &[shapes::Instance], transform: &Matrix4x4, depth: usize) -> Result<()> {
+    fn add(&mut self, corners: [Vector3; 3], transform: &Matrix4x4) -> Result<()> {
+        self.made.add_points(3)?;
+        self.triangles.extend(corners.map(|v| v.transform(transform)));
+        Ok(())
+    }
+
+    fn append_all(&mut self, instances: &[shapes::Instance], transform: &Matrix4x4, depth: usize) -> Result<bool> {
         for instance in instances {
             self.append(instance.shape, &(instance.transform * *transform), depth - 1)?;
         }
-        Ok(())
+        Ok(true)
     }
 }
 
@@ -359,6 +391,7 @@ pub fn compressed_triangles(mesh: &CompressedMesh) -> Result<Vec<CompressedTrian
     }
 
     for (s, section) in mesh.sections.iter().enumerate() {
+        within(3 * triangles.len(), POINT_LIMIT)?;
         for p in 0..section.primitive_count {
             let index = section.first_primitive.wrapping_add(p);
             if index >= 0 && index as usize >= mesh.primitives.len() {
@@ -491,6 +524,7 @@ pub fn nav_mesh_triangles(mesh: &nav::NavMesh) -> Result<Vec<Vector3>> {
     let mut triangles = Vec::new();
     for face in &mesh.faces {
         let (start, count) = (face.start_edge_index, i32::from(face.num_edges));
+        within(triangles.len(), POINT_LIMIT)?;
         for t in 0..count - 2 {
             triangles.push(start_of(start)?);
             triangles.push(start_of(start.wrapping_add(t + 1))?);
@@ -505,6 +539,7 @@ pub fn graph_segments(graph: &nav::DirectedGraph) -> Result<Vec<Vector3>> {
     let past_end = || Error::invalid_data("A cost graph's node goes past its edges or positions.");
     let mut points = Vec::new();
     for (n, node) in graph.nodes.iter().enumerate() {
+        within(points.len(), POINT_LIMIT)?;
         for e in 0..node.num_edges {
             let edge = usize::try_from(node.start_edge_index.wrapping_add(e)).ok().and_then(|e| graph.edges.get(e));
             let target = edge.and_then(|edge| graph.positions.get(edge.target as usize));

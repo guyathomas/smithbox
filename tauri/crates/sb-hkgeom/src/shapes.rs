@@ -3,7 +3,7 @@
 use sb_havok::{Element, Items, ObjectGraph, ObjectId, Record, Value};
 use sb_io::{Error, Matrix4x4, Quaternion, Result, Vector3, Vector4};
 
-use crate::object;
+use crate::{object, within, POINT_LIMIT};
 
 /// A shape `CollisionGeometry` can turn into triangles.
 #[derive(Debug, Clone)]
@@ -274,6 +274,7 @@ fn mesh_storages<'a>(graph: &'a ObjectGraph, shape: &Record) -> Result<Vec<Trian
         indices.as_chunks::<4>().0.iter().map(|&[a, b, c, _]| [as_int(a), as_int(b), as_int(c)]).collect()
     }
 
+    let mut points = 0;
     pointers(shape, "meshstorage")?
         .map(|id| {
             let storage = object(graph, id)?;
@@ -287,6 +288,8 @@ fn mesh_storages<'a>(graph: &'a ObjectGraph, shape: &Record) -> Result<Vec<Trian
             } else {
                 triangles(storage.list::<u32>("indices32")?, |i| i as i32)
             };
+            points += 3 * triangles.len();
+            within(points, POINT_LIMIT)?;
             Ok(TriangleMesh { vertices: storage.list("vertices")?, triangles })
         })
         .collect()
