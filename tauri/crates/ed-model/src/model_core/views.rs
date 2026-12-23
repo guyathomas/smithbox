@@ -264,11 +264,13 @@ impl ModelViews {
             }
         }
 
-        project.parts.get_mut::<Self>()?.get_mut(view)?.loading = None;
-        Self::release(project, |project| match shown {
-            Some(shown) => Self::put_away(project, view, shown, open == Some(shown)),
-            // A tool can have edited a model here
-            None => project.keep_only(history(view), open.as_slice()),
+        Self::release(project, |project| {
+            project.parts.get_mut::<Self>()?.get_mut(view)?.loading = None;
+            match shown {
+                Some(shown) => Self::put_away(project, view, shown, open == Some(shown)),
+                // A tool can have edited a model here
+                None => project.keep_only(history(view), open.as_slice()),
+            }
         })?;
         if let Some(open) = open {
             // One that something else needed until now. Its file can have changed since
