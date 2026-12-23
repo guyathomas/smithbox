@@ -405,7 +405,7 @@ mod tests {
     use sb_containers::Game;
 
     use super::PARTS;
-    use crate::{testing, ReadError};
+    use crate::testing;
 
     #[test]
     fn a_long_name_does_not_take_minutes() {
@@ -425,8 +425,7 @@ mod tests {
             {
                 data[at as usize..][..4].copy_from_slice(&number.to_le_bytes());
             }
-            let report = testing::read("MsbGameReader", Game::Er, "a.msb", &data);
-            assert!(matches!(report, Err(ReadError::Failed(_))), "{report:?}");
+            assert!(testing::gives_up("MsbGameReader", Game::Er, "a.msb", &data));
         };
         // The name of all entries
         check("LAYER_PARAM_ST", 10_000, 0x100, &[]);

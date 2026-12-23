@@ -278,7 +278,7 @@ impl LightFile<'_, '_> {
 mod tests {
     use sb_containers::Game;
 
-    use crate::{testing, ReadError};
+    use crate::testing;
 
     #[test]
     fn a_long_name_does_not_take_minutes() {
@@ -291,7 +291,6 @@ mod tests {
         for (at, number) in [(8, LIGHTS), (0xC, length), (0x14, SIZE)] {
             data[at..][..4].copy_from_slice(&number.to_le_bytes());
         }
-        let report = testing::read("LightGameReader", Game::Er, "a.btl", &data);
-        assert!(matches!(report, Err(ReadError::Failed(_))), "{report:?}");
+        assert!(testing::gives_up("LightGameReader", Game::Er, "a.btl", &data));
     }
 }

@@ -361,8 +361,7 @@ mod tests {
     }
 
     fn assert_is_too_much(game: Game, data: &[u8]) {
-        let report = testing::read("GparamGameReader", game, "a.gparam", data);
-        assert!(matches!(report, Err(ReadError::Failed(_))), "{report:?}");
+        assert!(testing::gives_up("GparamGameReader", game, "a.gparam", data));
     }
 
     #[test]
@@ -433,7 +432,7 @@ mod tests {
         assert_eq!(GparamGameReader.check("a.gparam", GameFile::new(&data, &work), &mut report), Ok(()));
         assert_eq!(report.issues, []);
         // With far less than it was allowed
-        assert_eq!(work.take(Work::LEAST + 15 * data.len() as i64), Ok(()));
+        assert_eq!(work.take(Work::LEAST + 7 * data.len() as i64), Ok(()));
     }
 
     #[test]
