@@ -1,6 +1,6 @@
 # Port: lua50-compiler
 
-What the agent that wrote it reported.
+What the agent that wrote it reported, corrected after the check (lua50-compiler-check.md).
 
 ## Crate
 
@@ -21,7 +21,7 @@ sb-lua, module `lua50_compiler`
 ## C# bugs
 
 - **Where:** lua502.dll (`assignment` in lparser.c) **Problem:** Calls itself for every variable on the left side of an assignment without a limit. Somewhere between 8,000 and 12,000 variables (`a,a,a,... = 1`) the stack overflows and the whole program ends **Handled by:** A loop. Every such assignment ends in "function or expression too complex", as shorter ones do in the DLL
-- **Where:** lua502.dll (`luaK_concat` in lcode.c) **Problem:** Walks through all jumps to a place for each one that is added, so tens of thousands of `elseif`, `break`, `and` or `or` in one statement take minutes **Handled by:** Remembers how far each list was walked. The bytecode is the same
+- **Where:** lua502.dll (`luaK_concat` in lcode.c) **Problem:** Walks through all jumps to a place for each one that is added, so the time grows with the square of their number: 40,000 `elseif` in one statement take the DLL 5 seconds, 100,000 take 30 **Handled by:** Remembers where each list ends. The bytecode is the same, and 100,000 take less than 0.1 seconds in a release build
 - **Where:** `Lua50Compiler.CompileSource` **Problem:** Reads at most 1000 bytes of a message, which can end in half a character **Handled by:** Kept
 
 ## Quirks of the DLL that are kept
@@ -64,10 +64,10 @@ None. The crate's sb-io and serde_json (tests) were there.
 
 `cargo test -p sb-lua --locked`: 8 tests, all pass. Clippy with `-D warnings` and `cargo fmt --all --check` are clean.
 
-- `tests/lua50_compiler.rs`, 4 tests. 1,704 fixture cases give the DLL's bytecode (1,009, of which 197 longer than 360 bytes are stored as length and hash) or its message (695). One test checks that every message of llex.c, lparser.c and lcode.c is among them, but for the two under Unverified.
-- `tests/lua50_compiler_damaged.rs`, 4 tests. A script cut at every byte, 20,000 random changes to it, 32 kinds of deep nesting and long assignments on a thread with 1 MB of stack, and 100,000 jumps to one place: nothing panics, overflows or takes long.
+- `tests/lua50_compiler.rs`, 4 tests. 1,732 fixture cases give the DLL's bytecode (1,031, of which 243 longer than 280 bytes are stored as length and hash) or its message (701). One test checks that every message of llex.c, lparser.c and lcode.c is among them, but for the two under Unverified.
+- `tests/lua50_compiler_damaged.rs`, 4 tests. A script cut at every byte, 20,000 random changes to it, 32 kinds of deep nesting and long assignments on a thread with 1 MB of stack, and 100,000 jumps to one place, also with loops between them: nothing panics, overflows or takes long.
 
-Compared with the DLL outside the repository, without a difference in the end:
+Compared with the DLL outside the repository, without a difference in the end. "The final code" is the code before the check, which made its own comparison:
 
 | Sources | Number | Of them with the final code |
 |---|---|---|
@@ -81,7 +81,7 @@ Compared with the DLL outside the repository, without a difference in the end:
 
 The differences found on the way were `.2.3`, and the first digits, exponents and halfway numbers listed under the DLL's quirks. Only bytecode as source and assignments too long for the DLL still differ, on purpose. `Display` was compared with .NET's decoder for 300,000 random strings.
 
-Deliberate mistakes in the port, 66 in all, were used to check the tests. Those that no test noticed led to more cases, and one showed that a line wasn't needed. Two still go unnoticed, because they change nothing: the order in which two registers are freed, and whether a value already in the first free register is moved to it again.
+Deliberate mistakes in the port, 66 in all, were used to check the tests. Those that no test noticed led to more cases, and one showed that a line wasn't needed. Two still went unnoticed, because they change nothing: the order in which two registers are freed, and whether a value already in the first free register is moved to it again. The check made others, and found gaps.
 
 ## How the fixtures are made
 
