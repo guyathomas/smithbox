@@ -21,6 +21,7 @@ AddEntries::new(&Project, Vec<NewEntry { fmg, id, text }>); AddEntries::copies(&
 with_groups(&Project, &[entry], grouped); duplicates(&Project, &[(entry, wish)], grouped); check_id(..); group_of(&banks, &assets, entry)
 
 find_text(&Project, role, id, offset) -> Option<FoundText { container, fmg, index }>       // for links; TextLookup gives only the text
+texts_of_role(&Project, role) -> Vec<FoundText>; fmgs_of_role(..) -> Vec<&FmgDoc>           // all to pick from (EMEVD, ESD), by ID
 reference_of(&banks, entry, Reference::{Vanilla, Language(..)}); reference_container(..)
 searched(&Project, SearchIn, for_replacement) -> containers; Search::new(term, SearchMatch, ignore_case).run(fmgs) -> Vec<Hit>
 read_containers(&TaskContext, &[id]); load; preload; load_other(&TaskContext, name, &ProjectModel); unload
@@ -31,50 +32,57 @@ TextAssets { descriptors, groups, templates }
 ```
 
 Documents are `DocKey::new("text", "<path>|<FMG ID>")`, in Dark Souls II `"<path>"`; histories `HistoryId { editor: "text", view }`.
-Several actions as one step: `project.group(..)`. An action on texts needs no loop: each takes any number of entries in any FMGs.
+Several actions as one step: `project.group(..)`. An action on texts needs no loop: each takes any number of entries in any FMGs; of several
+changes of one entry the last counts. An undo or redo never fails for what another view did: as in C#, it also changes entries that are deleted.
 
 Commands: queries `text/containers`, `container`, `entries` (at most 1000 at once), `deleted`, `entry` (with its group), `find`; edits
 `text/entry/set-text`, `set-id`, `add`, `duplicate`, `delete`; tasks `text/read` and `text/preload`. `grouped: null` is what the
 user has set. `tables.rs` is written by `parity-app` from `TextCategorization.cs`: `ScriptTextCore`.
 
-Speed (release, 100 FMGs with 60,000 texts, the project's and the game's copy, 4 cores): load with comparison 33 ms, 10,000 lookups 1.3 ms and
-as many misses 1.5 ms, the first of a role 23 µs, comparison after an edit 37 µs, save 24 ms. Kraken files need the Oodle library, whose time isn't in it.
+Speed (release, 100 FMGs with 60,000 texts, the project's and the game's copy, 4 cores): load with comparison 30 ms, 10,000 lookups 1.5 ms,
+the first of a role 25 µs, comparison after an edit 50 µs, save 26 ms. Without Kraken.
 
 ## What differs from C#
 
 - **A save leaves the order of the list.** `FMG.Write` sorts the entries in the open editor too; here only the file is sorted. The bytes are the same.
 - **FMGs with the same ID in one binder** each keep their own texts and are compared with their own copy. C# writes the first into all of them.
-- **Entries with the same ID** are compared in pairs. C# compares all with the game's last, so that untouched files look modified.
+- **Entries with the same ID** are compared in pairs, and an FMG with more or fewer of them than the game's is `Modified`. C# compares all
+  with the game's last, so that untouched files look modified.
 - **An FMG that has left the file since it was loaded** makes the save fail with a message. C# loses the edit and clears the mark.
-- **"Primary Language" in the preferences works.** `TextEditor_Primary_Category` counts while the preference is English.
+- **"Primary Language" in the preferences works**, by its folder in the descriptors ("Portuguese" of DS1 and DS2 is `PortugueseLatin`).
+  `TextEditor_Primary_Category` counts while it is English. After a change in an open project, lookups miss what isn't read until `text/preload` ran.
 - Loose FMGs of other languages (Dark Souls II) aren't read with the editor either. DS2 files get names from the descriptors.
+- A container of another language with damaged compression is in the list, with a `problem` once it is read. C# leaves it out while loading.
 - An FMG or container without a copy in the game is `Added`, its entries `NoVanilla` (C#: `Unchanged`). The state of a container that is read
   comes from its texts, not from its file.
 - Adding or duplicating with a given ID that is taken is refused, as changing an ID is. Changing an ID to itself, or a text to itself, is no step.
 - An undo of a grouped edit selects the entry that was meant, not the last slot. A step of one entry isn't called "x1".
+- The history names a step by the ID its entry had when it was made, C# by the one it has now.
+- An entry is in a list once. In C# it is there twice when one view brings it back and another adds it again.
 - Of equal candidates a lookup takes the first in the list; C# has no order. A global search lists an entry once.
 - A FMG without a name in the tables is logged when it is loaded, not whenever it is drawn.
-- "FMG Descriptor Registry.json" is found on every system.
 
 ## Bugs in the C#, besides these
 
+- "FMG Descriptor Registry.json" is asked for in a spelling that only Windows finds.
 - Two FMGs of Nightreign have the grouping "Descriptio", so that the grouped file list leaves them out.
-- The container list of DS2 and DS2S shows "Unknown" for every file.
+- The lists of languages have `Portuguese` for DS1R and DS2, which no container is; `languages_of` corrects it.
+- The container list of DS2 and DS2S shows "Unknown" for every file. Its descriptors have "Aldia's Kee" for "Keep".
 - `Math.Abs(int.MinValue)` in `TextFinder` throws; `List.Sort` in `FMG.Write` may swap entries with the same ID in lists of more than 16.
-- A loose FMG that is compressed would be saved without its DCX. No game has one.
-- `ValidateLanguage` compares with `Any(!=)` and is always true. Nothing calls it.
+- A loose FMG that is compressed would be saved without its DCX.
 
 ## Left to the others
 
 - script-text-ui: views, selection, filters, the shortened list texts. The list of entries depends on them, so there is no `ListSource` here.
   `TextEditor::reveal`, `navigate` and `SaveScope::Current` belong into `loading.rs`, as an editor is registered once; until then `Current` saves
-  everything unsaved. A reveal can name an entry that isn't there: show the FMG that `doc_of` gives. After a failed `text/read` ask for the list again.
-- script-text-tools: the regular expressions of a replacement (`searched(.., true)` says where; texts that are null don't count), exports, language sync.
-  `FmgDiff` is also what `FmgDifferenceFinder` needs. script-text-merge: `load_other`, then `read_containers`, `diff`, and `banks.remove_other`.
+  everything unsaved. A reveal can name an entry that isn't there: show the FMG that `doc_of` gives. After a failed `text/read` ask for the list
+  again. An empty field of an entry without a text is null, not `""`, which would be a change. Call `text/preload` when the primary language changes.
+- script-text-tools: the regular expressions of a replacement (`searched(.., true)` says where; texts that are null don't count), exports, language
+  sync. `FmgDiff` is also what `FmgDifferenceFinder` needs. script-text-merge: `load_other`, `read_containers`, `diff`, `banks.remove_other`.
 
 ## For the maintainer to check
 
-1. `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-text --test text_core -- --ignored --nocapture installed`: loads, edits and saves all
-   containers of each installed game in a project of its own, and prints the times and what can't be read.
+1. `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-text --test text_core -- --ignored --nocapture installed`: loads, edits and saves
+   all containers of each installed game in a project of its own, and prints the times and what can't be read.
 2. A project saved here opens in the C# program, and the game shows the changed text: one of each of DES, DS1, DS2, ER.
 3. Dark Souls II: whether the file names that the list shows are the right ones. They come from "Fmg Descriptor Registry.json", which C# never shows.
