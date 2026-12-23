@@ -578,9 +578,9 @@ fn a_file_that_the_user_was_not_shown_stays_held() {
     assert_eq!(world.held(), json!(["Later"]));
 }
 
-/// The project is closed, or the user cancels: that must not look as if the file was written.
+/// That must not look as if the file was written.
 #[test]
-fn save_anyway_that_does_not_come_to_an_end_is_an_error() {
+fn a_cancel_while_save_anyway_waits_for_another_save_is_an_error() {
     let world = World::scripted();
     world.find("a", &[FATAL]);
     world.save("a", b"a");
