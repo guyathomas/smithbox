@@ -102,7 +102,7 @@ fn deep_nesting() {
             }
             assert!(depth > 20, "{open}: {depth}");
             let error = compile(nested(depth).as_bytes(), b"@a.lua").unwrap_err().to_string();
-            let limits = ["too many syntax levels", "too complex", "no loop to break"];
+            let limits = ["too many syntax levels", "too complex"];
             assert!(limits.iter().any(|limit| error.contains(limit)), "{open}: {error}");
             compile(format!("x = {}", open.repeat(100_000)).as_bytes(), b"@a.lua").unwrap_err();
         }
