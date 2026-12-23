@@ -106,16 +106,15 @@ impl PatchFolder {
 
     /// Gives a patch another name and tag. The old file goes once the new one is there.
     pub fn rename(&self, old: &str, new: &str, tag: &str, words: &Localization) -> Result<()> {
-        let is_same_file = old.to_lowercase() == new.to_lowercase();
-        if is_same_file {
-            self.new_file(new, words)?;
-        } else {
-            self.check_new(new, false, words)?;
+        let (old_file, new_file) = (self.file(old), self.new_file(new, words)?);
+        // Also when only the case is another one, where that doesn't count
+        let is_same_file = fs::canonicalize(&new_file).is_ok_and(|new| fs::canonicalize(&old_file).ok() == Some(new));
+        if new_file.exists() && !is_same_file {
+            return Err(AppError::conflict(words.format("PARAM_DeltaPatcher_Name_Taken", &[&new])));
         }
         let patch = DeltaPatch { tag: Some(tag.to_owned()), ..self.read(old, words)? };
-        if is_same_file && old != new {
-            // Where case counts they would be two files, and where it doesn't, the new one would go with the old
-            fs::rename(self.file(old), self.file(new))?;
+        if is_same_file {
+            fs::rename(old_file, new_file)?;
         }
         self.write(new, &patch, words)?;
         match is_same_file {

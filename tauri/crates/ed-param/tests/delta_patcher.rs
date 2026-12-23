@@ -541,7 +541,8 @@ fn a_patch_gets_another_name_or_goes() {
         let args = json!({ "file": id(&world.files(), file), "name": name, "tag": tag });
         world.task::<()>("param/delta/files/rename", args)
     };
-    assert_eq!(rename("one", "two", "").unwrap_err().code, ErrorCode::Conflict);
+    let taken = rename("one", "two", "").unwrap_err();
+    assert_eq!((taken.code, &*taken.message), (ErrorCode::Conflict, "There is already a patch named 'two'."));
     for name in ["", " ", "a/b", "..", "con", "C:x"] {
         assert_eq!(rename("one", name, "").unwrap_err().code, ErrorCode::Invalid, "{name}");
     }

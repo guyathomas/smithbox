@@ -1,0 +1,72 @@
+import { ApiError, type ProjectId, type Task, type TaskInfo, type TaskOptions } from '$lib/api'
+import { confirm, t } from '$lib/kit'
+import { report } from '$lib/shell'
+import type { ExportParams, ExportRows, ImportMode } from '../../../bindings/ed-param/delta_patcher'
+
+/** What the tool is set to. It stays while another tool is shown. */
+export class Form {
+  tab = $state('import')
+  mode = $state<ImportMode>('Conditional')
+  /** The headings of the list that the user closed. */
+  closed = $state.raw<number[]>([])
+  name = $state('')
+  tag = $state('')
+  params = $state<ExportParams>('Selected')
+  rows = $state<ExportRows>('Selected')
+}
+
+const forms = new Map<ProjectId, Form>()
+
+export function formOf(project: ProjectId): Form {
+  const form = forms.get(project) ?? new Form()
+  forms.set(project, form)
+  return form
+}
+
+export const failedAs = (error: unknown, code: ApiError['code']): error is ApiError =>
+  error instanceof ApiError && error.code === code
+
+/** What a page of the tool does: one task after another, with the progress of the one that runs. */
+export class Worker {
+  /** Only of a task that takes a while. */
+  progress = $state.raw<TaskInfo>()
+  /** Why the last `attempt` failed. */
+  error = $state.raw<unknown>()
+  cancel = () => {}
+
+  async run<T>(start: (options: TaskOptions) => Task<T>): Promise<T> {
+    const began = performance.now()
+    // One that is over before it can be read isn't worth a flash
+    const onprogress = (info: TaskInfo) => {
+      if (performance.now() - began > 250) this.progress = info
+    }
+    const task = start({ onprogress })
+    this.cancel = () => void task.cancel().catch(report)
+    try {
+      return await task.done
+    } finally {
+      this.progress = undefined
+    }
+  }
+
+  async attempt(act: () => Promise<unknown>) {
+    this.error = undefined
+    try {
+      await act()
+    } catch (reason) {
+      if (!failedAs(reason, 'Cancelled')) this.error = reason
+    }
+  }
+}
+
+/** Asks before a file is overwritten: Rust says when there is one. Undefined when it shall stay. */
+export async function overwriting<T>(write: (overwrite: boolean) => Promise<T>): Promise<T | undefined> {
+  try {
+    return await write(false)
+  } catch (error) {
+    if (!failedAs(error, 'Conflict')) throw error
+    const title = t('PARAM_DeltaPatcher_Export_Modal_Name')
+    const accept = t('PARAM_DeltaPatcher_Overwrite')
+    return (await confirm({ title, text: error.message, accept, danger: true })) ? write(true) : undefined
+  }
+}

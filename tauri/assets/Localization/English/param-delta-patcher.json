@@ -1,10 +1,78 @@
 {
   "Entries": [
-    { "Key": "PARAM_DeltaPatcher_Import_Action_Name", "Text": "Import patch: {0}" },
+    {
+      "Key": "PARAM_DeltaPatcher_Import_Action_Name",
+      "Text": "Import patch: {0}"
+    },
     { "Key": "PARAM_DeltaPatcher_Unknown_Version", "Text": "Unknown Version" },
+    {
+      "Key": "PARAM_DeltaPatcher_Name_Taken",
+      "Text": "There is already a patch named '{0}'."
+    },
     {
       "Key": "PARAM_DeltaPatcher_Nothing_To_Export",
       "Text": "There is nothing to export with these options."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Export_No_Param",
+      "Text": "Select a param in the list of params first."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Export_Selection",
+      "Text": "Selected now: {0}, rows: {1}"
+    },
+    { "Key": "PARAM_DeltaPatcher_Overwrite", "Text": "Overwrite" },
+    {
+      "Key": "PARAM_DeltaPatcher_No_Patches",
+      "Text": "There are no patches yet"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_No_Patches_Hint",
+      "Text": "Export one, or put a patch that you got into the folder and refresh the list."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_No_Patches_Of_Game",
+      "Text": "There are no patches for this game"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Hidden_Patches",
+      "Text": "Patches for other games: {0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Other_Game",
+      "Text": "This patch was made for another game: {0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_No_Selection",
+      "Text": "Select a patch in the list first."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Import_Mode_Overwrite_Hint",
+      "Text": "Every added or modified row of the patch is taken for an added one."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Import_Mode_Conditional_Hint",
+      "Text": "Each row is added, modified or deleted, as the patch says."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Option_Not_Used",
+      "Text": "This import mode doesn't use it."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Import_Result",
+      "Text": "Imported '{0}'. Params: {1}, rows modified: {2}, added: {3}, deleted: {4}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Import_Nothing_Changed",
+      "Text": "'{0}' changed nothing: the params have its values already, or the options leave out the rest."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Nothing_Enabled",
+      "Text": "Nothing of the patch is enabled."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Delete_Question",
+      "Text": "Delete the patch '{0}'? It can't be restored."
     }
   ]
 }
