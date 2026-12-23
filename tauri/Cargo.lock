@@ -3283,6 +3283,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-lua"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-mapfiles"
 version = "3.0.0"
 dependencies = [
