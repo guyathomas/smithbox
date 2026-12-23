@@ -544,6 +544,7 @@ fn properties_have_the_rows_of_csharp() {
             ("plain", Float2([0.5, 200.0])),
             ("flag", Bool(true)),
             ("g_BlendMode", Int(77)),
+            ("M__snp_color_3", Float3([1.0, 0.5, 0.0])),
         ],
     );
     let all = rows(&world, PARAMETERS, file, &[]);
@@ -576,6 +577,7 @@ fn properties_have_the_rows_of_csharp() {
     assert_eq!(widget("Params[2].Value"), json!({ "kind": "Color", "alpha": false, "max": 1.0 }));
     assert_eq!(widget("Params[3].Value"), json!({ "kind": "Vector", "labels": ["X", "Y"], "step": 2.0 }));
     assert_eq!(widget("Params[4].Value")["kind"], "Bool");
+    assert_eq!(widget("Params[6].Value")["kind"], "Vector", "a colour has a number in the name");
     assert_eq!(row(&all, "Key")["readOnly"], json!(true));
 
     let entry = row(&all, "Params[1]");
@@ -788,4 +790,58 @@ fn the_steps_of_a_closed_view_are_gone() {
     assert!(undo_in(&world, 1).unwrap().is_null());
     assert_eq!(key(&world, file).rsplit('\\').next(), Some("other.matbin"));
     assert_eq!(world.unsaved().len(), 1);
+}
+
+/// The fifth number of a colour is how bright it is, and has a row of its own.
+#[test]
+fn the_intensity_of_a_colour_is_not_negative() {
+    let world = project("er");
+    let file = matbin(&world, "c1000_Body");
+    let value = |numbers: [f32; 5]| Value::Floats(numbers.into());
+    let color = matbin_param("M__snp_0_color_3", matbin::ParamValue::Float5([1.0, 0.5, 0.0, 1.0, 0.5]));
+    // As if the game's material had it
+    world
+        .edit(|project| {
+            let change = Change::Insert(EntryList::Params, 0, Entry::MatbinParam(color));
+            project.execute(history(0), Box::new(EditMaterials::of("add", file, vec![change]).unwrap())).map(drop)
+        })
+        .unwrap();
+    let step = |path: &str, steps: f64| {
+        world.set(file, json!({ "kind": "Step", "path": path, "part": 0, "steps": steps })).unwrap();
+        world.material(file).entry(EntryList::Params, 0).unwrap().value().unwrap()
+    };
+    assert_eq!(step("Params[0].Value[4]", 20.0), value([1.0, 0.5, 0.0, 1.0, 0.6]));
+    assert_eq!(step("Params[0].Value[4]", -1000.0), value([1.0, 0.5, 0.0, 1.0, 0.0]));
+    assert_eq!(step("Params[0].Value", -200.0), value([-1.0, 0.5, 0.0, 1.0, 0.0]), "the colour itself can be");
+}
+
+#[test]
+fn a_search_for_a_value_looks_into_the_numbers_of_a_texture() {
+    let world = project("er");
+    let file = project_file(&world, "c1000_Body", MaterialSource::Mtd);
+    let change = Change::InsertFloat(0, 0, 4321.5);
+    let action = EditMaterials::of("float", file, vec![change]).unwrap();
+    world.edit(|project| project.execute(history(0), Box::new(action))).unwrap();
+    let search = |text: &str| {
+        world.get("material/view/search", json!({ "view": 0, "section": "Textures", "text": text, "exact": false }));
+        let rows = rows(&world, TEXTURES, file, &[]);
+        rows.iter().filter(|row| row["depth"] == 1).map(|row| row["path"].clone()).collect::<Vec<_>>()
+    };
+    assert_eq!(search("val:4321.5"), ["Textures[0]"]);
+    assert_eq!(search("4321.5"), [""; 0]);
+}
+
+/// A path that ends with a dot has no extension.
+#[test]
+fn a_texture_gets_an_extension_when_its_path_has_none() {
+    let world = project("er");
+    let body = matbin(&world, "c1000_Body");
+    for (old, new) in [(r"N:\tex\a.", r"N:\tex\b.tif"), ("a", "b.tif"), (r"N:\x.y\a.dds", r"N:\x.y\b.dds")] {
+        world.set(body, json!({ "kind": "Set", "path": "Samplers[0].Path", "text": [old] })).unwrap();
+        world.run("material/entry/set-texture", json!({ "view": 0, "file": body, "index": 0, "texture": "b" }));
+        assert_eq!(matbin_of(&world, body).samplers[0].path, new);
+    }
+    // The entry is as in the game, though the material isn't
+    let revert = json!({ "view": 0, "file": body, "list": "Params", "index": 0 });
+    assert!(world.get("material/entry/revert", revert).is_null());
 }

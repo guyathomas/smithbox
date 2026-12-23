@@ -281,6 +281,13 @@ fn a_picture_is_small_and_has_the_colours_of_the_texture() {
 }
 
 #[test]
+fn a_picture_has_a_largest_size() {
+    let data = tpf(&[("wide", &dds(RGBA8, 2000, 4, &[RED]))]);
+    let world = world_with(&[("/parts/a.tpf", data)], json!({ "wide": [0] }));
+    assert_eq!(preview(&world, "wide", 5000, false).unwrap(), ((2000, 4), (1024, 2), RED));
+}
+
+#[test]
 fn a_texture_is_found_in_every_kind_of_container() {
     let texture = |color| dds(RGBA8, 4, 4, &[color]);
     let binder = |files: Vec<BinderFile>| packed(&Bnd4 { files, ..Bnd4::default() }.to_bytes().unwrap());
