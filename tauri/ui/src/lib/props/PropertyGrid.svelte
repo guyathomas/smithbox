@@ -104,7 +104,14 @@
       },
     },
   )
-  $effect(() => onEvent('locale-changed', () => grid.forget()))
+  $effect(() => onEvent('locale-changed', () => void grid.renew()))
+  // The names of options belong to other editors, as those of the enums to the Project Editor
+  $effect(() =>
+    onEvent('doc-changed', ({ project, cause }) => {
+      if (project !== api.id || cause.kind === 'Live') return
+      if (cause.kind === 'Replace' || cause.history.editor !== history.editor) void grid.renew()
+    }),
+  )
 
   const shown = $derived(asked === undefined || answer.value?.error ? undefined : answer.value)
   const failure = $derived(answer.value?.error)
