@@ -1,12 +1,14 @@
-//! What all editors build on: the project list, tasks, logs, properties and filters.
+//! What all editors build on: the project list, tasks, logs, properties, references and filters.
 
 pub mod app_host;
 pub mod filter;
 pub mod props;
+pub mod reference_helpers;
 
 use sb_contract::Registry;
 
 pub fn register(r: &mut Registry) {
     r.module("sb-core/app_host", app_host::register);
     r.module("sb-core/props", props::register);
+    r.module("sb-core/reference_helpers", reference_helpers::register);
 }
