@@ -4,6 +4,7 @@
  */
 import './default-theme.css'
 import './kit.css'
+import './steady'
 
 export { default as Alias } from './Alias.svelte'
 export { default as Button } from './Button.svelte'

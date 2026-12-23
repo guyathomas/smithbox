@@ -162,6 +162,8 @@ Import from `$lib/kit`. The page calls `startKit()` once, before it shows anythi
 - `oncommit` may return the promise of the command. Then the field shows its text until the new value is there, and a refusal under it.
   A failure that no field can show any more reaches the window's `unhandledrejection`: the shell has to log those.
 - `NumberField` has `onstep(steps, target, 'live' | 'done' | 'cancel')` for `PropertyEdit::Step` and `live/cancel`.
+- What acts on a click (buttons, ticks, tabs) keeps the pointer while it is pressed, so a press that leaves a field works also when the layout moves
+  (`steady.ts`). It holds for the whole page; `drag` takes the pointer over.
 - `finishEdits()` applies what is being typed: before a save by shortcut and before a panel closes. `isTextEntry(element)` and
   `isDialogOpen()` are for the shell's shortcuts. A list takes the keys it uses, with Ctrl+A, and stops them.
 - `VirtualList` refreshes after `doc-changed` for one of its `docs`, after `view-changed` with `Filter`, and when `args` change; for any other

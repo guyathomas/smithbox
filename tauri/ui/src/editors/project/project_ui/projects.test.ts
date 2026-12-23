@@ -157,6 +157,11 @@ test('the list has a group for each game, tags first', () => {
   ])
 })
 
+test('the list doesn’t wait for the games', () => {
+  const groups = groupProjects([project('a'), project('b', {}, { gameFolder: 'NONE' })], [])
+  expect(groups.map(({ key }) => key)).toEqual(['game_ER', 'game_Undefined'])
+})
+
 test('a path from Explorer loses its quotation marks', () => {
   expect(cleanPath(' "C:\\My Mods\\A" ')).toBe('C:\\My Mods\\A')
   expect(cleanPath('/a "b"')).toBe('/a "b"')

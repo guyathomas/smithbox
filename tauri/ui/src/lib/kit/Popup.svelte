@@ -98,7 +98,7 @@
   })
 
   function key(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || event.isComposing) return
+    if (event.key !== 'Escape' || event.isComposing || event.keyCode === 229) return
     event.preventDefault()
     event.stopPropagation()
     close('escape')

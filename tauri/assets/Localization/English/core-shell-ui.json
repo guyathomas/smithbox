@@ -7,6 +7,10 @@
     { "Key": "SHELL_Close_Project", "Text": "Unload Project" },
     { "Key": "SHELL_Reload_Project", "Text": "Reload Project" },
     { "Key": "SHELL_Exit", "Text": "Exit" },
+    {
+      "Key": "SHELL_Exit_Failed",
+      "Text": "Smithbox couldn't make sure that everything is saved:\n{0}\n\nExit anyway? Changes that aren't saved are lost."
+    },
     { "Key": "SHELL_Close_Panel", "Text": "Close" },
     { "Key": "SHELL_Reset_Layout", "Text": "Reset Layout" },
     { "Key": "SHELL_Tasks", "Text": "Running tasks" },
@@ -18,7 +22,10 @@
       "Key": "SHELL_Save_Failed_Text",
       "Text": "These files still have unsaved changes. The files on disk are as they were."
     },
-    { "Key": "SHELL_Not_Connected", "Text": "The page can't reach the program" },
+    {
+      "Key": "SHELL_Not_Connected",
+      "Text": "The page can't reach the program"
+    },
     { "Key": "SHELL_Level_Debug", "Text": "Debug" },
     { "Key": "SHELL_Level_Information", "Text": "Information" },
     { "Key": "SHELL_Level_Warning", "Text": "Warning" },

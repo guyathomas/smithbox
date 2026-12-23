@@ -8,7 +8,6 @@
   import Overview from './Overview.svelte'
   import { editor, guidOf } from './store.svelte'
   import Sidebar from './Sidebar.svelte'
-  import { steadyClicks } from './steady'
   import Welcome from './Welcome.svelte'
 
   defineDrafts(() => editor.unsaved())
@@ -37,7 +36,7 @@
 <Splitter size={0.24} min={13} label={t('PROJECT_List_Width')}>
   {#snippet first()}<Sidebar />{/snippet}
   {#snippet second()}
-    <div class="detail" {@attach steadyClicks}>
+    <div class="detail">
       {#if editor.failure}
         <ErrorPanel error={editor.failure.error} title={editor.failure.title} />
       {/if}

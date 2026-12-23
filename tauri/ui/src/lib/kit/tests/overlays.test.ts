@@ -58,6 +58,18 @@ test('dialog: Escape gives up the text first, then the dialog', async () => {
   expect(onapply).not.toHaveBeenCalled()
 })
 
+test('dialog: Escape that ends an IME composition keeps it open', async () => {
+  const { page, button, oncancel } = await setup()
+  await button('Open').click()
+  const name = page.getByLabelText('Name')
+  await name.fill('漢')
+  // WebKit sends it after the composition, with this code
+  name.element().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 229, bubbles: true }))
+  await expect.element(name).toHaveValue('漢')
+  await expect.element(page.getByRole('dialog')).toBeVisible()
+  expect(oncancel).not.toHaveBeenCalled()
+})
+
 test('dialog: a failure is shown and the draft stays', async () => {
   const { page, button } = await setup(() => {
     throw new ApiError({ code: 'Conflict', message: 'The name is taken', details: null })

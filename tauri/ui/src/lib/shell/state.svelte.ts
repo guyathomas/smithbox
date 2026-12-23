@@ -152,12 +152,22 @@ class Shell {
     this.selected = project
   }
 
-  async refreshProjects() {
+  #round = 0
+  #newest: Promise<void> | undefined
+
+  refreshProjects(): Promise<void> {
+    this.#newest = this.#refresh(++this.#round)
+    return this.#newest
+  }
+
+  async #refresh(round: number): Promise<void> {
     const list = await callApp('project/list')
+    // An older answer may lack a project that was opened meanwhile, whose panels would go
+    if (round !== this.#round) return this.#newest
     this.projects = list.projects
     this.loading = list.loading
     this.#setOpen(list.open, list.selected)
-    await Promise.all(list.open.map((project) => this.#refreshProject(project.id)))
+    await Promise.all(list.open.map((project) => this.#refreshProject(project.id, round)))
   }
 
   #setOpen(open: OpenProjectInfo[], selected: ProjectId | null) {
@@ -172,13 +182,15 @@ class Shell {
     }
   }
 
-  async #refreshProject(id: ProjectId) {
+  async #refreshProject(id: ProjectId, round: number) {
     const api = projectApi(id)
+    const before = this.unsaved.get(id)
     try {
       const [states, unsaved] = await Promise.all([api.call('project/editors'), api.call('files/unsaved')])
-      if (!this.open.some((project) => project.id === id)) return
+      if (round !== this.#round || !this.open.some((project) => project.id === id)) return
       this.editorStates.set(id, states)
-      this.unsaved.set(id, unsaved.files)
+      // Unless an event has brought newer ones
+      if (this.unsaved.get(id) === before) this.unsaved.set(id, unsaved.files)
     } catch (error) {
       // Closed meanwhile
       if ((error as ApiError).code !== 'NotFound') throw error

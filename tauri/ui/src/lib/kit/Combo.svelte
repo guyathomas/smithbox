@@ -1,7 +1,7 @@
 <!-- Chooses one of several, with a box that filters them. Only the rows on screen exist, so a thousand choices are fine.
      Without the box it is a Select. -->
 <script lang="ts" generics="T = undefined">
-  import { tick } from 'svelte'
+  import { onDestroy, tick } from 'svelte'
   import { ApiError, type Choice } from '$lib/api'
   import { t } from './backend.svelte'
   import Button from './Button.svelte'
@@ -55,11 +55,17 @@
   let rows = $state<ReturnType<typeof Rows>>()
   let query = $state('')
   let at = $state(0)
-  let fetched = $state.raw<Choice[]>()
+  /** What the function gave, and for which target. */
+  let fetched = $state.raw<{ about: string; options: Choice[] }>()
+  let loading = $state(false)
   let problem = $state<string>()
   let held: T
+  let round = 0
+  let gone = false
+  onDestroy(() => (gone = true))
 
-  const all = $derived(Array.isArray(options) ? options : (fetched ?? []))
+  const about = $derived(JSON.stringify(target))
+  const all = $derived(Array.isArray(options) ? options : loading ? [] : (fetched?.options ?? []))
   const found = $derived.by(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean)
     if (!words.length) return all
@@ -68,13 +74,14 @@
       return words.every((word) => text.includes(word))
     })
   })
-  const chosen = $derived(all.find((option) => option.value === value))
+  const known = $derived(Array.isArray(options) ? options : fetched && fetched.about === about ? fetched.options : [])
+  const chosen = $derived(known.find((option) => option.value === value))
   const shown = $derived(mixed ? t('KIT_Multiple_Values') : (chosen?.label ?? text ?? value) || placeholder)
   const longest = $derived(all.reduce((most, option) => Math.max(most, option.label.length), 0))
 
   $effect(() => {
     // It belongs to the value and the object it was about
-    void [value, JSON.stringify(target)]
+    void [value, about]
     problem = undefined
   })
 
@@ -84,13 +91,21 @@
     query = filter ? first : ''
     open = true
     if (typeof options === 'function') {
+      const mine = ++round
+      const asked = about
+      loading = true
       try {
-        fetched = await options()
+        const answer = await options()
+        if (mine !== round) return
+        fetched = { about: asked, options: answer }
       } catch (error) {
+        if (mine !== round) return
+        loading = open = false
         problem = ApiError.from(error).message
-        open = false
         return
       }
+      loading = false
+      if (!open) return
     }
     at = Math.max(
       0,
@@ -108,9 +123,12 @@
     open = false
     problem = undefined
     if (option.value === value && !mixed) return
+    const [before, asked] = [value, JSON.stringify(held)]
     try {
       await onselect?.(option.value, held)
     } catch (error) {
+      // It shows something else by now, so the failure goes to the window's unhandledrejection
+      if (gone || value !== before || about !== asked) throw error
       problem = ApiError.from(error).message
     }
   }
@@ -241,7 +259,7 @@
         <Rows bind:this={rows} {id} count={found.length} row={option} role="listbox" aria-label={label} />
       </div>
     {:else}
-      <div class="nothing">{Array.isArray(options) || fetched ? t('KIT_No_Matches') : t('KIT_Loading')}</div>
+      <div class="nothing">{!loading ? t('KIT_No_Matches') : t('KIT_Loading')}</div>
     {/if}
   </div>
 </Popup>
