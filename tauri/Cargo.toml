@@ -34,6 +34,7 @@ fancy-regex = "0.22"
 hyper = { version = "1", features = ["client", "http1", "server"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
 http-body-util = "0.1"
+base64 = "0.23"
 icu_collator = "2.4"
 indexmap = { version = "2", features = ["serde"] }
 notify = "9"
