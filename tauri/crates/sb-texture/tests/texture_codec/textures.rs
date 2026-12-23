@@ -1,6 +1,6 @@
 //! Decoding and encoding whole files, and what is said about the textures of a TPF file.
 
-use crate::common::{assert_bytes, Topic, BYTES, BYTES_SRGB};
+use crate::common::{assert_bytes, Case, Topic, BYTES, BYTES_SRGB};
 use sb_assets::tpf::{DxgiFormat, Platform, Texture, Tpf};
 use sb_texture::dds::{self, HeaderStyle, Metadata};
 use sb_texture::{
@@ -26,18 +26,22 @@ fn textures_decode_to_the_same_pixels() {
     }
 }
 
+pub fn request(case: &Case) -> EncodeRequest {
+    EncodeRequest {
+        format: case.format(2),
+        header: if case.flag(3) { HeaderStyle::Dx10 } else { HeaderStyle::Legacy },
+        four_cc: Some(case.words[4]).filter(|name| *name != "-").map(str::to_owned),
+        mip_levels: case.number(5),
+        size: Some((case.number(6), case.number(7))),
+    }
+}
+
 #[test]
 fn encoded_textures_match() {
     let topic = Topic::open("encode");
     for case in topic.cases() {
         let name = case.name();
-        let request = EncodeRequest {
-            format: case.format(2),
-            header: if case.flag(3) { HeaderStyle::Dx10 } else { HeaderStyle::Legacy },
-            four_cc: Some(case.words[4]).filter(|name| *name != "-").map(str::to_owned),
-            mip_levels: case.number(5),
-            size: Some((case.number(6), case.number(7))),
-        };
+        let request = request(&case);
         match (encode(case.blob(0), case.words[1], &request), case.error) {
             (Err(error), Some(wanted)) => assert_eq!(error.0, wanted, "{name}"),
             (Ok(texture), None) => {
@@ -89,7 +93,7 @@ fn labels_infos_and_format_bytes_match() {
         match case.words[0] {
             "label" => {
                 let format = case.format(1);
-                // SoulsFormats counts these formats on from 115, but DXGI has them at 130 to 132.
+                // SoulsFormats counts these formats on from 115, but DXGI has them at 130 to 132
                 if (116..=119).contains(&format.0) {
                     assert_eq!(format_label(format), format!("DXGI {}", format.0));
                 } else {
@@ -151,7 +155,7 @@ fn textures_of_consoles_get_a_header() {
     assert!(!is_editable(Some(&tpf)));
     assert!(!is_editable(None));
 
-    // The platform of the file counts, not that of the texture.
+    // The platform of the file counts, not that of the texture
     let pc = self::tpf(Platform::Pc, Vec::new());
     assert!(is_editable(Some(&pc)));
     assert_eq!(get_dds_bytes(Some(&pc), &texture).unwrap(), texture.bytes);

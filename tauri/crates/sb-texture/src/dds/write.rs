@@ -51,7 +51,7 @@ fn write_header(metadata: &Metadata, style: HeaderStyle) -> Result<Vec<u8>> {
     if is_palettized(format) {
         return Err(CodecError::NOT_SUPPORTED);
     }
-    // Old headers have no place for the number of textures, except that a cube has six.
+    // Old headers have no place for the number of textures, except that a cube has six
     let single = metadata.array_size == 1
         || (metadata.array_size == 6 && metadata.dimension == Dimension::Texture2D && metadata.cube);
     let pixels = match style {

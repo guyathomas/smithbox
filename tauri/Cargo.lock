@@ -854,12 +854,10 @@ dependencies = [
 name = "sb-texture"
 version = "3.0.0"
 dependencies = [
- "half",
  "image",
  "rayon",
  "sb-assets",
  "sb-io",
- "serde_json",
 ]
 
 [[package]]

@@ -47,14 +47,14 @@ const THREE_ANCHORS: [u16; 64] = [
 
 /// How a block is divided into subsets.
 #[derive(Clone, Copy)]
-pub struct Partition {
+pub(super) struct Partition {
     subsets: u32,
     anchors: u16,
 }
 
 impl Partition {
     /// The way with the given number of all those with 1, 2 or 3 subsets.
-    pub fn new(subsets: usize, shape: usize) -> Self {
+    pub(super) fn new(subsets: usize, shape: usize) -> Self {
         match subsets {
             1 => Self { subsets: 0, anchors: 1 },
             2 => Self { subsets: TWO_SUBSETS[shape], anchors: TWO_ANCHORS[shape] },
@@ -64,24 +64,24 @@ impl Partition {
 
     /// The subset a pixel belongs to.
     #[inline(always)]
-    pub fn subset(self, pixel: usize) -> usize {
+    pub(super) fn subset(self, pixel: usize) -> usize {
         (self.subsets >> (2 * pixel) & 3) as usize
     }
 
     /// The pixel of a subset whose index has a bit less.
-    pub fn anchor(self, subset: usize) -> usize {
+    pub(super) fn anchor(self, subset: usize) -> usize {
         (0..16).find(|pixel| self.is_anchor(*pixel) == 1 && self.subset(*pixel) == subset).unwrap_or(0)
     }
 
     /// 1 if the pixel's index has a bit less than the others, because its highest one is always 0.
     #[inline(always)]
-    pub fn is_anchor(self, pixel: usize) -> u32 {
+    pub(super) fn is_anchor(self, pixel: usize) -> u32 {
         u32::from(self.anchors >> pixel & 1)
     }
 }
 
 /// The weight of the second endpoint, of 64, for each index of 2, 3 or 4 bits.
-pub fn steps(index_bits: u32) -> &'static [u8] {
+pub(super) fn steps(index_bits: u32) -> &'static [u8] {
     match index_bits {
         2 => &[0, 21, 43, 64],
         3 => &[0, 9, 18, 27, 37, 46, 55, 64],
@@ -90,16 +90,16 @@ pub fn steps(index_bits: u32) -> &'static [u8] {
 }
 
 /// Reads a block from its lowest bit on.
-pub struct BitReader(u128);
+pub(super) struct BitReader(u128);
 
 impl BitReader {
-    pub fn new(block: &[u8; 16]) -> Self {
+    pub(super) fn new(block: &[u8; 16]) -> Self {
         Self(u128::from_le_bytes(*block))
     }
 
     /// The next bits, at most 32. After the end of the block they are 0.
     #[inline(always)]
-    pub fn take(&mut self, count: u32) -> u32 {
+    pub(super) fn take(&mut self, count: u32) -> u32 {
         let value = self.0 as u32 & ((1u64 << count) - 1) as u32;
         self.0 >>= count;
         value
@@ -108,19 +108,19 @@ impl BitReader {
 
 /// Writes a block from its lowest bit on.
 #[derive(Default)]
-pub struct BitWriter {
+pub(super) struct BitWriter {
     bits: u128,
     position: u32,
 }
 
 impl BitWriter {
     /// Appends the lowest bits of a value.
-    pub fn put(&mut self, value: u32, count: u32) {
+    pub(super) fn put(&mut self, value: u32, count: u32) {
         self.bits |= u128::from(value & ((1u64 << count) - 1) as u32) << self.position;
         self.position += count;
     }
 
-    pub fn finish(self) -> [u8; 16] {
+    pub(super) fn finish(self) -> [u8; 16] {
         debug_assert_eq!(self.position, 128);
         self.bits.to_le_bytes()
     }

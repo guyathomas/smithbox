@@ -2,7 +2,7 @@
 
 mod encode;
 
-use rayon::prelude::*;
+pub(crate) use encode::encode;
 
 use super::bptc::{steps, BitReader, Partition};
 use super::Block;
@@ -51,7 +51,7 @@ const MODES: [Mode; 8] = [
 ];
 
 /// Decodes a block as DirectXTex does.
-pub fn decode(block: &[u8; 16]) -> Block<u8> {
+pub(crate) fn decode(block: &[u8; 16]) -> Block<u8> {
     // Each mode fills the block exactly, so its data can't end early whatever the bits are
     match block[0].trailing_zeros() {
         0 => decode_mode(&MODES[0], 1, block),
@@ -152,12 +152,4 @@ fn mix(a: u32, b: u32, weight: u32) -> u32 {
 fn expand(value: u32, bits: u32) -> u32 {
     let value = value << (8 - bits);
     value | value >> bits
-}
-
-/// Encodes blocks, on all processor cores. The result doesn't depend on their number.
-///
-/// A block of a single colour stays exactly that. In a block that is opaque or fully transparent throughout, alpha is
-/// exact.
-pub fn encode(blocks: &[Block<u8>]) -> Vec<[u8; 16]> {
-    blocks.par_iter().map(encode::encode).collect()
 }

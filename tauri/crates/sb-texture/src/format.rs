@@ -126,6 +126,11 @@ pub fn is_srgb(format: DxgiFormat) -> bool {
     matches!(format.0, 29 | 72 | 75 | 78 | 91 | 93 | 99)
 }
 
+/// RGBA with 8 bits a channel, in the colour space of the given format.
+pub(crate) fn rgba8_like(format: DxgiFormat) -> DxgiFormat {
+    DxgiFormat(if is_srgb(format) { dxgi::R8G8B8A8_UNORM_SRGB } else { dxgi::R8G8B8A8_UNORM })
+}
+
 /// The sRGB form of a format, or the format itself if it has none.
 pub fn make_srgb(format: DxgiFormat) -> DxgiFormat {
     DxgiFormat(match format.0 {
@@ -152,11 +157,9 @@ pub(crate) fn is_planar(format: DxgiFormat) -> bool {
 
 /// Whether the format says how many bits its channels have, but not what they mean.
 pub(crate) fn is_typeless(format: DxgiFormat) -> bool {
-    matches!(
-        format.0,
-        (1 | 5 | 9 | 15 | 19 | 21..=23 | 27 | 33 | 39 | 44 | 46..=48 | 53)
-            | (60 | 70 | 73 | 76 | 79 | 82 | 90 | 92 | 94 | 97)
-    )
+    const TYPELESS: [u32; 26] =
+        [1, 5, 9, 15, 19, 21, 22, 23, 27, 33, 39, 44, 46, 47, 48, 53, 60, 70, 73, 76, 79, 82, 90, 92, 94, 97];
+    TYPELESS.contains(&format.0)
 }
 
 /// The size of a pixel, 0 for a number that is no format.
@@ -188,7 +191,7 @@ pub fn compute_pitch(format: DxgiFormat, width: usize, height: usize) -> Result<
 /// than they are in memory.
 pub(crate) fn pitch_with_bits(format: DxgiFormat, width: usize, height: usize, bits: u32) -> Result<Pitch> {
     let (width, height) = (width as u64, height as u64);
-    // The video formats that halve the rows of colour need an even number of them.
+    // The video formats that halve the rows of colour need an even number of them
     let even = |rows: u64| if height.is_multiple_of(2) { Ok(rows) } else { Err(CodecError::INVALID_ARGUMENT) };
     let halves = width.div_ceil(2);
     let (row, rows) = match format.0 {

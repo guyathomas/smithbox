@@ -2,11 +2,11 @@
 
 mod encode;
 
-use half::f16;
-use rayon::prelude::*;
+pub(crate) use encode::encode;
 
 use super::bptc::{steps, BitReader, Partition};
 use super::Block;
+use crate::convert::pixel::half_to_float;
 
 /// What a block of a mode holds.
 struct Mode {
@@ -150,7 +150,7 @@ impl Mode {
 }
 
 /// Decodes a block as DirectXTex does. Alpha is 1.
-pub fn decode(block: &[u8; 16], signed: bool) -> Block<f32> {
+pub(crate) fn decode(block: &[u8; 16], signed: bool) -> Block<f32> {
     let Some(mode) = MODES.get(MODE_BY_PREFIX[usize::from(block[0] & 31)]) else {
         // The reserved modes are opaque black
         return [[0.0, 0.0, 0.0, 1.0]; 16];
@@ -177,8 +177,10 @@ pub fn decode(block: &[u8; 16], signed: bool) -> Block<f32> {
         let subset = partition.subset(i);
         let (a, b) = (endpoints[2 * subset], endpoints[2 * subset + 1]);
         for channel in 0..3 {
-            let half = interpolate(a[channel], b[channel], weight, signed);
-            pixel[channel] = to_half(half).to_f32_const();
+            // The lowest endpoint of a signed mode with 16 bits gives negative infinity
+            let value = interpolate(a[channel], b[channel], weight, signed);
+            let sign = if value < 0 { 0x8000 } else { 0 };
+            pixel[channel] = half_to_float(sign | value.unsigned_abs() as u16);
         }
     }
     pixels
@@ -251,18 +253,4 @@ fn interpolate(a: i32, b: i32, weight: i32, signed: bool) -> i32 {
     } else {
         (value * 31) >> 5
     }
-}
-
-/// The lowest endpoint of a signed mode with 16 bits gives negative infinity.
-fn to_half(value: i32) -> f16 {
-    let sign = if value < 0 { 0x8000 } else { 0 };
-    f16::from_bits(sign | value.unsigned_abs() as u16)
-}
-
-/// Encodes blocks, on all processor cores. The result doesn't depend on their number. Alpha is ignored.
-///
-/// Values that the format can't hold become the nearest it can, and what isn't a number becomes 0. A block of a single
-/// colour stays exactly that, as half floats.
-pub fn encode(blocks: &[Block<f32>], signed: bool) -> Vec<[u8; 16]> {
-    blocks.par_iter().map(|block| encode::encode(block, signed)).collect()
 }

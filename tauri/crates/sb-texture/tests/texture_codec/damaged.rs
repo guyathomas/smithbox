@@ -27,7 +27,7 @@ fn track(change: isize) {
     PEAK.set(PEAK.get().max(in_use));
 }
 
-// SAFETY: only passes on to the system allocator, and the counters don't allocate.
+// SAFETY: only passes on to the system allocator, and the counters don't allocate
 unsafe impl GlobalAlloc for Counting {
     unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
         track(layout.size() as isize);
@@ -86,14 +86,12 @@ pub fn damage(file: &[u8], header: usize, mut run: impl FnMut(&[u8])) {
 #[test]
 fn damaged_dds_files_do_no_harm() {
     let (decoded, read) = (Topic::open("decode"), Topic::open("read"));
-    let files = decoded.cases().map(|case| case.blob(0).to_vec()).step_by(8);
+    let decoded = decoded.cases().map(|case| case.blob(0).to_vec()).enumerate();
+    let is_large = |file: &[u8]| Metadata::read_dds(file).is_ok_and(|metadata| (94..=99).contains(&metadata.format.0));
+    let files = decoded.filter(|(i, file)| i % 8 == 0 || is_large(file)).map(|(_, file)| file);
     let mut readable = 0;
     for file in files.chain(read.cases().map(|case| case.blob(0).to_vec()).step_by(15)) {
         damage(&file, 148, |changed| {
-            // BC6H and BC7 have a test of their own.
-            if Metadata::read_dds(changed).is_ok_and(|metadata| (94..=99).contains(&metadata.format.0)) {
-                return;
-            }
             readable += usize::from(Texture::read_dds(changed).is_ok());
             exercise(changed);
         });

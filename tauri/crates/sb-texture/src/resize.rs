@@ -82,7 +82,7 @@ fn halve(image: &Image, last_row: &mut Option<Vec<Pixel>>) -> Result<Image> {
     let (width, height) = (image.width(), image.height());
     let mut result = Image::zeroed(image.format(), (width / 2).max(1), (height / 2).max(1))?;
     let pitch = row_bytes(&result)?;
-    // The pixel to the right.
+    // The pixel to the right
     let next = usize::from(width > 1);
 
     if height == 1 {
@@ -148,7 +148,7 @@ fn interpolate(image: &Image, width: usize, height: usize) -> Result<Image> {
     let columns: Vec<Neighbours> = (0..width).map(neighbours(image.width(), width)).collect();
     let rows = neighbours(image.height(), height);
 
-    // Each thread keeps the two rows it loaded last, as the next one often needs them too.
+    // Each thread keeps the two rows it loaded last, as the next one often needs them too
     let empty = || (usize::MAX, vec![[0.0; 4]; image.width()]);
     result.pixels_mut().par_chunks_exact_mut(pitch).enumerate().try_for_each_init(
         || (empty(), empty(), vec![[0.0; 4]; width]),

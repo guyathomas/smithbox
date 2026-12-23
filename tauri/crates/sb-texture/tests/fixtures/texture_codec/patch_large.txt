@@ -1,0 +1,4 @@
+0 1 within 8 12 8 8 1 .png 6 2
+3 2 across 5 7 10 9 4 .png dds 13 -2 12 12 5 .dds 3 6
+7 1 within 8 12 8 8 1 .png 6 8
+9 2 across 5 7 10 9 4 .png dds 13 -2 12 12 5 .dds 3 10

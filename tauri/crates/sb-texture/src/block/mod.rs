@@ -2,13 +2,21 @@
 
 pub(crate) mod bc1;
 pub(crate) mod bc4;
-pub mod bc6h;
-pub mod bc7;
+pub(crate) mod bc6h;
+pub(crate) mod bc7;
 mod bptc;
 mod fit;
 
 /// The 16 pixels of a block, row by row, as RGBA.
-pub type Block<T> = [[T; 4]; 16];
+pub(crate) type Block<T> = [[T; 4]; 16];
+
+fn halves(block: &[u8; 16]) -> [[u8; 8]; 2] {
+    [0, 8].map(|start| std::array::from_fn(|i| block[start + i]))
+}
+
+fn join(first: [u8; 8], second: [u8; 8]) -> [u8; 16] {
+    std::array::from_fn(|i| if i < 8 { first[i] } else { second[i - 8] })
+}
 
 /// The values between two ends that a compressed channel can have: the ends first, then `STEPS` - 2 between them.
 /// With 6 steps, `low` and `high` are the last two of the 8.
@@ -46,7 +54,7 @@ fn fit_channel(points: &[f32; 16], six: bool, low: f32) -> [f32; 2] {
             break;
         }
         let scale = step_count / (end - start);
-        // The error's slope and curve at both ends.
+        // The error's slope and curve at both ends
         let (mut start_slope, mut end_slope) = (0.0, 0.0);
         let (mut start_curve, mut end_curve) = (0.0, 0.0);
         for &point in points {
@@ -86,4 +94,14 @@ fn fit_channel(points: &[f32; 16], six: bool, low: f32) -> [f32; 2] {
         }
     }
     [start.clamp(low, 1.0), end.clamp(low, 1.0)]
+}
+
+/// Numbers below a limit that look random but are the same in every run.
+#[cfg(test)]
+fn random_numbers() -> impl FnMut(u32) -> u32 {
+    let mut state = 1u32;
+    move |below| {
+        state = state.wrapping_mul(0x915F77F5).wrapping_add(1);
+        (state >> 16) % below
+    }
 }

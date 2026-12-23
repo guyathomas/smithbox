@@ -107,7 +107,7 @@ fn read_extension(bytes: &[u8], mut metadata: Metadata, flags: u32, depth: usize
     metadata.premultiplied = u32_at(bytes, 0x90) & 7 == PREMULTIPLIED;
     match u32_at(bytes, 0x84) {
         2 => {
-            // The height of a one dimensional texture is always written as 1.
+            // The height of a one dimensional texture is always written as 1
             if flags & HAS_HEIGHT != 0 && metadata.height != 1 {
                 return Err(CodecError::INVALID_DATA);
             }

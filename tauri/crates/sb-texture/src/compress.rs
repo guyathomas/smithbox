@@ -8,13 +8,9 @@ use crate::convert::pixel::Pixel;
 use crate::convert::{convert, convert_row, load_row, row_bytes, store_row, ALPHA_THRESHOLD};
 use crate::error::{CodecError, Result};
 use crate::format::{
-    bits_per_pixel, block_bytes, dxgi, is_compressed, is_palettized, is_planar, is_srgb, is_typeless, is_valid,
+    bits_per_pixel, block_bytes, dxgi, is_compressed, is_palettized, is_planar, is_typeless, is_valid,
 };
 use crate::image::Image;
-
-/// How many rows of blocks the encoders of BC6H and BC7 get at once: enough to share among all processor cores, without
-/// keeping a second copy of a large image.
-const STRIP: usize = 64;
 
 /// Compresses an image to BC1 up to BC7. A block at the right or bottom edge that the image doesn't fill repeats
 /// pixels. In BC1, pixels with less than half alpha become transparent.
@@ -44,22 +40,14 @@ pub fn compress(image: &Image, format: DxgiFormat) -> Result<Image> {
         dxgi::BC5_SNORM => encode_blocks(image, format, out, |block| bc4::encode_bc5(block, true)),
         dxgi::BC6H_UF16 | dxgi::BC6H_SF16 => {
             let signed = format.0 == dxgi::BC6H_SF16;
-            encode_strips(image, format, out, |pixel| pixel, |blocks| bc6h::encode(blocks, signed))
+            encode_blocks(image, format, out, |block| bc6h::encode(block, signed))
         }
-        _ => {
-            // BC7 is made of 8 bits a channel.
-            let bytes = DxgiFormat(if is_srgb(format) { dxgi::R8G8B8A8_UNORM_SRGB } else { dxgi::R8G8B8A8_UNORM });
-            let converted = if source == bytes { None } else { Some(convert(image, bytes)?) };
-            let image = converted.as_ref().unwrap_or(image);
-            encode_strips(image, bytes, out, |pixel| pixel.map(|value| (value * 255.0 + 0.5) as u8), encode_bc7)
-        }
+        // The one place that encodes BC7, which is slow enough to be worth doing on a graphics card
+        _ => encode_blocks(image, format, out, |block| {
+            bc7::encode(&block.map(|pixel| pixel.map(|value| (value * 255.0 + 0.5) as u8)))
+        }),
     }?;
     Ok(result)
-}
-
-/// The one place that encodes BC7, which is slow enough to be worth doing on a graphics card.
-fn encode_bc7(blocks: &[Block<u8>]) -> Vec<[u8; 16]> {
-    bc7::encode(blocks)
 }
 
 /// Encodes blocks one at a time, on all processor cores.
@@ -80,35 +68,6 @@ fn encode_blocks<const N: usize>(
             Ok(())
         },
     )
-}
-
-/// Encodes many blocks at once.
-fn encode_strips<T: Copy + Default + Send>(
-    image: &Image,
-    format: DxgiFormat,
-    out: &mut [u8],
-    map: impl Fn(Pixel) -> [T; 4] + Sync,
-    encode: impl Fn(&[Block<T>]) -> Vec<[u8; 16]>,
-) -> Result<()> {
-    let columns = image.width().div_ceil(4);
-    for (strip, out) in out.chunks_mut(columns * 16 * STRIP).enumerate() {
-        let mut blocks: Vec<Block<T>> = vec![[[T::default(); 4]; 16]; out.len() / 16];
-        blocks.par_chunks_exact_mut(columns).enumerate().try_for_each_init(
-            || vec![[0.0; 4]; columns * 16],
-            |rows, (y, blocks)| {
-                load_blocks(image, format, strip * STRIP + y, rows)?;
-                for (x, block) in blocks.iter_mut().enumerate() {
-                    *block = block_at(rows, columns, x).map(&map);
-                }
-                Ok(())
-            },
-        )?;
-        let encoded = encode(&blocks);
-        for (bytes, block) in out.as_chunks_mut::<16>().0.iter_mut().zip(encoded) {
-            *bytes = block;
-        }
-    }
-    Ok(())
 }
 
 /// Loads the 4 rows of pixels of a row of blocks, converted for `format`. Where the image ends within a block, its
@@ -169,13 +128,24 @@ pub fn decompress(image: &Image, format: DxgiFormat) -> Result<Image> {
             for (row, out) in rows.chunks_exact_mut(columns * 4).zip(out.chunks_exact_mut(pitch)) {
                 let row = &mut row[..width];
                 convert_row(source, format, false, row)?;
-                // Any alpha at all is opaque here, unlike when converting.
+                // Any alpha at all is opaque here, unlike when converting
                 store_row(format, row, out, 0.0)?;
             }
             Ok(())
         },
     )?;
     Ok(result)
+}
+
+/// The image in an uncompressed format, whether it is compressed now or not.
+pub(crate) fn uncompressed(image: Image, format: DxgiFormat) -> Result<Image> {
+    if image.format() == format {
+        Ok(image)
+    } else if is_compressed(image.format()) {
+        decompress(&image, format)
+    } else {
+        convert(&image, format)
+    }
 }
 
 /// Decodes a row of blocks into 4 rows of pixels.

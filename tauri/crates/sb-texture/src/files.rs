@@ -6,14 +6,13 @@ use image::codecs::png::{CompressionType, FilterType, PngEncoder};
 use image::codecs::webp::WebPEncoder;
 use image::codecs::{bmp::BmpEncoder, jpeg::JpegEncoder, tga::TgaEncoder, tiff::TiffEncoder};
 use image::{DynamicImage, ExtendedColorType, ImageEncoder, ImageFormat, ImageReader, ImageResult, Limits};
-use sb_assets::tpf::DxgiFormat;
 
-use crate::dds::Texture;
+use crate::compress::uncompressed;
+use crate::dds::{HeaderStyle, Texture};
 use crate::error::TextureError;
-use crate::format::{dxgi, is_compressed, is_srgb};
+use crate::format::rgba8_like;
 use crate::image::{Image, MAX_SIZE};
 use crate::targa::{self, is_targa};
-use crate::{convert, decompress};
 
 /// The quality ImageSharp writes JPEG files with.
 const JPEG_QUALITY: u8 = 75;
@@ -63,12 +62,8 @@ pub fn decode_dds(dds: &[u8]) -> Result<Image, TextureError> {
     let texture = Texture::read_dds(dds).map_err(|e| TextureError(format!("Failed to read DDS ({e})")))?;
     let image = texture.images.into_iter().next().ok_or_else(|| TextureError("DDS has no image".into()))?;
     let format = image.format();
-    let target = DxgiFormat(if is_srgb(format) { dxgi::R8G8B8A8_UNORM_SRGB } else { dxgi::R8G8B8A8_UNORM });
-    if format == target {
-        return Ok(image);
-    }
-    let decoded = if is_compressed(format) { decompress(&image, target) } else { convert(&image, target) };
-    decoded.map_err(|e| TextureError(format!("Failed to decode DDS format {} ({e})", format.0)))
+    uncompressed(image, rgba8_like(format))
+        .map_err(|e| TextureError(format!("Failed to decode DDS format {} ({e})", format.0)))
 }
 
 /// Reads a PNG, TGA, TIFF, BMP, JPEG or WEBP file as RGBA with 8 bits a channel. The content says which one it is.
@@ -107,7 +102,7 @@ fn decode(file: &[u8], format: ImageFormat) -> ImageResult<DynamicImage> {
     let mut limits = Limits::default();
     limits.max_image_width = Some(MAX_SIZE as u32);
     limits.max_image_height = Some(MAX_SIZE as u32);
-    // The largest image with 16 bits a channel.
+    // The largest image with 16 bits a channel
     limits.max_alloc = Some((MAX_SIZE * MAX_SIZE * 8) as u64);
     reader.limits(limits);
     reader.decode()
@@ -153,9 +148,8 @@ pub fn export(dds: &[u8], format: ExportFormat) -> Result<Vec<u8>, TextureError>
 /// Writes an RGBA image with 8 bits a channel. As with ImageSharp, only PNG and WEBP files get the alpha: the others
 /// have the colours alone, also those of transparent pixels.
 pub fn write_image_file(image: &Image, format: ExportFormat) -> Result<Vec<u8>, TextureError> {
-    use crate::dds::HeaderStyle;
     let failed = |error: String| TextureError(format!("Failed to write the image ({error})"));
-    if !matches!(image.format().0, dxgi::R8G8B8A8_UNORM | dxgi::R8G8B8A8_UNORM_SRGB) {
+    if image.format() != rgba8_like(image.format()) {
         return Err(failed(format!("DXGI format {}", image.format().0)));
     }
     let mut file = Vec::new();

@@ -186,11 +186,8 @@ pub(crate) fn convert_row(from: DxgiFormat, to: DxgiFormat, copy_red: bool, row:
     match (source.is_depth(), target.is_depth()) {
         (true, false) => each(row, |pixel| depth_to_color(source, target, pixel)),
         (false, true) => each(row, |pixel| color_to_depth(source, target, pixel)),
-        (true, true) => {
-            if source.number == Number::Float && target.number == Number::Unorm {
-                each(row, |&[depth, stencil, blue, alpha]| [saturate(depth), stencil, blue, alpha]);
-            }
-        }
+        // Depth stays as it is, and is limited when it is stored
+        (true, true) => {}
         (false, false) => match (source.number, target.number) {
             (Number::Snorm, Number::Unorm) => each(row, |pixel| pixel.map(|value| value * 0.5 + 0.5)),
             (Number::Float, Number::Unorm) => each(row, |pixel| pixel.map(saturate)),

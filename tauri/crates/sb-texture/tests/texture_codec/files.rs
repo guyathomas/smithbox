@@ -7,12 +7,12 @@ use sb_texture::{decode_dds, decode_image_file, export, is_image_file, write_ima
 /// How far the pixels of a file may be off, at most and on average. Most formats leave no choice.
 fn tolerance(name: &str) -> (u8, f64) {
     match name {
-        // 5 bits become 8 by rounding here, but by repeating bits in ImageSharp.
+        // 5 bits become 8 by rounding here, but by repeating bits in ImageSharp
         "bmp_bit16" => (1, 0.1),
         // The colours are stored at a lower resolution. They are interpolated here, but repeated in ImageSharp, and the
-        // picture is full of hard edges. 74 and 7.2 were measured.
+        // picture is full of hard edges. 74 and 7.2 were measured
         "jpeg_ycbcrratio420" | "jpeg_ycbcrratio422" => (80, 7.5),
-        // Decoders may round as they like, also from one processor to the next: 2 and 0.32 were measured on x86-64.
+        // Decoders may round as they like, also from one processor to the next: 2 and 0.32 were measured on x86-64
         _ if name.starts_with("jpeg") => (3, 0.4),
         _ => (0, 0.0),
     }
@@ -49,7 +49,7 @@ fn exports_hold_the_same_pixels() {
             // Without loss here, but with loss in ImageSharp
             ExportFormat::Webp => assert_eq!(written, image),
             ExportFormat::Jpeg => {
-                // The file is nearer to the original than that of ImageSharp, which stores less of the colours.
+                // The file is nearer to the original than that of ImageSharp, which stores less of the colours
                 let opaque = |pixels: &[u8]| -> Vec<u8> {
                     pixels
                         .as_chunks::<4>()

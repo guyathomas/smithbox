@@ -74,7 +74,7 @@ pub(crate) fn small_float(bits: u32, exponent_bits: u32, mantissa_bits: u32, bia
         if mantissa == 0 {
             return 0.0;
         }
-        // The smallest numbers have no leading 1. A normal float has room to give them one.
+        // The smallest numbers have no leading 1. A normal float has room to give them one
         let shift = mantissa.leading_zeros() - (31 - mantissa_bits);
         mantissa = (mantissa << shift) & ((1 << mantissa_bits) - 1);
         exponent = bias + 1 - shift;
@@ -97,13 +97,13 @@ pub(crate) fn float_to_half(value: f32) -> u16 {
     let sign = ((value.to_bits() & 0x8000_0000) >> 16) as u16;
     let bits = value.to_bits() & 0x7FFF_FFFF;
     let half = if bits >= 0x4780_0000 {
-        // Too large, infinite or NaN.
+        // Too large, infinite or NaN
         let nan = if bits > 0x7F80_0000 { 0x200 | ((bits >> 13) & 0x3FF) } else { 0 };
         0x7C00 | nan
     } else if bits <= 0x3300_0000 {
         0
     } else if bits < 0x3880_0000 {
-        // Too small for a leading 1.
+        // Too small for a leading 1
         let shift = 125 - (bits >> 23);
         let bits = 0x80_0000 | (bits & 0x7F_FFFF);
         let half = bits >> (shift + 1);
@@ -121,7 +121,7 @@ pub(crate) fn unpack_float3(packed: u32) -> [f32; 3] {
     let channel = |bits: u32, mantissa_bits: u32| {
         let mantissa = bits & ((1 << mantissa_bits) - 1);
         if bits >> mantissa_bits == 0x1F {
-            // Infinite or NaN. DirectXMath moves the mantissa as far for blue as for the others.
+            // Infinite or NaN. DirectXMath moves the mantissa as far for blue as for the others
             f32::from_bits(0x7F80_0000 | (mantissa << 17))
         } else {
             small_float(bits, 5, mantissa_bits, 112)
@@ -146,7 +146,7 @@ pub(crate) fn pack_float3(pixel: &Pixel) -> u32 {
             infinite - 1
         } else {
             let bits = if bits < 0x3880_0000 {
-                // The processor moves by the remainder of 32, which makes some of the tiniest blues too bright.
+                // The processor moves by the remainder of 32, which makes some of the tiniest blues too bright
                 (0x80_0000 | (bits & 0x7F_FFFF)).wrapping_shr(113 - (bits >> 23))
             } else {
                 bits - 0x3800_0000
@@ -170,7 +170,7 @@ pub(crate) fn pack_shared_exponent(pixel: &Pixel) -> u32 {
     const LARGEST: f32 = (0x1FF << 7) as f32;
     let [red, green, blue, _] = pixel.map(|value| if value >= 0.0 { min(value, LARGEST) } else { 0.0 });
     let largest = max(max(max(red, green), blue), 1.0 / 65536.0);
-    // Rounds up with 9 bits of the number left, counting its leading 1.
+    // Rounds up with 9 bits of the number left, counting its leading 1
     let exponent = (largest.to_bits() + 0x4000) >> 23;
     let scale = f32::from_bits(0x8300_0000 - (exponent << 23));
     let [red, green, blue] = [red, green, blue].map(|value| (value * scale).round_ties_even() as u32 & 0x1FF);

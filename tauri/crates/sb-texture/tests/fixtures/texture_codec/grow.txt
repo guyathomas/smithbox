@@ -17,3 +17,5 @@
 24 32 32 | Only 2D sheets can grow
 25 32 32 | DXGI format 66 can't grow
 26 32 32 | Failed to encode a transparent block (0x80070032)
+27 32 32 | Failed to encode a transparent block (0x80070032)
+28 32 32 | Failed to encode a transparent block (0x80070032)

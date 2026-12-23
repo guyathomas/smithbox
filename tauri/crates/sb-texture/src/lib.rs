@@ -1,6 +1,6 @@
 //! Textures: what the Texture Viewer and everything that imports, previews or patches a texture needs.
 
-pub mod block;
+mod block;
 mod compress;
 mod convert;
 pub mod dds;

@@ -1,12 +1,11 @@
 //! The encoder of BC6H. It fits lines to the pixels in every mode, for the shapes that look promising, and keeps the
 //! best.
 
-use half::f16;
-
 use super::{endpoints, interpolate, Mode, MODES, SHAPE};
 use crate::block::bptc::{steps, BitWriter, Partition};
 use crate::block::fit::{least_squares, nearest, principal_line, rank_shapes};
 use crate::block::Block;
+use crate::convert::pixel::float_to_half;
 
 /// How often endpoints are improved for the indices found with them.
 const REFINEMENTS: usize = 2;
@@ -14,7 +13,11 @@ const REFINEMENTS: usize = 2;
 /// How many of the 32 ways to divide a block in two are tried.
 const SHAPES_TRIED: usize = 4;
 
-pub fn encode(block: &Block<f32>, signed: bool) -> [u8; 16] {
+/// Encodes a block. Alpha is ignored.
+///
+/// Values that the format can't hold become the nearest it can, and what isn't a number becomes 0. A block of a single
+/// colour stays exactly that, as half floats.
+pub(crate) fn encode(block: &Block<f32>, signed: bool) -> [u8; 16] {
     search(block, signed).write()
 }
 
@@ -94,7 +97,7 @@ impl Encoder {
     fn new(block: &Block<f32>, signed: bool) -> Self {
         let half = |value: f32| {
             // Infinity is one step above the highest number. What isn't a number fails both comparisons
-            let magnitude = f16::from_f32_const(value.abs()).to_bits();
+            let magnitude = float_to_half(value.abs());
             if value > 0.0 {
                 i32::from(magnitude)
             } else if value < 0.0 && signed {
@@ -225,17 +228,13 @@ mod tests {
     use std::collections::BTreeSet;
 
     use super::*;
-    use crate::block::bc6h::decode;
+    use crate::block::{bc6h::decode, random_numbers};
+    use crate::convert::pixel::half_to_float;
 
     /// The decoder is checked against DirectXTex, so what it reads must be what the search meant to write.
     #[test]
     fn writes_what_it_found() {
-        let mut state = 1u32;
-        let mut random = move |below: u32| {
-            state = state.wrapping_mul(0x915F77F5).wrapping_add(1);
-            (state >> 16) % below
-        };
-
+        let mut random = random_numbers();
         for signed in [false, true] {
             let mut used = BTreeSet::new();
             for _ in 0..1000 {
@@ -248,7 +247,7 @@ mod tests {
                     let mut half = |c: usize| {
                         let base = if near { colors[0][c] + second as u32 * spreads[c] * 2 } else { colors[second][c] };
                         let sign = if signed && c == 1 { 0x8000 } else { 0 };
-                        f16::from_bits((sign | (base + random(spreads[c])).min(0x7BFF)) as u16).to_f32()
+                        half_to_float((sign | (base + random(spreads[c])).min(0x7BFF)) as u16)
                     };
                     [half(0), half(1), half(2), 1.0]
                 });

@@ -97,7 +97,7 @@ pub(crate) fn load_row(format: DxgiFormat, source: &[u8], row: &mut [Pixel]) -> 
             each(source, row, |b| fill(shorts::<4, 2>(b).map(|value| signed(f32::from(value as i16), SIGNED_SHORT))));
         }
         dxgi::R16G16_SINT => each(source, row, |b| fill(shorts::<4, 2>(b).map(|value| f32::from(value as i16)))),
-        // A single channel is divided where several are multiplied, which differs in the last bit.
+        // A single channel is divided where several are multiplied, which differs in the last bit
         dxgi::R16_FLOAT => each(source, row, |b| fill([half_to_float(u16::from_le_bytes(b))])),
         dxgi::R16_UNORM | dxgi::D16_UNORM => {
             each(source, row, |b| fill([f32::from(u16::from_le_bytes(b)) / 65535.0]));
@@ -215,7 +215,7 @@ pub(crate) fn load_row(format: DxgiFormat, source: &[u8], row: &mut [Pixel]) -> 
             let [y, u, next, v] = b.map(i64::from);
             [y, next].map(|y| fill(YUV_8.decode(y, u, v)))
         }),
-        // The lowest 6 bits of each channel mean nothing.
+        // The lowest 6 bits of each channel mean nothing
         dxgi::Y210 => pairs(source, row, |b| {
             let [y, u, next, v] = shorts::<8, 4>(b).map(|value| i64::from(value >> 6));
             [y, next].map(|y| fill(YUV_10.decode(y, u, v)))

@@ -72,7 +72,7 @@ pub(crate) fn decode(file: &[u8]) -> Result<Image, &'static str> {
 fn decode_colors(colors: &[u8], bytes: usize, opaque: bool) -> Result<Vec<[u8; 4]>, &'static str> {
     match bytes {
         2 => {
-            // From 0..31 to the nearest of 0..255.
+            // From 0..31 to the nearest of 0..255
             let wide = |bits: u16| ((u32::from(bits & 0x1F) * 255 + 15) / 31) as u8;
             let decode = |bytes: &[u8; 2]| {
                 let color = u16::from_le_bytes(*bytes);
@@ -82,7 +82,7 @@ fn decode_colors(colors: &[u8], bytes: usize, opaque: bool) -> Result<Vec<[u8; 4
             Ok(colors.as_chunks().0.iter().map(decode).collect())
         }
         3 => Ok(colors.as_chunks().0.iter().map(|&[blue, green, red]| [red, green, blue, 255]).collect()),
-        // Many programs don't say that the fourth channel is alpha, so it always counts as that.
+        // Many programs don't say that the fourth channel is alpha, so it always counts as that
         4 => Ok(colors.as_chunks().0.iter().map(|&[blue, green, red, alpha]| [red, green, blue, alpha]).collect()),
         _ => Err(UNKNOWN),
     }

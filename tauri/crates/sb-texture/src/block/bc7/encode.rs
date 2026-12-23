@@ -24,7 +24,9 @@ const EXTREME_ALPHA_WEIGHT: f32 = 16.0;
 /// The same in a block where alpha is 0 or 255 throughout. No gain in colour makes up for this.
 const UNIFORM_ALPHA_WEIGHT: f32 = 1e9;
 
-pub fn encode(block: &Block<u8>) -> [u8; 16] {
+/// Encodes a block. One of a single colour stays exactly that. In a block that is opaque or fully transparent
+/// throughout, alpha is exact.
+pub(crate) fn encode(block: &Block<u8>) -> [u8; 16] {
     search(block).write()
 }
 
@@ -384,17 +386,12 @@ mod tests {
     use std::collections::BTreeSet;
 
     use super::*;
-    use crate::block::bc7::decode;
+    use crate::block::{bc7::decode, random_numbers};
 
     /// The decoder is checked against DirectXTex, so what it reads must be what the search meant to write.
     #[test]
     fn writes_what_it_found() {
-        let mut state = 1u32;
-        let mut random = move |below: u32| {
-            state = state.wrapping_mul(0x915F77F5).wrapping_add(1);
-            (state >> 16) % below
-        };
-
+        let mut random = random_numbers();
         let mut used = BTreeSet::new();
         for i in 0..1000 {
             // Up to three colours with some noise, opaque or not

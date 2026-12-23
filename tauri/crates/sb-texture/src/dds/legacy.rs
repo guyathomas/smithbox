@@ -102,7 +102,7 @@ impl Storage {
             Self::L6V5U5 => map(source, row, |pixel| {
                 let pixel = u16::from_le_bytes(pixel);
                 let light = ((pixel & 0xFC00) >> 8) | (pixel >> 14);
-                // Flipping the sign bit makes the signed channels unsigned.
+                // Flipping the sign bit makes the signed channels unsigned
                 let unsigned = |bits: u16| {
                     let value = (bits & 0x1F) ^ 0x10;
                     ((value << 3) | (value >> 2)) as u8
@@ -177,7 +177,7 @@ pub(super) fn describe(format: DxgiFormat, premultiplied: bool) -> Option<PixelF
     match format.0 {
         dxgi::BC2_UNORM if premultiplied => Some(name(b"DXT2")),
         dxgi::BC3_UNORM if premultiplied => Some(name(b"DXT4")),
-        // The masks for it have been written the wrong way round for so long that readers can't tell.
+        // The masks for it have been written the wrong way round for so long that readers can't tell
         dxgi::R10G10B10A2_UNORM | dxgi::BC6H_UF16 | dxgi::BC7_UNORM => None,
         wanted => (FOUR_CCS.iter())
             .find(|entry| entry.1 == wanted && !matches!(entry.0, b"DXT2" | b"DXT4"))
@@ -201,7 +201,7 @@ const FOUR_CCS: [(&[u8; 4], u32); 38] = [
     (b"DXT5", dxgi::BC3_UNORM),
     (b"DXT2", dxgi::BC2_UNORM),
     (b"DXT4", dxgi::BC3_UNORM),
-    // Forms of DXT5 with channels in other places. They are given as they are.
+    // Forms of DXT5 with channels in other places. They are given as they are
     (b"A2D5", dxgi::BC3_UNORM),
     (b"xGBR", dxgi::BC3_UNORM),
     (b"RxBG", dxgi::BC3_UNORM),
@@ -266,7 +266,7 @@ const MASKS: [(PixelFormat, u32, Storage); 33] = [
     (masks(LUMINANCE, 16, 0xFFFF, 0, 0, 0), dxgi::R16_UNORM, Storage::Plain),
     (masks(LUMINANCE_ALPHA, 16, 0x00FF, 0, 0, 0xFF00), dxgi::R8G8_UNORM, Storage::Plain),
     (masks(LUMINANCE_ALPHA, 8, 0x00FF, 0, 0, 0xFF00), dxgi::R8G8_UNORM, Storage::Plain),
-    // The first versions of NVIDIA's tools wrote brightness as red.
+    // The first versions of NVIDIA's tools wrote brightness as red
     (masks(RGB, 8, 0xFF, 0, 0, 0), dxgi::R8_UNORM, Storage::Plain),
     (masks(RGB, 16, 0xFFFF, 0, 0, 0), dxgi::R16_UNORM, Storage::Plain),
     (masks(RGBA, 16, 0x00FF, 0, 0, 0xFF00), dxgi::R8G8_UNORM, Storage::Plain),

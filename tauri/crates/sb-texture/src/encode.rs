@@ -2,12 +2,13 @@
 
 use sb_assets::tpf::DxgiFormat;
 
+use crate::compress::uncompressed;
 use crate::dds::{HeaderStyle, Texture, FOUR_CC_OFFSET};
 use crate::error::TextureError;
 use crate::files::{decode_image_file, is_dds};
-use crate::format::{dxgi, full_mip_chain, is_compressed, is_srgb};
+use crate::format::{dxgi, full_mip_chain, is_compressed, rgba8_like};
 use crate::image::Image;
-use crate::{compress, convert, decompress, generate_mipmaps, resize};
+use crate::{compress, convert, generate_mipmaps, resize};
 
 /// What an image is turned into.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -66,42 +67,32 @@ pub fn encode(source: &[u8], extension: &str, request: &EncodeRequest) -> Result
     })?;
 
     let format = top.format();
-    let working = working_format(request.format);
-    let top = if format == working {
-        top
-    } else {
-        let decoded = if is_compressed(format) { decompress(&top, working) } else { convert(&top, working) };
-        decoded.map_err(|e| TextureError(format!("Failed to decode the DDS file's format {} ({e})", format.0)))?
-    };
+    let top = uncompressed(top, working_format(request.format))
+        .map_err(|e| TextureError(format!("Failed to decode the DDS file's format {} ({e})", format.0)))?;
     encode_working(top, request)
 }
 
 /// Encodes an RGBA image with 8 bits a channel. The colours are taken to be in the colour space of the wanted format,
 /// whatever the image's format says.
 pub fn encode_image(image: Image, request: &EncodeRequest) -> Result<EncodedTexture, TextureError> {
-    let bytes = if is_srgb(request.format) { dxgi::R8G8B8A8_UNORM_SRGB } else { dxgi::R8G8B8A8_UNORM };
     let format = image.format();
-    let mut image = image
-        .reinterpret(DxgiFormat(bytes))
+    let image = image
+        .reinterpret(rgba8_like(request.format))
         .map_err(|e| TextureError(format!("Failed to encode an image of DXGI format {} ({e})", format.0)))?;
-    let working = working_format(request.format);
-    if image.format() != working {
-        image = convert(&image, working)
-            .map_err(|e| TextureError(format!("Failed to convert the image to floating point ({e})")))?;
-    }
+    let image = uncompressed(image, working_format(request.format))
+        .map_err(|e| TextureError(format!("Failed to convert the image to floating point ({e})")))?;
     encode_working(image, request)
 }
 
 /// The format in which images are scaled: 8 bits a channel in the colour space of the result, so that colours aren't
 /// converted on the way, or floating point for results with more range than that.
 fn working_format(format: DxgiFormat) -> DxgiFormat {
-    DxgiFormat(match format.0 {
+    match format.0 {
         dxgi::BC6H_UF16 | dxgi::BC6H_SF16 | dxgi::R16G16B16A16_FLOAT | dxgi::R32G32B32A32_FLOAT => {
-            dxgi::R32G32B32A32_FLOAT
+            DxgiFormat(dxgi::R32G32B32A32_FLOAT)
         }
-        _ if is_srgb(format) => dxgi::R8G8B8A8_UNORM_SRGB,
-        _ => dxgi::R8G8B8A8_UNORM,
-    })
+        _ => rgba8_like(format),
+    }
 }
 
 fn wanted_size(request: &EncodeRequest) -> Option<(usize, usize)> {

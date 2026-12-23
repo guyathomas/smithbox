@@ -1,6 +1,6 @@
 //! BC1, BC2 and BC3: a line of 4 colours between two of 16 bits each, with alpha as one bit, 4 bits or a line of 8.
 
-use super::{channel_steps, fit_channel, Block};
+use super::{channel_steps, fit_channel, halves, join, Block};
 
 /// How much each channel matters to the eye, with green as 1.
 const LUMINANCE: [f32; 3] = [0.2125 / 0.7154, 1.0, 0.0721 / 0.7154];
@@ -13,7 +13,7 @@ pub(crate) fn decode_bc1(block: &[u8; 8]) -> Block<f32> {
 }
 
 pub(crate) fn decode_bc2(block: &[u8; 16]) -> Block<f32> {
-    let (alpha, color) = halves(block);
+    let [alpha, color] = halves(block);
     let mut pixels = decode_color(&color, false);
     let mut bits = u64::from_le_bytes(alpha);
     for pixel in &mut pixels {
@@ -24,7 +24,7 @@ pub(crate) fn decode_bc2(block: &[u8; 16]) -> Block<f32> {
 }
 
 pub(crate) fn decode_bc3(block: &[u8; 16]) -> Block<f32> {
-    let (alpha, color) = halves(block);
+    let [alpha, color] = halves(block);
     let mut pixels = decode_color(&color, false);
     let steps = alpha_steps([alpha[0], alpha[1]], alpha[0] <= alpha[1]);
     let mut bits = u64::from_le_bytes(alpha) >> 16;
@@ -50,15 +50,6 @@ pub(crate) fn encode_bc2(pixels: &Block<f32>) -> [u8; 16] {
 
 pub(crate) fn encode_bc3(pixels: &Block<f32>) -> [u8; 16] {
     join(encode_alpha(&pixels.map(|pixel| pixel[3])), encode_color(pixels, None))
-}
-
-fn halves(block: &[u8; 16]) -> ([u8; 8], [u8; 8]) {
-    let [first, second] = [0, 8].map(|start| std::array::from_fn(|i| block[start + i]));
-    (first, second)
-}
-
-pub(super) fn join(first: [u8; 8], second: [u8; 8]) -> [u8; 16] {
-    std::array::from_fn(|i| if i < 8 { first[i] } else { second[i - 8] })
 }
 
 /// Reads a colour of 5, 6 and 5 bits.
@@ -125,7 +116,7 @@ fn encode_color(pixels: &Block<f32>, threshold: Option<f32>) -> [u8; 8] {
         return write(start, end, 0);
     }
 
-    // The order of the ends says how many steps there are.
+    // The order of the ends says how many steps there are
     let (first, second) = if (steps == 3) == (start <= end) { (start, end) } else { (end, start) };
     let origin = weigh(unpack(first), &LUMINANCE);
     let direction = subtract(weigh(unpack(second), &LUMINANCE), origin);
@@ -180,7 +171,7 @@ fn fit_colors(points: &[Color; 16], steps: usize) -> [Color; 2] {
         return [start, end];
     }
 
-    // The colours may lie along any of the four diagonals of their box.
+    // The colours may lie along any of the four diagonals of their box
     let inverse = 1.0 / length;
     let direction = diagonal.map(|value| value * inverse);
     let middle: Color = std::array::from_fn(|i| (start[i] + end[i]) * 0.5);
@@ -223,7 +214,7 @@ fn fit_colors(points: &[Color; 16], steps: usize) -> [Color; 2] {
         let scale = last as f32 / length;
         let direction = direction.map(|value| value * scale);
 
-        // The error's slope and curve at both ends.
+        // The error's slope and curve at both ends
         let (mut start_slope, mut end_slope) = ([0.0; 3], [0.0; 3]);
         let (mut start_curve, mut end_curve) = (0.0, 0.0);
         for point in points {
@@ -273,7 +264,7 @@ fn alpha_steps(ends: [u8; 2], six: bool) -> [f32; 8] {
 
 fn encode_alpha(alpha: &[f32; 16]) -> [u8; 8] {
     let quantized = alpha.map(|value| ((value * 255.0 + 0.5) as i32) as f32 * (1.0 / 255.0));
-    // Starts from the first alpha as it is, which can lie outside of the rounded ones.
+    // Starts from the first alpha as it is, which can lie outside of the rounded ones
     let (mut lowest, mut highest) = (alpha[0], alpha[0]);
     for value in quantized {
         if value < lowest {
@@ -291,7 +282,7 @@ fn encode_alpha(alpha: &[f32; 16]) -> [u8; 8] {
     if !six && start == end {
         return [start, end, 0, 0, 0, 0, 0, 0];
     }
-    // The order of the ends says how many steps there are.
+    // The order of the ends says how many steps there are
     let ends = if six { [start, end] } else { [end, start] };
     let steps = alpha_steps(ends, six);
     let last = if six { 5.0 } else { 7.0 };

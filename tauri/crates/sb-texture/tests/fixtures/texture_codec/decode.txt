@@ -79,11 +79,19 @@
 151 12 8 152
 153 12 8 154
 155 12 8 156
-157 | Failed to decode DDS format 27 (0x80070032)
-158 12 8 159
-160 | Failed to decode DDS format 103 (0x80070032)
-161 20 12 162
-163 8 8 164
-165 8 8 166
-167 | Failed to read DDS (0x80070026)
-168 | Failed to read DDS (0x80004005)
+157 12 8 158
+159 12 8 160
+161 12 8 162
+163 12 8 164
+165 | Failed to decode DDS format 27 (0x80070032)
+166 12 8 167
+168 12 8 169
+170 12 8 171
+172 | Failed to decode DDS format 103 (0x80070032)
+173 20 12 174
+175 10 7 176
+177 8 8 178
+179 8 8 180
+181 8 8 182
+183 | Failed to read DDS (0x80070026)
+184 | Failed to read DDS (0x80004005)

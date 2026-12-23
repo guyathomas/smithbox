@@ -32,6 +32,8 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
 
     private const int Float = 2, Bytes = 28, BytesSrgb = 29;
     private static readonly int[] BlockFormats = [71, 72, 74, 75, 77, 78, 80, 81, 83, 84];
+    /// <summary>BC6H and BC7, which every encoder compresses to something else.</summary>
+    private static readonly int[] LargeFormats = [95, 96, 98, 99];
     private static readonly int[] PairFormats = [68, 69, 107, 108, 109];
 
     private Fixtures _fixtures;
@@ -72,7 +74,8 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             ("facts", Facts), ("read", Read), ("damaged", Damaged), ("write", Write), ("convert", Conversions),
             ("compress", Compressions), ("scale", Scaling), ("decode", Decoding), ("encode", Encoding_),
             ("patch", Patches), ("grow", Growing), ("resample", Resampling), ("images", ImageFiles), ("info", Info),
-            ("bc6h_bc7", LargeBlocks)
+            ("blocks", Blocks), ("encode_large", LargeEncoding), ("patch_large", LargePatches),
+            ("grow_large", LargeGrowing)
         };
         foreach (var (name, make) in topics)
         {
@@ -316,9 +319,9 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             [0x80000, 16, 0xFF, 0xFF00, 0, 0], [0x80000, 32, 0xFF, 0xFF00, 0xFF0000, 0xFF000000],
             [0x80000, 32, 0xFFFF, 0xFFFF0000, 0, 0], [0x40000, 16, 0x1F, 0x3E0, 0xFC00, 0],
             [0x40000, 32, 0xFF, 0xFF00, 0xFF0000, 0], [0x80001, 32, 0x3FF00000, 0xFFC00, 0x3FF, 0xC0000000],
-            // None of these is known.
+            // None of these is known
             [0x40, 32, 0xFF00, 0xFF, 0, 0], [0x41, 24, 0xFF0000, 0xFF00, 0xFF, 0], [0, 32, 0, 0, 0, 0],
-            // NVIDIA's tools mark sRGB and normal maps.
+            // NVIDIA's tools mark sRGB and normal maps
             [0x40000041, 32, 0xFF, 0xFF00, 0xFF0000, 0xFF000000], [0x80000041, 32, 0xFF, 0xFF00, 0xFF0000, 0xFF000000]
         ];
         foreach (var m in masks)
@@ -413,7 +416,7 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
                 using var image = new Scratch();
                 if (image.Get()->Value.Initialize(&m, CPFlags.None).IsFailure)
                     continue;
-                // The image doesn't keep the second flags, and they decide on DXT2 and DXT4.
+                // The image doesn't keep the second flags, and they decide on DXT2 and DXT4
                 var blob = DirectXTex.CreateBlob();
                 var result = DirectXTex.SaveToDDSMemory2(image.Get()->Value.GetImages(),
                     image.Get()->Value.GetImageCount(), &m,
@@ -469,6 +472,14 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
     /// <summary>New format, old format, size, pixels before and after, to blocks and back.</summary>
     private void Compressions(Topic topic)
     {
+        void Decompress(int format, byte[] blocks)
+        {
+            foreach (var to in new[] { Bytes, BytesSrgb, Float, 87, 61 })
+            {
+                PixelCase(topic, format, 18, 8, blocks, [to],
+                    (source, target) => DirectXTex.Decompress(source, to, target));
+            }
+        }
         (int, int, byte[])[] pictures =
         [
             (16, 16, Pixels(16, 16, 0)), (16, 16, Pixels(16, 16, 1)), (20, 12, Pixels(20, 12, 2)),
@@ -485,7 +496,7 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             PixelCase(topic, Float, 9, 6, Data(Float, 9, 6), [format], compress);
             PixelCase(topic, 85, 9, 6, Data(85, 9, 6), [format], compress);
 
-            // Blocks with both ends equal, or the smaller one first, mean something else.
+            // Blocks with both ends equal, or the smaller one first, mean something else
             var blocks = Noise(Size(format, 18, 8));
             for (var i = 0; i + 8 <= blocks.Length; i += 24)
             {
@@ -493,12 +504,10 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
                 blocks[i + 2] = blocks[i];
                 blocks[i + 3] = blocks[i];
             }
-            foreach (var to in new[] { Bytes, BytesSrgb, Float, 87, 61 })
-            {
-                PixelCase(topic, format, 18, 8, blocks, [to],
-                    (source, target) => DirectXTex.Decompress(source, to, target));
-            }
+            Decompress(format, blocks);
         }
+        foreach (var format in LargeFormats)
+            Decompress(format, Noise(Size(format, 18, 8)));
         PixelCase(topic, 27, 4, 4, Noise(64), [71],
             (source, target) => DirectXTex.Compress(source, 71, TexCompressFlags.Parallel, 0.5f, target));
         PixelCase(topic, 70, 4, 4, Noise(8), [Bytes], (source, target) => DirectXTex.Decompress(source, Bytes, target));
@@ -547,12 +556,14 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             else
                 topic.Case(topic.Add(file), image.Width, image.Height, topic.Add(Rgba(image)));
         }
-        foreach (var format in PlainFormats.Concat(BlockFormats))
+        foreach (var format in PlainFormats.Concat(BlockFormats).Concat(LargeFormats))
             Add(Dds(Texture(format, 12, 8), format % 2 == 0));
-        foreach (var format in new[] { 27, 70, 103 })
+        foreach (var format in new[] { 27, 70, 94, 97, 103 })
             Add(Dds(Texture(format, 12, 8)));
         Add(Dds(Texture(71, 20, 12, 5)));
+        Add(Dds(Texture(98, 10, 7, 4)));
         Add(Dds(Texture(77, 8, 8, count: 6, cube: true, mips: 2)));
+        Add(Dds(Texture(95, 8, 8, count: 6, cube: true, mips: 2)));
         Add(Dds(Texture(83, 8, 8, depth: 3)));
         Add(Dds(Texture(71, 64, 64))[..300]);
         Add(
@@ -577,7 +588,7 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         var picture = File(Pixels(16, 16, 1), 16, 16, new PngEncoder());
         var wide = File(Pixels(20, 12, 1), 20, 12, new PngEncoder());
         var formats = TextureFormats.Choices.Select(choice => choice.Dxgi)
-            .Where(f => f is not (95 or 98 or 99)).ToArray();
+            .Except(LargeFormats).ToArray();
         foreach (var format in formats)
         {
             foreach (var mips in new[] { 0, 1, 3 })
@@ -603,15 +614,16 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             new() { TargetFormat = 83, MipLevels = 1, LegacyFourCC = "ATI2", ForceDx10Header = true });
 
         // DDS files: kept, or taken apart
-        foreach (var format in new[] { 71, 77, 78, 80, 83, 84, 28, 29, 87, 10, 26, 41 })
+        foreach (var format in (int[])[71, 77, 78, 80, 83, 84, 28, 29, 87, 10, 26, 41, .. LargeFormats])
         {
             var full = Dds(Texture(format, 16, 8, 5));
             EncodeCase(topic, full, ".dds", new() { TargetFormat = format });
             EncodeCase(topic, full, ".DDS",
                 new() { TargetFormat = format, MipLevels = 5, ResizeWidth = 16, ResizeHeight = 8 });
-            EncodeCase(topic, full, ".dds", new() { TargetFormat = format, MipLevels = 1 });
+            if (!LargeFormats.Contains(format))
+                EncodeCase(topic, full, ".dds", new() { TargetFormat = format, MipLevels = 1 });
             EncodeCase(topic, full, ".dds", new() { TargetFormat = format == 71 ? 77 : 71, MipLevels = 1 });
-            // Half floats show the last bit of the conversion from sRGB, which isn't the same on every system.
+            // Half floats show the last bit of the conversion from sRGB, which isn't the same on every system
             if (!DirectXTex.IsSRGB(format))
                 EncodeCase(topic, full, ".dds", new() { TargetFormat = 10, MipLevels = 1 });
         }
@@ -622,9 +634,13 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         // Failures
         EncodeCase(topic, Dds(Texture(71, 16, 16))[..200], ".dds", new() { TargetFormat = 71 });
         EncodeCase(topic, Dds(Texture(27, 8, 8)), ".dds", new() { TargetFormat = 71 });
-        EncodeCase(topic, File(Pixels(10, 7, 0), 10, 7, new PngEncoder()), ".png", new() { TargetFormat = 77 });
-        EncodeCase(topic, picture, ".png", new() { TargetFormat = 71, ResizeWidth = 10, ResizeHeight = 8 });
-        foreach (var format in new[] { 0, 27, 70, 103, 250 })
+        foreach (var format in new[] { 77, 95, 98 })
+        {
+            EncodeCase(topic, File(Pixels(10, 7, 0), 10, 7, new PngEncoder()), ".png",
+                new() { TargetFormat = format });
+            EncodeCase(topic, picture, ".png", new() { TargetFormat = format, ResizeWidth = 10, ResizeHeight = 8 });
+        }
+        foreach (var format in new[] { 0, 27, 70, 94, 97, 103, 250 })
             EncodeCase(topic, picture, ".png", new() { TargetFormat = format });
     }
 
@@ -667,21 +683,23 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         PatchCase(topic, bc1[..150], cells[0]);
         PatchCase(topic, Dds(Texture(71, 8, 8, count: 6, cube: true)), cells[0]);
         PatchCase(topic, Dds(Texture(71, 8, 8, depth: 2)), cells[0]);
-        foreach (var format in new[] { 95, 10, 27, 103 })
+        foreach (var format in new[] { 94, 95, 96, 97, 10, 27, 103 })
             PatchCase(topic, Dds(Texture(format, 16, 16)), cells[0]);
         PatchCase(topic, bc1, new CellPatch("flat", 0, 0, 0, 4, small, ".png"));
         PatchCase(topic, bc1, new CellPatch("negative", 0, 0, 4, -4, small, ".png"));
         PatchCase(topic, bc1, new CellPatch("broken", 0, 0, 0, 0, bc1[..140], ".dds"));
     }
 
+    private static void GrowCase(Topic topic, byte[] sheet, int width, int height)
+    {
+        var result = TextureCellPatcher.Grow(sheet, width, height);
+        topic.Case(topic.Add(sheet), width, height, result.Dds == null ? Bar(result.Error) : topic.Add(result.Dds));
+    }
+
     /// <summary>Sheet, new size and the result.</summary>
     private void Growing(Topic topic)
     {
-        void Add(byte[] sheet, int width, int height)
-        {
-            var result = TextureCellPatcher.Grow(sheet, width, height);
-            topic.Case(topic.Add(sheet), width, height, result.Dds == null ? Bar(result.Error) : topic.Add(result.Dds));
-        }
+        void Add(byte[] sheet, int width, int height) => GrowCase(topic, sheet, width, height);
         foreach (var format in new[] { 71, 74, 78, 80, 81, 83, 87, 28, 61, 68 })
             Add(Dds(Texture(format, 16, 8, 3), format % 3 == 0), 32, 20);
         var sheet = Dds(Texture(71, 20, 12, 5));
@@ -692,8 +710,8 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         Add(sheet[..200], 32, 32);
         Add(sheet[..100], 32, 32);
         Add(Dds(Texture(71, 8, 8, count: 6, cube: true)), 32, 32);
-        Add(Dds(Texture(66, 8, 8)), 32, 32);
-        Add(Dds(Texture(70, 8, 8)), 32, 32);
+        foreach (var format in new[] { 66, 70, 94, 97 })
+            Add(Dds(Texture(format, 8, 8)), 32, 32);
     }
 
     // ---------------------------------------------------------------- ImageSharp
@@ -710,7 +728,7 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         for (var i = 0; i < sizes.Length; i++)
         {
             var (width, height, newWidth, newHeight) = sizes[i];
-            // The stripes show in which order the weighted pixels are added up.
+            // The stripes show in which order the weighted pixels are added up
             var pixels = Pixels(width, height, i < 10 ? i % 3 : 4);
             using var image = SharpImage.LoadPixelData<Rgba32>(pixels, width, height);
             image.Mutate(context => context.Resize(newWidth, newHeight));
@@ -865,33 +883,103 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         }
     }
 
+    // ---------------------------------------------------------------- BC6H and BC7
+
     /// <summary>
-    /// BC6H and BC7. "decode" as in the decode topic; "encode" with a file, format, header style, mips, size, mips of
-    /// the result, the file of the application's encoder on the processor and the RGBA pixels in it.
+    /// Random blocks of every mode, reserved ones included: format, seed, the first bits of each block and their
+    /// number, a few of the blocks with their pixels, and digests of the pixels of every 512 blocks. The test makes the
+    /// other blocks from the seed.
     /// </summary>
-    private void LargeBlocks(Topic topic)
+    private void Blocks(Topic topic)
     {
-        foreach (var format in new[] { 95, 96, 98, 99 })
+        const int count = 4096, samples = 8, digests = 8;
+        void Add(int format, int prefix, int bits)
         {
-            foreach (var file in new[] { Dds(Texture(format, 32, 32), true), Dds(Texture(format, 10, 7, 2), true) })
+            var blocks = new byte[count * 16];
+            var seed = (ulong)(format * 100 + prefix);
+            var state = seed;
+            foreach (ref var value in MemoryMarshal.Cast<byte, ulong>(blocks.AsSpan()))
+                value = SplitMix64(ref state);
+            for (var i = 0; i < blocks.Length; i += 16)
+                blocks[i] = (byte)(blocks[i] >> bits << bits | prefix);
+
+            // One block below the other, so that their pixels follow each other
+            using var source = new Scratch(format, 4, count * 4, blocks);
+            using var target = new Scratch();
+            DirectXTex.Decompress(source.Image, format == 98 ? Bytes : Float, &target.Get()->Value).ThrowIf();
+            var pixels = target.Bytes();
+            topic.Case([format, seed, prefix, bits, topic.Add(blocks.AsSpan(0, samples * 16)),
+                topic.Add(pixels.AsSpan(0, pixels.Length / count * samples)),
+                .. pixels.Chunk(pixels.Length / digests).Select(chunk => (object)$"{Digest(chunk):x16}")]);
+        }
+
+        // The mode of BC7 is the number of zero bits before the first one. Eight of them are reserved
+        for (var mode = 0; mode <= 8; mode++)
+            Add(98, 1 << mode & 0xFF, Math.Min(mode + 1, 8));
+        foreach (var format in new[] { 95, 96 })
+        {
+            // 00 and 01 are whole modes. The others have 5 bits
+            for (var mode = 0; mode < 32; mode++)
             {
-                using var image = DdsDecoder.DecodeToImage(file, out _);
-                topic.Case("decode", topic.Add(file), image.Width, image.Height, topic.Add(Rgba(image)));
+                if (mode < 2)
+                    Add(format, mode, 2);
+                else if ((mode & 2) != 0)
+                    Add(format, mode, 5);
             }
         }
-        for (var kind = 1; kind < 4; kind++)
+    }
+
+    private static ulong SplitMix64(ref ulong state)
+    {
+        state += 0x9E3779B97F4A7C15;
+        var z = state;
+        z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9;
+        z = (z ^ (z >> 27)) * 0x94D049BB133111EB;
+        return z ^ (z >> 31);
+    }
+
+    /// <summary>FNV-1a.</summary>
+    private static ulong Digest(byte[] bytes) =>
+        bytes.Aggregate(0xCBF29CE484222325, (hash, value) => (hash ^ value) * 0x100000001B3);
+
+    /// <summary>As in the encode topic, but only the headers, sizes and how near the pixels are can match.</summary>
+    private void LargeEncoding(Topic topic)
+    {
+        foreach (var format in LargeFormats)
         {
-            var picture = File(Pixels(32, 16, kind), 32, 16, new PngEncoder());
-            foreach (var format in new[] { 95, 98, 99 })
+            for (var kind = 1; kind < 4; kind++)
             {
-                var request = new TextureEncodeRequest
-                    { TargetFormat = format, MipLevels = kind - 1, ForceDx10Header = kind == 2 };
-                var result = TextureEncoder.Encode(picture, ".png", request);
-                using var image = DdsDecoder.DecodeToImage(result.Dds, out _);
-                topic.Case("encode", topic.Add(picture), format, request.ForceDx10Header ? 1 : 0, request.MipLevels,
-                    result.Width,
-                    result.Height, result.MipLevels, topic.Add(result.Dds), topic.Add(Rgba(image)));
+                var picture = File(Pixels(32, 16, kind), 32, 16, new PngEncoder());
+                EncodeCase(topic, picture, ".png",
+                    new() { TargetFormat = format, MipLevels = kind - 1, ForceDx10Header = kind == 2 });
             }
+            var wide = File(Pixels(20, 12, 1), 20, 12, new PngEncoder());
+            EncodeCase(topic, wide, ".png",
+                new() { TargetFormat = format, MipLevels = 2, ResizeWidth = 12, ResizeHeight = 8 });
         }
+        using var hdr = new Scratch(10, 16, 16, Data(10, 16, 16));
+        foreach (var format in LargeFormats)
+            EncodeCase(topic, hdr.Dds(true, out _), ".dds", new() { TargetFormat = format, LegacyFourCC = "ATI2" });
+    }
+
+    /// <summary>As in the patch topic. The same blocks have to change.</summary>
+    private void LargePatches(Topic topic)
+    {
+        var small = File(Pixels(9, 14, 1), 9, 14, new PngEncoder());
+        var square = File(Pixels(8, 8, 2), 8, 8, new PngEncoder());
+        var dds = Dds(Texture(98, 12, 12));
+        foreach (var format in new[] { 98, 99 })
+        {
+            PatchCase(topic, Dds(Texture(format, 32, 32, 6)), new CellPatch("within", 8, 12, 8, 8, square, ".png"));
+            PatchCase(topic, Dds(Texture(format, 24, 20, 3), true),
+                new CellPatch("across", 5, 7, 10, 9, small, ".png"), new CellPatch("dds", 13, -2, 12, 12, dds, ".dds"));
+        }
+    }
+
+    /// <summary>As in the grow topic. The new blocks have to be as empty.</summary>
+    private void LargeGrowing(Topic topic)
+    {
+        foreach (var format in LargeFormats)
+            GrowCase(topic, Dds(Texture(format, 16, 8, 3), format % 2 == 0), 28, 20);
     }
 }

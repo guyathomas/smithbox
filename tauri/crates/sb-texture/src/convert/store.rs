@@ -132,7 +132,7 @@ pub(crate) fn store_row(format: DxgiFormat, row: &[Pixel], out: &mut [u8], thres
             each::<8>(row, out, |pixel| shorts(pixel, |v| round(limit(v, -32767.0, 32767.0)) as u16));
         }
         dxgi::R16G16_SINT => each::<4>(row, out, |pixel| shorts(pixel, |v| round(limit(v, -32767.0, 32767.0)) as u16)),
-        // A single channel is rounded otherwise than several: whole numbers are cut, signed ones rounded away from 0.
+        // A single channel is rounded otherwise than several: whole numbers are cut, signed ones rounded away from 0
         dxgi::R16_UINT => each::<2>(row, out, |pixel| shorts(pixel, |v| v as u16)),
         dxgi::R16_SNORM => {
             each::<2>(row, out, |pixel| shorts(pixel, |v| (v.clamp(-1.0, 1.0) * 32767.0).round() as i16 as u16))
@@ -145,7 +145,7 @@ pub(crate) fn store_row(format: DxgiFormat, row: &[Pixel], out: &mut [u8], thres
             each(row, out, |&[red, green, blue, _]| [byte(blue), byte(green), byte(red), 255]);
         }
         dxgi::R8G8B8A8_UINT => each(row, out, |pixel| {
-            // The second and fourth channel are moved one bit less and doubled, to keep the number positive.
+            // The second and fourth channel are moved one bit less and doubled, to keep the number positive
             let [red, green, blue, alpha] = pixel.map(|value| limit(value, 0.0, 255.0));
             let doubled = place(green, 128.0, 0x7F80) | place(alpha, 8_388_608.0, 0x7F80_0000);
             (place(red, 1.0, 0xFF) | place(blue, 65536.0, 0xFF_0000) | (doubled << 1)).to_le_bytes()
@@ -175,7 +175,7 @@ pub(crate) fn store_row(format: DxgiFormat, row: &[Pixel], out: &mut [u8], thres
         dxgi::R8G8_SINT => {
             each(row, out, |&[red, green, ..]| [red, green].map(|value| round(limit(value, -127.0, 127.0)) as u8));
         }
-        // Not rounded, unlike two or four channels of 8 bits.
+        // Not rounded, unlike two or four channels of 8 bits
         dxgi::R8_UNORM => each(row, out, |pixel| [(saturate(pixel[0]) * 255.0) as u8]),
         dxgi::A8_UNORM => each(row, out, |pixel| [(saturate(pixel[3]) * 255.0) as u8]),
         dxgi::R8_UINT => each(row, out, |pixel| [pixel[0] as u8]),
@@ -209,7 +209,7 @@ pub(crate) fn store_row(format: DxgiFormat, row: &[Pixel], out: &mut [u8], thres
         dxgi::R10G10B10_SNORM_A2_UNORM => each(row, out, |&[red, green, blue, alpha]| {
             let color = |value: f32| limit(value, -1.0, 1.0);
             let low = place(color(red), 511.0, 0x3FF) | place(color(green), 511.0 * 1024.0, 0xF_FC00);
-            // Alpha is moved one bit less and doubled, to keep the number positive.
+            // Alpha is moved one bit less and doubled, to keep the number positive
             let alpha = place(saturate(alpha), 3.0 * 536_870_912.0, 0x6000_0000) << 1;
             (low | place(color(blue), 511.0 * 1_048_576.0, 0x3FF0_0000) | alpha).to_le_bytes()
         }),

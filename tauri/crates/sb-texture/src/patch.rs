@@ -5,14 +5,15 @@
 
 use sb_assets::tpf::DxgiFormat;
 
+use crate::compress::uncompressed;
 use crate::dds::{read_header, Dimension, Metadata, Storage, Texture};
 use crate::encode::EncodedTexture;
 use crate::error::{CodecError, TextureError};
 use crate::files::decode_any;
-use crate::format::{bits_per_pixel, compute_pitch, dxgi, full_mip_chain, is_compressed, is_planar, is_srgb, Pitch};
+use crate::format::{bits_per_pixel, compute_pitch, dxgi, full_mip_chain, is_compressed, is_planar, rgba8_like, Pitch};
 use crate::image::{Image, MAX_SIZE};
 use crate::resample::resample;
-use crate::{compress, convert, decompress, generate_mipmaps};
+use crate::{compress, convert, generate_mipmaps};
 
 /// An image to put into a cell of a sheet. Cells may reach over the edges of the sheet, what is outside is dropped.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -47,7 +48,7 @@ impl Unit {
     fn of(format: DxgiFormat) -> Self {
         let (width, height) = match format.0 {
             _ if is_compressed(format) => (4, 4),
-            // Two pixels share their colour, and count as one with 32 bits.
+            // Two pixels share their colour, and count as one with 32 bits
             dxgi::R8G8_B8G8_UNORM | dxgi::G8R8_G8B8_UNORM | dxgi::YUY2 => (2, 1),
             _ => (1, 1),
         };
@@ -78,18 +79,11 @@ pub fn patch(dds: &[u8], patches: &[CellPatch]) -> Result<EncodedTexture, Textur
         return Err(TextureError("Cells can't be replaced in a DDS file of such an old format".into()));
     }
 
-    // The sheet's own colour space is kept, so that no colours are converted.
-    let working = DxgiFormat(if is_srgb(format) { dxgi::R8G8B8A8_UNORM_SRGB } else { dxgi::R8G8B8A8_UNORM });
-    let decoded = sheet.images.into_iter().next().ok_or(CodecError::FAILED).and_then(|top| {
-        if format == working {
-            Ok(top)
-        } else if compressed {
-            decompress(&top, working)
-        } else {
-            convert(&top, working)
-        }
-    });
-    let mut top = decoded.map_err(|e| failed("Failed to decode the sheet", e))?;
+    // The sheet's own colour space is kept, so that no colours are converted
+    let working = rgba8_like(format);
+    let top = sheet.images.into_iter().next().ok_or(CodecError::FAILED);
+    let mut top =
+        top.and_then(|top| uncompressed(top, working)).map_err(|e| failed("Failed to decode the sheet", e))?;
     for patch in patches {
         paste(&mut top, patch).map_err(|e| TextureError(format!("{}: {e}", patch.name)))?;
     }
@@ -138,7 +132,7 @@ fn too_short() -> TextureError {
 /// The pixels of a mip level that a cell covers in one direction, grown to whole units.
 fn touched(start: i32, length: i32, level: usize, unit: usize, size: usize) -> std::ops::Range<usize> {
     let (start, end) = (i64::from(start), i64::from(start) + i64::from(length));
-    // Negative positions are outside the level.
+    // Negative positions are outside the level
     let first = (start.max(0) >> level) as usize / unit * unit;
     let end = (end.max(0) as usize).div_ceil(1 << level).div_ceil(unit) * unit;
     first.min(size)..end.min(size)
@@ -152,9 +146,7 @@ fn paste(sheet: &mut Image, patch: &CellPatch) -> Result<(), TextureError> {
             decoded = decode_any(bytes, extension)?;
             &decoded
         }
-        CellImage::Pixels(image) if matches!(image.format().0, dxgi::R8G8B8A8_UNORM | dxgi::R8G8B8A8_UNORM_SRGB) => {
-            image
-        }
+        CellImage::Pixels(image) if image.format() == rgba8_like(image.format()) => image,
         CellImage::Pixels(image) => {
             return Err(TextureError(format!("the image has DXGI format {} and not RGBA", image.format().0)));
         }
@@ -218,8 +210,7 @@ pub fn grow(dds: &[u8], width: usize, height: usize) -> Result<EncodedTexture, T
     }
 
     let clear = if compressed {
-        let working = if is_srgb(format) { dxgi::R8G8B8A8_UNORM_SRGB } else { dxgi::R8G8B8A8_UNORM };
-        Image::zeroed(DxgiFormat(working), 4, 4)
+        Image::zeroed(rgba8_like(format), 4, 4)
             .and_then(|block| compress(&block, format))
             .map_err(|e| TextureError(format!("Failed to encode a transparent block ({e})")))?
             .into_pixels()

@@ -5,5 +5,6 @@ mod codec;
 mod common;
 mod damaged;
 mod files;
+mod quality;
 mod sheets;
 mod textures;

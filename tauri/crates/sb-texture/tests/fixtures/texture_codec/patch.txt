@@ -46,10 +46,13 @@
 90 1 within 8 12 8 8 4 .png | Failed to read the sheet (0x80070026)
 91 1 within 8 12 8 8 4 .png | Cells can only be replaced on 2D textures
 92 1 within 8 12 8 8 4 .png | Cells can only be replaced on 2D textures
-93 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 95
-94 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 10
-95 1 within 8 12 8 8 4 .png | Failed to decode the sheet (0x80070032)
-96 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 103
-97 1 flat 0 0 0 4 1 .png | flat: the cell is empty
-97 1 negative 0 0 4 -4 1 .png | negative: the cell is empty
-97 1 broken 0 0 0 0 98 .dds | broken: Failed to read DDS (0x80070026)
+93 1 within 8 12 8 8 4 .png | Failed to compress a region (0x80070032)
+94 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 95
+95 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 96
+96 1 within 8 12 8 8 4 .png | Failed to compress a region (0x80070032)
+97 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 10
+98 1 within 8 12 8 8 4 .png | Failed to decode the sheet (0x80070032)
+99 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 103
+100 1 flat 0 0 0 4 1 .png | flat: the cell is empty
+100 1 negative 0 0 4 -4 1 .png | negative: the cell is empty
+100 1 broken 0 0 0 0 101 .dds | broken: Failed to read DDS (0x80070026)

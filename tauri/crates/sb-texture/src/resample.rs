@@ -44,7 +44,7 @@ pub(crate) fn resample(
         let needed = span(down);
         let piece = (KEPT / needed.len()).max(1);
         for (i, across) in across.chunks(piece).enumerate() {
-            // The rows scaled across, with each column in one piece.
+            // The rows scaled across, with each column in one piece
             let mut scaled = vec![[0.0; 4]; across.len() * needed.len()];
             let used = span(across);
             let mut row = vec![[0.0; 4]; used.len()];

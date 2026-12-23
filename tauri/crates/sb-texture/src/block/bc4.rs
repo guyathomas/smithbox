@@ -1,6 +1,6 @@
 //! BC4 and BC5: one or two channels, each a line of 8 values between two of 8 bits.
 
-use super::{channel_steps, fit_channel, Block};
+use super::{channel_steps, fit_channel, halves, join, Block};
 
 /// Reads the red of a block.
 pub(crate) fn decode_bc4(block: &[u8; 8], signed: bool) -> Block<f32> {
@@ -9,7 +9,7 @@ pub(crate) fn decode_bc4(block: &[u8; 8], signed: bool) -> Block<f32> {
 
 /// Reads the red and green of a block.
 pub(crate) fn decode_bc5(block: &[u8; 16], signed: bool) -> Block<f32> {
-    let [red, green] = [0, 8].map(|start| decode_channel(&std::array::from_fn(|i| block[start + i]), signed));
+    let [red, green] = halves(block).map(|half| decode_channel(&half, signed));
     std::array::from_fn(|i| [red[i], green[i], 0.0, 1.0])
 }
 
@@ -20,14 +20,14 @@ pub(crate) fn encode_bc4(pixels: &Block<f32>, signed: bool) -> [u8; 8] {
 
 /// Writes the red and green of a block.
 pub(crate) fn encode_bc5(pixels: &Block<f32>, signed: bool) -> [u8; 16] {
-    super::bc1::join(encode_bc4(pixels, signed), encode_channel(&pixels.map(|pixel| pixel[1]), signed))
+    join(encode_bc4(pixels, signed), encode_channel(&pixels.map(|pixel| pixel[1]), signed))
 }
 
 /// The 8 values a block can have. The order of the ends says whether the last two are the limits of the format.
 fn steps(ends: [u8; 2], signed: bool) -> [f32; 8] {
     let divide = |value: f32, steps: f32| value / steps;
     if signed {
-        // -128 means -1 as -127 does, but still counts as less in the order.
+        // -128 means -1 as -127 does, but still counts as less in the order
         let values = ends.map(|end| f32::from((end as i8).max(-127)) / 127.0);
         channel_steps(values, ends[0] as i8 <= ends[1] as i8, -1.0, divide)
     } else {
@@ -51,7 +51,7 @@ fn encode_channel(values: &[f32; 16], signed: bool) -> [u8; 8] {
             highest = value;
         }
     }
-    // With 6 steps the limits of the format have codes of their own.
+    // With 6 steps the limits of the format have codes of their own
     let six = lowest == low || highest == 1.0;
     let [start, end] = fit_channel(values, six, low).map(|value| {
         if signed {

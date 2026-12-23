@@ -1,6 +1,6 @@
 //! Replacing cells of sheets, and making sheets larger.
 
-use crate::common::{assert_bytes, Topic, BYTES, BYTES_SRGB};
+use crate::common::{assert_bytes, Case, Random, Topic, BYTES, BYTES_SRGB};
 use sb_assets::tpf::DxgiFormat;
 use sb_texture::dds::{HeaderStyle, Metadata, Texture};
 use sb_texture::{
@@ -8,20 +8,8 @@ use sb_texture::{
     EncodeRequest, Image,
 };
 
-fn noise(length: usize, seed: u32) -> Vec<u8> {
-    let mut state = seed | 1;
-    std::iter::repeat_with(|| {
-        state ^= state << 13;
-        state ^= state >> 17;
-        state ^= state << 5;
-        (state >> 13) as u8
-    })
-    .take(length)
-    .collect()
-}
-
-fn picture(width: usize, height: usize, seed: u32) -> Image {
-    Image::rgba8(width, height, noise(width * height * 4, seed)).unwrap()
+fn picture(width: usize, height: usize, seed: u64) -> Image {
+    Image::rgba8(width, height, Random(seed).bytes(width * height * 4)).unwrap()
 }
 
 fn sheet(format: u32, width: usize, height: usize, mip_levels: usize) -> Vec<u8> {
@@ -33,29 +21,32 @@ fn cell(x: i32, y: i32, width: i32, height: i32, image: Image) -> CellPatch {
     CellPatch { name: "cell".into(), x, y, width, height, image: CellImage::Pixels(image) }
 }
 
+/// The cells of a case. The word after them is the next.
+pub fn cells(case: &Case) -> (Vec<CellPatch>, usize) {
+    let count: usize = case.number(1);
+    let cell = |word: usize| CellPatch {
+        name: case.words[word].into(),
+        x: case.number(word + 1),
+        y: case.number(word + 2),
+        width: case.number(word + 3),
+        height: case.number(word + 4),
+        image: CellImage::File { bytes: case.blob(word + 5).to_vec(), extension: case.words[word + 6].into() },
+    };
+    ((0..count).map(|i| cell(2 + i * 7)).collect(), 2 + count * 7)
+}
+
 #[test]
 fn patched_sheets_match() {
     let topic = Topic::open("patch");
     for case in topic.cases() {
         let name = case.name();
         let sheet = case.blob(0);
-        let count: usize = case.number(1);
-        let patches: Vec<CellPatch> = (0..count)
-            .map(|i| 2 + i * 7)
-            .map(|word| CellPatch {
-                name: case.words[word].into(),
-                x: case.number(word + 1),
-                y: case.number(word + 2),
-                width: case.number(word + 3),
-                height: case.number(word + 4),
-                image: CellImage::File { bytes: case.blob(word + 5).to_vec(), extension: case.words[word + 6].into() },
-            })
-            .collect();
+        let (patches, next) = cells(&case);
         match (patch(sheet, &patches), case.error) {
             (Err(error), Some(wanted)) => assert_eq!(error.0, wanted, "{name}"),
             (Ok(result), None) => {
-                assert_eq!(result.mip_levels, case.number::<usize>(2 + count * 7), "{name}");
-                assert_bytes(&result.dds, case.blob(3 + count * 7), &name);
+                assert_eq!(result.mip_levels, case.number::<usize>(next), "{name}");
+                assert_bytes(&result.dds, case.blob(next + 1), &name);
                 assert_untouched(sheet, &result.dds, &patches, &name);
             }
             (result, wanted) => panic!("{name}: {:?} instead of {wanted:?}", result.map(|result| result.format)),
@@ -83,7 +74,7 @@ fn assert_untouched(before: &[u8], after: &[u8], patches: &[CellPatch], name: &s
             .take(pitch.slice / bytes)
             .enumerate()
         {
-            // The block's place on the largest level, compared with the cells there.
+            // The block's place on the largest level, compared with the cells there
             let scale = (side << level) as i64;
             let (x, y) = ((i % (pitch.row / bytes)) as i64 * scale, (i / (pitch.row / bytes)) as i64 * scale);
             let touched = patches.iter().any(|patch| {
@@ -101,7 +92,7 @@ fn assert_untouched(before: &[u8], after: &[u8], patches: &[CellPatch], name: &s
 
 #[test]
 fn a_patch_leaves_all_other_blocks_alone() {
-    for format in [71, 74, 77, 78, 80, 83, 28, 29, 87] {
+    for format in [71, 74, 77, 78, 80, 83, 98, 99, 28, 29, 87] {
         let before = sheet(format, 64, 32, 0);
         for (x, y, width, height) in [(16, 8, 16, 16), (17, 9, 13, 3), (-5, 20, 20, 40), (63, 0, 1, 1), (0, 0, 64, 32)]
         {
@@ -166,12 +157,12 @@ fn cells_far_outside_or_far_too_large_are_cut_off() {
     ] {
         assert_eq!(patch(&before, &[cell(x, y, width, height, image())]).unwrap().dds, before, "{x} {y}");
     }
-    // Only one pixel of the image is large enough to be seen.
+    // Only one pixel of the image is large enough to be seen
     let center = Image::rgba8(1, 1, vec![200, 100, 40, 255]).unwrap();
     let huge = patch(&before, &[cell(-1 << 30, -1 << 30, i32::MAX, i32::MAX, center.clone())]).unwrap().dds;
     assert_eq!(huge, patch(&before, &[cell(0, 0, 16, 16, center)]).unwrap().dds);
 
-    // A part of a scaled image is the same as if all of it had been scaled.
+    // A part of a scaled image is the same as if all of it had been scaled
     let whole = patch(&sheet(28, 64, 64, 1), &[cell(0, 0, 60, 50, image())]).unwrap();
     let part = patch(&sheet(28, 24, 16, 1), &[cell(-17, -30, 60, 50, image())]).unwrap();
     let (whole, part) = (decode_dds(&whole.dds).unwrap(), decode_dds(&part.dds).unwrap());

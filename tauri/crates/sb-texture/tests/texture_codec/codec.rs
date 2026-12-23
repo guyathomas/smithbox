@@ -1,6 +1,6 @@
 //! What comes from DirectXTex: formats, DDS files, conversion, block compression, scaling.
 
-use crate::common::{assert_bytes, assert_srgb_pixels, Case, Topic, BYTES, BYTES_SRGB};
+use crate::common::{assert_bytes, assert_srgb_pixels, Case, Random, Topic, BYTES, BYTES_SRGB};
 use sb_assets::tpf::DxgiFormat;
 use sb_texture::dds::{Dimension, HeaderStyle, Metadata, Texture};
 use sb_texture::{
@@ -46,7 +46,7 @@ fn dds_files_are_read_the_same() {
             (Err(error), Some(wanted)) => assert_eq!(hex(error), wanted, "{name}"),
             (Ok(texture), None) => {
                 let mut wanted: Vec<usize> = (1..=9).map(|word| case.number(word)).collect();
-                // The other kinds of alpha make no difference to anything here.
+                // The other kinds of alpha make no difference to anything here
                 if wanted[6] != 2 {
                     wanted[6] = 0;
                 }
@@ -191,12 +191,11 @@ fn a_mip_chain_ends_at_one_pixel() {
 
 #[test]
 fn the_number_of_threads_changes_nothing() {
-    let pixels = (0..70 * 90 * 4).map(|i: u32| (i.wrapping_mul(2_654_435_761) >> 23) as u8).collect();
-    let image = Image::rgba8(70, 90, pixels).unwrap();
+    let image = Image::rgba8(70, 90, Random(1).bytes(70 * 90 * 4)).unwrap();
     let run = |threads| {
         let pool = rayon::ThreadPoolBuilder::new().num_threads(threads).build().unwrap();
         pool.install(|| {
-            let blocks = [71, 77, 83].map(|format| compress(&image, DxgiFormat(format)).unwrap());
+            let blocks = [71, 77, 83, 95, 98].map(|format| compress(&image, DxgiFormat(format)).unwrap());
             let srgb = image.clone().reinterpret(BYTES_SRGB).unwrap();
             (blocks, generate_mipmaps(srgb.clone(), 0).unwrap(), convert(&srgb, BYTES).unwrap())
         })

@@ -4,7 +4,7 @@
 use super::bptc::Partition;
 
 /// The ends of the line that passes the points most closely, as far apart as the outermost points.
-pub fn principal_line<const N: usize>(points: &[[f32; N]]) -> [[f32; N]; 2] {
+pub(super) fn principal_line<const N: usize>(points: &[[f32; N]]) -> [[f32; N]; 2] {
     let mut mean = [0.0; N];
     for point in points {
         for (sum, value) in mean.iter_mut().zip(point) {
@@ -61,7 +61,7 @@ fn square<const N: usize>(matrix: &[[f32; N]; N]) -> [[f32; N]; N] {
 
 /// The ends of the line that come closest to the points, when each point is at the given step of 64 from the first end
 /// to the second. None if all points are at the same.
-pub fn least_squares<const N: usize>(points: &[[f32; N]], positions: &[u8]) -> Option<[[f32; N]; 2]> {
+pub(super) fn least_squares<const N: usize>(points: &[[f32; N]], positions: &[u8]) -> Option<[[f32; N]; 2]> {
     let (mut aa, mut ab, mut bb) = (0.0, 0.0, 0.0);
     let mut sums = [[0.0; N]; 2];
     for (point, position) in points.iter().zip(positions) {
@@ -89,7 +89,7 @@ pub fn least_squares<const N: usize>(points: &[[f32; N]], positions: &[u8]) -> O
 /// The nearest of the first `choices` entries of a palette, and its squared distance. The palette and the weights are
 /// by channel.
 #[inline(always)]
-pub fn nearest<const N: usize, const STEPS: usize>(
+pub(super) fn nearest<const N: usize, const STEPS: usize>(
     point: &[f32; N],
     weights: &[f32; N],
     palette: &[[f32; STEPS]; N],
@@ -112,7 +112,7 @@ pub fn nearest<const N: usize, const STEPS: usize>(
 
 /// The first `COUNT` ways to divide a block, those first that leave the pixels closest to one line for each subset.
 /// Each comes with about the sum of the squared distances from these lines. An encoding with it hardly gets below that.
-pub fn rank_shapes<const N: usize, const COUNT: usize>(
+pub(super) fn rank_shapes<const N: usize, const COUNT: usize>(
     points: &[[f32; N]; 16],
     subsets: usize,
 ) -> [(f32, usize); COUNT] {
