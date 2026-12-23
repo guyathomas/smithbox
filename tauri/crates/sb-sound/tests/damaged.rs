@@ -180,6 +180,20 @@ fn tables_have_limits() {
         let fev = FevFile::read(&data).unwrap();
         fev.sound_defs.first().map(|def| (def.waveforms.len(), fev.sound_defs.len()))
     };
+    let name_of_second = [name("a"), ints([0])].concat();
+    for count_of_second in [4096, 4097] {
+        let first = [ints([0, 0, 1, 0, 100, 2]), b"a\0".to_vec(), ints([0, 0, 0])].concat();
+        let waveforms = [ints([0, 100, 1]), vec![0], ints([0, 0, 0])].concat().repeat(count_of_second as usize);
+        let table = [ints([2]), first, ints([0, 0, count_of_second]), waveforms].concat();
+        let riff = chunk(b"RIFF", &[b"FEV ".to_vec(), strr.clone(), chunk(b"LGCY", &table)].concat());
+        let waveforms = [ints([0, 100]), name("a"), name("b"), ints([0, 0])].concat().repeat(count_of_second as usize);
+        let second = [name_of_second.clone(), ints([count_of_second]), waveforms].concat();
+        let legacy = [b"FEV1".to_vec(), ints([0, 2]), name("/a"), ints([0, 0]), second].concat();
+        for data in [riff, legacy] {
+            let is_read = !FevFile::read(&data).unwrap().sound_defs.is_empty();
+            assert_eq!(is_read, count_of_second == 4096, "{count_of_second} waveforms in the second definition");
+        }
+    }
     for (first, defs) in [(4096, 1), (4097, 1), (1, 200_000), (1, 200_001)] {
         let expected = (first <= 4096 && defs <= 200_000).then_some((first as usize, defs as usize));
         assert_eq!(count(riff(first, defs)), expected, "{first} waveforms, {defs} definitions");

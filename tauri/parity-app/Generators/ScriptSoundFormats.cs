@@ -440,6 +440,7 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         foreach (int place in new[] { 0x3FFC, 0x3FFD })
             File($"fev/lgcy_at_{place:X}", Riff("FEV ", ("junk", new byte[place - 20]), ("LGCY", BankEntry("ab"))));
         File("fev/riff_waveform_type", Riff("FEV ", ("STRR", strr), ("LGCY", Concat(new Data().I(1, 7, 0, 2, 0, 100).Inline("a").I(0, 0, 0).I(1, 100).Inline("b").I(0, 0, 0).Bytes, new byte[4], Defs(defs[1])))));
+        File("fev/riff_empty_path_first", Riff("FEV ", ("STRR", strr), ("LGCY", Concat(Defs(new Def(6, [("", 0, 0)])), new byte[4], Defs(defs[1])))));
         // The second layer isn't found, and that of the next event isn't it
         File("fev/riff_next_event", Riff("FEV ", ("STRR", strr), ("LGCY", Concat(banks, Defs(defs), Event(1, 2, Layer(0), new byte[8]), Event(2, 1, Layer(1)), new byte[24]))));
 
@@ -484,6 +485,8 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
             File($"fev/legacy_last_definition_{more}", Legacy().D(LegacyDefs([], new Def(0, [], "/a_long_name"))).Zeros(more).Bytes);
         foreach (int length in new[] { 1024, 1025 })
             File($"fev/legacy_name_{length}", Legacy().D(LegacyDefs([], new Def(0, [], "/".PadRight(length - 1, 'a')))).Zeros(4).Bytes);
+        // What is before the layers of an event isn't another one
+        File("fev/legacy_event_in_an_event", Legacy().D(LegacyDefs(names, legacyDefs)).I(8).Inline("c107000000").Zeros(40).I(8).Inline("c107000009").Zeros(0x94 - 59).I(1).D(Layer(0)).Zeros(200).Bytes);
         File("fev/nothing", []);
         File("fev/other", new Data().T("RIFF").I(4).T("WAVE").Bytes);
     }
