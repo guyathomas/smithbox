@@ -4,10 +4,10 @@ use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
 use std::sync::{mpsc, Arc};
 use std::time::Duration;
 
-use common::{until, FakeGame, Program};
+use common::{FakeGame, Program};
 use sb_contract::{assert_bindings, AppError, ErrorCode, ProjectType};
 use sb_process::game_link::testing::{FakeProcess, FakeProgram, ProcessCall};
-use sb_process::game_link::{Activity, LinkState, Pattern, Waited};
+use sb_process::game_link::{Activity, Field, LinkState, Pattern, Waited};
 use serde_json::{json, Value};
 use ProjectType::{AC6, DES, DS1R, DS3, ER, NR};
 
@@ -140,7 +140,9 @@ fn attaches_once_and_finds_its_addresses_once() {
     assert_eq!(game.process.scans(), scans);
     assert_eq!(program.computer.looks(), 1);
 
-    link.detach();
+    program.task("game-link/detach").unwrap();
+    assert!(link.lock().game(first).is_none());
+    assert_eq!(program.state()["state"], "NotRunning");
     assert_eq!(program.message(), "Not connected yet.");
     assert!(!link.status().can_quit_out);
     assert_eq!(link.lock().attach().unwrap().attach_id(), first + 1);
@@ -456,6 +458,69 @@ fn an_action_that_is_not_in_this_version_is_unavailable() {
     assert_eq!(program.state()["state"], "Attached");
 }
 
+/// The program may attach while the game is still starting.
+#[test]
+fn an_action_that_was_not_there_at_first_is_looked_for_when_it_is_used() {
+    let program = Program::new(ER);
+    let game = FakeGame::start(&program.computer, ER, 7);
+    let link = program.link();
+    game.process.block(FakeProgram::CODE);
+    let first = link.lock().attach().unwrap().attach_id();
+    assert!(!link.status().can_quit_out && link.status().world_reload_saves.is_none());
+    game.process.unblock(FakeProgram::CODE);
+
+    let loads = answering(&game);
+    program.task("game-link/reload-world").unwrap();
+    assert_eq!(loads.try_iter().count(), 1);
+    assert_eq!(link.status().world_reload_saves, Some(true));
+    let flag = game.quit_flag;
+    game.process.on_turn(move |process| process.poke(flag, &[0]));
+    program.task("game-link/quit-out").unwrap();
+    assert_eq!(game.process.take_calls().last(), Some(&write(flag, &[1])));
+    assert!(link.status().can_quit_out);
+    assert_eq!(link.lock().attach().unwrap().attach_id(), first);
+}
+
+/// Anything else would write to a wrong place in the game.
+#[test]
+fn an_action_needs_code_that_is_there_once_and_fits_together() {
+    let offsets = common::offsets(ER);
+    let is_there = |change: &dyn Fn(&FakeGame)| {
+        let program = Program::new(ER);
+        let game = FakeGame::start(&program.computer, ER, 7);
+        change(&game);
+        let link = program.link();
+        link.lock().attach().unwrap();
+        (link.status().world_reload_saves.is_some(), link.status().can_quit_out)
+    };
+    assert_eq!(is_there(&|_| {}), (true, true));
+
+    // The same code once more
+    let double = |aob: &Field| {
+        let aob = aob.as_str().to_owned();
+        move |game: &FakeGame| {
+            let code = game.process.peek::<0x20>(common::place(game, &aob));
+            let length = aob.split_whitespace().count();
+            game.process.poke(FakeProgram::CODE + 0x10, &code[..length]);
+        }
+    };
+    assert_eq!(is_there(&double(&offsets.world_load_slot_aob)), (false, true));
+    assert_eq!(is_there(&double(&offsets.world_save_request_aob)), (false, true));
+    assert_eq!(is_there(&double(&offsets.world_current_slot_aob)), (false, true));
+    assert_eq!(is_there(&double(&offsets.quit_out_aob)), (true, false));
+
+    // A field of something else than GameMan
+    let elsewhere = |aob: &Field| {
+        let aob = aob.as_str().to_owned();
+        move |game: &FakeGame| {
+            let distance = common::place(game, &aob) + 3;
+            game.process.poke(distance, &(game.process.peek_i32(distance) + 8).to_le_bytes());
+        }
+    };
+    assert_eq!(is_there(&elsewhere(&offsets.world_save_request_aob)), (false, true));
+    assert_eq!(is_there(&elsewhere(&offsets.world_current_slot_aob)), (false, true));
+}
+
 /// The patterns usually hold for later versions, too.
 #[test]
 fn a_version_that_is_not_listed_uses_the_newest_offsets() {
@@ -512,22 +577,52 @@ fn quitting_out_checks_the_function_it_was_found_in() {
 
 // ---------------------------------------------------------------- What the project has to do with it
 
+/// The end of the program closes the projects and waits for no task. A request that stayed would be carried out in the next
+/// session, as soon as the game loads.
 #[test]
-fn a_reload_goes_on_to_its_end_when_the_project_closes() {
-    let program = Program::new(ER);
-    let game = FakeGame::start(&program.computer, ER, 7);
-    let (go, wait) = mpsc::channel::<()>();
-    let (started, has_started) = mpsc::channel();
-    game.process.on_turn(move |_| {
-        let _ = started.send(());
-        let _ = wait.recv();
-    });
-    program.start("game-link/reload-world");
-    has_started.recv().unwrap();
-    program.host.close_project(program.id, |_| Ok(())).unwrap();
-    assert_eq!(game.process.peek(game.save_request), [1]);
-    drop(go);
-    until(|| game.process.peek(game.save_request) == [0]);
+fn no_request_stays_in_the_game_when_the_project_closes() {
+    type Address = fn(&FakeGame) -> u64;
+    let cases: [(&str, u32, Address, &[u8]); 3] = [
+        ("game-link/reload-world", 1, |game| game.save_request, &[0]),
+        ("game-link/reload-world", 2, |game| game.load_slot, &[0xFF; 4]),
+        ("game-link/quit-out", 1, |game| game.quit_flag, &[0]),
+    ];
+    for (command, turn, address, none) in cases {
+        let program = Program::new(ER);
+        let game = FakeGame::start(&program.computer, ER, 7);
+        let (go, wait) = mpsc::channel::<()>();
+        let (started, has_started) = mpsc::channel();
+        let save = game.save_request;
+        let mut turns = 0;
+        game.process.on_turn(move |process| {
+            turns += 1;
+            if turns == turn {
+                started.send(()).unwrap();
+                let _ = wait.recv();
+            } else {
+                process.poke(save, &[0]);
+            }
+        });
+        let task = program.start(command);
+        has_started.recv().unwrap();
+        let address = address(&game);
+        let is_withdrawn = || game.process.peek::<4>(address).starts_with(none);
+        assert!(!is_withdrawn(), "{command}");
+
+        // Something may use the connection for long, such as a search
+        let link = program.link();
+        let access = link.lock();
+        program.host.close_project(program.id, |_| Ok(())).unwrap();
+        assert!(is_withdrawn(), "{command}");
+        assert_eq!(game.process.take_calls().last(), Some(&write(address, none)));
+        drop(access);
+
+        // The task goes on for a moment, and asks for nothing more
+        drop(go);
+        program.host.shared.tasks().wait(task).unwrap();
+        assert_eq!(game.process.take_calls(), []);
+        assert_eq!(link.lock().attach().err().unwrap().code, ErrorCode::Cancelled);
+    }
 }
 
 #[test]

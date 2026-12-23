@@ -1,5 +1,6 @@
 use std::time::Duration;
 
+use parking_lot::Mutex;
 use sb_contract::{AppError, Result};
 
 use super::game::{Code, Game};
@@ -105,8 +106,8 @@ impl CharacterReload {
         text("COMMON_CharacterReloader_Log_Resolved", &[version, world, function, flag, patch])
     }
 
-    /// Has the game reload every character with this name. It does so a moment later.
-    fn request(&self, game: &Game, name: &str) -> Result<()> {
+    /// Has the game reload every character with this name. It does so a moment after the thread has finished.
+    fn request(&self, game: &Game, name: &str) -> Result<ThreadOutcome> {
         let name: Vec<u8> = name.encode_utf16().flat_map(u16::to_le_bytes).collect();
         // The memory is zero, which ends the name
         if name.is_empty() || name.len() > BUFFER - NAME_AT - 2 {
@@ -118,20 +119,23 @@ impl CharacterReload {
         }
     }
 
-    fn call(&self, game: &Game, function: u64, player_flag: u64, name: &[u8]) -> Result<()> {
+    fn call(&self, game: &Game, function: u64, player_flag: u64, name: &[u8]) -> Result<ThreadOutcome> {
         let buffers = game.buffers();
         let code = buffers.allocate(BUFFER, true)?;
         let name_at = code + NAME_AT as u64;
         game.write(name_at, name)?;
         game.write(code, &call_code(player_flag, self.world_chr_man, name_at, function))?;
-        match buffers.run_thread(code, TIMEOUT) {
-            ThreadOutcome::Finished(_) => Ok(()),
-            ThreadOutcome::TimedOut => Err(AppError::refused("RequestReloadChr didn't return within 30 seconds")),
-            ThreadOutcome::NotStarted(error) => Err(not_started(error)),
-        }
+        Ok(buffers.run_thread(code, TIMEOUT))
     }
 
-    fn queue(&self, game: &Game, fields: ReloadList, crash_patch: u64, patch: &[u8], name: &[u8]) -> Result<()> {
+    fn queue(
+        &self,
+        game: &Game,
+        fields: ReloadList,
+        crash_patch: u64,
+        patch: &[u8],
+        name: &[u8],
+    ) -> Result<ThreadOutcome> {
         let buffers = game.buffers();
         let code = buffers.allocate(BUFFER, true)?;
         // The game reads the request when its timer runs out, well after the thread is done, and doesn't say when it is
@@ -149,17 +153,14 @@ impl CharacterReload {
         // frees null instead (mov rdx,rbx becomes xor rdx,rdx). It has to be there before the request is.
         game.write(crash_patch, patch)?;
         game.write(code, &queue_code(node, self.world_chr_man, fields))?;
-        match buffers.run_thread(code, TIMEOUT) {
-            ThreadOutcome::NotStarted(error) => Err(not_started(error)),
-            // The request is in the list or will be
-            ThreadOutcome::Finished(_) | ThreadOutcome::TimedOut => Ok(()),
-        }
+        Ok(buffers.run_thread(code, TIMEOUT))
     }
 }
 
-fn not_started(error: u32) -> AppError {
-    AppError::refused(format!("The game didn't start a thread (error {error})"))
-}
+/// Characters are reloaded in one game at a time, whichever project asks: two projects of the same game have a connection
+/// each, but the game has one list of requests. Inside are the games with a thread that didn't finish in time.
+#[derive(Default)]
+struct Reloading(Mutex<Vec<Game>>);
 
 /// The address that the first match of the pattern refers to.
 fn target(code: &Code, aob: &Field, relative: &Field) -> Option<u64> {
@@ -238,7 +239,19 @@ impl GameLink {
         !self.character_offsets().is_empty()
     }
 
-    fn reload_character(&self, name: &str) -> Result<()> {
+    /// Not done when another project is still reloading one after this time.
+    pub(super) fn reload_character(&self, name: &str, wait: Duration) -> Option<Result<()>> {
+        let reloading = self.shared().get::<Reloading>();
+        // Before the link, or this project's other tools would wait for the other project
+        let mut unfinished = reloading.0.try_lock_for(wait)?;
+        let reloaded = self.reload_character_in(&mut unfinished, name);
+        if reloaded.is_ok() {
+            tracing::info!("{}", self.text("COMMON_CharacterReloader_Log_Reloaded_Character", &[name]));
+        }
+        Some(reloaded)
+    }
+
+    fn reload_character_in(&self, unfinished: &mut Vec<Game>, name: &str) -> Result<()> {
         let text = |key: &str, arguments: &[&str]| self.text(key, arguments);
         let offsets = self.character_offsets();
         if offsets.is_empty() {
@@ -257,13 +270,27 @@ impl GameLink {
         if game.read_pointer(reload.world_chr_man).map_err(failed)? == 0 {
             return Err(AppError::refused(text("COMMON_CharacterReloader_Error_WorldChrMan_Not_Loaded", &[])));
         }
-        reload.request(game, name).map_err(failed)
+        // It is suspended, or hangs. Its threads would all change the list at the same time once it goes on
+        unfinished.retain(|game| !game.process().has_ended() && game.process().has_unfinished_thread());
+        if unfinished.iter().any(|other| other.process().id() == game.process().id()) {
+            return Err(failed(AppError::refused("The game hasn't finished an earlier request yet")));
+        }
+        match reload.request(game, name).map_err(failed)? {
+            ThreadOutcome::Finished(_) => Ok(()),
+            ThreadOutcome::TimedOut => {
+                unfinished.push(game.again());
+                Err(failed(AppError::refused("The game didn't finish the request within 30 seconds")))
+            }
+            ThreadOutcome::NotStarted(error) => {
+                Err(failed(AppError::refused(format!("The game didn't start a thread (error {error})"))))
+            }
+        }
     }
 }
 
 impl Operation {
     /// Has the game reload its characters with these names, such as `c1000`. The first one that fails ends it, as the
-    /// reason is the same for all. `check` is asked before each.
+    /// reason is the same for all. `check` is asked before each, and during the wait for a reload of another project.
     pub fn reload_characters<'a>(
         &self,
         names: impl IntoIterator<Item = &'a str>,
@@ -271,9 +298,12 @@ impl Operation {
     ) -> Result<()> {
         self.show(Activity::ReloadingCharacters, || {
             for name in names {
-                check()?;
-                self.link().reload_character(name)?;
-                tracing::info!("{}", self.link().text("COMMON_CharacterReloader_Log_Reloaded_Character", &[name]));
+                loop {
+                    check()?;
+                    if let Some(reloaded) = self.link().reload_character(name, Duration::from_millis(200)) {
+                        break reloaded?;
+                    }
+                }
             }
             Ok(())
         })

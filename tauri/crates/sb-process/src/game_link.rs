@@ -37,7 +37,7 @@ mod world;
 use std::sync::Arc;
 
 use sb_contract::services::ProjectExtension;
-use sb_contract::{Host, Project, Registry, Result};
+use sb_contract::{Host, Part, Project, Registry, Result};
 use sb_project::project_model::ProjectModel;
 
 pub use game::{Buffers, Game, Match};
@@ -56,11 +56,23 @@ pub fn register(r: &mut Registry) {
 
 struct Extension;
 
+/// A task may hold the link for longer than its project is open, so this ends it.
+struct EndWithProject(GameLink);
+
+impl Part for EndWithProject {}
+
+impl Drop for EndWithProject {
+    fn drop(&mut self) {
+        self.0.end();
+    }
+}
+
 impl ProjectExtension for Extension {
     fn opened(&self, host: &Arc<Host>, project: &mut Project) -> Result<()> {
         let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
         let link = GameLink::new(host, project, game);
-        let reloader = CharacterReloader::new(host, project, link.clone());
+        let reloader = CharacterReloader::new(project, link.clone());
+        project.parts.insert(EndWithProject(link.clone()));
         project.parts.insert(link);
         project.parts.insert(reloader);
         Ok(())

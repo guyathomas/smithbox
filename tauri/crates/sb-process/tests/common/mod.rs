@@ -10,7 +10,7 @@ use sb_contract::services::ProjectExtension;
 use sb_contract::{Call, Descriptor, Event, Host, Project, ProjectId, ProjectType, Registry, Result, Shared, TaskId};
 use sb_process::game_link::testing::{FakeComputer, FakeProcess, FakeProgram, TestFolder};
 use sb_process::game_link::{
-    CharacterOffsets, CharacterReloader, GameLink, GameLinkOffsets, OffsetGroup, OffsetGroups, Processes,
+    CharacterOffsets, CharacterReloader, GameLink, GameLinkOffsets, OffsetGroup, OffsetGroups, Pattern, Processes,
 };
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::Text;
@@ -52,7 +52,21 @@ impl Program {
         let events = Arc::new(Mutex::new(Vec::new()));
         let seen = events.clone();
         host.subscribe(Arc::new(move |event: &Event| seen.lock().push(event.clone())));
+        Self::open(host, game, files, Arc::default(), events)
+    }
 
+    /// The same program with another project open beside this one.
+    pub fn another(&self, game: ProjectType) -> Self {
+        Self::open(self.host.clone(), game, &[], self.computer.clone(), self.events.clone())
+    }
+
+    fn open(
+        host: Arc<Host>,
+        game: ProjectType,
+        files: &[&str],
+        computer: Arc<FakeComputer>,
+        events: Arc<Mutex<Vec<Event>>>,
+    ) -> Self {
         let folder = TestFolder::new();
         for file in files {
             folder.put(&format!("project/{file}"), "");
@@ -65,7 +79,7 @@ impl Program {
             project.parts.insert(model);
             extensions.iter().try_for_each(|extension| extension.opened(&host, project))
         });
-        Self { id: id.unwrap(), host, computer: Arc::default(), folder, events }
+        Self { id: id.unwrap(), host, computer, folder, events }
     }
 
     pub fn link(&self) -> GameLink {
@@ -248,7 +262,18 @@ impl FakeGame {
     }
 }
 
+/// Where the game has this code.
+pub fn place(game: &FakeGame, aob: &str) -> u64 {
+    let code = game.process.peek::<0x700>(FakeProgram::CODE);
+    let pattern = Pattern::parse(aob).unwrap();
+    let mut places = pattern.find_all(&code);
+    let at = places.next().unwrap();
+    assert_eq!(places.next(), None);
+    FakeProgram::CODE + at as u64
+}
+
 /// Waits for something that another thread does.
+#[track_caller]
 pub fn until(mut is_done: impl FnMut() -> bool) {
     let start = Instant::now();
     while !is_done() {

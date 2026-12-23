@@ -16,6 +16,7 @@ use super::game::Game;
 use super::offsets::{CharacterOffsets, GameLinkOffsets, OffsetGroup, OffsetGroups};
 use super::process::{Process, Processes};
 use super::quit_out::QuitOut;
+use super::request::Requests;
 use super::world::WorldReload;
 
 /// The connection of a project to its running game, which all tools share that change the game (`GameLink.cs`). It is a
@@ -41,6 +42,7 @@ struct Inner {
     offsets: OnceLock<OffsetGroups<GameLinkOffsets>>,
     character_offsets: OnceLock<OffsetGroups<CharacterOffsets>>,
     connection: Mutex<Connection>,
+    requests: Requests,
     status: Mutex<Status>,
     is_free: Condvar,
     /// Since the page was told the last time.
@@ -111,6 +113,7 @@ impl GameLink {
             offsets: OnceLock::new(),
             character_offsets: OnceLock::new(),
             connection: Mutex::default(),
+            requests: Requests::default(),
             status: Mutex::default(),
             is_free: Condvar::new(),
             has_changed: AtomicBool::new(false),
@@ -173,6 +176,19 @@ impl GameLink {
             };
             self.offsets().iter().any(saves)
         })
+    }
+
+    pub(super) fn shared(&self) -> &Shared {
+        &self.0.shared
+    }
+
+    pub(super) fn requests(&self) -> &Requests {
+        &self.0.requests
+    }
+
+    /// The project is closed. Those who still have the link can do nothing with it from now on.
+    pub(super) fn end(&self) {
+        self.0.requests.end();
     }
 
     /// A text of the program in the user's language.
@@ -335,24 +351,38 @@ impl Access<'_> {
     }
 
     fn attached(&mut self) -> Result<&mut Attached> {
+        self.link.requests().check()?;
         let ended = |attached: &Attached| attached.game.process().has_ended();
         if self.connection().attached.as_ref().is_none_or(ended) {
             self.close();
             let process = self.link.find_game()?;
             self.connection().attach_id += 1;
-            let attached = self.link.explore(Game::new(process, self.connection().attach_id));
+            let game = Game::new(process, self.connection().attach_id);
+            let mut attached = Attached { game, quit_out: None, world: None, characters: None };
+            self.link.find_quit_out(&mut attached);
+            self.link.find_world(&mut attached);
             self.connection().attached = Some(attached);
         }
         self.connection().attached.as_mut().ok_or_else(|| AppError::internal("The link isn't attached"))
     }
 
+    /// What wasn't found when the link attached earlier is looked for again, here and in `world`: a game that had only just
+    /// started may not have had all of its code yet.
     pub(super) fn quit_out(&mut self) -> Result<(Game, Option<QuitOut>)> {
+        let (link, known) = (self.link, self.connection().attach_id);
         let attached = self.attached()?;
+        if attached.quit_out.is_none() && attached.game.attach_id() == known {
+            link.find_quit_out(attached);
+        }
         Ok((attached.game.again(), attached.quit_out))
     }
 
     pub(super) fn world(&mut self) -> Result<(Game, Option<WorldReload>)> {
+        let (link, known) = (self.link, self.connection().attach_id);
         let attached = self.attached()?;
+        if attached.world.is_none() && attached.game.attach_id() == known {
+            link.find_world(attached);
+        }
         Ok((attached.game.again(), attached.world))
     }
 
@@ -452,16 +482,17 @@ impl GameLink {
         self.text("GAMELINK_State_Not_Running", &[self.offsets().exe_name()])
     }
 
-    /// Finds the actions of the link in a game that it has just attached to.
-    fn explore(&self, game: Game) -> Attached {
-        let groups = self.offsets().for_version(game.version());
-        let quit_out = QuitOut::find(&game, &groups);
-        let world = WorldReload::find(&game, &groups);
-        self.change(|status| {
-            status.can_quit_out = quit_out.is_some();
-            status.world_reload_saves = world.map(|world| world.saves_first());
-        });
-        Attached { game, quit_out, world, characters: None }
+    /// Looks through the game's code only if the offsets have the action. The same for `find_world`.
+    fn find_quit_out(&self, attached: &mut Attached) {
+        let groups = self.offsets().for_version(attached.game.version());
+        attached.quit_out = QuitOut::find(&attached.game, &groups);
+        self.change(|status| status.can_quit_out = attached.quit_out.is_some());
+    }
+
+    fn find_world(&self, attached: &mut Attached) {
+        let groups = self.offsets().for_version(attached.game.version());
+        attached.world = WorldReload::find(&attached.game, &groups);
+        self.change(|status| status.world_reload_saves = attached.world.map(|world| world.saves_first()));
     }
 }
 

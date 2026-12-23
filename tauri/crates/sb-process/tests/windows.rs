@@ -257,6 +257,7 @@ fn reads_changes_and_runs_code_in_another_process() {
         let code = buffers.allocate(0x100, true).unwrap();
         attached.write(code, &[0xB8, 0x34, 0x12, 0, 0, 0xC3]).unwrap();
         assert_eq!(buffers.run_thread(code, Duration::from_secs(20)), ThreadOutcome::Finished(0x1234));
+        assert!(!attached.process().has_unfinished_thread());
         drop(buffers);
         assert_ne!(attached.process().region(code).unwrap().state, Region::COMMITTED, "it was freed");
 
@@ -270,7 +271,9 @@ fn reads_changes_and_runs_code_in_another_process() {
         assert_eq!(buffers.run_thread(code, Duration::from_millis(100)), ThreadOutcome::TimedOut);
         drop(buffers);
         assert_eq!(attached.read(code, 2).unwrap(), [0x48, 0xB8], "its thread is still running");
+        assert!(attached.process().has_unfinished_thread());
         attached.write(code + 0x80, &[1]).unwrap();
+        until(|| !attached.process().has_unfinished_thread());
         attached.attach_id()
     };
     assert!(program.message().starts_with("Connected to eldenring.exe (process "), "{}", program.message());

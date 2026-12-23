@@ -96,6 +96,7 @@ struct State {
     next_address: u64,
     has_ended: bool,
     open_error: Option<u32>,
+    has_unfinished_thread: bool,
     calls: Vec<ProcessCall>,
     scans: u32,
 }
@@ -113,7 +114,7 @@ pub enum ProcessCall {
     Write { address: u64, bytes: Vec<u8> },
     Allocate { address: u64, size: usize, executable: bool },
     Free { address: u64 },
-    RunThread { start: u64 },
+    RunThread { start: u64, timeout: Duration },
 }
 
 /// The program's file: where its sections are and what is in them.
@@ -256,6 +257,11 @@ impl FakeProcess {
 
     pub fn end(&self) {
         self.state.lock().has_ended = true;
+    }
+
+    /// The threads that didn't end in time have ended now.
+    pub fn finish_threads(&self) {
+        self.state.lock().has_unfinished_thread = false;
     }
 
     /// Opening it fails with this error.
@@ -409,13 +415,18 @@ impl Process for FakeProcess {
         state.calls.push(ProcessCall::Free { address });
     }
 
-    fn run_thread(&self, start: u64, _: Duration) -> ThreadOutcome {
-        self.state.lock().calls.push(ProcessCall::RunThread { start });
+    fn run_thread(&self, start: u64, timeout: Duration) -> ThreadOutcome {
+        self.state.lock().calls.push(ProcessCall::RunThread { start, timeout });
         let thread = self.thread.lock().take();
         let Some(mut thread) = thread else { return ThreadOutcome::Finished(0) };
         let outcome = thread(self, start);
         self.thread.lock().get_or_insert(thread);
+        self.state.lock().has_unfinished_thread |= outcome == ThreadOutcome::TimedOut;
         outcome
+    }
+
+    fn has_unfinished_thread(&self) -> bool {
+        self.state.lock().has_unfinished_thread
     }
 }
 

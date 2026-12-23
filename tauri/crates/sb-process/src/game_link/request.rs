@@ -1,6 +1,8 @@
+use std::sync::Arc;
 use std::time::Duration;
 
-use sb_contract::{AppError, Result};
+use parking_lot::Mutex;
+use sb_contract::{AppError, ErrorCode, Result};
 
 use super::game::Game;
 use super::link::{GameLink, Waited};
@@ -12,31 +14,84 @@ use super::link::{GameLink, Waited};
 /// be locked while one is made or dropped.
 pub(super) struct Request<'a> {
     link: &'a GameLink,
-    game: &'a Game,
-    address: u64,
-    /// What stands there when nothing is asked for.
-    none: Vec<u8>,
+    sent: Arc<Sent>,
     is_taken: bool,
 }
 
+struct Sent {
+    game: Game,
+    address: u64,
+    /// What stands there when nothing is asked for.
+    none: Vec<u8>,
+}
+
+/// The requests of a link that are in the game right now. The project's end withdraws them, also when the program ends and
+/// waits for no task. So this has a lock of its own: a search or a thread in the game holds that of the link for up to 30
+/// seconds.
+#[derive(Default)]
+pub(super) struct Requests(Mutex<Open>);
+
+#[derive(Default)]
+struct Open {
+    sent: Vec<Arc<Sent>>,
+    has_ended: bool,
+}
+
+impl Requests {
+    /// Withdraws all, and no other can be sent from now on.
+    pub(super) fn end(&self) {
+        let mut open = self.0.lock();
+        open.has_ended = true;
+        open.sent.drain(..).for_each(|sent| sent.withdraw());
+    }
+
+    /// `Cancelled` when the project is closed.
+    pub(super) fn check(&self) -> Result<()> {
+        match self.0.lock().has_ended {
+            true => Err(AppError::cancelled()),
+            false => Ok(()),
+        }
+    }
+}
+
+impl Sent {
+    fn withdraw(&self) {
+        if self.game.process().has_ended() {
+            return;
+        }
+        if let Err(error) = self.game.write(self.address, &self.none) {
+            tracing::warn!("[Game Link] A request that the game didn't take couldn't be withdrawn: {error}");
+        }
+    }
+}
+
 impl<'a> Request<'a> {
-    pub(super) fn send(link: &'a GameLink, game: &'a Game, address: u64, value: &[u8], none: &[u8]) -> Result<Self> {
+    pub(super) fn send(link: &'a GameLink, game: &Game, address: u64, value: &[u8], none: &[u8]) -> Result<Self> {
+        let sent = Arc::new(Sent { game: game.again(), address, none: none.to_vec() });
         // Before writing, so that it is withdrawn if that comes to a bad end
-        let request = Self { link, game, address, none: none.to_vec(), is_taken: false };
+        let request = Self { link, sent: sent.clone(), is_taken: false };
         {
             let _access = link.lock();
+            let mut open = link.requests().0.lock();
+            if open.has_ended {
+                return Err(AppError::cancelled());
+            }
+            open.sent.push(sent);
             game.write(address, value)?;
         }
         Ok(request)
     }
 
     pub(super) fn wait(mut self, timeout: Duration, interval: Duration) -> Result<Waited> {
-        let is_set_back = || Ok(self.game.read(self.address, self.none.len())? == self.none);
+        let Sent { game, address, none } = &*self.sent;
+        let is_set_back = || Ok(game.read(*address, none.len())? == *none);
         let waited = self.link.poll(timeout, interval, |_| {
             let answer = is_set_back();
             // Asked afterwards: reading may have failed because it ended just now
-            (!self.game.process().has_ended()).then_some(answer)
+            (!game.process().has_ended()).then_some(answer)
         })?;
+        // It may have been set back by the project's end
+        self.link.requests().check()?;
         self.is_taken = waited == Waited::Met;
         Ok(waited)
     }
@@ -44,12 +99,12 @@ impl<'a> Request<'a> {
 
 impl Drop for Request<'_> {
     fn drop(&mut self) {
-        if self.is_taken || self.game.process().has_ended() {
-            return;
-        }
         let _access = self.link.lock();
-        if let Err(error) = self.game.write(self.address, &self.none) {
-            tracing::warn!("[Game Link] A request that the game didn't take couldn't be withdrawn: {error}");
+        let mut open = self.link.requests().0.lock();
+        let Some(at) = open.sent.iter().position(|sent| Arc::ptr_eq(sent, &self.sent)) else { return };
+        let sent = open.sent.swap_remove(at);
+        if !self.is_taken {
+            sent.withdraw();
         }
     }
 }
@@ -67,6 +122,7 @@ pub(super) fn describe(link: &GameLink, game: &Game, outcome: Result<Outcome>, f
         Ok(Ok(done)) => Ok(link.text(done, &[&time()])),
         Ok(Err(why)) => refused(why),
         Err(_) if game.process().has_ended() => refused(GAME_ENDED),
+        Err(error) if error.code == ErrorCode::Cancelled => Err(error),
         Err(error) => {
             let message = link.text(failed, &[&error.message]);
             tracing::error!("[Game Link] {message}");

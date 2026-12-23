@@ -54,6 +54,9 @@ pub trait Process: Send + Sync {
 
     /// Runs the code at an address on a thread of its own and waits for it.
     fn run_thread(&self, start: u64, timeout: Duration) -> ThreadOutcome;
+
+    /// Whether one of these threads that didn't end in time is still there.
+    fn has_unfinished_thread(&self) -> bool;
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

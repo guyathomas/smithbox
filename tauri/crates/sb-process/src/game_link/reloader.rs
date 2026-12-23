@@ -1,20 +1,16 @@
+mod watch;
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::ops::Range;
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
-use std::sync::{Arc, OnceLock, Weak};
-use std::time::{Duration, Instant};
+use std::sync::{Arc, OnceLock};
 
-use notify::{EventKind, RecursiveMode, Watcher};
 use parking_lot::Mutex;
-use sb_contract::{AppError, DocId, ErrorCode, Host, Part, Project, ProjectId, Result};
-use sb_core::app_host::crash;
+use sb_contract::{DocId, Part, Project, Result};
 use sb_project::project_model::{names, FileEntry, FileKind, ProjectModel};
 
-use super::link::{emit, Activity, GameLink};
-
-/// A file is written in several steps, and a character has several files. So long after the last change it is reloaded.
-const DEBOUNCE: Duration = Duration::from_millis(300);
+use super::link::{emit, GameLink};
+use watch::Watch;
 
 /// Which characters of a project are reloaded in the running game, and whether that happens by itself when their files
 /// change (`CharacterReloaderTool.cs`). All editors that show the tool show this one, while in C# each view has a list of
@@ -26,8 +22,6 @@ impl Part for CharacterReloader {}
 
 struct Inner {
     link: GameLink,
-    host: Weak<Host>,
-    project: ProjectId,
     doc: DocId,
     characters: OnceLock<Characters>,
     choice: Mutex<Choice>,
@@ -35,6 +29,8 @@ struct Inner {
 
 /// In the order of their names. They have consecutive ids.
 pub(super) struct Characters {
+    /// The project's folder.
+    root: PathBuf,
     first: u32,
     all: Vec<Character>,
 }
@@ -78,7 +74,7 @@ impl Characters {
             })
             .collect();
         all.sort_by(|a, b| names::culture_order(&a.name, &b.name));
-        Ok(Self { first: project.ids(all.len() as u32).start, all })
+        Ok(Self { root: root.to_owned(), first: project.ids(all.len() as u32).start, all })
     }
 
     pub(super) fn ids(&self) -> Range<u32> {
@@ -111,11 +107,9 @@ fn is_same(a: &str, b: &str) -> bool {
 }
 
 impl CharacterReloader {
-    pub(super) fn new(host: &Arc<Host>, project: &Project, link: GameLink) -> Self {
+    pub(super) fn new(project: &Project, link: GameLink) -> Self {
         Self(Arc::new(Inner {
             link,
-            host: Arc::downgrade(host),
-            project: project.id,
             doc: DocId(project.new_id()),
             characters: OnceLock::new(),
             choice: Mutex::default(),
@@ -186,148 +180,20 @@ impl CharacterReloader {
     }
 }
 
-/// Turning it off isn't a failure.
-fn ended_early(error: AppError) -> Result<()> {
-    match error.code {
-        ErrorCode::Cancelled => Ok(()),
-        _ => Err(error),
-    }
-}
-
-enum Message {
-    /// The list has changed.
-    Sync,
-    File(PathBuf, Instant),
-    Stop,
-}
-
-/// The thread that watches. It ends when this is dropped, with the switch or with the project.
-struct Watch(Sender<Message>);
-
-impl Watch {
-    fn start(reloader: &CharacterReloader) -> Result<Self> {
-        let (sender, messages) = mpsc::channel();
-        let events = sender.clone();
-        let reloader = Arc::downgrade(&reloader.0);
-        let watch = Self(sender);
-        std::thread::Builder::new().name("character files".to_owned()).spawn(move || {
-            crash::guarded(|| run(&reloader, &messages, events));
-        })?;
-        watch.sync();
-        Ok(watch)
-    }
-
-    fn sync(&self) {
-        // Fails when the thread has ended because nothing can be watched, which it logged
-        let _ = self.0.send(Message::Sync);
-    }
-}
-
-impl Drop for Watch {
-    fn drop(&mut self) {
-        let _ = self.0.send(Message::Stop);
-    }
-}
-
-fn run(reloader: &Weak<Inner>, messages: &Receiver<Message>, events: Sender<Message>) {
-    let on_event = move |event: notify::Result<notify::Event>| {
-        // A failure in between, such as too many changes at once, is lost in C# too
-        let Ok(event) = event else { return };
-        if is_change(event.kind) {
-            for path in event.paths {
-                let _ = events.send(Message::File(path, Instant::now()));
-            }
-        }
-    };
-    let mut watcher = match notify::recommended_watcher(on_event) {
-        Ok(watcher) => watcher,
-        Err(error) => return log_failure(reloader, &error),
-    };
-    let mut folders = BTreeSet::new();
-    let mut pending: BTreeMap<u32, Instant> = BTreeMap::new();
-    loop {
-        let due = pending.values().min().map(|changed| *changed + DEBOUNCE);
-        let message = match due {
-            Some(due) => messages.recv_timeout(due.saturating_duration_since(Instant::now())),
-            None => messages.recv().map_err(|_| RecvTimeoutError::Disconnected),
-        };
-        // Not kept in between, or the project's end wouldn't end this
-        let Some(reloader) = reloader.upgrade().map(CharacterReloader) else { return };
-        match message {
-            Ok(Message::Stop) | Err(RecvTimeoutError::Disconnected) => return,
-            Ok(Message::Sync) => {
-                let included = reloader.included();
-                pending.retain(|id, _| included.contains(id));
-                for error in watch_folders(&mut watcher, &mut folders, &reloader.folders()) {
-                    log_failure(&Arc::downgrade(&reloader.0), &error);
-                }
-            }
-            Ok(Message::File(path, changed)) => {
-                pending.extend(reloader.owners(&path).into_iter().map(|id| (id, changed)));
-            }
-            Err(RecvTimeoutError::Timeout) => {}
-        }
-        let is_due = |changed: &Instant| changed.elapsed() >= DEBOUNCE;
-        let due: Vec<_> = pending.iter().filter(|(_, changed)| is_due(changed)).map(|(id, _)| *id).collect();
-        pending.retain(|_, changed| !is_due(changed));
-        reloader.reload(&due);
-    }
-}
-
-/// `NotifyFilters.LastWrite | Size | FileName`, without files that go. On Windows a change of anything else looks the same.
-fn is_change(kind: EventKind) -> bool {
-    use notify::event::ModifyKind;
-    match kind {
-        EventKind::Create(_) => true,
-        EventKind::Modify(kind) => !matches!(kind, ModifyKind::Metadata(_)),
-        _ => false,
-    }
-}
-
-/// Watches these folders and no others. One that isn't there is left out.
-fn watch_folders(
-    watcher: &mut notify::RecommendedWatcher,
-    watched: &mut BTreeSet<PathBuf>,
-    wanted: &BTreeSet<PathBuf>,
-) -> Vec<notify::Error> {
-    watched.retain(|folder| {
-        let stays = wanted.contains(folder);
-        if !stays {
-            // Fails when the folder is gone, and the watch with it
-            let _ = watcher.unwatch(folder);
-        }
-        stays
-    });
-    let mut errors = Vec::new();
-    for folder in wanted {
-        if !watched.contains(folder) && folder.is_dir() {
-            match watcher.watch(folder, RecursiveMode::NonRecursive) {
-                Ok(()) => drop(watched.insert(folder.clone())),
-                Err(error) => errors.push(error),
-            }
-        }
-    }
-    errors
-}
-
-fn log_failure(reloader: &Weak<Inner>, error: &notify::Error) {
-    if let Some(reloader) = reloader.upgrade() {
-        let message = reloader.link.text("COMMON_CharacterReloader_Error_Failed_Create_Watcher", &[]);
-        tracing::error!("{message}\n{error}");
-    }
-}
-
 impl CharacterReloader {
-    /// Of the included characters and their scripts.
+    /// Of the included characters and their scripts, with the folders that these are in.
     fn folders(&self) -> BTreeSet<PathBuf> {
         let Some(characters) = self.0.characters.get() else { return BTreeSet::new() };
         let included = self.included();
         let included = included.iter().filter_map(|id| characters.get(*id));
+        let in_project = |folder: &&Path| folder.starts_with(&characters.root);
         included
             .flat_map(|character| {
-                let script = character.script.as_deref().and_then(Path::parent);
-                [Some(character.folder.as_path()), script].into_iter().flatten().map(Path::to_owned)
+                [Some(character.folder.as_path()), character.script.as_deref().and_then(Path::parent)]
             })
+            .flatten()
+            .flat_map(|folder| folder.ancestors().take_while(in_project))
+            .map(Path::to_owned)
             .collect()
     }
 
@@ -336,24 +202,5 @@ impl CharacterReloader {
         let Some(characters) = self.0.characters.get() else { return Vec::new() };
         let is_owner = |id: &u32| characters.get(*id).is_some_and(|character| character.has_file(file));
         self.included().into_iter().filter(is_owner).collect()
-    }
-
-    /// Those of these characters that are still in the list, once no other tool is changing the game.
-    fn reload(&self, ids: &[u32]) {
-        let Some(characters) = self.0.characters.get().filter(|_| !ids.is_empty()) else { return };
-        let is_wanted = || match self.0.host.upgrade() {
-            Some(host) if host.is_open(self.0.project) && self.is_watching() => Ok(()),
-            _ => Err(AppError::cancelled()),
-        };
-        let link = &self.0.link;
-        let result = link.begin_when_free(Activity::ReloadingCharacters, is_wanted).and_then(|operation| {
-            let included = self.included();
-            let ids = ids.iter().filter(|id| included.contains(id));
-            let names = ids.filter_map(|id| characters.get(*id)).map(|character| character.name.as_str());
-            operation.reload_characters(names, is_wanted)
-        });
-        if let Err(error) = result.or_else(ended_early) {
-            tracing::error!(details = error.details.as_deref().unwrap_or_default(), "{error}");
-        }
     }
 }

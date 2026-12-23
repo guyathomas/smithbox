@@ -1,11 +1,12 @@
 mod common;
 
-use std::sync::Arc;
+use std::cell::Cell;
+use std::sync::{mpsc, Arc};
 use std::time::{Duration, Instant};
 
-use common::{until, FakeGame, Program, WORLD_GLOBAL};
+use common::{character_offsets, place, until, FakeGame, Program, WORLD_GLOBAL};
 use parking_lot::Mutex;
-use sb_contract::{ErrorCode, ProjectType};
+use sb_contract::{AppError, ErrorCode, ProjectType};
 use sb_process::game_link::testing::{FakeProcess, FakeProgram, ProcessCall};
 use sb_process::game_link::{Activity, ThreadOutcome};
 use serde_json::{json, Value};
@@ -67,6 +68,14 @@ fn running(game: &FakeGame) -> Arc<Mutex<Vec<String>>> {
     names
 }
 
+fn run_thread(start: u64) -> ProcessCall {
+    ProcessCall::RunThread { start, timeout: Duration::from_secs(30) }
+}
+
+fn threads(process: &FakeProcess) -> usize {
+    process.take_calls().iter().filter(|call| matches!(call, ProcessCall::RunThread { .. })).count()
+}
+
 // ---------------------------------------------------------------- The reload
 
 #[test]
@@ -87,7 +96,7 @@ fn calls_the_function_of_the_game() {
             ProcessCall::Write { address: address + 0x100, bytes: b"c\x000\x000\x000\x000\x00".to_vec() }
         );
         assert_eq!(bytes.len(), 77);
-        assert_eq!(calls[3..5], [ProcessCall::RunThread { start: address }, ProcessCall::Free { address }]);
+        assert_eq!(calls[3..5], [run_thread(address), ProcessCall::Free { address }]);
         // Nightreign's flag isn't known
         assert_eq!(bytes[8..16] == [0; 8], game_type == NR);
     }
@@ -111,10 +120,20 @@ fn puts_a_request_into_the_list_of_the_game() {
         })
         .collect();
     let [code, node] = allocated[..] else { panic!("{calls:?}") };
-    let place = |wanted: &ProcessCall| calls.iter().position(|call| call == wanted).unwrap();
-    let patch = place(&ProcessCall::Write { address: game.crash_patch, bytes: vec![0x48, 0x31, 0xD2] });
-    let thread = place(&ProcessCall::RunThread { start: code });
+    let at = |wanted: &ProcessCall| calls.iter().position(|call| call == wanted).unwrap();
+    let patch = at(&ProcessCall::Write { address: game.crash_patch, bytes: vec![0x48, 0x31, 0xD2] });
+    let thread = at(&run_thread(code));
     assert!(patch < thread, "the game would crash on a request that it takes before the patch is there");
+    let written = calls.iter().find_map(|call| match call {
+        ProcessCall::Write { address, bytes } if *address == code => Some(bytes),
+        _ => None,
+    });
+    let operand = |at: usize| written.unwrap()[at..].first_chunk().map(|bytes| i32::from_le_bytes(*bytes));
+    let offsets = character_offsets(ER);
+    let fields = [&offsets.reload_list_offset, &offsets.reload_count_offset, &offsets.reload_timer_offset];
+    assert_eq!([26, 51, 57].map(operand), fields.map(|field| field.hex()));
+    assert_eq!(written.unwrap()[12..20], FakeProgram::global(WORLD_GLOBAL).to_le_bytes());
+
     assert_eq!(calls.last(), Some(&ProcessCall::Free { address: code }));
     assert!(!game.process.has_memory(code));
     assert!(game.process.has_memory(node), "the game reads it when its timer runs out");
@@ -122,16 +141,110 @@ fn puts_a_request_into_the_list_of_the_game() {
 
 #[test]
 fn keeps_what_a_thread_that_did_not_end_may_use() {
-    for (game_type, is_done) in [(DS3, false), (ER, true)] {
+    for game_type in [DS3, ER] {
         let program = Program::new(game_type);
         let game = FakeGame::start(&program.computer, game_type, 7);
         game.process.on_thread(|_, _| ThreadOutcome::TimedOut);
         let operation = program.link().begin(Activity::ReloadingCharacters).unwrap();
-        // A queued request may be in the list all the same, so C# counts that as done
-        assert_eq!(operation.reload_characters(["c1000"], || Ok(())).is_ok(), is_done);
+        let error = operation.reload_characters(["c1000"], || Ok(())).unwrap_err();
+        assert_eq!(error.message, "Failed to reload character.");
+        assert_eq!(error.details.as_deref(), Some("The game didn't finish the request within 30 seconds"));
         let calls = game.process.take_calls();
         assert!(!calls.iter().any(|call| matches!(call, ProcessCall::Free { .. })), "{calls:?}");
     }
+}
+
+/// The threads of a suspended game would all run at once when it goes on, each changing the same list.
+#[test]
+fn starts_no_thread_beside_one_that_did_not_end() {
+    let program = Program::new(ER);
+    let game = FakeGame::start(&program.computer, ER, 7);
+    let other = FakeGame::start(&program.computer, DS3, 8);
+    let reload = |program: &Program| {
+        let operation = program.link().begin(Activity::ReloadingCharacters).unwrap();
+        operation.reload_characters(["c1000", "c1070"], || Ok(())).map_err(|error| error.details.unwrap())
+    };
+    game.process.on_thread(|_, _| ThreadOutcome::TimedOut);
+    assert!(reload(&program).is_err());
+    assert_eq!(threads(&game.process), 1, "the second one isn't asked for");
+
+    let unfinished = "The game hasn't finished an earlier request yet";
+    assert_eq!(reload(&program).unwrap_err(), unfinished);
+    assert_eq!(reload(&program.another(ER)).unwrap_err(), unfinished);
+    assert_eq!(game.process.take_calls(), []);
+    assert_eq!(reload(&program.another(DS3)), Ok(()));
+    assert_eq!(threads(&other.process), 2);
+
+    game.process.on_thread(|_, _| ThreadOutcome::Finished(0));
+    game.process.finish_threads();
+    assert_eq!(reload(&program), Ok(()));
+    assert_eq!(threads(&game.process), 2);
+}
+
+/// Each has a connection of its own, but the game has one list.
+#[test]
+fn two_projects_of_a_game_do_not_reload_at_the_same_time() {
+    let first = Program::new(ER);
+    let second = first.another(ER);
+    let game = FakeGame::start(&first.computer, ER, 7);
+    let (go, wait) = mpsc::channel::<()>();
+    let (started, has_started) = mpsc::channel();
+    game.process.on_thread(move |_, _| {
+        started.send(()).unwrap();
+        let _ = wait.recv();
+        ThreadOutcome::Finished(0)
+    });
+    let link = first.link();
+    let running = std::thread::spawn(move || {
+        link.begin(Activity::ReloadingCharacters).unwrap().reload_characters(["c1000"], || Ok(()))
+    });
+    has_started.recv().unwrap();
+
+    let link = second.link();
+    let operation = link.begin(Activity::ReloadingCharacters).unwrap();
+    let asked = Cell::new(0);
+    let stopped = operation.reload_characters(["c1070"], || {
+        // Its own connection stays free
+        drop(link.lock());
+        asked.set(asked.get() + 1);
+        if asked.get() < 3 {
+            Ok(())
+        } else {
+            Err(AppError::cancelled())
+        }
+    });
+    assert_eq!(stopped.unwrap_err().code, ErrorCode::Cancelled);
+    assert_eq!(threads(&game.process), 1);
+    drop(go);
+    running.join().unwrap().unwrap();
+    operation.reload_characters(["c1070"], || Ok(())).unwrap();
+}
+
+#[test]
+fn stops_between_two_characters() {
+    let program = Program::new(DS3);
+    let game = FakeGame::start(&program.computer, DS3, 7);
+    let names = running(&game);
+    let operation = program.link().begin(Activity::ReloadingCharacters).unwrap();
+    let check = || if names.lock().len() < 2 { Ok(()) } else { Err(AppError::cancelled()) };
+    let stopped = operation.reload_characters(["c0000", "c1000", "c1070"], check);
+    assert_eq!(stopped.unwrap_err().code, ErrorCode::Cancelled);
+    assert_eq!(*names.lock(), ["c0000", "c1000"]);
+}
+
+/// Only the player's own character may stay as it is then.
+#[test]
+fn reloads_without_the_flag_for_the_player() {
+    let program = Program::new(DS3);
+    let game = FakeGame::start(&program.computer, DS3, 7);
+    game.process.poke(place(&game, character_offsets(DS3).player_reload_flag_aob.as_str()), &[0x90]);
+    let names = running(&game);
+    let operation = program.link().begin(Activity::ReloadingCharacters).unwrap();
+    operation.reload_characters(["c1000"], || Ok(())).unwrap();
+    assert_eq!(*names.lock(), ["c1000"]);
+    let calls = game.process.take_calls();
+    let ProcessCall::Write { bytes, .. } = &calls[2] else { panic!("{calls:?}") };
+    assert_eq!(bytes[8..16], [0; 8]);
 }
 
 #[test]
@@ -348,6 +461,146 @@ fn reloads_a_character_when_its_files_change() {
     settle();
     assert_eq!(names.lock().len(), 4);
     assert_eq!(reloader(&program)["watches"], false);
+}
+
+// Each of these waits for the system in a test of its own, as they run side by side.
+
+const C1000: [&str; 2] = ["chr/c1000.chrbnd.dcx", "chr/c1000.anibnd.dcx"];
+const C1070: &str = "chr/c1070.chrbnd.dcx";
+
+/// A project whose files are watched.
+fn watching(files: &[&str], characters: &[&str]) -> (Program, FakeGame) {
+    let program = Program::with_files(DS3, files);
+    let game = FakeGame::start(&program.computer, DS3, 7);
+    include(&program, characters);
+    program.call("game-link/watch-characters", json!(true)).unwrap();
+    std::thread::sleep(Duration::from_millis(400));
+    (program, game)
+}
+
+fn change(program: &Program, file: &str) {
+    program.folder.put(&format!("project/{file}"), "changed");
+}
+
+/// Writes the files of c1000 all this time, so that it is never due.
+fn keep_writing(program: &Program, time: u64) {
+    let start = Instant::now();
+    while start.elapsed() < Duration::from_millis(time) {
+        C1000.iter().for_each(|file| change(program, file));
+        std::thread::sleep(Duration::from_millis(20));
+    }
+}
+
+#[test]
+fn changes_during_a_reload_are_one_more_reload_after_the_last() {
+    let (program, game) = watching(&C1000, &["c1000"]);
+    let names = Arc::new(Mutex::new(Vec::new()));
+    let (go, wait) = mpsc::channel::<()>();
+    let started = names.clone();
+    game.process.on_thread(move |_, start| {
+        started.lock().push(start);
+        let _ = wait.recv();
+        ThreadOutcome::Finished(0)
+    });
+    change(&program, C1000[0]);
+    until(|| names.lock().len() == 1);
+    keep_writing(&program, 500);
+    drop(go);
+    keep_writing(&program, 500);
+    assert_eq!(names.lock().len(), 1, "while its files were being written");
+    until(|| names.lock().len() == 2);
+    std::thread::sleep(Duration::from_millis(500));
+    assert_eq!(names.lock().len(), 2);
+}
+
+#[test]
+fn a_character_is_not_reloaded_while_its_files_are_written_after_the_game_was_busy() {
+    let (program, game) = watching(&C1000, &["c1000"]);
+    let names = running(&game);
+    let operation = program.link().begin(Activity::Sending).unwrap();
+    change(&program, C1000[0]);
+    std::thread::sleep(Duration::from_millis(400));
+    keep_writing(&program, 200);
+    drop(operation);
+    keep_writing(&program, 700);
+    assert_eq!(*names.lock(), [""; 0]);
+    until(|| !names.lock().is_empty());
+    std::thread::sleep(Duration::from_millis(500));
+    assert_eq!(*names.lock(), ["c1000"]);
+}
+
+/// Of c1000 and c1070, which change while the game is busy, before `change`.
+fn reloaded_after(change_project: fn(&Program)) -> Vec<String> {
+    let (program, game) = watching(&[C1000[0], C1070], &["c1000", "c1070"]);
+    let names = running(&game);
+    let operation = program.link().begin(Activity::Sending).unwrap();
+    change(&program, C1000[0]);
+    change(&program, C1070);
+    std::thread::sleep(Duration::from_millis(400));
+    change_project(&program);
+    drop(operation);
+    std::thread::sleep(Duration::from_millis(700));
+    let names = names.lock().clone();
+    names
+}
+
+#[test]
+fn reloads_what_changed_while_the_game_was_busy() {
+    assert_eq!(reloaded_after(|_| {}), ["c1000", "c1070"]);
+}
+
+#[test]
+fn a_character_that_leaves_the_list_is_not_reloaded_any_more() {
+    let remove = |program: &Program| {
+        let (id, _) = rows(program, "c1000", true)[0];
+        program.call("game-link/include-characters", json!({ "characters": [id], "included": false })).unwrap();
+    };
+    assert_eq!(reloaded_after(remove), ["c1070"]);
+}
+
+#[test]
+fn nothing_is_reloaded_after_the_switch_went_off() {
+    let turn_off = |program: &Program| drop(program.call("game-link/watch-characters", json!(false)).unwrap());
+    assert_eq!(reloaded_after(turn_off), [""; 0]);
+}
+
+#[test]
+fn nothing_is_reloaded_after_the_project_was_closed() {
+    let close = |program: &Program| program.host.close_project(program.id, |_| Ok(())).unwrap();
+    assert_eq!(reloaded_after(close), [""; 0]);
+}
+
+/// Such as by a tool that writes all of its output anew. C# doesn't see the new folder.
+#[test]
+fn watches_a_folder_that_is_made_later() {
+    let (program, game) = watching(&["msg/x.txt"], &["c1000"]);
+    let names = running(&game);
+    change(&program, C1000[0]);
+    until(|| names.lock().len() == 1);
+    std::thread::sleep(Duration::from_millis(400));
+
+    let folder = program.folder.path().join("project/chr");
+    let mut count = 1;
+    // Under Wine a watched folder is only deleted when its watch ends, and nothing tells of it. Windows does
+    let is_wine = std::env::var_os("WINEUSERNAME").is_some();
+    for is_deleted in [true, false].into_iter().skip(usize::from(is_wine)) {
+        match is_deleted {
+            true => std::fs::remove_dir_all(&folder).unwrap(),
+            false => std::fs::rename(&folder, folder.with_file_name("old")).unwrap(),
+        }
+        until(|| std::fs::create_dir(&folder).is_ok());
+        // The first may be there before the folder is watched
+        for file in C1000 {
+            change(&program, file);
+            count += 1;
+            until(|| names.lock().len() == count);
+            std::thread::sleep(Duration::from_millis(500));
+            assert_eq!(names.lock().len(), count);
+        }
+    }
+    program.folder.put("project/old/c1000.chrbnd.dcx", "changed");
+    std::thread::sleep(Duration::from_millis(500));
+    assert_eq!(names.lock().len(), count);
 }
 
 /// The project's copy of a character's Havok script counts, too.

@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
+use parking_lot::Mutex;
 use windows::core::{Owned, HSTRING, PWSTR};
 use windows::Win32::Foundation::{HANDLE, HMODULE, WAIT_OBJECT_0};
 use windows::Win32::Storage::FileSystem::{
@@ -66,7 +67,14 @@ impl Processes for WindowsProcesses {
         let module = module_of(*handle)?;
         let exe_name = file.file_name().unwrap_or_default().to_string_lossy().into_owned();
         let version = version_of(&file).unwrap_or_else(|| "0.0.0.0".to_owned());
-        Ok(Arc::new(OpenedProcess { handle: Opened(handle), id, exe_name, version, module }))
+        Ok(Arc::new(OpenedProcess {
+            handle: Opened(handle),
+            id,
+            exe_name,
+            version,
+            module,
+            unfinished: Mutex::default(),
+        }))
     }
 }
 
@@ -76,11 +84,13 @@ struct OpenedProcess {
     exe_name: String,
     version: String,
     module: Module,
+    /// Threads that didn't end in time.
+    unfinished: Mutex<Vec<Opened>>,
 }
 
 struct Opened(Owned<HANDLE>);
 
-// SAFETY: A handle to a process is a number that is valid on every thread, and Windows orders the calls that use it.
+// SAFETY: A handle to a process or a thread is a number that is valid on every thread, and Windows orders the calls that use it.
 unsafe impl Send for Opened {}
 // SAFETY: As above. Nothing here changes the number.
 unsafe impl Sync for Opened {}
@@ -187,12 +197,20 @@ impl Process for OpenedProcess {
         let timeout = u32::try_from(timeout.as_millis()).unwrap_or(u32::MAX).min(u32::MAX - 1);
         // SAFETY: The handle is open and may be waited for.
         if unsafe { WaitForSingleObject(*thread, timeout) } != WAIT_OBJECT_0 {
+            self.unfinished.lock().push(Opened(thread));
             return ThreadOutcome::TimedOut;
         }
         let mut code = 0;
         // SAFETY: The handle is open, and `code` takes the number.
         let _ = unsafe { GetExitCodeThread(*thread, &mut code) };
         ThreadOutcome::Finished(code)
+    }
+
+    fn has_unfinished_thread(&self) -> bool {
+        let mut unfinished = self.unfinished.lock();
+        // SAFETY: The handles are open and may be waited for.
+        unfinished.retain(|thread| unsafe { WaitForSingleObject(*thread.0, 0) } != WAIT_OBJECT_0);
+        !unfinished.is_empty()
     }
 }
 
