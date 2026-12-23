@@ -82,8 +82,12 @@ fn finds_nodes_and_dummies() {
     // Two nodes are called Pelvis, and several dummies share an ID
     assert_eq!(rig.find_node("Pelvis"), Some(1));
     assert_eq!(rig.find_node("pelvis"), None);
-    assert_eq!(rig.dummies[5].reference_id, rig.dummies[3].reference_id);
-    assert!(std::ptr::eq(rig.find_dummy(rig.dummies[5].reference_id).unwrap(), &rig.dummies[3]));
+    let ids: Vec<_> = rig.dummies.iter().map(|dummy| dummy.reference_id).collect();
+    let (first, last) = (0..ids.len())
+        .map(|first| (first, ids.iter().rposition(|&id| id == ids[first]).unwrap()))
+        .find(|(first, last)| first < last)
+        .unwrap();
+    assert!(std::ptr::eq(rig.find_dummy(ids[last]).unwrap(), &rig.dummies[first]));
     assert_eq!(rig.find_dummy(99), None);
     assert_eq!(ModelRig::default().find_node(""), None);
 }

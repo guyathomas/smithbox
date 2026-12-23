@@ -769,18 +769,22 @@ internal static class Models
     {
         // Each has a parent that comes before it in a random order, which needn't be that of the file
         var order = Enumerable.Range(0, NodeNames.Length).OrderBy(_ => numbers.Next()).ToArray();
+        // None is near 0, where the inverse makes the rounding of the sines much larger
+        float Scale() => numbers.Pick(-1, 1) * (0.5f + MathF.Abs(numbers.Float(1.5f)));
         var nodes = NodeNames.Select(name => new FLVER.Node
         {
             Name = name, ParentIndex = -1, FirstChildIndex = -1, NextSiblingIndex = -1, PreviousSiblingIndex = -1, Translation = numbers.Vector(2),
-            Rotation = numbers.Vector(4), Scale = numbers.OneIn(4) ? numbers.Vector(2) : Vector3.One
+            Rotation = numbers.Vector(4), Scale = numbers.OneIn(4) ? new Vector3(Scale(), Scale(), Scale()) : Vector3.One
         }).ToList();
         for (var i = 1; i < order.Length; i++)
         {
             if (!numbers.OneIn(5)) nodes[order[i]].ParentIndex = (short)order[numbers.Next(i)];
         }
 
-        // Can't be inverted
+        // Can't be inverted, nor can what is below it. If it were turned, rounding would decide whether they can, which depends on the sines
         nodes[7].Scale = new Vector3(1, 0, 1);
+        nodes[7].Rotation = Vector3.Zero;
+        nodes[7].ParentIndex = -1;
         return nodes;
     }
 

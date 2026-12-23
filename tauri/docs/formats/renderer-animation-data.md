@@ -13,7 +13,7 @@ drawn. Module `animation_data` of the crate `sb-resources`. No GPU, no commands.
 | `AnimationPackage.cs` | `AnimationPackage`, `GameBinder` and the functions for names and IDs |
 | `ModelRig.cs`, all types | the same names; `Model` is the FLVER of a binder |
 | `SibcamData.cs` | `Sibcam` |
-| `GetRigidVertexNode`, `ComputeLocalTransform`, `GetBoneWorldMatrix` | `rigid_vertex_node`, `node_local_transform`, `RigNode::reference_world` |
+| `GetRigidVertexNode`, `ComputeLocalTransform`, `GetBoneWorldMatrix` | `rigid_vertex_node`, `Node::compute_local_transform` of `sb-assets`, `RigNode::reference_world` |
 
 ## API
 
@@ -22,6 +22,10 @@ drawn. Module `animation_data` of the crate `sb-resources`. No GPU, no commands.
 AnimationPackage::load(files, game, &options, &AnimatedModel { kind, name, container, animation_source })? -> Option<..>
 package.{skeleton, retarget_skeleton, source_model, animations}(), .find_animation(id) -> Option<usize>
 package.clip(index) -> Option<Arc<Clip>>, .file(index)?, .compendium(index)   // the last two to edit the clip's file
+
+// Any binder. The anibnd inside that of an asset (C#'s ReadNestedAnibnd), and whether it has clips (ListsAnimations).
+let binder = GameBinder::open(game, data, &options)?;
+binder.nested_anibnd(model) -> Option<&BinderFileHeader>, .has_animations(game), .read_file(file)?
 
 // Single Havok files. Err(ReadError::UnsupportedVersion | Failed), Ok(None) if the file has no such thing.
 let reader = AnimationReader::new(game, options)?;
@@ -68,17 +72,18 @@ low: the test characters of Demon's Souls have Havok 4 clips. *Damaged* is logge
 
 ## Deliberate differences
 
-- Files with the same ID, and keys of a camera on the same frame, stay in their order. .NET's sort mixes them up beyond 16.
-- Limits, each with an error: a scene may decode one animation again and again up to 256 MB, and a rumble camera has at most as many
-  keys as would fit into its file. World matrices of nodes more than 256 levels deep are rounded differently.
+- Files with the same ID, and keys of a camera on the same frame, stay in their order. .NET's sort can swap them if there are 3 or
+  more than 16 in all.
+- Limits, each with an error: the clips of a scene may take 1 GB in all, which is estimated before any is decoded, and a rumble camera
+  has at most as many keys as would fit into its file. World matrices of nodes more than 256 levels deep are rounded differently.
 - What `sb-havok` and `sb-containers` refuse in damaged files, the C# reads now and then.
 
 ## Verified
 
 - Bit for bit against the C# in the fixtures: clips of every kind for nine SDKs, with and without bindings; root motions; models of six
-  FLVER versions with every kind of skin; 42 poses with layers of every kind; 19 packages of six games with what they log; cameras.
-- The same once with 1,500 random clips, 150 models, 3,600 poses, 400 root motions and 600 cameras: no difference. Of 19,300 readings of
-  damaged files and packages, all that both sides read gave the same numbers, but for the differences above.
+  FLVER versions with every kind of skin; 60 poses with layers of every kind, some with weights and frames that aren't finite; 20
+  packages of six games with what they log; cameras.
+- The same once with many more, random and damaged ones. See `renderer-animation-data-check.md`.
 - Speed for 150 bones, best of 400 runs in release builds:
 
 | | C# | Rust |
