@@ -118,7 +118,7 @@ impl Action for ResetToVanilla {
         doc.insert(rows.collect())?;
         doc.reorder(&self.order)?;
         self.old_order = old_order;
-        ParamViews::deselect(project, &self.removed);
+        ParamViews::deselect(project, &self.removed_rows);
         Ok(self.changes())
     }
 
@@ -128,7 +128,7 @@ impl Action for ResetToVanilla {
             return Err(AppError::conflict("The rows aren't those it left"));
         }
         let restored: Vec<_> = self.restored.iter().map(|(uid, _)| *uid).collect();
-        doc.remove(&restored)?;
+        let gone = doc.remove(&restored)?;
         for (row, put) in &mut self.changed {
             *put = swap(&mut doc, *row, put)?;
         }
@@ -136,7 +136,7 @@ impl Action for ResetToVanilla {
         let rows = std::mem::take(&mut self.removed_rows).into_iter().enumerate();
         doc.insert(rows.map(|(at, (_, uid, row))| (first + at, uid, row)).collect())?;
         doc.reorder(&self.old_order)?;
-        ParamViews::deselect(project, &restored);
+        ParamViews::deselect(project, &gone);
         Ok(self.changes())
     }
 

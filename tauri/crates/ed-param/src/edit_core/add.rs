@@ -342,7 +342,7 @@ impl Action for InsertRows {
         // Unless the user selected something else since
         let view = ParamViews::showing(project, self.view, self.doc);
         let view = view.filter(|(_, shown)| selection(shown) == all).map(|(view, _)| view);
-        ParamViews::deselect(project, &uids);
+        ParamViews::deselect(project, &done.added);
         let view = view.filter(|_| !self.before.is_empty());
         let reveal = view.map(|view| Reveal { editor: "param", view, objects: self.before.clone() });
         Ok(Changes { docs: vec![self.doc], ids: ChangedIds::These(all), reveal })

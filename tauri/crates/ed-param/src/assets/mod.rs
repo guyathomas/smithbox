@@ -85,6 +85,8 @@ pub struct ParamAssets {
     pub table_params: IndexSet<String>,
     /// The names of those groups, by param and ID, in the language `ParamEditor_Import_Language`.
     pub table_names: IndexMap<String, IndexMap<i32, String>>,
+    /// What that setting was when they were read.
+    pub table_names_language: String,
     /// By the version of the game's program.
     pub reloader_offsets: IndexMap<String, ReloaderOffsets>,
 }
@@ -239,6 +241,7 @@ impl ParamAssets {
             }),
             table_params: load_table_params(loader),
             table_names: load_table_names(loader, &s.ParamEditor_Import_Language),
+            table_names_language: s.ParamEditor_Import_Language.clone(),
             reloader_offsets: first_by(loader.read_both(RELOADER, None, false, false), |entry: &ReloaderOffsets| {
                 entry.exe_version.clone()
             }),

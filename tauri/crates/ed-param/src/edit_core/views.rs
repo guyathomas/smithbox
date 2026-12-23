@@ -3,6 +3,7 @@ use std::collections::{HashMap, HashSet};
 use sb_contract::event::{ViewChange, ViewChanged};
 use sb_contract::list::SelectMode;
 use sb_contract::{AppError, DocId, Event, Part, Project, Result};
+use sb_params::DetachedRow;
 
 use crate::bank::ParamBanks;
 
@@ -33,12 +34,15 @@ pub struct ParamView {
     states: HashMap<DocId, State>,
     /// Where Back leads, the last one at the end.
     past: Vec<(DocId, Option<u32>)>,
+    table_search: String,
     changed: Changed,
 }
 
 #[derive(Debug, Clone, Default)]
 struct State {
     active: Option<u32>,
+    /// The ID that the active row had when it was removed.
+    removed_id: Option<i32>,
     /// In the order they were selected.
     rows: Vec<u32>,
     selected: HashSet<u32>,
@@ -61,15 +65,16 @@ impl State {
         self.rows.extend(rows.iter().copied().filter(|row| self.selected.insert(*row)));
     }
 
-    fn remove(&mut self, rows: &HashSet<u32>) -> bool {
+    /// `ids` has the rows that were removed, with their IDs.
+    fn remove(&mut self, ids: &HashMap<u32, i32>) -> bool {
         let before = self.rows.len();
-        self.rows.retain(|row| !rows.contains(row));
-        self.selected.retain(|row| !rows.contains(row));
-        let was_active = self.active.is_some_and(|row| rows.contains(&row));
-        if was_active {
-            self.active = None;
+        self.rows.retain(|row| !ids.contains_key(row));
+        self.selected.retain(|row| !ids.contains_key(row));
+        let removed_id = self.active.and_then(|row| ids.get(&row)).copied();
+        if removed_id.is_some() {
+            (self.active, self.removed_id) = (None, removed_id);
         }
-        was_active || self.rows.len() != before
+        removed_id.is_some() || self.rows.len() != before
     }
 
     fn clear(&mut self) {
@@ -78,7 +83,7 @@ impl State {
     }
 
     fn set_active(&mut self, row: Option<u32>) {
-        self.active = row;
+        (self.active, self.removed_id) = (row, None);
         self.clear();
         self.add(row.as_slice());
     }
@@ -117,6 +122,11 @@ impl ParamView {
         self.state()?.active
     }
 
+    /// The ID of the row that was active until it was removed. `None` when another was chosen since, or none.
+    pub fn removed_id(&self) -> Option<i32> {
+        self.state()?.removed_id.filter(|_| self.active_row().is_none())
+    }
+
     /// The row to compare the active one with. It can have been deleted since.
     pub fn compare_row(&self) -> Option<u32> {
         self.state()?.compare_row
@@ -133,6 +143,11 @@ impl ParamView {
 
     pub fn field_search(&self) -> &str {
         self.state().map_or("", |state| &state.field_search)
+    }
+
+    /// What is searched for among the groups of table params. It stays when another param is shown.
+    pub fn table_search(&self) -> &str {
+        &self.table_search
     }
 
     pub fn can_go_back(&self) -> bool {
@@ -261,6 +276,11 @@ impl ParamView {
         }
     }
 
+    pub fn set_table_search(&mut self, text: impl Into<String>) {
+        self.table_search = text.into();
+        self.changed.filter = true;
+    }
+
     /// Goes back to the row or param before. A stay param only makes room for the param behind it. `exists` says whether
     /// a row wasn't deleted meanwhile.
     pub fn back(&mut self, exists: impl Fn(u32) -> bool) {
@@ -346,16 +366,17 @@ impl ParamViews {
         Ok(())
     }
 
-    /// Rows that were removed can't stay selected, whatever view has them. Actions that remove rows call it.
-    pub fn deselect(project: &mut Project, rows: &[u32]) {
-        let rows: HashSet<_> = rows.iter().copied().collect();
+    /// Rows that were removed can't stay selected, whatever view has them. Actions that remove rows call it with what
+    /// [`DocEdit::remove`](crate::bank::DocEdit::remove) returned.
+    pub fn deselect(project: &mut Project, removed: &[(usize, u32, DetachedRow)]) {
+        let ids: HashMap<_, _> = removed.iter().map(|(_, row, data)| (*row, data.id)).collect();
         let Ok(views) = project.parts.get_mut::<Self>() else { return };
         let mut changed = Vec::new();
         for (number, view) in (0..).zip(&mut views.views) {
             let Some(view) = view else { continue };
             let shown = view.param;
             for (doc, state) in &mut view.states {
-                if state.remove(&rows) && Some(*doc) == shown {
+                if state.remove(&ids) && Some(*doc) == shown {
                     changed.push(number);
                 }
             }
