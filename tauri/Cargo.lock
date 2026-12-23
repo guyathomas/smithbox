@@ -650,7 +650,10 @@ dependencies = [
 name = "sb-fbx"
 version = "3.0.0"
 dependencies = [
+ "flate2",
+ "indexmap",
  "sb-io",
+ "serde",
  "serde_json",
 ]
 
