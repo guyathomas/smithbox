@@ -6,10 +6,9 @@ use sb_io::numerics::Matrix4x4;
 use sb_io::{Vector2, Vector3, Vector4};
 use serde_json::{json, Value};
 
-const TOLERANCE: f64 = 1e-4;
-/// A trail point holds the direction of a step that can be as short as 0.001, so the rounding of its
-/// two ends is large beside it.
-const TRAVEL_TOLERANCE: f64 = 1e-3;
+const TOLERANCE: f64 = 2e-5;
+/// A total has more digits.
+const TOTAL_TOLERANCE: f64 = 2e-6;
 
 const EYE: Vector3 = Vector3::new(1.5, 2.0, -6.0);
 const FORWARD: Vector3 = Vector3::new(0.1, -0.2, 1.0);
@@ -91,7 +90,7 @@ impl Rows {
     }
 
     /// Short rows are a list of the count, the seeds, the sum of all numbers and how many of them are odd.
-    fn differences(&self, kind: &str, expected: &Value) -> Vec<String> {
+    fn differences(&self, expected: &Value) -> Vec<String> {
         let expected = &match expected.as_array() {
             Some(short) => json!({ "n": short[0], "x": short[1], "total": short[2], "odd": short.get(3) }),
             None => expected.clone(),
@@ -113,9 +112,7 @@ impl Rows {
             assert_eq!(expected.len(), actual.len(), "{name}");
             for (i, (expected, (&actual, &size))) in expected.iter().zip(actual.iter().zip(sizes)).enumerate() {
                 let expected = number(expected);
-                let is_travel = kind == "trail" && (6..9).contains(&i);
-                let tolerance = if is_travel { TRAVEL_TOLERANCE } else { TOLERANCE };
-                if !is_close(expected, actual, size, tolerance) {
+                if !is_close(expected, actual, size, TOLERANCE) {
                     differences.push(format!("{name}[{i}]: {expected} expected, but {actual} (size {size})"));
                 }
             }
@@ -125,7 +122,7 @@ impl Rows {
         compare("sum", &self.sum, &self.size);
         if let Some(total) = expected.get("total").map(number) {
             let (actual, size) = (self.sum.iter().sum(), self.size.iter().sum());
-            if !is_close(total, actual, size, TOLERANCE) {
+            if !is_close(total, actual, size, TOTAL_TOLERANCE) {
                 differences.push(format!("total {total} expected, but {actual} (size {size})"));
             }
         }
@@ -282,7 +279,7 @@ impl Snapshot {
         for name in &names {
             match self.kinds.iter().find(|(kind, _)| kind == name) {
                 Some((_, rows)) => {
-                    differences.extend(rows.differences(name, &expected[*name]).iter().map(|d| format!("{name}: {d}")))
+                    differences.extend(rows.differences(&expected[*name]).iter().map(|d| format!("{name}: {d}")))
                 }
                 None => differences.push(format!("no {name}")),
             }

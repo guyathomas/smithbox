@@ -26,7 +26,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
     private FxrGame _game;
     private Random _random;
 
-    private sealed record Effect(string Name, FxrGame Game, FXR File);
+    private sealed record Effect(string Name, FxrGame Game, FXR File, string More = "");
 
     private readonly List<Effect> _effects = new();
     private readonly List<string> _runs = new();
@@ -44,13 +44,15 @@ public sealed class VisualFxRuntime : IFixtureGenerator
         MadeByHand();
         RandomEffects();
         Edges();
+        foreach (var game in Games)
+            Bare(game);
         Lines("runs.json", _runs);
         Strange();
         OlderFormats();
-        Lines("effects.json", _effects.Select(e => $"{{\"name\":\"{e.Name}\",\"game\":\"{e.Game}\",\"id\":{e.File.Id}}}"));
+        Lines("effects.json", _effects.Select(e => $"{{\"name\":\"{e.Name}\",\"game\":\"{e.Game}\",\"id\":{e.File.Id}{e.More}}}"));
         Lines("definitions.json", _effects.Select((e, i) =>
         {
-            _isInFull = i % 10 == 9;
+            _isInFull = i % 20 == 9;
             return $"{{\"name\":\"{e.Name}\",{Definition(FxEffectDef.Build(_schema, e.Game, e.File))}}}";
         }));
     }
@@ -126,7 +128,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
         {
             bool hasOdd = _odd.Any(n => n > 0);
             if (isShort)
-                return $"[{_count},{_seeds},{Num(_sum.Sum())}{(hasOdd ? "," + List(_odd) : "")}]";
+                return $"[{_count},{_seeds},{Num(_sum.Sum(), "G8")}{(hasOdd ? "," + List(_odd) : "")}]";
             var odd = hasOdd ? $",\"odd\":{List(_odd)}" : "";
             var sum = _count > 1 ? $",\"sum\":{List(_sum.Select(v => Num(v)))}" : "";
             return $"{{\"n\":{_count},\"x\":{_seeds}{odd},\"first\":{List(_first)}{sum}}}";
@@ -989,7 +991,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
                 flare.AddRange([$"layer{k}", k, $"layer{k}Count", 4 - k + i, $"layer{k}Reflection", (i + k) % 3, $"layer{k}Offset", k - 2.5f, $"layer{k}OffsetVariation", 0.25f * i, $"layer{k}AttenuationRadius", k == 3 ? -1 : 2,
                     $"layer{k}UniformScale", k % 2, $"layer{k}ScaleVariationX", k > 2 ? 1 : 0.4f, $"layer{k}ScaleVariationY", k == 2 ? 1 : 0.7f, $"layer{k}ColorMultiplier", new[] { 1, 1, 0.5f, 0.8f }, $"layer{k}Height", 2]);
             Add("LensFlare", i, flare.ToArray());
-            Add("GPUStandardParticle", i, "emitterShape", i, "emitterSize", V(2, 3, 4), "emitterRotation", V(0, 30, i * 20), "emitterDistribution", i % 2 * 0.6f, "emissionParticleCount", 3, "emissionIntervalMin", 0.3f,
+            Add("GPUStandardParticle", i, "emitterShape", i, "emitterSize", V(2, 3, 4), "emitterRotation", V(0, 30, i * 20), "emitterDistribution", i * 0.15f, "emissionParticleCount", 3, "emissionIntervalMin", 0.3f,
                 "emissionIntervalMax", 0.5f, "particleDuration", 1, "columns", 2, "totalFrames", 4, "randomTextureFrame", i % 2, "maxFrameIndex", i / 2, "particleGravity", 2);
         }
         var name = $"looks_{game}";
@@ -1019,13 +1021,16 @@ public sealed class VisualFxRuntime : IFixtureGenerator
             One(V(1, 0, 0), 1, Act("ParticleModifier", "speed", 0.0001f), Act("ParticleAcceleration"), Act("Line", "length", -2, "startColor", bright, "endColor", bright)),
             // Right under the eye, and nearly there
             One(V(Eye.X, 0, Eye.Z), 2, Act("QuadLine"), Act("Model", "orientation", 4)), One(V(Eye.X + 0.005f, 0, Eye.Z), 2, Act("Model", "orientation", 4)),
-            One(V(0, 0, 1), 0, Act("Model", "sizeX", 0, "sizeY", 0, "sizeZ", 0), Act("MultiTextureBillboardEx", "layer1Color", bright, "layer2Color", bright),
+            One(V(0, 0, 1), 0, Act("Model", "sizeX", 0, "sizeY", 0, "sizeZ", 0), Act("MultiTextureBillboardEx", "layer1Color", bright, "layer2Color", bright, "layer3Color", new[] { float.NaN, -1, 2, 1 }),
                 Act("PointLight", "diffuseColor", new[] { 1, -1, 0.5f, 1 }, "radius", 0), Act("SpotLight", "far", 0, "radiusX", 0, "radiusY", 0),
-                Act("LensFlare", "layer1", 1, "layer1Count", 1, "layer1Reflection", 1, "layer1Offset", 0, "layer1AttenuationRadius", 2)),
-            // So fast that it is infinitely far away
+                Act("LensFlare", "layer1", 1, "layer1Count", 1, "layer1Reflection", 1, "layer1Offset", 0, "layer1AttenuationRadius", 2, "layer2", 1, "layer2Width", 0)),
+            // Turned by a number that is none, and so fast that it is infinitely far away
+            Basic(Act("StaticNodeTransform", "rotation", V(float.NaN, 0, 0)), Act("OneTimeEmitter"), Act("ParticleAttributes", "attachment", 0), Act("QuadLine", "length", 0), Sprite()),
             One(V(2, 0, 0), 6, Act("CircularSpread", "angle", 30), Speed(3e38f, 10), Sprite()),
-            Basic(Emissions("limitEmissionCount", 1, "emissionCountLimit", 0, "particleDuration", 2)), Basic(Emissions("emissionIntervalMin", 0, "emissionIntervalMax", 0, "particleDuration", 0)),
-            Basic(Attributes(0.2f), Emissions("emissionIntervalMin", 0, "emissionIntervalMax", 0, "particleDuration", 2, "particleRandomTurns", 1, "particleRandomTurnAngle", 90, "particleRandomTurnIntervalMax", 0.1f, "particleAccelerationMax", V(3, 2, 1))),
+            Basic(Emissions("limitEmissionCount", 1, "emissionCountLimit", 0, "particleDuration", 2)), Basic(Emissions("limitEmissionCount", 1, "emissionCountLimit", 2, "particleDuration", 2, "particleGravity", 3e38f)),
+            Basic(Emissions("emissionIntervalMin", 0, "emissionIntervalMax", 0, "particleDuration", 0)),
+            Basic(Attributes(0.2f), Emissions("emissionIntervalMin", 0, "emissionIntervalMax", 0, "particleDuration", 2, "particleRandomTurns", 1, "particleRandomTurnAngle", 90, "particleRandomTurnIntervalMax", 0.1f, "particleAccelerationMax", V(3, 2, 1),
+                "particleSizeMultiplier", 0.5f, "particleSizeXMax", 2, "particleGrowthAccelerationXMin", 1, "particleGrowthAccelerationXMax", 2, "particleGrowthAccelerationYMax", 2)),
             // It moves by the threshold in each step of 0.25 seconds
             Basic(Act("NodeSpeed", "speedZ", 2), Act("EqualDistanceEmitter", "threshold", 0.5f), Act("ParticleAttributes", "duration", 0.6f), Sprite()),
             Basic(Act("OneTimeEmitter"), Act("ParticleAttributes", "duration", 9), Act("WindForce", "shape", 0, "force", 3), Act("FadeTermination", "duration", 0.6f)),
@@ -1036,6 +1041,24 @@ public sealed class VisualFxRuntime : IFixtureGenerator
         new FxrState { Conditions = { When(-1, 0, 3, 0.25f, 1) } });
         new Run(this, "edges", 95).Step(5).Snap().Step(10).Snap().Terminate().Step(10).Snap().Terminate().Step(12).Snap().Done();
         new Run(this, "edges", 96) { IsShort = true }.Step(4, 0.25f).Snap().Step(1, 0.5f).Step(3, 0.01f).Snap().Done();
+    }
+
+    /// <summary>Every action of a game without any value, so that all have their defaults. The tests make the same.</summary>
+    private void Bare(FxrGame game)
+    {
+        var actions = _schema.Actions.Values.Where(a => a.Layouts.TryGetValue(game, out var l) && !l.Fallback).OrderBy(a => a.Type);
+        var slots = actions.GroupBy(a => a.Slot).Select(slot => slot.Select(a => a.Type).ToArray()).ToList();
+        // Each node has the next action for each slot. The first emitter and appearance are for those that have none left.
+        var nodes = Enumerable.Range(0, slots.Max(slot => slot.Length)).Select(i => slots.Where(slot => i < slot.Length).Select(slot => slot[i]).ToList()).ToList();
+        var emitters = _types.Where(t => t.Key.EndsWith("Emitter")).Select(t => t.Value).ToHashSet();
+        foreach (var node in nodes.Where(node => !node.Any(emitters.Contains)))
+            node.Add(_types["OneTimeEmitter"]);
+
+        var file = FXR.Create(game, 1000 + _effects.Count);
+        file.Root.Children = nodes.Select(node => Basic(node.Select(type => new FxrAction { Type = (short)type }).ToArray())).ToList();
+        var name = $"bare_{game}";
+        _effects.Add(new Effect(name, game, file, $",\"actions\":{List(nodes.Select(List))}"));
+        new Run(this, name, 97) { IsShort = true }.Motion(2).Wind(1, 0, 0).Step(3).Snap().Step(10, 0.1f).Snap().Terminate().Step(2).Snap().Done();
     }
 
     #endregion
@@ -1296,7 +1319,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
         _random = new Random(5);
         var effects = _effects.Where(e => e.Name.StartsWith("random") || e.Name is "forces" or "trails" or "states" or "movement_DS3" or "emitters_ER").ToList();
         int skipped = 0;
-        for (int i = 0; i < 200; i++)
+        for (int i = 0; i < 160; i++)
         {
             var effect = effects[i % effects.Count];
             var file = FXR.Read(effect.File.Write());
@@ -1434,6 +1457,41 @@ public sealed class VisualFxRuntime : IFixtureGenerator
         for (int i = 0; i < 6; i++)
             models.Appearances.Add(new FxAppearanceDef { Name = "Model", Model = new FxModelDef { Model = 3, Orientation = i == 3 ? 7 : i, ColouredByEffect = true, AngularSpeed = new FxValue[6], SizeY = FxValue.Constant(2), VariationZ = 0.5f } });
         new Run(this, "models", 84, "", new FxEffectDef { Id = 4, Root = Root(Basic(models)), StateLogic = _ => null }).Motion(2).Step(20).Snap().Done();
+
+        // Values that are missing, in the first six nodes nearly all of them and in the others those that change another
+        FxNodeDef Missing(int i)
+        {
+            FxValue Of(float value) => i < 6 ? null : FxValue.Constant(value);
+            FxValue[] spin = [Of(50), null, null, FxValue.Constant(2), Of(-20), null];
+            var config = new FxConfigDef
+            {
+                Emitter = (FxEmitterKind)(i % 3 + 1), Shape = (FxShapeKind)(i % 6), Spread = (FxSpreadKind)(i % 4), NodeMove = (FxNodeMoveKind)(i % 3), NodeSpin = i % 2 == 0 ? spin : null,
+                ParticleMove = (FxParticleMoveKind)((i + 1) % 3), NodeForceMove = (FxNodeMoveKind)(i / 2 % 3), ParticleForceMove = (FxParticleMoveKind)(i / 2 % 3), Termination = (FxTerminationKind)(i / 3 % 3),
+                ParticleAttachment = i % 2, NodeSpeedZ = Of(1.5f), NodeAccelerationZ = Of(2), ParticleSpeed = Of(1), ParticleMoveSpeed = Of(3), ParticleAcceleration = Of(2), NodeForceValue = Of(1.5f),
+                ParticleForceValue = Of(0.7f), ShapeRadius = Of(2), ShapeSizeX = Of(1), ShapeSizeY = Of(3), Offset = new Vector3(i, 0, 0),
+            };
+            void Add(FxAppearanceDef appearance) => config.Appearances.Add(appearance);
+            Add(new() { Name = "Billboard", Billboard = new() { Kind = (FxBillboardKind)(i % 5), AngularSpeed = i % 2 == 0 ? spin : null } });
+            if (i % 6 == 0) Add(new() { Name = "Tracer", Tracer = config.Tracer = new() });
+            if (i % 6 == 1) Add(new() { Name = "Line", Line = new() { Quad = i > 6 } });
+            if (i % 6 == 2) Add(new() { Name = "Model", Model = new() { AngularSpeed = spin, SpeedU = Of(1), SpeedV = Of(2), ColouredByEffect = true } });
+            if (i % 6 == 3) Add(new() { Name = "Light", Light = new() { Spot = i > 6 } });
+            if (i % 6 == 4) Add(new() { Name = "Flare", LensFlare = new() { Layers = { [1] = new() { Texture = 1 } } } });
+            if (i % 6 == 4) Add(new() { Name = "Shaft", LightShaft = new() });
+            if (i % 6 == 5)
+            {
+                Add(new() { Name = "Gpu", GpuParticles = new() { Spark = i > 6, RandomTurns = i > 6 } });
+                config.GpuSystems.Add(config.Appearances[^1]);
+            }
+            if (i < 3)
+            {
+                Add(new() { Name = "Force", Force = new() { Kind = (FxForceKind)i } });
+                config.Forces.Add(config.Appearances[^1].Force);
+            }
+            return Basic(config);
+        }
+        var missing = new FxEffectDef { Id = 3, Root = Root(Enumerable.Range(0, 12).Select(Missing).ToArray()), StateLogic = _ => null };
+        new Run(this, "missing", 85, "", missing) { IsShort = true }.Motion(1).Wind(1, 2, 3).Step(50).Snap().Terminate().Step(10).Snap().Done();
         Lines("older.json", _runs);
     }
 

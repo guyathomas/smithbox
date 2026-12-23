@@ -14,7 +14,7 @@ mod snapshot;
 mod values;
 
 use play::Player;
-use sb_fx::fxr3::{Fxr, FxrAction, FxrGame, FxrNode, FxrProperty, FxrSchema};
+use sb_fx::fxr3::{Fxr, FxrAction, FxrConfig, FxrGame, FxrNode, FxrProperty, FxrSchema, FxrState};
 use sb_fxmodel::fx_model::{ItemId, ItemIds, NodeIds};
 use sb_fxmodel::fx_runtime::*;
 use sb_io::SoulsFile;
@@ -33,11 +33,30 @@ static EFFECTS: LazyLock<HashMap<String, Arc<Effect>>> = LazyLock::new(|| {
         let (name, game) = (value["name"].as_str().unwrap().to_owned(), value["game"].as_str().unwrap());
         let games = [FxrGame::Ds3, FxrGame::Sdt, FxrGame::Er, FxrGame::Ac6, FxrGame::Nr];
         let game = games.into_iter().find(|g| format!("{g:?}").eq_ignore_ascii_case(game)).unwrap();
-        let file = Fxr::from_bytes(&fixture(&format!("{name}.fxr"))).unwrap();
+        let file = match value["actions"].as_array() {
+            Some(nodes) => without_values(value["id"].as_i64().unwrap() as i32, nodes),
+            None => Fxr::from_bytes(&fixture(&format!("{name}.fxr"))).unwrap(),
+        };
         (name, Arc::new(Effect::new(game, file)))
     };
     lines("effects.json").into_iter().map(read).collect()
 });
+
+/// An effect with a node for each list of action types. The actions have no values.
+fn without_values(id: i32, nodes: &[Value]) -> Fxr {
+    let action = |r#type: &Value| FxrAction { r#type: r#type.as_i64().unwrap() as i16, ..FxrAction::default() };
+    let node = |types: &Value| FxrNode {
+        r#type: 2200,
+        configs: vec![FxrConfig {
+            actions: types.as_array().unwrap().iter().map(action).collect(),
+            ..FxrConfig::default()
+        }],
+        ..FxrNode::default()
+    };
+    let mut file = Fxr { id, states: vec![FxrState::default()], ..Fxr::default() };
+    file.root.children = nodes.iter().map(node).collect();
+    file
+}
 
 fn fixture(name: &str) -> Vec<u8> {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/fx_runtime").join(name);

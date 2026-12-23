@@ -4,7 +4,7 @@ use crate::lines;
 use crate::play::Player;
 use indexmap::IndexMap;
 use sb_fxmodel::fx_runtime::*;
-use sb_io::Vector3;
+use sb_io::{Vector3, Vector4};
 use std::sync::Arc;
 
 pub fn value(value: f32) -> Option<FxValue> {
@@ -113,6 +113,109 @@ fn models() -> Arc<FxEffectDef> {
     effect(4, FxStateLogic::Exits(Vec::new()), vec![basic(config)])
 }
 
+/// Nodes whose values are missing: in the first six nearly all, in the others those that change another.
+fn missing() -> Arc<FxEffectDef> {
+    effect(3, FxStateLogic::Exits(Vec::new()), (0..12).map(|i| basic(missing_values(i))).collect())
+}
+
+fn missing_values(i: usize) -> FxConfigDef {
+    let of = |x| value(x).filter(|_| i >= 6);
+    let spin = || {
+        let speeds = [(of(50.0), None), (None, value(2.0)), (of(-20.0), None)];
+        speeds.map(|(speed, multiplier)| FxAxisSpeed { speed, multiplier })
+    };
+    let even_spin = || if i.is_multiple_of(2) { spin() } else { Default::default() };
+    let emitters = [FxEmitterKind::OneTime, FxEmitterKind::Periodic, FxEmitterKind::EqualDistance];
+    let shapes = [
+        FxShapeKind::Point,
+        FxShapeKind::Disk,
+        FxShapeKind::Rectangle,
+        FxShapeKind::Sphere,
+        FxShapeKind::Box,
+        FxShapeKind::Cylinder,
+    ];
+    let spreads = [FxSpreadKind::None, FxSpreadKind::Circular, FxSpreadKind::Elliptical, FxSpreadKind::Rectangular];
+    let moves = [FxMoveKind::None, FxMoveKind::Speed, FxMoveKind::Acceleration];
+    let terminations = [FxTerminationKind::Simulate, FxTerminationKind::Fade, FxTerminationKind::Instant];
+    FxConfigDef {
+        emitter: emitters[i % 3],
+        shape: shapes[i % 6],
+        spread: spreads[i % 4],
+        node_move: moves[i % 3],
+        node_spin: even_spin(),
+        particle_move: moves[(i + 1) % 3],
+        node_force_move: moves[i / 2 % 3],
+        particle_force_move: moves[i / 2 % 3],
+        termination: terminations[i / 3 % 3],
+        particle_attachment: (i % 2) as i32,
+        node_speed_z: of(1.5),
+        node_acceleration_z: of(2.0),
+        particle_speed: of(1.0),
+        particle_move_speed: of(3.0),
+        particle_acceleration: of(2.0),
+        node_force_value: of(1.5),
+        particle_force_value: of(0.7),
+        shape_radius: of(2.0),
+        shape_size_x: of(1.0),
+        shape_size_y: of(3.0),
+        offset: Vector3::new(i as f32, 0.0, 0.0),
+        appearances: missing_looks(i, spin(), even_spin()),
+        ..Default::default()
+    }
+}
+
+fn missing_looks(i: usize, spin: [FxAxisSpeed; 3], even_spin: [FxAxisSpeed; 3]) -> Vec<FxAppearanceDef> {
+    let of = |x| value(x).filter(|_| i >= 6);
+    let is_second = i >= 6;
+    let kinds = [
+        FxBillboardKind::PointSprite,
+        FxBillboardKind::BillboardEx,
+        FxBillboardKind::MultiTexture,
+        FxBillboardKind::Distortion,
+        FxBillboardKind::RadialBlur,
+    ];
+    let billboard = FxBillboardDef { kind: kinds[i % 5], angular_speed: even_spin, ..Default::default() };
+    let mut looks = vec![FxAppearance::Billboard(billboard.into())];
+    looks.extend(match i % 6 {
+        0 => vec![FxAppearance::Tracer(Box::default())],
+        1 => vec![FxAppearance::Line(FxLineDef { is_quad: is_second, ..Default::default() }.into())],
+        2 => {
+            let (speed_u, speed_v) = (of(1.0), of(2.0));
+            let kind = FxModelKind::Older;
+            vec![FxAppearance::Model(
+                FxModelDef { kind, angular_speed: spin, speed_u, speed_v, ..Default::default() }.into(),
+            )]
+        }
+        3 => vec![FxAppearance::Light(FxLightDef { is_spot: is_second, ..Default::default() }.into())],
+        4 => {
+            let layer = FxLensFlareLayer {
+                texture: 1,
+                count: 1,
+                width: None,
+                height: None,
+                color: None,
+                color_multiplier: Vector4::ONE,
+                uniform_scale: false,
+                scale_variation_x: 1.0,
+                scale_variation_y: 1.0,
+                reflection: 0,
+                offset: 0.0,
+                offset_variation: 1.0,
+                attenuation_radius: -1.0,
+            };
+            let flare = FxLensFlareDef { layers: [None, Some(layer), None, None], ..Default::default() };
+            vec![FxAppearance::LensFlare(flare.into()), FxAppearance::LightShaft(Box::default())]
+        }
+        _ => {
+            let gpu = FxGpuParticleDef { is_spark: is_second, random_turns: is_second, ..Default::default() };
+            vec![FxAppearance::GpuParticles(gpu.into())]
+        }
+    });
+    let forces = [FxForceKind::Wind, FxForceKind::Gravity, FxForceKind::Turbulence];
+    looks.extend(forces.get(i).map(|&kind| FxAppearance::Force(FxForceDef { kind, ..Default::default() }.into())));
+    looks.into_iter().map(|look| appearance("", look)).collect()
+}
+
 #[test]
 fn definitions_of_the_older_formats_run_the_same() {
     for run in lines("older.json") {
@@ -120,6 +223,7 @@ fn definitions_of_the_older_formats_run_the_same() {
         let def = match name {
             "parts" => parts(),
             "states" => states(),
+            "missing" => missing(),
             _ => models(),
         };
         let mut player = Player::of_def(def, run["seed"].as_u64().unwrap() as u32);

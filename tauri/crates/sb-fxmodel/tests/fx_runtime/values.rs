@@ -194,6 +194,12 @@ fn particles_fade_with_the_distance() {
     let fades = [0.5, 1.0, 2.0, 3.0, 10.0, 15.0, 20.0, 30.0].map(|distance| distances.fade(distance));
     assert_eq!(fades, [0.0, 0.0, 0.5, 1.0, 1.0, 0.5, 0.0, 0.0]);
     assert_eq!(FxViewDistances::default().fade(1e9), 1.0);
+    // A side whose numbers don't fit each other doesn't fade
+    let sides = [(3.0, -1.0, 1.0, -1.0), (1.0, 3.0, 9.0, 5.0), (-1.0, 0.0, -1.0, 5.0), (0.0, 0.0, 0.0, 0.0)];
+    for (min_fade, min, max_fade, max) in sides {
+        let distances = FxViewDistances { min_fade, min, max_fade, max, ..Default::default() };
+        assert_eq!([0.0, 2.0, 7.0].map(|distance| distances.fade(distance)), [1.0; 3], "{distances:?}");
+    }
 
     let thresholds = FxViewDistances { min_threshold: 2.0, max_threshold: 4.0, ..Default::default() };
     assert_eq!([1.9, 2.0, 4.0, 4.1].map(|distance| thresholds.fade(distance)), [0.0, 1.0, 1.0, 0.0]);
