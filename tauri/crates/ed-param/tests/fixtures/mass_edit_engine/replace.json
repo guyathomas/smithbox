@@ -1,0 +1,1178 @@
+{
+  "Texts": [
+    "",
+    "abc",
+    "abcabc",
+    "a1b22",
+    "Sword of Night +10",
+    "[1|2|3]",
+    "$5",
+    "ünï 鍵",
+    "x\ny\n",
+    "aaa"
+  ],
+  "Replacements": [
+    {
+      "Pattern": "b",
+      "With": "x",
+      "Results": [
+        "",
+        "axc",
+        "axcaxc",
+        "a1x22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "b",
+      "With": "",
+      "Results": [
+        "",
+        "ac",
+        "acac",
+        "a122",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "",
+      "With": "-",
+      "Results": [
+        "-",
+        "-a-b-c-",
+        "-a-b-c-a-b-c-",
+        "-a-1-b-2-2-",
+        "-S-w-o-r-d- -o-f- -N-i-g-h-t- -+-1-0-",
+        "-[-1-|-2-|-3-]-",
+        "-$-5-",
+        "-ü-n-ï- -鍵-",
+        "-x-\n-y-\n-",
+        "-a-a-a-"
+      ]
+    },
+    {
+      "Pattern": "x*",
+      "With": "-",
+      "Results": [
+        "-",
+        "-a-b-c-",
+        "-a-b-c-a-b-c-",
+        "-a-1-b-2-2-",
+        "-S-w-o-r-d- -o-f- -N-i-g-h-t- -+-1-0-",
+        "-[-1-|-2-|-3-]-",
+        "-$-5-",
+        "-ü-n-ï- -鍵-",
+        "--\n-y-\n-",
+        "-a-a-a-"
+      ]
+    },
+    {
+      "Pattern": "a*",
+      "With": "-",
+      "Results": [
+        "-",
+        "--b-c-",
+        "--b-c--b-c-",
+        "--1-b-2-2-",
+        "-S-w-o-r-d- -o-f- -N-i-g-h-t- -+-1-0-",
+        "-[-1-|-2-|-3-]-",
+        "-$-5-",
+        "-ü-n-ï- -鍵-",
+        "-x-\n-y-\n-",
+        "--"
+      ]
+    },
+    {
+      "Pattern": "a*?",
+      "With": "-",
+      "Results": [
+        "-",
+        "-a-b-c-",
+        "-a-b-c-a-b-c-",
+        "-a-1-b-2-2-",
+        "-S-w-o-r-d- -o-f- -N-i-g-h-t- -+-1-0-",
+        "-[-1-|-2-|-3-]-",
+        "-$-5-",
+        "-ü-n-ï- -鍵-",
+        "-x-\n-y-\n-",
+        "-a-a-a-"
+      ]
+    },
+    {
+      "Pattern": "^",
+      "With": "<",
+      "Results": [
+        "<",
+        "<abc",
+        "<abcabc",
+        "<a1b22",
+        "<Sword of Night +10",
+        "<[1|2|3]",
+        "<$5",
+        "<ünï 鍵",
+        "<x\ny\n",
+        "<aaa"
+      ]
+    },
+    {
+      "Pattern": "$",
+      "With": ">",
+      "Results": [
+        ">",
+        "abc>",
+        "abcabc>",
+        "a1b22>",
+        "Sword of Night +10>",
+        "[1|2|3]>",
+        "$5>",
+        "ünï 鍵>",
+        "x\ny>\n>",
+        "aaa>"
+      ]
+    },
+    {
+      "Pattern": "\\b",
+      "With": "|",
+      "Results": [
+        "",
+        "|abc|",
+        "|abcabc|",
+        "|a1b22|",
+        "|Sword| |of| |Night| +|10|",
+        "[|1|||2|||3|]",
+        "$|5|",
+        "|ünï| |鍵|",
+        "|x|\n|y|\n",
+        "|aaa|"
+      ]
+    },
+    {
+      "Pattern": "(?=b)",
+      "With": "_",
+      "Results": [
+        "",
+        "a_bc",
+        "a_bca_bc",
+        "a1_b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?m)^",
+      "With": "> ",
+      "Results": [
+        "> ",
+        "> abc",
+        "> abcabc",
+        "> a1b22",
+        "> Sword of Night +10",
+        "> [1|2|3]",
+        "> $5",
+        "> ünï 鍵",
+        "> x\n> y\n> ",
+        "> aaa"
+      ]
+    },
+    {
+      "Pattern": "(?m)$",
+      "With": ".",
+      "Results": [
+        ".",
+        "abc.",
+        "abcabc.",
+        "a1b22.",
+        "Sword of Night +10.",
+        "[1|2|3].",
+        "$5.",
+        "ünï 鍵.",
+        "x.\ny.\n.",
+        "aaa."
+      ]
+    },
+    {
+      "Pattern": "\n",
+      "With": " ",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x y ",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": ".",
+      "With": "$0$0",
+      "Results": [
+        "",
+        "aabbcc",
+        "aabbccaabbcc",
+        "aa11bb2222",
+        "SSwwoorrdd  ooff  NNiigghhtt  ++1100",
+        "[[11||22||33]]",
+        "$$55",
+        "üünnïï  鍵鍵",
+        "xx\nyy\n",
+        "aaaaaa"
+      ]
+    },
+    {
+      "Pattern": "(a)(b)?",
+      "With": "$2$1",
+      "Results": [
+        "",
+        "bac",
+        "bacbac",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(a)(b)?",
+      "With": "[$2]",
+      "Results": [
+        "",
+        "[b]c",
+        "[b]c[b]c",
+        "[]1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "[][][]"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$1$1",
+      "Results": [
+        "",
+        "aabc",
+        "aabcaabc",
+        "aa1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaaaaa"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$10",
+      "Results": [
+        "",
+        "$10bc",
+        "$10bc$10bc",
+        "$101b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "$10$10$10"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "${1}0",
+      "Results": [
+        "",
+        "a0bc",
+        "a0bca0bc",
+        "a01b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "a0a0a0"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$2",
+      "Results": [
+        "",
+        "$2bc",
+        "$2bc$2bc",
+        "$21b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "$2$2$2"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$0",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$00",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$01",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "${01}",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$$1",
+      "Results": [
+        "",
+        "$1bc",
+        "$1bc$1bc",
+        "$11b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "$1$1$1"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$$$1",
+      "Results": [
+        "",
+        "$abc",
+        "$abc$abc",
+        "$a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "$a$a$a"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$",
+      "Results": [
+        "",
+        "$bc",
+        "$bc$bc",
+        "$1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "$$$"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$$",
+      "Results": [
+        "",
+        "$bc",
+        "$bc$bc",
+        "$1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "$$$"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "x$",
+      "Results": [
+        "",
+        "x$bc",
+        "x$bcx$bc",
+        "x$1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "x$x$x$"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$x",
+      "Results": [
+        "",
+        "$xbc",
+        "$xbc$xbc",
+        "$x1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "$x$x$x"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$ 1",
+      "Results": [
+        "",
+        "$ 1bc",
+        "$ 1bc$ 1bc",
+        "$ 11b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "$ 1$ 1$ 1"
+      ]
+    },
+    {
+      "Pattern": "b",
+      "With": "$&$&",
+      "Results": [
+        "",
+        "abbc",
+        "abbcabbc",
+        "a1bb22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "b",
+      "With": "<$`>",
+      "Results": [
+        "",
+        "a<a>c",
+        "a<a>ca<abca>c",
+        "a1<a1>22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "b",
+      "With": "<$'>",
+      "Results": [
+        "",
+        "a<c>c",
+        "a<cabc>ca<c>c",
+        "a1<22>22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "b",
+      "With": "<$+>",
+      "Results": [
+        "",
+        "a<b>c",
+        "a<b>ca<b>c",
+        "a1<b>22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(a)(b)",
+      "With": "<$+>",
+      "Results": [
+        "",
+        "<b>c",
+        "<b>c<b>c",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(a)(x)?",
+      "With": "<$+>",
+      "Results": [
+        "",
+        "<>bc",
+        "<>bc<>bc",
+        "<>1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "<><><>"
+      ]
+    },
+    {
+      "Pattern": "(?<n>a)(b)",
+      "With": "<$+>",
+      "Results": [
+        "",
+        "<a>c",
+        "<a>c<a>c",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "b",
+      "With": "<$_>",
+      "Results": [
+        "",
+        "a<abc>c",
+        "a<abcabc>ca<abcabc>c",
+        "a1<a1b22>22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?<n>b)",
+      "With": "${n}${n}",
+      "Results": [
+        "",
+        "abbc",
+        "abbcabbc",
+        "a1bb22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?<n>b)",
+      "With": "${m}",
+      "Results": [
+        "",
+        "a${m}c",
+        "a${m}ca${m}c",
+        "a1${m}22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?<n>b)",
+      "With": "${n",
+      "Results": [
+        "",
+        "a${nc",
+        "a${nca${nc",
+        "a1${n22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?<n>b)",
+      "With": "${}",
+      "Results": [
+        "",
+        "a${}c",
+        "a${}ca${}c",
+        "a1${}22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?<n>b)",
+      "With": "$n",
+      "Results": [
+        "",
+        "a$nc",
+        "a$nca$nc",
+        "a1$n22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?<n>a)(b)",
+      "With": "$1$2",
+      "Results": [
+        "",
+        "bac",
+        "bacbac",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?<n>a)(b)",
+      "With": "$2$1$n",
+      "Results": [
+        "",
+        "ab$nc",
+        "ab$ncab$nc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?<3>a)(b)",
+      "With": "$3-$1-$2",
+      "Results": [
+        "",
+        "a-b-$2c",
+        "a-b-$2ca-b-$2c",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(a)(b)(c)(a)(b)(c)",
+      "With": "$6$5$4",
+      "Results": [
+        "",
+        "abc",
+        "cba",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(\\w)(\\w)",
+      "With": "$2$1",
+      "Results": [
+        "",
+        "bac",
+        "baaccb",
+        "1a2b2",
+        "wSrod fo iNhgt +01",
+        "[1|2|3]",
+        "$5",
+        "nüï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(\\d+)",
+      "With": "<$1>",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a<1>b<22>",
+        "Sword of Night +<10>",
+        "[<1>|<2>|<3>]",
+        "$<5>",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "\\d",
+      "With": "9$0",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a91b9292",
+        "Sword of Night +9190",
+        "[91|92|93]",
+        "$95",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "\\$(\\d)",
+      "With": "€$1",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "€5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?i)SWORD",
+      "With": "Axe",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Axe of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?<=a)b",
+      "With": "x",
+      "Results": [
+        "",
+        "axc",
+        "axcaxc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "a(?!b)",
+      "With": "x",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "x1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "xxx"
+      ]
+    },
+    {
+      "Pattern": "(\\w)\\1",
+      "With": "$1",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b2",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aa"
+      ]
+    },
+    {
+      "Pattern": "(a)|b",
+      "With": "[$1]",
+      "Results": [
+        "",
+        "[a][]c",
+        "[a][]c[a][]c",
+        "[a]1[]22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "[a][a][a]"
+      ]
+    },
+    {
+      "Pattern": "[1|2]",
+      "With": "",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "ab",
+        "Sword of Night +0",
+        "[3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "\\[|\\]",
+      "With": "",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "1|2|3",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "鍵",
+      "With": "Key",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï Key",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "ü|ï",
+      "With": "?",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "?n? 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(",
+      "With": "x",
+      "Results": null
+    },
+    {
+      "Pattern": "b",
+      "With": "$1",
+      "Results": [
+        "",
+        "a$1c",
+        "a$1ca$1c",
+        "a1$122",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "b",
+      "With": "$99999999999",
+      "Results": null
+    },
+    {
+      "Pattern": "b",
+      "With": "${0}",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "b",
+      "With": "${ 0}",
+      "Results": [
+        "",
+        "a${ 0}c",
+        "a${ 0}ca${ 0}c",
+        "a1${ 0}22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "b",
+      "With": "\\n",
+      "Results": [
+        "",
+        "a\\nc",
+        "a\\nca\\nc",
+        "a1\\n22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "b",
+      "With": "\n",
+      "Results": [
+        "",
+        "a\nc",
+        "a\nca\nc",
+        "a1\n22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(?n)(a)(?<x>b)",
+      "With": "$1$2",
+      "Results": [
+        "",
+        "b$2c",
+        "b$2cb$2c",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaa"
+      ]
+    },
+    {
+      "Pattern": "(a)",
+      "With": "$1a$1b",
+      "Results": [
+        "",
+        "aaabbc",
+        "aaabbcaaabbc",
+        "aaab1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "aaabaaabaaab"
+      ]
+    },
+    {
+      "Pattern": "a{2}",
+      "With": "<$0>",
+      "Results": [
+        "",
+        "abc",
+        "abcabc",
+        "a1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "<aa>a"
+      ]
+    },
+    {
+      "Pattern": "\\Ga",
+      "With": "x",
+      "Results": [
+        "",
+        "xbc",
+        "xbcabc",
+        "x1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "xxx"
+      ]
+    },
+    {
+      "Pattern": "\\Aa",
+      "With": "x",
+      "Results": [
+        "",
+        "xbc",
+        "xbcabc",
+        "x1b22",
+        "Sword of Night +10",
+        "[1|2|3]",
+        "$5",
+        "ünï 鍵",
+        "x\ny\n",
+        "xaa"
+      ]
+    },
+    {
+      "Pattern": "a|$",
+      "With": "x",
+      "Results": [
+        "x",
+        "xbcx",
+        "xbcxbcx",
+        "x1b22x",
+        "Sword of Night +10x",
+        "[1|2|3]x",
+        "$5x",
+        "ünï 鍵x",
+        "x\nyx\nx",
+        "xxxx"
+      ]
+    }
+  ]
+}

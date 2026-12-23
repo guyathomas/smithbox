@@ -13,11 +13,12 @@
 //!   back references or lookarounds can still take forever: they end after [`STEPS`] steps for one text, and a search ends
 //!   with an error once its patterns have used [`LIMIT`].
 
+use std::ops::Range;
 use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
-use fancy_regex::{Regex, RegexBuilder};
+use fancy_regex::{Captures, Regex, RegexBuilder};
 
 /// For one text. A step takes about 20 to 100 ns, so this is less than the 250 ms of the C#.
 const STEPS: usize = 1_000_000;
@@ -27,7 +28,7 @@ const PROGRAM_SIZE: usize = 100_000;
 
 /// Why a pattern can't be used.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) enum PatternError {
+pub(crate) enum PatternError {
     TrailingBackslash,
     /// More `(` than `)`, or the other way round.
     Parentheses,
@@ -46,7 +47,7 @@ pub(super) enum PatternError {
 
 impl PatternError {
     /// The localization key, and what goes into its text.
-    pub(super) fn text(&self) -> (&'static str, &str) {
+    pub(crate) fn text(&self) -> (&'static str, &str) {
         match self {
             Self::TrailingBackslash => ("PARAM_SE_Pattern_Trailing_Backslash", ""),
             Self::Parentheses => ("PARAM_SE_Pattern_Parentheses", ""),
@@ -65,12 +66,14 @@ impl PatternError {
 type Result<T> = std::result::Result<T, PatternError>;
 
 #[derive(Debug)]
-pub(super) struct Pattern {
+pub(crate) struct Pattern {
     regex: Regex,
     /// For a text that ends with a line break: then `$` also matches in front of it. Made when there is such a text.
     before_line_break: OnceLock<Result<Regex>>,
     source: String,
     ignore_case: bool,
+    /// Whether every group can be asked for, also when the pattern itself refers to none.
+    captures: bool,
 }
 
 impl Pattern {
@@ -80,24 +83,142 @@ impl Pattern {
     }
 
     pub fn with(source: String, ignore_case: bool) -> Result<Self> {
-        let regex = compile(&source, ignore_case, false)?;
-        Ok(Self { regex, before_line_break: OnceLock::new(), source, ignore_case })
+        Self::compiled(source, ignore_case, false)
+    }
+
+    fn compiled(source: String, ignore_case: bool, captures: bool) -> Result<Self> {
+        let regex = compile(&source, ignore_case, captures, false)?;
+        Ok(Self { regex, before_line_break: OnceLock::new(), source, ignore_case, captures })
+    }
+
+    fn regex_for(&self, text: &str) -> Result<&Regex> {
+        if !text.ends_with('\n') {
+            return Ok(&self.regex);
+        }
+        let compile = || compile(&self.source, self.ignore_case, self.captures, true);
+        self.before_line_break.get_or_init(compile).as_ref().map_err(Clone::clone)
     }
 
     pub fn is_match(&self, text: &str, clock: &Clock) -> Result<bool> {
-        let regex = if text.ends_with('\n') {
-            let regex = self.before_line_break.get_or_init(|| compile(&self.source, self.ignore_case, true));
-            regex.as_ref().map_err(Clone::clone)?
-        } else {
-            &self.regex
-        };
+        let regex = self.regex_for(text)?;
         clock.run(|| regex.is_match(text).map_err(|_| PatternError::TooSlow))
     }
 }
 
+/// A pattern and what goes in place of its matches (`Regex.Replace`).
+#[derive(Debug)]
+pub(crate) struct Replacer {
+    pattern: Pattern,
+    parts: Vec<Part>,
+}
+
+#[derive(Debug, PartialEq)]
+enum Part {
+    Text(String),
+    /// By its number in .NET; 0 is the whole match.
+    Group(u32),
+    BeforeMatch,
+    AfterMatch,
+    WholeText,
+}
+
+impl Replacer {
+    /// In `with`, `$1` and `${name}` stand for groups, `$&` for the match, `` $` `` and `$'` for the text before and after it,
+    /// `$+` for the last group, `$_` for the whole text and `$$` for a `$`. Any other `$` is just one.
+    pub fn new(pattern: &str, with: &str) -> Result<Self> {
+        let captures = with.contains('$');
+        let groups = match captures {
+            true => Groups::find(&pattern.chars().collect::<Vec<_>>(), true)?,
+            false => None,
+        };
+        Ok(Self {
+            pattern: Pattern::compiled(pattern.to_owned(), false, captures)?,
+            parts: parts(with, groups.as_ref()),
+        })
+    }
+
+    pub fn replace(&self, text: &str, clock: &Clock) -> Result<String> {
+        let regex = self.pattern.regex_for(text)?;
+        clock.run(|| {
+            let mut out = String::with_capacity(text.len());
+            let (mut from, mut copied) = (0, 0);
+            while from <= text.len() {
+                let found = regex.captures_from_pos(text, from).map_err(|_| PatternError::TooSlow)?;
+                let Some((found, range)) =
+                    found.and_then(|found| found.get(0).map(|all| all.range()).map(|r| (found, r)))
+                else {
+                    break;
+                };
+                out.push_str(&text[copied..range.start]);
+                self.push(&mut out, text, &found, &range);
+                copied = range.end;
+                // Behind an empty match the next one starts a character further
+                let skipped = text[range.end..].chars().next().filter(|_| range.is_empty());
+                from = range.end + skipped.map_or(usize::from(range.is_empty()), char::len_utf8);
+            }
+            out.push_str(&text[copied..]);
+            Ok(out)
+        })
+    }
+
+    fn push(&self, out: &mut String, text: &str, found: &Captures<'_, str>, range: &Range<usize>) {
+        for part in &self.parts {
+            out.push_str(match part {
+                Part::Text(text) => text,
+                Part::Group(0) => &text[range.clone()],
+                Part::Group(number) => found.name(&format!("g{number}")).map_or("", |group| group.as_str()),
+                Part::BeforeMatch => &text[..range.start],
+                Part::AfterMatch => &text[range.end..],
+                Part::WholeText => text,
+            });
+        }
+    }
+}
+
+/// `RegexParser.ScanReplacement`
+fn parts(with: &str, groups: Option<&Groups>) -> Vec<Part> {
+    let mut parts = Vec::new();
+    let mut rest = with;
+    while let Some(at) = rest.find('$') {
+        let (before, behind) = (&rest[..at], &rest[at + 1..]);
+        let (part, length) = substitution(behind, groups).unwrap_or((Part::Text("$".to_owned()), 0));
+        parts.push(Part::Text(before.to_owned()));
+        parts.push(part);
+        rest = &behind[length..];
+    }
+    parts.push(Part::Text(rest.to_owned()));
+    parts.retain(|part| *part != Part::Text(String::new()));
+    parts
+}
+
+/// What a `$` stands for, by what is behind it, and how much of that belongs to it.
+fn substitution(behind: &str, groups: Option<&Groups>) -> Option<(Part, usize)> {
+    let is_known = |number: &u32| *number == 0 || groups.is_some_and(|groups| groups.has(*number));
+    Some(match behind.chars().next()? {
+        '$' => (Part::Text("$".to_owned()), 1),
+        '&' => (Part::Group(0), 1),
+        '`' => (Part::BeforeMatch, 1),
+        '\'' => (Part::AfterMatch, 1),
+        '+' => (Part::Group(groups.map_or(0, |groups| groups.numbers.len() as u32)), 1),
+        '_' => (Part::WholeText, 1),
+        '{' => {
+            let name = &behind[1..behind.find('}')?];
+            let number = match name.bytes().all(|digit| digit.is_ascii_digit()) {
+                true => name.parse().ok().filter(is_known)?,
+                false => *groups?.names.get(name)?,
+            };
+            (Part::Group(number), name.len() + 2)
+        }
+        _ => {
+            let length = behind.bytes().take_while(u8::is_ascii_digit).count();
+            (Part::Group(behind[..length].parse().ok().filter(is_known)?), length)
+        }
+    })
+}
+
 /// The time that the patterns of a search have used.
 #[derive(Debug, Default)]
-pub(super) struct Clock(AtomicU64);
+pub(crate) struct Clock(AtomicU64);
 
 impl Clock {
     fn run<T>(&self, work: impl FnOnce() -> Result<T>) -> Result<T> {
@@ -111,8 +232,8 @@ impl Clock {
     }
 }
 
-fn compile(source: &str, ignore_case: bool, before_line_break: bool) -> Result<Regex> {
-    let text = translate(source, before_line_break)?;
+fn compile(source: &str, ignore_case: bool, captures: bool, before_line_break: bool) -> Result<Regex> {
+    let text = translate(source, captures, before_line_break)?;
     let mut builder = RegexBuilder::new(&text);
     builder.case_insensitive(ignore_case).backtrack_limit(STEPS).max_prog_size(PROGRAM_SIZE);
     builder.build().map_err(|error| PatternError::Other(error.to_string()))
@@ -158,7 +279,7 @@ struct Translator<'a> {
     groups: Option<Groups>,
 }
 
-fn translate(source: &str, before_line_break: bool) -> Result<String> {
+fn translate(source: &str, captures: bool, before_line_break: bool) -> Result<String> {
     let text: Vec<char> = source.chars().collect();
     let mut translator = Translator {
         text: &text,
@@ -169,7 +290,7 @@ fn translate(source: &str, before_line_break: bool) -> Result<String> {
         empty_at: None,
         before: Before::Nothing,
         before_line_break,
-        groups: Groups::find(&text)?,
+        groups: Groups::find(&text, captures)?,
     };
     translator.run()?;
     Ok(translator.out)
@@ -183,9 +304,8 @@ struct Groups {
 }
 
 impl Groups {
-    fn find(text: &[char]) -> Result<Option<Self>> {
+    fn find(text: &[char], mut is_used: bool) -> Result<Option<Self>> {
         let (mut unnamed, mut named) = (Vec::new(), Vec::new());
-        let mut is_used = false;
         let mut options = vec![Options::default()];
         let mut at = 0;
         while at < text.len() {
@@ -590,10 +710,10 @@ impl Translator<'_> {
                 // In parentheses because `\b{` has a meaning of its own
                 self.atom(&format!(r"(?:\{c})"));
             }
-            // Where the search starts, which is always the start of the text
+            // Where the search starts: the start of the text, or behind the last match that was replaced
             'G' => {
                 self.at += 1;
-                self.atom(r"\A");
+                self.atom(r"\G");
             }
             'Z' => {
                 self.at += 1;
@@ -849,6 +969,46 @@ mod tests {
         }
         assert!(wrong.is_empty(), "{wrong:#?}");
         assert_eq!(unsupported, 6);
+    }
+
+    /// Of .NET, in `tests/fixtures/mass_edit_engine/replace.json`.
+    #[test]
+    fn replaces_as_dotnet() {
+        #[derive(serde::Deserialize)]
+        #[serde(rename_all = "PascalCase")]
+        struct Case {
+            pattern: String,
+            with: String,
+            /// For each text. `None` when .NET refuses the pattern.
+            results: Option<Vec<String>>,
+        }
+        #[derive(serde::Deserialize)]
+        #[serde(rename_all = "PascalCase")]
+        struct Cases {
+            texts: Vec<String>,
+            replacements: Vec<Case>,
+        }
+        let file = include_str!("../../tests/fixtures/mass_edit_engine/replace.json");
+        let cases: Cases = serde_json::from_str(file).unwrap();
+        let mut wrong = Vec::new();
+        let mut unsupported = 0;
+        for Case { pattern, with, results } in &cases.replacements {
+            let clock = Clock::default();
+            let ours = Replacer::new(pattern, with).and_then(|replacer| {
+                let texts = cases.texts.iter();
+                texts.map(|text| replacer.replace(text, &clock)).collect::<Result<Vec<_>>>()
+            });
+            match (&ours, results) {
+                (Err(PatternError::Unsupported(_)), _) => unsupported += 1,
+                (Ok(ours), Some(theirs)) if ours == theirs => {}
+                (Err(_), None) => {}
+                // .NET takes a number that is too large for a mistake, and only that. Here it is no group, like $9
+                (Ok(_), None) if with == "$99999999999" => {}
+                _ => wrong.push((pattern, with, ours, results)),
+            }
+        }
+        assert!(wrong.is_empty(), "{wrong:#?}");
+        assert_eq!(unsupported, 1);
     }
 
     #[test]
