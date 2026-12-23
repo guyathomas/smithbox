@@ -8,6 +8,7 @@ use sb_contract::*;
 use sb_edit::Edit;
 use sb_project::project_model::FileEntry;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
+use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::{Arc, Mutex};
 use tracing::span::{Attributes, Id, Record};
 use tracing::{Metadata, Subscriber};
@@ -252,4 +253,64 @@ fn a_sample_from_before_a_save_isnt_kept() {
         assert_eq!(world.sample_of(kind, &world.binder(COMMON)).unwrap().bytes, bytes);
         world.edit(|project| Ok(project.parts.get_mut::<FxBank>()?.remove_pending(&waiting)));
     }
+}
+
+/// Says that it was asked, and answers when it is told to.
+struct SlowCodec {
+    asked: Mutex<Sender<()>>,
+    go: Mutex<Receiver<()>>,
+}
+
+impl TextureCodec for SlowCodec {
+    fn encode(&self, _: &[u8], _: &str, _: sb_assets::tpf::DxgiFormat) -> Result<Vec<u8>> {
+        self.asked.lock().unwrap().send(()).unwrap();
+        self.go.lock().unwrap().recv().unwrap();
+        Ok(crate::import::texture(crate::import::BC3).0)
+    }
+    fn format_byte(&self, _: ProjectType, _: sb_assets::tpf::DxgiFormat) -> u8 {
+        5
+    }
+    fn with_game_names(&self, dds: Vec<u8>) -> Vec<u8> {
+        dds
+    }
+}
+
+#[test]
+fn a_sample_that_was_known_during_a_save_isnt_kept() {
+    let world = Arc::new(World::of("er_files"));
+    let (kind, main) = (ResourceKind::Texture, world.main(310));
+    let path = world.folder.join("a.png");
+    std::fs::write(&path, b"image").unwrap();
+    let import = NewImport { doc: main, kind, id: 9, texture_type: None, path };
+    let ((asked, is_asked), (go, is_told)) = (channel(), channel());
+    let codec = Arc::new(SlowCodec { asked: Mutex::new(asked), go: Mutex::new(is_told) });
+    let start = {
+        let world = Arc::downgrade(&world);
+        move || {
+            let (world, import, codec) = (world.upgrade().unwrap(), import.clone(), codec.clone());
+            std::thread::spawn(move || import_resource(&world.cx(), &import, &*codec).map(drop))
+        }
+    };
+    // Now the bank knows the sample
+    let first = start();
+    is_asked.recv().unwrap();
+    go.send(()).unwrap();
+    first.join().unwrap().unwrap();
+
+    let new = crate::import::texture(crate::import::BC3).1;
+    world.stage(main, 300, kind, None, new.clone());
+    let second = Arc::new(Mutex::new(None));
+    let (there, is_asked) = (second.clone(), Mutex::new(is_asked));
+    world.before_write(move |_| {
+        let mut second = there.lock().unwrap();
+        if second.is_none() {
+            *second = Some(start());
+            is_asked.lock().unwrap().recv().unwrap();
+        }
+        Ok(())
+    });
+    world.save_all();
+    go.send(()).unwrap();
+    second.lock().unwrap().take().unwrap().join().unwrap().unwrap();
+    assert_eq!(world.sample_of(kind, &world.binder(COMMON)).unwrap().bytes, new);
 }

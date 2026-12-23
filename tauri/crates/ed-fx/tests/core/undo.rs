@@ -260,7 +260,8 @@ impl Session {
                 }
                 let report = self.world.save();
                 let is_saved = self.world.unsaved().is_empty();
-                let is_right = report.failed.is_empty() == is_saved || (!is_alone && !is_saved);
+                // What failed can be dropped meanwhile, and then it is as in the files
+                let is_right = !is_alone || report.failed.is_empty() == is_saved;
                 assert!(is_right, "{report:?} {:?}", self.world.unsaved());
                 *self.meanwhile.lock().unwrap() = None;
                 self.fails.store(0, Relaxed);

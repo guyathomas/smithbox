@@ -597,17 +597,18 @@ fn dropping_what_a_save_wrote_in_some_binders_only_isnt_saved() {
 #[test]
 fn an_effect_whose_new_binder_fails_stays_in_the_old_one() {
     let world = World::of("er_files");
-    let [moved, other, map] = [301, 310, 10_000_000].map(|id| world.main(id));
+    // Effect 300 is in all three, so without the move the old binder would come first
+    let [moved, other, map] = [301, 300, 10_000_000].map(|id| world.main(id));
     world.put(other, &sample("rich_ER.fxr"));
     world.move_to(moved, &[MAP]);
     let is_full = refuse(&world, MAP);
     let report = world.save();
-    assert_eq!((report.saved.as_slice(), report.failed.len()), (&[COMMON.to_owned()][..], 1));
+    assert_eq!((report.saved, report.failed.len()), (vec![CHARACTER.to_owned(), COMMON.to_owned()], 1));
     assert!(has(&world, COMMON, 301));
-    assert!(!world.is_unsaved(other) && world.is_unsaved(moved));
-    assert_eq!(world.unsaved(), [format!("{COMMON} (remove f000000301)"), format!("{MAP} (f000000301)")]);
+    assert!(world.is_unsaved(other) && world.is_unsaved(moved));
+    assert!(world.unsaved().contains(&format!("{COMMON} (remove f000000301)")));
     is_full.store(false, Relaxed);
-    assert_eq!(world.save_all(), [MAP, COMMON], "the new one comes first");
+    assert_eq!(world.save_all(), [CHARACTER, MAP, COMMON], "the new one comes first");
     assert!(!has(&world, COMMON, 301) && has(&world, MAP, 301));
 
     // One of the new binders is enough
@@ -627,6 +628,21 @@ fn an_effect_whose_new_binder_fails_stays_in_the_old_one() {
     world.undo();
     world.save_all();
     assert!(!has(&world, MAP, 10_000_000) && has(&world, COMMON, 10_000_000));
+}
+
+#[test]
+fn an_effect_that_is_still_in_its_old_binder_isnt_saved() {
+    let world = World::of("er_files");
+    let moved = world.main(301);
+    world.move_to(moved, &[MAP]);
+    let is_full = refuse(&world, COMMON);
+    let report = world.save();
+    assert_eq!((report.saved, report.failed.len()), (vec![MAP.to_owned()], 1));
+    assert_eq!(world.read(|bank| bank.entry(moved).unwrap().on_disk().len()), 2);
+    assert!(world.is_unsaved(moved));
+    is_full.store(false, Relaxed);
+    assert_eq!(world.save_all(), [MAP, COMMON]);
+    assert!(!has(&world, COMMON, 301));
 }
 
 #[test]
@@ -740,5 +756,29 @@ fn a_restored_effect_has_its_own_record_and_not_that_of_the_next_with_the_id() {
     assert_eq!(record_of(&world, 30), [None, None]);
     world.undo();
     world.save_all();
+    assert_eq!(record_of(&world, 30), before);
+}
+
+/// The table has the record of the next one, which isn't that of the first to keep.
+#[test]
+fn an_effect_that_is_deleted_again_before_a_save_keeps_its_own_record() {
+    let world = with_tables();
+    let before = record_of(&world, 30);
+    let main = world.main(30);
+    let new = like_10(&world, 30);
+    world.presence(&[main], false);
+    world.save_all();
+    world.presence(&[new], true);
+    world.save_all();
+    assert_ne!(record_of(&world, 30), before);
+    world.undo();
+    world.undo();
+    assert_eq!(world.main(30), main);
+    world.presence(&[main], false);
+    world.save_all();
+    assert_eq!(record_of(&world, 30), [None, None]);
+    world.undo();
+    world.save_all();
+    assert_eq!(world.main(30), main);
     assert_eq!(record_of(&world, 30), before);
 }
