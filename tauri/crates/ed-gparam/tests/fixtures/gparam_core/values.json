@@ -1,0 +1,9254 @@
+{
+  "Changes": [
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        "Sbyte -128",
+        "Sbyte -28",
+        "Sbyte -28",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Sbyte 127",
+        "Sbyte -29",
+        "Sbyte -27",
+        "Sbyte -100"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Short -32768",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Short 300",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Int 0",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Int 16777217",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Byte 255",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 0",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Sbyte 2",
+        "Sbyte 102",
+        "Sbyte 98",
+        "Sbyte -56"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Sbyte 2",
+        "Sbyte 102",
+        "Sbyte 98",
+        "Sbyte -56"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        "Sbyte -2",
+        "Sbyte 98",
+        "Sbyte 102",
+        "Sbyte 56"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Sbyte 127",
+        "Sbyte -29",
+        "Sbyte -27",
+        "Sbyte -100"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        "Sbyte -128",
+        "Sbyte -28",
+        "Sbyte -28",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Float 1",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 0",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Sbyte 2",
+        "Sbyte 102",
+        "Sbyte 98",
+        "Sbyte -56"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Sbyte 4",
+        "Sbyte 104",
+        "Sbyte 96",
+        "Sbyte -112"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        "Sbyte -2",
+        "Sbyte 98",
+        "Sbyte 102",
+        "Sbyte 56"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Sbyte 1",
+        "Sbyte 101",
+        "Sbyte 99",
+        "Sbyte 100"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Sbyte 1",
+        "Sbyte 101",
+        "Sbyte 99",
+        "Sbyte 100"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Sbyte 0",
+        "Sbyte 100",
+        "Sbyte 100",
+        "Sbyte 0"
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Sbyte 100",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        "Short -128",
+        "Short 29872",
+        "Short 30128",
+        "Short 26624"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Short 127",
+        "Short 30127",
+        "Short 29873",
+        "Short 8912"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Short -32768",
+      "Results": [
+        "Short -32768",
+        "Short -2768",
+        "Short -2768",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Short 300",
+      "Results": [
+        "Short 300",
+        "Short 30300",
+        "Short 29700",
+        "Short 21568"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Int 0",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Int 16777217",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Byte 255",
+      "Results": [
+        "Short 255",
+        "Short 30255",
+        "Short 29745",
+        "Short -17712"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 0",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Short 2",
+        "Short 30002",
+        "Short 29998",
+        "Short -5536"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Short 2",
+        "Short 30002",
+        "Short 29998",
+        "Short -5536"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        "Short -2",
+        "Short 29998",
+        "Short 30002",
+        "Short 5536"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Short 127",
+        "Short 30127",
+        "Short 29873",
+        "Short 8912"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        "Short 128",
+        "Short 30128",
+        "Short 29872",
+        "Short -26624"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        "Short 256",
+        "Short 30256",
+        "Short 29744",
+        "Short 12288"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        "Short -128",
+        "Short 29872",
+        "Short 30128",
+        "Short 26624"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Float 1",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 0",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Short 2",
+        "Short 30002",
+        "Short 29998",
+        "Short -5536"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Short 4",
+        "Short 30004",
+        "Short 29996",
+        "Short -11072"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        "Short -2",
+        "Short 29998",
+        "Short 30002",
+        "Short 5536"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        "Short 254",
+        "Short 30254",
+        "Short 29746",
+        "Short 17824"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        "Short 255",
+        "Short 30255",
+        "Short 29745",
+        "Short -17712"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        "Short 256",
+        "Short 30256",
+        "Short 29744",
+        "Short 12288"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Short 1",
+        "Short 30001",
+        "Short 29999",
+        "Short 30000"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Short 1",
+        "Short 30001",
+        "Short 29999",
+        "Short 30000"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Short 0",
+        "Short 30000",
+        "Short 30000",
+        "Short 0"
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Short 30000",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        "Int -128",
+        "Int 1999999872",
+        "Int 2000000128",
+        "Int 1698037760"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Int 127",
+        "Int 2000000127",
+        "Int 1999999873",
+        "Int 596929536"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Short -32768",
+      "Results": [
+        "Int -32768",
+        "Int 1999967232",
+        "Int 2000032768",
+        "Int 905969664"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Short 300",
+      "Results": [
+        "Int 300",
+        "Int 2000000300",
+        "Int 1999999700",
+        "Int -1295421440"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        "Int -2147483648",
+        "Int -147483648",
+        "Int -147483648",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        "Int 2147483647",
+        "Int -147483649",
+        "Int -147483647",
+        "Int -2000000000"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Int 0",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Int 16777217",
+      "Results": [
+        "Int 16777217",
+        "Int 2016777217",
+        "Int 1983222783",
+        "Int 2000000000"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Byte 255",
+      "Results": [
+        "Int 255",
+        "Int 2000000255",
+        "Int 1999999745",
+        "Int -1101108224"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        "Int 65535",
+        "Int 2000065535",
+        "Int 1999934465",
+        "Int 483027968"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 0",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Int 2",
+        "Int 2000000002",
+        "Int 1999999998",
+        "Int -294967296"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Int 2",
+        "Int 2000000002",
+        "Int 1999999998",
+        "Int -294967296"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        "Int -2",
+        "Int 1999999998",
+        "Int 2000000002",
+        "Int 294967296"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Int 127",
+        "Int 2000000127",
+        "Int 1999999873",
+        "Int 596929536"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        "Int 128",
+        "Int 2000000128",
+        "Int 1999999872",
+        "Int -1698037760"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        "Int 256",
+        "Int 2000000256",
+        "Int 1999999744",
+        "Int 898891776"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        "Int -128",
+        "Int 1999999872",
+        "Int 2000000128",
+        "Int 1698037760"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Float 1",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 0",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Int 2",
+        "Int 2000000002",
+        "Int 1999999998",
+        "Int -294967296"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Int 4",
+        "Int 2000000004",
+        "Int 1999999996",
+        "Int -589934592"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        "Int -2",
+        "Int 1999999998",
+        "Int 2000000002",
+        "Int 294967296"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        "Int 254",
+        "Int 2000000254",
+        "Int 1999999746",
+        "Int 1193859072"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        "Int 255",
+        "Int 2000000255",
+        "Int 1999999745",
+        "Int -1101108224"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        "Int 256",
+        "Int 2000000256",
+        "Int 1999999744",
+        "Int 898891776"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        "Int 2147483647",
+        "Int -147483649",
+        "Int -147483647",
+        "Int -2000000000"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        "Int -2147483648",
+        "Int -147483648",
+        "Int -147483648",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Int 1",
+        "Int 2000000001",
+        "Int 1999999999",
+        "Int 2000000000"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Int 1",
+        "Int 2000000001",
+        "Int 1999999999",
+        "Int 2000000000"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Int 0",
+        "Int 2000000000",
+        "Int 2000000000",
+        "Int 0"
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Int 2000000000",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        "Long -128",
+        "Long 8999999999999999872",
+        "Long 9000000000000000128",
+        "Long -8301867430007799808"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Long 127",
+        "Long 9000000000000000127",
+        "Long 8999999999999999873",
+        "Long -698132569992200192"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Short -32768",
+      "Results": [
+        "Long -32768",
+        "Long 8999999999999967232",
+        "Long 9000000000000032768",
+        "Long -3902493605398315008"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Short 300",
+      "Results": [
+        "Long 300",
+        "Long 9000000000000000300",
+        "Long 8999999999999999700",
+        "Long 6775365238405464064"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        "Long -2147483648",
+        "Long 8999999997852516352",
+        "Long 9000000002147483648",
+        "Long -8161085474748760064"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        "Long 2147483647",
+        "Long 9000000002147483647",
+        "Long 8999999997852516353",
+        "Long -838914525251239936"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Int 0",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Int 16777217",
+      "Results": [
+        "Long 16777217",
+        "Long 9000000000016777217",
+        "Long 8999999999983222783",
+        "Long -3618378070403842048"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        "Long -9223372036854775808",
+        "Long -223372036854775808",
+        "Long -223372036854775808",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        "Long 9223372036854775807",
+        "Long -223372036854775809",
+        "Long -223372036854775807",
+        "Long -9000000000000000000"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        "Long 9007199791611905",
+        "Long 9009007199791611905",
+        "Long 8990992800208388095",
+        "Long -7406472705022361600"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Byte 255",
+      "Results": [
+        "Long 255",
+        "Long 9000000000000000255",
+        "Long 8999999999999999745",
+        "Long 7603734860015599616"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        "Long 65535",
+        "Long 9000000000000065535",
+        "Long 8999999999999934465",
+        "Long -1195012789203369984"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        "Long 4294967295",
+        "Long 9000000004294967295",
+        "Long 8999999995705032705",
+        "Long 7322170949497520128"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        "Long 9007199791611905",
+        "Long 9009007199791611905",
+        "Long 8990992800208388095",
+        "Long -7406472705022361600"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 0",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Long 2",
+        "Long 9000000000000000002",
+        "Long 8999999999999999998",
+        "Long -446744073709551616"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Long 2",
+        "Long 9000000000000000002",
+        "Long 8999999999999999998",
+        "Long -446744073709551616"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        "Long -2",
+        "Long 8999999999999999998",
+        "Long 9000000000000000002",
+        "Long 446744073709551616"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Long 127",
+        "Long 9000000000000000127",
+        "Long 8999999999999999873",
+        "Long -698132569992200192"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        "Long 128",
+        "Long 9000000000000000128",
+        "Long 8999999999999999872",
+        "Long 8301867430007799808"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        "Long 256",
+        "Long 9000000000000000256",
+        "Long 8999999999999999744",
+        "Long -1843009213693952000"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        "Long -128",
+        "Long 8999999999999999872",
+        "Long 9000000000000000128",
+        "Long -8301867430007799808"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        "Long 10000000000",
+        "Long 9000000010000000000",
+        "Long 8999999990000000000",
+        "Long 3408404036121001984"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        "Long 3000000000",
+        "Long 9000000003000000000",
+        "Long 8999999997000000000",
+        "Long -2666827603905609728"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Float 1",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 0",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Long 2",
+        "Long 9000000000000000002",
+        "Long 8999999999999999998",
+        "Long -446744073709551616"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Long 4",
+        "Long 9000000000000000004",
+        "Long 8999999999999999996",
+        "Long -893488147419103232"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        "Long -2",
+        "Long 8999999999999999998",
+        "Long 9000000000000000002",
+        "Long 446744073709551616"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        "Long 254",
+        "Long 9000000000000000254",
+        "Long 8999999999999999746",
+        "Long -1396265139984400384"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        "Long 255",
+        "Long 9000000000000000255",
+        "Long 8999999999999999745",
+        "Long 7603734860015599616"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        "Long 256",
+        "Long 9000000000000000256",
+        "Long 8999999999999999744",
+        "Long -1843009213693952000"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        "Long 2147483647",
+        "Long 9000000002147483647",
+        "Long 8999999997852516353",
+        "Long -838914525251239936"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        "Long 2147483648",
+        "Long 9000000002147483648",
+        "Long 8999999997852516352",
+        "Long 8161085474748760064"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        "Long -2147483648",
+        "Long 8999999997852516352",
+        "Long 9000000002147483648",
+        "Long -8161085474748760064"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Long 1",
+        "Long 9000000000000000001",
+        "Long 8999999999999999999",
+        "Long 9000000000000000000"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Long 1",
+        "Long 9000000000000000001",
+        "Long 8999999999999999999",
+        "Long 9000000000000000000"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Long 0",
+        "Long 9000000000000000000",
+        "Long 9000000000000000000",
+        "Long 0"
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Long 9000000000000000000",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Byte 127",
+        "Byte 71",
+        "Byte 73",
+        "Byte 56"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Short -32768",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Short 300",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Int 0",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Int 16777217",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Byte 255",
+      "Results": [
+        "Byte 255",
+        "Byte 199",
+        "Byte 201",
+        "Byte 56"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 0",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Byte 2",
+        "Byte 202",
+        "Byte 198",
+        "Byte 144"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Byte 2",
+        "Byte 202",
+        "Byte 198",
+        "Byte 144"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Byte 127",
+        "Byte 71",
+        "Byte 73",
+        "Byte 56"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        "Byte 128",
+        "Byte 72",
+        "Byte 72",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Float 1",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 0",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Byte 2",
+        "Byte 202",
+        "Byte 198",
+        "Byte 144"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Byte 4",
+        "Byte 204",
+        "Byte 196",
+        "Byte 32"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        "Byte 254",
+        "Byte 198",
+        "Byte 202",
+        "Byte 112"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        "Byte 255",
+        "Byte 199",
+        "Byte 201",
+        "Byte 56"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Byte 1",
+        "Byte 201",
+        "Byte 199",
+        "Byte 200"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Byte 1",
+        "Byte 201",
+        "Byte 199",
+        "Byte 200"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Byte 0",
+        "Byte 200",
+        "Byte 200",
+        "Byte 0"
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Byte 200",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Ushort 127",
+        "Ushort 60127",
+        "Ushort 59873",
+        "Ushort 17824"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Short -32768",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Short 300",
+      "Results": [
+        "Ushort 300",
+        "Ushort 60300",
+        "Ushort 59700",
+        "Ushort 43136"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Int 0",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Int 16777217",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Byte 255",
+      "Results": [
+        "Ushort 255",
+        "Ushort 60255",
+        "Ushort 59745",
+        "Ushort 30112"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        "Ushort 65535",
+        "Ushort 59999",
+        "Ushort 60001",
+        "Ushort 5536"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 0",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Ushort 2",
+        "Ushort 60002",
+        "Ushort 59998",
+        "Ushort 54464"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Ushort 2",
+        "Ushort 60002",
+        "Ushort 59998",
+        "Ushort 54464"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Ushort 127",
+        "Ushort 60127",
+        "Ushort 59873",
+        "Ushort 17824"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        "Ushort 128",
+        "Ushort 60128",
+        "Ushort 59872",
+        "Ushort 12288"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        "Ushort 256",
+        "Ushort 60256",
+        "Ushort 59744",
+        "Ushort 24576"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Float 1",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 0",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Ushort 2",
+        "Ushort 60002",
+        "Ushort 59998",
+        "Ushort 54464"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Ushort 4",
+        "Ushort 60004",
+        "Ushort 59996",
+        "Ushort 43392"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        "Ushort 254",
+        "Ushort 60254",
+        "Ushort 59746",
+        "Ushort 35648"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        "Ushort 255",
+        "Ushort 60255",
+        "Ushort 59745",
+        "Ushort 30112"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        "Ushort 256",
+        "Ushort 60256",
+        "Ushort 59744",
+        "Ushort 24576"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Ushort 1",
+        "Ushort 60001",
+        "Ushort 59999",
+        "Ushort 60000"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Ushort 1",
+        "Ushort 60001",
+        "Ushort 59999",
+        "Ushort 60000"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Ushort 0",
+        "Ushort 60000",
+        "Ushort 60000",
+        "Ushort 0"
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ushort 60000",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Uint 127",
+        "Uint 4000000127",
+        "Uint 3999999873",
+        "Uint 1193859072"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Short -32768",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Short 300",
+      "Results": [
+        "Uint 300",
+        "Uint 4000000300",
+        "Uint 3999999700",
+        "Uint 1704124416"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        "Uint 2147483647",
+        "Uint 1852516351",
+        "Uint 1852516353",
+        "Uint 294967296"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Int 0",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Int 16777217",
+      "Results": [
+        "Uint 16777217",
+        "Uint 4016777217",
+        "Uint 3983222783",
+        "Uint 4000000000"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Byte 255",
+      "Results": [
+        "Uint 255",
+        "Uint 4000000255",
+        "Uint 3999999745",
+        "Uint 2092750848"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        "Uint 65535",
+        "Uint 4000065535",
+        "Uint 3999934465",
+        "Uint 966055936"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        "Uint 4294967295",
+        "Uint 3999999999",
+        "Uint 4000000001",
+        "Uint 294967296"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 0",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Uint 2",
+        "Uint 4000000002",
+        "Uint 3999999998",
+        "Uint 3705032704"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Uint 2",
+        "Uint 4000000002",
+        "Uint 3999999998",
+        "Uint 3705032704"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Uint 127",
+        "Uint 4000000127",
+        "Uint 3999999873",
+        "Uint 1193859072"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        "Uint 128",
+        "Uint 4000000128",
+        "Uint 3999999872",
+        "Uint 898891776"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        "Uint 256",
+        "Uint 4000000256",
+        "Uint 3999999744",
+        "Uint 1797783552"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        "Uint 3000000000",
+        "Uint 2705032704",
+        "Uint 1000000000",
+        "Uint 3635412992"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Float 1",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 0",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Uint 2",
+        "Uint 4000000002",
+        "Uint 3999999998",
+        "Uint 3705032704"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Uint 4",
+        "Uint 4000000004",
+        "Uint 3999999996",
+        "Uint 3115098112"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        "Uint 254",
+        "Uint 4000000254",
+        "Uint 3999999746",
+        "Uint 2387718144"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        "Uint 255",
+        "Uint 4000000255",
+        "Uint 3999999745",
+        "Uint 2092750848"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        "Uint 256",
+        "Uint 4000000256",
+        "Uint 3999999744",
+        "Uint 1797783552"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        "Uint 2147483647",
+        "Uint 1852516351",
+        "Uint 1852516353",
+        "Uint 294967296"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        "Uint 2147483648",
+        "Uint 1852516352",
+        "Uint 1852516352",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Uint 1",
+        "Uint 4000000001",
+        "Uint 3999999999",
+        "Uint 4000000000"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Uint 1",
+        "Uint 4000000001",
+        "Uint 3999999999",
+        "Uint 4000000000"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Uint 0",
+        "Uint 4000000000",
+        "Uint 4000000000",
+        "Uint 0"
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Uint 4000000000",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Ulong 127",
+        "Ulong 18000000000000000127",
+        "Ulong 17999999999999999873",
+        "Ulong 17050478933725151232"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Short -32768",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Short 300",
+      "Results": [
+        "Ulong 300",
+        "Ulong 18000000000000000300",
+        "Ulong 17999999999999999700",
+        "Ulong 13550730476810928128"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        "Ulong 2147483647",
+        "Ulong 18000000002147483647",
+        "Ulong 17999999997852516353",
+        "Ulong 16768915023207071744"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Int 0",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Int 16777217",
+      "Results": [
+        "Ulong 16777217",
+        "Ulong 18000000000016777217",
+        "Ulong 17999999999983222783",
+        "Ulong 11209987932901867520"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        "Ulong 9223372036854775807",
+        "Ulong 8776627963145224191",
+        "Ulong 8776627963145224193",
+        "Ulong 446744073709551616"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        "Ulong 9007199791611905",
+        "Ulong 18009007199791611905",
+        "Ulong 17990992800208388095",
+        "Ulong 3633798663664828416"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Byte 255",
+      "Results": [
+        "Ulong 255",
+        "Ulong 18000000000000000255",
+        "Ulong 17999999999999999745",
+        "Ulong 15207469720031199232"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        "Ulong 65535",
+        "Ulong 18000000000000065535",
+        "Ulong 17999999999999934465",
+        "Ulong 16056718495302811648"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        "Ulong 4294967295",
+        "Ulong 18000000004294967295",
+        "Ulong 17999999995705032705",
+        "Ulong 14644341898995040256"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        "Ulong 18446744073709551615",
+        "Ulong 17999999999999999999",
+        "Ulong 18000000000000000001",
+        "Ulong 446744073709551616"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        "Ulong 9007199791611905",
+        "Ulong 18009007199791611905",
+        "Ulong 17990992800208388095",
+        "Ulong 3633798663664828416"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 0",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Ulong 2",
+        "Ulong 18000000000000000002",
+        "Ulong 17999999999999999998",
+        "Ulong 17553255926290448384"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Ulong 2",
+        "Ulong 18000000000000000002",
+        "Ulong 17999999999999999998",
+        "Ulong 17553255926290448384"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Ulong 127",
+        "Ulong 18000000000000000127",
+        "Ulong 17999999999999999873",
+        "Ulong 17050478933725151232"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        "Ulong 128",
+        "Ulong 18000000000000000128",
+        "Ulong 17999999999999999872",
+        "Ulong 16603734860015599616"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        "Ulong 256",
+        "Ulong 18000000000000000256",
+        "Ulong 17999999999999999744",
+        "Ulong 14760725646321647616"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        "Ulong 10000000000",
+        "Ulong 18000000010000000000",
+        "Ulong 17999999990000000000",
+        "Ulong 6816808072242003968"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        "Ulong 3000000000",
+        "Ulong 18000000003000000000",
+        "Ulong 17999999997000000000",
+        "Ulong 13113088865898332160"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        "Ulong 9300000300729368576",
+        "Ulong 8853256227019816960",
+        "Ulong 8699999699270631424",
+        "Ulong 16717361816799281152"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Float 1",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 0",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Ulong 2",
+        "Ulong 18000000000000000002",
+        "Ulong 17999999999999999998",
+        "Ulong 17553255926290448384"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Ulong 4",
+        "Ulong 18000000000000000004",
+        "Ulong 17999999999999999996",
+        "Ulong 16659767778871345152"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        "Ulong 254",
+        "Ulong 18000000000000000254",
+        "Ulong 17999999999999999746",
+        "Ulong 15654213793740750848"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        "Ulong 255",
+        "Ulong 18000000000000000255",
+        "Ulong 17999999999999999745",
+        "Ulong 15207469720031199232"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        "Ulong 256",
+        "Ulong 18000000000000000256",
+        "Ulong 17999999999999999744",
+        "Ulong 14760725646321647616"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        "Ulong 2147483647",
+        "Ulong 18000000002147483647",
+        "Ulong 17999999997852516353",
+        "Ulong 16768915023207071744"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        "Ulong 2147483648",
+        "Ulong 18000000002147483648",
+        "Ulong 17999999997852516352",
+        "Ulong 16322170949497520128"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Ulong 1",
+        "Ulong 18000000000000000001",
+        "Ulong 17999999999999999999",
+        "Ulong 18000000000000000000"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Ulong 1",
+        "Ulong 18000000000000000001",
+        "Ulong 17999999999999999999",
+        "Ulong 18000000000000000000"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Ulong 0",
+        "Ulong 18000000000000000000",
+        "Ulong 18000000000000000000",
+        "Ulong 0"
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Ulong 18000000000000000000",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        "Float 3271557120",
+        "Float 3271412941",
+        "Float 1124145562",
+        "Float 3272395981"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Float 1123942400",
+        "Float 1124080026",
+        "Float 3271281869",
+        "Float 1124840243"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Short -32768",
+      "Results": [
+        "Float 3338665984",
+        "Float 3338665421",
+        "Float 1191182618",
+        "Float 3339504845"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Short 300",
+      "Results": [
+        "Float 1133903872",
+        "Float 1133939917",
+        "Float 3281351475",
+        "Float 1134886912"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        "Float 3472883712",
+        "Float 3472883712",
+        "Float 1325400064",
+        "Float 3473722573"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        "Float 1325400064",
+        "Float 1325400064",
+        "Float 3472883712",
+        "Float 1326238925"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Int 0",
+      "Results": [
+        "Float 0",
+        "Float 1066192077",
+        "Float 1066192077",
+        "Float 0"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Int 16777217",
+      "Results": [
+        "Float 1266679808",
+        "Float 1266679809",
+        "Float 3414163455",
+        "Float 1267518669"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        "Float 3741319168",
+        "Float 3741319168",
+        "Float 1593835520",
+        "Float 3742158029"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        "Float 1593835520",
+        "Float 1593835520",
+        "Float 3741319168",
+        "Float 1594674381"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        "Float 1509949441",
+        "Float 1509949441",
+        "Float 3657433089",
+        "Float 1510788302"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Float 0",
+        "Float 1066192077",
+        "Float 1066192077",
+        "Float 0"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Byte 255",
+      "Results": [
+        "Float 1132396544",
+        "Float 1132465357",
+        "Float 3279808102",
+        "Float 1133264896"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        "Float 1199570688",
+        "Float 1199570957",
+        "Float 3347054054",
+        "Float 1200409664"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        "Float 1333788672",
+        "Float 1333788672",
+        "Float 3481272320",
+        "Float 1334627533"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        "Float 1602224128",
+        "Float 1602224128",
+        "Float 3749707776",
+        "Float 1603062989"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        "Float 1509949441",
+        "Float 1509949441",
+        "Float 3657433089",
+        "Float 1510788302"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 0",
+      "Results": [
+        "Float 0",
+        "Float 1066192077",
+        "Float 1066192077",
+        "Float 0"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Float 2147483648",
+        "Float 1066192077",
+        "Float 1066192077",
+        "Float 2147483648"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Float 1056964608",
+        "Float 1070386381",
+        "Float 1058642330",
+        "Float 1057803469"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Float 1069547520",
+        "Float 1076258406",
+        "Float 3201092812",
+        "Float 1070805812"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Float 1075838976",
+        "Float 1080452710",
+        "Float 3216192307",
+        "Float 1076887552"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Float 3204448256",
+        "Float 1058642330",
+        "Float 1070386381",
+        "Float 3205287117"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        "Float 3217031168",
+        "Float 3201092812",
+        "Float 1076258406",
+        "Float 3218289460"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Float 1123994829",
+        "Float 1124106240",
+        "Float 3271334298",
+        "Float 1124869079"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        "Float 1124007936",
+        "Float 1124112794",
+        "Float 3271347405",
+        "Float 1124876288"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        "Float 1132429312",
+        "Float 1132481741",
+        "Float 3279840870",
+        "Float 1133282919"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        "Float 3271589888",
+        "Float 3271478477",
+        "Float 1124178330",
+        "Float 3272432026"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        "Float 1343554297",
+        "Float 1343554297",
+        "Float 3491037945",
+        "Float 1344530860"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        "Float 1328730206",
+        "Float 1328730206",
+        "Float 3476213854",
+        "Float 1329902081"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        "Float 1593905213",
+        "Float 1593905213",
+        "Float 3741388861",
+        "Float 1594751043"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        "Float 1602475720",
+        "Float 1602475720",
+        "Float 3749959368",
+        "Float 1603339740"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        "Float 4290772992",
+        "Float 4290772992",
+        "Float 4290772992",
+        "Float 4290772992"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        "Float 2139095040",
+        "Float 2139095040",
+        "Float 4286578688",
+        "Float 2139095040"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        "Float 2139095039",
+        "Float 2139095039",
+        "Float 4286578687",
+        "Float 2139095040"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Float 1",
+      "Results": [
+        "Float 1",
+        "Float 1066192077",
+        "Float 1066192077",
+        "Float 1"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 0",
+      "Results": [
+        "Float 0",
+        "Float 1066192077",
+        "Float 1066192077",
+        "Float 0"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Float 2147483648",
+        "Float 1066192077",
+        "Float 1066192077",
+        "Float 2147483648"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Float 1036831949",
+        "Float 1067030938",
+        "Float 1065353216",
+        "Float 1038174127"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Float 1075838976",
+        "Float 1080452710",
+        "Float 3216192307",
+        "Float 1076887552"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Float 1080033280",
+        "Float 1083388723",
+        "Float 3222903194",
+        "Float 1081501287"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        "Float 3223322624",
+        "Float 3216192307",
+        "Float 1080452710",
+        "Float 3224371200"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        "Float 1132363776",
+        "Float 1132435866",
+        "Float 3279775334",
+        "Float 1133246874"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        "Float 1132429312",
+        "Float 1132481741",
+        "Float 3279840870",
+        "Float 1133282919"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        "Float 1132429312",
+        "Float 1132481741",
+        "Float 3279840870",
+        "Float 1133282919"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        "Float 1325400064",
+        "Float 1325400064",
+        "Float 3472883712",
+        "Float 1326238925"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        "Float 1325400064",
+        "Float 1325400064",
+        "Float 3472883712",
+        "Float 1326238925"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        "Float 3472883712",
+        "Float 3472883712",
+        "Float 1325400064",
+        "Float 3473722573"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        "Float 2139095040",
+        "Float 2139095040",
+        "Float 4286578688",
+        "Float 2139095040"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Float 0",
+        "Float 1066192077",
+        "Float 1066192077",
+        "Float 0"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        "Float 4290772992",
+        "Float 4290772992",
+        "Float 4290772992",
+        "Float 4290772992"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        "Float 4286578688",
+        "Float 4286578688",
+        "Float 2139095040",
+        "Float 4286578688"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Float 1065353218",
+        "Float 1074161256",
+        "Float 1036831920",
+        "Float 1066192079"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Float 1065353216",
+        "Float 1074161254",
+        "Float 1036831952",
+        "Float 1066192077"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Float 0",
+        "Float 1066192077",
+        "Float 1066192077",
+        "Float 0"
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Float 1066192077",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        "Double 13862079653046386688",
+        "Double 13862002247427791258",
+        "Double 4638746319000908595",
+        "Double 13862530013009123738"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Double 4638637247447433216",
+        "Double 4638711134628819763",
+        "Double 13861931878683613594",
+        "Double 4639119273345050215"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Short -32768",
+      "Results": [
+        "Double 13898108450065350656",
+        "Double 13898108147699653018",
+        "Double 4674736564393423667",
+        "Double 13898558810028087706"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Short 300",
+      "Results": [
+        "Double 4643985272004935680",
+        "Double 4644004623409584538",
+        "Double 13867337957455062630",
+        "Double 4644513037586268160"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        "Double 13970166044103278592",
+        "Double 13970166044098664858",
+        "Double 4746794007250809651",
+        "Double 13970616404066015642"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        "Double 4746794007244308480",
+        "Double 4746794007248712499",
+        "Double 13970166044094470554",
+        "Double 4747244367208932967"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Int 0",
+      "Results": [
+        "Double 0",
+        "Double 4607632778762754458",
+        "Double 4607632778762754458",
+        "Double 0"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Int 16777217",
+      "Results": [
+        "Double 4715268810125344768",
+        "Double 4715268810420623770",
+        "Double 13938640846657998029",
+        "Double 4715719170114925364"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        "Double 14114281232179134464",
+        "Double 14114281232179134464",
+        "Double 4890909195324358656",
+        "Double 14114731592141871514"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        "Double 4890909195324358656",
+        "Double 4890909195324358656",
+        "Double 14114281232179134464",
+        "Double 4891359555287095706"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        "Double 4845873199319089152",
+        "Double 4845873199319089153",
+        "Double 14069245236173864959",
+        "Double 4846323559308669748"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Double 0",
+        "Double 4607632778762754458",
+        "Double 4607632778762754458",
+        "Double 0"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Byte 255",
+      "Results": [
+        "Double 4643176031446892544",
+        "Double 4643212975037585818",
+        "Double 13866509365492370637",
+        "Double 4643642224377069568"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        "Double 4679239875398991872",
+        "Double 4679240019709893018",
+        "Double 13902611761070918861",
+        "Double 4679690297209257984"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        "Double 4751297606873776128",
+        "Double 4751297606875978138",
+        "Double 13974669643726245069",
+        "Double 4751747966837456896"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        "Double 4895412794951729152",
+        "Double 4895412794951729152",
+        "Double 14118784831806504960",
+        "Double 4895863154914466202"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        "Double 4845873199319089152",
+        "Double 4845873199319089153",
+        "Double 14069245236173864959",
+        "Double 4846323559308669748"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 0",
+      "Results": [
+        "Double 0",
+        "Double 4607632778762754458",
+        "Double 4607632778762754458",
+        "Double 0"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Double 9223372036854775808",
+        "Double 4607632778762754458",
+        "Double 4607632778762754458",
+        "Double 9223372036854775808"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Double 4602678819172646912",
+        "Double 4609884578576439706",
+        "Double 4603579539098121012",
+        "Double 4603129179135383962"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Double 4609434218613702656",
+        "Double 4613037098315599053",
+        "Double 13824249416176474520",
+        "Double 4610109758557808231"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Double 4612811918334230528",
+        "Double 4615288898129284301",
+        "Double 13832355895505741414",
+        "Double 4613374868287651840"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Double 13826050856027422720",
+        "Double 4603579539098121012",
+        "Double 4609884578576439706",
+        "Double 13826501215990159770"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        "Double 13832806255468478464",
+        "Double 13824249416176474520",
+        "Double 4613037098315599053",
+        "Double 13833481795412584039"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Double 4638665395052478464",
+        "Double 4638725208431342387",
+        "Double 13861960026288658842",
+        "Double 4639134754527825101"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        "Double 4638672431819522048",
+        "Double 4638728726814864179",
+        "Double 13861967063055702426",
+        "Double 4639138624749699072"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        "Double 4643193623632936960",
+        "Double 4643221771130608026",
+        "Double 13866526957678415053",
+        "Double 4643651900079393997"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        "Double 13862097245232431104",
+        "Double 13862037431799880090",
+        "Double 4638763911186953011",
+        "Double 13862549364413772596"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        "Double 4756540486875873280",
+        "Double 4756540486876449997",
+        "Double 13979912523730072371",
+        "Double 4757064774875873280"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        "Double 4748581863621132288",
+        "Double 4748581863623439155",
+        "Double 13971953900473601229",
+        "Double 4749211009221132289"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        "Double 4890946611468828672",
+        "Double 4890946611468828672",
+        "Double 14114318648323604480",
+        "Double 4891400713046012724"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        "Double 4895547867378221056",
+        "Double 4895547867378221056",
+        "Double 14118919904232996864",
+        "Double 4896011734583607296"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        "Double 18444492273895866368",
+        "Double 18444492273895866368",
+        "Double 18444492273895866368",
+        "Double 18444492273895866368"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        "Double 9218868437227405312",
+        "Double 9218868437227405312",
+        "Double 18442240474082181120",
+        "Double 9218868437227405312"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        "Double 5183643170566569984",
+        "Double 5183643170566569984",
+        "Double 14407015207421345792",
+        "Double 5184093530770898944"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Float 1",
+      "Results": [
+        "Double 3936146074321813504",
+        "Double 4607632778762754458",
+        "Double 4607632778762754458",
+        "Double 3936596434284550554"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 0",
+      "Results": [
+        "Double 0",
+        "Double 4607632778762754458",
+        "Double 4607632778762754458",
+        "Double 0"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Double 9223372036854775808",
+        "Double 4607632778762754458",
+        "Double 4607632778762754458",
+        "Double 9223372036854775808"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Double 4591870180066957722",
+        "Double 4608083138725491508",
+        "Double 4607182418800017408",
+        "Double 4592590756007337002"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Double 4612811918334230528",
+        "Double 4615288898129284301",
+        "Double 13832355895505741414",
+        "Double 4613374868287651840"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Double 4615063718147915776",
+        "Double 4616865157998863974",
+        "Double 13835958775207637811",
+        "Double 4615851848082705614"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        "Double 13836183955189006336",
+        "Double 13832355895505741414",
+        "Double 4615288898129284301",
+        "Double 13836746905142427648"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        "Double 4643158439260848128",
+        "Double 4643197142070145843",
+        "Double 13866491773306326221",
+        "Double 4643632548674745140"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        "Double 4643193623632936959",
+        "Double 4643221771130608025",
+        "Double 13866526957678415052",
+        "Double 4643651900079393997"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        "Double 4643193623632936960",
+        "Double 4643221771130608026",
+        "Double 13866526957678415053",
+        "Double 4643651900079393997"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        "Double 4746794007245986202",
+        "Double 4746794007249551360",
+        "Double 13970166044096148276",
+        "Double 4747244367209855714"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        "Double 4746794007246405632",
+        "Double 4746794007249761075",
+        "Double 13970166044096567706",
+        "Double 4747244367210086400"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        "Double 13970166044104327168",
+        "Double 13970166044100762010",
+        "Double 4746794007251858227",
+        "Double 13970616404067169076"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        "Double 9094988921128908188",
+        "Double 9094988921128908188",
+        "Double 18318360957983683996",
+        "Double 9095661408438432915"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Double 118622047889322841",
+        "Double 4607632778762754458",
+        "Double 4607632778762754458",
+        "Double 119225253609828886"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        "Double 18444492273895866368",
+        "Double 18444492273895866368",
+        "Double 18444492273895866368",
+        "Double 18444492273895866368"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        "Double 18442240474082181120",
+        "Double 18442240474082181120",
+        "Double 9218868437227405312",
+        "Double 18442240474082181120"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Double 4607182419605323776",
+        "Double 4611911198811409613",
+        "Double 4591870167182055840",
+        "Double 4607632779648591463"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Double 4607182418800017408",
+        "Double 4611911198408756429",
+        "Double 4591870180066957728",
+        "Double 4607632778762754458"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Double 0",
+        "Double 4607632778762754458",
+        "Double 4607632778762754458",
+        "Double 0"
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Double 4607632778762754458",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Short -32768",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Short 300",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Int 0",
+      "Results": [
+        "Bool 0",
+        "Bool 0",
+        "Bool 0",
+        "Bool 0"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Int 16777217",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Byte 0",
+      "Results": [
+        "Bool 0",
+        "Bool 0",
+        "Bool 0",
+        "Bool 0"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Byte 255",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 0",
+      "Results": [
+        "Bool 0",
+        "Bool 0",
+        "Bool 0",
+        "Bool 0"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        "Bool 0",
+        "Bool 0",
+        "Bool 0",
+        "Bool 0"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Float 1",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 0",
+      "Results": [
+        "Bool 0",
+        "Bool 0",
+        "Bool 0",
+        "Bool 0"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        "Bool 0",
+        "Bool 0",
+        "Bool 0",
+        "Bool 0"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Bool 1",
+      "Results": [
+        "Bool 1",
+        "Bool 1",
+        "Bool 1",
+        "Bool 1"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Bool 0",
+      "Results": [
+        "Bool 0",
+        "Bool 0",
+        "Bool 0",
+        "Bool 0"
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Bool 1",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Short -32768",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Short 300",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Int 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Int 16777217",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Byte 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Byte 255",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Float 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Bool 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Bool 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        "Vector2 1065353216 1073741824",
+        "Vector2 1075838976 0",
+        "Vector2 1056964608 3229614080",
+        "Vector2 1069547520 3229614080"
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector2 1069547520 3221225472",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Short -32768",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Short 300",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Int 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Int 16777217",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Byte 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Byte 255",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Float 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Bool 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Bool 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        "Vector3 1065353216 1073741824 1077936128",
+        "Vector3 1075838976 0 1078355558",
+        "Vector3 1056964608 3229614080 3225000346",
+        "Vector3 1069547520 3229614080 1050253722"
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector3 1069547520 3221225472 1036831949",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Short -32768",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Short 300",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Int 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Int 16777217",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Byte 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Byte 255",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Float 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Bool 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Bool 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        "Vector4 1065353216 3221225472 4290772992 2147483648",
+        "Vector4 1075838976 3229614080 4290772992 1900671690",
+        "Vector4 1056964608 0 4290772992 1900671690",
+        "Vector4 1069547520 1082130432 4290772992 2147483648"
+      ]
+    },
+    {
+      "Old": "Vector4 1069547520 3221225472 1036831949 1900671690",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Sbyte -128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Sbyte 127",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Short -32768",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Short 300",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Int -2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Int 2147483647",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Int 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Int 16777217",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Long -9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Long 9223372036854775807",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Long 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Byte 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Byte 255",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Ushort 65535",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Uint 4294967295",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Ulong 18446744073709551615",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Ulong 9007199791611905",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1056964608",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1069547520",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1075838976",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 3204448256",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 3217031168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1123994829",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1124007936",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1132429312",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 3271589888",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1343554297",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1328730206",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1593905213",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1602475720",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 4290772992",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 2139095040",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 2139095039",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Float 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 9223372036854775808",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 4591870180066957722",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 4612811918334230528",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 4615063718147915776",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 13836183955189006336",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 4643158439260848128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 4643193623632936959",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 4643193623632936960",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 4746794007245986202",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 4746794007246405632",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 13970166044104327168",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 9094988921128908188",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 118622047889322841",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 18444492273895866368",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 18442240474082181120",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Double 4607182419605323776",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Bool 1",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Bool 0",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Vector2 1065353216 1073741824",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Vector3 1065353216 1073741824 1077936128",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Vector4 1065353216 3221225472 4290772992 2147483648",
+      "Results": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Old": "Color 100 50 25 200",
+      "Incoming": "Color 2 3 4 1",
+      "Results": [
+        "Color 2 3 4 1",
+        "Color 100 50 25 200",
+        "Color 100 50 25 200",
+        "Color 100 50 25 200"
+      ]
+    },
+    {
+      "Old": "String old",
+      "Incoming": "String abc",
+      "Results": [
+        "String abc",
+        "String abc",
+        "String abc",
+        "String abc"
+      ]
+    },
+    {
+      "Old": "String old",
+      "Incoming": "String ",
+      "Results": [
+        "String ",
+        "String ",
+        "String ",
+        "String "
+      ]
+    }
+  ],
+  "Equal": [
+    {
+      "A": "Float 0",
+      "B": "Float 0",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Float 0",
+      "B": "Float 2147483648",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Float 0",
+      "B": "Float 4290772992",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Float 0",
+      "B": "Float 4290772993",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Float 0",
+      "B": "Float 1065353216",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Float 2147483648",
+      "B": "Float 2147483648",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Float 2147483648",
+      "B": "Float 4290772992",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Float 2147483648",
+      "B": "Float 4290772993",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Float 2147483648",
+      "B": "Float 1065353216",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Float 4290772992",
+      "B": "Float 4290772992",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Float 4290772992",
+      "B": "Float 4290772993",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Float 4290772992",
+      "B": "Float 1065353216",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Float 4290772993",
+      "B": "Float 4290772993",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Float 4290772993",
+      "B": "Float 1065353216",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Float 1065353216",
+      "B": "Float 1065353216",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Double 0",
+      "B": "Double 0",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Double 0",
+      "B": "Double 9223372036854775808",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Double 0",
+      "B": "Double 18444492273895866368",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Double 0",
+      "B": "Double 18444492273895866369",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Double 9223372036854775808",
+      "B": "Double 9223372036854775808",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Double 9223372036854775808",
+      "B": "Double 18444492273895866368",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Double 9223372036854775808",
+      "B": "Double 18444492273895866369",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Double 18444492273895866368",
+      "B": "Double 18444492273895866368",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Double 18444492273895866368",
+      "B": "Double 18444492273895866369",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Double 18444492273895866369",
+      "B": "Double 18444492273895866369",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector2 0 1065353216",
+      "B": "Vector2 0 1065353216",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector2 0 1065353216",
+      "B": "Vector2 2147483648 1065353216",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector2 0 1065353216",
+      "B": "Vector2 4290772992 1065353216",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Vector2 2147483648 1065353216",
+      "B": "Vector2 2147483648 1065353216",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector2 2147483648 1065353216",
+      "B": "Vector2 4290772992 1065353216",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Vector2 4290772992 1065353216",
+      "B": "Vector2 4290772992 1065353216",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector3 0 1065353216 1073741824",
+      "B": "Vector3 0 1065353216 1073741824",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector3 0 1065353216 1073741824",
+      "B": "Vector3 0 1065353216 2147483648",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Vector3 0 1065353216 1073741824",
+      "B": "Vector3 0 1065353216 0",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Vector3 0 1065353216 1073741824",
+      "B": "Vector3 0 1065353216 4290772992",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Vector3 0 1065353216 2147483648",
+      "B": "Vector3 0 1065353216 2147483648",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector3 0 1065353216 2147483648",
+      "B": "Vector3 0 1065353216 0",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector3 0 1065353216 2147483648",
+      "B": "Vector3 0 1065353216 4290772992",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Vector3 0 1065353216 0",
+      "B": "Vector3 0 1065353216 0",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector3 0 1065353216 0",
+      "B": "Vector3 0 1065353216 4290772992",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Vector3 0 1065353216 4290772992",
+      "B": "Vector3 0 1065353216 4290772992",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector4 0 0 0 0",
+      "B": "Vector4 0 0 0 0",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector4 0 0 0 0",
+      "B": "Vector4 0 0 0 2147483648",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector4 0 0 0 0",
+      "B": "Vector4 0 4290772992 0 0",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Vector4 0 0 0 2147483648",
+      "B": "Vector4 0 0 0 2147483648",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Vector4 0 0 0 2147483648",
+      "B": "Vector4 0 4290772992 0 0",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Vector4 0 4290772992 0 0",
+      "B": "Vector4 0 4290772992 0 0",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Color 0 0 0 0",
+      "B": "Color 0 0 0 0",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Color 0 0 0 0",
+      "B": "Color 0 0 0 255",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Color 0 0 0 255",
+      "B": "Color 0 0 0 255",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Int 0",
+      "B": "Int 0",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Uint 0",
+      "B": "Uint 0",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Bool 0",
+      "B": "Bool 0",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Bool 0",
+      "B": "Bool 1",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "Bool 1",
+      "B": "Bool 1",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "String ",
+      "B": "String ",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "String ",
+      "B": "String a",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "String ",
+      "B": "String A",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "String a",
+      "B": "String a",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "String a",
+      "B": "String A",
+      "Equal": false,
+      "InSet": false
+    },
+    {
+      "A": "String A",
+      "B": "String A",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Byte 1",
+      "B": "Byte 1",
+      "Equal": true,
+      "InSet": true
+    },
+    {
+      "A": "Sbyte 1",
+      "B": "Sbyte 1",
+      "Equal": true,
+      "InSet": true
+    }
+  ]
+}

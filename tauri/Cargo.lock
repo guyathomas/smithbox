@@ -923,6 +923,23 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
+name = "ed-gparam"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "sb-containers",
+ "sb-contract",
+ "sb-edit",
+ "sb-io",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
 name = "ed-param"
 version = "3.0.0"
 dependencies = [
@@ -1553,6 +1570,7 @@ checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 name = "headless"
 version = "3.0.0"
 dependencies = [
+ "ed-gparam",
  "ed-param",
  "ed-project",
  "sb-contract",
