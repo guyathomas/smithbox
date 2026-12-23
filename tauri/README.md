@@ -24,6 +24,11 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-facegen` | FaceGen models (TRI, EGM, EGT, CTL) and FLVER2TRI |
 | `crates/sb-fields` | Access to the fields of any object by name, for the property editors |
 | `crates/sb-msb` | Maps (MSB) |
+| `crates/sb-maps` | Maps as the editors load and save them, and what is known about their fields |
+| `crates/sb-hkgeom` | Collision and navigation geometry in Havok files |
+| `crates/sb-fbx` | FBX files (binary and ASCII), and animations and skinned meshes in them |
+| `crates/sb-fxmodel` | One model over the effect files of every game, and the simulation that previews them |
+| `crates/sb-resources` | What the renderer loads: animation data and material definitions (started) |
 | `crates/sb-contract` | What all editors share: projects, commands, tasks, events, edits, properties, lists. Start here for anything above the formats |
 | `crates/sb-settings` | Settings, shortcuts, themes, texts |
 | `crates/sb-project` | Project files over the game's files, and what is known about a project |
