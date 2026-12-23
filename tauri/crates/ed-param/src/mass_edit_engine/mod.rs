@@ -52,7 +52,7 @@
 //!
 //! Nothing is refused while the params are saved, as a save has its own copy.
 //!
-//! Not there yet: the searches `fmg` and `modifiedfilter` (see [`crate::search_engine`]).
+//! Not there: the search `modifiedfilter`, which fails in a script (see [`crate::search_engine`]).
 
 mod arguments;
 mod commands;

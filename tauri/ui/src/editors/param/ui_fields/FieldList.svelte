@@ -6,6 +6,8 @@
   import { defineShortcuts, keyText, navigate, report, useView } from '$lib/shell'
   import Distribution from '../references/Distribution.svelte'
   import Graph from '../references/Graph.svelte'
+  import Autofill from '../ui_mass_edit/Autofill.svelte'
+  import { massEditField } from '../ui_mass_edit/popup'
   import { cogMenu, fieldMenu, settingKeys, type FieldActions, type PanelSettings } from './menus'
 
   /** Every view of the Param Editor writes into this one. */
@@ -61,6 +63,7 @@
       settings.ParamEditor_Field_Context_Display_Field_Value_Distribution === false
         ? undefined
         : (name) => (counted = name),
+    massEdit: (how, field) => massEditField(api, view.view, how, field),
   })
 
   defineShortcuts([
@@ -94,6 +97,7 @@
         tip={error ?? t('PARAM_FieldWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
       />
       {#if !panel.isStay}
+        <Autofill {api} part="Fields" onfill={(text) => void search(text).catch(report)} />
         <IconButton
           icon="Filter"
           label={t('PARAM_FieldWindow_CogMenu_Filter_By_Modified')}
