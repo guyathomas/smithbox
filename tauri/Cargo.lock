@@ -3338,9 +3338,13 @@ dependencies = [
 name = "sb-viewport"
 version = "3.0.0"
 dependencies = [
+ "indexmap",
+ "sb-contract",
+ "sb-edit",
  "sb-io",
  "sb-msb",
  "sb-settings",
+ "serde",
  "serde_json",
 ]
 
