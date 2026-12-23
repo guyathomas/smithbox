@@ -1,6 +1,6 @@
 //! Havok, navigation and cutscene files.
 
-pub(crate) mod anibnd_hkx;
+pub mod anibnd_hkx;
 pub(crate) mod anibnd_tae;
 pub mod cutscene;
 pub mod hkx;

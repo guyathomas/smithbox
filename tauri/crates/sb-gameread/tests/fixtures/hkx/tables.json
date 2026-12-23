@@ -1,0 +1,257 @@
+[
+  {
+    "Version": "hk_2012.1.0-r1",
+    "TypeSections": [],
+    "OlderVersions": [],
+    "Flags": [
+      false,
+      false,
+      true,
+      false,
+      true
+    ],
+    "BaseSize": 24,
+    "Compendiums": [],
+    "Hashes": [
+      0,
+      14695981039346656037
+    ],
+    "Classes": [
+      1353,
+      14114905323987629659
+    ]
+  },
+  {
+    "Version": "hk_2014.1.0-r1",
+    "TypeSections": [],
+    "OlderVersions": [],
+    "Flags": [
+      false,
+      false,
+      true,
+      true,
+      false
+    ],
+    "BaseSize": 16,
+    "Compendiums": [],
+    "Hashes": [
+      0,
+      14695981039346656037
+    ],
+    "Classes": [
+      1353,
+      14114905323987629659
+    ]
+  },
+  {
+    "Version": "20150100",
+    "TypeSections": [
+      "TPTR",
+      "TSTR",
+      "TNAM",
+      "FSTR",
+      "TBOD",
+      "THSH",
+      "TPAD",
+      "TSEQ"
+    ],
+    "OlderVersions": [],
+    "Flags": [
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "BaseSize": 16,
+    "Compendiums": [],
+    "Hashes": [
+      60,
+      16666025288582031807
+    ],
+    "Classes": [
+      1353,
+      14114905323987629659
+    ]
+  },
+  {
+    "Version": "20160200",
+    "TypeSections": [
+      "TPTR",
+      "TSTR",
+      "FSTR",
+      "ASTR",
+      "TNA1",
+      "TBDY",
+      "THSH",
+      "TPAD",
+      "TSEQ",
+      "TNAM",
+      "TBOD"
+    ],
+    "OlderVersions": [
+      "20150100"
+    ],
+    "Flags": [
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "BaseSize": 24,
+    "Compendiums": [
+      [
+        4735226560155063519,
+        219,
+        2664554979090920482
+      ],
+      [
+        7551017466977542413,
+        219,
+        2664554979090920482
+      ],
+      [
+        11082666878489035482,
+        219,
+        2664554979090920482
+      ],
+      [
+        14947612977982067521,
+        219,
+        2664554979090920482
+      ]
+    ],
+    "Hashes": [
+      235,
+      12829940384296933913
+    ],
+    "Classes": [
+      1353,
+      14114905323987629659
+    ]
+  },
+  {
+    "Version": "20180100",
+    "TypeSections": [
+      "TPTR",
+      "TSTR",
+      "FSTR",
+      "ASTR",
+      "TNA1",
+      "TBDY",
+      "TSHA",
+      "THSH",
+      "TPRO",
+      "TPHS",
+      "TPAD",
+      "TSEQ",
+      "TNAM",
+      "TBOD"
+    ],
+    "OlderVersions": [],
+    "Flags": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "BaseSize": 24,
+    "Compendiums": [
+      [
+        4343818826680335883,
+        217,
+        11552655020412048643
+      ],
+      [
+        5034003184855479547,
+        220,
+        3548616851223831470
+      ],
+      [
+        10548232073093339771,
+        220,
+        3548616851223831470
+      ],
+      [
+        18114984078494386363,
+        220,
+        3548616851223831470
+      ]
+    ],
+    "Hashes": [
+      157,
+      18161680953376197603
+    ],
+    "Classes": [
+      1353,
+      14114905323987629659
+    ]
+  },
+  {
+    "Version": "20190100",
+    "TypeSections": [
+      "TPTR",
+      "TST1",
+      "FST1",
+      "AST1",
+      "TSTR",
+      "FSTR",
+      "ASTR",
+      "TNA1",
+      "TBDY",
+      "TSHA",
+      "THSH",
+      "TPRO",
+      "TPHS",
+      "TPAD"
+    ],
+    "OlderVersions": [
+      "20160200"
+    ],
+    "Flags": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "BaseSize": 24,
+    "Compendiums": [
+      [
+        5795498994633658529,
+        76,
+        15778101162534434699
+      ],
+      [
+        5916864943547243975,
+        63,
+        10609758344059486298
+      ],
+      [
+        7135106651130406257,
+        63,
+        10609758344059486298
+      ],
+      [
+        8138526449720399203,
+        76,
+        15778101162534434699
+      ],
+      [
+        12889369057184328010,
+        76,
+        15778101162534434699
+      ]
+    ],
+    "Hashes": [
+      84,
+      10947512437158683815
+    ],
+    "Classes": [
+      1353,
+      14114905323987629659
+    ]
+  }
+]

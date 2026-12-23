@@ -31,6 +31,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Andre\Andre.Formats\Andre.Formats.csproj" />
     <ProjectReference Include="..\..\src\Andre\Andre.IO\Andre.IO.csproj" />
-    <ProjectReference Include="..\..\src\Havok\Havok.Files\Havok.Files.csproj" Condition="'$(Only)' == '' Or $(Only.StartsWith('Havok'))" />
+    <ProjectReference Include="..\..\src\Havok\Havok.Files\Havok.Files.csproj" Condition="'$(Only)' == '' Or $(Only.StartsWith('Havok')) Or $(Only.EndsWith('Hkx'))" />
   </ItemGroup>
 </Project>
