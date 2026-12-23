@@ -1,0 +1,738 @@
+{
+  "Game": "DB_NT",
+  "Map": "db_nt/full",
+  "Transforms": {
+    "Count": 212,
+    "Rounds": [
+      "76df6c58f0307d2b",
+      "b781b0f96fb0be5f",
+      "9cf640a1cbccc935",
+      "f6c1f4d1c7959a60",
+      "6596c4b70c53ca15",
+      "cdf108adc0cfa8b5",
+      "bbab2fc33efb8f60",
+      "9d1f44bf8eb33593",
+      "3b1fac0a555fe716",
+      "e0ee331c87b50c77",
+      "f37501361e32b922",
+      "8803eb57421adf9d"
+    ],
+    "Kinds": "c85632a738b7915d",
+    "Samples": {
+      "3": "4459549CC379D70AC3999C083F40189E3F28EDDD3BE82DC0BD1BB8243F80000040079DB23F68F5C3 C02A112EBEE1808B3FB6BE34 C02A112FBEE180963FB6BE34 C40AA106C476827F42BBE4DD3E6239CB3EF404513EA0B7813F4A78283F8000003F8000003F800000 C3E31A23C405075EC43924583F49F0B83E8A232A3E5271FBBF0337573F80000040079DB23F68F5C3 BE3C2C273F4949C53F170444000000003F37E17E3FA689BDBFC1560D00000000BF56F2433D808CC8BEB0C05000000000C3E31A25C405075CC43924573F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 44264F2245566CF444D3721C3E88DF183F4EF4B2BEBE23B53EBD90423F9EE6A07FC000003F719E56 Position=44264F2245566CF444D3721C Rotation=4257C73742FC59BE4110BE5F Scale=3F9EE6A07FC000003F719E56 Position=43E62F5C43D4678D4428AD3F Rotation=4319BC3543108EF341583037 keep Position=447BC52A440571A1C4625A00",
+      "28": "C3BB3B85C17849BAC46A3BD73E5BF602BF48C0DDBEDDE77EBEC6FECF3F8000000000000000000000 BF8140F7400E2A0833C00000 BF8140F8400E2A0933C00000 C40AA106C476827F42BBE4DD3E6239CB3EF404513EA0B7813F4A78283F8000003F8000003F800000 C4BD9D4CC497D61FC2D331073D35F7B0BF77F7F3BE41B2DC3E1EA9073F8000000000000000000000 BF6BE244BEC6C7103C82D0B9000000000000000000000000000000000000000000000000000000000000000000000000C4BD9D4CC497D61FC2D330F73F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 442FE6BF44D59D4E454738443EAAD846BED5188F3F3CA06B3ED4AA164080B4390000000000000000 Position=442FE6BF44D59D4E45473844 Rotation=42DA36F5C2EA99EB419C41CA Position=42D6A979C329DEB843D4F021 Rotation=C1E75A32C2CD7D1D41D21E4E keep",
+      "53": "438D1127C41EEAB0C3E2CEB8BE972CEC3E7949A3BF367C243F1675593F8000003F8000003F800000 40490FDBC016CBE4BFB08325 40490FDBC016CBE2BFB08325 C40AA106C476827F42BBE4DD3E6239CB3EF404513EA0B7813F4A78283F8000003F8000003F800000 C429D14AC4978308C42DCDA53E9FFBF53ED0D1C3BF12E40E3F2346963F8000003F8000003F800000 3EB54154BF4B6258BEFCA56C00000000BEA5673F3EC853A9BF5C993F000000003F60AF353EEDCEE4BDF1F52A00000000C429D14CC4978308C42DCDA63F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 453B76854488F270404E6580BE71C91A3C1E3D083EE6E0FCBF5C572200000000418555563F47111F Position=453B76854488F270404E6580 Rotation=421E2977419283B9C24D565C Position=4410375C440CA8A4440FA9FC Rotation=42E4B63AC299D4D7C2470559 keep",
+      "78": "445DACCDC3235F7DC3E057CFBF16ED9EBF200F6ABEC0E8CA3EB104CB4042E148402147AE4095A9FC BFC60458BFD2A55A3EFE690C BFC60457BFD2A55A3EFE690C C40AA106C476827F42BBE4DD3E6239CB3EF404513EA0B7813F4A78283F8000003F8000003F800000 C415C8EAC3E1DDA8C43DA3F5BED02CECBE695CBCBEAA25713F51E8084042E148402147AE4095A9FC 3FF2E59F3F3F82D94010B188000000003F808E103FE74D85BFB8704900000000C0496A9640433CB43FD0E9C600000000C415C8EBC3E1DDA6C43DA3F53F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 C2ADF000C432D22D44E313E4BF64FA3EBEAC2A2CBD7157B4BE93E2DF7F8000007F80000040AA8B4A Position=C2ADF000C432D22D44E313E4 Rotation=430DD58E40D3766B421DD92E Position=440ECFCFC3A2EC8BC3180189 Rotation=C3006F0DC30C9820417C88DF keep",
+      "103": "C315D893441A60F643F583D7BD3902E5BF1A6B8D3D0C46ACBF4BAA813F8000003F8000003F800000 3DE84D693FA6132E00000000 3DE84D693FA6132E00000000 C40AA106C476827F42BBE4DD3E6239CB3EF404513EA0B7813F4A78283F8000003F8000003F800000 C3AC86EAC42A47F84449ADEEBED594E9BF55A146BDE32444BEAF5C413F8000003F8000003F800000 BF43EBF23E750162BF18F79C00000000BE6016953F46BC8C3F1754F3000000003F1AF5753F154ABABF0AB15E00000000C3AC86E8C42A47F84449ADED3F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 C44FF56843A47B28440D95243E27610EBF3143B3BCB22580BF33CF27404CD223409FAF563F491EA0 Position=C44FF56843A47B28440D9524 Rotation=C175BD0B42AF4FCAC134AE3F Position=C2113333C3BCDDD340B420C5 Rotation=C25AE8D4C1D21E54C281E80A keep",
+      "128": "C43BEC29C29AB852C3ED220CBEAF46973EB5FC8F3F5BAD5D3E1134043F8000003F8000003F800000 C016CBE44018796532800000 C016CBE44018796532800000 C40AA106C476827F42BBE4DD3E6239CB3EF404513EA0B7813F4A78283F8000003F8000003F800000 C4983926C4C1897D4392D60ABF096D563F254EF43EF68853BE8081253F8000003F8000003F800000 BF5E06C0BEF4E9DA3E0D1E19000000003EFB0C2ABF5E61753D90935D000000003DB0037B3E03E35D3F7CE99F00000000C4983926C4C1897D4392D60D3F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 C5370CCC44E09033449853343CF294203F4388DABECBA5EE3F01E8F840D36CC83F69FBE700000000 Position=C5370CCC44E0903344985334 Rotation=422C549742F2580BC1A80A5E Position=3F16C8B4C3C6F49C43AFBC4A Rotation=41B4EDFFC2FEF0D7C1D21E4F keep Position=C4E651CD431AE008C4517702",
+      "153": "0000000000000000000000000000000000000000000000003F8000003F8000003F8000003F800000 800000008000000000000000 800000008000000000000000 C40AA106C476827F42BBE4DD3E6239CB3EF404513EA0B7813F4A78283F8000003F8000003F800000 C40AA106C476827F42BBE4DD3E6239CB3EF404513EA0B7813F4A78283F8000003F8000003F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 441FCEB7448FAC2F449DEC04BEB0F2E8BEF0C8233F1664133F0F84203EAE44AA3F9025233E6C1D4E keep",
+      "178": "0000000000000000000000000000000000000000000000003F8000003F8000003F8000003F800000 800000008000000000000000 800000008000000000000000 C40AA106C476827F42BBE4DD3E6239CB3EF404513EA0B7813F4A78283F8000003F8000003F800000 C40AA106C476827F42BBE4DD3E6239CB3EF404513EA0B7813F4A78283F8000003F8000003F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 44FC9795453308D5C48C97B5BEB3A2D23EF8D4FE3F4BF632BD9DC91C3FB438343EF8F9DF3F153361 keep",
+      "203": "C40AA106C476827F42BBE4DDBE6239CBBEF40452BEA0B781BF4A78283F8000003F8000003F800000 3D91A8703F8710803F490FDD 3D91A8733F8710813F490FDD 0000000000000000000000000000000000000000000000003F8000003F8000003F8000003F800000 C40AA106C476827F42BBE4DDBE6239CBBEF40452BEA0B781BF4A78283F8000003F8000003F800000 3EB281E03F3504F5BF1D7C5F00000000BE9267023F348FCA3F260EB3000000003F647F83BD4DD1603EE56D3E00000000C40AA106C476827F42BBE4DD3F800000 3F800000000000000000000000000000000000003F800000000000000000000000000000000000003F800000000000000000000000000000000000003F800000 449DDF3CC47AFC6EC411CCF3BC55BD00BF72ABE13E5E359D3E6E4E7C3F20F3D940297E343F0398A0 Position=449DDF3CC47AFC6EC411CCF3 Rotation=41C0EC7EC319F53840E7242A Scale=3F20F3D940297E343F0398A0 Position=440A9687C4463E35C3FFA4FE Rotation=C2E05787420D6655C299BC39 keep"
+    }
+  },
+  "References": {
+    "Renamed": [
+      "92=PrefabAssets b",
+      "96=PrefabAssets b",
+      "132=PrefabAssets b",
+      "71=PrefabAssets b",
+      "38=PrefabAssets b",
+      "144=Unknown32s a",
+      "93=ObjActs a",
+      "163=Unknown32s a",
+      "40=MufflingPlanes a",
+      "32=MufflingPlanes a",
+      "91=PrefabAssets b",
+      "113=MapNameOverrides a",
+      "15=PrefabAssets b",
+      "112=Others b",
+      "0=PrefabAssets b",
+      "108=Collisions b",
+      "6=Collisions a",
+      "91=PrefabAssets b",
+      "152=PrefabAssets b",
+      "30=PrefabAssets b",
+      "170=BuddySummonPoints a",
+      "136=PatrolPoints a",
+      "176=PrefabAssets b",
+      "95=MapGridLayerConnections a"
+    ],
+    "From": {
+      "13": [
+        "Collisions b=7,108"
+      ],
+      "17": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "19": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "21": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "23": [
+        "Others b=112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181",
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "25": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "27": [
+        "Others b=112,141,181",
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "29": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "31": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "33": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "35": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "37": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "39": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "41": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "43": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "45": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "47": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "49": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "51": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "53": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "55": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "57": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "59": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "61": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "63": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "65": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "67": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "69": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "71": [
+        "PrefabAssets b=0,15,30,38,91,92,96,132,152,176"
+      ],
+      "73": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "75": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "77": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "79": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "81": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "83": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "85": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "87": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "89": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "91": [
+        "PrefabAssets b=0,15,30,38,71,92,96,132,152,176"
+      ],
+      "93": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "95": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "97": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "99": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "101": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "103": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "105": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "107": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "109": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "111": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "113": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "115": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "117": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "119": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "121": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "123": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "125": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "127": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "129": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "131": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "133": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "135": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "137": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "139": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "141": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "143": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "145": [
+        "Others b=112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181",
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "147": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "149": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "151": [
+        "Others b=112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181",
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "153": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176,0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "155": [
+        "Others b=112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181",
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "157": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "159": [
+        "Others b=112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181,112,141,181",
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176"
+      ],
+      "161": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "163": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "165": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "167": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "169": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "171": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "173": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "175": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "177": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "179": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141,181"
+      ],
+      "181": [
+        "PrefabAssets b=0,15,30,38,71,91,92,96,132,152,176",
+        "Others b=112,141"
+      ]
+    },
+    "To": {
+      "0": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "7": "13",
+      "15": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "30": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "38": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "71": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "91": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "92": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "96": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "108": "13",
+      "112": "23,27,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "132": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "141": "23,27,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "152": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "176": "17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181",
+      "181": "23,27,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179"
+    },
+    "Exact": [
+      "13 ParentHitName 7",
+      "17 Common_PartName 0",
+      "19 Common_PartName 0",
+      "21 Common_PartName 0",
+      "23 ChildRegionNames[0] 112",
+      "23 ChildRegionNames[2] 112",
+      "23 ChildRegionNames[3] 112",
+      "23 ChildRegionNames[5] 112",
+      "23 ChildRegionNames[6] 112",
+      "23 ChildRegionNames[8] 112",
+      "23 ChildRegionNames[9] 112",
+      "23 ChildRegionNames[10] 112",
+      "23 ChildRegionNames[12] 112",
+      "23 ChildRegionNames[13] 112",
+      "23 ChildRegionNames[15] 112",
+      "23 Common_PartName 0",
+      "25 Common_PartName 0",
+      "27 WindAreaName 112",
+      "27 Common_PartName 0",
+      "29 Common_PartName 0",
+      "31 Common_PartName 0",
+      "33 Common_PartName 0",
+      "35 Common_PartName 0",
+      "37 Common_PartName 0",
+      "39 Common_PartName 0",
+      "41 Common_PartName 0",
+      "43 Common_PartName 0",
+      "45 Common_PartName 0",
+      "47 Common_PartName 0",
+      "49 Common_PartName 0",
+      "51 Common_PartName 0",
+      "53 Common_PartName 0",
+      "55 Common_PartName 0",
+      "57 Common_PartName 0",
+      "59 Common_PartName 0",
+      "61 Common_PartName 0",
+      "63 Common_PartName 0",
+      "65 Common_PartName 0",
+      "67 Common_PartName 0",
+      "69 Common_PartName 0",
+      "71 Common_PartName 0",
+      "73 Common_PartName 0",
+      "75 Common_PartName 0",
+      "77 Common_PartName 0",
+      "79 Common_PartName 0",
+      "81 Common_PartName 0",
+      "83 Common_PartName 0",
+      "85 Common_PartName 0",
+      "87 Common_PartName 0",
+      "89 Common_PartName 0",
+      "91 Common_PartName 0",
+      "93 Common_PartName 0",
+      "95 Common_PartName 0",
+      "97 Common_PartName 0",
+      "99 Common_PartName 0",
+      "101 Common_PartName 0",
+      "103 Common_PartName 0",
+      "105 Common_PartName 0",
+      "107 Common_PartName 0",
+      "109 Common_PartName 0",
+      "111 Common_PartName 0",
+      "113 Common_PartName 0",
+      "115 Common_PartName 0",
+      "117 Common_PartName 0",
+      "119 Common_PartName 0",
+      "121 Common_PartName 0",
+      "123 Common_PartName 0",
+      "125 Common_PartName 0",
+      "127 Common_PartName 0",
+      "129 Common_PartName 0",
+      "131 Common_PartName 0",
+      "133 Common_PartName 0",
+      "135 Common_PartName 0",
+      "137 Common_PartName 0",
+      "139 Common_PartName 0",
+      "141 Common_PartName 0",
+      "143 TreasurePartName 0",
+      "143 PartName 0",
+      "143 RegionName 112",
+      "145 SpawnRegionNames[0] 112",
+      "145 SpawnRegionNames[2] 112",
+      "145 SpawnRegionNames[3] 112",
+      "145 SpawnRegionNames[5] 112",
+      "145 SpawnRegionNames[6] 112",
+      "145 SpawnPartNames[0] 0",
+      "145 SpawnPartNames[2] 0",
+      "145 SpawnPartNames[3] 0",
+      "145 SpawnPartNames[5] 0",
+      "145 SpawnPartNames[6] 0",
+      "145 SpawnPartNames[8] 0",
+      "145 SpawnPartNames[9] 0",
+      "145 SpawnPartNames[10] 0",
+      "145 SpawnPartNames[12] 0",
+      "145 SpawnPartNames[13] 0",
+      "145 SpawnPartNames[15] 0",
+      "145 SpawnPartNames[16] 0",
+      "145 SpawnPartNames[18] 0",
+      "145 SpawnPartNames[19] 0",
+      "145 SpawnPartNames[20] 0",
+      "145 SpawnPartNames[22] 0",
+      "145 SpawnPartNames[23] 0",
+      "145 SpawnPartNames[25] 0",
+      "145 SpawnPartNames[26] 0",
+      "145 SpawnPartNames[28] 0",
+      "145 SpawnPartNames[29] 0",
+      "145 SpawnPartNames[30] 0",
+      "145 PartName 0",
+      "145 RegionName 112",
+      "147 ObjActPartName 0",
+      "147 PartName 0",
+      "147 RegionName 112",
+      "149 PartName 0",
+      "149 RegionName 112",
+      "151 WalkRegionNames[0] 112",
+      "151 WalkRegionNames[2] 112",
+      "151 WalkRegionNames[3] 112",
+      "151 WalkRegionNames[5] 112",
+      "151 WalkRegionNames[6] 112",
+      "151 WalkRegionNames[8] 112",
+      "151 WalkRegionNames[9] 112",
+      "151 WalkRegionNames[10] 112",
+      "151 WalkRegionNames[12] 112",
+      "151 WalkRegionNames[13] 112",
+      "151 WalkRegionNames[15] 112",
+      "151 WalkRegionNames[16] 112",
+      "151 WalkRegionNames[18] 112",
+      "151 WalkRegionNames[19] 112",
+      "151 WalkRegionNames[20] 112",
+      "151 WalkRegionNames[22] 112",
+      "151 WalkRegionNames[23] 112",
+      "151 WalkRegionNames[25] 112",
+      "151 WalkRegionNames[26] 112",
+      "151 WalkRegionNames[28] 112",
+      "151 WalkRegionNames[29] 112",
+      "151 WalkRegionNames[30] 112",
+      "151 WalkRegionNames[32] 112",
+      "151 WalkRegionNames[33] 112",
+      "151 WalkRegionNames[35] 112",
+      "151 WalkRegionNames[36] 112",
+      "151 WalkRegionNames[38] 112",
+      "151 WalkRegionNames[39] 112",
+      "151 WalkRegionNames[40] 112",
+      "151 WalkRegionNames[42] 112",
+      "151 WalkRegionNames[43] 112",
+      "151 WalkRegionNames[45] 112",
+      "151 WalkRegionNames[46] 112",
+      "151 WalkRegionNames[48] 112",
+      "151 WalkRegionNames[49] 112",
+      "151 WalkRegionNames[50] 112",
+      "151 WalkRegionNames[52] 112",
+      "151 WalkRegionNames[53] 112",
+      "151 WalkRegionNames[55] 112",
+      "151 WalkRegionNames[56] 112",
+      "151 WalkRegionNames[58] 112",
+      "151 WalkRegionNames[59] 112",
+      "151 WalkRegionNames[60] 112",
+      "151 WalkRegionNames[62] 112",
+      "151 WalkRegionNames[63] 112",
+      "151 PartName 0",
+      "151 RegionName 112",
+      "153 GroupPartsNames[0] 0",
+      "153 GroupPartsNames[2] 0",
+      "153 GroupPartsNames[3] 0",
+      "153 GroupPartsNames[5] 0",
+      "153 GroupPartsNames[6] 0",
+      "153 GroupPartsNames[8] 0",
+      "153 GroupPartsNames[9] 0",
+      "153 GroupPartsNames[10] 0",
+      "153 GroupPartsNames[12] 0",
+      "153 GroupPartsNames[13] 0",
+      "153 GroupPartsNames[15] 0",
+      "153 GroupPartsNames[16] 0",
+      "153 GroupPartsNames[18] 0",
+      "153 GroupPartsNames[19] 0",
+      "153 GroupPartsNames[20] 0",
+      "153 GroupPartsNames[22] 0",
+      "153 GroupPartsNames[23] 0",
+      "153 GroupPartsNames[25] 0",
+      "153 GroupPartsNames[26] 0",
+      "153 GroupPartsNames[28] 0",
+      "153 GroupPartsNames[29] 0",
+      "153 GroupPartsNames[30] 0",
+      "153 PartName 0",
+      "153 RegionName 112",
+      "155 RegionNames[0] 112",
+      "155 RegionNames[2] 112",
+      "155 RegionNames[3] 112",
+      "155 RegionNames[5] 112",
+      "155 RegionNames[6] 112",
+      "155 RegionNames[8] 112",
+      "155 RegionNames[9] 112",
+      "155 RegionNames[10] 112",
+      "155 RegionNames[12] 112",
+      "155 RegionNames[13] 112",
+      "155 RegionNames[15] 112",
+      "155 RegionNames[16] 112",
+      "155 RegionNames[18] 112",
+      "155 RegionNames[19] 112",
+      "155 RegionNames[20] 112",
+      "155 RegionNames[22] 112",
+      "155 RegionNames[23] 112",
+      "155 RegionNames[25] 112",
+      "155 RegionNames[26] 112",
+      "155 RegionNames[28] 112",
+      "155 RegionNames[29] 112",
+      "155 RegionNames[30] 112",
+      "155 RegionNames[32] 112",
+      "155 RegionNames[33] 112",
+      "155 RegionNames[35] 112",
+      "155 RegionNames[36] 112",
+      "155 RegionNames[38] 112",
+      "155 RegionNames[39] 112",
+      "155 RegionNames[40] 112",
+      "155 RegionNames[42] 112",
+      "155 RegionNames[43] 112",
+      "155 RegionNames[45] 112",
+      "155 RegionNames[46] 112",
+      "155 RegionNames[48] 112",
+      "155 RegionNames[49] 112",
+      "155 RegionNames[50] 112",
+      "155 RegionNames[52] 112",
+      "155 RegionNames[53] 112",
+      "155 RegionNames[55] 112",
+      "155 RegionNames[56] 112",
+      "155 RegionNames[58] 112",
+      "155 RegionNames[59] 112",
+      "155 RegionNames[60] 112",
+      "155 RegionNames[62] 112",
+      "155 RegionNames[63] 112",
+      "155 PartName 0",
+      "155 RegionName 112",
+      "157 PartName 0",
+      "157 RegionName 112",
+      "159 RegionNames[0] 112",
+      "159 RegionNames[2] 112",
+      "159 RegionNames[3] 112",
+      "159 RegionNames[5] 112",
+      "159 RegionNames[6] 112",
+      "159 RegionNames[8] 112",
+      "159 RegionNames[9] 112",
+      "159 RegionNames[10] 112",
+      "159 RegionNames[12] 112",
+      "159 RegionNames[13] 112",
+      "159 RegionNames[15] 112",
+      "159 RegionNames[16] 112",
+      "159 RegionNames[18] 112",
+      "159 RegionNames[19] 112",
+      "159 RegionNames[20] 112",
+      "159 RegionNames[22] 112",
+      "159 RegionNames[23] 112",
+      "159 RegionNames[25] 112",
+      "159 RegionNames[26] 112",
+      "159 RegionNames[28] 112",
+      "159 RegionNames[29] 112",
+      "159 RegionNames[30] 112",
+      "159 PartName 0",
+      "159 RegionName 112",
+      "161 PartName 0",
+      "161 RegionName 112",
+      "163 PartName 0",
+      "163 RegionName 112",
+      "165 PartName 0",
+      "165 RegionName 112",
+      "167 PartName 0",
+      "167 RegionName 112",
+      "169 PartName 0",
+      "169 RegionName 112",
+      "171 PartName 0",
+      "171 RegionName 112",
+      "173 PartName 0",
+      "173 RegionName 112",
+      "175 PartName 0",
+      "175 RegionName 112",
+      "177 PartName 0",
+      "177 RegionName 112",
+      "179 PartName 0",
+      "179 RegionName 112",
+      "181 PartName 0",
+      "181 RegionName 112"
+    ]
+  },
+  "Fields": {
+    "Names": "ActionButtonID AltDisplayGroups AltDisplayGroupsMask AltDrawGroups AltDrawGroupsMask AmbientDiffuseIntensity AmbientSpecularIntensity AnimationID AntiExposureRate ApplyParallaxCorrection AtlasID BackupEventAnimID BakesIrradianceVolumeDirect BakesIrradianceVolumeIndirect BakesShadow BoundsMax BoundsMin ByteValue CachesShadow CastShadows CharaInitParamID CharaInitParamId CharacterModelName ChildRegionNames Children Coefficients CollisionNumber CollisionPosition ColorMapName Common_EntityID Common_PartName Common_VariationID CondemnedSpEffectSetParamIds ConnectedNavmeshIndex ConnectedNavmeshes ConnectionMapID Depth DiffuseColor DiffusePower DispGroups DisplayData DisplayDistance DisplayGroupData DisplayGroups DrawGroups Edges EffectID EnableEventFlagID End EntityData EntityGroupIDs EntityID EventFlagID EventID FaceCount FaceDataIndex FadeDistance Flags08 FlickerBrightnessMult FlickerIntervalMax FlickerIntervalMin FloatValue FogID GateNodes GenType GparamData GrassData GrassParamIds GroupPartsNames Guid Height HeightMapName Hidden HitFilterID HitPartName HorizontalFov ID InChest InitialSpawnCount InstanceID IntValue IrradianceVolumeDirectScale IrradianceVolumeIndirectScale ItemLotID ItemLotParamID LightID LightMask LightingModel LimitNum LocationTextID MapID MapStudioLayer MaterialName MaxGenNum MaxInterval MaxNum MaxSpawnDelay MessageID MessageSfxID MinGenNum MinInterval MinSpawnDelay ModelID ModelName NPCParamID Name NameID NavmeshID NearDistance NeighbourGateNodeCosts NoAltGroupMerge NodeSubID NpcParamId NpcThinkParamId ObjActEntityId ObjActParamId ObjActPartName OverridesScatteringG ParentHitName PartName PatrolRouteName PatrolType PickupAnimID PlatoonId PlatoonScriptId PlayRegionID Position PositionW Priority Probes ProjectionTextureName Properties Radius RandomAppearParamID RegionID RegionIndices RegionName RegionNames Rotation RotationW RotationY Scale ScaleW ScatteringFlickerInfluence ScatteringG ScatteringScale ScenarioPlacementParamID SceneGparamData ShadowColor ShadowDepthBias ShadowIntensity ShadowModelCullFlip ShadowSpecLevel Shape SibPath SoundID SoundType SourceRadius SpEffectSetParamIds SpawnPartNames SpawnRegionNames SpecularColor SpecularPower Start StartDisabled StateType Stuct98_MapID TalkID TargetEntityID TextureName3 TileData TransitionTime TranslucencyIntensity TranslucencyPower TreasurePartName Type UVOffset UVScale UniqueIdPart1 UniqueIdPart2 UniqueIdPart3 UniqueIdTime Unk00 Unk01 Unk02 Unk03 Unk04 Unk04_Struct98 Unk05 Unk06 Unk08 Unk08_Common Unk08_Struct98 Unk09_Common Unk0A Unk0A_Common Unk0B Unk0C Unk0C_Common Unk0C_Struct98 Unk0D Unk0D_Common Unk0E Unk0E_Common Unk0F Unk10 Unk100 Unk104 Unk108 Unk10C Unk10_Struct98 Unk11 Unk110 Unk114 Unk118 Unk11C Unk12 Unk120 Unk124 Unk128 Unk12C Unk130 Unk134 Unk138 Unk13C Unk14 Unk140 Unk144 Unk148 Unk14C Unk14_Base Unk14_Common Unk14_Struct98 Unk15 Unk150 Unk154 Unk158 Unk15C Unk16 Unk160 Unk164 Unk168 Unk16C Unk17 Unk18 Unk18_Common Unk18_Struct98 Unk1A Unk1B Unk1C Unk1C_Common Unk1C_Struct98 Unk1D Unk20 Unk24 Unk26 Unk27 Unk28 Unk2C Unk2D Unk2E Unk2F Unk30 Unk32 Unk33 Unk34 Unk35 Unk36 Unk38 Unk3C Unk3E Unk40 Unk40_Region Unk42 Unk43 Unk44 Unk48 Unk49 Unk4A Unk4C Unk50 Unk54 Unk58 Unk5C Unk60 Unk64 Unk68 Unk6C Unk70 Unk74 Unk78 Unk7C Unk80 Unk84 Unk88 Unk88Data Unk8C Unk90 Unk90Data Unk94 Unk95 Unk96 Unk98 Unk9C UnkA0Data UnkA1 UnkA8Data UnkA_Region UnkB_Region UnkE0 UnkE4 UnkE5 UnkE8 UnkEC UnkF0 UnkF4 UnkF8 UnkFC UnkT02 UnkVector UseAltGroups UsesProjectionTexture VerticalFov ViewDistance WalkRegionNames Width WindAreaName unkShapeSubtractType",
+    "Found": [
+      {
+        "Inside": "DisplayData.AltDisplayGroups DisplayData.AltDisplayGroupsMask DisplayData.AltDrawGroups DisplayData.AltDrawGroupsMask DisplayData.DisplayGroups DisplayData.DrawGroups EntityData.EntityGroupIDs EntityData.EntityID GrassData.GrassParamIds TileData.MapID DisplayData.NoAltGroupMerge EntityData.RandomAppearParamID SceneGparamData.TransitionTime UnkA8Data.Unk02 EntityData.Unk05 EntityData.Unk08 EntityData.Unk0C EntityData.Unk0D EntityData.Unk0E EntityData.Unk0F EntityData.Unk10 EntityData.Unk11 EntityData.Unk14 EntityData.Unk15 EntityData.Unk16 EntityData.Unk17 SceneGparamData.Unk18 EntityData.Unk1A EntityData.Unk1B GrassData.Unk1C SceneGparamData.Unk1D SceneGparamData.Unk20 EntityData.Unk3C EntityData.Unk3E EntityData.Unk4C DisplayData.UseAltGroups",
+        "Objects": "0:21"
+      },
+      {
+        "Inside": "DisplayData.AltDisplayGroups DisplayData.AltDisplayGroupsMask DisplayData.AltDrawGroups DisplayData.AltDrawGroupsMask CharaInitParamId DisplayData.DisplayGroups DisplayData.DrawGroups EntityData.EntityGroupIDs EntityData.EntityID GparamData.FogID GrassData.GrassParamIds GparamData.LightID TileData.MapID NpcParamId DisplayData.NoAltGroupMerge EntityData.RandomAppearParamID SceneGparamData.TransitionTime UnkA8Data.Unk00 UnkA8Data.Unk02 EntityData.Unk04 EntityData.Unk05 EntityData.Unk08 EntityData.Unk0C EntityData.Unk0D EntityData.Unk0E EntityData.Unk0F EntityData.Unk10 EntityData.Unk11 EntityData.Unk14 EntityData.Unk16 EntityData.Unk17 SceneGparamData.Unk18 EntityData.Unk1A EntityData.Unk1B GrassData.Unk1C SceneGparamData.Unk1D SceneGparamData.Unk20 EntityData.Unk4C DisplayData.UseAltGroups",
+        "Objects": "2:30"
+      },
+      {
+        "Inside": "EntityData.EntityGroupIDs EntityData.EntityID TileData.MapID EntityData.RandomAppearParamID SceneGparamData.TransitionTime UnkA8Data.Unk02 EntityData.Unk04 EntityData.Unk05 EntityData.Unk08 EntityData.Unk0C EntityData.Unk0D EntityData.Unk0E EntityData.Unk0F EntityData.Unk10 EntityData.Unk11 EntityData.Unk14 EntityData.Unk15 EntityData.Unk16 EntityData.Unk17 SceneGparamData.Unk18 EntityData.Unk1A EntityData.Unk1B SceneGparamData.Unk1D SceneGparamData.Unk20 EntityData.Unk3C EntityData.Unk3E EntityData.Unk4C",
+        "Objects": "4:14"
+      },
+      {
+        "Inside": "DisplayData.AltDisplayGroups DisplayData.AltDisplayGroupsMask DisplayData.AltDrawGroups DisplayData.AltDrawGroupsMask DisplayGroupData.DispGroups DisplayData.DisplayGroups DisplayData.DrawGroups EntityData.EntityGroupIDs EntityData.EntityID GrassData.GrassParamIds TileData.MapID DisplayData.NoAltGroupMerge EntityData.RandomAppearParamID SceneGparamData.TransitionTime DisplayGroupData.Unk00 EntityData.Unk05 EntityData.Unk08 EntityData.Unk0C EntityData.Unk0D EntityData.Unk0E EntityData.Unk0F EntityData.Unk10 EntityData.Unk11 EntityData.Unk14 EntityData.Unk15 EntityData.Unk16 EntityData.Unk17 SceneGparamData.Unk18 EntityData.Unk1A EntityData.Unk1B SceneGparamData.Unk1D SceneGparamData.Unk20 EntityData.Unk3E EntityData.Unk4C DisplayData.UseAltGroups",
+        "Objects": "6:30"
+      },
+      {
+        "Inside": "EntityData.EntityGroupIDs EntityData.EntityID GrassData.GrassParamIds TileData.MapID EntityData.RandomAppearParamID SceneGparamData.TransitionTime UnkA8Data.Unk00 UnkA8Data.Unk02 EntityData.Unk04 EntityData.Unk05 EntityData.Unk08 EntityData.Unk0C EntityData.Unk0D EntityData.Unk0E EntityData.Unk0F EntityData.Unk10 EntityData.Unk11 EntityData.Unk14 EntityData.Unk15 EntityData.Unk16 EntityData.Unk17 SceneGparamData.Unk18 EntityData.Unk1A EntityData.Unk1B GrassData.Unk1C SceneGparamData.Unk1D SceneGparamData.Unk20 EntityData.Unk3C EntityData.Unk3E EntityData.Unk4C",
+        "Objects": "8:17"
+      },
+      {
+        "Inside": "CharaInitParamId EntityData.EntityGroupIDs EntityData.EntityID GrassData.GrassParamIds TileData.MapID NpcParamId EntityData.RandomAppearParamID SceneGparamData.TransitionTime UnkA8Data.Unk00 UnkA8Data.Unk02 EntityData.Unk04 EntityData.Unk05 EntityData.Unk08 EntityData.Unk0C EntityData.Unk0D EntityData.Unk0E EntityData.Unk0F EntityData.Unk10 EntityData.Unk11 EntityData.Unk14 EntityData.Unk16 EntityData.Unk17 SceneGparamData.Unk18 EntityData.Unk1A EntityData.Unk1B GrassData.Unk1C SceneGparamData.Unk1D SceneGparamData.Unk20 EntityData.Unk4C",
+        "Objects": "10:30"
+      },
+      {
+        "Inside": "DisplayData.AltDisplayGroups DisplayData.AltDisplayGroupsMask DisplayData.AltDrawGroups DisplayData.AltDrawGroupsMask DisplayGroupData.DispGroups DisplayData.DisplayGroups DisplayData.DrawGroups EntityData.EntityGroupIDs EntityData.EntityID DisplayData.NoAltGroupMerge EntityData.RandomAppearParamID DisplayGroupData.Unk00 EntityData.Unk04 EntityData.Unk05 EntityData.Unk08 EntityData.Unk0C EntityData.Unk0D EntityData.Unk0E EntityData.Unk0F EntityData.Unk10 EntityData.Unk11 EntityData.Unk14 EntityData.Unk15 EntityData.Unk16 EntityData.Unk17 TileData.Unk18 EntityData.Unk1A EntityData.Unk1B EntityData.Unk3C EntityData.Unk3E EntityData.Unk4C DisplayData.UseAltGroups",
+        "Objects": "12:19"
+      },
+      {
+        "Inside": "DisplayData.AltDisplayGroups DisplayData.AltDisplayGroupsMask DisplayData.AltDrawGroups DisplayData.AltDrawGroupsMask DisplayGroupData.DispGroups DisplayData.DisplayGroups DisplayData.DrawGroups EntityData.EntityGroupIDs EntityData.EntityID GrassData.GrassParamIds TileData.MapID DisplayData.NoAltGroupMerge EntityData.RandomAppearParamID SceneGparamData.TransitionTime UnkA8Data.Unk02 EntityData.Unk04 EntityData.Unk05 EntityData.Unk08 EntityData.Unk0C EntityData.Unk0D EntityData.Unk0E EntityData.Unk0F EntityData.Unk10 EntityData.Unk11 EntityData.Unk14 EntityData.Unk15 EntityData.Unk16 EntityData.Unk17 SceneGparamData.Unk18 EntityData.Unk1A EntityData.Unk1B GrassData.Unk1C SceneGparamData.Unk1D SceneGparamData.Unk20 EntityData.Unk3C EntityData.Unk3E EntityData.Unk4C DisplayData.UseAltGroups",
+        "Objects": "14:19"
+      },
+      {
+        "Inside": "Shape.Radius",
+        "Objects": "16:30 17:30 19:50 20:31 24:37 27:32 28:33 37:33 49:33 52:31 58:29 60:45 62:41 65:43 75:29 77:57 84:33 90:31 91:31 101:31 102:29 110:31 119:31 126:29 136:29 141:29"
+      },
+      {
+        "Inside": "Shape.Depth Shape.Height Shape.Width",
+        "Objects": "18:50 22:36 32:29 34:29 39:29 42:51 44:29 48:33 50:29 61:45 66:39 74:29 89:31 105:29 111:31 112:29 117:31 120:35 131:31"
+      },
+      {
+        "Inside": "",
+        "Objects": "23:36 47:45 68:30 79:29 81:29 82:30 96:31 106:29 114:30 134:33 142:33 144:40 146:15 148:9 150:17 152:16 154:17 156:41 158:15 160:26 162:11 164:25 166:25 168:25 170:77 172:73 174:73 176:73 178:41 180:9 182:60 185:2 187:2 189:11 191:4 196:5 198:17 200:19 202:6"
+      },
+      {
+        "Inside": "Shape.Children Shape.Children[0].RegionName Shape.Children[0].unkShapeSubtractType",
+        "Objects": "25:37 26:32 35:29 36:33 40:29 45:29 51:29 57:29 69:30 72:37 78:29 93:29 94:29 99:31 109:31 115:30 123:31 124:31 130:31 137:29 139:29 140:29"
+      },
+      {
+        "Inside": "Shape.Depth Shape.Width",
+        "Objects": "29:33 38:29 41:29 46:45 53:31 54:29 64:43 71:29 76:57 87:30 88:31 92:29 116:31 122:31 128:31 132:51 138:29"
+      },
+      {
+        "Inside": "CharaInitParamID Shape.Height NPCParamID Shape.Radius",
+        "Objects": "30:39"
+      },
+      {
+        "Inside": "CharaInitParamID Shape.Depth Shape.Height NPCParamID Shape.Width",
+        "Objects": "31:39"
+      },
+      {
+        "Inside": "Shape.Height Shape.Radius",
+        "Objects": "43:51 55:29 56:29 70:29 80:29 85:33 86:30 98:31 100:31 104:29 107:29 108:31 118:31 127:29 133:51 135:33"
+      },
+      {
+        "Inside": "Edges[0].End Edges[0].Height Edges[0].Start Edges[0].UnkVector",
+        "Objects": "190:7"
+      }
+    ]
+  },
+  "Ids": {
+    "Enemies": "-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "EnemiesInGroups": "-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Assets": "-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Regions": "-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Collisions": "-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Unique": {
+      "ApplyParallaxCorrection": "1 1 7 200 255",
+      "HitFilterID": "0 1 7 200 255",
+      "InChest": "1 1 7 200 255",
+      "LightingModel": "1 1 7 200 255",
+      "MaxNum": "0 2 7 200 255",
+      "PatrolType": "1 1 7 200 255",
+      "Priority": "1 1 7 200 255",
+      "ShadowSpecLevel": "1 1 7 200 255",
+      "StartDisabled": "1 1 7 200 255",
+      "StateType": "0 1 7 200 255",
+      "Unk01": "1 1 7 200 255",
+      "Unk02": "1 1 7 200 255",
+      "Unk03": "2 2 7 200 255",
+      "Unk04": "1 1 7 200 255",
+      "Unk05": "1 1 7 200 255",
+      "Unk09_Common": "1 1 7 200 255",
+      "Unk0C": "1 1 7 200 255",
+      "Unk0D": "1 1 7 200 255",
+      "Unk0D_Common": "1 1 7 200 255",
+      "Unk0E": "1 1 7 200 255"
+    }
+  }
+}
