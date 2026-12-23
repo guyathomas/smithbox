@@ -3309,6 +3309,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-resources"
+version = "3.0.0"
+
+[[package]]
 name = "sb-scripts"
 version = "3.0.0"
 dependencies = [
