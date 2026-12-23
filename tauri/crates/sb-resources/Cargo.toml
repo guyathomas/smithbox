@@ -5,3 +5,17 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+
+[dependencies]
+sb-containers.workspace = true
+sb-contract.workspace = true
+sb-io.workspace = true
+sb-project.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+sb-anim = { path = "../sb-anim" }
+sb-assets = { path = "../sb-assets" }
+sb-havok = { path = "../sb-havok" }
+
+[dev-dependencies]
+serde_json.workspace = true

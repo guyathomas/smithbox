@@ -3372,6 +3372,18 @@ dependencies = [
 [[package]]
 name = "sb-resources"
 version = "3.0.0"
+dependencies = [
+ "sb-anim",
+ "sb-assets",
+ "sb-containers",
+ "sb-contract",
+ "sb-havok",
+ "sb-io",
+ "sb-project",
+ "serde_json",
+ "thiserror 2.0.23",
+ "tracing",
+]
 
 [[package]]
 name = "sb-scripts"
