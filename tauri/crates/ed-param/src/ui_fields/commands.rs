@@ -1,4 +1,5 @@
-use sb_contract::{AppError, Changes, DocId, Event, Project, Registry, Result, Target, ViewChange, ViewChanged};
+use sb_contract::event::{ViewChange, ViewChanged};
+use sb_contract::{AppError, Changes, DocId, Event, Project, Registry, Result, Target};
 use sb_core::app_host;
 use sb_edit::Edit;
 use sb_settings::{Localization, Settings};
