@@ -111,8 +111,8 @@ pub fn wrong_pixels(gpu: &Arc<Gpu>) -> Option<u32> {
             expected[(y * SIDE + x) as usize] = color(index);
         }
     }
-    let drawn = image.bytes.chunks_exact(4);
-    Some(drawn.zip(&expected).filter(|(drawn, expected)| drawn != expected).count() as u32)
+    let (drawn, _) = image.bytes.as_chunks::<4>();
+    Some(drawn.iter().zip(&expected).filter(|(drawn, expected)| drawn != expected).count() as u32)
 }
 
 #[cfg(test)]
