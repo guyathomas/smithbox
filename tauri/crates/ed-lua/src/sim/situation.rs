@@ -387,6 +387,23 @@ impl LuaSituation {
         &mut self.data.inputs
     }
 
+    /// Takes over what the user set in an earlier situation of the same script, before an edit: inputs match by their key,
+    /// and only those of the same kind (`LuaBattleView.Rebuild`)
+    pub fn keep_values_of(&mut self, earlier: &Self) {
+        for input in &mut self.data.inputs {
+            let Some(&Slot::Shown(index)) = earlier.data.by_key.get(&input.key) else { continue };
+            let old = &earlier.data.inputs[index];
+            if old.kind != input.kind {
+                continue;
+            }
+            input.boolean = old.boolean;
+            input.number = old.number;
+            if old.choice.as_ref().is_none_or(|choice| input.choices.contains(choice)) {
+                input.choice.clone_from(&old.choice);
+            }
+        }
+    }
+
     /// The GetStringIndexedNumber reads that aren't inputs, as Activate always sets their key first
     pub fn indexed_set_by_script(&self) -> usize {
         self.indexed_set_by_script

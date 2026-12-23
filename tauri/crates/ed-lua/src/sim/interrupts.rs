@@ -123,7 +123,7 @@ impl LuaInterrupts {
 
     /// Runs the Interrupt for an interrupt (the INTERUPT_ type without the prefix, and the SpEffect that set it off), and
     /// plays its reaction when it takes it. What it did is the last of `history`. Nothing happens if the goal has no
-    /// Interrupt.
+    /// Interrupt, nor without a scene: there is no character then that could react.
     #[allow(clippy::too_many_arguments)] // What the C# has in the viewer
     pub fn fire(
         &mut self,
@@ -135,7 +135,7 @@ impl LuaInterrupts {
         scene_time: f32,
         target_distance: f64,
     ) -> Vec<LuaSimAction> {
-        if situation.goal().interrupt.is_none() {
+        if situation.goal().interrupt.is_none() || world.scene.is_none() {
             return Vec::new();
         }
         let result = situation.run_interrupt(world, kind, sp_effect, target_distance);
