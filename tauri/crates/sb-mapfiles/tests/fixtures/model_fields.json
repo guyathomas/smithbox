@@ -9,13 +9,15 @@
         {
           "Name": "BigEndian",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Assets",
           "Type": "List<SoulsFormats.ACB+Asset>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": true,
           "Default": null
         }
       ]
@@ -29,19 +31,22 @@
         {
           "Name": "Type",
           "Type": "SoulsFormats.ACB+AssetType",
-          "CanSet": false,
+          "Set": "None",
+          "IsNull": true,
           "Default": null
         },
         {
           "Name": "AbsolutePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": true,
           "Default": null
         },
         {
           "Name": "RelativePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": true,
           "Default": null
         }
       ]
@@ -55,31 +60,36 @@
         {
           "Name": "AbsolutePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "RelativePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "Type",
           "Type": "SoulsFormats.ACB+AssetType",
-          "CanSet": false,
+          "Set": "None",
+          "IsNull": false,
           "Default": "GITexture"
         },
         {
           "Name": "Unk10",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk14",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -93,19 +103,22 @@
         {
           "Name": "AbsolutePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "RelativePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "Type",
           "Type": "SoulsFormats.ACB+AssetType",
-          "CanSet": false,
+          "Set": "None",
+          "IsNull": false,
           "Default": "General"
         }
       ]
@@ -119,145 +132,169 @@
         {
           "Name": "AbsolutePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "RelativePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "Type",
           "Type": "SoulsFormats.ACB+AssetType",
-          "CanSet": false,
+          "Set": "None",
+          "IsNull": false,
           "Default": "Model"
         },
         {
           "Name": "Unk0A",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Members",
           "Type": "SoulsFormats.ACB+Asset+Model+MemberList",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": true,
           "Default": null
         },
         {
           "Name": "DrawDistance",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "MeshLodRate",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Reflectible",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "true"
         },
         {
           "Name": "NormalInteraction",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Unk20",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "RenderType",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "DisableShadowSource",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "DisableShadowTarget",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Unk27",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Unk28",
           "Type": "float",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk2C",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "FixToCamera",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Unk2E",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "LowTextureDistance",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "CheapRenderDistance",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk34",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk35",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Unk36",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Unk37",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         }
       ]
@@ -271,13 +308,15 @@
         {
           "Name": "Text",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "Unk04",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -291,7 +330,8 @@
         {
           "Name": "Unk00",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -305,19 +345,22 @@
         {
           "Name": "AbsolutePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "RelativePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "Type",
           "Type": "SoulsFormats.ACB+AssetType",
-          "CanSet": false,
+          "Set": "None",
+          "IsNull": false,
           "Default": "Motion"
         }
       ]
@@ -331,19 +374,22 @@
         {
           "Name": "AbsolutePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "RelativePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "Type",
           "Type": "SoulsFormats.ACB+AssetType",
-          "CanSet": false,
+          "Set": "None",
+          "IsNull": false,
           "Default": "PWV"
         }
       ]
@@ -357,19 +403,22 @@
         {
           "Name": "AbsolutePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "RelativePath",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "Type",
           "Type": "SoulsFormats.ACB+AssetType",
-          "CanSet": false,
+          "Set": "None",
+          "IsNull": false,
           "Default": "Texture"
         }
       ]
@@ -383,7 +432,8 @@
         {
           "Name": "Meshes",
           "Type": "List<SoulsFormats.CLM2+Mesh>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -397,7 +447,8 @@
         {
           "Name": "Entries",
           "Type": "List<SoulsFormats.CLM2+Mesh+Entry>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -411,13 +462,15 @@
         {
           "Name": "Unk00",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk02",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -431,13 +484,15 @@
         {
           "Name": "ID",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Edges",
           "Type": "List<SoulsFormats.EDGE+Edge>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -451,49 +506,57 @@
         {
           "Name": "V1",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "V2",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "V3",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "Unk2C",
           "Type": "float",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk30",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Type",
           "Type": "SoulsFormats.EDGE+EdgeType",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "Grapple"
         },
         {
           "Name": "VariationID",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk36",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -507,19 +570,22 @@
         {
           "Name": "BoundingVolumeHierarchy",
           "Type": "List<SoulsFormats.GRASS+Volume>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Vertices",
           "Type": "List<SoulsFormats.GRASS+Vertex>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Faces",
           "Type": "List<SoulsFormats.GRASS+Face>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -533,13 +599,15 @@
         {
           "Name": "Min",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "Max",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         }
       ]
@@ -553,25 +621,29 @@
         {
           "Name": "VertexIndexA",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "VertexIndexB",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "VertexIndexC",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Normal",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         }
       ]
@@ -585,13 +657,15 @@
         {
           "Name": "Position",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "GrassDensities",
           "Type": "float[6]",
-          "CanSet": false,
+          "Set": "Private",
+          "IsNull": false,
           "Default": "[0, 0, 0, 0, 0, 0]"
         }
       ]
@@ -605,37 +679,43 @@
         {
           "Name": "StartChildIndex",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "EndChildIndex",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "StartFaceIndex",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "EndFaceIndex",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk10",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "BoundingBox",
           "Type": "SoulsFormats.GRASS+BoundingBox",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": null
         }
       ]
@@ -649,19 +729,22 @@
         {
           "Name": "BoneMapEntries",
           "Type": "List<SoulsFormats.HKXPWV+BoneMapEntry>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "AnimBoneEntries",
           "Type": "List<SoulsFormats.HKXPWV+AnimBoneEntry>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "RagdollBoneEntries",
           "Type": "List<SoulsFormats.HKXPWV+RagdollBoneEntry>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -675,13 +758,15 @@
         {
           "Name": "SkeletonParamID",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "Unk2",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -695,13 +780,15 @@
         {
           "Name": "UnknownValueA",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "UnknownValueB",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -715,49 +802,57 @@
         {
           "Name": "RagdollParamID",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "DamageAnimID",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "NPCPartGroupIndex",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unknown",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "UnknownBB",
           "Type": "sbyte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "Unk0C",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk10",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "UnkDB",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]

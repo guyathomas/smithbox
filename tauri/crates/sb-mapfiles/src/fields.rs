@@ -1,12 +1,14 @@
 //! Access by C# name to the files that go with a model, for the properties, searches and comparisons of the Model Editor.
 //!
-//! An asset of an [`Acb`] is one of several C# types. Its [`AssetKind`] isn't seen: the fields of the kind follow those that
-//! all assets have.
+//! - An asset of an [`Acb`] is one of several C# types. Its [`AssetKind`] isn't seen: the fields of the kind follow those
+//!   that all assets have.
+//! - Left out are `Compression`, which reading gives beside the file, and `GITexture.Unk14`, which C# neither reads nor
+//!   writes.
 
 use crate::acb::{Acb, Asset, AssetKind, Member, MemberList, Model};
-use crate::clm2::{self, Clm2};
+use crate::clm2::{Clm2, Entry, Mesh};
 use crate::edge::{Edge, EdgeEntry, EdgeType};
-use crate::grass::{self, BoundingBox, Face, Grass, Volume};
+use crate::grass::{BoundingBox, Face, Grass, Vertex, Volume};
 use crate::hkxpwv::{AnimBoneEntry, BoneMapEntry, GameType, Hkxpwv, RagdollBoneEntry};
 use sb_fields::{
     Access, Described, EnumDesc, EnumOption, EnumRef, EnumRepr, EnumValue, Field, FieldDesc, FieldError, FieldType,
@@ -57,6 +59,13 @@ sb_fields::fields! {
     Clm2 as "SoulsFormats.CLM2" {
         meshes "Meshes",
     }
+    Mesh as "SoulsFormats.CLM2+Mesh" {
+        entries "Entries",
+    }
+    Entry as "SoulsFormats.CLM2+Mesh+Entry" {
+        unk00 "Unk00",
+        unk02 "Unk02",
+    }
     Edge as "SoulsFormats.EDGE" {
         id "ID",
         edges "Edges",
@@ -83,6 +92,10 @@ sb_fields::fields! {
         end_face_index "EndFaceIndex",
         unk10 "Unk10",
         bounding_box "BoundingBox",
+    }
+    Vertex as "SoulsFormats.GRASS+Vertex" {
+        position "Position",
+        grass_densities "GrassDensities" (private_set),
     }
     Face as "SoulsFormats.GRASS+Face" {
         vertex_index_a "VertexIndexA",
@@ -159,27 +172,6 @@ sb_fields::fields! {
         unk35 "Unk35",
         unk36 "Unk36",
         unk37 "Unk37",
-    }
-}
-
-/// `Mesh` and `Vertex` are names in several formats.
-mod named {
-    use super::{clm2, grass};
-    use clm2::{Entry, Mesh};
-    use grass::Vertex;
-
-    sb_fields::fields! {
-        Mesh as "SoulsFormats.CLM2+Mesh" {
-            entries "Entries",
-        }
-        Entry as "SoulsFormats.CLM2+Mesh+Entry" {
-            unk00 "Unk00",
-            unk02 "Unk02",
-        }
-        Vertex as "SoulsFormats.GRASS+Vertex" {
-            position "Position",
-            grass_densities "GrassDensities" (private_set),
-        }
     }
 }
 
