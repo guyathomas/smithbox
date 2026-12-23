@@ -151,7 +151,7 @@ impl ViewportCamera {
     /// The matrices of the camera as it is now. C# makes them only when it draws and for some changes, so its picking
     /// can be one frame behind.
     pub fn view(&self, settings: &ViewportSettings) -> CameraView {
-        let view = self.transform.view_matrix();
+        let (view, projection) = (self.transform.view_matrix(), self.projection(settings));
         let shake = if self.shake == Matrix4x4::IDENTITY { None } else { self.shake.invert() };
         CameraView {
             mode: self.view_mode,
@@ -160,7 +160,8 @@ impl ViewportCamera {
             forward: Vector3::UNIT_Z.transform(&self.transform.rotation_matrix()),
             view,
             drawn_view: shake.map_or(view, |inverse| view * inverse),
-            projection: self.projection(settings),
+            projection,
+            view_projection: view * projection,
             is_slicing: self.is_slicing(),
         }
     }

@@ -31,20 +31,23 @@ pub struct DisplayMask {
 impl DisplayMask {
     /// C#: `IsSwitchedOff`
     pub fn is_switched_off(&self) -> bool {
-        self.hides_all_when_empty
-            && self.character_groups.as_ref().unwrap_or(&self.groups).iter().all(|word| *word == 0)
+        self.hides_all_when_empty && self.mask_for(true).iter().all(|word| *word == 0)
+    }
+
+    /// The groups that count for a character, or for anything else. C#: `MaskFor`.
+    pub fn mask_for(&self, is_character: bool) -> &[u32] {
+        match &self.character_groups {
+            Some(mask) if is_character => mask,
+            _ => &self.groups,
+        }
     }
 
     fn shows(&self, groups: &[u32], object: &DrawGroups) -> bool {
         if self.is_switched_off() {
             return false;
         }
-        let mask = match &self.character_groups {
-            Some(mask) if object.is_character => mask,
-            _ => &self.groups,
-        };
         // Only the words that both have count, also for whether the object's are all 0
-        let mut words = groups.iter().zip(mask);
+        let mut words = groups.iter().zip(self.mask_for(object.is_character));
         words.clone().any(|(group, mask)| group & mask != 0)
             || (!object.zero_groups_hidden && words.all(|(group, _)| *group == 0))
     }

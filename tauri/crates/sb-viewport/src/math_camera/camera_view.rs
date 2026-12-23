@@ -18,6 +18,8 @@ pub struct CameraView {
     pub drawn_view: Matrix4x4,
     /// C#: `ProjectionMatrix`
     pub projection: Matrix4x4,
+    /// `view` and then `projection`: from the world to clip space.
+    pub view_projection: Matrix4x4,
     /// Only a slice of the depth is drawn. C#: `IsSlicing`.
     pub is_slicing: bool,
 }
@@ -25,7 +27,7 @@ pub struct CameraView {
 impl CameraView {
     /// For leaving out what isn't on the screen. It goes by `view`, not by `drawn_view`, as in C#.
     pub fn frustum(&self) -> Frustum {
-        Frustum::new(&(self.view * self.projection))
+        Frustum::new(&self.view_projection)
     }
 
     /// A point of the world in pixels from the top left corner of the viewport, and whether it is in front of the
@@ -34,7 +36,7 @@ impl CameraView {
     /// A perspective view gives (-100000, -100000) for every point outside the image, also when it is in front.
     pub fn world_to_screen(&self, point: Vector3) -> (Vector2, bool) {
         const NOWHERE: Vector2 = Vector2::new(-100000.0, -100000.0);
-        let clip = point.extend(1.0).transform(&(self.view * self.projection));
+        let clip = point.extend(1.0).transform(&self.view_projection);
         let on_screen = |x: f32, y: f32| {
             Vector2::new((x + 1.0) / 2.0 * self.rect.width as f32, (1.0 - y) / 2.0 * self.rect.height as f32)
         };
@@ -56,11 +58,23 @@ impl CameraView {
     ///
     /// Where C# gets NaN, such as in a viewport without a size, this looks straight ahead.
     pub fn ray(&self, position: Vector2) -> Ray {
-        let x = 2.0 * position.x / self.rect.width as f32 - 1.0;
-        let y = 1.0 - 2.0 * position.y / self.rect.height as f32;
+        let (x, y) = self.in_clip_space(position);
         let ray = if self.mode == ViewMode::Perspective { self.perspective_ray(x, y) } else { self.parallel_ray(x, y) };
         ray.filter(|ray| is_finite(ray.origin) && is_finite(ray.direction))
             .unwrap_or(Ray::new(self.position, self.forward.normalize()))
+    }
+
+    /// The point of the world under a pixel, from the depth that was drawn there. The position is in pixels from the top
+    /// left corner of the viewport. `None` for depth 0, where nothing was drawn. C#: `Unproject` of the map tools.
+    pub fn point_at(&self, position: Vector2, depth: f32) -> Option<Vector3> {
+        let (x, y) = self.in_clip_space(position);
+        let point = Vector4::new(x, y, depth, 1.0).transform(&self.view_projection.invert()?);
+        let world = point.xyz() / point.w;
+        (depth > 0.0 && is_finite(world)).then_some(world)
+    }
+
+    fn in_clip_space(&self, position: Vector2) -> (f32, f32) {
+        (2.0 * position.x / self.rect.width as f32 - 1.0, 1.0 - 2.0 * position.y / self.rect.height as f32)
     }
 
     fn perspective_ray(&self, x: f32, y: f32) -> Option<Ray> {
@@ -72,7 +86,7 @@ impl CameraView {
     /// The rays of an oblique view aren't parallel to the camera's direction, so they go from the point on the near
     /// plane to the one on the far plane.
     fn parallel_ray(&self, x: f32, y: f32) -> Option<Ray> {
-        let inverse = (self.view * self.projection).invert()?;
+        let inverse = self.view_projection.invert()?;
         let at_depth = |z: f32| {
             let point = Vector4::new(x, y, z, 1.0).transform(&inverse);
             point.xyz() / if point.w.abs() > 1e-12 { point.w } else { 1.0 }

@@ -79,10 +79,9 @@ impl BoundingBox {
         common.x * common.y * common.z
     }
 
-    /// The box around this box after it was moved, turned or scaled.
-    pub fn transform(self, matrix: &Matrix4x4) -> Self {
+    pub fn corners(self) -> [Vector3; 8] {
         let (a, b) = (self.min, self.max);
-        let corners = [
+        [
             Vector3::new(a.x, a.y, b.z),
             Vector3::new(b.x, a.y, b.z),
             Vector3::new(a.x, b.y, b.z),
@@ -92,8 +91,11 @@ impl BoundingBox {
             Vector3::new(a.x, b.y, a.z),
             Vector3::new(b.x, b.y, a.z),
         ]
-        .map(|corner| corner.transform(matrix));
-        let [first, rest @ ..] = corners;
+    }
+
+    /// The box around this box after it was moved, turned or scaled.
+    pub fn transform(self, matrix: &Matrix4x4) -> Self {
+        let [first, rest @ ..] = self.corners().map(|corner| corner.transform(matrix));
         rest.into_iter().fold(Self::new(first, first), |all, p| Self::new(all.min.min(p), all.max.max(p)))
     }
 

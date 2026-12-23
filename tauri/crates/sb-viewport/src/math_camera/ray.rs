@@ -1,4 +1,4 @@
-use sb_io::Vector3;
+use sb_io::{Matrix4x4, Vector3};
 
 use super::BoundingBox;
 
@@ -16,32 +16,40 @@ impl Ray {
         Self { origin, direction }
     }
 
+    /// The ray in the space of an object. `to_object` is the inverse of the object's world matrix. The direction isn't
+    /// made 1 long again, so a distance means the same point in both spaces.
+    pub fn transform(&self, to_object: &Matrix4x4) -> Self {
+        Self::new(self.origin.transform(to_object), self.direction.transform_normal(to_object))
+    }
+
     /// Where the ray enters the box, or leaves it when it starts inside. A box behind the ray is hit as well, as in C#:
-    /// the distance is negative then. C#: `RayBoxIntersection`, and `Ray.Intersects` for only yes or no.
+    /// the distance is negative then. The corners may be swapped. C#: `RayBoxIntersection`, and `Ray.Intersects` for
+    /// only yes or no.
     ///
-    /// A ray that runs along a side touches it. C# calculates with NaN then, and also says yes when it passes the box
-    /// by.
+    /// A ray that runs along a side touches it, and NaN hits nothing. C# has NaN in both cases, and can then also say
+    /// yes when the ray passes the box by.
     pub fn hit_box(&self, bounds: &BoundingBox) -> Option<f32> {
-        let slab = |min: f32, max: f32, origin: f32, direction: f32| {
-            let (a, b) = ((min - origin) / direction, (max - origin) / direction);
-            if a.is_nan() || b.is_nan() {
-                (f32::NEG_INFINITY, f32::INFINITY)
-            } else if a > b {
-                (b, a)
-            } else {
-                (a, b)
-            }
-        };
-        let (min, max) = (bounds.min, bounds.max);
-        let (mut enter, mut leave) = slab(min.x, max.x, self.origin.x, self.direction.x);
-        for (a, b) in
-            [slab(min.y, max.y, self.origin.y, self.direction.y), slab(min.z, max.z, self.origin.z, self.direction.z)]
-        {
-            if enter > b || a > leave {
+        let (from, to, origin, direction) = (bounds.min, bounds.max, self.origin, self.direction);
+        let (mut enter, mut leave) = (f32::NEG_INFINITY, f32::INFINITY);
+        for (from, to, origin, direction) in [
+            (from.x, to.x, origin.x, direction.x),
+            (from.y, to.y, origin.y, direction.y),
+            (from.z, to.z, origin.z, direction.z),
+        ] {
+            if direction == 0.0 {
+                if (from <= origin && origin <= to) || (to <= origin && origin <= from) {
+                    continue;
+                }
                 return None;
             }
-            enter = enter.max(a);
-            leave = leave.min(b);
+            let (a, b) = ((from - origin) / direction, (to - origin) / direction);
+            let (a, b) = if a > b { (b, a) } else { (a, b) };
+            // The other way around, NaN would be a hit
+            if !(enter <= b && a <= leave) {
+                return None;
+            }
+            enter = if a > enter { a } else { enter };
+            leave = if b < leave { b } else { leave };
         }
         Some(if enter < 0.0 { leave } else { enter })
     }
