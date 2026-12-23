@@ -265,6 +265,8 @@ export class EditorDock {
         group.api.setSize({ height: box.clientHeight * (first(group)?.size ?? 0.3) })
       }
     }
+    // Not reported by dockview
+    if (!this.#quiet) this.#save()
   }
 
   #has = (key: string) => this.#dock?.getPanel(key) !== undefined
@@ -410,6 +412,12 @@ export class EditorDock {
   focus(key = keyOf(this.panel ?? '', this.slot)) {
     const frame = this.#box?.querySelector<HTMLElement>(`[data-panel="${CSS.escape(key)}"]`)
     if (frame && !frame.contains(document.activeElement)) frame.focus({ preventScroll: true })
+  }
+
+  /** The focus came into a panel. dockview only sees a press of the mouse. */
+  entered(key: string) {
+    const panel = this.#dock?.getPanel(key)
+    if (panel && this.#dock?.activePanel !== panel) panel.api.setActive()
   }
 
   close(id: string, slot = this.slot) {

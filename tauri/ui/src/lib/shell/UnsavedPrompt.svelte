@@ -24,13 +24,13 @@
     <p>{t(`UNSAVED_Message_${prompt.action ?? 'Exit'}`, prompt.project)}</p>
     {#if prompt.incomplete}<p class="warning" role="alert">{t('UNSAVED_Save_Incomplete')}</p>{/if}
     <div class="list">
-      {#each prompt.groups as group (group.project)}
+      {#each prompt.groups as group, at (at)}
         {#if prompt.groups.length > 1}<div class="project">{group.project}</div>{/if}
-        {#each group.editors as editor (editor.name)}
+        {#each group.editors as editor, nth (nth)}
           <details open={files < 4 || prompt.incomplete}>
             <summary>{t('UNSAVED_Editor_Entry', editor.name, editor.files.length)}</summary>
             <ul class="kit-selectable">
-              {#each editor.files as file, at (at)}<li>{file}</li>{/each}
+              {#each editor.files as file, index (index)}<li>{file}</li>{/each}
             </ul>
           </details>
         {/each}

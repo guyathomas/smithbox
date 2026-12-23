@@ -66,6 +66,7 @@ export function fakeProgram(more: MockHandlers = {}): FakeProgram {
   const close = (project: ProjectId, discard = false) => {
     if (!discard && program.unsaved[project]?.length) throw refuse('There are unsaved changes')
     program.open = program.open.filter(({ id }) => id !== project)
+    delete program.unsaved[project]
     if (program.selected === project) program.selected = program.open.at(-1)?.id ?? null
     program.changed()
   }

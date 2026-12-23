@@ -30,12 +30,18 @@ let nextKey = 0
 /** Lines that came while the older ones were asked for. */
 let early: LogLine[] | undefined
 
-function add(line: LogLine, old = false) {
+/** The last line that got a message box. A page that is loaded again doesn't show it a second time. */
+const SHOWN = 'smithbox-loud'
+
+function add(line: LogLine) {
   if (line.number <= newest) return
   newest = line.number
   // As in the C# program, whose log begins at this level
   if (line.level === 'Debug') return
-  if (!old && line.priority === 'High') loud.push(line)
+  if (line.priority === 'High' && line.number > Number(sessionStorage.getItem(SHOWN) ?? -1)) {
+    sessionStorage.setItem(SHOWN, String(line.number))
+    loud.push(line)
+  }
   put(line.level, line.time, line.source, line.text, line.details)
 }
 
@@ -63,12 +69,12 @@ export function lineText({ time, count, source, text, details }: Entry, withSour
   return `[${time}]${times}${withSource && source ? ` [${source}]` : ''} ${text}${details ? `\n${details}` : ''}`
 }
 
-async function catchUp(old: boolean) {
+async function catchUp() {
   if (early) return
   early = []
   try {
     const lines = await callApp('log/lines', newest < 0 ? {} : { after: newest })
-    lines.forEach((line) => add(line, old))
+    lines.forEach((line) => add(line))
   } finally {
     const rest = early
     early = undefined
@@ -83,8 +89,8 @@ export async function startLog(): Promise<() => void> {
   loud.length = 0
   const stops = [
     onEvent('log', (line) => (early ? early.push(line) : add(line))),
-    onMissedEvents(() => void catchUp(false).catch(() => {})),
+    onMissedEvents(() => void catchUp().catch(() => {})),
   ]
-  await catchUp(true).catch((error: unknown) => addLine('Error', String(error)))
+  await catchUp().catch((error: unknown) => addLine('Error', String(error)))
   return () => stops.forEach((stop) => stop())
 }

@@ -158,7 +158,8 @@ export async function startShortcuts(): Promise<() => void> {
     { signal },
   )
   const load = () => void loadKeybinds().catch(report)
-  const stops = [onEvent('settings-changed', load), onMissedEvents(load)]
+  // The language is part of what a key is called
+  const stops = [onEvent('settings-changed', load), onEvent('locale-changed', load), onMissedEvents(load)]
   await loadKeybinds().catch(report)
   return () => {
     controller.abort()

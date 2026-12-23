@@ -1,11 +1,10 @@
 import { callApp } from '$lib/api'
-import { defineShortcuts } from './define'
+import { defineShortcuts, panels, toolsPanel } from './define'
 import { flushLayout, loadLayout } from './layout'
 import { startLog } from './log.svelte'
 import { report, reportAll } from './report'
 import { redo, saveCurrent, shell, undo } from './shell.svelte'
 import { startShortcuts } from './shortcuts.svelte'
-import { toolsPanel, panels } from './define'
 import { watchClosing } from './unsaved.svelte'
 
 /** What works in every editor. An editor that needs it otherwise defines the same action for its own context. */

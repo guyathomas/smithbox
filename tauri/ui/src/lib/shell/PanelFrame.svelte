@@ -83,6 +83,7 @@
   data-panel={own === undefined ? id : `${id}@${own}`}
   tabindex="-1"
   data-focus-home
+  onfocusin={() => dock.entered(own === undefined ? id : `${id}@${own}`)}
   role="group"
   aria-label={t(panels.get(id)?.title ?? id)}
 >

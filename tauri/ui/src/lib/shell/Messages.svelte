@@ -23,7 +23,7 @@
     <ErrorPanel error={unsaved.error} />
   {:else}
     <p>{t('SHELL_Save_Failed_Text')}</p>
-    {#each unsaved.failed as file (file.name)}<ErrorPanel error={file.error} title={file.name} />{/each}
+    {#each unsaved.failed as file, at (at)}<ErrorPanel error={file.error} title={file.name} />{/each}
   {/if}
 </Dialog>
 

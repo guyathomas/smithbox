@@ -38,7 +38,7 @@
     class={['tab', { other: view && view.slot !== dock.slot }]}
     onauxclick={(event) => event.button === 1 && closable && dock.close(id, slot)}
   >
-    <span class="kit-cut">{t(panel?.title ?? id)}</span>
+    <span class={['kit-cut', { title: view }]}>{t(panel?.title ?? id)}</span>
     {#if view}<span class="kit-cut view">{view.text || view.slot + 1}</span>{/if}
     {#if closable}
       <!-- A press on it is no beginning of a drag -->
@@ -63,6 +63,12 @@
     height: 100%;
     max-width: 16rem;
     padding: 0 0.3rem 0 0.6rem;
+  }
+
+  /* The other text gives way first */
+  .title {
+    flex: 0 1 auto;
+    min-width: min-content;
   }
 
   .view {

@@ -318,9 +318,8 @@ async function save(run: () => Promise<SaveReport>) {
   // What is being typed belongs to the file
   finishEdits()
   try {
-    const { failed, warnings } = await run()
-    unsaved.failed = failed
-    for (const warning of warnings) addLine('Warning', warning)
+    // Its warnings are in the log
+    unsaved.failed = (await run()).failed
   } catch (error) {
     if ((error as ApiError).code !== 'Cancelled') unsaved.error = error
   }
