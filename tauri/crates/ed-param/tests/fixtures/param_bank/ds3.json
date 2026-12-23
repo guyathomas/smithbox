@@ -1,0 +1,128 @@
+{
+  "Game": "DS3",
+  "Settings": {},
+  "IsWrong": false,
+  "Files": {
+    "game/Data0.bdt": "AAAAAAAAAAAAAAAAAAAAAGAwjVlytgwUSBB5VmQgwcCjo0fYJDTmij3CcH8l7W0IyoMttn0c2AJX45Hs71pCCxo6DtTPd+8VIG88xXQ4HDfvZ0aaIs7EUToqiqfcyyt2QGj7DiQ54L2qx5O/54X+T+SRvQPwpw6rSPcyK586BmSyGJgxGD4lE1MtwXKgRIQnvgDBhBIIE98GzyWofhaxmvAozHKzSuGJXTsX9noaLtr4H59MXuSkYO2cLYjiJRZh9Nk3sApLKEoubWW6lbHR7YjpVB5/XgSkjIzT9kz6EIEU3+PkWKjsNLZFJe7IuIzWo2Ibe0mRzCWoqQDemV7dNwUYkCoZX7U31GPDAq3RK55FaNBuDkYCsP8zpuL/OeteKWmcGYdlodNnZEQKsZciy9bHtOjxnYxkydBESY889GEUG0KmfZmDXdc/WXcSwRpTancXchUiBL+WxkBj+82dKEmwFDzmDoLdVLxNmRr2s3dWBx24wbf/vnVmQOQKPypCokgjEKgb21qbTIOW/bYNFewy4lqr/PSqdRanhWbOHvPBgOoYhIkm/yr2xGBreiFYyJ4w6Rvlp0TdQ4h4v6V43g0eAKkXGdnUYSv4ycowz1sLjTO0Qf6MCU/NH4rKQFHwDSgrhxN6YEcOv8ivhb/Qg7o/1d71bqMPaOimKeBGLaesq6jNBdMev8PftkvL7vyxsTXFONMsDE03ngSvERa75WPkIk3Ec5jns5g0t9tnSeqnWXseF/GRdfkfTJZJtkjp4GWJWIuZR8emeumwVWWKpMXSlfglMoUrO0isSNambyuY6EWizlWKbxMb/A3/MBfCMAemHAenGEQw5IH0TBBij1BFcLOVy/8HPZs1OtzzBmP/YE9dOBuAd+h+br4T/D45NlqI2n8kv/PWwECr3/4Elr0+GlXjkqhdKj2D7DZsUNFxsrxP4C6v6MVM2hTQu9yQfbt7rxv4keDZl37xxEuOBh29qd38+RLbHnOsrx9gSxXWyb3a4v21w5zwJ+v+MJVFGm4+9eP6kD744oEEn/XXbgu7rjLRLjBtsqyUNw4B1oOABGyAXNJg+xfMck5la1OMiVLk9YVs3vBKbvdvRjw77Mw7mgDiu5lSAKd4o/bVRYCfhtv+BESso93dgNSedFP6YE3zdU/WcTBnzWVkXkNirLzFLy6Q+EAtZJCm0BtmttJGBva+w8PIssvO0gigokXCBKgcZukaBDFZhqlWHRfYNZizLnZWRmZX48d8I0zkcHWjGSmVEfGBNQoCXFNkL1SqGMxMxLuK/2FWX+CyWkuom9S52uy7BsNNUgT6AiXq2YlTdMN2YxTYybGM2yqEQJ28FuBA28C/bjOSai8eqQhpnx2yTcmjK3OsFJm5cYjG+QUje6ZnpJqH+efN+LZmd7U03T6RxS+u/w57LZsK0u+aiaJSMaNZ9snJbAn6RiR2SPFD19FRm99Xy0BcAnNMCNGH2HDOJamkN2DeumVdfaIkWjdZGEziYZlmI77GUlEphYAuRV0IIXewS1IIf5KDdvcJmfme9NuoWlK0pzftY/L5dcNdg0RKB30iCsQe9nW2NkrWCMwDaF5LsZZFEoDQT4GPJhyHucLs1+TXl7MQwPkX1WIdpLp+ysCog4ZB8afxG2s=",
+    "game/param/drawparam/default_drawparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAxsAAAGORENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjajZJfKINRGMafj8m0WpPSLqTV5k7bNxShsE3IjGslDpsmvm2tb9eilBT5kwukJGzlT0jhDhf+RG5WLly5UFNMyC3T93m/Gmn21unX85ynt3Pec2wuRxnk4pABoPZbwFrKW3me502kGzlKiSqZetJSPpFIJA5JK2wjjiZlNNRLoS4TiGUCtwBcqIQFDahDC+phgRsMIhgsCIAhCAZBdj3oBUMIAxDRCSf8cMMGBh/6YU7KptvRDxFeeBCEGd3og4/OVkHnl2aiU6tBUqa0TlZm1yQdX1w/UvakKlDmhKwf+s8ayb48+GW5iYpfxP30r4hN5J+TviMK5BcT38mfUjRRTZwhhs/uc8c2V+1DTaHBuJmzP+5pbNExo0m4XtF6d7UvbGeutksVq47oTqd7HnzHF9rh8cIJ+9tFyedmpD2cV20sr8mNTi60Po8shbdf9ZGn/vzn+fOq5Y71/e2tnI+ejZu4s9XRaatzNf/zjAbw8oVTZ6xpZEpodKlT9P+/y+cXDcwQYEEmfAE1Rors"
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "BulletCreateLimitParam",
+        "Type": "BULLET_CREATE_LIMIT_PARAM_ST",
+        "Rows": [
+          "100:BulletCreateLimitParam 0",
+          "100:BulletCreateLimitParam 1",
+          "200:BulletCreateLimitParam 2",
+          "300:",
+          "500:BulletCreateLimitParam 4"
+        ],
+        "Data": "27cb8138290b2ee6",
+        "Changed": []
+      },
+      {
+        "Name": "GameProgressParam",
+        "Type": "GAME_PROGRESS_PARAM_ST",
+        "Rows": [
+          "100:GameProgressParam 0",
+          "100:GameProgressParam 1",
+          "200:GameProgressParam 2",
+          "300:",
+          "500:GameProgressParam 4"
+        ],
+        "Data": "a9739ae7885a67b5",
+        "Changed": []
+      },
+      {
+        "Name": "default_LodBank",
+        "Type": "LOD_BANK_DRAWPARAM",
+        "Rows": [
+          "100:default_LodBank 0",
+          "100:default_LodBank 1",
+          "200:default_LodBank 2",
+          "300:",
+          "500:default_LodBank 4"
+        ],
+        "Data": "4046fc8fc1716283",
+        "Changed": []
+      }
+    ],
+    "Stays": {
+      "EnemyCommonParam": "4A1D290010D72F005DF79C009A830100BC661C0037320500F8BD49004E4FCC00A333060058A8E1007DFE550013B03000FFBEA2002BB0E400188434008EAD81002A4DC5007C68850084FC5700DDB492008D5C8100AD5223004EEE8000748E91007C472500EBC97000388EF50059AB3A00F2EDC5002CF1600029D31700E8B19F006B87BC008ECC5C00ECEA57005DF59800B41CE100C960A300E64D9C00B1E1AE00EEFFC200EEA4D5009001440099407B003B73D900CF182D00E431AF002F4411003CD0310032C6B50047BBF6001B61F100D268DC0008E1B700D1B7ED00F594F600EF3A05000F1C0000BEC984002165F0003F086E0068D30200185A8C00D9F81B00"
+    },
+    "VanillaCount": 3
+  },
+  "Edits": [
+    {
+      "Param": "GameProgressParam",
+      "Data": "FE9745B82A2C6D5897DFB66E059572EB",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "EnemyCommonParam",
+      "Field": "TargetNoForget_TargetEne0_LadderHeight",
+      "Value": 7
+    },
+    {
+      "Param": "default_LodBank",
+      "Data": "A910C69263E86EC1C90E828D1E8E43F2C932FEAD",
+      "Name": "renamed 名"
+    }
+  ],
+  "Saved": {
+    "project/Data0.bdt": "AAAAAAAAAAAAAAAAAAAAAGAwjVlytgwUSBB5VmQgwcCeCtAUH75oidUBf/66nYFozsAn/WcXrfM+aZJHQFgsS3nFFpRkJ5z+N79VitbE4A5Vu553eBmtrtSAHxrtCXw+H+9lx6aX36Aq8/5f1PqzpFa6qJ0cfTrje44i5IDJKFAX856Bv4l/zdFi4pMnFC/lqNOE2RTQ+marZxQIE3aeYJzJ36xyTd/UMHZHOD+B8W5evPw9IgskoMfUdhLyB1dyF+fepHT5iRN/RZeZMpbRyxPnLFtKEF/DUkJ3rG1aUXRz+q71eo7CkdMDutMi8iw1pTPPUgz9ijGbnLG9f5MMS0znLnyaXWf172Z8B9LYAj/rH6a8j/5Qr+eyqkmPsFRXRzBEeyBZW2kLA/Rdo9M2OTDq7AMGSsDH0WbFELlLx+iGBdyU3Ch/006KeTjFAICPVvpEncnBJnuxS/vlCIxWGkLrRmcdMKenwiulK12N3iOwBfnMmwI40Qc0/77K/wJ1+t70LoZZ7Iyj7Pe0Jp89vE6aA7R6buM65qWdsNqVly2BVRcK8OBAzaFW5ctWLEoEMAcwwHJrD49C0L4PPWdY9YrQcJceNocTmyns8028VWOOIBTqaw4W5fUNnSVzIrpDgL89jjtJXmP4zeAnvA7Eo9F3pnid/bcnkfja6x4dBXyGe2so7+G2fJEaZoT0OblF+XGRsq8Lv0VdrGbJ6tT2ykdgJp5Jm8PuTEAi6onSpclf0CHXpuvlkVkBtoZJDJvRfjCEPwI4wrzWmzjSubfb27omPmQZKMBI0VWUxMWy9tqLo5so+ocP1aWNTUMcsF9CgBfb6a4oyXIPUCdeQQOaCjP7QcQJe60xYhzp0A4oLx4fhx4R4ikHjctIuwJWMI/1Cp4hTS4pnlwXPfQh6wbMXHBbuUk6gUkef45wNuJFy3MKQl7DkTf+ryMXJ3kbOfiQ56o1B3BVvIoU3qBX5CfCup0OvMzA1ePX8PASshPy86VEVjxO6QPc3woyiXQxuGVvr6PbYBo9tEHjMXNJUbigmoHPHHc75wLbHamDhwryy16Ja08n6HavA1spoGe8dyIOALX7lwV9uNg8I5aWtIAkH/bV3DEE6979fgeBisFexx5rP41O6AL9k/+FgRR6/X1kqqpU69u+8GQoW8rcMWURyjsJ7TpYxukNx/coXNGe3yOb9YswzTpHaFyGyt03cnShTfJRZVtCDbvK4vxfKqIg895ooZKNQcNoW1fbGmiSGI6C1dHn5SxFQ0W/g6NX+JjrheiqJcLWroe9QNfhYtSHQ5RTtIc7UGYAOySu5dwHble4cgagetsv3x200jXYi281IRDYR+tQm3OvBX2T9q1tu7aJzZHW0+AChSJz6SugVHRcZdWUHN0MXb9hsDnjEtUEz75HRFo8J5ghaHCc66koQfQnTAYOXbLaL96VyvyGKf2kW9nfEufaqd86MHwZk2yGDMX7L3naWNRE/WH6gx7DXFhrZeqsT11Lkq43+1boE0T1bW5eYtbL+Q9t1QJo3McHX19LmMg0m1ByCJH2+wuTBsohxQQ33473XXk354WkbRIWVBmNhluksgbsA1//3w7Sh//Y97f9DbrSOnWES1JscfahKwzKSUXth+Wn5QS5rPNYGP/Vmh1YQxpY+HweDCfG",
+    "project/param/drawparam/default_drawparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAwsAAAGYRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjajZJfKINRGMafGZlkkdIupNXmTts3lL9l+0YI48KVEodNxL6t9bnWaKUVSblAShojf0KKS1ywRW6UC1cuFMWE3DJ9396vRlreOv16nvP0ds57Du+oL4dcKqQBsCYELGWcheM4zki6SUUpMV2mjrSUj8fj8Q3SCjuIk0mZbOqlEGrgQQ3cAnCgGmY0woY2NMAMJxhEMJjhBYMPDG7ZdWEADKMYgYgetMIDJ3gwCBiGKSn7344eiBiECz6Y0IchCHS0Sjq/NJNcjQYkZUrrNDS3JunY0uaxsidVoTInZPzQf1Yg8+Lol+UkKn6x6qd/SawiP0L6jthNfgnxg3y/ooka4gQxfH6fF9xetfubR8diJpX96SCbvw4ajO6rkHZwX/vK9uatvekPtRu5Z7P9j8JJVDs+VTRtf4+Wfm2vd4Xzaw0VdXnXM4vtL4Hl8O6bbv15uOBlIVKz0r15uLuT9dm/dRNrba/v4W2OFvjggiA/gAtO6JHTKV0w1dPqYZGHkDpTSqNKnaL/nijBI+qZ3st8zP0NvpWHqw=="
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "BulletCreateLimitParam",
+        "Type": "BULLET_CREATE_LIMIT_PARAM_ST",
+        "Rows": [
+          "100:BulletCreateLimitParam 0",
+          "100:BulletCreateLimitParam 1",
+          "200:BulletCreateLimitParam 2",
+          "300:",
+          "500:BulletCreateLimitParam 4"
+        ],
+        "Data": "27cb8138290b2ee6",
+        "Changed": []
+      },
+      {
+        "Name": "GameProgressParam",
+        "Type": "GAME_PROGRESS_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:GameProgressParam 1",
+          "200:GameProgressParam 2",
+          "300:",
+          "500:GameProgressParam 4"
+        ],
+        "Data": "9594abd0eaeda394",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "default_LodBank",
+        "Type": "LOD_BANK_DRAWPARAM",
+        "Rows": [
+          "100:renamed 名",
+          "100:default_LodBank 1",
+          "200:default_LodBank 2",
+          "300:",
+          "500:default_LodBank 4"
+        ],
+        "Data": "b915760b5d9eed02",
+        "Changed": [
+          2
+        ]
+      }
+    ],
+    "Stays": {
+      "EnemyCommonParam": "0000E04010D72F005DF79C009A830100BC661C0037320500F8BD49004E4FCC00A333060058A8E1007DFE550013B03000FFBEA2002BB0E400188434008EAD81002A4DC5007C68850084FC5700DDB492008D5C8100AD5223004EEE8000748E91007C472500EBC97000388EF50059AB3A00F2EDC5002CF1600029D31700E8B19F006B87BC008ECC5C00ECEA57005DF59800B41CE100C960A300E64D9C00B1E1AE00EEFFC200EEA4D5009001440099407B003B73D900CF182D00E431AF002F4411003CD0310032C6B50047BBF6001B61F100D268DC0008E1B700D1B7ED00F594F600EF3A05000F1C0000BEC984002165F0003F086E0068D30200185A8C00D9F81B00"
+    },
+    "VanillaCount": 3
+  }
+}

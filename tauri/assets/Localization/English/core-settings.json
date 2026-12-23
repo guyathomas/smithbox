@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "SETTINGS_Unknown_Setting",
+      "Text": "There is no setting \"{0}\"."
+    },
+    {
+      "Key": "SETTINGS_Wrong_Value",
+      "Text": "The value for the setting {0} doesn't fit: {1}"
+    },
+    {
+      "Key": "SETTINGS_Value_Unreadable",
+      "Text": "{0} in {1} couldn't be read, so its default is used until it is changed: {2}"
+    }
+  ]
+}
