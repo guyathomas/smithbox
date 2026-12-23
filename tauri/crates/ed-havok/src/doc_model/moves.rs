@@ -12,7 +12,7 @@ use super::place::{Objects, Place, Step};
 ///
 /// What is out has an id of its own, so that a [`Place`] can lead to something in it.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct Move {
+pub(crate) struct Move {
     /// The element or the field.
     pub at: Place,
     pub enters: Option<ObjectId>,

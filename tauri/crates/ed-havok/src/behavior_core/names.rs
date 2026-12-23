@@ -74,6 +74,11 @@ impl<'a> Behavior<'a> {
         self.names(IndexRole::Event)?.get(index)
     }
 
+    /// The number of the first event with this name.
+    pub fn find_event(&self, name: &str) -> Option<i32> {
+        self.names(IndexRole::Event)?.index_of(name, 0)
+    }
+
     pub fn variable_name(&self, index: i32) -> Option<&'a str> {
         self.names(IndexRole::Variable)?.get(index)
     }

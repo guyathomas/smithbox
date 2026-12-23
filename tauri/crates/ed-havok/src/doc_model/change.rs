@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use sb_contract::{AppError, Result};
 use sb_havok::reflection::{ArrayShape, Type, TypeKind};
 use sb_havok::{Array, HavokDocument, Items, ObjectGraph, ObjectId, Record, Value};
@@ -77,7 +79,7 @@ const NEW: ObjectId = ObjectId(u32::MAX - 1);
 const GONE: ObjectId = ObjectId(u32::MAX);
 
 /// Where a place is after some moves. `None` when what was there is gone.
-pub(super) fn carry<'a>(moves: impl IntoIterator<Item = &'a Move>, place: &Place) -> Option<Place> {
+pub(crate) fn carry<'a>(moves: impl IntoIterator<Item = &'a Move>, place: &Place) -> Option<Place> {
     let mut place = place.clone();
     for step in moves {
         step.carry(&mut place);
@@ -124,6 +126,15 @@ impl Edits {
         self.new.extend(next.new);
         self.changes.extend(next.changes);
         Ok(())
+    }
+
+    /// How it moves or replaces what is in lists and records, by object.
+    pub(crate) fn moves(&self) -> HashMap<ObjectId, Vec<Move>> {
+        let mut moves: HashMap<_, Vec<_>> = HashMap::new();
+        for change in &self.changes {
+            moves.entry(change.object()).or_default().extend(change.as_move());
+        }
+        moves
     }
 
     /// Where a place of the document from before the edit is after it. `None` when the edit removes what is there.

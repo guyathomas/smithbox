@@ -19,7 +19,7 @@ mod walk;
 
 pub use action::HavokAction;
 pub use aliases::{Alias, FileAliases};
-pub(crate) use change::{gone, pointers};
+pub(crate) use change::{carry, gone, pointers};
 pub use change::{Change, Edits};
 pub use classes::{class_of, Class};
 pub use compare::Comparison;

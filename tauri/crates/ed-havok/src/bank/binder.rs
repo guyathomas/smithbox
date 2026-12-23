@@ -112,6 +112,11 @@ impl HavokBinder {
         self.entries.iter().filter(listed)
     }
 
+    /// Also those that no category lists.
+    pub fn all_files(&self) -> impl Iterator<Item = &BinderEntry> {
+        self.entries.iter()
+    }
+
     pub fn file(&self, file: u32) -> Option<&BinderEntry> {
         self.entries.iter().find(|entry| entry.uid == file)
     }

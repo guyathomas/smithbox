@@ -3,7 +3,7 @@ use std::sync::Arc;
 
 use sb_havok::{HavokDocument, ObjectId, Record};
 
-use crate::doc_model::{class_of, for_each_child, HavokDoc, Place};
+use crate::doc_model::{carry, class_of, for_each_child, Edits, HavokDoc, Place};
 
 /// The objects of a behavior file, and which of them lead to which (`HavokBehaviorSymbols.cs`).
 ///
@@ -96,6 +96,43 @@ impl Symbols {
     pub fn of(doc: &HavokDoc) -> Option<Arc<Self>> {
         let symbols = doc.by_structure(|document| Self::new(document).map(Arc::new));
         Option::clone(&symbols)
+    }
+
+    /// Those from before an edit, with the places that they have after it. What the edit removes from a list isn't there any more, but
+    /// an object that nothing leads to now still is, and one that it adds isn't yet. `None` when they all stay right.
+    pub fn after(&self, edits: &Edits) -> Option<Self> {
+        let moves = edits.moves();
+        let now = |place: &Place| match moves.get(&place.object) {
+            Some(moves) if place.as_object().is_none() => carry(moves, place),
+            _ => Some(place.clone()),
+        };
+        if self.objects.iter().all(|place| now(place).as_ref() == Some(place)) {
+            return None;
+        }
+        let list = |places: &[Place]| places.iter().filter_map(now).collect();
+        let mut numbers = vec![None; self.objects.len()];
+        let mut objects = Vec::with_capacity(self.objects.len());
+        for (number, place) in self.objects.iter().enumerate() {
+            if let Some(place) = now(place) {
+                numbers[number] = Some(objects.len() as u32);
+                objects.push(place);
+            }
+        }
+        let parents = self.parents.iter().zip(&numbers).filter(|(_, number)| number.is_some());
+        Some(Self {
+            string_data: now(&self.string_data)?,
+            graph_data: self.graph_data.as_ref().and_then(now),
+            binding_sets: list(&self.binding_sets),
+            selectors: list(&self.selectors),
+            clips: list(&self.clips),
+            modifiers: list(&self.modifiers),
+            graphs: list(&self.graphs),
+            numbers: objects.iter().cloned().zip(0..).collect(),
+            parents: parents
+                .map(|(parents, _)| parents.iter().filter_map(|parent| numbers[*parent as usize]).collect())
+                .collect(),
+            objects,
+        })
     }
 
     /// Every object and record in the file, in the order that they are found.

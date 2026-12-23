@@ -12,6 +12,7 @@ mod outline;
 mod states;
 mod symbols;
 
+pub(crate) use bindings::same;
 pub use bindings::PathProblem;
 pub use copier::Copier;
 pub use events::{EventUse, EventUseKind};
