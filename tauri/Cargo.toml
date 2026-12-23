@@ -36,6 +36,7 @@ ed-emevd = { path = "crates/ed-emevd" }
 ed-model = { path = "crates/ed-model" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
+ed-projectile = { path = "crates/ed-projectile" }
 ed-tae = { path = "crates/ed-tae" }
 ed-text = { path = "crates/ed-text" }
 headless = { path = "headless" }

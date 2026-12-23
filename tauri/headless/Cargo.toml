@@ -20,6 +20,7 @@ ed-emevd.workspace = true
 ed-model.workspace = true
 ed-param.workspace = true
 ed-project.workspace = true
+ed-projectile.workspace = true
 ed-tae.workspace = true
 ed-text.workspace = true
 sb-servers.workspace = true
