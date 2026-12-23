@@ -19,6 +19,7 @@ pub fn register(r: &mut Registry) {
     ed_text::register(r);
     ed_param::register(r);
     ed_project::register(r);
+    ed_esd::register(r);
     ed_tae::register(r);
     sb_servers::register(r);
 }

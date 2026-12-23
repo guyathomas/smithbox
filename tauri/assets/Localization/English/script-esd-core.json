@@ -1,0 +1,6 @@
+{
+  "Entries": [
+    { "Key": "ESD_Core_Being_Saved", "Text": "The ESD files are being saved. Try again when that is done." },
+    { "Key": "ESD_Text_Too_Deep", "Text": "The expression has too many levels of brackets or operators." }
+  ]
+}

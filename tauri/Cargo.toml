@@ -17,6 +17,7 @@ sb-contract = { path = "crates/sb-contract" }
 sb-core = { path = "crates/sb-core" }
 sb-edit = { path = "crates/sb-edit" }
 sb-fields = { path = "crates/sb-fields" }
+sb-fx = { path = "crates/sb-fx" }
 sb-havok = { path = "crates/sb-havok" }
 sb-io = { path = "crates/sb-io" }
 sb-msb = { path = "crates/sb-msb" }
@@ -25,6 +26,7 @@ sb-project = { path = "crates/sb-project" }
 sb-scripts = { path = "crates/sb-scripts" }
 sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
+ed-esd = { path = "crates/ed-esd" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
 ed-tae = { path = "crates/ed-tae" }
