@@ -1,5 +1,4 @@
-/** `RenderFilter.cs`: what the viewport can show or hide. Each is one bit, in this order. */
-export const filters = [
+const names = [
   'Debug',
   'Editor',
   'MapPiece',
@@ -28,5 +27,11 @@ export const filters = [
   'FogVolume',
 ]
 
-export const hasFilter = (value: number, at: number) => (value & (1 << at)) !== 0
-export const withFilter = (value: number, at: number, on: boolean) => (on ? value | (1 << at) : value & ~(1 << at))
+/** `RenderFilter.cs`: what the viewport can show or hide. Each is one bit, in this order. The last is all of them. */
+export const filters: Record<string, number> = {
+  ...Object.fromEntries(names.map((name, at) => [name, 1 << at])),
+  All: 0xfffffff,
+}
+
+export const hasFilter = (value: number, bits: number) => (value & bits) === bits
+export const withFilter = (value: number, bits: number, on: boolean) => (on ? value | bits : value & ~bits)

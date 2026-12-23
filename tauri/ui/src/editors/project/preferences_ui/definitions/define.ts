@@ -59,6 +59,8 @@ export type Control =
 
 export interface OwnProps {
   settings: Settings
+  /** Changes some of them. */
+  change: (values: Change) => Promise<void>
   theme: ThemeInfo
   /** Which one, of several that are alike. */
   at?: number

@@ -3,7 +3,7 @@ import { ApiError, callApp, projectApi, startAppTask, type ProjectId } from '$li
 import { confirm, t } from '$lib/kit'
 import { shell } from '$lib/shell'
 import type { Named } from '../../../bindings/ed-project/preferences_ui'
-import type { Change, Choice, ChoiceList, Item, Page } from './definitions/define'
+import type { Choice, ChoiceList, Item, Page } from './definitions/define'
 
 /** The short name of the selected project's game: `ER`. */
 export const selectedGame = () =>
@@ -24,11 +24,6 @@ export function matches(item: Item, search: string): boolean {
 /** One that isn't in the selected project's game does nothing there. */
 export function isOfGame(item: Item, game = selectedGame()): boolean {
   return !item.games || game === undefined || item.games.includes(game)
-}
-
-export async function apply(item: Item, change: Change) {
-  await callApp('settings/set', { values: change })
-  if (item.after && shell.selected !== null) await item.after(shell.selected)
 }
 
 export async function listChoices(list: ChoiceList, project: ProjectId): Promise<Choice[]> {

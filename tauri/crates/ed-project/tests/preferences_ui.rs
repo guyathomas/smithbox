@@ -7,7 +7,8 @@ use ed_param::assets::{Language, ParamAssets, ReloaderOffsets};
 use ed_project::{preferences_ui, project_ui};
 use parking_lot::Mutex;
 use sb_contract::{
-    assert_bindings, Call, ErrorCode, Event, EventSink, Host, ProjectId, Registry, Result, Shared, TaskContext,
+    assert_bindings, Call, ErrorCode, Event, EventSink, Host, Project, ProjectId, Registry, Result, Shared,
+    TaskContext, TaskId,
 };
 use sb_core::app_host::testing::start_in;
 use sb_core::app_host::{self, log};
@@ -192,6 +193,11 @@ fn a_changed_colour_of_a_theme_is_kept() {
     assert_eq!(selected(&program), "Amethyst");
     let theme = program.call("settings/theme", Value::Null).unwrap();
 
+    // The same colour again isn't a change
+    let same = json!({ "name": "ImGui_MainBg", "color": theme["colors"]["ImGui_MainBg"] });
+    program.call("settings/set-theme-color", same.clone()).unwrap();
+    assert_eq!(selected(&program), "Amethyst");
+
     let color = json!({ "name": "ImGui_MainBg", "color": [0.25, 0.5, 0.75, 1.0] });
     program.call("settings/set-theme-color", color.clone()).unwrap();
     app_host::save_state(&program.host.shared);
@@ -210,6 +216,22 @@ fn a_changed_colour_of_a_theme_is_kept() {
     {
         assert_eq!(program.call("settings/set-theme-color", wrong).unwrap_err().code, ErrorCode::Invalid);
     }
+    let missing = program.task("settings/select-theme", json!("../nope")).unwrap_err();
+    assert_eq!(missing.code, ErrorCode::NotFound);
+    assert_eq!(selected(&program), "");
+
+    // One that is changed and changed back before the files are saved: the others are the theme's from now on
+    program.task("settings/select-theme", json!("Amethyst")).unwrap();
+    program.call("settings/set-theme-color", color).unwrap();
+    program.call("settings/set-theme-color", same).unwrap();
+    app_host::save_state(&program.host.shared);
+    let again = Host::new(Shared::default(), Registry::default());
+    start_in(&again, &program.root.join("app")).unwrap();
+    let amethyst = program.host.shared.get::<sb_settings::Theme>();
+    assert_eq!(
+        again.shared.get::<sb_settings::Theme>().colors().collect::<Vec<_>>(),
+        amethyst.colors().collect::<Vec<_>>()
+    );
 }
 
 #[test]
@@ -272,6 +294,27 @@ fn what_a_project_can_choose_from() {
     .unwrap();
     assert!(program.root.join("mod/.smithbox/Assets/PARAM/ER").is_dir(), "the project got its own copies");
     assert_eq!(program.take_events(), ["settings", "settings"]);
+
+    // However fast it is switched, the last setting counts
+    let own = program.root.join("mod/.smithbox/Assets/PARAM/ER/Param Meta/EquipParamWeapon.xml");
+    let text = fs::read_to_string(&own).unwrap();
+    fs::write(&own, text.replace("OffsetSize=\"100\"", "OffsetSize=\"7\"")).unwrap();
+    let offset = || {
+        let of = |project: &mut Project| {
+            Ok(project.parts.get::<ParamAssets>()?.meta("EQUIP_PARAM_WEAPON_ST").unwrap().offset_size)
+        };
+        cx.edit(of).unwrap()
+    };
+    let switch = |on: bool| -> TaskId {
+        program.call("settings/set", json!({ "values": { "Param_Editor_Enable_Param_Meta_Override": on } })).unwrap();
+        serde_json::from_value(program.call_in(project, "settings/reload-param-meta", Value::Null).unwrap()).unwrap()
+    };
+    for (first, last, expected) in [(false, true, 7), (true, false, 100)] {
+        for task in [switch(first), switch(last)] {
+            program.host.shared.tasks().wait(task).unwrap();
+        }
+        assert_eq!(offset(), expected);
+    }
 }
 
 #[test]

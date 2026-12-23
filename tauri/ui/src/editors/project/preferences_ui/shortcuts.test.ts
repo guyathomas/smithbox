@@ -37,6 +37,7 @@ const own: Record<string, string> = {
   KEY_MoveForward: 'Move forward',
   HELP_Forward: 'Moves the camera',
   KEY_Select: 'Select',
+  KEY_Pan: 'Pan',
 }
 
 beforeEach(async () => {
@@ -55,7 +56,10 @@ beforeEach(async () => {
           help: 'HELP_Forward',
         }),
       ] as never,
-      mouse: [info('Select', [binding('0', 'Left')])] as never,
+      mouse: [
+        info('Select', [binding(null, 'Left', { key: 0 })]),
+        info('Pan', [binding(null, 'Shift+99', { key: 99, shift: true })]),
+      ] as never,
     }),
     'settings/set-binding': () => null,
     'settings/clear-bindings': () => null,
@@ -137,6 +141,7 @@ test('a click elsewhere, or on the button again, ends the waiting', async () => 
 
 test('a mouse button is taken with what is held, and Escape gives up', async () => {
   await page.getByRole('tab', { name: own.INPUT_Tab_Mousebinds! }).click()
+  await expect.element(key('Pan', '...')).toBeVisible()
   await key('Select', 'Left').click()
   await expect.element(waiting()).toBeVisible()
   await userEvent.keyboard('{Escape}')

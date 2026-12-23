@@ -9,8 +9,10 @@ export function fit(value: number, { min = -Infinity, max = Infinity, perUnit }:
 }
 
 export function parse(text: string, range: Range): number {
-  const value = Number(text.trim().replace(',', '.'))
-  if (!text.trim() || !Number.isFinite(value)) throw new Error(t('PROPS_Invalid_Number', text))
+  // A comma is a decimal sign, and in a whole number it could only be between the thousands
+  const plain = range.perUnit === 1 ? text.trim() : text.trim().replace(',', '.')
+  const value = Number(plain)
+  if (!plain || !Number.isFinite(value)) throw new Error(t('PROPS_Invalid_Number', text))
   return fit(value, range)
 }
 

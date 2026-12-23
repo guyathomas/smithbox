@@ -14,6 +14,8 @@ interface Theirs {
   title: string
   tip: string | null
   games: string[]
+  /** What it reads or changes. */
+  settings: string[]
 }
 
 const tabs: Record<string, keyof typeof wanted.tabs> = {
@@ -34,6 +36,38 @@ const isOne = ({ title, under }: Item) =>
 /** The last is left to the MCP server. */
 const isGroup = ({ title }: Theirs) =>
   ['SYS_Blank', 'PREF_Interface_Editor_Rail_Colors', 'PREF_Mcp_Tool_Groups', 'PREF_Mcp_Status'].includes(title)
+
+/** The settings that it changes. */
+function settingsOf(item: Item): string[] {
+  const settings = newSettings()
+  const { control, reset } = item
+  const change = reset?.change(settings) ?? {}
+  if (control?.kind === 'own') {
+    const more: Record<string, string[]> = {
+      PREF_Viewport_Load_Memory_Profile: ['Viewport_Load_Memory_Profile'],
+      PREF_FilterPreset_Header: [`Viewport_Filter_Preset_${control.at}`],
+      PREF_Theme_Selection: ['Interface_Selected_Theme'],
+    }
+    return [...Object.keys(change), ...(more[item.title] ?? [])]
+  }
+  return Object.keys({
+    ...change,
+    ...control?.set((control.get(settings) ?? { r: 0, g: 0, b: 0, a: 1 }) as never, settings),
+  })
+}
+
+/** What the C# program changes there without naming it in the definition, or what isn't here. */
+const unnamed: Record<string, string[]> = {
+  'interface/PREF_Category_UI_Editor_Rail': ['Interface_Editor_Rail_Order', 'Interface_Editor_Rail_Colors'],
+  'system/PREF_Category_MCP_Server': ['Mcp_Tool_Groups'],
+  'text/PREF_Category_General': Object.keys(newSettings()).filter((key) =>
+    key.startsWith('TextEditor_Primary_Language_'),
+  ),
+  'viewport/PREF_Category_Viewport_Coloring': Array.from(
+    { length: 12 },
+    (_, at) => `Viewport_Navmesh_Face_Color_${at + 1}`,
+  ),
+}
 
 beforeAll(() => setTexts(texts))
 
@@ -57,6 +91,14 @@ describe.each(pages)('$id', ({ id, sections }) => {
         .filter((item) => !isGroup(item))
         // A mistake there: the key has no text
         .map(({ title, games }) => ({ title: title.replace(/Strip_AC6e$/, 'Strip_AC6'), games })),
+    )
+  })
+
+  test.each(sections)('$title changes the same settings', ({ title, items }) => {
+    const all = theirs.find((section) => section.title === title)!.items
+    const theirSettings = all.flatMap(({ settings }) => settings)
+    expect(new Set(items.flatMap(settingsOf))).toEqual(
+      new Set([...theirSettings, ...(unnamed[`${id}/${title}`] ?? [])]),
     )
   })
 
@@ -93,6 +135,39 @@ describe.each(pages)('$id', ({ id, sections }) => {
   })
 })
 
+test('no setting is there twice', () => {
+  const all = pages.flatMap(({ sections }) => sections.flatMap(({ items }) => items.flatMap(settingsOf)))
+  const several = ['Interface_Editor_Rail_Colors', 'Mcp_Tool_Groups']
+  expect(all.filter((name, at) => all.indexOf(name) !== at && !several.includes(name))).toEqual([])
+})
+
+test('the numbers have the limits and steps of their widgets', () => {
+  const theirs = wanted.numbers as Record<string, { widget: string; values: number[] }>
+  const mine = pages.flatMap(({ sections }) =>
+    sections.flatMap(({ items }) =>
+      items.flatMap((item) =>
+        item.control?.kind === 'number' ? [[settingsOf(item)[0]!, item.control.range] as const] : [],
+      ),
+    ),
+  )
+  const checked = mine
+    .filter(([name]) => theirs[name])
+    .map(([name, { min, max, step, perUnit }]) => {
+      const { widget, values } = theirs[name]!
+      if (widget.startsWith('Slider')) expect([min, max], name).toEqual(values)
+      if (widget.startsWith('Drag') && values.length === 3) expect([step, min, max], name).toEqual(values)
+      if (/In(pu)?tU?[iI]nt$/.test(widget)) expect(perUnit, name).toBe(1)
+      return name
+    })
+  // The scale has a copy there until the slider is let go. The offset has three numbers
+  const others = [
+    ...mine.map(([name]) => name).filter((name) => name !== 'Interface_UI_Scale'),
+    'Viewport_Frame_Offset',
+  ]
+  expect(checked.length).toBe(mine.length - 1)
+  expect(others.sort()).toEqual(Object.keys(theirs).sort())
+})
+
 test('the choices are those of the enums', () => {
   const byName = wanted.choices as Record<string, string[]>
   const settings = newSettings()
@@ -119,9 +194,8 @@ test('the choices are those of the enums', () => {
 })
 
 test('the render filters are in the order of their bits', () => {
-  expect(filters.map((filter) => `VIEWPORT_ENUM_RenderFilter_${filter}`)).toEqual(
-    wanted.filters.filter((key) => !key.endsWith('_All')),
-  )
+  expect(Object.keys(filters).map((filter) => `VIEWPORT_ENUM_RenderFilter_${filter}`)).toEqual(wanted.filters)
+  expect(Object.values(filters)).toEqual([...Array.from({ length: 26 }, (_, bit) => 2 ** bit), 0xfffffff])
 })
 
 test('the colours of the themes can be changed, and have names', () => {

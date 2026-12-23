@@ -85,8 +85,8 @@ export const viewport: Section[] = [
         color('Viewport_Navmesh_Color', { most: 255 }),
         color('Viewport_Navmesh_Gate_Color', { most: 255 }),
       ]),
-      ...under('PREF_Viewport_Header_Navmesh_Faces', []),
       ...under('PREF_Viewport_Header_Navmesh_Faces', navmeshFaces),
+      // The colour of each hit filter comes with the map editor: which ones a game has is in its map metadata
       ...under('PREF_Viewport_Header_Collision_Hit_Filters', [
         check('Viewport_Collision_Color_By_Hit_Filter'),
         number('Viewport_Collision_Opacity', { min: 0, max: 1, step: 0.01 }),

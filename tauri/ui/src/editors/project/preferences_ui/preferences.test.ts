@@ -16,16 +16,25 @@ type Preset = Settings['Viewport_Filter_Preset_2']
 
 let program: FakeProgram
 let theme: { name: string; colors: Colors }
+/** Whether the program doesn't take changes. */
+let refuse: boolean
 /** What the next dialog gives. */
 let picked: string | null
 let stops: (() => void)[] = []
 
 async function start(prepare: () => void = () => {}) {
+  refuse = false
   theme = { name: '', colors: { ...themes['Dark']! } }
   const changed = (keys: string[]) => program.mock.emit({ kind: 'settings-changed', keys })
   program = fakeProgram({
     'settings/get': ({ keys }) =>
       keys ? Object.fromEntries(keys.map((key) => [key, program.settings[key]])) : structuredClone(program.settings),
+    'settings/set': ({ values }) => {
+      if (refuse) throw new ApiError({ code: 'Invalid', message: 'Not now.', details: null })
+      Object.assign(program.settings, values)
+      changed(Object.keys(values))
+      return null
+    },
     'settings/localization': () => ({ language: 'English', texts }),
     'settings/languages': () => ({
       selected: 'English',
@@ -48,6 +57,7 @@ async function start(prepare: () => void = () => {}) {
       return null
     },
     'settings/export-theme': ({ name, overwrite }) => {
+      if (name.includes('/')) throw new ApiError({ code: 'Invalid', message: 'Not a file name.', details: null })
       if (!overwrite && name === 'Mine') {
         throw new ApiError({ code: 'Conflict', message: 'There is a theme with this name.', details: null })
       }
@@ -152,6 +162,26 @@ test('a number is kept within what it may be, and Escape gives it up', async () 
   expect(changes()).toHaveLength(1)
 })
 
+test('Ctrl and an arrow key count from what was typed', async () => {
+  await start()
+  await field('PREF_Mcp_Port').fill('7000')
+  await userEvent.keyboard('{Control>}{ArrowUp}{ArrowUp}{/Control}')
+  await vi.waitFor(() => expect(program.settings.Mcp_Port).toBe(7002))
+  expect(changes()[0]).toEqual({ Mcp_Port: 7000 })
+})
+
+test('what the program refuses is taken back', async () => {
+  await start()
+  refuse = true
+  const asserts = checkbox('PREF_System_Ignore_Read_Asserts')
+  await asserts.click()
+  await vi.waitFor(() => expect(changes()).toHaveLength(1))
+  await expect.element(asserts).not.toBeChecked()
+  await page.getByRole('textbox', { name: texts.PREF_Mcp_Port!, exact: true }).fill('5')
+  await userEvent.keyboard('{Enter}')
+  await expect.element(page.getByText('Not now.')).toBeVisible()
+})
+
 test('a setting that has no effect now is off', async () => {
   await start(() => (program.settings.Viewport_Load_Memory_Profile = 1))
   await tab('Viewport').click()
@@ -173,9 +203,16 @@ test('a filter preset has a name and one bit for each filter', async () => {
   const before = program.settings.Viewport_Filter_Preset_2 as Preset
   const mapPiece = page.getByRole('checkbox', { name: texts.VIEWPORT_ENUM_RenderFilter_MapPiece!, exact: true })
   await mapPiece.click()
-  await vi.waitFor(() =>
-    expect(changes()).toEqual([{ Viewport_Filter_Preset_2: { ...before, Filters: before.Filters ^ 4 } }]),
-  )
+  // Before the program has answered
+  const boxes = page.getByRole('checkbox')
+  ;(boxes.elements()[0] as HTMLElement).click()
+  await vi.waitFor(() => expect(changes()).toHaveLength(2))
+  expect(changes()).toEqual([
+    { Viewport_Filter_Preset_2: { ...before, Filters: before.Filters ^ 4 } },
+    { Viewport_Filter_Preset_2: { ...before, Filters: before.Filters ^ 5 } },
+  ])
+  await page.getByRole('checkbox', { name: texts.VIEWPORT_ENUM_RenderFilter_All!, exact: true }).click()
+  await vi.waitFor(() => expect(changes()[2]).toEqual({ Viewport_Filter_Preset_2: { ...before, Filters: 0xfffffff } }))
 })
 
 test('the language is chosen by its own name', async () => {
@@ -204,6 +241,9 @@ test('a theme is chosen, and saved under another name', async () => {
   await question.getByRole('button', { name: texts.INTERFACE_Message_Box_OK!, exact: true }).click()
   await expect.element(page.getByRole('status')).toHaveTextContent('The theme Mine was saved.')
   expect(calls('settings/export-theme').at(-1)).toEqual({ name: 'Mine', overwrite: true })
+  await name.fill('a/b')
+  await page.getByRole('button', { name: texts.PREF_Theme_Builder_Save!, exact: true }).click()
+  await expect.element(page.getByText('Not a file name.')).toBeVisible()
 })
 
 test('a colour of the theme is the user’s own once it is changed', async () => {
@@ -271,6 +311,9 @@ test('what a setting is without a mouse: rounding and limits', () => {
   expect(fit(9, { max: 4 })).toBe(4)
   expect(parse(' 1,5 ', {})).toBe(1.5)
   expect(() => parse('', {})).toThrow()
+  expect(parse('1500', { perUnit: 1 })).toBe(1500)
+  // One and a half, or fifteen hundred
+  expect(() => parse('1,500', { perUnit: 1 })).toThrow()
 })
 
 test('the memory profiles are those of LoadMemoryBudget.cs', () => {

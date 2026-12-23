@@ -1,6 +1,6 @@
 <!-- Every colour of the program. What is picked shows at once, everywhere. -->
 <script lang="ts">
-  import { callApp } from '$lib/api'
+  import { ApiError, callApp } from '$lib/api'
   import { Button, ColorField, TextField, setTheme, t, type Color } from '$lib/kit'
   import { report } from '$lib/shell'
   import type { OwnProps } from './definitions/define'
@@ -22,9 +22,18 @@
   const show = (color: string, value: Color) => setTheme({ ...theme.colors, [color]: toList(value) })
   const back = () => setTheme(theme.colors)
 
+  /** Why it can't be saved under that name. */
+  let problem = $state<string>()
+
   async function save() {
-    saved = undefined
-    if (await saveTheme(name)) saved = name
+    saved = problem = undefined
+    try {
+      if (await saveTheme(name)) saved = name
+    } catch (error) {
+      const { code, message } = ApiError.from(error)
+      if (code !== 'Invalid') throw error
+      problem = message
+    }
   }
 </script>
 
@@ -35,8 +44,9 @@
     placeholder={t('PREF_Theme_Name')}
     oncommit={(text) => {
       name = text.trim()
-      saved = undefined
+      saved = problem = undefined
     }}
+    error={problem}
   />
   <Button icon="FloppyO" onclick={() => void save().catch(report)}>{t('PREF_Theme_Builder_Save')}</Button>
 </div>

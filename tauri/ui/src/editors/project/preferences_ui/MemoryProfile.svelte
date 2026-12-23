@@ -5,7 +5,7 @@
   import type { OwnProps } from './definitions/define'
   import { memoryLimits, profiles } from './memory'
 
-  let { settings }: OwnProps = $props()
+  let { settings, change }: OwnProps = $props()
 
   const cores = resource(() => callApp('settings/cores'), { outdated: () => false })
 
@@ -20,7 +20,7 @@
     value={String(settings.Viewport_Load_Memory_Profile)}
     options={profiles.map((profile, at) => ({ value: String(at), label: t(keyOf(profile)) }))}
     label={t('PREF_Viewport_Load_Memory_Profile')}
-    onselect={(value) => callApp('settings/set', { values: { Viewport_Load_Memory_Profile: Number(value) } })}
+    onselect={(value) => change({ Viewport_Load_Memory_Profile: Number(value) })}
   />
 </div>
 {#if profile}<p>{t(`${keyOf(profile)}_TT`)}</p>{/if}

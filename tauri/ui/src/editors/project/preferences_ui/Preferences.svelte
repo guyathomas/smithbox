@@ -5,7 +5,7 @@
   import type { Settings } from '../../../bindings/sb-settings/settings'
   import Section from '../project_ui/Section.svelte'
   import { pages } from './definitions'
-  import type { Item, Page } from './definitions/define'
+  import type { Change, Item, Page } from './definitions/define'
   import Setting from './Setting.svelte'
   import { isOfGame, isShown, matches } from './store.svelte'
 
@@ -13,6 +13,18 @@
   const answer = resource(() => callApp('settings/get', {}) as Promise<Settings>, { outdated })
   const theme = resource(() => callApp('settings/theme'), { outdated })
   const error = $derived(answer.error ?? theme.error)
+
+  /** What is changed counts at once: the next change may come before the program has answered, and builds on it. */
+  let settings = $derived(answer.value)
+  async function change(values: Change) {
+    settings = { ...settings!, ...values }
+    try {
+      await callApp('settings/set', { values })
+    } catch (error) {
+      settings = answer.value
+      throw error
+    }
+  }
 
   let search = $state('')
   let selected = $state('system')
@@ -42,8 +54,8 @@
       onfilter={(text) => (search = text)}
     />
   </div>
-  {#if answer.value && theme.value}
-    {const settings = $derived(answer.value)}
+  {#if settings && theme.value}
+    {const current = $derived(settings)}
     {const colors = $derived(theme.value)}
     <Tabs {tabs} bind:selected label={t('PREF_Window_Preferences')}>
       {#snippet children(id)}
@@ -62,7 +74,7 @@
                     {#if t(`${above}_TT`)}<p>{t(`${above}_TT`)}</p>{/if}
                   </div>
                 {/if}
-                <Setting {item} {settings} theme={colors} />
+                <Setting {item} settings={current} {change} theme={colors} />
               {/each}
             </Section>
           {:else}

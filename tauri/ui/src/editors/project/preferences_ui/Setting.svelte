@@ -7,15 +7,17 @@
   import { parse } from './number'
   import NumberSetting from './NumberSetting.svelte'
   import PathSetting from './PathSetting.svelte'
-  import { apply, nameOf } from './store.svelte'
+  import { shell } from '$lib/shell'
+  import { nameOf } from './store.svelte'
 
   interface Props {
     item: Item
     settings: Settings
+    change: (values: Change) => Promise<void>
     theme: ThemeInfo
   }
 
-  let { item, settings, theme }: Props = $props()
+  let { item, settings, change, theme }: Props = $props()
 
   const name = $derived(nameOf(item))
   const control = $derived(item.control)
@@ -23,7 +25,10 @@
   const tip = $derived(item.tip ? t(item.tip) : '')
   const isRow = $derived(control?.kind === 'color' || !control)
 
-  const save = (change: Change) => apply(item, change)
+  async function save(values: Change) {
+    await change(values)
+    if (item.after && shell.selected !== null) await item.after(shell.selected)
+  }
 
   const textColor = $derived.by((): Color => {
     const [r, g, b, a] = theme.colors.ImGui_Default_Text_Color ?? [1, 1, 1, 1]
@@ -31,8 +36,8 @@
   })
 </script>
 
-{#snippet reset({ text, isDefault, change }: NonNullable<Item['reset']>)}
-  <Button disabled={isDefault(settings)} onclick={() => save(change(settings))}>{t(text)}</Button>
+{#snippet reset({ text, isDefault, change: back }: NonNullable<Item['reset']>)}
+  <Button disabled={isDefault(settings)} onclick={() => save(back(settings))}>{t(text)}</Button>
 {/snippet}
 
 <div class={['setting', { row: isRow }]}>
@@ -99,7 +104,7 @@
         {/each}
       </div>
     {:else if control?.kind === 'own'}
-      <control.component {settings} {theme} at={control.at} />
+      <control.component {settings} {change} {theme} at={control.at} />
     {/if}
   {/if}
   {#if item.reset && control?.kind !== 'number'}{@render reset(item.reset)}{/if}

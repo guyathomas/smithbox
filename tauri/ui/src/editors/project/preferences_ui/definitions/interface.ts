@@ -1,3 +1,4 @@
+import { t } from '$lib/kit'
 import { editors, projectEditor, settingsEditor } from '$lib/shell/editors'
 import ThemeBuilder from '../ThemeBuilder.svelte'
 import ThemeChoice from '../ThemeChoice.svelte'
@@ -13,6 +14,7 @@ import {
   fromColor,
   toColor,
   type Item,
+  type KeyOf,
   type Section,
 } from './define'
 
@@ -35,6 +37,8 @@ const railColors = [projectEditor, ...editors, settingsEditor].map(({ id, title 
   },
 }))
 
+const fontPath = (key: KeyOf<string>) => path(key, font, { note: () => t('PREF_Font_Not_Used_Yet') })
+
 export const interface_: Section[] = [
   {
     title: 'PREF_Category_General',
@@ -44,7 +48,9 @@ export const interface_: Section[] = [
         { min: 0.5, max: 4, step: 0.05, perUnit: 20 },
         { reset: resetTo('Interface_UI_Scale', 1, 'PREF_Theme_Reset') },
       ),
-      check('Interface_Scale_by_DPI', { note: () => `DPI: ${Math.round(devicePixelRatio * 100)}%` }),
+      check('Interface_Scale_by_DPI', {
+        note: () => `DPI: ${Math.round(devicePixelRatio * 100)}%\n${t('PREF_DPI_Always')}`,
+      }),
       number('Interface_Font_Size', { min: 8, max: 32, perUnit: 1 }),
       check('Interface_Alias_Wordwrap_General'),
       check('Interface_Alias_Wordwrap_Map_Editor'),
@@ -80,13 +86,13 @@ export const interface_: Section[] = [
   {
     title: 'PREF_Category_UI_Fonts',
     items: [
-      path('English_Font', font),
-      path('Arabic_Font', font),
-      path('Additional_Font_1', font),
-      path('Additional_Font_2', font),
-      path('Additional_Font_3', font),
-      path('Additional_Font_4', font),
-      path('Additional_Font_5', font),
+      fontPath('English_Font'),
+      fontPath('Arabic_Font'),
+      fontPath('Additional_Font_1'),
+      fontPath('Additional_Font_2'),
+      fontPath('Additional_Font_3'),
+      fontPath('Additional_Font_4'),
+      fontPath('Additional_Font_5'),
     ],
   },
   {

@@ -32,7 +32,10 @@ const toolGroups = Object.entries(groups).map(([group, name]): Item => ({
   control: {
     kind: 'choice',
     choices: modes,
-    get: (settings) => modes.find(({ value }) => value === settings.Mcp_Tool_Groups[group])?.value ?? 'Auto',
+    get: (settings) => {
+      const mode = settings.Mcp_Tool_Groups[group]?.toLowerCase()
+      return modes.find(({ value }) => value.toLowerCase() === mode)?.value ?? 'Auto'
+    },
     set: (mode, settings) => {
       const { [group]: _, ...others } = settings.Mcp_Tool_Groups
       return { Mcp_Tool_Groups: mode === 'Auto' ? others : { ...others, [group]: mode } }

@@ -4,6 +4,7 @@
 use std::fs;
 
 use ed_param::assets::ParamAssets;
+use parking_lot::Mutex;
 use sb_contract::event::SettingsChanged;
 use sb_contract::{App, AppError, Event, InFile, Project, Registry, Result, TaskContext};
 use sb_core::app_host::{log_warning, text};
@@ -65,6 +66,9 @@ pub fn register(r: &mut Registry) {
         Ok(Themes { folder: Assets::path("Themes").display().to_string(), names: Theme::names() })
     });
     r.app_task("settings/select-theme", |cx, name: String| {
+        if !name.is_empty() && !Theme::names().contains(&name) {
+            return Err(AppError::not_found(format!("There is no theme {name}")));
+        }
         select_theme(cx.shared(), &name);
         cx.emit(all_changed());
         Ok(())
@@ -151,6 +155,10 @@ fn set_binding(keybinds: &mut Keybinds, texts: &Localization, args: &SetBinding)
             put::<KeybindId>(&mut keybinds.keys, action, index, Binding { key, ctrl, shift, alt })
         }
         Pressed::Button { button } => {
+            // The number in the file is that of the browser only for these
+            if *button > 4 {
+                return Err(AppError::invalid(format!("There is no mouse button {button}")));
+            }
             let binding = Binding { key: i32::from(*button), ctrl, shift, alt };
             put::<MousebindId>(&mut keybinds.mouse, action, index, binding)
         }
@@ -232,6 +240,10 @@ fn set_theme_color(app: &mut App, args: ThemeColor) -> Result<()> {
     if color.iter().any(|part| !(0.0..=1.0).contains(part)) {
         return Err(AppError::invalid(format!("{color:?} isn't a colour")));
     }
+    // The same colour again changes nothing: a theme that is selected stays so
+    if app.shared.get::<Theme>().color(&name) == Some(color) {
+        return Ok(());
+    }
     let known = app.shared.update(|theme: &mut Theme| {
         let known = theme.set_color(&name, color);
         if known {
@@ -296,6 +308,9 @@ fn text_languages(cx: &TaskContext) -> Result<Vec<Named>> {
 /// `ParamData.ReloadMeta`, after the setting that says whether the project has its own. The defs stay: the params that are
 /// open were read with them.
 fn reload_param_meta(cx: &TaskContext) -> Result<()> {
+    // One after the other: each reads the settings as they are when it begins, so the last one has them right
+    static RELOAD: Mutex<()> = Mutex::new(());
+    let _only = RELOAD.lock();
     let model = cx.read(|project| {
         project.parts.get::<ParamAssets>()?;
         Ok(project.parts.get::<ProjectModel>()?.clone())
@@ -306,6 +321,7 @@ fn reload_param_meta(cx: &TaskContext) -> Result<()> {
         project.parts.get_mut::<ParamAssets>()?.meta = std::mem::take(&mut assets.meta);
         Ok(())
     })?;
+    tracing::info!("{}", cx.shared().get::<Localization>().get("PARAM_Data_Reload_Param_Meta_PASS"));
     // The fields follow the settings
     cx.emit(all_changed());
     Ok(())
