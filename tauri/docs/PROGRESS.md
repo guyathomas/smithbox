@@ -19,8 +19,8 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 11 of 42 | |
-| 3 | Editor backends, param tools, first viewport | 2 of 59 | |
+| 2 | Engines, shared services, renderer core | 13 of 42 | |
+| 3 | Editor backends, param tools, first viewport | 3 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
 | 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
@@ -53,7 +53,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Stream | Packages | State |
 |---|---|---|
 | Lua | script-lua50-compiler, script-luadec-core, -passes, -hks, script-lua-lang | script-lua50-compiler merged, #29 |
-| Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | havok-geometry-read merged, #18; havok-geometry-build merged, #30 |
+| Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | merged, #18, #30 and #35 |
 | Recast and nav mesh | maptools-recast, then maptools-nav-* after havok-geometry-read | started |
 | Animation and textures | havok-anim-codec, visual-texture-codec | started |
 | Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | visual-fbx merged, #19 |
@@ -64,13 +64,13 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
 | Text backend and MCP server | script-text-core, core-mcp-host | script-text-core merged, #31 |
 | Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21; camera and material definitions merged, #26 |
-| Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17 |
+| Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17; map-query-core is written, #33 |
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
 | Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
 | Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | started |
-| References between params, texts and events (wave 3) | core-reference-helpers, param-references | started |
+| References between params, texts and events (wave 3) | core-reference-helpers, param-references | core-reference-helpers merged, #32 |
 | ESD (wave 3) | script-esd-dlse-edd, script-esd-core | started |
-| Time act (wave 3) | script-tae-data, script-tae-edit | started |
+| Time act (wave 3) | script-tae-data, script-tae-edit | script-tae-data merged, #36 |
 | GPARAM (wave 3) | script-gparam-core | started |
 | Model Editor's backend (wave 3) | visual-model-core, visual-model-edits | started; models by property names merged, #23 |
 | Havok documents (wave 3) | havok-doc-model, havok-bank | started |
@@ -98,7 +98,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W6 | A setting, a theme and shortcuts changed here stay after a restart, and the C# Smithbox reads the same files | settings |
 | W7 | Shortcuts can be bound to Ctrl+Shift with a key, a function key, held Space and the mouse's back button | shortcuts |
 | W8 | The folder and file buttons beside the path settings open the system's dialogs | every file dialog |
-| W9 | The tests of `sb-fbx`, `sb-viewport`, `sb-resources`, `sb-hkgeom` and `ed-text` pass on Windows, where sines and tangents can differ in the last bit and the tests allow for it. The next build started by hand shows it | nothing in the program yet |
+| W9 | The tests of `sb-fbx`, `sb-viewport`, `sb-resources`, `sb-hkgeom`, `sb-collision` and `ed-text` pass on Windows, where sines and tangents can differ in the last bit and the tests allow for it. The next build started by hand shows it | nothing in the program yet |
 | W10 | Models and textures are found when their names are in other case than in the game's list. Tested on Linux only | all loading of models and textures |
 | W11 | With the first viewport: the camera feels as in the C# program (speed, wheel, turning, framing). Dragging an orthographic view with the middle button starts with a jump, as in C# | one line in `controls.rs`, if the jump should go |
 | W12 | An alias file that another program holds open, or that is read-only: the page says so and keeps the change | aliases, enums and names given in other editors |
@@ -129,6 +129,14 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G20 | Every text file of each installed game loads and saves: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-text --test text_core -- --ignored --nocapture installed` | Text Editor, the names beside IDs in all editors |
 | G21 | A project whose texts were saved here opens in the C# program, and the game shows the changed text; one each of Demon's Souls, Dark Souls, Dark Souls II and Elden Ring | every save of texts |
 | G22 | Dark Souls II: the names in the list of text files are right, and with Portuguese as the primary language its texts load | text list and lookups of Dark Souls II |
+| G23 | Once the editors answer for their data: names under fields, Ctrl+click and Ctrl+Shift+click on them, the menu of a value by right click and by Shift+F10, and picking a value from a list | all links between editors |
+| G24 | A mass edit and a mass delete on maps that aren't open give the same files as the C# program does for the same inputs. For Armored Core VI this needs the real Oodle library | map mass edit, every tool that edits closed maps |
+| G25 | Collision made from a map piece's model lies on the model | the Create tabs of the Collision Editor |
+| G26 | Collision that was moved, cut and simplified in the editor works the same in the game | Collision Editor |
+| G27 | Fall protection walls stop the player in Elden Ring and Armored Core VI | the fall protection tool |
+| G28 | In the Time Act Editor, once it has its window: a character of Sekiro, Elden Ring, Armored Core VI and Nightreign opens (needs the real Oodle library), and so does the player, c0000, whose time acts are spread over several files | Time Act Editor |
+| G29 | How long it takes to list all time acts of Elden Ring after the project is loaded | nothing; it tells whether the list has to be made faster |
+| G30 | An event of a time act, changed and saved, shows in the game | saving time acts |
 
 ### With the real Oodle library
 
@@ -160,6 +168,7 @@ Last run on Windows that passed: 2026-12-23, #10.
 | Params that the C# saved to `gameparam_nt.parambnd.dcx` for Duskbloods aren't picked up, and nothing says so | param-bank |
 | A Windows set to Simplified Chinese (`zh-CN`) starts in English, as in C# | core-settings |
 | Text typed in the field search less than 150 ms before another param is chosen may land on that param | param-ui-fields |
+| When a save finds problems in time acts, C# asks whether to fix them, save anyway or cancel. Save All and the question at exit have no place for that, so the save goes ahead and lists them as warnings | core-shell-ui, before script-tae-ui-lists |
 | When the check for unsaved changes fails at exit, the program asks before it closes; C# closes. **For the maintainer to confirm** | core-shell-ui |
 | The tooltips of Save All and Cancel in that question are missing | core-ui-kit |
 | The Edit dialog of a row makes two undo steps when both ID and name change | param-ui-shell-lists |

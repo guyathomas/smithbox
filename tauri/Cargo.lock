@@ -972,6 +972,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-tae"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-edit",
+ "sb-havok",
+ "sb-io",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-text"
 version = "3.0.0"
 dependencies = [
@@ -1576,6 +1596,7 @@ version = "3.0.0"
 dependencies = [
  "ed-param",
  "ed-project",
+ "ed-tae",
  "ed-text",
  "sb-contract",
  "sb-core",
@@ -3132,6 +3153,18 @@ dependencies = [
  "sb-fields",
  "sb-io",
  "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-collision"
+version = "3.0.0"
+dependencies = [
+ "sb-assets",
+ "sb-containers",
+ "sb-havok",
+ "sb-hkgeom",
+ "sb-io",
  "serde_json",
 ]
 
