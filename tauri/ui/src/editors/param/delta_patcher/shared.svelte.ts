@@ -33,6 +33,7 @@ export class Worker {
   /** Why the last `attempt` failed. */
   error = $state.raw<unknown>()
   cancel = () => {}
+  #last = Promise.resolve()
 
   async run<T>(start: (options: TaskOptions) => Task<T>): Promise<T> {
     const began = performance.now()
@@ -49,13 +50,17 @@ export class Worker {
     }
   }
 
-  async attempt(act: () => Promise<unknown>) {
-    this.error = undefined
-    try {
-      await act()
-    } catch (reason) {
-      if (!failedAs(reason, 'Cancelled')) this.error = reason
-    }
+  /** After what was begun before. */
+  attempt(act: () => Promise<unknown>): Promise<void> {
+    this.#last = this.#last.then(async () => {
+      this.error = undefined
+      try {
+        await act()
+      } catch (reason) {
+        if (!failedAs(reason, 'Cancelled')) this.error = reason
+      }
+    })
+    return this.#last
   }
 }
 
