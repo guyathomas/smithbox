@@ -24,6 +24,7 @@ tauri/ui/src/
   lib/kit/                   inputs, dialogs, menus, virtual list, trees, drag core-ui-kit
   lib/shell/                 rail, docking, menus, shortcuts, log              core-shell-ui
   lib/props/                 PropertyGrid                                      core-props
+  lib/references/            the box to pick a row, alias or option from       core-reference-helpers
   lib/code/                  code editor                                       core-code-editor
   lib/timeline/              time axis, zoom, playhead, bars                   core-timeline
   lib/viewport/canvas/       canvas, frames, pointer and key input             renderer-presenter
@@ -88,7 +89,7 @@ pub struct PropertyRow {
     pub widget: Widget,           // Text Number Bool Enum Flags Vector Color Bytes Group List Custom
     pub cells: Vec<Cell>,         // one per column: project, vanilla, comparison
     pub read_only: bool, pub children: u32,
-    pub decorations: Vec<Decoration>,   // Hint Warning Reference Menu Custom
+    pub decorations: Vec<Decoration>,   // Label Hint Warning Reference Menu Pick Search Custom
 }
 pub enum Options { Inline(Vec<Choice>), Named(String) }    // of Enum and Flags. Named: a long list, fetched once
 pub struct Cell { pub text: Vec<String>, pub mixed: bool, pub differs: bool, pub conflict: bool }     // vectors have several parts
@@ -104,6 +105,10 @@ A cell without text means that its column has no such object or field.
 - Editors register a provider per `source`; `props/rows`, `props/edit`, `props/live` and `props/options` are the only
   commands, and `<PropertyGrid {target} {history} />` the only view. An editor adds decorations through a
   `Decorator` trait and special rows with `Custom`, whose component it registers by name.
+- A field whose value leads somewhere (a param row, an effect, a sound, a talk script, an alias, a project enum) gets its
+  decorations from `reference_helpers::add(project, row, &link, &value)` in `sb-core`, in every editor. The editor that has
+  what the values lead to registers a `reference_helpers::Resolver` with `r.service`. The grid shows where the value leads,
+  goes there, also by Ctrl+click on the value and with Shift in a new view, and opens the list to pick another one.
 - `rows` returns closed groups with a child count; the grid sends the paths of the groups that are not as they start. Metadata (labels, help, order,
   hidden, enums) is applied in the provider, using the C# names and files.
 - Text is parsed with `FieldType::parse`, which gives the message shown under the field. Numbers accept what the C# accepts.
