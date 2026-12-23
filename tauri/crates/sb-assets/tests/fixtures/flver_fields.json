@@ -9,67 +9,78 @@
         {
           "Name": "Position",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "Forward",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "Upward",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "ReferenceID",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "ParentBoneIndex",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "AttachBoneIndex",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "Color",
           "Type": "Color",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0, 0"
         },
         {
           "Name": "FollowAttachBone",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "UseUpwardVector",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Unk30",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk34",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -83,37 +94,43 @@
         {
           "Name": "Stream",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "SpecialModifier",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Type",
           "Type": "SoulsFormats.FLVER+LayoutType",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "Float1"
         },
         {
           "Name": "Semantic",
           "Type": "SoulsFormats.FLVER+LayoutSemantic",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "Position"
         },
         {
           "Name": "Index",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Size",
           "Type": "int",
-          "CanSet": false,
+          "Set": "None",
+          "IsNull": false,
           "Default": "4"
         }
       ]
@@ -127,67 +144,78 @@
         {
           "Name": "Name",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "ParentIndex",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "FirstChildIndex",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "NextSiblingIndex",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "PreviousSiblingIndex",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "Translation",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "Rotation",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "Scale",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "1, 1, 1"
         },
         {
           "Name": "BoundingBoxMin",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "BoundingBoxMax",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "Flags",
           "Type": "SoulsFormats.FLVER+Node+NodeFlags",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -197,122 +225,7 @@
       "Items": null,
       "IsAbstract": false,
       "CanCreate": false,
-      "Fields": [
-        {
-          "Name": "Position",
-          "Type": "Vector3",
-          "CanSet": true,
-          "Default": "0, 0, 0"
-        },
-        {
-          "Name": "BoneWeights",
-          "Type": "SoulsFormats.FLVER+VertexBoneWeights",
-          "CanSet": true,
-          "Default": "[0, 0, 0, 0]"
-        },
-        {
-          "Name": "BoneIndices",
-          "Type": "SoulsFormats.FLVER+VertexBoneIndices",
-          "CanSet": true,
-          "Default": "[0, 0, 0, 0]"
-        },
-        {
-          "Name": "Normal",
-          "Type": "Vector3",
-          "CanSet": true,
-          "Default": "0, 0, 0"
-        },
-        {
-          "Name": "NormalW",
-          "Type": "int",
-          "CanSet": true,
-          "Default": "0"
-        },
-        {
-          "Name": "UVs",
-          "Type": "List<Vector3>",
-          "CanSet": true,
-          "Default": "0"
-        },
-        {
-          "Name": "Tangents",
-          "Type": "List<Vector4>",
-          "CanSet": true,
-          "Default": "0"
-        },
-        {
-          "Name": "Bitangent",
-          "Type": "Vector4",
-          "CanSet": true,
-          "Default": "0, 0, 0, 0"
-        },
-        {
-          "Name": "Colors",
-          "Type": "List<SoulsFormats.FLVER+VertexColor>",
-          "CanSet": true,
-          "Default": "0"
-        }
-      ]
-    },
-    "SoulsFormats.FLVER+VertexBoneIndices": {
-      "Base": null,
-      "Items": null,
-      "IsAbstract": false,
-      "CanCreate": true,
-      "Fields": [
-        {
-          "Name": "Length",
-          "Type": "int",
-          "CanSet": false,
-          "Default": "4"
-        }
-      ]
-    },
-    "SoulsFormats.FLVER+VertexBoneWeights": {
-      "Base": null,
-      "Items": null,
-      "IsAbstract": false,
-      "CanCreate": true,
-      "Fields": [
-        {
-          "Name": "Length",
-          "Type": "int",
-          "CanSet": false,
-          "Default": "4"
-        }
-      ]
-    },
-    "SoulsFormats.FLVER+VertexColor": {
-      "Base": null,
-      "Items": null,
-      "IsAbstract": false,
-      "CanCreate": true,
-      "Fields": [
-        {
-          "Name": "A",
-          "Type": "float",
-          "CanSet": true,
-          "Default": "0"
-        },
-        {
-          "Name": "R",
-          "Type": "float",
-          "CanSet": true,
-          "Default": "0"
-        },
-        {
-          "Name": "G",
-          "Type": "float",
-          "CanSet": true,
-          "Default": "0"
-        },
-        {
-          "Name": "B",
-          "Type": "float",
-          "CanSet": true,
-          "Default": "0"
-        }
-      ]
+      "Fields": []
     },
     "SoulsFormats.FLVER2": {
       "Base": null,
@@ -323,49 +236,57 @@
         {
           "Name": "Header",
           "Type": "SoulsFormats.FLVER2+FLVERHeader",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": null
         },
         {
           "Name": "Dummies",
           "Type": "List<SoulsFormats.FLVER+Dummy>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Materials",
           "Type": "List<SoulsFormats.FLVER2+Material>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "GXLists",
           "Type": "List<SoulsFormats.FLVER2+GXList>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Nodes",
           "Type": "List<SoulsFormats.FLVER+Node>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Meshes",
           "Type": "List<SoulsFormats.FLVER2+Mesh>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "BufferLayouts",
           "Type": "List<SoulsFormats.FLVER2+BufferLayout>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Skeletons",
           "Type": "SoulsFormats.FLVER2+SkeletonSet",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": true,
           "Default": null
         }
       ]
@@ -379,7 +300,8 @@
         {
           "Name": "Size",
           "Type": "int",
-          "CanSet": false,
+          "Set": "None",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -393,79 +315,92 @@
         {
           "Name": "BigEndian",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Version",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "131092"
         },
         {
           "Name": "BoundingBoxMin",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "BoundingBoxMax",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         },
         {
           "Name": "Unicode",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "true"
         },
         {
           "Name": "Unk4A",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Unk4B",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Unk4C",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk5C",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk5D",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk68",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "SpecialModifier",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk74",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -479,31 +414,36 @@
         {
           "Name": "Flags",
           "Type": "SoulsFormats.FLVER2+FaceSet+FSFlags",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "None"
         },
         {
           "Name": "TriangleStrip",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "CullBackfaces",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "true"
         },
         {
           "Name": "Unk06",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Indices",
           "Type": "List<int>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -517,19 +457,22 @@
         {
           "Name": "ID",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk04",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "100"
         },
         {
           "Name": "Data",
           "Type": "byte[0]",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -543,13 +486,15 @@
         {
           "Name": "TerminatorID",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "2147483647"
         },
         {
           "Name": "TerminatorLength",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -563,31 +508,36 @@
         {
           "Name": "Name",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "MTD",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "Textures",
           "Type": "List<SoulsFormats.FLVER2+Texture>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "GXIndex",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "Index",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -601,55 +551,64 @@
         {
           "Name": "UseBoneWeights",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "Dynamic",
           "Type": "byte",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "MaterialIndex",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "NodeIndex",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "BoneIndices",
           "Type": "List<int>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "FaceSets",
           "Type": "List<SoulsFormats.FLVER2+FaceSet>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "VertexBuffers",
           "Type": "List<SoulsFormats.FLVER2+VertexBuffer>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Vertices",
           "Type": "List<SoulsFormats.FLVER+Vertex>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "BoundingBox",
           "Type": "SoulsFormats.FLVER2+Mesh+BoundingBoxes",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": true,
           "Default": null
         }
       ]
@@ -663,19 +622,22 @@
         {
           "Name": "Min",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-3.4028235E+38, -3.4028235E+38, -3.4028235E+38"
         },
         {
           "Name": "Max",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "3.4028235E+38, 3.4028235E+38, 3.4028235E+38"
         },
         {
           "Name": "Unk",
           "Type": "Vector3",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0, 0, 0"
         }
       ]
@@ -689,13 +651,15 @@
         {
           "Name": "BaseSkeleton",
           "Type": "List<SoulsFormats.FLVER2+SkeletonSet+Bone>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "AllSkeletons",
           "Type": "List<SoulsFormats.FLVER2+SkeletonSet+Bone>",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -709,31 +673,36 @@
         {
           "Name": "ParentIndex",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "FirstChildIndex",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "NextSiblingIndex",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "PreviousSiblingIndex",
           "Type": "short",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "-1"
         },
         {
           "Name": "NodeIndex",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -747,49 +716,57 @@
         {
           "Name": "ParamName",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "Path",
           "Type": "string",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": ""
         },
         {
           "Name": "TilingScale",
           "Type": "Vector2",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "1, 1"
         },
         {
           "Name": "TilingTypeU",
           "Type": "SoulsFormats.FLVER2+Texture+TilingType",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "None"
         },
         {
           "Name": "TilingTypeV",
           "Type": "SoulsFormats.FLVER2+Texture+TilingType",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "None"
         },
         {
           "Name": "Unk14",
           "Type": "float",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk18",
           "Type": "float",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "Unk1C",
           "Type": "float",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]
@@ -803,19 +780,22 @@
         {
           "Name": "EdgeCompressed",
           "Type": "bool",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "false"
         },
         {
           "Name": "BufferIndex",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         },
         {
           "Name": "LayoutIndex",
           "Type": "int",
-          "CanSet": true,
+          "Set": "Public",
+          "IsNull": false,
           "Default": "0"
         }
       ]

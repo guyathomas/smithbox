@@ -8,7 +8,7 @@ using SoulsFormats;
 
 namespace Smithbox.Parity;
 
-/// <summary>The properties that the Model Editor finds in a FLVER2 by reflection.</summary>
+/// <summary>The properties that the Model Editor finds in a FLVER2 by reflection, except the compression.</summary>
 public sealed class ModelFieldsFixtures : IFixtureGenerator
 {
     public string Crate => "sb-assets";
@@ -29,7 +29,7 @@ file static class ModelFields
 {
     private const BindingFlags Public = BindingFlags.Instance | BindingFlags.Public;
 
-    private sealed record Member(string Name, Type Type, bool CanSet, Func<object, object> Get);
+    private sealed record Member(string Name, Type Type, string Set, Func<object, object> Get);
 
     /// <summary>Every type of the library that can be reached from these, and every enum, in alphabetical order.</summary>
     public static object Of(params Type[] roots)
@@ -89,7 +89,7 @@ file static class ModelFields
             Fields = members.Select(m =>
             {
                 var value = made == null ? null : m.Get(made);
-                return new { m.Name, Type = Name(m.Type, value), m.CanSet, Default = Text(value) };
+                return new { m.Name, Type = Name(m.Type, value), m.Set, IsNull = value == null, Default = Text(value) };
             })
         };
     }
@@ -116,19 +116,16 @@ file static class ModelFields
 
     private static IEnumerable<Member> Members(Type type)
     {
-        // Not those of SoulsFile and List
-        var properties = type.GetProperties(Public)
+        // Not those of SoulsFile (Compression) and List
+        return type.GetProperties(Public)
             .Where(p => p.DeclaringType.Assembly == type.Assembly && !p.DeclaringType.IsGenericType)
             .Where(p => p.GetIndexParameters().Length == 0)
             .OrderBy(p => p.MetadataToken)
-            .Select(p => new Member(p.Name, p.PropertyType, p.GetSetMethod() != null, p.GetValue));
-
-        var fields = type.GetFields(Public)
-            .OrderBy(f => f.MetadataToken)
-            .Select(f => new Member(f.Name, f.FieldType, !f.IsInitOnly, f.GetValue));
-
-        return properties.Concat(fields);
+            .Select(p => new Member(p.Name, p.PropertyType, Access(p), p.GetValue));
     }
+
+    private static string Access(PropertyInfo property) =>
+        property.GetSetMethod() != null ? "Public" : property.SetMethod != null ? "Private" : "None";
 
     private static string Name(Type type, object value)
     {
@@ -157,8 +154,6 @@ file static class ModelFields
         Vector3 v => Join(v.X, v.Y, v.Z),
         Vector4 v => Join(v.X, v.Y, v.Z, v.W),
         Color v => Join(v.R, v.G, v.B, v.A),
-        FLVER.VertexBoneWeights v => $"[{Join(v[0], v[1], v[2], v[3])}]",
-        FLVER.VertexBoneIndices v => $"[{Join(v[0], v[1], v[2], v[3])}]",
         string or System.Enum => value.ToString(),
         float[] v => $"[{Join(v.Cast<object>().ToArray())}]",
         ICollection v => v.Count.ToString(),

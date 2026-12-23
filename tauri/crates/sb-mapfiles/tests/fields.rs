@@ -13,10 +13,11 @@ use sb_mapfiles::{clm2::Clm2, edge::Edge, grass::Grass};
 fn the_fields_are_those_of_csharp() {
     // C# neither reads nor writes it
     let left_out = &["SoulsFormats.ACB+Asset+GITexture.Unk14"];
-    let mut csharp = CSharp::new(include_str!("fixtures/model_fields.json"), left_out, &[]);
+    let mut csharp = CSharp::new(include_str!("fixtures/model_fields.json"), left_out);
     for ty in [Clm2::field_type(), Edge::field_type(), Grass::field_type(), Hkxpwv::field_type(), Acb::field_type()] {
         csharp.compare(&ty);
     }
+    assert!(csharp.not_created().is_empty());
     csharp.finish();
 }
 

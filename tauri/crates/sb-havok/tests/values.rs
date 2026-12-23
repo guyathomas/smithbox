@@ -150,3 +150,18 @@ fn pointers_to_arrays_can_be_read() {
     let error = document.write().unwrap_err().to_string();
     assert!(error.contains("a pointer to values that aren't objects"), "{error}");
 }
+
+#[test]
+fn members_that_are_not_serialized_keep_their_bytes() {
+    let objects = ObjectGraph::new(profile::DS3.registry());
+    let mut edge = objects.new_record("hkaiNavMesh::Edge").unwrap();
+    assert_eq!(edge.unserialized("paddingByte"), Some(&[][..]));
+    edge.set_unserialized("paddingByte", &[7]).unwrap();
+    assert_eq!(edge.unserialized("paddingByte"), Some(&[7][..]));
+    edge.set_unserialized("paddingByte", &[0]).unwrap();
+    assert_eq!(edge.unserialized("paddingByte"), Some(&[][..]));
+
+    assert!(edge.set_unserialized("paddingByte", &[1, 2]).is_err());
+    assert!(edge.set_unserialized("flags", &[1]).is_err());
+    assert_eq!(edge.unserialized("flags"), None);
+}

@@ -1,7 +1,12 @@
 //! Access by C# name to everything in a FLVER2 model, for the properties, searches and comparisons of the Model Editor.
 //!
-//! Left out are properties that only repeat others: `Mesh.Dynamic` (`UseBoneWeights` as a number) and the `Size` of
-//! layouts and their members. A `GXList` is a list in C#; its items are called `Items` here.
+//! - Left out are properties that only repeat others: `Mesh.Dynamic` (`UseBoneWeights` as a number), the `Size` of layouts
+//!   and their members, and `Compression`, which reading gives beside the model.
+//! - A `GXList` is a list in C#; its items are called `Items` here.
+//! - The values of vertices are hidden: C# has fields there, and the editor only looks for properties.
+//! - Flags are an enum with the attribute `Flags`. Several at once have no name, where C# writes and reads `Mesh, Bone`.
+//! - C# can't add an item to a list of `LayoutMember`, `Vertex`, `VertexBuffer` or `SkeletonSet.Bone`, as it doesn't know
+//!   what a new one is. Here there is a default.
 
 use super::flver2::{
     BoundingBoxes, FaceSet, Flver2, GxItem, GxList, Header, Material, Mesh, SkeletonBone, SkeletonSet, Texture,
@@ -24,6 +29,7 @@ macro_rules! enums {
             options: Cow::Borrowed(&[
                 $(EnumOption { name: Cow::Borrowed(stringify!($option)), value: $type::$option as i64 }),*
             ]),
+            closed: true,
         };
 
         impl Field for $type {
@@ -36,13 +42,11 @@ macro_rules! enums {
             }
 
             fn set(&mut self, value: Value) -> sb_fields::Result<()> {
-                let value = Self::field_type().convert(value)?;
-                let number = value.as_integer();
-                let known = [$($type::$option),*].into_iter().find(|option| Some(*option as i128) == number);
-                *self = known.ok_or_else(|| FieldError::Mismatch {
-                    expected: $name.to_string(),
-                    value: number.map_or_else(String::new, |number| number.to_string()),
-                })?;
+                let number = Self::field_type().convert(value)?.as_integer();
+                // The conversion only lets these through
+                if let Some(known) = [$($type::$option),*].into_iter().find(|option| Some(*option as i128) == number) {
+                    *self = known;
+                }
                 Ok(())
             }
         }
@@ -72,6 +76,7 @@ static NODE_FLAGS: EnumDesc = EnumDesc {
         option("Mesh", Node::MESH as i64),
         option("Bone", Node::BONE as i64),
     ]),
+    closed: false,
 };
 
 static FACE_SET_FLAGS: EnumDesc = EnumDesc {
@@ -85,6 +90,7 @@ static FACE_SET_FLAGS: EnumDesc = EnumDesc {
         option("EdgeCompressed", FaceSet::EDGE_COMPRESSED as i64),
         option("MotionBlur", FaceSet::MOTION_BLUR as i64),
     ]),
+    closed: false,
 };
 
 const fn option(name: &'static str, value: i64) -> EnumOption {
@@ -314,21 +320,21 @@ sb_fields::fields! {
         node_index "NodeIndex",
     }
     Vertex as "SoulsFormats.FLVER+Vertex" {
-        position "Position",
-        bone_weights "BoneWeights",
-        bone_indices "BoneIndices",
-        normal "Normal",
-        normal_w "NormalW",
-        uvs "UVs",
-        tangents "Tangents",
-        bitangent "Bitangent",
-        colors "Colors",
+        position "Position" (hidden),
+        bone_weights "BoneWeights" (hidden),
+        bone_indices "BoneIndices" (hidden),
+        normal "Normal" (hidden),
+        normal_w "NormalW" (hidden),
+        uvs "UVs" (hidden),
+        tangents "Tangents" (hidden),
+        bitangent "Bitangent" (hidden),
+        colors "Colors" (hidden),
     }
     VertexColor as "SoulsFormats.FLVER+VertexColor" {
-        a "A",
-        r "R",
-        g "G",
-        b "B",
+        a "A" (hidden),
+        r "R" (hidden),
+        g "G" (hidden),
+        b "B" (hidden),
     }
 }
 
