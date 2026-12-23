@@ -166,10 +166,13 @@ const EDITORS_FROM: f32 = 0.4;
 /// What crates without an editor put into each project. One that fails is missing there, and the project opens.
 fn extend(host: &Arc<Host>, project: &mut Project) {
     for extension in host.shared.services::<dyn ProjectExtension>() {
-        if let Some(Err(error)) = guarded(|| extension.opened(host, project)) {
-            let details = error.details.as_deref().unwrap_or_default();
-            tracing::warn!(details, "A part of Smithbox is missing in this project: {error}");
-        }
+        let (reason, details) = match guarded(|| extension.opened(host, project)) {
+            Some(Ok(())) => continue,
+            Some(Err(error)) => (error.message, error.details.unwrap_or_default()),
+            // The hook for panics has written down which
+            None => ("It crashed".to_owned(), String::new()),
+        };
+        tracing::warn!(details, "A part of Smithbox is missing in this project: {reason}");
     }
 }
 
