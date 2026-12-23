@@ -1,0 +1,189 @@
+{
+  "Game": "AC6",
+  "Settings": {},
+  "IsWrong": false,
+  "Files": {
+    "game/param/eventparam/eventparam.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAqsAAAE5RENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjajZLNSgJhFIYfzUho4wVEuGhZzmgtwpWTTW1SRC3aDV8oJOEPw9xCZHfQJnDTqlUEEdHChYugsG4igqBdIK0mZjoziCh0Ng/ve97vcDh8W8XtDfyKEAVyf4L0up7WdV1fEZ2LSMqJ+UyI9vKu67oHogMG+e5YZlFmBexF4WMO3oAiWTR2MShgolFD4aDQ6KCwUTTRMLCp00JRCt3UWOK/c9o4HFPHJsURDVqyEeiyt3eLRDwe+p72anTRPfH4dXnd96IvYX/eZ6Cn1unC8/2EVRMG/ueE/yiMyV5PovvCZfFXhQPxN0V/T7zLih6Orm5+Ht4Hw9xZZnjeuH1dWrvL71crebNoWmWztGfkTauyc2iVjLJRsCrVqbdPosOMTnpmJ+NvML0nnzGsVttJqmRH2ar5C3L1YUY=",
+    "game/param/graphicsconfig/graphicsconfig.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAusAAAE9RENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjajZI9S8NQGEZPq2LBRZ0cOwiCSJOqoBQH0xoVsSG0Cm4hbQU79IN6/QmCLq5OTo7+gQ4OHRwEHZ2lm6B0c/ZK4hupxSEvhJPz5MnNJUne2VolnARJYPNHyK6YWdM0zXnx3YS01HjIOfGgr7XWV+IRXeHFUGdK1orYT8LbGLwCDjkMdrAoYmNQw0fhY9DGp4NPAwOLKoo6LZrkOUOhwnP3t5MZ6sddtYXihGM6ZKhQpwmsy/6DdzKdSiEaMjjyL5eDwAc3d73oWjDPwiQTf/zfOZ986o5ENWGUv4/k98JZeeijeE+Yk3xJ+CB5Rfxz5L6a+JdTXVucud3T13ZX9xdy+vRjo3B4UC7Yju2VbHffKtheefvIc62SVfTKBzG+RRoTYvWyMXvL4V7jNOWnptlSaT/d9jt+4xvz5W9v",
+    "game/param/systemparam/systemparam.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAArsAAAE3RENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjajZK9SwJxGMc/2ttBi9Q/4NA5hXdWU5OXni0phxq4Hb+0qMEX5GxrDPonmhpraGxocAgKagyCaC+EtvaLO58TkZSe5cv35ffw5eG3U8pvEU6MOJAdEjKbZsY0TXNNeDYmKW8+xITwIO/7vn8kPMIofzGWWZZdEd7G4XMOXoES2xjsYlHExqCBwkNh0EHRRdHEwKJOnTY9Wng4Iyc9lvrvrjYexxzSJc0BJ7TCTqb0Dm6R0DRpOuTB9FZOVwP8vrzuB9GXkb8QYsT/nPOl57sJqSEY6YMJ/V5Qk15PwvuCKdHXBR9Ezwv/mXhXEK6f6W9OtjHQHxdreuLrPXV185Hbr1Zydsl2y7azZ+Vst1KouY5VtopupTr19klMmOFmZrobYZvpvnzO0bTaXlIlO6qrmr9bmmE5",
+    "game/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAGWVO+tfF0hvCW37FQzPp6v5GH99rB1959MZV3D1AL5yu5pLqYRnAeU7US2dUcXsD4t1ai5OvCsp2kOqUuJyzbVFYEGivr03CbD+FD6VX1TX2recLmoekacz4rnbuil4rAXoKD/2M3/CpempCaMcxfXM1rIBlrs/lhv3gcL5FkcoYyiKZ7m04OBqBz0ATZtquJsPRmzpMM5InHipsM3/zg6biuBEC8OANruem09cj+qsSij3unY2jDKs55cmJGA1ewh13tK1vMhPv8jjie7IaQ7o2dXP45Zy4vDsptFNE5QcqM+OyaOCAq8Lb3XaosKwkDwOyiZEBjq5FRFtUQnjiSpb55uy3FPlWnPu23TZ9Z1vVYr2mtDD+VvkvlUj+T3wuUxUW2V2dSCTrU6FE9MNkscYzg9RvYa9TUj1wNtwLHr7PPisf0kWcO8gor27W91EXqdbQ2ZQQKK988t++Fw3aMTTTGjY2VpAqesqwulPta00EQ50o179eTUQLVHWS2BDQg669JZHcYwmT0icAZhenJB2Iu1hPH2FGwDGcT7qnOo3vzt5kToTB6o0P+tMyZ47K5Z4QaTxGwO8drNMvuj5lRN4XaEf3ygs17D00hhuGlpEuDBbzDm4amM1lUjNCQEPIubGbPbFgCWIk29rkL6fzfpmgiJXo05/UKStwW1v0TE3c2HhklNW2F5V8epqA0dBdkXtpN0Wx4nUXu3163cJ2oqol0zoyw2shHKxaPh5tZp8mym4XVr3gWfIffG0eM27XvRaejj6VvJv5ykba4wiRoX6bw5UuXE9bs/eB12uahJZU8SLrdFAuI6o+hd9rs+tzNtQo20wSTo7p3juNQAHNIY0P8tWiTThH+unHUMlIAz7QXF4LgDwNCO5TNuqA1aa9VqXPSroDCLKJeIC93qysQks7OUYvmR5mxofPTMmIlXqDkerr2cso6Q3MtQM9K68fw4JFRwwBI1VBNobEC58k1s="
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "AccountParam",
+        "Type": "CUTSCENE_REPLACE_SFX_PARAM_ST",
+        "Rows": [
+          "100:AccountParam 0",
+          "100:AccountParam 1",
+          "200:AccountParam 2",
+          "300:",
+          "500:AccountParam 4"
+        ],
+        "Data": "032110ae8d6d1e43",
+        "Changed": []
+      },
+      {
+        "Name": "ActionButtonParam",
+        "Type": "CUTSCENE_REPLACE_SFX_PARAM_ST",
+        "Rows": [
+          "100:ActionButtonParam 0",
+          "100:ActionButtonParam 1",
+          "200:ActionButtonParam 2",
+          "300:",
+          "500:ActionButtonParam 4"
+        ],
+        "Data": "defef68ee1de7c03",
+        "Changed": []
+      },
+      {
+        "Name": "ArenaParam",
+        "Type": "CUTSCENE_REPLACE_SFX_PARAM_ST",
+        "Rows": [
+          "100:ArenaParam 0",
+          "100:ArenaParam 1",
+          "200:ArenaParam 2",
+          "300:",
+          "500:ArenaParam 4"
+        ],
+        "Data": "3551fec688da4194",
+        "Changed": []
+      },
+      {
+        "Name": "CutsceneReplaceSfxParam",
+        "Type": "CUTSCENE_REPLACE_SFX_PARAM_ST",
+        "Rows": [
+          "100:CutsceneReplaceSfxParam 0",
+          "100:CutsceneReplaceSfxParam 1",
+          "200:CutsceneReplaceSfxParam 2",
+          "300:",
+          "500:CutsceneReplaceSfxParam 4"
+        ],
+        "Data": "926c654a69319ba1",
+        "Changed": []
+      },
+      {
+        "Name": "WwiseValueToStrConvertParamFormat",
+        "Type": "WWISE_VALUE_TO_STR_CONVERT_PARAM_ST",
+        "Rows": [
+          "100:WwiseValueToStrConvertParamFormat 0",
+          "100:WwiseValueToStrConvertParamFormat 1",
+          "200:WwiseValueToStrConvertParamFormat 2",
+          "300:",
+          "500:WwiseValueToStrConvertParamFormat 4"
+        ],
+        "Data": "d4cbb59e35eec913",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 5
+  },
+  "Edits": [
+    {
+      "Param": "CutsceneReplaceSfxParam",
+      "Data": "052BC32C",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "AccountParam",
+      "Data": "24C70658",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "ActionButtonParam",
+      "Data": "FE9745B8",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "ArenaParam",
+      "Data": "CF408732",
+      "Name": "renamed 名"
+    }
+  ],
+  "Saved": {
+    "project/param/eventparam/eventparam.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAApsAAAE/RENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjajZI9S8NQFIafVsWCCB0dHDI4apPWTk6NNbrYUtoKbuFKCxbpByF/Qaybo4ujk5MIIuLQoYOgtP4JEQQ3obgYSXoSpFTwLA/ve9577+Heu1ncyhJUjDiQGwvS60baMAxjRXQuJil3NmBStJ/3PM8riQ4Z5ru/MguyV8izOLzNwAtQZAOdHUwKWOjUULgodDooHBRNdEwc6rRQlCI39Svx333auBxSxyHFAQ1aMhEYMrd/F8lEIvJ97dfovHvk8+PiqudHn6P+XMBQT63j+ae7CasmDP33Cf9B+C18FPaESzLvqrAvfkb0pzBclxU9GF1ef92/9oe5k8zgtHEzXF67ze9VK3mraNllq7Rr5i27sr1vl8yyWbAr1ejmm9SpobFYZep7aKT5q5MJzp7eG3/DVtvVlNZRjmr+AELWYUc=",
+    "project/param/graphicsconfig/graphicsconfig.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAtsAAAFJRENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjajZKxSsNQFIa/VsWCCLo5ZhAFkSZVQSkOpjUqYkNoK7iF2Bbs0LTEuLgL+gROTo6+QAeHDg6CDg7O4iYo3ZwbSTyRKg45cPnuf+5/D4dzb8HcXCGKFGlg41uQW9ZymqZps6J3UuLyRyPOiA79QRAEp6JjWsLzIc+E1Ir5lIa3EXgBTPKobKNTwkCljoOPg0oHBw+HFio6NXyatHEpcIKPH+2tH092yJ+0ahufIxp4ZDmkiQusSf/hTKYyGURGDFfh+aIf6v7VTS8+C+NRmGbsl/43zsYfun9SdWGcf/+TvxUOhPfCnnBOmlkU3kneFP0pjO/F7zQwa6sL09e7g0ujG7zO54Pjj/XifrVSNEzDLhvWnl407MrWgW3pZb1kV6p4NHCjCTaoozBZJcH7KORI5luK+krilA8chdv2FUfpOJ7T+gIy+Gwn",
+    "project/param/systemparam/systemparam.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAqsAAAFDRENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjajZI9S8NQFIaf+lkQoejq0KF1kiZVp+LQWKOLLaGt0EEIsSno0LSE1M1R8E8IgqP+AAeHDoKCjoIg7krBzdlI0pNSihXP8vCe897Dy713s7S1TlgxJoB8X5BdU7Oqqqop0fmYuLypkAnRgd/3fX9fdMTIfzbkmZNdES8m4H0SnoESORR20Ciio2Bj4WGh0MbCxaKJgkadOi06OHgYg0lmyPXfXS08DmngkuGAI5wwkyq5g7tIxOOStK+D6iwcLwb8PL/qBtanwXw6ZKR/rdPZx5uRli2M+r2R/q3wW/gg7AqXJO+K8E76OdFfwujchuj0SfrFyNu91P1MLZ34eF2+vH4r7FUrBb2km2Xd2NUKulnZrpmGVtaKZqWKSwMnvLsGNknmq4x9jyRZ/pquhhnGz+VLAk7LS1rJtuVazR/2WGA6",
+    "project/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAGWVO+tfF0hvCW37FQzPp6s+9NvyM4Jw5HtWkrGVM0kE66mepLOAcJXkNgxHSADOhKOrdp7u+PlzF/lm8Ih3xrxMewlAPLv8Nc9o9y+AOUcVb4xlDf21acKOjcpbUFwQ8KCQu0Fii2zniBMK01j32dIWW2ETQSBXSMIQawQBAZXIyr+PKJzPDEKH2CRVZBvXKx8HrFjHRXqfeQj6QmHZ56TMNaOnNDHEdjHTsISR11LqkGIST9aev29ZJxX6kB+9Ze+7+ARDXoIF5DpMJPhDcLvOZVvZ9nLBFT5Eleze+L1RieOOiFAPtnFqY7F/5cFMhNksl04XmOONvtvqYoPyhLN93U5hJesV68Y44s22gwPYMzsGBIFioubdXsZZ3uilrVjSrfKBd+890GXOfPRiH7762UG6f+hL77QwmKWboYTRfZWeNVE7/59vGRZ5NBmbYDFdaNON3b3+8z+vcyFJ44KPnH9hBuoW5vjVmAbJvnk5z9VaQhnvvK4EyMr2qXQF32jh+ihLOfGY7DgHJKUgfq2qJl6am8yFX9UlokemSLJdsUU5RHaL+kRJlPsCTn0K1gyAEQutK1JKdJd94527gccBGH6ZY2aGo0Dibii+9vKJjZ9PwfUjEzeIRqzn+ZmTuLLo9g7frWOr72Sh/CP9UPiVNrPtiIMgjNmbJFafPqU/kkScSoEMDdhFIrFmLrLeGqy8sIk8P5BwVPdTnJk3zsQK7t8eVN3/iDPDxzLEnDUjxxHvF75bCL8dmxHTnYrk6ckL3o7OKqnkt/Nc5idvIO2BlZjZBWDfViZFbKIT1dvPckiQrbr8xVkQKRnfqzaDnCx/Hb9ae//D7JNpuZxLb4DxHZoMd3spQF+VcVyNm9uSbkNrhxN/aEmFCqSlrcWRmSh5hdCfmjiLuZJrQo0coPb1cfS/zhi9VPRSVKLR0Lzev4xlOzsSViCOUvETa+11AhgHtxCCxPlTkHVhL5qVPWE="
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "AccountParam",
+        "Type": "CUTSCENE_REPLACE_SFX_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:AccountParam 1",
+          "200:AccountParam 2",
+          "300:",
+          "500:AccountParam 4"
+        ],
+        "Data": "a47774c763d0f3c6",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "ActionButtonParam",
+        "Type": "CUTSCENE_REPLACE_SFX_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:ActionButtonParam 1",
+          "200:ActionButtonParam 2",
+          "300:",
+          "500:ActionButtonParam 4"
+        ],
+        "Data": "c5c7e01e5db3fe6e",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "ArenaParam",
+        "Type": "CUTSCENE_REPLACE_SFX_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:ArenaParam 1",
+          "200:ArenaParam 2",
+          "300:",
+          "500:ArenaParam 4"
+        ],
+        "Data": "d05429a281396901",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "CutsceneReplaceSfxParam",
+        "Type": "CUTSCENE_REPLACE_SFX_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:CutsceneReplaceSfxParam 1",
+          "200:CutsceneReplaceSfxParam 2",
+          "300:",
+          "500:CutsceneReplaceSfxParam 4"
+        ],
+        "Data": "3ed954e7fc63b084",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "WwiseValueToStrConvertParamFormat",
+        "Type": "WWISE_VALUE_TO_STR_CONVERT_PARAM_ST",
+        "Rows": [
+          "100:WwiseValueToStrConvertParamFormat 0",
+          "100:WwiseValueToStrConvertParamFormat 1",
+          "200:WwiseValueToStrConvertParamFormat 2",
+          "300:",
+          "500:WwiseValueToStrConvertParamFormat 4"
+        ],
+        "Data": "d4cbb59e35eec913",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 5
+  }
+}

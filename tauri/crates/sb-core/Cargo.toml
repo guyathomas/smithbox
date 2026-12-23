@@ -1,0 +1,31 @@
+[package]
+name = "sb-core"
+description = "What all editors build on: the project list, tasks, logs, properties and filters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints.cargo]
+# Until its packages are written. The integrator removes what is still unused at the end of the wave
+unused_dependencies = "allow"
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-edit.workspace = true
+sb-containers.workspace = true
+sb-fields.workspace = true
+sb-io.workspace = true
+chrono.workspace = true
+fancy-regex.workspace = true
+icu_collator.workspace = true
+indexmap.workspace = true
+notify.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true

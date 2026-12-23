@@ -1,0 +1,170 @@
+{
+  "Game": "ER",
+  "Settings": {},
+  "IsWrong": false,
+  "Files": {
+    "game/param/systemparam/systemparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAA+sAAAH5RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGJgYGBgcIh8HQ2MDQwMDAQAXKT2CEqiphAdMGUD5I/f////8XgjQzMDDAaJj6DiQ13FCzYPQDZgaG58wMDF8YGBj8GKwY9BncGRwZfBlcGfQZUhgSGUoYEhn0GQoYEhmKGBIZchn0GYIYUhnKGFIZihiSGBwZShkqGIIZUhnyGFIYnBhKGYoZAuBq4xmCGSoZihlKGFIZchn0kEwh1q58hhKGDLBdegxJDJkMeWA3B0D9BfKmAAcHA5QLpkH4zqGaRBD/7dzVB0D8CFi4MbCCaRgfK2hlP70DTSgFSsPESxlRxW9A6c1Q8RNQ/g8o/REqrgOlJaC0PjSevkD5FlDaECp+d5MCl1jqvBm205wtz97ZKv7wjMUbD4nZayoNLp0vq0paz1kaL/erfW6Kyr+7qxzjfUXCZUSeqVQlB/wJE5ZkTtzrdPc3U8+HBelibdGB7v9svh/b76UV7lZxpnr9U42JTmzCpvdcn/CevKM/5ZxCXKj+HMuSuSdkDznf/Ov1ZGZdMN/kI7vvXV8uUB10cGL8yqrCCTF7L0YeYZpuOyv+RQCT1vWla9ROBLmGuQY5xTuGRsQHu/q5xDuFBscHOAY5+sYHh5CdTBQYDBgYKNBtSJFuI3DAk68fmo9RQV5+iUKiQkFiUWIuAKq1xlY=",
+    "game/regulation.bin": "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"
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "ChrModelParam",
+        "Type": "CHR_MODEL_PARAM_ST",
+        "Rows": [
+          "100:ChrModelParam 0",
+          "100:ChrModelParam 1",
+          "200:ChrModelParam 2",
+          "300:",
+          "500:ChrModelParam 4"
+        ],
+        "Data": "39af69f652ede7f7",
+        "Changed": []
+      },
+      {
+        "Name": "PostureControlParam_WepRight",
+        "Type": "POSTURE_CONTROL_PARAM_WEP_RIGHT_ST",
+        "Rows": [
+          "100:PostureControlParam_WepRight 0",
+          "100:PostureControlParam_WepRight 1",
+          "200:PostureControlParam_WepRight 2",
+          "300:",
+          "500:PostureControlParam_WepRight 4"
+        ],
+        "Data": "6fa7eabe5162d5c1",
+        "Changed": []
+      },
+      {
+        "Name": "ReverbAuxSendBusParam",
+        "Type": "REVERB_AUX_SEND_BUS_PARAM_ST",
+        "Rows": [
+          "100:ReverbAuxSendBusParam 0",
+          "100:ReverbAuxSendBusParam 1",
+          "200:ReverbAuxSendBusParam 2",
+          "300:",
+          "500:ReverbAuxSendBusParam 4"
+        ],
+        "Data": "329d7722cbe1305f",
+        "Changed": []
+      },
+      {
+        "Name": "ReverbAuxSendBusParam_System",
+        "Type": "REVERB_AUX_SEND_BUS_PARAM_ST",
+        "Rows": [
+          "100:ReverbAuxSendBusParam_System 0",
+          "100:ReverbAuxSendBusParam_System 1",
+          "200:ReverbAuxSendBusParam_System 2",
+          "300:",
+          "500:ReverbAuxSendBusParam_System 4"
+        ],
+        "Data": "7544c8bd8cfba34d",
+        "Changed": []
+      },
+      {
+        "Name": "SeActivationRangeParam",
+        "Type": "SE_ACTIVATION_RANGE_PARAM_ST",
+        "Rows": [
+          "100:SeActivationRangeParam 0",
+          "100:SeActivationRangeParam 1",
+          "200:SeActivationRangeParam 2",
+          "300:",
+          "500:SeActivationRangeParam 4"
+        ],
+        "Data": "8b22681080916108",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 5
+  },
+  "Edits": [
+    {
+      "Param": "ChrModelParam",
+      "Data": "508A466C9CA46F2AFB3D4FAB00000000",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "SeActivationRangeParam",
+      "Data": "D9678318",
+      "Name": "renamed 名"
+    }
+  ],
+  "Saved": {
+    "project/regulation.bin": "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"
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "ChrModelParam",
+        "Type": "CHR_MODEL_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:ChrModelParam 1",
+          "200:ChrModelParam 2",
+          "300:",
+          "500:ChrModelParam 4"
+        ],
+        "Data": "9905be1b3df3864a",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "PostureControlParam_WepRight",
+        "Type": "POSTURE_CONTROL_PARAM_WEP_RIGHT_ST",
+        "Rows": [
+          "100:PostureControlParam_WepRight 0",
+          "100:PostureControlParam_WepRight 1",
+          "200:PostureControlParam_WepRight 2",
+          "300:",
+          "500:PostureControlParam_WepRight 4"
+        ],
+        "Data": "6fa7eabe5162d5c1",
+        "Changed": []
+      },
+      {
+        "Name": "ReverbAuxSendBusParam",
+        "Type": "REVERB_AUX_SEND_BUS_PARAM_ST",
+        "Rows": [
+          "100:ReverbAuxSendBusParam 0",
+          "100:ReverbAuxSendBusParam 1",
+          "200:ReverbAuxSendBusParam 2",
+          "300:",
+          "500:ReverbAuxSendBusParam 4"
+        ],
+        "Data": "329d7722cbe1305f",
+        "Changed": []
+      },
+      {
+        "Name": "ReverbAuxSendBusParam_System",
+        "Type": "REVERB_AUX_SEND_BUS_PARAM_ST",
+        "Rows": [
+          "100:ReverbAuxSendBusParam_System 0",
+          "100:ReverbAuxSendBusParam_System 1",
+          "200:ReverbAuxSendBusParam_System 2",
+          "300:",
+          "500:ReverbAuxSendBusParam_System 4"
+        ],
+        "Data": "7544c8bd8cfba34d",
+        "Changed": []
+      },
+      {
+        "Name": "SeActivationRangeParam",
+        "Type": "SE_ACTIVATION_RANGE_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:SeActivationRangeParam 1",
+          "200:SeActivationRangeParam 2",
+          "300:",
+          "500:SeActivationRangeParam 4"
+        ],
+        "Data": "dc6330ca5d225bc9",
+        "Changed": [
+          2
+        ]
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 5
+  }
+}
