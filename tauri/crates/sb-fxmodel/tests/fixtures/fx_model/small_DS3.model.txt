@@ -1,0 +1,74 @@
+effect Fxr3 6
+state 0
+exit 1 Compare[<= - 3 StateTime[- - -1] Constant[- bff0000000000000 -4]]
+exit 0 Compare[< - 2 External[- - 10009] Constant[- 400f30dcc0000000 -4]]
+state 1
+state 2
+exit 1 Compare[< - 2 External[- - 10005] Unknown[- - -2]]
+node Root 2000 - [0,1] 2
+action 133|LevelsOfDetailThresholds|LevelsOfDetailThresholds|lt|0|Used in the levels of detail config to manage the duration and thresholds for the levels of detail node.
+  threshold0|Int|1|s|0|-|-|-|-||Distance threshold for child node 0.
+  threshold1|Int|1|s|3f800000|-|-|-|-||Distance threshold for child node 1.
+  threshold2|Int|1|s|40000000|-|-|-|-||Distance threshold for child node 2.
+  threshold3|Int|1|s|40400000|-|-|-|-||Distance threshold for child node 3.
+  threshold4|Int|1|s|40800000|-|-|-|-||Distance threshold for child node 4.
+  duration|Curve|1||2.0 bf800000 [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=|-|-|Constant0|-||The node duration in seconds. Can be set to -1 to make the node last forever.
+action 199|StateConfigMap|StateConfigMap|l|0|Maps states to configs in the parent node.
+  section10s[0]|IntList|1|us|[0,1]|-|-|-|-||-
+  section10s[1]|IntList|1|us|[]|-|-|-|-||-
+config Basic 1004 [128/35,36/1,11,15,34,46,83,106,113,120,121,122,123/75/300,301,399/400,401,402,403,404,405/500,501,502,503/131/129/600,601,602,603,604,605,606,607,608,609,10000,10001,10002,10003,10008,10009,10010,10012,10013,10014,10015,10200,10300,10301,10302,10303,11000/55,60,64,65,84,105/81/130]
+action 37|-|-||0|-
+  fields1[0]|Raw|1|us|41d0293c61c00000|-|-|-|-||-
+  fields1[1]|Raw|1|us|41d04a3f0f000000|-|-|-|-||-
+  fields1[2]|Raw|1|us|41d01a9391800000|-|-|-|-||-
+  fields2[0]|Raw|1|us|4093200000000000|-|-|-|-||-
+  properties1[0]|Curve|3|us|5.2 - [3f40b347:bd9285b0,c080afa8,41448839:c002dac4,40328d9c,3f3cd400:4080b526,c0467810,41375cab] - 0 bd9285b0,c080afa8,41448839 bd9285b0,c080afa8,41448839 factors=3f800000,3f800000,3f800000,3f800000 modifiers=24|-|-|-|-||-
+  properties1[1]|Curve|1|us|3.0 - [3f749206:3ffb0996:-:- 3fe9ddd2:40b98082:-:- 402f9275:41466fb6:-:-] - 0 3ffb0996 41466fb6 factors=3f800000,3f800000,3f800000,3f800000 modifiers=53|-|-|-|-||-
+  section10s[0]|IntList|1|us|[4193,5239,3871]|-|-|-|-||-
+  section10s[1]|IntList|1|us|[7612]|-|-|-|-||-
+action 150|-|-||0|-
+  properties1[0]|Curve|4|us|2.3 c017120b,c0635959,c09a4f97,41583011 [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=|-|-|-|-||-
+  section10s[0]|IntList|1|us|[]|-|-|-|-||-
+  section10s[1]|IntList|1|us|[9599,6403]|-|-|-|-||-
+config Basic 1004 [128/35,36/1,11,15,34,46,83,106,113,120,121,122,123/75/300,301,399/400,401,402,403,404,405/500,501,502,503/131/129/600,601,602,603,604,605,606,607,608,609,10000,10001,10002,10003,10008,10009,10010,10012,10013,10014,10015,10200,10300,10301,10302,10303,11000/55,60,64,65,84,105/81/130]
+node Proxy 2001 402576 - 0
+action 132|SFXReference|SFXReference|lt|0|References another SFX by its ID.
+  sfx|Int|1|s|48c49200|-|-|-|-||The ID of the referenced SFX.
+node NodeEmitter 2202 - - 0
+action 133|LevelsOfDetailThresholds|LevelsOfDetailThresholds|lt|0|Used in the levels of detail config to manage the duration and thresholds for the levels of detail node.
+  threshold0|Int|1|s|0|-|-|-|-||Distance threshold for child node 0.
+  threshold1|Int|1|s|3f800000|-|-|-|-||Distance threshold for child node 1.
+  threshold2|Int|1|s|40000000|-|-|-|-||Distance threshold for child node 2.
+  threshold3|Int|1|s|40400000|-|-|-|-||Distance threshold for child node 3.
+  threshold4|Int|1|s|40800000|-|-|-|-||Distance threshold for child node 4.
+  duration|Curve|1||2.0 bf800000 [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=|-|-|Constant0|-||The node duration in seconds. Can be set to -1 to make the node last forever.
+config NodeEmitter 1005 [128/35,36/1,11,15,34,46,83,106,113,120,121,123/75/300,301,399/400,401,402,403,404,405/500,501,502,503/200,201/81]
+config NodeEmitter 1005 [128/35,36/1,11,15,34,46,83,106,113,120,121,123/75/300,301,399/400,401,402,403,404,405/500,501,502,503/200,201/81]
+action 626|-|-||0|-
+  fields2[0]|Raw|1|us|4051400000000000|-|-|-|-||-
+  fields2[1]|Raw|1|us|4061a00000000000|-|-|-|-||-
+  properties1[0]|Curve|4|us|6.3loop - [3f89410e:4145d194,c0899b5d,3f00fd72,40e2d862:41340c68,c09f6e64,bef26958,3fee779e:414963a2,41059b78,c05f6e15,40a2691e 40018ae6:413987fe,411f8eeb,4112fa03,40d5d0d6:40fb0a5c,3fe8e3e2,3fe51b31,c0284602:4143f4ee,41350139,c080fa9a,be770a58 40191688:41509477,40000000,c005b04c,40400000:40e3ff4e,3facf6e3,4113f9db,40400000:41529b00,c01687fa,c0400000,415f2318 403c3920:bfde839d,40f866ac,c09a4493,c093234d:3f993720,4111a826,c0b48582,3ffd25a0:40529d8c,415afc6d,4151864a,c007e4f3] - 0 bfde839d,c0899b5d,c09a4493,c093234d 41509477,411f8eeb,4112fa03,40e2d862 factors=3f800000,3f800000,3f800000,3f800000 modifiers=24,53|-|-|-|-||-
+  properties1[1]|Curve|3|us|6.2loop - [3ebb3f81:400f50e8,c0000000,415a6461:beebb6a8,40be43df,bf800000:40034bdb,c03f34bf,414cddc0 3ee7fcc0:40b0d738,41221c7d,40000000:c097970d,41090d14,4145f604:4154a884,40400000,40faf3de 3f980901:408919be,c0416dc0,c051f8c2:40823e42,410f281b,4122f372:c0000000,3ee190ec,41341180 3fe585b3:bf800000,41462fe7,0:40f257d6,3f287fd2,40691d82:404ae383,c0a0cdfc,41209a10] - 0 bf800000,c0416dc0,c051f8c2 40b0d738,41462fe7,415a6461 factors=3f800000,3f800000,3f800000,3f800000 modifiers=39,53|-|-|-|-||-
+  properties2[0]|Curve|3|us|1.2loop 3f800000,3f800000,3f800000 [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=39,24|-|-|-|-||-
+  section10s[0]|IntList|1|us|[5099]|-|-|-|-||-
+action 671|-|-||0|-
+  fields1[0]|Raw|1|us|41d04e3bc9800000|-|-|-|-||-
+  fields1[1]|Raw|1|us|41d00be74d400000|-|-|-|-||-
+  fields1[2]|Raw|1|us|c1cfe1bb33000000|-|-|-|-||-
+  fields1[3]|Raw|1|us|41cf984ebd000000|-|-|-|-||-
+  fields2[0]|Raw|1|us|4094b40000000000|-|-|-|-||-
+  fields2[1]|Raw|1|us|402a000000000000|-|-|-|-||-
+  fields2[2]|Raw|1|us|4063a00000000000|-|-|-|-||-
+  properties1[0]|Curve|2|us|4.1 - [3fc8b7d5:411d6fd9,c0657b46:-:-] - 0 411d6fd9,c0657b46 411d6fd9,c0657b46 factors=3f800000,3f800000,3f800000,3f800000 modifiers=38,38|-|-|-|-||-
+  properties2[0]|Curve|3|us|2.2 40844624,4128a0cb,c00845b3 [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=38,21|-|-|-|-||-
+action 478|-|-||0|-
+  fields1[0]|Raw|1|us|c1d1048fc0000000|-|-|-|-||-
+  fields1[1]|Raw|1|us|41d0523dcd000000|-|-|-|-||-
+  fields1[2]|Raw|1|us|c1cfde6fde800000|-|-|-|-||-
+  fields2[0]|Raw|1|us|40a56a0000000000|-|-|-|-||-
+  fields2[1]|Raw|1|us|40976c0000000000|-|-|-|-||-
+  fields2[2]|Raw|1|us|40a5ba0000000000|-|-|-|-||-
+  fields2[3]|Raw|1|us|4098e00000000000|-|-|-|-||-
+  properties1[0]|Curve|1|us|0.0 0 [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=21,38|-|-|-|-||-
+  section10s[0]|IntList|1|us|[9893]|-|-|-|-||-
+  section10s[1]|IntList|1|us|[7041,5055]|-|-|-|-||-

@@ -1,0 +1,24 @@
+fxr1-ds1r_bare fxr1-ds1r_empty fxr1-ds1r_garbage fxr1-ds1r_graph1 fxr1-ds1r_graph2 fxr1-ds1r_loop fxr1-ds1r_small random-1 random-10 random-13 random-16 random-22 random-25 random-28 random-31 random-34 random-4 random-7
+10 2 7a284966
+162 2 d08b9314
+40 2 9d77bfe9
+161 2 533e2944
+182 1 c5bc87af
+61 1 70cc916a
+4 1 bef7d4a0
+134 1 1a7856ab
+0 1 c6284091
+3 11 2b7f56df
+1 12 51a0baaa
+2 11 b2fc6951
+36 3 34d92622
+59 3 ce59872a
+115 1 bd92b31b
+46 1 3a5a5e30
+43 1 c2956c3d
+130 2 207c6271
+20 1 d2c5bfd4
+51 2 7857f6fd
+33 1 56af647f
+41 1 6f27afc4
+exit 3 714dfd17
