@@ -97,8 +97,8 @@ Kept as it is: cells outside of the sheet but close to it still encode blocks of
 
 ## Damaged files
 
-Sizes and counts are checked against the file before memory is taken. 2.6 million damaged DDS files, image files and extreme
-cells ran without a panic, the slowest in 27 ms (built with overflow checks).
+Sizes and counts are checked against the file before memory is taken. 2.2 million damaged DDS files, image files and extreme
+cells ran without a panic, the slowest in 42 ms (built with overflow checks).
 
 ## Not verified
 
