@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use ts_rs::{Config, TypeVisitor, TS};
 
 use crate::registry::{Args, CommandKind, Output, Registry};
-use crate::{edit, editor, error, event, list, props, services, task};
+use crate::{edit, editor, error, event, list, props, services, task, timeline};
 
 /// What a command looks like in TypeScript.
 pub(crate) struct Declaration {
@@ -82,6 +82,12 @@ fn contract_types() -> Types {
     types.add::<props::Target>();
     types.add::<services::used_by::Use>();
     types.add::<task::TaskInfo>();
+    types.add::<timeline::Bar>();
+    types.add::<timeline::Drag>();
+    types.add::<timeline::Mark>();
+    types.add::<timeline::Picked>();
+    types.add::<timeline::Row>();
+    types.add::<timeline::Window>();
     types
 }
 

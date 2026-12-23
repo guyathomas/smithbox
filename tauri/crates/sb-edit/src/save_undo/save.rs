@@ -180,9 +180,22 @@ struct Started {
 /// files is a report of nothing. An edit that comes while they are written stays unsaved. A file that fails doesn't hold
 /// the others: the answer is only an error when nothing was written at all.
 pub fn save(cx: &TaskContext, prepare: impl FnOnce(&Project) -> Result<Vec<PendingFile>>) -> Result<SaveReport> {
+    edit_and_save(cx, |_| Ok(()), prepare)
+}
+
+/// Like [`save`], after an edit that belongs to it. The turn to save is taken before the edit, so [`Edit::is_saving`] is
+/// true from then on, and nothing that reads the files again can put the old state back before the new one is written.
+pub fn edit_and_save(
+    cx: &TaskContext,
+    edit: impl FnOnce(&mut Project) -> Result<()>,
+    prepare: impl FnOnce(&Project) -> Result<Vec<PendingFile>>,
+) -> Result<SaveReport> {
     let turn = turn(cx)?;
     let _turn = turn.take(cx)?;
-    cx.edit(|project| project.take_back())?;
+    cx.edit(|project| {
+        project.take_back()?;
+        edit(project)
+    })?;
 
     let mut prepare = Some(prepare);
     let mut start = |project: &Project| match prepare.take() {

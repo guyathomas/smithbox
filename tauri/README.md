@@ -40,6 +40,7 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-edit` | Undo and saving |
 | `crates/sb-gameread` | Checks files the way the games read them, before they are written |
 | `crates/sb-core` | Opening projects, logs, the property grid's commands, filters |
+| `crates/sb-process` | The link to the running game: its memory, reloading its world and characters |
 | `crates/ed-param` | Param Editor |
 | `crates/ed-project` | Project Editor |
 | `headless` | Puts all commands together, and serves them and the interface to a browser, for development and tests |

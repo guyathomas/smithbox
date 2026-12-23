@@ -1,0 +1,71 @@
+{
+  "Game": "AC6",
+  "IsHigh": false,
+  "AllowsUnmodified": false,
+  "Files": {
+    "game/asset/environment/geometry/aeg000_100.geombnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAA/sAAAFNRENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjatZK9SgNBFIW/2TUSMEIQC7FKkTqsIEZsEiUxTQgxhVVAIokoJAbMYhsLH8DGR7DzIVL6EBaWFhYBH2Dlzs6YyZ+I4FkuZ8+dw8y9d+aoVtpFQ+EDxVgQ5Ev5xh5kja4r4wpXNG8ZLf4oiqIHL9aWxf8CPDueNbOX5Tcf7n14/cEz9mEzASkFNQ5oMuCKc5ocUqZCoL8zdjTnuKDLLR1u+J2/T8il8XdpMSDU5+6b/qSddDKJkVrL//vJZ1G48vSYkFxn/aMg68fV03KDKtt41L3JPNVMTOOuYON73c57oR/iW5hHxoOsuQNBmuUIHB9m/m4tsf5fyBm2v7EyvXoxp219Cv02BatL+hJtPYLA5NwWR2rCo0VDdTAzGlLAxswZf0FPR44eIW1Y+CqnoeZqmWBo3o6rLSQ/5LofZlqZXr/d6eqso78AeQpTtw==",
+    "game/asset/environment/geometry/aeg000_100_h.geomhkxbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABGQAAAKKRENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjaxVPPTxNBFP5mf3RnS0v3iPHSkJIICmyNEcHLLixQotaGjkZOzdAu3bXtbrO7EDAeiF48eODoyUjCH+ER/whvHj1751Qz2y2Q+Af4Jpn3vjfvfTPvZd563XmEVAgIAGsMYK44K7uPgUqGLzNNEiXVXzIs4kej0ehCHuOJFvGCrwOgjjUsI4aPfSzDxia2YaarhWqmPSzBQw/HGe/3TEsADEpTrokI+/OD9/kxki+YvW1agNF0nr1+aFZXzaop8BPHZrbIvy3Z8zCu4kY8v+tlN/5me41NC/jEGmwX/1ks4BdrsqrX2w3D5Ll75PY3wiDhfuBG8Hp2FPETJAyJ3e+HbZ6Ewvtv6NpanQ/czmse+TxI4PWuT2ouH97ksgX46Xkzifyg20hSOvdgkngU+h20PR4tjP1u5AZtt/Ny/63bFmnrPHavwat+GHRxGMR+N3A7ZYHSLSXAaGQBJqvbVQMgkiTLigIVOSLpGih05DGFAoqYRglG1ovjrSarBrdKiTFodXjCMWjF/jsXg1abD3nbT07soLPV590YIhztPo9j0QMcZaXEaYVZFIZJBEFwnRW5BxvhYZCM33nB1p09gnnNoARlSBKeUtmgkMksVGmW5uTZQk7GokZmqKxUoKkVquUqBlWwqhFiQMXdnE6plYN++UFRFA3zpx8pJVoFeYr7uSlKCa1A1XFH/PA8dJnSqcKipsxQSZ+jxfycUSxgVaP09AzFaUxD/wGF0hL0bwohFlBhtWZNJSrdkuXznwso+X/CK0le2oF29fXsPO0fZQ3bATDcqTtvLMDZYZsvbv83gnGvxYzJQFkAYZeA8j0AamYvZX5xb4Nt1MScTWZUm8wtgBkAfwFKY71i",
+    "game/asset/environment/geometry/aeg000_100_l.geomhkxbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABGQAAAKHRENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjaxVNNT9tAEH3rj3gdEuIjVS8RMlKhBZKqKoVebDAQ1DaNyLYqp2hJTOLGsSPbUOgJtZceOfZUFYkf0SP9Eb312DN3TqnWcQCpP6Cz0s682Zm3O6Od9brzBKkQEADWGKCy4qzsPgXMDF9mmiRKqr9mWMSPRqPRhTzGEy3iBV8HQB1rWEYMD/tYho1NbKOSrhaqmfaxhB76OM54f2RaAmBQmnJNRNiNs6v8GMkXzN6uWIDRdF68fVyprlaqFYGfOTazRf5dyZ6HcRW34ocfJjf+YXuNTQv4whpsF/9ZLOA3a7Jqr78bhslL98j1N8Ig4V7gRuj17SjiJ0gYEtv3wzZPQuH9N3Rtrc4HbuctjzweJOj1b05qLh/e5rIFeOl5M4m8oNtIUjr3YJJ4FHodtHs8Whj73cgN2m7n9f57ty3S1nns3oA3fhh0cRjEXjdwO2WB0i0lwGhkARVWt6sGQCRJlhUFKnJE0jVQ6MhjCgUUMY0SjKwXx1tNVg3ulBJj0OrwhGPQir2PLgatNh/ytpec2EFny+fdGCIcbZ/HsegBjrJS4rTCLArDJIIguMmK3ION8DBIxu+8YOvOHsG8ZlCCMiQJz6lsUMhkFqo0S3PybCEnY1EjM1RWTGiqSbWcaVAFqxohBlTcz+mUWjnol58URdEwf/qZUqKZyFM8zE1RSqgJVcc98cPz0GVKpwqLmjJDJX2OFvNzRrGAVY3S0zMUpzEN/ScUSkvQvyuEWIDJas2aSlS6JcvnvxZQ8q7Ca0le2oF2/e3sPO0fZQ3bATDcqTvvLMDZYZuv7v43gnGvxYzJQFkAYZeA8oNsboT9KPOLextsoybmbDKj2mRuAcwA+AuIkL2v"
+  },
+  "Counts": {
+    "MapPieces": 53,
+    "Characters": 128,
+    "Assets": 4766,
+    "Parts": 994,
+    "Collisions": 64
+  },
+  "Containers": [
+    {
+      "List": "Assets",
+      "Path": "/asset/environment/geometry/aeg000_100.geombnd.dcx",
+      "Name": "aeg000_100",
+      "Map": null,
+      "Models": [
+        "AEG000_100"
+      ]
+    }
+  ],
+  "Sidecars": null,
+  "Models": [
+    {
+      "Model": "/asset/environment/geometry/aeg000_100.geombnd.dcx|AEG000_100",
+      "Mark": "AEG000_100",
+      "Vanilla": "AEG000_100",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": {
+        "Name": "AEG000_100_l",
+        "Binder": "aeg000_100_l",
+        "Mark": "low"
+      },
+      "EdgePlacements": []
+    }
+  ],
+  "Meanwhile": {},
+  "Rounds": [
+    {
+      "Only": null,
+      "Edits": [
+        {
+          "Model": "/asset/environment/geometry/aeg000_100.geombnd.dcx|AEG000_100",
+          "Kind": "Move",
+          "Value": 1
+        },
+        {
+          "Model": "/asset/environment/geometry/aeg000_100.geombnd.dcx|AEG000_100",
+          "Kind": "NewGrass",
+          "Value": 2
+        }
+      ],
+      "Sidecars": null,
+      "Saved": {
+        "project/asset/environment/geometry/aeg000_100.geombnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABTsAAAGORENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjatZS7SgNBGIW/WTcSUCGIhVilsLCSFcSAhVnFmEZCtLASvGC8QGLELLZa+AA2PoJ9HsHS0lLwBSwsBB9g5Z+dcS9uRAXPMpw5M4eZ/zLsSmN1Hg2FC/iRwKusVjYXYNrovjKuQFxwZrT4wzAMb5xIWxb/A/CY8IyYsyz7LlwP6as/PU9mz3LThb4Lnhp8jleAiQLsKmiwyDY9Tthnm2Vq1PH0t8Oc5lkOaXNBi3N+5u8ScPwL/xHn7NGjB7T1LDCRwo2pm5SpVCxqtlrG0vOoL/yy8e6LtX53W5AStcZeq+JbW9+qbbLOFA5NJ+6Xyow0rqp2fO7bfub60W8hD2UHpm3QkkPuXaYvCR+md8lYIv2/kDtsfm/K5OpEXLLxKZAaC4YH5CXaegSeWUumeK9itvNByJSGUWA8c8df0NFjlg4BB5D7QtNQX2KJcZnqZ6QtrqqiT7tBea/c6R602uY0mAEmzFz+H5LTpNGW0xHkwj7tDJLxDPKkvN944rMkhq91iN+qXUnk+wHAmGmk"
+      },
+      "Unsaved": []
+    }
+  ]
+}
