@@ -4,6 +4,7 @@
 //! Everything that changes a document goes through [`Edit`], which keeps the histories, the unsaved marks, the versions
 //! and the events right. [`save`] writes documents, and [`recover`] does after a crash.
 
+mod automatic;
 mod commands;
 mod compound;
 mod documents;
@@ -13,6 +14,7 @@ mod recovery;
 mod save;
 pub mod testing;
 
+pub use automatic::{automatic_save, is_automatic_save};
 pub use commands::{register, StepInfo, StepOf, Steps};
 pub use compound::Compound;
 pub use documents::{DocKey, Documents, UnsavedRule};
