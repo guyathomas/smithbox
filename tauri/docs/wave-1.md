@@ -332,12 +332,12 @@ defineTools({ 'param/csv': { title, category?, load } })             // pages of
 defineViews('param', { list?, open, close, onactive? })              // an editor with several views; without it there is one view 0
 defineShortcuts([{ id, context?, whileTyping?, repeat?, run }])      // run(context) -> false: not for me, ask the next one
 defineMenus({ editor, file?, edit?, view?, more? })                  // items after those of the shell; more: menus of its own
-defineDrafts(() => [{ guid, project, name, files, save }])           // in a component: unsaved things that only the page has
+defineDrafts(() => [{ guid, project, name, files, save, discard? }]) // in a component: unsaved things that only the page has
 
 const view = useView()       // in a panel: editor, panel, view, history, active, current, describe(text), close()
 openPanel(id, { view?, focus? }), openTool(id), activateEditor(id), navigate('param/select/new/NpcParam/100', project?)
 saveCurrent(), saveAll(), undo(), redo(), keyText('Save'), report(error)
-closeProject(open), reloadProject(open), removeProject(listed), exitProgram()    // ask about unsaved changes; false when cancelled
+closeProject(open), reloadProject(open, before?), removeProject(listed), exitProgram()    // ask about unsaved changes; false when cancelled
 ```
 
 - `defineShortcuts` and `defineMenus` in a component last as long as it does, and act only for its own view of the shown project. Elsewhere,
@@ -348,6 +348,7 @@ closeProject(open), reloadProject(open), removeProject(listed), exitProgram()   
 - A panel's component takes no props. It is made once per view and stays while another tab, editor or project is shown. A `shared` one, and so
   every tool, follows the active view: read `view.view` where it is used, never once at the start.
 - An editor is on the rail when it has panels and `project/editors` says that it is available.
+- `discard` runs once the user has agreed to lose the draft and the project is closed. `before` runs between the question and the reload.
 - Never call `project/close`, `reload`, `remove` or `app/exit` directly: they refuse while something is unsaved.
 - `report(error)` is for a failure that nothing on screen shows. Rejections nobody catches get there by themselves.
 - Component tests: `fakeProgram()` in `shell/testing.ts` is core-app-host in the page. `ui/shell.html` shows the shell with made-up editors
@@ -363,6 +364,20 @@ restart; closing with unsaved files; two projects open at once.
 The project list with groups and filter, creating in four steps with the C# errors and warnings, import of a `project.json`, the overview with
 load, switch, unload, reload, editor toggles and removal, ME3 (make a profile, launch), and deleting backup files. The Param Editor is the only editor that can be switched on; the other toggles
 keep their value and say that they aren't ported.
+
+```ts
+project/games, search {text, exact}, check ProjectForm -> FormCheck { problems, name, hasProjectFolder, hasDataFolder, newFolder }
+project/create NewProject -> guid; import <path> -> guid        // only add it to the list: `project/open` opens it
+project/create-folder <name>, storage-folder -> path
+project/me3 <guid>, create-profile <guid>, launch <guid>
+project/find-backups { guid, kind } -> { id, count, .. }; delete-backups <id>    // exactly those that were found; an old id is a Conflict
+```
+
+- An editor's switch works as soon as the editor is registered (`project/games` lists them as `written`). Nothing has to be changed here.
+- An editor that fails while a project loads is shown on the project's page with its message and Retry, so the message must tell the user what to do.
+- Settings that aren't applied stay with their project while another one is looked at (C# drops them), and are drafts of the shell.
+- A missing Oodle library is a warning of the form, not an error: the project still loads.
+
 **Tests**: create, open and remove through `headless` with the scripted `Platform`; the descriptor equals the one C# writes.
 
 ## param-assets
