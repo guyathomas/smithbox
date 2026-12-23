@@ -10,7 +10,7 @@ are framework-neutral, so little depends on the choice. React is the alternative
 major version. Versions on npm, checked: svelte 5.63.0, vite 8.4.5, @sveltejs/vite-plugin-svelte 7.4.0, vitest and
 @vitest/browser-playwright 5.1.2, vitest-browser-svelte 3.1.0, @playwright/test 1.66.1, svelte-check 4.8.2, prettier 3.10.3
 with prettier-plugin-svelte 4.2.0, @tauri-apps/api 3.0.0-alpha.4 (tag `next`), dockview-core 8.11.1,
-@tanstack/virtual-core 3.22.2, codemirror 6.0.2, @xyflow/svelte 2.1.0, elkjs 0.12.2, uplot 1.6.32.
+@tanstack/virtual-core 3.22.2, @codemirror/state 6.7.6, view 6.44.4 and commands 6.11.2, @xyflow/svelte 2.1.0, elkjs 0.12.2, uplot 1.6.32.
 **Pin TypeScript 6.0.3**: svelte-check fails with 7.1.2. No ESLint: svelte-check and prettier are the gate.
 These are pinned exactly in `ui/package.json`, with @types/node 22.20.8 and pnpm 10.28.0.
 Icons use the C# program's own `Fonts/forkawesome-webfont.ttf` (the npm package is deprecated); `$fonts` is that folder and
@@ -25,7 +25,7 @@ tauri/ui/src/
   lib/shell/                 rail, docking, menus, shortcuts, log              core-shell-ui
   lib/props/                 PropertyGrid                                      core-props
   lib/references/            the box to pick a row, alias or option from       core-reference-helpers
-  lib/code/                  code editor                                       core-code-editor
+  lib/code-editor/           script editor, long text                          core-code-editor
   lib/timeline/              time axis, zoom, playhead, bars                   core-timeline
   lib/viewport/canvas/       canvas, frames, pointer and key input             renderer-presenter
   lib/viewport/panels/       camera and view settings around the canvas        renderer-viewport-ui
@@ -53,6 +53,9 @@ back, `run: () => openTool('param/x')`, and so leaves its key to the next one th
 **A notice** is what the user has to know as long as it is so, such as params that are older than the game. An editor puts it after its
 menus with `defineMenus({ editor: 'param', notice: () => import('./Notice.svelte') })`: a component that shows one line, or nothing. It gets the
 project with `useProject()` and follows it with a `resource`, as a panel does. For what happened once there is the log.
+
+**Shared components with a page of their own:** the [script editor and the field for long text](code-editor.md), and the
+[timeline](timeline.md). Read them before you use one.
 
 **State in the page.** Two kinds only: `resource(...)`, a cached query result fetched again when an event says its document
 changed, and `$state` for what nobody else cares about (scroll, open nodes, column widths). Never a second copy of document
