@@ -1,6 +1,6 @@
 # Port: visual-fbx
 
-What the agent that wrote it reported.
+What the agent that wrote it reported, corrected where the check (`fbx-check.md`) found it wrong.
 
 ## Crate
 
@@ -40,7 +40,7 @@ The first and the array count of ASCII files were seen when running C#, the othe
 - **Where:** FbxBinary and FbxAscii **Problem:** Nesting has no limit, so a damaged file overflows the stack and ends the program. **Handled by:** More than 512 levels are an error, for reading and writing.
 - **Where:** FbxScene.World and FbxAnimationImport.Sample **Problem:** Models that are their own ancestors overflow the stack. **Handled by:** Such a scene is an error.
 - **Where:** FbxAnimationImport.Sample **Problem:** A damaged time span can ask for any number of frames. **Handled by:** A take of more than 16 million matrices (1 GB) is an error. That is half an hour of 300 joints at 30 frames per second.
-- **Where:** InterchangeSkeleton.RestWorld **Problem:** Joints that are their own ancestors get matrices of zeros, and a very long chain overflows the stack. **Handled by:** The first is an error, the second works.
+- **Where:** InterchangeSkeleton.RestWorld **Problem:** Joints in a circle of two or more get matrices of zeros, and a very long chain overflows the stack. A joint that is its own parent is taken for a root, but the export connects its model to itself. **Handled by:** Circles, also of one joint, are an error. A long chain works. HavokInterchange.ParentOf already gives such joints no parent, so the app never makes them.
 
 ## Deliberate differences
 
@@ -70,7 +70,7 @@ Import a take:
 
 - `FbxImportedTake::sample(&scene, &FbxImportSettings { handedness, take, frame_rate, root_motion_node })?`
 - `world_of(name)` has a joint's world matrix for each frame, `is_animated(name)` says whether the take moves it, and `animated_root_motion()` and `floats` have the rest. `joints` is the file's skeleton with its rest pose. `notes` are for the user.
-- Names are compared by `normalise_name`, without a namespace and Blender's `.001`.
+- Names are compared by `normalise_name`, without a namespace and Blender's `.001`. `is_leaf_bone(name)` says whether a joint is one that Blender adds at the end of a chain: `joints` leaves these out, but `world_of` has them.
 
 Export:
 
@@ -92,19 +92,19 @@ None new in the workspace. sb-fbx uses flate2 1 with zlib-rs, with the same feat
 
 ## Tests
 
-The generator is `parity-app/Generators/VisualFbx.cs`. Two runs give the same files: 104 of them, 1.8 MB. `cargo test -p sb-fbx` has 30 tests:
+The generator is `parity-app/Generators/VisualFbx.cs`. Two runs give the same files: 120 of them, 1.8 MB. `cargo test -p sb-fbx` has 40 tests:
 
 - Binary: 11 files with every type of value, versions below and from 7500 on, odd bodies, end markers and footers, compared as nodes. 7 of them are written back byte for byte, and 84 more are written in other versions, with compression chosen by the writer, or with every length of padding. 40 arrays of up to 400,000 values are compressed to the same bytes.
-- ASCII: 69 small files with the nodes or the failure of C#.
+- ASCII: 73 small files with the nodes or the failure of C#.
 - Damage: four changes of every byte and a cut at every length of three small binary files (5,380 places), 120 random changes of each ASCII file, and 600 of each of 7 scenes. The result is the same nodes, scene and takes, or an error in both.
-- Scenes: 48 files, 44 of them random and one of version 6, each sampled four times with other frame rates, handedness and root motion. All values are compared by their bits.
-- Numbers: matrices, inverses and Euler angles, by their bits.
-- Export: 60 random inputs with up to three clips, root motion, float tracks and meshes have the same bytes as in C#. Five of the files are fixtures. The import of each file has the same values, too.
-- Round trip: the same 60 inputs with both kinds of handedness, and a clip of 10,000 frames, come back within 2e-5.
+- Scenes: 64 files, 60 of them random and one of version 6, each sampled four times with other frame rates, handedness and root motion. All values are compared by their bits.
+- Numbers: matrices, inverses and Euler angles, by their bits, with determinants close to 0, zeros of either sign and angles that are as far from one set as from another.
+- Export: 120 random inputs with up to three clips, root motion, float tracks and meshes have the same bytes as in C#. Half of them also have odd frame rates, tracks without a joint, scales next to 1, half turns, weights that are NaN and bind matrices without an inverse. Five of the files are fixtures. The import of each file has the same values, too.
+- Round trip: the first 60 inputs with both kinds of handedness, and a clip of 10,000 frames, come back within 2e-5.
 
-42 deliberate changes of single lines in the Rust were tried. All but two were noticed, one of them by a test that no longer ended. The two showed that products of matrices with any numbers and wrong checksums near the end of the 8 KB buffer had no test. They have one now and are caught.
+42 deliberate changes of single lines in the Rust were tried. All but two were noticed, one of them by a test that no longer ended. The two showed that products of matrices with any numbers and wrong checksums near the end of the 8 KB buffer had no test. They have one now and are caught. The check tried about 95 more, see `fbx-check.md`.
 
-Files written by Rust are read by C# as the same nodes: this follows from the bytes being equal, and was not tried on its own. It isn't shown for the clips with the corrected scale curves.
+Files written by Rust are read by C# as the same nodes, scene and takes. The check tried it with 2,000 files, some of them with the corrected scale curves.
 
 Values that depend on sine, cosine and the arc tangent of the system can only be equal by their bits if its functions are those of the machine with the fixtures. The tests find out with `math_functions.txt`. Where they differ, texts are compared with a tolerance, and hashes not at all. Here the comparison was exact. The other way was tried by changing the last bit of each result in euler.rs.
 
