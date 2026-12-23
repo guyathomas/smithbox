@@ -56,7 +56,7 @@ test('the fields of a row', async ({ page }) => {
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
   await page.goto(url)
-  await page.getByRole('button', { name: 'Param Editor' }).click()
+  await page.locator('[data-rail=param]').click()
   const hint = page.getByText('Select a row to see its properties.')
   await expect(hint).toBeVisible({ timeout: 30_000 })
   await picture(page, '0-nothing')

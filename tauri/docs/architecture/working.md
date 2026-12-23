@@ -77,5 +77,5 @@ each worktree, a Tauri build 4.5 GB.
 
 ### Branches
 
-Each wave has one branch and one pull request. Packages are local branches the integrator merges into it, in the order of
-their dependencies. A package of a later wave that is ready early waits on its own branch.
+Packages are local branches. The integrator merges one, or a few that belong together, into a branch from main and opens a pull
+request as soon as they are checked and everything builds with them. It also updates `PROGRESS.md`.
