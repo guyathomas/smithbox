@@ -43,16 +43,18 @@
 84 1 dds 13 2 12 12 24 .DDS 6 85
 86 7 within 8 12 8 8 4 .png across 5 7 10 9 1 .png before -3 -5 12 12 1 .png beyond 25 26 20 20 1 .png outside 40 0 8 8 4 .png dot 31 1 1 1 4 .png dds 13 2 12 12 24 .DDS 3 87
 88 1 wide -100 3 300 5 1 .png 7 89
-90 1 within 8 12 8 8 4 .png | Failed to read the sheet (0x80070026)
-91 1 within 8 12 8 8 4 .png | Cells can only be replaced on 2D textures
-92 1 within 8 12 8 8 4 .png | Cells can only be replaced on 2D textures
-93 1 within 8 12 8 8 4 .png | Failed to compress a region (0x80070032)
-94 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 95
-95 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 96
-96 1 within 8 12 8 8 4 .png | Failed to compress a region (0x80070032)
-97 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 10
-98 1 within 8 12 8 8 4 .png | Failed to decode the sheet (0x80070032)
-99 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 103
-100 1 flat 0 0 0 4 1 .png | flat: the cell is empty
-100 1 negative 0 0 4 -4 1 .png | negative: the cell is empty
-100 1 broken 0 0 0 0 101 .dds | broken: Failed to read DDS (0x80070026)
+90 1 across 5 7 10 9 1 .png 2 91
+92 1 within 8 12 8 8 4 .png | Failed to read the sheet (0x80070026)
+93 1 within 8 12 8 8 4 .png | Cells can only be replaced on 2D textures
+94 1 within 8 12 8 8 4 .png | Cells can only be replaced on 2D textures
+95 1 within 8 12 8 8 4 .png | Failed to compress a region (0x80070032)
+96 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 95
+97 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 96
+98 1 within 8 12 8 8 4 .png | Failed to compress a region (0x80070032)
+99 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 10
+100 1 within 8 12 8 8 4 .png | Failed to decode the sheet (0x80070032)
+101 1 within 8 12 8 8 4 .png | Cells can't be replaced in DXGI format 103
+102 1 flat 0 0 0 4 1 .png | flat: the cell is empty
+102 1 low 0 0 4 0 1 .png | low: the cell is empty
+102 1 negative 0 0 4 -4 1 .png | negative: the cell is empty
+102 1 broken 0 0 0 0 103 .dds | broken: Failed to read DDS (0x80070026)

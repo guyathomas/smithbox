@@ -88,7 +88,7 @@ fn halve(image: &Image, last_row: &mut Option<Vec<Pixel>>) -> Result<Image> {
     if height == 1 {
         let mut row = vec![[0.0; 4]; width];
         load(image, 0, &mut row)?;
-        let lower = last_row.as_ref().filter(|_| width > 1).unwrap_or(&row);
+        let lower = last_row.as_ref().unwrap_or(&row);
         let mut target: Vec<Pixel> = (0..result.width())
             .map(|x| average(row[x * 2], row[x * 2], row[x * 2 + next], lower[x * 2 + next]))
             .collect();
@@ -134,7 +134,7 @@ fn neighbours(source: usize, target: usize) -> impl Fn(usize) -> Neighbours {
         let second = center as usize;
         let first_weight = 1.0 + second as f32 - center;
         Neighbours {
-            first: second.saturating_sub(1).min(source - 1),
+            first: second.saturating_sub(1),
             second: second.min(source - 1),
             first_weight,
             second_weight: 1.0 - first_weight,

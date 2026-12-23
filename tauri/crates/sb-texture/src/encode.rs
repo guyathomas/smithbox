@@ -141,10 +141,10 @@ fn encode_working(mut image: Image, request: &EncodeRequest) -> Result<EncodedTe
     let mut dds = Texture::from_levels(levels)
         .and_then(|texture| texture.write_dds(request.header))
         .map_err(|e| TextureError(format!("Failed to write the DDS file ({e})")))?;
-    if let Some(name) = request.four_cc.as_deref().filter(|_| request.header == HeaderStyle::Legacy) {
+    if let Some(name) = request.four_cc.as_deref().map(str::as_bytes) {
         let written = &mut dds[FOUR_CC_OFFSET..FOUR_CC_OFFSET + 4];
-        if name.len() == 4 && compression(written) == compression(name.as_bytes()) {
-            written.copy_from_slice(name.as_bytes());
+        if compression(written) == compression(name) {
+            written.copy_from_slice(name);
         }
     }
     Ok(EncodedTexture { dds: with_game_four_cc(dds), width, height, mip_levels, format, passed_through: false })

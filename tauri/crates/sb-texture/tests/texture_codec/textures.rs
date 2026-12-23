@@ -141,6 +141,8 @@ fn the_format_byte_of_the_same_file_comes_first() {
     assert_eq!(suggest(77, Some(1)), 4);
     assert_eq!(suggest(71, Some(1)), 3);
     assert_eq!(suggest(71, Some(2)), 0);
+    // The format of the broken one isn't known, which isn't the same as the format called unknown
+    assert_eq!(suggest(0, None), 102);
 }
 
 #[test]

@@ -80,7 +80,8 @@ fn load(bytes: &[u8; 4]) -> Pixel {
     [red * alpha, green * alpha, blue * alpha, alpha]
 }
 
-fn store([red, green, blue, alpha]: Pixel) -> [u8; 4] {
+/// Divides the colours of a pixel by their alpha, unless it is 0, and rounds the channels to bytes.
+pub(crate) fn store([red, green, blue, alpha]: Pixel) -> [u8; 4] {
     let pixel =
         if alpha == 0.0 { [red, green, blue, alpha] } else { [red / alpha, green / alpha, blue / alpha, alpha] };
     pixel.map(|value| (value * 255.0 + 0.5) as u8)
@@ -137,9 +138,7 @@ fn kernel(source: usize, ratio: f64, scale: f64, radius: f64, position: usize) -
     let end = (floor(center + radius) as usize).min(source - 1);
     let mut weights: Vec<f32> = (start..=end).map(|at| bicubic(((at as f64 - center) / scale) as f32)).collect();
     let sum: f32 = weights.iter().sum();
-    if sum > 0.0 {
-        weights.iter_mut().for_each(|weight| *weight /= sum);
-    }
+    weights.iter_mut().for_each(|weight| *weight /= sum);
     Kernel { start, weights }
 }
 

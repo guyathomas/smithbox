@@ -5,7 +5,7 @@ use std::ops::Range;
 use sb_assets::tpf::DxgiFormat;
 
 use crate::error::{CodecError, Result};
-use crate::format::{bits_per_pixel, compute_pitch, is_palettized, is_valid};
+use crate::format::{bits_per_pixel, compute_pitch, is_palettized, is_valid, rgba8_like};
 
 /// The largest width and height a texture can have. Files with more are refused.
 pub const MAX_SIZE: usize = 16384;
@@ -80,11 +80,16 @@ impl Image {
         self.pixels
     }
 
-    /// A part of an image that isn't compressed and whose pixels are whole bytes.
-    pub(crate) fn crop(&self, columns: Range<usize>, rows: Range<usize>) -> Result<Self> {
-        let bytes = bits_per_pixel(self.format) as usize / 8;
+    /// A part of an RGBA image with 8 bits a channel, such as a cell of a sheet. It has to be inside the image.
+    pub fn crop(&self, columns: Range<usize>, rows: Range<usize>) -> Result<Self> {
+        if self.format != rgba8_like(self.format) {
+            return Err(CodecError::NOT_SUPPORTED);
+        }
+        if columns.is_empty() || rows.is_empty() || columns.end > self.width || rows.end > self.height {
+            return Err(CodecError::INVALID_ARGUMENT);
+        }
         let lines = self.pixels.chunks_exact(self.row_pitch).skip(rows.start).take(rows.len());
-        let pixels = lines.flat_map(|line| &line[columns.start * bytes..columns.end * bytes]).copied().collect();
+        let pixels = lines.flat_map(|line| &line[columns.start * 4..columns.end * 4]).copied().collect();
         Self::new(self.format, columns.len(), rows.len(), pixels)
     }
 
