@@ -3287,17 +3287,9 @@ name = "sb-lua"
 version = "3.0.0"
 dependencies = [
  "sb-io",
- "serde_json",
-]
-
-[[package]]
-name = "sb-lua"
-version = "3.0.0"
-dependencies = [
- "sb-io",
  "sb-scripts",
  "serde_json",
- "thiserror",
+ "thiserror 2.0.23",
 ]
 
 [[package]]
