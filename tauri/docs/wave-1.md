@@ -83,19 +83,32 @@ workspace; the macOS check leaves out `app`.
 `sb-project/src/vfs`. map-core §5, §9. C#: `src/Andre/Andre.IO/VFS`, `Andre.Core/Game.cs`, `ProjectVFS.cs`, `ProjectFileStatus.cs`.
 
 ```rust
-pub struct ProjectFiles { /* project, game archives, game folder */ }
-ProjectFiles::open(descriptor, prefer_loose, on_progress) -> Result<(ProjectFiles, Vec<Warning>)>   // a bad archive is a warning
-files.fs() / files.vanilla() / files.project() -> &dyn FileSystem      // merged; game only; project only
-trait FileSystem { read(&VfsPath) -> Result<Arc<[u8]>>; exists; list(folder); source(&VfsPath) -> Option<Source> }
-files.reserve(&[VfsPath]) -> Reservation                               // readers wait until it is dropped
-files.write(&VfsPath, bytes, &WriteOptions) -> Result<()>              // .temp, .prev or .bak, .backup, rename, DES mirror
-files.write_pair(header, data, ..) -> Result<()>
+ProjectFiles::open(&descriptor, &OpenOptions { prefer_loose, dictionaries, text }, on_progress) -> Result<(ProjectFiles, Vec<Warning>)>
+    // a bad archive is a warning; on_progress(done, count) -> Result stops it; a save that was cut off is finished first
+files.fs() / files.vanilla() / files.project() / files.game_folder() / files.archives() -> &dyn FileSystem
+trait FileSystem { try_read(&VfsPath) -> Result<Option<Arc<[u8]>>>; read (missing is an error); exists; list(folder) -> Result<Vec<Listed>>; source(&VfsPath) -> Option<Source> }
+VfsPath::new("map/a.bin") -> Result<VfsPath>                          // refuses paths that leave the root; ignores case when compared
+files.reserve(&[VfsPath]) -> Reservation                               // others wait until it is dropped
+reservation.run(|| ..)                                                 // the save's own reads and writes go in here
+files.write(&VfsPath, bytes, &WriteOptions { prev, backup }) -> Result<()>       // temporary file, .prev, .backup, rename, DES mirror
+files.write_pair((&header, bytes), (&data, bytes), &WriteOptions) -> Result<()>  // both or neither
+files.remove(&VfsPath) -> Result<Option<PathBuf>>                      // moves it to .backup/<time>_deleted
 files.redirect_writes(folder)                                          // crash saves
 files.before_write(hook)                                               // for core-game-read-formats
-files.status(&VfsPath) -> FileStatus
+files.status(&VfsPath) -> VanillaStatus; status_against(path, vanilla); status_version()
 ```
 
-`write` is in this package, not in core-save-undo, so that no other code touches project files. Paths that leave the root are refused.
+`ProjectFiles` is cheap to clone, so a save takes one to its worker. `write` is in this package, not in core-save-undo, so that no
+other code touches project files. Paths that leave the root are refused. A failed write leaves the old file.
+
+Rules for those who save and read:
+
+- Reserve all files of a save in one call, read and write them inside `reservation.run`, and **drop the reservation before `end_save` takes the
+  project's lock**. A query that reads a file may hold that lock while it waits for the file, and neither would go on.
+- A file that is there but can't be read is an error, never "missing". Don't fall back to the game's copy then.
+- `text` gives the text of a key in the user's language. app-host passes one that asks `Localization`; `english()` is for tests.
+- `WriteOptions` come from `Project_Enable_Backup_Saves` and `Project_Enable_Comprehensive_Backups`.
+
 **Used by** core-project-model, core-save-undo, param-assets, param-bank, core-app-host.
 **Tests**: archives made with `sb-containers`; order of the four sources; a failed rename leaves the old file; case on Linux.
 
