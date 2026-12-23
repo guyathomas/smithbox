@@ -141,6 +141,25 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
   jiff, jiff-core, jiff-static                   MIT           Copyright (c) 2015 Andrew Gallant
   generic-array                                  MIT           Copyright (c) 2015 Bartłomiej Kamiński
   quick-xml                                      MIT           Copyright (c) 2016 Johann Tuffe
+  wgpu, wgpu-*, naga, naga-types, range-alloc    MIT OR Apache-2.0  Copyright (c) 2026 The gfx-rs developers
+  ash                                            MIT OR Apache-2.0  Copyright (c) 2016 ASH
+  gpu-allocator (Windows)                        MIT OR Apache-2.0  Copyright (c) 2021 Traverse Research B.V.
+  presser                                        MIT OR Apache-2.0  Copyright (c) 2019 Embark Studios
+  renderdoc-sys                                  MIT OR Apache-2.0  Copyright (c) 2022 Eyal Kalderon
+  codespan-reporting                             Apache-2.0    Brendan Zabarauskas
+  spirv                                          Apache-2.0    Lei Zhang
+  bytemuck, bytemuck_derive                      Zlib OR Apache-2.0 OR MIT  Copyright (c) 2019 Daniel "Lokathor" Gee
+  zerocopy, zerocopy-derive                      BSD-2-Clause OR Apache-2.0 OR MIT  Copyright 2019 The Fuchsia Authors
+  libm                                           MIT           Copyright (c) 2018 Jorge Aparicio; 2005-2020 Rich Felker, et al.
+  ordered-float                                  MIT           Copyright (c) 2015 Jonathan Reem
+  crunchy                                        MIT           Copyright 2017-2023 Eira Fransham
+  cfg_aliases                                    MIT           Copyright (c) 2020 Katharos Technology
+  tracing-attributes                             MIT           Copyright (c) 2019 Tokio Contributors
+  objc2-encode, objc2-foundation (macOS)         MIT           Mads Marquart
+  redox_syscall (Redox)                          MIT           Copyright (c) 2017 Redox OS Developers
+  allocator-api2, arrayvec, document-features, half, litrs, macro_rules_attribute, macro_rules_attribute-proc_macro,
+  pastey, portable-atomic, portable-atomic-util, profiling, raw-window-metal, static_assertions, unicode-width
+                                                 MIT OR Apache-2.0  Their authors on https://crates.io
   libloading                                     ISC           Copyright © 2015, Simonas Kazlauskas
   zlib-rs                                        Zlib          (C) 2024 Trifecta Tech Foundation
   zstd, zstd-safe, zstd-sys                      BSD-3-Clause  Copyright (c) 2026, Alexandre Bury (with libzstd, above)

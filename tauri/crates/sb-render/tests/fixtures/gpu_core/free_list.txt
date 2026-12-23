@@ -1,0 +1,3316 @@
+new 1048576
+alloc 240 48 0
+alloc 6912 256 256
+alloc 2432 64 7168
+alloc 8 4 240
+alloc 2560 64 9600
+free 240
+alloc 116 4 12160
+free 12160
+alloc 768 48 12192
+free 0
+free 7168
+free 12192
+alloc 7168 256 12288
+alloc 33 1 0
+free 256
+alloc 176 16 48
+free 0
+alloc 448 16 19456
+free 12288
+alloc 1408 64 12160
+alloc 1792 64 256
+alloc 1824 48 19920
+alloc 20 1 0
+free 9600
+alloc 192 48 13584
+alloc 208 16 2048
+free 2048
+free 19456
+alloc 864 48 13776
+free 256
+free 13776
+alloc 208 16 21744
+alloc 240 16 224
+alloc 64 64 13824
+free 224
+free 21744
+alloc 3456 96 21792
+alloc 20 1 20
+alloc 576 96 288
+alloc 240 16 13888
+alloc 192 64 25280
+alloc 864 48 864
+free 19920
+alloc 10240 256 25600
+alloc 27 1 13776
+free 25280
+free 20
+free 12160
+alloc 576 96 1728
+alloc 576 64 14144
+alloc 19 1 20
+free 20
+alloc 7168 256 35840
+free 48
+alloc 1440 48 2304
+alloc 2688 96 14784
+free 21792
+alloc 160 16 32
+alloc 100 4 17472
+alloc 112 4 43008
+alloc 1408 64 3776
+alloc 35 1 14720
+alloc 2176 64 17600
+free 864
+free 3776
+alloc 1920 64 43136
+free 13776
+free 43008
+alloc 1344 96 3744
+alloc 2 1 13776
+free 13776
+free 25600
+free 32
+alloc 352 16 19776
+alloc 2304 64 45056
+alloc 1792 64 5120
+free 13888
+free 14144
+alloc 192 48 13920
+free 17472
+free 288
+alloc 1792 256 20224
+alloc 576 96 96
+alloc 7 1 14755
+alloc 336 16 47360
+free 45056
+alloc 608 16 6912
+free 14784
+free 13584
+alloc 2688 96 14784
+free 17600
+alloc 576 16 7520
+free 0
+alloc 432 16 14112
+alloc 44 4 43008
+alloc 640 64 22016
+alloc 512 64 704
+alloc 1920 64 47744
+alloc 152 4 45056
+free 2304
+alloc 3552 96 8160
+alloc 2688 96 22656
+alloc 1728 64 17472
+alloc 768 256 49664
+alloc 480 96 1248
+alloc 912 48 45216
+free 43136
+free 43008
+alloc 1792 64 43008
+alloc 240 16 2304
+alloc 816 48 11712
+alloc 912 48 25344
+alloc 1152 48 50448
+alloc 1824 48 26256
+free 11712
+free 3744
+free 14755
+free 22016
+alloc 156 4 2544
+alloc 2112 96 11712
+alloc 2560 64 51648
+alloc 512 16 19200
+alloc 1344 96 28128
+alloc 32 4 13888
+free 1728
+alloc 19 1 20128
+free 6912
+free 47744
+free 28128
+free 22656
+alloc 8 4 0
+alloc 640 64 47744
+alloc 400 16 46128
+free 2304
+alloc 96 96 14592
+alloc 6656 256 54272
+alloc 912 48 22032
+free 8160
+free 45056
+alloc 576 48 8112
+free 96
+alloc 4864 256 28160
+free 14720
+alloc 288 48 48
+free 8112
+alloc 480 16 2704
+alloc 1920 96 60960
+alloc 448 16 1728
+free 5120
+free 7520
+free 11712
+free 60960
+free 19200
+free 20224
+free 49664
+alloc 144 16 44800
+alloc 1776 48 48384
+free 47360
+free 47744
+free 13824
+free 1728
+alloc 608 16 46528
+free 22032
+free 46528
+alloc 1408 64 20160
+free 26256
+alloc 480 48 19200
+alloc 1536 48 3216
+alloc 1008 48 26256
+free 20160
+alloc 1408 64 33024
+free 48
+alloc 2304 96 60960
+free 20128
+free 48384
+alloc 4 4 14688
+alloc 896 64 46528
+alloc 2592 96 20160
+alloc 7168 256 4864
+free 46528
+alloc 544 16 16
+free 60960
+alloc 1664 64 60928
+free 13888
+alloc 2560 256 46592
+free 43008
+free 14784
+free 45216
+alloc 8704 256 62720
+alloc 2368 64 14720
+free 46128
+free 1248
+free 2704
+free 19776
+free 2544
+free 20160
+free 33024
+alloc 528 16 1216
+alloc 80 16 27264
+alloc 1440 96 33024
+free 16
+alloc 18 1 51600
+alloc 1248 96 19680
+alloc 560 16 12032
+alloc 26 1 14544
+alloc 152 4 8
+alloc 4096 256 71424
+alloc 36 4 54208
+alloc 1344 48 44976
+free 44976
+free 46592
+alloc 1920 64 44992
+alloc 20 1 4752
+free 14720
+alloc 7424 256 75520
+free 28160
+alloc 2688 96 14784
+free 8
+alloc 400 16 43008
+free 71424
+free 14784
+alloc 16 16 62592
+free 12032
+alloc 1104 48 1776
+free 25344
+alloc 1776 48 27360
+free 62592
+free 44800
+alloc 2688 96 20928
+alloc 2304 64 46912
+alloc 48 16 34464
+alloc 52 4 12032
+free 33024
+alloc 480 96 96
+free 96
+free 12032
+free 19200
+alloc 1728 64 82944
+alloc 272 16 43408
+free 704
+alloc 192 16 14704
+free 1776
+alloc 512 16 71424
+free 20928
+alloc 44 4 4772
+alloc 1392 48 1776
+alloc 11 1 51618
+free 43408
+free 14592
+alloc 1792 64 29184
+alloc 2592 96 20928
+free 27360
+alloc 64 64 14592
+alloc 7168 256 84736
+free 71424
+alloc 12 4 54244
+alloc 35 1 62592
+free 14112
+free 51648
+free 4752
+alloc 1728 48 12048
+alloc 192 16 49216
+free 62720
+alloc 16 1 34512
+alloc 4 1 8
+free 27264
+alloc 304 16 19200
+alloc 1536 256 15104
+alloc 1488 48 43440
+alloc 1280 64 62656
+alloc 20 4 4816
+free 84736
+alloc 3840 96 84672
+alloc 6400 256 64000
+alloc 5632 256 88576
+free 50448
+alloc 21 1 1744
+free 4816
+free 19200
+alloc 148 4 51632
+free 34464
+free 12048
+alloc 39 1 3168
+alloc 20 1 27264
+free 46912
+alloc 156 4 30976
+free 64000
+alloc 9984 256 64000
+alloc 864 48 23520
+alloc 32 1 14656
+alloc 384 16 14112
+free 88576
+alloc 1584 48 12048
+alloc 16 4 14572
+free 60928
+free 20928
+alloc 36 4 49408
+alloc 6144 256 88576
+free 23520
+free 12048
+free 51632
+free 44992
+free 84672
+free 15104
+free 62592
+free 8
+free 35840
+free 62656
+free 27264
+free 43440
+free 14656
+free 82944
+free 14112
+free 54272
+free 54244
+free 1216
+free 26256
+free 51618
+free 14544
+free 19680
+free 14572
+free 17472
+free 54208
+free 3216
+free 4772
+free 13920
+free 14592
+free 51600
+free 49408
+free 14688
+free 75520
+free 14704
+free 1744
+free 3168
+free 0
+free 49216
+free 64000
+free 34512
+free 43008
+free 30976
+free 29184
+free 1776
+free 88576
+free 4864
+alloc 768 256 0
+alloc 336 16 768
+alloc 4 4 1104
+alloc 32 16 1120
+free 0
+free 768
+alloc 3072 96 1152
+free 1152
+alloc 136 4 0
+alloc 960 96 1152
+alloc 64 4 136
+free 1152
+alloc 3072 96 1152
+alloc 1664 64 4224
+free 1152
+free 0
+alloc 1024 256 5888
+free 1120
+alloc 624 48 240
+alloc 560 16 1120
+alloc 2496 64 6912
+alloc 384 48 1680
+alloc 1104 48 9408
+alloc 136 4 0
+free 1120
+alloc 624 48 2064
+free 2064
+alloc 3744 96 10560
+alloc 2240 64 14336
+free 1680
+free 10560
+alloc 1536 48 1152
+alloc 10240 256 16640
+free 14336
+alloc 912 48 2688
+alloc 208 16 864
+alloc 592 16 10512
+alloc 2880 96 26880
+alloc 17 1 200
+free 9408
+free 16640
+alloc 56 4 3600
+alloc 112 4 11104
+alloc 2048 64 29760
+free 26880
+alloc 512 16 9408
+alloc 1392 48 11232
+alloc 104 4 3656
+free 9408
+free 3656
+alloc 32 16 1120
+free 0
+free 4224
+free 1120
+alloc 1792 256 32000
+free 3600
+free 11232
+free 1104
+alloc 2048 256 11264
+alloc 624 16 9408
+free 11104
+free 5888
+free 240
+free 1152
+free 864
+free 136
+free 11264
+free 9408
+free 6912
+alloc 48 48 240
+alloc 16 16 0
+free 240
+free 29760
+alloc 2976 96 11136
+alloc 384 96 33792
+free 0
+alloc 3456 96 3648
+free 32000
+alloc 768 48 240
+free 3648
+alloc 192 48 0
+free 2688
+alloc 1440 96 14112
+free 11136
+alloc 76 4 11104
+alloc 176 16 34176
+free 11104
+free 240
+alloc 512 16 224
+alloc 6400 256 15616
+alloc 1296 48 11136
+alloc 192 96 34368
+alloc 5120 256 768
+alloc 96 4 22016
+alloc 304 16 12432
+free 33792
+alloc 304 16 34560
+alloc 3328 256 5888
+alloc 68 4 22112
+free 224
+free 22016
+alloc 9216 256 35072
+alloc 2880 96 22272
+free 11136
+alloc 912 48 11136
+free 34560
+alloc 60 4 15552
+free 10512
+free 34368
+alloc 1536 48 44304
+alloc 1248 96 12768
+free 12432
+free 35072
+alloc 1 1 192
+free 192
+free 11136
+alloc 464 16 224
+free 15552
+alloc 48 48 22032
+free 14112
+alloc 144 16 25152
+alloc 60 4 22180
+alloc 640 64 14016
+alloc 64 4 34352
+free 25152
+alloc 544 16 45840
+free 12768
+free 14016
+alloc 26 1 688
+alloc 48 4 25152
+alloc 16 4 22016
+alloc 256 64 9216
+alloc 140 4 34416
+free 200
+alloc 432 16 46384
+alloc 7168 256 25344
+alloc 1392 48 9504
+free 688
+alloc 704 64 34560
+alloc 896 64 46848
+alloc 92 4 25200
+alloc 384 96 32544
+free 9216
+alloc 176 16 9216
+alloc 20 4 192
+alloc 8448 256 35328
+alloc 3840 96 10944
+alloc 704 64 47744
+alloc 3456 96 48480
+alloc 21 1 22080
+free 224
+free 192
+free 25344
+alloc 2688 96 25344
+alloc 2048 64 51968
+free 34560
+alloc 38 1 192
+alloc 2304 256 28160
+alloc 560 16 32928
+alloc 2496 64 54016
+free 45840
+alloc 480 48 34560
+free 34560
+alloc 512 64 43776
+alloc 512 16 14784
+alloc 1392 48 30480
+alloc 29 1 22240
+alloc 496 16 240
+alloc 20 4 46816
+free 47744
+free 22272
+alloc 432 16 47744
+alloc 33 1 9392
+free 15616
+alloc 1440 48 56544
+free 28160
+alloc 21 1 10896
+alloc 704 64 34560
+alloc 60 4 33488
+free 22080
+alloc 2560 64 15296
+alloc 128 16 45840
+alloc 1248 96 28032
+free 5888
+free 22240
+alloc 29 1 22080
+alloc 116 4 31872
+free 31872
+alloc 5632 256 58112
+alloc 2592 96 22272
+alloc 1600 64 17856
+free 22080
+alloc 1440 96 5952
+alloc 6656 256 63744
+free 34416
+free 240
+alloc 1536 256 19456
+alloc 4608 256 70400
+alloc 528 16 240
+free 56544
+alloc 120 4 48176
+alloc 128 16 34416
+alloc 608 16 33552
+free 33488
+alloc 384 48 45984
+free 10896
+alloc 24 1 25292
+alloc 48 16 9440
+alloc 4 1 51936
+alloc 3072 256 75008
+alloc 1584 48 7392
+free 28032
+alloc 336 16 28032
+free 34416
+alloc 208 16 31872
+free 48176
+free 240
+alloc 2 1 44288
+alloc 8704 256 78080
+free 9504
+free 46384
+free 25200
+free 46816
+alloc 128 64 46400
+alloc 9728 256 86784
+free 63744
+free 5952
+alloc 2592 96 96576
+alloc 2784 96 63744
+free 9216
+alloc 2592 96 99168
+alloc 1024 256 9728
+alloc 448 64 56512
+alloc 512 256 5888
+alloc 1488 48 28368
+alloc 320 64 20992
+alloc 128 64 24896
+free 9728
+free 34176
+alloc 2976 96 66528
+alloc 384 96 288
+alloc 464 16 32080
+free 46400
+free 70400
+alloc 35 1 35264
+alloc 3840 256 101888
+free 20992
+alloc 2816 256 69632
+alloc 48 48 48192
+alloc 576 64 9536
+alloc 1824 48 105744
+alloc 640 16 56960
+free 32544
+alloc 352 16 8976
+alloc 5120 256 107776
+free 19456
+free 7392
+alloc 400 16 46368
+alloc 512 16 6400
+alloc 576 48 29856
+alloc 10240 256 112896
+alloc 1536 256 19456
+alloc 1536 64 72448
+free 22016
+alloc 8 1 22080
+alloc 9216 256 123136
+alloc 896 64 6912
+alloc 1680 48 132384
+alloc 384 64 10112
+free 63744
+alloc 24 4 22240
+alloc 1344 48 134064
+alloc 192 64 48256
+alloc 4864 256 135424
+alloc 768 48 21024
+alloc 84 4 34416
+alloc 960 64 73984
+alloc 64 4 33488
+free 10112
+free 43776
+free 66528
+free 24896
+alloc 2 1 34160
+free 29856
+free 22240
+alloc 3552 96 63744
+free 44288
+free 22080
+alloc 1728 48 140304
+alloc 148 4 43776
+free 45984
+alloc 10240 256 142080
+free 75008
+alloc 9472 256 152320
+alloc 480 16 57600
+alloc 1536 96 74976
+alloc 528 16 29856
+free 9536
+alloc 1216 64 9536
+free 132384
+free 48480
+free 134064
+free 22112
+free 73984
+free 123136
+free 33552
+free 107776
+free 43776
+free 112896
+free 135424
+free 74976
+free 105744
+free 192
+free 29856
+free 0
+free 25292
+free 28368
+free 96576
+free 46848
+free 99168
+free 30480
+free 72448
+free 9440
+free 46368
+free 48192
+free 44304
+free 28032
+free 78080
+free 63744
+free 9392
+free 19456
+free 22180
+free 6912
+free 34352
+free 33488
+free 9536
+free 22272
+free 31872
+free 57600
+free 5888
+free 56960
+free 56512
+free 152320
+free 15296
+free 10944
+free 101888
+free 140304
+free 58112
+free 6400
+free 34560
+free 22032
+free 86784
+free 51968
+free 34160
+free 51936
+free 47744
+free 14784
+free 54016
+free 35328
+free 48256
+free 34416
+free 25344
+free 768
+free 288
+free 25152
+free 142080
+free 21024
+free 45840
+free 32928
+free 17856
+free 8976
+free 32080
+free 69632
+free 35264
+alloc 7168 256 0
+free 0
+alloc 160 4 0
+alloc 28 1 160
+alloc 384 48 192
+free 192
+alloc 400 16 192
+alloc 704 64 640
+free 192
+alloc 208 16 192
+alloc 8192 256 1536
+alloc 4608 256 9728
+free 0
+free 160
+free 1536
+alloc 32 4 0
+free 0
+alloc 128 16 400
+free 640
+alloc 116 4 528
+alloc 33 1 14336
+alloc 12 1 0
+alloc 1392 48 672
+alloc 576 48 14400
+free 14400
+alloc 448 64 2112
+alloc 112 4 12
+free 400
+alloc 2400 96 14400
+free 14400
+free 528
+alloc 1200 48 2592
+alloc 56 4 400
+alloc 1488 48 14400
+free 400
+free 0
+free 14336
+free 672
+alloc 84 4 400
+free 14400
+free 2112
+free 400
+alloc 448 16 400
+free 9728
+alloc 1680 48 3792
+alloc 1248 48 864
+alloc 2304 96 5472
+alloc 816 48 7776
+alloc 512 256 8704
+alloc 8 4 124
+alloc 912 48 9216
+alloc 304 16 2112
+free 400
+alloc 1392 48 10128
+alloc 1824 96 11520
+alloc 352 16 400
+alloc 240 16 13344
+alloc 640 64 13632
+alloc 96 96 2496
+free 5472
+alloc 144 4 14272
+alloc 304 16 5472
+alloc 1984 64 14464
+free 13344
+alloc 576 16 5776
+alloc 3840 256 16640
+alloc 448 16 6352
+alloc 11 1 0
+alloc 11 1 8592
+free 16640
+alloc 768 48 16464
+alloc 4096 256 17408
+free 11520
+alloc 1344 48 11520
+alloc 28 1 132
+free 5472
+free 3792
+free 124
+free 10128
+free 14464
+alloc 96 96 768
+alloc 896 64 6848
+free 8704
+free 8592
+alloc 336 16 8592
+alloc 28 4 2416
+alloc 1824 96 14496
+alloc 144 4 17232
+free 17408
+alloc 120 4 17376
+free 14272
+alloc 2400 96 17568
+alloc 9216 256 19968
+free 2496
+alloc 192 96 12864
+free 0
+free 9216
+alloc 288 48 3792
+alloc 416 16 8928
+alloc 9728 256 29184
+free 8928
+free 400
+alloc 2048 64 8960
+free 3792
+free 12
+free 17568
+alloc 3840 256 38912
+free 19968
+free 38912
+alloc 144 16 400
+free 6848
+alloc 20 1 160
+alloc 1584 48 17520
+alloc 1296 48 3792
+free 400
+alloc 2560 64 38912
+free 5776
+alloc 7424 256 19200
+free 2416
+alloc 768 48 6816
+alloc 544 16 13056
+alloc 5376 256 41472
+alloc 120 4 0
+free 192
+alloc 1024 64 5120
+free 0
+free 17376
+alloc 2304 64 26624
+alloc 528 16 192
+free 38912
+free 19200
+alloc 288 96 11040
+free 160
+alloc 2592 96 19104
+free 6816
+alloc 912 48 6816
+alloc 480 16 46848
+free 8592
+free 864
+free 5120
+alloc 1248 96 5088
+free 29184
+alloc 1 1 2416
+free 13632
+alloc 128 16 13600
+free 41472
+alloc 8 1 16320
+alloc 3840 96 28992
+alloc 3840 96 21696
+free 6816
+free 2416
+free 14496
+free 21696
+free 19104
+free 7776
+free 46848
+alloc 29 1 6800
+free 16320
+alloc 152 4 11328
+free 11040
+alloc 20 1 17376
+free 192
+free 13600
+alloc 13 1 0
+free 28992
+alloc 384 48 192
+alloc 1408 64 28928
+free 12864
+free 13056
+alloc 2400 96 12864
+alloc 128 64 11008
+alloc 15 1 864
+free 192
+free 17376
+free 12864
+free 132
+free 2592
+free 11520
+alloc 8448 256 30464
+alloc 496 16 2416
+alloc 4 1 6336
+alloc 560 16 19104
+alloc 960 64 6848
+alloc 1536 64 11520
+free 6848
+free 11520
+alloc 22 1 17376
+alloc 1200 48 912
+alloc 1872 48 38928
+alloc 768 48 2928
+alloc 2112 64 19712
+free 19104
+alloc 256 256 256
+alloc 2816 256 11520
+alloc 1056 48 6864
+alloc 10240 256 40960
+alloc 1584 48 21840
+alloc 1984 64 14336
+free 2112
+alloc 496 16 19104
+alloc 2560 256 51200
+alloc 24 4 11136
+alloc 1344 96 23424
+alloc 5120 256 53760
+alloc 29 1 30336
+alloc 5376 256 58880
+alloc 16 4 17400
+free 11328
+free 8960
+alloc 1680 48 7920
+alloc 3264 96 64320
+free 19104
+alloc 288 16 11168
+alloc 1344 96 24768
+alloc 1344 64 9600
+alloc 272 16 2112
+free 23424
+alloc 80 4 3696
+alloc 576 16 19104
+free 51200
+free 256
+alloc 14 1 879
+free 30464
+alloc 1600 64 30400
+alloc 512 256 256
+alloc 1440 48 67584
+alloc 432 48 26112
+alloc 96 16 40800
+free 17376
+alloc 160 4 23424
+alloc 3648 96 32064
+alloc 9472 256 69120
+alloc 144 4 16320
+alloc 48 48 17424
+alloc 5 1 6340
+alloc 11 1 2912
+alloc 128 4 51200
+alloc 4864 256 78592
+alloc 76 4 16
+alloc 8448 256 83456
+alloc 116 4 23584
+free 26624
+alloc 704 64 26560
+alloc 6912 256 91904
+free 21840
+free 30336
+alloc 1440 96 21888
+alloc 3168 96 35712
+alloc 1824 48 51360
+alloc 14 1 6829
+alloc 480 96 23712
+alloc 1920 48 98832
+alloc 21 1 17376
+alloc 1728 48 100752
+free 6340
+free 6829
+alloc 384 96 27264
+free 768
+alloc 2304 96 102528
+alloc 116 4 92
+free 3792
+alloc 7680 256 104960
+alloc 38 1 64256
+alloc 768 48 3792
+alloc 3328 256 112640
+free 92
+free 102528
+alloc 48 4 11456
+alloc 96 48 69024
+free 28928
+free 14336
+alloc 22 1 10944
+alloc 48 4 27648
+alloc 1792 256 102656
+alloc 416 16 53184
+free 98832
+alloc 140 4 24192
+free 11168
+free 19712
+alloc 1248 48 19680
+free 102656
+alloc 9472 256 115968
+alloc 6400 256 125440
+alloc 5120 256 131840
+alloc 8 4 11160
+free 256
+alloc 2976 96 136992
+alloc 544 16 98816
+free 23424
+free 32064
+alloc 1920 64 32000
+alloc 1344 96 14400
+free 19680
+free 35712
+free 11136
+free 10944
+free 11456
+alloc 1248 96 33984
+alloc 33 1 40896
+free 69024
+free 136992
+free 30400
+free 2928
+free 64320
+free 131840
+free 864
+free 64256
+free 17232
+free 32000
+free 11008
+free 67584
+free 2416
+free 51200
+free 115968
+free 0
+free 21888
+free 38928
+free 78592
+free 27648
+free 7920
+free 912
+free 23584
+free 33984
+free 5088
+free 98816
+free 91904
+free 23712
+free 16320
+free 53184
+free 6864
+free 69120
+free 17424
+free 2112
+free 2912
+free 112640
+free 104960
+free 24192
+free 6352
+free 27264
+free 51360
+free 40896
+free 40800
+free 125440
+free 6336
+free 3696
+free 26560
+free 11520
+free 11160
+free 40960
+free 24768
+free 6800
+free 16
+free 17520
+free 879
+free 83456
+free 17400
+free 19104
+free 53760
+free 26112
+free 58880
+free 17376
+free 9600
+free 16464
+free 14400
+free 3792
+free 100752
+new 65536
+alloc 256 256 0
+alloc 448 64 256
+alloc 256 256 768
+alloc 96 16 1024
+free 768
+alloc 112 16 704
+alloc 16 16 1120
+free 256
+free 1120
+alloc 384 64 1152
+free 704
+alloc 1024 256 1536
+alloc 80 16 256
+free 0
+free 256
+free 1024
+free 1152
+alloc 576 96 0
+free 0
+alloc 1536 256 2560
+free 2560
+free 1536
+alloc 128 16 0
+alloc 128 16 128
+alloc 32 16 256
+free 128
+alloc 48 16 288
+alloc 144 48 336
+free 256
+free 336
+free 0
+free 288
+alloc 6 1 0
+alloc 112 16 16
+alloc 1536 256 256
+alloc 256 256 1792
+alloc 288 96 2112
+free 256
+alloc 512 256 256
+free 0
+alloc 320 64 2432
+free 2112
+free 1792
+free 2432
+free 16
+alloc 384 64 768
+alloc 1 1 0
+alloc 288 48 1152
+alloc 240 48 1440
+free 256
+alloc 80 16 16
+alloc 32 16 1680
+alloc 576 96 96
+free 1152
+free 16
+alloc 1024 256 1792
+free 1680
+free 1792
+free 1440
+free 0
+free 768
+alloc 7 1 0
+free 0
+free 96
+alloc 256 256 0
+alloc 5 1 256
+alloc 4 4 264
+alloc 32 4 268
+free 0
+alloc 384 96 384
+alloc 80 16 0
+free 0
+alloc 28 4 300
+free 384
+alloc 512 256 512
+alloc 672 96 1056
+free 256
+free 268
+alloc 48 16 0
+alloc 384 48 1728
+free 1728
+free 1056
+alloc 3 1 328
+alloc 32 16 48
+alloc 480 96 1056
+alloc 256 64 1536
+free 1056
+alloc 1792 256 1792
+alloc 4 4 268
+alloc 672 96 3648
+free 264
+free 0
+alloc 16 16 336
+free 268
+alloc 144 48 1056
+alloc 96 16 80
+free 1056
+alloc 16 4 3584
+alloc 2048 256 4352
+alloc 16 16 0
+alloc 480 96 1056
+alloc 16 4 352
+alloc 480 96 6432
+alloc 32 4 176
+alloc 20 4 3600
+free 4352
+alloc 1280 256 4352
+alloc 128 64 384
+alloc 1280 256 6912
+free 352
+alloc 2 1 331
+alloc 512 256 5632
+alloc 192 96 8256
+alloc 384 64 8448
+alloc 96 96 6144
+alloc 768 96 8832
+alloc 768 96 9600
+alloc 240 48 10368
+free 6144
+free 300
+free 48
+alloc 672 96 10656
+free 331
+alloc 96 48 6144
+alloc 4 1 16
+alloc 16 16 1024
+free 328
+alloc 288 96 11328
+free 176
+free 80
+free 9600
+free 8832
+free 10368
+free 336
+alloc 48 48 48
+alloc 512 64 8832
+alloc 256 64 11648
+free 11328
+free 384
+alloc 16 16 3632
+alloc 80 16 6240
+alloc 6 1 4320
+free 16
+alloc 2 1 8192
+free 3632
+free 6144
+alloc 288 48 96
+alloc 256 64 9344
+alloc 8 4 1040
+alloc 2048 256 12032
+free 10656
+alloc 256 256 9728
+alloc 1280 256 14080
+alloc 240 48 9984
+alloc 192 64 15360
+alloc 16 4 16
+free 48
+alloc 48 16 6320
+alloc 96 16 6144
+alloc 480 96 10272
+alloc 4 1 3620
+alloc 336 48 15552
+free 3584
+alloc 48 48 8208
+alloc 288 96 10752
+alloc 240 48 15888
+alloc 1 1 4326
+alloc 48 16 384
+alloc 8 4 1048
+alloc 8 4 11904
+alloc 768 96 16128
+alloc 240 48 11040
+alloc 16 4 9600
+alloc 48 16 32
+alloc 144 48 16896
+free 11040
+alloc 384 64 11072
+alloc 3 1 6368
+alloc 384 96 17088
+free 6320
+alloc 32 4 10224
+alloc 48 48 432
+free 6432
+alloc 448 64 6400
+free 9344
+alloc 192 48 17472
+alloc 1792 256 17664
+alloc 480 96 19488
+free 16128
+alloc 8 1 3624
+free 32
+free 8256
+free 432
+alloc 112 16 11920
+alloc 96 96 11520
+alloc 64 64 9664
+free 3620
+free 15552
+alloc 96 16 9344
+free 11072
+alloc 16 4 3584
+free 8208
+free 1024
+alloc 64 64 448
+alloc 192 64 19968
+alloc 7 1 4327
+free 3648
+alloc 256 64 16128
+free 1048
+free 9344
+free 4352
+alloc 80 16 3632
+alloc 8 1 32
+free 16128
+alloc 128 16 8208
+free 3632
+free 4326
+free 11648
+alloc 768 256 20224
+alloc 1536 256 20992
+alloc 64 16 6848
+alloc 320 64 11072
+alloc 96 16 11616
+free 11520
+alloc 672 96 4416
+free 4320
+alloc 128 64 15552
+free 9984
+free 1056
+alloc 112 16 9344
+free 6144
+alloc 240 48 16128
+free 12032
+free 6912
+free 10224
+alloc 12 4 17040
+alloc 2 1 6320
+alloc 288 48 9984
+alloc 5 1 6371
+alloc 384 48 1056
+alloc 288 96 3648
+alloc 512 64 22528
+free 17664
+free 32
+alloc 16 16 17664
+free 6371
+alloc 24 4 9616
+free 1536
+free 9984
+free 9600
+free 4416
+alloc 3 1 11912
+free 15552
+alloc 5 1 1024
+free 14080
+alloc 64 16 32
+alloc 16 16 432
+free 19488
+free 6848
+alloc 288 48 4368
+alloc 448 64 16384
+alloc 144 48 11424
+alloc 512 64 12032
+free 20224
+free 8832
+alloc 32 4 8336
+alloc 20 4 20160
+alloc 32 4 11040
+alloc 96 48 11712
+alloc 8 4 8196
+alloc 128 16 15552
+free 1792
+alloc 288 48 6864
+free 8192
+free 17088
+alloc 1024 256 1536
+alloc 7 1 9456
+alloc 1 1 3620
+alloc 64 64 6144
+free 11040
+alloc 128 64 17088
+free 10752
+free 9616
+alloc 192 48 3936
+alloc 576 96 23040
+free 512
+alloc 4 1 6322
+alloc 384 48 17712
+free 11616
+alloc 192 64 9472
+alloc 8 4 6372
+alloc 384 48 4656
+free 15888
+alloc 1024 256 12544
+alloc 8 1 1048
+free 20992
+alloc 480 96 8832
+free 15360
+alloc 1 1 3632
+free 8336
+free 17712
+free 12544
+free 3648
+free 6372
+free 6400
+free 6144
+free 12032
+free 17472
+free 4656
+free 11072
+free 3600
+free 9456
+free 8196
+free 6368
+free 6240
+free 1040
+free 17664
+free 23040
+free 10272
+free 11912
+free 432
+free 22528
+free 9728
+free 6320
+free 1024
+free 3624
+free 16128
+free 8832
+free 9344
+free 384
+free 6322
+free 11712
+free 11904
+free 3936
+free 3584
+free 0
+free 8208
+free 9664
+free 17088
+free 5632
+free 6864
+free 96
+free 3632
+free 32
+free 11424
+free 4368
+free 3620
+free 15552
+free 4327
+free 1536
+free 1056
+free 19968
+free 20160
+free 448
+free 8448
+free 11920
+free 9472
+free 16
+free 17040
+free 16896
+free 16384
+free 1048
+alloc 1792 256 0
+alloc 384 64 1792
+free 1792
+alloc 12 4 1792
+alloc 672 96 1824
+alloc 20 4 1804
+free 1804
+alloc 1024 256 2560
+free 1824
+alloc 6 1 1804
+free 1804
+alloc 512 64 3584
+free 2560
+alloc 128 64 1856
+free 1792
+free 1856
+free 0
+alloc 256 64 4096
+free 4096
+alloc 512 256 0
+alloc 320 64 4096
+free 3584
+alloc 96 48 528
+alloc 1 1 4416
+free 4416
+alloc 128 64 640
+alloc 512 256 4608
+alloc 20 4 768
+alloc 128 16 4416
+alloc 8 4 512
+free 4096
+alloc 128 64 5120
+free 640
+alloc 48 48 624
+free 528
+free 5120
+free 0
+free 624
+alloc 2048 256 1024
+alloc 384 48 5136
+alloc 320 64 0
+free 4416
+alloc 512 256 3072
+alloc 192 96 576
+alloc 1536 256 5632
+free 5632
+alloc 8 1 788
+alloc 96 96 384
+alloc 1536 256 5632
+alloc 16 16 5120
+alloc 512 256 3584
+free 4608
+alloc 672 96 7200
+alloc 4 4 520
+alloc 320 64 4096
+free 520
+free 5632
+alloc 48 48 816
+free 3584
+alloc 448 64 5568
+free 1024
+free 4096
+free 3072
+free 5120
+free 7200
+free 788
+alloc 24 4 320
+free 576
+alloc 2048 256 6144
+alloc 64 16 528
+alloc 384 48 864
+free 0
+alloc 1 1 480
+alloc 96 48 6048
+alloc 1792 256 8192
+alloc 24 4 788
+alloc 28 4 5520
+free 512
+alloc 80 16 592
+alloc 48 48 1248
+alloc 192 48 0
+free 6144
+free 480
+free 768
+alloc 384 64 9984
+free 788
+free 320
+free 528
+free 5136
+free 592
+alloc 64 16 192
+free 6048
+alloc 384 96 1344
+alloc 1792 256 6144
+free 9984
+free 192
+alloc 8 1 480
+alloc 6 1 5548
+alloc 1 1 9984
+free 864
+alloc 1280 256 1792
+alloc 256 256 7936
+alloc 4 4 192
+free 8192
+free 0
+alloc 80 16 6016
+alloc 28 4 1296
+alloc 6 1 488
+alloc 64 16 10000
+free 192
+alloc 96 96 864
+alloc 384 64 3072
+alloc 4 1 5554
+free 816
+alloc 1536 256 8192
+free 8192
+free 1344
+alloc 8 4 1324
+alloc 768 96 10080
+alloc 384 48 0
+alloc 512 256 3584
+alloc 2048 256 11008
+alloc 576 96 8256
+alloc 112 16 496
+alloc 128 64 960
+alloc 8 4 6096
+free 6096
+alloc 6 1 9985
+free 5548
+alloc 240 48 1344
+free 9985
+alloc 96 48 3456
+free 11008
+alloc 384 48 4128
+alloc 384 96 10848
+free 7936
+free 1296
+alloc 288 96 7968
+free 9984
+alloc 24 4 608
+alloc 12 4 10064
+alloc 96 16 1088
+free 8256
+free 864
+free 7968
+alloc 1024 256 7936
+alloc 768 96 4512
+free 7936
+alloc 112 16 1584
+free 4128
+alloc 2 1 5558
+free 496
+alloc 64 16 496
+alloc 256 256 4096
+alloc 480 96 11232
+alloc 16 4 6096
+free 6016
+alloc 96 96 672
+free 608
+free 496
+alloc 24 4 3552
+alloc 1792 256 7936
+free 5554
+alloc 1024 256 11776
+free 480
+free 1792
+alloc 2048 256 12800
+alloc 96 96 5280
+alloc 12 4 1332
+alloc 5 1 5548
+alloc 8 4 1296
+alloc 48 16 1184
+free 3072
+free 672
+alloc 288 96 1728
+free 3552
+alloc 64 64 4352
+free 10064
+alloc 384 64 512
+alloc 768 256 14848
+free 5280
+free 384
+alloc 672 96 2016
+alloc 24 4 6112
+alloc 32 4 6016
+alloc 384 64 15616
+alloc 12 4 10064
+free 10064
+alloc 64 64 9728
+alloc 96 48 384
+alloc 288 48 2688
+free 6112
+alloc 480 96 16032
+alloc 512 64 16512
+alloc 192 64 5312
+free 0
+alloc 384 64 3008
+alloc 16 16 3552
+free 488
+alloc 768 96 17088
+alloc 192 64 9792
+free 2016
+alloc 1024 256 17920
+alloc 6 1 5560
+alloc 672 96 2016
+free 11232
+alloc 192 64 11264
+free 1184
+alloc 288 96 0
+free 4352
+alloc 1024 256 18944
+alloc 128 16 4352
+free 1728
+free 3584
+free 14848
+alloc 240 48 1728
+free 5560
+alloc 128 64 3584
+free 1088
+free 2688
+alloc 24 4 1088
+alloc 48 16 896
+alloc 1 1 5553
+alloc 96 96 2688
+alloc 64 16 3392
+free 12800
+alloc 576 96 19968
+free 18944
+alloc 192 48 11472
+free 960
+free 6144
+alloc 7 1 1304
+alloc 768 256 6144
+free 7936
+free 1324
+alloc 1536 256 12800
+alloc 192 96 3744
+alloc 768 256 20736
+free 3008
+free 10080
+alloc 768 96 10080
+alloc 64 16 17024
+free 896
+alloc 128 16 1120
+alloc 96 48 288
+alloc 96 48 912
+alloc 112 16 2784
+alloc 1792 256 6912
+alloc 128 64 18944
+alloc 8 1 480
+free 912
+alloc 1792 256 21504
+free 5520
+free 17024
+alloc 1792 256 23296
+alloc 144 48 14352
+free 6912
+free 480
+alloc 16 16 6048
+alloc 96 96 3936
+free 16032
+alloc 256 256 16128
+alloc 112 16 11664
+free 384
+free 9728
+free 3552
+alloc 384 96 2976
+alloc 288 48 6912
+free 3456
+alloc 48 16 17856
+alloc 64 64 3456
+free 9792
+free 19968
+alloc 512 256 7424
+alloc 256 256 19200
+free 4512
+alloc 5 1 4480
+free 3744
+alloc 384 96 25152
+alloc 64 64 3712
+free 6096
+alloc 480 96 14496
+free 21504
+alloc 28 4 5504
+alloc 192 48 7200
+alloc 672 96 7968
+alloc 96 48 912
+alloc 320 64 19456
+alloc 384 48 4512
+alloc 2048 256 25600
+free 0
+free 6048
+alloc 48 48 1968
+alloc 576 96 14976
+free 20736
+alloc 16 16 11232
+alloc 7 1 5560
+alloc 240 48 19776
+alloc 192 96 8640
+free 5312
+free 1584
+free 3456
+free 5558
+free 1344
+free 1296
+free 4096
+free 5568
+free 10848
+free 7200
+free 7424
+free 1088
+free 4512
+free 19200
+free 5560
+free 17920
+free 12800
+free 3936
+free 14496
+free 3584
+free 2784
+free 2976
+free 15616
+free 19776
+free 1120
+free 19456
+free 4352
+free 6016
+free 10080
+free 288
+free 5553
+free 1728
+free 11264
+free 3712
+free 1304
+free 512
+free 11664
+free 1248
+free 6144
+free 14976
+free 17856
+free 4480
+free 23296
+free 2016
+free 912
+free 7968
+free 3392
+free 17088
+free 1968
+free 25600
+free 5504
+free 8640
+free 6912
+free 14352
+free 16128
+free 2688
+free 11232
+free 11472
+free 16512
+free 11776
+free 25152
+free 18944
+free 1332
+free 5548
+free 10000
+alloc 64 64 0
+alloc 448 64 64
+free 0
+alloc 6 1 512
+free 64
+free 512
+alloc 1024 256 0
+alloc 320 64 1024
+free 0
+alloc 16 16 1344
+free 1024
+free 1344
+alloc 48 48 0
+free 0
+alloc 7 1 0
+alloc 768 256 256
+free 0
+alloc 448 64 1024
+free 256
+free 1024
+alloc 480 96 0
+free 0
+alloc 1280 256 0
+free 0
+alloc 336 48 0
+alloc 384 96 384
+alloc 2048 256 768
+alloc 2048 256 2816
+free 0
+alloc 2048 256 4864
+alloc 288 96 0
+alloc 240 48 6912
+free 2816
+alloc 128 64 7168
+alloc 16 4 288
+alloc 96 48 2832
+alloc 20 4 7296
+alloc 480 96 2976
+alloc 256 64 7360
+free 768
+alloc 192 96 768
+free 7296
+free 7168
+free 0
+alloc 20 4 304
+alloc 768 96 3456
+alloc 240 48 7632
+alloc 80 16 7152
+free 7360
+alloc 32 16 2928
+free 4864
+alloc 4 4 960
+free 7152
+alloc 64 64 0
+alloc 320 64 4224
+free 4224
+alloc 6 1 324
+alloc 288 96 7200
+alloc 192 48 7872
+alloc 256 256 1024
+alloc 64 16 64
+alloc 4 1 2960
+alloc 192 48 4224
+alloc 64 16 7488
+free 64
+free 7200
+free 2960
+free 4224
+free 2928
+alloc 1792 256 8192
+free 304
+free 960
+free 6912
+alloc 336 48 4224
+free 4224
+free 7632
+alloc 512 256 1280
+alloc 16 16 336
+alloc 288 48 7584
+alloc 16 4 960
+alloc 64 16 64
+free 3456
+alloc 240 48 9984
+free 2832
+alloc 80 16 1792
+alloc 96 48 8064
+alloc 2 1 304
+free 64
+alloc 4 4 3456
+free 768
+alloc 192 48 96
+alloc 96 48 10224
+alloc 480 96 1920
+alloc 3 1 330
+alloc 576 96 3552
+alloc 256 256 10496
+free 9984
+free 384
+free 324
+alloc 256 256 512
+free 3456
+free 3552
+alloc 48 48 1872
+alloc 96 96 2400
+alloc 7 1 7552
+alloc 128 16 3456
+free 7488
+alloc 128 64 10368
+free 960
+alloc 12 4 768
+alloc 48 48 10752
+alloc 320 64 2496
+alloc 144 48 9984
+alloc 24 4 8160
+free 7872
+alloc 96 16 352
+alloc 4 4 308
+free 1792
+alloc 96 96 3648
+free 288
+alloc 2048 256 11008
+alloc 192 64 832
+alloc 8 1 64
+alloc 24 4 7560
+alloc 96 16 2816
+free 0
+alloc 480 96 3744
+free 7560
+free 330
+alloc 5 1 312
+alloc 7 1 10320
+free 1872
+alloc 4 4 10128
+alloc 32 16 7872
+alloc 320 64 13056
+alloc 128 16 1792
+alloc 8 4 8184
+alloc 144 48 10800
+alloc 2048 256 4352
+alloc 384 96 13440
+alloc 32 16 448
+alloc 1536 256 13824
+alloc 480 96 6432
+alloc 512 64 15360
+alloc 320 64 6912
+free 6432
+free 6912
+free 3456
+free 7552
+alloc 256 256 6400
+alloc 64 16 3456
+alloc 16 16 288
+alloc 12 4 780
+free 6400
+free 312
+free 8064
+alloc 448 64 15872
+alloc 48 48 2928
+free 13824
+alloc 3 1 72
+alloc 64 64 0
+alloc 336 48 6432
+free 1792
+alloc 96 16 7904
+alloc 768 256 16384
+alloc 256 256 13824
+free 13824
+alloc 96 96 4224
+alloc 4 1 312
+alloc 240 48 6768
+free 512
+free 4224
+alloc 288 48 480
+alloc 128 16 3520
+free 304
+alloc 4 1 304
+free 0
+free 1024
+alloc 8 4 10328
+free 10368
+alloc 512 256 17152
+alloc 512 256 13824
+free 288
+free 7584
+free 8160
+free 780
+alloc 20 4 10132
+alloc 64 64 10944
+free 3520
+free 336
+free 480
+alloc 20 4 13376
+alloc 7 1 780
+alloc 64 16 1792
+alloc 4 1 2912
+alloc 64 64 8000
+free 10800
+alloc 96 48 4224
+free 10496
+alloc 64 16 16320
+alloc 7 1 75
+alloc 28 4 6400
+alloc 2048 256 17664
+alloc 96 48 7008
+alloc 384 48 10368
+free 352
+alloc 6 1 316
+alloc 384 48 14352
+alloc 288 96 480
+free 1792
+alloc 8 1 0
+alloc 576 96 19776
+free 14352
+alloc 448 64 7104
+alloc 1536 256 20480
+alloc 336 48 14352
+free 96
+free 13440
+alloc 2048 256 22016
+alloc 768 256 24064
+alloc 6 1 1024
+alloc 384 48 13440
+alloc 48 48 96
+alloc 96 96 3552
+free 2928
+free 3456
+free 4352
+alloc 1024 256 4352
+free 17664
+alloc 192 64 17664
+free 15872
+alloc 96 96 1824
+free 3744
+alloc 4 4 10152
+free 2496
+alloc 16 4 788
+alloc 48 48 2928
+free 75
+alloc 64 16 8064
+free 1024
+alloc 768 96 24864
+free 308
+alloc 112 16 10800
+free 8064
+free 10800
+free 64
+alloc 4 1 6428
+free 10152
+alloc 1792 256 17920
+free 10328
+alloc 24 4 10328
+alloc 4 4 324
+alloc 4 1 8
+alloc 96 16 7552
+alloc 80 16 20352
+free 16384
+alloc 24 4 14688
+alloc 192 64 1024
+free 10944
+free 17664
+free 4224
+alloc 672 96 5376
+alloc 112 16 144
+alloc 128 16 3744
+alloc 4 1 14336
+alloc 96 16 3456
+free 480
+alloc 192 96 15936
+alloc 192 48 2496
+alloc 96 96 8064
+free 10132
+free 9984
+free 8184
+free 2912
+alloc 288 48 25632
+alloc 1280 256 26112
+alloc 256 64 17664
+alloc 8 4 13396
+alloc 5 1 75
+alloc 2 1 1792
+free 7104
+alloc 5 1 10132
+free 448
+alloc 48 48 10800
+alloc 768 256 16384
+free 20352
+free 72
+alloc 192 96 7680
+free 19776
+alloc 1536 256 27392
+alloc 112 16 19712
+free 14688
+free 17664
+alloc 16 4 804
+alloc 288 96 14688
+free 1920
+alloc 192 64 6080
+free 15936
+free 8064
+free 804
+free 22016
+free 5376
+free 6428
+free 7872
+free 27392
+free 7552
+free 14352
+free 6768
+free 17152
+free 2928
+free 13056
+free 2816
+free 10752
+free 6400
+free 2496
+free 3552
+free 312
+free 1024
+free 13440
+free 324
+free 15360
+free 24064
+free 17920
+free 19712
+free 3456
+free 8192
+free 6080
+free 780
+free 11008
+free 6432
+free 2976
+free 1280
+free 24864
+free 4352
+free 7008
+free 7680
+free 768
+free 10328
+free 10800
+free 96
+free 10320
+free 7904
+free 10132
+free 10368
+free 3648
+free 1824
+free 16384
+free 26112
+free 788
+free 25632
+free 3744
+free 2400
+free 13824
+free 10128
+free 14336
+free 14688
+free 832
+free 144
+free 316
+free 75
+free 8
+free 304
+free 13376
+free 10224
+free 20480
+free 16320
+free 13396
+free 0
+free 8000
+free 1792
+new 10000
+alloc 224 16 0
+alloc 10 1 224
+alloc 20 4 236
+free 0
+alloc 768 48 288
+alloc 304 16 1056
+alloc 256 16 1360
+alloc 2048 256 1792
+alloc 1632 96 3840
+alloc 1632 96 5472
+alloc 19 1 0
+alloc 4096 256 -1
+alloc 672 96 7104
+alloc 60 4 1616
+alloc 18 1 256
+alloc 3072 256 -1
+alloc 3072 256 -1
+alloc 48 16 32
+alloc 4 4 7776
+alloc 240 16 7792
+alloc 320 16 8032
+alloc 1280 64 8384
+alloc 32 4 1676
+alloc 960 96 -1
+alloc 256 16 9664
+alloc 19 1 80
+alloc 5 1 274
+alloc 24 4 8352
+alloc 864 96 -1
+alloc 16 4 1708
+alloc 528 48 -1
+alloc 384 96 -1
+alloc 40 4 9920
+free 274
+alloc 336 48 -1
+alloc 96 96 -1
+free 5472
+alloc 8 4 20
+alloc 176 16 5472
+free 8352
+alloc 112 16 112
+alloc 32 16 8352
+alloc 912 48 5664
+free 236
+alloc 28 4 1724
+alloc 832 64 -1
+alloc 192 96 6624
+alloc 16 4 236
+alloc 144 16 6816
+free 8384
+alloc 304 16 8384
+alloc 336 48 8688
+alloc 192 48 9024
+alloc 48 48 6576
+free 288
+alloc 1920 96 -1
+alloc 28 4 276
+alloc 4 4 7780
+alloc 272 16 9216
+alloc 576 96 384
+alloc 288 96 -1
+alloc 3328 256 -1
+alloc 96 96 7008
+alloc 384 64 -1
+alloc 336 48 -1
+free 1360
+alloc 1152 64 -1
+alloc 1920 96 -1
+alloc 12 4 9960
+free 5472
+alloc 128 16 5472
+free 5472
+free 7008
+alloc 864 48 -1
+alloc 448 64 -1
+alloc 6 1 99
+alloc 576 96 -1
+alloc 52 4 9488
+alloc 1280 256 -1
+alloc 192 48 1392
+alloc 768 64 -1
+alloc 72 4 304
+alloc 288 16 -1
+alloc 320 64 -1
+alloc 1344 96 -1
+alloc 18 1 1752
+alloc 288 96 -1
+alloc 704 64 -1
+free 1724
+free 384
+alloc 52 4 376
+alloc 4096 256 -1
+alloc 1792 256 -1
+alloc 2560 256 -1
+alloc 144 16 6960
+free 7780
+alloc 576 48 432
+free 32
+free 9664
+alloc 96 96 5472
+alloc 96 96 9600
+free 0
+alloc 1792 256 -1
+alloc 2560 256 -1
+alloc 304 16 -1
+free 376
+alloc 96 96 5568
+alloc 28 4 28
+alloc 4096 256 -1
+alloc 816 48 -1
+free 304
+alloc 1248 96 -1
+alloc 3584 256 -1
+alloc 3328 256 -1
+alloc 16 4 0
+alloc 288 48 -1
+alloc 56 4 304
+alloc 640 64 -1
+alloc 40 4 1008
+alloc 1440 96 -1
+alloc 1440 96 -1
+alloc 8 1 7780
+alloc 128 16 9696
+free 9488
+alloc 576 48 -1
+alloc 192 16 -1
+free 8384
+alloc 480 48 -1
+alloc 3072 256 -1
+free 9216
+alloc 960 96 -1
+alloc 256 16 9216
+free 224
+alloc 14 1 9972
+alloc 3840 256 -1
+alloc 16 1 1360
+free 1392
+alloc 4864 256 -1
+alloc 1152 96 -1
+free 7780
+alloc 4608 256 -1
+free 8032
+alloc 768 256 -1
+alloc 14 1 1376
+alloc 512 64 -1
+alloc 3072 256 -1
+free 256
+alloc 640 64 -1
+alloc 1024 64 -1
+free 1792
+free 5664
+alloc 192 16 1776
+alloc 7 1 224
+alloc 4864 256 -1
+alloc 8 4 252
+alloc 64 64 9856
+alloc 1792 256 2048
+alloc 144 48 8400
+alloc 432 48 5664
+alloc 48 16 368
+alloc 80 16 9472
+alloc 1728 96 -1
+alloc 10 1 1724
+alloc 36 4 8032
+alloc 1280 64 -1
+alloc 160 16 1392
+alloc 768 256 -1
+alloc 64 64 1984
+alloc 60 4 8544
+alloc 288 48 6096
+alloc 128 16 8080
+alloc 672 96 -1
+alloc 624 48 -1
+alloc 2048 256 -1
+alloc 3 1 105
+free 276
+free 1676
+alloc 80 4 8604
+alloc 80 4 6384
+alloc 240 48 -1
+alloc 256 64 -1
+alloc 1024 256 -1
+free 1616
+alloc 1536 256 -1
+alloc 6 1 56
+free 0
+free 368
+alloc 1216 64 -1
+alloc 912 48 -1
+alloc 48 4 360
+alloc 1440 96 -1
+alloc 80 16 8208
+alloc 64 16 1552
+alloc 832 64 -1
+alloc 192 96 -1
+free 9216
+alloc 208 16 9216
+alloc 1824 96 -1
+alloc 576 48 -1
+alloc 48 48 9552
+alloc 432 48 -1
+alloc 60 4 6464
+free 6576
+alloc 2560 256 -1
+alloc 3584 256 -1
+alloc 16 4 0
+alloc 1152 64 -1
+alloc 2048 256 -1
+alloc 288 96 -1
+alloc 48 48 8304
+alloc 9 1 7780
+alloc 32 16 272
+alloc 11 1 9986
+free 432
+alloc 80 4 408
+alloc 384 96 576
+alloc 160 16 -1
+alloc 1920 96 -1
+alloc 320 64 -1
+alloc 16 1 9824
+alloc 208 16 -1
+alloc 528 48 -1
+free 3840
+alloc 768 64 3840
+alloc 3328 256 -1
+free 3840
+alloc 768 48 3840
+alloc 72 4 1616
+alloc 60 4 6524
+alloc 1824 96 -1
+free 1552
+alloc 72 4 488
+alloc 128 16 4608
+alloc 448 64 4736
+alloc 4 4 1048
+free 6960
+free 9216
+alloc 48 16 9216
+alloc 4 4 1772
+alloc 288 96 5184
+alloc 1 1 231
+alloc 528 48 -1
+alloc 960 96 -1
+alloc 18 1 1734
+alloc 960 96 -1
+alloc 1152 64 -1
+alloc 1248 96 -1
+free 99
+alloc 15 1 8384
+alloc 3072 256 -1
+alloc 48 48 960
+alloc 9 1 1968
+alloc 28 4 6584
+alloc 13 1 62
+free 9472
+alloc 18 1 1688
+alloc 896 64 -1
+alloc 192 48 9264
+alloc 1056 96 -1
+alloc 1536 256 -1
+alloc 320 16 -1
+alloc 112 16 6960
+free 1734
+alloc 56 4 1552
+alloc 8 4 8068
+alloc 576 64 -1
+alloc 32 16 9456
+free 20
+alloc 96 48 -1
+alloc 256 256 -1
+alloc 40 4 9488
+alloc 40 4 -1
+alloc 320 16 -1
+alloc 48 16 -1
+alloc 1536 96 -1
+alloc 52 4 -1
+alloc 384 48 -1
+free 9986
+free 8304
+alloc 320 16 -1
+alloc 1280 256 -1
+alloc 288 16 -1
+alloc 64 16 8288
+alloc 192 64 -1
+free 9600
+alloc 192 96 -1
+alloc 4096 256 -1
+alloc 960 96 -1
+alloc 3328 256 -1
+alloc 5120 256 -1
+alloc 4 4 108
+alloc 144 48 -1
+alloc 960 96 -1
+alloc 1152 64 -1
+alloc 7 1 16
+alloc 112 16 -1
+alloc 192 16 -1
+alloc 768 48 -1
+alloc 28 4 7072
+free 9972
+free 1772
+free 9960
+free 1688
+free 5472
+free 1376
+free 8604
+free 6464
+free 1048
+free 9856
+free 112
+free 7780
+free 1708
+free 9024
+free 16
+free 408
+free 8384
+free 105
+free 6960
+free 7792
+free 304
+free 8688
+free 28
+free 1392
+free 2048
+free 9552
+free 5664
+free 8544
+free 1968
+free 1984
+free 9696
+free 1724
+free 1616
+free 62
+free 8288
+free 8400
+free 1776
+free 5184
+free 6624
+free 3840
+free 960
+free 1360
+free 272
+free 9456
+free 252
+free 9216
+free 7104
+free 8032
+free 9824
+free 236
+free 56
+free 1008
+free 6584
+free 576
+free 80
+free 8352
+free 6524
+free 1552
+free 0
+free 4608
+free 108
+free 7776
+free 231
+free 224
+free 9920
+free 9264
+free 7072
+free 5568
+free 1752
+free 8208
+free 6096
+free 1056
+free 6384
+free 8080
+free 360
+free 9488
+free 4736
+free 6816
+free 488
+free 8068
+alloc 16 16 0
+free 0
+alloc 20 1 0
+alloc 1440 96 96
+free 96
+alloc 480 48 48
+alloc 2816 256 768
+alloc 3072 256 3584
+alloc 768 256 6656
+free 6656
+alloc 11 1 20
+alloc 528 48 6672
+alloc 256 256 7424
+alloc 6 1 528
+alloc 192 64 7232
+alloc 12 1 31
+alloc 4096 256 -1
+free 7232
+alloc 144 16 7680
+alloc 160 16 544
+alloc 72 4 7200
+free 31
+alloc 192 96 7872
+alloc 96 16 7280
+alloc 1024 256 8192
+alloc 2304 256 -1
+alloc 3584 256 -1
+alloc 5 1 6656
+alloc 144 48 9216
+alloc 1824 96 -1
+alloc 1280 256 -1
+alloc 384 64 9408
+alloc 960 96 -1
+alloc 512 256 -1
+alloc 48 48 720
+alloc 48 48 7824
+alloc 272 16 -1
+alloc 1056 96 -1
+free 0
+free 544
+alloc 52 4 8064
+alloc 4 1 31
+free 9408
+alloc 2560 256 -1
+free 7824
+alloc 19 1 7376
+free 7280
+alloc 20 4 7272
+alloc 2 1 6661
+free 7872
+alloc 60 4 9360
+alloc 6 1 534
+alloc 1728 96 -1
+free 7272
+free 3584
+free 528
+alloc 960 96 3648
+alloc 3584 256 -1
+alloc 288 96 9504
+alloc 672 48 4608
+alloc 576 48 5280
+alloc 48 16 8128
+alloc 480 96 5856
+alloc 1088 64 -1
+alloc 272 16 6336
+free 6672
+alloc 480 48 6672
+alloc 1280 64 -1
+alloc 704 64 -1
+alloc 4864 256 -1
+alloc 16 4 0
+alloc 16 4 7824
+alloc 144 48 576
+alloc 3584 256 -1
+free 20
+alloc 56 4 7272
+alloc 864 48 -1
+alloc 1 1 35
+alloc 1536 256 -1
+free 9216
+alloc 1280 64 -1
+free 5280
+alloc 36 4 3584
+alloc 1248 96 -1
+alloc 1248 96 -1
+alloc 2304 256 -1
+alloc 24 4 7396
+alloc 3840 256 -1
+alloc 19 1 9420
+alloc 52 4 9792
+free 9420
+alloc 704 64 -1
+alloc 1792 256 -1
+alloc 1248 96 -1
+alloc 2560 256 -1
+alloc 4352 256 -1
+free 5856
+free 6656
+free 9792
+alloc 176 16 7840
+alloc 256 16 5280
+alloc 40 4 6608
+free 35
+alloc 288 48 5568
+alloc 144 16 9216
+alloc 240 16 5856
+alloc 17 1 7152
+free 9360
+alloc 48 16 7328
+alloc 1440 96 -1
+alloc 19 1 540
+alloc 5120 256 -1
+free 7376
+alloc 28 4 3620
+alloc 16 16 8176
+alloc 576 64 -1
+alloc 320 64 -1
+alloc 1280 256 -1
+alloc 60 4 9360
+alloc 2048 256 -1
+alloc 12 1 8116
+alloc 432 48 -1
+alloc 624 48 -1
+alloc 144 16 9792
+free 3620
+alloc 1088 64 -1
+alloc 5 1 528
+alloc 864 96 -1
+alloc 5120 256 -1
+alloc 60 4 6096
+alloc 768 96 -1
+alloc 6 1 6663
+alloc 3584 256 -1
+alloc 52 4 9420
+alloc 2304 256 -1
+free 9360
+free 9792
+alloc 4352 256 -1
+alloc 48 4 8016
+alloc 528 48 -1
+free 9216
+alloc 4352 256 -1
+alloc 24 4 5536
+alloc 960 48 -1
+alloc 672 48 -1
+alloc 672 96 -1
+alloc 96 16 9792
+free 9420
+free 8192
+alloc 304 16 8192
+alloc 56 4 6156
+alloc 96 48 9888
+alloc 20 1 7376
+free 528
+free 7328
+alloc 672 48 8496
+alloc 6 1 16
+free 8064
+alloc 384 48 -1
+alloc 1824 96 -1
+alloc 16 1 7169
+alloc 768 96 -1
+alloc 192 16 9168
+alloc 56 4 6212
+alloc 15 1 559
+alloc 576 48 -1
+alloc 512 256 -1
+alloc 384 48 -1
+alloc 160 16 -1
+alloc 144 16 9360
+alloc 64 16 6272
+alloc 256 256 -1
+alloc 3584 256 -1
+alloc 1440 96 -1
+alloc 864 48 -1
+alloc 5120 256 -1
+alloc 16 16 3632
+free 4608
+alloc 16 1 9984
+alloc 1152 64 -1
+alloc 17 1 7328
+free 6661
+alloc 960 96 -1
+alloc 720 48 -1
+alloc 1152 64 -1
+alloc 2048 256 -1
+alloc 1056 96 -1
+alloc 44 4 8064
+alloc 768 96 -1
+alloc 1216 64 -1
+alloc 7 1 35
+free 3632
+alloc 24 4 3620
+alloc 16 16 4608
+alloc 36 4 4624
+alloc 36 4 4660
+alloc 19 1 7345
+alloc 192 16 4704
+alloc 16 1 4896
+alloc 640 64 -1
+free 559
+alloc 2816 256 -1
+alloc 512 64 -1
+alloc 288 16 4912
+alloc 832 64 -1
+alloc 16 1 559
+alloc 816 48 -1
+alloc 64 4 5200
+alloc 576 64 -1
+alloc 896 64 -1
+free 3648
+alloc 816 48 3648
+free 9168
+alloc 3 1 7420
+alloc 448 64 -1
+alloc 192 96 -1
+alloc 1728 96 -1
+alloc 8 4 6648
+alloc 2560 256 -1
+free 3584
+free 0
+alloc 672 96 -1
+free 7328
+alloc 1088 64 -1
+alloc 64 4 4464
+alloc 72 4 9168
+alloc 2560 256 -1
+alloc 208 16 -1
+alloc 672 96 -1
+free 16
+free 4896
+free 6672
+alloc 12 1 6669
+alloc 960 96 -1
+free 7424
+alloc 76 4 7424
+alloc 816 48 -1
+alloc 1440 96 -1
+alloc 960 48 -1
+free 48
+alloc 2048 256 -1
+alloc 1088 64 -1
+alloc 1024 64 -1
+alloc 208 16 48
+alloc 20 4 0
+alloc 32 4 3584
+alloc 256 256 256
+alloc 288 16 6688
+alloc 1024 64 -1
+alloc 19 1 4528
+alloc 6 1 5560
+alloc 240 16 -1
+alloc 192 48 -1
+alloc 16 4 5264
+free 7376
+alloc 12 4 7188
+free 6688
+alloc 1088 64 -1
+alloc 48 48 9264
+free 7152
+alloc 80 4 7500
+alloc 36 4 6684
+free 7424
+alloc 1216 64 -1
+alloc 32 16 7424
+alloc 192 48 6720
+alloc 4352 256 -1
+alloc 44 4 4548
+alloc 17 1 7364
+alloc 64 4 7580
+alloc 1536 96 -1
+alloc 272 16 -1
+alloc 144 48 6912
+free 0
+alloc 52 4 7056
+alloc 720 48 -1
+alloc 48 48 9312
+alloc 320 16 -1
+alloc 480 96 -1
+free 534
+alloc 864 48 -1
+free 5856
+alloc 96 16 5856
+alloc 4 4 6268
+alloc 8 4 8108
+alloc 96 48 5952
+alloc 1280 64 -1
+alloc 3 1 4696
+alloc 768 64 -1
+alloc 768 256 -1
+alloc 64 16 -1
+free 4912
+alloc 2 1 3644
+free 7500
+alloc 48 48 4896
+alloc 864 96 -1
+alloc 704 64 -1
+alloc 768 256 -1
+alloc 4864 256 -1
+free 6720
+free 9264
+free 7680
+free 3620
+free 7345
+free 6669
+free 7580
+free 48
+free 7824
+free 559
+free 31
+free 6912
+free 6096
+free 7272
+free 9168
+free 8128
+free 6608
+free 7840
+free 768
+free 6684
+free 7188
+free 8016
+free 4696
+free 7200
+free 5952
+free 9792
+free 8192
+free 4464
+free 9888
+free 9984
+free 4608
+free 6156
+free 6212
+free 720
+free 7424
+free 6648
+free 8108
+free 3648
+free 9360
+free 5280
+free 4548
+free 4624
+free 6268
+free 8064
+free 576
+free 7420
+free 5264
+free 540
+free 9312
+free 8496
+free 4704
+free 4896
+free 8116
+free 6336
+free 5568
+free 3584
+free 7056
+free 9504
+free 4660
+free 7169
+free 35
+free 6663
+free 5200
+free 5560
+free 8176
+free 5856
+free 256
+free 5536
+free 6272
+free 7396
+free 4528
+free 3644
+free 7364
+alloc 1 1 0
+alloc 640 64 64
+free 0
+alloc 1632 96 768
+free 768
+alloc 576 96 768
+free 64
+alloc 2 1 0
+alloc 48 4 1344
+alloc 336 48 48
+alloc 1056 96 1440
+alloc 1280 256 2560
+free 0
+alloc 1728 96 3840
+alloc 128 64 384
+alloc 1792 256 5632
+alloc 272 16 7424
+alloc 1280 256 7936
+alloc 288 48 9216
+alloc 224 16 512
+alloc 256 64 9536
+alloc 624 48 -1
+alloc 6 1 0
+free 9216
+free 1440
+alloc 960 48 1392
+free 384
+free 0
+alloc 320 64 9216
+alloc 960 64 -1
+alloc 512 256 -1
+alloc 16 16 5568
+alloc 16 4 7696
+alloc 768 256 -1
+alloc 272 16 -1
+alloc 768 96 -1
+alloc 8 1 736
+alloc 864 96 -1
+alloc 2048 256 -1
+alloc 1024 64 -1
+alloc 240 16 -1
+alloc 960 96 -1
+free 1392
+alloc 40 4 9792
+alloc 176 16 1392
+alloc 1280 256 -1
+alloc 1056 96 -1
+alloc 4864 256 -1
+alloc 768 64 1600
+free 5568
+alloc 56 4 384
+free 2560
+alloc 80 16 7712
+alloc 2304 256 -1
+alloc 7 1 0
+free 768
+alloc 44 4 5568
+alloc 480 48 768
+alloc 1056 96 2400
+free 9216
+alloc 24 4 9832
+alloc 224 16 3456
+alloc 960 64 -1
+alloc 40 4 440
+alloc 192 96 9216
+alloc 304 16 -1
+alloc 4 4 1568
+free 440
+free 5568
+alloc 640 64 -1
+free 48
+alloc 384 48 -1
+free 5632
+alloc 1440 96 5568
+free 768
+alloc 5 1 7792
+free 9216
+alloc 640 64 -1
+alloc 384 96 768
+alloc 1280 256 -1
+alloc 240 16 16
+alloc 512 64 -1
+alloc 3072 256 -1
+alloc 448 64 -1
+alloc 960 48 -1
+alloc 896 64 -1
+free 1344
+free 7936
+alloc 3 1 2368
+alloc 68 4 9856
+alloc 4608 256 -1
+alloc 48 16 3680
+alloc 72 4 440
+alloc 832 64 7808
+alloc 7 1 1572
+alloc 44 4 7008
+alloc 528 48 8640
+alloc 2816 256 -1
+alloc 1792 256 -1
+alloc 17 1 744
+alloc 3584 256 -1
+alloc 1152 64 -1
+alloc 4608 256 -1
+free 5568
+alloc 176 16 1152
+alloc 896 64 5568
+free 1572
+free 1600
+alloc 160 16 1584
+alloc 76 4 256
+alloc 832 64 -1
+free 7712
+alloc 1152 96 -1
+alloc 16 1 2371
+alloc 288 16 7056
+alloc 8 4 8
+alloc 288 96 9216
+alloc 816 48 -1
+alloc 576 64 1792
+free 9856
+alloc 320 64 6464
+alloc 76 4 9856
+alloc 384 64 -1
+alloc 720 48 -1
+alloc 13 1 3728
+alloc 10 1 7797
+alloc 960 96 -1
+free 1568
+free 9792
+alloc 16 4 1328
+alloc 160 16 6784
+free 2371
+alloc 7 1 761
+alloc 68 4 7712
+alloc 128 16 -1
+alloc 8 1 1568
+alloc 28 4 332
+alloc 320 64 -1
+free 512
+alloc 1248 96 -1
+free 2368
+alloc 288 48 -1
+alloc 4096 256 -1
+alloc 1280 64 -1
+free 3840
+alloc 1792 256 -1
+alloc 13 1 2368
+alloc 40 4 7344
+alloc 4864 256 -1
+alloc 20 4 9168
+alloc 68 4 9932
+free 744
+alloc 448 64 3776
+alloc 20 4 9504
+alloc 48 4 1744
+alloc 864 96 4224
+alloc 320 64 5120
+alloc 6 1 9792
+alloc 960 48 -1
+free 7056
+free 7792
+alloc 12 1 7052
+alloc 32 16 1344
+alloc 1056 96 -1
+alloc 8 1 6944
+alloc 14 1 7780
+alloc 32 16 512
+alloc 128 16 5440
+alloc 768 96 -1
+alloc 512 64 -1
+alloc 2560 256 -1
+alloc 9 1 360
+alloc 80 16 7072
+alloc 288 96 -1
+alloc 128 16 544
+alloc 28 4 7384
+alloc 768 96 -1
+alloc 2560 256 -1
+free 7808
+alloc 19 1 7807
+free 440
+alloc 1344 96 -1
+free 8640
+alloc 64 64 7168
+free 7797
+alloc 208 16 7840
+alloc 1 1 7
+free 7840
+alloc 128 64 7872
+alloc 1280 64 -1
+alloc 1 1 1576
+alloc 80 4 7232
+alloc 96 16 8000
+alloc 2 1 2381
+alloc 8 4 9188
+alloc 384 64 8128
+alloc 76 4 8512
+alloc 48 48 6960
+free 5568
+alloc 16 1 744
+alloc 864 48 5568
+alloc 60 4 672
+alloc 1728 96 -1
+alloc 1 1 3741
+free 768
+alloc 288 16 8592
+alloc 1152 64 -1
+alloc 1536 96 -1
+free 5440
+alloc 1344 96 -1
+free 9168
+alloc 176 16 768
+alloc 24 4 5088
+alloc 1024 64 -1
+free 7872
+alloc 288 16 8880
+alloc 8 4 9524
+free 2400
+alloc 1440 96 -1
+alloc 1344 96 -1
+alloc 64 64 448
+alloc 52 4 7828
+alloc 768 96 2400
+alloc 176 16 944
+alloc 288 16 3168
+alloc 240 16 -1
+alloc 192 96 -1
+alloc 10 1 9798
+alloc 4 1 1376
+alloc 128 16 5440
+alloc 704 64 -1
+alloc 1728 96 -1
+alloc 144 48 -1
+alloc 1920 96 -1
+alloc 4608 256 -1
+alloc 9 1 7794
+alloc 576 48 -1
+free 8128
+free 7384
+alloc 176 16 8096
+free 7232
+alloc 1248 96 -1
+alloc 320 64 -1
+alloc 9 1 369
+free 1328
+alloc 16 4 7384
+alloc 864 96 -1
+alloc 80 4 7232
+alloc 1792 256 -1
+alloc 3328 256 -1
+alloc 40 4 7880
+free 3776
+alloc 640 64 -1
+free 736
+alloc 960 96 -1
+alloc 1920 96 -1
+free 6784
+free 2368
+alloc 288 16 3744
+alloc 32 4 6432
+free 9536
+alloc 60 4 9532
+alloc 720 48 -1
+alloc 704 64 -1
+alloc 60 4 8272
+free 3680
+alloc 15 1 7152
+alloc 76 4 7920
+free 7696
+alloc 864 96 -1
+alloc 48 48 6816
+alloc 6 1 7064
+free 672
+alloc 768 256 -1
+alloc 1728 96 -1
+alloc 15 1 9196
+alloc 224 16 -1
+alloc 384 64 -1
+alloc 17 1 672
+alloc 256 256 -1
+alloc 76 4 4032
+alloc 16 1 9168
+alloc 56 4 9592
+alloc 576 48 -1
+alloc 28 4 1120
+alloc 56 4 8332
+alloc 19 1 9808
+alloc 80 16 6864
+alloc 64 64 4160
+free 6816
+free 8
+free 1568
+alloc 384 96 -1
+alloc 16 4 2384
+alloc 384 48 -1
+alloc 8 1 6952
+alloc 1536 96 -1
+free 672
+alloc 912 48 -1
+free 7064
+free 9832
+free 2384
+free 1584
+free 9798
+free 6944
+free 3741
+free 369
+free 6960
+free 7232
+free 9532
+free 544
+free 332
+free 7780
+free 2381
+free 744
+free 9216
+free 16
+free 384
+free 8000
+free 7052
+free 1376
+free 448
+free 256
+free 2400
+free 4032
+free 9504
+free 5120
+free 4224
+free 6952
+free 4160
+free 8880
+free 8332
+free 9808
+free 512
+free 768
+free 6464
+free 0
+free 8512
+free 1744
+free 3168
+free 7072
+free 7384
+free 9524
+free 7712
+free 5568
+free 1792
+free 3744
+free 5088
+free 7344
+free 7920
+free 8272
+free 3728
+free 8096
+free 944
+free 9856
+free 7
+free 9168
+free 1576
+free 9196
+free 1392
+free 9932
+free 7168
+free 8592
+free 6432
+free 1152
+free 7807
+free 9792
+free 7424
+free 1120
+free 360
+free 3456
+free 7794
+free 7152
+free 9592
+free 6864
+free 7880
+free 7008
+free 5440
+free 761
+free 7828
+free 9188
+free 1344
