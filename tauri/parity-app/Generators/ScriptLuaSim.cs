@@ -38,7 +38,8 @@ public sealed class ScriptLuaSim : IFixtureGenerator
         // (more than one situation of four for what has many answers)
         var samples = SimScripts.All.Concat(SimScripts.All.Where(s => s.Name is "directions" or "uses" or "nothing to do"));
         var cases = samples.Select((s, i) => (s.Name, s.Source, SimScripts.Libraries, Seed: (uint)i + 1))
-            .Concat(Enumerable.Range(0, 1000).Select(i => ($"random {i}", SimScripts.Random(random), SimScripts.Libraries, (uint)i + 1000)).Where(c => c.Item2.Length < 1500).Take(30));
+            .Concat(Enumerable.Range(0, 1000).Select(i => ($"random {i}", SimScripts.Random(random), SimScripts.Libraries, (uint)i + 1000)).Where(c => c.Item2.Length < 1500).Take(30))
+            .Concat(SimScripts.Later.Select((s, i) => (s.Name, s.Source, SimScripts.Libraries, (uint)i + 5000)));
         fixtures.Bytes("sim/library.json", Lines(SimScripts.Libraries));
         fixtures.Bytes("sim/goals.json", Lines(cases.Select(c => (object)new { Name = c.Item1, Source = c.Item2, Seed = c.Item4, Expected = Describe(c.Item2, c.Item3, c.Item4) })));
         fixtures.Bytes("sim/fights.json", Lines(Fights(32)));
@@ -1642,6 +1643,86 @@ public static class SimScripts
         new("invalid", "Goal.Activate = function ("),
         new("tactics without a table", "TacCtrlFuncArr[1] = function (ai, goal) return 5 end"),
         new("tactics without acts", "TacCtrlFuncArr[1] = function (ai, goal) return EZOP_MakeActLotTable(x) end"),
+    ];
+
+    /// <summary>
+    /// What a second reader found that no test noticed. They come after the random ones, which are made from the list
+    /// above, so those stay as they are.
+    /// </summary>
+    public static readonly List<Sample> Later =
+    [
+        new("defined twice", """
+            RegisterTableGoal(GOAL_Twice_Battle, "x")
+            Goal.Act1 = function (self, ai, goal) goal:AddSubGoal(GOAL_COMMON_Wait, 1) end
+            Goal.Act1 = function (self, ai, goal) goal:AddSubGoal(GOAL_COMMON_Wait, 2) end
+            Goal.Act2 = function (self, ai, goal) goal:AddSubGoal(GOAL_COMMON_Wait, 3) end
+            function Goal.Act2(ai, goal) goal:AddSubGoal(GOAL_COMMON_Wait, 4) end
+            function Act3(ai, goal) goal:AddSubGoal(GOAL_COMMON_TurnAround, 5) end
+            function Act3(ai, goal) goal:AddSubGoal(GOAL_COMMON_Wait, 6) end
+            Goal.Activate = function (self, ai, goal)
+                local w, f = {}, {}
+                w[1] = 5
+                f[1] = REGIST_FUNC(ai, goal, self.Act1)
+                f[2] = REGIST_FUNC(ai, goal, self.Act2)
+                f[3] = REGIST_FUNC(ai, goal, Act3)
+                Common_Battle_Activate(ai, goal, w, f, 5)
+            end
+            """),
+        new("two interrupts", """
+            function Old_Battle_Activate(ai, goal) goal:AddSubGoal(GOAL_COMMON_Wait, 1) end
+            function Old_Battle_Interrupt(ai, goal) return false end
+            function Old_Battle_Interupt(ai, goal) goal:AddSubGoal(GOAL_COMMON_Wait, 2) return true end
+            """),
+        new("a local and a function", """
+            local Tactics = function (ai, goal)
+                local tbl = {}
+                tbl[1] = 5
+                return EZOP_MakeActLotTable(tbl)
+            end
+            function Tactics(ai, goal)
+                local tbl = {}
+                tbl[2] = 5
+                return EZOP_MakeActLotTable(tbl)
+            end
+            TacCtrlFuncArr[1] = Tactics
+            OpSetArr[1] = {[1] = function (ai, goal) arr:Add(Other_Wait(ai)) arr:Add(Other_Turn(ai)) end}
+            function Other_Wait(ai) return {OTHER.WAIT, 5} end
+            function Other_Turn(ai) return {EZOP_OPERATION.OTHER.WAIT, 5} end
+            """),
+        new("what stays", """
+            RegisterTableGoal(GOAL_Stays_Battle, "x")
+            local kept = 5
+            local kept
+            function Guesses(tbl, act, weight)
+                if weight > 5 then
+                    if Unknown_Thing.x > 1 then tbl[act] = 1 end
+                end
+                tbl[act] = 7
+            end
+            function Two(ai) return ai:GetDist(TARGET_ENE_0), 99 end
+            Goal.Activate = function (self, ai, goal)
+                local w, f = {}, {}
+                local none = nil
+                ai:SetStringIndexedNumber("always", 5)
+                ai:SetStringIndexedNumber("always", ai:GetNumber(1))
+                ai:SetStringIndexedNumber("left", 3)
+                if ai:GetDist(TARGET_ENE_0) > 3 then ai:SetStringIndexedNumber("branch", 5) end
+                if ai:GetStringIndexedNumber("always") == 5 then w[1] = 1 end
+                if ai:GetStringIndexedNumber("branch") == 5 then w[2] = 2 end
+                if (none and 1) == nil then w[3] = 3 end
+                if kept == 5 then w[4] = 4 end
+                Guesses(w, 5, 9)
+                Guesses(w, ai:GetNumber(3), 1)
+                w[6] = Two(ai)
+                f[1] = REGIST_FUNC(ai, goal, Act)
+                Common_Battle_Activate(ai, goal, w, f, 5)
+            end
+            function Act(ai, goal)
+                goal:AddSubGoal(GOAL_COMMON_Wait, ai:GetStringIndexedNumber("left"))
+                ai:SetStringIndexedNumber("left", ai:GetNumber(2))
+                goal:AddSubGoal(GOAL_COMMON_Wait, ai:GetStringIndexedNumber("left"))
+            end
+            """),
     ];
 
     // --- random scripts ---
