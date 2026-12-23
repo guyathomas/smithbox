@@ -390,6 +390,32 @@ impl ParamViews {
         }
     }
 
+    /// Params that are gone can't be shown, and Back can't lead to them. A view that shows one is empty afterwards. What
+    /// closes params calls it.
+    pub fn forget(project: &mut Project, params: &[DocId]) {
+        let Ok(views) = project.parts.get_mut::<Self>() else { return };
+        let mut changed = Vec::new();
+        for (number, view) in (0..).zip(&mut views.views) {
+            let Some(view) = view else { continue };
+            view.states.retain(|param, _| !params.contains(param));
+            let places = view.past.len();
+            view.past.retain(|(param, _)| !params.contains(param));
+            if view.past.len() != places {
+                // What is left can be the same place twice, or the one that is shown
+                view.past.dedup();
+                let here = view.param.map(|param| (param, view.active_row()));
+                view.past.pop_if(|place| Some(*place) == here);
+            }
+            let shown = view.param.take_if(|param| params.contains(param));
+            if shown.is_some() || view.past.len() != places {
+                changed.push(number);
+            }
+        }
+        for view in changed {
+            emit(project, view, ViewChange::Active);
+        }
+    }
+
     /// The view, when it is open and shows this param.
     pub(super) fn showing(project: &Project, view: Option<u32>, doc: DocId) -> Option<(u32, &ParamView)> {
         let number = view?;

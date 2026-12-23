@@ -1,9 +1,10 @@
-<!-- The tool as the shell shows it. -->
+<!-- The tool and the notice in the menu bar, as the shell shows them. -->
 <script lang="ts">
   import { setContext } from 'svelte'
   import { provideProject } from '$lib/api'
   import type { PanelView } from '$lib/shell'
   import { PANEL } from '$lib/shell/define'
+  import Notice from './Notice.svelte'
   import Upgrader from './Upgrader.svelte'
 
   provideProject(1)
@@ -19,4 +20,5 @@
   })
 </script>
 
+<Notice />
 <div style:height="600px"><Upgrader /></div>
