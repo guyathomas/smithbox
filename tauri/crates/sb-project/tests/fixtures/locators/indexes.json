@@ -1,0 +1,16 @@
+{
+"Undefined": null,
+"DES": {"Textures":"4808 b228b9a31e2e91f1","Upper":"4808 0d6f6b034d0ee951","Odd":["nothing: ",": ","ß: "]},
+"DS1": {"Textures":"6284 df7c8deca75acb24","Upper":"6284 49d9163044a282a4","Odd":["nothing: ",": ","ß: "]},
+"DS1R": {"Textures":"9141 714a983d66c7ec87","Upper":"9141 79aa8f9b2d069647","Odd":["nothing: ",": ","ß: "]},
+"DS2S": {"Textures":"9515 9a10eaf86841400f","Upper":"9515 7c9b2bc46862842f","Odd":["nothing: ",": ","ß: "]},
+"DS3": {"Textures":"37727 a4c0522817297629","Upper":"37727 7d7b18b74c101849","Odd":["M30_00_ＢORDER_01_N: /map/m30/m30_0003.tpfbhd,5","M30_00_ＢORDER_01_N_L: /map/m30/m30_0003.tpfbhd,5","M50_00_ＢORDER_01_A: /map/m50/m50_0003.tpfbhd,5","nothing: ",": ","ß: "]},
+"BB": {"Textures":"53665 9fd13f2b992eb6c8","Upper":"53665 17b55f3f35e90368","Odd":["Ｍ35_00_M26_M20_01_IVY_300_A: /map/m35/m35_0003.tpfbhd,5","Ｍ35_00_M26_M20_01_IVY_300_A_L: /map/m35/m35_0003.tpfbhd,5","nothing: ",": ","ß: "]},
+"SDT": {"Textures":"17325 dd829ee965ff7f83","Upper":"17325 6473dd4588e4e823","Odd":["nothing: ",": ","ß: "]},
+"ER": {"Textures":"38082 22c5abd558f76d5b","Upper":"38082 682357ad64c73f9b","Odd":["Ｃ4730_HAIR_COLOR_A: /chr/c4730_h.texbnd.dcx,0","Ｃ4730_HAIR_COLOR_A_L: /chr/c4730_l.texbnd.dcx,0","nothing: ",": ","ß: "]},
+"AC6": {"Textures":"9127 7eeb7f7307647cbe","Upper":"9127 74591c227f501f3e","Odd":["nothing: ",": ","ß: "]},
+"DS2": {"Textures":"9412 e6966e84ebc0f2e9","Upper":"9412 6791fcbcd803ae69","Odd":["nothing: ",": ","ß: "]},
+"NR": {"Textures":"19280 80ae1e422bb119e2","Upper":"19280 ae0c28cf8c4f8ee2","Odd":["C4510_BODY_A - コピー: /chr/c4510_h.texbnd.dcx,0","nothing: ",": ","ß: "]},
+"DB_NT": {"Textures":"3652 ca5febdd1c0e51d4","Upper":"3652 748add13f0fccdd4","Odd":["nothing: ",": ","ß: "]},
+"DB": null
+}
