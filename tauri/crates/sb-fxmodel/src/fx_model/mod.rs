@@ -22,6 +22,6 @@ pub use compare::{diff, flatten, FxDifference};
 pub use dlse::{DlseEffect, DlseSnapshot, DlseTemplates};
 pub use effect::{FxEffect, Snapshot};
 pub use fxr::{FxrChange, FxrEffect, FxrSnapshot, Place};
-pub use fxr1::{Fxr1Effect, Fxr1Snapshot};
+pub use fxr1::{Fxr1Effect, Fxr1Part, Fxr1Snapshot, Fxr1Templates};
 pub use item::{ConfigIds, ItemId, ItemIds, NodeIds};
 pub use types::*;

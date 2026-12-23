@@ -4,8 +4,7 @@ One model over the effect files of every game, which the effect windows work on.
 
 - [The core and FXR3](#the-core-and-fxr3): DS3, SDT, ER, AC6, NR. Done.
 - [DLSE](#dlse): DES, DS2, DS2S. Done.
-- [FXR1](#fxr1): DS1, DS1R, BB. A stub.
-- [How to add a format](#how-to-add-a-format)
+- [FXR1](#fxr1): DS1, DS1R, BB. Done.
 
 ## The core and FXR3
 
@@ -22,7 +21,7 @@ sb-fxmodel (module fx_model). C#: `src/Smithbox.Program/Editors/FX Editor/`.
 | `compare.rs`, `usage.rs`, `dotnet.rs` | Comparison, what an effect uses, numbers as .NET writes them |
 | `curves.rs`, `modifiers.rs` | The curve editor's changes, on `FxrCurve` and `FxrModifier` only |
 | `dlse/` | See [DLSE](#dlse) |
-| `fxr1/` | A stub |
+| `fxr1/` | See [FXR1](#fxr1) |
 
 ### Ported
 
@@ -117,7 +116,7 @@ modifiers::{modifier_types, modifier_name, is_random, create_modifier, ranges, s
 
 - No real game files were available. The effects are those that sb-fx made up with the C# library.
 - What C# rounds or leaves out (the first five of its bugs) is only tested in Rust.
-- `(shared)` and nodes with their own states can't occur in FXR3 or DLSE, so the comparison has no test of them yet. Calls, variants and resource lists are tested with DLSE. The texts of the values and conditions that only the older formats have are tested one by one.
+- `(shared)`, calls, variants, nodes with their own states and resource lists can't occur in FXR3. Variants, calls and resource lists are tested with DLSE, and `(shared)`, calls and nodes with their own states with FXR1. The texts of the values and conditions that only the older formats have are tested one by one.
 - NaN becomes `null` in the JSON for the interface, as serde_json has no other way.
 - Only built and tested on Linux x64.
 
@@ -222,21 +221,101 @@ DlseTemplates::new(format), add(&FfxDlse), actions() -> IndexMap<type, count>, n
 
 ## FXR1
 
-A stub in `src/fx_model/fxr1/`: a file can be opened and saved, but it has no items and always the id -1.
+DS1, DS1R and BB. The root of an effect is a node with states (133), or lists several of them (134). A root also has one or two lists of values, which are shown as its actions, with the types -1 and -2. The other actions are in the states, and their values can call more actions and other effects. In DS1 and DS1R most of an action's values are in two records, the action data and the modifier, which are shown as actions that it calls. BB has none of these. It has containers (141 to 148) below the root, each shown as a node with one action.
 
-## How to add a format
+An object can be in several places. It is one item then, with one id, and its place is the first.
 
-1. **Fill in `impl Model for ...`** in `dlse/mod.rs` or `fxr1/mod.rs`. `effect.rs`, `compare.rs` and `usage.rs` already work for all formats through it, and should need no change. Methods that aren't in the stub have a default: `variants`, `config`, `value` (picks from `values`), `details` (what the comparison has to know but the model doesn't tell) and `update_lists`. Whatever only this format has, such as its changes of structure, goes on its own type.
-2. **Give each item an id**, from the effect's own `ItemIds`, in a structure next to the file that has the same shape. An object that is in several places has one id: the comparison writes `(shared)` for it, and `usage` has it once. Unknown ids give None or `no_such_item()`.
-3. **Keep the ids through edits of values.** A change of structure is undone with `restore_file`, after which every item has a new id. It must not change anything if it fails.
-4. **`Snapshot`:** the type in the stub is empty. It has to put back an action or an exit exactly.
-5. **Values:** a wrapped one is `FxContent::Wrapped`, and `path.inner` says how many to go into. `is_shape_fixed` is true for all curves of both formats. `file_type` is what the comparison writes in brackets.
-6. **Limits:** files can be nested as deep as sb-fx reads them. Go down such structures with a stack or a limit.
+### Crate
 
-For the tests:
+`src/fx_model/fxr1/`:
 
-- Each format has its own test file and generator. `tests/fx_model/support.rs` and `text.rs` aren't tied to FXR3 and can be used with `#[path = "fx_model/support.rs"] mod support;`: `Rng` (the same numbers as in C#), `hash`, `check` (writes the text to a file if its hash differs), `edit` (a random change of any value), `text::effect`, `text::action`, `text::flat` and `text::diff`. They have to be extended with what FXR3 doesn't have: variants, calls, node states, resource lists and the other kinds of content.
-- In C#, `ModelText`, `CompareText`, `Edit`, `Make`, `Rng` and `Hash` in `VisualFxModel.cs` are their counterparts. To use them from another file, name that `VisualFxModel<Format>.cs` and build with `-p:Only=VisualFxModel*`. The argument after `--` still says which generator runs.
-- With the environment variable `FX_MODEL_TEXTS` set to a folder, the generator writes the texts it hashes there. Compare them with the file that a failing test names.
-- `CompareText.Common` and `text::common` leave out what is different on purpose. For these formats that is also every `argument -1 ()`, which C# writes for calls, for wrapped values and for what it can't show.
-- All fixtures of the crate together have to stay under 2 MB.
+| Files | What |
+|---|---|
+| `mod.rs` | `Fxr1Effect`, and what it does for `FxEffect` |
+| `index.rs` | The ids, with the item and the place of each. It is made again after each change of structure, and items that are still there keep their ids |
+| `describe.rs`, `exits.rs` | What is shown of nodes, states, exits and actions; conditions and their changes |
+| `values.rs`, `stored.rs`, `sequence.rs`, `records.rs` | Values: showing and changing them, what each type of node and field holds, sequences as curves, and the names of the fields of records |
+| `snapshot.rs`, `details.rs` | What undoes a change of values, and the lines of the comparison that C# doesn't have |
+| `structure.rs`, `part.rs`, `templates.rs` | Changes of structure, copies of actions, calls and exits, and what new ones start as |
+| `references.rs` | The id of an effect, calls to another effect, and names of files |
+
+### Ported
+
+- Model/Fxr1Model.cs: all adapters, with the changes they can make
+- Model/Fxr1Structure.cs: all of it. `Clone` is `copy_item` and the functions that duplicate, `Fingerprint` is inside of the templates
+- Model/FfxEffectFile.cs, for FXR1: `GetId`, `SetId`, `Signature`, `RetargetCalls`, `Stem`
+
+### Not ported
+
+- **Item:** `Walk`, `Containers`, `OwnerOf`, `CallListOf`, `Snapshot` and `Restore`. **Reason:** They are `Fxr1::walk`, `place`, `is_call_list`, `to_bytes` and `restore_file`.
+- **Item:** `FfxEffectFile.CalledIds` and `EffectCalls`. **Reason:** `usage::targets` has them.
+- **Item:** `Unk6` of action data 71, which C# shows as a value. **Reason:** It isn't in the files, so a change of it is lost.
+
+### C# bugs
+
+The generator fails if C# no longer has one of those, but for the endless loops, which would end it.
+
+- **Where:** Fxr1Structure.DeleteState **Problem:** If an exit of another root leads to the state, it still does after that, and the effect can't be saved any more. **Handled by:** Those exits end the effect too.
+- **Where:** Fxr1Structure.Clone **Problem:** It finds the copy by its number in a walk through the file, after writing and reading it. If two containers have the same action data, that is read twice (see [fxr1.md](fxr1.md)), and the copy is of another object, or it throws. Some files with a container that is in two places get such data when they are written. **Handled by:** Objects are copied directly.
+- **Where:** Fxr1ActionAdapter.Snapshot **Problem:** It doesn't have what a wrapped value (82 and 84) has inside, so undo leaves such a change as it is. **Handled by:** The snapshot has the values themselves.
+- **Where:** Fxr1ValueAdapter.SetCurve, on sequences of ints **Problem:** The curve has floats, so a change of one key rounds every int of the sequence from 16,777,217 on. **Handled by:** A key that shows the same number keeps its int.
+- **Where:** Fxr1ActionAdapter.Calls **Problem:** It doesn't have calls that are wrapped, so the comparison, the usage and the list of actions miss them and all below them. **Handled by:** They are calls like the others.
+- **Where:** Fxr1ActionAdapter.Values **Problem:** Values are kept by the node, so if one is in two places of an action, it has the name of the last place in both. **Handled by:** Each place has its own name.
+- **Where:** Fxr1Model, for a list with an empty place **Problem:** Showing the effect throws. Reading makes such places in files whose lists lead to themselves. **Handled by:** Such a value isn't stored, and can't be changed.
+- **Where:** Wrapped values and conditions that lead to themselves **Problem:** Endless recursion, which ends the app. Only a damaged file has them. This is from reading the code, since it can't be tried without ending the generator. **Handled by:** Values are shown 32 levels deep, conditions 128, with at most 1,024 parts.
+- **Where:** FxModelCompare, which merging uses **Problem:** Besides calls and wrapped values (see the core), it doesn't see: the unknown numbers and flags of roots, calls and containers and the records of BB; large ints of sequences, and pairs of ints of more than nine digits; the bounds of the sequences 149 to 152, the unknown number of colours, and the node that 91 and 95 have beside their sequence; and that an exit leads to a state of another root, which it writes as `end`. **Handled by:** They have lines of their own. See the next section.
+- **Where:** Numbers that don't fit **Problem:** A byte, and the number of an argument in a condition, keep the low bits of a larger number: 258 is stored as 2. **Handled by:** Kept.
+- **Where:** The conditions 138, 139 and 140 **Problem:** They have an argument whose unknown number can be edited, but there is no place for it, so nothing changes. **Handled by:** Kept.
+- **Where:** FxModelUsage.Resources **Problem:** It misses textures that are wrapped. **Handled by:** Kept.
+
+### Deliberate differences
+
+- The comparison has these lines that C# doesn't: `.../Header`, the unknown numbers of a node or of the container of an action; `.../3 name/Exact`, the ints of a value if one of them is shown rounded; `.../3 name/Rest`, what a value has besides what is shown; and `.../Exit 0/Target`, for a state of another root.
+- What C# ignores is an error: another count of numbers, a curve of another function, loop or number of components, an operator or an argument for a part that has none, and a target that isn't there.
+- Everything can be done with all roots of a file, by the id of the state or root. In C# the caller picks the root.
+- `Fxr1Part` is a copy that isn't in an effect yet. An exit in it ends the effect until it is given a target. It can only be put into an effect of the same version and width, as others can't have the same objects.
+- Templates are for files of one version and width. Adding another is an error.
+
+### Api
+
+```
+Fxr1Effect::new(file, Arc<FfxSchema>, game), from_bytes(bytes, schema, game)
+  file, schema, game, signature, file_stem(game, id)
+  place(id) -> Option<Place>, object(id) -> Option<ObjectId>             // of a call: the index of the value that is the call
+  add_state(root), duplicate_state(id), remove_state(id), swap_states(a, b), exits_into(state) -> usize
+  copy_item(id) -> Option<Fxr1Part>                                      // an action of a state, a call or an exit
+  insert_exit(state, index, &part), duplicate_exit(id), remove_exit(id)
+  insert_action(state, index, &part), duplicate_action(id), remove_action(id), move_action(id, to)   // also take calls
+  is_call_list(action), insert_call(action, index, &part), duplicate_call(action, index), remove_call(action, index), move_call(action, from, to)
+  retarget_calls(from, to) -> usize
+Fxr1Templates::new(), add(&Fxr1), actions() -> IndexMap<type, count>, new_action(type) -> Option<Fxr1Part>, new_exit(), exit_count()
+```
+
+- What adds an item gives its id. All other items keep theirs.
+- A change of structure is undone with the whole file: `to_bytes` before it, then `restore_file`, after which all ids are new. The undo of the changes of values before it then has to be by place, or with whole files too.
+- A value that several actions have is changed for all of them. A copy has its own.
+- A call can be in the lists of several actions. The functions for calls take the action and the index, so they change the list that is meant. Those for actions change the first place.
+- A snapshot of an action doesn't have the actions that it calls, nor its records. They have their own.
+- `restore` refuses a snapshot if the action has other values now, or if the state that the exit led to is gone.
+- Templates are made of all effects of a game, which takes a while. Make them once.
+
+### Tests
+
+`tests/fx_model_fxr1.rs`: 43 tests. `tauri/parity-app/Generators/VisualFxModelFxr1.cs` makes the fixtures (70 files, 579 KB). Of these, 452 KB are effects, and the rest is mostly hashes. Build it with `-p:Only=VisualFxModel*`.
+
+- Reading: 63 effects of sb-fx and 36 random ones, each as every game: all that the model tells, the comparison, and what they use. Three random ones are there in full, and one with every type of node. The random effects have shared objects, wrapped values and calls, nodes with their own states, containers, and several roots in some
+- Names: every field of all action data and modifiers of DS1 and DS1R, each with its own number
+- Values: all 559 layouts of actions of the three games and 112 records with random contents, each with a change of every value and with eight random ones, and 24 rounds of changes of a value and an exit in each of the random effects. The model and the bytes are those of C#. After `restore` the bytes are the first ones again, and all ids are the same
+- Structure: 58 rounds of 24 changes of every kind, compared with C# by bytes after each step. The items that stay keep their ids and contents. Templates of all files together, and copies put into other effects
+- Ids and calls to another effect, in every file
+- What C# does wrong or can't do, and everything that is refused, only in Rust
+- 990 damaged files, if they can still be read, and 200 effects whose references lead to any other object, are read, shown, compared, changed and written without a panic
+- 88 deliberate mistakes in the Rust code, one at a time: the tests found 70. Tests were added for 13 of the others, and four were in code that wasn't needed and is gone. The last one changes nothing: the order in which ids are given
+
+
+### Unverified
+
+- No real game files were available. The effects are those that sb-fx made up with the C# library, and random ones. The first thing to check with real ones: open an effect of DS1, DS1R and BB, change a value, an exit and a state, save it, and look at it in the game.
+- The bytes are compared for what C# does right. For the bugs above there is nothing to compare with.
+- Files with empty places in their lists are compared without them, as C# can't show them.
+- Only built and tested on Linux x64.
