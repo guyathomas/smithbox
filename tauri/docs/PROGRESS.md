@@ -19,7 +19,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 16 of 42 | |
+| 2 | Engines, shared services, renderer core | 17 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 7 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
@@ -63,7 +63,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | merged, #16 and #27 |
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
 | Text backend and MCP server | script-text-core, core-mcp-host | script-text-core merged, #31 |
-| Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21; camera and material definitions merged, #26 |
+| Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | merged, #21, #26 and #48 |
 | Map loading (wave 3) | map-read, map-meta, map-query-core | merged, #17 and #33; fields of the files beside a map merged, #44 |
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
 | Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
@@ -107,6 +107,8 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W13 | `Smithbox-Frame-Speed`, which comes with the next pull request of the 3D view, opens and draws on a real card with DX12, and on one with Vulkan | the whole 3D view: only a card in software on Linux has drawn so far |
 | W14 | Param patches of the C# program show up in the list, and those exported here can be imported there; both use the same folder | patches |
 | W15 | In AC Assembly, dragging in the colour picker changes the swatches at once, and one undo takes the whole drag back | AC Assembly, later colour fields |
+| W16 | With the first viewport: a click, Shift or Ctrl with a click, and a box with Alt select what they should | selecting in the Map, Model and Time Act Editor |
+| W17 | With the first viewport: undo of a step that changes several objects puts everything back. On purpose different from C# where that gets it wrong, see [undo-order.md](undo-order.md) | every combined step in those editors |
 
 ### With real game files, for each game you have
 
