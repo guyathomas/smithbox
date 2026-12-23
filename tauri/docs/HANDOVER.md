@@ -38,6 +38,7 @@ checked it. Where the two differ, the check is right.
 - `design-findings.md`: what was wrong with the first design and where it was settled.
 - `formats/`: what was ported in each piece of milestone 4, C# bugs found on the way, and what wasn't verified.
 - `decisions.md`: choices the design has to fit.
+- `undo-order.md`: where C# undoes a combined step wrongly, and what the port's actions have to do better.
 
 ### Next, in this order
 

@@ -23,6 +23,7 @@ struct Quirks {
     empty_compound: Empty,
     failed_compound: Failed,
     same_value: [i32; 3],
+    attach_bone: [(i32, bool); 3],
     colors: Colors,
     cooldown: f32,
 }
@@ -178,7 +179,8 @@ impl Action for Change {
     }
 }
 
-/// The first action is undone first. So it depends on when an action reads the old value whether undo leaves it.
+/// The value after the step, after its undo and after its redo. The action that reads the old value when it runs finds the
+/// one between them.
 #[test]
 fn a_compound_that_changes_a_value_twice() {
     with_maps(|project| {
@@ -197,6 +199,23 @@ fn a_compound_that_changes_a_value_twice() {
         let made_before = [2, 3].map(|new| Box::new(Change { old: 1, new }) as Box<dyn Action>);
         assert_eq!(through(made_before), csharp().same_value);
         let read_later = [2, 3].map(|new| Box::new(SetValues::new("a", &[(0, new)])) as Box<dyn Action>);
-        assert_eq!(through(read_later), [3, 2, 3]);
+        assert_eq!(through(read_later), [3, 1, 3]);
+    });
+}
+
+/// C#: undo takes the first action back first. The Model Editor gives a dummy the values of the game with two actions,
+/// and the second one also changes what the first one did. After undo the dummy no longer follows its bone.
+#[test]
+fn an_action_that_changes_what_an_earlier_one_did() {
+    assert_eq!(csharp().attach_bone, [(5, true), (-1, false), (5, false)]);
+    with_maps(|project| {
+        let bone_and_follows = |project: &mut Project| (maps(project).values[0], maps(project).values[1] == 1);
+        maps(project).values[..2].copy_from_slice(&[5, 1]);
+        let actions = [SetValues::new("follows", &[(1, 0)]), SetValues::new("bone", &[(0, -1), (1, 0)])];
+        let step = viewport_compound(project, None, actions.map(|action| Some(Box::new(action) as Box<dyn Action>)));
+        project.execute(HISTORY, step.unwrap()).unwrap();
+        assert_eq!(bone_and_follows(project), (-1, false));
+        project.undo(HISTORY).unwrap();
+        assert_eq!(bone_and_follows(project), (5, true));
     });
 }

@@ -14,7 +14,8 @@
 //! | `Version` | `every_change_of_the_history_is_announced` |
 //! | `ActionPerformed`, `AddEventHandler`, `SetPostExecutionAction` | `a_compound_is_one_event_with_all_its_objects` |
 //! | `LastPerformed` | `only_the_named_documents_are_unsaved` |
-//! | `ViewportCompoundAction`: the order of undo, missing actions, scopes, `Children`, `Label` | `undo::the_same_history_after_every_step` |
+//! | `ViewportCompoundAction`: missing actions, scopes, `Children`, `Label` | `undo::the_same_history_after_every_step` |
+//! | the order of undo, which C# has the wrong way round | `quirks::an_action_that_changes_what_an_earlier_one_did` |
 //! | one without actions, and one that fails | `quirks::a_compound_without_actions`, `quirks::a_compound_that_fails` |
 //!
 //! | `UndoStackTests.cs` | Test |
@@ -75,7 +76,8 @@ fn a_compound_is_one_event_with_all_its_objects() {
         assert_eq!(selected(project), [0, 4, 1], "what all of them changed");
 
         project.undo(HISTORY).unwrap();
-        assert_eq!(read_events(project), (all.clone(), 1));
+        let all_undone = vec![(docs[..2].to_vec(), ChangedIds::These(vec![1, 0, 4]))];
+        assert_eq!(read_events(project), (all_undone, 1), "the last action first");
         assert_eq!(selected(project), [8, 3], "in the order it was selected");
         project.redo(HISTORY).unwrap();
         assert_eq!(read_events(project), (all, 1));

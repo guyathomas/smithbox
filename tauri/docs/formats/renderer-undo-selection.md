@@ -21,7 +21,7 @@ The crate `sb-viewport`, module `undo_selection`: what is selected in a view wit
   3. `boxes.outline(&rect)` is the box to draw, with `BOX_FILL_COLOR` over a line of `BOX_LINE_COLOR` and `BOX_LINE_WIDTH`.
 - `is_enabled` is the setting `Viewport_Enable_Box_Selection`, but false while a gizmo is dragged, walls are painted, or in the frame of `input.release_all()`. C# doesn't ask for the focus or for paused edits here, only for clicks.
 - `clicks.pause(now)` when a gizmo is let go and when a menu entry or a list was used (C#: `DelayPicking`, about 65 calls).
-- `viewport_compound(project, label, actions)` gives an action for `project.execute(history, ..)`, or `None` when there is nothing to do. It undoes the first action first, so an action in it has to read the old value when it is made, not when it runs. For actions that can't, and for entries of one list that are named by their index, use `sb_edit::Compound` or `Edit::group`.
+- `viewport_compound(project, label, actions)` gives an action for `project.execute(history, ..)`, or `None` when there is nothing to do. It undoes the last action first, as `sb_edit::Compound` does; it adds the name that C# gives a step without a label.
 - `ObjectKind::Other` is everything that `EntityHelper` puts in none of the groups, such as navmesh parts, `MSB2.Part.WarpCollision`, `MSBD.Part.Protoboss`, events, dummy points and bones.
 
 ## The history
@@ -47,7 +47,6 @@ The crate `sb-viewport`, module `undo_selection`: what is selected in a view wit
 
 Kept:
 
-- A compound undoes its actions in the order they were done. That only works because the actions of C# that set a property read the old value when they are made: with two `PropChangeAction` on one field undo gives the value from before both (`quirks.json`, `SameValue`). With an action that reads it when it runs, undo leaves the value between them (`undo.jsonl`, with an action of the generator). `RemoveListEntryAction` is one, but it is never part of a compound. The places that build compounds were not read one by one.
 - An object partly beside a perspective image is found from the top left corner of the viewport to its last corner in the image, because `WorldToScreen` puts corners beside the image at (-100000, -100000).
 - With the default keys a box needs Alt, and Alt held at the end keeps the old selection. So a box replaces the selection only if Alt is let go before the button. A comment says Ctrl toggles; the code never asks for it.
 - In editors other than Map, Model and Time Act a box is drawn but selects nothing.
@@ -58,6 +57,7 @@ Not kept:
 - A gizmo dragged with Alt held also begins a box that never ends. The next click is swallowed, or the next box begins at the old place. Here a drag is forgotten while `is_enabled` is false.
 - A pause is lost that is asked for after the last one ran out, but before the viewport's next frame.
 - The image begins 3 pixels below its window's top, but a box counts from the window, so it selects what is 3 pixels beside it. Here both count from `ViewportRect`.
+- A compound undoes its actions in the order they were done, which leaves wrong data in 17 places. Here the last one is undone first. `../undo-order.md` lists the places, and what no order repairs. `quirks.json` has one of them, run through the classes of the Model Editor (`AttachBone`), and two `PropChangeAction` on one field (`SameValue`), which come out right in either order.
 - A compound without actions becomes a step "Edit" and clears redo. One whose second action fails keeps the first, without a step.
 - Seen while reading: changing a region's shape or a light's type in the properties takes away its outline, although it stays selected.
 
@@ -79,13 +79,14 @@ A second reading of every file, and a throwaway program with random input of its
 
 All results were equal. In this program the C# side also forgets a drag while boxes are off and lets a pause that ran out start again, and its window has no 3 pixels too many. Compounds that are empty or fail were left out. The generator covers these five differences.
 
+At that time a compound still undid its actions in the order of C#. The order was turned round afterwards. The tests of this crate cover that, and the generator's own action now reads the old values when it is made, as `PropChangeAction` does, so that both orders give the same values.
+
 Found and fixed:
 
-- This report and the code said that undo is wrong in C# when two actions change one value. It isn't for `PropChangeAction`, which was run. But a Rust action that reads the old value when it runs would get it wrong, so the rule is written at `viewport_compound` now.
+- This report and the code said that undo is wrong in C# when two actions change one value. It isn't for `PropChangeAction`, which was run. A Rust action that reads the old value when it runs would have got it wrong; since the last action is undone first it doesn't.
 - `SelectMode::of_click` was private. `RegionIconTool` has the same rules and would have had to copy them.
 - The tests missed 8 of 55 faults that were put into the code: the button that ends a box being another than the one that begins it, exactly 3 corners in front, the width of the line, 5 pixels and a little, the order after Ctrl, `redo` not passed on (twice), and the details of a label. Each has a test now. Then 26 faults were tried, those 8 among them, and all were caught.
 
 Left:
 
-- The forward order of undo, because the architecture settles it. Undoing the last action first gives the same for actions that read the old value when they are made, and the right value for the others. Then `viewport_compound` would need no rule.
 - Not run: tests on Windows or macOS.

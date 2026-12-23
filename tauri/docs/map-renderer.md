@@ -249,10 +249,10 @@ naga is a useful aid, not a result. No OpenGL fallback: a machine without the fe
 - The renderer reads documents and writes **no game files**. Editors own documents, and hand proxies to a `RenderScene`.
   A proxy has a selectable, a world matrix and flags; `RenderableProxy` releases it.
 - Undo (`V/Action/`): `ViewportAction { Execute(isRedo), Undo(), TouchedScopes }` on `Editors/Common/UndoStack.cs`.
-  `ViewportCompoundAction` **undoes its children in forward order**; keep it. `ViewportActionManager` adds: `EditLockReason`
-  (no edits while maps load), `UndoTo`/`RedoTo`, `RemoveActionsTouching`, `CountActionsTouching`, `KeepOnlyActionsTouching(scope)`
-  (scope = map id; an action without scope touches everything), `TakeHistory`/`RestoreHistory`, `Version` for dirty checks.
-  Moving a grid is not undoable.
+  `ViewportCompoundAction` undoes its children in forward order; the port undoes the last one first (`undo-order.md`).
+  `ViewportActionManager` adds: `EditLockReason` (no edits while maps load), `UndoTo`/`RedoTo`, `RemoveActionsTouching`,
+  `CountActionsTouching`, `KeepOnlyActionsTouching(scope)` (scope = map id; an action without scope touches everything),
+  `TakeHistory`/`RestoreHistory`, `Version` for dirty checks. Moving a grid is not undoable.
 - Settings are in `Configuration.json`, one flat object: the sections `ViewportSettings` and `GraphicsSettings` write their
   `Viewport_*` and `GFX_*` keys at the top level. Vectors are `{X,Y,Z[,W]}`. Colours are mostly 0-255, but
   `Viewport_Wireframe_Line_Color` and `Viewport_Collision_Hit_Filter_Colors` (keys `{game}_{hitFilter}`) are 0-1. Keep unknown keys.

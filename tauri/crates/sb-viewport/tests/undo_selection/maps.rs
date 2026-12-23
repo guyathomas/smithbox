@@ -79,7 +79,7 @@ pub fn with_maps(run: impl FnOnce(&mut Project)) {
 }
 
 /// Sets some numbers and selects their objects. Like some actions of the Map Editor it only knows its whole name once it
-/// ran.
+/// ran. It reads the old values when it runs, so they are only right if a compound undoes the last action first.
 #[derive(Default)]
 pub struct SetValues {
     pub name: String,
@@ -123,8 +123,11 @@ impl Action for SetValues {
         if self.sets.iter().any(|(object, _)| *object >= maps.values.len()) {
             return Err(AppError::not_found("no such object"));
         }
-        self.old =
+        let old =
             self.sets.iter().map(|(object, value)| std::mem::replace(&mut maps.values[*object], *value)).collect();
+        if !redo {
+            self.old = old;
+        }
         Ok(self.changes(project, self.objects()))
     }
 

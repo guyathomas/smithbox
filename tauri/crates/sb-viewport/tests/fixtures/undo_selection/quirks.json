@@ -26,6 +26,20 @@
     1,
     3
   ],
+  "AttachBone": [
+    [
+      5,
+      true
+    ],
+    [
+      -1,
+      false
+    ],
+    [
+      5,
+      false
+    ]
+  ],
   "Colors": {
     "Line": [
       [

@@ -13,6 +13,7 @@ using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MapEditor;
+using StudioCore.Editors.ModelEditor;
 using StudioCore.Editors.Viewport;
 using StudioCore.Interface;
 using StudioCore.Keybinds;
@@ -864,21 +865,22 @@ public static class UndoSessions
         public bool CanUndo, CanRedo;
     }
 
-    /// <summary>Sets some numbers. Like some actions of the Map Editor it only knows its whole name once it ran</summary>
+    /// <summary>
+    /// Sets some numbers. Like some actions of the Map Editor it only knows its whole name once it ran. Like PropChangeAction it reads the
+    /// old values when it is made. So the order in which a compound undoes its children makes no difference: here it is the first one
+    /// first, in Rust the last one
+    /// </summary>
     private sealed class SetValues(Spec spec) : ViewportAction, IMapHistoryItem
     {
-        private readonly int[] _old = new int[spec.Sets.Length];
+        private readonly int[] _old = spec.Sets.Select(set => _values[set[0]]).ToArray();
         private bool _ran;
 
         public string Describe() => _ran ? spec.Name + " (done)" : spec.Name;
 
         public override ActionEvent Execute(bool isRedo = false)
         {
-            for (var i = 0; i < _old.Length; i++)
-            {
-                _old[i] = _values[spec.Sets[i][0]];
-                _values[spec.Sets[i][0]] = spec.Sets[i][1];
-            }
+            foreach (var set in spec.Sets)
+                _values[set[0]] = set[1];
             _ran = true;
             return Changed();
         }
@@ -1029,7 +1031,7 @@ public static class Quirks
         var result = new
         {
             ClickAfterGizmo = ClickAfterGizmo(), BoxAfterGizmo = BoxAfterGizmo(), LostPause = LostPause(), WindowOffset = WindowOffset(),
-            EmptyCompound = EmptyCompound(), FailedCompound = FailedCompound(), SameValue = SameValue(), Colors = Colors(),
+            EmptyCompound = EmptyCompound(), FailedCompound = FailedCompound(), SameValue = SameValue(), AttachBone = AttachBone(), Colors = Colors(),
             Cooldown = new ClickSelection(null).CooldownInterval,
         };
         FocusManager.Focus = EditorFocusContext.None;
@@ -1213,6 +1215,27 @@ public static class Quirks
         var undone = part.EntityID;
         manager.RedoAction();
         return [done, undone, part.EntityID];
+    }
+
+    /// <summary>
+    /// What the Model Editor does to give a dummy the values it has in the game: it has no attach bone there, and doesn't follow one. The
+    /// second action also changes what the first one did, and remembers that when it runs. The bone and whether the dummy follows it:
+    /// before the step, after it and after its undo
+    /// </summary>
+    private static object[][] AttachBone()
+    {
+        var dummy = new FLVER.Dummy { AttachBoneIndex = 5, FollowAttachBone = true };
+        var container = Hidden.Bare<ModelContainer>();
+        container.Objects = [];
+        var entity = new ModelEntity(null, container, dummy);
+        ViewportAction Change(string name, object value) => new ModelPropertyChangeAction(null, typeof(FLVER.Dummy).GetProperty(name), [entity], value);
+        object[] Values() => [dummy.AttachBoneIndex, dummy.FollowAttachBone];
+        var before = Values();
+        var manager = new ViewportActionManager();
+        manager.ExecuteAction(new ViewportCompoundAction([Change("FollowAttachBone", false), Change("AttachBoneIndex", (short)-1)]));
+        var done = Values();
+        manager.UndoAction();
+        return [before, done, Values()];
     }
 
     /// <summary>The colours of the box as red, green, blue and alpha from 0 to 255: the line, then the filling. Then the width of the line</summary>
