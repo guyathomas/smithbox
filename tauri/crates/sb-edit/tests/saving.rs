@@ -309,6 +309,27 @@ fn saves_of_one_document_take_turns() {
     assert!(!world.is_unsaved(a));
 }
 
+#[test]
+fn an_edit_that_is_saved_with_its_turn_counts_as_saving() {
+    let world = World::new();
+    let a = world.open("a", &[1]);
+    let file = path("a.txt");
+    let edit_and_look = |project: &mut Project| {
+        assert!(project.is_saving(), "a reload now would put the old value back");
+        project.execute(MAIN, set("edit", &[a], 5)).map(drop)
+    };
+    let report = edit_and_save(&world.cx(), edit_and_look, |project| {
+        Ok(vec![PendingFile::bytes("a", vec![a], file, format!("{:?}", values(project, a)).into_bytes())])
+    });
+    assert_eq!(report.unwrap().saved, ["a"]);
+    assert_eq!(world.text("a.txt").as_deref(), Some("[5]"));
+    assert!(!world.is_unsaved(a) && !world.read(|project| project.is_saving()));
+
+    let refused = edit_and_save(&world.cx(), |_| Err(AppError::refused("no")), |_| panic!("nothing to save"));
+    assert_eq!(refused.unwrap_err().code, ErrorCode::Refused);
+    assert!(!world.read(|project| project.is_saving()), "the turn is given back");
+}
+
 /// Whatever happens in whatever order, a document without a mark is as in its file.
 #[test]
 fn no_mark_means_the_file_is_the_same() {
