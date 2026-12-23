@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use sb_assets::{matbin, mtd, Matbin, Mtd};
+use sb_contract::ProjectType;
 use serde::Serialize;
 
 use super::blend::{BlendLayer, BlendWeight, ResolvedBlend};
@@ -136,8 +137,9 @@ impl MaterialDefinition {
         definition
     }
 
-    /// `name` is the material's short name, without folder and extension.
-    pub fn from_mtd(name: &str, mtd: &Mtd, table: &ShaderTable) -> Self {
+    /// `name` is the material's short name, without folder and extension. Where a game has a MATBIN of that name too, the
+    /// MATBIN is the one to use.
+    pub fn from_mtd(name: &str, mtd: &Mtd, table: &ShaderTable, game: ProjectType) -> Self {
         let mut definition = Self::new(name, Source::Mtd);
         for param in &mtd.params {
             definition.params.insert(names::short_param(&param.name).to_owned(), mtd_floats(&param.value));
@@ -147,6 +149,7 @@ impl MaterialDefinition {
             .map(|t| Sampler { uv_number: t.uv_number, ..Sampler::new(&t.r#type, &t.path, [0.0; 2]) })
             .collect();
         definition.finish(&mtd.shader_path, table);
+        definition.resolve_unlit_mtd(game);
         definition
     }
 

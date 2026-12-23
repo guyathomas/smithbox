@@ -1,5 +1,6 @@
 //! What kind of surface a material is, by the name of its shader.
 
+use sb_contract::ProjectType;
 use serde::Serialize;
 
 use super::names::{self, ALBEDO};
@@ -85,5 +86,24 @@ impl MaterialDefinition {
             self.diffuse_color = [red * r, green * g, blue * b];
         }
         true
+    }
+
+    /// The MTDs of two games that are unlit although their shader's name doesn't say so. `MaterialBank.ResolveDefinition`.
+    pub(super) fn resolve_unlit_mtd(&mut self, game: ProjectType) {
+        // DES's sky, clouds, light shafts and additive effects. Lit materials have shaders of the same names
+        let unlit = game == ProjectType::DES && self.params.first("g_LightingType", 1.0) as i32 == 0;
+        // Bloodborne's sky, moon and sun. Lit, a night sky turns black
+        let bloodborne = game == ProjectType::BB && self.shader_name == "GXFlver_Col";
+        if (unlit || bloodborne) && self.surface == Surface::Standard {
+            self.surface = Surface::Unlit;
+        }
+
+        // Bloodborne's have a color of their own, for where there is no g_DiffuseMapColor
+        let color = self.params.get("g_DiffuseColor").filter(|_| bloodborne);
+        let map_color = self.params.get("g_DiffuseMapColor");
+        if let (Some([r, g, b, ..]), false) = (color, matches!(map_color, Some([_, _, _, ..]))) {
+            let power = self.params.first("g_DiffuseColorPower", 1.0);
+            self.diffuse_color = [r * power, g * power, b * power];
+        }
     }
 }

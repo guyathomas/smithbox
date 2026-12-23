@@ -81,10 +81,10 @@ fn route_text(
     format!("{} {:?} {} {loaded} {known} {}", name.unwrap_or("null"), route.r#use, route.layer, route.reason)
 }
 
-fn resolve(material: &Material, table: &ShaderTable) -> (Value, Vec<String>) {
+fn resolve(material: &Material, table: &ShaderTable, game: ProjectType) -> (Value, Vec<String>) {
     let definition = match &material.source {
         Source::Matbin(matbin) => MaterialDefinition::from_matbin(&material.name, matbin, table),
-        Source::Mtd(mtd) => MaterialDefinition::from_mtd(&material.name, mtd, table),
+        Source::Mtd(mtd) => MaterialDefinition::from_mtd(&material.name, mtd, table, game),
     };
     let whole = tree(&definition);
     let definition = Some(&definition);
@@ -150,7 +150,7 @@ fn compare(game: ProjectType) {
         let mut hashes = Vec::new();
         let mut routes = Vec::new();
         for variant in 0..inputs.variants(&shader) {
-            let (definition, own) = resolve(&inputs.material(&shader, permutation, variant), table);
+            let (definition, own) = resolve(&inputs.material(&shader, permutation, variant), table, game);
             hashes.push(hash(&definition));
             if let Some(whole) = whole.get(&format!("{key} {variant}")) {
                 let actual = json!({ "Definition": definition, "Routes": own });
