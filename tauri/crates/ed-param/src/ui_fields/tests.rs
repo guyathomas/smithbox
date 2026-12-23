@@ -90,7 +90,7 @@ fn every_game_shows_what_csharp_shows() {
             vanilla: Some(value(column)),
             columns: vec![(ColumnKind::Vanilla, Some(value(column)))],
         };
-        let rows = Rows { fields: &fields, shown: &[true], values: &values };
+        let rows = Rows { fields: &fields, offsets: true, shown: &[true], values: &values };
         let mut lines = Vec::new();
         for (item, row) in items.iter().zip(rows.arranged(items.clone())) {
             match item {

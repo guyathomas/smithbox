@@ -170,31 +170,39 @@ impl<'a> Fields<'a> {
         columns.filter(|column| shown[*column]).collect()
     }
 
+    /// Fields with their lines, for these names.
+    fn lined(&self, names: &[&str], shown: &[bool]) -> Vec<Entry> {
+        let by_name = self.by_name();
+        let mut items = Lines::default();
+        for name in names {
+            if *name == "-" {
+                items.line();
+            }
+            for column in by_name.get(name).into_iter().flatten().copied().filter(|column| shown[*column]) {
+                if self.meta(column).is_some_and(|meta| meta.has_separator) {
+                    items.line();
+                }
+                items.push(column);
+            }
+        }
+        items.items
+    }
+
+    /// Without groups.
+    pub fn flat(&self, shown: &[bool]) -> Vec<Item> {
+        self.lined(&self.order(), shown).into_iter().map(|item| item.into_item(0)).collect()
+    }
+
     /// Everything below the pinned fields: `DisplayFields`. `shown` has the columns that pass the search and aren't hidden,
     /// `closed` the paths of the groups that the user closed.
     pub fn arrange(&self, game: ProjectType, shown: &[bool], closed: &[String], text: TextOf) -> Vec<Item> {
-        let by_name = self.by_name();
         let order = self.order();
-        let columns = |names: &[&str]| {
-            let mut items = Lines::default();
-            for name in names {
-                if *name == "-" {
-                    items.line();
-                }
-                for column in by_name.get(name).into_iter().flatten().copied().filter(|column| shown[*column]) {
-                    if self.meta(column).is_some_and(|meta| meta.has_separator) {
-                        items.line();
-                    }
-                    items.push(column);
-                }
-            }
-            items.items
-        };
+        let columns = |names: &[&str]| self.lined(names, shown);
 
         let settings = self.settings;
         let layout = self.meta.and_then(|meta| self.assets.layouts.get(&meta.field_layout));
         let Some(layout) = layout.filter(|_| settings.ParamEditor_Field_List_Enable_Field_Layouts) else {
-            return columns(&order).into_iter().map(|item| item.into_item(0)).collect();
+            return self.flat(shown);
         };
 
         let mode = settings.ParamEditor_Field_List_Field_Layout_Display_Type;
