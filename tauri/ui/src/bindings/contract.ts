@@ -59,7 +59,23 @@ export type ColumnKind = "Edited" | "Vanilla" | "Other" | "Compared";
 /**
  * Something beside or under a value.
  */
-export type Decoration = { "kind": "Hint", text: string, } | { "kind": "Warning", text: string, } | { "kind": "Reference", text: string, command: string | null, } | { "kind": "Menu", label: string, command: string, } | { "kind": "Custom", name: string, data: unknown, };
+export type Decoration = { "kind": "Label", text: string, 
+/**
+ * False when another field of the object says that the value isn't one of these now.
+ */
+active: boolean, } | { "kind": "Hint", text: string, tip?: string, } | { "kind": "Warning", text: string, } | { "kind": "Reference", text: string, tip?: string, 
+/**
+ * Goes there. Null when it refers to nothing that exists.
+ */
+command: string | null, 
+/**
+ * Goes there in a new view, where that can be done.
+ */
+newView?: string, } | { "kind": "Menu", label: string, tip?: string, 
+/**
+ * Null for one that only says something. It is grey.
+ */
+command: string | null, } | { "kind": "IsReference" } | { "kind": "Action", label: string, tip?: string, command: string, args: unknown, } | { "kind": "Pick", label: string, link: unknown, } | { "kind": "Search", label: string, tip?: string, link: unknown, id: number, } | { "kind": "Custom", name: string, data: unknown, };
 
 /**
  * How the history list and the undo menu call a step.

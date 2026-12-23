@@ -309,18 +309,18 @@ fn to_type(ty: &FieldType, number: f64) -> Outcome {
 /// (`MsbMassEditStep.TryParseEnum`).
 ///
 /// The C# also takes a number that is too large and cuts it off: 300 becomes 44 in a byte. Here it isn't an option. A
-/// number that has the same bits in the enum's type is one, such as -1 for the largest.
+/// number that has the same bits in the enum's type is one, such as -1 for the largest. What the field can't hold is
+/// refused here, so that the preview says it.
 fn parse_enum(ty: &EnumDesc, text: &str) -> Option<i64> {
     let text = text.trim();
     let digits = text.strip_prefix(['+', '-']).unwrap_or(text);
-    if !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()) {
-        return with_bits_of(ty.repr, text.parse().ok()?);
-    }
-    let mut value = 0;
-    for name in text.split(',') {
-        value |= ty.value_of(name.trim())?;
-    }
-    Some(value)
+    let value = if !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()) {
+        with_bits_of(ty.repr, text.parse().ok()?)?
+    } else {
+        let mut names = text.split(',');
+        names.try_fold(0, |value, name| Some(value | ty.value_of(name.trim())?))?
+    };
+    ty.accepts(value).then_some(value)
 }
 
 /// The value of an enum whose bits are those of a number of the same size.

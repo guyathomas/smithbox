@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
-use sb_contract::{DocId, Result};
+use sb_contract::{AppError, DocId, Result};
 use sb_fields::Value;
 
 use super::step::Change;
@@ -43,9 +43,10 @@ impl Meanings {
     }
 
     /// The new names for references that don't mean what they did. Those to an object that isn't in the map any more,
-    /// or is one of `except`, stay as they are.
-    pub fn lost(&self, session: &MapSession, except: &HashSet<u32>) -> Vec<Change> {
+    /// or is one of `except`, stay as they are. Fails if nothing could refer to an object any more.
+    pub fn lost(&self, session: &MapSession, except: &HashSet<u32>) -> Result<Vec<Change>> {
         let mut changes = Vec::new();
+        let mut lost = None;
         for (doc, before) in &self.maps {
             let Ok(map) = session.map(*doc) else { continue };
             let after = Targets::of(map);
@@ -72,13 +73,24 @@ impl Meanings {
                     if now == Some(target) || is_settled || map.entity(target).is_err() {
                         return;
                     }
-                    if let Some(name) = after.text_for(scope, target, &map.name_of(target)) {
-                        changes.push(Change::Set { object, path: path.to_vec().into(), value: Value::String(name) });
+                    let target = (target, map.name_of(target));
+                    match after.text_for(scope, target.0, &target.1) {
+                        Some(name) => {
+                            changes.push(Change::Set { object, path: path.to_vec().into(), value: Value::String(name) })
+                        }
+                        // One that got another class is no target for this field, and it keeps the name as in the C#
+                        None if !after.is_meant(scope, target.0, &target.1) => {}
+                        None => {
+                            lost.get_or_insert_with(|| (map.name_of(object).into_owned(), target.1.into_owned()));
+                        }
                     }
                 });
             }
         }
-        changes
+        let Some((referrer, name)) = lost else { return Ok(changes) };
+        Err(AppError::refused(format!(
+            "\"{referrer}\" couldn't find the object that it refers to by the name \"{name}\""
+        )))
     }
 
     fn targets_in(&self, map: DocId) -> Option<&Targets<u32>> {

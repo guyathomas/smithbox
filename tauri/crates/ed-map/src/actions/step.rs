@@ -258,7 +258,7 @@ impl Doing<'_> {
         let parts = AtlasParts::of(session, changes);
         self.do_all(changes)?;
         if let (Some(meanings), Some(except)) = (meanings, &follow.references) {
-            let lost = meanings.lost(self.project.parts.get()?, except);
+            let lost = meanings.lost(self.project.parts.get()?, except)?;
             self.do_all(&lost)?;
         }
         if let Some(parts) = parts {

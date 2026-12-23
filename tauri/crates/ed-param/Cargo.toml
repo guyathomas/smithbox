@@ -11,6 +11,7 @@ license.workspace = true
 unused_dependencies = "allow"
 
 [dependencies]
+base64.workspace = true
 sb-contract.workspace = true
 sb-settings.workspace = true
 sb-project.workspace = true
@@ -20,14 +21,20 @@ sb-containers.workspace = true
 sb-fields.workspace = true
 sb-io.workspace = true
 sb-params.workspace = true
+ed-text.workspace = true
 chrono.workspace = true
 fancy-regex.workspace = true
+flate2.workspace = true
 icu_collator.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
 roxmltree.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+sha2 = "0.11"
 thiserror.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
+
+[dev-dependencies]
+sb-scripts.workspace = true

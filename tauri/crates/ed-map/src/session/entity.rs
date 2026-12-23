@@ -1,3 +1,4 @@
+use std::any::Any;
 use std::sync::Arc;
 
 use sb_contract::DocId;
@@ -104,6 +105,16 @@ impl EntityData {
 
     pub fn object(object: impl MapObject) -> Self {
         Self::Object(Arc::new(object))
+    }
+
+    /// What it holds, if that is of this type: `data.downcast_ref::<Light>()`.
+    pub fn downcast_ref<T: MapObject>(&self) -> Option<&T> {
+        let held: &dyn Any = match self {
+            Self::Entry(entry) => entry.as_ref(),
+            Self::Object(object) => object.as_ref(),
+            _ => return None,
+        };
+        held.downcast_ref()
     }
 
     /// `None` when it has nothing of its own.

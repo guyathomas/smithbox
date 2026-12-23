@@ -1,0 +1,23 @@
+[package]
+name = "ed-tae"
+description = "The Time Act Editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-edit.workspace = true
+sb-containers.workspace = true
+sb-io.workspace = true
+sb-scripts.workspace = true
+sb-havok.workspace = true
+indexmap.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true

@@ -752,7 +752,7 @@ fn routes(world: &World) -> [String; 3] {
 
 /// A world with the routes, their ids, and an empty map.
 fn world_with_routes() -> (World, [u32; 3]) {
-    let world = World::new(ProjectType::ER, &[ROUTES, "Event|PatrolInfo|other"]);
+    let world = World::new(ProjectType::SDT, &[ROUTES, "Event|PatrolInfo|other"]);
     let found = world.map(0).objects()[4..7].try_into().unwrap();
     (world, found)
 }
@@ -1590,7 +1590,7 @@ struct Page {
 
 impl Page {
     fn new() -> Self {
-        let mut page = Self::with(ProjectType::ER, &[ROUTES, "Event|PatrolInfo|other"], |_| {});
+        let mut page = Self::with(ProjectType::SDT, &[ROUTES, "Event|PatrolInfo|other"], |_| {});
         page.routes = page.map(0, |map| map.objects()[4..7].try_into().unwrap());
         page
     }
@@ -1656,8 +1656,8 @@ fn objects_are_edited_by_command() {
         { "kind": "Set", "path": "ModelName", "text": ["c4000"] },
         { "kind": "Set", "path": "Position", "text": ["1", null, "-2.5"] },
     ] });
-    assert_eq!(page.run("map/object/create", create.clone()), "Add c4000_9000");
-    let created = page.id("c4000_9000");
+    assert_eq!(page.run("map/object/create", create.clone()), "Add c4000_0000");
+    let created = page.id("c4000_0000");
     let position = page.map(0, |map| map.value(created, "Position")).unwrap();
     assert_eq!(position, Value::Vector3(sb_io::Vector3 { x: 1.0, y: 0.0, z: -2.5 }));
     page.undo();
@@ -1742,7 +1742,7 @@ fn objects_are_renamed_by_command() {
         json!({ "objects": [first], "edit": { "kind": "Set", "path": "ModelName", "text": ["c1000"] }, "live": false });
     page.run("map/field/edit", model);
     page.run("map/object/rename-after-model", json!({ "objects": [first] }));
-    assert_eq!(page.map(0, |map| map.name_of(first).into_owned()), "c1000_9000");
+    assert_eq!(page.map(0, |map| map.name_of(first).into_owned()), "c1000_0000");
 }
 
 #[test]

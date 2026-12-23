@@ -8,7 +8,7 @@ use sb_fields::{FieldPath, Value};
 use sb_maps::read::MapEntry;
 
 use super::names::UsedNames;
-use crate::entities::{visit_references, Scope, Targets};
+use crate::entities::{visit_references, Rules, Scope, Targets};
 use crate::session::{EntityKind, OpenMap};
 
 /// Renames an entry with all references to it (`MsbUtils.RenameWithRefs`).
@@ -90,7 +90,7 @@ fn rename_all(entries: &mut [Arc<dyn MapEntry>], names: &HashMap<usize, String>)
 }
 
 fn targets_in(entries: &[Arc<dyn MapEntry>]) -> Targets<usize> {
-    Targets::new(entries.iter().enumerate().map(|(index, entry)| (index, entry.as_ref())))
+    Targets::new(Rules::LOOSE, entries.iter().enumerate().map(|(index, entry)| (index, entry.as_ref())))
 }
 
 fn set_all(entry: &mut Arc<dyn MapEntry>, values: Vec<(FieldPath, Value)>) -> Result<()> {

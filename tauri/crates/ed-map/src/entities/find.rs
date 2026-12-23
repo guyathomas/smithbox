@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 
 use sb_fields::Value;
-use sb_maps::read::{entity_id, MapEntry};
+use sb_maps::read::{entity_id, entity_id_u32, MapEntry};
 
 use super::fields::{find_field, own_field};
 use super::placement::Places;
@@ -43,6 +43,21 @@ impl Places<'_> {
         let used: HashSet<u8> = self.map.objects().iter().filter_map(number).collect();
         (0..=u8::MAX).map(|step| value.wrapping_add(step)).find(|number| !used.contains(number)).unwrap_or(value)
     }
+}
+
+/// The object that a link to an entity id leads to (`map/idselect/{kind}/{map}/{id}`, `MapCommandQueue`). It is the
+/// first with this id, but the kinds `enemy` and `region` prefer an enemy or a region. 0 stands for no id, and -1 of the
+/// older games is 4294967295.
+pub fn by_entity_id(map: &OpenMap, id: u32, kind: &str) -> Option<u32> {
+    let is_wanted = |object: &u32| match (kind, map.entity(*object)) {
+        ("enemy", Ok(entity)) => entity.role().is_some_and(Role::is_character),
+        ("region", Ok(entity)) => entity.kind() == EntityKind::Region,
+        _ => true,
+    };
+    let has_id = |object: &&u32| map.fields(**object).is_some_and(|fields| entity_id_u32(fields) == id);
+    let mut found = map.objects().iter().filter(has_id).filter(|_| id != 0).copied();
+    let first = found.next()?;
+    Some([first].into_iter().chain(found).find(is_wanted).unwrap_or(first))
 }
 
 /// The first enemy with an entity id, written as a decimal number. `with_groups` also finds one in a group with this

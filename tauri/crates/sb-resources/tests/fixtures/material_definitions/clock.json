@@ -1,0 +1,68 @@
+{
+  "WindPeriod": 4,
+  "Features": {
+    "": [
+      0,
+      0
+    ],
+    "Viewport_Material_Birds": [
+      0,
+      8
+    ],
+    "Viewport_Material_Emissive": [
+      0,
+      128
+    ],
+    "Viewport_Material_Fur": [
+      2048,
+      2048
+    ],
+    "Viewport_Material_Layer_Blending": [
+      16,
+      16
+    ],
+    "Viewport_Material_Magma": [
+      0,
+      64
+    ],
+    "Viewport_Material_Overlays": [
+      0,
+      32
+    ],
+    "Viewport_Material_Sway": [
+      0,
+      4
+    ],
+    "Viewport_Material_UV_Scroll": [
+      0,
+      256
+    ],
+    "Viewport_Material_Unlit": [
+      512,
+      512
+    ],
+    "Viewport_Material_Vertex_Animation": [
+      0,
+      2
+    ],
+    "Viewport_Material_Water": [
+      1024,
+      1024
+    ],
+    "Viewport_Material_Wind": [
+      0,
+      1
+    ]
+  },
+  "Winds": [
+    "0 1 0 1 2 6",
+    "45 1 0.70710677 0.70710677 2 6",
+    "90 0.5 1 -4.371139E-08 1 3",
+    "180 0 -8.742278E-08 -1 0 0",
+    "-30 2 -0.5 0.8660254 4 12",
+    "359.5 0.1 -0.008726311 0.9999619 0.2 0.6",
+    "1234.5 -1 0.4305115 -0.9025851 -2 -6",
+    "NaN 1 NaN NaN 2 6",
+    "30 Infinity 0.5 0.8660254 Infinity Infinity"
+  ]
+}

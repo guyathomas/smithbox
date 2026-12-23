@@ -72,7 +72,7 @@ registry over HTTP and Server-Sent Events on 127.0.0.1, serving `ui/dist`.
 
 **CI** in `.github/workflows/tauri.yml`: a job for the UI (check, prettier, vitest, build), and a Windows job that builds `app` in release
 mode and uploads a folder `Smithbox-Tauri`: the program and the assets it reads (`PARAM`, `Aliases`, `File Dictionaries`, `UXM Dictionaries`,
-`Localization`, `Themes`, `Fonts`). That download is how the maintainer runs it. The Linux job installs WebKitGTK before it lints the
+`Localization`, `Themes`, `Fonts`, `Game Link`, `Character Reloader`). That download is how the maintainer runs it. The Linux job installs WebKitGTK before it lints the
 workspace; the macOS check leaves out `app`.
 
 **Done when** one query, edit, task and app command of a test module go from a Svelte test component through the mock and through
@@ -226,7 +226,7 @@ open_doc(DocKey::new("param", "NpcParam"), UnsavedRule::{Differs, AnyEdit}) -> R
 mark_unsaved(doc), update_unsaved(), check_version(doc, version), is_saving()
 project.documents() -> &Documents                // find(&key), key(doc), version(doc), is_open(doc), is_unsaved(doc), unsaved(editor), of(editor)
 pub struct IdMap;                                // id <-> own index (§4.6); IdBlocks<T>: which document a block of ids belongs to
-Compound::new(description, actions); .undone_forward()        // the viewport's
+Compound::new(description, actions); .actions()               // undoes the last one first
 save(&TaskContext, |project| -> Result<Vec<PendingFile>>) -> Result<SaveReport>     // §6, steps 1 to 3
 PendingFile::new(name, docs, paths, |files: &SaveFiles| ..), ::bytes(name, docs, path, data), ::failed(name, docs, error); .on_saved(|project| ..)
 wait_for_saves(&TaskContext); recover(&host, Vec<Crashed { id, name }>) -> Vec<String>; is_recovering()

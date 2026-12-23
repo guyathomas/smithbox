@@ -183,7 +183,8 @@ impl ListSource for EntityList {
             args.kinds.as_ref().is_none_or(|kinds| kind.is_ok_and(|kind| kinds.contains(&kind)))
         };
         let rows = map.objects().iter().copied().filter(is_shown).collect();
-        let docs = [map.id()].into_iter().chain(map.files().iter().map(|file| file.doc)).collect();
+        let files = map.files().iter().map(|file| file.doc);
+        let docs = [map.id()].into_iter().chain(files).chain(Places::of(project, map).docs(project)).collect();
         Ok(ListContent { rows, docs })
     }
 

@@ -218,7 +218,8 @@ impl OpenMap {
     }
 
     /// Something that takes long to work out from the objects, such as who refers to whom. It is made again after a change
-    /// to any object, when somebody asks for it. There is one of each type.
+    /// to any object, when somebody asks for it. There is one of each type, so `T` has to be a type that nobody else uses
+    /// for something else: not a plain `HashMap`.
     pub fn derived<T: Any + Send + Sync>(&self, make: impl FnOnce(&Self) -> T) -> Arc<T> {
         let known = self.derived.0.lock().get(&TypeId::of::<T>()).cloned();
         let known = known.filter(|known| known.changes == self.changes);
@@ -234,6 +235,11 @@ impl OpenMap {
     /// The files beside the MSB, in the order they were opened.
     pub fn files(&self) -> &[OpenFile] {
         &self.files
+    }
+
+    /// The documents of its MSB and of the files beside it.
+    pub fn docs(&self) -> impl Iterator<Item = DocId> + '_ {
+        [self.id].into_iter().chain(self.files.iter().map(|file| file.doc))
     }
 
     /// The object that parts, regions, events and nodes are under.

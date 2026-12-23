@@ -181,7 +181,7 @@ pub fn choices(options: &ParamEnum, language: &str) -> Vec<Choice> {
     options.options.iter().map(choice).collect()
 }
 
-fn comparable(value: &Value) -> sb_fields::Value {
+pub(crate) fn comparable(value: &Value) -> sb_fields::Value {
     use sb_fields::Value as To;
     match value {
         Value::I8(v) => To::I8(*v),

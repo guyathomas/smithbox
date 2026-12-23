@@ -175,7 +175,7 @@ impl Types {
                 ty.options.into_iter().map(|(name, value)| EnumOption { name: name.into(), value }).collect();
             options.sort_by_key(|option| option.value);
             let name = format!("Smithbox.Test+{}", ty.name).into();
-            FieldType::Enum(EnumRef::Shared(Arc::new(EnumDesc { name, repr, options: options.into() })))
+            FieldType::Enum(EnumRef::Shared(Arc::new(EnumDesc { name, repr, options: options.into(), closed: false })))
         };
         let types = simple.into_iter().chain(enums.into_iter().map(of_enum));
         Self(types.map(|ty| (type_name(&ty).to_owned(), ty)).collect())
@@ -388,6 +388,32 @@ fn steps_give_what_they_give_in_csharp() {
         }
     }
     check.finish(4_000);
+}
+
+/// Some enums of other files only have their named values. The preview refuses what the write would.
+#[test]
+fn an_enum_that_only_has_named_values_takes_no_others() {
+    let option = |name: &'static str, value| EnumOption { name: name.into(), value };
+    let options = vec![option("Grapple", 1), option("Hang", 2), option("Hug", 4)];
+    let desc = EnumDesc { name: "Test+Edge".into(), repr: EnumRepr::U8, options: options.into(), closed: true };
+    let open = EnumDesc { closed: false, ..desc.clone() };
+    let set = |desc: &EnumDesc, text: &str| {
+        let ty = EnumRef::Shared(Arc::new(desc.clone()));
+        let old = EnumValue { ty: ty.clone(), value: 1 }.into();
+        let new = step("", Operator::Set, text).apply(&FieldType::Enum(ty), &old, &mut Random::with_seed(0));
+        new.map(|value| value.as_integer().unwrap()).ok()
+    };
+    for (text, in_open, in_closed) in [
+        ("hug", Some(4), Some(4)),
+        ("2", Some(2), Some(2)),
+        ("3", Some(3), None),
+        ("Grapple, Hang", Some(3), None),
+        ("hug, Hug", Some(4), Some(4)),
+        ("-1", Some(255), None),
+        ("300", None, None),
+    ] {
+        assert_eq!((set(&open, text), set(&desc, text)), (in_open, in_closed), "{text}");
+    }
 }
 
 // ---- Fields ----

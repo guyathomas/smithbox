@@ -52,6 +52,8 @@ async function setup(change: Partial<FieldsPanel> = {}, view = 0) {
     'param/fields/pin': () => null,
     'param/fields/reset': () => null,
     'param/fields/compare': () => null,
+    'param/references/graph': () => null,
+    'param/references/distribution': ({ field }) => ({ field, values: [], version: 1, docs: [7] }),
     'settings/get': () => settings,
     'settings/set': ({ values }) => {
       Object.assign(settings, values)
@@ -60,6 +62,7 @@ async function setup(change: Partial<FieldsPanel> = {}, view = 0) {
     },
   })
   const changed = () => mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view, change: 'Filter' })
+  fake.changed(mock)
   const page = await render(Panel, { view })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
   return {
@@ -154,6 +157,44 @@ test('the menu of a field', async () => {
   await vi.waitFor(() => expect(sent('param/fields/reset')).toEqual([{ view: 0, param, path: 'weight' }]))
   await open('weight', 'Comparison_Header', 'Set_Compare_Field')
   await vi.waitFor(() => expect(sent('param/fields/compare')).toEqual([{ view: 0, param, path: 'weight' }]))
+})
+
+test('how often each value is there', async () => {
+  const { page, sent, mock } = await setup()
+  const header = page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_Value_Header' })
+  const open = async (field = 'weight') => {
+    await page.getByRole('rowheader', { name: field, exact: true }).click({ button: 'right' })
+    await header.click()
+  }
+  const reset = page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_Action_Reset_to_Vanilla_Count' })
+  const item = page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_Action_View_Value_Distribution' })
+  await open()
+  await item.click()
+  await expect.element(page.getByRole('dialog')).toBeVisible()
+  expect(sent('param/references/distribution')).toEqual([{ view: 0, field: 'weight' }])
+  await userEvent.keyboard('{Escape}')
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+
+  // Also of the names and IDs, which can't be reset
+  await open('ID')
+  expect(reset.query()).toBeNull()
+  await item.click()
+  await vi.waitFor(() => expect(sent('param/references/distribution')).toContainEqual({ view: 0, field: 'ID' }))
+  await expect.element(page.getByRole('dialog')).toBeVisible()
+  await userEvent.keyboard('{Escape}')
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+
+  const key = 'ParamEditor_Field_Context_Display_Field_Value_Distribution'
+  mock.use({ 'settings/get': () => ({ [key]: false }) })
+  mock.emit({ kind: 'settings-changed', keys: [key] })
+  await vi.waitFor(async () => {
+    await open()
+    expect(item.query()).toBeNull()
+  })
+  await userEvent.keyboard('{Escape}{Escape}')
+  await page.getByRole('rowheader', { name: 'ID', exact: true }).click({ button: 'right' })
+  await expect.element(page.getByRole('menuitem').first()).toBeVisible()
+  expect(header.query()).toBeNull()
 })
 
 test('a stay param has its own search and no pins', async () => {

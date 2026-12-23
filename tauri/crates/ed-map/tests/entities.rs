@@ -1,6 +1,6 @@
 //! What is known about the objects of a map. `parity-app/Generators/MapEntities.cs` makes the fixtures with the C#.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fmt::Write;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -8,6 +8,7 @@ use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
 use std::time::Instant;
 
+use ed_map::actions;
 use ed_map::entities::{self, *};
 use ed_map::session::*;
 use ed_param::bank::{ParamBanks, ParamEditor};
@@ -19,7 +20,7 @@ use sb_fields::{Field, FieldType, ObjectValue, TypeDesc, Value};
 use sb_io::{Matrix4x4, Quaternion, Vector3};
 use sb_mapfiles::{aip, btpb, fvb, mpw, msld};
 use sb_maps::read::{EntityIdField, MapFile, MapInfo, MapObject};
-use sb_msb::{MsbParam, Shape};
+use sb_msb::{Msb, MsbParam, Shape};
 use sb_nav::nva;
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{english, VfsPath};
@@ -144,8 +145,8 @@ fn child(kind: EntityKind, object: impl MapObject) -> NewEntity {
 
 /// Opens a file beside the MSB and gives its node.
 fn add_file(project: &mut Project, kind: FileKind, node: NewNode) -> u32 {
-    let id = map(project).id();
-    let path = VfsPath::new(&format!("/map/{kind:?}")).unwrap();
+    let (id, number) = (map(project).id(), map(project).files().len());
+    let path = VfsPath::new(&format!("/map/{number}.{kind:?}")).unwrap();
     MapSession::open_file(project, id, NewFile { kind, path, node: Some(node) }).unwrap();
     map(project).files().last().unwrap().node.unwrap()
 }
@@ -687,6 +688,35 @@ fn ids_find_the_objects_that_csharp_finds() {
     }
 }
 
+#[test]
+fn a_link_to_an_entity_id_prefers_its_kind() {
+    let entries = [
+        ("Part", "Asset", "a"),
+        ("Part", "DummyEnemy", "b"),
+        ("Part", "Enemy", "c"),
+        ("Part", "Asset", "d"),
+        ("Region", "Other", "e"),
+    ];
+    // Nightreign has the id inside another field
+    for game in [ProjectType::ER, ProjectType::NR] {
+        let (mut project, objects) = small_map(game, &entries);
+        let [asset, dummy, enemy, other, region] = objects[..] else { panic!() };
+        for (object, id) in [(asset, 5), (dummy, 5), (enemy, 5), (other, 6), (region, 5)] {
+            let path =
+                EntityIdField::of(&map(&project).fields(object).unwrap().object_type()).unwrap().path().to_string();
+            set(&mut project, object, &path, id);
+        }
+        let find = |id, kind| by_entity_id(map(&project), id, kind);
+        assert_eq!(["enemy", "region", "asset"].map(|kind| find(5, kind)), [dummy, region, asset].map(Some));
+        assert_eq!(["enemy", "region"].map(|kind| find(6, kind)), [Some(other); 2]);
+        assert_eq!(find(7, "asset"), None);
+    }
+    let (mut project, objects) = small_map(ProjectType::DS3, &entries[1..3]);
+    set(&mut project, objects[0], "EntityID", 0);
+    set(&mut project, objects[1], "EntityID", -1);
+    assert_eq!([u32::MAX, 0].map(|id| by_entity_id(map(&project), id, "enemy")), [Some(objects[1]), None]);
+}
+
 // What objects are called
 
 /// A project in a folder of its own, with params.
@@ -873,6 +903,9 @@ fn a_human_has_the_name_of_the_text() {
             let name = |map: &str, object: &str| names.name(project, map, object);
             assert_eq!(name(MAP, "c0000_9000").as_deref(), Some(expected));
             assert_eq!((name(MAP, "c0000_9001"), name("m10_00_00_00", "c0000_9000")), (None, None));
+            // Not that of the first object without a name
+            set(project, enemy, "Name", "");
+            assert_eq!(names.name(project, MAP, ""), None);
 
             project
                 .shared
@@ -894,11 +927,23 @@ fn objects_without_a_name_have_something_else_to_show() {
     let expected = ["light", "Entry 1", "light", "Entry 0", "Entry 1", "Entry 0", "Entry 1", "fog"];
     assert_eq!(shown[..8], expected);
     assert_eq!(shown[8..14], limits);
-    assert_eq!(shown[14..], ["atlas", "Entry 1", "probes", "m24_01_00_00.nva", "Entry 0", "Entry 1", "Entry 2"]);
+    // Each type has its own numbers
+    assert_eq!(shown[14..], ["atlas", "Entry 1", "probes", "m24_01_00_00.nva", "Entry 0", "Entry 1", "Entry 0"]);
     assert_eq!(places.name(map.objects()[1]), "");
     let types: Vec<_> = map.objects().iter().map(|id| map.type_name(*id).unwrap()).collect();
     assert_eq!(types[..3], ["Light"; 3]);
     assert_eq!(types[17..], ["NVA", "Navmesh", "Navmesh", "LevelConnector"]);
+
+    // Lights are counted in each file, others in all of the map. A C# number is negative before its zeros
+    let area = map.objects()[8];
+    let light = || child(EntityKind::Light, Light::default());
+    add_objects(&mut project, FileKind::BTL, vec![light(), light()]);
+    add_objects(&mut project, FileKind::AIP, vec![child(EntityKind::AutoInvadePoint, aip::AutoInvadePoint::default())]);
+    set(&mut project, area, "CollisionNumber", -5);
+    let map = self::map(&project);
+    let shown = |id: &u32| Places::new(map, None).shown_name(*id);
+    assert_eq!(map.objects()[21..].iter().map(shown).collect::<Vec<_>>(), ["Entry 0", "Entry 1", "Entry 2"]);
+    assert_eq!(shown(&area), "h-000005");
 }
 
 // Dark Souls II
@@ -952,7 +997,7 @@ fn rows_are_where_and_what_they_are_in_csharp() {
             };
             assert_eq!(names.map(text).to_vec(), object.values, "{context}");
         }
-        let kinds: std::collections::HashSet<_> = case.objects.iter().map(|object| &object.kind).collect();
+        let kinds: HashSet<_> = case.objects.iter().map(|object| &object.kind).collect();
         assert_eq!(kinds.len(), 5);
         // Without the params there is nothing to say
         let blind = Places::new(map(project), None);
@@ -961,6 +1006,18 @@ fn rows_are_where_and_what_they_are_in_csharp() {
         assert!(blind.transform_changes(ids[0], &Transform::default(), true).unwrap().is_empty());
         assert_eq!(map(project).type_name(ids[0]).unwrap(), "DS2Generator");
     });
+    // A list of rows is made again when one of their params changes
+    let map_doc = world.edit(|project| map(project).id());
+    let list = world.call("list/open", json!({ "source": "map/entities", "args": { "map": map_doc } })).unwrap();
+    let rows = case.objects.iter().flat_map(|object| [Some(&object.row), object.location.as_ref()]).flatten();
+    let docs: HashSet<DocId> = world.edit(|project| {
+        let banks = project.parts.get::<ParamBanks>().unwrap();
+        let doc = |row: &String| banks.primary.get(&format!("{}_{MAP}", row.split(' ').next()?)).map(|doc| doc.id);
+        rows.filter_map(doc).chain([map_doc]).collect()
+    });
+    assert_eq!(docs.len(), 7);
+    let listed: HashSet<DocId> = serde_json::from_value(list["docs"].clone()).unwrap();
+    assert_eq!(listed, docs);
 }
 
 // Cases that no fixture has
@@ -992,6 +1049,15 @@ fn uses(project: &Project, target: u32) -> Vec<String> {
     references_to(map, &[target]).iter().map(text).collect()
 }
 
+/// Renames objects, with what refers to them.
+fn rename(project: &mut Project, names: &[(u32, &str)]) -> Result<()> {
+    let names = names.iter().map(|(id, name)| (*id, (*name).to_owned())).collect();
+    if let Some(step) = actions::rename(project, names, true)? {
+        step.run(project)?;
+    }
+    Ok(())
+}
+
 #[test]
 fn references_mean_one_object() {
     let entries = [
@@ -1002,18 +1068,18 @@ fn references_mean_one_object() {
         ("Region", "Other", "outer"),
         ("Event", "PatrolInfo", "path"),
         ("Event", "PatrolInfo", "path"),
-        ("Event", "Mount", "path"),
-        ("Event", "Mount", "ride"),
+        ("Event", "Talk", "path"),
+        ("Event", "Talk", "ride"),
     ];
-    let (mut project, objects) = small_map(ProjectType::ER, &entries);
-    let [first, second, collision, inner, outer, path, other_path, mount, ride] = objects[..] else { panic!() };
+    let (mut project, objects) = small_map(ProjectType::SDT, &entries);
+    let [first, second, collision, inner, outer, path, other_path, talk, ride] = objects[..] else { panic!() };
     // The game ignores case
     set(&mut project, first, "CollisionPartName", "H000000");
     set(&mut project, first, "WalkRouteName", "path");
     set(&mut project, second, "WalkRouteName", "path {2}");
     set(&mut project, outer, "Shape", Shape::Composite { children: Default::default() }.get());
     set(&mut project, outer, "Shape.Children[3].RegionName", "inner");
-    let meant = [collision, inner, path, other_path, mount].map(|id| uses(&project, id));
+    let meant = [collision, inner, path, other_path, talk].map(|id| uses(&project, id));
     let expected = [
         vec!["0 CollisionPartName 2=H000000"],
         vec!["4 Shape.Children[3].RegionName 3=inner"],
@@ -1026,12 +1092,176 @@ fn references_mean_one_object() {
     let found = References::of(map(&project));
     assert_eq!(found.from(second), [Reference { name: "path {2}".into(), targets: vec![other_path] }]);
     // To show, all that have the name count
-    assert_eq!(found.from(first)[1].targets, [path, other_path, mount]);
+    assert_eq!(found.from(first)[1].targets, [path, other_path, talk]);
     assert_eq!((found.to(path), found.to(other_path)), (&[first][..], &[first, second][..]));
 
+    rename(&mut project, &[(collision, "h000001"), (inner, "inside")]).unwrap();
+    assert_eq!(uses(&project, collision), ["0 CollisionPartName 2=h000001"]);
+    assert_eq!(uses(&project, inner), ["4 Shape.Children[3].RegionName 3=inside"]);
+    // The one that had a number is the only one now
+    rename(&mut project, &[(path, "way")]).unwrap();
+    assert_eq!(
+        [uses(&project, path), uses(&project, other_path)],
+        [["0 WalkRouteName 5=way"], ["1 WalkRouteName 6=path"]]
+    );
     // Without an event of the kind that is meant it is any other with the name, as in the C#
     set(&mut project, first, "WalkRouteName", "ride");
     assert_eq!(uses(&project, ride), ["0 WalkRouteName 8=ride"]);
+}
+
+/// What each field means, with the places that the objects have in the saved file.
+fn meanings(map: &OpenMap) -> BTreeMap<(usize, String), usize> {
+    let kind = |id: &u32| map.entity(*id).map(|entity| (entity.kind(), entity.entry().unwrap().kind_index())).unwrap();
+    let mut objects = map.objects().to_vec();
+    objects.sort_by_key(kind);
+    let place = |id| objects.iter().position(|other| *other == id).unwrap();
+    let uses = references_from(map, map.objects());
+    uses.into_iter().map(|found| ((place(found.object), found.path.to_string()), place(found.target))).collect()
+}
+
+fn to_file(map: &OpenMap) -> MapFile {
+    let mut file = map.rest().as_ref().clone();
+    map.entries().for_each(|(.., entry)| file.add_entry(entry).unwrap());
+    file
+}
+
+/// Gives half of the fields with references a name, if the file can be saved with it.
+fn refer(project: &mut Project, dice: &mut Dice) {
+    let mut fields = Vec::new();
+    for (id, _, entry) in map(project).entries() {
+        sb_fields::walk(entry, &mut |path, field, _| {
+            let ty = field.attribute("MSBReference").and_then(|attribute| attribute.arg("ReferenceType"));
+            if ty.is_some_and(|ty| !ty.ends_with("+Model")) {
+                fields.push((id, path.to_string()));
+            }
+        });
+    }
+    for (id, path) in fields {
+        if dice.below(2) == 0 {
+            let number = if dice.below(4) == 0 { " {2}" } else { "" };
+            set(project, id, &path, format!("n{}{number}", dice.below(5)));
+            if !to_file(map(project)).missing_references().unwrap().is_empty() {
+                set(project, id, &path, Value::Null);
+            }
+        }
+    }
+}
+
+#[test]
+fn references_mean_the_same_in_the_saved_file_after_a_rename() {
+    let (mut followed, mut refused) = (0, 0);
+    // The files of The Duskbloods don't have all names
+    for name in ["DES", "DS1", "DS2S", "BB", "DS3", "SDT", "ER", "NR", "AC6"] {
+        let game = game(name);
+        for seed in 0..25 {
+            let mut dice = Dice(seed);
+            let mut file = MapFile::new(game).unwrap();
+            for number in 0..18 {
+                let index = number % 6;
+                // Some have the name of another
+                let name = format!("n{}", index % 5);
+                let list: &mut dyn MsbParam = match number / 6 {
+                    0 => file.parts_mut(),
+                    1 => file.regions_mut(),
+                    _ => file.events_mut(),
+                };
+                let kind = dice.below(list.kinds().len() as u32) as usize;
+                list.insert(index, &ObjectValue::new(list.describe_kind(kind).unwrap())).unwrap();
+                list.entry_mut(index).unwrap().set_name(name);
+            }
+            let mut project = new_project();
+            open(&mut project, MAP, file);
+            refer(&mut project, &mut dice);
+            let before = meanings(map(&project));
+            for round in 0..4 {
+                let objects = map(&project).objects().to_vec();
+                // Few names, so that others have them, also in another case or as one with a number
+                let mut one =
+                    || (objects[dice.below(18) as usize], ["a", "A", "n0", "n0 {2}", "n1"][dice.below(5) as usize]);
+                let names = [one(), one()];
+                let names = if names[0].0 == names[1].0 { &names[..1] } else { &names[..] };
+                let context = format!("{name} {seed} {round}: {names:?}");
+                let result = rename(&mut project, names);
+                followed += usize::from(result.is_ok());
+                if let Err(error) = result {
+                    assert_eq!(error.code, ErrorCode::Refused, "{context}");
+                    refused += 1;
+                }
+                assert_eq!(meanings(map(&project)), before, "{context}");
+                let mut saved = new_project();
+                let data = to_file(map(&project)).to_bytes().unwrap_or_else(|error| panic!("{context}: {error:?}"));
+                open(&mut saved, MAP, MapFile::read(game, &data, &ReadOptions::default()).unwrap());
+                assert_eq!(meanings(map(&saved)), before, "{context}");
+            }
+        }
+    }
+    assert!(followed > 500 && refused > 20, "{followed} {refused}");
+}
+
+#[test]
+fn a_name_that_several_have_means_what_it_does_in_the_saved_file() {
+    // Those of one kind are saved together, in the order of the kinds
+    let entries =
+        [("Part", "Asset", "a"), ("Part", "MapPiece", "a"), ("Part", "Enemy", "e"), ("Part", "MapPiece", "a")];
+    let (mut project, objects) = small_map(ProjectType::ER, &entries);
+    set(&mut project, objects[2], "CollisionPartName", "a");
+    assert_eq!(references_from(map(&project), &objects)[0].target, objects[1]);
+    // Dark Souls II means the last, and only with the exact name
+    let entries = [
+        ("Part", "Collision", "a"),
+        ("Part", "Collision", "a"),
+        ("Part", "Collision", "A"),
+        ("Part", "ConnectCollision", "c"),
+    ];
+    let (mut project, objects) = small_map(ProjectType::DS2S, &entries);
+    set(&mut project, objects[3], "CollisionName", "a");
+    assert_eq!(references_from(map(&project), &objects)[0].target, objects[1]);
+    rename(&mut project, &[(objects[0], "b")]).unwrap();
+    assert_eq!(uses(&project, objects[1]), ["3 CollisionName 1=a"]);
+    assert_eq!(rename(&mut project, &[(objects[2], "a")]).unwrap_err().code, ErrorCode::Refused);
+    rename(&mut project, &[(objects[1], "A")]).unwrap_err();
+    rename(&mut project, &[(objects[1], "B")]).unwrap();
+    assert_eq!(uses(&project, objects[1]), ["3 CollisionName 1=B"]);
+}
+
+#[test]
+fn a_reference_that_nothing_could_keep_is_refused() {
+    let entries = [
+        ("Part", "Collision", "h1"),
+        ("Part", "Enemy", "c0000"),
+        ("Event", "PatrolInfo", "path"),
+        ("Event", "PatrolInfo", "path"),
+        ("Event", "PatrolInfo", "way"),
+    ];
+    let (mut project, objects) = small_map(ProjectType::DS3, &entries);
+    let [collision, enemy, path, other_path, way] = objects[..] else { panic!() };
+    set(&mut project, enemy, "CollisionName", "h1");
+    set(&mut project, enemy, "WalkRouteName", "path {2}");
+    let refused = |project: &mut Project, id: u32, new: &str, name: &str| {
+        let before = map(project).name_of(id).into_owned();
+        let error = rename(project, &[(id, new)]).unwrap_err();
+        assert_eq!(error.code, ErrorCode::Refused);
+        assert!(error.message.contains("c0000") && error.message.contains(name), "{}", error.message);
+        assert_eq!(map(project).name_of(id), before);
+    };
+    // Parts have no numbers, and need a name
+    refused(&mut project, collision, "", "\"\"");
+    // The number of the second would be the name of the third
+    refused(&mut project, way, "path {2}", "path");
+    assert_eq!(uses(&project, other_path), ["1 WalkRouteName 3=path {2}"]);
+    // An event without a name still has a number
+    rename(&mut project, &[(other_path, "")]).unwrap();
+    assert_eq!(uses(&project, other_path), ["1 WalkRouteName 3= {1}"]);
+    assert!(uses(&project, path).is_empty());
+
+    // The events of newer games have no numbers, so only the first with a name can be meant
+    let entries = [("Part", "Enemy", "c0000"), ("Event", "PatrolInfo", "path"), ("Event", "PatrolInfo", "path")];
+    let (mut project, objects) = small_map(ProjectType::ER, &entries);
+    set(&mut project, objects[0], "WalkRouteName", "path");
+    let step = actions::reorder(&project, &objects[2..], actions::Direction::Up).unwrap().unwrap();
+    assert_eq!(step.run(&mut project).unwrap_err().code, ErrorCode::Refused);
+    assert_eq!(map(&project).objects(), objects);
+    assert_eq!(uses(&project, objects[1]), ["0 WalkRouteName 1=path"]);
 }
 
 #[test]
@@ -1122,6 +1352,18 @@ fn an_event_with_another_rotation() {
     let places = Places::new(map(&project), None);
     assert_eq!(places.local_transform(objects[0]).unwrap(), Transform::default());
     assert!(places.transform_changes(objects[0], &Transform::default(), true).unwrap().is_empty());
+}
+
+#[test]
+fn a_parent_that_hardly_moves_changes_nothing() {
+    let (project, objects) = small_map(ProjectType::ER, &[("Part", "Asset", "AEG1")]);
+    let places = Places::new(map(&project), None);
+    let moved = |by: f32| {
+        let new = Matrix4x4::from_translation(Vector3::new(by, 0.0, 0.0));
+        places.stay_in_world(objects[0], &Matrix4x4::IDENTITY, &new).unwrap().pop().map(|change| change.value)
+    };
+    assert_eq!(moved(0.000_09), None);
+    assert_eq!(moved(0.000_11), Some(Vector3::new(-0.000_11, 0.0, 0.0).into()));
 }
 
 #[test]
@@ -1245,7 +1487,12 @@ fn the_page_gets_objects_and_their_references() {
     assert_eq!(count(json!({ "map": doc, "kinds": [] })), 0);
     assert!(list(json!({ "map": 9_999_999 })).is_err() && list(json!({})).is_err());
     let parts = list(json!({ "map": doc, "kinds": ["Part"] })).unwrap();
-    assert_eq!(parts["docs"], json!([doc]));
+    // Names and aliases come from these params
+    let params = world.edit(|project| {
+        let banks = project.parts.get::<ParamBanks>().unwrap();
+        ["NpcParam", "ItemLotParam_map"].map(|name| banks.primary.get(name).unwrap().id)
+    });
+    assert_eq!(parts["docs"], json!([doc, params[0], params[1]]));
 
     let window = || world.call("list/window", json!({ "list": parts["list"], "first": 0, "count": 100 })).unwrap();
     let row = |rows: &Json, id: u32| rows.as_array().unwrap().iter().find(|row| row["id"] == id).unwrap().clone();

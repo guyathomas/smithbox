@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use ed_param::bank::{ParamBanks, ParamDoc};
 use sb_contract::services::{EntityNames, TextLookup};
-use sb_contract::{Project, ProjectType};
+use sb_contract::{DocId, Project, ProjectType};
 use sb_fields::{Object, Value};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::{AliasType, ProjectModel};
@@ -42,8 +42,8 @@ impl Places<'_> {
             return name.into_owned();
         }
         self.stand_in(id).unwrap_or_else(|| {
-            let numbers = self.map.derived(numbers);
-            format!("Entry {}", numbers.get(&id).copied().unwrap_or_default())
+            let numbers = self.map.derived(Numbers::new);
+            format!("Entry {}", numbers.0.get(&id).copied().unwrap_or_default())
         })
     }
 
@@ -52,7 +52,11 @@ impl Places<'_> {
         let read = |name| value_of(self.map.fields(id)?, name);
         match entity.kind() {
             // An area has the number of the collision it was made from
-            EntityKind::MapLimitArea => Some(format!("h{:06}", integer(read("CollisionNumber")?)?)),
+            EntityKind::MapLimitArea => {
+                let number = integer(read("CollisionNumber")?)?;
+                let sign = if number < 0 { "-" } else { "" };
+                Some(format!("h{sign}{:06}", number.unsigned_abs()))
+            }
             EntityKind::MapLimitEdge => Some(format!("Edge {}", self.map.child_index(id).ok()?)),
             EntityKind::LightAtlas => match read("PartName")? {
                 Value::String(name) if !name.is_empty() => Some(name),
@@ -117,13 +121,26 @@ impl Places<'_> {
         let lot = value_of(treasure, "ItemLotID").or_else(|| value_of(treasure, "ItemLot1"));
         // The first of several in Demon's Souls and Dark Souls
         let lot = lot.or_else(|| value_of(treasure, "ItemLots")?.item(0));
-        let game = project.parts.get::<ProjectModel>().ok()?.descriptor.project_type;
-        let param = match game {
-            ProjectType::ER | ProjectType::NR | ProjectType::DB_NT | ProjectType::DB => "ItemLotParam_map",
-            _ => "ItemLotParam",
-        };
-        let (lots, index) = row(self.params?, param, integer(lot?)?)?;
+        let (lots, index) = row(self.params?, lot_param(project)?, integer(lot?)?)?;
         some(lots.param().rows().get(index)?.name.as_deref()?)
+    }
+
+    /// The params that names and aliases come from, for a list to be made again when one changes.
+    pub(super) fn docs(&self, project: &Project) -> Vec<DocId> {
+        let Some(params) = self.params else { return Vec::new() };
+        let named = [Some("NpcParam"), lot_param(project)].into_iter().flatten();
+        let mut docs: Vec<_> = named.filter_map(|name| Some(params.primary.get(name)?.id)).collect();
+        for id in self.map.objects() {
+            let Ok(EntityData::Rows { row, location }) = self.map.entity(*id).map(|entity| entity.data()) else {
+                continue;
+            };
+            for doc in [Some(*row), *location].into_iter().flatten().filter_map(|row| params.doc_of(row)) {
+                if !docs.contains(&doc) {
+                    docs.push(doc);
+                }
+            }
+        }
+        docs
     }
 
     /// Which parts of its model an enemy shows (`GetModelMasks`), by its row in the param of NPCs. `None` when the game
@@ -143,20 +160,27 @@ impl Places<'_> {
     }
 }
 
-/// The objects without a name, by their number among those of their type.
-fn numbers(map: &OpenMap) -> HashMap<u32, usize> {
-    let mut counts = HashMap::new();
-    let mut numbers = HashMap::new();
-    for id in map.objects() {
-        let Ok(entity) = map.entity(*id) else { continue };
-        let kind = entity.entry().map(|entry| entry.kind_index());
-        let count = counts.entry((entity.kind(), kind, entity.parent())).or_insert(0);
-        if map.name_of(*id).is_empty() {
-            numbers.insert(*id, *count);
+/// The numbers of the objects without a name, as the lists count them: from 0 for each type, and for lights in each
+/// file.
+struct Numbers(HashMap<u32, usize>);
+
+impl Numbers {
+    fn new(map: &OpenMap) -> Self {
+        use EntityKind::{Light, LightAtlas, LightProbeVolume};
+        let mut counts = HashMap::new();
+        let mut numbers = HashMap::new();
+        for id in map.objects() {
+            let Ok(entity) = map.entity(*id) else { continue };
+            let ty = map.fields(*id).map(|object| object.object_type().name.clone());
+            let file = entity.parent().filter(|_| matches!(entity.kind(), Light | LightAtlas | LightProbeVolume));
+            let count = counts.entry((entity.kind(), ty, file)).or_insert(0);
+            if map.name_of(*id).is_empty() {
+                numbers.insert(*id, *count);
+            }
+            *count += 1;
         }
-        *count += 1;
+        Self(numbers)
     }
-    numbers
 }
 
 fn is_shown(role: Role, settings: &MapEditorSettings) -> bool {
@@ -179,6 +203,14 @@ fn integer(value: Value) -> Option<i32> {
 
 fn some(text: &str) -> Option<String> {
     (!text.is_empty()).then(|| text.to_owned())
+}
+
+/// The param with what treasures hold.
+fn lot_param(project: &Project) -> Option<&'static str> {
+    Some(match project.parts.get::<ProjectModel>().ok()?.descriptor.project_type {
+        ProjectType::ER | ProjectType::NR | ProjectType::DB_NT | ProjectType::DB => "ItemLotParam_map",
+        _ => "ItemLotParam",
+    })
 }
 
 /// The first row with an ID.
@@ -206,13 +238,13 @@ impl EntityNames for Aliases {
     }
 }
 
-/// The parts and events with a name. They can be of several lists.
+/// The entries by their name. Those of several lists can have the same.
 struct ByName(HashMap<String, Vec<u32>>);
 
 impl ByName {
     fn new(map: &OpenMap) -> Self {
         let mut names: HashMap<_, Vec<_>> = HashMap::new();
-        for (id, _, entry) in map.entries() {
+        for (id, _, entry) in map.entries().filter(|(.., entry)| !entry.name().is_empty()) {
             names.entry(entry.name().to_owned()).or_default().push(id);
         }
         Self(names)

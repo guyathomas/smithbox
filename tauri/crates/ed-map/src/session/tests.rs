@@ -9,6 +9,7 @@ use sb_maps::read::{MapFile, MapInfo};
 use sb_msb::{er, Entry, MsbParam};
 use sb_project::vfs::VfsPath;
 
+use super::snapshot::Contents;
 use super::*;
 
 fn path(text: &str) -> VfsPath {
@@ -131,6 +132,19 @@ fn fields_and_what_a_copy_shares() {
 }
 
 #[test]
+fn what_an_object_holds_has_its_own_type() {
+    let node = Node { name: "node".into(), ..Node::default() };
+    let data = EntityData::object(node.clone());
+    assert_eq!(data.downcast_ref::<Node>(), Some(&node));
+    let (mut project, id) = project();
+    let map = session(&mut project).map(id).unwrap();
+    let part = map.entity(map.objects()[0]).unwrap().data();
+    assert!(part.downcast_ref::<er::parts::Part>().is_some() && part.downcast_ref::<Node>().is_none());
+    assert!(data.downcast_ref::<er::parts::Part>().is_none());
+    assert!(EntityData::File("m10".into()).downcast_ref::<Node>().is_none());
+}
+
+#[test]
 fn only_entries_of_the_same_list_and_game_fit() {
     let (mut project, id) = project();
     let session = session(&mut project);
@@ -194,6 +208,7 @@ fn a_file_beside_the_msb_is_a_document_of_its_own() {
     assert_eq!(map.objects().len(), 7);
     assert_eq!(map.doc_of(light), Ok(doc));
     assert_eq!(map.changes_of(&[light, map.objects()[0]]).unwrap().docs, [doc, id]);
+    assert_eq!(map.docs().collect::<Vec<_>>(), [id, doc]);
     let node = map.files()[0].node.unwrap();
     assert_eq!((map.entity(node).unwrap().parent(), map.below(node).len()), (Some(map.offset()), 3));
     assert_eq!((map.name_of(node), map.name_of(light)), ("m10_00_00_00_0000".into(), "inside".into()));
@@ -243,7 +258,65 @@ fn views_keep_what_is_selected_until_it_is_gone() {
     MapViews::deselect(&mut project, &[objects[2]]);
     assert_eq!((selected(&project, 0), selected(&project, second)), (vec![objects[1]], vec![objects[0]]));
 
+    assert!(project.parts.get::<MapViews>().unwrap().check_close(0).is_ok());
     MapViews::close(&mut project, second).unwrap();
     assert_eq!(project.parts.get::<MapViews>().unwrap().active(), 0);
+    let last = project.parts.get::<MapViews>().unwrap().check_close(0);
+    assert_eq!(last.unwrap_err().code, ErrorCode::Refused);
     assert_eq!(MapViews::close(&mut project, 0).unwrap_err().code, ErrorCode::Refused);
+}
+
+/// The maps of `sb-maps`, one of every format.
+fn every_format() -> impl Iterator<Item = (&'static str, MapFile)> {
+    use sb_contract::ProjectType::{AC6, BB, DB_NT, DES, DS1, DS2S, DS3, ER, NR, SDT};
+    let formats = [
+        ("des", DES),
+        ("ds1", DS1),
+        ("ds2s", DS2S),
+        ("bb", BB),
+        ("ds3", DS3),
+        ("sdt", SDT),
+        ("er", ER),
+        ("nr", NR),
+        ("ac6", AC6),
+        ("db_nt", DB_NT),
+    ];
+    formats.into_iter().map(|(name, game)| {
+        let file = format!("{}/../sb-maps/tests/fixtures/read/{name}_original.msb.dcx", env!("CARGO_MANIFEST_DIR"));
+        (name, MapFile::read(game, &std::fs::read(file).unwrap(), &Default::default()).unwrap())
+    })
+}
+
+#[test]
+fn a_map_can_be_read_whatever_name_is_missing() {
+    for (format, file) in every_format() {
+        let mut project = Project::new(ProjectId(1), Shared::default());
+        project.parts.insert(MapSession::default());
+        let info = MapInfo { name: "m24_01_00_00".into(), alias: String::new(), path: path("/map/m24_01_00_00.msb") };
+        let id = MapSession::open(&mut project, info, 0, file, Node::default()).unwrap();
+        let session = session(&mut project);
+        let mut names = Vec::new();
+        for (object, _, entry) in session.map(id).unwrap().entries() {
+            sb_fields::walk(entry, &mut |path, _, value| {
+                if value.as_str().is_some() && path.to_string() != "Name" {
+                    names.push((object, path.clone()));
+                }
+            });
+        }
+        let mut fields = std::collections::BTreeSet::new();
+        for (object, field) in names {
+            let old = session.edit(id).unwrap().set(object, &field, "gone".into()).unwrap();
+            let contents = Contents::new(session.map(id).unwrap());
+            if contents.to_file().unwrap().to_bytes().is_err() {
+                let bytes = contents.to_readable_bytes().unwrap_or_else(|error| panic!("{format} {field}: {error}"));
+                // As if the field had nothing
+                session.edit(id).unwrap().set(object, &field, Value::Null).unwrap();
+                let empty = Contents::new(session.map(id).unwrap()).to_file().unwrap().to_bytes().unwrap();
+                assert!(bytes == empty, "{format} {field}");
+                fields.insert(field.to_string());
+            }
+            session.edit(id).unwrap().set(object, &field, old).unwrap();
+        }
+        assert!(fields.contains("ModelName") && fields.len() > 2, "{format}: {fields:?}");
+    }
 }
