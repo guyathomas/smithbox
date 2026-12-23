@@ -1,0 +1,141 @@
+{
+  "Names": {
+    "Dummy": 0,
+    "Cobblestone": 1,
+    "Stone": 2,
+    "Soil": 3,
+    "Wood": 4,
+    "Grassland": 5,
+    "Gravel": 6,
+    "Missing": 7,
+    "Trees": 8,
+    "Swamp": 9,
+    "Nest": 10,
+    "Iron": 11,
+    "Flesh": 12,
+    "Sand": 13,
+    "Bones": 14,
+    "Ash": 15,
+    "RoofTiles": 16,
+    "Cloth": 17,
+    "FallenLeaves": 18,
+    "Bell": 19,
+    "WaterPuddle": 20,
+    "WaterAnkles": 21,
+    "WaterKnees": 22,
+    "PoisonSwampShallow": 23,
+    "PoisonSwampDeep": 24,
+    "PoisonSwampKnees": 25,
+    "PoisonSwampPuddle": 26,
+    "WaterWaist": 27,
+    "Carpet": 28,
+    "Without": 29,
+    "Eclipse": 30,
+    "GodGraveNet": 31
+  },
+  "Properties": {
+    "Safe1": 100,
+    "Safe2": 200,
+    "Safe3": 300,
+    "Slide1": 400,
+    "Slide2": 500
+  },
+  "Parsed": [
+    {
+      "Name": null,
+      "Id": null
+    },
+    {
+      "Name": "",
+      "Id": null
+    },
+    {
+      "Name": "hkm_",
+      "Id": null
+    },
+    {
+      "Name": "hkm_Stone",
+      "Id": 2
+    },
+    {
+      "Name": "HKM_stone",
+      "Id": 2
+    },
+    {
+      "Name": "hkm_Stone_",
+      "Id": null
+    },
+    {
+      "Name": "hkm_Stone_Safe1",
+      "Id": 102
+    },
+    {
+      "Name": "hkm_STONE_sLIDE2",
+      "Id": 502
+    },
+    {
+      "Name": "hkm_Stone_Safe4",
+      "Id": null
+    },
+    {
+      "Name": "hkm_Stone_Safe1_Slide1",
+      "Id": 102
+    },
+    {
+      "Name": "hkm_Without_Slide1",
+      "Id": 429
+    },
+    {
+      "Name": "hkm_Dummy",
+      "Id": 0
+    },
+    {
+      "Name": "hkm__Safe1",
+      "Id": null
+    },
+    {
+      "Name": "hkm_Stone ",
+      "Id": null
+    },
+    {
+      "Name": " hkm_Stone",
+      "Id": null
+    },
+    {
+      "Name": "hkm-Stone",
+      "Id": null
+    },
+    {
+      "Name": "hkmStone",
+      "Id": null
+    },
+    {
+      "Name": "Stone",
+      "Id": null
+    },
+    {
+      "Name": "hkm_GodGraveNet_Safe3",
+      "Id": 331
+    },
+    {
+      "Name": "hk",
+      "Id": null
+    },
+    {
+      "Name": "é",
+      "Id": null
+    },
+    {
+      "Name": "hkmé_Stone",
+      "Id": null
+    },
+    {
+      "Name": "hkm_Stoné",
+      "Id": null
+    },
+    {
+      "Name": "hkm_Stone_é",
+      "Id": null
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 mod dummy;
 pub mod edge_geom;
+mod fields;
 pub mod flver0;
 pub mod flver2;
 mod layout;
@@ -10,7 +11,7 @@ mod vertex;
 
 pub use dummy::Dummy;
 pub use layout::{BufferLayout, LayoutMember, LayoutSemantic, LayoutType};
-pub use node::{compute_bone_world_matrix, Matrix4x4, Node};
+pub use node::{compute_bone_world_matrix, Node};
 use sb_io::{Error, Reader, Result};
 pub use vertex::{Vertex, VertexColor, WriteQueue};
 

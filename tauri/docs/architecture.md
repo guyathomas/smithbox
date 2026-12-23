@@ -65,7 +65,7 @@ comes through the `OpenMaps` service.
 **Services: against the order.** When a lower crate needs something from a higher one, it uses a trait in
 `sb-contract/src/services/`, one file each. The higher crate registers the implementation at start-up. A missing service is
 normal: the feature hides itself. `service` gives the one registered last, so a test can put its own in place; `services` gives all, for
-`UsedBy`, `Thumbnails` and `FullModMerger`.
+`UsedBy`, `Thumbnails`, `FullModMerger` and `ProjectExtension`.
 
 | Trait | Gives | Implemented by | First used by |
 |---|---|---|---|
@@ -76,6 +76,7 @@ normal: the feature hides itself. `service` gives the one registered last, so a 
 | `UsedBy` | what uses a param row, file or effect. Several can register; the results are joined | each editor's core package | param-references |
 | `Thumbnails` | a small picture of a texture, icon or model | visual-texture-core, renderer-icons, renderer-preview-capture | core-file-browser |
 | `FullModMerger` | merges one file type, bytes in and bytes out. One per extension | the `-merge` packages | param-merge-full-mod |
+| `ProjectExtension` | puts a part, a document or the one hook on written files into each project that opens, before its editors load. Several can register | sb-gameread, sb-process | core-game-read-formats |
 
 A new service is the integrator's change, not a package's.
 

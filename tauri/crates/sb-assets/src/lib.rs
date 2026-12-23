@@ -5,6 +5,7 @@ mod btab;
 mod btl;
 mod enfl;
 pub mod flver;
+mod map_fields;
 pub mod matbin;
 pub mod mtd;
 pub mod tpf;
