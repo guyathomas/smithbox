@@ -325,3 +325,13 @@ test('a filter that is kept in Rust: clearing it shows the selected row', async 
   filter(1)
   await expect.element(row('row 701 name 701')).toBeVisible()
 })
+
+test('an active row that the list gets only afterwards, as after a paste, is scrolled to', async () => {
+  const { page, mock, lists, row } = await setup(names(20), { active: 1 })
+  await expect.element(row('row 0 name 0')).toBeVisible()
+  await page.rerender({ active: 901 })
+  await new Promise((resolve) => setTimeout(resolve, 30))
+  lists.rows.test = names(1000)
+  lists.changed(mock)
+  await expect.element(row('row 900 name 900')).toBeVisible()
+})
