@@ -24,6 +24,7 @@ macro_rules! enums {
             options: Cow::Borrowed(&[
                 $(EnumOption { name: Cow::Borrowed($label), value: $type::$option as i64 }),*
             ]),
+            closed: true,
         };
 
         impl Field for $type {
@@ -37,11 +38,10 @@ macro_rules! enums {
 
             fn set(&mut self, value: Value) -> Result<()> {
                 let number = Self::field_type().convert(value)?.as_integer();
-                let known = [$($type::$option),*].into_iter().find(|option| Some(*option as i128) == number);
-                *self = known.ok_or_else(|| FieldError::Mismatch {
-                    expected: $name.to_string(),
-                    value: number.map_or_else(String::new, |number| number.to_string()),
-                })?;
+                // The conversion only lets these through
+                if let Some(known) = [$($type::$option),*].into_iter().find(|option| Some(*option as i128) == number) {
+                    *self = known;
+                }
                 Ok(())
             }
         }
@@ -196,6 +196,7 @@ static ASSET_TYPE: EnumDesc = EnumDesc {
         option("GITexture", 4),
         option("Motion", 5),
     ]),
+    closed: true,
 };
 
 const fn option(name: &'static str, value: i64) -> EnumOption {

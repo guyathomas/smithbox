@@ -24,6 +24,7 @@ macro_rules! enums {
             options: Cow::Borrowed(&[
                 $(EnumOption { name: Cow::Borrowed(stringify!($option)), value: $type::$option as i64 }),*
             ]),
+            closed: true,
         };
 
         impl Field for $type {
@@ -36,13 +37,11 @@ macro_rules! enums {
             }
 
             fn set(&mut self, value: Value) -> sb_fields::Result<()> {
-                let value = Self::field_type().convert(value)?;
-                let number = value.as_integer();
-                let known = [$($type::$option),*].into_iter().find(|option| Some(*option as i128) == number);
-                *self = known.ok_or_else(|| FieldError::Mismatch {
-                    expected: $name.to_string(),
-                    value: number.map_or_else(String::new, |number| number.to_string()),
-                })?;
+                let number = Self::field_type().convert(value)?.as_integer();
+                // The conversion only lets these through
+                if let Some(known) = [$($type::$option),*].into_iter().find(|option| Some(*option as i128) == number) {
+                    *self = known;
+                }
                 Ok(())
             }
         }
@@ -72,6 +71,7 @@ static NODE_FLAGS: EnumDesc = EnumDesc {
         option("Mesh", Node::MESH as i64),
         option("Bone", Node::BONE as i64),
     ]),
+    closed: false,
 };
 
 static FACE_SET_FLAGS: EnumDesc = EnumDesc {
@@ -85,6 +85,7 @@ static FACE_SET_FLAGS: EnumDesc = EnumDesc {
         option("EdgeCompressed", FaceSet::EDGE_COMPRESSED as i64),
         option("MotionBlur", FaceSet::MOTION_BLUR as i64),
     ]),
+    closed: false,
 };
 
 const fn option(name: &'static str, value: i64) -> EnumOption {
