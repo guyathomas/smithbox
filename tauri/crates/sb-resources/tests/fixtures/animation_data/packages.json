@@ -1,0 +1,661 @@
+[
+  {
+    "Folder": "des",
+    "Game": "DES",
+    "Kind": "Character",
+    "Name": "c2040",
+    "Container": "/chr/c2040.chrbnd.dcx",
+    "Source": null,
+    "Package": {
+      "SourceModel": "c2040",
+      "Skeleton": {
+        "Name": "c1000",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a00_0000/0",
+        "a00_3000/3000",
+        "a00_3001/3001",
+        "a00_3002/3002",
+        "a99_9999/999999"
+      ],
+      "Found": "0 1 2 4 -1",
+      "Clips": [
+        {
+          "IsSpline": false,
+          "Duration": 0.13333334,
+          "FrameDuration": 0.044444446,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": null
+        },
+        null,
+        null,
+        null,
+        {
+          "IsSpline": false,
+          "Duration": 0.16,
+          "FrameDuration": 0.05333333,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": null
+        }
+      ]
+    },
+    "Log": [
+      "low: Animation a00_3000 is in an unsupported Havok version: Packfile v5 Havok-4.5.0-r1 32-bit BE files aren't supported.",
+      "high: Failed to read animation a00_3001"
+    ]
+  },
+  {
+    "Folder": "des",
+    "Game": "DES",
+    "Kind": "Character",
+    "Name": "c2049",
+    "Container": "/chr/c2049.chrbnd.dcx",
+    "Source": null,
+    "Package": {
+      "SourceModel": "c2040",
+      "Skeleton": {
+        "Name": "c1000",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a00_0000/0",
+        "a00_3000/3000",
+        "a00_3001/3001",
+        "a00_3002/3002",
+        "a99_9999/999999"
+      ],
+      "Found": "0 1 2 4 -1",
+      "Clips": [
+        {
+          "IsSpline": false,
+          "Duration": 0.13333334,
+          "FrameDuration": 0.044444446,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": null
+        },
+        null,
+        null,
+        null,
+        {
+          "IsSpline": false,
+          "Duration": 0.16,
+          "FrameDuration": 0.05333333,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": null
+        }
+      ]
+    },
+    "Log": [
+      "low: Skeleton in an unsupported Havok version: Packfile v5 Havok-4.5.0-r1 32-bit BE files aren't supported.",
+      "low: Animation a00_3000 is in an unsupported Havok version: Packfile v5 Havok-4.5.0-r1 32-bit BE files aren't supported.",
+      "high: Failed to read animation a00_3001"
+    ]
+  },
+  {
+    "Folder": "des",
+    "Game": "DES",
+    "Kind": "Character",
+    "Name": "c9990",
+    "Container": "/chr/c9990.chrbnd.dcx",
+    "Source": null,
+    "Package": null,
+    "Log": [
+      "low: Skeleton in an unsupported Havok version: Packfile v5 Havok-4.5.0-r1 32-bit BE files aren't supported."
+    ]
+  },
+  {
+    "Folder": "des",
+    "Game": "DES",
+    "Kind": "Character",
+    "Name": "c1000",
+    "Container": "/chr/c1000.chrbnd.dcx",
+    "Source": null,
+    "Package": null,
+    "Log": []
+  },
+  {
+    "Folder": "ds1",
+    "Game": "DS1",
+    "Kind": "Character",
+    "Name": "c2041",
+    "Container": "chr/c2041.chrbnd",
+    "Source": null,
+    "Package": {
+      "SourceModel": "c2000",
+      "Skeleton": {
+        "Name": "c1000",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": {
+        "Name": "own",
+        "Bones": [
+          "Pelvis/1/0.93317115 0.36321628 -0.09291375 -0.58277524 -0.44518882 -0.42336795 -0.53192055 1 1 1",
+          "Master/-1/0.38545024 -0.48481345 -0.1903218 0.18934345 0.5438401 -0.5004253 -0.6464995 1.3800973 0.7757622 0.9046364"
+        ],
+        "Slots": []
+      },
+      "Animations": [
+        "a00_3000/3000"
+      ],
+      "Found": "-1 0 -1 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": true,
+          "Duration": 0.10000001,
+          "FrameDuration": 0.033333335,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "1 0 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": null
+        }
+      ]
+    },
+    "Log": []
+  },
+  {
+    "Folder": "ds1",
+    "Game": "DS1",
+    "Kind": "Character",
+    "Name": "c2000",
+    "Container": "chr/c2000.chrbnd",
+    "Source": null,
+    "Package": {
+      "SourceModel": "c2000",
+      "Skeleton": {
+        "Name": "c1000",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a00_3000/3000"
+      ],
+      "Found": "-1 0 -1 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": true,
+          "Duration": 0.10000001,
+          "FrameDuration": 0.033333335,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "1 0 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": null
+        }
+      ]
+    },
+    "Log": []
+  },
+  {
+    "Folder": "ds1r",
+    "Game": "DS1R",
+    "Kind": "Character",
+    "Name": "c3290",
+    "Container": "/chr/c3290.chrbnd.dcx",
+    "Source": null,
+    "Package": {
+      "SourceModel": "c3290",
+      "Skeleton": {
+        "Name": "c1000",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a00_3000/3000"
+      ],
+      "Found": "-1 0 -1 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": true,
+          "Duration": 0.10000001,
+          "FrameDuration": 0.033333335,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "1 -1 0",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": null
+        }
+      ]
+    },
+    "Log": [
+      "low: Failed to read the skeleton in N:\\DATA\\chr\\c3290_a.hkx"
+    ]
+  },
+  {
+    "Folder": "ds1r",
+    "Game": "DS1R",
+    "Kind": "Character",
+    "Name": "c3291",
+    "Container": "/chr/c3291.chrbnd.dcx",
+    "Source": null,
+    "Package": null,
+    "Log": []
+  },
+  {
+    "Folder": "ds3",
+    "Game": "DS3",
+    "Kind": "Character",
+    "Name": "C2050",
+    "Container": "/chr/c2050.chrbnd.dcx",
+    "Source": null,
+    "Package": {
+      "SourceModel": "C2050",
+      "Skeleton": {
+        "Name": "c1000",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a000_000000/1000000000",
+        "a000_003000/1000003000",
+        "a000_003001/1000003001"
+      ],
+      "Found": "0 1 2 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": false,
+          "Duration": 0.13333334,
+          "FrameDuration": 0.044444446,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        },
+        {
+          "IsSpline": false,
+          "Duration": 0.16,
+          "FrameDuration": 0.05333333,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        },
+        {
+          "IsSpline": true,
+          "Duration": 0.10000001,
+          "FrameDuration": 0.033333335,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        }
+      ]
+    },
+    "Log": []
+  },
+  {
+    "Folder": "ds3",
+    "Game": "DS3",
+    "Kind": "Character",
+    "Name": "c5000",
+    "Container": "/chr/c5000.chrbnd.dcx",
+    "Source": "C5000",
+    "Package": {
+      "SourceModel": "c5000",
+      "Skeleton": {
+        "Name": "own",
+        "Bones": [
+          "Pelvis/1/0.93317115 0.36321628 -0.09291375 -0.58277524 -0.44518882 -0.42336795 -0.53192055 1 1 1",
+          "Master/-1/0.38545024 -0.48481345 -0.1903218 0.18934345 0.5438401 -0.5004253 -0.6464995 1.3800973 0.7757622 0.9046364"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a000_000000/1000000000"
+      ],
+      "Found": "0 -1 -1 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": true,
+          "Duration": 0.10000001,
+          "FrameDuration": 0.033333335,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        }
+      ]
+    },
+    "Log": []
+  },
+  {
+    "Folder": "ds3",
+    "Game": "DS3",
+    "Kind": "Character",
+    "Name": "c5000",
+    "Container": "/chr/c5000.chrbnd.dcx",
+    "Source": "c2051",
+    "Package": {
+      "SourceModel": "c2050",
+      "Skeleton": {
+        "Name": "c1000",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": {
+        "Name": "own",
+        "Bones": [
+          "Pelvis/1/0.93317115 0.36321628 -0.09291375 -0.58277524 -0.44518882 -0.42336795 -0.53192055 1 1 1",
+          "Master/-1/0.38545024 -0.48481345 -0.1903218 0.18934345 0.5438401 -0.5004253 -0.6464995 1.3800973 0.7757622 0.9046364"
+        ],
+        "Slots": []
+      },
+      "Animations": [
+        "a000_000000/1000000000",
+        "a000_003000/1000003000",
+        "a000_003001/1000003001"
+      ],
+      "Found": "0 1 2 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": false,
+          "Duration": 0.13333334,
+          "FrameDuration": 0.044444446,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        },
+        {
+          "IsSpline": false,
+          "Duration": 0.16,
+          "FrameDuration": 0.05333333,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        },
+        {
+          "IsSpline": true,
+          "Duration": 0.10000001,
+          "FrameDuration": 0.033333335,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        }
+      ]
+    },
+    "Log": []
+  },
+  {
+    "Folder": "ds3",
+    "Game": "DS3",
+    "Kind": "Asset",
+    "Name": "O000100",
+    "Container": "/asset/o000100.objbnd.dcx",
+    "Source": null,
+    "Package": {
+      "SourceModel": "O000100",
+      "Skeleton": {
+        "Name": "first",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a000_000000/1000000000"
+      ],
+      "Found": "0 -1 -1 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": false,
+          "Duration": 0.16,
+          "FrameDuration": 0.05333333,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        }
+      ]
+    },
+    "Log": []
+  },
+  {
+    "Folder": "ds3",
+    "Game": "DS3",
+    "Kind": "Asset",
+    "Name": "o000100_1",
+    "Container": "/asset/o000100.objbnd.dcx",
+    "Source": null,
+    "Package": {
+      "SourceModel": "o000100_1",
+      "Skeleton": {
+        "Name": "second",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a000_000000/1000000000"
+      ],
+      "Found": "0 -1 -1 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": false,
+          "Duration": 0.16,
+          "FrameDuration": 0.05333333,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        }
+      ]
+    },
+    "Log": []
+  },
+  {
+    "Folder": "ds3",
+    "Game": "DS3",
+    "Kind": "Asset",
+    "Name": "o000100_2",
+    "Container": "/asset/o000100.objbnd.dcx",
+    "Source": null,
+    "Package": {
+      "SourceModel": "o000100_2",
+      "Skeleton": {
+        "Name": "second",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a000_000000/1000000000"
+      ],
+      "Found": "0 -1 -1 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": false,
+          "Duration": 0.16,
+          "FrameDuration": 0.05333333,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        }
+      ]
+    },
+    "Log": []
+  },
+  {
+    "Folder": "ds3",
+    "Game": "DS3",
+    "Kind": "Asset",
+    "Name": "o000200",
+    "Container": "/asset/o000200.objbnd.dcx",
+    "Source": null,
+    "Package": null,
+    "Log": []
+  },
+  {
+    "Folder": "sdt",
+    "Game": "SDT",
+    "Kind": "Character",
+    "Name": "c0000",
+    "Container": "/chr/c0000.chrbnd.dcx",
+    "Source": null,
+    "Package": {
+      "SourceModel": "c0000",
+      "Skeleton": {
+        "Name": "c1000",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a000_003000/1000003000"
+      ],
+      "Found": "-1 0 -1 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": true,
+          "Duration": 0.10000001,
+          "FrameDuration": 0.033333335,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "0 1 -1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": null
+        }
+      ]
+    },
+    "Log": []
+  },
+  {
+    "Folder": "er",
+    "Game": "ER",
+    "Kind": "Character",
+    "Name": "c2041",
+    "Container": "/chr/c2041.chrbnd.dcx",
+    "Source": null,
+    "Package": {
+      "SourceModel": "c2000",
+      "Skeleton": {
+        "Name": "c1000",
+        "Bones": [
+          "Master/-1/-0.10914242 0.9668685 0.8774681 0.73886704 -0.6277246 -0.115045875 0.21633703 1 1 1",
+          "Pelvis/0/0.9637822 0.14997435 -0.02935648 0.7148289 -0.36148772 -0.0718983 0.59428686 1 1 1",
+          "Spine/1/-0.47803068 -0.3885988 -0.5006739 -0.28373614 0.9067095 0.25827524 0.17511573 1 1 1"
+        ],
+        "Slots": []
+      },
+      "Retarget": null,
+      "Animations": [
+        "a000_003000/1000003000",
+        "a000_003001/1000003001"
+      ],
+      "Found": "-1 0 1 -1 -1",
+      "Clips": [
+        {
+          "IsSpline": true,
+          "Duration": 0.10000001,
+          "FrameDuration": 0.033333335,
+          "FrameCount": 4,
+          "BlendMode": "Normal",
+          "BoneToTrack": "-1 0 1",
+          "SlotToFloatTrack": "",
+          "Times": "0 0.4 1 3.75 8 8.5 2.75 3 6.5 -0.75 NaN",
+          "RootMotion": 2
+        },
+        null
+      ]
+    },
+    "Log": [
+      "high: Failed to read animation a000_003001"
+    ]
+  }
+]

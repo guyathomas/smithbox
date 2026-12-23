@@ -141,7 +141,7 @@ impl Sibcam {
 
 impl Camera {
     fn read(br: &mut Reader, keys_left: &mut usize) -> Result<Self> {
-        br.read_bytes(0x18)?; // The name, the camera's index and that of the next one
+        br.read_bytes(0x14)?; // The name, the camera's index and that of the next one
         let translation = br.read_vector3()?;
         let rotation = br.read_vector3()?;
         br.read_vector3()?; // Scale

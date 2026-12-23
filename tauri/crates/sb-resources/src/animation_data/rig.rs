@@ -23,8 +23,8 @@ pub enum MeshSkin {
     RigidMesh,
 }
 
-/// What the vertex shader needs to skin a vertex. It gets these beside the bone matrices rather than in the vertices, so
-/// that models that aren't animated do without.
+/// What the vertex shader needs to skin a vertex. It gets these beside the bone matrices rather than in the vertices,
+/// so that models that aren't animated do without.
 #[repr(C)]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SkinVertex {
