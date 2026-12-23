@@ -30,9 +30,10 @@ const scene = (more: Partial<Scene> = {}): Scene => ({
   pins: [{ id: 'end', at: 80, least: 2 }],
   snapSeek: true,
   boxBy: 'touch',
+  single: false,
   gesture: undefined,
   limit: undefined,
-  can: { edit: true, seek: true, range: true, pin: true },
+  can: { pick: true, edit: true, seek: true, range: true, pin: true },
   ...more,
 })
 const one: Bar = { id: 7, row: 0, start: 10, end: 20, color: '', edit: { move: true, start: true, end: true } }
@@ -91,9 +92,45 @@ test('Ctrl toggles and starts no drag; Shift adds', () => {
   expect(play(bar({ selected: true }), { x: 150, y: 10 }, [], shift).all).toEqual([
     { say: 'click', hit: bar({ selected: true }) },
   ])
-  // In the Animation Editor it scales, so it is a press like any other
-  const scales = scene({ gesture: ({ shift }) => ({ kind: shift ? 'scale' : undefined }) })
-  expect(play(bar(), { x: 150, y: 10 }, [], shift, scales).atPress).toEqual([only(7)])
+})
+
+test('where Shift scales, as in the Animation Editor, it adds nothing', () => {
+  const using = scene({ gesture: ({ shift }) => ({ kind: shift ? 'scale' : undefined }) })
+  expect(play(bar(), { x: 150, y: 10 }, [], shift, using).atPress).toEqual([only(7)])
+  const chosen = bar({ selected: true })
+  expect(play(chosen, { x: 150, y: 10 }, [], shift, using).atEnd).toEqual([only(7), { say: 'click', hit: chosen }])
+  expect(play(track, { x: 300, y: 30 }, [], shift, using).atEnd).toEqual([
+    { say: 'pick', pick: { kind: 'none' } },
+    { say: 'click', hit: track },
+  ])
+  const box = (keys: Modifiers) => play(track, { x: 300, y: 30 }, [{ x: 200, y: 5 }], keys, using).all
+  expect(box(shift)).toMatchObject([{ pick: { kind: 'box', add: false } }])
+  expect(box(ctrl)).toMatchObject([{ pick: { kind: 'box', add: true } }])
+})
+
+test('where only one item can be selected, modifiers change nothing, and there is no box', () => {
+  const using = scene({ single: true })
+  for (const keys of [none, shift, ctrl]) {
+    for (const selected of [true, false]) {
+      const { all } = play(bar({ selected }), { x: 150, y: 10 }, [{ x: 180, y: 10 }], keys, using)
+      const drag = [
+        { say: 'drag', drag: move(3) },
+        { say: 'commit', drag: move(3) },
+      ]
+      expect(all).toEqual(selected ? drag : [only(7), ...drag])
+    }
+    expect(play(track, { x: 300, y: 30 }, [{ x: 200, y: 5 }], keys, using).all).toEqual([])
+  }
+})
+
+test('where nothing can be picked there is no box, and only what is selected can be dragged', () => {
+  const can = { pick: false, edit: true, seek: true, range: true, pin: true }
+  const using = scene({ can })
+  const [state] = press(track, { x: 300, y: 30 }, none, using)
+  expect(update(state!, { x: 200, y: 5 }, none, using)[0]!.kind).toBe('press')
+  const path = [{ x: 180, y: 10 }]
+  expect(play(bar(), { x: 150, y: 10 }, path, none, using).atEnd).toEqual([])
+  expect(play(bar({ selected: true }), { x: 150, y: 10 }, path, none, using).atEnd).toHaveLength(1)
 })
 
 test('below four pixels it is a click, and beyond them never again', () => {
@@ -185,7 +222,7 @@ test('what can’t be dragged isn’t, and a drag of it is no click', () => {
   const read = { ...one, edit: undefined }
   const { all } = play(bar({ bar: read, selected: true }), { x: 150, y: 10 }, [{ x: 200, y: 10 }])
   expect(all).toEqual([])
-  const using = scene({ can: { edit: false, seek: true, range: true, pin: true } })
+  const using = scene({ can: { pick: true, edit: false, seek: true, range: true, pin: true } })
   expect(play(bar({ selected: true }), { x: 150, y: 10 }, [{ x: 200, y: 10 }], none, using).all).toEqual([])
   expect(play(bar({ bar: read, selected: true }), { x: 150, y: 10 }, []).atEnd[0]).toEqual(only(7))
 })
@@ -218,9 +255,9 @@ test.for([
   [11, 30, 'centre', [1, 1]],
   [70, 90, 'touch', undefined],
 ] as const)('rows of a box from %d to %d by %s', ([top, bottom, boxBy, rows]) => {
-  const pick = boxed({ box: { span: { start: 1, end: 2 }, top, bottom }, keys: none }, scene({ boxBy }))
+  const pick = boxed({ box: { span: { start: 1, end: 2 }, top, bottom }, keys: none, hit: track }, scene({ boxBy }))
   expect(pick).toEqual(rows ? { kind: 'box', rows, span: { start: 1, end: 2 }, add: false } : { kind: 'none' })
-  const added = boxed({ box: { span: { start: 1, end: 2 }, top, bottom }, keys: ctrl }, scene({ boxBy }))
+  const added = boxed({ box: { span: { start: 1, end: 2 }, top, bottom }, keys: ctrl, hit: track }, scene({ boxBy }))
   if (!rows) expect(added).toBeUndefined()
 })
 
@@ -260,7 +297,7 @@ test('Shift on the ruler picks a range of whole frames, and a click clears it', 
   expect(range({ x: 206, y: -10 })).toEqual([{ say: 'range', range: { start: 21, end: 30 } }])
   expect(range()).toEqual([{ say: 'range', range: undefined }])
   expect(range({ x: 206, y: -10 }, { x: 300, y: -10 })).toEqual([{ say: 'range', range: undefined }])
-  const without = scene({ can: { edit: true, seek: true, range: false, pin: true } })
+  const without = scene({ can: { pick: true, edit: true, seek: true, range: false, pin: true } })
   expect(play(ruler, { x: 304, y: -10 }, [], shift, without).atPress).toMatchObject([{ say: 'seek' }])
 })
 

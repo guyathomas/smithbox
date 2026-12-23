@@ -92,26 +92,30 @@
     ),
   ])
 
-  const event = (id: string, row: number, start: number, end: number | null, more: Partial<Bar> = {}): Bar => ({
+  /** One that begins after the last frame is seen as a sliver at the end. */
+  const event = (id: string, row: number, start: number, end: number | null, color = 'rgb(77 96 140)') => ({
     id,
     row: 2 + BONES.length + row,
-    start,
+    start: Math.min(start, LAST - 0.01),
     end,
     label: id,
-    color: 'rgb(77 96 140)',
+    color,
     locked: true,
-    ...more,
+    outline: start > LAST ? 'var(--ImGui_Warning_Text_Color)' : undefined,
+    at: start,
   })
   const events = [
     event('[0] JumpTable', 0, 0, 62.4),
     event('[1] AttackBehavior', 0, 70, 84),
-    event('[96] SpawnOneShotFFX', 1, 71, 72, { color: 'rgb(78 140 77)' }),
-    event('[128] PlaySound_CenterBody', 1, 120, null, { color: 'rgb(140 118 77)' }),
-    event('[16] Blend', 0, 200, 210, { outline: 'var(--ImGui_Warning_Text_Color)' }),
+    event('[96] SpawnOneShotFFX', 1, 71, 72, 'rgb(78 140 77)'),
+    event('[128] PlaySound_CenterBody', 1, 120, null, 'rgb(140 118 77)'),
+    event('[16] Blend', 0, 200, 210),
   ]
 
   function change(keys: readonly Key[], drag: Drag): readonly Key[] {
     if (drag.kind !== 'move' && drag.kind !== 'scale') return keys
+    // Its press may have been refused. An id that is unknown is from before the last edit: it is made of the frame
+    if (marks.find(({ id }) => id === drag.id)?.selected === false) return keys
     const to = (at: number) => {
       const next = drag.kind === 'move' ? at + drag.by : roundEven(drag.pivot + (at - drag.pivot) * drag.factor)
       return Math.min(Math.max(next, 0), LAST)
@@ -160,8 +164,8 @@
       return t('ANIM_Timeline_Hover_Key', what, hit.mark.at)
     }
     if (hit.on === 'bar') {
-      const { label, start, end } = hit.bar
-      return t('ANIM_Timeline_Event_Hover', label, start, end ?? t('ANIM_Timeline_Event_Open_End'))
+      const { label, at, end } = events.find(({ id }) => id === hit.bar.id)!
+      return t('ANIM_Timeline_Event_Hover', label, at, end ?? t('ANIM_Timeline_Event_Open_End'))
     }
     return undefined
   }
@@ -238,6 +242,7 @@
   {menu}
   {tip}
   {readout}
+  --timeline-playhead="var(--ImGui_Input_CheckMark)"
 >
   {#snippet below(axis, left)}
     <!-- Heights in percent, and lines that keep their width -->

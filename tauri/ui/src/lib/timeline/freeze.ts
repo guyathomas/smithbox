@@ -28,5 +28,15 @@ export function intoFrozen(frozen: Frozen, items: Items, rows: readonly Row[]): 
   return { bars: items.bars.flatMap(place), marks: items.marks.flatMap(place) }
 }
 
+/**
+ * Where rows that are shown are now, from the first to the last. Undefined: none of them is left. Only those that were there,
+ * so that what is told is what was seen.
+ */
+export function rowsNow(shown: readonly Row[], now: readonly Row[], [first, last]: readonly [number, number]) {
+  const places = new Map(now.map(({ id }, index) => [id, index]))
+  const found = shown.slice(first, last + 1).flatMap(({ id }) => places.get(id) ?? [])
+  return found.length ? ([Math.min(...found), Math.max(...found)] as [number, number]) : undefined
+}
+
 /** What there is may grow during a drag, but not shrink. */
 export const joined = (a: Span, b: Span): Span => ({ start: Math.min(a.start, b.start), end: Math.max(a.end, b.end) })

@@ -21,7 +21,7 @@
   import { ContextMenu, Icon, type MenuItem } from '$lib/kit'
   import { askedOf } from './asked.svelte'
   import { axisOf, clamp, fit as fitAll, fitTo, pan, reveal as revealed, tickStep, type Span } from './axis'
-  import { intoFrozen, joined, type Frozen } from './freeze'
+  import { intoFrozen, joined, rowsNow, type Frozen } from './freeze'
   import {
     abort,
     boxed,
@@ -39,13 +39,14 @@
   } from './gestures'
   import Hint from './Hint.svelte'
   import { hitTest, onArrow, type Layout } from './hit'
+  import { loadSeen } from './loading.svelte'
   import { lookOf } from './look.svelte'
   import { paintRows, paintRuler } from './paint'
   import PanBar from './PanBar.svelte'
-  import { draggedOf, pickedOf, reachOf, wanted } from './preview'
+  import { allOf, draggedOf, isHeld, pickedOf, reachOf, wanted } from './preview'
   import { EDGE_RUN, FOLD, INDENT, LABELS, LINES, MARGIN, RULER } from './sizes'
   import Surface from './Surface.svelte'
-  import type { Band, Before, Hit, Modifiers, TimelineProps, TimelineWindow } from './types'
+  import type { Band, Bar, Before, Hit, ItemId, Mark, Modifiers, Picked, TimelineProps } from './types'
   import { viewsOf } from './views.svelte'
 
   let {
@@ -70,6 +71,7 @@
     wheel = 'rows',
     snapSeek = true,
     boxBy = 'touch',
+    single = false,
     gesture: means,
     limit,
     onpick,
@@ -119,23 +121,29 @@
   let panning = $state.raw<{ x: number; start: number }>()
   let frozen = $state.raw<Frozen>()
   const still = $derived.by(() => (gesture || asked.holding ? frozen : undefined))
-  // An editor that hands on an object of props gives all of them anew for each frame of playback. These stop at what is new
-  const rowsNow = $derived(rows)
-  const barsNow = $derived(bars)
-  const marksNow = $derived(marks)
-  const lanes = $derived(still?.rows ?? rowsNow)
+  // An editor that hands on an object of props gives all of them anew for each frame of playback. These stop at what is new,
+  // so everything that is painted reads them and not the props
+  const newRows = $derived(rows)
+  const newBars = $derived(bars)
+  const newMarks = $derived(marks)
+  const newSteps = $derived(tickSteps)
+  const newLabel = $derived(tickLabel)
+  const newKey = $derived(viewKey)
+  const newWidth = $derived(frameWidth && frameWidth * rem)
+  const lanes = $derived(still?.rows ?? newRows)
   const room = $derived(still ? joined(still.extent, extent) : extent)
   const given = $derived.by(() => {
-    const now = { bars: barsNow, marks: marksNow }
-    return still ? intoFrozen(still, now, rowsNow) : now
+    const now = { bars: newBars, marks: newMarks }
+    return still ? intoFrozen(still, now, newRows) : now
   })
 
-  const asked = askedOf({ items: () => given, extent: () => room })
+  const active = $derived(!!gesture)
+  const asked = askedOf({ items: () => given, extent: () => room, busy: () => active })
 
   const items = $derived.by(() => {
     let now = asked.shown
     if (gesture?.kind === 'box') {
-      const pick = boxed(gesture, { line, rows: lanes, boxBy })
+      const pick = boxed(gesture, { line, rows: lanes, boxBy, single, gesture: means })
       if (pick) now = pickedOf(now, wanted(pick, now))
     }
     // With `ondrag` they come moved from Rust
@@ -146,10 +154,10 @@
   })
 
   const views = viewsOf({
-    key: () => viewKey,
+    key: () => newKey,
     extent: () => room,
     width: () => width,
-    frameWidth: () => frameWidth && frameWidth * rem,
+    frameWidth: () => newWidth,
   })
   const axis = $derived(axisOf(views.now, width))
 
@@ -189,18 +197,17 @@
       extent: room,
       margin,
       bands: tints,
-      labels: tickStep(axis, tickSteps, LABELS * rem),
-      lines: tickStep(axis, tickSteps, LINES * rem),
+      labels: tickStep(axis, newSteps, LABELS * rem),
+      lines: tickStep(axis, newSteps, LINES * rem),
     },
   )
-  const rulerScene = $derived(ground && { ...ground, tickLabel })
+  const rulerScene = $derived(ground && { ...ground, tickLabel: newLabel })
   const rowsScene = $derived(ground && { ...ground, rows: lanes, ...items, line, top })
 
-  const seen = $derived.by(() => {
-    const first = Math.floor(top / line)
-    const last = Math.min(Math.ceil((top + high) / line), lanes.length)
-    return Array.from({ length: Math.max(last - first, 0) }, (_, at) => first + at)
-  })
+  const firstRow = $derived(Math.floor(top / line))
+  /** Not included. */
+  const lastRow = $derived(Math.min(Math.ceil((top + high) / line), lanes.length))
+  const seen = $derived(Array.from({ length: Math.max(lastRow - firstRow, 0) }, (_, at) => firstRow + at))
   const folds = $derived(lanes.some((row) => row.open !== undefined))
 
   /** For the elements over the canvas. */
@@ -208,26 +215,36 @@
 
   // What is asked of it from outside
 
-  /** What has to know the size waits until there is one. */
-  const waiting: (() => void)[] = []
-  const measured = (work: () => void) => void (wide ? work() : waiting.push(work))
+  /** Changes of the view that wait until there is a size, and until nothing is held: a drag would go along with them. */
+  let waiting: { about: string; work: () => void }[] = []
+  function whenFree(work: () => void) {
+    waiting.push({ about, work })
+    catchUp()
+  }
+  function catchUp() {
+    if (!wide || busy()) return
+    const all = waiting
+    waiting = []
+    // Something else may be shown meanwhile
+    for (const one of all) if (one.about === about) one.work()
+  }
   $effect(() => {
-    if (wide) untrack(() => waiting.splice(0).forEach((work) => work()))
+    if (wide) untrack(catchUp)
   })
 
   /** Shows all of a time span, with `margin` frames on both sides, or everything. */
   export function fit(span?: Span, margin = 0) {
-    measured(() => views.set(span ? fitTo(span, margin, room) : fitAll(room)))
+    whenFree(() => views.set(span ? fitTo(span, margin, room) : fitAll(room)))
   }
 
   /** Above 1 comes closer. */
   export function zoom(factor: number) {
-    measured(() => views.zoom(views.now.start + views.now.span / 2, 1 / factor))
+    whenFree(() => views.zoom(views.now.start + views.now.span / 2, 1 / factor))
   }
 
   /** Scrolls no further than it has to. For what was selected or gone to from elsewhere. */
   export function reveal({ row, from, to }: { row?: number; from: number; to: number }) {
-    measured(() => {
+    whenFree(() => {
       const next = revealed(views.now, { start: from, end: to }, room)
       if (next !== views.now) views.set(next)
       // The row may have come just now
@@ -265,63 +282,45 @@
     untrack(() => views.follow(at))
   })
 
-  const place = $derived(viewKey)
+  const visible = $derived(!!wide)
   $effect(() => {
-    void place
+    void newKey
+    // The browser forgets how far it was scrolled when it is taken out of the page
+    if (!visible) return
     untrack(() => {
       scroller.scrollTop = views.top
+      // There may be fewer rows than before
       top = scroller.scrollTop
     })
   })
 
   function scrolled(event: Event) {
-    // It comes later, when the timeline may be gone
-    top = views.top = (event.currentTarget as HTMLElement).scrollTop
+    // It comes later, when the timeline may be gone. On a Mac it goes below 0 for a moment, where it bounces back
+    top = views.top = Math.max((event.currentTarget as HTMLElement).scrollTop, 0)
     offer(undefined)
     again()
   }
 
-  let loaded: (TimelineWindow & { about: string }) | undefined
-  let loading = $state(false)
-  $effect(() => {
-    if (!onwindow || !wide || !high || loading) return
+  const sight = $derived.by(() => {
+    if (!wide || !high) return undefined
     const { start, span } = views.now
-    const [first, last] = [Math.floor(top / line), Math.min(Math.ceil((top + high) / line), lanes.length)]
-    const { perPixel } = axis
-    if (
-      loaded?.about === about &&
-      first >= loaded.firstRow &&
-      last <= loaded.lastRow &&
-      start >= loaded.from &&
-      start + span <= loaded.to &&
-      // Closer than this, what was joined can be told apart
-      perPixel * 2 > loaded.perPixel
-    ) {
-      return
-    }
-    const more = Math.ceil((last - first) / 2)
-    const next = {
-      firstRow: Math.max(first - more, 0),
-      lastRow: Math.min(last + more, lanes.length),
-      from: start - span / 2,
-      to: start + span * 1.5,
-      perPixel,
-    }
-    loaded = { ...next, about }
-    const result = untrack(() => onwindow(next))
-    if (!(result instanceof Promise)) return
-    loading = true
-    // A failure goes on to the window's unhandledrejection
-    void result.finally(() => (loading = false))
+    return { firstRow, lastRow, from: start, to: start + span, perPixel: axis.perPixel }
   })
+  loadSeen({ about: () => about, seen: () => sight, rows: () => lanes.length, load: () => onwindow })
 
   // Gestures
+
+  /** From the press until the editor is told of the release, which may take the focus away or the timeline down. */
+  let going = false
+  const busy = () => going
 
   /** Of the press. Its place on the screen stays the same: a field that is left may show an error and move everything. */
   let pointer: { id: number; button: number; x: number; y: number; pressed: Point; box: DOMRect } | undefined
   /** What was shown when it began. */
   let began: Target
   let before: Before | undefined
+  /** What is dragged, as it was then. */
+  let taken: Bar | Mark | undefined
   let letGo = () => {}
   /** The right button went down during a drag, so its menu doesn't open when it comes up. */
   let muted = false
@@ -352,9 +351,10 @@
     pins,
     snapSeek,
     boxBy,
+    single,
     gesture: means,
     limit: limit && ((drag) => limit(drag, (before ??= { selected: reachOf(asked.shown, drag.kind), extent }))),
-    can: { edit: !!oncommit, seek: !!onseek, range: !!onrange, pin: !!onpin },
+    can: { pick: !!onpick, edit: !!oncommit, seek: !!onseek, range: !!onrange, pin: !!onpin },
   })
 
   const keysOf = (event: MouseEvent | KeyboardEvent): Modifiers => ({
@@ -363,34 +363,43 @@
     alt: event.altKey,
   })
 
-  /** A row as the editor knows it: its rows may be newer than those shown. */
-  function rowNow(row: number): number {
-    const at = still ? rows.findIndex(({ id }) => id === lanes[row]?.id) : row
-    return at < 0 ? row : at
+  /** A hit as the editor knows it: its rows may be newer than those shown. Undefined: that row is gone. */
+  function told<H extends Hit>(hit: H): H | undefined {
+    if (!still || !('row' in hit)) return hit
+    const now = rowsNow(still.rows, rows, [hit.row, hit.row])
+    return now && { ...hit, row: now[0] }
   }
-  const told = (hit: Hit): Hit => ('row' in hit && still ? { ...hit, row: rowNow(hit.row) } : hit)
+  function toldPick(pick: Picked): Picked | undefined {
+    if (!still || pick.kind !== 'box') return pick
+    const now = rowsNow(still.rows, rows, pick.rows)
+    if (now) return { ...pick, rows: now }
+    return pick.add ? undefined : { kind: 'none' }
+  }
 
   function send(messages: Message[]) {
     for (const message of messages) {
       switch (message.say) {
         case 'pick': {
-          const { pick } = message
-          const said =
-            pick.kind === 'box' ? { ...pick, rows: [rowNow(pick.rows[0]), rowNow(pick.rows[1])] as const } : pick
-          if (onpick) asked.pick(pick, () => onpick(said as typeof pick, began))
+          const pick = toldPick(message.pick)
+          if (onpick && pick) asked.pick(message.pick, () => onpick(pick, began))
           break
         }
-        case 'click':
-          onclick?.(told(message.hit))
+        case 'click': {
+          const hit = told(message.hit)
+          if (hit) onclick?.(hit)
           break
+        }
         case 'drag':
           ondrag?.(message.drag, began)
           break
-        case 'commit':
-          asked.drop(message.drag, !!ondrag, () => oncommit?.(message.drag, began))
+        case 'commit': {
+          const commit = () => oncommit?.(message.drag, began)
+          if (ondrag) asked.rest(commit)
+          else asked.drop(message.drag, commit)
           break
+        }
         case 'cancel':
-          oncancel?.()
+          asked.rest(() => oncancel?.())
           break
         case 'seek':
           sought = message.at
@@ -417,10 +426,13 @@
     send(messages)
   }
 
-  function start() {
+  function start(item?: Bar | Mark) {
+    going = true
     began = $state.snapshot(target) as Target
-    frozen = { rows, items: { bars, marks }, extent }
+    // After a drop the rows are still those from before it, and what was pressed is where it is seen
+    if (!asked.holding) frozen = { rows, items: { bars, marks }, extent }
     before = undefined
+    taken = item
     letGo = views.hold()
     offer(undefined)
     addEventListener('pointermove', move, true)
@@ -432,6 +444,7 @@
   }
 
   function finish(messages: Message[]) {
+    going = false
     removeEventListener('pointermove', move, true)
     removeEventListener('pointerup', up, true)
     removeEventListener('pointercancel', broken, true)
@@ -449,18 +462,16 @@
     } finally {
       gesture = panning = undefined
       letGo()
+      catchUp()
     }
   }
-
-  /** Not once it is over and the editor is told, which may take the focus away or the timeline down. */
-  const busy = () => !!pointer || held.size > 0
 
   function stop() {
     if (busy()) finish(gesture ? abort(gesture) : [])
   }
 
   function pointOf({ x, y, box }: NonNullable<typeof pointer>): Point {
-    return { x: x - box.left - left, y: y - box.top - ruler + scroller.scrollTop }
+    return { x: x - box.left - left, y: y - box.top - ruler + top }
   }
 
   function down(event: PointerEvent) {
@@ -475,9 +486,10 @@
     offer(undefined)
     if (button === 2 || (!hit && button === 0) || x - box.left >= wide) return
     if (hit?.on === 'label' && button === 0) {
-      const row = lanes[hit.row]!
-      if (onfold && onArrow({ rem }, row, x - box.left)) onfold(rowNow(hit.row), !row.open)
-      else onlabel?.(rowNow(hit.row), keysOf(event))
+      const [row, now] = [lanes[hit.row]!, told(hit)]
+      if (!now) return
+      if (onfold && onArrow({ rem }, row, x - box.left)) onfold(now.row, !row.open)
+      else onlabel?.(now.row, keysOf(event))
       return
     }
     try {
@@ -486,7 +498,7 @@
       // An event that a test has made up has no pointer
     }
     pointer = { id, button, x, y, pressed: { x, y }, box }
-    start()
+    start(hit?.on === 'bar' ? hit.bar : hit?.on === 'mark' ? hit.mark : undefined)
     if (button === 1) {
       panning = { x, start: views.now.start }
       cursor = 'grabbing'
@@ -574,12 +586,16 @@
     })
   })
 
-  // What is dragged was deleted. With `onwindow` it may only be out of sight
+  // What is dragged was deleted, or isn't selected any more: its press was refused, or something else was picked elsewhere.
+  // The drag would go on with that. With `onwindow` it may only be out of sight
+  const drags = $derived(gesture?.kind === 'items' || gesture?.kind === 'nudge')
   $effect.pre(() => {
-    if (gesture?.kind !== 'items' || onwindow) return
-    const { hit } = gesture
-    const id = hit.on === 'bar' ? hit.bar.id : hit.on === 'mark' ? hit.mark.id : undefined
-    if (![...given.bars, ...given.marks].some((item) => item.id === id)) untrack(stop)
+    if (drags && taken && !(isHeld(asked.shown, taken) ?? onwindow)) untrack(stop)
+  })
+
+  // Hidden, without a size: a pixel would be as much as all of the view
+  $effect.pre(() => {
+    if (!visible) untrack(stop)
   })
 
   onDestroy(() => {
@@ -590,7 +606,7 @@
 
   // Keys
 
-  /** The arrow keys that are down for a nudge. */
+  /** The arrow keys that are down for a nudge, by their place: with NumLock, Shift makes another key of the same one. */
   const held = new Set<string>()
   const ARROWS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 }
   const COMMAS: Record<string, number> = { Comma: -1, Period: 1 }
@@ -604,12 +620,25 @@
     if (down) event.stopImmediatePropagation()
     if (down && event.key === 'Escape') return stop()
     if (gesture?.kind !== 'nudge') return refresh(keysOf(event))
-    if (!(event.key in ARROWS)) return
     if (down) {
-      held.add(event.key)
-      const { id } = gesture.drag
-      step(nudged(gesture, id, ARROWS[event.key]! * far(event), scene()))
-    } else if (held.delete(event.key) && !held.size) finish(release(gesture, scene()))
+      const arrow = ARROWS[event.key]
+      if (!arrow) return
+      held.add(event.code)
+      return step(nudged(gesture, gesture.drag.id, arrow * far(event), scene()))
+    }
+    // A Mac says nothing of keys that come up while Cmd is down
+    if (event.key === 'Meta') held.clear()
+    else if (!held.delete(event.code)) return
+    if (!held.size) finish(release(gesture, scene()))
+  }
+
+  /** The editor may still name what was selected before a press that Rust hasn't answered yet. */
+  function selectedOr(id: ItemId | undefined): ItemId | undefined {
+    if (id === undefined) return undefined
+    const named = allOf(asked.shown).find((item) => item.id === id)
+    if (named?.selected) return id
+    // With `onwindow` it may only be out of sight
+    return firstSelected()?.id ?? (onwindow && !named ? id : undefined)
   }
 
   function key(event: KeyboardEvent) {
@@ -623,14 +652,16 @@
 
   function act(event: KeyboardEvent): boolean {
     const arrow = ARROWS[event.key]
-    const id = arrow && oncommit ? nudge?.(keysOf(event)) : undefined
+    const id = arrow && oncommit ? selectedOr(nudge?.(keysOf(event))) : undefined
     if (arrow && id !== undefined) {
-      held.add(event.key)
-      start()
+      // Still down from before: it was broken off, or something else is selected now
+      if (event.repeat) return true
+      held.add(event.code)
+      start(allOf(asked.shown).find((item) => item.id === id))
       step(nudged(undefined, id, arrow * far(event), scene()))
       return true
     }
-    if (event.altKey) return false
+    if (event.altKey && !arrow) return false
     const by = arrow ?? COMMAS[event.code]
     if (by) {
       actions?.step?.(by * far(event))
@@ -658,6 +689,8 @@
       scroller.scrollTop += deltaY
     }
     event.preventDefault()
+    // The wheel can be turned while it is held down to pan. That goes on from here
+    if (panning && pointer) panning = { x: pointer.x, start: views.now.start }
     again()
   }
 
@@ -692,7 +725,8 @@
     const hit = hitTest(layout(), x - box.left, y - box.top)
     const pull = (hit?.on === 'bar' && hit.part !== 'middle' && oncommit) || (hit?.on === 'ruler' && hit.pin && onpin)
     cursor = pull ? 'ew-resize' : ''
-    offer(hit && tip?.(told(hit)))
+    const now = hit && told(hit)
+    offer(now && tip?.(now))
   }
 
   // Something else may come under the pointer without its moving
@@ -701,17 +735,22 @@
     untrack(hover)
   })
 
+  const firstSelected = (): Bar | Mark | undefined =>
+    items.bars.find((bar) => bar.primary) ??
+    items.bars.find((bar) => bar.selected) ??
+    items.marks.find((mark) => mark.selected === true)
+
   /** From the keyboard the menu belongs to what is selected. */
   function chosen(): Hit | undefined {
-    const bar = items.bars.find((bar) => bar.primary) ?? items.bars.find((bar) => bar.selected)
-    if (bar) return { on: 'bar', bar, row: bar.row, at: bar.start, part: 'middle', selected: true }
-    const mark = items.marks.find((mark) => mark.selected === true)
-    return mark && { on: 'mark', mark, row: mark.row, at: mark.at, selected: true }
+    const item = firstSelected()
+    if (!item) return undefined
+    if ('at' in item) return { on: 'mark', mark: item, row: item.row, at: item.at, selected: true }
+    return { on: 'bar', bar: item, row: item.row, at: item.start, part: 'middle', selected: true }
   }
 
   function entries(event: MouseEvent): MenuItem[] {
     offer(undefined)
-    if (busy() || muted) return []
+    if (busy() || (muted && event.button === 2)) return []
     const { clientX: x, clientY: y } = event
     const box = frame.getBoundingClientRect()
     const hit = event.button === 2 ? hitTest(layout(), x - box.left, y - box.top) : chosen()
@@ -720,8 +759,9 @@
       began = $state.snapshot(target) as Target
       send([{ say: 'pick', pick: { kind: 'only', id: hit.on === 'bar' ? hit.bar.id : hit.mark.id } }])
     }
-    if (oncontext?.(told(hit), { x, y })) return []
-    return menu?.(told(hit)) ?? []
+    const now = told(hit)
+    if (!now || oncontext?.(now, { x, y })) return []
+    return menu?.(now) ?? []
   }
 </script>
 

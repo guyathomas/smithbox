@@ -82,7 +82,8 @@
   const change = (drag: Drag) => (data: typeof cut.now) => ({
     ...data,
     events: data.events.map((event) => {
-      if (!selection.ids.includes(event.id)) return event
+      // Only that one is selected, or its press was refused
+      if (event.id !== drag.id || !selection.ids.includes(event.id)) return event
       if (drag.kind === 'move') return { ...event, start: Math.max(event.start + drag.by, 0) }
       return drag.kind === 'end' ? { ...event, length: Math.max(event.length + drag.by, 1) } : event
     }),
@@ -182,9 +183,9 @@
   gutter={17}
   wheel={zooms ? 'zoom' : 'rows'}
   snapSeek={false}
+  single
   {limit}
   onpick={(pick) => {
-    // One event at a time, and none is dropped by a press beside it
     if ('id' in pick) return selection.set([pick.id as number])
   }}
   ondrag={live.call}
@@ -195,8 +196,9 @@
   }}
   oncancel={() => {
     live.clear()
-    void cut.cancel()
+    return cut.cancel()
   }}
+  --timeline-playhead="var(--ImGui_Input_CheckMark)"
   onseek={(at) => void player.seek(at)}
   onpin={(_, frames, { cut: name }) => {
     // The editor opens its dialog here

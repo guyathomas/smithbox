@@ -1,6 +1,6 @@
 import { expect, onTestFinished, test, vi } from 'vitest'
 import { clampGroup, type Before, type Drag } from '..'
-import { bar, BLUE, GREEN, mark, promised, RED, refused, rows, shell, stage, stopClock, unhandled } from './stage'
+import { bar, BLUE, GREEN, mark, promised, RED, refused, rows, shell, soon, stage, stopClock, unhandled } from './stage'
 
 const move = (id: string | number, by: number, copy = false) => ({ kind: 'move', id, by, copy })
 
@@ -186,6 +186,60 @@ test('no row jumps under a drag, and the new rows are there when the dropped bar
   await answer.promise
   it.set({ bars: [...packed.bars] })
   expect([it.drawn(RED, 1), it.drawn(BLUE, 1), it.drawn(BLUE, 2)]).toEqual([[[30, 40]], [], [[0, 5]]])
+})
+
+test('a press while a dropped bar waits meets the row that is seen', async () => {
+  const onpick = vi.fn()
+  const it = await stage({
+    rows: rows('a/0', 'b/0', 'c/0'),
+    bars: [bar('x', 0, 10, 20, { selected: true }), bar('y', 0, 30, 40)],
+    ondrag: () => {},
+    oncommit: () => new Promise(() => {}),
+    onpick,
+  })
+  await it.user.take([12, 0], [32, 0])
+  it.set({
+    rows: rows('a/0', 'a/1', 'b/0', 'c/0'),
+    bars: [bar('x', 1, 30, 40, { selected: true }), bar('y', 0, 30, 40)],
+  })
+  await it.user.release()
+  await it.user.drag([60, 2], [70, 2])
+  expect(onpick).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ rows: [3, 3] }), 'one')
+  // That row is gone meanwhile
+  it.set({ rows: rows('a/0', 'a/1', 'b/0') })
+  await it.user.drag([60, 2], [70, 2])
+  expect(onpick).toHaveBeenLastCalledWith({ kind: 'none' }, 'one')
+})
+
+test('no row jumps between Escape and the answer to it', async () => {
+  stopClock()
+  const answer = promised()
+  const before = {
+    rows: rows('a/0', 'b/0'),
+    bars: [bar('x', 0, 10, 20, { selected: true }), bar('y', 0, 30, 40), bar('z', 1, 0, 5, { color: BLUE })],
+  }
+  const it = await stage({ ...before, ondrag: () => {}, oncommit: () => {}, oncancel: () => answer.promise })
+  await it.user.take([12, 0], [32, 0])
+  it.set({
+    rows: rows('a/0', 'a/1', 'b/0'),
+    bars: [bar('x', 1, 30, 40, { selected: true }), bar('y', 0, 30, 40), bar('z', 2, 0, 5, { color: BLUE })],
+  })
+  await it.user.keys('{Escape}')
+  expect(it.drawn(BLUE, 1)).toEqual([[0, 5]])
+  answer.resolve()
+  await answer.promise
+  expect(it.drawn(BLUE, 1)).toEqual([[0, 5]])
+  it.set({ ...before, bars: [...before.bars] })
+  expect([it.drawn(RED), it.drawn(BLUE, 1)]).toEqual([
+    [
+      [10, 20],
+      [30, 40],
+    ],
+    [[0, 5]],
+  ])
+  // Nothing is held any more: a new row is there at once
+  it.set({ rows: rows('new', 'a/0', 'b/0'), bars: [bar('z', 2, 0, 5, { color: BLUE })] })
+  expect(it.drawn(BLUE, 2)).toEqual([[0, 5]])
 })
 
 test('the ends of all that is selected, also when taken from outside', async () => {
@@ -438,6 +492,33 @@ test('a key that is known by its frame doesn’t jump when its id changes with i
   expect(at()).toEqual([30, 40])
 })
 
+const middles = (it: Awaited<ReturnType<typeof stage>>, row = 0) =>
+  it.drawn(RED, row).map(([from, to]) => (from + to) / 2)
+
+test('keys that are dropped where others are stay there until Rust has answered', async () => {
+  stopClock()
+  const answer = promised()
+  // A baked clip has one on every frame
+  const baked = (...selected: number[]) =>
+    Array.from({ length: 12 }, (_, index) => {
+      const at = index * 5
+      return mark(`0/${at}`, 0, at, selected.includes(at) ? { selected: true } : { color: GREEN })
+    })
+  const it = await stage({ marks: baked(10, 15), oncommit: () => answer.promise })
+  await it.user.drag([10, 0], [15, 0])
+  expect(middles(it)).toEqual([15, 20])
+  answer.resolve()
+  await answer.promise
+  // Newer ones, but from before the edit
+  it.set({ marks: baked(10, 15) })
+  expect(middles(it)).toEqual([15, 20])
+  it.set({ marks: baked(15, 20).filter(({ at }) => at !== 10) })
+  expect(middles(it)).toEqual([15, 20])
+  // Nothing of the edit is left
+  it.set({ marks: baked(10, 15) })
+  expect(middles(it)).toEqual([10, 15])
+})
+
 test('of a mark for several keys only some are moved, and the rest stays', async () => {
   stopClock()
   const answer = promised()
@@ -488,6 +569,91 @@ test('taken by a mark of which only some are selected, all of its keys go along'
   await it.user.take([10, 0], [15, 0])
   expect(picked).toHaveBeenCalledExactlyOnceWith({ kind: 'only', id: 'all/10' }, 'one')
   expect(it.drawn(RED).map(([from, to]) => (from + to) / 2)).toEqual([15])
+})
+
+// A drag moves what is selected
+
+test('a drag ends when the press on its item was refused', async () => {
+  const seen = unhandled()
+  const [oncommit, answer] = [vi.fn(), promised()]
+  const it = await stage({
+    bars: [bar('x', 0, 10, 20), bar('y', 1, 10, 20, { color: GREEN, selected: true })],
+    onpick: () => answer.promise,
+    oncommit,
+  })
+  await it.user.take([15, 0], [18, 0])
+  answer.reject(refused())
+  await expect.poll(() => seen.mock.calls.length).toBe(1)
+  await it.user.move(25, 0)
+  // And not the other one goes along
+  expect([it.drawn(RED), it.drawn(GREEN, 1)]).toEqual([[[10, 20]], [[10, 20]]])
+  await it.user.release()
+  expect(oncommit).not.toHaveBeenCalled()
+})
+
+test('a drag ends when something else gets selected meanwhile', async () => {
+  const [oncommit, oncancel] = [vi.fn(), vi.fn()]
+  const it = await stage({
+    bars: [bar('x', 0, 10, 20, { selected: true }), bar('y', 1, 10, 20)],
+    onpick: () => {},
+    ondrag: () => {},
+    oncommit,
+    oncancel,
+  })
+  await it.user.take([15, 0], [18, 0])
+  it.set({ bars: [bar('x', 0, 10, 20), bar('y', 1, 10, 20, { selected: true })] })
+  await it.user.move(25, 0)
+  await it.user.release()
+  expect(oncommit).not.toHaveBeenCalled()
+  expect(oncancel).toHaveBeenCalledOnce()
+})
+
+test('what was pressed stays under the pointer when its items take long to come', async () => {
+  const before = [bar('x', 0, 10, 20), bar('y', 1, 10, 20, { color: GREEN, selected: true })]
+  const it = await stage({ bars: before, onpick: () => Promise.resolve(), oncommit: () => new Promise(() => {}) })
+  await it.user.take([15, 0], [18, 0])
+  await soon(350)
+  expect([it.drawn(RED), it.drawn(GREEN, 1)]).toEqual([[[13, 23]], [[10, 20]]])
+  // Others that come meanwhile aren't those either
+  it.set({ bars: [...before] })
+  expect([it.drawn(RED), it.drawn(GREEN, 1)]).toEqual([[[13, 23]], [[10, 20]]])
+  await it.user.release()
+  await soon()
+  expect([it.drawn(RED), it.drawn(GREEN, 1)]).toEqual([[[13, 23]], [[10, 20]]])
+  // As long as the edit is waited for, it is also shown as selected
+  expect([it.colorAt(130, 0) !== RED, it.colorAt(100, 1) !== GREEN]).toEqual([true, false])
+})
+
+test('the second of two quick clicks stays selected when only the first has come', async () => {
+  stopClock()
+  const answers = [promised(), promised()]
+  let sent = 0
+  const both = (x: boolean, y: boolean) => [bar('x', 0, 10, 20, { selected: x }), bar('y', 1, 10, 20, { selected: y })]
+  const it = await stage({ bars: both(false, false), onpick: () => answers[sent++]!.promise })
+  const selected = () => [it.colorAt(100, 0) !== RED, it.colorAt(100, 1) !== RED]
+  await it.user.click(15, 0)
+  await it.user.click(15, 1)
+  for (const answer of answers) {
+    answer.resolve()
+    await answer.promise
+    it.set({ bars: both(true, false) })
+    expect(selected()).toEqual([false, true])
+  }
+  it.set({ bars: both(false, true) })
+  // And nothing of it is left
+  it.set({ bars: both(true, false) })
+  expect(selected()).toEqual([true, false])
+})
+
+test('what Rust selects with it is seen as soon as it comes', async () => {
+  stopClock()
+  const both = (selected: boolean) => [bar('x', 0, 10, 20, { selected }), bar('y', 1, 10, 20, { selected })]
+  const it = await stage({ bars: both(false), onpick: () => Promise.resolve() })
+  const selected = () => [it.colorAt(100, 0) !== RED, it.colorAt(100, 1) !== RED]
+  await it.user.click(15, 0)
+  expect(selected()).toEqual([true, false])
+  it.set({ bars: both(true) })
+  expect(selected()).toEqual([true, true])
 })
 
 test('the text beside the pointer is that of the items that have come', async () => {
@@ -573,10 +739,13 @@ test('the menu of a right press in a drag doesn’t come after it either', async
   await it.user.release('right')
   opens()
   expect(menu).not.toHaveBeenCalled()
+  // From the keyboard it opens
+  it.root.dispatchEvent(new MouseEvent('contextmenu', { button: 0, bubbles: true, cancelable: true }))
+  expect(menu).toHaveBeenCalledOnce()
   await it.user.move(50, 1)
   await it.user.press('right')
   await it.user.release('right')
-  expect(menu).toHaveBeenCalledOnce()
+  expect(menu).toHaveBeenCalledTimes(2)
 })
 
 test('a mistake in an editor doesn’t leave a drag behind', async () => {

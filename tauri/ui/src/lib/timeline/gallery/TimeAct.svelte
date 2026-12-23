@@ -41,7 +41,7 @@
   // Rust
 
   const event = (id: number, type: number, start: number, end: number | null): Event => ({ id, type, start, end })
-  const graph = documentOf([
+  const graph = documentOf<readonly Event[]>([
     event(1, 0, -4, 12),
     event(2, 0, 20, 34),
     event(3, 0, 30, 48),
@@ -62,11 +62,12 @@
   let collapsed = $state.raw<readonly number[]>([])
 
   /** The end of an event that has none is the end of the timeline. */
-  const extent: Span = $derived.by(() => {
-    const starts = graph.now.map(({ start }) => start)
-    const ends = graph.now.map(({ start, end }) => end ?? start)
+  function extentOf(events: readonly Event[]): Span {
+    const starts = events.map(({ start }) => start)
+    const ends = events.map(({ start, end }) => end ?? start)
     return { start: Math.floor(Math.min(0, ...starts)) - PADDING, end: Math.ceil(Math.max(LENGTH, ...ends)) + PADDING }
-  })
+  }
+  const extent = $derived(extentOf(graph.now))
   const seekable = { start: 0, end: LENGTH }
   const player = playerOf(() => seekable)
 
@@ -114,7 +115,10 @@
     return { rows, bars }
   })
 
-  function change(events: readonly Event[], drag: Drag): Event[] {
+  function change(events: readonly Event[], drag: Drag): readonly Event[] {
+    // Its press may have been refused, and then something else would go along
+    if (!selection.ids.includes(drag.id as number)) return events
+    const first = extentOf(events).start
     return events.map((event) => {
       if (!selection.ids.includes(event.id) || drag.kind === 'scale') return event
       const { start, end } = event
@@ -122,7 +126,9 @@
       if (drag.kind === 'move') return { ...event, start: start + by, end: end === null ? null : end + by }
       if (drag.kind === 'end')
         return end === null ? event : { ...event, end: Math.max(end + by, Math.min(start + 1, end)) }
-      return { ...event, start: end === null ? start + by : Math.min(start + by, Math.max(end - 1, start)) }
+      // Each one stops by itself at the start of the timeline
+      const next = Math.max(start + by, first)
+      return { ...event, start: end === null ? next : Math.min(next, Math.max(end - 1, start)) }
     })
   }
 
@@ -139,11 +145,9 @@
     { from: LENGTH, to: LENGTH, edge: 'var(--kit-text)', over: true },
   ]
 
-  /** Nothing goes further back than what was seen at the press. */
+  /** Nothing goes further back than what was seen at the press, and what is moved stops as one. */
   const limit = (drag: Drag, { selected, extent: { start } }: Before): Drag =>
-    drag.kind === 'move' || drag.kind === 'start'
-      ? { ...drag, by: clampGroup(drag.by, selected, { start, end: Infinity }) }
-      : drag
+    drag.kind === 'move' ? { ...drag, by: clampGroup(drag.by, selected, { start, end: Infinity }) } : drag
 
   const select = (ids: readonly number[]) => void selection.set(ids)
   const visible = () =>
@@ -154,7 +158,7 @@
   function fitSelection() {
     const chosen = graph.now.filter(({ id }) => selection.ids.includes(id))
     if (!chosen.length) return
-    const end = Math.max(...chosen.map(({ start, end }) => end ?? start))
+    const end = Math.max(...chosen.map(({ end }) => end ?? extent.end))
     timeline.fit({ start: Math.min(...chosen.map(({ start }) => start)), end }, 1)
   }
 
@@ -238,7 +242,7 @@
   }}
   oncancel={() => {
     live.clear()
-    void graph.cancel()
+    return graph.cancel()
   }}
   onseek={(at) => void player.seek(at)}
   actions={{

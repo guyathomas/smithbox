@@ -2,129 +2,128 @@
  * What was asked of Rust and isn't in the items yet. Until it is, they are shown as they were asked to be, so that nothing
  * jumps back and forth: a bar stays where it was dropped, and what was pressed can be dragged at once.
  */
+import { untrack } from 'svelte'
 import type { Span } from './axis'
-import { draggedOf, pickedOf, placeOf, wanted, type Items, type Wanted } from './preview'
-import type { Bar, Drag, ItemId, Mark, Picked } from './types'
+import { allOf, draggedOf, isPicked, pickedOf, placeOf, wanted, type Items } from './preview'
+import type { Drag, ItemId, Picked } from './types'
 
-/** For how long after the answer, in case that the items never change: as in the kit's fields. */
+/** For how long after the answer, in case that the items never show it: as in the kit's fields. */
 const SETTLE = 300
 
-interface Asked {
-  /** Rust has answered. */
-  settled: boolean
+interface Ask {
+  /** The items as they were asked to be. */
+  show: (items: Items) => Items
+  /** Whether these items are those after it. */
+  isIn: (items: Items) => boolean
+  /** The rows wait for it as well. */
+  holds: boolean
+}
+
+interface Asked extends Ask {
   /** The items when it was asked. */
-  items: Items
+  before: Items
+  answered: boolean
+  /** Answered long enough ago. */
+  late: boolean
 }
 
-interface Hold extends Asked {
-  drag: Drag
-  /**
-   * The places that were dragged, and what was there. By place and not only by id, because an id may be made of it: a key
-   * that is known by its row and frame is another one after it was moved. Undefined: Rust has moved the items already.
-   */
-  from?: Map<string, Set<ItemId>>
-  /** Where they go. */
-  to?: Set<string>
+export interface AskedOptions {
+  items: () => Items
+  extent: () => Span
+  /** Something is held. */
+  busy: () => boolean
 }
 
-const all = ({ bars, marks }: Items): (Bar | Mark)[] => [...bars, ...marks]
-const chosen = (items: Items) => all(items).filter(({ selected }) => selected)
+export function askedOf({ items, extent, busy }: AskedOptions) {
+  /** In the order in which it was asked. */
+  let asks = $state.raw<readonly Asked[]>([])
 
-export function askedOf(options: { items: () => Items; extent: () => Span }) {
-  let picks = $state.raw<readonly (Asked & { pick: Wanted })[]>([])
-  let holds = $state.raw<readonly Hold[]>([])
+  const shown = $derived(asks.reduce((now, ask) => ask.show(now), items()))
 
-  const shown = $derived.by(() => {
-    let items = options.items()
-    for (const { pick } of picks) items = pickedOf(items, pick)
-    for (const hold of holds) {
-      const { drag, from } = hold
-      if (!from || isThere(hold, items)) continue
-      items = draggedOf(items, drag, options.extent(), (item) => {
-        const were = from.get(placeOf(item))
-        return !!were && (were.has(item.id) || !!item.selected)
-      })
-    }
-    return items
+  /** Newer items may still be the answer to an older question. */
+  const hasCome = ({ before, isIn }: Asked, now: Items) =>
+    (now.bars !== before.bars || now.marks !== before.marks) && isIn(now)
+
+  function tidy() {
+    const now = items()
+    // Given up all at once: the items that come for the last one have the others too. And not while something is held,
+    // which would jump away under the pointer
+    const givenUp = !busy() && asks.every(({ late }) => late)
+    const left = givenUp ? [] : asks.filter((ask) => !(ask.answered && hasCome(ask, now)))
+    if (left.length < asks.length) asks = left
+  }
+  // Not before the rest of the component: `items` depends on `holding`
+  $effect(() => {
+    void [items(), busy()]
+    untrack(tidy)
   })
 
-  /** The items are those after the edit: they have left where they were, or are where they should go. */
-  function isThere({ from, to }: Hold, items: Items): boolean {
-    if (!from || !to) return true
-    const now = new Set(all(items).map(placeOf))
-    return [...from.keys()].some((place) => !now.has(place)) || [...to].every((place) => now.has(place))
-  }
-
-  function hasCome(one: Asked): boolean {
-    const now = options.items()
-    if (now.bars === one.items.bars && now.marks === one.items.marks) return false
-    // Newer items that are where they were may be the answer to an older question
-    const hold = holds.find((hold) => hold === one)
-    return !hold || isThere(hold, now)
-  }
-
-  function route(drag: Drag): Pick<Hold, 'from' | 'to'> {
-    const from = new Map<string, Set<ItemId>>()
-    for (const item of chosen(shown)) {
-      const place = placeOf(item)
-      from.set(place, (from.get(place) ?? new Set()).add(item.id))
+  /** `send` tells Rust. An editor without Rust may have changed the items when it returns. */
+  function ask(what: Ask, send: () => unknown) {
+    const one: Asked = { ...what, before: items(), answered: false, late: false }
+    const result = send()
+    asks = [...asks, one]
+    const answered = () => {
+      one.answered = true
+      tidy()
+      setTimeout(() => {
+        one.late = true
+        tidy()
+      }, SETTLE)
     }
-    const after = draggedOf(shown, drag, options.extent(), (item) => !!item.selected)
-    return { from, to: new Set(chosen(after).map(placeOf)) }
-  }
-
-  function remove(one: Asked) {
-    if (picks.some((other) => other === one)) picks = picks.filter((other) => other !== one)
-    if (holds.some((other) => other === one)) holds = holds.filter((other) => other !== one)
-  }
-
-  /** Follows the answer. A refusal takes it back at once, and goes on to the window's `unhandledrejection`. */
-  function wait(one: Asked, result: unknown) {
-    const settled = () => {
-      one.settled = true
-      if (hasCome(one)) remove(one)
-      else setTimeout(() => remove(one), SETTLE)
-    }
-    if (!(result instanceof Promise)) return settled()
-    result.then(settled, (error: unknown) => {
-      remove(one)
+    if (!(result instanceof Promise)) return answered()
+    // A refusal takes it back at once, and goes on to the window's `unhandledrejection`
+    result.then(answered, (error: unknown) => {
+      asks = asks.filter((other) => other !== one)
       throw error
     })
   }
 
-  // Not before the rest of the component: `items` depends on `holding`
-  $effect(() => {
-    options.items()
-    for (const one of [...picks, ...holds]) if (one.settled && hasCome(one)) remove(one)
-  })
+  const chosen = (items: Items) => allOf(items).filter(({ selected }) => selected)
 
   return {
-    /** The items as they were asked to be. */
     get shown() {
       return shown
     },
-    /** Something was dropped, and the items haven't found their new rows yet. */
+    /** Something was dropped or taken back, and the items haven't found their new rows yet. */
     get holding() {
-      return holds.length > 0
+      return asks.some(({ holds }) => holds)
     },
-    /** `send` tells Rust. An editor without Rust may have changed the items when it returns. */
     pick(pick: Picked, send: () => unknown) {
-      const one = { pick: wanted(pick, shown), settled: false, items: options.items() }
-      const result = send()
-      picks = [...picks, one]
-      wait(one, result)
+      const now = wanted(pick, shown)
+      ask({ show: (items) => pickedOf(items, now), isIn: (items) => isPicked(items, now), holds: false }, send)
     },
-    /** `live`: Rust has moved the items during the drag. */
-    drop(drag: Drag, live: boolean, send: () => unknown) {
-      const one: Hold = { drag, ...(live ? {} : route(drag)), settled: false, items: options.items() }
-      const result = send()
-      holds = [...holds, one]
-      wait(one, result)
+    drop(drag: Drag, send: () => unknown) {
+      // By place and not only by id, because an id may be made of it: a key that is known by its row and frame is another
+      // one after it was moved
+      const from = new Map<string, Set<ItemId>>()
+      for (const item of chosen(shown)) {
+        const place = placeOf(item)
+        from.set(place, (from.get(place) ?? new Set()).add(item.id))
+      }
+      const to = new Set(chosen(draggedOf(shown, drag, extent(), (item) => !!item.selected)).map(placeOf))
+      /** They have left where they were, or are where they should go. Others may have been there all the time. */
+      const isIn = (items: Items) => {
+        const taken = new Set(allOf(items).map(placeOf))
+        const there = new Set(chosen(items).map(placeOf))
+        return [...from.keys()].some((place) => !taken.has(place)) || [...to].every((place) => there.has(place))
+      }
+      const show = (items: Items) =>
+        isIn(items)
+          ? items
+          : draggedOf(items, drag, extent(), (item) => {
+              const were = from.get(placeOf(item))
+              return !!were && (were.has(item.id) || !!item.selected)
+            })
+      ask({ show, isIn, holds: true }, send)
+    },
+    /** Rust has moved the items already, or takes them back. Only the rows wait. */
+    rest(send: () => unknown) {
+      ask({ show: (items) => items, isIn: () => true, holds: true }, send)
     },
     /** Something else is shown now. */
     clear() {
-      picks = []
-      holds = []
+      asks = []
     },
   }
 }

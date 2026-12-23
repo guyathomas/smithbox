@@ -173,6 +173,9 @@ export async function stage(props: Partial<TimelineProps<string>> = {}, onfield?
   }
 }
 
+/** For what the browser does by itself. */
+export const soon = (ms = 40) => new Promise((resolve) => setTimeout(resolve, ms))
+
 export function promised<T = void>() {
   let resolve!: (value: T) => void
   let reject!: (reason: unknown) => void

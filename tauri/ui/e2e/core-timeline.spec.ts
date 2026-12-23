@@ -67,6 +67,16 @@ test('events are dragged as in the Time Act Editor, and undone', async ({ page }
   await page.mouse.up()
   await acts.expectAt(61, 2, 'AttackBehavior')
   await expect(said).toContainText('"by":3')
+
+  // Two starts: each stops by itself, the first at -14
+  await acts.click(5, 0)
+  await page.keyboard.down('Shift')
+  await acts.click(28, 0)
+  await page.keyboard.up('Shift')
+  await acts.drag([20, 0], [-8, 0])
+  await expect(said).toContainText('{"kind":"start","id":2,"by":-28}')
+  await acts.expectAt(-13.5, 0, 'JumpTable')
+  await acts.expectAt(-7.5, 1, 'JumpTable')
   expect(problems).toEqual([])
 })
 
@@ -110,6 +120,15 @@ test('the end of a cut and its tree, as in the Cutscene Editor', async ({ page }
   await cut.expectAt(80, 7, 'Frames 45 - 120')
   await cut.drag([120, 7], [100, 7])
   await expect(said).toContainText('{"kind":"end","id":7,"by":-20}')
+  await cut.expectAt(80, 7, 'Frames 45 - 100')
+  // Another one is picked and dragged at once, whatever the modifiers: only one can be selected
+  await cut.click(100, 3)
+  await page.keyboard.down('Shift')
+  await cut.drag([60, 7], [70, 7])
+  await page.keyboard.up('Shift')
+  await expect(said).toContainText('{"kind":"move","id":7,"by":10,"copy":false}')
+  await cut.expectAt(80, 7, 'Frames 55 - 110')
+  await page.getByRole('button', { name: 'Undo' }).last().click()
   await cut.expectAt(80, 7, 'Frames 45 - 100')
   // Folding moves the rows up, and the event is still the same
   await page.mouse.click(box.x + 10, box.y + 24 + 10)

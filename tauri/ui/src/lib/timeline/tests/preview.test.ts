@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
-import { intoFrozen, joined } from '../freeze'
-import { draggedOf, pickedOf, placeOf, reachOf, wanted, type Items } from '../preview'
+import { intoFrozen, joined, rowsNow } from '../freeze'
+import { draggedOf, isHeld, isPicked, pickedOf, placeOf, reachOf, wanted, type Items } from '../preview'
 import type { Bar, Drag, Mark } from '../types'
 
 const extent = { start: 0, end: 100 }
@@ -154,6 +154,48 @@ test('what was picked is shown as selected before Rust has answered', () => {
   expect(box([1, 1], 0, 100, true)).toEqual([1, 2])
 })
 
+test('a box takes a bar that ends before it begins where it is drawn', () => {
+  const taken = (start: number, end: number) =>
+    !!pickedOf(bars(bar(1, 50, 40, { selected: false })), {
+      kind: 'box',
+      rows: [0, 0],
+      span: { start, end },
+      add: false,
+    }).bars[0]!.selected
+  expect([taken(49, 55), taken(42, 48), taken(51, 55)]).toEqual([true, false, false])
+})
+
+test('what was picked has come when it is selected, whatever Rust selects with it', () => {
+  const items = (...selected: number[]) =>
+    bars(...[1, 2, 3].map((id) => bar(id, id * 10, id * 10 + 5, { selected: selected.includes(id) })))
+  const box = { kind: 'box' as const, rows: [0, 0] as [number, number], span: { start: 0, end: 28 } }
+  expect(isPicked(items(1), { kind: 'only', id: 2 })).toBe(false)
+  expect(isPicked(items(2), { kind: 'only', id: 2 })).toBe(true)
+  // Such as the keys that one mark stands for
+  expect(isPicked(items(2, 3), { kind: 'only', id: 2 })).toBe(true)
+  expect(isPicked(items(1), { kind: 'add', id: 1 })).toBe(true)
+  expect(isPicked(items(1), { kind: 'remove', id: 1 })).toBe(false)
+  expect(isPicked(items(2), { kind: 'remove', id: 1 })).toBe(true)
+  expect(isPicked(items(2), { kind: 'none' })).toBe(false)
+  expect(isPicked(items(), { kind: 'none' })).toBe(true)
+  expect(isPicked(items(1), { ...box, add: false })).toBe(false)
+  expect(isPicked(items(1, 2), { ...box, add: true })).toBe(true)
+  // Nothing was in it
+  expect(isPicked(items(1), { ...box, rows: [1, 1], add: false })).toBe(false)
+  expect(isPicked(items(1), { ...box, rows: [1, 1], add: true })).toBe(true)
+  expect(isPicked(marks(mark(1, 10, 'some')), { kind: 'only', id: 1 })).toBe(false)
+})
+
+test('what is held is known by its id, or by its place when the id is made of that', () => {
+  const was = mark(1, 10)
+  expect(isHeld(marks(mark(1, 25)), was)).toBe(true)
+  expect(isHeld(marks(mark(2, 10)), was)).toBe(true)
+  expect(isHeld(marks(mark(1, 10, false), mark(2, 20)), was)).toBe(false)
+  // A copy of it that is dragged on at once, and the original
+  expect(isHeld(marks(mark(1, 5, false), mark(1, 10)), was)).toBe(true)
+  expect(isHeld(marks(mark(2, 20)), was)).toBeUndefined()
+})
+
 test('a toggle turns nothing round when the new items are there already', () => {
   const before = bars(bar(1, 0, 10, { selected: false }))
   const pick = wanted({ kind: 'toggle', id: 1 }, before)
@@ -185,5 +227,10 @@ test('during a drag items keep their rows, whatever rows Rust makes of them', ()
     [2, 1, 0],
     [3, 1, 90],
   ])
+  expect(rowsNow(rows, now, [0, 0])).toEqual([0, 0])
+  expect(rowsNow(rows, now, [0, 1])).toEqual([0, 2])
+  // Not one that is shown nowhere, when a row is gone
+  expect(rowsNow(rows, now.slice(2), [0, 1])).toEqual([0, 0])
+  expect(rowsNow(rows, now.slice(2), [0, 0])).toBeUndefined()
   expect(joined({ start: 0, end: 50 }, { start: -5, end: 20 })).toEqual({ start: -5, end: 50 })
 })

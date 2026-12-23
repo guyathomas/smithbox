@@ -26,11 +26,16 @@ export interface Layout {
   pins: readonly Pin[]
 }
 
-/** Where a bar is drawn, from the start of the track. */
-export function edgesOf(bar: Bar, { axis, extent, rem }: Pick<Layout, 'axis' | 'extent' | 'rem'>): [number, number] {
-  const inside = (at: number) => axis.toX(Math.min(Math.max(at, extent.start), extent.end))
-  const from = inside(bar.start)
-  return [from, Math.max(inside(bar.end ?? Infinity), from + LEAST_BAR * rem)]
+/** Where a bar is drawn, from the start of the track. Undefined: all of it is outside of what can be shown. */
+export function edgesOf(
+  { start, end }: Bar,
+  { axis, extent, rem }: Pick<Layout, 'axis' | 'extent' | 'rem'>,
+): [from: number, to: number] | undefined {
+  const until = end ?? Infinity
+  // What has no length is seen on the first frame, but not on the one after the last
+  if (start >= extent.end || (start < extent.start && until <= extent.start)) return undefined
+  const from = axis.toX(Math.max(start, extent.start))
+  return [from, Math.max(axis.toX(Math.min(until, extent.end)), from + LEAST_BAR * rem)]
 }
 
 export function hitTest(layout: Layout, x: number, y: number): Hit | undefined {
@@ -70,9 +75,10 @@ function markAt({ axis, marks, line, rem }: Layout, x: number, y: number): Mark 
     const reach = ((mark.size ?? MARK) + AROUND) * rem
     if (down > reach) continue
     const far = Math.hypot(axis.toX(mark.at) - x, down)
-    if (far > reach || far >= best) continue
-    best = far
-    found = mark
+    if (far <= reach && far < best) {
+      best = far
+      found = mark
+    }
   }
   return found
 }
@@ -89,7 +95,9 @@ function barAt(layout: Layout, x: number, row: number): { bar: Bar; part: 'start
   for (let index = bars.length - 1; index >= 0; index--) {
     const bar = bars[index]!
     if (bar.row !== row) continue
-    const [from, to] = edgesOf(bar, layout)
+    const edges = edgesOf(bar, layout)
+    if (!edges) continue
+    const [from, to] = edges
     if (x < from - edge || x > to + edge) continue
     // An end that is cut off or open isn't where the bar is seen to end
     const start = !!bar.edit?.start && !bar.locked && bar.start >= extent.start

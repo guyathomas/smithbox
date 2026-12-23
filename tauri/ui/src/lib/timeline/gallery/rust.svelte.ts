@@ -31,7 +31,8 @@ export function documentOf<T>(first: T) {
       answer(() => {
         try {
           const next = change(saved)
-          if (next !== saved) history.push(saved)
+          // Such as a scale that rounds to the same frames: that is no step to undo
+          if (JSON.stringify(next) !== JSON.stringify(saved)) history.push(saved)
           saved = next
         } finally {
           shown = saved

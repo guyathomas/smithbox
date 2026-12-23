@@ -102,6 +102,20 @@ test('there is no end to drag where a bar is cut off, open or not to be edited',
   expect(parts(bar(20, 30, { locked: true }))).toEqual(['middle', 'middle'])
 })
 
+test('what is outside of what can be shown is hit nowhere, not even at the edge', () => {
+  // As in the Time Act Editor without the frames outside of playback
+  const at = (one: Bar, frame: number) => hitTest(layout({ bars: [one] }), x(frame) + 1, row(0))?.on
+  const end = { extent: { start: 0, end: 60 } }
+  expect(at(bar(-12, -4), 0)).toBe('track')
+  expect(at(bar(-12, 0), 0)).toBe('track')
+  expect(hitTest(layout({ bars: [bar(70, 75)], ...end }), x(60) + 1, row(0))?.on).toBe('track')
+  expect(hitTest(layout({ bars: [bar(60, null)], ...end }), x(60) + 1, row(0))?.on).toBe('track')
+  // These reach into it, or have no length and are drawn all the same
+  expect(at(bar(-12, 0.1), 0)).toBe('bar')
+  expect(at(bar(0, 0), 0)).toBe('bar')
+  expect(at(bar(20, 10), 20)).toBe('bar')
+})
+
 test('the bar on top is hit, and one beside a bar only where no bar is', () => {
   const bars = [bar(10, 40, { id: 'under' }), bar(20, 30, { id: 'over' }), bar(30.2, 50, { id: 'next', row: 1 })]
   const id = (at: number, line: number) => {
@@ -135,6 +149,10 @@ test('the nearest mark is hit, before the bars', () => {
   expect(id(-7.5)).toBe('bar')
   expect(id(0, row(1) - 7)).toBe('a')
   expect(id(400 + 16)).toBe('c')
+})
+
+test('a mark without a time is nowhere', () => {
+  expect(hitTest(layout({ marks: [{ id: 1, row: 0, at: NaN, color: 'red' }] }), x(5), row(0))?.on).toBe('track')
 })
 
 test('only a mark that is selected as a whole counts as selected', () => {

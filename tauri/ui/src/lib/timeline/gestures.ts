@@ -23,10 +23,12 @@ export interface Scene {
   pins: readonly Pin[]
   snapSeek: boolean
   boxBy: 'touch' | 'centre'
+  /** Only one item at a time can be selected. */
+  single: boolean
   gesture: TimelineProps<unknown>['gesture']
   limit: ((drag: Drag) => Drag) | undefined
   /** What the editor listens for. */
-  can: { edit: boolean; seek: boolean; range: boolean; pin: boolean }
+  can: { pick: boolean; edit: boolean; seek: boolean; range: boolean; pin: boolean }
 }
 
 /** Kept in time and rows, so that it stays on what it was drawn around when the view moves. */
@@ -48,8 +50,14 @@ interface Held {
 }
 
 export type Gesture =
-  /** Not moved far enough to be a drag. */
-  | ({ kind: 'press'; next?: 'items' | 'box' | 'range' | 'pin'; collapse?: ItemId; click: boolean } & Held)
+  /** Not moved far enough to be a drag. `empty`: beside the bars and marks. */
+  | ({
+      kind: 'press'
+      next?: 'items' | 'box' | 'range' | 'pin'
+      collapse?: ItemId
+      click: boolean
+      empty?: boolean
+    } & Held)
   /** `sent`: `ondrag` was called, so something has to take it back. */
   | ({ kind: 'items'; drag: Drag; sent: boolean } & Held)
   | ({ kind: 'box'; box: Box } & Held)
@@ -92,19 +100,27 @@ export function press(hit: Hit, from: Point, keys: Modifiers, scene: Scene): Ste
   }
   if (hit.on === 'mark' || (hit.on === 'bar' && !hit.bar.locked)) {
     const { id } = hit.on === 'mark' ? hit.mark : hit.bar
-    if (keys.ctrl) return [{ kind: 'press', click: false, ...held }, [{ say: 'pick', pick: { kind: 'toggle', id } }]]
-    const next = can.edit && draggable(hit) ? 'items' : undefined
+    const kind = pickBy(keys, hit, scene)
+    if (kind === 'toggle') return [{ kind: 'press', click: false, ...held }, [{ say: 'pick', pick: { kind, id } }]]
+    // A drag moves what is selected, so this one has to be
+    const next = can.edit && draggable(hit) && (hit.selected || can.pick) ? 'items' : undefined
     if (hit.selected) {
       // It may become a drag of all that is selected, so the choice of this one waits for the release
-      return [{ kind: 'press', next, click: true, collapse: keys.shift ? undefined : id, ...held }, []]
+      return [{ kind: 'press', next, click: true, collapse: kind === 'only' ? id : undefined, ...held }, []]
     }
-    const add = keys.shift && scene.gesture?.(keys, hit).kind !== 'scale'
-    return [{ kind: 'press', next, click: true, ...held }, [{ say: 'pick', pick: { kind: add ? 'add' : 'only', id } }]]
+    return [{ kind: 'press', next, click: true, ...held }, [{ say: 'pick', pick: { kind, id } }]]
   }
   // Under the last row it goes on as in that row
   const row = 'row' in hit ? scene.rows[hit.row] : scene.rows.at(-1)
   if (row?.empty === 'scrub') return seek()
-  return [{ kind: 'press', next: 'box', click: true, ...held }, []]
+  return [{ kind: 'press', next: can.pick && !scene.single ? 'box' : undefined, click: true, empty: true, ...held }, []]
+}
+
+/** What the modifiers make of a press. */
+function pickBy(keys: Modifiers, hit: Hit, { single, gesture }: Pick<Scene, 'single' | 'gesture'>) {
+  if (single) return 'only'
+  if (keys.ctrl) return 'toggle'
+  return keys.shift && gesture?.(keys, hit).kind !== 'scale' ? 'add' : 'only'
 }
 
 function draggable(hit: Hit): boolean {
@@ -120,7 +136,7 @@ export function update(state: Gesture, to: Point, keys: Modifiers, scene: Scene)
   if (now.kind === 'press') {
     if (Math.hypot(to.x - now.from.x, to.y - now.from.y) < THRESHOLD) return [now, []]
     // From here on it is a drag, also when it comes back to where it began
-    const { next, collapse: _, click: __, ...held } = now
+    const { next, collapse: _, click: __, empty: ___, ...held } = now
     if (next === 'items') now = { ...held, kind: 'items', sent: false, drag: ask({ ...held, keys }, held.from, scene) }
     else if (next === 'box') now = { ...held, kind: 'box', box: boxTo(held, to, scene) }
     else if (next === 'range') now = { ...held, kind: 'range', range: rangeTo(held, to, scene) }
@@ -153,7 +169,9 @@ export function release(state: Gesture, scene: Scene): Message[] {
       if (!state.click) return state.next === 'range' ? [{ say: 'range', range: undefined }] : []
       const messages: Message[] = []
       if (state.collapse !== undefined) messages.push({ say: 'pick', pick: { kind: 'only', id: state.collapse } })
-      else if (state.next === 'box' && !adds(state.keys)) messages.push({ say: 'pick', pick: { kind: 'none' } })
+      else if (state.empty && pickBy(state.keys, state.hit, scene) === 'only') {
+        messages.push({ say: 'pick', pick: { kind: 'none' } })
+      }
       return [...messages, { say: 'click', hit: state.hit }]
     }
     case 'items':
@@ -204,10 +222,9 @@ export function draggedBy(state: Gesture | undefined): Dragged | undefined {
   return undefined
 }
 
-const adds = ({ ctrl, shift }: Modifiers) => ctrl || shift
-
 const same = (a: Drag, b: Drag) => JSON.stringify(a) === JSON.stringify(b)
 
+/** Whether anything changes by it is for Rust to say: a scale may round to the same frames, and not all may be loaded here. */
 const isNothing = (drag: Drag) => (drag.kind === 'scale' ? drag.factor === 1 : drag.by === 0)
 
 function ask({ hit, grab, keys, pivot }: Held, to: Point, { axis, gesture, limit }: Scene): Drag {
@@ -244,15 +261,16 @@ function boxTo({ grab, from }: Held, to: Point, { axis }: Scene): Box {
 
 /** The rows of a box: those it touches, or those whose middle is inside. */
 export function boxed(
-  { box: { span, top, bottom }, keys }: { box: Box; keys: Modifiers },
-  { line, rows, boxBy }: Pick<Scene, 'line' | 'rows' | 'boxBy'>,
-): Picked | undefined {
+  { box: { span, top, bottom }, keys, hit }: { box: Box; keys: Modifiers; hit: Hit },
+  scene: Pick<Scene, 'line' | 'rows' | 'boxBy' | 'single' | 'gesture'>,
+): Extract<Picked, { kind: 'none' | 'box' }> | undefined {
+  const { line, rows, boxBy } = scene
   const [from, to] = [top / line, bottom / line]
   const [low, high] =
     boxBy === 'centre' ? [Math.ceil(from - 0.5), Math.floor(to - 0.5)] : [Math.floor(from), Math.ceil(to) - 1]
   const first = Math.max(low, 0)
   const last = Math.min(high, rows.length - 1)
-  const add = adds(keys)
+  const add = pickBy(keys, hit, scene) !== 'only'
   // A box beside all rows
   if (first > last) return add ? undefined : { kind: 'none' }
   return { kind: 'box', rows: [first, last], span, add }

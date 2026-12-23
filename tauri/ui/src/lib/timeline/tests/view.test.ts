@@ -1,8 +1,8 @@
-import { expect, test, vi } from 'vitest'
+import { expect, onTestFinished, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { setLook, setTheme } from '$lib/kit'
 import type { Hit, TimelineWindow } from '..'
-import { bar, BLUE, GREEN, mark, promised, RED, rows, shell, stage, stopClock } from './stage'
+import { bar, BLUE, GREEN, mark, promised, RED, refused, rows, shell, soon, stage, stopClock, unhandled } from './stage'
 
 const many = (count: number) => rows(...Array.from({ length: count }, (_, at) => String(at)))
 
@@ -131,6 +131,68 @@ test('each view keeps its zoom and place, and a new one is as close as the last'
   await vi.waitFor(() => expect(it.drawn(RED)).toEqual([[40, 60]]))
 })
 
+test('a view that has fewer rows than when it was left', async () => {
+  const x = [bar('x', 0, 10, 20)]
+  const it = await stage({ viewKey: 'a', rows: many(40), bars: x })
+  it.scroller.scrollTop = 200
+  await vi.waitFor(() => expect(it.drawn(RED)).toEqual([]))
+  it.set({ viewKey: 'b', rows: many(4) })
+  it.set({ viewKey: 'a' })
+  expect(it.scroller.scrollTop).toBe(0)
+  expect(it.drawn(RED)).toEqual([[10, 20]])
+})
+
+const nothing: Record<string, (user: Awaited<ReturnType<typeof stage>>['user']) => Promise<void>> = {
+  'zooms out': async (user) => {
+    await user.hold('Control')
+    await user.wheel(100)
+    await user.letGo('Control')
+  },
+  pans: async (user) => {
+    await user.hold('Shift')
+    await user.wheel(100)
+    await user.letGo('Shift')
+  },
+}
+for (const [what, act] of Object.entries(nothing)) {
+  test(`who ${what} where all is seen already doesn’t bring the next one closer`, async () => {
+    const it = await stage({
+      bars: [bar('x', 0, 10, 20)],
+      frameWidth: 10 / 14,
+      viewKey: 'short',
+      extent: { start: 0, end: 40 },
+    })
+    expect(it.drawn(RED)).toEqual([[25, 50]])
+    await it.user.move(50, 0)
+    await act(it.user)
+    await soon(100)
+    it.set({ viewKey: 'long', extent: { start: 0, end: 1000 } })
+    expect(it.drawn(RED)).toEqual([[10, 20]])
+  })
+}
+
+test('the setting for the width of a frame acts at once, also on what was panned or zoomed', async () => {
+  const it = await stage({ bars: [bar('x', 0, 5, 10)], frameWidth: 20 / 14, viewKey: 'a' })
+  await it.user.move(50, 0)
+  await it.user.press('middle')
+  await it.user.move(48, 0)
+  await it.user.release('middle')
+  // From frame 1 on
+  expect(it.drawn(RED)).toEqual([[8, 18]])
+  it.set({ frameWidth: 40 / 14 })
+  expect(it.drawn(RED)).toEqual([[16, 36]])
+  it.set({ viewKey: 'b' })
+  expect(it.drawn(RED)).toEqual([[20, 40]])
+  it.handle().fit({ start: 0, end: 20 })
+  it.set({})
+  expect(it.drawn(RED)).toEqual([[25, 50]])
+  it.set({ frameWidth: 20 / 14 })
+  expect(it.drawn(RED)).toEqual([[13, 25]])
+  // And the next one is as close as this
+  it.set({ viewKey: 'c' })
+  expect(it.drawn(RED)).toEqual([[13, 25]])
+})
+
 test('an edit that makes everything longer doesn’t move the picture', async () => {
   const it = await stage({ bars: [bar('x', 0, 10, 20)] })
   it.handle().fit({ start: 0, end: 50 })
@@ -142,6 +204,81 @@ test('an edit that makes everything longer doesn’t move the picture', async ()
   it.handle().fit()
   it.set({ extent: { start: 0, end: 50 } })
   expect(it.drawn(RED)).toEqual([[20, 40]])
+})
+
+test('nor does one that makes room on the left, when nothing was zoomed yet', async () => {
+  const it = await stage({
+    bars: [bar('x', 0, 0, 5, { selected: true }), bar('y', 1, 40, 45, { color: GREEN })],
+    extent: { start: -10, end: 200 },
+    frameWidth: 10 / 14,
+    ondrag: () => {},
+    oncommit: () => {},
+  })
+  await it.user.take([12, 0], [9, 0])
+  const wider = {
+    extent: { start: -13, end: 200 },
+    bars: [bar('x', 0, -3, 2, { selected: true }), bar('y', 1, 40, 45, { color: GREEN })],
+  }
+  it.set(wider)
+  expect(it.drawn(GREEN, 1)).toEqual([[50, 55]])
+  await it.user.release()
+  await soon(350)
+  expect(it.drawn(GREEN, 1)).toEqual([[50, 55]])
+  // Undone
+  it.set({ extent: { start: -10, end: 200 }, bars: [...wider.bars] })
+  expect(it.drawn(GREEN, 1)).toEqual([[50, 55]])
+})
+
+test('what an editor does to the view while something is held waits, or the drag would go along', async () => {
+  const [onpick, oncommit] = [vi.fn(), vi.fn()]
+  const it = await stage({ bars: [bar('x', 0, 45, 65)], frameWidth: 20 / 14, onpick, oncommit })
+  // The view goes from 0 to 50. The editor shows whatever gets selected
+  const begins = () => it.drawn(RED)[0]![0]
+  onpick.mockImplementation(() => {
+    it.set({ bars: [bar('x', 0, 45, 65, { selected: true })] })
+    it.handle().reveal({ row: 0, from: 45, to: 65 })
+  })
+  // By a quarter of a frame
+  await it.user.take([95, 0], [95.5, 0])
+  expect(begins()).toBe(90)
+  await it.user.release()
+  expect(oncommit).not.toHaveBeenCalled()
+  await vi.waitFor(() => expect(begins()).toBe(60))
+  // Not on something else that is shown by then
+  await it.user.press()
+  it.handle().fit({ start: 45, end: 65 })
+  it.set({ viewKey: 'other' })
+  await it.user.release()
+  await soon()
+  expect(begins()).toBe(90)
+})
+
+test('turning the wheel that is held down to pan doesn’t make the picture jump', async () => {
+  const it = await stage({ bars: [bar('x', 0, 60, 62)], wheel: 'zoom' })
+  it.handle().fit({ start: 20, end: 80 })
+  await it.user.move(80, 1)
+  await it.user.press('middle')
+  await it.user.move(79, 1)
+  await it.user.wheel(-100)
+  await soon()
+  const [[before]] = it.drawn(RED) as [[number, number]]
+  await it.user.move(79, 1, { x: 1 })
+  const [[after]] = it.drawn(RED) as [[number, number]]
+  expect(Math.abs(after - before)).toBeLessThanOrEqual(1)
+})
+
+test('nothing is painted in playback, also when all props come as one object', async () => {
+  const it = await stage({ bars: [bar('x', 0, 10, 20)], playhead: 0, playing: true, frameWidth: 20 / 14 })
+  const real = CanvasRenderingContext2D.prototype.setTransform
+  const painted = vi.fn()
+  CanvasRenderingContext2D.prototype.setTransform = function (this: CanvasRenderingContext2D, ...to: never[]) {
+    painted()
+    return (real as (...to: never[]) => void).apply(this, to)
+  }
+  onTestFinished(() => void (CanvasRenderingContext2D.prototype.setTransform = real))
+  for (let playhead = 1; playhead <= 5; playhead++) it.set({ playhead })
+  expect(it.frameOf('.playhead')).toBe(10)
+  expect(painted).not.toHaveBeenCalled()
 })
 
 test('reveals what was selected elsewhere, and moves nothing that is seen already', async () => {
@@ -315,7 +452,7 @@ test('its keys, and those it leaves to the shell', async () => {
 
 test('no shortcut acts during a drag', async () => {
   const play = vi.fn()
-  const it = await stage({ bars: [bar('x', 0, 10, 20)], actions: { play }, oncommit: () => {} })
+  const it = await stage({ bars: [bar('x', 0, 10, 20, { selected: true })], actions: { play }, oncommit: () => {} })
   const reached = shell()
   await it.user.take([12, 0], [15, 0])
   await it.user.keys('{Delete}{Control>}z{/Control} ')
@@ -360,6 +497,100 @@ test('asks for what isn’t loaded, one question at a time', async () => {
   // The same place on something else
   it.set({ target: 'two' })
   await vi.waitFor(() => expect(asked).toHaveLength(3))
+})
+
+test('another target doesn’t wait for what the one before needed, and what has failed is asked for again', async () => {
+  const seen = unhandled()
+  const first = promised()
+  const asked = vi.fn((_: TimelineWindow): unknown => first.promise)
+  const it = await stage({ onwindow: asked, frameWidth: 50 / 14 })
+  await vi.waitFor(() => expect(asked).toHaveBeenCalledOnce())
+  asked.mockImplementation(() => Promise.reject(refused()))
+  it.set({ target: 'two' })
+  await vi.waitFor(() => expect(seen).toHaveBeenCalledOnce())
+  await soon()
+  // Not again and again
+  expect(asked).toHaveBeenCalledTimes(2)
+  first.resolve()
+  await soon()
+  expect(asked).toHaveBeenCalledTimes(2)
+  asked.mockImplementation(() => Promise.resolve())
+  it.handle().reveal({ from: 20, to: 21 })
+  await vi.waitFor(() => expect(asked).toHaveBeenCalledTimes(3))
+  it.handle().reveal({ from: 21, to: 22 })
+  await soon()
+  expect(asked).toHaveBeenCalledTimes(3)
+})
+
+test('moved in the page while scrolled, it shows and hits the same rows', async () => {
+  const onpick = vi.fn()
+  const it = await stage({ rows: many(60), onpick })
+  it.scroller.scrollTop = 200
+  await soon()
+  const outer = it.root.closest<HTMLElement>('.stage')!
+  const [parent, other] = [outer.parentElement!, document.createElement('div')]
+  parent.append(other)
+  onTestFinished(() => void parent.prepend(outer))
+  other.append(outer)
+  await soon()
+  const box = (first: number) => expect.objectContaining({ rows: [first, first + 2] }) as unknown
+  await it.user.drag([5, 2], [40, 4])
+  expect(onpick).toHaveBeenLastCalledWith(box(12), 'one')
+  // Gone for a while, and then its scrollbar is right too
+  outer.remove()
+  await soon()
+  parent.append(outer)
+  await vi.waitFor(() => expect(it.scroller.scrollTop).toBe(200))
+  await it.user.drag([5, 2], [40, 4])
+  expect(onpick).toHaveBeenLastCalledWith(box(12), 'one')
+})
+
+test('a browser that scrolls above the top for a moment, as on a Mac', async () => {
+  const it = await stage({ rows: many(60), bars: [bar('x', 0, 10, 20)] })
+  Object.defineProperty(it.scroller, 'scrollTop', { get: () => -7, set: () => {}, configurable: true })
+  it.scroller.dispatchEvent(new Event('scroll'))
+  it.set({ bars: [bar('x', 0, 30, 40)] })
+  expect(it.drawn(RED)).toEqual([[30, 40]])
+})
+
+test('hidden in a drag it sends nothing, also when nobody says that the focus is lost', async () => {
+  const [oncommit, oncancel] = [vi.fn(), vi.fn()]
+  const it = await stage({ bars: [bar('x', 0, 10, 20, { selected: true })], ondrag: () => {}, oncommit, oncancel })
+  const keep = (event: Event) => event.stopImmediatePropagation()
+  for (const type of ['focusout', 'blur']) {
+    addEventListener(type, keep, true)
+    onTestFinished(() => removeEventListener(type, keep, true))
+  }
+  await it.user.take([12, 0], [17, 0])
+  it.find('.stage').style.display = 'none'
+  await vi.waitFor(() => expect(oncancel).toHaveBeenCalledOnce())
+  await it.user.move(18, 0)
+  await it.user.release()
+  expect(oncommit).not.toHaveBeenCalled()
+})
+
+test('a band over the rows only, and one over the ruler too', async () => {
+  const it = await stage({ bands: [{ from: 10, to: 20, color: GREEN, over: true, ruler: false }] })
+  const ruler = it.find<HTMLCanvasElement>('.ruler canvas')
+  const onRuler = () => [...ruler.getContext('2d')!.getImageData(6 + 150, 1, 1, 1).data].slice(0, 3).join(', ')
+  expect(it.drawn(GREEN, 2)).toEqual([[10, 20]])
+  expect(`rgb(${onRuler()})`).not.toBe(GREEN)
+  it.set({ bands: [{ from: 10, to: 20, color: GREEN }] })
+  expect(`rgb(${onRuler()})`).toBe(GREEN)
+})
+
+test('no name of a bar is cut inside of a character', async () => {
+  const texts: string[] = []
+  const real = CanvasRenderingContext2D.prototype.fillText
+  CanvasRenderingContext2D.prototype.fillText = function (this: CanvasRenderingContext2D, text, x, y) {
+    texts.push(text)
+    real.call(this, text, x, y)
+  }
+  onTestFinished(() => void (CanvasRenderingContext2D.prototype.fillText = real))
+  const label = '😀'.repeat(12)
+  await stage({ bars: Array.from({ length: 10 }, (_, at) => bar(at, 0, at * 10, at * 10 + 6 + at / 3, { label })) })
+  expect(texts.filter((text) => text.startsWith('😀'))).not.toHaveLength(0)
+  expect(texts.filter((text) => /\p{Surrogate}/u.test(text))).toEqual([])
 })
 
 test('a new theme and another scale are there at once', async () => {

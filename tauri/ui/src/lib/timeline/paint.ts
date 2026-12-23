@@ -58,7 +58,7 @@ export function paintRuler(context: Context, scene: RulerScene, size: Size) {
     // Half a number would be another number
     if (x + px(3) + widthOf(context, label) <= width) context.fillText(label, x + px(3), snap(height * 0.42))
   }
-  for (const band of scene.bands) paintBand(context, band, scene, size)
+  for (const band of scene.bands) if (band.ruler !== false) paintBand(context, band, scene, size)
 }
 
 export function paintRows(context: Context, scene: RowsScene, size: Size) {
@@ -115,7 +115,9 @@ function paintBars(context: Context, scene: RowsScene, size: Size) {
   for (const bar of bars) {
     const above = bar.row * line - top
     if (above >= height || above + line <= 0) continue
-    const [from, to] = edgesOf(bar, places)
+    const edges = edgesOf(bar, places)
+    if (!edges) continue
+    const [from, to] = edges
     if (margin + to < 0 || margin + from > width) continue
     const x = snap(Math.max(margin + from, -9))
     const y = snap(above) + px(1)
@@ -288,7 +290,10 @@ function cut(context: Context, text: string, room: number, least: number): strin
   if (room < least) return ''
   const width = widthOf(context, text)
   if (width <= room) return text
-  let count = Math.floor((text.length * room) / width)
-  while (count > 0 && context.measureText(`${text.slice(0, count)}…`).width > room) count--
-  return count ? `${text.slice(0, count).trimEnd()}…` : ''
+  // Characters and not what a string counts, or half an emoji could be left
+  const characters = [...text]
+  let count = Math.floor((characters.length * room) / width)
+  const start = () => characters.slice(0, count).join('').trimEnd()
+  while (count > 0 && context.measureText(`${start()}…`).width > room) count--
+  return count ? `${start()}…` : ''
 }

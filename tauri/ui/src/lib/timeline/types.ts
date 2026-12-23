@@ -4,8 +4,8 @@ import type { MenuItem } from '$lib/kit'
 import type { Axis, Span } from './axis'
 
 /**
- * From Rust, and the same again after an undo. A mark that stands for several keys has an id of its own. With `ondrag` an
- * item keeps its id while it is moved; without, an id may be made of the row and the frame.
+ * From Rust, and the same again after an undo. No bar has the id of a mark. A mark that stands for several keys has an id of
+ * its own. With `ondrag` an item keeps its id while it is moved; without, an id may be made of the row and the frame.
  */
 export type ItemId = string | number
 
@@ -22,6 +22,7 @@ export interface Row {
   empty?: 'box' | 'scrub'
 }
 
+/** What ends before `extent` or begins after it isn't shown and can't be pressed. */
 export interface Bar {
   id: ItemId
   row: number
@@ -70,6 +71,8 @@ export interface Band {
   edge?: string
   /** Over the bars and marks, not behind them. */
   over?: boolean
+  /** False: only over the rows, such as for events that can only be looked at. The playhead can still be moved. */
+  ruler?: boolean
 }
 
 /** A handle on the ruler, such as the end of a cut. */
@@ -98,16 +101,24 @@ export type Picked =
   | { kind: 'none' }
   /**
    * In these rows, both included: bars that begin before `span.end` and end after `span.start`, and marks from `span.start`
-   * to `span.end`. No ids, because not all of them may be loaded.
+   * to `span.end`. One that ends before it begins counts as if it ended there. No ids, because not all of them may be loaded.
+   * `boxBy` is in the rows already.
    */
   | { kind: 'box'; rows: [first: number, last: number]; span: Span; add: boolean }
 
 /**
- * What a drag asks for, on everything that is selected: `id` is only the item that was taken hold of. A distance in frames and
- * no new times, as Rust does the arithmetic. It is a whole number unless `gesture` said `exact`.
+ * What a drag asks for, on everything that is selected. A distance in frames and no new times, as Rust does the arithmetic. It
+ * is a whole number unless `gesture` said `exact`.
+ *
+ * `id` is the item that was taken hold of. Rust must change nothing when it has that item and it isn't selected: the press may
+ * have been refused, and then something else would be moved.
  */
 export type Drag =
   | { kind: 'move'; id: ItemId; by: number; copy: boolean }
+  /**
+   * Each bar by itself: a frame of it is left at least, one that was shorter doesn't get longer, and one without an end keeps
+   * none.
+   */
   | { kind: 'start' | 'end'; id: ItemId; by: number }
   /** Of marks: each becomes `pivot + (at - pivot) * factor`, rounded half to even and kept inside of `extent`. */
   | { kind: 'scale'; id: ItemId; pivot: number; factor: number; copy: boolean }
@@ -117,7 +128,10 @@ export type Dragged = Drag | { kind: 'pin'; pin: string; at: number } | { kind: 
 
 /** As it was when the drag began. With `ondrag` the items and the extent change with it, so limits can't be measured by them. */
 export interface Before {
-  /** From the first to the last of what is dragged. What has no end counts with its start. */
+  /**
+   * From the first to the last of what is dragged. What has no end counts with its start. Only of what is loaded: with
+   * `onwindow`, measure by the first and last frame of the selection in Rust.
+   */
   selected: Span
   extent: Span
 }
@@ -175,7 +189,7 @@ export interface TimelineProps<Target> {
   playing?: boolean
   /** Each key keeps its own zoom and place while the timeline is there. */
   viewKey?: string
-  /** In rem. What is shown for the first time begins with frames this wide, or as wide as they were last. Left out: all fits. */
+  /** In rem, before any zoom. What is shown for the first time is as close as what was seen last. Left out: all fits. */
   frameWidth?: number
 
   /** The label at a time on the ruler. Left out: the frame. */
@@ -191,26 +205,32 @@ export interface TimelineProps<Target> {
   wheel?: 'rows' | 'zoom'
   /** Whether the playhead is set on whole frames. */
   snapSeek?: boolean
-  /** Whether a box selects what it touches or what has its middle inside. */
+  /** Whether a box is over the rows that it touches or over those whose middle is inside. */
   boxBy?: 'touch' | 'centre'
+  /** Only one item at a time can be selected. A press picks it whatever the modifiers, and there is no box. */
+  single?: boolean
   /** What the modifiers make of a drag. Shift adds to the selection unless it scales. */
   gesture?: (keys: Modifiers, hit: Hit) => { kind?: 'scale'; copy?: boolean; exact?: boolean }
-  /** The one place for the limits of a drag, so that what is shown is what Rust will do. See `clampGroup`. */
+  /**
+   * The limits of the drag as a whole, so that what is shown is what Rust will do. See `clampGroup`. Those of each item by
+   * itself belong in Rust.
+   */
   limit?: (drag: Drag, before: Before) => Drag
 
-  /** Give back the promise of the command: until then what was picked is shown as selected. */
+  /** Give back the promise of the command: until then what was picked is shown as selected. Left out: nothing can be picked. */
   onpick?: (pick: Picked, target: Target) => unknown
-  /** Released where it was pressed, after `onpick`. Not with Ctrl on an item. */
+  /** Released where it was pressed, after `onpick`. Not when Ctrl has added or removed an item. */
   onclick?: (hit: Hit) => void
   /** During a drag, each time it asks for something else. With it the timeline moves nothing itself: the items have to. */
   ondrag?: (drag: Drag, target: Target) => void
   /**
-   * Once, at the release, and not when nothing would change. Give back the promise of the command: until then the items are
-   * shown where they were dropped. Left out: nothing can be dragged.
+   * Once, at the release, and not when it was dragged back to where it began. Whether anything changes only Rust can say: a
+   * scale may round to the same frames. Give back the promise of the command: until then the items are shown where they were
+   * dropped. Left out: nothing can be dragged.
    */
   oncommit?: (drag: Drag, target: Target) => unknown
-  /** What `ondrag` got isn't wanted after all. */
-  oncancel?: () => void
+  /** What `ondrag` got isn't wanted after all. Give back the promise of the command: until then no row moves. */
+  oncancel?: () => unknown
   /** `done` is false while the button is down. */
   onseek?: (at: number, done: boolean) => void
   /** Shift on the ruler. A press without a drag clears the range. */
@@ -219,7 +239,10 @@ export interface TimelineProps<Target> {
   onpin?: (pin: string, at: number, target: Target) => void
   onlabel?: (row: number, keys: Modifiers) => void
   onfold?: (row: number, open: boolean) => void
-  /** What is seen isn't loaded. For editors with tens of thousands of items. The next one waits for the promise. */
+  /**
+   * What is seen isn't loaded. For editors with tens of thousands of items. The next one waits for the promise. What has failed
+   * is asked for again when the view changes.
+   */
   onwindow?: (window: TimelineWindow) => unknown
 
   actions?: TimelineActions
