@@ -128,7 +128,7 @@ test('the search', async () => {
   await expect.element(page.getByRole('status')).toBeVisible()
   panel.searchError = 'bad pattern'
   changed()
-  await expect.element(page.getByRole('alert')).toHaveTextContent('bad pattern')
+  await expect.element(page.getByRole('alert')).toHaveTextContent('PARAM_SE_Error_Search_Header bad pattern')
   await page.getByRole('button', { name: 'PARAM_FieldWindow_CogMenu_Filter_By_Modified' }).click()
   await vi.waitFor(() => expect(panel.search).toBe('modified'))
   await expect
