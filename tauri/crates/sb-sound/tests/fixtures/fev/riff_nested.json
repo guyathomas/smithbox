@@ -1,0 +1,358 @@
+{
+  "file": {
+    "strings": [
+      "master",
+      "c107000000",
+      "c107000001",
+      "s1000000000",
+      "c10700000",
+      "C107000002",
+      "/c1070/c107000000",
+      "/c1070/other",
+      "v107000003\n",
+      "x99999999999",
+      "caf?",
+      "",
+      "a123456789"
+    ],
+    "sound_defs": [
+      {
+        "name": "/c1070/c107000000",
+        "property_index": 0,
+        "waveforms": [
+          {
+            "weight": 100,
+            "path": "N:\\FRPG\\data\\Sound\\c1070\\c107000000.wav",
+            "bank": 0,
+            "bank_name": "frpg_c1070",
+            "index": 0,
+            "length_ms": 12221,
+            "file_stem": "c107000000"
+          },
+          {
+            "weight": 100,
+            "path": "c1070/c107000000b.wav",
+            "bank": 1,
+            "bank_name": "frpg-c1080",
+            "index": 7,
+            "length_ms": 17448,
+            "file_stem": "c107000000b"
+          }
+        ]
+      },
+      {
+        "name": "/c1070/other",
+        "property_index": 1,
+        "waveforms": [
+          {
+            "weight": 2000,
+            "path": "plain",
+            "bank": 0,
+            "bank_name": "frpg_c1070",
+            "index": 3,
+            "length_ms": 5416,
+            "file_stem": "plain"
+          }
+        ]
+      },
+      {
+        "name": "/c1070/c107000000",
+        "property_index": 2,
+        "waveforms": []
+      },
+      {
+        "name": "/c1070/other",
+        "property_index": 0,
+        "waveforms": [
+          {
+            "weight": 100,
+            "path": "a.b\\c.d.wav",
+            "bank": 9,
+            "bank_name": null,
+            "index": 1,
+            "length_ms": 13825,
+            "file_stem": "c.d"
+          },
+          {
+            "weight": 100,
+            "path": "..",
+            "bank": -1,
+            "bank_name": null,
+            "index": 2,
+            "length_ms": 8207,
+            "file_stem": "."
+          },
+          {
+            "weight": 100,
+            "path": "dir.x/",
+            "bank": 2,
+            "bank_name": "sprj_c1020_eng",
+            "index": 4,
+            "length_ms": 10711,
+            "file_stem": ""
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "name": "c107000000",
+        "offset": 474,
+        "layer_count": 1,
+        "first_layer_instances": 1,
+        "def_indices": [
+          0
+        ],
+        "layers_found": 1,
+        "partial": false,
+        "complete": true
+      },
+      {
+        "name": "c107000001",
+        "offset": 666,
+        "layer_count": 3,
+        "first_layer_instances": 1,
+        "def_indices": [
+          1,
+          0
+        ],
+        "layers_found": 3,
+        "partial": true,
+        "complete": false
+      },
+      {
+        "name": "s1000000000",
+        "offset": 1022,
+        "layer_count": 2,
+        "first_layer_instances": 1,
+        "def_indices": [
+          3,
+          0
+        ],
+        "layers_found": 2,
+        "partial": false,
+        "complete": true
+      },
+      {
+        "name": "v107000003\n",
+        "offset": 1710,
+        "layer_count": 1,
+        "first_layer_instances": 256,
+        "def_indices": [
+          2
+        ],
+        "layers_found": 1,
+        "partial": true,
+        "complete": false
+      },
+      {
+        "name": "a123456789",
+        "offset": 1902,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000000",
+        "offset": 2094,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000000",
+        "offset": 2286,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 2478,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 2670,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 2862,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 3054,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 3246,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 3438,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 3630,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 3822,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 4014,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 4206,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c107000001",
+        "offset": 4398,
+        "layer_count": 1,
+        "first_layer_instances": 1,
+        "def_indices": [
+          0
+        ],
+        "layers_found": 1,
+        "partial": false,
+        "complete": true
+      },
+      {
+        "name": "c107000001",
+        "offset": 4802,
+        "layer_count": 2,
+        "first_layer_instances": 1,
+        "def_indices": [
+          1,
+          2
+        ],
+        "layers_found": 2,
+        "partial": false,
+        "complete": true
+      }
+    ],
+    "error": null,
+    "legacy": false,
+    "bank_names": [
+      "frpg_c1070",
+      "frpg-c1080",
+      "sprj_c1020_eng"
+    ],
+    "events_for_bank": [
+      [
+        474,
+        666,
+        1022,
+        4398,
+        4802
+      ],
+      [
+        474,
+        666,
+        1022,
+        4398
+      ],
+      [
+        1022
+      ],
+      [
+        474,
+        666,
+        1022,
+        4398,
+        4802
+      ],
+      []
+    ]
+  },
+  "bank_names": [
+    "frpg_c1070",
+    "frpg-c1080",
+    "sprj_c1020_eng"
+  ],
+  "strings": [
+    "master",
+    "c107000000",
+    "c107000001",
+    "s1000000000",
+    "c10700000",
+    "C107000002",
+    "/c1070/c107000000",
+    "/c1070/other",
+    "v107000003\n",
+    "x99999999999",
+    "caf?",
+    "",
+    "a123456789"
+  ]
+}
