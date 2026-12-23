@@ -59,14 +59,33 @@ the end of [wave-1.md](wave-1.md).
 | Sound | script-sound-formats | started |
 | 3D frame speed | renderer-gpu-core, renderer-presenter | started |
 | Code editor and timeline | core-code-editor, core-timeline | started |
+| Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | started |
+| Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
+| Text backend and MCP server | script-text-core, core-mcp-host | started |
+| Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | started |
+| Map loading (wave 3) | map-read, map-meta, map-query-core | started |
+
+Shared by several streams and merged: the arithmetic of .NET's `System.Numerics`, `sb_io::numerics` (#9).
 
 ## Never tried yet
 
 - A real game file. Everything is compared with what the C# writes from made-up data.
 - A real Oodle library (Kraken compression: Sekiro, Elden Ring, Armored Core VI, Nightreign).
-- The program in its Windows window. CI builds it and runs the tests on Windows, without opening it.
+- The program in its Windows window. A run of `tauri.yml` builds it and runs the tests on Windows, without opening it.
 
 The maintainer tests these with the first usable Windows build. What to check is at the end of [wave-1.md](wave-1.md).
+
+## What the local checks can't show
+
+Pull requests are checked on Linux only. The code for Windows and macOS is type-checked there, but its tests don't run, so a run of
+`tauri.yml` comes before every build that the maintainer gets. Earlier runs found faults that Linux didn't show:
+
+- names of files that differ only in case, and files that are in use or just being removed
+- line endings and `\` in paths that tests compare
+- the program with its window, and the C and C++ libraries built with Microsoft's compiler
+- DirectX 12, WebView2 and the real Oodle library
+
+Last run on Windows that passed: 2026-12-23, #10.
 
 ## Known and still open
 
