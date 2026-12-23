@@ -67,6 +67,7 @@ dependencies = [
  "parking_lot",
  "sb-contract",
  "sb-core",
+ "sb-servers",
  "sb-settings",
  "serde",
  "serde_json",
