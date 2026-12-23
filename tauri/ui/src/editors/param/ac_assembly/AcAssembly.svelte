@@ -3,8 +3,9 @@
   import { ApiError, resource, useProject, type FailedFile } from '$lib/api'
   import { Button, EmptyState, ErrorPanel, Progress, t, TextField, tooltip } from '$lib/kit'
   import { useView } from '$lib/shell'
-  import type { AcName, TypedAcDesignId } from '../../../bindings/ed-param/ac_assembly'
+  import type { AcName } from '../../../bindings/ed-param/ac_assembly'
   import { panelOutdated } from '../ui_shell_lists/shared'
+  import { choicesOf } from './choices.svelte'
   import NewDesign from './NewDesign.svelte'
   import Paint from './Paint.svelte'
   import Parts from './Parts.svelte'
@@ -13,13 +14,14 @@
   const api = useProject()
   const view = useView()
 
-  let typed = $state.raw<TypedAcDesignId>()
-  /** The design to copy, at first the one that the C# program takes. */
-  let template = $state(1200)
+  const choices = $derived(choicesOf(api.id, view.view))
 
   const outdated = panelOutdated(api.id, () => view.view)
   const answer = resource(
-    () => api.call('param/ac-assembly/panel', { view: view.view, typed: typed ?? null, template }),
+    () => {
+      const { typed, template } = choices
+      return api.call('param/ac-assembly/panel', { view: view.view, typed: typed ?? null, template })
+    },
     {
       outdated: (event, value) =>
         outdated(event, value) || (event.kind === 'files-changed' && event.project === api.id),
@@ -108,7 +110,7 @@
         <EmptyState title={t('PARAM_AcAssembly_Select_Row')} />
       {/if}
       {#if row && create}
-        <NewDesign {row} {create} bind:typed bind:template />
+        <NewDesign {row} {create} {choices} />
       {/if}
       {#if error}<ErrorPanel {error} />{/if}
       {#if row && design}
@@ -124,7 +126,7 @@
           </Section>
         {/if}
         <Parts {design} {row} />
-        {#if design.records.length}<Paint {design} />{/if}
+        {#if design.records.length}<Paint {design} {choices} />{/if}
       {/if}
     </div>
     <div class="bottom">
@@ -158,6 +160,7 @@
   }
 
   .content {
+    container-type: inline-size;
     display: flex;
     flex: 1;
     flex-direction: column;

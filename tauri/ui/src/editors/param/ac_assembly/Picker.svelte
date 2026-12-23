@@ -3,7 +3,7 @@
 <script lang="ts" generics="T">
   import { tick } from 'svelte'
   import { ApiError, type ListRow } from '$lib/api'
-  import { Button, Icon, Popup, SearchField, t, VirtualList } from '$lib/kit'
+  import { afterSelecting, Button, Icon, Popup, SearchField, t, VirtualList } from '$lib/kit'
 
   interface Props {
     /** What is chosen. */
@@ -74,6 +74,32 @@
     }
   }
 
+  /** What the keys below do, one after another. */
+  let keys: Promise<unknown> = Promise.resolve()
+
+  /**
+   * Down and Enter go from the search to the first row that it found, and Enter takes it. The list would take a row of before
+   * the search, and forget a step when the next one comes early: so each key waits here until the one before is done.
+   */
+  function key(event: KeyboardEvent) {
+    const { key, target } = event
+    const isSearch = target instanceof HTMLInputElement
+    if ((key !== 'Enter' && key !== 'ArrowDown') || target instanceof HTMLButtonElement) return
+    if (!event.isTrusted || event.isComposing || event.keyCode === 229) return
+    event.preventDefault()
+    event.stopPropagation()
+    // The search field sends its text when it is left, and the list hears of it a tick later
+    list?.focus()
+    keys = keys.then(tick)
+    const element = document.activeElement
+    const press = (key: string) => {
+      const send = async () => open && element?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+      keys = keys.then(() => afterSelecting(send))
+    }
+    if (isSearch && (search || (key === 'ArrowDown' && current === undefined))) press('Home')
+    if (!isSearch || key === 'Enter') press(key)
+  }
+
   const isMiddle = (event: MouseEvent) => event.button === 1
 </script>
 
@@ -97,7 +123,7 @@
 </span>
 
 <Popup bind:open anchor={button} match role="dialog" aria-label={label}>
-  <div class="box">
+  <div class="box" role="presentation" onkeydowncapture={key}>
     <div class="search">
       <SearchField
         bind:this={field}
@@ -106,7 +132,6 @@
         label={searchLabel}
         placeholder={t('PARAM_AcAssembly_Filter_Hint')}
         tip={searchLabel}
-        onleave={() => list?.focus()}
       />
     </div>
     {#if none}

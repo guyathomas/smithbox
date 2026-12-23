@@ -5,9 +5,10 @@
   import { report } from '$lib/shell'
   import type { AcDesign, SetAcColor } from '../../../bindings/ed-param/ac_assembly'
   import { history } from '../ui_shell_lists/shared'
+  import type { Choices } from './choices.svelte'
   import Section from './Section.svelte'
 
-  let { design }: { design: AcDesign } = $props()
+  let { design, choices }: { design: AcDesign; choices: Choices } = $props()
 
   type Bytes = SetAcColor['value']
   type Place = Pick<SetAcColor, 'design' | 'record' | 'color'>
@@ -24,7 +25,7 @@
   const api = useProject()
   const group = $props.id()
 
-  let record = $state(0)
+  const record = $derived(choices.record)
   const colors = $derived(design.records[record] ?? [])
 
   const toColor = ([r, g, b, a]: Bytes): Color => ({ r: r / 255, g: g / 255, b: b / 255, a: a / 255 })
@@ -64,7 +65,7 @@
   >
     {#each design.records as colors, index (index)}
       <label>
-        <input type="radio" class="kit-hidden" name={group} value={index} bind:group={record} />
+        <input type="radio" class="kit-hidden" name={group} value={index} bind:group={choices.record} />
         <span>{t('PARAM_AcAssembly_Coloring_Record', index)}</span>
         <span class="swatches">
           {#each colors.slice(0, mainKeys.length) as [r, g, b], at (at)}

@@ -3,28 +3,20 @@
   import { useProject } from '$lib/api'
   import { Button, NumberField, t, tooltip } from '$lib/kit'
   import { report } from '$lib/shell'
-  import type { AcNewDesign, AcRow, TypedAcDesignId } from '../../../bindings/ed-param/ac_assembly'
+  import type { AcNewDesign, AcRow } from '../../../bindings/ed-param/ac_assembly'
+  import type { Choices } from './choices.svelte'
   import Picker from './Picker.svelte'
   import Section from './Section.svelte'
 
-  interface Props {
-    row: AcRow
-    create: AcNewDesign
-    typed: TypedAcDesignId | undefined
-    /** The ID of the design to copy. */
-    template: number
-  }
-
-  let { row, create, typed = $bindable(), template = $bindable() }: Props = $props()
+  let { row, create, choices }: { row: AcRow; create: AcNewDesign; choices: Choices } = $props()
 
   const api = useProject()
 
-  /** What was typed counts at once: the click that leaves the field can be on the button. */
-  const id = $derived(!create.isLinked && typed?.row === row.row ? typed.id : create.id)
+  // What was typed or picked counts at once: the answer about it can come after the click on the button
+  const id = $derived(!create.isLinked && choices.typed?.row === row.row ? choices.typed.id : create.id)
 
   const make = () =>
-    create.template &&
-    void api.call('param/ac-assembly/create', { row: row.row, template: create.template.id, id }).catch(report)
+    void api.call('param/ac-assembly/create', { row: row.row, template: choices.template, id }).catch(report)
   const link = () => void api.call('param/ac-assembly/link', { row: row.row, id }).catch(report)
 </script>
 
@@ -41,7 +33,7 @@
           target={row.row}
           label={t('PARAM_AcAssembly_New_ID')}
           error={create.problem ?? undefined}
-          oncommit={(id, row) => void (typed = { row, id })}
+          oncommit={(id, row) => void (choices.typed = { row, id })}
         />
       </div>
     {/if}
@@ -55,7 +47,7 @@
         current={create.template.id >>> 0}
         searchLabel={t('PARAM_AcAssembly_Search_Designs')}
         target={undefined}
-        onpick={(design) => void (template = Number(design?.cells[0]))}
+        onpick={(design) => void (choices.template = Number(design?.cells[0]))}
       />
     {/if}
   </div>

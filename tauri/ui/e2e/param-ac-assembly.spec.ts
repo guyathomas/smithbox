@@ -102,6 +102,17 @@ test('the design of an AC', async ({ page }) => {
   await expect(tool.getByRole('alert')).toBeVisible()
   await field('Head').press('Escape')
 
+  // By the keyboard: the first one that the search finds
+  const arm = tool.getByRole('button', { name: 'R-Arm Unit: Rifle' })
+  for (const keys of [['Enter'], ['ArrowDown', 'Enter']]) {
+    await arm.click()
+    await page.keyboard.type('blade')
+    for (const key of keys) await page.keyboard.press(key)
+    await expect(field('R-Arm Unit')).toHaveValue('20000')
+    await page.keyboard.press('Control+z')
+    await expect(arm).toBeVisible()
+  }
+
   // A colour: one step, however long it is picked
   await tool.getByText('Record 2', { exact: true }).click()
   const main = tool.getByRole('button', { name: /^Main: / })
@@ -165,6 +176,8 @@ test('the design of an AC', async ({ page }) => {
 
   // To the row of a part
   await select(1200)
+  await page.setViewportSize({ width: 1000, height: 800 })
+  await picture(page, '7-narrow')
   await tool.getByRole('button', { name: 'Head: Open this row in a new view.' }).click()
   await expect(tool.getByText('Select a CharaInitParam row.')).toBeVisible()
   expect(problems).toEqual([])

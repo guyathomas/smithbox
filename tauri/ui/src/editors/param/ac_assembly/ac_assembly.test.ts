@@ -40,7 +40,11 @@ const refuse = (message: string) => () => {
   throw new ApiError({ code: 'Invalid', message, details: null })
 }
 
-async function setup(change: Partial<AcPanel> = {}, more: MockHandlers = {}) {
+/** The tool remembers what was chosen in a view, so each test has its own. */
+let view = 1
+
+async function setup(change: Partial<AcPanel> = {}, more: MockHandlers = {}, width?: number) {
+  view++
   const lists = fakeLists({
     'param/ac-assembly/designs': [
       { id: 1000, cells: ['1000', 'Nightfall'] },
@@ -63,8 +67,20 @@ async function setup(change: Partial<AcPanel> = {}, more: MockHandlers = {}) {
     docs: [7],
     ...change,
   }
+  /** The search finds by the ID, and the chosen row is the active one. */
+  const searched = (args: unknown) => {
+    const { search, current } = args as { search: string; current: number | null }
+    lists.active = current
+    return { filter: search }
+  }
   const mock = mockBackend({
     ...lists.handlers,
+    'list/open': (open, context) => lists.handlers['list/open']!({ ...open, args: searched(open.args) }, context),
+    // Not at once
+    'list/refresh': async (refresh, context) => {
+      await new Promise((resolve) => setTimeout(resolve, 60))
+      return lists.handlers['list/refresh']!({ ...refresh, args: searched(refresh.args) }, context)
+    },
     'param/ac-assembly/panel': () => panel,
     'param/ac-assembly/create': () => ({ docs: [], ids: 'All', reveal: null }),
     'param/ac-assembly/link': () => null,
@@ -77,14 +93,14 @@ async function setup(change: Partial<AcPanel> = {}, more: MockHandlers = {}) {
     'project/navigate': () => null,
     ...more,
   })
-  const page = await render(Panel)
+  const page = await render(Panel, { view, width })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
   return {
     mock,
     page,
     panel,
     sent,
-    changed: () => mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view: 2, change: 'Selection' }),
+    changed: () => mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view, change: 'Selection' }),
     button: (name: string | RegExp) => page.getByRole('button', { name, exact: true }),
     field: (name: string) => page.getByRole('textbox', { name, exact: true }),
   }
@@ -128,11 +144,11 @@ test('a design is made from another one', async () => {
   await page.getByRole('button', { name: '1000 Nightfall' }).click()
   await vi.waitFor(() => expect(sent('param/ac-assembly/panel').at(-1)).toMatchObject({ template: 1000 }))
 
-  // The click on the button leaves the field
+  // The panel still shows the design of before. The click on the button leaves the field
   await field('PARAM_AcAssembly_New_ID').fill('77')
   await button('PARAM_AcAssembly_Create').click()
-  await vi.waitFor(() => expect(sent('param/ac-assembly/create')).toEqual([{ row: 11, template: 1200, id: '77' }]))
-  expect(sent('param/ac-assembly/panel').at(-1)).toEqual({ view: 2, typed: { row: 11, id: '77' }, template: 1000 })
+  await vi.waitFor(() => expect(sent('param/ac-assembly/create')).toEqual([{ row: 11, template: 1000, id: '77' }]))
+  expect(sent('param/ac-assembly/panel').at(-1)).toEqual({ view, typed: { row: 11, id: '77' }, template: 1000 })
 })
 
 test('a new design can need another ID, or be there already', async () => {
@@ -181,17 +197,6 @@ test('parts are typed, picked and emptied', async () => {
   await vi.waitFor(() => expect(last()).toEqual({ design: 1200, slot: 9, value: '200' }))
   expect(page.getByRole('dialog').query()).toBeNull()
 
-  // By the keyboard: the search, then the list
-  await button('R-Arm: Rifle').click()
-  await userEvent.keyboard('i')
-  await vi.waitFor(() =>
-    expect(sent('list/refresh').at(-1)).toMatchObject({ args: { slot: 9, search: 'i', current: 31 } }),
-  )
-  await userEvent.keyboard('{ArrowDown}')
-  await userEvent.keyboard('{Home}')
-  await userEvent.keyboard('{Enter}')
-  await vi.waitFor(() => expect(last()).toEqual({ design: 1200, slot: 9, value: '100' }))
-
   await button('FCS: PARAM_AcAssembly_Empty').click()
   await page.getByRole('dialog').getByRole('button', { name: 'PARAM_AcAssembly_Empty' }).click()
   await vi.waitFor(() => expect(last()).toEqual({ design: 1200, slot: 6, value: '-1' }))
@@ -203,6 +208,51 @@ test('parts are typed, picked and emptied', async () => {
 
   await button('PARAM_AcAssembly_Fill_From_Row').click()
   await vi.waitFor(() => expect(sent('param/ac-assembly/fill')).toEqual([{ design: 1200, row: 11 }]))
+})
+
+test.for([
+  ['the first one that is found', '20{Enter}', '200'],
+  ['the same by the down arrow', '20{ArrowDown}{Enter}', '200'],
+  ['one below the first', '0{ArrowDown}{ArrowDown}{Enter}', '200'],
+  ['one below that is there', '{ArrowDown}{ArrowDown}{Enter}', '200'],
+  ['the one that is there', '{Enter}', '100'],
+] as const)('by the keyboard: %s', async ([, keys, value]) => {
+  const { page, button, sent } = await setup()
+  await button('R-Arm: Rifle').click()
+  await expect.element(page.getByRole('option')).toHaveLength(2)
+  // Faster than the list
+  await userEvent.keyboard(keys)
+  await vi.waitFor(() => expect(sent('param/ac-assembly/part')).toEqual([{ design: 1200, slot: 9, value }]))
+  expect(page.getByRole('dialog').query()).toBeNull()
+})
+
+test('by the keyboard: nothing is found, and an empty slot', async () => {
+  const { page, button, sent } = await setup()
+  await button('FCS: PARAM_AcAssembly_Empty').click()
+  await expect.element(page.getByRole('option')).toHaveLength(2)
+  await userEvent.keyboard('300{Enter}')
+  await expect.element(page.getByText('KIT_No_Matches')).toBeVisible()
+  await expect.element(page.getByRole('dialog')).toBeVisible()
+  expect(sent('param/ac-assembly/part')).toEqual([])
+  await userEvent.keyboard('{Escape}')
+  // Enter alone takes nothing, the arrow the first
+  await button('FCS: PARAM_AcAssembly_Empty').click()
+  await expect.element(page.getByRole('option')).toHaveLength(2)
+  await userEvent.keyboard('{Enter}')
+  await expect.element(page.getByRole('dialog')).toBeVisible()
+  await userEvent.keyboard('{Escape}')
+  await button('FCS: PARAM_AcAssembly_Empty').click()
+  await expect.element(page.getByRole('option')).toHaveLength(2)
+  await userEvent.keyboard('{ArrowDown}{Enter}')
+  await vi.waitFor(() => expect(sent('param/ac-assembly/part')).toEqual([{ design: 1200, slot: 6, value: '100' }]))
+})
+
+test.for([265, 300, 380, 390, 480])('the name of a part has room at %d pixels', async (width) => {
+  const parts = design.parts.map((part) => ({ ...part, name: 'L-Back Unit' }))
+  const { button } = await setup({ design: { ...design, parts } }, {}, width)
+  const shown = button('L-Back Unit: Rifle').element().querySelector('.kit-cut .kit-cut')!
+  shown.textContent = 'VP-66LS PRECISION LINEAR RIFLE'
+  expect(shown.clientWidth).toBeGreaterThan(100)
 })
 
 test('a part that is refused says why', async () => {
@@ -248,6 +298,24 @@ test('colours', async () => {
   )
   await button('PARAM_AcAssembly_Copy_Record_To_All').click()
   await vi.waitFor(() => expect(sent('param/ac-assembly/copy-record')).toEqual([{ design: 1200, record: 3 }]))
+})
+
+test('the record of the colours stays while a row without a design or another tool is shown', async () => {
+  const { page, panel, changed } = await setup()
+  const third = page.getByRole('radio', { name: 'Record 3' })
+  await page.getByText('Record 3').click()
+  await expect.element(third).toBeChecked()
+  panel.design = null
+  changed()
+  await expect.element(third).not.toBeInTheDocument()
+  panel.design = design
+  changed()
+  await expect.element(third).toBeChecked()
+  await page.rerender({ view: view + 1000 })
+  await expect.element(page.getByRole('radio', { name: 'Record 0' })).toBeChecked()
+  await page.unmount()
+  const again = await render(Panel, { view })
+  await expect.element(again.getByRole('radio', { name: 'Record 3' })).toBeChecked()
 })
 
 test('its own save', async () => {

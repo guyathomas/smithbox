@@ -31,7 +31,7 @@
     {#each design.parts as part (part.slot)}
       {const place = $derived({ design: design.id, slot: part.slot })}
       <span class="name">{part.name}</span>
-      <span {@attach tooltip(t('PARAM_AcAssembly_Part_ID_TT', part.param))}>
+      <span class="id" {@attach tooltip(t('PARAM_AcAssembly_Part_ID_TT', part.param))}>
         <NumberField value={String(part.id)} target={place} label={part.name} oncommit={set} />
       </span>
       <Picker
@@ -88,6 +88,21 @@
 
   .others {
     grid-template-columns: max-content minmax(0, 12rem);
+  }
+
+  /* In a narrow panel the part and its button get a line of their own */
+  @container (width < 26rem) {
+    .parts {
+      grid-template-columns: max-content minmax(0, 1fr) auto;
+    }
+
+    .id {
+      grid-column: 2 / -1;
+    }
+
+    .parts > :global(.picker) {
+      grid-column: 2;
+    }
   }
 
   .name {
