@@ -1,0 +1,55 @@
+//! What the rest of the renderer is built on: the graphics card, memory shared by many meshes and materials, shaders and
+//! pipelines.
+//!
+//! A frame works in this order. Any thread allocates from the pools and writes to its slots. The render thread then calls
+//! [`BufferPool::update`] with the frame's encoder, before anything else, and draws.
+//!
+//! A card can be lost at any time ([`Gpu::lost`]). Everything here then does nothing, without a panic, until all of it is
+//! made again with a new [`Gpu`].
+
+mod buffer_pool;
+mod compute;
+mod device;
+mod free_list;
+mod geometry_pool;
+mod pipelines;
+mod preprocess;
+mod readback;
+mod samplers;
+mod shaders;
+
+use sb_core::app_host::crash::guarded;
+
+pub use buffer_pool::{BufferPool, BufferSlot, PoolStats};
+pub use compute::ComputePass;
+pub use device::{Gpu, GpuError, GpuOptions, RejectedGpu};
+pub use free_list::FreeList;
+pub use geometry_pool::{GeometryBuffers, GeometryPool, GeometrySlot};
+pub use pipelines::{Constants, PipelineError, PipelineState, Pipelines, RenderPipelineDesc, VertexLayout};
+pub use preprocess::{ShaderFile, ShaderFiles};
+pub use readback::{read_buffer, read_texture, Image, ReadError};
+pub use samplers::Samplers;
+pub use shaders::{check_shader, Shader, ShaderError, ShaderKey, Shaders};
+
+/// The shader files of this package, for [`Shaders::new`]
+pub const SHADERS: &[ShaderFile] = &[("FullScreen.wgsl", include_str!("shaders/FullScreen.wgsl"))];
+
+type Callback = Box<dyn FnOnce() + Send>;
+
+/// Calls all of them, also when one panics
+fn call(gpu: &Gpu, callbacks: Vec<Callback>) {
+    for callback in callbacks {
+        if guarded(callback).is_none() {
+            gpu.report("a callback panicked".to_owned());
+        }
+    }
+}
+
+/// Memory that can't be had: the graphics card is out of it, or has a limit
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error("{label} needs {wanted} bytes of video memory, and can have {limit}")]
+pub struct OutOfMemory {
+    pub label: String,
+    pub wanted: u64,
+    pub limit: u64,
+}
