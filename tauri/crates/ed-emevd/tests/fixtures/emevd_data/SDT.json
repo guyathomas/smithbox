@@ -1,0 +1,436 @@
+{
+  "Files": {
+    "game/event/M11_00_00_00.emevd": "RVZEAAD/Af/NAAAA0AIAAAIAAAAAAAAAkAAAAAAAAAAHAAAAAAAAAPAAAAAAAAAAAAAAAAAAAADQAQAAAAAAAAIAAAAAAAAA0AEAAAAAAAADAAAAAAAAAHACAAAAAAAAAAAAAAAAAADQAgAAAAAAAGAAAAAAAAAAEAIAAAAAAAAAAAAAAAAAANACAAAAAAAAAQAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAFAAAAAAAAAEAAAAAAAAAAAQAAAAAAAABAAAAAAAAAAAIAAAAAAAAA0gcAAAcAAAAIAAAAAAAAAAAAAAAAAAAA///////////VBwAAAQAAAAgAAAAAAAAACAAAAAAAAAD//////////wEAAAACAAAADAAAAAAAAAAQAAAAAAAAAP//////////BAAAACUAAAAYAAAAAAAAABwAAAAAAAAAAAAAAAAAAADTBwAAMAAAABAAAAAAAAAANAAAAAAAAAAgAAAAAAAAANQHAAALAAAACAAAAAAAAABEAAAAAAAAAP//////////0AcAAAAAAAAMAAAAAAAAAEwAAAAAAAAA//////////8CAAAABgAAAAAAAAAAAAAA//////////8BAAAAAAAAAAIAAAAFAAAAAAAAAAAAAAD//////////wEAAAAAAAAAAAAAAAAAAAAAAMBCAAChAABbAAAAAAAAAOFiAABrAAAAAM3YoQC0AOiRAAAAAAAAAAAAAIUABSUAAAB4AAgAAAAAAADVAAAAAJAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAAgAAAAMAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAQAAAABAAAA",
+    "game/event/common.emevd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAA0AAAAE0RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjadZI/SwNBEMV/yUVX/AOCIiksAkrASrBRxCJFLKzERizS2FmoiCJYaYp8ACuxCOKnEAuxSWMjBI0Be7EQCdgLJ5PdiXvH3mtmZ9+bt7Ozu75dhTgXPwOVCCIsLl0cc7GUI4F6PpyrrKRGDuItuM2oV14xlEwHvgotf3ALLVd/Reyg+iUXowxj1WveNjaOZ/gWgBlgkqRO+Rdjjxhx+7MBXmZcdPvzKf7VwBQg5wjWUvy7sbPS+krAfxSYdvs7Kb5jYNjrez/FS295r/+zwP3x7l8P8HNe//qv/DnrG7LyOJjv1h1wtNg7nLjY5JQWb03uD9gDuvDEp4iqlK26S+GjvyhD4weuoAWrfaPf5V0aHP8f/22FC18bQI3mDdA7B66BE3lMD/o9tH+dg+TC/QEKkJaL",
+    "game/event/common_func.emevd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAnAAAADVRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjacw1zYWD4z/j/LAMDQwETAwMTAwRMgNLsUPoDAyq4wIidD9NvAGNAAchsEEjAoR8mzxEXywqiWdDsQ1MOB5xQ9cxQfgOaegUs5oDU8qCJ/4eCy+wMDPogd0DFedDkr7IzMHAimSuCRb83kvtN0OSZoWbD5C3Q5C9AAxxmrw2aPMiz3AwMDAJQcQ80+dsMBxg2gdy10o+B4U4Jw15kdRcYGFYwCC8wBYtMh0h8fwALAnkQAQt/hnaY8AoGhitf4OEEC2cYgIUTKFxBGC3aMeQBE7VXdw==",
+    "game/event/common_macro.emevd": "RVZEAAD/Af/NAAAAIAIAAAIAAAAAAAAAkAAAAAAAAAAGAAAAAAAAAPAAAAAAAAAAAAAAAAAAAACwAQAAAAAAAAAAAAAAAAAAsAEAAAAAAAABAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAgAgAAAAAAAFAAAAAAAAAAsAEAAAAAAAAAAAAAAAAAACACAAAAAAAABgAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////wIAAAAAAAAABwAAAAAAAAACAAAAAAAAAIAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAEAAAAMAAAAAAAAAAAAAAAAAAAA//////////8EAAAALQAAABAAAAAAAAAADAAAAAAAAAD//////////9kHAAAAAAAADAAAAAAAAAAcAAAAAAAAAP//////////AwAAABEAAAAEAAAAAAAAACgAAAAAAAAA///////////TBwAAKgAAABAAAAAAAAAALAAAAAAAAAD//////////9QHAAATAAAACAAAAAAAAAA8AAAAAAAAAP//////////igAAAACXAAAA1wAAAAAAAAAAAKkSGgAAAABfACwAAAAAAAAACFkAANMAACkAAHUAeAAAAAAAAAAAYAAAAASgAL5hAI8AAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAQAAAA==",
+    "game/event/common_macro.emevd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAfAAAAC/RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjacw1zYWD4z/j/LAMDwwdGBgZGBgiYAKVZoPQBBlTgAFXIiMZngvI3wCSgAGQ2CARA+Qk45FnR7IUBmLkwANN+lZ2BgZOBgUEBTf4/FFxhZ2AwYGBg4ICKK6DJg+wB6ReAimtgkddFkrfA4i5kt8H0wb3nOBVEuuutC4Lw5RgYGKIYGHQYZjAwXWNgSJoFEf6+lIEhoqGUk49B4z6IfxQRPs8YGATfoFkLB7BwAtEgLTBtyOKw8AK5EwDf0TjC",
+    "game/event/m10_00_00_00.emeld.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAOAAAABmRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/VxYWD4z8CQynCG4QEDAwMrAwQEQGkYWICD74DGN0JTFzBvBpjmgfIDoXwhKB8mLoKmXw5KuzFkMqQxlDBUMjAw8Ib4BoHE/BjyGfIYUlFkFRgSGdIZEhkyGfJQHAAA9l4S3A==",
+    "game/event/m10_00_00_00.emevd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABfAAAAH8RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjahZTNS5RRFMZ/76i9klKSGi5GmoZoZTAOCG5EF7ZroTUObhoIWhQEtWiRQ4SLcCHiFyKuZHZBf0C0U4SgTdDHRFCgCC5aBBW2azFx3nvPcD29NWdxP85zzznPuffcc7U8CY2o8Qb40QEdOFn1c5+f5yNOSrubIrNX+yldeBHfIgVvkGtPx1VOmXAZs9e4RT+3+XnXnGt4Ufup7a2QLjnvSPEJ43/anK9FJ/F5w2/Gn1c+ucz/+XyIIQ/0/IP329jdRafX97TABwze5rl3K58UPB/gQyn+CfBRg9djh2n8SYO/j6Er4HXN4JL/uSCv2wYX7pcD+4cGF9+ZIP5SSn5SWpe8fqPF/b1M4XcjwHdT+EXB/bxOwc8G+dXDRwY+xs5e/R+14P/N4J9iV2vN+oj+tu8O4g8YPBPUaqhv/uvjKmTP1xe9j6L5R04OZdg5SNbPYa7/naw6KzeTX72S6DeZAdYqMEIDHrDOK9GPle8fsOdzvyJkTzMCNeAOcJGuDRjOfpfcq4U9pv3XeZKMz9zmcwnOsCAO55KYypOvUJICd1L8+fTuUH4YsnCrVkh0944VvSDDsnP8aLAKzF6Xdbl3B/i9n1T/lxcMblagxHhxjF8s8rjfPGpQD9o3tE5M22vuBZPEbJvVdxW9nhHRvqy4+LE9Ms3+D31XA3Y=",
+    "game/event/m12_00_00_00.emevd.dcx": "RVZEAHRoaXMgaXNuJ3Qgb25l",
+    "game/event/m13_00_00_00.emeld.dcx": "bm8gbmFtZXM=",
+    "game/event/m13_00_00_00.emevd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAJAAAAAcRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjacw1zYWD4z/j/LAMDwwQGBEBm05MPAGftCLw=",
+    "game/other/m99_00_00_00.emevd": "RVZEAAD/Af/NAAAAYAEAAAEAAAAAAAAAkAAAAAAAAAACAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAACAAAAAAAAACABAAAAAAAAAAAAAAAAAABgAQAAAAAAACAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAGABAAAAAAAAAwAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAA1AcAABoAAAAIAAAAAAAAAAAAAAAAAAAA//////////8DAAAAAwAAABQAAAAAAAAACAAAAAAAAAD//////////wAAsdsAADUAAAAAAAAAAAAAKAAAAAAmaQAAAEcAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAABAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAEAAAAAgAAAA==",
+    "project/.smithbox/Project/EMEVD/Comments/common.json": "eyAiMCI6IA==",
+    "project/.smithbox/Project/EMEVD/Comments/common_macro.json": "bnVsbA==",
+    "project/.smithbox/Project/EMEVD/Comments/m10_00_00_00.json": "eyAiMTAwMDIwMDAiOiB7ICIxIjogInNlY29uZCIsICJldmVudCI6ICJ0aGUgZXZlbnQgPCY+IFwi5ZCNXCIiLCAiOTkiOiAibG9zdCIsICIwIjogImZpcnN0IiwgIngiOiAib2RkIiB9LAogICI1MCI6IHsgIjAiOiAiICIsICIxIjogbnVsbCwgIjIiOiAiIiB9LCAiNyI6IHsgImV2ZW50IjogIm5vIHN1Y2ggZXZlbnQiLCAiMyI6ICJsb3N0IHRvbyIgfSwgImFiYyI6IHsgIjAiOiAibm90IGEgbnVtYmVyIiB9LCAiMCI6IG51bGwsCiAgIjEwMDAyMDAxIjogeyAiKzEiOiAicGx1cyIsICIgMCAiOiAic3BhY2VzIiwgIi0xIjogIm1pbnVzIiB9IH0=",
+    "project/event/common_func.emevd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAnAAAADVRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjacw1zYWD4z/j/LAMDQwETAwMTAwRMgNLsUPoDAyq4wIidD9NvAGNAAchsEEjAoR8mzxEXywqiWdDsQ1MOB5xQ9cxQfgOaegUs5oDU8qCJ/4eCy+wMDPogd0DFedDkr7IzMHAimSuCRb83kvtN0OSZoWbD5C3Q5C9AAxxmrw2aPMiz3AwMDAJQcQ80+dsMBxg2gdy10o+B4U4Jw15kdRcYGFYwCC8wBYtMh0h8fwALAnkQAQt/hnaY8AoGhitf4OEEC2cYgIUTKFxBGC3aMeQBE7VXdw==",
+    "project/event/m10_00_00_00.emevd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABfAAAAHtRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjahZTBS1VREMZ/9/nsSoaKpLh4C3tEK4XnA0EQw4XSIheJ5iJICFokBAm20UW4EEE3akS0EHEhBP0RJULQJrAyCDcitHAhlNgyeDH3nHmcO55wFvfcM9+cb76Ze+eMTo1ALal9Bn43QiPO1v163a+LCXkruiUx+yt+W1Eib8It1uYPdBfjuJryqBXMXvNW8+nZNXE1b3r+3tabXPywJ1J82PCPm/jdJI8vmnwPfHydr5CP3zb831IoS1/+o3s/db1o8v62S/Augzd47de8vzuClwO8J8JPgA8Y/CB1mOYfMfjXFJoDXWMGl/rbg7oeR/gbAvy5waW2WwH/ksEldyHQtxmpX369m96/c0l/P0X0TwT4fkRfEvTvRwRvDer7Sd6+p+688v+J9KcjwP9G9HUG+YvJxbmQHqipvz7X5wtQ6jxY9RqrZo6cHcvjw1H2/g7mO77IW9P0w2yq1zL/a+4DG9PQTw1meclH8Q9NPTtiz9feK0IHgTN6WcnOzXGVfjc4T4AbNL+CvtIvOGWhsse4n7AX2fOt2xxOQgvLkmA+06C6OYFJ+eGdVc+WZnrKfVCCR9uVzPf0PPwAE1Tvwu33wJ3AXe9nsErPzLVW3wsmQu01qt9N/Bojpveu4sJj78DYeeWP6RDsH73h92I=",
+    "project/event/m20_00_00_00.emevd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAiAAAAC9RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjacw1zYWD4z/j/LAMDgwITAwMTAwRMgNJsUPoDAyrYwIidDxeGGQQFILNBIACHfpi8CJTPgmYfmnI4EEWzrgFN/j8UwPQzMzAwyGExH6buEjsDAw8DA4MEmjv+Q8EFdkiYcEDFZdDkL7MzMFgzQMwAARU0eZD9IDNh8gZY5NWRzLdBk9/PYAc3eRPDIQYGhmQQhzOGQY9hDyLMrYsZGM57ezEw9DEIMaxE9uhRHAEJBTB7QeEFCjMAgONNCQ=="
+  },
+  "Found": [
+    "/event/common.emevd.dcx common False True",
+    "/event/common_func.emevd.dcx common_func True True",
+    "/event/common_macro.emevd.dcx common_macro False True",
+    "/event/m10_00_00_00.emevd.dcx m10_00_00_00 True False",
+    "/event/M11_00_00_00.emevd M11_00_00_00 False False",
+    "/event/m12_00_00_00.emevd.dcx m12_00_00_00 False False",
+    "/event/m13_00_00_00.emevd.dcx m13_00_00_00 False False",
+    "/event/m20_00_00_00.emevd.dcx m20_00_00_00 True False"
+  ],
+  "Problems": [
+    "m12_00_00_00: EMEVD Editor: failed to read /event/m12_00_00_00.emevd.dcx."
+  ],
+  "Loaded": [
+    {
+      "Path": "/event/common.emevd.dcx",
+      "Status": "Unchanged",
+      "InProject": false,
+      "Events": [
+        "Unchanged 0;2;|2000.0:00000000BC02000000000000 4.22:0038BE00000000000000000051B60000 2002.1:00702FEE6E0D7F4F 2002.11:007500C300D59C00B86D0068000000D60000C800E6000000 2003.19:00440026|1,4,8,4,1",
+        "Unchanged 700;2;|2009.5:000000000000D60004E4000000000026000084F100009600 2002.10:00C300003A0000000051FC376100840072000000 2004.6:00000090000000EC00000000|",
+        "Unchanged 50;0;|11.2:260029EA49000000 4.0:5C009C9E000000EE7E00000098000000 4.35:73160000|"
+      ],
+      "Comments": []
+    },
+    {
+      "Path": "/event/common_func.emevd.dcx",
+      "Status": "Unchanged",
+      "InProject": true,
+      "Events": [
+        "Unchanged 90005000;0;|1.3:DB00C000B200000014A94E00 2003.47:00DC7400BD000000 2005.9:000000004800000000D00000A80013A035000000000097000000000000F7E000 2003.75:00000000|3,0,8,1,1",
+        "Unchanged 90005001;0;|3.8:0000001F 2000.0:00000000085E5D0500000000 5.11:00870000000000000000A80000D4F400|2,0,8,1,1"
+      ],
+      "Comments": []
+    },
+    {
+      "Path": "/event/common_macro.emevd.dcx",
+      "Status": "Unchanged",
+      "InProject": false,
+      "Events": [
+        "Unchanged 5;1;|2005.9:00419500000000472EAE520000000000001E0000005A00002C00980002D60000 2004.48:629A000000000000 4.9:F7A50000588075090E0028DF00000000 4.45:C501000000000000000000E6000011EC/2|0,0,4,4,1 1,4,4,1,2"
+      ],
+      "Comments": []
+    },
+    {
+      "Path": "/event/m10_00_00_00.emevd.dcx",
+      "Status": "Modified",
+      "InProject": true,
+      "Events": [
+        "Unchanged 0;1;|2003.34:00F37A00001C16D48A00000010000000 2000.6:3200000000000000 2000.6:509E980000000000 3.4:000000000000E100000000BF 3.34:DF0000000000AA00007915D1 2000.0:00000000085E5D0500000000|0,12,4,4,1 4,0,4,1,2",
+        "Modified 50;2;Fifty again|2004.12:8F00000000009600 2002.11:55000000915E00003500FF000070009200C5000000003D56 2003.18:6FDF00C200000000E400002D000C0000 2004.3:3B000000F1002D008900000000007300|",
+        "Unchanged 10002000;1;名前|4.38:0A00350000A00000006800000021000B940000311CEF0000 11.2:EC007A30C2005102 3.5:0000000000007E0000000000A7000000000000DA5400000E0086C5000000790500000000 2000.6:3200000000000000|1,0,8,1,1 2,20,8,4,2",
+        "Modified 10002001;0;|2003.83:00E8000054220000 4.1:0000000000000032F184692C 4.15:223100001C000061A03000000000006C/3 2005.1:F300000000000000|0,0,8,1,1",
+        "Added 10002010;1;|2004.21:0000000000530032 2003.22:4B00003EBE00000047000000|1,4,0,4,1"
+      ],
+      "Comments": [
+        "2: the event <&> \"名\"",
+        "2.0: first",
+        "2.1: second",
+        "3.0: spaces",
+        "3.1: plus"
+      ]
+    },
+    {
+      "Path": "/event/M11_00_00_00.emevd",
+      "Status": "Unchanged",
+      "InProject": false,
+      "Events": [
+        "Unchanged 1;0;|2002.7:0000000000000000 2005.1:0000C0420000A100|0,4,0,1,1 1,0,4,4,2",
+        "Unchanged 2;2;|1.2:005B00000000000000E16200 4.37:006B00000000CDD8A100B400E89100000000000000000000/6 2003.48:85000525000000780008000000000000/5 2004.11:D500000000900000 2000.0:000000000100000000000000|3,0,8,4,1"
+      ],
+      "Comments": []
+    },
+    {
+      "Path": "/event/m12_00_00_00.emevd.dcx",
+      "Status": "Unchanged",
+      "InProject": false,
+      "Events": null,
+      "Comments": null
+    },
+    {
+      "Path": "/event/m13_00_00_00.emevd.dcx",
+      "Status": "Unchanged",
+      "InProject": false,
+      "Events": [],
+      "Comments": []
+    },
+    {
+      "Path": "/event/m20_00_00_00.emevd.dcx",
+      "Status": "Added",
+      "InProject": true,
+      "Events": [
+        "Added 20;0;|3.30:BF003E00 2002.12:0000000000002400B200C20000006300000000095C002E00 2000.6:BC02000000000000 2003.59:0000003B730000CF4B4A0000|0,0,8,1,1",
+        "Added 21;1;|3.4:8E001200A900000000000000 3.39:0000000000C50000|"
+      ],
+      "Comments": []
+    }
+  ],
+  "Starts": [
+    "common 0: common 0",
+    "common 1: -",
+    "common 50: common 2",
+    "common 700: common 1",
+    "common 90005000: common_func 0",
+    "common 90005001: common_func 1",
+    "common 5: -",
+    "common_func 0: common 0",
+    "common_func 1: -",
+    "common_func 50: common 2",
+    "common_func 700: common 1",
+    "common_func 90005000: common_func 0",
+    "common_func 90005001: common_func 1",
+    "common_func 5: -",
+    "common_macro 0: common 0",
+    "common_macro 1: -",
+    "common_macro 50: common 2",
+    "common_macro 700: common 1",
+    "common_macro 90005000: common_func 0",
+    "common_macro 90005001: common_func 1",
+    "common_macro 5: common_macro 0",
+    "m10_00_00_00 0: m10_00_00_00 0",
+    "m10_00_00_00 1: -",
+    "m10_00_00_00 50: m10_00_00_00 1",
+    "m10_00_00_00 700: common 1",
+    "m10_00_00_00 90005000: common_func 0",
+    "m10_00_00_00 90005001: common_func 1",
+    "m10_00_00_00 5: -",
+    "M11_00_00_00 0: common 0",
+    "M11_00_00_00 1: M11_00_00_00 0",
+    "M11_00_00_00 50: common 2",
+    "M11_00_00_00 700: common 1",
+    "M11_00_00_00 90005000: common_func 0",
+    "M11_00_00_00 90005001: common_func 1",
+    "M11_00_00_00 5: -",
+    "m13_00_00_00 0: common 0",
+    "m13_00_00_00 1: -",
+    "m13_00_00_00 50: common 2",
+    "m13_00_00_00 700: common 1",
+    "m13_00_00_00 90005000: common_func 0",
+    "m13_00_00_00 90005001: common_func 1",
+    "m13_00_00_00 5: -",
+    "m20_00_00_00 0: common 0",
+    "m20_00_00_00 1: -",
+    "m20_00_00_00 50: common 2",
+    "m20_00_00_00 700: common 1",
+    "m20_00_00_00 90005000: common_func 0",
+    "m20_00_00_00 90005001: common_func 1",
+    "m20_00_00_00 5: -"
+  ],
+  "Edits": [
+    "Duplicate|m10_00_00_00|0||0||0 => 6; 1=e345361bf9c8b883 2=032c3e7675d3028f 3=9e49cbd3dce11886 4=2b87c38654da64c5 5=6751b064dc9952e1; 1: ",
+    "Id|m10_00_00_00|0||60||1 => 5; 0=f8b779503b2f7f78; 0: ",
+    "Id|m10_00_00_00|0||4294967295||0 => 5; 0=4ceb648ee8a0aef9; 0: ",
+    "Id|m10_00_00_00|0||10002005||1 => 5; 0=bcc048000645e282; 0: ",
+    "Args|m10_00_00_00|0|0|0|00F37A00001C16D48A00000010000000|0 => -",
+    "Slot|m10_00_00_00|0|0|0|none|0 => -",
+    "Slot|m10_00_00_00|0|0|4|none|0 => -",
+    "Slot|m10_00_00_00|0|0|8|none|0 => -",
+    "Args|m10_00_00_00|0|1|0|01|0 => 5; 0=28e4c2eb103dd81e; 0: 1",
+    "DeleteLines|m10_00_00_00|0|1|0||0 => 5; 0=ef06723532eafa30; 0: 1",
+    "Value|m10_00_00_00|0|1|0|-1|0 => -",
+    "Value|m10_00_00_00|0|1|4|-1|0 => -",
+    "Up|m10_00_00_00|0|2|0||0 => 5; 0=2d495d837157e344; 0: 1",
+    "Slot|m10_00_00_00|0|2|0|new|0 => 5; 0=fe041e702a38690b; 0: 2",
+    "Slot|m10_00_00_00|0|2|4|new|0 => 5; 0=ba7149947099f617; 0: 2",
+    "Args|m10_00_00_00|0|3|11|0102030405|0 => 5; 0=406a27a6562aac29; 0: 3",
+    "DuplicateLines|m10_00_00_00|0|3|0||0 => 5; 0=0b4e7a7fbf538558; 0: 4",
+    "Value|m10_00_00_00|0|3|0|40000|0 => -",
+    "Value|m10_00_00_00|0|3|1|40000|0 => -",
+    "Value|m10_00_00_00|0|3|4|40000|0 => 5; 0=a8e49fbf4c7aa97a; 0: 3",
+    "Down|m10_00_00_00|0|4|0||0 => 5; 0=a0a9d91363d1127b; 0: 5",
+    "Slot|m10_00_00_00|0|4|0|4|0 => -",
+    "Slot|m10_00_00_00|0|4|1|4|0 => 5; 0=d2cf68a4eb519435; 0: 4",
+    "Slot|m10_00_00_00|0|4|4|4|0 => 5; 0=4af2487763345335; 0: 4",
+    "Args|m10_00_00_00|0|5|0|00000000085E5D0500000000|0 => -",
+    "Slot|m10_00_00_00|0|5|0|none|0 => -",
+    "Slot|m10_00_00_00|0|5|4|none|0 => -",
+    "Slot|m10_00_00_00|0|5|8|none|0 => -",
+    "Duplicate|m10_00_00_00|1||0||0 => 6; 2=f94afc3ae86db33c 3=9e49cbd3dce11886 4=2b87c38654da64c5 5=6751b064dc9952e1; 2: ",
+    "Id|m10_00_00_00|1||60||1 => 5; 0=bd8e47d1f1dab9cf 1=5f0fac6fdc2ebbbc 2=e45f6d701e6313e3; 1: ",
+    "Id|m10_00_00_00|1||4294967295||0 => 5; 1=043b0a8fb66b3769; 1: ",
+    "Id|m10_00_00_00|1||10002005||1 => 5; 0=8cfc8ab06df95d9c 1=ceaf857dae68eefe 2=a236b0253e0815e6; 1: ",
+    "Args|m10_00_00_00|1|0|0|8F00000000009600|0 => -",
+    "Slot|m10_00_00_00|1|0|0|none|0 => -",
+    "Slot|m10_00_00_00|1|0|4|none|0 => -",
+    "Args|m10_00_00_00|1|1|0|01|0 => 5; 1=828a612f66e93cfa; 1: 1",
+    "DeleteLines|m10_00_00_00|1|1|0||0 => 5; 1=d025cb73f7b707eb; 1: 1",
+    "Value|m10_00_00_00|1|1|0|-1|0 => 5; 1=99943ba021a3d5c5; 1: 1",
+    "Value|m10_00_00_00|1|1|4|-1|0 => -",
+    "Value|m10_00_00_00|1|1|8|-1|0 => 5; 1=ab72a6e10b054f73; 1: 1",
+    "Up|m10_00_00_00|1|2|0||0 => 5; 1=73100c76a80bea11; 1: 1",
+    "Slot|m10_00_00_00|1|2|0|new|0 => 5; 1=19b0d5cef927187b; 1: 2",
+    "Slot|m10_00_00_00|1|2|4|new|0 => 5; 1=3c92418d32456447; 1: 2",
+    "Slot|m10_00_00_00|1|2|8|new|0 => 5; 1=76f2aec6c3295544; 1: 2",
+    "Args|m10_00_00_00|1|3|15|0102030405|0 => 5; 1=0329407675d0d01e; 1: 3",
+    "DuplicateLines|m10_00_00_00|1|3|0||0 => 5; 1=7b076b9c66a9fdf5; 1: 4",
+    "Value|m10_00_00_00|1|3|0|40000|0 => 5; 1=29b83ed0048620e4; 1: 3",
+    "Value|m10_00_00_00|1|3|4|40000|0 => -",
+    "Value|m10_00_00_00|1|3|8|40000|0 => 5; 1=6395f1f45c3daaa2; 1: 3",
+    "Id|m10_00_00_00|2||60||0 => 5; 2=44df7e99dcc338b9; 2: ",
+    "Id|m10_00_00_00|2||0||1 => - !Event 0 already exists in this file.",
+    "Id|m10_00_00_00|2||10002005||0 => 5; 2=10cfcec5efcbe797; 2: ",
+    "Args|m10_00_00_00|2|0|23|0102030405|0 => 5; 2=c8c761df8fb898c9; 2: 0",
+    "DuplicateLines|m10_00_00_00|2|0|0||0 => 5; 2=0670cb0a27b029b0; 2: 1",
+    "Value|m10_00_00_00|2|0|0|40000|0 => -",
+    "Value|m10_00_00_00|2|0|4|40000|0 => 5; 2=4949bf9108f8570b; 2: 0",
+    "Value|m10_00_00_00|2|0|8|40000|0 => -",
+    "Down|m10_00_00_00|2|1|0||0 => 5; 2=88dc437e8f6920ca; 2: 2",
+    "Slot|m10_00_00_00|2|1|0|4|0 => 5; 2=519a65c6ea44d752; 2: 1",
+    "Slot|m10_00_00_00|2|1|4|4|0 => 5; 2=1dcfaa9747abf5b0; 2: 1",
+    "Args|m10_00_00_00|2|2|0|0000000000007E0000000000A7000000000000DA5400000E0086C5000000790500000000|0 => -",
+    "Slot|m10_00_00_00|2|2|0|none|0 => -",
+    "Slot|m10_00_00_00|2|2|4|none|0 => -",
+    "Slot|m10_00_00_00|2|2|8|none|0 => -",
+    "Args|m10_00_00_00|2|3|0|01|0 => 5; 2=e587c4b41a74aa18; 2: 3",
+    "DeleteLines|m10_00_00_00|2|3|0||0 => 5; 2=1553e6b51754e8d9; 2: 2",
+    "Value|m10_00_00_00|2|3|0|-1|0 => -",
+    "Value|m10_00_00_00|2|3|4|-1|0 => -",
+    "Add|m10_00_00_00|3||123||0 => 6; 4=26cc516e9a312da0 5=6751b064dc9952e1; 4: ",
+    "Id|m10_00_00_00|3||0||0 => - !Event 0 already exists in this file.",
+    "Id|m10_00_00_00|3||4294967296||1 => - !Type a whole number from 0 to 4294967295.",
+    "Args|m10_00_00_00|3|0|0|01|0 => 5; 3=5608a688187077fc; 3: 0",
+    "DeleteLines|m10_00_00_00|3|0|0||0 => 5; 3=bcb66c5478300d51; 3: 0",
+    "Value|m10_00_00_00|3|0|0|-1|0 => -",
+    "Value|m10_00_00_00|3|0|4|-1|0 => 5; 3=cfa8b4af0ffacfda; 3: 0",
+    "Up|m10_00_00_00|3|1|0||0 => 5; 3=4c3a7a6225117ef4; 3: 0",
+    "Slot|m10_00_00_00|3|1|0|new|0 => 5; 3=74af91ce44634a1c; 3: 1",
+    "Slot|m10_00_00_00|3|1|4|new|0 => 5; 3=40c6c3f19ec829bf; 3: 1",
+    "Slot|m10_00_00_00|3|1|8|new|0 => 5; 3=29e1adf40c6456e3; 3: 1",
+    "Args|m10_00_00_00|3|2|15|0102030405|0 => 5; 3=749a9871951f2c91; 3: 2",
+    "DuplicateLines|m10_00_00_00|3|2|0||0 => 5; 3=4fb48c6a01755115; 3: 3",
+    "Value|m10_00_00_00|3|2|0|40000|0 => -",
+    "Value|m10_00_00_00|3|2|4|40000|0 => 5; 3=e73196b060887b68; 3: 2",
+    "Value|m10_00_00_00|3|2|8|40000|0 => -",
+    "Down|m10_00_00_00|3|3|0||0 => -",
+    "Slot|m10_00_00_00|3|3|0|4|0 => 5; 3=3dc9639c6fd7f4aa; 3: 3",
+    "Slot|m10_00_00_00|3|3|4|4|0 => 5; 3=a174694dec646f35; 3: 3",
+    "Rest|m10_00_00_00|4||1||0 => -",
+    "Id|m10_00_00_00|4||-1||1 => - !Type a whole number from 0 to 4294967295.",
+    "Id|m10_00_00_00|4||4294967296||0 => - !Type a whole number from 0 to 4294967295.",
+    "DuplicateLines|m10_00_00_00|4|0|0||0 => 5; 4=1c671f24da28cb1c; 4: 1",
+    "Down|m10_00_00_00|4|0|0||0 => 5; 4=ea63505009f5f398; 4: 1",
+    "Slot|m10_00_00_00|4|0|0|4|0 => 5; 4=78f3229a0dff7f83; 4: 0",
+    "Slot|m10_00_00_00|4|0|4|4|0 => 5; 4=12efa18e4c5d3ecf; 4: 0",
+    "Args|m10_00_00_00|4|1|0|4B00003EBE00000047000000|0 => -",
+    "Slot|m10_00_00_00|4|1|0|none|0 => -",
+    "Slot|m10_00_00_00|4|1|4|none|0 => 5; 4=e0269f7e26017f2b; 4: 1",
+    "Slot|m10_00_00_00|4|1|8|none|0 => -",
+    "Add|m10_00_00_00|-1||124||0 => 6; 5=896d93bd9802e407; 5: ",
+    "Id|common_func|0||60||0 => 2; 0=60746798e3de2206; 0: ",
+    "Id|common_func|0||90005000||1 => -",
+    "Id|common_func|0||10002005||0 => 2; 0=627f29e533d45bbc; 0: ",
+    "Args|common_func|0|0|11|0102030405|0 => 2; 0=efcc6b3c0433db53; 0: 0",
+    "DuplicateLines|common_func|0|0|0||0 => 2; 0=ab43ac095fe6fd36; 0: 1",
+    "Value|common_func|0|0|0|40000|0 => -",
+    "Value|common_func|0|0|4|40000|0 => 2; 0=eddb325f537ab3cc; 0: 0",
+    "Value|common_func|0|0|8|40000|0 => 2; 0=1ed24e98f58a6e1c; 0: 0",
+    "Down|common_func|0|1|0||0 => 2; 0=2a007da44c2fe530; 0: 2",
+    "Slot|common_func|0|1|0|4|0 => 2; 0=b0379275d6096df7; 0: 1",
+    "Slot|common_func|0|1|2|4|0 => 2; 0=75b8383d131217cd; 0: 1",
+    "Slot|common_func|0|1|4|4|0 => 2; 0=14578147d01e030b; 0: 1",
+    "Args|common_func|0|2|0|000000004800000000D00000A80013A035000000000097000000000000F7E000|0 => -",
+    "Slot|common_func|0|2|0|none|0 => -",
+    "Slot|common_func|0|2|4|none|0 => -",
+    "Slot|common_func|0|2|8|none|0 => -",
+    "Args|common_func|0|3|0|01|0 => 2; 0=af6bf290254927cb; 0: 3",
+    "DeleteLines|common_func|0|3|0||0 => 2; 0=e5a9aeddca0c7772; 0: 2",
+    "Value|common_func|0|3|0|-1|0 => -",
+    "Value|common_func|0|3|1|-1|0 => -",
+    "Add|common_func|1||123||0 => 3; 2=26cc516e9a312da0; 2: ",
+    "Id|common_func|1||90005000||0 => - !Event 90005000 already exists in this file.",
+    "Id|common_func|1||4294967296||1 => - !Type a whole number from 0 to 4294967295.",
+    "Args|common_func|1|0|0|01|0 => 2; 1=2228b93b3e7293aa; 1: 0",
+    "DeleteLines|common_func|1|0|0||0 => 2; 1=a78d0254599444c0; 1: 0",
+    "Value|common_func|1|0|0|-1|0 => 2; 1=2ddeed8311f97da1; 1: 0",
+    "Value|common_func|1|0|1|-1|0 => -",
+    "Value|common_func|1|0|2|-1|0 => -",
+    "Up|common_func|1|1|0||0 => 2; 1=7d14a7ca9981262d; 1: 0",
+    "Slot|common_func|1|1|0|new|0 => 2; 1=314377ecc3a053c7; 1: 1",
+    "Slot|common_func|1|1|4|new|0 => 2; 1=f4a7d62ee2630f63; 1: 1",
+    "Slot|common_func|1|1|8|new|0 => 2; 1=38da07aab5d6c48f; 1: 1",
+    "Args|common_func|1|2|15|0102030405|0 => 2; 1=59268a3e9a4eb826; 1: 2",
+    "DuplicateLines|common_func|1|2|0||0 => 2; 1=523681f0dc01839b; 1: 3",
+    "Value|common_func|1|2|0|40000|0 => -",
+    "Value|common_func|1|2|4|40000|0 => 2; 1=c50099da0e38a94d; 1: 2",
+    "Value|common_func|1|2|8|40000|0 => -"
+  ],
+  "Kept": [
+    "Args|m10_00_00_00|1|0|0|7F|0",
+    "Duplicate|m10_00_00_00|2||0||0",
+    "Delete|m10_00_00_00|1||0||0",
+    "Id|m10_00_00_00|1||10002100||1",
+    "DeleteLines|m10_00_00_00|1|0|0||0",
+    "Comment|m10_00_00_00|0||0|on the event \n\r |0",
+    "Comment|m10_00_00_00|3|1|0|on a line|0",
+    "Comment|m10_00_00_00|2|0|0|of the copy|0",
+    "Rest|common_func|0||1||0",
+    "Add|common_func|-1||77||0",
+    "Comment|m20_00_00_00|0|1|0|alone|0"
+  ],
+  "Edited": [
+    {
+      "Path": "/event/common.emevd.dcx",
+      "Status": "Unchanged",
+      "InProject": false,
+      "Events": [
+        "Unchanged 0;2;|2000.0:00000000BC02000000000000 4.22:0038BE00000000000000000051B60000 2002.1:00702FEE6E0D7F4F 2002.11:007500C300D59C00B86D0068000000D60000C800E6000000 2003.19:00440026|1,4,8,4,1",
+        "Unchanged 700;2;|2009.5:000000000000D60004E4000000000026000084F100009600 2002.10:00C300003A0000000051FC376100840072000000 2004.6:00000090000000EC00000000|",
+        "Unchanged 50;0;|11.2:260029EA49000000 4.0:5C009C9E000000EE7E00000098000000 4.35:73160000|"
+      ],
+      "Comments": []
+    },
+    {
+      "Path": "/event/common_func.emevd.dcx",
+      "Status": "Unchanged",
+      "InProject": true,
+      "Events": [
+        "Modified 90005000;1;|1.3:DB00C000B200000014A94E00 2003.47:00DC7400BD000000 2005.9:000000004800000000D00000A80013A035000000000097000000000000F7E000 2003.75:00000000|3,0,8,1,1",
+        "Unchanged 90005001;0;|3.8:0000001F 2000.0:00000000085E5D0500000000 5.11:00870000000000000000A80000D4F400|2,0,8,1,1",
+        "Added 77;1;||"
+      ],
+      "Comments": []
+    },
+    {
+      "Path": "/event/common_macro.emevd.dcx",
+      "Status": "Unchanged",
+      "InProject": false,
+      "Events": [
+        "Unchanged 5;1;|2005.9:00419500000000472EAE520000000000001E0000005A00002C00980002D60000 2004.48:629A000000000000 4.9:F7A50000588075090E0028DF00000000 4.45:C501000000000000000000E6000011EC/2|0,0,4,4,1 1,4,4,1,2"
+      ],
+      "Comments": []
+    },
+    {
+      "Path": "/event/m10_00_00_00.emevd.dcx",
+      "Status": "Modified",
+      "InProject": true,
+      "Events": [
+        "Modified 0;1;|2003.34:00F37A00001C16D48A00000010000000 2000.6:3200000000000000 2000.6:B49E980000000000 3.4:000000000000E100000000BF 3.34:DF0000000000AA00007915D1 2000.0:00000000085E5D0500000000|0,12,4,4,1 4,0,4,1,2",
+        "Added 10002100;1;名前|11.2:EC007A30C2005102 3.5:0000000000007E0000000000A7000000000000DA5400000E0086C5000000790500000000 2000.6:3200000000000000|0,0,8,1,1 1,20,8,4,2",
+        "Added 10002002;1;|4.38:0A00350000A00000006800000021000B940000311CEF0000 11.2:EC007A30C2005102 3.5:0000000000007E0000000000A7000000000000DA5400000E0086C5000000790500000000 2000.6:3200000000000000|1,0,8,1,1 2,20,8,4,2",
+        "Modified 10002001;0;|2003.83:00E8000054220000 4.1:0000000000000032F184692C 4.15:223100001C000061A03000000000006C/3 2005.1:F300000000000000|0,0,8,1,1",
+        "Added 10002010;1;|2004.21:0000000000530032 2003.22:4B00003EBE00000047000000|1,4,0,4,1"
+      ],
+      "Comments": [
+        "0: on the event",
+        "1: the event <&> \"名\"",
+        "1.0: second",
+        "2.0: of the copy",
+        "3.0: spaces",
+        "3.1: on a line"
+      ]
+    },
+    {
+      "Path": "/event/M11_00_00_00.emevd",
+      "Status": "Unchanged",
+      "InProject": false,
+      "Events": [
+        "Unchanged 1;0;|2002.7:0000000000000000 2005.1:0000C0420000A100|0,4,0,1,1 1,0,4,4,2",
+        "Unchanged 2;2;|1.2:005B00000000000000E16200 4.37:006B00000000CDD8A100B400E89100000000000000000000/6 2003.48:85000525000000780008000000000000/5 2004.11:D500000000900000 2000.0:000000000100000000000000|3,0,8,4,1"
+      ],
+      "Comments": []
+    },
+    {
+      "Path": "/event/m12_00_00_00.emevd.dcx",
+      "Status": "Unchanged",
+      "InProject": false,
+      "Events": null,
+      "Comments": null
+    },
+    {
+      "Path": "/event/m13_00_00_00.emevd.dcx",
+      "Status": "Unchanged",
+      "InProject": false,
+      "Events": [],
+      "Comments": []
+    },
+    {
+      "Path": "/event/m20_00_00_00.emevd.dcx",
+      "Status": "Added",
+      "InProject": true,
+      "Events": [
+        "Added 20;0;|3.30:BF003E00 2002.12:0000000000002400B200C20000006300000000095C002E00 2000.6:BC02000000000000 2003.59:0000003B730000CF4B4A0000|0,0,8,1,1",
+        "Added 21;1;|3.4:8E001200A900000000000000 3.39:0000000000C50000|"
+      ],
+      "Comments": [
+        "0.1: alone"
+      ]
+    }
+  ],
+  "Unsaved": [
+    "/event/common_func.emevd.dcx",
+    "/event/m10_00_00_00.emevd.dcx"
+  ],
+  "Early": {
+    "project/.smithbox/Project/EMEVD/Comments/m20_00_00_00.json": "ewogICIyMCI6IHsKICAgICIxIjogImFsb25lIgogIH0KfQ=="
+  },
+  "Saved": {
+    "project/.smithbox/Project/EMEVD/Comments/m10_00_00_00.json": "ewogICIwIjogewogICAgImV2ZW50IjogIm9uIHRoZSBldmVudCIKICB9LAogICI3IjogewogICAgImV2ZW50IjogIm5vIHN1Y2ggZXZlbnQiLAogICAgIjMiOiAibG9zdCB0b28iCiAgfSwKICAiMTAwMDIwMDAiOiB7CiAgICAiOTkiOiAibG9zdCIsCiAgICAieCI6ICJvZGQiCiAgfSwKICAiMTAwMDIwMDEiOiB7CiAgICAiLTEiOiAibWludXMiLAogICAgIjAiOiAic3BhY2VzIiwKICAgICIxIjogIm9uIGEgbGluZSIKICB9LAogICIxMDAwMjAwMiI6IHsKICAgICIwIjogIm9mIHRoZSBjb3B5IgogIH0sCiAgIjEwMDAyMTAwIjogewogICAgImV2ZW50IjogInRoZSBldmVudCBcdTAwM0NcdTAwMjZcdTAwM0UgXHUwMDIyXHU1NDBEXHUwMDIyIiwKICAgICIwIjogInNlY29uZCIKICB9LAogICJhYmMiOiB7CiAgICAiMCI6ICJub3QgYSBudW1iZXIiCiAgfQp9",
+    "project/.smithbox/Project/EMEVD/Comments/m20_00_00_00.json": "ewogICIyMCI6IHsKICAgICIxIjogImFsb25lIgogIH0KfQ==",
+    "project/event/common_func.emevd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAqAAAADaRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjacw1zYWD4z/j/LAMDwwImBgZmBgiYAKXZobQCIwMqYMLOhwknoMmDzAaL49APk+eIi2UF0SxoxjPi4HNC1cPc3YAmr4CmzxeN/x8K0Pkw/YxQs3lw6LvMzsCgD3I3VJwHTf4qOwMDJ5I7RLDo90byrwmaPDPUbJi8BZr8BWgEwey1QZMHBQ43AwODAFTcA03+NsMBhk0gd630Y2C4U8KwF1ndBQaGFQzCC0zBItMhEt8fwIJAHkTA4ouhHSa8goHhyhd4OMHiBQZg4QQKVxBGT0bo8gAlg2U7",
+    "project/event/m10_00_00_00.emevd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABhAAAAGzRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjanVQ9SEJRFP6elk9SSiilwcEkmhxUCJqiwWioxZSGoKCtoKExHcIhGpocGpzCLWhujIqoraDIIFqqrSGocGl7cX+OXE83XnTgvXPP/c75zrnn/kwvFADP8a4BxEJAL5TUtR7UuuagS56DSjvMDms7RkRkh7SmgB47TsJMBJhNNEf7Dal1epwx/ynmP6/9KX3K6favMf8i82863TjlI1nU/sSXCrA+Mf47F0iL9TMeT8uNq3rR6asPPszwoK49SvVY8LSBZyz8MPAJhkf0Wil/wcIvjsKonp/zqX+D4aL2MWNdmz756z75Gz75jxku9qdk4BeW+hyjP1cWfMDYtwdzkwHcuyqe+F9ZfMsF4gb+YakvYeT/YnjAuBvmfOc6t6tAMtHa1TXm2b1S8iJ+p09yfAhU4rdiFF5ekrf8DdXsOYr6pG/J/4EyHstAP3YuAVSkL/H3YRxoAlgFMILIHpBLvv+PSzStLA6xkvzn9lomnQOSwEozK+fW22bTS8jPApMnAGZgl6jWdO9pn9mz1bEFxt8o2SMDp0/IEMMFj4hnz+yPeMrxW/xf89vWIbBv4IziPQ=="
+  },
+  "After": [
+    "common Unchanged False",
+    "common_func Modified True",
+    "common_macro Unchanged False",
+    "m10_00_00_00 Modified True",
+    "M11_00_00_00 Unchanged False",
+    "m12_00_00_00 Unchanged False",
+    "m13_00_00_00 Unchanged False",
+    "m20_00_00_00 Added True"
+  ],
+  "Gone": [
+    "project/.smithbox/Project/EMEVD/Comments/m20_00_00_00.json"
+  ]
+}

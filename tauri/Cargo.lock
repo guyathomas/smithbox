@@ -1016,6 +1016,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
+name = "ed-emevd"
+version = "3.0.0"
+dependencies = [
+ "chrono",
+ "ed-project",
+ "ed-text",
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-io",
+ "sb-maps",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-map"
 version = "3.0.0"
 dependencies = [
@@ -1801,6 +1825,7 @@ dependencies = [
 name = "headless"
 version = "3.0.0"
 dependencies = [
+ "ed-emevd",
  "ed-map",
  "ed-model",
  "ed-param",
