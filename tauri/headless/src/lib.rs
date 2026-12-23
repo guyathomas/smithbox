@@ -18,6 +18,7 @@ pub fn register(r: &mut Registry) {
     sb_core::register(r);
     ed_param::register(r);
     ed_project::register(r);
+    ed_havok::register(r);
 }
 
 /// The whole program, before anything is loaded.
