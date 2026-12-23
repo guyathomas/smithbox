@@ -7,7 +7,11 @@ import type { Settings } from '../../../bindings/sb-settings/settings'
 export const history: HistoryId = { editor: 'param', view: 0 }
 
 const isOf = (event: Event, project: number, view: number) =>
-  event.kind === 'view-changed' && event.project === project && event.editor === 'param' && event.view === view
+  event.kind === 'view-changed' &&
+  event.project === project &&
+  event.editor === 'param' &&
+  event.view === view &&
+  event.change !== 'Closed'
 
 /** What the panels show beside their lists. */
 export const panelOutdated =

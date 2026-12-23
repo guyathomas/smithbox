@@ -304,7 +304,8 @@ impl ListSource for RowList {
             // In a list of their own unless the setting is off
             let settings = project.shared.get::<Settings>();
             if !settings.param_editor.ParamEditor_Row_List_Pinned_Stay_Visible && !pins.is_empty() {
-                rows.retain(|row| !pins.contains(row));
+                let on_top: HashSet<_> = pins.iter().copied().collect();
+                rows.retain(|row| !on_top.contains(row));
                 rows.splice(..0, pins);
             }
             rows

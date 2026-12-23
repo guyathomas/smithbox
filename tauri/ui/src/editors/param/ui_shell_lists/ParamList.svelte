@@ -92,16 +92,18 @@
         label={t('PARAM_ParamWindow_Options')}
         items={() => paramCog(settings.values, panel, settings.set, filter)}
       />
-      <SearchField
-        bind:this={field}
-        value={panel.search}
-        onfilter={search}
-        onleave={() => list?.focus()}
-        {error}
-        label={t('PARAM_ParamWindow_Search_Label')}
-        placeholder={t('PARAM_ParamWindow_Search_Hint')}
-        tip={error ?? t('PARAM_ParamWindow_Search_Hint_TT', keyText('ParamEditor_Focus_Searchbar'))}
-      />
+      <div class="search">
+        <SearchField
+          bind:this={field}
+          value={panel.search}
+          onfilter={search}
+          onleave={() => list?.focus()}
+          {error}
+          label={t('PARAM_ParamWindow_Search_Label')}
+          placeholder={t('PARAM_ParamWindow_Search_Hint')}
+          tip={error ?? t('PARAM_ParamWindow_Search_Hint_TT', keyText('ParamEditor_Focus_Searchbar'))}
+        />
+      </div>
       <IconButton
         icon="Filter"
         label={t('PARAM_ParamWindow_CogMenu_Filter_Modified_Action')}
@@ -165,9 +167,15 @@
 
   .top {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: 0.3rem;
     padding: 0.3rem;
+  }
+
+  .search {
+    flex: 1 1 8rem;
+    min-width: 0;
   }
 
   .count {

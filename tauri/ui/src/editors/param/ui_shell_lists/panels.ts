@@ -2,7 +2,12 @@ import { definePanels, defineViews } from '$lib/shell'
 
 defineViews('param', {
   list: async (api) => (await api.call('param/views')).map((info) => info.view),
-  open: (api) => api.call('param/view/open'),
+  open: async (api) => {
+    const view = await api.call('param/view/open')
+    // It can have the number of a view that was closed with a search
+    await api.call('param/params/search', { view, text: '' })
+    return view
+  },
   close: (api, view) => api.call('param/view/close', { view }),
   onactive: (api, view) => api.call('param/view/activate', { view }),
   sharedHistory: true,

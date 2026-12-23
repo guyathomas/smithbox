@@ -286,16 +286,18 @@
         label={t('PARAM_RowWindow_Options')}
         items={() => rowCog(settings.values, settings.set, filter)}
       />
-      <SearchField
-        bind:this={field}
-        value={panel.search}
-        onfilter={search}
-        onleave={() => list?.focus()}
-        {error}
-        label={t('PARAM_RowWindow_Search_Label')}
-        placeholder={t('PARAM_RowWindow_Search_Hint')}
-        tip={error ?? t('PARAM_RowWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
-      />
+      <div class="search">
+        <SearchField
+          bind:this={field}
+          value={panel.search}
+          onfilter={search}
+          onleave={() => list?.focus()}
+          {error}
+          label={t('PARAM_RowWindow_Search_Label')}
+          placeholder={t('PARAM_RowWindow_Search_Hint')}
+          tip={error ?? t('PARAM_RowWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
+        />
+      </div>
       <IconButton
         icon="AngleDoubleLeft"
         label={t('PARAM_RowWindow_CogMenu_GoTo_Action')}
@@ -327,11 +329,13 @@
     </div>
     <div class={['line', 'header', isComparing && 'comparing']}>
       <span>{t('PARAM_RowWindow_Col_ID')}</span>
-      <span class="kit-cut">{t('PARAM_RowWindow_Col_Name')}</span>
-      {#if isComparing}<span class="kit-cut">{panel.compareField}</span>{/if}
-      <span class="count" role="status">
-        {t('PARAM_RowWindow_Search_Match_Count', panel.found, panel.total)}
+      <span class="name">
+        <span class="kit-cut">{t('PARAM_RowWindow_Col_Name')}</span>
+        <span class="count" role="status">
+          {t('PARAM_RowWindow_Search_Match_Count', panel.found, panel.total)}
+        </span>
       </span>
+      {#if isComparing}<span class="kit-cut">{panel.compareField}</span>{/if}
     </div>
     {#if pinsApart && panel.pins.length}
       <div class="pins" style:height="calc({Math.min(panel.pins.length, pinnedShown) * rowHeight}rem + 2px)">
@@ -397,6 +401,7 @@
 
   .top {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: 0.3rem;
     padding: 0.3rem;
@@ -404,7 +409,7 @@
 
   .line {
     display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-columns: clamp(3.5rem, 30%, 6.5rem) minmax(0, 1fr);
     align-items: center;
     gap: 0.4rem;
     flex: 1;
@@ -413,20 +418,28 @@
   }
 
   .comparing {
-    grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 8rem);
+    grid-template-columns: clamp(3.5rem, 30%, 6.5rem) minmax(0, 1fr) clamp(3rem, 25%, 8rem);
   }
 
   .header {
     flex: none;
     height: auto;
-    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
     padding: 0.1rem 0.4rem;
     border-bottom: 1px solid var(--kit-line);
     color: var(--kit-muted);
   }
 
-  .header.comparing {
-    grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 8rem) auto;
+  .name {
+    display: flex;
+    overflow: hidden;
+    justify-content: space-between;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .search {
+    flex: 1 1 8rem;
+    min-width: 0;
   }
 
   .count {
