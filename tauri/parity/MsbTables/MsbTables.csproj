@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     Writes the tables of crates/sb-msb from the C# map formats: the properties from reflection, the file layouts from
-    the source of the read and write methods. See crates/sb-msb/PORTING.md.
+    the source of the read and write methods. See docs/formats/msb.md.
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

@@ -28,5 +28,6 @@ public sealed class MsbErFixtures : IFixtureGenerator
         versions.Parts.Version = 6;
         versions.Regions.Add(new MSBE.Region.Other { Shape = new MSB.Shape.Composite() });
         maps.Write(fixtures, "er/versions", versions);
+        MsbFixtures<MSBE>.WriteDamaged(fixtures, "er", 400, "full", "names", "versions");
     }
 }

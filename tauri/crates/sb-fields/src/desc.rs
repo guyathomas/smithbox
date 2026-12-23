@@ -41,10 +41,10 @@ pub enum Access {
 
 /// A C# attribute with its arguments, such as `MSBReference(ReferenceType = "SoulsFormats.MSBE+Part")`. Types are
 /// given by their full name, constructor arguments by the name of the property they set.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Attribute {
-    pub name: &'static str,
-    pub args: &'static [(&'static str, &'static str)],
+    pub name: Cow<'static, str>,
+    pub args: Cow<'static, [(Cow<'static, str>, Cow<'static, str>)]>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -163,8 +163,8 @@ impl FieldDesc {
 }
 
 impl Attribute {
-    pub fn arg(&self, name: &str) -> Option<&'static str> {
-        self.args.iter().find(|(key, _)| *key == name).map(|(_, value)| *value)
+    pub fn arg(&self, name: &str) -> Option<&str> {
+        self.args.iter().find(|(key, _)| key == name).map(|(_, value)| value.as_ref())
     }
 }
 

@@ -388,7 +388,20 @@ fn walk_node(
                 path.pop();
             }
         }
-        Node::Leaf => visit(path, field, value().unwrap_or_default()),
+        Node::Leaf => walk_value(value().unwrap_or_default(), field, path, visit),
+    }
+}
+
+/// Goes through values that an object only gives as a whole.
+fn walk_value(value: Value, field: &FieldDesc, path: &mut FieldPath, visit: &mut Visitor) {
+    if let Value::Object(object) = &value {
+        return walk_object(&**object, path, visit);
+    }
+    let Some(len) = value.len() else { return visit(path, field, value) };
+    for (index, item) in (0..len).filter_map(|index| Some((index, value.item(index)?))) {
+        path.push(Step::Index(index));
+        walk_value(item, field, path, visit);
+        path.pop();
     }
 }
 
@@ -418,7 +431,7 @@ impl Diff {
     fn objects(&mut self, left: &dyn Object, right: &dyn Object, depth: usize) {
         let ty = left.object_type();
         if ty != right.object_type() {
-            self.values(snapshot(left).into(), snapshot(right).into());
+            self.add(snapshot(left).into(), snapshot(right).into());
             return;
         }
         for (index, field) in ty.visible() {
@@ -452,12 +465,32 @@ impl Diff {
             }
             _ => {
                 let (left, right) = whole();
-                self.values(left, right);
+                self.values(left, right, depth);
             }
         }
     }
 
-    fn values(&mut self, left: Value, right: Value) {
+    /// Compares values that the objects only give as a whole.
+    fn values(&mut self, left: Value, right: Value, depth: usize) {
+        match (&left, &right) {
+            (Value::Object(a), Value::Object(b)) if depth < MAX_DEPTH && a.ty == b.ty => {
+                self.objects(&**a, &**b, depth + 1);
+            }
+            _ if depth < MAX_DEPTH && left.len().is_some() && left.len() == right.len() => {
+                for index in 0..left.len().unwrap_or_default() {
+                    if self.found.len() >= self.max {
+                        return;
+                    }
+                    self.path.push(Step::Index(index));
+                    self.values(left.item(index).unwrap_or_default(), right.item(index).unwrap_or_default(), depth + 1);
+                    self.path.pop();
+                }
+            }
+            _ => self.add(left, right),
+        }
+    }
+
+    fn add(&mut self, left: Value, right: Value) {
         if left != right && self.found.len() < self.max {
             self.found.push(Difference { path: self.path.clone(), left, right });
         }

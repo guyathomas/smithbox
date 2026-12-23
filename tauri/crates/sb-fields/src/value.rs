@@ -1,4 +1,4 @@
-use crate::{EnumRef, TypeRef};
+use crate::{EnumRef, FieldError, Object, Result, TypeRef};
 use sb_io::{Color, Quaternion, Vector2, Vector3, Vector4};
 
 /// The value of a field, detached from its object.
@@ -63,6 +63,26 @@ impl ObjectValue {
 
     pub fn get(&self, name: &str) -> Option<&Value> {
         self.fields.get(self.ty.position(name)?)
+    }
+}
+
+/// Objects made at run time can keep their fields in one of these.
+impl Object for ObjectValue {
+    fn object_type(&self) -> TypeRef {
+        self.ty.clone()
+    }
+
+    fn get_at(&self, index: usize) -> Option<Value> {
+        self.fields.get(index).cloned()
+    }
+
+    fn set_at(&mut self, index: usize, value: Value) -> Result<()> {
+        let len = self.fields.len();
+        let (Some(field), Some(slot)) = (self.ty.fields.get(index), self.fields.get_mut(index)) else {
+            return Err(FieldError::OutOfRange { index, len });
+        };
+        *slot = field.ty.convert(value)?;
+        Ok(())
     }
 }
 
@@ -135,7 +155,7 @@ impl Value {
         })
     }
 
-    pub(crate) fn set_component(&mut self, name: &str, value: Value) -> crate::Result<()> {
+    pub(crate) fn set_component(&mut self, name: &str, value: Value) -> Result<()> {
         use crate::convert::Convert;
         let float = |slot: &mut f32| {
             *slot = f32::convert(value.clone())?;
@@ -163,7 +183,7 @@ impl Value {
             (Self::Color(c), "G") => byte(&mut c.g),
             (Self::Color(c), "B") => byte(&mut c.b),
             (Self::Color(c), "A") => byte(&mut c.a),
-            _ => Err(crate::FieldError::Absent(name.to_string())),
+            _ => Err(FieldError::Absent(name.to_string())),
         }
     }
 }

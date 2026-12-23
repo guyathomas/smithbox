@@ -3,6 +3,9 @@ use crate::{FieldError, Result, TypeRef, Value};
 /// An object whose fields can be reached by their index in its type's `fields`.
 ///
 /// Only `node_at` and `node_at_mut` are optional: without them, nested values are read and replaced as a whole.
+///
+/// Something several objects share, or that leads back to the object, as pointers between Havok objects do, must be a
+/// plain value such as its index. Searches and copies follow everything else to its end.
 pub trait Object {
     fn object_type(&self) -> TypeRef;
 

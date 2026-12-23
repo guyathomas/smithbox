@@ -65,6 +65,11 @@ fn json(name: &str) -> Json {
 /// Reads a map, compares it with what the C# reads, and writes it to the same bytes. Also takes every entry out and puts
 /// it back in as JSON.
 pub fn check<M: MapFile>(name: &str) -> M {
+    check_except(name, &[])
+}
+
+/// `different` are properties that are deliberately other than in the C#.
+pub fn check_except<M: MapFile>(name: &str, different: &[&str]) -> M {
     let bytes = fixture(&format!("{name}.msb"));
     let msb = M::from_bytes(&bytes).unwrap_or_else(|error| panic!("{name}: {error}"));
     let expected = json(&format!("{name}.json"));
@@ -87,7 +92,7 @@ pub fn check<M: MapFile>(name: &str) -> M {
             assert_eq!(of_kind.len(), entries.len(), "{name} {label}.{list}: number of entries");
             for (i, (entry, expected)) in of_kind.into_iter().zip(entries).enumerate() {
                 let value = Value::Object(Box::new(sb_fields::snapshot(entry)));
-                compare(&format!("{name} {label}.{list}[{i}]"), types, &value, expected, &[]);
+                compare(&format!("{name} {label}.{list}[{i}]"), types, &value, expected, different);
             }
         }
     }
@@ -238,4 +243,58 @@ pub fn check_damaged<M: MapFile>(name: &str, times: usize) {
         }
         read(&damaged, &format!("damage {i}"));
     }
+}
+
+/// The C# cuts an offset to its lower half, and so reads from elsewhere.
+fn is_cut_in_csharp(error: &str) -> bool {
+    let number = |word: &str| match word.strip_prefix("0x") {
+        Some(hex) => u128::from_str_radix(hex, 16).ok(),
+        None => word.parse().ok(),
+    };
+    error.split(|c: char| !c.is_ascii_alphanumeric()).filter_map(number).any(|number| number > i32::MAX as u128)
+}
+
+/// Makes the same changes as `MsbFixtures.WriteDamaged` and compares what comes of them. `excused` gets the error and the
+/// damaged file where only the Rust fails, and says whether it should.
+pub fn check_damaged_like_csharp<M: MapFile>(folder: &str, excused: impl Fn(&str, &[u8]) -> bool) {
+    let list = String::from_utf8(fixture(&format!("{folder}/damaged.txt"))).unwrap();
+    let (mut name, mut data) = ("", Vec::new());
+    let (mut count, mut written) = (0, 0);
+    let mut wrong = Vec::new();
+    for line in list.lines() {
+        if let Some(next) = line.strip_prefix('>') {
+            name = next;
+            data = fixture(&format!("{name}.msb"));
+            continue;
+        }
+        let words: Vec<_> = line.split(' ').collect();
+        let position = usize::from_str_radix(words[0], 16).unwrap();
+        let mut damaged = data.clone();
+        if words[1] == "cut" {
+            damaged.truncate(position);
+        } else {
+            for (i, digits) in words[1].as_bytes().chunks(2).enumerate() {
+                damaged[position + i] = u8::from_str_radix(std::str::from_utf8(digits).unwrap(), 16).unwrap();
+            }
+        }
+        let result = M::from_bytes_with(&damaged, words.len() == 4).and_then(|msb| msb.to_bytes());
+        count += 1;
+        let same = match &result {
+            Ok(bytes) => {
+                written += 1;
+                let hash = bytes.iter().fold(2166136261u32, |hash, &b| (hash ^ u32::from(b)).wrapping_mul(16777619));
+                format!("{hash:08X}") == words[2]
+            }
+            Err(error) => {
+                words[2].starts_with("un")
+                    || is_cut_in_csharp(&error.to_string())
+                    || excused(&error.to_string(), &damaged)
+            }
+        };
+        if !same {
+            wrong.push(format!("{name} {line}: {:?}", result.map(|bytes| bytes.len())));
+        }
+    }
+    assert!(wrong.is_empty(), "{} of {count} differ:\n{}", wrong.len(), wrong.join("\n"));
+    assert!(written * 4 > count, "only {written} of {count} could be read");
 }

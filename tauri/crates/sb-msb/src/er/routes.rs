@@ -1,4 +1,4 @@
-//! Generated from the C# format by `parity/MsbTables`. Change that or the hooks instead: see `PORTING.md`.
+//! Generated from the C# format by `parity/MsbTables`. Change that or the hooks instead: see `docs/formats/msb.md`.
 
 use crate::{entries, layout, sections, NoData};
 
@@ -35,7 +35,7 @@ layout! {
     Route {
         offset(name), fields(portal_a, portal_b), kind(u32), own_id(i32, other_id), pattern(0x68, 0x00),
         at(name) {
-            name(utf16), align(8),
+            raw_name(utf16), align(8),
         },
     }
 }

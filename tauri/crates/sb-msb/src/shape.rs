@@ -84,6 +84,15 @@ impl Shape {
         Self::from_number(number).ok_or_else(|| Error::invalid_data(format!("Unknown shape {number}")))
     }
 
+    /// For games that have no composite shapes.
+    #[doc(hidden)]
+    pub fn refuse_composite(&self) -> Result<()> {
+        match self {
+            Self::Composite { .. } => Err(Error::invalid_data("This game has no composite shapes")),
+            _ => Ok(()),
+        }
+    }
+
     fn sizes(&mut self) -> Vec<&mut f32> {
         match self {
             Self::Point {} | Self::Composite { .. } => vec![],

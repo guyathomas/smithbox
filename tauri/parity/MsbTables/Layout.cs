@@ -303,7 +303,7 @@ public sealed class Layout(Source source, Type game, Report report)
             if (offset != null)
                 offset.Condition = required.Success ? "" : conditional.Groups[1].Value;
             else
-                ops.Add(Op.UnknownOf(text));
+                ops.Add(Op.UnknownOf("Unless asserts are ignored: " + text));
         }
     }
 
@@ -315,7 +315,8 @@ public sealed class Layout(Source source, Type game, Report report)
             var count = Regex.Match(a, @"^bw\.Write(\w+)\((?:\(\w+\))?(\w+)\.(?:Count|Length)\);$");
             var items = Regex.Match(b, @"^bw\.Write(\w+)s\((\w+)\);$");
             if (count.Success && items.Success && count.Groups[2].Value == items.Groups[2].Value)
-                return Op.Of($"list({Scalars[count.Groups[1].Value].Rust}, {Names.Snake(items.Groups[2].Value)})", a + " " + b);
+                return NameList(type, items.Groups[2].Value, count.Groups[1].Value, items.Groups[1].Value, a + " " + b)
+                    ?? Op.Of($"list({Scalars[count.Groups[1].Value].Rust}, {Names.Snake(items.Groups[2].Value)})", a + " " + b);
             return null;
         }
         var length = Regex.Match(a, @"^\w+ (\w+) = br\.Read(\w+)\(\);$");
@@ -324,7 +325,18 @@ public sealed class Layout(Source source, Type game, Report report)
             return null;
         Used.Add(Member(type, read.Groups[1].Value));
         Lists.Add(Member(type, read.Groups[1].Value));
-        return Op.Of($"list({Scalars[length.Groups[2].Value].Rust}, {Names.Snake(read.Groups[1].Value)})", a + " " + b);
+        return NameList(type, read.Groups[1].Value, length.Groups[2].Value, read.Groups[2].Value, a + " " + b)
+            ?? Op.Of($"list({Scalars[length.Groups[2].Value].Rust}, {Names.Snake(read.Groups[1].Value)})", a + " " + b);
+    }
+
+    /// <summary>A list of indices that stand for names.</summary>
+    private Op NameList(Type type, string index, string count, string item, string source)
+    {
+        if (!References(type).TryGetValue(index, out var reference) || Member(type, reference.Member) is not { } member)
+            return null;
+        Used.Add(member);
+        Lists.Add(member);
+        return Op.Of($"ref_list({Scalars[count].Rust}, {Scalars[item].Rust}, {reference.List}, {Names.Snake(reference.Member)})", source);
     }
 
     /// <summary>A list of structs, whose length is somewhere before it.</summary>
@@ -513,13 +525,15 @@ public sealed class Layout(Source source, Type game, Report report)
     private Op Local(Type type, string name, ExpressionSyntax value)
     {
         if (Regex.Match(Clean(value), @"^\(MSB\.ShapeType\)br\.Read(\w+)\(\)$") is { Success: true } shape)
-            return Op.Of($"shape_kind({Scalars[shape.Groups[1].Value].Rust}, shape)", Clean(value));
+            return Op.Of($"{ShapeKind(type)}({Scalars[shape.Groups[1].Value].Rust}, shape)", Clean(value));
         var op = value is InvocationExpressionSyntax or CastExpressionSyntax ? ReadCall(type, new() { Local = name }, Uncast(value, out _)) : null;
         // The offsets of the head, which the jumps after it use
         if (op?.Ignored is { } ignored && ignored is "i64" or "i32" or "varint" && name.Contains("offset", StringComparison.OrdinalIgnoreCase))
             return new Op { Text = $"offset({name})", Key = "offset", Label = name, Source = op.Source };
         return op;
     }
+
+    private string ShapeKind(Type type) => source.Text(type, "Shape").Contains("does not support composite shapes") ? "simple_shape_kind" : "shape_kind";
 
     private static ExpressionSyntax Uncast(ExpressionSyntax e, out string cast)
     {
@@ -602,7 +616,7 @@ public sealed class Layout(Source source, Type game, Report report)
         {
             var generic = Clean(((GenericNameSyntax)access.Name).TypeArgumentList.Arguments[0]);
             if (generic.EndsWith("ShapeType"))
-                return Op.Of($"shape_kind(u{match.Groups[1].Value}, shape)", source);
+                return Op.Of($"{ShapeKind(type)}(u{match.Groups[1].Value}, shape)", source);
             var rust = "u" + match.Groups[1].Value;
             return target?.Member != null ? Op.Of($"named({rust}, {Names.Snake(target.Member.Name)})", source, FieldKey(target.Member, int.Parse(match.Groups[1].Value) / 8)) : null;
         }
@@ -815,7 +829,7 @@ public sealed class Layout(Source source, Type game, Report report)
         if (value.Id)
             return Op.Of($"id({scalar.Rust})", source);
         if (value.Local == "shapeType")
-            return Op.Of($"shape_kind({scalar.Rust}, shape)", source);
+            return Op.Of($"{ShapeKind(type)}({scalar.Rust}, shape)", source);
         if (value.Member == null)
             return null;
         if (value.Flag)
