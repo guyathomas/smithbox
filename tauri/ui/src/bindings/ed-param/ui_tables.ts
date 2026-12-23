@@ -12,7 +12,11 @@ export type CheckId = { param: DocId,
 /**
  * As it was typed.
  */
-id: string, };
+id: string, 
+/**
+ * The group that is to get it, which can also keep its own. Null for a new one.
+ */
+group: number | null, };
 
 export type FreeId = { param: DocId, 
 /**

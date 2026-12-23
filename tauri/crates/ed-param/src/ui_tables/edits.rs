@@ -67,19 +67,18 @@ impl Action for Select {
     }
 }
 
-/// What a view has selected, the active row first.
-fn selection(project: &Project, view: u32) -> Result<Vec<u32>> {
-    let view = project.parts.get::<ParamViews>()?.get(view)?;
-    let others = view.rows().iter().copied().filter(|row| Some(*row) != view.active_row());
-    Ok(view.active_row().into_iter().chain(others).collect())
+/// In the order for [`Select`], which makes the first row the active one.
+fn active_first(active: Option<u32>, rows: &[u32]) -> Vec<u32> {
+    let others = rows.iter().copied().filter(|row| Some(*row) != active);
+    active.into_iter().chain(others).collect()
 }
 
 /// What selects a group: its rows that are selected already, or else its first one.
 fn selected_of(project: &Project, view: u32, doc: &ParamDoc, id: i32) -> Result<Vec<u32>> {
-    Ok(match shown_group(project, view, doc)? == Some(id) {
-        true => selection(project, view)?,
-        false => first_row(doc, id).into_iter().collect(),
-    })
+    let is_shown = shown_group(project, view, doc)? == Some(id);
+    let view = project.parts.get::<ParamViews>()?.get(view)?;
+    let selected = active_first(view.active_row(), view.rows());
+    Ok(if is_shown && !selected.is_empty() { selected } else { first_row(doc, id).into_iter().collect() })
 }
 
 /// Gives all rows of a group another ID. They keep their places, and the group its name.
@@ -122,9 +121,31 @@ pub fn add(project: &mut Project, view: u32, id: i32) -> Result<Option<Changes>>
     }
     let words = project.shared.get::<Localization>();
     let name = words.format("PARAM_TableWindow_Action_New_Group", &[&id]);
-    let action = InsertRows::new(doc.id, vec![row], Place::ById(IfTaken::Next(1)), NewNames::Keep);
-    let action = action.selected_in(view).described(Description::new(name));
-    project.execute(HISTORY, Box::new(action)).map(Some)
+    let before = match shown_group(project, view, doc)? {
+        Some(shown) => selected_of(project, view, doc, shown)?,
+        None => Vec::new(),
+    };
+    let action = InsertRows::new(param, vec![row], Place::ById(IfTaken::Next(1)), NewNames::Keep);
+    insert(project, view, param, action, name, before).map(Some)
+}
+
+/// Puts rows into a param and selects the first of them. An undo selects what was there before.
+fn insert(
+    project: &mut Project,
+    view: u32,
+    doc: DocId,
+    action: InsertRows,
+    name: impl Into<String>,
+    before: Vec<u32>,
+) -> Result<Changes> {
+    let (_, changes) = project.group(HISTORY, Description::new(name), |project| {
+        let ChangedIds::These(rows) = project.execute(HISTORY, Box::new(action))?.ids else {
+            return Err(AppError::internal("New rows have no ids"));
+        };
+        let after = rows.into_iter().take(1).collect();
+        project.execute(HISTORY, Box::new(Select { view, doc, after, before }))
+    })?;
+    Ok(changes)
 }
 
 /// Copies a group as often as the settings say, each copy with an ID that is further on by the offset. The copies go behind
@@ -144,9 +165,8 @@ pub fn duplicate(project: &mut Project, view: u32, row: u32) -> Result<Option<Ch
     if count > most {
         return Err(AppError::refused(words.format("PARAM_Edit_Too_Many_Rows", &[&doc.name, &count, &most])));
     }
-    let copies = (1..=amount as i64).map(|copy| i32::try_from(i64::from(id) + copy * i64::from(offset)));
-    let copies: Result<Vec<_>, _> = copies.collect();
-    let copies = copies.map_err(|_| AppError::invalid(words.get("PARAM_PasteMenu_ID_Out_Of_Range")))?;
+    let copies: Option<Vec<_>> = (1..=amount).map(|copy| copy_id(id, offset, copy)).collect();
+    let copies = copies.ok_or_else(|| AppError::invalid(words.get("PARAM_PasteMenu_ID_Out_Of_Range")))?;
     let used = copies.iter().find(|copy| is_used(doc, **copy));
     if let Some(used) = used.filter(|_| !settings.Param_TableGroupView_AllowDuplicateInject) {
         return Err(AppError::refused(match free_offset(doc, id, offset, amount) {
@@ -164,26 +184,23 @@ pub fn duplicate(project: &mut Project, view: u32, row: u32) -> Result<Option<Ch
     let before = selected_of(project, view, doc, id)?;
     let doc = doc.id;
     let action = InsertRows::new(doc, new, Place::At(last), NewNames::Keep);
-    let description = Description::new(words.get("PARAM_Action_Name_Add_Rows"));
-    let (_, changes) = project.group(HISTORY, description, |project| {
-        let ChangedIds::These(rows) = project.execute(HISTORY, Box::new(action))?.ids else {
-            return Err(AppError::internal("The copies of a group have no ids"));
-        };
-        let after = rows.into_iter().take(1).collect();
-        project.execute(HISTORY, Box::new(Select { view, doc, after, before }))
-    })?;
-    Ok(Some(changes))
+    insert(project, view, doc, action, words.get("PARAM_Action_Name_Add_Rows"), before).map(Some)
+}
+
+/// `None` when no ID is that far on.
+fn copy_id(id: i32, offset: i32, copy: usize) -> Option<i32> {
+    i32::try_from(i64::from(id) + copy as i64 * i64::from(offset)).ok()
 }
 
 /// The nearest offset, further on in the same direction, with which every copy gets an ID that is free.
 fn free_offset(doc: &ParamDoc, id: i32, offset: i32, amount: usize) -> Option<i32> {
     let step = if offset < 0 { -1 } else { 1 };
     let from = i64::from(if offset == 0 { 1 } else { offset });
-    let is_free = |offset: &i32| {
-        let copies = (1..=amount as i64).map(|copy| i32::try_from(i64::from(id) + copy * i64::from(*offset)));
-        copies.into_iter().all(|copy| copy.is_ok_and(|copy| !is_used(doc, copy)))
-    };
-    (0..MOST_TRIES).map_while(|tried| i32::try_from(from + tried * step).ok()).find(is_free)
+    let offsets = (0..MOST_TRIES).map_while(|tried| i32::try_from(from + tried * step).ok());
+    // Once the last copy is out of range it stays so
+    let mut offsets = offsets.take_while(|offset| copy_id(id, *offset, amount).is_some());
+    let is_free = |copy: Option<i32>| copy.is_some_and(|copy| !is_used(doc, copy));
+    offsets.find(|offset| (1..=amount).all(|copy| is_free(copy_id(id, *offset, copy))))
 }
 
 /// Deletes all rows of a group. No other is chosen then, or the next Delete would be for that.
@@ -197,26 +214,29 @@ pub fn delete(project: &mut Project, view: u32, row: u32) -> Result<Option<Chang
     Ok(Some(changes))
 }
 
-/// Deletes the selected rows of the group that a view shows, and selects the one that takes their place in it. When none is
-/// left, no group is chosen.
+/// Deletes the selected rows, also pinned ones of other groups, and selects the one that takes their place in the group that
+/// the view shows. When none is left, no group is chosen.
 pub fn delete_rows(project: &mut Project, view: u32) -> Result<Option<Changes>> {
     let shown = project.parts.get::<ParamViews>()?.get(view)?;
     let Some(param) = shown.param().filter(|_| shown.stay().is_none()) else { return Ok(None) };
     let doc = super::param(project, param)?;
-    let Some(id) = shown_group(project, view, doc)? else { return Ok(None) };
-    let (gone, left): (Vec<_>, Vec<_>) = doc.rows_with_id(id).partition(|index| shown.is_selected(doc.row_uid(*index)));
-    let Some(last) = gone.last() else { return Ok(None) };
-    let next = left.iter().find(|index| *index > last).or(left.last());
-    let next = next.map(|index| doc.row_uid(*index)).into_iter().collect();
-    let rows = gone.iter().map(|index| doc.row_uid(*index)).collect();
-    remove(project, view, doc.id, rows, next).map(Some)
+    let rows = shown.rows().to_vec();
+    if rows.is_empty() {
+        return Ok(None);
+    }
+    let group = shown_group(project, view, doc)?.into_iter().flat_map(|id| rows_of(doc, id));
+    let group: Vec<_> = group.collect();
+    let last = group.iter().rposition(|row| shown.is_selected(*row));
+    let is_left = |row: &&u32| !shown.is_selected(**row);
+    // When none of them is in the group, the active row stays
+    let next = last.and_then(|last| group[last..].iter().find(is_left).or(group.iter().rfind(is_left)));
+    let next = next.copied().into_iter().collect();
+    remove(project, view, param, rows, next).map(Some)
 }
 
 fn remove(project: &mut Project, view: u32, doc: DocId, rows: Vec<u32>, after: Vec<u32>) -> Result<Changes> {
-    // The active row first
-    let selected = selection(project, view)?.into_iter().filter(|row| rows.contains(row));
-    let mut before: Vec<_> = selected.collect();
-    before.extend(rows.iter().copied().filter(|row| !before.contains(row)).collect::<Vec<_>>());
+    let active = project.parts.get::<ParamViews>()?.get(view)?.active_row().filter(|row| rows.contains(row));
+    let before = active_first(active, &rows);
     let action = DeleteRows::new(project, doc, rows, None);
     let description = action.describe();
     let (_, changes) = project.group(HISTORY, description, |project| {

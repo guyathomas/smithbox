@@ -5,7 +5,7 @@ import { ApiError } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
-import { panels, shortcuts, views, type Context } from '$lib/shell/define'
+import { panels, shortcuts, type Context } from '$lib/shell/define'
 import type { TablePanel } from '../../../bindings/ed-param/ui_tables'
 import Panel from './Panel.test.svelte'
 import './panels'
@@ -82,13 +82,6 @@ test('the groups stand between the params and the rows', () => {
   expect(left).toEqual(['param/params', 'param/tables', 'param/rows'])
 })
 
-test('a new view begins without a search', async () => {
-  const call = vi.fn((name: string) => Promise.resolve(name === 'param/view/open' ? 3 : null))
-  expect(await views.get('param')!.open({ call } as never)).toBe(3)
-  expect(call.mock.calls).toContainEqual(['param/params/search', { view: 3, text: '' }])
-  expect(call.mock.calls).toContainEqual(['param/table/search', { view: 3, text: '' }])
-})
-
 test('a group without a name shows that of a row, and one without a weight is marked', async () => {
   const { page, row, settings } = await setup()
   await expect.element(page.getByRole('status')).toHaveTextContent('2 / 1,234 groups')
@@ -133,6 +126,16 @@ test('a search that fails says why, and what is searched can be changed', async 
   expect(settings).toMatchObject({ ParamEditor_Table_List_Search_Rows: true })
   await page.getByRole('search').getByRole('textbox').fill('name x')
   await vi.waitFor(() => expect(sent('param/table/search')).toEqual([{ view: 0, text: 'name x' }]))
+})
+
+test('the list has a search before the panel does, so that a key is for what it finds', async () => {
+  const { page, row, sent } = await setup()
+  await expect.element(row('Swords')).toBeVisible()
+  await page.getByRole('search').getByRole('textbox').fill('pel')
+  // The panel still answers without a search
+  await vi.waitFor(() =>
+    expect(sent('list/refresh').at(-1)).toMatchObject({ args: { view: 0, param: 7, search: 'pel' } }),
+  )
 })
 
 /** The first rename makes the document, so nobody could know of it before. */
@@ -187,10 +190,11 @@ test('the ID and the name of a group are set only by Apply, and only what was ch
   await userEvent.keyboard('{Tab}')
   await expect.element(dialog.getByRole('alert')).toHaveTextContent('used')
   await expect.element(apply).toHaveAttribute('aria-disabled', 'true')
-  // Its own ID is free
-  await id.fill('100')
+  await id.fill('0100')
   await userEvent.keyboard('{Tab}')
   await expect.element(dialog.getByRole('alert')).not.toBeInTheDocument()
+  // Whether that is its own is for Rust to say
+  expect(sent('param/table/check-id')).toEqual(['101', '0100'].map((id) => ({ param: 7, id, group: 11 })))
   await id.fill('102')
   await userEvent.keyboard('{Tab}')
   expect(sent('param/table/set-id')).toEqual([])

@@ -116,6 +116,16 @@ test('the groups of a table param', async ({ page }) => {
   await page.keyboard.press('Home')
   await expect.poll(() => shown(list)).toEqual(['1000 Kusabimaru'])
 
+  // Keys for the rows work here too
+  await group('2000').click()
+  await page.keyboard.press('Control+a')
+  await expect(list.getByRole('option', { selected: true })).toHaveCount(2)
+  await page.keyboard.press('Control+c')
+  await page.keyboard.press('Control+v')
+  await expect(dialog).toContainText('EquipParamWeapon')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+
   // A name in the list. It begins with that of the first row
   await group('2000')
     .getByText('Mortal Blade')
@@ -196,6 +206,19 @@ test('the groups of a table param', async ({ page }) => {
   await expect(tables.getByRole('alert')).toContainText('Search not applied')
   await search.fill('')
   await expect(groups.getByRole('option')).toHaveCount(6)
+
+  // Keys that follow a search at once are for what it finds
+  const all = await shown(groups)
+  await group('1000').click()
+  await search.click()
+  await page.keyboard.type('id 3500')
+  for (const key of ['Enter', 'ArrowDown', 'Delete']) await page.keyboard.press(key)
+  await expect(tables.getByRole('status')).toHaveText('0 / 5 groups')
+  await search.fill('')
+  await expect.poll(() => shown(groups)).toEqual(all.filter((text) => !text.startsWith('3500')))
+  await groups.focus()
+  await page.keyboard.press('Control+z')
+  await expect.poll(() => shown(groups)).toEqual(all)
 
   // Saved with the params, in a file of its own
   const saved = join(folder, 'project/.smithbox/Project/Param Table Names/English/EquipParamWeapon.json')

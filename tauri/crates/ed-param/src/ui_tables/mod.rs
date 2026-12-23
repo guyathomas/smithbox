@@ -2,7 +2,8 @@
 //!
 //! The list `param/tables` has a row for each group, with the id of the group's first row. A command names a group by it too.
 //! The group that a view shows is that of its active row, and choosing another makes its first row the active one. So the
-//! groups follow a link, an undo, Back and a search, and nothing has to be kept beside the selection.
+//! groups follow a link, an undo, Back and a search. When the active row is removed, as by an undo or in another view, its
+//! group stays.
 //!
 //! The names of the groups aren't in the param but in `Param Table Names/<language>/<param>.json`. Those that the user changes
 //! are a document of their own, one for each param: a rename leaves the param as it was, and the file is written with the next
@@ -17,7 +18,7 @@
 //!   those of the params in which the user changed one. The first rename of a param, once undone, left its file as the last
 //!   save had made it.
 //! - The names were written for the language that is set at the time of the save, also when they were read for another.
-//! - Groups can be named in every game, not only in those for which names come with the app.
+//! - In a game for which no names come with the app, those that the user gave were saved but not read again.
 //! - An offset that led beyond the highest ID went on from the lowest.
 //! - The keys that move a row up and down did nothing in a table param. Here they move it within its group.
 //! - A group is chosen when its name is Alt+clicked, as with rows.
@@ -34,11 +35,9 @@ mod edits;
 mod groups;
 mod names;
 
-use std::collections::HashMap;
 use std::sync::Arc;
 
-use sb_contract::event::{ViewChange, ViewChanged};
-use sb_contract::{AppError, DocId, Event, Part, Project, Registry, Result};
+use sb_contract::{AppError, DocId, Project, Registry, Result};
 use sb_edit::Edit;
 use sb_settings::{Localization, Settings};
 use serde::{Deserialize, Serialize};
@@ -55,7 +54,9 @@ pub(crate) use names::{close, pending_files};
 pub fn register(r: &mut Registry) {
     r.list("param/tables", Arc::new(groups::TableList::default()));
     r.query("param/table/panel", panel);
-    r.edit("param/table/search", search);
+    r.edit("param/table/search", |project, args: SearchTables| {
+        ParamViews::update(project, args.view, |view| view.set_table_search(args.text))
+    });
     r.edit("param/table/rename", |project, args: RenameGroup| {
         project.take_back()?;
         let (doc, id) = group(project, args.group)?;
@@ -101,12 +102,6 @@ fn state(project: &Project, doc: &ParamDoc) -> Result<TableState> {
     })
 }
 
-/// What the user searches for among the groups, by view. It stays when another param is shown.
-#[derive(Default)]
-struct Searches(HashMap<u32, String>);
-
-impl Part for Searches {}
-
 #[derive(Debug, Clone, Copy, Deserialize, TS)]
 pub struct TablesOf {
     pub view: u32,
@@ -148,12 +143,8 @@ pub struct TablePanel {
 
 fn panel(project: &Project, args: TablesOf) -> Result<TablePanel> {
     let view = project.parts.get::<ParamViews>()?.get(args.view)?;
-    let searches = project.parts.get::<Searches>().ok();
-    let mut panel = TablePanel {
-        search: searches.and_then(|searches| searches.0.get(&args.view)).cloned().unwrap_or_default(),
-        version: project.version(),
-        ..TablePanel::default()
-    };
+    let mut panel =
+        TablePanel { search: view.table_search().to_owned(), version: project.version(), ..TablePanel::default() };
     let Some(param) = view.param().filter(|_| view.stay().is_none()) else { return Ok(panel) };
     let Some(doc) = project.parts.get::<ParamBanks>()?.doc(param) else { return Ok(panel) };
     panel.param = Some(param);
@@ -175,14 +166,6 @@ fn panel(project: &Project, args: TablesOf) -> Result<TablePanel> {
 pub struct SearchTables {
     pub view: u32,
     pub text: String,
-}
-
-fn search(project: &mut Project, args: SearchTables) -> Result<()> {
-    project.parts.get::<ParamViews>()?.get(args.view)?;
-    project.parts.get_or_default::<Searches>().0.insert(args.view, args.text);
-    let (editor, view, change) = (HISTORY.editor.to_owned(), args.view, ViewChange::Filter);
-    project.emit(Event::ViewChanged(ViewChanged { project: project.id, editor, view, change }));
-    Ok(())
 }
 
 /// `group` is the group's first row.
@@ -233,13 +216,16 @@ pub struct CheckId {
     pub param: DocId,
     /// As it was typed.
     pub id: String,
+    /// The group that is to get it, which can also keep its own. Null for a new one.
+    pub group: Option<u32>,
 }
 
 /// Why a group can't have an ID. Null when it can.
 fn check_id(project: &Project, args: CheckId) -> Result<Option<String>> {
     let doc = param(project, args.param)?;
+    let own = args.group.map(|row| group(project, row)).transpose()?.map(|(_, id)| id);
     Ok(match typed_id(project, &args.id) {
-        Ok(id) if edits::is_used(doc, id) => {
+        Ok(id) if own != Some(id) && edits::is_used(doc, id) => {
             let words = project.shared.get::<Localization>();
             Some(words.format("PARAM_TableWindow_New_Group_ID_Used", &[&edits::next_free(doc, id)]))
         }

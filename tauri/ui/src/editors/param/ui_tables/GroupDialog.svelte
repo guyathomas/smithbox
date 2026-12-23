@@ -15,7 +15,7 @@
     apply?: string
     /** What it begins with. Without them the dialog is closed. */
     values: Values | undefined
-    /** Why a group can't get an ID. */
+    /** Why the group can't get an ID. */
     check: (id: string) => Promise<string | null>
     onclose: () => void
     onapply: (values: Values) => Promise<unknown>
@@ -34,8 +34,7 @@
   async function commit(text: string) {
     // Free until Rust says otherwise, or a click on Apply that leaves the field would be lost
     ;[id, problem] = [text, null]
-    // A group can keep its own
-    const answer = !isNew && text === values?.id ? null : await check(text)
+    const answer = await check(text)
     if (text === id) problem = answer
   }
 

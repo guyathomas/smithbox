@@ -19,10 +19,13 @@ use crate::search_engine::RowSearch;
 /// The field with the chance of a row. Any param that has it shows chances, also one that a project adds to the table params.
 const WEIGHT: &str = "chanceWeight";
 
-/// The ID of the group that a view shows: that of the row whose fields are shown.
+/// The ID of the group that a view shows: that of the row whose fields are shown. When that row was removed, its group stays
+/// as long as it has others.
 pub fn shown_group(project: &Project, view: u32, doc: &ParamDoc) -> Result<Option<i32>> {
-    let row = project.parts.get::<ParamViews>()?.get(view)?.active_row();
-    Ok(row.and_then(|row| doc.index(row)).map(|index| doc.param().rows()[index].id))
+    let view = project.parts.get::<ParamViews>()?.get(view)?;
+    let active = view.active_row().and_then(|row| doc.index(row)).map(|index| doc.param().rows()[index].id);
+    let removed = view.removed_id().filter(|id| view.param() == Some(doc.id) && first_row(doc, *id).is_some());
+    Ok(active.or(removed))
 }
 
 /// For the list of rows: takes those out that aren't of the group that the view shows, when the param is listed by groups.
@@ -151,16 +154,25 @@ impl Groups {
         if search.is_empty() {
             return Ok(all(None));
         }
-        let search = search.to_lowercase();
+        let search = without_case(search);
         let names = names::of(project, &doc.name);
         let shown = |id: i32| {
             let name = names.and_then(|names| names.get(&id)).filter(|name| !name.is_empty());
             name.map_or_else(|| first_name(doc, id), String::as_str)
         };
-        let has = |id: i32| id.to_string().contains(&search) || shown(id).to_lowercase().contains(&search);
+        let has = |id: i32| id.to_string().contains(&search) || without_case(shown(id)).contains(&search);
         let rows = ids.filter(|(id, _)| has(*id)).map(|(_, row)| row).collect();
         Ok(Self { rows, total, error: None, matches: None })
     }
+}
+
+/// To compare as `OrdinalIgnoreCase` of C# does, which is letter by letter. `to_lowercase` depends on where a sigma is.
+fn without_case(text: &str) -> String {
+    let upper = |letter: char| {
+        let mut upper = letter.to_uppercase();
+        upper.next().filter(|_| upper.next().is_none()).unwrap_or(letter)
+    };
+    text.chars().map(upper).collect()
 }
 
 /// The name of the first row that has one. It is shown for a group without a name.
@@ -194,21 +206,27 @@ struct ListArgs {
 
 /// What the rows of a list that was searched were found with, so that scrolling doesn't search again.
 #[derive(PartialEq)]
-struct Key(ProjectId, u32, u32, DocId, String);
+struct Key(ProjectId, u32, DocId, String);
+
+impl Key {
+    fn new(project: &Project, args: &ListArgs, doc: &ParamDoc) -> Self {
+        Self(project.id, project.version(), doc.id, args.search.clone())
+    }
+}
 
 type Matches = Arc<Option<HashMap<i32, usize>>>;
 
 #[derive(Default)]
 pub(super) struct TableList {
-    matches: Mutex<Option<(Key, Matches)>>,
+    /// The last search of each view.
+    matches: Mutex<HashMap<u32, (Key, Matches)>>,
 }
 
 impl TableList {
     fn find(&self, project: &Project, args: &ListArgs, doc: &ParamDoc) -> Result<(Vec<u32>, Matches)> {
         let Groups { rows, matches, .. } = Groups::find(project, args.view, doc, &args.search)?;
         let matches = Arc::new(matches);
-        let key = Key(project.id, project.version(), args.view, doc.id, args.search.clone());
-        *self.matches.lock() = Some((key, matches.clone()));
+        self.matches.lock().insert(args.view, (Key::new(project, args, doc), matches.clone()));
         Ok((rows, matches))
     }
 
@@ -216,8 +234,8 @@ impl TableList {
         if args.search.is_empty() || !project.shared.get::<Settings>().param_editor.ParamEditor_Table_List_Search_Rows {
             return Ok(Arc::default());
         }
-        let key = Key(project.id, project.version(), args.view, doc.id, args.search.clone());
-        let known = self.matches.lock().as_ref().filter(|(known, _)| *known == key).map(|(_, matches)| matches.clone());
+        let key = Key::new(project, args, doc);
+        let known = self.matches.lock().get(&args.view).filter(|(known, _)| *known == key).map(|known| known.1.clone());
         known.map_or_else(|| Ok(self.find(project, args, doc)?.1), Ok)
     }
 }
@@ -279,7 +297,7 @@ impl ListSource for TableList {
             return Ok(());
         }
         // Its rows stay selected as they are
-        if shown_group(project, args.view, doc)? != Some(id) {
+        if view.active_row().is_none() || shown_group(project, args.view, doc)? != Some(id) {
             let first = first_row(doc, id);
             ParamViews::update(project, args.view, |view| view.select_row(first))?;
         }

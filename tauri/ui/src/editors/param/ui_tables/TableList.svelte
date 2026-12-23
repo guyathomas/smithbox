@@ -43,7 +43,25 @@
   let field = $state<ReturnType<typeof SearchField>>()
   let list = $state<ReturnType<typeof VirtualList>>()
 
-  const search = (text: string) => api.call('param/table/search', { view: view.view, text })
+  /** A search on its way to the panel. The list gets it at once, so that the next key is for what it finds. */
+  let asked = $state.raw<{ text: string }>()
+  async function search(text: string) {
+    const mine = { text }
+    asked = mine
+    const done = () => asked === mine && (asked = undefined)
+    try {
+      await api.call('param/table/search', { view: view.view, text })
+      // Another search can have come after it
+      setTimeout(done, 1000)
+    } catch (error) {
+      done()
+      throw error
+    }
+  }
+  const searched = $derived(asked?.text ?? panel?.search ?? '')
+  $effect(() => {
+    if (asked?.text === panel?.search) asked = undefined
+  })
 
   const run = (done: Promise<unknown>) => void done.catch(report)
   /** What a key does with the group that is chosen by then. The menu names its own. */
@@ -65,6 +83,9 @@
     if (id !== values.id) await api.call('param/table/set-id', { view: view.view, group, id })
     if (name !== undefined && name !== values.name) await api.call('param/table/rename', { group, name })
   }
+
+  const check = (id: string, group: number | null) =>
+    param === null ? Promise.resolve(null) : api.call('param/table/check-id', { param, id, group })
 
   let added = $state.raw<Values>()
   async function askNew(param: number, after: number | null) {
@@ -257,7 +278,7 @@
       <VirtualList
         bind:this={list}
         source="param/tables"
-        args={{ view: view.view, param, search: panel.search }}
+        args={{ view: view.view, param, search: searched }}
         label={t('PARAM_TableWindow_Table_List')}
         row={line}
         multiple={false}
@@ -267,7 +288,7 @@
         {menu}
       >
         {#snippet empty()}
-          <EmptyState title={t(panel.search ? 'PARAM_TableWindow_No_Match' : 'PARAM_TableWindow_No_Groups')} />
+          <EmptyState title={t(searched ? 'PARAM_TableWindow_No_Match' : 'PARAM_TableWindow_No_Groups')} />
         {/snippet}
       </VirtualList>
     </div>
@@ -277,7 +298,7 @@
 <GroupDialog
   title={t('PARAM_TableWindow_Edit_Title', edited?.values.id ?? '')}
   values={edited?.values}
-  check={(id) => (param === null ? Promise.resolve(null) : api.call('param/table/check-id', { param, id }))}
+  check={(id) => check(id, edited?.row ?? null)}
   onclose={() => (edited = undefined)}
   onapply={edit}
 />
@@ -285,7 +306,7 @@
   title={t('PARAM_TableWindow_Context_New_Group_Header')}
   apply={t('PARAM_TableWindow_New_Group_Action_Create')}
   values={added}
-  check={(id) => (param === null ? Promise.resolve(null) : api.call('param/table/check-id', { param, id }))}
+  check={(id) => check(id, null)}
   onclose={() => (added = undefined)}
   onapply={({ id }) => api.call('param/table/add', { view: view.view, id })}
 />

@@ -74,6 +74,7 @@ struct Case {
     steps: usize,
     rows: String,
     new_group: i32,
+    group_after_undo: i32,
     file: Option<String>,
 }
 
@@ -398,7 +399,9 @@ fn edits_as_in_the_csharp() {
         }
         assert_eq!(world.undo(), did, "{case:?}");
         assert_eq!(world.dump(), before, "{case:?}");
-        assert_eq!(world.chosen(), Some(case.group), "{case:?}");
+        // After that of Delete C# has none here too
+        let chosen_before = if case.kind == "Delete" { case.group } else { case.group_after_undo };
+        assert_eq!(world.chosen(), Some(chosen_before), "{case:?}");
         if did {
             world.redo();
             assert_eq!(world.dump(), case.rows, "{case:?}");
@@ -450,6 +453,22 @@ fn offsets_as_in_the_csharp() {
         };
         assert_eq!(error.message, expected, "{line}");
     }
+}
+
+/// With each one after the first the last copy is out of range, and there are a million to try.
+#[test]
+fn an_offset_that_cannot_be_free_is_given_up() {
+    let offset = 2_147_483;
+    let world = World::of(&[row(0, "", 1), row(offset, "", 1), row(offset + 1, "", 1)]);
+    world.settings(|settings| {
+        settings.Param_Toolbar_Duplicate_Offset = offset;
+        settings.Param_Toolbar_Duplicate_Amount = 1000;
+    });
+    let started = Instant::now();
+    let answer = world.call("param/table/duplicate", json!({ "view": 0, "group": world.group(0) }));
+    assert_eq!(answer.unwrap_err().message, world.text("PARAM_TableWindow_Duplicate_Error_Abort", &[]));
+    let took = started.elapsed();
+    assert!(took < Duration::from_secs(5), "{took:?}");
 }
 
 /// Beside the rows of the group that is shown, and beside no others.
@@ -509,6 +528,9 @@ fn searching_groups() {
     assert_eq!(ids("far"), ["300"]);
     // Low is a row of a group with a name
     assert!(ids("low").is_empty());
+    // Of the three sigmas, the last is for the end of a word
+    world.call("param/table/rename", json!({ "group": world.group(101), "name": "ΟΔΟΣ" })).unwrap();
+    assert_eq!((ids("οδοσ"), ids("οδος")), (vec!["101".to_owned()], vec!["101".to_owned()]));
 
     world.events.0.lock().unwrap().clear();
     world.call("param/table/search", json!({ "view": 0, "text": "10" })).unwrap();
@@ -531,6 +553,18 @@ fn searching_groups() {
     assert!(panel["searchError"].is_string(), "{panel}");
     assert_eq!(panel["found"], "5");
     assert_eq!(counts("id (").next_back(), Some(is("2147483000", "1")));
+}
+
+/// Also one that a link opens, which gets the number of the closed one.
+#[test]
+fn a_new_view_has_no_search() {
+    let world = World::new();
+    let view = world.call("param/view/open", Json::Null).unwrap();
+    world.call("param/table/search", json!({ "view": view, "text": "fire" })).unwrap();
+    world.call("param/view/close", json!({ "view": view })).unwrap();
+    world.host.edit_project(world.id, |project| navigate(project, &["select", "new", TABLE])).unwrap();
+    let panel = world.call("param/table/panel", json!({ "view": view })).unwrap();
+    assert_eq!((&panel["search"], &panel["found"]), (&json!(""), &json!("5")));
 }
 
 /// Scrolling asks for the counts again, also after the param has changed.
@@ -646,6 +680,63 @@ fn the_group_follows_the_active_row() {
     assert_eq!((world.chosen(), world.shown_rows()), (Some(300), vec!["Far".to_owned()]));
 }
 
+/// The undo of a copy takes the active row away, but not its group.
+#[test]
+fn a_group_stays_when_its_active_row_is_undone() {
+    let world = World::new();
+    let uids = world.uids();
+    world.select(&[uids[1]]);
+    world.call("param/row/duplicate", json!({ "view": 0, "rows": null })).unwrap();
+    let copy = world.uids().into_iter().find(|row| !uids.contains(row)).unwrap();
+    world.select(&[copy]);
+    world.undo();
+    assert_eq!((world.chosen(), world.shown_rows().len(), world.selected()), (Some(100), 4, vec![]));
+    assert_eq!(world.panel("rows")["hasChances"], true);
+    world.redo();
+    assert_eq!((world.chosen(), world.shown_rows().len()), (Some(100), 5));
+    world.undo();
+
+    // What is undone next goes back to it
+    world.call("param/table/add", json!({ "view": 0, "id": "5" })).unwrap();
+    assert_eq!(world.chosen(), Some(5));
+    world.undo();
+    assert_eq!((world.chosen(), world.selected()), (Some(100), vec![uids[0]]));
+
+    // A link to an ID that no row has chooses none
+    world.select(&[copy, uids[1]]);
+    world.host.edit_project(world.id, |project| navigate(project, &["select", "-1", TABLE, "5"])).unwrap();
+    assert_eq!(world.chosen(), None);
+}
+
+#[test]
+fn a_group_stays_when_its_active_row_is_deleted_in_another_view() {
+    let world = World::new();
+    let uids = world.uids();
+    let other = world.call("param/view/open", Json::Null).unwrap();
+    world.call("param/view/select-param", json!({ "view": other, "param": world.doc(TABLE) })).unwrap();
+    for view in [&json!(0), &other] {
+        let args = json!({ "view": view, "rows": [uids[1]], "mode": "Replace", "active": uids[1] });
+        world.call("param/view/select-rows", args).unwrap();
+    }
+    let shown = || {
+        let panel = |which: &str| world.call(&format!("param/{which}/panel"), json!({ "view": other })).unwrap();
+        assert_eq!(panel("table")["group"].is_null(), panel("rows")["group"].is_null());
+        (panel("rows")["group"].as_i64(), panel("rows")["found"].as_u64().unwrap())
+    };
+    world.call("param/table/delete-rows", json!({ "view": 0 })).unwrap();
+    assert_eq!(shown(), (Some(100), 3));
+    // A new ID doesn't lose it either
+    world.call("param/table/set-id", json!({ "view": other, "group": uids[0], "id": "150" })).unwrap();
+    assert_eq!(shown(), (Some(150), 3));
+    world.undo();
+    assert_eq!(shown(), (Some(100), 3));
+    world.call("param/table/delete", json!({ "view": 0, "group": uids[0] })).unwrap();
+    assert_eq!(shown(), (None, 0));
+    world.undo();
+    world.undo();
+    assert_eq!(shown(), (Some(100), 4));
+}
+
 /// To rename a group that is shown doesn't need its rows to be selected anew.
 #[test]
 fn a_group_that_is_shown_keeps_its_selection() {
@@ -686,11 +777,26 @@ fn deleting_rows_stays_in_the_group() {
     assert_eq!(world.uids(), uids);
     assert_eq!(world.selected(), [uids[1], uids[2]]);
 
-    // One of another group that is selected too stays
-    world.select(&[uids[5]]);
-    world.select(&[uids[5], uids[1]]);
+    // A pinned one of another group can be selected too
+    world.select(&[uids[6]]);
+    world.select(&[uids[6], uids[1]]);
     delete();
-    assert!(world.uids().contains(&uids[1]) && !world.uids().contains(&uids[5]));
+    assert_eq!(world.uids().len(), uids.len() - 2);
+    assert_eq!((world.chosen(), world.selected()), (Some(200), vec![uids[7]]));
+    world.undo();
+    assert_eq!(world.uids(), uids);
+    assert_eq!((world.chosen(), world.selected()), (Some(200), vec![uids[6], uids[1]]));
+    // Or only it
+    world.select(&[uids[7]]);
+    let toggle = |row: u32| {
+        let args = json!({ "view": 0, "rows": [row], "mode": "Toggle", "active": row });
+        world.call("param/view/select-rows", args).unwrap();
+    };
+    toggle(uids[1]);
+    toggle(uids[7]);
+    delete();
+    assert!(!world.uids().contains(&uids[1]));
+    assert_eq!((world.chosen(), world.selected()), (Some(200), vec![]));
 }
 
 #[test]
@@ -700,10 +806,16 @@ fn a_new_group_gets_a_free_id() {
     let free = |after: Json| world.call("param/table/free-id", json!({ "param": param, "after": after })).unwrap();
     assert_eq!(free(Json::Null), "0");
     assert_eq!(free(json!(world.group(100))), "102");
-    let check = |id: &str| world.call("param/table/check-id", json!({ "param": param, "id": id })).unwrap();
+    let check_for = |group: Json, id: &str| {
+        world.call("param/table/check-id", json!({ "param": param, "id": id, "group": group })).unwrap()
+    };
+    let check = |id: &str| check_for(Json::Null, id);
     assert_eq!(check("102"), Json::Null);
     assert_eq!(check("100"), world.text("PARAM_TableWindow_New_Group_ID_Used", &[&102]));
     assert!(check("a").is_string() && check("2147483648").is_string());
+    // A group can keep its own, however it is written
+    assert_eq!(check_for(json!(world.group(100)), "0100"), Json::Null);
+    assert!(check_for(json!(world.group(300)), "0100").is_string());
 
     let add = |id: &str| world.call("param/table/add", json!({ "view": 0, "id": id }));
     let used = world.text("PARAM_TableWindow_Change_ID_Error_Used", &[&100, &102]);
@@ -807,15 +919,25 @@ fn names_that_cannot_be_written_do_not_hold_the_params() {
     assert_eq!(world.unsaved(), [format!("Param Table Names/English/{TABLE}.json")]);
 }
 
-/// The language of the names can be set to another before they are saved.
+/// The user can set another language for the names before the first rename, or before the save.
 #[test]
 fn names_stay_in_their_language() {
-    let world = World::new();
-    world.call("param/table/rename", json!({ "group": world.group(100), "name": "New" })).unwrap();
-    world.settings(|settings| settings.ParamEditor_Import_Language = "Japanese".to_owned());
-    world.save();
-    assert!(world.folder.join(NAMES).exists());
-    assert!(!world.folder.join(NAMES.replace("English", "Japanese")).exists());
+    for renames_first in [true, false] {
+        let world = World::new();
+        let rename = || {
+            world.call("param/table/rename", json!({ "group": world.group(100), "name": "New" })).unwrap();
+        };
+        if renames_first {
+            rename();
+        }
+        world.settings(|settings| settings.ParamEditor_Import_Language = "Japanese".to_owned());
+        if !renames_first {
+            rename();
+        }
+        world.save();
+        assert!(world.folder.join(NAMES).exists(), "{renames_first}");
+        assert!(!world.folder.join(NAMES.replace("English", "Japanese")).exists(), "{renames_first}");
+    }
 }
 
 /// A change of ID and the name that goes with it are one step for the marks too.

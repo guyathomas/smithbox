@@ -5,7 +5,7 @@ use sb_contract::{Action, AppError, ChangedIds, Changes, Description, DocId, Par
 use sb_edit::{DocKey, Edit, PendingFile, UnsavedRule};
 use sb_project::vfs::{VfsPath, WriteOptions};
 use sb_settings::settings::json::{self, Encoder};
-use sb_settings::{Localization, Settings};
+use sb_settings::Localization;
 use serde::Serialize;
 
 use crate::assets::ParamAssets;
@@ -33,8 +33,7 @@ fn open(project: &mut Project, param: &str) -> Result<DocId> {
     if let Some(doc) = doc(project, param) {
         return Ok(doc);
     }
-    // It stays that of this language when the setting is changed: its names are in the document
-    let language = project.shared.get::<Settings>().param_editor.ParamEditor_Import_Language.clone();
+    let language = &project.parts.get::<ParamAssets>()?.table_names_language;
     let name = format!("Param Table Names/{language}/{param}.json");
     let path = VfsPath::new(&format!(".smithbox/Project/{name}"))?;
     let doc = project.open_doc(DocKey::new(HISTORY.editor, name), UnsavedRule::Differs)?;
