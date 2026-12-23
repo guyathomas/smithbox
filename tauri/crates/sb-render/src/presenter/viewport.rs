@@ -1,0 +1,446 @@
+//! One viewport: a thread that draws when the page can take a picture and something has changed, and one that waits for
+//! the graphics card and sends. So the next picture can be drawn while the last one is on its way.
+
+use std::io;
+use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::Arc;
+use std::thread::{self, JoinHandle};
+use std::time::{Duration, Instant};
+
+use parking_lot::{Condvar, Mutex};
+use sb_core::app_host::crash::guarded;
+
+use super::pictures::{Converter, Copier, Layout, Readback, Target};
+use super::protocol::{Camera, FrameRequest, Header, InputEvent, PixelFormat};
+use super::ViewportId;
+use crate::gpu_core::Gpu;
+
+/// After this long without movement comes the final picture
+const REST: Duration = Duration::from_millis(150);
+/// Pictures that can be on their way at the same time
+const READBACKS: usize = 3;
+/// Larger than any screen; the page could ask for anything
+const MAX_SIZE: u32 = 8192;
+
+/// How the next picture would differ from the last one that was drawn
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Change {
+    /// Nothing would, so none is drawn
+    None,
+    /// Once, as by a selection
+    Still,
+    /// The camera or something else is moving, so speed comes first. It is asked again right after.
+    Moving,
+}
+
+/// What a viewport shows, with its camera and tools. Everything is called on the viewport's thread.
+pub trait Scene: Send {
+    /// Takes what the user did on a canvas of `size`, in pixels of the screen. A picture can be smaller than the canvas.
+    fn input(&mut self, size: [u32; 2], events: &[InputEvent]);
+
+    /// Moves on what moves by itself, such as the camera while a key is held. Asked before each picture.
+    fn advance(&mut self) -> Change;
+
+    /// Records the drawing of a picture in [`TARGET_FORMAT`](super::TARGET_FORMAT). The encoder is always submitted.
+    fn draw(&mut self, encoder: &mut wgpu::CommandEncoder, target: &wgpu::TextureView, size: [u32; 2]) -> Camera;
+}
+
+/// How pictures reach the page
+pub trait FramePresenter: Send + Sync {
+    /// Sends one picture, and waits until it is on its way. An error means that the page is gone. Only one thread calls it.
+    fn present(&self, header: &[u8], pixels: &[u8]) -> io::Result<()>;
+
+    /// Tells the page that it gets no more, and makes a `present` that waits give up.
+    fn stop(&self);
+}
+
+/// How pictures are made while something moves. At rest they are RGBA in full size.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct MovingQuality {
+    pub format: PixelFormat,
+    /// Of the width and height, up to 1
+    pub scale: f32,
+}
+
+impl Default for MovingQuality {
+    fn default() -> Self {
+        Self { format: PixelFormat::Planes, scale: 1.0 }
+    }
+}
+
+/// A viewport that is open. It ends when this is dropped, which waits for its threads.
+pub struct Viewport {
+    pub id: ViewportId,
+    shared: Arc<Mailbox>,
+    threads: Vec<JoinHandle<()>>,
+}
+
+#[derive(Default)]
+struct Mailbox {
+    state: Mutex<State>,
+    wake: Condvar,
+}
+
+#[derive(Default)]
+struct State {
+    page: Option<Page>,
+    connections: u64,
+    request: FrameRequest,
+    /// Something changed that the scene must be asked about
+    changed: bool,
+    quality: MovingQuality,
+    closed: bool,
+}
+
+#[derive(Clone)]
+struct Page {
+    number: u64,
+    presenter: Arc<dyn FramePresenter>,
+    /// Pictures that were drawn for it
+    drawn: u32,
+}
+
+/// A page's connection to a viewport. The last one gets the pictures.
+#[derive(Clone)]
+pub struct Connection {
+    number: u64,
+    shared: Arc<Mailbox>,
+}
+
+/// What to draw next
+struct Turn {
+    page: Page,
+    size: [u32; 2],
+    input: u32,
+    events: Vec<InputEvent>,
+    quality: MovingQuality,
+}
+
+/// A picture that the graphics card is working on
+struct Pending {
+    page: Page,
+    submission: wgpu::SubmissionIndex,
+    readback: Readback,
+    layout: Layout,
+    header: Header,
+    submitted: Instant,
+}
+
+impl Viewport {
+    pub(super) fn open(
+        id: ViewportId,
+        gpu: Arc<Gpu>,
+        converter: Arc<Converter>,
+        scene: impl FnOnce() -> Box<dyn Scene> + Send + 'static,
+    ) -> io::Result<Self> {
+        let shared = Arc::new(Mailbox::default());
+        let (pending, sending) = mpsc::channel();
+        let (give_back, free) = mpsc::channel();
+        for _ in 0..READBACKS {
+            let _ = give_back.send(Readback::default());
+        }
+        let mailbox = shared.clone();
+        let copier = Copier::new(gpu.clone(), converter);
+        let draw = move |gpu: Arc<Gpu>| {
+            let drawing =
+                Drawing { shared: mailbox.clone(), gpu, copier, scene: scene(), pending, free, targets: Vec::new() };
+            drawing.run();
+        };
+        let name = |what| thread::Builder::new().name(format!("viewport {} {what}", id.0));
+        let (drawing_gpu, mailbox) = (gpu.clone(), shared.clone());
+        let drawing = name("draw").spawn(move || {
+            guarded(|| draw(drawing_gpu));
+            // After a panic the page is told by the end of its connection
+            mailbox.close();
+        })?;
+        let mut viewport = Self { id, shared, threads: vec![drawing] };
+        let mailbox = viewport.shared.clone();
+        let sending = name("send").spawn(move || {
+            guarded(|| send(&gpu, &mailbox, &sending, &give_back));
+            mailbox.close();
+        })?;
+        viewport.threads.push(sending);
+        Ok(viewport)
+    }
+
+    /// Lets a page have the pictures, instead of the one that had them. It gets the first at once.
+    pub fn connect(&self, presenter: Arc<dyn FramePresenter>) -> Connection {
+        let mut state = self.shared.state.lock();
+        state.connections += 1;
+        let number = state.connections;
+        state.request = FrameRequest::default();
+        if !state.closed {
+            // The keys and buttons of the page before are let go
+            state.request.events.push(InputEvent::Blur);
+            if let Some(before) = state.page.replace(Page { number, presenter, drawn: 0 }) {
+                before.presenter.stop();
+            }
+        } else {
+            presenter.stop();
+        }
+        Connection { number, shared: self.shared.clone() }
+    }
+
+    /// Makes the scene look for changes. Call it when something else than input changes the picture.
+    pub fn changed(&self) {
+        self.shared.state.lock().changed = true;
+        self.shared.wake.notify_all();
+    }
+
+    pub fn set_moving_quality(&self, quality: MovingQuality) {
+        self.shared.state.lock().quality = quality;
+    }
+
+    /// Whether it still draws. A scene that panicked doesn't.
+    pub fn is_open(&self) -> bool {
+        !self.shared.state.lock().closed
+    }
+}
+
+impl Drop for Viewport {
+    fn drop(&mut self) {
+        self.shared.close();
+        for thread in self.threads.drain(..) {
+            // The scene can be what had the last reference to self
+            if thread.thread().id() != thread::current().id() {
+                let _ = thread.join();
+            }
+        }
+    }
+}
+
+impl Connection {
+    /// Takes the input of the page, and what it can receive. False when the page has no part in the viewport any more.
+    pub fn request(&self, request: FrameRequest) -> bool {
+        let mut state = self.shared.state.lock();
+        if state.page.as_ref().is_none_or(|page| page.number != self.number) {
+            return false;
+        }
+        let mut events = std::mem::take(&mut state.request.events);
+        join(&mut events, request.events);
+        let [width, height] = request.size.map(|length| length.min(MAX_SIZE));
+        state.request = FrameRequest { size: [width, height], events, ..request };
+        drop(state);
+        self.shared.wake.notify_all();
+        true
+    }
+
+    pub fn close(&self) {
+        self.shared.disconnect(self.number);
+    }
+}
+
+/// Adds events to those that wait. Moves in a row become one, so that they can't pile up while nothing is drawn.
+fn join(events: &mut Vec<InputEvent>, more: Vec<InputEvent>) {
+    for event in more {
+        if let (Some(InputEvent::Move { at, by, modifiers }), InputEvent::Move { at: to, by: more, modifiers: now }) =
+            (events.last_mut(), &event)
+        {
+            if modifiers == now {
+                *at = *to;
+                *by = [by[0] + more[0], by[1] + more[1]];
+                continue;
+            }
+        }
+        events.push(event);
+    }
+}
+
+impl Mailbox {
+    fn close(&self) {
+        let mut state = self.state.lock();
+        state.closed = true;
+        if let Some(page) = state.page.take() {
+            page.presenter.stop();
+        }
+        drop(state);
+        self.wake.notify_all();
+    }
+
+    fn disconnect(&self, number: u64) {
+        if let Some(page) = self.state.lock().page.take_if(|page| page.number == number) {
+            page.presenter.stop();
+        }
+    }
+}
+
+struct Drawing {
+    shared: Arc<Mailbox>,
+    gpu: Arc<Gpu>,
+    copier: Copier,
+    scene: Box<dyn Scene>,
+    pending: Sender<Pending>,
+    free: Receiver<Readback>,
+    /// Of the last two sizes: at rest and while moving
+    targets: Vec<Target>,
+}
+
+impl Drawing {
+    fn run(mut self) {
+        let mut last: Option<Shown> = None;
+        while let Some(turn) = self.next_turn(last.as_ref()) {
+            self.scene.input(turn.size, &turn.events);
+            let change = self.scene.advance();
+            let now = Instant::now();
+            let is_new = last.as_ref().is_none_or(|last| last.page != turn.page.number || last.size != turn.size);
+            let moved = last.as_ref().and_then(|last| last.moved);
+            let rests = moved.is_none_or(|moved| now - moved >= REST);
+            let is_final = change != Change::Moving && (is_new || rests);
+            let was_final = last.as_ref().is_some_and(|last| last.is_final);
+            let draws = is_new || change != Change::None || (is_final && !was_final);
+            if draws && !self.draw(&turn, is_final) {
+                return;
+            }
+            last = Some(Shown {
+                page: turn.page.number,
+                size: turn.size,
+                is_final: if draws { is_final } else { was_final },
+                moved: if change == Change::Moving { Some(now) } else { moved },
+                is_moving: change == Change::Moving,
+            });
+        }
+    }
+
+    /// Waits until the page can take a picture, and there may be one to draw
+    fn next_turn(&self, last: Option<&Shown>) -> Option<Turn> {
+        let mut state = self.shared.state.lock();
+        loop {
+            if state.closed {
+                return None;
+            }
+            let State { page, request, changed, quality, .. } = &mut *state;
+            let has_room = request.size.iter().all(|&length| length > 0);
+            let page = page.as_mut().filter(|page| has_room && page.drawn < request.pictures);
+            let mut deadline = None;
+            if let Some(page) = page {
+                let is_new = last.is_none_or(|last| last.page != page.number || last.size != request.size);
+                deadline = last.filter(|last| !last.is_final).and_then(|last| last.moved).map(|moved| moved + REST);
+                let rests = deadline.is_some_and(|deadline| deadline <= Instant::now());
+                let is_moving = last.is_some_and(|last| last.is_moving);
+                if is_new || rests || is_moving || *changed || !request.events.is_empty() {
+                    *changed = false;
+                    return Some(Turn {
+                        page: page.clone(),
+                        size: request.size,
+                        input: request.input,
+                        events: std::mem::take(&mut request.events),
+                        quality: *quality,
+                    });
+                }
+            }
+            match deadline {
+                Some(deadline) => _ = self.shared.wake.wait_until(&mut state, deadline),
+                None => self.shared.wake.wait(&mut state),
+            }
+        }
+    }
+
+    /// False when it is time to end
+    fn draw(&mut self, turn: &Turn, is_final: bool) -> bool {
+        let Ok(mut readback) = self.free.recv() else { return false };
+        let begun = Instant::now();
+        let (format, scale) =
+            if is_final { (PixelFormat::Rgba, 1.0) } else { (turn.quality.format, turn.quality.scale) };
+        let size = turn.size.map(|length| ((length as f32 * scale).round() as u32).clamp(1, length));
+        let mut encoder =
+            self.gpu.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("frame") });
+        let target = target(&self.gpu, &mut self.targets, size);
+        let camera = self.scene.draw(&mut encoder, &target.view, size);
+        let layout = self.copier.copy(&mut encoder, target, format, &mut readback);
+        // There is none when the card is lost
+        let Some(submission) = self.gpu.queue.submit([encoder.finish()]) else { return false };
+        let Some(layout) = layout else {
+            self.gpu.report("no memory to read a picture back".to_owned());
+            return false;
+        };
+        readback.buffer().map_async(wgpu::MapMode::Read, ..layout.bytes, |_| {});
+
+        let number = {
+            let mut state = self.shared.state.lock();
+            match state.page.as_mut().filter(|page| page.number == turn.page.number) {
+                Some(page) => {
+                    page.drawn += 1;
+                    page.drawn
+                }
+                // It is gone, and sending will find out
+                None => 0,
+            }
+        };
+        let header = Header {
+            number,
+            input: turn.input,
+            width: size[0],
+            height: size[1],
+            format,
+            stride: layout.stride,
+            is_final,
+            draw_time: begun.elapsed().as_micros() as u32,
+            wait_time: 0,
+            camera,
+        };
+        let page = turn.page.clone();
+        self.pending.send(Pending { page, submission, readback, layout, header, submitted: Instant::now() }).is_ok()
+    }
+}
+
+/// What the page has, or will have when the last picture arrives
+struct Shown {
+    page: u64,
+    size: [u32; 2],
+    is_final: bool,
+    /// When something last moved
+    moved: Option<Instant>,
+    is_moving: bool,
+}
+
+fn target<'a>(gpu: &Gpu, targets: &'a mut Vec<Target>, size: [u32; 2]) -> &'a Target {
+    let found = targets.iter().position(|target| target.size == size);
+    let target = found.map_or_else(|| Target::new(gpu, size), |index| targets.remove(index));
+    targets.truncate(1);
+    targets.insert(0, target);
+    &targets[0]
+}
+
+/// Waits for each picture and sends it, until the drawing ends or the card is lost
+fn send(gpu: &Gpu, shared: &Mailbox, pending: &Receiver<Pending>, free: &Sender<Readback>) {
+    while let Ok(mut picture) = pending.recv() {
+        if !gpu.wait_for(picture.submission) {
+            return;
+        }
+        let buffer = picture.readback.buffer();
+        let Ok(pixels) = buffer.get_mapped_range(..picture.layout.bytes) else { return };
+        picture.header.wait_time = picture.submitted.elapsed().as_micros() as u32;
+        if picture.page.presenter.present(&picture.header.to_bytes(), &pixels).is_err() {
+            shared.disconnect(picture.page.number);
+        }
+        drop(pixels);
+        buffer.unmap();
+        let _ = free.send(picture.readback);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::protocol::Modifiers;
+    use super::*;
+
+    #[test]
+    fn moves_in_a_row_are_joined() {
+        let modifiers = Modifiers::default();
+        let step = |x: f32| InputEvent::Move { at: [x, 0.0], by: [1.0, 2.0], modifiers };
+        let down = InputEvent::Down { button: 0, at: [2.0, 0.0], modifiers };
+        let mut events = vec![step(1.0)];
+        join(&mut events, vec![step(2.0), down.clone(), step(3.0), step(4.0)]);
+        assert_eq!(
+            events,
+            [
+                InputEvent::Move { at: [2.0, 0.0], by: [2.0, 4.0], modifiers },
+                down,
+                InputEvent::Move { at: [4.0, 0.0], by: [2.0, 4.0], modifiers }
+            ]
+        );
+        let shift = Modifiers { shift: true, ..modifiers };
+        join(&mut events, vec![InputEvent::Move { at: [5.0, 0.0], by: [1.0, 0.0], modifiers: shift }]);
+        assert_eq!(events.len(), 4, "shift changes what a move does");
+    }
+}

@@ -184,8 +184,16 @@ impl Gpu {
     /// Waits until everything submitted so far is done. False if the card is gone. Use it instead of `device.poll`, which
     /// panics then.
     pub fn wait(&self) -> bool {
-        let done = guarded(|| self.device.poll(wgpu::PollType::wait_indefinitely()));
-        matches!(done, Some(Ok(_)))
+        self.poll(wgpu::PollType::wait_indefinitely())
+    }
+
+    /// As [`Gpu::wait`], for one submission. Other threads can go on submitting.
+    pub fn wait_for(&self, submission: wgpu::SubmissionIndex) -> bool {
+        self.poll(wgpu::PollType::Wait { submission_index: Some(submission), timeout: None })
+    }
+
+    fn poll(&self, what: wgpu::PollType) -> bool {
+        matches!(guarded(|| self.device.poll(what)), Some(Ok(_)))
     }
 
     /// Makes a buffer, or `None` when there is no memory for it.
