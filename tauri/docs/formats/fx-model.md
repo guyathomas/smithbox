@@ -28,7 +28,7 @@ sb-fxmodel (module fx_model). C#: `src/Smithbox.Program/Editors/FX Editor/`.
 - Model/FxModel.cs: all interfaces, as the structs of `types.rs` and the methods of `FxEffect`
 - Model/FxrModel.cs: all adapters, `SlotsFor`, `CurveEquals` (`curves::is_same`), snapshots
 - Model/FxModelCompare.cs: `flatten` and `diff`
-- Model/FxModelUsage.cs: `usage::{actions, targets, resources}`
+- Model/FxModelUsage.cs: `usage::{actions, targets, resources}`. For FXR3 the last two are those of Framework/FxUsage.cs (`Targets`, `ResourceNames`), which is what the app uses for it
 - Curves/FxCurveOps.cs: all of it, in `curves` and `modifiers`
 - What these do to an FXR, as methods of `FxrEffect`: Framework/FxStateOps.cs (`Add`, `Duplicate`, `Delete`, `Swap`), Actions/FxNodeListAction, FxNodeMoveAction, FxNodeSpliceAction, FxConfigListAction, FxReplaceActionAction, FxStatesAction, FxEditFieldAction, FxEditPropertyAction, FxEditValueAction and the padding of FxSetSlotAction
 
@@ -37,24 +37,24 @@ sb-fxmodel (module fx_model). C#: `src/Smithbox.Program/Editors/FX Editor/`.
 - **Item:** `Adapt(object)`, `Source` and the caches of adapters. **Reason:** An item is found by its id.
 - **Item:** The rest of FxStateOps, FxNodeOps and FxSlotOps (what a new condition or an operand of another type starts with, fitting state maps to an effect they are pasted into, checks, labels). **Reason:** They belong to the edits and to the windows, and need nothing from here but `fxr()`, `edit_action` and `edit_exit`.
 - **Item:** The undo stack and the mark that a file is changed. **Reason:** They belong to the edits package. Everything that changes an effect gives what undoes it.
+- **Item:** The rest of Framework/FxUsage.cs (the scan of all effects, who plays an effect, examples of actions), and Framework/FxCompare.cs, which compares the raw words of two FXR3 files. **Reason:** They belong to the edits and to the windows.
 - **Item:** Resources of FXR3 with their texture types. **Reason:** `sb_fx::Fxr::resources` has them. `usage::resources` gives the names for every format.
 
 ### C# bugs
 
 - **Where:** FxrActionView.GetValue (SoulsFormats) **Problem:** The switch over the field's type gives a float for every type, so an int from 16,777,216 on is shown rounded: 123456789 as 123456792. The comparison doesn't see a change between two that round to the same, and typing the number that is shown counts as no change. **Handled by:** sb-fx already gives it exactly, so the model does too.
-- **Where:** FxModelCompare, which merging uses to tell whether two effects are the same **Problem:** It doesn't see these changes, so a mod's edit can be lost: raw words of more than nine digits (as G9), the keyframes of ComponentHermite, modifiers on curves, an action's unk02 to unk04, a condition's unk1 and the value of an operand of an unknown type, and in DLSE and FXR1 the factor and the inner value of a wrapped one, which is written as `argument -1 ()`. **Handled by:** All of them are written. See the differences below for how.
+- **Where:** FxModelCompare, which merging uses to tell whether two effects are the same **Problem:** It doesn't see these changes, so a mod's edit can be lost: raw words of more than nine digits (as G9), the keyframes of ComponentHermite, modifiers on curves, an action's unk02 to unk04, a condition's unk1, a target state below -1, the value of an operand of an unknown type and whether an external value is there at all, words of a property after those of its curve, which words an unreadable one has, the version of the file, and in DLSE and FXR1 the factor and the inner value of a wrapped one, which is written as `argument -1 ()`. **Handled by:** All of them are written. See the differences below for how.
 - **Where:** FxCurveOps, Convert and AddKey **Problem:** A looping curve whose only keyframe is at 0 is NaN when it is evaluated, and the NaN is stored in the new constant or key. **Handled by:** It is evaluated without the loop.
 - **Where:** FxCurveOps.Convert, from a looping ComponentHermite **Problem:** The last keyframe gets the value of the first, since the end of a loop is its start. **Handled by:** Evaluated without the loop, so each keyframe keeps its value.
 - **Where:** FxCurveOps.Convert, to ComponentHermite **Problem:** Throws for a curve without keyframes. **Handled by:** Each component gets one keyframe at 0.
-- **Where:** FxModelUsage.Resources **Problem:** The first action that can't be read ends the scan, though its comment says that it can't. **Handled by:** Only that value is left out.
+- **Where:** FxModelUsage.Resources and FxUsage.ResourceNames **Problem:** The first action that can't be read ends the scan, though their comments say that it can't. **Handled by:** In the older formats only that value is left out. For FXR3 it is kept: such an effect has no resources.
 - **Where:** FxStatesAction and FxReplaceActionAction **Problem:** Undo puts back copies that have lost how the file stored them, so a file whose records share data isn't the same after it. **Handled by:** What is put back is the item itself.
 - **Where:** FxrNamedValue.SetCurve **Problem:** If it fails, the action can be left with properties that were added to reach the one to change. **Handled by:** An action stays as it was if a change of it fails.
 
 ### Deliberate differences
 
-- `ComponentHermite [0] to 1 [2] 0:1 in 0 out 0 1:2 in 0 out 0`: after what C# has, the comparison writes the length and, for each component, its count of keyframes and the keyframes. A wrapped value is `inner * factor`, and a call `call 123` with the type of what it calls, which C# means to write but doesn't reach. What has no line in C# has its own: `.../Header` (unk02, unk03, unk04) and `.../3 name/Modifiers` of an action, `.../Exit 0/Unknown`, `/Left` and `/Right` of an exit.
-- Bounds of a curve and `type_enum_b` aren't compared, as in C#: they follow from the rest in the games' files.
-- `usage::targets` also has the effects that Proxy nodes of FXR3 play, and `usage::resources` the IDs in constant curves. C# leaves both to other code.
+- `ComponentHermite [0] to 1 [2] 0:1 in 0 out 0 1:2 in 0 out 0`: after what C# has, the comparison writes the length and, for each component, its count of keyframes and the keyframes. A wrapped value is `inner * factor`, and a call `call 123` with the type of what it calls, which C# means to write but doesn't reach. What has no line in C# has its own: `Root/Header` (version and minor of the file); `.../Header` (unk02, unk03, unk04), `.../3 name/Modifiers` and `.../3 name/Stored` (all words of a property that has others than its curve) of an action; `.../Exit 0/Unknown`, `/Target`, `/Left` and `/Right` of an exit.
+- Bounds of a curve and `type_enum_b` aren't compared, as in C#: they follow from the rest in the games' files. [fx-model-check.md](fx-model-check.md) lists everything that isn't compared.
 - An exit of FXR3 is changed as a whole with `edit_exit`. The setters that are the same for all formats fail for it, as C# has no `IFxEditableTransition` for it either, and `is_editable` says so.
 - A config that is inserted before others moves the indices of those in the state map. C# only adds at the end, where nothing moves. The same goes for a state that is inserted before others.
 - Setting a raw word takes exactly one number. C# ignores others.
@@ -68,7 +68,7 @@ sb-fxmodel (module fx_model). C#: `src/Smithbox.Program/Editors/FX Editor/`.
 FxEffect { Fxr(FxrEffect), Dlse(DlseEffect), Fxr1(Fxr1Effect) }          // From<each>
   format, effect_id, set_effect_id
   root -> Option<ItemId>, states -> Vec<FxState>, variants -> Vec<FxVariant>
-  kind_of(id), node(id), config(id), action(id), state(id), exit(id)     // None if there is no such item
+  kind_of(id), place(id), node(id), config(id), action(id), state(id), exit(id)     // None if there is no such item
   values(action), value(action, path), find_value(action, name) -> Option<ValuePath>
   set_numbers(action, path, &[f64]), set_curve(action, path, &FxrCurve), set_list(action, path, &[i32])
   set_exit_target(exit, state), set_exit_operator(exit, part, op), set_exit_constant(exit, part, value), set_exit_argument(exit, part, index, unknown)
@@ -95,6 +95,7 @@ modifiers::{modifier_types, modifier_name, is_random, create_modifier, ranges, s
 ```
 
 - All edits of values are undone with a `Snapshot` taken before. It has the whole action, padding included, and which other actions share its modifiers. To redo, take one after the change too.
+- A clone of an effect has the same ids, snapshots fit both, and no new item of either gets an id that the other has given. So in every format a change of structure can be undone by putting back a clone from before it, and changes of values before and after it with their snapshots.
 - Each change of structure gives an `FxrChange`. `apply` undoes it: items come back with their old ids, and the file with its old bytes. Changes have to be undone in the opposite order; one that no longer fits is an error and changes nothing.
 - An empty slot of a config is `FxrAction::default()`. Setting a slot is `insert_actions` for the padding, then `replace_action`, as one `group`.
 - A copy that is added next to its original has to be made with `as_new()`, a new record for the writer. `replace_action` and `replace_state` do that themselves.
@@ -103,12 +104,14 @@ modifiers::{modifier_types, modifier_name, is_random, create_modifier, ranges, s
 
 ### Tests
 
-`cargo test -p sb-fxmodel`: 45 tests, 42 of them in `tests/fx_model.rs`. `tauri/parity-app/Generators/VisualFxModel.cs` makes the fixtures (21 files, 144 KB). Both sides make the same random edits from the same seeds, so mostly hashes are stored; three effects, one comparison and all operations on one curve of each function are there in full.
+54 tests: 51 in `tests/fx_model.rs` and 3 beside the code. `tauri/parity-app/Generators/VisualFxModel.cs` makes the fixtures (21 files, 140 KB). Both sides make the same random edits from the same seeds, so mostly hashes are stored; three effects, one comparison and all operations on one curve of each function are there in full.
 
-- Reading: the 75 effects of sb-fx, each as every game, with all that the model tells of them, the text of the comparison and the order of the actions
+- Reading: the 75 effects of sb-fx, each as every game, with all that the model tells of them, the text of the comparison the order of the actions, and which effects, textures and models it uses
 - Values: every value of all 372 actions of the schema in every game that has them, 60 random actions without a fitting layout, and 128 rounds of edits in the files. The model and the bytes are compared after them, and both are the first ones again after `restore`
 - Structure: 40 rounds of 20 changes of nodes, configs and actions, and 40 of 14 changes of states, compared with the bytes that the C# actions give. Each is undone and done again twice, step by step, comparing bytes, ids and places. The same without C# for files whose records share data
 - Curves: every operation on 392 random curves; modifiers of every type, game and number of components
+- Undo as the editor does it, for the three formats: values with snapshots and structure with the effect as it was, undone and done again twice, and then other changes, whose items have to have new ids
+- The comparison finds a change of each value and list that a file stores, one at a time, in 6 files and 2 random actions. What it may miss is named in the test
 - 900 damaged files are read, shown, compared and edited without a panic
 - 30 deliberate mistakes in the Rust code, one at a time: the tests found 24. Tests were added for five of the others. The last one was the text `(shared)`, which FXR3 can't have
 
