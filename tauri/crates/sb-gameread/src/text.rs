@@ -1,4 +1,4 @@
-//! Numbers in messages, as C# writes them (with the invariant culture).
+//! Numbers in messages, as C# writes them (with the invariant culture), and how it compares texts.
 
 /// As the format `0.###`, with this many digits after the point at most. A float has seven digits then.
 pub(crate) fn decimals(value: f32, most: usize) -> String {
@@ -39,6 +39,19 @@ pub(crate) fn float(value: f32) -> String {
     let point = if rest.is_empty() { "" } else { "." };
     let exponent_sign = if exponent < 0 { '-' } else { '+' };
     format!("{sign}{}{point}{rest}E{exponent_sign}{:02}", digits[0], exponent.abs())
+}
+
+/// Equal for texts that C# takes for the same when case doesn't matter (`OrdinalIgnoreCase`).
+pub(crate) fn ignoring_case(text: &str) -> String {
+    let upper = |c: char| {
+        let mut upper = c.to_uppercase();
+        match (upper.next(), upper.next()) {
+            // The two that would become ASCII letters are left as they are
+            (Some(upper), None) if !matches!(c, 'ı' | 'ſ') => upper,
+            _ => c,
+        }
+    };
+    text.chars().map(upper).collect()
 }
 
 fn not_a_number(value: f64) -> Option<&'static str> {

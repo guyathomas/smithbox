@@ -1,4 +1,6 @@
-use crate::formats::{binder4, dcx, emevd, esd, ffx, fmg, fxr, gparam, light, msb, param, tae};
+use crate::formats::{
+    binder4, dcx, emevd, esd, ffx, flver, fmg, fxr, gparam, light, matbin, msb, mtd, param, tae, tpf,
+};
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// Reads one format the way the game's executable does. Has no state.
@@ -22,13 +24,17 @@ pub(crate) static READERS: &[&dyn GameFileReader] = &[
     &esd::EsdGameReader,
     &ffx::FfxGameReader,
     &fxr::FfxbndGameReader,
+    &flver::FlverGameReader,
     &fmg::FmgGameReader,
     &fxr::FxrGameReader,
     &gparam::GparamGameReader,
     &light::LightGameReader,
+    &matbin::MatbinGameReader,
     &msb::MsbGameReader,
+    &mtd::MtdGameReader,
     &param::ParamGameReader,
     &tae::TaeGameReader,
+    &tpf::TpfGameReader,
 ];
 
 #[cfg(test)]

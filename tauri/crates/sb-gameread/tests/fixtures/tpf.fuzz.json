@@ -1,0 +1,198 @@
+[
+  {
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/pixels_0.tpf",
+    "Hashes": "2e6efcd38538fc39e7a7ed56777390a028eeb9262e6efcd37bec376d9072bcc749137956238467d2"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/pixels_0.tpf",
+    "Hashes": "3a1d5c3a2fc764416b9835776eb3ed8513edf10c9fd9b24e480564fc6f730a2412b47923698021da"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/pixels_0.tpf",
+    "Hashes": "c6ac38535a62ca3fda7299122f68f38e647f8e20ffa192ad884f811be43a14a476eff5ae97e8ad02"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/pixels_1.tpf",
+    "Hashes": "70055a9c835983cb70055a9c45c9be13b4ff58bf4d76929ffebf4d947359eafd819bbbc44156e4f7"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/pixels_1.tpf",
+    "Hashes": "543068a653ef36d77d645cb50dc2dbdf39437f58d21ede254576fc8d7b4a9391d75bbedd6ff7a3f5"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/pixels_1.tpf",
+    "Hashes": "71bc76950c6f3e6871bc7695ae9488998cf9754b969a26c788b9d3cc6dd40ac9f616d3a180ecf422"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/dxgi.tpf",
+    "Hashes": "f6dabb815bf5b76d502be4c9d28c509b7d124eb645a468a3ffceb34695734cced91f2860d2f79803"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/dxgi.tpf",
+    "Hashes": "0749c7450749c745294c5b3b4e286604b66075c00b719d299368c0b651da2cf5c2e48fba1ba074b4"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/dxgi.tpf",
+    "Hashes": "b99f7bd3b99f7bd3f809c7721fb1e7f82041687eb99f7bd39e018a3e38a4e66f6c3965b633a0868a"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/numbers_0.tpf",
+    "Hashes": "44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/numbers_0.tpf",
+    "Hashes": "bf18b8598177914ac6387fc4bf18b859160d3390e20df0454d1070f9cfb487aabf18b859f74a03ca"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/numbers_0.tpf",
+    "Hashes": "d97821dfd97821dfe92080c0d97821dfed633736899d54c84d1070f9c3a36ed5a5c85d475e22f127"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/numbers_14.tpf",
+    "Hashes": "44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/numbers_14.tpf",
+    "Hashes": "22e1d1022835d536eb83b83622e1d102a55b6ea62b686d274d1070f954a21d7522e1d102c6df33c2"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/numbers_14.tpf",
+    "Hashes": "d97821dfd97821dfe92080c0d97821dfed633736899d54c84d1070f9c3a36ed5a5c85d475e22f127"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/numbers_28.tpf",
+    "Hashes": "44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a44c6573a"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/numbers_28.tpf",
+    "Hashes": "c56f1cb144def37109a16ba9c56f1cb16aede6428dec71a64d1070f97682ed65c56f1cb16da4f3a2"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/numbers_28.tpf",
+    "Hashes": "d97821dfd97821dfe92080c0d97821dfed633736899d54c84d1070f9c3a36ed5a5c85d475e22f127"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Hashes": "fe3acc186beb0ac0d61fa4effe3acc18c0bd591fc0bd591fe6f50cff4a8b72dbfe3acc1879df4dda829cb5f7fe3acc18fe3acc18e74ae1fdaf741854aa589a7afe3acc18fe3acc18c0bd591ffe3acc1815a32ce9fe3acc18c0bd591ffe3acc18fe3acc18fe3acc18551ad934d43e2b0c6f1f72d11247c4b4bdc729aefe3acc18b1895240fe3acc1808fc559bfe3acc18fe3acc18c0bd591f99d8d170fe3acc18ffad7a30fe3acc18fe3acc18c0bd591f51d125084a8b72dbfe3acc18fe3acc18fe3acc18fe3acc18fe3acc1853edd1d07938426a08fc559bcb0775cd44553369d6f3299c99bec1694a8b72dbfe3acc18fe3acc182f9e527ffe3acc18fe3acc18ffad7a30fe3acc1899d8d17079df4ddafe3acc18fe3acc1826c4a2aafe3acc18551ad934fe3acc186beb0ac0"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "NR",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Hashes": "fe3acc186beb0ac0d61fa4effe3acc18c0bd591fc0bd591fe6f50cff4a8b72dbfe3acc1879df4dda829cb5f7fe3acc18fe3acc18e74ae1fdaf741854aa589a7afe3acc18fe3acc18c0bd591ffe3acc1815a32ce9fe3acc18c0bd591ffe3acc18fe3acc18fe3acc18551ad934d43e2b0c6f1f72d11247c4b4bdc729aefe3acc18b1895240fe3acc1808fc559bfe3acc18fe3acc18c0bd591f99d8d170fe3acc18ffad7a30fe3acc18fe3acc18c0bd591f51d125084a8b72dbfe3acc18fe3acc18fe3acc18fe3acc18fe3acc1853edd1d07938426a08fc559bcb0775cd44553369d6f3299c99bec1694a8b72dbfe3acc18fe3acc182f9e527ffe3acc18fe3acc18ffad7a30fe3acc1899d8d17079df4ddafe3acc18fe3acc18dace26cbfe3acc18551ad934fe3acc186beb0ac0"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS3",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Hashes": "4e0f762a4e0f762a82e3a9c54e0f762abe763c254e0f762a2f718441ea3a18374e0f762ab57d033147a6f62048aeca5a4e0f762a4e0f762a878d8b3c4683369e4e0f762a4e0f762a5dc54e984e0f762a4e0f762abe763c255dc54e9859baa97260670af64e0f762a551ad934747147cb4e0f762a298f295aa21cab6d4e0f762a13b76aeb59baa972b57d033107251fdd59d191c05dc54e98d76418b14e0f762a7dfd46774e0f762a4e0f762aa8137a3e4e0f762a125958e96beb0ac04e0f762a4e0f762a4e0f762a4e0f762a0c3b4c6c4116fb4807816137af92edb4546fea1e4e0f762a27ad3fde4e0f762a4e0f762a4e0f762ae6f50cff4e0f762a4e0f762a4e0f762a4e0f762a22de9f72b57d0331e6f50cff4e0f762aa8137a3e4e0f762a551ad9344e0f762a2efc452c"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Hashes": "fe3acc18fe3acc1812396b36fe3acc189c1c7eabfe3acc189f7a498c67e76ef5fe3acc18b57d03314dbb549a1e6e4cd9360b0a57fe3acc18fe3acc184683369e0d35d153fe3acc18ede70da0fe3acc18fe3acc189c1c7eabede70da02cddb8b2a4afb005fe3acc18551ad93412cfed19ab431f94298f295aa21cab6dfe3acc1815f90a742cddb8b2b57d033107251fdd59d191c0ede70da012396b36fe3acc18d2e47dd1fe3acc189a274d63f41e0fbffe3acc18fe3acc180931cc12fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18e7e3988e07816137e07ab6e7546fea1efe3acc18fe3acc18fe3acc18fe3acc189a274d6334b50a37fe3acc18fe3acc18fe3acc18fe3acc1822de9f72b57d03315f8b1f5cfe3acc18f41e0fbffe3acc18551ad934fe3acc184e21375e"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Hashes": "fe3acc18fe3acc18083a51d9fe3acc18227b9ed2fe3acc18f38bfbacc7a38773fe3acc18b57d0331b61fc6eb9155aa43fe3acc18fe3acc18fe3acc184683369e7fda98befe3acc18b5271820fe3acc18fe3acc18227b9ed2b52718202cddb8b24ffa91a6fe3acc18551ad934bbc44ae0fe3acc18298f295aa21cab6dfe3acc181444fc812cddb8b2b57d033107251fdd59d191c0b527182091668e1dfe3acc1835933fe4fe3acc18fe3acc18f41e0fbffe3acc18fe3acc185375224cfe3acc18fe3acc18fe3acc18fe3acc18fe3acc188f5f5d1a0781613744490f30546fea1efe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fa5c9bfbfe3acc18fe3acc18fe3acc18fe3acc1822de9f72b57d033135e76820fe3acc18f41e0fbffe3acc18551ad934fe3acc1800c5ecfe"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS2S",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Hashes": "fe3acc186beb0ac0d61fa4effe3acc18c0bd591fc0bd591fe6f50cff4a8b72dbfe3acc1879df4dda829cb5f7fe3acc18fe3acc18e74ae1fdaf741854aa589a7afe3acc18fe3acc18c0bd591ffe3acc1815a32ce9fe3acc18c0bd591ffe3acc18fe3acc18fe3acc18551ad934d43e2b0c6f1f72d11247c4b4bdc729aefe3acc18b1895240fe3acc1808fc559bfe3acc18fe3acc18c0bd591f99d8d170fe3acc18ffad7a30fe3acc18fe3acc18c0bd591f51d125084a8b72dbfe3acc18fe3acc18fe3acc18fe3acc18fe3acc1853edd1d07938426a08fc559bcb0775cd44553369d6f3299c99bec1694a8b72dbfe3acc18fe3acc182f9e527ffe3acc18fe3acc18ffad7a30fe3acc1899d8d17079df4ddafe3acc18fe3acc187f95d58afe3acc18551ad934fe3acc186beb0ac0"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "SDT",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/PC_13.bin",
+    "Hashes": "f109eb07f109eb07f109eb07f109eb07fedf34eef109eb07380d5d36de0dbc6e748a5518a8712161f109eb07f109eb077fac89bc380d5d36f109eb0705edfc602dfb5118f6e1a96373b26de8f109eb07645b672b05eba3d973b26de8a15dba5099111682f109eb07551ad934f109eb07d53523d7d5f08df7c5a53ca7f109eb073f3c5a133fc9dcb551beac72f109eb07c8ccc1227788ab75f109eb0770976384891409c9f109eb07edd4f015380d5d36f109eb07f109eb07f109eb07f109eb07f109eb07e2fcc142748a5518f109eb0793c7f723baee9e8f2dfb5118645b672bf109eb07f109eb072dfb5118f109eb078c8491a02dfb5118f109eb07f109eb07d4e98bc8f109eb07f109eb07a8712161f109eb070bcf6dede84e31a845ff7a52551ad934f109eb072dfb5118"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/PC_12.bin",
+    "Hashes": "dc17b65b7cb65d8cd706acb5dc17b65b9aee7184e87490278327a7d9749cab47e6775a5749be602ddc17b65bdc17b65bbf21e4faa08c7adcdc17b65bdc17b65bb122819091c6bfb31353cc6adc17b65b0329ef1716368abc3d8bff13dc17b65b9838e2f6dc17b65b551ad934e8749027dc17b65bd5f08df7c5a53ca7dc17b65be267a0a1dc17b65b75291267dc17b65bdc17b65b7788ab75dc17b65b8e1985b1dc17b65bdc17b65b63dcc9238327a7d9dc17b65bdc17b65bdc17b65bdc17b65bb2463b9e4daa50cbe6775a57dc17b65bdc17b65b9aee7184841887980329ef17dc17b65bdc17b65b84188798dc17b65b63dcc923dd9b08c2dc17b65bdc17b65bdc17b65bdc17b65bdc17b65b49be602ddc17b65b7fb9deeef41e0fbfdc17b65b551ad934dc17b65bdd9b08c2"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/PC_21.bin",
+    "Hashes": "37e76e8b38ce430837e76e8b37e76e8b5018a56337e76e8bef855a1425acf63d37e76e8bbaeec505acf2207037e76e8b37e76e8bdb21a0cb37e76e8b67873e2423344d2ddafe86d7c2fdc25e37e76e8b37e76e8b3cdbb80a4ab5434137e76e8b37e76e8b37e76e8b551ad93496e7296437e76e8b37e76e8baf79f9c037e76e8b67873e2437e76e8bbaeec50537e76e8b37e76e8b4ab5434137e76e8b37e76e8b67873e2444a2da0823344d2d4ab5434137e76e8b37e76e8b37e76e8b37e76e8bad4e09a8bdcb249737e76e8b37e76e8b5fec770fbaeec505247ba471d560e0df37e76e8b65ac30c129a46fc437e76e8b23344d2d4ab5434137e76e8b37e76e8b37e76e8b37e76e8b37e76e8bbaeec50537e76e8b37e76e8bf41e0fbf37e76e8b551ad93437e76e8be53650f6"
+  },
+  {
+    "Reader": "TpfGameReader",
+    "Game": "AC6",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/cubemap.bin",
+    "Hashes": "5d0759ea5d0759ea5d0759ea5d0759ea8d9fc11fdd137c215b2286ac5d0759ea5d0759ea901da0175d0759ea5d0759ea5d0759eadbddacf931bb4554c214de385d0759ea5d0759ea5b2286acac8ea6495d0759ea5d0759ea31bb45545d0759ea5d0759ea5d0759ea551ad9345d0759ea5d0759ea88147c2f7bd9e0b55d0759ea0294e2775d0759ea5d7c2f205d0759ea5d0759eac920bd015d0759ea5d0759ea5d0759ea5d0759ea29c5965731bb45545d0759ea5d0759ea5d0759ea5d0759ea5d0759ea92cf163abb21aba95d0759ea5d0759ea7a9aa6c9ea0f69b204e1739e5d0759ea5d0759eabd9c080c5d0759ea5d0759eab2869600e1790ce57bd9e0b55d0759ea551ad934e71450ad29c596575d0759ea5d0759eac5c673bb5d0759ea551ad9345d0759ea5b2286ac"
+  }
+]
