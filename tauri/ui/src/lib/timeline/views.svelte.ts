@@ -29,6 +29,12 @@ export function viewsOf({ key, extent, width, frameWidth }: ViewOptions) {
   const tops = new Map<string, number>()
   /** How much closer than `frameWidth` the user has come. What is shown for the first time begins with it. */
   let closer = 1
+  /** The same for what was shown already and not zoomed: a zoom elsewhere doesn't change it, as in C#. */
+  const zooms = new Map<string, number>()
+  function zoomOf(key: string) {
+    if (!zooms.has(key)) zooms.set(key, closer)
+    return zooms.get(key)!
+  }
   /** The view didn't stop at the playhead, because the user went elsewhere. */
   let away = false
   /** During a drag, whatever happens to the extent. */
@@ -40,7 +46,7 @@ export function viewsOf({ key, extent, width, frameWidth }: ViewOptions) {
     const at = places.get(key())
     let span = Infinity
     if (at?.span) span = at.span * (at.wide && wide ? at.wide / wide : 1)
-    else if (wide && width()) span = width() / (wide * closer)
+    else if (wide && width()) span = width() / (wide * zoomOf(key()))
     return at ? stay({ start: at.start, span }, extent()) : clampView({ start: extent().start, span }, extent())
   })
 

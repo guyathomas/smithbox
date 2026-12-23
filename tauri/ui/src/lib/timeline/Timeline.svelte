@@ -483,6 +483,8 @@
   }
 
   function down(event: PointerEvent) {
+    // As the next key: it acts on what the arrow has done
+    if (gesture?.kind === 'nudge') leave()
     if (busy() || !event.isPrimary || event.button > 2) return
     muted = false
     rested = undefined

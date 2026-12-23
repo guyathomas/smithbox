@@ -449,6 +449,27 @@ test('a held arrow key ends with the next key, which acts after it', async () =>
   expect(said).toHaveLength(5)
 })
 
+test('a press while an arrow is still down isn’t lost: it acts on what the arrow has done, as the next key does', async () => {
+  const said: unknown[] = []
+  const it = await stage({
+    bars: [bar('x', 0, 10, 20, { selected: true }), bar('y', 1, 40, 50)],
+    oncommit: (drag) => (said.push([drag.kind, drag.id]), new Promise(() => {})),
+    onpick: (pick) => (said.push([pick.kind, 'id' in pick && pick.id]), new Promise(() => {})),
+    nudge: () => 'x',
+  })
+  it.handle().focus()
+  await it.user.keys('{ArrowRight>}')
+  await it.user.move(45, 1)
+  await it.user.press()
+  // It comes up a moment later
+  await it.user.keys('{/ArrowRight}')
+  await it.user.release()
+  expect(said).toEqual([
+    ['move', 'x'],
+    ['only', 'y'],
+  ])
+})
+
 test('another target doesn’t take back what a held arrow key has done', async () => {
   const oncommit = vi.fn()
   const it = await stage({ marks: [mark('x', 0, 20, { selected: true })], oncommit, nudge: () => 'x' })
