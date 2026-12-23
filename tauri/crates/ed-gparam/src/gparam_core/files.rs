@@ -4,10 +4,10 @@ use std::ops::Range;
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use sb_containers::{Bnd4, DcxType, Game, ReadOptions};
-use sb_contract::{AppError, DocId, Part, Project, ProjectType, Result, TaskContext};
+use sb_containers::{Bnd4, DcxType, ReadOptions};
+use sb_contract::{AppError, DocId, Part, Project, Result, TaskContext};
 use sb_edit::{wait_for_saves, DocKey, Edit, IdBlocks, Replaced, UnsavedRule};
-use sb_project::project_model::{FileEntry, FileKind, ProjectModel};
+use sb_project::project_model::{containers_game, read_options, FileEntry, FileKind, ProjectModel};
 use sb_project::vfs::{FileSystem, VfsPath};
 use sb_scripts::gparam::Gparam;
 use sb_settings::{Localization, Settings};
@@ -86,12 +86,7 @@ impl Reader {
     pub fn new(project: &Project) -> Result<Self> {
         let model = project.parts.get::<ProjectModel>()?.clone();
         let settings = project.shared.get::<Settings>();
-        let is_guessed = settings.program.System_Apply_DCX_Heuristic;
-        let game = containers_game(model.descriptor.project_type).filter(|_| is_guessed);
-        let options = ReadOptions {
-            ignore_asserts: settings.program.System_Ignore_Read_Asserts,
-            dcx_fallback: game.and_then(DcxType::fallback_for),
-        };
+        let options = read_options(containers_game(model.descriptor.project_type)?, &settings);
         Ok(Self { model, options, words: project.shared.get() })
     }
 
@@ -161,23 +156,6 @@ pub(super) fn find_entry(binder: &Bnd4, name: &str) -> Option<usize> {
         let entry = entry.name.as_deref().unwrap_or_default();
         let entry = entry.rsplit(['/', '\\']).next().unwrap_or_default();
         entry.rsplit_once('.').map_or(entry, |(stem, _)| stem) == name
-    })
-}
-
-/// Of the games that have GPARAM files.
-fn containers_game(game: ProjectType) -> Option<Game> {
-    Some(match game {
-        ProjectType::DS2 => Game::Ds2,
-        ProjectType::DS2S => Game::Ds2s,
-        ProjectType::DS3 => Game::Ds3,
-        ProjectType::BB => Game::Bb,
-        ProjectType::SDT => Game::Sdt,
-        ProjectType::ER => Game::Er,
-        ProjectType::AC6 => Game::Ac6,
-        ProjectType::NR => Game::Nr,
-        ProjectType::DB_NT => Game::DbNt,
-        ProjectType::DB => Game::Db,
-        _ => return None,
     })
 }
 

@@ -1,8 +1,11 @@
+use std::sync::Arc;
+
 use sb_containers::{Bnd4, DcxType};
 use sb_contract::{AppError, DocId, Project, Result};
 use sb_edit::{Edit, PendingFile, SaveFiles};
 use sb_io::SoulsFile;
-use sb_project::project_model::FileEntry;
+use sb_project::project_model::{compress_for_save, FileEntry};
+use sb_project::vfs::Text;
 use sb_scripts::gparam::{Gparam, GparamVersion};
 use sb_settings::localization::Argument;
 use sb_settings::{Localization, Settings};
@@ -47,7 +50,7 @@ struct Save {
     gparam: Gparam,
     compression: DcxType,
     reader: Reader,
-    words: std::sync::Arc<Localization>,
+    words: Arc<Localization>,
 }
 
 impl Save {
@@ -98,16 +101,10 @@ impl Save {
         Ok(())
     }
 
+    /// As it was: `ParamEditor_CompressionOverride` isn't for these files, as in C#.
     fn compress(&self, plain: Vec<u8>, compression: DcxType) -> Result<Vec<u8>> {
-        if compression == DcxType::None {
-            return Ok(plain);
-        }
-        let data = sb_containers::compress(&plain, compression)?;
-        // Another program's library did it
-        let is_foreign = matches!(compression, DcxType::DcxKrak | DcxType::DcxKrakMax);
-        if is_foreign && sb_containers::decompress(&data)?.0 != plain {
-            return Err(AppError::internal(self.words.get("GPARAM_Save_Compression_Failed")));
-        }
-        Ok(data)
+        let words = self.words.clone();
+        let text: Text = Arc::new(move |key, _| words.get(key).to_owned());
+        compress_for_save(plain, compression, &text)
     }
 }

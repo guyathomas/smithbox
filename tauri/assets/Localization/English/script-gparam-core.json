@@ -20,7 +20,6 @@
     { "Key": "GPARAM_Edit_Unknown_Type", "Text": "The annotations give {0} the type \"{1}\", which doesn't exist." },
     { "Key": "GPARAM_Edit_Other_Type", "Text": "A value of the type {0} can't go into a field of the type {1}." },
     { "Key": "GPARAM_Edit_Value_Does_Not_Fit", "Text": "This isn't a value for a field of the type {0}, or it is too large or too small." },
-    { "Key": "GPARAM_Save_Compression_Failed", "Text": "The compressed file can't be read back, so the old one was kept. Check the Oodle library." },
     { "Key": "GPARAM_Save_Too_Many_Values", "Text": "{0} in {1} has {2} values, but a field can only have {3}. Delete some of them." }
   ]
 }
