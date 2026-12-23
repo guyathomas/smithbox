@@ -1,16 +1,26 @@
 //! Numbers as text the way .NET writes them.
 
 pub fn double_text(value: f64) -> String {
-    shortest(&format!("{value:e}"), 17)
+    let text = format!("{value:e}");
+    let even = format!("{value:.*e}", decimals(&text));
+    layout(if even.parse() == Ok(value) { &even } else { &text }, 17)
 }
 
 pub fn float_text(value: f32) -> String {
-    shortest(&format!("{value:e}"), 9)
+    let text = format!("{value:e}");
+    let even = format!("{value:.*e}", decimals(&text));
+    layout(if even.parse() == Ok(value) { &even } else { &text }, 9)
 }
 
-/// The shortest digits that give the number back. Numbers with more than `max_digits` places before the point, or more
-/// than four zeros after it, are written with an exponent.
-fn shortest(scientific: &str, max_digits: i32) -> String {
+/// How many decimals the shortest digits that give a number back have. Asked for as many, Rust writes the same digits,
+/// except where two texts are equally close to the number: .NET takes the even one, but Rust's shortest is the larger.
+fn decimals(scientific: &str) -> usize {
+    parts(scientific).map_or(0, |(_, digits, _)| digits.len() - 1)
+}
+
+/// Lays out a number that Rust wrote with an exponent. Numbers with more than `max_digits` places before the point, or
+/// more than four zeros after it, keep one.
+fn layout(scientific: &str, max_digits: i32) -> String {
     let Some((sign, digits, exponent)) = parts(scientific) else {
         return special(scientific);
     };
@@ -82,6 +92,7 @@ mod tests {
     use super::*;
 
     /// The texts are .NET 10's.
+    #[expect(clippy::excessive_precision, reason = "numbers that are as close to one text as to another")]
     #[test]
     fn numbers_look_as_in_dotnet() {
         for (value, text) in [
@@ -102,6 +113,12 @@ mod tests {
             (999999999999999.9, "999999999999999.9"),
             (f64::NAN, "NaN"),
             (f64::NEG_INFINITY, "-Infinity"),
+            // As close to ...313 and ...3, which are odd
+            (-22.5452423095703125, "-22.545242309570312"),
+            (816114544868469.25, "816114544868469.2"),
+            (22.0030059814453125, "22.003005981445312"),
+            (0.37109375, "0.37109375"),
+            (5e-324, "5E-324"),
         ] {
             assert_eq!(double_text(value), text);
         }
@@ -112,6 +129,8 @@ mod tests {
             (0.1, "0.1"),
             (0.00001, "1E-05"),
             (f32::MAX, "3.4028235E+38"),
+            (-1228655.25, "-1228655.2"),
+            (-1228655.75, "-1228655.8"),
         ] {
             assert_eq!(float_text(value), text);
         }
