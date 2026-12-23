@@ -1226,13 +1226,6 @@ internal sealed class HksCompiler
 
     private void ToRegister(Expression e, int register)
     {
-        // There is no TESTSET, so a value of "and" or "or" has to be where it was tested
-        if (!Options.Unknown && e.HasJumps && register < F.Locals.Count)
-        {
-            ToNextRegister(e);
-            Free(e);
-        }
-
         DischargeTo(e, register);
         if (e.Kind == Kind.Jump)
             Join(ref e.WhenTrue, e.Info);
@@ -1305,6 +1298,9 @@ internal sealed class HksCompiler
         switch (variable.Kind)
         {
             case Kind.Local:
+                // There is no TESTSET, so a value of "and" or "or" has to be where it was tested
+                if (!Options.Unknown && e.HasJumps)
+                    ToNextRegister(e);
                 Free(e);
                 ToRegister(e, variable.Info);
                 return;
