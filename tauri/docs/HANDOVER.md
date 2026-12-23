@@ -69,6 +69,7 @@ measured. Do that before building on it (`renderer-presenter`).
 - TAE: when an animation's last event has no event group after it, its parameters are read too far. Some saved files can't
   be opened again, and some Demon's Souls files grow with every save (`TAE.cs`, `previousAnimNeedsParamGen`). Fixed in the
   Rust.
+- Time Act Editor: undoing the delete of a time act after a save loses it when another time act took its ID. Fixed in the Rust.
 - LUAINFO without goals and short LUAGNL with one name are written in a form that can't be read again. The Rust refuses.
 - Damaged compressed data is accepted without a message. The Rust does the same so far.
 - More, per format, in `formats/`.
@@ -90,6 +91,7 @@ Only the C# reference data needs .NET, and only the application needs the librar
 
 ```
 apt-get update && apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev librsvg2-dev libxdo-dev build-essential
+apt-get install -y mesa-vulkan-drivers vulkan-validationlayers   # a graphics card in software, for the tests of the 3D view
 curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
 bash /tmp/dotnet-install.sh --channel 10.0 --install-dir /root/.dotnet
 ln -sf /root/.dotnet/dotnet /usr/local/bin/dotnet

@@ -226,8 +226,8 @@ the Rendering tool's settings.
 | C# / Vulkan | wgpu 31 |
 |---|---|
 | bindless tables | `TEXTURE_BINDING_ARRAY` + `SAMPLED_TEXTURE_AND_STORAGE_BUFFER_ARRAY_NON_UNIFORM_INDEXING` (Vulkan, DX12, Metal); raise `max_binding_array_elements_per_shader_stage` |
-| unfilled slots | `PARTIALLY_BOUND_BINDING_ARRAY` is Vulkan and DX12 only: on Metal fill every slot with the default texture |
-| table updates | bind groups can't be changed: rebuild at most once a frame, start small (4,096) and double. Measure this first |
+| unfilled slots | `PARTIALLY_BOUND_BINDING_ARRAY`, which wgpu 31 has on Vulkan, DX12 and Metal. Where a card lacks it, fill every slot with the default texture |
+| table updates | bind groups can't be changed: rebuild at most once a frame, start small and double. Measured with wgpu 31 without a graphics card: a table of 4,096 textures costs 1.5 ms to make and 0.4 to 0.9 ms in every pass that binds it, one of 32,768 costs 17 ms and 6 to 9 ms. So keep tables as small as the map needs, and bind them in few passes |
 | 8 sets | raise `max_bind_groups`; or merge 5 into 2, and 6 and 7 into 1 |
 | 5 colour targets | about 40 bytes per sample, over the default 32: raise the limit; `RG11B10UFLOAT_RENDERABLE` |
 | multi-draw indirect with FirstInstance | `INDIRECT_FIRST_INSTANCE`; multi-draw where native, else a loop |
@@ -239,6 +239,7 @@ the Rendering tool's settings.
 | BC textures | base size must be a multiple of 4: pad or decode small ones; `TEXTURE_COMPRESSION_BC` is optional (decode when missing) |
 | varyings up to location 18 | raise `max_inter_stage_shader_variables` or pack them |
 | clip-space Y | wgpu's Y is up and depth 0..1: drop constant 100, check winding once |
+| indirect draws | on DX12 a draw whose count is in a buffer ignores `first_instance`, so `Gpu` never offers `MULTI_DRAW_INDIRECT_COUNT` there |
 
 `PASSTHROUGH_SHADERS` could load the checked-in `.spv` files, but on Vulkan only in practice. Write WGSL; translating a `.spv` with
 naga is a useful aid, not a result. No OpenGL fallback: a machine without the features gets a message and no viewport (what

@@ -72,8 +72,8 @@ These actions don't undo themselves, or not completely. The port's own actions h
    rename. Hold on to the entries themselves.
 7. **Delete several in the Model Editor** (`DeleteModelObjectAction`): put the objects back into the object list in the order of their places
    there, and then separately into their parents, in the order of their places there. C# does both in the first order. They differ after
-   a duplicate, which goes behind the last object of its type in the list, but right behind its source under the parent. Then the undo can throw half-way, and
-   doing it again adds an object twice. The Map Editor's `EntityPlacement.RestoreAll` does it right.
+   a duplicate, which goes behind the last object of its type in the list, but right behind its source under the parent. Then the undo can
+   throw half-way, and doing it again adds an object twice. The Map Editor's `EntityPlacement.RestoreAll` does it right.
 
 An action may read the old values when it is made or when it runs. With the last action undone first both come out right, also where a step
 writes one thing twice, as Data Transfer can (`ModelDataTransfer.cs:193`).
