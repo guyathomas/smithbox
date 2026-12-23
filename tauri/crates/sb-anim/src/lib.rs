@@ -24,7 +24,6 @@
 
 mod clip_writer;
 pub mod edit;
-mod math;
 pub mod quantized;
 pub mod spline;
 mod transform;

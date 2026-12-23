@@ -16,7 +16,7 @@ pub struct QuantizedCase {
 fn reference(track: usize) -> QsTransform {
     QsTransform {
         translation: Vector3::new(track as f32, 0.5, -1.0),
-        rotation: Quaternion { x: 0.5, y: 0.5, z: -0.5, w: 0.5 },
+        rotation: Quaternion::new(0.5, 0.5, -0.5, 0.5),
         scale: Vector3::new(1.0, 2.0, track as f32),
     }
 }

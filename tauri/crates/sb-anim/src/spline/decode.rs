@@ -20,8 +20,9 @@ use super::{
     rotation_format, Budget, ANY_SPLINE_AXIS, FLOAT_BITS16, FLOAT_SPLINE, FLOAT_STATIC, POLAR32, SPLINE_X, STATIC_X,
     THREE_COMP40, THREE_COMP48, UNCOMPRESSED,
 };
+use crate::transform::insert;
 use crate::views::SplineAnimation;
-use crate::{math, QsTransform};
+use crate::QsTransform;
 use sb_io::{Error, Quaternion, Reader, Result, Vector3};
 
 /// The blocks of a clip, decoded for playback. Nothing here allocates once they are read.
@@ -209,7 +210,8 @@ impl VectorTrack {
                     *value = br.read_f32()?;
                 }
             }
-            return Ok(Self::Static(math::vector3(values)));
+            let [x, y, z] = values;
+            return Ok(Self::Static(Vector3::new(x, y, z)));
         }
 
         let (knots, count) = Knots::read(br)?;
@@ -271,7 +273,7 @@ pub enum RotationTrack {
 impl RotationTrack {
     fn read(br: &mut Reader, flags: u8, quantization: u8) -> Result<Self> {
         if flags == 0 {
-            return Ok(Self::Static(QsTransform::IDENTITY.rotation));
+            return Ok(Self::Static(Quaternion::IDENTITY));
         }
         let align = |br: &mut Reader| br.pad(rotation_format(quantization)?.0 as i64);
         if flags & 0xF0 == 0 {
@@ -303,12 +305,9 @@ pub struct RotationSpline {
 impl RotationSpline {
     fn value(&self, frame: f32) -> Quaternion {
         let Some(basis) = self.knots.basis(frame, self.values.len()) else {
-            return math::quaternion([f32::NAN; 4]);
+            return Quaternion::new(f32::NAN, f32::NAN, f32::NAN, f32::NAN);
         };
-        math::quaternion(basis.weights().fold([0.0; 4], |sum, (point, weight)| {
-            let value = math::components(self.values[point]);
-            std::array::from_fn(|i| sum[i] + value[i] * weight)
-        }))
+        basis.weights().fold(Quaternion::default(), |sum, (point, weight)| sum + self.values[point] * weight)
     }
 }
 
@@ -503,8 +502,8 @@ fn polar32(value: u32) -> Quaternion {
         (phi.cos() * magnitude) as f32,
         w,
     ];
-    let negative = |i: usize| value & (0x1000_0000 << i) != 0;
-    math::quaternion(std::array::from_fn(|i| if negative(i) { -values[i] } else { values[i] }))
+    let signed = |i: usize| if value & (0x1000_0000 << i) != 0 { -values[i] } else { values[i] };
+    Quaternion::new(signed(0), signed(1), signed(2), signed(3))
 }
 
 /// Three components of 12 bits. The largest one is left out, with its number in bits 36 and 37 and its sign in bit 38.
@@ -528,5 +527,5 @@ fn three_comp48(words: [i16; 3]) -> Quaternion {
 fn rebuild([a, b, c]: [f32; 3], left_out: usize, negative: bool) -> Quaternion {
     let rest = 1.0 - a * a - b * b - c * c;
     let value = if rest <= 0.0 { 0.0 } else { rest.sqrt() };
-    math::insert([a, b, c], left_out, if negative { -value } else { value })
+    insert([a, b, c], left_out, if negative { -value } else { value })
 }

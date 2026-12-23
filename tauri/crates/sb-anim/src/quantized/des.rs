@@ -11,9 +11,9 @@
 
 use super::{bytes_at, check_size, ends_early, f32_at, u16_at};
 use crate::views::{int, list};
-use crate::{math, QsTransform};
+use crate::QsTransform;
 use sb_havok::Record;
-use sb_io::{Error, Quaternion, Result};
+use sb_io::{Error, Quaternion, Result, Vector3};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Codec {
@@ -109,10 +109,13 @@ pub fn decode(layout: &Layout) -> Result<Vec<QsTransform>> {
         let scale = cursor.components((mask >> 4) & 3, mask, SCALE_BITS, 1.0)?;
 
         for frame in 0..poses {
+            let vector = |[x, y, z]: [Component; 3]| {
+                Vector3::new(dynamic.sample(x, frame), dynamic.sample(y, frame), dynamic.sample(z, frame))
+            };
             result[frame * tracks + track] = QsTransform {
-                translation: math::vector3(position.map(|c| dynamic.sample(c, frame))),
+                translation: vector(position),
                 rotation: rebuild_rotation(rotation.map(|c| dynamic.sample(c, frame))),
-                scale: math::vector3(scale.map(|c| dynamic.sample(c, frame))),
+                scale: vector(scale),
             };
         }
     }
@@ -174,11 +177,11 @@ fn rebuild_rotation([x, y, z, mut w]: [f32; 4]) -> Quaternion {
         let rest = 1.0 - (x * x + y * y + z * z);
         w = if rest > 0.0 { rest.sqrt() } else { 0.0 }.copysign(w);
     }
-    let q = Quaternion { x, y, z, w };
-    if math::length_squared(q) > 1e-12 {
-        math::normalize(q)
+    let q = Quaternion::new(x, y, z, w);
+    if q.length_squared() > 1e-12 {
+        q.normalize()
     } else {
-        QsTransform::IDENTITY.rotation
+        Quaternion::IDENTITY
     }
 }
 

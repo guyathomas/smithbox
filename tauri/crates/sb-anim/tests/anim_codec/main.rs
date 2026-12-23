@@ -73,7 +73,7 @@ impl<'a> Values<'a> {
         let [x, y, z, qx, qy, qz, qw, sx, sy, sz] = std::array::from_fn(|_| self.f32());
         QsTransform {
             translation: Vector3::new(x, y, z),
-            rotation: Quaternion { x: qx, y: qy, z: qz, w: qw },
+            rotation: Quaternion::new(qx, qy, qz, qw),
             scale: Vector3::new(sx, sy, sz),
         }
     }

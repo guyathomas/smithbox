@@ -12,9 +12,9 @@ use super::decode::{three_comp40, Basis, Knots, THREE_COMP40_STEP};
 use super::layout::{self, Block, FloatTrack, RotationGroup, ScalarGroup, TransformTrack};
 use super::{FLOAT_BITS16, FLOAT_SPLINE, FLOAT_STATIC, SPLINE_X, STATIC_X, THREE_COMP40, UNCOMPRESSED};
 use crate::edit::SplineContent;
-use crate::math::{self, max, min};
+use crate::transform::same_hemisphere;
 use crate::QsTransform;
-use sb_io::{Error, Result, Vector3};
+use sb_io::{Error, Quaternion, Result, Vector3};
 
 /// How rotations are stored.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -186,7 +186,7 @@ fn encode_blocks(
             for i in 0..samples {
                 let transform = sample_transform(track, time(i));
                 push(&mut position, components(transform.translation));
-                push(&mut rotation, math::components(math::same_hemisphere(transform.rotation, previous)));
+                push(&mut rotation, rotation_components(same_hemisphere(transform.rotation, previous)));
                 push(&mut scale, components(transform.scale));
             }
             encoded.transforms.push(TransformTrack {
@@ -238,6 +238,10 @@ fn encode_blocks(
 
 fn components(v: Vector3) -> [f32; 3] {
     [v.x, v.y, v.z]
+}
+
+fn rotation_components(q: Quaternion) -> [f32; 4] {
+    [q.x, q.y, q.z, q.w]
 }
 
 fn push<const N: usize>(channels: &mut [Vec<f64>; N], values: [f32; N]) {
@@ -326,8 +330,8 @@ impl Fitter {
 
         // Static if every sample is within tolerance of the mean rotation as stored
         let average = |channel: &Vec<f64>| channel.iter().fold(0.0, |sum, v| sum + v) / channel.len() as f64;
-        let mean = math::quaternion(channels.each_ref().map(|channel| average(channel) as f32));
-        let mean = math::components(math::normalize(mean)).map(f64::from);
+        let [x, y, z, w] = channels.each_ref().map(|channel| average(channel) as f32);
+        let mean = rotation_components(Quaternion::new(x, y, z, w).normalize()).map(f64::from);
         let stored = format.round_trip(mean);
         if samples().all(|sample| angle(stored, sample) <= tolerance) {
             // Left out only if every sample is within tolerance of no rotation too. The mean being near it isn't enough.
@@ -631,7 +635,7 @@ impl RotationFormat {
     /// A rotation as the file will give it back.
     fn round_trip(self, rotation: [f64; 4]) -> [f64; 4] {
         match self {
-            Self::ThreeComp40 => math::components(three_comp40(pack_three_comp40(rotation))).map(f64::from),
+            Self::ThreeComp40 => rotation_components(three_comp40(pack_three_comp40(rotation))).map(f64::from),
             Self::Uncompressed => rotation.map(|v| f64::from(v as f32)),
         }
     }
@@ -685,4 +689,40 @@ fn angle(a: [f64; 4], b: [f64; 4]) -> f64 {
     let difference = std::array::from_fn(|i| a[i] - b[i]);
     let sum = std::array::from_fn(|i| a[i] + b[i]);
     2.0 * f64::atan2(length(difference), length(sum))
+}
+
+/// Math.Min: NaN if either is, and -0 below 0. Rust's own `min` gives the other value for NaN.
+fn min(a: f64, b: f64) -> f64 {
+    if a < b || a.is_nan() || (a == b && a.is_sign_negative()) {
+        a
+    } else {
+        b
+    }
+}
+
+/// Math.Max: NaN if either is, and 0 above -0.
+fn max(a: f64, b: f64) -> f64 {
+    if a > b || a.is_nan() || (a == b && a.is_sign_positive()) {
+        a
+    } else {
+        b
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn min_and_max_are_those_of_dotnet() {
+        let cases = [(1.0, 2.0, 1.0, 2.0), (-0.0, 0.0, -0.0, 0.0), (0.0, 0.0, 0.0, 0.0), (-0.0, -0.0, -0.0, -0.0)];
+        for (a, b, low, high) in cases {
+            for (a, b) in [(a, b), (b, a)] {
+                assert_eq!((min(a, b).to_bits(), max(a, b).to_bits()), (f64::to_bits(low), f64::to_bits(high)));
+                assert!([min(a, f64::NAN), min(f64::NAN, a), max(a, f64::NAN), max(f64::NAN, a)]
+                    .iter()
+                    .all(|v| v.is_nan()));
+            }
+        }
+    }
 }

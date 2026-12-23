@@ -21,7 +21,8 @@
 //! float track. A dynamic value is minimum + u16 * step. What no index names stays as in the reference pose.
 
 use super::{bytes_at, check_size, f32_at, u16_at, Poses};
-use crate::{math, QsTransform};
+use crate::transform::insert;
+use crate::QsTransform;
 use sb_io::{Error, Quaternion, Result, Vector3};
 
 const HEADER_SIZE: usize = 0x28;
@@ -150,7 +151,7 @@ fn set_scalar(pose: &mut [f32], index: u16, value: f32) {
 
 fn set_rotation(pose: &mut [f32], index: u16, rotation: Quaternion) {
     if let Some(slots) = pose.as_chunks_mut::<4>().0.get_mut(usize::from(index)) {
-        *slots = math::components(rotation);
+        *slots = [rotation.x, rotation.y, rotation.z, rotation.w];
     }
 }
 
@@ -160,11 +161,11 @@ fn to_floats(transform: QsTransform) -> [f32; 12] {
 }
 
 fn from_floats(floats: &[f32; 12]) -> QsTransform {
-    let mut rotation = Quaternion { x: floats[4], y: floats[5], z: floats[6], w: floats[7] };
+    let mut rotation = Quaternion::new(floats[4], floats[5], floats[6], floats[7]);
     // Rotations are whole, but a scalar's index could name one component of them
-    let length = math::length(rotation);
+    let length = rotation.length();
     if length > 1e-6 && (length - 1.0).abs() > 1e-4 {
-        rotation = math::normalize(rotation);
+        rotation = rotation.normalize();
     }
     QsTransform {
         translation: Vector3::new(floats[0], floats[1], floats[2]),
@@ -182,5 +183,5 @@ fn quat48(bytes: [u8; 6]) -> Quaternion {
     let rest = 1.0 - a * a - b * b - c * c;
     let sign = if words[2] >> 15 != 0 { -1.0 } else { 1.0 };
     let rebuilt = if rest > 0.0 { rest.sqrt() * sign } else { 0.0 };
-    math::insert([a, b, c], left_out, rebuilt)
+    insert([a, b, c], left_out, rebuilt)
 }

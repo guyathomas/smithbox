@@ -3,7 +3,8 @@
 
 use crate::edit::{self, AnimationContent, InterleavedContent, ReferenceFrameContent};
 use crate::spline::{encode, ClipShape, SplineEncodeSettings};
-use crate::{math, QsTransform};
+use crate::transform::same_hemisphere;
+use crate::QsTransform;
 use sb_havok::HavokDocument;
 use sb_io::{Error, Result};
 
@@ -128,7 +129,7 @@ fn sample_frames(
     for frame in 0..frame_count {
         for (track, previous) in previous.iter_mut().enumerate() {
             let transform = sample_transform(track, frame as f32);
-            let rotation = math::same_hemisphere(math::normalize(transform.rotation), previous);
+            let rotation = same_hemisphere(transform.rotation.normalize(), previous);
             content.transforms.push(QsTransform { rotation, ..transform });
         }
         content.floats.extend((0..float_count).map(|track| sample_float(track, frame as f32)));

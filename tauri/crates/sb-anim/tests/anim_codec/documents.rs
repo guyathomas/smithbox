@@ -291,7 +291,7 @@ fn add_actor(document: &mut HavokDocument, names: &mut Names) -> Result<ObjectId
     let root = QsTransform { translation: Vector3::new(1.0, 2.0, 3.0), ..QsTransform::IDENTITY };
     let arm = QsTransform {
         translation: Vector3::new(1.0, 0.0, 0.0),
-        rotation: Quaternion { x: 0.6, y: 0.0, z: 0.0, w: 0.8 },
+        rotation: Quaternion::new(0.6, 0.0, 0.0, 0.8),
         scale: Vector3::new(1.0, 1.0, 2.0),
     };
     let bones = vec![
