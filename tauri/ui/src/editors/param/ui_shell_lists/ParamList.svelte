@@ -190,6 +190,12 @@
     color: var(--kit-muted);
   }
 
+  .pins,
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+
   .pins {
     flex: none;
     border-block: 1px solid var(--kit-line);

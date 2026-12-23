@@ -446,6 +446,12 @@
     min-width: 0;
   }
 
+  .pins,
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+
   .pins {
     flex: none;
     border-bottom: 1px solid var(--kit-line);
