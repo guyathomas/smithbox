@@ -327,15 +327,24 @@ against the C#; project files over the app's by the rules of §2 there.
 `ed-param/src/bank`. map-param-2 §1, §5, §9; map-param §2. C#: `ParamBank.cs`, `StructParam.cs`, `ParamDirtyTracker.cs`, `RowNameHelper.cs` (strip and restore), `ParamVanillaStatus.cs`, parts of `ParamUtils.cs`.
 
 ```rust
-pub struct ParamBanks { pub primary: Bank, pub vanilla: Bank, pub others: Vec<Bank> }      // a Part
-bank.get("NpcParam") -> Option<&ParamDoc>; bank.docs(); bank.version()
-ParamDoc { id: DocId, name, .. }; doc.param() -> &Param; doc.index(row: u32) -> Option<usize>; doc.row_uid(index) -> u32; doc.rows_with_id(i32)
-banks.find(row: u32) -> Option<(&ParamDoc, usize)>
-banks.edit(doc) -> Result<DocEdit>              // set, insert, remove, reorder with uids. Only actions call it
-banks.status(row) -> VanillaStatus; banks.field_differs(row, field); banks.refresh_diffs(&TaskContext, docs)
-bank.stay_params() -> &[StayParam]              // DS3
-load(&TaskContext), pending_files(&Project, SaveScope) -> Result<Vec<PendingFile>>
+pub struct ParamBanks { pub primary: Bank, pub vanilla: Bank, pub others: Vec<Bank>, pub start_from_vanilla: bool }      // a Part
+bank.get("NpcParam") -> Option<&ParamDoc>; bank.docs(); bank.version() -> u64; version_text(u64) -> Option<String>
+bank.stay_params() -> &[StayParam]; bank.map_param(MapParam, "m10_02_00_00"); bank.enemy_model(id)            // DS3; DS2; DS2
+ParamDoc { id: DocId, name, .. }; doc.param() -> &Param; doc.rows() -> &[u32]; doc.index(row: u32) -> Option<usize>; doc.row_uid(index) -> u32
+doc.rows_with_id(i32); doc.occurrence(index); doc.changes() -> u64
+banks.doc(DocId); banks.find(row: u32) -> Option<(&ParamDoc, usize)>; banks.doc_of(row) -> Option<DocId>        // also after a deletion
+banks.edit(doc) -> Result<DocEdit>              // set, set_data, set_id, set_name, insert, remove, reorder with uids. Only actions call it
+banks.edit_stay(doc, &Column, &Value)           // DS3
+banks.status(row) -> VanillaStatus; banks.vanilla_row(row); banks.changed_rows(doc, Against) -> Arc<HashSet<u32>>
+banks.field_status(row, field), banks.field_differs(row, field)      // `field` is Column::field_index: names repeat
+ParamBanks::refresh_diffs(&TaskContext, docs)   // only fills a cache: the comparisons above are always current
+load(&TaskContext), load_other(&TaskContext, name, &ProjectFiles), unload(&mut Project), pending_files(&Project, SaveScope) -> Result<Vec<PendingFile>>
+expand_rows(game, version, &mut Param)          // before a paramdef is applied to params of another file
 ```
+
+The paramdefs come with it: `load` puts `ParamAssets` into the project too. Documents are `DocKey::new("param", "NpcParam")` and
+`"MenuParam.stayparam"`. `ParamEditor` loads and saves; an editor can be registered only once, so param-edit-core adds `reveal`, `navigate`
+and `refuse` to it in `bank/loading.rs`. `start_from_vanilla` is for the upgrader (`_pendingUpgrade`). A missing Oodle library is the error of `load`.
 
 All games, all save rules, bug list §9 as written there. Vanilla rows get ids too, so that columns can compare. The six DS2 generator params of a
 map live here (§5.4). The AC6 design binder stays untouched until param-ac-assembly. It registers the `Editor` for `param`.
