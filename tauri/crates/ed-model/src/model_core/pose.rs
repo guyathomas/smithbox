@@ -304,7 +304,7 @@ fn full_turn_from(angle: f32) -> f32 {
     }
 }
 
-fn matrix_to_euler_xzy(m: &Matrix4x4) -> Vector3 {
+pub(crate) fn matrix_to_euler_xzy(m: &Matrix4x4) -> Vector3 {
     let z = (-(-m.m12).clamp(-1.0, 1.0)).asin();
     let (x, y) = if f64::from(m.m12.abs()) < 0.999_999_9 {
         ((-m.m32).atan2(m.m22), (-m.m13).atan2(m.m11))

@@ -10,7 +10,7 @@ use sb_containers::DcxType;
 use sb_contract::{AppError, DocId, Result};
 use sb_fields::Object;
 use sb_havok::HavokDocument;
-use sb_io::numerics::Matrix4x4;
+use sb_io::{Matrix4x4, Quaternion};
 use sb_mapfiles::acb::Acb;
 use sb_mapfiles::clm2::Clm2;
 use sb_mapfiles::edge::Edge;
@@ -53,6 +53,8 @@ pub struct ModelDoc {
     pub edge_placements: Vec<EdgePlacement>,
     /// The one of [`edge_placements`](Self::edge_placements) that is shown.
     pub edge_placement: usize,
+    /// Turns the model in the viewport. It is never saved.
+    pub display_rotation: Quaternion,
     /// The place each mesh has in the stored file, which the viewport draws it from. A copy has that of the mesh it was
     /// copied from, a new mesh none.
     mesh_sources: HashMap<u32, usize>,
@@ -197,6 +199,7 @@ impl ModelDoc {
             collision: collision.and_then(|collision| Some((ids.next()?, collision))),
             edge_placements,
             edge_placement: 0,
+            display_rotation: Quaternion::IDENTITY,
         };
         doc.find_places();
         doc
