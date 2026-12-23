@@ -633,3 +633,38 @@ test('the bar at the bottom pans, and a press on its middle or beside it doesnâ€
   await it.user.click(...at(5))
   expect(it.drawn(RED)).toEqual([[0, 20]])
 })
+
+test('an animation that was panned keeps its zoom while another one is zoomed', async () => {
+  const it = await stage({
+    bars: [bar('x', 0, 10, 15)],
+    extent: { start: 0, end: 1000 },
+    frameWidth: 10 / 14,
+    viewKey: 'a',
+  })
+  await it.user.move(50, 0)
+  await it.user.press('middle')
+  await it.user.move(45, 0)
+  await it.user.release('middle')
+  expect(it.drawn(RED)).toEqual([[5, 10]])
+  it.set({ viewKey: 'b' })
+  it.handle().zoom(2)
+  it.set({})
+  it.set({ viewKey: 'a' })
+  expect(it.drawn(RED)).toEqual([[5, 10]])
+})
+
+test('one that was only looked at keeps it too, as in C#', async () => {
+  const it = await stage({
+    bars: [bar('x', 0, 10, 15)],
+    extent: { start: 0, end: 1000 },
+    frameWidth: 10 / 14,
+    viewKey: 'a',
+  })
+  expect(it.drawn(RED)).toEqual([[10, 15]])
+  it.set({ viewKey: 'b' })
+  it.handle().fit({ start: 0, end: 50 })
+  it.set({})
+  expect(it.drawn(RED)).toEqual([[20, 30]])
+  it.set({ viewKey: 'a' })
+  expect(it.drawn(RED)).toEqual([[10, 15]])
+})

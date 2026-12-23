@@ -38,18 +38,24 @@ export function askedOf({ items, extent, busy }: AskedOptions) {
   /** In the order in which it was asked. */
   let asks = $state.raw<readonly Asked[]>([])
 
-  const shown = $derived(asks.reduce((now, ask) => ask.show(now), items()))
-
   /** Newer items may still be the answer to an older question. */
   const hasCome = ({ before, isIn }: Asked, now: Items) =>
     (now.bars !== before.bars || now.marks !== before.marks) && isIn(now)
+
+  /**
+   * What these items don't have yet. Rust does them in order, so the items that have one have all before it too, also when no
+   * items have come for those.
+   */
+  const open = (now: Items) => asks.slice(asks.findLastIndex((ask) => ask.answered && hasCome(ask, now)) + 1)
+
+  const shown = $derived(open(items()).reduce((now, ask) => ask.show(now), items()))
 
   function tidy() {
     const now = items()
     // Given up all at once: the items that come for the last one have the others too. And not while something is held,
     // which would jump away under the pointer
     const givenUp = !busy() && asks.every(({ late }) => late)
-    const left = givenUp ? [] : asks.filter((ask) => !(ask.answered && hasCome(ask, now)))
+    const left = givenUp ? [] : open(now)
     if (left.length < asks.length) asks = left
   }
   // Not before the rest of the component: `items` depends on `holding`
@@ -91,7 +97,9 @@ export function askedOf({ items, extent, busy }: AskedOptions) {
     },
     pick(pick: Picked, send: () => unknown) {
       const now = wanted(pick, shown)
-      ask({ show: (items) => pickedOf(items, now), isIn: (items) => isPicked(items, now), holds: false }, send)
+      // The rows of a box are those that are shown, so they have to stay until it has come
+      const holds = pick.kind === 'box'
+      ask({ show: (items) => pickedOf(items, now), isIn: (items) => isPicked(items, now), holds }, send)
     },
     drop(drag: Drag, send: () => unknown) {
       // By place and not only by id, because an id may be made of it: a key that is known by its row and frame is another
