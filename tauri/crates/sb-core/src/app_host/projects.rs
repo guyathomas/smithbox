@@ -9,6 +9,7 @@ use std::time::Duration;
 use parking_lot::{Mutex, MutexGuard};
 use sb_containers::oodle;
 use sb_contract::event::{LoadState, OpenProjectInfo};
+use sb_contract::services::ProjectExtension;
 use sb_contract::*;
 use sb_edit::{wait_for_saves, Edit};
 use sb_project::project_model::{apply_configuration, validate, Draft, ProjectModel};
@@ -162,6 +163,16 @@ fn progress(cx: &TaskContext, fraction: f32) -> Result<()> {
 /// Where the editors begin. `Step::fraction` has what comes before.
 const EDITORS_FROM: f32 = 0.4;
 
+/// What crates without an editor put into each project. One that fails is missing there, and the project opens.
+fn extend(host: &Arc<Host>, project: &mut Project) {
+    for extension in host.shared.services::<dyn ProjectExtension>() {
+        if let Some(Err(error)) = guarded(|| extension.opened(host, project)) {
+            let details = error.details.as_deref().unwrap_or_default();
+            tracing::warn!(details, "A part of Smithbox is missing in this project: {error}");
+        }
+    }
+}
+
 fn load(cx: &TaskContext, descriptor: &Descriptor, assign: bool) -> Result<ProjectId> {
     let (host, shared) = (cx.host(), cx.shared());
     let settings = shared.get::<Settings>();
@@ -188,6 +199,7 @@ fn load(cx: &TaskContext, descriptor: &Descriptor, assign: bool) -> Result<Proje
         project.parts.insert(model.files.clone());
         project.parts.insert(model);
         project.parts.insert(editors);
+        extend(host, project);
         Ok(())
     })?;
     let opened = OpenProjectInfo {
