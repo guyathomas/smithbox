@@ -10,9 +10,9 @@
 //!   everything behind it. Spaces between a closing quote and the delimiter are left out.
 //! - An export of some rows is in the order of the param. When a row before one of them has the same ID, it is there
 //!   too; without it the import would write into that row.
-//! - `Name` can be any column. A line with more values than the header has fields is an error, because then its values
-//!   are in the wrong columns, and so is a CSV without any field of the param. Fields that the param doesn't have are
-//!   named.
+//! - `Name` can be any column. A line with more values than the header has fields, or with one below a column without a
+//!   name, is an error, because then its values are in the wrong columns. So is a CSV without any field of the param.
+//!   Fields that the param doesn't have are named.
 //! - A number that doesn't fit its field is an error with its line. C# cut bits off, and texts that are too long. A
 //!   comma is a decimal point, as in the fields of the editor, and not one between thousands.
 //! - Several lines with a new ID add that many rows with it. C# gave the later ones other IDs and `_1` behind their
@@ -27,6 +27,7 @@
 //!   none; those files have thousands. `Param_RowNameImport_ReplaceEmptyNamesOnly` counts for every kind of file.
 //! - Names from CSV are in a file, for which C# asked for a folder and then found none. With a header they can have
 //!   quotes and several lines for an ID.
+//! - Names in the user's files that no row is there for are counted in the report.
 //! - Names in the old text format can be read for one param, and written for all.
 //! - Names are edited in exactly the given rows. C# ran mass edits by ID, so other rows with it changed and names with
 //!   `;` or `:` broke. Replacing several texts does one after the other. An alias is found by its number (`0100` is

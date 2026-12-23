@@ -161,7 +161,14 @@ pub fn names_from_alias(
 ) -> Result<(Option<SetFields>, TransferReport)> {
     let words = words(project);
     let banks = project.parts.get::<ParamBanks>()?;
-    let Some(doc) = rows.first().and_then(|row| banks.doc(banks.doc_of(*row)?)) else { return Ok(Default::default()) };
+    let changed = |changed| TransferReport {
+        message: words.format("PARAM_RowNames_Changed", &[&changed]),
+        changed,
+        ..TransferReport::default()
+    };
+    let Some(doc) = rows.first().and_then(|row| banks.doc(banks.doc_of(*row)?)) else {
+        return Ok((None, changed(0)));
+    };
     let aliases = Aliases::new(project, doc, field)?;
     let mut edits = Vec::new();
     let mut without = 0;
@@ -182,8 +189,7 @@ pub fn names_from_alias(
             edits.push(FieldEdit { row: *row, field: ParamField::Name, value: Value::Text(name) });
         }
     }
-    let mut report = TransferReport { changed: edits.len(), ..TransferReport::default() };
-    report.message = words.format("PARAM_RowNames_Changed", &[&report.changed]);
+    let mut report = changed(edits.len());
     note(&mut report.notes, &words, "PARAM_RowNames_Without_Alias", without);
     let action = SetFields::new(project, edits)?;
     let description = super::step(&words, "PARAM_RowNameManip_Action_Inherit_Name_From_Alias", field);

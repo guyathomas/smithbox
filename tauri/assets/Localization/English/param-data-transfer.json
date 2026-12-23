@@ -77,6 +77,10 @@
       "Text": "{0} doesn't have these fields of the CSV, so they were left out: {1}"
     },
     {
+      "Key": "PARAM_DataTransfer_Value_Without_Field",
+      "Text": "The value {0} is in a column without a name, so others may be in wrong columns too."
+    },
+    {
       "Key": "PARAM_DataTransfer_Number_Range",
       "Text": "It can be a whole number from {0} to {1}."
     },
@@ -203,6 +207,10 @@
     {
       "Key": "PARAM_RowNames_Missing_IDs",
       "Text": "IDs that the param doesn't have: {0}."
+    },
+    {
+      "Key": "PARAM_RowNames_Without_Row",
+      "Text": "Names that were left out because the param has no row for them: {0}."
     },
     {
       "Key": "PARAM_RowNames_Shifted_Lines",

@@ -17,9 +17,14 @@ pub(super) fn read_text(path: &Path, words: &Localization) -> Result<String> {
     if let [0xFF, 0xFE, ..] | [0xFE, 0xFF, ..] = bytes[..] {
         return Ok(json::decode(&bytes).into_owned());
     }
-    String::from_utf8(bytes).map_err(|error| {
+    let mut text = String::from_utf8(bytes).map_err(|error| {
         AppError::invalid(words.format("PARAM_DataTransfer_Not_Text", &[&name])).with_details(error.to_string())
-    })
+    })?;
+    // UTF-8 can have such a mark too
+    if text.starts_with('\u{feff}') {
+        text.remove(0);
+    }
+    Ok(text)
 }
 
 pub(super) fn write_text(path: &Path, text: &str, words: &Localization) -> Result<()> {

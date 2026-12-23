@@ -77,9 +77,14 @@ impl Record<'_> {
         self.fields.get(index).map_or("", |field| &field.text)
     }
 
-    /// Whether it has values behind so many fields. Empty ones there don't count: spreadsheets add delimiters.
-    pub fn is_longer_than(&self, count: usize) -> bool {
-        self.fields.iter().skip(count).any(|field| !field.text.is_empty())
+    /// Of a header: which columns have a name.
+    pub fn named(&self) -> Vec<bool> {
+        self.fields.iter().map(|field| !field.text.is_empty()).collect()
+    }
+
+    /// The first value that isn't in a column with a name. Empty ones don't count: spreadsheets add delimiters.
+    pub fn stray(&self, named: &[bool]) -> Option<usize> {
+        self.fields.iter().enumerate().position(|(at, field)| !field.text.is_empty() && named.get(at) != Some(&true))
     }
 }
 

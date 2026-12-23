@@ -146,6 +146,7 @@ impl CsvImport {
             return Err(self.no_header(None));
         }
         let columns = self.columns(header, fields, changes)?;
+        let named = header.named();
         let mut rows = Rows::of(&self.doc);
         // By the index of the row
         let mut existing: IndexMap<usize, Vec<&Record>> = IndexMap::new();
@@ -158,7 +159,7 @@ impl CsvImport {
                 short += 1;
                 continue;
             }
-            self.check_length(record, header.fields.len())?;
+            self.check_places(record, &named)?;
             let id = self.id(record)?;
             match rows.next(id).or_first() {
                 Some(_) if self.rules.ignore_existing => ignored += 1,
@@ -269,13 +270,13 @@ impl CsvImport {
     ) -> Result<()> {
         let CsvInto::One { ignore_missing_rows, skip_invalid_lines, .. } = self.into else { return Ok(()) };
         let mut place = 1;
-        let mut length = 2;
+        let mut named = vec![true; 2];
         let mut records = records;
         // Without a header the value is the second one
         if let Some((header, others)) = records.split_first().filter(|(first, _)| first.text(0) == ID) {
             let found = header.fields.iter().position(|field| field.text == name);
             place = found.ok_or_else(|| AppError::invalid(self.words.get("PARAM_CSV_Wrong_Field_Name")))?;
-            length = header.fields.len();
+            named = header.named();
             records = others;
         }
         let mut rows = Rows::of(&self.doc);
@@ -288,7 +289,7 @@ impl CsvImport {
                 let text = record.fields.get(place);
                 let text =
                     text.ok_or_else(|| self.at_line(record.line, self.words.get("PARAM_CSV_Wrong_Value_Count")))?;
-                self.check_length(record, length)?;
+                self.check_places(record, &named)?;
                 Ok((self.id(record)?, text))
             };
             let (id, text) = match read() {
@@ -390,11 +391,14 @@ impl CsvImport {
         })
     }
 
-    fn check_length(&self, record: &Record, length: usize) -> Result<()> {
-        match record.is_longer_than(length) {
-            true => Err(self.at_line(record.line, self.words.get("PARAM_CSV_Wrong_Value_Count"))),
-            false => Ok(()),
-        }
+    /// Where one value has no field, a delimiter in a text can have moved others into wrong ones.
+    fn check_places(&self, record: &Record, named: &[bool]) -> Result<()> {
+        let Some(place) = record.stray(named) else { return Ok(()) };
+        let message = match place < named.len() {
+            true => self.words.format("PARAM_DataTransfer_Value_Without_Field", &[&shown(record.text(place))]),
+            false => self.words.get("PARAM_CSV_Wrong_Value_Count").to_owned(),
+        };
+        Err(self.at_line(record.line, &message))
     }
 
     fn error(&self, key: &str, what: &str) -> AppError {

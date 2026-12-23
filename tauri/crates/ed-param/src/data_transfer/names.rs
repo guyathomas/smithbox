@@ -17,6 +17,7 @@ use sb_settings::{Assets, Localization, Settings};
 use serde::Deserialize;
 use ts_rs::TS;
 
+use super::csv::Record;
 use super::import::name_of;
 use super::{csv, doc_of, files, note, step, FileProblem, TransferReport};
 use crate::assets::{read_json, ParamAssets, RowNameEntry, RowNames};
@@ -71,6 +72,8 @@ struct Counts {
     skipped: usize,
     /// IDs that the param doesn't have.
     missing: usize,
+    /// Names beyond the rows with their ID, or beyond all rows.
+    unused: usize,
     /// Lines with another ID than the row in their place.
     shifted: usize,
 }
@@ -114,6 +117,7 @@ fn import(cx: TaskContext, args: ImportNames) -> Result<TransferReport> {
     note(&mut report.notes, &words, "PARAM_RowNames_Names_Lost", lost);
     note(&mut report.notes, &words, "PARAM_DataTransfer_Lines_Skipped", job.counts.skipped);
     note(&mut report.notes, &words, "PARAM_RowNames_Missing_IDs", job.counts.missing);
+    note(&mut report.notes, &words, "PARAM_RowNames_Without_Row", job.counts.unused);
     note(&mut report.notes, &words, "PARAM_RowNames_Shifted_Lines", job.counts.shifted);
     let version = job.version;
     // Copies of the params make the edit copy them too
@@ -192,8 +196,10 @@ impl Job {
             self.report.files.push(FileProblem::failed(&*folder, &error));
         }
         self.needs_file(!names.is_empty(), "json", Path::new(&folder))?;
+        // They are for other versions of the game too, so names without a row aren't worth a word
+        let mut counts = Counts::default();
         let docs = self.docs.iter().enumerate();
-        Ok(docs.filter_map(|(at, doc)| Some((at, by_id(doc, names.get(&doc.name)?)))).collect())
+        Ok(docs.filter_map(|(at, doc)| Some((at, by_id(doc, names.get(&doc.name)?, &mut counts)))).collect())
     }
 
     fn json_files(&mut self, cx: &TaskContext, folder: &Path) -> Result<Vec<(usize, Names)>> {
@@ -215,7 +221,8 @@ impl Job {
             })?;
             let name = if names.name.is_empty() { files::stem(path) } else { names.name.clone() };
             if let Some(at) = job.param(&name, file) {
-                job.add(&mut found, at, by_id(&job.docs[at], &names))?;
+                job.check_first(&found, at)?;
+                found.push((at, by_id(&job.docs[at], &names, &mut job.counts)));
             }
             Ok(())
         })?;
@@ -228,9 +235,10 @@ impl Job {
         let mut found = Vec::new();
         self.each_file(cx, &paths, |job, path, file| {
             let Some(at) = job.param(&files::stem(path), file) else { return Ok(()) };
+            job.check_first(&found, at)?;
             let text = files::read_text(path, &job.words)?;
-            let names = by_line(&job.docs[at], &text, &mut job.counts);
-            job.add(&mut found, at, names)
+            found.push((at, by_line(&job.docs[at], &text, &mut job.counts)));
+            Ok(())
         })?;
         self.needs_file(!found.is_empty(), "txt", folder)?;
         Ok(found)
@@ -265,62 +273,91 @@ impl Job {
         Ok(())
     }
 
-    fn add(&self, found: &mut Vec<(usize, Names)>, at: usize, names: Names) -> Result<()> {
+    fn check_first(&self, found: &[(usize, Names)], at: usize) -> Result<()> {
         if found.iter().any(|(other, _)| *other == at) {
             let name = &self.docs[at].name;
             return Err(AppError::invalid(self.words.format("PARAM_DataTransfer_Second_File", &[name])));
         }
-        found.push((at, names));
         Ok(())
     }
 }
 
 /// The n-th name of an ID is for the n-th row with it. Of an ID that is there twice the first one counts.
-fn by_id(doc: &ParamDoc, names: &RowNames) -> Names {
+fn by_id(doc: &ParamDoc, names: &RowNames, counts: &mut Counts) -> Names {
     let mut seen = HashSet::new();
-    let entries = names.entries.iter().filter(|entry| seen.insert(entry.id));
-    entries.flat_map(|entry| doc.rows_with_id(entry.id).zip(entry.entries.iter().cloned())).collect()
+    let mut found = Vec::new();
+    for RowNameEntry { id, entries, .. } in &names.entries {
+        let is_first = seen.insert(*id);
+        let rows = doc.rows_with_id(*id);
+        if rows.len() == 0 {
+            counts.missing += usize::from(is_first);
+            continue;
+        }
+        let (used, unused) = entries.split_at(if is_first { rows.len().min(entries.len()) } else { 0 });
+        counts.unused += named(unused);
+        found.extend(rows.zip(used.iter().cloned()));
+    }
+    found
+}
+
+/// How many of them aren't empty.
+fn named(names: &[String]) -> usize {
+    names.iter().filter(|name| !name.is_empty()).count()
+}
+
+/// As .NET reads them: a carriage return alone ends one too.
+fn lines_in(text: &str) -> impl Iterator<Item = &str> {
+    text.lines().flat_map(|line| line.split('\r'))
 }
 
 /// The old text format: `^\d+\s*(.*)$`.
 fn by_line(doc: &ParamDoc, text: &str, counts: &mut Counts) -> Names {
     let mut names = Vec::new();
-    for (index, (line, row)) in text.lines().zip(doc.param().rows()).enumerate() {
+    for (index, line) in lines_in(text).enumerate() {
         let end = line.find(|c: char| !c.is_ascii_digit()).unwrap_or(line.len());
         let (id, name) = line.split_at(end);
+        let name = name.trim_start();
         if id.is_empty() {
             counts.skipped += usize::from(!line.trim().is_empty());
-            continue;
+        } else if let Some(row) = doc.param().rows().get(index) {
+            counts.shifted += usize::from(parse_integer(id).ok() != Some(row.id));
+            names.push((index, name.to_owned()));
+        } else {
+            counts.unused += usize::from(!name.is_empty());
         }
-        counts.shifted += usize::from(parse_integer(id).ok() != Some(row.id));
-        names.push((index, name.trim_start().to_owned()));
     }
     names
 }
 
-/// The IDs and names in a CSV. With a header it is one like the export makes, also with other fields; its delimiter is
-/// what stands behind `ID`.
+/// What stands behind the `ID` that a header begins with. Spreadsheets can put quotes around it.
+fn header_delimiter(text: &str) -> Option<char> {
+    let rest = text.strip_prefix("\"ID\"").or_else(|| text.strip_prefix(ID))?;
+    rest.chars().next().filter(|c| !c.is_alphanumeric() && !matches!(c, '"' | '\r' | '\n'))
+}
+
+/// The IDs and names in a CSV. With a header it is one like the export makes, also with other fields.
 fn lines_of(text: &str, delimiter: &str, words: &Localization, counts: &mut Counts) -> Result<Vec<(i32, String)>> {
     let mut lines = Vec::new();
     let mut add = |id: &str, name: &str| match parse_integer(id) {
         Ok(id) => lines.push((id, name.to_owned())),
         Err(_) => counts.skipped += 1,
     };
-    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
-    let header = text.strip_prefix(ID).and_then(|rest| rest.chars().next()).filter(|c| !c.is_alphanumeric());
-    if let Some(delimiter) = header.filter(|delimiter| !matches!(delimiter, '"' | '\r' | '\n')) {
+    if let Some(delimiter) = header_delimiter(text) {
         let records = csv::read(text, delimiter, words)?;
-        let place = records.first().and_then(|header| header.fields.iter().position(|field| field.text == NAME));
-        let place = place.ok_or_else(|| AppError::invalid(words.get("PARAM_CSV_Wrong_Field_Name")))?;
-        for record in &records[1..] {
-            match record.fields.get(place) {
+        let place = |header: &Record| header.fields.iter().position(|field| field.text == NAME);
+        let header = records.split_first().and_then(|(header, others)| Some((header.named(), place(header)?, others)));
+        let missing = || AppError::invalid(words.get("PARAM_CSV_Wrong_Field_Name"));
+        let (named, place, records) = header.ok_or_else(missing)?;
+        for record in records {
+            // One with too many values has a name that isn't in quotes, of which this would be a part
+            match record.fields.get(place).filter(|_| record.stray(&named).is_none()) {
                 Some(name) => add(record.text(0), name.name()),
                 None => add("", ""),
             }
         }
     } else {
         let delimiter = if delimiter == "\\t" { "\t" } else { delimiter };
-        for line in text.lines().filter(|line| !line.trim().is_empty()) {
+        for line in lines_in(text).filter(|line| !line.trim().is_empty()) {
             match line.split_once(delimiter).filter(|_| !delimiter.is_empty()) {
                 Some((id, name)) => add(id, name),
                 None => add("", ""),
@@ -342,6 +379,8 @@ fn by_lines(doc: &ParamDoc, lines: Vec<(i32, String)>, counts: &mut Counts) -> N
         counts.missing += usize::from(rows.len() == 0);
         if let [name] = &new[..] {
             new = vec![name.clone(); rows.len()];
+        } else if rows.len() > 0 {
+            counts.unused += named(new.get(rows.len()..).unwrap_or_default());
         }
         names.extend(rows.zip(new));
     }

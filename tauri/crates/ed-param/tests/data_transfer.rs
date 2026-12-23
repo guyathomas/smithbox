@@ -5,7 +5,8 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
-use std::sync::Arc;
+use std::sync::{mpsc, Arc, Mutex};
+use std::time::Duration;
 
 use ed_param::bank::{ParamBanks, ParamEditor};
 use ed_param::data_transfer::{adjust, names_from_alias, replace, Adjust, CsvImport, CsvInto};
@@ -153,6 +154,31 @@ impl World {
 
     fn task<T: DeserializeOwned>(&self, name: &str, args: Json) -> Result<T> {
         let task: TaskId = self.call(name, args)?;
+        Ok(serde_json::from_str(&self.host.shared.tasks().wait(task)?.into_json()?).unwrap())
+    }
+
+    /// Does something else once the task has read the project, before the task goes on.
+    fn task_with<T: DeserializeOwned>(&self, name: &str, args: Json, meanwhile: impl FnOnce()) -> Result<T> {
+        let (arrived, arrival) = mpsc::channel();
+        let (go_on, waiting) = mpsc::channel::<()>();
+        let (waiting, stage, command) = (Mutex::new(waiting), AtomicU32::new(0), name.to_owned());
+        self.host.subscribe(Arc::new(move |event: &Event| match event {
+            Event::Task(info) if info.command != command || info.title.is_empty() => {}
+            // Before it reads. So soon after this event there wouldn't be another one
+            Event::Task(TaskInfo { progress: None, .. }) if stage.load(Relaxed) == 0 => {
+                stage.store(1, Relaxed);
+                std::thread::sleep(Duration::from_millis(100));
+            }
+            Event::Task(TaskInfo { progress: Some(_), .. }) if stage.swap(2, Relaxed) == 1 => {
+                arrived.send(()).unwrap();
+                let _ = waiting.lock().unwrap().recv();
+            }
+            _ => {}
+        }));
+        let task: TaskId = self.call(name, args)?;
+        arrival.recv_timeout(Duration::from_secs(60)).unwrap();
+        meanwhile();
+        go_on.send(()).unwrap();
         Ok(serde_json::from_str(&self.host.shared.tasks().wait(task)?.into_json()?).unwrap())
     }
 
@@ -626,6 +652,12 @@ fn what_an_import_says_beside_its_result() {
             "Lines that were left out because they aren't complete or valid: 1."
         ]
     );
+    world.set(|settings| settings.param_editor.Param_CSV_Ignore_Existing_Rows = true);
+    assert_eq!(
+        notes("ID,ItemID\n1,5\n70,1\n100,2\n"),
+        ["Lines that were left out because their row is there already: 2."]
+    );
+    world.set(|settings| settings.param_editor.Param_CSV_Ignore_Existing_Rows = false);
     // Spreadsheets fill lines up with delimiters
     assert_eq!(notes("ID,ItemID,,\n1,5,,\n2,6,,,,\n"), [""; 0]);
     // A comma that isn't the delimiter is a decimal point
@@ -644,6 +676,18 @@ fn what_is_wrong_changes_nothing() {
     // A name with a delimiter that isn't in quotes moves the values into other fields
     assert_eq!(refused("ID,Name,ItemID,SfxIdOnMap\n1,x,5,6\n2,a, b,5,6\n"), {
         "Line 3: The CSV has the wrong number of values. Nothing was imported."
+    });
+    // Also below a column without a name
+    assert_eq!(refused("ID,Name,ItemID,SfxIdOnMap,\n1,Sword, 1000,5,6\n"), {
+        "Line 2: The value 6 is in a column without a name, so others may be in wrong columns too. Nothing was imported."
+    });
+    for text in ["ID,Name,,ItemID\n1,x,,5\n2,a, b,6\n", "ID,Name,ItemID,\n3,x,5,\n4,a, 5,6\n"] {
+        assert!(refused(text).starts_with("Line 3: The value "), "{text:?}");
+    }
+    let one_field = |text: &str| world.import_into(RESOURCES, text, one("ItemID"));
+    assert!(one_field("ID,ItemID,\n1,5,77\n").unwrap_err().message.contains("77"));
+    assert_eq!(one_field("1,5,77\n").unwrap_err().message, {
+        "Line 1: The CSV has the wrong number of values. Nothing was imported."
     });
     assert_eq!(refused("ID,Name,foo\n1,x,2\n"), "The CSV has no field of ResourceItemParam. Nothing was imported.");
     assert_eq!(refused("ID,ItemID,ItemID\n1,2,3\n"), "The CSV has the field ItemID twice. Nothing was imported.");
@@ -704,6 +748,34 @@ fn the_rows_of_an_export() {
     let error = world.task::<Json>("param/csv/copy", source).unwrap_err();
     assert_eq!(error.code, ErrorCode::Conflict);
     assert!(world.text(RESOURCES, json!({ "kind": "All" }), one("nothing")).unwrap_err().message.contains("nothing"));
+}
+
+/// Changed here once it was read, the param isn't what the import was made for.
+#[test]
+fn an_import_spares_what_was_edited_meanwhile() {
+    let world = World::sekiro();
+    fs::write(world.out("ResourceItemParam.txt"), "0 a\n1 b\n2 c\n").unwrap();
+    let param = world.doc(RESOURCES);
+    let from = json!({ "kind": "Text", "text": "ID,Name\n1,theirs\n" });
+    let start = world.state();
+    for (command, args) in [
+        ("param/csv/import", json!({ "param": param, "from": from, "into": { "kind": "All" } })),
+        ("param/names/import", json!({ "param": param, "from": { "kind": "Text", "folder": world.out_folder() } })),
+    ] {
+        let edit = || {
+            let args =
+                json!({ "view": 0, "rows": [world.row(RESOURCES, 1)], "adjust": { "kind": "Append", "text": "mine" } });
+            world.call::<Json>("param/names/adjust", args).unwrap();
+        };
+        let error = world.task_with::<Report>(command, args.clone(), edit).unwrap_err();
+        assert_eq!(error.code, ErrorCode::Conflict, "{command}");
+        assert_eq!(world.names(RESOURCES)[1], "1:mine", "{command}");
+        assert!(world.undo() && !world.undo());
+        assert!(world.state() == start);
+        // Nothing else is in the way
+        assert!(world.task_with::<Report>(command, args, || {}).unwrap().changed > 0);
+        world.undo();
+    }
 }
 
 #[test]
@@ -921,6 +993,78 @@ fn names_from_files() {
     assert!(report.notes[0].starts_with("Lines whose ID isn't that of the row in their place: 1."), "{report:?}");
 }
 
+/// Spreadsheets write quotes around every text, and lines with too many values where a name has none.
+#[test]
+fn names_from_a_csv_with_quotes() {
+    let world = World::sekiro();
+    let names = |text: &str| {
+        fs::write(world.out("names.csv"), text).unwrap();
+        let csv = json!({ "kind": "Csv", "file": world.out("names.csv") });
+        let report = import_names(&world, Some(RESOURCES), csv).unwrap();
+        let names = world.names(RESOURCES)[1..3].to_vec();
+        world.undo();
+        (names, report.notes)
+    };
+    let quoted = vec!["1:Wolf".to_owned(), "2:Two \"b\"".to_owned()];
+    for delimiter in [',', ' ', ';'] {
+        world.set(|settings| settings.param_editor.Param_Import_Delimiter = delimiter.to_string());
+        for mark in ["", "\u{feff}"] {
+            let text = format!("{mark}\"ID\",\"Name\"\r\n1,\"Wolf\"\r\n2,\"Two \"\"b\"\"\"\r\n");
+            assert_eq!(names(&text), (quoted.clone(), vec![]), "{delimiter:?}");
+        }
+    }
+    let (found, notes) = names("ID,Name\n1,Sword, big\n2,Axe,\n");
+    assert_eq!(found[1], "2:Axe");
+    assert_eq!(found[0], world.names(RESOURCES)[1]);
+    assert_eq!(notes, ["Lines that were left out because they aren't complete or valid: 1."]);
+}
+
+#[test]
+fn names_from_old_text_files() {
+    let world = World::sekiro();
+    let utf16 = "\u{feff}0 zero\r1 one\r2 two\r".encode_utf16().flat_map(u16::to_le_bytes).collect::<Vec<u8>>();
+    for text in ["\u{feff}0 zero\r\n1 one\r\n2 two", "0 zero\r1 one\r2 two\r", "0 zero\n1 one\r2\ttwo\r\n"] {
+        for bytes in [text.as_bytes(), &utf16] {
+            fs::write(world.out("ResourceItemParam.txt"), bytes).unwrap();
+            let text = json!({ "kind": "Text", "folder": world.out_folder() });
+            let report = import_names(&world, Some(RESOURCES), text).unwrap();
+            assert_eq!(world.names(RESOURCES)[..3], ["0:zero", "1:one", "2:two"], "{bytes:?}");
+            assert_eq!(report.notes, [""; 0], "{bytes:?}");
+            world.undo();
+        }
+    }
+}
+
+#[test]
+fn names_that_no_row_is_there_for() {
+    let world = World::sekiro();
+    let rows = world.names("BehaviorParam").len();
+    let notes = |kind: &str, file: &str, text: &str| {
+        fs::write(world.out(file), text).unwrap();
+        let from = match kind {
+            "Csv" => json!({ "kind": "Csv", "file": world.out(file) }),
+            kind => json!({ "kind": kind, "folder": world.out_folder() }),
+        };
+        let report = import_names(&world, Some("BehaviorParam"), from).unwrap();
+        assert!(report.changed > 0);
+        world.undo();
+        report.notes
+    };
+    let without = |count: usize| format!("Names that were left out because the param has no row for them: {count}.");
+    let missing = "IDs that the param doesn't have: 1.".to_owned();
+    let json = r#"{"Name":"BehaviorParam","Entries":[{"ID":5,"Entries":["a","b","","c"]},{"ID":999,"Entries":["x"]},{"ID":5,"Entries":["d"]}]}"#;
+    assert_eq!(notes("Json", "BehaviorParam.json", json), [missing.clone(), without(3)]);
+    let ids = world.names("BehaviorParam");
+    let ids = ids.iter().map(|row| row.split_once(':').unwrap().0.trim_start_matches('-'));
+    let mut lines: Vec<_> = ids.map(|id| format!("{id} name")).collect();
+    lines.extend(["7 more", "8", "", "9 most"].map(str::to_owned));
+    let found = notes("Text", "BehaviorParam.txt", &lines.join("\n"));
+    assert_eq!(found[0], without(2), "{rows} rows: {found:?}");
+    world.set(|settings| settings.param_editor.Param_Import_Delimiter = ",".to_owned());
+    assert_eq!(notes("Csv", "names.csv", "5,a\n5,b\n5,c\n999,x\n999,y\n"), [missing, without(2)]);
+    assert_eq!(notes("Csv", "names.csv", "5,a\n"), [""; 0]);
+}
+
 /// C# changes all rows with the ID, and breaks names with `;` or `:`.
 #[test]
 fn names_of_rows_are_edited() {
@@ -975,6 +1119,18 @@ fn names_of_rows_are_edited() {
     assert!(!world.call::<Json>("param/names/replace", args).unwrap().is_null());
     assert_eq!(world.names(RESOURCES)[5], "100:?;colon?");
     assert!(world.undo() && world.undo() && world.undo() && !world.undo());
+
+    // A name that is only shown, while it is typed, isn't the old one
+    let start = world.state();
+    let live = |project: &mut Project| {
+        let action = ed_param::data_transfer::adjust(project, &rows, &Adjust::Append { text: "typed".to_owned() })?;
+        project.live(HISTORY, Box::new(action.unwrap()))
+    };
+    world.edit(live).unwrap();
+    adjust(Json::Null, json!({ "kind": "Append", "text": "!" }));
+    assert_eq!(world.names(RESOURCES)[5], "100:semi;colon!");
+    assert!(world.undo() && !world.undo());
+    assert!(world.state() == start);
 }
 
 #[test]
@@ -1009,6 +1165,10 @@ fn names_from_aliases() {
     assert_eq!(call("SfxIdOnMap").unwrap().message, "Changed 1 names.");
     assert!(call("ItemID").unwrap_err().message.contains("aliases"));
     assert!(call("nothing").is_err());
+    // A row that was deleted while the dialog was open
+    let args = json!({ "view": 0, "rows": [u32::MAX], "field": "SfxIdOnMap", "append": true, "prefix": "" });
+    let report: Report = world.call("param/names/from-alias", args).unwrap();
+    assert_eq!((report.message.as_str(), report.changed), ("Changed 0 names.", 0));
 }
 
 #[test]
