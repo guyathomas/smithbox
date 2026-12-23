@@ -24,8 +24,9 @@ pub(crate) fn count(value: impl Into<i64>) -> Result<usize> {
 
 /// The number of values that several counts from a file make together.
 pub(crate) fn product(counts: &[i32]) -> Result<usize> {
-    let product = counts.iter().try_fold(1i32, |product, &n| product.checked_mul(n));
-    count(product.ok_or_else(|| Error::invalid_data(format!("The counts {counts:?} are too large.")))?)
+    let product = counts.iter().map(|&n| i128::from(n)).product::<i128>();
+    let small = i32::try_from(product);
+    count(small.map_err(|_| Error::invalid_data(format!("The counts {counts:?} are too large together: {product}")))?)
 }
 
 pub(crate) fn len32<T>(list: &[T]) -> Result<i32> {

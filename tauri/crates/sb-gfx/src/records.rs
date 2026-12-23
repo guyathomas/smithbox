@@ -256,6 +256,30 @@ pub enum FilterType {
     GradientBevel = 7,
 }
 
+impl FilterType {
+    /// How many bytes at the start of the data say how long it is.
+    fn count_bytes(self) -> usize {
+        match self {
+            Self::GradientGlow | Self::GradientBevel => 1,
+            Self::Convolution => 2,
+            _ => 0,
+        }
+    }
+
+    /// The size of the data, which has to have at least its first [`Self::count_bytes`].
+    fn size(self, data: &[u8]) -> usize {
+        match self {
+            Self::DropShadow => 23,
+            Self::Blur => 9,
+            Self::Glow => 15,
+            Self::Bevel => 27,
+            Self::ColorMatrix => 80,
+            Self::GradientGlow | Self::GradientBevel => 1 + usize::from(data[0]) * 5 + 19,
+            Self::Convolution => 2 + 8 + 4 * usize::from(data[0]) * usize::from(data[1]) + 5,
+        }
+    }
+}
+
 impl TryFrom<u8> for FilterType {
     type Error = Error;
 
@@ -285,30 +309,20 @@ pub struct Filter {
 impl Filter {
     pub(crate) fn read(r: &mut SwfReader) -> Result<Self> {
         let r#type = FilterType::try_from(r.u8()?)?;
-        let mut data = Vec::new();
-        let size = match r#type {
-            FilterType::DropShadow => 23,
-            FilterType::Blur => 9,
-            FilterType::Glow => 15,
-            FilterType::Bevel => 27,
-            FilterType::ColorMatrix => 80,
-            FilterType::GradientGlow | FilterType::GradientBevel => {
-                let colors = r.u8()?;
-                data.push(colors);
-                usize::from(colors) * 5 + 19
-            }
-            FilterType::Convolution => {
-                let (x, y) = (r.u8()?, r.u8()?);
-                data.extend([x, y]);
-                8 + 4 * usize::from(x) * usize::from(y) + 5
-            }
-        };
+        let mut data = r.bytes(r#type.count_bytes())?.to_vec();
+        let size = r#type.size(&data) - data.len();
         data.extend_from_slice(r.bytes(size)?);
         Ok(Self { r#type, data })
     }
 
-    pub(crate) fn write(&self, w: &mut SwfWriter) {
+    pub(crate) fn write(&self, w: &mut SwfWriter) -> Result<()> {
+        // C# writes any data, and with it a tag that can't be read
+        if self.data.len() < self.r#type.count_bytes() || self.data.len() != self.r#type.size(&self.data) {
+            let length = self.data.len();
+            return Err(Error::invalid_operation(format!("{length} bytes don't make a {:?} filter.", self.r#type)));
+        }
         w.u8(self.r#type as u8);
         w.bytes(&self.data);
+        Ok(())
     }
 }

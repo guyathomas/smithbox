@@ -189,6 +189,9 @@ impl SoulsFile for Tri {
         if self.extension_flags & HAS_UVS != 0 {
             if self.uv_triangles.is_none() {
                 check_length("Per-vertex UVs", vertex_count, &self.uvs)?;
+            } else if self.uvs.is_empty() {
+                // C# writes this, but a count of 0 means that every vertex has one
+                return Err(Error::invalid_operation("The mesh has UV faces, but no UVs for them."));
             }
             for &uv in &self.uvs {
                 bw.write_vector2(uv);

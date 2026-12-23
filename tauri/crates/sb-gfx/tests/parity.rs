@@ -21,7 +21,7 @@ fn movie_names() -> Vec<String> {
     names
 }
 
-/// Lists the differences between two JSON values. Floats are compared as C# has them, with 32 bits.
+/// Lists the differences between two JSON values. Floats are compared by their bits, with the 32 that C# has.
 fn compare(expected: &Value, actual: &Value, path: &str, differences: &mut Vec<String>) {
     match (expected, actual) {
         (Value::Object(expected), Value::Object(actual)) if expected.len() == actual.len() => {
@@ -38,7 +38,7 @@ fn compare(expected: &Value, actual: &Value, path: &str, differences: &mut Vec<S
             }
         }
         (Value::Number(a), Value::Number(b)) if a.is_f64() || b.is_f64() => {
-            if a.as_f64().map(|v| v as f32) != b.as_f64().map(|v| v as f32) {
+            if a.as_f64().map(|v| (v as f32).to_bits()) != b.as_f64().map(|v| (v as f32).to_bits()) {
                 differences.push(format!("{path}: {a} in C#, {b} here"));
             }
         }
@@ -231,4 +231,30 @@ fn set_bytes_match() {
         }
     }
     assert!(cases.len() > 200);
+}
+
+#[test]
+fn large_movies_compress_the_same() {
+    let data = fixture("large.cfx");
+    let mut movie = Gfx::from_bytes(&data).unwrap();
+    assert_bytes("large.cfx", &data, &movie.to_bytes().unwrap());
+    movie.signature = "GFX".into();
+    assert!(movie.to_bytes().unwrap().len() > 300_000);
+}
+
+#[test]
+fn sizes_of_a_movie_match() {
+    let expected: Vec<bool> = serde_json::from_slice(&fixture("matches.json")).unwrap();
+    let mut data = b"GFX\x0B".to_vec();
+    data.resize(expected.len(), 0);
+    let actual: Vec<_> = (0..expected.len()).map(|length| Gfx::is(&data[..length])).collect();
+    assert_eq!(actual, expected);
+}
+
+/// C# has the same in `ToMatrix3x2`: terms that aren't stored don't count.
+#[test]
+fn unstored_terms_are_the_identity() {
+    let matrix =
+        Matrix { scale_x: 5, scale_y: 6, rotate_skew0: 7, rotate_skew1: 8, translate_x: 20, ..Matrix::default() };
+    assert_eq!(matrix.to_matrix3x2(), [1.0, 0.0, 0.0, 1.0, 1.0, 0.0]);
 }

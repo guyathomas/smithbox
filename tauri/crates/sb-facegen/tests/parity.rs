@@ -18,7 +18,7 @@ fn fixture(name: &str) -> Vec<u8> {
     std::fs::read(path(name)).unwrap_or_else(|e| panic!("{name}: {e}"))
 }
 
-/// Lists the differences between two JSON values. Floats are compared as C# has them, with 32 bits.
+/// Lists the differences between two JSON values. Floats are compared by their bits, with the 32 that C# has.
 fn compare(expected: &Value, actual: &Value, path: &str, differences: &mut Vec<String>) {
     match (expected, actual) {
         (Value::Object(expected), Value::Object(actual)) if expected.len() == actual.len() => {
@@ -35,7 +35,7 @@ fn compare(expected: &Value, actual: &Value, path: &str, differences: &mut Vec<S
             }
         }
         (Value::Number(a), Value::Number(b)) if a.is_f64() || b.is_f64() => {
-            if a.as_f64().map(|v| v as f32) != b.as_f64().map(|v| v as f32) {
+            if a.as_f64().map(|v| (v as f32).to_bits()) != b.as_f64().map(|v| (v as f32).to_bits()) {
                 differences.push(format!("{path}: {a} in C#, {b} here"));
             }
         }
@@ -215,10 +215,46 @@ fn lists_of_the_wrong_size_fail() {
     assert_unwritable("tri/full_vertex_le.bin", |tri: &mut Tri| tri.stat_morph_vertex_count -= 1);
     assert_unwritable("tri/full_face_le.bin", |tri: &mut Tri| tri.triangles.push([0; 3]));
     assert_unwritable("tri/full_face_le.bin", |tri: &mut Tri| tri.uv_quads = None);
+    assert_unwritable("tri/full_face_le.bin", |tri: &mut Tri| tri.uvs.clear());
     assert_unwritable("tri/morphs_le.bin", |tri: &mut Tri| tri.difference_morphs[0].deltas.clear());
     assert_unwritable("f2tr/4_full_le.bin", |f2tr: &mut F2tr| f2tr.entries[1].indices.push(0));
     assert_unwritable("f2tr/1_full_le.bin", |f2tr: &mut F2tr| f2tr.entries[0].indices = vec![0; 0x8000]);
     assert_unwritable("f2tr/1_full_le.bin", |f2tr: &mut F2tr| f2tr.entries = vec![Entry::default(); 0x8000]);
     let group = Group { points: vec![Point::default(); 0x8000], ..Group::default() };
     assert_unwritable("f2tr/4_full_le.bin", |f2tr: &mut F2tr| f2tr.groups.push(group.clone()));
+}
+
+#[test]
+fn sizes_of_a_file_match() {
+    fn check<T: SoulsFile>(expected: &Value, start: &str) {
+        let expected: Vec<bool> = serde_json::from_value(expected.clone()).unwrap();
+        let mut data = start.as_bytes().to_vec();
+        data.resize(expected.len(), 0);
+        let actual: Vec<_> = (0..expected.len()).map(|length| T::is(&data[..length])).collect();
+        assert_eq!(actual, expected, "{start}");
+    }
+    let expected: Value = serde_json::from_slice(&fixture("matches.json")).unwrap();
+    check::<Egm>(&expected["egm"], "FREGM002");
+    check::<Egt>(&expected["egt"], "FREGT003");
+    check::<Ctl>(&expected["ctl"], "FRCTL001");
+    check::<Tri>(&expected["tri"], "FRTRI003");
+    check::<F2tr>(&expected["f2tr"], "F2TR");
+}
+
+/// As in C#, a weight of 0 doesn't touch the positions, which would turn -0 into 0.
+#[test]
+fn modes_without_weight_change_nothing() {
+    let egm = Egm::from_bytes(&fixture("egm/full_le.bin")).unwrap();
+    let mut positions = [Vector3::new(-0.0, -0.0, -0.0)];
+    egm.apply(&mut positions, &[0.0; 5], &[0.0; 3]);
+    assert_eq!(bits(&positions), [1 << 31; 3]);
+}
+
+/// C# cuts the count to its lower half, and would lose the indices when it is saved.
+#[test]
+fn f2tr_counts_beyond_32_bits_fail() {
+    let mut data = fixture("f2tr/4_entries_le.bin");
+    F2tr::from_bytes(&data).unwrap();
+    data[0x18 + 36] = 1;
+    assert!(F2tr::from_bytes(&data).unwrap_err().to_string().contains("outside the data"));
 }

@@ -185,7 +185,7 @@ impl Tag {
             TagBody::DefineEditText(tag) => tag.write()?,
             TagBody::DefineShape(tag) => tag.write(self.code)?,
             TagBody::DefineExternalImage2(tag) => tag.write()?,
-            TagBody::FrameLabel(tag) => tag.write(),
+            TagBody::FrameLabel(tag) => tag.write()?,
         }))
     }
 
@@ -443,7 +443,7 @@ impl PlaceObject {
         }
         w.u16(self.depth);
         if let Some(name) = self.class_name.as_ref().filter(|_| is_3) {
-            w.string(name);
+            w.string(name)?;
         }
         if let Some(id) = self.character_id {
             w.u16(id);
@@ -458,7 +458,7 @@ impl PlaceObject {
             w.u16(ratio);
         }
         if let Some(name) = &self.name {
-            w.string(name);
+            w.string(name)?;
         }
         if let Some(depth) = self.clip_depth {
             w.u16(depth);
@@ -467,7 +467,7 @@ impl PlaceObject {
             if let Some(filters) = &self.filters {
                 let count = u8::try_from(filters.len());
                 w.u8(count.map_err(|_| Error::invalid_operation("An instance can't have more than 255 filters."))?);
-                filters.iter().for_each(|filter| filter.write(&mut w));
+                filters.iter().try_for_each(|filter| filter.write(&mut w))?;
             }
             for value in [self.blend_mode, self.bitmap_cache, self.visible].into_iter().flatten() {
                 w.u8(value);
@@ -683,7 +683,7 @@ impl DefineEditText {
             w.u16(id);
         }
         if let Some(class) = &self.font_class {
-            w.string(class);
+            w.string(class)?;
         }
         if self.has_font() {
             w.u16(self.font_height);
@@ -701,9 +701,9 @@ impl DefineEditText {
             w.u16(layout.indent);
             w.i16(layout.leading);
         }
-        w.string(&self.variable_name);
+        w.string(&self.variable_name)?;
         if let Some(text) = &self.initial_text {
-            w.string(text);
+            w.string(text)?;
         }
         Ok(w.finish())
     }
@@ -806,10 +806,10 @@ impl FrameLabel {
         Ok(Self { name: r.string()?, extra: r.rest().to_vec() })
     }
 
-    fn write(&self) -> Vec<u8> {
+    fn write(&self) -> Result<Vec<u8>> {
         let mut w = SwfWriter::default();
-        w.string(&self.name);
+        w.string(&self.name)?;
         w.bytes(&self.extra);
-        w.finish()
+        Ok(w.finish())
     }
 }
