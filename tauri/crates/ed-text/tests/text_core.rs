@@ -685,8 +685,11 @@ fn template_lines(assets: &TextAssets) -> Vec<String> {
 }
 
 fn english_words() -> Arc<Localization> {
-    let shared = Shared::default();
-    sb_settings::load_from(&shared, &std::env::temp_dir().join(format!("text-core-none-{}", std::process::id())));
+    static NEXT: AtomicU32 = AtomicU32::new(0);
+    let name = format!("text-core-words-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
+    let (shared, folder) = (Shared::default(), std::env::temp_dir().join(name));
+    sb_settings::load_from(&shared, &folder);
+    let _ = fs::remove_dir_all(folder);
     shared.get::<Localization>()
 }
 
