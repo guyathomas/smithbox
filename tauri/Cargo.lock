@@ -3617,6 +3617,7 @@ name = "sb-lua"
 version = "3.0.0"
 dependencies = [
  "sb-io",
+ "sb-params",
  "sb-scripts",
  "serde_json",
  "thiserror 2.0.23",

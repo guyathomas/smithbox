@@ -1,0 +1,644 @@
+[
+  {
+    "Name": "battle_activate",
+    "Text": "REGISTER_GOAL(GOAL_WoodenSentry100000_Battle, \"WoodenSentry100000Battle\")\nlocal GuardTime = 2.5\n\nfunction WoodenSentry100000Battle_Activate(ai, goal)\n    local actPerArr = {}\n    local actFuncArr = {}\n    local defFuncParamTbl = {}\n    Common_Clear_Param(actPerArr, actFuncArr, defFuncParamTbl)\n    local hprate = ai:GetHpRate(TARGET_SELF)\n    local fate = ai:GetRandam_Int(1, 100)\n    local distToEne = ai:GetDist(TARGET_ENE_0)\n    if distToEne >= 12 then\n        actPerArr[1] = 0\n        actPerArr[2] = 30\n        actPerArr[3] = 70\n    elseif distToEne >= 6.5 then\n        actPerArr[1] = 20\n        actPerArr[2] = 50\n        actPerArr[3] = 30\n    elseif distToEne >= 3 and hprate <= 0.5 then\n        actPerArr[1] = 60\n        actPerArr[2] = 40\n        actPerArr[3] = 0\n    else\n        actPerArr[1] = 100\n        actPerArr[2] = 0\n        actPerArr[3] = 0\n    end\n    if ai:IsInsideTarget(TARGET_ENE_0, AI_DIR_TYPE_B, 180) then\n        actPerArr[1] = actPerArr[1] * 0.5\n    end\n    actFuncArr[1] = REGIST_FUNC(ai, goal, WoodenSentry100000_Act01)\n    actFuncArr[2] = REGIST_FUNC(ai, goal, WoodenSentry100000_Act02)\n    actFuncArr[3] = REGIST_FUNC(ai, goal, WoodenSentry100000_Act03, GuardTime)\n    local actAfterFunc = REGIST_FUNC(ai, goal, WoodenSentry100000_ActAfter_AdjustSpace)\n    Common_Battle_Activate(ai, goal, actPerArr, actFuncArr, actAfterFunc, defFuncParamTbl)\n    \nend\n\nfunction WoodenSentry100000_Act01(ai, goal, paramTbl)\n    local approachDist = 3.2\n    local fate = ai:GetRandam_Int(1, 100)\n    if fate <= 30 or ai:GetNumber(0) == 1 then\n        goal:AddSubGoal(GOAL_COMMON_ComboAttackTunableSpin, 10, 3000, TARGET_ENE_0, approachDist, 1.5, 90)\n        goal:AddSubGoal(GOAL_COMMON_ComboFinal, 10, 3001, TARGET_ENE_0, approachDist, 0)\n    else\n        goal:AddSubGoal(GOAL_COMMON_AttackTunableSpin, 10, 3002, TARGET_ENE_0, approachDist, 1.5, 90)\n    end\n    GetWellSpace_Odds = 0\n    return GetWellSpace_Odds\n    \nend\n\nfunction WoodenSentry100000Battle_Update(ai, goal)\n    return GOAL_RESULT_Continue\n    \nend\n\nfunction WoodenSentry100000Battle_Terminate(ai, goal)\n    \nend\n\nfunction WoodenSentry100000Battle_Interupt(ai, goal)\n    if ai:IsLadderAct(TARGET_SELF) then\n        return false\n    end\n    if ai:IsInterupt(INTERUPT_Damaged) then\n        local combDist = 3.5\n        if ai:GetDist(TARGET_ENE_0) < combDist and ai:GetRandam_Int(1, 100) <= 40 then\n            goal:ClearSubGoal()\n            goal:AddSubGoal(GOAL_COMMON_SpinStep, 5, 701, TARGET_ENE_0, 0, AI_DIR_TYPE_B, 4)\n            return true\n        end\n    end\n    return false\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "2a5d3ec8 53563f58 bc6f3702 26b4fa47 acca6668 ee420efb 66717761 52e5391f 7268f465 ecdca2cf 6e128441 60a0b63e 9efc0ded 6f0b5b92 502dff44 ac9fe604 10cc00d5 cfb1dd6f 83e6abb1 9d1745cb 52a59e59 3871bb62 12770136 edd3a390 8ca97014 d61713bd 02611ba9 191d1f1d 56e23315 356a9bc6 52232ced 8eab5179 f993c921"
+  },
+  {
+    "Name": "branches",
+    "Text": "function Branches(ai, d)\n    local r = 0\n    if d > 1 then\n        r = 1\n    else\n        r = 2\n    end\n    local f1_local0 = nil\n    if d > 2 then\n        f1_local0 = \"far\"\n    elseif d > 1 then\n        f1_local0 = \"mid\"\n    end\n    if d == 0 then\n        return f1_local0\n    end\n    if d == 5 then\n        if r == 1 then\n            return 1\n        else\n            return 2\n        end\n    end\n    if r == 2 then\n        if f1_local0 then\n            ai:Act(f1_local0)\n        else\n            ai:Act(\"none\")\n        end\n    end\n    ai:Act(r)\n    return r, f1_local0\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "142e00e1 7bb20c71 46e783a3 d1f18dca e9ddaa36 54fdc061 e535a35d cf488f42 beb9d55c ba852132 e3ac0028 38691409 23b7120a e185594c 62ae838e 0af8f2ce 27ee2ad5 39c5b337 154ae9c9 3c151c5b d4c8e651 4c95fa7c aaedb138 21098542 5bf98f94 83d4d6b7 a04df022 eb62eb09 43866e97 481591d6 c59426f3 659ff2b3 b122191b"
+  },
+  {
+    "Name": "calls",
+    "Text": "function Calls(ai)\n    ai:A()\n    ai.b.c:D(1, \"x\", nil, true, false)\n    ai[1][2].x(ai.y(ai.z()))\n    f(g())\n    f(1, g())\n    f(g())\n    local a, b, c = g()\n    local f1_local0 = 1\n    local d = g()\n    local f1_local1 = b\n    b = a\n    a = f1_local1\n    f1_local1 = g()\n    local f1_local2 = 1\n    c = nil\n    b = f1_local2\n    a = f1_local1\n    f1_local1, f1_local2 = h(1, 2)\n    ai.y = f1_local2\n    ai.x = f1_local1\n    f1_local1 = c\n    b = ai[b]\n    ai[a] = f1_local1\n    return f(a, b), g()\n    \nend\n\nfunction Tail(ai)\n    return ai:Next(f(1))\n    \nend\n\nfunction Many()\n    return 1, 2, 3\n    \nend\n\nfunction One()\n    local f4_local0 = g()\n    return f4_local0\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "f13d8a4f 9623763f b6ca404e c53dc0b9 ec30dd0f 2bc6c6c5 33249076 6458a023 de708e2d c6d282f3 0de38ee1 82d36602 b3ceb305 6ac29cff 5f963e91 933e7842 78e90e01 baf92277 3f016ab5 b46ca8c7 e0f4f808 132551f2 19da56ec 2273f68b b784a8fd 0094c9ac 4a54dab8 b1f5d056 91a7a313 16ca5c6a b09a86cb 2ee910ba 453cc211 0c5bbd8c eda0519b 9d7f081b 29e83b83"
+  },
+  {
+    "Name": "calls_only",
+    "Text": "function Calls(ai, t)\n    ai:A()\n    ai.b.c:D(1, \"x\", nil, true, false)\n    ai[1][2].x(ai.y(ai.z()))\n    f(g())\n    f(1, g())\n    f(g())\n    local a, b, c = g()\n    local f1_local0 = 1\n    local d = g()\n    local f1_local1 = b\n    b = a\n    a = f1_local1\n    local f1_local1, f1_local2 = h(1, 2)\n    ai.y = f1_local2\n    ai.x = f1_local1\n    f1_local1 = c\n    b = t[b]\n    t[a] = f1_local1\n    f1_local1 = t[a]\n    f1_local2 = f1_local0\n    t.c = d\n    f1_local1[b] = f1_local2\n    return f(a, b), g()\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "36291e33 c0879ae3 a8dfebc6 1cbab9a1 14f6fefe 7ce42211 a5f6b753 5751c240 e657323a 388aec70 73aea35e c694e7fd c3b08762 64a5dcdc 6638a796 f45a1939 9c6a97e2 e55a1868 17cc164e edfce4b8 67d0b7ef 3feabf29 fecf0f1b 5d42aa34 21bf0db6 0a6159db 16414adf 9a250ab5 0e0bcc1c f775d421 19163c4a 0db2bebe 5b385a79 7e9fe470 8265e80f de3d91aa 23369e72"
+  },
+  {
+    "Name": "closures",
+    "Text": "-- Warning: SSA live range interference detected in function 0 (REG3_5 overlaps with REG3_2). Results are probably wrong.\n-- Warning: SSA live range interference detected in function 0 (REG3_5 overlaps with REG3_1). Results are probably wrong.\n-- Warning: SSA live range interference detected in function 0 (REG3_5 overlaps with REG3_4). Results are probably wrong.\n",
+    "Error": null,
+    "IrHashes": "288e32dd 22e2cbad 9430ba0e b21359ff da8cb4e2 b9149816 6f790b69 4e33a4db 2b3778b1 880d61cb 84851b15 676ab8fc f11d5ac1 c7240f7f b4ea4dd5 14000795 74fad80a c930f5f0 4db7fbae 014a97b4 9b843156 e401362f 6631f99b b9927c21 674b0ea3 dd544dda 65e470bb fabd9694 8540f111 99012bd4 e97ea8b3 ab85a2d8 61b638e0"
+  },
+  {
+    "Name": "constants",
+    "Text": "function Constants(t)\n    t.k1 = 1.5\n    t.k2 = 2.5\n    t.k3 = 3.5\n    t.k4 = 4.5\n    t.k5 = 5.5\n    t.k6 = 6.5\n    t.k7 = 7.5\n    t.k8 = 8.5\n    t.k9 = 9.5\n    t.k10 = 10.5\n    t.k11 = 11.5\n    t.k12 = 12.5\n    t.k13 = 13.5\n    t.k14 = 14.5\n    t.k15 = 15.5\n    t.k16 = 16.5\n    t.k17 = 17.5\n    t.k18 = 18.5\n    t.k19 = 19.5\n    t.k20 = 20.5\n    t.k21 = 21.5\n    t.k22 = 22.5\n    t.k23 = 23.5\n    t.k24 = 24.5\n    t.k25 = 25.5\n    t.k26 = 26.5\n    t.k27 = 27.5\n    t.k28 = 28.5\n    t.k29 = 29.5\n    t.k30 = 30.5\n    t.k31 = 31.5\n    t.k32 = 32.5\n    t.k33 = 33.5\n    t.k34 = 34.5\n    t.k35 = 35.5\n    t.k36 = 36.5\n    t.k37 = 37.5\n    t.k38 = 38.5\n    t.k39 = 39.5\n    t.k40 = 40.5\n    t.k41 = 41.5\n    t.k42 = 42.5\n    t.k43 = 43.5\n    t.k44 = 44.5\n    t.k45 = 45.5\n    t.k46 = 46.5\n    t.k47 = 47.5\n    t.k48 = 48.5\n    t.k49 = 49.5\n    t.k50 = 50.5\n    t.k51 = 51.5\n    t.k52 = 52.5\n    t.k53 = 53.5\n    t.k54 = 54.5\n    t.k55 = 55.5\n    t.k56 = 56.5\n    t.k57 = 57.5\n    t.k58 = 58.5\n    t.k59 = 59.5\n    t.k60 = 60.5\n    t.k61 = 61.5\n    t.k62 = 62.5\n    t.k63 = 63.5\n    t.k64 = 64.5\n    t.k65 = 65.5\n    t.k66 = 66.5\n    t.k67 = 67.5\n    t.k68 = 68.5\n    t.k69 = 69.5\n    t.k70 = 70.5\n    t.k71 = 71.5\n    t.k72 = 72.5\n    t.k73 = 73.5\n    t.k74 = 74.5\n    t.k75 = 75.5\n    t.k76 = 76.5\n    t.k77 = 77.5\n    t.k78 = 78.5\n    t.k79 = 79.5\n    t.k80 = 80.5\n    t.k81 = 81.5\n    t.k82 = 82.5\n    t.k83 = 83.5\n    t.k84 = 84.5\n    t.k85 = 85.5\n    t.k86 = 86.5\n    t.k87 = 87.5\n    t.k88 = 88.5\n    t.k89 = 89.5\n    t.k90 = 90.5\n    t.k91 = 91.5\n    t.k92 = 92.5\n    t.k93 = 93.5\n    t.k94 = 94.5\n    t.k95 = 95.5\n    t.k96 = 96.5\n    t.k97 = 97.5\n    t.k98 = 98.5\n    t.k99 = 99.5\n    t.k100 = 100.5\n    t.k101 = 101.5\n    t.k102 = 102.5\n    t.k103 = 103.5\n    t.k104 = 104.5\n    t.k105 = 105.5\n    t.k106 = 106.5\n    t.k107 = 107.5\n    t.k108 = 108.5\n    t.k109 = 109.5\n    t.k110 = 110.5\n    t.k111 = 111.5\n    t.k112 = 112.5\n    t.k113 = 113.5\n    t.k114 = 114.5\n    t.k115 = 115.5\n    t.k116 = 116.5\n    t.k117 = 117.5\n    t.k118 = 118.5\n    t.k119 = 119.5\n    t.k120 = 120.5\n    t.k121 = 121.5\n    t.k122 = 122.5\n    t.k123 = 123.5\n    t.k124 = 124.5\n    t.k125 = 125.5\n    t.k126 = 126.5\n    t.k127 = 127.5\n    t.k128 = 128.5\n    t.k129 = 129.5\n    t.k130 = 130.5\n    t.last = t.k1 + 7777\n    if t.x == \"over\" then\n        t.y = \"n\"\n    end\n    return t.last < 8888\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "1ceaaa94 2e434504 a13088b9 ee68e17a 57debe7f 3176c682 87c2175a 95965427 379bcfc2 172e71b0 0f8dd146 287f1c00 efafe263 28179a39 53abe200 5304a4fb 7d599506 f2d997d0 d531aeaa 3fb50d40 41659d45 4206cd8b e4f95779 879bd7b4 492442f2 c8f581b9 b328cd15 399a117f a453261c 868f2d7b 53245cdf da540e24 52d13feb 5da28d9a f5ef2ae9 005bbd64 68dca01c"
+  },
+  {
+    "Name": "dead_code",
+    "Text": "function Dead(a)\n    do\n        return a\n    end\n    a = a + 1\n    return a\n    \nend\n\nfunction Both(a)\n    if a then\n        return 1\n    else\n        return 2\n    end\n    \nend\n\nfunction LoopReturn(a)\n    -- Warning: Function 3 using already code-generated block basicblock_4\n    -- Warning: block_2 in function 3 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "bc4086f7 a5bd4487 c5948ebe ad2bd773 6a0e2e44 a7d39ea1 bb4f259c 5267bf99 875d228f 31a856c9 a3037393 400266ce 0bbddb13 f9b8e209 a32a965f 043fe79f 93327342 847d1fd0 a3b0738e 8349ee2c 36c82bb6 5860e479 3ba85989 ffe8da93 243e794f d7720198 60394cee 67989425 6caf066c c31edfa9 57cc432e 90ce3e7b f9121363"
+  },
+  {
+    "Name": "empty_blocks",
+    "Text": "function Empty(ai)\n    if ai:A() then\n    end\n    if ai:B() then\n    else\n        ai:Do(1)\n    end\n    if ai:C() then\n        ai:Do(2)\n    else\n    end\n    if ai:D() then\n    elseif ai:E() then\n        ai:Do(3)\n    else\n    end\n    if ai:F() and ai:G() then\n        ai:Do(4)\n        if false then\n        else\n        end\n    end\n    \nend\n\nfunction Nothing()\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "b38bf809 d717e899 517be7c0 c4afeee7 dbcad553 6fc7274a 469a7fe2 6c826d1b c6aead45 b07dcb4b 905a0c89 052795fc f97ef8eb fad31065 a222f057 a7d69497 00b454da 7cc12794 e9b9ab66 f038d840 e5863d8e d571d0d5 b6e89a29 4c6cba73 c444904e 79ad665d 8dae7d33 3604cf28 0773926b 0aab3566 3f4e332d 894be172 a2ec99ea"
+  },
+  {
+    "Name": "follow_circle",
+    "Text": null,
+    "Error": null,
+    "IrHashes": ""
+  },
+  {
+    "Name": "generic_for",
+    "Text": "function Each(tbl)\n    -- Warning: Function 1 using already code-generated block basicblock_15\n    -- Warning: block_13 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n    -- Warning: block_18 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n    -- Warning: block_17 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n    -- Warning: block_19 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "9ccadb95 fd259745 480ce9fb 4e18c868 7a77c607 c9714260 97216226 fbdd2b59 d51861a3 6e44bd39 3ae555a7 9292b288 bfe41955 18ed8d7f a827a591 5baa13d1 8608522c 4a94af76 ac501648 2d47d452 17201100 55de996f b03d0007 bb9b9b77 b4a71fc8 f81d6c7b 79cab52c b0cd4dac f499907d c23cf1dc 48a8d1d5 129f755f 2bb91437"
+  },
+  {
+    "Name": "interrupt",
+    "Text": "function Interrupt(ai, goal)\n    if ai:IsInterupt(INTERUPT_Shoot) and ai:GetDist(TARGET_ENE_0) > 5 then\n        local side = ai:GetRandam_Int(0, 1)\n        if side == 0 and ai:IsOnNearMesh(TARGET_SELF, AI_DIR_TYPE_L, 2, 3) then\n            goal:ClearSubGoal()\n            goal:AddSubGoal(GOAL_COMMON_SpinStep, 5, 702, TARGET_ENE_0, 0, AI_DIR_TYPE_L, 3)\n            return true\n        elseif side == 1 and ai:IsOnNearMesh(TARGET_SELF, AI_DIR_TYPE_R, 2, 3) then\n            goal:ClearSubGoal()\n            goal:AddSubGoal(GOAL_COMMON_SpinStep, 5, 703, TARGET_ENE_0, 0, AI_DIR_TYPE_R, 3)\n            return true\n        end\n    end\n    local sp = ai:GetSpecialEffectActivateInterruptType(0)\n    if sp == 5025 or sp == 5026 or sp == 5027 then\n        ai:SetTimer(0, 3 + ai:GetRandam_Float(0, 1.5))\n        ai:Replaning()\n        return true\n    end\n    return false\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "da452251 b02a0961 b1cdfa15 5dae2dea 81f65c6f b7014832 351470ca 8ba83de1 49d86449 c3e54f73 32a3db15 1e409661 189d8d40 c1b6cc4b db665919 92fc9559 3d436eea e0249580 a760eaa6 1f0107ec 87077fbe ae72ef7b 797ee9df 5abdb1d5 8def56f9 e7ad5246 94f5f175 c76c245c b00c7649 3bcf3342 2627f485 0db29638 ec267c00"
+  },
+  {
+    "Name": "locals",
+    "Text": "local f0_local0 = nil\nlocal f0_local1 = nil\nlocal f0_local2 = nil\nlocal f0_local3 = nil\nlocal f0_local4 = nil\nlocal e = 1\nlocal a = 2\nf0_local1 = a\nif f0_local1 then\n    local g = f0_local1\n    f0_local2 = g\nelse\n    local g = 5\n    f0_local2 = g + g\nend\nlocal a = f0_local2\nlocal h = a\nh = h + 1\nprint(a, f0_local1, f0_local2, f0_local3, f0_local4, e, h)\n\n",
+    "Error": null,
+    "IrHashes": "67ad797e 4298b44e ed48018e 7182330f 67078cb5 71fde8a4 5dac2f31 207f6c5e 958be38c ae7d5c2e d5b12300 df4229c3 64cf4afe 12bc050c 849c07a2 810a02e2 e8dbaddf 9e8d97bd 31433683 0ff91f51 956bf83b a5df77fc def65488 02923366 5c9d9a7c 57504a97 706db96a 7a75d582 4919a20e 8a0c5cd7 bd2ccdb8 9d6a1a51 6f3458b9"
+  },
+  {
+    "Name": "logic",
+    "Text": "function Check(ai, a, b, c)\n    if a and b then\n        ai:Act(1)\n    end\n    if a or b then\n        ai:Act(2)\n    end\n    if a and b or c then\n        ai:Act(3)\n    end\n    if a and (b or c) then\n        ai:Act(4)\n    end\n    if not (a or b == 1) or c <= 5 then\n        ai:Act(5)\n    else\n        ai:Act(6)\n    end\n    if (a == 1 or b == 2) and (b == 3 or c == 4) then\n        ai:Act(7)\n    end\n    if not (a and b) then\n        ai:Act(8)\n    end\n    if a == 1 and b == 2 and c == 3 and ai:IsReady() then\n        ai:Act(9)\n    end\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "7a1860f5 dfa59b05 d5576e39 2951bfb0 9ea6f2af 180dd002 9f800cc8 636b9f7d 2db526af 6067052d eb34cbbb e8cf4078 2e9571dd 129a0d50 ad6ad052 de257d12 c6c2f9bf 016fad09 1dd1c64b 5a23ca25 2f64f713 1559e8c0 3f4281b4 7759918e eabf9243 15a38630 3dbc2815 c2f8fc96 d6902937 458326f2 938ef62a f372bbef 01c64997"
+  },
+  {
+    "Name": "nested_loops",
+    "Text": "function Search(map, w, h)\n    -- Warning: Function 1 using already code-generated block basicblock_12\n    -- Warning: block_3 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "f61f0066 99129a96 bc62634d 6f3cc764 b7772031 44f959a8 8c71dd6e 21dd0851 fb201952 537b1935 0d5c818b 81c3728a 5b98e547 da41b219 564e9c9b 656f5fda eb2f1283 d02eb369 dbe82acf 66225d79 a80f5e78 8c54e78a 09995614 f0e09645 5177fe47 f09066d4 e0f1e013 e9f22068 6decf28e 80e678b7 bfce70b0 15d0f69d fcea1f5a 80991867 d2964228 cb54b8df ecaf6c77"
+  },
+  {
+    "Name": "numbers",
+    "Text": "N = {0, 1, -1, 0.5, -0.25, 3.14159265358979, 10000000000, 1000000000000000, 10000000000000000, 123456789012, 1E+100, 1E-05, 0.0001, 0.0001234, 2147483648, 4294967296, 1.7976931348623157E+308, 5E-324, 1 / 3, 0.1, 1E+20, Infinity, -Infinity}\nn = 2 ^ 53 + 1\nm = -2 ^ 2\no = -2 ^ 2\n\n",
+    "Error": null,
+    "IrHashes": "699efa92 de312082 e452f825 db479ec0 5dbe753e 784caeaf c842a38c c9046b2d 0ecc08ff b387c33d c35ad803 e029e23b 2d4bf1de 064a027c ac3ccf9a d02d2e3e 6e9cc36b 7562c171 63ce0987 a7189be1 94697f3c 097fa48e df0ef788 96c0f02d 37bac1af d5487848 ca5e4b0c 03c63aba 30a11475 69c392c6 81e74c37 dad214a4 e69ac95f 7eed4d1a ffee28c1 55ae0f9d 1c1e71b5"
+  },
+  {
+    "Name": "numeric_for",
+    "Text": "function Sum(tbl, n)\n    -- Warning: Function 1 using already code-generated block basicblock_15\nend\n\nfor f0_local0 = 1, 3, 1 do\n    print(f0_local0)\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "22527467 132ab3d7 11f8666e eda14c3d 47033503 7cd1ff52 8d4d5914 07066991 6a6f5b69 454d556b d52d9575 e840cd75 6d5e182a 966223bc f8a02ee6 dedfb426 8fa5b1a9 7d48b7eb 6c51cd35 49333ca7 b9c7676d 6881792c cfdc179f 1a4861fe cf179a9b 8099810a 89e8716f c4e572fd 3faf1ba4 cfd262b7 b55993b6 73cab339 75a96e41"
+  },
+  {
+    "Name": "operators",
+    "Text": "local f0_local0 = 1\nlocal f0_local1 = 2\nlocal a = 3\nx = f0_local0 + f0_local1 * a\nx = (f0_local0 + f0_local1) * a\nx = f0_local0 - (f0_local1 - a)\nx = f0_local0 - f0_local1 - a\nx = f0_local0 / f0_local1 / a\nx = f0_local0 / (f0_local1 / a)\nx = f0_local0 ^ (f0_local1 ^ a)\nx = f0_local0 ^ f0_local1 ^ a\nx = -f0_local0 ^ f0_local1\nx = -(f0_local0 + f0_local1)\nx = not (not f0_local0 ~= f0_local1)\nx = not (f0_local0 == f0_local1)\nx = f0_local0 .. f0_local1 .. a\nx = f0_local0 .. f0_local1 .. a\nx = f0_local0 .. f0_local1 + a .. \"s\"\nx = f0_local0 < f0_local1\nx = f0_local0 <= f0_local1\nx = f0_local1 < f0_local0\nx = f0_local1 <= f0_local0\nx = not (f0_local0 == f0_local1)\nx = 1 < f0_local0\nx = not (\"k\" ~= f0_local0)\nlocal f0_local2 = not (f0_local0 ~= nil)\nlocal e = not f0_local2\ny = {f0_local0 + 1, -f0_local1, not a, f0_local0 .. f0_local1}\n\n",
+    "Error": null,
+    "IrHashes": "4e59a855 df735265 a31bd75c 0926a347 460fa5d9 3c6d68d0 5c85c30b 034d17d2 b7387fa0 ed54da82 643e9e5c 348be7ff 38316af7 0b70a989 fb9f4dd5 6f14cd53 dd2a15c6 0cb4be94 e3ff6112 a5868a04 d1050361 c17f76e3 8a628fad 85f104c0 c135091a ced6ae6d 5b54cb31 c68c835f b118fb08 929fbe3b bcbee378 0201374e eb793d98 f6432a17 e79ff109 0082d93d 30520245"
+  },
+  {
+    "Name": "registers",
+    "Text": "function Registers()\n    local v1 = f(1)\n    local v2 = f(2)\n    local v3 = f(3)\n    local v4 = f(4)\n    local v5 = f(5)\n    local v6 = f(6)\n    local v7 = f(7)\n    local v8 = f(8)\n    local v9 = f(9)\n    local v10 = f(10)\n    local v11 = f(11)\n    local v12 = f(12)\n    local v13 = f(13)\n    local v14 = f(14)\n    local v15 = f(15)\n    local v16 = f(16)\n    local v17 = f(17)\n    local v18 = f(18)\n    local v19 = f(19)\n    local v20 = f(20)\n    local v21 = f(21)\n    local v22 = f(22)\n    local v23 = f(23)\n    local v24 = f(24)\n    local v25 = f(25)\n    local v26 = f(26)\n    local v27 = f(27)\n    local v28 = f(28)\n    local v29 = f(29)\n    local v30 = f(30)\n    local v31 = f(31)\n    local v32 = f(32)\n    local v33 = f(33)\n    local v34 = f(34)\n    local v35 = f(35)\n    local v36 = f(36)\n    local v37 = f(37)\n    local v38 = f(38)\n    local v39 = f(39)\n    local v40 = f(40)\n    local v41 = f(41)\n    local v42 = f(42)\n    local v43 = f(43)\n    local v44 = f(44)\n    local v45 = f(45)\n    local v46 = f(46)\n    local v47 = f(47)\n    local v48 = f(48)\n    local v49 = f(49)\n    local v50 = f(50)\n    local v51 = f(51)\n    local v52 = f(52)\n    local v53 = f(53)\n    local v54 = f(54)\n    local v55 = f(55)\n    local v56 = f(56)\n    local v57 = f(57)\n    local v58 = f(58)\n    local v59 = f(59)\n    local v60 = f(60)\n    v60 = v1 + v59\n    return v60, v30\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "0105157b 354b7eeb 050ff8e2 9a8d9ee9 18deeb22 84754681 bdd77f9a a8c769a5 a9f494eb e5f4c535 e2c8208f 4bd298bc 763d441f 8b7911c5 5bc39e4b a2ee8a8b 37acb220 c31357de 6ab7f07c d73312aa b3431774 4844eb95 d8913ee9 1f8fd3a7 9b9284c2 c390e723 84e13dd6 f925592d 65715d85 d2828c68 57292413 2b3bcc18 28019b40"
+  },
+  {
+    "Name": "repeat_until",
+    "Text": null,
+    "Error": null,
+    "IrHashes": ""
+  },
+  {
+    "Name": "tables",
+    "Text": "-- Warning: SSA live range interference detected in function 0 (REG0_7 overlaps with REG0_6). Results are probably wrong.\n-- Warning: SSA live range interference detected in function 0 (REG0_7 overlaps with REG0_5). Results are probably wrong.\n-- Warning: SSA live range interference detected in function 0 (REG0_7 overlaps with REG0_4). Results are probably wrong.\n-- Warning: SSA live range interference detected in function 0 (REG0_7 overlaps with REG0_3). Results are probably wrong.\n",
+    "Error": null,
+    "IrHashes": "cf78d86a d833cc9a 63137853 4cff5c80 ebc9f487 e1e64334 ebf388a4 7b35ebef 21aa2099 f0d9cbbf ee79f0f4 7134cd21 265536c9 ba70aa7b c673c485 a8f2c49f 1f11cb4c 910ff736 541374d8 b30e68c7 4963a170 0b01088a e4d11264 d22af1d6 22766eeb 9440ca0d 71c94d0f d2c932f9 b2f07e9c 4afb5282 23891ca8 742ed293 daeb6a45 5bb3dbfa 15b2a75e 3959e704 3bf874df cb476780 ca608edc 08af369a 992b61fd 8b3113e8 6eff6207 e7b02508 fe6d2000"
+  },
+  {
+    "Name": "text",
+    "Text": "Text = {name = \"譛ｨ縺ｮ逡ｪ蜈ｵ\", say = \"縲悟燕縺ｸ騾ｲ繧√\u0080阪→險\u0080縺｣縺・\", path = \"N:\\Script\\ai\\陦ｨ.lua\", lines = \"荳\u0080陦檎岼\n莠瑚｡檎岼\t邨ゅｏ繧・\", quote = \"\"蠑慕畑\" 縺ｨ '蠑慕畑'\", kana = \"・ｱ・ｲ・ｳ 繧ｽ 閭ｽ 繝ｼ\", zero = \"a\u0000b\", odd = \"・・\", empty = \"\"}\nprint(\"霍晞屬: \" .. Text.name .. \"縲・\" .. 12 .. \"m\")\nText.繧ｭ繝ｼ = \"蛟､\"\nText.two words = Text.end\nText._x1 = Text.1x\n\n",
+    "Error": null,
+    "IrHashes": "78620dd4 54845964 01847393 0b8e03ee 1455dc58 3321d721 148e6d12 a8fb791b 9429bfd1 1ab6184b 552742c0 8b3d590f 0cdaa894 28bed4e6 7a3e73f0 ef3181b0 dbcf1983 a8810ac5 8b05bf4f a1e7c9a1 d5508e57 0ec0b1f6 bec51ffa 28a8c12c 44a2cb09 bafd84b8 07e6741f 499732f2 408655e7 97c97e4c 3c71f2b5 db934331 cffdc2c9"
+  },
+  {
+    "Name": "too_hard_and",
+    "Text": "local f0_local0 = f\nlocal f0_local1 = x\nif f0_local1 then\n    f0_local1 = y\nend\nlocal a = f0_local0(f0_local1, 1)\nprint(a)\n\n",
+    "Error": null,
+    "IrHashes": "81775299 bd770169 93b93b89 bb483340 d93f0490 57f3ddc7 fe05f54e a5dcbff7 4964ae15 338b4ec7 42b65291 4b273a77 55e168c4 b55db53e 64aa7b58 7eb8e218 45bee9a3 84becd65 ef5559b7 60539249 e128a31f 250fd58e 8e176cfa 4acd2a7c d760eb69 56ab8b44 fa155834 0ef39800 1425155f cb1770b2 4761a785 73dae3d5 dc1fe46d"
+  },
+  {
+    "Name": "too_hard_repeat",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: build-ast\nFunction ID: 1\n\nIndex was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')",
+    "IrHashes": "3dfde699 396bc6c9 69481e8b b1b65c26 12a4f026 fceb9317 147fcaa4 9986b559 090e707f 2ede8769 92003183 a58801c5 fddf266c c4308594 ca83242e 0f3797ee fd5a6d69 a0cc56f3 73e4cd7d edcd98c7 3f042f35 51335e44 aa0a45f4 217fbb1a c5764d53 5746cc7e b33492d6 b8e9bc17 80d82028 44d6780b e000941e"
+  },
+  {
+    "Name": "upvalue_loop",
+    "Text": "function Handlers(list)\n    -- Warning: block_7 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n    -- Warning: block_11 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "cbc74093 fa0c3583 732d9b8f 3478646a 0a0961d3 b2905f56 181ff232 de13284c 3172db37 ce8f87dd 1979a2b3 21351145 f2bdbc32 ee40b268 d7553dde ef5dbc1e 9faa23b9 888f105f fbc10905 e6c22d2b ea91c20d c5901eb8 8f4bd74a 947279c0 2751b4ad adaf820c 7837bbfe f4bbba7a a90e44e3 da650966 6bad67fd eef2c780 2c63e148"
+  },
+  {
+    "Name": "values",
+    "Text": "function Pick(a, b)\n    if a then\n        local f1_local0 = a\n    else\n        local c = b\n    end\n    if not a then\n        local f1_local1 = a\n    else\n        local d = b\n    end\n    if a and b then\n        local f1_local2 = b\n    else\n        local e = 5\n    end\n    local f1_local3 = not (a ~= b)\n    if not (a < b) then\n        local f1_local4 = b\n        if false then\n            f1_local4 = false\n        end\n    else\n        local g = true\n    end\n    if f1_local0 then\n        f1_local3 = f1_local1\n    end\n    return f1_local0, f1_local1, f1_local2, f1_local3, f1_local4\n    \nend\n\nlocal f0_local0 = default\nif not f0_local0 then\n    f0_local0 = {}\nend\ndefault = f0_local0\nflag = not flag\n\n",
+    "Error": null,
+    "IrHashes": "9a27eec7 5f3169f7 8cd4f8b5 b83c0f26 5e93ac92 72cb5baf 6a03db91 a51ec182 4b5a5f70 53ad1eb2 e8dd584c a2150ae8 2a8d6bdf a8441f43 afe9f1f9 099be139 3d18e2d6 bac0b27c b8c66202 a5d997d8 4cdcf89a 4b3cae13 6432b4b7 6087ab65 dcc14457 04a7ff8a 41ffe4cf 7fbfa464 3d7354d5 4cf81e1e 341cee3b f83e2df4 45022bcc"
+  },
+  {
+    "Name": "while_loops",
+    "Text": "function Loops(ai, n)\n    -- Warning: Function 1 using already code-generated block basicblock_6\n    -- Warning: Function 1 using already code-generated block basicblock_10\n    -- Warning: Function 1 using already code-generated block basicblock_15\n    -- Warning: block_2 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n    -- Warning: block_7 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n    -- Warning: block_11 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\nend\n\nfunction Endless(ai)\n    -- Warning: Function 2 using already code-generated block basicblock_4\n    -- Warning: block_2 in function 2 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "27abf574 ec717544 edb9a0fc 6064396b 44735dec 333880f3 56357807 8dacdc2a 012baf38 849108fa 64a60f94 2025f771 31061a42 916c4696 5c1d57b0 04dffd70 976cb965 93298427 818b42b9 f707031b 38074c51 c431a006 d102340a 664116b6 c6fa5127 40cd1afc 80c67813 9b6ab382 18a1d81e 00a50b64 57972431 908029c3 99ce6c6b"
+  },
+  {
+    "Name": "random_99_00003",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: build-ast\nFunction ID: 0\n\nIndex was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')",
+    "IrHashes": "2fa12d3b cf18f5cb 66410874 75bd5175 7cac167e cdf9fd09 ee61d1ec e88f7e21 1e1ae30b e83d6411 152f102f aca874db ba333aac 511ba4f2 6c01f8b0 ef6bb4aa a4b31e79 2e6f333f dafd039d db64320f 4ff43db0 4815959a 601a7f64 674c2ad3 352756d5 2aeae7a4 ddd8d9cd 46291a9b 3c9449c2 5c6cda27 f8639b31 1d755d37 a1b79975 cd9707a8 9531844b"
+  },
+  {
+    "Name": "stripped_99_00003",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: build-ast\nFunction ID: 0\n\nIndex was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')",
+    "IrHashes": "2fa12d3b cf18f5cb 66410874 75bd5175 7cac167e cdf9fd09 ee61d1ec e88f7e21 1e1ae30b e83d6411 152f102f aca874db ba333aac 511ba4f2 6c01f8b0 ef6bb4aa a4b31e79 2e6f333f dafd039d db64320f 4ff43db0 4815959a 601a7f64 674c2ad3 352756d5 2aeae7a4 ddd8d9cd 46291a9b 3c9449c2 5c6cda27 eedb6845 fed1464f cf3154f0 bac4c871 c203ac96"
+  },
+  {
+    "Name": "stripped_99_00006",
+    "Text": "-- Warning: Function 0 using already code-generated block basicblock_38\n-- Warning: Function 0 using already code-generated block basicblock_34\n-- Warning: Function 0 using already code-generated block basicblock_21\n-- Warning: Function 0 using already code-generated block basicblock_28\n-- Warning: block_13 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n-- Warning: block_14 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n-- Warning: block_22 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n-- Warning: block_29 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "001cb266 04ac6a56 3ead51b4 e4385381 5587f60c 01535f90 e9e1ebc4 341ce5a9 294ee304 00b4bb1a feee5108 65357847 41f78094 4b007681 ed8c0a93 295228ba 646d5f89 4df7eb3a fd5f83f4 d29556ca 9383bde1 14113667 6e7abcb5 9649c43e 7069628c 2eb8eef5 c90edabb 2bcac551 d6ca4bb7 7bbeed5c ca5bd0d2 40838d8f 6c5200d0 941455c5 7099618a 384db279 c4193861"
+  },
+  {
+    "Name": "random_99_00007",
+    "Text": "ai.floor(f(11)(5), false)\n\nai[function ()\n    -- Warning: Function 1 using already code-generated block basicblock_6\n    -- Warning: Function 1 using already code-generated block basicblock_5\n    -- Warning: block_2 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n    -- Warning: block_3 in function 1 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\nend].y:x(ai:Next(), not TARGET_SELF, ai(\"\u0000\", 1000000000000000), print * (ai.Next:Act01() - \"\"q\"\"))\n\nif (not (ai:name() or not ai) or ai ~= ai() + ai[Common](_ERRORMESSAGE, K398, Flag, AI)) and K283 then\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "c68ea4b1 1654bd01 7acbb8e4 34a3eb01 5edb5cd5 61f38eff 728f3f40 5c746b7f c45016f0 619115b6 563bbee4 9c20d99c fb205095 7b324245 eee0339b 939b4874 7e4e85c9 309c2913 1c0f01ad 191cb95e afc249d3 2b1cc6fd c874812f ee3b1eef fe9d6d42 58773d2c 41ca209e 550ab70a d8d6eb04 0922e56f 6b1e6809 03f9fff7 a035d9b3 c003c104 6c7f3d6c c945a4a6 be71a2ce 36d4907b 7e841d30 b4ded544 50607b7c"
+  },
+  {
+    "Name": "random_99_00014",
+    "Text": "-- Warning: Function 0 using already code-generated block basicblock_12\n-- Warning: block_3 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "552236ef 0ded9d7f 0584269e c3ec4841 0caf61f1 840e00f8 49d5426c d19ad3cf 4aa50e24 db39167a b06cbb60 09f11395 86191c6e cb04ee2f 1c665b9d 9b407ac2 b305a36f 06b0048c e26ac7ca ea44a11c d3fdc43d 84fb8ae7 c3e88361 72154a50 4d982962 7d2d0da1 99ba6e92 ba9a0ac0 94cee01c ab2362a9 4b3c5835 686becea 53495cab 0882dc92 966013f2 0a894f9a 4d9d40c2"
+  },
+  {
+    "Name": "random_99_00015",
+    "Text": "-- Warning: Function 0 using already code-generated block basicblock_15\n-- Warning: Function 0 using already code-generated block basicblock_18\n-- Warning: Function 0 using already code-generated block basicblock_21\n-- Warning: Function 0 using already code-generated block basicblock_25\n-- Warning: block_23 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "5578807a 51fca04a 9a68e9c0 82294901 ad163a1e 2e759cf1 e1b3293a c5488425 3ad655ec f557e29a 45babda8 3a88dec6 bd996be1 f75889af d861e36c 9f34e323 586f0d82 0e4a0cc8 dcc75dbe 716252f8 55fb9a61 e92904f3 80812bad 748a8d24 60484cb6 0cfc53ed ace1339f c0fdfd71 ab84ef87 3e6510ba 0aa0474d 5580a21b 0c77c918 3e968e33 dbfc80de 84a2bcec 420d5df4"
+  },
+  {
+    "Name": "stripped_99_00015",
+    "Text": "-- Warning: Function 0 using already code-generated block basicblock_15\n-- Warning: Function 0 using already code-generated block basicblock_18\n-- Warning: Function 0 using already code-generated block basicblock_21\n-- Warning: Function 0 using already code-generated block basicblock_25\n-- Warning: block_23 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "5578807a 51fca04a 9a68e9c0 82294901 ad163a1e 2e759cf1 e1b3293a c5488425 3ad655ec f557e29a 45babda8 3a88dec6 bd996be1 f75889af d861e36c 9f34e323 586f0d82 0e4a0cc8 dcc75dbe 716252f8 55fb9a61 e92904f3 80812bad 748a8d24 60484cb6 0cfc53ed ace1339f c0fdfd71 ab84ef87 3e6510ba 75e087d2 dcf3128a 706c9d7b 79c4b24a bb85ce05 84a2bcec 420d5df4"
+  },
+  {
+    "Name": "random_99_00018",
+    "Text": "-- Warning: block_5 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n-- Warning: block_4 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n-- Warning: block_6 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "e394623d 5a63c58d 55960b3d 1ffa73c6 e131e035 b16a7bfd 6e6f3c1a 4c683089 4f9bc37b 521af319 f980438f 86ebc8eb b081fbef 8da3298d 2a0e3aab d72a0bdf db16308e 730b8444 9150167a fc69c454 b5089235 f485c08f 00f35801 87aeb110 51ee3442 051e26c1 b21c29f1 8ead9c5b f0ed4272 8d0bc083 95cfea82 d04233d1 8a2b681e f22f53d1 00ab1651 64f5ad0d 86271db5"
+  },
+  {
+    "Name": "stripped_99_00018",
+    "Text": "-- Warning: block_5 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n-- Warning: block_4 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n-- Warning: block_6 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "e394623d 5a63c58d 55960b3d 1ffa73c6 e131e035 b16a7bfd 6e6f3c1a 4c683089 4f9bc37b 521af319 f980438f 86ebc8eb b081fbef 8da3298d 2a0e3aab d72a0bdf db16308e 730b8444 9150167a fc69c454 b5089235 f485c08f 00f35801 87aeb110 51ee3442 051e26c1 b21c29f1 8ead9c5b f0ed4272 8d0bc083 81e11291 ec9fa1ae ed222e87 8196bf0e 1ddd6e54 64f5ad0d 86271db5"
+  },
+  {
+    "Name": "stripped_99_00021",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: expression-propagation-1_0\nFunction ID: 0\n\nThe given key 'REG4_14' was not present in the dictionary.",
+    "IrHashes": "4c7e05e5 ab162455 e4efa680 27ed1e75 c94b5349 b71ebba1 af262d40 25eb5fe1 cb8c2fb3 8f2123a1 5e561b0f"
+  },
+  {
+    "Name": "random_99_00030",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: expression-propagation-1_0\nFunction ID: 1\n\nIndex was outside the bounds of the array.",
+    "IrHashes": "a6c209ed 3c52335d 7508687f a9210aa4 44a1ce53 fc107cf4 b4818115 ac5615ea 421cd979 d4f1e58b da8f904d"
+  },
+  {
+    "Name": "stripped_99_00030",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: expression-propagation-1_0\nFunction ID: 1\n\nIndex was outside the bounds of the array.",
+    "IrHashes": "a6c209ed 3c52335d 7508687f a9210aa4 44a1ce53 fc107cf4 b4818115 ac5615ea 421cd979 d4f1e58b da8f904d"
+  },
+  {
+    "Name": "random_99_00067",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: expression-propagation-1_0\nFunction ID: 2\n\nThe given key 'REG4_1' was not present in the dictionary.",
+    "IrHashes": "a68e0192 db002c22 fbe6afc6 82946bf5 3a73e56f 116d2988 a3bc1c09 6710010a 59f3a900 eeb38756 8e926b8c"
+  },
+  {
+    "Name": "random_99_00112",
+    "Text": "-- Warning: SSA live range interference detected in function 0 (REG0_1 overlaps with REG0_0). Results are probably wrong.\n",
+    "Error": null,
+    "IrHashes": "357d62e1 48e82a11 e8e2d0c8 3b2b1acd d7f546f5 559ae0f9 1645ea3c f82b5068 8d8e5de6 ec4f7274 01044742 69b50bba d2536307 b9e37e53 2e4195b5 2f408106 3de0d23d 713f60af bf3254c9 bb202f1f bbc30602 22934880 e19082ce 9a5972ab b3c4d611 b9813d9b ef0d7b2b c6096989 76a415f4 eff27837 8473f44a 0b13944f a725d2c1 c93b746f 29b61dec 693ea2ed f6414f75"
+  },
+  {
+    "Name": "random_99_00201",
+    "Text": "-- Warning: SSA live range interference detected in function 0 (REG1_10 overlaps with REG1_9). Results are probably wrong.\n",
+    "Error": null,
+    "IrHashes": "b1f36c22 9cf7ee52 c20ca54f 25e2bb78 b7309df1 5696c45e 8a9f4349 d03a2ca3 803ae135 ecade173 be40a469 1e40d2d5 320c75de 8d5aad70 b802906a 1fac20d1 ef7db426 774efe9c 69a1d7aa 9476f6cc 800fbf2f ace250a1 a7953b33 43e1ded0 4cf33292 87d8a7e9 872bef15 2ca0f2af 500c8d1c c3e66e63 9f1d530f 20d51be5 09b51977 bbc86f5e d62cf6ca c0c7cd96 3f0d0d5e"
+  },
+  {
+    "Name": "random_99_00209",
+    "Text": "-- Warning: SSA live range interference detected in function 0 (REG0_2 overlaps with REG0_1). Results are probably wrong.\n",
+    "Error": null,
+    "IrHashes": "2d62cc21 3cc6fdd1 4fd1858c d2713b83 ecd66f97 c57b89c0 b3728090 72c0caa7 47b429e9 dde92437 4f2b6fbd 48bf7a2b 449aba4a 0da1e818 0564f1f6 1f64bf4e 1343d6f7 17537265 ef82216b 070df628 ea556aa1 2dd8b087 984119dd 5c23ff1d 88e0e6fc ee11716a 22662be8 741516f4 ff15c212 0b2a2204 26b70800 80c055d6 fa206875 3f20029a 3f604c8c 69bd6ff3 e7737759 2417bf7a 3417af23 9d4efa29 830750f1"
+  },
+  {
+    "Name": "stripped_99_00226",
+    "Text": "-- Warning: SSA live range interference detected in function 0 (REG0_26 overlaps with REG0_2). Results are probably wrong.\n-- Warning: SSA live range interference detected in function 0 (REG0_26 overlaps with REG0_1). Results are probably wrong.\n-- Warning: SSA live range interference detected in function 0 (REG0_26 overlaps with REG0_4). Results are probably wrong.\n-- Warning: SSA live range interference detected in function 0 (REG0_26 overlaps with REG0_10). Results are probably wrong.\n",
+    "Error": null,
+    "IrHashes": "d3707553 ddd548c3 3ec3b97c 009e3a75 9b1eede9 c6790a2a 36a8ac4f 1beaa8ea 8ef292e8 ef80f6da 8eab5b44 3664fd33 bf663902 84fd5670 1154011e 9c3dc063 4df54720 abd0bb92 690ccb04 aa2137fd b5e2c6d0 9678cf16 0a8ac8ac 59b561d1 e47d1248 9d5c1c9a 0b8eeedc 6bc0f5d6 4627258f 76aacd5d 5f365a5b d8191060 819d66a2 d9bbd1bd e6baaaa1 d26b8393 46f4b6d5 192731a8 06eb8a19 a3c0f385 7ce1d6d8 35929d85 f9d84402 5f76a690 16a63198"
+  },
+  {
+    "Name": "random_99_00303",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: merge-compound-conditionals_0\nFunction ID: 1\n\nUnused compound CFG pattern",
+    "IrHashes": "683182cc 8c7b6f3c 9708f0fe 6cac0175 c8833bfa e9e9f49f cadfcacf c77022db 0413ff70 21d10b8e 7d834d6c a6fff607 4b5d406a"
+  },
+  {
+    "Name": "random_99_01036",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: merge-compound-conditionals_1\nFunction ID: 2\n\nUnused compound CFG pattern",
+    "IrHashes": "13b537d6 e151a7e6 a22666fe 8777f81f 75a80670 ef3d8207 69a636b2 3bea8562 e817a7c0 df0da172 befb8a3c 926adb23 ac9e182c 8adb36a8 bcf2aa2a 8e5cfcb5 1d849cac"
+  },
+  {
+    "Name": "stripped_99_01036",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: merge-compound-conditionals_1\nFunction ID: 2\n\nUnused compound CFG pattern",
+    "IrHashes": "13b537d6 e151a7e6 a22666fe 8777f81f 75a80670 ef3d8207 69a636b2 3bea8562 e817a7c0 df0da172 befb8a3c 926adb23 ac9e182c 8adb36a8 bcf2aa2a 8e5cfcb5 1d849cac"
+  },
+  {
+    "Name": "stripped_99_01057",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: validate-liveness-no-interference\nFunction ID: 1\n\nThe given key 'REG3' was not present in the dictionary.",
+    "IrHashes": "1906c3c7 13d3b217 13fd06c0 8144c0ad a3a8a01e 7c59b095 f25f10fe 85ff2e23 3b43b390 20047eaa e4c167a4 9e9403ed c7d5aaaa a7e57cf3 b4344da9 59074b87 43e126f4 ffe2851b 3ac091a1 d952becb 4040145e 73583220 a3ec911a 0bac3cf7 71572f09"
+  },
+  {
+    "Name": "stripped_99_00000",
+    "Text": "local f0_local0 = ai[ai].floor(false - AI, Common, not _ERRORMESSAGE, TARGET_ENE_0.GetDist.Act01:AddSubGoal(math, K91, Flag))\nlocal f0_local1 = f0_local0.AddSubGoal\nlocal f0_local2 = f0_local0 - f0_local0 ^ f0_local0\nlocal f0_local3 = TARGET_ENE_0\nlocal f0_local4\nif 9 == f0_local0.x[f0_local0](f0_local0, f0_local0, f0_local0, f0_local0) then\n    f0_local4 = K73\n    if not f0_local4 then\n    else\n        f0_local1(f0_local2, f0_local3, f0_local4)\n        f0_local1 = f0_local0.y\n        f0_local2 = f0_local1\n        f0_local1 = f0_local1.x\n        f0_local3 = f0_local0.end_\n        f0_local3 = f0_local3(f0_local0)\n        f0_local3 = f0_local3 - f0_local0:n(f0_local0, g, f0_local0)\n        f0_local3 = f0_local3 + true\n        f0_local1(f0_local2, f0_local3)\n        f0_local1 = not f0_local0\n        f0_local2 = f0_local0\n        f0_local3 = f0_local1.end_\n        f0_local3 = f0_local3()\n        f0_local4 = f0_local3\n        f0_local1[10000000000] = f0_local0.Next:n({floor = \"x y\", x = f0_local4})\n        f0_local0[ai[f0_local3].y(f0_local4)] = f0_local0 - f0_local0[f0_local4].name:n(0.1) + x:y(GOAL_COMMON_Attack, f0_local1, \"\n\") + f0_local3 - \"・\"\n        local f0_local5 = f0_local0.x:x(\"it's\", f0_local3)\n        local f0_local6 = f0_local1\n        local f0_local7 = f0_local0\n        local f0_local8 = false\n        f0_local4.name = f0_local6\n        f0_local1 = f0_local5\n        f0_local3 = f0_local1(ai[f0_local2][string](f0_local2, f0_local1, f0_local1, 0), 25 .. f0_local0, TARGET_SELF + f0_local1[37](\"ソ連\"), ai.Act01())\n        f0_local5 = TARGET_ENE_0.name.Act01:x(f0_local4, f0_local0, 9)\n        if not f0_local5 then\n            f0_local5 = f\n            f0_local6 = f0_local0\n            f0_local5 = f0_local5(f0_local6)\n            f0_local5 = f0_local5[f0_local4]\n            f0_local5 = f0_local5.Next\n            f0_local6 = f0_local5\n            f0_local5 = f0_local5.y\n            f0_local7 = f0_local2\n            f0_local5 = f0_local5(f0_local6, f0_local7)\n            if f0_local5 and f0_local4 then\n                f0_local5 = f0_local4\n            else\n                f0_local5 = f0_local4\n            end\n        end\n        f0_local5 = f0_local0[f0_local5]\n        f0_local5 = f0_local5[f0_local4]\n        f0_local6 = string\n        f0_local6 = f0_local6[f0_local2]\n        f0_local7 = 35\n        f0_local8 = f0_local1\n        f0_local6 = f0_local6(f0_local7, f0_local8)\n        f0_local7 = {}\n        f0_local5 = f0_local5(f0_local6, f0_local7)\n        f0_local6 = {}\n        f0_local7 = f0_local2\n        f0_local8 = false\n        f0_local5 = f0_local8 ^ \"\uF8F0\uF8F1\u0080\"\n        AI = f0_local7\n        f0_local3.floor = f0_local6\n        f0_local6 = f0_local4.floor\n        f0_local7 = f0_local6\n        f0_local6 = f0_local6.name\n        f0_local8 = f0_local5\n        f0_local6(f0_local7, f0_local8)\n        \n    end\nend\nf0_local4 = string\n",
+    "Error": null,
+    "IrHashes": "20559063 897bad33 0a4c9faf d2bbe964 b627327d faf1b982 7e77fcb1 c96e5578 425bb00a 647c96d0 8ae3339e 47dacbc5 0cf6f468 131b8ce9 9960c503 780cfeef aa51eda6 2a174df8 0366a872 3deaa1a8 9ae97b19 52e7693f e03ab515 138625c4 8aa5d8ea 43890655 a8cbf829 d80a592b 4421d314 12d567ef c3baa56a f1977b5c e4fa59fd 36cd2f94 f1d2dc63 b84915c6 d300734e"
+  },
+  {
+    "Name": "random_99_00002",
+    "Text": "g = string\nlocal f0_local0 = ai(AI) * (Common .. string[print].floor(37, K138, Common))\ng = -6\ng = f0_local0\n\nai.Next(f(31):n(string, GOAL_COMMON_Attack, DIST_Near), DIST_Near.floor(function (a1, rnd2)\n    \nend), -25, string)\n\nlocal rnd3 = f(string).y()\nif rnd3.y:Act01(rnd3) == TARGET_SELF and rnd3 or rnd3 ~= TARGET_SELF() * rnd3 then\n    rnd3.Act01 = rnd3\n    rnd3.floor(rnd3, rnd3() + GOAL_COMMON_Attack, rnd3, nil)\nelse\n    rnd3 = rnd3[rnd3]:Next()\n    DIST_Near = K298\nend\n\n",
+    "Error": null,
+    "IrHashes": "c4fafd0c 3a64b65c b0a68fbd 52f188fa 4b849b21 223dbd82 731b8e01 615056aa 4cc6d310 069354da 29a7b2ac ab8d2da9 de28f9a2 e4b4af50 405a702a 6570e2a6 5e82ca71 838d7b13 16268dcd 2641c5c3 da81b3c8 0c59cff6 555f5f94 8f15d82f 83c95c55 a82d4bd4 778a1d18 06e18db2 53cdec16 b55104eb b95fb6f9 aab608d2 564f9296 4294b172 e595e8c0 ef100998 f33205b0"
+  },
+  {
+    "Name": "random_99_00004",
+    "Text": "ai:Next(ai.end_(math, 39, AI), math - string - 11, ai())\ng = ai\nlocal rnd1 = K113\nlocal b2 = DIST_Near(false, 0 ^ rnd1, K263 / rnd1.name(TARGET_ENE_0), rnd1.floor.GetDist:y(nil, rnd1, K204, \"%d-%s\") * 17)\nf(b2).x[K264 - 0.5]:AddSubGoal(not rnd1)\nif b2.y:name(9) then\n    b2:name()\n    local i3 = rnd1\n    GOAL_COMMON_Attack[i3](not i3, TARGET_ENE_0:x(35, 2147483648))\n    math[rnd1](g.end_.GetDist:n(i3, \"\"q\"\", TARGET_SELF, b2) * false - b2.AddSubGoal(), b2, rnd1[true]:x(), \"\n\")\nend\nlocal dist = b2[14](b2)\nif dist < rnd1 and rnd1.y.y:n() then\n    TARGET_ENE_0[false].x:end_(dist)\nelse\n    local i5 = function ()\n        \n    end\nend\n\n",
+    "Error": null,
+    "IrHashes": "fe489fd3 7fa1b243 3c4c9488 80f91a0f ed8331e9 36d337d5 f67a2a0b 1d5b06b8 beb01ebb 1f081149 babc944f 587a9b59 542e8aae e90bc1e8 45d1cd2a bfacae8f afe06d0c 2499bf41 3e8444ff a4715651 b13c2fba 1e993294 ed5a64fe 7a2bd655 67d9f3a7 e655bdbe 0b50f6ea 175cc048 2f2b49f1 ef7d6bf0 2928c783 a5975803 2c10831b abdd2da8 26f8d791 cc81181c 017dbaa4"
+  },
+  {
+    "Name": "random_99_00005",
+    "Text": "local f0_local0 = AI[function (rnd1, a2, a3)\n    g.x.end_()\n    local act4 = rnd1(a2.x[Common], \"・\", a2, rnd1[3].x:GetDist(\"\\\"))\n    g[act4:x(K300, 11)].Act01:Next(rnd1.GetDist:AddSubGoal(\"\u0001ﾈ\", K107, K133, \"12\"), a3 - 4)\n    \nend]\n\nlocal f0_local1 = f0_local0\nf0_local0 = f0_local0.Act01\nlocal f0_local2\nif 20 == string then\n    f0_local2 = 0.5\n    if not f0_local2 then\n    else\n        g = f0_local0(f0_local1, f0_local2, ai.GetDist.x(_ERRORMESSAGE, nil, 1, Common))\n        f(35).Next(\"12\", g.n:Next(\"12\", 10000000000000000))\n        local i5 = {}\n        i5 = i5[K314]:x(not (i5:n() ~= Goal_1), i5, i5.Act01:y(i5), i5:GetDist(i5))\n        local a6 = i5\n        f0_local2 = i5.GetDist.y(math, DIST_Near) * TARGET_SELF:GetDist(i5, a6) * i5 ^ ai(4, 13)\n        local f0_local3 = i5\n        local rnd7 = a6\n        \n    end\nend\nf0_local2 = GOAL_COMMON_Attack\n",
+    "Error": null,
+    "IrHashes": "98b398fb afb4566b ab1f021f 5e1147d8 b009e730 eb75319e 08fb12df 72420510 59f821a9 ef076a8b 9493bffd 0123a2ce ddbb0fab c835a7d1 d7b6bda1 d622096b d3c9eb90 66b1306e aba1df34 d4a4ccc0 9f2a3cef 2606f6f1 cad65863 3c0d9ca3 3ac058ac 0a6531a6 788ff480 aa122e24 6f7195ce fa977223 6d9f0d1f 33b7e645 f7d6935c cabd11ad 4260720d 4a32cf74 c3dcc31f 2b1731e0 f1b3aaf1 59a3e993 6187f8bb"
+  },
+  {
+    "Name": "random_99_00008",
+    "Text": "ai(function (hp1, i2, a)\n    \nend, true)\n\nlocal hp4 = Flag\nlocal act5 = hp4\nlocal f0_local0 = {[hp4] = act5, n = Flag(hp4, hp4, \"・\"), act5.x(act5, 2147483648, hp4)}\nlocal tmp7 = false\nf(act5)(18, 3.14159, Goal_1)\nstring()\ntmp7.x(_ERRORMESSAGE)\ntmp7(tmp7:Next(tmp7, nil), not hp4)\n\n",
+    "Error": null,
+    "IrHashes": "ca27a045 570a4815 1c2beed4 71173fbf c47b2c84 1bfb2b37 92a9dbf7 807e9830 d4a84f8a ad3a76a0 ddc8031c a6277b12 3f691d75 82b465df 041ffa51 ce0e0311 53c68a54 67f62c06 4bbc22a0 d18cf5d2 fce21048 9d9f402f 55256f73 8c3b896d 41ae213a dd38ae79 bb5082d5 b338585e e28cb97e 701b2f77 8a04df74 3842e623 16e2582b"
+  },
+  {
+    "Name": "random_99_00010",
+    "Text": "local f0_local0 = Goal_1 - print - ai.y.Act01:AddSubGoal(TARGET_SELF)\nlocal f0_local1 = {Goal_1, K188, x, AI, K293}\nlocal f0_local2 = print\ng = f0_local1\ng = f0_local0\n\nTbl.GetDist = function (dist1, act2, dist, hp4)\n    act2.AddSubGoal:Act01(hp4, AI(TARGET_ENE_0, hp4, {[hp4] = hp4, [GOAL_COMMON_Attack] = GOAL_COMMON_Attack}, act2), function (dist5, a6, dist7)\n        local rnd8 = 20\n        \n    end)\n\n    \nend\n\nlocal hp9 = f(ai[10000000000000000](TARGET_SELF, nil, 0.1, Goal_1))()\nlocal tmp10 = hp9 - hp9 - true * hp9 + _ERRORMESSAGE\ntmp10.x = tmp10\nx.Act01:end_(\"12\")\nif not tmp10 then\nelse\nend\nf0_local2 = tmp10[18]\nf0_local2 = f0_local2[0.1]\nreturn f0_local2:n(13)\n\n",
+    "Error": null,
+    "IrHashes": "967abdd1 9481baa1 4f25e0a1 cf117b6c 757d3ded 7e432ab3 3d2b491e 58ab66db e3305be5 492e586b 1edc99cb 719c31af 1dff2462 f0d63c8c 9e888ac6 a60a2424 5374d367 9486d449 ed56cd33 700f8c62 4335c279 50da015b d9b6cb3d 2087507d e27d07ae bd68f0f8 acb9ed22 9d8bf5f6 11699330 fecbd7fd 6e2e99a9 3c292f3f 5d37d556 cc0e6067 48ce31ba 8bef5053 6ad66130 7c810cf5 8aedcd1e a7350233 bc52d87b"
+  },
+  {
+    "Name": "stripped_99_00012",
+    "Text": "local f0_local0 = ai.end_[-true]\nlocal f0_local1\nif f0_local0 and f0_local0 <= f0_local0.Act01[100]() then\n    f0_local1 = \"前進する\"\n    if not f0_local1 then\n    else\n        local f0_local2 = string\n        local f0_local3 = f0_local2\n        f0_local2 = f0_local2.AddSubGoal\n        local f0_local4 = f0_local0\n        local f0_local5 = ai.Act01(_ERRORMESSAGE, nil, K192, f0_local1)\n        local f0_local6 = Goal_1.Act01[f0_local1](false)\n        local f0_local7\n        if TARGET_SELF == Goal_1.Act01(f0_local0, 10, \"\u0001ﾈ\", f0_local1) then\n            f0_local7 = not f0_local0\n        else\n            f0_local7 = false\n            if false then\n                f0_local7 = true\n            end\n        end\n        f0_local2 = f0_local2(f0_local3, f0_local4, f0_local5, f0_local6, f0_local7)\n        f0_local3 = K236\n        f0_local1.name = f0_local3\n        f0_local3 = f0_local1.y\n        f0_local4 = f0_local3\n        f0_local3 = f0_local3.n\n        f0_local5 = f0_local2.\"q\"\n        f0_local6 = 0.001\n        f0_local5 = f0_local5(f0_local6)\n        f0_local5 = not f0_local5\n        f0_local6 = 15 + \"\\\"\n        f0_local6 = f0_local6 + AI\n        f0_local3(f0_local4, f0_local5, f0_local6, Goal_1)\n        f0_local3 = f\n        f0_local4 = f0_local2\n        f0_local3 = f0_local3(f0_local4)\n        f0_local3 = f0_local3.end_\n        f0_local4 = f0_local1\n        f0_local5 = f0_local0\n        f0_local7 = f0_local0\n        f0_local6 = f0_local0.floor\n        f0_local6 = f0_local6(f0_local7)\n        f0_local3(f0_local4, f0_local5, f0_local6)\n        f0_local3 = f0_local0\n        f0_local4 = -f0_local0\n        f0_local2[f0_local4] = f0_local1\n        f0_local4 = f0_local2\n        f0_local5 = print\n        f0_local6 = \"・\"\n        f0_local1 = string\n        f0_local2 = f0_local6\n        f0_local4.floor = f0_local5\n        f0_local4 = f\n        f0_local5 = \"\u0000\"\n        f0_local4 = f0_local4(f0_local5)\n        f0_local4 = f0_local4.y\n        f0_local5 = 2147483648\n        f0_local6 = f\n        f0_local6 = f0_local6(f0_local3)\n        f0_local6 = f0_local6.GetDist\n        f0_local6 = f0_local6[f0_local2]\n        f0_local6 = f0_local6(f0_local2)\n        f0_local4(f0_local5, f0_local6, Flag, f0_local0)\n        f0_local4 = f0_local1\n        f0_local5 = f0_local0\n        f0_local6 = false\n        f0_local4(f0_local5, f0_local6)\n        f0_local4 = ipairs\n        f0_local5 = f0_local3\n        for f0_local6, f0_local7, f0_local8 in f0_local4(f0_local5) do\n            f0_local1.GetDist = not (12 ~= f0_local8)\n        end\n        local f0_local4 = K263.\t[f0_local1]\n        local f0_local5 = f0_local0\n        local f0_local6 = 1000000000000000\n        if not f0_local6 then\n            if _ERRORMESSAGE == f0_local3.Act01:x(0.5, f0_local2, 10, f0_local0) then\n                f0_local6 = not f0_local2\n                if false then\n                    f0_local6 = false\n                end\n            else\n                f0_local6 = true\n            end\n        end\n        if K287 ~= f0_local1 or not K97 then\n            local f0_local7 = f0_local1\n        end\n        \n\n    end\nend\nf0_local1 = \"%d-%s\"\n",
+    "Error": null,
+    "IrHashes": "935f747b 2de1720b 50dacbe6 a341880f c40dd49d ae64a153 3bba2616 99770591 891d4b5d 1f98e57f 1b56d4c1 4d91c2fd 2441c454 7f8dadfc 9af29938 147c194d 9562e576 f184b888 f37146da aa93eb38 eecb0d87 1961cadd 077314cb 23ce365c 5549f0a2 7df18c0b 2f067f7e 01d05698 d4b39d30 f7e363dd 118a47c9 cd3e3863 09698ab0 0fe4f8be 3158f3a9 18b72d3f fa27e1d7"
+  },
+  {
+    "Name": "random_99_00019",
+    "Text": "ai.AddSubGoal:x(_ERRORMESSAGE, false, function (tmp1, rnd2, tmp3, val4)\n    val4.GetDist(tmp3, true, val4:Act01(K97, g), tmp1)\n    \nend)\n\nlocal f0_local0 = f({DIST_Near}).AddSubGoal.Act01(K326, math, \"\r\u000B\f\")\nlocal f0_local1 = K300\nlocal f0_local2 = \"\u0001ﾈ\"\nlocal i5 = ai.y.Next:n()\nf0_local0(f0_local1, f0_local0, f0_local1)\nfor f0_local3 = f0_local0.x.AddSubGoal(-1, f0_local0), TARGET_ENE_0, 1 do\n    f0_local0.GetDist:Act01(x[f0_local2], K149, x)\n    if (f0_local3:x() or f0_local2:Next()) and i5 and f(f0_local2).floor(f0_local1) then\n        x.GetDist = i5(3.14159)\n        f0_local1.y[23]:Next(f0_local3, 29, _ERRORMESSAGE, 6)\n    else\n    end\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "0b189ec3 fc398233 a5970e55 f5f22d7c ce2443e7 95f20320 fe776ee1 d0a10106 13513e28 de832f36 ee042884 1df122aa 6d389776 b475bfa5 82557813 2b55c2c1 9cb040ea da6c3bc8 13965046 545d44b8 3fc9df8f 06fd7d91 9b9d746b 43f64e64 cd0330be ddef482b 430e3545 59027c6b daba574e c3dec007 b93c572a 7a1c70be b2285593 3b13c626 431940cc 0e88d035 9bf7f33d"
+  },
+  {
+    "Name": "random_99_00020",
+    "Text": "if 37 * Flag == f(TARGET_SELF):y(AI) then\n    ai[function (b1, a2, tmp3, act)\n        x()\n        \n    end].Act01:GetDist(31, {floor = 31, floor = 4, x = GOAL_COMMON_Attack}, ai.x.AddSubGoal:n(Flag, Common) ^ print * (7 - ai.Next.GetDist(K309, true, 20, 2)), ai(g, false, 9999999999, K113))\n\n    local function f0_local0(i6, val7, hp8)\n        if val7[f0_local0]:AddSubGoal(i6, hp8) ~= 0 / 1 then\n            if val7:floor() and hp8:AddSubGoal() and i6 <= AI then\n                val7 = hp8\n                val7[not hp8][hp8 - 1]:x()\n            end\n            local f2_local0 = K222\n            local f2_local1 = val7\n            val7 = 30\n            hp8 = f2_local1\n            val7 = f2_local0\n        elseif not TARGET_ENE_0 then\n        end\n        \n    end\n\n    CLOSE 0 0 0\nend\nreturn DIST_Near, string\n\n",
+    "Error": null,
+    "IrHashes": "58bd6d3f 5eb0024f 667c3c22 78b51b0f 3e4a656d 359cfe9b 79ab9844 e73f1931 9721cafb c57961c1 88f882d5 8e10c77e 4301a47c a72a9174 5f389b22 e1fa9812 accf6447 5797d525 fc250713 bfc8d1ca 105fe5db f1ad9fd1 ec2dea7f 714b1c3f 90f23686 03325f1c 9eff5b0a 83be9a0e 13ef2db4 dbd396bf f515352b 8d17be45 0bd38b49 578af87e 171bae89 5408b20e fef15ea4 9857aedd 8423588d 8c4f7f08 5c96fc10"
+  },
+  {
+    "Name": "random_99_00022",
+    "Text": "ai.n[nil / GOAL_COMMON_Attack]:n(DIST_Near)\nlocal f0_local0 = ai\nlocal f0_local1 = -true\nf0_local0.name = nil\nGOAL_COMMON_Attack = f0_local1\ng = -TARGET_ENE_0\nlocal tmp1 = ai.floor(-K150, Flag)\nlocal tmp2 = 1\ntmp1 = ai\ntmp2 = {Act01 = \"it's\", x = string, n = \"・\"}\ntmp1 = tmp1[tmp2]\ntmp2 = GOAL_COMMON_Attack\ntmp1 = tmp1(tmp2, 0)\nFlag = tmp1\ntmp1 = nil\ntmp2 = nil\ntmp1 = (tmp1 - K382) * tmp2 / GOAL_COMMON_Attack - tmp1\nlocal val5 = \"\u0001ﾈ\"\nlocal act6 = -val5\n\nlocal b7 = function ()\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "14c2e4b8 fa253ee8 11aba373 95e7a30a 5a843557 87db4a3e 792725e2 05fb4f7b 74c8ea49 3ab5598b e77f5809 3c78f4d9 bb5060ac 9b658476 09b2cb58 0881a5c7 61ad41e8 dc25c986 b1cdc9ec b92501b6 5e0cc1e5 d5018097 41fb2749 5f3804ea e1ffb624 c0a4af89 3c98bb35 ad11e54b f0381dc2 f919f85f eba82286 1992e33a e919c0f1 bb2fc7d2 0da35db6 09c572af 99e53947"
+  },
+  {
+    "Name": "random_99_00023",
+    "Text": "if false then\nelseif not ai then\n    if not (ai:x() or ai > math[math].GetDist(_ERRORMESSAGE, math, 37) * 2 or K182) then\n    end\nelseif not g then\n    local hp1 = function (val2, hp3, tmp4, tmp5)\n        \n    end\n\n    if not hp1 and not hp1 and hp1 and hp1 == \"\u0001ﾈ\" then\n        hp1 = hp1(-3, ai[K384](hp1, hp1, hp1))\n        local dist6 = \"%d-%s\"\n        Goal_1(-hp1, dist6.n.GetDist, hp1[K179](hp1, 33), 1E-05)\n        math.x.end_(AI[hp1]:Act01(), -K20, hp1, f(g).y[dist6](dist6, K344, AI))\n    elseif math.Act01(hp1) then\n    elseif x == hp1 then\n    elseif hp1 < hp1[hp1](\"a\", hp1, hp1) / K179 and hp1:GetDist() then\n    end\nelseif Flag[math][Common]:name(x, K299, K59, \"a\uF8F3b\") then\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "266d0f59 8a0ace89 8c7d1c36 14bf20ad a861633d 70c97645 49bdee2b 134e9c56 55c8a704 032132a6 00dbafc8 cf58e9d2 7b9391bf 3e3f8451 6cfa65cb 83c22f95 740397e0 98a57e32 32d878ac 9c032aa2 f914d417 c1c3e2a5 68065193 f92ec99e add2a414 c0efaad3 8ac770e7 4b1ac3d1 f41d0dc4 a595a09d 0fd4ecbf 534d7944 b02eb120 88e6e1e1 ecfe3484 b430280d db9aa595"
+  },
+  {
+    "Name": "random_99_00033",
+    "Text": "DIST_Near.Next(function (hp1, rnd2, i3, dist4)\n    if not (AI >= K101) then\n        return hp1.n(dist4, dist4, hp1)\n    elseif rnd2 < hp1 - dist4 and not rnd2 then\n        if not not not dist4 then\n            if rnd2.Act01(K268, TARGET_ENE_0, i3, 0.001) <= rnd2 and dist4 < K183 then\n            end\n            local b5 = i3\n            local f1_local0 = false - DIST_Near\n            local f1_local1 = 1\n            local f1_local2 = not K225\n            hp1[f1_local0] = hp1(GOAL_COMMON_Attack, hp1, b5)\n            b5 = f1_local2\n            i3 = f1_local1\n            local dist6 = \"・x\" / dist4[K157]:Act01(hp1, K148, dist4, hp1) + hp1(\"ソ連\") - b5\n            return b5:n()\n        end\n        local f1_local3 = -rnd2\n        rnd2.name = hp1(i3, dist4)\n        i3 = f1_local3\n    elseif (not dist4 or i3:x()) and not rnd2 then\n    elseif not (rnd2 >= TARGET_ENE_0 * 3.14159) then\n    elseif hp1 >= 1 then\n    else\n    end\n    \nend)\n\n\n",
+    "Error": null,
+    "IrHashes": "d3e27bfb 81c34bcb b16034b6 4cf939e9 8d1481cb 0655c8e8 2e06e64e 07bc67d5 7f6c2b27 054fbb65 6fe96bb3 7c05d54a 8a2496ff e65ae51f 92aabde1 b85474c2 68a5f4ed d6da08eb 6ae82b51 f6137cdb 3073dae0 a9d6f652 ca2bd2e4 0e62b9af 21f7fe59 5adf8ba4 044da670 a773c266 5c23000e cdd65387 afcdf27f 65ef3dac 3593ddd7 e89f51b6 74bb09f4 dc131a76 aa860c7e"
+  },
+  {
+    "Name": "stripped_99_00033",
+    "Text": "DIST_Near.Next(function (f1_arg0, f1_arg1, f1_arg2, f1_arg3)\n    if not (AI >= K101) then\n        return f1_arg0.n(f1_arg3, f1_arg3, f1_arg0)\n    elseif f1_arg1 < f1_arg0 - f1_arg3 and not f1_arg1 then\n        if not not not f1_arg3 then\n            if f1_arg1.Act01(K268, TARGET_ENE_0, f1_arg2, 0.001) <= f1_arg1 and f1_arg3 < K183 then\n            end\n            local f1_local0 = f1_arg2\n            local f1_local1 = false - DIST_Near\n            local f1_local2 = 1\n            local f1_local3 = not K225\n            f1_arg0[f1_local1] = f1_arg0(GOAL_COMMON_Attack, f1_arg0, f1_local0)\n            f1_local0 = f1_local3\n            f1_arg2 = f1_local2\n            f1_local1 = \"・x\" / f1_arg3[K157]:Act01(f1_arg0, K148, f1_arg3, f1_arg0) + f1_arg0(\"ソ連\") - f1_local0\n            return f1_local0:n()\n        end\n        local f1_local0 = -f1_arg1\n        f1_arg1.name = f1_arg0(f1_arg2, f1_arg3)\n        f1_arg2 = f1_local0\n    elseif (not f1_arg3 or f1_arg2:x()) and not f1_arg1 then\n    elseif not (f1_arg1 >= TARGET_ENE_0 * 3.14159) then\n    elseif f1_arg0 >= 1 then\n    else\n    end\n    \nend)\n\n\n",
+    "Error": null,
+    "IrHashes": "d3e27bfb 81c34bcb b16034b6 4cf939e9 8d1481cb 0655c8e8 2e06e64e 07bc67d5 7f6c2b27 054fbb65 6fe96bb3 7c05d54a 8a2496ff e65ae51f 92aabde1 b85474c2 68a5f4ed d6da08eb 6ae82b51 f6137cdb 3073dae0 a9d6f652 ca2bd2e4 0e62b9af 21f7fe59 5adf8ba4 044da670 a773c266 5c23000e cdd65387 c34c5e28 e7f5956e 342b4eab a13e87e8 f788ba0e 5825fa3c c4be7c54"
+  },
+  {
+    "Name": "random_99_00034",
+    "Text": "local b1 = GOAL_COMMON_Attack\n\nb1.name(K151, function (val2)\n    val2.AddSubGoal:Act01(b1, f(val2)(TARGET_SELF), b1 * 10000000000 - \"12\", false)\n    b1 = val2\n    \nend)\n\nlocal rnd3 = 9999999999\nb1 = not b1\nb1 = TARGET_SELF[false].y:n(rnd3[K249].Act01(false)) * (rnd3 + 17) * GOAL_COMMON_Attack:AddSubGoal(12, print)\nif rnd3 or not (rnd3[38]:end_(rnd3) <= rnd3) then\n    local i4 = b1\nend\n\n",
+    "Error": null,
+    "IrHashes": "521497b5 acb1bee5 d3514ef9 9e7965ce 32f06775 515eb361 0bd97d4e d8f03bdd a47c0307 56d402ad a74c63e3 9681bd68 bdb3e757 56259f45 4bf83ad3 19475ffa 3a385ed9 38333948 16285b3a 2e3f1458 c35957d5 8f30f48b f93d4459 c7b2b09c 988a7492 04b01e99 8d7b3105 12ab0c6f ea639d19 2a7d580e c55e76a4 61b53762 dfb6fbbe 34aba081 7cfc81dd 5077c4a3 27382f9b"
+  },
+  {
+    "Name": "random_99_00035",
+    "Text": "local act1 = function (b, rnd3)\n    \nend\n\nif act1:floor(TARGET_SELF, act1, K293) then\n    local f0_local0 = function (val5)\n        print:x(\"前進する\", act1.Next.Next, 13)\n        act1 = val5\n        \n    end\n\n    local f0_local1 = f0_local0[not f0_local0]\n    local f0_local2 = {[act1] = act1, [act1] = act1, n = act1, x = act1}\n    local f0_local3 = nil\n    f0_local2[f0_local0] = K9\n    f0_local2.Next = 10\n    local f0_local4 = act1\n    local f0_local5 = 0.001\n    f0_local2[K78] = act1\n    f0_local2.floor = f0_local0\n    f0_local2[f0_local0] = f0_local0\n    f0_local2.y = K191\n    f0_local2.\n = K217\n    local f0_local6 = true\n    local f0_local7 = f0_local0\n    local f0_local8 = true\n    f0_local2[f0_local0] = \"\r\u000B\f\"\n    local f0_local9 = 20\n    f0_local2.y = 10\n    f0_local2.\uF8F0\uF8F1\u0080 = act1\n    local f0_local10 = nil\n    local f0_local11 = act1\n    local f0_local12 = act1\n    local f0_local13 = 22\n    local f0_local14 = f0_local0\n    f0_local2.x = f0_local0\n    f0_local2[f0_local0] = 5\n    f0_local2[_ERRORMESSAGE] = f0_local0\n    f0_local2[act1] = act1\n    local f0_local15 = act1\n    local f0_local16 = true\n    f0_local2.AddSubGoal = f0_local0\n    f0_local2.Next = f0_local0\n    f0_local2[1], f0_local2[2], f0_local2[3], f0_local2[4], f0_local2[5], f0_local2[6], f0_local2[7], f0_local2[8], f0_local2[9], f0_local2[10], f0_local2[11], f0_local2[12], f0_local2[13], f0_local2[14], f0_local2[15], f0_local2[16] = f0_local3, f0_local4, f0_local5, f0_local6, f0_local7, f0_local8, f0_local9, f0_local10, f0_local11, f0_local12, f0_local13, f0_local14, f0_local15, f0_local16, GOAL_COMMON_Attack, act1.Next:floor()\n    f0_local1(f0_local2)\n    f0_local1 = not f0_local0\n    f0_local2 = act1\n    f0_local3 = K127\n    f0_local4 = 21 / act1.AddSubGoal.end_:n(f0_local0) - act1\n    act1 = \"12\"\n    TARGET_SELF = f0_local4\n    f0_local2[f0_local1] = f0_local3\n    f0_local1 = _ERRORMESSAGE\n    f0_local1 = f0_local1.end_\n    f0_local1 = f0_local1()\n    f0_local1 = f0_local0[f0_local1]\n    f0_local2 = Goal_1\n    f0_local1 = f0_local1[f0_local2]\n    f0_local2 = K258\n    f0_local2 = f0_local0[f0_local2]\n    f0_local1(f0_local2)\nelse\n    act1 = f(act1[10000000000000000].GetDist(act1, 1E-05, Flag))[6](math, x, K12)\nend\nreturn act1\n\n",
+    "Error": null,
+    "IrHashes": "8ae5e478 4dbd1228 8c1d31ea 5c8c3979 e66b7f95 b71df90e db9a489b 47563f34 14640e22 abea22a4 68cde334 a9d03f0b 78ee7152 44581e24 953e291e 7372e64d 5f9c8834 6594a77a 89b887f8 6ebe64aa 31d4244b 118f17dd 4ca2b01f f8656f7e b78769b0 54c787df 8bffa6db d1d40391 4105a85f 2f1f5c8c f06b9ca1 352a9da6 ea5a5be8 485eb23b 15ebdf2a 8a9f62af f837a137"
+  },
+  {
+    "Name": "random_99_00036",
+    "Text": "if TARGET_ENE_0 and ai and ai ~= TARGET_ENE_0 ^ DIST_Near then\nelseif ai:name() and ai then\n    ai(AI.x)\n    local f0_local0 = f\n    local f0_local1 = ai\n    local a1 = f0_local0(f0_local1:x()).y.Act01()\nelseif not g then\nend\nlocal tmp2 = ai[TARGET_ENE_0].Next:x(\"前進する\", nil, TARGET_SELF, TARGET_SELF)\ntmp2.Act01 = -K373\ntmp2 = g\nlocal f0_local1 = GOAL_COMMON_Attack\nlocal f0_local2 = tmp2\ntmp2[f0_local1] = tmp2[tmp2][tmp2](65535, tmp2) + Flag(\"\") / tmp2\ntmp2 = f0_local2\ntmp2(tmp2 / false / \"\t\", \"\uF8F0\uF8F1\u0080\", tmp2.Next())\nif not (tmp2 and 10 - tmp2.n.GetDist(\"x y\", tmp2, K234, \"\uF8F0\uF8F1\u0080\") < tmp2) then\n    f0_local1 = tmp2.AddSubGoal\n    f0_local2 = ai.name.end_\n    f0_local1[f0_local2:end_(19, 21)]()\nelse\n    local a3 = tmp2\n    tmp2(K104, K294)\n    a3(a3)\nend\nreturn\n\n",
+    "Error": null,
+    "IrHashes": "d6ad2613 4c623363 2dba4b95 c74e7174 1b2c7f92 6f2c50f1 bcac70f2 9f457815 99d40cff ad7cace9 9be40feb f9320730 b5b97bb1 edad8cbe ab654a94 841adcf8 a26556d1 cd28acff 452e95a5 1a70570f e365f39e 56a652e8 c91ace52 7d0c7573 d243ca8d e7121f92 f3ba5a8e 19b03c7c 08ca7be9 47665996 a6b3d96a 29de56e2 6eb8a7e3 4b4b27f1 36391a4a bd035137 cefb9a8f"
+  },
+  {
+    "Name": "stripped_99_00036",
+    "Text": "if TARGET_ENE_0 and ai and ai ~= TARGET_ENE_0 ^ DIST_Near then\nelseif ai:name() and ai then\n    ai(AI.x)\n    local f0_local0 = f\n    local f0_local1 = ai\n    f0_local0 = f0_local0(f0_local1:x()).y.Act01()\nelseif not g then\nend\nlocal f0_local0 = ai[TARGET_ENE_0].Next\nf0_local0:x(\"前進する\", nil, TARGET_SELF, TARGET_SELF).Act01 = -K373\nf0_local0 = g\nlocal f0_local1 = GOAL_COMMON_Attack\nlocal f0_local2 = f0_local0\nf0_local0[f0_local1] = f0_local0[f0_local0][f0_local0](65535, f0_local0) + Flag(\"\") / f0_local0\nf0_local0 = f0_local2\nf0_local0(f0_local0 / false / \"\t\", \"\uF8F0\uF8F1\u0080\", f0_local0.Next())\nif not (f0_local0 and 10 - f0_local0.n.GetDist(\"x y\", f0_local0, K234, \"\uF8F0\uF8F1\u0080\") < f0_local0) then\n    f0_local1 = f0_local0.AddSubGoal\n    f0_local2 = ai.name.end_\n    f0_local1[f0_local2:end_(19, 21)]()\nelse\n    f0_local1 = f0_local0\n    f0_local0(K104, K294)\n    f0_local1(f0_local1)\nend\nreturn\n\n",
+    "Error": null,
+    "IrHashes": "d6ad2613 4c623363 2dba4b95 c74e7174 1b2c7f92 6f2c50f1 bcac70f2 9f457815 99d40cff ad7cace9 9be40feb a2a4c8fb 5bae74f2 5a4fce19 0fac4a23 10921e60 b4c79f65 d7095be3 6dc9eec9 ba89eab3 a72c2256 3df0fc50 93ee917a 1a7a81d7 710ab7d1 ac0347ba 630c7206 652dc514 a57157dd d696e6ce fc0862b2 24cb7ba0 42349d1f f4ebe96f f520540a 62a16249 40b010c1"
+  },
+  {
+    "Name": "random_99_00037",
+    "Text": "Tbl.x = function (self, tmp1)\n    local val3 = self:AddSubGoal()\n    local dist4 = Goal_1.GetDist.GetDist(false, val3, not self, tmp1)\n    _ERRORMESSAGE.end_.n:floor(REG2, K283, tmp1, Goal_1)\n\n    Tbl.end_ = function (self, tmp5, dist6)\n        dist6.AddSubGoal = 0.5\n        local hp7 = -x\n        local dist8 = val3.end_:GetDist(tmp5, dist4, hp7[K330].x:x(1, true, dist6))\n\n        Tbl.x = function (self, b9)\n            Tbl.AddSubGoal = function (dist10)\n                local rnd11 = self\n                \n            end\n\n            dist6.y = 29\n\n            Tbl.end_ = function (self, tmp12)\n                \n            end\n\n            \n        end\n\n        \n    end\n\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "a87d69eb b2fc1edb c98b25f2 29b3ae31 356dc868 4eb2b007 fa206010 28a5b8ef ee99c1fd 07a389ff 0166b1a1 ef46dee3 1cd78c32 14d0e768 bc668afe adf734a5 fd56caf0 5e7f2c8e 408dccc4 3d3f8e5d c3daa0a8 aa86e586 939c4404 e4df90c4 bcfce1f1 13c77bdf 89596b9d a9cb4009 52b081a7 e63d4b44 3cb0be38 ca6c16e2 598f5321 84832a6e eef51640 2d826086 9e3374f1 1c6b2aee 75c63dff 98110cac c0581a04"
+  },
+  {
+    "Name": "stripped_99_00045",
+    "Text": "if 25 + g > ai.floor.Next(string, true) then\n    local f0_local0 = string\n    local f0_local1\n    if ai.y.y() then\n        f0_local1 = DIST_Near\n        if not f0_local1 then\n        else\n            for , , 1 do\n                local f0_local3 = g.GetDist.n\n                local f0_local4 = f0_local3\n                f0_local3 = f0_local3.y\n                local f0_local5 = x.Act01\n                local f0_local6 = {[g] = K297, floor = x}\n                local f0_local7 = 2\n                f0_local6[x] = x\n                f0_local6[1E-05] = x\n                f0_local6[1] = f0_local7\n                f0_local3(f0_local4, f0_local5, f0_local6, f(f0_local0).n:Act01(K175, f0_local0, \"a\uF8F3b\", 33))\n                f0_local3 = x\n                f0_local3()\n                f0_local3 = -f0_local0\n                x = f0_local3\n                f0_local3 = x\n                f0_local3 = f0_local3.floor\n                f0_local3()\n                f0_local3 = AI\n                f0_local3()\n            end\n        end\n    end\n    f0_local1 = 3\nelseif ai[Goal_1](AI, math, Common) > \"\" then\n    if AI + 19 <= true then\n        ai.Act01:end_(TARGET_SELF <= GOAL_COMMON_Attack)\n        local f0_local0 = K125\n        local f0_local1 = not (not (f0_local0(f0_local0, K14, f0_local0) or math(K170, f0_local0) >= ai:n(f0_local0, Flag, f0_local0) and f0_local0 < f0_local0) or not (f0_local0 < f0_local0))\n        local f0_local2 = f0_local0[f0_local0]\n        print = nil\n        f0_local0.n = f0_local2\n        f0_local0 = f0_local1\n        f0_local1 = nil\n    end\n    local f0_local0 = 0.001\n    local f0_local1\n    if not (1E-05 < 24) and TARGET_ENE_0 then\n        f0_local1 = not g\n        if false then\n            f0_local1 = false\n        end\n    else\n        f0_local1 = true\n    end\n    local f0_local2 = f0_local1\nelse\nend\nreturn TARGET_ENE_0:AddSubGoal()\n\n",
+    "Error": null,
+    "IrHashes": "cc3382a5 18cf0315 0a8b3d22 c4e5a175 ec68de62 d9f3ad85 da8aa00f 8ff3f7b2 a1e16c05 dd364123 0c86fc09 2227ab96 12279d17 4a4a7a8b 276afa7d 449aaf49 0143772e 51e59bff 79726cdb 08dd9902 7630b14f 362ce2a5 6afeddc3 72924a03 2e28732e 516b777c cac535c2 9d3ca856 0088fcd4 81903583 b761b813 78cf6559 66f957c6 523b9eb3 88c1b817 77980074 12cbb913 203b55c2 b9b3b48b 7a0379ac 90967c04"
+  },
+  {
+    "Name": "random_99_00049",
+    "Text": "AI.floor.Next()\nlocal f0_local0 = -Common\nlocal f0_local1 = TARGET_ENE_0\n\nlocal hp1 = Common.Next:Act01(function (rnd, b5, val6)\n    b5:name(-true, K261, 24)\n    local f1_local0 = val6\n    local f1_local1 = val6.end_\n    local f1_local2 = rnd\n    local f1_local3\n    if (not (val6 >= 2 or rnd) or rnd) and not val6 then\n        f1_local3 = val6\n    else\n        f1_local3 = rnd[b5].floor:Next(K126, rnd, val6, b5)\n        if f1_local3 then\n            f1_local3 = val6.Next[true]:y()\n        end\n    end\n    f1_local1 = f1_local1(f1_local0, f1_local2, f1_local3)\n    b5 = f1_local1\n    \nend, ai.end_[19], _ERRORMESSAGE ^ 20, g)\n\nlocal f0_local2 = f0_local1.y\nf0_local2(not (f0_local1 > \"\r\u000B\f\"), \"\"q\"\")\nhp1.Act01 = hp1\nf0_local2 = not (not (hp1 < 13) or not (f0_local1 <= 1000000000000000))\nlocal f0_local3 = hp1\nlocal f0_local4 = 13\nlocal dist7 = {}\nlocal f0_local5 = string.x:GetDist(f0_local1) > \"\t\"\nlocal rnd11 = f0_local4[f0_local5]()\n\nlocal hp12 = function (rnd13)\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "b8147d0e 0a8e6a3e db451bdc 6279312f 53cd6dac 3865d275 a20221e3 09baf08a 1fdbd2fe 56993828 185fe1d2 7a4abaeb 5bd9bffe 6a2eabd2 166bb755 c1e75a3e d93d381d 778087f7 9d193cc1 8f0ad0c7 46710240 3d6a52ee 4fafabf4 0abc3c8b af07f949 c6fb0ab4 d2b9d5b0 cd239612 064c8ab1 94a3eb80 cce79275 7377c46c 6679ba3d d6326fba 0b0c0468 9b0d3315 d9816fdd"
+  },
+  {
+    "Name": "random_99_00051",
+    "Text": "GOAL_COMMON_Attack.name.end_:GetDist(_ERRORMESSAGE * (false + Flag))\nlocal f0_local0 = f\nlocal f0_local1 = ai[{y = Flag, \"\"q\"\"}]\nf0_local0(f0_local1:n(ai(\"日本語\", 20, GOAL_COMMON_Attack)))()\n\nf(ai.floor.n).GetDist.name:Next(function (b1, dist2, a3)\n    function F28(hp4)\n        \n    end\n\n    a3.name:AddSubGoal(f(a3).end_(K36, 1000000000000000, dist2))\n    \nend, \"ソ連\", nil, Goal_1)\n\nai[65535]:GetDist(math, 9, math)\nif not ai and Flag >= 1 then\n    ai(f(K192).name:n())\nelse\n    local val5 = print .. ai:x() / ai[TARGET_SELF](\"\\\", x) .. nil - 36\nend\nf0_local0 = f(AI)[K398]\nreturn f0_local0:name(not AI, Common ^ ai[GOAL_COMMON_Attack].y:Next(3.14159))\n\n",
+    "Error": null,
+    "IrHashes": "f5754155 adfa7ca5 bf0e4329 42b234d4 448a429b f3d4c90c f4f05598 9bfd0751 c32f803f 2935bd21 fecd72e3 52c2eae7 c8067a48 23330eae 6ec479ac 4a139177 80981e5c cf644149 79ac13b3 1d867d75 3aec36b6 73e5712c ebc81562 a39e2922 bf226909 a1211e57 bec089b5 67eee431 654cfaef 62e351a2 f696a7e6 e3db3748 db612ad3 791ed002 66b09759 41c9a32b 52d84654 5532266b 57172449 3ff30653 f3d83eeb"
+  },
+  {
+    "Name": "stripped_99_00051",
+    "Text": "GOAL_COMMON_Attack.name.end_:GetDist(_ERRORMESSAGE * (false + Flag))\nlocal f0_local0 = f\nlocal f0_local1 = ai[{y = Flag, \"\"q\"\"}]\nf0_local0(f0_local1:n(ai(\"日本語\", 20, GOAL_COMMON_Attack)))()\n\nf(ai.floor.n).GetDist.name:Next(function (f1_arg0, f1_arg1, f1_arg2)\n    function F28(f2_arg0)\n        \n    end\n\n    f1_arg2.name:AddSubGoal(f(f1_arg2).end_(K36, 1000000000000000, f1_arg1))\n    \nend, \"ソ連\", nil, Goal_1)\n\nai[65535]:GetDist(math, 9, math)\nif not ai and Flag >= 1 then\n    ai(f(K192).name:n())\nelse\n    f0_local0 = print .. ai:x() / ai[TARGET_SELF](\"\\\", x) .. nil - 36\nend\nf0_local0 = f(AI)[K398]\nreturn f0_local0:name(not AI, Common ^ ai[GOAL_COMMON_Attack].y:Next(3.14159))\n\n",
+    "Error": null,
+    "IrHashes": "f5754155 adfa7ca5 bf0e4329 42b234d4 448a429b f3d4c90c f4f05598 9bfd0751 c32f803f 2935bd21 fecd72e3 52c2eae7 c8067a48 23330eae 6ec479ac 4a139177 80981e5c cf644149 79ac13b3 1d867d75 3aec36b6 73e5712c ebc81562 a39e2922 bf226909 a1211e57 bec089b5 67eee431 654cfaef 62e351a2 f696a7e6 e3db3748 db612ad3 791ed002 8a3c0380 105b6435 5e47d91b e7e839d6 59e536d8 5583019c 6d02cf84"
+  },
+  {
+    "Name": "random_99_00052",
+    "Text": "local val1 = \"・x\"\nval1.Next()\nval1.GetDist()\nlocal b2 = val1:Act01(val1:AddSubGoal(val1, 10, K146), val1)\nfor f0_local2, f0_local3, f0_local4 in pairs(-val1) do\n    f0_local3 = K53\n    f0_local4[f0_local4](f0_local3.\t.GetDist(f0_local3, 4), false, f0_local3, {[b2] = true})\n\n    local act6 = function ()\n        \n    end\n\n    local f0_local5 = nil\n    local hp8 = true * 360 * \"・x\"\nend\nlocal tmp9 = f(\"・x\").Next.n:floor()\n_ERRORMESSAGE.AddSubGoal(val1 .. K306 - val1.GetDist[val1](tmp9, GOAL_COMMON_Attack, val1), val1, b2)\nlocal f0_local1 = {}\nlocal f0_local2 = x[37]\nlocal dist10 = b2\nlocal tmp13 = f0_local1.y.AddSubGoal:y()\n\n\n",
+    "Error": null,
+    "IrHashes": "9570a9cb 6c0be33b ac98fc28 9f664ffb 5414bed8 af7ac2df 593f59c3 4cc99a76 c402a834 f9532356 0e184d88 0b5c8224 9b826c32 1808665c f00a3dce 7b087a77 503abdd6 2e3eee74 62511d8a 84656b84 71ad02a5 b7a0e5e7 3c899ce9 edd88f48 698a8732 3f60ac29 0f39652d 82543a97 a326f2a8 03849e4b b97474bf 6be949c9 31d0ff19 4a181e2c d0962e7f 70929a3d 04e5cf25"
+  },
+  {
+    "Name": "random_99_00055",
+    "Text": "f(function (act1, hp2, act3, dist4)\n    Tbl.x = function (self)\n        if self[self]:GetDist(\"a\", 1) then\n        end\n        local dist5 = 10\n        dist5.Next.floor(hp2[3](dist5, K164), dist5[dist5][24]:Next(act1, dist4, act1))\n        local act6 = act1\n        if dist5:AddSubGoal() and act6 and not dist5 then\n            TARGET_SELF.name.12:n(hp2.GetDist.AddSubGoal(K347, dist4, act6), dist4, 7, dist4)\n        end\n        \n    end\n\n    \nend)[_ERRORMESSAGE](string, -x, \"12\", Goal_1)\n\nlocal f0_local0 = ai\nlocal f0_local1 = Flag.GetDist[string]\nreturn f0_local0[f0_local1:y(Goal_1)]()\n\n",
+    "Error": null,
+    "IrHashes": "7decbefd d06c19cd e5125947 3a34299a 2a8d1bf1 75801f39 af069b74 b7214b5f 064dfe6d 2a70aeef b5d4a2b9 4d6c271e 8755f3db d9f2ebec 26b703b6 d5ad2c09 263dd35c 0e04e4ca 03fdda50 15e4cd7a 7c982257 71419899 de06128b b1f38f9e 14f85508 695c3f4b 4a941167 ad86a57d 847a740a d44fd899 aee7c047 9ce69250 aeb471a0 252120f7 ec13b562 fcf29b1a a1c690c2"
+  },
+  {
+    "Name": "random_99_00056",
+    "Text": "ai.Act01:Act01(function (act1)\n    function F18(a2)\n        local rnd = \"a\"\n        a2 = rnd\n        rnd.y:AddSubGoal(rnd + a2, {x = act1, n = act1, GetDist = 9999999999, x = K326, n = rnd})\n        rnd(not act1, rnd)\n        \n    end\n\n    math()\n    \nend)\n\nai(TARGET_SELF, 16, ai[ai]:y(), K362)\nlocal a4 = -K347\n\n",
+    "Error": null,
+    "IrHashes": "b45415e5 87464d75 254edea8 c78a055b 7bc3752f 12687da4 3be5ccec 68b47ca9 b1c6d0e3 28060c19 c5de028f dcaac69a 085a7ff5 4bb94a2b c7a131f1 651763f9 72dc477e 30988700 4bef6e3a 11cc4803 28571cc4 a8d8945e de9dfe68 cadcd6a8 f5e4824f af8d7f89 78e9b5c3 5d1cc5a7 04e7a4f1 9ada4a28 202b5d14 a0877f52 5d25bd7f 07cb3a06 9c7ca85e dcf98041 7f506655 005acd08 e138b983 ce48869f a9cf6157"
+  },
+  {
+    "Name": "random_99_00062",
+    "Text": "local b1 = ai.Act01(8 ^ \"日本語\")\nf(b1).Next(b1.Next.Act01:end_(nil, nil) ^ (TARGET_SELF * K279))\n\nfor f0_local0 = function ()\n    local rnd3 = b1\n    local f1_local0 = -1\n    local dist4 = GOAL_COMMON_Attack.floor.Next(K186)\n    local val6 = rnd3:floor(dist4, -rnd3, f1_local0)\n    \nend, b1, 1 do\n    local val7 = x\n\n    Tbl.GetDist = function ()\n        b1:GetDist(val7.GetDist:end_(math, K105, f0_local0, string))\n        \n    end\n\n    CLOSE 4 0 0\nend\nCLOSE 1 0 0\n\n\n",
+    "Error": null,
+    "IrHashes": "b0b61428 54233058 14a8da13 c601c37e 91a14722 c7ea77dc 0d736391 fc6ecda6 73a8ee08 65dca096 4b7f066c d6d03c68 329ceead 8ad000bb ff5b7d51 7117c75c f718bd01 eb71806b edf744bd 397d355b d8e7e016 0d8d2b6c 9a7cb742 ef93d1f7 bd78a755 dfa05f82 8148973e e04c62ac 50a65237 b52eb058 16084a2e 4af511ca c94b3412 cc8f5b01 79fb3bc5 477f90db f735aca3"
+  },
+  {
+    "Name": "random_99_00065",
+    "Text": "_ERRORMESSAGE:GetDist(Common, K53, f(true).end_.y:name(K99), GOAL_COMMON_Attack)\nlocal i1 = g.GetDist\nTARGET_ENE_0.AddSubGoal.end_:y()\nlocal f0_local0 = nil\nf(\"前進する\")(K287, _ERRORMESSAGE)\nf0_local0:name(Flag.Next:n(i1, nil))\ng = not i1\nlocal f0_local1 = i1\nlocal f0_local2 = \"\"\nlocal f0_local3 = nil\ni1 = nil\nf0_local0 = f0_local3\nf0_local1.name = f0_local2\ni1.x.AddSubGoal:GetDist(Flag, false)\nlocal rnd3 = f(_ERRORMESSAGE(f0_local0)).n.end_(i1, i1, Common(K205))\nf0_local2 = ai.GetDist\ni1[f0_local2:y(math)] = f0_local0.AddSubGoal\nrnd3.x = f0_local0[rnd3].floor:end_(false, i1, f0_local0) - f0_local0\nif rnd3 + rnd3.end_.n(i1, K66) > 36 * \"and\" then\n    f0_local2 = TARGET_SELF * f0_local0 - f0_local0.floor:Act01(i1, i1, i1) / 2147483648\n    f0_local3 = \"\"\n    i1 = f(true)[rnd3](9, f0_local0)\n    TARGET_ENE_0 = f0_local3\n    rnd3 = f0_local2\nend\nreturn i1.Act01(ai[Common]:Act01(), _ERRORMESSAGE, K129 ^ rnd3[f0_local0]:x(f0_local0, g, rnd3))\n\n",
+    "Error": null,
+    "IrHashes": "621603fd 97429f4d 3e21ec48 b581e22b 19efaa8f 5eb53e14 9fde26f4 36387a8f 7d1b3ee1 f4a2841f 2f779985 45f89022 b1a2a933 465a5ba1 77979f47 5bebee83 bd2c6fe6 af501f1c c60f0012 6173930c 426ff581 0b8701d3 a71bef7d e84a1828 a2de1b8a 52d5043d f3439c51 7b9dcc1f f5cedb88 80df4a97 cd4301ea 7ce94b39 5ff145c6 d98bfcf1 42eb5168 3af120b4 e01a59fc"
+  },
+  {
+    "Name": "random_99_00069",
+    "Text": "local f0_local0\nif false then\n    f0_local0 = not Goal_1\nelse\n    f0_local0 = false\n    if false then\n        f0_local0 = true\n    end\nend\ng = f0_local0\nTARGET_SELF(29, TARGET_SELF, _ERRORMESSAGE)\ng = ai.GetDist\nlocal act1 = ai:end_(\"\n\")\nact1.x = not (not act1 or K318 ~= true)\nf(act1[print](0.5))[x]:AddSubGoal(K36, act1, act1.y(\"\r\u000B\f\"), not ((not (act1 < ai.Act01(31, act1)) or not (act1 <= TARGET_ENE_0)) and (not (act1[K357][act1](act1) or act1 <= act1) or not (act1[act1](act1) >= act1.AddSubGoal(act1)))))\nfor f0_local1 = K190, not act1, act1 do\n    f0_local1 = x\n    GOAL_COMMON_Attack:end_(x(0.1, K251))\n    local f0_local4 = x\n    local f0_local5 = x[10]:x(x, 9, x, K149)\n    local f0_local6 = Flag.AddSubGoal.GetDist()\n    f0_local4[f0_local5] = AI[true]:Next(K150, act1, x)\n    DIST_Near = f0_local6\n    local i3 = x.日本語()\n    x.AddSubGoal.n:AddSubGoal(-6)\nend\nact1:x(act1)\nlocal dist4 = act1\n\n\n",
+    "Error": null,
+    "IrHashes": "d584c4ec 396df11c 1016957c 20500989 946e0ee5 bb0a65c5 90ef23af a610d842 56239e1d 04244c37 73fff071 9a0a7381 6170d764 123fc462 cffe82b4 0e5fa887 4267dd32 dbaa60e4 0a1fe7ce a918bb29 324c9e90 7a04820a 0f2040d4 dcb2cc14 effced35 a875aff7 2a9bcbe9 c6ef038d 4a06585f 9fe1bd94 1b617b26 183f5c38 49f4452f bcb545dc 747ae53c c46e0841 387cd5f8 0ca9a6c3 a7baf1fc ed3aa541 d9a37039"
+  },
+  {
+    "Name": "stripped_99_00069",
+    "Text": "local f0_local0\nif false then\n    f0_local0 = not Goal_1\nelse\n    f0_local0 = false\n    if false then\n        f0_local0 = true\n    end\nend\ng = f0_local0\nTARGET_SELF(29, TARGET_SELF, _ERRORMESSAGE)\ng = ai.GetDist\nf0_local0 = ai:end_(\"\n\")\nf0_local0.x = not (not f0_local0 or K318 ~= true)\nf(f0_local0[print](0.5))[x]:AddSubGoal(K36, f0_local0, f0_local0.y(\"\r\u000B\f\"), not ((not (f0_local0 < ai.Act01(31, f0_local0)) or not (f0_local0 <= TARGET_ENE_0)) and (not (f0_local0[K357][f0_local0](f0_local0) or f0_local0 <= f0_local0) or not (f0_local0[f0_local0](f0_local0) >= f0_local0.AddSubGoal(f0_local0)))))\nfor f0_local1 = K190, not f0_local0, f0_local0 do\n    f0_local1 = x\n    GOAL_COMMON_Attack:end_(x(0.1, K251))\n    local f0_local4 = x\n    local f0_local5 = x[10]:x(x, 9, x, K149)\n    local f0_local6 = Flag.AddSubGoal.GetDist()\n    f0_local4[f0_local5] = AI[true]:Next(K150, f0_local0, x)\n    DIST_Near = f0_local6\n    f0_local4 = x.日本語()\n    x.AddSubGoal.n:AddSubGoal(-6)\nend\nf0_local0:x(f0_local0)\nlocal f0_local1 = f0_local0\n\n\n",
+    "Error": null,
+    "IrHashes": "d584c4ec 396df11c 1016957c 20500989 946e0ee5 bb0a65c5 90ef23af a610d842 56239e1d 04244c37 73fff071 9a0a7381 6170d764 123fc462 cffe82b4 0e5fa887 4267dd32 dbaa60e4 0a1fe7ce a918bb29 324c9e90 7a04820a 0f2040d4 dcb2cc14 effced35 a875aff7 2a9bcbe9 c6ef038d 4a06585f 9fe1bd94 1b617b26 183f5c38 49f4452f bcb545dc 03ae6c5a 353d9fb7 d2b96808 e5a46437 0d8d768c 7a5ed8cd 78ccd8e5"
+  },
+  {
+    "Name": "random_99_00071",
+    "Text": "local dist1, a2, hp3, dist4 = ai.y:AddSubGoal({})\nif AI ~= hp3 + Common then\n    hp3.GetDist(-hp3, function (tmp5, act6)\n        return act6\n        \n    end, -a2, dist1)\nend\na2[dist4(dist4)] = hp3[2].end_:end_(dist1.y)\nif not dist4 then\n    dist4[hp3(dist1, a2, dist4, true)]()\n    f(K265):name(-34, a2, dist4)\nend\ndist1.x y = hp3[hp3]:AddSubGoal(dist4, {}, hp3[a2].Act01)\nlocal f0_local0 = hp3\nlocal f0_local1 = dist1.・x.GetDist:n(\"\n\", dist1, a2, Flag)\nlocal i7 = hp3[dist1]\n\n",
+    "Error": null,
+    "IrHashes": "d3a1ac07 d5dccab7 e7a02f69 2e6354e4 a6906a5d e74bb078 4a2aa5f6 fc7d9a3f f31b8afd c507320f 15e051c1 8b3fed3b 2198bd70 6c6418e2 b9ae048c cd889fbc 8e8cc9b7 c83a8651 dda89a83 91403281 e6eeae7e 1fab678c 1d9dfd9a 25b82c4d dc145acb 701ededa aac7218e 667f92e8 533a411f e9749f3e 7ed1d385 d8e76bb0 dcfb93c4 b3560d81 7cb4a67e cf3fa9db c4214563"
+  },
+  {
+    "Name": "random_99_00072",
+    "Text": "if ai <= ai(Goal_1, DIST_Near, _ERRORMESSAGE) and ai:end_() or f(14)() then\n    local b1 = function (tmp2)\n        \n    end\n\n    b1.name[b1.GetDist:Act01(b1, \"\", b1) ^ TARGET_ENE_0](b1.GetDist.x:floor(), print)\n    f(true):AddSubGoal()\n    local act3 = b1.name[K21](math, b1.name(), b1)\n    b1 = GOAL_COMMON_Attack\n    AI.n.end_(b1.\\.Next:Act01(), {GetDist = b1, end_ = b1, end_ = act3, [K144] = b1, b1})\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "db2aa1a1 f8ee0571 9b3e57d5 13e8de2c 7e7ba164 26cc14ff 69f9cc5c 963b10ab 5d671af5 bb00d41b f49352e6 d7d8173b 80e024c6 46e8a5b0 59415b52 6a8c6bc0 08f64729 4edcb6c3 f2b7f851 5f7debf3 5af393c6 62055228 bea1269a 2bcc9297 f126cff9 2e27a15a 423c4096 683b9f6c b83f4055 3568e37a bd5ed568 6b7d47b1 06a16e79 b1693819 fa7b4420 146c320c 2b24e974"
+  },
+  {
+    "Name": "stripped_99_00072",
+    "Text": "if ai <= ai(Goal_1, DIST_Near, _ERRORMESSAGE) and ai:end_() or f(14)() then\n    local f0_local0 = function (f1_arg0)\n        \n    end\n\n    f0_local0.name[f0_local0.GetDist:Act01(f0_local0, \"\", f0_local0) ^ TARGET_ENE_0](f0_local0.GetDist.x:floor(), print)\n    f(true):AddSubGoal()\n    local f0_local1 = f0_local0.name[K21](math, f0_local0.name(), f0_local0)\n    f0_local0 = GOAL_COMMON_Attack\n    AI.n.end_(f0_local0.\\.Next:Act01(), {GetDist = f0_local0, end_ = f0_local0, end_ = f0_local1, [K144] = f0_local0, f0_local0})\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "db2aa1a1 f8ee0571 9b3e57d5 13e8de2c 7e7ba164 26cc14ff 69f9cc5c 963b10ab 5d671af5 bb00d41b f49352e6 d7d8173b 80e024c6 46e8a5b0 59415b52 6a8c6bc0 08f64729 4edcb6c3 f2b7f851 5f7debf3 5af393c6 62055228 bea1269a 2bcc9297 f126cff9 2e27a15a 423c4096 683b9f6c b83f4055 3568e37a f9a1a5fb 3ee471c6 93dc9dcb 2af6656b a644daba 37df43d6 9c1b1bfe"
+  },
+  {
+    "Name": "random_99_00075",
+    "Text": "local f0_local0 = {}\nlocal f0_local1 = TARGET_SELF\nf0_local0[Flag] = 36\nlocal f0_local2 = GOAL_COMMON_Attack\nf0_local0[Common] = 0.001\nf0_local0[1], f0_local0[2] = f0_local1, f0_local2\nf0_local1 = x\nf0_local2 = nil\nlocal rnd1 = ai(\"\r\u000B\f\", string)\n\nf0_local0 = x[f0_local0](not (not (\"ソ連\" ~= GOAL_COMMON_Attack:AddSubGoal(K290, rnd1, f0_local0)) or not (ai.GetDist.Act01:Act01(f0_local1, K145, K51) >= 1E+100)), function (a5, a6, dist7, act8)\n    _ERRORMESSAGE = false\n    \nend, f0_local0, f0_local1 - f0_local2)\n\nif rnd1 <= 27 + TARGET_ENE_0.n:x(f0_local1, rnd1, K196, f0_local1) and false and false then\n    rnd1.GetDist(f0_local0, false)\n    local f0_local3 = {}\n    local f0_local4 = true\n    f0_local3.Act01 = f0_local2\n    local f0_local5 = rnd1\n    f0_local3[f0_local1] = f0_local2\n    f0_local3[1], f0_local3[2] = f0_local4, f0_local5\n    f0_local4 = rnd1\n    f0_local5 = f0_local1.floor.n\n    local f0_local6 = false\n    if not (f0_local2 <= f0_local2:Act01(false, 1.5E-07, rnd1) and f0_local1 >= \"a\uF8F3b\" and f0_local1) then\n        f0_local1 = GOAL_COMMON_Attack\n    end\n    rnd1 = f0_local6\n    f0_local4[f0_local3] = f0_local5\n    local act9 = rnd1\n    f0_local4 = false\n    f0_local4 = -f0_local4\n    f0_local5 = f0_local2[0.5]\n    act9.name = f0_local5\n    f0_local0 = f0_local4\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "9b9822e1 e4efcb31 fd373b8b 63614e98 5f87cef4 ef0c1bdd 6b6f175a 2adc363f 58e05d4f ce3c5619 90998c0b e2106407 44136f7a 7853ace3 9e10d9cd 58883d0d 1caceb10 0078aa0c ea7f37b1 5e1c6806 6fce0e1f c22638fd 3555a2eb 165279b6 3ec8133f ddaa9851 a760e943 0a6b1dcd b3e0de94 9cf4e2a2 9ac277a0 d9445547 1e43dbe9 84fc7336 ff79caa2 1dd61298 d40a3818 55f166d3 3e05d96b 57729cfd 0312ba92 7c0fb40e e4b3939d 7c2315bd e3c12e05"
+  },
+  {
+    "Name": "stripped_99_00075",
+    "Text": "local f0_local0 = {}\nlocal f0_local1 = TARGET_SELF\nf0_local0[Flag] = 36\nlocal f0_local2 = GOAL_COMMON_Attack\nf0_local0[Common] = 0.001\nf0_local0[1], f0_local0[2] = f0_local1, f0_local2\nf0_local1 = x\nf0_local2 = nil\nlocal f0_local3 = ai(\"\r\u000B\f\", string)\n\nf0_local0 = x[f0_local0](not (not (\"ソ連\" ~= GOAL_COMMON_Attack:AddSubGoal(K290, f0_local3, f0_local0)) or not (ai.GetDist.Act01:Act01(f0_local1, K145, K51) >= 1E+100)), function (f1_arg0, f1_arg1, f1_arg2, f1_arg3)\n    _ERRORMESSAGE = false\n    \nend, f0_local0, f0_local1 - f0_local2)\n\nif f0_local3 <= 27 + TARGET_ENE_0.n:x(f0_local1, f0_local3, K196, f0_local1) and false and false then\n    f0_local3.GetDist(f0_local0, false)\n    local f0_local4 = {}\n    local f0_local5 = true\n    f0_local4.Act01 = f0_local2\n    local f0_local6 = f0_local3\n    f0_local4[f0_local1] = f0_local2\n    f0_local4[1], f0_local4[2] = f0_local5, f0_local6\n    f0_local5 = f0_local3\n    f0_local6 = f0_local1.floor.n\n    local f0_local7 = false\n    if not (f0_local2 <= f0_local2:Act01(false, 1.5E-07, f0_local3) and f0_local1 >= \"a\uF8F3b\" and f0_local1) then\n        f0_local1 = GOAL_COMMON_Attack\n    end\n    f0_local3 = f0_local7\n    f0_local5[f0_local4] = f0_local6\n    f0_local4 = f0_local3\n    f0_local5 = false\n    f0_local5 = -f0_local5\n    f0_local6 = f0_local2[0.5]\n    f0_local4.name = f0_local6\n    f0_local0 = f0_local5\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "9b9822e1 e4efcb31 fd373b8b 63614e98 5f87cef4 ef0c1bdd 6b6f175a 2adc363f 58e05d4f ce3c5619 90998c0b e2106407 44136f7a 7853ace3 9e10d9cd 58883d0d 1caceb10 0078aa0c ea7f37b1 5e1c6806 6fce0e1f c22638fd 3555a2eb 165279b6 3ec8133f ddaa9851 a760e943 0a6b1dcd b3e0de94 9cf4e2a2 9ac277a0 d9445547 1e43dbe9 84fc7336 ff79caa2 1dd61298 d40a3818 55f166d3 0e60d1a5 018c2938 b47c5589 0e6bfb43 1d6459c2 97ebf982 6990fa4a"
+  },
+  {
+    "Name": "stripped_99_00078",
+    "Text": "ai.floor.floor:GetDist()\n\nlocal function f0_local0(f1_arg0, f1_arg1, f1_arg2, f1_arg3)\n    local f1_local0 = f1_arg0.x.name\n    local f1_local1 = f1_local0\n    f1_local0 = f1_local0.x\n    local f1_local2 = \"\u0001ﾈ\"\n    local f1_local3\n    if not (0.1 >= \"a\") then\n        if false then\n            f1_local3 = not f1_arg1\n        else\n            f1_local3 = false\n        end\n    else\n        f1_local3 = true\n    end\n    f1_local0(f1_local1, f1_local2, f1_local3, ai() / f1_arg3 .. 360, 0.001)\n    f1_arg0 = 34\n    f0_local0 = f1_arg2\n    f1_local0 = g\n    f1_local0 = f1_local0[f1_arg2]\n    f1_local0 = f1_local0.x\n    f1_local1 = K61\n    f1_local2 = GOAL_COMMON_Attack\n    f1_local0 = f1_local0(f1_local1, f1_local2)\n    f1_local0 = not (\"\\\" ~= f1_local0)\n    f1_local1 = K71\n    f1_local2 = f1_arg1.y\n    f1_local3 = f1_local2\n    f1_local2 = f1_local2.AddSubGoal\n    f1_local2 = f1_local2(f1_local3, f0_local0, 0.001, true)\n    f1_local2 = f1_local2 .. f0_local0.Next.AddSubGoal(string)\n    f1_local2 = f1_arg0 * f1_local2\n    return f1_local0, f1_local1, f1_local2\n    \nend\n\nlocal f0_local1 = not ((not (f0_local0 ~= string) or not (f0_local0 <= GOAL_COMMON_Attack())) and not (false <= \"Attack\"))\nf0_local1.end_.floor(f0_local1)\nlocal f0_local2\nif not (f0_local1 > GOAL_COMMON_Attack) then\n    if f0_local1 and f0_local0 then\n        f0_local2 = f0_local0\n    else\n        f0_local2 = f0_local0\n        if false then\n            f0_local2 = false\n        end\n    end\nelse\n    f0_local2 = true\nend\nlocal f0_local3 = Goal_1.Next.floor\nlocal f0_local4 = f0_local1[not f0_local0]:Next(false, f0_local1.AddSubGoal.y:end_(), f0_local2.y[f0_local0]:Act01(9, f0_local0))\nlocal f0_local5 = nil\nlocal f0_local6\nif \"・x\" ~= 5 or f0_local1 then\n    f0_local6 = not f0_local1\n    if false then\n        f0_local6 = false\n    end\nelse\n    f0_local6 = true\nend\nf0_local3(f0_local4, f0_local5, f0_local6, f0_local1.Act01(f0_local0, GOAL_COMMON_Attack, 34, 9))\nf0_local3 = f0_local0\nf0_local4 = f0_local1.Act01\nf0_local4 = f0_local4()\nf0_local3 = f0_local4\nf0_local5 = f0_local3\nf0_local4 = f0_local3.x\nf0_local4 = f0_local4(f0_local5, f0_local0)\nf0_local5 = ai\nf0_local5 = f0_local5(f0_local1, false)\nf0_local5 = f0_local5 * 24\nf0_local5 = f0_local5 - f0_local3:Next(nil, f0_local0)\nf0_local5 = f0_local5 - f0_local2.end_:AddSubGoal()\nf0_local6 = not (f0_local4 or 34 == f0_local4)\nlocal f0_local7 = f0_local3.n(print)\nlocal f0_local8 = \"・\"\n\n",
+    "Error": null,
+    "IrHashes": "f9207be5 70059515 367cb847 fb54c340 7eb13f38 81297aa7 a464a2ce d7823d63 d025ce7e 04384c70 7e7e944a d7d876e1 a43b1074 926dc42b 429c153d 865d4b89 ec43aafe d05385f4 934c8682 51f04b6b 6d1c2a34 d2860652 fd156600 814308c0 3b9c286f 1308c4cd 1c5b47ab 33327ad7 ac282765 ffcc0340 91cac2e4 909be5fe c5058730 fc1c11f7 1e3b67ba aef8d208 efa56074 2868dad0 c52e170c b3370e15 e56677dd"
+  },
+  {
+    "Name": "random_99_00080",
+    "Text": "ai[false](18, not g, DIST_Near - ai.GetDist.y:x() * (math - AI.end_(math)), \"\u0000\")\n\nlocal act = ai.GetDist[TARGET_ENE_0]:AddSubGoal(nil, function (hp, b, hp4)\n    hp = f(\"\n\").y[K128](hp, hp4, nil, hp4)\n    local tmp5 = f(hp(hp, 27, b, false))[Goal_1(K31, b, b, 2)](b + hp4, hp4(b, hp, g), \"Attack\")\n    tmp5 = \"a\"\n    \nend, 2)\n\nact.Act01[act](7, act, print.name.Act01(act, act, act, act))\nf(false):name()\nact.Act01[{[act] = act, x = act, n = K65, [2147483647] = \"x y\"}]:n(Goal_1.end_, act)\nact.floor(act, act:GetDist(act, act, act, \"\"q\"\"), false)\n\n",
+    "Error": null,
+    "IrHashes": "09326a9d 8231c22d 5f845938 aa1af377 697fce3a fbe3829e 45ec0c17 8a3ff0d6 d179332c 8c47a786 f214411e 90ad9423 69b82182 af61d878 9b1ce4de 1d0e63b4 954fdbb1 7548846b 4e7a2955 f456d192 710d825f 99cb54c9 5453336b 5d3883ab 2bb203a6 b75479a8 16d81652 97d77bfe a53cb230 d7193e2b 2a4fa26f 234ac745 d3183dd6 06368711 2dbc6f89 2c33cb2c 6cea086a c843b42f 1e25c96f 3a3cea62 60970afa"
+  },
+  {
+    "Name": "random_99_00081",
+    "Text": "local hp1 = function (act2, act, hp4, val)\n    local rnd6 = 21\n    \nend\n\nlocal i7 = hp1\ni7:n(Flag, DIST_Near, -2)\ni7.y = K117\nlocal tmp = not DIST_Near\ni7.name = DIST_Near\nlocal hp9 = string / tmp - (i7.y:floor(36) .. 28 * DIST_Near)\ntmp()\nreturn 0.1\n\n",
+    "Error": null,
+    "IrHashes": "06ef21a5 ea04d675 133385f8 a207663f 77288590 4e537c27 cf99d2ff 497f7278 990caa86 8ddd2f28 7ff9561a 7e1acff7 5b2a4aba 644c6ed0 780baf86 6845d418 c5a9d121 578e59bf a4b9a01d 844a994f d74bcbf6 d52ded48 3854dec2 4507036b 0c46e9f5 497a7382 0ba89b26 c8b790c4 88e09c23 c08e9ef0 ece305a4 fedf8b32 61d996f6 04d2828d ef38cfd9 55566fb2 b57511da"
+  },
+  {
+    "Name": "stripped_99_00081",
+    "Text": "local f0_local0 = function (f1_arg0, f1_arg1, f1_arg2, f1_arg3)\n    local f1_local0 = 21\n    \nend\n\nlocal f0_local1 = f0_local0\nf0_local1:n(Flag, DIST_Near, -2)\nf0_local1.y = K117\nlocal f0_local2 = not DIST_Near\nf0_local1.name = DIST_Near\nlocal f0_local3 = string / f0_local2 - (f0_local1.y:floor(36) .. 28 * DIST_Near)\nf0_local2()\nreturn 0.1\n\n",
+    "Error": null,
+    "IrHashes": "06ef21a5 ea04d675 133385f8 a207663f 77288590 4e537c27 cf99d2ff 497f7278 990caa86 8ddd2f28 7ff9561a 7e1acff7 5b2a4aba 644c6ed0 780baf86 6845d418 c5a9d121 578e59bf a4b9a01d 844a994f d74bcbf6 d52ded48 3854dec2 4507036b 0c46e9f5 497a7382 0ba89b26 c8b790c4 88e09c23 c08e9ef0 062e1c4c 7f091b2a 04fbec7a 3285306b fab6feef 5fb4d80e d83fcff6"
+  },
+  {
+    "Name": "random_99_00085",
+    "Text": "if Flag and _ERRORMESSAGE == Flag then\nend\nlocal f0_local0 = {[print] = TARGET_ENE_0, [AI] = x, [x] = x, [x] = \"\n\", [GOAL_COMMON_Attack] = \"and\"}\n\nlocal f0_local1 = function (dist, val5, tmp6, tmp7)\n    TARGET_SELF = K55\n    if 5 - tmp7 >= 39 then\n    else\n    end\n    local f1_local0 = function (b9, i10, dist11, dist12)\n        if (not (not i10 and not tmp7) or dist11 ~= dist / ai:Act01(18)) and Goal_1.name.end_() * \"\\\" < true then\n            b9.y.x(tmp7)\n            if \"%d-%s\" ~= i10.Next(\"・x\") then\n            else\n            end\n        end\n        \n    end\n\n    return true + dist:name(f1_local0, tmp7) + \"\u0000\", K324, true\n    \nend\n\nlocal val1 = Goal_1\n\n",
+    "Error": null,
+    "IrHashes": "256c98f1 684d4421 01d05767 e092a5fc 5014a3ea 94700d5d 8730a455 310b4f15 975cf48b 1924b725 3a0d9257 45d01614 79b42fba cf27ba32 ecb0997c 36fdcde0 6f30300f 23176ead 8ad17413 baf4e33d d1b92f14 6b83e66e eba86008 66793771 eaae268b 388f4fc8 ac239044 c10a7bc2 e11c0228 f0e7cb47 2d991a4c 0de47b03 5d7560d8 6eadb5db 8806f813 0facb44e 260989d6"
+  },
+  {
+    "Name": "random_99_00086",
+    "Text": "ai.name[true](K288 * print, GOAL_COMMON_Attack.AddSubGoal.x:x(K72, AI) * nil + string.Next.AddSubGoal:x(Goal_1, Flag, string) / false)\n\nfor f0_local2, f0_local3, f0_local4 in pairs(function ()\n    \nend) do\n    local f0_local5 = nil\n    local f0_local6 = f0_local3 - f0_local5.y(K324)\n    local f0_local7 = K109\n    local f0_local8 = 2147483648\n    f0_local2[23] = f0_local4\n    f0_local2[24] = f0_local8\n    f0_local4[f0_local6] = f0_local7\nend\nlocal hp5 = 16\nCommon.AddSubGoal(hp5, hp5[hp5].前進する(hp5))\nif 0.5 > 65535 then\n    hp5.name:GetDist(0, hp5, K253)\nelseif hp5 == string[hp5].Act01(K85) then\n    hp5.GetDist.floor:Next()\nelseif hp5 or hp5:GetDist() then\nelseif hp5 <= hp5 then\nelseif hp5 and hp5:n() then\nelse\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "6a8fb96d c5f9b2dd 8536574c 15436be5 4a661e71 079f7d67 fd84c71b 70154abc e5e74e3f d35bb8b9 da1ca14b 1c8e00ad 922d862e cdf71c98 04d5b31a 38e581c7 6c418478 66a4da36 2386adac 9744a746 975174a5 7482c337 f50f90b9 ad52819a bd1fa124 5a04d279 6756d11d ec768867 df85f278 c04f05bf ad225ceb 8446236e e8704697 a33b9cbc 935d229f 63b6c1bb 040fda43"
+  },
+  {
+    "Name": "random_99_00089",
+    "Text": "ai.end_.n:end_(function (val, act2)\n    function F51(tmp3, hp4, hp5, hp6)\n        local f2_local0 = nil\n        \n    end\n\n    f(false)(26)\n    if val then\n        local i = act2[val.name(K122, false)].GetDist(\"日本語\", val, ai, \"ソ連\")\n\n        Tbl.Act01 = function (a9)\n            local hp10 = not K340\n            val.name.y:name(hp10)\n            \n        end\n    end\n    \nend, K310, _ERRORMESSAGE, 15)\n\n\n",
+    "Error": null,
+    "IrHashes": "2a61c058 20b97a08 107711e4 1c4d362d 801ef776 fb50b79d b86965bb 4ce3df76 a4cca0b8 a19f90c6 bb184f6c a452839f 41dc32dc 3ed54532 ee156cb8 35291f42 e7477bd5 371e2f73 b95d8541 48df9943 3e18bb50 b9a1d232 d6afcbdc da7388cf 6d7cc979 312d249c 348ff340 3e70992e 9398ed57 4b462952 82ba3c79 ad646d11 0ebdcfe6 0136f7c5 40c36d00 26f9233b e0451a43"
+  },
+  {
+    "Name": "random_99_00090",
+    "Text": "local f0_local0 = ai\nlocal f0_local1 = x\nlocal f0_local2 = {}\nlocal f0_local3 = Goal_1\n\nf0_local2[AI] = function (dist1, b, hp)\n    local function f1_local0(a5, dist6)\n        hp = 5\n        if dist6:floor() > nil then\n        end\n        f1_local0(b, K392, dist6, dist1)\n        \n    end\n\n    return \"\uF8F0\uF8F1\u0080\", not _ERRORMESSAGE\n    \nend\n\nf0_local2[K259] = ai.Act01(4, g, g)\nf0_local2.n = K181\nf0_local2[1] = f0_local3\nf0_local0[f0_local1] = f0_local2\nf0_local0 = TARGET_SELF\nf0_local0 = f0_local0.GetDist\nf0_local1 = {print, TARGET_SELF, false, DIST_Near, math, f(K74).floor:AddSubGoal(string, TARGET_ENE_0, g)}\nf0_local0(f0_local1, print.x.\u0000, f(\"and\").end_:floor(g, math, Common, x))\nf0_local0 = nil\nlocal i8 = -f0_local0\nf0_local2 = nil\n\n",
+    "Error": null,
+    "IrHashes": "cc6a9f3d 832a3a8d 5ae70b6f a4761f0c 7cb44a26 233528a1 83bb7f73 f4931c22 7ab1ee68 8ae94952 1ca569bc d66ad38d f35cb45e ed1a27e0 8b75f02a 26eeeb9c 3a2f8375 36c1ef07 b183d519 7dc7c3f7 ee912330 12e7e086 39274044 2055479b 511e5fe1 e3d5dd04 54ed08c0 b5c2351a f389f3bb 946f534e 6dcc23b2 fa31cecd 005ba2a1 499b5ca8 09f54585 0dae071d 392874f5"
+  },
+  {
+    "Name": "stripped_99_00090",
+    "Text": "local f0_local0 = ai\nlocal f0_local1 = x\nlocal f0_local2 = {}\nlocal f0_local3 = Goal_1\n\nf0_local2[AI] = function (f1_arg0, f1_arg1, f1_arg2)\n    local function f1_local0(f2_arg0, f2_arg1)\n        f1_arg2 = 5\n        if f2_arg1:floor() > nil then\n        end\n        f1_local0(f1_arg1, K392, f2_arg1, f1_arg0)\n        \n    end\n\n    return \"\uF8F0\uF8F1\u0080\", not _ERRORMESSAGE\n    \nend\n\nf0_local2[K259] = ai.Act01(4, g, g)\nf0_local2.n = K181\nf0_local2[1] = f0_local3\nf0_local0[f0_local1] = f0_local2\nf0_local0 = TARGET_SELF\nf0_local0 = f0_local0.GetDist\nf0_local1 = {print, TARGET_SELF, false, DIST_Near, math, f(K74).floor:AddSubGoal(string, TARGET_ENE_0, g)}\nf0_local0(f0_local1, print.x.\u0000, f(\"and\").end_:floor(g, math, Common, x))\nf0_local0 = nil\nf0_local1 = -f0_local0\nf0_local2 = nil\n\n",
+    "Error": null,
+    "IrHashes": "cc6a9f3d 832a3a8d 5ae70b6f a4761f0c 7cb44a26 233528a1 83bb7f73 f4931c22 7ab1ee68 8ae94952 1ca569bc d66ad38d f35cb45e ed1a27e0 8b75f02a 26eeeb9c 3a2f8375 36c1ef07 b183d519 7dc7c3f7 ee912330 12e7e086 39274044 2055479b 511e5fe1 e3d5dd04 54ed08c0 b5c2351a f389f3bb 946f534e 795782e7 ff2dc067 3e03ea57 6de482c6 8391248f ef8066a5 9edf371d"
+  },
+  {
+    "Name": "random_99_00094",
+    "Text": "ai:Next(\"12\", -1 * 10 - 4 * false, _ERRORMESSAGE, false)\n\nlocal b1 = function (tmp2, a3, tmp4)\n    \nend\n\nb1.n:floor(string, b1, f(10000000000000000)[b1]:floor(b1, K179, b1), b1)\nb1 = K279\nlocal hp5 = x:x(b1(), b1, false, \"a\uF8F3b\")\nhp5.Act01.Next:end_()\nlocal a6 = b1 * _ERRORMESSAGE(b1) * b1 .. b1 - K322\nlocal act7 = a6\na6.Next = 123456789\n\n",
+    "Error": null,
+    "IrHashes": "e6d9833a 806eb78a 05a4b215 340b7850 947db6bf 2a6e3e2e fdd6cc6f 33a0cdbc b2e0eb5a 5ca10aac 602c5396 c0b472c1 3bbcaf88 34977042 9fa0f0dc 2990431d 64988674 498e4a7a e769eba0 e65e6563 903e98ce b33571cc fab3bd12 cdcdd7d2 e1cf5faf dd31f785 dfd4f2a3 67b36bc7 d835772d a353a952 5f4a267e 9aac62c0 ffb2adff 5c7ddb14 6cfa13ff fb8d2a94 833fce32 4d43ec49 da61967c 0b25456b 584d38a3"
+  },
+  {
+    "Name": "random_99_00097",
+    "Text": "ai.n.end_(function ()\n    local val = -AI\n    val[val]()\n    if val:floor() or val and (val ~= K136 * val or not val) and val then\n        local tmp2 = val * val / val(_ERRORMESSAGE) * val.Next.name(val) - val ^ val:floor() / (\"\u0000\" - val)\n        val.AddSubGoal(f(16).n.y(10000000000000000, val, TARGET_SELF), true * 20, val)\n    else\n        for f1_local0 = -val, val, 1 do\n            val.・ = x\n        end\n        if not false or val <= val then\n        elseif true ~= ai.y(val) then\n        end\n\n    end\n    \nend, GOAL_COMMON_Attack * ai.y[DIST_Near]() - string:Act01(K190, string, TARGET_ENE_0) * string, ai(\"\uF8F0\uF8F1\u0080\", 11, 123456789, g), string)\n\n\n",
+    "Error": null,
+    "IrHashes": "aaa234a9 b0549279 f5bcd5eb 391356ec bc904efc 33124839 98e3b51b 412430b4 57bd441b 91db942d 5ae0802f bde8a666 8f3ad31d 1bc3ec99 21b4a213 85b582f9 851dd806 95f55af8 ff3bb78a 66ec3148 0eebeaab 01469da9 ceebe33f 57113d0c 7a78e1a2 f2ec96ff 3edfcb46 d97fc23c af9aa248 89a6f279 390fadfa 14ed182a 2e2c3539 4209311b 07a69dde c7046c2f 540540b7"
+  },
+  {
+    "Name": "random_99_00099",
+    "Text": "local f0_local0 = ai\nlocal f0_local1 = x\n\nfunction g(act1, i2, b3)\n    i2.x.y(i2, x, -b3)\n    \nend\n\nf0_local0.GetDist = f0_local1\nlocal rnd4 = K293\nif rnd4 == true / true or (not rnd4 or rnd4:Next()) and not rnd4 then\n    local act = AI\n    f(act)(TARGET_SELF.AddSubGoal:name(1, \"ソ連\", rnd4, \"\"q\"\"), act.AddSubGoal.y:y(K20, 0.1))\nelseif rnd4:Act01() and rnd4 then\nelseif rnd4 >= f(K362).floor.AddSubGoal() then\n    f0_local1 = nil\n    local f0_local2 = rnd4\n    local f0_local3 = K235.floor\n    local f0_local4 = -0.1\n    local act7 = rnd4\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "58487892 88c2b102 a2b65e4c 2007b745 b034e765 6747c751 a33fc9a2 1144d519 b98967d3 9e8bcde9 8b424477 ede54c5e a0bc4eed 7751c779 67814c63 ed68e8ab 166fdf98 be0de1e2 32869784 94bcaef2 cc97f4d5 c6d33cdb 50516521 27ab3a9e 3d59a09c 157b12e1 a7b3e305 fc0da717 93061621 07990872 57f8991f 41993c48 604d9819 7ad0dc7f 97fe24b9 0412764e 7353be06"
+  },
+  {
+    "Name": "stripped_99_00099",
+    "Text": "local f0_local0 = ai\nlocal f0_local1 = x\n\nfunction g(f1_arg0, f1_arg1, f1_arg2)\n    f1_arg1.x.y(f1_arg1, x, -f1_arg2)\n    \nend\n\nf0_local0.GetDist = f0_local1\nf0_local0 = K293\nif f0_local0 == true / true or (not f0_local0 or f0_local0:Next()) and not f0_local0 then\n    f0_local1 = AI\n    f(f0_local1)(TARGET_SELF.AddSubGoal:name(1, \"ソ連\", f0_local0, \"\"q\"\"), f0_local1.AddSubGoal.y:y(K20, 0.1))\nelseif f0_local0:Act01() and f0_local0 then\nelseif f0_local0 >= f(K362).floor.AddSubGoal() then\n    f0_local1 = nil\n    local f0_local2 = f0_local0\n    local f0_local3 = K235.floor\n    local f0_local4 = -0.1\n    local f0_local5 = f0_local0\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "58487892 88c2b102 a2b65e4c 2007b745 b034e765 6747c751 a33fc9a2 1144d519 b98967d3 9e8bcde9 8b424477 ede54c5e a0bc4eed 7751c779 67814c63 ed68e8ab 166fdf98 be0de1e2 32869784 94bcaef2 cc97f4d5 c6d33cdb 50516521 27ab3a9e 3d59a09c 157b12e1 a7b3e305 fc0da717 93061621 07990872 01616adb 5eb26654 3e922205 ff496629 cd1ec70d 2b6eea38 ffcde130"
+  },
+  {
+    "Name": "random_99_00111",
+    "Text": "GOAL_COMMON_Attack.floor[ai[TARGET_SELF](math, AI, \"and\", 1)]:GetDist(_ERRORMESSAGE, false, Common)\n\nai.end_:name(function (tmp1, tmp2, rnd3, b4)\n    local tmp5 = math.GetDist.x(b4 .. rnd3, \"\r\u000B\f\", math)\n    \nend, x, \"日本語\")\n\ng = 37\nai.end_ = ai.name[Common]:Next(ai:Act01(39, false, false, \"\n\"), ai:GetDist(Goal_1) ^ GOAL_COMMON_Attack)\nlocal f0_local0 = DIST_Near\nlocal f0_local1 = K91\nlocal f0_local2 = ai.Act01(\"\"q\"\", g, DIST_Near)\nlocal f0_local3 = K190\ng = f0_local1\ng = f0_local0\nDIST_Near:AddSubGoal(string, x, ai.name(_ERRORMESSAGE, AI))\n\nTbl.floor = function (dist6, i7, a8, i9)\n    \nend\n\ng = false\n\n",
+    "Error": null,
+    "IrHashes": "31a837d0 34a46ea0 f2c69343 c69edac6 498cce20 e409267d 8a7f855a 21c8bc8d ace8ef3f 5a16b07d fbfeceab 1a672b7c 45cadaf3 e9e2aaa5 53fa490f 4922b4d0 d0c8e51f 123acb29 7bab2adb 10b4868f 28e28bdc 4eb95d5a fcfe8c08 99b13148 49970ae3 b4137c49 ce53a64f afa1efbb 4d1c6ff1 e5aff1c8 cbfb4cec 6ef76146 6757a893 e2a4adc2 cc1cd125 2fa63add 8200182a b5bd14d7 47bffd00 72002e82 d3dc54ca"
+  },
+  {
+    "Name": "stripped_99_00111",
+    "Text": "GOAL_COMMON_Attack.floor[ai[TARGET_SELF](math, AI, \"and\", 1)]:GetDist(_ERRORMESSAGE, false, Common)\n\nai.end_:name(function (f1_arg0, f1_arg1, f1_arg2, f1_arg3)\n    local f1_local0 = math.GetDist.x(f1_arg3 .. f1_arg2, \"\r\u000B\f\", math)\n    \nend, x, \"日本語\")\n\ng = 37\nai.end_ = ai.name[Common]:Next(ai:Act01(39, false, false, \"\n\"), ai:GetDist(Goal_1) ^ GOAL_COMMON_Attack)\nlocal f0_local0 = DIST_Near\nlocal f0_local1 = K91\nlocal f0_local2 = ai.Act01(\"\"q\"\", g, DIST_Near)\nlocal f0_local3 = K190\ng = f0_local1\ng = f0_local0\nDIST_Near:AddSubGoal(string, x, ai.name(_ERRORMESSAGE, AI))\n\nTbl.floor = function (f2_arg0, f2_arg1, f2_arg2, f2_arg3)\n    \nend\n\ng = false\n\n",
+    "Error": null,
+    "IrHashes": "31a837d0 34a46ea0 f2c69343 c69edac6 498cce20 e409267d 8a7f855a 21c8bc8d ace8ef3f 5a16b07d fbfeceab 1a672b7c 45cadaf3 e9e2aaa5 53fa490f 4922b4d0 d0c8e51f 123acb29 7bab2adb 10b4868f 28e28bdc 4eb95d5a fcfe8c08 99b13148 49970ae3 b4137c49 ce53a64f afa1efbb 4d1c6ff1 e5aff1c8 cbfb4cec 6ef76146 6757a893 e2a4adc2 ad342666 bade1ba6 ad7bb09a ae438aeb 4fe75000 c889c98a fd46e9f2"
+  },
+  {
+    "Name": "random_99_00114",
+    "Text": "local f0_local0 = ai\nlocal f0_local1 = GOAL_COMMON_Attack\n\nfunction g()\n    ai.n = GOAL_COMMON_Attack\n    ai.floor.Next()\n    for f1_local0 = {end_ = Flag}, f(math).GetDist.Act01(3, GOAL_COMMON_Attack, \"12\"), 1 do\n        x = f(f1_local0)(Flag * nil)\n        x = string\n        local f1_local3 = f\n        local f1_local4 = x[65535]\n        f1_local3(f1_local4:n(100, nil, f1_local0) * f1_local0 - 28)[not x]({})\n    end\n    \n\nend\n\nf0_local0.floor = f0_local1\nif not K252 then\n    local val2 = false\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "7d8ec93d c56fabad 1bcb2e75 9e2882e8 673754d0 3b43173f f3776ac7 18c6a75e 85d4d744 01e83d4e 5295a708 c3ff5c15 1d4a00b7 e998b2e5 d0532163 137ae8a3 05a53646 6be56bac 93700432 952f9338 dff4ca6a 18e4e275 e6c97a8d c06f96a7 c170a4a0 249e3d8f 9a2a4486 b58538e5 343b210a 2214c385 62d3359c 1b96ef90 a7189c88"
+  },
+  {
+    "Name": "stripped_99_00114",
+    "Text": "local f0_local0 = ai\nlocal f0_local1 = GOAL_COMMON_Attack\n\nfunction g()\n    ai.n = GOAL_COMMON_Attack\n    ai.floor.Next()\n    for f1_local0 = {end_ = Flag}, f(math).GetDist.Act01(3, GOAL_COMMON_Attack, \"12\"), 1 do\n        x = f(f1_local0)(Flag * nil)\n        x = string\n        local f1_local3 = f\n        local f1_local4 = x[65535]\n        f1_local3(f1_local4:n(100, nil, f1_local0) * f1_local0 - 28)[not x]({})\n    end\n    \n\nend\n\nf0_local0.floor = f0_local1\nif not K252 then\n    f0_local0 = false\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "7d8ec93d c56fabad 1bcb2e75 9e2882e8 673754d0 3b43173f f3776ac7 18c6a75e 85d4d744 01e83d4e 5295a708 c3ff5c15 1d4a00b7 e998b2e5 d0532163 137ae8a3 05a53646 6be56bac 93700432 952f9338 dff4ca6a 18e4e275 e6c97a8d c06f96a7 c170a4a0 249e3d8f 79461e05 cb21477f 5f5442e8 922a7d19 11511b76 ad54a684 e4cc2aac"
+  },
+  {
+    "Name": "stripped_99_00117",
+    "Text": "f(not ai:AddSubGoal(K374, 0.1)).Next(math(false), ai.AddSubGoal.AddSubGoal:floor(39, 5, Common) - ai.y[nil](_ERRORMESSAGE, math) .. g)\nf(Goal_1:name(10000000000000000, \"\t\"))[AI[21].n:y(0, g)]:Act01(38, print)\ng = x\nlocal f0_local0 = ai.floor(29, \"and\")\nlocal f0_local1\nif ai.name() <= 0.1 and not x then\n    f0_local1 = AI\n    if not f0_local1 then\n    else\n        for , , math do\n            if f0_local0[f0_local0][0]:AddSubGoal(x) - x[4].n() >= 21 then\n            end\n            local f0_local3 = x\n            local f0_local4 = nil\n            f0_local0.n:AddSubGoal(TARGET_SELF, f0_local3[9].name, f0_local3)\n            f0_local4.floor(_ERRORMESSAGE[x](f0_local0, f0_local3, false) .. x, -6)\n        end\n        ai.Act01[ai(math, 1.5E-07, Common)]()\n        f(GOAL_COMMON_Attack[Goal_1].Next(DIST_Near, AI)):x(K342, Common(K74), _ERRORMESSAGE)\n\n        Tbl.GetDist = function ()\n            local f1_local0 = not (ai(math) + 9999999999 == GOAL_COMMON_Attack)\n            f1_local0.end_:AddSubGoal((true - f1_local0:n(f1_local0, f1_local0)) ^ f1_local0, f1_local0, f1_local0, K58)\n            \n        end\n\n        local f0_local0 = ai.end_\n        return f0_local0:end_(37, {[29] = \"12\"})\n        \n\n    end\nend\nf0_local1 = GOAL_COMMON_Attack\n",
+    "Error": null,
+    "IrHashes": "4094188a ff457dfa 8a347427 d08fd954 e56c48e7 cce46822 8f9743be e6eb33a3 9407c132 0c49d3cc 4976afa2 de3a7674 67aef8ed 4e34ad5e 28f7805f 1392a62f 777b6cd8 e1bd23ae 07f2910c 95781dfe 7b5688a5 09d3831f 01148949 b51524e2 2b7f5564 5f306e89 c03fddee 30cd5c08 bfbbe208 ac1bb337 094a68f0 f1814fc3 00cbe92a a5404caf db6648fb 1e24e870 59234b68"
+  },
+  {
+    "Name": "random_99_00119",
+    "Text": "local dist1 = TARGET_SELF[function (hp2)\n    \nend][ai[x]()]\n\nlocal f0_local0 = nil\nlocal rnd4 = K192\nlocal f0_local1 = \"\r\u000B\f\"\nlocal dist5 = f0_local0\nlocal act7 = f0_local1\nlocal val8 = 4 ^ (f0_local1 - f0_local1(_ERRORMESSAGE, true) * f0_local1)\nlocal rnd9 = dist5\nlocal dist = false\n_ERRORMESSAGE.Act01(K209)\n\n",
+    "Error": null,
+    "IrHashes": "03789289 fdcf3ff9 effe8ee6 77d8d40b b1bbe524 1719edb5 ed7258fb 869d503a 10e51ca4 d7f953ca e66cad00 e2f1e423 83404240 712bb3c2 863ecbbc 2ae956fc ba47ce47 8f8ba611 b5bca8e3 244e54dd 275177db 0e75d8f2 e67b1316 73cb02e8 6974aa95 3c72bc34 b89197fe 12a3c020 13e0076a 74e4c67f b0948165 92f7c15a f87f5dd2"
+  },
+  {
+    "Name": "random_99_00121",
+    "Text": "ai.y.GetDist(nil, false)\nlocal f0_local0 = nil.AddSubGoal.end_\nlocal a2 = f0_local0.GetDist:name(\"12\")\nf0_local0[K77] = a2 + f0_local0 .. f0_local0 * f0_local0.y.n:Act01()\nf0_local0.floor:y(a2, a2)\na2 = a2.GetDist(f0_local0, a2(f0_local0, 7))\nlocal i = TARGET_ENE_0.end_[a2(a2, a2)]:x() ^ true\nlocal b = i:y(a2, 123456789, f0_local0, f0_local0)\na2.x:end_(i, f0_local0, a2[i], Goal_1)\nif i <= K106 or a2 < 4 or not (b <= true) then\n    DIST_Near.end_.GetDist(print.floor.name(f0_local0, b, f0_local0, b), not a2)\n    a2.name = f0_local0\n    a2 = true\nend\nlocal f0_local1 = a2.end_\nreturn f0_local1:n()\n\n",
+    "Error": null,
+    "IrHashes": "90ca1c67 8b8306f7 e201bbe8 e4a57071 03db38ba d4fb227c 95661ff9 18363858 adbd579a d23cf388 b0875e3e 51ebf600 b024ab9d 83baf08a abd6af20 b2dd00e0 6834d649 86ba59e7 04a9b0a5 40964717 f062dee6 5a56bc30 23b7de32 22649f33 d0bc671d 5c37baf2 ffbe7d76 f6f56acc 54b1dec1 2db28712 c95bcca0 2a698238 87242f68 656f4115 3f9c5f52 b41a4cb0 f3497e58"
+  },
+  {
+    "Name": "stripped_99_00123",
+    "Text": "local f0_local0 = function ()\n    \nend\n\nfor f0_local1 = f0_local0, f0_local0, 1 do\n    Goal_1:name(32, 21, 1, f0_local1.GetDist.\r\u000B\f:x(false, x, f0_local1, g))\n    local f0_local4 = {[x] = x, [TARGET_ENE_0] = ai[0]:floor(x, K35, 0) - 20, [0] = f0_local0, [DIST_Near] = f0_local0, [x] = -x, [TARGET_SELF] = f0_local0, [Goal_1] = \"\t\", [f0_local0] = GOAL_COMMON_Attack .. ai[x](x, K277, x, 16), [f0_local1] = false, \uF8F0\uF8F1\u0080 = 6, [x] = 0, [x] = 31, [39] = f0_local0, [f0_local1] = f0_local1, [TARGET_SELF] = {f0_local0, 13, \"12\", true, f0_local1, 123456789, x, 10000000000, f0_local1, x, f0_local1, f0_local0, f0_local1, f0_local1, \"・x\", f0_local0, 33, f0_local0, \"12\", 14, Flag, x, f0_local0, x, x, 7, f0_local0, nil, f0_local1, 23, x, f0_local0, 7, f0_local0, _ERRORMESSAGE}, [f0_local0] = x(math, x, \"ソ連\"), [K99] = x, [x] = f0_local1:y(TARGET_SELF), [x] = 32, [x] = \"ソ連\", Attack = x, [_ERRORMESSAGE] = ai.x.floor, [x] = 13, [x] = ai:Act01(x, 1000000000000000, x), [K381] = \"Attack\" + DIST_Near, [f0_local1] = f0_local0, [x] = x - x, [2147483647] = K71, [f0_local0] = ai.Act01[nil]:Next(f0_local0, DIST_Near), a\uF8F3b = f0_local0, [x] = \"\"q\"\", x.floor.y(nil)}\n    f0_local1.name.name(14, TARGET_ENE_0[3], x, not f0_local1)\n    local f0_local5 = f0_local0\nend\n_ERRORMESSAGE = f0_local0\nfor f0_local1 = f0_local0 .. f0_local0.floor:x(f0_local0, f0_local0), f0_local0(8, f0_local0, x, f0_local0), 1 do\n    local f0_local4 = AI.end_.floor:x(34, {\"\", 360, f0_local0, \"・\"}, f0_local0 * math, f0_local1)\nend\n\n\n\n",
+    "Error": null,
+    "IrHashes": "c077cb0e 0198dcde 95b86431 2ae17cb4 f1703aae b6422f18 4df342cf 0e81a2ae 9a2f3c64 3241859e deda54d0 9c89bcb1 71df5234 7c3c3d86 26538e68 16a8907b 9ee8f13d 4f8d5693 c7bc7989 474a63b6 99fbbaf5 abef91e3 590fc409 e82d3bc9 09936752 c8683e90 da29d2f6 f5f9d62a 1b5f4678 27e12449 35118757 15e5d041 d1d65358 3eebc2ed 0a5a3c78 0fd64f5f 6a240268 cf7d2faf 2011f3ae f9175270 3bd2cbb8"
+  },
+  {
+    "Name": "random_99_00129",
+    "Text": "f(-_ERRORMESSAGE)(AI)\n\nlocal tmp1 = function (i2, a3)\n    repeat\n        local i = 5\n        if not ((i:Act01() or not a3) and i2 or i:end_()) then\n        end\n        f(AI.GetDist(i)).x[K341]()\n        i(i2:AddSubGoal(i, \"Attack\"), \"a\uF8F3b\", i2:y(i))\n        if Flag[i2].AddSubGoal:x() > ai[i2].GetDist(i2) and not a3:n() then\n            local tmp5 = i\n        else\n        end\n        i = i2.AddSubGoal\n        i = i.GetDist\n        i = i(a3, 22, i2, a3)\n    until i < a3\n    i = i2.name\n    i = i.y\n    return i(not K118, a3, i2[a3], i2)\n    \n\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "6fd06104 a58becf4 208a4901 5a69178e 36c647b0 44b19dc2 e3b7b502 da67949b 5f5fe066 7c3fc5cc 692624b2 c734096c 162d706d 4cb2a104 2e36e84a c58d8587 801542e0 3e4be4b2 8c6ad52c 2999c4c2 08d31819 12071177 8964ebb5 b3e3814e aa862654 b8937af5 60ed1531 40f61de3 3cc2aff6 caeb2c51 187552ea 9d6cc012 26eb118f 4e61c0c2 49914796 b6e2d4cc c774dae4"
+  },
+  {
+    "Name": "stripped_99_00129",
+    "Text": "f(-_ERRORMESSAGE)(AI)\n\nlocal f0_local0 = function (f1_arg0, f1_arg1)\n    repeat\n        local f1_local0 = 5\n        if not ((f1_local0:Act01() or not f1_arg1) and f1_arg0 or f1_local0:end_()) then\n        end\n        f(AI.GetDist(f1_local0)).x[K341]()\n        f1_local0(f1_arg0:AddSubGoal(f1_local0, \"Attack\"), \"a\uF8F3b\", f1_arg0:y(f1_local0))\n        if Flag[f1_arg0].AddSubGoal:x() > ai[f1_arg0].GetDist(f1_arg0) and not f1_arg1:n() then\n            local f1_local1 = f1_local0\n        else\n        end\n        f1_local0 = f1_arg0.AddSubGoal\n        f1_local0 = f1_local0.GetDist\n        f1_local0 = f1_local0(f1_arg1, 22, f1_arg0, f1_arg1)\n    until f1_local0 < f1_arg1\n    f1_local0 = f1_arg0.name\n    f1_local0 = f1_local0.y\n    return f1_local0(not K118, f1_arg1, f1_arg0[f1_arg1], f1_arg0)\n    \n\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "6fd06104 a58becf4 208a4901 5a69178e 36c647b0 44b19dc2 e3b7b502 da67949b 5f5fe066 7c3fc5cc 692624b2 c734096c 162d706d 4cb2a104 2e36e84a c58d8587 801542e0 3e4be4b2 8c6ad52c 2999c4c2 08d31819 12071177 8964ebb5 b3e3814e aa862654 b8937af5 60ed1531 40f61de3 3cc2aff6 caeb2c51 fe783c55 fd6dee09 bc550bc3 1dde578e 5e7d9064 599d34dc 9a2319d4"
+  },
+  {
+    "Name": "random_99_00141",
+    "Text": "local tmp1 = ai[ai.Next()](29)\nlocal dist2 = true\n\nstring[ai:name(tmp1, 10000000000000000)](f(26).Next.floor:name(23), tmp1, function (b3, i4, hp)\n    \nend)\n\ntmp1.AddSubGoal:Next()\n\nTbl.GetDist = function (self, i6, val7, tmp8, act)\n    dist2.GetDist = string / val7 + 12 .. \"a\uF8F3b\"\n    \nend\n\nlocal rnd10 = (tmp1 + 1) * \"12\" ^ AI.end_.AddSubGoal(true, dist2, dist2)\nlocal f0_local0 = tmp1\nlocal f0_local1 = (Common + 2147483648) ^ ai:x(K70, tmp1, dist2) * rnd10\n_ERRORMESSAGE = rnd10 * dist2[rnd10]() - f(Common).x.end_(tmp1)\ntmp1 = f0_local1\nrnd10 = f0_local0\ntmp1 = AI\n\n",
+    "Error": null,
+    "IrHashes": "b58d3d0a e93ace1a 5a8cfa17 0412fb04 8dab10dc 261932e7 afad69bd 45728e03 e00e8955 29343a73 cc2efbc9 4a1f8136 4d97867b dcbcf9ed 3f2055b7 ff566272 009065b3 5f01af71 b61b1f07 9c502841 44306c80 e7b1fee2 2ac2d5d4 0acec825 3b57aaef 1f576b94 dda6d030 6115a946 f8d3542d 608d1d3a ecc25c0d 92728bb1 325e99f2 6bfe17cf 1c0548bc 074e491c f56fe614"
+  },
+  {
+    "Name": "stripped_99_00141",
+    "Text": "local f0_local0 = ai[ai.Next()](29)\nlocal f0_local1 = true\n\nstring[ai:name(f0_local0, 10000000000000000)](f(26).Next.floor:name(23), f0_local0, function (f1_arg0, f1_arg1, f1_arg2)\n    \nend)\n\nf0_local0.AddSubGoal:Next()\n\nTbl.GetDist = function (f2_arg0, f2_arg1, f2_arg2, f2_arg3, f2_arg4)\n    f0_local1.GetDist = string / f2_arg2 + 12 .. \"a\uF8F3b\"\n    \nend\n\nlocal f0_local2 = (f0_local0 + 1) * \"12\" ^ AI.end_.AddSubGoal(true, f0_local1, f0_local1)\nlocal f0_local3 = f0_local0\nlocal f0_local4 = (Common + 2147483648) ^ ai:x(K70, f0_local0, f0_local1) * f0_local2\n_ERRORMESSAGE = f0_local2 * f0_local1[f0_local2]() - f(Common).x.end_(f0_local0)\nf0_local0 = f0_local4\nf0_local2 = f0_local3\nf0_local0 = AI\n\n",
+    "Error": null,
+    "IrHashes": "b58d3d0a e93ace1a 5a8cfa17 0412fb04 8dab10dc 261932e7 afad69bd 45728e03 e00e8955 29343a73 cc2efbc9 4a1f8136 4d97867b dcbcf9ed 3f2055b7 ff566272 009065b3 5f01af71 b61b1f07 9c502841 44306c80 e7b1fee2 2ac2d5d4 0acec825 3b57aaef 1f576b94 dda6d030 6115a946 f8d3542d 608d1d3a b4ffcc38 567c5fd4 c99eeb62 d8c6c693 d74b48fa daf5f8bc e99c6554"
+  },
+  {
+    "Name": "random_99_00148",
+    "Text": "local f0_local0 = K110\n\nlocal val1 = function (val3, dist4, rnd5)\n    val3 = dist4\n    rnd5[dist4.end_.Act01(65535)].n:Act01(val3[string](val3), rnd5.y(dist4, 10), rnd5)\n    \nend\n\nlocal b6 = f0_local0.Act01(val1, val1, f(f0_local0):AddSubGoal(18, val1, val1), val1[false][math])\nf0_local0.end_[360]:n()\nlocal tmp7, i, hp, val = AI[false].x:Next(val1.AddSubGoal())\nf(val).y.AddSubGoal:end_(i)\nTARGET_SELF.end_[1000000000000000](10000000000000000)\nlocal dist11 = Common\n\n",
+    "Error": null,
+    "IrHashes": "a102ef7d 20573b6d 397b9b5a f1476317 d72a9eaa 7634caae bbfff5ae fe2a0ac5 2029afa3 059e1e95 88a56237 8d620821 40da8aec 1ef9fa62 51e35810 7033b7c0 d7d5b9fd 4c83c3f3 f79da9a1 2e24bf23 9778ab8e a1101b90 54f2cf82 77a1c327 6b647b69 6d5558c2 482ffe9e 125eb534 996e61ef 9fff1b88 525abc66 d23b0dac 7399b69d a176603e 7acba357 755482a4 78c3663c"
+  }
+]
