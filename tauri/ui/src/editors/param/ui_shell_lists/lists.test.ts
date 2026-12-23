@@ -372,3 +372,17 @@ test('an ID that no row can have is said to be missing', async () => {
   await expect.element(page.getByText('no 3000000000')).toBeVisible()
   expect(find).not.toHaveBeenCalled()
 })
+
+test('a param without rows has the menu of the list also on what it says', async () => {
+  const { page, lists, mock } = await setup('rows', { found: 0, total: 0, active: null, selected: 0 })
+  lists.selected.clear()
+  lists.rows['param/rows'] = []
+  lists.changed(mock)
+  const text = page.getByText('PARAM_RowWindow_No_Rows')
+  await expect.element(text).toBeVisible()
+  const { x, y, width, height } = text.element().getBoundingClientRect()
+  const [clientX, clientY] = [x + width / 2, y + height / 2]
+  const how = { bubbles: true, cancelable: true, button: 2, clientX, clientY }
+  document.elementFromPoint(clientX, clientY)!.dispatchEvent(new MouseEvent('contextmenu', how))
+  await expect.element(page.getByText('PARAM_RowWindow_Context_Action_Paste')).toBeVisible()
+})

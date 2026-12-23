@@ -1,6 +1,7 @@
 //! Navigation files: where the navmeshes of a map are and how they connect (NVA, NVVA, NVC), and the older games' own
 //! navmeshes and graphs (NVM, MCP and MCG in DeS and DS1, NGP in DS2).
 
+mod map_fields;
 pub mod mcg;
 pub mod mcp;
 pub mod ngp;

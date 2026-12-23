@@ -425,3 +425,98 @@ test('a key right after a filter is for what the filter finds', async () => {
   await userEvent.keyboard('{ArrowDown}')
   await vi.waitFor(() => expect([...lists.selected]).toEqual([78]))
 })
+
+/** Asks for other rows, which don't come before `release`. */
+async function searching({ page, mock, lists }: Awaited<ReturnType<typeof setup>>, filter: string) {
+  let release = (_?: ApiError) => {}
+  const wait = new Promise<void>((resolve, reject) => (release = (error) => (error ? reject(error) : resolve())))
+  const refresh = lists.handlers['list/refresh']!
+  mock.use({
+    'list/refresh': async (args, context) => {
+      await wait
+      return refresh(args, context)
+    },
+  })
+  await page.rerender({ args: { filter } })
+  return release
+}
+
+test('keys right after a filter are for what the filter finds, one after another', async () => {
+  const onactivate = vi.fn()
+  const all = await setup(names(1000), { onactivate })
+  const { row, lists } = all
+  await row('row 3 name 3').click()
+  await vi.waitFor(() => expect([...lists.selected]).toEqual([4]))
+  const release = await searching(all, 'row 77')
+  await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}{ArrowDown}{Shift>}{ArrowDown}{/Shift}{Control>} {/Control}')
+  expect(onactivate).not.toHaveBeenCalled()
+  release()
+  await afterSelecting(async () => {})
+  expect(onactivate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ cells: ['row 770', 'name 770'] }))
+  await vi.waitFor(() => expect([...lists.selected]).toEqual([772]))
+})
+
+test('a click and a menu are newer than the keys that still wait', async () => {
+  const onactivate = vi.fn()
+  const all = await setup(names(20), { onactivate, menu: () => [{ label: 'Delete', onselect: () => {} }] })
+  const { page, row, lists } = all
+  await row('row 3 name 3').click()
+  let release = await searching(all, 'row')
+  await userEvent.keyboard('{Enter}')
+  await row('row 5 name 5').click()
+  release()
+  await afterSelecting(async () => {})
+  await vi.waitFor(() => expect([...lists.selected]).toEqual([6]))
+  expect(onactivate).not.toHaveBeenCalled()
+
+  release = await searching(all, 'ro')
+  await userEvent.keyboard('{Control>}a{/Control}')
+  await row('row 6 name 6').click({ button: 'right' })
+  await expect.element(page.getByText('Delete')).toBeVisible()
+  release()
+  await afterSelecting(async () => {})
+  await new Promise((resolve) => setTimeout(resolve, 30))
+  expect([...lists.selected]).toEqual([7])
+})
+
+test('keys that wait are for nothing when the search fails or the list is gone', async () => {
+  const onactivate = vi.fn()
+  const all = await setup(names(20), { onactivate })
+  await all.row('row 3 name 3').click()
+  let release = await searching(all, 'row 1')
+  await userEvent.keyboard('{ArrowDown}{Enter}')
+  release(new ApiError({ code: 'Internal', message: 'No answer', details: null }))
+  await expect.element(all.page.getByText('No answer')).toBeVisible()
+  expect(onactivate).not.toHaveBeenCalled()
+  // The rows from before are still there to be used
+  await userEvent.keyboard('{Enter}')
+  expect(onactivate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id: 4 }))
+
+  release = await searching(all, 'row 2')
+  await userEvent.keyboard('{ArrowDown}{Enter}')
+  await all.page.unmount()
+  release()
+  await new Promise((resolve) => setTimeout(resolve, 30))
+  expect(onactivate).toHaveBeenCalledOnce()
+})
+
+test.for([
+  ['Ctrl+A', '{Control>}a{/Control}'],
+  ['Ctrl+Space', '{Control>} {/Control}'],
+  ['an arrow', '{ArrowDown}'],
+] as const)('what waits for the selection is not for a later key: %s', async ([, later]) => {
+  const all = await setup(names(1000))
+  const { row, mock, lists } = all
+  await row('row 3 name 3').click()
+  await vi.waitFor(() => expect([...lists.selected]).toEqual([4]))
+  const release = await searching(all, 'row 77')
+  let selected: number[] = []
+  mock.use({ 'edit/undo': () => ((selected = [...lists.selected]), null as never) })
+  await userEvent.keyboard('{ArrowDown}')
+  const done = afterSelecting(() => projectApi(1).call('edit/undo', { editor: 'test', view: 0 }))
+  await userEvent.keyboard(later)
+  release()
+  await done
+  expect(selected).toEqual([78])
+  await vi.waitFor(() => expect([...lists.selected]).not.toEqual([78]))
+})

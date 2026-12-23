@@ -12,18 +12,15 @@ use super::history::broke;
 pub struct Compound {
     pub description: Description,
     actions: Vec<Box<dyn Action>>,
-    forward: bool,
 }
 
 impl Compound {
     pub fn new(description: Description, actions: Vec<Box<dyn Action>>) -> Self {
-        Self { description, actions, forward: false }
+        Self { description, actions }
     }
 
-    /// Undoes the actions in the order they were done, as `ViewportCompoundAction.cs` does. Others undo the last one first.
-    #[must_use]
-    pub fn undone_forward(self) -> Self {
-        Self { forward: true, ..self }
+    pub fn actions(&self) -> &[Box<dyn Action>] {
+        &self.actions
     }
 
     pub fn is_empty(&self) -> bool {
@@ -66,15 +63,6 @@ impl Compound {
         }
         Ok(all.into())
     }
-
-    fn undo_order(&self) -> Vec<usize> {
-        let count = self.actions.len();
-        if self.forward {
-            (0..count).collect()
-        } else {
-            (0..count).rev().collect()
-        }
-    }
 }
 
 impl Action for Compound {
@@ -84,7 +72,7 @@ impl Action for Compound {
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
-        let order = self.undo_order();
+        let order: Vec<_> = (0..self.actions.len()).rev().collect();
         self.run(project, &order, |action, project| action.undo(project), |action, project| action.apply(project, true))
     }
 

@@ -21,6 +21,7 @@
     const [shown, project] = [editor, shell.selected]
     untrack(() => {
       const dock = shell.needDock(shown, project)
+      if (dock?.api) void shell.askTools(shown, dock.api.id)
       // The keyboard goes on in the editor that is shown now
       if (dock?.ready) requestAnimationFrame(() => shell.dock === dock && dock.focus())
     })
