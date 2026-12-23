@@ -80,11 +80,18 @@ export class GridEdits {
     this.fetch(source, name).catch(() => this.#asked.delete(`${source}\n${name}`))
   }
 
-  /** The texts are in another language now. */
-  forget() {
-    for (const key of this.#asked) {
-      const [source, name] = key.split('\n') as [string, string]
-      void this.fetch(source, name).catch(() => {})
+  #renewing = false
+  #again = false
+  /** The options may have other names now. One round at a time, however often this comes. */
+  async renew() {
+    this.#again = true
+    if (this.#renewing) return
+    this.#renewing = true
+    while (this.#again) {
+      this.#again = false
+      const lists = [...this.#asked].map((key) => key.split('\n') as [string, string])
+      await Promise.allSettled(lists.map(([source, name]) => this.fetch(source, name)))
     }
+    this.#renewing = false
   }
 }

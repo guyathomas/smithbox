@@ -1,0 +1,1213 @@
+[
+  {
+    "name": "",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2166136261
+  },
+  {
+    "name": "c107001001",
+    "sound_id": {
+      "kind": "c",
+      "number": 107001001
+    },
+    "play": "Play_c107001001",
+    "alias": null,
+    "language_base": null,
+    "hash": 2516426436
+  },
+  {
+    "name": "c107001001b",
+    "sound_id": {
+      "kind": "c",
+      "number": 107001001
+    },
+    "play": "Play_c107001001",
+    "alias": null,
+    "language_base": null,
+    "hash": 3795906286
+  },
+  {
+    "name": "Play_c107001001",
+    "sound_id": {
+      "kind": "c",
+      "number": 107001001
+    },
+    "play": "Play_c107001001",
+    "alias": null,
+    "language_base": null,
+    "hash": 598641495
+  },
+  {
+    "name": "Stop_s000806100",
+    "sound_id": {
+      "kind": "s",
+      "number": 806100
+    },
+    "play": "Play_s000806100",
+    "alias": null,
+    "language_base": null,
+    "hash": 355722182
+  },
+  {
+    "name": "play_S000806100_QU_v2",
+    "sound_id": {
+      "kind": "s",
+      "number": 806100
+    },
+    "play": "Play_s000806100",
+    "alias": null,
+    "language_base": null,
+    "hash": 2674182508
+  },
+  {
+    "name": "STOP_x123456",
+    "sound_id": {
+      "kind": "x",
+      "number": 123456
+    },
+    "play": "Play_x000123456",
+    "alias": null,
+    "language_base": null,
+    "hash": 1680451581
+  },
+  {
+    "name": "s000806100.wav",
+    "sound_id": {
+      "kind": "s",
+      "number": 806100
+    },
+    "play": "Play_s000806100",
+    "alias": null,
+    "language_base": null,
+    "hash": 3702608791
+  },
+  {
+    "name": "s000806100.WAV",
+    "sound_id": {
+      "kind": "s",
+      "number": 806100
+    },
+    "play": "Play_s000806100",
+    "alias": null,
+    "language_base": null,
+    "hash": 3702608791
+  },
+  {
+    "name": ".wav",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 524825105
+  },
+  {
+    "name": "c12345",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3168463741
+  },
+  {
+    "name": "c123456",
+    "sound_id": {
+      "kind": "c",
+      "number": 123456
+    },
+    "play": "Play_c000123456",
+    "alias": null,
+    "language_base": null,
+    "hash": 3382752753
+  },
+  {
+    "name": "c1234567890",
+    "sound_id": {
+      "kind": "c",
+      "number": 1234567890
+    },
+    "play": "Play_c1234567890",
+    "alias": null,
+    "language_base": null,
+    "hash": 2932825119
+  },
+  {
+    "name": "c12345678901",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1332610300
+  },
+  {
+    "name": "c3471_attack_swing",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1660980327
+  },
+  {
+    "name": "c1010_v_attack1",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 4244598787
+  },
+  {
+    "name": "c123456dummy",
+    "sound_id": {
+      "kind": "c",
+      "number": 123456
+    },
+    "play": "Play_c000123456",
+    "alias": null,
+    "language_base": null,
+    "hash": 3379509671
+  },
+  {
+    "name": "c123456_",
+    "sound_id": {
+      "kind": "c",
+      "number": 123456
+    },
+    "play": "Play_c000123456",
+    "alias": null,
+    "language_base": null,
+    "hash": 1493068348
+  },
+  {
+    "name": "c123456-1",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1719752955
+  },
+  {
+    "name": "c123456b1",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 427876258
+  },
+  {
+    "name": "c123456b_1",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 4058009109
+  },
+  {
+    "name": "c123456_b1",
+    "sound_id": {
+      "kind": "c",
+      "number": 123456
+    },
+    "play": "Play_c000123456",
+    "alias": null,
+    "language_base": null,
+    "hash": 493983379
+  },
+  {
+    "name": "cc123456",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2487874174
+  },
+  {
+    "name": "123456",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3942681528
+  },
+  {
+    "name": "Play_123456",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 244894611
+  },
+  {
+    "name": "Pause_c123456",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3068269618
+  },
+  {
+    "name": "Play_Play_c123456",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 10293439
+  },
+  {
+    "name": "c123456\n",
+    "sound_id": {
+      "kind": "c",
+      "number": 123456
+    },
+    "play": "Play_c000123456",
+    "alias": null,
+    "language_base": null,
+    "hash": 1493068393
+  },
+  {
+    "name": "c123456\n\n",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2172748609
+  },
+  {
+    "name": "c123456.wav.wav",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3479966417
+  },
+  {
+    "name": "c١٢٣٤٥٦",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2586964433
+  },
+  {
+    "name": "c12345٦",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3382752673
+  },
+  {
+    "name": "é123456",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2795523711
+  },
+  {
+    "name": "İ123456",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3108557590
+  },
+  {
+    "name": "ſ123456",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2509799693
+  },
+  {
+    "name": "Sſop_c123456",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3049561421
+  },
+  {
+    "name": "c000000",
+    "sound_id": {
+      "kind": "c",
+      "number": 0
+    },
+    "play": "Play_c000000000",
+    "alias": null,
+    "language_base": null,
+    "hash": 3750296188
+  },
+  {
+    "name": "v9999999999",
+    "sound_id": {
+      "kind": "v",
+      "number": 9999999999
+    },
+    "play": "Play_v9999999999",
+    "alias": null,
+    "language_base": null,
+    "hash": 1254903319
+  },
+  {
+    "name": "c123456 ",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1493068355
+  },
+  {
+    "name": " c123456",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 377823735
+  },
+  {
+    "name": "é.wav",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2468797134
+  },
+  {
+    "name": "wav",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1113986029
+  },
+  {
+    "name": "a.wav",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2410519238
+  },
+  {
+    "name": "cs_c2010",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c2010"
+    },
+    "language_base": null,
+    "hash": 8454548
+  },
+  {
+    "name": "CS_C2010",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c2010"
+    },
+    "language_base": null,
+    "hash": 8454548
+  },
+  {
+    "name": "fdp_c1070",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c1070"
+    },
+    "language_base": null,
+    "hash": 2456610965
+  },
+  {
+    "name": "frpg2_c1000",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c1000"
+    },
+    "language_base": null,
+    "hash": 218410873
+  },
+  {
+    "name": "frpg_c1070",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c1070"
+    },
+    "language_base": null,
+    "hash": 91165190
+  },
+  {
+    "name": "sprj_c1020",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c1020"
+    },
+    "language_base": null,
+    "hash": 512284339
+  },
+  {
+    "name": "fdlc_c1",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 4178576971
+  },
+  {
+    "name": "fdlc_c1234",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c1234"
+    },
+    "language_base": null,
+    "hash": 3131506474
+  },
+  {
+    "name": "cs_cs_c2010",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 328691655
+  },
+  {
+    "name": "c2010",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c2010"
+    },
+    "language_base": null,
+    "hash": 3040376389
+  },
+  {
+    "name": "c20100",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2363633327
+  },
+  {
+    "name": "c201",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 552783063
+  },
+  {
+    "name": "c2010\n",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c2010"
+    },
+    "language_base": null,
+    "hash": 2363633301
+  },
+  {
+    "name": "vc100",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2598106481
+  },
+  {
+    "name": "vc100a",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 960716930
+  },
+  {
+    "name": "VC123",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2564551208
+  },
+  {
+    "name": "vc12",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 418300505
+  },
+  {
+    "name": "aeg027_002",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Asset": "aeg027_002"
+    },
+    "language_base": null,
+    "hash": 2741633140
+  },
+  {
+    "name": "AEG027_002",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Asset": "aeg027_002"
+    },
+    "language_base": null,
+    "hash": 2741633140
+  },
+  {
+    "name": "cs_aeg027_002",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Asset": "aeg027_002"
+    },
+    "language_base": null,
+    "hash": 752154175
+  },
+  {
+    "name": "aeg27_002",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3383284672
+  },
+  {
+    "name": "aeg027_002_1",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3935941832
+  },
+  {
+    "name": "cs_m10",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_00_00_00",
+        "prefix": "m10_"
+      }
+    },
+    "language_base": null,
+    "hash": 2025567016
+  },
+  {
+    "name": "fdp_m30",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m30_00_00_00",
+        "prefix": "m30_"
+      }
+    },
+    "language_base": null,
+    "hash": 409391380
+  },
+  {
+    "name": "m10_00",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_00_00_00",
+        "prefix": "m10_00_"
+      }
+    },
+    "language_base": null,
+    "hash": 829883280
+  },
+  {
+    "name": "m10_00_01",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_00_01_00",
+        "prefix": "m10_00_01_"
+      }
+    },
+    "language_base": null,
+    "hash": 4082601798
+  },
+  {
+    "name": "m10_00_01_02",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_00_01_02",
+        "prefix": "m10_00_01_02"
+      }
+    },
+    "language_base": null,
+    "hash": 55261911
+  },
+  {
+    "name": "m10_00_01_02_03",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1839124057
+  },
+  {
+    "name": "m1",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1685527111
+  },
+  {
+    "name": "m100",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3857574047
+  },
+  {
+    "name": "M61_44_54",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m61_44_54_00",
+        "prefix": "m61_44_54_"
+      }
+    },
+    "language_base": null,
+    "hash": 2846769040
+  },
+  {
+    "name": "s10_00_0030",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_00_00_00",
+        "prefix": "m10_00_"
+      }
+    },
+    "language_base": null,
+    "hash": 3686952464
+  },
+  {
+    "name": "frpg_s10_01_0030",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_01_00_00",
+        "prefix": "m10_01_"
+      }
+    },
+    "language_base": null,
+    "hash": 2487335083
+  },
+  {
+    "name": "s10_00_003",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1870212448
+  },
+  {
+    "name": "s10_00_00300",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 51593984
+  },
+  {
+    "name": "m١٢",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m١٢_00_00_00",
+        "prefix": "m١٢_"
+      }
+    },
+    "language_base": null,
+    "hash": 1048449623
+  },
+  {
+    "name": "c١٢٣٤",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c١٢٣٤"
+    },
+    "language_base": null,
+    "hash": 512515256
+  },
+  {
+    "name": "cs_",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 748129690
+  },
+  {
+    "name": "cs",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1853303367
+  },
+  {
+    "name": "ééé",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2680581080
+  },
+  {
+    "name": "sprj_c1020_eng",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "sprj_c1020",
+    "hash": 1729503062
+  },
+  {
+    "name": "vm10_enu",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "vm10",
+    "hash": 2608535578
+  },
+  {
+    "name": "vm10_ENU",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "vm10",
+    "hash": 2608535578
+  },
+  {
+    "name": "vm10_en",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3030992693
+  },
+  {
+    "name": "_eng",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1997555044
+  },
+  {
+    "name": "x_eng_eng",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "x_eng",
+    "hash": 897378531
+  },
+  {
+    "name": "a\nb_eng",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3627818699
+  },
+  {
+    "name": "b_eng\n",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "b",
+    "hash": 3273998302
+  },
+  {
+    "name": "b_kok_",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1465037908
+  },
+  {
+    "name": "main_thth",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "main",
+    "hash": 931889697
+  },
+  {
+    "name": "a_ded",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 982050344
+  },
+  {
+    "name": "a_eng",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1132901767
+  },
+  {
+    "name": "a_enu",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1132901781
+  },
+  {
+    "name": "a_esa",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1619452902
+  },
+  {
+    "name": "a_ese",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1619452898
+  },
+  {
+    "name": "a_frf",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1501862285
+  },
+  {
+    "name": "a_iti",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1300089643
+  },
+  {
+    "name": "a_jaj",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1383727584
+  },
+  {
+    "name": "a_ptb",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1533740361
+  },
+  {
+    "name": "a_kok",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1685577506
+  },
+  {
+    "name": "a_zht",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1800608001
+  },
+  {
+    "name": "a_zhs",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1800608006
+  },
+  {
+    "name": "a_rur",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1315337204
+  },
+  {
+    "name": "a_plp",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1667961267
+  },
+  {
+    "name": "a_ara",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 1469145817
+  },
+  {
+    "name": "a_thth",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "a",
+    "hash": 2522968533
+  },
+  {
+    "name": "é_jaj",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": "é",
+    "hash": 322976136
+  },
+  {
+    "name": "a_eſa",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1418121410
+  },
+  {
+    "name": "Init",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1355168291
+  },
+  {
+    "name": "ÉA",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3900172835
+  },
+  {
+    "name": "K",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 84696436
+  },
+  {
+    "name": "İ",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 84696367
+  },
+  {
+    "name": "\uD83D\uDE00",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 343317638
+  },
+  {
+    "name": "init.bnk",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3849858826
+  },
+  {
+    "name": "aeg027_002\n",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Asset": "aeg027_002\n"
+    },
+    "language_base": null,
+    "hash": 3017717398
+  },
+  {
+    "name": "cs_m10\n",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_00_00_00",
+        "prefix": "m10_"
+      }
+    },
+    "language_base": null,
+    "hash": 930809842
+  },
+  {
+    "name": "m10_00_01_02\n",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_00_01_02",
+        "prefix": "m10_00_01_02"
+      }
+    },
+    "language_base": null,
+    "hash": 107847807
+  },
+  {
+    "name": "s10_00_0030\n",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_00_00_00",
+        "prefix": "m10_00_"
+      }
+    },
+    "language_base": null,
+    "hash": 51594042
+  },
+  {
+    "name": "vc100\n",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 960717033
+  },
+  {
+    "name": "aeg٠٢٧_002",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Asset": "aeg٠٢٧_002"
+    },
+    "language_base": null,
+    "hash": 4289442500
+  },
+  {
+    "name": "s١٠_00_0030",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m١٠_00_00_00",
+        "prefix": "m١٠_00_"
+      }
+    },
+    "language_base": null,
+    "hash": 3597266000
+  },
+  {
+    "name": "s10_00_00٣٠",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_00_00_00",
+        "prefix": "m10_00_"
+      }
+    },
+    "language_base": null,
+    "hash": 2881626864
+  },
+  {
+    "name": "m10_٠٠",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Map": {
+        "exact_id": "m10_٠٠_00_00",
+        "prefix": "m10_٠٠_"
+      }
+    },
+    "language_base": null,
+    "hash": 24557680
+  },
+  {
+    "name": "s10_00_0030_1",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 1179854732
+  },
+  {
+    "name": "s1_00_0030",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2261105842
+  },
+  {
+    "name": "aeg0270_002",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 2602564602
+  },
+  {
+    "name": "aeg027_0020",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3017717420
+  },
+  {
+    "name": "fdp_vc100",
+    "sound_id": null,
+    "play": null,
+    "alias": null,
+    "language_base": null,
+    "hash": 3325033018
+  },
+  {
+    "name": "fdp_c2010\n",
+    "sound_id": null,
+    "play": null,
+    "alias": {
+      "Character": "c2010"
+    },
+    "language_base": null,
+    "hash": 2148565808
+  }
+]

@@ -4,6 +4,7 @@
 //! - [`shapes`] reads a shape object into a [`Shape`](shapes::Shape), whatever SDK it is from.
 //! - [`collision`] finds the bodies of a file and turns their shapes into triangles.
 //! - [`hull`] makes the convex hull of points.
+//! - [`builders`] makes collision shapes.
 //! - [`nav`] reads and writes navigation meshes, their face trees, clearance caches, user edges and cost graphs.
 //!
 //! ```
@@ -16,6 +17,7 @@
 //! }
 //! ```
 
+pub mod builders;
 pub mod collision;
 pub mod hull;
 pub mod nav;

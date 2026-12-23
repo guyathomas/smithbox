@@ -1,0 +1,53 @@
+import type { Page } from '../../../bindings/ed-project/metadata_ui'
+
+/** The keys of the C# texts. Both pages have the same ones under other names. */
+export const keys = {
+  Aliases: {
+    need: 'PROJECT_Tab_Aliases_Need',
+    lists: 'META_AliasMenu_Header_Aliases',
+    choose: 'META_AliasMenu_Select_Alias_Type',
+    chooseBody: 'META_AliasMenu_Select_Alias_Type_Body',
+    listFilter: 'META_EnumMenu_Enum_Filter_Hint',
+    filter: 'META_AliasMenu_Alias_Filter_Hint',
+    addFirst: 'META_AliasMenu_Action_Add_Alias',
+    add: 'META_AliasMenu_Button_Add_Alias_TT',
+    sort: 'META_AliasMenu_Button_Sort_Aliases_TT',
+    readOnly: 'META_AliasMenu_Button_Read_Only_Toggle_TT',
+    readOnlyOn: 'META_AliasMenu_Alias_Read_Only_Active',
+    readOnlyOff: 'META_AliasMenu_Alias_Read_Only_Inactive',
+    count: 'META_AliasMenu_Alias_Count',
+    move: 'META_AliasMenu_Drag_Action_TT',
+    saveLocal: 'META_AliasMenu_Menu_Save_Local_Aliases',
+    saveLocalTip: 'META_AliasMenu_Menu_Save_Local_Aliases_TT',
+    saveBase: 'META_AliasMenu_Menu_Save_Base_Aliases',
+    toBase: 'META_AliasMenu_Menu_Save_Shortcut_Saves_To_Base_Source',
+    toBaseTip: 'META_AliasMenu_Menu_Save_Shortcut_Saves_To_Base_Source_TT',
+    atTop: 'META_AliasMenu_Menu_Insert_New_At_Top',
+    atTopTip: 'META_AliasMenu_Menu_Insert_New_At_Top_TT',
+  },
+  Enums: {
+    need: 'PROJECT_Tab_Enums_Need',
+    lists: 'META_EnumMenu_Header_Enums',
+    choose: 'META_EnumMenu_Select_Enum',
+    chooseBody: undefined,
+    listFilter: 'META_EnumMenu_Enum_Filter_Hint',
+    filter: 'META_EnumMenu_Enum_Option_Filter_Hint',
+    addFirst: 'META_EnumMenu_Add_Enum_Option',
+    add: 'META_EnumMenu_Button_Add_Enum_Option_TT',
+    sort: 'META_EnumMenu_Button_Sort_Enum_Options_TT',
+    readOnly: 'META_EnumMenu_Button_Read_Only_Toggle_TT',
+    readOnlyOn: 'META_EnumMenu_Enum_Read_Only_Active',
+    readOnlyOff: 'META_EnumMenu_Enum_Read_Only_Inactive',
+    count: 'META_EnumMenu_Enum_Count',
+    move: 'META_EnumMenu_Drag_Action_TT',
+    saveLocal: 'META_EnumMenu_Menu_Save_Local_Enums',
+    saveLocalTip: 'META_Save_Local_Enums_TT',
+    saveBase: 'META_EnumMenu_Menu_Save_Base_Enums',
+    toBase: 'META_EnumMenu_Menu_Save_Shortcut_Saves_To_Base_Source',
+    toBaseTip: 'META_EnumMenu_Menu_Save_Shortcut_Saves_To_Base_Source_TT',
+    atTop: 'META_EnumMenu_Menu_Insert_New_At_Top',
+    atTopTip: 'META_EnumMenu_Menu_Insert_New_At_Top_TT',
+  },
+} satisfies Record<Page, Record<string, string | undefined>>
+
+export type Keys = (typeof keys)[Page]

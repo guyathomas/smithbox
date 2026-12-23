@@ -1,0 +1,911 @@
+{
+  "Types": {
+    "SoulsFormats.ACB": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "BigEndian",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        },
+        {
+          "Name": "Assets",
+          "Type": "List<SoulsFormats.ACB+Asset>",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null
+        }
+      ]
+    },
+    "SoulsFormats.ACB+Asset": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": true,
+      "CanCreate": false,
+      "Fields": [
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.ACB+AssetType",
+          "Set": "None",
+          "IsNull": true,
+          "Default": null
+        },
+        {
+          "Name": "AbsolutePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null
+        },
+        {
+          "Name": "RelativePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null
+        }
+      ]
+    },
+    "SoulsFormats.ACB+Asset+GITexture": {
+      "Base": "SoulsFormats.ACB+Asset",
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "AbsolutePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "RelativePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.ACB+AssetType",
+          "Set": "None",
+          "IsNull": false,
+          "Default": "GITexture"
+        },
+        {
+          "Name": "Unk10",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk14",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.ACB+Asset+General": {
+      "Base": "SoulsFormats.ACB+Asset",
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "AbsolutePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "RelativePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.ACB+AssetType",
+          "Set": "None",
+          "IsNull": false,
+          "Default": "General"
+        }
+      ]
+    },
+    "SoulsFormats.ACB+Asset+Model": {
+      "Base": "SoulsFormats.ACB+Asset",
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "AbsolutePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "RelativePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.ACB+AssetType",
+          "Set": "None",
+          "IsNull": false,
+          "Default": "Model"
+        },
+        {
+          "Name": "Unk0A",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Members",
+          "Type": "SoulsFormats.ACB+Asset+Model+MemberList",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null
+        },
+        {
+          "Name": "DrawDistance",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "MeshLodRate",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Reflectible",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "true"
+        },
+        {
+          "Name": "NormalInteraction",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        },
+        {
+          "Name": "Unk20",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "RenderType",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "DisableShadowSource",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        },
+        {
+          "Name": "DisableShadowTarget",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        },
+        {
+          "Name": "Unk27",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        },
+        {
+          "Name": "Unk28",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk2C",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        },
+        {
+          "Name": "FixToCamera",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        },
+        {
+          "Name": "Unk2E",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        },
+        {
+          "Name": "LowTextureDistance",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "CheapRenderDistance",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk34",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk35",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        },
+        {
+          "Name": "Unk36",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        },
+        {
+          "Name": "Unk37",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false"
+        }
+      ]
+    },
+    "SoulsFormats.ACB+Asset+Model+Member": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Text",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "Unk04",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.ACB+Asset+Model+MemberList": {
+      "Base": null,
+      "Items": "SoulsFormats.ACB+Asset+Model+Member",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Unk00",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.ACB+Asset+Motion": {
+      "Base": "SoulsFormats.ACB+Asset",
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "AbsolutePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "RelativePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.ACB+AssetType",
+          "Set": "None",
+          "IsNull": false,
+          "Default": "Motion"
+        }
+      ]
+    },
+    "SoulsFormats.ACB+Asset+PWV": {
+      "Base": "SoulsFormats.ACB+Asset",
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "AbsolutePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "RelativePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.ACB+AssetType",
+          "Set": "None",
+          "IsNull": false,
+          "Default": "PWV"
+        }
+      ]
+    },
+    "SoulsFormats.ACB+Asset+Texture": {
+      "Base": "SoulsFormats.ACB+Asset",
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "AbsolutePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "RelativePath",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": ""
+        },
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.ACB+AssetType",
+          "Set": "None",
+          "IsNull": false,
+          "Default": "Texture"
+        }
+      ]
+    },
+    "SoulsFormats.CLM2": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Meshes",
+          "Type": "List<SoulsFormats.CLM2+Mesh>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.CLM2+Mesh": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Entries",
+          "Type": "List<SoulsFormats.CLM2+Mesh+Entry>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.CLM2+Mesh+Entry": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Unk00",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk02",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.EDGE": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "ID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Edges",
+          "Type": "List<SoulsFormats.EDGE+Edge>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.EDGE+Edge": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "V1",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "V2",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "V3",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "Unk2C",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk30",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.EDGE+EdgeType",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "Grapple"
+        },
+        {
+          "Name": "VariationID",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk36",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.GRASS": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "BoundingVolumeHierarchy",
+          "Type": "List<SoulsFormats.GRASS+Volume>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Vertices",
+          "Type": "List<SoulsFormats.GRASS+Vertex>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Faces",
+          "Type": "List<SoulsFormats.GRASS+Face>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.GRASS+BoundingBox": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Min",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "Max",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0"
+        }
+      ]
+    },
+    "SoulsFormats.GRASS+Face": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "VertexIndexA",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "VertexIndexB",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "VertexIndexC",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Normal",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0"
+        }
+      ]
+    },
+    "SoulsFormats.GRASS+Vertex": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "GrassDensities",
+          "Type": "float[6]",
+          "Set": "Private",
+          "IsNull": false,
+          "Default": "[0, 0, 0, 0, 0, 0]"
+        }
+      ]
+    },
+    "SoulsFormats.GRASS+Volume": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "StartChildIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "EndChildIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "StartFaceIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "EndFaceIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk10",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "BoundingBox",
+          "Type": "SoulsFormats.GRASS+BoundingBox",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null
+        }
+      ]
+    },
+    "SoulsFormats.HKXPWV": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "BoneMapEntries",
+          "Type": "List<SoulsFormats.HKXPWV+BoneMapEntry>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "AnimBoneEntries",
+          "Type": "List<SoulsFormats.HKXPWV+AnimBoneEntry>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "RagdollBoneEntries",
+          "Type": "List<SoulsFormats.HKXPWV+RagdollBoneEntry>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.HKXPWV+AnimBoneEntry": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "SkeletonParamID",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1"
+        },
+        {
+          "Name": "Unk2",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.HKXPWV+BoneMapEntry": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "UnknownValueA",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1"
+        },
+        {
+          "Name": "UnknownValueB",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.HKXPWV+RagdollBoneEntry": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "RagdollParamID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1"
+        },
+        {
+          "Name": "DamageAnimID",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1"
+        },
+        {
+          "Name": "NPCPartGroupIndex",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Unknown",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "UnknownBB",
+          "Type": "sbyte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1"
+        },
+        {
+          "Name": "Unk0C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk10",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        },
+        {
+          "Name": "UnkDB",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0"
+        }
+      ]
+    }
+  },
+  "Enums": {
+    "SoulsFormats.ACB+AssetType": {
+      "Type": "ushort",
+      "Flags": false,
+      "Options": [
+        {
+          "Name": "PWV",
+          "Value": 0
+        },
+        {
+          "Name": "General",
+          "Value": 1
+        },
+        {
+          "Name": "Model",
+          "Value": 2
+        },
+        {
+          "Name": "Texture",
+          "Value": 3
+        },
+        {
+          "Name": "GITexture",
+          "Value": 4
+        },
+        {
+          "Name": "Motion",
+          "Value": 5
+        }
+      ]
+    },
+    "SoulsFormats.EDGE+EdgeType": {
+      "Type": "byte",
+      "Flags": false,
+      "Options": [
+        {
+          "Name": "Grapple",
+          "Value": 1
+        },
+        {
+          "Name": "Hang",
+          "Value": 2
+        },
+        {
+          "Name": "Hug",
+          "Value": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "file": {
+    "version": 0,
+    "bank_id": 0,
+    "in_bank_media": [
+      {
+        "id": 100,
+        "offset": 52,
+        "size": 5000,
+        "data": null
+      },
+      {
+        "id": 200,
+        "offset": 48,
+        "size": 4,
+        "data": 3531591613
+      },
+      {
+        "id": 300,
+        "offset": 56,
+        "size": -4,
+        "data": null
+      }
+    ],
+    "sounds": [],
+    "event_ids": [],
+    "bank_names": {},
+    "hirc_body": null
+  },
+  "hirc": "none",
+  "written": [
+    null,
+    null,
+    null,
+    null
+  ]
+}
