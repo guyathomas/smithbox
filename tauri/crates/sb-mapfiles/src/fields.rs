@@ -10,45 +10,13 @@ use crate::clm2::{Clm2, Entry, Mesh};
 use crate::edge::{Edge, EdgeEntry, EdgeType};
 use crate::grass::{BoundingBox, Face, Grass, Vertex, Volume};
 use crate::hkxpwv::{AnimBoneEntry, BoneMapEntry, GameType, Hkxpwv, RagdollBoneEntry};
+use crate::util::enums;
 use sb_fields::{
     Access, Described, EnumDesc, EnumOption, EnumRef, EnumRepr, EnumValue, Field, FieldDesc, FieldError, FieldType,
     Node, NodeMut, Object, Result, TypeDesc, TypeRef, Value,
 };
 use std::borrow::Cow;
 use std::sync::LazyLock;
-
-/// For enums that only have their known values.
-macro_rules! enums {
-    ($($type:ident: $repr:ident $desc:ident as $name:literal { $($option:ident $label:literal)* })*) => {$(
-        static $desc: EnumDesc = EnumDesc {
-            name: Cow::Borrowed($name),
-            repr: EnumRepr::$repr,
-            options: Cow::Borrowed(&[
-                $(EnumOption { name: Cow::Borrowed($label), value: $type::$option as i64 }),*
-            ]),
-            closed: true,
-        };
-
-        impl Field for $type {
-            fn field_type() -> FieldType {
-                FieldType::Enum(EnumRef::Static(&$desc))
-            }
-
-            fn get(&self) -> Value {
-                EnumValue { ty: EnumRef::Static(&$desc), value: *self as i64 }.into()
-            }
-
-            fn set(&mut self, value: Value) -> Result<()> {
-                let number = Self::field_type().convert(value)?.as_integer();
-                // The conversion only lets these through
-                if let Some(known) = [$($type::$option),*].into_iter().find(|option| Some(*option as i128) == number) {
-                    *self = known;
-                }
-                Ok(())
-            }
-        }
-    )*};
-}
 
 enums! {
     EdgeType: U8 EDGE_TYPE as "SoulsFormats.EDGE+EdgeType" { Grapple "Grapple" Hang "Hang" Hug "Hug" }

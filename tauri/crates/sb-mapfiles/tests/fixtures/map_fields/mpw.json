@@ -1,0 +1,55 @@
+{
+  "Types": {
+    "SoulsFormats.MPW": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "Panels",
+          "Type": "List<SoulsFormats.MPW+Panel>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.MPW+Panel": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Rotation",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": [
+            "RotationRadians()"
+          ]
+        }
+      ]
+    }
+  },
+  "Enums": {}
+}
