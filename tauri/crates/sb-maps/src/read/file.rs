@@ -1,11 +1,12 @@
 use sb_containers::{dcx, DcxType, ReadOptions};
 use sb_contract::{AppError, ProjectType, Result};
 use sb_io::SoulsFile;
-use sb_msb::{ac6, bb, db_nt, des, ds1, ds2, ds3, er, nr, sdt, MissingReference, Msb, MsbEntry, MsbParam};
+use sb_msb::{ac6, bb, db_nt, des, ds1, ds2, ds3, er, nr, sdt};
+use sb_msb::{Entry, MissingReference, Msb, MsbEntry, MsbParam, Param};
 
 /// The map of any game (`IMsb`). [`Msb`] has what works for all of them.
 #[derive(Debug, Clone, PartialEq)]
-#[allow(non_camel_case_types, clippy::upper_case_acronyms, clippy::large_enum_variant)]
+#[allow(non_camel_case_types)]
 pub enum MapFile {
     DES(des::MapFile),
     /// Both versions of the first Dark Souls.
@@ -35,6 +36,22 @@ macro_rules! with_map {
             MapFile::NR($msb) => $result,
             MapFile::AC6($msb) => $result,
             MapFile::DB_NT($msb) => $result,
+        }
+    };
+}
+pub(super) use with_map;
+
+/// A map without the entries that the editor writes itself. All other fields are named, so that a new one can't be
+/// forgotten.
+macro_rules! without_entries {
+    ($game:ident, $msb:expr $(, poses: $poses:ident)? $(, keep: $($kept:ident),+)?) => {
+        $game::MapFile {
+            models: emptied(&$msb.models),
+            events: emptied(&$msb.events),
+            regions: emptied(&$msb.regions),
+            parts: emptied(&$msb.parts),
+            $($poses: emptied(&$msb.$poses),)?
+            $($($kept: $msb.$kept.clone(),)+)?
         }
     };
 }
@@ -71,6 +88,31 @@ impl MapFile {
     /// An empty map.
     pub fn new(game: ProjectType) -> Result<Self> {
         Ok(make_map!(game, Default::default()))
+    }
+
+    /// The map to put the edited models, parts, regions and events into (`CreateForWrite`). What the editor doesn't
+    /// manage is carried over from the file as it was.
+    ///
+    /// The part poses of Dark Souls II and III are objects of the map in the editor, so they aren't in it either.
+    pub fn for_saving(original: &Self) -> Self {
+        // The C# forgets the format of a Dark Souls II map, the byte order of a Dark Souls map, the versions of params
+        // but for AC6, and the names of bones that no pose uses. The game may not read the map then
+        match original {
+            Self::DES(msb) => Self::DES(without_entries!(des, msb, keep: trees)),
+            Self::DS1(msb) => Self::DS1(without_entries!(ds1, msb, keep: big_endian)),
+            Self::DS2(msb) => {
+                Self::DS2(without_entries!(ds2, msb, poses: part_poses, keep: format, routes, layers, bone_names))
+            }
+            Self::BB(msb) => Self::BB(without_entries!(bb, msb)),
+            Self::DS3(msb) => {
+                Self::DS3(without_entries!(ds3, msb, poses: parts_poses, keep: routes, layers, bone_names))
+            }
+            Self::SDT(msb) => Self::SDT(without_entries!(sdt, msb, keep: routes, layers, parts_poses, bone_names)),
+            Self::ER(msb) => Self::ER(without_entries!(er, msb, keep: routes, layers)),
+            Self::NR(msb) => Self::NR(without_entries!(nr, msb, keep: routes, layers)),
+            Self::AC6(msb) => Self::AC6(without_entries!(ac6, msb, keep: routes, layers)),
+            Self::DB_NT(msb) => Self::DB_NT(without_entries!(db_nt, msb, keep: routes, layers)),
+        }
     }
 
     /// Reads a map file, compressed or not.
@@ -148,6 +190,10 @@ impl Msb for MapFile {
     fn missing_references(&self) -> sb_io::Result<Vec<MissingReference>> {
         with_map!(self, msb => msb.missing_references())
     }
+}
+
+fn emptied<E: Entry>(param: &Param<E>) -> Param<E> {
+    Param { version: param.version, entries: Vec::new() }
 }
 
 /// The entries of a param in their order.

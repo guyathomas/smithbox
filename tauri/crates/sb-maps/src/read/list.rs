@@ -1,9 +1,8 @@
-use sb_containers::ReadOptions;
-use sb_contract::{AppError, InFile, Result};
-use sb_project::project_model::{AliasType, FileKind, ProjectModel};
-use sb_project::vfs::{FileSystem, VfsPath};
-
-use super::MapFile;
+use sb_containers::{DcxType, Game, ReadOptions};
+use sb_contract::ProjectType;
+use sb_project::project_model::{AliasType, FileEntry, FileKind, ProjectModel};
+use sb_project::vfs::VfsPath;
+use sb_settings::Settings;
 
 /// One of the map files of a project or its game.
 #[derive(Debug, Clone, PartialEq)]
@@ -15,20 +14,30 @@ pub struct MapInfo {
     pub path: VfsPath,
 }
 
-/// The maps of a project in the order of its list of files.
-pub fn maps(project: &ProjectModel) -> Vec<MapInfo> {
-    let info = |file: &sb_project::project_model::FileEntry| MapInfo {
-        name: file.name.clone(),
-        alias: map_alias(project, &file.name).to_owned(),
-        path: file.path.clone(),
-    };
-    project.locator.list(FileKind::Maps).iter().map(info).collect()
+impl MapInfo {
+    fn new(project: &ProjectModel, file: &FileEntry) -> Self {
+        Self { name: file.name.clone(), alias: map_alias(project, &file.name).to_owned(), path: file.path.clone() }
+    }
 }
 
-/// The first map with a name.
+/// The maps of a project in the order of its list of files.
+pub fn maps(project: &ProjectModel) -> Vec<MapInfo> {
+    files(project).iter().map(|file| MapInfo::new(project, file)).collect()
+}
+
+/// The first map with a name, in the same case.
 pub fn find_map(project: &ProjectModel, name: &str) -> Option<MapInfo> {
-    let file = project.locator.list(FileKind::Maps).iter().find(|file| file.name == name)?;
-    Some(MapInfo { name: file.name.clone(), alias: map_alias(project, name).to_owned(), path: file.path.clone() })
+    files(project).iter().find(|file| file.name == name).map(|file| MapInfo::new(project, file))
+}
+
+/// The names of the maps that the Map Editor can go to (`GetFullMapList`): none while the project has it turned off.
+pub fn map_names(project: &ProjectModel) -> Vec<&str> {
+    let files = if project.descriptor.enable_map_editor { files(project) } else { &[] };
+    files.iter().map(|file| file.name.as_str()).collect()
+}
+
+fn files(project: &ProjectModel) -> &[FileEntry] {
+    project.locator.list(FileKind::Maps)
 }
 
 /// Empty without an alias.
@@ -36,23 +45,23 @@ pub fn map_alias<'a>(project: &'a ProjectModel, name: &str) -> &'a str {
     project.aliases.name(AliasType::MapNames, name).unwrap_or_default()
 }
 
-/// Reads a map as it is saved, from the project if it has the file and else from the game.
-pub fn read_map(project: &ProjectModel, map: &MapInfo, options: &ReadOptions) -> Result<MapFile> {
-    read_map_from(project, project.files.fs(), map, options)
-}
-
-/// Reads the map of the game, without the changes of the project.
-pub fn read_vanilla_map(project: &ProjectModel, map: &MapInfo, options: &ReadOptions) -> Result<MapFile> {
-    read_map_from(project, project.files.vanilla(), map, options)
-}
-
-fn read_map_from(
-    project: &ProjectModel,
-    files: &dyn FileSystem,
-    map: &MapInfo,
-    options: &ReadOptions,
-) -> Result<MapFile> {
-    let data = files.try_read(&map.path)?;
-    let data = data.ok_or_else(|| AppError::not_found(format!("{} doesn't exist", map.path.as_str())))?;
-    MapFile::read(project.descriptor.project_type, &data, options).in_file(map.path.as_str())
+/// How strictly the user wants files to be read.
+pub fn read_options(game: ProjectType, settings: &Settings) -> ReadOptions {
+    let game = match game {
+        ProjectType::DS1 => Some(Game::Ds1),
+        ProjectType::DS1R => Some(Game::Ds1r),
+        ProjectType::DS2 => Some(Game::Ds2),
+        ProjectType::DS2S => Some(Game::Ds2s),
+        ProjectType::BB => Some(Game::Bb),
+        ProjectType::DS3 => Some(Game::Ds3),
+        ProjectType::SDT => Some(Game::Sdt),
+        ProjectType::ER => Some(Game::Er),
+        // The C# has no compression to try for the others
+        _ => None,
+    };
+    let game = game.filter(|_| settings.program.System_Apply_DCX_Heuristic);
+    ReadOptions {
+        ignore_asserts: settings.program.System_Ignore_Read_Asserts,
+        dcx_fallback: game.and_then(DcxType::fallback_for),
+    }
 }
