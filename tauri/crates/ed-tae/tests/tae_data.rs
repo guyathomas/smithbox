@@ -1,20 +1,22 @@
 //! `tests/fixtures/tae_data` is made by `parity-app/Generators/ScriptTaeData.cs`: small projects of ten games, what C# lists
 //! and compares in them, and the files it saves after the edits that [`World::edit_as_csharp`] makes too.
 
+mod common;
+
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 use std::{fs, thread};
 
+use common::*;
 use ed_tae::tae_data::*;
 use sb_contract::*;
 use sb_edit::Edit;
 use sb_project::project_model::{AliasType, ProjectModel};
-use sb_project::vfs::{english, Text, VfsPath};
+use sb_project::vfs::{Text, VfsPath};
 use sb_scripts::tae;
-use sb_settings::{Localization, Settings};
+use sb_settings::Settings;
 use serde_json::{json, Value};
 
 const GAMES: [ProjectType; 10] = {
@@ -22,36 +24,9 @@ const GAMES: [ProjectType; 10] = {
     [DES, DS1, DS1R, BB, DS3, SDT, ER, NR, AC6, DB_NT]
 };
 
-fn fixture(name: &str) -> Value {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/tae_data").join(format!("{name}.json"));
-    serde_json::from_slice(&fs::read(path).unwrap()).unwrap()
-}
-
-fn name_of(game: ProjectType) -> String {
-    format!("{game:?}").to_ascii_lowercase()
-}
-
-fn from_base64(text: &str) -> Vec<u8> {
-    let letters = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let value = |letter: u8| letters.iter().position(|l| *l == letter).unwrap() as u32;
-    let mut data = Vec::new();
-    for group in text.trim_end_matches('=').as_bytes().chunks(4) {
-        let bits = group.iter().fold(0, |bits, letter| bits << 6 | value(*letter)) << (6 * (4 - group.len()));
-        data.extend_from_slice(&bits.to_be_bytes()[1..group.len()]);
-    }
-    data
-}
-
 fn from_hex(text: &str) -> Vec<u8> {
     text.as_bytes().chunks(2).map(|two| u8::from_str_radix(std::str::from_utf8(two).unwrap(), 16).unwrap()).collect()
 }
-
-fn hash(data: &[u8]) -> String {
-    let hash =
-        data.iter().fold(0xcbf2_9ce4_8422_2325_u64, |hash, b| (hash ^ u64::from(*b)).wrapping_mul(0x0100_0000_01b3));
-    format!("{hash:016x}")
-}
-
 /// `True` and `False` of C#.
 fn cs(value: bool) -> &'static str {
     if value {
@@ -69,137 +44,7 @@ fn status(status: VanillaStatus) -> &'static str {
         _ => "Unknown",
     }
 }
-
-fn join(items: impl IntoIterator<Item = impl ToString>, separator: &str) -> String {
-    items.into_iter().map(|item| item.to_string()).collect::<Vec<_>>().join(separator)
-}
-
-/// The first difference is easier to read than two whole values.
-#[track_caller]
-fn assert_same(found: &Value, expected: &Value, at: &str) {
-    match (found, expected) {
-        (Value::Object(a), Value::Object(b)) => {
-            assert_eq!(a.keys().collect::<Vec<_>>(), b.keys().collect::<Vec<_>>(), "{at}");
-            for (key, value) in a {
-                assert_same(value, &b[key], &format!("{at}/{key}"));
-            }
-        }
-        (Value::Array(a), Value::Array(b)) if a.len() == b.len() => {
-            for (index, (a, b)) in a.iter().zip(b).enumerate() {
-                assert_same(a, b, &format!("{at}/{index}"));
-            }
-        }
-        _ => assert_eq!(found, expected, "{at}"),
-    }
-}
-
-/// The files of a project in a fixture.
-fn files_of(case: &Value) -> BTreeMap<String, Vec<u8>> {
-    let files = case["Files"].as_object().unwrap().iter();
-    files.map(|(path, data)| (path.clone(), from_base64(data.as_str().unwrap()))).collect()
-}
-
-/// A project in a folder of its own.
-struct World {
-    host: Arc<Host>,
-    id: ProjectId,
-    folder: PathBuf,
-}
-
-impl Drop for World {
-    fn drop(&mut self) {
-        let _ = fs::remove_dir_all(&self.folder);
-    }
-}
-
 impl World {
-    fn new(game: ProjectType, files: &BTreeMap<String, Vec<u8>>) -> Self {
-        Self::with(game, files, |_| ())
-    }
-
-    fn with(game: ProjectType, files: &BTreeMap<String, Vec<u8>>, change: impl FnOnce(&mut Settings)) -> Self {
-        static NEXT: AtomicU32 = AtomicU32::new(0);
-        let name = format!("tae-data-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
-        let folder = std::env::temp_dir().join(name);
-        for part in ["game", "project"] {
-            fs::create_dir_all(folder.join(part)).unwrap();
-        }
-        for (path, data) in files {
-            fs::create_dir_all(folder.join(path).parent().unwrap()).unwrap();
-            fs::write(folder.join(path), data).unwrap();
-        }
-        let mut registry = Registry::default();
-        sb_edit::register(&mut registry);
-        ed_tae::register(&mut registry);
-        let host = Host::new(Shared::default(), registry);
-        sb_settings::load_from(&host.shared, &folder.join("settings"));
-        host.shared.update::<Settings, _>(change);
-        let descriptor = Descriptor {
-            project_type: game,
-            project_path: folder.join("project").display().to_string(),
-            data_path: folder.join("game").display().to_string(),
-            enable_time_act_editor: true,
-            enable_havok_editor: true,
-            enable_behavior_editor: true,
-            ..Descriptor::default()
-        };
-        let fill = |project: &mut Project| {
-            let settings = project.shared.get::<Settings>();
-            let (model, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(()))?;
-            project.parts.insert(model.files.clone());
-            project.parts.insert(model);
-            Ok(())
-        };
-        let id = host.add_project(fill).unwrap();
-        Self { host, id, folder }
-    }
-
-    /// The project of a fixture with all of its sources open.
-    fn of(game: ProjectType, case: &Value) -> Self {
-        Self::opened(Self::new(game, &files_of(case)))
-    }
-
-    fn opened(self) -> Self {
-        self.load();
-        self.open_all();
-        self
-    }
-
-    fn cx(&self) -> TaskContext {
-        TaskContext::detached(&self.host, Some(self.id))
-    }
-
-    fn load(&self) {
-        TimeActEditor.load(&self.cx()).unwrap();
-        let start = Instant::now();
-        while self.read(|_, banks| banks.is_scanning()) {
-            assert!(start.elapsed() < Duration::from_secs(60), "the scan doesn't end");
-            thread::sleep(Duration::from_millis(5));
-        }
-    }
-
-    fn open_all(&self) {
-        for source in self.read(|_, banks| banks.all_sources().map(|source| source.uid).collect::<Vec<_>>()) {
-            open_source(&self.cx(), source).unwrap();
-        }
-    }
-
-    fn read<R>(&self, read: impl FnOnce(&Project, &TimeActBanks) -> R) -> R {
-        self.host.read_project(self.id, |project| Ok(read(project, project.parts.get::<TimeActBanks>()?))).unwrap()
-    }
-
-    fn edit<R>(&self, edit: impl FnOnce(&mut Project) -> Result<R>) -> R {
-        self.host.edit_project(self.id, edit).unwrap()
-    }
-
-    fn text(&self) -> Text {
-        text_of(self.host.shared.get::<Localization>())
-    }
-
-    fn source(&self, name: &str) -> u32 {
-        self.read(|_, banks| banks.model_sources().find(|source| source.name == name).unwrap().uid)
-    }
-
     fn animation_files(&self, source: u32, with_shared_sets: bool) -> AnimationFiles {
         let (of, files, format) = self.read(|project, banks| {
             let files = project.parts.get::<ProjectModel>().unwrap().files.clone();
@@ -225,7 +70,8 @@ impl World {
         let regrouped = self.edit(|project| {
             let lookup = project.parts.get::<TimeActAssets>()?.groups.clone();
             let mut ids = project.ids(10);
-            project.parts.get_mut::<TimeActBanks>()?.edit_time_act(first, |time_act| {
+            project.parts.get_mut::<TimeActBanks>()?.edit_time_act(first, |edit| {
+                let time_act = &mut *edit.time_act;
                 Arc::make_mut(&mut time_act.animations[1]).events[0].data.start_time = 0.75;
                 time_act.animations.swap(0, 1);
                 // New groups are those that the game has
@@ -263,8 +109,8 @@ impl World {
         });
         self.edit(|project| {
             let banks = project.parts.get_mut::<TimeActBanks>()?;
-            banks.own_entry(player, &copy);
-            banks.insert_entry(player, copy.clone(), None)?;
+            banks.hold_entry(player, copy.clone())?;
+            banks.place_entry(copy.uid, None)?;
             for file in &duplicated.files {
                 banks.set_pending(player, file.id, Some(file.clone()))?;
             }
@@ -278,21 +124,22 @@ impl World {
         self.edit(|project| {
             let banks = project.parts.get_mut::<TimeActBanks>()?;
             let entries: Vec<_> = banks.source(enemy)?.entries().iter().map(|entry| entry.uid).collect();
-            banks.edit_time_act(entries[1], |time_act| {
-                let id = time_act.animations[0].data.id;
-                Arc::make_mut(&mut time_act.animations[1]).data.id = id;
-                Arc::make_mut(&mut time_act.animations[0]).events[0].group = None;
+            banks.edit_time_act(entries[1], |edit| {
+                let animations = &mut edit.time_act.animations;
+                let id = animations[0].data.id;
+                Arc::make_mut(&mut animations[1]).data.id = id;
+                Arc::make_mut(&mut animations[0]).events[0].group = None;
                 Ok(())
             })?;
-            banks.rename_entry(entries[1], "a999", 999)?;
-            banks.remove_entry(entries[2]).map(drop)
+            banks.rename_entry(entries[1], "a999", 999, None)?;
+            banks.take_entry(entries[2]).map(drop)
         });
         let asset = self.edit(|project| {
             let banks = project.parts.get_mut::<TimeActBanks>()?;
             let source = banks.sources(SourceKind::Asset).next().unwrap();
             let (asset, animation) = (source.uid, source.entries()[0].time_act.as_ref().unwrap().animations[0].uid);
-            banks.edit_animation(animation, |animation| {
-                animation.events.remove(0);
+            banks.edit_animation(animation, |edit| {
+                edit.animation.events.remove(0);
                 Ok(())
             })?;
             Ok(asset)
@@ -327,14 +174,6 @@ impl World {
         let binders = self.animation_files(source, false).import_binders(id);
         let file = Arc::new(PendingAnimationFile { id, bytes: bytes.to_vec(), binders });
         self.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, id, Some(file.clone())));
-    }
-
-    fn save(&self, scope: SaveScope) -> SaveReport {
-        TimeActEditor.save(&self.cx(), scope).unwrap()
-    }
-
-    fn unsaved(&self) -> Vec<String> {
-        self.read(|project, _| TimeActEditor.unsaved(project).into_iter().map(|file| file.name).collect())
     }
 
     fn files(&self) -> BTreeMap<String, Vec<u8>> {
@@ -493,7 +332,7 @@ fn projects_are_as_in_csharp() {
         for game in GAMES {
             scope.spawn(move || {
                 let name = name_of(game);
-                let case = fixture(&name);
+                let case = fixture(&format!("tae_data/{name}"));
                 let world = World::of(game, &case);
                 assert_same(&world.dump(), &case["Loaded"], &format!("{name} loaded"));
                 assert_same(&lookups(&world), &case["Lookups"], &format!("{name} lookups"));
@@ -552,7 +391,7 @@ fn assert_files(world: &World, case: &Value, name: &str) {
 
 #[test]
 fn rules_are_as_in_csharp() {
-    let rules = fixture("rules");
+    let rules = fixture("tae_data/rules");
     let texts = World::new(ProjectType::ER, &BTreeMap::new());
     let text = texts.text();
     for game in GAMES {
@@ -671,7 +510,7 @@ fn events_are_matched_as_in_csharp() {
         tae::Event::new(times[0], times[1], parts[0].parse().unwrap(), parts[3].parse().unwrap(), from_hex(parts[4]))
     };
     let events = |value: &Value| value.as_array().unwrap().iter().map(event).collect::<Vec<_>>();
-    for (index, case) in fixture("matches").as_array().unwrap().iter().enumerate() {
+    for (index, case) in fixture("tae_data/matches").as_array().unwrap().iter().enumerate() {
         let current: Vec<_> =
             events(&case["Current"]).into_iter().map(|data| ed_tae::tae_data::Event::new(0, None, data)).collect();
         let found = match_events(&current, &events(&case["Other"]));
@@ -689,7 +528,7 @@ fn bindings_are_current() {
 
 /// The project of Elden Ring, on which the tests below work. Its sources are open.
 fn elden_ring() -> World {
-    World::of(ProjectType::ER, &fixture("er"))
+    World::of(ProjectType::ER, &fixture("tae_data/er"))
 }
 
 impl World {
@@ -768,7 +607,7 @@ fn a_view_saves_its_own_source() {
 
 #[test]
 fn what_cannot_be_read_stays() {
-    let mut files = files_of(&fixture("er"));
+    let mut files = files_of(&fixture("tae_data/er"));
     let path = "project/chr/c3000.anibnd.dcx";
     let (mut binder, compression) = sb_containers::read_file::<sb_containers::Bnd4>(&files[path]).unwrap();
     let damaged = binder.files.iter_mut().find(|file| file.id == 5_000_001).unwrap();
@@ -991,18 +830,12 @@ impl World {
     }
 
     /// Adds a time act, or takes one out.
-    fn toggle_entry(&self, source: u32, uid: u32, mut entry: Option<TimeActEntry>) -> Box<dyn Action> {
+    fn toggle_entry(&self, source: u32, uid: u32) -> Box<dyn Action> {
         let mut at = None;
         Toggle::new(source, move |banks| {
-            match entry.take() {
-                Some(entry) => {
-                    banks.own_entry(source, &entry);
-                    at = Some(banks.insert_entry(source, entry, at)?);
-                }
-                None => {
-                    let (taken, place) = banks.remove_entry(uid)?;
-                    (entry, at) = (Some(taken), Some(place));
-                }
+            match banks.take_entry(uid)? {
+                Some(place) => at = Some(place),
+                None => drop(banks.place_entry(uid, at)?),
             }
             Ok(())
         })
@@ -1029,7 +862,7 @@ const ENEMY: &str = "project/chr/c3000.anibnd.dcx";
 #[test]
 fn what_was_only_shown_is_not_saved() {
     // The project has no copy of its own, so a save would make one
-    let mut files = files_of(&fixture("er"));
+    let mut files = files_of(&fixture("tae_data/er"));
     let own = files.remove(ENEMY).unwrap();
     files.insert(ENEMY.replace("project", "game"), own);
     let world = World::new(ProjectType::ER, &files).opened();
@@ -1055,7 +888,7 @@ fn an_undone_delete_is_written_over_what_took_its_id() {
         let entries = banks.source(source).unwrap().entries();
         (entries[0].file.clone(), (entries[1].uid, entries[1].file.file_id))
     });
-    world.execute(world.toggle_entry(source, second.0, None));
+    world.execute(world.toggle_entry(source, second.0));
     let reading = world.read(|project, _| Reading::of(project).unwrap());
     let copy = world.read(|project, banks| {
         let source = banks.source(source).unwrap();
@@ -1067,7 +900,9 @@ fn an_undone_delete_is_written_over_what_took_its_id() {
         let make = |ids: &mut Ids| TimeActEntry::added(ids.take(), file, Some(TimeAct::new(parsed, ids)));
         with_ids(project, count, make).unwrap()
     });
-    world.execute(world.toggle_entry(source, copy.uid, Some(copy)));
+    let uid = copy.uid;
+    world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.hold_entry(source, copy));
+    world.execute(world.toggle_entry(source, uid));
     assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);
     assert_eq!(world.binder(ENEMY)[&second.1].1, *first.bytes);
 
@@ -1119,8 +954,8 @@ fn a_save_says_what_is_wrong() {
     let source = world.source("c3000");
     world.execute(Toggle::new(source, move |banks| {
         let entry = banks.source(source)?.entries()[0].uid;
-        banks.edit_time_act(entry, |time_act| {
-            time_act.animations.swap(0, 1);
+        banks.edit_time_act(entry, |edit| {
+            edit.time_act.animations.swap(0, 1);
             Ok(())
         })
     }));
@@ -1174,7 +1009,7 @@ fn loose_files_are_not_the_games_own() {
     use sb_containers::bhd5::{Bhd5, FileHeader, Game};
     use sb_containers::BhdDictionary;
     let name = "chr/c3000.anibnd.dcx";
-    let original = files_of(&fixture("er")).remove(ENEMY).unwrap();
+    let original = files_of(&fixture("tae_data/er")).remove(ENEMY).unwrap();
     let (mut binder, compression) = sb_containers::read_file::<sb_containers::Bnd4>(&original).unwrap();
     let file = binder.files.iter_mut().find(|file| file.id == 5_000_000).unwrap();
     let (mut data, inner) = sb_containers::read_file::<tae::Tae>(&file.bytes).unwrap();
@@ -1216,7 +1051,7 @@ fn loose_files_are_not_the_games_own() {
 
 #[test]
 fn a_binder_that_is_cut_short_is_not_listed() {
-    let mut files = files_of(&fixture("er"));
+    let mut files = files_of(&fixture("tae_data/er"));
     let (mut plain, _) = sb_containers::decompress(&files[ENEMY]).map(|(data, kind)| (data.to_vec(), kind)).unwrap();
     // In an animation file, which nothing else looks at before a save
     plain.truncate(plain.len() - 4);
@@ -1265,7 +1100,7 @@ fn changes_during_a_save_stay() {
 /// The games' own binders have them.
 #[test]
 fn names_can_have_backslashes() {
-    let mut files = files_of(&fixture("er"));
+    let mut files = files_of(&fixture("tae_data/er"));
     let (mut binder, compression) = sb_containers::read_file::<sb_containers::Bnd4>(&files[ENEMY]).unwrap();
     for file in &mut binder.files {
         file.name = file.name.take().map(|name| name.replace('/', "\\"));
@@ -1280,7 +1115,7 @@ fn names_can_have_backslashes() {
         let entries = banks.source(source)?.entries();
         assert_eq!(join(entries.iter().map(|entry| &entry.file.name), ","), "a000,a001,a002");
         let entry = entries[1].uid;
-        banks.rename_entry(entry, "a050", 50)
+        banks.rename_entry(entry, "a050", 50, None)
     });
     world.mark(source);
     assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);

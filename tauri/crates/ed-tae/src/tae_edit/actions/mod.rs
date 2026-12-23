@@ -1,0 +1,70 @@
+//! The edits of time acts. An action is made from what is there, and gives `None` or an error when there is nothing to do.
+//!
+//! They hold ids. What an action takes out stays with its source ([`TimeActBanks`]), where another view's history can still
+//! change it, as in C#, where the actions hold the objects.
+//!
+//! An edit is gone to when it is of one time act or animation, so that an undo is in view. The first time, a mass edit
+//! leaves the view as it is when that shows another source.
+
+mod animations;
+mod entries;
+mod events;
+mod lists;
+mod properties;
+mod revert;
+
+use std::collections::BTreeSet;
+
+use sb_contract::{ChangedIds, Changes, Description, DocId, Project, Result, Reveal};
+
+pub use animations::{AddAnimations, AnimationPlace, DeleteAnimations};
+pub use entries::{AddTimeAct, DeleteTimeAct, ImportAnimationFile, RenameTimeAct, ReplaceTimeAct};
+pub use events::{EditEvents, EventChange, EventEdit, EventValues};
+pub use lists::{AddEvents, DeleteEvents, GroupEvents, NewEvent};
+pub(super) use properties::parse_bool;
+pub use properties::{
+    AnimationChange, AnimationField, AnimationValue, EditAnimations, EditTimeAct, TimeActField, TimeActValue,
+};
+pub use revert::{
+    removed_animations, restore_removed, revert_events, ReorderAnimations, RevertAnimation, RevertTimeAct,
+};
+
+use super::place::Common;
+use super::views::TimeActViews;
+use super::words;
+use crate::tae_data::{TimeActBanks, EDITOR};
+
+/// What an action changed: `ids`, in the time acts and animations of `places`.
+fn changed(project: &Project, places: impl IntoIterator<Item = u32>, ids: Vec<u32>) -> Result<Changes> {
+    let banks = project.parts.get::<TimeActBanks>()?;
+    let docs: BTreeSet<DocId> = places.into_iter().filter_map(|uid| banks.doc_of(uid)).collect();
+    Ok(Changes { docs: docs.into_iter().collect(), ids: ChangedIds::These(ids), reveal: None })
+}
+
+fn revealing(changes: Changes, view: u32, objects: Vec<u32>) -> Changes {
+    Changes { reveal: Some(Reveal { editor: EDITOR, view, objects }), ..changes }
+}
+
+/// Whether the view shows the source of an object. A mass edit doesn't lead away from another one.
+fn is_source_shown(project: &Project, view: u32, uid: u32) -> bool {
+    let source = project.parts.get::<TimeActBanks>().ok().and_then(|banks| banks.source_of(uid));
+    let views = project.parts.get::<TimeActViews>().ok();
+    let shown = views.and_then(|views| views.get(view).ok()?.source());
+    source.is_some() && shown == source
+}
+
+/// What the history calls a change, with the place that these objects share in the details.
+pub(super) fn described(project: &Project, name: String, objects: impl IntoIterator<Item = u32>) -> Description {
+    let banks = project.parts.get::<TimeActBanks>().ok();
+    let place = banks.and_then(|banks| Some((banks, Common::of(banks, objects)?)));
+    let several = || words(project, "TAE_HistoryTool_Several", &[]);
+    Description { name, details: place.map(|(banks, place)| place.text(banks).unwrap_or_else(several)) }
+}
+
+/// What the history calls several edits that make one step: by the first, and how many more there are.
+fn compound(project: &Project, first: String, count: usize) -> String {
+    match count {
+        0 | 1 => first,
+        _ => words(project, "TAE_History_Compound", &[&first, &(count - 1)]),
+    }
+}

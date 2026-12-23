@@ -17,7 +17,7 @@ use super::binders::{folder_of, paths_of, AnyBinder, BinderFormat};
 use super::model::TimeActEntry;
 use super::reading::{is_time_act, SHORTEST};
 use super::rules::{contains_ignoring_case, SourceRules};
-use super::save_check::check_before_save;
+use super::save_check::{check_before_save, SaveIssue};
 use super::sources::{Mark, OpenSource, PendingAnimationFile, TimeActBanks, TimeActSource};
 use super::text_of;
 
@@ -51,11 +51,11 @@ impl<'a> Due<'a> {
 
 /// The problems in what a save is about to write, for the user. It goes on nevertheless: whoever can ask does so before, with
 /// [`check_before_save`].
-pub(super) fn issues_before_save(project: &Project, scope: SaveScope) -> Result<Vec<String>> {
+pub fn save_issues(project: &Project, scope: SaveScope) -> Result<Vec<SaveIssue>> {
     let groups = &project.parts.get::<TimeActAssets>()?.groups;
     let text = text_of(project.shared.get::<Localization>());
     let due = Due::new(project, scope)?.sources.into_iter();
-    Ok(due.flat_map(|(source, _)| check_before_save(source, groups, &text)).map(|issue| issue.message).collect())
+    Ok(due.flat_map(|(source, _)| check_before_save(source, groups, &text)).collect())
 }
 
 /// The files of the sources that a save writes.
