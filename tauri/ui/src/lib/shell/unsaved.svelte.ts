@@ -30,6 +30,8 @@ export interface Draft {
   name: string
   files: string[]
   save: () => Promise<unknown>
+  /** The user agreed to lose it, and the project is closed. */
+  discard?: () => void
 }
 
 const drafts = new Map<symbol, () => Draft[]>()
@@ -155,8 +157,10 @@ async function guarded(
     for (let round = 0; ; round++) {
       const said = await ask(action, subjects)
       if (!said) return false
+      const dropped = said === 'discard' ? draftsOf(action, subjects) : []
       try {
         await run(said === 'discard')
+        dropped.forEach((draft) => draft.discard?.())
         return true
       } catch (error) {
         // Something was changed between the question and now
@@ -177,12 +181,12 @@ export const closeProject = (project: OpenProjectInfo) =>
     (discard) => startAppTask('project/close', { project: project.id, discard }).done,
   )
 
-export const reloadProject = (project: OpenProjectInfo) =>
-  guarded(
-    'Reload',
-    [subject(project)],
-    (discard) => startAppTask('project/reload', { project: project.id, discard }).done,
-  )
+/** `before` runs once the user agreed, such as saving the settings that need it. */
+export const reloadProject = (project: OpenProjectInfo, before?: () => Promise<unknown>) =>
+  guarded('Reload', [subject(project)], async (discard) => {
+    await before?.()
+    await startAppTask('project/reload', { project: project.id, discard }).done
+  })
 
 /** Takes a project off the list. Its files stay. */
 export const removeProject = ({ configuration: { guid, name }, open }: ListedProject) =>
