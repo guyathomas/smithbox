@@ -300,8 +300,7 @@ fn says_why_it_cannot_search() {
     world.read(|project, banks| {
         let doc = banks.primary.get("EquipParamAccessory").unwrap().id;
         let error = |text: &str| RowSearch::parse(text, true).run(project, 0, doc).unwrap_err();
-        for text in
-            ["fmg sword", "!fmg sword", "modifiedfilter", "all && semijoin refId EquipParamAccessory ID fmg sword"]
+        for text in ["modifiedfilter", "!modifiedfilter", "all && semijoin refId EquipParamAccessory ID modifiedfilter"]
         {
             assert_eq!(error(text).code, ErrorCode::Unsupported, "{text}");
         }
