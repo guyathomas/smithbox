@@ -8,7 +8,8 @@ use ed_havok::doc_model::{
     Walk,
 };
 use sb_contract::{
-    ChangedIds, Description, DocId, ErrorCode, HistoryId, Project, ProjectId, Result, Shared, VanillaStatus,
+    Action, ChangedIds, Changes, Description, DocId, ErrorCode, HistoryId, Project, ProjectId, Result, Shared,
+    VanillaStatus,
 };
 use sb_edit::testing::assert_undo;
 use sb_edit::{DocKey, Edit as _, UnsavedRule};
@@ -151,15 +152,19 @@ fn undo_after_another_view() {
     open.redo(1);
     assert_eq!(events(&open), [0, 1, 2, 3, 4, 50]);
 
-    // An added record that another view removed. C# removes another one, or fails when there is none
+    // An added record that another view removed. C# removes another one, or fails when there is none. It is only there while it
+    // is added and not removed
     open.edit(2, |draft| draft.remove(&list, 5));
     open.undo(1);
     open.undo(0);
     assert_eq!(events(&open), [0, 1, 2, 3, 4]);
+    open.redo(0);
+    assert_eq!(events(&open), [0, 1, 2, 3, 4]);
     open.undo(2);
     assert_eq!(events(&open), [0, 1, 2, 3, 4, 7]);
-    open.redo(0);
+    open.redo(2);
     open.undo(0);
+    open.undo(2);
     assert_eq!(events(&open), [0, 1, 2, 3, 4]);
 
     // A removed one goes back beside the same elements. C# fails, because the list is shorter than it was
@@ -170,59 +175,55 @@ fn undo_after_another_view() {
     open.undo(1);
     assert_eq!(events(&open), [0, 1, 2, 3, 4]);
 
-    // The same field: each step sets its own values, whatever is there
+    // The same field: each step sets its own old value, whatever is there. A redo right after that leads back
     let field = list.item(0).field(&document, "eventId").unwrap();
     open.edit(0, |draft| draft.set(&field, 10));
     open.edit(1, |draft| draft.set(&field, 20));
     open.undo(0);
     assert_eq!(events(&open)[0], 0);
     open.redo(0);
-    assert_eq!(events(&open)[0], 10);
+    assert_eq!(events(&open)[0], 20);
     open.undo(1);
+    assert_eq!(events(&open)[0], 10);
     open.undo(0);
     assert_eq!(open.bytes(), document.write().unwrap());
 }
 
 /// What the C# app would have: records that steps have references to. It only differs in how a list is changed: by the element,
-/// where C# has nothing but the index.
+/// where C# has nothing but the index. An element is there when no step keeps it out. And when nothing came after an undo or
+/// redo, the next one leads back to what was there before it.
 #[derive(Default)]
 struct Model {
     /// The event and the event of the record in it.
     records: Vec<(i32, i32)>,
-    /// Which record an element of the list is.
-    elements: Vec<usize>,
-    list: Vec<usize>,
+    /// Which record an element of the list is, and how many steps keep it out.
+    elements: Vec<(usize, u32)>,
+    /// All elements that were ever in the list.
+    order: Vec<usize>,
+    /// How many edits, undos and redos there were.
+    turns: usize,
+    /// The turn that made it what it is, or that which first made it so when undos and redos led back to it.
+    state: usize,
 }
+
+/// The changes of an edit, and how to take back its last undo or redo.
+struct Edit {
+    steps: Vec<Step>,
+    /// The states before and after it.
+    states: (usize, usize),
+    /// The records and elements before it. Not for the first time, since the steps lead back to them.
+    before: Option<Contents>,
+}
+
+type Contents = (Vec<(i32, i32)>, Vec<(usize, u32)>);
 
 #[derive(Clone)]
 enum Step {
-    Event {
-        record: usize,
-        value: i32,
-        other: i32,
-    },
-    Inner {
-        record: usize,
-        value: i32,
-        other: i32,
-    },
-    Replace {
-        element: usize,
-        record: usize,
-        other: usize,
-    },
-    /// With the elements that were before it.
-    Add {
-        element: usize,
-        before: Vec<usize>,
-    },
-    Remove {
-        element: usize,
-    },
-    /// The element was gone already.
-    Skipped {
-        element: usize,
-    },
+    Event { record: usize, value: i32, other: i32 },
+    Inner { record: usize, value: i32, other: i32 },
+    Replace { element: usize, record: usize, other: usize },
+    Show { element: usize },
+    Hide { element: usize },
 }
 
 impl Model {
@@ -237,33 +238,58 @@ impl Model {
                 Step::Inner { record, value: other, other: value }
             }
             Step::Replace { element, record, other } => {
-                self.elements[element] = record;
+                self.elements[element].0 = record;
                 Step::Replace { element, record: other, other: record }
             }
-            Step::Add { element, before } => {
-                let last = before.iter().rev().find_map(|before| self.list.iter().position(|e| e == before));
-                self.list.insert(last.map_or(0, |last| last + 1), element);
-                Step::Remove { element }
+            Step::Show { element } => {
+                self.elements[element].1 -= 1;
+                Step::Hide { element }
             }
-            Step::Remove { element } => match self.list.iter().position(|e| *e == element) {
-                Some(index) => {
-                    self.list.remove(index);
-                    Step::Add { element, before: self.list[..index].to_vec() }
-                }
-                None => Step::Skipped { element },
-            },
-            Step::Skipped { element } => Step::Remove { element },
+            Step::Hide { element } => {
+                self.elements[element].1 += 1;
+                Step::Show { element }
+            }
         }
     }
 
-    fn run_all(&mut self, steps: Vec<Step>) -> Vec<Step> {
-        let mut back: Vec<_> = steps.into_iter().map(|step| self.run(step)).collect();
-        back.reverse();
-        back
+    fn list(&self) -> Vec<usize> {
+        self.order.iter().copied().filter(|element| self.elements[*element].1 == 0).collect()
+    }
+
+    fn add(&mut self, index: usize, event: i32) -> usize {
+        let record = self.new_record(event);
+        self.elements.push((record, 0));
+        let element = self.elements.len() - 1;
+        let next = self.list().get(index).and_then(|next| self.order.iter().position(|e| e == next));
+        self.order.insert(next.unwrap_or(self.order.len()), element);
+        element
+    }
+
+    fn run_all(&mut self, edit: Edit) -> Edit {
+        let before = (self.records.clone(), self.elements.clone());
+        let mut steps: Vec<_> = edit.steps.into_iter().map(|step| self.run(step)).collect();
+        steps.reverse();
+        let state = self.state;
+        if state == edit.states.1 {
+            if let Some((records, elements)) = edit.before {
+                // Those that other steps have added since are out
+                self.records[..records.len()].copy_from_slice(&records);
+                self.elements[..elements.len()].copy_from_slice(&elements);
+            }
+            self.state = edit.states.0;
+        } else {
+            self.new_state();
+        }
+        Edit { steps, states: (state, self.state), before: Some(before) }
+    }
+
+    fn new_state(&mut self) {
+        self.turns += 1;
+        self.state = self.turns;
     }
 
     fn values(&self) -> Vec<(i32, i32)> {
-        self.list.iter().map(|element| self.records[self.elements[*element]]).collect()
+        self.list().into_iter().map(|element| self.records[self.elements[element].0]).collect()
     }
 
     fn new_record(&mut self, event: i32) -> usize {
@@ -292,9 +318,7 @@ fn views_in_any_order() {
         let mut open = Open::new(&document);
         let mut model = Model::default();
         for event in 0..5 {
-            let record = model.new_record(event);
-            model.elements.push(record);
-            model.list.push(record);
+            model.add(event as usize, event);
         }
         let values = |open: &Open| -> Vec<(i32, i32)> {
             let Some(Items::Records(records)) = list.items(open.document()) else { panic!("no records") };
@@ -302,7 +326,7 @@ fn views_in_any_order() {
             records.iter().map(|record| (record.int("eventId").unwrap(), inner(record))).collect()
         };
         assert_eq!(values(&open), model.values());
-        let (mut done, mut undone): ([Vec<_>; 3], [Vec<_>; 3]) = Default::default();
+        let (mut done, mut undone): ([Vec<Edit>; 3], [Vec<Edit>; 3]) = Default::default();
         let mut next = 100;
         for _ in 0..40 {
             let view = random.below(3);
@@ -319,36 +343,33 @@ fn views_in_any_order() {
                 }
             } else {
                 let mut back = Vec::new();
-                let before = model.list.clone();
+                let before = model.list();
                 let mut draft = open.doc().draft();
                 for _ in 0..=random.below(4) {
                     next += 1;
-                    let len = model.list.len();
+                    let list_now = model.list();
+                    let len = list_now.len();
                     assert_eq!(draft.len(&list).unwrap(), len);
                     let kind = random.below(6);
                     if kind < 2 {
                         let index = random.below(len + 1);
-                        let record = model.new_record(next);
-                        model.elements.push(record);
                         draft.insert(&list, index, transition(&draft, next)).unwrap();
-                        let element = model.elements.len() - 1;
-                        model.list.insert(index, element);
-                        back.push(Step::Remove { element });
+                        back.push(Step::Hide { element: model.add(index, next) });
                     } else if kind == 2 && len > 0 {
                         let index = random.below(len);
                         draft.remove(&list, index).unwrap();
-                        back.push(model.run(Step::Remove { element: model.list[index] }));
+                        back.push(model.run(Step::Hide { element: list_now[index] }));
                     } else if kind == 3 && len > 0 {
                         let index = random.below(len);
                         draft.set_item(&list, index, transition(&draft, next)).unwrap();
-                        let (record, element) = (model.new_record(next), model.list[index]);
-                        let step = Step::Replace { element, record, other: model.elements[element] };
+                        let (record, element) = (model.new_record(next), list_now[index]);
+                        let step = Step::Replace { element, record, other: model.elements[element].0 };
                         back.push(model.run(step));
                     } else if !before.is_empty() {
                         // By the place that it had before the draft
                         let index = random.below(before.len());
                         let place = list.item(index);
-                        let is_there = model.list.contains(&before[index]);
+                        let is_there = list_now.contains(&before[index]);
                         assert_eq!(draft.now(&place).is_some(), is_there);
                         // A record that the draft put in its place has no place from before
                         let is_other =
@@ -356,7 +377,7 @@ fn views_in_any_order() {
                         if !is_there || back.iter().any(is_other) {
                             continue;
                         }
-                        let record = model.elements[before[index]];
+                        let record = model.elements[before[index]].0;
                         if kind == 4 {
                             draft.set_field(&place, "eventId", next).unwrap();
                             back.push(model.run(Step::Event { record, value: next, other: model.records[record].0 }));
@@ -373,12 +394,123 @@ fn views_in_any_order() {
                 }
                 open.execute(view, edits).unwrap();
                 back.reverse();
-                done[view].push(back);
+                let states = (model.state, model.turns + 1);
+                model.new_state();
+                done[view].push(Edit { steps: back, states, before: None });
                 undone[view].clear();
             }
             assert_eq!(values(&open), model.values(), "round {round}");
         }
     }
+}
+
+#[test]
+fn a_redo_right_after_the_undo() {
+    let (document, list) = transitions(3);
+    let mut open = Open::new(&document);
+    let events = |open: &Open| events(open.document(), &list);
+    open.edit(0, |draft| draft.set_field(&list.item(1), "eventId", 10));
+    open.edit(1, |draft| draft.set_field(&list.item(1), "eventId", 20));
+    let (bytes, state) = (open.bytes(), open.plan(|draft| draft.remove(&list, 0)));
+    for _ in 0..2 {
+        open.undo(0);
+        assert_eq!(events(&open), [0, 1, 2]);
+        // Also when the other view did the same in between
+        open.undo(1);
+        open.redo(1);
+        open.redo(0);
+        assert_eq!(open.bytes(), bytes);
+    }
+    // An edit for that state of the file still fits
+    open.execute(2, state).unwrap();
+    assert_eq!(events(&open), [20, 2]);
+
+    // C# sets 10 again in this case, as something else was done
+    open.undo(0);
+    open.edit(2, |draft| draft.set_field(&list.item(1), "eventId", 5));
+    open.redo(0);
+    assert_eq!(events(&open), [10, 5]);
+}
+
+/// A step whose undo doesn't work.
+struct Stuck;
+
+impl Action for Stuck {
+    fn apply(&mut self, _: &mut Project, _: bool) -> Result<Changes> {
+        Ok(Changes::default())
+    }
+
+    fn undo(&mut self, _: &mut Project) -> Result<Changes> {
+        Err(sb_contract::AppError::internal("no"))
+    }
+
+    fn describe(&self) -> Description {
+        Description::new("Stuck")
+    }
+}
+
+/// What a step in two files noted about new objects is gone when it fails in the second file.
+#[test]
+fn a_step_that_fails_in_the_second_file() {
+    let (document, _) = transitions(3);
+    let mut open = Open::new(&document);
+    let second =
+        HavokDocs::open(&mut open.project, DocKey::new("behavior", "second"), UnsavedRule::Differs, document.clone());
+    let second = second.unwrap();
+    let array = |draft: &mut Draft, events: &[i32]| -> Result<Place> {
+        let mut array = draft.record("hkbStateMachine::TransitionInfoArray")?;
+        array.set("transitions", events.iter().map(|event| transition(draft, *event)).collect::<Vec<_>>())?;
+        Ok(Place::from(draft.add(array)))
+    };
+    let at = |draft: &Draft, array: &Place| array.field(draft, "transitions").unwrap();
+
+    let mut edits = open.plan(|draft| array(draft, &[50]).map(drop));
+    let mut copy = document.clone();
+    edits.apply_to(&mut copy).unwrap();
+    let mut draft = Draft::new(&copy);
+    let list = Place::from(ObjectId(document.objects.len() as u32)).field(&copy, "transitions").unwrap();
+    draft.remove(&list, 0).unwrap();
+    edits.join(draft.finish().unwrap()).unwrap();
+    let mut wrong = Draft::new(&document);
+    let place = Place::from(document.root).field(&document, "namedVariants").unwrap();
+    wrong.insert(&place, 0, 5).unwrap();
+    let action = HavokAction::new(Description::new("Both"), open.id, edits).and(second, wrong.finish().unwrap());
+    assert!(open.project.execute(VIEWS[0], Box::new(action)).is_err());
+    assert_eq!(open.bytes(), document.write().unwrap());
+
+    // The next one has the same id
+    open.edit(0, |draft| {
+        let array = array(draft, &[1, 2, 3])?;
+        assert_eq!(at(draft, &array), list);
+        Ok(())
+    });
+    open.edit(0, |draft| draft.insert(&list, 3, transition(draft, 4)));
+    assert_eq!(events(open.document(), &list), [1, 2, 3, 4]);
+    open.undo(0);
+    assert_eq!(events(open.document(), &list), [1, 2, 3]);
+}
+
+#[test]
+fn an_undo_that_fails_half_way() {
+    let (document, list) = transitions(3);
+    let mut open = Open::new(&document);
+    let events = |open: &Open| events(open.document(), &list);
+    let edits = open.plan(|draft| {
+        draft.set_field(&list.item(1), "eventId", 10)?;
+        draft.set_item(&list, 2, transition(draft, 30))
+    });
+    let action = open.action(edits);
+    let group = open.project.group(VIEWS[0], Description::new("Group"), |project| {
+        project.execute(VIEWS[0], Box::new(Stuck))?;
+        project.execute(VIEWS[0], action)
+    });
+    group.unwrap();
+    open.edit(1, |draft| {
+        draft.set_field(&list.item(1), "eventId", 20)?;
+        draft.set_item(&list, 2, transition(draft, 40))
+    });
+    assert!(open.project.undo(VIEWS[0]).is_err());
+    assert_eq!(events(&open), [0, 20, 40]);
 }
 
 /// Lists in records of a list, and what another view does in one that is out.
@@ -417,9 +549,93 @@ fn records_that_are_out() {
     open.undo(1);
     assert_eq!(read(&open), ["c"]);
     open.redo(1);
+    assert_eq!(read(&open), ["a", "b"]);
+    open.redo(0);
     assert_eq!(read(&open), ["e"]);
+    // When something came in between, a redo puts in the step's own list
+    open.undo(0);
+    open.edit(2, |draft| draft.push(&names, "f").map(drop));
     open.redo(0);
     assert_eq!(read(&open), ["c"]);
+}
+
+type Change<'a> = &'a dyn Fn(&mut Draft) -> Result<()>;
+
+/// Two views change a list and what is in it, and are undone in either order.
+#[test]
+fn lists_that_are_replaced_and_changed() {
+    let mut document = document("er", &profile::ER);
+    let mut data = document.objects.new_record("hkbBehaviorGraphStringData").unwrap();
+    data.set("eventNames", ["a", "b", "c"].map(Value::from).to_vec()).unwrap();
+    let id = with(&mut document, data);
+    let names = Place::from(id).field(&document, "eventNames").unwrap();
+    let read = |open: &Open| -> Vec<Value> {
+        let items = names.items(open.document()).unwrap();
+        (0..items.len()).filter_map(|index| ed_havok::doc_model::item(items, index)).collect()
+    };
+    let texts = |texts: &[&str]| -> Vec<Value> { texts.iter().map(|text| Value::from(*text)).collect() };
+    let first: [Change; 4] = [
+        &|draft| draft.remove(&names, 0),
+        &|draft| draft.remove(&names, 2).and_then(|()| draft.remove(&names, 0)),
+        &|draft| draft.insert(&names, 0, "new"),
+        &|draft| draft.set(&names, texts(&["d"])).and_then(|()| draft.push(&names, "e").map(drop)),
+    ];
+    let second: [Change; 3] = [
+        &|draft| draft.set(&names, texts(&["f"])),
+        &|draft| draft.insert(&names, 0, "g").and_then(|()| draft.set(&names, texts(&["h", "i"]))),
+        &|draft| draft.set_item(&names, 0, "j").and_then(|()| draft.remove(&names, 0)),
+    ];
+    for first in first {
+        for second in second {
+            let mut open = Open::new(&document);
+            open.edit(0, first);
+            let after_first = read(&open);
+            open.edit(1, second);
+            let after_both = read(&open);
+            for _ in 0..2 {
+                open.undo(1);
+                assert_eq!(read(&open), after_first);
+                open.undo(0);
+                assert_eq!(open.bytes(), document.write().unwrap());
+                open.redo(0);
+                open.redo(1);
+                assert_eq!(read(&open), after_both);
+            }
+            for _ in 0..2 {
+                open.undo(0);
+                open.undo(1);
+                open.redo(0);
+                open.redo(1);
+                assert_eq!(read(&open), after_both);
+            }
+        }
+    }
+
+    // The first element comes back into the list that it was in, not into the one that is there at the moment
+    let mut open = Open::new(&document);
+    open.edit(0, |draft| draft.remove(&names, 0));
+    open.edit(1, |draft| draft.set(&names, texts(&["d"])));
+    open.undo(0);
+    assert_eq!(read(&open), texts(&["d"]));
+    open.undo(1);
+    assert_eq!(read(&open), texts(&["a", "b", "c"]));
+}
+
+/// Thousands of elements of one list in one step, and undone after another view changed the list.
+#[test]
+fn many_elements() {
+    let (document, list) = transitions(6000);
+    let mut open = Open::new(&document);
+    let start = std::time::Instant::now();
+    open.edit(0, |draft| {
+        (0..6000).try_for_each(|index| draft.set_item(&list, index, transition(draft, -1)))?;
+        (0..3000).try_for_each(|_| draft.remove(&list, 0))
+    });
+    open.edit(1, |draft| (0..1000).try_for_each(|_| draft.remove(&list, 1500)));
+    open.undo(0);
+    open.undo(1);
+    assert_eq!(open.bytes(), document.write().unwrap());
+    assert!(start.elapsed().as_secs() < 60, "{:?}", start.elapsed());
 }
 
 #[test]
