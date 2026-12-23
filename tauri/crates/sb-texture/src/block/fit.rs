@@ -111,7 +111,7 @@ pub fn nearest<const N: usize, const STEPS: usize>(
 }
 
 /// The first `COUNT` ways to divide a block, those first that leave the pixels closest to one line for each subset.
-/// Each comes with about the sum of the squared distances from these lines, which an encoding with it hardly gets below.
+/// Each comes with about the sum of the squared distances from these lines. An encoding with it hardly gets below that.
 pub fn rank_shapes<const N: usize, const COUNT: usize>(
     points: &[[f32; N]; 16],
     subsets: usize,
