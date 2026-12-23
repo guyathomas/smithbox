@@ -4,8 +4,6 @@
     { "Key": "PARAM_SE_Error_Not_A_Number", "Text": "\"{0}\" isn't a number" },
     { "Key": "PARAM_SE_Error_Not_Numeric", "Text": "the field \"{0}\" doesn't hold a number: {1}" },
     { "Key": "PARAM_SE_Error_Too_Deep", "Text": "there are too many searches inside of each other" },
-    { "Key": "PARAM_SE_Error_No_Texts", "Text": "searching the game's texts isn't possible yet" },
-    { "Key": "PARAM_SE_Error_No_Modified_Filter", "Text": "the Modified Filter isn't there yet" },
     { "Key": "PARAM_SE_Pattern_Trailing_Backslash", "Text": "the pattern ends with a \\, which needs a character behind it" },
     { "Key": "PARAM_SE_Pattern_Parentheses", "Text": "the pattern has a ( or ) without the other one. Write \\( or \\) to search for one" },
     { "Key": "PARAM_SE_Pattern_Class", "Text": "the pattern has a [ without its ]. Write \\[ to search for one" },

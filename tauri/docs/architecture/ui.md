@@ -101,7 +101,7 @@ pub struct PropertyRow {
     pub widget: Widget,           // Text Number Bool Enum Flags Vector Color Bytes Group List Custom
     pub cells: Vec<Cell>,         // one per column: project, vanilla, comparison
     pub read_only: bool, pub children: u32,
-    pub decorations: Vec<Decoration>,   // Label Hint Warning Reference Menu Action Pick Search Custom
+    pub decorations: Vec<Decoration>,   // Label Hint Warning Reference IsReference Menu Action Pick Search Custom
 }
 pub enum Options { Inline(Vec<Choice>), Named(String) }    // of Enum and Flags. Named: a long list, fetched once
 pub struct Cell { pub text: Vec<String>, pub mixed: bool, pub differs: bool, pub conflict: bool }     // vectors have several parts

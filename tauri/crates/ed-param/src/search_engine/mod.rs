@@ -25,9 +25,6 @@
 //!
 //! `modifiedfilter` works in the search of a list ([`RowSearch::run`]). A [`SearchContext`] doesn't have the rules of the filter, so
 //! in mass edit and in a rule of the filter itself it fails with `Unsupported`.
-//!
-//! Not there yet: `fmg` needs the texts (script-text-core) and fails with `Unsupported`. The default row filter doesn't search the
-//! titles from the texts, as the C# does without a Text Editor.
 
 mod context;
 mod fields;

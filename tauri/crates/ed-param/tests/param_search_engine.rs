@@ -300,8 +300,12 @@ fn says_why_it_cannot_search() {
     world.read(|project, banks| {
         let doc = banks.primary.get("EquipParamAccessory").unwrap().id;
         let error = |text: &str| RowSearch::parse(text, true).run(project, 0, doc).unwrap_err();
-        for text in ["fmg sword", "!fmg sword", "all && semijoin refId EquipParamAccessory ID fmg sword"] {
-            assert_eq!(error(text).code, ErrorCode::Unsupported, "{text}");
+        let cx = SearchContext::new(project, 0).unwrap();
+        let param = banks.primary.get("EquipParamAccessory").unwrap();
+        for text in ["modifiedfilter", "!modifiedfilter", "all && semijoin refId EquipParamAccessory ID modifiedfilter"]
+        {
+            let found = RowSearch::parse(text, true).run_on(&cx, param, RowRef::all(param));
+            assert_eq!(found.map(|rows| rows.len()).unwrap_err().code, ErrorCode::Unsupported, "{text}");
         }
         // In a list it works, but there are no rules here
         assert!(RowSearch::parse("modifiedfilter", true).run(project, 0, doc).unwrap().is_empty());

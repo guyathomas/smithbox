@@ -12,6 +12,7 @@ use super::language::{self, nested, Command, Condition, Given, Outcome, Test};
 use crate::bank::{Against, Bank, ParamDoc};
 use crate::edit_core::ParamField;
 use crate::finders_compare::{filtered_rows, not_here};
+use crate::references::RowTexts;
 
 pub(super) const COMMANDS: &[Command] = &[
     Command::new("all", &[], "PARAM_RSE_All_TT"),
@@ -268,7 +269,11 @@ fn filter<'a>(given: Given<'a>, project: Option<&'a Project>, doc: &'a ParamDoc)
             let search = nested(FieldSearch::parse(&given.args[1], given.lenient).prepare(cx, doc))?;
             Box::new(move |row| nested(search.matches(*row, field)))
         }
-        "fmg" => return Err(cx.unsupported("PARAM_SE_Error_No_Texts").into()),
+        "fmg" => {
+            let pattern = given.pattern(0)?;
+            let texts = RowTexts::searched(cx.project, &doc.name);
+            Box::new(move |row| Ok(texts.text(row.id).map_or(Ok(false), |text| cx.is_match(&pattern, text))?))
+        }
         "vanillaprop" => in_bank(&banks.vanilla, doc, |other| matches_field(&given, other, 0))?,
         "vanillaproprange" => in_bank(&banks.vanilla, doc, |other| field_between(&given, other, 0))?,
         "auxprop" => in_bank(other(&given)?, doc, |other| matches_field(&given, other, 1))?,
@@ -304,9 +309,12 @@ fn filter<'a>(given: Given<'a>, project: Option<&'a Project>, doc: &'a ParamDoc)
         _ if !given.lenient => Box::new(|_| Ok(false)),
         _ => {
             let pattern = given.pattern(0)?;
+            let texts = RowTexts::searched(cx.project, &doc.name);
             Box::new(move |row| {
                 let name = row.name.unwrap_or_default();
-                Ok(cx.is_match(&pattern, name)? || cx.is_match(&pattern, &row.id.to_string())?)
+                Ok(cx.is_match(&pattern, name)?
+                    || cx.is_match(&pattern, &row.id.to_string())?
+                    || texts.text(row.id).map_or(Ok(false), |text| cx.is_match(&pattern, text))?)
             })
         }
     })

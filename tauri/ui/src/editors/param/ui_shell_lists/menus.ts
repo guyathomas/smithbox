@@ -19,6 +19,7 @@ export type ParamSettings = Partial<Pick<Settings, (typeof paramSettings)[number
 export const rowSettings = [
   'ParamEditor_Row_List_Display_Modified_Row_Bg',
   'ParamEditor_Row_List_Pinned_Stay_Visible',
+  'ParamEditor_Row_List_Display_Decorators',
   'ParamEditor_Row_Context_Display_Row_Name_Input',
   'ParamEditor_Allow_Unmodified_Save',
   'ParamEditor_Allow_Automatic_Save',
@@ -118,6 +119,15 @@ export function paramMenu(row: ListRow, pins: string[], stays: boolean, act: Par
 }
 
 export function rowCog(settings: RowSettings, set: (values: RowSettings) => void, filter: Filter): MenuItem[] {
+  const onOff = (
+    key: 'ParamEditor_Row_List_Display_Modified_Row_Bg' | 'ParamEditor_Row_List_Display_Decorators',
+    text: string,
+  ): MenuItem => ({
+    label: t(text),
+    tip: t(`${text}_TT`),
+    checked: settings[key] ?? false,
+    onselect: () => set({ [key]: !settings[key] }),
+  })
   return [
     filterItem('PARAM_RowWindow_CogMenu_Filter_Modified_Action', 'modified', filter),
     filterItem('PARAM_RowWindow_CogMenu_Filter_Added_Action', 'added', filter),
@@ -125,15 +135,8 @@ export function rowCog(settings: RowSettings, set: (values: RowSettings) => void
     {
       label: t('PARAM_RowWindow_CogMenu_Row_List'),
       items: [
-        {
-          label: t('PARAM_RowWindow_CogMenu_Display_Modified_Background'),
-          tip: t('PARAM_RowWindow_CogMenu_Display_Modified_Background_TT'),
-          checked: settings.ParamEditor_Row_List_Display_Modified_Row_Bg ?? false,
-          onselect: () =>
-            set({
-              ParamEditor_Row_List_Display_Modified_Row_Bg: !settings.ParamEditor_Row_List_Display_Modified_Row_Bg,
-            }),
-        },
+        onOff('ParamEditor_Row_List_Display_Modified_Row_Bg', 'PARAM_RowWindow_CogMenu_Display_Modified_Background'),
+        onOff('ParamEditor_Row_List_Display_Decorators', 'PARAM_RowWindow_CogMenu_Display_Text_References'),
       ],
     },
   ]
@@ -154,6 +157,9 @@ export interface RowActions {
   compare: (row: number | null) => void
   copyText: (text: RowText) => void
   jump: () => void
+  /** Lists what refers to the row. */
+  usedBy: (row: ListRow) => void
+  goToText: (row: number) => void
 }
 
 /** `row` is what the menu was opened at, and is selected by then, although `panel` may not say so yet. */
@@ -239,6 +245,7 @@ export function rowMenu(
           tip: t('PARAM_QuickSearch_Search_For_References_TT'),
           onselect: () => searchForReferences(row.cells[0] ?? ''),
         },
+        { label: t('PARAM_ReverseLookup_Search_for_References'), onselect: () => act.usedBy(row) },
       ],
     },
     {
@@ -266,6 +273,16 @@ export function rowMenu(
         copyText('IdsAndNames', 'PARAM_RowWindow_Context_Action_Copy_ID_And_Name'),
       ],
     },
+    // The game's text of the row
+    ...(row.cells[3] === undefined
+      ? []
+      : [
+          {
+            label: t('PARAM_RowDecorator_Action_Go_To_Text'),
+            tip: t('PARAM_RowDecorator_Action_Go_To_Text_TT'),
+            onselect: () => act.goToText(row.id),
+          },
+        ]),
   ]
 }
 

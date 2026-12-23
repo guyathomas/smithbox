@@ -2,7 +2,7 @@ use std::sync::atomic::AtomicU32;
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use sb_contract::{AppError, ErrorCode, Part, Project, Result};
+use sb_contract::{AppError, Part, Project, Result};
 use sb_params::{Column, DetachedRow, Param, Value};
 use sb_settings::localization::Argument;
 use sb_settings::{Localization, Settings};
@@ -21,6 +21,7 @@ impl Part for Variables {}
 
 /// Everything a search looks at. Make a new one for each search, because it also counts the time that patterns take.
 pub struct SearchContext<'a> {
+    pub(super) project: &'a Project,
     pub banks: &'a ParamBanks,
     pub assets: &'a ParamAssets,
     pub texts: Arc<Localization>,
@@ -38,6 +39,7 @@ impl<'a> SearchContext<'a> {
     /// `NotFound` when there is no such view.
     pub fn new(project: &'a Project, view: u32) -> Result<Self> {
         Ok(Self {
+            project,
             banks: project.parts.get()?,
             assets: project.parts.get()?,
             texts: project.shared.get(),
@@ -51,10 +53,6 @@ impl<'a> SearchContext<'a> {
 
     pub(super) fn invalid(&self, key: &str, args: &[&dyn Argument]) -> AppError {
         AppError::invalid(self.texts.format(key, args))
-    }
-
-    pub(super) fn unsupported(&self, key: &str) -> AppError {
-        AppError::new(ErrorCode::Unsupported, self.texts.get(key))
     }
 
     pub(super) fn pattern_error(&self, error: &PatternError) -> AppError {
