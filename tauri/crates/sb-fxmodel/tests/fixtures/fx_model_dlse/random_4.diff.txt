@@ -1,0 +1,1 @@
+Root/Action -1/Call 43 ParticleAppearance_Distortion/Call 71/0 param00 = [FloatLinearSequence] Linear [3] 0:-19.4140625 1.40333331:-0.90625 3.73333311:-3.4921875 -> [FloatLinearSequence] Linear [5] 0:-19.4140625 -74.5234375:1 -33.6328125:0 1.40333331:-0.90625 3.73333311:-3.4921875

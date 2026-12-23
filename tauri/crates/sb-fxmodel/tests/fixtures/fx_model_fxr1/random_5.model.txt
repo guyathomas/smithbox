@@ -1,0 +1,47 @@
+effect Fxr1 0 1
+node Root 133 141
+has -1 2
+action -1|-|-|lt|1|-|78194|-
+  effect00|Other|1|sf|38=ActionCall|-|-|-|-||-|call 78194
+action 78194|-|-||-|-||-
+state 0
+exit 0 1 EmittersStopped[- - 0 ]
+exit 0 1 ParentExists[- - 0 ]
+has 130 7
+action 130|-|-||-|-|9,0,48,2147483647|-
+  param00|Other|1|usf|37=EffectCall|-|-|-|-||-|call 9
+  param01|Other|1|usf|38=ActionCall|-|-|-|-||-|call 0
+  param02|Other|1|usf|38=ActionCall|-|-|-|-||-|call 48
+  param03|Other|1|usf|38=ActionCall|-|-|-|-||-|call 2147483647
+action 9|-|-||-|9||-
+  param00|Other|1|usf|143=-|-|-|-|-||-|-
+action 0|EmptyAction|Empty|l|-|-|2147483647,78|No params. Fills an optional action slot that holds nothing, e.g. a node's sound or movement slot (FFX plan §20.1: 'a0 / a75 (sound)'); an effect call with id 0 is the node-level equivalent.
+  param00|Other|1|usf|37=EffectCall|-|-|-|-||-|call 2147483647
+  param01|Other|1|usf|37=EffectCall|-|-|-|-||-|call 78
+action 2147483647|-|-||-|2147483647||-
+action 78|-|-||-|78||-
+action 48|-|-||-|-||-
+  param00|Vector|2|usf|81=Float2|-|-|-|-||-|0,404bd10000000000
+  param01|Other|1|usf|140=-|-|-|-|-||-|-
+  param02|Curve|4|uskf|28=Color32LinearCyclicSequence|-|-|-|-||-|4.3loop - [42366000:3f800000,42707000,40bfc000,41504000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+action 2147483647|-|-||-|-||-
+  param00|Other|1|usf|143=-|-|-|-|-||-|-
+has 39 1
+action 39|Action39|-||-|-||-
+  param00|Curve|1|usf|5=IntLinearSequence|-|-|-|-||-|4.0 - [42291800:cf000000:-:- 427a2800:cf000000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+has 2 1
+action 2|-|-||-|-||-
+  param00|Int|1|usf|1=Int|-|-|-|-||-|0
+has 2 1
+action 2|-|-||-|-||-
+  param00|Int|1|usf|1=Int|-|-|-|-||-|0
+node Container 141 142
+has 141 1
+action 141|-|-||-|-||-
+  param00|Float|1|usf|7=Float|-|-|-|-||-|3fe0000000000000
+  param01|Other|1|usf|142=-|-|-|-|-||-|-
+  param02|Int|1|usf|1=Int|-|-|-|-||-|401c000000000000
+node Container 142 
+has 142 1
+action 142|-|-||-|-||-
+  param00|Other|1|usf|84=ParamRGBA|-|-|-|-||-|c024f80000000000,4052db8000000000,3ff0000000000000,c033ae0000000000 * param00|Curve|1|usf|5=IntLinearSequence|-|-|-|-||-|4.0 - [c299d000:41b80000:-:- c21ec800:4f000000:-:- 0:bf800000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=

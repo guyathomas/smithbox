@@ -6936,3 +6936,25 @@ dependencies = [
  "thiserror 2.0.23",
 ]
 
+[[package]]
+name = "ed-fx"
+version = "3.0.0"
+dependencies = [
+ "flate2",
+ "indexmap",
+ "parking_lot",
+ "sb-assets",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fx",
+ "sb-fxmodel",
+ "sb-io",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+

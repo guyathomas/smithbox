@@ -36,6 +36,7 @@ ed-map = { path = "crates/ed-map" }
 ed-emevd = { path = "crates/ed-emevd" }
 ed-esd = { path = "crates/ed-esd" }
 ed-material = { path = "crates/ed-material" }
+ed-fx = { path = "crates/ed-fx" }
 ed-model = { path = "crates/ed-model" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }

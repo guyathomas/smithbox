@@ -1,0 +1,17 @@
+StateTime[-1]
+?
+0.10000000149011612
+1E+20
+ArgumentB[4] 2.5
+Not(StateTime[-1])
+And(StateTime[-1], (StateTime[-1] > always))
+(always  always)
+[1] 16777217 -5
+[1] 16777217 0.100000001
+[Float] 1
+[7] 1
+[1] (none)
+[1] (none)
+[1] (stored)
+[1] (not stored)
+[1] argument 3 (1 2)

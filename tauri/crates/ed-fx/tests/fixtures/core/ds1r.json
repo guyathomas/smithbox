@@ -1,0 +1,214 @@
+{
+  "Game": "DS1R",
+  "Files": {
+    "game/sfx/FRPG_SfxBnd_CommonEffects.ffxbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAADa4AAAPeRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjazVZfaBRnEP/tXqpXY/CklQYUuQelsdawuRATRPE8L2cING7SE64QTKTm0miMRw0abMEgJMZW4SriP1CiKArmQYwPIi2YUzC+mCAiliKIhhJoH/JQRfBBmdsZ3Z1eLtG8OLD3u/mzs/N985tvN1IXLbcqo5UNK4FOAH4ATw28lTCAmyYwwbYnrJN9wgdcKQDIZRqOTvYqE+j3AyaAJYajkz1F988BfABihqOT/RoAuxDo7zXwg+HoZP8dQGAucLbXQI/h6GS/DmB0LnCu18A5w9HJvhhAuggIF/kwZDh63arGWIO9obE6mWz5vrNpT1tHeagxaWWlrDSZ7MoXEZoiosyyrLwRZSEdEW/pYvcuekJFaWcqOYkzVJXX2dThcX+zc2tL+7uAcnpu++6WH+GVWKIB1DFLDCYwH8BsAIVHTrSnHn1B2/ZWehgvY2YSZyxhHvn4qq+744krZn9Yxa2qfZUzL/GRxEXZPNK9ln7GBu0ModjqWpdFZ3EOmyMTnLCLsY/xOuOwzANjId/3krHAVT9JjPH16337CL9jPcBxnxvedej1bGCstf/7mvBn5Zd640r/92R7hNbYev9ohp5N851dNWM/4yXGUdUni7FK9aWG0WZsZqT5JUkznmB8xDgueT9wnzV/R01gIYBPAQxsGUksGBgsdu9LL6PMAZ05JDc5X4Hi+WbMTHbDW6/J1/ERYYgjh9g/oeJmVa/xxB1lv1/xI6j6Y/AlcVcYSySROb3nEDXob+XdvRnJeXv4fOTZ2QfrmLvd1T0HMsQpOjO2cr7yFx0Rir3FHLd+cZKt4KS+P48JhbOSUJjm+gKMYcZmxtQkuvA4yHoRcvOR3fjMvUjiv+md03rPrgCLkF9k2x7f2c7U6V5bsfF0dtb+2HYru0+yb+TddPVU5qsbGyNkO7JteVjmsUbN4bCaxwl1vkif5fwQPpSoeU2oORpV8/hEzaXw8aUsjPfHz1jMWMJoMdYw2mJX/RU+Sn+DU/RZ+KDnneZ2DoBPkFtkjj9W0XMs56fM5VQifXbneJ88KXU+yDndz7h0kverfqZGU+kyT37FY8kXUHy1FV/1/Mq8Wmodun5Zl4jmT7PrrPx7V1/kclsg5/tiuiLrk/xxO4aDsg8+E/Sy7st6DCzhGOfLD4hGvw3Se3x2wHkPFbjyTe975p0E+f5oIl6WMyDwf1P34VMXrw3d+8tto/p/U/Wns/PmrT9Ulbv+wMzrr3jf+sefm/MWLVu5Xur/1VU/9SXX/tP3M/3/2HoQ/LK0YvX62vpEU3JH50/7D6aPn7kwMHhjaHjk4eOxf94AYk47Yg==",
+    "game/sfx/FRPG_SfxBnd_m10.ffxbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAACzAAAAPlRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjapZZrSFRREMdnr9v20A9b9NiwJ0VYSawamb3WvWyblK2bSBlIrWWr9rTY0CjqKhX2IYiK2iLKog9JD4qgQij0ImQQtIUfRCIk+iAUJCEUBRlz9z95760tqAH97ZwzZ/acmTlzVg0F8rz5gfzSRUQxIlKI6CwNSyERtStELdDD0Hk8MZIokkbkIKJ90ENLKoKl4VUVK6PRbVtjm+trd+flVkS9huQsiEYbUlrksIlhYZZgeSnxN3hlQCEaS0QjiSj9dHxnXc+kaWb7Y+BN+j8pA7P4cESUhr91oacWOw/mC212S1Z/+63fPhDmfxHNx//e3Q/rTBkLVc8NuOCD88FSDocNYDP4COwC+8B0rPsCOk37ZwmCQ0NHjjA3QnfDbrzDeg77eVaBq8OD2cxDtnnZb5lN/3Bhp8pnrH51VufvHiWRAKUOb4AJW5684GJbXorAMBgBa8BTYBzsAfvF7z/G2V6/bhdRLhFx/noW3cnsqVVX/K5+u9z3TtB/SFuK8UgZl1Ly3v5JUtlJ/dqXSxxZHKZ8SDzT0Fskfl9M9eMw+bUL9xrDHnoRdLEvh54p+1Cs9zA49MbiLxvzU6FrNvucXqmopCzGfEmK/eXM5Pz+Kvkp7B/oVckPI5IohP8xR0/r3NMCxe8vTWs8qDuJ6CTfSyJ6elKr3IP147bXVzNFLwDjyp/5SLHGcyLWZUk8QUljHXgeXIh5NxJvSrdcTXzWfOaeUHv8gE/GS/bruuPz9Y4TG+pV9BWNbbq7Go07f3ntUhX+jHHxM+FtW4f4NY8zd6DGpB5HOdGfnNbNyZr5RDSaiKbY8jIeDGCdB3oRdH5zWIqh29dLn4pgnnPJch16sCo6cJ+I/MOpp07MuaH3Oa2+BqGzXEysV5Nn0HybDrdynGj3ky0qm/D4t9vP/Mz3uzr9bMPx7Xbd8ivPZxsxZT0aadTZpsk1T4+pncYFf+i5o3JqxbfY3u1tNWzn4N42XytIri3Ya+RO3gWey0vfpfPaHetjfDyLTMeb8bOucPiYBEGxxvcoxjlHLHHok6F3Q8+QmEEf+r53e8a5q74mUzwHMcffzftd/qnJiFvVQ03leql5/AL7HT43266ZlYH61Hw1/SHj7X398bix1pOxhn/6aFeWn1ErX03WsX16PtBoxL+m9GUHalFz7WkzYsy+KpVO9as/U5fcxsF2ULpOP1n7nQRO3l35vZH1l/et3PbO1dneuRawXfziIDMUax+tAxsUa79sBk+BLeANsAtMiB8EpUGCA94F28EEOCAXWu4bmA0uk7uDHHvAGaBX+isYBiPgIbHD18i7Iu9Jqr75Axo5HBQ=",
+    "project/sfx/FRPG_SfxBnd_CommonEffects.ffxbnd.dcx": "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"
+  },
+  "Found": [
+    "effect 1 f0000001 \"\" Unchanged f80ec007579d - list - in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx",
+    "effect 21 f0000021 \"\" Modified 47213de16412 fe8b3dc967a3 list - in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000021.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000021.ffx",
+    "effect 1000 f0001000 \"\" Unchanged 19b82fddbba0 - list - in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0001000.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0001000.ffx",
+    "effect 10000 f0010000 \"\" Unchanged c7d58060b558 - list - in FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0010000.ffx on FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0010000.ffx",
+    "effect 12000 f0012000 \"\" Unchanged 05b80c0389f9 - list - in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0012000.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0012000.ffx",
+    "texture s00005 FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Tex_win32\\s00005.tpf",
+    "texture s00028 FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Tex_win32\\s00028.tpf",
+    "texture s00028_n FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Tex_win32\\s00028_n.tpf",
+    "model s00300 FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Model_win32\\s00300.flver",
+    "next 20 f0000077 f1234567890 301 plain",
+    "names texture s00017 s1234567.tpf 5",
+    "names model s00017 s1234567.flver 5",
+    "names anibnd s00017 s1234567.anibnd 5",
+    "FRPG_SfxBnd_CommonEffects.dcx has its resources in FRPG_SfxBnd_CommonEffects.dcx",
+    "FRPG_SfxBnd_m10.dcx has its resources in FRPG_SfxBnd_m10.dcx"
+  ],
+  "Steps": [
+    {
+      "Step": "put",
+      "Id": 1,
+      "Version": 0,
+      "Bytes": "RlhSAAAAAQAwAAAAAAAAAKABAAAJAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgBAAAAAAAAAQAAAAAAAABgAQAAAAAAAAIAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAQAAAAAAAAAAAAABAAAAAAAAAAAAAABQAQAAAAAAAAIAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAEAAAAAAACQAQAAAAAAAAAAAAAAAAAAkAEAAAAAAAAlAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAwAAAAAAAAAIAAAAAAAAANAAAAAAAAAA4AAAAAAAAAAQAQAAAAAAACgBAAAAAAAAUAEAAAAAAABYAQAAAAAAAGgBAAAAAAAAgAEAAAAAAAAwAAAAAAAAAHABAAAAAAAAkAEAAAAAAAA="
+    },
+    {
+      "Step": "delete",
+      "Id": 1000
+    },
+    {
+      "Step": "new",
+      "Id": 1001,
+      "Like": 21,
+      "Binders": [
+        "/sfx/FRPG_SfxBnd_CommonEffects.ffxbnd.dcx",
+        "/sfx/FRPG_SfxBnd_m10.ffxbnd.dcx"
+      ],
+      "Bytes": "RlhSAAAAAQAwAAAAAAAAANACAAAbAAAACQAAAKxhz1gVrLMYAAAAAAAAAAAAAAAAhgAAAAAAAADpAwAAAAAAAHAAAAAAAAAAwAEAAAAAAAAEAAAAAAAAAIUAAAAAAAAA6QMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHYAAAAAAAAA4AEAAAAAAAACAAAAAgAAAJfPCwAAAAAAAAAAAAAAAACMAQAAAAAAAPABAAAAAAAAAgAAAAIAAAAGRT0AAAAAAAAAAAAAAAAAlAEAAAAAAAAIAQAAAAAAAAEAAAAAAAAAIAEAAAAAAAAwAQAAAAAAAAEAAAABAAAACAEAAAAAAACwAQAAAAAAACgAAAAAAAAAAAIAAAAAAAACAAAAAgAAAAZFPQAAAAAAAAAAAAAAAACUAQAAAAAAAAAAAIABAAAAN8l6wgEAAAABAAAAxMikQuOh1EH//39/AAAAgEWFh8IAAIA/BwAAAGQAAAACAAAAM/ZuQgEAAADDAAAA//9/fzCKAAAAAAAALQAAAAAAAAAD2ZZHAAAAAAAAAAAAAAAAWAAAAAAAAABYAAAAAAAAAJACAAAAAAAAEAIAAAAAAABAAgAAAAAAAGACAAAAAAAAcAIAAAAAAABgAgAAAAAAAHACAAAAAAAAgAAAAAAAAAAgAgAAAAAAAA0AAAAAAAAAYAEAAAAAAABoAQAAAAAAAAIAAAAAAAAAEwAAAAAAAACAAQAAAAAAAKACAAAAAAAAAwAAAAAAAABRAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAN3Ha14AAAAAAACAPzVPncL//39/vWrDwgAAgD///39/AAAAgAAAAABVsprCKrpPQv//f3+SaitACAAAAAAAAABIAAAAAAAAAKgAAAAAAAAAyAAAAAAAAADQAAAAAAAAAPAAAAAAAAAA+AAAAAAAAAAIAQAAAAAAABABAAAAAAAAIAEAAAAAAAAoAQAAAAAAADgBAAAAAAAAWAEAAAAAAADIAQAAAAAAANABAAAAAAAA2AEAAAAAAADgAQAAAAAAAOgBAAAAAAAA8AEAAAAAAAD4AQAAAAAAAAACAAAAAAAACAIAAAAAAAAYAgAAAAAAACgCAAAAAAAAMAIAAAAAAABIAgAAAAAAAFACAAAAAAAAMAAAAAAAAABYAAAAAAAAALABAAAAAAAAEAIAAAAAAAAgAgAAAAAAAEACAAAAAAAAYAIAAAAAAABwAgAAAAAAAJACAAAAAAAA"
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 1 f0000001 \"\" Unchanged f80ec007579d - list - in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx",
+        "-effect 1000 f0001000 \"\" Unchanged 19b82fddbba0 - list - in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0001000.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0001000.ffx",
+        "+effect 1 f0000001 \"\" Unchanged f80ec007579d - list - unsaved in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx",
+        "+effect 1001 f0001001 \"\" Added - - list - new unsaved in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0001001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0001001.ffx on ",
+        "+deleted 1000"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/FRPG_SfxBnd_CommonEffects.ffxbnd.dcx": [
+          "DCX_DFLT_10000_24_9 a1f949d17e54",
+          "0 2 N:\\FRPG\\Effect_win32\\f0000001.ffx 512 6412fd04ff21",
+          "1 2 N:\\FRPG\\Effect_win32\\f0000021.ffx 2544 47213de16412",
+          "2 2 N:\\FRPG\\Effect_win32\\f0012000.ffx 112 05b80c0389f9",
+          "3 2 N:\\FRPG\\Effect_win32\\f0001001.ffx 1008 6809207c4c9f",
+          "100000 2 N:\\FRPG\\Tex_win32\\s00005.tpf 180 3b9cf5c7e887",
+          "100001 2 N:\\FRPG\\Tex_win32\\s00028.tpf 188 6bbf93209024",
+          "100002 2 N:\\FRPG\\Tex_win32\\s00028_n.tpf 184 d9b94284d07a",
+          "200000 2 N:\\FRPG\\Model_win32\\s00300.flver 30 d7a046ac7938"
+        ],
+        "project/sfx/FRPG_SfxBnd_m10.ffxbnd.dcx": [
+          "DCX_DFLT_10000_24_9 da0fb8518365",
+          "0 2 N:\\FRPG\\Effect_win32\\f0000001.ffx 512 6412fd04ff21",
+          "1 2 N:\\FRPG\\Effect_win32\\f0010000.ffx 2000 c7d58060b558",
+          "2 2 N:\\FRPG\\Effect_win32\\f0001001.ffx 1008 6809207c4c9f"
+        ]
+      },
+      "Index": [
+        "-effect 1 f0000001 \"\" Unchanged f80ec007579d - list - unsaved in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx",
+        "-effect 1001 f0001001 \"\" Added - - list - new unsaved in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0001001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0001001.ffx on ",
+        "-deleted 1000",
+        "+effect 1 f0000001 \"\" Modified 6412fd04ff21 f80ec007579d list - in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0000001.ffx",
+        "+effect 1001 f0001001 \"\" Added 6809207c4c9f - list - in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0001001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0001001.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0001001.ffx, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0001001.ffx"
+      ]
+    },
+    {
+      "Step": "move",
+      "Id": 10000,
+      "Version": 0,
+      "Binders": [
+        "/sfx/FRPG_SfxBnd_CommonEffects.ffxbnd.dcx"
+      ]
+    },
+    {
+      "Step": "new",
+      "Id": 1000,
+      "Like": 0,
+      "Binders": [
+        "/sfx/FRPG_SfxBnd_m10.ffxbnd.dcx"
+      ],
+      "Bytes": "RlhSAAAAAQAwAAAAAAAAAAACAAARAAAABwAAAAuSmGxw2BceAAAAAAAAAAAAAAAAhQAAAAAAAADoAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAAAAAAAAAAoAQAAAAAAAAMAAAADAAAAUU7HAAAAAAAAAAAAAAAAABgBAAAAAAAAQAEAAAAAAAADAAAAAwAAADpK+wAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAIDks1DCAAAAgAAAAAAAAIA/TmcpRAYAAAABAAAAUAAAAAAAAABYAQAAAAAAAHgBAAAAAAAAiAEAAAAAAAC4AQAAAAAAAMgBAAAAAAAA4AEAAAAAAAALAAAAAAAAAPgAAAAAAAAABAEAAAAAAAADAAAAAAAAAEYAAAAAAAAA//9/fwAAAABZAAAAAAAAABABAAAAAAAAFAEAAAAAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAAAAABHAAAAAAAAAEpQ9CwAAAAAfAAAAAAAAAAAAAAAAAAAAFgBAAAAAAAAVAAAAAAAAABYAQAAAAAAAOyZbEIAAIA/Z9KUwv//f38IAAAAAAAAAIAAAAAAAAAAoAAAAAAAAACoAAAAAAAAANAAAAAAAAAAKAEAAAAAAAAwAQAAAAAAADgBAAAAAAAAQAEAAAAAAABIAQAAAAAAAFABAAAAAAAAYAEAAAAAAABoAQAAAAAAAJABAAAAAAAAmAEAAAAAAADYAQAAAAAAAOgBAAAAAAAAMAAAAAAAAABYAQAAAAAAAHgBAAAAAAAAiAEAAAAAAAC4AQAAAAAAAMgBAAAAAAAA4AEAAAAAAAA="
+    },
+    {
+      "Step": "stage",
+      "Kind": "texture",
+      "Resource": 6,
+      "Bytes": "VFBGAIkAAAABAAAAAAMCACwAAACIAAAAAAABACQAAAAAAAAAczAwMDA2AABERFMgfAAAAAcQAAAEAAAABAAAAAgAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAQAAABEWFQxAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAICNmqe0wc7b",
+      "Id": 1
+    },
+    {
+      "Step": "stage",
+      "Kind": "model",
+      "Resource": 6,
+      "Bytes": "CA8WHSQrMjlAR05VXGNqcXh/ho0=",
+      "Id": 10000
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 10000 f0010000 \"\" Unchanged c7d58060b558 - list - in FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0010000.ffx on FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0010000.ffx",
+        "+effect 1000 f0001000 \"\" Added - - list - new unsaved in FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0001000.ffx on ",
+        "+effect 10000 f0010000 \"\" Unchanged c7d58060b558 - list - unsaved in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0010000.ffx on FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0010000.ffx",
+        "+texture s00006 FRPG_SfxBnd_CommonEffects.dcx|s00006.tpf, FRPG_SfxBnd_m10.dcx|s00006.tpf",
+        "+model s00006 FRPG_SfxBnd_CommonEffects.dcx|s00006.flver",
+        "+waiting texture 6 s00006 s00006.tpf adds FRPG_SfxBnd_CommonEffects.dcx, FRPG_SfxBnd_m10.dcx",
+        "+waiting model 6 s00006 s00006.flver adds FRPG_SfxBnd_CommonEffects.dcx"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/FRPG_SfxBnd_CommonEffects.ffxbnd.dcx": [
+          "DCX_DFLT_10000_24_9 98bdf1d46a19",
+          "0 2 N:\\FRPG\\Effect_win32\\f0000001.ffx 512 6412fd04ff21",
+          "1 2 N:\\FRPG\\Effect_win32\\f0000021.ffx 2544 47213de16412",
+          "2 2 N:\\FRPG\\Effect_win32\\f0012000.ffx 112 05b80c0389f9",
+          "3 2 N:\\FRPG\\Effect_win32\\f0001001.ffx 1008 6809207c4c9f",
+          "4 2 N:\\FRPG\\Effect_win32\\f0010000.ffx 2000 0054c5d39aca",
+          "100000 2 N:\\FRPG\\Tex_win32\\s00005.tpf 180 3b9cf5c7e887",
+          "100001 2 N:\\FRPG\\Tex_win32\\s00028.tpf 188 6bbf93209024",
+          "100002 2 N:\\FRPG\\Tex_win32\\s00028_n.tpf 184 d9b94284d07a",
+          "100003 2 N:\\FRPG\\Tex_win32\\s00006.tpf 180 774f25d5e762",
+          "200000 2 N:\\FRPG\\Model_win32\\s00300.flver 30 d7a046ac7938",
+          "200001 2 N:\\FRPG\\Model_win32\\s00006.flver 20 5227c8e96bf3"
+        ],
+        "project/sfx/FRPG_SfxBnd_m10.ffxbnd.dcx": [
+          "DCX_DFLT_10000_24_9 713e369fd821",
+          "0 2 N:\\FRPG\\Effect_win32\\f0000001.ffx 512 6412fd04ff21",
+          "1 2 N:\\FRPG\\Effect_win32\\f0001001.ffx 1008 6809207c4c9f",
+          "2 2 N:\\FRPG\\Effect_win32\\f0001000.ffx 704 80cc25da190f",
+          "100000 2 N:\\FRPG\\Tex_win32\\s00006.tpf 180 774f25d5e762"
+        ]
+      },
+      "Index": [
+        "-effect 1000 f0001000 \"\" Added - - list - new unsaved in FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0001000.ffx on ",
+        "-effect 10000 f0010000 \"\" Unchanged c7d58060b558 - list - unsaved in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0010000.ffx on FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0010000.ffx",
+        "-texture s00006 FRPG_SfxBnd_CommonEffects.dcx|s00006.tpf, FRPG_SfxBnd_m10.dcx|s00006.tpf",
+        "-model s00006 FRPG_SfxBnd_CommonEffects.dcx|s00006.flver",
+        "-waiting texture 6 s00006 s00006.tpf adds FRPG_SfxBnd_CommonEffects.dcx, FRPG_SfxBnd_m10.dcx",
+        "-waiting model 6 s00006 s00006.flver adds FRPG_SfxBnd_CommonEffects.dcx",
+        "+effect 1000 f0001000 \"\" Added 80cc25da190f - list - in FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0001000.ffx on FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0001000.ffx",
+        "+effect 10000 f0010000 \"\" Modified 0054c5d39aca c7d58060b558 list - in FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0010000.ffx on FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Effect_win32\\f0010000.ffx",
+        "+texture s00006 FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Tex_win32\\s00006.tpf, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Tex_win32\\s00006.tpf",
+        "+model s00006 FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\Model_win32\\s00006.flver"
+      ]
+    },
+    {
+      "Step": "stage",
+      "Kind": "anibnd",
+      "Resource": 6,
+      "Bytes": "CA8WHSQrMjlAR05VXGNqcXh/ho0=",
+      "Id": 1
+    },
+    {
+      "Step": "delete",
+      "Id": 1000
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 1000 f0001000 \"\" Added 80cc25da190f - list - in FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0001000.ffx on FRPG_SfxBnd_m10.dcx|N:\\FRPG\\Effect_win32\\f0001000.ffx",
+        "+deleted 1000",
+        "+anibnd s00006 FRPG_SfxBnd_CommonEffects.dcx|s00006.anibnd, FRPG_SfxBnd_m10.dcx|s00006.anibnd",
+        "+waiting anibnd 6 s00006 s00006.anibnd adds FRPG_SfxBnd_CommonEffects.dcx, FRPG_SfxBnd_m10.dcx"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/FRPG_SfxBnd_CommonEffects.ffxbnd.dcx": [
+          "DCX_DFLT_10000_24_9 c5b8e1dcd26c",
+          "0 2 N:\\FRPG\\Effect_win32\\f0000001.ffx 512 6412fd04ff21",
+          "1 2 N:\\FRPG\\Effect_win32\\f0000021.ffx 2544 47213de16412",
+          "2 2 N:\\FRPG\\Effect_win32\\f0012000.ffx 112 05b80c0389f9",
+          "3 2 N:\\FRPG\\Effect_win32\\f0001001.ffx 1008 6809207c4c9f",
+          "4 2 N:\\FRPG\\Effect_win32\\f0010000.ffx 2000 0054c5d39aca",
+          "100000 2 N:\\FRPG\\Tex_win32\\s00005.tpf 180 3b9cf5c7e887",
+          "100001 2 N:\\FRPG\\Tex_win32\\s00028.tpf 188 6bbf93209024",
+          "100002 2 N:\\FRPG\\Tex_win32\\s00028_n.tpf 184 d9b94284d07a",
+          "100003 2 N:\\FRPG\\Tex_win32\\s00006.tpf 180 774f25d5e762",
+          "200000 2 N:\\FRPG\\Model_win32\\s00300.flver 30 d7a046ac7938",
+          "200001 2 N:\\FRPG\\Model_win32\\s00006.flver 20 5227c8e96bf3",
+          "300000 2 N:\\FRPG\\hkx\\s00006.anibnd 20 5227c8e96bf3"
+        ],
+        "project/sfx/FRPG_SfxBnd_m10.ffxbnd.dcx": [
+          "DCX_DFLT_10000_24_9 37814633d9e2",
+          "0 2 N:\\FRPG\\Effect_win32\\f0000001.ffx 512 6412fd04ff21",
+          "1 2 N:\\FRPG\\Effect_win32\\f0001001.ffx 1008 6809207c4c9f",
+          "100000 2 N:\\FRPG\\Tex_win32\\s00006.tpf 180 774f25d5e762",
+          "300000 2 N:\\FRPG\\hkx\\s00006.anibnd 20 5227c8e96bf3"
+        ]
+      },
+      "Index": [
+        "-deleted 1000",
+        "-anibnd s00006 FRPG_SfxBnd_CommonEffects.dcx|s00006.anibnd, FRPG_SfxBnd_m10.dcx|s00006.anibnd",
+        "-waiting anibnd 6 s00006 s00006.anibnd adds FRPG_SfxBnd_CommonEffects.dcx, FRPG_SfxBnd_m10.dcx",
+        "+anibnd s00006 FRPG_SfxBnd_CommonEffects.dcx|N:\\FRPG\\hkx\\s00006.anibnd, FRPG_SfxBnd_m10.dcx|N:\\FRPG\\hkx\\s00006.anibnd"
+      ]
+    }
+  ]
+}

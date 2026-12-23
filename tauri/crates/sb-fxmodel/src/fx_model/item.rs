@@ -1,5 +1,7 @@
 use sb_fx::fxr3::{FxrConfig, FxrNode};
 use serde::{Deserialize, Serialize};
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::Arc;
 
 /// An item of an open effect: a node, state, exit, config, action or call. It stays the same through edits, undo and
 /// redo, and no other item gets it while the effect is open. What it refers to depends on the format.
@@ -7,16 +9,16 @@ use serde::{Deserialize, Serialize};
 #[serde(transparent)]
 pub struct ItemId(pub(crate) u32);
 
-/// Hands out the ids of an effect.
+/// Hands out the ids of an effect. Its clones share the count: after a change is undone by putting back a clone, no new
+/// item gets the id of one that was there before.
 #[derive(Debug, Clone, Default)]
 pub struct ItemIds {
-    next: u32,
+    last: Arc<AtomicU32>,
 }
 
 impl ItemIds {
     pub fn fresh(&mut self) -> ItemId {
-        self.next += 1;
-        ItemId(self.next)
+        ItemId(self.last.fetch_add(1, Ordering::Relaxed) + 1)
     }
 
     fn many(&mut self, count: usize) -> Vec<ItemId> {

@@ -1,0 +1,1885 @@
+[
+  {
+    "Files": [
+      "3 sfx/effect\\f000000011.fxr 73",
+      "0 sfx/effect\\F000000004.fxr 50",
+      "100001 tex\\s00001_a.tpf 93",
+      "1 sfx/effect\\F000000007.fxr 58",
+      "4 sfx/effect\\f000000010.fxr 4",
+      "100000 tex\\s00000_a.tpf 0",
+      "2 sfx/effect\\f000000011.fxr 87"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000004.fxr f000000004 - -",
+      "remove sfx/effect\\f000000011.fxr f000000011 true",
+      "add sfx/effect\\f000000013.fxr f000000013 - -",
+      "remove sfx/effect\\f000000011.fxr f000000011 true"
+    ],
+    "After": [
+      "0 sfx/effect\\F000000004.fxr 50",
+      "100001 tex\\s00001_a.tpf 93",
+      "1 sfx/effect\\F000000007.fxr 58",
+      "4 sfx/effect\\f000000010.fxr 4",
+      "100000 tex\\s00000_a.tpf 0",
+      "5 sfx/effect\\f000000004.fxr new",
+      "6 sfx/effect\\f000000013.fxr new"
+    ],
+    "Looked": "f000000004 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000006.fxr 40",
+      "1 sfx/effect\\f000000002.fxr 91",
+      "100000 tex\\s00000_a.tpf 0",
+      "100001 tex\\s00001_a.tpf 25",
+      "400000 list\\f000000002.ffxreslist 32"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000006.fxr f000000006 true",
+      "add sfx/effect\\f000000001.fxr f000000001 - -",
+      "add sfx/effect\\f000000005.fxr f000000005 - -",
+      "add sfx/effect\\f000000006.fxr f000000006 f000000001 list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000002.fxr 91",
+      "1 sfx/effect\\f000000001.fxr new",
+      "2 sfx/effect\\f000000005.fxr new",
+      "3 sfx/effect\\f000000006.fxr new",
+      "100000 tex\\s00000_a.tpf 0",
+      "100001 tex\\s00001_a.tpf 25",
+      "400000 list\\f000000002.ffxreslist 32",
+      "400001 list\\f000000001.ffxreslist ",
+      "400002 list\\f000000005.ffxreslist ",
+      "400003 list\\f000000006.ffxreslist list"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\F000000008.fxr 61",
+      "100000 tex\\s00000_a.tpf 60",
+      "100001 tex\\s00001_a.tpf 85",
+      "400000 list\\f000000008.ffxreslist 21"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000008.fxr f000000008 true",
+      "remove sfx/effect\\f000000008.fxr f000000008 false",
+      "add sfx/effect\\f000000008.fxr f000000008 f000000002 list",
+      "remove sfx/effect\\f000000008.fxr f000000008 true"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 60",
+      "100001 tex\\s00001_a.tpf 85"
+    ],
+    "Looked": "f000000010 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\F000000010.fxr 14",
+      "1 sfx/effect\\f000000001.fxr 11",
+      "2 sfx/effect\\F000000002.fxr 80",
+      "1 sfx/effect\\f000000004.fxr 63",
+      "100000 tex\\s00000_a.tpf 83",
+      "100001 tex\\s00001_a.tpf 32",
+      "400000 list\\f000000010.ffxreslist 65",
+      "400001 list\\f000000001.ffxreslist 63",
+      "400002 list\\f000000002.ffxreslist 30",
+      "400003 list\\f000000004.ffxreslist 0"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000000.fxr f000000000 false",
+      "remove sfx/effect\\f000000001.fxr f000000001 true",
+      "add sfx/effect\\f000000004.fxr f000000004 - -"
+    ],
+    "After": [
+      "0 sfx/effect\\F000000010.fxr 14",
+      "2 sfx/effect\\F000000002.fxr 80",
+      "1 sfx/effect\\f000000004.fxr 63",
+      "3 sfx/effect\\f000000004.fxr new",
+      "100000 tex\\s00000_a.tpf 83",
+      "100001 tex\\s00001_a.tpf 32",
+      "400000 list\\f000000010.ffxreslist 65",
+      "400001 list\\f000000002.ffxreslist 30",
+      "400002 list\\f000000004.ffxreslist 0"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [
+      "1 sfx/effect\\f000000007.fxr 43",
+      "100000 tex\\s00000_a.tpf 51",
+      "400000 list\\f000000009.ffxreslist 47",
+      "400001 list\\f000000007.ffxreslist 70",
+      "0 sfx/effect\\f000000009.fxr 2"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000009.fxr f000000009 true",
+      "remove sfx/effect\\f000000004.fxr f000000004 false",
+      "remove sfx/effect\\f000000009.fxr f000000009 false"
+    ],
+    "After": [
+      "1 sfx/effect\\f000000007.fxr 43",
+      "100000 tex\\s00000_a.tpf 51",
+      "400000 list\\f000000007.ffxreslist 70"
+    ],
+    "Looked": "f000000000 -1"
+  },
+  {
+    "Files": [
+      "7 sfx/effect\\F000000003.fxr 90",
+      "1 sfx/effect\\f000000007.fxr 29",
+      "100000 tex\\s00000_a.tpf 49",
+      "100001 tex\\s00001_a.tpf 17"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000007.fxr f000000007 true"
+    ],
+    "After": [
+      "7 sfx/effect\\F000000003.fxr 90",
+      "100000 tex\\s00000_a.tpf 49",
+      "100001 tex\\s00001_a.tpf 17"
+    ],
+    "Looked": "f000000008 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000002.fxr 14",
+      "1 sfx/effect\\f000000011.fxr 43",
+      "100000 tex\\s00000_a.tpf 60",
+      "100001 tex\\s00001_a.tpf 40"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000002.fxr f000000002 f000000009 list",
+      "remove sfx/effect\\f000000011.fxr f000000011 true",
+      "add sfx/effect\\f000000011.fxr f000000011 - -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000002.fxr 14",
+      "1 sfx/effect\\f000000002.fxr new",
+      "2 sfx/effect\\f000000011.fxr new",
+      "100000 tex\\s00000_a.tpf 60",
+      "100001 tex\\s00001_a.tpf 40"
+    ],
+    "Looked": "f000000000 -1"
+  },
+  {
+    "Files": [
+      "5 sfx/effect\\f000000010.fxr 11",
+      "400000 list\\f000000010.ffxreslist 67"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000010.fxr f000000010 f000000004 list",
+      "remove sfx/effect\\f000000010.fxr f000000010 true",
+      "remove sfx/effect\\f000000010.fxr f000000010 true",
+      "remove sfx/effect\\f000000010.fxr f000000010 false"
+    ],
+    "After": [],
+    "Looked": "f000000010 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000011.fxr 35",
+      "1 sfx/effect\\f000000007.fxr 39",
+      "100000 tex\\s00000_a.tpf 30",
+      "400000 list\\f000000011.ffxreslist 67"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000002.fxr f000000002 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000011.fxr 35",
+      "1 sfx/effect\\f000000007.fxr 39",
+      "100000 tex\\s00000_a.tpf 30",
+      "400000 list\\f000000011.ffxreslist 67"
+    ],
+    "Looked": "f000000004 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000002.fxr 6",
+      "100000 tex\\s00000_a.tpf 6",
+      "100001 tex\\s00001_a.tpf 10",
+      "400000 list\\f000000002.ffxreslist 11"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000002.fxr f000000002 true",
+      "remove sfx/effect\\f000000008.fxr f000000008 false"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 6",
+      "100001 tex\\s00001_a.tpf 10"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\F000000000.fxr 23",
+      "1 sfx/effect\\F000000010.fxr 29",
+      "4 sfx/effect\\f000000011.fxr 70",
+      "3 sfx/effect\\f000000002.fxr 33",
+      "4 sfx/effect\\f000000006.fxr 62",
+      "100000 tex\\s00000_a.tpf 21"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000011.fxr f000000011 true",
+      "add sfx/effect\\f000000002.fxr f000000002 - -"
+    ],
+    "After": [
+      "0 sfx/effect\\F000000000.fxr 23",
+      "1 sfx/effect\\F000000010.fxr 29",
+      "3 sfx/effect\\f000000002.fxr 33",
+      "4 sfx/effect\\f000000006.fxr 62",
+      "5 sfx/effect\\f000000002.fxr new",
+      "100000 tex\\s00000_a.tpf 21"
+    ],
+    "Looked": "f000000001 -1"
+  },
+  {
+    "Files": [
+      "1 sfx/effect\\f000000011.fxr 18",
+      "100000 tex\\s00000_a.tpf 74",
+      "400001 list\\f000000011.ffxreslist 25",
+      "100001 tex\\s00001_a.tpf 93",
+      "400000 list\\f000000002.ffxreslist 69",
+      "0 sfx/effect\\f000000002.fxr 1"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000011.fxr f000000011 f000000004 -"
+    ],
+    "After": [
+      "1 sfx/effect\\f000000011.fxr 18",
+      "100000 tex\\s00000_a.tpf 74",
+      "400001 list\\f000000011.ffxreslist 25",
+      "100001 tex\\s00001_a.tpf 93",
+      "400000 list\\f000000002.ffxreslist 69",
+      "0 sfx/effect\\f000000002.fxr 1",
+      "2 sfx/effect\\f000000011.fxr new"
+    ],
+    "Looked": "f000000002 400000"
+  },
+  {
+    "Files": [],
+    "Edits": [
+      "remove sfx/effect\\f000000010.fxr f000000010 false",
+      "remove sfx/effect\\f000000001.fxr f000000001 false"
+    ],
+    "After": [],
+    "Looked": "f000000004 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000006.fxr 95",
+      "1 sfx/effect\\f000000000.fxr 66",
+      "2 sfx/effect\\f000000007.fxr 48",
+      "3 sfx/effect\\f000000009.fxr 9",
+      "4 sfx/effect\\f000000009.fxr 22",
+      "100000 tex\\s00000_a.tpf 92",
+      "400000 list\\f000000006.ffxreslist 56",
+      "400001 list\\f000000000.ffxreslist 44",
+      "400002 list\\f000000007.ffxreslist 57",
+      "400003 list\\f000000009.ffxreslist 34",
+      "400004 list\\f000000009.ffxreslist 45"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000009.fxr f000000009 true",
+      "remove sfx/effect\\f000000009.fxr f000000009 true",
+      "remove sfx/effect\\f000000012.fxr f000000012 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000006.fxr 95",
+      "1 sfx/effect\\f000000000.fxr 66",
+      "2 sfx/effect\\f000000007.fxr 48",
+      "100000 tex\\s00000_a.tpf 92",
+      "400000 list\\f000000006.ffxreslist 56",
+      "400001 list\\f000000000.ffxreslist 44",
+      "400002 list\\f000000007.ffxreslist 57"
+    ],
+    "Looked": "f000000008 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000000.fxr 19",
+      "1 sfx/effect\\f000000003.fxr 62",
+      "2 sfx/effect\\F000000010.fxr 20",
+      "3 sfx/effect\\F000000010.fxr 20",
+      "100000 tex\\s00000_a.tpf 55",
+      "400000 list\\f000000003.ffxreslist 50",
+      "400001 list\\f000000010.ffxreslist 16",
+      "400002 list\\f000000010.ffxreslist 7"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000004.fxr f000000004 false",
+      "add sfx/effect\\f000000011.fxr f000000011 - list",
+      "add sfx/effect\\f000000010.fxr f000000010 f000000005 list",
+      "remove sfx/effect\\f000000010.fxr f000000010 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000000.fxr 19",
+      "1 sfx/effect\\f000000003.fxr 62",
+      "2 sfx/effect\\F000000010.fxr 20",
+      "3 sfx/effect\\f000000011.fxr new",
+      "4 sfx/effect\\f000000010.fxr new",
+      "100000 tex\\s00000_a.tpf 55",
+      "400000 list\\f000000003.ffxreslist 50",
+      "400001 list\\f000000010.ffxreslist 7",
+      "400002 list\\f000000011.ffxreslist list"
+    ],
+    "Looked": "f000000010 400001"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000005.fxr 69",
+      "1 sfx/effect\\f000000010.fxr 34",
+      "2 sfx/effect\\f000000009.fxr 59",
+      "3 sfx/effect\\f000000010.fxr 92",
+      "100000 tex\\s00000_a.tpf 59",
+      "100001 tex\\s00001_a.tpf 40"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000009.fxr f000000009 - -",
+      "add sfx/effect\\f000000009.fxr f000000009 f000000011 -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000005.fxr 69",
+      "1 sfx/effect\\f000000010.fxr 34",
+      "2 sfx/effect\\f000000009.fxr 59",
+      "3 sfx/effect\\f000000010.fxr 92",
+      "4 sfx/effect\\f000000009.fxr new",
+      "5 sfx/effect\\f000000009.fxr new",
+      "100000 tex\\s00000_a.tpf 59",
+      "100001 tex\\s00001_a.tpf 40"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [],
+    "Edits": [
+      "remove sfx/effect\\f000000001.fxr f000000001 false",
+      "add sfx/effect\\f000000010.fxr f000000010 f000000003 list",
+      "add sfx/effect\\f000000005.fxr f000000005 f000000010 -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000010.fxr new",
+      "1 sfx/effect\\f000000005.fxr new"
+    ],
+    "Looked": "f000000005 -1"
+  },
+  {
+    "Files": [
+      "100001 tex\\s00001_a.tpf 17",
+      "100000 tex\\s00000_a.tpf 9"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000011.fxr f000000011 f000000003 list",
+      "add sfx/effect\\f000000007.fxr f000000007 f000000001 list"
+    ],
+    "After": [
+      "100001 tex\\s00001_a.tpf 17",
+      "100000 tex\\s00000_a.tpf 9",
+      "0 sfx/effect\\f000000011.fxr new",
+      "1 sfx/effect\\f000000007.fxr new"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "100000 tex\\s00000_a.tpf 37",
+      "100001 tex\\s00001_a.tpf 33"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000011.fxr f000000011 false"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 37",
+      "100001 tex\\s00001_a.tpf 33"
+    ],
+    "Looked": "f000000001 -1"
+  },
+  {
+    "Files": [
+      "6 sfx/effect\\F000000000.fxr 0",
+      "1 sfx/effect\\f000000001.fxr 97",
+      "2 sfx/effect\\f000000003.fxr 70",
+      "7 sfx/effect\\f000000003.fxr 39",
+      "100000 tex\\s00000_a.tpf 42"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000011.fxr f000000011 false",
+      "add sfx/effect\\f000000010.fxr f000000010 f000000004 -",
+      "remove sfx/effect\\f000000003.fxr f000000003 true",
+      "remove sfx/effect\\f000000001.fxr f000000001 true"
+    ],
+    "After": [
+      "6 sfx/effect\\F000000000.fxr 0",
+      "7 sfx/effect\\f000000003.fxr 39",
+      "8 sfx/effect\\f000000010.fxr new",
+      "100000 tex\\s00000_a.tpf 42"
+    ],
+    "Looked": "f000000010 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000001.fxr 35",
+      "1 sfx/effect\\f000000002.fxr 39",
+      "2 sfx/effect\\f000000007.fxr 71",
+      "3 sfx/effect\\f000000006.fxr 33",
+      "100000 tex\\s00000_a.tpf 14",
+      "400000 list\\f000000001.ffxreslist 46",
+      "400001 list\\f000000002.ffxreslist 13",
+      "400002 list\\f000000007.ffxreslist 13",
+      "400003 list\\f000000006.ffxreslist 7"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000007.fxr f000000007 - -",
+      "remove sfx/effect\\f000000013.fxr f000000013 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000001.fxr 35",
+      "1 sfx/effect\\f000000002.fxr 39",
+      "2 sfx/effect\\f000000007.fxr 71",
+      "3 sfx/effect\\f000000006.fxr 33",
+      "4 sfx/effect\\f000000007.fxr new",
+      "100000 tex\\s00000_a.tpf 14",
+      "400000 list\\f000000001.ffxreslist 46",
+      "400001 list\\f000000002.ffxreslist 13",
+      "400002 list\\f000000007.ffxreslist 13",
+      "400003 list\\f000000006.ffxreslist 7"
+    ],
+    "Looked": "f000000002 400001"
+  },
+  {
+    "Files": [],
+    "Edits": [
+      "add sfx/effect\\f000000007.fxr f000000007 - -",
+      "add sfx/effect\\f000000012.fxr f000000012 f000000009 list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000007.fxr new",
+      "1 sfx/effect\\f000000012.fxr new"
+    ],
+    "Looked": "f000000002 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000001.fxr 22",
+      "1 sfx/effect\\f000000011.fxr 88",
+      "3 sfx/effect\\f000000005.fxr 19",
+      "0 sfx/effect\\f000000008.fxr 70",
+      "4 sfx/effect\\f000000007.fxr 64"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000005.fxr f000000005 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000001.fxr 22",
+      "1 sfx/effect\\f000000011.fxr 88",
+      "0 sfx/effect\\f000000008.fxr 70",
+      "4 sfx/effect\\f000000007.fxr 64"
+    ],
+    "Looked": "f000000004 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000004.fxr 38",
+      "2 sfx/effect\\f000000004.fxr 64",
+      "2 sfx/effect\\F000000005.fxr 93",
+      "3 sfx/effect\\f000000010.fxr 71",
+      "4 sfx/effect\\f000000002.fxr 40",
+      "100000 tex\\s00000_a.tpf 85"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000006.fxr f000000006 false",
+      "add sfx/effect\\f000000004.fxr f000000004 f000000010 -",
+      "add sfx/effect\\f000000002.fxr f000000002 f000000003 -",
+      "remove sfx/effect\\f000000009.fxr f000000009 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000004.fxr 38",
+      "2 sfx/effect\\f000000004.fxr 64",
+      "2 sfx/effect\\F000000005.fxr 93",
+      "3 sfx/effect\\f000000010.fxr 71",
+      "4 sfx/effect\\f000000002.fxr 40",
+      "5 sfx/effect\\f000000004.fxr new",
+      "6 sfx/effect\\f000000002.fxr new",
+      "100000 tex\\s00000_a.tpf 85"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [],
+    "Edits": [
+      "add sfx/effect\\f000000011.fxr f000000011 f000000005 -",
+      "remove sfx/effect\\f000000005.fxr f000000005 false",
+      "add sfx/effect\\f000000007.fxr f000000007 - -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000011.fxr new",
+      "1 sfx/effect\\f000000007.fxr new"
+    ],
+    "Looked": "f000000001 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000002.fxr 49",
+      "1 sfx/effect\\f000000010.fxr 23",
+      "100000 tex\\s00000_a.tpf 37",
+      "400000 list\\f000000002.ffxreslist 35",
+      "400001 list\\f000000010.ffxreslist 51"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000002.fxr f000000002 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000010.fxr 23",
+      "100000 tex\\s00000_a.tpf 37",
+      "400000 list\\f000000010.ffxreslist 51"
+    ],
+    "Looked": "f000000009 -1"
+  },
+  {
+    "Files": [
+      "100000 tex\\s00000_a.tpf 59"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000010.fxr f000000010 f000000000 -",
+      "remove sfx/effect\\f000000010.fxr f000000010 true"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 59"
+    ],
+    "Looked": "f000000005 -1"
+  },
+  {
+    "Files": [],
+    "Edits": [
+      "remove sfx/effect\\f000000001.fxr f000000001 false",
+      "add sfx/effect\\f000000000.fxr f000000000 - list",
+      "remove sfx/effect\\f000000002.fxr f000000002 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000000.fxr new"
+    ],
+    "Looked": "f000000009 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000000.fxr 42",
+      "4 sfx/effect\\f000000005.fxr 27",
+      "2 sfx/effect\\f000000011.fxr 15",
+      "100000 tex\\s00000_a.tpf 5",
+      "100001 tex\\s00001_a.tpf 73"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000001.fxr f000000001 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000000.fxr 42",
+      "4 sfx/effect\\f000000005.fxr 27",
+      "2 sfx/effect\\f000000011.fxr 15",
+      "100000 tex\\s00000_a.tpf 5",
+      "100001 tex\\s00001_a.tpf 73"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000003.fxr 43",
+      "1 sfx/effect\\f000000006.fxr 81",
+      "400000 list\\f000000003.ffxreslist 99",
+      "400001 list\\f000000006.ffxreslist 86"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000002.fxr f000000002 - list",
+      "remove sfx/effect\\f000000006.fxr f000000006 true",
+      "add sfx/effect\\f000000006.fxr f000000006 - list",
+      "add sfx/effect\\f000000006.fxr f000000006 f000000005 -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000003.fxr 43",
+      "1 sfx/effect\\f000000002.fxr new",
+      "2 sfx/effect\\f000000006.fxr new",
+      "3 sfx/effect\\f000000006.fxr new",
+      "400000 list\\f000000003.ffxreslist 99",
+      "400001 list\\f000000002.ffxreslist list",
+      "400002 list\\f000000006.ffxreslist list"
+    ],
+    "Looked": "f000000005 -1"
+  },
+  {
+    "Files": [],
+    "Edits": [
+      "add sfx/effect\\f000000010.fxr f000000010 - list",
+      "remove sfx/effect\\f000000002.fxr f000000002 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000010.fxr new"
+    ],
+    "Looked": "f000000001 -1"
+  },
+  {
+    "Files": [
+      "100000 tex\\s00000_a.tpf 67",
+      "100001 tex\\s00001_a.tpf 46"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000000.fxr f000000000 - list",
+      "remove sfx/effect\\f000000007.fxr f000000007 false",
+      "remove sfx/effect\\f000000011.fxr f000000011 false"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 67",
+      "100001 tex\\s00001_a.tpf 46",
+      "0 sfx/effect\\f000000000.fxr new"
+    ],
+    "Looked": "f000000011 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000009.fxr 32",
+      "1 sfx/effect\\f000000009.fxr 33",
+      "2 sfx/effect\\f000000001.fxr 9",
+      "3 sfx/effect\\f000000006.fxr 95",
+      "4 sfx/effect\\f000000005.fxr 47",
+      "100000 tex\\s00000_a.tpf 9",
+      "100001 tex\\s00001_a.tpf 22"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000009.fxr f000000009 - list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000009.fxr 32",
+      "1 sfx/effect\\f000000009.fxr 33",
+      "2 sfx/effect\\f000000001.fxr 9",
+      "3 sfx/effect\\f000000006.fxr 95",
+      "4 sfx/effect\\f000000005.fxr 47",
+      "5 sfx/effect\\f000000009.fxr new",
+      "100000 tex\\s00000_a.tpf 9",
+      "100001 tex\\s00001_a.tpf 22"
+    ],
+    "Looked": "f000000002 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000004.fxr 74",
+      "400000 list\\f000000004.ffxreslist 25"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000007.fxr f000000007 false",
+      "remove sfx/effect\\f000000004.fxr f000000004 true",
+      "remove sfx/effect\\f000000004.fxr f000000004 false"
+    ],
+    "After": [],
+    "Looked": "f000000008 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000000.fxr 40",
+      "8 sfx/effect\\f000000008.fxr 37",
+      "2 sfx/effect\\F000000007.fxr 54",
+      "400000 list\\f000000008.ffxreslist 82",
+      "400001 list\\f000000007.ffxreslist 51"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000007.fxr f000000007 f000000003 -",
+      "add sfx/effect\\f000000001.fxr f000000001 f000000006 -",
+      "add sfx/effect\\f000000007.fxr f000000007 - -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000000.fxr 40",
+      "8 sfx/effect\\f000000008.fxr 37",
+      "2 sfx/effect\\F000000007.fxr 54",
+      "9 sfx/effect\\f000000007.fxr new",
+      "10 sfx/effect\\f000000001.fxr new",
+      "11 sfx/effect\\f000000007.fxr new",
+      "400000 list\\f000000008.ffxreslist 82",
+      "400001 list\\f000000007.ffxreslist 51",
+      "400002 list\\f000000001.ffxreslist "
+    ],
+    "Looked": "f000000006 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000003.fxr 69",
+      "1 sfx/effect\\F000000005.fxr 53",
+      "2 sfx/effect\\f000000004.fxr 16",
+      "3 sfx/effect\\f000000009.fxr 34",
+      "100000 tex\\s00000_a.tpf 25",
+      "100001 tex\\s00001_a.tpf 91"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000004.fxr f000000004 true",
+      "add sfx/effect\\f000000009.fxr f000000009 f000000003 list",
+      "add sfx/effect\\f000000003.fxr f000000003 - list",
+      "remove sfx/effect\\f000000001.fxr f000000001 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000003.fxr 69",
+      "1 sfx/effect\\F000000005.fxr 53",
+      "2 sfx/effect\\f000000009.fxr 34",
+      "3 sfx/effect\\f000000009.fxr new",
+      "4 sfx/effect\\f000000003.fxr new",
+      "100000 tex\\s00000_a.tpf 25",
+      "100001 tex\\s00001_a.tpf 91"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000000.fxr 39",
+      "1 sfx/effect\\f000000011.fxr 22",
+      "4 sfx/effect\\F000000007.fxr 43",
+      "100000 tex\\s00000_a.tpf 34",
+      "400000 list\\f000000000.ffxreslist 44",
+      "400001 list\\f000000011.ffxreslist 69",
+      "400002 list\\f000000007.ffxreslist 49"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000000.fxr f000000000 true",
+      "remove sfx/effect\\f000000011.fxr f000000011 true"
+    ],
+    "After": [
+      "4 sfx/effect\\F000000007.fxr 43",
+      "100000 tex\\s00000_a.tpf 34",
+      "400000 list\\f000000007.ffxreslist 49"
+    ],
+    "Looked": "f000000007 400000"
+  },
+  {
+    "Files": [
+      "2 sfx/effect\\f000000001.fxr 16",
+      "3 sfx/effect\\f000000011.fxr 20",
+      "6 sfx/effect\\f000000003.fxr 52",
+      "100000 tex\\s00000_a.tpf 57",
+      "100001 tex\\s00001_a.tpf 20",
+      "4 sfx/effect\\f000000000.fxr 96",
+      "0 sfx/effect\\f000000006.fxr 53"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000001.fxr f000000001 true",
+      "add sfx/effect\\f000000011.fxr f000000011 - list",
+      "add sfx/effect\\f000000001.fxr f000000001 - -",
+      "add sfx/effect\\f000000006.fxr f000000006 f000000001 -"
+    ],
+    "After": [
+      "3 sfx/effect\\f000000011.fxr 20",
+      "6 sfx/effect\\f000000003.fxr 52",
+      "100000 tex\\s00000_a.tpf 57",
+      "100001 tex\\s00001_a.tpf 20",
+      "4 sfx/effect\\f000000000.fxr 96",
+      "0 sfx/effect\\f000000006.fxr 53",
+      "7 sfx/effect\\f000000011.fxr new",
+      "8 sfx/effect\\f000000001.fxr new",
+      "9 sfx/effect\\f000000006.fxr new"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000010.fxr 93",
+      "100000 tex\\s00000_a.tpf 30",
+      "100001 tex\\s00001_a.tpf 17",
+      "400000 list\\f000000010.ffxreslist 11"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000010.fxr f000000010 f000000005 -",
+      "add sfx/effect\\f000000010.fxr f000000010 - list",
+      "remove sfx/effect\\f000000010.fxr f000000010 true",
+      "remove sfx/effect\\f000000010.fxr f000000010 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000010.fxr new",
+      "100000 tex\\s00000_a.tpf 30",
+      "100001 tex\\s00001_a.tpf 17"
+    ],
+    "Looked": "f000000000 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000005.fxr 85",
+      "1 sfx/effect\\f000000011.fxr 58",
+      "2 sfx/effect\\F000000006.fxr 37",
+      "3 sfx/effect\\f000000000.fxr 65",
+      "100000 tex\\s00000_a.tpf 50",
+      "100001 tex\\s00001_a.tpf 52",
+      "400000 list\\f000000005.ffxreslist 8",
+      "400001 list\\f000000011.ffxreslist 49",
+      "400002 list\\f000000006.ffxreslist 48"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000011.fxr f000000011 true",
+      "remove sfx/effect\\f000000011.fxr f000000011 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000005.fxr 85",
+      "1 sfx/effect\\F000000006.fxr 37",
+      "2 sfx/effect\\f000000000.fxr 65",
+      "100000 tex\\s00000_a.tpf 50",
+      "100001 tex\\s00001_a.tpf 52",
+      "400000 list\\f000000005.ffxreslist 8",
+      "400001 list\\f000000006.ffxreslist 48"
+    ],
+    "Looked": "f000000000 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000009.fxr 55",
+      "1 sfx/effect\\F000000011.fxr 13",
+      "100000 tex\\s00000_a.tpf 72",
+      "100001 tex\\s00001_a.tpf 99"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000010.fxr f000000010 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000009.fxr 55",
+      "1 sfx/effect\\F000000011.fxr 13",
+      "100000 tex\\s00000_a.tpf 72",
+      "100001 tex\\s00001_a.tpf 99"
+    ],
+    "Looked": "f000000000 -1"
+  },
+  {
+    "Files": [
+      "3 sfx/effect\\f000000011.fxr 13",
+      "1 sfx/effect\\f000000000.fxr 9",
+      "100000 tex\\s00000_a.tpf 44"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000013.fxr f000000013 - list",
+      "add sfx/effect\\f000000008.fxr f000000008 f000000001 -",
+      "add sfx/effect\\f000000006.fxr f000000006 f000000003 -",
+      "add sfx/effect\\f000000011.fxr f000000011 f000000005 -"
+    ],
+    "After": [
+      "3 sfx/effect\\f000000011.fxr 13",
+      "1 sfx/effect\\f000000000.fxr 9",
+      "4 sfx/effect\\f000000013.fxr new",
+      "5 sfx/effect\\f000000008.fxr new",
+      "6 sfx/effect\\f000000006.fxr new",
+      "7 sfx/effect\\f000000011.fxr new",
+      "100000 tex\\s00000_a.tpf 44"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [
+      "100000 tex\\s00000_a.tpf 15"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000009.fxr f000000009 f000000007 list",
+      "add sfx/effect\\f000000011.fxr f000000011 - -",
+      "add sfx/effect\\f000000008.fxr f000000008 - -"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 15",
+      "0 sfx/effect\\f000000009.fxr new",
+      "1 sfx/effect\\f000000011.fxr new",
+      "2 sfx/effect\\f000000008.fxr new"
+    ],
+    "Looked": "f000000008 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000006.fxr 93",
+      "1 sfx/effect\\f000000009.fxr 96",
+      "2 sfx/effect\\f000000010.fxr 99",
+      "0 sfx/effect\\f000000000.fxr 79",
+      "400000 list\\f000000010.ffxreslist 70",
+      "400001 list\\f000000000.ffxreslist 42"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000000.fxr f000000000 f000000008 -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000006.fxr 93",
+      "1 sfx/effect\\f000000009.fxr 96",
+      "2 sfx/effect\\f000000010.fxr 99",
+      "0 sfx/effect\\f000000000.fxr 79",
+      "3 sfx/effect\\f000000000.fxr new",
+      "400000 list\\f000000010.ffxreslist 70",
+      "400001 list\\f000000000.ffxreslist 42"
+    ],
+    "Looked": "f000000005 -1"
+  },
+  {
+    "Files": [],
+    "Edits": [
+      "add sfx/effect\\f000000005.fxr f000000005 - -",
+      "add sfx/effect\\f000000001.fxr f000000001 - list",
+      "add sfx/effect\\f000000001.fxr f000000001 - -",
+      "remove sfx/effect\\f000000002.fxr f000000002 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000005.fxr new",
+      "1 sfx/effect\\f000000001.fxr new",
+      "2 sfx/effect\\f000000001.fxr new"
+    ],
+    "Looked": "f000000002 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000004.fxr 96",
+      "0 sfx/effect\\f000000003.fxr 7",
+      "2 sfx/effect\\f000000011.fxr 47"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000004.fxr f000000004 f000000005 -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000004.fxr 96",
+      "0 sfx/effect\\f000000003.fxr 7",
+      "2 sfx/effect\\f000000011.fxr 47",
+      "3 sfx/effect\\f000000004.fxr new"
+    ],
+    "Looked": "f000000010 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000009.fxr 8",
+      "1 sfx/effect\\f000000005.fxr 52",
+      "2 sfx/effect\\f000000008.fxr 11",
+      "3 sfx/effect\\f000000001.fxr 0",
+      "400000 list\\f000000009.ffxreslist 19",
+      "400001 list\\f000000005.ffxreslist 61",
+      "400002 list\\f000000008.ffxreslist 69",
+      "400003 list\\f000000001.ffxreslist 63"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000005.fxr f000000005 - list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000009.fxr 8",
+      "1 sfx/effect\\f000000005.fxr 52",
+      "2 sfx/effect\\f000000008.fxr 11",
+      "3 sfx/effect\\f000000001.fxr 0",
+      "4 sfx/effect\\f000000005.fxr new",
+      "400000 list\\f000000009.ffxreslist 19",
+      "400001 list\\f000000005.ffxreslist 61",
+      "400002 list\\f000000008.ffxreslist 69",
+      "400003 list\\f000000001.ffxreslist 63"
+    ],
+    "Looked": "f000000000 -1"
+  },
+  {
+    "Files": [
+      "100001 tex\\s00001_a.tpf 57",
+      "100000 tex\\s00000_a.tpf 38",
+      "2 sfx/effect\\f000000011.fxr 95",
+      "1 sfx/effect\\f000000004.fxr 60",
+      "0 sfx/effect\\f000000005.fxr 77"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000001.fxr f000000001 f000000000 -"
+    ],
+    "After": [
+      "100001 tex\\s00001_a.tpf 57",
+      "100000 tex\\s00000_a.tpf 38",
+      "2 sfx/effect\\f000000011.fxr 95",
+      "1 sfx/effect\\f000000004.fxr 60",
+      "0 sfx/effect\\f000000005.fxr 77",
+      "3 sfx/effect\\f000000001.fxr new"
+    ],
+    "Looked": "f000000006 -1"
+  },
+  {
+    "Files": [
+      "100000 tex\\s00000_a.tpf 10"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000006.fxr f000000006 false",
+      "add sfx/effect\\f000000001.fxr f000000001 - list",
+      "remove sfx/effect\\f000000009.fxr f000000009 false"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 10",
+      "0 sfx/effect\\f000000001.fxr new"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [],
+    "Edits": [
+      "remove sfx/effect\\f000000005.fxr f000000005 false",
+      "add sfx/effect\\f000000009.fxr f000000009 f000000008 list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000009.fxr new"
+    ],
+    "Looked": "f000000004 -1"
+  },
+  {
+    "Files": [
+      "100000 tex\\s00000_a.tpf 90"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000002.fxr f000000002 - list"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 90",
+      "0 sfx/effect\\f000000002.fxr new"
+    ],
+    "Looked": "f000000006 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000003.fxr 41",
+      "100000 tex\\s00000_a.tpf 44",
+      "100001 tex\\s00001_a.tpf 96"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000009.fxr f000000009 - list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000003.fxr 41",
+      "1 sfx/effect\\f000000009.fxr new",
+      "100000 tex\\s00000_a.tpf 44",
+      "100001 tex\\s00001_a.tpf 96"
+    ],
+    "Looked": "f000000004 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000000.fxr 70",
+      "1 sfx/effect\\f000000008.fxr 44",
+      "2 sfx/effect\\f000000011.fxr 24",
+      "3 sfx/effect\\F000000005.fxr 87"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000008.fxr f000000008 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000000.fxr 70",
+      "1 sfx/effect\\f000000011.fxr 24",
+      "2 sfx/effect\\F000000005.fxr 87"
+    ],
+    "Looked": "f000000001 -1"
+  },
+  {
+    "Files": [
+      "100000 tex\\s00000_a.tpf 32"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000010.fxr f000000010 - -",
+      "add sfx/effect\\f000000007.fxr f000000007 - -",
+      "remove sfx/effect\\f000000008.fxr f000000008 false",
+      "remove sfx/effect\\f000000012.fxr f000000012 false"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 32",
+      "0 sfx/effect\\f000000010.fxr new",
+      "1 sfx/effect\\f000000007.fxr new"
+    ],
+    "Looked": "f000000005 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000011.fxr 29",
+      "1 sfx/effect\\f000000009.fxr 46",
+      "2 sfx/effect\\f000000008.fxr 39",
+      "100000 tex\\s00000_a.tpf 82",
+      "400000 list\\f000000011.ffxreslist 7",
+      "400001 list\\f000000009.ffxreslist 8",
+      "400002 list\\f000000008.ffxreslist 98"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000007.fxr f000000007 f000000009 list",
+      "add sfx/effect\\f000000004.fxr f000000004 - -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000011.fxr 29",
+      "1 sfx/effect\\f000000009.fxr 46",
+      "2 sfx/effect\\f000000008.fxr 39",
+      "3 sfx/effect\\f000000007.fxr new",
+      "4 sfx/effect\\f000000004.fxr new",
+      "100000 tex\\s00000_a.tpf 82",
+      "400000 list\\f000000011.ffxreslist 7",
+      "400001 list\\f000000009.ffxreslist 8",
+      "400002 list\\f000000008.ffxreslist 98",
+      "400003 list\\f000000007.ffxreslist list",
+      "400004 list\\f000000004.ffxreslist "
+    ],
+    "Looked": "f000000010 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000001.fxr 52",
+      "100000 tex\\s00000_a.tpf 79"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000005.fxr f000000005 false",
+      "add sfx/effect\\f000000001.fxr f000000001 f000000003 list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000001.fxr 52",
+      "1 sfx/effect\\f000000001.fxr new",
+      "100000 tex\\s00000_a.tpf 79"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000005.fxr 58",
+      "1 sfx/effect\\f000000005.fxr 50",
+      "2 sfx/effect\\f000000002.fxr 84",
+      "100000 tex\\s00000_a.tpf 33",
+      "100001 tex\\s00001_a.tpf 63",
+      "400000 list\\f000000005.ffxreslist 56",
+      "400001 list\\f000000005.ffxreslist 19",
+      "400002 list\\f000000002.ffxreslist 58"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000005.fxr f000000005 - list",
+      "add sfx/effect\\f000000005.fxr f000000005 f000000004 -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000005.fxr 58",
+      "1 sfx/effect\\f000000005.fxr 50",
+      "2 sfx/effect\\f000000002.fxr 84",
+      "3 sfx/effect\\f000000005.fxr new",
+      "4 sfx/effect\\f000000005.fxr new",
+      "100000 tex\\s00000_a.tpf 33",
+      "100001 tex\\s00001_a.tpf 63",
+      "400000 list\\f000000005.ffxreslist 56",
+      "400001 list\\f000000005.ffxreslist 19",
+      "400002 list\\f000000002.ffxreslist 58"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000004.fxr 90",
+      "1 sfx/effect\\f000000004.fxr 66",
+      "100000 tex\\s00000_a.tpf 19",
+      "400000 list\\f000000004.ffxreslist 47",
+      "400001 list\\f000000004.ffxreslist 76"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000012.fxr f000000012 - -",
+      "add sfx/effect\\f000000010.fxr f000000010 - -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000004.fxr 90",
+      "1 sfx/effect\\f000000004.fxr 66",
+      "2 sfx/effect\\f000000012.fxr new",
+      "3 sfx/effect\\f000000010.fxr new",
+      "100000 tex\\s00000_a.tpf 19",
+      "400000 list\\f000000004.ffxreslist 47",
+      "400001 list\\f000000004.ffxreslist 76",
+      "400002 list\\f000000012.ffxreslist ",
+      "400003 list\\f000000010.ffxreslist "
+    ],
+    "Looked": "f000000004 400000"
+  },
+  {
+    "Files": [
+      "7 sfx/effect\\f000000009.fxr 78",
+      "1 sfx/effect\\f000000006.fxr 34",
+      "2 sfx/effect\\f000000005.fxr 86",
+      "3 sfx/effect\\f000000000.fxr 65",
+      "100000 tex\\s00000_a.tpf 51",
+      "100001 tex\\s00001_a.tpf 57",
+      "400000 list\\f000000009.ffxreslist 23",
+      "400001 list\\f000000006.ffxreslist 94",
+      "400002 list\\f000000005.ffxreslist 91",
+      "400003 list\\f000000000.ffxreslist 21"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000006.fxr f000000006 - -"
+    ],
+    "After": [
+      "7 sfx/effect\\f000000009.fxr 78",
+      "1 sfx/effect\\f000000006.fxr 34",
+      "2 sfx/effect\\f000000005.fxr 86",
+      "3 sfx/effect\\f000000000.fxr 65",
+      "8 sfx/effect\\f000000006.fxr new",
+      "100000 tex\\s00000_a.tpf 51",
+      "100001 tex\\s00001_a.tpf 57",
+      "400000 list\\f000000009.ffxreslist 23",
+      "400001 list\\f000000006.ffxreslist 94",
+      "400002 list\\f000000005.ffxreslist 91",
+      "400003 list\\f000000000.ffxreslist 21"
+    ],
+    "Looked": "f000000001 -1"
+  },
+  {
+    "Files": [
+      "4 sfx/effect\\f000000006.fxr 57",
+      "400001 list\\f000000005.ffxreslist 55",
+      "3 sfx/effect\\f000000006.fxr 32",
+      "0 sfx/effect\\f000000005.fxr 56",
+      "400003 list\\f000000006.ffxreslist 77",
+      "2 sfx/effect\\f000000006.fxr 1",
+      "400002 list\\f000000006.ffxreslist 81",
+      "1 sfx/effect\\f000000005.fxr 28",
+      "400000 list\\f000000005.ffxreslist 95"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000005.fxr f000000005 - list",
+      "remove sfx/effect\\f000000004.fxr f000000004 false"
+    ],
+    "After": [
+      "4 sfx/effect\\f000000006.fxr 57",
+      "400001 list\\f000000005.ffxreslist 55",
+      "3 sfx/effect\\f000000006.fxr 32",
+      "0 sfx/effect\\f000000005.fxr 56",
+      "400003 list\\f000000006.ffxreslist 77",
+      "2 sfx/effect\\f000000006.fxr 1",
+      "400002 list\\f000000006.ffxreslist 81",
+      "1 sfx/effect\\f000000005.fxr 28",
+      "5 sfx/effect\\f000000005.fxr new",
+      "400000 list\\f000000005.ffxreslist 95"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\F000000004.fxr 47",
+      "1 sfx/effect\\F000000006.fxr 99",
+      "400000 list\\f000000004.ffxreslist 36",
+      "400001 list\\f000000006.ffxreslist 13"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000004.fxr f000000004 f000000002 -",
+      "add sfx/effect\\f000000009.fxr f000000009 - -",
+      "remove sfx/effect\\f000000004.fxr f000000004 true"
+    ],
+    "After": [
+      "0 sfx/effect\\F000000006.fxr 99",
+      "1 sfx/effect\\f000000004.fxr new",
+      "2 sfx/effect\\f000000009.fxr new",
+      "400000 list\\f000000006.ffxreslist 13",
+      "400001 list\\f000000009.ffxreslist "
+    ],
+    "Looked": "f000000005 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000001.fxr 91",
+      "1 sfx/effect\\f000000008.fxr 39",
+      "100000 tex\\s00000_a.tpf 2",
+      "100001 tex\\s00001_a.tpf 19",
+      "400000 list\\f000000001.ffxreslist 7",
+      "400001 list\\f000000008.ffxreslist 82"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000001.fxr f000000001 f000000003 -",
+      "remove sfx/effect\\f000000002.fxr f000000002 false",
+      "remove sfx/effect\\f000000008.fxr f000000008 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000001.fxr 91",
+      "1 sfx/effect\\f000000001.fxr new",
+      "100000 tex\\s00000_a.tpf 2",
+      "100001 tex\\s00001_a.tpf 19",
+      "400000 list\\f000000001.ffxreslist 7"
+    ],
+    "Looked": "f000000006 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000003.fxr 21",
+      "1 sfx/effect\\f000000004.fxr 67",
+      "2 sfx/effect\\f000000002.fxr 62",
+      "8 sfx/effect\\f000000008.fxr 17",
+      "4 sfx/effect\\f000000004.fxr 98",
+      "400000 list\\f000000004.ffxreslist 9",
+      "400001 list\\f000000002.ffxreslist 76",
+      "400002 list\\f000000008.ffxreslist 73",
+      "400003 list\\f000000004.ffxreslist 70"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000003.fxr f000000003 f000000005 -",
+      "add sfx/effect\\f000000003.fxr f000000003 f000000005 list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000003.fxr 21",
+      "1 sfx/effect\\f000000004.fxr 67",
+      "2 sfx/effect\\f000000002.fxr 62",
+      "8 sfx/effect\\f000000008.fxr 17",
+      "4 sfx/effect\\f000000004.fxr 98",
+      "9 sfx/effect\\f000000003.fxr new",
+      "10 sfx/effect\\f000000003.fxr new",
+      "400000 list\\f000000004.ffxreslist 9",
+      "400001 list\\f000000002.ffxreslist 76",
+      "400002 list\\f000000008.ffxreslist 73",
+      "400003 list\\f000000004.ffxreslist 70",
+      "400004 list\\f000000003.ffxreslist "
+    ],
+    "Looked": "f000000001 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000001.fxr 94",
+      "6 sfx/effect\\f000000001.fxr 33",
+      "2 sfx/effect\\f000000002.fxr 84",
+      "3 sfx/effect\\f000000005.fxr 65",
+      "100000 tex\\s00000_a.tpf 68",
+      "100001 tex\\s00001_a.tpf 28"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000002.fxr f000000002 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000001.fxr 94",
+      "6 sfx/effect\\f000000001.fxr 33",
+      "3 sfx/effect\\f000000005.fxr 65",
+      "100000 tex\\s00000_a.tpf 68",
+      "100001 tex\\s00001_a.tpf 28"
+    ],
+    "Looked": "f000000011 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000005.fxr 66",
+      "1 sfx/effect\\f000000005.fxr 31",
+      "2 sfx/effect\\f000000007.fxr 33",
+      "3 sfx/effect\\f000000003.fxr 70",
+      "100000 tex\\s00000_a.tpf 12",
+      "100001 tex\\s00001_a.tpf 76"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000005.fxr f000000005 true",
+      "remove sfx/effect\\f000000005.fxr f000000005 true",
+      "add sfx/effect\\f000000010.fxr f000000010 f000000007 list",
+      "add sfx/effect\\f000000005.fxr f000000005 f000000003 list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000007.fxr 33",
+      "1 sfx/effect\\f000000003.fxr 70",
+      "2 sfx/effect\\f000000010.fxr new",
+      "3 sfx/effect\\f000000005.fxr new",
+      "100000 tex\\s00000_a.tpf 12",
+      "100001 tex\\s00001_a.tpf 76"
+    ],
+    "Looked": "f000000002 -1"
+  },
+  {
+    "Files": [
+      "2 sfx/effect\\f000000008.fxr 87",
+      "400000 list\\f000000004.ffxreslist 18",
+      "100000 tex\\s00000_a.tpf 48",
+      "1 sfx/effect\\f000000004.fxr 59",
+      "400001 list\\f000000008.ffxreslist 32",
+      "0 sfx/effect\\f000000002.fxr 4"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000012.fxr f000000012 - -",
+      "remove sfx/effect\\f000000008.fxr f000000008 true"
+    ],
+    "After": [
+      "400000 list\\f000000004.ffxreslist 18",
+      "100000 tex\\s00000_a.tpf 48",
+      "1 sfx/effect\\f000000004.fxr 59",
+      "400001 list\\f000000012.ffxreslist ",
+      "0 sfx/effect\\f000000002.fxr 4",
+      "3 sfx/effect\\f000000012.fxr new"
+    ],
+    "Looked": "f000000009 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000010.fxr 8",
+      "1 sfx/effect\\f000000003.fxr 69",
+      "3 sfx/effect\\f000000001.fxr 6",
+      "400000 list\\f000000010.ffxreslist 43",
+      "400001 list\\f000000003.ffxreslist 73",
+      "400002 list\\f000000001.ffxreslist 49"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000010.fxr f000000010 - -",
+      "add sfx/effect\\f000000001.fxr f000000001 - list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000010.fxr 8",
+      "1 sfx/effect\\f000000003.fxr 69",
+      "3 sfx/effect\\f000000001.fxr 6",
+      "4 sfx/effect\\f000000010.fxr new",
+      "5 sfx/effect\\f000000001.fxr new",
+      "400000 list\\f000000010.ffxreslist 43",
+      "400001 list\\f000000003.ffxreslist 73",
+      "400002 list\\f000000001.ffxreslist 49"
+    ],
+    "Looked": "f000000003 400001"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000010.fxr 60",
+      "400000 list\\f000000010.ffxreslist 63",
+      "100000 tex\\s00000_a.tpf 52"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000004.fxr f000000004 false",
+      "remove sfx/effect\\f000000010.fxr f000000010 true",
+      "remove sfx/effect\\f000000013.fxr f000000013 false",
+      "remove sfx/effect\\f000000010.fxr f000000010 false"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 52"
+    ],
+    "Looked": "f000000009 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000011.fxr 90",
+      "1 sfx/effect\\F000000004.fxr 85",
+      "2 sfx/effect\\F000000008.fxr 95",
+      "3 sfx/effect\\f000000001.fxr 75",
+      "100000 tex\\s00000_a.tpf 93"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000004.fxr f000000004 true",
+      "remove sfx/effect\\f000000002.fxr f000000002 false",
+      "add sfx/effect\\f000000001.fxr f000000001 f000000002 -",
+      "remove sfx/effect\\f000000008.fxr f000000008 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000011.fxr 90",
+      "1 sfx/effect\\f000000001.fxr 75",
+      "2 sfx/effect\\f000000001.fxr new",
+      "100000 tex\\s00000_a.tpf 93"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "3 sfx/effect\\f000000000.fxr 44",
+      "1 sfx/effect\\f000000010.fxr 16",
+      "100000 tex\\s00000_a.tpf 25",
+      "100001 tex\\s00001_a.tpf 61",
+      "400000 list\\f000000000.ffxreslist 19",
+      "400001 list\\f000000010.ffxreslist 87"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000000.fxr f000000000 - -",
+      "add sfx/effect\\f000000000.fxr f000000000 - -",
+      "remove sfx/effect\\f000000010.fxr f000000010 true",
+      "add sfx/effect\\f000000000.fxr f000000000 f000000009 -"
+    ],
+    "After": [
+      "3 sfx/effect\\f000000000.fxr 44",
+      "4 sfx/effect\\f000000000.fxr new",
+      "5 sfx/effect\\f000000000.fxr new",
+      "6 sfx/effect\\f000000000.fxr new",
+      "100000 tex\\s00000_a.tpf 25",
+      "100001 tex\\s00001_a.tpf 61",
+      "400000 list\\f000000000.ffxreslist 19"
+    ],
+    "Looked": "f000000001 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000009.fxr 68",
+      "6 sfx/effect\\f000000011.fxr 98",
+      "2 sfx/effect\\f000000000.fxr 45",
+      "3 sfx/effect\\f000000005.fxr 6",
+      "4 sfx/effect\\f000000008.fxr 76",
+      "400000 list\\f000000009.ffxreslist 1",
+      "400001 list\\f000000011.ffxreslist 15",
+      "400002 list\\f000000000.ffxreslist 62"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000008.fxr f000000008 true",
+      "remove sfx/effect\\f000000009.fxr f000000009 true"
+    ],
+    "After": [
+      "6 sfx/effect\\f000000011.fxr 98",
+      "2 sfx/effect\\f000000000.fxr 45",
+      "3 sfx/effect\\f000000005.fxr 6",
+      "400000 list\\f000000011.ffxreslist 15",
+      "400001 list\\f000000000.ffxreslist 62"
+    ],
+    "Looked": "f000000009 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000011.fxr 32",
+      "100000 tex\\s00000_a.tpf 9",
+      "100001 tex\\s00001_a.tpf 80",
+      "400000 list\\f000000011.ffxreslist 80"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000002.fxr f000000002 f000000000 -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000011.fxr 32",
+      "1 sfx/effect\\f000000002.fxr new",
+      "100000 tex\\s00000_a.tpf 9",
+      "100001 tex\\s00001_a.tpf 80",
+      "400000 list\\f000000011.ffxreslist 80",
+      "400001 list\\f000000002.ffxreslist "
+    ],
+    "Looked": "f000000010 -1"
+  },
+  {
+    "Files": [],
+    "Edits": [
+      "remove sfx/effect\\f000000008.fxr f000000008 false",
+      "remove sfx/effect\\f000000004.fxr f000000004 false",
+      "add sfx/effect\\f000000010.fxr f000000010 - -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000010.fxr new"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000007.fxr 34"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000005.fxr f000000005 f000000011 -",
+      "add sfx/effect\\f000000007.fxr f000000007 f000000011 -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000007.fxr 34",
+      "1 sfx/effect\\f000000005.fxr new",
+      "2 sfx/effect\\f000000007.fxr new"
+    ],
+    "Looked": "f000000000 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000002.fxr 98",
+      "1 sfx/effect\\F000000008.fxr 43",
+      "2 sfx/effect\\f000000011.fxr 45",
+      "3 sfx/effect\\f000000003.fxr 66",
+      "100000 tex\\s00000_a.tpf 78",
+      "100001 tex\\s00001_a.tpf 82"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000011.fxr f000000011 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000002.fxr 98",
+      "1 sfx/effect\\F000000008.fxr 43",
+      "2 sfx/effect\\f000000003.fxr 66",
+      "100000 tex\\s00000_a.tpf 78",
+      "100001 tex\\s00001_a.tpf 82"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000003.fxr 22",
+      "1 sfx/effect\\F000000011.fxr 2",
+      "2 sfx/effect\\F000000009.fxr 92",
+      "100000 tex\\s00000_a.tpf 41",
+      "100001 tex\\s00001_a.tpf 71"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000013.fxr f000000013 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000003.fxr 22",
+      "1 sfx/effect\\F000000011.fxr 2",
+      "2 sfx/effect\\F000000009.fxr 92",
+      "100000 tex\\s00000_a.tpf 41",
+      "100001 tex\\s00001_a.tpf 71"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "100000 tex\\s00000_a.tpf 14"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000000.fxr f000000000 false",
+      "add sfx/effect\\f000000010.fxr f000000010 - -"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 14",
+      "0 sfx/effect\\f000000010.fxr new"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\F000000009.fxr 27",
+      "1 sfx/effect\\f000000008.fxr 13",
+      "2 sfx/effect\\f000000006.fxr 91",
+      "400000 list\\f000000009.ffxreslist 61",
+      "400001 list\\f000000008.ffxreslist 2",
+      "400002 list\\f000000006.ffxreslist 28"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000008.fxr f000000008 true",
+      "remove sfx/effect\\f000000006.fxr f000000006 true"
+    ],
+    "After": [
+      "0 sfx/effect\\F000000009.fxr 27",
+      "400000 list\\f000000009.ffxreslist 61"
+    ],
+    "Looked": "f000000002 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000009.fxr 23",
+      "1 sfx/effect\\f000000002.fxr 81",
+      "2 sfx/effect\\f000000000.fxr 2",
+      "3 sfx/effect\\F000000008.fxr 73",
+      "4 sfx/effect\\f000000003.fxr 13",
+      "100000 tex\\s00000_a.tpf 62",
+      "400000 list\\f000000002.ffxreslist 55",
+      "400001 list\\f000000000.ffxreslist 6"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000002.fxr f000000002 true",
+      "add sfx/effect\\f000000003.fxr f000000003 f000000010 list",
+      "remove sfx/effect\\f000000011.fxr f000000011 false"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000009.fxr 23",
+      "1 sfx/effect\\f000000000.fxr 2",
+      "2 sfx/effect\\F000000008.fxr 73",
+      "3 sfx/effect\\f000000003.fxr 13",
+      "4 sfx/effect\\f000000003.fxr new",
+      "100000 tex\\s00000_a.tpf 62",
+      "400000 list\\f000000000.ffxreslist 6",
+      "400001 list\\f000000003.ffxreslist list"
+    ],
+    "Looked": "f000000005 -1"
+  },
+  {
+    "Files": [
+      "400000 list\\f000000004.ffxreslist 72",
+      "4 sfx/effect\\F000000004.fxr 24",
+      "0 sfx/effect\\F000000003.fxr 22"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000008.fxr f000000008 f000000001 list",
+      "add sfx/effect\\f000000010.fxr f000000010 - -",
+      "add sfx/effect\\f000000004.fxr f000000004 f000000003 -"
+    ],
+    "After": [
+      "400000 list\\f000000004.ffxreslist 72",
+      "400001 list\\f000000008.ffxreslist list",
+      "400002 list\\f000000010.ffxreslist ",
+      "4 sfx/effect\\F000000004.fxr 24",
+      "0 sfx/effect\\F000000003.fxr 22",
+      "5 sfx/effect\\f000000008.fxr new",
+      "6 sfx/effect\\f000000010.fxr new",
+      "7 sfx/effect\\f000000004.fxr new"
+    ],
+    "Looked": "f000000002 -1"
+  },
+  {
+    "Files": [
+      "100001 tex\\s00001_a.tpf 99",
+      "100000 tex\\s00000_a.tpf 22"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000006.fxr f000000006 - -",
+      "remove sfx/effect\\f000000006.fxr f000000006 true",
+      "remove sfx/effect\\f000000008.fxr f000000008 false",
+      "remove sfx/effect\\f000000013.fxr f000000013 false"
+    ],
+    "After": [
+      "100001 tex\\s00001_a.tpf 99",
+      "100000 tex\\s00000_a.tpf 22"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000001.fxr 45",
+      "1 sfx/effect\\F000000007.fxr 13",
+      "2 sfx/effect\\f000000004.fxr 29",
+      "3 sfx/effect\\f000000009.fxr 14"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000000.fxr f000000000 f000000002 -",
+      "add sfx/effect\\f000000004.fxr f000000004 - list"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000001.fxr 45",
+      "1 sfx/effect\\F000000007.fxr 13",
+      "2 sfx/effect\\f000000004.fxr 29",
+      "3 sfx/effect\\f000000009.fxr 14",
+      "4 sfx/effect\\f000000000.fxr new",
+      "5 sfx/effect\\f000000004.fxr new"
+    ],
+    "Looked": "f000000009 -1"
+  },
+  {
+    "Files": [
+      "2 sfx/effect\\f000000004.fxr 88",
+      "4 sfx/effect\\f000000003.fxr 71",
+      "0 sfx/effect\\f000000002.fxr 1",
+      "1 sfx/effect\\f000000006.fxr 73",
+      "3 sfx/effect\\f000000006.fxr 22",
+      "400000 list\\f000000006.ffxreslist 32",
+      "400001 list\\f000000004.ffxreslist 14",
+      "400002 list\\f000000006.ffxreslist 78",
+      "400003 list\\f000000003.ffxreslist 55"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000006.fxr f000000006 f000000000 -",
+      "remove sfx/effect\\f000000006.fxr f000000006 true"
+    ],
+    "After": [
+      "2 sfx/effect\\f000000004.fxr 88",
+      "4 sfx/effect\\f000000003.fxr 71",
+      "0 sfx/effect\\f000000002.fxr 1",
+      "3 sfx/effect\\f000000006.fxr 22",
+      "5 sfx/effect\\f000000006.fxr new",
+      "400000 list\\f000000004.ffxreslist 14",
+      "400001 list\\f000000006.ffxreslist 78",
+      "400002 list\\f000000003.ffxreslist 55"
+    ],
+    "Looked": "f000000011 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000001.fxr 43",
+      "1 sfx/effect\\f000000010.fxr 21",
+      "100000 tex\\s00000_a.tpf 22",
+      "100001 tex\\s00001_a.tpf 63"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000010.fxr f000000010 true",
+      "add sfx/effect\\f000000010.fxr f000000010 - -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000001.fxr 43",
+      "1 sfx/effect\\f000000010.fxr new",
+      "100000 tex\\s00000_a.tpf 22",
+      "100001 tex\\s00001_a.tpf 63"
+    ],
+    "Looked": "f000000008 -1"
+  },
+  {
+    "Files": [
+      "100000 tex\\s00000_a.tpf 98",
+      "100001 tex\\s00001_a.tpf 93"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000006.fxr f000000006 - list",
+      "add sfx/effect\\f000000007.fxr f000000007 - -",
+      "remove sfx/effect\\f000000009.fxr f000000009 false",
+      "add sfx/effect\\f000000000.fxr f000000000 f000000000 list"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 98",
+      "100001 tex\\s00001_a.tpf 93",
+      "0 sfx/effect\\f000000006.fxr new",
+      "1 sfx/effect\\f000000007.fxr new",
+      "2 sfx/effect\\f000000000.fxr new"
+    ],
+    "Looked": "f000000007 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000011.fxr 34",
+      "1 sfx/effect\\f000000008.fxr 52",
+      "100000 tex\\s00000_a.tpf 26"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000001.fxr f000000001 f000000001 list",
+      "add sfx/effect\\f000000006.fxr f000000006 f000000007 list",
+      "add sfx/effect\\f000000008.fxr f000000008 - -",
+      "remove sfx/effect\\f000000011.fxr f000000011 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000008.fxr 52",
+      "1 sfx/effect\\f000000001.fxr new",
+      "2 sfx/effect\\f000000006.fxr new",
+      "3 sfx/effect\\f000000008.fxr new",
+      "100000 tex\\s00000_a.tpf 26"
+    ],
+    "Looked": "f000000006 -1"
+  },
+  {
+    "Files": [
+      "100000 tex\\s00000_a.tpf 33",
+      "100001 tex\\s00001_a.tpf 93"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000004.fxr f000000004 false",
+      "remove sfx/effect\\f000000002.fxr f000000002 false",
+      "remove sfx/effect\\f000000012.fxr f000000012 false",
+      "remove sfx/effect\\f000000013.fxr f000000013 false"
+    ],
+    "After": [
+      "100000 tex\\s00000_a.tpf 33",
+      "100001 tex\\s00001_a.tpf 93"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000011.fxr 60",
+      "1 sfx/effect\\f000000005.fxr 5",
+      "2 sfx/effect\\f000000007.fxr 96",
+      "3 sfx/effect\\f000000007.fxr 13",
+      "4 sfx/effect\\f000000009.fxr 36",
+      "400000 list\\f000000005.ffxreslist 89",
+      "400001 list\\f000000007.ffxreslist 77",
+      "400002 list\\f000000009.ffxreslist 47"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000007.fxr f000000007 true"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000011.fxr 60",
+      "1 sfx/effect\\f000000005.fxr 5",
+      "2 sfx/effect\\f000000007.fxr 13",
+      "3 sfx/effect\\f000000009.fxr 36",
+      "400000 list\\f000000005.ffxreslist 89",
+      "400001 list\\f000000009.ffxreslist 47"
+    ],
+    "Looked": "f000000003 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000003.fxr 75",
+      "1 sfx/effect\\f000000001.fxr 85",
+      "2 sfx/effect\\f000000010.fxr 98",
+      "5 sfx/effect\\f000000005.fxr 92",
+      "100000 tex\\s00000_a.tpf 36",
+      "100001 tex\\s00001_a.tpf 45",
+      "400000 list\\f000000003.ffxreslist 45",
+      "400001 list\\f000000001.ffxreslist 42",
+      "400002 list\\f000000010.ffxreslist 27",
+      "400003 list\\f000000005.ffxreslist 90"
+    ],
+    "Edits": [
+      "add sfx/effect\\f000000003.fxr f000000003 - list",
+      "remove sfx/effect\\f000000005.fxr f000000005 true",
+      "remove sfx/effect\\f000000003.fxr f000000003 true",
+      "add sfx/effect\\f000000006.fxr f000000006 - -"
+    ],
+    "After": [
+      "1 sfx/effect\\f000000001.fxr 85",
+      "2 sfx/effect\\f000000010.fxr 98",
+      "6 sfx/effect\\f000000003.fxr new",
+      "7 sfx/effect\\f000000006.fxr new",
+      "100000 tex\\s00000_a.tpf 36",
+      "100001 tex\\s00001_a.tpf 45",
+      "400000 list\\f000000001.ffxreslist 42",
+      "400001 list\\f000000010.ffxreslist 27",
+      "400002 list\\f000000006.ffxreslist "
+    ],
+    "Looked": "f000000004 -1"
+  },
+  {
+    "Files": [
+      "0 sfx/effect\\f000000000.fxr 81",
+      "100000 tex\\s00000_a.tpf 95",
+      "100001 tex\\s00001_a.tpf 56",
+      "400000 list\\f000000000.ffxreslist 1"
+    ],
+    "Edits": [
+      "remove sfx/effect\\f000000012.fxr f000000012 false",
+      "add sfx/effect\\f000000002.fxr f000000002 f000000002 -"
+    ],
+    "After": [
+      "0 sfx/effect\\f000000000.fxr 81",
+      "1 sfx/effect\\f000000002.fxr new",
+      "100000 tex\\s00000_a.tpf 95",
+      "100001 tex\\s00001_a.tpf 56",
+      "400000 list\\f000000000.ffxreslist 1",
+      "400001 list\\f000000002.ffxreslist "
+    ],
+    "Looked": "f000000002 400001"
+  }
+]

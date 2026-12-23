@@ -1,0 +1,4796 @@
+[
+  {
+    "Files": [
+      "170 N:\\sfx\\tex\\s000160.tpf 93",
+      "260 N:\\sfx\\tex\\s000250.tpf 92",
+      "500 N:\\sfx\\tex\\s000250_n.tpf 15",
+      "1410 N:\\sfx\\model\\s000160.flv 59",
+      "1500 N:\\sfx\\model\\s000250.flv 65"
+    ],
+    "Adds": [
+      "odd.tpf.dcx|new2|-|tex|false|N:\\sfx\\tex\\odd.tpf.dcx",
+      "s1745980.flv|new1|-|model|true|N:\\sfx\\model\\s1745980.flv"
+    ],
+    "After": [
+      "170 N:\\sfx\\tex\\s000160.tpf 93",
+      "260 N:\\sfx\\tex\\s000250.tpf 92",
+      "500 N:\\sfx\\tex\\s000250_n.tpf 15",
+      "501 N:\\sfx\\tex\\odd.tpf.dcx new2",
+      "1410 N:\\sfx\\model\\s000160.flv 59",
+      "1500 N:\\sfx\\model\\s000250.flv 65",
+      "1747230 N:\\sfx\\model\\s1745980.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "390000 N:\\sfx\\any\\s000030 6"
+    ],
+    "Adds": [
+      "s804834_a.flv|new2|else/where\\model\\s000001.flv|model|false|else/where\\model\\s804834_a.flv",
+      "s1232517.flver|new1|-|model|false|N:\\sfx\\model\\s1232517.flver"
+    ],
+    "After": [
+      "390000 N:\\sfx\\any\\s000030 6",
+      "390001 else/where\\model\\s804834_a.flv new2",
+      "390002 N:\\sfx\\model\\s1232517.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "47 N:\\sfx\\any\\s000055.anibnd 8",
+      "4 N:\\sfx\\any\\s000021.tpf 16",
+      "6 N:\\sfx\\any\\s000023.anibnd 78",
+      "11 N:\\sfx\\any\\s000054.tpf 23",
+      "31 N:\\sfx\\any\\s000039.TPF 21"
+    ],
+    "Adds": [
+      "s1810084.anibnd|new2||hkx|true|N:\\sfx\\any\\s1810084.anibnd",
+      "s000012_a.flver|new1|-|model|false|N:\\sfx\\model\\s000012_a.flver"
+    ],
+    "After": [
+      "47 N:\\sfx\\any\\s000055.anibnd 8",
+      "48 N:\\sfx\\any\\s1810084.anibnd new2",
+      "4 N:\\sfx\\any\\s000021.tpf 16",
+      "6 N:\\sfx\\any\\s000023.anibnd 78",
+      "11 N:\\sfx\\any\\s000054.tpf 23",
+      "31 N:\\sfx\\any\\s000039.TPF 21",
+      "49 N:\\sfx\\model\\s000012_a.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "570 N:\\sfx\\tex\\s000560.tpf 20"
+    ],
+    "Adds": [
+      "s116084.anibnd|new2||hkx|false|N:\\sfx\\hkx\\s116084.anibnd",
+      "s000058_N.flv|new1|else/where\\model\\s000001.flv|model|false|else/where\\model\\s000058_N.flv"
+    ],
+    "After": [
+      "570 N:\\sfx\\tex\\s000560.tpf 20",
+      "571 N:\\sfx\\hkx\\s116084.anibnd new2",
+      "572 else/where\\model\\s000058_N.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00000.fxr 97",
+      "200000 N:\\sfx\\model\\s00022.flver 54",
+      "300000 N:\\sfx\\hkx\\s00039.anibnd 1",
+      "400000 N:\\sfx\\list\\f00014.ffxreslist 89",
+      "400001 N:\\sfx\\list\\f00034.ffxreslist 63"
+    ],
+    "Adds": [
+      "s000037.x|new1|else/where\\tex\\s000001.x|tex|true|else/where\\tex\\s000037.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00000.fxr 97",
+      "200000 N:\\sfx\\model\\s00022.flver 54",
+      "300000 N:\\sfx\\hkx\\s00039.anibnd 1",
+      "400000 N:\\sfx\\list\\f00014.ffxreslist 89",
+      "400001 N:\\sfx\\list\\f00034.ffxreslist 63",
+      "400002 else/where\\tex\\s000037.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "38 N:\\sfx\\any\\s000018.anibnd 38"
+    ],
+    "Adds": [
+      "s000050.tpf|new1||tex|true|N:\\sfx\\tex\\s000050.tpf"
+    ],
+    "After": [
+      "38 N:\\sfx\\any\\s000018.anibnd 38",
+      "100000 N:\\sfx\\tex\\s000050.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "190 N:\\sfx\\tex\\s000180.tpf 86",
+      "560 N:\\sfx\\tex\\s000550.tpf 66",
+      "800 N:\\sfx\\tex\\s000550_n.tpf 55",
+      "1430 N:\\sfx\\model\\s000180.flv 51"
+    ],
+    "Adds": [
+      "s000041_n.tpf.dcx|new2|else/where\\tex\\s000001.tpf.dcx|tex|true|N:\\sfx\\tex\\s000041_n.tpf.dcx",
+      "s000046_N.x|new1||tex|true|N:\\sfx\\tex\\s000046_N.x"
+    ],
+    "After": [
+      "190 N:\\sfx\\tex\\s000180.tpf 86",
+      "291 N:\\sfx\\tex\\s000041_n.tpf.dcx new2",
+      "560 N:\\sfx\\tex\\s000550.tpf 66",
+      "800 N:\\sfx\\tex\\s000550_n.tpf 55",
+      "1430 N:\\sfx\\model\\s000180.flv 51",
+      "1431 N:\\sfx\\tex\\s000046_N.x new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s463357_N.flver|new3|else/where\\model\\s000001.flver|model|false|else/where\\model\\s463357_N.flver",
+      "s000010_n.anibnd|new2||hkx|true|else/where\\hkx\\s000010_n.anibnd",
+      "s2192613.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s2192613.tpf"
+    ],
+    "After": [
+      "0 else/where\\model\\s463357_N.flver new3",
+      "100000 else/where\\tex\\s2192613.tpf new1",
+      "300000 else/where\\hkx\\s000010_n.anibnd new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/effect/f00005.fxr 45",
+      "1 N:/sfx/effect/f00008.fxr 38",
+      "2 N:/sfx/effect/f00053.fxr 98",
+      "100000 N:/sfx/tex/s00024_a.tpf 32",
+      "100001 N:/sfx/tex/s00041_a.tpf 85",
+      "100002 N:/sfx/tex/s00049_a.tpf 87",
+      "200000 N:/sfx/model/s00008.flver 20",
+      "200001 N:/sfx/model/s00053.flver 32",
+      "300000 N:/sfx/hkx/s00028.anibnd 67",
+      "300001 N:/sfx/hkx/s00031.anibnd 79",
+      "300002 N:/sfx/hkx/s00049.anibnd 54",
+      "400000 N:/sfx/list/f00012.ffxreslist 55",
+      "400001 N:/sfx/list/f00033.ffxreslist 77",
+      "400002 N:/sfx/list/f00052.ffxreslist 81",
+      "400003 N:/sfx/list/f00054.ffxreslist 72"
+    ],
+    "Adds": [
+      "s000043_N.tpf|new1||tex|false|N:/sfx/tex/s000043_N.tpf"
+    ],
+    "After": [
+      "0 N:/sfx/effect/f00005.fxr 45",
+      "1 N:/sfx/effect/f00008.fxr 38",
+      "2 N:/sfx/effect/f00053.fxr 98",
+      "100000 N:/sfx/tex/s00024_a.tpf 32",
+      "100001 N:/sfx/tex/s00041_a.tpf 85",
+      "100002 N:/sfx/tex/s00049_a.tpf 87",
+      "100003 N:/sfx/tex/s000043_N.tpf new1",
+      "200000 N:/sfx/model/s00008.flver 20",
+      "200001 N:/sfx/model/s00053.flver 32",
+      "300000 N:/sfx/hkx/s00028.anibnd 67",
+      "300001 N:/sfx/hkx/s00031.anibnd 79",
+      "300002 N:/sfx/hkx/s00049.anibnd 54",
+      "400000 N:/sfx/list/f00012.ffxreslist 55",
+      "400001 N:/sfx/list/f00033.ffxreslist 77",
+      "400002 N:/sfx/list/f00052.ffxreslist 81",
+      "400003 N:/sfx/list/f00054.ffxreslist 72"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00008.fxr 11",
+      "1 N:\\sfx\\effect\\f00009.fxr 57",
+      "2 N:\\sfx\\effect\\f00027.fxr 65",
+      "3 N:\\sfx\\effect\\f00042.fxr 62",
+      "300000 N:\\sfx\\hkx\\s00025.anibnd 64",
+      "300001 N:\\sfx\\hkx\\s00051.anibnd 31",
+      "300002 N:\\sfx\\hkx\\s00057.anibnd 94",
+      "400000 N:\\sfx\\list\\f00037.ffxreslist 60",
+      "400001 N:\\sfx\\list\\f00038.ffxreslist 46"
+    ],
+    "Adds": [
+      "s000034.x|new1||tex|false|N:\\sfx\\tex\\s000034.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00008.fxr 11",
+      "1 N:\\sfx\\effect\\f00009.fxr 57",
+      "2 N:\\sfx\\effect\\f00027.fxr 65",
+      "3 N:\\sfx\\effect\\f00042.fxr 62",
+      "300000 N:\\sfx\\hkx\\s00025.anibnd 64",
+      "300001 N:\\sfx\\hkx\\s00051.anibnd 31",
+      "300002 N:\\sfx\\hkx\\s00057.anibnd 94",
+      "400000 N:\\sfx\\list\\f00037.ffxreslist 60",
+      "400001 N:\\sfx\\list\\f00038.ffxreslist 46",
+      "400002 N:\\sfx\\tex\\s000034.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "400000 N:/sfx/list/f00027.ffxreslist 19"
+    ],
+    "Adds": [
+      "s2856433.flver|new3||model|false|N:/sfx/model/s2856433.flver",
+      "s000005_a.tpf.dcx|new2||tex|false|N:/sfx/tex/s000005_a.tpf.dcx",
+      "s2094691_n.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|false|N:/sfx/tex/s2094691_n.tpf.dcx"
+    ],
+    "After": [
+      "100000 N:/sfx/tex/s000005_a.tpf.dcx new2",
+      "100001 N:/sfx/tex/s2094691_n.tpf.dcx new1",
+      "200000 N:/sfx/model/s2856433.flver new3",
+      "400000 N:/sfx/list/f00027.ffxreslist 19"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/effect/f00004.fxr 25",
+      "1 N:/sfx/effect/f00018.fxr 14",
+      "2 N:/sfx/effect/f00026.fxr 27",
+      "3 N:/sfx/effect/f00044.fxr 44",
+      "100000 N:/sfx/tex/s00007_a.tpf 93",
+      "100001 N:/sfx/tex/s00026_a.tpf 39",
+      "100002 N:/sfx/tex/s00050_a.tpf 57",
+      "200000 N:/sfx/model/s00014.flver 57",
+      "200001 N:/sfx/model/s00021.flver 29",
+      "400000 N:/sfx/list/f00029.ffxreslist 18",
+      "400001 N:/sfx/list/f00041.ffxreslist 0",
+      "400002 N:/sfx/list/f00057.ffxreslist 41"
+    ],
+    "Adds": [
+      "s000018.tpf|new3|-|tex|false|N:/sfx/tex/s000018.tpf",
+      "s000025_n.flv|new2|-|model|false|N:/sfx/model/s000025_n.flv",
+      "s000033.tpf|new1||tex|false|N:/sfx/tex/s000033.tpf"
+    ],
+    "After": [
+      "0 N:/sfx/effect/f00004.fxr 25",
+      "1 N:/sfx/effect/f00018.fxr 14",
+      "2 N:/sfx/effect/f00026.fxr 27",
+      "3 N:/sfx/effect/f00044.fxr 44",
+      "100000 N:/sfx/tex/s00007_a.tpf 93",
+      "100001 N:/sfx/tex/s00026_a.tpf 39",
+      "100002 N:/sfx/tex/s00050_a.tpf 57",
+      "100003 N:/sfx/tex/s000018.tpf new3",
+      "100004 N:/sfx/tex/s000033.tpf new1",
+      "200000 N:/sfx/model/s00014.flver 57",
+      "200001 N:/sfx/model/s00021.flver 29",
+      "400000 N:/sfx/list/f00029.ffxreslist 18",
+      "400001 N:/sfx/list/f00041.ffxreslist 0",
+      "400002 N:/sfx/list/f00057.ffxreslist 41",
+      "400003 N:/sfx/model/s000025_n.flv new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00011.fxr 25",
+      "1 N:\\sfx\\effect\\f00017.fxr 64",
+      "2 N:\\sfx\\effect\\f00035.fxr 20",
+      "3 N:\\sfx\\effect\\f00046.fxr 58",
+      "100000 N:\\sfx\\tex\\s00022_a.tpf 2",
+      "100001 N:\\sfx\\tex\\s00045_a.tpf 86",
+      "100002 N:\\sfx\\tex\\s00051_a.tpf 93",
+      "100003 N:\\sfx\\tex\\s00054_a.tpf 15",
+      "400000 N:\\sfx\\list\\f00007.ffxreslist 75",
+      "400001 N:\\sfx\\list\\f00023.ffxreslist 47",
+      "400002 N:\\sfx\\list\\f00034.ffxreslist 44"
+    ],
+    "Adds": [
+      "s1892210_a.tpf|new1||tex|true|N:\\sfx\\tex\\s1892210_a.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00011.fxr 25",
+      "1 N:\\sfx\\effect\\f00017.fxr 64",
+      "2 N:\\sfx\\effect\\f00035.fxr 20",
+      "3 N:\\sfx\\effect\\f00046.fxr 58",
+      "100000 N:\\sfx\\tex\\s00022_a.tpf 2",
+      "100001 N:\\sfx\\tex\\s00045_a.tpf 86",
+      "100002 N:\\sfx\\tex\\s00051_a.tpf 93",
+      "100003 N:\\sfx\\tex\\s00054_a.tpf 15",
+      "100004 N:\\sfx\\tex\\s1892210_a.tpf new1",
+      "400000 N:\\sfx\\list\\f00007.ffxreslist 75",
+      "400001 N:\\sfx\\list\\f00023.ffxreslist 47",
+      "400002 N:\\sfx\\list\\f00034.ffxreslist 44"
+    ]
+  },
+  {
+    "Files": [
+      "100000 s00042_a.tpf 67",
+      "100001 s00057_a.tpf 91",
+      "200000 s00008.flver 75",
+      "300000 s00003.anibnd 13",
+      "300001 hkx\\s00047.anibnd 72"
+    ],
+    "Adds": [
+      "s000013.tpf.dcx|new1|-|tex|false|s000013.tpf.dcx"
+    ],
+    "After": [
+      "100000 s00042_a.tpf 67",
+      "100001 s00057_a.tpf 91",
+      "100002 s000013.tpf.dcx new1",
+      "200000 s00008.flver 75",
+      "300000 s00003.anibnd 13",
+      "300001 hkx\\s00047.anibnd 72"
+    ]
+  },
+  {
+    "Files": [
+      "0 effect/f00018.fxr 37",
+      "1 f00044.fxr 25",
+      "100000 tex/s00012_a.tpf 30",
+      "100001 tex/s00022_a.tpf 39",
+      "100002 tex/s00051_a.tpf 2",
+      "100003 tex/s00055_a.tpf 53",
+      "200000 s00008.flver 59",
+      "200001 s00029.flver 67",
+      "300000 hkx/s00008.anibnd 40"
+    ],
+    "Adds": [
+      "s351990_a.anibnd|new1|-|hkx|true|hkx/s351990_a.anibnd"
+    ],
+    "After": [
+      "0 effect/f00018.fxr 37",
+      "1 f00044.fxr 25",
+      "100000 tex/s00012_a.tpf 30",
+      "100001 tex/s00022_a.tpf 39",
+      "100002 tex/s00051_a.tpf 2",
+      "100003 tex/s00055_a.tpf 53",
+      "200000 s00008.flver 59",
+      "200001 s00029.flver 67",
+      "300000 hkx/s00008.anibnd 40",
+      "300001 hkx/s351990_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "330 N:\\sfx\\tex\\s000320.tpf 49",
+      "440 N:\\sfx\\tex\\s000430.tpf 81",
+      "570 N:\\sfx\\tex\\s000320_n.tpf 97"
+    ],
+    "Adds": [
+      "s2823570_N.tpf.dcx|new2|-|tex|false|N:\\sfx\\tex\\s2823570_N.tpf.dcx",
+      "s000013.x|new1|else/where\\tex\\s000001.x|tex|true|else/where\\tex\\s000013.x"
+    ],
+    "After": [
+      "330 N:\\sfx\\tex\\s000320.tpf 49",
+      "440 N:\\sfx\\tex\\s000430.tpf 81",
+      "570 N:\\sfx\\tex\\s000320_n.tpf 97",
+      "2823820 N:\\sfx\\tex\\s2823570_N.tpf.dcx new2",
+      "2823821 else/where\\tex\\s000013.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "170 N:\\sfx\\tex\\s000160.tpf 19",
+      "190 N:\\sfx\\tex\\s000180.tpf 18",
+      "411 N:\\sfx\\tex\\s000160_n.tpf 4"
+    ],
+    "Adds": [
+      "s1769360_a.flv|new1||model|false|N:\\sfx\\model\\s1769360_a.flv"
+    ],
+    "After": [
+      "170 N:\\sfx\\tex\\s000160.tpf 19",
+      "190 N:\\sfx\\tex\\s000180.tpf 18",
+      "411 N:\\sfx\\tex\\s000160_n.tpf 4",
+      "412 N:\\sfx\\model\\s1769360_a.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\tex\\s0013.tpf 53",
+      "1 N:\\sfx\\tex\\s0046.tpf 6",
+      "2 N:\\sfx\\model\\s0017.flver 0"
+    ],
+    "Adds": [
+      "s000039_n.flver|new1|else/where\\model\\s000001.flver|model|false|N:\\sfx\\model\\s000039_n.flver"
+    ],
+    "After": [
+      "0 N:\\sfx\\tex\\s0013.tpf 53",
+      "1 N:\\sfx\\tex\\s0046.tpf 6",
+      "2 N:\\sfx\\model\\s0017.flver 0",
+      "3 N:\\sfx\\model\\s000039_n.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "280 N:\\sfx\\tex\\s000270.tpf 38",
+      "340 N:\\sfx\\tex\\s000330.tpf 71",
+      "460 N:\\sfx\\tex\\s000450.tpf 12",
+      "580 N:\\sfx\\tex\\s000330_n.tpf 50",
+      "590 N:\\sfx\\tex\\s000580.tpf 70",
+      "1580 N:\\sfx\\model\\s000330.flv 9"
+    ],
+    "Adds": [
+      "s1738089_a.x|new1|-|tex|false|N:\\sfx\\tex\\s1738089_a.x"
+    ],
+    "After": [
+      "280 N:\\sfx\\tex\\s000270.tpf 38",
+      "340 N:\\sfx\\tex\\s000330.tpf 71",
+      "460 N:\\sfx\\tex\\s000450.tpf 12",
+      "580 N:\\sfx\\tex\\s000330_n.tpf 50",
+      "590 N:\\sfx\\tex\\s000580.tpf 70",
+      "1580 N:\\sfx\\model\\s000330.flv 9",
+      "1581 N:\\sfx\\tex\\s1738089_a.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000001.ffx 37",
+      "1 N:\\sfx\\effect\\f0000034.ffx 61",
+      "2 N:\\sfx\\effect\\f0000049.ffx 35",
+      "3 N:\\sfx\\tex\\s0040.tpf 65",
+      "4 N:\\sfx\\tex\\s0042.tpf 53",
+      "5 N:\\sfx\\tex\\s0048.tpf 12"
+    ],
+    "Adds": [
+      "s000030_N.tpf.dcx|new2|-|tex|true|N:\\sfx\\tex\\s000030_N.tpf.dcx",
+      "s000034.x|new1|else/where\\tex\\s000001.x|tex|true|else/where\\tex\\s000034.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000001.ffx 37",
+      "1 N:\\sfx\\effect\\f0000034.ffx 61",
+      "2 N:\\sfx\\effect\\f0000049.ffx 35",
+      "3 N:\\sfx\\tex\\s0040.tpf 65",
+      "4 N:\\sfx\\tex\\s0042.tpf 53",
+      "5 N:\\sfx\\tex\\s0048.tpf 12",
+      "6 N:\\sfx\\tex\\s000030_N.tpf.dcx new2",
+      "7 else/where\\tex\\s000034.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 s0023.tpf 59",
+      "1 tex\\s0028.tpf 77",
+      "2 tex\\s0031.tpf 92",
+      "3 s0006.flver 36"
+    ],
+    "Adds": [
+      "s2404047_N.tpf|new2|-|tex|false|tex\\s2404047_N.tpf",
+      "s000000_N.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|tex\\s000000_N.tpf"
+    ],
+    "After": [
+      "0 s0023.tpf 59",
+      "1 tex\\s0028.tpf 77",
+      "2 tex\\s0031.tpf 92",
+      "3 tex\\s2404047_N.tpf new2",
+      "4 tex\\s000000_N.tpf new1",
+      "5 s0006.flver 36"
+    ]
+  },
+  {
+    "Files": [
+      "0 f00038.fxr 82",
+      "1 f00047.fxr 62",
+      "300000 s00012.anibnd 61",
+      "300001 s00048.anibnd 43",
+      "300002 hkx\\s00057.anibnd 22",
+      "400000 list\\f00013.ffxreslist 27",
+      "400001 list\\f00023.ffxreslist 47",
+      "400002 list\\f00029.ffxreslist 20",
+      "400003 f00030.ffxreslist 81"
+    ],
+    "Adds": [
+      "s000046.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s000046.tpf",
+      "s2440655.flv|new1||model|false|model\\s2440655.flv"
+    ],
+    "After": [
+      "0 f00038.fxr 82",
+      "1 f00047.fxr 62",
+      "100000 else/where\\tex\\s000046.tpf new2",
+      "200000 model\\s2440655.flv new1",
+      "300000 s00012.anibnd 61",
+      "300001 s00048.anibnd 43",
+      "300002 hkx\\s00057.anibnd 22",
+      "400000 list\\f00013.ffxreslist 27",
+      "400001 list\\f00023.ffxreslist 47",
+      "400002 list\\f00029.ffxreslist 20",
+      "400003 f00030.ffxreslist 81"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/model/s0037.flver 56"
+    ],
+    "Adds": [
+      "s000018_n.flver|new1|else/where\\model\\s000001.flver|model|false|N:/sfx/model/s000018_n.flver"
+    ],
+    "After": [
+      "0 N:/sfx/model/s0037.flver 56",
+      "1 N:/sfx/model/s000018_n.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "46 any\\x000027 77",
+      "38 any\\x000036.flv 92",
+      "300000 s000001 77"
+    ],
+    "Adds": [
+      "s000029_N.anibnd|new1|-|hkx|false|hkx\\s000029_N.anibnd"
+    ],
+    "After": [
+      "46 any\\x000027 77",
+      "38 any\\x000036.flv 92",
+      "300000 s000001 77",
+      "300001 hkx\\s000029_N.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "400000 N:\\sfx\\list\\f00019.ffxreslist 65"
+    ],
+    "Adds": [
+      "s2936373_a.tpf|new3|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s2936373_a.tpf",
+      "s000031_a.flv|new2||model|false|else/where\\model\\s000031_a.flv",
+      "s1754634_N.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|true|else/where\\tex\\s1754634_N.tpf.dcx"
+    ],
+    "After": [
+      "100000 else/where\\tex\\s2936373_a.tpf new3",
+      "100001 else/where\\tex\\s1754634_N.tpf.dcx new1",
+      "200000 else/where\\model\\s000031_a.flv new2",
+      "400000 N:\\sfx\\list\\f00019.ffxreslist 65"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000025_a.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s000025_a.tpf",
+      "s000051_a.anibnd|new1||hkx|false|else/where\\hkx\\s000051_a.anibnd"
+    ],
+    "After": [
+      "0 else/where\\tex\\s000025_a.tpf new2",
+      "1 else/where\\hkx\\s000051_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 f0000041.ffx 91",
+      "1 s0029.tpf 37",
+      "2 tex\\s0030.tpf 91",
+      "3 tex\\s0057.tpf 45",
+      "4 model\\s0002.flver 32",
+      "5 s0007.flver 4"
+    ],
+    "Adds": [
+      "s000052_n.x|new3|-|tex|true|tex\\s000052_n.x",
+      "s000019.tpf|new2||tex|true|tex\\s000019.tpf",
+      "s000055_n.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|tex\\s000055_n.tpf"
+    ],
+    "After": [
+      "0 f0000041.ffx 91",
+      "1 s0029.tpf 37",
+      "2 tex\\s0030.tpf 91",
+      "3 tex\\s0057.tpf 45",
+      "4 tex\\s000019.tpf new2",
+      "5 tex\\s000055_n.tpf new1",
+      "6 model\\s0002.flver 32",
+      "7 s0007.flver 4",
+      "8 tex\\s000052_n.x new3"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\tex\\s0015.tpf 28",
+      "1 N:\\sfx\\tex\\s0026.tpf 74",
+      "2 N:\\sfx\\tex\\s0039.tpf 63",
+      "3 N:\\sfx\\tex\\s0045.tpf 42",
+      "4 N:\\sfx\\model\\s0019.flver 37",
+      "5 N:\\sfx\\model\\s0045.flver 44",
+      "6 N:\\sfx\\model\\s0047.flver 0"
+    ],
+    "Adds": [
+      "s2851898_N.flv|new2|-|model|false|N:\\sfx\\model\\s2851898_N.flv",
+      "s000053_a.x|new1|-|tex|true|N:\\sfx\\tex\\s000053_a.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\tex\\s0015.tpf 28",
+      "1 N:\\sfx\\tex\\s0026.tpf 74",
+      "2 N:\\sfx\\tex\\s0039.tpf 63",
+      "3 N:\\sfx\\tex\\s0045.tpf 42",
+      "4 N:\\sfx\\model\\s0019.flver 37",
+      "5 N:\\sfx\\model\\s0045.flver 44",
+      "6 N:\\sfx\\model\\s0047.flver 0",
+      "7 N:\\sfx\\model\\s2851898_N.flv new2",
+      "8 N:\\sfx\\tex\\s000053_a.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "44 N:\\sfx\\any\\x000039.flv 36",
+      "410000 N:\\sfx\\any\\s000043.flv 58",
+      "40000 N:\\sfx\\any\\s000004.tpf 65"
+    ],
+    "Adds": [
+      "s000005_N.tpf|new3||tex|false|N:\\sfx\\any\\s000005_N.tpf",
+      "s000037_n.tpf.dcx|new2|-|tex|false|N:\\sfx\\any\\s000037_n.tpf.dcx",
+      "s000033_n.anibnd|new1||hkx|true|N:\\sfx\\hkx\\s000033_n.anibnd"
+    ],
+    "After": [
+      "44 N:\\sfx\\any\\x000039.flv 36",
+      "300000 N:\\sfx\\hkx\\s000033_n.anibnd new1",
+      "410000 N:\\sfx\\any\\s000043.flv 58",
+      "40000 N:\\sfx\\any\\s000004.tpf 65",
+      "40001 N:\\sfx\\any\\s000005_N.tpf new3",
+      "40002 N:\\sfx\\any\\s000037_n.tpf.dcx new2"
+    ]
+  },
+  {
+    "Files": [
+      "110 N:\\sfx\\tex\\s000100.tpf 35",
+      "190 N:\\sfx\\tex\\s000180.tpf 55",
+      "430 N:\\sfx\\tex\\s000180_n.tpf 65",
+      "490 N:\\sfx\\tex\\s000480.tpf 90",
+      "550 N:\\sfx\\tex\\s000540.tpf 24",
+      "730 N:\\sfx\\tex\\s000480_n.tpf 21",
+      "791 N:\\sfx\\tex\\s000540_n.tpf 35",
+      "1350 N:\\sfx\\model\\s000100.flv 62",
+      "1430 N:\\sfx\\model\\s000180.flv 1",
+      "1730 N:\\sfx\\model\\s000480.flv 75",
+      "1790 N:\\sfx\\model\\s000540.flv 69"
+    ],
+    "Adds": [
+      "s000058.x|new2|-|tex|false|N:\\sfx\\tex\\s000058.x",
+      "s000026.tpf|new1||tex|true|N:\\sfx\\tex\\s000026.tpf"
+    ],
+    "After": [
+      "110 N:\\sfx\\tex\\s000100.tpf 35",
+      "190 N:\\sfx\\tex\\s000180.tpf 55",
+      "430 N:\\sfx\\tex\\s000180_n.tpf 65",
+      "490 N:\\sfx\\tex\\s000480.tpf 90",
+      "550 N:\\sfx\\tex\\s000540.tpf 24",
+      "730 N:\\sfx\\tex\\s000480_n.tpf 21",
+      "791 N:\\sfx\\tex\\s000540_n.tpf 35",
+      "792 N:\\sfx\\tex\\s000026.tpf new1",
+      "1350 N:\\sfx\\model\\s000100.flv 62",
+      "1430 N:\\sfx\\model\\s000180.flv 1",
+      "1730 N:\\sfx\\model\\s000480.flv 75",
+      "1790 N:\\sfx\\model\\s000540.flv 69",
+      "1791 N:\\sfx\\tex\\s000058.x new2"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00018_a.tpf 63",
+      "100001 N:\\sfx\\tex\\s00032_a.tpf 42",
+      "100002 N:\\sfx\\tex\\s00034_a.tpf 43",
+      "200000 N:\\sfx\\model\\s00001.flver 54",
+      "200001 N:\\sfx\\model\\s00018.flver 31",
+      "300000 N:\\sfx\\hkx\\s00022.anibnd 65",
+      "300001 N:\\sfx\\hkx\\s00039.anibnd 97"
+    ],
+    "Adds": [
+      "s000012.flver|new2||model|false|N:\\sfx\\model\\s000012.flver",
+      "s000024.anibnd|new1|else/where\\hkx\\s000001.anibnd|hkx|true|N:\\sfx\\hkx\\s000024.anibnd"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00018_a.tpf 63",
+      "100001 N:\\sfx\\tex\\s00032_a.tpf 42",
+      "100002 N:\\sfx\\tex\\s00034_a.tpf 43",
+      "200000 N:\\sfx\\model\\s00001.flver 54",
+      "200001 N:\\sfx\\model\\s00018.flver 31",
+      "200002 N:\\sfx\\model\\s000012.flver new2",
+      "300000 N:\\sfx\\hkx\\s00022.anibnd 65",
+      "300001 N:\\sfx\\hkx\\s00039.anibnd 97",
+      "300002 N:\\sfx\\hkx\\s000024.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "100000 s00006_a.tpf 82",
+      "100001 tex\\s00008_a.tpf 31",
+      "100002 tex\\s00042_a.tpf 19",
+      "100003 tex\\s00047_a.tpf 51",
+      "200000 s00008.flver 7",
+      "300000 hkx\\s00029.anibnd 70"
+    ],
+    "Adds": [
+      "s000023_n.tpf.dcx|new2|-|tex|false|tex\\s000023_n.tpf.dcx",
+      "s000016.flv|new1|else/where\\model\\s000001.flv|model|true|else/where\\model\\s000016.flv"
+    ],
+    "After": [
+      "100000 s00006_a.tpf 82",
+      "100001 tex\\s00008_a.tpf 31",
+      "100002 tex\\s00042_a.tpf 19",
+      "100003 tex\\s00047_a.tpf 51",
+      "100004 tex\\s000023_n.tpf.dcx new2",
+      "200000 s00008.flver 7",
+      "300000 hkx\\s00029.anibnd 70",
+      "300001 else/where\\model\\s000016.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\tex\\s0000.tpf 51",
+      "1 N:\\sfx\\tex\\s0010.tpf 4",
+      "2 N:\\sfx\\tex\\s0012.tpf 70",
+      "3 N:\\sfx\\tex\\s0039.tpf 92",
+      "4 N:\\sfx\\model\\s0056.flver 21"
+    ],
+    "Adds": [
+      "s124629.flv|new1|-|model|true|N:\\sfx\\model\\s124629.flv"
+    ],
+    "After": [
+      "0 N:\\sfx\\tex\\s0000.tpf 51",
+      "1 N:\\sfx\\tex\\s0010.tpf 4",
+      "2 N:\\sfx\\tex\\s0012.tpf 70",
+      "3 N:\\sfx\\tex\\s0039.tpf 92",
+      "4 N:\\sfx\\model\\s0056.flver 21",
+      "200000 N:\\sfx\\model\\s124629.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000014.ffx 16",
+      "1 N:\\sfx\\effect\\f0000037.ffx 63",
+      "2 N:\\sfx\\tex\\s0048.tpf 72",
+      "3 N:\\sfx\\tex\\s0058.tpf 86",
+      "4 N:\\sfx\\model\\s0003.flver 77",
+      "5 N:\\sfx\\model\\s0053.flver 77"
+    ],
+    "Adds": [
+      "s000037.tpf|new1|else/where\\tex\\s000001.tpf|tex|true|N:\\sfx\\tex\\s000037.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000014.ffx 16",
+      "1 N:\\sfx\\effect\\f0000037.ffx 63",
+      "2 N:\\sfx\\tex\\s0048.tpf 72",
+      "3 N:\\sfx\\tex\\s0058.tpf 86",
+      "4 N:\\sfx\\tex\\s000037.tpf new1",
+      "5 N:\\sfx\\model\\s0003.flver 77",
+      "6 N:\\sfx\\model\\s0053.flver 77"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\tex\\s0016.tpf 76",
+      "1 N:\\sfx\\tex\\s0021.tpf 55",
+      "2 N:\\sfx\\tex\\s0029.tpf 77",
+      "3 N:\\sfx\\tex\\s0049.tpf 13",
+      "4 N:\\sfx\\model\\s0000.flver 54",
+      "5 N:\\sfx\\model\\s0007.flver 29"
+    ],
+    "Adds": [
+      "s148253.flv|new2|else/where\\model\\s000001.flv|model|false|else/where\\model\\s148253.flv",
+      "s000037.flv|new1||model|true|else/where\\model\\s000037.flv"
+    ],
+    "After": [
+      "0 N:\\sfx\\tex\\s0016.tpf 76",
+      "1 N:\\sfx\\tex\\s0021.tpf 55",
+      "2 N:\\sfx\\tex\\s0029.tpf 77",
+      "3 N:\\sfx\\tex\\s0049.tpf 13",
+      "4 N:\\sfx\\model\\s0000.flver 54",
+      "5 N:\\sfx\\model\\s0007.flver 29",
+      "6 else/where\\model\\s148253.flv new2",
+      "7 else/where\\model\\s000037.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00013.fxr 14",
+      "1 N:\\sfx\\effect\\f00031.fxr 19",
+      "2 N:\\sfx\\effect\\f00045.fxr 86",
+      "3 N:\\sfx\\effect\\f00054.fxr 65",
+      "200000 N:\\sfx\\model\\s00029.flver 63",
+      "200001 N:\\sfx\\model\\s00030.flver 43",
+      "200002 N:\\sfx\\model\\s00054.flver 0",
+      "300000 N:\\sfx\\hkx\\s00007.anibnd 41",
+      "300001 N:\\sfx\\hkx\\s00028.anibnd 97",
+      "400000 N:\\sfx\\list\\f00002.ffxreslist 58",
+      "400001 N:\\sfx\\list\\f00005.ffxreslist 25",
+      "400002 N:\\sfx\\list\\f00017.ffxreslist 14",
+      "400003 N:\\sfx\\list\\f00046.ffxreslist 61"
+    ],
+    "Adds": [
+      "s000026.flver|new2|-|model|true|N:\\sfx\\model\\s000026.flver",
+      "s000033_N.tpf|new1|-|tex|false|N:\\sfx\\tex\\s000033_N.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00013.fxr 14",
+      "1 N:\\sfx\\effect\\f00031.fxr 19",
+      "2 N:\\sfx\\effect\\f00045.fxr 86",
+      "3 N:\\sfx\\effect\\f00054.fxr 65",
+      "100000 N:\\sfx\\tex\\s000033_N.tpf new1",
+      "200000 N:\\sfx\\model\\s00029.flver 63",
+      "200001 N:\\sfx\\model\\s00030.flver 43",
+      "200002 N:\\sfx\\model\\s00054.flver 0",
+      "200003 N:\\sfx\\model\\s000026.flver new2",
+      "300000 N:\\sfx\\hkx\\s00007.anibnd 41",
+      "300001 N:\\sfx\\hkx\\s00028.anibnd 97",
+      "400000 N:\\sfx\\list\\f00002.ffxreslist 58",
+      "400001 N:\\sfx\\list\\f00005.ffxreslist 25",
+      "400002 N:\\sfx\\list\\f00017.ffxreslist 14",
+      "400003 N:\\sfx\\list\\f00046.ffxreslist 61"
+    ]
+  },
+  {
+    "Files": [
+      "40 N:\\sfx\\tex\\s000030.tpf 38",
+      "280 N:\\sfx\\tex\\s000030_n.tpf 24"
+    ],
+    "Adds": [
+      "s000054_n.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|false|N:\\sfx\\tex\\s000054_n.tpf.dcx"
+    ],
+    "After": [
+      "40 N:\\sfx\\tex\\s000030.tpf 38",
+      "280 N:\\sfx\\tex\\s000030_n.tpf 24",
+      "304 N:\\sfx\\tex\\s000054_n.tpf.dcx new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\tex\\s0029.tpf 78",
+      "1 N:\\sfx\\tex\\s0045.tpf 90",
+      "2 N:\\sfx\\tex\\s0049.tpf 57",
+      "3 N:\\sfx\\tex\\s0051.tpf 95",
+      "4 N:\\sfx\\model\\s0045.flver 81",
+      "5 N:\\sfx\\model\\s0051.flver 40"
+    ],
+    "Adds": [
+      "s000005.tpf|new2|-|tex|false|N:\\sfx\\tex\\s000005.tpf",
+      "s2556680.tpf|new1|-|tex|false|N:\\sfx\\tex\\s2556680.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\tex\\s0029.tpf 78",
+      "1 N:\\sfx\\tex\\s0045.tpf 90",
+      "2 N:\\sfx\\tex\\s0049.tpf 57",
+      "3 N:\\sfx\\tex\\s0051.tpf 95",
+      "4 N:\\sfx\\tex\\s000005.tpf new2",
+      "5 N:\\sfx\\tex\\s2556680.tpf new1",
+      "6 N:\\sfx\\model\\s0045.flver 81",
+      "7 N:\\sfx\\model\\s0051.flver 40"
+    ]
+  },
+  {
+    "Files": [
+      "0 f0000004.ffx 45",
+      "1 effect\\f0000019.ffx 64",
+      "2 effect\\f0000042.ffx 68",
+      "3 tex\\s0034.tpf 19",
+      "4 s0000.flver 1",
+      "5 s0028.flver 22",
+      "6 s0029.flver 76"
+    ],
+    "Adds": [
+      "s864521_N.tpf|new3|else/where\\tex\\s000001.tpf|tex|false|tex\\s864521_N.tpf",
+      "s2980724.tpf.dcx|new2|else/where\\tex\\s000001.tpf.dcx|tex|false|tex\\s2980724.tpf.dcx",
+      "s000019_a.anibnd|new1||hkx|true|hkx\\s000019_a.anibnd"
+    ],
+    "After": [
+      "0 f0000004.ffx 45",
+      "1 effect\\f0000019.ffx 64",
+      "2 effect\\f0000042.ffx 68",
+      "3 tex\\s0034.tpf 19",
+      "4 tex\\s864521_N.tpf new3",
+      "5 tex\\s2980724.tpf.dcx new2",
+      "6 s0000.flver 1",
+      "7 s0028.flver 22",
+      "8 s0029.flver 76",
+      "300000 hkx\\s000019_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000025.anibnd|new2|else/where\\hkx\\s000001.anibnd|hkx|false|else/where\\hkx\\s000025.anibnd",
+      "s000016_a.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s000016_a.tpf"
+    ],
+    "After": [
+      "0 else/where\\hkx\\s000025.anibnd new2",
+      "1 else/where\\tex\\s000016_a.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "25 N:\\sfx\\any\\x000055 36"
+    ],
+    "Adds": [
+      "s1570803.tpf.dcx|new2||tex|true|N:\\sfx\\tex\\s1570803.tpf.dcx",
+      "s000037_a.flv|new1|-|model|false|N:\\sfx\\model\\s000037_a.flv"
+    ],
+    "After": [
+      "25 N:\\sfx\\any\\x000055 36",
+      "100000 N:\\sfx\\tex\\s1570803.tpf.dcx new2",
+      "200000 N:\\sfx\\model\\s000037_a.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00004_a.tpf 62",
+      "100001 N:\\sfx\\tex\\s00010_a.tpf 53",
+      "100002 N:\\sfx\\tex\\s00056_a.tpf 28",
+      "200000 N:\\sfx\\model\\s00001.flver 44",
+      "200001 N:\\sfx\\model\\s00010.flver 27",
+      "200002 N:\\sfx\\model\\s00015.flver 26",
+      "300000 N:\\sfx\\hkx\\s00012.anibnd 47",
+      "300001 N:\\sfx\\hkx\\s00033.anibnd 13",
+      "300002 N:\\sfx\\hkx\\s00043.anibnd 90",
+      "300003 N:\\sfx\\hkx\\s00050.anibnd 19",
+      "400000 N:\\sfx\\list\\f00017.ffxreslist 39",
+      "400001 N:\\sfx\\list\\f00024.ffxreslist 68",
+      "400002 N:\\sfx\\list\\f00033.ffxreslist 60",
+      "400003 N:\\sfx\\list\\f00043.ffxreslist 67"
+    ],
+    "Adds": [
+      "s1342027_a.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\tex\\s1342027_a.tpf",
+      "s000021.flv|new1||model|false|N:\\sfx\\model\\s000021.flv"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00004_a.tpf 62",
+      "100001 N:\\sfx\\tex\\s00010_a.tpf 53",
+      "100002 N:\\sfx\\tex\\s00056_a.tpf 28",
+      "100003 N:\\sfx\\tex\\s1342027_a.tpf new2",
+      "200000 N:\\sfx\\model\\s00001.flver 44",
+      "200001 N:\\sfx\\model\\s00010.flver 27",
+      "200002 N:\\sfx\\model\\s00015.flver 26",
+      "300000 N:\\sfx\\hkx\\s00012.anibnd 47",
+      "300001 N:\\sfx\\hkx\\s00033.anibnd 13",
+      "300002 N:\\sfx\\hkx\\s00043.anibnd 90",
+      "300003 N:\\sfx\\hkx\\s00050.anibnd 19",
+      "400000 N:\\sfx\\list\\f00017.ffxreslist 39",
+      "400001 N:\\sfx\\list\\f00024.ffxreslist 68",
+      "400002 N:\\sfx\\list\\f00033.ffxreslist 60",
+      "400003 N:\\sfx\\list\\f00043.ffxreslist 67",
+      "400004 N:\\sfx\\model\\s000021.flv new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s2428344_a.tpf|new3|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s2428344_a.tpf",
+      "s000018.tpf.dcx|new2||tex|false|else/where\\tex\\s000018.tpf.dcx",
+      "s000037_n.flver|new1|else/where\\model\\s000001.flver|model|true|else/where\\model\\s000037_n.flver"
+    ],
+    "After": [
+      "0 else/where\\tex\\s2428344_a.tpf new3",
+      "1 else/where\\tex\\s000018.tpf.dcx new2",
+      "200000 else/where\\model\\s000037_n.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00002.fxr 59",
+      "1 N:\\sfx\\effect\\f00035.fxr 53",
+      "2 N:\\sfx\\effect\\f00039.fxr 64",
+      "3 N:\\sfx\\effect\\f00045.fxr 78",
+      "100000 N:\\sfx\\tex\\s00027_a.tpf 69",
+      "100001 N:\\sfx\\tex\\s00034_a.tpf 22",
+      "100002 N:\\sfx\\tex\\s00051_a.tpf 61",
+      "300000 N:\\sfx\\hkx\\s00004.anibnd 73",
+      "300001 N:\\sfx\\hkx\\s00008.anibnd 25"
+    ],
+    "Adds": [
+      "s987655.anibnd|new3|-|hkx|false|N:\\sfx\\hkx\\s987655.anibnd",
+      "s2531488.tpf|new2|-|tex|true|N:\\sfx\\tex\\s2531488.tpf",
+      "s2086996_N.tpf|new1||tex|false|N:\\sfx\\tex\\s2086996_N.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00002.fxr 59",
+      "1 N:\\sfx\\effect\\f00035.fxr 53",
+      "2 N:\\sfx\\effect\\f00039.fxr 64",
+      "3 N:\\sfx\\effect\\f00045.fxr 78",
+      "100000 N:\\sfx\\tex\\s00027_a.tpf 69",
+      "100001 N:\\sfx\\tex\\s00034_a.tpf 22",
+      "100002 N:\\sfx\\tex\\s00051_a.tpf 61",
+      "100003 N:\\sfx\\tex\\s2531488.tpf new2",
+      "100004 N:\\sfx\\tex\\s2086996_N.tpf new1",
+      "300000 N:\\sfx\\hkx\\s00004.anibnd 73",
+      "300001 N:\\sfx\\hkx\\s00008.anibnd 25",
+      "300002 N:\\sfx\\hkx\\s987655.anibnd new3"
+    ]
+  },
+  {
+    "Files": [
+      "20 N:/sfx/tex/s000010.tpf 72",
+      "430 N:/sfx/tex/s000420.tpf 50",
+      "600 N:/sfx/tex/s000590.tpf 13",
+      "670 N:/sfx/tex/s000420_n.tpf 31",
+      "840 N:/sfx/tex/s000590_n.tpf 11",
+      "1670 N:/sfx/model/s000420.flv 1",
+      "1840 N:/sfx/model/s000590.flv 61"
+    ],
+    "Adds": [
+      "s000030.x|new3|else/where\\tex\\s000001.x|tex|true|else/where\\tex\\s000030.x",
+      "s000018.flver|new2|else/where\\model\\s000001.flver|model|false|else/where\\model\\s000018.flver",
+      "s1758310.tpf|new1|-|tex|true|N:/sfx/tex/s1758310.tpf"
+    ],
+    "After": [
+      "20 N:/sfx/tex/s000010.tpf 72",
+      "430 N:/sfx/tex/s000420.tpf 50",
+      "600 N:/sfx/tex/s000590.tpf 13",
+      "670 N:/sfx/tex/s000420_n.tpf 31",
+      "840 N:/sfx/tex/s000590_n.tpf 11",
+      "841 N:/sfx/tex/s1758310.tpf new1",
+      "1670 N:/sfx/model/s000420.flv 1",
+      "1840 N:/sfx/model/s000590.flv 61",
+      "1841 else/where\\tex\\s000030.x new3",
+      "1842 else/where\\model\\s000018.flver new2"
+    ]
+  },
+  {
+    "Files": [
+      "5 N:\\sfx\\any\\s000000.flv 66",
+      "23 N:\\sfx\\any\\x000045.tpf 75",
+      "23 N:\\sfx\\any\\s000040.flv 20",
+      "43 N:\\sfx\\any\\x000042.TPF 4",
+      "28 N:\\sfx\\any\\s000006.TPF 51"
+    ],
+    "Adds": [
+      "s000058_a.anibnd|new1|-|hkx|false|N:\\sfx\\hkx\\s000058_a.anibnd"
+    ],
+    "After": [
+      "5 N:\\sfx\\any\\s000000.flv 66",
+      "23 N:\\sfx\\any\\x000045.tpf 75",
+      "23 N:\\sfx\\any\\s000040.flv 20",
+      "43 N:\\sfx\\any\\x000042.TPF 4",
+      "28 N:\\sfx\\any\\s000006.TPF 51",
+      "44 N:\\sfx\\hkx\\s000058_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000002.ffx 76",
+      "1 N:\\sfx\\effect\\f0000020.ffx 40",
+      "2 N:\\sfx\\effect\\f0000040.ffx 8",
+      "3 N:\\sfx\\tex\\s0000.tpf 88",
+      "4 N:\\sfx\\tex\\s0024.tpf 43",
+      "5 N:\\sfx\\tex\\s0040.tpf 85",
+      "6 N:\\sfx\\tex\\s0052.tpf 26",
+      "7 N:\\sfx\\model\\s0005.flver 35",
+      "8 N:\\sfx\\model\\s0027.flver 91",
+      "9 N:\\sfx\\model\\s0051.flver 63"
+    ],
+    "Adds": [
+      "s2325636_a.tpf.dcx|new2|else/where\\tex\\s000001.tpf.dcx|tex|false|N:\\sfx\\tex\\s2325636_a.tpf.dcx",
+      "s117320.tpf|new1||tex|false|N:\\sfx\\tex\\s117320.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000002.ffx 76",
+      "1 N:\\sfx\\effect\\f0000020.ffx 40",
+      "2 N:\\sfx\\effect\\f0000040.ffx 8",
+      "3 N:\\sfx\\tex\\s0000.tpf 88",
+      "4 N:\\sfx\\tex\\s0024.tpf 43",
+      "5 N:\\sfx\\tex\\s0040.tpf 85",
+      "6 N:\\sfx\\tex\\s0052.tpf 26",
+      "7 N:\\sfx\\tex\\s2325636_a.tpf.dcx new2",
+      "8 N:\\sfx\\tex\\s117320.tpf new1",
+      "9 N:\\sfx\\model\\s0005.flver 35",
+      "10 N:\\sfx\\model\\s0027.flver 91",
+      "11 N:\\sfx\\model\\s0051.flver 63"
+    ]
+  },
+  {
+    "Files": [
+      "300000 N:\\sfx\\hkx\\s00040.anibnd 61",
+      "300001 N:\\sfx\\hkx\\s00053.anibnd 28"
+    ],
+    "Adds": [
+      "s000058.x|new1||tex|true|N:\\sfx\\tex\\s000058.x"
+    ],
+    "After": [
+      "300000 N:\\sfx\\hkx\\s00040.anibnd 61",
+      "300001 N:\\sfx\\hkx\\s00053.anibnd 28",
+      "300002 N:\\sfx\\tex\\s000058.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 f0000010.ffx 74",
+      "1 effect\\f0000049.ffx 25",
+      "2 effect\\f0000051.ffx 80",
+      "3 s0027.tpf 99"
+    ],
+    "Adds": [
+      "s000015.x|new2|-|tex|false|tex\\s000015.x",
+      "s1418027_a.tpf|new1||tex|true|s1418027_a.tpf"
+    ],
+    "After": [
+      "0 f0000010.ffx 74",
+      "1 effect\\f0000049.ffx 25",
+      "2 effect\\f0000051.ffx 80",
+      "3 s0027.tpf 99",
+      "4 s1418027_a.tpf new1",
+      "5 tex\\s000015.x new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00028.fxr 20",
+      "300000 N:\\sfx\\hkx\\s00023.anibnd 6",
+      "300001 N:\\sfx\\hkx\\s00026.anibnd 82",
+      "300002 N:\\sfx\\hkx\\s00027.anibnd 71"
+    ],
+    "Adds": [
+      "s000022.tpf.dcx|new3|-|tex|false|N:\\sfx\\tex\\s000022.tpf.dcx",
+      "odd.flv|new2|-|model|false|N:\\sfx\\model\\odd.flv",
+      "s1925732.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\tex\\s1925732.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00028.fxr 20",
+      "100000 N:\\sfx\\tex\\s000022.tpf.dcx new3",
+      "100001 N:\\sfx\\tex\\s1925732.tpf new1",
+      "200000 N:\\sfx\\model\\odd.flv new2",
+      "300000 N:\\sfx\\hkx\\s00023.anibnd 6",
+      "300001 N:\\sfx\\hkx\\s00026.anibnd 82",
+      "300002 N:\\sfx\\hkx\\s00027.anibnd 71"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\tex\\s0027.tpf 50",
+      "1 N:\\sfx\\tex\\s0035.tpf 39",
+      "2 N:\\sfx\\model\\s0003.flver 97",
+      "3 N:\\sfx\\model\\s0006.flver 35",
+      "4 N:\\sfx\\model\\s0038.flver 86"
+    ],
+    "Adds": [
+      "s000024_N.flver|new3|else/where\\model\\s000001.flver|model|false|N:\\sfx\\model\\s000024_N.flver",
+      "s1245275_a.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\tex\\s1245275_a.tpf",
+      "s000012.flver|new1|-|model|false|N:\\sfx\\model\\s000012.flver"
+    ],
+    "After": [
+      "0 N:\\sfx\\tex\\s0027.tpf 50",
+      "1 N:\\sfx\\tex\\s0035.tpf 39",
+      "2 N:\\sfx\\tex\\s1245275_a.tpf new2",
+      "3 N:\\sfx\\model\\s0003.flver 97",
+      "4 N:\\sfx\\model\\s0006.flver 35",
+      "5 N:\\sfx\\model\\s0038.flver 86",
+      "6 N:\\sfx\\model\\s000024_N.flver new3",
+      "7 N:\\sfx\\model\\s000012.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00040.fxr 54",
+      "1 N:\\sfx\\effect\\f00042.fxr 62",
+      "100000 N:\\sfx\\tex\\s00006_a.tpf 7",
+      "100001 N:\\sfx\\tex\\s00007_a.tpf 7",
+      "100002 N:\\sfx\\tex\\s00046_a.tpf 65",
+      "100003 N:\\sfx\\tex\\s00054_a.tpf 86",
+      "200000 N:\\sfx\\model\\s00003.flver 67",
+      "200001 N:\\sfx\\model\\s00004.flver 9",
+      "200002 N:\\sfx\\model\\s00010.flver 14",
+      "200003 N:\\sfx\\model\\s00026.flver 29",
+      "300000 N:\\sfx\\hkx\\s00005.anibnd 85",
+      "300001 N:\\sfx\\hkx\\s00011.anibnd 71",
+      "300002 N:\\sfx\\hkx\\s00031.anibnd 68",
+      "300003 N:\\sfx\\hkx\\s00047.anibnd 38"
+    ],
+    "Adds": [
+      "s000054.tpf|new2||tex|false|N:\\sfx\\tex\\s000054.tpf",
+      "s1110410_n.flver|new1||model|false|N:\\sfx\\model\\s1110410_n.flver"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00040.fxr 54",
+      "1 N:\\sfx\\effect\\f00042.fxr 62",
+      "100000 N:\\sfx\\tex\\s00006_a.tpf 7",
+      "100001 N:\\sfx\\tex\\s00007_a.tpf 7",
+      "100002 N:\\sfx\\tex\\s00046_a.tpf 65",
+      "100003 N:\\sfx\\tex\\s00054_a.tpf 86",
+      "100004 N:\\sfx\\tex\\s000054.tpf new2",
+      "200000 N:\\sfx\\model\\s00003.flver 67",
+      "200001 N:\\sfx\\model\\s00004.flver 9",
+      "200002 N:\\sfx\\model\\s00010.flver 14",
+      "200003 N:\\sfx\\model\\s00026.flver 29",
+      "200004 N:\\sfx\\model\\s1110410_n.flver new1",
+      "300000 N:\\sfx\\hkx\\s00005.anibnd 85",
+      "300001 N:\\sfx\\hkx\\s00011.anibnd 71",
+      "300002 N:\\sfx\\hkx\\s00031.anibnd 68",
+      "300003 N:\\sfx\\hkx\\s00047.anibnd 38"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00015.fxr 67",
+      "1 N:\\sfx\\effect\\f00033.fxr 56",
+      "100000 N:\\sfx\\tex\\s00002_a.tpf 39",
+      "100001 N:\\sfx\\tex\\s00003_a.tpf 26",
+      "100002 N:\\sfx\\tex\\s00021_a.tpf 5",
+      "100003 N:\\sfx\\tex\\s00035_a.tpf 56"
+    ],
+    "Adds": [
+      "s1112371.tpf|new1|else/where\\tex\\s000001.tpf|tex|true|N:\\sfx\\tex\\s1112371.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00015.fxr 67",
+      "1 N:\\sfx\\effect\\f00033.fxr 56",
+      "100000 N:\\sfx\\tex\\s00002_a.tpf 39",
+      "100001 N:\\sfx\\tex\\s00003_a.tpf 26",
+      "100002 N:\\sfx\\tex\\s00021_a.tpf 5",
+      "100003 N:\\sfx\\tex\\s00035_a.tpf 56",
+      "100004 N:\\sfx\\tex\\s1112371.tpf new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000054_n.anibnd|new2|else/where\\hkx\\s000001.anibnd|hkx|true|else/where\\hkx\\s000054_n.anibnd",
+      "s000026.x|new1|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s000026.x"
+    ],
+    "After": [
+      "300000 else/where\\hkx\\s000054_n.anibnd new2",
+      "300001 else/where\\tex\\s000026.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000005.ffx 0",
+      "1 N:\\sfx\\effect\\f0000008.ffx 9",
+      "2 N:\\sfx\\effect\\f0000049.ffx 9",
+      "3 N:\\sfx\\model\\s0019.flver 27",
+      "4 N:\\sfx\\model\\s0026.flver 88"
+    ],
+    "Adds": [
+      "s000028_n.anibnd|new3||hkx|false|N:\\sfx\\hkx\\s000028_n.anibnd",
+      "s2253260_N.tpf|new2|-|tex|true|N:\\sfx\\tex\\s2253260_N.tpf",
+      "s000001.flv|new1|else/where\\model\\s000001.flv|model|false|else/where\\model\\s000001.flv"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000005.ffx 0",
+      "1 N:\\sfx\\effect\\f0000008.ffx 9",
+      "2 N:\\sfx\\effect\\f0000049.ffx 9",
+      "3 N:\\sfx\\model\\s0019.flver 27",
+      "4 N:\\sfx\\model\\s0026.flver 88",
+      "5 N:\\sfx\\hkx\\s000028_n.anibnd new3",
+      "100000 N:\\sfx\\tex\\s2253260_N.tpf new2",
+      "200000 else/where\\model\\s000001.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000014.ffx 6",
+      "1 N:\\sfx\\model\\s0001.flver 55",
+      "2 N:\\sfx\\model\\s0018.flver 27",
+      "3 N:\\sfx\\model\\s0027.flver 32"
+    ],
+    "Adds": [
+      "s000050_n.flver|new3||model|true|N:\\sfx\\model\\s000050_n.flver",
+      "s000009.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s000009.tpf",
+      "s000029.tpf|new1||tex|false|else/where\\tex\\s000029.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000014.ffx 6",
+      "1 N:\\sfx\\model\\s0001.flver 55",
+      "2 N:\\sfx\\model\\s0018.flver 27",
+      "3 N:\\sfx\\model\\s0027.flver 32",
+      "4 N:\\sfx\\model\\s000050_n.flver new3",
+      "5 else/where\\tex\\s000009.tpf new2",
+      "6 else/where\\tex\\s000029.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000039.ffx 84",
+      "1 N:\\sfx\\effect\\f0000056.ffx 78",
+      "2 N:\\sfx\\tex\\s0007.tpf 17",
+      "3 N:\\sfx\\tex\\s0052.tpf 7"
+    ],
+    "Adds": [
+      "s1459961.tpf|new2||tex|true|N:\\sfx\\tex\\s1459961.tpf",
+      "s2050084_n.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|false|N:\\sfx\\tex\\s2050084_n.tpf.dcx"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000039.ffx 84",
+      "1 N:\\sfx\\effect\\f0000056.ffx 78",
+      "2 N:\\sfx\\tex\\s0007.tpf 17",
+      "3 N:\\sfx\\tex\\s0052.tpf 7",
+      "4 N:\\sfx\\tex\\s1459961.tpf new2",
+      "5 N:\\sfx\\tex\\s2050084_n.tpf.dcx new1"
+    ]
+  },
+  {
+    "Files": [
+      "15 N:\\sfx\\any\\s000013.tpf 47",
+      "8 N:\\sfx\\any\\s000016 70",
+      "270000 N:\\sfx\\any\\s000011.flv 74"
+    ],
+    "Adds": [
+      "s000028.flver|new1|else/where\\model\\s000001.flver|model|false|else/where\\model\\s000028.flver"
+    ],
+    "After": [
+      "15 N:\\sfx\\any\\s000013.tpf 47",
+      "8 N:\\sfx\\any\\s000016 70",
+      "270000 N:\\sfx\\any\\s000011.flv 74",
+      "270001 else/where\\model\\s000028.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "1 s000007 19",
+      "44 s000022.TPF 94",
+      "10 s000021.TPF 17"
+    ],
+    "Adds": [
+      "s412965_N.tpf|new1|-|tex|false|s412965_N.tpf"
+    ],
+    "After": [
+      "1 s000007 19",
+      "44 s000022.TPF 94",
+      "45 s412965_N.tpf new1",
+      "10 s000021.TPF 17"
+    ]
+  },
+  {
+    "Files": [
+      "140000 x000047.TPF 58",
+      "49 any\\s000016.TPF 37",
+      "0 any\\s000026.tpf 46",
+      "20 s000046 50"
+    ],
+    "Adds": [
+      "s499922_a.anibnd|new1||hkx|false|hkx\\s499922_a.anibnd"
+    ],
+    "After": [
+      "140000 x000047.TPF 58",
+      "49 any\\s000016.TPF 37",
+      "0 any\\s000026.tpf 46",
+      "20 s000046 50",
+      "140001 hkx\\s499922_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "odd.tpf.dcx|new1||tex|true|tex\\odd.tpf.dcx"
+    ],
+    "After": [
+      "100000 tex\\odd.tpf.dcx new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s1158977.flv|new3|else/where\\model\\s000001.flv|model|true|else/where\\model\\s1158977.flv",
+      "s000015.tpf|new2|-|tex|false|else/where\\tex\\s000015.tpf",
+      "s372364_N.flver|new1|else/where\\model\\s000001.flver|model|false|else/where\\model\\s372364_N.flver"
+    ],
+    "After": [
+      "100000 else/where\\tex\\s000015.tpf new2",
+      "200000 else/where\\model\\s1158977.flv new3",
+      "200001 else/where\\model\\s372364_N.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "40 N:\\sfx\\tex\\s000030.tpf 61",
+      "80 N:\\sfx\\tex\\s000070.tpf 31",
+      "370 N:\\sfx\\tex\\s000360.tpf 93",
+      "410 N:\\sfx\\tex\\s000400.tpf 92",
+      "610 N:\\sfx\\tex\\s000360_n.tpf 14",
+      "1280 N:\\sfx\\model\\s000030.flv 15",
+      "1320 N:\\sfx\\model\\s000070.flv 48",
+      "1610 N:\\sfx\\model\\s000360.flv 80",
+      "1650 N:\\sfx\\model\\s000400.flv 71"
+    ],
+    "Adds": [
+      "s000008_N.x|new2|else/where\\tex\\s000001.x|tex|true|else/where\\tex\\s000008_N.x",
+      "s2371962.tpf|new1||tex|false|N:\\sfx\\tex\\s2371962.tpf"
+    ],
+    "After": [
+      "40 N:\\sfx\\tex\\s000030.tpf 61",
+      "80 N:\\sfx\\tex\\s000070.tpf 31",
+      "370 N:\\sfx\\tex\\s000360.tpf 93",
+      "410 N:\\sfx\\tex\\s000400.tpf 92",
+      "610 N:\\sfx\\tex\\s000360_n.tpf 14",
+      "611 N:\\sfx\\tex\\s2371962.tpf new1",
+      "1280 N:\\sfx\\model\\s000030.flv 15",
+      "1320 N:\\sfx\\model\\s000070.flv 48",
+      "1610 N:\\sfx\\model\\s000360.flv 80",
+      "1650 N:\\sfx\\model\\s000400.flv 71",
+      "1651 else/where\\tex\\s000008_N.x new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000006.ffx 27",
+      "1 N:\\sfx\\effect\\f0000047.ffx 21",
+      "2 N:\\sfx\\tex\\s0000.tpf 16",
+      "3 N:\\sfx\\tex\\s0036.tpf 67",
+      "4 N:\\sfx\\tex\\s0038.tpf 45",
+      "5 N:\\sfx\\tex\\s0054.tpf 27"
+    ],
+    "Adds": [
+      "s1061726.flver|new2|-|model|false|N:\\sfx\\model\\s1061726.flver",
+      "s1578340_a.tpf|new1|-|tex|false|N:\\sfx\\tex\\s1578340_a.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000006.ffx 27",
+      "1 N:\\sfx\\effect\\f0000047.ffx 21",
+      "2 N:\\sfx\\tex\\s0000.tpf 16",
+      "3 N:\\sfx\\tex\\s0036.tpf 67",
+      "4 N:\\sfx\\tex\\s0038.tpf 45",
+      "5 N:\\sfx\\tex\\s0054.tpf 27",
+      "6 N:\\sfx\\tex\\s1578340_a.tpf new1",
+      "7 N:\\sfx\\model\\s1061726.flver new2"
+    ]
+  },
+  {
+    "Files": [
+      "40 N:\\sfx\\tex\\s000030.tpf 42",
+      "200 N:\\sfx\\tex\\s000190.tpf 28",
+      "560 N:\\sfx\\tex\\s000550.tpf 38",
+      "800 N:\\sfx\\tex\\s000550_n.tpf 11"
+    ],
+    "Adds": [
+      "s000036_N.anibnd|new3|-|hkx|true|N:\\sfx\\hkx\\s000036_N.anibnd",
+      "s000043.flver|new2||model|false|N:\\sfx\\model\\s000043.flver",
+      "odd.anibnd|new1|-|hkx|false|N:\\sfx\\hkx\\odd.anibnd"
+    ],
+    "After": [
+      "40 N:\\sfx\\tex\\s000030.tpf 42",
+      "200 N:\\sfx\\tex\\s000190.tpf 28",
+      "560 N:\\sfx\\tex\\s000550.tpf 38",
+      "800 N:\\sfx\\tex\\s000550_n.tpf 11",
+      "200000 N:\\sfx\\model\\s000043.flver new2",
+      "300000 N:\\sfx\\hkx\\s000036_N.anibnd new3",
+      "300001 N:\\sfx\\hkx\\odd.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00001_a.tpf 61",
+      "100001 N:\\sfx\\tex\\s00007_a.tpf 10",
+      "100002 N:\\sfx\\tex\\s00027_a.tpf 45",
+      "200000 N:\\sfx\\model\\s00023.flver 32",
+      "200001 N:\\sfx\\model\\s00032.flver 24",
+      "300000 N:\\sfx\\hkx\\s00011.anibnd 11",
+      "300001 N:\\sfx\\hkx\\s00042.anibnd 42",
+      "300002 N:\\sfx\\hkx\\s00053.anibnd 91",
+      "300003 N:\\sfx\\hkx\\s00057.anibnd 68"
+    ],
+    "Adds": [
+      "s000059.flv|new2||model|false|N:\\sfx\\model\\s000059.flv",
+      "s1467746_n.flver|new1||model|false|N:\\sfx\\model\\s1467746_n.flver"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00001_a.tpf 61",
+      "100001 N:\\sfx\\tex\\s00007_a.tpf 10",
+      "100002 N:\\sfx\\tex\\s00027_a.tpf 45",
+      "200000 N:\\sfx\\model\\s00023.flver 32",
+      "200001 N:\\sfx\\model\\s00032.flver 24",
+      "200002 N:\\sfx\\model\\s1467746_n.flver new1",
+      "300000 N:\\sfx\\hkx\\s00011.anibnd 11",
+      "300001 N:\\sfx\\hkx\\s00042.anibnd 42",
+      "300002 N:\\sfx\\hkx\\s00053.anibnd 91",
+      "300003 N:\\sfx\\hkx\\s00057.anibnd 68",
+      "300004 N:\\sfx\\model\\s000059.flv new2"
+    ]
+  },
+  {
+    "Files": [
+      "470 N:\\sfx\\tex\\s000460.tpf 55",
+      "710 N:\\sfx\\tex\\s000460_n.tpf 75"
+    ],
+    "Adds": [
+      "s2420376.tpf.dcx|new1||tex|false|N:\\sfx\\tex\\s2420376.tpf.dcx"
+    ],
+    "After": [
+      "470 N:\\sfx\\tex\\s000460.tpf 55",
+      "710 N:\\sfx\\tex\\s000460_n.tpf 75",
+      "2420386 N:\\sfx\\tex\\s2420376.tpf.dcx new1"
+    ]
+  },
+  {
+    "Files": [
+      "300000 N:\\sfx\\hkx\\s00006.anibnd 80",
+      "300001 N:\\sfx\\hkx\\s00045.anibnd 2"
+    ],
+    "Adds": [
+      "s607109_a.tpf|new2||tex|false|N:\\sfx\\tex\\s607109_a.tpf",
+      "s442724_a.tpf|new1|-|tex|true|N:\\sfx\\tex\\s442724_a.tpf"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s607109_a.tpf new2",
+      "100001 N:\\sfx\\tex\\s442724_a.tpf new1",
+      "300000 N:\\sfx\\hkx\\s00006.anibnd 80",
+      "300001 N:\\sfx\\hkx\\s00045.anibnd 2"
+    ]
+  },
+  {
+    "Files": [
+      "300000 N:\\sfx\\hkx\\s00004.anibnd 19",
+      "300001 N:\\sfx\\hkx\\s00006.anibnd 1",
+      "300002 N:\\sfx\\hkx\\s00012.anibnd 95",
+      "300003 N:\\sfx\\hkx\\s00057.anibnd 54"
+    ],
+    "Adds": [
+      "s000034.tpf.dcx|new3||tex|true|N:\\sfx\\tex\\s000034.tpf.dcx",
+      "s000033.x|new2|-|tex|false|N:\\sfx\\tex\\s000033.x",
+      "s000048.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\tex\\s000048.tpf"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s000034.tpf.dcx new3",
+      "100001 N:\\sfx\\tex\\s000048.tpf new1",
+      "300000 N:\\sfx\\hkx\\s00004.anibnd 19",
+      "300001 N:\\sfx\\hkx\\s00006.anibnd 1",
+      "300002 N:\\sfx\\hkx\\s00012.anibnd 95",
+      "300003 N:\\sfx\\hkx\\s00057.anibnd 54",
+      "300004 N:\\sfx\\tex\\s000033.x new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000036.ffx 69",
+      "1 N:\\sfx\\tex\\s0008.tpf 19",
+      "2 N:\\sfx\\tex\\s0046.tpf 32",
+      "3 N:\\sfx\\tex\\s0054.tpf 60",
+      "4 N:\\sfx\\model\\s0017.flver 56"
+    ],
+    "Adds": [
+      "s000010_a.flver|new3||model|false|N:\\sfx\\model\\s000010_a.flver",
+      "s000055.anibnd|new2||hkx|true|N:\\sfx\\hkx\\s000055.anibnd",
+      "s000026_N.flv|new1|else/where\\model\\s000001.flv|model|true|else/where\\model\\s000026_N.flv"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000036.ffx 69",
+      "1 N:\\sfx\\tex\\s0008.tpf 19",
+      "2 N:\\sfx\\tex\\s0046.tpf 32",
+      "3 N:\\sfx\\tex\\s0054.tpf 60",
+      "4 N:\\sfx\\model\\s0017.flver 56",
+      "5 N:\\sfx\\model\\s000010_a.flver new3",
+      "200000 else/where\\model\\s000026_N.flv new1",
+      "300000 N:\\sfx\\hkx\\s000055.anibnd new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 f0000024.ffx 90",
+      "1 f0000034.ffx 59",
+      "2 tex\\s0011.tpf 41",
+      "3 s0029.tpf 67",
+      "4 tex\\s0048.tpf 0",
+      "5 s0057.tpf 22"
+    ],
+    "Adds": [
+      "s000015_a.tpf.dcx|new2|else/where\\tex\\s000001.tpf.dcx|tex|false|s000015_a.tpf.dcx",
+      "odd.flver|new1|-|model|true|model\\odd.flver"
+    ],
+    "After": [
+      "0 f0000024.ffx 90",
+      "1 f0000034.ffx 59",
+      "2 tex\\s0011.tpf 41",
+      "3 s0029.tpf 67",
+      "4 tex\\s0048.tpf 0",
+      "5 s0057.tpf 22",
+      "6 s000015_a.tpf.dcx new2",
+      "200000 model\\odd.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 effect\\f00009.fxr 71",
+      "1 f00022.fxr 63",
+      "2 f00029.fxr 4",
+      "3 effect\\f00044.fxr 85"
+    ],
+    "Adds": [
+      "s715899.tpf|new1|-|tex|false|tex\\s715899.tpf"
+    ],
+    "After": [
+      "0 effect\\f00009.fxr 71",
+      "1 f00022.fxr 63",
+      "2 f00029.fxr 4",
+      "3 effect\\f00044.fxr 85",
+      "4 tex\\s715899.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "7 N:\\sfx\\any\\s000000.anibnd 50",
+      "23 N:\\sfx\\any\\x000016.tpf 85",
+      "60000 N:\\sfx\\any\\s000013.anibnd 74",
+      "430000 N:\\sfx\\any\\s000010 61"
+    ],
+    "Adds": [
+      "odd.anibnd|new1|else/where\\hkx\\s000001.anibnd|hkx|false|N:\\sfx\\any\\odd.anibnd"
+    ],
+    "After": [
+      "7 N:\\sfx\\any\\s000000.anibnd 50",
+      "23 N:\\sfx\\any\\x000016.tpf 85",
+      "60000 N:\\sfx\\any\\s000013.anibnd 74",
+      "60001 N:\\sfx\\any\\odd.anibnd new1",
+      "430000 N:\\sfx\\any\\s000010 61"
+    ]
+  },
+  {
+    "Files": [
+      "130000 N:\\sfx\\any\\s000001.anibnd 64"
+    ],
+    "Adds": [
+      "s000002.tpf|new3|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s000002.tpf",
+      "s000057_a.tpf.dcx|new2||tex|false|else/where\\tex\\s000057_a.tpf.dcx",
+      "s000012_a.tpf.dcx|new1||tex|false|else/where\\tex\\s000012_a.tpf.dcx"
+    ],
+    "After": [
+      "130000 N:\\sfx\\any\\s000001.anibnd 64",
+      "130001 else/where\\tex\\s000002.tpf new3",
+      "130002 else/where\\tex\\s000057_a.tpf.dcx new2",
+      "130003 else/where\\tex\\s000012_a.tpf.dcx new1"
+    ]
+  },
+  {
+    "Files": [
+      "170 N:\\sfx\\tex\\s000160.tpf 81",
+      "410 N:\\sfx\\tex\\s000160_n.tpf 92"
+    ],
+    "Adds": [
+      "s000012_n.tpf|new1||tex|false|N:\\sfx\\tex\\s000012_n.tpf"
+    ],
+    "After": [
+      "170 N:\\sfx\\tex\\s000160.tpf 81",
+      "262 N:\\sfx\\tex\\s000012_n.tpf new1",
+      "410 N:\\sfx\\tex\\s000160_n.tpf 92"
+    ]
+  },
+  {
+    "Files": [
+      "350 s000340.tpf 28",
+      "500 tex\\s000490.tpf 37",
+      "580 tex\\s000570.tpf 72",
+      "590 s000580.tpf 66",
+      "820 s000570_n.tpf 10",
+      "1590 s000340.flv 99",
+      "1740 model\\s000490.flv 9",
+      "1830 model\\s000580.flv 4"
+    ],
+    "Adds": [
+      "s000049.tpf|new1|-|tex|false|s000049.tpf"
+    ],
+    "After": [
+      "59 s000049.tpf new1",
+      "350 s000340.tpf 28",
+      "500 tex\\s000490.tpf 37",
+      "580 tex\\s000570.tpf 72",
+      "590 s000580.tpf 66",
+      "820 s000570_n.tpf 10",
+      "1590 s000340.flv 99",
+      "1740 model\\s000490.flv 9",
+      "1830 model\\s000580.flv 4"
+    ]
+  },
+  {
+    "Files": [
+      "560 N:\\sfx\\tex\\s000550.tpf 62",
+      "800 N:\\sfx\\tex\\s000550_n.tpf 83"
+    ],
+    "Adds": [
+      "s000041_N.x|new2|-|tex|false|N:\\sfx\\tex\\s000041_N.x",
+      "s000014_n.flver|new1|-|model|true|N:\\sfx\\model\\s000014_n.flver"
+    ],
+    "After": [
+      "560 N:\\sfx\\tex\\s000550.tpf 62",
+      "800 N:\\sfx\\tex\\s000550_n.tpf 83",
+      "801 N:\\sfx\\tex\\s000041_N.x new2",
+      "200000 N:\\sfx\\model\\s000014_n.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00014_a.tpf 11",
+      "100001 N:\\sfx\\tex\\s00028_a.tpf 43",
+      "100002 N:\\sfx\\tex\\s00037_a.tpf 11",
+      "100003 N:\\sfx\\tex\\s00048_a.tpf 48",
+      "200000 N:\\sfx\\model\\s00014.flver 22",
+      "200001 N:\\sfx\\model\\s00036.flver 35",
+      "200002 N:\\sfx\\model\\s00049.flver 26",
+      "300000 N:\\sfx\\hkx\\s00005.anibnd 96",
+      "300001 N:\\sfx\\hkx\\s00050.anibnd 97",
+      "300002 N:\\sfx\\hkx\\s00056.anibnd 97",
+      "400000 N:\\sfx\\list\\f00057.ffxreslist 73"
+    ],
+    "Adds": [
+      "s000043_a.anibnd|new2|-|hkx|false|N:\\sfx\\hkx\\s000043_a.anibnd",
+      "s000046_N.x|new1||tex|false|N:\\sfx\\tex\\s000046_N.x"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00014_a.tpf 11",
+      "100001 N:\\sfx\\tex\\s00028_a.tpf 43",
+      "100002 N:\\sfx\\tex\\s00037_a.tpf 11",
+      "100003 N:\\sfx\\tex\\s00048_a.tpf 48",
+      "200000 N:\\sfx\\model\\s00014.flver 22",
+      "200001 N:\\sfx\\model\\s00036.flver 35",
+      "200002 N:\\sfx\\model\\s00049.flver 26",
+      "300000 N:\\sfx\\hkx\\s00005.anibnd 96",
+      "300001 N:\\sfx\\hkx\\s00050.anibnd 97",
+      "300002 N:\\sfx\\hkx\\s00056.anibnd 97",
+      "300003 N:\\sfx\\hkx\\s000043_a.anibnd new2",
+      "400000 N:\\sfx\\list\\f00057.ffxreslist 73",
+      "400001 N:\\sfx\\tex\\s000046_N.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00037.fxr 15",
+      "1 N:\\sfx\\effect\\f00055.fxr 78",
+      "2 N:\\sfx\\effect\\f00059.fxr 0",
+      "100000 N:\\sfx\\tex\\s00007_a.tpf 23",
+      "100001 N:\\sfx\\tex\\s00015_a.tpf 16",
+      "100002 N:\\sfx\\tex\\s00030_a.tpf 74",
+      "200000 N:\\sfx\\model\\s00006.flver 27",
+      "200001 N:\\sfx\\model\\s00032.flver 80",
+      "200002 N:\\sfx\\model\\s00034.flver 38",
+      "200003 N:\\sfx\\model\\s00051.flver 17",
+      "400000 N:\\sfx\\list\\f00004.ffxreslist 52",
+      "400001 N:\\sfx\\list\\f00012.ffxreslist 30",
+      "400002 N:\\sfx\\list\\f00029.ffxreslist 34",
+      "400003 N:\\sfx\\list\\f00042.ffxreslist 11"
+    ],
+    "Adds": [
+      "s000034_N.x|new2|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s000034_N.x",
+      "s1938236.anibnd|new1||hkx|true|N:\\sfx\\hkx\\s1938236.anibnd"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00037.fxr 15",
+      "1 N:\\sfx\\effect\\f00055.fxr 78",
+      "2 N:\\sfx\\effect\\f00059.fxr 0",
+      "100000 N:\\sfx\\tex\\s00007_a.tpf 23",
+      "100001 N:\\sfx\\tex\\s00015_a.tpf 16",
+      "100002 N:\\sfx\\tex\\s00030_a.tpf 74",
+      "200000 N:\\sfx\\model\\s00006.flver 27",
+      "200001 N:\\sfx\\model\\s00032.flver 80",
+      "200002 N:\\sfx\\model\\s00034.flver 38",
+      "200003 N:\\sfx\\model\\s00051.flver 17",
+      "300000 N:\\sfx\\hkx\\s1938236.anibnd new1",
+      "400000 N:\\sfx\\list\\f00004.ffxreslist 52",
+      "400001 N:\\sfx\\list\\f00012.ffxreslist 30",
+      "400002 N:\\sfx\\list\\f00029.ffxreslist 34",
+      "400003 N:\\sfx\\list\\f00042.ffxreslist 11",
+      "400004 else/where\\tex\\s000034_N.x new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00048.fxr 53",
+      "400000 N:\\sfx\\list\\f00000.ffxreslist 59",
+      "400001 N:\\sfx\\list\\f00033.ffxreslist 92"
+    ],
+    "Adds": [
+      "s000018_a.tpf|new3|-|tex|false|N:\\sfx\\tex\\s000018_a.tpf",
+      "s000051_n.flv|new2|-|model|false|N:\\sfx\\model\\s000051_n.flv",
+      "odd.tpf|new1||tex|false|N:\\sfx\\tex\\odd.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00048.fxr 53",
+      "100000 N:\\sfx\\tex\\s000018_a.tpf new3",
+      "100001 N:\\sfx\\tex\\odd.tpf new1",
+      "200000 N:\\sfx\\model\\s000051_n.flv new2",
+      "400000 N:\\sfx\\list\\f00000.ffxreslist 59",
+      "400001 N:\\sfx\\list\\f00033.ffxreslist 92"
+    ]
+  },
+  {
+    "Files": [
+      "80 N:/sfx/tex/s000070.tpf 95",
+      "300 N:/sfx/tex/s000290.tpf 53",
+      "380 N:/sfx/tex/s000370.tpf 85",
+      "410 N:/sfx/tex/s000400.tpf 24",
+      "510 N:/sfx/tex/s000500.tpf 52",
+      "620 N:/sfx/tex/s000370_n.tpf 63",
+      "650 N:/sfx/tex/s000400_n.tpf 97",
+      "1320 N:/sfx/model/s000070.flv 73",
+      "1540 N:/sfx/model/s000290.flv 88",
+      "1620 N:/sfx/model/s000370.flv 96",
+      "1650 N:/sfx/model/s000400.flv 26"
+    ],
+    "Adds": [
+      "s000048.flv|new3|-|model|true|N:/sfx/model/s000048.flv",
+      "s000036_a.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|N:/sfx/tex/s000036_a.tpf",
+      "s000003.x|new1||tex|false|N:/sfx/tex/s000003.x"
+    ],
+    "After": [
+      "80 N:/sfx/tex/s000070.tpf 95",
+      "300 N:/sfx/tex/s000290.tpf 53",
+      "380 N:/sfx/tex/s000370.tpf 85",
+      "410 N:/sfx/tex/s000400.tpf 24",
+      "510 N:/sfx/tex/s000500.tpf 52",
+      "620 N:/sfx/tex/s000370_n.tpf 63",
+      "650 N:/sfx/tex/s000400_n.tpf 97",
+      "651 N:/sfx/tex/s000036_a.tpf new2",
+      "1298 N:/sfx/model/s000048.flv new3",
+      "1320 N:/sfx/model/s000070.flv 73",
+      "1540 N:/sfx/model/s000290.flv 88",
+      "1620 N:/sfx/model/s000370.flv 96",
+      "1650 N:/sfx/model/s000400.flv 26",
+      "1651 N:/sfx/tex/s000003.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000037.ffx 35",
+      "1 N:\\sfx\\effect\\f0000041.ffx 75",
+      "2 N:\\sfx\\effect\\f0000048.ffx 72",
+      "3 N:\\sfx\\model\\s0003.flver 25",
+      "4 N:\\sfx\\model\\s0018.flver 25",
+      "5 N:\\sfx\\model\\s0058.flver 68"
+    ],
+    "Adds": [
+      "s110772.tpf|new3|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s110772.tpf",
+      "s000016.flv|new2|else/where\\model\\s000001.flv|model|false|else/where\\model\\s000016.flv",
+      "s1987930.tpf|new1|else/where\\tex\\s000001.tpf|tex|true|else/where\\tex\\s1987930.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000037.ffx 35",
+      "1 N:\\sfx\\effect\\f0000041.ffx 75",
+      "2 N:\\sfx\\effect\\f0000048.ffx 72",
+      "3 N:\\sfx\\model\\s0003.flver 25",
+      "4 N:\\sfx\\model\\s0018.flver 25",
+      "5 N:\\sfx\\model\\s0058.flver 68",
+      "6 else/where\\tex\\s110772.tpf new3",
+      "7 else/where\\tex\\s1987930.tpf new1",
+      "8 else/where\\model\\s000016.flv new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00007.fxr 79",
+      "1 N:\\sfx\\effect\\f00046.fxr 68",
+      "2 N:\\sfx\\effect\\f00055.fxr 49",
+      "3 N:\\sfx\\effect\\f00058.fxr 43",
+      "100000 N:\\sfx\\tex\\s00017_a.tpf 6",
+      "300000 N:\\sfx\\hkx\\s00025.anibnd 54",
+      "300001 N:\\sfx\\hkx\\s00042.anibnd 97",
+      "300002 N:\\sfx\\hkx\\s00048.anibnd 40"
+    ],
+    "Adds": [
+      "s000016_n.x|new1||tex|false|N:\\sfx\\tex\\s000016_n.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00007.fxr 79",
+      "1 N:\\sfx\\effect\\f00046.fxr 68",
+      "2 N:\\sfx\\effect\\f00055.fxr 49",
+      "3 N:\\sfx\\effect\\f00058.fxr 43",
+      "100000 N:\\sfx\\tex\\s00017_a.tpf 6",
+      "300000 N:\\sfx\\hkx\\s00025.anibnd 54",
+      "300001 N:\\sfx\\hkx\\s00042.anibnd 97",
+      "300002 N:\\sfx\\hkx\\s00048.anibnd 40",
+      "300003 N:\\sfx\\tex\\s000016_n.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000004.ffx 61",
+      "1 N:\\sfx\\effect\\f0000042.ffx 94",
+      "2 N:\\sfx\\tex\\s0037.tpf 37",
+      "3 N:\\sfx\\model\\s0012.flver 21",
+      "4 N:\\sfx\\model\\s0050.flver 71"
+    ],
+    "Adds": [
+      "s000025.x|new3||tex|false|N:\\sfx\\tex\\s000025.x",
+      "s000003_n.tpf.dcx|new2||tex|false|N:\\sfx\\tex\\s000003_n.tpf.dcx",
+      "odd.anibnd|new1|-|hkx|true|N:\\sfx\\hkx\\odd.anibnd"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000004.ffx 61",
+      "1 N:\\sfx\\effect\\f0000042.ffx 94",
+      "2 N:\\sfx\\tex\\s0037.tpf 37",
+      "3 N:\\sfx\\tex\\s000003_n.tpf.dcx new2",
+      "4 N:\\sfx\\model\\s0012.flver 21",
+      "5 N:\\sfx\\model\\s0050.flver 71",
+      "6 N:\\sfx\\tex\\s000025.x new3",
+      "300000 N:\\sfx\\hkx\\odd.anibnd new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s1660301.x|new3||tex|true|tex\\s1660301.x",
+      "s071759_a.tpf.dcx|new2|-|tex|false|tex\\s071759_a.tpf.dcx",
+      "s2535788.flver|new1|-|model|false|model\\s2535788.flver"
+    ],
+    "After": [
+      "0 tex\\s1660301.x new3",
+      "1 tex\\s071759_a.tpf.dcx new2",
+      "2 model\\s2535788.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000041.ffx 94",
+      "1 N:\\sfx\\effect\\f0000046.ffx 11",
+      "2 N:\\sfx\\tex\\s0016.tpf 29",
+      "3 N:\\sfx\\tex\\s0036.tpf 97",
+      "4 N:\\sfx\\model\\s0035.flver 84"
+    ],
+    "Adds": [
+      "s000025.anibnd|new1|-|hkx|false|N:\\sfx\\hkx\\s000025.anibnd"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000041.ffx 94",
+      "1 N:\\sfx\\effect\\f0000046.ffx 11",
+      "2 N:\\sfx\\tex\\s0016.tpf 29",
+      "3 N:\\sfx\\tex\\s0036.tpf 97",
+      "4 N:\\sfx\\model\\s0035.flver 84",
+      "5 N:\\sfx\\hkx\\s000025.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000004.ffx 62",
+      "1 N:\\sfx\\effect\\f0000040.ffx 61",
+      "2 N:\\sfx\\effect\\f0000049.ffx 46",
+      "3 N:\\sfx\\tex\\s0020.tpf 4",
+      "4 N:\\sfx\\tex\\s0049.tpf 53",
+      "5 N:\\sfx\\model\\s0054.flver 80"
+    ],
+    "Adds": [
+      "s000044_n.anibnd|new2|-|hkx|false|N:\\sfx\\hkx\\s000044_n.anibnd",
+      "s000041_n.x|new1|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s000041_n.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000004.ffx 62",
+      "1 N:\\sfx\\effect\\f0000040.ffx 61",
+      "2 N:\\sfx\\effect\\f0000049.ffx 46",
+      "3 N:\\sfx\\tex\\s0020.tpf 4",
+      "4 N:\\sfx\\tex\\s0049.tpf 53",
+      "5 N:\\sfx\\model\\s0054.flver 80",
+      "6 N:\\sfx\\hkx\\s000044_n.anibnd new2",
+      "7 else/where\\tex\\s000041_n.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000033.ffx 11",
+      "1 N:\\sfx\\tex\\s0056.tpf 77",
+      "2 N:\\sfx\\model\\s0009.flver 97"
+    ],
+    "Adds": [
+      "s1378668.tpf|new1|-|tex|false|N:\\sfx\\tex\\s1378668.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000033.ffx 11",
+      "1 N:\\sfx\\tex\\s0056.tpf 77",
+      "2 N:\\sfx\\tex\\s1378668.tpf new1",
+      "3 N:\\sfx\\model\\s0009.flver 97"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00004.fxr 49",
+      "1 N:\\sfx\\effect\\f00008.fxr 12",
+      "2 N:\\sfx\\effect\\f00017.fxr 88",
+      "3 N:\\sfx\\effect\\f00051.fxr 69",
+      "100000 N:\\sfx\\tex\\s00015_a.tpf 97",
+      "100001 N:\\sfx\\tex\\s00022_a.tpf 59",
+      "100002 N:\\sfx\\tex\\s00034_a.tpf 47",
+      "300000 N:\\sfx\\hkx\\s00021.anibnd 5",
+      "300001 N:\\sfx\\hkx\\s00031.anibnd 77",
+      "400000 N:\\sfx\\list\\f00033.ffxreslist 34",
+      "400001 N:\\sfx\\list\\f00039.ffxreslist 75"
+    ],
+    "Adds": [
+      "s000029_a.tpf.dcx|new2|-|tex|false|N:\\sfx\\tex\\s000029_a.tpf.dcx",
+      "s2023344.x|new1|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s2023344.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00004.fxr 49",
+      "1 N:\\sfx\\effect\\f00008.fxr 12",
+      "2 N:\\sfx\\effect\\f00017.fxr 88",
+      "3 N:\\sfx\\effect\\f00051.fxr 69",
+      "100000 N:\\sfx\\tex\\s00015_a.tpf 97",
+      "100001 N:\\sfx\\tex\\s00022_a.tpf 59",
+      "100002 N:\\sfx\\tex\\s00034_a.tpf 47",
+      "100003 N:\\sfx\\tex\\s000029_a.tpf.dcx new2",
+      "300000 N:\\sfx\\hkx\\s00021.anibnd 5",
+      "300001 N:\\sfx\\hkx\\s00031.anibnd 77",
+      "400000 N:\\sfx\\list\\f00033.ffxreslist 34",
+      "400001 N:\\sfx\\list\\f00039.ffxreslist 75",
+      "400002 else/where\\tex\\s2023344.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:/sfx/tex/s00040_a.tpf 3",
+      "300000 N:/sfx/hkx/s00048.anibnd 30",
+      "400000 N:/sfx/list/f00027.ffxreslist 94",
+      "400001 N:/sfx/list/f00032.ffxreslist 95",
+      "400002 N:/sfx/list/f00056.ffxreslist 29"
+    ],
+    "Adds": [
+      "s000056_N.tpf|new3||tex|false|N:/sfx/tex/s000056_N.tpf",
+      "s000027.tpf|new2||tex|false|N:/sfx/tex/s000027.tpf",
+      "s000034_N.tpf.dcx|new1|-|tex|true|N:/sfx/tex/s000034_N.tpf.dcx"
+    ],
+    "After": [
+      "100000 N:/sfx/tex/s00040_a.tpf 3",
+      "100001 N:/sfx/tex/s000056_N.tpf new3",
+      "100002 N:/sfx/tex/s000027.tpf new2",
+      "100003 N:/sfx/tex/s000034_N.tpf.dcx new1",
+      "300000 N:/sfx/hkx/s00048.anibnd 30",
+      "400000 N:/sfx/list/f00027.ffxreslist 94",
+      "400001 N:/sfx/list/f00032.ffxreslist 95",
+      "400002 N:/sfx/list/f00056.ffxreslist 29"
+    ]
+  },
+  {
+    "Files": [
+      "13 N:\\sfx\\any\\s000031.flv 33",
+      "28 N:\\sfx\\any\\s000032 80",
+      "2 N:\\sfx\\any\\s000008.TPF 53",
+      "3 N:\\sfx\\any\\x000032.tpf 17"
+    ],
+    "Adds": [
+      "s000034_n.tpf|new3|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\any\\s000034_n.tpf",
+      "s000038.flver|new2|-|model|true|N:\\sfx\\model\\s000038.flver",
+      "s000057_N.x|new1||tex|false|N:\\sfx\\tex\\s000057_N.x"
+    ],
+    "After": [
+      "13 N:\\sfx\\any\\s000031.flv 33",
+      "28 N:\\sfx\\any\\s000032 80",
+      "2 N:\\sfx\\any\\s000008.TPF 53",
+      "3 N:\\sfx\\any\\x000032.tpf 17",
+      "4 N:\\sfx\\any\\s000034_n.tpf new3",
+      "200000 N:\\sfx\\model\\s000038.flver new2",
+      "200001 N:\\sfx\\tex\\s000057_N.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "440 N:\\sfx\\tex\\s000430.tpf 31",
+      "680 N:\\sfx\\tex\\s000430_n.tpf 73"
+    ],
+    "Adds": [
+      "s000038_n.anibnd|new2|-|hkx|false|N:\\sfx\\hkx\\s000038_n.anibnd",
+      "s000014.flver|new1||model|false|N:\\sfx\\model\\s000014.flver"
+    ],
+    "After": [
+      "440 N:\\sfx\\tex\\s000430.tpf 31",
+      "680 N:\\sfx\\tex\\s000430_n.tpf 73",
+      "681 N:\\sfx\\hkx\\s000038_n.anibnd new2",
+      "682 N:\\sfx\\model\\s000014.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "90 N:\\sfx\\tex\\s000080.tpf 94",
+      "330 N:\\sfx\\tex\\s000080_n.tpf 11"
+    ],
+    "Adds": [
+      "s2375474.tpf.dcx|new3||tex|false|N:\\sfx\\tex\\s2375474.tpf.dcx",
+      "s000041_n.anibnd|new2|-|hkx|false|N:\\sfx\\hkx\\s000041_n.anibnd",
+      "s000055.x|new1|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s000055.x"
+    ],
+    "After": [
+      "90 N:\\sfx\\tex\\s000080.tpf 94",
+      "330 N:\\sfx\\tex\\s000080_n.tpf 11",
+      "2375484 N:\\sfx\\tex\\s2375474.tpf.dcx new3",
+      "2375485 N:\\sfx\\hkx\\s000041_n.anibnd new2",
+      "2375486 else/where\\tex\\s000055.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "70 s000060.tpf 53",
+      "180 s000170.tpf 49",
+      "360 tex\\s000350.tpf 69",
+      "470 s000460.tpf 97",
+      "1600 s000350.flv 39"
+    ],
+    "Adds": [
+      "s586740_a.anibnd|new2||hkx|false|hkx\\s586740_a.anibnd",
+      "s000038_n.flv|new1|-|model|true|s000038_n.flv"
+    ],
+    "After": [
+      "70 s000060.tpf 53",
+      "180 s000170.tpf 49",
+      "360 tex\\s000350.tpf 69",
+      "470 s000460.tpf 97",
+      "1600 s000350.flv 39",
+      "1601 s000038_n.flv new1",
+      "1602 hkx\\s586740_a.anibnd new2"
+    ]
+  },
+  {
+    "Files": [
+      "9 N:\\sfx\\any\\x000004.flv 77",
+      "31 N:\\sfx\\any\\s000016 2",
+      "450000 N:\\sfx\\any\\s000005.anibnd 9",
+      "34 N:\\sfx\\any\\x000058.anibnd 90"
+    ],
+    "Adds": [
+      "s000038.tpf|new1|else/where\\tex\\s000001.tpf|tex|true|else/where\\tex\\s000038.tpf"
+    ],
+    "After": [
+      "9 N:\\sfx\\any\\x000004.flv 77",
+      "31 N:\\sfx\\any\\s000016 2",
+      "100000 else/where\\tex\\s000038.tpf new1",
+      "450000 N:\\sfx\\any\\s000005.anibnd 9",
+      "34 N:\\sfx\\any\\x000058.anibnd 90"
+    ]
+  },
+  {
+    "Files": [
+      "16 N:\\sfx\\any\\s000049.tpf 78",
+      "19 N:\\sfx\\any\\s000037.TPF 13",
+      "20000 N:\\sfx\\any\\s000018.anibnd 11",
+      "330000 N:\\sfx\\any\\x000015 84",
+      "6 N:\\sfx\\any\\s000028.anibnd 70"
+    ],
+    "Adds": [
+      "s000017_N.flver|new3|-|model|false|N:\\sfx\\model\\s000017_N.flver",
+      "s000018.anibnd|new2|else/where\\hkx\\s000001.anibnd|hkx|false|N:\\sfx\\any\\s000018.anibnd",
+      "s000012.x|new1|else/where\\tex\\s000001.x|tex|true|else/where\\tex\\s000012.x"
+    ],
+    "After": [
+      "16 N:\\sfx\\any\\s000049.tpf 78",
+      "19 N:\\sfx\\any\\s000037.TPF 13",
+      "20000 N:\\sfx\\any\\s000018.anibnd new2",
+      "330000 N:\\sfx\\any\\x000015 84",
+      "6 N:\\sfx\\any\\s000028.anibnd 70",
+      "330001 N:\\sfx\\model\\s000017_N.flver new3",
+      "330002 else/where\\tex\\s000012.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "300000 N:\\sfx\\hkx\\s00010.anibnd 7",
+      "300001 N:\\sfx\\hkx\\s00048.anibnd 88",
+      "300002 N:\\sfx\\hkx\\s00054.anibnd 73",
+      "400000 N:\\sfx\\list\\f00010.ffxreslist 74",
+      "400001 N:\\sfx\\list\\f00028.ffxreslist 51",
+      "400002 N:\\sfx\\list\\f00029.ffxreslist 36"
+    ],
+    "Adds": [
+      "s000008_a.tpf|new2|-|tex|false|N:\\sfx\\tex\\s000008_a.tpf",
+      "s000020.tpf|new1||tex|false|N:\\sfx\\tex\\s000020.tpf"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s000008_a.tpf new2",
+      "100001 N:\\sfx\\tex\\s000020.tpf new1",
+      "300000 N:\\sfx\\hkx\\s00010.anibnd 7",
+      "300001 N:\\sfx\\hkx\\s00048.anibnd 88",
+      "300002 N:\\sfx\\hkx\\s00054.anibnd 73",
+      "400000 N:\\sfx\\list\\f00010.ffxreslist 74",
+      "400001 N:\\sfx\\list\\f00028.ffxreslist 51",
+      "400002 N:\\sfx\\list\\f00029.ffxreslist 36"
+    ]
+  },
+  {
+    "Files": [
+      "500 N:\\sfx\\tex\\s000490.tpf 14",
+      "1740 N:\\sfx\\model\\s000490.flv 3"
+    ],
+    "Adds": [
+      "s2050956.anibnd|new3|-|hkx|false|N:\\sfx\\hkx\\s2050956.anibnd",
+      "s000010_N.x|new2||tex|true|N:\\sfx\\tex\\s000010_N.x",
+      "s1784813_n.flver|new1||model|true|N:\\sfx\\model\\s1784813_n.flver"
+    ],
+    "After": [
+      "500 N:\\sfx\\tex\\s000490.tpf 14",
+      "1740 N:\\sfx\\model\\s000490.flv 3",
+      "1741 N:\\sfx\\hkx\\s2050956.anibnd new3",
+      "1742 N:\\sfx\\tex\\s000010_N.x new2",
+      "200000 N:\\sfx\\model\\s1784813_n.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "390000 any\\s000040.flv 38",
+      "5 s000055.TPF 30",
+      "9 any\\s000059.anibnd 74",
+      "44 x000014.anibnd 2"
+    ],
+    "Adds": [
+      "s000038_a.flver|new1|else/where\\model\\s000001.flver|model|false|else/where\\model\\s000038_a.flver"
+    ],
+    "After": [
+      "390000 any\\s000040.flv 38",
+      "5 s000055.TPF 30",
+      "9 any\\s000059.anibnd 74",
+      "44 x000014.anibnd 2",
+      "390001 else/where\\model\\s000038_a.flver new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000014.flver|new2|else/where\\model\\s000001.flver|model|false|else/where\\model\\s000014.flver",
+      "s1182800_n.flv|new1|-|model|true|else/where\\model\\s1182800_n.flv"
+    ],
+    "After": [
+      "0 else/where\\model\\s000014.flver new2",
+      "200000 else/where\\model\\s1182800_n.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00021.fxr 20",
+      "1 N:\\sfx\\effect\\f00032.fxr 2",
+      "2 N:\\sfx\\effect\\f00055.fxr 38",
+      "100000 N:\\sfx\\tex\\s00011_a.tpf 29",
+      "100001 N:\\sfx\\tex\\s00044_a.tpf 91",
+      "300000 N:\\sfx\\hkx\\s00054.anibnd 63"
+    ],
+    "Adds": [
+      "s636905_a.flver|new3||model|true|N:\\sfx\\model\\s636905_a.flver",
+      "s1340957_a.anibnd|new2||hkx|false|N:\\sfx\\hkx\\s1340957_a.anibnd",
+      "s000028.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\tex\\s000028.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00021.fxr 20",
+      "1 N:\\sfx\\effect\\f00032.fxr 2",
+      "2 N:\\sfx\\effect\\f00055.fxr 38",
+      "100000 N:\\sfx\\tex\\s00011_a.tpf 29",
+      "100001 N:\\sfx\\tex\\s00044_a.tpf 91",
+      "100002 N:\\sfx\\tex\\s000028.tpf new1",
+      "200000 N:\\sfx\\model\\s636905_a.flver new3",
+      "300000 N:\\sfx\\hkx\\s00054.anibnd 63",
+      "300001 N:\\sfx\\hkx\\s1340957_a.anibnd new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/model/s0033.flver 98",
+      "1 N:/sfx/model/s0044.flver 13"
+    ],
+    "Adds": [
+      "s1678775.tpf|new1|else/where\\tex\\s000001.tpf|tex|true|else/where\\tex\\s1678775.tpf"
+    ],
+    "After": [
+      "0 N:/sfx/model/s0033.flver 98",
+      "1 N:/sfx/model/s0044.flver 13",
+      "100000 else/where\\tex\\s1678775.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000044.ffx 66",
+      "1 N:\\sfx\\model\\s0022.flver 20",
+      "2 N:\\sfx\\model\\s0036.flver 4"
+    ],
+    "Adds": [
+      "s000043.tpf|new1|-|tex|false|N:\\sfx\\tex\\s000043.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000044.ffx 66",
+      "1 N:\\sfx\\model\\s0022.flver 20",
+      "2 N:\\sfx\\model\\s0036.flver 4",
+      "3 N:\\sfx\\tex\\s000043.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00022.fxr 57",
+      "1 N:\\sfx\\effect\\f00031.fxr 12",
+      "200000 N:\\sfx\\model\\s00034.flver 75",
+      "300000 N:\\sfx\\hkx\\s00029.anibnd 25",
+      "300001 N:\\sfx\\hkx\\s00037.anibnd 11",
+      "400000 N:\\sfx\\list\\f00007.ffxreslist 53",
+      "400001 N:\\sfx\\list\\f00053.ffxreslist 94"
+    ],
+    "Adds": [
+      "s000021.flv|new1||model|false|N:\\sfx\\model\\s000021.flv"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00022.fxr 57",
+      "1 N:\\sfx\\effect\\f00031.fxr 12",
+      "200000 N:\\sfx\\model\\s00034.flver 75",
+      "300000 N:\\sfx\\hkx\\s00029.anibnd 25",
+      "300001 N:\\sfx\\hkx\\s00037.anibnd 11",
+      "400000 N:\\sfx\\list\\f00007.ffxreslist 53",
+      "400001 N:\\sfx\\list\\f00053.ffxreslist 94",
+      "400002 N:\\sfx\\model\\s000021.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "200000 N:\\sfx\\model\\s00003.flver 47",
+      "200001 N:\\sfx\\model\\s00028.flver 24",
+      "200002 N:\\sfx\\model\\s00042.flver 83",
+      "200003 N:\\sfx\\model\\s00050.flver 17",
+      "300000 N:\\sfx\\hkx\\s00006.anibnd 13",
+      "300001 N:\\sfx\\hkx\\s00058.anibnd 18"
+    ],
+    "Adds": [
+      "s000030.flv|new2||model|true|N:\\sfx\\model\\s000030.flv",
+      "s000029_N.anibnd|new1|-|hkx|false|N:\\sfx\\hkx\\s000029_N.anibnd"
+    ],
+    "After": [
+      "200000 N:\\sfx\\model\\s00003.flver 47",
+      "200001 N:\\sfx\\model\\s00028.flver 24",
+      "200002 N:\\sfx\\model\\s00042.flver 83",
+      "200003 N:\\sfx\\model\\s00050.flver 17",
+      "300000 N:\\sfx\\hkx\\s00006.anibnd 13",
+      "300001 N:\\sfx\\hkx\\s00058.anibnd 18",
+      "300002 N:\\sfx\\hkx\\s000029_N.anibnd new1",
+      "300003 N:\\sfx\\model\\s000030.flv new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 effect\\f0000001.ffx 20",
+      "1 f0000004.ffx 78",
+      "2 model\\s0028.flver 80",
+      "3 model\\s0053.flver 29"
+    ],
+    "Adds": [
+      "s000004.flver|new2||model|false|model\\s000004.flver",
+      "s000055_N.flv|new1||model|true|model\\s000055_N.flv"
+    ],
+    "After": [
+      "0 effect\\f0000001.ffx 20",
+      "1 f0000004.ffx 78",
+      "2 model\\s0028.flver 80",
+      "3 model\\s0053.flver 29",
+      "4 model\\s000004.flver new2",
+      "200000 model\\s000055_N.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "270000 N:/sfx/any/s000024.tpf 4",
+      "25 N:/sfx/any/x000059.anibnd 58",
+      "35 N:/sfx/any/s000026.flv 52",
+      "50000 N:/sfx/any/s000049.flv 23"
+    ],
+    "Adds": [
+      "s000037.x|new1|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s000037.x"
+    ],
+    "After": [
+      "270000 N:/sfx/any/s000024.tpf 4",
+      "25 N:/sfx/any/x000059.anibnd 58",
+      "35 N:/sfx/any/s000026.flv 52",
+      "50000 N:/sfx/any/s000049.flv 23",
+      "270001 else/where\\tex\\s000037.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 tex\\s0027.tpf 64",
+      "1 model\\s0007.flver 0",
+      "2 s0018.flver 97",
+      "3 s0027.flver 44"
+    ],
+    "Adds": [
+      "s000047_a.anibnd|new3||hkx|true|hkx\\s000047_a.anibnd",
+      "s2331462_N.flv|new2||model|false|model\\s2331462_N.flv",
+      "s000018_N.anibnd|new1|-|hkx|false|hkx\\s000018_N.anibnd"
+    ],
+    "After": [
+      "0 tex\\s0027.tpf 64",
+      "1 model\\s0007.flver 0",
+      "2 s0018.flver 97",
+      "3 s0027.flver 44",
+      "200000 model\\s2331462_N.flv new2",
+      "300000 hkx\\s000047_a.anibnd new3",
+      "300001 hkx\\s000018_N.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "4 N:\\sfx\\any\\x000055.anibnd 62"
+    ],
+    "Adds": [
+      "s000013_n.tpf|new3||tex|false|N:\\sfx\\tex\\s000013_n.tpf",
+      "s781700.flv|new2||model|true|N:\\sfx\\model\\s781700.flv",
+      "odd.flv|new1|-|model|false|N:\\sfx\\model\\odd.flv"
+    ],
+    "After": [
+      "4 N:\\sfx\\any\\x000055.anibnd 62",
+      "5 N:\\sfx\\tex\\s000013_n.tpf new3",
+      "200000 N:\\sfx\\model\\s781700.flv new2",
+      "200001 N:\\sfx\\model\\odd.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "40 N:/sfx/tex/s000030.tpf 0",
+      "90 N:/sfx/tex/s000080.tpf 40",
+      "230 N:/sfx/tex/s000220.tpf 72",
+      "280 N:/sfx/tex/s000030_n.tpf 79",
+      "390 N:/sfx/tex/s000380.tpf 91",
+      "460 N:/sfx/tex/s000450.tpf 29",
+      "630 N:/sfx/tex/s000380_n.tpf 61",
+      "700 N:/sfx/tex/s000450_n.tpf 90",
+      "1330 N:/sfx/model/s000080.flv 95",
+      "1470 N:/sfx/model/s000220.flv 63",
+      "1630 N:/sfx/model/s000380.flv 4"
+    ],
+    "Adds": [
+      "s000014_N.tpf|new1||tex|false|N:/sfx/tex/s000014_N.tpf"
+    ],
+    "After": [
+      "40 N:/sfx/tex/s000030.tpf 0",
+      "90 N:/sfx/tex/s000080.tpf 40",
+      "230 N:/sfx/tex/s000220.tpf 72",
+      "264 N:/sfx/tex/s000014_N.tpf new1",
+      "280 N:/sfx/tex/s000030_n.tpf 79",
+      "390 N:/sfx/tex/s000380.tpf 91",
+      "460 N:/sfx/tex/s000450.tpf 29",
+      "630 N:/sfx/tex/s000380_n.tpf 61",
+      "700 N:/sfx/tex/s000450_n.tpf 90",
+      "1330 N:/sfx/model/s000080.flv 95",
+      "1470 N:/sfx/model/s000220.flv 63",
+      "1630 N:/sfx/model/s000380.flv 4"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000006.tpf|new1|-|tex|true|tex\\s000006.tpf"
+    ],
+    "After": [
+      "100000 tex\\s000006.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00000.fxr 34",
+      "1 N:\\sfx\\effect\\f00033.fxr 28",
+      "100000 N:\\sfx\\tex\\s00022_a.tpf 58"
+    ],
+    "Adds": [
+      "s622278.tpf.dcx|new3|-|tex|false|N:\\sfx\\tex\\s622278.tpf.dcx",
+      "s730263.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\tex\\s730263.tpf",
+      "s000022_n.x|new1|-|tex|true|N:\\sfx\\tex\\s000022_n.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00000.fxr 34",
+      "1 N:\\sfx\\effect\\f00033.fxr 28",
+      "100000 N:\\sfx\\tex\\s00022_a.tpf 58",
+      "100001 N:\\sfx\\tex\\s622278.tpf.dcx new3",
+      "100002 N:\\sfx\\tex\\s730263.tpf new2",
+      "100003 N:\\sfx\\tex\\s000022_n.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00019.fxr 63",
+      "1 N:\\sfx\\effect\\f00039.fxr 52",
+      "2 N:\\sfx\\effect\\f00043.fxr 9",
+      "200000 N:\\sfx\\model\\s00007.flver 22",
+      "200001 N:\\sfx\\model\\s00018.flver 15",
+      "200002 N:\\sfx\\model\\s00042.flver 45"
+    ],
+    "Adds": [
+      "s000042.flv|new3|else/where\\model\\s000001.flv|model|false|else/where\\model\\s000042.flv",
+      "s000027_a.anibnd|new2|else/where\\hkx\\s000001.anibnd|hkx|false|else/where\\hkx\\s000027_a.anibnd",
+      "s000047_N.anibnd|new1|-|hkx|true|else/where\\hkx\\s000047_N.anibnd"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00019.fxr 63",
+      "1 N:\\sfx\\effect\\f00039.fxr 52",
+      "2 N:\\sfx\\effect\\f00043.fxr 9",
+      "200000 N:\\sfx\\model\\s00007.flver 22",
+      "200001 N:\\sfx\\model\\s00018.flver 15",
+      "200002 N:\\sfx\\model\\s00042.flver 45",
+      "200003 else/where\\model\\s000042.flv new3",
+      "300000 else/where\\hkx\\s000027_a.anibnd new2",
+      "300001 else/where\\hkx\\s000047_N.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "300000 N:\\sfx\\hkx\\s00002.anibnd 89",
+      "300001 N:\\sfx\\hkx\\s00010.anibnd 95",
+      "300002 N:\\sfx\\hkx\\s00022.anibnd 90",
+      "300003 N:\\sfx\\hkx\\s00052.anibnd 35",
+      "400000 N:\\sfx\\list\\f00021.ffxreslist 53",
+      "400001 N:\\sfx\\list\\f00043.ffxreslist 44"
+    ],
+    "Adds": [
+      "s000040_a.anibnd|new2|-|hkx|false|N:\\sfx\\hkx\\s000040_a.anibnd",
+      "s000059_N.flver|new1||model|true|N:\\sfx\\model\\s000059_N.flver"
+    ],
+    "After": [
+      "200000 N:\\sfx\\model\\s000059_N.flver new1",
+      "300000 N:\\sfx\\hkx\\s00002.anibnd 89",
+      "300001 N:\\sfx\\hkx\\s00010.anibnd 95",
+      "300002 N:\\sfx\\hkx\\s00022.anibnd 90",
+      "300003 N:\\sfx\\hkx\\s00052.anibnd 35",
+      "300004 N:\\sfx\\hkx\\s000040_a.anibnd new2",
+      "400000 N:\\sfx\\list\\f00021.ffxreslist 53",
+      "400001 N:\\sfx\\list\\f00043.ffxreslist 44"
+    ]
+  },
+  {
+    "Files": [
+      "0 effect/f00001.fxr 58",
+      "1 effect/f00018.fxr 75",
+      "100000 s00016_a.tpf 70"
+    ],
+    "Adds": [
+      "s000043_a.anibnd|new1||hkx|false|hkx/s000043_a.anibnd"
+    ],
+    "After": [
+      "0 effect/f00001.fxr 58",
+      "1 effect/f00018.fxr 75",
+      "100000 s00016_a.tpf 70",
+      "300000 hkx/s000043_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "300000 N:\\sfx\\hkx\\s00035.anibnd 2",
+      "300001 N:\\sfx\\hkx\\s00052.anibnd 13"
+    ],
+    "Adds": [
+      "s000041.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|true|else/where\\tex\\s000041.tpf.dcx"
+    ],
+    "After": [
+      "100000 else/where\\tex\\s000041.tpf.dcx new1",
+      "300000 N:\\sfx\\hkx\\s00035.anibnd 2",
+      "300001 N:\\sfx\\hkx\\s00052.anibnd 13"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00004.fxr 74",
+      "1 N:\\sfx\\effect\\f00026.fxr 45",
+      "2 N:\\sfx\\effect\\f00033.fxr 41",
+      "3 N:\\sfx\\effect\\f00043.fxr 97",
+      "300000 N:\\sfx\\hkx\\s00000.anibnd 10",
+      "300001 N:\\sfx\\hkx\\s00050.anibnd 63",
+      "300002 N:\\sfx\\hkx\\s00055.anibnd 98"
+    ],
+    "Adds": [
+      "s1061816.tpf.dcx|new3||tex|false|N:\\sfx\\tex\\s1061816.tpf.dcx",
+      "s1754988.flver|new2|else/where\\model\\s000001.flver|model|true|else/where\\model\\s1754988.flver",
+      "s000057.flver|new1||model|true|else/where\\model\\s000057.flver"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00004.fxr 74",
+      "1 N:\\sfx\\effect\\f00026.fxr 45",
+      "2 N:\\sfx\\effect\\f00033.fxr 41",
+      "3 N:\\sfx\\effect\\f00043.fxr 97",
+      "100000 N:\\sfx\\tex\\s1061816.tpf.dcx new3",
+      "200000 else/where\\model\\s1754988.flver new2",
+      "200001 else/where\\model\\s000057.flver new1",
+      "300000 N:\\sfx\\hkx\\s00000.anibnd 10",
+      "300001 N:\\sfx\\hkx\\s00050.anibnd 63",
+      "300002 N:\\sfx\\hkx\\s00055.anibnd 98"
+    ]
+  },
+  {
+    "Files": [
+      "3 s000030.tpf 29",
+      "23 s000012.anibnd 39",
+      "43 any/x000023.TPF 37",
+      "7 x000053.TPF 70",
+      "24 s000017.tpf 27"
+    ],
+    "Adds": [
+      "s2307758.flv|new3||model|false|model\\s2307758.flv",
+      "s000035_a.flv|new2|else/where\\model\\s000001.flv|model|false|model\\s000035_a.flv",
+      "odd.anibnd|new1|else/where\\hkx\\s000001.anibnd|hkx|false|odd.anibnd"
+    ],
+    "After": [
+      "3 s000030.tpf 29",
+      "23 s000012.anibnd 39",
+      "24 odd.anibnd new1",
+      "44 any/x000023.TPF 37",
+      "7 x000053.TPF 70",
+      "25 s000017.tpf 27",
+      "45 model\\s2307758.flv new3",
+      "46 model\\s000035_a.flv new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 effect\\f00013.fxr 63",
+      "1 f00035.fxr 12",
+      "2 effect\\f00054.fxr 49",
+      "3 f00058.fxr 99",
+      "200000 model\\s00011.flver 56",
+      "200001 s00026.flver 75",
+      "400000 f00010.ffxreslist 34",
+      "400001 list\\f00041.ffxreslist 13",
+      "400002 f00058.ffxreslist 79"
+    ],
+    "Adds": [
+      "s000055_a.flver|new1||model|false|s000055_a.flver"
+    ],
+    "After": [
+      "0 effect\\f00013.fxr 63",
+      "1 f00035.fxr 12",
+      "2 effect\\f00054.fxr 49",
+      "3 f00058.fxr 99",
+      "200000 model\\s00011.flver 56",
+      "200001 s00026.flver 75",
+      "200002 s000055_a.flver new1",
+      "400000 f00010.ffxreslist 34",
+      "400001 list\\f00041.ffxreslist 13",
+      "400002 f00058.ffxreslist 79"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000019.ffx 66",
+      "1 N:\\sfx\\effect\\f0000045.ffx 4",
+      "2 N:\\sfx\\tex\\s0006.tpf 47",
+      "3 N:\\sfx\\model\\s0001.flver 10"
+    ],
+    "Adds": [
+      "s000029_a.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|false|N:\\sfx\\tex\\s000029_a.tpf.dcx"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000019.ffx 66",
+      "1 N:\\sfx\\effect\\f0000045.ffx 4",
+      "2 N:\\sfx\\tex\\s0006.tpf 47",
+      "3 N:\\sfx\\tex\\s000029_a.tpf.dcx new1",
+      "4 N:\\sfx\\model\\s0001.flver 10"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/tex/s0018.tpf 77",
+      "1 N:/sfx/tex/s0032.tpf 25",
+      "2 N:/sfx/tex/s0036.tpf 20",
+      "3 N:/sfx/tex/s0057.tpf 42",
+      "4 N:/sfx/model/s0008.flver 37",
+      "5 N:/sfx/model/s0043.flver 71",
+      "6 N:/sfx/model/s0053.flver 35"
+    ],
+    "Adds": [
+      "s000028.tpf|new3|-|tex|false|N:/sfx/tex/s000028.tpf",
+      "odd.flver|new2||model|false|N:/sfx/model/odd.flver",
+      "s000000.flv|new1||model|false|N:/sfx/model/s000000.flv"
+    ],
+    "After": [
+      "0 N:/sfx/tex/s0018.tpf 77",
+      "1 N:/sfx/tex/s0032.tpf 25",
+      "2 N:/sfx/tex/s0036.tpf 20",
+      "3 N:/sfx/tex/s0057.tpf 42",
+      "4 N:/sfx/tex/s000028.tpf new3",
+      "5 N:/sfx/model/s0008.flver 37",
+      "6 N:/sfx/model/s0043.flver 71",
+      "7 N:/sfx/model/s0053.flver 35",
+      "8 N:/sfx/model/odd.flver new2",
+      "9 N:/sfx/model/s000000.flv new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000030.tpf|new3||tex|false|tex\\s000030.tpf",
+      "s2752681.flv|new2||model|false|model\\s2752681.flv",
+      "s2944568_n.x|new1||tex|false|tex\\s2944568_n.x"
+    ],
+    "After": [
+      "0 tex\\s000030.tpf new3",
+      "1 model\\s2752681.flv new2",
+      "2 tex\\s2944568_n.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000045.ffx 45",
+      "1 N:\\sfx\\effect\\f0000052.ffx 71",
+      "2 N:\\sfx\\effect\\f0000059.ffx 55",
+      "3 N:\\sfx\\tex\\s0018.tpf 58",
+      "4 N:\\sfx\\tex\\s0019.tpf 9",
+      "5 N:\\sfx\\tex\\s0039.tpf 57",
+      "6 N:\\sfx\\model\\s0015.flver 91",
+      "7 N:\\sfx\\model\\s0034.flver 98",
+      "8 N:\\sfx\\model\\s0038.flver 11"
+    ],
+    "Adds": [
+      "s000039_n.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|false|N:\\sfx\\tex\\s000039_n.tpf.dcx"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000045.ffx 45",
+      "1 N:\\sfx\\effect\\f0000052.ffx 71",
+      "2 N:\\sfx\\effect\\f0000059.ffx 55",
+      "3 N:\\sfx\\tex\\s0018.tpf 58",
+      "4 N:\\sfx\\tex\\s0019.tpf 9",
+      "5 N:\\sfx\\tex\\s0039.tpf 57",
+      "6 N:\\sfx\\tex\\s000039_n.tpf.dcx new1",
+      "7 N:\\sfx\\model\\s0015.flver 91",
+      "8 N:\\sfx\\model\\s0034.flver 98",
+      "9 N:\\sfx\\model\\s0038.flver 11"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00025_a.tpf 85",
+      "300000 N:\\sfx\\hkx\\s00005.anibnd 17",
+      "300001 N:\\sfx\\hkx\\s00013.anibnd 31",
+      "400000 N:\\sfx\\list\\f00014.ffxreslist 20",
+      "400001 N:\\sfx\\list\\f00031.ffxreslist 81"
+    ],
+    "Adds": [
+      "s000023_a.flv|new3|-|model|false|N:\\sfx\\model\\s000023_a.flv",
+      "s000012.tpf.dcx|new2|else/where\\tex\\s000001.tpf.dcx|tex|false|N:\\sfx\\tex\\s000012.tpf.dcx",
+      "s000030.anibnd|new1||hkx|false|N:\\sfx\\hkx\\s000030.anibnd"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00025_a.tpf 85",
+      "100001 N:\\sfx\\tex\\s000012.tpf.dcx new2",
+      "200000 N:\\sfx\\model\\s000023_a.flv new3",
+      "300000 N:\\sfx\\hkx\\s00005.anibnd 17",
+      "300001 N:\\sfx\\hkx\\s00013.anibnd 31",
+      "300002 N:\\sfx\\hkx\\s000030.anibnd new1",
+      "400000 N:\\sfx\\list\\f00014.ffxreslist 20",
+      "400001 N:\\sfx\\list\\f00031.ffxreslist 81"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/any/s000016.tpf 33",
+      "23 N:/sfx/any/s000029.flv 70",
+      "36 N:/sfx/any/x000031.flv 23",
+      "42 N:/sfx/any/s000031.TPF 84",
+      "0 N:/sfx/any/s000003.tpf 86"
+    ],
+    "Adds": [
+      "s1585180_N.tpf|new1|-|tex|false|N:/sfx/any/s1585180_N.tpf"
+    ],
+    "After": [
+      "0 N:/sfx/any/s000016.tpf 33",
+      "23 N:/sfx/any/s000029.flv 70",
+      "36 N:/sfx/any/x000031.flv 23",
+      "42 N:/sfx/any/s000031.TPF 84",
+      "43 N:/sfx/any/s1585180_N.tpf new1",
+      "0 N:/sfx/any/s000003.tpf 86"
+    ]
+  },
+  {
+    "Files": [
+      "80 N:/sfx/tex/s000070.tpf 80",
+      "160 N:/sfx/tex/s000150.tpf 94",
+      "220 N:/sfx/tex/s000210.tpf 90",
+      "400 N:/sfx/tex/s000150_n.tpf 88",
+      "460 N:/sfx/tex/s000210_n.tpf 35",
+      "1400 N:/sfx/model/s000150.flv 43",
+      "1460 N:/sfx/model/s000210.flv 13"
+    ],
+    "Adds": [
+      "s000030.anibnd|new2|-|hkx|false|N:/sfx/hkx/s000030.anibnd",
+      "s000019.flv|new1|else/where\\model\\s000001.flv|model|true|N:/sfx/model/s000019.flv"
+    ],
+    "After": [
+      "80 N:/sfx/tex/s000070.tpf 80",
+      "160 N:/sfx/tex/s000150.tpf 94",
+      "220 N:/sfx/tex/s000210.tpf 90",
+      "400 N:/sfx/tex/s000150_n.tpf 88",
+      "460 N:/sfx/tex/s000210_n.tpf 35",
+      "1269 N:/sfx/model/s000019.flv new1",
+      "1400 N:/sfx/model/s000150.flv 43",
+      "1460 N:/sfx/model/s000210.flv 13",
+      "1461 N:/sfx/hkx/s000030.anibnd new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000011.ffx 12"
+    ],
+    "Adds": [
+      "s980083.anibnd|new3|-|hkx|true|N:\\sfx\\hkx\\s980083.anibnd",
+      "s000024_a.tpf|new2|-|tex|false|N:\\sfx\\tex\\s000024_a.tpf",
+      "s000010_a.anibnd|new1|else/where\\hkx\\s000001.anibnd|hkx|false|N:\\sfx\\hkx\\s000010_a.anibnd"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000011.ffx 12",
+      "100000 N:\\sfx\\tex\\s000024_a.tpf new2",
+      "300000 N:\\sfx\\hkx\\s980083.anibnd new3",
+      "300001 N:\\sfx\\hkx\\s000010_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s1329210.x|new2|-|tex|true|tex\\s1329210.x",
+      "s000029.x|new1|-|tex|false|tex\\s000029.x"
+    ],
+    "After": [
+      "0 tex\\s1329210.x new2",
+      "1 tex\\s000029.x new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000009.x|new2|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s000009.x",
+      "odd.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\odd.tpf"
+    ],
+    "After": [
+      "0 else/where\\tex\\s000009.x new2",
+      "1 else/where\\tex\\odd.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "210 N:\\sfx\\tex\\s000200.tpf 50",
+      "450 N:\\sfx\\tex\\s000440.tpf 4",
+      "550 N:\\sfx\\tex\\s000540.tpf 20",
+      "570 N:\\sfx\\tex\\s000560.tpf 56",
+      "790 N:\\sfx\\tex\\s000540_n.tpf 19",
+      "1790 N:\\sfx\\model\\s000540.flv 73",
+      "1810 N:\\sfx\\model\\s000560.flv 13"
+    ],
+    "Adds": [
+      "s000029_a.flv|new1|else/where\\model\\s000001.flv|model|false|N:\\sfx\\model\\s000029_a.flv"
+    ],
+    "After": [
+      "210 N:\\sfx\\tex\\s000200.tpf 50",
+      "450 N:\\sfx\\tex\\s000440.tpf 4",
+      "550 N:\\sfx\\tex\\s000540.tpf 20",
+      "570 N:\\sfx\\tex\\s000560.tpf 56",
+      "790 N:\\sfx\\tex\\s000540_n.tpf 19",
+      "1790 N:\\sfx\\model\\s000540.flv 73",
+      "1810 N:\\sfx\\model\\s000560.flv 13",
+      "1811 N:\\sfx\\model\\s000029_a.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "320 tex\\s000310.tpf 78",
+      "340 s000330.tpf 70",
+      "560 tex\\s000310_n.tpf 63",
+      "580 s000330_n.tpf 8"
+    ],
+    "Adds": [
+      "s000000.tpf|new3|else/where\\tex\\s000001.tpf|tex|false|s000000.tpf",
+      "s000033_N.x|new2|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s000033_N.x",
+      "s000023_N.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|true|s000023_N.tpf.dcx"
+    ],
+    "After": [
+      "10 s000000.tpf new3",
+      "273 s000023_N.tpf.dcx new1",
+      "320 tex\\s000310.tpf 78",
+      "340 s000330.tpf 70",
+      "560 tex\\s000310_n.tpf 63",
+      "580 s000330_n.tpf 8",
+      "581 else/where\\tex\\s000033_N.x new2"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00018_a.tpf 69",
+      "100001 N:\\sfx\\tex\\s00027_a.tpf 49",
+      "100002 N:\\sfx\\tex\\s00041_a.tpf 62",
+      "100003 N:\\sfx\\tex\\s00053_a.tpf 0",
+      "300000 N:\\sfx\\hkx\\s00021.anibnd 25",
+      "300001 N:\\sfx\\hkx\\s00033.anibnd 66",
+      "300002 N:\\sfx\\hkx\\s00044.anibnd 49",
+      "300003 N:\\sfx\\hkx\\s00056.anibnd 65"
+    ],
+    "Adds": [
+      "s000058_a.tpf|new2|-|tex|true|N:\\sfx\\tex\\s000058_a.tpf",
+      "s000030_n.x|new1|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s000030_n.x"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00018_a.tpf 69",
+      "100001 N:\\sfx\\tex\\s00027_a.tpf 49",
+      "100002 N:\\sfx\\tex\\s00041_a.tpf 62",
+      "100003 N:\\sfx\\tex\\s00053_a.tpf 0",
+      "100004 N:\\sfx\\tex\\s000058_a.tpf new2",
+      "300000 N:\\sfx\\hkx\\s00021.anibnd 25",
+      "300001 N:\\sfx\\hkx\\s00033.anibnd 66",
+      "300002 N:\\sfx\\hkx\\s00044.anibnd 49",
+      "300003 N:\\sfx\\hkx\\s00056.anibnd 65",
+      "300004 else/where\\tex\\s000030_n.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 f0000000.ffx 17",
+      "1 f0000030.ffx 31",
+      "2 f0000035.ffx 49",
+      "3 tex\\s0007.tpf 31",
+      "4 s0054.tpf 75",
+      "5 tex\\s0056.tpf 44",
+      "6 model\\s0002.flver 82"
+    ],
+    "Adds": [
+      "s000039_n.tpf|new1||tex|true|tex\\s000039_n.tpf"
+    ],
+    "After": [
+      "0 f0000000.ffx 17",
+      "1 f0000030.ffx 31",
+      "2 f0000035.ffx 49",
+      "3 tex\\s0007.tpf 31",
+      "4 s0054.tpf 75",
+      "5 tex\\s0056.tpf 44",
+      "6 tex\\s000039_n.tpf new1",
+      "7 model\\s0002.flver 82"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00003.fxr 4",
+      "1 N:\\sfx\\effect\\f00008.fxr 29"
+    ],
+    "Adds": [
+      "s1658869_n.tpf.dcx|new2|else/where\\tex\\s000001.tpf.dcx|tex|false|else/where\\tex\\s1658869_n.tpf.dcx",
+      "s000013.flver|new1|-|model|true|N:\\sfx\\model\\s000013.flver"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00003.fxr 4",
+      "1 N:\\sfx\\effect\\f00008.fxr 29",
+      "2 else/where\\tex\\s1658869_n.tpf.dcx new2",
+      "200000 N:\\sfx\\model\\s000013.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "400000 N:\\sfx\\list\\f00040.ffxreslist 11"
+    ],
+    "Adds": [
+      "s205697_a.flv|new1|-|model|true|N:\\sfx\\model\\s205697_a.flv"
+    ],
+    "After": [
+      "200000 N:\\sfx\\model\\s205697_a.flv new1",
+      "400000 N:\\sfx\\list\\f00040.ffxreslist 11"
+    ]
+  },
+  {
+    "Files": [
+      "180 N:\\sfx\\tex\\s000170.tpf 8",
+      "230 N:\\sfx\\tex\\s000220.tpf 99",
+      "260 N:\\sfx\\tex\\s000250.tpf 99",
+      "410 N:\\sfx\\tex\\s000400.tpf 4"
+    ],
+    "Adds": [
+      "s1605571.x|new1|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s1605571.x"
+    ],
+    "After": [
+      "180 N:\\sfx\\tex\\s000170.tpf 8",
+      "230 N:\\sfx\\tex\\s000220.tpf 99",
+      "260 N:\\sfx\\tex\\s000250.tpf 99",
+      "410 N:\\sfx\\tex\\s000400.tpf 4",
+      "411 else/where\\tex\\s1605571.x new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000058_a.tpf|new3|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s000058_a.tpf",
+      "s2553403_a.flver|new2|-|model|false|else/where\\model\\s2553403_a.flver",
+      "s000004_a.anibnd|new1|-|hkx|false|else/where\\hkx\\s000004_a.anibnd"
+    ],
+    "After": [
+      "0 else/where\\tex\\s000058_a.tpf new3",
+      "1 else/where\\model\\s2553403_a.flver new2",
+      "2 else/where\\hkx\\s000004_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00020_a.tpf 38",
+      "100001 N:\\sfx\\tex\\s00032_a.tpf 83",
+      "200000 N:\\sfx\\model\\s00010.flver 95",
+      "200001 N:\\sfx\\model\\s00039.flver 20",
+      "200002 N:\\sfx\\model\\s00051.flver 67",
+      "200003 N:\\sfx\\model\\s00057.flver 42"
+    ],
+    "Adds": [
+      "s516303_a.tpf|new2||tex|true|N:\\sfx\\tex\\s516303_a.tpf",
+      "s000019_n.tpf.dcx|new1|-|tex|false|N:\\sfx\\tex\\s000019_n.tpf.dcx"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00020_a.tpf 38",
+      "100001 N:\\sfx\\tex\\s00032_a.tpf 83",
+      "100002 N:\\sfx\\tex\\s516303_a.tpf new2",
+      "100003 N:\\sfx\\tex\\s000019_n.tpf.dcx new1",
+      "200000 N:\\sfx\\model\\s00010.flver 95",
+      "200001 N:\\sfx\\model\\s00039.flver 20",
+      "200002 N:\\sfx\\model\\s00051.flver 67",
+      "200003 N:\\sfx\\model\\s00057.flver 42"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00036_a.tpf 81",
+      "100001 N:\\sfx\\tex\\s00042_a.tpf 95",
+      "200000 N:\\sfx\\model\\s00001.flver 78",
+      "200001 N:\\sfx\\model\\s00007.flver 30",
+      "200002 N:\\sfx\\model\\s00013.flver 14",
+      "200003 N:\\sfx\\model\\s00039.flver 8",
+      "300000 N:\\sfx\\hkx\\s00034.anibnd 10",
+      "300001 N:\\sfx\\hkx\\s00043.anibnd 91",
+      "300002 N:\\sfx\\hkx\\s00058.anibnd 41"
+    ],
+    "Adds": [
+      "s000020_n.flv|new3||model|true|N:\\sfx\\model\\s000020_n.flv",
+      "s000045.x|new2|-|tex|true|N:\\sfx\\tex\\s000045.x",
+      "s000035.anibnd|new1|-|hkx|false|N:\\sfx\\hkx\\s000035.anibnd"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00036_a.tpf 81",
+      "100001 N:\\sfx\\tex\\s00042_a.tpf 95",
+      "200000 N:\\sfx\\model\\s00001.flver 78",
+      "200001 N:\\sfx\\model\\s00007.flver 30",
+      "200002 N:\\sfx\\model\\s00013.flver 14",
+      "200003 N:\\sfx\\model\\s00039.flver 8",
+      "300000 N:\\sfx\\hkx\\s00034.anibnd 10",
+      "300001 N:\\sfx\\hkx\\s00043.anibnd 91",
+      "300002 N:\\sfx\\hkx\\s00058.anibnd 41",
+      "300003 N:\\sfx\\hkx\\s000035.anibnd new1",
+      "300004 N:\\sfx\\model\\s000020_n.flv new3",
+      "300005 N:\\sfx\\tex\\s000045.x new2"
+    ]
+  },
+  {
+    "Files": [
+      "30 N:\\sfx\\tex\\s000020.tpf 35",
+      "370 N:\\sfx\\tex\\s000360.tpf 0",
+      "490 N:\\sfx\\tex\\s000480.tpf 12",
+      "610 N:\\sfx\\tex\\s000360_n.tpf 92",
+      "1270 N:\\sfx\\model\\s000020.flv 72",
+      "1610 N:\\sfx\\model\\s000360.flv 70"
+    ],
+    "Adds": [
+      "s408607_N.flver|new2||model|true|N:\\sfx\\model\\s408607_N.flver",
+      "odd.tpf|new1|-|tex|true|N:\\sfx\\tex\\odd.tpf"
+    ],
+    "After": [
+      "30 N:\\sfx\\tex\\s000020.tpf 35",
+      "370 N:\\sfx\\tex\\s000360.tpf 0",
+      "490 N:\\sfx\\tex\\s000480.tpf 12",
+      "610 N:\\sfx\\tex\\s000360_n.tpf 92",
+      "611 N:\\sfx\\tex\\odd.tpf new1",
+      "1270 N:\\sfx\\model\\s000020.flv 72",
+      "1610 N:\\sfx\\model\\s000360.flv 70",
+      "200000 N:\\sfx\\model\\s408607_N.flver new2"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:/sfx/tex/s00016_a.tpf 6",
+      "100001 N:/sfx/tex/s00024_a.tpf 63"
+    ],
+    "Adds": [
+      "s265558.tpf|new2||tex|true|N:/sfx/tex/s265558.tpf",
+      "s000009_N.anibnd|new1||hkx|false|N:/sfx/hkx/s000009_N.anibnd"
+    ],
+    "After": [
+      "100000 N:/sfx/tex/s00016_a.tpf 6",
+      "100001 N:/sfx/tex/s00024_a.tpf 63",
+      "100002 N:/sfx/tex/s265558.tpf new2",
+      "300000 N:/sfx/hkx/s000009_N.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 f00019.fxr 89",
+      "1 f00027.fxr 98",
+      "2 effect\\f00041.fxr 7",
+      "3 effect\\f00045.fxr 11",
+      "100000 s00013_a.tpf 92",
+      "100001 tex\\s00029_a.tpf 90"
+    ],
+    "Adds": [
+      "s000010_n.tpf.dcx|new2||tex|false|tex\\s000010_n.tpf.dcx",
+      "s000020_N.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|tex\\s000020_N.tpf"
+    ],
+    "After": [
+      "0 f00019.fxr 89",
+      "1 f00027.fxr 98",
+      "2 effect\\f00041.fxr 7",
+      "3 effect\\f00045.fxr 11",
+      "100000 s00013_a.tpf 92",
+      "100001 tex\\s00029_a.tpf 90",
+      "100002 tex\\s000010_n.tpf.dcx new2",
+      "100003 tex\\s000020_N.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "14 N:/sfx/any/s000030 44",
+      "21 N:/sfx/any/s000016.tpf 6",
+      "28 N:/sfx/any/s000019.TPF 87",
+      "7 N:/sfx/any/s000007.flv 96",
+      "38 N:/sfx/any/s000031.anibnd 26"
+    ],
+    "Adds": [
+      "s000004_n.flv|new3|-|model|true|N:/sfx/any/s000004_n.flv",
+      "s913467.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|N:/sfx/any/s913467.tpf",
+      "s1724547.flv|new1|-|model|true|N:/sfx/any/s1724547.flv"
+    ],
+    "After": [
+      "14 N:/sfx/any/s000030 44",
+      "21 N:/sfx/any/s000016.tpf 6",
+      "28 N:/sfx/any/s000019.TPF 87",
+      "29 N:/sfx/any/s913467.tpf new2",
+      "7 N:/sfx/any/s000007.flv 96",
+      "8 N:/sfx/any/s000004_n.flv new3",
+      "9 N:/sfx/any/s1724547.flv new1",
+      "38 N:/sfx/any/s000031.anibnd 26"
+    ]
+  },
+  {
+    "Files": [
+      "100000 s00044_a.tpf 81",
+      "200000 s00013.flver 72",
+      "200001 model\\s00017.flver 12",
+      "200002 s00028.flver 69",
+      "200003 model\\s00059.flver 59",
+      "300000 s00009.anibnd 92",
+      "300001 hkx\\s00010.anibnd 8",
+      "300002 hkx\\s00029.anibnd 43",
+      "300003 s00036.anibnd 84",
+      "400000 f00029.ffxreslist 0",
+      "400001 list\\f00056.ffxreslist 11"
+    ],
+    "Adds": [
+      "s1008687.anibnd|new2||hkx|false|s1008687.anibnd",
+      "s000028.x|new1|-|tex|true|tex\\s000028.x"
+    ],
+    "After": [
+      "100000 s00044_a.tpf 81",
+      "200000 s00013.flver 72",
+      "200001 model\\s00017.flver 12",
+      "200002 s00028.flver 69",
+      "200003 model\\s00059.flver 59",
+      "300000 s00009.anibnd 92",
+      "300001 hkx\\s00010.anibnd 8",
+      "300002 hkx\\s00029.anibnd 43",
+      "300003 s00036.anibnd 84",
+      "300004 s1008687.anibnd new2",
+      "400000 f00029.ffxreslist 0",
+      "400001 list\\f00056.ffxreslist 11",
+      "400002 tex\\s000028.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "9 N:/sfx/any/s000058.flv 15"
+    ],
+    "Adds": [
+      "s2554638.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|true|else/where\\tex\\s2554638.tpf.dcx"
+    ],
+    "After": [
+      "9 N:/sfx/any/s000058.flv 15",
+      "100000 else/where\\tex\\s2554638.tpf.dcx new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000013.ffx 79",
+      "1 N:\\sfx\\effect\\f0000031.ffx 83",
+      "2 N:\\sfx\\effect\\f0000037.ffx 24",
+      "3 N:\\sfx\\tex\\s0059.tpf 86",
+      "4 N:\\sfx\\model\\s0024.flver 94",
+      "5 N:\\sfx\\model\\s0031.flver 26",
+      "6 N:\\sfx\\model\\s0053.flver 67"
+    ],
+    "Adds": [
+      "s2377383_n.flv|new2|else/where\\model\\s000001.flv|model|false|else/where\\model\\s2377383_n.flv",
+      "s000047_n.flv|new1|-|model|false|else/where\\model\\s000047_n.flv"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000013.ffx 79",
+      "1 N:\\sfx\\effect\\f0000031.ffx 83",
+      "2 N:\\sfx\\effect\\f0000037.ffx 24",
+      "3 N:\\sfx\\tex\\s0059.tpf 86",
+      "4 N:\\sfx\\model\\s0024.flver 94",
+      "5 N:\\sfx\\model\\s0031.flver 26",
+      "6 N:\\sfx\\model\\s0053.flver 67",
+      "7 else/where\\model\\s2377383_n.flv new2",
+      "8 else/where\\model\\s000047_n.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 effect\\f0000045.ffx 89",
+      "1 effect\\f0000048.ffx 89",
+      "2 f0000056.ffx 13",
+      "3 s0027.tpf 60",
+      "4 tex\\s0029.tpf 65",
+      "5 s0044.tpf 26",
+      "6 s0059.tpf 19",
+      "7 model\\s0020.flver 51"
+    ],
+    "Adds": [
+      "s000022.tpf|new2|else/where\\tex\\s000001.tpf|tex|true|s000022.tpf",
+      "s000052_N.tpf.dcx|new1||tex|false|s000052_N.tpf.dcx"
+    ],
+    "After": [
+      "0 effect\\f0000045.ffx 89",
+      "1 effect\\f0000048.ffx 89",
+      "2 f0000056.ffx 13",
+      "3 s0027.tpf 60",
+      "4 tex\\s0029.tpf 65",
+      "5 s0044.tpf 26",
+      "6 s0059.tpf 19",
+      "7 s000022.tpf new2",
+      "8 s000052_N.tpf.dcx new1",
+      "9 model\\s0020.flver 51"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00002.fxr 21",
+      "1 N:\\sfx\\effect\\f00034.fxr 77",
+      "2 N:\\sfx\\effect\\f00053.fxr 14",
+      "100000 N:\\sfx\\tex\\s00008_a.tpf 75",
+      "100001 N:\\sfx\\tex\\s00009_a.tpf 46",
+      "100002 N:\\sfx\\tex\\s00040_a.tpf 5"
+    ],
+    "Adds": [
+      "s1127609_a.anibnd|new2|-|hkx|false|N:\\sfx\\hkx\\s1127609_a.anibnd",
+      "s1314159.flv|new1||model|true|N:\\sfx\\model\\s1314159.flv"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00002.fxr 21",
+      "1 N:\\sfx\\effect\\f00034.fxr 77",
+      "2 N:\\sfx\\effect\\f00053.fxr 14",
+      "100000 N:\\sfx\\tex\\s00008_a.tpf 75",
+      "100001 N:\\sfx\\tex\\s00009_a.tpf 46",
+      "100002 N:\\sfx\\tex\\s00040_a.tpf 5",
+      "200000 N:\\sfx\\model\\s1314159.flv new1",
+      "300000 N:\\sfx\\hkx\\s1127609_a.anibnd new2"
+    ]
+  },
+  {
+    "Files": [
+      "1 N:\\sfx\\any\\x000018.flv 36",
+      "360000 N:\\sfx\\any\\s000020 42",
+      "18 N:\\sfx\\any\\s000058.anibnd 51",
+      "23 N:\\sfx\\any\\s000006 11"
+    ],
+    "Adds": [
+      "s000053_n.tpf|new3||tex|false|N:\\sfx\\tex\\s000053_n.tpf",
+      "s1742753.x|new2||tex|true|N:\\sfx\\tex\\s1742753.x",
+      "s744845_a.anibnd|new1|-|hkx|true|N:\\sfx\\any\\s744845_a.anibnd"
+    ],
+    "After": [
+      "1 N:\\sfx\\any\\x000018.flv 36",
+      "360000 N:\\sfx\\any\\s000020 42",
+      "18 N:\\sfx\\any\\s000058.anibnd 51",
+      "19 N:\\sfx\\any\\s744845_a.anibnd new1",
+      "23 N:\\sfx\\any\\s000006 11",
+      "360001 N:\\sfx\\tex\\s000053_n.tpf new3",
+      "360002 N:\\sfx\\tex\\s1742753.x new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/effect/f00007.fxr 96",
+      "1 N:/sfx/effect/f00017.fxr 92",
+      "2 N:/sfx/effect/f00053.fxr 71",
+      "100000 N:/sfx/tex/s00028_a.tpf 70",
+      "100001 N:/sfx/tex/s00050_a.tpf 26"
+    ],
+    "Adds": [
+      "s2818890.anibnd|new3|-|hkx|false|N:/sfx/hkx/s2818890.anibnd",
+      "s1430069_N.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|N:/sfx/tex/s1430069_N.tpf",
+      "s000051_N.tpf.dcx|new1||tex|false|N:/sfx/tex/s000051_N.tpf.dcx"
+    ],
+    "After": [
+      "0 N:/sfx/effect/f00007.fxr 96",
+      "1 N:/sfx/effect/f00017.fxr 92",
+      "2 N:/sfx/effect/f00053.fxr 71",
+      "100000 N:/sfx/tex/s00028_a.tpf 70",
+      "100001 N:/sfx/tex/s00050_a.tpf 26",
+      "100002 N:/sfx/tex/s1430069_N.tpf new2",
+      "100003 N:/sfx/tex/s000051_N.tpf.dcx new1",
+      "300000 N:/sfx/hkx/s2818890.anibnd new3"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/effect/f00044.fxr 54",
+      "100000 N:/sfx/tex/s00007_a.tpf 24",
+      "100001 N:/sfx/tex/s00042_a.tpf 64",
+      "200000 N:/sfx/model/s00056.flver 74",
+      "300000 N:/sfx/hkx/s00002.anibnd 51",
+      "300001 N:/sfx/hkx/s00026.anibnd 48",
+      "300002 N:/sfx/hkx/s00032.anibnd 54",
+      "300003 N:/sfx/hkx/s00049.anibnd 33"
+    ],
+    "Adds": [
+      "s1334825.tpf|new3|-|tex|true|N:/sfx/tex/s1334825.tpf",
+      "s1520127_N.tpf.dcx|new2|-|tex|false|N:/sfx/tex/s1520127_N.tpf.dcx",
+      "s361799_n.tpf|new1||tex|false|N:/sfx/tex/s361799_n.tpf"
+    ],
+    "After": [
+      "0 N:/sfx/effect/f00044.fxr 54",
+      "100000 N:/sfx/tex/s00007_a.tpf 24",
+      "100001 N:/sfx/tex/s00042_a.tpf 64",
+      "100002 N:/sfx/tex/s1334825.tpf new3",
+      "100003 N:/sfx/tex/s1520127_N.tpf.dcx new2",
+      "100004 N:/sfx/tex/s361799_n.tpf new1",
+      "200000 N:/sfx/model/s00056.flver 74",
+      "300000 N:/sfx/hkx/s00002.anibnd 51",
+      "300001 N:/sfx/hkx/s00026.anibnd 48",
+      "300002 N:/sfx/hkx/s00032.anibnd 54",
+      "300003 N:/sfx/hkx/s00049.anibnd 33"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/effect/f00022.fxr 2",
+      "400000 N:/sfx/list/f00048.ffxreslist 27"
+    ],
+    "Adds": [
+      "s000035_a.tpf|new1|-|tex|true|N:/sfx/tex/s000035_a.tpf"
+    ],
+    "After": [
+      "0 N:/sfx/effect/f00022.fxr 2",
+      "100000 N:/sfx/tex/s000035_a.tpf new1",
+      "400000 N:/sfx/list/f00048.ffxreslist 27"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:/sfx/tex/s00015_a.tpf 67",
+      "200000 N:/sfx/model/s00049.flver 13",
+      "300000 N:/sfx/hkx/s00035.anibnd 82"
+    ],
+    "Adds": [
+      "s1807730_a.anibnd|new1||hkx|false|N:/sfx/hkx/s1807730_a.anibnd"
+    ],
+    "After": [
+      "100000 N:/sfx/tex/s00015_a.tpf 67",
+      "200000 N:/sfx/model/s00049.flver 13",
+      "300000 N:/sfx/hkx/s00035.anibnd 82",
+      "300001 N:/sfx/hkx/s1807730_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "60 N:/sfx/tex/s000050.tpf 2",
+      "180 N:/sfx/tex/s000170.tpf 3",
+      "1420 N:/sfx/model/s000170.flv 67"
+    ],
+    "Adds": [
+      "s000031_n.tpf|new2||tex|false|N:/sfx/tex/s000031_n.tpf",
+      "s000049_a.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|false|N:/sfx/tex/s000049_a.tpf.dcx"
+    ],
+    "After": [
+      "60 N:/sfx/tex/s000050.tpf 2",
+      "180 N:/sfx/tex/s000170.tpf 3",
+      "181 N:/sfx/tex/s000031_n.tpf new2",
+      "182 N:/sfx/tex/s000049_a.tpf.dcx new1",
+      "1420 N:/sfx/model/s000170.flv 67"
+    ]
+  },
+  {
+    "Files": [
+      "190 N:\\sfx\\tex\\s000180.tpf 61",
+      "200 N:\\sfx\\tex\\s000190.tpf 68",
+      "240 N:\\sfx\\tex\\s000230.tpf 46",
+      "270 N:\\sfx\\tex\\s000260.tpf 50",
+      "430 N:\\sfx\\tex\\s000180_n.tpf 52",
+      "510 N:\\sfx\\tex\\s000260_n.tpf 28",
+      "1430 N:\\sfx\\model\\s000180.flv 73",
+      "1440 N:\\sfx\\model\\s000190.flv 69",
+      "1480 N:\\sfx\\model\\s000230.flv 7",
+      "1510 N:\\sfx\\model\\s000260.flv 33"
+    ],
+    "Adds": [
+      "s412015.flver|new1|-|model|true|N:\\sfx\\model\\s412015.flver"
+    ],
+    "After": [
+      "190 N:\\sfx\\tex\\s000180.tpf 61",
+      "200 N:\\sfx\\tex\\s000190.tpf 68",
+      "240 N:\\sfx\\tex\\s000230.tpf 46",
+      "270 N:\\sfx\\tex\\s000260.tpf 50",
+      "430 N:\\sfx\\tex\\s000180_n.tpf 52",
+      "510 N:\\sfx\\tex\\s000260_n.tpf 28",
+      "1430 N:\\sfx\\model\\s000180.flv 73",
+      "1440 N:\\sfx\\model\\s000190.flv 69",
+      "1480 N:\\sfx\\model\\s000230.flv 7",
+      "1510 N:\\sfx\\model\\s000260.flv 33",
+      "200000 N:\\sfx\\model\\s412015.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "6 any\\s000046 56"
+    ],
+    "Adds": [
+      "s766930.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|false|else/where\\tex\\s766930.tpf.dcx"
+    ],
+    "After": [
+      "6 any\\s000046 56",
+      "7 else/where\\tex\\s766930.tpf.dcx new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\any\\s000020.flv 27",
+      "40 N:\\sfx\\any\\s000027.TPF 72",
+      "0 N:\\sfx\\any\\s000041 15"
+    ],
+    "Adds": [
+      "s000011.tpf.dcx|new3||tex|false|N:\\sfx\\any\\s000011.tpf.dcx",
+      "s000015_N.flv|new2|else/where\\model\\s000001.flv|model|false|N:\\sfx\\any\\s000015_N.flv",
+      "s000047.x|new1|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s000047.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\any\\s000020.flv 27",
+      "1 N:\\sfx\\any\\s000015_N.flv new2",
+      "40 N:\\sfx\\any\\s000027.TPF 72",
+      "41 N:\\sfx\\any\\s000011.tpf.dcx new3",
+      "0 N:\\sfx\\any\\s000041 15",
+      "42 else/where\\tex\\s000047.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/effect/f00031.fxr 95",
+      "1 N:/sfx/effect/f00043.fxr 88",
+      "100000 N:/sfx/tex/s00011_a.tpf 49",
+      "200000 N:/sfx/model/s00008.flver 68",
+      "300000 N:/sfx/hkx/s00018.anibnd 17",
+      "300001 N:/sfx/hkx/s00032.anibnd 62",
+      "300002 N:/sfx/hkx/s00044.anibnd 8",
+      "400000 N:/sfx/list/f00005.ffxreslist 54",
+      "400001 N:/sfx/list/f00017.ffxreslist 64"
+    ],
+    "Adds": [
+      "s992582_n.tpf.dcx|new2||tex|true|N:/sfx/tex/s992582_n.tpf.dcx",
+      "s000048.flv|new1|else/where\\model\\s000001.flv|model|true|else/where\\model\\s000048.flv"
+    ],
+    "After": [
+      "0 N:/sfx/effect/f00031.fxr 95",
+      "1 N:/sfx/effect/f00043.fxr 88",
+      "100000 N:/sfx/tex/s00011_a.tpf 49",
+      "100001 N:/sfx/tex/s992582_n.tpf.dcx new2",
+      "200000 N:/sfx/model/s00008.flver 68",
+      "300000 N:/sfx/hkx/s00018.anibnd 17",
+      "300001 N:/sfx/hkx/s00032.anibnd 62",
+      "300002 N:/sfx/hkx/s00044.anibnd 8",
+      "400000 N:/sfx/list/f00005.ffxreslist 54",
+      "400001 N:/sfx/list/f00017.ffxreslist 64",
+      "400002 else/where\\model\\s000048.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 effect\\f00038.fxr 53",
+      "1 f00049.fxr 47",
+      "100000 tex\\s00008_a.tpf 66",
+      "100001 s00044_a.tpf 97",
+      "200000 model\\s00010.flver 29",
+      "200001 model\\s00012.flver 92",
+      "200002 s00032.flver 87",
+      "200003 s00033.flver 8",
+      "300000 hkx\\s00033.anibnd 48"
+    ],
+    "Adds": [
+      "s000029_a.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|true|s000029_a.tpf.dcx"
+    ],
+    "After": [
+      "0 effect\\f00038.fxr 53",
+      "1 f00049.fxr 47",
+      "100000 tex\\s00008_a.tpf 66",
+      "100001 s00044_a.tpf 97",
+      "100002 s000029_a.tpf.dcx new1",
+      "200000 model\\s00010.flver 29",
+      "200001 model\\s00012.flver 92",
+      "200002 s00032.flver 87",
+      "200003 s00033.flver 8",
+      "300000 hkx\\s00033.anibnd 48"
+    ]
+  },
+  {
+    "Files": [
+      "60 N:\\sfx\\tex\\s000050.tpf 20",
+      "90 N:\\sfx\\tex\\s000080.tpf 33",
+      "300 N:\\sfx\\tex\\s000050_n.tpf 28",
+      "490 N:\\sfx\\tex\\s000480.tpf 28",
+      "730 N:\\sfx\\tex\\s000480_n.tpf 84",
+      "1300 N:\\sfx\\model\\s000050.flv 47"
+    ],
+    "Adds": [
+      "s000002_N.tpf|new2||tex|false|N:\\sfx\\tex\\s000002_N.tpf",
+      "s000048_N.anibnd|new1||hkx|true|N:\\sfx\\hkx\\s000048_N.anibnd"
+    ],
+    "After": [
+      "60 N:\\sfx\\tex\\s000050.tpf 20",
+      "90 N:\\sfx\\tex\\s000080.tpf 33",
+      "252 N:\\sfx\\tex\\s000002_N.tpf new2",
+      "300 N:\\sfx\\tex\\s000050_n.tpf 28",
+      "490 N:\\sfx\\tex\\s000480.tpf 28",
+      "730 N:\\sfx\\tex\\s000480_n.tpf 84",
+      "1300 N:\\sfx\\model\\s000050.flv 47",
+      "300000 N:\\sfx\\hkx\\s000048_N.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00043.fxr 9",
+      "400000 N:\\sfx\\list\\f00031.ffxreslist 57",
+      "400001 N:\\sfx\\list\\f00039.ffxreslist 18",
+      "400002 N:\\sfx\\list\\f00051.ffxreslist 82"
+    ],
+    "Adds": [
+      "s336862_N.tpf|new2|-|tex|false|N:\\sfx\\tex\\s336862_N.tpf",
+      "s000053.anibnd|new1|else/where\\hkx\\s000001.anibnd|hkx|false|else/where\\hkx\\s000053.anibnd"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00043.fxr 9",
+      "100000 N:\\sfx\\tex\\s336862_N.tpf new2",
+      "300000 else/where\\hkx\\s000053.anibnd new1",
+      "400000 N:\\sfx\\list\\f00031.ffxreslist 57",
+      "400001 N:\\sfx\\list\\f00039.ffxreslist 18",
+      "400002 N:\\sfx\\list\\f00051.ffxreslist 82"
+    ]
+  },
+  {
+    "Files": [
+      "0 f00033.fxr 47",
+      "1 effect\\f00051.fxr 95",
+      "100000 tex\\s00007_a.tpf 85"
+    ],
+    "Adds": [
+      "s1765122_a.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|tex\\s1765122_a.tpf",
+      "s1310181_N.anibnd|new1|-|hkx|true|hkx\\s1310181_N.anibnd"
+    ],
+    "After": [
+      "0 f00033.fxr 47",
+      "1 effect\\f00051.fxr 95",
+      "100000 tex\\s00007_a.tpf 85",
+      "100001 tex\\s1765122_a.tpf new2",
+      "300000 hkx\\s1310181_N.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "160 N:\\sfx\\tex\\s000150.tpf 63",
+      "400 N:\\sfx\\tex\\s000150_n.tpf 18",
+      "440 N:\\sfx\\tex\\s000430.tpf 68",
+      "510 N:\\sfx\\tex\\s000500.tpf 26",
+      "750 N:\\sfx\\tex\\s000500_n.tpf 91",
+      "1680 N:\\sfx\\model\\s000430.flv 43",
+      "1750 N:\\sfx\\model\\s000500.flv 50"
+    ],
+    "Adds": [
+      "s000047.tpf|new2|-|tex|true|N:\\sfx\\tex\\s000047.tpf",
+      "s2061055.tpf|new1||tex|true|N:\\sfx\\tex\\s2061055.tpf"
+    ],
+    "After": [
+      "57 N:\\sfx\\tex\\s000047.tpf new2",
+      "160 N:\\sfx\\tex\\s000150.tpf 63",
+      "400 N:\\sfx\\tex\\s000150_n.tpf 18",
+      "440 N:\\sfx\\tex\\s000430.tpf 68",
+      "510 N:\\sfx\\tex\\s000500.tpf 26",
+      "750 N:\\sfx\\tex\\s000500_n.tpf 91",
+      "751 N:\\sfx\\tex\\s2061055.tpf new1",
+      "1680 N:\\sfx\\model\\s000430.flv 43",
+      "1750 N:\\sfx\\model\\s000500.flv 50"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00010.fxr 77",
+      "1 N:\\sfx\\effect\\f00040.fxr 84",
+      "400000 N:\\sfx\\list\\f00011.ffxreslist 75",
+      "400001 N:\\sfx\\list\\f00032.ffxreslist 6"
+    ],
+    "Adds": [
+      "s000052_a.tpf|new2|else/where\\tex\\s000001.tpf|tex|true|else/where\\tex\\s000052_a.tpf",
+      "s000029_a.anibnd|new1|-|hkx|false|N:\\sfx\\hkx\\s000029_a.anibnd"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00010.fxr 77",
+      "1 N:\\sfx\\effect\\f00040.fxr 84",
+      "100000 else/where\\tex\\s000052_a.tpf new2",
+      "300000 N:\\sfx\\hkx\\s000029_a.anibnd new1",
+      "400000 N:\\sfx\\list\\f00011.ffxreslist 75",
+      "400001 N:\\sfx\\list\\f00032.ffxreslist 6"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000048.anibnd|new3||hkx|false|hkx\\s000048.anibnd",
+      "s2245605_N.flver|new2|-|model|true|model\\s2245605_N.flver",
+      "s000020_a.x|new1|-|tex|false|tex\\s000020_a.x"
+    ],
+    "After": [
+      "0 hkx\\s000048.anibnd new3",
+      "200000 model\\s2245605_N.flver new2",
+      "200001 tex\\s000020_a.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\tex\\s0005.tpf 62",
+      "1 N:\\sfx\\tex\\s0018.tpf 7",
+      "2 N:\\sfx\\tex\\s0037.tpf 78",
+      "3 N:\\sfx\\tex\\s0051.tpf 73"
+    ],
+    "Adds": [
+      "s2772261_N.tpf.dcx|new2|else/where\\tex\\s000001.tpf.dcx|tex|false|N:\\sfx\\tex\\s2772261_N.tpf.dcx",
+      "s000020_n.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|true|N:\\sfx\\tex\\s000020_n.tpf.dcx"
+    ],
+    "After": [
+      "0 N:\\sfx\\tex\\s0005.tpf 62",
+      "1 N:\\sfx\\tex\\s0018.tpf 7",
+      "2 N:\\sfx\\tex\\s0037.tpf 78",
+      "3 N:\\sfx\\tex\\s0051.tpf 73",
+      "4 N:\\sfx\\tex\\s2772261_N.tpf.dcx new2",
+      "5 N:\\sfx\\tex\\s000020_n.tpf.dcx new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\model\\s0031.flver 38"
+    ],
+    "Adds": [
+      "s1710805_N.tpf.dcx|new3|else/where\\tex\\s000001.tpf.dcx|tex|false|else/where\\tex\\s1710805_N.tpf.dcx",
+      "s000021.flver|new2||model|false|N:\\sfx\\model\\s000021.flver",
+      "s000013_n.flv|new1||model|false|N:\\sfx\\model\\s000013_n.flv"
+    ],
+    "After": [
+      "0 N:\\sfx\\model\\s0031.flver 38",
+      "1 N:\\sfx\\model\\s000021.flver new2",
+      "2 else/where\\tex\\s1710805_N.tpf.dcx new3",
+      "3 N:\\sfx\\model\\s000013_n.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00012.fxr 39",
+      "100000 N:\\sfx\\tex\\s00002_a.tpf 12",
+      "100001 N:\\sfx\\tex\\s00015_a.tpf 51",
+      "100002 N:\\sfx\\tex\\s00039_a.tpf 38",
+      "300000 N:\\sfx\\hkx\\s00048.anibnd 30",
+      "300001 N:\\sfx\\hkx\\s00049.anibnd 11",
+      "400000 N:\\sfx\\list\\f00003.ffxreslist 86",
+      "400001 N:\\sfx\\list\\f00030.ffxreslist 68",
+      "400002 N:\\sfx\\list\\f00039.ffxreslist 18"
+    ],
+    "Adds": [
+      "s000022.x|new1||tex|false|N:\\sfx\\tex\\s000022.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00012.fxr 39",
+      "100000 N:\\sfx\\tex\\s00002_a.tpf 12",
+      "100001 N:\\sfx\\tex\\s00015_a.tpf 51",
+      "100002 N:\\sfx\\tex\\s00039_a.tpf 38",
+      "300000 N:\\sfx\\hkx\\s00048.anibnd 30",
+      "300001 N:\\sfx\\hkx\\s00049.anibnd 11",
+      "400000 N:\\sfx\\list\\f00003.ffxreslist 86",
+      "400001 N:\\sfx\\list\\f00030.ffxreslist 68",
+      "400002 N:\\sfx\\list\\f00039.ffxreslist 18",
+      "400003 N:\\sfx\\tex\\s000022.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "90000 s000050.flv 24",
+      "11 x000006.anibnd 63",
+      "15 s000008 3"
+    ],
+    "Adds": [
+      "s000012_n.tpf.dcx|new1||tex|true|tex\\s000012_n.tpf.dcx"
+    ],
+    "After": [
+      "90000 s000050.flv 24",
+      "11 x000006.anibnd 63",
+      "15 s000008 3",
+      "100000 tex\\s000012_n.tpf.dcx new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 effect/f00007.fxr 77",
+      "1 f00019.fxr 62",
+      "2 f00056.fxr 56",
+      "200000 s00011.flver 9",
+      "200001 s00051.flver 22",
+      "200002 model/s00057.flver 58"
+    ],
+    "Adds": [
+      "s2297024_N.tpf.dcx|new2|else/where\\tex\\s000001.tpf.dcx|tex|false|else/where\\tex\\s2297024_N.tpf.dcx",
+      "s000042_N.flv|new1||model|false|model/s000042_N.flv"
+    ],
+    "After": [
+      "0 effect/f00007.fxr 77",
+      "1 f00019.fxr 62",
+      "2 f00056.fxr 56",
+      "100000 else/where\\tex\\s2297024_N.tpf.dcx new2",
+      "200000 s00011.flver 9",
+      "200001 s00051.flver 22",
+      "200002 model/s00057.flver 58",
+      "200003 model/s000042_N.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00047.fxr 97",
+      "1 N:\\sfx\\effect\\f00052.fxr 55",
+      "100000 N:\\sfx\\tex\\s00000_a.tpf 11",
+      "100001 N:\\sfx\\tex\\s00015_a.tpf 8",
+      "100002 N:\\sfx\\tex\\s00028_a.tpf 82",
+      "100003 N:\\sfx\\tex\\s00054_a.tpf 21",
+      "200000 N:\\sfx\\model\\s00000.flver 49",
+      "200001 N:\\sfx\\model\\s00010.flver 94",
+      "200002 N:\\sfx\\model\\s00023.flver 23",
+      "400000 N:\\sfx\\list\\f00020.ffxreslist 35",
+      "400001 N:\\sfx\\list\\f00052.ffxreslist 75"
+    ],
+    "Adds": [
+      "s2990353_n.anibnd|new2|-|hkx|true|N:\\sfx\\hkx\\s2990353_n.anibnd",
+      "s000029_N.anibnd|new1||hkx|false|N:\\sfx\\hkx\\s000029_N.anibnd"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00047.fxr 97",
+      "1 N:\\sfx\\effect\\f00052.fxr 55",
+      "100000 N:\\sfx\\tex\\s00000_a.tpf 11",
+      "100001 N:\\sfx\\tex\\s00015_a.tpf 8",
+      "100002 N:\\sfx\\tex\\s00028_a.tpf 82",
+      "100003 N:\\sfx\\tex\\s00054_a.tpf 21",
+      "200000 N:\\sfx\\model\\s00000.flver 49",
+      "200001 N:\\sfx\\model\\s00010.flver 94",
+      "200002 N:\\sfx\\model\\s00023.flver 23",
+      "300000 N:\\sfx\\hkx\\s2990353_n.anibnd new2",
+      "300001 N:\\sfx\\hkx\\s000029_N.anibnd new1",
+      "400000 N:\\sfx\\list\\f00020.ffxreslist 35",
+      "400001 N:\\sfx\\list\\f00052.ffxreslist 75"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00019_a.tpf 9",
+      "200000 N:\\sfx\\model\\s00054.flver 94",
+      "200001 N:\\sfx\\model\\s00057.flver 89",
+      "400000 N:\\sfx\\list\\f00015.ffxreslist 84",
+      "400001 N:\\sfx\\list\\f00058.ffxreslist 8"
+    ],
+    "Adds": [
+      "s000010.anibnd|new1||hkx|false|N:\\sfx\\hkx\\s000010.anibnd"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00019_a.tpf 9",
+      "200000 N:\\sfx\\model\\s00054.flver 94",
+      "200001 N:\\sfx\\model\\s00057.flver 89",
+      "300000 N:\\sfx\\hkx\\s000010.anibnd new1",
+      "400000 N:\\sfx\\list\\f00015.ffxreslist 84",
+      "400001 N:\\sfx\\list\\f00058.ffxreslist 8"
+    ]
+  },
+  {
+    "Files": [
+      "16 N:\\sfx\\any\\x000022.flv 39",
+      "7 N:\\sfx\\any\\s000002.anibnd 58"
+    ],
+    "Adds": [
+      "s1471927.flv|new1|else/where\\model\\s000001.flv|model|false|N:\\sfx\\any\\s1471927.flv"
+    ],
+    "After": [
+      "16 N:\\sfx\\any\\x000022.flv 39",
+      "17 N:\\sfx\\any\\s1471927.flv new1",
+      "7 N:\\sfx\\any\\s000002.anibnd 58"
+    ]
+  },
+  {
+    "Files": [
+      "0 effect\\f00019.fxr 30",
+      "1 f00023.fxr 18",
+      "2 effect\\f00033.fxr 44",
+      "100000 tex\\s00058_a.tpf 20",
+      "200000 model\\s00008.flver 41",
+      "200001 model\\s00010.flver 51",
+      "200002 s00011.flver 0",
+      "200003 s00053.flver 76"
+    ],
+    "Adds": [
+      "s1786504_N.x|new3|-|tex|false|tex\\s1786504_N.x",
+      "s000034_a.anibnd|new2|-|hkx|false|hkx\\s000034_a.anibnd",
+      "s2855754_N.tpf.dcx|new1|-|tex|false|tex\\s2855754_N.tpf.dcx"
+    ],
+    "After": [
+      "0 effect\\f00019.fxr 30",
+      "1 f00023.fxr 18",
+      "2 effect\\f00033.fxr 44",
+      "100000 tex\\s00058_a.tpf 20",
+      "100001 tex\\s2855754_N.tpf.dcx new1",
+      "200000 model\\s00008.flver 41",
+      "200001 model\\s00010.flver 51",
+      "200002 s00011.flver 0",
+      "200003 s00053.flver 76",
+      "200004 tex\\s1786504_N.x new3",
+      "300000 hkx\\s000034_a.anibnd new2"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000017_N.tpf|new3||tex|false|tex\\s000017_N.tpf",
+      "s000044.x|new2||tex|false|tex\\s000044.x",
+      "s000027_a.anibnd|new1||hkx|true|hkx\\s000027_a.anibnd"
+    ],
+    "After": [
+      "0 tex\\s000017_N.tpf new3",
+      "1 tex\\s000044.x new2",
+      "300000 hkx\\s000027_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000008_n.flver|new3||model|false|model\\s000008_n.flver",
+      "s2905575.flv|new2||model|true|model\\s2905575.flv",
+      "s2572970_a.anibnd|new1||hkx|true|hkx\\s2572970_a.anibnd"
+    ],
+    "After": [
+      "0 model\\s000008_n.flver new3",
+      "200000 model\\s2905575.flv new2",
+      "300000 hkx\\s2572970_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000010_n.flver|new1|-|model|false|model\\s000010_n.flver"
+    ],
+    "After": [
+      "0 model\\s000010_n.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/effect/f0000015.ffx 43",
+      "1 N:/sfx/effect/f0000017.ffx 32",
+      "2 N:/sfx/effect/f0000031.ffx 60",
+      "3 N:/sfx/tex/s0058.tpf 67",
+      "4 N:/sfx/model/s0000.flver 45",
+      "5 N:/sfx/model/s0018.flver 16"
+    ],
+    "Adds": [
+      "s000017_a.tpf.dcx|new2|else/where\\tex\\s000001.tpf.dcx|tex|false|N:/sfx/tex/s000017_a.tpf.dcx",
+      "s1868534_n.anibnd|new1||hkx|true|N:/sfx/hkx/s1868534_n.anibnd"
+    ],
+    "After": [
+      "0 N:/sfx/effect/f0000015.ffx 43",
+      "1 N:/sfx/effect/f0000017.ffx 32",
+      "2 N:/sfx/effect/f0000031.ffx 60",
+      "3 N:/sfx/tex/s0058.tpf 67",
+      "4 N:/sfx/tex/s000017_a.tpf.dcx new2",
+      "5 N:/sfx/model/s0000.flver 45",
+      "6 N:/sfx/model/s0018.flver 16",
+      "300000 N:/sfx/hkx/s1868534_n.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "240 N:\\sfx\\tex\\s000230.tpf 15",
+      "260 N:\\sfx\\tex\\s000250.tpf 73",
+      "290 N:\\sfx\\tex\\s000280.tpf 50",
+      "470 N:\\sfx\\tex\\s000460.tpf 12",
+      "530 N:\\sfx\\tex\\s000280_n.tpf 8",
+      "590 N:\\sfx\\tex\\s000580.tpf 29",
+      "710 N:\\sfx\\tex\\s000460_n.tpf 59",
+      "1480 N:\\sfx\\model\\s000230.flv 2",
+      "1710 N:\\sfx\\model\\s000460.flv 91"
+    ],
+    "Adds": [
+      "s1623947_a.anibnd|new2|else/where\\hkx\\s000001.anibnd|hkx|false|else/where\\hkx\\s1623947_a.anibnd",
+      "odd.anibnd|new1||hkx|false|else/where\\hkx\\odd.anibnd"
+    ],
+    "After": [
+      "240 N:\\sfx\\tex\\s000230.tpf 15",
+      "260 N:\\sfx\\tex\\s000250.tpf 73",
+      "290 N:\\sfx\\tex\\s000280.tpf 50",
+      "470 N:\\sfx\\tex\\s000460.tpf 12",
+      "530 N:\\sfx\\tex\\s000280_n.tpf 8",
+      "590 N:\\sfx\\tex\\s000580.tpf 29",
+      "710 N:\\sfx\\tex\\s000460_n.tpf 59",
+      "1480 N:\\sfx\\model\\s000230.flv 2",
+      "1710 N:\\sfx\\model\\s000460.flv 91",
+      "1711 else/where\\hkx\\s1623947_a.anibnd new2",
+      "1712 else/where\\hkx\\odd.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00053.fxr 10",
+      "200000 N:\\sfx\\model\\s00022.flver 26",
+      "200001 N:\\sfx\\model\\s00036.flver 52",
+      "200002 N:\\sfx\\model\\s00055.flver 51",
+      "300000 N:\\sfx\\hkx\\s00033.anibnd 56",
+      "300001 N:\\sfx\\hkx\\s00041.anibnd 35",
+      "300002 N:\\sfx\\hkx\\s00050.anibnd 2"
+    ],
+    "Adds": [
+      "s000033_a.anibnd|new1|-|hkx|false|N:\\sfx\\hkx\\s000033_a.anibnd"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00053.fxr 10",
+      "200000 N:\\sfx\\model\\s00022.flver 26",
+      "200001 N:\\sfx\\model\\s00036.flver 52",
+      "200002 N:\\sfx\\model\\s00055.flver 51",
+      "300000 N:\\sfx\\hkx\\s00033.anibnd 56",
+      "300001 N:\\sfx\\hkx\\s00041.anibnd 35",
+      "300002 N:\\sfx\\hkx\\s00050.anibnd 2",
+      "300003 N:\\sfx\\hkx\\s000033_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "570 N:\\sfx\\tex\\s000560.tpf 78"
+    ],
+    "Adds": [
+      "s000002_n.tpf|new3|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\tex\\s000002_n.tpf",
+      "s555492_N.flv|new2|-|model|true|N:\\sfx\\model\\s555492_N.flv",
+      "s1727444_n.tpf|new1||tex|false|N:\\sfx\\tex\\s1727444_n.tpf"
+    ],
+    "After": [
+      "570 N:\\sfx\\tex\\s000560.tpf 78",
+      "571 N:\\sfx\\tex\\s000002_n.tpf new3",
+      "572 N:\\sfx\\tex\\s1727444_n.tpf new1",
+      "200000 N:\\sfx\\model\\s555492_N.flv new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000018.ffx 69",
+      "1 N:\\sfx\\effect\\f0000032.ffx 30",
+      "2 N:\\sfx\\tex\\s0011.tpf 92",
+      "3 N:\\sfx\\tex\\s0032.tpf 86",
+      "4 N:\\sfx\\model\\s0018.flver 84",
+      "5 N:\\sfx\\model\\s0033.flver 12",
+      "6 N:\\sfx\\model\\s0043.flver 59"
+    ],
+    "Adds": [
+      "s1073408.flv|new2||model|false|N:\\sfx\\model\\s1073408.flv",
+      "s000045.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\tex\\s000045.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000018.ffx 69",
+      "1 N:\\sfx\\effect\\f0000032.ffx 30",
+      "2 N:\\sfx\\tex\\s0011.tpf 92",
+      "3 N:\\sfx\\tex\\s0032.tpf 86",
+      "4 N:\\sfx\\tex\\s000045.tpf new1",
+      "5 N:\\sfx\\model\\s0018.flver 84",
+      "6 N:\\sfx\\model\\s0033.flver 12",
+      "7 N:\\sfx\\model\\s0043.flver 59",
+      "8 N:\\sfx\\model\\s1073408.flv new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/effect/f00028.fxr 2",
+      "100000 N:/sfx/tex/s00039_a.tpf 19",
+      "200000 N:/sfx/model/s00044.flver 64",
+      "400000 N:/sfx/list/f00019.ffxreslist 15"
+    ],
+    "Adds": [
+      "s000058_n.x|new1|else/where\\tex\\s000001.x|tex|false|else/where\\tex\\s000058_n.x"
+    ],
+    "After": [
+      "0 N:/sfx/effect/f00028.fxr 2",
+      "100000 N:/sfx/tex/s00039_a.tpf 19",
+      "200000 N:/sfx/model/s00044.flver 64",
+      "400000 N:/sfx/list/f00019.ffxreslist 15",
+      "400001 else/where\\tex\\s000058_n.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000005.ffx 87",
+      "1 N:\\sfx\\tex\\s0007.tpf 12",
+      "2 N:\\sfx\\model\\s0054.flver 35"
+    ],
+    "Adds": [
+      "s000039_n.flver|new2|-|model|true|N:\\sfx\\model\\s000039_n.flver",
+      "s000030.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|false|N:\\sfx\\tex\\s000030.tpf.dcx"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000005.ffx 87",
+      "1 N:\\sfx\\tex\\s0007.tpf 12",
+      "2 N:\\sfx\\tex\\s000030.tpf.dcx new1",
+      "3 N:\\sfx\\model\\s0054.flver 35",
+      "4 N:\\sfx\\model\\s000039_n.flver new2"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00027.fxr 51",
+      "1 N:\\sfx\\effect\\f00034.fxr 67",
+      "2 N:\\sfx\\effect\\f00039.fxr 28",
+      "3 N:\\sfx\\effect\\f00050.fxr 52",
+      "200000 N:\\sfx\\model\\s00012.flver 44",
+      "200001 N:\\sfx\\model\\s00047.flver 61"
+    ],
+    "Adds": [
+      "s1100407_n.flv|new3||model|false|N:\\sfx\\model\\s1100407_n.flv",
+      "s000044_n.tpf|new2|-|tex|true|N:\\sfx\\tex\\s000044_n.tpf",
+      "s000044.flv|new1|else/where\\model\\s000001.flv|model|true|N:\\sfx\\model\\s000044.flv"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00027.fxr 51",
+      "1 N:\\sfx\\effect\\f00034.fxr 67",
+      "2 N:\\sfx\\effect\\f00039.fxr 28",
+      "3 N:\\sfx\\effect\\f00050.fxr 52",
+      "100000 N:\\sfx\\tex\\s000044_n.tpf new2",
+      "200000 N:\\sfx\\model\\s00012.flver 44",
+      "200001 N:\\sfx\\model\\s00047.flver 61",
+      "200002 N:\\sfx\\model\\s1100407_n.flv new3",
+      "200003 N:\\sfx\\model\\s000044.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00031.fxr 51",
+      "200000 N:\\sfx\\model\\s00008.flver 89",
+      "200001 N:\\sfx\\model\\s00018.flver 71",
+      "400000 N:\\sfx\\list\\f00002.ffxreslist 89",
+      "400001 N:\\sfx\\list\\f00033.ffxreslist 75"
+    ],
+    "Adds": [
+      "s1082777.flv|new3|-|model|false|N:\\sfx\\model\\s1082777.flv",
+      "s293986_a.flver|new2|else/where\\model\\s000001.flver|model|false|N:\\sfx\\model\\s293986_a.flver",
+      "s000030.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s000030.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00031.fxr 51",
+      "100000 else/where\\tex\\s000030.tpf new1",
+      "200000 N:\\sfx\\model\\s00008.flver 89",
+      "200001 N:\\sfx\\model\\s00018.flver 71",
+      "200002 N:\\sfx\\model\\s293986_a.flver new2",
+      "400000 N:\\sfx\\list\\f00002.ffxreslist 89",
+      "400001 N:\\sfx\\list\\f00033.ffxreslist 75",
+      "400002 N:\\sfx\\model\\s1082777.flv new3"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s000014_n.x|new2||tex|false|tex\\s000014_n.x",
+      "s000019.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s000019.tpf"
+    ],
+    "After": [
+      "0 tex\\s000014_n.x new2",
+      "1 else/where\\tex\\s000019.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00010.fxr 55",
+      "1 N:\\sfx\\effect\\f00011.fxr 94",
+      "2 N:\\sfx\\effect\\f00023.fxr 1",
+      "200000 N:\\sfx\\model\\s00055.flver 48",
+      "300000 N:\\sfx\\hkx\\s00011.anibnd 60",
+      "400000 N:\\sfx\\list\\f00025.ffxreslist 98",
+      "400001 N:\\sfx\\list\\f00055.ffxreslist 80"
+    ],
+    "Adds": [
+      "s000029.x|new1||tex|false|N:\\sfx\\tex\\s000029.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00010.fxr 55",
+      "1 N:\\sfx\\effect\\f00011.fxr 94",
+      "2 N:\\sfx\\effect\\f00023.fxr 1",
+      "200000 N:\\sfx\\model\\s00055.flver 48",
+      "300000 N:\\sfx\\hkx\\s00011.anibnd 60",
+      "400000 N:\\sfx\\list\\f00025.ffxreslist 98",
+      "400001 N:\\sfx\\list\\f00055.ffxreslist 80",
+      "400002 N:\\sfx\\tex\\s000029.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000015.ffx 32",
+      "1 N:\\sfx\\effect\\f0000021.ffx 9",
+      "2 N:\\sfx\\effect\\f0000058.ffx 10",
+      "3 N:\\sfx\\model\\s0009.flver 0",
+      "4 N:\\sfx\\model\\s0055.flver 83"
+    ],
+    "Adds": [
+      "s2456066_N.x|new1|-|tex|false|N:\\sfx\\tex\\s2456066_N.x"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000015.ffx 32",
+      "1 N:\\sfx\\effect\\f0000021.ffx 9",
+      "2 N:\\sfx\\effect\\f0000058.ffx 10",
+      "3 N:\\sfx\\model\\s0009.flver 0",
+      "4 N:\\sfx\\model\\s0055.flver 83",
+      "5 N:\\sfx\\tex\\s2456066_N.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "45 N:\\sfx\\any\\s000000.tpf 88",
+      "18 N:\\sfx\\any\\x000059 22",
+      "170000 N:\\sfx\\any\\s000030.anibnd 66"
+    ],
+    "Adds": [
+      "s1820308.anibnd|new3|-|hkx|true|N:\\sfx\\any\\s1820308.anibnd",
+      "s000000.tpf|new2|else/where\\tex\\s000001.tpf|tex|true|N:\\sfx\\any\\s000000.tpf",
+      "s000016.tpf|new1|-|tex|true|N:\\sfx\\any\\s000016.tpf"
+    ],
+    "After": [
+      "45 N:\\sfx\\any\\s000000.tpf new2",
+      "46 N:\\sfx\\any\\s000016.tpf new1",
+      "18 N:\\sfx\\any\\x000059 22",
+      "170000 N:\\sfx\\any\\s000030.anibnd 66",
+      "170001 N:\\sfx\\any\\s1820308.anibnd new3"
+    ]
+  },
+  {
+    "Files": [
+      "200000 N:\\sfx\\model\\s00011.flver 64",
+      "200001 N:\\sfx\\model\\s00049.flver 71"
+    ],
+    "Adds": [
+      "s000015_N.x|new3|-|tex|true|N:\\sfx\\tex\\s000015_N.x",
+      "s000029_n.flv|new2|-|model|false|N:\\sfx\\model\\s000029_n.flv",
+      "s000044_n.flv|new1|else/where\\model\\s000001.flv|model|false|N:\\sfx\\model\\s000044_n.flv"
+    ],
+    "After": [
+      "200000 N:\\sfx\\model\\s00011.flver 64",
+      "200001 N:\\sfx\\model\\s00049.flver 71",
+      "200002 N:\\sfx\\tex\\s000015_N.x new3",
+      "200003 N:\\sfx\\model\\s000029_n.flv new2",
+      "200004 N:\\sfx\\model\\s000044_n.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00035.fxr 81",
+      "1 N:\\sfx\\effect\\f00051.fxr 50"
+    ],
+    "Adds": [
+      "s177799.anibnd|new3|-|hkx|false|N:\\sfx\\hkx\\s177799.anibnd",
+      "s000019_n.flv|new2||model|false|N:\\sfx\\model\\s000019_n.flv",
+      "s000019_a.tpf|new1|else/where\\tex\\s000001.tpf|tex|false|else/where\\tex\\s000019_a.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00035.fxr 81",
+      "1 N:\\sfx\\effect\\f00051.fxr 50",
+      "2 N:\\sfx\\hkx\\s177799.anibnd new3",
+      "3 N:\\sfx\\model\\s000019_n.flv new2",
+      "4 else/where\\tex\\s000019_a.tpf new1"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00033_a.tpf 98",
+      "300000 N:\\sfx\\hkx\\s00055.anibnd 90",
+      "400000 N:\\sfx\\list\\f00017.ffxreslist 47",
+      "400001 N:\\sfx\\list\\f00024.ffxreslist 7",
+      "400002 N:\\sfx\\list\\f00043.ffxreslist 34"
+    ],
+    "Adds": [
+      "s905678.tpf|new2|else/where\\tex\\s000001.tpf|tex|true|N:\\sfx\\tex\\s905678.tpf",
+      "s1612476.flv|new1||model|false|N:\\sfx\\model\\s1612476.flv"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00033_a.tpf 98",
+      "100001 N:\\sfx\\tex\\s905678.tpf new2",
+      "200000 N:\\sfx\\model\\s1612476.flv new1",
+      "300000 N:\\sfx\\hkx\\s00055.anibnd 90",
+      "400000 N:\\sfx\\list\\f00017.ffxreslist 47",
+      "400001 N:\\sfx\\list\\f00024.ffxreslist 7",
+      "400002 N:\\sfx\\list\\f00043.ffxreslist 34"
+    ]
+  },
+  {
+    "Files": [
+      "0 f00005.fxr 97",
+      "1 effect\\f00022.fxr 78",
+      "2 effect\\f00034.fxr 80",
+      "3 f00053.fxr 27",
+      "200000 model\\s00001.flver 32",
+      "200001 s00018.flver 80",
+      "200002 s00025.flver 25",
+      "400000 list\\f00008.ffxreslist 15"
+    ],
+    "Adds": [
+      "s000016_n.flver|new3||model|false|s000016_n.flver",
+      "s000006.flver|new2|else/where\\model\\s000001.flver|model|true|s000006.flver",
+      "s000039_a.tpf|new1|-|tex|false|tex\\s000039_a.tpf"
+    ],
+    "After": [
+      "0 f00005.fxr 97",
+      "1 effect\\f00022.fxr 78",
+      "2 effect\\f00034.fxr 80",
+      "3 f00053.fxr 27",
+      "100000 tex\\s000039_a.tpf new1",
+      "200000 model\\s00001.flver 32",
+      "200001 s00018.flver 80",
+      "200002 s00025.flver 25",
+      "200003 s000016_n.flver new3",
+      "200004 s000006.flver new2",
+      "400000 list\\f00008.ffxreslist 15"
+    ]
+  },
+  {
+    "Files": [
+      "60 N:\\sfx\\tex\\s000050.tpf 65",
+      "190 N:\\sfx\\tex\\s000180.tpf 36",
+      "280 N:\\sfx\\tex\\s000270.tpf 36",
+      "290 N:\\sfx\\tex\\s000280.tpf 21",
+      "420 N:\\sfx\\tex\\s000410.tpf 76",
+      "431 N:\\sfx\\tex\\s000180_n.tpf 91",
+      "520 N:\\sfx\\tex\\s000270_n.tpf 22",
+      "660 N:\\sfx\\tex\\s000410_n.tpf 7",
+      "1430 N:\\sfx\\model\\s000180.flv 89",
+      "1660 N:\\sfx\\model\\s000410.flv 5"
+    ],
+    "Adds": [
+      "s000026_a.anibnd|new1|-|hkx|false|N:\\sfx\\hkx\\s000026_a.anibnd"
+    ],
+    "After": [
+      "60 N:\\sfx\\tex\\s000050.tpf 65",
+      "190 N:\\sfx\\tex\\s000180.tpf 36",
+      "280 N:\\sfx\\tex\\s000270.tpf 36",
+      "290 N:\\sfx\\tex\\s000280.tpf 21",
+      "420 N:\\sfx\\tex\\s000410.tpf 76",
+      "431 N:\\sfx\\tex\\s000180_n.tpf 91",
+      "520 N:\\sfx\\tex\\s000270_n.tpf 22",
+      "660 N:\\sfx\\tex\\s000410_n.tpf 7",
+      "1430 N:\\sfx\\model\\s000180.flv 89",
+      "1660 N:\\sfx\\model\\s000410.flv 5",
+      "1661 N:\\sfx\\hkx\\s000026_a.anibnd new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00002.fxr 62",
+      "1 N:\\sfx\\effect\\f00034.fxr 73",
+      "2 N:\\sfx\\effect\\f00039.fxr 8",
+      "300000 N:\\sfx\\hkx\\s00007.anibnd 46",
+      "300001 N:\\sfx\\hkx\\s00052.anibnd 69",
+      "300002 N:\\sfx\\hkx\\s00053.anibnd 8",
+      "300003 N:\\sfx\\hkx\\s00057.anibnd 86",
+      "400000 N:\\sfx\\list\\f00029.ffxreslist 3",
+      "400001 N:\\sfx\\list\\f00036.ffxreslist 33",
+      "400002 N:\\sfx\\list\\f00048.ffxreslist 55"
+    ],
+    "Adds": [
+      "s000053_N.tpf|new2||tex|false|N:\\sfx\\tex\\s000053_N.tpf",
+      "s000049_n.tpf|new1||tex|false|N:\\sfx\\tex\\s000049_n.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00002.fxr 62",
+      "1 N:\\sfx\\effect\\f00034.fxr 73",
+      "2 N:\\sfx\\effect\\f00039.fxr 8",
+      "100000 N:\\sfx\\tex\\s000053_N.tpf new2",
+      "100001 N:\\sfx\\tex\\s000049_n.tpf new1",
+      "300000 N:\\sfx\\hkx\\s00007.anibnd 46",
+      "300001 N:\\sfx\\hkx\\s00052.anibnd 69",
+      "300002 N:\\sfx\\hkx\\s00053.anibnd 8",
+      "300003 N:\\sfx\\hkx\\s00057.anibnd 86",
+      "400000 N:\\sfx\\list\\f00029.ffxreslist 3",
+      "400001 N:\\sfx\\list\\f00036.ffxreslist 33",
+      "400002 N:\\sfx\\list\\f00048.ffxreslist 55"
+    ]
+  },
+  {
+    "Files": [
+      "35 N:\\sfx\\any\\s000045.anibnd 14"
+    ],
+    "Adds": [
+      "s000016_n.x|new3|else/where\\tex\\s000001.x|tex|true|else/where\\tex\\s000016_n.x",
+      "s2137043_a.flver|new2|else/where\\model\\s000001.flver|model|true|else/where\\model\\s2137043_a.flver",
+      "s1178661_n.flver|new1|-|model|false|else/where\\model\\s1178661_n.flver"
+    ],
+    "After": [
+      "35 N:\\sfx\\any\\s000045.anibnd 14",
+      "36 else/where\\tex\\s000016_n.x new3",
+      "200000 else/where\\model\\s2137043_a.flver new2",
+      "200001 else/where\\model\\s1178661_n.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "310 N:\\sfx\\tex\\s000300.tpf 62",
+      "430 N:\\sfx\\tex\\s000420.tpf 54",
+      "550 N:\\sfx\\tex\\s000300_n.tpf 92",
+      "1550 N:\\sfx\\model\\s000300.flv 96",
+      "1670 N:\\sfx\\model\\s000420.flv 55"
+    ],
+    "Adds": [
+      "s1419132.flver|new2|-|model|true|N:\\sfx\\model\\s1419132.flver",
+      "s000025.x|new1|else/where\\tex\\s000001.x|tex|true|else/where\\tex\\s000025.x"
+    ],
+    "After": [
+      "310 N:\\sfx\\tex\\s000300.tpf 62",
+      "430 N:\\sfx\\tex\\s000420.tpf 54",
+      "550 N:\\sfx\\tex\\s000300_n.tpf 92",
+      "1550 N:\\sfx\\model\\s000300.flv 96",
+      "1670 N:\\sfx\\model\\s000420.flv 55",
+      "200000 N:\\sfx\\model\\s1419132.flver new2",
+      "200001 else/where\\tex\\s000025.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00002_a.tpf 9",
+      "100001 N:\\sfx\\tex\\s00036_a.tpf 14",
+      "100002 N:\\sfx\\tex\\s00039_a.tpf 62",
+      "100003 N:\\sfx\\tex\\s00054_a.tpf 31",
+      "300000 N:\\sfx\\hkx\\s00022.anibnd 11",
+      "300001 N:\\sfx\\hkx\\s00050.anibnd 83",
+      "300002 N:\\sfx\\hkx\\s00059.anibnd 4"
+    ],
+    "Adds": [
+      "s000047.tpf|new2||tex|true|N:\\sfx\\tex\\s000047.tpf",
+      "s000055_a.tpf|new1|-|tex|false|N:\\sfx\\tex\\s000055_a.tpf"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00002_a.tpf 9",
+      "100001 N:\\sfx\\tex\\s00036_a.tpf 14",
+      "100002 N:\\sfx\\tex\\s00039_a.tpf 62",
+      "100003 N:\\sfx\\tex\\s00054_a.tpf 31",
+      "100004 N:\\sfx\\tex\\s000047.tpf new2",
+      "100005 N:\\sfx\\tex\\s000055_a.tpf new1",
+      "300000 N:\\sfx\\hkx\\s00022.anibnd 11",
+      "300001 N:\\sfx\\hkx\\s00050.anibnd 83",
+      "300002 N:\\sfx\\hkx\\s00059.anibnd 4"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00008.fxr 63",
+      "100000 N:\\sfx\\tex\\s00015_a.tpf 35",
+      "100001 N:\\sfx\\tex\\s00025_a.tpf 74",
+      "100002 N:\\sfx\\tex\\s00038_a.tpf 7",
+      "100003 N:\\sfx\\tex\\s00041_a.tpf 99",
+      "200000 N:\\sfx\\model\\s00005.flver 18",
+      "200001 N:\\sfx\\model\\s00048.flver 51",
+      "200002 N:\\sfx\\model\\s00051.flver 11",
+      "200003 N:\\sfx\\model\\s00058.flver 91",
+      "300000 N:\\sfx\\hkx\\s00035.anibnd 87",
+      "400000 N:\\sfx\\list\\f00007.ffxreslist 55",
+      "400001 N:\\sfx\\list\\f00008.ffxreslist 0"
+    ],
+    "Adds": [
+      "s2858220_a.tpf.dcx|new3|-|tex|false|N:\\sfx\\tex\\s2858220_a.tpf.dcx",
+      "s000052.tpf|new2||tex|false|N:\\sfx\\tex\\s000052.tpf",
+      "s1810804.tpf|new1|-|tex|true|N:\\sfx\\tex\\s1810804.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00008.fxr 63",
+      "100000 N:\\sfx\\tex\\s00015_a.tpf 35",
+      "100001 N:\\sfx\\tex\\s00025_a.tpf 74",
+      "100002 N:\\sfx\\tex\\s00038_a.tpf 7",
+      "100003 N:\\sfx\\tex\\s00041_a.tpf 99",
+      "100004 N:\\sfx\\tex\\s2858220_a.tpf.dcx new3",
+      "100005 N:\\sfx\\tex\\s000052.tpf new2",
+      "100006 N:\\sfx\\tex\\s1810804.tpf new1",
+      "200000 N:\\sfx\\model\\s00005.flver 18",
+      "200001 N:\\sfx\\model\\s00048.flver 51",
+      "200002 N:\\sfx\\model\\s00051.flver 11",
+      "200003 N:\\sfx\\model\\s00058.flver 91",
+      "300000 N:\\sfx\\hkx\\s00035.anibnd 87",
+      "400000 N:\\sfx\\list\\f00007.ffxreslist 55",
+      "400001 N:\\sfx\\list\\f00008.ffxreslist 0"
+    ]
+  },
+  {
+    "Files": [
+      "400000 N:\\sfx\\list\\f00033.ffxreslist 68",
+      "400001 N:\\sfx\\list\\f00058.ffxreslist 90"
+    ],
+    "Adds": [
+      "s000019.tpf|new1|-|tex|false|N:\\sfx\\tex\\s000019.tpf"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s000019.tpf new1",
+      "400000 N:\\sfx\\list\\f00033.ffxreslist 68",
+      "400001 N:\\sfx\\list\\f00058.ffxreslist 90"
+    ]
+  },
+  {
+    "Files": [
+      "40 N:\\sfx\\tex\\s000030.tpf 87",
+      "280 N:\\sfx\\tex\\s000030_n.tpf 70",
+      "330 N:\\sfx\\tex\\s000320.tpf 13",
+      "390 N:\\sfx\\tex\\s000380.tpf 54",
+      "570 N:\\sfx\\tex\\s000320_n.tpf 8"
+    ],
+    "Adds": [
+      "s489837.tpf|new2|-|tex|true|N:\\sfx\\tex\\s489837.tpf",
+      "s000016.tpf|new1|-|tex|true|N:\\sfx\\tex\\s000016.tpf"
+    ],
+    "After": [
+      "26 N:\\sfx\\tex\\s000016.tpf new1",
+      "40 N:\\sfx\\tex\\s000030.tpf 87",
+      "280 N:\\sfx\\tex\\s000030_n.tpf 70",
+      "330 N:\\sfx\\tex\\s000320.tpf 13",
+      "390 N:\\sfx\\tex\\s000380.tpf 54",
+      "570 N:\\sfx\\tex\\s000320_n.tpf 8",
+      "489847 N:\\sfx\\tex\\s489837.tpf new2"
+    ]
+  },
+  {
+    "Files": [
+      "200000 N:\\sfx\\model\\s00017.flver 85",
+      "300000 N:\\sfx\\hkx\\s00007.anibnd 13",
+      "300001 N:\\sfx\\hkx\\s00010.anibnd 50",
+      "300002 N:\\sfx\\hkx\\s00014.anibnd 74",
+      "400000 N:\\sfx\\list\\f00014.ffxreslist 27"
+    ],
+    "Adds": [
+      "s000024_N.tpf|new3||tex|false|N:\\sfx\\tex\\s000024_N.tpf",
+      "s000045_N.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\tex\\s000045_N.tpf",
+      "s216974_N.flver|new1||model|false|N:\\sfx\\model\\s216974_N.flver"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s000024_N.tpf new3",
+      "100001 N:\\sfx\\tex\\s000045_N.tpf new2",
+      "200000 N:\\sfx\\model\\s00017.flver 85",
+      "200001 N:\\sfx\\model\\s216974_N.flver new1",
+      "300000 N:\\sfx\\hkx\\s00007.anibnd 13",
+      "300001 N:\\sfx\\hkx\\s00010.anibnd 50",
+      "300002 N:\\sfx\\hkx\\s00014.anibnd 74",
+      "400000 N:\\sfx\\list\\f00014.ffxreslist 27"
+    ]
+  },
+  {
+    "Files": [],
+    "Adds": [
+      "s2263305_a.x|new3||tex|false|tex\\s2263305_a.x",
+      "s000008.x|new2||tex|false|tex\\s000008.x",
+      "s000053_N.x|new1|-|tex|false|tex\\s000053_N.x"
+    ],
+    "After": [
+      "0 tex\\s2263305_a.x new3",
+      "1 tex\\s000008.x new2",
+      "2 tex\\s000053_N.x new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00015.fxr 55",
+      "1 N:\\sfx\\effect\\f00024.fxr 84",
+      "200000 N:\\sfx\\model\\s00046.flver 67",
+      "300000 N:\\sfx\\hkx\\s00006.anibnd 31",
+      "300001 N:\\sfx\\hkx\\s00016.anibnd 42",
+      "300002 N:\\sfx\\hkx\\s00020.anibnd 76",
+      "300003 N:\\sfx\\hkx\\s00022.anibnd 17",
+      "400000 N:\\sfx\\list\\f00000.ffxreslist 54",
+      "400001 N:\\sfx\\list\\f00027.ffxreslist 74"
+    ],
+    "Adds": [
+      "s000005.flver|new1||model|true|N:\\sfx\\model\\s000005.flver"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00015.fxr 55",
+      "1 N:\\sfx\\effect\\f00024.fxr 84",
+      "200000 N:\\sfx\\model\\s00046.flver 67",
+      "200001 N:\\sfx\\model\\s000005.flver new1",
+      "300000 N:\\sfx\\hkx\\s00006.anibnd 31",
+      "300001 N:\\sfx\\hkx\\s00016.anibnd 42",
+      "300002 N:\\sfx\\hkx\\s00020.anibnd 76",
+      "300003 N:\\sfx\\hkx\\s00022.anibnd 17",
+      "400000 N:\\sfx\\list\\f00000.ffxreslist 54",
+      "400001 N:\\sfx\\list\\f00027.ffxreslist 74"
+    ]
+  },
+  {
+    "Files": [
+      "450000 s000032.anibnd 91"
+    ],
+    "Adds": [
+      "s000035.x|new3||tex|false|tex\\s000035.x",
+      "s000039.anibnd|new2|-|hkx|true|s000039.anibnd",
+      "s000010.tpf|new1|else/where\\tex\\s000001.tpf|tex|true|else/where\\tex\\s000010.tpf"
+    ],
+    "After": [
+      "100000 else/where\\tex\\s000010.tpf new1",
+      "450000 s000032.anibnd 91",
+      "450001 s000039.anibnd new2",
+      "450002 tex\\s000035.x new3"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:/sfx/model/s0031.flver 37",
+      "1 N:/sfx/model/s0046.flver 90"
+    ],
+    "Adds": [
+      "s000033_a.flv|new3|else/where\\model\\s000001.flv|model|true|else/where\\model\\s000033_a.flv",
+      "s000024_N.tpf|new2||tex|false|N:/sfx/tex/s000024_N.tpf",
+      "s2112229.flv|new1|else/where\\model\\s000001.flv|model|true|else/where\\model\\s2112229.flv"
+    ],
+    "After": [
+      "0 N:/sfx/model/s0031.flver 37",
+      "1 N:/sfx/model/s0046.flver 90",
+      "100000 N:/sfx/tex/s000024_N.tpf new2",
+      "200000 else/where\\model\\s000033_a.flv new3",
+      "200001 else/where\\model\\s2112229.flv new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000021.ffx 27",
+      "1 N:\\sfx\\effect\\f0000044.ffx 81",
+      "2 N:\\sfx\\tex\\s0017.tpf 56",
+      "3 N:\\sfx\\model\\s0059.flver 53"
+    ],
+    "Adds": [
+      "s000014.flv|new3|else/where\\model\\s000001.flv|model|true|else/where\\model\\s000014.flv",
+      "s1523233.tpf|new2|-|tex|false|N:\\sfx\\tex\\s1523233.tpf",
+      "s1587931_a.tpf|new1|-|tex|false|N:\\sfx\\tex\\s1587931_a.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000021.ffx 27",
+      "1 N:\\sfx\\effect\\f0000044.ffx 81",
+      "2 N:\\sfx\\tex\\s0017.tpf 56",
+      "3 N:\\sfx\\tex\\s1523233.tpf new2",
+      "4 N:\\sfx\\tex\\s1587931_a.tpf new1",
+      "5 N:\\sfx\\model\\s0059.flver 53",
+      "200002 else/where\\model\\s000014.flv new3"
+    ]
+  },
+  {
+    "Files": [
+      "470 N:\\sfx\\tex\\s000460.tpf 43",
+      "710 N:\\sfx\\tex\\s000460_n.tpf 28"
+    ],
+    "Adds": [
+      "s000016_N.tpf.dcx|new1||tex|true|N:\\sfx\\tex\\s000016_N.tpf.dcx"
+    ],
+    "After": [
+      "266 N:\\sfx\\tex\\s000016_N.tpf.dcx new1",
+      "470 N:\\sfx\\tex\\s000460.tpf 43",
+      "710 N:\\sfx\\tex\\s000460_n.tpf 28"
+    ]
+  },
+  {
+    "Files": [
+      "34 x000020.TPF 46",
+      "13 any\\s000014.tpf 35",
+      "20 any\\s000059.flv 21",
+      "2 s000043.tpf 71",
+      "9 x000017 18"
+    ],
+    "Adds": [
+      "s1302999_a.x|new3|-|tex|false|tex\\s1302999_a.x",
+      "s000006_a.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|s000006_a.tpf",
+      "s000037_a.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|false|s000037_a.tpf.dcx"
+    ],
+    "After": [
+      "34 x000020.TPF 46",
+      "35 s000006_a.tpf new2",
+      "36 s000037_a.tpf.dcx new1",
+      "13 any\\s000014.tpf 35",
+      "20 any\\s000059.flv 21",
+      "2 s000043.tpf 71",
+      "9 x000017 18",
+      "37 tex\\s1302999_a.x new3"
+    ]
+  },
+  {
+    "Files": [
+      "200000 N:\\sfx\\model\\s00009.flver 16",
+      "200001 N:\\sfx\\model\\s00055.flver 66",
+      "200002 N:\\sfx\\model\\s00057.flver 23",
+      "400000 N:\\sfx\\list\\f00011.ffxreslist 30"
+    ],
+    "Adds": [
+      "s000029.tpf|new3||tex|false|N:\\sfx\\tex\\s000029.tpf",
+      "s000030_n.x|new2||tex|false|N:\\sfx\\tex\\s000030_n.x",
+      "s000028_N.anibnd|new1||hkx|false|N:\\sfx\\hkx\\s000028_N.anibnd"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s000029.tpf new3",
+      "200000 N:\\sfx\\model\\s00009.flver 16",
+      "200001 N:\\sfx\\model\\s00055.flver 66",
+      "200002 N:\\sfx\\model\\s00057.flver 23",
+      "300000 N:\\sfx\\hkx\\s000028_N.anibnd new1",
+      "400000 N:\\sfx\\list\\f00011.ffxreslist 30",
+      "400001 N:\\sfx\\tex\\s000030_n.x new2"
+    ]
+  },
+  {
+    "Files": [
+      "360000 any/s000034.flv 44",
+      "17 any/s000007.flv 41",
+      "170000 any/x000027.tpf 62"
+    ],
+    "Adds": [
+      "s000009.flver|new3|-|model|false|model/s000009.flver",
+      "s1945166_a.flv|new2|else/where\\model\\s000001.flv|model|false|any/s1945166_a.flv",
+      "s000057_N.tpf|new1|-|tex|false|any/s000057_N.tpf"
+    ],
+    "After": [
+      "360000 any/s000034.flv 44",
+      "360001 any/s1945166_a.flv new2",
+      "17 any/s000007.flv 41",
+      "170000 any/x000027.tpf 62",
+      "170001 any/s000057_N.tpf new1",
+      "360002 model/s000009.flver new3"
+    ]
+  },
+  {
+    "Files": [
+      "290 N:\\sfx\\tex\\s000280.tpf 72",
+      "370 N:\\sfx\\tex\\s000360.tpf 38",
+      "390 N:\\sfx\\tex\\s000380.tpf 87",
+      "1630 N:\\sfx\\model\\s000380.flv 53"
+    ],
+    "Adds": [
+      "s2742160_a.tpf.dcx|new1||tex|true|N:\\sfx\\tex\\s2742160_a.tpf.dcx"
+    ],
+    "After": [
+      "290 N:\\sfx\\tex\\s000280.tpf 72",
+      "370 N:\\sfx\\tex\\s000360.tpf 38",
+      "390 N:\\sfx\\tex\\s000380.tpf 87",
+      "391 N:\\sfx\\tex\\s2742160_a.tpf.dcx new1",
+      "1630 N:\\sfx\\model\\s000380.flv 53"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\tex\\s0047.tpf 93",
+      "1 N:\\sfx\\model\\s0000.flver 45",
+      "2 N:\\sfx\\model\\s0026.flver 37"
+    ],
+    "Adds": [
+      "s000038_N.tpf.dcx|new1|else/where\\tex\\s000001.tpf.dcx|tex|false|N:\\sfx\\tex\\s000038_N.tpf.dcx"
+    ],
+    "After": [
+      "0 N:\\sfx\\tex\\s0047.tpf 93",
+      "1 N:\\sfx\\tex\\s000038_N.tpf.dcx new1",
+      "2 N:\\sfx\\model\\s0000.flver 45",
+      "3 N:\\sfx\\model\\s0026.flver 37"
+    ]
+  },
+  {
+    "Files": [
+      "100000 N:\\sfx\\tex\\s00010_a.tpf 1",
+      "100001 N:\\sfx\\tex\\s00016_a.tpf 62",
+      "100002 N:\\sfx\\tex\\s00045_a.tpf 98",
+      "300000 N:\\sfx\\hkx\\s00015.anibnd 38",
+      "300001 N:\\sfx\\hkx\\s00037.anibnd 11",
+      "300002 N:\\sfx\\hkx\\s00045.anibnd 83",
+      "400000 N:\\sfx\\list\\f00010.ffxreslist 29",
+      "400001 N:\\sfx\\list\\f00022.ffxreslist 54",
+      "400002 N:\\sfx\\list\\f00038.ffxreslist 12",
+      "400003 N:\\sfx\\list\\f00056.ffxreslist 37"
+    ],
+    "Adds": [
+      "s203627.anibnd|new3|-|hkx|true|N:\\sfx\\hkx\\s203627.anibnd",
+      "s000036_N.tpf.dcx|new2|-|tex|false|N:\\sfx\\tex\\s000036_N.tpf.dcx",
+      "s2397393_n.tpf|new1||tex|false|N:\\sfx\\tex\\s2397393_n.tpf"
+    ],
+    "After": [
+      "100000 N:\\sfx\\tex\\s00010_a.tpf 1",
+      "100001 N:\\sfx\\tex\\s00016_a.tpf 62",
+      "100002 N:\\sfx\\tex\\s00045_a.tpf 98",
+      "100003 N:\\sfx\\tex\\s000036_N.tpf.dcx new2",
+      "100004 N:\\sfx\\tex\\s2397393_n.tpf new1",
+      "300000 N:\\sfx\\hkx\\s00015.anibnd 38",
+      "300001 N:\\sfx\\hkx\\s00037.anibnd 11",
+      "300002 N:\\sfx\\hkx\\s00045.anibnd 83",
+      "300003 N:\\sfx\\hkx\\s203627.anibnd new3",
+      "400000 N:\\sfx\\list\\f00010.ffxreslist 29",
+      "400001 N:\\sfx\\list\\f00022.ffxreslist 54",
+      "400002 N:\\sfx\\list\\f00038.ffxreslist 12",
+      "400003 N:\\sfx\\list\\f00056.ffxreslist 37"
+    ]
+  },
+  {
+    "Files": [
+      "40 tex\\s000030.tpf 21",
+      "150 tex\\s000140.tpf 11",
+      "190 tex\\s000180.tpf 46",
+      "280 tex\\s000030_n.tpf 76",
+      "390 tex\\s000140_n.tpf 4",
+      "420 tex\\s000410.tpf 24",
+      "1280 model\\s000030.flv 56",
+      "1390 model\\s000140.flv 62",
+      "1430 model\\s000180.flv 58"
+    ],
+    "Adds": [
+      "s1611148_n.tpf|new2||tex|false|tex\\s1611148_n.tpf",
+      "s1049415.flver|new1|-|model|false|model\\s1049415.flver"
+    ],
+    "After": [
+      "40 tex\\s000030.tpf 21",
+      "150 tex\\s000140.tpf 11",
+      "190 tex\\s000180.tpf 46",
+      "280 tex\\s000030_n.tpf 76",
+      "390 tex\\s000140_n.tpf 4",
+      "420 tex\\s000410.tpf 24",
+      "421 tex\\s1611148_n.tpf new2",
+      "1280 model\\s000030.flv 56",
+      "1390 model\\s000140.flv 62",
+      "1430 model\\s000180.flv 58",
+      "1431 model\\s1049415.flver new1"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f0000002.ffx 54",
+      "1 N:\\sfx\\effect\\f0000042.ffx 93",
+      "2 N:\\sfx\\effect\\f0000052.ffx 15",
+      "3 N:\\sfx\\tex\\s0003.tpf 11",
+      "4 N:\\sfx\\tex\\s0021.tpf 28",
+      "5 N:\\sfx\\tex\\s0039.tpf 99",
+      "6 N:\\sfx\\tex\\s0051.tpf 2",
+      "7 N:\\sfx\\model\\s0004.flver 67",
+      "8 N:\\sfx\\model\\s0033.flver 28",
+      "9 N:\\sfx\\model\\s0034.flver 76"
+    ],
+    "Adds": [
+      "s000032_n.tpf|new2|else/where\\tex\\s000001.tpf|tex|false|N:\\sfx\\tex\\s000032_n.tpf",
+      "s508938_N.tpf|new1||tex|false|N:\\sfx\\tex\\s508938_N.tpf"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f0000002.ffx 54",
+      "1 N:\\sfx\\effect\\f0000042.ffx 93",
+      "2 N:\\sfx\\effect\\f0000052.ffx 15",
+      "3 N:\\sfx\\tex\\s0003.tpf 11",
+      "4 N:\\sfx\\tex\\s0021.tpf 28",
+      "5 N:\\sfx\\tex\\s0039.tpf 99",
+      "6 N:\\sfx\\tex\\s0051.tpf 2",
+      "7 N:\\sfx\\tex\\s000032_n.tpf new2",
+      "8 N:\\sfx\\tex\\s508938_N.tpf new1",
+      "9 N:\\sfx\\model\\s0004.flver 67",
+      "10 N:\\sfx\\model\\s0033.flver 28",
+      "11 N:\\sfx\\model\\s0034.flver 76"
+    ]
+  },
+  {
+    "Files": [
+      "0 N:\\sfx\\effect\\f00000.fxr 28",
+      "1 N:\\sfx\\effect\\f00026.fxr 98",
+      "2 N:\\sfx\\effect\\f00055.fxr 76",
+      "100000 N:\\sfx\\tex\\s00021_a.tpf 58",
+      "100001 N:\\sfx\\tex\\s00023_a.tpf 11",
+      "100002 N:\\sfx\\tex\\s00038_a.tpf 56",
+      "300000 N:\\sfx\\hkx\\s00011.anibnd 26",
+      "300001 N:\\sfx\\hkx\\s00021.anibnd 39",
+      "300002 N:\\sfx\\hkx\\s00025.anibnd 81",
+      "300003 N:\\sfx\\hkx\\s00026.anibnd 16",
+      "400000 N:\\sfx\\list\\f00014.ffxreslist 93"
+    ],
+    "Adds": [
+      "s2105624_n.flver|new2||model|true|N:\\sfx\\model\\s2105624_n.flver",
+      "s688295_N.flver|new1||model|false|N:\\sfx\\model\\s688295_N.flver"
+    ],
+    "After": [
+      "0 N:\\sfx\\effect\\f00000.fxr 28",
+      "1 N:\\sfx\\effect\\f00026.fxr 98",
+      "2 N:\\sfx\\effect\\f00055.fxr 76",
+      "100000 N:\\sfx\\tex\\s00021_a.tpf 58",
+      "100001 N:\\sfx\\tex\\s00023_a.tpf 11",
+      "100002 N:\\sfx\\tex\\s00038_a.tpf 56",
+      "200000 N:\\sfx\\model\\s2105624_n.flver new2",
+      "200001 N:\\sfx\\model\\s688295_N.flver new1",
+      "300000 N:\\sfx\\hkx\\s00011.anibnd 26",
+      "300001 N:\\sfx\\hkx\\s00021.anibnd 39",
+      "300002 N:\\sfx\\hkx\\s00025.anibnd 81",
+      "300003 N:\\sfx\\hkx\\s00026.anibnd 16",
+      "400000 N:\\sfx\\list\\f00014.ffxreslist 93"
+    ]
+  },
+  {
+    "Files": [
+      "28 N:\\sfx\\any\\s000022.TPF 56",
+      "23 N:\\sfx\\any\\x000027 79"
+    ],
+    "Adds": [
+      "s000027_N.tpf.dcx|new2|-|tex|true|N:\\sfx\\any\\s000027_N.tpf.dcx",
+      "s1057084.tpf|new1||tex|false|N:\\sfx\\any\\s1057084.tpf"
+    ],
+    "After": [
+      "28 N:\\sfx\\any\\s000022.TPF 56",
+      "29 N:\\sfx\\any\\s000027_N.tpf.dcx new2",
+      "30 N:\\sfx\\any\\s1057084.tpf new1",
+      "23 N:\\sfx\\any\\x000027 79"
+    ]
+  },
+  {
+    "Files": [
+      "200000 N:\\sfx\\model\\s00001.flver 14",
+      "200001 N:\\sfx\\model\\s00054.flver 96",
+      "200002 N:\\sfx\\model\\s00058.flver 36",
+      "300000 N:\\sfx\\hkx\\s00017.anibnd 72",
+      "300001 N:\\sfx\\hkx\\s00026.anibnd 52",
+      "300002 N:\\sfx\\hkx\\s00048.anibnd 9",
+      "300003 N:\\sfx\\hkx\\s00053.anibnd 65",
+      "400000 N:\\sfx\\list\\f00012.ffxreslist 86",
+      "400001 N:\\sfx\\list\\f00017.ffxreslist 64",
+      "400002 N:\\sfx\\list\\f00034.ffxreslist 25"
+    ],
+    "Adds": [
+      "s000001.flv|new3|else/where\\model\\s000001.flv|model|false|else/where\\model\\s000001.flv",
+      "s000003.flver|new2||model|true|N:\\sfx\\model\\s000003.flver",
+      "s000022_n.flver|new1||model|false|N:\\sfx\\model\\s000022_n.flver"
+    ],
+    "After": [
+      "200000 N:\\sfx\\model\\s00001.flver 14",
+      "200001 N:\\sfx\\model\\s00054.flver 96",
+      "200002 N:\\sfx\\model\\s00058.flver 36",
+      "200003 N:\\sfx\\model\\s000003.flver new2",
+      "200004 N:\\sfx\\model\\s000022_n.flver new1",
+      "300000 N:\\sfx\\hkx\\s00017.anibnd 72",
+      "300001 N:\\sfx\\hkx\\s00026.anibnd 52",
+      "300002 N:\\sfx\\hkx\\s00048.anibnd 9",
+      "300003 N:\\sfx\\hkx\\s00053.anibnd 65",
+      "400000 N:\\sfx\\list\\f00012.ffxreslist 86",
+      "400001 N:\\sfx\\list\\f00017.ffxreslist 64",
+      "400002 N:\\sfx\\list\\f00034.ffxreslist 25",
+      "400003 else/where\\model\\s000001.flv new3"
+    ]
+  }
+]
