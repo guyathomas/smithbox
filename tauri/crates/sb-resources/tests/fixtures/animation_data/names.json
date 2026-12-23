@@ -18,7 +18,8 @@
     "c0000.anibnd.dcx",
     "c0000_a00_hi.anibnd.dcx",
     "c0000_a00_lo.anibnd.dcx",
-    "c0000_a100_hi.anibnd.dcx"
+    "c0000_a100_hi.anibnd.dcx",
+    "c2010_éa.anibnd.dcx"
   ],
   "Binders": [
     {
@@ -29,6 +30,7 @@
         "/chr/c2010_a.anibnd.dcx",
         "/chr/c2010_a.b.anibnd.dcx",
         "/chr/c2010_B.anibnd.dcx",
+        "/chr/c2010_éa.anibnd.dcx",
         "/chr/c2010_aab.anibnd.dcx",
         "/chr/c2010_a_b.anibnd.dcx",
         "/chr/C2010_Div00.anibnd",
@@ -43,6 +45,7 @@
         "/chr/c2010_a.anibnd.dcx",
         "/chr/c2010_a.b.anibnd.dcx",
         "/chr/c2010_B.anibnd.dcx",
+        "/chr/c2010_éa.anibnd.dcx",
         "/chr/c2010_aab.anibnd.dcx",
         "/chr/c2010_a_b.anibnd.dcx",
         "/chr/C2010_Div00.anibnd",

@@ -1019,8 +1019,14 @@ internal static class Packages
             Binders.File(3000, "a00_3000.hkx", ds1r.Build([], [new("", Clip(ClipKind.Spline, 4), [2, 0], [])]))));
         Put("ds1r/chr/c3290.chrbnd.dcx", Binders.Write(ProjectType.DS1R, Binders.File(200, "c3290.flver", [0]), Binders.File(300, "c3290_a.hkx", ragdoll[..500]),
             Binders.File(301, "c3290_b.hkx", ds1r.Build([], [])), Binders.File(302, "c3290.HKX", ragdoll)));
-        Load("ds1r", ProjectType.DS1R, AnimatedModelKind.Character, "c3290", "/chr/c3290.chrbnd.dcx");
-        Load("ds1r", ProjectType.DS1R, AnimatedModelKind.Character, "c3291", "/chr/c3291.chrbnd.dcx");
+        // The ragdoll isn't used for the animations of another character, nor by one that has none
+        var withRagdoll = Binders.Write(ProjectType.DS1R, Binders.File(300, "ragdoll.hkx", ragdoll));
+        Put("ds1r/chr/c3291.chrbnd.dcx", withRagdoll);
+        Put("ds1r/chr/c3301.chrbnd.dcx", withRagdoll);
+        Put("ds1r/chr/c3301.anibnd.dcx", Binders.Write(ProjectType.DS1R, Binders.File(1, "nothing.txt", [0])));
+        Put("ds1r/chr/c3300.anibnd.dcx", Binders.Write(ProjectType.DS1R, Binders.File(1000000, "Skeleton.hkx", ds1r.Build([body], [])),
+            Binders.File(3000, "a00_3000.hkx", ds1r.Build([], [new("", Clip(ClipKind.Spline, 15), [], [])]))));
+        foreach (var name in new[] { "c3290", "c3291", "c3301", "c3302" }) Load("ds1r", ProjectType.DS1R, AnimatedModelKind.Character, name, $"/chr/{name}.chrbnd.dcx");
 
         // Dark Souls III: clips in several binders, the animations of another character, and objects
         var ds3 = new HavokFileBuilder(HavokProfile.DS3);
@@ -1073,7 +1079,7 @@ internal static class Names
         [
             "c2010.anibnd.dcx", "c2010_div01.anibnd.dcx", "C2010_Div00.anibnd", "c2010_a.anibnd.dcx", "c2010_B.anibnd.dcx", "c2010_.anibnd", "c20101.anibnd.dcx", "c2010.chrbnd.dcx",
             "c2010.anibnd", "xc2010.anibnd", "c2010x_a.anibnd", "c2010_a.b.anibnd.dcx", "c2010_a_b.anibnd.dcx", "c2010_aab.anibnd.dcx", "c2010.anibnd.dcx.bak", "c0000.anibnd.dcx",
-            "c0000_a00_hi.anibnd.dcx", "c0000_a00_lo.anibnd.dcx", "c0000_a100_hi.anibnd.dcx"
+            "c0000_a00_hi.anibnd.dcx", "c0000_a00_lo.anibnd.dcx", "c0000_a100_hi.anibnd.dcx", "c2010_éa.anibnd.dcx"
         ];
         var folder = Directory.CreateTempSubdirectory("animation_data").FullName;
         object[] binders;
