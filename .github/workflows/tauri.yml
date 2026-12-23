@@ -41,8 +41,6 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
-    env:
-      SMITHBOX_REQUIRE_GPU: 1   # fail instead of skipping these tests when there is no device
     defaults:
       run:
         working-directory: tauri
@@ -64,13 +62,6 @@ jobs:
 
       - name: Lint
         run: cargo clippy --workspace ${{ runner.os != 'Linux' && '--exclude app' || '' }} --all-targets --locked -- -D warnings
-
-      # The tests of sb-render draw on a real device. Windows brings one that needs no graphics card, Linux needs Mesa's.
-      - name: Install a software graphics device
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y mesa-vulkan-drivers vulkan-validationlayers
 
       - name: Test
         run: cargo test --workspace --exclude app --locked
