@@ -1,13 +1,80 @@
 //! The mass edit language: commands that change many rows and fields at once. Package `param-mass-edit-engine`
 //! (tauri/docs/map-param-2.md §7).
+//!
+//! ```text
+//! ## Every weapon that costs something costs half
+//! param EquipParamWeapon: prop sellValue [1-9].*: sellValue: / 2;
+//! selection: Name: prepend "New ";
+//! ```
+//!
+//! `param EquipParamWeapon`, `prop ..` and `sellValue` are searches ([`crate::search_engine`], strict); what follows is an
+//! operation with its arguments, `scale 2:100`. An argument can be a function (`vanilla`, `average sellValue all`), a variable
+//! (`$x`) or `"a text"`. Rows are also those that are selected or copied, and there are operations for rows (`copy`, `paste`)
+//! and for the variables. `\;` and `\:` don't separate anything.
+//!
+//! Each command sees what those before it did. All of them are one step of the history; when one fails, everything is
+//! taken back. A search that fails finds nothing, and is told at the end, because a script for many params can meet some
+//! that don't have its fields.
+//!
+//! Different from the C#, where the results were clearly not meant:
+//! - A `##` line in front of a command, without a `;` at its end, was taken for a part of the command, which then found
+//!   nothing; on the first line of a script it hid the command. The scripts that come with Smithbox have such lines.
+//! - A line break in front of `newvar`, `clear` or `clearvars`, or behind the name of a function, was an error.
+//! - After a script that failed, what it copied and its variables stayed.
+//! - A message says what is wrong, where it had the text of an exception with the place in the source. In those about the
+//!   number of arguments, those needed and those there were mixed up.
+//! - `+` puts exactly the given text behind a text. `+ 007` added a `7`.
+//! - `round`, `ceil` and `floor` failed for whole numbers. They leave them as they are.
+//! - A number that is too large for a field of a few bits lost its upper bits. It is an error, as in the Fields panel.
+//! - `min`, `max` and `randFrom` failed for `ID` and `Name`; `randFrom` gave the name of a type for bytes, and `mode` took
+//!   equal bytes for different ones. `randint` couldn't have the greatest number as its maximum.
+//! - `vanilla`, `aux` and the like took the first row with the ID. Of several they take the one in the same place, like the
+//!   rest of the Param Editor.
+//! - A function whose search failed said that there are no elements. Now that search says why.
+//! - `selection` and `clipboard` needed a param in the view, and `clipboard` used it for functions like `average`. The
+//!   latter works without one, and uses the param that the rows were copied from.
+//! - Fields of params of other projects were changed in memory, but never saved. They are left out; when a command is only
+//!   for those, it fails.
+//! - `modified` and the like compare with what the commands before made of the rows, not with how it was before the script.
+//! - Setting the name of a row that has none to nothing isn't a change.
+//! - A row counts once for a param, also when it was pasted over in between.
+//! - At most as many rows as a param can have are copied.
+//! - A `newvar` without a `:` at the start of a template ends its inputs. The template couldn't be loaded.
+//!
+//! `search_engine/pattern.rs` has how the patterns of `replacex` differ from those of .NET.
+//!
+//! Nothing is refused while the params are saved, as a save has its own copy.
+//!
+//! Not there yet: the searches `fmg` and `modifiedfilter` (see [`crate::search_engine`]).
 
-use sb_contract::{AppError, Project, Registry, Result};
+mod arguments;
+mod commands;
+mod copies;
+mod help;
+mod operations;
+mod run;
+mod script;
+mod template;
+
+use sb_contract::{AppError, Description, Project, Registry, Result};
+use sb_edit::Edit;
 use sb_params::Value;
 use sb_settings::Localization;
 use serde::Serialize;
 use ts_rs::TS;
 
-pub fn register(_r: &mut Registry) {}
+pub use commands::{FilterKind, MassEditFilter, MassEditHelp, MassEditOperation, MassEditScript, MassEditVariable};
+pub use help::{help, OperationHelp, OperationKind};
+pub use template::Template;
+
+use crate::edit_core::{Clipboard, HISTORY};
+use crate::search_engine::Variables;
+use operations::Work;
+use run::{on_one_line, run, Done, Stop};
+
+pub fn register(r: &mut Registry) {
+    commands::register(r);
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
 #[ts(rename = "MassEditOutcome")]
@@ -26,7 +93,7 @@ pub struct MassEditResult {
     pub outcome: Outcome,
     /// For the user, with line breaks.
     pub text: String,
-    /// How many changes were made: of fields, and of rows that were added or removed.
+    /// How many changes were made: of fields, and of rows that were added.
     pub changed: usize,
     /// The params that were changed, the one with the most changes first.
     pub params: Vec<ParamStats>,
@@ -43,49 +110,125 @@ pub struct ParamStats {
 }
 
 /// Runs a script for a view, as one step of the history. A script that fails is an answer, not an error.
-pub fn apply(_project: &mut Project, _view: u32, _script: &str) -> Result<MassEditResult> {
-    Err(AppError::unsupported("Not there yet"))
+pub fn apply(project: &mut Project, view: u32, script: &str) -> Result<MassEditResult> {
+    let words = project.shared.get::<Localization>();
+    let name = words.format("PARAM_Action_Name_Mass_Edit", &[&on_one_line(script, 60)]);
+    let description = Description { name, details: Some(script.trim().to_owned()) };
+    let before = Kept::of(project);
+    let mut failed = None;
+    let done = project.group(HISTORY, description, |project| {
+        run(project, view, script).map_err(|stop| match stop {
+            Stop::Error(error) => error,
+            Stop::Failed { outcome, text, has_changed } => {
+                failed = Some((outcome, text, has_changed));
+                AppError::invalid("The script failed")
+            }
+        })
+    });
+    match done {
+        Ok((done, _)) => Ok(success(done, &words)),
+        Err(error) => {
+            before.put_back(project);
+            let (outcome, text, has_changed) = failed.ok_or_else(|| error.clone())?;
+            Ok(failure(outcome, text, has_changed, error.details.as_deref(), &words))
+        }
+    }
 }
 
 /// What [`apply`] would do. Afterwards everything is as it was, also the copied rows and the variables.
-pub fn preview(_project: &mut Project, _view: u32, _script: &str) -> Result<MassEditResult> {
-    Err(AppError::unsupported("Not there yet"))
+pub fn preview(project: &mut Project, view: u32, script: &str) -> Result<MassEditResult> {
+    let words = project.shared.get::<Localization>();
+    let before = Kept::of(project);
+    let done = project.trial(|project| Ok(run(project, view, script)));
+    before.put_back(project);
+    match done? {
+        Ok(done) => {
+            let result = success(done, &words);
+            let text = format!("{}\n{}", words.get("PARAM_MassEdit_Result_Preview_Header"), result.text);
+            Ok(MassEditResult { text, ..result })
+        }
+        Err(Stop::Error(error)) => Err(error),
+        Err(Stop::Failed { outcome, text, has_changed }) => Ok(failure(outcome, text, has_changed, None, &words)),
+    }
 }
 
 /// What an operation makes of the value of a field. `name` is one of [`help`], such as `+` or `replace`. The answer has the
 /// type of `value`.
-pub fn operate(_name: &str, _value: &Value, _args: &[String], _texts: &Localization) -> Result<Value> {
-    Err(AppError::unsupported("Not there yet"))
+pub fn operate(name: &str, value: &Value, args: &[String], texts: &Localization) -> Result<Value> {
+    let operation = help::find(help::FIELD, name);
+    let operation = operation.ok_or_else(|| AppError::invalid(format!("There is no operation {name}")))?;
+    if args.len() != operation.args.len() {
+        let hints: Vec<_> = operation.args.iter().map(|key| texts.get(key)).collect();
+        let hints = hints.join(", ");
+        return Err(AppError::invalid(
+            texts.format("PARAM_SE_Error_Missing_Args", &[&name, &operation.args.len(), &hints]),
+        ));
+    }
+    Work::new(name, args, texts)?.on(value, texts)
 }
 
-/// What an operation is for.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum OperationKind {
-    /// The first word of a command: `clear`, `newvar`.
-    Global,
-    /// Rows: `copy`, `paste`.
-    Row,
-    /// The value of a field: `+`, `replace`.
-    Field,
-    /// The value of a variable.
-    Variable,
-    /// Gives an argument its value: `self`, `vanilla`, `average`.
-    Argument,
+/// What a script changes beside the params, which the history doesn't put back.
+struct Kept {
+    clipboard: Option<Clipboard>,
+    variables: Option<Variables>,
 }
 
-/// An operation or a function for arguments, for completing what is typed and for help. The texts are localization keys.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct OperationHelp {
-    pub kind: OperationKind,
-    pub name: &'static str,
-    /// What each argument is.
-    pub args: &'static [&'static str],
-    pub text: &'static str,
-    /// C# shows it only when there are params of other projects to compare with.
-    pub for_others: bool,
+impl Kept {
+    fn of(project: &Project) -> Self {
+        Self { clipboard: project.parts.get().ok().cloned(), variables: project.parts.get().ok().cloned() }
+    }
+
+    fn put_back(self, project: &mut Project) {
+        match self.clipboard {
+            Some(clipboard) => project.parts.insert(clipboard),
+            None => project.parts.remove(),
+        };
+        match self.variables {
+            Some(variables) => project.parts.insert(variables),
+            None => project.parts.remove(),
+        };
+    }
 }
 
-/// Every operation, in the order of the C#.
-pub fn help() -> Vec<OperationHelp> {
-    Vec::new()
+fn success(done: Done, words: &Localization) -> MassEditResult {
+    const MOST_PARAMS: usize = 8;
+    const MOST_WARNINGS: usize = 5;
+    let mut lines = vec![words.format("PARAM_MassEdit_Result_Success_Cells_Affected", &[&done.changed])];
+    lines.extend(done.params.iter().take(MOST_PARAMS).map(|stats| {
+        let ParamStats { param, rows, fields, added } = stats;
+        let text = match added {
+            0 => words.format("PARAM_MassEdit_Result_Param_Stats", &[param, rows, fields]),
+            _ => words.format("PARAM_MassEdit_Result_Param_Stats_Added", &[param, rows, fields, added]),
+        };
+        format!("  {text}")
+    }));
+    if done.params.len() > MOST_PARAMS {
+        lines.push(format!("  ... (+{})", done.params.len() - MOST_PARAMS));
+    }
+    if !done.warnings.is_empty() {
+        lines.push(words.get("PARAM_MassEdit_Result_Search_Warnings").to_owned());
+        lines.extend(done.warnings.iter().take(MOST_WARNINGS).map(|warning| format!("- {warning}")));
+    }
+    if done.warnings.len() > MOST_WARNINGS {
+        lines.push(format!("- ... (+{})", done.warnings.len() - MOST_WARNINGS));
+    }
+    MassEditResult { outcome: Outcome::Success, text: lines.join("\n"), changed: done.changed, params: done.params }
+}
+
+/// `not_undone` is what went wrong when the commands before were undone.
+fn failure(
+    outcome: Outcome,
+    mut text: String,
+    has_changed: bool,
+    not_undone: Option<&str>,
+    words: &Localization,
+) -> MassEditResult {
+    if has_changed {
+        text.push('\n');
+        text.push_str(&match not_undone {
+            None => words.get("PARAM_MassEdit_Result_Rolled_Back").to_owned(),
+            Some(why) => words.format("PARAM_MassEdit_Result_Rollback_Failed", &[&why]),
+        });
+    }
+    MassEditResult { outcome, text, changed: 0, params: Vec::new() }
 }

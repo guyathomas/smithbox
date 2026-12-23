@@ -1,0 +1,106 @@
+[
+  {
+    "Text": "",
+    "Preamble": [],
+    "Inputs": [],
+    "Script": "\n"
+  },
+  {
+    "Text": "##a",
+    "Preamble": [
+      "##a"
+    ],
+    "Inputs": [],
+    "Script": "##a\nclear;\nclearvars;\n\n"
+  },
+  {
+    "Text": "##a\n",
+    "Preamble": [
+      "##a"
+    ],
+    "Inputs": [],
+    "Script": "##a\nclear;\nclearvars;\n\n"
+  },
+  {
+    "Text": "newvar a:1;\nnewvar b:2;\n",
+    "Preamble": [],
+    "Inputs": [
+      [
+        "a",
+        "1"
+      ],
+      [
+        "b",
+        "2"
+      ]
+    ],
+    "Script": "newvar a:1;\nnewvar b:2;\n"
+  },
+  {
+    "Text": "##a\n##b\nnewvar x:1;\n## not in front\nnewvar y:2;\nselection: weight: = $x;",
+    "Preamble": [
+      "##a",
+      "##b"
+    ],
+    "Inputs": [
+      [
+        "x",
+        "1"
+      ]
+    ],
+    "Script": "##a\n##b\nclear;\nclearvars;\nnewvar x:1;\n## not in front\nnewvar y:2;\nselection: weight: = $x;"
+  },
+  {
+    "Text": "##a\r\nnewvar x:1:2;;\r\n\r\nclear;",
+    "Preamble": [
+      "##a"
+    ],
+    "Inputs": [
+      [
+        "x",
+        "1:2;"
+      ]
+    ],
+    "Script": "##a\nclear;\nclearvars;\nnewvar x:1:2;;\n\nclear;"
+  },
+  {
+    "Text": "selection: weight: = 1;",
+    "Preamble": [],
+    "Inputs": [],
+    "Script": "\nselection: weight: = 1;"
+  },
+  {
+    "Text": "\n##a\nnewvar a:1;",
+    "Preamble": [],
+    "Inputs": [],
+    "Script": "\n\n##a\nnewvar a:1;"
+  },
+  {
+    "Text": "newvar a:1\nnewvar  b:2;\n newvar c:3;",
+    "Preamble": [],
+    "Inputs": [
+      [
+        "a",
+        "1"
+      ],
+      [
+        " b",
+        "2"
+      ]
+    ],
+    "Script": "newvar a:1;\nnewvar  b:2;\n newvar c:3;"
+  },
+  {
+    "Text": "## a\nnewvar a:;\nselection",
+    "Preamble": [
+      "## a"
+    ],
+    "Inputs": [
+      [
+        "a",
+        ""
+      ]
+    ],
+    "Script": "## a\nclear;\nclearvars;\nnewvar a:;\nselection"
+  }
+]
