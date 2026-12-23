@@ -13,5 +13,8 @@
 "m": {"m":"DES ER AC6 NR DB_NT DB","<ArgumentOutOfRangeException>":"DS1 DS1R DS2S DS3 BB SDT DS2"},
 "": {"":"DES ER AC6 NR DB_NT DB","<ArgumentOutOfRangeException>":"DS1 DS1R DS2S DS3 BB SDT DS2"},
 "é": {"é":"DES ER AC6 NR DB_NT DB","<ArgumentOutOfRangeException>":"DS1 DS1R DS2S DS3 BB SDT DS2"},
-"日本語": {"日本語":"DES ER AC6 NR DB_NT DB","<ArgumentOutOfRangeException>":"DS1 DS1R DS2S DS3 BB SDT DS2"}
+"日本語": {"日本語":"DES ER AC6 NR DB_NT DB","<ArgumentOutOfRangeException>":"DS1 DS1R DS2S DS3 BB SDT DS2"},
+"m28_00_00_01": {"m28_00_00_01":"DES ER AC6 NR DB_NT DB","m28_00_00_00":"DS1 DS1R DS2S DS3 BB SDT DS2"},
+"m98_00_00_01": {"m98_00_00_01":"DES ER AC6 NR DB_NT DB","m98_00_00_00":"DS1 DS1R DS2S DS3 BB SDT DS2"},
+"M29_00_00_01": {"M29_00_00_01":"DES ER AC6 NR DB_NT DB","M29_00_00_00":"DS1 DS1R DS2S DS3 BB SDT DS2"}
 }

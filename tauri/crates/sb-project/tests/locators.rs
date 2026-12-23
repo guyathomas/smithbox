@@ -240,20 +240,32 @@ fn many_random_paths_lead_to_the_files_of_the_reference() {
     }
 }
 
+/// The files are those that the C# gives with .NET's `Path` for Windows in place of the one for Linux.
 #[test]
 fn slashes_of_both_kinds_separate_as_on_windows() {
+    use ProjectType::*;
+
     let (_folder, projects) = for_every_game(&[]);
-    let of = |game: ProjectType, path: &str| show(relative_path(&projects[game.folder()], path));
-    // A part that starts with a slash drops those before it
-    assert_eq!(of(ProjectType::ER, r"chr/\c1000/model"), "/c1000.chrbnd.dcx");
-    assert_eq!(of(ProjectType::ER, r"map/m10_00_00_00/model/\\m0"), "/m0.mapbnd.dcx");
-    assert_eq!(of(ProjectType::DS2S, r"parts/wp\x/model"), "/model/parts/weapon/wp/x.bnd");
-    assert_eq!(of(ProjectType::ER, r"chr/a\/model"), "/chr/a/.chrbnd.dcx");
-    // Only the file name of a collision counts
-    assert_eq!(of(ProjectType::ER, r"obj/aeg099_001/collision/x\y.z\a.b.hkx"), "/asset/aeg/aeg099/a.b.geomhkxbnd.dcx");
-    assert_eq!(of(ProjectType::AC6, r"obj/aeg099_001/collision/a.b\c"), "/asset/environment/geometry/c.geomhkxbnd.dcx");
-    assert_eq!(of(ProjectType::ER, r"chr/..\c1000/model"), "/");
-    assert_eq!(of(ProjectType::ER, "chr/c:/model"), "/");
+    let cases = [
+        // A part that starts with a slash drops those before it
+        (ER, r"chr/\c1000/model", "/c1000.chrbnd.dcx"),
+        (ER, r"map/m10_00_00_00/model/\\m0", "/m0.mapbnd.dcx"),
+        (DS1, r"map/m10_00_00_00/hit/lo/\x.hkx", "/x.hkx"),
+        (DES, r"map/tex/\m02/own", "/m02.tpf"),
+        (DS2S, r"parts/wp\x/model", "/model/parts/weapon/wp/x.bnd"),
+        (DS2S, r"menu/ic_area_\x/tex", "/menu/tex/icon/bonfire_area/ic_area_/x.tpf"),
+        (DS3, r"map/tex/m10\/0000", "/map/m10/m10/_0000.tpfbhd"),
+        (ER, r"chr/a\/model", "/chr/a/.chrbnd.dcx"),
+        // Only the file name of a collision counts
+        (ER, r"obj/aeg099_001/collision/x\y.z\a.b.hkx", "/asset/aeg/aeg099/a.b.geomhkxbnd.dcx"),
+        (AC6, r"obj/aeg099_001/collision/a.b\c", "/asset/environment/geometry/c.geomhkxbnd.dcx"),
+        // These have a file in C#, one that can't be
+        (ER, r"chr/..\c1000/model", "/"),
+        (ER, "chr/c:/model", "/"),
+    ];
+    for (game, path, expected) in cases {
+        assert_eq!(show(relative_path(&projects[game.folder()], path)), expected, "{game:?} {path}");
+    }
 }
 
 #[test]
@@ -443,6 +455,22 @@ fn files_are_found_in_any_case() {
     assert_eq!(of("DES", "map/m02_00_00_00/model/m0001b0"), "/map/m02_00_00_00/m0001b0.flver");
     assert_eq!(of("DS1", "chr/c1000/tex"), "/chr/c1000/c1000.tpf");
     assert_eq!(of("DS1", "chr/c1001/tex"), "/chr/c1001.chrbnd");
+}
+
+#[test]
+fn a_map_of_demons_souls_has_textures_of_its_own() {
+    let files = ["map/m02_00_00_00/m02_00_00_00.tpf", "map/m02/m02.tpf"].map(str::to_owned);
+    let (_folder, projects) = for_every_game(&files);
+    let of = |map| {
+        let textures = textures::map_textures(&projects["DES"], map);
+        textures.into_iter().map(|textures| textures.virtual_path.unwrap()).collect::<Vec<_>>()
+    };
+    assert_eq!(of("m02_00_00_00"), ["map/tex/m02_00_00_00/own"]);
+    assert!(of("m02_01_00_00").is_empty());
+    // An area isn't a map
+    assert!(of("m02").is_empty());
+    // Only when its virtual path leads to the file
+    assert!(of(r"\m02_00_00_00").is_empty());
 }
 
 #[test]

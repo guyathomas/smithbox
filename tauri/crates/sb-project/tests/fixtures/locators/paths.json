@@ -1010,6 +1010,7 @@
 "chr/c1000/model/c1000.flver": {"/chr/c1000/c1000.chrbnd":"DES","/chr/c1000.chrbnd":"DS1","/chr/c1000.chrbnd.dcx":"DS1R DS3 BB SDT ER AC6 NR DB_NT DB","/model/chr/c1000.bnd":"DS2S DS2"},
 "chr/c1000/tex/high": {"/chr/c1000/c1000.tpf":"DES","/chr/c1000.chrbnd":"DS1","/chr/c1000.chrbnd.dcx":"DS1R BB","/model/chr/c1000.texbnd":"DS2S DS2","/chr/c1000.texbnd.dcx":"DS3 SDT AC6 DB_NT DB","/chr/c1000_h.texbnd.dcx":"ER NR"},
 "chr/c1000/tex/low/more": {"/chr/c1000/c1000.tpf":"DES","/chr/c1000.chrbnd":"DS1","/chr/c1000.chrbnd.dcx":"DS1R BB","/model/chr/c1000.texbnd":"DS2S DS2","/chr/c1000.texbnd.dcx":"DS3 SDT AC6 DB_NT DB","/chr/c1000_h.texbnd.dcx":"ER NR"},
+"parts/common_body/tex/low": {"/parts/common_body.partsbnd.dcx":"DES DS1R DS3 BB SDT","/parts/common_body.partsbnd":"DS1","/model/parts/common_body.bnd":"DS2S DS2","/parts/common_body.tpf.dcx":"ER NR DB_NT DB","/parts/common_body_l.partsbnd.dcx":"AC6"},
 "obj/aeg099_001/collision": {"<IndexOutOfRangeException>":"DES DS1 DS1R DS2S DS3 BB SDT ER AC6 DS2 NR DB_NT DB"},
 "obj/o0100/collision/o0100.hkx/more": {"/obj/o0100.objbnd.dcx":"DES DS1R DS3 BB SDT","/obj/o0100.objbnd":"DS1","/model/obj/o0100.bnd":"DS2S DS2","/":"ER AC6 NR DB_NT DB"},
 "menu/ic_area_01/tex/more": {"/ic_area_01":"DES DS1 DS1R DS3 BB SDT ER AC6 NR DB_NT DB","/menu/tex/icon/bonfire_area/ic_area_01.tpf":"DS2S DS2"},

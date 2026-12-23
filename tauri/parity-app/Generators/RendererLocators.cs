@@ -137,10 +137,11 @@ public sealed class RendererLocators : IFixtureGenerator
                 $"parts/{id}/tex/tpf", $"parts/{id}/tex/other", $"menu/{id}/tex", $"aet/{id}/tex"
             });
         }
-        paths.AddRange(new[] { "chr/c1000/model/c1000.flver", "chr/c1000/tex/high", "chr/c1000/tex/low/more", "obj/aeg099_001/collision", "obj/o0100/collision/o0100.hkx/more", "menu/ic_area_01/tex/more", "aat/a/tex", "systex/a/tex", "sfx/a/tex", "other/a/tex" });
+        paths.AddRange(new[] { "chr/c1000/model/c1000.flver", "chr/c1000/tex/high", "chr/c1000/tex/low/more", "parts/common_body/tex/low", "obj/aeg099_001/collision", "obj/o0100/collision/o0100.hkx/more", "menu/ic_area_01/tex/more", "aat/a/tex", "systex/a/tex", "sfx/a/tex", "other/a/tex" });
 
         Lines("paths", paths.Distinct().Select(p => (p, (object)PerGame(project => PathBuilder.GetRelativePath(project, p)))));
-        Lines("asset_maps", MapIds.Select(m => (m, (object)PerGame(project => PathBuilder.GetAssetMapID(project, m)))));
+        // Those with a rule of their own have neighbours without one
+        Lines("asset_maps", MapIds.Concat(["m28_00_00_01", "m98_00_00_01", "M29_00_00_01"]).Select(m => (m, (object)PerGame(project => PathBuilder.GetAssetMapID(project, m)))));
         RandomPaths();
     }
 
@@ -192,7 +193,7 @@ public sealed class RendererLocators : IFixtureGenerator
         ("M10_00_00_00", "H0000"), ("m10_00_00_00", "é0"), ("m10_00_00_00", "𝒳0"), ("m10_00_00_00", "m"), ("m10_00_00_00", ""), ("mｍ0", "m0aＭ0"), ("mｍ0", "m0aｍ0"), ("m10", "m0"), ("m1", "m0"), ("m", "m0"), ("", "m0"), ("", "")
     ];
 
-    private static readonly string[] ModelIds = ["c1000", "C1000", "o0100", "aeg099_001", "AEG099_001", "aeg0", "wp_a_0100", "hd_m_1000", "WP_A_0100_L", "m", "", "éß", "日本語の名前", "a b"];
+    private static readonly string[] ModelIds = ["c1000", "C1000", "o0100", "aeg099_001", "AEG099_001", "aeg0", "wp_a_0100", "hd_m_1000", "WP_A_0100_L", "m", "", "éß", "日本語の名前", "a b", "aegi_ıſÿ"];
 
     private static readonly HavokCollisionType[] Layers = Enum.GetValues<HavokCollisionType>().Append((HavokCollisionType)7).ToArray();
 
@@ -406,12 +407,13 @@ public sealed class RendererLocators : IFixtureGenerator
             @"N:\DemonsSoul\data\Model\chr\c1000\tex\c1000_body.tga", @"N:\DemonsSoul\data\Model\CHR\C2000\TEX\x.tga", @"N:\data\Model\chr\c3000\tex\x.tga", @"N:\data\Model\obj\o0000\tex\x.tga", @"N:\data\Model\obj\o0001\tex\x.tga",
             @"N:\data\Model\map\m02\tex\x.tga", @"N:\data\Model\map\m02_00_00_00\tex\x.tga", @"N:\data\Model\map\m03\tex\x.tga", @"N:\data\Model\map\m0\tex\x.tga", @"N:\data\Model\map\tex\x.tga", @"N:\data\Model\map\m07\tex\x.tga",
             @"N:\data\Model\parts\Weapon\WP_A_1509\tex\x.tga", @"N:\data\Model\parts\WP_A_1509\tex\x.tga", @"N:\data\Model\parts\Weapon\WP_A_9999\tex\x.tga", @"N:\data\Model\parts\tex\x.tga", @"N:\data\Model\chr\tex\x.tga",
+            @"N:\data\Model\obj\c1000\tex\x.tga", @"N:\data\Model\map\c1000\tex\x.tga", @"N:\data\Model\parts\c1000\tex\x.tga", @"N:\data\Model\chr\o0000\tex\x.tga", @"N:\data\Model\parts\parts\tex\x.tga",
             "chr/c1000/tex", "chr/c1000/tex/", "chr/c1000", "tex/x.tga", "tex", "c1000_body", "", "  ", @"\\\\", @"map\m02\chr\c1000\tex\x.tga", @"chr\c1000\tex\map\m02\x.tga", @"chr\c1000\tex\map\m02\tex\x.tga", "other/tex/a", "chr/é/tex/a"
         ];
         Make(ProjectType.DES,
         [
             "map/m02_00_00_00/m0000b0.flver.dcx", "map/m02_00_00_00/m0001b0.flver", "chr/c1000/c1000.chrbnd.dcx", "chr/c1000/c1000.chrbnd", "chr/c4000/c4000.chrbnd", "map/m02/m02_0000.tpf.dcx", "map/m02/m02_0000.tpf", "map/m02/m02_7777.tpf",
-            "map/m02/m02_9999.tpf.dcx", "map/m02/m02_9998_long.tpf.dcx", "map/m02/below/m02_0001.tpf.dcx", "map/m02_00_00_00/m02_00_00_00.tpf", "map/m05/m05_0000.tpf.dcx", "map/m05/x.tpf", "parts/common_body.tpf", "obj/o0000.objbnd.dcx"
+            "map/m02/m02_9999.tpf.dcx", "map/m02/m02_9998_long.tpf.dcx", "map/m02/m02_5555.objbnd.dcx", "map/m02/below/m02_0001.tpf.dcx", "map/m02_00_00_00/m02_00_00_00.tpf", "map/m05/m05_0000.tpf.dcx", "map/m05/x.tpf", "parts/common_body.tpf", "obj/o0000.objbnd.dcx"
         ],
         [
             "map/m02_00_00_00/m0001b0.flver.dcx", "map/m02_00_00_00/m0002b0.flver", "chr/c1000/c1000.tpf", "chr/c2000/c2000.chrbnd.dcx", "chr/c2000/c2000.tpf", "map/m02/m02_0001.tpf.dcx", "map/m02/m02_0001.tpf", "map/m02/m02_0002.tpf",
