@@ -253,7 +253,8 @@ const MASKS: [(PixelFormat, u32, Storage); 33] = [
     (masks(RGBA, 32, 0x0000_00FF, 0x0000_FF00, 0x00FF_0000, 0xFF00_0000), dxgi::R8G8B8A8_UNORM, Storage::Plain),
     (masks(RGB, 32, 0x0000_00FF, 0x0000_FF00, 0x00FF_0000, 0), dxgi::R8G8B8A8_UNORM, NO_ALPHA_8),
     (masks(RGB, 32, 0x0000_FFFF, 0xFFFF_0000, 0, 0), dxgi::R16G16_UNORM, Storage::Plain),
-    (masks(RGBA, 32, 0x0000_03FF, 0x000F_FC00, 0x3FF0_0000, 0xC000_0000), dxgi::R10G10B10A2_UNORM, Storage::SwappedRgb10),
+    (masks(RGBA, 32, 0x0000_03FF, 0x000F_FC00, 0x3FF0_0000, 0xC000_0000),
+        dxgi::R10G10B10A2_UNORM, Storage::SwappedRgb10),
     (masks(RGBA, 32, 0x3FF0_0000, 0x000F_FC00, 0x0000_03FF, 0xC000_0000), dxgi::R10G10B10A2_UNORM, Storage::Plain),
     (masks(RGB, 24, 0x00FF_0000, 0x0000_FF00, 0x0000_00FF, 0), dxgi::R8G8B8A8_UNORM, Storage::Bgr8),
     (masks(RGB, 16, 0xF800, 0x07E0, 0x001F, 0), dxgi::B5G6R5_UNORM, Storage::Plain),
@@ -281,5 +282,6 @@ const MASKS: [(PixelFormat, u32, Storage); 33] = [
     (masks(BUMP, 32, 0x0000_FFFF, 0xFFFF_0000, 0, 0), dxgi::R16G16_SNORM, Storage::Plain),
     (masks(BUMP_LUMINANCE, 16, 0x001F, 0x03E0, 0xFC00, 0), dxgi::R8G8B8A8_UNORM, Storage::L6V5U5),
     (masks(BUMP_LUMINANCE, 32, 0x0000_00FF, 0x0000_FF00, 0x00FF_0000, 0), dxgi::R8G8B8A8_UNORM, Storage::X8L8V8U8),
-    (masks(BUMP_ALPHA, 32, 0x3FF0_0000, 0x000F_FC00, 0x0000_03FF, 0xC000_0000), dxgi::R10G10B10A2_UNORM, Storage::A2W10V10U10),
+    (masks(BUMP_ALPHA, 32, 0x3FF0_0000, 0x000F_FC00, 0x0000_03FF, 0xC000_0000),
+        dxgi::R10G10B10A2_UNORM, Storage::A2W10V10U10),
 ];

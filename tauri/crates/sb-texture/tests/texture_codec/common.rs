@@ -69,9 +69,9 @@ pub fn assert_bytes(got: &[u8], want: &[u8], name: &str) {
     assert!(got == want, "{name}: {}", difference(got, want));
 }
 
-/// Compares pixels of which the colours were converted to or from sRGB. That takes `pow`, whose last bit depends on the C
-/// library. Such a bit is only visible in floating point: with all results moved by two of the smallest steps, the others
-/// stayed as they are in the fixtures.
+/// Compares pixels of which the colours were converted to or from sRGB. That takes `pow`, whose last bit depends on the
+/// C library. Such a bit is only visible in floating point: with all results moved by two of the smallest steps, the
+/// others stayed as they are in the fixtures.
 pub fn assert_srgb_pixels(format: DxgiFormat, got: &[u8], want: &[u8], name: &str) {
     if format != FLOAT || got.len() != want.len() {
         return assert_bytes(got, want, name);

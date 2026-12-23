@@ -16,8 +16,8 @@ use crate::image::Image;
 /// keeping a second copy of a large image.
 const STRIP: usize = 64;
 
-/// Compresses an image to BC1 up to BC7. A block at the right or bottom edge that the image doesn't fill repeats pixels.
-/// In BC1, pixels with less than half alpha become transparent.
+/// Compresses an image to BC1 up to BC7. A block at the right or bottom edge that the image doesn't fill repeats
+/// pixels. In BC1, pixels with less than half alpha become transparent.
 pub fn compress(image: &Image, format: DxgiFormat) -> Result<Image> {
     let source = image.format();
     if is_compressed(source) || !is_compressed(format) {
@@ -111,8 +111,8 @@ fn encode_strips<T: Copy + Default + Send>(
     Ok(())
 }
 
-/// Loads the 4 rows of pixels of a row of blocks, converted for `format`. Where the image ends within a block, its first
-/// two columns or rows are repeated.
+/// Loads the 4 rows of pixels of a row of blocks, converted for `format`. Where the image ends within a block, its
+/// first two columns or rows are repeated.
 fn load_blocks(image: &Image, format: DxgiFormat, y: usize, rows: &mut [Pixel]) -> Result<()> {
     const REPEATED: [usize; 4] = [0, 0, 0, 1];
     let stride = rows.len() / 4;

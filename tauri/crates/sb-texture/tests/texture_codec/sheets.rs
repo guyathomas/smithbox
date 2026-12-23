@@ -195,7 +195,8 @@ fn icons_are_scaled_as_imagesharp_does() {
     }
 }
 
-/// Old files keep some formats otherwise than they are in memory, and the C# application writes the wrong colours there.
+/// Old files keep some formats otherwise than they are in memory, and the C# application writes the wrong colours
+/// there.
 #[test]
 fn old_formats_that_are_converted_cannot_be_edited() {
     let file = |bits: u32, masks: [u32; 4]| {

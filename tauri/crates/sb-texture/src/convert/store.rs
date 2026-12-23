@@ -61,8 +61,8 @@ fn half(value: f32) -> u16 {
     float_to_half(limit_number(value, -LARGEST_HALF, LARGEST_HALF))
 }
 
-/// Writes a channel into some bits of a number the way DirectXMath does: it is moved there first, by its scale, and then
-/// cut to its bits. So only the lowest channel is rounded properly.
+/// Writes a channel into some bits of a number the way DirectXMath does: it is moved there first, by its scale, and
+/// then cut to its bits. So only the lowest channel is rounded properly.
 fn place(channel: f32, scale: f32, bits: u32) -> u32 {
     round(channel * scale) as u32 & bits
 }

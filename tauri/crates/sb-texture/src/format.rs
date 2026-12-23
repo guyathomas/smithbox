@@ -154,7 +154,8 @@ pub(crate) fn is_planar(format: DxgiFormat) -> bool {
 pub(crate) fn is_typeless(format: DxgiFormat) -> bool {
     matches!(
         format.0,
-        1 | 5 | 9 | 15 | 19 | 21..=23 | 27 | 33 | 39 | 44 | 46..=48 | 53 | 60 | 70 | 73 | 76 | 79 | 82 | 90 | 92 | 94 | 97
+        (1 | 5 | 9 | 15 | 19 | 21..=23 | 27 | 33 | 39 | 44 | 46..=48 | 53)
+            | (60 | 70 | 73 | 76 | 79 | 82 | 90 | 92 | 94 | 97)
     )
 }
 

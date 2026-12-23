@@ -8,8 +8,8 @@ use crate::convert::pixel::Pixel;
 
 /// How many rows are made at once. Each batch calculates the rows of the source it needs for itself.
 const BATCH: usize = 64;
-/// How many pixels of a batch are kept between the two directions. Batches that need more, as when a large image becomes
-/// a small one, are made in several pieces side by side.
+/// How many pixels of a batch are kept between the two directions. Batches that need more, as when a large image
+/// becomes a small one, are made in several pieces side by side.
 const KEPT: usize = 1 << 20;
 
 /// The pixels of the source that make up one of the target, along one direction.
@@ -86,8 +86,8 @@ fn store([red, green, blue, alpha]: Pixel) -> [u8; 4] {
     pixel.map(|value| (value * 255.0 + 0.5) as u8)
 }
 
-/// Adds up the pixels by their weights, in the order ImageSharp's vectors do: four sums side by side, which are added at
-/// the end.
+/// Adds up the pixels by their weights, in the order ImageSharp's vectors do: four sums side by side, which are added
+/// at the end.
 fn combine(weights: &[f32], pixels: &[Pixel]) -> Pixel {
     let pixels = &pixels[..weights.len()];
     let (four_weights, rest_weights) = weights.as_chunks::<4>();
@@ -116,8 +116,8 @@ fn add(a: Pixel, b: Pixel) -> Pixel {
     std::array::from_fn(|i| a[i] + b[i])
 }
 
-/// ImageSharp multiplies and adds with a single rounding. A double holds the exact product, so this does the same without
-/// asking for a processor that can.
+/// ImageSharp multiplies and adds with a single rounding. A double holds the exact product, so this does the same
+/// without asking for a processor that can.
 fn add_part(sum: Pixel, weight: f32, pixel: &Pixel) -> Pixel {
     std::array::from_fn(|i| (f64::from(weight) * f64::from(pixel[i]) + f64::from(sum[i])) as f32)
 }
