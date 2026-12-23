@@ -1,0 +1,60 @@
+{
+  "Game": "NR",
+  "Files": {
+    "game/cs_c3250.bnk": "QktIRBgAAACWAAAAAQAAAI3j00VLfIDOA17EVuqR+KdESURYDAAAABua6AAAAAAAigEAAERBVEGKAQAAUklGRoIBAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhLAEAAOr3OLt1TmPk+VHebTvP7MjChHf7wgN8OibtDfHd76ncxLIRkLm7RMuaBl4oz4g5K8LQTHkGU7fme/2Vh0FxBgqnAqmIvVsPBz+sYLulVGudtOEvDaMw1nD6KhW8JryJKQBUgM3esG5mwUU6WvL7QSeS99NfQvlmdyw5jpJGUuCCIje7UdOevwRzyEte9nt9/unuKS/pKucH7QmgpSHbIG5kuDe7QPBU8zjO7HmtCIGwu4+pVymxmPhQtGPJ/Rnil6fd+T1Dwr74mjb3Gj1tWeSI8OmSMshFsx8/a4uMivYe7FTSzw9DbPnQsL3yuX274lp+QAwwT2XemEUeBFYzbA9A2C7om4rVRYTvwoELUvmhhIgwDUrp7pzv8zfJJGejnESusuBP0kfQqfqIQEhJUkNHAAAAAwAAAAIeAAAAAQAAAAEABAAAG5roAEAAAAAAAAAAAE0AAAAAAAAAAw0AAACQXwEAAwQBAAAAAAAABAkAAABO5RpkAZBfAQA=",
+    "game/enus/cs_c3200.bnk": "QktIRBgAAACWAAAAAQAAAFIMIRxMJT1cnxhSsUBfZE9ISVJDRwAAAAMAAAACHgAAAAEAAAABAAQAAQklnztAAAAAAAAAAABNAAAAAAAAAAMNAAAAkF8BAAMEAQAAAAAAAAQJAAAAOXO+XQGQXwEA",
+    "game/enus/wem/10/1000285449.wem": "UklGRoIBAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhLAEAAOr3OLt1TmPk+VHebTvP7MjChHf7wgN8OibtDfHd76ncxLIRkLm7RMuaBl4oz4g5K8LQTHkGU7fme/2Vh0FxBgqnAqmIvVsPBz+sYLulVGudtOEvDaMw1nD6KhW8JryJKQBUgM3esG5mwUU6WvL7QSeS99NfQvlmdyw5jpJGUuCCIje7UdOevwRzyEte9nt9/unuKS/pKucH7QmgpSHbIG5kuDe7QPBU8zjO7HmtCIGwu4+pVymxmPhQtGPJ/Rnil6fd+T1Dwr74mjb3Gj1tWeSI8OmSMshFsx8/a4uMivYe7FTSzw9DbPnQsL3yuX274lp+QAwwT2XemEUeBFYzbA9A2C7om4rVRYTvwoELUvmhhIgwDUrp7pzv8zfJJGejnESusuBP0kfQqfqIQA=="
+  },
+  "BankCount": 337,
+  "StreamedWemCount": 2410,
+  "Opened": {
+    "/cs_c3250.bnk": {
+      "FormatInfo": "Wwise v150",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": "Draconic Tree Sentinel",
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|15243803|c325008100_01|cs_c3250\\c325008100_01.wav|c|325008100|||Vorbis|48000|2|4611686018427387904|False|-1|-1|False||1|False|True|/cs_c3250.bnk#15243803|wem|0|394:912924726|0"
+      ],
+      "Events": [
+        "0|1679484238|Play_c325008100|Table|c|325008100||1|0|0|0|False|0|False||0"
+      ],
+      "Exported": [
+        [
+          "0|15243803_c325008100_01.wav"
+        ],
+        [
+          "0|15243803_c325008100_01.wem"
+        ]
+      ]
+    },
+    "/enus/cs_c3200.bnk": {
+      "FormatInfo": "Wwise v150",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": "Nomadic Merchant",
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|1000285449|1000285449||||||Vorbis|0|0|0|False|-1|-1|True|/enus/wem/10/1000285449.wem|1|False|True|/enus/wem/10/1000285449.wem|wem|0|394:912924726|0"
+      ],
+      "Events": [
+        "0|1572762425|1572762425|None||||1|0|0|0|False|0|False||0"
+      ],
+      "Exported": [
+        [
+          "0|1000285449.wav"
+        ],
+        [
+          "0|1000285449.wem"
+        ]
+      ]
+    }
+  },
+  "Index": null,
+  "Edits": null
+}

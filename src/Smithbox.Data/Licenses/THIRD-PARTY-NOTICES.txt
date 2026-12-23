@@ -198,6 +198,9 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
   cssparser, cssparser-macros, dtoa-short, selectors, option-ext
                                                  MPL-2.0       Used unchanged. Source: https://crates.io
   clipboard-win, error-code, xxhash-rust         BSL-1.0       Douman
+  cpal                                           Apache-2.0    The CPAL contributors. https://github.com/RustAudio/cpal
+  coreaudio-rs, mach2 (macOS), dasp_sample       MIT OR Apache-2.0  mitchmindtree, yupferris; the mach2 developers
+  alsa, alsa-sys (Linux)                         MIT           David Henningsson, Pierre Krieger
   gethostname, sync_wrapper                      Apache-2.0    Sebastian Wiesner, Actyx AG
   inotify, inotify-sys (Linux)                   ISC           Hanno Braun and contributors
   foldhash                                       Zlib          Copyright (c) 2024 Orson Peters
