@@ -1,0 +1,244 @@
+{
+  "ViewModes": [
+    {
+      "Name": "Perspective",
+      "Value": 0,
+      "Title": "VIEWPORT_ENUM_ViewMode_Perspective"
+    },
+    {
+      "Name": "Orthographic",
+      "Value": 1,
+      "Title": "VIEWPORT_ENUM_ViewMode_Orthographic"
+    },
+    {
+      "Name": "Oblique",
+      "Value": 2,
+      "Title": "VIEWPORT_ENUM_ViewMode_Oblique"
+    }
+  ],
+  "PresetViews": [
+    {
+      "Name": "Top",
+      "Value": 0,
+      "Title": "VIEWPORT_ENUM_PresetView_Top"
+    },
+    {
+      "Name": "Bottom",
+      "Value": 1,
+      "Title": "VIEWPORT_ENUM_PresetView_Bottom"
+    },
+    {
+      "Name": "Front",
+      "Value": 2,
+      "Title": "VIEWPORT_ENUM_PresetView_Front"
+    },
+    {
+      "Name": "Back",
+      "Value": 3,
+      "Title": "VIEWPORT_ENUM_PresetView_Back"
+    },
+    {
+      "Name": "Right",
+      "Value": 4,
+      "Title": "VIEWPORT_ENUM_PresetView_Right"
+    },
+    {
+      "Name": "Left",
+      "Value": 5,
+      "Title": "VIEWPORT_ENUM_PresetView_Left"
+    }
+  ],
+  "RenderFilters": [
+    {
+      "Name": "Debug",
+      "Value": 1,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Debug"
+    },
+    {
+      "Name": "Editor",
+      "Value": 2,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Editor"
+    },
+    {
+      "Name": "MapPiece",
+      "Value": 4,
+      "Title": "VIEWPORT_ENUM_RenderFilter_MapPiece"
+    },
+    {
+      "Name": "Collision",
+      "Value": 8,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Collision"
+    },
+    {
+      "Name": "Character",
+      "Value": 16,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Character"
+    },
+    {
+      "Name": "Object",
+      "Value": 32,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Object"
+    },
+    {
+      "Name": "Navmesh",
+      "Value": 64,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Navmesh"
+    },
+    {
+      "Name": "Region",
+      "Value": 128,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Region"
+    },
+    {
+      "Name": "Light",
+      "Value": 256,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Light"
+    },
+    {
+      "Name": "SpeedTree",
+      "Value": 512,
+      "Title": "VIEWPORT_ENUM_RenderFilter_SpeedTree"
+    },
+    {
+      "Name": "AutoInvade",
+      "Value": 1024,
+      "Title": "VIEWPORT_ENUM_RenderFilter_AutoInvade"
+    },
+    {
+      "Name": "Meshes",
+      "Value": 2048,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Meshes"
+    },
+    {
+      "Name": "Dummies",
+      "Value": 4096,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Dummies"
+    },
+    {
+      "Name": "Nodes",
+      "Value": 8192,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Nodes"
+    },
+    {
+      "Name": "LightProbe",
+      "Value": 16384,
+      "Title": "VIEWPORT_ENUM_RenderFilter_LightProbe"
+    },
+    {
+      "Name": "ConnectCollision",
+      "Value": 32768,
+      "Title": "VIEWPORT_ENUM_RenderFilter_ConnectCollision"
+    },
+    {
+      "Name": "ObjectCollision",
+      "Value": 65536,
+      "Title": "VIEWPORT_ENUM_RenderFilter_ObjectCollision"
+    },
+    {
+      "Name": "Grass",
+      "Value": 131072,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Grass"
+    },
+    {
+      "Name": "EdgePoint",
+      "Value": 262144,
+      "Title": "VIEWPORT_ENUM_RenderFilter_EdgePoint"
+    },
+    {
+      "Name": "DummyEnemy",
+      "Value": 524288,
+      "Title": "VIEWPORT_ENUM_RenderFilter_DummyEnemy"
+    },
+    {
+      "Name": "DummyAsset",
+      "Value": 1048576,
+      "Title": "VIEWPORT_ENUM_RenderFilter_DummyAsset"
+    },
+    {
+      "Name": "Wall",
+      "Value": 2097152,
+      "Title": "VIEWPORT_ENUM_RenderFilter_Wall"
+    },
+    {
+      "Name": "MultiPlayerWall",
+      "Value": 4194304,
+      "Title": "VIEWPORT_ENUM_RenderFilter_MultiPlayerWall"
+    },
+    {
+      "Name": "NavVolume",
+      "Value": 8388608,
+      "Title": "VIEWPORT_ENUM_RenderFilter_NavVolume"
+    },
+    {
+      "Name": "MapLimit",
+      "Value": 16777216,
+      "Title": "VIEWPORT_ENUM_RenderFilter_MapLimit"
+    },
+    {
+      "Name": "FogVolume",
+      "Value": 33554432,
+      "Title": "VIEWPORT_ENUM_RenderFilter_FogVolume"
+    },
+    {
+      "Name": "All",
+      "Value": 268435455,
+      "Title": "VIEWPORT_ENUM_RenderFilter_All"
+    }
+  ],
+  "ObliquePresets": [
+    "Cabinet",
+    "Cavalier",
+    "Plan"
+  ],
+  "ModelMarkers": [
+    "Enemy",
+    "Object",
+    "Player",
+    "Other",
+    "None"
+  ],
+  "ResourceTypes": [
+    {
+      "Name": "Flver",
+      "Value": 1
+    },
+    {
+      "Name": "Texture",
+      "Value": 2
+    },
+    {
+      "Name": "CollisionHKX",
+      "Value": 4
+    },
+    {
+      "Name": "Navmesh",
+      "Value": 8
+    },
+    {
+      "Name": "NavmeshHKX",
+      "Value": 16
+    },
+    {
+      "Name": "All",
+      "Value": 268435455
+    }
+  ],
+  "FullScreenQuad": [
+    -1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    -1,
+    1,
+    1,
+    -1,
+    -1,
+    0,
+    1
+  ]
+}
