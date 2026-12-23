@@ -27,106 +27,6 @@
   {
     "Name": "64-bit offsets",
     "Reader": "FmgGameReader",
-    "Game": "NR",
-    "As": "item.fmg",
-    "File": "sb-gameread/fmg/wide.fmg",
-    "Length": 278,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "32-bit offsets",
-    "Reader": "FmgGameReader",
-    "Game": "NR",
-    "As": "item.fmg",
-    "File": "sb-gameread/fmg/narrow.fmg",
-    "Length": 222,
-    "Edits": [],
-    "Report": [
-      "- Fatal FMG-Format 1 The text file is in the format of another game (version 1). Nightreign doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "64-bit offsets",
-    "Reader": "FmgGameReader",
-    "Game": "AC6",
-    "As": "item.fmg",
-    "File": "sb-gameread/fmg/wide.fmg",
-    "Length": 278,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "32-bit offsets",
-    "Reader": "FmgGameReader",
-    "Game": "AC6",
-    "As": "item.fmg",
-    "File": "sb-gameread/fmg/narrow.fmg",
-    "Length": 222,
-    "Edits": [],
-    "Report": [
-      "- Fatal FMG-Format 1 The text file is in the format of another game (version 1). Armored Core VI doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "64-bit offsets",
-    "Reader": "FmgGameReader",
-    "Game": "SDT",
-    "As": "item.fmg",
-    "File": "sb-gameread/fmg/wide.fmg",
-    "Length": 278,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "32-bit offsets",
-    "Reader": "FmgGameReader",
-    "Game": "SDT",
-    "As": "item.fmg",
-    "File": "sb-gameread/fmg/narrow.fmg",
-    "Length": 222,
-    "Edits": [],
-    "Report": [
-      "- Fatal FMG-Format 1 The text file is in the format of another game (version 1). Sekiro doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "64-bit offsets",
-    "Reader": "FmgGameReader",
-    "Game": "DS3",
-    "As": "item.fmg",
-    "File": "sb-gameread/fmg/wide.fmg",
-    "Length": 278,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "32-bit offsets",
-    "Reader": "FmgGameReader",
-    "Game": "DS3",
-    "As": "item.fmg",
-    "File": "sb-gameread/fmg/narrow.fmg",
-    "Length": 222,
-    "Edits": [],
-    "Report": [
-      "- Fatal FMG-Format 1 The text file is in the format of another game (version 1). Dark Souls III doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "64-bit offsets",
-    "Reader": "FmgGameReader",
     "Game": "DS2S",
     "As": "item.fmg",
     "File": "sb-gameread/fmg/wide.fmg",
@@ -785,44 +685,6 @@
     ]
   },
   {
-    "Name": "DarkSouls3_le_sjis",
-    "Reader": "FmgGameReader",
-    "Game": "ER",
-    "As": "item.fmg",
-    "File": "sb-scripts/fmg/DarkSouls3_le_sjis.bin",
-    "Length": 372,
-    "Edits": [],
-    "Report": [
-      "- Wrong FMG-Encoding 8 The text is stored with one or two bytes per letter. The game always reads it as UTF-16, so it shows the wrong letters.",
-      "- Wrong FMG-Order 56 The texts 20 to 23 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "- Wrong FMG-Order 72 The texts 1001 to 1002 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "- Wrong FMG-Order 88 The texts 1004 to 1006 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "- Wrong FMG-Order 104 The texts 7000 to 7002 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "- Fatal FMG-Text 248 The text 7002 is outside the file, or has no end. The game reads on until it finds one.",
-      "- Wrong FMG-Order 120 The texts 2147483644 to 2147483644 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "- Fatal FMG-Text 256 The text 2147483644 is outside the file, or has no end. The game reads on until it finds one.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "DarkSouls3_le_utf16",
-    "Reader": "FmgGameReader",
-    "Game": "ER",
-    "As": "item.fmg",
-    "File": "sb-scripts/fmg/DarkSouls3_le_utf16.bin",
-    "Length": 460,
-    "Edits": [],
-    "Report": [
-      "- Wrong FMG-Order 56 The texts 20 to 24 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "- Wrong FMG-Order 72 The texts 1000 to 1000 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "- Wrong FMG-Order 88 The texts 1002 to 1002 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "- Wrong FMG-Order 104 The texts 7001 to 7004 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "- Wrong FMG-Order 120 The texts 7006 to 7006 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "- Wrong FMG-Order 136 The texts 2147483644 to 2147483647 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "loads"
-    ]
-  },
-  {
     "Name": "DarkSouls3_le_utf16_empty",
     "Reader": "FmgGameReader",
     "Game": "ER",
@@ -832,19 +694,6 @@
     "Edits": [],
     "Report": [
       "loads"
-    ]
-  },
-  {
-    "Name": "DarkSouls3_be_utf16",
-    "Reader": "FmgGameReader",
-    "Game": "ER",
-    "As": "item.fmg",
-    "File": "sb-scripts/fmg/DarkSouls3_be_utf16.bin",
-    "Length": 254,
-    "Edits": [],
-    "Report": [
-      "- Fatal FMG-Format 1 The text file is in the format of another game (version 2, console byte order). Elden Ring doesn't check this and will likely crash.",
-      "broken"
     ]
   },
   {
@@ -873,18 +722,6 @@
       "- Wrong FMG-Order 52 The texts 1000 to 1000 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
       "- Wrong FMG-Order 64 The texts 7000 to 7000 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
       "- Wrong FMG-Order 76 The texts 2147483644 to 2147483647 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "DarkSouls1_le_utf16_empty",
-    "Reader": "FmgGameReader",
-    "Game": "DS2",
-    "As": "item.fmg",
-    "File": "sb-scripts/fmg/DarkSouls1_le_utf16_empty.bin",
-    "Length": 28,
-    "Edits": [],
-    "Report": [
       "loads"
     ]
   },

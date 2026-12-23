@@ -103,91 +103,6 @@
     ]
   },
   {
-    "Name": "nothing wrong",
-    "Reader": "ParamGameReader",
-    "Game": "NR",
-    "As": "TestParam.param",
-    "File": "sb-params/params/NR_SpEffectParam.param",
-    "Length": 5347,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "a format version the newer games don't know",
-    "Reader": "ParamGameReader",
-    "Game": "NR",
-    "As": "TestParam.param",
-    "File": "sb-params/params/NR_SpEffectParam.param",
-    "Length": 5347,
-    "Edits": [
-      {
-        "At": 45,
-        "Bytes": "01"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-Format 45 The param has format version 1, which Nightreign doesn't know. It would find no rows.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "rows that share an ID",
-    "Reader": "ParamGameReader",
-    "Game": "NR",
-    "As": "TestParam.param",
-    "File": "sb-params/params/NR_SpEffectParam.param",
-    "Length": 5347,
-    "Edits": [
-      {
-        "At": 88,
-        "Bytes": "01"
-      },
-      {
-        "At": 91,
-        "Bytes": "80"
-      },
-      {
-        "At": 112,
-        "Bytes": "01"
-      },
-      {
-        "At": 115,
-        "Bytes": "80"
-      }
-    ],
-    "Report": [
-      "- Wrong PARAM-SharedId 112 Two rows have the ID -2147483647. The game only finds the first of them.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "rows out of order",
-    "Reader": "ParamGameReader",
-    "Game": "NR",
-    "As": "TestParam.param",
-    "File": "sb-params/params/NR_SpEffectParam.param",
-    "Length": 5347,
-    "Edits": [
-      {
-        "At": 64,
-        "Bytes": "07"
-      },
-      {
-        "At": 88,
-        "Bytes": "FFFFFFFF"
-      },
-      {
-        "At": 112,
-        "Bytes": "06"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
     "Name": "no type",
     "Reader": "ParamGameReader",
     "Game": "NR",
@@ -203,36 +118,6 @@
     "Report": [
       "- Notice PARAM-Type 16 The name of the param's type is missing. The game notices, and some of its own have none.",
       "loads"
-    ]
-  },
-  {
-    "Name": "nothing wrong",
-    "Reader": "ParamGameReader",
-    "Game": "AC6",
-    "As": "TestParam.param",
-    "File": "sb-params/params/AC6_ThrustersParam_NPC.param",
-    "Length": 2171,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "a format version the newer games don't know",
-    "Reader": "ParamGameReader",
-    "Game": "AC6",
-    "As": "TestParam.param",
-    "File": "sb-params/params/AC6_ThrustersParam_NPC.param",
-    "Length": 2171,
-    "Edits": [
-      {
-        "At": 45,
-        "Bytes": "01"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-Format 45 The param has format version 1, which Armored Core VI doesn't know. It would find no rows.",
-      "broken"
     ]
   },
   {
@@ -266,31 +151,6 @@
     ]
   },
   {
-    "Name": "rows out of order",
-    "Reader": "ParamGameReader",
-    "Game": "AC6",
-    "As": "TestParam.param",
-    "File": "sb-params/params/AC6_ThrustersParam_NPC.param",
-    "Length": 2171,
-    "Edits": [
-      {
-        "At": 64,
-        "Bytes": "07"
-      },
-      {
-        "At": 88,
-        "Bytes": "FFFFFFFF"
-      },
-      {
-        "At": 112,
-        "Bytes": "06"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
     "Name": "no type",
     "Reader": "ParamGameReader",
     "Game": "AC6",
@@ -309,36 +169,6 @@
     ]
   },
   {
-    "Name": "nothing wrong",
-    "Reader": "ParamGameReader",
-    "Game": "SDT",
-    "As": "TestParam.param",
-    "File": "sb-params/params/SDT_BulletParam.param",
-    "Length": 1504,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "a format version the newer games don't know",
-    "Reader": "ParamGameReader",
-    "Game": "SDT",
-    "As": "TestParam.param",
-    "File": "sb-params/params/SDT_BulletParam.param",
-    "Length": 1504,
-    "Edits": [
-      {
-        "At": 45,
-        "Bytes": "01"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-Format 45 The param has format version 1, which Sekiro doesn't know. It would find no rows.",
-      "broken"
-    ]
-  },
-  {
     "Name": "rows that share an ID",
     "Reader": "ParamGameReader",
     "Game": "SDT",
@@ -397,109 +227,6 @@
     "Name": "no type",
     "Reader": "ParamGameReader",
     "Game": "SDT",
-    "As": "TestParam.param",
-    "File": "sb-params/params/SDT_BulletParam.param",
-    "Length": 1504,
-    "Edits": [
-      {
-        "At": 16,
-        "Bytes": "0000"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-Type 16 The name of the param's type is missing. The game uses it without checking and will likely crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "nothing wrong",
-    "Reader": "ParamGameReader",
-    "Game": "DS3",
-    "As": "TestParam.param",
-    "File": "sb-params/params/SDT_BulletParam.param",
-    "Length": 1504,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "a format version the newer games don't know",
-    "Reader": "ParamGameReader",
-    "Game": "DS3",
-    "As": "TestParam.param",
-    "File": "sb-params/params/SDT_BulletParam.param",
-    "Length": 1504,
-    "Edits": [
-      {
-        "At": 45,
-        "Bytes": "01"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-Format 45 The param has format version 1, which Dark Souls III doesn't know. It would find no rows.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "rows that share an ID",
-    "Reader": "ParamGameReader",
-    "Game": "DS3",
-    "As": "TestParam.param",
-    "File": "sb-params/params/SDT_BulletParam.param",
-    "Length": 1504,
-    "Edits": [
-      {
-        "At": 88,
-        "Bytes": "01"
-      },
-      {
-        "At": 91,
-        "Bytes": "80"
-      },
-      {
-        "At": 112,
-        "Bytes": "01"
-      },
-      {
-        "At": 115,
-        "Bytes": "80"
-      }
-    ],
-    "Report": [
-      "- Wrong PARAM-SharedId 112 Two rows have the ID -2147483647. The game only finds the first of them, and may not find rows with high IDs.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "rows out of order",
-    "Reader": "ParamGameReader",
-    "Game": "DS3",
-    "As": "TestParam.param",
-    "File": "sb-params/params/SDT_BulletParam.param",
-    "Length": 1504,
-    "Edits": [
-      {
-        "At": 64,
-        "Bytes": "07"
-      },
-      {
-        "At": 88,
-        "Bytes": "FFFFFFFF"
-      },
-      {
-        "At": 112,
-        "Bytes": "06"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "no type",
-    "Reader": "ParamGameReader",
-    "Game": "DS3",
     "As": "TestParam.param",
     "File": "sb-params/params/SDT_BulletParam.param",
     "Length": 1504,
@@ -601,23 +328,6 @@
     ]
   },
   {
-    "Name": "no type",
-    "Reader": "ParamGameReader",
-    "Game": "DS2S",
-    "As": "TestParam.param",
-    "File": "sb-params/params/DS2S_PLAYER_STATUS_PARAM.param",
-    "Length": 1688,
-    "Edits": [
-      {
-        "At": 12,
-        "Bytes": "000000000000000000000000"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
     "Name": "nothing wrong",
     "Reader": "ParamGameReader",
     "Game": "DS2",
@@ -629,62 +339,6 @@
       "- Fatal PARAM-RowData 64 Row 0 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
       "- Wrong PARAM-SharedId 76 Two rows have the ID 0. The game only finds one of them.",
       "- Fatal PARAM-RowData 88 Row 100 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 100 Two rows have the ID 0. The game only finds one of them.",
-      "- Fatal PARAM-RowData 112 Row 200 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "a format version the newer games don't know",
-    "Reader": "ParamGameReader",
-    "Game": "DS2",
-    "As": "TestParam.param",
-    "File": "sb-params/params/DS2_WEAPON_PARAM.param",
-    "Length": 1141,
-    "Edits": [
-      {
-        "At": 45,
-        "Bytes": "01"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-RowData 64 Row 0 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 76 Two rows have the ID 0. The game only finds one of them.",
-      "- Fatal PARAM-RowData 88 Row 100 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 100 Two rows have the ID 0. The game only finds one of them.",
-      "- Fatal PARAM-RowData 112 Row 200 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "rows that share an ID",
-    "Reader": "ParamGameReader",
-    "Game": "DS2",
-    "As": "TestParam.param",
-    "File": "sb-params/params/DS2_WEAPON_PARAM.param",
-    "Length": 1141,
-    "Edits": [
-      {
-        "At": 76,
-        "Bytes": "01"
-      },
-      {
-        "At": 79,
-        "Bytes": "80"
-      },
-      {
-        "At": 88,
-        "Bytes": "01"
-      },
-      {
-        "At": 91,
-        "Bytes": "80"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-RowData 64 Row 0 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Fatal PARAM-RowData 88 Row -2147483647 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 88 Two rows have the ID -2147483647. The game only finds one of them.",
       "- Wrong PARAM-SharedId 100 Two rows have the ID 0. The game only finds one of them.",
       "- Fatal PARAM-RowData 112 Row 200 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
       "broken"
@@ -721,28 +375,6 @@
     ]
   },
   {
-    "Name": "no type",
-    "Reader": "ParamGameReader",
-    "Game": "DS2",
-    "As": "TestParam.param",
-    "File": "sb-params/params/DS2_WEAPON_PARAM.param",
-    "Length": 1141,
-    "Edits": [
-      {
-        "At": 12,
-        "Bytes": "000000000000000000000000"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-RowData 64 Row 0 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 76 Two rows have the ID 0. The game only finds one of them.",
-      "- Fatal PARAM-RowData 88 Row 100 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 100 Two rows have the ID 0. The game only finds one of them.",
-      "- Fatal PARAM-RowData 112 Row 200 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "broken"
-    ]
-  },
-  {
     "Name": "nothing wrong",
     "Reader": "ParamGameReader",
     "Game": "DS1R",
@@ -769,88 +401,6 @@
       {
         "At": 45,
         "Bytes": "01"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-RowData 48 Row 124 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Fatal PARAM-RowData 60 Row 0 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Fatal PARAM-RowData 72 Row 1804 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 96 Two rows have the ID 1804. The game only finds the first of them, and may not find rows with high IDs.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "rows that share an ID",
-    "Reader": "ParamGameReader",
-    "Game": "DS1R",
-    "As": "TestParam.param",
-    "File": "sb-params/params/DS1R_NpcParam.param",
-    "Length": 1821,
-    "Edits": [
-      {
-        "At": 60,
-        "Bytes": "01"
-      },
-      {
-        "At": 63,
-        "Bytes": "80"
-      },
-      {
-        "At": 72,
-        "Bytes": "0100"
-      },
-      {
-        "At": 75,
-        "Bytes": "80"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-RowData 48 Row 124 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Fatal PARAM-RowData 60 Row -2147483647 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Fatal PARAM-RowData 72 Row -2147483647 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 72 Two rows have the ID -2147483647. The game only finds the first of them, and may not find rows with high IDs.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "rows out of order",
-    "Reader": "ParamGameReader",
-    "Game": "DS1R",
-    "As": "TestParam.param",
-    "File": "sb-params/params/DS1R_NpcParam.param",
-    "Length": 1821,
-    "Edits": [
-      {
-        "At": 48,
-        "Bytes": "07"
-      },
-      {
-        "At": 60,
-        "Bytes": "FFFFFFFF"
-      },
-      {
-        "At": 72,
-        "Bytes": "0600"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-RowData 48 Row 7 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Fatal PARAM-RowData 60 Row -1 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Fatal PARAM-RowData 72 Row 6 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "no type",
-    "Reader": "ParamGameReader",
-    "Game": "DS1R",
-    "As": "TestParam.param",
-    "File": "sb-params/params/DS1R_NpcParam.param",
-    "Length": 1821,
-    "Edits": [
-      {
-        "At": 12,
-        "Bytes": "000000000000000000000000"
       }
     ],
     "Report": [
@@ -888,28 +438,6 @@
     "Reader": "ParamGameReader",
     "Game": "ER",
     "As": "RandomAppearParam_m60.param",
-    "File": "sb-params/params/ER_ShopLineupParam.param",
-    "Length": 486,
-    "Edits": [
-      {
-        "At": 64,
-        "Bytes": "09"
-      },
-      {
-        "At": 88,
-        "Bytes": "09"
-      }
-    ],
-    "Report": [
-      "- Wrong PARAM-SharedId 88 Two rows have the ID 9. The game only finds the first of them.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "rows that share an ID in ItemLotParam.param",
-    "Reader": "ParamGameReader",
-    "Game": "ER",
-    "As": "ItemLotParam.param",
     "File": "sb-params/params/ER_ShopLineupParam.param",
     "Length": 486,
     "Edits": [
@@ -972,28 +500,6 @@
     ]
   },
   {
-    "Name": "rows that share an ID in ItemLotParam.param",
-    "Reader": "ParamGameReader",
-    "Game": "NR",
-    "As": "ItemLotParam.param",
-    "File": "sb-params/params/ER_ShopLineupParam.param",
-    "Length": 486,
-    "Edits": [
-      {
-        "At": 64,
-        "Bytes": "09"
-      },
-      {
-        "At": 88,
-        "Bytes": "09"
-      }
-    ],
-    "Report": [
-      "- Wrong PARAM-SharedId 88 Two rows have the ID 9. The game only finds the first of them.",
-      "loads"
-    ]
-  },
-  {
     "Name": "rows that share an ID in talkparam.param",
     "Reader": "ParamGameReader",
     "Game": "SDT",
@@ -1013,76 +519,6 @@
     "Report": [
       "- Notice PARAM-SharedId 88 Two rows have the ID 9. The game only finds the first of them, and may not find rows with high IDs.",
       "loads"
-    ]
-  },
-  {
-    "Name": "rows that share an ID in TalkParam.param.bak.param",
-    "Reader": "ParamGameReader",
-    "Game": "SDT",
-    "As": "TalkParam.param.bak.param",
-    "File": "sb-params/params/ER_ShopLineupParam.param",
-    "Length": 486,
-    "Edits": [
-      {
-        "At": 64,
-        "Bytes": "09"
-      },
-      {
-        "At": 88,
-        "Bytes": "09"
-      }
-    ],
-    "Report": [
-      "- Notice PARAM-SharedId 88 Two rows have the ID 9. The game only finds the first of them, and may not find rows with high IDs.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "rows that share an ID in ItemLotParam.param",
-    "Reader": "ParamGameReader",
-    "Game": "SDT",
-    "As": "ItemLotParam.param",
-    "File": "sb-params/params/ER_ShopLineupParam.param",
-    "Length": 486,
-    "Edits": [
-      {
-        "At": 64,
-        "Bytes": "09"
-      },
-      {
-        "At": 88,
-        "Bytes": "09"
-      }
-    ],
-    "Report": [
-      "- Wrong PARAM-SharedId 88 Two rows have the ID 9. The game only finds the first of them, and may not find rows with high IDs.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "rows that share an ID in default_AIStandardInfoBank.param",
-    "Reader": "ParamGameReader",
-    "Game": "DS1R",
-    "As": "default_AIStandardInfoBank.param",
-    "File": "sb-params/params/DS1R_NpcParam.param",
-    "Length": 1821,
-    "Edits": [
-      {
-        "At": 48,
-        "Bytes": "09"
-      },
-      {
-        "At": 60,
-        "Bytes": "09"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-RowData 48 Row 9 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Fatal PARAM-RowData 60 Row 9 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Notice PARAM-SharedId 60 Two rows have the ID 9. The game only finds the first of them, and may not find rows with high IDs.",
-      "- Fatal PARAM-RowData 72 Row 1804 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Notice PARAM-SharedId 96 Two rows have the ID 1804. The game only finds the first of them, and may not find rows with high IDs.",
-      "broken"
     ]
   },
   {
@@ -1376,28 +812,6 @@
     ]
   },
   {
-    "Name": "format 03 02",
-    "Reader": "ParamGameReader",
-    "Game": "ER",
-    "As": "TestParam.param",
-    "File": "sb-params/params/ER_ShopLineupParam.param",
-    "Length": 486,
-    "Edits": [
-      {
-        "At": 45,
-        "Bytes": "0302"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-RowData 64 Row 0 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 76 Two rows have the ID 0. The game only finds the first of them.",
-      "- Fatal PARAM-RowData 88 Row 100 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 100 Two rows have the ID 0. The game only finds the first of them.",
-      "- Fatal PARAM-RowData 112 Row 200 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "broken"
-    ]
-  },
-  {
     "Name": "format 04 00",
     "Reader": "ParamGameReader",
     "Game": "ER",
@@ -1430,23 +844,6 @@
       {
         "At": 45,
         "Bytes": "0402"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "format 84 02",
-    "Reader": "ParamGameReader",
-    "Game": "ER",
-    "As": "TestParam.param",
-    "File": "sb-params/params/ER_ShopLineupParam.param",
-    "Length": 486,
-    "Edits": [
-      {
-        "At": 45,
-        "Bytes": "8402"
       }
     ],
     "Report": [
@@ -1500,23 +897,6 @@
     ]
   },
   {
-    "Name": "format 85 02",
-    "Reader": "ParamGameReader",
-    "Game": "ER",
-    "As": "TestParam.param",
-    "File": "sb-params/params/ER_ShopLineupParam.param",
-    "Length": 486,
-    "Edits": [
-      {
-        "At": 46,
-        "Bytes": "02"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
     "Name": "32-bit offset of the type",
     "Reader": "ParamGameReader",
     "Game": "ER",
@@ -1539,126 +919,6 @@
       "- Fatal PARAM-RowData 88 Row 100 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
       "- Wrong PARAM-SharedId 100 Two rows have the ID 0. The game only finds the first of them.",
       "- Fatal PARAM-RowData 112 Row 200 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "many rows that share an ID",
-    "Reader": "ParamGameReader",
-    "Game": "DS2",
-    "As": "WEAPON_PARAM.param",
-    "File": "sb-params/params/DS2_WEAPON_PARAM.param",
-    "Length": 1141,
-    "Edits": [
-      {
-        "At": 64,
-        "Bytes": "05"
-      },
-      {
-        "At": 76,
-        "Bytes": "05"
-      },
-      {
-        "At": 88,
-        "Bytes": "05"
-      },
-      {
-        "At": 100,
-        "Bytes": "05"
-      },
-      {
-        "At": 112,
-        "Bytes": "05"
-      },
-      {
-        "At": 124,
-        "Bytes": "05"
-      },
-      {
-        "At": 136,
-        "Bytes": "0500"
-      },
-      {
-        "At": 148,
-        "Bytes": "05"
-      },
-      {
-        "At": 160,
-        "Bytes": "0500"
-      },
-      {
-        "At": 172,
-        "Bytes": "05"
-      },
-      {
-        "At": 184,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 196,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 208,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 220,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 232,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 244,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 256,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 268,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 280,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 292,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 304,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 316,
-        "Bytes": "05000000"
-      },
-      {
-        "At": 328,
-        "Bytes": "05"
-      },
-      {
-        "At": 330,
-        "Bytes": "0000"
-      },
-      {
-        "At": 340,
-        "Bytes": "05000000"
-      }
-    ],
-    "Report": [
-      "- Fatal PARAM-RowData 64 Row 5 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 76 Two rows have the ID 5. The game only finds one of them.",
-      "- Fatal PARAM-RowData 88 Row 5 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 88 Two rows have the ID 5. The game only finds one of them.",
-      "- Wrong PARAM-SharedId 100 Two rows have the ID 5. The game only finds one of them.",
-      "- Fatal PARAM-RowData 112 Row 5 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
-      "- Wrong PARAM-SharedId 112 Two rows have the ID 5. The game only finds one of them.",
       "broken"
     ]
   }

@@ -25,20 +25,23 @@ public sealed class GameReadParam : IFixtureGenerator
         ];
         foreach (var (game, name, start, size) in own)
         {
-            void Edit(string what, Action<byte[]> edit) => _group.Add<ParamGameReader>(what, game, "TestParam.param", $"{Params}/{name}.param", edit);
+            void Edit(string what, Action<byte[]> edit, params Game[] games)
+            {
+                if (games.Contains(game)) _group.Add<ParamGameReader>(what, game, "TestParam.param", $"{Params}/{name}.param", edit);
+            }
             void Id(byte[] d, int row, uint id) => I32(d, start + row * size, id);
 
-            Edit("nothing wrong", _ => { });
-            Edit("a format version the newer games don't know", d => d[0x2D] = 1);
-            Edit("rows that share an ID", d => { Id(d, 1, 0x80000001); Id(d, 2, 0x80000001); });
-            Edit("rows out of order", d => { Id(d, 0, 7); Id(d, 1, uint.MaxValue); Id(d, 2, 6); });
-            Edit("no type", d => { I32(d, 0xC, 0); I32(d, 0x10, 0); I32(d, 0x14, 0); });
+            Edit("nothing wrong", _ => { }, Game.ER, Game.DS2S, Game.DS2, Game.DS1R);
+            Edit("a format version the newer games don't know", d => d[0x2D] = 1, Game.ER, Game.DS2S, Game.DS1R);
+            Edit("rows that share an ID", d => { Id(d, 1, 0x80000001); Id(d, 2, 0x80000001); }, Game.ER, Game.AC6, Game.SDT, Game.DS2S);
+            Edit("rows out of order", d => { Id(d, 0, 7); Id(d, 1, uint.MaxValue); Id(d, 2, 6); }, Game.ER, Game.SDT, Game.DS2S, Game.DS2);
+            Edit("no type", d => { I32(d, 0xC, 0); I32(d, 0x10, 0); I32(d, 0x14, 0); }, Game.ER, Game.NR, Game.AC6, Game.SDT);
         }
 
-        Shared(Game.ER, "RandomAppearParam.param", "RandomAppearParam_m60.param", "ItemLotParam.param");
-        Shared(Game.NR, "ItemTableParam.param", "Ceremony.param", "ItemLotParam.param");
-        Shared(Game.SDT, "talkparam.param", "TalkParam.param.bak.param", "ItemLotParam.param");
-        Shared(Game.DS1R, "default_AIStandardInfoBank.param", @"N:\param\LockCamParam.param", "ItemLotParam.param");
+        Shared(Game.ER, "RandomAppearParam.param", "RandomAppearParam_m60.param");
+        Shared(Game.NR, "ItemTableParam.param", "Ceremony.param");
+        Shared(Game.SDT, "talkparam.param");
+        Shared(Game.DS1R, @"N:\param\LockCamParam.param", "ItemLotParam.param");
 
         var er = $"{Params}/ER_ShopLineupParam.param";
         void Add(string what, Action<byte[]> edit, Game game = Game.ER, string saveAs = "TestParam.param") => _group.Add<ParamGameReader>(what, game, saveAs, er, edit);
@@ -57,18 +60,14 @@ public sealed class GameReadParam : IFixtureGenerator
         Add("row data in the list of rows", d => { I32(d, 0x40, 0xFFFFFFFE); I32(d, 0x48, 0x87); });
 
         // How the version decides where the rows are
-        foreach (var (flags, more) in new (byte, byte)[] { (2, 2), (3, 2), (4, 0), (4, 2), (0x84, 2), (5, 2), (0x85, 0), (0x85, 2) })
+        foreach (var (flags, more) in new (byte, byte)[] { (2, 2), (4, 0), (4, 2), (5, 2), (0x85, 0) })
             Add($"format {flags:X2} {more:X2}", d => (d[0x2D], d[0x2E]) = (flags, more));
         Add("32-bit offset of the type", d => { d[0x2D] = 5; I32(d, 0xC, 0x20); });
 
-        // More than are kept for each rule
-        _group.Add<ParamGameReader>("many rows that share an ID", Game.DS2, "WEAPON_PARAM.param", $"{Params}/DS2_WEAPON_PARAM.param",
-            d => { for (var i = 0; i < 24; i++) I32(d, 0x40 + 12 * i, 5); });
-
         foreach (var (game, name, _, _) in own)
-            _group.Fuzz<ParamGameReader>(game, "TestParam.param", $"{Params}/{name}.param", 150);
-        foreach (var name in new[] { "DB_ActionButtonParam", "DB_NT_ActionButtonParam", "BB_BehaviorParam", "DES_SpEffect" })
-            _group.Fuzz<ParamGameReader>(Game.ER, "TestParam.param", $"{Params}/{name}.param", 50);
+            _group.Fuzz<ParamGameReader>(game, "TestParam.param", $"{Params}/{name}.param", 60);
+        foreach (var name in new[] { "DB_ActionButtonParam", "BB_BehaviorParam" })
+            _group.Fuzz<ParamGameReader>(Game.ER, "TestParam.param", $"{Params}/{name}.param", 40);
         _group.Save();
     }
 

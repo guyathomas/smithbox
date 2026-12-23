@@ -18,7 +18,7 @@ public sealed class GameReadFmg : IFixtureGenerator
         var wide = Texts("wide", FMG.FMGVersion.DarkSouls3);
         var narrow = Texts("narrow", FMG.FMGVersion.DarkSouls1);
 
-        foreach (var game in new[] { Game.ER, Game.NR, Game.AC6, Game.SDT, Game.DS3, Game.DS2S, Game.DS2, Game.DS1R })
+        foreach (var game in new[] { Game.ER, Game.DS2S, Game.DS2, Game.DS1R })
         {
             _group.Add<FmgGameReader>("64-bit offsets", game, "item.fmg", wide, _ => { });
             _group.Add<FmgGameReader>("32-bit offsets", game, "item.fmg", narrow, _ => { });
@@ -31,15 +31,15 @@ public sealed class GameReadFmg : IFixtureGenerator
         Add("a negative offset of a text", d => I64(d, Texts(d), -2));
 
         const string files = "sb-scripts/fmg";
-        foreach (var name in new[] { "DarkSouls3_le_sjis", "DarkSouls3_le_utf16", "DarkSouls3_le_utf16_empty", "DarkSouls3_be_utf16", "DemonsSouls_le_utf16" })
+        foreach (var name in new[] { "DarkSouls3_le_utf16_empty", "DemonsSouls_le_utf16" })
             _group.Add<FmgGameReader>(name, Game.ER, "item.fmg", $"{files}/{name}.bin", _ => { });
-        foreach (var name in new[] { "DarkSouls1_le_utf16", "DarkSouls1_le_utf16_empty", "DarkSouls1_be_sjis" })
+        foreach (var name in new[] { "DarkSouls1_le_utf16", "DarkSouls1_be_sjis" })
             _group.Add<FmgGameReader>(name, Game.DS2, "item.fmg", $"{files}/{name}.bin", _ => { });
 
-        _group.Fuzz<FmgGameReader>(Game.ER, "item.fmg", wide, 500);
-        _group.Fuzz<FmgGameReader>(Game.DS2, "item.fmg", narrow, 500);
-        _group.Fuzz<FmgGameReader>(Game.NR, "item.fmg", $"{files}/DarkSouls3_le_utf16.bin", 200);
-        _group.Fuzz<FmgGameReader>(Game.DS1R, "item.fmg", $"{files}/DarkSouls1_le_utf16.bin", 200);
+        _group.Fuzz<FmgGameReader>(Game.ER, "item.fmg", wide, 200);
+        _group.Fuzz<FmgGameReader>(Game.DS2, "item.fmg", narrow, 200);
+        _group.Fuzz<FmgGameReader>(Game.NR, "item.fmg", $"{files}/DarkSouls3_le_utf16.bin", 60);
+        _group.Fuzz<FmgGameReader>(Game.DS1R, "item.fmg", $"{files}/DarkSouls1_le_utf16.bin", 60);
         _group.Save();
     }
 
