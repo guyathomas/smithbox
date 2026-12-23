@@ -14,7 +14,7 @@ use sb_project::project_model::{self, FileEntry, FileKind, ProjectModel};
 use sb_project::vfs::{ProjectFiles, Text, Warning};
 use sb_settings::{Assets, Localization, Settings};
 
-use super::containers::{folder_of, is_obsolete, is_unused, language_of, primary_language};
+use super::containers::{folder_of, is_obsolete, is_unused, language_of, primary_language, primary_language_of};
 use super::reading::{in_parallel, is_loose, read_container, to_docs, ReadFile, Reader};
 use super::{pending_files, text_of, Container, Naming, Origin, TextAssets, TextBank, TextBanks, Which};
 
@@ -93,11 +93,16 @@ pub fn load(cx: &TaskContext) -> Result<()> {
 
 /// Reads the containers of the other languages that the game uses, one after another so that it isn't felt
 /// (`PreloadOtherLanguages`). Tools that need one before it is its turn read it themselves.
+///
+/// Of the primary language it reads all, as [`load`] does. That is for when the user has chosen another one since: whoever
+/// changes the preference in an open project calls this, or lookups miss what isn't read.
 pub fn preload(cx: &TaskContext) -> Result<()> {
     let (wanted, text) = cx.read(|project| {
         let Ok(banks) = project.parts.get::<TextBanks>() else { return Ok((Vec::new(), None)) };
         let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
-        let is_wanted = |container: &&Container| !container.is_read() && !is_unused(game, &container.file.name);
+        let primary = primary_language_of(project)?;
+        let is_used = |container: &Container| container.language == primary || !is_unused(game, &container.file.name);
+        let is_wanted = |container: &&Container| !container.is_read() && is_used(container);
         let wanted = banks.primary.containers().iter().filter(is_wanted).map(|container| container.id).collect();
         Ok((wanted, Some(text_of(project.shared.get::<Localization>()))))
     })?;

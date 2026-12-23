@@ -55,7 +55,7 @@ fn game_named(name: &str) -> ProjectType {
 }
 
 fn language(name: &str) -> TextContainerCategory {
-    language_named(name, &TextAssets::default()).unwrap()
+    language_named(name).unwrap()
 }
 
 /// A project in a folder of its own.
@@ -592,7 +592,7 @@ fn languages_have_names() {
         for language in languages_of(game) {
             assert!(!language_name(language).is_empty());
             assert!(words.has(language_key(language)), "{game:?} {language:?}");
-            assert_eq!(language_named(language_name(language), &TextAssets::default()), Some(language));
+            assert_eq!(language_named(language_name(language)), Some(language));
         }
     }
     assert_eq!(language_name(TextContainerCategory(-1)), "");
@@ -614,6 +614,54 @@ fn the_primary_language_can_be_chosen() {
     assert_eq!(primary(&settings, ProjectType::NR), TextContainerCategory::German);
     settings.TextEditor_Primary_Language_ER = "Klingon".to_owned();
     assert_eq!(primary(&settings, ProjectType::ER), TextContainerCategory::German);
+    // As exports have them
+    settings.TextEditor_Primary_Language_ER = "TraditionalChinese".to_owned();
+    assert_eq!(primary(&settings, ProjectType::ER), TextContainerCategory::TraditionalChinese);
+}
+
+/// Every language that the preferences list for a game is that of its folder, whatever its name there.
+#[test]
+fn every_language_of_the_preferences_has_its_containers() {
+    let mut count = 0;
+    for game in (0..100).filter_map(ProjectType::from_number) {
+        let (assets, _) = TextAssets::load(&sb_settings::Assets::path("FMG"), game, &english());
+        let mut found = BTreeSet::new();
+        for descriptor in &assets.descriptors.languages {
+            let mut settings = TextEditorSettings::default();
+            set_primary_language(&mut settings, game, descriptor.language.clone().unwrap());
+            let chosen = primary_language(game, &settings, &assets);
+            let folder = descriptor.abbreviation.as_deref().unwrap();
+            let folder = if game == ProjectType::DES { "na_english" } else { folder };
+            let of_file = language_of(game, &format!("/msg/{folder}/item.msgbnd.dcx"));
+            assert_eq!(language_name(chosen), language_name(of_file), "{game:?} {descriptor:?}");
+            found.insert(chosen.0);
+            count += 1;
+        }
+        // There the lists of languages have the same ones
+        if matches!(game, ProjectType::DS2 | ProjectType::DS2S) {
+            assert_eq!(found, languages_of(game).map(|language| language.0).collect(), "{game:?}");
+        }
+    }
+    assert!(count > 100, "{count}");
+}
+
+fn set_primary_language(settings: &mut TextEditorSettings, game: ProjectType, name: String) {
+    *match game {
+        ProjectType::DES => &mut settings.TextEditor_Primary_Language_DES,
+        ProjectType::DS1 => &mut settings.TextEditor_Primary_Language_DS1,
+        ProjectType::DS1R => &mut settings.TextEditor_Primary_Language_DS1R,
+        ProjectType::DS2 => &mut settings.TextEditor_Primary_Language_DS2,
+        ProjectType::DS2S => &mut settings.TextEditor_Primary_Language_DS2S,
+        ProjectType::BB => &mut settings.TextEditor_Primary_Language_BB,
+        ProjectType::DS3 => &mut settings.TextEditor_Primary_Language_DS3,
+        ProjectType::SDT => &mut settings.TextEditor_Primary_Language_SDT,
+        ProjectType::ER => &mut settings.TextEditor_Primary_Language_ER,
+        ProjectType::AC6 => &mut settings.TextEditor_Primary_Language_AC6,
+        ProjectType::NR => &mut settings.TextEditor_Primary_Language_NR,
+        ProjectType::DB_NT => &mut settings.TextEditor_Primary_Language_DB_NT,
+        ProjectType::DB => &mut settings.TextEditor_Primary_Language_DB,
+        ProjectType::Undefined => panic!("no game"),
+    } = name;
 }
 
 // What the program knows about texts
@@ -1841,6 +1889,54 @@ fn lookups_follow_the_texts() {
     let service = world.host.shared.service::<dyn TextLookup>().unwrap();
     let text = world.host.read_project(world.id, |project| Ok(service.text(project, title, 100)));
     assert_eq!(text, Ok(None));
+}
+
+/// Another language is chosen while the project is open. Then the same is found as when it is opened with that one.
+#[test]
+fn another_primary_language() {
+    let world = World::of(&fixture("er_french"));
+    preload(&world.cx()).unwrap();
+    let find = || {
+        world.read(|project, _| {
+            find_text(project, "Title_Goods", 140, 0).map(|found| found.container.file.path.as_str().to_owned())
+        })
+    };
+    assert_eq!(find(), None);
+    world.set(|all| all.TextEditor_Primary_Category = TextContainerCategory::English);
+    // Only a container that isn't used has it
+    assert_eq!(find(), None);
+    preload(&world.cx()).unwrap();
+    assert_eq!(find().as_deref(), Some("/msg/engus/item_dlc01.msgbnd.dcx"));
+}
+
+/// The entries to choose from for a role are those that a lookup finds.
+#[test]
+fn all_texts_of_a_role() {
+    let world = World::of(&fixture("er"));
+    world.read(|project, banks| {
+        for role in ["Title_Goods", "Title_Weapons", "Summary_Goods", "", "Nothing"] {
+            let texts = texts_of_role(project, role);
+            assert!(texts.is_sorted_by(|a, b| a.id() < b.id()));
+            for found in &texts {
+                assert_eq!(find_text(project, role, found.id(), 0).unwrap().entry(), found.entry(), "{role}");
+            }
+            let fmgs = fmgs_of_role(project, role);
+            let all: BTreeSet<_> = fmgs.iter().flat_map(|fmg| fmg.entries()).map(|entry| entry.id).collect();
+            assert_eq!(texts.iter().map(FoundText::id).collect::<BTreeSet<_>>(), all, "{role}");
+            assert_eq!(fmgs.is_empty(), role == "Nothing");
+        }
+        // The unused container is last
+        let names = fmgs_of_role(project, "Title_Goods").into_iter().map(|fmg| banks.container_of(fmg.id).unwrap());
+        assert_eq!(
+            names.map(|one| &*one.file.name).collect::<Vec<_>>(),
+            ["item_dlc02", "item_dlc02", "item_dlc02", "item_dlc01"]
+        );
+    });
+    world.edit(unload);
+    let count = world.host.read_project(world.id, |project| {
+        Ok((fmgs_of_role(project, "Title_Goods").len(), texts_of_role(project, "Title_Goods").len()))
+    });
+    assert_eq!(count, Ok((0, 0)));
 }
 
 // Commands

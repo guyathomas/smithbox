@@ -59,7 +59,7 @@ pub use diff::FmgDiff;
 pub use doc::{DocEdit, FmgDoc};
 pub use groups::{check_id, duplicates, group_of, with_groups, GroupMember};
 pub use loading::{load, load_other, preload, unload, TextEditor};
-pub use lookup::{find_text, reference_container, reference_of, FoundText, Reference};
+pub use lookup::{find_text, fmgs_of_role, reference_container, reference_of, texts_of_role, FoundText, Reference};
 pub use names::{FmgGroup, GamePart, Kind, Name, Naming};
 pub use reading::read_containers;
 pub use saving::{pending_files, save_containers};
