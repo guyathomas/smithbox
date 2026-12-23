@@ -227,7 +227,7 @@ the Rendering tool's settings.
 |---|---|
 | bindless tables | `TEXTURE_BINDING_ARRAY` + `SAMPLED_TEXTURE_AND_STORAGE_BUFFER_ARRAY_NON_UNIFORM_INDEXING` (Vulkan, DX12, Metal); raise `max_binding_array_elements_per_shader_stage` |
 | unfilled slots | `PARTIALLY_BOUND_BINDING_ARRAY`, which wgpu 31 has on Vulkan, DX12 and Metal. Where a card lacks it, fill every slot with the default texture |
-| table updates | bind groups can't be changed: rebuild at most once a frame, start small and double. Measured with wgpu 31 without a graphics card: a table of 4,096 textures costs 1.5 ms to make and 0.4 to 0.9 ms in every pass that binds it, one of 32,768 costs 17 ms and 6 to 9 ms. So keep tables as small as the map needs, and bind them in few passes |
+| table updates | bind groups can't be changed: rebuild at most once a frame, start small and double. Measured with wgpu 31 without a graphics card: a table of 4,096 textures costs 1.5 ms to make and 0.4 to 0.9 ms in every pass that binds it, one of 32,768 costs 17 ms and 6 to 9 ms. So keep tables as small as the map needs, and bind them in few passes. The size counts too, not only the textures: on Vulkan wgpu-hal reserves room for 64 groups as soon as a layout is made, which is 2.1 million descriptors for 32,768 textures, and some drivers allow about 1 million in all pools. On DX12 it writes the whole table for every new group, however few textures there are |
 | 8 sets | raise `max_bind_groups`; or merge 5 into 2, and 6 and 7 into 1 |
 | 5 colour targets | about 40 bytes per sample, over the default 32: raise the limit; `RG11B10UFLOAT_RENDERABLE` |
 | multi-draw indirect with FirstInstance | `INDIRECT_FIRST_INSTANCE`; multi-draw where native, else a loop |
@@ -250,10 +250,10 @@ naga is a useful aid, not a result. No OpenGL fallback: a machine without the fe
 - The renderer reads documents and writes **no game files**. Editors own documents, and hand proxies to a `RenderScene`.
   A proxy has a selectable, a world matrix and flags; `RenderableProxy` releases it.
 - Undo (`V/Action/`): `ViewportAction { Execute(isRedo), Undo(), TouchedScopes }` on `Editors/Common/UndoStack.cs`.
-  `ViewportCompoundAction` **undoes its children in forward order**; keep it. `ViewportActionManager` adds: `EditLockReason`
-  (no edits while maps load), `UndoTo`/`RedoTo`, `RemoveActionsTouching`, `CountActionsTouching`, `KeepOnlyActionsTouching(scope)`
-  (scope = map id; an action without scope touches everything), `TakeHistory`/`RestoreHistory`, `Version` for dirty checks.
-  Moving a grid is not undoable.
+  `ViewportCompoundAction` undoes its children in forward order; the port undoes the last one first (`undo-order.md`).
+  `ViewportActionManager` adds: `EditLockReason` (no edits while maps load), `UndoTo`/`RedoTo`, `RemoveActionsTouching`,
+  `CountActionsTouching`, `KeepOnlyActionsTouching(scope)` (scope = map id; an action without scope touches everything),
+  `TakeHistory`/`RestoreHistory`, `Version` for dirty checks. Moving a grid is not undoable.
 - Settings are in `Configuration.json`, one flat object: the sections `ViewportSettings` and `GraphicsSettings` write their
   `Viewport_*` and `GFX_*` keys at the top level. Vectors are `{X,Y,Z[,W]}`. Colours are mostly 0-255, but
   `Viewport_Wireframe_Line_Color` and `Viewport_Collision_Hit_Filter_Colors` (keys `{game}_{hitFilter}`) are 0-1. Keep unknown keys.

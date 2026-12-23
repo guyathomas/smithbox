@@ -37,15 +37,15 @@ pub fn upload(gpu: &Gpu, label: &str, data: &TextureData) -> Result<wgpu::Textur
     if data.format.is_compressed() && data.kind == TextureKind::Volume {
         needed |= Features::TEXTURE_COMPRESSION_BC_SLICED_3D;
     }
-    if !gpu.has(needed) {
-        return Err(UploadError::Unsupported(data.format, needed - gpu.device.features()));
+    let lacking = needed.iter().filter(|&feature| !gpu.has(feature)).fold(Features::empty(), Features::union);
+    if !lacking.is_empty() {
+        return Err(UploadError::Unsupported(data.format, lacking));
     }
 
     let (parts, byte_size) = parts(data);
     let staging = stage(gpu, data, &parts, byte_size)?;
     let refused = gpu.device.push_error_scope(ErrorFilter::Validation);
-    let no_memory = gpu.device.push_error_scope(ErrorFilter::OutOfMemory);
-    let texture = gpu.device.create_texture(&wgpu::TextureDescriptor {
+    let texture = gpu.create_texture(&wgpu::TextureDescriptor {
         label: Some(label),
         size: Extent3d { depth_or_array_layers: size.depth_or_array_layers * data.layers(), ..size },
         mip_level_count: data.levels,
@@ -57,15 +57,12 @@ pub fn upload(gpu: &Gpu, label: &str, data: &TextureData) -> Result<wgpu::Textur
         view_formats: &[],
         texture_binding_view_dimension: None,
     });
-    let no_memory = pollster::block_on(no_memory.pop());
-    if no_memory.is_none() {
-        copy(gpu, &staging, &parts, &texture, data);
+    if let Some(texture) = &texture {
+        copy(gpu, &staging, &parts, texture, data);
     }
-    let refused = pollster::block_on(refused.pop());
-    match (no_memory, refused) {
-        (Some(_), _) => Err(UploadError::NoMemory(size.width, size.height)),
-        (_, Some(error)) => Err(UploadError::Refused(error.to_string())),
-        _ => Ok(texture),
+    match pollster::block_on(refused.pop()) {
+        Some(error) => Err(UploadError::Refused(error.to_string())),
+        None => texture.ok_or(UploadError::NoMemory(size.width, size.height)),
     }
 }
 

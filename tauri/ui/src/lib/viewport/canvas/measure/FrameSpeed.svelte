@@ -49,6 +49,7 @@
       holder?.replaceChildren()
       doing = 'Measuring tables of textures. The window can stand still for a while'
       found.strict = await callApp('frame-speed/strict')
+      found.wrongPixels = await callApp('frame-speed/mixed')
       found.tables = await callApp('frame-speed/tables')
       await save()
       report = found

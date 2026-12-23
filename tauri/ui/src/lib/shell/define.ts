@@ -34,6 +34,12 @@ export interface Tool {
   /** The key of the heading it is under: `EDITOR_ToolCategory_Data`. */
   category?: string
   load: Load
+  /**
+   * Whether the project has it, for one that is only for some games. It is asked each time the editor is shown. After a no,
+   * or a failure, the tool isn't in the list, and `openTool` does nothing and returns false: a shortcut that gives this back
+   * leaves its key to the next that fits.
+   */
+  available?: (api: ProjectApi) => Promise<boolean>
 }
 
 /**
@@ -91,6 +97,11 @@ export interface Menus {
   view?: (context: Context) => MenuItem[]
   /** Menus of its own, after View. `label` is a key. */
   more?: { label: string; items: (context: Context) => MenuItem[] }[]
+  /**
+   * What the user has to know as long as it is so, after the menus: a component that shows one line of text, or nothing. It
+   * is there while the editor is shown, once for each project, and gets that with `useProject()`.
+   */
+  notice?: Load
 }
 
 export interface EditorInfo {
@@ -118,6 +129,7 @@ export interface PanelScope {
 export const PANEL = Symbol('panel')
 
 export const panelsOf = (editor: string) => [...panels].filter(([id]) => editorOf(id) === editor)
+/** Also those that a project doesn't have; `shell.toolsOf` leaves them out. */
 export const toolsOf = (editor: string) => [...tools].filter(([id]) => editorOf(id) === editor)
 /** The panel that the tools of an editor are in. The shell makes it. */
 export const toolsPanel = (editor: string) => `${editor}/tools`

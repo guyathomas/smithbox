@@ -1,0 +1,17 @@
+[package]
+name = "sb-collision"
+description = "Collision editing: what can be changed in each game's collision, and the geometry tools for it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-assets = { path = "../sb-assets" }
+sb-containers = { path = "../sb-containers" }
+sb-havok = { path = "../sb-havok" }
+sb-hkgeom = { path = "../sb-hkgeom" }
+sb-io.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

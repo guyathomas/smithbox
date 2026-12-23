@@ -28,6 +28,7 @@ export const kinds = {
   'frame-speed/open': 'query',
   'frame-speed/quality': 'query',
   'frame-speed/tables': 'query',
+  'frame-speed/mixed': 'query',
   'frame-speed/save': 'query',
   'frame-speed/tell': 'query',
   'frame-speed/strict': 'query',
@@ -38,6 +39,7 @@ declare module '$lib/api' {
     'frame-speed/open': { args: null; result: Opened }
     'frame-speed/quality': { args: Quality; result: null }
     'frame-speed/tables': { args: null; result: Array<TableSpeed> }
+    'frame-speed/mixed': { args: null; result: number | null }
     'frame-speed/save': { args: string; result: string }
     'frame-speed/tell': { args: string; result: null }
     'frame-speed/strict': { args: null; result: string | null }
