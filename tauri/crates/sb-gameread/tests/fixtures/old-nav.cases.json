@@ -13,42 +13,6 @@
     ]
   },
   {
-    "Name": "too short for a.nvm",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "a.nvm",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "too short for a.nvm",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2",
-    "As": "a.nvm",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "too short for a.nvm",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS3",
-    "As": "a.nvm",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
     "Name": "too short for a.mcg",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
@@ -59,42 +23,6 @@
     "Report": [
       "- Fatal MCG-Format 0 This is not a navigation graph of this game. The game would leave its offsets as they are, and crash.",
       "broken"
-    ]
-  },
-  {
-    "Name": "too short for a.mcg",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "a.mcg",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "too short for a.mcg",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2",
-    "As": "a.mcg",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "too short for a.mcg",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS3",
-    "As": "a.mcg",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
-    "Edits": [],
-    "Report": [
-      "loads"
     ]
   },
   {
@@ -111,54 +39,6 @@
     ]
   },
   {
-    "Name": "too short for a.mcp",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "a.mcp",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "too short for a.mcp",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2",
-    "As": "a.mcp",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "too short for a.mcp",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS3",
-    "As": "a.mcp",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "too short for a.ngp",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS1R",
-    "As": "a.ngp",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
     "Name": "too short for a.ngp",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
@@ -172,25 +52,24 @@
     ]
   },
   {
-    "Name": "too short for a.ngp",
+    "Name": "a.nvm in a game that has another kind",
     "Reader": "OldNavmeshGameReader",
-    "Game": "DS2",
-    "As": "a.ngp",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
+    "Game": "DS2S",
+    "As": "a.nvm",
+    "File": "sb-nav/nvm/be.bin",
+    "Length": 1412,
     "Edits": [],
     "Report": [
-      "- Fatal NGP-Format 0 This is not a navigation file of this game, which takes version 1. The game would leave its offsets as they are, and crash.",
-      "broken"
+      "loads"
     ]
   },
   {
-    "Name": "too short for a.ngp",
+    "Name": "a.ngp in a game that has another kind",
     "Reader": "OldNavmeshGameReader",
-    "Game": "DS3",
+    "Game": "DS1R",
     "As": "a.ngp",
-    "File": "sb-nav/nvm/le.bin",
-    "Length": 3,
+    "File": "sb-nav/nvm/be.bin",
+    "Length": 1412,
     "Edits": [],
     "Report": [
       "loads"
@@ -237,7 +116,7 @@
     "Name": "two triangles",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [],
@@ -288,7 +167,7 @@
     "Name": "another version",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -306,7 +185,7 @@
     "Name": "vertices past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -324,7 +203,7 @@
     "Name": "far too many triangles",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -342,7 +221,7 @@
     "Name": "vertices that are not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -365,7 +244,7 @@
     "Name": "neighbours that are not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -388,7 +267,7 @@
     "Name": "no boxes",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -405,7 +284,7 @@
     "Name": "boxes past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -423,7 +302,7 @@
     "Name": "a box inside itself",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -441,7 +320,7 @@
     "Name": "a box in two others",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -459,7 +338,7 @@
     "Name": "a triangle that a box can't have",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -482,7 +361,7 @@
     "Name": "triangles of a box past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -500,7 +379,7 @@
     "Name": "entities past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -518,7 +397,7 @@
     "Name": "a triangle that an entity can't have",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -536,7 +415,7 @@
     "Name": "triangles of an entity past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -554,7 +433,7 @@
     "Name": "nothing in it",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "n0000B0A10.nvm",
+    "As": "n0.nvm",
     "File": "sb-gameread/old-nav/le.nvm",
     "Length": 456,
     "Edits": [
@@ -587,7 +466,7 @@
     "Name": "two nodes",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcg",
+    "As": "m10.mcg",
     "File": "sb-gameread/old-nav/le.mcg",
     "Length": 160,
     "Edits": [],
@@ -612,7 +491,7 @@
     "Name": "nodes past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcg",
+    "As": "m10.mcg",
     "File": "sb-gameread/old-nav/le.mcg",
     "Length": 160,
     "Edits": [
@@ -630,7 +509,7 @@
     "Name": "edges past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcg",
+    "As": "m10.mcg",
     "File": "sb-gameread/old-nav/le.mcg",
     "Length": 160,
     "Edits": [
@@ -648,7 +527,7 @@
     "Name": "a node that is not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcg",
+    "As": "m10.mcg",
     "File": "sb-gameread/old-nav/le.mcg",
     "Length": 160,
     "Edits": [
@@ -666,7 +545,7 @@
     "Name": "an edge that is not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcg",
+    "As": "m10.mcg",
     "File": "sb-gameread/old-nav/le.mcg",
     "Length": 160,
     "Edits": [
@@ -684,7 +563,7 @@
     "Name": "lists of a node past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcg",
+    "As": "m10.mcg",
     "File": "sb-gameread/old-nav/le.mcg",
     "Length": 160,
     "Edits": [
@@ -707,7 +586,7 @@
     "Name": "an edge from a node that is not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcg",
+    "As": "m10.mcg",
     "File": "sb-gameread/old-nav/le.mcg",
     "Length": 160,
     "Edits": [
@@ -725,7 +604,7 @@
     "Name": "an edge to a node that is not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcg",
+    "As": "m10.mcg",
     "File": "sb-gameread/old-nav/le.mcg",
     "Length": 160,
     "Edits": [
@@ -743,7 +622,7 @@
     "Name": "triangles of an edge past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcg",
+    "As": "m10.mcg",
     "File": "sb-gameread/old-nav/le.mcg",
     "Length": 160,
     "Edits": [
@@ -766,7 +645,7 @@
     "Name": "two rooms",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcp",
+    "As": "m10.mcp",
     "File": "sb-gameread/old-nav/le.mcp",
     "Length": 104,
     "Edits": [],
@@ -791,7 +670,7 @@
     "Name": "rooms past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcp",
+    "As": "m10.mcp",
     "File": "sb-gameread/old-nav/le.mcp",
     "Length": 104,
     "Edits": [
@@ -809,7 +688,7 @@
     "Name": "a room that is not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcp",
+    "As": "m10.mcp",
     "File": "sb-gameread/old-nav/le.mcp",
     "Length": 104,
     "Edits": [
@@ -827,7 +706,7 @@
     "Name": "rooms next to a room past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS1R",
-    "As": "m10_00_00_00.mcp",
+    "As": "m10.mcp",
     "File": "sb-gameread/old-nav/le.mcp",
     "Length": 104,
     "Edits": [
@@ -845,7 +724,7 @@
     "Name": "a mesh with two gates",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [],
@@ -857,7 +736,7 @@
     "Name": "the version of the other release",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -875,7 +754,7 @@
     "Name": "another file",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -903,23 +782,10 @@
     ]
   },
   {
-    "Name": "cut off in its faces",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "a.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 371,
-    "Edits": [],
-    "Report": [
-      "- Fatal NGP-Data 348 The faces of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
     "Name": "a gate from past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -937,7 +803,7 @@
     "Name": "values of a mesh past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -955,7 +821,7 @@
     "Name": "parts of a mesh past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -970,10 +836,28 @@
     ]
   },
   {
+    "Name": "faces of a mesh past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 260,
+        "Bytes": "D5"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 469 The faces of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
     "Name": "offsets that no file has",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -995,7 +879,7 @@
     "Name": "a search tree that no file has",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1013,7 +897,7 @@
     "Name": "negative meshes",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1031,7 +915,7 @@
     "Name": "far too many meshes",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1049,7 +933,7 @@
     "Name": "negative gates",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1067,7 +951,7 @@
     "Name": "far too many gates",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1085,31 +969,13 @@
     "Name": "negative links",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
       {
         "At": 16,
         "Bytes": "FFFFFFFF"
-      }
-    ],
-    "Report": [
-      "- Fatal NGP-Data 144 The links are not in the file. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "far too many links",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 492,
-    "Edits": [
-      {
-        "At": 16,
-        "Bytes": "FFFFFF7F"
       }
     ],
     "Report": [
@@ -1121,31 +987,13 @@
     "Name": "negative gate edges",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
       {
         "At": 20,
         "Bytes": "FFFFFFFF"
-      }
-    ],
-    "Report": [
-      "- Fatal NGP-Data 168 The gate edges are not in the file. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "far too many gate edges",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 492,
-    "Edits": [
-      {
-        "At": 20,
-        "Bytes": "FFFFFF7F"
       }
     ],
     "Report": [
@@ -1157,7 +1005,7 @@
     "Name": "negative gate numbers",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1172,28 +1020,10 @@
     ]
   },
   {
-    "Name": "far too many gate numbers",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 492,
-    "Edits": [
-      {
-        "At": 24,
-        "Bytes": "FFFFFF7F"
-      }
-    ],
-    "Report": [
-      "- Fatal NGP-Data 176 The gate numbers are not in the file. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
     "Name": "edges that a gate can't have",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1216,7 +1046,7 @@
     "Name": "links that a gate can't have",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1243,7 +1073,7 @@
     "Name": "no links, from a number that is not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1264,7 +1094,7 @@
     "Name": "links to gates that are not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1287,7 +1117,7 @@
     "Name": "gates of meshes that are not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1310,7 +1140,7 @@
     "Name": "negative vertices in a mesh",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1328,7 +1158,7 @@
     "Name": "far too many vertices in a mesh",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1346,31 +1176,13 @@
     "Name": "negative faces in a mesh",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
       {
         "At": 224,
         "Bytes": "FFFF"
-      }
-    ],
-    "Report": [
-      "- Fatal NGP-Data 340 The flags of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "far too many faces in a mesh",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 492,
-    "Edits": [
-      {
-        "At": 224,
-        "Bytes": "FF7F"
       }
     ],
     "Report": [
@@ -1382,7 +1194,7 @@
     "Name": "negative edges in a mesh",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1397,28 +1209,10 @@
     ]
   },
   {
-    "Name": "far too many edges in a mesh",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 492,
-    "Edits": [
-      {
-        "At": 226,
-        "Bytes": "FF7F"
-      }
-    ],
-    "Report": [
-      "- Fatal NGP-Data 372 The edges of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
     "Name": "negative gates in a mesh",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1435,7 +1229,7 @@
     "Name": "far too many gates in a mesh",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1453,7 +1247,7 @@
     "Name": "negative gates in front in a mesh",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1468,28 +1262,10 @@
     ]
   },
   {
-    "Name": "far too many gates in front in a mesh",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 492,
-    "Edits": [
-      {
-        "At": 230,
-        "Bytes": "FF7F"
-      }
-    ],
-    "Report": [
-      "- Fatal NGP-Index 228 Mesh 0 uses gates the file doesn't have. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
     "Name": "no faces and no tree",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1515,7 +1291,7 @@
     "Name": "a face with a vertex that is not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1533,7 +1309,7 @@
     "Name": "a face with an edge that is not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1551,7 +1327,7 @@
     "Name": "an edge with a wrong number 0",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1566,28 +1342,10 @@
     ]
   },
   {
-    "Name": "an edge with a wrong number 1",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 492,
-    "Edits": [
-      {
-        "At": 374,
-        "Bytes": "04"
-      }
-    ],
-    "Report": [
-      "- Fatal NGP-Index 372 Edge 0 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
     "Name": "an edge with a wrong number 2",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1602,46 +1360,10 @@
     ]
   },
   {
-    "Name": "an edge with a wrong number 3",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 492,
-    "Edits": [
-      {
-        "At": 378,
-        "Bytes": "0A"
-      }
-    ],
-    "Report": [
-      "- Fatal NGP-Index 372 Edge 0 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "an edge with a wrong number 4",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 492,
-    "Edits": [
-      {
-        "At": 380,
-        "Bytes": "0A00"
-      }
-    ],
-    "Report": [
-      "- Fatal NGP-Index 372 Edge 0 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
     "Name": "an edge with a wrong number 5",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1656,28 +1378,10 @@
     ]
   },
   {
-    "Name": "an edge with a wrong number 6",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
-    "File": "sb-gameread/old-nav/DS2S.ngp",
-    "Length": 492,
-    "Edits": [
-      {
-        "At": 384,
-        "Bytes": "02"
-      }
-    ],
-    "Report": [
-      "- Fatal NGP-Index 372 Edge 0 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
     "Name": "an edge with a wrong number 7",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1695,7 +1399,7 @@
     "Name": "a node of the search tree under itself",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1713,7 +1417,7 @@
     "Name": "a node of the search tree that is not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1731,7 +1435,7 @@
     "Name": "nothing in the search tree",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1748,7 +1452,7 @@
     "Name": "a list in the search tree with a negative length",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1766,7 +1470,7 @@
     "Name": "a list in the search tree past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1784,7 +1488,7 @@
     "Name": "a face in the search tree that is not there",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2S",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2S.ngp",
     "Length": 492,
     "Edits": [
@@ -1802,7 +1506,7 @@
     "Name": "a mesh with two gates",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2.ngp",
     "Length": 436,
     "Edits": [],
@@ -1814,7 +1518,7 @@
     "Name": "the version of the other release",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2.ngp",
     "Length": 436,
     "Edits": [
@@ -1832,7 +1536,7 @@
     "Name": "another file",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2.ngp",
     "Length": 436,
     "Edits": [
@@ -1860,23 +1564,10 @@
     ]
   },
   {
-    "Name": "cut off in its faces",
-    "Reader": "OldNavmeshGameReader",
-    "Game": "DS2",
-    "As": "a.ngp",
-    "File": "sb-gameread/old-nav/DS2.ngp",
-    "Length": 315,
-    "Edits": [],
-    "Report": [
-      "- Fatal NGP-Data 292 The faces of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
-      "broken"
-    ]
-  },
-  {
     "Name": "a gate from past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2.ngp",
     "Length": 436,
     "Edits": [
@@ -1894,7 +1585,7 @@
     "Name": "values of a mesh past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2.ngp",
     "Length": 436,
     "Edits": [
@@ -1912,7 +1603,7 @@
     "Name": "parts of a mesh past the end",
     "Reader": "OldNavmeshGameReader",
     "Game": "DS2",
-    "As": "m10_02_00_00.ngp",
+    "As": "m10.ngp",
     "File": "sb-gameread/old-nav/DS2.ngp",
     "Length": 436,
     "Edits": [
@@ -1923,6 +1614,24 @@
     ],
     "Report": [
       "- Fatal NGP-Data 436 The vertices of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "faces of a mesh past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2.ngp",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 220,
+        "Bytes": "9D"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 413 The faces of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   }

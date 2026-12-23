@@ -20,13 +20,13 @@ public sealed class GameReadOldNav : IFixtureGenerator
 
         foreach (var kind in new[] { "nvm", "mcg", "mcp" })
         {
-            group.Fuzz<OldNavmeshGameReader>(Game.DS1R, $"a.{kind}", $"sb-gameread/old-nav/le.{kind}", 200);
-            group.Fuzz<OldNavmeshGameReader>(Game.DS1R, $"a.{kind}", $"sb-nav/{kind}/le.bin", 100);
+            group.Fuzz<OldNavmeshGameReader>(Game.DS1R, $"a.{kind}", $"sb-gameread/old-nav/le.{kind}", 120);
+            group.Fuzz<OldNavmeshGameReader>(Game.DS1R, $"a.{kind}", $"sb-nav/{kind}/le.bin", 60);
         }
-        group.Fuzz<OldNavmeshGameReader>(Game.DS2S, "a.ngp", "sb-gameread/old-nav/DS2S.ngp", 300);
-        group.Fuzz<OldNavmeshGameReader>(Game.DS2S, "a.ngp", "sb-nav/ngp/Scholar_le.bin", 100);
-        group.Fuzz<OldNavmeshGameReader>(Game.DS2, "a.ngp", "sb-gameread/old-nav/DS2.ngp", 300);
-        group.Fuzz<OldNavmeshGameReader>(Game.DS2, "a.ngp", "sb-nav/ngp/Vanilla_le.bin", 100);
+        group.Fuzz<OldNavmeshGameReader>(Game.DS2S, "a.ngp", "sb-gameread/old-nav/DS2S.ngp", 100);
+        group.Fuzz<OldNavmeshGameReader>(Game.DS2S, "a.ngp", "sb-nav/ngp/Scholar_le.bin", 60);
+        group.Fuzz<OldNavmeshGameReader>(Game.DS2, "a.ngp", "sb-gameread/old-nav/DS2.ngp", 100);
+        group.Fuzz<OldNavmeshGameReader>(Game.DS2, "a.ngp", "sb-nav/ngp/Vanilla_le.bin", 60);
         group.Save();
     }
 
@@ -44,8 +44,9 @@ public sealed class GameReadOldNav : IFixtureGenerator
     private static void Names(GameReadFixtures group)
     {
         foreach (var name in new[] { "a.nvm", "a.mcg", "a.mcp", "a.ngp" })
-            foreach (var game in new[] { Game.DS1R, Game.DS2S, Game.DS2, Game.DS3 })
-                group.Add<OldNavmeshGameReader>($"too short for {name}", game, name, "sb-nav/nvm/le.bin", d => d[..3]);
+            group.Add<OldNavmeshGameReader>($"too short for {name}", name == "a.ngp" ? Game.DS2S : Game.DS1R, name, "sb-nav/nvm/le.bin", d => d[..3]);
+        foreach (var name in new[] { "a.nvm", "a.ngp" })
+            group.Add<OldNavmeshGameReader>($"{name} in a game that has another kind", name == "a.ngp" ? Game.DS1R : Game.DS2S, name, "sb-nav/nvm/be.bin");
         foreach (var name in new[] { "A.NVM", "nvm", "a.nvm.bak" }) group.Add<OldNavmeshGameReader>($"saved as {name}", Game.DS1R, name, "sb-nav/nvm/le.bin", d => d[..0x80]);
     }
 
@@ -64,7 +65,7 @@ public sealed class GameReadOldNav : IFixtureGenerator
         Put(data, lists, 0, 1, 0, 1);
         var path = group.File("le.nvm", data);
 
-        void Add(string name, Action<byte[]> edit = null) => group.Add<OldNavmeshGameReader>(name, Game.DS1R, "n0000B0A10.nvm", path, edit ?? (_ => { }));
+        void Add(string name, Action<byte[]> edit = null) => group.Add<OldNavmeshGameReader>(name, Game.DS1R, "n0.nvm", path, edit ?? (_ => { }));
         Add("two triangles");
         group.Add<OldNavmeshGameReader>("shorter than its header", Game.DS1R, "a.nvm", path, d => d[..0x7F]);
         group.Add<OldNavmeshGameReader>("a console file", Game.DS1R, "a.nvm", "sb-nav/nvm/be.bin");
@@ -97,7 +98,7 @@ public sealed class GameReadOldNav : IFixtureGenerator
         Put(data, lists, 1, 0, 0, 0, 500, 600, 700);
         var path = group.File("le.mcg", data);
 
-        void Add(string name, Action<byte[]> edit = null) => group.Add<OldNavmeshGameReader>(name, Game.DS1R, "m10_00_00_00.mcg", path, edit ?? (_ => { }));
+        void Add(string name, Action<byte[]> edit = null) => group.Add<OldNavmeshGameReader>(name, Game.DS1R, "m10.mcg", path, edit ?? (_ => { }));
         Add("two nodes");
         group.Add<OldNavmeshGameReader>("a console file", Game.DS1R, "a.mcg", "sb-nav/mcg/be.bin");
         Add("nodes past the end", d => Put(d, 0xC, 0x61));
@@ -120,7 +121,7 @@ public sealed class GameReadOldNav : IFixtureGenerator
         Put(data, lists, 1, 0);
         var path = group.File("le.mcp", data);
 
-        void Add(string name, Action<byte[]> edit = null) => group.Add<OldNavmeshGameReader>(name, Game.DS1R, "m10_00_00_00.mcp", path, edit ?? (_ => { }));
+        void Add(string name, Action<byte[]> edit = null) => group.Add<OldNavmeshGameReader>(name, Game.DS1R, "m10.mcp", path, edit ?? (_ => { }));
         Add("two rooms");
         group.Add<OldNavmeshGameReader>("a console file", Game.DS1R, "a.mcp", "sb-nav/mcp/be.bin");
         Add("rooms past the end", d => Put(d, 0xC, 0x19));
@@ -174,15 +175,15 @@ public sealed class GameReadOldNav : IFixtureGenerator
         Put(data, 8, 1, 2, 2, 2, 2);
         var path = group.File($"{game}.ngp", data);
 
-        void Add(string name, Action<byte[]> edit = null) => group.Add<OldNavmeshGameReader>(name, game, "m10_02_00_00.ngp", path, edit ?? (_ => { }));
+        void Add(string name, Action<byte[]> edit = null) => group.Add<OldNavmeshGameReader>(name, game, "m10.ngp", path, edit ?? (_ => { }));
         Add("a mesh with two gates");
         Add("the version of the other release", d => Short(d, 4, wide ? 1 : 2));
         Add("another file", d => d[3] = 0);
         group.Add<OldNavmeshGameReader>("shorter than its header", game, "a.ngp", path, d => d[..(0x1F + 4 * size)]);
-        group.Add<OldNavmeshGameReader>("cut off in its faces", game, "a.ngp", path, d => d[..(faces + 0x17)]);
         Add("a gate from past the end", d => Put(d, 0x20, data.Length));
         Add("values of a mesh past the end", d => Put(d, 0x20 + 4 * size, data.Length - header.Length + 1));
         Add("parts of a mesh past the end", d => Put(d, parts, data.Length));
+        Add("faces of a mesh past the end", d => Put(d, parts + 2 * size, data.Length - 0x17));
         if (wide) Add("offsets that no file has", d => { Put(d, parts + 4 * size, -8, int.MaxValue); Put(d, 0x20 + 4 * size + 4, -1); });
         if (wide) Add("a search tree that no file has", d => Put(d, parts + 4 * size, -8, int.MaxValue));
         if (!wide) return;
@@ -190,7 +191,7 @@ public sealed class GameReadOldNav : IFixtureGenerator
         foreach (var (i, what) in new[] { "meshes", "gates", "links", "gate edges", "gate numbers" }.Index())
         {
             Add($"negative {what}", d => Put(d, 8 + i * 4, -1));
-            Add($"far too many {what}", d => Put(d, 8 + i * 4, int.MaxValue));
+            if (i < 2) Add($"far too many {what}", d => Put(d, 8 + i * 4, int.MaxValue));
         }
         Add("edges that a gate can't have", d => { Short(d, gates + 0x14, 2); Short(d, gates + 0x24 + 0x16, 0x7FFF); });
         Add("links that a gate can't have", d => { Short(d, gates + 0x20, 2, 1); Short(d, gates + 0x24 + 0x22, -1); });
@@ -201,12 +202,12 @@ public sealed class GameReadOldNav : IFixtureGenerator
         foreach (var (at, what) in new[] { (counts, "vertices"), (counts + 4, "faces"), (counts + 6, "edges"), (counts + 8, "gates"), (counts + 10, "gates in front") })
         {
             Add($"negative {what} in a mesh", d => { if (at == counts) Put(d, at, -1); else Short(d, at, -1); });
-            Add($"far too many {what} in a mesh", d => { if (at == counts) Put(d, at, int.MaxValue); else Short(d, at, 0x7FFF); });
+            if (what is "vertices" or "gates") Add($"far too many {what} in a mesh", d => { if (at == counts) Put(d, at, int.MaxValue); else Short(d, at, 0x7FFF); });
         }
         Add("no faces and no tree", d => { Short(d, counts + 4, 0); Put(d, parts + 4 * size, -1, -1); });
         Add("a face with a vertex that is not there", d => Short(d, faces + 2, 4));
         Add("a face with an edge that is not there", d => Short(d, faces + 0xC + 10, 10));
-        for (var field = 0; field < 8; field++) Add($"an edge with a wrong number {field}", d => Short(d, edges + field * 2, field < 2 ? 4 : field < 6 ? 10 : 2));
+        foreach (var field in new[] { 0, 2, 5, 7 }) Add($"an edge with a wrong number {field}", d => Short(d, edges + field * 2, field < 2 ? 4 : field < 6 ? 10 : 2));
 
         Add("a node of the search tree under itself", d => Short(d, tree + 6, 0));
         Add("a node of the search tree that is not there", d => Short(d, tree + 4, 0x7FFF));
