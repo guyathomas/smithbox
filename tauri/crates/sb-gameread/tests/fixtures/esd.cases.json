@@ -1,0 +1,1956 @@
+[
+  {
+    "Name": "no problem",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "61 arguments in bank 1",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 772,
+        "Bytes": "3D"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (1:10) with 61 arguments, but the game only has room for 60. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "60 arguments in bank 1",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 772,
+        "Bytes": "3C"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "61 arguments in bank 5",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "05"
+      },
+      {
+        "At": 772,
+        "Bytes": "3D"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "62 arguments in bank 5",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (5:10) with 62 arguments, but the game only has room for 60. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "61 arguments in bank 7",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "07"
+      },
+      {
+        "At": 772,
+        "Bytes": "3D"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EsdGameReader",
+    "Game": "NR",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "61 arguments in bank 1",
+    "Reader": "EsdGameReader",
+    "Game": "NR",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 772,
+        "Bytes": "3D"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (1:10) with 61 arguments, but the game only has room for 60. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EsdGameReader",
+    "Game": "AC6",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "61 arguments in bank 1",
+    "Reader": "EsdGameReader",
+    "Game": "AC6",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 772,
+        "Bytes": "3D"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (1:10) with 61 arguments, but the game only has room for 60. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EsdGameReader",
+    "Game": "SDT",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "31 arguments in bank 1",
+    "Reader": "EsdGameReader",
+    "Game": "SDT",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 772,
+        "Bytes": "1F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (1:10) with 31 arguments, but the game only has room for 30. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EsdGameReader",
+    "Game": "DS3",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "31 arguments in bank 1",
+    "Reader": "EsdGameReader",
+    "Game": "DS3",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 772,
+        "Bytes": "1F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (1:10) with 31 arguments, but the game only has room for 30. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EsdGameReader",
+    "Game": "DS1R",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "01"
+      },
+      {
+        "At": 12,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the version of another game",
+    "Reader": "EsdGameReader",
+    "Game": "DS1R",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [],
+    "Report": [
+      "- Fatal ESD-Version 8 The file has format version 3, but Dark Souls Remastered only takes 1. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "31 arguments in bank 1",
+    "Reader": "EsdGameReader",
+    "Game": "DS1R",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "01"
+      },
+      {
+        "At": 12,
+        "Bytes": "01"
+      },
+      {
+        "At": 772,
+        "Bytes": "1F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (1:10) with 31 arguments, but the game only has room for 30. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EsdGameReader",
+    "Game": "DS2S",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "02"
+      },
+      {
+        "At": 12,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the version of another game",
+    "Reader": "EsdGameReader",
+    "Game": "DS2S",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [],
+    "Report": [
+      "- Fatal ESD-Version 8 The file has format version 3, but Dark Souls II only takes 2. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the numbers of the other release",
+    "Reader": "EsdGameReader",
+    "Game": "DS2S",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [],
+    "Report": [
+      "- Fatal ESD-Format 0 This is not a state machine file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "31 arguments in bank 1",
+    "Reader": "EsdGameReader",
+    "Game": "DS2S",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide_arguments.esd",
+    "Length": 2174,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "02"
+      },
+      {
+        "At": 12,
+        "Bytes": "02"
+      },
+      {
+        "At": 772,
+        "Bytes": "1F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (1:10) with 31 arguments, but the game only has room for 30. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the version of another game",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [],
+    "Report": [
+      "- Fatal ESD-Format 0 This is not a state machine file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the numbers of the other release",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "02"
+      },
+      {
+        "At": 12,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Format 0 This is not a state machine file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "31 arguments in bank 1",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow_arguments.esd",
+    "Length": 954,
+    "Edits": [
+      {
+        "At": 452,
+        "Bytes": "1F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 440 State 0 of the machine 1 has a command (1:10) with 31 arguments, but the game only has room for 30. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "30 arguments in bank 1",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow_arguments.esd",
+    "Length": 954,
+    "Edits": [
+      {
+        "At": 452,
+        "Bytes": "1E"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "31 arguments in bank 5",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow_arguments.esd",
+    "Length": 954,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "05"
+      },
+      {
+        "At": 452,
+        "Bytes": "1F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "32 arguments in bank 5",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow_arguments.esd",
+    "Length": 954,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 440 State 0 of the machine 1 has a command (5:10) with 32 arguments, but the game only has room for 30. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "31 arguments in bank 7",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow_arguments.esd",
+    "Length": 954,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "07"
+      },
+      {
+        "At": 452,
+        "Bytes": "1F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another first number",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Format 0 This is not a state machine file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another first number",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Format 0 This is not a state machine file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another version",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Version 8 The file has format version 9, but Elden Ring only takes 3. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another version",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Version 8 The file has format version 9, but Dark Souls II only takes 2. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a header of another size",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "50"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 16 The file is cut short, or its header is damaged. The game would refuse it, or crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a header of another size",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "50"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 16 The file is cut short, or its header is damaged. The game would refuse it, or crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more data than there is",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 16 The file is cut short, or its header is damaged. The game would refuse it, or crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more data than there is",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 16 The file is cut short, or its header is damaged. The game would refuse it, or crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more in the first part than there is",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 36 The list of machines doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more in the first part than there is",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 36 The list of machines doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "machines of another size",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 36,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 36 The list of machines doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "machines of another size",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 36,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 36 The list of machines doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more commands than fit",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 64,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 60 The list of commands doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more commands than fit",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 64,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 60 The list of commands doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "links in another place",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 76,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 76 The list of condition links is not where the game expects it. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "links in another place",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 76,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 76 The list of condition links is not where the game expects it. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two machines with one ID",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 212,
+        "Bytes": "01"
+      },
+      {
+        "At": 215,
+        "Bytes": "0000000000"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-SharedMachine 212 The file has the machine 1 twice. The game only uses the first.",
+      "- Wrong ESD-MissingMachine 828 State 1 of the machine 1 calls the machine x2, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "two machines with one ID",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 168,
+        "Bytes": "01"
+      },
+      {
+        "At": 171,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-SharedMachine 168 The file has the machine 1 twice. The game only uses the first.",
+      "- Wrong ESD-MissingMachine 488 State 1 of the machine 1 calls the machine x2, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a machine without states",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 196,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-NoState 180 The machine 1 has no state to start in. The game will crash when it starts.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a machine without states",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 160,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-NoState 152 The machine 1 has no state to start in. The game will crash when it starts.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a machine with states between others",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 188,
+        "Bytes": "8C"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 180 The machine 1 has states outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a machine with states between others",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 156,
+        "Bytes": "50"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 152 The machine 1 has states outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a machine with its first state outside",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 236,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 212 The machine x2 has states outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a machine with its first state outside",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 180,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 168 The machine x2 has states outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a state with conditions outside",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 252,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 244 State 0 of the machine 1 has conditions outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a state with conditions outside",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 188,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 184 State 0 of the machine 1 has conditions outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a state with commands outside",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 268,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 244 State 0 of the machine 1 has commands outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a state with commands outside",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 196,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 184 State 0 of the machine 1 has commands outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a link to no condition",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 988,
+        "Bytes": "0300"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 988 State 0 of the machine 1 has conditions outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a link to no condition",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 576,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 576 State 0 of the machine 1 has conditions outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a condition inside itself",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 1020,
+        "Bytes": "A801"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Loop 532 State 0 of the machine 1 has a condition that is inside itself. The game would check it without end, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a condition inside itself",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 592,
+        "Bytes": "DC00"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Loop 328 State 0 of the machine 1 has a condition that is inside itself. The game would check it without end, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a condition to no state",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 532,
+        "Bytes": "0500000000000000"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 532 State 0 of the machine 1 has states outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a condition to no state",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 328,
+        "Bytes": "05000000"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 328 State 0 of the machine 1 has states outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a condition without an expression",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 572,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-Expression 532 State 0 of the machine 1 has a condition without an expression. The game would use a value left in memory.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a condition without an expression",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 348,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-Expression 328 State 0 of the machine 1 has a condition without an expression. The game would use a value left in memory.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a condition with an expression outside",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 572,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 532 State 0 of the machine 1 has a condition with an expression outside the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a condition with an expression outside",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 349,
+        "Bytes": "FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 328 State 0 of the machine 1 has a condition with an expression outside the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a command in bank 0",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-Bank 756 State 0 of the machine 1 has a command (0:10) in a bank the game doesn't know. It would skip it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a command in bank 0",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-Bank 440 State 0 of the machine 1 has a command (0:10) in a bank the game doesn't know. It would skip it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a command in bank 4 with one argument",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "04"
+      },
+      {
+        "At": 772,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (4:10) with 1 arguments, but it needs 2. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a command in bank 4 with one argument",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "04"
+      },
+      {
+        "At": 452,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 440 State 0 of the machine 1 has a command (4:10) with 1 arguments, but it needs 2. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a command with arguments outside",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 764,
+        "Bytes": "0100"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 756 State 0 of the machine 1 has a command (1:10) has arguments outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a command with arguments outside",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 448,
+        "Bytes": "0100"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 440 State 0 of the machine 1 has a command (1:10) has arguments outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a call of a missing machine",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "06"
+      },
+      {
+        "At": 760,
+        "Bytes": "4D"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-MissingMachine 756 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a call of a missing machine",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "06"
+      },
+      {
+        "At": 444,
+        "Bytes": "4D"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-MissingMachine 440 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a call of a missing machine with a negative ID",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "06"
+      },
+      {
+        "At": 760,
+        "Bytes": "FBFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-MissingMachine 756 State 0 of the machine 1 calls the machine x2147483643, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a call of a missing machine with a negative ID",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "06"
+      },
+      {
+        "At": 444,
+        "Bytes": "FBFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-MissingMachine 440 State 0 of the machine 1 calls the machine x2147483643, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an expression without an end",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 1058,
+        "Bytes": "41"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Expression 876 State 0 of the machine 1 has a command (1:10), argument 1, with an expression that has no end mark. The game would go on into the data after it, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an expression without an end",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 618,
+        "Bytes": "41"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Expression 520 State 0 of the machine 1 has a command (1:10), argument 1, with an expression that has no end mark. The game would go on into the data after it, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an operation no game has",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 1057,
+        "Bytes": "BB"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Expression 876 State 0 of the machine 1 has a command (1:10), argument 1, with an expression that uses 0xBB, which the game doesn't have. It will crash there.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an operation no game has",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 617,
+        "Bytes": "BB"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another operation no game has",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 1057,
+        "Bytes": "BC"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another operation no game has",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 617,
+        "Bytes": "BC"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Expression 520 State 0 of the machine 1 has a command (1:10), argument 1, with an expression that uses 0xBC, which the game doesn't have. It will crash there.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an operation with too few values",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 1057,
+        "Bytes": "8D"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-Expression 876 State 0 of the machine 1 has a command (1:10), argument 1, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an operation with too few values",
+    "Reader": "EsdGameReader",
+    "Game": "DS2",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/narrow.esd",
+    "Length": 658,
+    "Edits": [
+      {
+        "At": 617,
+        "Bytes": "8D"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-Expression 520 State 0 of the machine 1 has a command (1:10), argument 1, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "so much in the first part that its size overflows",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      },
+      {
+        "At": 80,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds -8589934483 The file points to data outside itself: 0x8 bytes at 0xFFFFFFFE0000006D are outside the file (0x44A bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "states of another size",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 44,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 44 The list of states doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "fewer conditions than none",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 56,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 52 The list of conditions doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more arguments than fit",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 72,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 68 The list of arguments doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a machine with more states than there are",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 196,
+        "Bytes": "64"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 180 The machine 1 has states outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a state with too many conditions",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 260,
+        "Bytes": "64"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 244 State 0 of the machine 1 has conditions outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a condition with commands outside",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 540,
+        "Bytes": "0500000000000000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a command in bank 5 without arguments",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "05"
+      },
+      {
+        "At": 772,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (5:10) with 0 arguments, but it needs 1. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a command with fewer arguments than none",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 772,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (1:10) with -1 arguments, but it needs 0. The game doesn't check this and will likely crash.",
+      "- Fatal ESD-Data 756 State 0 of the machine 1 has a command (1:10) has arguments outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 107,
+    "Edits": [],
+    "Report": [
+      "- Fatal ESD-Format 0 This is not a state machine file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another name",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.bin",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "a name in capitals",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "T000001000.ESD",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a file of text, which the game has",
+    "Reader": "EsdGameReader",
+    "Game": "DS3",
+    "As": "dummy.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 5,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "64756D6D79"
+      }
+    ],
+    "Report": [
+      "- Notice ESD-Format 0 This is not a state machine file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an old version, which the game has",
+    "Reader": "EsdGameReader",
+    "Game": "DS3",
+    "As": "t200701.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "01"
+      },
+      {
+        "At": 12,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Notice ESD-Version 8 The file has format version 1, but Dark Souls III only takes 3. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "as many values as there is room for",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/values_64.esd",
+    "Length": 1202,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "one value too many",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/values_65.esd",
+    "Length": 1204,
+    "Edits": [],
+    "Report": [
+      "- Fatal ESD-Expression 876 State 0 of the machine 1 has a command (1:10), argument 1, with an expression that holds 65 values at once, but the game has room for 64. It would write over other data, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a text",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/texts.esd",
+    "Length": 1142,
+    "Edits": [],
+    "Report": [
+      "- Fatal ESD-Expression 908 State 0 of the machine 1 has a command (1:10), argument 3, with an expression that has no end mark. The game would go on into the data after it, and may crash.",
+      "- Fatal ESD-Expression 924 State 0 of the machine 1 has a command (1:10), argument 4, with an expression that has no end mark. The game would go on into the data after it, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "operations on nothing",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/operations_0a.esd",
+    "Length": 1488,
+    "Edits": [],
+    "Report": [
+      "- Wrong ESD-Expression 940 State 0 of the machine 1 has a command (1:10), argument 5, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 956 State 0 of the machine 1 has a command (1:10), argument 6, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 972 State 0 of the machine 1 has a command (1:10), argument 7, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 988 State 0 of the machine 1 has a command (1:10), argument 8, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1004 State 0 of the machine 1 has a command (1:10), argument 9, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1020 State 0 of the machine 1 has a command (1:10), argument 10, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1036 State 0 of the machine 1 has a command (1:10), argument 11, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1052 State 0 of the machine 1 has a command (1:10), argument 12, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1068 State 0 of the machine 1 has a command (1:10), argument 13, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1084 State 0 of the machine 1 has a command (1:10), argument 14, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1100 State 0 of the machine 1 has a command (1:10), argument 15, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1116 State 0 of the machine 1 has a command (1:10), argument 16, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1132 State 0 of the machine 1 has a command (1:10), argument 17, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1148 State 0 of the machine 1 has a command (1:10), argument 18, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1164 State 0 of the machine 1 has a command (1:10), argument 19, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1180 State 0 of the machine 1 has a command (1:10), argument 20, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1196 State 0 of the machine 1 has a command (1:10), argument 21, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1212 State 0 of the machine 1 has a command (1:10), argument 22, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1228 State 0 of the machine 1 has a command (1:10), argument 23, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "more operations on nothing",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/operations_0b.esd",
+    "Length": 1764,
+    "Edits": [],
+    "Report": [
+      "- Wrong ESD-Expression 876 State 0 of the machine 1 has a command (1:10), argument 1, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 908 State 0 of the machine 1 has a command (1:10), argument 3, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 924 State 0 of the machine 1 has a command (1:10), argument 4, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 940 State 0 of the machine 1 has a command (1:10), argument 5, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1052 State 0 of the machine 1 has a command (1:10), argument 12, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1068 State 0 of the machine 1 has a command (1:10), argument 13, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1132 State 0 of the machine 1 has a command (1:10), argument 17, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1148 State 0 of the machine 1 has a command (1:10), argument 18, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1164 State 0 of the machine 1 has a command (1:10), argument 19, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1180 State 0 of the machine 1 has a command (1:10), argument 20, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1196 State 0 of the machine 1 has a command (1:10), argument 21, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1212 State 0 of the machine 1 has a command (1:10), argument 22, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1228 State 0 of the machine 1 has a command (1:10), argument 23, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1244 State 0 of the machine 1 has a command (1:10), argument 24, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1260 State 0 of the machine 1 has a command (1:10), argument 25, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1404 State 0 of the machine 1 has a command (1:10), argument 34, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1420 State 0 of the machine 1 has a command (1:10), argument 35, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Fatal ESD-Expression 1468 State 0 of the machine 1 has a command (1:10), argument 38, with an expression that uses 0xBB, which the game doesn't have. It will crash there.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "operations on one value",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/operations_1.esd",
+    "Length": 2256,
+    "Edits": [],
+    "Report": [
+      "- Fatal ESD-Arguments 756 State 0 of the machine 1 has a command (1:10) with 62 arguments, but the game only has room for 60. It would write over other data, and likely crash.",
+      "- Wrong ESD-Expression 972 State 0 of the machine 1 has a command (1:10), argument 7, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 988 State 0 of the machine 1 has a command (1:10), argument 8, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1004 State 0 of the machine 1 has a command (1:10), argument 9, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1020 State 0 of the machine 1 has a command (1:10), argument 10, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1036 State 0 of the machine 1 has a command (1:10), argument 11, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1052 State 0 of the machine 1 has a command (1:10), argument 12, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1068 State 0 of the machine 1 has a command (1:10), argument 13, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1084 State 0 of the machine 1 has a command (1:10), argument 14, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1116 State 0 of the machine 1 has a command (1:10), argument 16, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1132 State 0 of the machine 1 has a command (1:10), argument 17, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1148 State 0 of the machine 1 has a command (1:10), argument 18, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1164 State 0 of the machine 1 has a command (1:10), argument 19, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1180 State 0 of the machine 1 has a command (1:10), argument 20, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1196 State 0 of the machine 1 has a command (1:10), argument 21, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1212 State 0 of the machine 1 has a command (1:10), argument 22, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1228 State 0 of the machine 1 has a command (1:10), argument 23, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1244 State 0 of the machine 1 has a command (1:10), argument 24, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1276 State 0 of the machine 1 has a command (1:10), argument 26, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 1292 State 0 of the machine 1 has a command (1:10), argument 27, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Fatal ESD-Expression 1836 State 0 of the machine 1 has a command (1:10), argument 61, with an expression that uses 0xBB, which the game doesn't have. It will crash there.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "functions with one argument too few",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/functions_few.esd",
+    "Length": 1230,
+    "Edits": [],
+    "Report": [
+      "- Wrong ESD-Expression 876 State 0 of the machine 1 has a command (1:10), argument 1, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 892 State 0 of the machine 1 has a command (1:10), argument 2, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 908 State 0 of the machine 1 has a command (1:10), argument 3, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 924 State 0 of the machine 1 has a command (1:10), argument 4, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 940 State 0 of the machine 1 has a command (1:10), argument 5, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 956 State 0 of the machine 1 has a command (1:10), argument 6, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 972 State 0 of the machine 1 has a command (1:10), argument 7, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "- Wrong ESD-Expression 988 State 0 of the machine 1 has a command (1:10), argument 8, with an expression that uses more values than it has. The game would use what is left in memory.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "functions with enough arguments",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/functions.esd",
+    "Length": 1238,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  }
+]

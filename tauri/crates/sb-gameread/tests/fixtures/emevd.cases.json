@@ -1,0 +1,1047 @@
+[
+  {
+    "Name": "no problem",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EmevdGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EmevdGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EmevdGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EmevdGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EmevdGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no problem",
+    "Reader": "EmevdGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "32-bit offsets",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [],
+    "Report": [
+      "- Fatal EMEVD-Format 4 The event file is in the format of another game. Elden Ring doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "64-bit offsets",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [],
+    "Report": [
+      "- Fatal EMEVD-Format 4 The event file is in the format of another game. Dark Souls Remastered doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no event file",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "000000"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Format 0 This is not an event file. The game reads it as one anyway, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no event file",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "000000"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Format 0 This is not an event file. The game reads it as one anyway, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another byte order",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01000000"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Format 4 The event file is in the format of another game. Elden Ring doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another byte order",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Format 4 The event file is in the format of another game. Dark Souls Remastered doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a header with another size",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "2000"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Size 12 The file says it is 0x20 bytes long, but it is 0x22F. The game writes its list of events over the file or past its end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a header with another size",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "2000"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Size 12 The file says it is 0x20 bytes long, but it is 0x173. The game writes its list of events over the file or past its end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more events than fit",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Events 16 The file says it has 4096 events, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more events than fit",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Events 16 The file says it has 4096 events, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more linked files than fit",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 96,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Link 544 The name of linked file 2 is outside the file. The game reads it when it loads the events.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more linked files than fit",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 56,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Link 356 The name of linked file 2 is outside the file. The game reads it when it loads the events.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a linked file with its name outside",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 536,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Link 536 The name of linked file 1 is outside the file. The game reads it when it loads the events.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a linked file with its name outside",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 352,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Link 352 The name of linked file 1 is outside the file. The game reads it when it loads the events.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a linked file with a name that has no end",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 536,
+        "Bytes": "0D"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Link 536 The name of linked file 1 is outside the file. The game reads it when it loads the events.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a linked file with a name that has no end",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 352,
+        "Bytes": "0D"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Link 352 The name of linked file 1 is outside the file. The game reads it when it loads the events.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two events with one ID",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 192,
+        "Bytes": "320000"
+      }
+    ],
+    "Report": [
+      "- Wrong EMEVD-Duplicate 192 Event 50 is in the file more than once. Only one of them runs.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "two events with one ID",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 112,
+        "Bytes": "320000"
+      }
+    ],
+    "Report": [
+      "- Wrong EMEVD-Duplicate 112 Event 50 is in the file more than once. Only one of them runs.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an event with instructions outside",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 160,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Instructions 144 The instructions of event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event with instructions outside",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Instructions 84 The instructions of event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event with one instruction",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 152,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong EMEVD-ParameterLine 464 A parameter of event 50 is for instruction 1, which the event doesn't have. The game ignores it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an event with one instruction",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 88,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong EMEVD-ParameterLine 308 A parameter of event 50 is for instruction 1, which the event doesn't have. The game ignores it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an instruction with arguments outside",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 288,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Arguments 272 The arguments of instruction 1 in event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an instruction with arguments outside",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 176,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Arguments 164 The arguments of instruction 1 in event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event with parameters outside",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 176,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Parameters 144 The parameters of event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event with parameters outside",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Parameters 84 The parameters of event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a parameter for no instruction",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 432,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Wrong EMEVD-ParameterLine 432 A parameter of event 50 is for instruction 3, which the event doesn't have. The game ignores it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a parameter for no instruction",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 288,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Wrong EMEVD-ParameterLine 288 A parameter of event 50 is for instruction 3, which the event doesn't have. The game ignores it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a parameter for an instruction without arguments",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 432,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong EMEVD-ParameterLine 432 A parameter of event 50 is for instruction 2, which has no arguments. The game ignores it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a parameter for an instruction without arguments",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 288,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong EMEVD-ParameterLine 288 A parameter of event 50 is for instruction 2, which has no arguments. The game ignores it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a parameter over what is after the arguments",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 472,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Wrong EMEVD-ParameterRange 464 A parameter of event 50 is written past the end of the arguments of instruction 1, where nothing reads it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a parameter over what is after the arguments",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 312,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Wrong EMEVD-ParameterRange 308 A parameter of event 50 is written past the end of the arguments of instruction 1, where nothing reads it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a parameter over other arguments",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 472,
+        "Bytes": "0D"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-ParameterRange 464 A parameter of event 50 is written past the end of the arguments of instruction 1. The game overwrites other memory, and can crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a parameter over other arguments",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 312,
+        "Bytes": "0D"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-ParameterRange 308 A parameter of event 50 is written past the end of the arguments of instruction 1. The game overwrites other memory, and can crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a parameter over what is before the arguments",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "FCFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-ParameterRange 432 A parameter of event 50 is written past the end of the arguments of instruction 0. The game overwrites other memory, and can crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a parameter over what is before the arguments",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 292,
+        "Bytes": "FCFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-ParameterRange 288 A parameter of event 50 is written past the end of the arguments of instruction 0. The game overwrites other memory, and can crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a parameter that is too long",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 456,
+        "Bytes": "11"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-ParameterRange 432 A parameter of event 50 is written past the end of the arguments of instruction 0. The game overwrites other memory, and can crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a parameter that is too long",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 371,
+    "Edits": [
+      {
+        "At": 300,
+        "Bytes": "11"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-ParameterRange 288 A parameter of event 50 is written past the end of the arguments of instruction 0. The game overwrites other memory, and can crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a header with a size that is off by a few bytes",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "30"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "events outside",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Events 16 The file says it has 2 events, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no events",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "linked files outside",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 104,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Link 2147483632 The name of linked file 0 is outside the file. The game reads it when it loads the events.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event with instructions before the others",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 160,
+        "Bytes": "E0FFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Instructions 144 The instructions of event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event with too many instructions",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 152,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Instructions 144 The instructions of event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an instruction with arguments before the others",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 288,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Arguments 272 The arguments of instruction 1 in event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an instruction with too many arguments",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 280,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Arguments 272 The arguments of instruction 1 in event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event with parameters before the others",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 176,
+        "Bytes": "E0FFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Parameters 144 The parameters of event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event with too many parameters",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 168,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal EMEVD-Parameters 144 The parameters of event 50 are outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a parameter so far away that its end overflows",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "FFFFFFFFFFFFFF7F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 143,
+    "Edits": [],
+    "Report": [
+      "- Fatal EMEVD-Format 0 This is not an event file. The game reads it as one anyway, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "EmevdGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/narrow.emevd",
+    "Length": 79,
+    "Edits": [],
+    "Report": [
+      "- Fatal EMEVD-Format 0 This is not an event file. The game reads it as one anyway, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an empty file",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 0,
+    "Edits": [],
+    "Report": [
+      "- Fatal EMEVD-Format 0 This is not an event file. The game reads it as one anyway, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an empty file with another name",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "a.bin",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 0,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "another name",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "a.bin",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another name and other content",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "a.bin",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  }
+]

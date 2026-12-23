@@ -16,6 +16,7 @@ mod regulation;
 mod report;
 pub mod testing;
 mod text;
+mod work;
 
 pub use checker::{check, GameReadResult};
 pub use file::{GameFile, ReadError};
