@@ -138,7 +138,7 @@ impl Operation<'_> {
     }
 
     /// The number of an animation that no clip played before the edit. It is added to the names of the animations, unless this edit
-    /// has done that already.
+    /// has done that already. C# only looks at the names for a new clip, and adds the same name again for a copied one.
     fn animation_number(&mut self, animation: &str, category: i64) -> Result<i64> {
         let Some(list) = self.list(&self.behavior.symbols.string_data, "animationNames") else {
             return Err(self.refuse("HAVOK_BehaviorActions_Error_No_Animation_Names", &[]));

@@ -10,6 +10,7 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use sb_containers::{unwrap_dcx, BinderFile, DcxType};
 use sb_contract::{AppError, DocId, HistoryId, Project, Result, SaveReport, SaveScope, Shared, TaskContext};
+use sb_core::app_host::crash::guarded;
 use sb_edit::{is_automatic_save, Edit, PendingFile, SaveFiles};
 use sb_havok::HavokDocument;
 use sb_project::project_model::compress_for_save;
@@ -230,7 +231,10 @@ impl Job {
         write.map_err(|error| self.source.explain("EDITOR_Data_Failed_Write_Container", self.path.as_str(), error))?;
         tracing::info!("{}", (self.source.text)("EDITOR_Data_Save_File", &[&self.name]));
         let is_checked = |file: &&ChangedFile| file.is_checked && !written.failed.contains(&file.doc);
-        self.files.iter().filter(is_checked).for_each(|file| self.check(file, files));
+        for file in self.files.iter().filter(is_checked) {
+            // It is written already, whatever happens here
+            guarded(|| self.check(file, files));
+        }
         Ok(written)
     }
 

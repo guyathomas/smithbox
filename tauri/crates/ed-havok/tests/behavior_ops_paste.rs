@@ -321,6 +321,21 @@ fn animations(document: &HavokDocument) -> usize {
     length(document, "hkbBehaviorGraphStringData", "animationNames")
 }
 
+/// Setting it to null would only fail with the next operation.
+#[test]
+fn a_record_in_its_parent_is_not_unlinked() {
+    let shared = shared();
+    let er = read("er");
+    let open = Open::new(&shared, &er, &character_file(&er), ProjectType::ER);
+    let machine = named(&er, "Locomotion_SM");
+    let event = machine.field(&er, "eventToSendWhenStateOrTransitionChanges").unwrap();
+    let mut edit = open.edit();
+    let error = edit.run(|op| op.unlink(&machine, &event)).unwrap_err();
+    assert_eq!(error.code, sb_contract::ErrorCode::Refused, "{error:?}");
+    edit.run(|op| op.unlink(&machine, &named(&er, "Move"))).unwrap();
+    assert!(edit.finish(Description::new("Unlink")).is_ok());
+}
+
 #[test]
 fn several_pastes_are_one_step() {
     let shared = shared();

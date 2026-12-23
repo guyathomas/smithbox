@@ -1,4 +1,4 @@
-use sb_contract::{AppError, DocId, Result, TaskContext};
+use sb_contract::{AppError, DocId, ErrorCode, Result, TaskContext};
 
 use crate::bank::{open_file, HavokBank};
 use crate::behavior_core::Names;
@@ -30,7 +30,8 @@ impl<'a> CharacterFile<'a> {
 }
 
 /// Opens the character file for a behavior file, for [`BehaviorEdit::new`](super::BehaviorEdit::new). `None` when the binder has
-/// none, or for a game that needs none. Call it before every edit that can add animations: it is quick when the file is open.
+/// none or it can't be read, or for a game that needs none: then an edit that adds an animation is refused. Call it before every
+/// edit that can add animations. It is quick when the file is open.
 pub fn open_character_file(cx: &TaskContext, behavior: DocId) -> Result<Option<DocId>> {
     let file = cx.read(|project| {
         let document = project.parts.get::<HavokDocs>()?.get(behavior)?.document();
@@ -46,5 +47,11 @@ pub fn open_character_file(cx: &TaskContext, behavior: DocId) -> Result<Option<D
         };
         Ok(binder.all_files().find(|entry| is_it(&entry.name)).map(|entry| entry.uid))
     })?;
-    file.map(|file| open_file(cx, None, file)).transpose()
+    match file.map(|file| open_file(cx, None, file)).transpose() {
+        Err(error) if error.code != ErrorCode::Cancelled => {
+            tracing::error!("{error}");
+            Ok(None)
+        }
+        opened => opened,
+    }
 }

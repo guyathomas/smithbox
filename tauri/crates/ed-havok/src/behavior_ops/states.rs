@@ -127,6 +127,8 @@ impl Operation<'_> {
                 let list = parent.field(self.behavior.document, list).ok_or_else(gone)?;
                 self.draft.remove(&list, index.parse().map_err(|_| gone())?)
             }
+            // A record that is part of its parent can't be taken out. C# makes it null, which it can't save
+            None if child.as_object().is_none() => Err(self.refuse("HAVOK_BehaviorActions_Error_Not_Referenced", &[])),
             None => self.draft.set_field(parent, &field, None::<sb_havok::ObjectId>),
         }
     }

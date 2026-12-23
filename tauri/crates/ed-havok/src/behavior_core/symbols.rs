@@ -107,11 +107,13 @@ impl Symbols {
     /// an object that nothing leads to now still is, and one that it adds isn't yet. `None` when they all stay right.
     pub fn after(&self, edits: &Edits) -> Option<Self> {
         let moves = edits.moves();
-        let now = |place: &Place| match moves.get(&place.object) {
-            Some(moves) if place.as_object().is_none() => carry(moves, place),
-            _ => Some(place.clone()),
+        let moves_of = |place: &Place| moves.get(&place.object).filter(|_| place.as_object().is_none());
+        let now = |place: &Place| match moves_of(place) {
+            Some(moves) => carry(moves, place),
+            None => Some(place.clone()),
         };
-        if self.objects.iter().all(|place| now(place).as_ref() == Some(place)) {
+        let stays = |place: &Place| moves_of(place).is_none_or(|moves| carry(moves, place).as_ref() == Some(place));
+        if moves.values().all(Vec::is_empty) || self.objects.iter().all(stays) {
             return None;
         }
         let list = |places: &[Place]| places.iter().filter_map(now).collect();
