@@ -3,6 +3,8 @@
 pub mod app_host;
 pub mod filter;
 pub mod matching;
+pub mod merge;
+pub mod pattern;
 pub mod props;
 pub mod reference_helpers;
 

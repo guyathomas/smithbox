@@ -44,7 +44,7 @@ are tried.
 
 ## Left to others
 
-- Export, import, search and replace in all files, language sync, coverage, data transfer, dumper: script-text-tools.
+- Export, import, search and replace in all files, language sync, coverage, data transfer, dumper: [script-text-tools](script-text-tools.md).
 - Merge: script-text-merge. Texts in the running game: script-text-reloader.
 
 ## Tests

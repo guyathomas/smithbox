@@ -1,8 +1,7 @@
-import { callApp, platform, resource, useProject, type Event, type HistoryId, type ProjectApi } from '$lib/api'
+import { platform, resource, useProject, type Event, type HistoryId, type ProjectApi } from '$lib/api'
 import { afterSelecting, confirm, t, type Outdated } from '$lib/kit'
 import { report, useView } from '$lib/shell'
 import type { TextPanel, TextSearched } from '../../../bindings/ed-text/ui'
-import type { Settings } from '../../../bindings/sb-settings/settings'
 
 const isOf = (event: Event, project: number, view: number) =>
   event.kind === 'view-changed' &&
@@ -79,19 +78,7 @@ export function useText() {
   }
 }
 
-/** Settings that follow what is set elsewhere. */
-export function settingsOf<const K extends keyof Settings>(keys: readonly K[]) {
-  const stored = resource<Partial<Settings>>(() => callApp('settings/get', { keys: [...keys] }), {
-    outdated: (event) =>
-      event.kind === 'settings-changed' && (!event.keys.length || keys.some((key) => event.keys.includes(key))),
-  })
-  return {
-    get values(): Partial<Pick<Settings, K>> {
-      return stored.value ?? {}
-    },
-    set: (values: Partial<Pick<Settings, K>>) => void callApp('settings/set', { values }).catch(report),
-  }
-}
+export { settingsOf } from '$lib/shell'
 
 export const run = (done: Promise<unknown>) => void done.catch(report)
 export const copyText = (text: string) => run(platform.writeClipboard(text))

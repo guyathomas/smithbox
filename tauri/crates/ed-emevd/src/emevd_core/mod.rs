@@ -42,6 +42,7 @@ use sb_settings::Localization;
 
 pub use actions::{EditEvents, EventEdit, EventSource, LineSource};
 pub use checks::{check, check_own_flags, flag_target, map_parts, own_flag, FlagTarget, Problem, ProblemKind};
+pub(crate) use commands::run;
 pub use commands::*;
 pub use comments::set_comment;
 pub use compare::{same_body, same_event, same_properties};

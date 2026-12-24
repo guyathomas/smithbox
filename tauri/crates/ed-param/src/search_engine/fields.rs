@@ -134,7 +134,7 @@ fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<Test<'a, FieldOf<'
         }
         "sftype" => {
             // Always the whole type
-            let pattern = super::pattern::Pattern::with(format!("^{}$", given.args[0]), given.lenient);
+            let pattern = sb_core::pattern::Pattern::with(format!("^{}$", given.args[0]), given.lenient);
             let pattern = pattern.map_err(|error| cx.pattern_error(&error))?;
             Box::new(move |FieldOf { field, .. }| Ok(cx.is_match(&pattern, internal_type(param, field))?))
         }

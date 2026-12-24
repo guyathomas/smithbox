@@ -7,10 +7,10 @@ use sb_params::{Column, DetachedRow, Param, Value};
 use sb_settings::localization::Argument;
 use sb_settings::{Localization, Settings};
 
-use super::pattern::{Clock, Pattern, PatternError};
 use crate::assets::ParamAssets;
 use crate::bank::{ParamBanks, ParamDoc};
 use crate::edit_core::{ParamField, ParamViews};
+use sb_core::pattern::{Clock, Pattern, PatternError};
 
 /// The variables of mass edit (`newvar`), in the order they were made. Their values are a whole number (`I32`), a number
 /// (`F64`) or a text.

@@ -496,7 +496,7 @@ pub fn help() -> Vec<CommandHelp>
 ```
 
 `lenient` is for the search bars, strict for mass edit. `propref` works; `fmg` and `modifiedfilter` fail with `Unsupported` until the texts and the finders are there.
-The differences from the C# are at the top of `search_engine/mod.rs`, those from the patterns of .NET at the top of `pattern.rs`.
+The differences from the C# are at the top of `search_engine/mod.rs`, those from the patterns of .NET at the top of `sb-core/src/pattern.rs`.
 
 **Used by** param-ui-shell-lists now; mass edit, finders and MCP later. **Tests**: a table of (param, command) to rows and message, made by the C#
 engine: every filter, `!`, `&&`, quotes, regular expressions, wrong input.

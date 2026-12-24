@@ -61,6 +61,7 @@ pub use diff::FmgDiff;
 pub use doc::{DocEdit, FmgDoc};
 pub(crate) use groups::{allows_duplicates, group_fmgs, slots_of};
 pub use groups::{check_id, duplicates, group_of, with_groups, GroupMember};
+pub(crate) use loading::add_other;
 pub use loading::{load, load_other, preload, unload, TextEditor};
 pub use lookup::{find_text, fmgs_of_role, reference_container, reference_of, texts_of_role, FoundText, Reference};
 pub use names::{FmgGroup, GamePart, Kind, Name, Naming};

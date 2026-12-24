@@ -1,0 +1,11 @@
+{
+  "Entries": [
+    { "Key": "EMEVD_View_Last", "Text": "The last view stays open." },
+    { "Key": "EMEVD_Link_No_File", "Text": "There is no event file {0}." },
+    { "Key": "EMEVD_Link_No_Event", "Text": "There is no event {0} in {1}." },
+    { "Key": "EMEVD_List_No_Match", "Text": "Nothing matches the search." },
+    { "Key": "EMEVD_EventList_Empty", "Text": "This file has no events." },
+    { "Key": "EMEVD_Event_Id_Same", "Text": "The event already has this ID." },
+    { "Key": "EMEVD_Filter_Modified", "Text": "Show only what differs from the game's files." }
+  ]
+}

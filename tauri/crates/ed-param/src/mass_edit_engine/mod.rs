@@ -48,7 +48,7 @@
 //!
 //! Rows of a param of another version are cut off or filled with zeroes when they are copied or pasted, as in the C#.
 //!
-//! `search_engine/pattern.rs` has how the patterns of `replacex` differ from those of .NET.
+//! `sb_core::pattern` has how the patterns of `replacex` differ from those of .NET.
 //!
 //! Nothing is refused while the params are saved, as a save has its own copy.
 //!
