@@ -290,6 +290,11 @@ fn properties_of_a_line() {
     // One that a parameter sets leads nowhere
     let flag = &of(2)["args"][3];
     assert_eq!((&flag["slot"], &flag["link"], &flag["pick"]), (&json!("X0_4"), &Json::Null, &Json::Null));
+    let lines: Vec<Json> = (0..10).map(of).collect();
+    let mut args = lines.iter().flat_map(|line| line["args"].as_array().unwrap());
+    let flag = args.find(|arg| arg["role"] == "EventFlag" && arg["slot"].is_null()).unwrap();
+    let search = |editor: &str| json!([format!("{editor}/search/{}", flag["text"].as_str().unwrap())]);
+    assert_eq!((&flag["link"]["commands"], &flag["talkLink"]["commands"]), (&search("emevd"), &search("esd")));
     let unknown = of(9);
     assert_eq!((&unknown["layout"], unknown["args"].as_array().unwrap().len()), (&Json::Null, 0));
 

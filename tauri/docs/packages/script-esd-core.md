@@ -74,10 +74,6 @@ for the page, since they have 64 bits. `esd/containers` names no documents: ask 
 
 ## Left to the others
 
-- script-esd-ui: the texts of rows (from the model and the catalogue), selection, filters, and the commands for edits: this package has the
-  functions and refusals, but no command calls them. Adding, copying and deleting a state is in `EsdEditCommands.cs`; `next_state_id`,
-  `Editing::clone_state` and `insert_state` are for it. A row with `isCut` needs a text. `EsdEditor::reveal` and `navigate` belong into
-  `bank/loading.rs`; `navigate` checks only that the container is there, and the page opens and selects. `SaveScope::Current` saves everything unsaved.
 - script-esd-code: `Comparison::machine_in_order` is what `EsdStructure.Canonical` was for. Parse long texts in a task: brackets 500 deep take almost 1 MB of stack.
 - script-esd-merge: `Copier` for theirs; the bank can't yet list a container that the merge has just written (`EsdBank.AddFiles`) or take an ESD made
   from bytes (`NewFile::insert` in `bank/files.rs` is private); `ProblemKind` has data, so counting problems by kind needs its own names.
@@ -88,4 +84,4 @@ for the page, since they have 64 bits. `esd/containers` names no documents: ask 
    each installed game, looks at every machine, changes one ESD in each container in a project of its own, saves, and reads all again. It prints
    what can't be read and which expressions don't come back from their text with the same bytes.
 2. A project saved here opens in the C# program with the same change and comments, and the game runs the changed script: one of each of
-   DES, DS1R, DS2, DS3, ER. This needs the pages (script-esd-ui).
+   DES, DS1R, DS2, DS3, ER.

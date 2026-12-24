@@ -40,7 +40,7 @@ export function editorProject({ name, editor, files, game, enables }: EditorProj
   test.beforeAll(() => {
     folder = mkdtempSync(join(tmpdir(), `${name}-`))
     cpSync(join(import.meta.dirname, files), folder, { recursive: true })
-    mkdirSync(join(folder, 'data/Projects'), { recursive: true })
+    for (const path of ['data/Projects', 'project']) mkdirSync(join(folder, path), { recursive: true })
     const project = {
       ProjectGUID: guid,
       ProjectName: 'Weather',

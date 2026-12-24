@@ -8,11 +8,11 @@ Written on 2026-12-23 for an agent that knows nothing of the sessions before. Th
 |---|---|---|
 | script-esd-dlse-edd | `crates/sb-fx/src/{esddlse.rs,esd/}` | Done, checked by a second agent, merged as [pull request 40](https://github.com/guyathomas/smithbox/pull/40) |
 | script-esd-core | `crates/ed-esd/src/esd_core` | Done, each part checked by a second agent. [Pull request 62](https://github.com/guyathomas/smithbox/pull/62), branch `claude/esd-core-179806197721236` |
-| script-esd-ui | `crates/ed-esd`, `ui/src/editors/esd` | Not begun. The next step |
-| script-esd-code, script-esd-merge | the same crate | Not begun |
+| script-esd-ui | `crates/ed-esd/src/{ui,tools}`, `ui/src/editors/esd` | Done: [its notes](../packages/script-esd-ui.md) |
+| script-esd-code | `crates/ed-esd/src/tools/code`, `ui/src/lib/script-window` | Done: [its notes](../packages/script-esd-code.md) |
+| script-esd-merge | the same crate | See [PROGRESS](../PROGRESS.md) |
 
-No unfinished work is on a branch or only on a machine. **There is no page yet**: a user of the program sees nothing of this, except that links
-to talk scripts in other editors show the name of the script.
+No unfinished work is on a branch or only on a machine.
 
 What it does: finds the ESD files of a project and its game (talk scripts and the other state machines), reads containers when they are
 needed, and saves them. Edits with undo, comments, aliases, expressions as text and back, the code structure of a machine (if, loops, calls), search,
@@ -20,19 +20,6 @@ checks, comparison for the merge. Demon's Souls has a format of its own, which i
 
 Read `tauri/docs/packages/script-esd-core.md` first: all functions and commands, every intended difference from the C# app, and the bugs
 found in it. The files of Demon's Souls are in `tauri/docs/formats/esd-dlse.md`. The C# source is `src/Smithbox.Program/Editors/ESD Editor/`.
-
-## Next step: script-esd-ui
-
-The specification is `map-script.md` §4 (ESD Editor) and the ESD table in `map-script-2.md`; `ui/src/bindings/ed-esd/esd_core.ts` has the types.
-
-1. Commands so far: queries `esd/containers`, `esd/files`, `esd/machines`; tasks `esd/open`, `esd/comment/set`, `esd/alias/set`. **No command makes an
-   edit yet.** The functions and their refusals are there (`structure_edit`, `EsdBank::edit`), and the page decides which commands it needs.
-2. `esd/containers` names no documents, so ask again after each `doc-changed`. The other answers have `docs`.
-3. `layout::rows` gives the rows of the state view and `structure::Code::rows` those of the code view, ready for the page. Their texts aren't made
-   yet: they come from the model and the catalogue (`expr_text::format`, `catalog`). A row with `isCut` needs a text of its own.
-4. Adding, copying and deleting a state is still to port from `EsdEditCommands.cs`; `next_state_id`, `Editing::clone_state` and `insert_state` are for it.
-5. `EsdEditor` in `bank/loading.rs` has no `reveal`, and its `navigate` only checks that the container is there. The page has to open and select.
-6. `SaveScope::Current` saves everything unsaved, until the views say which file they show.
 
 ## What other packages have to know
 

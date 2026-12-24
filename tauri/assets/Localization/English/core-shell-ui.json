@@ -15,6 +15,7 @@
     { "Key": "SHELL_Reset_Layout", "Text": "Reset Layout" },
     { "Key": "SHELL_Tasks", "Text": "Running tasks" },
     { "Key": "SHELL_Tools_Options", "Text": "Options of the tool list" },
+    { "Key": "EDITOR_CogMenu_TT", "Text": "Options" },
     { "Key": "SHELL_Logs", "Text": "Logs" },
     { "Key": "SHELL_Log_Height", "Text": "Height of the log" },
     { "Key": "SHELL_Save_Failed", "Text": "Not everything was saved" },

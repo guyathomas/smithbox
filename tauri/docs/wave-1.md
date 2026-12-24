@@ -207,7 +207,7 @@ me3::{is_supported, find_profile, create_profile, launch}; names::{culture_order
 - `Problem` has the key and arguments of its text, because the interface localizes it.
 - `Aliases` doesn't keep unknown keys. core-metadata-ui has to read the file again before it saves, and must not save a type for which `is_protected` is true.
 - Lists that the user sees are sorted with `names::culture_order`, the order of the C# program.
-- Not here: `CommonData`, `ProjectEnums`, `ScriptDocs`, `FormatInformation` (the packages that show them), and names for entities, treasures and players (map packages).
+- Not here: `CommonData`, `ProjectEnums`, `ScriptDocs` (now `sb_core::script_docs`), `FormatInformation` (the packages that show them), and names for entities, treasures and players (map packages).
 
 **Used by** core-app-host, param-assets, param-bank, core-project-ui. **Tests**: `ProjectFileLocator.golden.txt`, `EditorConditionsTests`, `GameProfileTests`; descriptors
 byte for byte with C#. `PathBuilder` isn't here: renderer-locators has it.

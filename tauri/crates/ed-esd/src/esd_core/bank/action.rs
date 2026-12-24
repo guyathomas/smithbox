@@ -3,7 +3,7 @@
 use std::mem::swap;
 use std::sync::Arc;
 
-use sb_contract::{Action, AppError, ChangedIds, Changes, Description, DocId, HistoryId, Project, Result};
+use sb_contract::{Action, AppError, ChangedIds, Changes, Description, DocId, HistoryId, Project, Result, Reveal};
 use sb_edit::Edit;
 use sb_fx::esd::{problems, DlseProblem};
 use sb_fx::esddlse::MAX_EVENT_ARGS;
@@ -20,6 +20,8 @@ pub struct EsdAction {
     /// What to put in place the first time, and what it was made from.
     made: Option<(Arc<EsdModel>, Arc<EsdModel>)>,
     step: Step,
+    /// The view that it was made in. It shows what an undo or redo changes.
+    view: Option<u32>,
 }
 
 /// The undo history of a view of the ESD Editor. Each has its own.
@@ -38,7 +40,20 @@ pub fn edit<R>(
     name: &str,
     change: impl FnOnce(&mut Editing) -> Result<R>,
 ) -> Result<Option<(R, Changes)>> {
-    let Some((action, answer)) = EsdAction::new(project, file, name, change)? else { return Ok(None) };
+    let name = text(project, name, &[]);
+    edit_named(project, view, file, name, change)
+}
+
+/// [`edit`] with the name itself.
+pub fn edit_named<R>(
+    project: &mut Project,
+    view: u32,
+    file: u32,
+    name: String,
+    change: impl FnOnce(&mut Editing) -> Result<R>,
+) -> Result<Option<(R, Changes)>> {
+    let Some((mut action, answer)) = EsdAction::named(project, file, name, change)? else { return Ok(None) };
+    action.view = Some(view);
     let changes = project.execute(history(view), Box::new(action))?;
     Ok(Some((answer, changes)))
 }
@@ -49,6 +64,16 @@ impl EsdAction {
         project: &mut Project,
         file: u32,
         name: &str,
+        change: impl FnOnce(&mut Editing) -> Result<R>,
+    ) -> Result<Option<(Self, R)>> {
+        let name = text(project, name, &[]);
+        Self::named(project, file, name, change)
+    }
+
+    fn named<R>(
+        project: &mut Project,
+        file: u32,
+        name: String,
         change: impl FnOnce(&mut Editing) -> Result<R>,
     ) -> Result<Option<(Self, R)>> {
         project.take_back()?;
@@ -69,9 +94,8 @@ impl EsdAction {
             let problem = text(project, problem.kind.name_key(), &arguments);
             return Err(AppError::refused(text(project, "ESD_Des_Edit_Refused", &[&problem])));
         }
-        let name = text(project, name, &[]);
         let made = Some((Arc::new(model), old));
-        Ok(Some((Self { name, doc: file.container, file: file.id, made, step }, answer)))
+        Ok(Some((Self { name, doc: file.container, file: file.id, made, step, view: None }, answer)))
     }
 
     fn swap(&mut self, project: &mut Project) -> Result<Changes> {
@@ -88,6 +112,13 @@ impl EsdAction {
         ids.push(self.file);
         Ok(Changes { docs: vec![self.doc], ids: ChangedIds::These(ids), reveal: None })
     }
+
+    fn swap_back(&mut self, project: &mut Project) -> Result<Changes> {
+        let mut objects = self.step.to_show();
+        objects.push(self.file);
+        let reveal = self.view.map(|view| Reveal { editor: EDITOR, view, objects });
+        Ok(Changes { reveal, ..self.swap(project)? })
+    }
 }
 
 /// What Demon's Souls can't hold in the new version, when that has more of it than the old one: the first that the old one
@@ -102,12 +133,16 @@ fn new_problem(old: &EsdModel, new: &EsdModel) -> Option<DlseProblem> {
 }
 
 impl Action for EsdAction {
-    fn apply(&mut self, project: &mut Project, _redo: bool) -> Result<Changes> {
-        self.swap(project)
+    fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
+        if redo {
+            self.swap_back(project)
+        } else {
+            self.swap(project)
+        }
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
-        self.swap(project)
+        self.swap_back(project)
     }
 
     fn describe(&self) -> Description {

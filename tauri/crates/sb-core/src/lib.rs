@@ -7,6 +7,7 @@ pub mod merge;
 pub mod pattern;
 pub mod props;
 pub mod reference_helpers;
+pub mod script_docs;
 
 use sb_contract::Registry;
 

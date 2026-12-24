@@ -1,0 +1,6 @@
+{
+  "Entries": [
+    { "Key": "ESD_Code_Outdated", "Text": "The file was changed elsewhere after this script was written, so it can't be applied. Copy what you need: the script is written again when you leave it." },
+    { "Key": "ESD_Script_Too_Deep", "Text": "The script has too many blocks inside each other." }
+  ]
+}
