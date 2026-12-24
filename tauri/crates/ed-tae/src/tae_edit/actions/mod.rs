@@ -27,7 +27,8 @@ pub use properties::{
     AnimationChange, AnimationField, AnimationValue, EditAnimations, EditTimeAct, TimeActField, TimeActValue,
 };
 pub use revert::{
-    removed_animations, restore_removed, revert_events, ReorderAnimations, RevertAnimation, RevertTimeAct,
+    removed_animations, restore_removed, revert_events, revertible_events, ReorderAnimations, RevertAnimation,
+    RevertTimeAct,
 };
 
 use super::place::Common;

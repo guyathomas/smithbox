@@ -4,8 +4,10 @@
 
 mod animations;
 mod files;
+mod graph;
 mod lists;
 mod panels;
+mod props;
 
 use sb_contract::{Project, Registry};
 
@@ -13,16 +15,21 @@ use crate::tae_edit::{info, words};
 
 pub use animations::Clipboard;
 pub use files::{AskedImport, AskedTimeActImport, Exported};
+pub use graph::{CopiedEvents, TimeActGraph, TrackChange};
 pub use panels::TimeActPanels;
+pub use props::{PropertyLinks, TimeActProperties, VanillaMark, ANIMATION, EVENT, TIME_ACT};
 
 pub fn register(r: &mut Registry) {
     animations::register(r);
     files::register(r);
+    graph::register(r);
     lists::register(r);
     panels::register(r);
+    props::register(r);
 }
 
-/// The clipboard doesn't outlive the time acts.
+/// What was copied doesn't outlive the time acts.
 pub(crate) fn forget(project: &mut Project) {
     project.parts.remove::<Clipboard>();
+    project.parts.remove::<CopiedEvents>();
 }

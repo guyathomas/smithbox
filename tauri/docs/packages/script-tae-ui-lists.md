@@ -42,7 +42,7 @@ another one is selected.
 
 ## Left to others
 
-- The timeline, the event properties and the graph's part of Filters: script-tae-ui-timeline. The animations are in the middle until then.
+- The timeline, the event properties and the graph's part of Filters: [script-tae-ui-timeline](script-tae-ui-timeline.md).
 - Mass Edit, and "Send to Mass Edit" in the search: script-tae-massedit-ui.
 - The viewport, playback, their filters and "Add to Combo": script-tae-playback and script-tae-effects-combo. "Merge from File": script-tae-merge.
 - "Edit in Animation Editor" is there once that editor has a page (havok-animation-ui).

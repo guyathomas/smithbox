@@ -17,6 +17,12 @@ export const settingKeys = [
   'TimeActEditor_Allow_Unmodified_Save',
   'TimeActEditor_Save_Krak_As_Deflate',
   'TimeActEditor_Allow_Automatic_Save',
+  'TimeActEditor_Graph_Frame_Width',
+  'TimeActEditor_Graph_Display_Event_Names',
+  'TimeActEditor_Graph_Display_Outside_Playback',
+  'TimeActEditor_Field_Name_Mode',
+  'TimeActEditor_Hide_Obsolete_Fields',
+  'TimeActEditor_Display_Reverse_Links',
 ] as const satisfies readonly (keyof Settings)[]
 type Key = (typeof settingKeys)[number]
 type TimeActSettings = Partial<Pick<Settings, Key>>
@@ -142,6 +148,22 @@ const aliasModes = ['Wrap', 'Truncate', 'Hide'] as const
 export const aliasModeOf = ({ values }: Switches) =>
   aliasModes[values.TimeActEditor_Animation_List_Alias_Display ?? 0] ?? 'Wrap'
 const aliasModeText = (mode: (typeof aliasModes)[number]) => t(`TAE_AnimationWindow_Alias_Display_${mode}`)
+
+const nameModes = ['Annotation', 'Internal'] as const
+
+export const propertiesCog = (settings: Switches): MenuItem[] => [
+  {
+    label: t('TAE_PropertiesWindow_Field_Names_Menu'),
+    items: nameModes.map((mode, at) => ({
+      label: t(`TAE_PropertiesWindow_Field_Name_Mode_${mode}`),
+      checked: (settings.values.TimeActEditor_Field_Name_Mode ?? 0) === at,
+      onselect: () => settings.set({ TimeActEditor_Field_Name_Mode: at }),
+    })),
+  },
+  '-',
+  onOff(settings, 'TimeActEditor_Hide_Obsolete_Fields', 'TAE_PropertiesWindow_Hide_Obsolete_Fields'),
+  onOff(settings, 'TimeActEditor_Display_Reverse_Links', 'TAE_PropertiesWindow_Show_Reverse_Links'),
+]
 
 /** The button that steps through the ways of showing aliases. */
 export function aliasStep(settings: Switches) {

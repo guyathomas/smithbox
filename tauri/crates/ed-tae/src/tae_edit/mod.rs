@@ -20,6 +20,7 @@ mod place;
 mod query;
 mod save_fixes;
 mod time_map;
+mod tracks;
 mod views;
 
 use std::sync::Arc;
@@ -29,6 +30,7 @@ use sb_core::reference_helpers::Resolver;
 use sb_settings::localization::Argument;
 use sb_settings::Localization;
 
+pub(crate) use commands::run;
 pub use commands::{TimeActViewInfo, TimeActViewState};
 pub use filter::EventFilter;
 pub use finds::{search, show, Find, FindScope, Finder, FoundMatch, Located, Shown, TimeActFinds, MOST_RESULTS};
@@ -38,8 +40,9 @@ pub use navigate::read;
 pub use query::{Comparison, SearchQuery};
 pub use save_fixes::{OfSave, SaveProblems};
 pub use time_map::TimeMap;
+pub use tracks::Tracks;
 pub(crate) use views::reveal;
-pub use views::{TimeActView, TimeActViews};
+pub use views::{PropertyFilter, TimeActView, TimeActViews};
 
 use crate::tae_data::EDITOR;
 

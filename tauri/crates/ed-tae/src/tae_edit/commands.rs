@@ -268,7 +268,7 @@ fn state(project: &Project, args: OfView) -> Result<TimeActViewState> {
 }
 
 /// Makes an action and executes it in the history of the view. `None` when there is nothing to do.
-fn run<A: Action + 'static>(
+pub(crate) fn run<A: Action + 'static>(
     project: &mut Project,
     view: u32,
     make: impl FnOnce(&Project) -> Result<Option<A>>,

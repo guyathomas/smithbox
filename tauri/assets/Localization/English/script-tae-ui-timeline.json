@@ -1,0 +1,7 @@
+{
+  "Entries": [
+    { "Key": "TAE_GraphWindow_Speed_Label", "Text": "Speed" },
+    { "Key": "TAE_GraphWindow_Zoom_In", "Text": "Zoom in" },
+    { "Key": "TAE_GraphWindow_Zoom_Out", "Text": "Zoom out" }
+  ]
+}

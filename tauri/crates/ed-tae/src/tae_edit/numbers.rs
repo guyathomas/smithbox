@@ -1,6 +1,6 @@
 //! Numbers and times as .NET reads and prints them.
 
-use sb_scripts::tae::ParamValue;
+use sb_scripts::tae::{Event, ParamValue};
 
 /// Events have their times in seconds, at 30 frames to the second in every game.
 pub const FRAME_DURATION: f32 = 1.0 / 30.0;
@@ -33,6 +33,31 @@ pub fn time_text(time: f32) -> String {
     let frames = f64::from(time / FRAME_DURATION);
     let rounded = (frames * 100.0).round_ties_even() / 100.0;
     format!("{} ({}f)", float_text(time), number_text(if rounded.is_finite() { rounded } else { frames }))
+}
+
+/// A time as the properties show it: `0.43333334 (13f)`. Frames that aren't whole have two decimals.
+pub fn frame_text(time: f32) -> String {
+    let frames = time / FRAME_DURATION;
+    let whole = frames.round_ties_even();
+    let shown = if (frames - whole).abs() < 0.001 { whole } else { (frames * 100.0).round_ties_even() / 100.0 };
+    format!("{} ({}f)", float_text(time), float_text(shown))
+}
+
+/// The end of an event. `to_end` is the word for one that lasts to the end of the animation. A later time is a real one.
+pub fn end_text(event: &Event, to_end: &str) -> String {
+    match event.is_infinite_end() {
+        true => format!("{} ({to_end})", float_text(event.end_time)),
+        false => frame_text(event.end_time),
+    }
+}
+
+/// Seconds (`0.5`) or frames (`15f`). What is in brackets doesn't count, so that what [`frame_text`] gives can be edited.
+pub fn parse_time(text: &str) -> Option<f32> {
+    let text = text.split('(').next().unwrap_or_default().trim();
+    match text.strip_suffix(['f', 'F']) {
+        Some(frames) => Some(parse_float(frames)? * FRAME_DURATION),
+        None => parse_float(text),
+    }
 }
 
 /// `0.###`, for which .NET takes the first seven digits of a float.
@@ -121,6 +146,16 @@ mod tests {
         assert_eq!(time_text(0.05), "0.05 (1.5f)");
         assert_eq!(short_time_text(1.23456), "1.235");
         assert_eq!(short_time_text(2.0), "2");
+    }
+
+    #[test]
+    fn times_are_typed_as_seconds_or_frames() {
+        assert_eq!([frame_text(0.433_333_34), frame_text(0.05)], ["0.43333334 (13f)", "0.05 (1.5f)"]);
+        assert_eq!(parse_time("0.5 (13f)"), Some(0.5));
+        assert_eq!(parse_time(" 15F "), Some(0.5));
+        assert_eq!([parse_time("f"), parse_time("(3f)"), parse_time("a")], [None, None, None]);
+        let endless = Event::new(0.0, Event::INFINITE_END, 0, 0, Vec::new());
+        assert_eq!(end_text(&endless, "to the end"), "100 (to the end)");
     }
 
     /// `parity-app/Generators/ScriptTaeEdit.cs` makes the fixture.
