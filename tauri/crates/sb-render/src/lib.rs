@@ -1,6 +1,7 @@
 //! The 3D view. It draws into textures and knows nothing of windows, so it also runs where there is no screen.
 
 pub mod basic_shaders;
+pub mod debug_primitives;
 pub mod flver_geometry;
 pub mod flver_materials;
 pub mod flver_model;

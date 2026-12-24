@@ -44,7 +44,7 @@ because its weights go by the numbers of its vertices.
 - There is no cache of providers. The parts are kept in the resource, and the pools share that.
 - An object with instances and an empty list of them draws nothing. The C# draws the mesh once.
 
-Not here: the kind of marker that stands in for a missing model, for renderer-debug-primitives; `MaterialOracleCapture`, for
+Not here: the kind of marker that stands in for a missing model, in [renderer-debug-primitives](renderer-debug-primitives.md); `MaterialOracleCapture`, for
 renderer-preview-capture; and the providers of collision and navmeshes, for renderer-collision-navmesh.
 
 ## How it was compared
