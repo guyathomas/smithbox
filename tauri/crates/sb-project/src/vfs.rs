@@ -180,20 +180,9 @@ impl ProjectFiles {
         if descriptor.project_type != ProjectType::Undefined {
             match folder(game_path, false) {
                 Ok(game) => {
-                    let opened = Archives::open(
-                        game.root(),
-                        descriptor.project_type,
-                        &options.dictionaries,
-                        text.clone(),
-                        &mut on_progress,
-                    )?;
-                    if let Some((opened, failures)) = opened {
-                        archives = Arc::new(opened);
-                        warnings.extend(failures.into_iter().map(|(path, error)| Warning {
-                            message: text("PROJECT_Setup_Archive_Skipped", &[&path.display().to_string()]),
-                            error: Err::<(), _>(error).in_file(&path).err(),
-                        }));
-                    }
+                    let (opened, failures) = open_archives(&game, descriptor.project_type, options, &mut on_progress)?;
+                    archives = opened.unwrap_or(archives);
+                    warnings.extend(failures);
                     let root = VfsPath::root();
                     is_game_folder = game.target().0.reserved_as(&root) == project.target().0.reserved_as(&root);
                     game_folder = Arc::new(game);
@@ -401,6 +390,49 @@ impl ProjectFiles {
     pub fn forget_statuses(&self) {
         self.0.statuses.forget_all();
     }
+}
+
+/// The files of a game alone, for what is taken from it into a project of another game. Opens its archives, as
+/// [`ProjectFiles::open`] does.
+pub fn open_game(
+    game: ProjectType,
+    folder: &str,
+    options: &OpenOptions,
+    mut on_progress: impl FnMut(usize, usize) -> Result<()>,
+) -> Result<Opened<Arc<dyn FileSystem>>> {
+    let text = options.text.clone();
+    let opened = match folder.trim().is_empty() {
+        true => Err(std::io::ErrorKind::NotFound.into()),
+        false => Folder::new(Path::new(folder), false, text.clone()),
+    };
+    let loose = opened.map_err(|error| {
+        let error = AppError::from(error).with_details(folder);
+        AppError { message: text("VFS_Folder_Missing", &[folder]), ..error }
+    })?;
+    let (archives, warnings) = open_archives(&loose, game, options, &mut on_progress)?;
+    let mut order: Vec<Arc<dyn FileSystem>> = archives.into_iter().collect();
+    order.insert(if options.prefer_loose { 0 } else { order.len() }, Arc::new(loose));
+    Ok((Arc::new(Merged { order, text }), warnings))
+}
+
+/// What was opened, and what went wrong.
+type Opened<T> = (T, Vec<Warning>);
+
+/// `None` for a game without archives.
+fn open_archives(
+    folder: &Folder,
+    game: ProjectType,
+    options: &OpenOptions,
+    on_progress: &mut dyn FnMut(usize, usize) -> Result<()>,
+) -> Result<Opened<Option<Arc<dyn FileSystem>>>> {
+    let text = &options.text;
+    let opened = Archives::open(folder.root(), game, &options.dictionaries, text.clone(), on_progress)?;
+    let Some((archives, failures)) = opened else { return Ok((None, Vec::new())) };
+    let failures = failures.into_iter().map(|(path, error)| Warning {
+        message: text("PROJECT_Setup_Archive_Skipped", &[&path.display().to_string()]),
+        error: Err::<(), _>(error).in_file(&path).err(),
+    });
+    Ok((Some(Arc::new(archives)), failures.collect()))
 }
 
 fn join<'a>(paths: impl IntoIterator<Item = &'a VfsPath>) -> String {

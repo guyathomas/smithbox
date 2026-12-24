@@ -332,7 +332,7 @@ fn unload_editors(project: &mut Project) {
 
 /// Oodle isn't distributed with Smithbox: it is loaded from the folder of a game that has it. C# copies every version it
 /// finds beside the program and takes the lowest of them, so a folder stays until one with a lower version comes.
-fn prepare_oodle(game: &Path, shared: &Shared) {
+pub fn prepare_oodle(game: &Path, shared: &Shared) {
     static FOUND: Mutex<Option<u32>> = Mutex::new(None);
     const VERSIONS: [u32; 3] = [6, 8, 9];
 

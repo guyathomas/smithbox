@@ -1,0 +1,12 @@
+//! Characters of this and other projects and games, to take clips from. Their files are opened beside the project, without its
+//! editors, and only read. The retargeting itself is in `sb-clip`.
+
+mod commands;
+mod preset;
+mod source;
+
+pub use commands::*;
+pub use preset::{file_skeleton_key, Preset, PresetOf};
+pub use source::{
+    open_character, open_source, vanilla_games, RetargetCharacter, RetargetProject, RetargetSource, RetargetSources,
+};

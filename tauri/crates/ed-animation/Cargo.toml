@@ -1,0 +1,33 @@
+[package]
+name = "ed-animation"
+description = "The Animation Editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-edit.workspace = true
+sb-core.workspace = true
+sb-containers.workspace = true
+sb-io.workspace = true
+sb-resources.workspace = true
+sb-scripts.workspace = true
+sb-anim = { path = "../sb-anim" }
+sb-clip = { path = "../sb-clip" }
+sb-fbx = { path = "../sb-fbx" }
+flate2.workspace = true
+indexmap.workspace = true
+parking_lot.workspace = true
+rayon = "1.10"
+roxmltree.workspace = true
+serde.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+base64.workspace = true

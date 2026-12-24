@@ -22,6 +22,7 @@ pub fn register(r: &mut Registry) {
     ed_gparam::register(r);
     ed_text::register(r);
     ed_texture::register(r);
+    ed_animation::register(r);
     sb_render::register(r);
     ed_map::register(r);
     ed_emevd::register(r);

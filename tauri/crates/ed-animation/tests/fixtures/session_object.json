@@ -1,0 +1,439 @@
+{
+  "Game": 5,
+  "Character": "o000100",
+  "Kind": "Asset",
+  "Files": {
+    "game/obj/o000100.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAFOAAAAvqRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjazVcLPFRbFz8aadxyiSEUEYmEQZTSHDEe5RlKiYY4GozBmCtEo6g8bh7poZtXpfTyrFtKM6M8kzySXiI9KXm7HtHMd87MqKFu9X339/u+b/n9z9pr7/9ae++156x9GNvglwMcEQBQ8NOIawDYFfgV9voAoMyzkwR4LKogR2/m2QifDQvPBAT4+NWwvsTHiZzDHZvUWTAnGUY7H6dUiDs2qRV+5caShWEDrAJcADywFnCE4QJ4AESAAmt/AMv50+Y8NQEvgAQEAxA89rM+BFhrAu4AGfAGtsNPz5/2nOqlCcMDCIG9Q3iJmAFDDI3m6Mn8IO3Sq2e3IvawtEMCYgsruhInc8cvxnznM+M756M67XxGgann08DtBiY1FuYbGYsCMfznw8v5pAYQXfPH6hvfyUYQ4AtnmgSDCmeGDGeACPeEfMfDnZc/Ak9jeXmc9OOK9LT88f++EKQRJo4hep+DB4Y/X07t7U5ipaViSHs2DLQAIIDixZkUSxhEX4IOVnu5prYmVoOiDbCRfklADJgSDBYCwYPkHhREdveDgggEThdbDJ44Cfg22NOEQKCGBnx25fpnfeugJwe/8vd0p7rzu3P9I+ENtSObgjeH5cN0/yilB7rCRF8TZBOATE5vwaRhDflthyhAvbB+3GSXKfk3P4AU51/H37GOCvkB8rcoS+BOe39/qhUUDJFM/MlUd28y7G+VuU8FHnFfS/b2c6d6+5O/DLXU3WIhQw6+EAmi+pM5a5vcBO8cI/8uD9YQZQfkqfA5rMKXuFPk21P/WP5m/n9q/1BQXET+rP1P1xUEefiTPb8MICfwnZ/fD8XaPYjKn2A7iBTsHfTFdgiAD4CPL7b/Ob0oeidYetINhE3QU2UNmFikwFyW3kWnHnDFwUsF+YAj3wgG2w/J4ICIvpsIfxZbH+zCXGf4gCl0LSVpcDo/oHSIQRquZCxdBjARfqtpMkNOngjmGEbj4jbofhWfsyYeVGFII3vgJawBRh+MAAFu/YwU4NQPzv2DoFSAe2c1wChA7i0Bbp3qE/jy3ikA3FoTwIuHtNuBL+OTebHkcRCBeByAtw7+9/e/Vc/6gG/jZ+rZlMVMk5+pZ4h/KbIp+G4yghHJh/+jejYw2HsGGVpHht8AEuQeDHluJHv4+wVQoKAgyPOzB1DcPuqGEPGQl/tvJCp3APK0h7wgCkT2gMwocPYBu+R80SkzGXuTPb3JO6ZueTJJ/+t6yZPP809fz39YT38oSNxfHinhvvMTmxIXzcXfznuppAXMGl6Ki9YW59SjixqCzBOWauBwWSrO+GMnY3q92D//GFMwvphZMMatLy7qRBx2lzro1LCcefooas10Pt4gAVxQ9oEZ6VyD1BpQ1yOPQR9qxtFzlzNT7Lu+it/posOMxN4ExX0rOOuJuHySQT08i+mPNWWO/q7yFV8atAYfx6XjFgjpcvi7xslgvAkRJ6WQgJMIzC/p8z0NBkWHguVRURx+qYcocze5DDSqKOKsx+ScEBgwaMzMWsrAFcocoy9aeQbMUr0ApqELOXwVqwKwOiSYGbL9MYcv2XMItzHaEEzSkmHWFQt9tZ5Dr6qZCdI1TDShnYHwI3eb41TlsbiRWnGQ8MYMHEBrgmBtLrhc9dTn+vtjQWJ/q82RKfYMLqaf97RY/Pi3ZHrcH9nflG/dN8i3InI/ZAHc2o98v9sh9wnvO84NRgEMBeDr+6SP54O07WAOUr+RdgP8IKK+cL533/TxbaCB93Kd58VDpJ7njzfZPPnBgCwd+XcDD8MKb+IAKwU4pBAVb2IH4M2sHJEO4embFxAA8CZrkRY65Gn35tkkBwjDKpmlrvUI3ZmEFlEiiUvLKaRU9YDDbgk7ILSyTUvRNqLrI30/GaXKbKuzyfhN0ee0Zc2kFYQTddbhqfR9YsorzT1iVBMfFxCV3Yhid8RTB9m9a67R6RF+SaMWYX80BdXTGEGskbHeT3edHOvWGqo1YAcIKqoWDvZbinw0jR2M/OuBw+rxx5wb1HZH2hmpmp3KHi0acDmcE+P2rEzwhGq3weve21Wzj1pg0aRTcw6aVdPIQj7J2z0xslENMnvfWUkdcLORqD2o3C180Fz1wJWOdfeHJYm4CyZHiHOdrYt/bVaSoIi9w4vEmErd1vQ02eSIr5lvp7v+g7uRLCsHpTZhP349Zsn8Ya2XuRujyutlFzFS22dGED+pJg+h3mIezpRcekZ8T1xR1ofORhONoTGJ1jLRO45ZD59+LHzQptdDl/J57hCRtzil+snqut2HrV8/dQvIrel12lBrcXv9THtP42XJR8X19Tq9vOM6MJLzvL1Wxs1lmlUqSsqqb1Vf5UqvaKc6ixy85JDzKl7IMVtRHpM5yzO76frVx2V5e2klxoxFiyulaadvQUk3ZrPI908qdGPepZndprCvDWjdkyf7nMtKN3ol2tYfV0O5Grimy2jegfpWTamNW1boLbobvDXxSlZlhf6p2By5mdkBR+69da7ULzz6y4lmCLs1ll20JtchtqKg2oe8vLhW37ec+mfHEOGBY0up8+Zj92T/nCc5o0TiYBnlYWGy3oUy9+bk4g0Y5vsHh7NYVc0O9mdLe269T2zJE/E60LRYu0HGomjC/j4lqmmxnJuGr7fOaqWw3HSrSMH8sPGOvDq/E4W0fHkJyfk5R19etdFb8alpq2vezm2QhUNhtEzXeZUF4TTDqLY5Edb9Bqig/txCwsdtVSU3vN52uBu09TA7Lj8DO07oywViaHSfnN4nsSrhAS/0vcYtL3u8HPSboamcZj4OoKQUFiwiLUE9ML+LCWcZybuB7jdGZkTTo6Oi34VK2uOH02WFr1f+2t8ZJGb64WXxsplzFkth0U8VW5lsR9zsk6OGqeFSzdIyIiqZG2hgN2bdEBTdKs4SfXO5hPbsia213qYi1LJLJ2P1GKTca3pP5S413ZEtk+/0LLC13XPkg1CZSrwltqBy4wehh7ecu55U/Krz0aJkcDPZ0fqN18VGUqt0KxSYxOoOF8bkEdoyzGtz1GIr5QINMtcVlZ96uXSmzebefe83kS4wa/SubRuZK5nYUpS6C7qt51WbQDj+9LjTjddj21tr/kp78xiV11erhqMVSt5jtM0Xefaw/pHOEvL77QPxI7Hjz2Z3iLr5P7c1bCvqVQv3TKnq6FR7s7t6U1X7YNFVCuv5PKycXnM4yz7/+t3f5xwJWDE4HrEvZdxy9cPaqpy0wcCxF8HytHG9FXldEVEl+y+GTNzMfx9RlcksT/VZWkw4O/zxdb/tKtEASxW5289Htr1taXJ1jexdkxrj35KoFb55V6vTlYaonfOuvLijcTr0ZuXN46FeH2e5mP+2YiHtYdvc0fiMnH6NpvXPa94+S524uIy1//r9nTKZnY8GRv3TU/pKOnbqPmN4u7CfuNbSN4wXdtsqZTw6LlHHPB9bmTBS63A4Q7EgnAEVZhsqH6qyPlN1JqRDJMIpu8NktTiFpril0zkso3RXWkbBsQLZiowlin0n6533nhw7gZtVnammu3ddcFu0shy69O0qwX5VV0F2c/wFooSQWWP6ymUD9CUMEyKEUqRdU6jaaLZ/b1J5htJ5guj+4IYgozBMY7+hOG1f9rbkmwoohShVnIFD56LYvxbKa1iAneZGont2Y6h6v7/QbqjoddXqJDckRvUcCR+xK7orZLNgoTPYiwq29lpuIxJmN9Fm1hj4SSd8dWdY0imDreU7TF/Rs1ouv6yytXhyHmh01Mff3BUTQvslHL0qu8YqwTdhbO8btTSn8rHUGQOmSUsL8lHpCaepc7rtekKjP2Ze9FX/lFdyok/HLONV+VgPcD46dGLOUJmC3pbGEC2LXNKa13twiqG6YyMr1w/0dJoKB6/SGFq1r2fXGcEOqRaliwSb/g4lSl1M14hg9UKof7dl48JA+kW3T0Sj+xGa9/Jjn0rUpbTvmBXqGcOS7xvcW6shnca0EOibHTseKYgz0Dlbos16N6FVTWUlLgQVzwyCtu8mFlqHbTg7yGYvYuf0Zt4fsS1wgR9RRKePLLUINma+egR76NyILQ2F9phv8y/VZTRu",
+    "project/obj/o000100.objbnd.dcx": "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"
+  },
+  "Characters": [
+    "c0000",
+    "c0100",
+    "c1000",
+    "c1070",
+    "c1071",
+    "c1090",
+    "c1100",
+    "c1101",
+    "c1102",
+    "c1105",
+    "c1106",
+    "c1130",
+    "c1170",
+    "c1180",
+    "c1190",
+    "c1200",
+    "c1201",
+    "c1210",
+    "c1211",
+    "c1220",
+    "c1230",
+    "c1240",
+    "c1241",
+    "c1250",
+    "c1260",
+    "c1280",
+    "c1283",
+    "c1290",
+    "c1300",
+    "c1310",
+    "c1320",
+    "c1321",
+    "c1340",
+    "c1350",
+    "c1360",
+    "c1370",
+    "c1380",
+    "c1390",
+    "c1391",
+    "c1400",
+    "c1410",
+    "c1430",
+    "c1440",
+    "c1441",
+    "c1442",
+    "c1445",
+    "c1446",
+    "c1450",
+    "c1470",
+    "c1480",
+    "c1490",
+    "c2020",
+    "c2021",
+    "c2030",
+    "c2040",
+    "c2060",
+    "c2070",
+    "c2080",
+    "c2090",
+    "c2100",
+    "c2110",
+    "c2120",
+    "c2130",
+    "c2131",
+    "c2132",
+    "c2140",
+    "c2150",
+    "c2160",
+    "c2170",
+    "c2180",
+    "c2190",
+    "c2191",
+    "c2200",
+    "c2210",
+    "c2230",
+    "c2240",
+    "c2250",
+    "c2260",
+    "c2270",
+    "c2271",
+    "c2280",
+    "c2290",
+    "c3020",
+    "c3021",
+    "c3040",
+    "c3050",
+    "c3060",
+    "c3070",
+    "c3071",
+    "c3080",
+    "c3090",
+    "c3100",
+    "c3110",
+    "c3120",
+    "c3140",
+    "c3141",
+    "c3160",
+    "c3170",
+    "c3190",
+    "c3200",
+    "c3210",
+    "c3220",
+    "c3230",
+    "c3250",
+    "c5010",
+    "c5020",
+    "c5021",
+    "c5022",
+    "c5030",
+    "c5110",
+    "c5140",
+    "c5150",
+    "c5160",
+    "c5180",
+    "c5200",
+    "c5210",
+    "c5220",
+    "c5221",
+    "c5222",
+    "c5223",
+    "c5225",
+    "c5226",
+    "c5227",
+    "c5240",
+    "c5250",
+    "c5251",
+    "c5260",
+    "c5270",
+    "c5280",
+    "c6000",
+    "c6010",
+    "c6020",
+    "c6030",
+    "c6040",
+    "c6050",
+    "c6060",
+    "c6070",
+    "c6080",
+    "c6081",
+    "c6090",
+    "c6100",
+    "c6120",
+    "c6121",
+    "c6200",
+    "c6201",
+    "c6210",
+    "c6211",
+    "c6230",
+    "c6231",
+    "c6232",
+    "c6240",
+    "c6250",
+    "c6260",
+    "c6270",
+    "c6280",
+    "c6281",
+    "c6290",
+    "c6300",
+    "c6310",
+    "c6320",
+    "c6330",
+    "c6331",
+    "c9996",
+    "c9997"
+  ],
+  "Assets": [
+    "o000100"
+  ],
+  "Opened": {
+    "Name": "o000100",
+    "SetName": "o000100",
+    "ContainerPath": "/obj/o000100.objbnd.dcx",
+    "BinderPaths": [
+      "/obj/o000100.objbnd.dcx"
+    ],
+    "Clips": [
+      "a000_000000|0|1000000000|/obj/o000100.objbnd.dcx|N:\\DATA\\chr\\a000_000000.hkx|0000|1",
+      "a000_000007|7|1000000007|/obj/o000100.objbnd.dcx|N:\\DATA\\chr\\a000_000007.hkx|0000|0"
+    ],
+    "Deleted": [],
+    "HasUnsavedChanges": false,
+    "HasUnexportedChanges": false,
+    "Contents": [
+      "4|2|0.05333333|Normal||1|0|1.04125333,-1.71397114,-0.432658911,-0.775285065,0.429896206,0.45030269,-0.106535576,1;-0.88402319,-1.96629095,1.45905018,-0.24244459,-0.921430767,0.210645691,0.218664944,1;1.00289679,-0.983937979,-0.770505667,-0.222393885,0.414472133,-0.76283884,-0.443656117,1;-1.30040646,1.32126737,1.68664002,0.653439283,0.621032,0.0216602907,-0.432281375,1.12683654;0.241612196,-1.17322087,-1.5959363,0.541522145,0.592997968,-0.202548668,0.560429513,1;0.389045954,1.68728185,-0.816371202,0.62286061,0.290592462,-0.666561067,0.288612276,1.2894578|0,0,0,0;0.106666662,0.106666662,0.106666662,0.106666662;0.213333324,0.213333324,0.213333324,0.213333324;0.319999993,0.319999993,0.319999993,0.319999993",
+      "4|2|0.05333333|Normal||1|0|1.04125333,-1.71397114,-0.432658911,-0.775285065,0.429896206,0.45030269,-0.106535576,1;-0.88402319,-1.96629095,1.45905018,-0.24244459,-0.921430767,0.210645691,0.218664944,1;1.00289679,-0.983937979,-0.770505667,-0.222393885,0.414472133,-0.76283884,-0.443656117,1;-1.30040646,1.32126737,1.68664002,0.653439283,0.621032,0.0216602907,-0.432281375,1.12683654;0.241612196,-1.17322087,-1.5959363,0.541522145,0.592997968,-0.202548668,0.560429513,1;0.389045954,1.68728185,-0.816371202,0.62286061,0.290592462,-0.666561067,0.288612276,1.2894578|0,0,0,0;0.106666662,0.106666662,0.106666662,0.106666662;0.213333324,0.213333324,0.213333324,0.213333324;0.319999993,0.319999993,0.319999993,0.319999993"
+    ],
+    "Vanilla": [
+      "4|2|0.05333333|Normal||1|0|1.04125333,-1.71397114,-0.432658911,-0.775285065,0.429896206,0.45030269,-0.106535576,1;-0.88402319,-1.96629095,1.45905018,-0.24244459,-0.921430767,0.210645691,0.218664944,1;1.00289679,-0.983937979,-0.770505667,-0.222393885,0.414472133,-0.76283884,-0.443656117,1;-1.30040646,1.32126737,1.68664002,0.653439283,0.621032,0.0216602907,-0.432281375,1.12683654;0.241612196,-1.17322087,-1.5959363,0.541522145,0.592997968,-0.202548668,0.560429513,1;0.389045954,1.68728185,-0.816371202,0.62286061,0.290592462,-0.666561067,0.288612276,1.2894578|0,0,0,0;0.106666662,0.106666662,0.106666662,0.106666662;0.213333324,0.213333324,0.213333324,0.213333324;0.319999993,0.319999993,0.319999993,0.319999993",
+      "4|2|0.05333333|Normal||1|0|1.04125333,-1.71397114,-0.432658911,-0.775285065,0.429896206,0.45030269,-0.106535576,1;-0.88402319,-1.96629095,1.45905018,-0.24244459,-0.921430767,0.210645691,0.218664944,1;1.00289679,-0.983937979,-0.770505667,-0.222393885,0.414472133,-0.76283884,-0.443656117,1;-1.30040646,1.32126737,1.68664002,0.653439283,0.621032,0.0216602907,-0.432281375,1.12683654;0.241612196,-1.17322087,-1.5959363,0.541522145,0.592997968,-0.202548668,0.560429513,1;0.389045954,1.68728185,-0.816371202,0.62286061,0.290592462,-0.666561067,0.288612276,1.2894578|0,0,0,0;0.106666662,0.106666662,0.106666662,0.106666662;0.213333324,0.213333324,0.213333324,0.213333324;0.319999993,0.319999993,0.319999993,0.319999993"
+    ],
+    "Behaviors": null,
+    "Events": [
+      "0<: [16] Blend 0-0.5 1",
+      "3500<: [0] ChrActionFlag 0-0.07 27, [0] ChrActionFlag 0.1-0.2 3, [96] SpawnOneShotFFX 0-1 5",
+      "3501<: [0] ChrActionFlag 0-0.25 27",
+      "3502<3501: [0] ChrActionFlag 0-0.25 27",
+      "3503<3501: [0] ChrActionFlag 0-0.25 27",
+      "3505<: ",
+      "1000000<: [16] Blend 0-0.5 1",
+      "1003500<: [0] ChrActionFlag 0-0.07 27, [0] ChrActionFlag 0.1-0.2 3, [96] SpawnOneShotFFX 0-1 5",
+      "1003501<: [0] ChrActionFlag 0-0.25 27",
+      "1003502<1003501: [0] ChrActionFlag 0-0.25 27",
+      "1003503<1003501: [0] ChrActionFlag 0-0.25 27",
+      "1003505<: "
+    ]
+  },
+  "Edited": "a000_000000",
+  "Deleted": "a000_000007",
+  "Names": [
+    {
+      "Name": "a00_3500",
+      "Clip": null,
+      "Problem": "a000_003500 is already a clip of this character."
+    },
+    {
+      "Name": "a000_003501",
+      "Clip": "a000_003501|3501|1000003501|N:\\DATA\\chr\\a000_003501.hkx",
+      "Problem": null
+    },
+    {
+      "Name": "a00_350",
+      "Clip": null,
+      "Problem": "A clip's name is aXXX_YYYYYY, such as a000_003500."
+    },
+    {
+      "Name": "x000_003501",
+      "Clip": null,
+      "Problem": "A clip's name is aXXX_YYYYYY, such as a000_003500."
+    },
+    {
+      "Name": "  a000_000007 ",
+      "Clip": null,
+      "Problem": "a000_000007 is already a clip of this character."
+    },
+    {
+      "Name": "a000_300000",
+      "Clip": "a000_300000|300000|1000300000|N:\\DATA\\chr\\a000_300000.hkx",
+      "Problem": null
+    },
+    {
+      "Name": "a999_9999",
+      "Clip": null,
+      "Problem": "A clip's name is aXXX_YYYYYY, such as a000_003500."
+    }
+  ],
+  "Free": [
+    "a000_000001",
+    "a000_000008",
+    "a000_003501",
+    "a001_003502"
+  ],
+  "Gravity": [
+    {
+      "Name": "a000_003500",
+      "Supported": false,
+      "Flag": "(0, 0)",
+      "Result": "Fine",
+      "Rise": "0-0 0",
+      "Suggested": 3,
+      "Windows": ""
+    },
+    {
+      "Name": "a001_003501",
+      "Supported": false,
+      "Flag": "(0, 0)",
+      "Result": "Fine",
+      "Rise": "0-0 0",
+      "Suggested": 3,
+      "Windows": ""
+    },
+    {
+      "Name": "a000_000000",
+      "Supported": false,
+      "Flag": "(0, 0)",
+      "Result": "Fine",
+      "Rise": "0-0 0",
+      "Suggested": 3,
+      "Windows": ""
+    },
+    {
+      "Name": "a000_003500",
+      "Supported": false,
+      "Flag": "(0, 0)",
+      "Result": "Fine",
+      "Rise": "0-0 0",
+      "Suggested": 3,
+      "Windows": ""
+    },
+    {
+      "Name": "a001_003501",
+      "Supported": false,
+      "Flag": "(0, 0)",
+      "Result": "Fine",
+      "Rise": "0-0 0",
+      "Suggested": 3,
+      "Windows": ""
+    },
+    {
+      "Name": "a000_000000",
+      "Supported": false,
+      "Flag": "(0, 0)",
+      "Result": "Fine",
+      "Rise": "0-0 0",
+      "Suggested": 3,
+      "Windows": ""
+    }
+  ],
+  "Work": {
+    "Name": "o000100",
+    "SetName": "o000100",
+    "ContainerPath": "/obj/o000100.objbnd.dcx",
+    "BinderPaths": [
+      "/obj/o000100.objbnd.dcx"
+    ],
+    "Clips": [
+      "a000_000000|0|1000000000|/obj/o000100.objbnd.dcx|N:\\DATA\\chr\\a000_000000.hkx|0111|1",
+      "a000_003500|3500|1000003500|/obj/o000100.objbnd.dcx|N:\\DATA\\chr\\a000_003500.hkx|1111|1",
+      "a001_003501|1003501|1001003501|/obj/o000100.objbnd.dcx|N:\\DATA\\chr\\a001_003501.hkx|1111|1"
+    ],
+    "Deleted": [
+      "a000_000007"
+    ],
+    "HasUnsavedChanges": true,
+    "HasUnexportedChanges": true,
+    "Contents": [
+      "4|2|0.05333333|Normal||3|1|1.14125335,-1.71397102,12345678,-0.9515329,0.133990616,0.268031061,-0.0692177191,1;-0.88402319,-1.96629095,1.45905018,-0.146030679,-0.963210583,0.181080014,0.134575292,1;1.50289679,-0.983937979,-0.770505667,-0.209649682,0.355035633,-0.67687434,-0.60978508,1;-1.30040646,1.32126737,1.68664002,0.561315238,0.718123198,0.0446392372,-0.40893963,1.12683654;1.2416122,-1.17322087,-1.5959363,0.583490968,0.475102425,-0.531484365,0.389024854,1;0.389045954,1.68728185,-0.816371202,0.644500196,0.359765261,-0.571981311,0.35780713,1.2894578|1,0,0.5,0;1.10666668,0.106666662,0.606666684,0.106666662;1.21333337,0.213333324,0.713333309,0.213333324;1.31999993,0.319999993,0.819999993,0.319999993",
+      "4|2|0.05333333|Normal||3|1|1.14125335,-1.71397102,12345678,-0.9515329,0.133990616,0.268031061,-0.0692177191,1;-0.88402319,-1.96629095,1.45905018,-0.146030679,-0.963210583,0.181080014,0.134575292,1;1.50289679,-0.983937979,-0.770505667,-0.209649682,0.355035633,-0.67687434,-0.60978508,1;-1.30040646,1.32126737,1.68664002,0.561315238,0.718123198,0.0446392372,-0.40893963,1.12683654;1.2416122,-1.17322087,-1.5959363,0.583490968,0.475102425,-0.531484365,0.389024854,1;0.389045954,1.68728185,-0.816371202,0.644500196,0.359765261,-0.571981311,0.35780713,1.2894578|1,0,0.5,0;2,0.119999997,-0.5,0.100000001;3,0.239999995,-1.5,0.200000003;4,0.359999985,-2.5,0.300000012",
+      "4|2|0.05333333|Normal||3|1|1.14125335,-1.71397102,12345678,-0.9515329,0.133990616,0.268031061,-0.0692177191,1;-0.88402319,-1.96629095,1.45905018,-0.146030679,-0.963210583,0.181080014,0.134575292,1;1.50289679,-0.983937979,-0.770505667,-0.209649682,0.355035633,-0.67687434,-0.60978508,1;-1.30040646,1.32126737,1.68664002,0.561315238,0.718123198,0.0446392372,-0.40893963,1.12683654;1.2416122,-1.17322087,-1.5959363,0.583490968,0.475102425,-0.531484365,0.389024854,1;0.389045954,1.68728185,-0.816371202,0.644500196,0.359765261,-0.571981311,0.35780713,1.2894578|1,0,0.5,0;2,0.119999997,-0.5,0.100000001;3,0.239999995,-1.5,0.200000003;4,0.359999985,-2.5,0.300000012"
+    ],
+    "Vanilla": [
+      "4|2|0.05333333|Normal||1|0|1.04125333,-1.71397114,-0.432658911,-0.775285065,0.429896206,0.45030269,-0.106535576,1;-0.88402319,-1.96629095,1.45905018,-0.24244459,-0.921430767,0.210645691,0.218664944,1;1.00289679,-0.983937979,-0.770505667,-0.222393885,0.414472133,-0.76283884,-0.443656117,1;-1.30040646,1.32126737,1.68664002,0.653439283,0.621032,0.0216602907,-0.432281375,1.12683654;0.241612196,-1.17322087,-1.5959363,0.541522145,0.592997968,-0.202548668,0.560429513,1;0.389045954,1.68728185,-0.816371202,0.62286061,0.290592462,-0.666561067,0.288612276,1.2894578|0,0,0,0;0.106666662,0.106666662,0.106666662,0.106666662;0.213333324,0.213333324,0.213333324,0.213333324;0.319999993,0.319999993,0.319999993,0.319999993",
+      "4|2|0.05333333|Normal||1|0|1.04125333,-1.71397114,-0.432658911,-0.775285065,0.429896206,0.45030269,-0.106535576,1;-0.88402319,-1.96629095,1.45905018,-0.24244459,-0.921430767,0.210645691,0.218664944,1;1.00289679,-0.983937979,-0.770505667,-0.222393885,0.414472133,-0.76283884,-0.443656117,1;-1.30040646,1.32126737,1.68664002,0.653439283,0.621032,0.0216602907,-0.432281375,1.12683654;0.241612196,-1.17322087,-1.5959363,0.541522145,0.592997968,-0.202548668,0.560429513,1;0.389045954,1.68728185,-0.816371202,0.62286061,0.290592462,-0.666561067,0.288612276,1.2894578|0,0,0,0;0.106666662,0.106666662,0.106666662,0.106666662;0.213333324,0.213333324,0.213333324,0.213333324;0.319999993,0.319999993,0.319999993,0.319999993",
+      "4|2|0.05333333|Normal||1|0|1.04125333,-1.71397114,-0.432658911,-0.775285065,0.429896206,0.45030269,-0.106535576,1;-0.88402319,-1.96629095,1.45905018,-0.24244459,-0.921430767,0.210645691,0.218664944,1;1.00289679,-0.983937979,-0.770505667,-0.222393885,0.414472133,-0.76283884,-0.443656117,1;-1.30040646,1.32126737,1.68664002,0.653439283,0.621032,0.0216602907,-0.432281375,1.12683654;0.241612196,-1.17322087,-1.5959363,0.541522145,0.592997968,-0.202548668,0.560429513,1;0.389045954,1.68728185,-0.816371202,0.62286061,0.290592462,-0.666561067,0.288612276,1.2894578|0,0,0,0;0.106666662,0.106666662,0.106666662,0.106666662;0.213333324,0.213333324,0.213333324,0.213333324;0.319999993,0.319999993,0.319999993,0.319999993"
+    ],
+    "Behaviors": null,
+    "Events": [
+      "0<: [16] Blend 0-0.5 1",
+      "3500<: [0] ChrActionFlag 0-0.07 27, [0] ChrActionFlag 0.1-0.2 3, [96] SpawnOneShotFFX 0-1 5",
+      "3501<: [0] ChrActionFlag 0-0.25 27",
+      "3502<3501: [0] ChrActionFlag 0-0.25 27",
+      "3503<3501: [0] ChrActionFlag 0-0.25 27",
+      "3505<: ",
+      "1000000<: [16] Blend 0-0.5 1",
+      "1003500<: [0] ChrActionFlag 0-0.07 27, [0] ChrActionFlag 0.1-0.2 3, [96] SpawnOneShotFFX 0-1 5",
+      "1003501<: [0] ChrActionFlag 0-0.25 27",
+      "1003502<1003501: [0] ChrActionFlag 0-0.25 27",
+      "1003503<1003501: [0] ChrActionFlag 0-0.25 27",
+      "1003505<: "
+    ]
+  },
+  "Saved": {
+    "o000100/Work.json": "{\n  \"Version\": 1,\n  \"Clips\": [\n    {\n      \"Name\": \"a000_000000\",\n      \"Template\": \"\",\n      \"Exported\": false,\n      \"Import\": {\n        \"Path\": \"C:\\\\T\\u00E4nze\\\\walk.fbx\",\n        \"Take\": \"Take 1\",\n        \"Handedness\": \"FlipX\",\n        \"RootMotion\": \"FromBone\",\n        \"MissingBones\": \"RestPose\",\n        \"Retarget\": true,\n        \"RootNode\": null,\n        \"RootBone\": \"Hips\"\n      }\n    },\n    {\n      \"Name\": \"a000_003500\",\n      \"Template\": \"a000_000000\",\n      \"Exported\": false,\n      \"Import\": null\n    },\n    {\n      \"Name\": \"a001_003501\",\n      \"Template\": \"a000_000000\",\n      \"Exported\": false,\n      \"Import\": null\n    }\n  ],\n  \"Deleted\": [\n    \"a000_000007\"\n  ]\n}",
+    "o000100/a000_000000.base.bin": "U0JBVwEAAAANdFo9AAAAAAIAAAAAAAAABAAAAAAAAAAAAAAAykeFP2hj2794hd2+FXlGv1sb3D4TjuY+Uy/avQAAgD8AAIA/AACAP1hPYr9sr/u/KMK6P2VDeL7j4mu/gbNXPrTpXz4AAIA/AACAPwAAgD+wDva/OMimP7D42T9soxY/rXWQvnLOPb/WBSA+AACAPwAAgD8AAIA/GASBv8DtOz6kSUe/IFbyPgvwN7/pI/2+KCL9PaRWOj+6czo/QqygP+xegD9c43u/3D9Fvzm7Y76xNdQ+aElDv+Um474AAIA/AACAPwAAgD+4c6a/Sh+pP9Lj1z/MRyc/9PseP+xwsTz8U92+LjyQP5Qnjz8igg0/MGl3Phoslr+kR8y/MqEKP7fOFz/raE++T3gPPwAAgD8AAIA/AACAPwgxxz7a+Nc/tP1Qv8tzHz+JyJQ+v6Mqv/3Ekz70DKU/b/VkPzmyBz8AAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAADXTaPQ102j0NdNo9DXTaPQ10Wj4NdFo+DXRaPg10Wj4K16M+CtejPgrXoz4K16M+",
+    "o000100/a000_000000.keys.json": "{\n  \"Version\": 2,\n  \"Clip\": \"a000_000000\",\n  \"FrameCount\": 4,\n  \"Ease\": \"Linear\",\n  \"ActiveLayer\": 1,\n  \"Layers\": [\n    {\n      \"Name\": \"Base\",\n      \"Weight\": 1,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Tracks\": [\n        {\n          \"Track\": -1,\n          \"Bone\": \"(root motion)\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0.5\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0.1,\n                1E-07,\n                12345678\n              ]\n            },\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ],\n              \"Ease\": \"Hold\"\n            },\n            {\n              \"Frame\": 3,\n              \"Rotation\": [\n                -0.10259784,\n                0.20519568,\n                -0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0\n              ],\n              \"Ease\": \"Linear\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"\\u00DCnter \\u003C\\u0022\\u0026\\u0027\\u002B\\u0060\\u003E \\u9AA8\",\n      \"Weight\": 0.35,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Mask\": [\n        \"(root motion)\",\n        \"Pelvis\"\n      ],\n      \"Tracks\": [\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ]\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"Muted\",\n      \"Weight\": 1,\n      \"Mute\": true,\n      \"Solo\": false,\n      \"Mask\": [],\n      \"Tracks\": [\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+    "o000100/a000_003500.base.bin": "U0JBVwEAAAANdFo9AAAAAAIAAAAAAAAABAAAAAAAAAAAAAAAykeFP2hj2794hd2+FXlGv1sb3D4TjuY+Uy/avQAAgD8AAIA/AACAP1hPYr9sr/u/KMK6P2VDeL7j4mu/gbNXPrTpXz4AAIA/AACAPwAAgD+wDva/OMimP7D42T9soxY/rXWQvnLOPb/WBSA+AACAPwAAgD8AAIA/GASBv8DtOz6kSUe/IFbyPgvwN7/pI/2+KCL9PaRWOj+6czo/QqygP+xegD9c43u/3D9Fvzm7Y76xNdQ+aElDv+Um474AAIA/AACAPwAAgD+4c6a/Sh+pP9Lj1z/MRyc/9PseP+xwsTz8U92+LjyQP5Qnjz8igg0/MGl3Phoslr+kR8y/MqEKP7fOFz/raE++T3gPPwAAgD8AAIA/AACAPwgxxz7a+Nc/tP1Qv8tzHz+JyJQ+v6Mqv/3Ekz70DKU/b/VkPzmyBz8AAAAAAAAAQAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAACAP4/C9T0AAIC/zczMPQAAAECPwnU+AAAAwM3MTD4AAEBA61G4PgAAQMCamZk+",
+    "o000100/a000_003500.keys.json": "{\n  \"Version\": 2,\n  \"Clip\": \"a000_003500\",\n  \"FrameCount\": 4,\n  \"Ease\": \"Linear\",\n  \"ActiveLayer\": 1,\n  \"Layers\": [\n    {\n      \"Name\": \"Base\",\n      \"Weight\": 1,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Tracks\": [\n        {\n          \"Track\": -1,\n          \"Bone\": \"(root motion)\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0.5\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0.1,\n                1E-07,\n                12345678\n              ]\n            },\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ],\n              \"Ease\": \"Hold\"\n            },\n            {\n              \"Frame\": 3,\n              \"Rotation\": [\n                -0.10259784,\n                0.20519568,\n                -0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0\n              ],\n              \"Ease\": \"Linear\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"\\u00DCnter \\u003C\\u0022\\u0026\\u0027\\u002B\\u0060\\u003E \\u9AA8\",\n      \"Weight\": 0.35,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Mask\": [\n        \"(root motion)\",\n        \"Pelvis\"\n      ],\n      \"Tracks\": [\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ]\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"Muted\",\n      \"Weight\": 1,\n      \"Mute\": true,\n      \"Solo\": false,\n      \"Mask\": [],\n      \"Tracks\": [\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+    "o000100/a001_003501.base.bin": "U0JBVwEAAAANdFo9AAAAAAIAAAAAAAAABAAAAAAAAAAAAAAAykeFP2hj2794hd2+FXlGv1sb3D4TjuY+Uy/avQAAgD8AAIA/AACAP1hPYr9sr/u/KMK6P2VDeL7j4mu/gbNXPrTpXz4AAIA/AACAPwAAgD+wDva/OMimP7D42T9soxY/rXWQvnLOPb/WBSA+AACAPwAAgD8AAIA/GASBv8DtOz6kSUe/IFbyPgvwN7/pI/2+KCL9PaRWOj+6czo/QqygP+xegD9c43u/3D9Fvzm7Y76xNdQ+aElDv+Um474AAIA/AACAPwAAgD+4c6a/Sh+pP9Lj1z/MRyc/9PseP+xwsTz8U92+LjyQP5Qnjz8igg0/MGl3Phoslr+kR8y/MqEKP7fOFz/raE++T3gPPwAAgD8AAIA/AACAPwgxxz7a+Nc/tP1Qv8tzHz+JyJQ+v6Mqv/3Ekz70DKU/b/VkPzmyBz8AAAAAAAAAQAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAACAP4/C9T0AAIC/zczMPQAAAECPwnU+AAAAwM3MTD4AAEBA61G4PgAAQMCamZk+",
+    "o000100/a001_003501.keys.json": "{\n  \"Version\": 2,\n  \"Clip\": \"a001_003501\",\n  \"FrameCount\": 4,\n  \"Ease\": \"Linear\",\n  \"ActiveLayer\": 1,\n  \"Layers\": [\n    {\n      \"Name\": \"Base\",\n      \"Weight\": 1,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Tracks\": [\n        {\n          \"Track\": -1,\n          \"Bone\": \"(root motion)\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0.5\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0.1,\n                1E-07,\n                12345678\n              ]\n            },\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ],\n              \"Ease\": \"Hold\"\n            },\n            {\n              \"Frame\": 3,\n              \"Rotation\": [\n                -0.10259784,\n                0.20519568,\n                -0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0\n              ],\n              \"Ease\": \"Linear\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"\\u00DCnter \\u003C\\u0022\\u0026\\u0027\\u002B\\u0060\\u003E \\u9AA8\",\n      \"Weight\": 0.35,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Mask\": [\n        \"(root motion)\",\n        \"Pelvis\"\n      ],\n      \"Tracks\": [\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ]\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"Muted\",\n      \"Weight\": 1,\n      \"Mute\": true,\n      \"Solo\": false,\n      \"Mask\": [],\n      \"Tracks\": [\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}"
+  },
+  "Binders": [
+    "/obj/o000100.objbnd.dcx"
+  ],
+  "ExportedWork": {
+    "o000100/Work.json": "{\n  \"Version\": 1,\n  \"Clips\": [\n    {\n      \"Name\": \"a000_000000\",\n      \"Template\": \"\",\n      \"Exported\": true,\n      \"Import\": {\n        \"Path\": \"C:\\\\T\\u00E4nze\\\\walk.fbx\",\n        \"Take\": \"Take 1\",\n        \"Handedness\": \"FlipX\",\n        \"RootMotion\": \"FromBone\",\n        \"MissingBones\": \"RestPose\",\n        \"Retarget\": true,\n        \"RootNode\": null,\n        \"RootBone\": \"Hips\"\n      }\n    },\n    {\n      \"Name\": \"a000_003500\",\n      \"Template\": \"a000_000000\",\n      \"Exported\": true,\n      \"Import\": null\n    },\n    {\n      \"Name\": \"a001_003501\",\n      \"Template\": \"a000_000000\",\n      \"Exported\": true,\n      \"Import\": null\n    }\n  ],\n  \"Deleted\": []\n}",
+    "o000100/a000_000000.base.bin": "U0JBVwEAAAANdFo9AAAAAAIAAAAAAAAABAAAAAAAAAAAAAAAykeFP2hj2794hd2+FXlGv1sb3D4TjuY+Uy/avQAAgD8AAIA/AACAP1hPYr9sr/u/KMK6P2VDeL7j4mu/gbNXPrTpXz4AAIA/AACAPwAAgD+wDva/OMimP7D42T9soxY/rXWQvnLOPb/WBSA+AACAPwAAgD8AAIA/GASBv8DtOz6kSUe/IFbyPgvwN7/pI/2+KCL9PaRWOj+6czo/QqygP+xegD9c43u/3D9Fvzm7Y76xNdQ+aElDv+Um474AAIA/AACAPwAAgD+4c6a/Sh+pP9Lj1z/MRyc/9PseP+xwsTz8U92+LjyQP5Qnjz8igg0/MGl3Phoslr+kR8y/MqEKP7fOFz/raE++T3gPPwAAgD8AAIA/AACAPwgxxz7a+Nc/tP1Qv8tzHz+JyJQ+v6Mqv/3Ekz70DKU/b/VkPzmyBz8AAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAADXTaPQ102j0NdNo9DXTaPQ10Wj4NdFo+DXRaPg10Wj4K16M+CtejPgrXoz4K16M+",
+    "o000100/a000_000000.keys.json": "{\n  \"Version\": 2,\n  \"Clip\": \"a000_000000\",\n  \"FrameCount\": 4,\n  \"Ease\": \"Linear\",\n  \"ActiveLayer\": 1,\n  \"Layers\": [\n    {\n      \"Name\": \"Base\",\n      \"Weight\": 1,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Tracks\": [\n        {\n          \"Track\": -1,\n          \"Bone\": \"(root motion)\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0.5\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0.1,\n                1E-07,\n                12345678\n              ]\n            },\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ],\n              \"Ease\": \"Hold\"\n            },\n            {\n              \"Frame\": 3,\n              \"Rotation\": [\n                -0.10259784,\n                0.20519568,\n                -0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0\n              ],\n              \"Ease\": \"Linear\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"\\u00DCnter \\u003C\\u0022\\u0026\\u0027\\u002B\\u0060\\u003E \\u9AA8\",\n      \"Weight\": 0.35,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Mask\": [\n        \"(root motion)\",\n        \"Pelvis\"\n      ],\n      \"Tracks\": [\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ]\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"Muted\",\n      \"Weight\": 1,\n      \"Mute\": true,\n      \"Solo\": false,\n      \"Mask\": [],\n      \"Tracks\": [\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+    "o000100/a000_003500.base.bin": "U0JBVwEAAAANdFo9AAAAAAIAAAAAAAAABAAAAAAAAAAAAAAAykeFP2hj2794hd2+FXlGv1sb3D4TjuY+Uy/avQAAgD8AAIA/AACAP1hPYr9sr/u/KMK6P2VDeL7j4mu/gbNXPrTpXz4AAIA/AACAPwAAgD+wDva/OMimP7D42T9soxY/rXWQvnLOPb/WBSA+AACAPwAAgD8AAIA/GASBv8DtOz6kSUe/IFbyPgvwN7/pI/2+KCL9PaRWOj+6czo/QqygP+xegD9c43u/3D9Fvzm7Y76xNdQ+aElDv+Um474AAIA/AACAPwAAgD+4c6a/Sh+pP9Lj1z/MRyc/9PseP+xwsTz8U92+LjyQP5Qnjz8igg0/MGl3Phoslr+kR8y/MqEKP7fOFz/raE++T3gPPwAAgD8AAIA/AACAPwgxxz7a+Nc/tP1Qv8tzHz+JyJQ+v6Mqv/3Ekz70DKU/b/VkPzmyBz8AAAAAAAAAQAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAACAP4/C9T0AAIC/zczMPQAAAECPwnU+AAAAwM3MTD4AAEBA61G4PgAAQMCamZk+",
+    "o000100/a000_003500.keys.json": "{\n  \"Version\": 2,\n  \"Clip\": \"a000_003500\",\n  \"FrameCount\": 4,\n  \"Ease\": \"Linear\",\n  \"ActiveLayer\": 1,\n  \"Layers\": [\n    {\n      \"Name\": \"Base\",\n      \"Weight\": 1,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Tracks\": [\n        {\n          \"Track\": -1,\n          \"Bone\": \"(root motion)\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0.5\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0.1,\n                1E-07,\n                12345678\n              ]\n            },\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ],\n              \"Ease\": \"Hold\"\n            },\n            {\n              \"Frame\": 3,\n              \"Rotation\": [\n                -0.10259784,\n                0.20519568,\n                -0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0\n              ],\n              \"Ease\": \"Linear\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"\\u00DCnter \\u003C\\u0022\\u0026\\u0027\\u002B\\u0060\\u003E \\u9AA8\",\n      \"Weight\": 0.35,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Mask\": [\n        \"(root motion)\",\n        \"Pelvis\"\n      ],\n      \"Tracks\": [\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ]\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"Muted\",\n      \"Weight\": 1,\n      \"Mute\": true,\n      \"Solo\": false,\n      \"Mask\": [],\n      \"Tracks\": [\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+    "o000100/a001_003501.base.bin": "U0JBVwEAAAANdFo9AAAAAAIAAAAAAAAABAAAAAAAAAAAAAAAykeFP2hj2794hd2+FXlGv1sb3D4TjuY+Uy/avQAAgD8AAIA/AACAP1hPYr9sr/u/KMK6P2VDeL7j4mu/gbNXPrTpXz4AAIA/AACAPwAAgD+wDva/OMimP7D42T9soxY/rXWQvnLOPb/WBSA+AACAPwAAgD8AAIA/GASBv8DtOz6kSUe/IFbyPgvwN7/pI/2+KCL9PaRWOj+6czo/QqygP+xegD9c43u/3D9Fvzm7Y76xNdQ+aElDv+Um474AAIA/AACAPwAAgD+4c6a/Sh+pP9Lj1z/MRyc/9PseP+xwsTz8U92+LjyQP5Qnjz8igg0/MGl3Phoslr+kR8y/MqEKP7fOFz/raE++T3gPPwAAgD8AAIA/AACAPwgxxz7a+Nc/tP1Qv8tzHz+JyJQ+v6Mqv/3Ekz70DKU/b/VkPzmyBz8AAAAAAAAAQAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAACAP4/C9T0AAIC/zczMPQAAAECPwnU+AAAAwM3MTD4AAEBA61G4PgAAQMCamZk+",
+    "o000100/a001_003501.keys.json": "{\n  \"Version\": 2,\n  \"Clip\": \"a001_003501\",\n  \"FrameCount\": 4,\n  \"Ease\": \"Linear\",\n  \"ActiveLayer\": 1,\n  \"Layers\": [\n    {\n      \"Name\": \"Base\",\n      \"Weight\": 1,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Tracks\": [\n        {\n          \"Track\": -1,\n          \"Bone\": \"(root motion)\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0.5\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0.1,\n                1E-07,\n                12345678\n              ]\n            },\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0,\n                0,\n                0,\n                1\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ],\n              \"Ease\": \"Hold\"\n            },\n            {\n              \"Frame\": 3,\n              \"Rotation\": [\n                -0.10259784,\n                0.20519568,\n                -0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                0,\n                0\n              ],\n              \"Ease\": \"Linear\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"\\u00DCnter \\u003C\\u0022\\u0026\\u0027\\u002B\\u0060\\u003E \\u9AA8\",\n      \"Weight\": 0.35,\n      \"Mute\": false,\n      \"Solo\": false,\n      \"Mask\": [\n        \"(root motion)\",\n        \"Pelvis\"\n      ],\n      \"Tracks\": [\n        {\n          \"Track\": 0,\n          \"Bone\": \"Master\",\n          \"Keys\": [\n            {\n              \"Frame\": 0,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        },\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                0,\n                0,\n                0\n              ]\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"Name\": \"Muted\",\n      \"Weight\": 1,\n      \"Mute\": true,\n      \"Solo\": false,\n      \"Mask\": [],\n      \"Tracks\": [\n        {\n          \"Track\": 1,\n          \"Bone\": \"Pelvis\",\n          \"Keys\": [\n            {\n              \"Frame\": 1,\n              \"Rotation\": [\n                0.10259784,\n                -0.20519568,\n                0.30779353,\n                0.9233805\n              ],\n              \"Translation\": [\n                1,\n                1,\n                1\n              ]\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}"
+  },
+  "Exported": {
+    "/obj/o000100.objbnd.dcx": [
+      "DCX_DFLT_10000_44_9",
+      "200|N:\\DATA\\chr\\o000100.flver|Flag1|None|af63bd4c8601b7df",
+      "401|N:\\DATA\\chr\\o000100_1.anibnd|Flag1|None|",
+      "  1000000|N:\\DATA\\chr\\skeleton.hkx|Flag1|None|cb9619fcf7b37efd",
+      "  1000000000|N:\\DATA\\chr\\a000_000000.hkx|Flag1|None|6ee673f9c0ccc61b",
+      "400|N:\\DATA\\chr\\o000100.anibnd.dcx|Flag1|DCX_DFLT_10000_44_9|",
+      "  1000000|N:\\DATA\\chr\\skeleton.hkx|Flag1|None|2f11710dbfc864df",
+      "  3000000|N:\\DATA\\chr\\tae\\a00.TAE|Flag1|None|1b81cc2a94e33d62",
+      "  3000001|N:\\DATA\\chr\\tae\\a01.tae|Flag1|None|1b81cc2a94e33d62",
+      "  3000002|N:\\DATA\\chr\\tae\\a02.TAE|Flag1|None|cbf29ce484222325",
+      "  1000000000|N:\\DATA\\chr\\a000_000000.hkx|Flag1|None|e3cb64d26e82181d",
+      "  1000003500|N:\\DATA\\chr\\a000_003500.hkx|Flag1|None|4341822d87b03e3b",
+      "  1001003501|N:\\DATA\\chr\\a001_003501.hkx|Flag1|None|4341822d87b03e3b"
+    ]
+  },
+  "Again": {
+    "Name": "o000100",
+    "SetName": "o000100",
+    "ContainerPath": "/obj/o000100.objbnd.dcx",
+    "BinderPaths": [
+      "/obj/o000100.objbnd.dcx"
+    ],
+    "Clips": [
+      "a000_000000|0|1000000000|/obj/o000100.objbnd.dcx|N:\\DATA\\chr\\a000_000000.hkx|0100|1",
+      "a000_003500|3500|1000003500|/obj/o000100.objbnd.dcx|N:\\DATA\\chr\\a000_003500.hkx|0100|1",
+      "a001_003501|1003501|1001003501|/obj/o000100.objbnd.dcx|N:\\DATA\\chr\\a001_003501.hkx|0100|1"
+    ],
+    "Deleted": [],
+    "HasUnsavedChanges": false,
+    "HasUnexportedChanges": false,
+    "Contents": [
+      "4|2|0.05333333|Normal||3|1|1.14125335,-1.71397102,12345678,-0.9515329,0.133990616,0.268031061,-0.0692177191,1;-0.88402319,-1.96629095,1.45905018,-0.146030679,-0.963210583,0.181080014,0.134575292,1;1.50289679,-0.983937979,-0.770505667,-0.209649682,0.355035633,-0.67687434,-0.60978508,1;-1.30040646,1.32126737,1.68664002,0.561315238,0.718123198,0.0446392372,-0.40893963,1.12683654;1.2416122,-1.17322087,-1.5959363,0.583490968,0.475102425,-0.531484365,0.389024854,1;0.389045954,1.68728185,-0.816371202,0.644500196,0.359765261,-0.571981311,0.35780713,1.2894578|1,0,0.5,0;1.10666668,0.106666662,0.606666684,0.106666662;1.21333337,0.213333324,0.713333309,0.213333324;1.31999993,0.319999993,0.819999993,0.319999993",
+      "4|2|0.05333333|Normal||3|1|1.14125335,-1.71397102,12345678,-0.9515329,0.133990616,0.268031061,-0.0692177191,1;-0.88402319,-1.96629095,1.45905018,-0.146030679,-0.963210583,0.181080014,0.134575292,1;1.50289679,-0.983937979,-0.770505667,-0.209649682,0.355035633,-0.67687434,-0.60978508,1;-1.30040646,1.32126737,1.68664002,0.561315238,0.718123198,0.0446392372,-0.40893963,1.12683654;1.2416122,-1.17322087,-1.5959363,0.583490968,0.475102425,-0.531484365,0.389024854,1;0.389045954,1.68728185,-0.816371202,0.644500196,0.359765261,-0.571981311,0.35780713,1.2894578|1,0,0.5,0;2,0.119999997,-0.5,0.100000001;3,0.239999995,-1.5,0.200000003;4,0.359999985,-2.5,0.300000012",
+      "4|2|0.05333333|Normal||3|1|1.14125335,-1.71397102,12345678,-0.9515329,0.133990616,0.268031061,-0.0692177191,1;-0.88402319,-1.96629095,1.45905018,-0.146030679,-0.963210583,0.181080014,0.134575292,1;1.50289679,-0.983937979,-0.770505667,-0.209649682,0.355035633,-0.67687434,-0.60978508,1;-1.30040646,1.32126737,1.68664002,0.561315238,0.718123198,0.0446392372,-0.40893963,1.12683654;1.2416122,-1.17322087,-1.5959363,0.583490968,0.475102425,-0.531484365,0.389024854,1;0.389045954,1.68728185,-0.816371202,0.644500196,0.359765261,-0.571981311,0.35780713,1.2894578|1,0,0.5,0;2,0.119999997,-0.5,0.100000001;3,0.239999995,-1.5,0.200000003;4,0.359999985,-2.5,0.300000012"
+    ],
+    "Vanilla": [
+      "4|2|0.05333333|Normal||1|0|1.04125333,-1.71397114,-0.432658911,-0.775285065,0.429896206,0.45030269,-0.106535576,1;-0.88402319,-1.96629095,1.45905018,-0.24244459,-0.921430767,0.210645691,0.218664944,1;1.00289679,-0.983937979,-0.770505667,-0.222393885,0.414472133,-0.76283884,-0.443656117,1;-1.30040646,1.32126737,1.68664002,0.653439283,0.621032,0.0216602907,-0.432281375,1.12683654;0.241612196,-1.17322087,-1.5959363,0.541522145,0.592997968,-0.202548668,0.560429513,1;0.389045954,1.68728185,-0.816371202,0.62286061,0.290592462,-0.666561067,0.288612276,1.2894578|0,0,0,0;0.106666662,0.106666662,0.106666662,0.106666662;0.213333324,0.213333324,0.213333324,0.213333324;0.319999993,0.319999993,0.319999993,0.319999993",
+      null,
+      null
+    ],
+    "Behaviors": null,
+    "Events": [
+      "0<: [16] Blend 0-0.5 1",
+      "3500<: [0] ChrActionFlag 0-0.07 27, [0] ChrActionFlag 0.1-0.2 3, [96] SpawnOneShotFFX 0-1 5",
+      "3501<: [0] ChrActionFlag 0-0.25 27",
+      "3502<3501: [0] ChrActionFlag 0-0.25 27",
+      "3503<3501: [0] ChrActionFlag 0-0.25 27",
+      "3505<: ",
+      "1000000<: [16] Blend 0-0.5 1",
+      "1003500<: [0] ChrActionFlag 0-0.07 27, [0] ChrActionFlag 0.1-0.2 3, [96] SpawnOneShotFFX 0-1 5",
+      "1003501<: [0] ChrActionFlag 0-0.25 27",
+      "1003502<1003501: [0] ChrActionFlag 0-0.25 27",
+      "1003503<1003501: [0] ChrActionFlag 0-0.25 27",
+      "1003505<: "
+    ]
+  }
+}
