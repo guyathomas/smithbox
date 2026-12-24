@@ -1,16 +1,14 @@
 //! What a page or an MCP tool reads and edits. Which container, FMG and entries a view shows, and what is selected, is up to
 //! the package `script-text-ui`; here every edit names its entries.
 
-use sb_contract::{
-    Action, Changes, DocId, HistoryId, Project, ProjectType, Registry, Result, TaskContext, VanillaStatus,
-};
+use sb_contract::{Action, Changes, DocId, HistoryId, Project, Registry, Result, TaskContext, VanillaStatus};
 use sb_edit::Edit;
 use sb_project::project_model::ProjectModel;
 use sb_settings::Settings;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::diff::{container_status, is_wanted};
+use super::diff::{container_status, is_compared};
 use super::groups::check_new_id;
 use super::loading::EDITOR;
 use super::*;
@@ -280,8 +278,7 @@ const MOST_ENTRIES: usize = 1000;
 
 fn containers(project: &Project, (): ()) -> Result<TextContainers> {
     let banks = project.parts.get::<TextBanks>()?;
-    let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
-    let containers = banks.primary.containers().iter().map(|container| info(project, game, container));
+    let containers = banks.primary.containers().iter().map(|container| container_info(project, container));
     Ok(TextContainers {
         version: project.version(),
         primary_language: language_name(primary_language_of(project)?).to_owned(),
@@ -294,7 +291,8 @@ fn file_name(assets: &TextAssets, container: &Container) -> Option<String> {
     assets.file_descriptor(container.folder?, &container.file.name)?.display_name.clone()
 }
 
-fn info(project: &Project, game: ProjectType, container: &Container) -> Result<TextContainerInfo> {
+pub(crate) fn container_info(project: &Project, container: &Container) -> Result<TextContainerInfo> {
+    let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
     let assets = project.parts.get::<TextAssets>()?;
     let hides_unused = project.shared.get::<Settings>().text_editor.TextEditor_Container_List_Hide_Unused_Containers;
     let of_file = file_name(assets, container);
@@ -317,29 +315,31 @@ fn info(project: &Project, game: ProjectType, container: &Container) -> Result<T
 }
 
 fn container(project: &Project, args: OfContainer) -> Result<TextContainer> {
-    let (banks, assets) = (project.parts.get::<TextBanks>()?, project.parts.get::<TextAssets>()?);
-    let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
+    let banks = project.parts.get::<TextBanks>()?;
     let container = banks.primary.container(args.container).ok_or_else(gone)?;
-    let (documents, is_compared) = (project.documents(), is_wanted(project));
-    let of_file = file_name(assets, container);
-    let fmg = |fmg: &FmgDoc| FmgInfo {
+    Ok(TextContainer {
+        version: project.version(),
+        docs: container.is_read().then(|| container.fmgs().iter().map(|fmg| fmg.id).collect()),
+        info: container_info(project, container)?,
+        fmgs: container.fmgs().iter().map(|fmg| fmg_info(project, container, fmg)).collect::<Result<_>>()?,
+    })
+}
+
+pub(crate) fn fmg_info(project: &Project, container: &Container, fmg: &FmgDoc) -> Result<FmgInfo> {
+    let (banks, assets) = (project.parts.get::<TextBanks>()?, project.parts.get::<TextAssets>()?);
+    let display_name = fmg.naming.display().map(ToOwned::to_owned);
+    Ok(FmgInfo {
         fmg: fmg.id,
         id: fmg.fmg_id,
         name: fmg.name.clone(),
-        display_name: fmg.naming.display().map(ToOwned::to_owned).or_else(|| of_file.clone()),
+        display_name: display_name.or_else(|| file_name(assets, container)),
         internal_name: fmg.internal_name().to_owned(),
         group: fmg.naming.group(),
         part: fmg.naming.part(),
         grouped: assets.group_of(fmg.fmg_id).is_some(),
         entry_count: fmg.entries().len(),
-        unsaved: documents.is_unsaved(fmg.id),
-        vanilla: if is_compared { banks.fmg_status(fmg.id) } else { VanillaStatus::None },
-    };
-    Ok(TextContainer {
-        version: project.version(),
-        docs: container.is_read().then(|| container.fmgs().iter().map(|fmg| fmg.id).collect()),
-        info: info(project, game, container)?,
-        fmgs: container.fmgs().iter().map(fmg).collect(),
+        unsaved: project.documents().is_unsaved(fmg.id),
+        vanilla: if is_compared(project) { banks.fmg_status(fmg.id) } else { VanillaStatus::None },
     })
 }
 
@@ -351,7 +351,7 @@ fn fmg_of(project: &Project, fmg: DocId) -> Result<&FmgDoc> {
 
 fn entry_info(project: &Project, banks: &TextBanks, fmg: &FmgDoc, index: usize) -> TextEntry {
     let (entry, uid) = (&fmg.entries()[index], fmg.uids()[index]);
-    let vanilla = if is_wanted(project) { banks.entry_status(uid) } else { VanillaStatus::None };
+    let vanilla = if is_compared(project) { banks.entry_status(uid) } else { VanillaStatus::None };
     TextEntry { entry: uid, id: entry.id, text: entry.text.clone(), vanilla }
 }
 
@@ -371,7 +371,7 @@ fn entries(project: &Project, args: EntryWindow) -> Result<TextEntries> {
 
 fn deleted(project: &Project, args: OfFmg) -> Result<DeletedEntries> {
     let (banks, fmg) = (project.parts.get::<TextBanks>()?, fmg_of(project, args.fmg)?);
-    let diff = banks.diff(fmg.id).filter(|_| is_wanted(project));
+    let diff = banks.diff(fmg.id).filter(|_| is_compared(project));
     let deleted = diff.iter().flat_map(|diff| &diff.deleted).filter_map(|entry| {
         let (vanilla, index) = banks.find(*entry)?;
         let entry = &vanilla.entries()[index];
@@ -396,7 +396,7 @@ fn entry(project: &Project, args: OfEntry) -> Result<TextEntryDetails> {
         true => vec![fmg.id],
         false => group.iter().map(|slot| slot.fmg).collect(),
     };
-    let vanilla = banks.vanilla_entry(args.entry).filter(|_| is_wanted(project));
+    let vanilla = banks.vanilla_entry(args.entry).filter(|_| is_compared(project));
     Ok(TextEntryDetails {
         version: project.version(),
         docs,

@@ -205,8 +205,8 @@
   }
 
   /** As if the user pressed it here, such as Enter in a search field above the list. */
-  export function pressKey(key: string) {
-    handle(new KeyboardEvent('keydown', { key }))
+  export function pressKey(key: string, ctrlKey = false) {
+    handle(new KeyboardEvent('keydown', { key, ctrlKey }))
   }
 
   const canStop = (row: ListRow) => !row.heading || row.open !== null

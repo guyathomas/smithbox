@@ -43,7 +43,7 @@ fn others_of(banks: &TextBanks, assets: &TextAssets, entry: u32) -> Vec<u32> {
 }
 
 /// The slots of the group of an FMG, and the FMGs for them.
-fn slots_of<'a>(
+pub(crate) fn slots_of<'a>(
     banks: &'a TextBanks,
     assets: &'a TextAssets,
     doc: &FmgDoc,
@@ -81,6 +81,12 @@ fn fmgs_of<'a>(banks: &'a TextBanks, assets: &'a TextAssets, doc: &'a FmgDoc, is
     group.map_or_else(|| vec![doc], |slots| slots.into_iter().map(|(_, fmg)| fmg).collect())
 }
 
+/// The FMGs that an edit of an entry of this one goes to, as the user set it.
+pub(crate) fn group_fmgs<'a>(project: &'a Project, doc: &'a FmgDoc) -> Result<Vec<&'a FmgDoc>> {
+    let (banks, assets) = (project.parts.get::<TextBanks>()?, project.parts.get::<TextAssets>()?);
+    Ok(fmgs_of(banks, assets, doc, is_grouped(project, None)))
+}
+
 /// Fails when one of these entries, or another of its group, would get an ID that is taken
 /// (`TextContents.ApplyIdChange`). Always `Ok` when the user allows that (`TextEditor_Text_Entry_Allow_Duplicate_ID`).
 pub fn check_id(project: &Project, entries: &[u32], id: i32, grouped: Option<bool>) -> Result<()> {
@@ -109,7 +115,7 @@ pub(super) fn check_new_id(project: &Project, fmg: &FmgDoc, id: i32, is_claimed:
     }
 }
 
-fn allows_duplicates(project: &Project) -> bool {
+pub(crate) fn allows_duplicates(project: &Project) -> bool {
     project.shared.get::<Settings>().text_editor.TextEditor_Text_Entry_Allow_Duplicate_ID
 }
 

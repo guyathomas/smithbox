@@ -46,6 +46,7 @@ pub use assets::{
     ContainerDescriptor, EntryGroup, FmgDescriptor, FmgDescriptors, GroupSlot, IncrementalTemplate, LanguageDescriptor,
     TextAssets, MAX_SLOTS,
 };
+pub(crate) use commands::{container_info, fmg_info};
 pub use commands::{
     AddArgs, AddedEntry, DeleteArgs, DeletedEntries, DeletedEntry, DuplicateArgs, EntryCopy, EntryWindow, FindText,
     FmgInfo, Found, OfContainer, OfContainers, OfEntry, OfFmg, SetIdArgs, SetTextArgs, TextChange, TextContainer,
@@ -55,8 +56,10 @@ pub use containers::{
     display_name, export_file_name, export_folder, folder_of, is_obsolete, is_unused, language_key, language_name,
     language_named, language_of, languages_of, primary_language, primary_language_of, stored_text_folder, TextFolder,
 };
+pub(crate) use diff::is_compared;
 pub use diff::FmgDiff;
 pub use doc::{DocEdit, FmgDoc};
+pub(crate) use groups::{allows_duplicates, group_fmgs, slots_of};
 pub use groups::{check_id, duplicates, group_of, with_groups, GroupMember};
 pub use loading::{load, load_other, preload, unload, TextEditor};
 pub use lookup::{find_text, fmgs_of_role, reference_container, reference_of, texts_of_role, FoundText, Reference};
@@ -164,6 +167,16 @@ impl Container {
 
     pub fn is_read(&self) -> bool {
         self.fmgs.is_some()
+    }
+
+    /// Whether it is one FMG, which isn't in a binder.
+    pub fn is_loose(&self) -> bool {
+        self.is_loose
+    }
+
+    /// That of its file.
+    pub fn compression(&self) -> &DcxType {
+        &self.compression
     }
 
     /// Why it couldn't be read the last time.
