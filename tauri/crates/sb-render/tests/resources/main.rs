@@ -2,6 +2,8 @@
 //! text here. Every wait has an end, so that something that hangs fails.
 
 mod compared;
+mod missing;
+mod more;
 
 #[path = "../common/mod.rs"]
 mod common;
@@ -40,6 +42,7 @@ struct Navmesh(String);
 struct HavokNavmesh(String);
 struct Collision {
     text: String,
+    is_connection: bool,
     types: Option<Arc<String>>,
 }
 
@@ -75,7 +78,7 @@ fn load_model(data: &[u8], context: &LoadContext) -> Result<Model, String> {
 fn load_collision(data: &[u8], context: &LoadContext) -> Result<Collision, String> {
     let types = |bytes: &[u8]| String::from_utf8(bytes.to_vec()).unwrap();
     let types = context.compendium.as_ref().map(|compendium| compendium.parsed(types));
-    Ok(Collision { text: String::from_utf8(data.to_vec()).unwrap(), types })
+    Ok(Collision { text: text(data).unwrap(), is_connection: context.connect_collision, types })
 }
 
 fn text(data: &[u8]) -> Result<String, std::string::FromUtf8Error> {
