@@ -58,7 +58,7 @@ impl Default for SceneLight {
 
 impl SceneLight {
     /// The least there is between the two angles of a cone, in degrees
-    const MIN_CONE_SEPARATION: f32 = 0.5;
+    pub(crate) const MIN_CONE_SEPARATION: f32 = 0.5;
 
     pub fn record(&self) -> LightRecord {
         let direction =

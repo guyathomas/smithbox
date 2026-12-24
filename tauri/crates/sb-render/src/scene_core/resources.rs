@@ -114,7 +114,7 @@ impl SceneResources {
             grass: OnceLock::new(),
             grass_size: sizes.grass,
             instance_layout: pipelines.layout("instances", &[storage(all)]),
-            material_layout: pipelines.layout("materials", &[storage(all)]),
+            material_layout: pipelines.layout("materials", &[storage(all | ShaderStages::COMPUTE)]),
             bone_layout: pipelines.layout("bones", &[storage(ShaderStages::VERTEX)]),
             pipelines,
             updating: Mutex::new(()),
@@ -129,6 +129,11 @@ impl SceneResources {
             made.map_err(|error| self.gpu.report(error.to_string())).ok()
         };
         self.grass.get_or_init(make).as_ref()
+    }
+
+    /// Of [`SharedGroups::materials`], for compute shaders
+    pub fn material_layout(&self) -> &BindGroupLayout {
+        &self.material_layout
     }
 
     /// The groups of every pipeline that draws a renderable, in order. The one that is given is 0, the view.

@@ -19,9 +19,10 @@ pub struct ViewLayout {
     no_depth: TextureView,
     no_color: TextureView,
     no_volume: TextureView,
+    no_clusters: Buffer,
 }
 
-/// The textures beside the params, all of them drawn in the frame itself. `None` binds an empty one.
+/// The textures beside the params, all of them drawn in the frame itself, and the light clusters. `None` binds an empty one.
 ///
 /// Whoever sets one also sets the field of [`SceneParams`] that says so.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -34,12 +35,14 @@ pub struct ViewTextures {
     pub rain_map: Option<TextureView>,
     /// `Rgba16Float`, in three dimensions
     pub fog_volume: Option<TextureView>,
+    /// Rows of 16 bytes, see [`LightClusters`](crate::lighting::LightClusters)
+    pub light_clusters: Option<Buffer>,
 }
 
 impl ViewLayout {
     pub fn new(resources: &SceneResources) -> Result<Self, OutOfMemory> {
         let gpu = &resources.gpu;
-        let buffer = |ty| BindingType::Buffer { ty, has_dynamic_offset: false, min_binding_size: None };
+        let buffer_type = |ty| BindingType::Buffer { ty, has_dynamic_offset: false, min_binding_size: None };
         let texture_2d = |sample_type| BindingType::Texture {
             sample_type,
             view_dimension: TextureViewDimension::D2,
@@ -47,13 +50,14 @@ impl ViewLayout {
         };
         let color = TextureSampleType::Float { filterable: true };
         let types = [
-            buffer(BufferBindingType::Uniform),
-            buffer(BufferBindingType::Storage { read_only: true }),
+            buffer_type(BufferBindingType::Uniform),
+            buffer_type(BufferBindingType::Storage { read_only: true }),
             texture_2d(TextureSampleType::Depth),
             texture_2d(color),
             texture_2d(TextureSampleType::Depth),
             texture_2d(TextureSampleType::Depth),
             BindingType::Texture { sample_type: color, view_dimension: TextureViewDimension::D3, multisampled: false },
+            buffer_type(BufferBindingType::Storage { read_only: true }),
         ];
         let entries: Vec<_> = (0..)
             .zip(types)
@@ -87,6 +91,7 @@ impl ViewLayout {
             no_depth: empty(DEPTH_FORMAT).ok_or_else(no_memory)?,
             no_color: empty(TextureFormat::Rgba16Float).ok_or_else(no_memory)?,
             no_volume: volume.ok_or_else(no_memory)?.create_view(&Default::default()),
+            no_clusters: buffer(gpu, "no light clusters", 16, BufferUsages::STORAGE)?,
         })
     }
 
@@ -160,7 +165,8 @@ fn bind(layout: &ViewLayout, params: &Buffer, lighting: &LightingBuffer, texture
         view(&textures.fog_volume, &layout.no_volume),
     ];
     let buffers = [params, &lighting.0].map(Buffer::as_entire_binding);
-    let resources = buffers.into_iter().chain(views.iter().map(wgpu::BindingResource::TextureView));
+    let clusters = textures.light_clusters.as_ref().unwrap_or(&layout.no_clusters).as_entire_binding();
+    let resources = buffers.into_iter().chain(views.iter().map(wgpu::BindingResource::TextureView)).chain([clusters]);
     let entries: Vec<_> =
         (0..).zip(resources).map(|(binding, resource)| wgpu::BindGroupEntry { binding, resource }).collect();
     layout.gpu.device.create_bind_group(&wgpu::BindGroupDescriptor {
@@ -170,7 +176,7 @@ fn bind(layout: &ViewLayout, params: &Buffer, lighting: &LightingBuffer, texture
     })
 }
 
-pub(super) fn buffer(gpu: &Gpu, label: &str, size: u64, usage: BufferUsages) -> Result<Buffer, OutOfMemory> {
+pub(crate) fn buffer(gpu: &Gpu, label: &str, size: u64, usage: BufferUsages) -> Result<Buffer, OutOfMemory> {
     let descriptor = wgpu::BufferDescriptor {
         label: Some(label),
         size,

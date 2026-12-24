@@ -65,19 +65,19 @@ macro_rules! record {
             $($(#[$field_attribute])* $visibility $field: $type,)*
         }
 
-        impl $crate::scene_pipeline::record::Record for $name {
-            const SIZE: u64 = 0 $(+ <$type as $crate::scene_pipeline::record::Record>::SIZE)*;
+        impl $crate::scene_pipeline::Record for $name {
+            const SIZE: u64 = 0 $(+ <$type as $crate::scene_pipeline::Record>::SIZE)*;
 
             fn write(&self, bytes: &mut Vec<u8>) {
-                $($crate::scene_pipeline::record::Record::write(&self.$field, bytes);)*
+                $($crate::scene_pipeline::Record::write(&self.$field, bytes);)*
             }
         }
 
         #[cfg(test)]
         impl $name {
             /// The name of each field, where it begins and how long it is
-            pub(super) fn fields() -> Vec<(&'static str, u64, u64)> {
-                let sizes = [$((stringify!($field), <$type as $crate::scene_pipeline::record::Record>::SIZE)),*];
+            pub(crate) fn fields() -> Vec<(&'static str, u64, u64)> {
+                let sizes = [$((stringify!($field), <$type as $crate::scene_pipeline::Record>::SIZE)),*];
                 let mut start = 0;
                 sizes.map(|(name, size)| {
                     start += size;
@@ -87,4 +87,4 @@ macro_rules! record {
         }
     };
 }
-pub(super) use record;
+pub(crate) use record;
