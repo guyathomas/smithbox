@@ -560,7 +560,7 @@ internal sealed class Fxr1Make(Rng rng, FfxGame game, FfxSchema schema, bool isO
 
     private static readonly int[] ConditionTypes = NodeTypes.Select(t => t.Id).Where(id => id is >= 111 and <= 140).ToArray();
 
-    private static readonly Type[] FieldTypes = Subclasses(typeof(FXField));
+    public static readonly Type[] FieldTypes = Subclasses(typeof(FXField));
 
     private readonly List<FXNode> _nodes = [];
     private readonly List<FXNode> _conditions = [];
@@ -574,7 +574,7 @@ internal sealed class Fxr1Make(Rng rng, FfxGame game, FfxSchema schema, bool isO
         : [(FXR1.NodeTypeId((FXNode)Activator.CreateInstance(type)), type)];
 
     /// <summary>Those that end with Ref are only for XML.</summary>
-    private static Type[] Subclasses(Type type) => type.Assembly.GetTypes()
+    public static Type[] Subclasses(Type type) => type.Assembly.GetTypes()
         .Where(t => t.IsSubclassOf(type) && !t.IsAbstract && !t.Name.EndsWith("Ref")).OrderBy(t => t.MetadataToken).ToArray();
 
     private static IEnumerable<FieldInfo> Fields(Type type) =>
@@ -747,7 +747,7 @@ internal sealed class Fxr1Make(Rng rng, FfxGame game, FfxSchema schema, bool isO
         }
     }
 
-    private FXNode Condition(int depth)
+    public FXNode Condition(int depth)
     {
         if (_conditions.Count > 0 && rng.Below(12) == 0)
             return _conditions[rng.Below(_conditions.Count)];

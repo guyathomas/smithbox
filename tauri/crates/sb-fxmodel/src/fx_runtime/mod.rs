@@ -12,6 +12,7 @@ mod emit;
 mod flare;
 mod forces;
 mod from_fxr;
+mod from_older;
 mod gpu_def;
 mod gpu_system;
 mod light;
