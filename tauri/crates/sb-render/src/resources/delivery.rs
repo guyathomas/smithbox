@@ -10,6 +10,7 @@ use std::time::Instant;
 use sb_core::app_host::crash::guarded;
 
 use super::job::{Job, Ticket};
+use super::kind::Kind;
 use super::manager::{ReadWork, Shared};
 use super::missing::{Found, ToFind};
 use super::pool_state::{Arrival, Outcome, PoolInner, PoolState};
@@ -25,6 +26,8 @@ pub(super) enum Message {
     Listen(Arc<ListenerEntry>),
     /// The container in this place of the pool was unloaded
     Unload(Arc<PoolInner>, u32),
+    /// One resource goes, whoever uses it
+    Discard(Arc<PoolInner>, Kind, String),
     Close(Arc<PoolInner>),
     /// The search for missing textures is over
     Found(Found),
@@ -71,6 +74,7 @@ impl Delivery<'_> {
             Message::Ended(job) => job.end(),
             Message::Listen(listener) => listener.tell_first(),
             Message::Unload(pool, sequence) => tell_of(change(&pool, |state| state.take_unloaded(sequence))),
+            Message::Discard(pool, kind, name) => tell_of(change(&pool, |state| state.take_one(kind, &name))),
             Message::Close(pool) => close(&pool),
             Message::Found(found) => found.load(self.shared),
             Message::Wake => {}

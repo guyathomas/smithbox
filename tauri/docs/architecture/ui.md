@@ -22,6 +22,7 @@ tauri/ui/src/
   lib/api/                   calls, events, resource, tasks, platform, mock     arch-scaffold
   e2e/                       the test page of arch-scaffold (e2e.html)          arch-scaffold
   lib/kit/                   inputs, dialogs, menus, virtual list, trees, drag core-ui-kit
+  lib/settings/              the program's settings, to show and to change      renderer-viewport-ui
   lib/shell/                 rail, docking, menus, shortcuts, log              core-shell-ui
   lib/props/                 PropertyGrid                                      core-props
   lib/game-link/             state and actions of the running game, for tools  core-game-link

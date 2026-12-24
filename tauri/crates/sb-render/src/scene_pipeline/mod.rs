@@ -50,7 +50,7 @@ pub use mode::{Features, RenderMode};
 pub use params::{LightRecord, SceneParams, MAX_LIGHTS};
 pub use passes::{Addition, PostDraw, PostKind, PostPass, SceneDraw, ScenePass};
 pub use picking::{picking_targets, PickFrom, Picked, PICKING_FORMAT, PICKING_REACH};
-pub use pipeline::{PipelineError, ScenePipeline};
+pub use pipeline::{FrameTimes, PipelineError, ScenePipeline};
 pub use post_effects::*;
 pub use profile::{RenderFamily, RenderProfile};
 pub(crate) use record::record;

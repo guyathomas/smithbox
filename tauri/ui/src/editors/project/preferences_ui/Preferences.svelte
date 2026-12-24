@@ -1,43 +1,18 @@
 <!-- The settings, by tab and section. What they are is in `definitions`. -->
 <script lang="ts">
-  import { untrack } from 'svelte'
-  import { callApp, resource, type Event } from '$lib/api'
+  import { callApp, resource } from '$lib/api'
   import { EmptyState, ErrorPanel, SearchField, Tabs, t } from '$lib/kit'
-  import type { Settings } from '../../../bindings/sb-settings/settings'
+  import { changesSettings, liveSettings } from '$lib/settings'
   import Section from '../project_ui/Section.svelte'
   import { pages } from './definitions'
-  import type { Change, Item, Page } from './definitions/define'
+  import type { Item, Page } from './definitions/define'
   import { keepScroll, type Places } from './scroll'
   import Setting from './Setting.svelte'
   import { isOfGame, isShown, matches } from './store.svelte'
 
-  const outdated = (event: Event) => event.kind === 'settings-changed'
-  /** What was changed here counts at once: the next change may come before the program has answered, and builds on it. */
-  let made = $state.raw<Change[]>([])
-  const answer = resource(
-    async () => {
-      // A question waits for the changes before it, so its answer holds them
-      const held = untrack(() => made)
-      return { settings: (await callApp('settings/get', {})) as Settings, held }
-    },
-    { outdated },
-  )
-  const theme = resource(() => callApp('settings/theme'), { outdated })
-  const error = $derived(answer.error ?? theme.error)
-
-  const isNew = (values: Change) => !answer.value?.held.includes(values)
-  const settings = $derived(
-    answer.value && (Object.assign({}, answer.value.settings, ...made.filter(isNew)) as Settings),
-  )
-  async function change(values: Change) {
-    made = [...made.filter(isNew), values]
-    try {
-      await callApp('settings/set', { values })
-    } catch (error) {
-      made = made.filter((other) => other !== values)
-      throw error
-    }
-  }
+  const store = liveSettings()
+  const theme = resource(() => callApp('settings/theme'), { outdated: changesSettings })
+  const error = $derived(store.error ?? theme.error)
 
   let search = $state('')
   let selected = $state('system')
@@ -69,8 +44,8 @@
       onfilter={(text) => (search = text)}
     />
   </div>
-  {#if settings && theme.value}
-    {const current = $derived(settings)}
+  {#if store.value && theme.value}
+    {const current = $derived(store.value)}
     {const colors = $derived(theme.value)}
     <Tabs {tabs} bind:selected label={t('PREF_Window_Preferences')}>
       {#snippet children(id)}
@@ -86,7 +61,7 @@
                     {#if t(`${above}_TT`)}<p>{t(`${above}_TT`)}</p>{/if}
                   </div>
                 {/if}
-                <Setting {item} settings={current} {change} theme={colors} />
+                <Setting {item} settings={current} change={store.change} theme={colors} />
               {/each}
             </Section>
           {:else}

@@ -1,7 +1,10 @@
 use std::ops::BitOr;
 
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
 /// The kinds of resources. Each is one Rust type, so that a [`Pool`](super::Pool) can hold them by kind and name.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
 pub enum Kind {
     Texture,
     /// FLVER
@@ -16,6 +19,8 @@ pub enum Kind {
 
 impl Kind {
     pub(super) const COUNT: usize = 5;
+    pub const ALL: [Self; Self::COUNT] =
+        [Self::Texture, Self::Model, Self::Collision, Self::HavokNavmesh, Self::Navmesh];
 }
 
 /// What a pool can hold. The type also needs a loader: [`Loaders::with`](super::Loaders::with).
@@ -71,7 +76,7 @@ impl BitOr for Kinds {
 }
 
 /// What a resource keeps besides what is drawn. More serves whoever needs less.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, TS)]
 pub enum AccessLevel {
     /// Only what drawing needs, which is on the graphics card
     #[default]

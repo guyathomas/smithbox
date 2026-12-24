@@ -1,4 +1,5 @@
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 use sb_settings::ViewportSettings;
 use sb_viewport::Frustum;
@@ -23,6 +24,19 @@ pub enum PipelineError {
     Pipeline(#[from] gpu_core::PipelineError),
 }
 
+/// What the last frame took of the processor, for the numbers over the picture
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct FrameTimes {
+    /// To find out what is in view
+    pub cull: Duration,
+    /// To make draws of it
+    pub build: Duration,
+    /// All of it. C#: `CPURenderTime`.
+    pub total: Duration,
+    /// How many renderables of the scene were drawn. C#: `RenderObjectCount`.
+    pub visible: usize,
+}
+
 /// Draws the scene of one viewport, or of a preview, into a picture. The thread that draws the viewport owns it.
 ///
 /// See the [module](super) for the order of a frame.
@@ -44,6 +58,7 @@ pub struct ScenePipeline {
     picking: Option<Picking>,
     /// How many frames were moved by a part of a pixel
     jittered: u64,
+    times: FrameTimes,
 }
 
 impl ScenePipeline {
@@ -64,6 +79,7 @@ impl ScenePipeline {
             overlay_depth: None,
             picking: None,
             jittered: 0,
+            times: FrameTimes::default(),
             resources: resources.clone(),
             layout: layout.clone(),
         })
@@ -87,9 +103,14 @@ impl ScenePipeline {
         self.target.as_ref()
     }
 
+    pub fn times(&self) -> FrameTimes {
+        self.times
+    }
+
     /// Draws `scene` into `output`, which has the [format of pictures](crate::presenter::TARGET_FORMAT) and the size of the
     /// view. False without memory for it: `output` is then as it was.
     pub fn draw(&mut self, scene: &RenderScene, input: &FrameInput, output: &TextureView) -> bool {
+        let begun = Instant::now();
         let mut frame = Frame::new(input);
         if !self.resize(frame.size) {
             return false;
@@ -122,6 +143,13 @@ impl ScenePipeline {
         self.tone_map.draw(&mut encoder, &resources, &finished, output);
         self.draw_overlay(&mut encoder, &groups, output);
         resources.gpu.queue.submit([encoder.finish()]);
+        let (scene, overlay) = (self.scene_list.times(), self.overlay_list.times());
+        self.times = FrameTimes {
+            cull: scene.cull + overlay.cull,
+            build: scene.build + overlay.build,
+            total: begun.elapsed(),
+            visible: self.scene_list.draws(),
+        };
         true
     }
 

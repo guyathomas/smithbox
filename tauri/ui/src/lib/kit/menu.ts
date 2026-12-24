@@ -1,3 +1,4 @@
+import type { Snippet } from 'svelte'
 import type { IconName } from './icons'
 
 export interface MenuAction {
@@ -17,6 +18,11 @@ export interface MenuAction {
   items?: MenuItem[]
 }
 
-export type MenuItem = MenuAction | { heading: string } | '-'
+/** Fields between the entries. Tab goes into them and, after the last one, out of the menu. */
+export interface MenuFields {
+  fields: Snippet
+}
+
+export type MenuItem = MenuAction | MenuFields | { heading: string } | '-'
 
 export const isAction = (item: MenuItem): item is MenuAction => item !== '-' && 'label' in item

@@ -2,16 +2,15 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { ApiError } from '$lib/api'
-import { setTexts, startKit, type Colors } from '$lib/kit'
+import { fit, parse, setTexts, startKit, type Colors } from '$lib/kit'
 import { themes } from '$lib/kit/gallery/assets'
 import { startShell } from '$lib/shell'
 import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
 import type { McpStatus } from '../../../bindings/sb-servers/mcp_host'
 import type { Settings } from '../../../bindings/sb-settings/settings'
 import { CUSTOM, memoryLimits } from './memory'
-import { fit, parse } from './number'
 import Preferences from './Preferences.svelte'
-import { newSettings, texts } from './testing'
+import { newSettings, texts } from '$lib/settings/testing'
 
 type Preset = Settings['Viewport_Filter_Preset_2']
 

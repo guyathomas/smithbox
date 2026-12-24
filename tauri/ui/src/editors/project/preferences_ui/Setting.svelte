@@ -1,11 +1,20 @@
 <!-- One setting: its name, what changes it, and its explanation. -->
 <script lang="ts">
-  import { Button, Checkbox, ColorField, NumberField, Select, TextField, t, type Color } from '$lib/kit'
+  import {
+    Button,
+    Checkbox,
+    ColorField,
+    NumberField,
+    parse,
+    RangeField,
+    Select,
+    TextField,
+    t,
+    type Color,
+  } from '$lib/kit'
   import type { Settings, ThemeInfo } from '../../../bindings/sb-settings/settings'
   import type { Change, Item } from './definitions/define'
   import ListSetting from './ListSetting.svelte'
-  import { parse } from './number'
-  import NumberSetting from './NumberSetting.svelte'
   import PathSetting from './PathSetting.svelte'
   import { shell } from '$lib/shell'
   import { nameOf } from './store.svelte'
@@ -48,7 +57,7 @@
   {:else}
     <span class="name">{name}</span>
     {#if control?.kind === 'number'}
-      <NumberSetting
+      <RangeField
         value={control.get(settings)}
         range={control.range}
         label={name}
@@ -56,7 +65,7 @@
         onchange={(value) => save(control.set(value, settings))}
       >
         {#if item.reset}{@render reset(item.reset)}{/if}
-      </NumberSetting>
+      </RangeField>
     {:else if control?.kind === 'text'}
       <div class="short">
         <TextField value={control.get(settings)} label={name} oncommit={(text) => save(control.set(text, settings))} />

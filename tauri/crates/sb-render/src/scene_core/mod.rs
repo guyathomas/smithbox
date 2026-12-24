@@ -31,7 +31,7 @@ mod wireframe;
 use crate::gpu_core::ShaderFile;
 
 pub use changes::{scene_changes, ChangeQueue, ChangeSender, Load, Ran};
-pub use draw_list::{DrawList, Part};
+pub use draw_list::{DrawList, ListTimes, Part};
 pub use instance_data::InstanceData;
 pub(crate) use pending::Pending;
 pub use renderable::{DrawOrder, InstancePool, Instances, MeshDraw, MeshPipelines, Renderable, SelectableId};

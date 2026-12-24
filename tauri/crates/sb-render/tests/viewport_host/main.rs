@@ -1,5 +1,8 @@
 //! A viewport with an editor that has three boxes: what the user does there, step by step, and one that is opened as the program does it.
 
+mod panels;
+
+#[path = "../common/mod.rs"]
 mod common;
 
 use std::sync::Arc;
@@ -46,6 +49,7 @@ struct Options {
     has_target: bool,
     tool: bool,
     walks: bool,
+    selection: Option<Transform>,
 }
 
 impl ViewportOwner for Boxes {
@@ -71,6 +75,10 @@ impl ViewportOwner for Boxes {
         let place = self.boxes[1].look().world.translation();
         let place = Transform::new(place, Quaternion::IDENTITY, Vector3::ONE);
         self.options.has_target.then_some(GizmoTarget { what: 20, place, can_be_scaled: false })
+    }
+
+    fn selection(&mut self, _: &sb_settings::ViewportSettings) -> Option<Transform> {
+        self.options.selection
     }
 
     fn drag(&mut self, drag: &Drag<u32>) {
@@ -144,7 +152,7 @@ impl<'a> Bench<'a> {
 
     fn with(gpu: &'a TestGpu, options: Options, grids: Option<GridEditor>) -> Self {
         let host = host();
-        let what = ViewportOptions { editor: "map", game: ProjectType::ER, grids };
+        let what = ViewportOptions { editor: "map", game: ProjectType::ER, grids, lights: Default::default() };
         let (stage, queue) = Stage::new(&host, &card(gpu), what);
         let (owner, log) = boxes(&stage, options);
         let mut view = ViewportHost::new(&stage, queue, owner).unwrap();
@@ -394,7 +402,7 @@ fn the_editor_can_take_the_mouse_and_the_camera() {
 
     // Walking takes all of it, so the camera goes up instead of forward. It never comes to rest
     let host = host();
-    let what = ViewportOptions { editor: "map", game: ProjectType::ER, grids: None };
+    let what = ViewportOptions { editor: "map", game: ProjectType::ER, grids: None, lights: Default::default() };
     let (stage, queue) = Stage::new(&host, &card(&gpu), what);
     let (owner, log) = boxes(&stage, Options { walks: true, ..Default::default() });
     let mut view = ViewportHost::new(&stage, queue, owner).unwrap();
@@ -434,7 +442,12 @@ fn it_opens_and_draws_when_something_changes() {
     let host = host();
     let graphics = host.shared.get::<Graphics>();
     graphics.set(&host.shared, card(&gpu));
-    let what = ViewportOptions { editor: "map", game: ProjectType::ER, grids: Some(GridEditor::Map) };
+    let what = ViewportOptions {
+        editor: "map",
+        game: ProjectType::ER,
+        grids: Some(GridEditor::Map),
+        lights: Default::default(),
+    };
     let (id, stage) = open(&host, what, |stage| boxes(stage, Options::default()).0).unwrap();
     assert!(stage.viewport.id() == Some(id) && stage.viewport.is_open());
     assert!(host.shared.get::<ViewportHandles>().get(id).is_some());
@@ -492,7 +505,7 @@ fn a_lost_card_ends_the_viewport_and_another_is_opened() {
     let first = card(&gpu);
     graphics.set(&host.shared, first.clone());
     assert!(Arc::ptr_eq(&graphics.card(&host.shared).unwrap(), &first));
-    let what = ViewportOptions { editor: "map", game: ProjectType::ER, grids: None };
+    let what = ViewportOptions { editor: "map", game: ProjectType::ER, grids: None, lights: Default::default() };
     let (id, stage) = open(&host, what, |stage| boxes(stage, Options::default()).0).unwrap();
     let viewport = host.shared.get::<Viewports>().get(id).unwrap();
     let connection = viewport.connect(Arc::new(Pictures(Mutex::default(), Default::default())));

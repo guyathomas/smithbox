@@ -13,7 +13,7 @@ use super::load::Load;
 use super::manager::{ReadWork, Shared};
 use super::pool_state::{PoolInner, Start};
 use super::read::ToRead;
-use super::{AccessLevel, Container, Handle, LoadOptions, Names, Resource};
+use super::{AccessLevel, Container, Handle, Kind, LoadOptions, Names, Resource};
 
 /// A set of resources by name. What needs its own names has its own pool, such as each map that is looked at.
 ///
@@ -23,6 +23,17 @@ use super::{AccessLevel, Container, Handle, LoadOptions, Names, Resource};
 pub struct Pool {
     shared: Arc<Shared>,
     pub(super) inner: Arc<PoolInner>,
+}
+
+/// What [`Pool::entries`] says of a resource
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PoolEntry {
+    pub kind: Kind,
+    pub name: String,
+    /// `None` while it isn't loaded
+    pub access: Option<AccessLevel>,
+    /// How many [`Use`](super::Use)s there are
+    pub uses: usize,
 }
 
 /// A pool of one's own: [`Resources::new_pool`](super::Resources::new_pool). When this is dropped, what is in it is unloaded and its
@@ -61,6 +72,23 @@ impl Pool {
     pub fn handles<T: Resource>(&self) -> Vec<Handle<T>> {
         let slots = self.inner.slots(T::KIND).into_iter();
         slots.map(|slot| Handle::new(slot, &self.shared.deliveries)).collect()
+    }
+
+    /// All of every kind that are loaded or that someone has asked for, to look at
+    pub fn entries(&self) -> Vec<PoolEntry> {
+        let slots = Kind::ALL.into_iter().flat_map(|kind| self.inner.slots(kind));
+        slots
+            .map(|slot| {
+                let state = slot.state.lock();
+                let access = state.loaded.as_ref().map(|loaded| loaded.access);
+                PoolEntry { kind: slot.kind, name: slot.name.clone(), access, uses: state.uses }
+            })
+            .collect()
+    }
+
+    /// Unloads one resource, also when it is in use. Those who use it are told. C#: `Release(true)` of a handle.
+    pub fn unload(&self, kind: Kind, name: &str) {
+        self.shared.deliveries.push(Message::Discard(self.inner.clone(), kind, normalize(name)));
     }
 
     /// The names of those that someone has asked for and still has a [`Handle`] of, but that aren't loaded. After a load of models

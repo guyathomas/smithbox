@@ -16,6 +16,7 @@ pub mod scene_core;
 pub mod scene_pipeline;
 pub mod textures;
 pub mod viewport_host;
+pub mod viewport_ui;
 
 use sb_contract::Registry;
 /// For the crates that draw: they need the same version
@@ -23,4 +24,5 @@ pub use wgpu;
 
 pub fn register(r: &mut Registry) {
     r.module("sb-render/presenter", presenter::register);
+    r.module("sb-render/viewport_ui", viewport_ui::register);
 }

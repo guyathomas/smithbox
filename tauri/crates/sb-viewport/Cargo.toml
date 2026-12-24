@@ -13,7 +13,8 @@ sb-io.workspace = true
 sb-msb.workspace = true
 sb-settings.workspace = true
 indexmap.workspace = true
+serde.workspace = true
+ts-rs.workspace = true
 
 [dev-dependencies]
-serde.workspace = true
 serde_json.workspace = true

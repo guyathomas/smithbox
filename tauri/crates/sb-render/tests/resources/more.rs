@@ -137,3 +137,29 @@ fn loads_end_on_a_card_that_is_lost() {
     drop((tables, folder));
     _gpu.take_errors();
 }
+
+#[test]
+fn one_resource_can_be_unloaded_while_it_is_in_use() {
+    let Some(project) = open(ProjectType::ER) else { return };
+    let path = project.put_binder("a.chrbnd", &[("one.flver", "one"), ("two.flver", "two")]);
+    let one = project.pool().find::<Model>("one");
+    let (send, heard) = mpsc::channel();
+    let _listener = one.listen(AccessLevel::Drawing, move |change| {
+        send.send(matches!(change, Change::Loaded(_))).unwrap();
+    });
+    let _use = one.acquire();
+    finish(&project.pool().load_container(&path, &all()));
+    assert!(heard.recv_timeout(LONG).unwrap());
+    let entry = |name: &str| project.pool().entries().into_iter().find(|entry| entry.name == name).unwrap();
+    assert!(entry("one").access.is_some() && entry("one").kind == Kind::Model);
+    assert!(entry("one").uses == 1 && entry("two").uses == 0);
+
+    project.pool().unload(Kind::Collision, "one");
+    project.pool().unload(Kind::Model, "ONE");
+    assert!(!heard.recv_timeout(LONG).unwrap());
+    assert!(entry("one").access.is_none() && entry("one").uses == 1);
+    assert!(entry("two").access.is_some() && !project.pool().is_container_loaded(&path));
+    // The next load brings it back to the one who uses it
+    finish(&project.pool().load_container(&path, &all()));
+    assert!(heard.recv_timeout(LONG).unwrap());
+}

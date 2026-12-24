@@ -8,7 +8,7 @@ import { pages } from './definitions'
 import type { Item } from './definitions/define'
 import { themeColors } from './definitions/theme'
 import { filters } from './filters'
-import { newSettings, texts } from './testing'
+import { newSettings, texts } from '$lib/settings/testing'
 
 interface Theirs {
   title: string

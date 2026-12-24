@@ -311,6 +311,11 @@ impl PoolState {
         self.take_out(unused, |state| std::mem::take(&mut state.is_unused) && state.uses == 0)
     }
 
+    pub fn take_one(&mut self, kind: Kind, name: &str) -> Vec<(Arc<Slot>, Loaded)> {
+        let slot = self.slots[kind as usize].get(name).cloned();
+        self.take_out(slot.into_iter().collect(), |_| true)
+    }
+
     fn take_out(
         &mut self,
         slots: Vec<Arc<Slot>>,

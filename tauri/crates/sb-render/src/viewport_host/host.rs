@@ -1,8 +1,7 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use sb_contract::event::SettingsChanged;
-use sb_contract::Event;
+use sb_contract::event::ViewportChange;
 use sb_io::{Matrix4x4, Vector2};
 use sb_settings::{Keybinds, Settings};
 use sb_viewport::{
@@ -12,7 +11,10 @@ use sb_viewport::{
 use wgpu::{CommandEncoder, TextureView};
 
 use super::selection_box::SelectionBox;
-use super::{CameraOrder, Eye, GridTools, InputReader, SharedClock, Stage, Step, ToolFrame, ViewportOwner, Walk};
+use super::{
+    edit_settings, CameraOrder, DrawnFrame, Eye, GridTools, InputReader, SharedClock, Stage, Step, ToolFrame,
+    ViewportOwner, Walk,
+};
 use crate::gizmos_grids::{GizmoProxies, GridProxies};
 use crate::lighting::LightClusters;
 use crate::mesh_proxies::MeshOptions;
@@ -20,6 +22,7 @@ use crate::presenter::protocol::{Camera, InputEvent};
 use crate::presenter::{Change, Scene};
 use crate::scene_core::{ChangeQueue, RenderScene, RenderSet};
 use crate::scene_pipeline::{Features, PickFrom, PipelineError, ScenePipeline};
+use crate::viewport_ui::CameraState;
 
 /// How long a frame counts that comes after a pause, in seconds
 const FIRST_FRAME: f32 = 1.0 / 60.0;
@@ -130,10 +133,19 @@ impl<O: ViewportOwner> ViewportHost<O> {
     /// Does what commands have asked for
     fn follow_orders(&mut self) {
         for order in self.stage.viewport.take_orders() {
-            let mut camera =
-                CameraOrder { camera: &mut self.camera, settings: &self.settings.viewport, change: Default::default() };
+            let settings = self.settings.clone();
+            let mut camera = CameraOrder {
+                camera: &mut self.camera,
+                settings: &settings.viewport,
+                change: Default::default(),
+                edit: None,
+                selection: &mut || self.owner.selection(&settings.viewport),
+            };
             order(&mut camera);
-            let change = camera.change;
+            let CameraOrder { change, edit, .. } = camera;
+            if let Some(edit) = edit {
+                self.edit_settings(edit);
+            }
             if !change.is_empty() {
                 self.edit_settings(|settings| change.apply(&mut settings.viewport));
             }
@@ -142,15 +154,10 @@ impl<O: ViewportOwner> ViewportHost<O> {
 
     fn edit_settings(&mut self, edit: impl FnOnce(&mut Settings)) {
         let host = &self.stage.host;
-        let changed = host.shared.update(|settings: &mut Settings| {
-            let before = settings.clone();
-            edit(settings);
-            settings.changed_keys(&before)
-        });
+        let event = edit_settings(&host.shared, edit);
         self.settings = host.shared.get();
-        if !changed.is_empty() {
-            let keys = changed.into_iter().map(str::to_owned).collect();
-            host.emit(Event::SettingsChanged(SettingsChanged { keys }));
+        if let Some(event) = event {
+            host.emit(event);
         }
     }
 
@@ -380,7 +387,10 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
             change = Change::Moving;
         }
         self.moved = (change == Change::Moving).then_some(now);
-        self.stage.viewport.show_camera(&self.camera);
+        let before = self.stage.viewport.show_camera(&self.camera);
+        if CameraState::of(&before) != CameraState::of(&self.camera) {
+            self.stage.viewport.tell(&self.stage.host, ViewportChange::Camera);
+        }
         change
     }
 
@@ -412,6 +422,8 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         let scene = if self.is_loading { &self.empty } else { &self.scene };
         // Without memory for it the picture stays as it was, which the card has reported
         self.pipeline.draw(scene, &input, target);
+        let geometry = resources.geometry.footprint();
+        self.stage.viewport.show_drawn(DrawnFrame { times: self.pipeline.times(), geometry });
         if let Some(corners) = outline {
             let scale = [size[0] as f32 / width.max(1) as f32, size[1] as f32 / height.max(1) as f32];
             self.selection_box.draw(resources, encoder, target, size, corners, scale);
