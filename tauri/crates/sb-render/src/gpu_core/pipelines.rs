@@ -24,6 +24,10 @@ impl Constants {
         self
     }
 
+    pub fn iter(&self) -> impl Iterator<Item = (u16, f64)> + '_ {
+        self.0.iter().map(|(id, value)| (*id, f64::from_bits(*value)))
+    }
+
     /// Those the shader has
     fn of(&self, shader: &Shader) -> Vec<(String, f64)> {
         let used = self.0.iter().filter(|(id, _)| shader.overrides.contains(id));

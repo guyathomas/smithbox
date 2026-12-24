@@ -153,7 +153,7 @@ public sealed class RendererMaterialDefinitions : IFixtureGenerator
     }
 
     /// <summary>As the bank does it, which knows two games' unlit materials</summary>
-    private static MaterialDefinition FromMtd(MaterialBank bank, Material input)
+    public static MaterialDefinition FromMtd(MaterialBank bank, Material input)
     {
         const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
         var lookup = (IDictionary)typeof(MaterialBank).GetField("MTDLookup", flags).GetValue(bank);
@@ -161,14 +161,14 @@ public sealed class RendererMaterialDefinitions : IFixtureGenerator
         return (MaterialDefinition)typeof(MaterialBank).GetMethod("ResolveDefinition", flags).Invoke(bank, [input.Name]);
     }
 
-    private static MaterialShaderTable LoadTable(ProjectType game)
+    public static MaterialShaderTable LoadTable(ProjectType game)
     {
         var data = new MaterialData(new ProjectEntry { Descriptor = new ProjectDescriptor { ProjectType = game } });
         var load = typeof(MaterialData).GetMethod("LoadShaderTable", BindingFlags.NonPublic | BindingFlags.Instance);
         return ((Task<MaterialShaderTable>)load.Invoke(data, null)).Result;
     }
 
-    private static MaterialShaderTable LoadTable(List<(string Section, string Key, JsonNode Entry)> entries)
+    public static MaterialShaderTable LoadTable(List<(string Section, string Key, JsonNode Entry)> entries)
     {
         var table = new MaterialShaderTable();
         foreach (var (section, key, entry) in entries)
@@ -676,7 +676,7 @@ public sealed class Inputs
         return result;
     }
 
-    private static MTD.ParamType MtdType(object value) => value switch
+    public static MTD.ParamType MtdType(object value) => value switch
     {
         bool => MTD.ParamType.Bool,
         int => MTD.ParamType.Int,
