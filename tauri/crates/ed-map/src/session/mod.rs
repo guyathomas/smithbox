@@ -41,6 +41,7 @@ pub use commands::{map_items, views, MapItem, MapState, OpenMapInfo, ViewInfo};
 pub use edit::{MapEdit, NewValue};
 pub use entity::{Entity, EntityData, Node};
 pub use kinds::{EntityKind, FileKind};
+pub(crate) use loading::remove_dead;
 pub use loading::{load_map, load_maps, LoadOptions, LoadProgress, MapLoads};
 pub use navigate::navigate;
 pub use open_map::{NewEntity, OpenFile, OpenMap, Placed};
@@ -114,7 +115,7 @@ impl MapSession {
     }
 
     /// All maps in the order of the list of files.
-    fn in_file_order(&self, project: &Project) -> Result<Vec<&OpenMap>> {
+    pub(crate) fn in_file_order(&self, project: &Project) -> Result<Vec<&OpenMap>> {
         let files = maps(project.parts.get::<ProjectModel>()?);
         Ok(self.find_all(files.iter().map(|file| file.name.as_str())))
     }

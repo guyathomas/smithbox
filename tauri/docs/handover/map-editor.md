@@ -13,10 +13,11 @@ the design that all editors share is in `architecture.md`.
 | Fog properties with the fields of C# | `crates/sb-mapfiles/src/fvb.rs` | merged, #59 |
 | map-session | `crates/ed-map/src/session` | merged, #67. Open maps, views, selection, loading, saving, closing, lights |
 | map-entities | `crates/ed-map/src/entities` | merged, #67. Where objects are, what they are called, who refers to whom |
-| map-actions | `crates/ed-map/src/actions` | read against the C# by a second agent, see below. The steps that edit maps |
+| map-actions | `crates/ed-map/src/actions` | merged, #77. The steps that edit maps |
+| map-placement-rules | `crates/ed-map/src/placement_rules` | [its own page](../packages/map-placement-rules.md). Where maps and what is in them are put |
 
-A second agent checked each against the C#. Nothing has a window yet: commands and types are in
-`ui/src/bindings/ed-map/`. After map-actions, `packages.tsv` has the next ones: map-ds2-generators, map-placement-rules,
+A second agent checked each but the last against the C#. Nothing has a window yet: commands and types are in
+`ui/src/bindings/ed-map/`. `packages.tsv` has the next ones: map-ds2-generators,
 map-check-search, map-havok-banks, map-companion-banks, and then the pages, starting with map-shell-ui.
 
 ## map-actions
@@ -84,10 +85,10 @@ What is there:
 - `references_to` and `references_from` are exact. `References` is for showing, and finds by name alone like the panel in C#.
 - `transform_changes` of an object of Dark Souls II names columns of a param row. They go through the param's action, not `MapEdit::set`.
 
-**Links.** `map/load`, `map/select` and `map/idselect` work. `propsearch`, `sessionpreview` and `placebase` answer `Unsupported`.
+**Links.** `map/load`, `map/select`, `map/idselect` and `placebase` work. `propsearch` and `sessionpreview` answer `Unsupported`.
 
-**Placing maps in the world.** C# does it in its renderer. `MapSession::place` is the spot for it: it moves the root without an undo step and
-without marking the map unsaved. The tile offsets of Elden Ring and Nightreign belong to map-placement-rules.
+**Placing maps in the world.** `placement_rules::place_in_world` says where, when a map is loaded. `MapSession::place` moves the root without an
+undo step and without marking the map unsaved.
 
 ## Different from C# on purpose
 
