@@ -21,6 +21,7 @@ are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works i
 | renderer-shaders-flver-base, renderer-shaders-flver-surfaces | Written, compared with the C# picture by picture, not read by anyone else yet | `src/flver_shaders`, with a report in [renderer-shaders-flver.md](../formats/renderer-shaders-flver.md) |
 | renderer-mesh-proxies | Written, compared with the C#, not read by anyone else yet | `src/mesh_proxies`, with a report in [renderer-mesh-proxies.md](../formats/renderer-mesh-proxies.md) |
 | renderer-debug-primitives | Written, compared with the C#, not read by anyone else yet | `src/debug_primitives`, with a report in [renderer-debug-primitives.md](../formats/renderer-debug-primitives.md) |
+| renderer-gizmos-grids | Written, compared with the C#, not read by anyone else yet | `sb-viewport/src/gizmos` and `src/gizmos_grids.rs`, with a report in [renderer-gizmos-grids.md](../formats/renderer-gizmos-grids.md) |
 
 Nothing in the program shows a 3D view yet.
 
@@ -37,7 +38,8 @@ Nothing in the program shows a 3D view yet.
    "Fast enough" answers the first. "Many textures in one draw" must say right. If not, the card reads the wrong
    texture out of the table, and `TexturePools.wgsl` has to change before any material is written. Compare also how dragging feels in
    both programs, at a display scale of 100% and at another.
-2. **renderer-gizmos-grids**, the handles that move things and the grid, then the rest of §9.
+2. **renderer-viewport-host**, which puts the pieces together in a viewport, then renderer-viewport-ui with its menus and the grid tool, then the
+   rest of §9.
 
 ## Never tried
 
@@ -92,4 +94,5 @@ Nothing in the program shows a 3D view yet.
 - When the tables are full, a texture keeps the default one and nothing tells the user. Whoever loads should.
 - Each package was taken apart by two to four agents that hadn't written it, and that found 36, 32 and 16 faults, some of them grave.
   renderer-scene-core and renderer-resources had one other reader each, and renderer-scene-pipeline,
-  renderer-shaders-basic, renderer-flver-geometry, renderer-flver-materials, renderer-lighting, the two renderer-shaders-flver, renderer-mesh-proxies and renderer-debug-primitives none.
+  renderer-shaders-basic, renderer-flver-geometry, renderer-flver-materials, renderer-lighting, the two renderer-shaders-flver, renderer-mesh-proxies, renderer-debug-primitives and
+  renderer-gizmos-grids none.

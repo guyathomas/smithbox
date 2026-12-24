@@ -6,6 +6,7 @@ pub mod flver_geometry;
 pub mod flver_materials;
 pub mod flver_model;
 pub mod flver_shaders;
+pub mod gizmos_grids;
 pub mod gpu_core;
 pub mod lighting;
 pub mod mesh_proxies;
