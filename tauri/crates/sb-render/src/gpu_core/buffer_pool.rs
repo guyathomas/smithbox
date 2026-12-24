@@ -186,6 +186,12 @@ impl BufferPool {
         true
     }
 
+    /// Whether the next [`BufferPool::update`] has something to do
+    pub fn has_changes(&self) -> bool {
+        let state = self.state.lock();
+        state.larger.is_some() || !state.writes.is_empty()
+    }
+
     /// The buffer as of the last [`BufferPool::update`]. A later one can replace it, so ask in every frame.
     pub fn buffer(&self) -> wgpu::Buffer {
         self.state.lock().buffer.clone()
