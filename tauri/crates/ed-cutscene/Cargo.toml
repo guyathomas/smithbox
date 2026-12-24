@@ -1,0 +1,27 @@
+[package]
+name = "ed-cutscene"
+description = "The Cutscene Editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-edit.workspace = true
+sb-anim = { path = "../sb-anim" }
+sb-containers.workspace = true
+sb-io.workspace = true
+sb-maps.workspace = true
+sb-msb.workspace = true
+sb-resources.workspace = true
+sb-scripts.workspace = true
+indexmap.workspace = true
+fancy-regex.workspace = true
+serde.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

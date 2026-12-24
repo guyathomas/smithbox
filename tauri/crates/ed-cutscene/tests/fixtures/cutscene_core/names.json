@@ -1,0 +1,160 @@
+{
+  "Folders": [
+    {
+      "Path": "N:\\GR\\data\\cutscene\\s10_00_0020\\cut0010\\a0000.hkx",
+      "Folder": "cut0010",
+      "Replaced": "N:\\GR\\data\\cutscene\\s10_00_0020\\cut0077\\a0000.hkx"
+    },
+    {
+      "Path": "x/CUT0020/hkx/A.B.HKT",
+      "Folder": "cut0020",
+      "Replaced": "x/CUT0020/hkx/A.B.HKT"
+    },
+    {
+      "Path": "cut0010",
+      "Folder": null,
+      "Replaced": "cut0010"
+    },
+    {
+      "Path": "a.hkx",
+      "Folder": null,
+      "Replaced": "a.hkx"
+    },
+    {
+      "Path": "",
+      "Folder": null,
+      "Replaced": ""
+    },
+    {
+      "Path": "a\\cut\\b",
+      "Folder": "cut",
+      "Replaced": "a\\cut\\b"
+    },
+    {
+      "Path": "cut1\\cut2\\c",
+      "Folder": "cut2",
+      "Replaced": "cut1\\cut2\\c"
+    },
+    {
+      "Path": "\\\\cut0010\\\\x",
+      "Folder": "cut0010",
+      "Replaced": "\\\\cut0077\\\\x"
+    },
+    {
+      "Path": "cut0010/.hkx",
+      "Folder": "cut0010",
+      "Replaced": "cut0010/.hkx"
+    }
+  ],
+  "Cuts": [
+    {
+      "Name": "cut0010",
+      "Number": 10
+    },
+    {
+      "Name": "CUT0010",
+      "Number": 10
+    },
+    {
+      "Name": "cut001",
+      "Number": null
+    },
+    {
+      "Name": "cut00100",
+      "Number": null
+    },
+    {
+      "Name": "cut9999",
+      "Number": 9999
+    },
+    {
+      "Name": "xcut0010",
+      "Number": null
+    },
+    {
+      "Name": "cut0010 ",
+      "Number": null
+    },
+    {
+      "Name": "cutabcd",
+      "Number": null
+    }
+  ],
+  "Actors": [
+    {
+      "Name": "c2130_0000",
+      "Parts": [
+        "c2130_0000",
+        "c2130_9000"
+      ]
+    },
+    {
+      "Name": "c0000_0001",
+      "Parts": [
+        "c0000_0001"
+      ]
+    },
+    {
+      "Name": "c2130",
+      "Parts": [
+        "c2130"
+      ]
+    },
+    {
+      "Name": "c2130_0000_2",
+      "Parts": [
+        "c2130_0000_2"
+      ]
+    },
+    {
+      "Name": "C2130_0000",
+      "Parts": [
+        "C2130_0000"
+      ]
+    },
+    {
+      "Name": "o1234_0000",
+      "Parts": [
+        "o1234_0000"
+      ]
+    },
+    {
+      "Name": "",
+      "Parts": [
+        ""
+      ]
+    },
+    {
+      "Name": "c2130_00",
+      "Parts": [
+        "c2130_00"
+      ]
+    }
+  ],
+  "Names": [
+    {
+      "Name": "s10_00_0010",
+      "IsMatch": true
+    },
+    {
+      "Name": "S10_00_0010",
+      "IsMatch": true
+    },
+    {
+      "Name": "s1_00_0010",
+      "IsMatch": false
+    },
+    {
+      "Name": "s10_00_00100",
+      "IsMatch": false
+    },
+    {
+      "Name": "s10_00_0010x",
+      "IsMatch": false
+    },
+    {
+      "Name": "",
+      "IsMatch": false
+    }
+  ]
+}
