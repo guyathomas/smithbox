@@ -31,6 +31,11 @@ pub fn to_string<T: Serialize + ?Sized>(value: &T, encoder: Encoder) -> Result<S
     Ok(if NEWLINE == "\n" { text } else { text.replace('\n', NEWLINE) })
 }
 
+/// The same without `WriteIndented`: all on one line.
+pub fn to_line<T: Serialize + ?Sized>(value: &T, encoder: Encoder) -> Result<String> {
+    write(value, DotNet { layout: CompactFormatter, encoder })
+}
+
 /// Reads what [`to_string`] or the C# program wrote. A BOM is skipped.
 pub fn from_str<T: DeserializeOwned>(text: &str) -> Result<T> {
     Ok(serde_json::from_str(without_bom(text))?)

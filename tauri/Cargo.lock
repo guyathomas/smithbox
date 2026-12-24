@@ -1175,6 +1175,9 @@ dependencies = [
 name = "ed-fx"
 version = "3.0.0"
 dependencies = [
+ "chrono",
+ "ed-param",
+ "ed-tae",
  "flate2",
  "indexmap",
  "parking_lot",
@@ -1183,14 +1186,19 @@ dependencies = [
  "sb-contract",
  "sb-core",
  "sb-edit",
+ "sb-fields",
  "sb-fx",
  "sb-fxmodel",
  "sb-io",
+ "sb-maps",
+ "sb-params",
  "sb-project",
+ "sb-scripts",
  "sb-settings",
  "serde",
  "serde_json",
  "tracing",
+ "ts-rs",
 ]
 
 [[package]]

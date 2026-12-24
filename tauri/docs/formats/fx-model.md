@@ -35,9 +35,9 @@ sb-fxmodel (module fx_model). C#: `src/Smithbox.Program/Editors/FX Editor/`.
 ### Not ported
 
 - **Item:** `Adapt(object)`, `Source` and the caches of adapters. **Reason:** An item is found by its id.
-- **Item:** The rest of FxStateOps, FxNodeOps and FxSlotOps (what a new condition or an operand of another type starts with, fitting state maps to an effect they are pasted into, checks, labels). **Reason:** They belong to the edits and to the windows, and need nothing from here but `fxr()`, `edit_action` and `edit_exit`.
-- **Item:** The undo stack and the mark that a file is changed. **Reason:** They belong to the edits package. Everything that changes an effect gives what undoes it.
-- **Item:** The rest of Framework/FxUsage.cs (the scan of all effects, who plays an effect, examples of actions), and Framework/FxCompare.cs, which compares the raw words of two FXR3 files. **Reason:** They belong to the edits and to the windows.
+- **Item:** The rest of FxStateOps, FxNodeOps and FxSlotOps (what a new condition or an operand of another type starts with, fitting state maps to an effect they are pasted into, checks, labels). **Reason:** They are in `ed-fx`, module `edits`.
+- **Item:** The undo stack and the mark that a file is changed. **Reason:** They are in `ed-fx`. Everything that changes an effect gives what undoes it.
+- **Item:** The rest of Framework/FxUsage.cs (the scan of all effects, who plays an effect, examples of actions), and Framework/FxCompare.cs, which compares the raw words of two FXR3 files. **Reason:** The scan and the examples are in `ed-fx`, module `edits`, and `diff` compares the raw words too.
 - **Item:** Resources of FXR3 with their texture types. **Reason:** `sb_fx::Fxr::resources` has them. `usage::resources` gives the names for every format.
 
 ### C# bugs

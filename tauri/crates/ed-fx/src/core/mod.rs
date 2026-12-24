@@ -134,7 +134,7 @@ impl FxBank {
     }
 
     /// For what needs the effects.
-    fn check_indexed(&self) -> Result<()> {
+    pub(crate) fn check_indexed(&self) -> Result<()> {
         match &self.index {
             IndexState::Done => Ok(()),
             IndexState::Unread => Err(AppError::not_loaded((self.text)("FX_Data_Not_Indexed", &[]))),

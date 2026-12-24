@@ -3,6 +3,7 @@
 use super::entry::LoadState;
 use super::saving::{save, unsaved, unsaved_entries};
 use super::{EffectSource, FxBank, GameFormat, EDITOR};
+use crate::edits::after_save;
 use sb_contract::{
     AppError, Availability, Descriptor, DocId, Editor, Project, Result, SaveReport, SaveScope, Shared, TaskContext,
     UnsavedFile,
@@ -193,7 +194,9 @@ impl Editor for FxEditor {
 
     /// Only the views know what `Current` is, so everything is saved for now.
     fn save(&self, cx: &TaskContext, _scope: SaveScope) -> Result<SaveReport> {
-        save(cx, |project| Ok(unsaved_entries(project)))
+        let report = save(cx, |project| Ok(unsaved_entries(project)))?;
+        after_save(cx)?;
+        Ok(report)
     }
 
     fn mark_unsaved(&self, project: &mut Project) {

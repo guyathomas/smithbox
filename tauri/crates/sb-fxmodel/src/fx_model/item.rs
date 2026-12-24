@@ -21,6 +21,11 @@ impl ItemIds {
         ItemId(self.last.fetch_add(1, Ordering::Relaxed) + 1)
     }
 
+    /// Whether these are of the same effect or a clone of it, so that an id means the same item in both.
+    pub fn are_of_same(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.last, &other.last)
+    }
+
     fn many(&mut self, count: usize) -> Vec<ItemId> {
         (0..count).map(|_| self.fresh()).collect()
     }

@@ -88,6 +88,9 @@ impl World {
         let mut registry = Registry::default();
         sb_edit::register(&mut registry);
         ed_fx::register(&mut registry);
+        // For what uses effects
+        registry.module("ed-param/bank", ed_param::bank::register);
+        registry.module("ed-tae/data", ed_tae::tae_data::register);
         // As the package of the effect list will have it. Progress is sent only 50 ms after the task's start
         registry.module("ed-fx/test", |r| {
             r.task("test/index", |cx, (): ()| {

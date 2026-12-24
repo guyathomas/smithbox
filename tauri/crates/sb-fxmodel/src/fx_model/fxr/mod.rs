@@ -74,6 +74,20 @@ impl FxrEffect {
         self.game
     }
 
+    /// The ids of the actions of a node or config, in their order.
+    pub fn action_ids(&self, owner: ItemId) -> Option<&[ItemId]> {
+        self.find_actions(owner).map(|(_, ids)| ids.as_slice())
+    }
+
+    pub fn state_ids(&self) -> impl ExactSizeIterator<Item = ItemId> + '_ {
+        self.states.iter().map(|state| state.id)
+    }
+
+    /// Where its new items get their ids from.
+    pub fn item_ids(&self) -> &ItemIds {
+        &self.ids
+    }
+
     /// The ids of the root and all below it.
     pub fn node_ids(&self) -> &NodeIds {
         &self.nodes
