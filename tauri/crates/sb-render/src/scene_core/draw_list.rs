@@ -1,5 +1,6 @@
 use std::ops::Range;
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 use wgpu::util::DrawIndexedIndirectArgs;
 use wgpu::{BufferUsages, IndexFormat, RenderPass, RenderPipeline};
@@ -25,6 +26,16 @@ pub struct DrawList {
     buffer: Option<wgpu::Buffer>,
     /// Whether they were written to it, which is only done if a batch is long enough
     is_uploaded: bool,
+    times: ListTimes,
+}
+
+/// How long it took to fill a [`DrawList`]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct ListTimes {
+    /// To find out what is in view. C#: `OctreeCullTime`.
+    pub cull: Duration,
+    /// To make draws of it. C#: `CPUDrawTime`.
+    pub build: Duration,
 }
 
 /// A part of the draws. Between two of them a pass has to end, so that what was drawn can be copied and read.
@@ -48,6 +59,7 @@ impl DrawList {
             batches: Batches::default(),
             buffer: None,
             is_uploaded: false,
+            times: ListTimes::default(),
         }
     }
 
@@ -63,6 +75,10 @@ impl DrawList {
     /// How many renderables it draws
     pub fn draws(&self) -> usize {
         self.batches.arguments.len()
+    }
+
+    pub fn times(&self) -> ListTimes {
+        self.times
     }
 
     /// Between batches the pipeline or the buffers change
@@ -127,11 +143,13 @@ impl DrawList {
     pub(super) fn clear(&mut self) -> &mut Queue {
         self.queue.draws.clear();
         self.queue.can_glow = false;
+        self.queue.begun = Some(Instant::now());
         &mut self.queue
     }
 
     /// Gathers what is in the queue in batches. What has no pipeline is left out.
     pub(super) fn build(&mut self, entries: &[Option<Entry>], pick: impl Fn(&Entry) -> Option<Draw<'_>>) {
+        let queued = Instant::now();
         let draw = |slot: u32| {
             let entry = entries[slot as usize].as_ref()?;
             let (pipeline, mesh) = pick(entry)?;
@@ -139,6 +157,8 @@ impl DrawList {
         };
         self.batches.fill(&mut self.queue.draws, draw, are_alike, State::new);
         self.is_uploaded = self.batches.batches.iter().any(|batch| batch.draws.len() > MAX_DIRECT) && self.upload();
+        let cull = self.queue.begun.map_or(Duration::ZERO, |begun| queued - begun);
+        self.times = ListTimes { cull, build: queued.elapsed() };
     }
 
     /// False without memory for it. All draws are then recorded one by one.
@@ -166,6 +186,8 @@ impl DrawList {
 pub(super) struct Queue {
     pub draws: Vec<(RenderKey, u32)>,
     pub can_glow: bool,
+    /// When it was emptied
+    pub begun: Option<Instant>,
 }
 
 /// A mesh and what it is drawn with

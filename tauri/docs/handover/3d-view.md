@@ -23,6 +23,7 @@ are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works i
 | renderer-debug-primitives | Written, compared with the C#, not read by anyone else yet | `src/debug_primitives`, with a report in [renderer-debug-primitives.md](../formats/renderer-debug-primitives.md) |
 | renderer-gizmos-grids | Written, compared with the C#, not read by anyone else yet | `sb-viewport/src/gizmos` and `src/gizmos_grids.rs`, with a report in [renderer-gizmos-grids.md](../formats/renderer-gizmos-grids.md) |
 | renderer-viewport-host | Written, tested with a software graphics card, not read by anyone else yet | `src/viewport_host`, with a report in [renderer-viewport-host.md](../formats/renderer-viewport-host.md) |
+| renderer-viewport-ui | Written, tested with a software graphics card and in Chromium, not read by anyone else yet | `src/viewport_ui` and `ui/src/lib/viewport/panels`, with a report in [renderer-viewport-ui.md](../formats/renderer-viewport-ui.md) |
 
 Nothing in the program shows a 3D view yet.
 
@@ -39,7 +40,7 @@ Nothing in the program shows a 3D view yet.
    "Fast enough" answers the first. "Many textures in one draw" must say right. If not, the card reads the wrong
    texture out of the table, and `TexturePools.wgsl` has to change before any material is written. Compare also how dragging feels in
    both programs, at a display scale of 100% and at another.
-2. **renderer-viewport-ui**, the menus, the camera panel, the handles' menu and the grid tool around a viewport, then the rest of §9.
+2. The rest of §9 of the map. The first editor with a viewport can be written now.
 
 ## Never tried
 
@@ -95,4 +96,4 @@ Nothing in the program shows a 3D view yet.
 - Each package was taken apart by two to four agents that hadn't written it, and that found 36, 32 and 16 faults, some of them grave.
   renderer-scene-core and renderer-resources had one other reader each, and renderer-scene-pipeline,
   renderer-shaders-basic, renderer-flver-geometry, renderer-flver-materials, renderer-lighting, the two renderer-shaders-flver, renderer-mesh-proxies, renderer-debug-primitives,
-  renderer-gizmos-grids and renderer-viewport-host none.
+  renderer-gizmos-grids, renderer-viewport-host and renderer-viewport-ui none.

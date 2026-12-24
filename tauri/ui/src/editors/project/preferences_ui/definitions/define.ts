@@ -4,7 +4,7 @@
  */
 import type { Component } from 'svelte'
 import type { ProjectId } from '$lib/api'
-import type { Color } from '$lib/kit'
+import type { Color, Range } from '$lib/kit'
 import type { Settings, ThemeInfo, Vector3 } from '../../../../bindings/sb-settings/settings'
 
 export type Change = Partial<Settings>
@@ -20,15 +20,6 @@ export interface Choice {
   text: string
   /** The key of an explanation. */
   tip?: string
-}
-
-export interface Range {
-  min?: number
-  max?: number
-  /** What one step of the grip or an arrow key adds. */
-  step?: number
-  /** How many values there are between two whole numbers. 1: only whole numbers. */
-  perUnit?: number
 }
 
 export interface PathPicker {

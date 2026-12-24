@@ -6,7 +6,7 @@ import { startShell } from '$lib/shell'
 import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
 import type { BindingInfo, KeybindInfo } from '../../../bindings/sb-settings/settings'
 import Shortcuts from './Shortcuts.svelte'
-import { texts } from './testing'
+import { texts } from '$lib/settings/testing'
 
 const binding = (code: string | null, text: string, more: Partial<BindingInfo> = {}): BindingInfo => ({
   key: 1,

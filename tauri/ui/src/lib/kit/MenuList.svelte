@@ -26,15 +26,14 @@
   let timer: ReturnType<typeof setTimeout> | undefined
 
   const entries = () => [...box.querySelectorAll<HTMLElement>(':scope > [data-entry]')]
+  const fields = () => [
+    ...box.querySelectorAll<HTMLElement>(':scope > .fields :is(input, button, textarea, [tabindex="0"])'),
+  ]
   const spaced = $derived(items.some((item) => isAction(item) && (item.icon || item.checked !== undefined)))
 
   onMount(() => {
     // After the popup is shown; before, nothing in it can have the focus
-    void tick().then(() =>
-      entries()
-        .at(begin === 'first' ? 0 : -1)
-        ?.focus(),
-    )
+    void tick().then(() => (entries().at(begin === 'first' ? 0 : -1) ?? fields()[0])?.focus())
     return () => clearTimeout(timer)
   })
 
@@ -54,7 +53,8 @@
   }
 
   function hover(item: MenuItem, index: number, element: HTMLElement) {
-    element.focus({ preventScroll: true })
+    // What is written in a field stays there
+    if (isAction(item)) element.focus({ preventScroll: true })
     clearTimeout(timer)
     timer = setTimeout(() => {
       if (isAction(item) && item.items && !item.disabled) open(index, element)
@@ -65,8 +65,15 @@
   function key(event: KeyboardEvent) {
     const all = entries()
     const at = all.indexOf(document.activeElement as HTMLElement)
-    // From a menu inside this one, which has handled it
-    if (at < 0) return
+    if (at < 0) {
+      const inside = fields()
+      const end = event.shiftKey ? inside[0] : inside.at(-1)
+      // Else from a field, or from a menu inside this one, which has handled it
+      if (event.key !== 'Tab' || document.activeElement !== end) return
+      event.preventDefault()
+      event.stopPropagation()
+      return onclose()
+    }
     const element = all[at]!
     const index = Number(element.dataset.entry)
     const item = items[index] as MenuAction
@@ -95,9 +102,12 @@
       case ' ':
         void run(item, index, element)
         break
-      case 'Tab':
-        onclose()
+      case 'Tab': {
+        const inside = fields()
+        if (!inside.length) onclose()
+        else inside.at(event.shiftKey ? -1 : 0)!.focus()
         break
+      }
       default: {
         if (event.key.length !== 1 || event.ctrlKey || event.altKey || event.metaKey) return
         const letter = event.key.toLowerCase()
@@ -117,6 +127,10 @@
   {#each items as item, index (index)}
     {#if item === '-'}
       <div class="line" role="separator"></div>
+    {:else if 'fields' in item}
+      <div class="fields" role="group" onpointerenter={(event) => hover(item, index, event.currentTarget)}>
+        {@render item.fields()}
+      </div>
     {:else if !isAction(item)}
       <div class="heading">{item.heading}</div>
     {:else}
@@ -149,21 +163,22 @@
   {/each}
   {#if opened !== undefined}
     {const inner = $derived(items[opened])}
-    {#if inner && isAction(inner) && inner.items}
-      <Popup bind:open={() => true, () => (opened = undefined)} anchor={openedAt} side="right">
-        <MenuList
-          items={inner.items}
-          label={inner.label}
-          {onclose}
-          onside={(direction) => {
-            if (direction === 1) return onside?.(1)
-            const back = openedAt
-            opened = undefined
-            back?.focus()
-          }}
-        />
-      </Popup>
-    {/if}
+    <!-- Each entry's menu is a new one, with nothing open in it -->
+    {#key opened}{#if inner && isAction(inner) && inner.items}
+        <Popup bind:open={() => true, () => (opened = undefined)} anchor={openedAt} side="right">
+          <MenuList
+            items={inner.items}
+            label={inner.label}
+            {onclose}
+            onside={(direction) => {
+              if (direction === 1) return onside?.(1)
+              const back = openedAt
+              opened = undefined
+              back?.focus()
+            }}
+          />
+        </Popup>
+      {/if}{/key}
   {/if}
 </div>
 
@@ -177,6 +192,13 @@
     height: 1px;
     margin: 0.2rem 0;
     background: var(--kit-line);
+  }
+
+  .fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.35rem 0.7rem;
   }
 
   .heading {

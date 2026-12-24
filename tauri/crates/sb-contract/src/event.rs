@@ -18,6 +18,7 @@ pub enum Event {
     ProjectsChanged(ProjectsChanged),
     Log(LogLine),
     SettingsChanged(SettingsChanged),
+    ViewportChanged(ViewportChanged),
     LocaleChanged,
     /// The user wants to close the program. The page asks about what is unsaved and then calls `app/exit`.
     CloseRequested,
@@ -84,6 +85,24 @@ pub enum ViewChange {
     Filter,
     /// Steps left its history or came back without an edit, such as when a file was closed.
     History,
+}
+
+/// Something that the page shows beside or over the picture of a 3D viewport.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct ViewportChanged {
+    pub viewport: u32,
+    pub change: ViewportChange,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+pub enum ViewportChange {
+    /// What can be set of its camera. Not where that is.
+    Camera,
+    /// Which grid its editor works with, and whether that is being moved.
+    Grids,
+    /// The progress of what is being loaded.
+    Loads,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]

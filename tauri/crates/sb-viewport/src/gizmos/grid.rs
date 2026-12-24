@@ -2,6 +2,8 @@ use std::f32::consts::PI;
 
 use sb_io::{Matrix4x4, Vector3};
 use sb_settings::{GizmosMode, Settings, ViewportGridSet, ViewportGridSettings};
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
 
 use super::Drag;
 use crate::math_camera::{quaternion_to_euler, Transform};
@@ -45,7 +47,7 @@ impl GridEditor {
 }
 
 /// C#: `ViewportGridType`
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
 pub enum GridKind {
     #[default]
     Primary,

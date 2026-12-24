@@ -29,19 +29,21 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use parking_lot::Mutex;
-use sb_contract::{AppError, Event, EventSink, Host, ProjectType};
+use sb_contract::event::{SettingsChanged, ViewportChange};
+use sb_contract::{AppError, Event, EventSink, Host, ProjectType, Shared};
 use sb_resources::material_definitions::MaterialClock;
 use sb_settings::Settings;
 use sb_viewport::{GridEditor, GridTool, ViewportCamera, ViewportRect};
 
 pub use card::{Card, CardError, Graphics};
-pub use handle::{CameraOrder, ViewportHandle};
+pub use handle::{CameraOrder, DrawnFrame, SettingsEdit, ViewportHandle};
 pub use host::ViewportHost;
 pub use input::{InputReader, Step};
 pub use owner::{Eye, Hit, Surroundings, ToolFrame, ViewportOwner, Walk};
 
 use crate::mesh_proxies::MeshScene;
 use crate::presenter::{OpenError, ViewportId, Viewports};
+use crate::resources::Resources;
 use crate::scene_core::{scene_changes, ChangeQueue, ChangeSender, RenderSet};
 use crate::scene_pipeline::PipelineError;
 
@@ -52,6 +54,17 @@ pub struct ViewportOptions {
     pub game: ProjectType,
     /// Whose grids it shows, if any
     pub grids: Option<GridEditor>,
+    pub lights: LightOptions,
+}
+
+/// What of the lighting of Game mode an editor's viewport has, and so what its menu offers. What lights the scene is in
+/// [`Surroundings`]. C#: `UseIrradianceVolumes` and `UseMapLighting` of `SceneRenderPipeline`.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct LightOptions {
+    /// Irradiance volumes
+    pub volumes: bool,
+    /// The lighting of a map's GPARAMs
+    pub map: bool,
 }
 
 /// Where an editor puts what its viewport shows
@@ -80,10 +93,22 @@ impl Stage {
             options,
             scene: meshes(RenderSet::Scene),
             overlay: meshes(RenderSet::Overlay),
-            viewport: ViewportHandle::new(&host.shared.get::<Viewports>(), camera),
+            viewport: ViewportHandle::new(&host.shared.get::<Viewports>(), options, camera),
             changes,
         };
         (stage, queue)
+    }
+
+    /// Lets the page show what these load below the picture, and list them in the resource monitor. An editor does it once,
+    /// with the resources that its viewport draws from.
+    pub fn show_resources(&self, resources: &Arc<Resources>) {
+        self.viewport.show_resources(resources);
+        let (host, viewport) = (Arc::downgrade(&self.host), self.viewport.downgrade());
+        resources.on_progress(move |_| {
+            if let Some((host, viewport)) = host.upgrade().zip(viewport.upgrade()) {
+                viewport.tell(&host, ViewportChange::Loads);
+            }
+        });
     }
 }
 
@@ -115,6 +140,12 @@ pub struct ViewportHandles {
 impl ViewportHandles {
     pub fn get(&self, id: ViewportId) -> Option<ViewportHandle> {
         self.open.lock().get(&id).cloned()
+    }
+
+    /// Those of the editors with the same grids
+    pub fn with_grids(&self, editor: GridEditor) -> Vec<ViewportId> {
+        let open = self.open.lock();
+        open.iter().filter(|(_, handle)| handle.options().grids == Some(editor)).map(|(id, _)| *id).collect()
     }
 
     fn remove(&self, id: ViewportId) {
@@ -164,6 +195,17 @@ pub fn open<O: ViewportOwner>(
         host.subscribe(Arc::new(SettingsWatch(Arc::downgrade(&viewports))));
     }
     Ok((viewport.id, stage))
+}
+
+/// Changes the settings. The event is for whoever shows them; there is none if nothing is different.
+pub(crate) fn edit_settings(shared: &Shared, edit: impl FnOnce(&mut Settings)) -> Option<Event> {
+    let changed = shared.update(|settings: &mut Settings| {
+        let before = settings.clone();
+        edit(settings);
+        settings.changed_keys(&before)
+    });
+    let keys: Vec<_> = changed.into_iter().map(str::to_owned).collect();
+    (!keys.is_empty()).then_some(Event::SettingsChanged(SettingsChanged { keys }))
 }
 
 /// The end of a viewport that was closed or whose graphics card is lost. It doesn't wait for its threads, so it can be called

@@ -1,7 +1,9 @@
 use sb_io::Vector3;
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
 
 /// How the camera projects. C#: `ViewMode`.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
 pub enum ViewMode {
     #[default]
     Perspective,
@@ -32,7 +34,7 @@ impl ViewMode {
 }
 
 /// A view along an axis of the world. C#: `ViewportPresetView`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
 pub enum PresetView {
     Top,
     Bottom,
@@ -71,7 +73,7 @@ impl PresetView {
 }
 
 /// The usual oblique projections. C#: `ViewportCamera.ObliquePreset`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
 pub enum ObliquePreset {
     /// Depth is drawn half as long.
     Cabinet,

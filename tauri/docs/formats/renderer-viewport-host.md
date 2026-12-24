@@ -56,7 +56,8 @@ both.
 
 ## Left to others
 
-- The menus, the panels, the compass and the text over the picture: renderer-viewport-ui.
+- The menus, the panels and the text over the picture: [renderer-viewport-ui](renderer-viewport-ui.md). The compass:
+  maptools-visibility-overlays.
 - Drawing at another size than the canvas, and without a page (`CaptureSize`, `OffscreenCapture`, `Snapshot`): renderer-preview-capture.
 - Effects that need several pictures to settle, such as temporal anti-aliasing: the package that adds one has to keep the viewport going
   until it has, or the last picture is the first one.

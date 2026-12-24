@@ -102,7 +102,7 @@ export type ErrorCode = "Invalid" | "NotFound" | "NotLoaded" | "Refused" | "Held
 /**
  * Tells the page, the viewport and the servers that something changed. Events are small: whoever needs more asks.
  */
-export type Event = { "kind": "doc-changed" } & DocChanged | { "kind": "view-changed" } & ViewChanged | { "kind": "files-changed" } & FilesChanged | { "kind": "task" } & TaskInfo | { "kind": "navigate" } & Navigate | { "kind": "projects-changed" } & ProjectsChanged | { "kind": "log" } & LogLine | { "kind": "settings-changed" } & SettingsChanged | { "kind": "locale-changed" } | { "kind": "close-requested" };
+export type Event = { "kind": "doc-changed" } & DocChanged | { "kind": "view-changed" } & ViewChanged | { "kind": "files-changed" } & FilesChanged | { "kind": "task" } & TaskInfo | { "kind": "navigate" } & Navigate | { "kind": "projects-changed" } & ProjectsChanged | { "kind": "log" } & LogLine | { "kind": "settings-changed" } & SettingsChanged | { "kind": "viewport-changed" } & ViewportChanged | { "kind": "locale-changed" } | { "kind": "close-requested" };
 
 export type FailedFile = { name: string, error: AppError, };
 
@@ -402,6 +402,13 @@ export type VanillaStatus = "None" | "NoVanilla" | "Unchanged" | "Modified" | "A
 export type ViewChange = "Opened" | "Closed" | "Active" | "Selection" | "Filter" | "History";
 
 export type ViewChanged = { project: ProjectId, editor: string, view: number, change: ViewChange, };
+
+export type ViewportChange = "Camera" | "Grids" | "Loads";
+
+/**
+ * Something that the page shows beside or over the picture of a 3D viewport.
+ */
+export type ViewportChanged = { viewport: number, change: ViewportChange, };
 
 /**
  * How a value is shown and edited.

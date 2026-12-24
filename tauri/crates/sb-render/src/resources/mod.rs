@@ -56,7 +56,7 @@ pub use load::Load;
 pub use loaders::{Compendium, LoadContext, Loaders, Source};
 pub use manager::Resources;
 pub use options::{LoadOptions, LoadSettings, MissingTextures, Names};
-pub use pool::{OwnedPool, Pool};
+pub use pool::{OwnedPool, Pool, PoolEntry};
 pub use progress::{Category, CategoryState, Progress, Session};
 pub use slot::{Listener, Use};
 pub use texture_source::ReadTextureError;

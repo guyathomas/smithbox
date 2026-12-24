@@ -6,7 +6,7 @@ use std::time::Instant;
 use sb_contract::ProjectType;
 use sb_io::{Vector2, Vector3};
 use sb_settings::ViewportSettings;
-use sb_viewport::{CameraView, Drag, GizmoTarget, Input, ObjectKind, Ray, SelectMode, ViewportCamera};
+use sb_viewport::{CameraView, Drag, GizmoTarget, Input, ObjectKind, Ray, SelectMode, Transform, ViewportCamera};
 
 use super::Stage;
 use crate::presenter::Change;
@@ -53,6 +53,12 @@ pub trait ViewportOwner: Send + 'static {
     /// Where the handles are: at what a tool has picked, or at the selection, with
     /// [`selection_place`](sb_viewport::selection_place). A grid that is being moved goes before both.
     fn target(&mut self, _settings: &ViewportSettings) -> Option<GizmoTarget<Self::Target>> {
+        None
+    }
+
+    /// The place of the selection alone, turned as its first object: [`selection_place`](sb_viewport::selection_place) with
+    /// `GizmosSpace::Local`. A grid can be put there. `None` when nothing is selected.
+    fn selection(&mut self, _settings: &ViewportSettings) -> Option<Transform> {
         None
     }
 

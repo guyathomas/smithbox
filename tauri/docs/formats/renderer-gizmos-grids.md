@@ -34,11 +34,10 @@ has picked. In every frame, after `input.advance` and the camera:
 
 Grids are saved with the settings. `GridTool` isn't saved, and there is one for each editor.
 
-## Left to renderer-viewport-ui
+## In renderer-viewport-ui
 
-The menu of the handles (`GizmoState.OnMenu`) and the section of the grids in the tool window (`ViewportGridTool.OnToolWindow`). They are
-pages here, and need the viewport's commands. The limits of their fields are 0.01 to 5 for the size, 0 to 90 for the step, at least 0.001
-for a square and 1 for the number of squares. "Moving" and "snapping" beside a grid are `is_moving` and `snap_grid`.
+The menu of the handles (`GizmoState.OnMenu`) and the section of the grids in the tool window (`ViewportGridTool.OnToolWindow`):
+[renderer-viewport-ui.md](renderer-viewport-ui.md).
 
 ## Different from the C#
 
