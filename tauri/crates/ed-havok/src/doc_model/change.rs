@@ -1,4 +1,5 @@
 use std::cmp::Ordering;
+use std::collections::HashMap;
 
 use sb_contract::{AppError, Result};
 use sb_havok::reflection::{ArrayShape, Type, TypeKind};
@@ -151,6 +152,15 @@ impl Edits {
         self.new.extend(next.new);
         self.changes.extend(next.changes);
         Ok(())
+    }
+
+    /// How it moves or replaces what is in lists and records, by object.
+    pub(crate) fn moves(&self) -> HashMap<ObjectId, Vec<Move>> {
+        let mut moves: HashMap<_, Vec<_>> = HashMap::new();
+        for change in &self.changes {
+            moves.entry(change.object()).or_default().extend(change.as_move());
+        }
+        moves
     }
 
     /// Where a place of the document from before the edit is after it. `None` when the edit removes what is there.

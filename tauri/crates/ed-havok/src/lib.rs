@@ -1,7 +1,9 @@
 //! The Havok Editor and the Behavior Editor.
 
 pub mod bank;
+pub mod behavior_core;
 mod behavior_editor;
+pub mod behavior_ops;
 pub mod bhv_backend;
 pub mod doc_model;
 
@@ -10,6 +12,8 @@ use sb_contract::Registry;
 pub fn register(r: &mut Registry) {
     r.module("ed-havok/bank", bank::register);
     r.module("ed-havok/behavior_editor", behavior_editor::register);
+    r.module("ed-havok/behavior_core", behavior_core::register);
+    r.module("ed-havok/behavior_ops", behavior_ops::register);
     r.module("ed-havok/bhv_backend", bhv_backend::register);
     r.module("ed-havok/doc_model", doc_model::register);
 }

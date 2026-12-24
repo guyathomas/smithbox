@@ -1,0 +1,810 @@
+[
+  {
+    "Set": "206 m_animId 9000\n206 m_offsetType 13\n207 m_animationName a000_009000\n181 m_animId 40000\n181 m_offsetType 0\n184 m_animationName a030_040000\n159 m_animId 3005\n159 m_offsetType 13\n160 m_animationName a030_003005\n137 m_animId 3000\n137 m_offsetType 13\n138 m_animationName A020_003000\n142 m_animationName A020_003000\n146 m_animationName a020_003000\n110 m_animId 3000\n110 m_offsetType 0\n111 m_animationName a030_003000",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "45060000 40000 20000000 30000077 20000077 20000000 30003001 20003000",
+      "All": true,
+      "Adds": 1
+    },
+    "Rows": "45060000 45 60000 a045_060000 NotAdmitted 290:OffsetNone:False:False\n40000 0 40000 a000_040000 Registered 181:OffsetNone:True:True\n20000000 20 0 a020_000000 Registered 27:OffsetNone:True:True\n20003000 20 3000 a020_003000 AddClip 137:WeaponCategoryRight:True:True 110:OffsetNone:True:False",
+    "RowHash": "19612ead",
+    "Flip": "4 1",
+    "Added": 1,
+    "Errors": [],
+    "Hash": "2df09107",
+    "Character": ""
+  },
+  {
+    "Set": "90 m_animId 38000\n90 m_offsetType 16\n91 m_animationName a000_038000\n206 m_animId 3000\n206 m_offsetType 13\n207 m_animationName a000_003000\n159 m_animId 39000\n159 m_offsetType 16\n160 m_animationName a250_039000\n110 m_offsetType 14",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Weapon Moveset",
+      "Category": 250,
+      "Reference": -1,
+      "FromReference": true,
+      "Groups": "6 9",
+      "Adds": 0,
+      "InUse": "1 0"
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "137 m_animId 3000\n126 m_name Attack3000\n153 m_name Attack3001\n253 m_toStateId 1\n171 m_animId 60001\n161 m_name Attack60001\n181 m_animId 60001\n173 m_name Attack60001\n201 m_name Attack3005\n230 m_toStateId 5\n221 m_name Attack3007\n253 m_toStateId 21",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "NPC Attack Slot",
+      "Machine": 122,
+      "Candidates": [
+        "153 Attack3001 3001 W_Attack3001 0",
+        "161 Attack60001 60001 W_Attack3002 0",
+        "173 Attack60001 60001 W_Attack3003 0,20,21",
+        "188 Attack3004 3004 W_Attack3004 0",
+        "201 Attack3005 3005 W_Attack3000,W_Attack3005 0",
+        "211 Attack3006 3006 W_Attack3006 0,20,21",
+        "221 Attack3007 3007 W_Attack3007 0"
+      ],
+      "Usual": 0,
+      "Picked": 0,
+      "First": 3000,
+      "Count": 2,
+      "Step": 0,
+      "Category": 0
+    },
+    "Rows": "3000 Attack3000 a000_003000 Exists 1 =W_Attack3000\n3000 Attack3000 a000_003000 Exists 1 =W_Attack3000",
+    "RowHash": "45fcc92d",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "305 m_animId 0\n305 m_offsetType 0\n227 m_animId 40000\n227 m_offsetType 99\n228 m_animationName A020_040000\n214 m_animId 3005\n214 m_offsetType 0\n216 m_animationName strange\n217 m_animationName A020_003005\n206 m_animId 3005\n206 m_offsetType 13\n207 m_animationName a000_003005\n199 m_animId 40000\n199 m_offsetType 0\n200 m_animationName a020_040000\n181 m_offsetType 99\n182 m_animationName A000_003003\n183 m_animationName a020_003003\n184 m_animationName a030_003003\n171 m_animId 9000\n171 m_offsetType 13\n137 m_animId 9000\n137 m_offsetType 99\n138 m_animationName A000_009000\n142 m_animationName a030_009000\n146 m_animationName a030_009000\n110 m_animId 3005\n110 m_offsetType 0\n111 m_animationName a020_003005",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "45060000 1234003000 0 45000000 1234003000 20000077 -1",
+      "All": false,
+      "Adds": 0
+    },
+    "Rows": "45060000 45 60000 a045_060000 NotAdmitted 290:OffsetNone:False:False\n0 0 0 a000_000000 Registered 305:OffsetNone:True:True 27:OffsetNone:True:True\n45000000 45 0 a045_000000 NotAdmitted 305:OffsetNone:False:False 27:OffsetNone:False:False",
+    "RowHash": "daca401c",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "90 m_offsetType 14\n95 m_animationName A000_009000\n290 m_animId 3000\n290 m_offsetType 0\n291 m_animationName A000_003000\n227 m_animId 0\n227 m_offsetType 0\n228 m_animationName a045_000000\n159 m_animId 0\n159 m_offsetType 0\n137 m_animId 3000\n137 m_offsetType 0\n142 m_animationName a045_003000",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Nulls",
+      "Category": 45,
+      "Reference": -1,
+      "FromReference": false,
+      "Groups": "0",
+      "Adds": 3,
+      "InUse": "2 0"
+    },
+    "Rows": "0 a045_000000  Add 227:OffsetNone:True:-1 159:OffsetNone:False:-1 27:OffsetNone:False:-1\n3000 a045_003000  Add 290:OffsetNone:False:-1 137:OffsetNone:True:-1",
+    "RowHash": "4e6eeab5",
+    "Flip": "2",
+    "Added": 3,
+    "Errors": [],
+    "Hash": "ce8f093c",
+    "Character": ""
+  },
+  {
+    "Set": "14 m_name EventSingle_SM\n27 m_animId 60001\n16 m_name Event060001",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Game Event (NPC)",
+      "Machine": 14,
+      "Candidates": [],
+      "Usual": -1,
+      "Picked": -1,
+      "First": 3040,
+      "Count": 1,
+      "Step": 10,
+      "Category": 0
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "290 m_animId 9000\n290 m_offsetType 0\n291 m_animationName a030_009000\n206 m_animId 3000\n206 m_offsetType 13\n199 m_animId 3005\n199 m_offsetType 99\n171 m_animId 3005\n171 m_offsetType 13\n172 m_animationName a000_003005\n137 m_offsetType 99\n138 m_animationName A000_003000\n142 m_animationName a020_003000\n146 m_animationName a030_003000",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "20060000 77 30003000 45003000 20003001 20060000 20003000",
+      "All": false,
+      "Adds": 1
+    },
+    "Rows": "30003000 30 3000 a030_003000 Registered 206:WeaponCategoryRight:False:False 137:99:True:True\n45003000 45 3000 a045_003000 NotAdmitted 206:WeaponCategoryRight:False:False 137:99:False:False\n20003001 20 3001 a020_003001 AddClip 159:OffsetNone:True:False\n20003000 20 3000 a020_003000 Registered 206:WeaponCategoryRight:False:False 137:99:True:True",
+    "RowHash": "735a9e6a",
+    "Flip": "",
+    "Added": 1,
+    "Errors": [],
+    "Hash": "ab6e99d8",
+    "Character": "a020_003001"
+  },
+  {
+    "Set": "305 m_animId 60001\n305 m_offsetType 0\n306 m_animationName a000_060001\n206 m_animId 60000\n206 m_offsetType 0\n207 m_animationName A030_060000\n199 m_offsetType 0\n181 m_animId 60001\n181 m_offsetType 0\n182 m_animationName a020_060001\n183 m_animationName A000_060001\n184 m_animationName a020_060001\n159 m_animId 60001\n159 m_offsetType 0\n160 m_animationName a020_060001\n110 m_offsetType 0\n27 m_offsetType 0\n28 m_animationName strange\n32 m_animationName a020_000000",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Any",
+      "Category": 30,
+      "Reference": 20,
+      "FromReference": false,
+      "Groups": "1",
+      "Adds": 6,
+      "InUse": "2 7"
+    },
+    "Rows": "3000 a030_003000 High Add 137:OffsetNone:False:142\n60000 a030_060000 High Add 290:OffsetNone:False:-1 206:OffsetNone:True:-1\n2101 a030_002101 High Add 110:OffsetNone:False:-1\n60001 a030_060001 High Add 305:OffsetNone:False:-1 181:OffsetNone:False:182 159:OffsetNone:False:160",
+    "RowHash": "c6fe42bf",
+    "Flip": "",
+    "Added": 6,
+    "Errors": [],
+    "Hash": "3294945d",
+    "Character": "a030_003000 a030_002101 a030_060001"
+  },
+  {
+    "Set": "126 m_name Attack3000\n233 m_toStateId 0\n153 m_name Attack3001\n161 m_name Attack03002\n188 m_name Attack03004\n200 m_animationName strange\n201 m_name Attack3005\n237 m_toStateId 5\n230 m_eventId 29\n240 m_eventId 25\n250 m_eventId 26",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Minus",
+      "Machine": 122,
+      "Candidates": [
+        "126 Attack3000 3000 #29,W_Attack3001 0,20,21",
+        "173 Attack3003 3003 #25 0,20,21",
+        "201 Attack3005 3005 W_Attack3002,W_Attack3005 0",
+        "221 Attack3007 3007 W_Attack3007 0"
+      ],
+      "Usual": 0,
+      "Picked": 0,
+      "First": 3040,
+      "Count": 5,
+      "Step": 10,
+      "Category": 20
+    },
+    "Rows": "3040 Attack3040 a020_003040 Add 0 +#29 =W_Attack3001\n3050 Attack3050 a020_003050 Add 0 +#29 =W_Attack3001\n3060 Attack3060 a020_003060 Add 0 +#29 =W_Attack3001\n3070 Attack3070 a020_003070 Add 0 +#29 =W_Attack3001\n3080 Attack3080 a020_003080 Add 0 +#29 =W_Attack3001",
+    "RowHash": "c6be554d",
+    "Flip": "1 0",
+    "Added": 3,
+    "Errors": [
+      "The template state's event - doesn't hold its ID 3000, so the new event can't be named.",
+      "The template state's event W_Attack3001 doesn't hold its ID 3000, so the new event can't be named.",
+      "The template state's event - doesn't hold its ID 3000, so the new event can't be named.",
+      "The template state's event W_Attack3001 doesn't hold its ID 3000, so the new event can't be named.",
+      "The template state's event - doesn't hold its ID 3000, so the new event can't be named.",
+      "The template state's event W_Attack3001 doesn't hold its ID 3000, so the new event can't be named."
+    ],
+    "Hash": "e6efd96e",
+    "Character": "a020_003060 a020_003070 a020_003080"
+  },
+  {
+    "Set": "290 m_animId 40000\n290 m_offsetType 13\n291 m_animationName a030_040000\n227 m_animId 3005\n227 m_offsetType 13\n228 m_animationName a000_003005\n214 m_animId 3000\n214 m_offsetType 13\n215 m_animationName a020_003000\n216 m_animationName a020_003000\n217 m_animationName a000_003000\n206 m_offsetType 13\n207 m_animationName a020_003005\n199 m_animId 40000\n199 m_offsetType 13\n200 m_animationName A030_040000\n171 m_animId 3000\n171 m_offsetType 99\n172 m_animationName a020_003000\n159 m_animId 9000\n159 m_offsetType 99\n160 m_animationName a030_009000\n110 m_animId 9000\n110 m_offsetType 0\n111 m_animationName A030_009000",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "60000 45000000 20003000",
+      "All": true,
+      "Adds": 0
+    },
+    "Rows": "45000000 45 0 a045_000000 NotAdmitted 27:OffsetNone:False:False\n20003000 20 3000 a020_003000 Registered 214:WeaponCategoryRight:True:True 171:99:True:True 137:OffsetNone:True:True",
+    "RowHash": "931c86da",
+    "Flip": "0",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "305 m_offsetType 0\n306 m_animationName a000_060001\n90 m_animId -1\n90 m_offsetType 0\n91 m_animationName A000_-000001\n290 m_animId 60000\n290 m_offsetType 14\n291 m_animationName a000_060000\n214 m_animId 3001\n214 m_offsetType 0\n216 m_animationName strange\n217 m_animationName a000_003001\n206 m_animId 2101\n206 m_offsetType 0\n207 m_animationName A000_002101\n171 m_animId 3000\n171 m_offsetType 14\n172 m_animationName a000_003000\n110 m_animId 3000\n110 m_offsetType 0\n111 m_animationName a000_003000",
+    "HasCharacter": false,
+    "Plan": {
+      "Template": "Any",
+      "Category": 0,
+      "Reference": -1,
+      "FromReference": true,
+      "Groups": "0 1",
+      "Adds": 0,
+      "InUse": "13 0"
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "267 m_name Event060000\n291 m_animationName strange\n315 m_toStateId 60",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Game Event (Player)",
+      "Machine": 265,
+      "Candidates": [],
+      "Usual": -1,
+      "Picked": -1,
+      "First": 3040,
+      "Count": 2,
+      "Step": -1,
+      "Category": 0
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "305 m_offsetType 13\n306 m_animationName A020_060001\n206 m_animId 40000\n206 m_offsetType 0\n199 m_animId 3000\n199 m_offsetType 13\n200 m_animationName a000_003000\n181 m_animId 40000\n181 m_offsetType 13\n182 m_animationName A000_040000\n171 m_offsetType 99\n172 m_animationName a020_003002\n159 m_animId 40000\n159 m_offsetType 99\n160 m_animationName a030_040000\n137 m_animId 3005\n137 m_offsetType 0\n142 m_animationName A020_003005",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "1234003000 20003000 20040000 0 20003000 30000000 20060000 20003000 -1",
+      "All": false,
+      "Adds": 4
+    },
+    "Rows": "1234003000 1234 3000 a1234_003000 NotAdmitted 199:WeaponCategoryRight:False:False\n20003000 20 3000 a020_003000 AddClip 199:WeaponCategoryRight:True:False\n20040000 20 40000 a020_040000 AddClip 206:OffsetNone:True:False 181:WeaponCategoryRight:True:True 159:99:True:False\n0 0 0 a000_000000 Registered 27:OffsetNone:True:True\n30000000 30 0 a030_000000 Registered 27:OffsetNone:True:True\n20060000 20 60000 a020_060000 AddClip 290:OffsetNone:True:False",
+    "RowHash": "1fd098f0",
+    "Flip": "3 4",
+    "Added": 4,
+    "Errors": [],
+    "Hash": "9709a3ff",
+    "Character": "a020_040000 a020_060000"
+  },
+  {
+    "Set": "290 m_animId 60001\n290 m_offsetType 0\n291 m_animationName a020_060001\n227 m_animId 9000\n227 m_offsetType 0\n199 m_offsetType 0\n200 m_animationName a020_003004\n181 m_animId 3001\n181 m_offsetType 0\n184 m_animationName a030_003001\n171 m_animId 3000\n171 m_offsetType 0\n172 m_animationName a020_003000\n137 m_animId 2101\n137 m_offsetType 0\n138 m_animationName A020_002101\n142 m_animationName a020_002101",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Any",
+      "Category": 30,
+      "Reference": 20,
+      "FromReference": false,
+      "Groups": "0 1 2",
+      "Adds": 7,
+      "InUse": "2 9"
+    },
+    "Rows": "0 a030_000000 Low Registered 27:OffsetNone:True:32\n3000 a030_003000 Low Add 171:OffsetNone:False:172\n3001 a030_003001 Low Add 181:OffsetNone:True:183 159:OffsetNone:False:-1\n9000 a030_009000 Low Add 90:OffsetNone:False:95 227:OffsetNone:False:-1\n2101 a030_002101 High Add 137:OffsetNone:False:138 110:OffsetNone:False:-1\n60001 a030_060001 High Add 305:OffsetNone:False:-1 290:OffsetNone:False:291",
+    "RowHash": "eba7b8ea",
+    "Flip": "2",
+    "Added": 7,
+    "Errors": [],
+    "Hash": "e45f6759",
+    "Character": "a030_003000 a030_009000 a030_002101 a030_060001"
+  },
+  {
+    "Set": "265 m_name EventSingle_SM\n267 m_name Event60000\n312 m_eventId 10",
+    "HasCharacter": false,
+    "Plan": {
+      "Template": "Game Event (NPC)",
+      "Machine": 265,
+      "Candidates": [
+        "267 Event60000 60000 FootStep 0"
+      ],
+      "Usual": 0,
+      "Picked": 0,
+      "First": 3001,
+      "Count": 0,
+      "Step": -1,
+      "Category": 20
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "90 m_animId 3005\n90 m_offsetType 99\n91 m_animationName a020_003005\n95 m_animationName a030_003005\n290 m_animId 3005\n290 m_offsetType 13\n291 m_animationName strange\n199 m_offsetType 0\n200 m_animationName a030_003004\n27 m_animId 9000\n27 m_offsetType 13\n28 m_animationName a000_009000\n32 m_animationName a020_009000\n36 m_animationName A000_009000",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "1234000077 1234000077 3000 20003000",
+      "All": true,
+      "Adds": 0
+    },
+    "Rows": "3000 0 3000 a000_003000 Registered 137:OffsetNone:True:True\n20003000 20 3000 a020_003000 Registered 137:OffsetNone:True:True",
+    "RowHash": "67b096f1",
+    "Flip": "2",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "181 m_animId 3000\n181 m_offsetType 0\n182 m_animationName strange\n171 m_animId 3000\n171 m_offsetType 14\n172 m_animationName a030_003000\n159 m_animId 3000\n159 m_offsetType 14\n160 m_animationName a020_003000\n137 m_animId 3000\n137 m_offsetType 14\n142 m_animationName a020_003000\n146 m_animationName a000_003000\n110 m_animId 3000\n110 m_offsetType 0\n111 m_animationName strange",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Wide 日本",
+      "Category": 30,
+      "Reference": 20,
+      "FromReference": true,
+      "Groups": "",
+      "Adds": 2,
+      "InUse": "2 6"
+    },
+    "Rows": "0 a030_000000 a020 Registered 27:OffsetNone:True:32\n3000 a030_003000 a020 Add 181:OffsetNone:False:183 159:WeaponCategoryLeft:False:160 137:WeaponCategoryLeft:False:142\n3006 a030_003006 a020 Add 214:OffsetNone:False:216\n9000 a030_009000 a020 Add 90:OffsetNone:False:95",
+    "RowHash": "317ac714",
+    "Flip": "1",
+    "Added": 2,
+    "Errors": [],
+    "Hash": "26e9005f",
+    "Character": "a030_003006 a030_009000"
+  },
+  {
+    "Set": "137 m_animId 60001\n126 m_name Attack60001\n250 m_toStateId 0\n253 m_toStateId 0\n153 m_name Attack3001\n161 m_name Attack03002\n172 m_animationName strange\n243 m_toStateId 2\n250 m_toStateId 2\n188 m_name Attack3004\n237 m_toStateId 4\n243 m_toStateId 4\n201 m_name Attack3005\n230 m_toStateId 5\n246 m_toStateId 5\n230 m_eventId 26",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "NPC Attack Slot",
+      "Machine": 122,
+      "Candidates": [
+        "126 Attack60001 60001 W_Attack3007 0,20,21",
+        "153 Attack3001 3001 W_Attack3001 0",
+        "173 Attack3003 3003 W_Attack3003 0,20,21",
+        "188 Attack3004 3004 W_Attack3002,W_Attack3004 0",
+        "201 Attack3005 3005 #26,W_Attack3005 0"
+      ],
+      "Usual": 0,
+      "Picked": 0,
+      "First": 60001,
+      "Count": 2,
+      "Step": -1,
+      "Category": 0
+    },
+    "Rows": "60001 Attack60001 a000_060001 Exists 1 =W_Attack3007\n60000 Attack60000 a000_060000 Add 0 =W_Attack3007",
+    "RowHash": "a328ec36",
+    "Flip": "1",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "90 m_offsetType 0\n91 m_animationName a030_009000\n95 m_animationName A020_009000\n214 m_offsetType 13\n215 m_animationName a000_003006\n216 m_animationName a020_003006\n217 m_animationName a030_003006\n206 m_animId 3000\n206 m_offsetType 0\n207 m_animationName a030_003000\n181 m_offsetType 13\n184 m_animationName A030_003003\n171 m_animId 0\n171 m_offsetType 0\n172 m_animationName a020_000000\n159 m_animId 9000\n159 m_offsetType 99\n160 m_animationName a000_009000\n110 m_animId 0\n110 m_offsetType 0\n111 m_animationName a030_000000\n27 m_offsetType 0\n32 m_animationName a020_000000\n36 m_animationName strange",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "30000000 20040000 1234003000 20003000",
+      "All": true,
+      "Adds": 3
+    },
+    "Rows": "30000000 30 0 a030_000000 AddClip 171:OffsetNone:True:False 110:OffsetNone:True:True 27:OffsetNone:True:False\n1234003000 1234 3000 a1234_003000 NotAdmitted 206:OffsetNone:False:False 137:OffsetNone:False:False\n20003000 20 3000 a020_003000 AddClip 206:OffsetNone:True:False 137:OffsetNone:True:True",
+    "RowHash": "b3daab59",
+    "Flip": "",
+    "Added": 3,
+    "Errors": [],
+    "Hash": "8ebc0a41",
+    "Character": ""
+  },
+  {
+    "Set": "305 m_animId 60001\n305 m_offsetType 0\n306 m_animationName strange\n90 m_animId 3000\n90 m_offsetType 0\n91 m_animationName a030_003000\n95 m_animationName a020_003000\n290 m_offsetType 0\n291 m_animationName a030_060000\n206 m_animId 3000\n206 m_offsetType 0\n207 m_animationName a020_003000\n199 m_animId 3000\n199 m_offsetType 14\n181 m_animId 9000\n181 m_offsetType 0\n182 m_animationName a020_009000\n183 m_animationName a020_009000\n184 m_animationName a030_009000\n171 m_animId 3001\n171 m_offsetType 14\n110 m_animId 60000\n110 m_offsetType 0\n111 m_animationName a030_060000",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Any",
+      "Category": 30,
+      "Reference": 20,
+      "FromReference": true,
+      "Groups": "0 1",
+      "Adds": 3,
+      "InUse": "5 7"
+    },
+    "Rows": "0 a030_000000 a020 Registered 27:OffsetNone:True:32\n3000 a030_003000 a020 Add 90:OffsetNone:True:95 206:OffsetNone:False:207 137:OffsetNone:False:142\n3006 a030_003006 a020 Add 214:OffsetNone:False:216\n9000 a030_009000 a020 Registered 181:OffsetNone:True:182",
+    "RowHash": "547dde43",
+    "Flip": "3",
+    "Added": 3,
+    "Errors": [],
+    "Hash": "4a9a8c90",
+    "Character": "a030_003006"
+  },
+  {
+    "Set": "267 m_name Event60000",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Game Event (Player)",
+      "Machine": 265,
+      "Candidates": [
+        "267 Event60000 60000 W_Event60000 0"
+      ],
+      "Usual": 0,
+      "Picked": 0,
+      "First": 3000,
+      "Count": 5,
+      "Step": -1,
+      "Category": 20
+    },
+    "Rows": "3000 Event3000 a020_003000 Add 0 +W_Event3000\n2999 Event2999 a020_002999 Add 0 +W_Event2999\n2998 Event2998 a020_002998 Add 0 +W_Event2998\n2997 Event2997 a020_002997 Add 0 +W_Event2997\n2996 Event2996 a020_002996 Add 0 +W_Event2996",
+    "RowHash": "56e6ebf5",
+    "Flip": "1",
+    "Added": 4,
+    "Errors": [],
+    "Hash": "96032986",
+    "Character": "a020_002998 a020_002997 a020_002996"
+  },
+  {
+    "Set": "305 m_animId 40000\n305 m_offsetType 99\n306 m_animationName a000_040000\n90 m_offsetType 0\n91 m_animationName strange\n95 m_animationName A020_009000\n290 m_animId 0\n290 m_offsetType 99\n227 m_animId 40000\n227 m_offsetType 0\n228 m_animationName A000_040000\n214 m_animId 0\n214 m_offsetType 0\n215 m_animationName strange\n216 m_animationName strange\n217 m_animationName a000_000000\n206 m_animId 3000\n206 m_offsetType 13\n207 m_animationName A030_003000\n199 m_animId 0\n199 m_offsetType 0\n181 m_animId 0\n181 m_offsetType 99\n182 m_animationName strange\n183 m_animationName a030_000000\n184 m_animationName A020_000000\n171 m_animId 3005\n171 m_offsetType 13\n137 m_animId 9000\n137 m_offsetType 0\n138 m_animationName a000_009000\n142 m_animationName a020_009000\n146 m_animationName a030_009000\n110 m_offsetType 13",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "30003001 20003000",
+      "All": false,
+      "Adds": 2
+    },
+    "Rows": "30003001 30 3001 a030_003001 AddClip 159:OffsetNone:True:False\n20003000 20 3000 a020_003000 NotAdmitted 206:WeaponCategoryRight:False:False",
+    "RowHash": "fdeab320",
+    "Flip": "1",
+    "Added": 2,
+    "Errors": [],
+    "Hash": "3acd913c",
+    "Character": "a030_003001"
+  },
+  {
+    "Set": "290 m_animId 45805\n290 m_offsetType 18\n206 m_animId 40010\n206 m_offsetType 14\n207 m_animationName a000_040010\n181 m_animId 42800\n181 m_offsetType 18\n182 m_animationName a000_042800\n184 m_animationName a650_042800\n171 m_animId 40200\n171 m_offsetType 0\n172 m_animationName a000_040200",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Ash of War",
+      "Category": 650,
+      "Reference": -1,
+      "FromReference": false,
+      "Groups": "0 1 7 11 15",
+      "Adds": 0,
+      "InUse": "0 0"
+    },
+    "Rows": "",
+    "RowHash": "bf55cc55",
+    "Flip": "3",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "153 m_name Attack3001\n161 m_name Attack3002\n173 m_name Attack3003\n182 m_animationName strange\n183 m_animationName strange\n184 m_animationName strange\n253 m_toStateId 3\n201 m_name Attack3005\n211 m_name Attack3006\n221 m_name Attack3007",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "äb",
+      "Machine": 122,
+      "Candidates": [],
+      "Usual": -1,
+      "Picked": -1,
+      "First": 3040,
+      "Count": 5,
+      "Step": 10,
+      "Category": 21
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "305 m_offsetType 0\n306 m_animationName a020_060001\n214 m_animId 40000\n214 m_offsetType 99\n215 m_animationName a020_040000\n216 m_animationName a000_040000\n217 m_animationName a000_040000\n199 m_animId 9000\n199 m_offsetType 0\n171 m_animId 9000\n171 m_offsetType 0\n172 m_animationName A000_009000\n110 m_animId 3005\n110 m_offsetType 0\n111 m_animationName a020_003005",
+    "HasCharacter": false,
+    "Plan": {
+      "Ids": "45003000 77 20000000 20003000 -1",
+      "All": false,
+      "Adds": 0
+    },
+    "Rows": "45003000 45 3000 a045_003000 NotAdmitted 137:OffsetNone:False:False\n20000000 20 0 a020_000000 Registered 27:OffsetNone:True:True\n20003000 20 3000 a020_003000 Registered 137:OffsetNone:True:True",
+    "RowHash": "c526871d",
+    "Flip": "2",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "290 m_animId 3000\n290 m_offsetType 0\n214 m_animId 3000\n214 m_offsetType 0\n216 m_animationName a000_003000\n199 m_animId 3000\n199 m_offsetType 0\n200 m_animationName a000_003000\n181 m_animId 40000\n181 m_offsetType 0\n183 m_animationName A045_040000\n184 m_animationName a000_040000\n159 m_animId 3000\n159 m_offsetType 0\n160 m_animationName strange\n137 m_animId 0\n137 m_offsetType 0\n138 m_animationName a000_000000\n142 m_animationName a000_000000\n146 m_animationName A045_000000",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Nulls",
+      "Category": 45,
+      "Reference": -1,
+      "FromReference": true,
+      "Groups": "0",
+      "Adds": 0,
+      "InUse": "2 0"
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "126 m_name Attack3000\n237 m_toStateId 0\n240 m_toStateId 0\n153 m_name Attack3001\n188 m_name Attack3004\n201 m_name Attack3005\n211 m_name Attack3006\n240 m_toStateId 18\n246 m_toStateId 18\n221 m_name Attack3007\n230 m_eventId 20",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "a_b",
+      "Machine": 122,
+      "Candidates": [
+        "126 Attack3000 3000 W_Event60000,W_Attack3002 0,20,21",
+        "153 Attack3001 3001 W_Attack3001 0",
+        "188 Attack3004 3004 W_Attack3004 0",
+        "211 Attack3006 3006 W_Attack3003,W_Attack3005,W_Attack3006 0,20,21",
+        "221 Attack3007 3007 W_Attack3007 0"
+      ],
+      "Usual": 0,
+      "Picked": 0,
+      "First": 3000,
+      "Count": 0,
+      "Step": 10,
+      "Category": 21
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "90 m_animId 0\n90 m_offsetType 13\n91 m_animationName a030_000000\n95 m_animationName strange\n290 m_animId 3005\n290 m_offsetType 0\n291 m_animationName a020_003005\n199 m_offsetType 0\n159 m_animId 3005\n159 m_offsetType 99\n160 m_animationName a000_003005\n110 m_animId 0\n110 m_offsetType 0\n111 m_animationName a000_000000\n27 m_offsetType 99\n28 m_animationName a030_000000\n32 m_animationName a000_000000",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "30003000 1234003000 77 20003000",
+      "All": false,
+      "Adds": 0
+    },
+    "Rows": "30003000 30 3000 a030_003000 NotAdmitted 137:OffsetNone:False:False\n1234003000 1234 3000 a1234_003000 NotAdmitted 137:OffsetNone:False:False\n20003000 20 3000 a020_003000 Registered 137:OffsetNone:True:True",
+    "RowHash": "8ec1c927",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "227 m_offsetType 16\n214 m_animId 32210\n214 m_offsetType 16\n215 m_animationName a020_032210\n216 m_animationName A250_032210\n217 m_animationName a020_032210\n206 m_offsetType 16\n199 m_animId 30505\n199 m_offsetType 14\n200 m_animationName a020_030505\n171 m_animId 32200\n171 m_offsetType 14\n137 m_animId 30515\n137 m_offsetType 0\n138 m_animationName a250_030515\n146 m_animationName strange\n110 m_animId 32040\n110 m_offsetType 0\n27 m_animId 32505\n27 m_offsetType 16\n28 m_animationName a020_032505\n32 m_animationName strange\n36 m_animationName a000_032505",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Weapon Moveset",
+      "Category": 250,
+      "Reference": 20,
+      "FromReference": false,
+      "Groups": "0 1 3 5",
+      "Adds": 2,
+      "InUse": "1 4"
+    },
+    "Rows": "30505 a250_030505 Right hand Add 199:WeaponCategoryLeft:False:200\n32200 a250_032200 Both hands Add 171:WeaponCategoryLeft:False:-1\n32210 a250_032210 Both hands Registered 214:WeaponCategoryHandStyle:True:215\n32505 a250_032505 Both hands Add 27:WeaponCategoryHandStyle:False:28",
+    "RowHash": "0f0ec9ef",
+    "Flip": "22",
+    "Added": 2,
+    "Errors": [],
+    "Hash": "164bf7b5",
+    "Character": "a250_030505 a250_032505"
+  },
+  {
+    "Set": "267 m_name Event60000",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Game Event (Player)",
+      "Machine": 265,
+      "Candidates": [
+        "267 Event60000 60000 W_Event60000 0"
+      ],
+      "Usual": 0,
+      "Picked": 0,
+      "First": 3040,
+      "Count": 0,
+      "Step": 0,
+      "Category": 0
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "290 m_animId 0\n290 m_offsetType 99\n227 m_animId 3005\n227 m_offsetType 0\n214 m_animId 3000\n214 m_offsetType 0\n215 m_animationName a020_003000\n216 m_animationName a030_003000\n217 m_animationName strange\n206 m_animId 3005\n206 m_offsetType 13\n207 m_animationName a000_003005\n137 m_offsetType 0\n142 m_animationName a020_003000\n110 m_offsetType 13\n111 m_animationName a000_002101\n27 m_animId 3000\n27 m_offsetType 0\n28 m_animationName A000_003000\n32 m_animationName strange\n36 m_animationName A000_003000",
+    "HasCharacter": false,
+    "Plan": {
+      "Ids": "20003001 20000000 40000 -1",
+      "All": false,
+      "Adds": 2
+    },
+    "Rows": "20003001 20 3001 a020_003001 AddClip 159:OffsetNone:True:False\n20000000 20 0 a020_000000 NotAdmitted 290:99:False:False",
+    "RowHash": "48cfec9b",
+    "Flip": "1",
+    "Added": 0,
+    "Errors": [
+      "No clip in this behavior uses a020_003001 yet, and this behbnd has no character file animation list (Characters/cXXXX.hkx, m_animationBundleNameData) to add it to. In this game, that list names every animation the behavior plays. Where the behbnd has one, new animations are added to it automatically.",
+      "No clip in this behavior uses a020_000000 yet, and this behbnd has no character file animation list (Characters/cXXXX.hkx, m_animationBundleNameData) to add it to. In this game, that list names every animation the behavior plays. Where the behbnd has one, new animations are added to it automatically."
+    ],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "90 m_animId 3000\n90 m_offsetType 0\n91 m_animationName a000_003000\n290 m_offsetType 0\n291 m_animationName a000_060000\n159 m_offsetType 0\n160 m_animationName A003_003001\n137 m_animId 3000\n137 m_offsetType 0\n138 m_animationName A003_003000\n142 m_animationName A000_003000\n146 m_animationName A000_003000\n110 m_animId 3000\n110 m_offsetType 0",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "_reference",
+      "Category": 0,
+      "Reference": 3,
+      "FromReference": true,
+      "Groups": "",
+      "Adds": 1,
+      "InUse": "13 2"
+    },
+    "Rows": "3000 a000_003000 a003 Registered 137:OffsetNone:True:138\n3001 a000_003001 a003 Add 159:OffsetNone:False:160",
+    "RowHash": "362bd92e",
+    "Flip": "0",
+    "Added": 1,
+    "Errors": [],
+    "Hash": "719f5158",
+    "Character": "a000_003001"
+  },
+  {
+    "Set": "267 m_name Event60000\n315 m_toStateId 60",
+    "HasCharacter": false,
+    "Plan": {
+      "Template": "aBc",
+      "Machine": 265,
+      "Candidates": [
+        "267 Event60000 60000 W_Event60000,W_Event60001 0"
+      ],
+      "Usual": 0,
+      "Picked": 0,
+      "First": 60001,
+      "Count": 2,
+      "Step": 1,
+      "Category": 30
+    },
+    "Rows": "60001 Event60001 a030_060001 Exists 1 =W_Event60001 =W_Event60001\n60002 Event60002 a030_060002 Add 0 +W_Event60002 =W_Event60001",
+    "RowHash": "6e9fb229",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [
+      "No clip in this behavior uses a030_060002 yet, and this behbnd has no character file animation list (Characters/cXXXX.hkx, m_animationBundleNameData) to add it to. In this game, that list names every animation the behavior plays. Where the behbnd has one, new animations are added to it automatically."
+    ],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "305 m_animId 9000\n305 m_offsetType 0\n306 m_animationName a000_009000\n206 m_animId 3005\n206 m_offsetType 13\n137 m_animId 3000\n137 m_offsetType 0\n142 m_animationName a000_003000",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "20003005 1234009000 20060000 20003000",
+      "All": false,
+      "Adds": 1
+    },
+    "Rows": "20003005 20 3005 a020_003005 NotAdmitted 206:WeaponCategoryRight:False:False\n1234009000 1234 9000 a1234_009000 NotAdmitted 305:OffsetNone:False:False 90:OffsetNone:False:False\n20060000 20 60000 a020_060000 AddClip 290:OffsetNone:True:False\n20003000 20 3000 a020_003000 AddClip 137:OffsetNone:True:False",
+    "RowHash": "7735721e",
+    "Flip": "3",
+    "Added": 1,
+    "Errors": [],
+    "Hash": "c74191aa",
+    "Character": "a020_060000"
+  },
+  {
+    "Set": "90 m_animId 3001\n90 m_offsetType 0\n91 m_animationName a000_003001\n95 m_animationName A000_003001\n290 m_offsetType 14\n291 m_animationName a000_060000\n199 m_animId 9000\n199 m_offsetType 14\n200 m_animationName strange\n171 m_animId -1\n171 m_offsetType 0\n172 m_animationName a000_-000001\n159 m_animId 3000\n159 m_offsetType 0\n160 m_animationName a000_003000\n110 m_animId 9000\n110 m_offsetType 14\n111 m_animationName a000_009000\n27 m_animId 3000\n27 m_offsetType 14\n32 m_animationName a000_003000",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Any",
+      "Category": 0,
+      "Reference": 0,
+      "FromReference": false,
+      "Groups": "0 1",
+      "Adds": 2,
+      "InUse": "13 13"
+    },
+    "Rows": "3000 a000_003000 Low Registered 159:OffsetNone:True:160 137:OffsetNone:True:138 27:WeaponCategoryLeft:True:28\n3001 a000_003001 Low Registered 90:OffsetNone:True:91\n9000 a000_009000 Low Add 199:WeaponCategoryLeft:False:-1 110:WeaponCategoryLeft:True:111\n-1 a000_-000001 Low Add 171:OffsetNone:False:-1\n60000 a000_060000 High Registered 290:WeaponCategoryLeft:True:291\n60001 a000_060001 High Registered 305:OffsetNone:True:306",
+    "RowHash": "02df9864",
+    "Flip": "5",
+    "Added": 1,
+    "Errors": [
+      "This selector already has a clip for a000_-000001."
+    ],
+    "Hash": "bfeebaf6",
+    "Character": ""
+  },
+  {
+    "Set": "315 m_eventId 27",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Game Event (Player)",
+      "Machine": 265,
+      "Candidates": [
+        "267 Event60000 60000 W_Event60000 0"
+      ],
+      "Usual": 0,
+      "Picked": 0,
+      "First": 3040,
+      "Count": 3,
+      "Step": 1,
+      "Category": 21
+    },
+    "Rows": "3040 Event3040 a021_003040 Add 0 +W_Event3040\n3041 Event3041 a021_003041 Add 0 +W_Event3041\n3042 Event3042 a021_003042 Add 0 +W_Event3042",
+    "RowHash": "2a928334",
+    "Flip": "2",
+    "Added": 2,
+    "Errors": [],
+    "Hash": "bf41d924",
+    "Character": "a021_003040 a021_003041"
+  },
+  {
+    "Set": "305 m_offsetType 0\n206 m_animId 3005\n206 m_offsetType 0\n171 m_offsetType 13\n172 m_animationName a020_003002\n159 m_offsetType 0\n160 m_animationName a030_003001",
+    "HasCharacter": false,
+    "Plan": {
+      "Ids": "20003000 20009000 20000000 -1",
+      "All": true,
+      "Adds": 0
+    },
+    "Rows": "20003000 20 3000 a020_003000 Registered 137:OffsetNone:True:True\n20009000 20 9000 a020_009000 Registered 90:OffsetNone:True:True\n20000000 20 0 a020_000000 Registered 27:OffsetNone:True:True",
+    "RowHash": "3422b1f5",
+    "Flip": "1",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "305 m_animId 3000\n305 m_offsetType 0\n306 m_animationName A000_003000\n90 m_offsetType 0\n91 m_animationName a000_009000\n214 m_animId 3000\n214 m_offsetType 0\n215 m_animationName a000_003000\n217 m_animationName A018_003000\n199 m_animId 3000\n199 m_offsetType 0\n200 m_animationName A000_003000\n159 m_animId 3000\n159 m_offsetType 0\n160 m_animationName strange\n137 m_offsetType 14\n138 m_animationName a000_003000\n27 m_offsetType 0\n28 m_animationName a000_000000\n32 m_animationName A000_000000\n36 m_animationName a000_000000",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "New Idle",
+      "Category": 18,
+      "Reference": 0,
+      "FromReference": true,
+      "Groups": "",
+      "Adds": 9,
+      "InUse": "1 14"
+    },
+    "Rows": "0 a018_000000 a000 Add 27:OffsetNone:False:28\n2101 a018_002101 a000 Add 110:OffsetNone:False:111\n3000 a018_003000 a000 Add 305:OffsetNone:False:306 214:OffsetNone:True:215 199:OffsetNone:False:200 137:WeaponCategoryLeft:False:138\n3002 a018_003002 a000 Add 171:OffsetNone:False:172\n3003 a018_003003 a000 Add 181:OffsetNone:False:182\n3005 a018_003005 a000 Add 206:OffsetNone:False:207\n3007 a018_003007 a000 Add 227:OffsetNone:False:228\n9000 a018_009000 a000 Add 90:OffsetNone:False:91\n60000 a018_060000 a000 Add 290:OffsetNone:False:291",
+    "RowHash": "4a90ac2f",
+    "Flip": "6 0",
+    "Added": 9,
+    "Errors": [],
+    "Hash": "68fd27b5",
+    "Character": "a018_002101 a018_003002 a018_003003 a018_003005 a018_009000 a018_060000"
+  },
+  {
+    "Set": "",
+    "HasCharacter": false,
+    "Plan": {
+      "Template": "aBc",
+      "Machine": 265,
+      "Candidates": [
+        "267 Event60000 60000 W_Event60000 0"
+      ],
+      "Usual": 0,
+      "Picked": 0,
+      "First": 60001,
+      "Count": 3,
+      "Step": 1,
+      "Category": 0
+    },
+    "Rows": "60001 Event60001 a000_060001 Exists 1 =W_Event60001\n60002 Event60002 a000_060002 Add 0 +W_Event60002\n60003 Event60003 a000_060003 Add 0 +W_Event60003",
+    "RowHash": "c8672fe1",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [
+      "No clip in this behavior uses a000_060002 yet, and this behbnd has no character file animation list (Characters/cXXXX.hkx, m_animationBundleNameData) to add it to. In this game, that list names every animation the behavior plays. Where the behbnd has one, new animations are added to it automatically.",
+      "No clip in this behavior uses a000_060003 yet, and this behbnd has no character file animation list (Characters/cXXXX.hkx, m_animationBundleNameData) to add it to. In this game, that list names every animation the behavior plays. Where the behbnd has one, new animations are added to it automatically."
+    ],
+    "Hash": null,
+    "Character": ""
+  }
+]

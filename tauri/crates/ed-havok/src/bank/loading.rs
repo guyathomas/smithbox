@@ -2,7 +2,6 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::atomic::AtomicU64;
 use std::sync::Arc;
 
-use parking_lot::Mutex;
 use sb_containers::BinderFile;
 use sb_contract::{AppError, DocId, HistoryId, Project, Result, TaskContext};
 use sb_edit::{wait_for_saves, DocKey, Edit, Replaced, UnsavedRule};
@@ -14,7 +13,8 @@ use super::binder::{gone, places, read_entries, BinderEntry, Original, Stored};
 use super::container::{compendium, is_compendium, read_document, Container};
 use super::names::stem;
 use super::source::{From, Source};
-use super::{Category, HavokBank, HavokBinder, Shown};
+use super::{Category, HavokBank, HavokBinder, Shown, BEHAVIOR};
+use crate::behavior_core::BehaviorFiles;
 use crate::doc_model::{Comparison, HavokDocs};
 
 /// Reads which files a binder has, and closes the binders that nothing needs any more (`HavokBank.PopulateFiles`). The view,
@@ -208,37 +208,44 @@ pub(super) fn missing(source: &Source, file: &str) -> AppError {
     AppError::not_found((source.text)("EDITOR_Data_Failed_Locate_Internal_File", &[file]))
 }
 
-/// Reads the game's copy of an open file, for [`HavokBank::comparison`]. Does nothing when that was done.
+/// Reads the game's copy of an open file, for [`HavokBank::comparison`]. Does nothing when that was done. When it can't be read,
+/// that is in the log and there is no comparison, until another call tries again.
 pub fn load_original(cx: &TaskContext, file: u32) -> Result<()> {
+    let is_wanted = |binder: &HavokBinder| {
+        binder.doc(file).is_some() && binder.original(file).is_none_or(|original| original.document.is_err())
+    };
     let wanted = cx.read(|project| {
         let (binder, entry) = project.parts.get::<HavokBank>()?.file(file)?;
-        let is_wanted = binder.doc(file).is_some() && !binder.originals.contains_key(&file);
-        Ok(is_wanted.then(|| (Source::of(project), binder.path.clone(), entry.name.clone())))
+        Ok(is_wanted(binder).then(|| (Source::of(project), binder.path.clone(), entry.name.clone())))
     })?;
     let Some((source, path, name)) = wanted else { return Ok(()) };
-    let document = source?.read_exact(From::Game, &path, &name)?.map(Arc::new);
+    let source = source?;
+    let document = source.read_original(&path, &name).map(|document| document.map(Arc::new));
+    if let Err(error) = &document {
+        tracing::error!("{} {error}", (source.text)("HAVOK_Changes_Read_Failed", &[&name]));
+    }
     cx.edit(|project| {
         let binder = project.parts.get_mut::<HavokBank>()?.binder_mut(&path)?;
-        if binder.doc(file).is_some() {
-            let original = Original { document, comparison: Mutex::default() };
-            binder.originals.insert(file, original);
+        if is_wanted(binder) {
+            binder.originals.insert(file, Original::new(document));
         }
         Ok(())
     })
 }
 
 impl HavokBank {
-    /// How an open file compares with the game's copy, its unsaved changes included. `None` before [`load_original`], and when
-    /// the file isn't open.
+    /// How an open file compares with the game's copy, its unsaved changes included. `None` before [`load_original`], when that
+    /// couldn't read it, and when the file isn't open.
     pub fn comparison(&self, project: &Project, file: u32) -> Option<Arc<Comparison>> {
         let binder = self.binder_of(file).ok()?;
         let original = binder.originals.get(&file)?;
+        let vanilla = original.document.as_ref().ok()?;
         let doc = project.parts.get::<HavokDocs>().ok()?.get(binder.doc(file)?).ok()?;
         let mut last = original.comparison.lock();
         if let Some((_, comparison)) = last.as_ref().filter(|(changes, _)| *changes == doc.changes()) {
             return Some(comparison.clone());
         }
-        let comparison = Arc::new(Comparison::new(doc.document(), original.document.clone()));
+        let comparison = Arc::new(Comparison::new(doc.document(), vanilla.clone()));
         *last = Some((doc.changes(), comparison.clone()));
         Some(comparison)
     }
@@ -322,6 +329,7 @@ impl HavokBank {
 
     fn close(&mut self, project: &mut Project, path: &VfsPath) -> Result<()> {
         let Some(mut binder) = self.binders.remove(path) else { return Ok(()) };
+        BehaviorFiles::closed(project, &binder);
         self.blocks.retain(|owner| owner != path);
         for uid in binder.open.keys().copied().collect::<Vec<_>>() {
             binder.close_file(project, uid)?;
@@ -331,6 +339,9 @@ impl HavokBank {
 
     /// Closes the binders that only this editor opened with all that is unsaved in them. Undo steps that touched them are dropped.
     pub(super) fn close_all(project: &mut Project, editor: &str) -> Result<()> {
+        if editor == BEHAVIOR {
+            project.parts.remove::<BehaviorFiles>();
+        }
         if !project.parts.contains::<Self>() {
             return Ok(());
         }

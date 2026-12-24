@@ -114,11 +114,15 @@ impl Source {
         }
     }
 
-    /// [`read`](Self::read) without the files of other folders.
-    pub(super) fn read_exact(&self, from: From, binder: &VfsPath, file: &str) -> Result<Option<HavokDocument>> {
-        let Some(container) = self.container(from, binder)? else { return Ok(None) };
-        match container.find(file).filter(|found| found.name.as_deref() == Some(file)) {
-            Some(_) => self.document(&container, file, || Ok(None)),
+    /// The game's file with the name of one of the project, in the same folder: the one that its status compares it with. Upper and
+    /// lower case are the same in it. For C# they aren't when it reads the file, so that it says of one that it differs from the
+    /// game's, but that this can't be read.
+    pub(super) fn read_original(&self, binder: &VfsPath, file: &str) -> Result<Option<HavokDocument>> {
+        let Some(container) = self.container(From::Game, binder)? else { return Ok(None) };
+        let wanted = to_lower_invariant(file);
+        let mut names = container.files().iter().filter_map(|file| file.name.as_deref());
+        match names.find(|name| to_lower_invariant(name) == wanted) {
+            Some(name) => self.document(&container, name, || Ok(None)),
             None => Ok(None),
         }
     }
