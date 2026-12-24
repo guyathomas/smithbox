@@ -1,5 +1,7 @@
 //! Lists that a project keeps in `.smithbox/MSB`, one file each.
 
+use std::collections::HashMap;
+
 use indexmap::{IndexMap, IndexSet};
 use sb_contract::Result;
 use sb_io::encoding::to_lower_invariant;
@@ -68,6 +70,15 @@ pub struct MapGroupEntry {
     pub unknown: Map<String, Value>,
 }
 
+/// The place of an object in a group, and the names it has there before and after a rename.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RenamedInGroup {
+    pub guid: String,
+    pub index: usize,
+    pub old: String,
+    pub new: String,
+}
+
 impl ProjectList for MapGroupsList {
     const PATH: &'static str = "/.smithbox/MSB/Map Groups.json";
     const READ_FAILED: &'static str = "MAP_Data_Setup_Failed_Read_Map_Groups";
@@ -89,19 +100,52 @@ impl MapGroupsList {
         Some(groups.remove(index))
     }
 
-    /// After an object was renamed in the map. Says whether a group had it.
+    /// The places in the groups of a map that get other names when its objects do. `names` has the new name of each by
+    /// its old one, for all that are renamed at once: they can trade names. [`rename`](Self::rename) does it.
     ///
-    /// C# changes only the first group with an object of that name, which can be one of another map.
-    pub fn rename_object(&mut self, map: &str, old: &str, new: &str) -> bool {
-        let mut is_changed = false;
-        for group in self.maps.get_mut(map).into_iter().flat_map(|map| &mut map.groups) {
-            if let Some(index) = group.objects.iter().position(|name| name == old) {
-                group.objects.remove(index);
-                group.objects.push(new.to_owned());
-                is_changed = true;
+    /// This differs from the C#, which takes one object after the other, so that two that trade names lose their groups.
+    /// It also changes only the first group with a name, which can be one of another map, and puts the new name at the
+    /// end, so that an undo doesn't bring back the old order.
+    pub fn renamed(&self, map: &str, names: &HashMap<String, String>) -> Vec<RenamedInGroup> {
+        let mut renamed = Vec::new();
+        for group in self.of(map) {
+            for (index, old) in group.objects.iter().enumerate() {
+                if let Some(new) = names.get(old).filter(|new| *new != old) {
+                    let (guid, old, new) = (group.guid.clone(), old.clone(), new.clone());
+                    renamed.push(RenamedInGroup { guid, index, old, new });
+                }
             }
         }
-        is_changed
+        renamed
+    }
+
+    /// Puts new names in the places of the old ones, and gives what puts those back. A name that was in a group before
+    /// isn't touched by either. Places that are gone, because the user changed a group since, are left out.
+    pub fn rename(&mut self, map: &str, names: Vec<RenamedInGroup>) -> Vec<RenamedInGroup> {
+        let Some(map) = self.maps.get_mut(map) else { return Vec::new() };
+        // All are looked up first, or an object would be taken for one that just got its name
+        let places: Vec<_> = names.iter().map(|name| map.place_of(name)).collect();
+        let mut back = Vec::with_capacity(names.len());
+        for (RenamedInGroup { guid, old, new, .. }, place) in names.into_iter().zip(places) {
+            let Some((group, index)) = place else { continue };
+            if let Some(object) = map.groups.get_mut(group).and_then(|group| group.objects.get_mut(index)) {
+                object.clone_from(&new);
+                back.push(RenamedInGroup { guid, index, old: new, new: old });
+            }
+        }
+        back
+    }
+}
+
+impl MapGroups {
+    /// The indices of the group and of the object in it, which can have moved.
+    fn place_of(&self, name: &RenamedInGroup) -> Option<(usize, usize)> {
+        let mut same = self.groups.iter().enumerate().filter(|(_, group)| group.guid == name.guid);
+        let unmoved = same.clone().find(|(_, group)| group.objects.get(name.index) == Some(&name.old));
+        let place = |(at, group): (usize, &MapGroupEntry)| {
+            Some((at, group.objects.iter().position(|object| *object == name.old)?))
+        };
+        unmoved.map(|(at, _)| (at, name.index)).or_else(|| same.find_map(place))
     }
 }
 

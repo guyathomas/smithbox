@@ -88,6 +88,11 @@ impl Layout {
     }
 }
 
+/// Where an object is by its own fields, also before it is in a map.
+pub(crate) fn own_transform(object: &dyn Object) -> Transform {
+    visible(Layout::of(object).transform(object))
+}
+
 impl Rotation {
     fn read(self, angles: Vector3) -> Quaternion {
         let angles = match self.radians {

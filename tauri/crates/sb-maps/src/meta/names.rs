@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use sb_contract::Result;
-use sb_project::vfs::ProjectFiles;
+use sb_project::vfs::{ProjectFiles, VfsPath};
 use sb_settings::json::Encoder;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -81,6 +81,11 @@ impl ObjectNames {
         Some(entry.name.as_str()).filter(|name| !name.is_empty())
     }
 
+    /// The file of a map, if it has names.
+    pub fn of(&self, map: &str) -> Option<&MapObjectNames> {
+        self.maps.get(map).map(|names| &names.file)
+    }
+
     /// Changes the name of an object; an empty one removes it. Gives the file of the map, to be
     /// [saved](MapObjectNames::save).
     pub fn set(&mut self, map: &str, object: &str, name: &str) -> &MapObjectNames {
@@ -117,8 +122,13 @@ impl NamesOfMap {
 }
 
 impl MapObjectNames {
+    /// The file in the project.
+    pub fn path(&self) -> Result<VfsPath> {
+        VfsPath::new(&format!("{PROJECT_FOLDER}/{}.json", self.name))
+    }
+
     /// Writes the file into the project. Don't call it while the project is locked.
     pub fn save(&self, files: &ProjectFiles) -> Result<()> {
-        write_json(files, &format!("{PROJECT_FOLDER}/{}.json", self.name), self, Encoder::Relaxed)
+        write_json(files, self.path()?.as_str(), self, Encoder::Relaxed)
     }
 }

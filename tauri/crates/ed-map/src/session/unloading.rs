@@ -13,6 +13,7 @@ use super::saving::save_maps;
 use super::selection::{first_selected, show_map_of_selection};
 use super::views::emit;
 use super::{explained, history, MapSession, MapViews, OpenMap};
+use crate::actions::ChangedLists;
 
 /// What the user wants to happen to the unsaved changes of maps that are closed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -164,7 +165,8 @@ fn is_unsaved(project: &Project, map: &OpenMap) -> bool {
     map.docs().any(|doc| project.documents().is_unsaved(doc))
 }
 
-/// Closes a map, saved or not: its objects leave every selection, and the steps that touched it are dropped.
+/// Closes a map, saved or not: its objects leave every selection, and the steps that touched it are dropped. Community
+/// names and groups that weren't saved with it are again what they were.
 pub(super) fn unload_map(project: &mut Project, map: DocId) -> Result<()> {
     let open = project.parts.get::<MapSession>()?.map(map)?;
     let (name, view, objects) = (open.name().to_owned(), open.view(), open.below(open.root()));
@@ -178,6 +180,7 @@ pub(super) fn unload_map(project: &mut Project, map: DocId) -> Result<()> {
             tracing::error!("{:?} of {name}: {error}", bank.kind());
         }
     }
+    ChangedLists::take_back(project, &name);
     let first = first_selected(project, view)?;
     MapViews::deselect(project, &objects);
     let dropped = MapSession::close(project, map)?;
