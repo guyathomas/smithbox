@@ -33,7 +33,7 @@ The crate `sb-viewport`, module `math_camera`: what the renderer, the viewport a
 - `RefCount` is `Arc`.
 - `IsPressedOrRepeated`, `IsPressed_IgnoreModifiers` and `HasArrowSelection` serve lists and shortcuts, not the viewport. The page has its own key repeat. In the map editor it is for undo, redo and the keys that move the selection by a step (`TranslateAction`): 0.35 s, then every 0.075 s.
 - `RenderScene.ToggleDrawFilter` and `SetDrawFilter`: renderer-scene-core. `Matrix4x4.CreateLookAt` (for looking from the sun): the package that draws shadows, to add to `sb_io::numerics`.
-- The JSON form of `InputFrame`, `ViewMode` and the others: renderer-presenter and renderer-viewport-host add the derives they need here.
+- The JSON form of `InputFrame` isn't needed, because the page sends `InputEvent`. That of `ViewMode` and the others: renderer-viewport-ui, whose commands have them.
 
 ## Bugs of the C#
 

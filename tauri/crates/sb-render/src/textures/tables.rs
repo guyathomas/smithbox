@@ -56,6 +56,8 @@ pub struct TextureTables {
     volumes: Table,
     texture_set: Set,
     cube_and_volume_set: Set,
+    /// Called when a texture was put into a table
+    filled: Mutex<Option<Arc<dyn Fn() + Send + Sync>>>,
 }
 
 /// One or more tables that are bound together, then how many textures each has bound
@@ -113,7 +115,15 @@ impl TextureTables {
         }
         let texture_set = Set::new(gpu, "textures", &[&textures], changes)?;
         let cube_and_volume_set = Set::new(gpu, "cubes and volumes", &[&cubes, &volumes], more_changes)?;
-        Ok(Self { gpu: gpu.clone(), textures, cubes, volumes, texture_set, cube_and_volume_set })
+        Ok(Self {
+            gpu: gpu.clone(),
+            textures,
+            cubes,
+            volumes,
+            texture_set,
+            cube_and_volume_set,
+            filled: Mutex::new(None),
+        })
     }
 
     pub(super) fn table(&self, kind: TextureKind) -> &Table {
@@ -126,6 +136,19 @@ impl TextureTables {
 
     pub(super) fn gpu(&self) -> &Gpu {
         &self.gpu
+    }
+
+    /// Sets what is called, on any thread, after a texture was put into a table: pictures that were drawn before may lack it.
+    pub fn wake_with(&self, wake: impl Fn() + Send + Sync + 'static) {
+        *self.filled.lock() = Some(Arc::new(wake));
+    }
+
+    pub(super) fn tell_filled(&self) {
+        // Not with the lock held, since it may lock what the caller holds
+        let wake = self.filled.lock().clone();
+        if let Some(wake) = wake {
+            wake();
+        }
     }
 
     /// Takes the lowest free slot. `None` if the table is full: what needs one then keeps the default texture.
