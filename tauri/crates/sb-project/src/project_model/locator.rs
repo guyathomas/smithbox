@@ -300,6 +300,19 @@ impl Locator {
         lists.sort_into_kinds();
         lists.files.len() - before
     }
+
+    /// Takes a file out of the lists, such as one that only the project had and that was deleted.
+    pub fn remove(&mut self, path: &VfsPath) {
+        if self.find(path).is_none() {
+            return;
+        }
+        let lists = Arc::make_mut(&mut self.0);
+        lists.by_path.remove(path);
+        lists.copies.retain(|(key, _)| key != path.key());
+        lists.files.retain(|entry| entry.path != *path);
+        lists.unvalidated.retain(|entry| entry.path != *path);
+        lists.sort_into_kinds();
+    }
 }
 
 impl Lists {

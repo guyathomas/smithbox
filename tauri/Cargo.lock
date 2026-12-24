@@ -1252,9 +1252,12 @@ name = "ed-gparam"
 version = "3.0.0"
 dependencies = [
  "indexmap",
+ "parking_lot",
  "sb-containers",
  "sb-contract",
+ "sb-core",
  "sb-edit",
+ "sb-fields",
  "sb-io",
  "sb-project",
  "sb-scripts",
@@ -1262,6 +1265,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tracing",
+ "ts-rs",
 ]
 
 [[package]]

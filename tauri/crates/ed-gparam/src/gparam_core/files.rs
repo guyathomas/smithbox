@@ -10,7 +10,7 @@ use sb_containers::{BinderFile, Bnd4, DcxType, ReadOptions};
 use sb_contract::{AppError, DocId, Part, Project, Result, TaskContext};
 use sb_edit::{wait_for_saves, DocKey, Edit, IdBlocks, Replaced, UnsavedRule};
 use sb_project::project_model::{containers_game, read_options, FileEntry, FileKind, ProjectModel};
-use sb_project::vfs::{FileSystem, VfsPath};
+use sb_project::vfs::{FileSystem, ProjectFiles, VfsPath};
 use sb_scripts::gparam::Gparam;
 use sb_settings::{Localization, Settings};
 
@@ -95,6 +95,10 @@ pub struct Reader {
 }
 
 impl Reader {
+    pub(super) fn files(&self) -> &ProjectFiles {
+        &self.model.files
+    }
+
     pub fn new(project: &Project) -> Result<Self> {
         let model = project.parts.get::<ProjectModel>()?.clone();
         let settings = project.shared.get::<Settings>();
@@ -186,7 +190,7 @@ pub(super) fn find_entry(binder: &Bnd4, name: &str) -> Option<usize> {
     named.clone().find(|(_, entry)| is_gparam(entry)).or_else(|| named.next()).map(|(index, _)| index)
 }
 
-fn find_open(project: &Project, path: &VfsPath) -> Option<DocId> {
+pub(super) fn find_open(project: &Project, path: &VfsPath) -> Option<DocId> {
     project.documents().find(&DocKey::new(EDITOR, path.as_str()))
 }
 

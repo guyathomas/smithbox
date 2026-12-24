@@ -33,13 +33,15 @@ export interface Mock {
 
 type Result = Exclude<TaskResult, { kind: 'Bytes' }> | { kind: 'Bytes'; bytes: ArrayBuffer }
 
+// Never the same twice: what still follows a task of an earlier test would take the result of a later one
+let nextTask = 1
+
 /** Lasts until the next one. A command without a handler fails. */
 export function mockBackend(first: MockHandlers = {}): Mock {
   const handlers: Record<string, ((args: never, context: MockContext) => unknown) | undefined> = { ...first }
   const calls: Call[] = []
   const tasks = new Map<number, { info: TaskInfo; result: Result }>()
   let listener: (event: Event) => void = () => {}
-  let nextTask = 1
 
   async function answer(call: Call, progress: MockContext['progress'] = () => {}): Promise<unknown> {
     const handler = handlers[call.name]

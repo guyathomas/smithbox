@@ -8,20 +8,19 @@ the like: groups of fields, each with rows of an ID, a time of day and a value.
 | Package | Where | State |
 |---|---|---|
 | script-gparam-core | `crates/ed-gparam/src/gparam_core` | written, checked by other agents, in pull request 57 |
-| script-gparam-ui | `crates/ed-gparam`, `ui/src/editors/gparam` | not started, the next one |
-| script-gparam-search-massedit, script-gparam-transfer | `crates/ed-gparam` | not started, after the UI |
+| script-gparam-ui | `crates/ed-gparam`, `ui/src/editors/gparam` | written, in pull request 107 |
+| script-gparam-search-massedit, script-gparam-transfer | `crates/ed-gparam` | not started, the next ones |
 | script-gparam-merge, script-gparam-reloader | `crates/ed-gparam` | not started (wave 6) |
 | script-gparam-viewport | `crates/ed-map` | not started (wave 5) |
 
-There is no unfinished branch. The backend has no commands and no page yet, so the program shows nothing of it. What it exports and
-how to use it is in `docs/packages/script-gparam-core.md`; read that first. The C# original is
+There is no unfinished branch. Read `docs/packages/script-gparam-core.md` for the files and edits and
+`docs/packages/script-gparam-ui.md` for the page and its commands first. The C# original is
 `src/Smithbox.Program/Editors/Gparam Editor/`, and `docs/map-script-2.md` says which folder belongs to which package.
 
 ## Next step
 
-script-gparam-ui: the commands and the lists of files, groups, fields and values. The edits are all there (`GparamEdit::..`), each
-as one step of undo. A dragged value is `take_back()`, make the edit, `live(..)`. `ed-param` is the example for the page and the
-commands.
+script-gparam-search-massedit and script-gparam-transfer. Their tools and menu entries go into the page that is there:
+`ui/src/editors/gparam/ui/menus.ts` and `panels.ts`. Every edit they need is in `GparamEdit`, each as one step of undo.
 
 ## What other packages have to know
 
@@ -57,4 +56,4 @@ No real game file and no real Oodle library was tried. For the maintainer:
   (in `tauri/`) opens, edits and saves every GPARAM file of each installed game in a project of its own; the games aren't changed.
   Needs real game files, and the real Oodle library for those with Kraken. Every later GPARAM package rests on it.
 - A project whose GPARAM files were saved here opens in the C# program, and the game shows the change: one each of Bloodborne
-  (`gparambnd`), Dark Souls II (`.fltparam`), and Sekiro or Elden Ring. Can wait for script-gparam-ui, which makes such edits easy.
+  (`gparambnd`), Dark Souls II (`.fltparam`), and Sekiro or Elden Ring.

@@ -1,0 +1,42 @@
+{
+  "Entries": [
+    { "Key": "GPARAM_View_Last", "Text": "The last view stays open." },
+    { "Key": "GPARAM_List_Options", "Text": "{0}: options" },
+    { "Key": "GPARAM_List_Search", "Text": "{0}: search" },
+    { "Key": "GPARAM_List_No_Match", "Text": "Nothing here" },
+    { "Key": "GPARAM_File_Opening", "Text": "Opening {0}" },
+    { "Key": "GPARAM_File_Open_Failed", "Text": "{0} can't be opened" },
+    { "Key": "GPARAM_FileList_Copy_As_Title", "Text": "Copy {0}" },
+    {
+      "Key": "GPARAM_Groups_Choose_File",
+      "Text": "Choose a file to see its groups."
+    },
+    {
+      "Key": "GPARAM_Fields_Choose_Group",
+      "Text": "Choose a group to see its fields."
+    },
+    {
+      "Key": "GPARAM_Values_Choose_Field",
+      "Text": "Choose a field to see its values."
+    },
+    {
+      "Key": "GPARAM_Groups_None_Missing",
+      "Text": "The file has all groups that are known."
+    },
+    {
+      "Key": "GPARAM_Fields_None_Missing",
+      "Text": "The group has all fields that are known for it."
+    },
+    { "Key": "GPARAM_Add_Nothing_Chosen", "Text": "Tick what to add." },
+    { "Key": "GPARAM_Values_None", "Text": "This field has no values." },
+    { "Key": "GPARAM_Values_Add_First", "Text": "Add a Value" },
+    {
+      "Key": "GPARAM_Values_Offset_Hint",
+      "Text": "What {0} adds to the ID of each value. An ID that is taken moves up to the next free one."
+    },
+    {
+      "Key": "GPARAM_Undo_All_Prompt",
+      "Text": "Undo all {0} steps of this view?"
+    }
+  ]
+}
