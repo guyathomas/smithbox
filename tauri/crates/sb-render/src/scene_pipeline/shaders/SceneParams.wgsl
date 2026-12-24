@@ -98,7 +98,7 @@ struct sceneParams {
     wireframeColor: vec4<f32>,
     wireframeParams: vec4<f32>,
 
-    lightClusterStart: u32,
+    padLightCluster: u32,
     lightClustersBuilt: u32,
     lightClusterDepth: vec4<f32>,
 }

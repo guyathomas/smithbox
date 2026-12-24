@@ -5,6 +5,7 @@ pub mod flver_geometry;
 pub mod flver_materials;
 pub mod flver_model;
 pub mod gpu_core;
+pub mod lighting;
 pub mod presenter;
 pub mod resources;
 pub mod scene_core;

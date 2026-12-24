@@ -166,11 +166,11 @@ record! {
         /// x: how many pixels the lines are wide, y: 1 to leave out the surfaces
         pub wireframe_params: Vector4,
 
-        /// The first row of the light clusters in the materials, in units of 16 bytes
-        pub light_cluster_start: u32,
-        /// 0: there are none in this frame, so that all lights have to be gone through
+        _light_cluster: u32,
+        /// Whether [`ViewTextures::light_clusters`](super::ViewTextures::light_clusters) are there. If not, all lights have to be gone
+        /// through.
         pub light_clusters_built: u32,
-        _light_cluster: [u32; 2],
+        _light_clusters: [u32; 2],
         /// x: where the clusters begin, y: how many there are each time the depth doubles, z: where the last one ends
         pub light_cluster_depth: Vector4,
     }
@@ -254,9 +254,9 @@ impl SceneParams {
             camera_clip: Vector4::ZERO,
             wireframe_color: Vector4::ZERO,
             wireframe_params: Vector4::ZERO,
-            light_cluster_start: 0,
+            _light_cluster: 0,
             light_clusters_built: 0,
-            _light_cluster: [0; 2],
+            _light_clusters: [0; 2],
             light_cluster_depth: Vector4::ZERO,
         }
     }

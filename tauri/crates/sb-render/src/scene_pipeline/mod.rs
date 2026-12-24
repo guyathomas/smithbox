@@ -53,10 +53,12 @@ pub use picking::{picking_targets, PickFrom, Picked, PICKING_FORMAT, PICKING_REA
 pub use pipeline::{PipelineError, ScenePipeline};
 pub use post_effects::*;
 pub use profile::{RenderFamily, RenderProfile};
+pub(crate) use record::record;
 pub use record::Record;
 pub use target::{
     depth_state, overlay_targets, scene_targets, SceneTarget, DEPTH_FORMAT, LINEAR_OUTPUT, SCENE_FORMATS,
 };
+pub(crate) use view_group::buffer as create_buffer;
 pub use view_group::{LightingBuffer, ViewGroup, ViewLayout, ViewTextures};
 
 /// The shader files of this package, for [`SceneResources::new`](crate::scene_core::SceneResources::new)
