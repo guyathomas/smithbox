@@ -71,7 +71,7 @@ impl Save {
         let current = fs
             .try_read(path)?
             .ok_or_else(|| AppError { message: self.words.format(gone, &[&path.as_str()]), ..fs.missing(path) })?;
-        self.check_counts()?;
+        check_counts(&self.gparam, &self.words)?;
         let plain = self.gparam.to_bytes()?;
         let data = self.compress(plain, self.compression)?;
         if !is_binder {
@@ -92,26 +92,30 @@ impl Save {
         files.write(path, &self.compress(binder.to_bytes()?, compression)?)
     }
 
-    /// The writer would give up too, but not in words for the user.
-    fn check_counts(&self) -> Result<()> {
-        let limit = if self.gparam.version < GparamVersion::V6 { u8::MAX.into() } else { i16::MAX as usize };
-        for group in &self.gparam.params {
-            for field in &group.fields {
-                let count = field.values.len();
-                if count > limit {
-                    let arguments: [&dyn Argument; 4] = [&field.key, &group.key, &count, &limit];
-                    return Err(AppError::invalid(self.words.format("GPARAM_Save_Too_Many_Values", &arguments)));
-                }
+    fn compress(&self, plain: Vec<u8>, compression: DcxType) -> Result<Vec<u8>> {
+        compress(&self.words, plain, compression)
+    }
+}
+
+/// The writer would give up too, but not in words for the user.
+pub(super) fn check_counts(gparam: &Gparam, words: &Localization) -> Result<()> {
+    let limit = if gparam.version < GparamVersion::V6 { u8::MAX.into() } else { i16::MAX as usize };
+    for group in &gparam.params {
+        for field in &group.fields {
+            let count = field.values.len();
+            if count > limit {
+                let arguments: [&dyn Argument; 4] = [&field.key, &group.key, &count, &limit];
+                return Err(AppError::invalid(words.format("GPARAM_Save_Too_Many_Values", &arguments)));
             }
         }
-        Ok(())
     }
+    Ok(())
+}
 
-    /// As it was: `ParamEditor_CompressionOverride` isn't for these files, as in C#.
-    fn compress(&self, plain: Vec<u8>, compression: DcxType) -> Result<Vec<u8>> {
-        let words = self.words.clone();
-        // Its own text is about that setting
-        let text: Text = Arc::new(move |_, _| words.get("GPARAM_Save_Compression_Failed").to_owned());
-        compress_for_save(plain, compression, &text)
-    }
+/// As it was: `ParamEditor_CompressionOverride` isn't for these files, as in C#.
+pub(super) fn compress(words: &Arc<Localization>, plain: Vec<u8>, compression: DcxType) -> Result<Vec<u8>> {
+    let words = words.clone();
+    // Its own text is about that setting
+    let text: Text = Arc::new(move |_, _| words.get("GPARAM_Save_Compression_Failed").to_owned());
+    compress_for_save(plain, compression, &text)
 }

@@ -9,6 +9,7 @@
 
 mod annotations;
 mod changes;
+mod copying;
 mod doc;
 mod editor;
 mod edits;
@@ -25,6 +26,7 @@ pub use annotations::{
     EnumOption, FieldAnnotation, GparamAnnotations, GparamEnum, GroupAnnotation, Language, LanguageText,
 };
 pub use changes::GparamEdit;
+pub use copying::{copy_as, delete_copy, is_in_project};
 pub use doc::{Field, GparamDoc, Group};
 pub use editor::GparamEditor;
 pub use edits::{CopyTo, RowPlace, Slots};
@@ -34,7 +36,7 @@ pub use value::{Change, Value, ValueRow, ValueType};
 
 const EDITOR: &str = "gparam";
 
-/// There are no commands: those of the lists and the fields are in `script-gparam-ui`.
+/// The commands of the lists and the fields are in [`ui`](crate::ui).
 pub fn register(r: &mut Registry) {
     r.editor(Arc::new(GparamEditor));
 }

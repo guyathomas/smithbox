@@ -63,7 +63,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Event scripts, talk scripts | script-emevd-core #64, script-esd-dlse-edd #40, script-esd-core #62 | | [event scripts](handover/event-scripts.md), [talk scripts](handover/talk-scripts.md) |
 | Time acts | script-tae-data #36, script-tae-edit #68 | | [packages/script-tae-edit.md](packages/script-tae-edit.md) |
 | Cutscenes | script-cutscene-core #106 | | [packages/script-cutscene-core.md](packages/script-cutscene-core.md) |
-| GPARAM | script-gparam-core #57 | | [GPARAM](handover/gparam.md) |
+| GPARAM | script-gparam-core #57, script-gparam-ui #107 | | [GPARAM](handover/gparam.md) |
 | Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72 | | [Lua](handover/lua.md) |
 | Sound | script-sound-formats #11, script-sound-backend #38 | | [sound](handover/sound.md) |
 | Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |
@@ -127,6 +127,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W30 | With the first viewport: drag objects with the arrows, squares, rings and cubes, also with Ctrl for the grid and the steps, and also a grid. It feels as in the C# program | moving things in the Map and Model Editor and in every tool with handles |
 | W31 | In a running game without anti-cheat: a changed param value shows after Reload Selected Param; an item, a weapon with an Ash of War, a Nightreign relic with chosen effects and a SpEffect reach the player. Steps in [param-reloader](packages/param-reloader.md) | the Param Reloader, later the reloaders of texts, GPARAM and effects |
 | W32 | Once there is a Cutscene Editor: a cutscene of an installed game opens. After Set Length, a new actor or camera keys it is saved, and plays in the game | Cutscene Editor |
+| W33 | The GPARAM Editor with an installed game: names and descriptions are there, a value and a colour can be edited, duplicated, deleted and undone, and what was saved shows in the game. Copy As makes a file that the C# program opens | GPARAM Editor |
 
 ### With real game files, for each game you have
 

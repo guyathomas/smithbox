@@ -9,6 +9,7 @@ use super::annotations::GparamAnnotations;
 use super::files::{close, GparamFiles};
 use super::saving::{pending_files, Which};
 use super::EDITOR;
+use crate::ui::GparamViews;
 
 /// `Editor` of the contract. Files are opened by [`open`](super::open) when the user wants to see them.
 pub struct GparamEditor;
@@ -33,6 +34,7 @@ impl Editor for GparamEditor {
             self.unload(project);
             project.parts.insert(annotations);
             project.parts.insert(GparamFiles::default());
+            project.parts.insert(GparamViews::default());
             Ok(())
         })
     }
@@ -47,6 +49,7 @@ impl Editor for GparamEditor {
                 tracing::error!("A GPARAM file wasn't closed: {error}");
             }
         }
+        project.parts.remove::<GparamViews>();
         project.parts.remove::<GparamFiles>();
         project.parts.remove::<GparamAnnotations>();
     }
@@ -61,9 +64,16 @@ impl Editor for GparamEditor {
     fn save(&self, cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
         sb_edit::save(cx, |project| match scope {
             SaveScope::All => pending_files(project, Which::Unsaved),
-            // `script-gparam-ui` has the views. It gives the file that this one shows to `Which::One`
-            SaveScope::Current { .. } => Ok(Vec::new()),
+            SaveScope::Current { view } => {
+                let view = project.parts.get::<GparamViews>()?.get(view)?;
+                let doc = view.shown(project)?.doc.map(|doc| doc.id);
+                doc.map_or(Ok(Vec::new()), |doc| pending_files(project, Which::One(doc)))
+            }
         })
+    }
+
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        GparamViews::navigate(project, command)
     }
 
     fn mark_unsaved(&self, project: &mut Project) {

@@ -40,7 +40,7 @@ export { default as VanillaMark } from './VanillaMark.svelte'
 export { default as VirtualList, type DropWhere } from './VirtualList.svelte'
 
 export { hasText, look, setLook, setTexts, setTheme, startKit, t, type Colors, type Look } from './backend.svelte'
-export type { Color } from './color'
+export { fromHsv, toHsv, type Color } from './color'
 export { confirm, type Question } from './confirm'
 export { drag, drop, type DragData, type DragMove, type DragOptions, type DropOptions, type DropPlace } from './drag'
 export { finishEdits, joinEdits } from './edit.svelte'
