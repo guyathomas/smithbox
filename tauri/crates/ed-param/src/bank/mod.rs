@@ -20,6 +20,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use indexmap::IndexMap;
+use sb_containers::DcxType;
 use sb_contract::{AppError, DocId, Part, Registry, Result};
 use sb_edit::IdBlocks;
 use sb_io::encoding::to_lower_invariant;
@@ -37,6 +38,7 @@ pub(crate) use upgrade::param_name;
 pub use upgrade::replace_regulation;
 
 use diff::DiffCache;
+use doc::Origin;
 use files::ParamFile;
 
 /// There are no commands: those of the lists, the fields and the editing are in their packages.
@@ -85,6 +87,13 @@ pub struct Bank {
 }
 
 impl Bank {
+    /// Params that are in no file, for what only reads them. They have no ids and can't be edited or saved.
+    pub fn of_params(params: impl IntoIterator<Item = (String, Param)>) -> Self {
+        let origin = || Origin { file: 0, file_type: None, compression: DcxType::None };
+        let doc = |(name, param): (String, Param)| (to_lower_invariant(&name), ParamDoc::new(name, param, origin()));
+        Self { docs: params.into_iter().map(doc).collect(), ..Self::default() }
+    }
+
     pub fn name(&self) -> &str {
         &self.name
     }

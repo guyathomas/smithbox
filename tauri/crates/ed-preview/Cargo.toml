@@ -1,0 +1,28 @@
+[package]
+name = "ed-preview"
+description = "What the previews of several editors share: characters put together from their parts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-assets.workspace = true
+sb-containers.workspace = true
+sb-contract.workspace = true
+sb-facegen.workspace = true
+sb-io.workspace = true
+sb-params.workspace = true
+sb-project.workspace = true
+sb-render.workspace = true
+sb-resources.workspace = true
+sb-settings.workspace = true
+ed-param.workspace = true
+indexmap.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+sb-edit.workspace = true
