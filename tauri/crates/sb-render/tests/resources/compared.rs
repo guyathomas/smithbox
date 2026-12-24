@@ -151,7 +151,7 @@ fn describe<T: Resource>(
 
 /// FNV-1a over the lines
 fn digest(lines: &[String]) -> String {
-    let bytes = lines.iter().flat_map(|line| line.bytes().chain([b'\n']));
+    let bytes = lines.iter().flat_map(|line| line.bytes().chain(*b"\n"));
     let hash =
         bytes.fold(0xcbf2_9ce4_8422_2325_u64, |hash, byte| (hash ^ u64::from(byte)).wrapping_mul(0x100_0000_01b3));
     format!("{} {hash:016x}", lines.len())
