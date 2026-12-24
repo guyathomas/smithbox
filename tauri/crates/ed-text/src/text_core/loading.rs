@@ -17,6 +17,7 @@ use sb_settings::{Assets, Localization, Settings};
 use super::containers::{folder_of, is_obsolete, is_unused, language_of, primary_language, primary_language_of};
 use super::reading::{in_parallel, is_loose, read_container, to_docs, ReadFile, Reader};
 use super::{pending_files, text_of, Container, Naming, Origin, TextAssets, TextBank, TextBanks, Which};
+use crate::ui::TextViews;
 
 /// The editor's id, also for the keys of its documents.
 pub(super) const EDITOR: &str = "text";
@@ -82,6 +83,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         banks.log_unknown(game, &text);
         project.parts.insert(assets);
         project.parts.insert(banks);
+        project.parts.insert(TextViews::default());
         Ok(())
     })?;
     compare_ahead(cx, None);
@@ -159,6 +161,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
     for doc in open {
         project.close_doc(doc)?;
     }
+    project.parts.remove::<TextViews>();
     project.parts.remove::<TextBanks>();
     project.parts.remove::<TextAssets>();
     Ok(())
@@ -303,10 +306,15 @@ impl Editor for TextEditor {
         unsaved
     }
 
-    /// There are no views yet, so what a view shows isn't known: `Current` saves everything unsaved too. Package
-    /// `script-text-ui` gives its container to [`save_containers`](super::save_containers).
-    fn save(&self, cx: &TaskContext, _scope: SaveScope) -> Result<SaveReport> {
-        sb_edit::save(cx, |project| pending_files(project, None))
+    /// `Current` is the container that the view shows.
+    fn save(&self, cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
+        sb_edit::save(cx, |project| match scope {
+            SaveScope::All => pending_files(project, None),
+            SaveScope::Current { view } => {
+                let container = project.parts.get::<TextViews>()?.get(view)?.container_id();
+                container.map_or(Ok(Vec::new()), |container| pending_files(project, Some(&[container])))
+            }
+        })
     }
 
     fn mark_unsaved(&self, project: &mut Project) {
@@ -317,5 +325,17 @@ impl Editor for TextEditor {
         }
     }
 
-    // `reveal` and `navigate` come with the views. `refuse` isn't there on purpose: a save has its own copy of the texts.
+    fn reveal(&self, project: &mut Project, view: u32, objects: &[u32]) {
+        let Some(entry) = objects.first() else { return };
+        // The view can have been closed meanwhile
+        if let Err(error) = TextViews::reveal(project, view, *entry) {
+            tracing::debug!("A text entry isn't shown: {error}");
+        }
+    }
+
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        TextViews::navigate(project, command)
+    }
+
+    // `refuse` isn't there on purpose: a save has its own copy of the texts
 }

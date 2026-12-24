@@ -73,10 +73,7 @@ the first of a role 25 µs, comparison after an edit 50 µs, save 26 ms. Without
 
 ## Left to the others
 
-- script-text-ui: views, selection, filters, the shortened list texts. The list of entries depends on them, so there is no `ListSource` here.
-  `TextEditor::reveal`, `navigate` and `SaveScope::Current` belong into `loading.rs`, as an editor is registered once; until then `Current` saves
-  everything unsaved. A reveal can name an entry that isn't there: show the FMG that `doc_of` gives. After a failed `text/read` ask for the list
-  again. An empty field of an entry without a text is null, not `""`, which would be a change. Call `text/preload` when the primary language changes.
+- script-text-ui has the views, the selection and the lists; see [there](script-text-ui.md).
 - script-text-tools: the regular expressions of a replacement (`searched(.., true)` says where; texts that are null don't count), exports, language
   sync. `FmgDiff` is also what `FmgDifferenceFinder` needs. script-text-merge: `load_other`, `read_containers`, `diff`, `banks.remove_other`.
 

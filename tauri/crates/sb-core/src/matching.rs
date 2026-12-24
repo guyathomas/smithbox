@@ -88,6 +88,30 @@ pub fn contains_ignore_case(text: &str, part: &str) -> bool {
     part.is_empty() || text.windows(part.len()).any(|window| window == part)
 }
 
+/// `Regex.Replace` of a text, not of a pattern, with `RegexOptions.IgnoreCase | RegexOptions.CultureInvariant`.
+pub fn replace_ignore_case(text: &str, find: &str, with: &str) -> String {
+    let find: Vec<_> = find.chars().map(fold).collect();
+    if find.is_empty() {
+        return text.to_owned();
+    }
+    let chars: Vec<_> = text.chars().collect();
+    let (mut result, mut at) = (String::with_capacity(text.len()), 0);
+    while at < chars.len() {
+        let is_here = chars.len() - at >= find.len() && chars[at..].iter().zip(&find).all(|(c, f)| fold(*c) == *f);
+        match is_here {
+            true => {
+                result.push_str(with);
+                at += find.len();
+            }
+            false => {
+                result.push(chars[at]);
+                at += 1;
+            }
+        }
+    }
+    result
+}
+
 fn fold(c: char) -> char {
     let mut upper = c.to_uppercase();
     match (upper.next(), upper.next()) {
@@ -101,7 +125,7 @@ fn fold(c: char) -> char {
 
 #[cfg(test)]
 mod tests {
-    use super::contains_ignore_case;
+    use super::{contains_ignore_case, replace_ignore_case};
 
     #[test]
     fn contains_as_dotnet_does() {
@@ -112,5 +136,14 @@ mod tests {
         assert!(!contains_ignore_case("STRASSE", "ß"));
         // The Kelvin sign is no K
         assert!(!contains_ignore_case("k", "\u{212A}"));
+    }
+
+    #[test]
+    fn replaces_as_dotnet_does() {
+        assert_eq!(replace_ignore_case("Sea seas", "SEA", "$0"), "$0 $0s");
+        assert_eq!(replace_ignore_case("aaa", "aa", "b"), "ba");
+        assert_eq!(replace_ignore_case("Über.", ".", ""), "Über");
+        assert_eq!(replace_ignore_case("ab", "abc", "x"), "ab");
+        assert_eq!(replace_ignore_case("ab", "", "x"), "ab");
     }
 }

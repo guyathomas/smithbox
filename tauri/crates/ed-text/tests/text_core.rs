@@ -1732,7 +1732,7 @@ fn a_save_that_fails_keeps_the_file_and_the_marks() {
         true => Err(AppError::refused("in use")),
         false => Ok(()),
     });
-    let report = TextEditor.save(&world.cx(), SaveScope::Current { view: 0 }).unwrap();
+    let report = TextEditor.save(&world.cx(), SaveScope::All).unwrap();
     assert_eq!(report.saved.len(), 1, "{report:?}");
     assert_eq!(report.failed.iter().map(|file| file.error.code).collect::<Vec<_>>(), [ErrorCode::Refused]);
     assert_eq!(names(&unsaved()), [ITEM]);

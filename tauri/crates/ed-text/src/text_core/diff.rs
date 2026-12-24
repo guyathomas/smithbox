@@ -109,7 +109,7 @@ impl DiffCache {
 
 /// Whether the user wants to see what differs from the game (`TextEditor_Include_Vanilla_Cache`). The functions of
 /// [`TextBanks`] answer in any case.
-pub(super) fn is_wanted(project: &Project) -> bool {
+pub(crate) fn is_compared(project: &Project) -> bool {
     project.shared.get::<Settings>().text_editor.TextEditor_Include_Vanilla_Cache
 }
 
@@ -187,7 +187,7 @@ impl TextBanks {
         let pairs: Vec<_> = cx.read(|project| {
             let banks = project.parts.get::<Self>()?;
             let docs: Vec<_> = match container {
-                _ if !is_wanted(project) => Vec::new(),
+                _ if !is_compared(project) => Vec::new(),
                 None => banks.primary.docs().collect(),
                 Some(id) => {
                     let place = banks.place_of(id).and_then(|(which, index)| banks.bank(which)?.containers.get(index));
@@ -212,7 +212,7 @@ impl TextBanks {
 /// How a container compares with the game's: of one that is read the texts as they are now, otherwise the file. That answer
 /// is `None` until the file was compared, which happens in the background. Always `None` when the user doesn't want to see it.
 pub(super) fn container_status(project: &Project, container: &Container) -> Result<VanillaStatus> {
-    if !is_wanted(project) {
+    if !is_compared(project) {
         return Ok(VanillaStatus::None);
     }
     match project.parts.get::<TextBanks>()?.read_status(container) {

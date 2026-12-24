@@ -20,7 +20,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
 | 2 | Engines, shared services, renderer core | 37 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 45 of 59 | |
-| 4 | Editor interfaces, rest of the renderer | 3 of 66 | |
+| 4 | Editor interfaces, rest of the renderer | 4 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
 | 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
 
@@ -56,7 +56,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66, param-ui-mass-edit #75, param-weapon-generator #104, param-reloader #105 | | [weapon generator](packages/param-weapon-generator.md), [reloader](packages/param-reloader.md), [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md) |
 | Shared interface | core-preferences-ui #16, core-metadata-ui #27, core-reference-helpers #32, core-code-editor and core-timeline #43, core-composition #92 | | [code editor and timeline](handover/code-editor-and-timeline.md) |
 | Running game, file checks | core-game-link #47, core-game-read-formats and core-game-read-havok #60 | | [game link](handover/game-link-and-file-checks.md) |
-| Text, MCP server | script-text-core #31, core-mcp-host #49 | | |
+| Text, MCP server | script-text-core #31, script-text-ui #110, core-mcp-host #49 | | [packages/script-text-ui.md](packages/script-text-ui.md) |
 | 3D view | renderer-gpu-core #25, renderer-math-camera and renderer-material-definitions #26, renderer-locators #21, renderer-undo-selection #48, renderer-presenter #46, renderer-textures #58, renderer-animation-data #70, renderer-scene-core #78, renderer-resources #79, renderer-scene-pipeline #81, renderer-shaders-basic #82, renderer-flver-geometry #83, renderer-flver-materials #84, renderer-lighting #85, renderer-shaders-flver-base and -surfaces #86, renderer-mesh-proxies #87, renderer-debug-primitives #88, renderer-gizmos-grids #89, renderer-viewport-host #90, renderer-viewport-ui #91 | | [3D view](handover/3d-view.md) |
 | Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67, map-actions #77, map-placement-rules #96, map-check-search #97, map-havok-banks #98, map-ds2-generators #99, havok-break-data #100 | | [maps](handover/map-editor.md) |
 | Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35, maptools-recast and maptools-nav-model #56 | maptools-nav-rules, -nvm, -ngp and -generate | [navigation](handover/navigation-mesh.md) |
@@ -128,6 +128,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W31 | In a running game without anti-cheat: a changed param value shows after Reload Selected Param; an item, a weapon with an Ash of War, a Nightreign relic with chosen effects and a SpEffect reach the player. Steps in [param-reloader](packages/param-reloader.md) | the Param Reloader, later the reloaders of texts, GPARAM and effects |
 | W32 | Once there is a Cutscene Editor: a cutscene of an installed game opens. After Set Length, a new actor or camera keys it is saved, and plays in the game | Cutscene Editor |
 | W33 | The GPARAM Editor with an installed game: names and descriptions are there, a value and a colour can be edited, duplicated, deleted and undone, and what was saved shows in the game. Copy As makes a file that the C# program opens | GPARAM Editor |
+| W34 | The Text Editor with an installed game: a name with its summary and description is changed, duplicated, deleted and undone, and what was saved shows in the game. "Go to Text" from a param row opens the right entry | Text Editor |
 
 ### With real game files, for each game you have
 

@@ -1,0 +1,22 @@
+{
+  "Entries": [
+    { "Key": "TEXT_View_Last", "Text": "The last view stays open." },
+    { "Key": "TEXT_Link_Not_Found", "Text": "There is no text with the ID {0} in {1}." },
+    { "Key": "TEXT_Too_Many_Entries", "Text": "That makes more than {0} entries at once." },
+    { "Key": "TEXT_Container_Opening", "Text": "Reading {0}..." },
+    { "Key": "TEXT_Container_Open_Failed", "Text": "{0} couldn't be read" },
+    { "Key": "TEXT_Files_Choose_Container", "Text": "Select a container to see its files." },
+    { "Key": "TEXT_Contents_Choose_Entry", "Text": "Select an entry to see its text." },
+    { "Key": "TEXT_List_No_Match", "Text": "Nothing matches the search." },
+    { "Key": "TEXT_Entries_None", "Text": "This file has no entries." },
+    { "Key": "TEXT_Duplicate_By_Action", "Text": "Duplicate by Offset..." },
+    { "Key": "TEXT_Duplicate_By_Action_TT", "Text": "Duplicate the selected entries several times, each copy at an ID that is higher by the offset." },
+    { "Key": "TEXT_Find_Title", "Text": "Find Entry" },
+    { "Key": "TEXT_Find_Next", "Text": "Find Next" },
+    { "Key": "TEXT_Undo_All_Prompt", "Text": "Undo all {0} steps of this view?" },
+    { "Key": "TEXT_Creator_Result", "Text": "Created {0} entries." },
+    { "Key": "TEXT_Creator_Invalid_Amount", "Text": "The amount must be a whole number that isn't negative." },
+    { "Key": "TEXT_Creator_Apply_Template", "Text": "Use a Template" },
+    { "Key": "TEXT_Creator_Template_Remove_Action", "Text": "Remove the last entry of the template." }
+  ]
+}
