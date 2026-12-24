@@ -14,6 +14,7 @@
     VirtualList,
   } from '$lib/kit'
   import { defineMenus, defineShortcuts } from '$lib/shell'
+  import { targetMenu } from '../search_massedit/targets'
   import Header from './Header.svelte'
   import { fileCog, fileMenu, saveSettings, settingKeys, type FileActions } from './menus'
   import { run, settingsOf, useGparam } from './shared.svelte'
@@ -118,7 +119,7 @@
         multiple={false}
         active={panel.file?.row}
         outdated={gparam.outdated}
-        menu={(row) => fileMenu(row, panel, actions)}
+        menu={(row) => [...fileMenu(row, panel, actions), ...targetMenu('File', api.id, view.view, row, panel)]}
       >
         {#snippet empty()}<EmptyState title={t('GPARAM_List_No_Match')} />{/snippet}
       </VirtualList>

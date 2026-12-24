@@ -87,7 +87,7 @@ impl EnumOption {
 }
 
 /// The annotations for the game of a project. A part, there as long as the editor is loaded.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct GparamAnnotations {
     languages: Vec<(Language, Vec<GroupAnnotation>)>,
     enums: Vec<GparamEnum>,

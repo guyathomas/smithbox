@@ -63,7 +63,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Event scripts, talk scripts | script-emevd-core #64, script-esd-dlse-edd #40, script-esd-core #62 | | [event scripts](handover/event-scripts.md), [talk scripts](handover/talk-scripts.md) |
 | Time acts | script-tae-data #36, script-tae-edit #68 | | [packages/script-tae-edit.md](packages/script-tae-edit.md) |
 | Cutscenes | script-cutscene-core #106 | | [packages/script-cutscene-core.md](packages/script-cutscene-core.md) |
-| GPARAM | script-gparam-core #57, script-gparam-ui #107 | | [GPARAM](handover/gparam.md) |
+| GPARAM | script-gparam-core #57, script-gparam-ui #107, script-gparam-search-massedit #108 | | [GPARAM](handover/gparam.md) |
 | Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72 | | [Lua](handover/lua.md) |
 | Sound | script-sound-formats #11, script-sound-backend #38 | | [sound](handover/sound.md) |
 | Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |

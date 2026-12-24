@@ -1,3 +1,4 @@
+use sb_core::matching::{max, min};
 use sb_fields::{EnumDesc, EnumRef, EnumRepr, EnumValue, FieldType, Value};
 use sb_io::{Vector2, Vector3, Vector4};
 use sb_project::vfs::Text;
@@ -238,24 +239,6 @@ impl EditStep {
             Operator::AtMost => min(current, operand),
             _ => current,
         })
-    }
-}
-
-/// `Math.Max`: NaN if either is. Rust's gives the other one.
-fn max(a: f64, b: f64) -> f64 {
-    if a.is_nan() || a > b || (a == b && a.is_sign_positive()) {
-        a
-    } else {
-        b
-    }
-}
-
-/// `Math.Min`: NaN if either is.
-fn min(a: f64, b: f64) -> f64 {
-    if a.is_nan() || a < b || (a == b && a.is_sign_negative()) {
-        a
-    } else {
-        b
     }
 }
 

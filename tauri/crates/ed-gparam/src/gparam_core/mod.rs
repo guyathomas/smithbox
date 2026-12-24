@@ -32,6 +32,7 @@ pub use editor::GparamEditor;
 pub use edits::{CopyTo, RowPlace, Slots};
 pub use files::{close, list, open, reload, GparamFiles, Reader};
 pub use saving::{pending_files, Which};
+pub(crate) use value::float_key;
 pub use value::{Change, Value, ValueRow, ValueType};
 
 const EDITOR: &str = "gparam";

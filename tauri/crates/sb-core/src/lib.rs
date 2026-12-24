@@ -2,6 +2,7 @@
 
 pub mod app_host;
 pub mod filter;
+pub mod matching;
 pub mod props;
 pub mod reference_helpers;
 

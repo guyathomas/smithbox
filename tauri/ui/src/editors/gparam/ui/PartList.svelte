@@ -18,6 +18,7 @@
   } from '$lib/kit'
   import { defineMenus, defineShortcuts, keyText } from '$lib/shell'
   import type { MissingFromGparam } from '../../../bindings/ed-gparam/ui'
+  import { targetMenu } from '../search_massedit/targets'
   import Header from './Header.svelte'
   import { partCog, partMenu, partMenubar, settingKeys, type PartActions, type PartKind } from './menus'
   import { run, settingsOf, useGparam } from './shared.svelte'
@@ -128,7 +129,7 @@
         multiple={false}
         active={shown?.id}
         outdated={gparam.outdated}
-        menu={(row) => partMenu(kind, row, has.add, actions)}
+        menu={(row) => [...partMenu(kind, row, has.add, actions), ...targetMenu(kind, api.id, view.view, row, panel)]}
       >
         {#snippet empty()}
           <EmptyState

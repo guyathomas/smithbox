@@ -16,6 +16,7 @@ use ts_rs::TS;
 
 use super::{history, text, EDITOR};
 use crate::gparam_core::{list, open, Field, GparamDoc, GparamFiles, Group};
+use crate::search_massedit::{self, Resolved, Spots};
 
 /// The views of the editor. There is always one. A closed one leaves its place empty for the next, so that the numbers of the
 /// others stay.
@@ -49,8 +50,8 @@ pub struct GparamView {
     failed: Option<String>,
     group: Option<Place>,
     field: Option<Place>,
-    /// From a link to a file that wasn't open yet: the ID of the value to select.
-    wanted: Option<String>,
+    /// What to select once the file is open.
+    wanted: Option<Wanted>,
     /// Those that were deleted stay in here, and are selected again when an undo brings them back.
     rows: HashSet<u32>,
     /// The one that was clicked last.
@@ -58,6 +59,14 @@ pub struct GparamView {
     searches: HashMap<Searched, Search>,
     /// What Duplicate adds to the ID of a value.
     pub duplicate_offset: i32,
+}
+
+#[derive(Debug, Clone)]
+enum Wanted {
+    /// The ID of a value of the field, from a link.
+    Id(String),
+    /// A result of a search.
+    Spots(Spots),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize, TS)]
@@ -172,19 +181,41 @@ impl GparamView {
         self.wanted = None;
     }
 
-    /// Selects the last value with the ID that a link asked for.
-    fn find_wanted(&mut self, project: &Project) -> Result<()> {
+    /// Selects what a link or a search asked for, once the file is open. `false` when it isn't there.
+    fn find_wanted(&mut self, project: &Project) -> Result<bool> {
         if self.wanted.is_none() {
-            return Ok(());
+            return Ok(true);
         }
         let shown = self.shown(project)?;
-        let Some(doc) = shown.doc else { return Ok(()) };
-        let wanted = self.wanted.take().unwrap_or_default();
-        let Some((field, _)) = shown.field else { return Ok(()) };
-        let found = doc.rows(field).filter(|(_, row)| row.id.to_string() == wanted).last();
-        self.rows = found.iter().map(|(row, _)| *row).collect();
-        self.active = found.map(|(row, _)| row);
-        Ok(())
+        let Some(doc) = shown.doc else { return Ok(true) };
+        let rows = match self.wanted.take() {
+            None => return Ok(true),
+            // The last one with this ID
+            Some(Wanted::Id(wanted)) => {
+                let rows = shown.field.into_iter().flat_map(|(field, _)| doc.rows(field));
+                rows.filter(|(_, row)| row.id.to_string() == wanted).last().map(|(row, _)| row)
+            }
+            Some(Wanted::Spots(spots)) => {
+                let Some(Resolved { group, field, row }) = spots.resolve(doc) else { return Ok(false) };
+                let place = |id, key: &String| Place { id: Some(id), key: key.clone() };
+                let is_other_group = shown.group.is_none_or(|(shown, _)| shown != group);
+                self.group = doc.group(group).map(|found| place(group, &found.key));
+                if let Some((id, field)) = field.and_then(|id| Some((id, doc.field(id)?))) {
+                    if shown.field.is_some_and(|(shown, _)| shown == id) && row.is_none() {
+                        return Ok(true);
+                    }
+                    self.field = Some(place(id, &field.key));
+                } else if is_other_group {
+                    self.field = None;
+                } else {
+                    return Ok(true);
+                }
+                row
+            }
+        };
+        self.rows = rows.into_iter().collect();
+        self.active = rows;
+        Ok(true)
     }
 }
 
@@ -228,6 +259,7 @@ impl GparamViews {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
         project.forget(history(view))?;
+        search_massedit::forget(project, view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }
@@ -314,18 +346,29 @@ impl GparamViews {
         let view = project.parts.get::<Self>()?.active();
         let place = |at: usize| rest.get(at).map(|key| Place { id: None, key: (*key).to_owned() });
         let (group, field) = (place(0), place(1));
-        let wanted = rest.get(2).map(|id| (*id).to_owned());
+        let wanted = rest.get(2).map(|id| Wanted::Id((*id).to_owned()));
         Self::change(project, view, ViewChange::Active, |view| {
             view.select_file(file);
             (view.group, view.field, view.wanted) = (group, field, wanted);
         })?;
+        Self::find_wanted(project, view).map(|_| ())
+    }
+
+    /// Shows what a search found: a file, or something in it. `false` when it isn't there any more. A file that isn't open is read
+    /// afterwards, as with a link.
+    pub(crate) fn jump(project: &mut Project, view: u32, file: VfsPath, to: Option<Spots>) -> Result<bool> {
+        Self::select_file(project, view, file)?;
+        Self::activate(project, view)?;
+        Self::change(project, view, ViewChange::Active, |view| view.wanted = to.map(Wanted::Spots))?;
         Self::find_wanted(project, view)
     }
 
-    fn find_wanted(project: &mut Project, view: u32) -> Result<()> {
+    /// `false` when the file is open and doesn't have it.
+    fn find_wanted(project: &mut Project, view: u32) -> Result<bool> {
         let mut shown = project.parts.get::<Self>()?.get(view)?.clone();
-        shown.find_wanted(project)?;
-        Self::change(project, view, ViewChange::Selection, |view| *view = shown)
+        let is_there = shown.find_wanted(project)?;
+        Self::change(project, view, ViewChange::Active, |view| *view = shown)?;
+        Ok(is_there)
     }
 
     /// The id of a file in the list.
@@ -366,13 +409,16 @@ pub(super) fn open_file(cx: &TaskContext, view: u32) -> Result<()> {
         }
         let failed = opened.as_ref().err().map(|error| error.message.clone());
         GparamViews::change(project, view, ViewChange::Active, |view| view.failed = failed)?;
-        GparamViews::find_wanted(project, view)
+        if GparamViews::find_wanted(project, view)? {
+            return Ok(());
+        }
+        Err(AppError::refused(text(project, "GPARAM_SearchTool_Stale_Result")))
     })?;
     opened.map(|_| ())
 }
 
 /// Whether the list has a file: of Bloodborne's two kinds only one is shown.
-pub(super) fn is_listed(project: &Project, file: &FileEntry) -> bool {
+pub(crate) fn is_listed(project: &Project, file: &FileEntry) -> bool {
     let is_bloodborne = project.parts.get::<ProjectModel>().is_ok_and(|model| model.descriptor.project_type == BB);
     let has_binders = project.shared.get::<Settings>().gparam_editor.GparamEditor_File_List_Display_BB_BND_Files;
     !is_bloodborne || (&*file.extension == "gparambnd") == has_binders

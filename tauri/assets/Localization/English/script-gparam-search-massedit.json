@@ -1,0 +1,15 @@
+{
+  "Entries": [
+    { "Key": "GPARAM_Tool_Toggle_Section", "Text": "{0}: show the list" },
+    { "Key": "GPARAM_SearchTool_Value_Target", "Text": "What is compared" },
+    { "Key": "GPARAM_SearchTool_Comparison", "Text": "How it is compared" },
+    { "Key": "GPARAM_SearchTool_Stopped", "Text": "The search was stopped, so there may be more." },
+    { "Key": "GPARAM_MassEditTool_Finding", "Text": "Still finding the matches." },
+    { "Key": "GPARAM_MassEditTool_Step_Operator", "Text": "What the step does" },
+    { "Key": "GPARAM_MassEditTool_Skip_No_Time", "Text": "The file has no times of day" },
+    {
+      "Key": "GPARAM_MassEditTool_Replaced",
+      "Text": "What is shown was just being replaced, so nothing was changed. Look at it again first."
+    }
+  ]
+}

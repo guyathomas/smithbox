@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use super::number::{parse_number, parse_numbers};
 use super::value::{enum_name, value_text, Numbers};
+use sb_core::matching::{eq_ignore_case, is_same};
 
 /// How the input is compared with a value (`MsbQueryComparison`).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -133,24 +134,4 @@ impl ValueTest {
             |number: f64| self.low.is_none_or(|low| number >= low) && self.high.is_none_or(|high| number <= high);
         Numbers::of(value).is_some_and(|numbers| numbers.iter().any(|number| is_in(*number)))
     }
-}
-
-/// C#'s `Equals`, for which NaN is NaN.
-fn is_same(a: f64, b: f64) -> bool {
-    a == b || (a.is_nan() && b.is_nan())
-}
-
-/// `StringComparison.OrdinalIgnoreCase`: compares character by character in upper case, so that "ß" isn't "SS".
-fn eq_ignore_case(a: &str, b: &str) -> bool {
-    let fold = |c: char| {
-        let mut upper = c.to_uppercase();
-        match (upper.next(), upper.next()) {
-            // For .NET they aren't forms of I and S
-            _ if matches!(c, 'ı' | 'ſ') => c,
-            (Some(upper), None) => upper,
-            // "ᾳ" is "ᾼ" as one character, but Rust only knows "ΑΙ"
-            _ => c.to_lowercase().next().unwrap_or(c),
-        }
-    };
-    a.chars().map(fold).eq(b.chars().map(fold))
 }

@@ -39,7 +39,7 @@ Other editors open a file with `gparam/view/<file>[/<group key>[/<field key>[/<v
 
 ## Left to others
 
-- The search in all files, Mass Edit and its targets in the menus: script-gparam-search-massedit.
+- The search in all files, Mass Edit and its targets in the menus: [script-gparam-search-massedit](script-gparam-search-massedit.md).
 - Copy, paste, import and export of groups, fields and values: script-gparam-transfer.
 - The viewport, and the marks of fields that it shows: script-gparam-viewport.
 

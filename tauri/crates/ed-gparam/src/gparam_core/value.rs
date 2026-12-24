@@ -122,7 +122,7 @@ pub(super) enum Key {
 }
 
 /// `float.Equals` takes 0 and -0 for the same, and one NaN for another.
-pub(super) fn float_key(value: f32) -> u32 {
+pub(crate) fn float_key(value: f32) -> u32 {
     if value.is_nan() {
         f32::NAN.to_bits()
     } else if value == 0.0 {
