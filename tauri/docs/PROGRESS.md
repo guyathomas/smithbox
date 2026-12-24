@@ -53,7 +53,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
 | Area | Merged | Ready or unfinished, see below | Page |
 |---|---|---|---|
-| Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66, param-ui-mass-edit #75 | | [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md) |
+| Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66, param-ui-mass-edit #75, param-weapon-generator #104 | | [weapon generator](packages/param-weapon-generator.md), [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md) |
 | Shared interface | core-preferences-ui #16, core-metadata-ui #27, core-reference-helpers #32, core-code-editor and core-timeline #43, core-composition #92 | | [code editor and timeline](handover/code-editor-and-timeline.md) |
 | Running game, file checks | core-game-link #47, core-game-read-formats and core-game-read-havok #60 | | [game link](handover/game-link-and-file-checks.md) |
 | Text, MCP server | script-text-core #31, core-mcp-host #49 | | |
