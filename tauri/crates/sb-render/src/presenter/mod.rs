@@ -93,6 +93,17 @@ impl Viewports {
         drop(closed);
     }
 
+    /// [`Viewport::changed`] of one of them. What it returns is false if it is closed.
+    pub fn changed(&self, id: ViewportId) -> bool {
+        // Who has the last reference to a viewport waits for its threads, so this takes none
+        self.open.lock().get(&id).map(|viewport| viewport.changed()).is_some()
+    }
+
+    /// For what all scenes share, such as the settings and the textures
+    pub fn all_changed(&self) {
+        self.open.lock().values().for_each(|viewport| viewport.changed());
+    }
+
     /// Where the page connects for pictures. The socket is opened when it is first asked for.
     pub fn socket(self: &Arc<Self>) -> io::Result<SocketAddress> {
         let mut socket = self.socket.lock();

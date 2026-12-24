@@ -76,6 +76,7 @@ impl TextureSlot {
                 self.tables.gpu().report("a callback panicked".to_owned());
             }
         }
+        self.tables.tell_filled();
         Ok(())
     }
 

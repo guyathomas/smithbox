@@ -15,6 +15,7 @@ pub mod resources;
 pub mod scene_core;
 pub mod scene_pipeline;
 pub mod textures;
+pub mod viewport_host;
 
 use sb_contract::Registry;
 /// For the crates that draw: they need the same version

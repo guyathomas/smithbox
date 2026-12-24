@@ -22,6 +22,7 @@ are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works i
 | renderer-mesh-proxies | Written, compared with the C#, not read by anyone else yet | `src/mesh_proxies`, with a report in [renderer-mesh-proxies.md](../formats/renderer-mesh-proxies.md) |
 | renderer-debug-primitives | Written, compared with the C#, not read by anyone else yet | `src/debug_primitives`, with a report in [renderer-debug-primitives.md](../formats/renderer-debug-primitives.md) |
 | renderer-gizmos-grids | Written, compared with the C#, not read by anyone else yet | `sb-viewport/src/gizmos` and `src/gizmos_grids.rs`, with a report in [renderer-gizmos-grids.md](../formats/renderer-gizmos-grids.md) |
+| renderer-viewport-host | Written, tested with a software graphics card, not read by anyone else yet | `src/viewport_host`, with a report in [renderer-viewport-host.md](../formats/renderer-viewport-host.md) |
 
 Nothing in the program shows a 3D view yet.
 
@@ -38,8 +39,7 @@ Nothing in the program shows a 3D view yet.
    "Fast enough" answers the first. "Many textures in one draw" must say right. If not, the card reads the wrong
    texture out of the table, and `TexturePools.wgsl` has to change before any material is written. Compare also how dragging feels in
    both programs, at a display scale of 100% and at another.
-2. **renderer-viewport-host**, which puts the pieces together in a viewport, then renderer-viewport-ui with its menus and the grid tool, then the
-   rest of §9.
+2. **renderer-viewport-ui**, the menus, the camera panel, the handles' menu and the grid tool around a viewport, then the rest of §9.
 
 ## Never tried
 
@@ -53,7 +53,7 @@ Nothing in the program shows a 3D view yet.
 ## How it fits together
 
 - `Gpu` opens the card. When a card is lost (`Gpu::lost`), everything does nothing, without a panic, until all of it is made again
-  with a new `Gpu`. Nobody does that yet: it belongs to renderer-viewport-host.
+  with a new `Gpu`. `viewport_host::Graphics` does it when the next viewport is opened.
 - Each open viewport has a thread that draws, and one that sends pictures. A picture is only drawn when something called
   `Viewport::changed` and the page has given a credit. While the camera moves it goes as YUV planes, and 150 ms after it stops as
   exact RGBA. The way there is a WebSocket on 127.0.0.1 with a random port, a token for each start and a check of the page's origin.
@@ -94,5 +94,5 @@ Nothing in the program shows a 3D view yet.
 - When the tables are full, a texture keeps the default one and nothing tells the user. Whoever loads should.
 - Each package was taken apart by two to four agents that hadn't written it, and that found 36, 32 and 16 faults, some of them grave.
   renderer-scene-core and renderer-resources had one other reader each, and renderer-scene-pipeline,
-  renderer-shaders-basic, renderer-flver-geometry, renderer-flver-materials, renderer-lighting, the two renderer-shaders-flver, renderer-mesh-proxies, renderer-debug-primitives and
-  renderer-gizmos-grids none.
+  renderer-shaders-basic, renderer-flver-geometry, renderer-flver-materials, renderer-lighting, the two renderer-shaders-flver, renderer-mesh-proxies, renderer-debug-primitives,
+  renderer-gizmos-grids and renderer-viewport-host none.
