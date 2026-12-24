@@ -28,6 +28,7 @@ tauri/ui/src/
   lib/game-link/             state and actions of the running game, for tools  core-game-link
   lib/references/            the box to pick a row, alias or option from       core-reference-helpers
   lib/code-editor/           script editor, long text                          core-code-editor
+  lib/script-window/         a whole script, applied when it is left           script-esd-code
   lib/timeline/              time axis, zoom, playhead, bars                   core-timeline
   lib/viewport/canvas/       canvas, frames, pointer and key input             renderer-presenter
   lib/viewport/panels/       camera and view settings around the canvas        renderer-viewport-ui

@@ -40,7 +40,19 @@ pub fn edit<R>(
     name: &str,
     change: impl FnOnce(&mut Editing) -> Result<R>,
 ) -> Result<Option<(R, Changes)>> {
-    let Some((mut action, answer)) = EsdAction::new(project, file, name, change)? else { return Ok(None) };
+    let name = text(project, name, &[]);
+    edit_named(project, view, file, name, change)
+}
+
+/// [`edit`] with the name itself.
+pub fn edit_named<R>(
+    project: &mut Project,
+    view: u32,
+    file: u32,
+    name: String,
+    change: impl FnOnce(&mut Editing) -> Result<R>,
+) -> Result<Option<(R, Changes)>> {
+    let Some((mut action, answer)) = EsdAction::named(project, file, name, change)? else { return Ok(None) };
     action.view = Some(view);
     let changes = project.execute(history(view), Box::new(action))?;
     Ok(Some((answer, changes)))
@@ -52,6 +64,16 @@ impl EsdAction {
         project: &mut Project,
         file: u32,
         name: &str,
+        change: impl FnOnce(&mut Editing) -> Result<R>,
+    ) -> Result<Option<(Self, R)>> {
+        let name = text(project, name, &[]);
+        Self::named(project, file, name, change)
+    }
+
+    fn named<R>(
+        project: &mut Project,
+        file: u32,
+        name: String,
         change: impl FnOnce(&mut Editing) -> Result<R>,
     ) -> Result<Option<(Self, R)>> {
         project.take_back()?;
@@ -72,7 +94,6 @@ impl EsdAction {
             let problem = text(project, problem.kind.name_key(), &arguments);
             return Err(AppError::refused(text(project, "ESD_Des_Edit_Refused", &[&problem])));
         }
-        let name = text(project, name, &[]);
         let made = Some((Arc::new(model), old));
         Ok(Some((Self { name, doc: file.container, file: file.id, made, step, view: None }, answer)))
     }

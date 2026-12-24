@@ -171,7 +171,7 @@ fn is_digit(c: char) -> bool {
     c.len_utf16() == 1 && c.is_numeric() && !c.is_alphabetic()
 }
 
-fn is_word(c: char) -> bool {
+pub(crate) fn is_word(c: char) -> bool {
     is_letter(c) || is_digit(c) || c == '_'
 }
 

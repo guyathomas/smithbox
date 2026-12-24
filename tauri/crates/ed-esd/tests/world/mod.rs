@@ -1,4 +1,5 @@
 //! A project of Dark Souls III with talk scripts, in a folder of its own that goes away with it.
+#![allow(dead_code, reason = "each test program uses other parts")]
 
 use std::fs;
 use std::path::PathBuf;

@@ -9,7 +9,8 @@ Written on 2026-12-23 for an agent that knows nothing of the sessions before. Th
 | script-esd-dlse-edd | `crates/sb-fx/src/{esddlse.rs,esd/}` | Done, checked by a second agent, merged as [pull request 40](https://github.com/guyathomas/smithbox/pull/40) |
 | script-esd-core | `crates/ed-esd/src/esd_core` | Done, each part checked by a second agent. [Pull request 62](https://github.com/guyathomas/smithbox/pull/62), branch `claude/esd-core-179806197721236` |
 | script-esd-ui | `crates/ed-esd/src/{ui,tools}`, `ui/src/editors/esd` | Done: [its notes](../packages/script-esd-ui.md) |
-| script-esd-code, script-esd-merge | the same crate | See [PROGRESS](../PROGRESS.md) |
+| script-esd-code | `crates/ed-esd/src/tools/code`, `ui/src/lib/script-window` | Done: [its notes](../packages/script-esd-code.md) |
+| script-esd-merge | the same crate | See [PROGRESS](../PROGRESS.md) |
 
 No unfinished work is on a branch or only on a machine.
 

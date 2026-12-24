@@ -46,7 +46,8 @@ Other editors search all event files for a number with the link `emevd/search/<v
 
 ## Code window
 
-`tools/code` knows the language, `Code.svelte` shows it with the editor of core-code-editor, `language.ts` colours it.
+`tools/code` knows the language, `language.ts` colours it, and `Code.svelte` shows it with `lib/script-window`, which the
+[ESD Editor](script-esd-code.md) uses too.
 
 | File | What it is |
 |---|---|

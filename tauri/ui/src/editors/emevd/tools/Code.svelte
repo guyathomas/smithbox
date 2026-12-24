@@ -1,27 +1,11 @@
 <!-- The Code window: the file of the view as a script (`EmevdCodeView.cs`). What is typed is applied when the editor is left. -->
 <script lang="ts">
-  import { ApiError, resource } from '$lib/api'
-  import {
-    CodeEditor,
-    type CaretLine,
-    type CodeEdit,
-    type CodeMarker,
-    type CommitResult,
-    type CompletionContext,
-    type CompletionItem,
-    type EditStatus,
-    type Refusal,
-    type Word,
-  } from '$lib/code-editor'
-  import { EmptyState, ErrorPanel, HelpButton, Icon, Progress, t, tooltip } from '$lib/kit'
-  import { report } from '$lib/shell'
+  import { resource } from '$lib/api'
+  import type { CaretLine, CompletionContext, CompletionItem, Word } from '$lib/code-editor'
+  import { EmptyState, ErrorPanel, Progress, t } from '$lib/kit'
+  import { ScriptWindow, type ScriptEdit } from '$lib/script-window'
   import { run, scriptOutdated, useEmevd } from '../ui/shared.svelte'
   import { argumentAt, emevd as language, eventAt } from './language'
-
-  interface Target {
-    file: number
-    name: string
-  }
 
   const emevd = useEmevd()
   const { api, view } = emevd
@@ -33,33 +17,12 @@
   /** Null while the file is read. */
   const text = $derived(answer.value)
 
-  let editor = $state<ReturnType<typeof CodeEditor<Target>>>()
-  let status = $state.raw<EditStatus>()
+  let editor = $state<ReturnType<typeof ScriptWindow>>()
 
-  const markers = $derived({
-    version: text?.version ?? 0,
-    items: (text?.warnings ?? []).map((warning): CodeMarker => ({ ...warning, severity: 'warning' })),
-  })
-  const refused = $derived(status?.pending ? status.refused : undefined)
-  const warning = $derived(refused ? undefined : text?.warnings[0])
-
-  // ---- Applying ----
-
-  async function commit({ target, text, version, follows }: CodeEdit<Target>): Promise<CommitResult> {
-    const { file } = target
-    const done = await api.call('emevd/code/apply', { view: view.view, file, text, version, follows })
-    if (done.problem) {
-      const { line, column, message } = done.problem
-      return { state: 'refused', message, at: { line, column } }
-    }
+  async function apply(edit: ScriptEdit) {
+    const done = await api.call('emevd/code/apply', { view: view.view, ...edit })
     if (done.has_new_comments) run(api.startTask('emevd/code/write-comments').done)
-    return { state: done.state === 'Applied' ? 'applied' : 'unchanged', version: done.version }
-  }
-
-  function discarded({ target }: CodeEdit<Target>, refused?: Refusal) {
-    const { message, at } = refused ?? { message: t('CODE_Not_Applied') }
-    const told = at ? t('EMEVD_Code_Discarded', target.name, at.line + 1, message) : message
-    report(new ApiError({ code: 'Invalid', message: told, details: null }))
+    return done
   }
 
   // ---- What is selected ----
@@ -89,7 +52,7 @@
     told = target
     if (target === followed) return
     followed = target
-    editor.goTo(line, { key: String(text.file), unlessFocused: true })
+    editor.show(line, text.file)
   })
 
   // ---- Links, suggestions and explanations ----
@@ -144,120 +107,18 @@
 {:else if panel?.file && panel.file.problem !== null}
   <EmptyState title={t('EMEVD_EventList_Not_Loaded')} text={panel.file.problem} />
 {:else if text}
-  <div class="panel">
-    <div class="head">
-      <span>{text.name}</span>
-      <span class="muted">{t('EMEVD_Code_Events', text.events.length)}</span>
-      <HelpButton title={t('EMEVD_Window_Code')} texts={[t('EMEVD_Code_Help_TT')]} />
-      {#if status?.pending}
-        <span class="pending" {@attach tooltip(t('EMEVD_Code_Not_Applied_TT'))}>{t('EMEVD_Code_Not_Applied')}</span>
-      {/if}
-    </div>
-    {#if text.inexact !== null}
-      {const why = $derived(t('EMEVD_Code_Inexact_TT', text.inexact))}
-      <p class="warning" role="status" {@attach tooltip({ text: why, wide: true })}>
-        <Icon name="ExclamationTriangle" />
-        {t('EMEVD_Code_Inexact')}
-      </p>
-    {/if}
-    {#if refused}
-      {const { message, at } = $derived(refused)}
-      <p class="problem" role="alert" {@attach tooltip({ text: t('EMEVD_Code_Problem_TT'), wide: true })}>
-        {#if at}
-          <button type="button" onclick={() => editor?.goTo(at.line, { column: at.column, focus: true })}>
-            {t('EMEVD_Code_Problem', at.line + 1, at.column + 1, message)}
-          </button>
-        {:else}{message}{/if}
-      </p>
-    {:else if warning}
-      <p class="warning">
-        <button type="button" onclick={() => editor?.goTo(warning.line, { focus: true })}>
-          {t('EMEVD_Code_Warning', warning.line + 1, warning.message)}
-        </button>
-      </p>
-    {/if}
-    <div class="script">
-      <CodeEditor
-        bind:this={editor}
-        doc={{
-          key: String(text.file),
-          text: text.text,
-          version: text.version,
-          target: { file: text.file, name: text.name },
-        }}
-        {language}
-        label={t('EMEVD_Window_Code')}
-        readonly={text.inexact !== null}
-        {markers}
-        {complete}
-        {hover}
-        {link}
-        oncommit={commit}
-        onstatus={(now) => (status = now)}
-        oncaretline={selectAt}
-        ondiscard={discarded}
-      />
-    </div>
-  </div>
+  <ScriptWindow
+    bind:this={editor}
+    texts="EMEVD"
+    script={text}
+    count={t('EMEVD_Code_Events', text.events.length)}
+    {language}
+    {apply}
+    {complete}
+    {hover}
+    {link}
+    oncaretline={selectAt}
+  />
 {:else}
   <Progress value={null} label={panel?.file?.name ?? t('EMEVD_Window_Code')} />
 {/if}
-
-<style>
-  .panel {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-  }
-
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.2rem 0.5rem;
-  }
-
-  .muted {
-    color: var(--kit-muted);
-  }
-
-  .pending {
-    color: var(--ImGui_ModifiedFilter_Text);
-  }
-
-  p {
-    margin: 0;
-    padding: 0 0.5rem 0.3rem;
-  }
-
-  .warning {
-    color: var(--ImGui_Warning_Text_Color);
-  }
-
-  .problem {
-    color: var(--ImGui_Invalid_Text_Color);
-  }
-
-  p button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-  }
-
-  p button:hover {
-    text-decoration: underline;
-  }
-
-  .script {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    border-top: 1px solid var(--kit-line);
-  }
-</style>

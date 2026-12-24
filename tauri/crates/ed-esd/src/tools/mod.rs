@@ -1,9 +1,10 @@
-//! The tools of the ESD Editor: search and the calls of a machine. Package `script-esd-ui`
-//! (tauri/docs/packages/script-esd-ui.md). The palette is only on the page.
+//! The tools of the ESD Editor: search and the calls of a machine, by package `script-esd-ui`
+//! (tauri/docs/packages/script-esd-ui.md), and the Code window, by package `script-esd-code`. The palette is only on the page.
 //!
 //! What a view found last stays in the project, by the number of the view.
 
 mod callers;
+pub mod code;
 mod search;
 
 use std::collections::HashMap;
@@ -21,12 +22,14 @@ pub use search::*;
 pub fn register(r: &mut Registry) {
     search::register(r);
     callers::register(r);
+    code::register(r);
 }
 
 /// What the tools have for each view.
 #[derive(Default)]
 struct Tools {
     searches: HashMap<u32, search::Last>,
+    codes: HashMap<u32, code::LastApplied>,
     /// What a link asks the page to search for, until the page does.
     asked: Option<String>,
 }
@@ -35,7 +38,9 @@ impl Part for Tools {}
 
 /// For a view that is closed: the next one can get its number.
 pub(crate) fn forget(project: &mut Project, view: u32) {
-    project.parts.get_or_default::<Tools>().searches.remove(&view);
+    let tools = project.parts.get_or_default::<Tools>();
+    tools.searches.remove(&view);
+    tools.codes.remove(&view);
 }
 
 /// For an editor that is loaded.

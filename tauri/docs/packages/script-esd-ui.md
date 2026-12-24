@@ -47,7 +47,7 @@ Links: `esd/select/<container>[/<file>[/<machine>]]` and `esd/search/<value>`, w
 
 ## Left to others
 
-- The Code window: script-esd-code. Merge: script-esd-merge.
+- The Code window: [script-esd-code](script-esd-code.md). Merge: script-esd-merge.
 
 ## Tests
 

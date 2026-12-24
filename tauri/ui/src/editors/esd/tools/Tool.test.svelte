@@ -6,10 +6,11 @@
   import { PANEL } from '$lib/shell/define'
   import States from '../ui/States.svelte'
   import Callers from './Callers.svelte'
+  import Code from './Code.svelte'
   import Palette from './Palette.svelte'
   import Search from './Search.svelte'
 
-  const all = { search: Search, callers: Callers, palette: Palette }
+  const all = { search: Search, callers: Callers, palette: Palette, code: Code }
   let { which, project }: { which: keyof typeof all; project: number } = $props()
 
   provideProject((() => project)())

@@ -20,7 +20,7 @@ use sb_edit::{Edit, SaveFiles};
 use sb_project::vfs::{VfsPath, WriteOptions};
 use sb_settings::json::{self, Encoder};
 
-use super::containers::no_block;
+use super::containers::{no_block, no_file};
 use super::loading::Reading;
 use super::saving::comments_file;
 use super::{Container, EsdBank};
@@ -311,11 +311,24 @@ impl EsdBank {
 /// Sets the comment of a state, condition or command, or removes it when the text is empty. This is no step that can be
 /// undone. The answer is the container when the comment changed: it is unsaved until the next save.
 pub fn change_comment(project: &mut Project, block: u32, text: &str) -> Result<Option<DocId>> {
-    let bank = project.parts.get_mut::<EsdBank>()?;
-    let (file, _) = bank.find_block(block).ok_or_else(no_block)?;
+    let (file, _) = project.parts.get::<EsdBank>()?.find_block(block).ok_or_else(no_block)?;
     let (file, doc) = (file.id, file.container);
-    if !bank.files.get_mut(&file).is_some_and(|file| file.comments.set(block, text)) {
-        return Ok(None);
+    Ok(change_comments(project, file, [(block, text)])?.then_some(doc))
+}
+
+/// [`change_comment`] for blocks of one file. The answer is whether any comment changed.
+pub fn change_comments<'a>(
+    project: &mut Project,
+    file: u32,
+    comments: impl IntoIterator<Item = (u32, &'a str)>,
+) -> Result<bool> {
+    let bank = project.parts.get_mut::<EsdBank>()?;
+    let file = bank.files.get_mut(&file).ok_or_else(no_file)?;
+    let doc = file.container;
+    let changed = comments.into_iter().filter(|(block, text)| file.comments.set(*block, text));
+    let changed: Vec<_> = changed.map(|(block, _)| block).collect();
+    if changed.is_empty() {
+        return Ok(false);
     }
     if let Some(container) = bank.containers.get_mut(&doc) {
         container.comments.mark_unsaved();
@@ -326,15 +339,30 @@ pub fn change_comment(project: &mut Project, block: u32, text: &str) -> Result<O
         cause: Cause::Replace,
         version,
         docs: vec![doc],
-        ids: ChangedIds::These(vec![block]),
+        ids: ChangedIds::These(changed),
     }));
     project.update_unsaved();
-    Ok(Some(doc))
+    Ok(true)
 }
 
 /// [`change_comment`], and writes it at once, unless its container is unsaved: then it is saved with it.
 pub fn set_comment(cx: &TaskContext, block: u32, text: &str) -> Result<()> {
-    let Some(container) = cx.edit(|project| change_comment(project, block, text))? else { return Ok(()) };
+    match cx.edit(|project| change_comment(project, block, text))? {
+        Some(container) => write_of(cx, container),
+        None => Ok(()),
+    }
+}
+
+/// Writes the comments of the container of a file, unless it is unsaved: then they are saved with it.
+pub fn write_comments(cx: &TaskContext, file: u32) -> Result<()> {
+    let container = cx.read(|project| {
+        let file = project.parts.get::<EsdBank>()?.file(file);
+        file.map(|file| file.container).ok_or_else(no_file)
+    })?;
+    write_of(cx, container)
+}
+
+fn write_of(cx: &TaskContext, container: DocId) -> Result<()> {
     let report = sb_edit::save(cx, |project| Ok(comments_file(project, container)?.into_iter().collect()))?;
     match report.failed.into_iter().next() {
         Some(failed) => Err(failed.error),

@@ -1,6 +1,8 @@
 //! Rows, code, structural edits and comparisons are those of the C#, for the files of
 //! `parity-app/Generators/EsdCoreStructure.cs`.
 
+mod made;
+
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::PathBuf;
 
@@ -12,6 +14,7 @@ use ed_esd::esd_core::structure::{Code, Flow, Visit};
 use ed_esd::esd_core::structure_edit::{self as structure_edit, Refusal};
 use ed_esd::esd_core::{Command, Condition, ConditionId, Editing, EsdModel, Machine, ScriptKind, State, StateId};
 use indexmap::IndexSet;
+use made::{counter, int, list, numbered, read};
 use sb_containers::DcxType;
 use sb_io::SoulsFile;
 use sb_scripts::esd::{self as format, Esd};
@@ -26,64 +29,8 @@ fn fixture(name: &str) -> Vec<Json> {
     }
 }
 
-fn counter(from: u32) -> impl FnMut() -> u32 {
-    let mut last = from - 1;
-    move || {
-        last += 1;
-        last
-    }
-}
-
-fn int(json: &Json) -> i64 {
-    json.as_i64().unwrap()
-}
-
-fn list<T>(json: &Json, read: impl FnMut(&Json) -> T) -> Vec<T> {
-    json.as_array().unwrap().iter().map(read).collect()
-}
-
 fn hex(data: &[u8]) -> String {
     data.iter().map(|byte| format!("{byte:02X}")).collect()
-}
-
-fn unhex(text: &str) -> Vec<u8> {
-    text.as_bytes().chunks(2).map(|pair| u8::from_str_radix(std::str::from_utf8(pair).unwrap(), 16).unwrap()).collect()
-}
-
-/// A file as the fixtures write it. Its conditions have the ids of [`numbered`].
-fn read(json: &Json) -> EsdModel {
-    let commands = |json: &Json| {
-        list(json, |text| {
-            let mut parts = text.as_str().unwrap().split(' ');
-            let (bank, id) = parts.next().unwrap().split_once(':').unwrap();
-            format::CommandCall::new(bank.parse().unwrap(), id.parse().unwrap(), parts.map(unhex).collect())
-        })
-    };
-    let conditions = |json: &Json| list(json, |number| format::ConditionId(int(number) as usize));
-    let mut esd = Esd::new(true, 3);
-    esd.conditions = list(&json["conditions"], |condition| format::Condition {
-        target_state: condition[0].as_i64(),
-        evaluator: unhex(condition[1].as_str().unwrap()),
-        pass_commands: commands(&condition[2]),
-        subconditions: conditions(&condition[3]),
-    });
-    for machine in json["machines"].as_array().unwrap() {
-        let states = list(&machine[1], |state| {
-            let to = format::State {
-                entry_commands: commands(&state[1]),
-                while_commands: commands(&state[2]),
-                exit_commands: commands(&state[3]),
-                conditions: conditions(&state[4]),
-            };
-            (int(&state[0]), to)
-        });
-        esd.state_groups.insert(int(&machine[0]), states.into_iter().collect());
-    }
-    EsdModel::from_esd(&esd, DcxType::None, &mut counter(1))
-}
-
-fn numbered(model: &EsdModel) -> Vec<ConditionId> {
-    model.all_conditions().map(|(id, _)| id).collect()
 }
 
 /// As the fixtures write it.

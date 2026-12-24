@@ -28,6 +28,12 @@ export default definePanels({
     closable: false,
     load: () => import('./States.svelte'),
   },
+  'esd/code': {
+    title: 'ESD_Window_Code',
+    dock: 'center',
+    behind: 'esd/states',
+    load: () => import('../tools/Code.svelte'),
+  },
   'esd/properties': {
     title: 'ESD_Window_Properties',
     dock: 'right',
