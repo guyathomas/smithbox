@@ -1,0 +1,1856 @@
+{
+  "Game": "DES",
+  "Files": {
+    "game/facegen/other.tpf": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAAA1gAAAFaRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAADWAAAADQAAAABABAAAAAAAAAAAAAAAAABWgAAAAELCXBjOM3EwMDCAATMTAwTgNQcEJuBkaGEAQJ0GBkYTkDFqqBiX4BiR8AsZoYmqNgOoDkLoOrawSTEXB6ItD1QhRNQxf78kozUIgYwGZ/HMG3PRH8G38yK1BSQIheXYIUaIM0uwAXWC8IcULMYGUgDClD9LhGGBlgVCGAKeYB9xAD1BQQY99hqua3y2YHsNh6ovzwodluIIbFu+23+x37iz+Yi+8jZxRZ7tc4sv9wn++jIXrPrNo/tHOetnW9883hhkrGnducM+1sfT33sbGgQ2L7Pqcu88lh6iJiLwYLVf+zjv+7MLEH2ByhsOaDuYUTyO+n+wB7GHAIOGGLYwrjlsSuvd+S+g31fH3zwm/B9zukvIq4Z8/S+dk2cclxstm70eodN0xqjOPe25Qltk/YTTMXnB3rEhZ/fw2db/Jt3Hvm26tPxFkfeuwnSha/D9/3sqbhp3aDP6gkAAAAAAAAA",
+    "game/map/m02/shared.tpf.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAAA4AAAAGxRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAADgAAAADQAAAABABAAAAAAAAAAAAAAAAABsQAAAAELCXBjYGBgtAASLEzMTCA2EDNMYAXRPECIABMgFEgNgwcDpvx0qHwDkDBgZWAGmgiECLAAQjGDCAMwzQGECLAURBRnJBalpkCp+DyGaXsm+jP4ZlYAxWgCUsQVGl4scfNY80G+48Unn8vT1knwZU7j3ivK9000w1OBscq1u1Rxus+skx9fT3ipZ+7+8rlPTc227+d4krNurTV8kHRBjm9x+vVN/xPrXCpWVV1+fm29TsPfxS2Hffdm7tUpejNDoOPAKfnJ94VMfaX+FtYpT+xvZv7HEp+qM9MrdFXul0vvJ61OV9rFcdzpvJT3+s62wPO08SVusDLv7eQNypMNr9qZLnGo0s4+Js54rW3PAf1XIlsXC/9oE5h6TLNhicS2f+rXP7HMLOM2jZXu3jGDcfnbdftWzsl9L3dnuypfZcDq42vJtX/9yT1TSzgbXL/nniufIm9z8Wme1ETznWI+xemTnmwKvhs+LfCH8idNk8lvV6nlv1xXGUlNv4OAvVtBxdfN+Yo8ZbMnL+kve+CsLnl/j1Xbkt7Jy5OPvrO4cLNwnqDqDab8ZnZ1mUDxpvvUth8AAAAAAAAAAAAAAAAAAAAA",
+    "images/MIXED.dds": "RERTIHwAAAAHEAoAEAAAABAAAAAAAQAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFhUNQAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAABhka+p4GiuP1Z2IJAzVw2M4aZYvzEXenYIf9aIXlbcWh3D8aC7A2sS/Hm9E35856tVVpcw5J1mSRY4oWGRJuD/msZzcGZt0N06RcO3Wmf4i5crMgi/q3aAXaeKg2IKgdaZvni4CXdE54a59Z7aru+uQBXKZfPXP+5Q8xK+40x7MMTsHZzuQIIf5kuCBbbYpa6420NNPxvjwX6JZxZkhgQ5PcTZ7ZFSvwCSqn+oVTo4d01jBQcJLvCoCVwdZdhrumBGScfx/rgdZRtCupWcO2xEUfDJAID9Lw/TMeQ1NVooJ+8fYQxyRnmVRp/rxnRbDM7v2RPoorrfSRm4HszT6DDB",
+    "images/added.png": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAuUlEQVR4nC2OvQpBYRzGn+EMpHcQCcVAUoazHKuFYlAWG6sogwwGSr2d2QXIIFfAfsTsCtyEEnfA743h1/Px/78fnmQ/RlFoMEYTGQ3wDfwNn5GnxFzSxkrxUHqiewjopuSaZaFJSBFGDMr4NcTIV7QQsvDAnCAPO3hD392Ipt0T0f+JNrriZB1NwgvGbuFOOWThgpbQDoMidMkz94cs5ZligW4pfbRHbsHR3bCkPFBWKAL7G/hQhZy+q8ApQ5ok68oAAAAASUVORK5CYII=",
+    "images/big.png": "iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACJklEQVR4nDWTT0hUURTGz0IQzZcSWYQE+QcRgiIEF2o0LhJRFJXRwkkZFbTIlDJBKHlIpKjjIKIykW5koEVTY1EMJURQLq3QZohqMQwyKysqyE1M/c686+LH933n3Hfn3XfPZIh8+GdJdNySKtuSFbFkETLJG+Qm/ARMwTwEoBZ+QwVkmL4+9w5CVA7UicgW3BsX8dgik/gCuAwNcJ16OVoPFn0/+gVy4RkcgQBrEvRu6oYfCTOEvzTm4RrEyYfRbXqV+Ah6BnWhN3Rz/G38E9RNfoF2kot0w0MUciBB4SSaojmG70CzyW58ProAP8Wp6w/vonP08tAf5Bh8tdnwPoVLhC70GPqdRTX4h1qDPlgjt6JlwGdPr8uCP+btF9EBKNQ3HKZxmmIKjdjOtxsh30V7yZb5TlepTaCPYRV+6SeBWThOb461Z3XDFT0qIUgjiP8sTi5G18nLemHkN/Aa/5Lae7SZfALdhCRMU/+mR07SeEAIo4+gg+Y50Nvv1YXUduj7UC95EJbwz6nF0FcwhO9Hq/UNx1jgNeNSa46wZi5i2lxAoe3U9agD5nKu6GbiXFwI2uCObujj4Vs0z1Pw4xt19shV+hBE4QJ1vbwZ9WgBORNfiv+EVqOn9o8cNWMSMzcbNsMbpjaFP4rmoj3U8vBPbaceJ7vE+cbd4kxBvb7hWzP5QzrYLDyItphR0BHRoddjeuAivh3VP8MeWqL/EhjVwU7/yH9dN64sy7bqNQAAAABJRU5ErkJggg==",
+    "images/broken.png": "AQID",
+    "images/mixed.png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAASUlEQVR4nA3IoQ2AMAAF0RN1pIoBqukMrMAkxZPUNF2kgilYgk3YAAEnXvLvB3i+yEYk6eyBqXSYG2Tgah7DqMauA4/b8WrVwg+vEAtZXtyZBQAAAABJRU5ErkJggg==",
+    "images/small.dds": "RERTIHwAAAAHEAoACAAAAAgAAAAgAAAAAQAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFhUMQAAAAAAAAAAAAAAAAAAAAAAAAAACBBAAAAAAAAAAAAAAAAAAAAAAACBjJbFwHtCmYAlKbcLj6o/947y02rqKwUWFpra6kHPspZ6W1Ixa61Meqq4E4qfDRsDYuJ41jxdlw==",
+    "project/facegen/other.tpf": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAABUwAAAKvRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAFTAAAADQAAAABABAAAAAAAAAAAAAAAAACrwAAAAELCXBjmMjCwMDKAATMTAx7gNQcEJuBEUozMEQwMoDFGRiYGBZBxUSYGBiOgFnMDKugYjeAYgugeteDSQYGoNEMPBBpewaGHU5AFfsrmBkYrgAl04DmbcWqjgGsLr8kI7WIAUzG+zFM2zPRn8E3syI1hSExJQVIMri4BCvUABWzC3CB9YMwB9Q8RgbSgAJUv0uEoQFWBQKYQh5g3zNAfQwBxj22Wm6rfHYgu40D6i4FqDomKruNQ8CBKLeZHVu6i8/o9OKDB1fUHKndk2SX17pbMXrjc9UWH70I4T9/jN25N7d+8WjE53ZmDJvo4/aWx6683pH7DvZ9ffDBb8L3Oae/iLhmzNP72jVxynGx2brR6x02TWuM4tzblie0TdpPMBWfH8hPGyGGWBVgSRt+fg+fbfFv3nnk26pPx1scee8mSBe+Dt/3s6fipnWDPqsnsvsEYEYw0i99JDFghrFp9ceVepsyTdbw+94W3Te189lcr3VHVnvWFHLe9VRlyVh1JXnjysmLGJatOhGg/Mtg7rH4fbO26t7o6DQsNVe9Ks+3fPli9k28r786z1nC8idarckxW+xleuam2j+31Mvlsm5d6Nq5oiZM8/XOkpPhkp1XenS5P33bud90ue1XNa7rT4uv3zh4udJp80ptiYaY0nlCM79o+P3M0S5RFAwRymo3kBO+wvCxLnxrlGdV0vF7lkkHOLVjDB91vmZfk7LgkKqBh9KvnzkdJWumONqdY6njSp76Yt0UDnutf9adL366Sm77bCppZH/2yZlb3jHTpD6LtOb89Ti/Q3iCBseP3/sez69Or+72nvHa59S0jdKXPVavFOBWZ6n+88fz3/0lH7XcL6m9tL7wVbp/RfUsBaNNcnMc3Gvin7+fdk+5PsuwJ/vLL8XmI11G0yu29jYkAwAA",
+    "project/map/m02/shared.tpf.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAABIAAAAJMRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAEgAAAADQAAAABABAAAAAAAAAAAAAAAAACTAAAAAELCXBjYGBg3AEkWJmYmUBsIGaYwAqieYAQATZAKJAaBg0wzQGECLAdKt8AJAxYGZgZGFiAEAEOQChmEGEAplH1H4XKg/QvAJsvAIQIcBpEFGckFqWmQKl4P4Zpeyb6M/hmVgDFElNSgCSJIEVcoeHFEjePNR/kO1588rk8bZ0EX+Y07r2ifN9EMzwVGKtcu0sVp/vMOvnx9YSXeubuL5/71NRs+36OJznr1lrDB0kX5PgWp1/f9D+xzqViVdXl59fW6zT8Xdxy2Hdv5l6dojczBDoOnJKffF/I1Ffqb2Gd8sT+ZuZ/LPGpOjO9Qlflfrn0ftLqdKVdHMedzkt5r+9sCzxPqvspBWbHlu7iMzq9+ODBFTVHavck2eW17laM3vhctcVHL0L4zx9jd+7NrV88Gmll//qTe6aWcDa4fs89Vz5F3ubi0zypieY7xXyK0yc92RR8N3xa4A/lT5omk9+uUst/ua4yktr227sVVHzdnK/IUzZ78pL+sgfO6pL391i1LemdvDz56DuLCzcL5wmq3mDKb2ZXlwkUb7pPbft9Tas/rtTblGmyht/3tui+qZ3P5nqtO7Las6aQ866nKkvGqivJG1dOXsSwbNWJAOVfBnOPxe+btVX3RkenYam56lV5vuXLF7Nv4n391XnOEpY/0WpNjtliL9MzN9X+uaVeLpd160LXzhU1YZqvd5acDJfsvNKjy/3p2879psttv6pxXX9afP3GwcuVTptXaks0xJTOE5r5RcPvZ452iaJgiFBWu4Gc8BVqexcDAAAAAAAA"
+  },
+  "Loaded": {
+    "/map/m02/shared.tpf.dcx": {
+      "Name": "shared",
+      "IsOwn": true,
+      "Tpfs": [
+        "shared|0|PS3|2|3",
+        "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+        "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+        "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+        "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+        "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+      ],
+      "Statuses": [
+        "Modified",
+        "Modified Unchanged Modified Unchanged Unchanged Added"
+      ]
+    },
+    "/facegen/other.tpf": {
+      "Name": "other",
+      "IsOwn": true,
+      "Tpfs": [
+        "other|0|PC|2|3",
+        "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+        "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+        "  名前|0|Texture|3|0|-|07c1b171caac62a1",
+        "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+        "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+      ],
+      "Statuses": [
+        "Modified",
+        "Modified Unchanged Modified Unchanged Unchanged Added"
+      ]
+    }
+  },
+  "Steps": [
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "shared|0|PS3|2|3",
+          "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+          "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+          "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|0|Texture|3|0|-|07c1b171caac62a1",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|0|Texture|3|0|-|07c1b171caac62a1",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "set",
+      "Path": "Flags1",
+      "Text": "128",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy_copy|0|Texture|2|128|-|125f686b5f47134d",
+          "  名前|0|Texture|3|0|-|07c1b171caac62a1",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy_copy|0|Texture|2|128|-|125f686b5f47134d",
+          "  名前|0|Texture|3|0|-|07c1b171caac62a1",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|0|Texture|3|0|-|07c1b171caac62a1",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy_copy|0|Texture|2|128|-|125f686b5f47134d",
+          "  名前|0|Texture|3|0|-|07c1b171caac62a1",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|0|Texture|3|0|-|07c1b171caac62a1",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|0|Texture|3|0|-|07c1b171caac62a1",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "set",
+      "Path": "Name",
+      "Text": "renamed",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  renamed|0|Texture|3|0|-|07c1b171caac62a1",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "import-replace",
+      "Options": [
+        71,
+        0,
+        1
+      ],
+      "Files": [
+        "added.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "import-add",
+      "Options": [
+        29,
+        2,
+        1
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds"
+      ],
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 6
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 6,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 6,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "set",
+      "Path": "Flags1",
+      "Text": "128",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_2|0|Texture|1|128|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 11,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_2|0|Texture|1|128|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "set",
+      "Path": "Name",
+      "Text": "renamed",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|1|128|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "import-replace",
+      "Options": [
+        71,
+        1,
+        0
+      ],
+      "Files": [
+        "added.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|1|0|4:0.5,92,-1.25|c8c19512783eec51",
+          "  big|10|Texture|1|0|-|295eb08fee8fccd2",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|10|Texture|1|0|-|07301eedd2eba77c",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "import-folder",
+      "Options": [
+        71,
+        1,
+        0
+      ],
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|0|Texture|4|0|4:0.5,32,-1.25|61716868a4e7a7bb"
+        ],
+        "Tpf": 0,
+        "Texture": 11
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 11,
+      "Do": "import-replace",
+      "Options": [
+        80,
+        0,
+        0
+      ],
+      "Files": [
+        "small.dds"
+      ],
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c"
+        ],
+        "Tpf": 0,
+        "Texture": 11
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 11,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c"
+        ],
+        "Tpf": 0,
+        "Texture": 12
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 12,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 13
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 13,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c"
+        ],
+        "Tpf": 0,
+        "Texture": 12
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 11,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 13
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 12,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 13
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 13,
+      "Do": "import-replace",
+      "Options": [
+        28,
+        1,
+        0
+      ],
+      "Files": [
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 13
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 5,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 5,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 6
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 6,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_4|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_4|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_4|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_4|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "other|0|PC|2|3",
+          "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+          "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+          "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+          "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+          "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+          "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  Mixed_4|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  small|0|Texture|4|0|-|709f065efa11e78a",
+          "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+          "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+          "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+          "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+          "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    }
+  ],
+  "Edited": {
+    "/map/m02/shared.tpf.dcx": [
+      "shared|0|PS3|2|3",
+      "  shared|5|Texture|1|0|-|cc15cf56eb489e88",
+      "  shared_N|0|Texture|2|0|-|092a359c7d80f897",
+      "  名前|5|Texture|3|0|-|d5cfaf843edc5b65",
+      "  Mixed|0|Texture|3|0|-|bead8d4635414313",
+      "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc"
+    ],
+    "/facegen/other.tpf": [
+      "other|0|PC|2|3",
+      "  other|0|Texture|1|0|-|b1355ee40ab763d4",
+      "  other_N|0|Texture|2|0|-|125f686b5f47134d",
+      "  other_N_copy|0|Texture|2|0|-|125f686b5f47134d",
+      "  Mixed|0|Texture|5|0|4:0.5,92,-1.25|38704c60cd148f11",
+      "  big|0|Texture|5|0|-|7557fcc899ce5d2a",
+      "  added_1|10|Texture|1|0|-|5ebaa629ce1546b7",
+      "  Mixed_3|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+      "  Mixed_3_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+      "  Mixed_3_copy_copy|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+      "  Mixed_4|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+      "  small|0|Texture|4|0|-|709f065efa11e78a",
+      "  Mixed_1|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc",
+      "  renamed|0|Texture|4|128|4:0.5,92,-1.25|ace7945dcbdd7dc4",
+      "  small_copy|10|Texture|1|0|-|07301eedd2eba77c",
+      "  small_copy_copy|10|Texture|1|0|-|07301eedd2eba77c",
+      "  added|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+      "  added_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+      "  added_copy_copy|24|Texture|4|0|4:0.5,32,-1.25|c2451495c9070f4c",
+      "  Mixed_2|0|Texture|1|0|4:0.5,92,-1.25|a7e9c41f2c532dfc"
+    ]
+  },
+  "Unsaved": [
+    "/facegen/other.tpf"
+  ],
+  "Copies": [
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Name": "",
+      "Problem": "Enter a name.",
+      "Copy": null
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Name": "a.b",
+      "Problem": "The name can't contain dots, slashes or \\ : * ? \" < > |.",
+      "Copy": null
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Name": "c2011_h",
+      "Problem": null,
+      "Copy": "/map/m02/c2011_h.tpf.dcx"
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Name": "shared",
+      "Problem": "/map/m02/shared.tpf.dcx already exists.",
+      "Copy": null
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Name": "01_COMMON",
+      "Problem": null,
+      "Copy": "/map/m02/01_COMMON.tpf.dcx"
+    },
+    {
+      "Container": "/map/m02/shared.tpf.dcx",
+      "Name": "o1001",
+      "Problem": null,
+      "Copy": "/map/m02/o1001.tpf.dcx"
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Name": "",
+      "Problem": "Enter a name.",
+      "Copy": null
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Name": "a.b",
+      "Problem": "The name can't contain dots, slashes or \\ : * ? \" < > |.",
+      "Copy": null
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Name": "c2011_h",
+      "Problem": "A texture container named c2011_h already exists. The editor finds containers by name.",
+      "Copy": null
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Name": "other",
+      "Problem": "/facegen/other.tpf already exists.",
+      "Copy": null
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Name": "01_COMMON",
+      "Problem": "A texture container named 01_COMMON already exists. The editor finds containers by name.",
+      "Copy": null
+    },
+    {
+      "Container": "/facegen/other.tpf",
+      "Name": "o1001",
+      "Problem": "A texture container named o1001 already exists. The editor finds containers by name.",
+      "Copy": null
+    }
+  ],
+  "Saved": {
+    "project/facegen/other.tpf": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAAFBYAAAWPRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAUFgAAADQAAAABABAAAAAAAAAAAAAAAAAFjwAAAAHtVgtQVGUUPrx0Zb28NnZkCYedclZxA3ZZXZRMdjOFkd1I3clcCUHwgQi+Ql7KJR+FYZHjI53yUZl6HUXRSUSMEBLDR2KMCYghajZgiRhuKni6/+5ddmfYdsicxop/9txz/u985/zn/8/c/+6U6PHwuweAANjh5AiDnQA+JjY4wBxHowElLFZqtBwhhcPSnC1YGofJXQBCHYjlAiscSQYAlgYDTe6xAMVqgO1lSf0ApnO8PC72ZH+A9Szmykat5bBpA1g2V8sGO/keWPE+scPb4mrhMXZ4o/kWXqkdXj3LKzZCzlDJ1bxuoCW22k6snOqOpS/Y4bVQlnOp59ZY7m7BbnCYlyfAGVYPYrN02MwHxnxXrHgP7fAYLwuvn9Of89IElv0KbfJM+0hdMidxERifsVqzjp2ZuiADNHPTExMgfu5siEtISEyIlZmQ2BCztqJxE2tEAYvnxyUnczMZLEpMiZvPJjSiJqLFNM2N63CrWYAemeUwbtxk/2x2G/09XI27IsID0y4d4K8Nfy5+3FRZsE2CR08oghUnzjavF5I/JmA8E1VsXRuPq8uf4zk+4dp4HuG9qm3kyZ0lbvLTn5WX786uXFYa/1LKqmNi/cGbQ1ZGBU4VdHaGTOAfWvVbRO5/pXbSMiI0l8flsWufIutt7d5pUNC+lP/exXd5OXynPPfjgs6MR2GFrcLQHXFdYxFHv1Jx5M1Zu6tPr1i+69dHP1Z4b5p4aNUbW2MA0DhepnZNPjFg+6cRg2Pzrm59rTVn9zrmTGrqXd70ZxNZd6evumTD5cCHeFhWOeJGztDb47e1njRMCzs2+IxP8erjieuD8trWBgo73roTvOiwG3YYTklLk+jw6tRhm7J2GAzTo0dkpCx/8MsDkTyrILuRaWRqsmqySN3W50Zuh2dYSf/b59b7nk+Anj338vH20CEDnpEu4UTzMqh0on0PDNwDDOq8mwbUEZ3sk+pFdGrkQjXRCzOXZBDe0qKAPVjGwLLmhLqYMsb/nO9eL4LXTtynJvpI5vXFPAYN9w5VMjG4N6CqWXgZmP1dgcHRASTPpHXBBYQX1BRdT+YXwk6Luly7XKuLCrMCOgI6WprPN0AjNB5cEDgZCnWF86/VNOkQsP3o7VGe7LiTcSfD+mzdPRx7vE//xD3lZ+NsAXKQglBaBKEogW2ogPu0CkaiFrpQDwIE/m2k+K4o4gtoCT8fFfyNqOLPRS1/Nq3nj0EQypAS+tEiYS5KhIWoEA5HlTCE1grbaL2QokHsi5T4W1okvoYScTYq2LlKnIJa8X3Ui8UI0lqkpLEoku5EibSDVkgP0CppOa2V/kzrpe/QoNxDU8oSFCnTaImyChVKA6qU3qhVzqD1ynMI6nKk1FkoUregRJ1LK9QdqFLPRK36C1rP4qAZRVOaSyjSuKNEo0aFphJVmg9RqzlL6zVlaO+Oe/ye2L4nbPVEq7360+FXVxytvMe0V61UUY0zfBe2vv7V/fz0ujA6yCWyr77/b33OT7g+W/dtbv7Gb77OUm+mhww7wv+AGWt4v/37pJbhLkLhlvoW1XdFGzP1k2Tz9kVlMsWCNdsoX6f45vSLL8Zs6jtXy7B1rgKfYR46AwMOkYPCG7HEP0m0xVOHJbygyHQ1sxd1U+QvDCXflLuytcE60EG0LNqY+2n8RlRUydEsZt6+m0mYWA9GIfPams+N+np9QzeH+AiP+MzxxE8wayEY4Zi1dT0kR90Ptd1yq+QUfnniercQjrWfzNs238KI5gajENuaU9HW1J2f+IkmOYkQHxGS1+wjdl9Pnt6ePNn3u/f/U6OhZ0/WnIDk0c5eq8Xz3GY8FxnvW3CpoejslQLgn3/ez39k1Ef7/ZLdLg8aPmSzfM3b19jfrFmmuL69/Pv28jR84/4AAA==",
+    "project/map/m02/01_COMMON.tpf.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAABIAAAAJMRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAEgAAAADQAAAABABAAAAAAAAAAAAAAAAACTAAAAAELCXBjYGBg3AEkWJmYmUBsIGaYwAqieYAQATZAKJAaBg0wzQGECLAdKt8AJAxYGZgZGFiAEAEOQChmEGEAplH1H4XKg/QvAJsvAIQIcBpEFGckFqWmQKl4P4Zpeyb6M/hmVgDFElNSgCSJIEVcoeHFEjePNR/kO1588rk8bZ0EX+Y07r2ifN9EMzwVGKtcu0sVp/vMOvnx9YSXeubuL5/71NRs+36OJznr1lrDB0kX5PgWp1/f9D+xzqViVdXl59fW6zT8Xdxy2Hdv5l6dojczBDoOnJKffF/I1Ffqb2Gd8sT+ZuZ/LPGpOjO9Qlflfrn0ftLqdKVdHMedzkt5r+9sCzxPqvspBWbHlu7iMzq9+ODBFTVHavck2eW17laM3vhctcVHL0L4zx9jd+7NrV88Gmll//qTe6aWcDa4fs89Vz5F3ubi0zypieY7xXyK0yc92RR8N3xa4A/lT5omk9+uUst/ua4yktr227sVVHzdnK/IUzZ78pL+sgfO6pL391i1LemdvDz56DuLCzcL5wmq3mDKb2ZXlwkUb7pPbft9Tas/rtTblGmyht/3tui+qZ3P5nqtO7Las6aQ866nKkvGqivJG1dOXsSwbNWJAOVfBnOPxe+btVX3RkenYam56lV5vuXLF7Nv4n391XnOEpY/0WpNjtliL9MzN9X+uaVeLpd160LXzhU1YZqvd5acDJfsvNKjy/3p2879psttv6pxXX9afP3GwcuVTptXaks0xJTOE5r5RcPvZ452iaJgiFBWu4Gc8BVqexcDAAAAAAAA",
+    "project/map/m02/c2011_h.tpf.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAABIAAAAJMRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAEgAAAADQAAAABABAAAAAAAAAAAAAAAAACTAAAAAELCXBjYGBg3AEkWJmYmUBsIGaYwAqieYAQATZAKJAaBg0wzQGECLAdKt8AJAxYGZgZGFiAEAEOQChmEGEAplH1H4XKg/QvAJsvAIQIcBpEFGckFqWmQKl4P4Zpeyb6M/hmVgDFElNSgCSJIEVcoeHFEjePNR/kO1588rk8bZ0EX+Y07r2ifN9EMzwVGKtcu0sVp/vMOvnx9YSXeubuL5/71NRs+36OJznr1lrDB0kX5PgWp1/f9D+xzqViVdXl59fW6zT8Xdxy2Hdv5l6dojczBDoOnJKffF/I1Ffqb2Gd8sT+ZuZ/LPGpOjO9Qlflfrn0ftLqdKVdHMedzkt5r+9sCzxPqvspBWbHlu7iMzq9+ODBFTVHavck2eW17laM3vhctcVHL0L4zx9jd+7NrV88Gmll//qTe6aWcDa4fs89Vz5F3ubi0zypieY7xXyK0yc92RR8N3xa4A/lT5omk9+uUst/ua4yktr227sVVHzdnK/IUzZ78pL+sgfO6pL391i1LemdvDz56DuLCzcL5wmq3mDKb2ZXlwkUb7pPbft9Tas/rtTblGmyht/3tui+qZ3P5nqtO7Las6aQ866nKkvGqivJG1dOXsSwbNWJAOVfBnOPxe+btVX3RkenYam56lV5vuXLF7Nv4n391XnOEpY/0WpNjtliL9MzN9X+uaVeLpd160LXzhU1YZqvd5acDJfsvNKjy/3p2879psttv6pxXX9afP3GwcuVTptXaks0xJTOE5r5RcPvZ452iaJgiFBWu4Gc8BVqexcDAAAAAAAA",
+    "project/map/m02/o1001.tpf.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAABIAAAAJMRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAEgAAAADQAAAABABAAAAAAAAAAAAAAAAACTAAAAAELCXBjYGBg3AEkWJmYmUBsIGaYwAqieYAQATZAKJAaBg0wzQGECLAdKt8AJAxYGZgZGFiAEAEOQChmEGEAplH1H4XKg/QvAJsvAIQIcBpEFGckFqWmQKl4P4Zpeyb6M/hmVgDFElNSgCSJIEVcoeHFEjePNR/kO1588rk8bZ0EX+Y07r2ifN9EMzwVGKtcu0sVp/vMOvnx9YSXeubuL5/71NRs+36OJznr1lrDB0kX5PgWp1/f9D+xzqViVdXl59fW6zT8Xdxy2Hdv5l6dojczBDoOnJKffF/I1Ffqb2Gd8sT+ZuZ/LPGpOjO9Qlflfrn0ftLqdKVdHMedzkt5r+9sCzxPqvspBWbHlu7iMzq9+ODBFTVHavck2eW17laM3vhctcVHL0L4zx9jd+7NrV88Gmll//qTe6aWcDa4fs89Vz5F3ubi0zypieY7xXyK0yc92RR8N3xa4A/lT5omk9+uUst/ua4yktr227sVVHzdnK/IUzZ78pL+sgfO6pL391i1LemdvDz56DuLCzcL5wmq3mDKb2ZXlwkUb7pPbft9Tas/rtTblGmyht/3tui+qZ3P5nqtO7Las6aQ866nKkvGqivJG1dOXsSwbNWJAOVfBnOPxe+btVX3RkenYam56lV5vuXLF7Nv4n391XnOEpY/0WpNjtliL9MzN9X+uaVeLpd160LXzhU1YZqvd5acDJfsvNKjy/3p2879psttv6pxXX9afP3GwcuVTptXaks0xJTOE5r5RcPvZ452iaJgiFBWu4Gc8BVqexcDAAAAAAAA"
+  },
+  "Statuses": {
+    "/map/m02/shared.tpf.dcx": [
+      "Modified",
+      "Modified Unchanged Modified Unchanged Unchanged Added"
+    ],
+    "/facegen/other.tpf": [
+      "Modified",
+      "Modified Unchanged Modified Added Modified Added Added Added Added Added Added Added Added Added Added Added Added Added Added Added"
+    ]
+  }
+}

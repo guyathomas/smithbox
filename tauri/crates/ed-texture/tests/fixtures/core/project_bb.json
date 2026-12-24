@@ -1,0 +1,619 @@
+{
+  "Game": "BB",
+  "Files": {
+    "game/chr/c2000.texbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAA3QAAAJXRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGZiDpAOEwGJi7mAeZMTCoQPkFjFBVJSxg2gLKB6n/DwQ/oHwYDVO/BkkNC9QsGF0AtFADSN9CUsOABkqAajSBNBfQPD8GK4YYhmCGAIYgBi8gK4UhkaEEiGMYkhmMGAzAUA8oUsCQxoBPdRFDKpBOYcgF0iD1FUCMT30qUGUBkF2JZHoE1H9MQCzAwQGmIaEIEdP6+fMQiF/xwO8KiN/bdfIxSC4kwI1BgxESBizMjAwXgLQEWCczUIwFrJ8XiBdAzXMH4hdwPhODABDC1KxBUtMBFBSAqkE2Zw9UjQcQzwAKJgDpNKBdHEAIU3MIqiYJiBEhicyOZ8gDqQ3xDWJg8GXIBIZYKjB8QKBdPFzy9fIPocb+vqcn5x94cmRhxno2Sy2/O7XndCc0PXCO3C6tfvHLviCn44wKXQ+Pznn1klHP7y3nN8Ns4RupSns8N2mn6a6snL7L49mLdqUZG39tN3Ra1rDpa85a1a+pD5++lefanhdfPeNTQZDbs3SWpiszdkooGt8XO/nf7Gd9c4vhzaSfJ2qytILq5ewvhlie6UvXDoxdc+LITvvPb/M1GiXz3yjkNOfZsGbmpc1g+sJ3cILR8knBRmqtgnPtd2v+ZT3/1OSMh7y26vN3rvpGsTaN74/aHJ0d/Uxvc83rzbaz/qpo9B5+2Z6u62Vh//BOVXiYQt0KPvvJ8jMLkj5WrPxjxTH18ALOJTODfnZM/9gbXcW1JUb1tMmU7n0TOb8EtU971+L319xH4qbfpjad9W3LF8LTc2pFCQBPUtp1",
+    "images/MIXED.dds": "RERTIHwAAAAHEAoAEAAAABAAAAAAAQAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFhUNQAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAD1zyAbnyv2m1WM9Fy4AhXaTppHcjJUdOGvOhTqrhhjkjLdo9foqXuIwotvTFbfT5GkFf/Eb+g5oVo/bGUXDOw8KGEq214+8qQfv7Cn5CiK0OqCRpkZnyNJowJ8qT0VcLaeMyP0tHQyZSNapK84krwytJt7lcZTIok+4TdcwkhnCk/6CLEFlRt2UOB1vvpzERBFSvSimtvvSxCatdM81aPa85pgPooLLB5/BETl3WSOy9AmF3dUxW90Cryga99IOXo8m8pgEtOGOh3VIpWWCm6sC+oDFb4rhS4q7DPNa8E+NsrKqEGZLrj8oN1ZfqLa3f9O9F/1RSS7ERWcNSafuM5b",
+    "images/added.png": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAuUlEQVR4nC2OoQ8BYRjGn3DNvhmajU27qpiNalME1R/AbjZBU9w+06QLonBNU+2ukZlA1WiyZOf3jfDb87vnfe/b60mDzKgqo5418slGaPQmV/CSp9xU0hG2ofSwUh6/kAnZDlmIkCX04QMBlFiukGv3Qorc+ONEioGPd9Bi6DoWFhRjijI08RGDiNzx3XILE6QOZwYz+7unhsd47G64UhQoDmRKWgYbMoCue2GIJP+r53gGT/wOe30ButQw15aVLp0AAAAASUVORK5CYII=",
+    "images/big.png": "iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACIklEQVR4nEXSXWjPURzH8YOZWH+Sh1aEWkSkpHajJcvzQ25EoYgleYjCdmN++1srW0QbpZSmhJin0GqbWjIuprmR2jwsJLWSC9kI5XX2+5WLd5/P53vO7/zO+Z5TEMLMmly4luTC15ALY1CDKtxFDyahPZ8LH8xZxnejQS6T39JGOkQ30rp8QSjqCyGswR88x8p8CCfoxySEnXwXX4MB/JKL1XegRb6Ps2hO0jW2Jha8KJzPPliO+XKnDw/yu/ir9CeuYLb8l0423sFXYY98ClOHN2bBQmYB3uElJmQfXqKjfNjCt/O6E7agHzfV5tBp2Id8dorBeOQq5pDKCpMW8fOwRH4tl2M/P0Cf0Tbal083sA5v0YCKJF1jUzzy9NgHhesKvXSIHlVroq3yNxTwD9VWx53I6+Px1Lr5p/xxfkYSxy24W6E8HjOkg014hWMm/DaxP+4Oq9Q+47BaER2Px/w9esR4Kz0dF3wULyLeoGJ1trs+fiR9TzvoBrQZWyyXoj5rUyXfyy9Evbw9Ljia+W6gQjEef1yS9nFK9qOTmIWxmIshlOb/L9yI2ziHEHtYHW/YhFt0r0kX6ES5JD4ROiI+Gz6epDNbuCtJf9KMQnPu0G1YFG/5cpJ+9COkD7koe6y18SKMreXP8J/4SjqYpC3IoTjetNyT3UNTPPILk+oUG+gTxQN4IL+hZbiRT/0XbFYvob3D/dICuTakLyC2aGn4B1e5rYiIQmSeAAAAAElFTkSuQmCC",
+    "images/broken.png": "AQID",
+    "images/mixed.png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAP0lEQVR4nGNhYFj/n5cBBP8A8T0GFgZuBQYGhgggvtjIwFBUDxS4DeSsBWKnegaG1kagwGcgpwcouxxIr6gHAL3XDcYsspZMAAAAAElFTkSuQmCC",
+    "images/small.dds": "RERTIHwAAAAHEAoACAAAAAgAAAAgAAAAAQAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFhUMQAAAAAAAAAAAAAAAAAAAAAAAAAACBBAAAAAAAAAAAAAAAAAAAAAAADEDx1MB+LTmjm8Tz3pApu84xO1+ytYGU0s60KnpJ5nwkmNSZimCcUbs7gmxdhLPAiTufBOXrdbbA==",
+    "project/chr/c2000.texbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABJAAAALrRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGFiDpAOEwGJi7mAeZMTCoQPknGKGqSljAdAeUD1L/HwgCmCB8GH0BKn8BSQ0L1CwYrQBkaADpf0hqEqByMNqABeQyBgY9RoQaBjQwAahGE0hHAdX4MVgxxDAEMwQwBDF4AVkpDIkMJUAcw5DMYMRgAIZ6QJEChjQGfKqLGFKBdApDLpAGqa8AYnzqcxkyGfKgagmZnQpUXQBkVyKpXgENL1DwCXBwMDAzwGKFAczW+vnzEIhf8cDvCog/j7PoOUhtb9fJx4xIYRES4MYQABRgBYUzMyPYAAmwDDMw3FnA5vEC8RGoencglmCExAPIdg4ghKm5AFXjAYofoKAAVA2yOQ+Q1IDsBcVbGtAuZHOeQdUkAfEGoOACqDkCQAhT8wnJHERMIbPjgSEKVBviG8TA4AsM7QpgOKYARUCxlAJlMzC0i4dLvl7+IdTY3/f05PwDT44szFjPZqnlZ3Zs6S4+o9OLDx5cUXOkdk+SXV7rbsXojc9VW3z0IoT//DF2597c+sWjcbfmX9bzT03OeMhrqz5/56pvFGvT+P6ozdHZ0c/0Nte83mw766+KRu/hl+3pul4W9g/vVIWHKdSt4LOfLD+zIOljxco/VhxTDy/gXDIz6GfH9I+90VVcW2JUT5tM6d43kfNLUPu0dy1+f819JG76bWrTWd+2fKGvafXHlXqbMk3W8PveFt03tfPZXK91R1Z71hRy3vVUZclYdSV548rJixiWrToRoPzLYO6x+H2zture6Og0LDVXvSrPt3z5YvZNvK+/Os9ZwvInWq3JMVvsZXrmpto/t9TL5bJuXejauaImTPP1zpKT4ZKdV3p0uT9927nfdLntVzWu60+Lr984eLnSafNKbYmGmNJ5QjO/aPj9zNEuURQMEcpqN5ATvsJQklpRgpzXQOlLAJouQekrgAGSLljB5QciXUALFWBMMcDzRjwwrtDB1ijPqqTj9yyTDnBqxxg+6gQASPcLCA=="
+  },
+  "Loaded": {
+    "/chr/c2000.texbnd.dcx": {
+      "Name": "c2000",
+      "IsOwn": true,
+      "Tpfs": [
+        "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+        "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+        "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+        "  名前|0|Texture|2|0|-|2443614a46c730c7",
+        "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+        "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+        "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+        "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+      ],
+      "Statuses": [
+        "Modified",
+        "Modified Unchanged Modified Unchanged Unchanged Added",
+        "Added Added"
+      ]
+    }
+  },
+  "Steps": [
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 1,
+      "Texture": 0,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 1,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Tpf": 1,
+      "Texture": 0,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+          "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+          "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+          "  名前|0|Texture|2|0|-|2443614a46c730c7",
+          "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+          "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+          "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+          "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+        ],
+        "Tpf": 1,
+        "Texture": 0
+      }
+    }
+  ],
+  "Edited": {
+    "/chr/c2000.texbnd.dcx": [
+      "N:\\SPRJ\\data\\c2000.tpf|0|PS4|1|3",
+      "  c2000|0|Texture|3|0|-|87c9617bf3508225",
+      "  c2000_N|0|Texture|2|0|-|092a359c7d80f897",
+      "  名前|0|Texture|2|0|-|2443614a46c730c7",
+      "  Mixed|102|Texture|3|0|-|8dcdafb04334b9cb",
+      "  added|0|Texture|2|0|-|e5d46cb3c7e1ebdc",
+      "N:\\SPRJ\\data\\mine.tpf|1|PS4|1|3",
+      "  mine_a|5|Texture|1|0|-|88f6176ed76df793"
+    ]
+  },
+  "Unsaved": [],
+  "Copies": [
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Name": "",
+      "Problem": "Enter a name.",
+      "Copy": null
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Name": "a.b",
+      "Problem": "The name can't contain dots, slashes or \\ : * ? \" < > |.",
+      "Copy": null
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Name": "c2011_h",
+      "Problem": null,
+      "Copy": "/chr/c2011_h.texbnd.dcx"
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Name": "c2000",
+      "Problem": "/chr/c2000.texbnd.dcx already exists.",
+      "Copy": null
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Name": "01_COMMON",
+      "Problem": null,
+      "Copy": "/chr/01_COMMON.texbnd.dcx"
+    },
+    {
+      "Container": "/chr/c2000.texbnd.dcx",
+      "Name": "o1001",
+      "Problem": null,
+      "Copy": "/chr/o1001.texbnd.dcx"
+    }
+  ],
+  "Saved": {
+    "project/chr/01_COMMON.texbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABJAAAALzRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGFiDpAOEwGJi7mAeZMTCoQPkXGKGqSljA9AQoH6T+PxAEMEH4MBqm/gKSGhaoWTBaAcjQANJsjAg1CVA5GG3AAnIZA4MZkhoGNDABqEYTSCcB1fgxWDHEMAQzBDAEMXgBWSkMiQwlQBzDYMBgyBDP4Mzgz+ALhP5AlXpAmQKGNAZ8uooYUoF0CkMukAaprwBifOpzGTIZ8qBqCZmdClRdAGRXIqneAA03UDAKcHAwMDPAYocBzGbrijoI4lc88LsC4s/jLHoOUtvbdfIxSE1IgBtDAJDBCgpnZkawRgmwCczAcGcBm8MLxEeg5roDsQQjJB5AtnIAIUzNBagaD1AcAgUFoGqQzXmApAZkLyje0oB2IZvzDKomCeq/BVBzBIAQpuYTkjnJDEbA2AJBZHY8MCSBakN8gxiA8ZcJjIlUYFgygGMnBcpmYGgXD5d8vfxDqLG/7+nJ+QeeHFmYsZ7NUsvP7NjSXXxGpxcfPLii5kjtniS7vNbditEbn6u2+OhFCP/5Y+zOvbn1i0fjbs2/rOefmpzxkNdWff7OVd8o1qbx/VGbo7Ojn+ltrnm92XbWXxWN3sMv29N1vSzsH96pCg9TqFvBZz9ZfmZB0seKlX+sOKYeXsC5ZGbQz47pH3ujq7i2xKieNpnSvW8i55eg9mnvWvz+mvtI3PTb1Kazvm35Ql/T6o8r9TZlmqzh970tum9q57O5XuuOrPasKeS866nKkrHqSvLGlZMXMSxbdSJA+ZfB3GPx+2Zt1b3R0WlYaq56VZ5v+fLF7Jt4X391nrOE5U+0WpNjttjL9MxNtX9uqZfLZd260LVzRU2Y5uudJSfDJTuv9Ohyf/q2c7/pctuvalzXnxZfv3HwcqXT5pXaEg0xpfOEZn7R8PuZo12iKBgilNVuICd8haEktaIEOa+B0pcAND2C0lcAAyRdsILLD0S6gBYqwJhigOeJeGBcoYOtUZ5VScfvWSYd4NSOMXzUCQBoGQpq",
+    "project/chr/c2011_h.texbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABJAAAALuRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGFiDpAOEwGJi7mAeZMTCoQPkXGKGqSljA9AQoH6T+PxAEMEH4MBqm/gKSGhaoWTBaAcjQANJMjAg1CVA5GG3AAnIZA4MRkhoGNDABqEYTSMcB1fgxWDHEMAQzBDAEMXgBWSkMiQwlQBzDkMxgxGDAYAiE8QwZDHpA0QKGNAZ8OooYUoF0CkMukAaprwBifOpzGTIZ8qBqCZmdClRdAGRXIqkGgQ3QcAMFowAHBwM0OME0CFc88LvCDKTncRY9B/GT5YXUQfK9XScfg7SGBLgxBAAZrKBwZmYEB54E2ARmYLizgMOSF4iPQM11B2IJRkg8gGzgAEKYmgtQNR6gOAQKCkDVIJvzAEkNyF5QvKUB7UI25xlUTRLUfwug5ggAIUzNJyRzIDEFgsjseGBoAtWG+AYxMPgCQ7oCGIYpQBFQDKVA2QwM7eLhkq+Xfwg19vc9PTn/wJMjCzPWs1lq+ZkdW7qLz+j04oMHV9Qcqd2TZJfXulsxeuNz1RYfvQjhP3+M3bk3t37xaNyt+Zf1/FOTMx7y2qrP37nqG8XaNL4/anN0dvQzvc01rzfbzvqrotF7+GV7uq6Xhf3DO1XhYQp1K/jsJ8vPLEj6WLHyjxXH1MMLOJfMDPrZMf1jb3QV15YY1dMmU7r3TeT8EtQ+7V2L319zH4mbfpvadNa3LV/oa1r9caXepkyTNfy+t0X3Te18Ntdr3ZHVnjWFnHc9VVkyVl1J3rhy8iKGZatOBCj/Mph7LH7frK26Nzo6DUvNVa/K8y1fvph9E+/rr85zlrD8iVZrcswWe5meuan2zy31crmsWxe6dq6oCdN8vbPkZLhk55UeXe5P33buN11u+1WN6/rT4us3Dl6udNq8UluiIaZ0ntDMLxp+P3O0SxQFQ4Sy2g3khK8wlKRWlCDnNVD6AqUDRmj6CmCApAtWcPmBSBfQQgUYUwzwfBEPjCt0sDXKsyrp+D3LpAOc2jGGjzoB2U0I0g==",
+    "project/chr/o1001.texbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABJAAAALxRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGFiDpAOEwGJi7mAeZMTCoQPknGKGqSljAdAeUD1L/HwgCmCB8GH0BKn8BSQ0L1CwYrQBkaADpf0hqEqByMNqABeQyBgY9RoQaBjQwAahGE0hHAdX4MVgxxDAEMwQwBDF4AVkpDIkMJUAcw5DPYMhgAISGDHpAkQKGNAZ8qosYUoF0CkMukAaprwBifOpzGTIZ8qBqCZmdClRdAGRXIqleAQ0vUPAJcHAwMDPAYoUBzJ71/WQmiF/xwO8KiD+Ps+g5SG1v18nHjEhhERLgxhAAFGAFhTMzI9gACbAMMzDcWcDm8QLxEah6dyCWYITEA8h2DiCEqbkAVeMBih+goABUDbI5D5DUgOwFxVsa0C5kc55B1SQB8Qag4AKoOQJACFPzCcmcZAYjcEwZoLDjgSEKVBviG8TA4AsM7QpgOKYARUCxlAJlMzC0i4dLvl7+IdTY3/f05PwDT44szFjPZqnlZ3Zs6S4+o9OLDx5cUXOkdk+SXV7rbsXojc9VW3z0IoT//DF2597c+sWjcbfmX9bzT03OeMhrqz5/56pvFGvT+P6ozdHZ0c/0Nte83mw766+KRu/hl+3pul4W9g/vVIWHKdSt4LOfLD+zIOljxco/VhxTDy/gXDIz6GfH9I+90VVcW2JUT5tM6d43kfNLUPu0dy1+f819JG76bWrTWd+2fKGvafXHlXqbMk3W8PveFt03tfPZXK91R1Z71hRy3vVUZclYdSV548rJixiWrToRoPzLYO6x+H2zture6Og0LDVXvSrPt3z5YvZNvK+/Os9ZwvInWq3JMVvsZXrmpto/t9TL5bJuXejauaImTPP1zpKT4ZKdV3p0uT9927nfdLntVzWu60+Lr984eLnSafNKbYmGmNJ5QjO/aPj9zNEuURQMEcpqN5ATvsJQklpRgpzXQOlLAJouQekrgAGSLljB5QciXUALFWBMMcDzRjwwrtDB1ijPqqTj9yyTDnBqxxg+6gQAJ64K+Q=="
+  },
+  "Statuses": {
+    "/chr/c2000.texbnd.dcx": [
+      "Modified",
+      "Modified Unchanged Modified Unchanged Unchanged Added",
+      "Added Added"
+    ]
+  }
+}

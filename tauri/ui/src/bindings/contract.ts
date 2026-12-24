@@ -102,7 +102,7 @@ export type ErrorCode = "Invalid" | "NotFound" | "NotLoaded" | "Refused" | "Held
 /**
  * Tells the page, the viewport and the servers that something changed. Events are small: whoever needs more asks.
  */
-export type Event = { "kind": "doc-changed" } & DocChanged | { "kind": "view-changed" } & ViewChanged | { "kind": "files-changed" } & FilesChanged | { "kind": "task" } & TaskInfo | { "kind": "navigate" } & Navigate | { "kind": "projects-changed" } & ProjectsChanged | { "kind": "log" } & LogLine | { "kind": "settings-changed" } & SettingsChanged | { "kind": "viewport-changed" } & ViewportChanged | { "kind": "locale-changed" } | { "kind": "close-requested" };
+export type Event = { "kind": "doc-changed" } & DocChanged | { "kind": "view-changed" } & ViewChanged | { "kind": "files-changed" } & FilesChanged | { "kind": "task" } & TaskInfo | { "kind": "navigate" } & Navigate | { "kind": "projects-changed" } & ProjectsChanged | { "kind": "textures-saved" } & TexturesSaved | { "kind": "log" } & LogLine | { "kind": "settings-changed" } & SettingsChanged | { "kind": "viewport-changed" } & ViewportChanged | { "kind": "locale-changed" } | { "kind": "close-requested" };
 
 export type FailedFile = { name: string, error: AppError, };
 
@@ -271,6 +271,15 @@ title: string,
 progress: number | null, message: string, state: TaskState, };
 
 export type TaskState = "Waiting" | "Running" | "Done" | "Failed" | "Cancelled";
+
+/**
+ * Containers with textures were written, so scenes and icons that show some of them load them again.
+ */
+export type TexturesSaved = { project: ProjectId, 
+/**
+ * The paths of the containers in the game.
+ */
+files: Array<string>, };
 
 export type TimelineBar = { id: TimelineId, row: number, start: number, 
 /**

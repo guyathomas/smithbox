@@ -1,0 +1,28 @@
+[package]
+name = "ed-texture"
+description = "The Texture Editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-edit.workspace = true
+sb-core.workspace = true
+sb-assets.workspace = true
+sb-containers.workspace = true
+sb-fields.workspace = true
+sb-io.workspace = true
+sb-texture = { path = "../sb-texture" }
+parking_lot.workspace = true
+rayon = "1.10"
+serde.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+base64 = "0.22"

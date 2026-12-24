@@ -1,66 +1,84 @@
 # visual-texture-core: the backend of the Texture Editor
 
-For the agent that writes it. Not started on 2026-12-23. It creates the crate `ed-texture`, with its line in `headless::register`: the whole
-backend but the lists, the shoebox layouts and the GFX mode. Those are `visual-texture-ui`, `visual-texture-layout`, `visual-texture-gfx-ui` and
-`renderer-icons`, so its commands and types must let their panels work. `ed-material` is built the same way and is the model for it.
+Crate `ed-texture`: the containers with textures, their edits, properties, pictures, import and export. The lists, the layouts of icon sheets and the
+Scaleform movies are `visual-texture-ui`, `visual-texture-layout`, `visual-texture-gfx-ui` and `renderer-icons`. C#: `Editors/Texture Viewer/`
+without `GUI/`.
 
-Read `map-visual.md` §1 and `map-visual-2.md` §1 whole. They have the features, the rules and the files that must stay compatible.
+## Where
 
-## What to port
+- `bank`: `TextureBank`, a part of the project. Each open container is a document, found by its **path**. Each TPF and texture in it has an id that
+  stays when it is renamed, or deleted and back. Opening, saving, copies, and `VanillaTextures`, the comparison with the game's.
+- `edit`: `EditTextures`, the one action, which is a list of changes; the names; and `TextureViews`, what each view shows.
+- `props`: the property provider. `pictures`: what the viewer shows, and the service `Thumbnails` for `PictureOf::Texture`.
+- `transfer`: import, cells of sheets, export.
 
-`src/Smithbox.Program/Editors/Texture Viewer/`, about 3,400 lines: `Data/{TextureBank, TextureData, TextureVanillaCompare}`,
-`Actions/{TextureActions, TpfActions}`, `Enums/`, `Framework/TpfCommands`, `Tools/{TextureImport, TextureExport, TextureExportModal}`, and the state in
-`Framework/{TexViewHandler, TexViewSelection, TexCommandQueue}`: the views and what each has selected, because `Editor::reveal`,
-`Editor::navigate` and the histories need them (as `edit_core/views.rs` in `ed-param`). `JSON/` is one file that is all comment. Read `GUI/*.cs` and
-`Renderer/Texture Manager/Shoebox/` for what they need, without porting them.
+## Commands
 
-## Bank
+| Command | What it does |
+|---|---|
+| `texture/container/open` | Task: opens a container, for whoever wants it without a view |
+| `texture/container/state`, `texture/tpf/textures` | The TPFs of an open container; the textures of a TPF |
+| `texture/container/compare`, `texture/container/statuses` | Task that compares with the game's; the colours of TPFs and textures |
+| `texture/container/{copy-to-project, copy-as-problem, copy-as}` | "Copy to Project"; what is wrong with a name; "Copy As" |
+| `texture/views`, `texture/view/state` | The open views; what one shows |
+| `texture/view/{open, close, activate, select-container, select-tpf, select-texture}` | Edits of the views, no undo steps |
+| `texture/view/read` | Task: opens the container that a view shows |
+| `texture/tpf/{add-empty, duplicate, delete, name-problem, rename}` | Edits, one step each; what is wrong with a typed name |
+| `texture/entry/{duplicate, delete, copy, paste}` | The same for a texture. The clipboard is shared by all views |
+| `texture/import/{replace, add, replace-folder}` | Tasks: images as textures |
+| `texture/export` | Task: a texture, a TPF, or all of a container |
+| `texture/image/info`, `texture/image/pixels` | Tasks: the levels and slices of a texture; a part of one as `Bytes` |
 
-- A part of the project. Which containers there are comes from `sb-project` (`FileKind::Textures`, `FileKind::PackedTextures`).
-- One document for each container, found by its **path**: Elden Ring has the same names in `/menu/hi` and `/menu/low`. The link
-  `texture/view/<file>/<texture>` has only a file name, and C# takes the first container with it, then the first packed one. So a lookup by name is
-  needed too.
-- An id for each TPF and texture, the same after undo. Containers are read when they are opened, in a task.
-- Console textures get a DDS header for display and export (`sb_texture::get_dds_bytes`) and can't be edited (`is_editable`).
+The link `texture/view/<file>/<texture>` shows a texture in the active view. The container is found by the name of its file: the first one with it, and
+then the first packed one.
+
+## For the interface packages
+
+- Selecting a container doesn't open it. When `texture/view/state` has a `container` without a `doc`, run `texture/view/read`: it selects the first texture,
+  or the one a link asked for.
+- `texture/container/statuses` with `missing` needs `texture/container/compare`, and then has to be asked again. A save makes it `missing` again.
+- Property grid: source `texture/texture`, the texture as the only object, and the view, which then follows the edits.
+- A picture for the viewer: ask for the parts that are on the screen with `level: null` and the zoom, and it takes the smallest level that is
+  sharp. Places and sizes are in pixels of the largest level. The answer is five little-endian u32 (level, x, y, width, height, in pixels of that level) and
+  then RGBA. One answer has at most 4096 pixels in each direction. The last decoded textures are kept, 256 MB of them.
+- `texture/export` with `Viewed` answers with `exists` when the file is there: ask the user and send it again with `overwrite`.
+- Import takes its options from the settings `TextureViewerImport_*`, so save them before the call.
+- What a command refuses in a loose TPF or one of a console is an error. `editable` and `kind` say which entries of a menu to show.
+
+## For other packages
+
+- `SavedWithTextures` is the service for the layouts and movies: loaded, saved, marked and unloaded with the containers.
+- `import_cells` puts images into rectangles of sheets, and `more` adds the actions of the layout to the same step.
+- `pending_file(project, doc)` is for tools of other editors that change a container and save it themselves.
+- The event `textures-saved` has the paths of the containers that were written. Scenes and icons reload them.
+- `containers`, `container_named`, `open`, and `TextureBank::{find, tpf, texture}` read; `EditTextures` changes. The bytes are `Arc<[u8]>`, so
+  steps and snapshots don't copy them.
 
 ## Saving
 
-- Read the binder again from the disk and put only the edited TPFs in, as `ed-material/src/bank/saving.rs` does, and apply added, removed and
-  renamed ones. C# writes the binder it has held in memory since it was opened (`BinderContents`, at the end of `TextureBank.cs`).
-- A loose TPF directly. `tpfbhd` and `tpfbdt` as a pair: `SaveFiles::write_pair` in `sb-edit`.
-- Unlike other editors this one has no "Allow Unmodified Save" and no "Allow Automatic Save". Every save writes all edited containers and nothing else.
-- Four tools of the Map Editor and the MCP tools save containers of their own through `BinderContents` and then call `NotifyContainersSaved`. They
-  need a public way to do that here, and an event that scenes and icons listen to.
-- Shoebox layouts and movies are saved with the containers and count as unsaved. Later packages port them, so leave a way for them to join.
-- "Copy to Project" and "Copy As" with their rules and messages. C#'s `TextureBank.ProjectFiles` and `IsProjectFile` say which containers the mod folder
-  has. That isn't the Rust type `ProjectFiles`.
-- This package writes nothing in `<project>/.smithbox`. The settings keep their names (`TextureViewerImport_*`, `TextureViewerToolbar_*`,
-  `TextureViewerTwin_ScaleMode`) and are in `sb-settings` already.
+An edited binder is read again from the disk. Only edited TPFs are written anew, all else keeps its bytes. What another program changed or added
+meanwhile stays. A `.tpfbhd` and its `.tpfbdt` are written as a pair. Every save writes all edited containers and nothing else.
 
-## Editing
+## Different on purpose
 
-Every action and command as one step, refusing what C# refuses with its messages, with `assert_undo` for each. The bytes of a texture are
-`Arc<[u8]>` in `sb_assets::tpf`: keep it so, and undo steps and snapshots don't copy them. The clipboard is shared between views. A `PropertyProvider`
-for what `GUI/TexProperties.cs` lets one edit.
+- A TPF that can't be read is shown as such and kept as it is. C# doesn't open the container.
+- An import that leaves the texture as it was is no step.
+- An export can't leave its folder, whatever the name of the texture is, and two with one name don't overwrite each other.
+- A link finds a texture in any TPF of the container. C# looks in the one that is named like the container, or in the only one.
+- A picture is never enlarged for a thumbnail.
 
-## Pictures
+## Compared with C#
 
-- A `bytes` command for the viewer: a chosen mip and slice, the mip that fits the zoom, and tiles of the full level for sheets of 8k and more, so
-  that no answer has hundreds of MB. A small cache by the version of the texture.
-- The service `Thumbnails` for `PictureOf::Texture`. Nobody implements it yet. `ed-material/src/scans/previews.rs` opens a container, decodes one texture
-  and caches a small picture, which is most of it.
+Generator: `parity-app/Generators/VisualTextureCore.cs`. Projects of DES, DS1, DS1R, BB and ER with loose TPFs, binders and packed pairs: what is loaded, how it
+compares with the game's, about 500 random edits, imports, undos and redos with the selection after each, the messages for names, copies, and the
+saved files byte for byte when unpacked. The images are BC1, BC3 and RGBA8, as encoders for BC7 and BC6H give other bytes.
 
-## Import and export
+`Flags1` 2 and 3 pack a texture with DCP or EDGE. C# can't write EDGE, so that isn't compared.
 
-- Import: replace, add, replace matching ones from a folder; sizes, formats, mips and headers with the same defaults and remembered settings. A task
-  with progress and cancel, applied as one step, with a message for each file that failed.
-- The part for cells of a sheet takes rectangles and files from its caller. Which cells there are comes from the layouts.
-- Export: a texture, a TPF, a container, all TPFs or all textures, to DDS, PNG, BMP, TGA, TIFF, JPEG and WEBP, as a task. The user picked the folder, so
-  plain writing is right. The name of a texture may hold a path: don't let it leave that folder.
+## To check with real files
 
-## How to check it
-
-A generator `parity-app/Generators/VisualTextureCore.cs` makes small game and project folders with TPFs, binders and pairs for each game's kind (PS3, PS4, loose,
-uncompressed, DCX). Load, edit and save in both and compare the files byte for byte, unpacked where another library compresses:
-`ed-material/tests/saving.rs` is the closest example. Not byte for byte, for no fault of yours: BC6H and BC7, imported JPEG files, exported JPEG
-and WEBP files (`formats/visual-texture-codec.md`).
+- ER, `/menu/hi/01_common.tpf.dcx` (a sheet of 4096 x 2048 or more): show it, zoom in and out, replace a texture, save, start the game.
+- A map's `.tpfbhd` of DS3 or ER: change one texture and look at it in the game.
+- DS1 (PTDE) unpacked, DS1R, and DES with its two copies of each file.
+- BB or DES: textures of the consoles look right and are exported right.
+- Export all textures of a large container, and import a folder of PNGs into BC7.

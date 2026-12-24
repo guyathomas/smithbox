@@ -30,6 +30,7 @@ ed-projectile.workspace = true
 ed-sound.workspace = true
 ed-tae.workspace = true
 ed-text.workspace = true
+ed-texture.workspace = true
 sb-servers.workspace = true
 serde.workspace = true
 serde_json.workspace = true

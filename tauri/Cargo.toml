@@ -49,6 +49,7 @@ ed-project = { path = "crates/ed-project" }
 ed-projectile = { path = "crates/ed-projectile" }
 ed-sound = { path = "crates/ed-sound" }
 ed-tae = { path = "crates/ed-tae" }
+ed-texture = { path = "crates/ed-texture" }
 ed-text = { path = "crates/ed-text" }
 headless = { path = "headless" }
 
