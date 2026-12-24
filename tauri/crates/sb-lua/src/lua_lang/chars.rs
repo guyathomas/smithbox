@@ -98,6 +98,6 @@ pub(super) fn to_upper_invariant(c: char) -> char {
 /// `text.StartsWith(prefix)`, which compares as people sort text rather than unit by unit: a halfwidth voicing mark
 /// belongs to the letter before it, so "Getﾞ" doesn't start with "Get". These two marks are the only case Shift-JIS can
 /// hold; what .NET ignores or merges in other scripts isn't followed.
-pub(super) fn starts_with_culture(text: &str, prefix: &str) -> bool {
+pub fn starts_with_culture(text: &str, prefix: &str) -> bool {
     text.strip_prefix(prefix).is_some_and(|rest| !rest.starts_with(['\u{FF9E}', '\u{FF9F}']))
 }

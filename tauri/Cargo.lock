@@ -50,6 +50,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
+name = "alsa"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "812947049edcd670a82cd5c73c3661d2e58468577ba8489de58e1a73c04cbd5d"
+dependencies = [
+ "alsa-sys",
+ "bitflags",
+ "cfg-if",
+ "libc",
+]
+
+[[package]]
+name = "alsa-sys"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ad7569085a265dd3f607ebecce7458eaab2132a84393534c95b18dcbc3f31e04"
+dependencies = [
+ "libc",
+ "pkg-config",
+]
+
+[[package]]
 name = "android_system_properties"
 version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -69,6 +91,7 @@ name = "app"
 version = "3.0.0"
 dependencies = [
  "arboard",
+ "ed-sound",
  "headless",
  "parking_lot",
  "sb-contract",
@@ -370,6 +393,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
 
 [[package]]
+name = "byteorder-lite"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
+
+[[package]]
 name = "bytes"
 version = "1.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -639,6 +668,50 @@ dependencies = [
 ]
 
 [[package]]
+name = "coreaudio-rs"
+version = "0.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d5d7dca3ebcf65a035582c9ad4385371a9d9ee6537474d2a278f4e1e475bb58"
+dependencies = [
+ "bitflags",
+ "libc",
+ "objc2-audio-toolbox",
+ "objc2-core-audio",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+]
+
+[[package]]
+name = "cpal"
+version = "0.18.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6f02e8d0327b42d3e2e4ab2119af397344eb9fc54a34bf0ddeaa1277af8681f1"
+dependencies = [
+ "alsa",
+ "block2",
+ "coreaudio-rs",
+ "dasp_sample",
+ "jni 0.22.5",
+ "js-sys",
+ "libc",
+ "mach2",
+ "ndk",
+ "ndk-context",
+ "num-derive",
+ "num-traits",
+ "objc2",
+ "objc2-audio-toolbox",
+ "objc2-avf-audio",
+ "objc2-core-audio",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+ "objc2-foundation",
+ "web-sys",
+ "windows",
+ "windows-core",
+]
+
+[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -798,6 +871,12 @@ dependencies = [
  "quote",
  "syn 3.0.10",
 ]
+
+[[package]]
+name = "dasp_sample"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c87e182de0887fd5361989c677c4e8f5000cd9491d6d563161a8f3a5519fc7f"
 
 [[package]]
 name = "data-encoding"
@@ -1065,6 +1144,87 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-fx"
+version = "3.0.0"
+dependencies = [
+ "flate2",
+ "indexmap",
+ "parking_lot",
+ "sb-assets",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fx",
+ "sb-fxmodel",
+ "sb-io",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
+name = "ed-gparam"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "sb-containers",
+ "sb-contract",
+ "sb-edit",
+ "sb-io",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
+name = "ed-havok"
+version = "3.0.0"
+dependencies = [
+ "ed-param",
+ "fancy-regex",
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fields",
+ "sb-havok",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
+name = "ed-lua"
+version = "3.0.0"
+dependencies = [
+ "ed-param",
+ "indexmap",
+ "sb-contract",
+ "sb-edit",
+ "sb-lua",
+ "sb-params",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.23",
+]
+
+[[package]]
 name = "ed-map"
 version = "3.0.0"
 dependencies = [
@@ -1085,6 +1245,33 @@ dependencies = [
  "sb-params",
  "sb-project",
  "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
+name = "ed-material"
+version = "3.0.0"
+dependencies = [
+ "base64 0.22.1",
+ "chrono",
+ "indexmap",
+ "parking_lot",
+ "rayon",
+ "sb-assets",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fields",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-resources",
+ "sb-settings",
+ "sb-texture",
  "serde",
  "serde_json",
  "tracing",
@@ -1184,6 +1371,28 @@ dependencies = [
  "sb-settings",
  "serde",
  "serde_json",
+ "ts-rs",
+]
+
+[[package]]
+name = "ed-sound"
+version = "3.0.0"
+dependencies = [
+ "cpal",
+ "ed-project",
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-io",
+ "sb-project",
+ "sb-settings",
+ "sb-sound",
+ "serde",
+ "serde_json",
+ "tracing",
  "ts-rs",
 ]
 
@@ -1350,6 +1559,12 @@ name = "fastrand"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+
+[[package]]
+name = "fax"
+version = "0.2.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "caf1079563223d5d59d83c85886a56e586cfd5c1a26292e971a0fa266531ac5a"
 
 [[package]]
 name = "fdeflate"
@@ -1871,11 +2086,16 @@ version = "3.0.0"
 dependencies = [
  "ed-emevd",
  "ed-esd",
+ "ed-fx",
+ "ed-gparam",
+ "ed-havok",
  "ed-map",
+ "ed-material",
  "ed-model",
  "ed-param",
  "ed-project",
  "ed-projectile",
+ "ed-sound",
  "ed-tae",
  "ed-text",
  "sb-contract",
@@ -2210,6 +2430,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "image"
+version = "0.25.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "85ab80394333c02fe689eaf900ab500fbd0c2213da414687ebf995a65d5a6104"
+dependencies = [
+ "bytemuck",
+ "byteorder-lite",
+ "image-webp",
+ "moxcms",
+ "num-traits",
+ "png",
+ "tiff",
+ "zune-core",
+ "zune-jpeg",
+]
+
+[[package]]
+name = "image-webp"
+version = "0.2.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7c8d2831f3eb9706eeac62164959a288f12c047a3c53b353c6c00d5d60eb5c7f"
+dependencies = [
+ "byteorder-lite",
+ "quick-error",
+]
+
+[[package]]
 name = "indexmap"
 version = "2.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2344,6 +2591,35 @@ dependencies = [
  "thiserror 1.0.69",
  "walkdir",
  "windows-sys 0.45.0",
+]
+
+[[package]]
+name = "jni"
+version = "0.22.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4248e6ad2d64f22d2571c2797765524dd5b54edb4fa77179bdee2130d85baf34"
+dependencies = [
+ "android_system_properties",
+ "cfg-if",
+ "jni-macros",
+ "jni-sys 0.4.1",
+ "log",
+ "simd_cesu8",
+ "thiserror 2.0.23",
+ "windows-link 0.100.0",
+]
+
+[[package]]
+name = "jni-macros"
+version = "0.22.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "672258ce91341391d5c8d2cea722d54890592df5f63c388d8316d01814fb38f9"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "rustc_version",
+ "simd_cesu8",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -2527,6 +2803,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "mach2"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dae608c151f68243f2b000364e1f7b186d9c29845f7d2d85bd31b9ad77ad552b"
+
+[[package]]
 name = "macro_rules_attribute"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2613,6 +2895,16 @@ dependencies = [
  "log",
  "wasi",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "moxcms"
+version = "0.8.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c43bc72de2af4ccf9054523f29f90a5d5358c7fa55b10cbed92de2208ba71191"
+dependencies = [
+ "num-traits",
+ "pxfm",
 ]
 
 [[package]]
@@ -2758,6 +3050,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
 
 [[package]]
+name = "num-derive"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ed3955f1a9c7c0c15e092f9c887db08b1fc683305fdf6eb6684f22555355e202"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "num-integer"
 version = "0.1.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2824,6 +3127,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "objc2-audio-toolbox"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6948501a91121d6399b79abaa33a8aa4ea7857fe019f341b8c23ad6e81b79b08"
+dependencies = [
+ "bitflags",
+ "libc",
+ "objc2",
+ "objc2-core-audio",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+ "objc2-foundation",
+]
+
+[[package]]
+name = "objc2-avf-audio"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "13a380031deed8e99db00065c45937da434ca987c034e13b87e4441f9e4090be"
+dependencies = [
+ "bitflags",
+ "objc2",
+ "objc2-foundation",
+]
+
+[[package]]
 name = "objc2-cloud-kit"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2832,6 +3161,29 @@ dependencies = [
  "bitflags",
  "objc2",
  "objc2-foundation",
+]
+
+[[package]]
+name = "objc2-core-audio"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e1eebcea8b0dbff5f7c8504f3107c68fc061a3eb44932051c8cf8a68d969c3b2"
+dependencies = [
+ "dispatch2",
+ "objc2",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+ "objc2-foundation",
+]
+
+[[package]]
+name = "objc2-core-audio-types"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a89f2ec274a0cf4a32642b2991e8b351a404d290da87bb6a9a9d8632490bd1c"
+dependencies = [
+ "bitflags",
+ "objc2",
 ]
 
 [[package]]
@@ -2851,7 +3203,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536"
 dependencies = [
  "bitflags",
+ "block2",
  "dispatch2",
+ "libc",
  "objc2",
 ]
 
@@ -3329,6 +3683,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5"
 
 [[package]]
+name = "pxfm"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ea015e6c901a4b227b5ac92585b059d1720fe90df351638af4557da4823a5aca"
+
+[[package]]
+name = "quick-error"
+version = "2.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a993555f31e5a609f617c12db6250dedcac1b0a85076912c436e6fc9b2c8e6a3"
+
+[[package]]
 name = "quick-xml"
 version = "0.41.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3680,6 +4046,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-anim"
+version = "3.0.0"
+dependencies = [
+ "sb-havok",
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-assets"
 version = "3.0.0"
 dependencies = [
@@ -3689,6 +4064,15 @@ dependencies = [
  "sb-fields",
  "sb-io",
  "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-clip"
+version = "3.0.0"
+dependencies = [
+ "icu_collator",
+ "sb-havok",
  "serde_json",
 ]
 
@@ -3901,6 +4285,7 @@ name = "sb-lua"
 version = "3.0.0"
 dependencies = [
  "sb-io",
+ "sb-params",
  "sb-scripts",
  "serde_json",
  "thiserror 2.0.23",
@@ -3957,6 +4342,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-navmesh"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "sb-containers",
+ "sb-havok",
+ "sb-hkgeom",
+ "sb-io",
+ "sb-nav",
+ "sb-recast",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-params"
 version = "3.0.0"
 dependencies = [
@@ -4007,6 +4406,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-recast"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-render"
 version = "3.0.0"
 dependencies = [
@@ -4033,13 +4441,18 @@ dependencies = [
 name = "sb-resources"
 version = "3.0.0"
 dependencies = [
+ "sb-anim",
  "sb-assets",
+ "sb-containers",
  "sb-contract",
+ "sb-havok",
  "sb-io",
  "sb-params",
+ "sb-project",
  "sb-settings",
  "serde",
  "serde_json",
+ "thiserror 2.0.23",
  "tracing",
 ]
 
@@ -4109,6 +4522,16 @@ dependencies = [
  "sb-io",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "sb-texture"
+version = "3.0.0"
+dependencies = [
+ "image",
+ "rayon",
+ "sb-assets",
+ "sb-io",
 ]
 
 [[package]]
@@ -4377,6 +4800,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 
 [[package]]
+name = "simd_cesu8"
+version = "1.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "51d61a816cde498a2e06c57cadc42c3f2f149eadcaf9e18ab388d4190d683873"
+dependencies = [
+ "simdutf8",
+]
+
+[[package]]
+name = "simdutf8"
+version = "0.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
+
+[[package]]
 name = "siphasher"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4607,7 +5045,7 @@ dependencies = [
  "gdkwayland-sys",
  "gdkx11-sys",
  "gtk",
- "jni",
+ "jni 0.21.1",
  "libc",
  "log",
  "ndk",
@@ -4663,7 +5101,7 @@ dependencies = [
  "gtk",
  "heck",
  "http",
- "jni",
+ "jni 0.21.1",
  "libc",
  "log",
  "mime",
@@ -4816,7 +5254,7 @@ dependencies = [
  "cookie",
  "dpi",
  "http",
- "jni",
+ "jni 0.21.1",
  "objc2",
  "objc2-ui-kit",
  "raw-window-handle",
@@ -4836,7 +5274,7 @@ checksum = "c2b5fc2b353eb6a21f1a4776d4a94a2c0d2c615e50ec7e522bde3a8dc1e29b99"
 dependencies = [
  "gtk",
  "http",
- "jni",
+ "jni 0.21.1",
  "log",
  "objc2",
  "objc2-app-kit",
@@ -4970,6 +5408,20 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "tiff"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b63feaf3343d35b6ca4d50483f94843803b0f51634937cc2ec519fc32232bc52"
+dependencies = [
+ "fax",
+ "flate2",
+ "half",
+ "quick-error",
+ "weezl",
+ "zune-jpeg",
 ]
 
 [[package]]
@@ -5676,6 +6128,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "weezl"
+version = "0.1.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
+
+[[package]]
 name = "wgpu"
 version = "31.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5974,6 +6432,12 @@ checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
 
 [[package]]
 name = "windows-link"
+version = "0.100.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b39de7c7fe78858b0144c50c3fc000bab3be17d5e9b85b1053871693c7f7415"
+
+[[package]]
+name = "windows-link"
 version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
@@ -6237,7 +6701,7 @@ dependencies = [
  "gtk",
  "http",
  "javascriptcore-rs",
- "jni",
+ "jni 0.21.1",
  "libc",
  "ndk",
  "objc2",
@@ -6508,6 +6972,21 @@ checksum = "f2942abde77c8e89708627091e1001f664c8f50e4979ca99d0d30a4ee5f40127"
 dependencies = [
  "cc",
  "pkg-config",
+]
+
+[[package]]
+name = "zune-core"
+version = "0.5.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+
+[[package]]
+name = "zune-jpeg"
+version = "0.5.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+dependencies = [
+ "zune-core",
 ]
 
 [[package]]

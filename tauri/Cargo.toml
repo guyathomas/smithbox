@@ -32,13 +32,19 @@ sb-render = { path = "crates/sb-render" }
 sb-scripts = { path = "crates/sb-scripts" }
 sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
+sb-sound = { path = "crates/sb-sound" }
 ed-map = { path = "crates/ed-map" }
 ed-emevd = { path = "crates/ed-emevd" }
 ed-esd = { path = "crates/ed-esd" }
+ed-material = { path = "crates/ed-material" }
+ed-fx = { path = "crates/ed-fx" }
+ed-gparam = { path = "crates/ed-gparam" }
 ed-model = { path = "crates/ed-model" }
+ed-havok = { path = "crates/ed-havok" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
 ed-projectile = { path = "crates/ed-projectile" }
+ed-sound = { path = "crates/ed-sound" }
 ed-tae = { path = "crates/ed-tae" }
 ed-text = { path = "crates/ed-text" }
 headless = { path = "headless" }
@@ -46,6 +52,7 @@ headless = { path = "headless" }
 arboard = { version = "3.7", default-features = false }
 base64 = "0.22"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+cpal = "0.18"
 fancy-regex = "0.22"
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 hyper = { version = "1", features = ["client", "http1", "server"] }

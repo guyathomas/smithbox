@@ -1,0 +1,27 @@
+[package]
+name = "ed-fx"
+description = "The FX Editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-assets = { path = "../sb-assets" }
+sb-containers.workspace = true
+sb-contract.workspace = true
+sb-core.workspace = true
+sb-edit.workspace = true
+sb-fx = { path = "../sb-fx" }
+sb-fxmodel = { path = "../sb-fxmodel" }
+sb-io.workspace = true
+sb-project.workspace = true
+sb-settings.workspace = true
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+indexmap.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true

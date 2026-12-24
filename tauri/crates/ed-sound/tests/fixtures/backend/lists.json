@@ -1,0 +1,93 @@
+{
+  "DES": {
+    "Count": 0,
+    "StreamedWemCount": 0,
+    "First": null,
+    "Last": null,
+    "Hash": "cbf29ce484222325"
+  },
+  "DS1": {
+    "Count": 279,
+    "StreamedWemCount": 0,
+    "First": "/sound/fdlc_c3471.fsb|fdlc_c3471|c||Fsb|Sanctuary Guardian",
+    "Last": "/sound/frpg_xm18.fsb|frpg_xm18|xm||Fsb|",
+    "Hash": "582edac27fd9854a"
+  },
+  "DS1R": {
+    "Count": 279,
+    "StreamedWemCount": 0,
+    "First": "/sound/fdlc_c3471.fsb|fdlc_c3471|c||Fsb|Sanctuary Guardian",
+    "Last": "/sound/frpg_xm18.fsb|frpg_xm18|xm||Fsb|",
+    "Hash": "582edac27fd9854a"
+  },
+  "DS2S": {
+    "Count": 385,
+    "StreamedWemCount": 0,
+    "First": "/sound/frpg2_c1000.bnd|frpg2_c1000|c||FsbBinder|Goblin",
+    "Last": "/sound/frpg2_xm5038.fsb|frpg2_xm5038|xm||Fsb|",
+    "Hash": "6392a0ccefc86120"
+  },
+  "DS3": {
+    "Count": 232,
+    "StreamedWemCount": 0,
+    "First": "/sound/fdp_c1070.fsb|fdp_c1070|c||Fsb|Skeleton",
+    "Last": "/sound/fdp_xm54.fsb|fdp_xm54|xm||Fsb|",
+    "Hash": "dcaab996f2d6d1f8"
+  },
+  "BB": {
+    "Count": 504,
+    "StreamedWemCount": 0,
+    "First": "/sound/sprj_c1000.fsb|sprj_c1000|c||Fsb|Wolf Beast",
+    "Last": "/sound/sprj_xm36.fsb|sprj_xm36|xm||Fsb|",
+    "Hash": "f4a269ff4801cb64"
+  },
+  "SDT": {
+    "Count": 174,
+    "StreamedWemCount": 0,
+    "First": "/sound/c1010.fsb|c1010|c||Fsb|Ashina Soldier",
+    "Last": "/sound/xm25.fsb|xm25|xm||Fsb|",
+    "Hash": "cb2c314e263655bf"
+  },
+  "ER": {
+    "Count": 607,
+    "StreamedWemCount": 9858,
+    "First": "/aeg003_362.bnk|aeg003_362|aeg||WwiseBank|",
+    "Last": "/enus/vcmain.bnk|vcmain|vcmain|enus|WwiseBank|",
+    "Hash": "3af72bb1eba9a626"
+  },
+  "AC6": {
+    "Count": 325,
+    "StreamedWemCount": 12555,
+    "First": "/aeg009_000.bnk|aeg009_000|aeg||WwiseBank|",
+    "Last": "/weapon_enemy.bnk|weapon_enemy|weapon||WwiseBank|",
+    "Hash": "0053d5d6c4246809"
+  },
+  "DS2": {
+    "Count": 385,
+    "StreamedWemCount": 0,
+    "First": "/sound/frpg2_c1000.bnd|frpg2_c1000|c||FsbBinder|Goblin",
+    "Last": "/sound/frpg2_xm5038.fsb|frpg2_xm5038|xm||Fsb|",
+    "Hash": "1632a0ffe30ca717"
+  },
+  "NR": {
+    "Count": 337,
+    "StreamedWemCount": 2410,
+    "First": "/aeg003_362.bnk|aeg003_362|aeg||WwiseBank|",
+    "Last": "/enus/vcmain.bnk|vcmain|vcmain|enus|WwiseBank|",
+    "Hash": "a6d7598e668bffb9"
+  },
+  "DB_NT": {
+    "Count": 1190,
+    "StreamedWemCount": 753,
+    "First": "/sound/aeg099_010.bnk|aeg099_010|aeg||WwiseBank|",
+    "Last": "/sound/eus/vc650.bnk|vc650|vc|eus|WwiseBank|",
+    "Hash": "f43cef6101941990"
+  },
+  "DB": {
+    "Count": 0,
+    "StreamedWemCount": 0,
+    "First": null,
+    "Last": null,
+    "Hash": "cbf29ce484222325"
+  }
+}

@@ -25,6 +25,11 @@
     <Compile Include="FormatFixtures.cs" />
     <Compile Include="GameReadFixtures.cs" />
     <Compile Include="MsbFixtures.cs" />
+    <!-- The packages of the Navigation tool: its code that needs nothing else of Smithbox, and maps to try it on -->
+    <Compile Include="NavWorld.cs" Condition="'$(Only)' == '' Or $(Only.StartsWith('MaptoolsNav'))" />
+    <Compile Include="..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Navigation\Navigation*.cs"
+             Exclude="..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Navigation\NavigationTool*.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Navigation\NavigationOverlayRenderer.cs"
+             Link="Navigation\%(Filename).cs" Condition="'$(Only)' == '' Or $(Only.StartsWith('MaptoolsNav'))" />
     <Compile Include="Generators\*.cs" Condition="'$(Only)' == ''" />
     <Compile Include="Generators\$(Only).cs" Condition="'$(Only)' != ''" />
     <!-- Builders of the app itself, which nothing below references -->
@@ -33,6 +38,10 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Andre\Andre.Formats\Andre.Formats.csproj" />
     <ProjectReference Include="..\..\src\Andre\Andre.IO\Andre.IO.csproj" />
-    <ProjectReference Include="..\..\src\Havok\Havok.Files\Havok.Files.csproj" Condition="'$(Only)' == '' Or $(Only.StartsWith('Havok')) Or $(Only.EndsWith('Hkx'))" />
+    <ProjectReference Include="..\..\src\Havok\Havok.Files\Havok.Files.csproj" Condition="'$(Only)' == '' Or $(Only.StartsWith('Havok')) Or $(Only.EndsWith('Hkx')) Or $(Only.StartsWith('MaptoolsNav'))" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The version Smithbox.Program uses -->
+    <PackageReference Include="DotRecast.Recast" Version="2026.3.1" Condition="'$(Only)' == '' Or '$(Only)' == 'MaptoolsRecast' Or $(Only.StartsWith('MaptoolsNav'))" />
   </ItemGroup>
 </Project>

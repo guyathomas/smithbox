@@ -1,0 +1,22 @@
+[package]
+name = "ed-lua"
+description = "The Lua Editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+ed-param.workspace = true
+sb-lua = { path = "../sb-lua" }
+sb-params.workspace = true
+indexmap.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+sb-contract.workspace = true
+sb-edit.workspace = true
+sb-project.workspace = true
+sb-settings.workspace = true
+serde.workspace = true
+serde_json.workspace = true

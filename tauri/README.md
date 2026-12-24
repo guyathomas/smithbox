@@ -19,6 +19,8 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-havok` | Havok packfiles and tagfiles |
 | `crates/sb-gfx` | Scaleform movies (GFX) |
 | `crates/sb-nav` | Navmeshes and their graphs (NVA, NVC, NVM, MCP, MCG, NGP) |
+| `crates/sb-recast` | Walkable polygons from triangles, for generating navmeshes: a port of DotRecast |
+| `crates/sb-navmesh` | Navmeshes of a map: joining their files, checking, editing and generating them |
 | `crates/sb-mapfiles` | The smaller files that go with maps |
 | `crates/sb-fx` | Effects (FXR3, FXR1, FFXDLSE) and Demon's Souls' ESD |
 | `crates/sb-facegen` | FaceGen models (TRI, EGM, EGT, CTL) and FLVER2TRI |
@@ -41,6 +43,7 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-gameread` | Checks files the way the games read them, before they are written |
 | `crates/sb-core` | Opening projects, logs, the property grid's commands, filters |
 | `crates/sb-process` | The link to the running game: its memory, reloading its world and characters |
+| `crates/ed-gparam` | GPARAM Editor |
 | `crates/ed-param` | Param Editor |
 | `crates/ed-project` | Project Editor |
 | `crates/ed-emevd` | EMEVD Editor |

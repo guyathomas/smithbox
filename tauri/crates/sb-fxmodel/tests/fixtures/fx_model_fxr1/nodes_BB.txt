@@ -1,0 +1,75 @@
+action 27|ClusterAppearance_PointSprite|Appearance|al|-|-|11,243161128|-
+  unk00|Other|1|usf|38=ActionCall|-|-|-|-||-|call 11
+  textureID|Vector|8|sf|83=RGBA2|-|-|-|-||DarkSoulsII.exe compiles it to block +40, DS1 ActionData 27's TextureID in DS1R's wide layout; values: texture ids (FFX plan Â§20.20).|0,0,3ff0000000000000,3ff0000000000000,3ff0000000000000,47efffffe0000000,0,4052ff7c60000000
+  duration|Curve|4|skf|21=RGBACubicSequence|-|-|-|-||DS2's name for this slot: BB's layout agrees with DS2's in value kind slot for slot over its first 17 slots (the agreeing prefix) (FFX plan Â§20.27).|6.3 - [80000000:0,42b00deb,419cb295,80000000:1,0,c08e8b19,c120c4bd:c27e9040,c2bcfd00,7f7fffff,c2a31671] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  blendMode|Curve|4|skf|22=RGBACubicCyclicSequence|-|-|-|BlendMode_BB|UnkMinus1=-1=Not in FXR3's BlendMode; its meaning is unknown.,Unk0=0=FXR3: Seemingly identical to Add? Not confirmed in BB.,Source=1=FXR3: Completely ignores blending. Not confirmed in BB.,Normal=2=FXR3: The source layer (particle) will be drawn on over the background. Not confirmed in BB.,Multiply=3=FXR3: The source layer (particle) will be multiplied with the background, ignoring the alpha of the layer. Not confirmed in BB.,Add=4=FXR3: The source layer (particle) multiplied by its alpha (clamped to [0, 1]) will be added to the background. Not confirmed in BB.,Subtract=5=FXR3: The source layer (particle) multiplied by its alpha (clamped to [0, 1]) will be subtracted from the background. Not confirmed in BB.,Unk6=6=FXR3: Seemingly identical to Normal? Not confirmed in BB.,Unk7=7=FXR3: Seemingly identical to Add? Not confirmed in BB.|DarkSoulsII.exe compiles it to block +44, DS1 ActionData 27's BlendMode in DS1R's wide layout; values: DS2S 2 ×41, 4 ×1; BB 4 ×170, 5 ×3 (FFX plan Â§20.20).|6.3loop - [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  scaleMult|Curve|4|skf|29=Color32CubicSequence|-|-|-|-||DarkSoulsII.exe compiles it to block +60, DS1 ActionData 27's ScaleMult in DS1R's wide layout; values: float sequences (FFX plan Â§20.20).|6.3 - [bfc20a85:429dbfc0,7f7fffff,c1d542d3,0:42b297b7,c2970820,c213724a,7f7fffff:0,42687db3,c274b36c,c2a3dedf c283c0e1:c1a846d9,0,1,7f7fffff:1,0,c248038c,1:7f7fffff,7f7fffff,80000000,c290a790 7f7fffff:3f800000,423410b4,1,80000000:3f800000,0,c23f578c,40b9ffbe:c29af660,42af58fe,1,407e8054] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk05|Curve|4|uskf|30=Color32CubicCyclicSequence|-|-|-|-||-|6.3loop - [0:426ddd51,c19136d4,4287cb17,c2373600:42b88e02,c2b63a1a,4159e7e7,421339f9:3f800000,3f800000,c21761cb,3f800000] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk06|Vector|4|uskf|15=RGBA|-|-|-|-||-|0,0,c03fb85a60000000,4056497800000000
+  unk07|Curve|4|uskf|17=RGBASequence|-|-|-|-||-|3.3 - [41e73dcb:0,c1030860,3f800000,3f800000:-:- c1b4f2bb:7f7fffff,c2bb62d3,3f800000,0:-:- 7f7fffff:3f800000,1,c24487fd,80000000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk08|Curve|4|uskf|19=RGBALinearSequence|-|-|-|-||-|4.3 - [1:422e7b46,7f7fffff,7f7fffff,80000000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk09|Curve|4|uskf|20=RGBALinearCyclicSequence|-|-|-|-||-|4.3loop - [c2863d9c:1,1,c28699fe,0:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk10|Curve|4|uskf|27=Color32LinearSequence|-|-|-|-||-|4.3 - [1:c0886466,7f7fffff,0,1:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk11|Curve|4|uskf|28=Color32LinearCyclicSequence|-|-|-|-||-|4.3loop - [415e3a3e:80000000,0,7f7fffff,1:-:- c293c3f0:3f800000,7f7fffff,c1611158,80000000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk12|Other|1|usf|84=ParamRGBA|-|-|-|-||-|8000000000000000,c04ef26d60000000,8000000000000000,8000000000000000 * unk12|Other|1|usf|140=-|-|-|-|-||-|-
+  unk13|Other|1|usf|148=-|-|-|-|-||-|-
+  unk14|Other|1|usf|37=EffectCall|-|-|-|-||-|call 243161128
+  unk15|Other|1|usf|112=-|-|-|-|-||-|-
+  unk16|Other|1|usf|113=-|-|-|-|-||-|-
+  unk17|Other|1|usf|129=-|-|-|-|-||-|-
+  unk18|Other|1|usf|130=-|-|-|-|-||-|-
+  unk19|Other|1|usf|131=-|-|-|-|-||-|-
+  unk20|Other|1|usf|132=-|-|-|-|-||-|-
+  unk21|Other|1|usf|136=-|-|-|-|-||-|-
+  unk22|Other|1|usf|137=-|-|-|-|-||-|-
+  unk23|Other|1|usf|138=-|-|-|-|-||-|-
+  unk24|Other|1|usf|139=-|-|-|-|-||-|-
+  unk25|Other|1|usf|140=-|-|-|-|-||-|-
+  unk26|Vector|2|usf|81=Float2|-|-|-|-||-|36a0000000000000,47efffffe0000000
+  unk27|Curve|1|usf|13=FloatCubicSequence|-|-|-|-||-|6.0 - [1:3f800000:80000000:3f800000 1:0:410d7600:422d86db] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk28|Curve|1|usf|14=FloatCubicCyclicSequence|-|-|-|-||-|6.0loop - [c1710e1c:80000000:80000000:0 3f800000:7f7fffff:1:7f7fffff] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk29|Float|1|usf|7=Float|-|-|-|-||-|36a0000000000000
+  unk30|Curve|1|usf|10=FloatCyclicSequence|-|-|-|-||-|3.0loop - [c1cccdc7:417d3ac6:-:- 3f800000:80000000:-:- 80000000:7f7fffff:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk31|Curve|1|usf|11=FloatLinearSequence|-|-|-|-||-|4.0 - [1:42a3eb96:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk32|Curve|1|usf|12=FloatLinearCyclicSequence|-|-|-|-||-|4.0loop - [80000000:80000000:-:- 42ad4f7e:0:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk33|Curve|1|usf|91=ParamFloatSequence91|-|-|-|-||-|4.0 - [7f7fffff:4236b654:-:- c0ede0f3:0:-:- 424704d5:c23c1e63:-:- 42b19172:0:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk34|Curve|1|usf|95=ParamFloatSequence95|-|-|-|-||-|4.0 - [4284f151:3f800000:-:- 7f7fffff:7f7fffff:-:- c21eacf0:1:-:- 42c0ac6d:4199d853:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk35|Other|1|usf|82=ParamFloat|-|-|-|-||-|47efffffe0000000 * unk35|Curve|1|usf|12=FloatLinearCyclicSequence|-|-|-|-||-|4.0loop - [80000000:80000000:-:- 42ad4f7e:0:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk36|Other|1|usf|60=ActionRef|-|-|-|-||-|argument 4370 -21181
+  unk37|Other|1|usf|59=EffectRef|-|-|-|-||-|argument -7548 -4000
+  unk38|Other|1|usf|47=FloatRef|-|-|-|-||-|argument -20714 -11152
+  unk39|Other|1|usf|45=IntArrayRef|-|-|-|-||-|argument 10925 5393
+  unk40|Other|1|usf|44=IntRef|-|-|-|-||-|argument -26787 6123
+  unk41|Other|1|usf|46=IntSequenceRef|-|-|-|-||-|argument -1587 11570
+  minFadeDistance|Other|1|sf|66=SoundRef|-|-|-|-||FXR3's common appearance field minFadeDistance (fields2; -1 disables). Every BB appearance (a20, a27, a40, a59, a61, a66, a70, a71, a107, a108) ends in two RGBA sequences, an int and six floats that are -1 in nearly every effect, as FXR3's six distance fields are (default -1, in this order after an int). Values here: -1. Where both fade slots vary (a59, a107: minFadeDistance 5, minDistance 2.5) they keep FXR3's order, minDistance < minFadeDistance (FX.md S7b).|argument -25245 -7390
+  minDistance|Other|1|sf|87=Tick2Ref|-|-|-|-||FXR3's common appearance field minDistance (fields2; -1 disables). Every BB appearance (a20, a27, a40, a59, a61, a66, a70, a71, a107, a108) ends in two RGBA sequences, an int and six floats that are -1 in nearly every effect, as FXR3's six distance fields are (default -1, in this order after an int). Values here: -1. Where both fade slots vary (a59, a107: minFadeDistance 5, minDistance 2.5) they keep FXR3's order, minDistance < minFadeDistance (FX.md S7b).|argument -14487 31655
+  maxFadeDistance|Other|1|sf|71=TickRef|-|-|-|-||FXR3's common appearance field maxFadeDistance (fields2; -1 disables). Every BB appearance (a20, a27, a40, a59, a61, a66, a70, a71, a107, a108) ends in two RGBA sequences, an int and six floats that are -1 in nearly every effect, as FXR3's six distance fields are (default -1, in this order after an int). Values here: -1. Where both fade slots vary (a59, a107: minFadeDistance 5, minDistance 2.5) they keep FXR3's order, minDistance < minFadeDistance (FX.md S7b).|argument -28185 -26455
+  maxDistance|Vector|2|sf|79=Int2|-|-|-|-||FXR3's common appearance field maxDistance (fields2; -1 disables). Every BB appearance (a20, a27, a40, a59, a61, a66, a70, a71, a107, a108) ends in two RGBA sequences, an int and six floats that are -1 in nearly every effect, as FXR3's six distance fields are (default -1, in this order after an int). Values here: -1. Where both fade slots vary (a59, a107: minFadeDistance 5, minDistance 2.5) they keep FXR3's order, minDistance < minFadeDistance (FX.md S7b).|404f800000000000,403f000000000000
+  minDistanceThreshold|IntList|1|sf|2=IntArray|-|-|-|-||FXR3's common appearance field minDistanceThreshold (fields2; -1 disables). Every BB appearance (a20, a27, a40, a59, a61, a66, a70, a71, a107, a108) ends in two RGBA sequences, an int and six floats that are -1 in nearly every effect, as FXR3's six distance fields are (default -1, in this order after an int). Values here: -1 / 3.75. Where both fade slots vary (a59, a107: minFadeDistance 5, minDistance 2.5) they keep FXR3's order, minDistance < minFadeDistance (FX.md S7b).|[1647312677,41]
+  maxDistanceThreshold|Int|1|sf|1=Int|-|-|-|-||FXR3's common appearance field maxDistanceThreshold (fields2; -1 disables). Every BB appearance (a20, a27, a40, a59, a61, a66, a70, a71, a107, a108) ends in two RGBA sequences, an int and six floats that are -1 in nearly every effect, as FXR3's six distance fields are (default -1, in this order after an int). Values here: -1. Where both fade slots vary (a59, a107: minFadeDistance 5, minDistance 2.5) they keep FXR3's order, minDistance < minFadeDistance (FX.md S7b).|405f800000000000
+  param48|Int|1|usf|111=-|-|-|-|-||-|4062400000000000
+  param49|Int|1|usf|41=Model|-|-|-|-||-|4051c00000000000
+  param50|Curve|1|usf|3=IntSequence|-|-|-|-||-|3.0 - [7f7fffff:42b00000:-:- 0:43240000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  param51|Curve|1|usf|4=IntCyclicSequence|-|-|-|-||-|3.0loop - [c174786f:4e81825f:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  param52|Curve|1|usf|5=IntLinearSequence|-|-|-|-||-|4.0 - [1:428e0000:-:- 0:42ea0000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  param53|Curve|1|usf|6=IntLinearCyclicSequence|-|-|-|-||-|4.0loop - [0:ce09ac81:-:- 3f800000:42920000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  param54|Curve|1|usf|89=IntSequence89|-|-|-|-||-|4.0 - [c11a2370:430d0000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  param55|Curve|1|usf|9=FloatSequence|-|-|-|-||-|3.0 - [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  param56|Other|1|usf|120=-|-|-|-|-||-|-
+  param57|Other|1|usf|121=-|-|-|-|-||-|-
+  param58|Other|1|usf|122=-|-|-|-|-||-|-
+  param59|Other|1|usf|123=-|-|-|-|-||-|-
+  param60|Other|1|usf|124=-|-|-|-|-||-|-
+  param61|Other|1|usf|125=-|-|-|-|-||-|-
+  param62|Other|1|usf|126=-|-|-|-|-||-|-
+  param63|Other|1|usf|127=-|-|-|-|-||-|-
+  param64|Other|1|usf|128=-|-|-|-|-||-|-
+  param65|Curve|4|uskf|152=RangedRGBACubicCyclicSequence|-|-|-|-||-|6.3loop - [80000000:3f800000,c2064523,41b13d9d,4285a4cb:3f800000,80000000,1,1:1,80000000,7f7fffff,3f800000] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  param66|Curve|1|usf|150=RangedFloatCubicCyclicSequence|-|-|-|-||-|6.0loop - [3f800000:42a44b5b:3f800000:1 c27da47d:3f800000:0:c0e91ae2 80000000:c2945fde:40300fd0:3f800000 c2b5f562:0:0:0] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  param67|Int|1|usf|68=Sound|-|-|-|-||-|402c000000000000
+  param68|Int|1|usf|69=Int69|-|-|-|-||-|4055000000000000
+  param69|Int|1|usf|40=Texture|texture|-|-|-||-|41cbaafa70800000
+  param70|Vector|2|usf|85=Tick2|-|-|-|-||-|c058f84840000000,36a0000000000000
+  param71|Float|1|usf|70=Tick|-|-|-|-||-|c048b05740000000
+  param72|Other|1|usf|114=-|-|-|-|-||-|argument -13074 -31478
+  param73|Other|1|usf|115=-|-|-|-|-||-|argument 30735 -12041

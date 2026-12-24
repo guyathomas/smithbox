@@ -1,0 +1,17 @@
+effect Fxr1 -1 1
+node Root 133 
+has -1 1
+action -1|-|-|l|1|-||-
+  unk00|Other|1|usf|66=SoundRef|-|-|-|-||-|argument 53 80
+  unk01|IntList|1|usf|2=IntArray|-|-|-|-||-|[-2147483648]
+has -2 2
+action -2|-|-|l|2|-|5|-
+  effect00|IntList|1|sf|2=IntArray|-|-|-|-||-|[-2147483648]
+  param01|Vector|2|usf|85=Tick2|-|-|-|-||-|c04c630000000000,0
+  param02|Curve|4|uskf|28=Color32LinearCyclicSequence|-|-|-|-||-|4.3loop - [42558800:c2419000,3f800000,0,4265a800:-:- 4230a800:c2790000,411d8000,3f380000,42829000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+action 5|-|-|lt|Modifier|-||-
+  Unk|Int|1|usf|-1=-|-|-|-|-||-|0
+state 0
+has 1 1
+action 1|NodeAcceleration|NodeMovement|l|-|-||FXR3's NodeAcceleration, same id: a node's speed along Z and its acceleration. DS2 has seven slots where FXR3 has the four properties then three ints and a float; only the four are named (FFX plan Â§20.23).
+  speedZ|Int|1|sf|1=Int|-|-|-|-||FXR3 NodeAcceleration's speedZ (same id, first of its properties); a Float2 range ([5, 5], [10, 15]) (FFX plan §20.23).|0

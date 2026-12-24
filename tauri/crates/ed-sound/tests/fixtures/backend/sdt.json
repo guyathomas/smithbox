@@ -1,0 +1,88 @@
+{
+  "Game": "SDT",
+  "Files": {
+    "game/sound/main.fev": "UklGRpACAABGRVYgTElTVEwCAABQUk9KTEdDWUACAAABAAAAAgAAAAMAAAAAAgAACgAAAAwnkfn/////AAAAAAUAAABtYWluAAACAAAKAAAA6M14Tv////8AAAAABgAAAHNtYWluAJ0UzuwZKTICAAAAAAAAAAEAAAABAAAAAAAAAGQAAAAPAAAAczAwMDAwMDEwMC53YXYAAAAAAAAAAACEAwAAAQAAAAEAAAABAAAAAAAAAGQAAAAPAAAAczAwMDAwMDEwMC53YXYAAQAAAAAAAACEAwAACAAAAAIAAACkQAFu9P1kz9QyBl7QqKlNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIA//8AAAEAAAAAAAAAAAAAAIA/CAAAAAMAAABx+Cb9Pm0jTKIR+uBlnrINAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIA//8AAAEAAAABAAAAAAAAAIA/AAAAAAAAAABTVFJSMAAAAAQAAAAAAAAAAwAAAAYAAAARAAAAL2EAL2IAczAwMDAwMDEwMABzMDAwMDAwMjAwAA==",
+    "game/sound/main.fsb": "RlNCNQEAAAABAAAACAAAAA8AAABAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAADuAgAEAAAAczAwMDAwMDEwMADa6h3y16l+4bvucNPLFeTNRsDV30i0MpiiXTbffUbiSULSLRZV+CPAEVubCWb+HDRwiUl9eW2fJriFUHpzn2N1",
+    "game/sound/smain.fsb": "RlNCNQEAAAABAAAACAAAAA8AAABAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAACgAAAAEAAAAczAwMDAwMDEwMACPU6s6cTBvd6dXvMbhb6em88dc9PMr8zcctcziAoNqNoD5z3z8b9tBiK5W57FdajJpVO2dQr0ZY2B0HbxjjXQj",
+    "game/sound/vm10.fev": "UklGRmoBAABGRVYgTElTVDwBAABQUk9KTEdDWS8BAAABAAAAAgAAAAMAAAAAAgAACgAAANTWIZj/////AAAAAAUAAAB2bTEwAI+5CAFz6vsBAAAAAAAAAAEAAAABAAAAAAAAAGQAAAAPAAAAdjEwMDAwMDAwMC53YXYAAAAAAAAAAACEAwAACAAAAAEAAABqkD1X+NbR6EpUV48+T03nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIA//8AAAEAAAAAAAAAAAAAAIA/AAAAAAAAAAAAU1RSUhoAAAACAAAAAAAAAAMAAAAvYQB2MTAwMDAwMDAwAA==",
+    "game/sound/vm10_enu.fsb": "gMaQhs7qVsoczp6OcuxuatJsSoZoGjZi0pyM5rLm1sLiDNIqTupWypzOno5i7G5qImxKhmoaNmIinIzmvubWwuJ7kipu6lbK8kKSgm7gYmYuYErLdDUakDdRG1AED+4m0Gilwk5gTuPeAQmeZcDYfL51yVkbp4AFSq3q3uaru4vqnJQL9k3URqEyaC+yOJhEgG2G"
+  },
+  "BankCount": 174,
+  "StreamedWemCount": 0,
+  "Opened": {
+    "/sound/vm10_enu.fsb": {
+      "FormatInfo": "FSB5 Vorbis (encrypted)",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "language variant: 1 events from vm10.fev",
+      "FileAlias": null,
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|v100000000||v|100000000|||Vorbis|44100|2|4607580696318084187|False|-1|-1|False||0|False|True|/sound/vm10_enu.fsb #1|fsb|1|147:333646682|0"
+      ],
+      "Events": [
+        "0|103|v100000000|Fev|v|100000000||1|0|0|0|True|1|False|/a|0"
+      ],
+      "Exported": [
+        [
+          "0|v100000000.wav"
+        ]
+      ]
+    },
+    "/sound/main.fsb": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "2 events, 2 sound definitions",
+      "FileAlias": null,
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|s000000100||s|100|||Vorbis|44100|2|4607580696318084187|False|-1|-1|False||0|False|True|/sound/main.fsb #1|fsb|1|147:1408944008|0,1"
+      ],
+      "Events": [
+        "0|184|s000000100|Fev|s|100||1|0|0|0|True|1|False|/a|0",
+        "1|376|s000000200|Fev|s|200||1|0|0|0|True|1|False|/b|0"
+      ],
+      "Exported": [
+        [
+          "0|s000000100.wav"
+        ]
+      ]
+    },
+    "/sound/smain.fsb": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "events from shared projects: main.fev (1)",
+      "FileAlias": null,
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|s000000100||s|100|||Vorbis|44100|2|4552497894345043413|False|-1|-1|False||0|False|True|/sound/smain.fsb #1|fsb|1|147:3325828124|0"
+      ],
+      "Events": [
+        "0|376|s000000200|Fev|s|200||1|0|0|0|True|1|False|/b|0"
+      ],
+      "Exported": [
+        [
+          "0|s000000100.wav"
+        ]
+      ]
+    }
+  },
+  "Index": {
+    "100000000": [
+      "v100000000  (vm10)|v|100000000|sound/event/|sound|vm10.fsb/v100000000/play"
+    ],
+    "100": [
+      "s000000100  (main)|s|100|sound/event/|sound|main.fsb/s000000100/play"
+    ],
+    "200": [
+      "s000000200  (main)|s|200|sound/event/|sound|main.fsb/s000000200/play",
+      "s000000200  (smain)|s|200|sound/event/|sound|smain.fsb/s000000200/play"
+    ]
+  },
+  "Edits": null
+}

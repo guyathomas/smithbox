@@ -160,6 +160,7 @@ export interface RowActions {
   /** Lists what refers to the row. */
   usedBy: (row: ListRow) => void
   goToText: (row: number) => void
+  massEdit: (how: 'Palette' | 'Autofill') => void
 }
 
 /** The game's text for a row. Undefined when it has none. */
@@ -286,6 +287,21 @@ export function rowMenu(
             onselect: () => act.goToText(row.id),
           },
         ]),
+    {
+      label: t('PARAM_RowWindow_Context_MassEdit_Header'),
+      items: [
+        {
+          label: t('PARAM_RowWindow_Context_Action_Command_Palette'),
+          tip: t('PARAM_RowWindow_Context_Action_Command_Palette_TT'),
+          onselect: () => act.massEdit('Palette'),
+        },
+        {
+          label: t('PARAM_RowWindow_Context_Autofill_Header'),
+          tip: t('PARAM_RowWindow_Context_Autofill_Header_TT'),
+          onselect: () => act.massEdit('Autofill'),
+        },
+      ],
+    },
   ]
 }
 

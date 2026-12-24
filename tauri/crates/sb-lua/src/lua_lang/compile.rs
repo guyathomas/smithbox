@@ -1,19 +1,35 @@
-//! `LuaCompile`, but for the calls into the compiler: a script's text as Lua 5.0 bytecode, the form the games ship their
-//! scripts in.
+//! `LuaCompile`: a script's text as Lua 5.0 bytecode, the form the games ship their scripts in.
 
-use super::decompile::is_incomplete;
+use super::decompile::{is_incomplete, to_text};
 use super::lexer::{tokenize, LuaTokenKind};
 use super::parser::parse;
 use super::shift_jis::{encode, find_unencodable, LuaUnencodable};
 use super::source::LuaSource;
+use crate::lua50_compiler;
 use sb_io::encoding::encode_shift_jis;
 
-/// The bytes to give the compiler for a script's text (`LuaCompile.ToBytecode` before it calls it).
+/// Why a script can't be compiled.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum LuaCompileError {
+    #[error(transparent)]
+    Unencodable(#[from] LuaUnencodable),
+    /// Lua's own message, which starts with the entry's name and the line
+    #[error("{0}")]
+    Lua(String),
+}
+
+/// The bytes to give the compiler for a script's text.
 pub fn compiler_source(text: &str) -> Result<Vec<u8>, LuaUnencodable> {
     match find_unencodable(text) {
         Some(bad) => Err(bad),
         None => encode(&escape_trail_bytes(text)),
     }
+}
+
+/// The text compiled, with its line numbers and local names. `entry_name` is the script's name in its binder.
+pub fn to_bytecode(text: &str, entry_name: &str) -> Result<Vec<u8>, LuaCompileError> {
+    let chunk_name = encode(&format!("@{entry_name}"))?;
+    lua50_compiler::compile(&compiler_source(text)?, &chunk_name).map_err(|e| LuaCompileError::Lua(e.to_string()))
 }
 
 /// Some Shift-JIS characters (表, ソ, 能, ...) end with the byte of a backslash, which Lua reads as the start of an escape:
@@ -54,9 +70,8 @@ fn ends_with_backslash(c: char) -> bool {
     !c.is_ascii() && matches!(encode_shift_jis(c)[..], [_, b'\\']) && find_unencodable(c).is_none()
 }
 
-/// Whether what the decompiler makes of compiled text can stand in for it (`LuaCompile.CanReopen` after it called the
-/// decompiler). The decompiler can't place some code (see `is_incomplete`); a script saved in that form could no longer be
-/// edited.
-pub fn is_complete(decompiled: &str) -> bool {
-    !is_incomplete(decompiled) && parse(decompiled).is_valid()
+/// Whether bytecode can be opened again as complete text. The decompiler can't place some code (see `is_incomplete`); a
+/// script saved in that form could no longer be edited.
+pub fn can_reopen(bytecode: &[u8]) -> bool {
+    to_text(bytecode, false).is_ok_and(|text| !is_incomplete(&text) && parse(&text).is_valid())
 }

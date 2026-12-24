@@ -1,0 +1,81 @@
+{
+  "Game": "DS2",
+  "Files": {
+    "game/sound/frpg2_c1010.bnd": "Qk5EMzA3RDdSNgAAdAAAAAMAAACfAAAAAAAAAAAAAABAAAAANAEAAKAAAAAAAAAAaAAAADQBAABAAAAAngAAAOABAAABAAAAfgAAAJ4AAABAAAAAdQEAAIACAAACAAAAjwAAAHUBAABjMTAxMFxmcnBnMl9jMTAxMC5mc2IAZnJwZzJfYzEwMTBiLkZTQgBmcnBnMl9jMTAxMC5mZXYAAEZTQjQCAAAAoAAAAGQAAAAAAAQAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAYzEwMTAwMDAwMC53YXYAAAAAAAAAAAAAAAAAAAAA9AEAADIAAAAAAAAAAAAAAAACAABErAAA/wCAAIAAAQAAAAAAAAAAAAAAAAAAAAAAUABzYW1lAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQAAMgAAAAAAAAAAAAAAAAIAAESsAAD/AIAAgAABAAAAAAAAAAAAAAAAAAAAAABBdkYU4RFD+MKrVBGtoh1bKYrqwanyBDwM30mq52i73T6qCxLELHF9EYO1ZfvYlyRrZMX4xWAXT3EKBwLImRFa73fSApcLl/wZbK8mPJ9BNEglPoKiwxfek7uguiVvtXhxW3WDAAAAAAAAAAAAAAAARlNCNAEAAABQAAAAHgAAAAAABAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUABzYW1lLndhdgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsAQAAHgAAAAAAAAAAAAAAAAIAAESsAAD/AIAAgAABAAAAAAAAAAAAAAAAAAAAAAAFlYxgzcjfWbDxEtLJ07miWo64LF/0b9tq3NeptzcAAEZFVjEAAD0ABQAAAAYAAAAAAgAACgAAALThKb3/////DAAAAGZycGcyX2MxMDEwAC6zmN60AQAAAAkAAAAvYzEwMTAvYQABAAAAAgAAAAAAAABkAAAADwAAAGMxMDEwMDAwMDAud2F2AAwAAABmcnBnMl9jMTAxMAAAAAAAhAMAAAAAAABkAAAACQAAAHNhbWUud2F2AAwAAABmcnBnMl9jMTAxMAAFAAAAhAMAAAgAAAALAAAAYzEwMTAwMDAwMADa5L4uoanO8FG1Eh3jokkjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIA//8AAAEAAAAAAAAAAAAAAIA/AAAAAAAAAAA=",
+    "game/sound/frpg2_main.bnd": "Qk5EMzA3RDdSNgAAdAAAAAEAAABHAAAAAAAAAAAAAABAAAAAlwAAAFAAAAAAAAAAOAAAAJcAAABmcnBnMl9tYWluLmZzYgAAAAAAAAAAAABGU0I1AQAAAAEAAAAIAAAAEwAAAEAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAO4CAAQAAABzMDAwMDAwMTAwLndhdgARJbH18fA1ong9MagLpAYJfNrdSKDFzTKb64b0pBrQPuCZHY3n6MPprhy2Y3gm5K2uCaAIxQGCS1h/WQVqQf5d",
+    "game/sound/frpg2_sm1033.fsb": "RlNCNAEAAABQAAAAMgAAAAAABAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUABzMTAzMzAwMDAwLndhdgAAAAAAAAAAAAAAAAAAAAD0AQAAMgAAAAAAAAAAAAAAAAIAAESsAAD/AIAAgAABAAAAAAAAAAAAAAAAAAAAAABs8sdyh3kilBf0mYQPabp1BtlGmnnIed8W0TVojr5/bR5Y94VeciU15gzx0Gf+PO7F5A=="
+  },
+  "BankCount": 385,
+  "StreamedWemCount": 0,
+  "Opened": {
+    "/sound/frpg2_c1010.bnd": {
+      "FormatInfo": "FSB4 MPEG",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "1 events, 1 sound definitions (FEV1)",
+      "FileAlias": "Kobold",
+      "Status": "Unchanged Unchanged Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|c101000000.wav||c|101000000||frpg2_c1010.fsb|MPEG|44100|1|4577689457974969806|False|-1|-1|False||0|False|True|/sound/frpg2_c1010.bnd|frpg2_c1010.fsb #1|fsb|1|308:479503229|0",
+        "1|0|same|||||frpg2_c1010.fsb|MPEG|44100|1|4577689457974969806|False|-1|-1|False||0|False|True|/sound/frpg2_c1010.bnd|frpg2_c1010.fsb #2|fsb|2|308:479503229|0",
+        "2|0|same.wav|||||frpg2_c1010b.FSB|MPEG|44100|1|4574493025586382583|False|-1|-1|False||0|False|True|/sound/frpg2_c1010.bnd|frpg2_c1010b.FSB #1|fsb|1|158:3051660106|"
+      ],
+      "Events": [
+        "0|174|c101000000|Fev|c|101000000||1|0|0|0|True|1|False|/c1010/a|0,1"
+      ],
+      "Exported": [
+        [
+          "0|frpg2_c1010_c101000000.wav",
+          "1|frpg2_c1010_same.wav",
+          "2|frpg2_c1010b_same.wav"
+        ]
+      ]
+    },
+    "/sound/frpg2_main.bnd": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|s000000100.wav||s|100||frpg2_main.fsb|Vorbis|44100|2|4607580696318084187|False|-1|-1|False||0|False|True|/sound/frpg2_main.bnd|frpg2_main.fsb #1|fsb|1|151:2417737813|"
+      ],
+      "Events": [],
+      "Exported": [
+        [
+          "0|frpg2_main_s000000100.wav"
+        ]
+      ]
+    },
+    "/sound/frpg2_sm1033.fsb": {
+      "FormatInfo": "FSB4 MPEG",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|s103300000.wav||s|103300000|||MPEG|44100|1|4577689457974969806|False|-1|-1|False||0|False|True|/sound/frpg2_sm1033.fsb #1|fsb|1|178:1218187743|"
+      ],
+      "Events": [],
+      "Exported": [
+        [
+          "0|s103300000.wav"
+        ]
+      ]
+    }
+  },
+  "Index": {
+    "101000000": [
+      "c101000000  (frpg2_c1010, Kobold)|c|101000000|sound/event/|sound|frpg2_c1010.bnd/c101000000/play"
+    ],
+    "c101": [
+      "c101000000  (frpg2_c1010, Kobold)|c|101000000|sound/event/|sound|frpg2_c1010.bnd/c101000000/play"
+    ]
+  },
+  "Edits": null
+}

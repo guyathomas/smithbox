@@ -11,6 +11,7 @@ pub mod mass_edit_engine;
 pub mod references;
 pub mod search_engine;
 pub mod ui_fields;
+pub mod ui_mass_edit;
 pub mod ui_shell_lists;
 pub mod ui_tables;
 pub mod upgrader;
@@ -29,6 +30,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-param/references", references::register);
     r.module("ed-param/search_engine", search_engine::register);
     r.module("ed-param/ui_fields", ui_fields::register);
+    r.module("ed-param/ui_mass_edit", ui_mass_edit::register);
     r.module("ed-param/ui_shell_lists", ui_shell_lists::register);
     r.module("ed-param/ui_tables", ui_tables::register);
     r.module("ed-param/upgrader", upgrader::register);

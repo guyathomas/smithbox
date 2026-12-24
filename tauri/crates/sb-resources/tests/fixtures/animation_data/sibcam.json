@@ -1,0 +1,73 @@
+[
+  {
+    "File": "0_le",
+    "LastFrame": 90,
+    "Duration": "3.0000002",
+    "KeyCount": 6,
+    "LastKeyFrame": 6
+  },
+  {
+    "File": "0_be",
+    "LastFrame": 90,
+    "Duration": "3.0000002",
+    "KeyCount": 6,
+    "LastKeyFrame": 6
+  },
+  {
+    "File": "1_le",
+    "LastFrame": 90,
+    "Duration": "3.0000002",
+    "KeyCount": 6,
+    "LastKeyFrame": 25
+  },
+  {
+    "File": "1_be",
+    "LastFrame": 90,
+    "Duration": "3.0000002",
+    "KeyCount": 6,
+    "LastKeyFrame": 25
+  },
+  {
+    "File": "2_le",
+    "LastFrame": 90,
+    "Duration": "3.0000002",
+    "KeyCount": 1,
+    "LastKeyFrame": 0
+  },
+  {
+    "File": "2_be",
+    "LastFrame": 90,
+    "Duration": "3.0000002",
+    "KeyCount": 1,
+    "LastKeyFrame": 0
+  },
+  {
+    "File": "3_le",
+    "LastFrame": 90,
+    "Duration": "3.0000002",
+    "KeyCount": 10,
+    "LastKeyFrame": 45
+  },
+  {
+    "File": "3_be",
+    "LastFrame": 90,
+    "Duration": "3.0000002",
+    "KeyCount": 10,
+    "LastKeyFrame": 45
+  },
+  {
+    "File": "order"
+  },
+  {
+    "File": "header_4"
+  },
+  {
+    "File": "header_8"
+  },
+  {
+    "File": "version"
+  },
+  {
+    "File": "cameras"
+  }
+]

@@ -1,0 +1,38 @@
+effect Dlse 20
+node Root 0 0
+list Models 2147483647,2147483647,-2147483648
+list Textures 43458
+list Unknown3 2147483647,0
+list Actions -1,-2147483648,29
+list Effects 2147483647
+action -1|-|-|l|1|-|43,81,2147483647|-
+  effect00|Other|1|sf|32=ActionCall|-|-|-|-||-|call 43
+  effect01|Other|1|sf|32=ActionCall|-|-|-|-||-|call 81
+  effect02|Other|1|sf|32=ActionCall|-|-|-|-||-|call 2147483647
+action 43|ParticleAppearance_Distortion|Appearance|al|-|-|71,-2147483648,92319|-
+  distortionMode|Other|1|sf|31=EffectCall|-|-|-|DistortionMode_DES|Stir=0=FXR3: Distorts the background as if you stuck something into it and stirred it. Not confirmed in DES.,NormalMap=1=FXR3: Distorts the background based on the normal map. Not confirmed in DES.,Twist=2=FXR3: Distorts the background as if the edges were held in place and you grabbed the center and twisted it. Not confirmed in DES. Not used in vanilla DES.,Unk3=3=FXR3: Seemingly identical to NormalMap? Not confirmed in DES. Not used in vanilla DES.,Unk4=4=FXR3: This seems to just squeeze everything to the bottom left corner? Not confirmed in DES. Not used in vanilla DES.|DS2's name for this slot: DES's layout agrees with DS2's in value kind slot for slot over its first 21 slots (the agreeing prefix) (FFX plan Â§20.27).|call 71
+  shapeMode|Other|1|sf|32=ActionCall|-|-|-|DistortionShape_DES|Rectangle=0=FXR3: A flat rectangle. Not confirmed in DES.,Hemiellipsoid=1=FXR3: Half of an ellipsoid. Not confirmed in DES.,Ellipsoid=2=FXR3: An ellipsoid. Not confirmed in DES.|DS2's name for this slot: DES's layout agrees with DS2's in value kind slot for slot over its first 21 slots (the agreeing prefix) (FFX plan Â§20.27).|call -2147483648
+  orientationMode|Other|1|sf|32=ActionCall|-|-|-|OrientationMode_DES|South=0=FXR3: Faces global south. Not confirmed in DES.,CameraPlane=1=FXR3: Faces the camera plane. Not confirmed in DES.,LocalSouth=2=FXR3: Faces the -Z direction of the parent node. Not confirmed in DES. Not used in vanilla DES.,UnkSouth=3=FXR3: Faces global south. Not confirmed in DES. Not used in vanilla DES.,GlobalYaw=4=FXR3: Tries to face the camera, but is limited to rotation around the vertical global Y-axis. Not confirmed in DES. Not used in vanilla DES.,East=5=FXR3: Faces global east. Not confirmed in DES. Not used in vanilla DES.,Camera=6=FXR3: Faces the camera. Not confirmed in DES. Not used in vanilla DES.,LocalYaw=7=FXR3: Tries to face the camera, but is limited to rotation around the Y-axis of the parent node. Not confirmed in DES. Not used in vanilla DES.,Unk11=11=FXR3: Not yet tested. Not confirmed in DES. Not used in vanilla DES.|DS2's name for this slot: DES's layout agrees with DS2's in value kind slot for slot over its first 21 slots (the agreeing prefix) (FFX plan Â§20.27).|call 92319
+action 71|-|-||-|71||-
+  param00|Curve|1|usf|11=FloatLinearSequence|-|-|-|-||-|4.0 - [0:c19b5000:-:- 3fb3a06d:bf680000:-:- 406eeeee:c05f8000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+action -2147483648|-|-||-|-||-
+action 92319|-|-||-|-||-
+  param00|Other|1|usf|40=IntSequenceRef|-|-|-|-||-|argument 46316 -1
+  param01|Other|1|usf|60=SoundRef|-|-|-|-||-|argument -2147483648 2147483647
+action 81|-|-||-|-|-1|-
+  param00|Other|1|usf|32=ActionCall|-|-|-|-||-|call -1
+action -1|-|-||-|-||-
+action 2147483647|-|-||-|-|49,-2147483648,3|-
+  param00|Other|1|usf|32=ActionCall|-|-|-|-||-|call 49
+  param01|Other|1|usf|32=ActionCall|-|-|-|-||-|call -2147483648
+  param02|Other|1|usf|32=ActionCall|-|-|-|-||-|call 3
+action 49|-|-||-|-||-
+  param00|Other|1|usf|56=Ref62|-|-|-|-||-|argument 94 0
+action -2147483648|-|-||-|-||-
+  param00|Other|1|usf|54=ActionRef|-|-|-|-||-|argument 3 2147483647
+  param01|Other|1|usf|46=Ref52|-|-|-|-||-|argument 40 0
+action 3|ModelAppearance3|Appearance|al|-|-||-
+  unk00|Other|1|usf|65=TickRef|-|-|-|-||-|argument 72 -2147483648
+  unk01|Other|1|usf|56=Ref62|-|-|-|-||-|argument 14 79
+action -2|-|-|l|2|-||-
+  unk00|Other|1|usf|54=ActionRef|-|-|-|-||-|argument 0 36

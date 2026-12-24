@@ -1,0 +1,104 @@
+{
+  "Game": "BB",
+  "Files": {
+    "game/sound/sprj_c1020.fev": "UklGRnABAABGRVYgTElTVEIBAABQUk9KTEdDWTUBAAABAAAAAgAAAAMAAAAAAgAACgAAABUhsPn/////AAAAAAsAAABzcHJqX2MxMDIwAJd1b+YL0qUBAAAAAAAAAAEAAAABAAAAAAAAAGQAAAAPAAAAYzEwMjAwMDAwMC53YXYAAAAAAAAAAACEAwAACAAAAAEAAACqGXRbKZ67VGft8lK8Zo2/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIA//8AAAEAAAAAAAAAAAAAAIA/AAAAAAAAAAAAU1RSUhoAAAACAAAAAAAAAAMAAAAvYQBjMTAyMDAwMDAwAA==",
+    "game/sound/sprj_c1020.fsb": "RlNCNQEAAAABAAAACAAAAA8AAABAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAADuAgAEAAAAYzEwMjAwMDAwMAB9RduoHz59647i0opjRyKQoZt5xhFbWIwBKxzMcXfNsdlpsKwgu5CmIWdB4zHYjGB3CorbXx0DIu1OpvMhsXoW",
+    "game/sound/sprj_c1020_eng.fsb": "RlNCNQEAAAABAAAACAAAAA8AAABAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAIAHAAAEAAAAYzEwMjAwMDAwMADSFJyFcO0qzg8nkskCmqPQjHdZCHjyfFRlXBMpIs70kwq1nNFuTTW87qVLAgzyUsxJIsZEDIRH35hHHxPaAatB",
+    "game/sound/sprj_main.fev": "UklGRjgCAABGRVYgTElTVAACAABQUk9KTEdDWfQBAAABAAAAAgAAAAMAAAAAAgAACgAAADP+v0z/////AAAAAAoAAABzcHJqX21haW4A/tJiP0KcGQEAAAAAAAAAAQAAAAEAAAAAAAAAZAAAAA8AAAB2MDAwMDAwMTAwLndhdgAAAAAAAAAAAIQDAAAIAAAAAQAAANOmekhzCUffAAivh4VuvTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgD//wAAAQAAAAAAAAAAAAAAgD8IAAAAAgAAACYtIuLt+QrPDTIGzXfAhgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgD//wAAAQAAAAAAAAAAAAAAgD8AAAAAAAAAAFNUUlIkAAAAAwAAAAAAAAADAAAADgAAAC9hAHYwMDAwMDAxMDAAb3RoZXIA",
+    "game/sound/sprj_main_ded.fsb": "RlNCNQEAAAABAAAACAAAAA8AAABAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAIAHAAAEAAAAdjAwMDAwMDEwMABvanM4Hf+rCZIiqzmDdzneQZg7ESC6LNmcqjpAA3loQIGsFxv6hBsmghhPy07QS5b5J4zehHXitT2am3LEawUZ",
+    "game/sound/sprj_main_eng.fsb": "RlNCNQEAAAABAAAACAAAAA8AAABAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAPAAAEAAAAdjAwMDAwMDEwMAC5a7fWXx7jvHwUjwdqYYvLXqRH2+yJuwzJYt1g6KhiFhI2EeMYdTbaRM9ib+XbStwOzxQfIyktMK+rDP1Bg9TT"
+  },
+  "BankCount": 504,
+  "StreamedWemCount": 0,
+  "Opened": {
+    "/sound/sprj_c1020.fsb": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "1 events, 1 sound definitions",
+      "FileAlias": "Huntsman",
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|c102000000||c|102000000|||Vorbis|44100|2|4607580696318084187|False|-1|-1|False||0|False|True|/sound/sprj_c1020.fsb #1|fsb|1|147:3089519627|0"
+      ],
+      "Events": [
+        "0|109|c102000000|Fev|c|102000000||1|0|0|0|True|1|False|/a|0"
+      ],
+      "Exported": [
+        [
+          "0|c102000000.wav"
+        ]
+      ]
+    },
+    "/sound/sprj_c1020_eng.fsb": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "language variant: 1 events from sprj_c1020.fev",
+      "FileAlias": null,
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|c102000000||c|102000000|||Vorbis|44100|2|4577428024527213151|False|-1|-1|False||0|False|True|/sound/sprj_c1020_eng.fsb #1|fsb|1|147:4059144587|0"
+      ],
+      "Events": [
+        "0|109|c102000000|Fev|c|102000000||1|0|0|0|True|1|False|/a|0"
+      ],
+      "Exported": [
+        [
+          "0|c102000000.wav"
+        ]
+      ]
+    },
+    "/sound/sprj_main_ded.fsb": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "language variant: 1 events from sprj_main.fev",
+      "FileAlias": null,
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|v000000100||v|100|||Vorbis|44100|2|4577428024527213151|False|-1|-1|False||0|False|True|/sound/sprj_main_ded.fsb #1|fsb|1|147:1053563992|0"
+      ],
+      "Events": [
+        "0|108|v000000100|Fev|v|100||1|0|0|0|True|1|False|/a|0"
+      ],
+      "Exported": [
+        [
+          "0|v000000100.wav"
+        ]
+      ]
+    },
+    "/sound/sprj_main_eng.fsb": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "language variant: 1 events from sprj_main.fev",
+      "FileAlias": null,
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|v000000100||v|100|||Vorbis|44100|2|4581931624154583647|False|-1|-1|False||0|False|True|/sound/sprj_main_eng.fsb #1|fsb|1|147:2144726097|0"
+      ],
+      "Events": [
+        "0|108|v000000100|Fev|v|100||1|0|0|0|True|1|False|/a|0"
+      ],
+      "Exported": [
+        [
+          "0|v000000100.wav"
+        ]
+      ]
+    }
+  },
+  "Index": {
+    "100": [
+      "v000000100  (sprj_main_eng)|v|100|sound/event/|sound|sprj_main_eng.fsb/v000000100/play"
+    ],
+    "102000000": [
+      "c102000000  (sprj_c1020, Huntsman)|c|102000000|sound/event/|sound|sprj_c1020.fsb/c102000000/play"
+    ]
+  },
+  "Edits": null
+}

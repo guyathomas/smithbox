@@ -18,15 +18,20 @@ pub fn register(r: &mut Registry) {
     sb_gameread::register(r);
     sb_core::register(r);
     sb_process::register(r);
+    ed_material::register(r);
+    ed_gparam::register(r);
     ed_text::register(r);
     sb_render::register(r);
     ed_map::register(r);
     ed_emevd::register(r);
+    ed_fx::register(r);
     ed_model::register(r);
     ed_param::register(r);
     ed_project::register(r);
     ed_projectile::register(r);
     ed_esd::register(r);
+    ed_sound::register(r);
+    ed_havok::register(r);
     ed_tae::register(r);
     sb_servers::register(r);
 }

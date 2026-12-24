@@ -38,6 +38,10 @@ HavokLib (hkaSplineDecompressor, adapted in SplineCompressedAnimation.cs)
   GPL-3.0-or-later. Copyright (C) 2016-2019 Lukas Cone.
   https://github.com/PredatorCZ/HavokLib
 
+HavokLib (hkaSplineDecompressor, adapted in tauri/crates/sb-anim/src/spline/decode.rs)
+  GPL-3.0-or-later. Copyright (C) 2016-2019 Lukas Cone.
+  https://github.com/PredatorCZ/HavokLib
+
 SoapstoneLib
   MIT. Copyright (c) 2022 thefifthmatt.
   https://github.com/soulsmods/SoapstoneLib
@@ -49,6 +53,10 @@ Veldrid (src/Veldrid; modified)
 Recast (src/native/NavGen, built into NavGen.dll)
   Zlib. Copyright (c) 2009-2010 Mikko Mononen memon@inside.org.
   https://github.com/recastnavigation/recastnavigation
+
+DotRecast (ported to Rust and altered, tauri/crates/sb-recast)
+  Zlib. Copyright (c) 2009-2010 Mikko Mononen memon@inside.org, 2015-2019 Piotr Piastucki, 2023-2026 Choi Ikpil ikpil@naver.com.
+  https://github.com/ikpil/DotRecast
 
 bvh (src/native/NavGen/bvh, built into NavGen.dll)
   MIT. Copyright (c) Arsène Pérard-Gayot.
@@ -131,12 +139,18 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
   cfg-if, flate2                                 MIT OR Apache-2.0  Alex Crichton, Josh Triplett
   crc32fast, equivalent, hashbrown, indexmap     MIT OR Apache-2.0  Sam Rijs, Alex Crichton; the indexmap developers; Amanieu d'Antras
   core-foundation-sys (macOS)                    MIT OR Apache-2.0  The Servo Project Developers
+  fdeflate, image, image-webp, png, tiff (MIT), weezl
+                                                 MIT OR Apache-2.0  The image-rs Developers, PistonDevelopers, nwin, HeroicKatora
+  adler2, crc32fast, miniz_oxide                 MIT OR Apache-2.0  Jonas Schievink; Sam Rijs, Alex Crichton; Frommi, oyvindln, Rich Geldreich
   memmap2, roxmltree                             MIT OR Apache-2.0  Dan Burkert, Yevhenii Reizner
+  quick-error                                    MIT OR Apache-2.0  Copyright (c) 2015 The quick-error Developers
   rayon, rayon-core, either, crossbeam-*         MIT OR Apache-2.0  The Rayon / Crossbeam developers
   serde, serde_core, serde_derive, thiserror, thiserror-impl, proc-macro2, quote, syn, unicode-ident
                                                  MIT OR Apache-2.0  Erick Tryzelaar, David Tolnay
   typenum                                        MIT OR Apache-2.0  Paho Lurie-Gregg, Andre Bogus
   windows-* (Windows)                            MIT OR Apache-2.0  Microsoft Corporation
+  zune-core, zune-jpeg                           MIT OR Apache-2.0 OR Zlib  Copyright (c) zune-image developers
+  moxcms, pxfm                                   BSD-3-Clause OR Apache-2.0  Copyright (c) Radzivon Bartoshyk
   aho-corasick, memchr                           MIT           Copyright (c) 2015 Andrew Gallant
   jiff, jiff-core, jiff-static                   MIT           Copyright (c) 2015 Andrew Gallant
   generic-array                                  MIT           Copyright (c) 2015 Bartłomiej Kamiński
@@ -188,6 +202,9 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
   cssparser, cssparser-macros, dtoa-short, selectors, option-ext
                                                  MPL-2.0       Used unchanged. Source: https://crates.io
   clipboard-win, error-code, xxhash-rust         BSL-1.0       Douman
+  cpal                                           Apache-2.0    The CPAL contributors. https://github.com/RustAudio/cpal
+  coreaudio-rs, mach2 (macOS), dasp_sample       MIT OR Apache-2.0  mitchmindtree, yupferris; the mach2 developers
+  alsa, alsa-sys (Linux)                         MIT           David Henningsson, Pierre Krieger
   gethostname, sync_wrapper                      Apache-2.0    Sebastian Wiesner, Actyx AG
   inotify, inotify-sys (Linux)                   ISC           Hanno Braun and contributors
   foldhash                                       Zlib          Copyright (c) 2024 Orson Peters
@@ -230,6 +247,11 @@ Its page is built from these npm packages and those they need:
   d3-* (with @xyflow/svelte)                     ISC, d3-ease BSD-3-Clause  Copyright 2010-2023 Mike Bostock
   uplot                                          MIT           Copyright (c) 2022 Leon Sorokin
   elkjs                                          EPL-2.0 OR GPL-3.0-or-later (used under GPL-3.0)  Kiel University and others
+  byteorder-lite                                 Unlicense OR MIT  Copyright (c) 2015 Andrew Gallant
+  fax                                            MIT           Copyright © 2021 The pdf-rs contributers
+  simd-adler32                                   MIT           Copyright (c) 2021 Marvin Countryman
+  sb-texture (tauri/crates/sb-texture) has code ported from DirectXTex and DirectXMath (MIT, Copyright (c) Microsoft
+  Corporation), and scales images the way SixLabors.ImageSharp does, after its source (its license is below).
 
 
 

@@ -1,0 +1,74 @@
+{
+  "Game": "AC6",
+  "Files": {
+    "game/sfx/sfxbnd_c0000.ffxbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAACbEAAAOKRENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjapVZpSFRRFP7ec2YcTWtaaFUxqab6EWM7Br130zZSMaOYcIgsFSpJywoDWzFapJiooAKhjQqMMDMh215GZVAwbQT1o5UKKpofBUGLcd87d7pNPrX6hjfnnXO+s9x73rszU3KzxsKEAhWAbilIn5A5xudPnzCEdL9CrFUOUw4nnfPb2tra8tyWLuRC8m+TOGSCkPVxwMaBLrQCyEUGApiOfARQgRJUIoBilKAExViMVQigBD7pk25+jzKZK23i81GMCpRhNVZiMYqRjSWo6DCXlY1HlRJXYAY1zffI43ZH1qDQVV7nr+byQtLmjEgQgGn+fABOk1MEIEj8QwBiAIRIhhWA72y9aklfDBDL7Q6rpu60eIeclh8uS+ouYK20pz63da+7Lb6Yhwwzj6Sr1IcdeL4gFaD05jwtGSndIb4RT5B53+3BEZX/e1Rclqtr+WfY8FSi8DW3lz/bJu5HF9cZiv2VT6W9Bs0VNFeOVNLvEl/uQUa9SEC4J+WX+SHKF47iH6RHVY3ih0U/1uscwfuYjtfZmf/DX/jFDDjKqY8tpDtt4vNs5iNwU7qX8/8BmzzVJO0WUdpJ/c76L//PeE8777OMFaqi8N4d0szls6qa6qeS5OeLjDIr/J8xm8olkL6f6vDzS/TAkUa34nGtjqXfDefvs8sLQ3kgvU+tlI+fg+Z6n0GpldYnECJ/4TMoB6S9OEZ13op4QEkG0JviblP+RR4oIwEMInt/ivMBSoI0nyDZ5wBKPwB9yX6K7EWuLjyLEhw0X7Evhcu7s15eYPjHcZcHeH+tU5wtYnzcFn9dbdcfrCpg7j45bEDSGe3z1BNGsJvFuXB2IsuMzWFCvqvto4n7osE1hm96rtH7/m7tS9jBunuBr03DNLGPb+8v1C+Omc8i8rOqcX9w04fJ3Fb1ZLteGVJYaHyN0bAukznOj57EeY9epbCP8VcMnmdk8gjG+205fE3z1c5l8+704Lo+tGqWttv1wrQJP+fOI/+yEXHGjW4NetPqFv7XQvdkqEZrcyp7PPOccSnlsObZsMdo/pTGRq3xMkN9qBc+faRt3VnAHq+v03jvS2sXaPxK+T7TlD29wK2Xew3uS52WwspK3UblkTiWdbXMiNZ3nVyrRdv2vryqT36zTz8e49dfXz6qNz4NMEA3djw5baxrVNmCRCA+GXieaD8/ATFDAd4bn7+YfeFPUTgJ+w==",
+    "game/sfx/sfxbnd_commoneffects.ffxbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAADNEAAARWRENQAERGTFQAAAAgCQAAAAAAAAAPAAAAAAAAAAABAQBEQ0EAAAAACHjapVZ9bFNVFP+914+VbWB1RAW3pRK1QuLyCiimJrz3XN0kwjKHmhoaoLAuUaabtJiRDAUzNUo0XcRENCNDiRCHZiIQBcUHBsWoSQUMCfyxKUYxQugfkGgUZ85759Jrt34Iv6U799zzOx/3nfvuu/e2RObChgIPAMNREJrXOEeLhubdwvoOlVkpty2Xs078sbGxsVafows5zPYLEmeUYwmJKsoKzFVynONsEnK0Chh8QUFK4pCPU7EDqxpYP92L94pwMtXAhuleuFWgBWHE0Iw2xJBEB3oQQwId6EACK5FCDB3QpL+Q/b/BZq7GlfmHSvinkLBlUsq4DHE0IIVudBTwakMCSXRhDVZjJRJYiMeQLLoCpwby6mTu1UcOFYwMrOd9QMLv88GFnE7jnXu2hKlHs594K0Jz3UPRPprfX/tcmHjv137zm7PjHDRF2wB47L62A0hzjwc5XoZlVgHcvA9Jai6ggubdTm7D4/AGPY4dXkcaXmCttG80nzM2fA5f7G8ZdhxJV7mOQqB4aU7A4e0968jLqYvib+YJMtU9Edx58S/l+UW85cW/vwBPZQq3eVz8hQX8/ilznZmKXDyxZ+TzhfpKCLD+PfPlGmQMiwCMo1J8mZ/heNk8/pu+3HplflbUI29WAGddxddZyn7uf9hFDwjdXMfzrNPZPhFaC/RH4CtpLMcfhwJx+lgWWkRnifyl6u++Sn//BO+zjKdURaHa3VLP5W9LH+cPsKTzRUaX437FeJDTVbP+Bueh80vUQJjBQ7Fd++iwo++057+9a81COS69T0c4Hp2D9npHoQxI6xPIsD0+CmWz9Cy2cZ4zwh9Q6gDUsN+3HH+FH8osADfx/I3spwFKtdSfNM8vBpQbAFzP8zt5vt1bxl6U4Ob+iucSf3KKeV0QuP38nQemBXPrFGeLaB/NVR5WJ7Sne5eYvqmLzGm1H+oX79tupfkes/+ju83GikWmkL8PTNXFuP3mjZbW3GLVHOvX/8i6zSlB4K+9t+niOZ45ttz4dM6j5mV5UdXJnt5wbj7N9Z56yejJKGbmro3WrnWNpvuT2fcQ78TP9eb5ys8tijOrbqZJ9R7a+oWuDTxsPvLdNaQbt/Y+oPd7f7LnhJ24wr5q5iTry6pdxt41h+j6ZPjDqnVkX8A8uWCP9Vn9Vt3/7GvWvgszzIang6al/mDER07oL76yxDz5zJBOtT8+sFSnX/2lBba8Ngh8fXqTRbZAU73Z1emzet6eZEYOdln5+qs71ur5c5tOHzTm//q68a4ravxy4B1j90jMBAzr5VMfWOt2q+bSyUBlHfDj5ML9ExA9FKDaqP+i9/J9IpF3nyA5zH7DrOffYcuVSgm7DJG/2PewXDzU2oTtIr9LpfcN2wCsggJxt09qWkjTlsVpHIksDvQCqPA7z5J+/rw1lIsA+0eiIUo7HiKwhBXSuyry9fVvGfr48NGRs396awJ3hJtlvl207P8vnIJnaA=="
+  },
+  "Found": [
+    "effect 100 f000000100 \"Dust Clouds\" Unchanged e9de30923628 - list af63dc4c8601 in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000100.fxr on sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000100.fxr",
+    "effect 101 f000000101 \"\" Unchanged 856804835694 - list af63df4c8601 in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000101.fxr on sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000101.fxr",
+    "texture s00100_a sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\tex\\s00100_a.tpf",
+    "next 20 f000000077 f1234567890 101 typed",
+    "names texture s00017_n s1234567_a.tpf 5",
+    "names model s00017 s1234567.flver 5",
+    "names anibnd s00017 s1234567.anibnd 5",
+    "sfxbnd_commoneffects.dcx has its resources in sfxbnd_commoneffects.dcx"
+  ],
+  "Steps": [
+    {
+      "Step": "put",
+      "Id": 101,
+      "Version": 0,
+      "Sample": "rich_AC6.fxr"
+    },
+    {
+      "Step": "renumber",
+      "Id": 100,
+      "To": 99
+    },
+    {
+      "Step": "stage",
+      "Kind": "texture",
+      "Resource": 105,
+      "Type": "a",
+      "Bytes": "VFBGAKcAAAABAAAAAAMCADAAAACkAAAAawABACQAAAAAAAAAczAwMTA1X2EAAAAARERTIHwAAAAHEAAABAAAAAQAAAAQAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFgxMAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAABiAAAAAwAAAAAAAAABAAAAAAAAAISRnqu4xdLf7PkGEyAtOkc=",
+      "Id": 101
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 100 f000000100 \"Dust Clouds\" Unchanged e9de30923628 - list af63dc4c8601 in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000100.fxr on sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000100.fxr",
+        "-effect 101 f000000101 \"\" Unchanged 856804835694 - list af63df4c8601 in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000101.fxr on sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000101.fxr",
+        "-next 20 f000000077 f1234567890 101 typed",
+        "+effect 99 f000000099 \"\" Added - - list af63dc4c8601 new unsaved in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000099.fxr on ",
+        "+effect 101 f000000101 \"\" Unchanged 856804835694 - list af63df4c8601 unsaved in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000101.fxr on sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000101.fxr",
+        "+deleted 100",
+        "+texture s00105_a sfxbnd_commoneffects.dcx|s00105_a.tpf",
+        "+waiting texture 105 s00105_a s00105_a.tpf adds sfxbnd_commoneffects.dcx",
+        "+next 20 f000000077 f1234567890 106 typed"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_DFLT_11000_44_9_15 cef39fe7d4e7",
+          "0 2 N:\\GR\\sfx\\effect\\f000000101.fxr 7888 60b715e5fb04",
+          "1 2 N:\\GR\\sfx\\effect\\f000000099.fxr 2128 3905696a8422",
+          "100000 2 N:\\GR\\sfx\\tex\\s00100_a.tpf 212 d4e10b761ed5",
+          "100001 2 N:\\GR\\sfx\\tex\\s00105_a.tpf 212 499040cd6fd6",
+          "400000 2 N:\\GR\\sfx\\ResourceList\\f000000101.ffxreslist 17 281d358de8f6",
+          "400001 2 N:\\GR\\sfx\\ResourceList\\f000000099.ffxreslist 1 af63dc4c8601"
+        ]
+      },
+      "Index": [
+        "-effect 99 f000000099 \"\" Added - - list af63dc4c8601 new unsaved in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000099.fxr on ",
+        "-effect 101 f000000101 \"\" Unchanged 856804835694 - list af63df4c8601 unsaved in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000101.fxr on sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000101.fxr",
+        "-deleted 100",
+        "-texture s00105_a sfxbnd_commoneffects.dcx|s00105_a.tpf",
+        "-waiting texture 105 s00105_a s00105_a.tpf adds sfxbnd_commoneffects.dcx",
+        "+effect 99 f000000099 \"\" Added 3905696a8422 - list af63dc4c8601 in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000099.fxr on sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000099.fxr",
+        "+effect 101 f000000101 \"\" Modified 60b715e5fb04 856804835694 list af63df4c8601 in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000101.fxr on sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000101.fxr",
+        "+texture s00105_a sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\tex\\s00105_a.tpf"
+      ]
+    }
+  ]
+}

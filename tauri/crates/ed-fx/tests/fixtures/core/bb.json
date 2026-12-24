@@ -1,0 +1,180 @@
+{
+  "Game": "BB",
+  "Files": {
+    "game/sfx/frpg_sfxbnd_commoneffects.ffxbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAADxEAAAPrRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VZrSJRpFH6+cZJp18oitrALSlntEu6nWVNGOd1MtttHRUy7s7VdHIyEhsZKabem6GKBaVRgbT+M7kZoaDBQocmy69ImrhQYLXTZpezyw/yxSlET55tz8PNlJrv8q84wPHPe91ze75znfO9Mnz8zHaZoiAXgCitIdc4Yp7tTnSNZv2tjq3y7iaWsk30oFAoFtbAuKPaDtS4bhF0hWG6nrIDHYtPE/oLlDoBClVtsXJKb0fcFUL5Lw39vsKmKA47t0pBg67JJ4uMItvUFXH1iYNiA+ciAB4tgYCG+gwez4IUXOViFfCyHD36kwwMv9G6fVOhIgRcFWI/3jZH2ATEov3yix1iMHBRYvP2W86cgHz5438kr7Q1e87AOq5GDvKj5vMjDRuSYJwWquF8E8Q6HiUIZ+h2X2/EzUSN2+7cNMQCqr//p7QXAOe9mAdk9fOooIruOhLkN5JPlXmh66hznJw1wACDf9k0vYhOZZyI7GQ8yVso8MB54texrRJCBAA5b9FJGCT9GyRNJKmpHrZDf+xhX7SiNM+tiiUffq1eW+S4DOKPEoL07wUFJRU2FGeMHBipHn+10Pi5OzG5MOtc065Dx9NTU7dPiO+/Vzd7jXNL6/dCSIPsVM/ZllLpIvngAF2lGlHxUSxKz+ACKGBsY7yrxJjIajNKXYJQ6qf2rswHDAHwJYErNBINmNVL/lip1JG6S/PPDy78JfZyHeECyF0BKhP5JeJNUlF95fjluE6PUx8Z7EkdnQ9FdrJ+x8JIkfjTnU+o/GEDzr5nnuzIHMttPLJjeMimhvhqA/0FlvywAs3n3q5qSx4SFrLul3ow+Xp/MmPd8+ErzPEr9Rc9V6tzJ6w5el1c7ve9JRir1lT7kM5Yq+2UPG/+yph7DKM8jvfn/mxnt1nOQz5CXz/rbn7T+MdE7Z9K/+5uvDWjuPchduHfEpcxbm6tTjG1bMjfk/mKcvLFxTklFAye5d622PhTaupUK2bb8t/o+Uid+Ho/cd8p89Pc/WkNoKPsXuZeJtsjz4Y4yJ8IH4YHMeZ0yR8KvFmWuWhk7GbOV+RKeB7TuvCqT+5WxSrm/WySO3LGMBYxlcq8yynwKv4Tfwjvht/BJ+qDySHgm86bOPz1PbwtvVJH570l0Zb5UkT4o7Xxrkf5IjmjrQ9D9vRjtPGLXk7iUeicr+8I39WxaD3wNKjxsVeoY7b2unmexkWUWlVR7jC38f9PUNdhhN9dpFtMt8+/XdV3nCzhQfOR0zdXG229Zjs/ykcl78yctrH/mz6ctw5PHjsuYlr1gyY+r164vDOzed+jo8YoLwdrfr9+4ff9RW8er111IN3I=",
+    "game/sfx/frpg_sfxbnd_m21.ffxbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACaAAAAQPRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjalZV/TNR1GMffd1x6c+TO0KGu1VGoOCcdKDu9tjxOEYplN3F0shtBFF6NTRKUc67uEmlHZdwgGtcfxT82UgmWlawQDhxmmzr6gStXQ2Yt+/EHWVtXUNc+X96Pfu87auu53V73fH5/ns/zvM+zY9tGaGaCGYB7zkGec+sGhy/PmU3fbeKoRotGG301PplMJgfoC2V8RDeme8FcmxBpalfgAoAdcMGPMnixEw/BjyLUohZPogaNeAz1aMBG+FELR8onDw7kohZB7Ptfa+RrM299bq3h4LlVLGxWKw865ytbtmh2kRrifHgiqPztvp1ar4P9VSZAzUoDcKNpZoGd64m1kK+SfRJvsuPvyrWYx5YCiOn8KCnL5xj2mc+OD6+ult+vkDVHoumK/br11HfkTGX9IIAewxqqb3IgMysyftBVsDTct+bthPPHo/aSS1knxos6vT+/9cDhQltiKl7c6iy/XnFn2wDnHSUXkxIX2c8G4H0A04b95AW0YDOflJ0nrxrW20R6SXmXgX+Jk/H9ui3AegAZAJ5qXZZhn0v3m/YCyaJBsmjLCm1dJojF8M6nyPIia7tiT8b+KcXJ349poSjhPDO/QTKqEgjAl7q4KwtwgzDncRjuU3d8unF4mg3ThrioZrNuvS62i99j8KWO78f8FrI0LSwEUM9xAWatT3cu1XUOQP7idfdEdXF3VQ1dUXz80uvuZDIUUte5t7DTs3vJdbUkyk5f3r+XYzeT28gPyGfJcVPq+Vex/Qm5B9nhCmqRKaNfQEYqwqNq6pqT5aN/RUo9d6Vv9bRfOzvS+Mu5kQOJGffzhnv7DAwz3l289zRZwneysd+RltpfL74p9T3s5tR876cfJ3PZ/mDub3co7sZ/m1EWWsldpPPjci3E79LXxEDtz4lHdPmjrIEs+LNwnV5HtCJQ9zLkM9o8Ezm6/bff/BXeoj9fdvTRFvFPXoyv/d7fZD7w5jOmsdx9L53135aV/UjmD8N1K76bynujJc062XfikOvrPR+u0tJ7qLv908N/fLFkKDYRm7w7djxzYQc+OzN4+mL+UEPZtyGzfb2ntO6nC5+kF9S0qfG7mj/qfK439GLHZoS+8g6O9Ra3zH4eaH7n9tL3iqurK3tXzuxNrqwb64t9k7jmlosDuLKhefTgr6+NVlz2j6q8PTVb6lH32PPyjbjoWg7f3WFJ/d8Q/csnRVfk/ofIuG4/vf6VSNTILrKb7Dfk+zhS61l0UnQhIRvwAFZS/teXG/7HRU8DZJw8T14VveWFN5FuqQfSa07ViSoyIHUh+W9O1bkIGSW7yR5yOeNmJ73iM85e0kcGyai8F8MhdS31KLoieih6I3Ur9Sr1b6xXqXejDkheiQ6IjohuiM7/A7T6IhE="
+  },
+  "Found": [
+    "effect 10 f000000010 \"\" Unchanged dc49d33c6a13 - list - in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr",
+    "effect 20 f000000020 \"\" Unchanged 995991156e80 - list - in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000020.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000020.fxr",
+    "effect 100000 f000100000 \"\" Unchanged 254eb44f1d7a - list - in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000100000.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000100000.fxr",
+    "effect 21000000 f021000000 \"\" Unchanged f9d17693d9db - list - in frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f021000000.fxr on frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f021000000.fxr",
+    "texture s00001 frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Tex_ps4\\s00001.tpf",
+    "texture s00002 frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Tex_ps4\\s00002.tpf",
+    "model s00001 frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Model_ps4\\s00001.flver",
+    "next 21 f000000077 f1234567890 3 plain",
+    "names texture s00017 s1234567.tpf 5",
+    "names model s00017 s1234567.flver 5",
+    "names anibnd s00017 s1234567.anibnd 5",
+    "frpg_sfxbnd_commoneffects.dcx has its resources in frpg_sfxbnd_commoneffects.dcx",
+    "frpg_sfxbnd_m21.dcx has its resources in frpg_sfxbnd_m21.dcx"
+  ],
+  "Steps": [
+    {
+      "Step": "put",
+      "Id": 10,
+      "Version": 0,
+      "Bytes": "RlhSAAAAAgAwAAAAAAAAAIABAAANAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhQAAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAsAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAOAEAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAgBAAAAAAAAAAAAAAEAAAAbAAAAAAAAAEABAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAGwAAAAAAAABIAQAAAAAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAFABAAAAAAAAcAEAAAAAAABwAQAAAAAAAHABAAAAAAAAJQAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAAAAAACAAAAAAAAABYAAAAAAAAAHgAAAAAAAAAkAAAAAAAAAC4AAAAAAAAANAAAAAAAAAA6AAAAAAAAAAQAQAAAAAAADABAAAAAAAAOAEAAAAAAABAAQAAAAAAAEgBAAAAAAAAYAEAAAAAAAAwAAAAAAAAAFABAAAAAAAAcAEAAAAAAAA="
+    },
+    {
+      "Step": "new",
+      "Id": 21,
+      "Like": 20,
+      "Binders": [
+        "/sfx/frpg_sfxbnd_commoneffects.ffxbnd.dcx",
+        "/sfx/frpg_sfxbnd_m21.ffxbnd.dcx"
+      ],
+      "Bytes": "RlhSAAAAAgAwAAAAAAAAAGABAAAIAAAAAwAAAPJ3+wYgAQAAAAAAAAAAAAAAAAAAhQAAAAAAAAAVAAAAAAAAAK8AAAAAAAAAMQAAAAAAAACT/l4pAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAAAmQAAAAAAAAAAAAAAkAAAAAAAAAABAAAAAAAAACgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKq/JmEAAAAAAAAAAI4AAAAAAAAAY4SQDAAAAACwAAAAAAAAAAEAAAABAAAAwb1ecLwAAACoAAAAAAAAAAAAAAAAAAAAAQAAAN+4FyGI0Hk6NRSAryep+DfqjSBIziGr0EWVUOymPoJBEPjhwEeJN1boWhyPuAAAAAAAAACNAAAAAAAAAA4AAAAAAAAAIAEAAAAAAAABAAAAAQAAABAAAAC1AAAA8AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAeAAAAAAAAACIAAAAAAAAAMgAAAAAAAAA4AAAAAAAAAAgAQAAAAAAADgBAAAAAAAAUAEAAAAAAAAwAAAAAAAAALgAAAAAAAAAKAEAAAAAAAA="
+    },
+    {
+      "Step": "delete",
+      "Id": 20
+    },
+    {
+      "Step": "stage",
+      "Kind": "model",
+      "Resource": 2,
+      "Bytes": "CA8WHSQrMjlAR05V",
+      "Id": 21
+    },
+    {
+      "Step": "stage",
+      "Kind": "anibnd",
+      "Resource": 2,
+      "Bytes": "CA8WHSQrMjlAR05VXA==",
+      "Id": 10
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 10 f000000010 \"\" Unchanged dc49d33c6a13 - list - in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr",
+        "-effect 20 f000000020 \"\" Unchanged 995991156e80 - list - in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000020.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000020.fxr",
+        "-next 21 f000000077 f1234567890 3 plain",
+        "+effect 10 f000000010 \"\" Unchanged dc49d33c6a13 - list - unsaved in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr",
+        "+effect 21 f000000021 \"\" Added - - list - new unsaved in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000021.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000021.fxr on ",
+        "+deleted 20",
+        "+model s00002 frpg_sfxbnd_commoneffects.dcx|s00002.flver, frpg_sfxbnd_m21.dcx|s00002.flver",
+        "+anibnd s00002 frpg_sfxbnd_commoneffects.dcx|s00002.anibnd, frpg_sfxbnd_m21.dcx|s00002.anibnd",
+        "+waiting model 2 s00002 s00002.flver adds frpg_sfxbnd_commoneffects.dcx, frpg_sfxbnd_m21.dcx",
+        "+waiting anibnd 2 s00002 s00002.anibnd adds frpg_sfxbnd_commoneffects.dcx, frpg_sfxbnd_m21.dcx",
+        "+next 22 f000000077 f1234567890 3 plain"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/frpg_sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_DFLT_10000_44_9 3fcb67fdea5a",
+          "0 2 N:\\SPRJ\\Effect_ps4\\f000000010.fxr 512 8e0bc8a476c1",
+          "1 2 N:\\SPRJ\\Effect_ps4\\f000100000.fxr 464 254eb44f1d7a",
+          "2 2 N:\\SPRJ\\Effect_ps4\\f000000021.fxr 440 d0934887169f",
+          "100000 2 N:\\SPRJ\\Tex_ps4\\s00001.tpf 576 fb8087ed2818",
+          "100001 2 N:\\SPRJ\\Tex_ps4\\s00002.tpf 576 e0fe8b98bb43",
+          "200000 2 N:\\SPRJ\\Model_ps4\\s00001.flver 33 b0b9b564bb5e",
+          "200001 2 N:\\SPRJ\\Model_ps4\\s00002.flver 12 3d2589003f7b",
+          "300000 2 N:\\SPRJ\\hkx\\s00002.anibnd 13 62aff46bdf8b"
+        ],
+        "project/sfx/frpg_sfxbnd_m21.ffxbnd.dcx": [
+          "DCX_DFLT_10000_44_9 212b497265d1",
+          "0 2 N:\\SPRJ\\Effect_ps4\\f000000010.fxr 512 8e0bc8a476c1",
+          "1 2 N:\\SPRJ\\Effect_ps4\\f021000000.fxr 1696 f9d17693d9db",
+          "2 2 N:\\SPRJ\\Effect_ps4\\f000000021.fxr 440 d0934887169f",
+          "200000 2 N:\\SPRJ\\Model_ps4\\s00002.flver 12 3d2589003f7b",
+          "300000 2 N:\\SPRJ\\hkx\\s00002.anibnd 13 62aff46bdf8b"
+        ]
+      },
+      "Index": [
+        "-effect 10 f000000010 \"\" Unchanged dc49d33c6a13 - list - unsaved in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr",
+        "-effect 21 f000000021 \"\" Added - - list - new unsaved in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000021.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000021.fxr on ",
+        "-deleted 20",
+        "-model s00002 frpg_sfxbnd_commoneffects.dcx|s00002.flver, frpg_sfxbnd_m21.dcx|s00002.flver",
+        "-anibnd s00002 frpg_sfxbnd_commoneffects.dcx|s00002.anibnd, frpg_sfxbnd_m21.dcx|s00002.anibnd",
+        "-waiting model 2 s00002 s00002.flver adds frpg_sfxbnd_commoneffects.dcx, frpg_sfxbnd_m21.dcx",
+        "-waiting anibnd 2 s00002 s00002.anibnd adds frpg_sfxbnd_commoneffects.dcx, frpg_sfxbnd_m21.dcx",
+        "-next 22 f000000077 f1234567890 3 plain",
+        "+effect 10 f000000010 \"\" Modified 8e0bc8a476c1 dc49d33c6a13 list - in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr",
+        "+effect 21 f000000021 \"\" Added d0934887169f - list - in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000021.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000021.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000021.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000021.fxr",
+        "+model s00002 frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Model_ps4\\s00002.flver, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Model_ps4\\s00002.flver",
+        "+anibnd s00002 frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\hkx\\s00002.anibnd, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\hkx\\s00002.anibnd",
+        "+next 20 f000000077 f1234567890 3 plain"
+      ]
+    },
+    {
+      "Step": "restore",
+      "Id": 20
+    },
+    {
+      "Step": "delete",
+      "Id": 21000000
+    },
+    {
+      "Step": "move",
+      "Id": 10,
+      "Version": 0,
+      "Binders": [
+        "/sfx/frpg_sfxbnd_m21.ffxbnd.dcx"
+      ]
+    },
+    {
+      "Step": "stage",
+      "Kind": "texture",
+      "Resource": 7,
+      "Bytes": "VFBGAIkAAAABAAAAAAMCACwAAACIAAAAAAABACQAAAAAAAAAczAwMDA3AABERFMgfAAAAAcQAAAEAAAABAAAAAgAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAQAAABEWFQxAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAICNmqe0wc7b",
+      "Id": 10
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 10 f000000010 \"\" Modified 8e0bc8a476c1 dc49d33c6a13 list - in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr",
+        "-effect 21000000 f021000000 \"\" Unchanged f9d17693d9db - list - in frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f021000000.fxr on frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f021000000.fxr",
+        "-next 20 f000000077 f1234567890 3 plain",
+        "+effect 10 f000000010 \"\" Modified 8e0bc8a476c1 dc49d33c6a13 list - unsaved in frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr",
+        "+effect 20 f000000020 \"\" Unchanged 995991156e80 - list - unsaved in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000020.fxr on ",
+        "+deleted 21000000",
+        "+texture s00007 frpg_sfxbnd_m21.dcx|s00007.tpf",
+        "+waiting texture 7 s00007 s00007.tpf adds frpg_sfxbnd_m21.dcx",
+        "+next 22 f000000077 f1234567890 8 plain"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/frpg_sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_DFLT_10000_44_9 3b40d5ce1560",
+          "0 2 N:\\SPRJ\\Effect_ps4\\f000100000.fxr 464 254eb44f1d7a",
+          "1 2 N:\\SPRJ\\Effect_ps4\\f000000021.fxr 440 d0934887169f",
+          "2 2 N:\\SPRJ\\Effect_ps4\\f000000020.fxr 1024 995991156e80",
+          "100000 2 N:\\SPRJ\\Tex_ps4\\s00001.tpf 576 fb8087ed2818",
+          "100001 2 N:\\SPRJ\\Tex_ps4\\s00002.tpf 576 e0fe8b98bb43",
+          "200000 2 N:\\SPRJ\\Model_ps4\\s00001.flver 33 b0b9b564bb5e",
+          "200001 2 N:\\SPRJ\\Model_ps4\\s00002.flver 12 3d2589003f7b",
+          "300000 2 N:\\SPRJ\\hkx\\s00002.anibnd 13 62aff46bdf8b"
+        ],
+        "project/sfx/frpg_sfxbnd_m21.ffxbnd.dcx": [
+          "DCX_DFLT_10000_44_9 afe425d6c167",
+          "0 2 N:\\SPRJ\\Effect_ps4\\f000000010.fxr 512 8e0bc8a476c1",
+          "1 2 N:\\SPRJ\\Effect_ps4\\f000000021.fxr 440 d0934887169f",
+          "100000 2 N:\\SPRJ\\Tex_ps4\\s00007.tpf 180 b40ae1183888",
+          "200000 2 N:\\SPRJ\\Model_ps4\\s00002.flver 12 3d2589003f7b",
+          "300000 2 N:\\SPRJ\\hkx\\s00002.anibnd 13 62aff46bdf8b"
+        ]
+      },
+      "Index": [
+        "-effect 10 f000000010 \"\" Modified 8e0bc8a476c1 dc49d33c6a13 list - unsaved in frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr, frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr",
+        "-effect 20 f000000020 \"\" Unchanged 995991156e80 - list - unsaved in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000020.fxr on ",
+        "-deleted 21000000",
+        "-texture s00007 frpg_sfxbnd_m21.dcx|s00007.tpf",
+        "-waiting texture 7 s00007 s00007.tpf adds frpg_sfxbnd_m21.dcx",
+        "+effect 10 f000000010 \"\" Modified 8e0bc8a476c1 dc49d33c6a13 list - in frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr on frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Effect_ps4\\f000000010.fxr",
+        "+effect 20 f000000020 \"\" Unchanged 995991156e80 - list - in frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000020.fxr on frpg_sfxbnd_commoneffects.dcx|N:\\SPRJ\\Effect_ps4\\f000000020.fxr",
+        "+texture s00007 frpg_sfxbnd_m21.dcx|N:\\SPRJ\\Tex_ps4\\s00007.tpf"
+      ]
+    }
+  ]
+}

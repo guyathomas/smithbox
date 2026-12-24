@@ -1,0 +1,22 @@
+{
+  "Entries": [
+    { "Key": "MAT_Action_Duplicate", "Text": "Duplicate {0}" },
+    { "Key": "MAT_Action_Rename", "Text": "Rename {0} to {1}" },
+    { "Key": "MAT_Action_Delete", "Text": "Delete {0}" },
+    { "Key": "MAT_Action_Paste_Over", "Text": "Paste over {0}" },
+    { "Key": "MAT_Action_Import", "Text": "Import {0}" },
+    { "Key": "MAT_Action_Revert", "Text": "Revert {0} to vanilla" },
+    { "Key": "MAT_Action_Edit", "Text": "Edit {0} of {1}" },
+    { "Key": "MAT_Action_Add_To", "Text": "Add to {0} of {1}" },
+    { "Key": "MAT_Action_Remove_From", "Text": "Remove from {0} of {1}" },
+    { "Key": "MAT_Action_Paste_Entry", "Text": "Paste an entry in {0}" },
+    { "Key": "MAT_Action_Revert_Entry", "Text": "Revert an entry of {0} to vanilla" },
+    { "Key": "MAT_Action_Fix_Key", "Text": "Fix a key of {0}" },
+    { "Key": "MAT_Action_Restore_Entries", "Text": "Restore the removed entries of {0}" },
+    { "Key": "MAT_Action_Add_Missing", "Text": "Add the missing entries of {0}" },
+    { "Key": "MAT_Action_Edit_Values", "Text": "Edit the values found in {0} materials" },
+    { "Key": "MAT_Action_Edit_Paths", "Text": "Edit the paths found in {0} materials" },
+    { "Key": "MAT_Properties_Color_Intensity", "Text": "Intensity" },
+    { "Key": "MAT_Transfer_Not_Finite", "Text": "This has an infinite number or NaN in it, which JSON can't have." }
+  ]
+}

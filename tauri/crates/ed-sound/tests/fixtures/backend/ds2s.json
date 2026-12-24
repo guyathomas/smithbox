@@ -1,0 +1,67 @@
+{
+  "Game": "DS2S",
+  "Files": {
+    "game/sound/frpg2.fevbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABTQAAAHVRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGJgYGBgcIh8HQ2MDQwMDAQAXKfwGlGUtYwPQOKB+k/v////8PgzQzMDDA6A9Q+Q4kNSWMEDEYfYAZZCsDwxwGBoY0hiKGAoZ0BiMGPYY0hlSGMgYGhmKGVIZkhnyGPIYUJFEIuAGlQdYJcHCAzYH4AoL5JE+ArTltcv8MXBMDA0OQp5vbbiYGBjfXMAUfz+CQHCYGhoAgfy8fd+fIBCaIXpCZzFDDuRgYGP5N/JUMcj9IiAfk1qKCdKP4ZEMDQwO4midLKl/A1HDD1eQmZuYxxGxz2cUaWcqE5kIQSGFgYOBnYGAAmwUGeuWJCE+2QAMIm5ZiiHpDqBZGJC0cUD9op24vMhGfsllwS871FeXiUxgGGYCENSjMYK4HgQZ7Dmj4uy1atf9t0e6SYJ5SsfwPOmwMgwwwobgf5ocGe2x+grGCQ4KCrBkYGCC5iIGBk4GBQZCBgUGGgYFBH5wM9BMZ9EHpRj8JKVkgRTeqG0DpOYcRkZ7tGBHp2ZARe3o+En36Jo60+r9wZ+QC4zPouQmW8ECqsbgEluhASuftyk7qaZXOcLiwUk9Z86oiDcKdIoAr0cGZoBiSgoYaCIBCTr8C5m1zc3MGAGypj4E=",
+    "game/sound/frpg2_c1010.bnd": "Qk5ENAAAAAAAAAEAAQAAAEAAAAAAAAAAMTMwMTAwMDAkAAAAAAAAALAAAAAAAAAAAXQEAAAAAACIAAAAAAAAAEAAAAD/////lwAAAAAAAACXAAAAAAAAALAAAAAAAAAAZAAAAGYAcgBwAGcAMgBfAGMAMQAwADEAMAAuAGYAcwBiAAAAAAAAAKgAAAAAAAAAAgAAABAICAAAAAAAAAAAAAEAAAAAAAAAvUC1dwAAAABGU0I1AQAAAAEAAAAIAAAAEwAAAEAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAO4CAAQAAABjMTAxMDAwMDAwLndhdgCYWzuYhXyQzGnd6a93zdBwRCH9F1uZh7mqQh8ooX1EIIdmPk07fw/KEt1VEIgM/YY7BdJN8xWr/tSC7kJdaCvs",
+    "game/sound/frpg2_main.bnd": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAAUMAAADZRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGRgYGBgcIh8HQ2MDQwMDAQAXK3wClGUtYwHQHlO/AwMDw/////5OhfBgNU5/CwMCQxlDEUMCQzmDEEM+Qy5DIkMmQx6DHkMZQzJAEVcXAsAJKMzEwMAhwcMDFQW4CAUlt6QAQ7RbsZAoSA2GQKn6oG0A0IRDEwMCwgJ+BAeSDYpDnDEB+ZJhxUl2wr9nkiKARa61zmcE81xlv5qz+plO0y6Fi54SzuSs3ZZbve/Lmx44LvDYH+XV3xwYG/DlS3eewaO6WMF+uahMXAKdRNe8="
+  },
+  "BankCount": 385,
+  "StreamedWemCount": 0,
+  "Opened": {
+    "/sound/frpg2_c1010.bnd": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "events from shared projects: frpg2.fev (2)",
+      "FileAlias": "Kobold",
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|c101000000.wav||c|101000000||frpg2_c1010.fsb|Vorbis|44100|2|4607580696318084187|False|-1|-1|False||0|False|True|/sound/frpg2_c1010.bnd|frpg2_c1010.fsb #1|fsb|1|151:1087203367|0,1"
+      ],
+      "Events": [
+        "0|196|c101000000|Fev|c|101000000||1|0|0|0|True|1|False|/c1010/a|0",
+        "1|388|s000000100|Fev|s|100||1|0|0|1|True|2|False|/main/b,/c1010/a|0"
+      ],
+      "Exported": [
+        [
+          "0|frpg2_c1010_c101000000.wav"
+        ]
+      ]
+    },
+    "/sound/frpg2_main.bnd": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "events from shared projects: frpg2.fev (1), second.fev (1)",
+      "FileAlias": null,
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|s000000100||s|100||frpg2_main.fsb|Vorbis|48000|6|4581662020911584597|False|-1|-1|False||0|False|True|/sound/frpg2_main.bnd|frpg2_main.fsb #1|fsb|1|147:4249052605|0,1"
+      ],
+      "Events": [
+        "0|388|s000000100|Fev|s|100||1|0|0|1|True|2|False|/main/b,/c1010/a|0",
+        "1|105|s000000777|Fev|s|777||1|0|0|0|True|1|False|/x|0"
+      ],
+      "Exported": [
+        [
+          "0|frpg2_main_s000000100.wav"
+        ]
+      ]
+    }
+  },
+  "Index": {
+    "101000000": [
+      "c101000000  (frpg2_c1010, Kobold)|c|101000000|sound/event/|sound|frpg2_c1010.bnd/c101000000/play"
+    ],
+    "100": [
+      "s000000100  (frpg2_c1010, Kobold)|s|100|sound/event/|sound|frpg2_c1010.bnd/s000000100/play",
+      "s000000100  (frpg2_main)|s|100|sound/event/|sound|frpg2_main.bnd/s000000100/play"
+    ],
+    "s000000777": [
+      "s000000777  (frpg2_main)|s|777|sound/event/|sound|frpg2_main.bnd/s000000777/play"
+    ]
+  },
+  "Edits": null
+}
