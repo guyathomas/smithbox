@@ -154,6 +154,8 @@ async function setup(
     'text/entry/add': () => null,
     'text/languages': () => [{ language: 'French', category: 3, name: 'Français' }],
     'text/copied': () => 0,
+    'text/sync/sources': () => [],
+    'text/exports': () => [],
     'text/selection/associated': () => 4,
     'text/selection/duplicate': () => null,
     'text/selection/duplicate-by': () => ({ count: 2, skipped: 0 }),

@@ -162,6 +162,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
         project.close_doc(doc)?;
     }
     project.parts.remove::<TextViews>();
+    crate::tools::forget_all(project);
     project.parts.remove::<TextBanks>();
     project.parts.remove::<TextAssets>();
     Ok(())

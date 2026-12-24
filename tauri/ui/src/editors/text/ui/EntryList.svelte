@@ -18,6 +18,7 @@
   import EditDialog from './EditDialog.svelte'
   import FindDialog from './FindDialog.svelte'
   import Header from './Header.svelte'
+  import { transferMenu } from '../tools/menus'
   import { entryCog, entryMenu, entryMenubar, settingKeys, type CanDo, type EntryActions } from './menus'
   import { copyText, listOutdated, onSelected, run, settingsOf, useText } from './shared.svelte'
 
@@ -178,7 +179,8 @@
         outdated={listOutdated(api.id, () => view.view)}
         menu={(row) => {
           countCopied()
-          return entryMenu(row, panel.deleted, can, actions)
+          const items = entryMenu(row, panel.deleted, can, actions)
+          return row && !panel.deleted ? [...items, ...transferMenu(api, view.view, 'Entries')] : items
         }}
       >
         {#snippet empty()}

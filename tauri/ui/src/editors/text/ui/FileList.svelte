@@ -6,6 +6,7 @@
   import { report } from '$lib/shell'
   import type { TextFileRow } from '../../../bindings/ed-text/ui'
   import Header from './Header.svelte'
+  import { syncMenu, transferMenu } from '../tools/menus'
   import { fileCog, fileMenu, settingKeys } from './menus'
   import Sections, { type Section } from './Sections.svelte'
   import { settingsOf, useText } from './shared.svelte'
@@ -30,6 +31,9 @@
       rows: section.rows.map((row) => ({ ...row, tip: section.hint })),
     })),
   )
+  const sources = resource(() => api.call('text/sync/sources'), {
+    outdated: (event) => event.kind === 'settings-changed' || event.kind === 'locale-changed',
+  })
   const onsearch = (search: string, exact: boolean) => text.search('Files', search, exact)
 </script>
 
@@ -71,7 +75,11 @@
       onselect={async ({ info }) => {
         await api.call('text/view/select-file', { view: view.view, fmg: info.fmg }).catch(report)
       }}
-      menu={fileMenu}
+      menu={(row) => [
+        ...fileMenu(row),
+        ...transferMenu(api, view.view, 'File'),
+        ...syncMenu(api, view.view, sources.value, panel.container?.container, row.info.fmg),
+      ]}
     />
   </div>
 {/if}

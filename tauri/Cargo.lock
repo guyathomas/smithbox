@@ -1536,6 +1536,7 @@ dependencies = [
 name = "ed-text"
 version = "3.0.0"
 dependencies = [
+ "chrono",
  "indexmap",
  "parking_lot",
  "sb-containers",

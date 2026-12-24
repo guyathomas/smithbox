@@ -1,4 +1,5 @@
-//! The regular expressions of the search language, which are those of .NET.
+//! Regular expressions as .NET has them, for what users type and what the C# program stores. Options go in front of the pattern, as in
+//! `(?im)`.
 //!
 //! A pattern is checked and rewritten here, because `fancy-regex` reads some of it in another way: `[a-z-[aeiou]]`, a `[`
 //! inside of `[ ]`, `\<`, `a{,3}`, `\012`, numbers of named groups, and a `$` in front of a line break at the end of the
@@ -24,12 +25,12 @@ use fancy_regex::{Captures, Regex, RegexBuilder};
 /// For one text. A step takes about 20 to 100 ns, so this is less than the 250 ms of the C#.
 const STEPS: usize = 1_000_000;
 /// For all texts of one search.
-pub(super) const LIMIT: Duration = Duration::from_secs(5);
+pub const LIMIT: Duration = Duration::from_secs(5);
 const PROGRAM_SIZE: usize = 100_000;
 
 /// Why a pattern can't be used.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) enum PatternError {
+pub enum PatternError {
     TrailingBackslash,
     /// More `(` than `)`, or the other way round.
     Parentheses,
@@ -48,7 +49,7 @@ pub(crate) enum PatternError {
 
 impl PatternError {
     /// The localization key, and what goes into its text.
-    pub(crate) fn text(&self) -> (&'static str, &str) {
+    pub fn text(&self) -> (&'static str, &str) {
         match self {
             Self::TrailingBackslash => ("PARAM_SE_Pattern_Trailing_Backslash", ""),
             Self::Parentheses => ("PARAM_SE_Pattern_Parentheses", ""),
@@ -67,7 +68,7 @@ impl PatternError {
 type Result<T> = std::result::Result<T, PatternError>;
 
 #[derive(Debug)]
-pub(crate) struct Pattern {
+pub struct Pattern {
     regex: Regex,
     /// For a text that ends with a line break: then `$` also matches in front of it. Made when there is such a text.
     before_line_break: OnceLock<Result<Regex>>,
@@ -108,7 +109,7 @@ impl Pattern {
 
 /// A pattern and what goes in place of its matches (`Regex.Replace`).
 #[derive(Debug)]
-pub(crate) struct Replacer {
+pub struct Replacer {
     pattern: Pattern,
     parts: Vec<Part>,
 }
@@ -218,7 +219,7 @@ fn substitution(behind: &str, groups: Option<&Groups>) -> Option<(Part, usize)> 
 
 /// The time that the patterns of a search have used.
 #[derive(Debug, Default)]
-pub(crate) struct Clock(AtomicU64);
+pub struct Clock(AtomicU64);
 
 impl Clock {
     fn run<T>(&self, work: impl FnOnce() -> Result<T>) -> Result<T> {
@@ -947,7 +948,7 @@ mod tests {
             texts: Vec<String>,
             patterns: Vec<Case>,
         }
-        let file = include_str!("../../tests/fixtures/param_search_engine/patterns.json");
+        let file = include_str!("../../ed-param/tests/fixtures/param_search_engine/patterns.json");
         let cases: Cases = serde_json::from_str(file).unwrap();
         let mut wrong = Vec::new();
         let mut unsupported = 0;
@@ -990,7 +991,7 @@ mod tests {
             texts: Vec<String>,
             replacements: Vec<Case>,
         }
-        let file = include_str!("../../tests/fixtures/mass_edit_engine/replace.json");
+        let file = include_str!("../../ed-param/tests/fixtures/mass_edit_engine/replace.json");
         let cases: Cases = serde_json::from_str(file).unwrap();
         let mut wrong = Vec::new();
         let mut unsupported = 0;

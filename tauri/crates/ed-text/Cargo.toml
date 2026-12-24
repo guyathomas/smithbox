@@ -19,6 +19,7 @@ sb-core.workspace = true
 sb-containers.workspace = true
 sb-io.workspace = true
 sb-scripts.workspace = true
+chrono.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
 serde.workspace = true

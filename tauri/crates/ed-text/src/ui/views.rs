@@ -244,6 +244,7 @@ impl TextViews {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
         project.forget(history(view))?;
+        crate::tools::forget(project, view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }

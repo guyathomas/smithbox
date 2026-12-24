@@ -5,7 +5,7 @@
 //! Without a known name the condition is for the default filter. An argument that starts with `$` is a mass edit variable.
 //!
 //! *Lenient* is for the search bars: patterns ignore case and match anywhere. The other way, for mass edit, they are `^…$`.
-//! `pattern.rs` has how they differ from those of .NET.
+//! `sb_core::pattern` has how they differ from those of .NET.
 //!
 //! A search that fails is an error, and nothing was found. The search bars of the C# then show everything, with the message
 //! (`PARAM_SE_Error_Search_Header`); mass edit goes on as if nothing had matched, and lists the messages at the end.
@@ -32,7 +32,6 @@ mod given;
 mod help;
 mod language;
 mod params;
-pub(crate) mod pattern;
 mod rows;
 mod vars;
 

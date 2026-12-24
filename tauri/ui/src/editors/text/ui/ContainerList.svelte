@@ -7,6 +7,7 @@
   import Header from './Header.svelte'
   import { containerCog, containerMenu, saveSettings, settingKeys } from './menus'
   import Sections, { type Section } from './Sections.svelte'
+  import { syncMenu, toolsMenu, transferMenu } from '../tools/menus'
   import { run, settingsOf, undoAll, useText } from './shared.svelte'
 
   const text = useText()
@@ -61,10 +62,15 @@
       .filter(Boolean)
       .join('\n\n')
 
+  const sources = resource(() => api.call('text/sync/sources'), {
+    outdated: (event) => event.kind === 'settings-changed' || event.kind === 'locale-changed',
+  })
+
   const onsearch = (search: string, exact: boolean) => text.search('Containers', search, exact)
   defineMenus({
     editor: 'text',
     file: () => saveSettings(settings.values, settings.set),
+    more: [{ label: 'EDITOR_Menubar_Header_Tools', items: () => toolsMenu(api, view.view, panel) }],
     edit: () => [
       { label: `${t('EDITOR_Menubar_Action_Undo_All')}...`, onselect: () => run(undoAll(api, view.history)) },
     ],
@@ -104,7 +110,11 @@
       onselect={async ({ info }) => {
         await api.call('text/view/select-container', { view: view.view, container: info.container }).catch(report)
       }}
-      menu={(row) => containerMenu(row, panel)}
+      menu={(row) => [
+        ...containerMenu(row, panel),
+        ...transferMenu(api, view.view, 'Container'),
+        ...syncMenu(api, view.view, sources.value, row.info.container, null),
+      ]}
     />
   </div>
 {/if}

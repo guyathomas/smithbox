@@ -4,7 +4,7 @@ use sb_contract::{AppError, Result};
 use sb_settings::localization::Argument;
 
 use super::context::SearchContext;
-use super::pattern::Pattern;
+use sb_core::pattern::Pattern;
 
 /// A filter. The texts are localization keys.
 #[derive(Debug)]

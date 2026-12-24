@@ -8,7 +8,7 @@ use sb_params::{parse_integer, Value};
 use sb_settings::Localization;
 
 use crate::edit_core::{integer_range, ParamField};
-use crate::search_engine::pattern::{Clock, PatternError, Replacer};
+use sb_core::pattern::{Clock, PatternError, Replacer};
 
 /// An operation with its arguments.
 pub(super) enum Work {

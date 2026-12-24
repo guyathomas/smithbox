@@ -66,7 +66,7 @@ impl FmgDoc {
         &self.fmg.entries
     }
 
-    pub(super) fn fmg(&self) -> &Arc<Fmg> {
+    pub(crate) fn fmg(&self) -> &Arc<Fmg> {
         &self.fmg
     }
 

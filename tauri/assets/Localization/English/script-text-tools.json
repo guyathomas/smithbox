@@ -1,0 +1,14 @@
+{
+  "Entries": [
+    { "Key": "TEXT_Result_Gone", "Text": "This entry isn't there any more." },
+    { "Key": "TEXT_Search_Term_TT", "Text": "An ID or a part of a text. This isn't a regular expression." },
+    { "Key": "TEXT_Search_Found", "Text": "{0} entries with \"{1}\"." },
+    { "Key": "TEXT_Sync_All_Languages", "Text": "All languages" },
+    { "Key": "TEXT_Sync_No_Target", "Text": "Choose a target language first." },
+    { "Key": "TEXT_Sync_Nothing", "Text": "The target languages don't have the text files of the source language." },
+    { "Key": "TEXT_DataTransfer_Export_Gone", "Text": "This export isn't there any more." },
+    { "Key": "TEXT_Importer_File_Not_Read", "Text": "{0} couldn't be read." },
+    { "Key": "TEXT_Importer_File_Not_Export", "Text": "{0} isn't a text export." },
+    { "Key": "TEXT_Importer_Replaced", "Text": "This import is no longer the last one. Load it again." }
+  ]
+}
