@@ -55,6 +55,8 @@ A second reader compared the module with the C# line by line. Found and fixed:
 Eleven mistakes made on purpose, one at a time: the tests noticed nine. For one a test was added (a texture that a rule had brought is looked for again
 when it has gone). The last changes nothing: `uploads.rs` also ends without looking whether the card is lost, because polling fails then.
 
+The tests that don't only compare passed 48 times, with four runs at once.
+
 Not tried: real game files, a real graphics card, and Windows and macOS, for which the code is only type-checked.
 The longest frame was 9 and 26 ms in two runs with 60 textures of 512 x 512 loading (software card).
 
