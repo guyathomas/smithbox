@@ -14,6 +14,11 @@ pub(crate) struct Scope {
 }
 
 impl Scope {
+    /// Where the name is looked for.
+    pub fn list(&self) -> ParamId {
+        self.list
+    }
+
     /// `None` for a field that refers to nothing, or to a model. Models aren't objects, and are saved by name alone.
     fn of(field: &FieldDesc) -> Option<Self> {
         let ty = field.attribute("MSBReference")?.arg("ReferenceType")?;

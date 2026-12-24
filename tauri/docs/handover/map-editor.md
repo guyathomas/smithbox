@@ -14,11 +14,12 @@ the design that all editors share is in `architecture.md`.
 | map-session | `crates/ed-map/src/session` | merged, #67. Open maps, views, selection, loading, saving, closing, lights |
 | map-entities | `crates/ed-map/src/entities` | merged, #67. Where objects are, what they are called, who refers to whom |
 | map-actions | `crates/ed-map/src/actions` | merged, #77. The steps that edit maps |
-| map-placement-rules | `crates/ed-map/src/placement_rules` | [its own page](../packages/map-placement-rules.md). Where maps and what is in them are put |
+| map-placement-rules | `crates/ed-map/src/placement_rules` | merged, #96. Where maps and what is in them are put. [Its own page](../packages/map-placement-rules.md) |
+| map-check-search | `crates/ed-map/src/check_search` | The check before a save, the game's maps to compare with, search. [Its own page](../packages/map-check-search.md) |
 
-A second agent checked each but the last against the C#. Nothing has a window yet: commands and types are in
+A second agent checked those up to map-actions against the C#. Nothing has a window yet: commands and types are in
 `ui/src/bindings/ed-map/`. `packages.tsv` has the next ones: map-ds2-generators,
-map-check-search, map-havok-banks, map-companion-banks, and then the pages, starting with map-shell-ui.
+map-havok-banks, map-companion-banks, and then the pages, starting with map-shell-ui.
 
 ## map-actions
 
@@ -75,7 +76,7 @@ What is there:
 
 **Saving.**
 - Ctrl+S and the automatic save write every open map, like C#. `map/save` writes only the named ones.
-- The check of a map before a save (`MapCheck`) isn't there; it belongs to map-check-search.
+- A save doesn't check the map first: the page calls `map/check` before it (map-check-search).
 - `SaveError.missing` says which object and fields have a name that nobody has. `fields` is empty when it is the name of the part's model.
 
 **Names and references.**

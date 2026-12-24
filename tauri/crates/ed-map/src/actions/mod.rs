@@ -47,6 +47,7 @@ pub use commands::*;
 pub use delete::{broken_by_deleting, clear_references, delete, describe_references};
 pub use duplicate::{duplicate, Copies, DuplicateOptions};
 pub use entries::{make_entries_unique, prefix_entries, rename_entry, strip_references};
+pub(crate) use fields::can_set;
 pub use fields::{add_item, copy_array, edit_property, remove_item, set_field, set_fields, set_groups, NewGroups};
 pub use ids::{IdOptions, UsedIds};
 pub use light_atlas::{atlas_entries, atlas_files};

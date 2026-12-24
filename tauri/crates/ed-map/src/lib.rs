@@ -1,6 +1,7 @@
 //! The Map Editor.
 
 pub mod actions;
+pub mod check_search;
 pub mod entities;
 pub mod placement_rules;
 pub mod session;
@@ -12,4 +13,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-map/entities", entities::register);
     r.module("ed-map/actions", actions::register);
     r.module("ed-map/placement-rules", placement_rules::register);
+    r.module("ed-map/check-search", check_search::register);
 }

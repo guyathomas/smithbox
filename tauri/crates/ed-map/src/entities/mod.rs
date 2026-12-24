@@ -21,6 +21,7 @@ pub(crate) use changes::{transform_values, turned_by};
 pub use commands::{register, EntityInfo, FieldUse};
 pub use fields::{find_field, own_field};
 pub use find::{asset_by_id, by_entity_id, collision_by_id, enemy_by_id, region_by_id};
+pub(crate) use per_type::PerType;
 pub(crate) use placement::own_transform;
 pub use placement::Places;
 pub(crate) use reference_fields::{visit_references, Scope};

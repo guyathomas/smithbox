@@ -1,0 +1,2275 @@
+{
+  "Game": "DS1R",
+  "File": "sb-msb/tests/fixtures/ds1/full-be.msb",
+  "Map": "m24_01_00_00",
+  "Edits": [
+    {
+      "Object": 35,
+      "Path": "ObjActState",
+      "Value": "1"
+    },
+    {
+      "Object": 45,
+      "Path": "HostEntityID",
+      "Value": "2"
+    },
+    {
+      "Object": 36,
+      "Path": "PartName",
+      "Value": "nobody"
+    },
+    {
+      "Object": 0,
+      "Path": "LodParamID",
+      "Value": "0"
+    },
+    {
+      "Object": 0,
+      "Path": "FogID",
+      "Value": "2"
+    },
+    {
+      "Object": 12,
+      "Path": "DofID",
+      "Value": "1"
+    },
+    {
+      "Object": 33,
+      "Path": "MessageID",
+      "Value": "0"
+    },
+    {
+      "Object": 15,
+      "Path": "MovePointIndices[2]",
+      "Value": "100"
+    },
+    {
+      "Object": 41,
+      "Path": "RegionIndex",
+      "Value": "60"
+    },
+    {
+      "Object": 42,
+      "Path": "UnkT04",
+      "Value": "95.875"
+    },
+    {
+      "Object": 42,
+      "Path": "EntityID",
+      "Value": "0"
+    },
+    {
+      "Object": 1,
+      "Path": "DispGroups[1]",
+      "Value": "100"
+    },
+    {
+      "Object": 31,
+      "Path": "SpawnPartIndices[15]",
+      "Value": "60"
+    },
+    {
+      "Object": 4,
+      "Path": "TalkID",
+      "Value": "1"
+    },
+    {
+      "Object": 12,
+      "Path": "DispGroups[2]",
+      "Value": "101"
+    },
+    {
+      "Object": 25,
+      "Path": "EffectID",
+      "Value": "5"
+    },
+    {
+      "Object": 15,
+      "Path": "SibPath",
+      "Value": "Treasures a"
+    },
+    {
+      "Object": 3,
+      "Path": "DrawByReflectCam",
+      "Value": "60"
+    },
+    {
+      "Object": 19,
+      "Path": "Position",
+      "Value": "-2,-92.5,-4"
+    },
+    {
+      "Object": 30,
+      "Path": "SpawnPartIndices[27]",
+      "Value": "2"
+    },
+    {
+      "Object": 24,
+      "Path": "EffectID",
+      "Value": "100"
+    },
+    {
+      "Object": 42,
+      "Path": "EntityID",
+      "Value": "1"
+    },
+    {
+      "Object": 24,
+      "Path": "RegionName",
+      "Value": "SFX b"
+    },
+    {
+      "Object": 29,
+      "Path": "TreasurePartName",
+      "Value": "Objects b"
+    },
+    {
+      "Object": 38,
+      "Path": "RegionIndex",
+      "Value": "2"
+    },
+    {
+      "Object": 36,
+      "Path": "SpawnPointIndex",
+      "Value": "60"
+    },
+    {
+      "Object": 28,
+      "Path": "TreasurePartName",
+      "Value": ""
+    },
+    {
+      "Object": 41,
+      "Path": "NavmeshRegionIndex",
+      "Value": "5"
+    },
+    {
+      "Object": 41,
+      "Path": "RegionIndex",
+      "Value": "1"
+    },
+    {
+      "Object": 30,
+      "Path": "SpawnPartNames[17]",
+      "Value": ""
+    },
+    {
+      "Object": 7,
+      "Path": "DrawOnlyReflectCam",
+      "Value": "100"
+    },
+    {
+      "Object": 19,
+      "Path": "Position",
+      "Value": "2,-101.625,-4"
+    },
+    {
+      "Object": 37,
+      "Path": "EntityID",
+      "Value": "60"
+    },
+    {
+      "Object": 3,
+      "Path": "DispGroups[0]",
+      "Value": "100"
+    },
+    {
+      "Object": 36,
+      "Path": "EventID",
+      "Value": "1"
+    },
+    {
+      "Object": 30,
+      "Path": "SpawnPartIndices[16]",
+      "Value": "5"
+    },
+    {
+      "Object": 22,
+      "Path": "EventID",
+      "Value": "100"
+    },
+    {
+      "Object": 22,
+      "Path": "RegionIndex",
+      "Value": "101"
+    },
+    {
+      "Object": 33,
+      "Path": "PartName",
+      "Value": ""
+    },
+    {
+      "Object": 34,
+      "Path": "ObjActState",
+      "Value": "2"
+    },
+    {
+      "Object": 0,
+      "Path": "EntityID",
+      "Value": "1009"
+    },
+    {
+      "Object": 1,
+      "Path": "EntityID",
+      "Value": "1021"
+    },
+    {
+      "Object": 3,
+      "Path": "EntityID",
+      "Value": "1041"
+    },
+    {
+      "Object": 4,
+      "Path": "EntityID",
+      "Value": "1001"
+    },
+    {
+      "Object": 4,
+      "Path": "ThinkParamID",
+      "Value": "1002"
+    },
+    {
+      "Object": 4,
+      "Path": "NPCParamID",
+      "Value": "-1"
+    },
+    {
+      "Object": 4,
+      "Path": "CharaInitID",
+      "Value": "-1"
+    },
+    {
+      "Object": 7,
+      "Path": "EntityID",
+      "Value": "1011"
+    },
+    {
+      "Object": 8,
+      "Path": "EntityID",
+      "Value": "1010"
+    },
+    {
+      "Object": 9,
+      "Path": "EntityID",
+      "Value": "1040"
+    },
+    {
+      "Object": 10,
+      "Path": "EntityID",
+      "Value": "1035"
+    },
+    {
+      "Object": 12,
+      "Path": "EntityID",
+      "Value": "1024"
+    },
+    {
+      "Object": 14,
+      "Path": "EntityID",
+      "Value": "1031"
+    },
+    {
+      "Object": 14,
+      "Path": "ThinkParamID",
+      "Value": "1002"
+    },
+    {
+      "Object": 14,
+      "Path": "NPCParamID",
+      "Value": "1002"
+    },
+    {
+      "Object": 14,
+      "Path": "CharaInitID",
+      "Value": "1002"
+    },
+    {
+      "Object": 20,
+      "Path": "EntityID",
+      "Value": "1013"
+    },
+    {
+      "Object": 24,
+      "Path": "EntityID",
+      "Value": "1024"
+    },
+    {
+      "Object": 29,
+      "Path": "EntityID",
+      "Value": "1011"
+    },
+    {
+      "Object": 31,
+      "Path": "EntityID",
+      "Value": "1030"
+    },
+    {
+      "Object": 33,
+      "Path": "EntityID",
+      "Value": "1023"
+    },
+    {
+      "Object": 38,
+      "Path": "EntityID",
+      "Value": "1011"
+    },
+    {
+      "Object": 40,
+      "Path": "EntityID",
+      "Value": "1010"
+    },
+    {
+      "Object": 41,
+      "Path": "EntityID",
+      "Value": "1045"
+    },
+    {
+      "Object": 43,
+      "Path": "EntityID",
+      "Value": "1036"
+    },
+    {
+      "Object": 40,
+      "Path": "Name",
+      "Value": "new 0"
+    },
+    {
+      "Object": 9,
+      "Path": "Name",
+      "Value": "new 1"
+    },
+    {
+      "Object": 27,
+      "Path": "Name",
+      "Value": "Objects a"
+    },
+    {
+      "Object": 6,
+      "Path": "Name",
+      "Value": "SpawnPoints a"
+    },
+    {
+      "Object": 23,
+      "Path": "Name",
+      "Value": "MapOffsets a"
+    },
+    {
+      "Object": 44,
+      "Path": "Name",
+      "Value": "Messages a"
+    },
+    {
+      "Object": 37,
+      "Path": null,
+      "Value": null
+    },
+    {
+      "Object": 12,
+      "Path": null,
+      "Value": null
+    },
+    {
+      "Object": 36,
+      "Path": null,
+      "Value": null
+    }
+  ],
+  "Issues": [
+    "3 BrokenReference Error CollisionName refers to \"Collisions b\", but no object of the right type in the map has that name",
+    "5 BrokenReference Error CollisionName refers to \"Collisions b\", but no object of the right type in the map has that name",
+    "13 BrokenReference Error CollisionName refers to \"Collisions b\", but no object of the right type in the map has that name",
+    "15 BrokenReference Error CollisionName refers to \"Collisions b\", but no object of the right type in the map has that name",
+    "17 BrokenReference Error CollisionName refers to \"Collisions b\", but no object of the right type in the map has that name",
+    "24 BrokenReference Error RegionName refers to \"SFX b\", but no object of the right type in the map has that name",
+    "29 DuplicateEntityID Warning Entity ID 1011 is also used by Players b",
+    "38 DuplicateEntityID Warning Entity ID 1011 is also used by Players b",
+    "40 DuplicateEntityID Warning Entity ID 1010 is also used by Collisions a",
+    "4 MissingParamRow Warning ThinkParamID (NpcThinkParam) is 1002, but the param has no row for it",
+    "5 MissingParamRow Warning ThinkParamID (NpcThinkParam) is -100358, but the param has no row for it",
+    "5 MissingParamRow Warning NPCParamID (NpcParam) is 70359, but the param has no row for it",
+    "5 MissingParamRow Warning CharaInitID (CharaInitParam) is 70363, but the param has no row for it",
+    "14 MissingParamRow Warning ThinkParamID (NpcThinkParam) is 1002, but the param has no row for it",
+    "14 MissingParamRow Warning NPCParamID (NpcParam) is 1002, but the param has no row for it",
+    "14 MissingParamRow Warning CharaInitID (CharaInitParam) is 1002, but the param has no row for it",
+    "15 MissingParamRow Warning ThinkParamID (NpcThinkParam) is -100727, but the param has no row for it",
+    "15 MissingParamRow Warning NPCParamID (NpcParam) is 70728, but the param has no row for it",
+    "15 MissingParamRow Warning CharaInitID (CharaInitParam) is 70732, but the param has no row for it"
+  ],
+  "Statuses": {
+    "0": "Modified",
+    "1": "Modified",
+    "2": "Unchanged",
+    "3": "Modified",
+    "4": "Modified",
+    "5": "Unchanged",
+    "6": "Added",
+    "7": "Modified",
+    "8": "Modified",
+    "9": "Added",
+    "10": "Modified",
+    "11": "Unchanged",
+    "13": "Unchanged",
+    "14": "Modified",
+    "15": "Modified",
+    "16": "Unchanged",
+    "17": "Unchanged",
+    "18": "Unchanged",
+    "19": "Modified",
+    "20": "Modified",
+    "21": "Unchanged",
+    "22": "Modified",
+    "23": "Modified",
+    "24": "Modified",
+    "25": "Modified",
+    "26": "Unchanged",
+    "27": "Added",
+    "28": "Modified",
+    "29": "Modified",
+    "30": "Modified",
+    "31": "Modified",
+    "32": "Unchanged",
+    "33": "Modified",
+    "34": "Modified",
+    "35": "Modified",
+    "38": "Added",
+    "39": "Unchanged",
+    "40": "Added",
+    "41": "Modified",
+    "42": "Modified",
+    "43": "Modified",
+    "44": "Added",
+    "45": "Modified"
+  },
+  "Differences": {
+    "0": [
+      "EntityID|1009|-1|True",
+      "FogID|2|0|True"
+    ],
+    "1": [
+      "DispGroups[1]|100|70201|True",
+      "EntityID|1021|-100204|True"
+    ],
+    "3": [
+      "DispGroups[0]|100|70264|True",
+      "EntityID|1041|70268|True",
+      "DrawByReflectCam|60|31|True"
+    ],
+    "4": [
+      "ThinkParamID|1002|-1|True",
+      "TalkID|1|-1|True",
+      "EntityID|1001|-1|True"
+    ],
+    "7": [
+      "EntityID|1011|-100407|True",
+      "DrawOnlyReflectCam|100|45|True"
+    ],
+    "8": [
+      "EntityID|1010|-1|True"
+    ],
+    "10": [
+      "EntityID|1035|-1|True"
+    ],
+    "14": [
+      "ThinkParamID|1002|-1|True",
+      "NPCParamID|1002|-1|True",
+      "CharaInitID|1002|-1|True",
+      "EntityID|1031|-1|True"
+    ],
+    "15": [
+      "SibPath|\"Treasures a\"|\"text 697\"|True"
+    ],
+    "19": [
+      "Position|2, -101.625, -4|160.5, -160, 160.75|True"
+    ],
+    "20": [
+      "EntityID|1013|-1|True"
+    ],
+    "22": [
+      "EventID|100|-1|True"
+    ],
+    "23": [
+      "EventID|-100017|-1|True",
+      "PartName|\"ConnectCollisions b\"|null|True",
+      "RegionName|\"Regions b\"|null|True",
+      "EntityID|70018|-1|True"
+    ],
+    "24": [
+      "EffectID|100|0|True",
+      "RegionName|\"SFX b\"|null|True",
+      "EntityID|1024|-1|True"
+    ],
+    "25": [
+      "EffectID|5|70026|True"
+    ],
+    "28": [
+      "TreasurePartName|\"\"|null|True"
+    ],
+    "29": [
+      "TreasurePartName|\"Objects b\"|\"ConnectCollisions b\"|True",
+      "EntityID|1011|-100065|True"
+    ],
+    "30": [
+      "SpawnPartNames[17]|\"\"|null|True"
+    ],
+    "31": [
+      "EntityID|1030|70084|True"
+    ],
+    "33": [
+      "MessageID|0|100|True",
+      "PartName|\"\"|\"ConnectCollisions b\"|True",
+      "EntityID|1023|-100099|True"
+    ],
+    "34": [
+      "ObjActState|2|0|True"
+    ],
+    "35": [
+      "ObjActState|1|241|True"
+    ],
+    "41": [
+      "EntityID|1045|70130|True"
+    ],
+    "42": [
+      "UnkT04|95.875|0|True",
+      "EntityID|1|-1|True"
+    ],
+    "43": [
+      "EntityID|1036|70140|True"
+    ],
+    "45": [
+      "HostEntityID|2|70154|True"
+    ]
+  },
+  "Removed": [
+    "Player Players a",
+    "Collision Collisions b",
+    "DummyObject DummyObjects a",
+    "Sound Sounds b",
+    "Wind Wind b",
+    "SpawnPoint SpawnPoints a",
+    "SpawnPoint SpawnPoints b",
+    "Navmesh Navmeshes a",
+    "PseudoMultiplayer PseudoMultiplayers a"
+  ],
+  "Searches": [
+    {
+      "Text": "a",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        14,
+        16,
+        18,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        41,
+        42,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "a",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "part",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "part",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "name: EVENT",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "name: EVENT",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "part + 1",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "part + 1",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "part ; 1 | region",
+      "Exact": false,
+      "Found": [
+        18,
+        19
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "part ; 1 | region",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "!part",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "!part",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "! part",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "! part",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "!",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "!",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "nothing",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "nothing",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": " | ",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": " | ",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "+",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "+",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "1 + !2 + !3",
+      "Exact": false,
+      "Found": [
+        9
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "1 + !2 + !3",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "type:part",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "type:part",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "type:Enemy",
+      "Exact": false,
+      "Found": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "type:Enemy",
+      "Exact": true,
+      "Found": [
+        4,
+        5
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "type: enemy",
+      "Exact": false,
+      "Found": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "type: enemy",
+      "Exact": true,
+      "Found": [
+        4,
+        5
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "type:",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "type:",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "TYPE:MapPiece | type:region",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        18,
+        19
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "TYPE:MapPiece | type:region",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        18,
+        19
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "!type:part + !type:event",
+      "Exact": false,
+      "Found": [
+        18,
+        19
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "!type:part + !type:event",
+      "Exact": true,
+      "Found": [
+        18,
+        19
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "modified",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8,
+        10,
+        14,
+        15,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        41,
+        42,
+        43,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "modified",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8,
+        10,
+        14,
+        15,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        41,
+        42,
+        43,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "added",
+      "Exact": false,
+      "Found": [
+        6,
+        9,
+        27,
+        38,
+        40,
+        44
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "added",
+      "Exact": true,
+      "Found": [
+        6,
+        9,
+        27,
+        38,
+        40,
+        44
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "!modified + type:part",
+      "Exact": false,
+      "Found": [
+        2,
+        5,
+        6,
+        9,
+        11,
+        13,
+        16,
+        17
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "!modified + type:part",
+      "Exact": true,
+      "Found": [
+        2,
+        5,
+        6,
+        9,
+        11,
+        13,
+        16,
+        17
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "Modified | Added",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        15,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        38,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "Modified | Added",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        15,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        38,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EntityID > 0",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        13,
+        14,
+        19,
+        20,
+        23,
+        24,
+        27,
+        29,
+        31,
+        33,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EntityID > 0",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        13,
+        14,
+        19,
+        20,
+        23,
+        24,
+        27,
+        29,
+        31,
+        33,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:entityid>=1000 + prop:EntityID<2000",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        14,
+        20,
+        24,
+        29,
+        31,
+        33,
+        38,
+        40,
+        41,
+        43
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:entityid>=1000 + prop:EntityID<2000",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        14,
+        20,
+        24,
+        29,
+        31,
+        33,
+        38,
+        40,
+        41,
+        43
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EntityID = 1000",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EntityID = 1000",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EntityID != 1000",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EntityID != 1000",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EntityID=1000.0",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EntityID=1000.0",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop: EntityID <= 0",
+      "Exact": false,
+      "Found": [
+        2,
+        5,
+        6,
+        11,
+        15,
+        16,
+        17,
+        18,
+        21,
+        22,
+        25,
+        26,
+        28,
+        30,
+        32,
+        34,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop: EntityID <= 0",
+      "Exact": true,
+      "Found": [
+        2,
+        5,
+        6,
+        11,
+        15,
+        16,
+        17,
+        18,
+        21,
+        22,
+        25,
+        26,
+        28,
+        30,
+        32,
+        34,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "!prop:EntityID > 0",
+      "Exact": false,
+      "Found": [
+        2,
+        5,
+        6,
+        11,
+        15,
+        16,
+        17,
+        18,
+        21,
+        22,
+        25,
+        26,
+        28,
+        30,
+        32,
+        34,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "!prop:EntityID > 0",
+      "Exact": true,
+      "Found": [
+        2,
+        5,
+        6,
+        11,
+        15,
+        16,
+        17,
+        18,
+        21,
+        22,
+        25,
+        26,
+        28,
+        30,
+        32,
+        34,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EntityGroupIDs[1] > 0",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs[1] > 0",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs = 0",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs = 0",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs != 0",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs != 0",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs[x] = 0",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs[x] = 0",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs[99] = 0",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs[99] = 0",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs[-2] = 0",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityGroupIDs[-2] = 0",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityGroupIDs\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityData.EntityID > 0",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityData.EntityID\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityData.EntityID > 0",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityData.EntityID\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityData.Nothing > 0",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityData.Nothing\"."
+      ]
+    },
+    {
+      "Text": "prop:EntityData.Nothing > 0",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"EntityData.Nothing\"."
+      ]
+    },
+    {
+      "Text": "prop:Name = part 1",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Name = part 1",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:ModelName != m000000",
+      "Exact": false,
+      "Found": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:ModelName != m000000",
+      "Exact": true,
+      "Found": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Position > 0,0,0",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Position > 0,0,0",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Position < 1,5",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Position < 1,5",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Position >= 0 , 0 , 0",
+      "Exact": false,
+      "Found": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        14,
+        16,
+        18,
+        38
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Position >= 0 , 0 , 0",
+      "Exact": true,
+      "Found": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        14,
+        16,
+        18,
+        38
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Scale = 1",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Scale = 1",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Variation > 1,5",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"Variation\"."
+      ]
+    },
+    {
+      "Text": "prop:Variation > 1,5",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"Variation\"."
+      ]
+    },
+    {
+      "Text": "prop:InstanceID < x",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"InstanceID\".",
+        "\"x\" isn't a number, so < can't compare with it."
+      ]
+    },
+    {
+      "Text": "prop:InstanceID < x",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"InstanceID\".",
+        "\"x\" isn't a number, so < can't compare with it."
+      ]
+    },
+    {
+      "Text": "prop:InstanceID >",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "\"prop:InstanceID >\" isn't a complete property command."
+      ]
+    },
+    {
+      "Text": "prop:InstanceID >",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "\"prop:InstanceID >\" isn't a complete property command."
+      ]
+    },
+    {
+      "Text": "prop:InstanceID",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "\"prop:InstanceID\" isn't a complete property command."
+      ]
+    },
+    {
+      "Text": "prop:InstanceID",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "\"prop:InstanceID\" isn't a complete property command."
+      ]
+    },
+    {
+      "Text": "prop:=1",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "\"prop:=1\" isn't a complete property command."
+      ]
+    },
+    {
+      "Text": "prop:=1",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "\"prop:=1\" isn't a complete property command."
+      ]
+    },
+    {
+      "Text": "prop:Nothing = 1",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"Nothing\"."
+      ]
+    },
+    {
+      "Text": "prop:Nothing = 1",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"Nothing\"."
+      ]
+    },
+    {
+      "Text": "prop:IsShadowOnly = 1",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:IsShadowOnly = 1",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:IsShadowOnly = true",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:IsShadowOnly = true",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:IsShadowOnly != False",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:IsShadowOnly != False",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:MapStudioLayer = 4294967295",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"MapStudioLayer\"."
+      ]
+    },
+    {
+      "Text": "prop:MapStudioLayer = 4294967295",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"MapStudioLayer\"."
+      ]
+    },
+    {
+      "Text": "prop:DrawGroups != 0",
+      "Exact": false,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:DrawGroups != 0",
+      "Exact": true,
+      "Found": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EventID >= -1",
+      "Exact": false,
+      "Found": [
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        38,
+        40,
+        42,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EventID >= -1",
+      "Exact": true,
+      "Found": [
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        38,
+        40,
+        42,
+        44,
+        45
+      ],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EventID>==1",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "\"=1\" isn't a number, so >= can't compare with it."
+      ]
+    },
+    {
+      "Text": "prop:EventID>==1",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "\"=1\" isn't a number, so >= can't compare with it."
+      ]
+    },
+    {
+      "Text": "prop:EntityID = one",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:EntityID = one",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:RegionID < 1e3",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"RegionID\"."
+      ]
+    },
+    {
+      "Text": "prop:RegionID < 1e3",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"RegionID\"."
+      ]
+    },
+    {
+      "Text": "prop:Shape = Box",
+      "Exact": false,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Shape = Box",
+      "Exact": true,
+      "Found": [],
+      "Problems": []
+    },
+    {
+      "Text": "prop:Unk08 = NaN",
+      "Exact": false,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"Unk08\"."
+      ]
+    },
+    {
+      "Text": "prop:Unk08 = NaN",
+      "Exact": true,
+      "Found": [],
+      "Problems": [
+        "No object in this map has a property named \"Unk08\"."
+      ]
+    }
+  ]
+}

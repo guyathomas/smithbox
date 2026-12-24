@@ -87,7 +87,12 @@ impl Appearance {
 /// The keys of a part that `ScenarioPlacementParam` has in a row (`placeScenarioId`, `conditionScenarioId`,
 /// `conditionScenarioStage`). `None` unless it has all three, as the game then ignores them.
 pub fn scenario_keys(part: &dyn Object) -> Option<[i32; 3]> {
-    let [first, second, step] = SCENARIO_KEYS.map(|path| number(part, path).filter(|key| *key != -1));
+    stored_scenario_keys(part).filter(|keys| !keys.contains(&-1))
+}
+
+/// The same with -1 for those that aren't set. `None` when parts of this kind have no such keys.
+pub fn stored_scenario_keys(part: &dyn Object) -> Option<[i32; 3]> {
+    let [first, second, step] = SCENARIO_KEYS.map(|path| number(part, path));
     Some([first?, second?, step?])
 }
 

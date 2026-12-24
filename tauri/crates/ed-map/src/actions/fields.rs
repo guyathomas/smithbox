@@ -297,6 +297,11 @@ fn property(object: &dyn Object, path: &FieldPath) -> Option<FieldDesc> {
     found
 }
 
+/// Whether a field can have another value.
+pub(crate) fn can_set(object: &dyn Object, path: &FieldPath) -> bool {
+    property(object, path).is_some_and(|field| !is_locked(&field, path))
+}
+
 /// Only the whole field is locked, not what is in it.
 fn is_locked(field: &FieldDesc, path: &FieldPath) -> bool {
     field.access != Access::ReadWrite && matches!(path.steps().last(), Some(Step::Field(_)))
