@@ -1,0 +1,81 @@
+@0 0f517b 59cb82 5173db ad08f7
+C[AMSN][VA_Frame]@0 9afd43 0d88b2 64bed6 aa3402
+C[Sky]@0 d077c7 92f2fb a8dabc e2eff7
+C[va_frame]@0 8ebb0f cae845 abe059 b35933
+C[xVA_Frame]@0 193298 25ea61 16c0ef 9a78af
+DS_1Phn_ColDif@0 65be42 52e7f2 80d187 6d2ab5
+DS_Phn_Col@0 1347ca 120930 706143 c585e3
+DS_Phn_ColDifSpcBmp@0 67f5a7 6b5b2f 0d2bde 63369b
+DS_Phn_Colored@0 912bdc 9b10e9 103ab3 09f3ec
+DS_Phn_Colé@0 63db7e 963e93 eba842 e7ec89
+FRPG_Foliage_ColDif@0 49814b df018e 4dff53 b981ed
+FRPG_Ghost_Dif@0 f544c3 dff91e 275c9d 172af8
+FRPG_Phn_FaceEye@0 f3d59a d909b2 034861 4c436e eced19 4d92c8 4ad3f8 18f79b 8545e7 0f517b f5b94f 68069c fdee41 4aa616 89e344 2073c9 5ea092 c28a3a beb5de 565252 3432dc abedde b2c862 e7a26d 57a74c eed3d7 6066b7 5fb1c7 d0ce7a 10921e 4335e0 382885 f79c38 9513cd e970c1 ab2512 128b1a efa2f0 1c6ed2 4f2606
+FRPG__ColDif@0 f2de94 3935c5 a8dabc a033e5
+Fujir_Test_OpacityBlend@0 fdb31a f30c7e f253e1 86e810
+GXFlver_Col@0 199872 5a4807 754a3d 4b1282
+GXFlver_ColDifSpcBumpIbl_Bloody_Df@0 6ae371 222379 de3b8a 2d96b1
+GXFlver_ColDifSpcMulMask@0 d0fd92 b47214 22bba7 a272d1
+GXFlver_ColDif_Df_Cloth@0 e6ebd1 040392 bc9abe 0f517b
+GXFlver_ColDif_Dfx@0 f99335 c5644e 0134c5 3be4bb
+GXFlver_ColDif_Dfx_Df@0 7eb3a6 b5d01b ba4034 802e1d
+GXFlver_ColDif_DirtMask@0 dd14a9 55315f f834e3 b1b220
+GXFlver_FgFaceIbl@0 0f517b 3841e9 e5e0bd 6e41ef
+GXFlver_Water_Normal@0 4b2778 55a659 dc4d1d 4673ca
+M[AMSN][Mb2]@0 c665b3 4a43ec d8a172 a8dabc
+M[AMSN][Mb3][Ov_N]@0 4262ea 101142 536180 740c63
+M[Atmosphere]_x@0 e4112f 0f517b b1945b b57538
+M[BurningSky]@0 8afda1 73b501 c39ca6 0f517b
+M[Clouds]_01@0 e978db 527197 b281d4 0c5970
+M[CrystalLiquid]@0 e78bfe bdceac 2ef312 db7cb0
+M[CutScene][Water]@0 0f517b 702427 4f2f03 6a2b4e
+M[Cutscene][Lake]@0 1c9e53 90a93a 1701eb 579b49
+M[DistantClouds]@0 c796e0 0f517b 427faf 85c610
+M[Flame]@0 2288ff f6b54f 9fbaed 0f517b
+M[Flow]_PoisonWater@0 f03802 059e0e 980feb eeb532
+M[Flow]_WaterFall@0 34c09f cebe8d 6e2fc6 d82b20
+M[Flow]_Water_Foam@0 6f7f3d 16c2a4 0cf83f 3bfc91
+M[Interaction]_Tessellation_PoisonWater@0 900c31 5f41e3 07c3e2 bdd895
+M[Interaction]_Water@0 18d62a 0755a2 85cdab 15b60d
+M[Lake]@0 c25a5e 3aa565 5e265f 7776a1
+M[LandScape]_CloudFog@0 c81f1f 2f76ec 68b7e7 d0e957
+M[LandScape]_Fog@0 adb10a 4556d8 94da64 71f66e
+M[LandScape]_GroundFog@0 993297 368107 0d88b2 8f84d2
+M[Mb1]@0 d35b4d 0e4106 08c382 d13f0b
+M[Mb2x][Mb4]@0 112641 cb00f3 14998c 6f363b
+M[Mb5@0 435279 ad0ce6 152d52 c87cdd
+M[Mb9]@0 48321a 44d6a6 598ca3 0d88b2
+M[Oil_Liquid]@0 c5c146 377c12 9a1932 f38b8c
+M[PlacidLake]@0 020036 276145 11e35b f48654
+M[Sea2]@0 0d88b2 b7f8e8 130d02 d06834
+M[Sea]@0 61704c f0ada3 66957c 8fcff9
+M[Sea_of_Clouds]@0 842f08 8d759b 0d88b2 2a18c1
+M[SkyWater]@0 5c6b43 ac2f8b 0f517b da57fb
+M[Sky]@0 a6c8bc 1c1458 94304a 46d6ac
+M[Swamp2]@0 e153b0 326558 b03101 f6e959
+M[Swamp]_a@0 5f412c 11901d eaf4cd b1b45d
+M[WaterFall]@0 e6ba68 4e6c5e 97161f d4ac00
+M[WaterFall_Foam]@0 cefbf0 bf5544 d471f7 a1b3c8
+M[Water][Mb2]@0 a8dabc 8a3583 233de2 20143a
+M[[Mb2]]@0 7b69bd 2fbe3d 40f385 301541
+M[][A]@0 0279ee 73045c 26f73f df85d4
+M[m11_05_WorldTree][Flame]@0 b58769 803720 5f1ee6 26abe7
+M[m11_05_WorldTree][Sky]@0 3d3c37 a9d6c6 f9d34c b32ec5
+M[mb2]@0 7066a7 439c6d 64d87c 85bcde
+Ps_FaceGen[DS][M]@0 305644 15971c 7dfb28 2fe983 156a32 f5a074 d64844 0ed149 50d85a 32fd99 0875d9 5bec34 6af2b1 097035 20135c bd0193 4a95bf 354c89 1af6cc 252c70 bd5cab dd7396 4dfbd2 a9f16e 5bb1d0 f9578b 397974 8164ac b7d2c1 21e6d6 0f517b 809916 b26b53 d52a5b d6bc0a 93d232 53d3ce 758b30 dd2c93 405a41
+Ps_Hair[DSB]@0 5194e2 2fe9e8 8b19bb 6a024f b175e4 1bcd20 f25ccc 4f1a27 abdb63 b706d5 0071da 8268fc 1d16a3 6baf76 0d809b a7e3fd c823e5 77af56 4a9af4 65e09b 86128b 95f317 fb59dd b35701 0ce416 ab015f 291a51 0f517b cfd357 1fb826 6cab9c 1dabcd ecb7dd 04a298 059ccd 0f517b 1c1009 dc3a04 b56349 9a8bca
+Ps_Hair[DSB]_Alp@0 c86005 0d73ca f4a383 ef983c 9ccbeb 93725d cdae24 b00449 7ed533 84956b 13530e aad159 c29df9 f04ac5 e1dcf0 d2b8b2 b89ffd 7530eb 00191b 87e5a1 577100 f7d560 68d767 0f517b 5a6f23 b9699e 5a7673 6b26a5 a3d776 6c7423 cd2720 46352e a8dabc 1beed8 a7723f 5726aa fc93fb ff0cea a0d136 21afd9
+Ps_Hair[DSB]_Edge@0 9ebd9c 9d90a7 b0e887 b28bfd 0fec8f 0d88b2 357111 acce55 76b93d 1be348 ce0a5b a55f89 d91016 ad7c20 cbfa38 60d4d0 8905a2 a21a44 ca1835 bb7129 37a14f 3c632b 91c012 3a8823 f01dd3 eef541 7437cf 29ebdb bd6777 1b6adc 5c497e 52044b b222bd 1c621e d5ec37 1653ab 7f3927 35c09f e55f9c 4b8c09
+Ps_Hair[DS]@0 45855e 028d41 5e5ce4 816d2f d98f75 767ace 0c19e2 42829d 014b6a 101c14 50c6cc ad36d0 ddaf1e befa78 adc395 3cb47a 3b84ea 42ca9e 3b2919 f5c0a6 32841c f271c6 a00796 1ce7b4 8e9bcc 8b151d b94f64 d63d77 521b23 0f517b 0546be 87bb2b 7f8ef7 129d5b 58e39c c439e1 dc0b53 baf466 b51b82 405a41
+Ps_Hair[DS]_Alp@0 a2368f e9abca 8f413c b562f1 80d7c4 5f3fd6 85dfd6 1429f9 ea8403 f47d54 be14c3 d9c08f 3d371b 448830 d92689 e547b5 3a059d 84c3d0 316d91 ef254e bf33ed 80d6c9 8db4ec ac5b0e 164d52 e46bcf 0d88b2 932915 35c844 108801 0dc656 2cfab9 9c0ba7 a8dabc 197d66 074ee0 60a87f 5ab026 eea2fc a8dabc
+Ps_Hair[DS]_Edge@0 2b182f 0d88b2 e0f108 d2eb98 7ca68b 6baa37 ef9be6 12e495 fbe79a 4103f8 303be0 124812 0e6925 69ac62 e7fe5d b6ee97 b92940 9ca555 413b90 3aad49 06d319 7717a3 eaaeca 3811fe ece1c8 2a90fa 688d59 e6c9ec 6f8b55 f57d01 28a225 1a8562 179d7b 9abc7c e3147b cd7e0a d03e58 02805b 514540 de8488
+Ps_Hair[D]@0 ff07fd 3f1345 d6c01b e13c83 92d735 e9ace3 ffe654 29f6f2 c9f6af 6e725a 4e944f 15f118 5c86ab 499a8f ec6fc6 f5b848 3a99a4 337e26 f748a9 0f1416 1d0e0e 5ce1a9 5487b7 00a7cc 2289ee 0f517b c208db 107906 b172e4 fe3306 54d7f3 640b73 c08b38 8ef9cf d284fe b4cd0f f32f3b 3bf711 04feed ee1b39
+Ps_Hair[D]_Alp@0 035b4f 9d1844 012075 6e6378 d74b4b 3bd9b3 d22a3c fc3604 8f9272 0f517b 807d28 0b1335 17e44d a855f8 1fd653 1507fe 0f517b d21c6c b7bf47 f9c40c 5b33a2 913327 0b25a6 5bb87e d0f1c9 0e9000 bb08b1 66ce52 6203f6 73a31c a3df9d 71a804 d39a3d 0f517b 427181 0d88b2 e91a0c 3eb57b d0c0f7 813098
+Ps_Hair[D]_Edge@0 b7c2fb e66c4d 91e7f2 c303f9 cdf4a9 abafeb cb34b8 3a7e62 a4707e b7d93d 5bf734 0d88b2 3a638d c37f41 00b648 e441c6 8d7b11 bb3499 8c80e8 a35e06 cb64df db9005 e1d594 a8dabc bb5e94 0e1dc5 b5632d 4971fc 58094a 47ac59 9b53f8 3a1428 127f04 0f517b bd737d 8f4a69 f2d8ce a4fb78 223163 e6221e
+SAT_Equip@0 4897b8 c29045 4dd394 5d566f
+SAT_MultiBlend2_A_Equip@0 b8a212 be1d4a 96f088 8585be
+XFRPG_Foliage_ColDif@0 6a27f2 78a7a7 3409fb 614515
+XGXFlver_MulMask@0 ba0814 1ef10a c7147f 0f517b
+m[Sky]@0 f7865c 41c09c bd3416 f78226
+name with spaces@0 33f636 f21bde a87410 7ab18d
+name.with.dots@0 234925 0f517b 356166 400586

@@ -16,6 +16,7 @@ are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works i
 | renderer-scene-pipeline | Written, compared with the C#, not read by anyone else yet | `src/scene_pipeline`, with a report in [renderer-scene-pipeline.md](../formats/renderer-scene-pipeline.md) |
 | renderer-shaders-basic | Written, compared with the C# picture by picture, not read by anyone else yet | `src/basic_shaders`, with a report in [renderer-shaders-basic.md](../formats/renderer-shaders-basic.md) |
 | renderer-flver-geometry | Written, compared with the C# byte by byte, not read by anyone else yet | `src/flver_geometry`, with a report in [renderer-flver-geometry.md](../formats/renderer-flver-geometry.md) |
+| renderer-flver-materials | Written, compared with the C#, not read by anyone else yet | `src/flver_materials` and `src/flver_model.rs`, with a report in [renderer-flver-materials.md](../formats/renderer-flver-materials.md) |
 
 Nothing in the program shows a 3D view yet.
 
@@ -32,7 +33,7 @@ Nothing in the program shows a 3D view yet.
    "Fast enough" answers the first. "Many textures in one draw" must say right. If not, the card reads the wrong
    texture out of the table, and `TexturePools.wgsl` has to change before any material is written. Compare also how dragging feels in
    both programs, at a display scale of 100% and at another.
-2. **renderer-flver-materials**, which gives the `MeshNeeds` of renderer-flver-geometry, and renderer-lighting, then the rest of §9.
+2. **renderer-lighting** and **renderer-shaders-flver-base**, whose shaders read the records of renderer-flver-materials, then the rest of §9.
 
 ## Never tried
 
@@ -87,4 +88,4 @@ Nothing in the program shows a 3D view yet.
 - When the tables are full, a texture keeps the default one and nothing tells the user. Whoever loads should.
 - Each package was taken apart by two to four agents that hadn't written it, and that found 36, 32 and 16 faults, some of them grave.
   renderer-scene-core and renderer-resources had one other reader each, and renderer-scene-pipeline,
-  renderer-shaders-basic and renderer-flver-geometry none.
+  renderer-shaders-basic, renderer-flver-geometry and renderer-flver-materials none.

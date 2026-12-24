@@ -2,6 +2,8 @@
 
 pub mod basic_shaders;
 pub mod flver_geometry;
+pub mod flver_materials;
+pub mod flver_model;
 pub mod gpu_core;
 pub mod presenter;
 pub mod resources;

@@ -404,7 +404,7 @@ fn role_of(kind: &str, property: &str, slot: i64) -> Option<&'static str> {
     })
 }
 
-fn mtd_value(value: matbin::ParamValue) -> mtd::ParamValue {
+pub fn mtd_value(value: matbin::ParamValue) -> mtd::ParamValue {
     use matbin::ParamValue as From;
     use mtd::ParamValue as To;
     match value {
@@ -420,14 +420,15 @@ fn mtd_value(value: matbin::ParamValue) -> mtd::ParamValue {
     }
 }
 
-struct SplitMix(u64);
+/// SplitMix64, as the generator has it.
+pub struct SplitMix(u64);
 
 impl SplitMix {
-    fn new(seed: &str) -> Self {
+    pub fn new(seed: &str) -> Self {
         Self(fnv(seed))
     }
 
-    fn below(&mut self, count: usize) -> usize {
+    pub fn below(&mut self, count: usize) -> usize {
         self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
         let mut z = self.0;
         z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
