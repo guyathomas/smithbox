@@ -35,10 +35,12 @@ mod random;
 mod relocate;
 mod rename;
 mod replicate;
+pub(crate) mod rows;
 mod step;
 mod texts;
 mod transforms;
 
+pub(crate) use add::add_rows;
 pub use add::{add, classes, create, new_object, Added};
 pub use atlas_commands::{AddAtlasEntry, AtlasFile, AtlasRegion, OfAtlas, OfPart};
 pub use change_kind::change_class;

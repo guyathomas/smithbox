@@ -5,7 +5,7 @@ use sb_settings::settings::RandomiseRotationDirection as Axis;
 use sb_settings::Settings;
 
 use super::loose::Loose;
-use crate::entities::{own_transform, transform_values, turned_by, Transform};
+use crate::entities::Transform;
 
 /// Turns each copy by a random angle (`MapEditorActionHelper.RandomiseRotation`).
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -33,10 +33,7 @@ impl RandomTurn {
             Axis::Z => Vector3::new(0.0, 0.0, angle),
             _ => return Ok(()),
         };
-        if let Some((path, value)) = turned_by(object.get(), turn) {
-            path.set(object.get_mut()?, value)?;
-        }
-        Ok(())
+        object.turn(turn)
     }
 }
 
@@ -119,11 +116,8 @@ impl Scramble {
 
     /// Does nothing to what has no place.
     pub(super) fn apply_to(&self, object: &mut Loose, random: &mut dyn RandomSource) -> Result<()> {
-        let to = self.apply(&own_transform(object.get()), random);
-        for (path, value) in transform_values(object.get(), &to, true) {
-            path.set(object.get_mut()?, value)?;
-        }
-        Ok(())
+        let to = self.apply(&object.transform(), random);
+        object.set_transform(&to, true)
     }
 }
 

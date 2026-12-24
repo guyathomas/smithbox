@@ -1517,8 +1517,7 @@ fn objects_that_cannot_be_made_are_refused() {
 fn copied_objects_are_put_into_another_map() {
     let (mut world, [_, route, third]) = world_with_routes();
     let enemy = world.id("second");
-    let session = world.project.parts.get::<MapSession>().unwrap();
-    let copied = copy_objects(session, &[enemy, route, third]).unwrap();
+    let copied = copy_objects(&world.project, &[enemy, route, third]).unwrap();
     // They needn't be there any more
     let step = delete(&world.project, &[enemy, route, third], true).unwrap().unwrap();
     world.run(step);
@@ -1538,7 +1537,7 @@ fn copied_objects_are_put_into_another_map() {
             "Part|Enemy|second_0001|WalkRouteName=route_0001",
         ]
     );
-    let nothing = copy_objects(world.session(), &[]).unwrap();
+    let nothing = copy_objects(&world.project, &[]).unwrap();
     assert!(paste(&world.project, &nothing, world.maps[1]).unwrap().is_none());
 }
 

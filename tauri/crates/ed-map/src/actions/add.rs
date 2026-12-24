@@ -10,6 +10,7 @@ use super::ids::{IdOptions, UsedIds};
 use super::loose::Loose;
 use super::names::{PartNumbers, UsedNames};
 use super::places::{home_for, Place, Placing};
+use super::rows::{name_start, next_id, used_ids, Insertions, LooseRows, RowPlace};
 use super::step::{Change, MapStep, Placement};
 use super::texts;
 use crate::session::{EntityData, EntityKind, MapSession, NewEntity, OpenMap};
@@ -46,11 +47,11 @@ pub fn add(
             None => home_for(project, map, object.kind, None)?,
         };
         if let (Some(used), EntityData::Entry(_)) = (&mut used, &object.data) {
-            let mut data = Loose::copy_of(&object.data)?;
+            let mut data = Loose::copy_of(project, &object.data)?;
             ids.apply(&mut data, used)?;
-            object.data = data.into_data();
+            object.data = data.into_data()?;
         }
-        names.push(name_of(&object.data));
+        names.push(name_of(project, &object.data));
         added.push(add_tree(project, &mut placing, object, parent));
     }
     let names: Vec<_> = names.iter().map(String::as_str).collect();
@@ -74,10 +75,10 @@ fn add_tree(project: &Project, placing: &mut Placing, object: NewEntity, parent:
     id
 }
 
-fn name_of(data: &EntityData) -> String {
+fn name_of(project: &Project, data: &EntityData) -> String {
     match data {
         EntityData::File(name) => name.clone(),
-        data => Loose::copy_of(data).map(|data| data.name()).unwrap_or_default(),
+        data => Loose::copy_of(project, data).map(|data| data.name()).unwrap_or_default(),
     }
 }
 
@@ -121,7 +122,7 @@ pub fn create(
     at: Option<Vector3>,
 ) -> Result<Option<Added>> {
     let open = project.parts.get::<MapSession>()?.map(map)?;
-    let mut data = Loose::copy_of(&object.data)?;
+    let mut data = Loose::copy_of(project, &object.data)?;
     for (path, value) in values {
         path.set(data.get_mut()?, value)?;
     }
@@ -146,11 +147,39 @@ pub fn create(
         }
     };
     data.set_name(name)?;
-    let object = NewEntity { data: data.into_data(), ..object };
+    let object = NewEntity { data: data.into_data()?, ..object };
     // The part's number is free and in its name, so the settings for prefabs don't count here
     let added = add(project, map, vec![object], parent, &IdOptions::default())?;
     Ok(added.map(|Added { step, objects }| {
         let placed = at.and_then(|point| Some(Placement::At { object: *objects.first()?, point }));
         Added { step: placed.into_iter().fold(step, MapStep::placing), objects }
     }))
+}
+
+/// Adds an object of Dark Souls II with new rows in the params of the map.
+pub(crate) fn add_rows(project: &Project, map: DocId, kind: EntityKind, at: Option<Vector3>) -> Result<Added> {
+    let map = project.parts.get::<MapSession>()?.map(map)?;
+    let id = next_id(&used_ids(project, map, kind));
+    let mut rows = LooseRows::new(project, map, kind, id)?;
+    if kind == EntityKind::DS2EventLocation {
+        // One without a size can't be seen or picked
+        rows.set_scale(Vector3::ONE)?;
+    }
+    let (data, new) = rows.into_rows(project, map.name())?;
+    let name = format!("{}{id}", name_start(kind));
+    let mut insertions = Insertions::default();
+    new.into_iter().for_each(|row| insertions.add(row, RowPlace::End));
+
+    let object = project.new_id();
+    let mut placing = Placing::new(map);
+    placing.add(object, kind, data, Place::End, (home_for(project, map, kind, None)?, Place::End));
+    let insert = Change::Insert { map: map.id(), objects: placing.finish(&HashSet::new()) };
+    let words = project.shared.get::<Localization>();
+    let name = words.format("MAP_History_Add", &[&texts::name_loose(project, &[&name])]);
+    let step = MapStep::new(map.view(), insertions.finish().chain([insert]).collect(), name);
+    let step = step.ok_or_else(|| AppError::internal("A new object has no changes"))?;
+    let has_place = matches!(kind, EntityKind::DS2Generator | EntityKind::DS2EventLocation);
+    let placed = at.filter(|_| has_place).map(|point| Placement::At { object, point });
+    let step = placed.into_iter().fold(step.selecting(vec![object], Vec::new()), MapStep::placing);
+    Ok(Added { step, objects: vec![object] })
 }

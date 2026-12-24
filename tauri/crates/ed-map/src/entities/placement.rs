@@ -210,29 +210,10 @@ impl<'a> Places<'a> {
     }
 
     fn row_transform(&self, kind: EntityKind, row: u32, location: Option<u32>) -> Transform {
-        let read = |column: &str| match rows::value(self.params?, row, location, column)? {
+        rows::transform(kind, |column| match rows::value(self.params?, row, location, column)? {
             sb_params::Value::F32(value) => Some(value),
             _ => None,
-        };
-        let vector = |names: [&str; 3], default: f32| {
-            let [x, y, z] = names.map(|name| read(name).unwrap_or(default));
-            Vector3::new(x, y, z)
-        };
-        let angles = rows::ROTATION.map(read);
-        let rotation = match angles {
-            [None, None, None] => Quaternion::IDENTITY,
-            [None, Some(y), _] => transform::from_euler(Vector3::new(0.0, to_radians(y), 0.0)),
-            [x, y, z] => {
-                let turned = y.map_or(0.0, |y| y + rows::TURN);
-                let angles = [x.unwrap_or(0.0), turned, z.unwrap_or(0.0)].map(to_radians);
-                transform::from_euler(Vector3::new(angles[0], angles[1], angles[2]))
-            }
-        };
-        let scale = match kind {
-            EntityKind::DS2EventLocation => vector(rows::SCALE, 1.0),
-            _ => Vector3::ONE,
-        };
-        Transform { position: vector(rows::POSITION, 0.0), rotation, scale }
+        })
     }
 
     /// The parents of an object, from the nearest on.

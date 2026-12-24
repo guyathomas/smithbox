@@ -19,7 +19,7 @@ use sb_project::project_model::{
 use sb_project::vfs::{FileSystem, Text, VfsPath};
 use sb_settings::{Localization, Settings};
 
-use super::files::{has_extension, stem, AnyBinder, Kind, ParamFile, Role, DES_GAME, DS3_LOOSE};
+use super::files::{has_extension, stem, AnyBinder, Kind, MapParam, ParamFile, Role, DES_GAME, DS3_LOOSE};
 use super::{names, text_of, Against, ParamBanks, ParamDoc};
 use crate::ac_assembly;
 use crate::assets::source::in_parallel;
@@ -125,6 +125,58 @@ fn param_files(project: &Project) -> Result<Vec<PendingFile>> {
         }
     }
     Ok(jobs)
+}
+
+/// Files of single params, which another editor writes together with its own.
+pub struct ParamFiles {
+    pub docs: Vec<DocId>,
+    pub paths: Vec<VfsPath>,
+    save: Save,
+    params: Vec<Doc>,
+}
+
+impl ParamFiles {
+    pub fn write(self, files: &SaveFiles) -> Result<()> {
+        self.save.begin(files, &self.params)?;
+        self.paths.iter().zip(&self.params).try_for_each(|(path, doc)| self.save.write_param(files, path, doc))
+    }
+}
+
+/// Dark Souls II: the params of a map with what is placed in it, to save them with the map (`WriteDS2Generators`). Each has
+/// a file of its own, which wins over the regulation in the game. The names of the rows are always in it.
+///
+/// Those without changes are left out, unless `always`. `None` when nothing is left.
+pub fn map_param_files(project: &Project, map: &str, always: bool) -> Result<Option<ParamFiles>> {
+    let bank = &project.parts.get::<ParamBanks>()?.primary;
+    let (mut paths, mut params) = (Vec::new(), Vec::new());
+    for param in MapParam::ALL {
+        let Some(doc) = bank.map_param(param, map) else { continue };
+        let is_unsaved = project.documents().is_unsaved(doc.id);
+        // One without rows can't be read again. It is refused only when the user took them out
+        if is_unsaved || always && !doc.param().rows().is_empty() {
+            paths.push(param.path(map)?);
+            params.push(Doc::new(doc, is_unsaved));
+        }
+    }
+    if params.is_empty() {
+        return Ok(None);
+    }
+    let settings = project.shared.get::<Settings>();
+    let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
+    let containers_game = containers_game(game)?;
+    let save = Save {
+        bank: bank.name.clone(),
+        game: containers_game,
+        options: read_options(containers_game, &settings),
+        compression: compression_override(game, &settings),
+        always,
+        from_vanilla: false,
+        is_stripped: false,
+        are_names_safe: AtomicBool::new(true),
+        warnings: Mutex::new(Vec::new()),
+        text: text_of(project.shared.get::<Localization>()),
+    };
+    Ok(Some(ParamFiles { docs: ids(&params), paths, save, params }))
 }
 
 /// A param as it was when the save began.

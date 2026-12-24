@@ -3,6 +3,7 @@
 pub mod actions;
 pub mod check_search;
 pub mod entities;
+pub mod generators;
 pub mod havok_banks;
 pub mod placement_rules;
 pub mod session;
@@ -15,5 +16,6 @@ pub fn register(r: &mut Registry) {
     r.module("ed-map/actions", actions::register);
     r.module("ed-map/placement-rules", placement_rules::register);
     r.module("ed-map/check-search", check_search::register);
+    r.module("ed-map/generators", generators::register);
     r.module("ed-map/havok-banks", havok_banks::register);
 }

@@ -13,7 +13,7 @@ mod placement;
 mod reference_fields;
 mod references;
 mod role;
-mod rows;
+pub(crate) mod rows;
 mod targets;
 mod transform;
 

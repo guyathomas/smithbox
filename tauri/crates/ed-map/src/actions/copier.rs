@@ -12,9 +12,10 @@ use super::lists::ListChange;
 use super::loose::Loose;
 use super::names::UsedNames;
 use super::places::{check_own, Place, Placing};
+use super::rows::{free_id, rows_of, used_ids, Insertions};
 use super::step::Change;
 use crate::entities::references_from;
-use crate::session::{EntityData, EntityKind, MapSession, OpenMap};
+use crate::session::{EntityKind, MapSession, OpenMap};
 
 /// A reference between two objects of a list, by their indices.
 #[derive(Debug, Clone)]
@@ -82,6 +83,8 @@ struct Target<'a> {
     names: HashMap<EntityKind, UsedNames>,
     /// By the name of the class, also with the copies.
     last_of_class: HashMap<Cow<'static, str>, u32>,
+    /// The IDs of the rows in params, by the kind of their objects.
+    row_ids: HashMap<EntityKind, HashSet<i32>>,
 }
 
 impl<'a> Copier<'a> {
@@ -94,7 +97,7 @@ impl<'a> Copier<'a> {
         &mut self,
         map: &'a OpenMap,
         kind: EntityKind,
-        data: &EntityData,
+        mut data: Loose,
         place: Option<Place>,
         parent: (u32, Place),
     ) -> Result<u32> {
@@ -105,13 +108,17 @@ impl<'a> Copier<'a> {
                 self.targets.len() - 1
             }
         };
-        let mut data = Loose::copy_of(data)?;
         let id = self.project.new_id();
         let class = data.get().object_type().name.clone();
         let place = match self.targets.get_mut(at) {
             Some(target) => {
-                let name = target.names(self.names_of, kind).for_copy(&data.name());
-                data.set_name(name)?;
+                if let Loose::Rows(rows) = &mut data {
+                    let used = target.row_ids.entry(kind).or_insert_with(|| used_ids(self.project, map, kind));
+                    rows.renumber(free_id(used, rows.id()))?;
+                } else {
+                    let name = target.names(self.names_of, kind).for_copy(&data.name());
+                    data.set_name(name)?;
+                }
                 target.place(id, class, place)
             }
             None => Place::End,
@@ -171,24 +178,49 @@ impl<'a> Copier<'a> {
         self.targets.iter().enumerate().filter_map(group).collect()
     }
 
-    /// One change for each map.
-    pub fn finish(self) -> Vec<Change> {
+    /// The rows for the params, and one change for each map.
+    pub fn finish(self) -> Result<Vec<Change>> {
         let mut placings: Vec<_> = self.targets.iter().map(|target| Placing::new(target.map)).collect();
+        let (mut rows, mut placed) = (Insertions::default(), HashMap::new());
         for Copy { id, kind, data, target, place, parent } in self.copies {
-            if let Some(placing) = placings.get_mut(target) {
-                placing.add(id, kind, data.into_data(), place, parent);
-            }
+            let Some(placing) = placings.get_mut(target) else { continue };
+            let data = match data {
+                Loose::Rows(copy) => {
+                    let (data, new) = copy.into_rows(self.project, placing.map().name())?;
+                    let before = match place {
+                        Place::After(other) => match placed.get(&other) {
+                            Some(data) => Some(data),
+                            None => placing.map().entity(other).ok().map(|entity| entity.data()),
+                        },
+                        Place::End => None,
+                    };
+                    let before: Vec<_> = before.into_iter().flat_map(rows_of).collect();
+                    for row in new {
+                        let place = rows.after(self.project, row.doc, &before);
+                        rows.add(row, place);
+                    }
+                    placed.insert(id, data.clone());
+                    data
+                }
+                data => data.into_data()?,
+            };
+            placing.add(id, kind, data, place, parent);
         }
         let insert =
             |placing: Placing| Change::Insert { map: placing.map().id(), objects: placing.finish(&HashSet::new()) };
-        placings.into_iter().map(insert).collect()
+        Ok(rows.finish().chain(placings.into_iter().map(insert)).collect())
     }
 }
 
 impl<'a> Target<'a> {
     fn new(map: &'a OpenMap) -> Self {
-        let class = |id: &u32| Some((map.fields(*id)?.object_type().name.clone(), *id));
-        Self { map, names: HashMap::new(), last_of_class: map.objects().iter().filter_map(class).collect() }
+        let class = |id: &u32| match map.fields(*id) {
+            Some(fields) => Some((fields.object_type().name.clone(), *id)),
+            // The rows of params
+            None => Some((format!("{:?}", map.entity(*id).ok()?.kind()).into(), *id)),
+        };
+        let last_of_class = map.objects().iter().filter_map(class).collect();
+        Self { map, names: HashMap::new(), last_of_class, row_ids: HashMap::new() }
     }
 
     fn names(&mut self, of: NamesOf, kind: EntityKind) -> &mut UsedNames {

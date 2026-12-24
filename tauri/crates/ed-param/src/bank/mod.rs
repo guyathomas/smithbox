@@ -33,7 +33,7 @@ pub use diff::Against;
 pub use doc::{DocEdit, ParamDoc, StayParam};
 pub use files::{expand_rows, MapParam};
 pub use loading::{load, load_other, unload, ParamEditor};
-pub use saving::pending_files;
+pub use saving::{map_param_files, pending_files, ParamFiles};
 pub(crate) use upgrade::param_name;
 pub use upgrade::replace_regulation;
 

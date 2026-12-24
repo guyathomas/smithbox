@@ -15,7 +15,7 @@ use crate::session::MapSession;
 
 pub(super) fn register(r: &mut Registry) {
     r.edit("map/object/copy", |project, args: OfObjects| {
-        let copied = copy_objects(project.parts.get()?, &args.objects)?;
+        let copied = copy_objects(project, &args.objects)?;
         // Without a selection, what was copied before stays
         if !copied.is_empty() {
             project.parts.insert(copied);

@@ -5,6 +5,7 @@ use sb_settings::Settings;
 
 use super::copier::{check_alone, links_among, Copier, NamesOf};
 use super::ids::IdOptions;
+use super::loose::Loose;
 use super::places::{home_for, placed_objects, Place};
 use super::random::RandomTurn;
 use super::step::{Change, MapStep, Placement};
@@ -71,6 +72,9 @@ impl Copies {
 /// Duplicates objects (`EntDuplicateAction`). Every copy gets a name that nothing in its map has, and is selected then.
 /// `None` when none of the objects can be duplicated.
 ///
+/// In Dark Souls II the copies of rows get IDs of their own. The C# leaves them with those of the originals, so that the
+/// map can't be saved until the user changes them.
+///
 /// Copies refer to each other where the originals did. The C# leaves them referring to the originals. A name that an
 /// object has of itself stays unless the options say otherwise.
 pub fn duplicate(
@@ -95,7 +99,7 @@ pub fn duplicate(
             _ => (home_for(project, target, entity.kind(), node)?, Place::End),
         };
         let place = (target.id() == map.id() && !options.at_end).then_some(Place::After(*object));
-        let copy = copier.copy(target, entity.kind(), entity.data(), place, parent)?;
+        let copy = copier.copy(target, entity.kind(), Loose::copy_of(project, entity.data())?, place, parent)?;
         if options.keep_world && target.id() != map.id() {
             frames.push((copy, Places::of(project, map).parent_world(*object)?));
         }
@@ -112,7 +116,7 @@ pub fn duplicate(
     };
     let copies = copier.ids();
     let groups = if options.group { copier.groups() } else { Vec::new() };
-    let step = MapStep::new(session.map_of(*first)?.view(), copier.finish(), name);
+    let step = MapStep::new(session.map_of(*first)?.view(), copier.finish()?, name);
     let pairs = objects.iter().copied().zip(copies.iter().copied()).collect();
     let finish = |step: MapStep| step.with_more(groups).selecting(copies, objects).keeping_references([]);
     Ok(step.map(|step| Copies { step: finish(step).placing(Placement::InWorld(frames)), pairs }))
