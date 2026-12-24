@@ -117,6 +117,20 @@ impl Aliases {
         settings: &ProjectSettings,
         text: &Text,
     ) -> (Self, Vec<Warning>) {
+        Self::read(Some(files), project_type, settings, text)
+    }
+
+    /// Those of a game without a project.
+    pub fn of_game(project_type: ProjectType, settings: &ProjectSettings, text: &Text) -> (Self, Vec<Warning>) {
+        Self::read(None, project_type, settings, text)
+    }
+
+    fn read(
+        files: Option<&ProjectFiles>,
+        project_type: ProjectType,
+        settings: &ProjectSettings,
+        text: &Text,
+    ) -> (Self, Vec<Warning>) {
         let mut warnings = Vec::new();
         let mut warn = |key, name: &str, error| {
             warnings.push(Warning { message: text(key, &[name]), error: Some(error) });
@@ -136,7 +150,7 @@ impl Aliases {
             }
         }
 
-        if settings.Project_Alias_Editor_Use_Project_Source {
+        if let Some(files) = files.filter(|_| settings.Project_Alias_Editor_Use_Project_Source) {
             for alias_type in AliasType::ALL {
                 let name = format!("{PROJECT_FOLDER}/{}.json", alias_type.name());
                 let path = VfsPath::new(&name).expect("the names are fixed");

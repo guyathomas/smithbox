@@ -65,6 +65,7 @@ pub struct AnimationEntry {
 
 #[derive(Debug)]
 struct Anibnd {
+    path: VfsPath,
     binder: GameBinder,
     compendium: Option<Arc<HavokCompendium>>,
 }
@@ -204,6 +205,11 @@ impl AnimationPackage {
         self.binders[self.animations.get(animation)?.binder].compendium.as_ref()
     }
 
+    /// The anibnds with the files they are in, in the order they were searched. That of an asset is in the asset's own binder.
+    pub fn binders(&self) -> impl Iterator<Item = (&VfsPath, &GameBinder)> {
+        self.binders.iter().map(|anibnd| (&anibnd.path, &anibnd.binder))
+    }
+
     fn decode(&self, animation: usize, entry: &AnimationEntry) -> Option<Arc<Clip>> {
         let name = &entry.name;
         let data = match self.file(animation) {
@@ -243,7 +249,7 @@ impl Loader<'_> {
             ModelKind::Character => {
                 for path in find_character_binders(self.files, container, name)? {
                     if let Some(binder) = self.open(&path)? {
-                        self.add_binder(&mut set, binder)?;
+                        self.add_binder(&mut set, path, binder)?;
                     }
                 }
                 // Those of a shared set are bound to the bones of its own character, not to those of this chrbnd
@@ -256,7 +262,8 @@ impl Loader<'_> {
                 let Some(binder) = self.open(container)? else { return Ok(set) };
                 if let Some(file) = binder.nested_anibnd(name) {
                     let anibnd = binder.read_file(file)?.into_owned();
-                    self.add_binder(&mut set, GameBinder::open(self.game, anibnd, self.options)?)?;
+                    let anibnd = GameBinder::open(self.game, anibnd, self.options)?;
+                    self.add_binder(&mut set, container.clone(), anibnd)?;
                 }
             }
         }
@@ -270,7 +277,7 @@ impl Loader<'_> {
         Ok(Some(GameBinder::open(self.game, data, self.options)?))
     }
 
-    fn add_binder(&self, set: &mut AnimationSet, binder: GameBinder) -> Result<()> {
+    fn add_binder(&self, set: &mut AnimationSet, path: VfsPath, binder: GameBinder) -> Result<()> {
         let compendium = match binder.file(COMPENDIUM_ID) {
             Some(file) => Some(self.reader.compendium(&binder.read_file(file)?)?),
             None => None,
@@ -301,7 +308,7 @@ impl Loader<'_> {
                 });
             }
         }
-        set.binders.push(Anibnd { binder, compendium });
+        set.binders.push(Anibnd { path, binder, compendium });
         Ok(())
     }
 

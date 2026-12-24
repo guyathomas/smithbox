@@ -35,7 +35,7 @@ pub use commands::*;
 pub use files::unsaved;
 pub use keep::{place, remember_place};
 pub use page::Window;
-pub use projects::create;
+pub use projects::{create, prepare_oodle};
 pub use state::{descriptor, edit_descriptor, Projects};
 
 /// What the program is called, for the window's title and crash logs.

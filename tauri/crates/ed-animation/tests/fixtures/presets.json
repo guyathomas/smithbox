@@ -1,0 +1,31 @@
+{
+  "Empty": "{\n  \"Bones\": {},\n  \"Scale\": null,\n  \"RootMotion\": true,\n  \"MasterOffset\": [\n    0,\n    0,\n    0\n  ],\n  \"LevelFirstFrame\": false,\n  \"Offset\": {}\n}",
+  "Full": "{\n  \"Bones\": {\n    \"R_Hand\": \"RightHand\",\n    \"Pelvis\": \"\",\n    \"\\u00C4\": \"\\u9AA8\"\n  },\n  \"Scale\": 1.05,\n  \"RootMotion\": false,\n  \"MasterOffset\": [\n    0,\n    -0.5,\n    1E-07\n  ],\n  \"LevelFirstFrame\": true,\n  \"Offset\": {}\n}",
+  "Keys": [
+    {
+      "Joints": [],
+      "Key": "none_0_811c9dc5"
+    },
+    {
+      "Joints": [
+        "mixamorig:Hips",
+        "mixamorig:Spine"
+      ],
+      "Key": "mixamorig_Hips_2_ae98ab1e"
+    },
+    {
+      "Joints": [
+        "Bip01 Pelvis",
+        "ß-_9",
+        "骨\uD835\uDD4F"
+      ],
+      "Key": "Bip01_Pelvis_3_aadc9560"
+    },
+    {
+      "Joints": [
+        "\uD835\uDD4Fé骨 x"
+      ],
+      "Key": "__é骨_x_1_2ad5a5d8"
+    }
+  ]
+}

@@ -1095,6 +1095,34 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
+name = "ed-animation"
+version = "3.0.0"
+dependencies = [
+ "base64 0.22.1",
+ "flate2",
+ "indexmap",
+ "parking_lot",
+ "rayon",
+ "roxmltree",
+ "sb-anim",
+ "sb-clip",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fbx",
+ "sb-io",
+ "sb-project",
+ "sb-resources",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-emevd"
 version = "3.0.0"
 dependencies = [
@@ -2131,6 +2159,7 @@ dependencies = [
 name = "headless"
 version = "3.0.0"
 dependencies = [
+ "ed-animation",
  "ed-emevd",
  "ed-esd",
  "ed-fx",
