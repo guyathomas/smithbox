@@ -12,6 +12,7 @@ use serde::Deserialize;
 use super::loading::{load_map, remove_dead, LoadOptions, MapLoads};
 use super::selection::select;
 use super::{EntityKind, MapSession, MapViews, OpenMap};
+use crate::placement_rules::show_base;
 
 /// A link isn't followed any more when its map took longer than this.
 const LONGEST_WAIT: Duration = Duration::from_secs(2 * 60);
@@ -79,8 +80,8 @@ fn is_enemy(map: &OpenMap, id: u32) -> bool {
     entry.is_some_and(|entry| matches!(entry.kind().name, "Enemy" | "DummyEnemy"))
 }
 
-/// Links that only need the maps: `load/{map}`, `select/{map}[/{name}[/{kind}]]` and
-/// `idselect/{enemy|region|..}/{map}/{id}`.
+/// Links that only need the maps: `load/{map}`, `select/{map}[/{name}[/{kind}]]`,
+/// `idselect/{enemy|region|..}/{map}/{id}` and `placebase/{base}/{map}/{region}`.
 pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
     let view = project.parts.get::<MapViews>()?.active();
     match command {
@@ -114,6 +115,14 @@ pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
             })?;
             select_when_open(project, view, map, target)
         }
+        ["placebase", base, map, region @ ..] if !region.is_empty() => {
+            // The name of a region can have a slash
+            show_base(project, view, base, map, &region.join("/"))
+        }
+        ["placebase", ..] => Err(AppError::invalid(format!(
+            "The map placebase command needs a base map, an attach map and a region name: {}",
+            command.join("/")
+        ))),
         _ => Err(AppError::unsupported(format!("There is no \"map/{}\"", command.join("/")))),
     }
 }

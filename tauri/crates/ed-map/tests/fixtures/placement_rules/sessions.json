@@ -1,0 +1,1944 @@
+{
+  "Rows": [
+    {
+      "Id": 100,
+      "Name": null,
+      "Values": {
+        "slot3": 1,
+        "slot4": 1,
+        "slot9": 1,
+        "slot13": 1,
+        "slot14": 1,
+        "slot15": 1,
+        "slot16": 1,
+        "slot17": 1,
+        "slot18": 1,
+        "slot19": 1,
+        "slot21": 1,
+        "slot22": 1,
+        "slot26": 1,
+        "slot28": 1,
+        "slot33": 1,
+        "slot34": 1,
+        "slot35": 1,
+        "slot37": 1,
+        "slot39": 1,
+        "slot40": 1,
+        "slot41": 1,
+        "slot45": 1,
+        "slot48": 1,
+        "slot52": 1,
+        "slot53": 1,
+        "slot55": 1,
+        "slot56": 1,
+        "slot57": 1,
+        "slot58": 1,
+        "slot59": 1,
+        "slot63": 1,
+        "slot64": 1,
+        "slot66": 1,
+        "slot67": 1,
+        "slot68": 1,
+        "slot70": 1,
+        "slot71": 1,
+        "slot72": 1,
+        "slot75": 1,
+        "slot76": 1,
+        "slot77": 1,
+        "slot80": 1,
+        "slot81": 1,
+        "slot82": 1,
+        "slot83": 1,
+        "slot85": 1,
+        "slot87": 1,
+        "slot93": 1,
+        "slot95": 1
+      }
+    },
+    {
+      "Id": 101,
+      "Name": null,
+      "Values": {
+        "slot0": 1,
+        "slot6": 1,
+        "slot7": 1,
+        "slot8": 1,
+        "slot12": 1,
+        "slot14": 1,
+        "slot15": 1,
+        "slot18": 1,
+        "slot20": 1,
+        "slot23": 1,
+        "slot26": 1,
+        "slot27": 1,
+        "slot28": 1,
+        "slot29": 1,
+        "slot33": 1,
+        "slot40": 1,
+        "slot41": 1,
+        "slot42": 1,
+        "slot46": 1,
+        "slot47": 1,
+        "slot48": 1,
+        "slot49": 1,
+        "slot52": 1,
+        "slot55": 1,
+        "slot57": 1,
+        "slot62": 1,
+        "slot65": 1,
+        "slot66": 1,
+        "slot67": 1,
+        "slot68": 1,
+        "slot69": 1,
+        "slot72": 1,
+        "slot74": 1,
+        "slot88": 1,
+        "slot89": 1,
+        "slot94": 1,
+        "slot95": 1,
+        "slot96": 1,
+        "slot97": 1,
+        "slot98": 1
+      }
+    },
+    {
+      "Id": 102,
+      "Name": null,
+      "Values": {
+        "slot2": 1,
+        "slot16": 1,
+        "slot17": 1,
+        "slot18": 1,
+        "slot19": 1,
+        "slot20": 1,
+        "slot21": 1,
+        "slot26": 1,
+        "slot27": 1,
+        "slot28": 1,
+        "slot29": 1,
+        "slot31": 1,
+        "slot34": 1,
+        "slot35": 1,
+        "slot38": 1,
+        "slot41": 1,
+        "slot42": 1,
+        "slot44": 1,
+        "slot47": 1,
+        "slot49": 1,
+        "slot50": 1,
+        "slot53": 1,
+        "slot54": 1,
+        "slot55": 1,
+        "slot57": 1,
+        "slot58": 1,
+        "slot62": 1,
+        "slot64": 1,
+        "slot65": 1,
+        "slot66": 1,
+        "slot68": 1,
+        "slot71": 1,
+        "slot74": 1,
+        "slot76": 1,
+        "slot77": 1,
+        "slot81": 1,
+        "slot82": 1,
+        "slot89": 1,
+        "slot90": 1,
+        "slot91": 1,
+        "slot95": 1,
+        "slot96": 1,
+        "slot98": 1
+      }
+    },
+    {
+      "Id": 103,
+      "Name": null,
+      "Values": {
+        "slot1": 1,
+        "slot3": 1,
+        "slot6": 1,
+        "slot7": 1,
+        "slot8": 1,
+        "slot11": 1,
+        "slot16": 1,
+        "slot17": 1,
+        "slot22": 1,
+        "slot23": 1,
+        "slot24": 1,
+        "slot25": 1,
+        "slot27": 1,
+        "slot32": 1,
+        "slot34": 1,
+        "slot36": 1,
+        "slot37": 1,
+        "slot38": 1,
+        "slot39": 1,
+        "slot40": 1,
+        "slot41": 1,
+        "slot44": 1,
+        "slot45": 1,
+        "slot49": 1,
+        "slot51": 1,
+        "slot55": 1,
+        "slot56": 1,
+        "slot57": 1,
+        "slot59": 1,
+        "slot60": 1,
+        "slot62": 1,
+        "slot63": 1,
+        "slot65": 1,
+        "slot66": 1,
+        "slot69": 1,
+        "slot70": 1,
+        "slot71": 1,
+        "slot74": 1,
+        "slot77": 1,
+        "slot78": 1,
+        "slot79": 1,
+        "slot82": 1,
+        "slot83": 1,
+        "slot85": 1,
+        "slot87": 1,
+        "slot90": 1,
+        "slot91": 1,
+        "slot93": 1,
+        "slot97": 1
+      }
+    },
+    {
+      "Id": 104,
+      "Name": null,
+      "Values": {
+        "slot1": 1,
+        "slot2": 1,
+        "slot3": 1,
+        "slot4": 1,
+        "slot5": 1,
+        "slot9": 1,
+        "slot10": 1,
+        "slot11": 1,
+        "slot13": 1,
+        "slot16": 1,
+        "slot17": 1,
+        "slot19": 1,
+        "slot21": 1,
+        "slot22": 1,
+        "slot24": 1,
+        "slot25": 1,
+        "slot30": 1,
+        "slot31": 1,
+        "slot32": 1,
+        "slot34": 1,
+        "slot35": 1,
+        "slot36": 1,
+        "slot37": 1,
+        "slot38": 1,
+        "slot39": 1,
+        "slot43": 1,
+        "slot44": 1,
+        "slot45": 1,
+        "slot50": 1,
+        "slot51": 1,
+        "slot53": 1,
+        "slot54": 1,
+        "slot56": 1,
+        "slot58": 1,
+        "slot59": 1,
+        "slot60": 1,
+        "slot61": 1,
+        "slot63": 1,
+        "slot64": 1,
+        "slot70": 1,
+        "slot71": 1,
+        "slot73": 1,
+        "slot75": 1,
+        "slot76": 1,
+        "slot77": 1,
+        "slot78": 1,
+        "slot79": 1,
+        "slot80": 1,
+        "slot81": 1,
+        "slot82": 1,
+        "slot83": 1,
+        "slot84": 1,
+        "slot85": 1,
+        "slot86": 1,
+        "slot87": 1,
+        "slot90": 1,
+        "slot91": 1,
+        "slot92": 1,
+        "slot93": 1,
+        "slot99": 1
+      }
+    },
+    {
+      "Id": 105,
+      "Name": null,
+      "Values": {
+        "slot3": 1,
+        "slot5": 1,
+        "slot6": 1,
+        "slot11": 1,
+        "slot15": 1,
+        "slot16": 1,
+        "slot18": 1,
+        "slot20": 1,
+        "slot23": 1,
+        "slot24": 1,
+        "slot25": 1,
+        "slot26": 1,
+        "slot28": 1,
+        "slot29": 1,
+        "slot32": 1,
+        "slot33": 1,
+        "slot36": 1,
+        "slot37": 1,
+        "slot38": 1,
+        "slot39": 1,
+        "slot41": 1,
+        "slot43": 1,
+        "slot45": 1,
+        "slot48": 1,
+        "slot52": 1,
+        "slot56": 1,
+        "slot57": 1,
+        "slot59": 1,
+        "slot60": 1,
+        "slot61": 1,
+        "slot62": 1,
+        "slot63": 1,
+        "slot64": 1,
+        "slot67": 1,
+        "slot69": 1,
+        "slot70": 1,
+        "slot71": 1,
+        "slot72": 1,
+        "slot73": 1,
+        "slot74": 1,
+        "slot75": 1,
+        "slot76": 1,
+        "slot80": 1,
+        "slot81": 1,
+        "slot82": 1,
+        "slot85": 1,
+        "slot87": 1,
+        "slot89": 1,
+        "slot90": 1,
+        "slot93": 1,
+        "slot95": 1
+      }
+    },
+    {
+      "Id": 106,
+      "Name": null,
+      "Values": {
+        "slot0": 1,
+        "slot1": 1,
+        "slot2": 1,
+        "slot3": 1,
+        "slot4": 1,
+        "slot5": 1,
+        "slot6": 1,
+        "slot7": 1,
+        "slot8": 1,
+        "slot9": 1,
+        "slot10": 1,
+        "slot11": 1,
+        "slot12": 1,
+        "slot13": 1,
+        "slot14": 1,
+        "slot15": 1,
+        "slot16": 1,
+        "slot17": 1,
+        "slot18": 1,
+        "slot19": 1,
+        "slot20": 1,
+        "slot21": 1,
+        "slot22": 1,
+        "slot23": 1,
+        "slot24": 1,
+        "slot25": 1,
+        "slot26": 1,
+        "slot27": 1,
+        "slot28": 1,
+        "slot29": 1,
+        "slot30": 1,
+        "slot31": 1,
+        "slot32": 1,
+        "slot33": 1,
+        "slot34": 1,
+        "slot35": 1,
+        "slot36": 1,
+        "slot37": 1,
+        "slot38": 1,
+        "slot39": 1,
+        "slot40": 1,
+        "slot41": 1,
+        "slot42": 1,
+        "slot43": 1,
+        "slot44": 1,
+        "slot45": 1,
+        "slot46": 1,
+        "slot47": 1,
+        "slot48": 1,
+        "slot49": 1,
+        "slot50": 1,
+        "slot51": 1,
+        "slot52": 1,
+        "slot53": 1,
+        "slot54": 1,
+        "slot55": 1,
+        "slot56": 1,
+        "slot57": 1,
+        "slot58": 1,
+        "slot59": 1,
+        "slot60": 1,
+        "slot61": 1,
+        "slot62": 1,
+        "slot63": 1,
+        "slot64": 1,
+        "slot65": 1,
+        "slot66": 1,
+        "slot67": 1,
+        "slot68": 1,
+        "slot69": 1,
+        "slot70": 1,
+        "slot71": 1,
+        "slot72": 1,
+        "slot73": 1,
+        "slot74": 1,
+        "slot75": 1,
+        "slot76": 1,
+        "slot77": 1,
+        "slot78": 1,
+        "slot79": 1,
+        "slot80": 1,
+        "slot81": 1,
+        "slot82": 1,
+        "slot83": 1,
+        "slot84": 1,
+        "slot85": 1,
+        "slot86": 1,
+        "slot87": 1,
+        "slot88": 1,
+        "slot89": 1,
+        "slot90": 1,
+        "slot91": 1,
+        "slot92": 1,
+        "slot93": 1,
+        "slot94": 1,
+        "slot95": 1,
+        "slot96": 1,
+        "slot97": 1,
+        "slot98": 1,
+        "slot99": 1
+      }
+    },
+    {
+      "Id": 107,
+      "Name": null,
+      "Values": {}
+    },
+    {
+      "Id": 101,
+      "Name": null,
+      "Values": {
+        "slot5": 1
+      }
+    }
+  ],
+  "Lots": [
+    {
+      "Id": 0,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 1,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 2,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 3,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 4,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 5,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 6,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3000,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 7,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 8,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 9,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 10,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 11,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 12,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 13,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 14,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3000,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 15,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3000,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 16,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 17,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 18,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 19,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 20,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3000,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 21,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 22,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 23,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 24,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 25,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 26,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 27,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 28,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 29,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 30,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 31,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 32,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 33,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 34,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 35,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 36,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 37,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 38,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 39,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 40,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3000,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 41,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 42,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 43,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 44,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 45,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 46,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 1
+      }
+    },
+    {
+      "Id": 47,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 48,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3000,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 49,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 50,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 51,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 52,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 53,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3002,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 54,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3001,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 55,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3000,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 56,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3000,
+        "variationId": 0
+      }
+    },
+    {
+      "Id": 57,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 58,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3003,
+        "variationId": 2
+      }
+    },
+    {
+      "Id": 59,
+      "Name": null,
+      "Values": {
+        "smallBaseMapId": 3004,
+        "variationId": 2
+      }
+    }
+  ],
+  "LotCounts": [
+    [
+      3004,
+      0,
+      4
+    ],
+    [
+      3003,
+      1,
+      1
+    ],
+    [
+      3004,
+      1,
+      3
+    ],
+    [
+      3003,
+      2,
+      10
+    ],
+    [
+      3002,
+      0,
+      6
+    ],
+    [
+      3000,
+      1,
+      4
+    ],
+    [
+      3001,
+      2,
+      3
+    ],
+    [
+      3003,
+      0,
+      3
+    ],
+    [
+      3004,
+      2,
+      5
+    ],
+    [
+      3000,
+      0,
+      2
+    ],
+    [
+      3001,
+      1,
+      5
+    ],
+    [
+      3001,
+      0,
+      6
+    ],
+    [
+      3002,
+      1,
+      3
+    ],
+    [
+      3002,
+      2,
+      3
+    ],
+    [
+      3000,
+      2,
+      2
+    ]
+  ],
+  "Maps": [
+    {
+      "Map": "m16_00_00_00",
+      "Varies": true,
+      "Plus10": true,
+      "Base": 1600
+    },
+    {
+      "Map": "m16_10_00_00",
+      "Varies": true,
+      "Plus10": false,
+      "Base": 1610
+    },
+    {
+      "Map": "m18_00_00_00",
+      "Varies": true,
+      "Plus10": false,
+      "Base": 1800
+    },
+    {
+      "Map": "m19_00_00_00",
+      "Varies": true,
+      "Plus10": true,
+      "Base": 1900
+    },
+    {
+      "Map": "m32_10_00_00",
+      "Varies": true,
+      "Plus10": false,
+      "Base": 3210
+    },
+    {
+      "Map": "m49_01_00_00",
+      "Varies": true,
+      "Plus10": false,
+      "Base": 4901
+    },
+    {
+      "Map": "m50_01_00_00",
+      "Varies": false,
+      "Plus10": false,
+      "Base": 5001
+    },
+    {
+      "Map": "m30_00_01_00",
+      "Varies": false,
+      "Plus10": false,
+      "Base": null
+    },
+    {
+      "Map": "m60_40_40_00",
+      "Varies": false,
+      "Plus10": false,
+      "Base": null
+    },
+    {
+      "Map": "x",
+      "Varies": false,
+      "Plus10": false,
+      "Base": null
+    }
+  ],
+  "Table": [
+    {
+      "Row": 99,
+      "Count": -1,
+      "Complement": null,
+      "Has": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Row": 100,
+      "Count": 49,
+      "Complement": null,
+      "Has": "00011000010001111111011000101000011101011100010010001101111100011011101110011100111101010000010100000"
+    },
+    {
+      "Row": 101,
+      "Count": 40,
+      "Complement": 104,
+      "Has": "10000011100010110010100100111100010000001110001111001001010000100111110010100000000000001100001111100"
+    },
+    {
+      "Row": 102,
+      "Count": 43,
+      "Complement": null,
+      "Has": "00100000000000001111110000111101001100100110100101100111011000101110100100101100011000000111000110100"
+    },
+    {
+      "Row": 103,
+      "Count": 49,
+      "Complement": null,
+      "Has": "01010011100100001100001111010000101011111100110001010001110110110110011100100111001101010011010001000"
+    },
+    {
+      "Row": 104,
+      "Count": 60,
+      "Complement": 101,
+      "Has": "01111100011101001101011011000011101111110001110000110110101111011000001101011111111111110011110000010"
+    },
+    {
+      "Row": 105,
+      "Count": 51,
+      "Complement": null,
+      "Has": "00010110000100011010100111101100110011110101010010001000110111111001011111111000111001010110010100000"
+    },
+    {
+      "Row": 106,
+      "Count": 100,
+      "Complement": 107,
+      "Has": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110"
+    },
+    {
+      "Row": 107,
+      "Count": 0,
+      "Complement": 106,
+      "Has": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Row": 108,
+      "Count": -1,
+      "Complement": null,
+      "Has": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "part 0",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "8 18"
+    },
+    {
+      "Name": "part 1",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "4 14"
+    },
+    {
+      "Name": "part 2",
+      "Known": true,
+      "There": "11111 11111 00000 00000 00000 00000 11111 11111 00000 00000 00000 00000",
+      "Variations": "0"
+    },
+    {
+      "Name": "part 3",
+      "Known": true,
+      "There": "11000 00000 00000 00000 00000 00000 11000 00000 00000 00000 00000 00000",
+      "Variations": "9"
+    },
+    {
+      "Name": "part 4",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 5",
+      "Known": true,
+      "There": "11111 00000 00000 00000 11111 00000 11111 00000 00000 00000 11111 00000",
+      "Variations": "11 21"
+    },
+    {
+      "Name": "part 6",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 7",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "4"
+    },
+    {
+      "Name": "part 8",
+      "Known": true,
+      "There": "10100 10100 10100 10100 10100 10100 10100 10100 10100 10100 10100 10100",
+      "Variations": ""
+    },
+    {
+      "Name": "part 9",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 10",
+      "Known": true,
+      "There": "10000 00000 00000 00000 00000 10000 10000 00000 00000 00000 00000 10000",
+      "Variations": "12"
+    },
+    {
+      "Name": "part 11",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 12",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "6"
+    },
+    {
+      "Name": "part 13",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "6"
+    },
+    {
+      "Name": "part 14",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 15",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "3"
+    },
+    {
+      "Name": "part 16",
+      "Known": true,
+      "There": "11111 00000 00000 11111 00000 00000 11111 00000 00000 11111 00000 00000",
+      "Variations": "2"
+    },
+    {
+      "Name": "part 17",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "8"
+    },
+    {
+      "Name": "part 18",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 19",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 20",
+      "Known": true,
+      "There": "10000 00000 00000 00000 00000 00000 10000 00000 00000 00000 00000 00000",
+      "Variations": "10 20"
+    },
+    {
+      "Name": "part 21",
+      "Known": true,
+      "There": "10010 00000 00000 00000 00000 00000 10010 00000 00000 00000 00000 00000",
+      "Variations": "6 16"
+    },
+    {
+      "Name": "part 22",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 23",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "10"
+    },
+    {
+      "Name": "part 24",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 25",
+      "Known": true,
+      "There": "10100 10100 00000 00000 00000 00000 10100 10100 00000 00000 00000 00000",
+      "Variations": "0 10"
+    },
+    {
+      "Name": "part 26",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 27",
+      "Known": true,
+      "There": "10010 10010 10010 10010 10010 10010 10010 10010 10010 10010 10010 10010",
+      "Variations": ""
+    },
+    {
+      "Name": "part 28",
+      "Known": true,
+      "There": "10000 10000 10000 10000 10000 10000 10000 10000 10000 10000 10000 10000",
+      "Variations": ""
+    },
+    {
+      "Name": "part 29",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 30",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "3"
+    },
+    {
+      "Name": "part 31",
+      "Known": true,
+      "There": "10000 00000 00000 00000 00000 00000 10000 00000 00000 00000 00000 00000",
+      "Variations": "3 13"
+    },
+    {
+      "Name": "part 32",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "7"
+    },
+    {
+      "Name": "part 33",
+      "Known": true,
+      "There": "11000 00000 11000 00000 00000 00000 11000 00000 11000 00000 00000 00000",
+      "Variations": "1"
+    },
+    {
+      "Name": "part 34",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 35",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "8"
+    },
+    {
+      "Name": "part 36",
+      "Known": true,
+      "There": "10100 10100 00000 00000 00000 00000 10100 10100 00000 00000 00000 00000",
+      "Variations": "0"
+    },
+    {
+      "Name": "part 37",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 38",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 39",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 40",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 41",
+      "Known": true,
+      "There": "11111 00000 11111 00000 00000 00000 11111 00000 11111 00000 00000 00000",
+      "Variations": "1"
+    },
+    {
+      "Name": "part 42",
+      "Known": true,
+      "There": "11111 00000 11111 00000 00000 00000 11111 00000 11111 00000 00000 00000",
+      "Variations": "1"
+    },
+    {
+      "Name": "part 43",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "9"
+    },
+    {
+      "Name": "part 44",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 45",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "9"
+    },
+    {
+      "Name": "part 46",
+      "Known": true,
+      "There": "10000 10000 10000 10000 10000 10000 10000 10000 10000 10000 10000 10000",
+      "Variations": ""
+    },
+    {
+      "Name": "part 47",
+      "Known": true,
+      "There": "11111 00000 00000 00000 11111 00000 11111 00000 00000 00000 11111 00000",
+      "Variations": "11"
+    },
+    {
+      "Name": "part 48",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 49",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 50",
+      "Known": true,
+      "There": "11111 00000 00000 00000 11111 00000 11111 00000 00000 00000 11111 00000",
+      "Variations": "11 21"
+    },
+    {
+      "Name": "part 51",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 52",
+      "Known": true,
+      "There": "10000 10000 10000 10000 10000 10000 10000 10000 10000 10000 10000 10000",
+      "Variations": ""
+    },
+    {
+      "Name": "part 53",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "7"
+    },
+    {
+      "Name": "part 54",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    },
+    {
+      "Name": "part 55",
+      "Known": true,
+      "There": "11000 00000 00000 00000 11000 00000 11000 00000 00000 00000 11000 00000",
+      "Variations": "11 21"
+    },
+    {
+      "Name": "part 56",
+      "Known": true,
+      "There": "10000 10000 10000 10000 10000 10000 10000 10000 10000 10000 10000 10000",
+      "Variations": ""
+    },
+    {
+      "Name": "part 57",
+      "Known": true,
+      "There": "11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111 11111",
+      "Variations": ""
+    },
+    {
+      "Name": "part 58",
+      "Known": true,
+      "There": "11111 00000 00000 00000 00000 00000 11111 00000 00000 00000 00000 00000",
+      "Variations": "6"
+    },
+    {
+      "Name": "part 59",
+      "Known": false,
+      "There": null,
+      "Variations": null
+    }
+  ],
+  "Records": [
+    {
+      "Name": "part 0",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": 8,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 106,
+      "Scenario": [
+        6,
+        1,
+        1
+      ]
+    },
+    {
+      "Name": "part 1",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": 4,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 108,
+      "Scenario": [
+        4,
+        1,
+        2
+      ]
+    },
+    {
+      "Name": "part 2",
+      "PartType": "Enemy",
+      "EntityID": 0,
+      "Variation": 0,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 3",
+      "PartType": "Enemy",
+      "EntityID": 5003,
+      "Variation": 9,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 101,
+      "Scenario": [
+        6,
+        0,
+        2
+      ]
+    },
+    {
+      "Name": "part 5",
+      "PartType": "Asset",
+      "EntityID": 5005,
+      "Variation": 11,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 0,
+      "Scenario": [
+        6,
+        0,
+        2
+      ]
+    },
+    {
+      "Name": "part 6",
+      "PartType": "Asset",
+      "EntityID": 5006,
+      "Variation": -1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": [
+        4,
+        0,
+        2
+      ]
+    },
+    {
+      "Name": "part 7",
+      "PartType": "Enemy",
+      "EntityID": 0,
+      "Variation": 4,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 8",
+      "PartType": "Enemy",
+      "EntityID": 0,
+      "Variation": -1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 105,
+      "Scenario": null
+    },
+    {
+      "Name": "part 10",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": 12,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 100,
+      "Scenario": null
+    },
+    {
+      "Name": "part 11",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": -1,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 106,
+      "Scenario": null
+    },
+    {
+      "Name": "part 12",
+      "PartType": "Enemy",
+      "EntityID": 0,
+      "Variation": 6,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 13",
+      "PartType": "Enemy",
+      "EntityID": 0,
+      "Variation": 6,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 15",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": 3,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 16",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": 2,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 106,
+      "Scenario": null
+    },
+    {
+      "Name": "part 17",
+      "PartType": "Enemy",
+      "EntityID": 0,
+      "Variation": 8,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 18",
+      "PartType": "Enemy",
+      "EntityID": 5018,
+      "Variation": -1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 98,
+      "Scenario": [
+        5,
+        1,
+        1
+      ]
+    },
+    {
+      "Name": "part 20",
+      "PartType": "Asset",
+      "EntityID": 5020,
+      "Variation": 10,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 100,
+      "Scenario": [
+        6,
+        1,
+        1
+      ]
+    },
+    {
+      "Name": "part 21",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": 6,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 102,
+      "Scenario": null
+    },
+    {
+      "Name": "part 23",
+      "PartType": "Enemy",
+      "EntityID": 5023,
+      "Variation": 10,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 25",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": 0,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 105,
+      "Scenario": null
+    },
+    {
+      "Name": "part 26",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": -1,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 108,
+      "Scenario": null
+    },
+    {
+      "Name": "part 27",
+      "PartType": "Enemy",
+      "EntityID": 5027,
+      "Variation": -1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 102,
+      "Scenario": null
+    },
+    {
+      "Name": "part 28",
+      "PartType": "Enemy",
+      "EntityID": 0,
+      "Variation": -1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 107,
+      "Scenario": null
+    },
+    {
+      "Name": "part 30",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": 3,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 31",
+      "PartType": "Asset",
+      "EntityID": 5031,
+      "Variation": 3,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 103,
+      "Scenario": null
+    },
+    {
+      "Name": "part 32",
+      "PartType": "Enemy",
+      "EntityID": 5032,
+      "Variation": 7,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 99,
+      "Scenario": [
+        6,
+        1,
+        1
+      ]
+    },
+    {
+      "Name": "part 33",
+      "PartType": "Enemy",
+      "EntityID": 5033,
+      "Variation": 1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 101,
+      "Scenario": null
+    },
+    {
+      "Name": "part 35",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": 8,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 36",
+      "PartType": "Asset",
+      "EntityID": 5036,
+      "Variation": 0,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 105,
+      "Scenario": [
+        6,
+        0,
+        1
+      ]
+    },
+    {
+      "Name": "part 38",
+      "PartType": "Enemy",
+      "EntityID": 5038,
+      "Variation": -1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 106,
+      "Scenario": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "Name": "part 41",
+      "PartType": "Asset",
+      "EntityID": 5041,
+      "Variation": 1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 42",
+      "PartType": "Enemy",
+      "EntityID": 0,
+      "Variation": 1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 108,
+      "Scenario": [
+        6,
+        1,
+        1
+      ]
+    },
+    {
+      "Name": "part 43",
+      "PartType": "Enemy",
+      "EntityID": 0,
+      "Variation": 9,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 45",
+      "PartType": "Asset",
+      "EntityID": 5045,
+      "Variation": 9,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 46",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": -1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 100,
+      "Scenario": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "Name": "part 47",
+      "PartType": "Enemy",
+      "EntityID": 5047,
+      "Variation": 11,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": null
+    },
+    {
+      "Name": "part 50",
+      "PartType": "Asset",
+      "EntityID": 0,
+      "Variation": 11,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 98,
+      "Scenario": null
+    },
+    {
+      "Name": "part 51",
+      "PartType": "Asset",
+      "EntityID": 5051,
+      "Variation": -1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 0,
+      "Scenario": [
+        5,
+        1,
+        1
+      ]
+    },
+    {
+      "Name": "part 52",
+      "PartType": "Enemy",
+      "EntityID": 0,
+      "Variation": -1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 100,
+      "Scenario": null
+    },
+    {
+      "Name": "part 53",
+      "PartType": "Enemy",
+      "EntityID": 5053,
+      "Variation": 7,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 98,
+      "Scenario": null
+    },
+    {
+      "Name": "part 55",
+      "PartType": "Asset",
+      "EntityID": 5055,
+      "Variation": 11,
+      "AlsoPlus10": true,
+      "RandomAppearParamID": 101,
+      "Scenario": null
+    },
+    {
+      "Name": "part 56",
+      "PartType": "Asset",
+      "EntityID": 5056,
+      "Variation": -1,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 103,
+      "Scenario": [
+        4,
+        1,
+        2
+      ]
+    },
+    {
+      "Name": "part 58",
+      "PartType": "Enemy",
+      "EntityID": 5058,
+      "Variation": 6,
+      "AlsoPlus10": false,
+      "RandomAppearParamID": 106,
+      "Scenario": [
+        4,
+        0,
+        1
+      ]
+    }
+  ]
+}

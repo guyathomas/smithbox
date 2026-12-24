@@ -58,7 +58,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Running game, file checks | core-game-link #47, core-game-read-formats and core-game-read-havok #60 | | [game link](handover/game-link-and-file-checks.md) |
 | Text, MCP server | script-text-core #31, core-mcp-host #49 | | |
 | 3D view | renderer-gpu-core #25, renderer-math-camera and renderer-material-definitions #26, renderer-locators #21, renderer-undo-selection #48, renderer-presenter #46, renderer-textures #58, renderer-animation-data #70, renderer-scene-core #78, renderer-resources #79, renderer-scene-pipeline #81, renderer-shaders-basic #82, renderer-flver-geometry #83, renderer-flver-materials #84, renderer-lighting #85, renderer-shaders-flver-base and -surfaces #86, renderer-mesh-proxies #87, renderer-debug-primitives #88, renderer-gizmos-grids #89, renderer-viewport-host #90, renderer-viewport-ui #91 | | [3D view](handover/3d-view.md) |
-| Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67, map-actions | | [maps](handover/map-editor.md) |
+| Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67, map-actions #77, map-placement-rules | | [maps](handover/map-editor.md) |
 | Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35, maptools-recast and maptools-nav-model #56 | maptools-nav-rules, -nvm, -ngp and -generate | [navigation](handover/navigation-mesh.md) |
 | Event scripts, talk scripts | script-emevd-core #64, script-esd-dlse-edd #40, script-esd-core #62 | | [event scripts](handover/event-scripts.md), [talk scripts](handover/talk-scripts.md) |
 | Time acts | script-tae-data #36, script-tae-edit #68 | | [packages/script-tae-edit.md](packages/script-tae-edit.md) |
@@ -67,7 +67,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Sound | script-sound-formats #11, script-sound-backend #38 | | [sound](handover/sound.md) |
 | Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |
 | Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71 | visual-fx-runtime: its first part is in #71, the builder for the older games is missing | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
-| Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70, havok-anim-clip #93, visual-texture-core #94, havok-anim-session | | [animation and textures](handover/animation-textures.md) |
+| Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70, havok-anim-clip #93, visual-texture-core #94, havok-anim-session #95 | | [animation and textures](handover/animation-textures.md) |
 | Havok files | havok-doc-model #69, havok-bank and havok-bhv-backend #73, havok-behavior-core and havok-behavior-ops #80 | | [Havok files](handover/havok-files.md) |
 
 Shared by several areas:

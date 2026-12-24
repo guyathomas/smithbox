@@ -23,6 +23,7 @@ use super::offset::map_offset;
 use super::selection::select;
 use super::views::emit;
 use super::{explained, MapSession, MapViews, Node, OpenMap};
+use crate::placement_rules::{move_map, place_in_world, place_waiting};
 
 /// The task that reads a map. Only [`load_map`] starts it.
 pub(super) const LOAD: &str = "map/load-file";
@@ -134,7 +135,7 @@ impl MapLoads {
     }
 
     /// Whether any view loads a map or has one in its queue.
-    pub(super) fn is_busy(&self) -> bool {
+    pub(crate) fn is_busy(&self) -> bool {
         self.views.values().any(|loads| !loads.running.is_empty() || !loads.queue.is_empty())
     }
 
@@ -349,6 +350,9 @@ fn show(project: &mut Project, args: &LoadTask, loaded: Loaded) -> Result<()> {
             tracing::error!("{}: {error}", args.map);
         }
     }
+    if let Some(transform) = place_in_world(project, &args.map)? {
+        move_map(project, &args.map, &transform)?;
+    }
     let map = project.parts.get::<MapSession>()?.map(map)?;
     log_duplicate_ids(&project.shared, map);
 
@@ -383,6 +387,10 @@ fn go_on(project: &mut Project, view: u32) {
     }
     if project.parts.get::<MapLoads>().is_ok_and(|loads| !loads.is_busy()) {
         follow_link(project);
+        // The link can have started another load
+        if project.parts.get::<MapLoads>().is_ok_and(|loads| !loads.is_busy()) {
+            place_waiting(project);
+        }
     }
 }
 
@@ -401,7 +409,7 @@ fn pick_target(project: &mut Project, view: u32, target: &Target) {
 }
 
 /// Goes on without the loads whose task was cancelled before it began.
-pub(super) fn remove_dead(project: &mut Project) -> Result<()> {
+pub(crate) fn remove_dead(project: &mut Project) -> Result<()> {
     let loads = project.parts.get::<MapLoads>()?;
     let dead = loads.dead(&project.shared);
     if dead.is_empty() {
