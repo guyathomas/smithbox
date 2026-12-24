@@ -15,6 +15,8 @@ pub mod ui_mass_edit;
 pub mod ui_shell_lists;
 pub mod ui_tables;
 pub mod upgrader;
+pub mod weapon_generator;
+mod workflow_file;
 
 use sb_contract::Registry;
 
@@ -34,4 +36,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-param/ui_shell_lists", ui_shell_lists::register);
     r.module("ed-param/ui_tables", ui_tables::register);
     r.module("ed-param/upgrader", upgrader::register);
+    r.module("ed-param/weapon_generator", weapon_generator::register);
 }

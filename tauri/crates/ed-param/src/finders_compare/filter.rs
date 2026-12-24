@@ -11,12 +11,13 @@ use sb_settings::Localization;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::filter_file::{File, MatchMode, Rule, Rules, FILE};
+use super::filter_file::{MatchMode, Rule, Rules, FILE};
 use super::filter_list::ResultList;
 use super::refresh_views;
 use crate::bank::{Against, ParamBanks, ParamDoc};
 use crate::edit_core::ParamViews;
 use crate::search_engine::{help, ParamSearch, RowRef, RowSearch, SearchContext, SearchKind};
+use crate::workflow_file::WorkflowFile;
 
 pub fn register(r: &mut Registry) {
     r.task("param/filter/load", |cx, (): ()| {
@@ -30,7 +31,7 @@ pub fn register(r: &mut Registry) {
 }
 
 /// The filter of a project. It isn't there before the page has asked for it to be loaded.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub(super) struct ModifiedFilter {
     rules: Rules,
     /// Goes up with every change of the rules.
@@ -41,11 +42,25 @@ pub(super) struct ModifiedFilter {
     /// Goes up when the results may be others for another reason than an edit.
     pub round: u32,
     /// Locked while it is read and written, but never by one who has the project locked.
-    file: Arc<Mutex<File>>,
+    file: Arc<Mutex<WorkflowFile>>,
     results: Mutex<HashMap<DocId, Arc<Matches>>>,
 }
 
 impl Part for ModifiedFilter {}
+
+impl Default for ModifiedFilter {
+    fn default() -> Self {
+        Self {
+            rules: Rules::default(),
+            version: 0,
+            is_loaded: false,
+            problem: None,
+            round: 0,
+            file: Arc::new(Mutex::new(WorkflowFile::new(FILE))),
+            results: Mutex::default(),
+        }
+    }
+}
 
 /// What the rules match in one param.
 #[derive(Debug)]
@@ -423,7 +438,7 @@ fn apply(project: &Project, rules: &mut Rules, change: FilterChange) -> Result<(
 
 /// Does something with the file, one after the other. First reads it if it wasn't yet, or if another program wrote it since;
 /// `act` is told about the latter.
-fn with_file<R>(cx: &TaskContext, act: impl FnOnce(&ProjectFiles, &mut File, bool) -> Result<R>) -> Result<R> {
+fn with_file<R>(cx: &TaskContext, act: impl FnOnce(&ProjectFiles, &mut WorkflowFile, bool) -> Result<R>) -> Result<R> {
     let (files, file) = cx.edit(|project| {
         let files = project.parts.get::<ProjectModel>()?.files.clone();
         Ok((files, project.parts.get_or_default::<ModifiedFilter>().file.clone()))
@@ -432,8 +447,7 @@ fn with_file<R>(cx: &TaskContext, act: impl FnOnce(&ProjectFiles, &mut File, boo
     let is_loaded = cx.read(|project| Ok(project.parts.get::<ModifiedFilter>()?.is_loaded))?;
     let has_changed = is_loaded && file.has_changed(&files)?;
     if !is_loaded || has_changed {
-        let (read, mut rules, problem) = File::read(&files)?;
-        *file = read;
+        let (mut rules, problem) = file.read(&files, Rules::read)?;
         let words = cx.shared().get::<Localization>();
         let problem = problem.map(|error| {
             let reason = [error.message, error.details.unwrap_or_default()].join(" ");
@@ -485,7 +499,7 @@ fn change(cx: &TaskContext, change: FilterChange) -> Result<FilterPanel> {
             project.parts.get_mut::<ModifiedFilter>()?.replace(rules.clone());
             Ok(rules)
         })?;
-        let written = file.write(files, &rules).map_err(|error| {
+        let written = rules.to_json().and_then(|json| file.write(files, json)).map_err(|error| {
             let message = words.format("PARAM_ModifiedFilter_File_Not_Saved", &[&FILE, &error.message]);
             AppError { message, ..error }
         });

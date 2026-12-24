@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    { "Key": "PARAM_WeaponGenerator_Action", "Text": "Generate Weapon Infusions" },
+    { "Key": "PARAM_WeaponGenerator_Error_Unknown_Field", "Text": "unknown field" },
+    { "Key": "PARAM_WeaponGenerator_Error_Only_Set", "Text": "text fields only take Set" },
+    { "Key": "PARAM_WeaponGenerator_Error_Unsupported", "Text": "unsupported field type" },
+    { "Key": "PARAM_WeaponGenerator_Error_Not_A_Number", "Text": "value is not a number" },
+    { "Key": "PARAM_WeaponGenerator_Error_No_Sources", "Text": "no source fields" },
+    { "Key": "PARAM_WeaponGenerator_Error_Unknown_Source", "Text": "unknown source field {0}" },
+    { "Key": "PARAM_WeaponGenerator_Error_Source_Not_A_Number", "Text": "source field {0} isn't a number" },
+    { "Key": "PARAM_WeaponGenerator_Error_Out_Of_Range", "Text": "result out of range" },
+    { "Key": "PARAM_WeaponGenerator_Failure", "Text": "{0}: {1}: {2} ({3} rows)" },
+    { "Key": "PARAM_WeaponGenerator_Failures", "Text": "Some rules couldn't be applied. The rows were made without them:" },
+    {
+      "Key": "PARAM_WeaponGenerator_Generate_Rows_TT",
+      "Text": "Add the rows and, if that option is on, their text entries. One undo step takes both back."
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Texts_TT",
+      "Text": "Add FMG entries for the new rows in the primary text language: the title from the infusion's FMG Title template, in the FMG that holds the source's title. A row only gets text if its source has a title."
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_No_Titles",
+      "Text": "The param has no titles in the primary text language, so no text entries can be made."
+    },
+    { "Key": "PARAM_WeaponGenerator_Rule_Field", "Text": "Field" },
+    { "Key": "PARAM_WeaponGenerator_Rule_Op", "Text": "Change" },
+    { "Key": "PARAM_WeaponGenerator_Rule_Value", "Text": "Value" },
+    { "Key": "PARAM_WeaponGenerator_Gone", "Text": "That isn't there any more." },
+    {
+      "Key": "PARAM_WeaponGenerator_File_Damaged",
+      "Text": "Not all of the settings could be read. {0} is kept as it is, with .bak at the end of its name, when you change something here. {1}"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_File_Changed",
+      "Text": "Another program changed the settings. They were read again and your last change wasn't made."
+    },
+    { "Key": "PARAM_WeaponGenerator_File_Not_Saved", "Text": "The settings couldn't be saved in {0}: {1}" }
+  ]
+}
