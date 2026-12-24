@@ -9,6 +9,7 @@ use serde_json::Value;
 use super::clusters::ClusterParams;
 use super::*;
 use crate::gpu_core::{self, check_shader, layouts_of, ShaderFile, ShaderKey};
+use crate::scene_core;
 use crate::scene_pipeline::{self, LightKind, Record, SceneLight};
 
 macro_rules! lines {
@@ -88,7 +89,7 @@ fn entries_are_laid_out_as_in_the_csharp_and_the_shaders() {
             return MapSpotCone(light, at.xyz) * volume.params + LightmapEntry(1u).hdrScale;
         }",
     );
-    let files = [gpu_core::SHADERS, scene_pipeline::SHADERS, SHADERS, &[PROBE]];
+    let files = [gpu_core::SHADERS, scene_core::SHADERS, scene_pipeline::SHADERS, SHADERS, &[PROBE]];
     for shader in ["Probe", "LightClusterBuild"] {
         check_shader(&files, &ShaderKey::new(shader)).unwrap();
     }

@@ -12,9 +12,8 @@
 
 #include "SceneParams.wgsl"
 #include "LightClusters.wgsl"
+#include "Materials.wgsl"
 
-// All records of materials and all tables, in rows of 16 bytes
-@group(4) @binding(0) var<storage, read> materials: array<vec4<f32>>;
 // See LightClusters.wgsl. Without clusters (sceneparam.lightClustersBuilt) it is an empty row.
 @group(0) @binding(7) var<storage, read> lightClusters: array<vec4<u32>>;
 
@@ -53,35 +52,56 @@ const MAP_LIGHT_ROWS: u32 = 6u;
 const LIGHT_VOLUME_ROWS: u32 = 16u;
 const LIGHTMAP_ROWS: u32 = 3u;
 
+fn TableRow(row: u32) -> vec4<f32> {
+    return bitcast<vec4<f32>>(materials[row]);
+}
+
 // `i` counts from the start of the table
 fn MapLightEntry(i: u32) -> mapLight {
     let row = (sceneparam.mapLightStart + i) * MAP_LIGHT_ROWS;
-    let light = sceneLight(materials[row], materials[row + 1u], materials[row + 2u], materials[row + 3u]);
-    return mapLight(light, materials[row + 4u], materials[row + 5u]);
+    let light = sceneLight(TableRow(row), TableRow(row + 1u), TableRow(row + 2u), TableRow(row + 3u));
+    return mapLight(light, TableRow(row + 4u), TableRow(row + 5u));
 }
 
 fn LightVolumeEntry(i: u32) -> lightVolume {
     let row = (sceneparam.irradianceVolumeStart + i) * LIGHT_VOLUME_ROWS;
     return lightVolume(
-        materials[row],
-        materials[row + 1u],
-        mat4x4<f32>(materials[row + 2u], materials[row + 3u], materials[row + 4u], materials[row + 5u]),
-        materials[row + 6u],
-        materials[row + 7u],
-        bitcast<vec4<u32>>(materials[row + 8u]),
-        bitcast<vec4<u32>>(materials[row + 9u]),
-        materials[row + 10u],
-        materials[row + 11u],
-        materials[row + 12u],
-        materials[row + 13u],
+        TableRow(row),
+        TableRow(row + 1u),
+        mat4x4<f32>(TableRow(row + 2u), TableRow(row + 3u), TableRow(row + 4u), TableRow(row + 5u)),
+        TableRow(row + 6u),
+        TableRow(row + 7u),
+        materials[row + 8u],
+        materials[row + 9u],
+        TableRow(row + 10u),
+        TableRow(row + 11u),
+        TableRow(row + 12u),
+        TableRow(row + 13u),
     );
+}
+
+// Whether a light may reach a point, from its first two rows. Most are far away from any given one.
+fn MapLightReaches(i: u32, P: vec3<f32>) -> bool {
+    let row = (sceneparam.mapLightStart + i) * MAP_LIGHT_ROWS;
+    let sphere = TableRow(row);
+    let toLight = sphere.xyz - P;
+    if sphere.w <= 0.0 || dot(toLight, toLight) <= sphere.w * sphere.w {
+        return true;
+    }
+    return TableRow(row + 1u).w < 0.5;
+}
+
+// Whether a point is in the bounds of a volume, from its first two rows
+fn LightVolumeHolds(i: u32, P: vec3<f32>) -> bool {
+    let row = (sceneparam.irradianceVolumeStart + i) * LIGHT_VOLUME_ROWS;
+    return all(P >= TableRow(row).xyz) && all(P <= TableRow(row + 1u).xyz);
 }
 
 // Entry 0 has what the map says of all its lightmaps, see LightmapGlobals in tables.rs
 fn LightmapEntry(i: u32) -> lightmapData {
     let row = (sceneparam.lightmapStart + i) * LIGHTMAP_ROWS;
-    let textures = bitcast<vec4<u32>>(materials[row]);
-    return lightmapData(textures.x, textures.y, materials[row + 1u], materials[row + 2u]);
+    let textures = materials[row];
+    return lightmapData(textures.x, textures.y, TableRow(row + 1u), TableRow(row + 2u));
 }
 
 // Entries of a table that may reach a point

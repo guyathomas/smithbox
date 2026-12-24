@@ -45,4 +45,3 @@ A `LightmapEntry` gives its place in the table back when it is dropped. `Lightma
 ## Not checked
 
 - Nobody else has read it yet, and it has never run on a real graphics card. How much faster the clusters make a picture isn't measured.
-- `MapSpotCone`, how light falls off in a cone, was only read in the C#. The pictures of renderer-shaders-flver-base will compare it.

@@ -38,4 +38,7 @@ pub use scene::{Moment, RenderScene, RenderSet, RenderableId};
 pub use visibility::{Look, View};
 
 /// The shader files of this package, for [`Shaders::new`](crate::gpu_core::Shaders::new)
-pub const SHADERS: &[ShaderFile] = &[("InstanceData.wgsl", include_str!("shaders/InstanceData.wgsl"))];
+pub const SHADERS: &[ShaderFile] = &[
+    ("InstanceData.wgsl", include_str!("shaders/InstanceData.wgsl")),
+    ("Materials.wgsl", include_str!("shaders/Materials.wgsl")),
+];
