@@ -1335,6 +1335,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-preview"
+version = "3.0.0"
+dependencies = [
+ "ed-param",
+ "indexmap",
+ "parking_lot",
+ "sb-assets",
+ "sb-containers",
+ "sb-contract",
+ "sb-edit",
+ "sb-facegen",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-render",
+ "sb-resources",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
 name = "ed-project"
 version = "3.0.0"
 dependencies = [
@@ -2094,6 +2117,7 @@ dependencies = [
  "ed-material",
  "ed-model",
  "ed-param",
+ "ed-preview",
  "ed-project",
  "ed-projectile",
  "ed-sound",

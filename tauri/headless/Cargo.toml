@@ -24,6 +24,7 @@ ed-gparam.workspace = true
 ed-model.workspace = true
 ed-havok.workspace = true
 ed-param.workspace = true
+ed-preview.workspace = true
 ed-project.workspace = true
 ed-projectile.workspace = true
 ed-sound.workspace = true

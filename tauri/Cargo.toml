@@ -16,6 +16,7 @@ sb-containers = { path = "crates/sb-containers" }
 sb-contract = { path = "crates/sb-contract" }
 sb-core = { path = "crates/sb-core" }
 sb-edit = { path = "crates/sb-edit" }
+sb-facegen = { path = "crates/sb-facegen" }
 sb-fields = { path = "crates/sb-fields" }
 sb-gameread = { path = "crates/sb-gameread" }
 sb-fx = { path = "crates/sb-fx" }
@@ -29,6 +30,7 @@ sb-params = { path = "crates/sb-params" }
 sb-process = { path = "crates/sb-process" }
 sb-project = { path = "crates/sb-project" }
 sb-render = { path = "crates/sb-render" }
+sb-resources = { path = "crates/sb-resources" }
 sb-scripts = { path = "crates/sb-scripts" }
 sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
@@ -42,6 +44,7 @@ ed-gparam = { path = "crates/ed-gparam" }
 ed-model = { path = "crates/ed-model" }
 ed-havok = { path = "crates/ed-havok" }
 ed-param = { path = "crates/ed-param" }
+ed-preview = { path = "crates/ed-preview" }
 ed-project = { path = "crates/ed-project" }
 ed-projectile = { path = "crates/ed-projectile" }
 ed-sound = { path = "crates/ed-sound" }
