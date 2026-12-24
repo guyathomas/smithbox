@@ -12,7 +12,7 @@ are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works i
 | renderer-presenter | Written, checked, findings fixed | main, `src/presenter`, `ui/src/lib/viewport/canvas`, `app/examples/frame_speed` |
 | renderer-textures | Written, checked, findings fixed | main, `src/textures` |
 | renderer-scene-core | Written, checked by one other reader, finding fixed | `src/scene_core`, with a report in [renderer-scene-core.md](../formats/renderer-scene-core.md) |
-| renderer-resources | **Unfinished**: every part has code, but only some of it is tested, and nothing is compared with the C# | branch `claude/unfinished-renderer-resources`, with a report in `docs/formats/renderer-resources.md` |
+| renderer-resources | Written, checked by one other reader, findings fixed | `src/resources`, with a report in [renderer-resources.md](../formats/renderer-resources.md) |
 | renderer-scene-pipeline | Not started. What it needs is there | |
 
 Nothing in the program shows a 3D view yet.
@@ -30,8 +30,7 @@ Nothing in the program shows a 3D view yet.
    "Fast enough" answers the first. "Many textures in one draw" must say right. If not, the card reads the wrong
    texture out of the table, and `TexturePools.wgsl` has to change before any material is written. Compare also how dragging feels in
    both programs, at a display scale of 100% and at another.
-2. **renderer-resources**: its report lists what is missing, first of all the comparison with the C# and tests.
-3. **renderer-scene-pipeline**, then the rest of §9.
+2. **renderer-scene-pipeline**, then the rest of §9.
 
 ## Never tried
 
@@ -72,11 +71,6 @@ Nothing in the program shows a 3D view yet.
   already the fewest that work, and less optimization saves only 16 seconds.
 - **Page tests** of two worktrees meet on the ports 23315 and 1431. `pnpm vitest run --api.port=<number>` helps for the first, and
   `unshare -n` with the loopback interface brought up for both.
-- **Merging main into an unfinished branch** gives conflicts in all files of the presenter and the textures, because the branches have the
-  commits from before pull requests 46 and 58 were squashed. Take main's version of everything but the package itself. The least work
-  is a new branch from main with the package's own files taken over:
-  - resources: `src/resources`, `tests/resources.rs`, the report, `pub mod resources` in `lib.rs`, and `sb-containers`, `sb-project`
-    and `sb-settings` in `Cargo.toml`
 
 ## For the maintainer to verify
 
@@ -90,4 +84,4 @@ Nothing in the program shows a 3D view yet.
 - PS3 formats 6, 9 and 22 and the textures of the Switch 2 follow the C#. No file was there to look at.
 - When the tables are full, a texture keeps the default one and nothing tells the user. Whoever loads should.
 - Each package was taken apart by two to four agents that hadn't written it, and that found 36, 32 and 16 faults, some of them grave.
-  Don't leave that step out for renderer-resources.
+  renderer-scene-core and renderer-resources had one other reader each.
