@@ -40,7 +40,7 @@ struct Listed {
 
 impl Listed {
     fn new(texts: &[String]) -> Self {
-        let bytes = texts.iter().flat_map(|text| text.bytes().chain([b'\n']));
+        let bytes = texts.iter().flat_map(|text| text.bytes().chain(*b"\n"));
         let hash =
             bytes.fold(0xcbf2_9ce4_8422_2325_u64, |hash, byte| (hash ^ u64::from(byte)).wrapping_mul(0x100_0000_01b3));
         Self { count: texts.len(), first: texts.iter().take(3).cloned().collect(), hash: format!("{hash:016x}") }

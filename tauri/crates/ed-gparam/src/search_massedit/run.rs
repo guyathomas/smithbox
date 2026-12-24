@@ -50,12 +50,15 @@ pub(super) fn sources(project: &Project, view: u32, scope: Scope) -> Result<Vec<
     Ok(vec![source])
 }
 
+/// The keys of a group and a field.
+type FieldKeys = (String, String);
+
 /// What the names of groups and fields are, and those of values. Each is looked up once.
 struct Names {
     annotations: GparamAnnotations,
     language: String,
     groups: HashMap<String, String>,
-    fields: HashMap<(String, String), (String, Option<Arc<Options>>)>,
+    fields: HashMap<FieldKeys, (String, Option<Arc<Options>>)>,
     enums: HashMap<String, Option<Arc<Options>>>,
 }
 
