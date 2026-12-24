@@ -193,8 +193,9 @@ impl<'a> Reading<'a> {
                 if !self.wants(kind, &source) {
                     return Ok(());
                 }
-                let share = self.take_share(file)?;
-                let data = binder.read(file)?;
+                let mut share = self.take_share(file)?;
+                let data = Bytes::Own(binder.read(file)?).unwrapped(&self.files.options)?;
+                share.resize(data.len() as u64);
                 let compendium = match kind {
                     Kind::Collision => compendium.get_or_insert_with(|| self.compendium(binder)).clone(),
                     _ => None,

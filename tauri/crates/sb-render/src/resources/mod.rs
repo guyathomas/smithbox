@@ -41,6 +41,8 @@ mod progress;
 mod queue;
 mod read;
 mod slot;
+#[cfg(test)]
+mod tests;
 mod texture_source;
 mod uploads;
 

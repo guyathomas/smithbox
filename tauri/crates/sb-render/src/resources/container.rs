@@ -151,25 +151,25 @@ impl Files<'_> {
         self.project.files.fs().try_read(path)?.map(Bytes::Shared).ok_or(ContainerError::Missing)
     }
 
-    /// A split binder: the container has the names, and the data file is beside it
+    /// A split binder: the container has the names, and the data file is beside it with a name like its own
     pub fn open_split(&self, header: &[u8]) -> Result<Binder, ContainerError> {
-        self.split_binder(header, &self.container.path())
+        self.split_binder(header, split_data_path)
     }
 
     /// One whose header is in the container, with the data beside that: DS1 keeps a character's textures so. `None` without the
     /// data, as when the container is only in memory.
     pub fn open_nested_split(&self, header: &[u8], name: &str) -> Result<Option<Binder>, ContainerError> {
-        match self.split_binder(header, name) {
+        match self.split_binder(header, |container| nested_split_data_path(container, name)) {
             Err(ContainerError::Missing) => Ok(None),
             result => result.map(Some),
         }
     }
 
-    fn split_binder(&self, header: &[u8], header_name: &str) -> Result<Binder, ContainerError> {
-        let beside = |container: &str| nested_split_data_path(container, header_name);
+    /// `data_path` says where the data is by the path of the container
+    fn split_binder(&self, header: &[u8], data_path: impl Fn(&str) -> String) -> Result<Binder, ContainerError> {
         let data = match self.container {
-            Container::Project(path) => self.read_project(&VfsPath::new(&beside(path.as_str()))?)?,
-            Container::External(path) => read_external(beside(&path.to_string_lossy()).into())?,
+            Container::Project(path) => self.read_project(&VfsPath::new(&data_path(path.as_str()))?)?,
+            Container::External(path) => read_external(data_path(&path.to_string_lossy()).into())?,
             Container::Memory(_) => return Err(ContainerError::Missing),
         };
         let data = match data {
@@ -198,6 +198,16 @@ impl Files<'_> {
     pub fn format(&self) -> Format {
         format_of(file_name(&self.container.path()))
     }
+}
+
+/// `map/x.tpfbdt.dcx` for `map/x.tpfbhd.dcx`
+fn split_data_path(header: &str) -> String {
+    let mut path = header.to_owned();
+    // Only ASCII changes its case here, so the place is the same in both
+    if let Some(at) = header.to_ascii_lowercase().rfind("bhd") {
+        path.replace_range(at..at + 3, "bdt");
+    }
+    path
 }
 
 fn read_external(path: PathBuf) -> Result<Bytes, ContainerError> {

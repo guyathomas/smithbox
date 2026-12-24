@@ -173,7 +173,7 @@ impl Plan {
         let Some(index) = TextureIndex::of(project.profile.project_type) else { return };
         let holders = index.find(&slot.name).filter(|holder| is_effect_binder(holder.path.as_str()));
         let holders = holders.filter(|holder| project.files.fs().exists(&holder.path));
-        if let Some(best) = holders.min_by_key(|holder| (holder.rank, holder.path.key())) {
+        if let Some(best) = holders.min_by_key(|holder| (holder.rank, holder.path.as_str().to_ascii_uppercase())) {
             add(&mut self.better, best.path.clone(), slot);
         }
     }
@@ -254,7 +254,16 @@ impl Plan {
         self.pool.state.lock().is_complete(&Container::from(path))
     }
 
+    /// From now on what a rule named counts as tried, until it has brought its texture
+    pub fn has_begun(&self) {
+        let pairs = |(path, names): &(VfsPath, Vec<String>)| {
+            names.iter().map(|name| (path.clone(), name.clone())).collect::<Vec<_>>()
+        };
+        self.pool.tried.lock().by_rule.extend(self.by_rule.iter().flat_map(pairs));
+    }
+
     fn load(self, shared: &Arc<Shared>) -> Load {
+        self.has_begun();
         let pool = Pool::new(shared.clone(), self.pool.clone());
         let job = Some(shared.settings.lock().missing_textures_job.clone());
         let options = LoadOptions { kinds: Kind::Texture.into(), job, ..Default::default() };
@@ -267,8 +276,6 @@ impl Plan {
         for (container, names) in self.by_rule {
             // These containers have the textures of many models, and often a single one is missing
             let only = Some(names.iter().collect());
-            let pairs = names.into_iter().map(|name| (container.clone(), name));
-            self.pool.tried.lock().by_rule.extend(pairs);
             loads.push(pool.load_container(container, &LoadOptions { only, ..options.clone() }));
         }
         let by_index = pool.load_containers(&self.by_index, &options);

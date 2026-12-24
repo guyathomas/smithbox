@@ -362,7 +362,11 @@ impl PoolState {
         let Some(at) = known.running.iter().position(|running| running.job == job) else { return };
         let Running { options, misses_something, .. } = known.running.swap_remove(at);
         if is_complete && !misses_something && options.only.is_none() {
-            let (kinds, access) = known.complete.unwrap_or((Kinds::NONE, options.access));
+            let does_all_of = |(kinds, access): &(Kinds, AccessLevel)| {
+                options.kinds.contains_all(*kinds) && options.access >= *access
+            };
+            let (kinds, access) =
+                known.complete.filter(|done| !does_all_of(done)).unwrap_or((Kinds::NONE, options.access));
             known.complete = Some((kinds | options.kinds, access.min(options.access)));
         }
     }

@@ -13,8 +13,8 @@ use super::queue::Queue;
 
 /// A shorter load isn't shown, because it would only flicker
 const DELAY: Duration = Duration::from_millis(250);
-/// How often listeners hear of changes. It is also how long the  are kept at least when a load has ended, in case another
-/// one follows.
+/// How often listeners hear of changes. It is also how long the counts are kept at least when a load has ended, in
+/// case another one follows.
 pub(super) const TICK: Duration = Duration::from_millis(100);
 
 /// What is shown of the loads that are running. All of it is empty while there is nothing to show.

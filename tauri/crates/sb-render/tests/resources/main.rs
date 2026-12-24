@@ -1,6 +1,9 @@
 //! Loads made-up containers from a project in a temporary folder. The kinds of resources that other packages bring are made of plain
 //! text here. Every wait has an end, so that something that hangs fails.
 
+mod compared;
+
+#[path = "../common/mod.rs"]
 mod common;
 
 use std::path::PathBuf;
@@ -33,6 +36,8 @@ impl Drop for TempFolder {
 
 /// Made of a file: `wait` before its text makes it take a while, `fail` and `panic` are what they say
 struct Model(String);
+struct Navmesh(String);
+struct HavokNavmesh(String);
 struct Collision {
     text: String,
     types: Option<Arc<String>>,
@@ -44,6 +49,14 @@ impl Resource for Model {
 
 impl Resource for Collision {
     const KIND: Kind = Kind::Collision;
+}
+
+impl Resource for Navmesh {
+    const KIND: Kind = Kind::Navmesh;
+}
+
+impl Resource for HavokNavmesh {
+    const KIND: Kind = Kind::HavokNavmesh;
 }
 
 fn load_model(data: &[u8], context: &LoadContext) -> Result<Model, String> {
@@ -63,6 +76,10 @@ fn load_collision(data: &[u8], context: &LoadContext) -> Result<Collision, Strin
     let types = |bytes: &[u8]| String::from_utf8(bytes.to_vec()).unwrap();
     let types = context.compendium.as_ref().map(|compendium| compendium.parsed(types));
     Ok(Collision { text: String::from_utf8(data.to_vec()).unwrap(), types })
+}
+
+fn text(data: &[u8]) -> Result<String, std::string::FromUtf8Error> {
+    String::from_utf8(data.to_vec())
 }
 
 /// Dropped from the top, so the card goes last
@@ -95,6 +112,7 @@ fn open(game: ProjectType) -> Option<Project> {
     let tables = TextureTables::new(&gpu, sizes).unwrap();
     let settings = LoadSettings::of(&settings, game, "Additional");
     let loaders = Loaders::default().with(load_model).with(load_collision);
+    let loaders = loaders.with(|data, _| text(data).map(Navmesh)).with(|data, _| text(data).map(HavokNavmesh));
     let resources = Resources::new(project.clone(), gpu.clone(), tables.clone(), loaders, settings.clone()).unwrap();
     Some(Project { resources, tables, settings, project, folder, _gpu: gpu })
 }
