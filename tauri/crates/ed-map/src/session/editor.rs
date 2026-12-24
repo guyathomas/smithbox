@@ -12,6 +12,7 @@ use super::selection::select;
 use super::unloading::unload_map;
 use super::{history, saving, MapSession, MapViews, OpenMap, EDITOR};
 use crate::check_search::VanillaMaps;
+use crate::havok_banks::HavokFiles;
 use crate::placement_rules::PlacementRules;
 
 /// The Map Editor as the host knows it (`MapEditorScreen`).
@@ -35,6 +36,7 @@ impl Editor for MapEditor {
             project.parts.insert(MapLoads::new(cx.host()));
             project.parts.insert(PlacementRules::default());
             project.parts.insert(VanillaMaps::default());
+            project.parts.insert(HavokFiles::default());
             Ok(())
         })
     }
@@ -57,6 +59,7 @@ impl Editor for MapEditor {
         project.parts.remove::<MapSession>();
         project.parts.remove::<PlacementRules>();
         project.parts.remove::<VanillaMaps>();
+        project.parts.remove::<HavokFiles>();
     }
 
     fn unsaved(&self, project: &Project) -> Vec<UnsavedFile> {

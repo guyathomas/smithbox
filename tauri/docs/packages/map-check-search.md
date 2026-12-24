@@ -28,10 +28,6 @@ Rows of the list `map/entities` have the status as `vanilla`. Its argument `sear
 - Call `map/vanilla/read` when a map is loaded. Until then all statuses are `None`, and `modified` and `added` find nothing.
 - A broken reference has the `path` of its field, to clear it with `map/field/clear-references`.
 
-## Left out
-
-The warning about a connect whose collision isn't in the files of its map. It needs the collision files, which come with map-havok-banks.
-
 ## Different on purpose
 
 - References inside shapes are checked too, and those to an event of a type that a save doesn't look in, as `PatrolInfoName` in Bloodborne. Both make a save fail.

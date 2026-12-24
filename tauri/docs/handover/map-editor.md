@@ -15,11 +15,12 @@ the design that all editors share is in `architecture.md`.
 | map-entities | `crates/ed-map/src/entities` | merged, #67. Where objects are, what they are called, who refers to whom |
 | map-actions | `crates/ed-map/src/actions` | merged, #77. The steps that edit maps |
 | map-placement-rules | `crates/ed-map/src/placement_rules` | merged, #96. Where maps and what is in them are put. [Its own page](../packages/map-placement-rules.md) |
-| map-check-search | `crates/ed-map/src/check_search` | The check before a save, the game's maps to compare with, search. [Its own page](../packages/map-check-search.md) |
+| map-check-search | `crates/ed-map/src/check_search` | merged, #97. The check before a save, the game's maps to compare with, search. [Its own page](../packages/map-check-search.md) |
+| map-havok-banks | `crates/ed-map/src/havok_banks` | Collision and nav mesh files, and the NVA files that place them. [Its own page](../packages/map-havok-banks.md) |
 
 A second agent checked those up to map-actions against the C#. Nothing has a window yet: commands and types are in
 `ui/src/bindings/ed-map/`. `packages.tsv` has the next ones: map-ds2-generators,
-map-havok-banks, map-companion-banks, and then the pages, starting with map-shell-ui.
+map-companion-banks, and then the pages, starting with map-shell-ui.
 
 ## map-actions
 

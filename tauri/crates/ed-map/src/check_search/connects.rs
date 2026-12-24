@@ -7,11 +7,12 @@ use sb_project::project_model::ProjectModel;
 use sb_settings::localization::Argument;
 
 use super::check::{Check, ProblemKind, Severity};
+use crate::havok_banks::{HavokFiles, Layer};
 use crate::placement_rules::connects::{
     can_be_active, connects, is_open_world, target_name, LOAD_LEVELS, MAX_FOREIGN_AREAS, MAX_TARGETS, WORLD_STATES,
 };
 use crate::placement_rules::map_numbers;
-use crate::session::EntityKind;
+use crate::session::{EntityKind, FileKind};
 
 /// The connect collisions of Elden Ring. The game copies their targets into a list without looking whether they fit, and
 /// stops with too many other areas. The rest are connects that do nothing.
@@ -29,6 +30,18 @@ pub(super) fn check_connects(check: &mut Check) -> Result<()> {
     }
     let known: HashSet<_> =
         maps(check.project.parts.get::<ProjectModel>()?).into_iter().map(|map| map.name.to_ascii_lowercase()).collect();
+    // `None` while the collision of the map isn't loaded. A connect needs a high one
+    let files = check.project.parts.get::<HavokFiles>().ok();
+    let files = files.filter(|files| {
+        files.of(map.id(), FileKind::Collision).any(|file| Layer::of(file.name()) == Some(Layer::High))
+    });
+    let has_file = files.map(|files| {
+        |model: &str| {
+            let name =
+                format!("h{}_{}.hkx.dcx", map.name().get(1..).unwrap_or_default(), model.get(1..).unwrap_or_default());
+            files.find(map.id(), FileKind::Collision, &name).is_some()
+        }
+    });
     let own_area = map_numbers(map.name()).map(|[area, ..]| area);
     let (mut targets, mut areas) = (HashSet::new(), BTreeSet::new());
     let (mut one_too_many, mut area_too_many) = (None, None);
@@ -52,6 +65,12 @@ pub(super) fn check_connects(check: &mut Check) -> Result<()> {
             }
         }
         let model = part.model_name.as_deref().unwrap_or_default();
+        if let Some(has_file) = &has_file {
+            if model.chars().count() > 1 && !has_file(model) {
+                let binder = format!("h{}", map.name().get(1..).unwrap_or_default());
+                warn("MAP_SaveCheck_Issue_Connect_No_Collision_File", &[&model, &binder]);
+            }
+        }
         match connect.collision_name.as_deref().filter(|name| !name.is_empty()) {
             None => warn("MAP_SaveCheck_Issue_Connect_No_Collision", &[]),
             Some(name) => {

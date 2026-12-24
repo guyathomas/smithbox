@@ -1256,6 +1256,7 @@ dependencies = [
 name = "ed-map"
 version = "3.0.0"
 dependencies = [
+ "base64 0.22.1",
  "ed-param",
  "indexmap",
  "parking_lot",
@@ -1265,11 +1266,13 @@ dependencies = [
  "sb-core",
  "sb-edit",
  "sb-fields",
+ "sb-havok",
  "sb-io",
  "sb-mapfiles",
  "sb-maps",
  "sb-msb",
  "sb-nav",
+ "sb-navmesh",
  "sb-params",
  "sb-project",
  "sb-settings",

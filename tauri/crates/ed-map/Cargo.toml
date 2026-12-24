@@ -24,6 +24,9 @@ sb-io.workspace = true
 sb-msb.workspace = true
 sb-mapfiles.workspace = true
 sb-params.workspace = true
+sb-havok.workspace = true
+sb-nav.workspace = true
+sb-navmesh.workspace = true
 ed-param.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
@@ -34,4 +37,4 @@ ts-rs.workspace = true
 uuid.workspace = true
 
 [dev-dependencies]
-sb-nav.workspace = true
+base64.workspace = true
