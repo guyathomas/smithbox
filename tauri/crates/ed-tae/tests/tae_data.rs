@@ -694,6 +694,19 @@ fn sources_close_when_nothing_needs_them() {
     assert!(!release("c3000"));
 }
 
+#[test]
+fn a_load_is_searched_once() {
+    let world = elden_ring();
+    // Of a load that was at the same time, a scan can begin when the banks are those of this one already
+    TimeActEditor.load(&world.cx()).unwrap();
+    for _ in 0..4 {
+        let call = Call { name: "tae/scan".to_owned(), project: Some(world.id), args: Value::Null };
+        world.host.call(call).unwrap();
+    }
+    thread::sleep(Duration::from_millis(500));
+    assert_eq!(world.read(|_, banks| banks.all_sources().count()), 4);
+}
+
 fn world_source(banks: &TimeActBanks, name: &str) -> u32 {
     banks.model_sources().find(|source| source.name == name).unwrap().uid
 }

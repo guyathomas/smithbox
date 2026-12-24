@@ -50,7 +50,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         }
         unload(project)?;
         project.parts.insert(assets.take().unwrap_or_default());
-        let scan = Scan { number: project.new_id(), done: 0, total };
+        let scan = Scan { number: project.new_id(), is_taken: false, done: 0, total };
         project.parts.insert(TimeActBanks::new(scan));
         project.parts.insert(TimeActViews::default());
         TimeActViews::announce(project);
@@ -125,7 +125,7 @@ pub(super) fn scan(cx: &TaskContext) -> Result<()> {
     let start = cx.edit(|project| {
         let banks = project.parts.get_mut::<TimeActBanks>()?;
         // It belongs to `load`, which starts it once
-        let is_new = banks.scan.done == 0 && banks.all_sources().next().is_none();
+        let is_new = !std::mem::replace(&mut banks.scan.is_taken, true);
         let number = banks.scan.number;
         let model = project.parts.get::<ProjectModel>()?.clone();
         Ok(is_new.then_some((number, model, Reading::of(project)?)))
