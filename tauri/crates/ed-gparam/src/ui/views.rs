@@ -17,6 +17,7 @@ use ts_rs::TS;
 use super::{history, text, EDITOR};
 use crate::gparam_core::{list, open, Field, GparamDoc, GparamFiles, Group};
 use crate::search_massedit::{self, Resolved, Spots};
+use crate::transfer;
 
 /// The views of the editor. There is always one. A closed one leaves its place empty for the next, so that the numbers of the
 /// others stay.
@@ -260,6 +261,7 @@ impl GparamViews {
         }
         project.forget(history(view))?;
         search_massedit::forget(project, view);
+        transfer::forget(project, view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }

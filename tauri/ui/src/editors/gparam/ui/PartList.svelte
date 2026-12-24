@@ -19,6 +19,8 @@
   import { defineMenus, defineShortcuts, keyText } from '$lib/shell'
   import type { MissingFromGparam } from '../../../bindings/ed-gparam/ui'
   import { targetMenu } from '../search_massedit/targets'
+  import { transferMenu, transferShortcuts, useTransfer } from '../transfer/actions.svelte'
+  import Buttons from '../transfer/Buttons.svelte'
   import Header from './Header.svelte'
   import { partCog, partMenu, partMenubar, settingKeys, type PartActions, type PartKind } from './menus'
   import { run, settingsOf, useGparam } from './shared.svelte'
@@ -45,6 +47,12 @@
   const { api, view, answer } = gparam
   const panel = $derived(gparam.panel)
   const settings = settingsOf(settingKeys)
+  const transfer = useTransfer(
+    api,
+    view,
+    untrack(() => kind),
+    () => panel,
+  )
   let list = $state<ReturnType<typeof VirtualList>>()
 
   const shown = $derived(kind === 'Group' ? panel?.group : panel?.field)
@@ -81,6 +89,7 @@
   defineShortcuts([
     { id: 'Add', context, run: () => (has.add && !isDialogOpen() ? actions.add() : false) },
     { id: 'Delete', context, run: () => (has.remove ? actions.remove() : false) },
+    ...transferShortcuts(context, transfer),
   ])
   defineMenus({ editor: 'gparam', edit: () => [partMenubar(kind, has, actions)] })
 </script>
@@ -118,6 +127,7 @@
         disabled={!has.remove}
         onclick={actions.remove}
       />
+      <Buttons {kind} act={transfer} />
     </Header>
     <div class="list">
       <VirtualList
@@ -129,7 +139,11 @@
         multiple={false}
         active={shown?.id}
         outdated={gparam.outdated}
-        menu={(row) => [...partMenu(kind, row, has.add, actions), ...targetMenu(kind, api.id, view.view, row, panel)]}
+        menu={(row) => [
+          ...partMenu(kind, row, has.add, actions),
+          ...transferMenu(kind, !!row, transfer),
+          ...targetMenu(kind, api.id, view.view, row, panel),
+        ]}
       >
         {#snippet empty()}
           <EmptyState

@@ -208,7 +208,7 @@ fn joined(old: &Value, parts: Vec<FieldValue>) -> Value {
 }
 
 /// `Convert.ToString`, for the clipboard.
-pub(super) fn to_text(value: &Value) -> String {
+pub(crate) fn to_text(value: &Value) -> String {
     let vector = || {
         let parts: Vec<_> = parts(value).iter().map(props::format).collect();
         format!("<{}>", parts.join(", "))
