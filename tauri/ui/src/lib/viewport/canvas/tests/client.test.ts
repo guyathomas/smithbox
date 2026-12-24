@@ -147,8 +147,10 @@ test('without the socket it asks through commands', async () => {
   expect(shown).toEqual([])
   ready = 1
   await vi.waitFor(() => expect(shown.length).toBe(1))
-  ready = 2
   const number = client.add(wheel(5))
+  // A request from before the input can still be on its way, and would take the picture
+  await vi.waitFor(() => expect(seen.at(-1)!.request.input).toBe(number))
+  ready = 2
   await vi.waitFor(() => expect(shown.length).toBe(2))
   expect(shown[1]!.input).toBe(number)
   expect(seen.flatMap((args) => args.request.events)).toEqual([wheel(5)])
