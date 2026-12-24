@@ -60,7 +60,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | 3D view | renderer-gpu-core #25, renderer-math-camera and renderer-material-definitions #26, renderer-locators #21, renderer-undo-selection #48, renderer-presenter #46, renderer-textures #58, renderer-animation-data #70, renderer-scene-core #78, renderer-resources #79, renderer-scene-pipeline #81, renderer-shaders-basic #82, renderer-flver-geometry #83, renderer-flver-materials #84, renderer-lighting #85, renderer-shaders-flver-base and -surfaces #86, renderer-mesh-proxies #87, renderer-debug-primitives #88, renderer-gizmos-grids #89, renderer-viewport-host #90, renderer-viewport-ui #91 | | [3D view](handover/3d-view.md) |
 | Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67, map-actions #77, map-placement-rules #96, map-check-search #97, map-havok-banks #98, map-ds2-generators #99, havok-break-data #100 | | [maps](handover/map-editor.md) |
 | Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35, maptools-recast and maptools-nav-model #56 | maptools-nav-rules, -nvm, -ngp and -generate | [navigation](handover/navigation-mesh.md) |
-| Event scripts, talk scripts | script-emevd-core #64, script-emevd-ui #111, script-emevd-code-tools #112, script-esd-dlse-edd #40, script-esd-core #62 | | [event scripts](handover/event-scripts.md), [page](packages/script-emevd-ui.md), [tools](packages/script-emevd-code-tools.md), [talk scripts](handover/talk-scripts.md) |
+| Event scripts, talk scripts | script-emevd-core #64, script-emevd-ui #111, script-emevd-code-tools #112, script-esd-dlse-edd #40, script-esd-core #62, script-esd-ui #113 | | [event scripts](handover/event-scripts.md), [page](packages/script-emevd-ui.md), [tools](packages/script-emevd-code-tools.md), [talk scripts](handover/talk-scripts.md), [page](packages/script-esd-ui.md) |
 | Time acts | script-tae-data #36, script-tae-edit #68 | | [packages/script-tae-edit.md](packages/script-tae-edit.md) |
 | Cutscenes | script-cutscene-core #106 | | [packages/script-cutscene-core.md](packages/script-cutscene-core.md) |
 | GPARAM | script-gparam-core #57, script-gparam-ui #107, script-gparam-search-massedit #108, script-gparam-transfer #109 | | [GPARAM](handover/gparam.md) |
@@ -133,6 +133,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W36 | The text merge with an installed game: a mod folder and another project, with the numbers that the C# program shows for them. Steps in [script-text-merge](packages/script-text-merge.md) | Text merge |
 | W37 | The Event Flags tool of the Param Editor beside a running game without anti-cheat: flags that change show up, and one that is changed there changes in the game. Steps in [core-event-flags](packages/core-event-flags.md) | the event flags in every editor |
 | W38 | The EMEVD Editor's tools and Code window with an installed game: a script is edited, undone and saved, a template inserted, a flag found and replaced. Steps in [script-emevd-code-tools](packages/script-emevd-code-tools.md) | EMEVD Editor tools |
+| W39 | The ESD Editor with an installed game: a talk script as blocks, a value, a test and a new state edited, undone and saved, and the game runs it. Steps in [script-esd-ui](packages/script-esd-ui.md) | ESD Editor |
 
 ### With real game files, for each game you have
 
@@ -172,7 +173,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G32 | Upgrade data can be made from an older `regulation.bin` | param upgrader |
 | G33 | A patch with all params exports and imports in good time, with the same result as in C# | patches |
 | G34 | Armored Core VI: names, parts and colours of a design are those of the C# program, and a changed and a new design show in the game | AC Assembly |
-| G35 | Demon's Souls: a talk script with one changed value, saved here, shows only that change in the C# program. Can be tried once there is an ESD Editor | saving talk scripts of that game |
+| G35 | Demon's Souls: a talk script with one changed value, saved here, shows only that change in the C# program. Now possible with the ESD Editor | saving talk scripts of that game |
 | G36 | AI scripts of each game show no syntax problems, and Japanese text is right. Can be tried once there is a Lua Editor | Lua Editor, battle simulation |
 | G37 | An assistant compares a param row and a text with the game's and reverts one; Smithbox can undo that; it saves | MCP tools for params and texts |
 | G38 | An assistant reads 16 bytes of a large `.bdt` and gets them at once | MCP tools for files |

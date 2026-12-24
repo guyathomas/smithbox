@@ -71,7 +71,6 @@ Other editors search all event files for a number with the link `emevd/search/<v
 - After an edit of a script the lines that stayed are still the same ones: they stay selected and keep their comments. C# makes all lines of
   a changed event anew.
 - A script typed over a file that was changed elsewhere is refused. C# writes over the change.
-- The link from a flag to the talk scripts that use it comes with script-esd-ui.
 
 ## Tests
 

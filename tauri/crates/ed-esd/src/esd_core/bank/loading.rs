@@ -26,6 +26,7 @@ use super::links::Opener;
 use super::{comments, explained, text, text_of, Container, EsdBank, EsdFile, Origin, EDITOR};
 use crate::esd_core::catalog::Catalog;
 use crate::esd_core::{count_objects, EsdModel};
+use crate::ui::EsdViews;
 
 const EXTENSIONS: [&str; 4] = ["esd", "talkesdbnd", "chresdbnd", "menuesdbnd"];
 
@@ -73,6 +74,8 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         }
         tracing::info!("{}", text(project, "ESD_Data_Setup_Primary_Bank_PASS", &[&bank.listed.len()]));
         project.parts.insert(bank);
+        project.parts.insert(EsdViews::default());
+        crate::tools::prepare(project);
         // A link of another editor may wait for a file of the list that was there before
         announce_read(project, Vec::new());
         Ok(())
@@ -96,6 +99,8 @@ pub fn unload(project: &mut Project) -> Result<()> {
         project.close_doc(doc)?;
     }
     project.parts.remove::<EsdBank>();
+    project.parts.remove::<EsdViews>();
+    crate::tools::forget_all(project);
     Ok(())
 }
 
@@ -412,17 +417,17 @@ impl Editor for EsdEditor {
         }
     }
 
-    /// Follows `select/<container>[/<ESD>[/<machine ID>]]` and `search/<number>`. The page opens the container and
-    /// selects, because reading a file takes time; here it is only checked that there is such a container.
-    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
-        match command {
-            ["select", name, ..] => match project.parts.get::<EsdBank>()?.find(name) {
-                Some(_) => Ok(()),
-                None => Err(AppError::not_found(text(project, "ESD_Data_Log_Failed_to_Find_File", &[name]))),
-            },
-            ["search", number, ..] if number.trim().parse::<i64>().is_ok() => Ok(()),
-            _ => Err(AppError::unsupported(format!("There is no \"esd/{}\"", command.join("/")))),
+    fn reveal(&self, project: &mut Project, view: u32, objects: &[u32]) {
+        // The view can have been closed meanwhile
+        if let Err(error) = EsdViews::show(project, view, objects) {
+            tracing::debug!("A block isn't shown: {error}");
         }
+    }
+
+    /// Follows `select/<container>[/<ESD>[/<machine ID>]]` and `search/<number>`. The page opens a container that isn't
+    /// read, because that takes time.
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        EsdViews::navigate(project, command)
     }
 
     // `refuse` isn't there on purpose: a save has its own copy of what it writes, so everything can be edited meanwhile.

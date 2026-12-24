@@ -1,0 +1,14 @@
+{
+  "Entries": [
+    { "Key": "ESD_View_Last", "Text": "The last view stays open." },
+    { "Key": "ESD_List_No_Match", "Text": "Nothing matches the search." },
+    { "Key": "ESD_Step_Insert_Command", "Text": "Insert Command" },
+    { "Key": "ESD_Step_Move_Command", "Text": "Move Command" },
+    { "Key": "ESD_Step_Set_Target", "Text": "Set Target" },
+    { "Key": "ESD_Step_Set_Arg", "Text": "Edit Argument" },
+    { "Key": "ESD_Step_Set_Test", "Text": "Edit Test" },
+    { "Key": "ESD_Step_Change_Command", "Text": "Change Command" },
+    { "Key": "ESD_Step_Set_Machine", "Text": "Change Called Machine" },
+    { "Key": "ESD_Step_Remove_Arg", "Text": "Remove Argument" }
+  ]
+}

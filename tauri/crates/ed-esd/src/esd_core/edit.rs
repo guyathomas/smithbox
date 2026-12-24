@@ -60,6 +60,18 @@ impl Step {
         uids
     }
 
+    /// The ids of the blocks in the order that a view looks for one to show: what was added, the states first, then what was
+    /// changed.
+    pub fn to_show(&self) -> Vec<u32> {
+        let (mut uids, others): (Vec<_>, Vec<_>) =
+            self.added.iter().copied().partition(|block| matches!(block, Block::State(_)));
+        uids.extend(others);
+        let mut uids: Vec<_> = uids.into_iter().map(Block::uid).collect();
+        let changed = self.uids().into_iter().filter(|uid| !uids.contains(uid)).collect::<Vec<_>>();
+        uids.extend(changed);
+        uids
+    }
+
     /// Nothing that counts was touched.
     pub fn is_empty(&self) -> bool {
         self.states.is_empty()

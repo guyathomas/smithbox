@@ -113,6 +113,7 @@ const arg: EmevdArgProperties = {
   refers: null,
   warning: null,
   link: null,
+  talkLink: null,
   pick: null,
   slot: null,
   slotSource: null,

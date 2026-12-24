@@ -111,6 +111,7 @@ impl World {
             project_path: folder.join("project").display().to_string(),
             data_path: folder.join("game").display().to_string(),
             enable_emevd_editor: true,
+            enable_esd_editor: true,
             enable_map_editor: true,
             enable_param_editor: true,
             ..Descriptor::default()

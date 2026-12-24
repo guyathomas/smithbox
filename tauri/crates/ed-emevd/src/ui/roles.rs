@@ -246,6 +246,17 @@ impl<'a> Roles<'a> {
         Some(RoleLink { commands, tip })
     }
 
+    /// To what the talk scripts do with an event flag.
+    pub fn talk_link(&self, line: &Line, arg: &DecodedArg) -> Option<RoleLink> {
+        let value = id_of(arg.value);
+        let is_flag = arg.def.role == ArgRole::EventFlag && value > 0 && line.param(arg.offset).is_none();
+        let has_editor = self.project.parts.get::<ProjectModel>().ok()?.descriptor.enable_esd_editor;
+        (is_flag && has_editor).then(|| RoleLink {
+            commands: vec![format!("esd/search/{value}")],
+            tip: self.words.format("EMEVD_Role_Link_Flag_Esd_TT", &[&value]),
+        })
+    }
+
     fn entity(&self, id: i64) -> Option<&'a MapEntity> {
         self.project.parts.get::<EmevdViews>().ok()?.map_names.find(self.map?, id)
     }

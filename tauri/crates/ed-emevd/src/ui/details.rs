@@ -174,6 +174,8 @@ pub struct ArgProperties {
     /// Why the game ignores the event flag that it is. The first line says it in short.
     pub warning: Option<String>,
     pub link: Option<RoleLink>,
+    /// Of an event flag: the search in the talk scripts.
+    pub talk_link: Option<RoleLink>,
     /// The list to pick a value from, for a role that has one.
     pub pick: Option<Pick>,
     /// The parameter of the event that sets it: `X0_4`.
@@ -276,6 +278,7 @@ fn arg_properties(
         refers: roles.describe(line, arg),
         warning: roles.flag_warning(line, arg),
         link: roles.link(line, arg),
+        talk_link: roles.talk_link(line, arg),
         pick: pick_of(project, at.file, line, arg),
         slot: param.map(slot_name),
         slot_source: param.map(|param| param.source_start_byte),

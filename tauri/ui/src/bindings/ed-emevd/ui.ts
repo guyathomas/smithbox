@@ -51,6 +51,10 @@ refers: string | null,
  */
 warning: string | null, link: EmevdRoleLink | null, 
 /**
+ * Of an event flag: the search in the talk scripts.
+ */
+talkLink: EmevdRoleLink | null, 
+/**
  * The list to pick a value from, for a role that has one.
  */
 pick: EmevdPick | null, 

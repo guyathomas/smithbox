@@ -135,6 +135,10 @@
           {const { commands, tip } = $derived(arg.link)}
           <IconButton icon="Link" plain label={tip} onclick={() => run(follow(commands))} />
         {/if}
+        {#if arg.talkLink}
+          {const { commands, tip } = $derived(arg.talkLink)}
+          <IconButton icon="CommentO" plain label={tip} onclick={() => run(follow(commands))} />
+        {/if}
         {#if arg.warning !== null}
           <span
             class="warning"
