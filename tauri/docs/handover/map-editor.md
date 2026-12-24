@@ -17,7 +17,8 @@ the design that all editors share is in `architecture.md`.
 | map-placement-rules | `crates/ed-map/src/placement_rules` | merged, #96. Where maps and what is in them are put. [Its own page](../packages/map-placement-rules.md) |
 | map-check-search | `crates/ed-map/src/check_search` | merged, #97. The check before a save, the game's maps to compare with, search. [Its own page](../packages/map-check-search.md) |
 | map-havok-banks | `crates/ed-map/src/havok_banks` | merged, #98. Collision and nav mesh files, and the NVA files that place them. [Its own page](../packages/map-havok-banks.md) |
-| map-ds2-generators | `crates/ed-map/src/generators` | Generators, events and object instances of Dark Souls II. [Its own page](../packages/map-ds2-generators.md) |
+| map-ds2-generators | `crates/ed-map/src/generators` | merged, #99. Generators, events and object instances of Dark Souls II. [Its own page](../packages/map-ds2-generators.md) |
+| havok-break-data | `crates/ed-map/src/break_data` | What the objects of a map break into. [Its own page](../packages/havok-break-data.md) |
 
 A second agent checked those up to map-actions against the C#. Nothing has a window yet: commands and types are in
 `ui/src/bindings/ed-map/`. `packages.tsv` has the next ones: map-companion-banks, and then the pages, starting with
@@ -43,11 +44,11 @@ What is there:
 - Commands `map/object/*`, `map/field/*` and `map/light-atlas/*`.
 
 **Left out**
-- Moving, duplicating or deleting rows of Dark Souls II (`EntityData::Rows`), entries inside others (`EntityData::Inside`), and
-  duplicating an object with children. They answer `Unsupported`.
+- Moving, duplicating or deleting entries inside others (`EntityData::Inside`), and duplicating an object with children. They answer
+  `Unsupported`.
 - `PropertyEdit::Revert` needs the vanilla value from the caller. `EntityRenameAction.ApplyMapObjectNames` isn't ported.
 - Creating a light with the command: `add` and `create` need the node of its light file.
-- Break data, navigation data, Havok banks, wall paint and edges belong to later packages.
+- Navigation data, wall paint and edges belong to later packages.
 
 **What others have to know**
 - Call `project.take_back()` before making a step. The commands do.
