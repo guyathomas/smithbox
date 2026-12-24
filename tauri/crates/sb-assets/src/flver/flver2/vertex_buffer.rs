@@ -21,46 +21,45 @@ const EDGE_COMPRESSED: i32 = 0x6000_0000;
 
 /// A buffer with where its data is.
 #[derive(Debug, Clone)]
-pub(super) struct RawBuffer {
+pub struct BufferEntry {
     pub buffer: VertexBuffer,
     pub vertex_size: i32,
     pub vertex_count: i32,
-    pub buffer_offset: i32,
+    /// From the start of the file.
+    pub data_offset: i64,
 }
 
-impl RawBuffer {
-    pub fn read(br: &mut Reader) -> Result<Self> {
+impl BufferEntry {
+    pub(super) fn read(br: &mut Reader, data_offset: i64) -> Result<Self> {
         let buffer_index = br.read_i32()?;
         let layout_index = br.read_i32()?;
         let vertex_size = br.read_i32()?;
         let vertex_count = br.read_i32()?;
         assert_zeros(br, 2)?;
         br.read_i32()?; // Buffer length
-        let buffer_offset = br.read_i32()?;
+        let data_offset = data_offset + i64::from(br.read_i32()?);
         let buffer = VertexBuffer {
             edge_compressed: buffer_index & EDGE_COMPRESSED != 0,
             buffer_index: buffer_index & !EDGE_COMPRESSED,
             layout_index,
         };
-        Ok(Self { buffer, vertex_size, vertex_count, buffer_offset })
+        Ok(Self { buffer, vertex_size, vertex_count, data_offset })
     }
 
     /// Fails if the buffer can't hold the vertices, before they take up memory.
-    pub fn check_vertex_count(
+    pub(super) fn check_vertex_count(
         &self,
         br: &Reader,
         layouts: &[BufferLayout],
         vertex_count: i32,
         edge_index_groups: Option<&[EdgeIndexGroup]>,
-        data_offset: i32,
     ) -> Result<()> {
         let layout = item(layouts, self.buffer.layout_index, "Buffer layout")?;
         if self.is_edge_data(layout) {
             let edge_count = edge_index_groups.unwrap_or_default().iter().map(EdgeIndexGroup::vertex_count).sum();
             return check_vertex_memory(br, vertex_count, edge_count);
         }
-        let start = i64::from(data_offset) + i64::from(self.buffer_offset);
-        check_vertices_fit(br, vertex_count, start, self.vertex_size)
+        check_vertices_fit(br, vertex_count, self.data_offset, self.vertex_size)
     }
 
     /// The flag alone doesn't make the data edge geometry: DS1R's PC models keep it from the PS3 builds on buffers whose
@@ -73,13 +72,12 @@ impl RawBuffer {
     /// Adds the buffer's members to the vertices. The buffer may get another layout, new or not, when its own doesn't
     /// have the size of its vertices.
     #[allow(clippy::too_many_arguments)]
-    pub fn read_vertices(
+    pub(super) fn read_vertices(
         &mut self,
         br: &mut Reader,
         layouts: &mut Vec<BufferLayout>,
         vertices: &mut [Vertex],
         edge_index_groups: Option<&[EdgeIndexGroup]>,
-        data_offset: i32,
         version: i32,
         has_plain_positions: bool,
     ) -> Result<()> {
@@ -103,10 +101,10 @@ impl RawBuffer {
         }
 
         let is_edge_data = self.is_edge_data(layout);
-        let start = i64::from(data_offset) + i64::from(self.buffer_offset);
         if !is_edge_data {
             let uv_factor = uv_factor(version);
-            return br.at(start, |br| vertices.iter_mut().try_for_each(|v| v.read(br, &layout.0, uv_factor)));
+            return br
+                .at(self.data_offset, |br| vertices.iter_mut().try_for_each(|v| v.read(br, &layout.0, uv_factor)));
         }
 
         // Edge-compressed models seem to always have an uncompressed copy of the positions, but just in case
@@ -117,7 +115,7 @@ impl RawBuffer {
             .ok_or_else(|| Error::invalid_data("An edge-compressed vertex buffer has no edge-compressed indices"))?;
         let mut vertices = vertices.iter_mut();
         for group in groups {
-            for buffer in group.read_vertex_buffers(br, start)? {
+            for buffer in group.read_vertex_buffers(br, self.data_offset)? {
                 for position in &buffer.vertices {
                     let vertex = vertices.next();
                     vertex

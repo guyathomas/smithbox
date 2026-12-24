@@ -6,21 +6,22 @@ mod gx_list;
 mod material;
 mod mesh;
 mod skeleton_set;
+mod tables;
 mod vertex_buffer;
 
 pub use edge::EdgeGeomSpuConfigInfo;
-pub use face_set::FaceSet;
+pub use face_set::{FaceSet, FaceSetEntry};
 pub use gx_list::{GxItem, GxList};
 pub use material::{Material, Texture, TilingType};
-pub use mesh::{BoundingBoxes, Mesh};
+pub use mesh::{BoundingBoxes, Mesh, MeshIndices};
 pub use skeleton_set::{SkeletonBone, SkeletonSet};
-pub use vertex_buffer::VertexBuffer;
+pub use tables::Tables;
+pub use vertex_buffer::{BufferEntry, VertexBuffer};
 
 use super::{BufferLayout, Dummy, Flver, FlverMaterial, FlverMesh, LayoutMember, Node};
-use crate::util::{assert_zeros, count, fill_position, len32, pos32, to_i32};
+use crate::util::{fill_position, len32, pos32, to_i32};
 use sb_io::{Error, Reader, Result, SoulsFile, Vector3, Writer};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
 
 /// A model format used since Dark Souls 1.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -81,23 +82,6 @@ impl Default for Header {
     }
 }
 
-// Gundam Unicorn: 0x20005, 0x2000E
-// DS1: 2000B (PS3 o0700/1), 2000C, 2000D
-// ACVD: 2000F
-// DS2 NT: 2000F, 20010
-// DS2: 20010, 20009 (armor 9320)
-// SFS: 20010
-// BB:  20013, 20014
-// DS3: 20013, 20014
-// SDT: 2001A, 20016 (test chr)
-// AC6: 20017, 2001B
-// Nightreign: 20021
-// Duskbloods: 20022
-const VERSIONS: [i32; 17] = [
-    0x20005, 0x20007, 0x20009, 0x2000B, 0x2000C, 0x2000D, 0x2000E, 0x2000F, 0x20010, 0x20013, 0x20014, 0x20016,
-    0x20017, 0x2001A, 0x2001B, 0x20021, 0x20022,
-];
-
 impl SoulsFile for Flver2 {
     fn matches(br: &mut Reader) -> Result<bool> {
         if br.length() < 0xC {
@@ -109,98 +93,29 @@ impl SoulsFile for Flver2 {
     }
 
     fn read_from(br: &mut Reader) -> Result<Self> {
-        br.big_endian = false;
-        br.assert_ascii(&["FLVER\0"])?;
-        let mut header = Header { big_endian: br.assert_ascii(&["L\0", "B\0"])? == "B\0", ..Header::default() };
-        br.big_endian = header.big_endian;
-        header.version = br.assert_i32(&VERSIONS)?;
-
-        let data_offset = br.read_i32()?;
-        br.read_i32()?; // Data length
-        let dummy_count = count(br.read_i32()?)?;
-        let material_count = count(br.read_i32()?)?;
-        let bone_count = count(br.read_i32()?)?;
-        let mesh_count = count(br.read_i32()?)?;
-        let vertex_buffer_count = count(br.read_i32()?)?;
-
-        header.bounding_box_min = br.read_vector3()?;
-        header.bounding_box_max = br.read_vector3()?;
-
-        br.read_i32()?; // Face count not including motion blur meshes or degenerate faces
-        br.read_i32()?; // Total face count
-
-        let vertex_indices_size = br.assert_u8(&[0, 8, 16, 32])?;
-        header.unicode = br.read_bool()?;
-        header.unk4a = br.read_bool()?;
-        header.unk4b = br.read_bool()?;
-        header.unk4c = br.read_i32()?;
-
-        let face_set_count = count(br.read_i32()?)?;
-        let buffer_layout_count = count(br.read_i32()?)?;
-        let texture_count = count(br.read_i32()?)?;
-
-        header.unk5c = br.read_u8()?;
-        header.unk5d = br.read_u8()?;
-        br.assert_u8(&[0])?;
-        br.assert_u8(&[0])?;
-
-        // SoulsFormats drops this value of the Duskbloods version and writes 0
-        if header.version == 0x20022 {
-            br.read_i32()?;
-        } else {
-            br.assert_i32(&[0])?;
-        }
-        br.assert_i32(&[0])?;
-
-        if header.version >= 0x20014 {
-            header.unk68 = br.assert_i16(&[0, 1, 2, 3, 4, 5])?.into();
-            header.special_modifier = br.assert_i16(&[0, LayoutMember::NOT_STORED])?;
-        } else {
-            header.unk68 = br.assert_i32(&[0, 1, 2, 3, 4, 5])?;
-        }
-
-        assert_zeros(br, 2)?;
-        header.unk74 = br.assert_i32(&[0, 0x10])?;
-        assert_zeros(br, 2)?;
-
-        let is_speedtree = header.special_modifier == LayoutMember::NOT_STORED;
-        let dummies = (0..dummy_count).map(|_| Dummy::read(br, header.version)).collect::<Result<_>>()?;
-
-        let mut gx_lists = Vec::new();
-        let mut gx_list_indices = HashMap::new();
-        let mut materials = (0..material_count)
-            .map(|_| Material::read(br, &header, &mut gx_lists, &mut gx_list_indices))
-            .collect::<Result<Vec<_>>>()?;
-        let nodes = (0..bone_count).map(|_| Node::read(br, header.unicode)).collect::<Result<_>>()?;
-        let mut meshes = (0..mesh_count).map(|_| Mesh::read(br, &header)).collect::<Result<Vec<_>>>()?;
-        let face_sets = (0..face_set_count)
-            .map(|_| FaceSet::read(br, &header, vertex_indices_size.into(), data_offset))
-            .collect::<Result<Vec<_>>>()?;
-        let vertex_buffers =
-            (0..vertex_buffer_count).map(|_| vertex_buffer::RawBuffer::read(br)).collect::<Result<Vec<_>>>()?;
-        let mut buffer_layouts = (0..buffer_layout_count)
-            .map(|_| vertex_buffer::read_layout(br, is_speedtree))
-            .collect::<Result<Vec<_>>>()?;
-        let mut textures =
-            (0..texture_count).map(|_| Texture::read(br, &header).map(Some)).collect::<Result<Vec<_>>>()?;
-        let skeletons = if header.version >= 0x2001A { Some(SkeletonSet::read(br)?) } else { None };
-
-        for (material, range) in &mut materials {
-            material.take_textures(range, &mut textures)?;
-        }
-        if textures.iter().any(Option::is_some) {
-            return Err(Error::unsupported("Orphaned textures found."));
-        }
+        let Tables {
+            header,
+            dummies,
+            materials,
+            gx_lists,
+            nodes,
+            mut meshes,
+            face_sets,
+            vertex_buffers,
+            mut buffer_layouts,
+            skeletons,
+        } = Tables::read(br)?;
+        let face_sets = face_sets.iter().map(|f| f.read_face_set(br)).collect::<Result<Vec<_>>>()?;
 
         // Meshes may share face sets and vertex buffers
         for (mesh, indices) in &mut meshes {
-            mesh.read_geometry(br, indices, &face_sets, &vertex_buffers, &mut buffer_layouts, data_offset, &header)?;
+            mesh.read_geometry(br, indices, &face_sets, &vertex_buffers, &mut buffer_layouts, &header)?;
         }
 
         Ok(Self {
             header,
             dummies,
-            materials: materials.into_iter().map(|(material, _)| material).collect(),
+            materials,
             gx_lists,
             nodes,
             meshes: meshes.into_iter().map(|(mesh, _)| mesh).collect(),

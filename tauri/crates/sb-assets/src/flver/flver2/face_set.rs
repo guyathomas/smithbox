@@ -24,6 +24,22 @@ impl Default for FaceSet {
     }
 }
 
+/// A face set without its indices, and where they are.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FaceSetEntry {
+    /// See [`FaceSet::flags`].
+    pub flags: u32,
+    pub triangle_strip: bool,
+    pub cull_backfaces: bool,
+    pub unk06: i16,
+    /// The number of indices, or of bytes if they are edge-compressed.
+    pub index_count: i32,
+    /// From the start of the file.
+    pub indices_offset: i64,
+    /// The bits of an index: 16 or 32, or 8 if they are edge-compressed.
+    pub index_size: i32,
+}
+
 /// A face set with the edge data that decompressing vertices needs.
 pub(super) struct RawFaceSet {
     pub face_set: FaceSet,
@@ -41,45 +57,6 @@ impl FaceSet {
     pub const EDGE_COMPRESSED: u32 = 0x4000_0000;
     /// Many meshes have a copy of each face set with and without this flag. Without them, motion blur stops working.
     pub const MOTION_BLUR: u32 = 0x8000_0000;
-
-    pub(super) fn read(
-        br: &mut Reader,
-        header: &Header,
-        header_index_size: i32,
-        data_offset: i32,
-    ) -> Result<RawFaceSet> {
-        let flags = br.read_u32()?;
-        let triangle_strip = br.read_bool()?;
-        let cull_backfaces = br.read_bool()?;
-        let unk06 = br.read_i16()?;
-        let index_count = br.read_i32()?;
-        let indices_offset = i64::from(br.read_i32()?) + i64::from(data_offset);
-
-        let mut index_size = 0;
-        if header.version > 0x20007 {
-            br.read_i32()?; // Indices length
-            assert_zeros(br, 1)?;
-            index_size = br.assert_i32(&[0, 16, 32])?;
-            assert_zeros(br, 1)?;
-        }
-        if index_size == 0 {
-            index_size = header_index_size;
-        }
-
-        let mut edge_index_groups = None;
-        let indices = match index_size {
-            8 if flags & Self::EDGE_COMPRESSED != 0 => {
-                let (groups, indices) = br.at(indices_offset, |br| edge::read_indices(br, index_count))?;
-                edge_index_groups = Some(groups);
-                indices
-            }
-            8 => return Err(Error::unsupported("An index size of 8 is only supported when edge-compressed.")),
-            16 => br.get_u16s(indices_offset, count(index_count)?)?.into_iter().map(i32::from).collect(),
-            32 => br.get_i32s(indices_offset, count(index_count)?)?,
-            _ => return Err(unsupported_size(index_size)),
-        };
-        Ok(RawFaceSet { face_set: Self { flags, triangle_strip, cull_backfaces, unk06, indices }, edge_index_groups })
-    }
 
     pub(super) fn write(&self, bw: &mut Writer, version: i32, index_size: u8, index: usize) -> Result<()> {
         bw.write_u32(self.flags);
@@ -165,4 +142,56 @@ fn is_degenerate(face: &[i32]) -> bool {
 
 fn unsupported_size(index_size: i32) -> Error {
     Error::unsupported(format!("Unsupported index size: {index_size}"))
+}
+
+impl FaceSetEntry {
+    pub(super) fn read(br: &mut Reader, header: &Header, header_index_size: i32, data_offset: i64) -> Result<Self> {
+        let flags = br.read_u32()?;
+        let triangle_strip = br.read_bool()?;
+        let cull_backfaces = br.read_bool()?;
+        let unk06 = br.read_i16()?;
+        let index_count = br.read_i32()?;
+        let indices_offset = i64::from(br.read_i32()?) + data_offset;
+
+        let mut index_size = 0;
+        if header.version > 0x20007 {
+            br.read_i32()?; // Indices length
+            assert_zeros(br, 1)?;
+            index_size = br.assert_i32(&[0, 16, 32])?;
+            assert_zeros(br, 1)?;
+        }
+        if index_size == 0 {
+            index_size = header_index_size;
+        }
+        Ok(Self { flags, triangle_strip, cull_backfaces, unk06, index_count, indices_offset, index_size })
+    }
+
+    /// Reads the indices from the file the entry is from.
+    pub fn read_indices(&self, br: &mut Reader) -> Result<Vec<i32>> {
+        self.read_edge_data(br).map(|(_, indices)| indices)
+    }
+
+    pub(super) fn read_face_set(&self, br: &mut Reader) -> Result<RawFaceSet> {
+        let (edge_index_groups, indices) = self.read_edge_data(br)?;
+        let Self { flags, triangle_strip, cull_backfaces, unk06, .. } = *self;
+        Ok(RawFaceSet {
+            face_set: FaceSet { flags, triangle_strip, cull_backfaces, unk06, indices },
+            edge_index_groups,
+        })
+    }
+
+    fn read_edge_data(&self, br: &mut Reader) -> Result<(Option<Vec<EdgeIndexGroup>>, Vec<i32>)> {
+        let offset = self.indices_offset;
+        let indices = match self.index_size {
+            8 if self.flags & FaceSet::EDGE_COMPRESSED != 0 => {
+                let (groups, indices) = br.at(offset, |br| edge::read_indices(br, self.index_count))?;
+                return Ok((Some(groups), indices));
+            }
+            8 => return Err(Error::unsupported("An index size of 8 is only supported when edge-compressed.")),
+            16 => br.get_u16s(offset, count(self.index_count)?)?.into_iter().map(i32::from).collect(),
+            32 => br.get_i32s(offset, count(self.index_count)?)?,
+            size => return Err(unsupported_size(size)),
+        };
+        Ok((None, indices))
+    }
 }

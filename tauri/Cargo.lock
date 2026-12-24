@@ -4420,6 +4420,7 @@ name = "sb-render"
 version = "3.0.0"
 dependencies = [
  "bytemuck",
+ "half",
  "log",
  "parking_lot",
  "png",
