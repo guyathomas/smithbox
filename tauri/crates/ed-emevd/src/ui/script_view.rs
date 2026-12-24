@@ -208,7 +208,7 @@ fn short_float(value: f32) -> String {
 }
 
 /// `7600 name`
-pub(super) fn event_label(project: &Project, file: &EventFile, event: &Event) -> String {
+pub(crate) fn event_label(project: &Project, file: &EventFile, event: &Event) -> String {
     match event_name(project, file, event) {
         Some(name) => format!("{} {name}", event.id),
         None => event.id.to_string(),

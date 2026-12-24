@@ -1,9 +1,19 @@
 <!-- Global Text Replacement: what a pattern changes in all texts, with a list to choose from (`GlobalTextReplacement.cs`). -->
 <script lang="ts">
   import { resource, type ListRow } from '$lib/api'
-  import { Button, Checkbox, ErrorPanel, finishEdits, Progress, t, TextField, tooltip, Section } from '$lib/kit'
+  import {
+    Button,
+    Checkbox,
+    ErrorPanel,
+    finishEdits,
+    onEnter,
+    Progress,
+    t,
+    TextField,
+    tooltip,
+    Section,
+  } from '$lib/kit'
   import { run, useText } from '../ui/shared.svelte'
-  import { onEnter } from './keys'
   import Result from './Result.svelte'
   import { formsOf, isSame } from './state.svelte'
   import Where from './Where.svelte'

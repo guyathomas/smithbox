@@ -1160,6 +1160,7 @@ dependencies = [
  "sb-edit",
  "sb-io",
  "sb-maps",
+ "sb-process",
  "sb-project",
  "sb-scripts",
  "sb-settings",
@@ -4525,10 +4526,13 @@ name = "sb-process"
 version = "3.0.0"
 dependencies = [
  "chrono",
+ "flate2",
  "notify",
  "parking_lot",
+ "sb-containers",
  "sb-contract",
  "sb-core",
+ "sb-fields",
  "sb-project",
  "sb-settings",
  "serde",

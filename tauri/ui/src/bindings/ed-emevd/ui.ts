@@ -45,7 +45,11 @@ valueName: string | null, optional: boolean, inferred: boolean, role: "None" | "
 /**
  * What it refers to.
  */
-refers: string | null, link: EmevdRoleLink | null, 
+refers: string | null, 
+/**
+ * Why the game ignores the event flag that it is. The first line says it in short.
+ */
+warning: string | null, link: EmevdRoleLink | null, 
 /**
  * The list to pick a value from, for a role that has one.
  */

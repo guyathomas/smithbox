@@ -140,7 +140,7 @@ fn rows(found: &Found, words: &Localization) -> Vec<PropertyRow> {
     if !can_edit {
         let platform = platform_name(tpf.platform);
         let text = words.format("TEXVIEW_TexImport_Read_Only_Platform", &[&platform]);
-        rows[0].decorations.push(Decoration::Warning { text });
+        rows[0].decorations.push(Decoration::Warning { text, tip: None });
     }
     rows
 }

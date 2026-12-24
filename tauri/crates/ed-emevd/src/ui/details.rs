@@ -171,6 +171,8 @@ pub struct ArgProperties {
     pub role_source: Option<String>,
     /// What it refers to.
     pub refers: Option<String>,
+    /// Why the game ignores the event flag that it is. The first line says it in short.
+    pub warning: Option<String>,
     pub link: Option<RoleLink>,
     /// The list to pick a value from, for a role that has one.
     pub pick: Option<Pick>,
@@ -272,6 +274,7 @@ fn arg_properties(
         role_name: (def.role != ArgRole::None).then(|| roles.role_name(def.role)),
         role_source: def.role_source.clone(),
         refers: roles.describe(line, arg),
+        warning: roles.flag_warning(line, arg),
         link: roles.link(line, arg),
         pick: pick_of(project, at.file, line, arg),
         slot: param.map(slot_name),

@@ -40,7 +40,7 @@ refers to this row".
    small Play/Stop button beside the value, which the C# app has, isn't drawn yet. Its task is `sound/play-number` with
    `{ number, soundType? }`, also in 38, and `sound/stop` ends the sound. A stop that is sent in the same moment as the
    task comes too early, so the button should cancel the task as well.
-4. **Warning beside event flags**: needs core-event-flags.
+4. ~~Warning beside event flags~~: done with [core-event-flags](../packages/core-event-flags.md).
 5. **Icons of items beside a value**: needs renderer-icons. The metadata is read already (`FieldMeta::icon_config`).
 6. **What values lead to in the columns for the game's and the compared values** isn't shown, only in the first column.
 

@@ -23,6 +23,7 @@
   import { defineMenus, defineShortcuts, settingsOf } from '$lib/shell'
   import type { EmevdLinePlace } from '../../../bindings/ed-emevd/emevd_core'
   import type { EmevdViewLine, SelectEmevdBy } from '../../../bindings/ed-emevd/ui'
+  import { followSearches } from '../tools/asked.svelte'
   import Block from './Block.svelte'
   import { blockColor, GAP, HAT, headOf, isLine, nextMatch, restName, rowAt, rowsOfLines, step, topsOf } from './format'
   import { blockItems, scriptCog, settingKeys, viewItems, type BlockActions, type ScriptActions } from './menus'
@@ -30,6 +31,7 @@
   import ValuePopup from './ValuePopup.svelte'
 
   const emevd = useEmevd()
+  followSearches(emevd)
   const { api, view } = emevd
   const of = $derived({ view: view.view })
   const panel = $derived(emevd.panel)
@@ -339,6 +341,9 @@
     lines: number[]
   }
   let place = $state<number>()
+  /** An instruction of the palette. */
+  const isInstruction = (data: unknown): data is { instruction: { bank: number; id: number } } =>
+    typeof data === 'object' && data !== null && 'instruction' in data
   const isDragged = (data: unknown): data is Dragged =>
     typeof data === 'object' && data !== null && 'view' in data && data.view === view.view && 'lines' in data
   /** The row under the pointer, or -1 for the header. */
@@ -480,13 +485,19 @@
           })}
           {@attach drop({
             over: (data, { y }) => {
-              place = nested && isDragged(data) ? placeAt(y) : undefined
+              place = nested && (isDragged(data) || isInstruction(data)) ? placeAt(y) : undefined
               return place !== undefined
             },
             leave: () => (place = undefined),
             drop: (data, { y }) => {
               const index = placeAt(y)
-              if (index === undefined || !isDragged(data)) return
+              if (index === undefined || !script) return
+              if (isInstruction(data)) {
+                const { event } = script
+                const lines = { Instruction: data.instruction }
+                run(api.call('emevd/lines/insert', { ...of, event, place: target(index), lines }))
+              }
+              if (!isDragged(data)) return
               run(api.call('emevd/lines/move', { ...of, lines: data.lines, place: target(index) }))
             },
           })}

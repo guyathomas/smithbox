@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use sb_contract::services::ProjectExtension;
 use sb_contract::*;
 use sb_io::SoulsFile;
 use sb_project::project_model::ProjectModel;
@@ -85,22 +86,28 @@ pub struct World {
 
 impl World {
     pub fn new() -> Self {
+        Self::of(ProjectType::DS3, &files())
+    }
+
+    pub fn of(game: ProjectType, files: &[(String, Vec<u8>)]) -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let name = format!("emevd-ui-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
         let folder = std::env::temp_dir().join(name);
-        for (path, data) in files() {
-            fs::create_dir_all(folder.join(&path).parent().unwrap()).unwrap();
+        for (path, data) in files {
+            fs::create_dir_all(folder.join(path).parent().unwrap()).unwrap();
             fs::write(folder.join(path), data).unwrap();
         }
         let mut registry = Registry::default();
         sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
         sb_core::register(&mut registry);
+        sb_process::register(&mut registry);
         ed_emevd::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
+        let extensions = host.shared.services::<dyn ProjectExtension>();
         sb_settings::load_from(&host.shared, &folder.join("settings"));
         let descriptor = Descriptor {
-            project_type: ProjectType::DS3,
+            project_type: game,
             project_path: folder.join("project").display().to_string(),
             data_path: folder.join("game").display().to_string(),
             enable_emevd_editor: true,
@@ -113,7 +120,7 @@ impl World {
             let (model, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(()))?;
             project.parts.insert(model.files.clone());
             project.parts.insert(model);
-            Ok(())
+            extensions.iter().try_for_each(|extension| extension.opened(&host, project))
         };
         let id = host.add_project(fill).unwrap();
         ed_emevd::emevd_core::load(&TaskContext::detached(&host, Some(id))).unwrap();

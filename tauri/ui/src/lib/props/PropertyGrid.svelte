@@ -367,7 +367,10 @@
   {#if item.kind === 'Hint'}
     <span class="hint" {@attach tooltip(item.tip ? { text: item.tip, wide: true } : undefined)}>{item.text}</span>
   {:else if item.kind === 'Warning'}
-    <span class="warning"><Icon name="ExclamationTriangle" /> {item.text}</span>
+    <span class="warning" {@attach tooltip(item.tip ? { text: item.tip, wide: true } : undefined)}>
+      <Icon name="ExclamationTriangle" />
+      {item.text}
+    </span>
   {:else if item.kind === 'Reference'}
     {const command = $derived(item.command)}
     {const tip = $derived(tooltip(item.tip))}

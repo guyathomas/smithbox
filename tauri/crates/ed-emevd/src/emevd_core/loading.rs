@@ -91,6 +91,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         }
         project.parts.insert(data);
         project.parts.insert(EmevdViews::default());
+        crate::tools::prepare(project);
         Ok(())
     })?;
     cx.progress(4, 4)
@@ -107,6 +108,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
     }
     project.parts.remove::<EmevdData>();
     project.parts.remove::<EmevdViews>();
+    crate::tools::forget_all(project);
     Ok(())
 }
 

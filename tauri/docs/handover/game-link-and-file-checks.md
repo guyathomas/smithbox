@@ -28,7 +28,8 @@ Written for someone who knows nothing of the earlier sessions. Paths are from `t
 
 1. If they aren't merged yet: merge PR 47, then PR 60. The second conflicts in `headless/Cargo.toml` and `Cargo.lock`, where each adds one line
    (`sb-gameread`, `sb-process`). Keep both, in this order.
-2. No editor shows the game link yet. The packages that need it: core-event-flags (also in `sb-process`), param-reloader, script-text-reloader,
+2. Only the Param Editor shows the game link yet. The packages that need it, besides param-reloader and
+   core-event-flags, which have it: script-text-reloader,
    script-gparam-reloader, visual-material-reloader, visual-scaleform-reloader, visual-fx-reloader and maptools-browsers-validation (Reload World).
    - The Character Reloader is a finished tool without props: `CharacterReloader` from `$lib/game-link`. In C# the Time Act Editor and the
      Havok Editor have it. No package names it for them, so the pages of these two editors should register it with `defineTools`.

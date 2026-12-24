@@ -301,7 +301,7 @@ impl Grid<'_> {
                 if own != expected {
                     let expected = format!("{expected:08X}");
                     let text = self.words.format("MAT_Properties_Stale_Key_TT", &[text, &expected]);
-                    row.decorations.push(Decoration::Warning { text });
+                    row.decorations.push(Decoration::Warning { text, tip: None });
                     row.decorations.push(custom("material-fix-key", &()));
                 }
             }

@@ -1,0 +1,1836 @@
+{
+  "Names": "#5ab1e55cfeb1b485",
+  "Files": [
+    {
+      "Comments": "0,1,0 0,5,3 0,13,3 2,6,0 2,12,0 2,23,2 2,27,1 2,29,2 3,37,2 4,20,4",
+      "Text": "#fd2f107fec426dae",
+      "Blocks": "#72653af95910b028",
+      "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID",
+      "Lines": "#4ad8263e27b55c77",
+      "Edits": [
+        {
+          "Edits": [
+            "143|1|0|",
+            "66|1|1|    5000000000:",
+            "1|1|1|    SetPlayerRespawnPoint(504828845):"
+          ],
+          "Read": "1:36 Empty_Block"
+        },
+        {
+          "Edits": [
+            "120|0|1|            i1001_0(1e2) layer 4"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        },
+        {
+          "Edits": [
+            "66|1|1|  case:"
+          ],
+          "Read": "66:2 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "90|3|3|            Label3()\n        GotoUnconditionally(Label6):\n        EndIfConditionGroupStateUncompiled(X12_1=3, 3, And3)"
+          ],
+          "Read": "90:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "85|1|1|        raw(1000, 103, \"0xFF\", X8_1@0, X0_1@0)"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        },
+        {
+          "Edits": [
+            "154|1|1|           SetSnugglyNextTrade(10002501)",
+            "63|3|3|        GotoUnconditionally(Label6)\n        Label2()\n    case:",
+            "44|1|2|    StartEnemyGenerator(5)\n    StartEnemyGenerator(5)"
+          ],
+          "Read": "156:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "58|1|1|            # A comment:"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        },
+        {
+          "Edits": [
+            "108|1|1|                    GotoIfMultiplayerStateLabel1, LeavingSession)"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        },
+        {
+          "Edits": [
+            "12|1|1|            GotoIfConditionGroupStateUncompiled(Label4, 3, restart)"
+          ],
+          "Read": "12:59 Unknown_Value restart|Condition Group"
+        },
+        {
+          "Edits": [
+            "146|1|1|\t    raw(1005, 101, \"0402000005000000000000000000C0FF\"):"
+          ],
+          "Read": "146:5 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "134|0|1|            switch:"
+          ],
+          "Read": "134:18 Empty_Block"
+        },
+        {
+          "Edits": [
+            "57|1|1|        else GotoUnconditionally(Label0):"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        },
+        {
+          "Edits": [
+            "43|1|0|",
+            "39|1|1|   SetNetworkSyncState(2)",
+            "40|1|1|:"
+          ],
+          "Read": "39:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "82|0|1|        é(1)"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        },
+        {
+          "Edits": [
+            "124|0|1|            else i1000_3():",
+            "156|1|1|            IfCharacterHpRatioNew(And3, 1000, 1, 1.0, 4, 0.0)",
+            "69|1|1|        IfMapCeremonyState(And04, 255, 1, 4, 65535)"
+          ],
+          "Read": "124:26 Empty_Block"
+        },
+        {
+          "Edits": [
+            "102|1|1|        else GotoUnconditionally(Label4):",
+            "117|1|1|                (20)",
+            "24|0|1|            raw(x, 2, \"\")"
+          ],
+          "Read": "24:16 Bad_Number x"
+        },
+        {
+          "Edits": [
+            "65|1|1|        GotoUn(conditionally(Label6)"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        },
+        {
+          "Edits": [
+            "47|1|1|    1.5:",
+            "162|1|1|\t        GotoUnconditionally(Label6)",
+            "105|0|1|                raw(1000, 3, \"0100 0000\", X0_4@0)"
+          ],
+          "Read": "163:9 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "132|0|1|        raw(1, 2, 3)",
+            "112|1|1|  (                  Label2()",
+            "109|1|1|                default"
+          ],
+          "Read": "110:20 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "144|1|1|event 1000 default"
+          ],
+          "Read": "145:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "131|1|0|"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        },
+        {
+          "Edits": [
+            "10|1|1|            #   X0_4"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        },
+        {
+          "Edits": [
+            "65|1|1|        GotoUnconditionally(Lael6)"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        },
+        {
+          "Edits": [
+            "126|1|2|        SetCharacterTalkRange(1000, 16777216.0)\n        SetCharacterTalkRange(1000, 16777216.0)"
+          ],
+          "Read": "55:43 No_Enum X16_-1=100000|Target Entity ID"
+        }
+      ]
+    },
+    {
+      "Comments": "0,5,1 0,13,3 1,13,0 1,19,0",
+      "Text": "#e17801cb560bec5b",
+      "Blocks": "#b8f3fb0ebf181e3b",
+      "Read": "72:18 Bad_Number -107",
+      "Lines": "#ec6c8d888b2e1507",
+      "Edits": [
+        {
+          "Edits": [
+            "67|1|1|        event 1006 restart:"
+          ],
+          "Read": "67:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "36|1|1|  IfCompareEventValues(Or1, 0, 1, 255, 1000, 0)"
+          ],
+          "Read": "36:2 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "10|1|1|        e lse GotoUnconditionally(Label6):"
+          ],
+          "Read": "10:8 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "69|1|1|    IfMultiplayerEvent(And02, 100000)"
+          ],
+          "Read": "72:18 Bad_Number -107"
+        },
+        {
+          "Edits": [
+            "72|0|1|        event 7 never:",
+            "36|1|1|    IfCompareEventValues(Or1, 0, 1, 255, 0xFF, 0)",
+            "1|1|2|    SkipIfEventFlag(Off, EventIdAndSlot, 299):\n    SkipIfEventFlag(Off, EventIdAndSlot, 299):"
+          ],
+          "Read": "1:45 Empty_Block"
+        },
+        {
+          "Edits": [
+            "53|1|1|     InitializeEvent(1, 1000, 0, 1000, 100000, 3547508935, 100000)",
+            "8|1|1|        GotoIfBatchEventFlags(Label2, AllOn, 3, 6001,= 10002501):",
+            "8|0|1|        raw(2003, 66, \"0\")"
+          ],
+          "Read": "54:5 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "17|1|0|"
+          ],
+          "Read": "71:18 Bad_Number -107"
+        },
+        {
+          "Edits": [
+            "8|1|0|"
+          ],
+          "Read": "8:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "53|1|1|      InitializeEvent(1, 1000, 0, 1000, 100000, 3547508935, 100000)",
+            "73|2|2|\n        WaitRandomTimeFrames(0, 0)",
+            "51|1|1|    # A comment"
+          ],
+          "Read": "53:6 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "37|1|1|  switch:"
+          ],
+          "Read": "37:2 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "57|1|1|        Label2():"
+          ],
+          "Read": "57:16 Empty_Block"
+        },
+        {
+          "Edits": [
+            "57|1|1|        On()",
+            "36|0|1|    event 7 never:",
+            "62|1|1|        GotoUnconditionally(X8_1=)"
+          ],
+          "Read": "36:17 Empty_Block"
+        },
+        {
+          "Edits": [
+            "71|1|1|        Label3():"
+          ],
+          "Read": "71:16 Empty_Block"
+        },
+        {
+          "Edits": [
+            "41|1|1|        GotoIfNumberOfCoOpClients(éLabel2, 255, 3)"
+          ],
+          "Read": "41:34 Bad_Number éLabel2"
+        },
+        {
+          "Edits": [
+            "5|1|1|       raw(2003, 75, \"000300009D72F870\")"
+          ],
+          "Read": "5:7 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "61|0|1|        raw(1, 2)"
+          ],
+          "Read": "61:8 Raw_Form"
+        },
+        {
+          "Edits": [
+            "60|1|1|        On()",
+            "64|1|1|evnt 1002 end:  # Name 1002",
+            "35|1|1|    IfObjectBurnState(And02, 2061819611, 255, 255, Greater, 5000.0)"
+          ],
+          "Read": "60:8 Unknown_Instruction On"
+        },
+        {
+          "Edits": [
+            "19|1|2|                GotoIfMultiplayerState(Label5, -1)\n                GotoIfMultiplayerState(Label5, -1)"
+          ],
+          "Read": "73:18 Bad_Number -107"
+        },
+        {
+          "Edits": [
+            "35|0|1|    i1000_103(1)"
+          ],
+          "Read": "73:18 Bad_Number -107"
+        },
+        {
+          "Edits": [
+            "11|1|2|            Label2()\n            Label2()"
+          ],
+          "Read": "73:18 Bad_Number -107"
+        },
+        {
+          "Edits": [
+            "50|0|1|    pass"
+          ],
+          "Read": "51:4 Stray case"
+        },
+        {
+          "Edits": [
+            "11|4|4|            GotoIfMultiplayerState(Label5, Host):\n            SkipIfBatchEventFlags(10, X18_1=AnyOn, 3, 1001, 6001)\n            SkipIfEventFlag(X4_1=11, 4, 3, 6001)\n            Label2()"
+          ],
+          "Read": "15:16 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "59|1|1|        # A 7"
+          ],
+          "Read": "72:18 Bad_Number -107"
+        },
+        {
+          "Edits": [
+            "70|1|0|",
+            "16|0|1|                event 1000 Unknown3:",
+            "19|0|1|                else:"
+          ],
+          "Read": "72:8 Bad_Indent"
+        }
+      ]
+    },
+    {
+      "Comments": "0,8,0 0,10,4 0,21,0 1,2,0 1,7,0 1,30,2",
+      "Text": "#14d2017eb82eae77",
+      "Blocks": "#b833a6156d9d5961",
+      "Read": "1,0,0,0 / #4a478574c2df930f / #6a8589878260c62b / #d00eebeb2ecbe411",
+      "Lines": "#727a0429f9905c05",
+      "Edits": [
+        {
+          "Edits": [
+            "144|2|2|\n    raw(2000, 6, \"E8030000A0860100E8030000FFFFFFFFE8030000FFFFFFFF\", X10_4@8, X18_4@8, X8_4@16, X12_4@16)",
+            "25|0|1|        i1014_1()",
+            "135|0|1|        i1014_1():"
+          ],
+          "Read": "135:17 Empty_Block"
+        },
+        {
+          "Edits": [
+            "93|1|1|                    SkipUnconditionally(31)"
+          ],
+          "Read": "93:20 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "13|1|1|            # Main comment"
+          ],
+          "Read": "1,0,0,0 / #4a478574c2df930f / #f4dd1a18ff6f7f97 / #d00eebeb2ecbe411"
+        },
+        {
+          "Edits": [
+            "19|1|2|            InitializeEvent(1, 1000, 1000, 1000, 0)\n            InitializeEvent(1, 1000, 1000, 1000, 0)"
+          ],
+          "Read": "2,0,0,0 / #ae16cc2e7dba04e4 / #1f1d2ff18dedabfa / #040bdb9246a26be4"
+        },
+        {
+          "Edits": [
+            "123|1|1|        AdaptHpChangingSpEffectToNpcPartOfTarget(-1)",
+            "122|1|1|        GotoIfEventFlag(Label0, Off, EventId, 299):",
+            "52|0|1|            i1000_3(2)"
+          ],
+          "Read": "123:50 Empty_Block"
+        },
+        {
+          "Edits": [
+            "61|1|1|            # A comment:",
+            "33|1|2|            GotoIfEventFlag(Label2, 3, EventIdAndSlot, 10002500)\n            GotoIfEventFlag(Label2, 3, EventIdAndSlot, 10002500)",
+            "27|0|1|            i1000_3():"
+          ],
+          "Read": "27:21 Empty_Block"
+        },
+        {
+          "Edits": [
+            "9|0|1|        event 7 never:"
+          ],
+          "Read": "9:21 Empty_Block"
+        },
+        {
+          "Edits": [
+            "80|1|1|                Label2)"
+          ],
+          "Read": "80:16 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "69|5|5|            switch:\n            IfPlayerAttackingOnHit(Or01, 1000)\n            IfCharacterDrawGroupState(And4, 0, Dead, -1, 100.0)\n            WaitForEventFlag(3, EventId, 10002500)\n            # A comment"
+          ],
+          "Read": "74:16 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "11|1|1|             GotoIfPlayerIsNotInOwnWorldExcludesArena(Label1, OwnWorld)",
+            "135|0|1|        else i1000_3():",
+            "60|1|1|                GotoIfBatchEventFlags(Label5, AllOn, EventId, 6001, 10002501)"
+          ],
+          "Read": "11:13 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "81|0|1|                raw(1000, 3, \"01000000\")"
+          ],
+          "Read": "1,0,0,0 / #aeef6607213c464d / #2ba963dcf7a82ac6 / #50b0eaefb6af32e4"
+        },
+        {
+          "Edits": [
+            "32|0|1|            i1000_103(1)"
+          ],
+          "Read": "2,0,0,0 / #c0ee59a5e1f5ffc6 / #1f1d2ff18dedabfa / #00e8f7802672cb82"
+        },
+        {
+          "Edits": [
+            "131|1|1|            EndIfMultiplayerSt#ate(255, -1)"
+          ],
+          "Read": "131:12 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "30|0|1|            i1000_3(0x2, 1)",
+            "43|1|1|            GotoIfMultiplayerState(Label0, Client):",
+            "133|0|1|        i1001_1(-0x1)"
+          ],
+          "Read": "30:12 Arg_Count i1000_3|1|2"
+        },
+        {
+          "Edits": [
+            "34|1|0|",
+            "26|0|1|        raw(2003, 66, \"0\")",
+            "29|1|1|            GotoIfComparison(Label2, -0xFF, 1782229518, 1)"
+          ],
+          "Read": "26:22 Bad_Hex"
+        },
+        {
+          "Edits": [
+            "114|1|1|    SkipIfNumberOfCoOpClients(255, 2)"
+          ],
+          "Read": "115:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "41|0|1|            else i1000_103(1):"
+          ],
+          "Read": "41:29 Empty_Block"
+        },
+        {
+          "Edits": [
+            "53|1|1|\t            Label0()",
+            "36|5|5|        case:\n            Label0()\n        case:\n            GotoIfPlayerInOutsideArea(Label3, Outside, 5000, 1, 0)\n            GotoIfConditionGroupStateUncompiled(Label5, Pass, And1)",
+            "3|1|1|       GotoIfObjectDestroyed(Label5, Intact, 5, 3, 0.0)"
+          ],
+          "Read": "3:7 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "48|0|1|            switch:"
+          ],
+          "Read": "48:18 Empty_Block"
+        },
+        {
+          "Edits": [
+            "56|1|1|("
+          ],
+          "Read": "56:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "5|0|1|        raw(1000, 3, \"01000000\")"
+          ],
+          "Read": "2,0,0,0 / #ae92d5cea673ff10 / #f059739d5540361f / #040bdb9246a26be4"
+        },
+        {
+          "Edits": [
+            "49|1|2|        case:\n        case:",
+            "49|1|1|       case:",
+            "124|1|1|    0xFF(-1)"
+          ],
+          "Read": "49:7 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "143|1|1|event 300 default:  # 255 300"
+          ],
+          "Read": "1,0,0,0 / #4a478574c2df930f / #6a8589878260c62b / #d00eebeb2ecbe411"
+        },
+        {
+          "Edits": [
+            "113|1|1|        raw(1003, 9, \"0101030072ADA7211195\")"
+          ],
+          "Read": "114:4 Bad_Indent"
+        }
+      ]
+    },
+    {
+      "Comments": "1,2,3 1,3,0 1,6,1 3,-1,3",
+      "Text": "#c21a8eb2e4f26fec",
+      "Blocks": "#dcb52c022927c996",
+      "Read": "50:93 Raw_Param",
+      "Lines": "#5faedca25afc384a",
+      "Edits": [
+        {
+          "Edits": [
+            "17|0|1|        else i1000_3():"
+          ],
+          "Read": "17:22 Empty_Block"
+        },
+        {
+          "Edits": [
+            "25|1|2|                EndUnconditionally(2)\n                EndUnconditionally(2)"
+          ],
+          "Read": "51:93 Raw_Param"
+        },
+        {
+          "Edits": [
+            "48|1|1|         SkipIfNumberOfClientsOfType(CoOp, Greater, 255):"
+          ],
+          "Read": "51:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "67|1|1|)",
+            "55|1|2|    else:\n    else:",
+            "36|1|0|"
+          ],
+          "Read": "35:47 Empty_Block"
+        },
+        {
+          "Edits": [
+            "38|1|1|            Label2()"
+          ],
+          "Read": "38:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "65|0|1|    raw(2003, 66, \"0\")",
+            "19|1|2|        Label0()\n        Label0()",
+            "29|3|3|            Label2()\n            GotoUnconditionally(X16_1=Label6)\n            Label3()"
+          ],
+          "Read": "51:93 Raw_Param"
+        },
+        {
+          "Edits": [
+            "22|0|1|            else:"
+          ],
+          "Read": "22:16 Empty_Block"
+        },
+        {
+          "Edits": [
+            "58|1|1|        event 1004 default:"
+          ],
+          "Read": "58:26 Empty_Block"
+        },
+        {
+          "Edits": [
+            "22|0|1|            pass",
+            "64|1|0|",
+            "40|0|1|        raw(2003, 66, \"0\")"
+          ],
+          "Read": "40:22 Bad_Hex"
+        },
+        {
+          "Edits": [
+            "59|1|2|    raw(2000, 6, \"00000000A086010088130000FFFFFFFFFFFFFFFF05000000\", X0_4@20, X6_4@4, X10_4@4, X16_4@12, X16_4@16, X20_4@16, X4_4@2147483647)\n    raw(2000, 6, \"00000000A086010088130000FFFFFFFFFFFFFFFF05000000\", X0_4@20, X6_4@4, X10_4@4, X16_4@12, X16_4@16, X20_4@16, X4_4@2147483647)"
+          ],
+          "Read": "50:93 Raw_Param"
+        },
+        {
+          "Edits": [
+            "43|0|1|    default:"
+          ],
+          "Read": "43:11 Empty_Block"
+        },
+        {
+          "Edits": [
+            "28|1|1|          Label3()"
+          ],
+          "Read": "29:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "9|1|1|    :"
+          ],
+          "Read": "1:4 Switch_No_Case"
+        },
+        {
+          "Edits": [
+            "47|1|1|        #   three:"
+          ],
+          "Read": "50:93 Raw_Param"
+        },
+        {
+          "Edits": [
+            "7|1|2|        GotoIfConditionGroupStateUncompiled(Label5, Pass, And3)\n        GotoIfConditionGroupStateUncompiled(Label5, Pass, And3)"
+          ],
+          "Read": "51:93 Raw_Param"
+        },
+        {
+          "Edits": [
+            "20|1|2|        IfCharacterAiState(Main, 1, 4, 3, 100.0)\n        IfCharacterAiState(Main, 1, 4, 3, 100.0)"
+          ],
+          "Read": "51:93 Raw_Param"
+        },
+        {
+          "Edits": [
+            "15|1|1|       Label1()",
+            "17|0|1|        raw(1, 2)",
+            "26|0|1|                raw(2003, 66, \"0\")"
+          ],
+          "Read": "16:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "19|0|1|        i1014_1()"
+          ],
+          "Read": "51:93 Raw_Param"
+        },
+        {
+          "Edits": [
+            "64|1|2|event 1000 default:\nevent 1000 default:"
+          ],
+          "Read": "64:18 Empty_Block"
+        },
+        {
+          "Edits": [
+            "38|1|1|       Label2()",
+            "5|1|1|       # IfPlayerIsNotInOwnWorldExcludesArena(And3, 2)",
+            "33|1|1|   case:"
+          ],
+          "Read": "33:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "12|1|1|            SkipUnconditionally()",
+            "33|4|4|            GotoUnconditionally(X8_1=Label2)\n        GotoIfPlayerInOutMap(Label2, 255, 3, 3):\n        raw(1014, 5, \"\", X12_2@5)\n    case:",
+            "52|1|1|        EdIfConditionGroupStateUncompiled(3, Fail, And2)"
+          ],
+          "Read": "33:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "9|1|1|    case:"
+          ],
+          "Read": "50:93 Raw_Param"
+        },
+        {
+          "Edits": [
+            "17|1|1|        1(Label2)"
+          ],
+          "Read": "17:8 Unknown_Instruction 1"
+        },
+        {
+          "Edits": [
+            "64|0|1|    i1001_0(1.5f)",
+            "37|1|0|",
+            "9|1|1|    99999999999999999999:"
+          ],
+          "Read": "1:4 Switch_No_Case"
+        }
+      ]
+    },
+    {
+      "Comments": "0,1,1 2,0,1 3,5,1 3,7,1",
+      "Text": "#843989dc16e1a4ce",
+      "Blocks": "#4f16c5faa3fba782",
+      "Read": "0,0,0,0 / 0 1 2 3 / 2=Two\nlines 12=Two\nlines 19=Two\nlines 21=Two\nlines / #3f734f8afad5bc10",
+      "Lines": "#305c9f6f5bb08b33",
+      "Edits": [
+        {
+          "Edits": [
+            "10|2|2|        IfCharacterHasSpEffect(And1, 100000, 10, 255, 2, 16777216.0)\n            raw(1003, 112, \"04000000881300000A00000001000000881300003E9B\")"
+          ],
+          "Read": "11:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "23|0|1|    i1000_3(2)",
+            "25|1|0|",
+            "3|1|1|    # lines:"
+          ],
+          "Read": "1,0,0,0 / #82c2515276860bc2 / 2=Two\nlines: 12=Two\nlines 19=Two\nlines 21=Two\nlines / #3f734f8afad5bc10"
+        },
+        {
+          "Edits": [
+            "10|1|2|            raw(1003, 112, \"04000000881300000A00000001000000881300003E9B\")\n            raw(1003, 112, \"04000000881300000A00000001000000881300003E9B\")"
+          ],
+          "Read": "1,0,0,0 / #653bdb0e9cbe9896 / 2=Two\nlines 13=Two\nlines 20=Two\nlines 22=Two\nlines / #856dee5bda846007"
+        },
+        {
+          "Edits": [
+            "29|4|4|    IfDroppedItem(And01, 100000, X8_4=-1)\n    # lines\n    # Two\n    IfCompareEventValues(Main, 1001, 0, 4, 10002501, 2)"
+          ],
+          "Read": "1,0,0,0 / #2a22b84e4e9ea586 / 2=Two\nlines 12=Two\nlines 19=Two\nlines 21=lines\nTwo / #3f734f8afad5bc10"
+        },
+        {
+          "Edits": [
+            "28|1|1|        IfCharacterDrawGroupState(And4, 1, 4, -1, 100.1.5)"
+          ],
+          "Read": "28:50 Bad_Number 100.1.5"
+        },
+        {
+          "Edits": [
+            "5|1|1|        WaitForEventFlag(Toggle, EventId, 10002500)",
+            "25|1|1|    SkipIfBatchEventFlags(AllOn, None, 10002500, X12_4=6001)",
+            "30|1|1| # Two"
+          ],
+          "Read": "5:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "2|1|2|    # Two\n    # Two"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 / 2=Two\nTwo\nlines 12=Two\nlines 19=Two\nlines 21=Two\nlines / #856dee5bda846007"
+        },
+        {
+          "Edits": [
+            "32|1|1| IfDroppedItem(And01, 100000, X8_4=-1)",
+            "12|1|1|    @else:",
+            "17|1|1|    # X8_2="
+          ],
+          "Read": "32:1 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "1|4|4|    SkipIfNumberOfCoOpClients(X16_1=2, Greater, 0)\n    # lines\n    # Two\n    SkipIfBatchEventFlags(4, AllOn, EventId, 10002501, 1001)"
+          ],
+          "Read": "1,0,0,0 / #437bc41404ab8d31 / 2=lines\nTwo 12=Two\nlines 19=Two\nlines 21=Two\nlines / #eaffa7287fc48b41"
+        },
+        {
+          "Edits": [
+            "19|0|1|    raw(1, 2, \"\", X0@1)"
+          ],
+          "Read": "19:18 Raw_Param"
+        },
+        {
+          "Edits": [
+            "2|1|2|    # Two\n    # Two",
+            "15|1|1|:",
+            "6|1|1|    WaitForEventFlag(Toggle, EventI, 10002500)"
+          ],
+          "Read": "15:0 Empty_Block"
+        },
+        {
+          "Edits": [
+            "8|0|1|    (1)"
+          ],
+          "Read": "8:4 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "4|1|1|  SkipIfNumberOfCoOpClients(X16_1=2, Greater, 0)"
+          ],
+          "Read": "4:2 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "1|1|1|    SkipIfBatchEventFlags(4, AllOn, EventId, 10002501, 1001):",
+            "31|1|1|    # break",
+            "24|1|1|    IfBatchEventFlags(X8_1=And1, AllOff, EventIdAndSlot, 10002501, 10)00)"
+          ],
+          "Read": "1:60 Empty_Block"
+        },
+        {
+          "Edits": [
+            "1|1|0|",
+            "23|1|1|    IfBatchEventFlags(X8_1=And1, AllOff, EventIdAndSlot, 10002501, 10000)",
+            "8|1|2|        SkipIfNumberOfCoOpClients(NotEqual, 3):\n        SkipIfNumberOfCoOpClients(NotEqual, 3):"
+          ],
+          "Read": "8:46 Empty_Block"
+        },
+        {
+          "Edits": [
+            "1|1|2|    SkipIfBatchEventFlags(4, AllOn, EventId, 10002501, 1001)\n    SkipIfBatchEventFlags(4, AllOn, EventId, 10002501, 1001)"
+          ],
+          "Read": "1,0,0,0 / #07a5cd322f939993 / 3=Two\nlines 13=Two\nlines 20=Two\nlines 22=Two\nlines / #612009ccf20a7f89"
+        },
+        {
+          "Edits": [
+            "24|1|1|    IfBatchEventFlags(X8_1=And1, AllOff, EventIdAndSlot, 10002501, 100)"
+          ],
+          "Read": "1,0,0,0 / #7caf008e9f723fdf / 2=Two\nlines 12=Two\nlines 19=Two\nlines 21=Two\nlines / #3f734f8afad5bc10"
+        },
+        {
+          "Edits": [
+            "19|1|0|"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 / 2=Two\nlines 12=Two\nlines 19=Two\nlines 21=Two\nlines / #199ee4158b2538b0"
+        },
+        {
+          "Edits": [
+            "21|1|0|"
+          ],
+          "Read": "1,0,0,0 / #3bd2511c955725ba / 2=Two\nlines 12=Two\nlines 18=Two\nlines 20=Two\nlines / #3f734f8afad5bc10"
+        },
+        {
+          "Edits": [
+            "26|1|1|        # Two:"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 / 2=Two\nlines 12=Two\nlines 19=Two:\nlines 21=Two\nlines / #3f734f8afad5bc10"
+        },
+        {
+          "Edits": [
+            "4|1|1|    SkipIfNumberOfCoOpClients(X16_1=2, Greater, 0):",
+            "22|1|1|   InitializeCommonEvent(1000, 3361636010)",
+            "33|1|1|    EndIfConditionGroupStateUncompiled(4, Pass, Main):"
+          ],
+          "Read": "22:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "28|1|1|        IfCharacterDrawGroupState(And4, =1, 4, -1, 100.0)",
+            "8|1|0|",
+            "1|0|1|    event x default:"
+          ],
+          "Read": "12:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "3|0|1|    pass"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 / 2=lines 12=Two\nlines 19=Two\nlines 21=Two\nlines / #856dee5bda846007"
+        },
+        {
+          "Edits": [
+            "30|2|2|    # lines\n    # Two",
+            "5|1|1|    WaitForEventFlag(X4_1=3, EventId, 10002500)",
+            "33|1|1|    EndIfCondtionGroupStateUncompiled(4, Pass, Main)"
+          ],
+          "Read": "33:4 Unknown_Instruction EndIfCondtionGroupStateUncompiled"
+        }
+      ]
+    },
+    {
+      "Comments": "0,6,3 0,9,1 1,1,2 2,14,0 3,3,0 3,10,3 3,16,4 3,19,3 4,2,3 4,3,2 4,4,2 4,13,3 4,14,1 4,18,3 4,21,2 4,26,3 4,27,4 4,28,4 6,-1,1",
+      "Text": "#1e1cc92c10f46a42",
+      "Blocks": "#4fc58e27e2cd28cf",
+      "Read": "182:59 Raw_Param",
+      "Lines": "#eda9d3deb3e3e875",
+      "Edits": [
+        {
+          "Edits": [
+            "190|0|1|    i1000_3(break 2)"
+          ],
+          "Read": "182:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "186|1|2|        pass\n        pass"
+          ],
+          "Read": "182:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "3|1|0|"
+          ],
+          "Read": "181:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "111|1|1|   \r     Label3()"
+          ],
+          "Read": "112:5 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "130|0|1|                i1001_1(-0x1)",
+            "5|1|1|    IfCharacterAiStateNew(And4, 55221939, 255, 0, 0.0)",
+            "132|1|1|                IfCharacterDeadAlive(And4, 5000, Dead, -1, 5000.0"
+          ],
+          "Read": "132:16 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "163|1|1|                    #  with # and \"é\""
+          ],
+          "Read": "182:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "20|1|2|    #  with # and \"quotes\"\n    #  with # and \"quotes\"",
+            "67|1|1|          Label0()",
+            "102|1|1|\t        #"
+          ],
+          "Read": "183:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "175|1|1|                 SkipUnconditionally(break 4)",
+            "124|2|2|                #\n                # one",
+            "168|1|0|"
+          ],
+          "Read": "174:17 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "46|0|1|            event 1000 Unknown3:"
+          ],
+          "Read": "46:31 Empty_Block"
+        },
+        {
+          "Edits": [
+            "38|1|1|       switch:"
+          ],
+          "Read": "38:7 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "127|4|4|                #  with # and \"quotes\"\n                GotoIfNumberOfCoOpClients(Label0, 255, 1)\n                #  with # and \"quotes\"\n                GotoIfObjectDestroyed(Label5, 2, -729161728, 0, 5000.0)"
+          ],
+          "Read": "182:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "88|0|1|    event 7 never:",
+            "196|0|1|    raw(1, 2, \"\", X0@1)",
+            "183|1|1|    raw(5, 10, \"02000000FFFFFFFF030100000000003F\", X0_3@9, X0_1.5@-1, X15_1@8)"
+          ],
+          "Read": "88:17 Empty_Block"
+        },
+        {
+          "Edits": [
+            "166|1|2|                    IfFriendlyPhantomCountComparison(And02, 3, GreaterOrEqual, -1)\n                    IfFriendlyPhantomCountComparison(And02, 3, GreaterOrEqual, -1)"
+          ],
+          "Read": "183:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "93|1|0|"
+          ],
+          "Read": "181:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "123|0|1|            i1001_0(-)"
+          ],
+          "Read": "123:20 Bad_Number -"
+        },
+        {
+          "Edits": [
+            "115|0|1|        i1001_1(-0x1)"
+          ],
+          "Read": "183:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "187|1|1|    2 GotoUnconditionally(Label0):"
+          ],
+          "Read": "182:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "156|0|1|                    i1001_1(5) layer"
+          ],
+          "Read": "156:30 Bad_Layer"
+        },
+        {
+          "Edits": [
+            "47|1|0|"
+          ],
+          "Read": "181:59 Raw_Param"
+        },
+        {
+          "Edits": [
+            "105|0|1|        i1000_3(break 0)"
+          ],
+          "Read": "105:16 Bad_Number 0"
+        },
+        {
+          "Edits": [
+            "69|1|1|            99999999999999999999()",
+            "129|1|0|",
+            "28|1|1|    IfCharacerDrawGroupState(And3, 1000, Dead, 1, 1.0)"
+          ],
+          "Read": "28:4 Unknown_Instruction IfCharacerDrawGroupState"
+        },
+        {
+          "Edits": [
+            "158|1|1|                    #   Main",
+            "70|1|1|            GotoIfNumberOfCoOpClients(Label3, Less, 0)",
+            "26|1|1|      SkipIfPlayerInOutMap(0, True, 0, 2)"
+          ],
+          "Read": "71:16 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "169|5|5|                Label6()\n                #   three\n                #\n                # one\n                    Label1()"
+          ],
+          "Read": "173:20 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "56|0|1|        Nothing(1)"
+          ],
+          "Read": "56:8 Unknown_Instruction Nothing"
+        }
+      ]
+    },
+    {
+      "Comments": "0,7,1 1,27,1 1,30,1 2,19,2 2,22,3",
+      "Text": "#0c2d8b6319b4db9a",
+      "Blocks": "#f31b41913acffe8f",
+      "Read": "71:25 Raw_Param",
+      "Lines": "#a6e14e24d831d242",
+      "Edits": [
+        {
+          "Edits": [
+            "69|1|0|"
+          ],
+          "Read": "70:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "141|1|1|         GotoIfPlayerInOutsideArea(Label4, 255, 5000, 1, 0)"
+          ],
+          "Read": "141:9 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "61|1|0|"
+          ],
+          "Read": "70:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "149|1|1|      case:",
+            "72|1|1|    case",
+            "149|0|1|      i1000_3(break 9)"
+          ],
+          "Read": "73:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "74|1|1|        EnableBossMapSound(5, Enable)"
+          ],
+          "Read": "71:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "63|0|1|        Nothing(1)"
+          ],
+          "Read": "63:8 Unknown_Instruction Nothing"
+        },
+        {
+          "Edits": [
+            "5|1|1|    default\r:"
+          ],
+          "Read": "8:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "10|1|1|        raw(1003, 11, \"02000000010000000A00000001030000E8030000\", X0_1@12, X0_4_1@12):"
+          ],
+          "Read": "10:75 Raw_Param"
+        },
+        {
+          "Edits": [
+            "3|1|1|        GotoIfObjectDestroyed(Label4, Intact, 1000, -1, 1.0)",
+            "141|1|1|            GotoIfPlayerInOutsideArea(Label4, 255, 0, 1, 0)",
+            "45|0|1|        raw(x, 2, \"\")"
+          ],
+          "Read": "45:12 Bad_Number x"
+        },
+        {
+          "Edits": [
+            "103|0|1|    i1000_3(300)"
+          ],
+          "Read": "71:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "154|0|1|            i1000_3(break 9)"
+          ],
+          "Read": "71:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "54|0|1|    i1000_103(1):",
+            "49|1|1| switch:",
+            "20|1|1|      Label4()"
+          ],
+          "Read": "21:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "106|1|1|    GotoUnconditionally(Label 4):"
+          ],
+          "Read": "71:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "146|1|1|            restart()"
+          ],
+          "Read": "71:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "57|1|1|                EndIfBatchEventFlags(2, 255, None, 0, 3):"
+          ],
+          "Read": "57:56 Empty_Block"
+        },
+        {
+          "Edits": [
+            "147|1|2|            SkipIfConditionGroupStateCompiled(6, Fail, And4)\n            SkipIfConditionGroupStateCompiled(6, Fail, And4)"
+          ],
+          "Read": "71:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "20|0|1|        i1000_3(break 2)"
+          ],
+          "Read": "20:8 Case_Label"
+        },
+        {
+          "Edits": [
+            "27|1|1|        :GotoUnconditionally(Label6)",
+            "156|1|2|            Label4()\n            Label4()",
+            "6|1|1|        EndUnconditionally(Restart):"
+          ],
+          "Read": "6:35 Empty_Block"
+        },
+        {
+          "Edits": [
+            "30|2|2|        EndIfBatchEventFlags(255, AnyOff, EventId, -1, -1)\n        GotoIfConditionGroupStateUncompiled(Label1, Pass, And4)"
+          ],
+          "Read": "71:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "171|1|1|\t"
+          ],
+          "Read": "71:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "164|0|1|            i1014_1()"
+          ],
+          "Read": "71:25 Raw_Param"
+        },
+        {
+          "Edits": [
+            "106|0|1|    switch:"
+          ],
+          "Read": "106:10 Empty_Block"
+        },
+        {
+          "Edits": [
+            "167|1|1|\t            Label2()"
+          ],
+          "Read": "167:13 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "100|1|1|            (Label5, LeavingSession)",
+            "44|1|2|        IfCharacterHasEventMessage(And2, 1, 5000, 255, 2, 0.0)\n        IfCharacterHasEventMessage(And2, 1, 5000, 255, 2, 0.0)",
+            "155|3|3|            Label4()\n            GotoUnconditionally(Label5)\n            Label5()"
+          ],
+          "Read": "72:25 Raw_Param"
+        }
+      ]
+    },
+    {
+      "Comments": "0,6,3 1,26,4 1,34,0",
+      "Text": "#33ce5d3ec96ca1ad",
+      "Blocks": "#7f27f99b519b7961",
+      "Read": "2,0,0,0 / #a483d13c502f2ce4 / 7=one\n\n  three 48=é 56=A comment / #37fae5ae312d1cfc",
+      "Lines": "#d3fcec43b238c126",
+      "Edits": [
+        {
+          "Edits": [
+            "31|1|1|                 GotoIfConditionGroupStateUncompiled(Label2, 2, And4)"
+          ],
+          "Read": "31:17 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "26|1|1|     GotoIfConditionGroupStateUncompiled(Label0, Pass, Main):"
+          ],
+          "Read": "70:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "30|1|1|                        IfGameCycle(And2, 1, 2)"
+          ],
+          "Read": "31:16 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "38|1|1|          GotoUnconditionally(Label3)"
+          ],
+          "Read": "39:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "89|1|0|"
+          ],
+          "Read": "2,0,0,0 / #a483d13c502f2ce4 / 7=one\n\n  three 48=é 56=A comment / #37fae5ae312d1cfc"
+        },
+        {
+          "Edits": [
+            "14|0|1|        i1001_0(X0_4=2.5)"
+          ],
+          "Read": "3,0,0,0 / #5f75127bf9b7fe82 / 7=one\n\n  three 49=é 57=A comment / #f913998f686f077d"
+        },
+        {
+          "Edits": [
+            "35|1|1|            Gotonconditionally(Label6)"
+          ],
+          "Read": "35:12 Unknown_Instruction Gotonconditionally"
+        },
+        {
+          "Edits": [
+            "10|0|1|        event 7 never:"
+          ],
+          "Read": "10:21 Empty_Block"
+        },
+        {
+          "Edits": [
+            "27|1|2|        SkipIfEventFlag(3, None, X4_4=1001):\n        SkipIfEventFlag(3, None, X4_4=1001):"
+          ],
+          "Read": "27:43 Empty_Block"
+        },
+        {
+          "Edits": [
+            "49|1|1|         GotoIfMultiplayerState(Label1, TryingToJoinSession)",
+            "17|1|1|       Label4()",
+            "20|1|1|        raw(1014, , \"\", X4_2@1000, X8_2@6)"
+          ],
+          "Read": "17:7 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "41|3|3|            IfObjectBackread(And3, 100000, 4, 0, 16777216.0)\n            GotoIfMultiplayerState(Label2, TryingToJoinSession)\n            GotoIfConditionGroupStateUncompiled(Label1, 3, Main)",
+            "45|1|1|        70000:",
+            "44|1|1|            GotoIfConditionGroupStateUncompiled(Label4, 3, And2):"
+          ],
+          "Read": "44:64 Empty_Block"
+        },
+        {
+          "Edits": [
+            "63|1|1|            1()"
+          ],
+          "Read": "63:12 Unknown_Instruction 1"
+        },
+        {
+          "Edits": [
+            "77|0|1|    raw(1000, 3, \"01000000\")",
+            "49|1|2|            GotoIfMultiplayerState(Label1, TryingToJoinSession)\n            GotoIfMultiplayerState(Label1, TryingToJoinSession)",
+            "55|1|1|            GotoIfConditionGroupStateUncompiled(Label2, Fail, 256)"
+          ],
+          "Read": "55:62 Out_Of_Range 256|s8|-128|127"
+        },
+        {
+          "Edits": [
+            "4|0|1|        i1001_0(-)"
+          ],
+          "Read": "4:16 Bad_Number -"
+        },
+        {
+          "Edits": [
+            "15|0|1|        event 1000 Unknown3:",
+            "31|1|1|                IfGameCycle(And2, 1, :2)",
+            "84|0|1|    i1000_3(300)"
+          ],
+          "Read": "15:27 Empty_Block"
+        },
+        {
+          "Edits": [
+            "75|1|2|event 1002 restart:  # Name 1002\nevent 1002 restart:  # Name 1002"
+          ],
+          "Read": "75:18 Empty_Block"
+        },
+        {
+          "Edits": [
+            "42|5|5|            EndIfEventFlag(255, On, None, 6001)\n        default:\n            GotoIfConditionGroupStateUncompiled(Label4, 3, And2)\n            IfObjectBackread(And3, 100000, 4, 0, 16777216.0)\n            GotoIfMultiplayerState(Label2, TryingToJoinSession)"
+          ],
+          "Read": "2,0,0,0 / #4edf835e2a787d74 / 7=one\n\n  three 48=é 56=A comment / #37fae5ae312d1cfc"
+        },
+        {
+          "Edits": [
+            "45|1|0|"
+          ],
+          "Read": "2,0,0,0 / #a483d13c502f2ce4 / 7=one\n\n  three 48=é 56=A comment / #73aebd6778e458b7"
+        },
+        {
+          "Edits": [
+            "50|0|1|        raw(1000, 3, \"01000000\")"
+          ],
+          "Read": "51:8 Stray case"
+        },
+        {
+          "Edits": [
+            "45|0|1|        Nothing(1)"
+          ],
+          "Read": "37:8 Switch_No_Case"
+        },
+        {
+          "Edits": [
+            "68|1|1|            X8_2=()",
+            "22|1|1|\t    Label0()",
+            "48|1|1|\t            Label3()"
+          ],
+          "Read": "49:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "76|0|1|    pass",
+            "69|1|0|",
+            "26|1|1|    GotoIfConditionGroupStateUncompiled(Label0, 70000, Main):"
+          ],
+          "Read": "26:48 Out_Of_Range 70000|u8|0|255"
+        },
+        {
+          "Edits": [
+            "68|1|1|             Label3()"
+          ],
+          "Read": "68:13 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "24|1|1|"
+          ],
+          "Read": "2,0,0,0 / #a483d13c502f2ce4 / 7=one\n\n  three 48=é 56=A comment / #37fae5ae312d1cfc"
+        }
+      ]
+    },
+    {
+      "Comments": "0,1,0 0,2,3 0,4,4 0,15,2 0,18,0 1,5,3 1,6,2 1,9,4 1,12,3 1,14,0 2,0,2 3,0,4",
+      "Text": "#412503e8826a5c7b",
+      "Blocks": "#77b300d61504e0aa",
+      "Read": "83:114 Raw_Param",
+      "Lines": "#47414ff73d5ed4bc",
+      "Edits": [
+        {
+          "Edits": [
+            "51|1|1|    PlayBgm(restart, 5000, 5, 100000, 5000)",
+            "71|1|1|            raw(0, 18, \"0000000000000000000100000000C0FF\")",
+            "0|1|1|event 1000 default"
+          ],
+          "Read": "1:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "67|1|1|            #   three:"
+          ],
+          "Read": "83:114 Raw_Param"
+        },
+        {
+          "Edits": [
+            "29|1|1|           # A comment",
+            "64|1|1|            5000000000()",
+            "12|1|1|          SkipUnconditionally(0)"
+          ],
+          "Read": "12:10 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "71|0|1|            raw(1000, 3, \"0100 0000\", X0_4@0)"
+          ],
+          "Read": "84:114 Raw_Param"
+        },
+        {
+          "Edits": [
+            "41|1|1|    case"
+          ],
+          "Read": "42:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "61|1|1|        GotoIfMultiplayerState(Label1, TryingToCreateSession)"
+          ],
+          "Read": "62:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "64|1|1|        ,    Label1()"
+          ],
+          "Read": "68:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "55|1|0|"
+          ],
+          "Read": "82:114 Raw_Param"
+        },
+        {
+          "Edits": [
+            "40|5|5|        Label1()\n        Label5()\n        Label5()\n    case:\n        GotoUnconditionally(Label4)"
+          ],
+          "Read": "44:8 Case_Label"
+        },
+        {
+          "Edits": [
+            "18|1|1|         GotoIfNumberOfCoOpClients(Label5, 255, 1)",
+            "8|1|1|            SkipIfNumberOfCoOpClients(Less, 1)",
+            "1|1|1|  SkipIfNumberOfClientsOfType(4, Greater, 3):"
+          ],
+          "Read": "10:16 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "70|0|1|            pass"
+          ],
+          "Read": "84:114 Raw_Param"
+        },
+        {
+          "Edits": [
+            "8|1|1|            SkipIfNumberOfCoOpClients(Less, 1)"
+          ],
+          "Read": "10:16 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "45|1|1|"
+          ],
+          "Read": "83:114 Raw_Param"
+        },
+        {
+          "Edits": [
+            "56|1|1|    #  with # and \"X8_2=\"",
+            "40|1|1|        GotoUnconditionally(Label4):",
+            "14|1|1|    2:"
+          ],
+          "Read": "40:35 Empty_Block"
+        },
+        {
+          "Edits": [
+            "78|1|1|    SkipIfNumberOfCoOpClients(X8_1, é):"
+          ],
+          "Read": "78:36 Bad_Number é"
+        },
+        {
+          "Edits": [
+            "33|1|2|            GotoIfConditionGroupStateUncompiled(Label5, Fail, And4)\n            GotoIfConditionGroupStateUncompiled(Label5, Fail, And4)",
+            "60|1|1|        IfRandomElapsedSeconds(And04, 16777216.1.5, 5000.0)",
+            "79|1|0|"
+          ],
+          "Read": "79:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "58|1|1|        IfCompareEventValues(And4, 3, 1, 255, 1000, 1):"
+          ],
+          "Read": "58:54 Empty_Block"
+        },
+        {
+          "Edits": [
+            "26|1|1|  case:"
+          ],
+          "Read": "26:2 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "17|1|1|      GotoIfConditionGroupStateUncompiled(Label3, 3, And1)"
+          ],
+          "Read": "17:6 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "21|1|1|        raw(1000, 1, \"01030100\", X0_1é@5):"
+          ],
+          "Read": "21:33 Raw_Param"
+        },
+        {
+          "Edits": [
+            "37|0|1|        raw(1, 2)",
+            "72|0|1|            i1000_3(break 0)",
+            "12|0|1|            else:"
+          ],
+          "Read": "12:16 Empty_Block"
+        },
+        {
+          "Edits": [
+            "34|0|1|            i99_99()"
+          ],
+          "Read": "34:12 No_Layout i99_99"
+        },
+        {
+          "Edits": [
+            "17|1|1|        GotoIfConditionGroupStateUncompiled(Label3, 3 , And1)"
+          ],
+          "Read": "83:114 Raw_Param"
+        },
+        {
+          "Edits": [
+            "84|1|1|"
+          ],
+          "Read": "83:114 Raw_Param"
+        }
+      ]
+    },
+    {
+      "Comments": "0,0,3 0,15,1 1,1,0 2,4,0 2,9,2",
+      "Text": "#b881ed7db2088c50",
+      "Blocks": "#35991cb3d1ace31f",
+      "Read": "1,0,0,0 / #1325aa9d23791a2f / #0e88be0b80e80ae7 / #bd2a954292df4950",
+      "Lines": "#3dd58912d348b8e9",
+      "Edits": [
+        {
+          "Edits": [
+            "10|1|2|        IfRandomElapsedSeconds(Main, 0.5, 16777216.0)\n        IfRandomElapsedSeconds(Main, 0.5, 16777216.0)",
+            "102|1|0|",
+            "61|1|1|            IfEventFlag(And3, 3, 3, 0)"
+          ],
+          "Read": "61:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "64|1|0|"
+          ],
+          "Read": "1,0,0,0 / #3fb753f520656c72 / #7c9ea89330c9479f / #1afe96c1f47872f9"
+        },
+        {
+          "Edits": [
+            "69|1|1|    7()"
+          ],
+          "Read": "69:4 Unknown_Instruction 7"
+        },
+        {
+          "Edits": [
+            "78|1|1|    99999999999999999999(Main, 5000, 1)",
+            "97|1|1|event 1000 estart:",
+            "7|0|1|        i1000_103(1)"
+          ],
+          "Read": "79:4 Unknown_Instruction 99999999999999999999"
+        },
+        {
+          "Edits": [
+            "4|1|1|         #   three",
+            "32|0|1|            i1001_0(1.5f)",
+            "52|1|1|            raw(5, 9, \"020000000000000FFFF01000000C0FF\")"
+          ],
+          "Read": "52:22 Bad_Hex"
+        },
+        {
+          "Edits": [
+            "39|1|1|    # A comment:"
+          ],
+          "Read": "1,0,0,0 / #1325aa9d23791a2f / #438d15654f2c879f / #bd2a954292df4950"
+        },
+        {
+          "Edits": [
+            "25|1|1|        # lines:",
+            "90|1|0|",
+            "55|2|2|            Label4()\n                pass"
+          ],
+          "Read": "56:16 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "65|1|1|        IfCharacterDrawGroupState(And4, 5, Alive, 4, 5\uD835\uDCB3000.0)"
+          ],
+          "Read": "65:53 Bad_Number 5\uD835\uDCB3000.0"
+        },
+        {
+          "Edits": [
+            "28|1|1|         SkipIfObjectDestroyed(255, 5000, Less, 100.0):"
+          ],
+          "Read": "30:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "2|1|0|"
+          ],
+          "Read": "1,0,0,0 / #1325aa9d23791a2f / #31d4d4bb71f31b7d / #e0d34ea645dbba82"
+        },
+        {
+          "Edits": [
+            "97|1|2|event 1000 restart:\nevent 1000 restart:",
+            "42|2|2|    SkipIfConditionGroupStateUncompiled(62, 2, And1)\n    GotoIfPlayerInOutMap(Label2, 4, 4, 2)",
+            "85|0|1|    else i1000_103(1):"
+          ],
+          "Read": "85:21 Empty_Block"
+        },
+        {
+          "Edits": [
+            "52|0|1|            # said"
+          ],
+          "Read": "1,0,0,0 / #1325aa9d23791a2f / #814aacb7f444e951 / #c8f0e357c35c4727"
+        },
+        {
+          "Edits": [
+            "87|1|1|    IfObjectBackreadUnknowné511(Main, 1000, 255, Less, 100.0)"
+          ],
+          "Read": "87:4 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "46|1|2|            ActivateHitRes(5000, 255)\n            ActivateHitRes(5000, 255)",
+            "75|1|1|        X4_1=3(100000, 4)",
+            "75|1|1|        X4_1=3(100000, 1.5)"
+          ],
+          "Read": "75:8 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "27|1|1|        SkipIfConditionGroupStateCompiled(Fa:il, And3):",
+            "23|1|2|    case:\n    case:",
+            "16|0|1|    i1000_3(break 2)"
+          ],
+          "Read": "24:8 Empty_Block"
+        },
+        {
+          "Edits": [
+            "74|1|1|        DeleteMapSfx(100000, 5000000000)"
+          ],
+          "Read": "74:29 Out_Of_Range 5000000000|u8|0|255"
+        },
+        {
+          "Edits": [
+            "80|1|1|",
+            "7|1|2|        IfPlayerHasDoesnTHaveItem(Main, Weapon, 5000, 3)\n        IfPlayerHasDoesnTHaveItem(Main, Weapon, 5000, 3)",
+            "61|0|1|    i1001_0(.5)"
+          ],
+          "Read": "2,0,0,0 / #31833b4e86299a22 / #4bc1a2be8c1d2425 / #8cbcf676509495d3"
+        },
+        {
+          "Edits": [
+            "60|0|1|    i1000_3(break 9)"
+          ],
+          "Read": "60:12 Break_Too_Far 9|1"
+        },
+        {
+          "Edits": [
+            "0|0|1|    i1001_0(.5)"
+          ],
+          "Read": "0:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "45|1|1|        GotoIfCharacterHasSpEffect(Label0, 1, 5000, True, -1, 5000)"
+          ],
+          "Read": "46:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "84|1|2|    ShowHintBox(100000, 100000, 1)\n    ShowHintBox(100000, 100000, 1)",
+            "92|1|1|    else GotoUnconditionally(X4_1=3):",
+            "51|1|1|           raw(5, 9, \"0200000000000000FFFF01000000C0FF\")"
+          ],
+          "Read": "52:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "53|1|0|"
+          ],
+          "Read": "1,0,0,0 / #b349df1ba02b2d6d / #7c9ea89330c9479f / #ea653a0b1b45c016"
+        },
+        {
+          "Edits": [
+            "98|1|1|    ra,w(2003, 74, \"E803000004000000\", X12_4@0, X4611686018427387903_2@5, X12_2@0, X12_1@4, X0_4@0)"
+          ],
+          "Read": "98:4 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "89|1|1|    GotoIfConditionGroupStateUncompiled(Label0, 2, And4)"
+          ],
+          "Read": "90:8 Bad_Indent"
+        }
+      ]
+    },
+    {
+      "Comments": "",
+      "Text": "#958c7a1e06e95592",
+      "Blocks": "0:0.-1 3:1.-1 4:1.0 5:1.1",
+      "Read": "1,0,0,0 / #4025f929afe287fd /  / 4:4 Goto_No_Label 0",
+      "Lines": "#5fdda8dcb211e8b8",
+      "Edits": [
+        {
+          "Edits": [
+            "5|1|2|    raw(2004, 12, \"0500000000000000\", X19_1@4, X12_1@4, X4_1@9)\n    raw(2004, 12, \"0500000000000000\", X19_1@4, X12_1@4, X4_1@9)"
+          ],
+          "Read": "1,0,0,0 / #6b04b524e25a432d /  / 4:4 Goto_No_Label 0"
+        },
+        {
+          "Edits": [
+            "5|1|0|",
+            "4|1|2|    raw(1003, 101, \"0002000003000000\", X8_2@4, X12_2@4, X16_2@1)\n    raw(1003, 101, \"0002000003000000\", X8_2@4, X12_2@4, X16_2@1)",
+            "1|0|1|    raw(1, 2)"
+          ],
+          "Read": "1:4 Raw_Form"
+        },
+        {
+          "Edits": [
+            "5|1|1|    raw(2004, 12, \"0500000000000000\", 1_1@4, X12_1@4, X4_1@9)"
+          ],
+          "Read": "5:38 Raw_Param"
+        },
+        {
+          "Edits": [
+            "2|1|1|,"
+          ],
+          "Read": "2:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "4|1|0|"
+          ],
+          "Read": "1,0,0,0 / 0 1~1001;1|2004.12:0500000000000000|0,4,19,1,0 0,4,12,1,0 0,9,4,1,0 /  / "
+        },
+        {
+          "Edits": [
+            "4|1|1|   raw(1003, 101, \"0002000003000000\", X8_2@4, X12_2@4, X16_2@1)",
+            "4|1|0|",
+            "3|1|0|"
+          ],
+          "Read": "1,0,1,1 / 0~1000|2004.12:0500000000000000|0,4,19,1,1 0,4,12,1,2 0,9,4,1,3 /  / "
+        },
+        {
+          "Edits": [
+            "3|1|1|event 1001 restart"
+          ],
+          "Read": "4:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "2|1|1|"
+          ],
+          "Read": "1,0,0,0 / #4025f929afe287fd /  / 4:4 Goto_No_Label 0"
+        },
+        {
+          "Edits": [
+            "6|1|1|:",
+            "5|1|1|    raw(2004, 12, \"0500000000000000\", X1_1@4, X12_1@4, X4_1@9)",
+            "0|1|1|t 1000 default:"
+          ],
+          "Read": "6:0 Empty_Block"
+        },
+        {
+          "Edits": [
+            "5|1|0|"
+          ],
+          "Read": "1,0,0,0 / 0 1~1001;1|1003.101:0002000003000000|0,4,8,2,0 0,4,12,2,0 0,1,16,2,5 /  / 4:4 Goto_No_Label 0"
+        },
+        {
+          "Edits": [
+            "0|1|1|event 1000 default",
+            "0|1|1|vent 1000 default",
+            "0|0|1|i1001_0(1.5f)"
+          ],
+          "Read": "2:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "3|1|1|vent 1001 restart:"
+          ],
+          "Read": "3:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "5|1|1|raw(2004, 12, \"0500000000000000\", X19_1@4, X12_1@4, X4_1@9)"
+          ],
+          "Read": "5:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "4|0|1|    i1001_1(0x10)"
+          ],
+          "Read": "1,0,0,0 / #8dafaa395d1e2b6d /  / 5:4 Goto_No_Label 0"
+        },
+        {
+          "Edits": [
+            "6|1|0|"
+          ],
+          "Read": "1,0,0,0 / #4025f929afe287fd /  / 4:4 Goto_No_Label 0"
+        },
+        {
+          "Edits": [
+            "6|1|1|"
+          ],
+          "Read": "1,0,0,0 / #4025f929afe287fd /  / 4:4 Goto_No_Label 0"
+        },
+        {
+          "Edits": [
+            "3|1|1|event 1001 0:"
+          ],
+          "Read": "3:11 Bad_Rest 0"
+        },
+        {
+          "Edits": [
+            "6|1|1|"
+          ],
+          "Read": "1,0,0,0 / #4025f929afe287fd /  / 4:4 Goto_No_Label 0"
+        },
+        {
+          "Edits": [
+            "3|0|1|i1000_3(break 0)"
+          ],
+          "Read": "3:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "3|1|1|        event 1001 restart:"
+          ],
+          "Read": "3:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "3|1|1|event 1001 restart"
+          ],
+          "Read": "4:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "6|1|0|"
+          ],
+          "Read": "1,0,0,0 / #4025f929afe287fd /  / 4:4 Goto_No_Label 0"
+        },
+        {
+          "Edits": [
+            "0|1|0|",
+            "1|1|1|",
+            "2|0|1|    # said"
+          ],
+          "Read": "0:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "6|1|1|)"
+          ],
+          "Read": "6:0 Expected_Event"
+        }
+      ]
+    }
+  ]
+}

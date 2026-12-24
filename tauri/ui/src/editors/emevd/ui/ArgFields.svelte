@@ -2,7 +2,18 @@
      properties have them for each argument, and the blocks in a box over a value. -->
 <script lang="ts">
   import type { ProjectApi } from '$lib/api'
-  import { Combo, ContextMenu, IconButton, NumberField, Select, t, tooltip, type Anchor, type MenuItem } from '$lib/kit'
+  import {
+    Combo,
+    ContextMenu,
+    Icon,
+    IconButton,
+    NumberField,
+    Select,
+    t,
+    tooltip,
+    type Anchor,
+    type MenuItem,
+  } from '$lib/kit'
   import { PickValue } from '$lib/references'
   import { navigate } from '$lib/shell'
   import type { EmevdCatalog, EmevdSlotChoice } from '../../../bindings/ed-emevd/emevd_core'
@@ -124,6 +135,16 @@
           {const { commands, tip } = $derived(arg.link)}
           <IconButton icon="Link" plain label={tip} onclick={() => run(follow(commands))} />
         {/if}
+        {#if arg.warning !== null}
+          <span
+            class="warning"
+            role="img"
+            aria-label={arg.warning}
+            {@attach tooltip({ text: arg.warning, wide: true })}
+          >
+            <Icon name="ExclamationTriangle" />
+          </span>
+        {/if}
         <span class="meaning" {@attach tooltip({ text: source, wide: true })}>{arg.refers}</span>
         {#if arg.pick}
           <IconButton
@@ -178,6 +199,10 @@
     display: flex;
     align-items: center;
     gap: 0.2rem;
+  }
+
+  .warning {
+    color: var(--ImGui_Warning_Text_Color);
   }
 
   .meaning {

@@ -18,6 +18,7 @@ sb-edit.workspace = true
 sb-core.workspace = true
 sb-containers.workspace = true
 sb-io.workspace = true
+sb-process.workspace = true
 sb-maps.workspace = true
 sb-scripts.workspace = true
 ed-project.workspace = true

@@ -105,13 +105,16 @@ export function bytesOf(text: string): number[] | undefined {
 }
 
 /** The search of the properties, with `+`, `|` and `!`, as over the lists. */
-export function isFound(search: string, ...texts: (string | null | undefined)[]): boolean {
+export const isFound = (search: string, ...texts: (string | null | undefined)[]) => isMatch(search, false, texts)
+
+/** `exact`: a term has to be the whole text. */
+export function isMatch(search: string, exact: boolean, texts: (string | null | undefined)[]): boolean {
   if (!search.trim()) return true
-  const all = texts.map((text) => (text ?? '').toLowerCase())
+  const all = texts.map((text) => (text ?? '').toLowerCase().trim())
   const has = (term: string) => {
     const isNot = term.startsWith('!')
     const wanted = (isNot ? term.slice(1) : term).trim()
-    return all.some((text) => text.includes(wanted)) !== isNot
+    return all.some((text) => (exact ? text === wanted : text.includes(wanted))) !== isNot
   }
   return search
     .toLowerCase()

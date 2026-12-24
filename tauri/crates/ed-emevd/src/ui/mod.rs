@@ -21,7 +21,9 @@ use ts_rs::TS;
 
 pub use details::*;
 pub use picker::*;
+pub(crate) use roles::Roles;
 pub use roles::{describe, link_of, map_of, RoleLink};
+pub(crate) use script_view::event_label;
 pub use script_view::*;
 pub use selection::*;
 pub use views::*;

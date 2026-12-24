@@ -28,6 +28,12 @@ export default definePanels({
     closable: false,
     load: () => import('./Script.svelte'),
   },
+  'emevd/code': {
+    title: 'EMEVD_Window_Code',
+    dock: 'center',
+    behind: 'emevd/script',
+    load: () => import('../tools/Code.svelte'),
+  },
   'emevd/properties': {
     title: 'EMEVD_Window_Properties',
     dock: 'right',

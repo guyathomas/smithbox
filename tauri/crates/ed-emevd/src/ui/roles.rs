@@ -8,6 +8,7 @@ use ed_text::text_core::{find_text, language_name, FoundText};
 use sb_contract::event::ViewChange;
 use sb_contract::services::OpenMaps;
 use sb_contract::{Project, ProjectType, Result, TaskContext};
+use sb_process::event_flags::EventFlags;
 use sb_project::project_model::{AliasType, ProjectModel};
 use sb_scripts::emevd::{ArgRole, DecodedArg};
 use sb_settings::Localization;
@@ -20,7 +21,7 @@ use crate::emevd_core::{flag_target, id_of, map_entities, map_parts, EventFile, 
 
 /// The entities of the maps that are open in the Map Editor, as they were when a view last asked for them.
 #[derive(Debug, Default)]
-pub(super) struct MapNames(HashMap<String, Entities>);
+pub(crate) struct MapNames(HashMap<String, Entities>);
 
 #[derive(Debug, Default)]
 struct Entities {
@@ -101,7 +102,7 @@ pub(super) fn map_name(line: &Line, arg: &DecodedArg) -> Option<String> {
 }
 
 /// Finds what values of one file refer to.
-pub(super) struct Roles<'a> {
+pub(crate) struct Roles<'a> {
     project: &'a Project,
     words: std::sync::Arc<Localization>,
     is_er: bool,
@@ -160,10 +161,16 @@ impl<'a> Roles<'a> {
                 FlagTarget::Id(1) if self.is_er => words.get("EMEVD_Role_EventFlag_Event_Id").to_owned(),
                 FlagTarget::Id(2) if self.is_er => words.format("EMEVD_Role_EventFlag_Own_Offset", &[&value]),
                 FlagTarget::ByParameter if self.is_er => self.role_name(def.role),
-                _ => match self.flag_name(value) {
-                    Some(name) => format!("{}: {name}", self.role_name(def.role)),
-                    None => self.role_name(def.role),
-                },
+                _ => {
+                    // Its name, and for Elden Ring its range and whether the game stores it
+                    let summary = self.flags().and_then(|flags| flags.describe(value)?.summary(words));
+                    let known: Vec<_> =
+                        self.flag_name(value).map(ToOwned::to_owned).into_iter().chain(summary).collect();
+                    match known.is_empty() {
+                        true => self.role_name(def.role),
+                        false => format!("{}: {}", self.role_name(def.role), known.join(" · ")),
+                    }
+                }
             },
             ArgRole::Param => match line.param_name(arg) {
                 None => words.get("EMEVD_Role_Param_Unknown").to_owned(),
@@ -184,6 +191,18 @@ impl<'a> Roles<'a> {
             ArgRole::MapId | ArgRole::MapPart => words.format("EMEVD_Role_Map", &[&map_name(line, arg)?]),
             ArgRole::None => return None,
         })
+    }
+
+    /// Why the game ignores the event flag that a value is. The first line says it in short.
+    pub fn flag_warning(&self, line: &Line, arg: &DecodedArg) -> Option<String> {
+        let is_flag = arg.def.role == ArgRole::EventFlag
+            && line.param(arg.offset).is_none()
+            && matches!(flag_target(line), FlagTarget::Id(0) | FlagTarget::NoSuchArg);
+        self.flags().filter(|_| is_flag)?.warning(id_of(arg.value))
+    }
+
+    fn flags(&self) -> Option<&'a EventFlags> {
+        self.project.parts.get().ok()
     }
 
     pub fn link(&self, line: &Line, arg: &DecodedArg) -> Option<RoleLink> {
@@ -212,6 +231,9 @@ impl<'a> Roles<'a> {
                 let (container, fmg) = (&found.container.file.name, &found.fmg.name);
                 let command = format!("text/select/{language}/{container}/{fmg}/{}", found.id());
                 (vec![command], words.format("EMEVD_Role_Link_Text_TT", &[&kind, &value]))
+            }
+            ArgRole::EventFlag if value > 0 => {
+                (vec![format!("emevd/search/{value}")], words.format("EMEVD_Role_Link_Flag_TT", &[&value]))
             }
             // Of a map in several arguments the first one has the link
             ArgRole::MapPart if kind != "Area" => return None,

@@ -1,0 +1,1331 @@
+{
+  "Names": "#57c9bcee470a05cc",
+  "Files": [
+    {
+      "Comments": "2,-1,2",
+      "Text": "#a4f8fed25e160e78",
+      "Blocks": "#b7ff63578d02e7c6",
+      "Read": "10:14 Bad_Number -51",
+      "Lines": "#8752603d663980df",
+      "Edits": [
+        {
+          "Edits": [
+            "15|1|1|    raw(99999999999999999999, 13, \"0000804B0000C8420000C0FF0000003F050000002BD257DF\")"
+          ],
+          "Read": "10:14 Bad_Number -51"
+        },
+        {
+          "Edits": [
+            "5|1|2|    raw(1000, 6, \"0000804B030000000000803F0000804B0000C0FF000080BF0000C842\")\n    raw(1000, 6, \"0000804B030000000000803F0000804B0000C0FF000080BF0000C842\")"
+          ],
+          "Read": "11:14 Bad_Number -51"
+        },
+        {
+          "Edits": [
+            "17|1|1|    PreventStatusEffect(5000000000, X0_2=5000.0)",
+            "10|1|1|    raw(2000, -255, \"\") layer 5",
+            "0|1|1| event 1000 end:"
+          ],
+          "Read": "0:1 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "14|0|1|    i1000_3():"
+          ],
+          "Read": "14:13 Empty_Block"
+        },
+        {
+          "Edits": [
+            "14|1|1|    ChangeDamageRate(0.0, Magic, X8_4=100.X8_2=)",
+            "10|1|1|   raw(2000, -51, \"\") layer 5",
+            "7|1|1|    PreventStatusEffect(Combustion, X7_break=100.0)"
+          ],
+          "Read": "10:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "14|1|1|    ChangeDamageRate(0.0, Magic, X8_4=1000)",
+            "10|1|1|    raw(2000, -5@1, \"\") layer 5",
+            "7|1|2|    PreventStatusEffect(Combustion, X7_4=100.0)\n    PreventStatusEffect(Combustion, X7_4=100.0)"
+          ],
+          "Read": "11:14 Bad_Number -5@1"
+        },
+        {
+          "Edits": [
+            "8|1|1|   raw(100120, 4, \"0000C0FFFF0000000000000000000000\")"
+          ],
+          "Read": "8:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "10|1|1|raw(2000, -51, \"\") layer 5"
+          ],
+          "Read": "11:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "10|1|1|#    raw(2000, -51, \"\") layer 5",
+            "7|1|1|    PreventSt@atusEffect(Combustion, X7_4=100.0)",
+            "20|0|1|    i1001_1(5) layer"
+          ],
+          "Read": "7:4 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "21|0|1|    raw(x, 2, \"\")"
+          ],
+          "Read": "10:14 Bad_Number -51"
+        },
+        {
+          "Edits": [
+            "6|1|1|   StrongBarehandEquipment(5000.0, 4294967295, 1000, 1)"
+          ],
+          "Read": "6:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "0|1|1|ent 1000 end:",
+            "1|1|0|",
+            "6|1|1|    PreventStatusEffect(Combustion, X8_2=_4=100.0)"
+          ],
+          "Read": "0:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "21|1|1| ChangeRotationSpeed(100.0, X16_4=-1.0, 255)"
+          ],
+          "Read": "10:14 Bad_Number -51"
+        },
+        {
+          "Edits": [
+            "24|1|0|",
+            "8|2|2|    AdjustDamageByRound(0, 2, 16777216.0, 100.0, Everyone)\n    raw(100120, 4, \"0000C0FFFF0000000000000000000000\")",
+            "3|1|2|    LevelStatusCorrection(Vitality, 3, 255, 0, -1)\n    LevelStatusCorrection(Vitality, 3, 255, 0, -1)"
+          ],
+          "Read": "24:18 Empty_Block"
+        },
+        {
+          "Edits": [
+            "18|1|1|#"
+          ],
+          "Read": "10:14 Bad_Number -51"
+        },
+        {
+          "Edits": [
+            "8|1|1|    raw(00120, 4, \"0000C0FFFF0000000000000000000000\")"
+          ],
+          "Read": "10:14 Bad_Number -51"
+        },
+        {
+          "Edits": [
+            "25|0|1|raw(1, 2, \"\", X0@1)",
+            "11|1|1|    Insta#ntHpRecovery(1, 1000, 4294967295, 1000, 5000, 1, 0)",
+            "11|1|1|    Insta#7(1, 1000, 4294967295, 1000, 5000, 1, 0)"
+          ],
+          "Read": "10:14 Bad_Number -51"
+        },
+        {
+          "Edits": [
+            "19|1|1|#  with # and \"break 2\""
+          ],
+          "Read": "10:14 Bad_Number -51"
+        },
+        {
+          "Edits": [
+            "6|1|1|    StrongBarehandEquipment(5000.0, 4294967295, 1000, 1):"
+          ],
+          "Read": "6:56 Empty_Block"
+        },
+        {
+          "Edits": [
+            "0|0|1|    raw(2003, 66, \"0\")"
+          ],
+          "Read": "0:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "13|1|1|event 1002 end:  # Name 102"
+          ],
+          "Read": "10:14 Bad_Number -51"
+        },
+        {
+          "Edits": [
+            "8|1|1|    raw(7, 4, \"0000C0FFFF0000000000000000000000\")"
+          ],
+          "Read": "10:14 Bad_Number -51"
+        },
+        {
+          "Edits": [
+            "9|1|1|    AdjustDamageByRound(0, 2, 16777216.0, 100.X4_1=3, Everyone)"
+          ],
+          "Read": "9:42 Bad_Number 100.X4_1=3"
+        },
+        {
+          "Edits": [
+            "5|1|1|raw(1000, 6, \"0000804B030000000000803F0000804B0000C0FF000080BF0000C842\")"
+          ],
+          "Read": "6:4 Bad_Indent"
+        }
+      ]
+    },
+    {
+      "Comments": "1,8,0 2,15,3",
+      "Text": "#76ba2ad17b5049ae",
+      "Blocks": "#0bb0a4072536b612",
+      "Read": "45:33 Bad_Number X-3_4=1.0",
+      "Lines": "#ffce8e5a0916d0aa",
+      "Edits": [
+        {
+          "Edits": [
+            "45|1|0|"
+          ],
+          "Read": "44:18 Empty_Block"
+        },
+        {
+          "Edits": [
+            "36|0|1|    raw(1, 2, 3)"
+          ],
+          "Read": "36:14 Raw_Form"
+        },
+        {
+          "Edits": [
+            "32|1|1|    Cre\uD835\uDCB3ateBulletByAttribute(1, 100000, Endurance, 0, 27533, 0, 5000)"
+          ],
+          "Read": "32:4 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "7|1|2|    FullBodySfx(2948565618, Invalid)\n    FullBodySfx(2948565618, Invalid)"
+          ],
+          "Read": "46:33 Bad_Number X-3_4=1.0"
+        },
+        {
+          "Edits": [
+            "34|1|1|   SeeOtherFiles(0, 1000, 5, 5, 1000)"
+          ],
+          "Read": "34:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "7|0|1|    i1001_1(5) layer"
+          ],
+          "Read": "7:14 Bad_Layer"
+        },
+        {
+          "Edits": [
+            "31|0|1|    i1001_0(X0_4=2.5)"
+          ],
+          "Read": "31:4 No_Layout i1001_0"
+        },
+        {
+          "Edits": [
+            "43|1|1|"
+          ],
+          "Read": "45:33 Bad_Number X-3_4=1.0"
+        },
+        {
+          "Edits": [
+            "32|1|1|            CreateBulletByAttribute(1, 100000, Endurance, 0, 27533, 0, 5000)"
+          ],
+          "Read": "32:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "16|1|1|    X8_2=(0.5, 255, 5)"
+          ],
+          "Read": "16:4 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "40|1|1|    raw(100130,é 4, \"FFFFFFFF000000000000803F0000803F0000C0FF0000803F\")",
+            "38|1|1| #",
+            "0|1|1|t 1000 end:"
+          ],
+          "Read": "0:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "29|4|4|    CreateBulletByAttribute(1, 100000, Endurance, 0, 27533, 0, 5000)\n    InitializeNumberOfEstusBottles()\n    TimeHpRecovery(0, 1000, 3512540823, 4294967295, 5, 1000)\n    DecreaseAttackPower(100.0, Physical, 0)",
+            "17|1|0|",
+            "4|1|1|:"
+          ],
+          "Read": "4:0 Empty_Block"
+        },
+        {
+          "Edits": [
+            "42|1|0|"
+          ],
+          "Read": "44:33 Bad_Number X-3_4=1.0"
+        },
+        {
+          "Edits": [
+            "27|1|1|    Warp(MapPoints, 1373042535, 5000):"
+          ],
+          "Read": "27:37 Empty_Block"
+        },
+        {
+          "Edits": [
+            "19|1|1|    0xFF(0.5, 1, 1000)"
+          ],
+          "Read": "19:4 Unknown_Instruction 0xFF"
+        },
+        {
+          "Edits": [
+            "34|1|1|    SeeOtherFiles(1, 1000, 5, 5, 1000)"
+          ],
+          "Read": "45:33 Bad_Number X-3_4=1.0"
+        },
+        {
+          "Edits": [
+            "20|1|1|\uD835\uDCB3"
+          ],
+          "Read": "20:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "15|1|1|    EffectCorrectionByAttributeDuration, 255, 0, 5, 100.0, 100.0, 16777216.0, 0.5, 0.5, 5000.0)"
+          ],
+          "Read": "15:4 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "13|1|1|    InstantpRecovery(4294967295, 1000, 0, 0, 1)",
+            "27|1|1|    Warp(MapPoints, 1373042535, 5000):",
+            "34|1|1|        SeeOtherFiles(0, 1000, 5, 5, 1000)"
+          ],
+          "Read": "34:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "31|0|1|    event 5 restart:",
+            "6|0|1|    i1000_3(break)",
+            "19|1|1|    Invasi onCooldownReset()"
+          ],
+          "Read": "32:19 Empty_Block"
+        },
+        {
+          "Edits": [
+            "1|2|2|    ModifyStatusValue(Weight, 0.5, X8_1=255)\n    raw(100130, 3, \"0000803F01000000E8030000\", X4_1@4, X16_4@8, X17_4@0, X4_1@4)"
+          ],
+          "Read": "45:33 Bad_Number X-3_4=1.0"
+        },
+        {
+          "Edits": [
+            "3|0|1|    raw(x, 2, \"\")"
+          ],
+          "Read": "3:8 Bad_Number x"
+        },
+        {
+          "Edits": [
+            "27|1|1|    Warp(MapPoints, 256, 5000)"
+          ],
+          "Read": "45:33 Bad_Number X-3_4=1.0"
+        },
+        {
+          "Edits": [
+            "19|1|0|"
+          ],
+          "Read": "44:33 Bad_Number X-3_4=1.0"
+        }
+      ]
+    },
+    {
+      "Comments": "0,1,4 3,3,3",
+      "Text": "#4c7f6698fdb7a2b2",
+      "Blocks": "#ba545e8f4bbb8978",
+      "Read": "3,0,0,0 / #e33497ccac3820c9 / 2=é 28=one\n\n  three / 57:0 Duplicate_Event 1006 67:0 Duplicate_Event 1000",
+      "Lines": "#0fcff8bf29266b08",
+      "Edits": [
+        {
+          "Edits": [
+            "64|1|1|    GenerateDamage(5, 1.1.5, 1.0)"
+          ],
+          "Read": "64:22 Bad_Number 1.1.5"
+        },
+        {
+          "Edits": [
+            "42|1|0|"
+          ],
+          "Read": "4,0,0,0 / #bb984cf2e38f49a2 / 2=é 28=one\n\n  three / 56:0 Duplicate_Event 1006 66:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "11|0|1|    i1000_3(break)"
+          ],
+          "Read": "11:4 Arg_Count i1000_3|2|1"
+        },
+        {
+          "Edits": [
+            "1|1|1|    AdjustDamageByRound(1, 3, 5000.On, 0.5, Enemy)",
+            "40|0|1|    i1001_0(-)",
+            "62|1|0|"
+          ],
+          "Read": "1:30 Bad_Number 5000.On"
+        },
+        {
+          "Edits": [
+            "51|3|3|\n    raw(100090, 8, \"\", X12_1@0, X8_1@1, X8_4@7)\n    raw(101050, 1, \"0000C8420000C0FF01000000\")"
+          ],
+          "Read": "3,0,0,0 / #d30b5f8d4942b062 / 2=é 28=one\n\n  three / 57:0 Duplicate_Event 1006 67:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "29|1|1|    raw(1000, 99999999999999999999, \"040000000000C0FF000080BFFF000000\")",
+            "14|1|1|\t    Unequip(Arrow, None, Weapon, None, Weapon, 255, Armor, 255)",
+            "40|1|1|    ApplyStatusEffect(Bleed, 1.0, 0, 256.5, 100000, 255)"
+          ],
+          "Read": "14:5 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "54|1|0|"
+          ],
+          "Read": "2,0,1,1 / #7668d5fdf0681e60 / 2=é 28=one\n\n  three / 56:0 Duplicate_Event 1006 66:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "27|1|0|"
+          ],
+          "Read": "3,0,0,0 / #e33497ccac3820c9 / 2=é 28=one\n\n  three / 56:0 Duplicate_Event 1006 66:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "14|0|1|    i1000_3(0x2, 1)"
+          ],
+          "Read": "3,0,0,0 / #543b89d0fd1e0d6f / 2=é 29=one\n\n  three / 58:0 Duplicate_Event 1006 68:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "49|1|1|"
+          ],
+          "Read": "3,0,0,0 / #e33497ccac3820c9 / 2=é 28=one\n\n  three / 57:0 Duplicate_Event 1006 67:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "38|1|1|    255(Underwater)"
+          ],
+          "Read": "38:4 Unknown_Instruction 255"
+        },
+        {
+          "Edits": [
+            "62|1|0|"
+          ],
+          "Read": "4,0,0,0 / #6c7c610ee0883017 / 2=é 28=one\n\n  three / 57:0 Duplicate_Event 1006 66:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "46|1|1|\t    InitializeNumberOfEstusBottles()"
+          ],
+          "Read": "46:5 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "18|1|1|    SoundWhenEnemie@sNearby(X3_4=5000.0, 16777216.0, -1.0, 16777216.0, 100.0, 0)",
+            "31|1|0|",
+            "67|1|1|raw(100040, 5, \"04000000\", X4_1@0, X12_1@0)"
+          ],
+          "Read": "66:14 Empty_Block"
+        },
+        {
+          "Edits": [
+            "55|1|1|    TimeHpRecovery(0, 300, 5000, X12_4=4294967295, X0_4=1, 4294967295):",
+            "45|1|1|    StrongBarehandEquipment(1.0, 1000, 100000, 0):",
+            "51|1|1|\t    raw(101050, 1, \"0000C8420000C0FF01000000\")"
+          ],
+          "Read": "52:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "55|1|1|    TimepRecovery(0, 300, 5000, X12_4=4294967295, X0_4=1, 4294967295)"
+          ],
+          "Read": "55:4 Unknown_Instruction TimepRecovery"
+        },
+        {
+          "Edits": [
+            "46|1|1|    70000()",
+            "3|1|1|    Intr0usionRequest(DarkSpirit)",
+            "7|0|1|    (1)"
+          ],
+          "Read": "3:4 Unknown_Instruction Intr0usionRequest"
+        },
+        {
+          "Edits": [
+            "53|1|1|",
+            "67|1|1|event 1000 end",
+            "5|1|1|    SoulChange(4294967295, 256, 100000)"
+          ],
+          "Read": "68:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "26|1|1|   raw(100170, 1, \"7BE73A14\", X4_4@0, X0_2@3)"
+          ],
+          "Read": "26:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "10|1|2|    CreateBulletByAttribute(1000, 100000, Endurance, 1, 1, -25780, 5)\n    CreateBulletByAttribute(1000, 100000, Endurance, 1, 1, -25780, 5)"
+          ],
+          "Read": "3,0,0,0 / #c9aef7272e1a89e6 / 2=é 29=one\n\n  three / 58:0 Duplicate_Event 1006 68:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "26|1|0|"
+          ],
+          "Read": "4,0,0,0 / #194427e0e1c40733 / 2=é 27=one\n\n  three / 56:0 Duplicate_Event 1006 66:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "50|1|0|"
+          ],
+          "Read": "3,0,1,1 / #60bb637ae2aef75b / 2=é 28=one\n\n  three / 56:0 Duplicate_Event 1006 66:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "4|1|1|    2(4, 5)",
+            "1|1|1|   AdjustDamageByRound(1, 3, 5000.0, 0.5, Enemy)",
+            "61|1|0|"
+          ],
+          "Read": "3:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "28|1|1|event 1006 restart"
+          ],
+          "Read": "29:4 Bad_Indent"
+        }
+      ]
+    },
+    {
+      "Comments": "0,5,4 0,15,2 2,6,1 3,9,2 3,13,4 4,2,3",
+      "Text": "#72c851f61452fed2",
+      "Blocks": "#4bc130a8c626f9b4",
+      "Read": "1,0,0,0 / #a9946c851a24a672 / #5107f7f32887682d / ",
+      "Lines": "#bc73f13a67c5d883",
+      "Edits": [
+        {
+          "Edits": [
+            "43|0|1|    else i1000_3():"
+          ],
+          "Read": "43:18 Empty_Block"
+        },
+        {
+          "Edits": [
+            "53|1|2|    RequestMultiplayerTermination()\n    RequestMultiplayerTermination()"
+          ],
+          "Read": "2,0,0,0 / #1204c5d5a96da67a / #9a6604200d847597 / "
+        },
+        {
+          "Edits": [
+            "48|1|0|"
+          ],
+          "Read": "1,0,0,0 / #a9946c851a24a672 / #e51a43d48c10cc9c / "
+        },
+        {
+          "Edits": [
+            "80|1|1|    # oe"
+          ],
+          "Read": "1,0,0,0 / #a9946c851a24a672 / #6f68fa898a9890ff / "
+        },
+        {
+          "Edits": [
+            "81|1|1|    "
+          ],
+          "Read": "1,0,0,0 / #a9946c851a24a672 / #3e5526b9f1c971fd / "
+        },
+        {
+          "Edits": [
+            "10|1|1|    CreateSummonSign(WhiteSignSoapstone):"
+          ],
+          "Read": "10:40 Empty_Block"
+        },
+        {
+          "Edits": [
+            "52|1|1|    event 1003 end:",
+            "79|5|5|    raw(100700, 4, \"0000000065\")\n    #   three\n    #\n    # one\n    TargetEffectTimeReduction(1, X12_4=16777216.0, 2)",
+            "3|1|1|SetEffectIdUnused(100000)"
+          ],
+          "Read": "4:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "35|1|1|    ChangeCurrentEquipmentWeight(16777216.0, 1.7) layer 5"
+          ],
+          "Read": "2,0,0,0 / #209acf980cc9d85b / #5107f7f32887682d / "
+        },
+        {
+          "Edits": [
+            "69|2|2|    GenderEffect(5000, -1)\n    GenerateDamage(X4_4, 16777216.0, 0.0)"
+          ],
+          "Read": "2,0,0,0 / #ee62c308726c10f1 / #5107f7f32887682d / "
+        },
+        {
+          "Edits": [
+            "65|1|1|    IntrusionRequest(RvengeBlueSpirit)",
+            "42|0|1|    else i1000_103(1):",
+            "65|1|1|    raw(100090, 3, \"0000003F010088136@4D486BB1B567F\")"
+          ],
+          "Read": "42:21 Empty_Block"
+        },
+        {
+          "Edits": [
+            "92|1|1|"
+          ],
+          "Read": "1,0,0,0 / #a9946c851a24a672 / #5107f7f32887682d / "
+        },
+        {
+          "Edits": [
+            "9|0|1|    i1001_0(X0_4=2.5)"
+          ],
+          "Read": "9:4 No_Layout i1001_0"
+        },
+        {
+          "Edits": [
+            "57|1|2|    ModifyStatusFlag(DisableDeathPenaltyAndPetrification, -1.0)\n    ModifyStatusFlag(DisableDeathPenaltyAndPetrification, -1.0)"
+          ],
+          "Read": "2,0,0,0 / #b5106d6fbbdfbf6f / #9a6604200d847597 / "
+        },
+        {
+          "Edits": [
+            "82|1|1|        #   three",
+            "57|2|2|    GenerateDamage(1000, 16777216.0, 16777216.0)\n    ModifyStatusFlag(DisableDeathPenaltyAndPetrification, -1.0)",
+            "14|1|1|     ChangeRotationSpeed(5000.0, -1.0, Player)"
+          ],
+          "Read": "14:5 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "40|1|1|t 293 end:",
+            "69|5|5|    DecreaseAttackPower(0.5, Lightning, 0)\n    raw(1000, 10, \"000080BF000080BF0000C0FFFFFFFFFFA0860100\")\n    InstantHpRecovery(5, 100000, 5000, 3935773837, 100000, 5000)\n    GenderEffect(5000, -1)\n    GenerateDamage(X4_4, 16777216.0, 0.0)",
+            "71|1|1|   InstantHpRecovery(5, 100000, 5000, 3935773837, 100000, 5000)"
+          ],
+          "Read": "71:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "17|1|1| #  with # and \"quotes\""
+          ],
+          "Read": "1,0,0,0 / #a9946c851a24a672 / #5107f7f32887682d / "
+        },
+        {
+          "Edits": [
+            "2|1|1|    FullBodySfx(100000, EffecTimeExpired)",
+            "55|1|1|InstantHpRecovery(1, 1002, 1000, 0, 1000, 0, 4294967295)",
+            "28|0|1|    raw(1000, 3, \"0100 0000\", X0_4@0)"
+          ],
+          "Read": "57:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "79|1|1|    TargetEffectTimeReduction(1, X12_=16777216.0, 2)"
+          ],
+          "Read": "79:33 Bad_Number X12_=16777216.0"
+        },
+        {
+          "Edits": [
+            "37|1|1|    raw(1000, 1.5, \"00409C450000803F0000C8420000C0FFFFFFFFFFFFFFFFFF\")"
+          ],
+          "Read": "37:14 Bad_Number 1.5"
+        },
+        {
+          "Edits": [
+            "43|1|1|    SoulChange(4294967295, 7, 5000)"
+          ],
+          "Read": "2,0,0,0 / #1234a626971ac4a0 / #5107f7f32887682d / "
+        },
+        {
+          "Edits": [
+            "90|1|0|"
+          ],
+          "Read": "2,0,0,0 / #486ba953290188e9 / #5107f7f32887682d / "
+        },
+        {
+          "Edits": [
+            "34|1|1|   raw(100130, 3, \"0000C0FFFF00000005000000\", X12_4@0)",
+            "51|1|1|",
+            "10|1|1|    CreateSummonSign(X0_4)"
+          ],
+          "Read": "34:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "84|1|1|    ChooseChameleon(1000, 100000, 5, X8_2=, 0)"
+          ],
+          "Read": "84:42 Empty_Arg"
+        },
+        {
+          "Edits": [
+            "11|0|1|    i1001_1(5",
+            "50|0|1|    i1001_1(-0x1)",
+            "82|1|1| # one"
+          ],
+          "Read": "11:4 Expected_Instruction"
+        }
+      ]
+    },
+    {
+      "Comments": "2,2,2 2,14,1 6,0,1",
+      "Text": "#c4a1b51ace8c4d8e",
+      "Blocks": "#a72e0c0900a7c6f9",
+      "Read": "0,0,0,0 / 0 1 2 3 4 5 6 / 32= with # and \"quotes\" 44=Two\nlines 69=Two\nlines / 58:0 Duplicate_Event 1000",
+      "Lines": "#30ca05aeb81e93e6",
+      "Edits": [
+        {
+          "Edits": [
+            "27|1|2|    AbnormalStatusChange(4294967295, 1000, -1, 1000, 1, 1000)\n    AbnormalStatusChange(4294967295, 1000, -1, 1000, 1, 1000)"
+          ],
+          "Read": "1,0,0,0 / #4297dba6b53cd3ef / 33= with # and \"quotes\" 45=Two\nlines 70=Two\nlines / 59:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "11|1|1|    ModifyJumpDistance(1.0, 0.5, -.0, 0.5, 0.5, 0.5, -1.0)",
+            "15|1|1|event 1002 end:  # N\"ame 1002",
+            "41|1|2|    raw(1000, 18, \"0000C0FF0000C8420000C0FF000080BF0000804B0000003F0000C842\")\n    raw(1000, 18, \"0000C0FF0000C8420000C0FF000080BF0000804B0000003F0000C842\")"
+          ],
+          "Read": "2,0,0,0 / #bfe13f16fc38d7d1 / 32= with # and \"quotes\" 45=Two\nlines 70=Two\nlines / 59:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "60|1|1|    ModifyStaminaRecoverySpeed(1.0, 1.0)"
+          ],
+          "Read": "1,0,0,0 / #d519a4d564234957 / 32= with # and \"quotes\" 44=Two\nlines 69=Two\nlines / 58:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "40|1|1|    SetImmortalty(2)"
+          ],
+          "Read": "40:4 Unknown_Instruction SetImmortalty"
+        },
+        {
+          "Edits": [
+            "51|1|1|\t    GenderEffect(1000, -1686793114)"
+          ],
+          "Read": "51:5 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "10|0|1|    é(1)",
+            "41|1|1|    SetImmortality(2):",
+            "48|0|1|    i1001_1(,)"
+          ],
+          "Read": "41:21 Empty_Block"
+        },
+        {
+          "Edits": [
+            "62|0|1|    # said"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 4 5 6 / 32= with # and \"quotes\" 44=Two\nlines 56=said 69=Two\nlines / 58:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "12|1|1|    HostDamageDuringCooperativeMultiplayer(-X4_1=3)"
+          ],
+          "Read": "12:43 Bad_Number -X4_1=3"
+        },
+        {
+          "Edits": [
+            "7|1|1|    SetEffctIdUnused(5000)"
+          ],
+          "Read": "7:4 Unknown_Instruction SetEffctIdUnused"
+        },
+        {
+          "Edits": [
+            "71|0|1|    i1000_3(2)",
+            "82|1|1|    7(255)",
+            "80|1|1|    # 1.5"
+          ],
+          "Read": "71:4 Arg_Count i1000_3|2|1"
+        },
+        {
+          "Edits": [
+            "36|1|1|FullBodySfx(5, 255)"
+          ],
+          "Read": "37:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "73|0|1|    # said",
+            "48|1|1|    # lies",
+            "69|0|1|    i1001_1(5) layer"
+          ],
+          "Read": "69:14 Bad_Layer"
+        },
+        {
+          "Edits": [
+            "24|1|1|            raw(100090, 6, \"000000000000C0FF04000000\")"
+          ],
+          "Read": "24:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "8|0|1|    i1001_0(1e2) layer 4"
+          ],
+          "Read": "8:4 No_Layout i1001_0"
+        },
+        {
+          "Edits": [
+            "2|0|1|    switch:"
+          ],
+          "Read": "2:10 Empty_Block"
+        },
+        {
+          "Edits": [
+            "82|1|1|"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 4 5 6 / 32= with # and \"quotes\" 44=Two\nlines 69=Two\nlines / 58:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "18|0|1|    i1001_0(X0_4=2.5)",
+            "26|1|1|    DamageAccu\uD835\uDCB3mulationBullet(100.0, 0.5, 1.0, 5000, -1618398785)",
+            "27|1|1|    ChngePlayerSoulPercentage(4, 1.0)"
+          ],
+          "Read": "18:4 No_Layout i1001_0"
+        },
+        {
+          "Edits": [
+            "65|1|1|"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 4 5 6 / 32= with # and \"quotes\" 44=Two\nlines 69=Two\nlines / 58:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "45|1|2|    ChooseNpcChameleon(100000)\n    ChooseNpcChameleon(100000)",
+            "20|1|2|    RestoreHumanity(True)\n    RestoreHumanity(True)",
+            "84|1|2|\n"
+          ],
+          "Read": "2,0,0,0 / #371b3c1ce0f0e47f / 33= with # and \"quotes\" 46=Two\nlines 71=Two\nlines / 60:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "69|5|5|    SeeSameFile(3114809320, 5, X4_4=5)\n    raw(100130, 6, \"0000803F05000000\", X16_4@2147483647)\n    ChooseChameleon(5000, 5000, 5, 1000, 75956274)\n    CreateSummonSign(255)\n    TimeHpRecovery(1, 1004, 5)"
+          ],
+          "Read": "1,0,0,0 / #e4b0e98395228776 / 32= with # and \"quotes\" 44=Two\nlines 69=Two\nlines / 58:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "22|1|1|    oulChange(0, 1000, 2863891044)"
+          ],
+          "Read": "22:4 Unknown_Instruction oulChange"
+        },
+        {
+          "Edits": [
+            "77|1|1|"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 4 5 6 / 32= with # and \"quotes\" 44=Two\nlines 69=Two\nlines / 58:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "60|1|1|    ModifyStaminaRecoverySpeed(1.0, 16777216.1)"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 4 5 6 / 32= with # and \"quotes\" 44=Two\nlines 69=Two\nlines / 58:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "51|1|0|"
+          ],
+          "Read": "1,0,0,0 / #0f2bb5d6db2b2f4a / 32= with # and \"quotes\" 44=Two\nlines 68=Two\nlines / 57:0 Duplicate_Event 1000"
+        }
+      ]
+    },
+    {
+      "Comments": "0,15,1 2,1,3 2,7,2 2,11,4 2,12,1 3,13,4 5,-1,0",
+      "Text": "#a5ff4c58635f7526",
+      "Blocks": "#a477bf47a8ad9b4b",
+      "Read": "50:41 No_Enum X-4_2=1|Amount",
+      "Lines": "#b277a3d2a072cc68",
+      "Edits": [
+        {
+          "Edits": [
+            "78|1|1|    raw(break 2, 15, \"FF0002000000C0FF000080BF0000C842\")",
+            "33|1|1|            raw(100040, 5, \"00000000\", X9_1@0, X8_1@0)",
+            "11|1|1|    SoundWhenEnemiesNearby(16777216.0, 5000.0, 100.0, 1.0, 1.0, 1000):"
+          ],
+          "Read": "33:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "18|1|1|    TimeHpRecovery(5, 0, 100000, 1504409865, 1, 4294967295, 4294967295):"
+          ],
+          "Read": "18:71 Empty_Block"
+        },
+        {
+          "Edits": [
+            "20|0|1|    i1000_3(break)"
+          ],
+          "Read": "20:4 Arg_Count i1000_3|2|1"
+        },
+        {
+          "Edits": [
+            "36|1|0|"
+          ],
+          "Read": "49:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "68|1|1|    SoundWhenEnemiesNearby(-1.0, 0.0, 0.0, 1.break 2, 5000.0, 1000)",
+            "48|1|1|    ModifyBulletParam(1.0, X0_4, 16777216.0, 0.0, -1.0, 0.0, 0.0)",
+            "40|1|1|    SeeSameFile(4294967295,  1000)"
+          ],
+          "Read": "50:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "84|0|1|    i1001_0(1e2) layer 4"
+          ],
+          "Read": "50:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "32|5|5|    raw(1000, 1, \"0100000000409C450000C0FF\")\n    SoundWhenEnemiesNearby(16777216.0, 0.0, 0.0, 5000.0, 0.0, 1000)\n    RandomSpellParry(0.0, -1)\n    raw(100040, 5, \"00000000\", X9_1@0, X8_1@0)\n    AdjustDamageByRound(2, 4, 16777216.0, 1.0, 4)",
+            "31|1|2|    #   three\n    #   three",
+            "82|1|1|    raw(1000, 10, \"0000003F0000804B0000C0FFE80300009212934F\uD835\uDCB3\")"
+          ],
+          "Read": "51:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "88|1|1|event 1010 (default:"
+          ],
+          "Read": "50:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "0|1|1| event 1000 default:"
+          ],
+          "Read": "0:1 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "81|1|1|    raw(10\uD835\uDCB300, 10, \"0000003F0000804B0000C0FFE80300009212934F\")",
+            "87|4|4|\n    raw(100040, 2, \"000080BF0000003F\", X0_4@4, X4_4@0, X4_8@0, X4611686018427387903_1@0, X12_4@4, X8_4@0)\nevent 1010 default:\n# A comment",
+            "57|1|1|event 10)03 end:"
+          ],
+          "Read": "89:18 Empty_Block"
+        },
+        {
+          "Edits": [
+            "27|1|1|    event 1004 restart:"
+          ],
+          "Read": "27:22 Empty_Block"
+        },
+        {
+          "Edits": [
+            "88|1|2|event 1010 default:\nevent 1010 default:",
+            "71|1|1|    # é",
+            "66|1|0|"
+          ],
+          "Read": "87:18 Empty_Block"
+        },
+        {
+          "Edits": [
+            "65|0|1|    raw(1000, 3, \"01000000\")"
+          ],
+          "Read": "50:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "80|1|1|    break(100.0, 100000, 5000, 4294967295)"
+          ],
+          "Read": "50:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "58|1|1|    ModifyStatusRate(StatusAbnormalityRecoverySpeedRateCurse, 0.5, X=16_4=0.5)",
+            "17|1|1|    # 99999999999999999999",
+            "38|1|1|#  with # and \"quotes\""
+          ],
+          "Read": "50:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "64|1|1|    NetworkEffectCorrection(-1.0, X4_1=3.5)"
+          ],
+          "Read": "50:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "80|1|1|    StrongBarehandEquipment(100.0, 100000, 5000, 4294=967295)"
+          ],
+          "Read": "50:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "47|0|1|    é(1)"
+          ],
+          "Read": "47:4 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "82|1|1|    ModifyStaminaRecoverySpeed(1\uD835\uDCB300.0, 16777216.0)"
+          ],
+          "Read": "50:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "53|0|1|    default:"
+          ],
+          "Read": "53:11 Empty_Block"
+        },
+        {
+          "Edits": [
+            "56|1|1|"
+          ],
+          "Read": "50:41 No_Enum X-4_2=1|Amount"
+        },
+        {
+          "Edits": [
+            "90|1|1|:"
+          ],
+          "Read": "90:0 Empty_Block"
+        },
+        {
+          "Edits": [
+            "80|1|1|     StrongBarehandEquipment(100.0, 100000, 5000, 4294967295)",
+            "8|1|1|    raw(100090, 4, \"0000C0FF0300E803\"):",
+            "1|1|1| TimeHpRecovery(4294967295, 1004, 5000, 100000)"
+          ],
+          "Read": "2:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "50|1|1|    IncreaseAttackPoerEnemy(1.0, 65535, X-4_2=1)"
+          ],
+          "Read": "50:4 Unknown_Instruction IncreaseAttackPoerEnemy"
+        }
+      ]
+    },
+    {
+      "Comments": "0,1,0 0,2,2 0,13,1 0,20,3",
+      "Text": "#c3cd562e00460e00",
+      "Blocks": "#748e0a4ef8b89c12",
+      "Read": "0,0,0,0 / 0 1 2 3 4 / 2=A comment 3= with # and \"quotes\" 14=Two\nlines 21=one\n\n  three / 36:0 Duplicate_Event 1000 45:0 Duplicate_Event 1000",
+      "Lines": "#72134b53d6baed12",
+      "Edits": [
+        {
+          "Edits": [
+            "4|0|1|    i1001_1(5) layer"
+          ],
+          "Read": "4:14 Bad_Layer"
+        },
+        {
+          "Edits": [
+            "3|1|0|",
+            "34|1|2|\n",
+            "14|0|1|    raw(1, 2)"
+          ],
+          "Read": "14:4 Raw_Form"
+        },
+        {
+          "Edits": [
+            "8|0|1|    raw(1, 2, \"\", X0@1)",
+            "4|1|1|     #  with # and \"quotes\"",
+            "11|0|1|    i1000_103(1):"
+          ],
+          "Read": "11:16 Empty_Block"
+        },
+        {
+          "Edits": [
+            "24|1|1|    SoulChange(4294967295, 1002, é, 5)"
+          ],
+          "Read": "24:33 Bad_Number é"
+        },
+        {
+          "Edits": [
+            "46|0|1|    else:"
+          ],
+          "Read": "46:8 Empty_Block"
+        },
+        {
+          "Edits": [
+            "3|1|1|    ModifyStaminaRecover\"ySpeed(100.0, 0.5)"
+          ],
+          "Read": "3:4 Expected_Instruction"
+        },
+        {
+          "Edits": [
+            "19|1|2|    DisplayIcon(-1657641712, 4, 0.0)\n    DisplayIcon(-1657641712, 4, 0.0)"
+          ],
+          "Read": "1,0,0,0 / #704481d7c7040604 / 2=A comment 3= with # and \"quotes\" 14=Two\nlines 22=one\n\n  three / 37:0 Duplicate_Event 1000 46:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "25|1|1|   ( # one",
+            "14|0|1|    i1000_103(1)",
+            "44|1|1|    Change)CurrentEquipmentWeight(100.0, X2_4=-1.0)"
+          ],
+          "Read": "26:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "31|1|1|            InitializeNumberOfEstusBottles()"
+          ],
+          "Read": "32:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "8|1|1|    IncreaseAttackPower(-70000.0, Fire, 5)"
+          ],
+          "Read": "1,0,0,0 / #045ecbcb677fb190 / 2=A comment 3= with # and \"quotes\" 14=Two\nlines 21=one\n\n  three / 36:0 Duplicate_Event 1000 45:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "4|1|1|    # with # and \"quotes\"",
+            "13|1|1|        SummonSearchRequest(X8_1=4)",
+            "23|1|1|    RestoreSpellUsage(X0_4=2.5, RoundUp)"
+          ],
+          "Read": "13:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "5|1|1|\t    HealPercentageAmountOverTime(-1.0, 1.0, False)"
+          ],
+          "Read": "5:5 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "13|0|1|    event 1000 Unknown3:",
+            "40|1|2|    NetworkEffectCorrection(5000.0, 0.0)\n    NetworkEffectCorrection(5000.0, 0.0)",
+            "2|1|1|\t    # A comment"
+          ],
+          "Read": "13:23 Empty_Block"
+        },
+        {
+          "Edits": [
+            "28|1|1|            EventFlagEffect(1, 5000, 1)"
+          ],
+          "Read": "28:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "35|1|2|\n"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 4 / 2=A comment 3= with # and \"quotes\" 14=Two\nlines 21=one\n\n  three / 37:0 Duplicate_Event 1000 46:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "5|1|1|    HealPercentageAmountOverTime(-1.0, 1.0,: False)"
+          ],
+          "Read": "5:43 Bad_Number : False"
+        },
+        {
+          "Edits": [
+            "9|1|1|   ModifyEnemyAggro(16777216.0)"
+          ],
+          "Read": "9:3 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "9|1|1|        ModifyEnemyAggro(16777216.0)"
+          ],
+          "Read": "9:8 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "21|2|2|    RepairAllEquipment()\n    ChooseNpcChameleon(5000)",
+            "24|1|1|    SoulChange(4294967295, 102, 1000, 5)",
+            "13|1|1|    SummonSearchRequest(X8_1=4):"
+          ],
+          "Read": "13:31 Empty_Block"
+        },
+        {
+          "Edits": [
+            "12|1|1|            IntrusionRequest(X12_1=255)"
+          ],
+          "Read": "12:12 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "23|1|1|    RestoreSpellUsage(X0_4=0.5, RoundU:p)",
+            "42|0|1|    i1000_3(300)",
+            "20|1|1|    ChangeWeapon(0xFF, 0)"
+          ],
+          "Read": "23:32 Unknown_Value RoundU:p|Fraction"
+        },
+        {
+          "Edits": [
+            "17|1|0|"
+          ],
+          "Read": "0,0,0,0 / 0 1 2 3 4 / 2=A comment 3= with # and \"quotes\" 14=Two 21=one\n\n  three / 35:0 Duplicate_Event 1000 44:0 Duplicate_Event 1000"
+        },
+        {
+          "Edits": [
+            "3|0|1|    i1001_1(,)",
+            "51|1|2|    ChangeRotationSpeed(0.5, 16777216.0, 0)\n    ChangeRotationSpeed(0.5, 16777216.0, 0)",
+            "28|1|1|    #   three"
+          ],
+          "Read": "3:4 No_Layout i1001_1"
+        },
+        {
+          "Edits": [
+            "26|0|1|    i1001_1(5) layer"
+          ],
+          "Read": "26:14 Bad_Layer"
+        }
+      ]
+    },
+    {
+      "Comments": "",
+      "Text": "#746f4b3516df2869",
+      "Blocks": "0:0.-1 3:1.-1 4:1.0 5:1.1",
+      "Read": "0,0,0,0 / 0 1 /  / ",
+      "Lines": "#3d3d1b730ce4b991",
+      "Edits": [
+        {
+          "Edits": [
+            "3|1|1|event 1001 rest(art:"
+          ],
+          "Read": "3:11 Bad_Rest rest(art"
+        },
+        {
+          "Edits": [
+            "2|2|2|event 1001 restart:\n",
+            "4|1|1|    SoulChange(2, 1000, 429967295, 1)",
+            "0|0|1|i1000_3(break 9)"
+          ],
+          "Read": "0:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "0|1|1|nt 1000 default:"
+          ],
+          "Read": "0:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "2|1|1|",
+            "5|0|1|    Nothing(1)",
+            "0|0|1|    case:"
+          ],
+          "Read": "0:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "6|1|2|\n"
+          ],
+          "Read": "0,0,0,0 / 0 1 /  / "
+        },
+        {
+          "Edits": [
+            "4|0|1|    i1000_103(1):"
+          ],
+          "Read": "4:16 Empty_Block"
+        },
+        {
+          "Edits": [
+            "0|0|1|    i1000_103(1)"
+          ],
+          "Read": "0:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "3|1|1|event 1001 res\rtart:"
+          ],
+          "Read": "3:0 Bad_Event"
+        },
+        {
+          "Edits": [
+            "2|2|2|event 1001 restart:\n"
+          ],
+          "Read": "0,0,0,0 / 0 1 /  / "
+        },
+        {
+          "Edits": [
+            "0|0|1|raw(x, 2, \"\")"
+          ],
+          "Read": "0:0 Expected_Event"
+        },
+        {
+          "Edits": [
+            "0|1|1|event 000 default:"
+          ],
+          "Read": "0,1,1,1 / +0|| 1 /  / "
+        },
+        {
+          "Edits": [
+            "3|1|1|5000000000 1001 restart:",
+            "5|1|1|    LevelStatusCorrection(255, 2, 2, 0, 3)",
+            "1|0|1|    raw(1, 2, \"\", X0@1)"
+          ],
+          "Read": "1:18 Raw_Param"
+        },
+        {
+          "Edits": [
+            "2|0|1|    i1014_1():",
+            "2|1|0|",
+            "1|1|1|=    pass"
+          ],
+          "Read": "0:18 Empty_Block"
+        },
+        {
+          "Edits": [
+            "6|0|1|    event 5 restart:"
+          ],
+          "Read": "6:19 Empty_Block"
+        },
+        {
+          "Edits": [
+            "2|1|1|\t"
+          ],
+          "Read": "0,0,0,0 / 0 1 /  / "
+        },
+        {
+          "Edits": [
+            "4|1|1|    Soulhange(2, 1000, 4294967295, 1)"
+          ],
+          "Read": "4:4 Unknown_Instruction Soulhange"
+        },
+        {
+          "Edits": [
+            "3|1|1|event 1001 2:"
+          ],
+          "Read": "3:11 Bad_Rest 2"
+        },
+        {
+          "Edits": [
+            "4|1|1| SoulChange(2, 1000, 4294967295, 1)"
+          ],
+          "Read": "5:4 Bad_Indent"
+        },
+        {
+          "Edits": [
+            "4|1|1|    break(2, 1000, 4294967295, 1)"
+          ],
+          "Read": "4:4 Unknown_Instruction break"
+        },
+        {
+          "Edits": [
+            "2|0|1|    else i1000_103(1):"
+          ],
+          "Read": "2:21 Empty_Block"
+        },
+        {
+          "Edits": [
+            "6|1|1|",
+            "1|1|2|    pass\n    pass",
+            "6|1|1|    LevelStatusCorrection(Endurance, 2, 2, 99999999999999999999, 3)"
+          ],
+          "Read": "6:43 Not_Integer 99999999999999999999"
+        },
+        {
+          "Edits": [
+            "2|0|1|    i1000_103(1):"
+          ],
+          "Read": "2:16 Empty_Block"
+        },
+        {
+          "Edits": [
+            "4|1|2|    SoulChange(2, 1000, 4294967295, 1)\n    SoulChange(2, 1000, 4294967295, 1)"
+          ],
+          "Read": "1,0,0,0 / #6d68998944cf4244 /  / "
+        },
+        {
+          "Edits": [
+            "0|1|2|event 1000 default:\nevent 1000 default:"
+          ],
+          "Read": "0:18 Empty_Block"
+        }
+      ]
+    }
+  ]
+}
