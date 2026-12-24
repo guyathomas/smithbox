@@ -7,6 +7,7 @@ mod callers;
 mod mass_edit;
 mod problems;
 mod search;
+pub mod templates;
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -32,6 +33,7 @@ pub fn register(r: &mut Registry) {
     callers::register(r);
     mass_edit::register(r);
     problems::register(r);
+    templates::register(r);
 }
 
 /// Where to look.
@@ -49,6 +51,7 @@ pub enum Scope {
 struct Tools {
     views: HashMap<u32, OfTools>,
     problems: problems::Checked,
+    templates: templates::Loaded,
     /// What a link asks the page to search for, until the page does.
     asked: Option<String>,
 }

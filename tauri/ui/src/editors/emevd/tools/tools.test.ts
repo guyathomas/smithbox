@@ -5,7 +5,15 @@ import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import type { EmevdCatalog, EmevdInstruction } from '../../../bindings/ed-emevd/emevd_core'
-import type { EmevdMassEdit, EmevdMassEditState, EmevdSearchState } from '../../../bindings/ed-emevd/tools'
+import type {
+  EmevdMassEdit,
+  EmevdMassEditState,
+  EmevdSearchState,
+  EmevdTemplateField,
+  EmevdTemplateInfo,
+  FilledEmevdTemplate,
+  FillEmevdTemplate,
+} from '../../../bindings/ed-emevd/tools'
 import type { EmevdScriptView, EmevdViewPanel } from '../../../bindings/ed-emevd/ui'
 import Tool from './Tool.test.svelte'
 
@@ -19,6 +27,13 @@ setTexts({
   EMEVD_MassEditTool_Changes_Done: '{0} in {1} ({2})',
   EMEVD_ProblemsTool_Count: '{0} in {1}: {2}',
   EMEVD_Problem_GotoNoLabel: 'No label',
+  EMEVD_TemplatesTool_Fill_Preview: 'Inserts {0} ({1})',
+  EMEVD_TemplatesTool_Fill_Values: '{0}: {1}',
+  EMEVD_TemplatesTool_Fill_Skipped: '{0} not in {1}',
+  EMEVD_TemplatesTool_Per_Copy: 'An event for each of {0}',
+  EMEVD_TemplatesTool_Per_Copy_Ids: '{0} to {1}',
+  EMEVD_TemplatesTool_Save_Exists: '{0} is there',
+  EMEVD_TemplatesTool_Save_Selection: 'Save {0}',
   EMEVD_Script_Hat_Title: 'When event {0} starts',
 })
 
@@ -74,7 +89,10 @@ const catalog: EmevdCatalog = {
 
 /** Each test has a project of its own, as what is written in the forms stays. */
 let project = 200
-async function setup(which: 'search' | 'callers' | 'massEdit' | 'problems' | 'palette', more: MockHandlers = {}) {
+async function setup(
+  which: 'search' | 'callers' | 'massEdit' | 'problems' | 'palette' | 'templates',
+  more: MockHandlers = {},
+) {
   project++
   const lists = fakeLists({
     'emevd/search': [{ id: 51, cells: ['m10: event 5, line 1', 'Set Flag: Flag'] }],
@@ -275,4 +293,127 @@ test('instructions of the palette are put into the event', async () => {
   await userEvent.dragAndDrop(flag, page.getByText(/When event 5000 starts/))
   const lines = { Instruction: { bank: 2003, id: 1 } }
   await vi.waitFor(() => expect(sent('emevd/lines/insert')).toEqual([{ view: 0, event: 10, place: 'Top', lines }]))
+})
+
+const field: EmevdTemplateField = {
+  name: 'Target Entity ID',
+  role: 'Entity',
+  roleType: null,
+  fill: { mode: 'Value', value: '1000', from: '1000', to: '1000', step: '1', list: '1000' },
+  uses: 2,
+  lines: [0, 3],
+}
+const door: EmevdTemplateInfo = {
+  id: 7,
+  name: 'Open Door',
+  category: 'Object',
+  description: 'A door that opens',
+  own: false,
+  source: 'm10 5000',
+  link: 'emevd/select/m10/5000',
+  lines: 4,
+  params: 1,
+  fields: [field],
+}
+const mine: EmevdTemplateInfo = { ...door, id: 8, name: 'My Boss', own: true, link: null, description: '', fields: [] }
+
+/** One copy for a value, three for anything else, and none for a text that isn't a number. */
+function fill({ fills, only }: FillEmevdTemplate): FilledEmevdTemplate {
+  const made = { version: 1, problem: null, copies: 1, lines: 4, skipped: 0, values: [], hazards: [], filter: null }
+  const [first] = fills
+  if (!first || first.mode === 'Value') return first?.value === 'x' ? { ...made, problem: 'x is no number' } : made
+  return {
+    ...made,
+    ...{ copies: 3, lines: 12, skipped: only ? 2 : 0, hazards: ['Labels', 'Waits'] },
+    values: [{ name: 'Target Entity ID', text: '1000, 1001, 1002' }],
+    filter: { field: 'Target Entity ID', map: 'm10', kinds: ['Part: Enemy'] },
+  }
+}
+
+async function templates(more: MockHandlers = {}) {
+  let all = [mine, door]
+  const { page, sent } = await setup('templates', {
+    'emevd/templates/load': () => null,
+    'emevd/templates': () => ({ templates: all }),
+    'emevd/templates/filled': (args) => fill(args as FillEmevdTemplate),
+    'emevd/templates/last-id': () => ({ id: 5003 }),
+    'emevd/templates/insert-lines': () => null,
+    'emevd/templates/insert-events': () => null,
+    'emevd/templates/check-name': (name) => (!name ? 'Empty' : name === 'My Boss' ? 'Taken' : 'Free'),
+    'emevd/templates/save': () => ((all = [...all, { ...mine, id: 9, name: 'New' }]), 9),
+    'emevd/templates/archive': () => ((all = [door]), null),
+    'emevd/event/suggest-id': () => ({ id: 5001 }),
+    'emevd/event/check-id': (args) => ((args as { id: number }).id === 5000 ? 'Taken by another' : null),
+    ...more,
+  })
+  const button = (name: string | RegExp) => page.getByRole('button', { name })
+  return { page, sent, button }
+}
+
+test('a template is filled in and inserted', async () => {
+  const { page, sent, button } = await templates()
+  await page.getByText('Object (1)').click()
+  await button('Open Door').click()
+  await expect.element(page.getByText('A door that opens')).toBeVisible()
+  const value = page.getByRole('textbox', { name: 'EMEVD_TemplatesTool_Fill_Mode_Value' })
+  await expect.element(value).toHaveValue('1000')
+  await value.fill('x')
+  await expect.element(page.getByText('x is no number')).toBeVisible()
+  await expect.element(button('EMEVD_TemplatesTool_Insert_Lines')).toBeDisabled()
+  await value.fill('1005')
+  await button('EMEVD_TemplatesTool_Insert_Lines').click()
+  const args = { view: 0, template: 7, fills: [{ ...field.fill, value: '1005' }], only: 'All' }
+  await vi.waitFor(() => expect(sent('emevd/templates/insert-lines')).toEqual([args]))
+  await button('EMEVD_TemplatesTool_Defaults').click()
+  await expect.element(value).toHaveValue('1000')
+})
+
+test('a range makes an event for each copy', async () => {
+  const { page, sent, button } = await templates()
+  await page.getByText('Object (1)').click()
+  await button('Open Door').click()
+  await page.getByRole('combobox', { name: /Target Entity ID/ }).click()
+  await page.getByRole('option', { name: 'EMEVD_TemplatesTool_Fill_Mode_Range' }).click()
+  await page.getByRole('textbox', { name: 'EMEVD_TemplatesTool_Fill_To' }).fill('1004')
+  await expect.element(page.getByText('Inserts 3 (12)')).toBeVisible()
+  await expect.element(page.getByText('Target Entity ID: 1000, 1001, 1002')).toBeVisible()
+  await expect.element(page.getByText('2 not in m10')).toBeVisible()
+  // Only the enemies, and then any value
+  await page.getByRole('combobox', { name: /Only_Entities/ }).click()
+  await page.getByRole('option', { name: 'Part: Enemy' }).click()
+  await vi.waitFor(() => expect(sent('emevd/templates/filled').at(-1)).toMatchObject({ only: { Kind: 'Part: Enemy' } }))
+  await page.getByRole('checkbox', { name: /Only_Entities/ }).click()
+  await expect.element(page.getByText('2 not in m10')).not.toBeInTheDocument()
+  // The copies don't work in one event
+  await expect.element(page.getByRole('checkbox', { name: 'An event for each of 3' })).toBeChecked()
+  await expect.element(page.getByText('5001 to 5003')).toBeVisible()
+  const id = page.getByRole('textbox', { name: 'EMEVD_TemplatesTool_New_Id_Hint' })
+  await id.fill('5000')
+  await expect.element(page.getByText('Taken by another')).toBeVisible()
+  await expect.element(button('EMEVD_TemplatesTool_Insert_Events')).toBeDisabled()
+  await id.fill('6000')
+  await button('EMEVD_TemplatesTool_Insert_Events').click()
+  await vi.waitFor(() =>
+    expect(sent('emevd/templates/insert-events')).toMatchObject([
+      { id: 6000, perCopy: true, only: null, fills: [{ mode: 'Range', to: '1004' }] },
+    ]),
+  )
+})
+
+test('templates are saved and removed', async () => {
+  const { page, sent, button } = await templates({ 'emevd/view': () => ({ ...panel, lines: [2, 3] }) })
+  const name = page.getByRole('textbox', { name: 'EMEVD_TemplatesTool_Save_Name_Hint' })
+  await expect.element(button('EMEVD_TemplatesTool_Save_Event')).toBeDisabled()
+  await name.fill('My Boss')
+  await expect.element(page.getByText('My Boss is there')).toBeVisible()
+  await name.fill('New')
+  await button('Save 2').click()
+  await vi.waitFor(() => expect(sent('emevd/templates/save')).toEqual([{ view: 0, name: 'New', selected: true }]))
+  await expect.element(button('New')).toHaveAttribute('aria-pressed', 'true')
+  await expect.element(name).toHaveValue('')
+  await button('My Boss').click()
+  await expect.element(page.getByText('EMEVD_TemplatesTool_No_Fields')).toBeVisible()
+  await button('EMEVD_TemplatesTool_Archive').click()
+  await vi.waitFor(() => expect(sent('emevd/templates/archive')).toEqual([{ template: 8 }]))
+  await expect.element(button('My Boss')).not.toBeInTheDocument()
 })

@@ -1,0 +1,1284 @@
+[
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
+      "Template": "#3f595da62803ad8c",
+      "Outline": "Set ObjAct State, Set Event Flag, Spawn Oneshot SFX, Create Object-following SFX, Force Animation Playback, WAIT Fixed Time (Frames), Delete Object-following SFX"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Counter|12000123|1",
+          "Value|12000120",
+          "Value|12000125",
+          "List|0 \n2 \n8 \n6 \n8",
+          "Counter|62000120|1",
+          "Range|2002013|2002009|-1",
+          "List|2001023 \n2001025 \n2001027 \n2001029 \n2001031",
+          "Value|1",
+          "List|2001021, 2001023, 2001025, 2001027, 2001029",
+          "Value|2001020",
+          "Value|0",
+          "Value|2001024",
+          "List|2002012, 2002014, 2002016, 2002018, 2002020",
+          "List|12000124;12000126;1e2;12000130;12000132"
+        ],
+        "Problem": "ObjAct Event Flag: '1e2' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Value|12000123",
+          "Value|12000120",
+          "Value|12000125",
+          "Value|0",
+          "Counter|62000120|1",
+          "Value|2002013",
+          "Value|2001023",
+          "Counter|1|-1",
+          "Counter|2001021|1",
+          "Value|2001020",
+          "Range|0|6|-1",
+          "Value|",
+          "List|2002012 \n2002014 \n2002016 \n2002018 \n2002020 \n2002022 \n2002024",
+          "Value|12000124"
+        ],
+        "Problem": "Animation ID: a step of -1 never reaches 6 from 0",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "List|12000123;12000125;12000127;12000129;12000131;12000133;12000135",
+          "Value|12000120",
+          "Value|12000125",
+          "Counter|0|10",
+          "Range|62000120|62000126|1",
+          "Value|2002013",
+          "Value|2001023",
+          "Value|1",
+          "Value|2001021",
+          "Range|2001020|2001080|10",
+          "Value|0",
+          "Value|2001024",
+          "Value|2002012",
+          "Value|12000124"
+        ],
+        "Problem": null,
+        "Copies": "#f63222a4765b67a8",
+        "Kept": "#e71ef553077a31c9",
+        "Lines": "#25ad8f38b0148a05"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18",
+      "Template": "#dcaa46fd0342dcf8",
+      "Outline": "Set Event Flag, Set Character AI ID, Set SpEffect, WAIT Fixed Time (Frames), Request Character AI Re-plan, Clear SpEffect"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Range|12015130|12015125|-1",
+          "Value|12015132"
+        ],
+        "Problem": null,
+        "Copies": "#5c017271120a4dd9",
+        "Kept": "12015130,12015132 12015128,12015132 12015127,12015132 12015125,12015132",
+        "Lines": "#4153079abe44ef5f"
+      },
+      {
+        "Fills": [
+          "Counter|12015130|-1",
+          "Range|12015132|12015135|1"
+        ],
+        "Problem": null,
+        "Copies": "12015130,12015132 12015129,12015133 12015128,12015134 12015127,12015135",
+        "Kept": "12015130,12015132 12015129,12015134 12015128,12015135",
+        "Lines": "#c9b9ed760fff8d6d"
+      },
+      {
+        "Fills": [
+          "Counter|12015130|1",
+          "Value|12015132"
+        ],
+        "Problem": null,
+        "Copies": "12015130,12015132",
+        "Kept": "12015130,12015132",
+        "Lines": "#f462962fe54741f7"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15",
+      "Template": "#e1f4b4215eb00a14",
+      "Outline": "Set Network Sync State, Display Generic Dialog"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|12000120",
+          "Range|62000120|62000118|-1",
+          "Value|2001023",
+          "Value|12000125",
+          "Value|2001024"
+        ],
+        "Problem": null,
+        "Copies": "#dc052020928dc093",
+        "Kept": "",
+        "Lines": "#298c2c543c067cf4"
+      },
+      {
+        "Fills": [
+          "List|12000120;12000122;12000124;12000126;12000128",
+          "Range|62000120|62000124|1",
+          "Value|2001023",
+          "Value|12000125",
+          "List|2001024, 2001026, 2001028, 2001030, 2001032"
+        ],
+        "Problem": null,
+        "Copies": "#7652fd640c9458fa",
+        "Kept": "#530255bcb993467a",
+        "Lines": "#c72228b841fbfe06"
+      },
+      {
+        "Fills": [
+          "Range|12000120|12000124|1",
+          "Counter|62000120|1",
+          "Value|2001023",
+          "Range|12000125|12000121|-1",
+          "Range|2001024|2001020|-1"
+        ],
+        "Problem": null,
+        "Copies": "#1bcab2cb02764180",
+        "Kept": "#7e25cbd0e819110c",
+        "Lines": "#b2158449b0e5efd7"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,6,7,8",
+      "Template": "#d3037da88b8aeb1a",
+      "Outline": "Set Network Sync State, Rotate Character, Force Animation Playback"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Counter|12000000|10",
+          "List|12005391, 12005393, 12005395",
+          "Value|2002998",
+          "Counter|2001990|1",
+          "Counter|2002997|1"
+        ],
+        "Problem": null,
+        "Copies": "#41424507f9a652ee",
+        "Kept": "#38b718b832963b8c",
+        "Lines": "#17a36070d6d4f703"
+      },
+      {
+        "Fills": [
+          "Range|12000000|0xFFFFFFFFFFFFFFFF|10",
+          "Counter|12005391|-1",
+          "List|2002998;2003000;2003002;2003004;2003006;2003008;2003010;2003012",
+          "Value|2001990",
+          "Value|2002997"
+        ],
+        "Problem": "Target Event Flag ID: a step of 10 never reaches -1 from 12000000",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Range|12000000|12000005|1",
+          "List|12005391 \n12005393 \n12005395 \n12005397 \n12005399 \n99999999999",
+          "Counter|2002998|1",
+          "Value|2001990",
+          "List|2002997, 2002999, 2003001, 2003003, 2003005, 2003007"
+        ],
+        "Problem": "Target Event Flag ID: 99999999999 doesn't fit s32 (copy 6)",
+        "Copies": "#526ec627a2a7e0d9",
+        "Kept": "#124cef47a28018da",
+        "Lines": null
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,6,7",
+      "Template": "#b4d77e436c81bf39",
+      "Outline": "Set Event Flag"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "List|12005400"
+        ],
+        "Problem": null,
+        "Copies": "12005400",
+        "Kept": "",
+        "Lines": "#b283b93ea7318701"
+      },
+      {
+        "Fills": [
+          "List|12005400;12005402;12005404;12005406"
+        ],
+        "Problem": null,
+        "Copies": "12005400 12005402 12005404 12005406",
+        "Kept": "12005402 12005404",
+        "Lines": "#6c4aa7d3c6d34e6c"
+      },
+      {
+        "Fills": [
+          "Counter|12005400|-1"
+        ],
+        "Problem": null,
+        "Copies": "12005400",
+        "Kept": "",
+        "Lines": "#b283b93ea7318701"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3",
+      "Template": "#c4e1ffa66a2a70b5",
+      "Outline": "Play SE, WAIT Random Time (Seconds)"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Range|1.5|265000196|-1"
+        ],
+        "Problem": "Sound ID: from '1.5' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Counter|265000200|-1"
+        ],
+        "Problem": null,
+        "Copies": "265000200",
+        "Kept": "",
+        "Lines": "#888cac7f90bf851b"
+      },
+      {
+        "Fills": [
+          "List|265000200 \n265000202 \n265000204 \n+7 \n265000208 \n8 \n265000212"
+        ],
+        "Problem": null,
+        "Copies": "265000200 265000202 265000204 7 265000208 8 265000212",
+        "Kept": "265000202 265000204 7 265000208 8",
+        "Lines": "#6caeaf1993e4e77c"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16",
+      "Template": "#76c29fb53c232904",
+      "Outline": "Batch Set Event Flags, Set Event State, Set Event Flag"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "List|12005090, 12005092, 12005094, .25, 12005098, 12005100",
+          "Value|12005091",
+          "Value|12005110",
+          "Value|12005120"
+        ],
+        "Problem": "Event Flag ID Start / Event Flag ID: '.25' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Counter|12005090|1",
+          "Range|12005091|12005111|10",
+          "Value|12005110",
+          "Value|12005120"
+        ],
+        "Problem": null,
+        "Copies": "#5b166a77a1bb6e5b",
+        "Kept": "12005090,12005091,12005110,12005120 12005091,12005111,12005110,12005120",
+        "Lines": "#a44fd0dbded608bf"
+      },
+      {
+        "Fills": [
+          "Value|12005090",
+          "Value|12005091",
+          "Counter|12005110|-1",
+          "Value|12005120"
+        ],
+        "Problem": null,
+        "Copies": "12005090,12005091,12005110,12005120",
+        "Kept": "12005090,12005091,12005110,12005120",
+        "Lines": "#6e370e6d3282cd63"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Waits",
+      "Lines": "0,1,2,3,4,5,6,7",
+      "Template": "#21d28178e7ab9196",
+      "Outline": "Issue Boss Room Entry Notification, Activate Multiplayer-dependant Buffs"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Range|12000000|12000000|10",
+          "Value|12005390",
+          "Value|2002996",
+          "List|2000800"
+        ],
+        "Problem": null,
+        "Copies": "12000000,12005390,2002996,2000800",
+        "Kept": "",
+        "Lines": "#c839aff6b229256f"
+      },
+      {
+        "Fills": [
+          "Counter|12000000|10",
+          "Value|12005390",
+          "Value|2002996",
+          "Range|2000800|2000803|1"
+        ],
+        "Problem": null,
+        "Copies": "#ab536ff07682b3bf",
+        "Kept": "12000000,12005390,2002996,2000801 12000010,12005390,2002996,2000802",
+        "Lines": "#573b08ae2fbb0a3b"
+      },
+      {
+        "Fills": [
+          "Value|12000000",
+          "Counter|12005390|10",
+          "Value|1e2",
+          "Value|2000800"
+        ],
+        "Problem": "Area Entity ID: '1e2' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "4,5",
+      "Template": "#84e785062b547cb3",
+      "Outline": "Rotate Character, Force Animation Playback"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|12000000",
+          "List|2002998",
+          "List|0xFFFFFFFFFFFFFFFF",
+          "Range|2002997|2002997|-1"
+        ],
+        "Problem": null,
+        "Copies": "12000000,2002998,-1,2002997",
+        "Kept": "",
+        "Lines": "#25325e9c956ea63e"
+      },
+      {
+        "Fills": [
+          "Value|12000000",
+          "List|2002998",
+          "Value|99999999999",
+          "Value|2002997"
+        ],
+        "Problem": "Line Segment Defined By Entity ID: 99999999999 doesn't fit s32",
+        "Copies": "12000000,2002998,99999999999,2002997",
+        "Kept": "",
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Range|12000000| 12 |1",
+          "List|2002998 \n2003000 \n2003002 \n2003004 \n2003006",
+          "List|2001990 \n2001992 \n2001994 \n2001996 \n2001998",
+          "Counter|2002997|1"
+        ],
+        "Problem": "Target Event Flag ID: a step of 1 never reaches 12 from 12000000",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Labels, Ends",
+      "Lines": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27",
+      "Template": "#12b339f4ab8e39d5",
+      "Outline": "Initialize Common Event"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|14605300"
+        ],
+        "Problem": null,
+        "Copies": "14605300",
+        "Kept": "14605300",
+        "Lines": "#fa8c35d67f010a57"
+      },
+      {
+        "Fills": [
+          "Value|14605300"
+        ],
+        "Problem": null,
+        "Copies": "14605300",
+        "Kept": "14605300",
+        "Lines": "#fa8c35d67f010a57"
+      },
+      {
+        "Fills": [
+          "Counter|14605300|10"
+        ],
+        "Problem": null,
+        "Copies": "14605300",
+        "Kept": "14605300",
+        "Lines": "#fa8c35d67f010a57"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
+      "Template": "#ba41102bb1804854",
+      "Outline": "Set ObjAct State, Set Event Flag, Spawn Oneshot SFX, Force Animation Playback, WAIT Fixed Time (Frames), Delete Object-following SFX"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|12910611",
+          "Value|12910610",
+          "Value|12910613",
+          "Value|0",
+          "Value|62910500",
+          "Value|2912075",
+          "Value|2911020",
+          "List|320, 322, 324, 326, 328, 330",
+          "Counter|1|10",
+          "Range|2911030|2911035|1",
+          "Value|2911000",
+          "Value|0",
+          "Value|2911021",
+          "Range|2912076|2912136|10",
+          "Value|12910612",
+          "Value|1"
+        ],
+        "Problem": "Object Parameter ID: 6 values, Area Entity ID: 7 values (ranges and lists must give the same count)",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Value|12910611",
+          "Counter|12910610|1",
+          "Value|12910613",
+          "List|0;2;4;6;8",
+          "Range|62910500|62910496|-1",
+          "Range|2912075|2912079|1",
+          "Range|2911020|2911060|10",
+          "List|320 \n322 \n324 \n326 \n328",
+          "Value|1",
+          "List|2911030 \n2911032 \n2911034 \n2911036 \n2911038",
+          "Value|2911000",
+          "Value|0",
+          "Range|2911021|2911017|-1",
+          "List|2912076;2912078;2912080;2912082;2912084",
+          "List|12910612 \n12910614 \n12910616 \n12910618 \n12910620",
+          "Value|1"
+        ],
+        "Problem": null,
+        "Copies": "#94d80d048fbde9bb",
+        "Kept": "",
+        "Lines": "#8e29996cb4a29ce6"
+      },
+      {
+        "Fills": [
+          "Value|12910611",
+          "Counter|12910610|10",
+          "Value|12910613",
+          "Value|0",
+          "Value|62910500",
+          "Counter|2912075|+7",
+          "Value|2911020",
+          "Value|320",
+          "Value|+7",
+          "Counter|2911030|10",
+          "Counter|2911000|1",
+          "Value|0",
+          "Value|2911021",
+          "Value|2912076",
+          "Range|12910612|12910614|1",
+          "Value|1"
+        ],
+        "Problem": null,
+        "Copies": "#bb30e73e7d5fa9bf",
+        "Kept": "",
+        "Lines": "#66b0bc8a2b3c85be"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Labels, Ends",
+      "Lines": "0,2,3,4,5,6,7,8,9,11",
+      "Template": "#fc6372628bc14519",
+      "Outline": "Set Event Flag, Force Animation Playback, Set ObjAct State"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Counter|20|1",
+          "Range|10|8|-1"
+        ],
+        "Problem": null,
+        "Copies": "20,10 21,9 22,8",
+        "Kept": "20,10 21,8",
+        "Lines": "#cb9b52c644b05c4b"
+      },
+      {
+        "Fills": [
+          "List|20 \n22 \n24 \n26 \n28 \n30 \n32 \n34",
+          "Value|.25"
+        ],
+        "Problem": "Animation ID: '.25' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Value|20",
+          "List|10;12;14;16;0x1F;20;22;24"
+        ],
+        "Problem": null,
+        "Copies": "20,10 20,12 20,14 20,16 20,31 20,20 20,22 20,24",
+        "Kept": "20,10 20,12 20,14 20,16 20,31 20,20 20,22 20,24",
+        "Lines": "#a871fe3782a48f93"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Waits",
+      "Lines": "0,1,2,3",
+      "Template": "#f46abe9500e7db03",
+      "Outline": "WAIT Fixed Time (Frames)"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "List|2910400;0xFFFFFFFFFFFFFFFF;2910404;2910406;2910408;2910410;1.5;2910414",
+          "Value|2910101"
+        ],
+        "Problem": "Target Entity ID: '1.5' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Value|2910400",
+          "Value|2910101"
+        ],
+        "Problem": null,
+        "Copies": "2910400,2910101",
+        "Kept": "2910400,2910101",
+        "Lines": "#69a9cc297b786c8f"
+      },
+      {
+        "Fills": [
+          "Value|2910400",
+          "Range|2910101|2910101|1"
+        ],
+        "Problem": null,
+        "Copies": "2910400,2910101",
+        "Kept": "2910400,2910101",
+        "Lines": "#69a9cc297b786c8f"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44",
+      "Template": "#3657b57f26031eca",
+      "Outline": "Set Event Flag, Set SpEffect, Clear SpEffect"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|12015399",
+          "Value|12015350",
+          "Value|2010800",
+          "Range|460|461|1",
+          "List|461;463;465",
+          "List|462, 464",
+          "Value|463",
+          "Value|464",
+          "Counter|465|-1",
+          "Range|466|465|-1",
+          "Counter|467|-1",
+          "Value|468",
+          "List|469, 471,  12 "
+        ],
+        "Problem": "SpEffect ID: 2 values, SpEffect ID: 3 values (ranges and lists must give the same count)",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "List|0xFFFFFFFFFFFFFFFF, 12015401, 12015403, 12015405, 12015407, 12015409",
+          "Value|12015350",
+          "Counter|2010800|1",
+          "Value|460",
+          "Counter|461|-1",
+          "List|462 \n464 \n466 \n468 \n470 \n472",
+          "Value|463",
+          "Value|464",
+          "List|465, 467, 469, 471, 473, 475",
+          "Counter|466|-1",
+          "Counter|1.5|1",
+          "Counter|468|1",
+          "Range|469|463|-1"
+        ],
+        "Problem": "SpEffect ID: start '1.5' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Counter|300|1",
+          "List|12015350, 12015352, 12015354, 12015356, 12015358",
+          "Range|2010800|2010840|10",
+          "Value|460",
+          "Counter|461|-1",
+          "Value|462",
+          "Value|463",
+          "Counter|464|-1",
+          "Value|465",
+          "Range|466|470|1",
+          "Range|467|463|-1",
+          "Counter|468|1",
+          "List|469;471;99999999999;475;477"
+        ],
+        "Problem": "SpEffect ID: 99999999999 doesn't fit s32 (copy 3)",
+        "Copies": "#effd707c1947096f",
+        "Kept": "#f5a78cd7226cc437",
+        "Lines": null
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,7,8,10,11",
+      "Template": "#204c7fb58af9cf6f",
+      "Outline": "Reproduce Object Destruction, (De)activate Object, WAIT Fixed Time (Frames), Warp Object To Character, Change Character Enable State"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|12010200",
+          "Range|2010800|2010803|1",
+          "Value|2011900",
+          "Value|185"
+        ],
+        "Problem": null,
+        "Copies": "#86abf3767ede273b",
+        "Kept": "",
+        "Lines": "#7507f6d403caab63"
+      },
+      {
+        "Fills": [
+          "Value|12010200",
+          "Range|2010800|2010797|-1",
+          "Counter|2011900|-1",
+          "Value|185"
+        ],
+        "Problem": null,
+        "Copies": "#36ba6a4e1e1d34c9",
+        "Kept": "",
+        "Lines": "#84e706de6b107071"
+      },
+      {
+        "Fills": [
+          "Value|12010200",
+          "List|2010800",
+          "Counter|2011900|1",
+          "Value|185"
+        ],
+        "Problem": null,
+        "Copies": "12010200,2010800,2011900,185",
+        "Kept": "",
+        "Lines": "#c8e6b79d923d609a"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,6,7,8,9,10",
+      "Template": "#b38ecf60d5a6cf8c",
+      "Outline": "Change Character Enable State, Force Character Death, Set Character AI State, Show Boss Health Bar"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Range|12010951|12010951|-1",
+          "Value|2010800",
+          "List|12010955",
+          "Counter|2012996|-1"
+        ],
+        "Problem": null,
+        "Copies": "12010951,2010800,12010955,2012996",
+        "Kept": "12010951,2010800,12010955,2012996",
+        "Lines": "#8592d36cbb02939d"
+      },
+      {
+        "Fills": [
+          "Range|12010951|.25|1",
+          "List|2010800 \n2010802 \n2010804 \n2010806 \n2010808 \n2010810 \n2010812",
+          "Value|12010955",
+          "Value|2012996"
+        ],
+        "Problem": "Target Event Flag ID: to '.25' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Value|12010951",
+          "Value|2010800",
+          "Value|12010955",
+          "Value|.25"
+        ],
+        "Problem": "Area Entity ID: '.25' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Waits",
+      "Lines": "0,1,2,3,4,5,6,7,8,9",
+      "Template": "#9bb52fb82401080a",
+      "Outline": "Set Network Sync State, Set Map Sound State, WAIT Fixed Time (Frames)"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Range|12010200|12010200| 12 ",
+          "Counter|12015393|1",
+          "Value|2012990",
+          "Counter|2013000|-1",
+          "Value|2010800",
+          "Value|1e2"
+        ],
+        "Problem": "Entity ID: '1e2' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Range|12010200|12010206|1",
+          "List|12015393;12015395;12015397;12015399;12015401;12015403;12015405",
+          "Counter|2012990|10",
+          "List| 12  \n2013002 \n2013004 \n2013006 \n2013008 \n2013010 \n2013012",
+          "Value|2010800",
+          "Value|2013001"
+        ],
+        "Problem": null,
+        "Copies": "#4e203b0a107db543",
+        "Kept": "#d8955b8275784aba",
+        "Lines": "#fc713130820abd8d"
+      },
+      {
+        "Fills": [
+          "List|12010200;12010202;12010204;12010206",
+          "Value|12015393",
+          "Counter|2012990|1",
+          "Value|2013000",
+          "Counter|2010800|10",
+          "Value|2013001"
+        ],
+        "Problem": null,
+        "Copies": "#53e6e8517b0a98af",
+        "Kept": "#2a9080d517d21d5b",
+        "Lines": "#7388a6064b136050"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4,5,6,7,8,9",
+      "Template": "#878dfbbf1c540760",
+      "Outline": "Set Network Sync State, Set LockCam Slot Number"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "List|2010800 \n2010802",
+          "Value|20",
+          "Value|1"
+        ],
+        "Problem": null,
+        "Copies": "2010800,20,1 2010802,20,1",
+        "Kept": "2010800,20,1 2010802,20,1",
+        "Lines": "#5154d38b0147d7ff"
+      },
+      {
+        "Fills": [
+          "Value|2010800",
+          "Value|20",
+          "Range|1|99999999999|1"
+        ],
+        "Problem": "Block ID: 99999999999 values, at most 500",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Value|2010800",
+          "Value|20",
+          "Value|1"
+        ],
+        "Problem": null,
+        "Copies": "2010800,20,1",
+        "Kept": "2010800,20,1",
+        "Lines": "#b8527c746d5dd7cd"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "None",
+      "Lines": "1,3,4,5,7,8,9",
+      "Template": "#ab41ca435a97ad92",
+      "Outline": "Register Ladder"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|13900480",
+          "Value|13900481",
+          "Value|3901480",
+          "Counter|13900482|-1",
+          "List|13900483;13900485",
+          "Value|3901481",
+          "Counter|13900484|1",
+          "Range|13900485|13900484|-1",
+          "Counter|3901482|1",
+          "Range|13900486|13900487|1",
+          "List|13900487;13900489",
+          "Range|3901483|3901484|1",
+          "List|13900488 \n13900490",
+          "Value|13900489",
+          "Range| 12 |3901494|10",
+          "Value|x1",
+          "Value|13900491",
+          "Counter|3901485|10",
+          "Value|13900492",
+          "Value|13900493",
+          "Range|3901486|x1|-1",
+          "Range|13900494|13900504|99999999999",
+          "Range|13900495|99999999999|10",
+          "Value|3901487",
+          "Range|13900496|13900495|-1",
+          "Value|13900497",
+          "Counter|1.5|10",
+          "List|13900498, 13900500",
+          "Counter|13900499|10",
+          "Counter|3901489|1"
+        ],
+        "Problem": "Entity ID: 390149 values, at most 500",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Value|13900480",
+          "Counter|13900481|1",
+          "Value|3901480",
+          "Value|13900482",
+          "Range|13900483|13900486|1",
+          "Counter|3901481|-1",
+          "List|13900484;13900486;13900488;13900490",
+          "Value|13900485",
+          "List|3901482, 3901484, 3901486, 3901488",
+          "Range|13900486|13900483|-1",
+          "Range|13900487|13900490|1",
+          "List|3901483;3901485;3901487;3901489",
+          "List|13900488, 13900490, 13900492, 13900494",
+          "Value|13900489",
+          "Range|3901484|3901481|-1",
+          "Value|13900490",
+          "Value|13900491",
+          "List|3901485, 3901487, 3901489, 3901491",
+          "List|13900492, 13900494, 13900496, 13900498",
+          "List|13900493, 13900495, 13900497, 13900499",
+          "Value|3901486",
+          "Range|13900494|13900497|1",
+          "Range|13900495|13900525|10",
+          "Value|3901487",
+          "Value|13900496",
+          "Counter|13900497|10",
+          "Value|3901488",
+          "Counter|13900498|10",
+          "Value|13900499",
+          "Value|3901489"
+        ],
+        "Problem": null,
+        "Copies": "#3776ca4caf00b698",
+        "Kept": "#3776ca4caf00b698",
+        "Lines": "#2cca74b269da7a6c"
+      },
+      {
+        "Fills": [
+          "Range|13900480|13900520|10",
+          "Value|13900481",
+          "Range|3901480|3901476|-1",
+          "Range|13900482|13900486|1",
+          "Counter|13900483|10",
+          "Range|3901481|3901531|10",
+          "Value|13900484",
+          "Value|13900485",
+          "Range|3901482|3901522|1.5",
+          "Counter|13900486|1",
+          "Value|13900487",
+          "Value|3901483",
+          "Value|13900488",
+          "List|13900489 \n13900491 \n13900493 \n13900495 \n13900497",
+          "Counter|3901484|10",
+          "Range|13900490|13900494|1",
+          "Range|13900491|13900495|1",
+          "Range|3901485|3901481|-1",
+          "List| , ",
+          "Value|13900493",
+          "Value|3901486",
+          "Value|13900494",
+          "Range|13900495|13900499|1",
+          "Value|3901487",
+          "Value|13900496",
+          "Value|13900497",
+          "Value|3901488",
+          "Value|13900498",
+          "Range|13900499|13900539|10",
+          "Value|3901489"
+        ],
+        "Problem": "Disable Top Event Flag ID: 5 values, Entity ID: 6 values (ranges and lists must give the same count)",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Waits",
+      "Lines": "0,1,2,3,4,5",
+      "Template": "#71d881e1e6b0ebe1",
+      "Outline": "Set Network Sync State, Set Map Sound State"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Counter|12000000|-1",
+          "Value|12005393",
+          "Value|2002990",
+          "Value|2003000"
+        ],
+        "Problem": null,
+        "Copies": "12000000,12005393,2002990,2003000",
+        "Kept": "",
+        "Lines": "#fe111d3acba3d0ac"
+      },
+      {
+        "Fills": [
+          "Range|12000000|12100000|-1",
+          "Counter|12005393|x1",
+          "Value|2002990",
+          "List|2003000"
+        ],
+        "Problem": "Target Event Flag ID: a step of -1 never reaches 12100000 from 12000000",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Value|12000000",
+          "List|12005393, 12005395, 12005397, 12005399, 12005401",
+          "Value|2002990",
+          "Counter|2003000|1"
+        ],
+        "Problem": null,
+        "Copies": "#e5a86ee89322c988",
+        "Kept": "",
+        "Lines": "#de3ce58b8b7f6e13"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Waits",
+      "Lines": "0,1,2,4,5",
+      "Template": "#130c0c000da2cf1d",
+      "Outline": "Set Network Sync State, Set Map Sound State"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Counter|12010200|0",
+          "Value|12015394",
+          "Counter|2013000|0xFFFFFFFFFFFFFFFF",
+          "Value|2013001"
+        ],
+        "Problem": null,
+        "Copies": "12010200,12015394,2013000,2013001",
+        "Kept": "",
+        "Lines": "#22605fc510df8dbc"
+      },
+      {
+        "Fills": [
+          "Value|12010200",
+          "List|12015394, 12015396, 12015398, 12015400, 12015402, 12015404, 12015406",
+          "Value|2013000",
+          "Range|2013001|2013007|1"
+        ],
+        "Problem": null,
+        "Copies": "#4551e1a9ff906c52",
+        "Kept": "",
+        "Lines": "#b703f8e1bf2a1cec"
+      },
+      {
+        "Fills": [
+          "Value|12010200",
+          "Value|12015394",
+          "List|2013000 \n2013002",
+          "Value|2013001"
+        ],
+        "Problem": null,
+        "Copies": "12010200,12015394,2013000,2013001 12010200,12015394,2013002,2013001",
+        "Kept": "",
+        "Lines": "#1a7e15e977cc4efa"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Waits",
+      "Lines": "0,1,2,4",
+      "Template": "#8b591f9f5c4f1375",
+      "Outline": "Set Network Sync State, Set Map Sound State"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|12000000",
+          "Value|12005394",
+          "Value|2003000"
+        ],
+        "Problem": null,
+        "Copies": "12000000,12005394,2003000",
+        "Kept": "",
+        "Lines": "#5e77634e72afa840"
+      },
+      {
+        "Fills": [
+          "Range|12000000|12000010|10",
+          "List|12005394, 12005396",
+          "List|2003000, 2003002"
+        ],
+        "Problem": null,
+        "Copies": "12000000,12005394,2003000 12000010,12005396,2003002",
+        "Kept": "12000010,12005396,2003002",
+        "Lines": "#ec0ba9113919f943"
+      },
+      {
+        "Fills": [
+          "List|12000000, 12000002, 12000004",
+          "Value|12005394",
+          "Value|2003000"
+        ],
+        "Problem": null,
+        "Copies": "#a513049c862cdceb",
+        "Kept": "12000002,12005394,2003000 12000004,12005394,2003000",
+        "Lines": "#69fe7e85856f4820"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4",
+      "Template": "#fe4db8618c0f570b",
+      "Outline": "WAIT Fixed Time (Seconds), Event Value Operation, Set Event Flag"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Range|2010800|2010850|10",
+          "Value|50",
+          "List|12015350 \n12015352 \n12015354 \n12015356 \n12015358 \n12015360",
+          "Counter|12015399|-1"
+        ],
+        "Problem": null,
+        "Copies": "#cb31ca3d343d9838",
+        "Kept": "#2053fad619a6ef0a",
+        "Lines": "#f79fea79423ec63b"
+      },
+      {
+        "Fills": [
+          "Value|2010800",
+          "List|50 \n52 \n54",
+          "Value|12015350",
+          "List|12015399, 12015401, 12015403"
+        ],
+        "Problem": null,
+        "Copies": "#615fb0a86fc7d2ac",
+        "Kept": "#615fb0a86fc7d2ac",
+        "Lines": "#5f575f30c73f61fe"
+      },
+      {
+        "Fills": [
+          "List|2010800;2010802;2010804;2010806",
+          "Value|50",
+          "Range|12015350|12015353|1",
+          "Value|12015399"
+        ],
+        "Problem": null,
+        "Copies": "#66e073074c5020e7",
+        "Kept": "#08e8b991e0ea0fa4",
+        "Lines": "#3ac1d26fde7dd4eb"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Waits",
+      "Lines": "3",
+      "Template": "#210c63c8a79c8456",
+      "Outline": "Handle Boss Defeat, (De)activate Object, Delete Map SFX"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Range|2000801|2000805|1",
+          "Value|2001980",
+          "List|2001981, 2001983, 2001985, 2001987, 2001989, -1"
+        ],
+        "Problem": "Target Entity ID / Entity ID: 5 values, Entity ID: 6 values (ranges and lists must give the same count)",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "List|2000801 \n2000803 \n2000805 \n2000807 \n2000809 \n2000811",
+          "Value|2001980",
+          "Value|2001981"
+        ],
+        "Problem": null,
+        "Copies": "#91d716b8f39e72a6",
+        "Kept": "#8b99c824ad8b7163",
+        "Lines": "#a54a8c89bf8bf029"
+      },
+      {
+        "Fills": [
+          "Value|2000801",
+          "Value|2001980",
+          "Value|2001981"
+        ],
+        "Problem": null,
+        "Copies": "2000801,2001980,2001981",
+        "Kept": "2000801,2001980,2001981",
+        "Lines": "#b79304d3d675eeb1"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3",
+      "Template": "#592ea86ba5b1066b",
+      "Outline": "Set Event Flag"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|13700800",
+          "Counter|3700800|1",
+          "Range|20|18|-1",
+          "Counter|13705815|-1",
+          "Value|1"
+        ],
+        "Problem": null,
+        "Copies": "#5ace142f261550e0",
+        "Kept": "#5ace142f261550e0",
+        "Lines": "#2d5ca433a4503676"
+      },
+      {
+        "Fills": [
+          "Value|13700800",
+          "Range|3700800|3700800|-1",
+          "Value|20",
+          "Range|13705815|13705815|10",
+          "Counter|1|1"
+        ],
+        "Problem": null,
+        "Copies": "13700800,3700800,20,13705815,1",
+        "Kept": "13700800,3700800,20,13705815,1",
+        "Lines": "#5c7e75c59d64a647"
+      },
+      {
+        "Fills": [
+          "List|13700800;13700802;13700804;13700806;8;13700810;13700812;13700814",
+          "Range|3700800|3700807|1",
+          "Value|20",
+          "Value|13705815",
+          "Counter|1|10"
+        ],
+        "Problem": null,
+        "Copies": "#bd278394a4ff96c5",
+        "Kept": "#3bdcd4ca161c5443",
+        "Lines": "#a4696b8258094a3e"
+      }
+    ]
+  }
+]

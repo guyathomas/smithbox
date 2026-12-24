@@ -84,7 +84,7 @@ fn words(project: &Project) -> Arc<Localization> {
 }
 
 /// The texts in the user's language, for what runs outside of a lock.
-fn text_of(localization: Arc<Localization>) -> Text {
+pub(crate) fn text_of(localization: Arc<Localization>) -> Text {
     Arc::new(move |key, arguments| {
         let arguments: Vec<_> = arguments.iter().map(|argument| argument as &dyn Argument).collect();
         localization.format(key, &arguments)

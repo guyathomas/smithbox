@@ -1,0 +1,76 @@
+[
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2",
+      "Template": "#6944945105f5fa0c",
+      "Outline": "Set Event Flag"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "List|1010 \n1012 \n1014 \n1016 \n1018 \n1020"
+        ],
+        "Problem": null,
+        "Copies": "1010 1012 1014 1016 1018 1020",
+        "Kept": "1010 1012 1016 1018",
+        "Lines": "#26c50f8dc4643be9"
+      },
+      {
+        "Fills": [
+          "Value|1010"
+        ],
+        "Problem": null,
+        "Copies": "1010",
+        "Kept": "1010",
+        "Lines": "3.43:00000000F2030000 2003.2:7215000001000000 1000.4:00000000"
+      },
+      {
+        "Fills": [
+          "Value|1010"
+        ],
+        "Problem": null,
+        "Copies": "1010",
+        "Kept": "1010",
+        "Lines": "3.43:00000000F2030000 2003.2:7215000001000000 1000.4:00000000"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "Ends, Waits",
+      "Lines": "0,1,2,3,4",
+      "Template": "#9aae4bf12b71281a",
+      "Outline": "Set Event Flag"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Counter|110800331|1"
+        ],
+        "Problem": null,
+        "Copies": "110800331",
+        "Kept": "110800331",
+        "Lines": "#2f29a08537c400ad"
+      },
+      {
+        "Fills": [
+          "Value|110800331"
+        ],
+        "Problem": null,
+        "Copies": "110800331",
+        "Kept": "110800331",
+        "Lines": "#2f29a08537c400ad"
+      },
+      {
+        "Fills": [
+          "Value|110800331"
+        ],
+        "Problem": null,
+        "Copies": "110800331",
+        "Kept": "110800331",
+        "Lines": "#2f29a08537c400ad"
+      }
+    ]
+  }
+]

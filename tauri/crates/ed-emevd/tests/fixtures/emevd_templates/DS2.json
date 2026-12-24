@@ -1,0 +1,330 @@
+[
+  {
+    "Made": {
+      "Hazard": "None",
+      "Lines": "0,1,2,3",
+      "Template": "#e996a97a74e360e1",
+      "Outline": "Weapon SFX, Effect SFX, Change Damage Rate, Increase Attack Power"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|901",
+          "Range|955|965|10",
+          "Range|20|21|1",
+          "Value|90",
+          "Range|1|2|0",
+          "Value|20",
+          "Range|40|41|1"
+        ],
+        "Problem": "Buff Type: step '0' must be a number other than 0",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Value|901",
+          "Value|955",
+          "Value|20",
+          "Range|90|90|1",
+          "Value|1",
+          "List|20",
+          "Counter|40|-1"
+        ],
+        "Problem": null,
+        "Copies": "901,955,20,90,1,20,40",
+        "Kept": "901,955,20,90,1,20,40",
+        "Lines": "#3fe28713c95b9f7e"
+      },
+      {
+        "Fills": [
+          "List|901;903;905;907",
+          "Value|955",
+          "List|20;22;24;26",
+          "Counter|90|1e2",
+          "Range|1|4|1",
+          "Value|20",
+          "Value|40"
+        ],
+        "Problem": null,
+        "Copies": "#4ff421f9816cd0c3",
+        "Kept": "901,955,20,90,1,20,40 905,955,24,190,3,20,40 907,955,26,290,4,20,40",
+        "Lines": "#023362fe59c0d3e5"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "None",
+      "Lines": "0,1,2,3",
+      "Template": "#dec12e688c353f9c",
+      "Outline": "Display Icon, Modify Status Rate"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|150",
+          "Value|7",
+          "List|1.03",
+          "Value|8",
+          "Counter|0xFFFFFFFFFFFFFFFF|1",
+          "Value|9"
+        ],
+        "Problem": "Amount: start '0xFFFFFFFFFFFFFFFF' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "Range|150|220|10",
+          "Value|7",
+          "Value|1.03",
+          "List|8, 10, 12, 14, 16, 18, 20, 22",
+          "Range|1.05|8.05|1",
+          "Value|9"
+        ],
+        "Problem": null,
+        "Copies": "#e6036686d389fa81",
+        "Kept": "#a9c7408f25b3edf5",
+        "Lines": "#e599efeada451c3d"
+      },
+      {
+        "Fills": [
+          "Value|150",
+          "Value|7",
+          "Value|1.03",
+          "List|8 \n10 \n12 \n14 \n16 \n18 \n20 \n22",
+          "Value| 12 ",
+          "Value|9"
+        ],
+        "Problem": null,
+        "Copies": "#ce8bb65c039cea72",
+        "Kept": "",
+        "Lines": "#d03b517a957bdfd6"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "None",
+      "Lines": "0,1,2",
+      "Template": "#1c57c822008d7767",
+      "Outline": "Display Icon, Effect SFX, Modify Stamina Recovery Speed"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "List|1.15, 3.15, 5.15"
+        ],
+        "Problem": null,
+        "Copies": "1.15 3.15 5.15",
+        "Kept": "1.15 5.15",
+        "Lines": "#df6e00974bdb679d"
+      },
+      {
+        "Fills": [
+          "Value|1.15"
+        ],
+        "Problem": null,
+        "Copies": "1.15",
+        "Kept": "1.15",
+        "Lines": "#88c55a41cc859e42"
+      },
+      {
+        "Fills": [
+          "Counter|0x1F|0.1"
+        ],
+        "Problem": "Multiplier: start '0x1F' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "None",
+      "Lines": "0,1,2,3",
+      "Template": "#1e96d51140ebcf3c",
+      "Outline": "Effect SFX, Effect Time Reduction, Modify Movement Speed, Change Rotation Speed, Modify Status Value"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|1976",
+          "Range|7|9|1",
+          "List|10, 12, 14",
+          "Value|0.1",
+          "Value|1",
+          "Value|50"
+        ],
+        "Problem": null,
+        "Copies": "1976,7,10,0.1,1,50 1976,8,12,0.1,1,50 1976,9,14,0.1,1,50",
+        "Kept": "1976,7,10,0.1,1,50 1976,8,12,0.1,1,50 1976,9,14,0.1,1,50",
+        "Lines": "#516d0754ebce6b68"
+      },
+      {
+        "Fills": [
+          "List|1976;1978;1980;1982",
+          "Value|7",
+          "Range|10|10.3|0.1",
+          "Counter|0.1|-0.1",
+          "Range|1|31|10",
+          "Value|50"
+        ],
+        "Problem": null,
+        "Copies": "#746b107ecd169e75",
+        "Kept": "1976,7,10,0.1,1,50 1978,7,10.1,0,11,50 1982,7,10.3,-0.1,31,50",
+        "Lines": "#0518ebed4e7d64e9"
+      },
+      {
+        "Fills": [
+          "Value|1976",
+          "Range|0x1F|14|1",
+          "Value|10",
+          "List|0.1;2.1; 12 ;6.1;8.1;10.1;12.1;-1",
+          "Value|1",
+          "List|50;52;54;56;58;60;62;64"
+        ],
+        "Problem": "Unknown2: from '0x1F' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "None",
+      "Lines": "2,3",
+      "Template": "#a9bec51e50acff0e",
+      "Outline": "Display Icon, Effect SFX, Network Effect Correction, Time HP Recovery"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Counter|3|-1",
+          "Value|1.5"
+        ],
+        "Problem": null,
+        "Copies": "3,1.5",
+        "Kept": "",
+        "Lines": "#82a4cde6a6f261f0"
+      },
+      {
+        "Fills": [
+          "Counter|3|10",
+          "Value|1.5"
+        ],
+        "Problem": null,
+        "Copies": "3,1.5",
+        "Kept": "",
+        "Lines": "#82a4cde6a6f261f0"
+      },
+      {
+        "Fills": [
+          "Value|3",
+          "Value|1.5"
+        ],
+        "Problem": null,
+        "Copies": "3,1.5",
+        "Kept": "",
+        "Lines": "#82a4cde6a6f261f0"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "None",
+      "Lines": "0,1,2",
+      "Template": "#f0382e0ba3f593a3",
+      "Outline": "Create Bullet"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "Value|60405030",
+          "Range|60405010|60405014|1",
+          "Value|60405011"
+        ],
+        "Problem": null,
+        "Copies": "#c77ee11c972964b6",
+        "Kept": "",
+        "Lines": "#1290f324a323b87e"
+      },
+      {
+        "Fills": [
+          "List|60405030 \n60405032",
+          "Value|60405010",
+          "Value|60405011"
+        ],
+        "Problem": null,
+        "Copies": "60405030,60405010,60405011 60405032,60405010,60405011",
+        "Kept": "60405032,60405010,60405011",
+        "Lines": "#d93ae6660db2c617"
+      },
+      {
+        "Fills": [
+          "List|60405030 \n60405032 \n60405034 \n60405036 \n60405038 \n60405040 \n60405042",
+          "Counter|60405010|10",
+          "Value|60405011"
+        ],
+        "Problem": null,
+        "Copies": "#d1dedaf9101e34cd",
+        "Kept": "#d053e6b823c2799a",
+        "Lines": "#a1f030f0b45bf736"
+      }
+    ]
+  },
+  {
+    "Made": {
+      "Hazard": "None",
+      "Lines": "0,1,2",
+      "Template": "#4f01c3b5c9371940",
+      "Outline": "Create Bullet, Set Effect Duration"
+    },
+    "Cases": [
+      {
+        "Fills": [
+          "List|165000000, 165000002, 165000004, 165000006, 165000008, 0xFFFFFFFFFFFFFFFF, 165000012, 165000014",
+          "List|0;2;4;6;8;10;12;14",
+          "Counter|1|300",
+          "List|165000004, 165000006, 165000008, 165000010, 165000012, 165000014, 165000016, 1e2",
+          "Range|99999999999|3.7|0.1"
+        ],
+        "Problem": "Bullet ID / DamageParam ID: '1e2' isn't a number",
+        "Copies": null,
+        "Kept": null,
+        "Lines": null
+      },
+      {
+        "Fills": [
+          "List|165000000, 165000002, 165000004, 165000006",
+          "Value|0",
+          "Range|1|31|10",
+          "Value|165000004",
+          "Value|3"
+        ],
+        "Problem": null,
+        "Copies": "#c1936f98ffcfbb8d",
+        "Kept": "165000002,0,11,165000004,3 165000004,0,21,165000004,3",
+        "Lines": "#ca3d3ac20b602e49"
+      },
+      {
+        "Fills": [
+          "Value|165000000",
+          "List|0, 2, 4, 6, 8, 10, 12, 14",
+          "Value|1",
+          "Value|165000004",
+          "List|3, 5, 7, 9, 11, 13, 15, 17"
+        ],
+        "Problem": null,
+        "Copies": "#5a9f900414704bec",
+        "Kept": "",
+        "Lines": "#050ce1741591786d"
+      }
+    ]
+  }
+]

@@ -21,6 +21,11 @@ export default defineTools({
     category: 'EDITOR_ToolCategory_Authoring',
     load: () => import('./Palette.svelte'),
   },
+  'emevd/templates': {
+    title: 'EMEVD_TemplatesTool_Header',
+    category: 'EDITOR_ToolCategory_Authoring',
+    load: () => import('./Templates.svelte'),
+  },
   'emevd/problems': {
     title: 'EMEVD_ProblemsTool_Header',
     category: 'EDITOR_ToolCategory_Validation',

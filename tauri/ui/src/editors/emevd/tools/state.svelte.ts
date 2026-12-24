@@ -1,8 +1,8 @@
-import { SvelteSet } from 'svelte/reactivity'
+import { SvelteMap, SvelteSet } from 'svelte/reactivity'
 import { onEvent, type ProjectApi, type ProjectId } from '$lib/api'
 import { t } from '$lib/kit'
 import { Job, openTool } from '$lib/shell'
-import type { EmevdMassEdit, EmevdScope } from '../../../bindings/ed-emevd/tools'
+import type { EmevdFill, EmevdMassEdit, EmevdScope, OnlyEmevdEntities } from '../../../bindings/ed-emevd/tools'
 import type { EmevdViewPanel } from '../../../bindings/ed-emevd/ui'
 import { wholeOf } from '../ui/format'
 
@@ -31,6 +31,23 @@ export class Forms {
   readonly open = new SvelteSet<number>()
 
   problems = $state({ text: '', exact: false })
+
+  templates = $state({
+    text: '',
+    exact: false,
+    /** The template that is shown. */
+    chosen: null as number | null,
+    onlyEntities: true,
+    only: 'All' as OnlyEmevdEntities,
+    perCopy: false,
+    /** For the next one that is saved. */
+    name: '',
+  })
+  /** What is written in the fields of each template, when it isn't what they start with. */
+  readonly fills = new SvelteMap<number, EmevdFill[]>()
+  /** The categories that are open. */
+  readonly openTemplates = new SvelteSet<string>()
+  readonly templating = new Job()
 }
 
 const forms = new Map<string, Forms>()

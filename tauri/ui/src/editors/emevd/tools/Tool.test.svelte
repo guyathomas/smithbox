@@ -10,8 +10,16 @@
   import Palette from './Palette.svelte'
   import Problems from './Problems.svelte'
   import Search from './Search.svelte'
+  import Templates from './Templates.svelte'
 
-  const all = { search: Search, callers: Callers, massEdit: MassEdit, problems: Problems, palette: Palette }
+  const all = {
+    search: Search,
+    callers: Callers,
+    massEdit: MassEdit,
+    problems: Problems,
+    palette: Palette,
+    templates: Templates,
+  }
   interface Props {
     which: keyof typeof all
     project: number

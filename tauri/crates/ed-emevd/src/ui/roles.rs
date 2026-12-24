@@ -21,7 +21,7 @@ use crate::emevd_core::{flag_target, id_of, map_entities, map_parts, EventFile, 
 
 /// The entities of the maps that are open in the Map Editor, as they were when a view last asked for them.
 #[derive(Debug, Default)]
-pub(super) struct MapNames(HashMap<String, Entities>);
+pub(crate) struct MapNames(HashMap<String, Entities>);
 
 #[derive(Debug, Default)]
 struct Entities {

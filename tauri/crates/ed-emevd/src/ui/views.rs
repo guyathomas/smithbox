@@ -59,7 +59,7 @@ pub struct EmevdViews {
     active: u32,
     /// The copied lines. Every view of the project can paste them.
     pub(super) copied: Vec<ClipLine>,
-    pub(super) map_names: MapNames,
+    pub(crate) map_names: MapNames,
 }
 
 impl Part for EmevdViews {}

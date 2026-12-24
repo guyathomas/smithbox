@@ -87,7 +87,7 @@ fn copy(project: &mut Project, view: u32) -> Result<usize> {
 }
 
 /// Puts lines after the last selected one, or at the top of the event.
-fn add(
+pub(crate) fn add_lines(
     project: &mut Project,
     view: u32,
     lines: impl FnOnce(&Project, u32) -> Result<(Vec<ClipLine>, String)>,
@@ -101,11 +101,13 @@ fn add(
 }
 
 fn paste(project: &mut Project, view: u32) -> Result<Option<Changes>> {
-    add(project, view, |project, _| Ok((project.parts.get::<EmevdViews>()?.copied.clone(), edits::paste_name(project))))
+    add_lines(project, view, |project, _| {
+        Ok((project.parts.get::<EmevdViews>()?.copied.clone(), edits::paste_name(project)))
+    })
 }
 
 fn insert(project: &mut Project, args: InstructionInView) -> Result<Option<Changes>> {
-    add(project, args.view, |project, event| {
+    add_lines(project, args.view, |project, event| {
         let data = EmevdData::of(project)?;
         let def = edits::find_def(data, args.bank, args.id)?;
         let layouts = data.layouts(data.find_event(event)?.content);
