@@ -1,0 +1,36 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_Tools_ItemGib_Given",
+      "Text": "Gave {0} different items to the player."
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Gem_None",
+      "Text": "None"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Gem_Pick_TT",
+      "Text": "The Ash of War mounted on the weapon."
+    },
+    {
+      "Key": "PARAM_Tools_Memory_Not_Started",
+      "Text": "The game didn't start what it was asked for (error {0})."
+    },
+    {
+      "Key": "PARAM_Tools_Memory_Timed_Out",
+      "Text": "The game hasn't finished what it was asked for within 30 seconds. Wait until it goes on, or restart it."
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Other_Version",
+      "Text": "The running game is version {0}, and the Param Reloader uses the offsets for {1}."
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Result",
+      "Text": "Reloaded {0} params: {1} values were different in the game."
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Running",
+      "Text": "Reloading params..."
+    }
+  ]
+}

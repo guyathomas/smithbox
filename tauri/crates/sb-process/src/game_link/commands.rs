@@ -59,7 +59,7 @@ fn state(project: &Project, (): ()) -> Result<GameLinkInfo> {
     let status = link.status();
     let available = link.is_available();
     let message = match status.message {
-        _ if !available => link.unavailable(),
+        _ if !available => link.no_games(),
         message if message.is_empty() => link.text("GAMELINK_State_Waiting", &[]),
         message => message,
     };

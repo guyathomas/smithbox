@@ -9,6 +9,7 @@ pub mod edit_core;
 pub mod finders_compare;
 pub mod mass_edit_engine;
 pub mod references;
+pub mod reloader;
 pub mod search_engine;
 pub mod ui_fields;
 pub mod ui_mass_edit;
@@ -30,6 +31,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-param/finders_compare", finders_compare::register);
     r.module("ed-param/mass_edit_engine", mass_edit_engine::register);
     r.module("ed-param/references", references::register);
+    r.module("ed-param/reloader", reloader::register);
     r.module("ed-param/search_engine", search_engine::register);
     r.module("ed-param/ui_fields", ui_fields::register);
     r.module("ed-param/ui_mass_edit", ui_mass_edit::register);

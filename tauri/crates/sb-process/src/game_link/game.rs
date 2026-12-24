@@ -5,7 +5,7 @@ use std::time::Duration;
 use sb_contract::{AppError, Result};
 
 use super::pattern::{offset, Pattern, Relative};
-use super::process::{Module, Process, ThreadOutcome};
+use super::process::{Module, Process, Region, ThreadOutcome};
 
 /// The program's code and data are looked through in pieces of this size.
 const PIECE: usize = 0x10_0000;
@@ -183,10 +183,20 @@ impl Game {
     /// The first match in the code of the program, by what is executable right now instead of by its sections
     /// (`CharacterReloadAobScanner`). A program that unpacks itself has code in sections that don't say so.
     pub(super) fn code(&self) -> Code {
+        self.copy(Region::is_executable)
+    }
+
+    /// Everything of the program that can be read, code and data, to look for several patterns in it. For the first of
+    /// several matches; [`scan`](Self::scan) needs far less memory.
+    pub fn image(&self) -> Code {
+        self.copy(Region::is_readable)
+    }
+
+    fn copy(&self, is_wanted: impl Fn(&Region) -> bool) -> Code {
         let Module { base, size } = self.process.module();
         let end = base.saturating_add(size.into());
         let mut parts: Vec<(u64, Vec<u8>)> = Vec::new();
-        for region in self.regions(base, end).filter(|region| region.is_executable()) {
+        for region in self.regions(base, end).filter(is_wanted) {
             let mut bytes = vec![0; (region.end().min(end).saturating_sub(region.base)) as usize];
             // What can't be read stays 0, so nothing is found there
             self.process.read(region.base, &mut bytes);
@@ -231,7 +241,7 @@ impl Game {
         Ok((places, scanned))
     }
 
-    fn regions(&self, start: u64, end: u64) -> impl Iterator<Item = super::process::Region> + '_ {
+    fn regions(&self, start: u64, end: u64) -> impl Iterator<Item = Region> + '_ {
         let mut address = start;
         std::iter::from_fn(move || {
             let region = (address < end).then(|| self.process.region(address)).flatten()?;
@@ -289,11 +299,11 @@ fn sections(header: &[u8], base: u64, module_size: u32) -> Option<Vec<Section>> 
     (0..count).map(section).collect()
 }
 
-/// A copy of the game's code, for several searches. It is large, so drop it soon.
-pub(super) struct Code(Vec<(u64, Vec<u8>)>);
+/// A copy of the game's program, or of its code, for several searches. It is large, so drop it soon.
+pub struct Code(Vec<(u64, Vec<u8>)>);
 
 impl Code {
-    pub(super) fn first(&self, pattern: &Pattern) -> Option<Match> {
+    pub fn first(&self, pattern: &Pattern) -> Option<Match> {
         self.0.iter().find_map(|(start, bytes)| {
             let at = pattern.find_all(bytes).next()?;
             Some(Match { address: start + at as u64, bytes: bytes[at..at + pattern.len()].to_vec() })

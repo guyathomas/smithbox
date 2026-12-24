@@ -89,6 +89,7 @@ impl Region {
     pub const COMMITTED: u32 = 0x1000;
     pub const PRIVATE: u32 = 0x20000;
 
+    pub const NO_ACCESS: u32 = 0x01;
     pub const READ_WRITE: u32 = 0x04;
     pub const EXECUTE: u32 = 0x10;
     pub const EXECUTE_READ: u32 = 0x20;
@@ -108,6 +109,11 @@ impl Region {
 
     pub fn is_executable(&self) -> bool {
         self.allows(Self::EXECUTE | Self::EXECUTE_READ | Self::EXECUTE_READ_WRITE | Self::EXECUTE_WRITE_COPY)
+    }
+
+    /// Reading memory with a guard would take the guard away, which games notice.
+    pub fn is_readable(&self) -> bool {
+        self.allows(!Self::NO_ACCESS)
     }
 
     fn allows(&self, any_of: u32) -> bool {
