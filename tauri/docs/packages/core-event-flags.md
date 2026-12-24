@@ -32,7 +32,7 @@ An editor registers the tool with its own searches:
 <EventFlagTool searches={[{ label: 'EVENTFLAG_Tool_Find_Params', go }]} click="toggle" />
 ```
 
-The Param Editor has it. The EMEVD and the ESD Editor get it with their search tools.
+The Param and the EMEVD Editor have it. The ESD Editor gets it with its search tool.
 
 ## Different on purpose
 

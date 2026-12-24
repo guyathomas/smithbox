@@ -279,6 +279,7 @@ impl EmevdViews {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
         project.parts.get_mut::<EmevdData>()?.show(view, None);
+        crate::tools::forget(project, view);
         project.forget(history(view))?;
         emit(project, view, ViewChange::Closed);
         Ok(())
@@ -445,9 +446,14 @@ impl EmevdViews {
         })
     }
 
-    /// Follows `select/<file>[/<event ID>[/<line>]]`, in the active view. When the file isn't read, the view shows it and
+    /// Follows `search/<value>`, or `select/<file>[/<event ID>[/<line>]]`, in the active view. When the file isn't read, the view shows it and
     /// [`open_file`] goes on.
     pub(crate) fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
+        if let ["search", value] = command {
+            crate::tools::ask(project, value)?;
+            let view = project.parts.get::<Self>()?.active();
+            return Self::change(project, view, ViewChange::Filter, |_| {});
+        }
         let ["select", file, rest @ ..] = command else {
             return Err(AppError::unsupported(format!("There is no \"{EDITOR}/{}\"", command.join("/"))));
         };

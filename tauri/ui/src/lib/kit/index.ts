@@ -47,6 +47,7 @@ export { drag, drop, type DragData, type DragMove, type DragOptions, type DropOp
 export { finishEdits, joinEdits } from './edit.svelte'
 export { isDialogOpen, isTextEntry } from './focus'
 export { icons, type IconName } from './icons'
+export { onEnter } from './keys'
 export { latest } from './latest'
 export { afterSelecting, type Outdated } from './list.svelte'
 export type { MenuAction, MenuItem } from './menu'

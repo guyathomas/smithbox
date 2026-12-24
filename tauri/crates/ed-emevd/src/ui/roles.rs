@@ -232,6 +232,9 @@ impl<'a> Roles<'a> {
                 let command = format!("text/select/{language}/{container}/{fmg}/{}", found.id());
                 (vec![command], words.format("EMEVD_Role_Link_Text_TT", &[&kind, &value]))
             }
+            ArgRole::EventFlag if value > 0 => {
+                (vec![format!("emevd/search/{value}")], words.format("EMEVD_Role_Link_Flag_TT", &[&value]))
+            }
             // Of a map in several arguments the first one has the link
             ArgRole::MapPart if kind != "Area" => return None,
             ArgRole::MapId | ArgRole::MapPart if descriptor.enable_map_editor => {
