@@ -68,7 +68,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |
 | Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71 | visual-fx-runtime: its first part is in #71, the builder for the older games is missing | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
 | Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70 | | [animation and textures](handover/animation-textures.md) |
-| Havok files | havok-doc-model #69, havok-bank and havok-bhv-backend #73 | havok-behavior-core, havok-behavior-ops | [Havok files](handover/havok-files.md) |
+| Havok files | havok-doc-model #69, havok-bank and havok-bhv-backend #73, havok-behavior-core, havok-behavior-ops | | [Havok files](handover/havok-files.md) |
 
 Shared by several areas:
 
@@ -82,7 +82,6 @@ None of these has a pull request. Each needs main merged into it, a check by an 
 
 | Branch | Packages | State |
 |---|---|---|
-| `claude/unfinished-havok-behavior` | havok-behavior-core, havok-behavior-ops | Written and compared with the C#. [Havok files](handover/havok-files.md) |
 | none | maptools-nav-rules, -nvm, -ngp and -generate | Only in `unfinished.patch`, which isn't in this repository. [Navigation](handover/navigation-mesh.md) |
 
 ## To verify by the maintainer

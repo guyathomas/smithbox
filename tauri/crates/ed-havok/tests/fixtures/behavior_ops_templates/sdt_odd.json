@@ -1,0 +1,234 @@
+[
+  {
+    "Set": "",
+    "HasCharacter": false,
+    "Plan": {
+      "Ids": "45003005 1234009000 3005 20003000 9000 20003000 -1",
+      "All": true,
+      "Adds": 0
+    },
+    "Rows": "",
+    "RowHash": "6cd9149b",
+    "Flip": "0",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Ash of War",
+      "Category": 650,
+      "Reference": -1,
+      "FromReference": false,
+      "Groups": "1 4 7 13",
+      "Adds": 0,
+      "InUse": "0 0"
+    },
+    "Rows": "",
+    "RowHash": "aacdf137",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "3 m_name Attack_SM\n5 m_name Attack-1",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "NPC Attack Slot",
+      "Machine": 3,
+      "Candidates": [],
+      "Usual": -1,
+      "Picked": -1,
+      "First": 3040,
+      "Count": 5,
+      "Step": 0,
+      "Category": 0
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "20003000 20000000 45003001 30000000 20003001 3005 20003000 45040000 20003000",
+      "All": false,
+      "Adds": 0
+    },
+    "Rows": "",
+    "RowHash": "a2a94073",
+    "Flip": "2",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Own Ash",
+      "Category": 700,
+      "Reference": -1,
+      "FromReference": false,
+      "Groups": "0",
+      "Adds": 0,
+      "InUse": "0 0"
+    },
+    "Rows": "",
+    "RowHash": "b3991963",
+    "Flip": "0",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "3 m_name Attack_SM\n31 m_name Attack0-1\n21 m_animationName strange\n22 m_animationName strange\n23 m_animationName strange\n44 m_toStateId 3",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Minus",
+      "Machine": 3,
+      "Candidates": [],
+      "Usual": -1,
+      "Picked": -1,
+      "First": 60001,
+      "Count": 1,
+      "Step": 1,
+      "Category": 30
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "",
+    "HasCharacter": true,
+    "Plan": {
+      "Ids": "20000000 20009000 3001 30003005 45000077 20003000 1234003005 1234060000 -1",
+      "All": false,
+      "Adds": 0
+    },
+    "Rows": "",
+    "RowHash": "72323ab9",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "New Idle",
+      "Category": 0,
+      "Reference": 10,
+      "FromReference": true,
+      "Groups": "",
+      "Adds": 0,
+      "InUse": "1 0"
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "31 m_name S-1\n44 m_eventId 15",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Zeta",
+      "Machine": 3,
+      "Candidates": [],
+      "Usual": -1,
+      "Picked": -1,
+      "First": 70000,
+      "Count": 5,
+      "Step": 1,
+      "Category": 30
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "20 m_animId 0\n20 m_offsetType 99\n21 m_animationName A020_000000\n22 m_animationName a030_000000\n23 m_animationName a030_000000",
+    "HasCharacter": false,
+    "Plan": {
+      "Ids": "60000 20000000 1234060000 60000 20003000 30003005 45003000 3005 -1",
+      "All": false,
+      "Adds": 0
+    },
+    "Rows": "20000000 20 0 a020_000000 Registered 20:99:True:True",
+    "RowHash": "f9be71b3",
+    "Flip": "3",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "20 m_animId 40015\n20 m_offsetType 18\n21 m_animationName a020_040015\n22 m_animationName a020_040015",
+    "HasCharacter": true,
+    "Plan": {
+      "Template": "Ash of War",
+      "Category": 650,
+      "Reference": 20,
+      "FromReference": true,
+      "Groups": "0 1 7",
+      "Adds": 0,
+      "InUse": "0 2"
+    },
+    "Rows": "40015 a650_040015 a020 Add 20:SwordArtsCategory:False:21",
+    "RowHash": "3b2aa539",
+    "Flip": "0",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  },
+  {
+    "Set": "",
+    "HasCharacter": false,
+    "Plan": {
+      "Template": "a_b",
+      "Machine": -1,
+      "Candidates": [],
+      "Usual": -1,
+      "Picked": -1,
+      "First": 60001,
+      "Count": 2,
+      "Step": -1,
+      "Category": 20
+    },
+    "Rows": "",
+    "RowHash": "811c9dc5",
+    "Flip": "",
+    "Added": 0,
+    "Errors": [],
+    "Hash": null,
+    "Character": ""
+  }
+]

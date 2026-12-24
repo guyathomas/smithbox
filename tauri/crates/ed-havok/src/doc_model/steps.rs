@@ -1,3 +1,4 @@
+use std::cmp::Ordering;
 use std::collections::HashMap;
 
 use sb_contract::{AppError, Result};
@@ -67,6 +68,65 @@ pub(super) struct Parts {
     /// Kept as long as the document is open, because steps of any history can still change what is in it.
     taken: HashMap<ObjectId, Taken>,
     ids: u32,
+    /// All that was moved or replaced so far, for [`follow`](Self::follow).
+    log: Vec<Move>,
+}
+
+/// What a change does to the places in a document. What was out before, or is afterwards, has an id.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Move {
+    /// The element or the field.
+    at: Place,
+    kind: Kind,
+    enters: Option<ObjectId>,
+    leaves: Option<ObjectId>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Kind {
+    Added,
+    Removed,
+    Replaced,
+}
+
+impl Move {
+    /// Where a place is after the move.
+    fn carry(&self, place: &mut Place) {
+        let Self { at, kind, enters, leaves } = self;
+        if *enters == Some(place.object) {
+            place.object = at.object;
+            place.steps.splice(0..0, at.steps.iter().copied());
+            return;
+        }
+        let depth = at.steps.len();
+        if place.object != at.object || place.steps.len() < depth {
+            return;
+        }
+        let leave = |place: &mut Place| {
+            if let Some(id) = leaves {
+                place.object = *id;
+                place.steps.drain(..depth);
+            }
+        };
+        if *kind == Kind::Replaced {
+            // The field itself stays where it is
+            if place.steps.len() > depth && place.steps.starts_with(&at.steps) {
+                leave(place);
+            }
+            return;
+        }
+        let Some((Step::Item(moved), list)) = at.steps.split_last() else { return };
+        if !place.steps.starts_with(list) {
+            return;
+        }
+        let Some(Step::Item(item)) = place.steps.get_mut(depth - 1) else { return };
+        match (kind, (*item).cmp(moved)) {
+            (_, Ordering::Less) => {}
+            (Kind::Added, _) => *item += 1,
+            (_, Ordering::Greater) => *item -= 1,
+            (_, Ordering::Equal) => leave(place),
+        }
+    }
 }
 
 impl Parts {
@@ -76,6 +136,23 @@ impl Parts {
         self.ids += 1;
         self.taken.insert(id, Taken { ty, value });
         id
+    }
+
+    /// The point that the document is at now.
+    pub fn moment(&self) -> usize {
+        self.log.len()
+    }
+
+    /// Where a place is now that was right at a point.
+    pub fn follow(&self, place: &Place, moment: usize) -> Place {
+        let mut place = place.clone();
+        self.log[moment..].iter().for_each(|step| step.carry(&mut place));
+        place
+    }
+
+    fn note(&mut self, kind: Kind, at: Place, enters: Option<ObjectId>, leaves: Option<ObjectId>) {
+        let step = Move { at, kind, enters, leaves };
+        self.log.push(step);
     }
 
     fn slot(&mut self, place: &Place) -> Result<Slot> {
@@ -256,13 +333,16 @@ impl Op {
                     return Ok(Self::Set { slot, value: old.clone(), other: value.clone(), found: old });
                 }
                 let before = parts.inner_at(slot);
-                parts.inner[before].out = Some(parts.put_away(ty, old));
+                let out = parts.put_away(ty, old);
+                parts.inner[before].out = Some(out);
+                parts.note(Kind::Replaced, at.clone(), None, Some(out));
                 parts.at.remove(&slot);
                 Ok(Self::Replace { inner: before, other: parts.inner_at(slot), found: before })
             }
             Change::Insert { list, index, value } => {
                 let count = list.items(target).ok_or_else(gone)?.len();
                 insert(target, list, *index, value.clone())?;
+                target.parts.note(Kind::Added, list.item(*index), None, None);
                 let list = target.parts.list(list, count)?;
                 let inner = &mut target.parts.inner[list];
                 // Behind those that are out at the moment and were there before it
@@ -297,13 +377,16 @@ impl Op {
                 let found = target.parts.inner_at(slot);
                 if let Some(id) = target.parts.inner[inner].out {
                     let Taken { ty, value } = target.parts.taken.get(&id).cloned().ok_or_else(lost)?;
-                    let old = set(target, &target.parts.place(slot), value)?;
+                    let at = target.parts.place(slot);
+                    let old = set(target, &at, value)?;
                     let parts = &mut *target.parts;
                     parts.taken.remove(&id);
                     parts.inner[inner].out = None;
                     // Another step can have put something else there than `other`
-                    parts.inner[found].out = Some(parts.put_away(ty, old));
+                    let out = parts.put_away(ty, old);
+                    parts.inner[found].out = Some(out);
                     parts.at.insert(slot, inner);
+                    parts.note(Kind::Replaced, at, Some(id), Some(out));
                 }
                 Ok(Self::Replace { inner: other, other: own, found })
             }
@@ -312,8 +395,10 @@ impl Op {
                 let Element { hidden, out, .. } = target.parts.inner[list].elements[position];
                 if let (1, Some(id)) = (hidden, out) {
                     let value = target.parts.taken.get(&id).ok_or_else(lost)?.value.clone();
-                    insert(target, &target.parts.place_of(list), index, value)?;
+                    let place = target.parts.place_of(list);
+                    insert(target, &place, index, value)?;
                     target.parts.taken.remove(&id);
+                    target.parts.note(Kind::Added, place.item(index), Some(id), None);
                 }
                 let out = out.filter(|_| hidden > 1);
                 target.parts.inner[list].elements[position] = Element { number: element, hidden: hidden - 1, out };
@@ -326,7 +411,9 @@ impl Op {
                     let place = target.parts.place_of(list);
                     let ty = place.item(index).ty(target).ok_or_else(lost)?;
                     let value = remove(target, &place, index)?;
-                    out = Some(target.parts.put_away(ty, value));
+                    let id = target.parts.put_away(ty, value);
+                    target.parts.note(Kind::Removed, place.item(index), None, Some(id));
+                    out = Some(id);
                 }
                 target.parts.inner[list].elements[position] = Element { number: element, hidden: hidden + 1, out };
                 Ok(Self::Show { list, element })

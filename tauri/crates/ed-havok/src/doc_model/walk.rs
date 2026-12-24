@@ -16,6 +16,8 @@ pub enum Order {
     Declared,
     /// Like `Shown`, but from the last field to the first (the stacks of `HavokFileOutline.cs` and `HavokFieldCompare.cs`).
     Backwards,
+    /// Like `Declared`, but from the last field to the first (the stacks of the paste into another file).
+    DeclaredBackwards,
 }
 
 /// Goes through what an object leads to, itself included. An object comes up once, a record that is stored in another at its place.
@@ -63,12 +65,13 @@ impl<'a, O: Objects> Iterator for Walk<'a, O> {
             }
         };
         let class = class_of(record.ty());
-        let links = if self.order == Order::Declared { &class.declared_links } else { &class.links };
+        let declared = matches!(self.order, Order::Declared | Order::DeclaredBackwards);
+        let links = if declared { &class.declared_links } else { &class.links };
         let start = self.stack.len();
         for_children(self.objects, &place, record, links, self.nested, &mut self.wanted, &mut |place, record| {
             self.stack.push((place, record));
         });
-        if self.order != Order::Backwards {
+        if !matches!(self.order, Order::Backwards | Order::DeclaredBackwards) {
             self.stack[start..].reverse();
         }
         Some((place, record))

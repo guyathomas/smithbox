@@ -12,6 +12,7 @@ use sb_project::vfs::VfsPath;
 use super::container::{is_loose, Container};
 use super::names::is_dcx_name;
 use super::Category;
+use crate::behavior_core::GameBehavior;
 use crate::doc_model::Comparison;
 
 /// A binder with Havok files, or a loose file, whose list was read. It has all files of the binder, also those of other
@@ -67,11 +68,18 @@ pub(super) enum Stored {
 
 /// The game's copy of an open file.
 #[derive(Debug)]
-pub(super) struct Original {
-    /// `None` when the game doesn't have the file.
-    pub document: Option<Arc<HavokDocument>>,
+pub(crate) struct Original {
+    /// `None` when the game doesn't have the file, and an error when it can't be read.
+    pub document: Result<Option<Arc<HavokDocument>>>,
     /// The last comparison, for the state of the document with this number.
     pub comparison: Mutex<Option<(u64, Arc<Comparison>)>>,
+    pub behavior: Arc<GameBehavior>,
+}
+
+impl Original {
+    pub(super) fn new(document: Result<Option<Arc<HavokDocument>>>) -> Self {
+        Self { document, comparison: Mutex::default(), behavior: Arc::default() }
+    }
 }
 
 /// The files of a container as entries, without ids of the project.
@@ -158,6 +166,19 @@ impl HavokBinder {
     pub(super) fn state(&self) -> Option<(DocId, u64, u64)> {
         let writes = self.writes.load(SeqCst);
         (writes == self.known_writes).then_some((self.id, self.version, writes))
+    }
+
+    /// The game's copy of a file. `None` before [`load_original`](super::load_original).
+    pub(crate) fn original(&self, file: u32) -> Option<&Original> {
+        self.originals.get(&file)
+    }
+
+    /// What the list has now of each file that is in the binder on the disk, by the name there. `None` for one that was deleted.
+    pub(crate) fn saved_files(&self) -> impl Iterator<Item = (&Arc<str>, Option<&BinderEntry>)> {
+        self.stored.iter().filter_map(|(uid, stored)| match stored {
+            Stored::Disk { name, nth: 0 } => Some((name, self.file(*uid))),
+            _ => None,
+        })
     }
 
     pub(super) fn existing(&self, file: u32) -> Result<&BinderEntry> {

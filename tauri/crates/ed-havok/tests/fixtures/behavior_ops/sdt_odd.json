@@ -1,0 +1,1820 @@
+[
+  {
+    "Steps": [
+      [
+        "new_action",
+        31,
+        "New1 ",
+        " New2",
+        6002,
+        true,
+        "New3 ",
+        7
+      ]
+    ],
+    "Answers": [
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        20,
+        40,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "3fe690a8",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        65,
+        5
+      ]
+    ],
+    "Answers": [
+      "The object is no longer referenced from there."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        20,
+        20,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "664ad518",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        90,
+        "New1 ",
+        " New2",
+        6014,
+        true,
+        null,
+        16
+      ],
+      [
+        "duplicate",
+        23,
+        0,
+        "New3",
+        "Move",
+        false,
+        3000,
+        null
+      ],
+      [
+        "duplicate",
+        3,
+        1,
+        "New4",
+        "New5",
+        false,
+        5008,
+        null
+      ],
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "add_transition",
+        3,
+        -1,
+        null,
+        17,
+        4
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbStateMachine, not an animation selector.",
+      "",
+      "it's held by hkbBehaviorGraph.m_rootGenerator (only states and selector lists are supported)",
+      "Enter a name.",
+      "Pick an event, or enter a new one."
+    ],
+    "Hash": "4bdf6608",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        38,
+        0,
+        "New1",
+        "New2",
+        true,
+        5004,
+        null
+      ],
+      [
+        "add_event",
+        "W_Idle"
+      ],
+      [
+        "new_action",
+        31,
+        " Idle  ",
+        " New3",
+        6008,
+        true,
+        "New4 ",
+        7
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": "98ebdf53",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        21,
+        0,
+        "New1",
+        "Move",
+        true,
+        null,
+        null
+      ],
+      [
+        "unlink",
+        40,
+        41
+      ],
+      [
+        "add_animation",
+        20,
+        40,
+        -1
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      ""
+    ],
+    "Hash": "5e557ba3",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        5,
+        "New1",
+        19,
+        4
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "09ee4815",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "809cb7a4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        20,
+        20,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "664ad518",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_animation",
+        20,
+        40,
+        -1
+      ],
+      [
+        "add_transition",
+        3,
+        -1,
+        null,
+        19,
+        2
+      ],
+      [
+        "duplicate",
+        21,
+        0,
+        "New2",
+        "New3",
+        true,
+        5009,
+        null
+      ],
+      [
+        "unlink",
+        97,
+        99
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "Pick an event, or enter a new one.",
+      "",
+      ""
+    ],
+    "Hash": "24d7d13b",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        47,
+        80
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "660f417f",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        3,
+        0,
+        "New1",
+        "New2",
+        false,
+        5004,
+        null
+      ],
+      [
+        "clone_state",
+        88,
+        90,
+        "New3",
+        true
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "83af9cbd",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_event",
+        "W_Idle"
+      ],
+      [
+        "duplicate",
+        3,
+        0,
+        " ",
+        "New2",
+        false,
+        5005,
+        null
+      ],
+      [
+        "add_event",
+        "New3"
+      ],
+      [
+        "add_transition",
+        88,
+        -1,
+        " ",
+        18,
+        6
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "Enter a name.",
+      "",
+      "Enter a name."
+    ],
+    "Hash": "73b35623",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        88,
+        -1,
+        null,
+        4,
+        0
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "ab841eac",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        31,
+        "New1 ",
+        " New2",
+        6013,
+        false,
+        "New3 ",
+        0
+      ]
+    ],
+    "Answers": [
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "new_action",
+        31,
+        "New2 ",
+        " New3",
+        6017,
+        true,
+        "New4 ",
+        9
+      ]
+    ],
+    "Answers": [
+      "",
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": "809cb7a4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        -1,
+        null,
+        18,
+        5
+      ],
+      [
+        "duplicate",
+        21,
+        0,
+        " ",
+        "New1",
+        true,
+        5002,
+        null
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "new_action",
+        31,
+        "New3 ",
+        " New4",
+        6011,
+        true,
+        "New5 ",
+        20
+      ]
+    ],
+    "Answers": [
+      "Pick an event, or enter a new one.",
+      "Enter a name.",
+      "",
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": "757e58e1",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        97,
+        100
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "0832d3be",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        31,
+        "New1 ",
+        " New2",
+        6006,
+        true,
+        "New3 ",
+        1
+      ]
+    ],
+    "Answers": [
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "f6322c98",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        90,
+        "New1 ",
+        " New2",
+        6014,
+        true,
+        null,
+        10
+      ],
+      [
+        "clone_state",
+        3,
+        32,
+        "",
+        false
+      ],
+      [
+        "duplicate",
+        21,
+        0,
+        "New3",
+        "New4",
+        true,
+        null,
+        null
+      ],
+      [
+        "clone_state",
+        3,
+        5,
+        "New5",
+        false
+      ],
+      [
+        "new_action",
+        31,
+        "New6 ",
+        " New7",
+        6016,
+        true,
+        null,
+        17
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbStateMachine, not an animation selector.",
+      "Enter a name.",
+      "",
+      "",
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": "961a171c",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "unlink",
+        31,
+        20
+      ]
+    ],
+    "Answers": [
+      "Enter a name.",
+      "",
+      "Enter a name.",
+      ""
+    ],
+    "Hash": "71b60938",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "unlink",
+        2,
+        47
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "add_transition",
+        88,
+        -1,
+        null,
+        3,
+        1
+      ],
+      [
+        "clone_state",
+        3,
+        5,
+        "New3",
+        false
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "d7eb3c7e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "f6322c98",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "f6322c98",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        37,
+        38
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "44730b2a",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "809cb7a4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        88,
+        90,
+        "",
+        false
+      ],
+      [
+        "clone_state",
+        3,
+        37,
+        "Same",
+        false
+      ],
+      [
+        "unlink",
+        81,
+        86
+      ],
+      [
+        "duplicate",
+        38,
+        0,
+        "New1",
+        "New2",
+        false,
+        3000,
+        null
+      ],
+      [
+        "unlink",
+        0,
+        19
+      ]
+    ],
+    "Answers": [
+      "Enter a name.",
+      "The state machine already has a state called Same.",
+      "The object is no longer referenced from there.",
+      "",
+      "The object is no longer referenced from there."
+    ],
+    "Hash": "d1b9e26d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        20,
+        10,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "9d3d963e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        88,
+        90,
+        "Idle",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "3b662839",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        38,
+        0,
+        "New1",
+        "New2",
+        false,
+        5008,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "d1b9e26d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        21,
+        0,
+        " ",
+        "New1",
+        true,
+        5006,
+        null
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        2,
+        12
+      ]
+    ],
+    "Answers": [
+      "The object is no longer referenced from there."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        20,
+        40,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "3fe690a8",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        22,
+        0,
+        "New1",
+        "",
+        false,
+        3000,
+        null
+      ],
+      [
+        "clone_state",
+        88,
+        90,
+        "Same",
+        true
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "54747a41",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        31,
+        null,
+        4,
+        2
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "ed77e7ef",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "f6322c98",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        47,
+        65
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "67ee5c18",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        31,
+        "New1 ",
+        " New2",
+        6016,
+        false,
+        null,
+        2
+      ]
+    ],
+    "Answers": [
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        38,
+        -1,
+        null,
+        19,
+        5
+      ]
+    ],
+    "Answers": [
+      "Pick an event, or enter a new one."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        20,
+        10,
+        22
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "clone_state",
+        3,
+        32,
+        "New2",
+        true
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      ""
+    ],
+    "Hash": "54292062",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        88,
+        90,
+        "W_Move",
+        12,
+        7
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "2f3de4f5",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        3,
+        31,
+        "Same",
+        false
+      ]
+    ],
+    "Answers": [
+      "The state machine already has a state called Same."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "809cb7a4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        47,
+        63
+      ],
+      [
+        "unlink",
+        30,
+        50
+      ],
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "clone_state",
+        88,
+        90,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      "",
+      "The object is no longer referenced from there.",
+      "Enter a name.",
+      ""
+    ],
+    "Hash": "2eab5be1",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        47,
+        60
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "bcd894b0",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        3,
+        5,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e248da82",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        21,
+        0,
+        "New1",
+        "",
+        true,
+        5000,
+        null
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "add_transition",
+        88,
+        90,
+        null,
+        0,
+        7
+      ],
+      [
+        "add_transition",
+        3,
+        37,
+        null,
+        9,
+        5
+      ],
+      [
+        "add_event",
+        "New3"
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      "Pick an event, or enter a new one.",
+      ""
+    ],
+    "Hash": "62d2f4a8",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        5,
+        null,
+        9,
+        7
+      ]
+    ],
+    "Answers": [
+      "Pick an event, or enter a new one."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        22,
+        0,
+        "New1",
+        "New2",
+        false,
+        5002,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "eed8582b",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        47,
+        60
+      ],
+      [
+        "new_action",
+        31,
+        "New1 ",
+        " New2",
+        6018,
+        true,
+        "New3 ",
+        14
+      ],
+      [
+        "unlink",
+        93,
+        9
+      ],
+      [
+        "new_action",
+        90,
+        "New4 ",
+        " New5",
+        6000,
+        true,
+        "AttackEnd ",
+        6
+      ]
+    ],
+    "Answers": [
+      "",
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID.",
+      "The object is no longer referenced from there.",
+      "The state plays a hkbStateMachine, not an animation selector."
+    ],
+    "Hash": "bcd894b0",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        100,
+        102
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "1fd49fd8",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        88,
+        0,
+        "New1",
+        "Move",
+        false,
+        5009,
+        null
+      ]
+    ],
+    "Answers": [
+      "it's held by hkbBehaviorGraph.m_rootGenerator (only states and selector lists are supported)"
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        31,
+        "New1 ",
+        " New2",
+        6010,
+        true,
+        "New3 ",
+        1
+      ],
+      [
+        "add_event",
+        "New4"
+      ],
+      [
+        "add_event",
+        "New5"
+      ],
+      [
+        "add_animation",
+        20,
+        40,
+        22
+      ]
+    ],
+    "Answers": [
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID.",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "a3c33c4d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "add_transition",
+        3,
+        37,
+        null,
+        8,
+        1
+      ],
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      "Enter a name.",
+      "Pick an event, or enter a new one.",
+      ""
+    ],
+    "Hash": "809cb7a4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        31,
+        "New1 ",
+        " New2",
+        6011,
+        false,
+        null,
+        13
+      ]
+    ],
+    "Answers": [
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        37,
+        null,
+        7,
+        3
+      ]
+    ],
+    "Answers": [
+      "Pick an event, or enter a new one."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        3,
+        1,
+        "New1",
+        "Move",
+        false,
+        3000,
+        null
+      ],
+      [
+        "unlink",
+        6,
+        7
+      ],
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      "it's held by hkbBehaviorGraph.m_rootGenerator (only states and selector lists are supported)",
+      "",
+      ""
+    ],
+    "Hash": "80f0543a",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        21,
+        0,
+        "New1",
+        "New2",
+        false,
+        null,
+        40
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "621743e8",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        88,
+        0,
+        "New1",
+        "New2",
+        false,
+        3000,
+        20
+      ]
+    ],
+    "Answers": [
+      "it's held by hkbBehaviorGraph.m_rootGenerator (only states and selector lists are supported)"
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        20,
+        30,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "049fe0f2",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        65,
+        59
+      ]
+    ],
+    "Answers": [
+      "The object is no longer referenced from there."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        47,
+        74
+      ],
+      [
+        "unlink",
+        3,
+        5
+      ],
+      [
+        "unlink",
+        47,
+        64
+      ],
+      [
+        "add_animation",
+        20,
+        30,
+        -1
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "cbb8d006",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        31,
+        "New1 ",
+        " New2",
+        6002,
+        false,
+        null,
+        3
+      ],
+      [
+        "new_action",
+        31,
+        " Idle  ",
+        " New3",
+        6003,
+        false,
+        null,
+        14
+      ],
+      [
+        "add_animation",
+        20,
+        0,
+        21
+      ]
+    ],
+    "Answers": [
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID.",
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID.",
+      ""
+    ],
+    "Hash": "af2fd890",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "809cb7a4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        88,
+        -1,
+        null,
+        19,
+        1
+      ]
+    ],
+    "Answers": [
+      "Pick an event, or enter a new one."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        88,
+        0,
+        " ",
+        "",
+        true,
+        5002,
+        20
+      ]
+    ],
+    "Answers": [
+      "it's held by hkbBehaviorGraph.m_rootGenerator (only states and selector lists are supported)"
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "809cb7a4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        3,
+        31,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "225eef39",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        22,
+        0,
+        "New1",
+        "Move",
+        false,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "eed8582b",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "clone_state",
+        88,
+        90,
+        "Same",
+        true
+      ],
+      [
+        "add_event",
+        "W_Idle"
+      ],
+      [
+        "new_action",
+        31,
+        " Idle  ",
+        " New1",
+        6014,
+        false,
+        "New2 ",
+        7
+      ]
+    ],
+    "Answers": [
+      "Enter a name.",
+      "",
+      "",
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": "b537f969",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        20,
+        30,
+        -1
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "unlink",
+        90,
+        91
+      ],
+      [
+        "clone_state",
+        3,
+        37,
+        "New2",
+        false
+      ],
+      [
+        "add_transition",
+        3,
+        37,
+        "New3",
+        11,
+        2
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "64b41fb0",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        31,
+        "New1 ",
+        " New2",
+        6017,
+        true,
+        "New3 ",
+        8
+      ]
+    ],
+    "Answers": [
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        20,
+        1,
+        "New1",
+        "New2",
+        true,
+        5004,
+        null
+      ],
+      [
+        "add_transition",
+        3,
+        32,
+        null,
+        17,
+        0
+      ],
+      [
+        "new_action",
+        31,
+        "New3 ",
+        " New4",
+        6007,
+        false,
+        null,
+        -1
+      ]
+    ],
+    "Answers": [
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID.",
+      "Pick an event, or enter a new one.",
+      "The clip's animation name strange isn't aXXX_YYYYYY, so it can't be pointed at the new ID."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        37,
+        "New1",
+        4,
+        4
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "dfabaca2",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        1,
+        2
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "b581aebc",
+    "Character": []
+  }
+]

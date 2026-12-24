@@ -1,0 +1,4962 @@
+[
+  {
+    "Steps": [
+      [
+        "clone_state",
+        125,
+        129,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "3829f8eb",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        125,
+        152,
+        "W_Move",
+        15,
+        1
+      ],
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      "An event called W_Move already exists.",
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        125,
+        129,
+        null,
+        9,
+        4
+      ],
+      [
+        "new_action",
+        264,
+        " Idle  ",
+        " New1",
+        6004,
+        true,
+        "AttackEnd ",
+        16
+      ],
+      [
+        "add_event",
+        " "
+      ]
+    ],
+    "Answers": [
+      "",
+      "An event called AttackEnd already exists.",
+      "Enter a name."
+    ],
+    "Hash": "326945ec",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        27,
+        0,
+        -1
+      ],
+      [
+        "clone_state",
+        275,
+        277,
+        "New1",
+        true
+      ],
+      [
+        "new_action",
+        16,
+        " Idle  ",
+        " New2",
+        6008,
+        true,
+        "New3 ",
+        8
+      ],
+      [
+        "new_action",
+        159,
+        "New4 ",
+        " New5",
+        6007,
+        false,
+        null,
+        17
+      ]
+    ],
+    "Answers": [
+      "This selector already has a clip for a000_000000.",
+      "",
+      "The state machine already has a state called Idle.",
+      ""
+    ],
+    "Hash": "5cf6c6e6",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        292,
+        " Idle  ",
+        " New1",
+        6002,
+        false,
+        null,
+        13
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbManualSelectorGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        90,
+        0,
+        -1
+      ]
+    ],
+    "Answers": [
+      "This selector already has a clip for a000_009000."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        125,
+        152,
+        "New1",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "a5bd570f",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        292,
+        " Idle  ",
+        " New1",
+        6017,
+        true,
+        null,
+        6
+      ],
+      [
+        "duplicate",
+        224,
+        0,
+        "New2",
+        "New3",
+        true,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbManualSelectorGenerator, not an animation selector.",
+      ""
+    ],
+    "Hash": "cbaf0af1",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        321,
+        361
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "45960f6c",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        223,
+        224
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "b2f92779",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        302,
+        0,
+        62
+      ]
+    ],
+    "Answers": [
+      "This selector already has a clip for a000_060001."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        14,
+        0,
+        "New1",
+        "New2",
+        true,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "bea70bf0",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        321,
+        370
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "45960f6c",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        14,
+        16,
+        "",
+        false
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        125,
+        159,
+        "",
+        true
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        16,
+        "New1 ",
+        " New2",
+        6014,
+        true,
+        null,
+        20
+      ],
+      [
+        "clone_state",
+        3,
+        120,
+        "Same",
+        true
+      ],
+      [
+        "add_transition",
+        125,
+        159,
+        null,
+        21,
+        8
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      ""
+    ],
+    "Hash": "73435c84",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        194,
+        0,
+        -1
+      ]
+    ],
+    "Answers": [
+      "This selector already has a clip for a000_003004."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        194,
+        0,
+        "New1",
+        "New2",
+        true,
+        5004,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "021ac172",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        209,
+        "New1 ",
+        " New2",
+        6009,
+        true,
+        null,
+        16
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "f72f6130",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        262,
+        305,
+        null,
+        0,
+        8
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "53344f95",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        14,
+        43,
+        "Idle",
+        true
+      ],
+      [
+        "clone_state",
+        275,
+        284,
+        "New1",
+        false
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "add_transition",
+        275,
+        277,
+        null,
+        11,
+        6
+      ],
+      [
+        "new_action",
+        196,
+        "New3 ",
+        " New4",
+        6017,
+        true,
+        null,
+        13
+      ]
+    ],
+    "Answers": [
+      "The state machine already has a state called Idle.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "d934f81f",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        204,
+        0,
+        -1
+      ]
+    ],
+    "Answers": [
+      "This selector already has a clip for a000_003005."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        224,
+        20,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "efca2158",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        141,
+        0,
+        "New1",
+        "New2",
+        true,
+        3000,
+        20
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "a398067a",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        3,
+        0,
+        " ",
+        "New1",
+        false,
+        null,
+        0
+      ],
+      [
+        "add_animation",
+        224,
+        20,
+        -1
+      ],
+      [
+        "unlink",
+        286,
+        294
+      ]
+    ],
+    "Answers": [
+      "it's held by hkbBehaviorGraph.m_rootGenerator (only states and selector lists are supported)",
+      "",
+      "The object is no longer referenced from there."
+    ],
+    "Hash": "efca2158",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        43,
+        "New1 ",
+        " New2",
+        6014,
+        true,
+        null,
+        9
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbBlenderGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        112,
+        0,
+        "New1",
+        "New2",
+        false,
+        3000,
+        20
+      ]
+    ],
+    "Answers": [
+      "it's held by hkbLayer.m_generator (only states and selector lists are supported)"
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        125,
+        159,
+        null,
+        6,
+        5
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "72041c0d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        321,
+        380
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "ecb03cde",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        36,
+        0,
+        "New1",
+        "New2",
+        true,
+        5002,
+        null
+      ],
+      [
+        "new_action",
+        43,
+        "New3 ",
+        " New4",
+        6010,
+        false,
+        "New5 ",
+        14
+      ],
+      [
+        "add_event",
+        "New6"
+      ]
+    ],
+    "Answers": [
+      "",
+      "The state plays a hkbBlenderGenerator, not an animation selector.",
+      ""
+    ],
+    "Hash": "26627ca4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        59,
+        60
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "92ca8ba4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "duplicate",
+        95,
+        0,
+        "New2",
+        "New3",
+        false,
+        3000,
+        null
+      ],
+      [
+        "new_action",
+        5,
+        "New4 ",
+        " New5",
+        6016,
+        true,
+        "New6 ",
+        0
+      ],
+      [
+        "add_animation",
+        287,
+        30,
+        280
+      ],
+      [
+        "clone_state",
+        262,
+        305,
+        "Same",
+        false
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "The state plays a hkbStateMachine, not an animation selector.",
+      "",
+      ""
+    ],
+    "Hash": "9365da84",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        275,
+        277,
+        "Same",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "d4297f6e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        157,
+        40,
+        141
+      ],
+      [
+        "new_action",
+        43,
+        "New1 ",
+        " New2",
+        6005,
+        true,
+        null,
+        9
+      ],
+      [
+        "clone_state",
+        262,
+        264,
+        "New3",
+        false
+      ],
+      [
+        "clone_state",
+        14,
+        16,
+        "Idle",
+        true
+      ]
+    ],
+    "Answers": [
+      "",
+      "The state plays a hkbBlenderGenerator, not an animation selector.",
+      "",
+      "The state machine already has a state called Idle."
+    ],
+    "Hash": "890c61c8",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        129,
+        "New1 ",
+        " New2",
+        6007,
+        true,
+        null,
+        7
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "a1b105a6",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_animation",
+        27,
+        20,
+        -1
+      ],
+      [
+        "clone_state",
+        125,
+        209,
+        "New2",
+        false
+      ],
+      [
+        "unlink",
+        56,
+        57
+      ]
+    ],
+    "Answers": [
+      "",
+      "This selector already has a clip for a020_000000.",
+      "",
+      ""
+    ],
+    "Hash": "cf50bbee",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        262,
+        305,
+        "New1",
+        6,
+        1
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "add_transition",
+        262,
+        264,
+        null,
+        16,
+        4
+      ],
+      [
+        "add_animation",
+        194,
+        10,
+        -1
+      ],
+      [
+        "add_event",
+        "New3"
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "28109269",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      "An event called W_Idle already exists."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        275,
+        277,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "57d2441d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        125,
+        209,
+        "Same",
+        false
+      ],
+      [
+        "unlink",
+        313,
+        316
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "duplicate",
+        112,
+        0,
+        " ",
+        "",
+        false,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      "",
+      "it's held by hkbLayer.m_generator (only states and selector lists are supported)"
+    ],
+    "Hash": "5e4effc9",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        262,
+        0,
+        "New1",
+        "New2",
+        true,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "cc02d2ca",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        28,
+        0,
+        "New1",
+        "Move",
+        false,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "4642a384",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      "An event called W_Idle already exists."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        262,
+        264,
+        "Idle",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "b860d7a2",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        3,
+        120,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "43b58aeb",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ],
+      [
+        "add_animation",
+        176,
+        20,
+        -1
+      ],
+      [
+        "new_action",
+        129,
+        "New1 ",
+        " New2",
+        6018,
+        false,
+        "New3 ",
+        16
+      ],
+      [
+        "duplicate",
+        225,
+        0,
+        "New4",
+        "New5",
+        true,
+        5006,
+        20
+      ],
+      [
+        "add_transition",
+        125,
+        159,
+        "New6",
+        0,
+        8
+      ]
+    ],
+    "Answers": [
+      "An event called W_Idle already exists.",
+      "This selector already has a clip for a020_003003.",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "9c93ec0e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        125,
+        159,
+        "New1",
+        4,
+        8
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "1a1e8ad6",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        14,
+        68,
+        "New1",
+        false
+      ],
+      [
+        "add_animation",
+        216,
+        40,
+        -1
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "d2e00264",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "duplicate",
+        28,
+        0,
+        "New2",
+        "New3",
+        true,
+        3000,
+        null
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "36064a48",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        90,
+        0,
+        -1
+      ],
+      [
+        "add_transition",
+        3,
+        5,
+        "New1",
+        11,
+        9
+      ],
+      [
+        "add_event",
+        "New2"
+      ]
+    ],
+    "Answers": [
+      "This selector already has a clip for a000_009000.",
+      "",
+      ""
+    ],
+    "Hash": "f941c7be",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        275,
+        284,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "8e3302e8",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        141,
+        142
+      ],
+      [
+        "unlink",
+        5,
+        6
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "3a711ff2",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        120,
+        "New1",
+        9,
+        9
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "8ebdbc34",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        179,
+        0,
+        "New1",
+        "New2",
+        true,
+        3000,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "04d95167",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        292,
+        "New1 ",
+        " New2",
+        6005,
+        true,
+        "New3 ",
+        20
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbManualSelectorGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        27,
+        40,
+        -1
+      ],
+      [
+        "add_animation",
+        90,
+        0,
+        -1
+      ],
+      [
+        "unlink",
+        28,
+        29
+      ]
+    ],
+    "Answers": [
+      "",
+      "This selector already has a clip for a000_009000.",
+      ""
+    ],
+    "Hash": "d18c3a13",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        302,
+        40,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "9c849b25",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        152,
+        "New1 ",
+        " New2",
+        6015,
+        true,
+        null,
+        18
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "55665c25",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        3,
+        5,
+        "New1",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "1aa85192",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        165,
+        259
+      ]
+    ],
+    "Answers": [
+      "The object is no longer referenced from there."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "duplicate",
+        179,
+        0,
+        "New1",
+        "New2",
+        false,
+        3000,
+        0
+      ],
+      [
+        "duplicate",
+        113,
+        0,
+        "New3",
+        "New4",
+        true,
+        3000,
+        null
+      ]
+    ],
+    "Answers": [
+      "Enter a name.",
+      "",
+      ""
+    ],
+    "Hash": "aa55172e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        292,
+        "New1 ",
+        " New2",
+        6013,
+        true,
+        null,
+        15
+      ],
+      [
+        "add_event",
+        "New3"
+      ],
+      [
+        "duplicate",
+        91,
+        0,
+        "New4",
+        "New5",
+        false,
+        null,
+        null
+      ],
+      [
+        "duplicate",
+        112,
+        0,
+        "New6",
+        "New7",
+        true,
+        5001,
+        null
+      ],
+      [
+        "add_animation",
+        27,
+        40,
+        -1
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbManualSelectorGenerator, not an animation selector.",
+      "",
+      "",
+      "it's held by hkbLayer.m_generator (only states and selector lists are supported)",
+      ""
+    ],
+    "Hash": "1bf0b446",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        3,
+        254,
+        "Same",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "72275be9",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        14,
+        43,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "2187d1cb",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "add_event",
+        "New3"
+      ],
+      [
+        "new_action",
+        129,
+        "New4 ",
+        " New5",
+        6014,
+        false,
+        "New6 ",
+        21
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "a69b7b4a",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "unlink",
+        105,
+        106
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "409be087",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        176,
+        30,
+        -1
+      ],
+      [
+        "unlink",
+        289,
+        290
+      ],
+      [
+        "add_animation",
+        204,
+        30,
+        -1
+      ],
+      [
+        "add_transition",
+        3,
+        -1,
+        "New1",
+        5,
+        3
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "8b921960",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        43,
+        " Idle  ",
+        " New1",
+        6010,
+        true,
+        null,
+        16
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbBlenderGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        129,
+        "New1 ",
+        " New2",
+        6018,
+        true,
+        null,
+        17
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "878097e1",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        262,
+        -1,
+        null,
+        14,
+        5
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "10bc7362",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        292,
+        "New1 ",
+        " New2",
+        6004,
+        true,
+        null,
+        8
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbManualSelectorGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        226,
+        250
+      ],
+      [
+        "clone_state",
+        125,
+        209,
+        "Same",
+        false
+      ],
+      [
+        "add_transition",
+        14,
+        68,
+        " ",
+        17,
+        8
+      ],
+      [
+        "add_animation",
+        302,
+        30,
+        -1
+      ],
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "Enter a name.",
+      "",
+      ""
+    ],
+    "Hash": "fef7ccdc",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        125,
+        209,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "7de6442f",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        -1,
+        null,
+        3,
+        4
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_transition",
+        3,
+        254,
+        null,
+        5,
+        0
+      ],
+      [
+        "add_animation",
+        157,
+        30,
+        -1
+      ],
+      [
+        "add_event",
+        "New2"
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "b4981209",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        90,
+        0,
+        "New1",
+        "Move",
+        true,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "37641027",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        120,
+        "New1 ",
+        " New2",
+        6000,
+        true,
+        "AttackEnd ",
+        0
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbStateMachine, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        14,
+        68,
+        "New1",
+        true
+      ],
+      [
+        "add_animation",
+        224,
+        20,
+        -1
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "576e684f",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "unlink",
+        226,
+        243
+      ],
+      [
+        "duplicate",
+        275,
+        0,
+        "New2",
+        "Move",
+        false,
+        5000,
+        null
+      ],
+      [
+        "unlink",
+        277,
+        280
+      ],
+      [
+        "clone_state",
+        14,
+        68,
+        "Idle",
+        false
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "it's held by hkbGeneratorTransitionEffect.m_transitionGenerator (only states and selector lists are supported)",
+      "",
+      "The state machine already has a state called Idle."
+    ],
+    "Hash": "6ad3c80c",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        129,
+        " Idle  ",
+        " New1",
+        6003,
+        false,
+        "AttackEnd ",
+        5
+      ],
+      [
+        "add_event",
+        "New2"
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "d9f59309",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        14,
+        16,
+        "New1",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "43dab86c",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        112,
+        0,
+        113
+      ]
+    ],
+    "Answers": [
+      "This selector already has a clip for a000_002101."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        104,
+        105
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e676188d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        216,
+        219
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "f2049fdd",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        125,
+        159,
+        null,
+        21,
+        6
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "unlink",
+        321,
+        332
+      ],
+      [
+        "add_event",
+        "New2"
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "5a41ba6e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        275,
+        284,
+        "New1",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "8e3302e8",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        275,
+        284,
+        "Same",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "993a0d1b",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        120,
+        null,
+        3,
+        2
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "451eb15f",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        112,
+        0,
+        -1
+      ]
+    ],
+    "Answers": [
+      "This selector already has a clip for a000_002101."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        321,
+        330
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "d92427b4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        27,
+        0,
+        170
+      ]
+    ],
+    "Answers": [
+      "This selector already has a clip for a000_000000."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        3,
+        5,
+        "New1",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "1aa85192",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        68,
+        "New1 ",
+        " New2",
+        6008,
+        true,
+        "New3 ",
+        2
+      ],
+      [
+        "add_event",
+        "New4"
+      ],
+      [
+        "add_transition",
+        14,
+        43,
+        "New5",
+        17,
+        0
+      ],
+      [
+        "duplicate",
+        32,
+        0,
+        "New6",
+        "New7",
+        false,
+        3000,
+        null
+      ],
+      [
+        "duplicate",
+        104,
+        0,
+        "New8",
+        "New9",
+        true,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbLayerGenerator, not an animation selector.",
+      "",
+      "",
+      "",
+      "it's held by hkbLayer.m_generator (only states and selector lists are supported)"
+    ],
+    "Hash": "1d1fdedd",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        14,
+        -1,
+        null,
+        12,
+        1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "ae9a1fa3",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        275,
+        277,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "57d2441d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        43,
+        "New1 ",
+        " New2",
+        6000,
+        true,
+        "New3 ",
+        19
+      ],
+      [
+        "add_transition",
+        14,
+        -1,
+        "New4",
+        16,
+        0
+      ],
+      [
+        "duplicate",
+        217,
+        0,
+        "New5",
+        "New6",
+        true,
+        3000,
+        null
+      ],
+      [
+        "duplicate",
+        205,
+        0,
+        "New7",
+        "New8",
+        false,
+        5003,
+        null
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbBlenderGenerator, not an animation selector.",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "ee6c99a2",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        52,
+        53
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "0d5cdd85",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        157,
+        0,
+        "New1",
+        "New2",
+        true,
+        5003,
+        null
+      ],
+      [
+        "new_action",
+        129,
+        "New3 ",
+        " New4",
+        6000,
+        true,
+        null,
+        17
+      ],
+      [
+        "unlink",
+        85,
+        86
+      ],
+      [
+        "add_event",
+        " "
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      "Enter a name."
+    ],
+    "Hash": "83bdd114",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        298,
+        0,
+        "New1",
+        "New2",
+        false,
+        5002,
+        0
+      ],
+      [
+        "new_action",
+        120,
+        "New3 ",
+        " New4",
+        6010,
+        true,
+        null,
+        18
+      ],
+      [
+        "add_event",
+        "W_Idle"
+      ],
+      [
+        "add_event",
+        "New5"
+      ]
+    ],
+    "Answers": [
+      "",
+      "The state plays a hkbStateMachine, not an animation selector.",
+      "An event called W_Idle already exists.",
+      ""
+    ],
+    "Hash": "90f6ca85",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_transition",
+        14,
+        43,
+        "W_Move",
+        23,
+        2
+      ],
+      [
+        "add_event",
+        " "
+      ]
+    ],
+    "Answers": [
+      "",
+      "An event called W_Move already exists.",
+      "Enter a name."
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        104,
+        0,
+        "New1",
+        "",
+        true,
+        5005,
+        null
+      ],
+      [
+        "clone_state",
+        14,
+        16,
+        "New2",
+        true
+      ],
+      [
+        "duplicate",
+        280,
+        0,
+        "New3",
+        "Move",
+        false,
+        5005,
+        null
+      ]
+    ],
+    "Answers": [
+      "it's held by hkbLayer.m_generator (only states and selector lists are supported)",
+      "",
+      ""
+    ],
+    "Hash": "a65475fe",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        262,
+        264,
+        "Idle",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "b860d7a2",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        14,
+        68,
+        "New1",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "4a00b033",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        298,
+        0,
+        "New1",
+        "New2",
+        false,
+        null,
+        20
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "717ae7ee",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        275,
+        -1,
+        null,
+        8,
+        2
+      ],
+      [
+        "add_transition",
+        125,
+        129,
+        null,
+        10,
+        4
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "a7381b8d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        262,
+        264,
+        null,
+        12,
+        6
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "95dc97a7",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        178,
+        0,
+        "New1",
+        "New2",
+        false,
+        3000,
+        20
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "f1a481dd",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        141,
+        0,
+        "New1",
+        "New2",
+        false,
+        5000,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "a398067a",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        170,
+        0,
+        "New1",
+        "Move",
+        false,
+        5004,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "7662e8b6",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        275,
+        -1,
+        "New1",
+        21,
+        7
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e64f30c5",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        292,
+        " Idle  ",
+        " New1",
+        6002,
+        true,
+        null,
+        2
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbManualSelectorGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        16,
+        "New1 ",
+        " New2",
+        6000,
+        false,
+        null,
+        6
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "2b000f16",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        125,
+        223,
+        "",
+        true
+      ],
+      [
+        "duplicate",
+        217,
+        0,
+        "New1",
+        "",
+        true,
+        3000,
+        20
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "duplicate",
+        225,
+        0,
+        "New3",
+        "Move",
+        true,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      "Enter a name.",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "b2216721",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        176,
+        0,
+        "New1",
+        "",
+        false,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        158,
+        0,
+        "New1",
+        "New2",
+        true,
+        null,
+        0
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "0c8187a4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        43,
+        "New1 ",
+        " New2",
+        6016,
+        true,
+        null,
+        18
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbBlenderGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        171,
+        "New1 ",
+        " New2",
+        6014,
+        false,
+        null,
+        6
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "722bffd2",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_animation",
+        194,
+        40,
+        298
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "33b63fd7",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        14,
+        68,
+        "New1",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "4a00b033",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        277,
+        " Idle  ",
+        " New1",
+        6012,
+        true,
+        null,
+        17
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbClipGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        3,
+        5,
+        "New1",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "1aa85192",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        292,
+        "New1 ",
+        " New2",
+        6018,
+        true,
+        null,
+        12
+      ],
+      [
+        "add_animation",
+        204,
+        20,
+        137
+      ],
+      [
+        "add_transition",
+        3,
+        120,
+        " ",
+        11,
+        8
+      ],
+      [
+        "clone_state",
+        262,
+        264,
+        "New3",
+        false
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbManualSelectorGenerator, not an animation selector.",
+      "",
+      "Enter a name.",
+      ""
+    ],
+    "Hash": "2c52fb7d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        120,
+        " Idle  ",
+        " New1",
+        6010,
+        true,
+        "New2 ",
+        11
+      ],
+      [
+        "new_action",
+        16,
+        "New3 ",
+        " New4",
+        6013,
+        false,
+        null,
+        21
+      ],
+      [
+        "unlink",
+        162,
+        166
+      ],
+      [
+        "duplicate",
+        178,
+        0,
+        "New5",
+        "",
+        true,
+        5004,
+        null
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbStateMachine, not an animation selector.",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "0b4eae38",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        125,
+        159,
+        " ",
+        3,
+        1
+      ],
+      [
+        "duplicate",
+        194,
+        0,
+        "New1",
+        "New2",
+        true,
+        5002,
+        null
+      ],
+      [
+        "clone_state",
+        275,
+        284,
+        "New3",
+        false
+      ]
+    ],
+    "Answers": [
+      "Enter a name.",
+      "",
+      ""
+    ],
+    "Hash": "aaf79e7f",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        14,
+        16,
+        null,
+        13,
+        8
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "8e8ee2db",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        91,
+        0,
+        " ",
+        "New1",
+        true,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        43,
+        " Idle  ",
+        " New1",
+        6004,
+        true,
+        "New2 ",
+        5
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbBlenderGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        264,
+        "New1 ",
+        " New2",
+        6000,
+        false,
+        "New3 ",
+        3
+      ],
+      [
+        "add_animation",
+        136,
+        20,
+        -1
+      ],
+      [
+        "unlink",
+        321,
+        328
+      ]
+    ],
+    "Answers": [
+      "",
+      "This selector already has a clip for a020_003000.",
+      ""
+    ],
+    "Hash": "41e91f87",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        129,
+        "New1 ",
+        " New2",
+        6011,
+        true,
+        "New3 ",
+        4
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "3b926a85",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        112,
+        30,
+        205
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "fda4e08e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        75,
+        88
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "621f92c0",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        321,
+        355
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "45960f6c",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        14,
+        68,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "f09f0fea",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        64,
+        0,
+        "New1",
+        "New2",
+        false,
+        5007,
+        0
+      ]
+    ],
+    "Answers": [
+      "it's held by hkbBlenderGeneratorChild.m_generator (only states and selector lists are supported)"
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        112,
+        10,
+        -1
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_animation",
+        216,
+        30,
+        28
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      ""
+    ],
+    "Hash": "9d37259a",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        157,
+        30,
+        -1
+      ],
+      [
+        "clone_state",
+        275,
+        277,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "3866b94e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        27,
+        20,
+        -1
+      ]
+    ],
+    "Answers": [
+      "This selector already has a clip for a020_000000."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        262,
+        305,
+        "",
+        false
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "new_action",
+        159,
+        "New2 ",
+        " New3",
+        6012,
+        true,
+        "New4 ",
+        5
+      ],
+      [
+        "add_animation",
+        287,
+        0,
+        -1
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "This selector already has a clip for a000_060000."
+    ],
+    "Hash": "7908a554",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        287,
+        30,
+        95
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "new_action",
+        292,
+        "New2 ",
+        " New3",
+        6012,
+        false,
+        "AttackEnd ",
+        11
+      ],
+      [
+        "clone_state",
+        3,
+        120,
+        "Idle",
+        true
+      ],
+      [
+        "add_event",
+        " "
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "The state plays a hkbManualSelectorGenerator, not an animation selector.",
+      "",
+      "Enter a name."
+    ],
+    "Hash": "0551a0df",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        219,
+        0,
+        "New1",
+        "New2",
+        false,
+        3000,
+        null
+      ],
+      [
+        "duplicate",
+        32,
+        0,
+        "New3",
+        "New4",
+        true,
+        5009,
+        null
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "a9926e48",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        219,
+        0,
+        "New1",
+        "",
+        false,
+        3000,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "4ef1fcb4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_transition",
+        125,
+        129,
+        null,
+        7,
+        2
+      ],
+      [
+        "new_action",
+        292,
+        "New2 ",
+        " New3",
+        6001,
+        false,
+        "New4 ",
+        -1
+      ],
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      "Enter a name.",
+      "",
+      "",
+      "The state plays a hkbManualSelectorGenerator, not an animation selector.",
+      "An event called W_Idle already exists."
+    ],
+    "Hash": "299644d3",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        179,
+        0,
+        "New1",
+        "Move",
+        false,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "04d95167",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        284,
+        "New1 ",
+        " New2",
+        6000,
+        false,
+        "New3 ",
+        9
+      ],
+      [
+        "add_event",
+        "New4"
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbClipGenerator, not an animation selector.",
+      ""
+    ],
+    "Hash": "e60d22ee",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        68,
+        71
+      ],
+      [
+        "add_animation",
+        176,
+        0,
+        -1
+      ]
+    ],
+    "Answers": [
+      "",
+      "This selector already has a clip for a000_003003."
+    ],
+    "Hash": "5ecaa380",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        321,
+        348
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e13f56f8",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        292,
+        "New1 ",
+        " New2",
+        6016,
+        false,
+        null,
+        2
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbManualSelectorGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        14,
+        68,
+        "New1",
+        15,
+        2
+      ],
+      [
+        "add_animation",
+        112,
+        30,
+        280
+      ],
+      [
+        "add_animation",
+        216,
+        20,
+        219
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "This selector already has a clip for a020_003006."
+    ],
+    "Hash": "134040f3",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        194,
+        30,
+        285
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "54b8241b",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        14,
+        -1,
+        "New1",
+        1,
+        6
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "ed8db3ca",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        -1,
+        null,
+        19,
+        7
+      ],
+      [
+        "add_event",
+        " "
+      ]
+    ],
+    "Answers": [
+      "",
+      "Enter a name."
+    ],
+    "Hash": "098eee8e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        287,
+        20,
+        95
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "d97a9311",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "new_action",
+        43,
+        "New2 ",
+        " New3",
+        6002,
+        false,
+        "AttackEnd ",
+        13
+      ],
+      [
+        "add_event",
+        "New4"
+      ]
+    ],
+    "Answers": [
+      "",
+      "The state plays a hkbBlenderGenerator, not an animation selector.",
+      ""
+    ],
+    "Hash": "89254c32",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        321,
+        359
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "45960f6c",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        176,
+        0,
+        "New1",
+        "",
+        false,
+        5004,
+        40
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "add_transition",
+        3,
+        254,
+        null,
+        17,
+        9
+      ]
+    ],
+    "Answers": [
+      "Enter a name.",
+      "",
+      ""
+    ],
+    "Hash": "e9c7226f",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        16,
+        "New1 ",
+        " New2",
+        6015,
+        true,
+        "AttackEnd ",
+        9
+      ],
+      [
+        "duplicate",
+        205,
+        0,
+        " ",
+        "New3",
+        false,
+        null,
+        null
+      ],
+      [
+        "add_event",
+        "New4"
+      ]
+    ],
+    "Answers": [
+      "An event called AttackEnd already exists.",
+      "Enter a name.",
+      ""
+    ],
+    "Hash": "e60d22ee",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      "An event called W_Idle already exists."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        125,
+        223,
+        null,
+        7,
+        4
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "ee9e654d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        275,
+        277,
+        "Idle",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "4f0adc6e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        262,
+        264,
+        "New1",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "256fa70d",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        262,
+        292,
+        "Idle",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "5bcb63cc",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_animation",
+        136,
+        40,
+        -1
+      ],
+      [
+        "duplicate",
+        302,
+        0,
+        "New2",
+        "New3",
+        true,
+        3000,
+        null
+      ],
+      [
+        "add_event",
+        "New4"
+      ],
+      [
+        "new_action",
+        16,
+        "New5 ",
+        " New6",
+        6006,
+        true,
+        null,
+        0
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "ad041426",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        262,
+        305,
+        "Same",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "3d4ca484",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ],
+      [
+        "add_transition",
+        262,
+        264,
+        null,
+        6,
+        8
+      ],
+      [
+        "unlink",
+        274,
+        275
+      ],
+      [
+        "unlink",
+        16,
+        17
+      ]
+    ],
+    "Answers": [
+      "An event called W_Idle already exists.",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "56f42821",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        3,
+        254,
+        "New1",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "59b8d315",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        275,
+        284,
+        null,
+        7,
+        2
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "a5b7c3be",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        275,
+        277,
+        "Idle",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "4f0adc6e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        274,
+        366
+      ],
+      [
+        "clone_state",
+        14,
+        68,
+        "New1",
+        false
+      ],
+      [
+        "new_action",
+        152,
+        "New2 ",
+        " New3",
+        6000,
+        true,
+        "New4 ",
+        20
+      ],
+      [
+        "new_action",
+        159,
+        "New5 ",
+        " New6",
+        6002,
+        true,
+        "New7 ",
+        17
+      ],
+      [
+        "add_animation",
+        194,
+        30,
+        179
+      ]
+    ],
+    "Answers": [
+      "The object is no longer referenced from there.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "d32d29d6",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        3,
+        5,
+        "Same",
+        true
+      ],
+      [
+        "add_transition",
+        125,
+        159,
+        null,
+        20,
+        9
+      ],
+      [
+        "duplicate",
+        195,
+        0,
+        "New1",
+        "Move",
+        true,
+        5008,
+        null
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      ""
+    ],
+    "Hash": "ea5e58bc",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      "An event called W_Idle already exists."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        262,
+        264,
+        "Same",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "017a9136",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        287,
+        0,
+        "New1",
+        "Move",
+        false,
+        5009,
+        0
+      ],
+      [
+        "clone_state",
+        275,
+        284,
+        "New2",
+        true
+      ],
+      [
+        "add_transition",
+        14,
+        16,
+        null,
+        -1,
+        1
+      ],
+      [
+        "duplicate",
+        141,
+        0,
+        " ",
+        "New3",
+        false,
+        null,
+        null
+      ],
+      [
+        "clone_state",
+        14,
+        43,
+        "New4",
+        true
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "Pick an event, or enter a new one.",
+      "Enter a name.",
+      ""
+    ],
+    "Hash": "1cf6c687",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        112,
+        40,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "a8a82f33",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        90,
+        10,
+        205
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "24a844f9",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        209,
+        "New1 ",
+        " New2",
+        6015,
+        true,
+        null,
+        17
+      ],
+      [
+        "clone_state",
+        125,
+        129,
+        "New3",
+        false
+      ],
+      [
+        "add_animation",
+        216,
+        40,
+        298
+      ],
+      [
+        "duplicate",
+        287,
+        0,
+        "New4",
+        "New5",
+        false,
+        null,
+        null
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "23d2f561",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        125,
+        159,
+        null,
+        22,
+        0
+      ],
+      [
+        "add_event",
+        "New1"
+      ]
+    ],
+    "Answers": [
+      "Pick an event, or enter a new one.",
+      ""
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "unlink",
+        151,
+        95
+      ],
+      [
+        "new_action",
+        68,
+        " Idle  ",
+        " New2",
+        6002,
+        false,
+        "New3 ",
+        12
+      ]
+    ],
+    "Answers": [
+      "",
+      "The object is no longer referenced from there.",
+      "The state plays a hkbLayerGenerator, not an animation selector."
+    ],
+    "Hash": "e1c63e59",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        262,
+        305,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "9c3386a3",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "unlink",
+        115,
+        341
+      ],
+      [
+        "add_transition",
+        125,
+        183,
+        "New1",
+        21,
+        0
+      ],
+      [
+        "unlink",
+        142,
+        143
+      ]
+    ],
+    "Answers": [
+      "The object is no longer referenced from there.",
+      "",
+      ""
+    ],
+    "Hash": "a50e75dc",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        275,
+        277,
+        null,
+        21,
+        0
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "58a4168c",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      "An event called W_Idle already exists."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        205,
+        0,
+        "New1",
+        "New2",
+        true,
+        5006,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "fd2516be",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        14,
+        -1,
+        "W_Move",
+        5,
+        6
+      ]
+    ],
+    "Answers": [
+      "An event called W_Move already exists."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        277,
+        " Idle  ",
+        " New1",
+        6004,
+        true,
+        null,
+        11
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbClipGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        125,
+        152,
+        "New1",
+        false
+      ],
+      [
+        "unlink",
+        196,
+        197
+      ],
+      [
+        "add_animation",
+        287,
+        0,
+        -1
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "This selector already has a clip for a000_060000."
+    ],
+    "Hash": "3adea588",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_transition",
+        3,
+        5,
+        "New1",
+        17,
+        9
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "7912d4b9",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        88,
+        0,
+        "New1",
+        "New2",
+        true,
+        5008,
+        40
+      ],
+      [
+        "duplicate",
+        179,
+        0,
+        "New3",
+        "",
+        false,
+        null,
+        null
+      ],
+      [
+        "add_transition",
+        262,
+        292,
+        "New4",
+        4,
+        1
+      ],
+      [
+        "add_event",
+        "New5"
+      ],
+      [
+        "add_animation",
+        216,
+        40,
+        225
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "092126f4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        204,
+        10,
+        145
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_event",
+        "New2"
+      ],
+      [
+        "add_animation",
+        176,
+        30,
+        -1
+      ]
+    ],
+    "Answers": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "2892123f",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        95,
+        0,
+        "New1",
+        "New2",
+        true,
+        5001,
+        40
+      ],
+      [
+        "duplicate",
+        137,
+        0,
+        "New3",
+        "Move",
+        false,
+        5002,
+        null
+      ]
+    ],
+    "Answers": [
+      "",
+      ""
+    ],
+    "Hash": "6917736e",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        157,
+        30,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "fcd251ca",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        275,
+        284,
+        "New1",
+        false
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "8e3302e8",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        90,
+        10,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "e5972f38",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        43,
+        "New1 ",
+        " New2",
+        6006,
+        true,
+        "New3 ",
+        11
+      ]
+    ],
+    "Answers": [
+      "The state plays a hkbBlenderGenerator, not an animation selector."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        157,
+        10,
+        -1
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "a55881e2",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        262,
+        264,
+        "Idle",
+        true
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "b860d7a2",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        129,
+        "New1 ",
+        " New2",
+        6002,
+        true,
+        null,
+        0
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "3fae1e8b",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_animation",
+        204,
+        10,
+        -1
+      ],
+      [
+        "duplicate",
+        141,
+        0,
+        " ",
+        "Move",
+        false,
+        3000,
+        null
+      ],
+      [
+        "unlink",
+        125,
+        226
+      ],
+      [
+        "new_action",
+        277,
+        " Idle  ",
+        " New1",
+        6004,
+        true,
+        "New2 ",
+        3
+      ]
+    ],
+    "Answers": [
+      "",
+      "Enter a name.",
+      "",
+      "The state plays a hkbClipGenerator, not an animation selector."
+    ],
+    "Hash": "0816420f",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        298,
+        0,
+        "New1",
+        "New2",
+        false,
+        5007,
+        null
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "717ae7ee",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "duplicate",
+        36,
+        0,
+        "New1",
+        "New2",
+        true,
+        5007,
+        null
+      ],
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "new_action",
+        292,
+        "New3 ",
+        " New4",
+        6017,
+        true,
+        null,
+        4
+      ],
+      [
+        "add_event",
+        "W_Idle"
+      ]
+    ],
+    "Answers": [
+      "",
+      "Enter a name.",
+      "The state plays a hkbManualSelectorGenerator, not an animation selector.",
+      "An event called W_Idle already exists."
+    ],
+    "Hash": "5b8e9cd4",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "clone_state",
+        262,
+        305,
+        "",
+        false
+      ]
+    ],
+    "Answers": [
+      "Enter a name."
+    ],
+    "Hash": null,
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "add_event",
+        " "
+      ],
+      [
+        "add_event",
+        "New1"
+      ],
+      [
+        "add_transition",
+        125,
+        196,
+        null,
+        20,
+        2
+      ],
+      [
+        "duplicate",
+        288,
+        0,
+        "New2",
+        "Move",
+        false,
+        5009,
+        null
+      ]
+    ],
+    "Answers": [
+      "Enter a name.",
+      "Enter a name.",
+      "",
+      "",
+      ""
+    ],
+    "Hash": "88afc261",
+    "Character": []
+  },
+  {
+    "Steps": [
+      [
+        "new_action",
+        129,
+        "New1 ",
+        " New2",
+        6017,
+        true,
+        null,
+        19
+      ]
+    ],
+    "Answers": [
+      ""
+    ],
+    "Hash": "0dd8c29d",
+    "Character": []
+  }
+]
