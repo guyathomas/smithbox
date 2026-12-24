@@ -231,7 +231,7 @@ the Rendering tool's settings.
 | 8 sets | raise `max_bind_groups`; or merge 5 into 2, and 6 and 7 into 1 |
 | 5 colour targets | about 40 bytes per sample, over the default 32: raise the limit; `RG11B10UFLOAT_RENDERABLE` |
 | multi-draw indirect with FirstInstance | `INDIRECT_FIRST_INSTANCE`; multi-draw where native, else a loop |
-| geometry shaders (wireframe only) | none: `SHADER_BARYCENTRICS` (Vulkan extension, DX12, Metal), else expand without indices for wireframe |
+| geometry shaders (wireframe only) | none: `SHADER_BARYCENTRICS` (Vulkan extension, DX12, Metal), else expand without indices for wireframe ([renderer-shaders-basic](formats/renderer-shaders-basic.md)) |
 | 64-bit picking id, atomics in fragments | one u32, drawn once more into a small target around the cursor; group 6 is then free and holds the bones ([renderer-scene-pipeline](formats/renderer-scene-pipeline.md)) |
 | spec constants | WGSL `override`; naga resolves them when the pipeline is made |
 | `#include`, macros | a small preprocessor over WGSL modules; keep names and constants of the GLSL |

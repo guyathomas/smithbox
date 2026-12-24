@@ -1,5 +1,6 @@
 //! The 3D view. It draws into textures and knows nothing of windows, so it also runs where there is no screen.
 
+pub mod basic_shaders;
 pub mod gpu_core;
 pub mod presenter;
 pub mod resources;
