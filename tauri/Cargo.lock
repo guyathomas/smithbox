@@ -4312,6 +4312,7 @@ dependencies = [
 name = "sb-fxmodel"
 version = "3.0.0"
 dependencies = [
+ "flate2",
  "indexmap",
  "sb-fx",
  "sb-io",

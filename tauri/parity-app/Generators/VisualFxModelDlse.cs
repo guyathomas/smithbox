@@ -579,7 +579,7 @@ internal static class DlseMake
         return list;
     }
 
-    private static Evaluatable Evaluator(Rng rng, int depth)
+    public static Evaluatable Evaluator(Rng rng, int depth)
     {
         T Two<T>() where T : EvaluatableBinary, new() => new() { Left = Evaluator(rng, depth + 1), Right = Evaluator(rng, depth + 1) };
         return rng.Below(depth > 5 ? 9 : 18) switch

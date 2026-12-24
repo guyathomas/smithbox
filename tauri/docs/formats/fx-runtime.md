@@ -1,6 +1,6 @@
 # Port: visual-fx-runtime, part 1
 
-What the agent that wrote it reported. The builder that makes definitions of the older formats (DES, DS1, DS2 and BB) comes later.
+What the agent that wrote it reported. The builder that makes definitions of the older formats (DES, DS1, DS2 and BB) came later: [visual-fx-runtime-2.md](../packages/visual-fx-runtime-2.md).
 
 ## Crate
 
@@ -19,7 +19,7 @@ sb-fxmodel (module fx_runtime, and the private module numerics)
 
 ## Not ported
 
-- **Item:** FfxEffectDefBuilder.cs **Reason:** Another agent does it next. The types hold all that it makes, and three effects made by hand as it makes them are compared with C#.
+- **Item:** FfxEffectDefBuilder.cs **Reason:** It is part 2. The types hold all that it makes, and three effects made by hand as it makes them are compared with C#.
 - **Item:** `FxPreviewRuntime` and the renderers **Reason:** They belong to the viewport. What they read of an effect is public.
 - **Item:** `EmissionTime` of an emitted node **Reason:** Nothing reads it.
 - **Item:** The schema's view and the action that a definition kept **Reason:** Definitions have the `ItemId` of the action, and the values that the renderers read from it.
@@ -97,6 +97,5 @@ The fixtures are 0.95 MB of the crate's 2 MB.
 
 - No real game files were available. All effects were made up with the C# library.
 - Whether it looks as in the games, or as in the C# app, as nothing was drawn.
-- The condition trees and definitions of the older formats, until their builder is there.
 - Long runs: they were compared for less than 5 seconds. Rounding can grow in longer ones, for example with turbulence.
 - Only built and tested on Linux x64, not for WASM. The module uses no clock, no threads and no global state.

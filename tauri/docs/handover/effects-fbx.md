@@ -9,6 +9,7 @@ For whoever goes on with the packages `visual-fx-*`. It needs no knowledge of th
 | visual-fbx: reading and writing FBX files | `crates/sb-fbx` | 19, merged | `docs/formats/fbx.md`, `fbx-check.md` |
 | visual-fx-model: one model over the effects of all eleven games | `crates/sb-fxmodel`, `src/fx_model` | 71 | `fx-model.md`, `fx-model-check.md`, `fx-model-older-check.md` |
 | visual-fx-runtime, part 1: the simulation, for DS3, Sekiro, Elden Ring, AC6, Nightreign | `crates/sb-fxmodel`, `src/fx_runtime` | 71 | `fx-runtime.md`, `fx-runtime-check.md` |
+| visual-fx-runtime, part 2: the definitions for the older games | `crates/sb-fxmodel`, `src/fx_runtime/from_older` | 102 | `../packages/visual-fx-runtime-2.md` |
 | visual-fx-core: the FX Editor's list of effects, loading and saving | `crates/ed-fx`, `src/core` | 71 | `fx-core.md`, `fx-core-check.md` |
 | visual-fx-edits: edits with undo, what uses an effect, notes, templates, favorites and the project check | `crates/ed-fx`, `src/edits` | 101 | `../packages/visual-fx-edits.md` |
 
@@ -19,19 +20,7 @@ check is right. There is no window for any of it yet. Nothing is unfinished on a
 
 ### 1. visual-fx-runtime, part 2: the effects of the older games
 
-Not started. Without it, the preview can't play effects of Demon's Souls, Dark Souls 1 and 2 and Bloodborne.
-
-- C#: `src/Smithbox.Program/Editors/FX Editor/Runtime/FfxEffectDefBuilder.cs` (1,040 lines) makes the definitions that part 1 already
-  plays. Its first comment says which action becomes what and which choices are guesses: keep both. `Viewport/FxPreviewRuntime.cs`
-  shows the call.
-- One entry for the viewport, for example `FxEffectDef::from_effect(&FxEffect, ..)`: effects of the newer games go to `from_fxr`, the
-  others to the new builder. Its `ItemId`s are those of the model, so that hidden and highlighted nodes work.
-- The types are ready: `FxStateLogic::Exits` and `UntilChildrenEnd`, `FxProxyTarget::Inline`, `FxConfigDef::emission_time`,
-  `FxEffectDef::unmapped`, `FxModelKind::Older`. "Api" in `fx-runtime.md` says what each is for.
-- Watch: called effects, files with several roots, loops over shared nodes (C# has `seen` sets and depth limits), curves with one key,
-  units, floats stored as the bits of an int.
-- Compare the definitions with C#'s for the fixtures of `sb-fx` and for made-up effects that reach each branch, then the simulation,
-  as `tests/fx_runtime*` do.
+Done: [packages/visual-fx-runtime-2.md](../packages/visual-fx-runtime-2.md). The viewport calls `FxEffectDef::from_effect` for effects of all games.
 
 ### 2. visual-fx-edits
 

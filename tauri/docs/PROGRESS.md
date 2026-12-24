@@ -66,7 +66,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72 | | [Lua](handover/lua.md) |
 | Sound | script-sound-formats #11, script-sound-backend #38 | | [sound](handover/sound.md) |
 | Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |
-| Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71, visual-fx-edits | visual-fx-runtime: its first part is in #71, the builder for the older games is missing | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
+| Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71, visual-fx-edits #101, visual-fx-runtime #71 and #102 | | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
 | Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70, havok-anim-clip #93, visual-texture-core #94, havok-anim-session #95 | | [animation and textures](handover/animation-textures.md) |
 | Havok files | havok-doc-model #69, havok-bank and havok-bhv-backend #73, havok-behavior-core and havok-behavior-ops #80 | | [Havok files](handover/havok-files.md) |
 
