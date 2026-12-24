@@ -10,7 +10,7 @@ use sb_viewport::{filters_overlap, DisplayGroups, DrawGroups, Frustum};
 use super::draw_list::Queue;
 use super::render_key::RenderKey;
 use super::scene::Traits;
-use super::{DrawList, DrawOrder, RenderScene, RenderSet, SelectableId};
+use super::{DrawList, DrawOrder, RenderScene, RenderSet, Renderable, SelectableId};
 
 /// A picture of a scene. Settings are given here, so that a scene has none of its own.
 #[derive(Debug, Clone, Copy)]
@@ -47,11 +47,11 @@ impl RenderScene {
         let set = self.set(set);
         queue_view(&set.traits, self.shown(self.filter), view, list.clear());
         list.build(&set.entries, |entry| {
-            let pipelines = &entry.renderable.pipelines;
-            match view.look {
-                Look::Shaded => Some(&pipelines.main),
-                Look::Wireframe => entry.wireframe.as_ref().or(Some(&pipelines.main)),
-                Look::Picking => pipelines.picking.as_ref(),
+            let Renderable { mesh, wireframe_mesh, pipelines, .. } = &entry.renderable;
+            match (view.look, &entry.wireframe) {
+                (Look::Wireframe, Some(pipeline)) => Some((pipeline, wireframe_mesh.as_ref().unwrap_or(mesh))),
+                (Look::Shaded | Look::Wireframe, _) => Some((&pipelines.main, mesh)),
+                (Look::Picking, _) => Some((pipelines.picking.as_ref()?, mesh)),
             }
         });
     }
@@ -64,7 +64,9 @@ impl RenderScene {
         let mut queues: Vec<&mut Queue> = lists.iter_mut().map(DrawList::clear).collect();
         queue_shadow_casters(&set.traits, self.shown(self.filter), frustums, culling, &mut queues);
         for list in lists {
-            list.build(&set.entries, |entry| entry.renderable.pipelines.shadow.as_ref());
+            list.build(&set.entries, |entry| {
+                Some((entry.renderable.pipelines.shadow.as_ref()?, &entry.renderable.mesh))
+            });
         }
     }
 
@@ -83,7 +85,7 @@ impl RenderScene {
             selects.is_some_and(|selects| excluded.contains(&selects))
         };
         queue_depth_casters(&set.traits, self.shown(filter), frustum, is_excluded, list.clear());
-        list.build(&set.entries, |entry| entry.renderable.pipelines.depth.as_ref());
+        list.build(&set.entries, |entry| Some((entry.renderable.pipelines.depth.as_ref()?, &entry.renderable.mesh)));
     }
 
     /// Another number when something that casts a shadow was added, removed, shown, hidden or moved. A map of them that is

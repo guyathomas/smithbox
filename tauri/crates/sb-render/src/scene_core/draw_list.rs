@@ -131,11 +131,11 @@ impl DrawList {
     }
 
     /// Gathers what is in the queue in batches. What has no pipeline is left out.
-    pub(super) fn build(&mut self, entries: &[Option<Entry>], pipeline: impl Fn(&Entry) -> Option<&RenderPipeline>) {
+    pub(super) fn build(&mut self, entries: &[Option<Entry>], pick: impl Fn(&Entry) -> Option<Draw<'_>>) {
         let draw = |slot: u32| {
             let entry = entries[slot as usize].as_ref()?;
-            let mesh = &entry.renderable.mesh;
-            Some(((pipeline(entry)?, mesh), mesh.arguments))
+            let (pipeline, mesh) = pick(entry)?;
+            Some(((pipeline, mesh), mesh.arguments))
         };
         self.batches.fill(&mut self.queue.draws, draw, are_alike, State::new);
         self.is_uploaded = self.batches.batches.iter().any(|batch| batch.draws.len() > MAX_DIRECT) && self.upload();
@@ -169,7 +169,7 @@ pub(super) struct Queue {
 }
 
 /// A mesh and what it is drawn with
-type Draw<'a> = (&'a RenderPipeline, &'a MeshDraw);
+pub(super) type Draw<'a> = (&'a RenderPipeline, &'a MeshDraw);
 
 /// Whether nothing has to be set between two draws
 fn are_alike(a: Draw, b: Draw) -> bool {

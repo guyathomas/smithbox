@@ -210,7 +210,7 @@ pub struct FlverMaterial {
     mask_blend_intensity: Option<f32>,
     /// It has the entries of blended layers only for the tiling of its mask
     has_mask_entries: bool,
-    uses_lightmap: bool,
+    pub(crate) uses_lightmap: bool,
     places: BTreeMap<MaterialTexture, Bound>,
 }
 
