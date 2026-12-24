@@ -11,10 +11,10 @@ crate `tauri/crates/ed-havok`. There are no commands and no pages yet, so the pr
 | havok-doc-model | `doc_model` | done, two second readers, pull request 69. Its undo was rewritten in pull request 73 |
 | havok-bhv-backend | `bhv_backend` | done, two second readers, all findings fixed |
 | havok-bank | `bank` | done, two second readers, findings fixed but for those under "Open" |
-| havok-behavior-core | `behavior_core` | written and compared with C#; see "Checks" |
-| havok-behavior-ops | `behavior_ops` | written and compared with C#; see "Checks" |
+| havok-behavior-core | `behavior_core` | done and compared with C#, read by others; see "Checks" |
+| havok-behavior-ops | `behavior_ops` | done and compared with C#, read by others; see "Checks" |
 
-The first three are merged. havok-behavior-core and havok-behavior-ops are on the branch `claude/unfinished-havok-behavior`, without a pull request.
+All five are in main.
 
 The next packages are those with a page: havok-editor-ui, then havok-properties-ui, havok-behavior-views-ui, havok-behavior-actions-ui and havok-behavior-tools,
 and beside them havok-bhv-ui (`docs/packages.tsv`, `docs/map-havok.md`, `docs/map-havok-2.md`). havok-editor-ui is the next step: without it nobody can try any of
@@ -62,7 +62,6 @@ this with real files.
 
 - Two files of a binder can get one name when a deletion is undone after another view gave the name away. Only the first is in the list then.
 - `Draft` takes quadratic time for thousands of changes to one list in one step: 6000 replaced and 3000 removed elements take about one second.
-OPEN_FINDINGS
 
 ## Traps
 
@@ -76,8 +75,9 @@ OPEN_FINDINGS
 
 ## Checks
 
-The merged packages were each read by two agents that hadn't written them. On the branch, a second reader has gone through the first parts of
-havok-behavior-core, and its findings are the last commit there. No record says that the rest was read.
+The first three packages were each read by two agents that hadn't written them. havok-behavior-core and havok-behavior-ops were read by a second one, in
+parts: comparison, scan, bookmarks and templates first, all operations and the rest of the core later, side by side with the C#. The last reading found nothing
+to change.
 
 ## To verify by the maintainer
 
