@@ -4430,6 +4430,7 @@ dependencies = [
  "sb-core",
  "sb-io",
  "sb-project",
+ "sb-resources",
  "sb-settings",
  "sb-viewport",
  "serde",

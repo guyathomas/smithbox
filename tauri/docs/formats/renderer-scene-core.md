@@ -19,7 +19,7 @@ A frame: `ChangeQueue::run`, fill the lists (each once), `SceneResources::update
 ## Decided
 
 - What a click finds is one u32: the set in the 2 highest bits, then the slot. `InstanceData` has room for one. `picked` compares the
-  age of the slot, so a slot that was given out again selects nothing. Clear the picking target to `u32::MAX`, because 0 is a
+  age of the slot, so a slot that was given out again selects nothing. The picking target is cleared to `u32::MAX`, because 0 is a
   renderable.
 - A list has its own copies of pipelines and buffers, so what happens to the scene later doesn't change it.
 - `SceneResources::update` submits its copies itself, under a lock. In the encoder of a frame another viewport could submit first.
@@ -64,7 +64,7 @@ Left out: frames in flight, fences, command lists, delayed disposal, the transfe
 
 ## For the packages that build on it
 
-- The caller sets groups 0 (the view) and 6 (what is picked). Call `record` once in a pass, and leave out passes of empty parts.
+- The caller sets group 0 (the view). Call `record` once in a pass, and leave out passes of empty parts.
 - Copy the depth after `Part::Opaque` even if `Part::Transparent` is empty, since the fog reads it. Copy the colour only if
   `Part::ScreenEffects` isn't empty.
 - While `Ran::is_loading`, keep the last picture.

@@ -262,8 +262,7 @@ fn the_card_is_asked_for_what_the_scene_pass_needs() {
         @group(5) @binding(0) var linearSampler: sampler;
         @group(5) @binding(1) var anisoLinearSampler: sampler;
         @group(5) @binding(2) var pointClampSampler: sampler;
-        @group(6) @binding(0) var<storage, read_write> picking: array<u32>;
-        @group(7) @binding(0) var<storage, read> bones: array<vec4<f32>>;
+        @group(6) @binding(0) var<storage, read> bones: array<vec4<f32>>;
         @vertex fn vs_main(@builtin(vertex_index) index: u32) -> Varyings {{
             var out: Varyings;
             out.position = scene + instances[index] + bones[index];
@@ -275,7 +274,6 @@ fn the_card_is_asked_for_what_the_scene_pass_needs() {
                 + textureSampleLevel(cubes[index], anisoLinearSampler, in.v0.xyz, 0.0)
                 + textureSampleLevel(volumes[index], linearSampler, in.v0.xyz, 0.0)
                 + lighting[index] + materials[index]{sum};
-            picking[0] = 1u;
             return Targets(color, color, color, color, color);
         }}"
     );
@@ -283,16 +281,11 @@ fn the_card_is_asked_for_what_the_scene_pass_needs() {
     let pipelines = pipelines(&gpu, files);
     let buffer = |binding, ty| wgpu::BindGroupLayoutEntry {
         binding,
-        // Bindings that a shader writes to can't be seen from vertex shaders
-        visibility: match ty {
-            wgpu::BufferBindingType::Storage { read_only: false } => ShaderStages::FRAGMENT,
-            _ => ShaderStages::VERTEX_FRAGMENT,
-        },
+        visibility: ShaderStages::VERTEX_FRAGMENT,
         ty: wgpu::BindingType::Buffer { ty, has_dynamic_offset: false, min_binding_size: None },
         count: None,
     };
     let read = wgpu::BufferBindingType::Storage { read_only: true };
-    let write = wgpu::BufferBindingType::Storage { read_only: false };
     let layouts = vec![
         pipelines.layout("scene", &[buffer(0, wgpu::BufferBindingType::Uniform), buffer(1, read)]),
         pipelines.layout("instances", &[buffer(0, read)]),
@@ -303,7 +296,6 @@ fn the_card_is_asked_for_what_the_scene_pass_needs() {
         ),
         pipelines.layout("materials", &[buffer(0, read)]),
         Samplers::new(&gpu).layout,
-        pipelines.layout("picking", &[buffer(0, write)]),
         pipelines.layout("bones", &[buffer(0, read)]),
     ];
     let mut desc = RenderPipelineDesc::new(ShaderKey::new("ScenePass"), layouts, TextureFormat::Rgba16Float);

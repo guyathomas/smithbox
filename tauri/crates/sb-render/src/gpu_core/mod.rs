@@ -34,6 +34,8 @@ pub use pipelines::{Constants, PipelineError, PipelineState, Pipelines, RenderPi
 pub use preprocess::{ShaderFile, ShaderFiles};
 pub use readback::{read_buffer, read_texture, Image, ReadError};
 pub use samplers::Samplers;
+#[cfg(test)]
+pub(crate) use shaders::layouts_of;
 pub use shaders::{check_shader, Shader, ShaderError, ShaderKey, Shaders};
 
 /// The shader files of this package, for [`Shaders::new`]
