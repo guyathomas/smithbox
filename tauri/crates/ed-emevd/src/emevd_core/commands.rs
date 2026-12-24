@@ -650,7 +650,7 @@ fn calls(project: &Project, args: OfEvent) -> Result<usize> {
 }
 
 /// Null when there is nothing to do.
-fn run(
+pub(crate) fn run(
     project: &mut Project,
     view: u32,
     edit: impl FnOnce(&Project) -> Result<Option<EditEvents>>,

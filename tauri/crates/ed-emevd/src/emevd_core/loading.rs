@@ -21,6 +21,7 @@ use sb_settings::{Assets, Settings};
 use super::data::{EmevdData, EventFile, GameCopy, InRegulation, Source};
 use super::reading::{ids_for, in_parallel, open, options_of, Job};
 use super::{saving, text_of, words};
+use crate::ui::EmevdViews;
 
 /// The editor's id, also for the keys of its documents.
 pub(super) const EDITOR: &str = "emevd";
@@ -89,6 +90,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
             }
         }
         project.parts.insert(data);
+        project.parts.insert(EmevdViews::default());
         Ok(())
     })?;
     cx.progress(4, 4)
@@ -104,6 +106,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
         project.close_doc(doc)?;
     }
     project.parts.remove::<EmevdData>();
+    project.parts.remove::<EmevdViews>();
     Ok(())
 }
 
@@ -291,5 +294,14 @@ impl Editor for EmevdEditor {
         }
     }
 
-    // `reveal` and `navigate` come with the views, in `script-emevd-ui`.
+    fn reveal(&self, project: &mut Project, view: u32, objects: &[u32]) {
+        // The view can have been closed meanwhile
+        if let Err(error) = EmevdViews::show(project, view, objects) {
+            tracing::debug!("An event isn't shown: {error}");
+        }
+    }
+
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        EmevdViews::navigate(project, command)
+    }
 }

@@ -50,7 +50,7 @@ Commands: queries `emevd/files`, `file`, `event`, `catalog`, `lines/copy`, `even
 `emevd/read`, `comment/set`, `alias/set`.
 
 Links: no `Link` of `sb_core::reference_helpers` leads to event scripts, so there is no `Resolver`. `UsedBy` answers which lines have a param
-row, also through an Initialize Event. The commands of its answers are for script-emevd-ui: `emevd/select/<file>[/<event ID>[/<line>]]`.
+row, also through an Initialize Event. The commands of its answers lead to the page: `emevd/select/<file>[/<event ID>[/<line>]]`.
 
 Speed (release, 4 cores, 400 made-up files with 100 events of 60 lines, `common_func` with 2000): load 25 ms, read all files 100 ms, who uses a
 param row 240 ms, an event for a page 0.8 ms, a change below 0.5 ms. Without Kraken.

@@ -21,6 +21,7 @@ sb-io.workspace = true
 sb-maps.workspace = true
 sb-scripts.workspace = true
 ed-project.workspace = true
+ed-param.workspace = true
 ed-text.workspace = true
 chrono.workspace = true
 indexmap.workspace = true

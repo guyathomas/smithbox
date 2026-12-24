@@ -25,6 +25,7 @@ export {
 } from './define'
 export { default as EditorHost } from './EditorHost.svelte'
 export { report } from './report'
+export { settingsOf } from './settings.svelte'
 export { default as Shell } from './Shell.svelte'
 export {
   activateEditor,

@@ -4,24 +4,27 @@
   import { onMount, tick } from 'svelte'
   import { ApiError, useProject } from '$lib/api'
   import { Popup, Rows, SearchField, t, tooltip, type Anchor } from '$lib/kit'
-  import type { Link, PickChoice } from '../../bindings/sb-core/reference_helpers'
+  import type { Choices, Link, PickChoice } from '../../bindings/sb-core/reference_helpers'
 
   interface Props {
-    link: Link
+    /** What the values are for. Or `read`. */
+    link?: Link
+    /** Asks for values that no link names. Their search has no toggle. */
+    read?: (search: string, first: number, count: number) => Promise<Choices>
     label: string
     anchor: HTMLElement | Anchor
     onpick: (value: string) => void
     onclose: () => void
   }
 
-  let { link, label, anchor, onpick, onclose }: Props = $props()
+  let { link, read: readChoices, label, anchor, onpick, onclose }: Props = $props()
 
   /** So many are asked for at a time: some games have more than 5000 event flags with a name. */
   const PART = 200
 
   const api = useProject()
   const id = $props.id()
-  const isRows = $derived(link.kind === 'Param')
+  const isRows = $derived(!link || link.kind === 'Param')
 
   let open = $state(true)
   let search = $state('')
@@ -40,7 +43,9 @@
   let running: Promise<void> | undefined
 
   const read = (search: string, exact: boolean, part: number) =>
-    api.call('references/choices', { link, search, exact, first: part * PART, count: PART })
+    link
+      ? api.call('references/choices', { link, search, exact, first: part * PART, count: PART })
+      : readChoices!(search, part * PART, PART)
 
   function ask(text: string, isExact: boolean): Promise<void> {
     const mine: Promise<void> = read(text, isExact, 0)
