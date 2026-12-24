@@ -1,5 +1,5 @@
 use super::face_set::RawFaceSet;
-use super::vertex_buffer::RawBuffer;
+use super::vertex_buffer::BufferEntry;
 use super::{FaceSet, Header, VertexBuffer};
 use crate::flver::{BufferLayout, FlverMesh, LayoutSemantic, LayoutType, Vertex};
 use crate::util::{assert_zeros, count, len32};
@@ -59,9 +59,10 @@ impl Default for BoundingBoxes {
 }
 
 /// Which of the model's face sets and vertex buffers a mesh has.
-pub(super) struct MeshIndices {
-    face_sets: Vec<i32>,
-    vertex_buffers: Vec<i32>,
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MeshIndices {
+    pub face_sets: Vec<i32>,
+    pub vertex_buffers: Vec<i32>,
 }
 
 impl Mesh {
@@ -107,9 +108,8 @@ impl Mesh {
         br: &mut Reader,
         indices: &MeshIndices,
         face_sets: &[RawFaceSet],
-        vertex_buffers: &[RawBuffer],
+        vertex_buffers: &[BufferEntry],
         layouts: &mut Vec<BufferLayout>,
-        data_offset: i32,
         header: &Header,
     ) -> Result<()> {
         fn take<'a, T>(list: &'a [T], indices: &[i32], what: &str) -> Result<Vec<&'a T>> {
@@ -122,7 +122,7 @@ impl Mesh {
         }
         let face_sets = take(face_sets, &indices.face_sets, "Face set")?;
         self.face_sets = face_sets.iter().map(|f| f.face_set.clone()).collect();
-        let mut buffers: Vec<RawBuffer> =
+        let mut buffers: Vec<BufferEntry> =
             take(vertex_buffers, &indices.vertex_buffers, "Vertex buffer")?.into_iter().cloned().collect();
 
         // Make sure no semantics repeat that aren't known to
@@ -150,7 +150,7 @@ impl Mesh {
         let edge_index_groups =
             face_sets.first().map_or(Some(no_groups.as_slice()), |f| f.edge_index_groups.as_deref());
         for buffer in &buffers {
-            buffer.check_vertex_count(br, layouts, vertex_count, edge_index_groups, data_offset)?;
+            buffer.check_vertex_count(br, layouts, vertex_count, edge_index_groups)?;
         }
         self.vertices = vec![Vertex::default(); count(vertex_count)?];
 
@@ -160,7 +160,6 @@ impl Mesh {
                 layouts,
                 &mut self.vertices,
                 edge_index_groups,
-                data_offset,
                 header.version,
                 has_plain_positions,
             )?;

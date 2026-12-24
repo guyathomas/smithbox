@@ -16,6 +16,7 @@ sb-project.workspace = true
 sb-resources = { path = "../sb-resources" }
 sb-settings.workspace = true
 sb-viewport = { path = "../sb-viewport" }
+half = "2.7"
 parking_lot.workspace = true
 pollster = "1"
 serde.workspace = true

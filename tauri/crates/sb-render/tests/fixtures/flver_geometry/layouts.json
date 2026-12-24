@@ -1,0 +1,116 @@
+{
+  "LayoutMinimal": {
+    "Size": 24,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R16G16Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Uint"
+    ]
+  },
+  "LayoutSky": {
+    "Size": 16,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R8G8B8A8Sint"
+    ]
+  },
+  "LayoutStandard": {
+    "Size": 32,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R16G16Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Uint"
+    ]
+  },
+  "LayoutUV2": {
+    "Size": 36,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R16G16Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Uint",
+      "R16G16Sint"
+    ]
+  },
+  "LayoutUV3": {
+    "Size": 40,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R16G16Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Uint",
+      "R16G16Sint",
+      "R16G16Sint"
+    ]
+  },
+  "LayoutUV4": {
+    "Size": 44,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R16G16Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Uint",
+      "R16G16Sint",
+      "R16G16Sint",
+      "R16G16Sint"
+    ]
+  },
+  "LayoutDeform": {
+    "Size": 52,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R16G16Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Uint",
+      "R16G16Sint",
+      "R8G8B8A8Unorm",
+      "R8G8B8A8Unorm",
+      "R16G16B16A16Sfloat"
+    ]
+  },
+  "LayoutCollision": {
+    "Size": 24,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Uint",
+      "R8G8B8A8Uint"
+    ]
+  },
+  "LayoutNavmesh": {
+    "Size": 24,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R8G8B8A8Sint",
+      "R8G8B8A8Uint",
+      "R8G8B8A8Uint"
+    ]
+  },
+  "LayoutPositionColorNormal": {
+    "Size": 28,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R8G8B8A8Uint",
+      "R32G32B32Sfloat"
+    ]
+  },
+  "LayoutPositionColor": {
+    "Size": 16,
+    "Elements": [
+      "R32G32B32Sfloat",
+      "R8G8B8A8Uint"
+    ]
+  }
+}
