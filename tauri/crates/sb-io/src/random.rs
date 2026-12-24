@@ -1,3 +1,5 @@
+//! Random numbers that a seed gives in .NET too.
+
 /// The random numbers of .NET's `new Random(seed)`: the subtractive generator of Knuth, with the constants that .NET
 /// keeps for programs that rely on what a seed gives.
 #[derive(Debug, Clone)]
@@ -51,10 +53,20 @@ impl Random {
         value
     }
 
+    /// `NextDouble`: from 0 up to 1, which is left out.
+    pub fn next_f64(&mut self) -> f64 {
+        f64::from(self.sample()) * (1.0 / f64::from(i32::MAX))
+    }
+
+    /// `Next`: from 0 up to a number, which is left out. Always 0 for 0.
+    pub fn below(&mut self, end: usize) -> usize {
+        (self.next_f64() * end as f64) as usize
+    }
+
     /// `NextSingle`: from 0 up to 1, which is left out.
     pub fn next_f32(&mut self) -> f32 {
         loop {
-            let value = (f64::from(self.sample()) * (1.0 / f64::from(i32::MAX))) as f32;
+            let value = self.next_f64() as f32;
             // The highest ones round up to 1
             if value < 1.0 {
                 return value;

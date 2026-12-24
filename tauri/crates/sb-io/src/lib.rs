@@ -6,6 +6,7 @@ pub mod encoding;
 mod error;
 mod file;
 pub mod numerics;
+pub mod random;
 mod reader;
 mod types;
 mod writer;

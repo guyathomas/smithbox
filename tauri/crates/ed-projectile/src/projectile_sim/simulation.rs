@@ -12,9 +12,9 @@ use super::definition::{BulletDefinition, ChainCondition, ChildPosture, EmitPosi
 use super::hits::{allows_chain, reach, Impact};
 use super::math;
 use super::queue::Queue;
-use super::random::Random;
 use super::result::{DamageEvent, End, Origin, ProjectileTrack, Sample, SimulationResult, Warnings};
 use super::settings::SimulationSettings;
+use sb_io::random::Random;
 
 /// How long a simulation can last, in seconds.
 pub const DURATION_LIMIT: f32 = 60.0;

@@ -31,7 +31,7 @@ document under "Left to the others". The points that are easy to miss:
 
 - The order of all arithmetic and of the random numbers is that of the C#. Any "cleaner" formula in `simulation.rs`, `aim.rs` or `hits.rs` changes flights.
   `cargo test -p ed-projectile` compares 650 recorded flights to the last bit on Linux and names the first difference.
-- `random.rs` and `queue.rs` copy .NET's seeded `Random` and `PriorityQueue`, oddities included: bullets that are due at the same time come out in the order of
+- `sb_io::random` and `queue.rs` copy .NET's seeded `Random` and `PriorityQueue`, oddities included: bullets that are due at the same time come out in the order of
   its heap, and that order shows in the result.
 - The reference data comes from `tauri/parity-app/Generators/VisualProjectileSim.cs`. A change of the order it writes in needs the same change in
   `tests/projectile_sim/words.rs` and `flights.rs`.

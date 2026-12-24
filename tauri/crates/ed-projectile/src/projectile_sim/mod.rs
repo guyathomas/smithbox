@@ -15,7 +15,6 @@ mod hits;
 mod math;
 mod params;
 mod queue;
-mod random;
 mod result;
 mod row;
 mod settings;

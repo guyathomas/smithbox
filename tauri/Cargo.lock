@@ -1172,6 +1172,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-facegen"
+version = "3.0.0"
+dependencies = [
+ "chrono",
+ "ed-param",
+ "ed-preview",
+ "flate2",
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-facegen",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-fx"
 version = "3.0.0"
 dependencies = [
@@ -2173,6 +2197,7 @@ dependencies = [
  "ed-animation",
  "ed-emevd",
  "ed-esd",
+ "ed-facegen",
  "ed-fx",
  "ed-gparam",
  "ed-havok",

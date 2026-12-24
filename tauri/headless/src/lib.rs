@@ -26,6 +26,7 @@ pub fn register(r: &mut Registry) {
     sb_render::register(r);
     ed_map::register(r);
     ed_emevd::register(r);
+    ed_facegen::register(r);
     ed_fx::register(r);
     ed_model::register(r);
     ed_param::register(r);
