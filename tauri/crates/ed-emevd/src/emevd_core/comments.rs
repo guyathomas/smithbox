@@ -298,9 +298,32 @@ pub fn set_comment(cx: &TaskContext, uid: u32, comment: &str) -> Result<()> {
         }
         Ok(is_new)
     })?;
-    if !is_new {
-        return Ok(());
+    if is_new {
+        write_comments(cx)
+    } else {
+        Ok(())
     }
+}
+
+/// Sets the comments of several events or lines of a file. The answer is whether any is another now. [`write_comments`] writes them.
+pub(crate) fn set_comments<'a>(
+    project: &mut Project,
+    file: u32,
+    comments: impl Iterator<Item = (u32, &'a str)>,
+) -> Result<bool> {
+    let doc = EmevdData::of(project)?.file(file)?.read()?.doc;
+    let content = project.parts.get_mut::<EmevdData>()?.file_mut(file).and_then(|file| file.content.as_mut());
+    let Some(content) = content else { return Ok(false) };
+    let new: Vec<u32> = comments.filter(|(uid, text)| content.set_comment(*uid, text)).map(|(uid, _)| uid).collect();
+    if !new.is_empty() {
+        let version = project.next_version();
+        super::reading::announce(project, version, Some(doc), &new);
+    }
+    Ok(!new.is_empty())
+}
+
+/// Writes the comments of all files that have no unsaved changes.
+pub(crate) fn write_comments(cx: &TaskContext) -> Result<()> {
     let report = sb_edit::save(cx, pending_files)?;
     match report.failed.into_iter().next() {
         Some(failed) => {

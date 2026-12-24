@@ -97,6 +97,8 @@ pub fn make_event(template: &EmevdTemplate, id: i64, lines: &[ClipLine]) -> Even
     }
 }
 
+type Uses<'s, 'a> = Vec<(&'s Line<'a>, &'s DecodedArg<'a>)>;
+
 /// A template of some lines of an event, in this order, with the parameters that write them. Every argument that refers to something
 /// is a field, and those with the same value and role are one.
 pub fn from_lines(script: &Script, lines: &[usize], name: &str) -> EmevdTemplate {
@@ -113,7 +115,7 @@ pub fn from_lines(script: &Script, lines: &[usize], name: &str) -> EmevdTemplate
     };
 
     // By their role and value, in the order of the lines
-    let mut groups: Vec<((ArgRole, i64), Vec<(&Line, &DecodedArg)>)> = Vec::new();
+    let mut groups: Vec<((ArgRole, i64), Uses)> = Vec::new();
     for line in lines.iter().map(|line| &script.lines[*line]) {
         for arg in line.args().iter().filter(|arg| arg.def.role != ArgRole::None && is_fillable(line, arg)) {
             let key = (arg.def.role, int_of(arg.value));

@@ -2,6 +2,34 @@
 
 import type { ChangedIds, Changes, DocId, Reveal } from '../contract'
 
+export type AppliedEmevdCode = { state: EmevdCodeState, 
+/**
+ * Of the document, afterwards.
+ */
+version: number, 
+/**
+ * Why nothing was changed.
+ */
+problem: EmevdCodeProblem | null, 
+/**
+ * Comments were changed. `emevd/code/write-comments` writes those that don't have to wait until the file is saved.
+ */
+has_new_comments: boolean, };
+
+export type ApplyEmevdCode = { 
+/**
+ * Whose history gets the step.
+ */
+view: number, file: number, text: string, 
+/**
+ * Of the document, when the text was typed.
+ */
+version: number, 
+/**
+ * It was typed over the script that this view applied just before, too.
+ */
+follows: boolean, };
+
 /**
  * Who starts the event of a view. There are no `docs`, as names come from many editors.
  */
@@ -22,6 +50,70 @@ run: number | null,
  * Null when nobody has looked yet.
  */
 found: number | null, };
+
+export type EmevdCodeEvent = { 
+/**
+ * The ID in the game.
+ */
+id: number, event: number, };
+
+export type EmevdCodeHover = { signature: string, 
+/**
+ * An empty line starts a paragraph.
+ */
+description: string, params: Array<EmevdCodeHoverParam>, notes: Array<string>, 
+/**
+ * Nobody has confirmed the layout in the game.
+ */
+unverified: boolean, };
+
+export type EmevdCodeHoverParam = { name: string, format: string, optional: boolean, };
+
+export type EmevdCodeInstruction = { 
+/**
+ * Null when it can only be written by its numbers.
+ */
+name: string | null, 
+/**
+ * `i2003_66`, which every one has.
+ */
+key: string, signature: string, 
+/**
+ * The argument with the ID of the event that it starts.
+ */
+call: number | null, };
+
+export type EmevdCodeProblem = { line: number, column: number, message: string, };
+
+export type EmevdCodeState = "Applied" | "Unchanged" | "Refused";
+
+/**
+ * The file that a view shows, as a script.
+ */
+export type EmevdCodeText = { 
+/**
+ * Of the document.
+ */
+version: number, file: number, name: string, text: string, events: Array<EmevdCodeEvent>, 
+/**
+ * The lines of the text that events and their lines are in, each with the id of the event or line, in the order of the text.
+ */
+blocks: Array<[number, number]>, 
+/**
+ * Why the script doesn't give this very file back, so that it is only to be read.
+ */
+inexact: string | null, warnings: Array<EmevdCodeProblem>, };
+
+export type EmevdCodeValue = { name: string, list: string, };
+
+/**
+ * What the scripts of a game are written with.
+ */
+export type EmevdCodeWords = { instructions: Array<EmevdCodeInstruction>, 
+/**
+ * Each name of a value once.
+ */
+values: Array<EmevdCodeValue>, };
 
 export type EmevdEntityFilter = { field: string, map: string, 
 /**
@@ -223,6 +315,28 @@ hazards: Array<EmevdRepeatHazard>,
  */
 filter: EmevdEntityFilter | null, };
 
+/**
+ * The ID of an event that a line of a file starts.
+ */
+export type FollowEmevdCode = { view: number, file: number, id: number, };
+
+/**
+ * A word of a line that the mouse rests on.
+ */
+export type HoverEmevdCode = { file: number, 
+/**
+ * The whole line, as it is typed.
+ */
+line: string, 
+/**
+ * Where the word is, in UTF-16 units.
+ */
+start: number, end: number, 
+/**
+ * The ID of the event that the line is in.
+ */
+event: number | null, };
+
 export type IncludeEmevdChanges = { view: number, run: number, 
 /**
  * The ids of rows. Null for all.
@@ -268,6 +382,11 @@ export type SaveEmevdTemplate = { view: number, name: string,
  */
 selected: boolean, };
 
+/**
+ * An event or a line that the caret is in.
+ */
+export type SelectEmevdCode = { view: number, block: number, };
+
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {
   'emevd/search/run': 'task',
@@ -292,6 +411,13 @@ export const kinds = {
   'emevd/templates/check-name': 'query',
   'emevd/templates/save': 'task',
   'emevd/templates/archive': 'task',
+  'emevd/code/words': 'query',
+  'emevd/code/text': 'query',
+  'emevd/code/apply': 'edit',
+  'emevd/code/write-comments': 'task',
+  'emevd/code/select': 'edit',
+  'emevd/code/follow': 'edit',
+  'emevd/code/hover': 'query',
 } as const
 
 declare module '$lib/api' {
@@ -312,6 +438,12 @@ declare module '$lib/api' {
     'emevd/templates/insert-events': { args: InsertEmevdTemplate; result: Changes | null }
     'emevd/templates/last-id': { args: EmevdTemplateIds; result: LastEmevdTemplateId }
     'emevd/templates/check-name': { args: string; result: EmevdTemplateName }
+    'emevd/code/words': { args: null; result: EmevdCodeWords }
+    'emevd/code/text': { args: OfEmevdView; result: EmevdCodeText | null }
+    'emevd/code/apply': { args: ApplyEmevdCode; result: AppliedEmevdCode }
+    'emevd/code/select': { args: SelectEmevdCode; result: null }
+    'emevd/code/follow': { args: FollowEmevdCode; result: null }
+    'emevd/code/hover': { args: HoverEmevdCode; result: EmevdCodeHover | null }
   }
   interface ProjectTasks {
     'emevd/search/run': { args: RunEmevdSearch; result: EmevdSearchState | null }
@@ -320,5 +452,6 @@ declare module '$lib/api' {
     'emevd/templates/load': { args: null; result: null }
     'emevd/templates/save': { args: SaveEmevdTemplate; result: number }
     'emevd/templates/archive': { args: OfEmevdTemplate; result: null }
+    'emevd/code/write-comments': { args: null; result: null }
   }
 }

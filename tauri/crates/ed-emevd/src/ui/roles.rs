@@ -102,7 +102,7 @@ pub(super) fn map_name(line: &Line, arg: &DecodedArg) -> Option<String> {
 }
 
 /// Finds what values of one file refer to.
-pub(super) struct Roles<'a> {
+pub(crate) struct Roles<'a> {
     project: &'a Project,
     words: std::sync::Arc<Localization>,
     is_er: bool,

@@ -6,6 +6,7 @@
   import { PANEL } from '$lib/shell/define'
   import Script from '../ui/Script.svelte'
   import Callers from './Callers.svelte'
+  import Code from './Code.svelte'
   import MassEdit from './MassEdit.svelte'
   import Palette from './Palette.svelte'
   import Problems from './Problems.svelte'
@@ -19,6 +20,7 @@
     problems: Problems,
     palette: Palette,
     templates: Templates,
+    code: Code,
   }
   interface Props {
     which: keyof typeof all

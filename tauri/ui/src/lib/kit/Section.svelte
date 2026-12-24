@@ -32,6 +32,11 @@
     flex: 1 0 auto;
   }
 
+  /* The list takes the room, not the search over it */
+  .fill > :global([role='search']) {
+    flex: none;
+  }
+
   h3 {
     margin: 0;
     padding-bottom: 0.1rem;

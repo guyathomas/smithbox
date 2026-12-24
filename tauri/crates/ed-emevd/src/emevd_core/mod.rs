@@ -45,6 +45,7 @@ pub use checks::{check, check_own_flags, flag_target, map_parts, own_flag, FlagT
 pub(crate) use commands::run;
 pub use commands::*;
 pub use comments::set_comment;
+pub(crate) use comments::{set_comments, write_comments};
 pub use compare::{same_body, same_event, same_properties};
 pub use control_flow::{has_flow, Flow};
 pub use data::{Content, EmevdData, EventDoc, EventFile, Place as At};

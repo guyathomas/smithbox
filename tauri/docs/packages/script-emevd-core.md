@@ -92,7 +92,6 @@ param row 240 ms, an event for a page 0.8 ms, a change below 0.5 ms. Without Kra
 - script-emevd-ui: views, selection, filters, collapsed blocks, the clipboard. `EmevdEditor::reveal` and `navigate` belong into `loading.rs`,
   with the verbs `emevd/select/…` and `emevd/search/<value>`, which other editors already use. `data.show(view, file)` says what
   `SaveScope::Current` saves. `emevd/files` has no `docs`, as reading a file opens a document.
-- script-emevd-code-tools: `search`, `plan`, `inline`, the templates and `map_entities` have no commands yet, as their pages decide what they show.
 - script-emevd-merge: adding a file (`EmevdBank.AddFile`) and reading the regulation of another project.
 
 ## For the maintainer to check

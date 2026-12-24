@@ -4,6 +4,7 @@
 //! What a view found last stays in the project, by the number of the view.
 
 mod callers;
+pub mod code;
 mod mass_edit;
 mod problems;
 mod search;
@@ -34,6 +35,7 @@ pub fn register(r: &mut Registry) {
     mass_edit::register(r);
     problems::register(r);
     templates::register(r);
+    code::register(r);
 }
 
 /// Where to look.
@@ -52,6 +54,7 @@ struct Tools {
     views: HashMap<u32, OfTools>,
     problems: problems::Checked,
     templates: templates::Loaded,
+    names: code::Names,
     /// What a link asks the page to search for, until the page does.
     asked: Option<String>,
 }
@@ -61,6 +64,7 @@ struct OfTools {
     search: Option<search::Last>,
     callers: Option<callers::Last>,
     mass_edit: Option<mass_edit::Last>,
+    code: code::LastApplied,
 }
 
 impl Part for Tools {}
