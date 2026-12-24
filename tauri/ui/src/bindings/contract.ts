@@ -63,7 +63,7 @@ export type Decoration = { "kind": "Label", text: string,
 /**
  * False when another field of the object says that the value isn't one of these now.
  */
-active: boolean, } | { "kind": "Hint", text: string, tip?: string, } | { "kind": "Warning", text: string, } | { "kind": "Reference", text: string, tip?: string, 
+active: boolean, } | { "kind": "Hint", text: string, tip?: string, } | { "kind": "Warning", text: string, tip?: string, } | { "kind": "Reference", text: string, tip?: string, 
 /**
  * Goes there. Null when it refers to nothing that exists.
  */

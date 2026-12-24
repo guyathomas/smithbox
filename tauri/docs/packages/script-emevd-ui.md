@@ -49,7 +49,6 @@ values that no `Link` names.
 
 - Search and `emevd/search/<value>`, used by, mass edit, palette with dragging into the blocks, templates, problems and the Code window:
   script-emevd-code-tools. Merge: script-emevd-merge.
-- The mark of an event flag that isn't allocated: core-event-flags.
 
 ## Tests
 

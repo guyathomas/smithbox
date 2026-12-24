@@ -111,6 +111,7 @@ const arg: EmevdArgProperties = {
   roleName: null,
   roleSource: null,
   refers: null,
+  warning: null,
   link: null,
   pick: null,
   slot: null,
@@ -413,6 +414,15 @@ test('an argument with names for its values, or with a parameter', async () => {
   await page.getByRole('combobox', { name: /EMEVD_Edit_Slot/ }).click()
   await screen.getByRole('option', { name: 'X0_1' }).click()
   await vi.waitFor(() => expect(sent('emevd/slot/set')).toEqual([{ view: 0, line: 100, offset: 4, slot: { At: 0 } }]))
+})
+
+test('a flag that the game ignores has a mark', async () => {
+  const flag = { ...arg, role: 'EventFlag' as const, refers: 'Event flag: Map m11', warning: 'Not stored\nBecause' }
+  const line = (args: EmevdArgProperties[]) => ({ 'emevd/line': () => ({ ...properties, args }) })
+  const { page } = await setup('properties', {}, line([flag, { ...flag, offset: 8, warning: null }]))
+  await expect.element(page.getByText('Event flag: Map m11').first()).toBeVisible()
+  await expect.element(page.getByRole('img', { name: /Not stored/ })).toBeVisible()
+  expect(page.getByRole('img', { name: /Not stored/ }).elements()).toHaveLength(1)
 })
 
 test('the bytes of a line without a layout', async () => {

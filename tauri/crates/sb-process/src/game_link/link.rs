@@ -67,7 +67,7 @@ pub(super) struct Attached {
 
 /// What the interface shows of the link. Behind a lock of its own that is only held for a moment, so asking for it doesn't
 /// wait for a search.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Status {
     pub state: LinkState,
     /// About the state, in the user's language.
@@ -205,7 +205,7 @@ impl GameLink {
     }
 
     /// A text of the program in the user's language.
-    pub(super) fn text(&self, key: &str, arguments: &[&str]) -> String {
+    pub(crate) fn text(&self, key: &str, arguments: &[&str]) -> String {
         app_host::text(&self.0.shared)(key, arguments)
     }
 
@@ -296,8 +296,13 @@ impl GameLink {
     }
 
     pub(super) fn change(&self, change: impl FnOnce(&mut Status)) {
-        change(&mut self.0.status.lock());
-        self.0.has_changed.store(true, Relaxed);
+        let mut status = self.0.status.lock();
+        let before = status.clone();
+        change(&mut status);
+        // A tool that waits for the game looks for it again and again
+        if *status != before {
+            self.0.has_changed.store(true, Relaxed);
+        }
     }
 
     /// Tells the page to ask again. That takes the project's lock, so never while the connection or the status is locked.
@@ -311,7 +316,7 @@ impl GameLink {
 }
 
 /// Tells the page that what it knows about a document is old. A project that was closed meanwhile has no page.
-pub(super) fn announce(host: &Host, project: ProjectId, doc: DocId) {
+pub(crate) fn announce(host: &Host, project: ProjectId, doc: DocId) {
     let _ = host.read_project(project, |project| {
         emit(project, doc);
         Ok(())
@@ -504,7 +509,7 @@ impl GameLink {
         self.text("PLATFORM_GameMemory_Unavailable", &[system])
     }
 
-    pub(super) fn not_running(&self) -> String {
+    pub(crate) fn not_running(&self) -> String {
         self.text("GAMELINK_State_Not_Running", &[self.exe_name()])
     }
 

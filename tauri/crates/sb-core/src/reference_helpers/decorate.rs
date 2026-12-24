@@ -135,6 +135,7 @@ impl Decorations<'_> {
     /// a value without an alias; those of the Param Editor are used here.
     fn named(&mut self, value: &Value) {
         let id = match self.link {
+            Link::Alias { aliases: AliasType::EventFlags } => convert_to_i64(value).filter(|flag| *flag > 0),
             Link::Alias { .. } | Link::Animation { .. } => None,
             Link::Effect => convert_to_i64(value).filter(|id| (1..=i32::MAX.into()).contains(id)),
             _ => convert_to_i64(value).filter(|id| *id > 0),
@@ -170,6 +171,7 @@ impl Decorations<'_> {
         if let Some((id, resolved)) = resolved {
             match self.link {
                 Link::Effect => self.effect_menu(id, resolved),
+                Link::Alias { .. } => self.warning(resolved),
                 _ => self.sound_menu(id, resolved),
             }
         }
@@ -194,6 +196,17 @@ impl Decorations<'_> {
         }
         if let Some(alias) = alias.filter(|alias| !alias.description.is_empty()) {
             self.list.push(Decoration::hint(&alias.description));
+        }
+    }
+
+    /// For an event flag that the game ignores. The first line of the reason says it in short.
+    fn warning(&mut self, resolved: Resolved) {
+        if let Resolved::Broken(reason) = resolved {
+            let (text, tip) = match reason.split_once('\n') {
+                Some((text, tip)) => (text.to_owned(), Some(tip.to_owned())),
+                None => (reason, None),
+            };
+            self.list.push(Decoration::Warning { text, tip });
         }
     }
 
