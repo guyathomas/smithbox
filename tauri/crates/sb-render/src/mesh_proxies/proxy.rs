@@ -6,7 +6,7 @@ use sb_viewport::BoundingBox;
 use super::placed::PlacedPart;
 use super::source::Held;
 use super::{MeshLook, MeshPart, MeshScene, MeshSource, SourceLook};
-use crate::scene_core::RenderScene;
+use crate::scene_core::{Pending, RenderScene};
 
 /// One object of a scene: a model, or several that belong together, such as the parts of a character. Dropping it takes it out.
 pub struct MeshProxy {
@@ -28,11 +28,7 @@ pub(super) struct State {
     pub sources: Vec<Source>,
     /// Those that have gone, but are still in the scene
     leaving: Vec<PlacedPart>,
-    /// Something is different since the scene was changed last
-    is_dirty: bool,
-    /// Whether a change is on its way that has to be made before the next frame, or when there is time
-    is_urgent: bool,
-    is_waiting: bool,
+    pending: Pending,
 }
 
 #[derive(Default)]
@@ -62,9 +58,7 @@ impl MeshProxy {
                 look,
                 sources: sources.iter().map(|_| Source::default()).collect(),
                 leaving: Vec::new(),
-                is_dirty: false,
-                is_urgent: false,
-                is_waiting: false,
+                pending: Pending::default(),
             }),
             changed: Box::new(changed),
         });
@@ -198,9 +192,7 @@ impl Shared {
     }
 
     fn request(self: &Arc<Self>, mut state: parking_lot::MutexGuard<State>, is_urgent: bool) {
-        state.is_dirty = true;
-        let is_sent = if is_urgent { &mut state.is_urgent } else { &mut state.is_waiting };
-        if std::mem::replace(is_sent, true) {
+        if !state.pending.ask(is_urgent) {
             return;
         }
         drop(state);
@@ -228,8 +220,7 @@ impl Shared {
         let options = self.scene.options();
         let mut state = self.state.lock();
         let state = &mut *state;
-        *(if is_urgent { &mut state.is_urgent } else { &mut state.is_waiting }) = false;
-        if !std::mem::take(&mut state.is_dirty) {
+        if !state.pending.take(is_urgent) {
             return;
         }
         for mut placed in state.leaving.drain(..) {

@@ -169,7 +169,7 @@ impl MeshPart {
 }
 
 /// By its opacity, both the colour and the opacity itself
-pub(super) const ALPHA_BLEND: BlendState =
+pub(crate) const ALPHA_BLEND: BlendState =
     blend(BlendFactor::SrcAlpha, BlendFactor::OneMinusSrcAlpha, BlendOperation::Add);
 
 /// The opacity is blended as the colour is, as in the C#

@@ -20,6 +20,7 @@ mod draw_list;
 mod instance_data;
 #[cfg(test)]
 mod parity_tests;
+mod pending;
 mod render_key;
 mod renderable;
 mod resources;
@@ -32,6 +33,7 @@ use crate::gpu_core::ShaderFile;
 pub use changes::{scene_changes, ChangeQueue, ChangeSender, Load, Ran};
 pub use draw_list::{DrawList, Part};
 pub use instance_data::InstanceData;
+pub(crate) use pending::Pending;
 pub use renderable::{DrawOrder, InstancePool, Instances, MeshDraw, MeshPipelines, Renderable, SelectableId};
 pub use resources::{ResourcesError, SceneResources, SceneSizes, SharedGroups};
 pub use scene::{Moment, RenderScene, RenderSet, RenderableId};

@@ -35,6 +35,7 @@ use crate::scene_core::{ChangeSender, RenderSet, SceneResources};
 use crate::scene_pipeline::ViewLayout;
 
 pub use look::{MeshLook, MeshPose, ModelFilter, PosedMesh, SourceLook};
+pub(crate) use part::ALPHA_BLEND;
 pub use part::{MeshPart, Outline, PartKind};
 pub use proxy::MeshProxy;
 pub use raw::{line_part, triangle_part};
@@ -53,11 +54,11 @@ pub struct MeshOptions {
 
 /// One set of a scene, for the meshes that are put into it
 pub struct MeshScene {
-    resources: Arc<SceneResources>,
-    changes: ChangeSender,
-    set: RenderSet,
+    pub(crate) resources: Arc<SceneResources>,
+    pub(crate) changes: ChangeSender,
+    pub(crate) set: RenderSet,
     /// Of every pipeline
-    layouts: Vec<BindGroupLayout>,
+    pub(crate) layouts: Vec<BindGroupLayout>,
     has_triangle_edges: bool,
     copier: copies::Copier,
     state: Mutex<State>,
