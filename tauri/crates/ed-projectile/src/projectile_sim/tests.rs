@@ -2,7 +2,7 @@
 
 use super::math;
 use super::queue::Queue;
-use super::random::Random;
+use sb_io::random::Random;
 
 macro_rules! words {
     ($name:literal) => {

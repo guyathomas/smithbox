@@ -40,6 +40,7 @@ ed-map = { path = "crates/ed-map" }
 ed-emevd = { path = "crates/ed-emevd" }
 ed-esd = { path = "crates/ed-esd" }
 ed-material = { path = "crates/ed-material" }
+ed-facegen = { path = "crates/ed-facegen" }
 ed-fx = { path = "crates/ed-fx" }
 ed-gparam = { path = "crates/ed-gparam" }
 ed-model = { path = "crates/ed-model" }
