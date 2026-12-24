@@ -174,6 +174,35 @@ pub fn format_f32(value: f32) -> String {
     format_digits(value.into(), if even.parse() == Ok(value) { &even } else { &text }, F32_DIGITS)
 }
 
+/// As `ToString("0.####")` of .NET with as many `#` as there can be decimals: it first rounds to seven digits, and then half
+/// up.
+pub fn format_f32_short(value: f32, max_decimals: i32) -> String {
+    if !value.is_finite() {
+        return format_f32(value);
+    }
+    let text = format!("{:.6e}", value.abs());
+    let (digits, exponent) = text.split_once('e').unwrap_or((&text, "0"));
+    let mut digits: u32 = digits.replace('.', "").parse().unwrap_or_default();
+    let mut decimals = 6 - exponent.parse::<i32>().unwrap_or_default();
+    while decimals > max_decimals && digits > 0 {
+        // Only the last one that goes decides
+        digits = if decimals == max_decimals + 1 { (digits + 5) / 10 } else { digits / 10 };
+        decimals -= 1;
+    }
+    while decimals > 0 && digits.is_multiple_of(10) {
+        digits /= 10;
+        decimals -= 1;
+    }
+    let sign = if value.is_sign_negative() { "-" } else { "" };
+    let mut digits = format!("{digits:0>width$}", width = decimals.max(0) as usize + 1);
+    match usize::try_from(decimals) {
+        Ok(0) => {}
+        Ok(decimals) => digits.insert(digits.len() - decimals, '.'),
+        Err(_) => digits += &"0".repeat(decimals.unsigned_abs() as usize),
+    }
+    sign.to_owned() + &digits
+}
+
 /// `double.ToString`: the shortest text that reads back as the same value.
 pub fn format_f64(value: f64) -> String {
     let text = format!("{value:e}");

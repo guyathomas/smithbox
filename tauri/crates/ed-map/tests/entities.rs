@@ -9,6 +9,7 @@ use std::sync::Arc;
 use std::time::Instant;
 
 use ed_map::actions;
+use ed_map::check_search::{check_maps, MapSearch, ProblemKind, Severity};
 use ed_map::entities::{self, *};
 use ed_map::session::*;
 use ed_param::bank::{ParamBanks, ParamEditor};
@@ -1005,6 +1006,26 @@ fn rows_are_where_and_what_they_are_in_csharp() {
         assert_eq!((blind.name(ids[0]), blind.property(ids[0], "PositionX")), ("".into(), None));
         assert!(blind.transform_changes(ids[0], &Transform::default(), true).unwrap().is_empty());
         assert_eq!(map(project).type_name(ids[0]).unwrap(), "DS2Generator");
+
+        // A save writes each ID once, and a search finds columns by their names
+        assert_eq!(check_maps(project, None).unwrap(), []);
+        let find = |project: &Project, text: &str| MapSearch::new(text, false).find(project, map(project));
+        let is_low = |id: &u32| {
+            let value = Places::of(project, map(project)).property(*id, "PositionX");
+            value.is_some_and(|value| matches!(value, Value::F32(x) if x < 1.0))
+        };
+        let low: Vec<_> = ids.iter().copied().filter(is_low).collect();
+        assert!(!low.is_empty());
+        assert_eq!(find(project, "prop:PositionX < 1"), low);
+        let search = MapSearch::new("prop:PositionX < 1 | prop:nowhere = 1", false);
+        assert_eq!(search.problems(project, map(project)).len(), 1);
+        let first = &case.objects[0];
+        let kind: EntityKind = serde_json::from_value(first.kind.as_str().into()).unwrap();
+        let data = map(project).entity(ids[0]).unwrap().data().clone();
+        let again = insert(project, root, [(kind, data)])[0];
+        let problems = check_maps(project, None).unwrap();
+        assert_eq!((problems.len(), problems[0].object, problems[0].kind), (1, again, ProblemKind::DS2DuplicateID));
+        assert_eq!(problems[0].severity, Severity::Error);
     });
     // A list of rows is made again when one of their params changes
     let map_doc = world.edit(|project| map(project).id());

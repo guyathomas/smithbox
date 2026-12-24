@@ -74,6 +74,16 @@ impl<K: Copy + PartialEq> Targets<K> {
     /// differs by case, or else the one with the number, as in `path {2}`. When the kind that is meant has none, any
     /// other event of that name, as the C# takes it for the target. Such a map can't be saved.
     pub fn find(&self, scope: &Scope, text: &str) -> Option<K> {
+        let any = || self.group(scope.list, text).iter().find(|entry| entry.name == text);
+        self.find_saved(scope, text).or_else(any).map(|entry| entry.key)
+    }
+
+    /// Whether a save finds something for the reference. The map can't be saved otherwise.
+    pub fn can_save(&self, scope: &Scope, text: &str) -> bool {
+        self.find_saved(scope, text).is_some()
+    }
+
+    fn find_saved(&self, scope: &Scope, text: &str) -> Option<&Target<K>> {
         let group = self.group(scope.list, text);
         let is_meant = |entry: &&Target<K>| scope.kind.as_deref().is_none_or(|kind| entry.kind == kind);
         let like = || group.iter().filter(is_meant);
@@ -83,13 +93,11 @@ impl<K: Copy + PartialEq> Targets<K> {
             let group = self.group(scope.list, name).iter();
             group.filter(is_meant).filter(|entry| entry.name == name).nth(number)
         };
-        let any = || group.iter().find(|entry| entry.name == text);
-        let found = if self.rules.means_last {
+        if self.rules.means_last {
             like().rfind(|entry| entry.name == text)
         } else {
             like().find(|entry| entry.name == text).or_else(|| like().next()).or_else(numbered)
-        };
-        found.or_else(any).map(|entry| entry.key)
+        }
     }
 
     /// What a reference to an entry with this name has to say. `None` when nothing would mean it.

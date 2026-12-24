@@ -11,6 +11,7 @@ use super::navigate::navigate;
 use super::selection::select;
 use super::unloading::unload_map;
 use super::{history, saving, MapSession, MapViews, OpenMap, EDITOR};
+use crate::check_search::VanillaMaps;
 use crate::placement_rules::PlacementRules;
 
 /// The Map Editor as the host knows it (`MapEditorScreen`).
@@ -33,6 +34,7 @@ impl Editor for MapEditor {
             project.parts.insert(MapViews::default());
             project.parts.insert(MapLoads::new(cx.host()));
             project.parts.insert(PlacementRules::default());
+            project.parts.insert(VanillaMaps::default());
             Ok(())
         })
     }
@@ -54,6 +56,7 @@ impl Editor for MapEditor {
         }
         project.parts.remove::<MapSession>();
         project.parts.remove::<PlacementRules>();
+        project.parts.remove::<VanillaMaps>();
     }
 
     fn unsaved(&self, project: &Project) -> Vec<UnsavedFile> {

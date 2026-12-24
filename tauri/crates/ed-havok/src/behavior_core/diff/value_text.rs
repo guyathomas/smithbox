@@ -2,7 +2,7 @@ use sb_havok::profile::ER;
 use sb_havok::reflection::{TemplateValue, Type};
 use sb_havok::Value;
 use sb_io::Vector4;
-use sb_params::{format_f32, format_f64};
+use sb_params::{format_f32, format_f32_short, format_f64};
 
 /// A value as `ToString` of .NET writes it, but floats with five decimals at most. `None` for null.
 pub(super) fn value_text(ty: Type<'static>, value: &Value) -> Option<String> {
@@ -20,7 +20,7 @@ pub(super) fn value_text(ty: Type<'static>, value: &Value) -> Option<String> {
         Value::Bool(false) => "False".to_owned(),
         Value::Int(value) => enum_text(ty, *value).unwrap_or_else(|| value.to_string()),
         Value::UInt(value) => enum_text(ty, *value as i64).unwrap_or_else(|| value.to_string()),
-        Value::Float(value) => short_float(*value),
+        Value::Float(value) => format_f32_short(*value, 5),
         Value::Double(value) => format_f64(*value),
         Value::String(text) => format!("\"{}\"", text.as_ref()?),
         Value::Vector4(v) => format!("<{}>", [v.x, v.y, v.z, v.w].map(format_f32).join(", ")),
@@ -70,34 +70,6 @@ fn enum_of(ty: Type<'static>) -> Option<(Type<'static>, bool)> {
     })
 }
 
-/// As `ToString("0.#####")` of .NET, which first rounds to seven digits, and then half up to five decimals.
-fn short_float(value: f32) -> String {
-    if !value.is_finite() {
-        return format_f32(value);
-    }
-    let text = format!("{:.6e}", value.abs());
-    let (digits, exponent) = text.split_once('e').unwrap_or((&text, "0"));
-    let mut digits: u32 = digits.replace('.', "").parse().unwrap_or_default();
-    let mut decimals = 6 - exponent.parse::<i32>().unwrap_or_default();
-    while decimals > 5 && digits > 0 {
-        // Only the last one that goes decides
-        digits = if decimals == 6 { (digits + 5) / 10 } else { digits / 10 };
-        decimals -= 1;
-    }
-    while decimals > 0 && digits.is_multiple_of(10) {
-        digits /= 10;
-        decimals -= 1;
-    }
-    let sign = if value.is_sign_negative() { "-" } else { "" };
-    let mut digits = format!("{digits:0>width$}", width = decimals.max(0) as usize + 1);
-    match usize::try_from(decimals) {
-        Ok(0) => {}
-        Ok(decimals) => digits.insert(digits.len() - decimals, '.'),
-        Err(_) => digits += &"0".repeat(decimals.unsigned_abs() as usize),
-    }
-    sign.to_owned() + &digits
-}
-
 /// The texts that C# has for them (tauri/parity-app, HavokBehaviorCompare).
 #[cfg(test)]
 mod tests {
@@ -122,7 +94,7 @@ mod tests {
         for line in lines(&texts["Floats"]) {
             let (bits, expected) = line.split_once('=').unwrap();
             let value = f32::from_bits(bits.parse().unwrap());
-            assert_eq!(short_float(value), expected, "{value:?}");
+            assert_eq!(format_f32_short(value, 5), expected, "{value:?}");
         }
         let vector = |x, y, z, w| Vector4 { x, y, z, w };
         let rows = [0.0, 4.0, 8.0, 12.0]

@@ -5,7 +5,7 @@ use parking_lot::RwLock;
 use sb_fields::{TypeDesc, TypeRef};
 
 /// Something that is worked out from the fields of a type, once for each. What is in it should be cheap to clone.
-pub(super) struct PerType<T> {
+pub(crate) struct PerType<T> {
     make: fn(&TypeDesc) -> T,
     /// By where the description is in memory, which never changes.
     known: LazyLock<RwLock<HashMap<usize, T>>>,

@@ -12,6 +12,7 @@ use super::placement::Places;
 use super::references::{References, Use};
 use super::role::Role;
 use super::{names, references_from, references_to, transform};
+use crate::check_search::{vanilla_status, MapSearch};
 use crate::session::{EntityKind, MapSession, MapViews, OpenMap};
 
 pub fn register(r: &mut Registry) {
@@ -166,6 +167,17 @@ struct ListArgs {
     /// Null for all.
     #[serde(default)]
     kinds: Option<Vec<EntityKind>>,
+    /// Null for all.
+    #[serde(default)]
+    search: Option<Search>,
+}
+
+/// See [`MapSearch`].
+#[derive(Debug, Clone, Deserialize)]
+struct Search {
+    text: String,
+    #[serde(default)]
+    exact: bool,
 }
 
 fn parsed(args: &Json) -> Result<ListArgs> {
@@ -182,7 +194,11 @@ impl ListSource for EntityList {
             let kind = map.entity(*id).map(|entity| entity.kind());
             args.kinds.as_ref().is_none_or(|kinds| kind.is_ok_and(|kind| kinds.contains(&kind)))
         };
-        let rows = map.objects().iter().copied().filter(is_shown).collect();
+        let found = match &args.search {
+            Some(search) => MapSearch::new(&search.text, search.exact).find(project, map),
+            None => map.objects().to_vec(),
+        };
+        let rows = found.into_iter().filter(is_shown).collect();
         let files = map.files().iter().map(|file| file.doc);
         let docs = [map.id()].into_iter().chain(files).chain(Places::of(project, map).docs(project)).collect();
         Ok(ListContent { rows, docs })
@@ -197,6 +213,7 @@ impl ListSource for EntityList {
             let alias = places.alias(project, *id).unwrap_or_default();
             let mut row =
                 ListRow::new(*id, vec![places.shown_name(*id), alias, type_name, places.name(*id).into_owned()]);
+            row.vanilla = vanilla_status(project, map, *id);
             row.selected = view.is_some_and(|view| view.is_selected(*id));
             row
         };
