@@ -1,7 +1,6 @@
 # renderer-resources
 
-**Unfinished.** Every part has code, but only some of it is tested, nothing was compared with the C# by a fixture, and no second agent
-has checked it. Module `resources` of `crates/sb-render`: loads models, textures, collision and navmeshes in the background and
+Module `resources` of `crates/sb-render`: loads models, textures, collision and navmeshes in the background and
 keeps them while they are used. The C# is `Renderer/Resource Manager/` without `MeshProviderInspector.cs`, and
 `Renderer/Resource Types/IResource.cs`.
 
@@ -33,26 +32,31 @@ The end of an upload: wgpu frees the staging buffer of a finished submission onl
 when nobody draws, `uploads` submits nothing, takes the index, and polls with `Wait` in steps of 50 ms. From reading the source that
 doesn't block the submits of others. It isn't measured.
 
-## What is missing
+## How it was checked
 
-1. A generator `parity-app/Generators/RendererResources.cs`, after the example of `RendererLocators.cs` (it needs no registration).
-   Compare `ResourceClassifier`, `ResourcePool.Register` and `ShouldLoad`, the names and order of what comes out of made-up containers,
-   the estimate of the progress, the profiles of the budget, and each rule for missing textures. Leave out the differences below.
-2. Tests for what has none:
-   - both kinds of navmesh, connect collision, loose files, files outside of the project, containers from memory, assets by descriptor
-   - BND3, binders in binders, split binders and those with their data beside another binder
-   - `release_priority`, a listener that sees a replacement, another number of readers while the program runs
-   - of the rules for missing textures all but the one for assets (`aet`): loose TPFs of Dark Souls, characters, the name index, the
-     textures of effects, four rounds, joined requests
-   - the estimate of the progress, a card that is lost, a reader that waits longer than 30 seconds
-3. The lints for Windows and macOS (`ci/check.sh` runs them), 50 repeats of the tests with threads, also on a busy machine, and
-   deliberate mistakes in the code that a test must notice.
-4. A second agent that compares it with the C# and tries to break it.
+`parity-app/Generators/RendererResources.cs` runs the C# for `tests/fixtures/resources`. It lets `ContainerLoadAction` and `ResourcePool` work
+on made-up files, with stages in the job that write down what they get, so nothing needs a graphics card.
 
-What is tested (`tests/resources.rs`, 15 tests): order and priority, joining, some names only, reload, unloading while loading, damaged
-entries, a loader that panics, entries larger than the budget with nobody drawing, closing in the middle of a load, listeners,
-the rule for assets, a session with categories, reading a texture again from a TPF in a BND4, and a load while another thread draws.
-The longest frame was 9 and 26 ms in two runs with 60 textures of 512 x 512 (software card).
+- `tests/resources/compared.rs`: 52 loads of single containers, each kind by itself, and 150 rows of up to eight loads at random (kinds, names,
+  access, reload, `release_priority`, files in the project, outside and in memory), with BND4 and BND3. After each load the
+  pool has the same resources with the same place, access and text, and the same containers count as loaded in full.
+- `src/resources/tests.rs`: what a file is by its name, the profiles of the budget, the estimate of the progress, and where missing textures are looked
+  for in nine games. There the containers bring nothing, so that five searches after each other show how it goes on.
+- `tests/resources/main.rs`, `more.rs` and `missing.rs`: what the C# does otherwise or what is only there in time: joining, unloading during a load, panics,
+  damaged files, the end of the project, a lost card, listeners, another number of readers, four rounds, textures read again.
+
+A second reader compared the module with the C# line by line. Found and fixed:
+
+- A file that is compressed inside its binder (`c1001.flver.dcx`) reached the loader compressed.
+- The data of `x.tpfbhd.dcx` was looked for as `x.tpfbdt`, not `x.tpfbdt.dcx`.
+- After a load for drawing and then one with full access, a container counted as loaded for drawing only, and was read again.
+- Of two effect binders with the same rank, lower case decided and not upper case. It makes no difference for any texture in the shipped tables.
+
+Eleven mistakes made on purpose, one at a time: the tests noticed nine. For one a test was added (a texture that a rule had brought is looked for again
+when it has gone). The last changes nothing: `uploads.rs` also ends without looking whether the card is lost, because polling fails then.
+
+Not tried: real game files, a real graphics card, and Windows and macOS, for which the code is only type-checked.
+The longest frame was 9 and 26 ms in two runs with 60 textures of 512 x 512 loading (software card).
 
 ## Different from the C#
 
@@ -65,6 +69,13 @@ What the C# does here is from reading it.
 - The project's own `map/tx` isn't looked at in Dark Souls there.
 - `unload_container` doesn't wait until nothing loads.
 - A resource that is replaced only sends `Loaded` to listeners, so that materials don't blink.
+- A container from memory has a place of its own in the order. There one with the name of a file takes that file's place.
+- When a resource goes that a second container has too, but didn't bring because it was there, that container no longer counts as
+  loaded in full. There it does, and loading it again brings nothing. The same goes for a resource that is replaced by one with less access.
+- A compendium that can't be read is logged, and the collision is loaded without. There the whole binder fails.
+- The progress of loads with the same name is estimated from all their containers together, there for each load by itself. A category whose loads
+  found nothing is shown as done, there as waiting unless it was marked. What fails counts as done at once, there when its load ends.
+- A load from memory never joins another one. There it joins one of the same name.
 
 Left out: the garbage collection after a load, the flush of the geometry, the limit of 4 ms a frame (there is a thread for it), `CompleteRelease`,
 `TempHandleFromResource`, `TryFind`, `AccessEditOnly`, and the compass texture, which the page draws.

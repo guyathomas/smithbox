@@ -24,6 +24,11 @@ fn the_names_of_textures_say_whose_file_they_are_in() {
     assert!(body.is_loaded() && !head.is_loaded());
     assert_eq!(body.source().unwrap().container, Container::from(&holder));
     assert!(!project.pool().is_loaded::<TextureResource>("c2029_head", AccessLevel::Drawing), "nobody asked for it");
+    // It is found again when it has gone and someone needs it once more
+    project.pool().unload_container(&holder);
+    until("it is unloaded", || !body.is_loaded());
+    finish(&project.resources.load_missing_textures());
+    assert!(body.is_loaded());
 }
 
 /// Asks for the first texture, and when it comes for the next
