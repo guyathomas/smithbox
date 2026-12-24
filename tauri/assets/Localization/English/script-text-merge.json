@@ -1,0 +1,10 @@
+{
+  "Entries": [
+    { "Key": "MERGE_Outdated", "Text": "These changes are no longer the last ones that were analysed. Analyse again." },
+    { "Key": "MERGE_Unresolved_First", "Text": "Choose Mine or Theirs for every conflict first." },
+    { "Key": "MERGE_No_Source", "Text": "Choose where to merge from first." },
+    { "Key": "MERGE_Not_Read", "Text": "{0} files couldn't be read and are not merged (hover for the list)." },
+    { "Key": "MERGE_Not_Read_TT", "Text": "The reason for each is in the log:\n\n{0}" },
+    { "Key": "MERGE_No_Items", "Text": "This file has no changes of this kind." }
+  ]
+}

@@ -2,11 +2,10 @@
 <script lang="ts">
   import { platform, resource } from '$lib/api'
   import { CodeTextBox } from '$lib/code-editor'
-  import { Button, ErrorPanel, finishEdits, Select, t, TextField } from '$lib/kit'
+  import { Button, ErrorPanel, finishEdits, Select, t, TextField, Section } from '$lib/kit'
   import { copyText, run, settingsOf, useText } from '../ui/shared.svelte'
   import { write } from './actions'
   import { filterOptions, scopeOptions } from './options'
-  import Section from './Section.svelte'
   import type { Forms } from './state.svelte'
 
   let { form }: { form: Forms } = $props()

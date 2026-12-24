@@ -40,7 +40,7 @@
 
 ## Left to others
 
-- Merge: script-text-merge.
+- Merge: [script-text-merge](script-text-merge.md).
 
 ## Tests
 

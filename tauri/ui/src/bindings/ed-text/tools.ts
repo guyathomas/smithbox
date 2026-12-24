@@ -2,11 +2,26 @@
 
 import type { DocId } from '../contract'
 
+export type AnalyseTextMerge = { view: number, from: MergeFrom, 
+/**
+ * Doesn't count for a file, which says itself what it is for.
+ */
+languages: Array<TextContainerCategory>, conflicts: MergeConflicts, };
+
 export type ApplyTextImport = { view: number, 
 /**
  * Of the plan that the user saw. It is made again, so that nothing is done to entries that have changed since.
  */
 id: number, };
+
+/**
+ * `<editor>/merge/choose`
+ */
+export type ChooseMerge = { view: number, run: number, 
+/**
+ * Null for all conflicts.
+ */
+items: Array<number> | null, choice: MergeChoice, };
 
 export type DumpTexts = { 
 /**
@@ -44,6 +59,11 @@ export type FmgImportType = number;
 
 export type ImportBehavior = number;
 
+/**
+ * `<editor>/merge/include`: ticks or unticks a file.
+ */
+export type IncludeMerge = { view: number, run: number, group: number, included: boolean, };
+
 export type IncludeTexts = { view: number, run: number, 
 /**
  * Null for all.
@@ -59,6 +79,57 @@ scope: FmgImportType,
  * Whether entries that are there get the texts of the import, or only missing ones are added.
  */
 mode: ImportBehavior, };
+
+/**
+ * What comes of an item. All but conflicts have a tick, which stands for `Theirs`.
+ */
+export type MergeChoice = "Unresolved" | "Mine" | "Theirs";
+
+/**
+ * What a conflict is at first. The settings `…_Merge_Conflict_Mode` have it as a number, in this order.
+ */
+export type MergeConflicts = "KeepMine" | "TakeTheirs" | "AskEach";
+
+export type MergeCounts = { added: number, changed: number, conflicts: number, unresolved: number, removed: number, };
+
+/**
+ * Where the other side is read from.
+ */
+export type MergeFrom = { "kind": "Project", guid: string, } | { "kind": "Folder", path: string, } | { "kind": "File", path: string, };
+
+export type MergeGroup = { id: number, label: string, included: boolean, counts: MergeCounts, };
+
+/**
+ * A line above the plan, with more about it when the mouse is there.
+ */
+export type MergeNotice = { text: string, details: string, };
+
+/**
+ * The answer of `<editor>/merge/state`.
+ */
+export type MergeState = { run: number, summary: string, notices: Array<MergeNotice>, groups: Array<MergeGroup>, 
+/**
+ * Conflicts in ticked files that nothing was chosen for. It can't be applied before that.
+ */
+unresolved: number, };
+
+/**
+ * What a merge did.
+ */
+export type MergedTexts = { 
+/**
+ * Entries that are new, for which `text/merge/gaps` looks at the other languages.
+ */
+added: number, 
+/**
+ * What to say about it.
+ */
+messages: Array<string>, };
+
+/**
+ * For `<editor>/merge/apply`: the analysis that is applied.
+ */
+export type OfMerge = { view: number, run: number, };
 
 export type OfTextExport = { path: string, };
 
@@ -228,6 +299,24 @@ unmatched: Array<string>, };
 
 export type TextImportRow = { kind: TextImportKind, id: number, old: string | null, new: string | null, };
 
+/**
+ * How much of what a merge added the other languages don't have.
+ */
+export type TextMergeGaps = { entries: number, gaps: number, };
+
+/**
+ * A language that the project has texts for.
+ */
+export type TextMergeLanguage = { category: TextContainerCategory, 
+/**
+ * How the setting `TextEditor_Merge_Languages` has it, separated by commas.
+ */
+key: string, name: string, 
+/**
+ * Whether it is merged, by the setting. Without one it is the primary language.
+ */
+chosen: boolean, primary: boolean, };
+
 export type TextReplacement = { 
 /**
  * A regular expression of .NET.
@@ -349,6 +438,15 @@ export const kinds = {
   'text/sync/sources': 'query',
   'text/sync/run': 'task',
   'text/sync/from': 'task',
+  'text/merge/languages': 'query',
+  'text/merge/analyse': 'task',
+  'text/merge/state': 'query',
+  'text/merge/choose': 'edit',
+  'text/merge/include': 'edit',
+  'text/merge/clear': 'edit',
+  'text/merge/apply': 'edit',
+  'text/merge/gaps': 'task',
+  'text/merge/fill': 'task',
   'text/coverage': 'task',
   'text/dump': 'task',
 } as const
@@ -368,6 +466,12 @@ declare module '$lib/api' {
     'text/import/clear': { args: OfTextView; result: null }
     'text/primary-language': { args: null; result: TextContainerCategory }
     'text/sync/sources': { args: null; result: Array<TextSyncSources> }
+    'text/merge/languages': { args: null; result: Array<TextMergeLanguage> }
+    'text/merge/state': { args: OfTextView; result: MergeState | null }
+    'text/merge/choose': { args: ChooseMerge; result: null }
+    'text/merge/include': { args: IncludeMerge; result: null }
+    'text/merge/clear': { args: OfTextView; result: null }
+    'text/merge/apply': { args: OfMerge; result: MergedTexts }
   }
   interface ProjectTasks {
     'text/search/run': { args: RunTextSearch; result: TextSearchState | null }
@@ -380,6 +484,9 @@ declare module '$lib/api' {
     'text/import/load': { args: LoadTextImport; result: TextImportPlan }
     'text/sync/run': { args: SyncTexts; result: SyncedTexts }
     'text/sync/from': { args: SyncTextsFrom; result: SyncedTexts }
+    'text/merge/analyse': { args: AnalyseTextMerge; result: null }
+    'text/merge/gaps': { args: OfTextView; result: TextMergeGaps | null }
+    'text/merge/fill': { args: OfTextView; result: string }
     'text/coverage': { args: TextCoverageOf; result: Array<TextCoverage> }
     'text/dump': { args: DumpTexts; result: number }
   }

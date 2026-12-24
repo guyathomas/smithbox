@@ -1,14 +1,13 @@
 <!-- Translation Coverage: which texts of a language the others don't have, or have as they are (`TextCoverageReport.cs`). -->
 <script lang="ts">
   import { SvelteSet } from 'svelte/reactivity'
-  import { Button, ErrorPanel, Progress, Select, t } from '$lib/kit'
+  import { Button, ErrorPanel, Progress, Select, t, Section } from '$lib/kit'
   import { navigate } from '$lib/shell'
   import type { TextCoverageFile } from '../../../bindings/ed-text/tools'
   import { run, useText } from '../ui/shared.svelte'
   import Ids from './Ids.svelte'
   import { useLanguages } from './languages.svelte'
   import { languageOptions } from './options'
-  import Section from './Section.svelte'
   import { formsOf } from './state.svelte'
 
   const { api, view } = useText()

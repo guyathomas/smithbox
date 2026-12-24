@@ -1,9 +1,8 @@
 <!-- Which containers to look in, and in which part of an entry. For the search and the replacement. -->
 <script lang="ts">
-  import { Select, t } from '$lib/kit'
+  import { Select, t, Section } from '$lib/kit'
   import type { TextSearchIn, TextSearchMatch } from '../../../bindings/ed-text/tools'
   import { byOptions, withinOptions } from './options'
-  import Section from './Section.svelte'
 
   interface Props {
     /** The middle of the keys. */

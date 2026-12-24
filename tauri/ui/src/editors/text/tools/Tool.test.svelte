@@ -5,12 +5,13 @@
   import type { PanelView } from '$lib/shell'
   import { PANEL } from '$lib/shell/define'
   import Coverage from './Coverage.svelte'
+  import Merge from './Merge.svelte'
   import Replace from './Replace.svelte'
   import Search from './Search.svelte'
   import Sync from './Sync.svelte'
   import Transfer from './Transfer.svelte'
 
-  const all = { search: Search, replace: Replace, sync: Sync, transfer: Transfer, coverage: Coverage }
+  const all = { search: Search, replace: Replace, sync: Sync, transfer: Transfer, coverage: Coverage, merge: Merge }
   let { which, project }: { which: keyof typeof all; project: number } = $props()
 
   provideProject((() => project)())

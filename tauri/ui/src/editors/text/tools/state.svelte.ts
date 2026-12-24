@@ -1,9 +1,11 @@
 import { onEvent, type ProjectApi, type ProjectId } from '$lib/api'
+import { MergeForm } from '$lib/merge/state.svelte'
 import { Job, report } from '$lib/shell'
 import type {
   StoredTexts,
   SyncedTexts,
   TextCoverage,
+  TextMergeGaps,
   TextReplacement,
   TextSearchQuery,
 } from '../../../bindings/ed-text/tools'
@@ -36,6 +38,11 @@ export class Forms {
   /** The language that it was made from. */
   comparedWith = $state<string>()
   readonly covering = new Job()
+
+  readonly merge = new MergeForm()
+  /** What the last merge added and other languages lack. */
+  gaps = $state.raw<TextMergeGaps>()
+  readonly filling = new Job()
 
   transferTab = $state<'import' | 'export'>('import')
   /** The path of the export that is selected in the list. */

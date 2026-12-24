@@ -1,13 +1,12 @@
 <!-- The exports that are there, and how the chosen one is imported. -->
 <script lang="ts">
   import { platform } from '$lib/api'
-  import { Button, Checkbox, ContextMenu, ErrorPanel, Select, t, tooltip, type MenuItem } from '$lib/kit'
+  import { Button, Checkbox, ContextMenu, ErrorPanel, Select, t, tooltip, type MenuItem, Section } from '$lib/kit'
   import type { StoredTexts } from '../../../bindings/ed-text/tools'
   import { run, settingsOf, useText } from '../ui/shared.svelte'
   import { importFile, importTexts } from './actions'
   import { Mode, modeOptions, scopeOptions } from './options'
   import RenameDialog from './RenameDialog.svelte'
-  import Section from './Section.svelte'
   import { exportsOf, type Forms } from './state.svelte'
   import { missing } from './scope'
 

@@ -1,7 +1,7 @@
 <!-- A heading with what belongs to it, as `GUI.SimpleHeader`. -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
-  import { tooltip } from '$lib/kit'
+  import { tooltip } from './tooltip'
 
   interface Props {
     title: string

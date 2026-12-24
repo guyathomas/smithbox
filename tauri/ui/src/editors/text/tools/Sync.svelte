@@ -1,10 +1,9 @@
 <!-- Language Sync: takes what is new or changed in one language over into others (`TextLanguageSyncTool.cs`). -->
 <script lang="ts">
-  import { Button, Checkbox, ErrorPanel, finishEdits, Progress, Select, t, TextField } from '$lib/kit'
+  import { Button, Checkbox, ErrorPanel, finishEdits, Progress, Select, t, TextField, Section } from '$lib/kit'
   import { settingsOf, useText } from '../ui/shared.svelte'
   import { useLanguages } from './languages.svelte'
   import { languageOptions } from './options'
-  import Section from './Section.svelte'
   import { formsOf } from './state.svelte'
 
   const { api, view } = useText()

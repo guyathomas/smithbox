@@ -127,29 +127,40 @@ pub fn preload(cx: &TaskContext) -> Result<()> {
 /// Its containers are read by [`read_containers`](super::read_containers), except those of the primary language, which are
 /// read already.
 pub fn load_other(cx: &TaskContext, name: &str, model: &ProjectModel) -> Result<()> {
-    let (settings, assets, text) = cx.read(|project| {
-        project.parts.get::<TextBanks>()?;
-        let assets = project.parts.get::<TextAssets>()?.clone();
-        Ok((project.shared.get::<Settings>(), assets, text_of(project.shared.get::<Localization>())))
-    })?;
     let game = model.descriptor.project_type;
-    let list = model.locator.list(FileKind::Texts);
-    let mut bank = Some(TextBank::find(name, list, &model.files, false, game, &settings, &text));
-    let language = primary_language(game, &settings.text_editor, &assets);
-    let wanted = cx.edit(|project| {
+    let language = cx.read(|project| {
         let own = project.parts.get::<ProjectModel>()?.descriptor.project_type;
         if own != game {
             return Err(AppError::invalid(format!("The other project is one of {game:?} instead of {own:?}")));
         }
+        primary_language_of(project)
+    })?;
+    add_other(cx, name, &model.files, model.locator.list(FileKind::Texts))?;
+    let wanted = cx.read(|project| {
+        let others = &project.parts.get::<TextBanks>()?.others;
+        let bank = others.iter().find(|bank| bank.name() == name).ok_or_else(super::gone)?;
+        Ok(bank.of_language(language).map(|container| container.id).collect::<Vec<_>>())
+    })?;
+    super::read_containers(cx, &wanted).map(drop)
+}
+
+/// Puts the containers of another project or of a mod beside those of this one, in place of what had the name. None of them is
+/// read yet. The list has the files to look for.
+pub(crate) fn add_other(cx: &TaskContext, name: &str, files: &ProjectFiles, list: &[FileEntry]) -> Result<()> {
+    let (game, settings, text) = cx.read(|project| {
+        let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
+        Ok((game, project.shared.get::<Settings>(), text_of(project.shared.get::<Localization>())))
+    })?;
+    let mut bank = Some(TextBank::find(name, list, files, false, game, &settings, &text));
+    cx.edit(|project| {
+        project.parts.get::<TextBanks>()?;
         let mut bank = bank.take().ok_or_else(|| AppError::internal("Texts were loaded twice"))?;
         bank.set_ids(project);
-        let wanted: Vec<_> = bank.of_language(language).map(|container| container.id).collect();
         let banks = project.parts.get_mut::<TextBanks>()?;
         banks.remove_other(name);
         banks.others.push(bank);
-        Ok(wanted)
-    })?;
-    super::read_containers(cx, &wanted).map(drop)
+        Ok(())
+    })
 }
 
 /// Closes the texts with all that is unsaved in them. Undo steps that touched them are dropped.

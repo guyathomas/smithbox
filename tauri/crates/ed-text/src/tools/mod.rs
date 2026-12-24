@@ -7,6 +7,7 @@ mod coverage;
 mod dump;
 mod export;
 mod import;
+mod merge;
 mod replace;
 mod search;
 mod stored_files;
@@ -24,6 +25,7 @@ use sb_settings::{Localization, Settings};
 pub use coverage::*;
 pub use export::*;
 pub use import::*;
+pub use merge::*;
 pub use replace::*;
 pub use search::*;
 pub use stored_files::*;
@@ -42,6 +44,7 @@ pub fn register(r: &mut Registry) {
     stored_files::register(r);
     import::register(r);
     sync::register(r);
+    merge::register(r);
     coverage::register(r);
     dump::register(r);
 }
@@ -51,6 +54,7 @@ pub(crate) fn forget(project: &mut Project, view: u32) {
     search::forget(project, view);
     replace::forget(project, view);
     import::forget(project, view);
+    merge::forget(project, view);
 }
 
 /// For an editor that is closed or loaded again.
@@ -58,6 +62,7 @@ pub(crate) fn forget_all(project: &mut Project) {
     project.parts.remove::<search::Searches>();
     project.parts.remove::<replace::Previews>();
     project.parts.remove::<import::Sources>();
+    merge::forget_all(project);
 }
 
 fn words(project: &Project) -> Arc<Localization> {

@@ -60,7 +60,15 @@ pub fn files() -> Vec<(String, Vec<u8>)> {
         (format!("game/{NEWEST}"), of(game)),
         (format!("game/{FRENCH}"), french),
         (format!("project/{NEWEST}"), of(own)),
+        (format!("mod/{NEWEST}"), of_mod()),
     ]
+}
+
+/// What another mod made of the same game: 1 and 2 are changed, 4 is as in the game, 8 is new and 1000 is deleted. It has an FMG
+/// that the project doesn't have.
+pub fn of_mod() -> Vec<u8> {
+    let weapons: Texts = &[(1, Some("Knife")), (2, Some("Claymore")), (3, None), (4, Some("Axe")), (8, Some("Bow"))];
+    container(&[(11, "武器名", weapons), (99, "New", &[(1, Some("Nowhere"))])])
 }
 
 pub struct World {

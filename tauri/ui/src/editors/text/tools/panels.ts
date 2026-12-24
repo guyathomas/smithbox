@@ -21,6 +21,11 @@ export default defineTools({
     category: 'EDITOR_ToolCategory_Data',
     load: () => import('./Transfer.svelte'),
   },
+  'text/merge': {
+    title: 'TEXT_Tools_Text_Merge',
+    category: 'EDITOR_ToolCategory_Data',
+    load: () => import('./Merge.svelte'),
+  },
   'text/coverage': {
     title: 'TEXT_Tools_Translation_Coverage',
     category: 'EDITOR_ToolCategory_Validation',
