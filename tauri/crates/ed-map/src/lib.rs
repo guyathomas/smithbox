@@ -1,6 +1,7 @@
 //! The Map Editor.
 
 pub mod actions;
+pub mod break_data;
 pub mod check_search;
 pub mod entities;
 pub mod generators;
@@ -18,4 +19,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-map/check-search", check_search::register);
     r.module("ed-map/generators", generators::register);
     r.module("ed-map/havok-banks", havok_banks::register);
+    r.module("ed-map/break-data", break_data::register);
 }

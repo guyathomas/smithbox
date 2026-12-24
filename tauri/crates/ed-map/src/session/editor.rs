@@ -11,6 +11,7 @@ use super::navigate::navigate;
 use super::selection::select;
 use super::unloading::unload_map;
 use super::{history, saving, MapSession, MapViews, OpenMap, EDITOR};
+use crate::break_data::BreakTemplates;
 use crate::check_search::VanillaMaps;
 use crate::generators::LoadedGenerators;
 use crate::havok_banks::HavokFiles;
@@ -39,6 +40,7 @@ impl Editor for MapEditor {
             project.parts.insert(VanillaMaps::default());
             project.parts.insert(HavokFiles::default());
             project.parts.insert(LoadedGenerators::default());
+            project.parts.insert(BreakTemplates::default());
             Ok(())
         })
     }
@@ -63,6 +65,7 @@ impl Editor for MapEditor {
         project.parts.remove::<VanillaMaps>();
         project.parts.remove::<HavokFiles>();
         project.parts.remove::<LoadedGenerators>();
+        project.parts.remove::<BreakTemplates>();
     }
 
     fn unsaved(&self, project: &Project) -> Vec<UnsavedFile> {
