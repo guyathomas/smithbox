@@ -61,7 +61,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67, map-actions #77, map-placement-rules #96, map-check-search #97, map-havok-banks #98, map-ds2-generators #99, havok-break-data #100 | | [maps](handover/map-editor.md) |
 | Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35, maptools-recast and maptools-nav-model #56 | maptools-nav-rules, -nvm, -ngp and -generate | [navigation](handover/navigation-mesh.md) |
 | Event scripts, talk scripts | script-emevd-core #64, script-emevd-ui #111, script-emevd-code-tools #112, script-esd-dlse-edd #40, script-esd-core #62, script-esd-ui #113, script-esd-code #113 | | [event scripts](handover/event-scripts.md), [page](packages/script-emevd-ui.md), [tools](packages/script-emevd-code-tools.md), [talk scripts](handover/talk-scripts.md), [page](packages/script-esd-ui.md), [code](packages/script-esd-code.md) |
-| Time acts | script-tae-data #36, script-tae-edit #68 | | [packages/script-tae-edit.md](packages/script-tae-edit.md) |
+| Time acts | script-tae-data #36, script-tae-edit #68, script-tae-ui-lists #114 | | [packages/script-tae-edit.md](packages/script-tae-edit.md), [page](packages/script-tae-ui-lists.md) |
 | Cutscenes | script-cutscene-core #106 | | [packages/script-cutscene-core.md](packages/script-cutscene-core.md) |
 | GPARAM | script-gparam-core #57, script-gparam-ui #107, script-gparam-search-massedit #108, script-gparam-transfer #109 | | [GPARAM](handover/gparam.md) |
 | Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72 | | [Lua](handover/lua.md) |
@@ -135,6 +135,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W38 | The EMEVD Editor's tools and Code window with an installed game: a script is edited, undone and saved, a template inserted, a flag found and replaced. Steps in [script-emevd-code-tools](packages/script-emevd-code-tools.md) | EMEVD Editor tools |
 | W39 | The ESD Editor with an installed game: a talk script as blocks, a value, a test and a new state edited, undone and saved, and the game runs it. Steps in [script-esd-ui](packages/script-esd-ui.md) | ESD Editor |
 | W40 | The Code window of the ESD Editor with an installed game: large scripts, an edit applied, saved, opened in the C# program and run. Steps in [script-esd-code](packages/script-esd-code.md) | ESD Editor |
+| W41 | The lists of the Time Act Editor with an installed game: finding all sources, a duplicated time act with its animation files, imports and exports, and the question before a save. Steps in [script-tae-ui-lists](packages/script-tae-ui-lists.md) | Time Act Editor |
 
 ### With real game files, for each game you have
 
@@ -247,7 +248,6 @@ Last run on Windows that passed: 2026-12-23, #10.
 | A Windows set to Simplified Chinese (`zh-CN`) starts in English, as in C# | core-settings |
 | Text typed in the field search less than 150 ms before another param is chosen may land on that param | param-ui-fields |
 | When a binder is written only in part, all its models stay marked as unsaved. A reload that ends between a save's write and its note has the same effect; the contents are right | sb-edit |
-| When a save finds problems in time acts, C# asks whether to fix them, save anyway or cancel. Save All and the question at exit have no place for that, so the save goes ahead and lists them as warnings | core-shell-ui, before script-tae-ui-lists |
 | When the check for unsaved changes fails at exit, the program asks before it closes; C# closes. **For the maintainer to confirm** | core-shell-ui |
 | The tooltips of Save All and Cancel in that question are missing | core-ui-kit |
 | The Edit dialog of a row makes two undo steps when both ID and name change | param-ui-shell-lists |
@@ -260,7 +260,7 @@ Last run on Windows that passed: 2026-12-23, #10.
 | A `doc-changed` that comes while the first request for a newly selected object is on its way may be dropped, and a link then stays at "---". Found by reading `ui/src/lib/api/resource.svelte.ts` | core-app-host |
 | A save that begins and ends while the params or texts are being read goes unnoticed, and the old contents would be shown as saved. Found by reading `ed-param` `bank/loading.rs` and `ed-text` `text_core/loading.rs`; `ed-model` (`read_then`) has the way to do it | param-bank, script-text-core |
 | The npm package `codemirror` is no longer imported and can go | core-code-editor |
-| The Character Reloader is finished, but no package names it for the pages of the Time Act and Havok Editor, which have it in C# | script-tae-ui-lists, havok pages |
+| The Character Reloader is finished, but no package names it for the pages of the Havok Editor, which have it in C# | havok pages |
 | `modifiedfilter` and `fmg` don't work inside a mass edit | param-mass-edit-engine |
 | The question on first opening a project whether to import row names is asked nowhere | core-project-ui, param-data-transfer |
 | `loading_again_starts_over` in `ed-tae` failed once on a busy machine: each source was there twice. Perhaps a race between two loads of a project; nobody has looked into it | script-tae-data |

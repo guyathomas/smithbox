@@ -1,0 +1,7 @@
+{
+  "Entries": [
+    { "Key": "TAE_Undo_All_Prompt", "Text": "Undo all {0} steps of this view?" },
+    { "Key": "TAE_Rename_Text", "Text": "New name for {0}:" },
+    { "Key": "TAE_Rename_TT", "Text": "The time act's new name, in the format {0}. The number is the category of its animations, so no other time act can use it." }
+  ]
+}

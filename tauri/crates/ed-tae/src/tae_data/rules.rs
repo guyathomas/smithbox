@@ -12,8 +12,9 @@ const FIRST_ANIMATION: i32 = 1_000_000_000;
 const NAME_DIGITS: usize = 3;
 
 /// The tab of the source list that a source is in.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, ts_rs::TS)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, ts_rs::TS)]
 pub enum SourceKind {
+    #[default]
     /// Its animations are in anibnds next to the chrbnd.
     Character,
     /// An object or asset. Its animations are in an anibnd inside its binder.

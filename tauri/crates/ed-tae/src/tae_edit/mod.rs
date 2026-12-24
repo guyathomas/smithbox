@@ -53,10 +53,10 @@ pub fn history(view: u32) -> HistoryId {
     HistoryId { editor: EDITOR, view }
 }
 
-fn words(project: &Project, key: &str, arguments: &[&dyn Argument]) -> String {
+pub(crate) fn words(project: &Project, key: &str, arguments: &[&dyn Argument]) -> String {
     project.shared.get::<Localization>().format(key, arguments)
 }
 
-fn info(project: &Project, key: &str, arguments: &[&dyn Argument]) {
+pub(crate) fn info(project: &Project, key: &str, arguments: &[&dyn Argument]) {
     tracing::info!("{}", words(project, key, arguments));
 }

@@ -166,7 +166,7 @@ pub struct Import {
 pub struct TimeAct {
     /// Without the animations.
     pub data: Tae,
-    compression: DcxType,
+    pub(crate) compression: DcxType,
     pub animations: Vec<Arc<Animation>>,
 }
 

@@ -11,6 +11,7 @@ import {
   defineMenus,
   defineOverlays,
   definePanels,
+  defineSaveCheck,
   defineShortcuts,
   defineTools,
   navigate,
@@ -23,7 +24,7 @@ import {
 } from '..'
 import { clearLog, log } from '../log.svelte'
 import { texts } from '../demo/assets'
-import { overlays, panels, tools, views } from '../define'
+import { overlays, panels, saveChecks, tools, views } from '../define'
 import Notice from './Notice.test.svelte'
 import { demoViews, defineDemo } from '../demo/panels'
 import { inOrder, moved, editors } from '../editors'
@@ -71,6 +72,7 @@ afterEach(async () => {
   tools.delete('param/designs')
   tools.delete('param/draft')
   overlays.clear()
+  saveChecks.clear()
 })
 
 const shown = () => document.querySelector<HTMLElement>('[data-editor-shown]')!
@@ -590,6 +592,34 @@ test('the log', async () => {
   await start(undefined, true)
   await vi.waitFor(() => expect(log.warnings.length).toBe(2))
   expect(document.querySelector('dialog[open]')).toBeNull()
+})
+
+test('an editor is asked before its files are saved, also at the end', async () => {
+  await start((program) => {
+    const { id } = program.addProject('One')
+    program.setUnsaved(id, [{ editor: 'param', name: 'NpcParam', doc: 1 }])
+  })
+  const check = vi.fn(async () => false)
+  const others = vi.fn(async () => false)
+  defineSaveCheck('param', check)
+  defineSaveCheck('text', others)
+  await saveAll()
+  expect(check).toHaveBeenCalledTimes(1)
+  expect(program.unsaved[1]!.length).toBe(1)
+
+  // The project stays open when the user goes back
+  const done = closeProject(shell.open[0]!)
+  await contains(page.getByRole('dialog', { name: 'Unsaved Changes' }), 'NpcParam')
+  await button('Save All').click()
+  expect(await done).toBe(false)
+  expect(program.open.length).toBe(1)
+  expect(program.unsaved[1]!.length).toBe(1)
+
+  check.mockResolvedValue(true)
+  await saveAll()
+  expect(program.unsaved[1]).toEqual([])
+  // Nothing of it is unsaved
+  expect(others).not.toHaveBeenCalled()
 })
 
 test('files that can’t be saved are shown', async () => {

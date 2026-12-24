@@ -71,7 +71,7 @@ fn revealing_new(
 }
 
 /// What the history calls a change, with the place that these objects share in the details.
-pub(super) fn described(project: &Project, name: String, objects: impl IntoIterator<Item = u32>) -> Description {
+pub(crate) fn described(project: &Project, name: String, objects: impl IntoIterator<Item = u32>) -> Description {
     let banks = project.parts.get::<TimeActBanks>().ok();
     let place = banks.and_then(|banks| Some((banks, Common::of(banks, objects)?)));
     let several = || words(project, "TAE_HistoryTool_Several", &[]);

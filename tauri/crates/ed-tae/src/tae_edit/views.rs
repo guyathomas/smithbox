@@ -375,6 +375,19 @@ impl TimeActViews {
     }
 
     /// All of them start over.
+    /// Whether `tae/view/read` has something to do for the view.
+    pub(crate) fn is_waiting(&self, view: u32, banks: &TimeActBanks) -> bool {
+        let source = self.get(view).ok().and_then(|view| banks.source(view.source?).ok());
+        source.is_some_and(|source| source.open().is_none()) || self.waiting.iter().any(|link| link.view == view)
+    }
+
+    /// Something that every view shows changed.
+    pub(crate) fn tell_all(project: &Project) -> Result<()> {
+        let views = project.parts.get::<Self>()?;
+        views.open_views().for_each(|(number, _)| emit(project, number, ViewChange::Selection));
+        Ok(())
+    }
+
     pub(crate) fn announce(project: &Project) {
         let Ok(views) = project.parts.get::<Self>() else { return };
         for (number, _) in views.open_views() {

@@ -41,8 +41,8 @@ Reading needs only the shared lock. Whoever changes something does so in an acti
 
 ## Left to the others
 
-- **core-shell-ui:** before a save, C# asks whether to fix the problems, save anyway or cancel. Save All and closing have no place for the
-  question, so `save` goes ahead and reports them as warnings. `tae/save-check` and `tae/save-check/fix` are there for the question.
+- The question before a save, with `tae/save-check` and `tae/save-check/fix`: [script-tae-ui-lists](script-tae-ui-lists.md). `save` itself goes
+  ahead and reports the problems as warnings.
 - **script-tae-playback:** the models in the binder at `TimeActSource::model` (`PopulateModelList`, `GetPrimaryModel`).
 
 Tests: `tests/tae_data.rs`, with projects made by `parity-app/Generators/ScriptTaeData.cs` for ten games. No real game file was read yet.

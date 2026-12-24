@@ -257,7 +257,7 @@ fn state(project: &Project, args: OfView) -> Result<TimeActViewState> {
         source: view.source(),
         source_name: source.map(|source| source.name.clone()),
         is_action_source: source.is_some_and(|source| source.rules.is_behavior()),
-        is_waiting: source.is_some() && open.is_none() || views.waiting().iter().any(|link| link.view == args.view),
+        is_waiting: views.is_waiting(args.view, banks),
         time_act: view.entry(),
         animation: view.animation(),
         events: view.events().to_vec(),
