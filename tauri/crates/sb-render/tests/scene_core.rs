@@ -544,6 +544,90 @@ fn a_slot_can_be_given_out_again_before_a_list_is_drawn() {
     assert_eq!(picture(&stage, &scene, Look::Shaded, 2), [black, black, black, bytes_of(2)]);
 }
 
+/// Adds, removes, moves, hides and clicks at random, and compares what is there with a plain list of it after each step
+#[test]
+fn any_order_of_changes_leaves_what_it_should() {
+    const SIZE: u32 = 8;
+    struct Known {
+        object: Object,
+        set: RenderSet,
+        number: u32,
+        cell: u32,
+        is_visible: bool,
+    }
+    let Some(gpu) = gpu() else { return };
+    let stage = Stage::new(&gpu);
+    let mut scene = RenderScene::new();
+    let (mut known, mut gone): (Vec<Known>, Vec<RenderableId>) = Default::default();
+    let mut seed = 0x9E37_79B9_7F4A_7C15_u64;
+    let mut random = |below: usize| {
+        seed ^= seed << 13;
+        seed ^= seed >> 7;
+        seed ^= seed << 17;
+        (seed >> 32) as usize % below
+    };
+    let mut clicked: Vec<(u32, Moment, RenderableId)> = Vec::new();
+
+    for step in 0..2000_u32 {
+        let at = random(known.len().max(1));
+        match random(10) {
+            0..=3 if known.len() < 48 => {
+                let set = [RenderSet::Scene, RenderSet::Overlay][random(2)];
+                let free: Vec<u32> = (0..SIZE * SIZE).filter(|cell| known.iter().all(|it| it.cell != *cell)).collect();
+                let place = free[random(free.len())];
+                let (mut renderable, data, [instance, material]) =
+                    stage.object(&stage.square, cell(place, SIZE), colour(step));
+                renderable.selects = Some(SelectableId(step.into()));
+                let id = scene.add(set, renderable);
+                instance.write(&InstanceData { entity: id.entity(), ..data }.to_bytes());
+                let object = Object { id, _slots: [instance, material] };
+                known.push(Known { object, set, number: step, cell: place, is_visible: true });
+            }
+            4..=6 if !known.is_empty() => {
+                let Known { object, .. } = known.swap_remove(at);
+                assert!(scene.remove(object.id));
+                gone.push(object.id);
+            }
+            7 if !known.is_empty() => {
+                let it = &mut known[at];
+                it.is_visible = !it.is_visible;
+                assert!(scene.update(it.object.id, |renderable| renderable.visible = it.is_visible));
+            }
+            8 if !known.is_empty() => {
+                let id = known[at].object.id;
+                clicked.push((id.entity(), scene.moment(), id));
+            }
+            _ => {}
+        }
+
+        for set in [RenderSet::Scene, RenderSet::Overlay] {
+            let there: HashSet<RenderableId> = scene.iter(set).map(|(id, _)| id).collect();
+            assert_eq!(there, known.iter().filter(|it| it.set == set).map(|it| it.object.id).collect(), "{step}");
+        }
+        for (entity, moment, id) in &clicked {
+            let number = known.iter().find(|it| it.object.id == *id).map(|it| SelectableId(it.number.into()));
+            assert_eq!(scene.picked(*entity, *moment), number, "{step}");
+        }
+        for id in gone.iter().rev().take(20) {
+            assert!(scene.get(*id).is_none() && !scene.remove(*id), "{step}");
+        }
+        if step % 100 != 99 {
+            continue;
+        }
+        let groups = stage.resources.update();
+        for set in [RenderSet::Scene, RenderSet::Overlay] {
+            let mut list = DrawList::new(&stage.gpu);
+            scene.list_view(set, &view(Look::Shaded), &mut list);
+            let mut expected = vec![[0, 0, 0, 255]; (SIZE * SIZE) as usize];
+            for it in known.iter().filter(|it| it.set == set && it.is_visible) {
+                expected[it.cell as usize] = bytes_of(it.number);
+            }
+            assert_eq!(pixels(&stage.draw(&list, &groups, SIZE)[2]), expected, "{step} {set:?}");
+        }
+    }
+    assert!(gone.len() > 400 && clicked.len() > 100);
+}
+
 #[test]
 fn each_look_and_pass_has_its_pipeline() {
     let Some(gpu) = gpu() else { return };

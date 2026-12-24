@@ -1,6 +1,6 @@
 # renderer-scene-core
 
-**Unfinished: written and tested, but no second agent has checked it.** Module `scene_core` of `crates/sb-render`: what a viewport
+Module `scene_core` of `crates/sb-render`: what a viewport
 draws, and in which order. The C# is `Renderer/Scene/{SceneRenderer,RenderScene,Renderable,IDrawable}.cs` and
 `Renderer/Structs/{RenderKey,InstanceData,PickingResult}.cs`.
 
@@ -9,7 +9,7 @@ draws, and in which order. The C# is `Renderer/Scene/{SceneRenderer,RenderScene,
 - `SceneResources`: the graphics card's memory that all viewports share (geometry, instances, grass, materials, bones, textures),
   the samplers and the pipelines. One for each graphics card.
 - `RenderScene`: the renderables of one viewport, in two sets (scene and overlay). `add`, `remove`, `update`, `picked`,
-  `list_view`, `list_shadow_casters`, `list_depth_casters`, `shadow_caster_signature`, `request_wireframes`.
+  `show`, `toggle`, `list_view`, `list_shadow_casters`, `list_depth_casters`, `shadow_caster_signature`, `request_wireframes`.
 - `DrawList`: the draws of one pass in batches. `record` draws a `Part`: all, opaque, transparent, screen effects.
 - `scene_changes()`: how other threads change a scene. The thread that draws a viewport owns its scene.
 - `InstanceData` (96 bytes, the same as in the C#) and `InstanceData.wgsl`.
@@ -55,7 +55,8 @@ Left out: frames in flight, fences, command lists, delayed disposal, the transfe
 
 ## Not checked
 
-- No second agent has compared it with the C# or tried to break it. That found 16 to 36 faults in each package before this one.
+- One reader who hadn't written it compared it with the C#. `ToggleDrawFilter` and `SetDrawFilter` were missing, and are there now. Nothing drew
+  wrongly, also with 2,000 random changes. That is one reader, where each package before this one had two to four.
 - Only read in the C#, not compared by a fixture: `SubmitBatches`, the budgets of the upload queue, `IsLoading`, the order of slots,
   when wireframe pipelines are made.
 - DX12, Metal, any real card, and what happens without memory for the arguments of the draws. On DX12 the first instance of an

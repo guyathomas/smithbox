@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use sb_settings::RenderFilter;
-use sb_viewport::{BoundingBox, DisplayGroups, DrawGroups};
+use sb_viewport::{filters_overlap, BoundingBox, DisplayGroups, DrawGroups};
 use wgpu::RenderPipeline;
 
 use super::render_key::RenderKey;
@@ -116,6 +116,16 @@ impl RenderScene {
             pipeline_numbers: PipelineNumbers::default(),
             has_new_wireframes: false,
         }
+    }
+
+    /// Shows or hides the kinds in `kinds`, and leaves the others as they are
+    pub fn show(&mut self, kinds: RenderFilter, shown: bool) {
+        self.filter = RenderFilter(if shown { self.filter.0 | kinds.0 } else { self.filter.0 & !kinds.0 });
+    }
+
+    /// Hides `kinds` if any of them is shown, and shows all of them otherwise
+    pub fn toggle(&mut self, kinds: RenderFilter) {
+        self.show(kinds, !filters_overlap(self.filter, kinds));
     }
 
     pub fn add(&mut self, set: RenderSet, renderable: Renderable) -> RenderableId {
@@ -275,5 +285,30 @@ impl Traits {
             can_glow: renderable.can_glow,
             hidden_in_wireframe: renderable.hidden_in_wireframe,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn kinds_are_shown_and_hidden() {
+        let (piece, light) = (RenderFilter::MapPiece, RenderFilter::Light);
+        let both = RenderFilter(piece.0 | light.0);
+        let mut scene = RenderScene { filter: piece, ..RenderScene::new() };
+        scene.show(light, true);
+        scene.show(light, true);
+        assert_eq!(scene.filter, both);
+        scene.show(piece, false);
+        assert_eq!(scene.filter, light);
+        // One of them is shown, so both are hidden
+        scene.toggle(both);
+        assert_eq!(scene.filter, RenderFilter(0));
+        scene.toggle(both);
+        assert_eq!(scene.filter, both);
+        scene.show(RenderFilter::All, true);
+        scene.show(light, false);
+        assert_eq!(scene.filter, RenderFilter(RenderFilter::All.0 & !light.0));
     }
 }
