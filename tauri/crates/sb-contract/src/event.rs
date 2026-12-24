@@ -16,6 +16,7 @@ pub enum Event {
     Task(TaskInfo),
     Navigate(Navigate),
     ProjectsChanged(ProjectsChanged),
+    TexturesSaved(TexturesSaved),
     Log(LogLine),
     SettingsChanged(SettingsChanged),
     ViewportChanged(ViewportChanged),
@@ -111,6 +112,15 @@ pub struct FilesChanged {
     pub project: ProjectId,
     /// All of them, not only those that changed.
     pub unsaved: Vec<UnsavedFile>,
+}
+
+/// Containers with textures were written, so scenes and icons that show some of them load them again.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TexturesSaved {
+    pub project: ProjectId,
+    /// The paths of the containers in the game.
+    pub files: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]

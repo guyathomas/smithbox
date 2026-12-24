@@ -1462,6 +1462,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-texture"
+version = "3.0.0"
+dependencies = [
+ "base64 0.22.1",
+ "parking_lot",
+ "rayon",
+ "sb-assets",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fields",
+ "sb-io",
+ "sb-project",
+ "sb-settings",
+ "sb-texture",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2123,6 +2146,7 @@ dependencies = [
  "ed-sound",
  "ed-tae",
  "ed-text",
+ "ed-texture",
  "sb-contract",
  "sb-core",
  "sb-edit",

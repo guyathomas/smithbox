@@ -6,7 +6,6 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use parking_lot::Mutex;
-use sb_assets::tpf::DxgiFormat;
 use sb_assets::Tpf;
 use sb_containers::{unwrap_dcx, BinderFileHeader};
 use sb_contract::{AppError, Part, Result, TaskContext};
@@ -15,7 +14,7 @@ use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{FileSystem, VfsPath};
 use sb_settings::{Localization, Settings};
 use sb_texture::dds::Texture;
-use sb_texture::{convert, decompress, is_compressed, is_srgb, resize, write_image_file, ExportFormat, Image};
+use sb_texture::{thumbnail, write_image_file, ExportFormat};
 
 use super::textures::{texture_name, TextureIndex};
 use super::tpf_names::{packed_files, texture_names, TPFS};
@@ -27,9 +26,6 @@ use crate::material::{name_key, same_name};
 const KEPT: usize = 48;
 const SMALLEST: u32 = 16;
 const LARGEST: u32 = 1024;
-
-const RGBA8: DxgiFormat = DxgiFormat(28);
-const RGBA8_SRGB: DxgiFormat = DxgiFormat(29);
 
 /// The pictures that were made last.
 #[derive(Default)]
@@ -171,38 +167,11 @@ fn picture_of(dds: &[u8], size: u32) -> Result<Vec<u8>> {
     let failed = |error: &dyn std::fmt::Display| AppError::invalid(error.to_string());
     let texture = Texture::read_dds(dds).map_err(|error| failed(&error))?;
     let (width, height) = (texture.metadata.width, texture.metadata.height);
-    let scale = (f64::from(size) / width.max(height).max(1) as f64).min(1.0);
-    let scaled = |length: usize| ((length as f64 * scale).round() as usize).max(1);
-    let (small_width, small_height) = (scaled(width), scaled(height));
-
-    // The smallest of its mip levels that is large enough, so that little has to be decoded
-    let levels = texture.images.iter().filter(|image| image.width() >= small_width && image.height() >= small_height);
-    let level = levels.min_by_key(|image| image.width() * image.height());
-    let level = level.ok_or_else(|| AppError::invalid("The texture has no image"))?;
-    let mut image = rgba(level).map_err(|error| failed(&error))?;
-    while image.width() >= small_width * 2 && image.height() >= small_height * 2 {
-        let (width, height) = (image.width() / 2, image.height() / 2);
-        image = resize(&image, width, height).map_err(|error| failed(&error))?;
-    }
-    if (image.width(), image.height()) != (small_width, small_height) {
-        image = resize(&image, small_width, small_height).map_err(|error| failed(&error))?;
-    }
-
+    let image = thumbnail(&texture, size as usize).map_err(|error| failed(&error))?;
     let mut picture = Vec::new();
     for length in [width, height] {
         picture.extend(u32::try_from(length).unwrap_or(u32::MAX).to_le_bytes());
     }
     picture.extend(write_image_file(&image, ExportFormat::Png).map_err(|error| failed(&error))?);
     Ok(picture)
-}
-
-/// The colours stay in the colour space they are stored in, which is what a screen shows.
-fn rgba(image: &Image) -> sb_texture::Result<Image> {
-    let format = image.format();
-    let target = if is_srgb(format) { RGBA8_SRGB } else { RGBA8 };
-    match format {
-        format if format == target => Ok(image.clone()),
-        format if is_compressed(format) => decompress(image, target),
-        _ => convert(image, target),
-    }
 }

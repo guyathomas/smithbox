@@ -1,0 +1,4028 @@
+{
+  "Game": "DS1R",
+  "Files": {
+    "game/map/m10/m10_0000.tpfbdt": "QkRGMzA3RDdSNgAAAAAAAERDWAAAAQAAAAAAGAAAACQAAAAkAAAALERDUwAAAAQUAAACJERDUABERkxUAAAAIAkAAAAAAAAAAAAAAAAAAAAAAQEARENBAAAAAAh42gsJcGOYzczAwMIABMxMDDVASoQRxGFkSGCAgAlA/hMgncbABMQQUMLEwHABSLMCxfKgYi7MCLFiqFiuoUF8IoSMz2OYtmeiP4NvZkVqCli9S7ACyD52AS4GASANwg1gmyGYFKDAAPGDS4ShAVYFAphCHiAvQ9kw+6znpb0PdX3zc93yiKuTvNebnfs9WaZVJbz/XxzvH1MX91Nzd2fX7TqYY9CpNtd6SU8e9w8d6d5V/TPE3K59/Gb+/khWQq/5tQcG1Tx9SZPj2qRfF75nYuHQ3KnApxxi8fhC6c+ZSca3xUJmaB/fyP/P/Y9Vv/brenbTV3scl+dqbu7+McNaEjlMOIA0CDtA3cdE5TDhEHDAEEvCEiYOV2TDr9mGS+66IfTyCM+PwLzD65d+Ml6h9WTBeYnLT+8x2dq8FktaH782Vf3tVPFTx17Pf7VqqVd4Io/Op2LTPDvXKz/5V3coPnq3P4XR/pSbkLAUbfwYYkqsH60tdjy7de9lgY2mvfpDidkc8ran9v5+5eghPu2Y5L3I6K4jMTMOhh9Z6/yjrtn6kMRL3XLuX3Mk97wL+J5/3kXiwsTHZ7cktdbf2hDV33a0Jp219f9A+yduXyFHnvvJ518ztdTfLMjl3Zqydk7UAt5J3wpffnp5flq97r4WPucocXOBkymqMXP7j0+v8PR8xVqxd+N9wT9x1/+qXl71U086/lS0b2n3ROvnZpEAJgDXr0RDWAAAAQAAAAAAGAAAACQAAAAkAAAALERDUwAAAAUkAAADYURDUABERkxUAAAAIAkAAAAAAAAAAAAAAAAAAAAAAQEARENBAAAAAAh42gsJcGNoZmFgACIGBmYmhiVAagMDmMPQASQZGSCAB0LZMzA0ODIwLNgfApT4AFXXB1XjwsTAcAEozgoUmwYVEwEaLAAWY2SYDTWPCcU8FyeQebmGBvFJDGAyPo9h2p6J/gy+mRWpKWBzXYIVaoA0uwAXAweQBmEFqFnMDKQBkD6QX10iQgyxyXMIOGCItflO1XA9HpviIXXT8rRd0MbFiWss1r77U1L1vPHkih3SNrXd81tFL74MYUwTNpoTdPQvsnt5oH71oKN7D08PVFgX6zp594T/c/fYzzsz+2JFhLn77ZM3NBRbTJQZZx+LPs5h8kW5my93VZPx/6ltcSdePmGXfVWzp92j1eZA/PS+5GsJ5dNmLFv3xvPknIipNyfNVsuxkp28osDbe82auf5+fMJfzmuY8J3QdzKTvqJ4PwXZvwJAGoRBnqXQv6bE+nfW59iCC3ofdLze/BKY+2t3Z/KxDbE9cTbfn5df9s95vstm5botUltb/v90eVTr7KFaeys1lEF73zQRm22pnRFRCw4kGe5Ne++24PL949skVj34uf7gr58vxZ731QnPqkgO+LVs/hIlKcHu/X2TjzYppLDXZkbv3XY8LmHbyupF9kGh52yanyiIl7Qffa7MlJOmMuWYVtk0A5llM4097N9VzM/zybE42vHPxvkD58Op1yYd+fhrouiWihN7VDZOe7nxxvU2frWK69OMF8ye2vW8rcev/QJbXphrTNKrb83rhUU+iXZnSTRfyo/dpbcv8muD1kQng6taxx45NU3SXGPdGPJMvmdlw/+aXM4a8SIfhxmv0x4dSHWst32pY+T5vDVS1fh2mvu8Mz4M2iJX1CKFgqcxvlp++FSVjFD6o8W1vtumvFgf9nj6058/5aQeTQ3IjXhy7cZs97/3pkXv3B98f48mtvQ7ARKl8PKAWvEJSSyo4E05k96ejewfOlY+f3J6Kf/fM0s25U3nlPytdX2ipO0Xb32FCw0PH62QeWXPE/q2+MrndRf2xWr+Z3vxKJaN5Yn8202TY3cc+aWiJ6XccUKva4tOe9jjx5510xX1pV7Ma7692PxUUOSh/t0CPzsXLrFcYH4jVs+wfh2DzRLjP9Ydq4TaVts1BP67Y/hpzhnXV5HLb8U2/HDsAgDZyWpzAAAARENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABSgAAANhRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaCwlwY2hnYWAAIgYGZiaGJSCaEUJ0QJnMQMzDAAb2DAwHnBgYFuxfApT4ABZiZuiDqmNEUacDVjeFiYHhClAgDSg7DSLHkAE08ABQMSsDE8NsqFiuoUF8MoSMz2OYtmeiP4NvZkVqCkjOxSVYoQZIswtwMQgAaRBuQLKTFKDAAPGrS0SIIVYFAphCa1WPBhunPWP6lrrT3+KPjs2UzRlij/5Eztvdn9EhFvmoW6pQj1vHc+Z95vCNJUsM97vGGu9Z2aOwauMZtRmL/8a9mdOsZ3L8rAK/t1SHcLf3k1+dF5S0Hs21+PfrWK0964avD5dkiXws+/O9wlaloJ+ZRy71uQ7fpdsmnP+99C0ZAh5yzVJB9j8PNIw9kOKGmv7nEHDAEOu5serNPp2Vv9+tEI+4uUiZLT9RZJn74e8aMZJXs2Pm/dX7vLzxl4G796WFxt4RFh2GPxgW/Nuv5Gt78mHThCVhdvP9V71IMVTQuKou6sgqXD7//eUXd7N2z7flWZa5XXLd9mXVSVN+rw1Q+X/9+qlrqx54aAU6IfuXA+QmIHZgoDS+DQ2wKsAS30kMiHCF2bch986+E5n86gX5RxfV13yct/4l66SPJyZrx9mnXpf++ZKpb4O3fUmqWd6JxWlW0ktXXQ34wnu52PHji5sbEjqYLbjLsaVhkOEg85nI9lOIKTZ5bHFouFHLc9P0U75JEQI7pkxoU38t1uezPyntMMu67P4Z77aGT7izZN7JIwp3yhe3NS5Y/rl445PuPJMT/Oe8012Yday2Fi/eobHj9YtY9a+brkjfeaIUu+vH3c3Jbkonzl4LSqqXXW/zVujei3rr9pPtyRVNnz9/THN57mESyyQQMzX+tejUXytuMM3QPcVmdbe+QETn/7kFV24+eS07/Ur1/ddMTUHy/kXGPbvn10cfU0/g4jx52POqQO/XbiGDVXcFWNp3OB5vebHP4N+DBS56ChVCe7qFe7m2TxX7+CVmiq1j5/pVs34sakm4reQ982iG6Zm4K0L/S+RONv06r6R9dUK35qc94R9mTtG42huz4YNT4SfdB6pTOxptz2Y91Vig2RDZ5T1NcRmHgIvxqTU2ReJ5Nx067nz12vCbacXW92+5Cz7/CzW5mBqpcPqlzJxPp+4AABy1YTA=",
+    "game/map/m10/m10_0000.tpfbhd": "QkhGMzA3RDdSNgAAdAAAAAMAAAAAAAAAAAAAAAAAAABAAAAAcAIAABAAAAAAAAAAaAAAAHACAABAAAAArQMAAIACAAABAAAAdgAAAK0DAABAAAAArQMAADAGAAACAAAAhAAAAK0DAABtMTBfYS50cGYuZGN4AG0xMF9iLnRwZi5kY3gAbTEwX2MudHBmLmRjeAA=",
+    "game/obj/o1000.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAACZAAAAS1RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMTYwdzEPMmNgKGFgYGABYndGBjhwAOI3zAwMAVCxBijfAarWgZWBQQNIb4TxQRjICACKg7Q8hvIdoOZN4GRg0ATSYlDz/Kxi3IIC3GNSEksSYzz9QlyDgvz9Q+LLM/OMjWLyk7Ji8g0NDAwgpF5JQRqxGopSE1NyU/VKKkpIsiLekBRLUnMLSirBGuAgJMCNoZgZEhYMzEwMNUDqARCzMjAzJEDVxAD9rgLEacAQgmltYGJgOAJmMTPkQcVcgOasALOYGIqhYmCLIWR8HsO0PRP9GXwzK1JTwOpdghVA9rELcDFwAGkOaHwwgk0lDShA49MlIsQUmzyHgAOGWG/XfIWprxe3V+bPF99fuWK7VHF26+4Jjkxps8otmeZ9uux+d/rcpz0bvpm2d36VZZiQbtnx9c0GR9s/nnN2/S7JarlVc/rCw4dcl/oOl/gbs3s/TeXkZ6hayarENn92sOelLU2nkf3HA6RBeALUf4wYriHWf4YGWBUIYAolMSDCEWafwbo2vW3pmjYfub782x76MSWLy7B8xSkn120du/k/NRtEXJpkEt158YjTnWciU5eFTqo5JJf4o5ZxZVq2Q7nuaknPvFuztVUUpt2a4fZ+1qGta+YnfrPzvaJkfvvCy3PvPSOnTTs8Z9luLs28GB3nE5v60p9t2LdAzDznTKn3ogPRVoHLJtqtj7iuyv9xinn7I4UJkS0+mczY0oACA6VpAHsYYUsDHljCKE7rm1qUhNc5Y662jZ1MZhMOLDzLc2991+qnn+SKP5qblL78Faj74P/Wm16ZIddn3TvfiM8PTGT7IcSQWD8kz0ldt8DbMf3XtTt/rgmc6NvIsf7g6y8HS6M3CbIpzYmR+LJd0Hfqot6pILUlqRUlyHpB+X89Uv6fwgBJo6xA18MUgvL+HjALUj6AwANGhLo2qFgB0LMXGCFlRzcDIp3zQKTtGRh+ODIwLNgPLbmgpYIh3nKBBRoeAgyU5hvs5QK2fNMTztAp5nCeT7NhQv6tD8FvaRO/lKXRyiPs8v+rf/JXSTHPE/F9ybKx/cPDM37vS9QWFS31mx/dzN7464T/w65ZAx2WtZ+ietj9bDZ5JU/QvjL5RwyyewRgWhjpV+bva5g2OUhxy/m/obN4dj34buL+dC5D8kqLxR/Of979UnfS5/87A/5EH7d6Nitn69eTLQVf5hwWVdp2oFzU/dOiZt0fT88fXs7D2P/rRv3q7WnfPjvfyon7J68mnm9j52S9JVN1+46FbU8NlcrzUxa9mlr+L6pBkUXCVEX/5v7twVnn9oe45Ud9+X8kn1dw+9f3M2utm37YPjkouSHgw+TO48f17u5YuUEgpsq66f9UAeFPCQ4mU2OaTaN1Xv61niqXlVj6d8V94//edp2KB9xL7fw2sO79sD7uS7bzz6bu/ZuuHIu5oNg5I8NkX+KXb9zWh94+fTfbx/SG3i7mxkkpzzYW93RviUopC96yzePiv77d6S/0G7nnzFVJm/9WV1SOg43Zj/ddRlbYg9jySZZPWFJuLfg/e0bS41siV9NVRXPNE0zXrHdp+rAg6M8kf+UpXCn2iVbCvWLN+YsVin9IMLo6AACXVQJu",
+    "images/MIXED.dds": "RERTIHwAAAAHEAoAEAAAABAAAAAAAQAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFhUNQAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAACUylaE7Hazk2NADRr87g0OV+zc/H0SnK6lCOYd6B28/bEH3eJcqD0FFs524LlKD/SfIiobQlhBgi6o3uOPlatGhA9p9BErsq6v1+aum7v1W/nxfsbyobtYxluztMpZdYAjMFyp4Bvjc3B7a2pykuZzs4LqnhfkU+NUES61eP7kVWJlimpfS3vdDQpVdzVQ5TN0QAFHb9ZpPt14Vc7tLvtylxUHDAd8FGcHDJEMj9uuBCv7QTj8nOaM/EyN5vas8N8P4uAfSNgr+CuZP2JFXK8BylCi8e3CdfovexC77i1xWxux/az7jrtSz0gMY1yERp+cixulCf7yTG3l8M3Ibwn+",
+    "images/added.png": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAu0lEQVR4nCWNsQtBURSHf8MrSbf8BzYj5R9gMBsVykAWm0HJcr3hJSbZLKa3vLIZjDKxmJAyGmWhKJvv9oav75xzf/ccT/qNjC7WaCujLASwgYNvdLOeUmsr3UUQyr70wglmNTwQgaLiQBNKPIR4AVfqjwvsacbwhRkbjjyscJI+dCdaNEPFPyswpZ/jJ8Gd29CgqDKc4DfO4zqBDBR8Al2KHsM0PuMcoYj6Acad6FME0IYOnAgtFW+N9AcR1DIOXiWYowAAAABJRU5ErkJggg==",
+    "images/big.png": "iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACKElEQVR4nC2TTUhUURiGP0NCHMaFMjCCf2lI/oFi6iKIIHEpQkjkmNoPTAutQdQcF95uTbQIYkRTpIUFLhQSF1YGFkIROkIQjdnKBElxkxGZPwxoz+c5Aw/v+5773e9+95w7ySKVR16JuV5Zd7wSRMNoinhlFu9Dy8mFaD6ssLZGLhNTs0iOkhvRCLotyeLpF5EgfIH3jkiBK3IBfwJ/Ez2AYdZ+kc/gP0OAXEPuhgS+ibWo3u/SkCElxIUAOg/34TWcPS4QOURfcH0L/YjWo0O2JuyaIR6Jub9EJ2zGtMIOjEAHBbcoTMLv4w/x7WIa6fpVMTkX34FOwRr4ocehYTXmh04DXZAGSTTyoGN2qlf6MBos4kfxVyAH9liLwjTrP8mf9JUnMW0wAKfgJTRQNEvRGFqLZujNaBc5Yl/7JLzRPUTH7RuW6YQeirLspr6D81BK4SX0Ldpsm94lb6IhdAmes95H7sQ/xI/id3TCGOYaizegW58CT/RwKGpQz/Xb+LhjTvgefg7vwDkxr7yKfoWYTrjLQhHhqf1MFlzzCeWTv+nJk5/ht9FlfXXdfLslvfgjNBvNPJ6ShhuEQe3umidq82KKBsgP0ApoYe002ijG++CDaxquQx7X9JfQz8ZPuCxmGpei347ZoxW0jnwdrSIXiJlynjyh3xx60TbU7SokP9Y9TCfUQro9GD31OPyDVPhubyqy36tuy1/7z9qFOzzkD81m8FvOf0QJtFdo/mG8AAAAAElFTkSuQmCC",
+    "images/broken.png": "AQID",
+    "images/mixed.png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAARklEQVR4nBWKwQnAIBAE5+FPrgIhtSTYgaQfuSrsQ9KD5JOW4t5jdmFnE6zfeDEOcXkiP8Anmiu6hqo+xRQlHmGH7N3BfQOdLgwoSBFr7wAAAABJRU5ErkJggg==",
+    "images/small.dds": "RERTIHwAAAAHEAoACAAAAAgAAAAgAAAAAQAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFhUMQAAAAAAAAAAAAAAAAAAAAAAAAAACBBAAAAAAAAAAAAAAAAAAAAAAACegIjMjwE/fq0CBCkhwmC6wYQWV8bf6711ChXJyxmexBwGxnKssy0pe8li2SHGZAzjrTGBBx9Vvg==",
+    "project/font/extra.tpf.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAB7AAAAVMRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaCwlwY+BkZ2BgZQACZiaGFUDqChCnMTAydDBAQA0jA8MeMIuJoQ8qZsHEwHCBEaSPmWEaVIyDBaiXEaSXiWE2VOwOK0JsIZAPZDIAlTHwQKTtgdiJgWHB/tSKkqJEBjAZ78cwbc9EfwbfzIrUFIbElBQgyeDiEqxQA1TMLsDFwAGyC4gdoOYxMpAGFKBucIkwNMCqQABTKAkUPFA2zD493e7vJgvNJzaHqHcevO+mq/XRWHPaTw/m75sS/qofyio9IBWwoOzmhm+R/+e2vwu8vO/+K4fMFZe5TZ92/G90sMw6gM1PClDzmajsJw4BBwwxDyx+Mju2dBef0enFBw+uqDlSuyfJLq91t2L0xueqLT56EcJ//hi7c29u/eLRiOx2AViQMULMYcawiVi3h5gS6/aEV6tXGt9j3dJk4H6G1eNiKe8SM60XPGVHxOov8k+ysswPOGSYyOzbOCHDxXbS7aDOY9wn6o90Nd4MKX4+eQvvVyX37zdqnMQLivYrLTu05PyTl0e+cbGc3FXy5PyLu29ldp1tLlL6Opv5qtv6WWEHFj3ZZ9ra//f8XqaPET1Nn9dEWjWFsoQo+zfe9Hz2bn10ZvGviwwCmyPi5F4LNDSezJTg13xTIs6w2+9g/ubVruIP+ZZ3PJ244fOcZY9UzCVdFp/bkW947eihZ4FFds32CxnWSLBxMt74+eR6ukyP26TPJxdyyS74ZSPiKON9wKw4SHfz76Vm3AYCTqeuXp5+cpdFTUjsirmVigys+SxH324TP1TYYpUxYWHM85kTjwefVl/q3fb4fM6NU1s3T/o9/xh7tlL3JqEkof6g5be+l/Fzbzxrcu/UDjuu56tfLjvfdnUq07QHuvnWC3YcmbTbxPpLCb74pEdaxJa/jhw78NtPR2IJu8ZuZ44awRuJUx/OKdWtkTL/y3Xuk1n7G5UWwfOOsyYyhk2f0c/hv2mHpozQmRt8PdO8lh0OVPLadHHhebmWLKdpx5kfuN6b8kbwhVfgkmvKu4TFvle1zr7mcJ/n6fF3lga6vs9bvU/+OLmOKW7KbfYLy+6se7aHo/fD3t8fDjFY/Dz79/oOGZY9ATc+Svl4VKix/bbkT+OUZK9VXxCr2RXF9n3CVpOEvUqvTr/svvp14R7X8mlfvnR+vPhhy9eoCTXLJx2tfaW0e7LLMc8b/s61tc5Ct7Ojn06ellrDtv9ofVbSpDyVsGMRXHUMm4wvrJKxWhdSVPi4TkXx4H998VyZP2ePRD93eyCvtv0Ve2z2ik2HXns6hWcF8bY/zvNNCpvmMCeR+UleyeFrkX16u9tuK+6o4LdxPqd9ZFL1tsvM1yfvOa+wKuv3YIxT0+qPK/U2ZZqs4fe9LbpvauezuV7rjqz2rCnkvOupypKx6kryxpWTFzEsW3UiQPmXwdxj8ftmbdW90dFpWGquelWeb/nyxeybeF9/dZ6zhOVPtFqTY7bYy/TMTbV/bqmXy2XdutC1c0VNmObrnSUnwyU7r/Tocn/6tnO/6XLbr2pc158WX79x8HKl0+aV2hINMaXzhGZ+0fD7maNdoigYIpTVbiAnfIXhY1341ijPqqTj9yyTDnBqxxg+6nzNviZlwSFVAw+lXz9zOkrWTHG0O8dSx5U89cW6KRz2Wv+sO1/8dJXc9tlU0sj+7JMzt7xjpkl9FmnN+etxfofwBA2OH7/3PZ5fnV7d7T3jtc+paRulL3usXinArc5S/eeP57/7Sz5quV9Se2l94at0/4rqWQpGm+TmOLjXxD9/P+2ecn2WYU/2l1+KzUe6jKZXbO1tSAYA44dKgQ==",
+    "project/map/m10/m10_0000.tpfbdt": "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",
+    "project/map/m10/m10_0000.tpfbhd": "QkhGMzA3RDdSNgAAdAAAAAQAAAAAAAAAAAAAAAAAAABAAAAAyQMAABAAAAAAAAAAgAAAAMkDAABAAAAAAQIAAOADAAABAAAAjgAAAAECAABAAAAArQMAAPAFAAACAAAAmwAAAK0DAABAAAAArQMAAKAJAAADAAAAqQAAAK0DAABtMTBfYS50cGYuZGN4AG1pbmUudHBmLmRjeABtMTBfYi50cGYuZGN4AG0xMF9jLnRwZi5kY3gA",
+    "project/obj/o1000.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAACZAAAAS1RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMTYwdzEPMmNgKGFgYGABYndGBjhwAOI3zAwMAVCxBijfAarWgZWBQQNIb4TxQRjICACKg7Q8hvIdoOZN4GRg0ATSYlDz/Kxi3IIC3GNSEksSYzz9QlyDgvz9Q+LLM/OMjWLyk7Ji8g0NDAwgpF5JQRqxGopSE1NyU/VKKkpIsiLekBRLUnMLSirBGuAgJMCNoZgZEhYMzEwMNUDqARCzMjAzJEDVxAD9rgLEacAQgmltYGJgOAJmMTPkQcVcgOasALOYGIqhYmCLIWR8HsO0PRP9GXwzK1JTwOpdghVA9rELcDFwAGkOaHwwgk0lDShA49MlIsQUmzyHgAOGWG/XfIWprxe3V+bPF99fuWK7VHF26+4Jjkxps8otmeZ9uux+d/rcpz0bvpm2d36VZZiQbtnx9c0GR9s/nnN2/S7JarlVc/rCw4dcl/oOl/gbs3s/TeXkZ6hayarENn92sOelLU2nkf3HA6RBeALUf4wYriHWf4YGWBUIYAolMSDCEWafwbo2vW3pmjYfub782x76MSWLy7B8xSkn120du/k/NRtEXJpkEt158YjTnWciU5eFTqo5JJf4o5ZxZVq2Q7nuaknPvFuztVUUpt2a4fZ+1qGta+YnfrPzvaJkfvvCy3PvPSOnTTs8Z9luLs28GB3nE5v60p9t2LdAzDznTKn3ogPRVoHLJtqtj7iuyv9xinn7I4UJkS0+mczY0oACA6VpAHsYYUsDHljCKE7rm1qUhNc5Y662jZ1MZhMOLDzLc2991+qnn+SKP5qblL78Faj74P/Wm16ZIddn3TvfiM8PTGT7IcSQWD8kz0ldt8DbMf3XtTt/rgmc6NvIsf7g6y8HS6M3CbIpzYmR+LJd0Hfqot6pILUlqRUlyHpB+X89Uv6fwgBJo6xA18MUgvL+HjALUj6AwANGhLo2qFgB0LMXGCFlRzcDIp3zQKTtGRh+ODIwLNgPLbmgpYIh3nKBBRoeAgyU5hvs5QK2fNMTztAp5nCeT7NhQv6tD8FvaRO/lKXRyiPs8v+rf/JXSTHPE/F9ybKx/cPDM37vS9QWFS31mx/dzN7464T/w65ZAx2WtZ+ietj9bDZ5JU/QvjL5RwyyewRgWhjpV+bva5g2OUhxy/m/obN4dj34buL+dC5D8kqLxR/Of979UnfS5/87A/5EH7d6Nitn69eTLQVf5hwWVdp2oFzU/dOiZt0fT88fXs7D2P/rRv3q7WnfPjvfyon7J68mnm9j52S9JVN1+46FbU8NlcrzUxa9mlr+L6pBkUXCVEX/5v7twVnn9oe45Ud9+X8kn1dw+9f3M2utm37YPjkouSHgw+TO48f17u5YuUEgpsq66f9UAeFPCQ4mU2OaTaN1Xv61niqXlVj6d8V94//edp2KB9xL7fw2sO79sD7uS7bzz6bu/ZuuHIu5oNg5I8NkX+KXb9zWh94+fTfbx/SG3i7mxkkpzzYW93RviUopC96yzePiv77d6S/0G7nnzFVJm/9WV1SOg43Zj/ddRlbYg9jySZZPWFJuLfg/e0bS41siV9NVRXPNE0zXrHdp+rAg6M8kf+UpXCn2iVbCvWLN+YsVin9IMLo6AACXVQJu"
+  },
+  "Loaded": {
+    "/map/m10/m10_0000.tpfbhd": {
+      "Name": "m10_0000",
+      "IsOwn": true,
+      "Tpfs": [
+        "m10_a.tpf.dcx|0|PC|2|3",
+        "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+        "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+        "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+        "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+        "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+        "mine.tpf.dcx|1|PC|2|3",
+        "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+        "m10_b.tpf.dcx|2|PC|2|3",
+        "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+        "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+        "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+        "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+        "m10_c.tpf.dcx|3|PC|2|3",
+        "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+        "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+        "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+        "  Mixed|5|Texture|2|0|-|07a0c685f86a152c"
+      ],
+      "Statuses": [
+        "Modified",
+        "Modified Unchanged Modified Unchanged Unchanged Added",
+        "Added Added",
+        "Unchanged Unchanged Unchanged Unchanged Unchanged",
+        "Unchanged Unchanged Unchanged Unchanged Unchanged"
+      ]
+    },
+    "/obj/o1000.objbnd.dcx": {
+      "Name": "o1000",
+      "IsOwn": true,
+      "Tpfs": [
+        "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+        "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+        "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+        "  名前|0|Texture|3|0|-|02887bca1a866692",
+        "  Mixed|0|Texture|2|0|-|22aad96dccecb018",
+        "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+        "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+        "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+        "  名前|5|Texture|1|0|-|30a800cd6d794121",
+        "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+      ],
+      "Statuses": [
+        "Unchanged",
+        "Unchanged Unchanged Unchanged Unchanged Unchanged",
+        "Unchanged Unchanged Unchanged Unchanged Unchanged"
+      ]
+    },
+    "/font/extra.tpf.dcx": {
+      "Name": "extra",
+      "IsOwn": true,
+      "Tpfs": [
+        "extra|0|PC|2|3",
+        "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+        "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+        "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+        "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+        "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+      ],
+      "Statuses": [
+        "Added",
+        "Added Added Added Added Added Added"
+      ]
+    }
+  },
+  "Steps": [
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 3,
+      "Texture": 1,
+      "Do": "import-replace",
+      "Options": [
+        28,
+        2,
+        0
+      ],
+      "Files": [
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|5|Texture|2|0|-|07a0c685f86a152c"
+        ],
+        "Tpf": 3,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 3,
+      "Texture": 1,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|5|Texture|2|0|-|07a0c685f86a152c",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": 4,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 4,
+      "Texture": -1,
+      "Do": "import-folder",
+      "Options": [
+        77,
+        2,
+        0
+      ],
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|5|Texture|2|0|-|07a0c685f86a152c",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": 4,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 3,
+      "Texture": 0,
+      "Do": "import-folder",
+      "Options": [
+        28,
+        2,
+        0
+      ],
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": 3,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  Mixed_copy|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  Mixed_copy|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "m10_a_copy.tpf.dcx|5|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  Mixed_copy|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": 1,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 0,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  Mixed_copy|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": -1,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 0,
+      "Do": "import-replace",
+      "Options": [
+        29,
+        1,
+        0
+      ],
+      "Files": [
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  Mixed_copy|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": 1,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "import-replace",
+      "Options": [
+        80,
+        2,
+        0
+      ],
+      "Files": [
+        "big.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|24|Texture|1|0|-|5acdc05edbad58c6",
+          "  Mixed_copy|5|Texture|2|0|-|f0827fdeee1d2c2c",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|24|Texture|1|0|-|5acdc05edbad58c6",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "m10_a.tpf.dcx|0|PC|2|3",
+          "  m10_a|0|Texture|1|0|-|a6502defbe4e5823",
+          "  m10_a_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|2|0|-|7ce2c3f61f20786c",
+          "  Mixed|24|Texture|1|0|-|5acdc05edbad58c6",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_b.tpf.dcx|2|PC|2|3",
+          "  m10_b|0|Texture|3|0|0:0.5,16,-1.25|fb2c54326f775da7",
+          "  m10_b_n|0|Texture|3|0|-|93455790bd4214f8",
+          "  名前|5|Texture|3|0|-|176d39634ba1bdc7",
+          "  Mixed|5|Texture|1|0|2:0.5,49,-1.25|369db5a479410c70",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": -1,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 1,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3"
+        ],
+        "Tpf": -1,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 2,
+      "Texture": -1,
+      "Do": "import-add",
+      "Options": [
+        77,
+        0,
+        0
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds"
+      ],
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 2,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 0,
+      "Do": "set",
+      "Path": "Format",
+      "Text": "215",
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 2,
+      "Texture": 0,
+      "Do": "import-replace",
+      "Options": [
+        80,
+        2,
+        0
+      ],
+      "Files": [
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_c.tpf.dcx|3|PC|2|3",
+          "  m10_c|0|Texture|1|0|3:0.5,96,-1.25|c2ba786a8839c13f",
+          "  m10_c_n|0|Texture|3|0|1:0.5,43,-1.25|1a779070bb3878a0",
+          "  名前|102|Texture|1|0|-|9b0aebfc97afd3da",
+          "  Mixed|10|Texture|1|0|-|132c271f2ab24c61",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 2,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 2,
+      "Texture": 0,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": -1,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 0,
+      "Do": "import-add",
+      "Options": [
+        71,
+        1,
+        0
+      ],
+      "Files": [
+        "big.png",
+        "added.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 1,
+      "Do": "import-folder",
+      "Options": [
+        77,
+        0,
+        0
+      ],
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|215|Texture|5|0|-|1b3c7218d7b27abc",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 1,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 1,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|215|Texture|5|0|-|1b3c7218d7b27abc",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|215|Texture|5|0|-|1b3c7218d7b27abc",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "import-folder",
+      "Options": [
+        80,
+        1,
+        1
+      ],
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|215|Texture|5|0|-|1b3c7218d7b27abc",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "rename-tpf",
+      "Name": "Mine",
+      "Problem": null,
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 2,
+      "Texture": 1,
+      "Do": "import-add",
+      "Options": [
+        80,
+        1,
+        0
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds",
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "  big|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|24|Texture|4|0|-|a65901125287e8e3",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 2,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 2,
+      "Texture": 4,
+      "Do": "import-add",
+      "Options": [
+        28,
+        0,
+        0
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds"
+      ],
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "  big|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|24|Texture|4|0|-|a65901125287e8e3",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  added_2|24|Texture|4|0|-|3ad763657c14c6b4",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 2,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 2,
+      "Texture": 7,
+      "Do": "import-add",
+      "Options": [
+        77,
+        2,
+        0
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds"
+      ],
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "  big|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|24|Texture|4|0|-|a65901125287e8e3",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  added_2|24|Texture|4|0|-|3ad763657c14c6b4",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 2,
+        "Texture": 10
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 2,
+      "Texture": 6,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "  big|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|24|Texture|4|0|-|a65901125287e8e3",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 2,
+        "Texture": 6
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 0,
+      "Do": "import-add",
+      "Options": [
+        29,
+        1,
+        1
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds",
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "  big|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|24|Texture|4|0|-|a65901125287e8e3",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 3,
+      "Do": "import-folder",
+      "Options": [
+        28,
+        2,
+        0
+      ],
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "  big|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|24|Texture|4|0|-|a65901125287e8e3",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 2,
+      "Texture": 5,
+      "Do": "import-replace",
+      "Options": [
+        80,
+        2,
+        0
+      ],
+      "Files": [
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|215|Texture|4|0|-|efc24f69525f761d",
+          "  big|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|24|Texture|4|0|-|a65901125287e8e3",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 2,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 2,
+      "Texture": 5,
+      "Do": "import-folder",
+      "Options": [
+        71,
+        0,
+        1
+      ],
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|0|Texture|4|0|-|718c8dd886bd749d",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 2,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 3,
+      "Texture": 2,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|0|Texture|4|0|-|718c8dd886bd749d",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360",
+          "  small_copy|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 3,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 1,
+      "Do": "rename-tpf",
+      "Name": "a.b",
+      "Problem": "The name can't contain dots, slashes or \\ : * ? \" < > |.",
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|0|Texture|4|0|-|718c8dd886bd749d",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360",
+          "  small_copy|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 1,
+      "Texture": 1,
+      "Do": "import-add",
+      "Options": [
+        71,
+        1,
+        0
+      ],
+      "Files": [
+        "big.png",
+        "added.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  big_1|0|Texture|5|0|-|dec8b082a27ee436",
+          "  added_1|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|0|Texture|4|0|-|718c8dd886bd749d",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360",
+          "  small_copy|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 1,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 3,
+      "Texture": 0,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|0|Texture|4|0|-|718c8dd886bd749d",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360",
+          "  small_copy|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 3,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 3,
+      "Texture": 0,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|0|Texture|4|0|-|718c8dd886bd749d",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360",
+          "  small_copy|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 3,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 3,
+      "Texture": 1,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|0|Texture|4|0|-|718c8dd886bd749d",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360",
+          "  small_copy|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 3,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 3,
+      "Texture": 1,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|0|Texture|4|0|-|718c8dd886bd749d",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18",
+          "  small|5|Texture|4|0|-|2a18425e13090360"
+        ],
+        "Tpf": 3,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Tpf": 3,
+      "Texture": 2,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "Mine.tpf.dcx|1|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "Mine_copy_1.tpf.dcx|6|PC|2|3",
+          "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+          "  big|10|Texture|1|0|-|415d80c61f423e58",
+          "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+          "  small|10|Texture|1|0|-|10533310572f735a",
+          "mine_copy.tpf.dcx|5|PC|2|3",
+          "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+          "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+          "  big|0|Texture|5|0|-|f97f43423abd1095",
+          "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|0|Texture|4|0|-|718c8dd886bd749d",
+          "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+          "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_2|215|Texture|1|0|-|094ca78480783f45",
+          "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+          "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+          "m10_c_new.tpf.dcx|4|PC|2|3",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  added|5|Texture|4|0|-|26abd8e4ef815c18"
+        ],
+        "Tpf": 3,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "import-add",
+      "Options": [
+        29,
+        2,
+        0
+      ],
+      "Files": [
+        "big.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|10|Texture|1|0|-|fd72acf3ae108469",
+          "  Mixed|0|Texture|2|0|-|22aad96dccecb018",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "import-replace",
+      "Options": [
+        77,
+        1,
+        0
+      ],
+      "Files": [
+        "big.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|10|Texture|1|0|-|fd72acf3ae108469",
+          "  Mixed|5|Texture|5|0|-|1b3c7218d7b27abc",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|10|Texture|1|0|-|fd72acf3ae108469",
+          "  Mixed|0|Texture|2|0|-|22aad96dccecb018",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|10|Texture|1|0|-|fd72acf3ae108469",
+          "  Mixed|5|Texture|5|0|-|1b3c7218d7b27abc",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "import-folder",
+      "Options": [
+        77,
+        0,
+        1
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|5|Texture|1|0|-|718a767dc2dda794",
+          "  Mixed|5|Texture|5|0|-|7d94a0ff5edd2c2a",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "rename-tpf",
+      "Name": "",
+      "Problem": "Enter a name.",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|5|Texture|1|0|-|718a767dc2dda794",
+          "  Mixed|5|Texture|5|0|-|7d94a0ff5edd2c2a",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "import-add",
+      "Options": [
+        29,
+        2,
+        0
+      ],
+      "Files": [
+        "big.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|5|Texture|1|0|-|718a767dc2dda794",
+          "  Mixed|5|Texture|5|0|-|7d94a0ff5edd2c2a",
+          "  big_1|10|Texture|1|0|-|fd72acf3ae108469",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 5,
+      "Do": "set",
+      "Path": "Flags1",
+      "Text": "0",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|5|Texture|1|0|-|718a767dc2dda794",
+          "  Mixed|5|Texture|5|0|-|7d94a0ff5edd2c2a",
+          "  big_1|10|Texture|1|0|-|fd72acf3ae108469",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "import-add",
+      "Options": [
+        80,
+        0,
+        1
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds"
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|5|Texture|1|0|-|718a767dc2dda794",
+          "  Mixed|5|Texture|5|0|-|7d94a0ff5edd2c2a",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|24|Texture|4|0|-|c6b4e0563b246aac",
+          "  small|24|Texture|4|0|-|a65901125287e8e3",
+          "  big_1|10|Texture|1|0|-|fd72acf3ae108469",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "import-folder",
+      "Options": [
+        28,
+        0,
+        1
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|24|Texture|1|0|-|415d80c61f423e58",
+          "  Mixed|24|Texture|5|0|-|bfd38671c864c2d7",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|24|Texture|4|0|-|3ad763657c14c6b4",
+          "  small|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_1|10|Texture|1|0|-|fd72acf3ae108469",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|24|Texture|1|0|-|415d80c61f423e58",
+          "  Mixed|24|Texture|5|0|-|bfd38671c864c2d7",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|24|Texture|4|0|-|3ad763657c14c6b4",
+          "  small|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  small_copy|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_1|10|Texture|1|0|-|fd72acf3ae108469",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|24|Texture|1|0|-|415d80c61f423e58",
+          "  Mixed|24|Texture|5|0|-|bfd38671c864c2d7",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|24|Texture|4|0|-|3ad763657c14c6b4",
+          "  small|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_1|10|Texture|1|0|-|fd72acf3ae108469",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "import-replace",
+      "Options": [
+        77,
+        1,
+        1
+      ],
+      "Files": [
+        "big.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|24|Texture|1|0|-|415d80c61f423e58",
+          "  Mixed|24|Texture|5|0|-|bfd38671c864c2d7",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|24|Texture|4|0|-|3ad763657c14c6b4",
+          "  small|24|Texture|4|0|-|e6d1657e39f34f83",
+          "  big_1|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "import-folder",
+      "Options": [
+        29,
+        1,
+        1
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  Mixed|10|Texture|5|0|-|e649eae950340e41",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  big_1|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  Mixed|10|Texture|5|0|-|e649eae950340e41",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  big_1|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  Mixed|10|Texture|5|0|-|e649eae950340e41",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  big_1|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "import-add",
+      "Options": [
+        71,
+        0,
+        0
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds"
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  big_3|0|Texture|5|0|-|dec8b082a27ee436",
+          "  added_1|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  small_2|0|Texture|4|0|-|718c8dd886bd749d",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  Mixed|10|Texture|5|0|-|e649eae950340e41",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  big_1|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "delete",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  big_3|0|Texture|5|0|-|dec8b082a27ee436",
+          "  added_1|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  Mixed|10|Texture|5|0|-|e649eae950340e41",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  big_1|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000.tpf|0|PC|2|3",
+          "  o1000|5|Texture|3|0|-|18fd8ac71f92f971",
+          "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  big_3|0|Texture|5|0|-|dec8b082a27ee436",
+          "  added_1|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  o1000_n|102|Texture|1|0|-|238c9038fc198ecf",
+          "  名前|0|Texture|3|0|-|02887bca1a866692",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  Mixed|10|Texture|5|0|-|e649eae950340e41",
+          "  big_2|24|Texture|5|0|-|52a146c1f7042bc6",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  big_1|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_new.tpf|42|PC|2|3",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 1,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 6,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_new.tpf|42|PC|2|3",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": -1,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": -1,
+      "Do": "import-add",
+      "Options": [
+        29,
+        2,
+        0
+      ],
+      "Files": [
+        "big.png",
+        "added.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_new.tpf|42|PC|2|3",
+          "  big|10|Texture|1|0|-|fd72acf3ae108469",
+          "  added|10|Texture|1|0|-|3b0e6e7af7458716",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_new.tpf|42|PC|2|3",
+          "  big|10|Texture|1|0|-|fd72acf3ae108469",
+          "  added|10|Texture|1|0|-|3b0e6e7af7458716",
+          "  added_copy|10|Texture|1|0|-|3b0e6e7af7458716",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "import-add",
+      "Options": [
+        71,
+        0,
+        1
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds",
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_new.tpf|42|PC|2|3",
+          "  big|10|Texture|1|0|-|fd72acf3ae108469",
+          "  added|10|Texture|1|0|-|3b0e6e7af7458716",
+          "  added_copy|10|Texture|1|0|-|3b0e6e7af7458716",
+          "  big_1|0|Texture|5|0|-|dec8b082a27ee436",
+          "  added_1|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  small|0|Texture|4|0|-|718c8dd886bd749d",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 5,
+      "Do": "set",
+      "Path": "Format",
+      "Text": "128",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_new.tpf|42|PC|2|3",
+          "  big|10|Texture|1|0|-|fd72acf3ae108469",
+          "  added|10|Texture|1|0|-|3b0e6e7af7458716",
+          "  added_copy|10|Texture|1|0|-|3b0e6e7af7458716",
+          "  big_1|0|Texture|5|0|-|dec8b082a27ee436",
+          "  added_1|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  small|128|Texture|4|0|-|718c8dd886bd749d",
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 5,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": -1,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "import-add",
+      "Options": [
+        77,
+        2,
+        1
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds",
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|0|-|a6a15a50f4aee3cd",
+          "  big|5|Texture|1|0|-|718a767dc2dda794",
+          "  added|5|Texture|1|0|-|ac61d709ecc10694",
+          "  small|5|Texture|1|0|-|49d18ab6651fcc2d",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "set",
+      "Path": "Flags1",
+      "Text": "1",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|1|-|a6a15a50f4aee3cd",
+          "  big|5|Texture|1|0|-|718a767dc2dda794",
+          "  added|5|Texture|1|0|-|ac61d709ecc10694",
+          "  small|5|Texture|1|0|-|49d18ab6651fcc2d",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "N:\\FRPG\\data\\INTERROOT_win32\\obj\\o1000\\o1000_1.tpf|1|PC|2|3",
+          "  o1000_1|5|Texture|1|0|-|d5f42edb04dba7a7",
+          "  o1000_1_n|0|Texture|2|1|-|a6a15a50f4aee3cd",
+          "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  big|5|Texture|1|0|-|718a767dc2dda794",
+          "  added|5|Texture|1|0|-|ac61d709ecc10694",
+          "  small|5|Texture|1|0|-|49d18ab6651fcc2d",
+          "  名前|5|Texture|1|0|-|30a800cd6d794121",
+          "  Mixed|5|Texture|3|0|1:0.5,31,-1.25|e5690ca8a082c8a5"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 6,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [],
+        "Tpf": -1,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": -1,
+      "Texture": -1,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3"
+        ],
+        "Tpf": 0,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": -1,
+      "Do": "import-add",
+      "Options": [
+        29,
+        1,
+        0
+      ],
+      "Files": [
+        "big.png",
+        "added.png",
+        "small.dds",
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "import-replace",
+      "Options": [
+        29,
+        2,
+        0
+      ],
+      "Files": [
+        "small.dds"
+      ],
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|1|0|-|34050c2c929f2cef"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|1|0|-|34050c2c929f2cef"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [],
+        "Tpf": -1,
+        "Texture": -1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": -1,
+      "Texture": -1,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  big_copy|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  big_copy|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  big_copy|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  big_copy|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "new.tpf|42|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  big_copy|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "new_copy.tpf|43|PC|1|3",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  big_copy|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+          "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+          "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+        ],
+        "Tpf": 1,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 4
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 4,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 5,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 5,
+      "Do": "import-add",
+      "Options": [
+        71,
+        1,
+        1
+      ],
+      "Files": [
+        "big.png",
+        "added.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  added_1|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 6
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 6,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 6
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  added_1|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  added_1|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "set",
+      "Path": "Name",
+      "Text": "名前",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "copy",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 0
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 0,
+      "Do": "import-add",
+      "Options": [
+        28,
+        1,
+        1
+      ],
+      "Files": [
+        "big.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 2,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 1
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 1,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 2
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "duplicate-tpf",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "import-replace",
+      "Options": [
+        77,
+        1,
+        1
+      ],
+      "Files": [
+        "broken.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|102|Texture|2|0|-|6bdaed359dd076cc",
+          "  added|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|0|Texture|5|0|-|dec8b082a27ee436",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 3
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 3,
+      "Do": "import-folder",
+      "Options": [
+        77,
+        0,
+        0
+      ],
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|2|0|-|228c16f9f20c4f5b",
+          "  added|5|Texture|2|0|4:0.5,32,-1.25|1e879c2dc61b7762",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|2|0|-|228c16f9f20c4f5b",
+          "  added|5|Texture|2|0|4:0.5,32,-1.25|1e879c2dc61b7762",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|2|0|-|228c16f9f20c4f5b",
+          "  added|5|Texture|2|0|4:0.5,32,-1.25|1e879c2dc61b7762",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 10
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 10,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|2|0|-|228c16f9f20c4f5b",
+          "  added|5|Texture|2|0|4:0.5,32,-1.25|1e879c2dc61b7762",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 10
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 10,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|2|0|-|228c16f9f20c4f5b",
+          "  added|5|Texture|2|0|4:0.5,32,-1.25|1e879c2dc61b7762",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 10
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "import-add",
+      "Options": [
+        77,
+        0,
+        0
+      ],
+      "Files": [
+        "big.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|2|0|-|228c16f9f20c4f5b",
+          "  added|5|Texture|2|0|4:0.5,32,-1.25|1e879c2dc61b7762",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 5,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|2|0|-|228c16f9f20c4f5b",
+          "  added|5|Texture|2|0|4:0.5,32,-1.25|1e879c2dc61b7762",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 5
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 5,
+      "Do": "undo",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|2|0|-|228c16f9f20c4f5b",
+          "  added|5|Texture|2|0|4:0.5,32,-1.25|1e879c2dc61b7762",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "redo",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|2|0|-|228c16f9f20c4f5b",
+          "  added|5|Texture|2|0|4:0.5,32,-1.25|1e879c2dc61b7762",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 8
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "import-folder",
+      "Options": [
+        80,
+        2,
+        0
+      ],
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|24|Texture|1|0|-|9505039a5a75f591",
+          "  added|24|Texture|1|0|4:0.5,32,-1.25|aa293380b1cff460",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|24|Texture|1|0|-|9505039a5a75f591",
+          "  added|24|Texture|1|0|4:0.5,32,-1.25|aa293380b1cff460",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 10
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 10,
+      "Do": "delete-tpf",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|24|Texture|1|0|-|9505039a5a75f591",
+          "  added|24|Texture|1|0|4:0.5,32,-1.25|aa293380b1cff460",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 10
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 10,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|24|Texture|1|0|-|9505039a5a75f591",
+          "  added|24|Texture|1|0|4:0.5,32,-1.25|aa293380b1cff460",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 11
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 8,
+      "Do": "import-folder",
+      "Options": [
+        77,
+        1,
+        1
+      ],
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|5|0|-|bf521e30bced312c",
+          "  added|5|Texture|4|0|4:0.5,32,-1.25|26abd8e4ef815c18",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "duplicate",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|5|0|-|bf521e30bced312c",
+          "  added|5|Texture|4|0|4:0.5,32,-1.25|26abd8e4ef815c18",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23"
+        ],
+        "Tpf": 0,
+        "Texture": 10
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 15,
+      "Do": "import-replace",
+      "Options": [
+        80,
+        2,
+        1
+      ],
+      "Files": [
+        "small.dds"
+      ],
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|5|0|-|bf521e30bced312c",
+          "  added|5|Texture|4|0|4:0.5,32,-1.25|26abd8e4ef815c18",
+          "  added_copy_1|102|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+        ],
+        "Tpf": 0,
+        "Texture": 15
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "set",
+      "Path": "Format",
+      "Text": "173",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|5|0|-|bf521e30bced312c",
+          "  added|5|Texture|4|0|4:0.5,32,-1.25|26abd8e4ef815c18",
+          "  added_copy_1|173|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 7,
+      "Do": "add-empty",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|5|0|-|bf521e30bced312c",
+          "  added|5|Texture|4|0|4:0.5,32,-1.25|26abd8e4ef815c18",
+          "  added_copy_1|173|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+        ],
+        "Tpf": 0,
+        "Texture": 7
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 10,
+      "Do": "import-add",
+      "Options": [
+        71,
+        2,
+        1
+      ],
+      "Files": [
+        "big.png"
+      ],
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|5|Texture|5|0|-|bf521e30bced312c",
+          "  added|5|Texture|4|0|4:0.5,32,-1.25|26abd8e4ef815c18",
+          "  added_copy_1|173|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_3|0|Texture|1|0|-|85d1864f4c7812e4",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+        ],
+        "Tpf": 0,
+        "Texture": 11
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 11,
+      "Do": "import-folder",
+      "Options": [
+        29,
+        0,
+        0
+      ],
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|10|Texture|5|0|-|66560a419eba63e7",
+          "  added|10|Texture|4|0|4:0.5,32,-1.25|0f4bb8aef6d2dd48",
+          "  added_copy_1|173|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_3|0|Texture|1|0|-|85d1864f4c7812e4",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 9,
+      "Do": "set",
+      "Path": "Flags1",
+      "Text": "128",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|10|Texture|5|0|-|66560a419eba63e7",
+          "  added|10|Texture|4|0|4:0.5,32,-1.25|0f4bb8aef6d2dd48",
+          "  added_copy_1|173|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|10|Texture|5|128|-|fbd651cd1cfc87de",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_3|0|Texture|1|0|-|85d1864f4c7812e4",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+        ],
+        "Tpf": 0,
+        "Texture": 9
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 13,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|10|Texture|5|0|-|66560a419eba63e7",
+          "  added|10|Texture|4|0|4:0.5,32,-1.25|0f4bb8aef6d2dd48",
+          "  added_copy_1|173|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|10|Texture|5|128|-|fbd651cd1cfc87de",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_3|0|Texture|1|0|-|85d1864f4c7812e4",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  extra_2|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+        ],
+        "Tpf": 0,
+        "Texture": 14
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 14,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|10|Texture|5|0|-|66560a419eba63e7",
+          "  added|10|Texture|4|0|4:0.5,32,-1.25|0f4bb8aef6d2dd48",
+          "  added_copy_1|173|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|10|Texture|5|128|-|fbd651cd1cfc87de",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_3|0|Texture|1|0|-|85d1864f4c7812e4",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  extra_2|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_3|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+        ],
+        "Tpf": 0,
+        "Texture": 15
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 14,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|10|Texture|5|0|-|66560a419eba63e7",
+          "  added|10|Texture|4|0|4:0.5,32,-1.25|0f4bb8aef6d2dd48",
+          "  added_copy_1|173|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|10|Texture|5|128|-|fbd651cd1cfc87de",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_3|0|Texture|1|0|-|85d1864f4c7812e4",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  extra_2|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_4|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_3|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+        ],
+        "Tpf": 0,
+        "Texture": 15
+      }
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Tpf": 0,
+      "Texture": 15,
+      "Do": "paste",
+      "After": {
+        "Tpfs": [
+          "extra|0|PC|2|3",
+          "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+          "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+          "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+          "  Mixed|10|Texture|5|0|-|66560a419eba63e7",
+          "  added|10|Texture|4|0|4:0.5,32,-1.25|0f4bb8aef6d2dd48",
+          "  added_copy_1|173|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+          "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big|10|Texture|5|128|-|fbd651cd1cfc87de",
+          "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  big_3|0|Texture|1|0|-|85d1864f4c7812e4",
+          "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+          "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+          "  extra_2|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_4|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_5|102|Texture|1|0|-|a81bb902b20619bd",
+          "  extra_3|102|Texture|1|0|-|a81bb902b20619bd",
+          "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+          "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+          "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+        ],
+        "Tpf": 0,
+        "Texture": 16
+      }
+    }
+  ],
+  "Edited": {
+    "/map/m10/m10_0000.tpfbhd": [
+      "Mine.tpf.dcx|1|PC|2|3",
+      "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+      "Mine_copy_1.tpf.dcx|6|PC|2|3",
+      "  mine_a|5|Texture|3|0|-|dc89e2f9ec38f998",
+      "  big|10|Texture|1|0|-|415d80c61f423e58",
+      "  added|10|Texture|1|0|-|5fe08c0c5d8e91df",
+      "  small|10|Texture|1|0|-|10533310572f735a",
+      "mine_copy.tpf.dcx|5|PC|2|3",
+      "  mine_a|215|Texture|3|0|-|dc89e2f9ec38f998",
+      "  added|0|Texture|4|0|-|308f8b73fc4bae19",
+      "  big|0|Texture|5|0|-|f97f43423abd1095",
+      "  added_1|24|Texture|4|0|-|c6b4e0563b246aac",
+      "  small|0|Texture|4|0|-|718c8dd886bd749d",
+      "  big_1|24|Texture|5|0|-|3d815899b10a7417",
+      "  small_1|24|Texture|4|0|-|e6d1657e39f34f83",
+      "  big_2|215|Texture|1|0|-|094ca78480783f45",
+      "  added_3|215|Texture|1|0|-|b8b62320b2eb8f71",
+      "  small_2|215|Texture|1|0|-|91f22b9be74f11a0",
+      "m10_c_new.tpf.dcx|4|PC|2|3",
+      "  big|5|Texture|5|0|-|6efc9ce00aec6d61",
+      "  added|5|Texture|4|0|-|26abd8e4ef815c18"
+    ],
+    "/obj/o1000.objbnd.dcx": [
+      "new.tpf|42|PC|1|3",
+      "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+      "  big_copy|10|Texture|5|0|-|fbd651cd1cfc87de",
+      "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+      "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+      "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+      "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+      "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc",
+      "new_copy.tpf|43|PC|1|3",
+      "  big|10|Texture|5|0|-|fbd651cd1cfc87de",
+      "  big_copy|10|Texture|5|0|-|fbd651cd1cfc87de",
+      "  small_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+      "  added|10|Texture|4|0|-|0f4bb8aef6d2dd48",
+      "  small|10|Texture|4|0|-|204ee66f42ddf9bc",
+      "  small_copy_1|10|Texture|4|0|-|204ee66f42ddf9bc",
+      "  small_copy|10|Texture|4|0|-|204ee66f42ddf9bc"
+    ],
+    "/font/extra.tpf.dcx": [
+      "extra|0|PC|2|3",
+      "  extra|102|Texture|1|0|-|a81bb902b20619bd",
+      "  big_1|10|Texture|5|0|-|15075d84bbc895a5",
+      "  extra_1|102|Texture|1|0|-|a81bb902b20619bd",
+      "  extra_N|0|Texture|2|0|-|125f686b5f47134d",
+      "  名前|5|Texture|3|0|-|b127e99b1086ff87",
+      "  Mixed|10|Texture|5|0|-|66560a419eba63e7",
+      "  added|10|Texture|4|0|4:0.5,32,-1.25|0f4bb8aef6d2dd48",
+      "  added_copy_1|173|Texture|2|0|4:0.5,32,-1.25|ef7902d8100b0e23",
+      "  big_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+      "  big|10|Texture|5|128|-|fbd651cd1cfc87de",
+      "  big_copy_2|5|Texture|5|0|-|6efc9ce00aec6d61",
+      "  big_3|0|Texture|1|0|-|85d1864f4c7812e4",
+      "  big_copy_1|24|Texture|1|0|-|53b4600748effc31",
+      "  big_copy_1_copy|24|Texture|1|0|-|53b4600748effc31",
+      "  extra_2|102|Texture|1|0|-|a81bb902b20619bd",
+      "  extra_4|102|Texture|1|0|-|a81bb902b20619bd",
+      "  extra_5|102|Texture|1|0|-|a81bb902b20619bd",
+      "  extra_3|102|Texture|1|0|-|a81bb902b20619bd",
+      "  big_copy|5|Texture|5|0|-|6efc9ce00aec6d61",
+      "  名前|0|Texture|4|0|-|39fb6f2a190c1cca",
+      "  added_copy|24|Texture|1|0|4:0.5,32,-1.25|f49359f3cf0fc9f3"
+    ]
+  },
+  "Unsaved": [
+    "/font/extra.tpf.dcx",
+    "/map/m10/m10_0000.tpfbdt",
+    "/map/m10/m10_0000.tpfbhd",
+    "/obj/o1000.objbnd.dcx"
+  ],
+  "Copies": [
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Name": "",
+      "Problem": "Enter a name.",
+      "Copy": null
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Name": "a.b",
+      "Problem": "The name can't contain dots, slashes or \\ : * ? \" < > |.",
+      "Copy": null
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Name": "c2011_h",
+      "Problem": null,
+      "Copy": null
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Name": "m10_0000",
+      "Problem": "/map/m10/m10_0000.tpfbhd already exists.",
+      "Copy": null
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Name": "01_COMMON",
+      "Problem": null,
+      "Copy": null
+    },
+    {
+      "Container": "/map/m10/m10_0000.tpfbhd",
+      "Name": "o1001",
+      "Problem": "A texture container named o1001 already exists. The editor finds containers by name.",
+      "Copy": null
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Name": "",
+      "Problem": "Enter a name.",
+      "Copy": null
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Name": "a.b",
+      "Problem": "The name can't contain dots, slashes or \\ : * ? \" < > |.",
+      "Copy": null
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Name": "c2011_h",
+      "Problem": null,
+      "Copy": "/obj/c2011_h.objbnd.dcx"
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Name": "o1000",
+      "Problem": "/obj/o1000.objbnd.dcx already exists.",
+      "Copy": null
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Name": "01_COMMON",
+      "Problem": null,
+      "Copy": "/obj/01_COMMON.objbnd.dcx"
+    },
+    {
+      "Container": "/obj/o1000.objbnd.dcx",
+      "Name": "o1001",
+      "Problem": "/obj/o1001.objbnd.dcx already exists.",
+      "Copy": null
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Name": "",
+      "Problem": "Enter a name.",
+      "Copy": null
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Name": "a.b",
+      "Problem": "The name can't contain dots, slashes or \\ : * ? \" < > |.",
+      "Copy": null
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Name": "c2011_h",
+      "Problem": "A texture container named c2011_h already exists. The editor finds containers by name.",
+      "Copy": null
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Name": "extra",
+      "Problem": "/font/extra.tpf.dcx already exists.",
+      "Copy": null
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Name": "01_COMMON",
+      "Problem": "A texture container named 01_COMMON already exists. The editor finds containers by name.",
+      "Copy": null
+    },
+    {
+      "Container": "/font/extra.tpf.dcx",
+      "Name": "o1001",
+      "Problem": "A texture container named o1001 already exists. The editor finds containers by name.",
+      "Copy": null
+    }
+  ],
+  "Saved": {
+    "project/font/extra.tpf.dcx": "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",
+    "project/map/m10/m10_0000.tpfbdt": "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",
+    "project/map/m10/m10_0000.tpfbhd": "QkhGMzA3RDdSNgAAdAAAAAQAAAAAAAAAAAAAAAAAAABAAAAAAQIAABAAAAABAAAAgAAAAAECAABAAAAA6gYAACACAAAGAAAAjQAAAOoGAABAAAAAJgoAABAJAAAFAAAAoQAAACYKAABAAAAAcgIAAEATAAAEAAAAswAAAHICAABNaW5lLnRwZi5kY3gATWluZV9jb3B5XzEudHBmLmRjeABtaW5lX2NvcHkudHBmLmRjeABtMTBfY19uZXcudHBmLmRjeAA=",
+    "project/obj/01_COMMON.objbnd.dcx": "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",
+    "project/obj/c2011_h.objbnd.dcx": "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",
+    "project/obj/o1000.objbnd.dcx": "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"
+  },
+  "Statuses": {
+    "/map/m10/m10_0000.tpfbhd": [
+      "Modified",
+      "Added Added",
+      "Added Added Added Added Added",
+      "Added Added Added Added Added Added Added Added Added Added Added",
+      "Added Added Added"
+    ],
+    "/obj/o1000.objbnd.dcx": [
+      "Modified",
+      "Added Added Added Added Added Added Added Added",
+      "Added Added Added Added Added Added Added Added"
+    ],
+    "/font/extra.tpf.dcx": [
+      "Added",
+      "Added Added Added Added Added Added Added Added Added Added Added Added Added Added Added Added Added Added Added Added Added Added"
+    ]
+  }
+}
