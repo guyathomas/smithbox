@@ -7,8 +7,16 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+sb-io = { path = "../sb-io" }
+sb-params = { path = "../sb-params" }
 sb-havok = { path = "../sb-havok" }
+sb-fbx = { path = "../sb-fbx" }
+sb-anim = { path = "../sb-anim" }
+sb-resources.workspace = true
+fancy-regex.workspace = true
 icu_collator.workspace = true
 
 [dev-dependencies]
 serde_json.workspace = true
+sb-containers = { path = "../sb-containers" }
+sb-contract.workspace = true

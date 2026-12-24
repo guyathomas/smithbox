@@ -140,7 +140,11 @@ impl AnimationReader {
         compendium: Option<&Arc<HavokCompendium>>,
         skeleton: &SkeletonData,
     ) -> Result<Option<Clip>> {
-        let document = self.document(data, compendium)?;
+        self.clip_of(&self.document(data, compendium)?, skeleton)
+    }
+
+    /// The [`clip`](Self::clip) of a file that is read already.
+    pub fn clip_of(&self, document: &HavokDocument, skeleton: &SkeletonData) -> Result<Option<Clip>> {
         let binding = views::bindings(&document.objects).next();
         let rank = |animation: &Animation| match animation {
             Animation::Spline(_) => 0,
@@ -161,7 +165,8 @@ impl AnimationReader {
         Ok(Some(clip))
     }
 
-    fn document(&self, data: &[u8], compendium: Option<&Arc<HavokCompendium>>) -> Result<HavokDocument> {
+    /// A file with all its objects, compressed or not.
+    pub fn document(&self, data: &[u8], compendium: Option<&Arc<HavokCompendium>>) -> Result<HavokDocument> {
         let data = self.unpack(data)?;
         let info = HavokFileInfo::read(&data);
         let profile = version_of(self.profile, &info)?;

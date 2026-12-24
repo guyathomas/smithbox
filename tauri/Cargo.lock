@@ -4096,8 +4096,16 @@ dependencies = [
 name = "sb-clip"
 version = "3.0.0"
 dependencies = [
+ "fancy-regex",
  "icu_collator",
+ "sb-anim",
+ "sb-containers",
+ "sb-contract",
+ "sb-fbx",
  "sb-havok",
+ "sb-io",
+ "sb-params",
+ "sb-resources",
  "serde_json",
 ]
 

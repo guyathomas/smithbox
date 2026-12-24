@@ -1,40 +1,48 @@
 # havok-anim-clip: clips that can be edited
 
-For the agent that writes it. Not started on 2026-12-23. Goes into `crates/sb-clip`, beside `pose_layers`, as modules of its own. No
-commands, no project, no undo: those are `havok-anim-session`.
+Written, in `crates/sb-clip/src/editable`. It has no commands, no project and no undo: those are `havok-anim-session`. Not read by anyone else
+yet.
 
-## What to port
+| Here | C# (`Utilities/Havok`) |
+|---|---|
+| `mod.rs`, `edits.rs`, `pose.rs`, `root.rs`, `file.rs` | `EditableClip`, `OffsetLayer`, `BoneOffsetKey`, `ClipImportSource` |
+| `operations.rs`, `timing.rs`, and the root motion in `root.rs` | `EditableClipOperations` |
+| `limb_ik.rs` | `LimbIk` |
+| `constraints.rs` | `ClipConstraints` |
+| `retarget.rs` | `SkeletonRetarget` |
+| `time_map.rs` | `TimeMap` |
 
-In `src/Smithbox.Program/Utilities/Havok/`, about 3,000 lines: `EditableClip` (815), `EditableClipOperations` (938), `SkeletonRetarget` (500),
-`LimbIk` (342), `ClipConstraints` (189), `TimeMap` (136), `OffsetLayer` (59), `BoneOffsetKey` (31).
+`NewAnimSkeleton`, `NewHavokAnimation` and `NewHavokAnimation_SplineCompressed` weren't ported, as only each other use them.
 
-- Also `ClipImportSource` with `ImportRootMotion` and `ImportMissingBones` from `Utilities/Interchange/Interchange.cs`. A clip holds one, and
-  the work files of `havok-anim-session` store it, though the file itself belongs to `havok-anim-fbx`. `InterchangeHandedness` is in `sb-fbx`.
-- Not `NewAnimSkeleton`, `NewHavokAnimation` and `NewHavokAnimation_SplineCompressed`: only each other use them.
-- `HavokClipWriter`, `SplineCompressed*` and `NewBlendableTransform` are in `sb-anim` already.
+## For havok-anim-session and the editor
 
-Read first: `map-havok.md` §6.1 (a clip never changes, each edit makes a new one and undo swaps them, so keep the frames in `Arc`s) and
-§6.3 (the work files that hold layers and keys), `map-havok-2.md` §12.1 (how to verify). Then the callers:
-`Editors/Animation Editor/Framework/AnimationEditActions.cs`, and the folders `Data` and `Tools` there. Comments in the C# cite documents that aren't in
-the repository.
+- An `EditableClip` never changes. `edited` gives a new one, and all other edits go through it. The frames, layers and maps are in `Arc`s, so an undo step
+  that keeps the old clip costs what the edit changed. `baked()` is kept in the clip.
+- `ClipFrames::new` fails unless there are values for whole frames, so a damaged work file is found there. In a root motion C# also takes another number of
+  samples than there are frames.
+- Making an `EditableClip` from `ClipData` sorts keys and drops empty lists. A work file with several keys on one frame has to choose
+  among them itself: C# takes the last.
+- `KeyTrack::Root` is -1 in the work files.
+- `AnimationReader::document` and `clip_of` are new, so that a file is read once for both the clip and its binding.
+- `with_layer_moved` takes the new place, not a step up or down.
+- `trimmed`, `retimed`, `reversed`, `spliced` and `mirrored` leave keys where they are. C#'s callers bake first, and so should those here.
+- `TimeMap::in_frames` gives the numbers of C#'s `Describe`; the text is the page's.
 
-## How it fits
+## Different from C#
 
-- **Dependencies** to add to `sb-clip`: `sb-anim`, `sb-resources`, `sb-io`, `sb-containers`, and `sb-params` for `format_f32` and `parse_f32`,
-  .NET's "R" format, which `TimeMap` uses. `crates.txt` allows them.
-- **Reading** (`EditableClip.Read`) needs more than the decoded `Clip` of `animation_data`: the binding's tracks, and the axes of the root motion.
-  Unwrap the file (`sb_containers::unwrap_dcx`), read it with `HavokDocument::read` and the compendium, then use `sb_anim::views::{bindings,
-  reference_frames}`. `package.file(index)` and `package.compendium(index)` give the two files.
-- **Playing** (`ToPlaybackClip`): `Clip::from_frames`. It leaves the root motion out without a word, so set `clip.root_motion` to
-  `RootMotion::new(samples, duration, up)` afterwards.
-- **Writing** (`EditableClip.Write`): `sb_anim::replace_clip`, on the document that was read. For characters pass
-  `SplineEncodeSettings::for_character_clips()`: `ClipOptions::default()` has the settings for cutscene cameras, which give other bytes and larger files.
-- After `replace_clip`, `views::animations`, `bindings` and `reference_frames` also list the replaced objects, unlike the C#'s `ObjectsOf`.
-  `edit::container_bindings` finds the current ones.
-- Which games can be written, and how, is in `sb-anim/src/edit.rs` (`writes_spline`, `writes_interleaved`).
+- A clip can't have more than 16 million values (`timing.rs`), so a damaged file or a typing mistake fails instead of taking all memory.
+- Keys on tracks the clip doesn't have do nothing. In C# baking them fails.
+- `mirrored` takes a bone that is its own parent for one without a parent.
+- C# lets the caller give `Mirror` another function for the names, which nothing does.
 
-## How to check it
+## How it was checked
 
-The eight files need little of the program, so a generator `parity-app/Generators/HavokAnimClip.cs` can call them directly. Compare whole clips after
-each operation, bit for bit on Linux, where both sides use the same C library. What went through a sine, `Asin`, `Acos`, `Atan2`, `Exp` or `Slerp`
-needs a tolerance on Windows, as in `sb-resources/tests/animation_data/main.rs`. `MathF.Round` rounds halves to even (`round_ties_even`).
+`parity-app/Generators/HavokAnimClip.cs` edits made-up clips of two skeletons at random and writes each edit with the whole clip that comes of it. Later
+edits take the clips of earlier ones. `tests/editable.rs` does the same edits, and every number is the same bit for bit on Linux. The
+fixture has 360 edits; 21 other seeds with 1,500 each were also the same (`CLIP_SEED` and `CLIP_STEPS` set them). On Windows sines
+are rounded differently, so there the test allows 0.005. That was not tried on Windows.
+
+The clips of `renderer-animation-data`, one or more for every kind of Havok file, are read, edited and written in all formats. The files are the
+same byte for byte.
+
+Not checked: clips of the games.

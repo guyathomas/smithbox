@@ -1,0 +1,123 @@
+ac6_interleaved	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	10652	064028027d40daeb
+write Spline	Spline	10652	064028027d40daeb
+write Interleaved	Interleaved	11168	ea7b48c9f4d4140e
+ac6_quantized	7/4/1/moves/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Interleaved	11348	82b5a105a5b90b10
+write Spline	Spline	10304	b1ecaf815bf6ee5b
+write Interleaved	Interleaved	11348	82b5a105a5b90b10
+ac6_scene	21/6/2/moves/Normal/Smooth/0/2,0,-1,4,0,90/1,0/Base[all]
+write Auto	Spline	14988	4a3eda58fb4f754b
+write Spline	Spline	14988	4a3eda58fb4f754b
+write Interleaved	Interleaved	20356	71f831a764fe8c06
+ac6_spline	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	10188	ef30d1ff62693bd3
+write Spline	Spline	10188	ef30d1ff62693bd3
+write Interleaved	Interleaved	11168	c4d20534a0341e29
+bb_interleaved	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	3280	581a33651ef50e4a
+write Spline	Spline	3280	581a33651ef50e4a
+write Interleaved	Interleaved	4032	168afc8be83d2a28
+bb_quantized	7/4/1/moves/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Interleaved	4192	2d1183cf8577fba3
+write Spline	Spline	2896	bcb78b570c8796e7
+write Interleaved	Interleaved	4192	2d1183cf8577fba3
+bb_scene	21/6/2/moves/Normal/Smooth/0/2,0,-1,4,0,90/1,0/Base[all]
+write Auto	Spline	7376	4c947cfc08099a25
+write Spline	Spline	7376	4c947cfc08099a25
+write Interleaved	Interleaved	12784	af2027ad194ae17b
+bb_spline	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	2768	f56482bb4bf5c9e0
+write Spline	Spline	2768	f56482bb4bf5c9e0
+write Interleaved	Interleaved	4064	e9a657108b176c3f
+des_51_interleaved	7/4/0/still/AdditiveParentSpace/Smooth/0///Base[all]
+write Auto	Interleaved	3664	3f5b30581781c280
+write Spline	fails	NotSupportedException
+write Interleaved	Interleaved	3664	3f5b30581781c280
+des_51_quantized	7/4/0/moves/AdditiveParentSpace/Smooth/0///Base[all]
+write Auto	Interleaved	3840	b24ad011ede91b45
+write Spline	fails	NotSupportedException
+write Interleaved	Interleaved	3840	b24ad011ede91b45
+des_51_scene	21/6/0/moves/Normal/Smooth/0///Base[all]
+write Auto	Interleaved	11040	c01e602bfb845f4c
+write Spline	fails	NotSupportedException
+write Interleaved	Interleaved	11040	c01e602bfb845f4c
+des_interleaved	7/4/0/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Interleaved	3776	c78318dac4afaddd
+write Spline	fails	NotSupportedException
+write Interleaved	Interleaved	3776	c78318dac4afaddd
+des_quantized	7/4/0/moves/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Interleaved	3952	39411e4a0b914602
+write Spline	fails	NotSupportedException
+write Interleaved	Interleaved	3952	39411e4a0b914602
+des_scene	21/6/0/moves/Normal/Smooth/0/2,0,-1,4,0,90//Base[all]
+write Auto	Interleaved	11328	f1384856a6530a81
+write Spline	fails	NotSupportedException
+write Interleaved	Interleaved	11328	f1384856a6530a81
+ds1_scene	21/6/2/moves/Normal/Smooth/0/2,0,-1,4,0,90/1,0/Base[all]
+write Auto	fails	InvalidOperationException
+write Spline	fails	InvalidOperationException
+write Interleaved	fails	InvalidOperationException
+ds1_spline	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	fails	InvalidOperationException
+write Spline	fails	InvalidOperationException
+write Interleaved	fails	InvalidOperationException
+ds1r_scene	21/6/2/moves/Normal/Smooth/0/2,0,-1,4,0,90/1,0/Base[all]
+write Auto	Spline	14596	7206b3c7ab4b5b1a
+write Spline	Spline	14596	7206b3c7ab4b5b1a
+write Interleaved	fails	NotSupportedException
+ds1r_spline	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	10700	215e7dc9258dadab
+write Spline	Spline	10700	215e7dc9258dadab
+write Interleaved	fails	NotSupportedException
+ds3_interleaved	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	3296	c4dae5009ef126da
+write Spline	Spline	3296	c4dae5009ef126da
+write Interleaved	Interleaved	4048	3a95b132fb6bf8d8
+ds3_interleaved_unbound	nothing
+ds3_quantized	7/4/1/moves/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Interleaved	4208	110c01d70fb143ca
+write Spline	Spline	2912	d29ac3f5332986c7
+write Interleaved	Interleaved	4208	110c01d70fb143ca
+ds3_quantized_unbound	nothing
+ds3_scene	21/6/2/moves/Normal/Smooth/0/2,0,-1,4,0,90/1,0/Base[all]
+write Auto	Spline	7392	2341444f4c6b04c1
+write Spline	Spline	7392	2341444f4c6b04c1
+write Interleaved	Interleaved	12800	f7015f3621d12fa1
+ds3_spline	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	2784	41f297fa10abbfe4
+write Spline	Spline	2784	41f297fa10abbfe4
+write Interleaved	Interleaved	4080	c6b9cd417f25d17f
+ds3_spline_unbound	nothing
+er_interleaved	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	12636	33676ddf0be4abf3
+write Spline	Spline	12636	33676ddf0be4abf3
+write Interleaved	Interleaved	13140	edb0fd0eac1aece8
+er_quantized	7/4/1/moves/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Interleaved	13320	eb2ebe1167874f35
+write Spline	Spline	12288	d670736ff8331e52
+write Interleaved	Interleaved	13320	eb2ebe1167874f35
+er_scene	21/6/2/moves/Normal/Smooth/0/2,0,-1,4,0,90/1,0/Base[all]
+write Auto	Spline	16968	26be050a5e2f51a7
+write Spline	Spline	16968	26be050a5e2f51a7
+write Interleaved	Interleaved	22336	570814645d0645be
+er_spline	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	12172	1d475b45eba6dae3
+write Spline	Spline	12172	1d475b45eba6dae3
+write Interleaved	Interleaved	13140	10d2b412de403057
+sdt_interleaved	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	12512	c1216b7a8816feb2
+write Spline	Spline	12512	c1216b7a8816feb2
+write Interleaved	Interleaved	13024	600eb038e601b20a
+sdt_quantized	7/4/1/moves/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Interleaved	13204	0621a32749f7e3ec
+write Spline	Spline	12164	5380231006262c46
+write Interleaved	Interleaved	13204	0621a32749f7e3ec
+sdt_scene	21/6/2/moves/Normal/Smooth/0/2,0,-1,4,0,90/1,0/Base[all]
+write Auto	Spline	16844	37c6a9d9c736a249
+write Spline	Spline	16844	37c6a9d9c736a249
+write Interleaved	Interleaved	22212	a6f8f46d6ec0d5a6
+sdt_spline	7/4/1/still/AdditiveParentSpace/Smooth/0/6,5,1,2//Base[all]
+write Auto	Spline	12048	7d2e7efd2beb4037
+write Spline	Spline	12048	7d2e7efd2beb4037
+write Interleaved	Interleaved	13024	377ef7ed80fef035

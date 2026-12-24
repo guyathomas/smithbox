@@ -1,0 +1,473 @@
+skeleton 2	Master/-1	Spine/2	Pelvis/0	L_UpperArm/1	L_Forearm/3	L_Hand/4	R_UpperArm/1	R_Forearm/6	R_Hand/7	L_Thigh/2	L_Calf/9	L_Foot/10	Weapon/-1
+skeleton 2	Bip01/-1	Bip01 Pelvis/0	bip01_spine/1	Spine1/2	Bip01 L UpperArm/3	L Forearm/4	Hand_L/5	right upperarm/3	R.Forearm/7	WEAPON/0	Left-Thigh/1	Calf_L/10	Extra/11
+clip 0	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+clip 1	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+clip 0	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+clip 0	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+clip 0	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+
+smoothed 1 10,99 4 2 3 0	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]	
+with_root_motion_of_bone 0 10 1 0	fails
+without_frames 3 6 7	fails
+with_root_motion_of_bone 2 0 0 1	fails
+with_new_layer 5 	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+planted_at_all 6 5 0,3,5,8 1 1	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+with_scaled_root_motion 5 0.052903812 1.026205 -1.1442527	fails
+without_frames 3 4 4	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]	0:0;0.10000001:0.10000001;0.16666667:0.13333334;0.23333335:0.20000002 0 0
+keyed_to_model_pose 1 11 11 4 - 0.83930427,-0.44090644,-0.25379986,0.19171737	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+baked_root 2 	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+with_key 5 11 11 0.14439936,-0.48421562,0.66176945,0.55384594 -0.25528178,-0.10866272,-0.16957487 Linear	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:11L
+with_key 2 2 11 0.34749836,-0.41925725,0.3783306,0.7485547 0.022715226,0.17590477,0.2813946 -	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]2:11
+with_layer_moved 11 0 0	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:11L
+with_ease 4 Hold	2/13/2/still/Normal/Hold/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_key 7 -1 7 0.37916926,0.45044744,0.7275205,0.3521955 0.2545324,0.26353797,-0.050962362 -	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:7
+spliced 6 10 0	fails
+reversed 1 	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+without_frames 2 0 0	fails
+with_scaled_root_motion 4 -1.7216289 -1.7584656 -0.7689967	fails
+aim 8 11 2 -0.91045934,-0.2921714,0.61732006 1 0 2	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]|Aims[all]	1 4
+mirrored 17 	fails
+with_root_motion_of_bone 4 12 0 1	2/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_scaled_root_motion 2 0.6662032 1.6905435 0.14146669	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+with_ease 5 Hold	9/13/1/still/Normal/Hold/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+with_key 3 0 1 -0.30438268,-0.17188692,0.3349819,0.8749818 0.038369723,0.11718378,0.11404132 Hold	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]0:1H
+with_key 11 -1 4 0.0720184,-0.48445943,-0.5701295,0.6595944 -0.18591453,-0.014959229,0.12080888 Hold	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]-1:4H;11:11L
+with_key 7 5 7 0.15696107,0.1437348,-0.18821077,0.9587911 -0.111127116,0.19912489,-0.25583014 Hold	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]5:7H
+keyed_to_model_pose 11 8 8 6 -0.26918697,-0.7566476,-0.14177386 -	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]8:6;11:11L
+with_root_motion_of_bone 9 0 0 1	9/13/1/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+child_of 4 5 12 1 0 1 1 0	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|Tied[all]3:0L,1L;4:0L,1L;5:0L,1L	1 2
+with_key 19 -1 0 0.607197,-0.30234498,0.32556504,0.6587159 -0.21145092,0.019506833,0.056040008 -	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]-1:0
+with_key 9 8 4 -0.24145384,0.6961615,0.49809062,0.45712692 -0.29079103,-0.2852687,0.0072972504 Smooth	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]8:4S;11:4
+keyed_root 26 1 -0.86229825,-0.98382527,0.5654143 4.950623	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]-1:1|Tied[all]3:0L,1L;4:0L,1L;5:0L,1L
+with_frame_held 5 1 2	11/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]	0:0;0.016666668:0.016666668;0.033333335:0.06666667;0.15:0.18333334 0 0
+with_layer 27 0 -0.5469047 0 0 0,11	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[0,11]-1:0
+without_layer 10 0	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+ask 21 6.9309716 4 1 2 0.51062405 3.2948165	0	L_UpperArm,L_Forearm		moves
+without_keys 11 -	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+spliced 23 4 1	fails
+with_key_ease 2 8 4 Smooth	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+retarget 9 8 0.9018077 0 0,0,0 1	9/5/1/moves/Normal/Smooth/0///Base[all]
+with_key 3 3 4 0.30136243,-0.13253996,0.23869024,0.9135868 -0.1388673,0.13880448,-0.054899763 Linear	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]3:4L
+ask 9 4.4286118 6 9 4 1.7940784 0.8759074	0			still
+keyed_to_model_pose 7 6 6 4 0.09112035,0.6889654,-0.75901484 -0.7084405,0.14553072,-0.515359,0.45971516	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]6:4
+without_frames 2 1 8	6/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]	0:0;0.3:0.033333335;0.4666667:0.20000002 0 0
+with_mirrored_keys 8 8 7	nothing
+with_mirrored_keys 28 4 7	nothing
+at_speed 32 0.8319057	17/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+keyed_root 2 8 0.77371615,-0.42398435,-0.8764713 -	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]-1:8
+child_of 0 5 8 9 2 3 1 1	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|Tied[all]3:0,1L,2L,3L,4L,5;4:0,1L,2L,3L,4L,5;5:0,1L,2L,3L,4L,5	1 4
+keyed_to_model_pose 8 0 0 5 - 0.63277304,-0.46986973,-0.5836146,0.19548565	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]0:5
+keyed_root 3 0 -0.2645692,0.50712794,-0.26201126 2.4463499	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]-1:0
+planted_at_all 0 11 3,8,10,11 1 0	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_layer_moved 11 0 0	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:11L
+with_new_layer 10 	14/13/0/moves/Normal/Smooth/1/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]|New[all]
+with_root_motion_of_bone 2 0 0 1	fails
+baked 0 	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+baked_root 4 	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_new_layer 48 	2/13/2/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|New[all]
+with_root_path 16 -2.2084103 -0.1903714 -2.777632 88.82855 Linear	9/13/1/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+ask 4 0.2372009 0 9 1 1.7022626 2.5216036	0,12			still
+with_root_path 47 -2.0207682 -2.4832687 2.229846 237.48161 Smooth	fails
+baked 4 	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_key 6 -1 6 0.102610804,-0.5868244,0.34681603,0.7244492 0.04507429,0.030400408,0.27445352 Smooth	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:6S
+with_root_motion_of_bone 2 0 0 0	fails
+with_layer_moved 10 0 0	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+with_root_motion_of_bone 3 0 0 0	fails
+baked_root 23 	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]5:7H
+with_key 11 -1 11 -0.49201617,-0.6041133,0.06822977,0.6231469 0.16104224,-0.068210766,0.03110511 -	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]-1:11;11:11L
+mirrored 8 	fails
+baked_root 9 	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+mirrored 1 	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+aim 31 5 9 -0.8008253,-0.24510047,0.640317 4 11 1	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[0,11]-1:0|Aims[all]5:2,3L,4L,5L,6L,7L,8L,9L,10L,11L,12L,13	1 10
+without_keys 0 3	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+spliced 6 5 0	18/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+keyed_to_model_pose 55 6 6 0 0.57678694,0.4621105,-0.5859746 0.8026306,0.10669157,-0.5493983,0.20630658	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]-1:11;6:0;11:11L
+with_range_retimed 14 0 1 5	6/13/2/still/Normal/Hold/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]	0:0;0.033333335:0.16666667;0.06666667:0.20000002 0 0
+with_key 9 2 11 0.39882928,0.3399638,0.30622005,0.7947258 0.03516682,0.15599895,0.20486155 Linear	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]2:11L;11:4
+baked 10 	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+baked_root 9 	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+smoothed 17 3,99 5 2 3 1	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]|Aims[all]	
+with_key 4 4 1 -0.4088205,-0.24094248,-0.037774965,0.8794235 0.19897318,-0.09166443,0.07988315 Hold	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]4:1H
+with_key 6 4 5 0.52537346,-0.47382987,0.09173613,0.7007514 -0.1254729,-0.030919181,-0.05290469 -	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]4:5
+mirrored 4 	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+smoothed 5 - 2 7 0 0	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]	
+ask 25 7.232111 5 1 5 0.8537643 2.0144873	0			moves
+without_keys 49 -1	2/13/2/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|New[all]
+with_root_motion_of_bone 9 0 0 1	9/13/1/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+with_range_retimed 33 0 7 0	fails
+with_layer_moved 12 0 0	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]2:11
+ask 20 6.573826 8 4 12 1.3297653 1.6086408	0			still
+keyed_to_model_pose 7 0 0 0 0.30565998,0.05190238,-0.8460229 -0.50492644,-0.332606,0.6215378,0.4981098	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]0:0
+with_range_retimed 44 0 2 2	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]	0:0;0.06666667:0.06666667;0.40000004:0.40000004 0 0
+with_key 52 -1 0 -0.4754279,-0.43967873,0.28517836,0.7066287 -0.11174705,0.21899694,0.124109216 Linear	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:0L,6S
+spliced 7 24 3	15/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+ask 2 11.781296 4 -1 6 0.97080725 1.8931032	0	L_UpperArm,L_Hand		moves
+smoothed 21 - 1 3 0 1	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]0:1H	
+with_scaled_root_motion 7 -0.067407526 -0.87820876 1.0593164	fails
+with_layer 4 0 0.9697067 0 0 -	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+aim 7 11 -1 -0.03795291,-0.26212597,-0.92008054 7 8 2	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]|Aims[all]11:4,5L,6L,7L,8L	2 4
+with_scaled_root_motion 61 -0.28253683 -1.1551999 1.4506339	fails
+with_ease 10 Hold	14/13/0/moves/Normal/Hold/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+at_speed 58 -2.960078	fails
+with_active_layer 7 1	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+mirrored 0 	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+keyed_to_model_pose 69 2 2 1 - -0.56647336,0.6300459,0.4431042,0.29293126	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]2:1
+with_key 84 -1 1 0.47667858,-0.49550188,0.40661275,0.6015991 -0.2880507,0.01239329,0.2153077 Hold	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]-1:1H;2:1
+aim 10 10 6 0.97226274,-0.9489025,0.6076032 1 6 1	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]|Aims[all]8:0L,1L,2L,3L,4L,5L,6L,7L,8	1 8
+with_key 2 12 0 -0.31630248,-0.117073245,-0.32852572,0.882223 0.070934355,-0.025553565,-0.20444626 Linear	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]12:0L
+trimmed 51 0 0	fails
+with_scaled_root_motion 2 0.24455637 -1.060894 -1.4322599	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+baked_root 6 	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+with_key 9 -1 11 -0.2912638,0.39767736,0.19666709,0.8475495 -0.0016988775,0.20302497,-0.13565473 Smooth	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]-1:11S;11:4
+with_key 2 1 7 -0.12207428,0.080212824,0.12446965,0.9814128 0.030550102,-0.17282505,-0.03039681 -	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]1:7
+reversed 1 	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+planted_at_all 0 11 4,11 2 1	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+baked 0 	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+keyed_to_model_pose 18 4 4 0 -0.9880094,-0.6225604,0.023947181 0.09026295,0.89480406,-0.0426173,0.43515733	2/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]4:0
+with_frame_held 4 0 4	6/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]	0:0;0.033333335:0.16666667;0.06666667:0.20000002 0 0
+smoothed 8 4,99 5 5 4 0	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]	
+with_mirrored_keys 81 4 7	nothing
+aim 6 4 -1 0.02480397,-0.5516794,0.6918441 7 5 3	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]|Aims[all]4:3,4L,5L,6L,7L,8L	2 5
+with_key 6 3 1 0.20214535,-0.07738063,-0.296776,0.9300933 -0.056471344,0.25978112,-0.121571936 Linear	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]3:1L
+with_ease 8 Linear	6/5/1/moves/AdditiveParentSpace/Linear/0///Base[all]
+reversed 7 	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+with_layer_moved 19 0 0	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+baked_root 9 	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+spliced 0 18 0	14/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_frame_held 50 1 1	10/13/1/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]	0:0;0.016666668:0.016666668;0.033333335:0.050000004;0.15:0.16666667 0 0
+with_frame_held 11 4 5	14/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:16L	0:0;0.06666667:0.06666667;0.083333336:0.16666667;0.15:0.23333335 0 0
+with_key 59 5 0 0.5078211,0.13796651,0.7750575,0.34981263 0.15881626,-0.2094152,-0.2990525 Linear	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]5:0L
+child_of 8 5 1 0 0 3 0 0	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]|Tied[all]	1 4
+retimed 3 5	5/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+with_new_layer 39 	17/13/0/moves/Normal/Smooth/1/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]|New[all]
+with_frame_held 4 1 1	3/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]	0:0;0.033333335:0.033333335 0 0
+with_key 27 4 6 -0.3914555,-0.18466987,-0.07670903,0.8982068 0.093181856,0.083791114,-0.23371066 Smooth	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]-1:0;4:6S
+with_root_motion_of_bone 3 0 1 1	fails
+child_of 3 4 10 0 6 2 1 0	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]|Tied[all]1:4,5L,6L;3:4,5L,6L;4:4,5L,6L	1 2
+without_frames 6 6 7	7/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]	0:0;0.083333336:0.083333336;0.13333334:0.10000001;0.15:0.116666675 0 0
+with_key 11 0 8 0.7827803,0.40348548,-0.2740184,0.3864821 0.23620126,0.027204903,-0.07277316 Hold	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]0:8H;11:11L
+keyed_root 4 0 -0.85003245,-0.25647274,-0.13298759 -	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]-1:0
+with_range_retimed 2 13 0 7	fails
+with_duplicated_layer 59 0	12/13/2/moves/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|Copy[all]
+with_active_layer 11 0	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:11L
+with_range_retimed 1 2 4 8	15/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]	0:0;0.033333335:0.033333335;0.06666667:0.16666667;0.15:0.25 0 0
+with_key 0 2 11 -0.026307888,-0.20171711,0.0036149619,0.9790837 0.27277082,0.114822626,0.28993675 Smooth	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]2:11S
+keyed_to_model_pose 4 9 9 1 - -	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]9:1
+keyed_to_model_pose 0 0 0 5 0.25017592,-0.45148265,0.73541826 0.58806086,0.26766744,0.7523296,0.12860295	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]0:5
+with_layer 9 0 1 0 0 -	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+baked 3 	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+with_active_layer 0 0	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_root_motion_of_bone 8 0 0 1	fails
+reversed 3 	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+without_frames 0 11 0	fails
+aim 71 11 2 0.9104703,-0.6389292,-0.6324997 1 1 0	2/13/2/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|New[all]|Aims[all]11:0,1L	2 1
+ask 19 9.548073 11 0 0 1.3116329 1.1122923	0	L_UpperArm,L_Hand		moves
+at_speed 2 1.6863947	9/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+with_new_layer 106 	14/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:16L|New[all]
+without_frames 8 0 0	fails
+baked_root 8 	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+keyed_to_model_pose 6 3 3 7 - 0.46222022,0.5774286,-0.5533768,0.38301793	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]3:7
+reversed 84 	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]2:1
+mirrored 126 	fails
+trimmed 6 3 8	6/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+baked 2 	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+reversed 127 	2/13/2/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|New[all]|Aims[all]11:0,1L
+without_keys 37 -1	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]6:4
+retimed 5 16	16/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+with_mirrored_keys 85 9 7	nothing
+with_new_layer 36 	7/5/1/moves/AdditiveParentSpace/Smooth/1///Base[all]3:4L|New[all]
+keyed_reach 1 5 8 -2.1691673,-1.9274879,2.7209868 1	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]3:8;4:8;5:8
+aim 48 5 -1 0.44256696,0.8695846,0.08957411 1 0 0	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|Aims[all]5:0,1L	1 1
+spliced 6 96 2	fails
+smoothed 108 - 5 2 1 0	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]|Tied[all]	
+mirrored 5 	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+child_of 0 5 3 2 11 4 1 1	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|Tied[all]3:9,10L,11L;4:9,10L,11L;5:9,10L,11L	1 2
+keyed_to_model_pose 114 12 12 2 0.84173,-0.27209955,-0.20813447 -0.09424573,0.8174384,0.4817761,0.30133712	7/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]12:2
+keyed_root 141 7 - -	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]-1:7|Tied[all]
+with_active_layer 3 0	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+without_keys 119 5	15/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+with_key 2 8 6 -0.06000501,0.373855,0.43614414,0.81633943 -0.26620844,0.2698989,0.23464164 -	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]8:6
+retarget 11 31 0.78048056 0 0.49947238,0.8683187,0.18990453 0	9/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[0,11]
+trimmed 9 0 6	7/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+with_root_motion_of_bone 6 0 1 1	9/13/1/moves/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+with_root_path 67 -1.1303668 -0.41140518 0.092466176 251.90518 Smooth	2/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]4:1H
+with_root_motion_of_bone 93 12 1 1	fails
+spliced 9 113 3	fails
+spliced 8 45 3	fails
+at_speed 5 2.2728572	5/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+with_key 5 8 5 0.07713317,-0.77346176,-0.44453728,0.4451899 -0.16332191,-0.0054618083,-0.19850798 -	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]8:5
+keyed_to_model_pose 93 11 11 2 - -0.66980606,0.6175913,-0.20799544,0.35591948	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]11:2
+mirrored 4 	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_active_layer 0 0	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_new_layer 105 	10/13/1/moves/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+without_frames 10 0 0	fails
+keyed_root 6 10 0.13368604,0.21667053,-0.5405936 -2.4590418	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:10
+with_layer 9 0 0.3917998 0 0 -1,6,9	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[-1,6,9]11:4
+keyed_reach 6 11 7 0.9195648,-0.102396935,-1.611488 0	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]1:7;10:7;11:7
+with_key 108 -1 1 0.46211293,0.26634726,0.22803362,0.81456214 0.2776803,-0.0070196465,0.13992517 Linear	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]-1:1L|Tied[all]
+reversed 8 	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+without_frames 51 0 0	fails
+with_range_retimed 9 2 6 6	11/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:5	0:0;0.033333335:0.033333335;0.10000001:0.13333334;0.15:0.18333334 0 0
+retimed 2 15	15/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+baked_root 162 	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]|Tied[all]
+with_key 37 -1 4 -0.14577071,0.48211607,-0.47499087,0.7215944 0.2560436,0.023175817,-0.20989762 -	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:4;6:4
+with_key 4 12 1 0.41939667,0.31129462,-0.65235686,0.5492109 -0.21112993,0.14489381,0.2949117 -	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]12:1
+aim 5 5 1 0.13383877,-0.9798369,0.664215 0 5 0	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|Aims[all]5:0L,1L,2L,3L,4L,5L,6	1 6
+ask 9 -0.7246958 5 -1 11 0.5110499 0.5216079	0			still
+baked_root 132 	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]2:1
+spliced 11 76 5	13/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:11L
+baked 9 	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+mirrored 3 	fails
+with_mirrored_keys 9 4 7	nothing
+spliced 4 130 2	fails
+with_layer_moved 53 0 0	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+keyed_reach 10 10 4 0.38429815,1.0484895,-0.35585043 0	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]0:4;7:4;8:4
+with_key 7 -1 6 -0.3465099,-0.015736004,0.4826051,0.80422354 -0.04814524,0.29246363,-0.09334592 Smooth	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:6S
+retimed 15 16	16/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:7
+child_of 170 11 2 0 0 1 1 1	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]2:1|Tied[all]9:0L,1L;10:0L,1L;11:0L,1L	1 2
+without_keys 7 -1	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+with_key 6 -1 5 -0.017935416,0.64326453,0.6117946,0.45999607 -0.19396247,-0.103831336,0.10489148 -	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:5
+with_active_layer 166 1	6/5/1/moves/AdditiveParentSpace/Smooth/1///Base[all]|Tied[all]
+without_frames 1 5 7	6/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]	0:0;0.06666667:0.06666667;0.13333334:0.083333336;0.15:0.10000001 0 0
+retimed 8 11	11/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+with_layer 40 0 -1.3093066 0 0 -	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]-1:8
+without_frames 77 1 1	14/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]	0:0;0.033333335:0.016666668;0.25:0.23333335 0 0
+with_new_layer 114 	7/13/1/still/Normal/Smooth/2/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]|New[all]
+keyed_to_model_pose 93 12 12 2 0.29886827,0.05818762,0.87257695 -	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]12:2
+with_new_layer 0 	12/13/2/moves/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|New[all]
+with_layer 57 0 -1.3669367 0 1 -	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base+[all]
+baked 8 	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+with_key 8 2 2 -0.7313344,-0.36387777,-0.44613937,0.3656537 -0.22012454,-0.20715787,0.14312649 Smooth	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]2:2S
+with_new_layer 8 	6/5/1/moves/AdditiveParentSpace/Smooth/1///Base[all]|New[all]
+with_key 54 -1 7 -0.4071099,-0.35213202,-0.19446479,0.8200294 -0.23382623,-0.25081256,0.2968044 Smooth	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:7S;5:7H
+with_range_retimed 188 4 5 4	12/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base+[all]	0:0;0.06666667:0.06666667;0.083333336:0.13333334;0.15:0.20000002 0 0
+child_of 11 5 1 0 7 1 1 0	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:11L|Tied[all]3:5,6L,7L,8L;4:5,6L,7L,8L;5:5,6L,7L,8L	1 3
+with_key 80 5 5 -0.20440502,0.43694174,-0.5862765,0.6508305 -0.19600168,-0.20836546,-0.26025057 Smooth	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]5:5S|Aims[all]11:4,5L,6L,7L,8L
+planted_at_all 7 5 1,8 3 0	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+without_keys 0 6	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+planted_at_all 6 5 2,5,7,8 3 0	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+trimmed 5 3 8	6/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+without_keys 0 2	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_root_motion_of_bone 3 0 1 0	fails
+with_key 162 -1 1 -0.37302127,0.43489105,-0.009211407,0.81953645 -0.0093692485,0.24020712,0.25780728 Linear	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]-1:1L|Tied[all]
+without_frames 8 4 5	fails
+keyed_root 9 2 - 4.5475416	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]-1:2;11:4
+spliced 128 167 4	fails
+with_scaled_root_motion 156 -0.17413323 0.7831737 -1.3832524	fails
+with_layer_moved 35 0 0	9/5/1/moves/Normal/Smooth/0///Base[all]
+baked 0 	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+without_frames 2 6 6	13/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]	0:0;0.16666667:0.16666667;0.23333335:0.20000002;0.4666667:0.43333337 0 0
+with_key 3 3 2 -0.0736762,-0.0258698,-0.14483446,0.9863699 0.11833351,-0.2552583,-0.13447694 Smooth	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]3:2S
+aim 7 5 -1 0.6117629,0.22458638,-0.37934387 4 1 2	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]|Aims[all]5:1,2L,3L,4L,5L,6L,7	2 5
+keyed_to_model_pose 1 10 10 8 -0.9836656,0.44220853,0.84696335 0.48682916,0.51082414,0.38698477,0.59354764	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]10:8
+without_frames 11 6 8	fails
+with_range_retimed 0 9 10 6	17/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]	0:0;0.3:0.3;0.33333334:0.5;0.40000004:0.5666667 0 0
+ask 10 1 10 -1 4 1.7727802 4.149298	0	L_UpperArm,L_Hand		moves
+baked_root 61 	9/13/1/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]6:0;11:11L
+with_range_retimed 9 8 1 8	fails
+without_frames 5 3 5	6/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]	0:0;0.033333335:0.033333335;0.10000001:0.050000004;0.15:0.10000001 0 0
+baked 183 	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+without_frames 5 5 5	8/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]	0:0;0.06666667:0.06666667;0.10000001:0.083333336;0.15:0.13333334 0 0
+child_of 177 11 0 1 1 0 0 1	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]2:1|Tied[all]9:0L,1L;10:0L,1L;11:0L,1L|Tied[all]9:0,1L;10:0,1L;11:0,1L	2 1
+without_key 1 -1 1	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+with_key 104 -1 3 -0.20231473,-0.43049905,0.3732259,0.79651856 0.2813976,-0.029483931,-0.24148981 Smooth	14/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]-1:3S
+ask 76 3.3877006 4 10 1 1.1613001 2.0510426	0			moves
+with_scaled_root_motion 129 0.8272297 -1.0435958 -1.118956	fails
+with_range_retimed 37 3 1 0	fails
+with_ease 8 Smooth	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+baked_root 182 	11/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+without_key 11 11 11	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+with_range_retimed 1 6 8 5	12/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]	0:0;0.10000001:0.10000001;0.13333334:0.18333334;0.15:0.20000002 0 0
+without_frames 11 1 3	6/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:8L	0:0;0.06666667:0.016666668;0.15:0.10000001 0 0
+with_range_retimed 2 10 2 11	fails
+with_mirrored_keys 4 8 7	nothing
+retimed 186 1	fails
+with_root_motion_of_bone 11 8 1 1	fails
+without_key 2 3 6	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+with_new_layer 5 	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+without_frames 70 3 0	fails
+reversed 6 	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+keyed_to_model_pose 7 1 1 3 0.38279048,-0.5993851,0.1627098 -0.3283906,-0.74008095,-0.5499506,0.2049246	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]1:3
+with_root_path 133 2.6364346 -1.21996 0.40411854 276.4057 Smooth	6/13/1/moves/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+with_scaled_root_motion 9 -0.107790425 0.657419 -1.3965956	fails
+with_key 7 -1 11 -0.2779951,-0.40553766,-0.39002913,0.7785468 -0.039481822,-0.17841923,-0.029572586 -	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:11
+with_range_retimed 10 11 4 1	fails
+with_root_motion_of_bone 11 0 1 0	9/13/1/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:11L
+with_key 0 5 2 -0.215191,0.74126965,0.5294203,0.35203153 -0.02752578,0.07210872,0.15520905 -	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]5:2
+with_key 11 -1 5 0.24985166,0.28390962,0.11594812,0.9184365 0.2999261,0.15038273,-0.18070823 Hold	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]-1:5H;11:11L
+reversed 10 	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+with_key 8 -1 5 0.28583887,-0.27568132,0.16025695,0.9036668 -0.2174315,0.019374829,-0.08834914 Smooth	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]-1:5S
+with_root_motion_of_bone 105 0 1 1	fails
+keyed_to_model_pose 3 0 0 0 0.3391786,-0.95147073,0.22586276 -	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]0:0
+with_key 222 -1 7 -0.6204245,-0.68088216,-0.055444326,0.38522565 0.26483423,0.21508406,0.074144356 -	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]-1:7
+keyed_root 3 6 -0.3493029,-0.9017675,0.24013563 -2.7264376	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]-1:6
+smoothed 6 1,99 1 0 4 0	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]	
+with_root_path 4 -1.1416382 -2.5419323 2.6464782 101.78244 Hold	2/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+child_of 1 11 4 2 6 1 1 1	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|Tied[all]1:4,5L,6L,7L,8;10:4,5L,6L,7L,8;11:4,5L,6L,7L,8	1 3
+with_root_path 1 -1.4671977 -2.572332 0.08328365 362.3144 Linear	9/13/1/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+child_of 4 5 8 1 1 0 2 1	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|Tied[all]3:0L,1L;4:0L,1L;5:0L,1L	1 2
+reversed 7 	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+with_key 197 -1 0 -0.0847569,0.34443426,-0.4619975,0.81285894 0.08984289,-0.01547314,-0.13633603 Smooth	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]-1:0S
+ask 136 4.337838 1 -1 0 1.5143323 0.08750081	0			still
+with_frame_held 7 1 2	11/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]	0:0;0.016666668:0.016666668;0.033333335:0.06666667;0.15:0.18333334 0 0
+child_of 7 11 5 0 8 3 3 0	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]|Tied[all]1:4,5L,6L,7L,8L;10:4,5L,6L,7L,8L;11:4,5L,6L,7L,8L	2 4
+trimmed 1 1 3	3/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+keyed_reach 1 5 0 2.1222568,1.6852007,-0.9729432 1	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]3:0;4:0;5:0
+keyed_reach 5 11 8 0.8346796,-2.784666,-2.9067178 0	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]1:8;10:8;11:8
+with_key_ease 56 11 4 Hold	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4H
+with_active_layer 214 0	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]2:1|Tied[all]9:0L,1L;10:0L,1L;11:0L,1L|Tied[all]9:0,1L;10:0,1L;11:0,1L
+without_keys 4 10	2/13/2/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_scaled_root_motion 198 0.5537051 -0.67870915 -0.8783889	fails
+keyed_reach 2 3 7 -0.9460557,-2.367863,0.5077841 1	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]0:7;2:7;3:7
+without_frames 244 7 9	fails
+without_keys 56 -	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+with_range_retimed 3 2 2 9	fails
+baked 2 	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+without_keys 189 1	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+baked 10 	14/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+with_active_layer 0 0	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+with_layer 115 0 -1.179194 1 0 -	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base![all]0:8H;11:11L
+retarget 7 19 1.2696843 1 0.49763554,0.92175424,-0.47309768 1	9/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]
+with_key 3 1 6 0.09679556,-0.25302696,-0.5633949,0.7805089 -0.008613915,-0.29434177,0.18272936 Hold	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]1:6H
+with_key 6 10 4 -0.36678985,-0.007783943,0.20878185,0.90654004 0.014409984,-0.16017656,0.18572444 Hold	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]10:4H
+ask 1 3.0321364 8 4 2 1.0938848 1.5515128	0			still
+with_ease 0 Hold	12/13/2/moves/Normal/Hold/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+keyed_root 41 6 - -	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]-1:6|Tied[all]3:0,1L,2L,3L,4L,5;4:0,1L,2L,3L,4L,5;5:0,1L,2L,3L,4L,5
+spliced 9 225 6	12/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+keyed_root 6 6 -0.023464432,-0.093012795,0.50282377 3.946869	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]-1:6
+with_key 0 6 6 0.2920657,-0.34742612,-0.19370984,0.86975235 -0.031941313,-0.08062802,0.2034433 Smooth	12/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]6:6S
+with_root_path 2 -1.8987038 -2.3484335 0.28571242 -352.03165 Hold	fails
+with_new_layer 9 	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4|New[all]
+with_layer_moved 3 0 0	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]
+with_key_ease 5 0 6 Linear	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+mirrored 135 	2/13/2/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]|New[all]|Aims[all]11:0,1L
+keyed_to_model_pose 236 2 2 8 0.22194296,-0.9981498,0.9539128 -	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]2:8
+spliced 0 128 6	fails
+ask 8 5.9555435 3 3 2 1.175201 5.5004234	0	L_UpperArm,L_Forearm		moves
+reversed 237 	2/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]
+smoothed 190 4,99 1 2 0 0	6/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]2:2S	
+planted_at_all 9 11 0,1,3,8 0 1	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+with_root_motion_of_bone 2 0 1 0	fails
+trimmed 1 0 1	2/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]
+mirrored 103 	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:4
+with_mirrored_keys 152 4 1	2/13/2/moves/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12/1,0/Base[all]1:1H;4:1H
+keyed_to_model_pose 126 1 1 5 0.06796221,-0.15435895,0.09422965 -	7/5/1/moves/AdditiveParentSpace/Smooth/0///Base[all]1:5
+without_frames 7 1 2	7/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]	0:0;0.050000004:0.016666668;0.15:0.116666675 0 0
+with_layer_moved 221 0 0	6/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]11:8L
+mirrored 7 	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]
+with_root_motion_of_bone 64 0 0 1	fails
+with_key 268 10 7 -0.20667998,-0.3944506,-0.18994017,0.87499416 0.294833,0.08068964,-0.19656299 Smooth	9/13/1/still/Normal/Smooth/0/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]10:7S
+without_frames 27 5 8	10/13/0/moves/Normal/Smooth/0/2,0,1,3,4,5,-1,9,10,11,7,90,7//Base[all]-1:0	0:0;0.13333334:0.13333334;0.3:0.16666667;0.4666667:0.33333334 0 0
+keyed_to_model_pose 223 10 10 5 -0.418045,0.46768692,0.7107791 -0.37794167,0.57311386,0.582147,0.4356668	9/13/1/still/Normal/Smooth/1/0,1,2,3,4,5,6,7,8,9,10,11,12//Base[all]|New[all]10:5
+
+name L_Hand	R_Hand	l:hand
+name R_Hand	L_Hand	r:hand
+name l_x	r_x	l:x
+name r_x	l_x	r:x
+name Hand_L	Hand_R	l:hand
+name Hand_R	Hand_L	r:hand
+name LeftHand	RightHand	:lefthand
+name HandRight	HandLeft	:handright
+name Head	Head	:head
+name L	L	:l
+name L_	R_	:l
+name _L	_R	:l
+name Bip01 L Thigh	Bip01 L Thigh	l:thigh
+name BIP0012_Spine1	BIP0012_Spine1	:spine1
+name bip01	bip01	:
+name Right.Toe-0	Left.Toe-0	r:toe0
+name a b_c-d.e	a b_c-d.e	:abcde
+name  left foot 	 left foot 	l:foot
+name Leg left	Leg left	l:leg
+name L.R	L.R	l:r
+name left	left	:left
+name x_y_R	x_y_L	r:xy
+name Bip01L_Hand	Bip01L_Hand	l:hand
+name Ärm_L	Ärm_R	l:ärm
+map 0 1 5		-1,2,1,-1,3,4,5,6,7,12,9,10,-1	None,Name,Name,None,Name,Name,Name,Name,Name,Exact,Name,Name,None		0
+map 0 1 5	Spine1=;bip01_spine=Spine;Extra=weapon;R_UpperArm=Extra;Pelvis=gone	-1,2,1,-1,3,4,5,6,7,-1,9,10,12	None,Name,Manual,Manual,Name,Name,Name,Name,Name,None,Name,Name,Manual		0
+map 0 1 5	R_Hand=Hand_L;L_UpperArm=;Hand_L=R_Hand;Calf_L=L_Foot	-1,2,1,-1,3,4,8,6,7,12,9,11,-1	None,Name,Name,None,Name,Name,Manual,Name,Name,Exact,Name,Manual,None		0
+map 1 0 2		-1,2,1,4,5,6,7,8,-1,10,11,-1,9	None,Name,Name,Name,Name,Name,Name,Name,None,Name,Name,None,Exact	6,12	0
+map 1 0 2	Spine1=;bip01_spine=Spine;Extra=weapon;R_UpperArm=Extra;Pelvis=gone	-1,2,1,4,5,6,12,8,-1,10,11,-1,9	None,Name,Name,Name,Name,Name,Manual,Name,None,Name,Name,None,Exact	6,12	0
+map 1 0 2	R_Hand=Hand_L;L_UpperArm=;Hand_L=R_Hand;Calf_L=L_Foot	-1,2,1,-1,5,-1,7,8,6,10,11,-1,9	None,Name,Name,Manual,Name,None,Name,Name,Manual,Name,Name,None,Exact	6,8,12	0
+map 0 0 2		0,1,2,3,4,5,6,7,8,9,10,11,12	Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact	6,8,12	0
+map 0 0 2	Spine1=;bip01_spine=Spine;Extra=weapon;R_UpperArm=Extra;Pelvis=gone	0,1,2,3,4,5,6,7,8,9,10,11,12	Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact	6,8,12	0
+map 0 0 2	R_Hand=Hand_L;L_UpperArm=;Hand_L=R_Hand;Calf_L=L_Foot	0,1,2,-1,4,5,6,7,8,9,10,11,12	Exact,Exact,Exact,Manual,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact,Exact	6,8,12	0
+times 0:0;1:1	0:0;1:1	1	1 0	0:0;1:1 0:0;1:1 0:-0.3;1:2.2 0:-0.3;0.120000005:0;0.52:1;1:2.2 0:0;1:1 0:0;1:1
+times 0:0;0.5:0.25;2:3	0:0;0.5:0.25;2:3	0	bent	0:0;0.5:0.25;0.9090909:1;2:3 0:0;0.5:0.25;1:1.1666667;2:3 0:-0.3;0.5:0.325;0.9090909:2.2;2:7.2 0:-0.15;0.120000005:0;0.32:0.25;0.91999996:3;1:3.3666668 0:0;0.5:0.125;0.6363636:0.25;1.4545455:3;2:4.8333335 0:0;0.5:0.125;0.6363636:0.25;1.4545455:3;2:4.8333335
+times 2:3;0:0;0.5:0.25	0:0;0.5:0.25;2:3	0	bent	0:0;0.5:0.25;0.9090909:1;2:3 0:0;0.5:0.25;1:1.1666667;2:3 0:-0.3;0.5:0.325;0.9090909:2.2;2:7.2 0:-0.15;0.120000005:0;0.32:0.25;0.91999996:3;1:3.3666668 0:0;0.5:0.125;0.6363636:0.25;1.4545455:3;2:4.8333335 0:0;0.5:0.125;0.6363636:0.25;1.4545455:3;2:4.8333335
+times 0:0	nothing
+times 	nothing
+times 0:0;1:-1	nothing
+times 0:1;0.0000001:5;1:2	0:1;1:2	0	1 1	-1:0;0:1;1:2 0:1;1:2 -1:-0.3;0:2.2;1:4.7 0:0.7;0.120000005:1;0.52:2;1:3.2 -1:1;0:2;1:3 -1:1;0:2;1:3
+times a:1;2:3	nothing
+times 0:1:2;3:4	nothing
+times 1:1;;2:2;	1:1;2:2	1	1 0	0:0;1:1;2:2 0:0;1:1;2:2 0:-0.3;1:2.2;2:4.7 0:-0.29999995;0.52:1;0.91999996:2;1:2.2 1:1;2:2 1:1;2:2
+times 0:0;1:1;2:2.000001	0:0;1:1;2:2.000001	1	1.0000005 0	0:0;1:1;2:2.000001 0:0;1:1;2:2.000001 0:-0.3;1:2.2;2:4.700002 0:-0.3;0.120000005:0;0.52:1;0.91999996:2.000001;1:2.2000012 0:0;1:1;1.999999:2.000001 0:0;1:1;1.999999:2.000001
+times  0 : 1 ;1e1:+3	0:1;10:3	0	0.2 1	-5:0;0:1;10:3 0:1;1:1.2;10:3 -5:-0.3;0:2.2;10:7.2 0:0.94;0.120000005:1;1:1.44;4.12:3 -5:1;0:1.2;10:1.6;45:3 -5:1;0:1.2;10:1.6;45:3
+times 0:0;1,5:2	nothing
+times -1:0;3:0.1;4:9	-1:0;3:0.1;4:9	0	bent	-1:0;3:0.1;3.1011236:1;4:9 -1:0;0:0.025;1:0.05;3:0.1;4:9 -1:-0.3;3:-0.050000012;3.1011236:2.2;4:22.2 -0.28:0;0:0.0175;1:0.080000006;1.3199999:0.1;1.72:9 -41:0;-1:0.025;3:0.027500002;3.3258426:0.1;3.4382024:9;4:53.499996 -41:0;-1:0.025;3:0.027500002;3.3258426:0.1;3.4382024:9;4:53.499996
+turn 1,0,0 1,0,0
+turn 1,0,0 0,1,0
+turn 1,0,0 -3,-0,-0
+turn 1,0,0 1,0.0001,0
+turn 1,0,0 -1,0.0001,0
+turn 1,0,0 0,0,0
+turn 1,0,0 0.2,-0.7,2
+turn 1,0,0 -0.2,0.7,-2
+turn 0,1,0 1,0,0
+turn 0,1,0 0,1,0
+turn 0,1,0 -3,-0,-0
+turn 0,1,0 1,0.0001,0
+turn 0,1,0 -1,0.0001,0
+turn 0,1,0 0,0,0
+turn 0,1,0 0.2,-0.7,2
+turn 0,1,0 -0.2,0.7,-2
+turn -3,-0,-0 1,0,0
+turn -3,-0,-0 0,1,0
+turn -3,-0,-0 -3,-0,-0
+turn -3,-0,-0 1,0.0001,0
+turn -3,-0,-0 -1,0.0001,0
+turn -3,-0,-0 0,0,0
+turn -3,-0,-0 0.2,-0.7,2
+turn -3,-0,-0 -0.2,0.7,-2
+turn 1,0.0001,0 1,0,0
+turn 1,0.0001,0 0,1,0
+turn 1,0.0001,0 -3,-0,-0
+turn 1,0.0001,0 1,0.0001,0
+turn 1,0.0001,0 -1,0.0001,0
+turn 1,0.0001,0 0,0,0
+turn 1,0.0001,0 0.2,-0.7,2
+turn 1,0.0001,0 -0.2,0.7,-2
+turn -1,0.0001,0 1,0,0
+turn -1,0.0001,0 0,1,0
+turn -1,0.0001,0 -3,-0,-0
+turn -1,0.0001,0 1,0.0001,0
+turn -1,0.0001,0 -1,0.0001,0
+turn -1,0.0001,0 0,0,0
+turn -1,0.0001,0 0.2,-0.7,2
+turn -1,0.0001,0 -0.2,0.7,-2
+turn 0,0,0 1,0,0
+turn 0,0,0 0,1,0
+turn 0,0,0 -3,-0,-0
+turn 0,0,0 1,0.0001,0
+turn 0,0,0 -1,0.0001,0
+turn 0,0,0 0,0,0
+turn 0,0,0 0.2,-0.7,2
+turn 0,0,0 -0.2,0.7,-2
+turn 0.2,-0.7,2 1,0,0
+turn 0.2,-0.7,2 0,1,0
+turn 0.2,-0.7,2 -3,-0,-0
+turn 0.2,-0.7,2 1,0.0001,0
+turn 0.2,-0.7,2 -1,0.0001,0
+turn 0.2,-0.7,2 0,0,0
+turn 0.2,-0.7,2 0.2,-0.7,2
+turn 0.2,-0.7,2 -0.2,0.7,-2
+turn -0.2,0.7,-2 1,0,0
+turn -0.2,0.7,-2 0,1,0
+turn -0.2,0.7,-2 -3,-0,-0
+turn -0.2,0.7,-2 1,0.0001,0
+turn -0.2,0.7,-2 -1,0.0001,0
+turn -0.2,0.7,-2 0,0,0
+turn -0.2,0.7,-2 0.2,-0.7,2
+turn -0.2,0.7,-2 -0.2,0.7,-2

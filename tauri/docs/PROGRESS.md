@@ -54,7 +54,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Area | Merged | Ready or unfinished, see below | Page |
 |---|---|---|---|
 | Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66, param-ui-mass-edit #75 | | [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md) |
-| Shared interface | core-preferences-ui #16, core-metadata-ui #27, core-reference-helpers #32, core-code-editor and core-timeline #43, core-composition | | [code editor and timeline](handover/code-editor-and-timeline.md) |
+| Shared interface | core-preferences-ui #16, core-metadata-ui #27, core-reference-helpers #32, core-code-editor and core-timeline #43, core-composition #92 | | [code editor and timeline](handover/code-editor-and-timeline.md) |
 | Running game, file checks | core-game-link #47, core-game-read-formats and core-game-read-havok #60 | | [game link](handover/game-link-and-file-checks.md) |
 | Text, MCP server | script-text-core #31, core-mcp-host #49 | | |
 | 3D view | renderer-gpu-core #25, renderer-math-camera and renderer-material-definitions #26, renderer-locators #21, renderer-undo-selection #48, renderer-presenter #46, renderer-textures #58, renderer-animation-data #70, renderer-scene-core #78, renderer-resources #79, renderer-scene-pipeline #81, renderer-shaders-basic #82, renderer-flver-geometry #83, renderer-flver-materials #84, renderer-lighting #85, renderer-shaders-flver-base and -surfaces #86, renderer-mesh-proxies #87, renderer-debug-primitives #88, renderer-gizmos-grids #89, renderer-viewport-host #90, renderer-viewport-ui #91 | | [3D view](handover/3d-view.md) |
@@ -67,7 +67,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Sound | script-sound-formats #11, script-sound-backend #38 | | [sound](handover/sound.md) |
 | Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |
 | Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71 | visual-fx-runtime: its first part is in #71, the builder for the older games is missing | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
-| Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70 | | [animation and textures](handover/animation-textures.md) |
+| Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70, havok-anim-clip | | [animation and textures](handover/animation-textures.md) |
 | Havok files | havok-doc-model #69, havok-bank and havok-bhv-backend #73, havok-behavior-core and havok-behavior-ops #80 | | [Havok files](handover/havok-files.md) |
 
 Shared by several areas:
