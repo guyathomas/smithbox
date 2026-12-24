@@ -1,0 +1,12 @@
+{
+  "Entries": [
+    { "Key": "FX_Edit_Value", "Text": "Edit Value" },
+    { "Key": "FX_Edit_Modifier", "Text": "Edit Modifier" },
+    { "Key": "FX_Edit_Exit", "Text": "Edit Exit" },
+    { "Key": "FX_Edit_Reparent", "Text": "Move Node" },
+    { "Key": "FX_Edit_Set_Slot", "Text": "Set Slot" },
+    { "Key": "FX_Edit_Only_Config", "Text": "This is the node's only config, so it can't be deleted." },
+    { "Key": "FX_Edit_Not_Scanned", "Text": "The project's effects have to be looked through first, to have something to start from." },
+    { "Key": "FX_Edit_Template_No_Name", "Text": "The template needs a name." }
+  ]
+}

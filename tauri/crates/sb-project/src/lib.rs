@@ -1,5 +1,6 @@
 //! The files of a project: archives, folders, descriptors and where everything is.
 
+pub mod kept_scan;
 pub mod locators;
 pub mod project_model;
 pub mod vfs;

@@ -17,11 +17,12 @@ use sb_settings::{Localization, Settings};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::cache::{has_newer, now, quoted, read_cache, read_time, scan_files, time_text, write_cache};
+use super::cache::{quoted, read_cache, scan_files, write_cache};
 use super::tpf_names::{packed_files, texture_names, TPFS};
 use crate::bank::text_of;
 use crate::containers::Containers;
 use crate::material::{find_name, name_key, short_name};
+use sb_project::kept_scan::{has_newer, now, read_time, time_text};
 
 const FILE: &str = "Textures.json";
 /// What the names of files with textures have in them, to tell that a scan is out of date.

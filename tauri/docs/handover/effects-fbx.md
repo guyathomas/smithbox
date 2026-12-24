@@ -10,6 +10,7 @@ For whoever goes on with the packages `visual-fx-*`. It needs no knowledge of th
 | visual-fx-model: one model over the effects of all eleven games | `crates/sb-fxmodel`, `src/fx_model` | 71 | `fx-model.md`, `fx-model-check.md`, `fx-model-older-check.md` |
 | visual-fx-runtime, part 1: the simulation, for DS3, Sekiro, Elden Ring, AC6, Nightreign | `crates/sb-fxmodel`, `src/fx_runtime` | 71 | `fx-runtime.md`, `fx-runtime-check.md` |
 | visual-fx-core: the FX Editor's list of effects, loading and saving | `crates/ed-fx`, `src/core` | 71 | `fx-core.md`, `fx-core-check.md` |
+| visual-fx-edits: edits with undo, what uses an effect, notes, templates, favorites and the project check | `crates/ed-fx`, `src/edits` | 101 | `../packages/visual-fx-edits.md` |
 
 Each was written by one agent and checked by another, against the C# app with made-up files. Where a report and its check differ, the
 check is right. There is no window for any of it yet. Nothing is unfinished on another branch or only on a machine.
@@ -32,36 +33,14 @@ Not started. Without it, the preview can't play effects of Demon's Souls, Dark S
 - Compare the definitions with C#'s for the fixtures of `sb-fx` and for made-up effects that reach each branch, then the simulation,
   as `tests/fx_runtime*` do.
 
-### 2. visual-fx-edits: edit commands, undo and lookups
+### 2. visual-fx-edits
 
-Not started. What it needs is there: visual-fx-core, param-bank, map-query-core.
-
-C#, in `src/Smithbox.Program/Editors/FX Editor/`: `Actions/*.cs` (16 files, 990 lines) and in `Framework/` `FxClone`, `FxNodeOps`,
-`FxSlotOps`, `FxStateOps`, `FxProxyOps`, `FxCompare`, `FxTemplates`, `FxNotes`, `FxFavorites`, `FxClipboard`, `FxNames`,
-`FxProjectCheck`, `FxUsage`, `FxExternalReferences` and `FxLiveEdit` (2,200 lines). A part of it is already in `fx_model`: read "Ported"
-and "Not ported" in `fx-model.md` first.
-
-A design that fits what is there:
-
-- **An edit of values or of an exit:** `snapshot` of the item before and after, and `restore` for undo and redo.
-- **An edit of the structure:** keep the `Arc<FxEffect>` from before and from after. A `Clone` keeps the ids of all items, so the
-  selection stays valid. `restore_file` reads the bytes again and gives new ids, so don't use it for undo.
-- **Adding, deleting or replacing an effect, and which binders it is in:** a method of `FxBank` and the one that takes it back.
-- **Extract to a new effect:** the node becomes a proxy and the new effect goes in the bank, as one step of undo.
-- **Dragging a value:** the live edits of `sb-edit`, so that a drag is one step.
-- **Used By** (`FxUsage`): a background task over copies of all effects. One that can't be read is logged and left out. Loaded effects
-  count as they are now, not as at the scan. `usage::resources` is slow for Dark Souls 1 and Bloodborne: 0.7 ms for a 34 KB file.
-- **References from time acts and maps** (`FxExternalReferences`): takes minutes, so only when asked, as a task that can be cancelled.
-  Kept in a file, and marked as out of date when a file of the project is newer.
-
-Project files that the C# app has to be able to read as well, in `.smithbox/Project/FX/`: `Favorites.json`, `Notes/<name of the effect
-file>.json`, `Templates/<game>/<name>.fxr` and `References.json`. Deleted templates and emptied notes go to an `.archive` folder beside
-them.
+Done: [packages/visual-fx-edits.md](../packages/visual-fx-edits.md).
 
 ### 3. The rest
 
 `visual-fx-ui-list` and `visual-fx-ui-tree` (wave 4), `visual-fx-viewport` (5), `visual-fx-merge` and `visual-fx-reloader` (6).
-`docs/map-visual.md`, from line 300, says what each does; `docs/packages.tsv` has what they depend on. For the pages, `ed-fx` still
+`docs/map-visual.md`, from line 300, says what each does; `docs/packages.tsv` has what they depend on. For the list, `ed-fx` still
 needs commands and events, and a save of only the selected effects (`SaveScope::Current`).
 
 ## What other packages have to know

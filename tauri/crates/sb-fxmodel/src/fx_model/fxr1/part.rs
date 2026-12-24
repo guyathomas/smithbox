@@ -30,6 +30,11 @@ impl Fxr1Part {
         self.object
     }
 
+    /// Whether it goes into a state, and not into a list of calls or exits.
+    pub fn is_action(&self) -> bool {
+        matches!(self.object, ObjectId::Action(_))
+    }
+
     /// Whether a file is of the same kind as the one it came from.
     pub(super) fn fits(&self, file: &Fxr1) -> bool {
         (self.objects.version, self.objects.wide) == (file.version, file.wide)
