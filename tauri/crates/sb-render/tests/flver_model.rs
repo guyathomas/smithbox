@@ -22,13 +22,18 @@ use sb_project::vfs::{english, VfsPath};
 use sb_render::flver_geometry::VertexFormat;
 use sb_render::flver_materials::{LoadedMaterial, MaterialTexture as Place, TextureIndex, ENTRY_SIZE};
 use sb_render::flver_model::{reload_models_using, ModelData, ModelLoader, ModelResource, NODE_SIZE};
-use sb_render::gpu_core::read_buffer;
+use sb_render::gpu_core::{read_buffer, ShaderFiles};
+use sb_render::mesh_proxies::{MeshLook, MeshProxy, MeshScene, MeshSource};
 use sb_render::resources::*;
-use sb_render::scene_core::{SceneResources, SceneSizes};
+use sb_render::scene_core::{scene_changes, RenderScene, RenderSet, SceneResources, SceneSizes};
+use sb_render::scene_pipeline::ViewLayout;
 use sb_render::textures::{TableSizes, TextureResource};
+use sb_render::{basic_shaders, flver_shaders, lighting, scene_pipeline};
 use sb_settings::{Settings, ViewportSettings};
 use serde_json::Value;
 
+const SHADERS: &[ShaderFiles] =
+    &[scene_pipeline::SHADERS, lighting::SHADERS, basic_shaders::SHADERS, flver_shaders::SHADERS];
 const LONG: Duration = Duration::from_secs(20);
 const CASES: &str = include_str!("fixtures/flver_geometry/cases.jsonl");
 const DATA: &[u8] = include_bytes!("fixtures/flver_geometry/data.bin");
@@ -72,7 +77,7 @@ fn open(game: ProjectType) -> Option<Project> {
     let (project, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(())).unwrap();
     let textures = TableSizes { textures: 200, cubes: 4, volumes: 4, fill_up: false };
     let sizes = SceneSizes { instances: 1 << 16, grass: 1 << 16, materials: 1 << 16, bones: 1 << 16, textures };
-    let scene = SceneResources::new(&gpu, sizes, &[]).unwrap();
+    let scene = SceneResources::new(&gpu, sizes, SHADERS).unwrap();
     let asked = Arc::new(Mutex::new(Vec::new()));
     let names = asked.clone();
     let models = Arc::new(ModelLoader::new(scene.clone(), ViewportSettings::default(), move |name| {
@@ -427,4 +432,73 @@ fn models_that_use_a_material_are_loaded_again() {
 
     let asked: HashSet<String> = project.asked.lock().unwrap().drain(..).collect();
     assert_eq!(asked.len(), 3);
+}
+
+/// An object of a scene is there before its model, and follows what becomes of it
+#[test]
+fn an_object_shows_its_model_while_it_is_loaded() {
+    let Some(project) = open(ProjectType::DS3) else { return };
+    let view = ViewLayout::new(&project.scene).unwrap();
+    let (sender, mut queue) = scene_changes();
+    let meshes = MeshScene::new(&project.scene, &view, RenderSet::Scene, sender.clone());
+    let handle = project.pool().find::<ModelResource>("c1234");
+    let changes = Arc::new(AtomicU32::new(0));
+    let counted = changes.clone();
+    let proxy = MeshProxy::with_listener(&meshes, [MeshSource::resource(&handle)], MeshLook::default(), move || {
+        counted.fetch_add(1, SeqCst);
+    });
+    assert!(proxy.parts(0).is_empty() && proxy.bounds().is_none() && !proxy.has_triangles());
+    assert_eq!(handle.use_count(), 1);
+
+    let mut scene = RenderScene::new();
+    let mut settle = |proxy: &MeshProxy| {
+        let end = Instant::now() + LONG;
+        // In each frame the program sends off what has waited for a while
+        project.scene.geometry.flush();
+        while sender.waiting() > 0 || (proxy.has_triangles() && !proxy.is_complete()) {
+            queue.run(&mut scene, &project.scene);
+            assert!(Instant::now() < end, "the scene never settles");
+            std::thread::sleep(Duration::from_millis(1));
+        }
+        scene.iter(RenderSet::Scene).count()
+    };
+    let file = project.put("chr/c1234.chrbnd", binder([("c1234.flver", model("C[A]_One", &USUAL))]));
+    project.load(&file, &all());
+    let first = proxy.parts(0);
+    // Those that are opaque have a prepass too
+    let there = settle(&proxy);
+    let drawn = first.iter().filter(|part| !part.indices.is_empty()).count();
+    assert!(drawn > 0 && (drawn + 1..=2 * drawn).contains(&there), "{there} for {drawn}");
+    assert!(first.len() <= handle.get().unwrap().meshes.len());
+    assert!(proxy.bounds().is_some());
+    assert_eq!(changes.load(SeqCst), 1);
+
+    // Another object of the same model has the same parts, and only those that it wants
+    let other = MeshProxy::new(&meshes, [MeshSource::resource(&handle)], MeshLook::default());
+    assert!(other.parts(0).iter().zip(&first).all(|(a, b)| Arc::ptr_eq(a, b)));
+    assert_eq!(settle(&other), 2 * there);
+    let number = first.iter().find(|part| !part.indices.is_empty()).unwrap().number;
+    other.change_source(0, |source| source.filter.only = Some(number));
+    assert_eq!(other.parts(0).len(), 1);
+    assert!((there + 1..=there + 2).contains(&settle(&other)));
+    drop(other);
+
+    // It is another one after it was loaded again
+    project.load(&file, &reload());
+    assert_eq!(settle(&proxy), there);
+    assert!(proxy.parts(0).iter().zip(&first).all(|(a, b)| !Arc::ptr_eq(a, b)));
+    assert_eq!(changes.load(SeqCst), 2);
+
+    project.pool().unload_container(&file);
+    until("it is unloaded", || proxy.parts(0).is_empty());
+    assert_eq!((settle(&proxy), changes.load(SeqCst)), (0, 3));
+    project.load(&file, &all());
+    assert_eq!(settle(&proxy), there);
+    drop(proxy);
+    assert_eq!(handle.use_count(), 0);
+    let end = Instant::now() + LONG;
+    while scene.iter(RenderSet::Scene).next().is_some() {
+        queue.run(&mut scene, &project.scene);
+        assert!(Instant::now() < end, "it never goes");
+    }
 }

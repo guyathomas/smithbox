@@ -14,6 +14,8 @@ use crate::gpu_core::{BufferSlot, GeometryBuffers, GeometrySlot, RenderPipelineD
 pub struct Renderable {
     pub bounds: BoundingBox,
     pub mesh: MeshDraw,
+    /// In place of `mesh` for the pipeline of the wireframe view, where that needs a copy whose triangles share no vertices
+    pub wireframe_mesh: Option<MeshDraw>,
     pub pipelines: MeshPipelines,
     pub order: DrawOrder,
     /// It is drawn if the scene's filter shares a kind with it
@@ -35,6 +37,7 @@ impl Renderable {
         Self {
             bounds,
             mesh,
+            wireframe_mesh: None,
             pipelines,
             order: DrawOrder::default(),
             filter: RenderFilter::All,
@@ -124,9 +127,9 @@ pub struct MeshDraw {
     pub(super) buffers: GeometryBuffers,
     /// Meshes with the same number have the same buffers
     pub(super) geometry: u32,
-    pub(super) format: IndexFormat,
-    pub(super) pool: InstancePool,
-    pub(super) arguments: DrawIndexedIndirectArgs,
+    pub(crate) format: IndexFormat,
+    pub(crate) pool: InstancePool,
+    pub(crate) arguments: DrawIndexedIndirectArgs,
 }
 
 impl MeshDraw {

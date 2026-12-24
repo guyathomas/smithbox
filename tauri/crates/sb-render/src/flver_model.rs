@@ -27,6 +27,7 @@ use crate::flver_materials::{
     is_character_model, FlverMaterial, LoadedMaterial, MaterialOptions, MaterialSource, SourceTexture,
 };
 use crate::gpu_core::{BufferSlot, GeometrySlot, OutOfMemory};
+use crate::mesh_proxies::Parts;
 use crate::resources::{
     AccessLevel, Container, Handle, Kind, Load, LoadContext, LoadOptions, Names, Pool, Resource, Resources,
 };
@@ -54,17 +55,18 @@ pub enum ModelData {
 /// A model, ready to be drawn
 pub struct ModelResource {
     pub data: Option<ModelData>,
-    pub materials: Vec<LoadedMaterial>,
+    pub materials: Vec<Arc<LoadedMaterial>>,
     pub meshes: Vec<ModelMesh>,
     pub bounds: BoundingBox,
     /// A matrix for each node, for the meshes with [`has_node_in_normal`](ModelMesh::has_node_in_normal). Only there if a mesh
     /// is one.
-    pub nodes: Option<BufferSlot>,
+    pub nodes: Option<Arc<BufferSlot>>,
     /// Of full detail, and their area
     pub triangle_count: u32,
     pub surface_area: f32,
     /// A material or texture is named as those of models that are for far away, such as `m30_00_low_hall_03_a`
     pub has_low_detail_name: bool,
+    pub(crate) parts: Parts,
 }
 
 impl Resource for ModelResource {
@@ -75,7 +77,7 @@ impl Resource for ModelResource {
 pub struct ModelMesh {
     /// Its place in [`ModelResource::materials`]
     pub material: usize,
-    pub geometry: GeometrySlot,
+    pub geometry: Arc<GeometrySlot>,
     pub format: VertexFormat,
     pub index_format: IndexFormat,
     pub vertex_count: usize,
@@ -192,7 +194,7 @@ impl ModelLoader {
             let slot = self.scene.bones.allocate(geometry.nodes.len() as u64 * NODE_SIZE, NODE_SIZE)?;
             let numbers = geometry.nodes.iter().flat_map(Matrix4x4::rows).flat_map(|row| [row.x, row.y, row.z, row.w]);
             slot.write(&numbers.flat_map(f32::to_le_bytes).collect::<Vec<_>>());
-            Some(slot)
+            Some(Arc::new(slot))
         } else {
             None
         };
@@ -203,12 +205,13 @@ impl ModelLoader {
             has_low_detail_name: materials.iter().any(|material| material.has_low_detail_name),
             materials: materials
                 .into_iter()
-                .map(|material| LoadedMaterial::new(&self.scene, &context.pool, material))
+                .map(|material| LoadedMaterial::new(&self.scene, &context.pool, material).map(Arc::new))
                 .collect::<Result<_, _>>()?,
             bounds: geometry.bounds,
             nodes,
             triangle_count: geometry.triangle_count,
             surface_area: geometry.surface_area,
+            parts: Parts::default(),
         })
     }
 
@@ -216,7 +219,7 @@ impl ModelLoader {
         let vertex_count = mesh.vertex_count();
         Ok(ModelMesh {
             material,
-            geometry: self.scene.geometry.add(mesh.vertices, mesh.format.size() as u64, mesh.indices)?,
+            geometry: Arc::new(self.scene.geometry.add(mesh.vertices, mesh.format.size() as u64, mesh.indices)?),
             format: mesh.format,
             index_format: mesh.index_format,
             vertex_count,

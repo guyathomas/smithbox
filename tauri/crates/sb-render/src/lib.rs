@@ -7,6 +7,7 @@ pub mod flver_model;
 pub mod flver_shaders;
 pub mod gpu_core;
 pub mod lighting;
+pub mod mesh_proxies;
 pub mod presenter;
 pub mod resources;
 pub mod scene_core;

@@ -23,6 +23,10 @@ impl ShaderKey {
         Self { name, defines: BTreeSet::new() }
     }
 
+    pub fn has(&self, define: &str) -> bool {
+        self.defines.contains(define)
+    }
+
     pub fn with(mut self, define: &'static str) -> Self {
         self.defines.insert(define);
         self

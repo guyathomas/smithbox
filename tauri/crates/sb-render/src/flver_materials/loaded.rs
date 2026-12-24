@@ -98,6 +98,14 @@ impl LoadedMaterial {
     /// Puts the record on the card and asks `pool` for the textures. Until they are there the material looks as it does without
     /// them.
     pub fn new(scene: &SceneResources, pool: &Pool, material: FlverMaterial) -> Result<Self, OutOfMemory> {
+        let loaded = Self::without_textures(scene, material)?;
+        for (place, name) in loaded.material.textures() {
+            loaded.set_texture(place, Some(pool.find(upgraded_texture(pool.project(), name))));
+        }
+        Ok(loaded)
+    }
+
+    pub(crate) fn without_textures(scene: &SceneResources, material: FlverMaterial) -> Result<Self, OutOfMemory> {
         let state = State {
             bound: BTreeMap::new(),
             bindings: 0,
@@ -108,11 +116,7 @@ impl LoadedMaterial {
         let slot = scene.materials.allocate(state.record.len() as u64, ENTRY_SIZE)?;
         slot.write(&state.record);
         let shared = Arc::new(Shared { slot, state: Mutex::new(state) });
-        let loaded = Self { material, shared };
-        for (place, name) in loaded.material.textures() {
-            loaded.set_texture(place, Some(pool.find(upgraded_texture(pool.project(), name))));
-        }
-        Ok(loaded)
+        Ok(Self { material, shared })
     }
 
     /// As its files have it, whatever was changed since
