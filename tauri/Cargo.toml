@@ -26,6 +26,7 @@ sb-maps = { path = "crates/sb-maps" }
 sb-mapfiles = { path = "crates/sb-mapfiles" }
 sb-msb = { path = "crates/sb-msb" }
 sb-nav = { path = "crates/sb-nav" }
+sb-navmesh = { path = "crates/sb-navmesh" }
 sb-params = { path = "crates/sb-params" }
 sb-process = { path = "crates/sb-process" }
 sb-project = { path = "crates/sb-project" }

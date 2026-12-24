@@ -208,7 +208,7 @@ impl MapSession {
 }
 
 /// The error with a message for the user. What it said becomes the details.
-fn explained(message: String, error: AppError) -> AppError {
+pub(crate) fn explained(message: String, error: AppError) -> AppError {
     let reason = error.message.clone();
     AppError { message, ..error.with_details(reason) }
 }
