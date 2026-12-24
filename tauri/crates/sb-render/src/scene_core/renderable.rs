@@ -74,7 +74,8 @@ pub struct SelectableId(pub u64);
 #[derive(Debug, Clone)]
 pub struct MeshPipelines {
     pub main: RenderPipeline,
-    /// Also writes which entity is under the cursor. Without it a click goes through to what is behind.
+    /// Draws which entity it is, see [`picking_targets`](crate::scene_pipeline::picking_targets). Without it a click goes
+    /// through to what is behind.
     pub picking: Option<RenderPipeline>,
     /// Only for what casts a shadow of the sun
     pub shadow: Option<RenderPipeline>,

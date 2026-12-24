@@ -32,7 +32,7 @@ The crate `sb-viewport`, module `math_camera`: what the renderer, the viewport a
 - `ColorHelper.ApplyColorVariance` never runs in C#, so the setting `Viewport_Wireframe_Color_Variance` does nothing there.
 - `RefCount` is `Arc`.
 - `IsPressedOrRepeated`, `IsPressed_IgnoreModifiers` and `HasArrowSelection` serve lists and shortcuts, not the viewport. The page has its own key repeat. In the map editor it is for undo, redo and the keys that move the selection by a step (`TranslateAction`): 0.35 s, then every 0.075 s.
-- `RenderScene.ToggleDrawFilter` and `SetDrawFilter`: renderer-scene-core. `Matrix4x4.CreateLookAt` (one use, the light's view in `SceneRenderPipeline`): renderer-scene-pipeline, to add to `sb_io::numerics`.
+- `RenderScene.ToggleDrawFilter` and `SetDrawFilter`: renderer-scene-core. `Matrix4x4.CreateLookAt` (for looking from the sun): the package that draws shadows, to add to `sb_io::numerics`.
 - The JSON form of `InputFrame`, `ViewMode` and the others: renderer-presenter and renderer-viewport-host add the derives they need here.
 
 ## Bugs of the C#

@@ -180,3 +180,22 @@ fn point_at_line(source: &Preprocessed, line: u32, label: &str) -> String {
     let text = source.text.lines().nth(number - 1).unwrap_or_default().trim();
     format!("\n  {file}:{line}: {label}\n    {text}")
 }
+
+/// The names of a struct's fields and where each begins, and the size of all
+#[cfg(test)]
+pub(crate) type StructLayout = (Vec<(String, u64)>, u64);
+
+/// The structs of a shader, to compare with what is written for them
+#[cfg(test)]
+pub(crate) fn layouts_of(
+    packages: &[ShaderFiles],
+    key: &ShaderKey,
+) -> Result<HashMap<String, StructLayout>, ShaderError> {
+    let (_, module) = parse(&collect(packages), key)?;
+    let layout = |(_, ty): (_, &naga::Type)| {
+        let naga::TypeInner::Struct { members, span } = &ty.inner else { return None };
+        let fields = members.iter().map(|member| (member.name.clone().unwrap_or_default(), member.offset.into()));
+        Some((ty.name.clone()?, (fields.collect(), u64::from(*span))))
+    };
+    Ok(module.types.iter().filter_map(layout).collect())
+}

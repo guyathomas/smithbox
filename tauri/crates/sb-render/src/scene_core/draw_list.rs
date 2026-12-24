@@ -70,8 +70,7 @@ impl DrawList {
         self.batches.batches.len()
     }
 
-    /// Records the draws of a part. The caller sets group 0, the view, and group 6, what is picked, before; the others are
-    /// set here.
+    /// Records the draws of a part. The caller sets group 0, the view, before; the others are set here.
     ///
     /// Each call binds the tables of textures once, which takes time for every texture. So call it once in a pass, and
     /// leave out the pass of a part that is [empty](DrawList::is_empty).
@@ -84,7 +83,7 @@ impl DrawList {
         pass.set_bind_group(3, &groups.cubes_and_volumes, &[]);
         pass.set_bind_group(4, &groups.materials, &[]);
         pass.set_bind_group(5, &groups.samplers, &[]);
-        pass.set_bind_group(7, &groups.bones, &[]);
+        pass.set_bind_group(6, &groups.bones, &[]);
 
         let mut last: Option<&State> = None;
         for batch in batches {

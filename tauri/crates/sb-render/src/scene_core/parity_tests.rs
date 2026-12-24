@@ -315,6 +315,7 @@ fn check_lists(things: Vec<Thing>, cases: Vec<Case>) {
                 let (look, special) = match case.look.as_str() {
                     "Shaded" => (Look::Shaded, None),
                     "Wireframe" => (Look::Wireframe, Some(3)),
+                    // The C# draws what has no pipeline for it as ever. The order is the same.
                     "Picking" => (Look::Picking, Some(0)),
                     other => panic!("{other}"),
                 };

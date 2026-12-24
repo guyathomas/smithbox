@@ -13,6 +13,7 @@ sb-contract.workspace = true
 sb-core.workspace = true
 sb-io.workspace = true
 sb-project.workspace = true
+sb-resources = { path = "../sb-resources" }
 sb-settings.workspace = true
 sb-viewport = { path = "../sb-viewport" }
 parking_lot.workspace = true

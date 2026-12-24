@@ -33,7 +33,7 @@ pub enum Look {
     Shaded,
     /// The overlay looks as in `Shaded`
     Wireframe,
-    /// For the frame after a click. What has no pipeline for it is drawn as in `Shaded`.
+    /// For a click. What has no pipeline for it is left out, so that the click goes through to what is behind.
     Picking,
 }
 
@@ -48,12 +48,11 @@ impl RenderScene {
         queue_view(&set.traits, self.shown(self.filter), view, list.clear());
         list.build(&set.entries, |entry| {
             let pipelines = &entry.renderable.pipelines;
-            let special = match view.look {
-                Look::Shaded => None,
-                Look::Wireframe => entry.wireframe.as_ref(),
+            match view.look {
+                Look::Shaded => Some(&pipelines.main),
+                Look::Wireframe => entry.wireframe.as_ref().or(Some(&pipelines.main)),
                 Look::Picking => pipelines.picking.as_ref(),
-            };
-            Some(special.unwrap_or(&pipelines.main))
+            }
         });
     }
 

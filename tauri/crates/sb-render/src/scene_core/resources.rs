@@ -75,7 +75,7 @@ pub struct SceneResources {
 }
 
 /// The bind groups of the [`SceneResources`] as of an [update](SceneResources::update), with the numbers they have in
-/// shaders. 0 is the view, and 6 what is picked.
+/// shaders. 0 is the view.
 #[derive(Debug, Clone)]
 pub struct SharedGroups {
     /// 1, except for grass
@@ -90,7 +90,7 @@ pub struct SharedGroups {
     pub materials: BindGroup,
     /// 5
     pub samplers: BindGroup,
-    /// 7
+    /// 6
     pub bones: BindGroup,
     /// For [`TextureTables::has_changes`], to find out whether a picture that was drawn with them is out of date
     pub texture_version: u64,
@@ -131,9 +131,8 @@ impl SceneResources {
         self.grass.get_or_init(make).as_ref()
     }
 
-    /// The groups of every pipeline that draws a renderable, in order. The two that are given are 0, the view, and 6, what
-    /// is picked.
-    pub fn layouts(&self, view: &BindGroupLayout, picking: &BindGroupLayout) -> Vec<BindGroupLayout> {
+    /// The groups of every pipeline that draws a renderable, in order. The one that is given is 0, the view.
+    pub fn layouts(&self, view: &BindGroupLayout) -> Vec<BindGroupLayout> {
         let layouts = [
             view,
             &self.instance_layout,
@@ -141,7 +140,6 @@ impl SceneResources {
             self.textures.cube_and_volume_layout(),
             &self.material_layout,
             &self.samplers.layout,
-            picking,
             &self.bone_layout,
         ];
         layouts.map(BindGroupLayout::clone).to_vec()

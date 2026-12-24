@@ -31,20 +31,17 @@ const FILES: ShaderFiles = &[(
     "Test.wgsl",
     "#include \"InstanceData.wgsl\"
     #include \"TexturePools.wgsl\"
-    struct Picked { entity: atomic<u32> }
 
     @id(0) override variant: u32 = 0;
     @group(0) @binding(0) var<uniform> view: mat4x4<f32>;
     @group(0) @binding(1) var behind: texture_2d<f32>;
     @group(4) @binding(0) var<storage, read> materials: array<vec4<f32>>;
     @group(5) @binding(0) var linearSampler: sampler;
-    @group(6) @binding(0) var<storage, read_write> picked: Picked;
-    @group(7) @binding(0) var<storage, read> bones: array<mat4x4<f32>>;
+    @group(6) @binding(0) var<storage, read> bones: array<mat4x4<f32>>;
 
     struct Varyings {
         @builtin(position) position: vec4<f32>,
         @location(0) @interpolate(flat) colour: vec4<f32>,
-        @location(1) @interpolate(flat) entity: u32,
     }
 
     @vertex fn vs_main(@location(0) position: vec3<f32>, @builtin(instance_index) index: u32) -> Varyings {
@@ -55,7 +52,7 @@ const FILES: ShaderFiles = &[(
             colour *= vec4<f32>(unpack2x16float(instance.lighting.z), unpack2x16float(instance.lighting.w));
         }
         colour.a *= 1.0 - bitcast<f32>(instance.lighting.y);
-        return Varyings(view * world, colour, instance.materialID.w);
+        return Varyings(view * world, colour);
     }
 
     @fragment fn fs_main(in: Varyings) -> @location(0) vec4<f32> {
@@ -63,10 +60,9 @@ const FILES: ShaderFiles = &[(
         switch variant {
             case 1u: { return in.colour.bgra * white; }
             case 2u: { return vec4<f32>(1.0 - textureLoad(behind, vec2<u32>(in.position.xy), 0).rgb, 1.0); }
-            case 3u: { atomicStore(&picked.entity, in.entity); return in.colour; }
-            case 4u: { return vec4<f32>(1.0, 0.0, 0.0, 1.0); }
-            case 5u: { return vec4<f32>(0.0, 1.0, 0.0, 1.0); }
-            case 6u: { return vec4<f32>(0.0, 0.0, 1.0, 1.0); }
+            case 3u: { return vec4<f32>(1.0, 0.0, 0.0, 1.0); }
+            case 4u: { return vec4<f32>(0.0, 1.0, 0.0, 1.0); }
+            case 5u: { return vec4<f32>(0.0, 0.0, 1.0, 1.0); }
             default: { return in.colour * white; }
         }
     }",
@@ -74,10 +70,9 @@ const FILES: ShaderFiles = &[(
 
 const BGRA: u32 = 1;
 const INVERTED: u32 = 2;
-const PICKING: u32 = 3;
-const RED: u32 = 4;
-const GREEN: u32 = 5;
-const BLUE: u32 = 6;
+const RED: u32 = 3;
+const GREEN: u32 = 4;
+const BLUE: u32 = 5;
 
 fn sizes() -> SceneSizes {
     let textures = TableSizes { textures: 64, cubes: 4, volumes: 4, fill_up: false };
@@ -97,10 +92,7 @@ struct Stage {
     gpu: Arc<Gpu>,
     resources: Arc<SceneResources>,
     view_layout: BindGroupLayout,
-    picking_layout: BindGroupLayout,
     view: wgpu::Buffer,
-    picked: wgpu::Buffer,
-    picking: BindGroup,
     /// Not the first, so that shaders have to find it
     bone: BufferSlot,
     square: Mesh,
@@ -132,19 +124,11 @@ impl Stage {
                 ),
             ],
         );
-        let storage = buffer(wgpu::BufferBindingType::Storage { read_only: false });
-        let picking_layout = resources.pipelines.layout("picking", &[entry(0, ShaderStages::FRAGMENT, storage)]);
         let filled = |bytes: &[u8], usage| {
             let usage = usage | wgpu::BufferUsages::COPY_SRC | wgpu::BufferUsages::COPY_DST;
             gpu.device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: None, contents: bytes, usage })
         };
         let view = filled(&matrix_bytes(&Matrix4x4::IDENTITY), wgpu::BufferUsages::UNIFORM);
-        let picked = filled(&u32::MAX.to_le_bytes(), wgpu::BufferUsages::STORAGE);
-        let picking = gpu.device.create_bind_group(&wgpu::BindGroupDescriptor {
-            label: None,
-            layout: &picking_layout,
-            entries: &[wgpu::BindGroupEntry { binding: 0, resource: picked.as_entire_binding() }],
-        });
         let first = resources.bones.allocate(64, 64).unwrap();
         let bone = resources.bones.allocate(64, 64).unwrap();
         drop(first);
@@ -154,11 +138,11 @@ impl Stage {
         let _before = mesh(&resources, &corners, 3, IndexFormat::Uint16, &[0, 1, 2]);
         let square = mesh(&resources, &corners, 3, IndexFormat::Uint16, &[0, 1, 2, 0, 2, 3]);
         resources.geometry.flush();
-        Arc::new(Self { gpu: gpu.clone(), resources, view_layout, picking_layout, view, picked, picking, bone, square })
+        Arc::new(Self { gpu: gpu.clone(), resources, view_layout, view, bone, square })
     }
 
     fn desc(&self, variant: u32, stride: u64) -> RenderPipelineDesc {
-        let layouts = self.resources.layouts(&self.view_layout, &self.picking_layout);
+        let layouts = self.resources.layouts(&self.view_layout);
         RenderPipelineDesc {
             constants: Constants::new().with(0, variant),
             vertices: Some(VertexLayout {
@@ -293,7 +277,6 @@ impl Picture {
                 ..Default::default()
             });
             pass.set_bind_group(0, &self.group, &[]);
-            pass.set_bind_group(6, &stage.picking, &[]);
             list.record(&mut pass, groups, part);
         }
         stage.gpu.queue.submit([encoder.finish()]);
@@ -637,7 +620,7 @@ fn each_look_and_pass_has_its_pipeline() {
     // The first pixel has all pipelines, the second only what it needs, and the others are left out somewhere
     let all = stage.add(&mut scene, &stage.square, cell(0, 2), colour(10), |renderable| {
         renderable.selects = Some(SelectableId(7));
-        renderable.pipelines.picking = special(PICKING);
+        renderable.pipelines.picking = special(BLUE);
         renderable.pipelines.shadow = special(RED);
         renderable.pipelines.depth = special(GREEN);
     });
@@ -658,11 +641,8 @@ fn each_look_and_pass_has_its_pipeline() {
     assert_eq!(picture(&stage, &scene, Look::Shaded, 2), [ten, eleven, twelve, black]);
     assert_eq!(picture(&stage, &scene, Look::Wireframe, 2), [ten, eleven, black, black]);
 
-    let entity = || u32::from_le_bytes(read_buffer(&stage.gpu, &stage.picked, 0..4).unwrap().try_into().unwrap());
-    assert_eq!((entity(), scene.picked(entity(), scene.moment())), (u32::MAX, None));
-    assert_eq!(picture(&stage, &scene, Look::Picking, 2), [ten, eleven, twelve, black]);
-    assert_eq!(entity(), all.id.entity());
-    assert_eq!(scene.picked(entity(), scene.moment()), Some(SelectableId(7)));
+    assert_eq!(picture(&stage, &scene, Look::Picking, 2), [blue, black, black, black]);
+    assert_eq!(scene.picked(all.id.entity(), scene.moment()), Some(SelectableId(7)));
 
     let everywhere = Frustum::new(&Matrix4x4::IDENTITY);
     let nowhere = Frustum::new(&Matrix4x4::from_translation(Vector3::new(5.0, 0.0, 0.0)));
