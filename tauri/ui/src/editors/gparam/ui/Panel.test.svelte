@@ -4,13 +4,16 @@
   import { provideProject } from '$lib/api'
   import type { PanelView } from '$lib/shell'
   import { PANEL } from '$lib/shell/define'
+  import DataTransfer from '../transfer/DataTransfer.svelte'
   import FieldList from './FieldList.svelte'
   import FileList from './FileList.svelte'
   import GroupList from './GroupList.svelte'
   import ValueList from './ValueList.svelte'
 
-  let { which, described }: { which: 'files' | 'groups' | 'fields' | 'values'; described?: (text: string) => void } =
-    $props()
+  let {
+    which,
+    described,
+  }: { which: 'files' | 'groups' | 'fields' | 'values' | 'transfer'; described?: (text: string) => void } = $props()
 
   provideProject(1)
   setContext<PanelView>(PANEL, {
@@ -23,7 +26,9 @@
     describe: (text) => described?.(text),
     close: () => {},
   })
-  const Shown = $derived({ files: FileList, groups: GroupList, fields: FieldList, values: ValueList }[which])
+  const Shown = $derived(
+    { files: FileList, groups: GroupList, fields: FieldList, values: ValueList, transfer: DataTransfer }[which],
+  )
 </script>
 
 <div style:height="400px"><Shown /></div>

@@ -15,6 +15,8 @@
   } from '$lib/kit'
   import { defineMenus, defineShortcuts } from '$lib/shell'
   import { targetMenu } from '../search_massedit/targets'
+  import { pasteItems, transferMenu, transferShortcuts, useTransfer } from '../transfer/actions.svelte'
+  import Buttons from '../transfer/Buttons.svelte'
   import Header from './Header.svelte'
   import { fileCog, fileMenu, saveSettings, settingKeys, type FileActions } from './menus'
   import { run, settingsOf, useGparam } from './shared.svelte'
@@ -23,6 +25,7 @@
   const { api, view, answer } = gparam
   const panel = $derived(gparam.panel)
   const settings = settingsOf(settingKeys)
+  const transfer = useTransfer(api, view, 'Gparam', () => panel)
   let list = $state<ReturnType<typeof VirtualList>>()
 
   $effect(() => view.describe(panel?.file?.name ?? ''))
@@ -75,11 +78,15 @@
     }
   }
 
-  defineShortcuts([{ id: 'Delete', context: 'gparam/files', run: () => run(remove()) }])
+  const context = 'gparam/files'
+  defineShortcuts([{ id: 'Delete', context, run: () => run(remove()) }, ...transferShortcuts(context, transfer)])
   defineMenus({
     editor: 'gparam',
     file: () => saveSettings(settings.values, settings.set),
-    edit: () => [{ label: `${t('EDITOR_Menubar_Action_Undo_All')}...`, onselect: () => run(undoAll()) }],
+    edit: () => [
+      { label: `${t('EDITOR_Menubar_Action_Undo_All')}...`, onselect: () => run(undoAll()) },
+      ...pasteItems(transfer),
+    ],
   })
 </script>
 
@@ -108,6 +115,7 @@
         disabled={!panel.file?.isInProject}
         onclick={actions.remove}
       />
+      <Buttons kind="Gparam" act={transfer} />
     </Header>
     <div class="list">
       <VirtualList
@@ -119,7 +127,11 @@
         multiple={false}
         active={panel.file?.row}
         outdated={gparam.outdated}
-        menu={(row) => [...fileMenu(row, panel, actions), ...targetMenu('File', api.id, view.view, row, panel)]}
+        menu={(row) => [
+          ...fileMenu(row, panel, actions),
+          ...transferMenu('Gparam', !!row, transfer),
+          ...targetMenu('File', api.id, view.view, row, panel),
+        ]}
       >
         {#snippet empty()}<EmptyState title={t('GPARAM_List_No_Match')} />{/snippet}
       </VirtualList>

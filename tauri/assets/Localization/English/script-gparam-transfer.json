@@ -1,0 +1,9 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_Transfer_Not_Finite",
+      "Text": "A number in it is infinite or not a number, which JSON can't hold."
+    },
+    { "Key": "GPARAM_Transfer_Replaced", "Text": "Other data was loaded meanwhile. Look at it again first." }
+  ]
+}

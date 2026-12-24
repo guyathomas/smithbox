@@ -35,6 +35,7 @@
 <style>
   .top {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: 0.3rem;
     padding: 0.3rem;

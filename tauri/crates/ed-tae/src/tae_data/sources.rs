@@ -34,6 +34,8 @@ impl Part for TimeActBanks {}
 pub struct Scan {
     /// Tells the scan of an earlier load from this one.
     pub(super) number: u32,
+    /// Whether a task has begun it. A task of an earlier load can come so late that it would take this one for its own.
+    pub(super) is_taken: bool,
     pub done: usize,
     pub total: usize,
 }

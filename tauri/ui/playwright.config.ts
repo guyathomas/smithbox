@@ -10,6 +10,8 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: `http://127.0.0.1:${port}`,
+    // Without it, a click on what isn't there waits until the whole test runs out of time
+    actionTimeout: 30_000,
     launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM },
   },
   webServer: {

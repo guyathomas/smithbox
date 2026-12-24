@@ -16,6 +16,8 @@
   } from '$lib/kit'
   import { defineMenus, defineShortcuts, keyText } from '$lib/shell'
   import { targetMenu } from '../search_massedit/targets'
+  import { transferMenu, transferShortcuts, useTransfer } from '../transfer/actions.svelte'
+  import Buttons from '../transfer/Buttons.svelte'
   import Header from './Header.svelte'
   import { settingKeys, valueCog, valueMenu, valueMenubar, type ValueActions } from './menus'
   import { copyText, panelOutdated, run, settingsOf, useGparam } from './shared.svelte'
@@ -25,6 +27,7 @@
   const { api, view, answer } = gparam
   const panel = $derived(gparam.panel)
   const settings = settingsOf(settingKeys)
+  const transfer = useTransfer(api, view, 'Values', () => panel)
   let list = $state<ReturnType<typeof VirtualList>>()
 
   const about = resource(() => api.call('gparam/field/info', { view: view.view }), {
@@ -75,6 +78,7 @@
   defineShortcuts([
     { id: 'Duplicate', context, run: withField(actions.duplicate) },
     { id: 'Delete', context, run: withField(actions.remove) },
+    ...transferShortcuts(context, transfer),
   ])
   defineMenus({ editor: 'gparam', edit: () => [valueMenubar(hasSelected, actions)] })
 </script>
@@ -114,6 +118,7 @@
         disabled={!hasSelected}
         onclick={actions.remove}
       />
+      <Buttons kind="Values" act={transfer} />
     </Header>
     <div class="content">
       <div class="values" style:--least={least}>
@@ -133,7 +138,11 @@
             rowHeight={2}
             active={panel.active ?? undefined}
             outdated={gparam.outdated}
-            menu={(row) => [...valueMenu(row, actions), ...targetMenu('Value', api.id, view.view, row, panel)]}
+            menu={(row) => [
+              ...valueMenu(row, actions),
+              ...transferMenu('Values', !!row, transfer),
+              ...targetMenu('Value', api.id, view.view, row, panel),
+            ]}
           >
             {#snippet empty()}
               {#if panel.field?.count === 0}

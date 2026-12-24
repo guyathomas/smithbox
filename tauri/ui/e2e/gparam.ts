@@ -60,6 +60,7 @@ export function gparamProject(name: string) {
       await page.getByText('Weather').first().dblclick()
       await page.locator('[data-rail=gparam]').click({ timeout: 60_000 })
     },
+    folder: () => folder,
     /** Where a file of the project is. */
     path: (file: string) => join(folder, 'project/param/drawparam', file),
     panel,
