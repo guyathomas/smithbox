@@ -1,0 +1,132 @@
+[
+  {
+    "Parameter": "dmypolyId",
+    "Name": "Dummy Poly",
+    "Description": "The dummy poly on the parent model that the event is placed at."
+  },
+  {
+    "Parameter": "textEffectId",
+    "Name": "Text Effect ID",
+    "Description": "The on-screen text effect to show."
+  },
+  {
+    "Parameter": "soundType",
+    "Name": "Sound Type",
+    "Description": "The category of the sound."
+  },
+  {
+    "Parameter": "blendRate",
+    "Name": "Blend Rate",
+    "Description": "How strongly the new value replaces the material's own value."
+  },
+  {
+    "Parameter": "heightDummyName",
+    "Name": "Height Reference",
+    "Description": "The point on the model the wet line is measured from."
+  },
+  {
+    "Parameter": "forMap",
+    "Name": "Apply to Map",
+    "Description": "Applies the settings to the map."
+  },
+  {
+    "Parameter": "ShadowDepthBias",
+    "Name": "Shadow Depth Bias",
+    "Description": "Moves the light's shadows slightly away from surfaces, to stop shadow speckles."
+  },
+  {
+    "Parameter": "place",
+    "Name": "Place",
+    "Description": "The part or slot the event applies to."
+  },
+  {
+    "Parameter": "moveDirLeftRight",
+    "Name": "Move Direction Left/Right",
+    "Description": ""
+  },
+  {
+    "Parameter": "pow",
+    "Name": "Power",
+    "Description": ""
+  },
+  {
+    "Parameter": "isLowModel",
+    "Name": "Low Detail Model",
+    "Description": "Uses the model's low detail version."
+  },
+  {
+    "Parameter": "Sunny",
+    "Name": "Weather: Sunny",
+    "Description": "The timeline plays in this weather."
+  },
+  {
+    "Parameter": "DMYPOLYID",
+    "Name": "Dummy Poly",
+    "Description": "The dummy poly on the parent model that the event is placed at."
+  },
+  {
+    "Parameter": "beginToneMapBank",
+    "Name": "Start Tone Map Bank",
+    "Description": "Which GPARAM file the Tone Map values at the start of the event come from: 0 is the cutscene's own, 1 is the map's."
+  },
+  {
+    "Parameter": "BEGINHDRumbleBank",
+    "Name": "Start HD Rumble Bank",
+    "Description": "Which GPARAM file the HD Rumble values at the start of the event come from: 0 is the cutscene's own, 1 is the map's."
+  },
+  {
+    "Parameter": "beginLightSetAllID",
+    "Name": "Start Light Set All ID",
+    "Description": "The GPARAM value ID of Light Set All used at the start of the event."
+  },
+  {
+    "Parameter": "endLightSetId",
+    "Name": "End Light Set ID",
+    "Description": "The GPARAM value ID of Light Set used at the end of the event."
+  },
+  {
+    "Parameter": "endABCDefId",
+    "Name": "End ABC Def ID",
+    "Description": "The GPARAM value ID of ABC Def used at the end of the event."
+  },
+  {
+    "Parameter": "primDispMask_12",
+    "Name": "Display Mask 12",
+    "Description": "Shows or hides the mesh parts of the model tied to display mask 12."
+  },
+  {
+    "Parameter": "primDispMaskId_3",
+    "Name": "Display Mask ID 3",
+    "Description": "Which display mask entry 3 sets. Its value comes from Display Mask Value 3."
+  },
+  {
+    "Parameter": "primDispMaskValue_0",
+    "Name": "Display Mask Value 0",
+    "Description": "Shows or hides the mesh parts tied to the display mask that Display Mask ID 0 names."
+  },
+  {
+    "Parameter": "dispMask7",
+    "Name": "Display Mask 7",
+    "Description": "Shows or hides the mesh parts of the model tied to display mask 7."
+  },
+  {
+    "Parameter": "dispMask",
+    "Name": null,
+    "Description": ""
+  },
+  {
+    "Parameter": "beginBank",
+    "Name": "Start Bank",
+    "Description": "Which GPARAM file the drawing settings at the start of the event come from: 0 is the cutscene's own, 1 is the map's."
+  },
+  {
+    "Parameter": "nothing",
+    "Name": null,
+    "Description": ""
+  },
+  {
+    "Parameter": "",
+    "Name": null,
+    "Description": ""
+  }
+]

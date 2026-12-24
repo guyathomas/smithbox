@@ -1123,6 +1123,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-cutscene"
+version = "3.0.0"
+dependencies = [
+ "fancy-regex",
+ "indexmap",
+ "sb-anim",
+ "sb-containers",
+ "sb-contract",
+ "sb-edit",
+ "sb-io",
+ "sb-maps",
+ "sb-msb",
+ "sb-project",
+ "sb-resources",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
 name = "ed-emevd"
 version = "3.0.0"
 dependencies = [
@@ -2196,6 +2218,7 @@ name = "headless"
 version = "3.0.0"
 dependencies = [
  "ed-animation",
+ "ed-cutscene",
  "ed-emevd",
  "ed-esd",
  "ed-facegen",

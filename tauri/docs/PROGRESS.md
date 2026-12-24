@@ -19,7 +19,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
 | 2 | Engines, shared services, renderer core | 37 of 42 | |
-| 3 | Editor backends, param tools, first viewport | 44 of 59 | |
+| 3 | Editor backends, param tools, first viewport | 45 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 1 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
 | 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
@@ -62,6 +62,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35, maptools-recast and maptools-nav-model #56 | maptools-nav-rules, -nvm, -ngp and -generate | [navigation](handover/navigation-mesh.md) |
 | Event scripts, talk scripts | script-emevd-core #64, script-esd-dlse-edd #40, script-esd-core #62 | | [event scripts](handover/event-scripts.md), [talk scripts](handover/talk-scripts.md) |
 | Time acts | script-tae-data #36, script-tae-edit #68 | | [packages/script-tae-edit.md](packages/script-tae-edit.md) |
+| Cutscenes | script-cutscene-core #106 | | [packages/script-cutscene-core.md](packages/script-cutscene-core.md) |
 | GPARAM | script-gparam-core #57 | | [GPARAM](handover/gparam.md) |
 | Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72 | | [Lua](handover/lua.md) |
 | Sound | script-sound-formats #11, script-sound-backend #38 | | [sound](handover/sound.md) |
@@ -125,6 +126,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W29 | Once there is a Sound Editor: a sound plays, pauses, seeks, loops and stops, also after the headphones were unplugged. Needs `vgmstream-cli.exe` in the folder `vgmstream` beside the program | Sound Editor |
 | W30 | With the first viewport: drag objects with the arrows, squares, rings and cubes, also with Ctrl for the grid and the steps, and also a grid. It feels as in the C# program | moving things in the Map and Model Editor and in every tool with handles |
 | W31 | In a running game without anti-cheat: a changed param value shows after Reload Selected Param; an item, a weapon with an Ash of War, a Nightreign relic with chosen effects and a SpEffect reach the player. Steps in [param-reloader](packages/param-reloader.md) | the Param Reloader, later the reloaders of texts, GPARAM and effects |
+| W32 | Once there is a Cutscene Editor: a cutscene of an installed game opens. After Set Length, a new actor or camera keys it is saved, and plays in the game | Cutscene Editor |
 
 ### With real game files, for each game you have
 
