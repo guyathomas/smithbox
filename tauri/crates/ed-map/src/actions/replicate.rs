@@ -6,11 +6,11 @@ use sb_settings::Settings;
 use super::copier::{check_alone, links_among, Copier, NamesOf};
 use super::duplicate::Copies;
 use super::ids::IdOptions;
+use super::loose::Loose;
 use super::places::{home_for, placed_objects, Place};
 use super::random::Scramble;
 use super::step::MapStep;
 use super::texts;
-use crate::entities::own_transform;
 use crate::session::{EntityKind, MapSession};
 
 /// Where the copies of an object go, which is no copy itself.
@@ -130,8 +130,8 @@ impl ReplicateOptions {
 }
 
 /// Makes several copies of each object, in a pattern (`EntReplicateAction`). They are selected then. `None` when there
-/// is nothing to copy. Parts and regions take part in the pattern. Other objects stay where they are, but for a
-/// scramble.
+/// is nothing to copy. Parts, regions, generators and event locations take part in the pattern. Other objects stay where
+/// they are, but for a scramble.
 ///
 /// With several objects, each has the pattern around itself, and copies of the same round refer to each other where the
 /// originals do.
@@ -161,15 +161,16 @@ pub fn replicate(
                 _ => (home_for(project, target, entity.kind(), node)?, Place::End),
             };
             let place = if target.id() == map.id() { Place::After(*object) } else { Place::End };
-            let id = copier.copy(target, entity.kind(), entity.data(), Some(place), parent)?;
+            let id =
+                copier.copy(target, entity.kind(), Loose::copy_of(project, entity.data())?, Some(place), parent)?;
             pairs.push((*object, id));
         }
         copier.link(&links, round)?;
     }
     copier.change_ids(&options.ids)?;
     copier.change_each(|index, kind, copy| {
-        if matches!(kind, EntityKind::Part | EntityKind::Region) {
-            let from = own_transform(copy.get()).position;
+        if is_in_pattern(kind) {
+            let from = copy.transform().position;
             let round = (index / objects.len()) as u32;
             copy.set_position(options.pattern.position(from, round))?;
         }
@@ -178,6 +179,11 @@ pub fn replicate(
 
     let name = texts::about(project, "MAP_History_Replicate", &objects)?;
     let copies = copier.ids();
-    let step = MapStep::new(view, copier.finish(), name);
+    let step = MapStep::new(view, copier.finish()?, name);
     Ok(step.map(|step| Copies { step: step.selecting(copies, objects).keeping_references([]), pairs }))
+}
+
+fn is_in_pattern(kind: EntityKind) -> bool {
+    use EntityKind::{DS2EventLocation, DS2Generator, Part, Region};
+    matches!(kind, Part | Region | DS2Generator | DS2EventLocation)
 }

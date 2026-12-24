@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 
 use sb_contract::{AppError, Project, Result};
@@ -14,6 +15,7 @@ use super::names::{model_of, name_clashes, PartNumbers, UsedNames};
 use super::places::placed_objects;
 use super::step::{Change, MapStep};
 use super::texts;
+use crate::entities::Places;
 use crate::session::{EntityKind, MapSession, OpenMap};
 
 /// Renames objects (`EntRenameAction`). `None` when they have these names already.
@@ -97,8 +99,9 @@ fn into_step(
     numbers: Vec<Change>,
 ) -> Result<Option<MapStep>> {
     let session: &MapSession = project.parts.get()?;
-    let is_new =
-        |(object, name): &(u32, String)| session.map_of(*object).map(|map| map.name_of(*object) != name.as_str());
+    let is_new = |(object, name): &(u32, String)| {
+        session.map_of(*object).map(|map| name_of(project, map, *object) != name.as_str())
+    };
     let mut renamed = Vec::with_capacity(names.len());
     for name in names {
         if is_new(&name)? {
@@ -108,9 +111,10 @@ fn into_step(
     let objects: Vec<_> = renamed.iter().map(|(object, _)| *object).collect();
     let words = project.shared.get::<Localization>();
     let mut name = match renamed.as_slice() {
-        [(object, name)] => {
-            words.format("MAP_History_Rename_One", &[&&*session.map_of(*object)?.name_of(*object), &name.as_str()])
-        }
+        [(object, name)] => words.format(
+            "MAP_History_Rename_One",
+            &[&&*name_of(project, session.map_of(*object)?, *object), &name.as_str()],
+        ),
         _ => texts::about(project, "MAP_History_Rename", &objects)?,
     };
     if !numbers.is_empty() {
@@ -126,6 +130,10 @@ fn into_step(
     };
     let left = if follow { Vec::new() } else { objects };
     Ok(MapStep::new(view, changes, name).map(|step| step.keeping_references(left)))
+}
+
+fn name_of<'a>(project: &'a Project, map: &'a OpenMap, object: u32) -> Cow<'a, str> {
+    Cow::Owned(Places::of(project, map).name(object).into_owned())
 }
 
 /// The community names and groups of the project, which know objects by their names.

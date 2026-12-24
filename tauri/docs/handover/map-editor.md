@@ -16,11 +16,12 @@ the design that all editors share is in `architecture.md`.
 | map-actions | `crates/ed-map/src/actions` | merged, #77. The steps that edit maps |
 | map-placement-rules | `crates/ed-map/src/placement_rules` | merged, #96. Where maps and what is in them are put. [Its own page](../packages/map-placement-rules.md) |
 | map-check-search | `crates/ed-map/src/check_search` | merged, #97. The check before a save, the game's maps to compare with, search. [Its own page](../packages/map-check-search.md) |
-| map-havok-banks | `crates/ed-map/src/havok_banks` | Collision and nav mesh files, and the NVA files that place them. [Its own page](../packages/map-havok-banks.md) |
+| map-havok-banks | `crates/ed-map/src/havok_banks` | merged, #98. Collision and nav mesh files, and the NVA files that place them. [Its own page](../packages/map-havok-banks.md) |
+| map-ds2-generators | `crates/ed-map/src/generators` | Generators, events and object instances of Dark Souls II. [Its own page](../packages/map-ds2-generators.md) |
 
 A second agent checked those up to map-actions against the C#. Nothing has a window yet: commands and types are in
-`ui/src/bindings/ed-map/`. `packages.tsv` has the next ones: map-ds2-generators,
-map-companion-banks, and then the pages, starting with map-shell-ui.
+`ui/src/bindings/ed-map/`. `packages.tsv` has the next ones: map-companion-banks, and then the pages, starting with
+map-shell-ui.
 
 ## map-actions
 
@@ -65,13 +66,13 @@ What is there:
 ## Before you build on it
 
 **Files beside the MSB.** Only the MSB and the lights (BTL) are loaded. Each other kind of file needs a `MapBank`, registered once per
-`FileKind`: AIP, MPW, FVB, irradiance volumes, MSLD, BTAB, BTPB, ACB, NVA, NVVA, collisions, nav meshes, and the generators of Dark Souls II.
+`FileKind`: AIP, MPW, FVB, irradiance volumes, MSLD, BTAB, BTPB, ACB, NVA, NVVA, collisions and nav meshes.
 `session/lights.rs` is the example.
 - The fields of these files are described already (`map_fields.rs` in sb-assets, sb-mapfiles and sb-nav).
 - Read on the thread of the task. A panic on a thread of your own starts crash recovery.
 - In Dark Souls II, lights, atlases and probes share one `gibhd`. A bank reads the binder again when it writes, and replaces only its own
   entry.
-- The generators of Dark Souls II are saved with the MSB: `read` and `save_with_msb` of `FileKind::MSB`.
+- What has to be saved with the MSB or not at all has a bank with `save_with_msb` of `FileKind::MSB`, as the generators of Dark Souls II have.
 - The entries of a nav mesh and the edges of a limit area are `EntityData::Inside` their owner (`Navmeshes.Items[0]`, `Edges[0]`). Otherwise
   lookups by field name differ from C#, and the edges exist twice.
 

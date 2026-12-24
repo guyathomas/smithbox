@@ -8,6 +8,7 @@ use sb_io::{Matrix4x4, Vector3};
 use super::light_atlas::AtlasParts;
 use super::lists::ListChange;
 use super::meanings::Meanings;
+use super::rows::{self, Insertion, RowValue};
 use super::transforms;
 use crate::session::{history, EntityData, MapSession, MapViews, NewValue, OpenMap, Placed, EDITOR};
 
@@ -80,6 +81,21 @@ pub(super) enum Change {
         map: DocId,
         order: Vec<u32>,
     },
+    /// Of a row that an object shows.
+    Row {
+        object: u32,
+        row: u32,
+        value: RowValue,
+    },
+    /// Rows in a param, each after those before it.
+    InsertRows {
+        doc: DocId,
+        rows: Vec<Insertion>,
+    },
+    RemoveRows {
+        doc: DocId,
+        rows: Vec<u32>,
+    },
     /// In what the project keeps about a map.
     List {
         map: String,
@@ -98,6 +114,8 @@ impl From<NewValue> for Change {
 struct Touched {
     docs: Vec<DocId>,
     objects: Vec<u32>,
+    /// Of params.
+    rows: Vec<u32>,
     seen: HashSet<u32>,
 }
 
@@ -200,7 +218,8 @@ impl MapStep {
         let selected = if is_undo { &self.select_undone } else { &self.select_done };
         let reveal =
             selected.as_ref().map(|objects| Reveal { editor: EDITOR, view: self.view, objects: objects.clone() });
-        Ok(Changes { docs: touched.docs, ids: ChangedIds::These(touched.objects), reveal })
+        let ids = [touched.objects, touched.rows].concat();
+        Ok(Changes { docs: touched.docs, ids: ChangedIds::These(ids), reveal })
     }
 }
 
@@ -229,10 +248,25 @@ struct Doing<'a> {
 impl Doing<'_> {
     fn do_all<'c>(&mut self, changes: impl IntoIterator<Item = &'c Change>) -> Result<()> {
         for change in changes {
-            let opposite = change.clone().run(self.project, &mut self.touched)?;
-            self.opposites.push(opposite);
+            // What an object in params gets is among their rows
+            match self.of_rows(change)? {
+                Some(changes) => changes.into_iter().try_for_each(|change| self.do_one(change))?,
+                None => self.do_one(change.clone())?,
+            }
         }
         Ok(())
+    }
+
+    fn do_one(&mut self, change: Change) -> Result<()> {
+        let opposite = change.run(self.project, &mut self.touched)?;
+        self.opposites.push(opposite);
+        Ok(())
+    }
+
+    fn of_rows(&self, change: &Change) -> Result<Option<Vec<Change>>> {
+        let Change::Set { object, .. } = change else { return Ok(None) };
+        let session = self.project.parts.get::<MapSession>()?;
+        rows::expanded(self.project, session.entity(*object)?.data(), change)
     }
 
     /// With what follows from the changes.
@@ -316,6 +350,24 @@ impl Change {
                 touched.add(session.map(map)?, &moved.collect::<Vec<_>>())?;
                 Self::Order { map, order: old }
             }
+            Self::Row { object, row, value } => {
+                session.map_of(object)?;
+                let (doc, old) = rows::set(project, row, value)?;
+                touched.add(project.parts.get::<MapSession>()?.map_of(object)?, &[object])?;
+                touched.add_rows(doc, [row]);
+                Self::Row { object, row, value: old }
+            }
+            Self::InsertRows { doc, rows } => {
+                rows::insert(project, doc, &rows)?;
+                let rows: Vec<_> = rows.into_iter().map(|(_, row, _)| row).collect();
+                touched.add_rows(doc, rows.iter().copied());
+                Self::RemoveRows { doc, rows }
+            }
+            Self::RemoveRows { doc, rows } => {
+                let removed = rows::remove(project, doc, &rows)?;
+                touched.add_rows(doc, rows);
+                Self::InsertRows { doc, rows: removed }
+            }
             Self::List { map, change } => {
                 let change = change.run(project, &map)?;
                 Self::List { map, change }
@@ -336,6 +388,13 @@ impl Touched {
             }
         }
         Ok(())
+    }
+
+    fn add_rows(&mut self, doc: DocId, rows: impl IntoIterator<Item = u32>) {
+        if !self.docs.contains(&doc) {
+            self.docs.push(doc);
+        }
+        self.rows.extend(rows.into_iter().filter(|row| self.seen.insert(*row)));
     }
 
     fn join(&mut self, other: Self) {

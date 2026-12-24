@@ -3,6 +3,7 @@
 use sb_contract::{Project, Result};
 use sb_settings::Localization;
 
+use crate::entities::Places;
 use crate::session::{MapSession, OpenMap};
 
 /// More fields than this are only counted.
@@ -30,7 +31,7 @@ pub(super) fn about_map(project: &Project, key: &str, objects: &[u32], map: &Ope
 pub(super) fn name_objects(project: &Project, objects: &[u32]) -> Result<String> {
     let session = project.parts.get::<MapSession>()?;
     match objects {
-        [object] => Ok(name_or_none(project, &session.map_of(*object)?.name_of(*object))),
+        [object] => Ok(name_or_none(project, &Places::of(project, session.map_of(*object)?).name(*object))),
         _ => Ok(count_objects(project, objects.len())),
     }
 }

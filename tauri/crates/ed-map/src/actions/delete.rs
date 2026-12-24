@@ -5,6 +5,7 @@ use sb_fields::{FieldPath, Value};
 use sb_settings::Localization;
 
 use super::places::{check_own, placed_objects};
+use super::rows::removals;
 use super::step::{Change, MapStep};
 use super::texts;
 use crate::entities::{references_to, Use};
@@ -29,7 +30,9 @@ pub fn delete(project: &Project, objects: &[u32], clear_references: bool) -> Res
                 check_own(entity)?;
             }
         }
+        let below: Vec<_> = objects.iter().flat_map(|object| map.below(*object)).collect();
         changes.push(Change::Remove { map: map.id(), objects });
+        changes.extend(removals(project, map, &below)?);
     }
     let name = texts::about(project, "MAP_History_Delete", &objects)?;
     let cleared = if clear_references { broken_by_deleting(session, &objects)? } else { Vec::new() };

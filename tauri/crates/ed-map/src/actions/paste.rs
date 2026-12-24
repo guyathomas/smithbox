@@ -15,7 +15,7 @@ use super::random::RandomTurn;
 use super::step::{MapStep, Placement};
 use super::texts;
 use crate::entities::Places;
-use crate::session::{EntityData, EntityKind, FileKind, MapSession, OpenMap};
+use crate::session::{EntityKind, FileKind, MapSession, OpenMap};
 
 /// Objects to [`paste`] later, whatever happens to the originals until then. The clipboard of the Map Editor is one of
 /// these in the [`parts`](Project::parts), for all views.
@@ -28,22 +28,27 @@ pub struct CopiedObjects {
 #[derive(Debug, Clone)]
 struct Copied {
     kind: EntityKind,
-    data: EntityData,
+    data: Loose,
     /// The name of the map it is from, which can be opened again until then.
     map: String,
     parent_world: Matrix4x4,
 }
 
 /// Copies objects as they are now (`DuplicateToMapAction.OnCopy`).
-pub fn copy_objects(session: &MapSession, objects: &[u32]) -> Result<CopiedObjects> {
+pub fn copy_objects(project: &Project, objects: &[u32]) -> Result<CopiedObjects> {
+    let session: &MapSession = project.parts.get()?;
     let objects = placed_objects(session, objects)?;
     let copy = |object: &u32| {
         let map = session.map_of(*object)?;
         check_alone(map, *object)?;
         let entity = map.entity(*object)?;
-        // What has its place in params can't be copied
-        let parent_world = Places::new(map, None).parent_world(*object)?;
-        Ok(Copied { kind: entity.kind(), data: entity.data().clone(), map: map.name().to_owned(), parent_world })
+        let parent_world = Places::of(project, map).parent_world(*object)?;
+        Ok(Copied {
+            kind: entity.kind(),
+            data: Loose::copy_of(project, entity.data())?,
+            map: map.name().to_owned(),
+            parent_world,
+        })
     };
     Ok(CopiedObjects {
         objects: objects.iter().map(copy).collect::<Result<_>>()?,
@@ -82,8 +87,7 @@ impl CopiedObjects {
 impl Part for CopiedObjects {}
 
 fn describe<'a>(project: &Project, objects: impl Iterator<Item = &'a Copied>) -> String {
-    let name = |object: &Copied| Loose::copy_of(&object.data).map(|data| data.name()).unwrap_or_default();
-    let names: Vec<_> = objects.map(name).collect();
+    let names: Vec<_> = objects.map(|object| object.data.name()).collect();
     texts::name_loose(project, &names.iter().map(String::as_str).collect::<Vec<_>>())
 }
 
@@ -193,7 +197,7 @@ fn paste_into(
         let node = options.node.or_else(first_light).filter(|_| *kind == EntityKind::Light);
         let parent = (home_for(project, map, *kind, node)?, Place::End);
         indices.insert(index, copier.count());
-        let copy = copier.copy(map, *kind, data, None, parent)?;
+        let copy = copier.copy(map, *kind, data.copy(), None, parent)?;
         frames.push((copy, *parent_world));
         match by_map.last_mut() {
             Some((other, copies)) if *other == map.id() => copies.push(copy),
@@ -210,7 +214,7 @@ fn paste_into(
     }
 
     let copies = copier.ids();
-    let Some(mut step) = MapStep::new(view, copier.finish(), name) else { return Ok(None) };
+    let Some(mut step) = MapStep::new(view, copier.finish()?, name) else { return Ok(None) };
     match options.at {
         Some(point) => {
             for (_, objects) in by_map {

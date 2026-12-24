@@ -260,7 +260,7 @@ impl<'a> Atlases<'a> {
                     Some(new) => &new.data,
                     None => self.map.entity(source)?.data(),
                 };
-                let data = with_part_name(data, part_name)?;
+                let data = with_part_name(project, data, part_name)?;
                 let id = project.new_id();
                 file.entries.insert(index, self.words.entry(id, part_name));
                 self.new_by_id.insert(id, self.new.len());
@@ -290,8 +290,8 @@ impl<'a> Atlases<'a> {
     }
 }
 
-fn with_part_name(entry: &EntityData, part_name: &str) -> Result<EntityData> {
-    let mut entry = Loose::copy_of(entry)?;
+fn with_part_name(project: &Project, entry: &EntityData, part_name: &str) -> Result<EntityData> {
+    let mut entry = Loose::copy_of(project, entry)?;
     part_name_path().set(entry.get_mut()?, part_name.into())?;
-    Ok(entry.into_data())
+    entry.into_data()
 }

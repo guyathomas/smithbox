@@ -2,7 +2,9 @@ use std::collections::{HashMap, HashSet};
 
 use sb_contract::{AppError, Project, Result};
 
+use super::rows::params_of;
 use super::texts::text;
+use crate::generators::LoadedGenerators;
 use crate::session::{Entity, EntityData, EntityKind, FileKind, MapSession, OpenMap, Placed};
 
 /// The objects that an action can take, each once: those with a place in a map, not nodes and models
@@ -21,18 +23,23 @@ pub(super) fn placed_objects(session: &MapSession, objects: &[u32]) -> Result<Ve
     Ok(placed.map(|(id, _)| id).collect())
 }
 
-/// Refuses objects that are only a view of something that has to change with them: the rows of Dark Souls II are in
-/// params, and the meshes of a nav mesh are in what its file holds.
+/// Refuses objects that are only a view of something that has to change with them: the meshes of a nav mesh are in what
+/// its file holds.
 pub(super) fn check_own(entity: &Entity) -> Result<()> {
     match entity.data() {
-        EntityData::Entry(_) | EntityData::Object(_) => Ok(()),
+        EntityData::Entry(_) | EntityData::Object(_) | EntityData::Rows { .. } => Ok(()),
         _ => Err(AppError::unsupported(format!("This can't be done with objects of the kind {:?} yet", entity.kind()))),
     }
 }
 
 /// Where an object goes in a map that it wasn't in (`MapPlacement.GetDefaultParent`): what is in the MSB under the
-/// root, anything else under the node of a file of its kind, which is `node` or the only one.
+/// root, what is placed in Dark Souls II under the map offset, anything else under the node of a file of its kind, which is `node` or the only one.
 pub(super) fn home_for(project: &Project, map: &OpenMap, kind: EntityKind, node: Option<u32>) -> Result<u32> {
+    if !params_of(kind).is_empty() {
+        LoadedGenerators::check(project, map)?;
+        let is_placed = matches!(kind, EntityKind::DS2Generator | EntityKind::DS2EventLocation);
+        return Ok(if is_placed { map.offset() } else { map.root() });
+    }
     if kind.is_msb() {
         return Ok(map.root());
     }

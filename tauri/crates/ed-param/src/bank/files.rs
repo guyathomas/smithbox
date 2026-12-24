@@ -240,6 +240,12 @@ impl MapParam {
         }
     }
 
+    /// Which of them a param is, by its name.
+    pub fn of_name(name: &str) -> Option<Self> {
+        let prefix = name.split_once('_')?.0;
+        Self::ALL.into_iter().find(|param| param.prefix().eq_ignore_ascii_case(prefix))
+    }
+
     /// `generatorparam_m10_02_00_00`
     pub fn name(self, map: &str) -> String {
         format!("{}_{map}", self.prefix())

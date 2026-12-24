@@ -1,4 +1,4 @@
-use sb_contract::{AppError, Project, Result};
+use sb_contract::{Project, Result};
 use sb_fields::{Step, Value};
 use sb_io::{Matrix4x4, Vector3};
 use sb_settings::Settings;
@@ -7,7 +7,7 @@ use ts_rs::TS;
 
 use super::fields::set_fields;
 use super::step::{MapStep, Placement};
-use crate::entities::{Places, Transform};
+use crate::entities::{rows, Places, Transform};
 use crate::session::{EntityData, MapSession, NewValue, OpenMap};
 
 /// Puts objects where the transforms say, relative to their parents (`GetUpdateTransformAction`). `None` when all are
@@ -77,12 +77,8 @@ fn set_each(project: &Project, changes: impl Iterator<Item = Result<Vec<NewValue
     set_fields(project, changes.collect::<Result<Vec<_>>>()?.concat())
 }
 
-/// The objects of Dark Souls II are in params, which these steps don't change.
 fn places_of(project: &Project, object: u32) -> Result<Places<'_>> {
     let map = project.parts.get::<MapSession>()?.map_of(object)?;
-    if matches!(map.entity(object)?.data(), EntityData::Rows { .. }) {
-        return Err(AppError::unsupported("Objects that are in params can't be moved yet"));
-    }
     Ok(Places::of(project, map))
 }
 
@@ -101,7 +97,17 @@ pub(super) fn placed(project: &Project, placement: &Placement) -> Result<Vec<New
             let root = places_of(project, *object)?.root_transform(*object)?;
             let local = (*point - root.position).rotate(root.rotation.inverse());
             let map = project.parts.get::<MapSession>()?.map_of(*object)?;
-            Ok(new_vector(map, *object, "Position", local).into_iter().collect())
+            if !matches!(map.entity(*object)?.data(), EntityData::Rows { .. }) {
+                return Ok(new_vector(map, *object, "Position", local).into_iter().collect());
+            }
+            let column = |(name, value): (&str, f32)| NewValue {
+                object: *object,
+                path: vec![Step::Field(name.to_owned())].into(),
+                value: value.into(),
+            };
+            let places = Places::of(project, map);
+            let columns = rows::position_columns(local).filter(|(name, _)| places.property(*object, name).is_some());
+            Ok(columns.map(column).collect())
         }
     }
 }

@@ -12,6 +12,7 @@ use super::selection::select;
 use super::unloading::unload_map;
 use super::{history, saving, MapSession, MapViews, OpenMap, EDITOR};
 use crate::check_search::VanillaMaps;
+use crate::generators::LoadedGenerators;
 use crate::havok_banks::HavokFiles;
 use crate::placement_rules::PlacementRules;
 
@@ -37,6 +38,7 @@ impl Editor for MapEditor {
             project.parts.insert(PlacementRules::default());
             project.parts.insert(VanillaMaps::default());
             project.parts.insert(HavokFiles::default());
+            project.parts.insert(LoadedGenerators::default());
             Ok(())
         })
     }
@@ -60,6 +62,7 @@ impl Editor for MapEditor {
         project.parts.remove::<PlacementRules>();
         project.parts.remove::<VanillaMaps>();
         project.parts.remove::<HavokFiles>();
+        project.parts.remove::<LoadedGenerators>();
     }
 
     fn unsaved(&self, project: &Project) -> Vec<UnsavedFile> {

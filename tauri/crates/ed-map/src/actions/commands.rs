@@ -15,10 +15,12 @@ use super::order::{reorder, Direction};
 use super::relocate::{broken_by_moving, move_objects, MoveOptions};
 use super::rename::{rename_after_models, rename_all};
 use super::replicate::{replicate, ReplicateOptions};
+use super::rows::params_of;
 use super::step::MapStep;
 use super::transforms::{apply_saved, Saved};
 use super::{atlas_commands, clipboard};
 use crate::entities::FieldUse;
+use crate::generators::{create_rows, LoadedGenerators};
 use crate::session::{EntityData, EntityKind, MapSession};
 
 /// All edits answer null when there was nothing to change.
@@ -27,7 +29,15 @@ pub fn register(r: &mut Registry) {
         let map = project.parts.get::<MapSession>()?.map(args.map)?;
         let names = |kind| classes(map, kind).into_iter().map(str::to_owned).collect();
         let [parts, regions, events] = [EntityKind::Part, EntityKind::Region, EntityKind::Event].map(names);
-        Ok(Classes { parts, regions, events })
+        let rows = [
+            EntityKind::DS2GeneratorRegist,
+            EntityKind::DS2Generator,
+            EntityKind::DS2Event,
+            EntityKind::DS2EventLocation,
+            EntityKind::DS2ObjectInstance,
+        ];
+        let rows = if LoadedGenerators::has(project, args.map) { rows.to_vec() } else { Vec::new() };
+        Ok(Classes { parts, regions, events, rows })
     });
     r.edit("map/object/create", create_object);
     r.edit("map/object/delete", |project, args: Delete| {
@@ -129,6 +139,8 @@ pub struct Classes {
     pub parts: Vec<String>,
     pub regions: Vec<String>,
     pub events: Vec<String>,
+    /// Dark Souls II: the kinds that are rows of the map's params, which have no classes.
+    pub rows: Vec<EntityKind>,
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -141,9 +153,9 @@ pub struct ApplySaved {
 #[derive(Debug, Clone, Deserialize, TS)]
 pub struct Create {
     pub map: DocId,
-    /// `Part`, `Region` or `Event`.
+    /// `Part`, `Region` or `Event`, or one of the [`rows`](Classes::rows).
     pub kind: EntityKind,
-    /// `Enemy`
+    /// `Enemy`. Rows have none.
     pub class: String,
     /// Values that differ from those of a new object, such as the model of a part, which it is named after.
     pub fields: Vec<PropertyEdit>,
@@ -273,6 +285,10 @@ fn follows(project: &Project) -> bool {
 }
 
 fn create_object(project: &mut Project, args: Create) -> Result<Option<Changes>> {
+    let at = args.at.map(|[x, y, z]| Vector3::new(x, y, z));
+    if !params_of(args.kind).is_empty() {
+        return run(project, |project| Ok(Some(create_rows(project, args.map, args.kind, at)?.step)));
+    }
     run(project, |project| {
         let object = new_object(project.parts.get::<MapSession>()?.map(args.map)?, args.kind, &args.class)?;
         let mut fields = Vec::with_capacity(args.fields.len());
@@ -284,7 +300,6 @@ fn create_object(project: &mut Project, args: Create) -> Result<Option<Changes>>
                 }
             }
         }
-        let at = args.at.map(|[x, y, z]| Vector3::new(x, y, z));
         Ok(create(project, args.map, object, fields, None, at)?.map(|added| added.step))
     })
 }

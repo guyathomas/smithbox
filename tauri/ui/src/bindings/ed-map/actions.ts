@@ -55,7 +55,11 @@ class: string, };
 /**
  * What can be created in a map, in the order of the file format.
  */
-export type Classes = { parts: Array<string>, regions: Array<string>, events: Array<string>, };
+export type Classes = { parts: Array<string>, regions: Array<string>, events: Array<string>, 
+/**
+ * Dark Souls II: the kinds that are rows of the map's params, which have no classes.
+ */
+rows: Array<EntityKind>, };
 
 export type ClearReferences = { fields: Array<FieldOf>, };
 
@@ -83,11 +87,11 @@ export type CopyArray = { from: number, to: Array<number>, path: string, };
 
 export type Create = { map: DocId, 
 /**
- * `Part`, `Region` or `Event`.
+ * `Part`, `Region` or `Event`, or one of the [`rows`](Classes::rows).
  */
 kind: EntityKind, 
 /**
- * `Enemy`
+ * `Enemy`. Rows have none.
  */
 class: string, 
 /**

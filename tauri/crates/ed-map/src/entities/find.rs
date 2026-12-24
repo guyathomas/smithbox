@@ -33,6 +33,12 @@ impl Places<'_> {
         (value != Value::Null).then_some(value)
     }
 
+    /// The ID that a row has, which for a generator is that of its location.
+    pub(crate) fn row_id(&self, id: u32) -> Option<i32> {
+        let EntityData::Rows { row, location } = self.map.entity(id).ok()?.data() else { return None };
+        rows::id(self.params?, *row, *location)
+    }
+
     /// The first number from `value` on, going on from 0 after 255, that no object has in a field. A field that isn't a
     /// byte counts as 0. `value` itself when all are taken.
     pub fn next_unique(&self, field: &str, value: u8) -> u8 {

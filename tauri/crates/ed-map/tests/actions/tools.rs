@@ -358,7 +358,7 @@ fn objects_are_put_in_places() {
 }
 
 #[test]
-fn objects_in_params_are_left_alone() {
+fn objects_without_their_params_are_left_alone() {
     let mut world = World::new(ProjectType::DS2S, &["Part|MapPiece|a"]);
     let (map, piece) = (world.maps[0], world.id("a"));
     let id = world.project.new_id();
@@ -373,12 +373,13 @@ fn objects_in_params_are_left_alone() {
     let objects = [piece, id];
     let to = objects.map(|object| (object, Transform::new(Vector3::ONE, Vector3::ZERO)));
     let point = Vector3::ONE;
-    let unsupported = |step: Result<bool>| assert_eq!(step.unwrap_err().code, ErrorCode::Unsupported);
-    unsupported(set_transforms(project, &to, false).map(|step| step.is_some()));
-    unsupported(move_to_point(project, &objects, None, point).map(|step| step.is_some()));
-    unsupported(duplicate(project, &objects, &DuplicateOptions::default()).map(|copies| copies.is_some()));
-    unsupported(replicate(project, &objects, &replicas(), &mut Random::new()).map(|copies| copies.is_some()));
-    unsupported(copy_objects(project.parts.get().unwrap(), &objects).map(|copied| copied.is_empty()));
+    // Nobody knows where they are
+    assert!(set_transforms(project, &to[1..], false).unwrap().is_none());
+    assert!(move_to_point(project, &objects[1..], None, point).unwrap().is_none());
+    let refused = |step: Result<bool>| assert_eq!(step.unwrap_err().code, ErrorCode::NotLoaded);
+    refused(duplicate(project, &objects, &DuplicateOptions::default()).map(|copies| copies.is_some()));
+    refused(replicate(project, &objects, &replicas(), &mut Random::new()).map(|copies| copies.is_some()));
+    refused(copy_objects(project, &objects).map(|copied| copied.is_empty()));
     assert!(state(&world.project) == before);
 }
 
@@ -433,7 +434,7 @@ fn pasted_objects_go_where_the_user_wants_them() {
     set_vector(&mut world, b, "Position", [3.0, 2.0, 5.0]);
     world.set(a, "EntityID", "11000003");
     turn_map(&mut world, 1);
-    let copied = copy_objects(world.session(), &[a, b]).unwrap();
+    let copied = copy_objects(&world.project, &[a, b]).unwrap();
     assert_eq!((copied.len(), copied.maps()), (2, vec!["m10_00_00_00"]));
     let pasted = |world: &mut World, options: &PasteOptions| {
         let Added { step, objects } =
@@ -480,7 +481,7 @@ fn objects_are_pasted_back_into_their_maps() {
     world.maps.push(there);
     let other = world.map(4).objects()[0];
     let [a, b, c, d] = objects;
-    let copied = copy_objects(world.session(), &[a, other, b, c, d, a]).unwrap();
+    let copied = copy_objects(&world.project, &[a, other, b, c, d, a]).unwrap();
     let before = state(&world.project);
     MapSession::close(&mut world.project, world.maps[3]).unwrap();
     let options = PasteOptions { at: Some(Vector3::new(7.0, 0.0, 0.0)), ..PasteOptions::default() };

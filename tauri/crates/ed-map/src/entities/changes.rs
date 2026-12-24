@@ -37,12 +37,11 @@ impl Places<'_> {
     }
 
     fn row_changes(&self, id: u32, row: u32, location: Option<u32>, to: &Transform) -> Vec<NewValue> {
-        let angles = to.euler() * transform::DEGREES;
-        let angles = [angles.x, angles.y - rows::TURN, angles.z];
-        let position = [to.position.x, to.position.y, to.position.z];
-        let columns = rows::POSITION.into_iter().zip(position).chain(rows::ROTATION.into_iter().zip(angles));
         let has = |column| self.params.is_some_and(|params| rows::value(params, row, location, column).is_some());
-        columns.filter(|(name, _)| has(*name)).map(|(name, number)| value(id, name, number.into())).collect()
+        rows::transform_columns(to)
+            .filter(|(name, _)| has(name))
+            .map(|(name, number)| value(id, name, number.into()))
+            .collect()
     }
 
     /// The values that bring objects back to where they were in the world after they moved to other parents

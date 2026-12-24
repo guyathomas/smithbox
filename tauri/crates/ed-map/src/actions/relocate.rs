@@ -1,15 +1,17 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use sb_contract::{AppError, DocId, Project, Result};
 use sb_settings::Localization;
 
 use super::delete::{by_map, with_cleared};
+use super::loose::Loose;
 use super::names::UsedNames;
 use super::places::{check_own, home_for, placed_objects, Place, Placing};
+use super::rows::{own_rows, removals, used_ids, Insertions, RowPlace};
 use super::step::{Change, MapStep, Placement};
 use super::texts;
 use crate::entities::{references_from, references_to, Places, Use};
-use crate::session::{EntityKind, MapSession, OpenMap};
+use crate::session::{EntityData, EntityKind, MapSession, OpenMap};
 
 /// Where objects go.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -35,10 +37,11 @@ pub fn move_objects(project: &Project, objects: &[u32], options: &MoveOptions) -
     let sources = by_map(session, &objects)?;
     if let Some(target) = options.map {
         check_names(project, &sources, session.map(target)?)?;
+        check_ids(project, &sources, session.map(target)?)?;
     }
 
     let mut placings: Vec<Placing> = Vec::new();
-    let mut frames = Vec::new();
+    let (mut frames, mut rows) = (Vec::new(), Insertions::default());
     for object in &objects {
         let map = session.map_of(*object)?;
         let entity = map.entity(*object)?;
@@ -57,15 +60,18 @@ pub fn move_objects(project: &Project, objects: &[u32], options: &MoveOptions) -
             placings.push(Placing::new(target));
         }
         if let Some(placing) = placings.get_mut(at) {
-            place(placing, map, *object, parent)?;
+            place(project, placing, &mut rows, map, *object, parent)?;
         }
     }
 
     let (mut changes, mut removed) = (Vec::new(), HashSet::new());
     for (map, objects) in &sources {
-        removed.extend(objects.iter().flat_map(|object| map.below(*object)));
+        let below: Vec<_> = objects.iter().flat_map(|object| map.below(*object)).collect();
         changes.push(Change::Remove { map: map.id(), objects: objects.clone() });
+        changes.extend(removals(project, map, &below)?);
+        removed.extend(below);
     }
+    changes.extend(rows.finish());
     for placing in placings {
         let map = placing.map().id();
         changes.push(Change::Insert { map, objects: placing.finish(&removed) });
@@ -86,12 +92,25 @@ pub fn move_objects(project: &Project, objects: &[u32], options: &MoveOptions) -
     Ok(step.map(|step| finish(step).placing(Placement::InWorld(frames))))
 }
 
-/// Puts an object at the end, with everything under it.
-fn place(placing: &mut Placing, map: &OpenMap, object: u32, parent: u32) -> Result<()> {
+/// Puts an object at the end, with everything under it. Rows are in the params of one map, so those of another get new
+/// ones.
+fn place(
+    project: &Project,
+    placing: &mut Placing,
+    rows: &mut Insertions,
+    map: &OpenMap,
+    object: u32,
+    parent: u32,
+) -> Result<()> {
     let entity = map.entity(object)?;
-    placing.add(object, entity.kind(), entity.data().clone(), Place::End, (parent, Place::End));
+    let (data, new) = match Loose::copy_of(project, entity.data()) {
+        Ok(Loose::Rows(copy)) if placing.map().id() != map.id() => copy.into_rows(project, placing.map().name())?,
+        _ => (entity.data().clone(), own_rows(project, entity.data())?),
+    };
+    new.into_iter().for_each(|row| rows.add(row, RowPlace::End));
+    placing.add(object, entity.kind(), data, Place::End, (parent, Place::End));
     for child in entity.children() {
-        place(placing, map, *child, object)?;
+        place(project, placing, rows, map, *child, object)?;
     }
     Ok(())
 }
@@ -107,6 +126,29 @@ pub fn broken_by_moving(session: &MapSession, objects: &[u32], target: DocId) ->
         broken.extend(to.chain(from));
     }
     Ok(broken)
+}
+
+/// Two rows of a param can't have the same ID, or the map can't be saved.
+fn check_ids(project: &Project, sources: &[(&OpenMap, Vec<u32>)], target: &OpenMap) -> Result<()> {
+    let mut used: HashMap<EntityKind, HashSet<i32>> = HashMap::new();
+    for (map, objects) in sources.iter().filter(|(map, _)| map.id() != target.id()) {
+        for object in objects {
+            let entity = map.entity(*object)?;
+            if !matches!(entity.data(), EntityData::Rows { .. }) {
+                continue;
+            }
+            let Loose::Rows(rows) = Loose::copy_of(project, entity.data())? else { continue };
+            let used = used.entry(entity.kind()).or_insert_with(|| used_ids(project, target, entity.kind()));
+            if !used.insert(rows.id()) {
+                let words = project.shared.get::<Localization>();
+                let places = Places::of(project, map);
+                let name = places.name(*object);
+                let text = words.format("MAP_Data_DS2_Generator_ID_Collision", &[&rows.id(), &&*name]);
+                return Err(AppError::refused(text));
+            }
+        }
+    }
+    Ok(())
 }
 
 /// A reference means the first object with a name, so no object can come to one that has it. Objects of one map can

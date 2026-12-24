@@ -28,7 +28,7 @@ pub struct NewGroups {
 ///
 /// A new `Name` doesn't change the references to the object. [`rename`](super::rename) does.
 pub fn set_fields(project: &Project, values: Vec<NewValue>) -> Result<Option<MapStep>> {
-    let changed = Changed::find(project.parts.get()?, values)?;
+    let changed = Changed::find(project, values)?;
     let name = texts::set_fields(project, &changed.fields, &changed.objects)?;
     Ok(changed.into_step(name))
 }
@@ -50,7 +50,7 @@ pub fn edit_property(project: &Project, objects: &[u32], edit: &PropertyEdit) ->
     let mut values = Vec::new();
     for object in &objects {
         // It checks every kind of edit
-        if let Some(value) = edited(fields_of(project, *object)?, edit, &words)? {
+        if let Some(value) = edited(fields_of(project, *object)?.get(), edit, &words)? {
             values.push(NewValue { object: *object, path: path.clone(), value });
         }
     }
@@ -71,14 +71,14 @@ pub(super) fn edited(object: &dyn Object, edit: &PropertyEdit, words: &Localizat
 
 /// The history names all of the objects, also those that had the value.
 fn set_same(project: &Project, objects: &[u32], path: &FieldPath, values: Vec<NewValue>) -> Result<Option<MapStep>> {
-    let changed = Changed::find(project.parts.get()?, values)?;
+    let changed = Changed::find(project, values)?;
     Ok(changed.into_step(field_text(project, "MAP_History_Set_Field", objects, path)?))
 }
 
 /// `Set {0} on {1}`
 fn field_text(project: &Project, key: &str, objects: &[u32], path: &FieldPath) -> Result<String> {
     let field = match objects.first() {
-        Some(object) => field_name(fields_of(project, *object)?, path),
+        Some(object) => field_name(fields_of(project, *object)?.get(), path),
         None => path.to_string(),
     };
     let objects = texts::name_objects(project, objects)?;
@@ -90,8 +90,9 @@ fn with_field(project: &Project, objects: &[u32], path: &FieldPath) -> Result<Ve
     let session: &MapSession = project.parts.get()?;
     let (mut found, mut seen) = (Vec::with_capacity(objects.len()), HashSet::new());
     for object in objects {
-        let fields = session.map_of(*object)?.fields(*object);
-        if fields.is_some_and(|fields| path.get(fields).is_ok()) && seen.insert(*object) {
+        session.map_of(*object)?;
+        let fields = fields_of(project, *object);
+        if fields.is_ok_and(|fields| path.get(fields.get()).is_ok()) && seen.insert(*object) {
             found.push(*object);
         }
     }
@@ -112,7 +113,7 @@ pub fn add_item(
 ) -> Result<Option<MapStep>> {
     let mut changes = Vec::with_capacity(objects.len());
     for object in objects {
-        let Some(count) = path.get(fields_of(project, *object)?)?.len() else { return Err(no_items(path)) };
+        let Some(count) = path.get(fields_of(project, *object)?.get())?.len() else { return Err(no_items(path)) };
         let (path, value) = (path.clone(), value.clone());
         changes.push(Change::AddItem { object: *object, path, index: index.min(count), value });
     }
@@ -143,7 +144,7 @@ pub fn copy_array(project: &Project, objects: &[u32], path: &FieldPath, values: 
     for object in objects {
         items.extend(new_items(project, *object, path, values)?);
     }
-    let changed = Changed::find(project.parts.get()?, items)?;
+    let changed = Changed::find(project, items)?;
     Ok(changed.into_step(texts::about(project, "MAP_History_Copy_Array", objects)?))
 }
 
@@ -152,13 +153,13 @@ pub fn set_groups(project: &Project, groups: Vec<NewGroups>) -> Result<Option<Ma
     let (mut values, mut objects) = (Vec::new(), Vec::new());
     for NewGroups { object, path, mut groups } in groups {
         let mut path = path;
-        if let Some(condition) = condition_of(fields_of(project, object)?, &path) {
+        if let Some(condition) = condition_of(fields_of(project, object)?.get(), &path) {
             let value = Value::I32(split_condition(&mut groups, condition));
             values.push(NewValue { object, path: path.child(Step::Field(CONDITION.to_owned())), value });
             path = path.child(Step::Field(GROUPS_WITH_CONDITION.to_owned()));
         }
         // Sekiro has some as signed numbers
-        let held = path.get(fields_of(project, object)?)?;
+        let held = path.get(fields_of(project, object)?.get())?;
         let bits = |(index, group): (usize, u32)| match held.item(index) {
             Some(Value::I32(_)) => Value::I32(group as i32),
             _ => Value::U32(group),
@@ -170,7 +171,7 @@ pub fn set_groups(project: &Project, groups: Vec<NewGroups>) -> Result<Option<Ma
         }
     }
     let name = texts::about(project, "MAP_History_Display_Groups", &objects)?;
-    Ok(Changed::find(project.parts.get()?, values)?.into_step(name))
+    Ok(Changed::find(project, values)?.into_step(name))
 }
 
 const CONDITION: &str = "Condition";
@@ -197,7 +198,7 @@ fn split_condition(groups: &mut [u32], condition: i32) -> i32 {
 }
 
 fn new_items(project: &Project, object: u32, path: &FieldPath, values: &[Value]) -> Result<Vec<NewValue>> {
-    let Some(count) = path.get(fields_of(project, object)?)?.len() else {
+    let Some(count) = path.get(fields_of(project, object)?.get())?.len() else {
         return Err(no_items(path));
     };
     let item = |(index, value): (usize, &Value)| NewValue {
@@ -208,9 +209,27 @@ fn new_items(project: &Project, object: u32, path: &FieldPath, values: &[Value])
     Ok(values.iter().take(count).enumerate().map(item).collect())
 }
 
-fn fields_of(project: &Project, object: u32) -> Result<&dyn Object> {
+/// What an object holds, or for rows of params what their columns hold.
+enum Fields<'a> {
+    Own(&'a dyn Object),
+    Rows(Loose),
+}
+
+impl Fields<'_> {
+    fn get(&self) -> &dyn Object {
+        match self {
+            Self::Own(object) => *object,
+            Self::Rows(rows) => rows.get(),
+        }
+    }
+}
+
+fn fields_of(project: &Project, object: u32) -> Result<Fields<'_>> {
     let map = project.parts.get::<MapSession>()?.map_of(object)?;
-    map.fields(object).ok_or_else(no_fields)
+    match map.entity(object)?.data() {
+        rows @ EntityData::Rows { .. } => Ok(Fields::Rows(Loose::copy_of(project, rows)?)),
+        _ => map.fields(object).map(Fields::Own).ok_or_else(no_fields),
+    }
 }
 
 /// The values that are new, with what they are called in the history.
@@ -225,7 +244,8 @@ struct Changed {
 
 impl Changed {
     /// Tries them on copies of the objects, so that a value that doesn't fit fails before anything is changed.
-    fn find(session: &MapSession, values: Vec<NewValue>) -> Result<Self> {
+    fn find(project: &Project, values: Vec<NewValue>) -> Result<Self> {
+        let session = project.parts.get::<MapSession>()?;
         let mut found =
             Self { changes: Vec::new(), fields: Vec::new(), objects: Vec::new(), renamed: HashSet::new(), view: 0 };
         let mut owners: HashMap<u32, Loose> = HashMap::new();
@@ -238,7 +258,7 @@ impl Changed {
             };
             let owner = match owners.entry(owner) {
                 Entry::Occupied(owner) => owner.into_mut(),
-                Entry::Vacant(place) => place.insert(Loose::copy_of(map.entity(owner)?.data())?),
+                Entry::Vacant(place) => place.insert(Loose::copy_of(project, map.entity(owner)?.data())?),
             };
             let field = property(owner.get(), &full_path);
             if field.as_ref().is_some_and(|field| is_locked(field, &full_path)) {

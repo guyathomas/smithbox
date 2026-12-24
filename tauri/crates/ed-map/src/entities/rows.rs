@@ -1,11 +1,15 @@
 //! The objects of Dark Souls II that are rows of params.
 
 use ed_param::bank::ParamBanks;
+use sb_io::{Quaternion, Vector3};
 use sb_params::{Row, Value};
 
-pub(super) const POSITION: [&str; 3] = ["PositionX", "PositionY", "PositionZ"];
-pub(super) const ROTATION: [&str; 3] = ["RotationX", "RotationY", "RotationZ"];
-pub(super) const SCALE: [&str; 3] = ["ScaleX", "ScaleY", "ScaleZ"];
+use super::transform::{self, to_radians, Transform};
+use crate::session::EntityKind;
+
+pub(crate) const POSITION: [&str; 3] = ["PositionX", "PositionY", "PositionZ"];
+pub(crate) const ROTATION: [&str; 3] = ["RotationX", "RotationY", "RotationZ"];
+pub(crate) const SCALE: [&str; 3] = ["ScaleX", "ScaleY", "ScaleZ"];
 /// Characters face the other way than their rotation says, in degrees.
 pub(super) const TURN: f32 = 180.0;
 
@@ -33,7 +37,7 @@ pub(super) fn name(params: &ParamBanks, row: u32, location: Option<u32>) -> Opti
 }
 
 /// The value as the fields of the other objects have theirs.
-pub(super) fn to_field_value(value: Value) -> sb_fields::Value {
+pub(crate) fn to_field_value(value: Value) -> sb_fields::Value {
     use sb_fields::Value as Field;
     match value {
         Value::I8(value) => Field::I8(value),
@@ -47,4 +51,44 @@ pub(super) fn to_field_value(value: Value) -> sb_fields::Value {
         Value::Bytes(value) => Field::Bytes(value),
         Value::Text(value) => Field::String(value),
     }
+}
+
+/// Where an object is, by the numbers in its columns.
+pub(crate) fn transform(kind: EntityKind, read: impl Fn(&str) -> Option<f32>) -> Transform {
+    let vector = |names: [&str; 3], default: f32| {
+        let [x, y, z] = names.map(|name| read(name).unwrap_or(default));
+        Vector3::new(x, y, z)
+    };
+    let rotation = match ROTATION.map(&read) {
+        [None, None, None] => Quaternion::IDENTITY,
+        [None, Some(y), _] => transform::from_euler(Vector3::new(0.0, to_radians(y), 0.0)),
+        [x, y, z] => {
+            let turned = y.map_or(0.0, |y| y + TURN);
+            let angles = [x.unwrap_or(0.0), turned, z.unwrap_or(0.0)].map(to_radians);
+            transform::from_euler(Vector3::new(angles[0], angles[1], angles[2]))
+        }
+    };
+    let scale = match kind {
+        EntityKind::DS2EventLocation => vector(SCALE, 1.0),
+        _ => Vector3::ONE,
+    };
+    Transform { position: vector(POSITION, 0.0), rotation, scale }
+}
+
+fn columns(names: [&'static str; 3], values: Vector3) -> impl Iterator<Item = (&'static str, f32)> {
+    names.into_iter().zip([values.x, values.y, values.z])
+}
+
+pub(crate) fn position_columns(position: Vector3) -> impl Iterator<Item = (&'static str, f32)> {
+    columns(POSITION, position)
+}
+
+pub(crate) fn scale_columns(scale: Vector3) -> impl Iterator<Item = (&'static str, f32)> {
+    columns(SCALE, scale)
+}
+
+/// The columns that put an object where the transform says, whether it has them or not.
+pub(crate) fn transform_columns(to: &Transform) -> impl Iterator<Item = (&'static str, f32)> {
+    let angles = to.euler() * transform::DEGREES;
+    position_columns(to.position).chain(columns(ROTATION, Vector3::new(angles.x, angles.y - TURN, angles.z)))
 }
