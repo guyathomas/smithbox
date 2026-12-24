@@ -15,6 +15,7 @@
     VirtualList,
   } from '$lib/kit'
   import { defineMenus, defineShortcuts, keyText } from '$lib/shell'
+  import { targetMenu } from '../search_massedit/targets'
   import Header from './Header.svelte'
   import { settingKeys, valueCog, valueMenu, valueMenubar, type ValueActions } from './menus'
   import { copyText, panelOutdated, run, settingsOf, useGparam } from './shared.svelte'
@@ -132,7 +133,7 @@
             rowHeight={2}
             active={panel.active ?? undefined}
             outdated={gparam.outdated}
-            menu={(row) => valueMenu(row, actions)}
+            menu={(row) => [...valueMenu(row, actions), ...targetMenu('Value', api.id, view.view, row, panel)]}
           >
             {#snippet empty()}
               {#if panel.field?.count === 0}

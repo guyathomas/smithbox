@@ -8,7 +8,7 @@ mod commands;
 mod lists;
 mod panels;
 mod provider;
-mod values;
+pub(crate) mod values;
 mod views;
 
 use std::sync::Arc;
@@ -18,6 +18,7 @@ use sb_settings::Localization;
 
 pub use commands::*;
 pub use panels::*;
+pub(crate) use views::is_listed;
 pub use views::{GparamView, GparamViews, Search, Searched, Shown};
 
 pub(crate) const EDITOR: &str = "gparam";
@@ -33,7 +34,7 @@ pub fn register(r: &mut Registry) {
 }
 
 /// Every view has a history of its own.
-fn history(view: u32) -> HistoryId {
+pub(crate) fn history(view: u32) -> HistoryId {
     HistoryId { editor: EDITOR, view }
 }
 

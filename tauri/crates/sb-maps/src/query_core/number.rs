@@ -5,6 +5,8 @@ use std::fmt::Write;
 
 use sb_params::format_f32;
 
+pub use sb_core::matching::{parse_bool, parse_number, parse_numbers};
+
 /// Below this, every whole `f32` is written with all of its digits.
 const PLAIN_WHOLE: f32 = 8_388_608.0;
 
@@ -25,52 +27,4 @@ pub fn is_plain_whole(value: f32) -> bool {
 pub fn push(out: &mut String, text: std::fmt::Arguments) {
     // Writing to a string can't fail
     let _ = out.write_fmt(text);
-}
-
-/// A number, or `true` and `false` as 1 and 0 (`MsbQueryMatcher.TryParseNumber`, `double.TryParse` with
-/// `NumberStyles.Float`). There are no thousands separators, and a number that is too large is infinite.
-pub fn parse_number(text: &str) -> Option<f64> {
-    let text = text.trim();
-    if text.is_empty() {
-        return None;
-    }
-    if let Some(flag) = parse_bool(text) {
-        return Some(f64::from(u8::from(flag)));
-    }
-    // .NET ignores null characters at the end
-    let number = text.trim_end_matches('\0').trim_end_matches(is_number_blank);
-    let unsigned = number.strip_prefix(['+', '-']).unwrap_or(number);
-    if unsigned.starts_with(|c: char| c.is_ascii_digit() || c == '.') {
-        // The rest of what Rust reads as a number is the same
-        return number.parse().ok();
-    }
-    match text.to_ascii_lowercase().as_str() {
-        "infinity" | "+infinity" => Some(f64::INFINITY),
-        "-infinity" => Some(f64::NEG_INFINITY),
-        "nan" | "+nan" | "-nan" => Some(f64::NAN),
-        _ => None,
-    }
-}
-
-/// `bool.TryParse`.
-pub fn parse_bool(text: &str) -> Option<bool> {
-    let text = text.trim_matches(|c: char| c.is_whitespace() || c == '\0');
-    if text.eq_ignore_ascii_case("true") {
-        Some(true)
-    } else if text.eq_ignore_ascii_case("false") {
-        Some(false)
-    } else {
-        None
-    }
-}
-
-/// The blanks that .NET allows around a number: fewer than around other text.
-fn is_number_blank(c: char) -> bool {
-    matches!(c, '\t'..='\r' | ' ')
-}
-
-/// The numbers of a text split by commas, or `None` if any part isn't one (`MsbQueryMatcher.ParseNumbers`).
-pub fn parse_numbers(text: &str) -> Option<Vec<f64>> {
-    // Almost all text that isn't a number says so at once
-    text.split(',').map(parse_number).collect()
 }

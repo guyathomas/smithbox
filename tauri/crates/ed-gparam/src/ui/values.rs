@@ -154,7 +154,7 @@ fn part_type(ty: ValueType) -> FieldType {
     }
 }
 
-fn parts(value: &Value) -> Vec<FieldValue> {
+pub(crate) fn parts(value: &Value) -> Vec<FieldValue> {
     let floats = |parts: &[f32]| parts.iter().map(|part| FieldValue::F32(*part)).collect();
     vec![match value {
         Value::Sbyte(value) => FieldValue::I8(*value),

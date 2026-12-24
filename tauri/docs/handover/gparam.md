@@ -9,18 +9,20 @@ the like: groups of fields, each with rows of an ID, a time of day and a value.
 |---|---|---|
 | script-gparam-core | `crates/ed-gparam/src/gparam_core` | written, checked by other agents, in pull request 57 |
 | script-gparam-ui | `crates/ed-gparam`, `ui/src/editors/gparam` | written, in pull request 107 |
-| script-gparam-search-massedit, script-gparam-transfer | `crates/ed-gparam` | not started, the next ones |
+| script-gparam-search-massedit | `crates/ed-gparam`, `ui/src/editors/gparam` | written, in pull request 108 |
+| script-gparam-transfer | `crates/ed-gparam` | not started, the next one |
 | script-gparam-merge, script-gparam-reloader | `crates/ed-gparam` | not started (wave 6) |
 | script-gparam-viewport | `crates/ed-map` | not started (wave 5) |
 
-There is no unfinished branch. Read `docs/packages/script-gparam-core.md` for the files and edits and
-`docs/packages/script-gparam-ui.md` for the page and its commands first. The C# original is
+There is no unfinished branch. Read `docs/packages/script-gparam-core.md` for the files and edits,
+`docs/packages/script-gparam-ui.md` for the page and its commands and `docs/packages/script-gparam-search-massedit.md` for the tools
+first. The C# original is
 `src/Smithbox.Program/Editors/Gparam Editor/`, and `docs/map-script-2.md` says which folder belongs to which package.
 
 ## Next step
 
-script-gparam-search-massedit and script-gparam-transfer. Their tools and menu entries go into the page that is there:
-`ui/src/editors/gparam/ui/menus.ts` and `panels.ts`. Every edit they need is in `GparamEdit`, each as one step of undo.
+script-gparam-transfer. Its tools and menu entries go into the page that is there:
+`ui/src/editors/gparam/ui/menus.ts` and `panels.ts`. Every edit it needs is in `GparamEdit`, each as one step of undo.
 
 ## What other packages have to know
 

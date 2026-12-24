@@ -1251,6 +1251,7 @@ dependencies = [
 name = "ed-gparam"
 version = "3.0.0"
 dependencies = [
+ "base64 0.22.1",
  "indexmap",
  "parking_lot",
  "sb-containers",
