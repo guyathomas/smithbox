@@ -40,6 +40,8 @@ struct Inner {
     game: ProjectType,
     processes: Option<Arc<dyn Processes>>,
     offsets: OnceLock<OffsetGroups<GameLinkOffsets>>,
+    /// The game's program, from a tool with offsets for a game that the link itself has none for.
+    program: OnceLock<String>,
     character_offsets: OnceLock<OffsetGroups<CharacterOffsets>>,
     connection: Mutex<Connection>,
     requests: Requests,
@@ -111,6 +113,7 @@ impl GameLink {
             game,
             processes: project.shared.service(),
             offsets: OnceLock::new(),
+            program: OnceLock::new(),
             character_offsets: OnceLock::new(),
             connection: Mutex::default(),
             requests: Requests::default(),
@@ -132,6 +135,16 @@ impl GameLink {
     /// Whether a game can be reached at all on this system (`PlatformFeatures.GameMemory`).
     pub fn is_available(&self) -> bool {
         self.0.processes.is_some()
+    }
+
+    /// The program of the game. Empty when neither the link nor a tool knows it.
+    fn exe_name(&self) -> &str {
+        let own = self.offsets().exe_name();
+        if own.is_empty() {
+            self.0.program.get().map_or("", String::as_str)
+        } else {
+            own
+        }
     }
 
     /// Whether anything is known about this game. Reads its offsets the first time.
@@ -337,6 +350,14 @@ impl Access<'_> {
         self.attached().map(|attached| &attached.game)
     }
 
+    /// Like [`attach`](Self::attach), for a tool that knows a game the link has no offsets for: this is its program then.
+    pub fn attach_to(&mut self, exe_name: &str) -> Result<&Game> {
+        if !exe_name.is_empty() {
+            self.link.0.program.get_or_init(|| exe_name.to_owned());
+        }
+        self.attach()
+    }
+
     /// The game if it is still the one with this [`attach_id`](Game::attach_id), so that what was found in it holds.
     pub fn game(&self, attach_id: u32) -> Option<&Game> {
         let attached = self.connection.as_ref()?.attached.as_ref()?;
@@ -434,18 +455,18 @@ impl GameLink {
             self.set_state(state, message.clone());
             Err(AppError::refused(message))
         };
-        if !self.is_supported() {
+        if self.exe_name().is_empty() {
             return fail(LinkState::Failed, self.text("GAMELINK_State_Not_Supported", &[]));
         }
         let Some(processes) = &self.0.processes else {
-            let message = self.unavailable();
+            let message = self.no_games();
             static LOGGED: AtomicBool = AtomicBool::new(false);
             if !LOGGED.swap(true, Relaxed) {
                 tracing::warn!("{message}");
             }
             return fail(LinkState::Failed, message);
         };
-        let exe_name = self.offsets().exe_name();
+        let exe_name = self.exe_name();
         let mut refused = None;
         for id in processes.find(exe_name) {
             match processes.open(id) {
@@ -468,8 +489,13 @@ impl GameLink {
         }
     }
 
+    /// Why no game can be reached on this system. None where one can be.
+    pub fn unavailable(&self) -> Option<String> {
+        (!self.is_available()).then(|| self.no_games())
+    }
+
     /// What there is instead of a link on a system without one.
-    pub(super) fn unavailable(&self) -> String {
+    pub(super) fn no_games(&self) -> String {
         let system = match std::env::consts::OS {
             "linux" => "Linux",
             "macos" => "macOS",
@@ -479,7 +505,7 @@ impl GameLink {
     }
 
     pub(super) fn not_running(&self) -> String {
-        self.text("GAMELINK_State_Not_Running", &[self.offsets().exe_name()])
+        self.text("GAMELINK_State_Not_Running", &[self.exe_name()])
     }
 
     /// Looks through the game's code only if the offsets have the action. The same for `find_world`.

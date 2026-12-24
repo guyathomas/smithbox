@@ -21,6 +21,7 @@ sb-containers.workspace = true
 sb-fields.workspace = true
 sb-io.workspace = true
 sb-params.workspace = true
+sb-process.workspace = true
 ed-text.workspace = true
 chrono.workspace = true
 fancy-regex.workspace = true

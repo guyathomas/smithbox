@@ -40,7 +40,7 @@ use sb_contract::services::ProjectExtension;
 use sb_contract::{Host, Part, Project, Registry, Result};
 use sb_project::project_model::ProjectModel;
 
-pub use game::{Buffers, Game, Match};
+pub use game::{Buffers, Code, Game, Match};
 pub use link::{Access, Activity, GameLink, LinkState, Operation, Status, Waited};
 pub use offsets::{CharacterOffsets, Field, GameLinkOffsets, OffsetGroup, OffsetGroups};
 pub use pattern::{offset, parse_bytes, parse_hex, Pattern, Relative};
