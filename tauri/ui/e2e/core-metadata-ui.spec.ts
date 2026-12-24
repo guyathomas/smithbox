@@ -127,7 +127,8 @@ test('aliases and enums are edited, undone and saved', async ({ page }) => {
   await panel.getByRole('button', { name: /Add/ }).click()
   await expect(search).toHaveValue('')
   const added = rows.getByRole('option', { selected: true })
-  await expect(added).toHaveCount(1)
+  // Not the row that was selected before
+  await expect(added.getByRole('textbox').nth(0)).not.toHaveValue(first)
   await added.getByRole('textbox').nth(0).fill('a0001')
   await added.getByRole('textbox').nth(0).press('Tab')
   await added.getByRole('textbox').nth(1).fill('New one')

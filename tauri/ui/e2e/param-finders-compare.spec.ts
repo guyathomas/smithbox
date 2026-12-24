@@ -127,7 +127,12 @@ test('rules mark rows, and are saved with the project', async ({ page }) => {
   await tools.getByRole('button', { name: 'Add Rule' }).click()
   await expect(tools.getByRole('status')).toHaveText('3 matched rows in 1 params')
   const color = (name: string) => rows.getByText(name, { exact: true }).evaluate((text) => getComputedStyle(text).color)
-  const yellow = await params.getByText('EquipParamWeapon').evaluate((text) => getComputedStyle(text).color)
+  // The list can be drawn anew just then, and what is gone from the page has no colour
+  let yellow = ''
+  await expect(async () => {
+    yellow = await params.getByText('EquipParamWeapon').evaluate((text) => getComputedStyle(text).color)
+    expect(yellow).not.toBe('')
+  }).toPass()
   await expect.poll(() => color('Kusabimaru')).toBe(yellow)
   await tools.getByRole('textbox', { name: 'Row Selector' }).fill('id 1000')
   await tools.getByRole('textbox', { name: 'Row Selector' }).press('Tab')
