@@ -1,0 +1,17 @@
+{
+  "Entries": [
+    { "Key": "MODEL_Link_No_File", "Text": "There is no file with models called {0}." },
+    { "Key": "MODEL_Link_No_Model", "Text": "The file has no model called {0}." },
+    { "Key": "MODEL_Link_No_Object", "Text": "The model has no entry {0} of that kind." },
+    { "Key": "MODEL_List_Options", "Text": "{0}: options" },
+    { "Key": "MODEL_List_Search", "Text": "{0}: search" },
+    { "Key": "MODEL_List_No_Match", "Text": "Nothing matches the search." },
+    { "Key": "MODEL_List_No_Files", "Text": "The game has no files of this kind." },
+    { "Key": "MODEL_List_Choose_File", "Text": "Select a container in the Source List." },
+    { "Key": "MODEL_List_No_Models", "Text": "This container has no models." },
+    { "Key": "MODEL_Contents_Loading", "Text": "Loading {0}." },
+    { "Key": "MODEL_Contents_Search_TT", "Text": "Filter the contents by name.\n\nCommands:\nref: lists only dummies with these reference IDs, e.g. ref:220 or ref:200-299, 310." },
+    { "Key": "MODEL_Contents_Visibility", "Text": "Show or hide {0}" },
+    { "Key": "MODEL_Contents_Visibility_TT", "Text": "Show or hide this model object.\n\nWith Shift, all objects of its kind." }
+  ]
+}

@@ -123,7 +123,7 @@ fn read_binder(source: &Source, path: &VfsPath) -> Result<ModelBinder> {
 }
 
 /// Ignores case, as the names of files do.
-pub(super) fn is_same(a: &str, b: &str) -> bool {
+pub(crate) fn is_same(a: &str, b: &str) -> bool {
     a.to_lowercase() == b.to_lowercase()
 }
 
