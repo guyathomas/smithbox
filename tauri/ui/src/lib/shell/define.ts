@@ -114,9 +114,10 @@ export interface EditorInfo {
 
 /**
  * Asked before a save that the user starts writes what an editor has unsaved, for what the user has to decide first. A null
- * view stands for everything unsaved in the project. False: nothing is saved.
+ * view stands for everything unsaved in the project. False: nothing is saved. `isClosing` when the project or the program is
+ * being closed, which a window beside the editor would only be in the way of.
  */
-export type SaveCheck = (api: ProjectApi, view: number | null) => Promise<boolean>
+export type SaveCheck = (api: ProjectApi, view: number | null, isClosing: boolean) => Promise<boolean>
 
 const editorOf = (id: string) => id.slice(0, id.indexOf('/'))
 

@@ -16,6 +16,7 @@ mod transform;
 
 pub use add::{new_bone, new_dummy, new_material};
 pub use commands::*;
+pub(crate) use describe::{name_dummy, name_mesh};
 pub use describe::{name_object, name_objects};
 pub(crate) use fields::gone;
 pub use fields::{EditFields, FieldEdit};

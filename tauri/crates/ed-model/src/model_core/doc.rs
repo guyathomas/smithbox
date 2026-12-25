@@ -341,8 +341,11 @@ impl ModelDoc {
         self.place(object).filter(|place| place.0 == kind).map(|place| place.1)
     }
 
-    /// The values of an object. `None` also for the collision, which has other means.
+    /// The values of an object, or of the header by the id of the document. `None` also for the collision, which has other means.
     pub fn object(&self, object: u32) -> Option<&dyn Object> {
+        if object == self.id.0 {
+            return Some(&self.flver.header);
+        }
         let (kind, index) = self.place(object)?;
         let flver = &*self.flver;
         Some(match kind {
@@ -361,6 +364,9 @@ impl ModelDoc {
     }
 
     pub fn object_mut(&mut self, object: u32) -> Option<&mut dyn Object> {
+        if object == self.id.0 {
+            return Some(&mut self.flver_mut().header);
+        }
         let (kind, index) = self.place(object)?;
         Some(match kind {
             ObjectKind::Clm2 => self.clm2.as_mut()?.data_mut(),

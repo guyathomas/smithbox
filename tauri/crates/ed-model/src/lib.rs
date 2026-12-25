@@ -1,5 +1,6 @@
 //! The Model Editor.
 
+pub mod check_diff;
 pub mod model_core;
 pub mod model_edits;
 pub mod ui_lists;
@@ -10,6 +11,7 @@ use sb_contract::Registry;
 pub fn register(r: &mut Registry) {
     r.module("ed-model/model_core", model_core::register);
     r.module("ed-model/model_edits", model_edits::register);
+    r.module("ed-model/check_diff", check_diff::register);
     r.module("ed-model/ui_lists", ui_lists::register);
     r.module("ed-model/ui_props", ui_props::register);
 }

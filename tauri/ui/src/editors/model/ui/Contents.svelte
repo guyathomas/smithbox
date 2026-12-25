@@ -1,5 +1,6 @@
 <!-- What is in the model of the view (`ModelContentsView.cs`). -->
 <script lang="ts">
+  import { untrack } from 'svelte'
   import { resource, type ListRow } from '$lib/api'
   import {
     afterSelecting,
@@ -12,16 +13,18 @@
     Popup,
     t,
     Tree,
+    VanillaMark,
     type Anchor,
     type MenuItem,
   } from '$lib/kit'
   import { defineMenus, defineShortcuts, saveCurrent } from '$lib/shell'
+  import { checkNow } from '../check-diff/save-check.svelte'
   import Header from './Header.svelte'
-  import { addMenu, contentsCog, editItems, item, places, type Actions } from './menus'
+  import { addMenu, contentsCog, editItems, item, places, saveSettings, type Actions } from './menus'
   import { copyText, isOf, run, useModels, useSettings } from './shared.svelte'
 
   const models = useModels()
-  const { api, view } = models
+  const { api, view, shared } = models
   const settings = useSettings()
   const title = $derived(t('MODEL_Contents_Header'))
   let list = $state<ReturnType<typeof Tree>>()
@@ -57,6 +60,14 @@
     const row = await api.call('model/contents/reveal', { view: view.view })
     if (row !== null) await list?.reveal(row)
   }
+  $effect(() => {
+    if (!shared.wanted[view.view]) return
+    shared.wanted[view.view] = false
+    untrack(() => run(reveal()))
+  })
+  $effect(() => {
+    if (info?.needsVanilla && model) void shared.readVanilla(api, view.view, model.model)
+  })
   // With the row that was just clicked
   const edit = (act: () => Promise<unknown>) => run(afterSelecting(act))
   const of = () => ({ view: view.view, objects: null })
@@ -83,6 +94,7 @@
   ])
   defineMenus({
     editor: 'model',
+    file: () => saveSettings(settings, model ? () => run(checkNow(api, model.model)) : undefined),
     edit: () => [
       addMenu(actions, !model),
       ...editItems(actions, selected),
@@ -179,7 +191,7 @@
 {#snippet entry(row: ListRow)}
   {const [label, kind, hidden, unsaved] = $derived(row.cells)}
   <span class={['label', { hidden, none: row.heading && row.open === null && !search.text }]}>
-    {label}{unsaved ? '*' : ''}
+    <VanillaMark status={row.vanilla}>{label}{unsaved ? '*' : ''}</VanillaMark>
   </span>
   {#if !row.heading && kind !== 'model'}
     <span class="eye">

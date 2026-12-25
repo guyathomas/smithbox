@@ -49,7 +49,13 @@ const state: ModelViewState = {
   version: 1,
   docs: [9],
 }
-const info = { name: 'c1000', path: '/chr/c1000.chrbnd.dcx', hasCollision: false, hasChanges: true }
+const info = {
+  name: 'c1000',
+  path: '/chr/c1000.chrbnd.dcx',
+  hasCollision: false,
+  hasChanges: true,
+  needsVanilla: false,
+}
 const UNDER_BONE = 2 ** 31
 const nothing = () => null
 const changes = { docs: [], ids: 'All' as const, reveal: null, version: 1 }
@@ -69,7 +75,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
     'model/contents': [
       { id: 9, cells: ['c1000', 'model', '', '1'], open: true },
       { id: UNDER_BONE + 90, cells: ['Node (2)', 'Node', '', ''], heading: true, depth: 1, open: true },
-      { id: 20, cells: ['Master', 'Node', '', ''], depth: 2, open: true },
+      { id: 20, cells: ['Master', 'Node', '', ''], depth: 2, open: true, vanilla: 'Modified' },
       { id: 21, cells: ['Hand', 'Node', '1', ''], depth: 3 },
       { id: UNDER_BONE + 30, cells: ['Master [100]', 'Dummy', '', ''], depth: 3 },
     ],
@@ -200,6 +206,18 @@ test('objects are hidden one by one or by kind', async () => {
   await vi.waitFor(() => expect(seen()).toEqual({ view: 0, object: null, sameKind: false, visible: false }))
   // The eye is no click on its row
   expect(sent('list/select')).toEqual([])
+})
+
+test("what differs from the game's model is asked for once and coloured", async () => {
+  const { page, sent, changed } = await setup(Contents, {
+    'model/contents/info': () => ({ ...info, needsVanilla: true }),
+    'model/vanilla/read': () => new Promise<boolean>(() => {}),
+  })
+  await vi.waitFor(() => expect(sent('model/vanilla/read')).toEqual([{ view: 0 }]))
+  changed()
+  await vi.waitFor(() => expect(sent('model/contents/info')).toHaveLength(2))
+  expect(sent('model/vanilla/read')).toHaveLength(1)
+  await expect.element(page.getByText('Master', { exact: true })).toHaveAttribute('data-vanilla', 'Modified')
 })
 
 test('the menus of the contents', async () => {

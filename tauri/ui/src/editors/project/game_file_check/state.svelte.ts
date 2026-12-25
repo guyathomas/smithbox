@@ -1,5 +1,5 @@
 import type { ProjectId } from '$lib/api'
-import type { Place } from './FloatingWindow.svelte'
+import type { Place } from '$lib/shell'
 
 /** One window for all projects: it stays as it is when another one is shown. */
 export const gameFileCheck = $state<{ open: boolean; showNotes: boolean; place?: Place }>({

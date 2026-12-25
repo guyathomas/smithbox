@@ -3,10 +3,9 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 use sb_contract::{AppError, DocId, Part, Project, Result, TaskContext, VanillaStatus};
-use sb_fields::{Difference, FieldDesc, FieldPath, FieldType, Object, Step, TypeDesc, Value};
-use sb_maps::query_core::{enum_name, value_text};
+use sb_fields::{Difference, FieldDesc, FieldPath, FieldType, Object, Step, TypeDesc};
+pub use sb_maps::query_core::short_text;
 use sb_maps::read::{MapEntry, MapReader};
-use sb_params::format_f32_short;
 use sb_project::project_model::ProjectModel;
 use sb_settings::{Localization, Settings};
 
@@ -16,8 +15,6 @@ use crate::session::{EntityData, EntityKind, MapSession, NewEntity, NewValue, Op
 
 /// No more fields than this are listed for one object.
 const MAX_FIELDS: usize = 500;
-/// Items of a list that are shown in a text.
-const SHOWN_ITEMS: usize = 8;
 
 /// The maps of the game, for those that are open (`MapVanillaCompare`). They are read when somebody asks for the first
 /// time, and dropped with their map.
@@ -270,27 +267,4 @@ fn split_name<'a>(name: &'a str, endings: &[&str]) -> Option<(&'a str, &'a str)>
     let word = name.trim_end_matches(|c: char| c.is_ascii_digit());
     let stem = endings.iter().find_map(|ending| word.strip_suffix(ending))?;
     Some((stem, &name[word.len()..]))
-}
-
-/// A short text for a value, to compare two (`MapVanillaCompare.Format`).
-pub fn short_text(value: &Value) -> String {
-    let numbers = |numbers: &[f32]| numbers.iter().map(|number| format_f32_short(*number, 4)).collect::<Vec<_>>();
-    match value {
-        Value::Null => "null".to_owned(),
-        Value::String(text) => format!("\"{text}\""),
-        Value::F32(number) => format_f32_short(*number, 4),
-        Value::Vector2(v) => numbers(&[v.x, v.y]).join(", "),
-        Value::Vector3(v) => numbers(&[v.x, v.y, v.z]).join(", "),
-        Value::Enum(value) => enum_name(value).into_owned(),
-        // Its type is what tells it from the other
-        Value::Object(object) => object.ty.name.rsplit(['+', '.']).next().unwrap_or_default().to_owned(),
-        Value::Bytes(_) | Value::Array(_) => {
-            let count = value.len().unwrap_or_default();
-            let shown = (0..count.min(SHOWN_ITEMS)).filter_map(|index| value.item(index));
-            let shown = shown.map(|item| short_text(&item)).collect::<Vec<_>>().join(", ");
-            let rest = if count > SHOWN_ITEMS { format!(", … ({count})") } else { String::new() };
-            format!("[{shown}{rest}]")
-        }
-        value => value_text(value),
-    }
 }

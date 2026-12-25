@@ -20,7 +20,7 @@ C#: `ModelPropertyView.cs`, `ModelPropertyDecorators.cs`, `ModelReferencePicker.
 - `RowOptions::each` gets the owner, the field, the type and the value of each row. The Map and Havok Editor need the same.
 - The eye beside an EDGE entry (`MODEL_Properties_Edge_Select_Entry_TT`) is left to visual-model-edge-grass. The viewport reads
   `ModelDoc::edge_space` again after a `view-changed` with `Filter`.
-- `EditFields::of_grid` gets no game model yet, so Revert to Vanilla is refused: visual-model-check-diff.
+- As in C#, the grid has no Revert to Vanilla: that is in the tool of [visual-model-check-diff](visual-model-check-diff.md).
 
 ## Different on purpose
 

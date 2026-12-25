@@ -605,6 +605,7 @@ test('an editor is asked before its files are saved, also at the end', async () 
   defineSaveCheck('text', others)
   await saveAll()
   expect(check).toHaveBeenCalledTimes(1)
+  expect(check).toHaveBeenLastCalledWith(expect.anything(), null, false)
   expect(program.unsaved[1]!.length).toBe(1)
 
   // The project stays open when the user goes back
@@ -612,6 +613,7 @@ test('an editor is asked before its files are saved, also at the end', async () 
   await contains(page.getByRole('dialog', { name: 'Unsaved Changes' }), 'NpcParam')
   await button('Save All').click()
   expect(await done).toBe(false)
+  expect(check).toHaveBeenLastCalledWith(expect.anything(), null, true)
   expect(program.open.length).toBe(1)
   expect(program.unsaved[1]!.length).toBe(1)
 

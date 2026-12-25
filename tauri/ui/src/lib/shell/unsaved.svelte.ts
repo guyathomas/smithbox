@@ -112,7 +112,7 @@ async function saveEverything(action: UnsavedAction, subjects: Subject[]): Promi
   for (const { id, name } of subjects) {
     if (id === undefined) continue
     const api = projectApi(id)
-    if (!(await mayAllBeSaved(api))) return false
+    if (!(await mayAllBeSaved(api, true))) return false
     await api.startTask('files/save-all').done.catch(failed(name))
   }
   return true

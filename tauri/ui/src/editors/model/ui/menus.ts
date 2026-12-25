@@ -21,10 +21,10 @@ export const item = (key: string, onselect: () => unknown, { shortcut, ...more }
 
 const onOff = (
   { values, set }: ModelSettings,
-  key: keyof ModelSettings['values'],
+  key: Exclude<keyof ModelSettings['values'], 'ModelEditor_History_Parked_Limit'>,
   text: string,
   tip = `${text}_TT`,
-): MenuItem => ({
+) => ({
   label: t(text),
   tip: t(tip),
   checked: values[key] ?? false,
@@ -90,8 +90,25 @@ export const contentsCog = (
         'ModelEditor_Contents_NodeNameInMeshEntry',
         'MODEL_Editor_Contents_Display_Node_Name_in_Mesh_Entry',
       ),
+      onOff(settings, 'ModelEditor_Vanilla_Highlight', 'MODEL_Vanilla_Highlight'),
     ],
   },
+]
+
+/** In the File menu. */
+export const saveSettings = (settings: ModelSettings, check: (() => void) | undefined): MenuItem[] => [
+  onOff(settings, 'ModelEditor_Allow_Unmodified_Save', 'EDITOR_Menubar_Allow_Unmodified_Save'),
+  onOff(settings, 'ModelEditor_Allow_Automatic_Save', 'EDITOR_Menubar_Allow_Automatic_Save'),
+  '-',
+  onOff(settings, 'ModelEditor_SaveCheck_Enabled', 'MODEL_SaveCheck_Menu_Enabled'),
+  {
+    ...onOff(settings, 'ModelEditor_SaveCheck_Stop_On_Warnings', 'MODEL_SaveCheck_Menu_Stop_On_Warnings'),
+    disabled: !settings.values.ModelEditor_SaveCheck_Enabled,
+  },
+  item('MODEL_SaveCheck_Menu_Check_Now', () => check?.(), {
+    tip: t('MODEL_SaveCheck_Menu_Check_Now_TT'),
+    disabled: !check,
+  }),
 ]
 
 export type Place = 'up' | 'down' | 'top' | 'bottom'

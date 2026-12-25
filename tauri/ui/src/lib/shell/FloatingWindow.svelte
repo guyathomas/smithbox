@@ -15,7 +15,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import { drag, IconButton, t, type DragMove } from '$lib/kit'
-  import { shell } from '$lib/shell'
+  import { shell } from './state.svelte'
 
   interface Props {
     title: string

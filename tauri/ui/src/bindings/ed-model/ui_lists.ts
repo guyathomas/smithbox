@@ -18,7 +18,11 @@ path: string, hasCollision: boolean,
 /**
  * Whether reading it again would lose something.
  */
-hasChanges: boolean, };
+hasChanges: boolean, 
+/**
+ * The settings show how it differs from the game's, and `model/vanilla/read` wasn't called for it yet.
+ */
+needsVanilla: boolean, };
 
 /**
  * Opens or closes a row of the contents of a view.

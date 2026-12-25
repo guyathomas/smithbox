@@ -1,7 +1,7 @@
 # Handover: the Model Editor's backend
 
 `visual-model-core` and `visual-model-edits` (`crates/ed-model`, PRs 23 and 54) are finished and checked by a second agent. Of the
-page there are the [lists](../packages/visual-model-ui-lists.md) and the [properties](../packages/visual-model-ui-props.md). What differs from the C# on purpose is in the text of [PR 54](https://github.com/guyathomas/smithbox/pull/54).
+page there are the [lists](../packages/visual-model-ui-lists.md), the [properties](../packages/visual-model-ui-props.md), and the [changes and the save check](../packages/visual-model-check-diff.md). What differs from the C# on purpose is in the text of [PR 54](https://github.com/guyathomas/smithbox/pull/54).
 
 ## What the next packages have to know
 

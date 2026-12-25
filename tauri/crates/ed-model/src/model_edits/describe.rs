@@ -46,11 +46,11 @@ pub fn name_object(words: &Localization, doc: &ModelDoc, object: u32) -> String 
     }
 }
 
-pub(super) fn name_dummy(words: &Localization, id: i16) -> String {
+pub(crate) fn name_dummy(words: &Localization, id: i16) -> String {
     words.format("MODEL_History_Dummy", &[&id])
 }
 
-pub(super) fn name_mesh(words: &Localization, index: usize) -> String {
+pub(crate) fn name_mesh(words: &Localization, index: usize) -> String {
     words.format("MODEL_History_Mesh", &[&index])
 }
 
