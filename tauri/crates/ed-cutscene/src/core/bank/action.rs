@@ -17,6 +17,10 @@ pub fn history(view: u32) -> HistoryId {
 /// A cutscene as it is now, for a change that takes too long to do in one go. The answer is for [`commit`].
 pub fn snapshot(project: &mut Project, doc: DocId) -> Result<Arc<Content>> {
     project.take_back()?;
+    current(project, doc)
+}
+
+fn current(project: &Project, doc: DocId) -> Result<Arc<Content>> {
     let bank = project.parts.get::<CutsceneBank>()?;
     if bank.cutscene(doc)?.is_reverting {
         return Err(AppError::refused(text(project, "CUTSCENE_File_Pending_Revert", &[])));
@@ -59,6 +63,20 @@ pub fn commit(
     let name = text(project, name, &[]);
     let action = CutsceneAction { name, doc, before, after: Arc::new(after) };
     project.execute(history(view), Box::new(action)).map(Some)
+}
+
+/// The step of an edit, for a property grid to run. `name` is shown as it is. `None` when `change` does nothing.
+pub fn prepare(
+    project: &Project,
+    doc: DocId,
+    name: String,
+    change: impl FnOnce(&mut Content) -> Result<()>,
+) -> Result<Option<Box<dyn Action>>> {
+    let before = current(project, doc)?;
+    let mut after = Content::clone(&before);
+    change(&mut after)?;
+    let is_same = *before == after;
+    Ok((!is_same).then(|| Box::new(CutsceneAction { name, doc, before, after: Arc::new(after) }) as Box<dyn Action>))
 }
 
 struct CutsceneAction {

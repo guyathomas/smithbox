@@ -23,7 +23,7 @@ pub struct Placement {
     /// The event of the `offset.sib`. Without one the animation is at the origin and can't be moved.
     pub offset: Option<u32>,
     /// In the order of their frames.
-    keys: Vec<Transform>,
+    pub(crate) keys: Vec<Transform>,
 }
 
 impl Placement {

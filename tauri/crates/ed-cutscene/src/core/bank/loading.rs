@@ -21,6 +21,7 @@ use super::{explained, text, text_of, Contents, Cutscene, CutsceneBank, Origin, 
 use crate::core::camera::{keys_path, parse, CameraKeys};
 use crate::core::meta::Meta;
 use crate::core::{Content, HavokFile};
+use crate::ui::CutsceneViews;
 
 const EXTENSIONS: [&str; 2] = ["cutscenebnd", "remobnd"];
 
@@ -152,6 +153,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         }
         tracing::info!("{}", text(project, "CUTSCENE_Data_Setup_PASS", &[&bank.listed.len()]));
         project.parts.insert(bank);
+        project.parts.insert(CutsceneViews::default());
         announce_read(project, Vec::new());
         Ok(())
     })
@@ -178,6 +180,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
         project.close_doc(doc)?;
     }
     project.parts.remove::<CutsceneBank>();
+    project.parts.remove::<CutsceneViews>();
     Ok(())
 }
 
@@ -291,6 +294,10 @@ impl Editor for CutsceneEditor {
         }
     }
 
-    // `navigate` comes with the page. `refuse` isn't there on purpose: a save has its own copy of what it writes, so
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        CutsceneViews::navigate(project, command)
+    }
+
+    // `refuse` isn't there on purpose: a save has its own copy of what it writes, so
     // everything can be edited meanwhile. Only what makes and removes whole cutscenes waits for it, and does so itself.
 }

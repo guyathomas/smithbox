@@ -73,7 +73,7 @@ pub fn find(maps: &[(String, MapFile)], actor: &str) -> Option<CastEntry> {
 }
 
 /// The first of these fields that a part has. Which one depends on the game.
-fn number(part: &dyn MsbEntry, names: [&str; 2]) -> i32 {
+pub(crate) fn number(part: &dyn MsbEntry, names: [&str; 2]) -> i32 {
     let fields = part.object_type();
     let index = names.iter().find_map(|name| fields.fields.iter().position(|field| field.name == *name));
     let number = index.and_then(|index| part.get_at(index)?.as_integer()?.try_into().ok());

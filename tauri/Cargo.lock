@@ -1126,12 +1126,20 @@ dependencies = [
 name = "ed-cutscene"
 version = "3.0.0"
 dependencies = [
+ "ed-gparam",
+ "ed-map",
+ "ed-param",
+ "ed-project",
+ "ed-text",
  "fancy-regex",
  "indexmap",
+ "parking_lot",
  "sb-anim",
  "sb-containers",
  "sb-contract",
+ "sb-core",
  "sb-edit",
+ "sb-fields",
  "sb-io",
  "sb-maps",
  "sb-msb",
@@ -1142,6 +1150,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tracing",
+ "ts-rs",
 ]
 
 [[package]]

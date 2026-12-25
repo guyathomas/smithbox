@@ -523,6 +523,11 @@ impl FieldValues {
         self.len() == 0
     }
 
+    /// The value ID of each.
+    pub fn ids(&self) -> Vec<i32> {
+        for_values!(self, list => list.iter().map(|value| value.id).collect())
+    }
+
     /// The type as the file stores it.
     pub fn type_code(&self) -> u8 {
         match self {

@@ -5,6 +5,7 @@ use sb_scripts::mqb;
 
 use super::loading::Reading;
 use super::CutsceneBank;
+use crate::core::actors::ActorTemplate;
 use crate::core::resource_types::{can_template, name_key};
 use crate::core::starter::{sort_sources, sources, StarterSource};
 use crate::core::Content;
@@ -29,8 +30,9 @@ pub struct Index {
     pub starters: Vec<StarterSource>,
 }
 
-/// Reads all cutscenes for it, which takes a while. Those that are open count with their unsaved edits.
-pub fn index(cx: &TaskContext) -> Result<Index> {
+/// What cutscenes are made of, one after the other until `found` says that it is enough. Those that are open come with their
+/// unsaved edits, and the others are read for it, without their Havok files.
+fn visit(cx: &TaskContext, mut found: impl FnMut(&str, &Content) -> bool) -> Result<Reading> {
     let (reading, cutscenes) = cx.read(|project| {
         let bank = project.parts.get::<CutsceneBank>()?;
         let wanted = bank
@@ -38,7 +40,6 @@ pub fn index(cx: &TaskContext) -> Result<Index> {
             .map(|cutscene| (cutscene.name.clone(), cutscene.path.clone(), cutscene.content().cloned()));
         Ok((Reading::new(project)?, wanted.collect::<Vec<_>>()))
     })?;
-    let mut index = Index::default();
     for (name, path, content) in cutscenes {
         cx.check()?;
         let content = match content {
@@ -53,9 +54,31 @@ pub fn index(cx: &TaskContext) -> Result<Index> {
                 Content::new(mqb, &mut new_id).into()
             }
         };
-        index.starters.extend(sources(&name, &content));
-        add_templates(&mut index.templates, &name, &content);
+        if found(&name, &content) {
+            break;
+        }
     }
+    Ok(reading)
+}
+
+/// An actor of any other cutscene to make others like, for one that has none.
+pub fn actor_template(cx: &TaskContext) -> Result<Option<ActorTemplate>> {
+    let mut template = None;
+    visit(cx, |_, content| {
+        template = ActorTemplate::find(content, None);
+        template.is_some()
+    })?;
+    Ok(template)
+}
+
+/// Reads all cutscenes for it, which takes a while. Those that are open count with their unsaved edits.
+pub fn index(cx: &TaskContext) -> Result<Index> {
+    let mut index = Index::default();
+    let reading = visit(cx, |name, content| {
+        index.starters.extend(sources(name, content));
+        add_templates(&mut index.templates, name, content);
+        false
+    })?;
     sort_sources(&mut index.starters);
     let type_name = |template: &EventTemplate| match name_key(template.kind) {
         Some(key) => (reading.text)(&key, &[]),
