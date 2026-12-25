@@ -1,0 +1,11 @@
+{
+  "Entries": [
+    { "Key": "MAT_List_Options", "Text": "{0}: options" },
+    { "Key": "MAT_List_Search", "Text": "{0}: search" },
+    { "Key": "MAT_List_No_Match", "Text": "Nothing here" },
+    { "Key": "MAT_List_Select_Container", "Text": "Select a binder in the Container List." },
+    { "Key": "MAT_List_Unsaved_TT", "Text": "Has changes that aren't saved." },
+    { "Key": "MAT_Undo_All_Prompt", "Text": "Undo all {0} steps of this view?" },
+    { "Key": "MAT_Properties_Uses_TT", "Text": "What the shader uses this for:\n{0}" }
+  ]
+}

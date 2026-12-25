@@ -53,7 +53,15 @@ sources: Array<MaterialSource>, binder: DocId | null, binderName: string | null,
 /**
  * The name of the file in the binder, a whole path.
  */
-key: string | null, shortName: string | null, parameterSearch: PropertySearch, textureSearch: PropertySearch, version: number, docs: Array<DocId>, };
+key: string | null, shortName: string | null, parameterSearch: PropertySearch, textureSearch: PropertySearch, containerSearch: PropertySearch, fileSearch: PropertySearch, 
+/**
+ * Only materials that are all of these are listed. Their texts are `MAT_Kind_<kind>`.
+ */
+kinds: Array<string>, 
+/**
+ * All that there are, in their order.
+ */
+allKinds: Array<string>, version: number, docs: Array<DocId>, };
 
 /**
  * Whether a file can get a name. Neither a problem nor a result: it is the name the file has.
@@ -109,7 +117,7 @@ export type PasteFile = { view: number, file: number,
 text: string, };
 
 /**
- * The search above the properties. With `val:` before it, it looks for values.
+ * What is typed above a list or the properties. For those, `val:` before it looks for values.
  */
 export type PropertySearch = { text: string, 
 /**
@@ -123,6 +131,15 @@ exact: boolean, };
 export type PropertySection = "Parameters" | "Textures";
 
 /**
+ * For the search above a list.
+ */
+export type SearchMaterialList = { view: number, list: SearchedMaterials, text: string, 
+/**
+ * The whole text, not a part of it.
+ */
+exact: boolean, };
+
+/**
  * For the search above the properties.
  */
 export type SearchProperties = { view: number, 
@@ -134,6 +151,11 @@ section: PropertySection | null, text: string,
  * The whole text, not a part of it.
  */
 exact: boolean, };
+
+/**
+ * The lists that have a search of their own.
+ */
+export type SearchedMaterials = "Containers" | "Files";
 
 export type SelectBinder = { view: number, binder: DocId, };
 
@@ -149,6 +171,8 @@ index: number,
  */
 texture: string, };
 
+export type ShowMaterialKinds = { view: number, kinds: Array<string>, };
+
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {
   'material/views': 'query',
@@ -160,6 +184,8 @@ export const kinds = {
   'material/view/select-binder': 'edit',
   'material/view/select-file': 'edit',
   'material/view/search': 'edit',
+  'material/view/search-list': 'edit',
+  'material/view/show-kinds': 'edit',
   'material/file/unique-name': 'query',
   'material/file/name-problem': 'query',
   'material/file/duplicate': 'edit',
@@ -186,6 +212,8 @@ declare module '$lib/api' {
     'material/view/select-binder': { args: SelectBinder; result: null }
     'material/view/select-file': { args: InView; result: null }
     'material/view/search': { args: SearchProperties; result: null }
+    'material/view/search-list': { args: SearchMaterialList; result: null }
+    'material/view/show-kinds': { args: ShowMaterialKinds; result: null }
     'material/file/unique-name': { args: OfFile; result: string }
     'material/file/name-problem': { args: CheckName; result: NameCheck }
     'material/file/duplicate': { args: NameFile; result: Changes | null }

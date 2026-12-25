@@ -7,7 +7,7 @@ use ts_rs::TS;
 use super::history;
 use crate::analysis::LastSearches;
 use crate::bank::{Binder, MaterialBank, EDITOR};
-use crate::material::MaterialSource;
+use crate::material::{MaterialKinds, MaterialSource};
 use crate::props::PropertySection;
 
 /// The open views and which of them links use (`MaterialViewHandler.cs`, `MaterialSelection.cs`).
@@ -29,6 +29,10 @@ pub struct MaterialView {
     selections: [Selection; 2],
     /// Of the parameters and of the textures.
     searches: [PropertySearch; 2],
+    /// Above the containers and above the files.
+    list_searches: [PropertySearch; 2],
+    /// Only materials that are all of these kinds are listed.
+    kinds: MaterialKinds,
     changed: Changed,
 }
 
@@ -39,12 +43,20 @@ pub struct Selection {
     pub file: Option<u32>,
 }
 
-/// The search above the properties. With `val:` before it, it looks for values.
+/// What is typed above a list or the properties. For those, `val:` before it looks for values.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
 pub struct PropertySearch {
     pub text: String,
     /// The whole text, not a part of it.
     pub exact: bool,
+}
+
+/// The lists that have a search of their own.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, TS)]
+#[ts(rename = "SearchedMaterials")]
+pub enum SearchedList {
+    Containers,
+    Files,
 }
 
 #[derive(Debug, Clone, Copy, Default)]
@@ -56,7 +68,14 @@ struct Changed {
 
 impl MaterialView {
     fn new(source: MaterialSource) -> Self {
-        Self { source, selections: Default::default(), searches: Default::default(), changed: Changed::default() }
+        Self {
+            source,
+            selections: Default::default(),
+            searches: Default::default(),
+            list_searches: Default::default(),
+            kinds: MaterialKinds::default(),
+            changed: Changed::default(),
+        }
     }
 
     pub fn source(&self) -> MaterialSource {
@@ -69,6 +88,24 @@ impl MaterialView {
 
     pub fn search(&self, section: PropertySection) -> &PropertySearch {
         &self.searches[section as usize]
+    }
+
+    pub fn list_search(&self, list: SearchedList) -> &PropertySearch {
+        &self.list_searches[list as usize]
+    }
+
+    pub fn set_list_search(&mut self, list: SearchedList, search: PropertySearch) {
+        self.changed.filter |= self.list_searches[list as usize] != search;
+        self.list_searches[list as usize] = search;
+    }
+
+    pub fn kinds(&self) -> MaterialKinds {
+        self.kinds
+    }
+
+    pub fn set_kinds(&mut self, kinds: MaterialKinds) {
+        self.changed.filter |= self.kinds != kinds;
+        self.kinds = kinds;
     }
 
     /// Shows the MTDs or the MATBINs, with what was selected there.
