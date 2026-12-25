@@ -1,0 +1,10 @@
+{
+  "Entries": [
+    { "Key": "PARAM_RowNameGen_Step", "Text": "Generate Row Names" },
+    { "Key": "PARAM_RowNameGen_Finding", "Text": "Looking for names" },
+    {
+      "Key": "PARAM_RowNameGen_Preview_Gone",
+      "Text": "The params were loaded again since. Generate the names again."
+    }
+  ]
+}

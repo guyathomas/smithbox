@@ -40,6 +40,7 @@ pub fn register(r: &mut Registry) {
     ed_sound::register(r);
     ed_havok::register(r);
     ed_tae::register(r);
+    ed_tools::register(r);
     sb_servers::register(r);
 }
 

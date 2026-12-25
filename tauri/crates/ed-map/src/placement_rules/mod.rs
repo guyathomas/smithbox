@@ -28,6 +28,7 @@ pub use related::{load_related, related_maps, RelatedMap, Relation};
 pub use sites::{pattern_sites, sites_of, PatternSite, SitesOf, ATTACH_POINTS, SITES, SMALL_BASES};
 pub(crate) use small_bases::{move_map, place_waiting};
 pub use small_bases::{place_base, placed_bases, reset_base, show_base, PlacedBase};
+pub(crate) use table::{doc, Table};
 pub use tiles::{map_name, map_numbers, place_in_world, MapNumbers, WorldTiles};
 
 /// What the rules know of the open project. It is there with the Map Editor.

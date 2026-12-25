@@ -4,6 +4,8 @@
   import { EmptyState, ErrorPanel, Icon, IconButton, Menu, SearchField, t } from '$lib/kit'
   import { PropertyGrid } from '$lib/props'
   import { defineShortcuts, keyText, navigate, report, useView } from '$lib/shell'
+  import Placement from '../map_links/Placement.svelte'
+  import RandomAppear from '../map_links/RandomAppear.svelte'
   import Distribution from '../references/Distribution.svelte'
   import Graph from '../references/Graph.svelte'
   import Autofill from '../ui_mass_edit/Autofill.svelte'
@@ -113,6 +115,12 @@
     {#if panel.notice}
       <p class="notice"><Icon name="ExclamationTriangle" /> {panel.notice}</p>
     {/if}
+    {#if !panel.isStay}
+      <div class="maps">
+        <RandomAppear view={view.view} />
+        <Placement view={view.view} />
+      </div>
+    {/if}
     <div class="grid">
       <PropertyGrid
         {target}
@@ -160,6 +168,21 @@
   .notice {
     margin: 0 0.3rem 0.3rem;
     color: var(--ImGui_Warning_Text_Color);
+  }
+
+  /* Over the fields, which keep half of the panel */
+  .maps {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 50%;
+    padding: 0 0.5rem 0.4rem;
+    overflow-y: auto;
+  }
+
+  .maps:not(:has(section)) {
+    display: none;
   }
 
   .grid {

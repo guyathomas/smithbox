@@ -1,6 +1,7 @@
 /** `Tools > Data Transfer` and `Tools > Row Names`, and `Name Manipulation` in the menu of a row. */
 import { t, type MenuItem } from '$lib/kit'
 import type { CsvPanel, NamesFormat, NamesFrom, NamesPanel } from '../../../bindings/ed-param/data_transfer'
+import type { RowNameScope } from '../../../bindings/ed-tools/row_names'
 import type { NameEdit } from './actions'
 import type { Live, MenuSettings } from './live.svelte'
 import { NAME, type RowKind } from './state.svelte'
@@ -15,6 +16,7 @@ export interface TransferActions {
   set: (values: Partial<MenuSettings>) => void
   importNames: (from: NamesFrom | Exclude<NamesFrom['kind'], 'App'>, all: boolean) => void
   exportNames: (format: NamesFormat, all: boolean) => void
+  generateNames: (scope: RowNameScope) => void
 }
 
 /** A text says why. */
@@ -183,17 +185,42 @@ function exportNamesMenu(names: NamesPanel | undefined, act: TransferActions): M
   ])
 }
 
+const generateMenu = (names: NamesPanel | undefined, act: TransferActions): MenuItem =>
+  menu('PARAM_RowNameGen_Menu_Header', [
+    item(
+      'PARAM_RowNameGen_Action_Selected_Param',
+      () => act.generateNames('SelectedParam'),
+      withoutParam(names),
+      'PARAM_RowNameGen_Menu_Selected_Param_TT',
+    ),
+    item(
+      'PARAM_RowNameGen_Action_All_Params',
+      () => act.generateNames('AllParams'),
+      false,
+      'PARAM_RowNameGen_Menu_All_Params_TT',
+    ),
+  ])
+
 export const toolsMenu = (live: Live | undefined, act: TransferActions): MenuItem[] => [
   menu('PARAM_Tools_Header_Data_Transfer', [
     exportMenu(live?.csv, act),
     importMenu(live?.csv, act),
     settingsMenu(live?.settings, act),
   ]),
-  menu('PARAM_Tools_Header_Row_Names', [importNamesMenu(live, act), exportNamesMenu(live?.names, act)]),
+  menu('PARAM_Tools_Header_Row_Names', [
+    importNamesMenu(live, act),
+    exportNamesMenu(live?.names, act),
+    generateMenu(live?.names, act),
+  ]),
 ]
 
 /** The edits are for the selected rows. */
-export function nameItems(names: NamesPanel | undefined, clear: () => void, edit: (edit: NameEdit) => void): MenuItem {
+export function nameItems(
+  names: NamesPanel | undefined,
+  clear: () => void,
+  edit: (edit: NameEdit) => void,
+  generate: () => void,
+): MenuItem {
   const row = (key: string, onselect: () => void, disabled: MenuDisabled = false) =>
     item(`PARAM_RowWindow_Context_Action_${key}`, onselect, disabled, `PARAM_RowWindow_Context_Action_${key}_TT`)
   return menu('PARAM_RowWindow_Context_Name_Manipulation_Header', [
@@ -217,5 +244,6 @@ export function nameItems(names: NamesPanel | undefined, clear: () => void, edit
       ),
     ]),
     row('Replace', () => edit('Replace')),
+    item('PARAM_RowNameGen_Context_Action', generate, false, 'PARAM_RowNameGen_Context_Action_TT'),
   ])
 }

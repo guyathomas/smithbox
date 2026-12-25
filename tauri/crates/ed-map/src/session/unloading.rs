@@ -15,6 +15,7 @@ use super::views::emit;
 use super::{explained, history, MapSession, MapViews, OpenMap};
 use crate::actions::ChangedLists;
 use crate::check_search::forget_vanilla;
+use crate::param_links::forget_treasures;
 use crate::placement_rules::forget_map;
 
 /// What the user wants to happen to the unsaved changes of maps that are closed.
@@ -187,6 +188,7 @@ pub(super) fn unload_map(project: &mut Project, map: DocId) -> Result<()> {
     MapViews::deselect(project, &objects);
     let dropped = MapSession::close(project, map)?;
     forget_map(project, &name);
+    forget_treasures(project);
     forget_vanilla(project, map);
     if dropped > 0 {
         let words = project.shared.get::<Localization>();

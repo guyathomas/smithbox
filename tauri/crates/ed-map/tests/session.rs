@@ -1949,7 +1949,7 @@ fn links_load_maps_and_select_objects() {
         assert_eq!(go(wrong).unwrap_err().code, ErrorCode::Invalid, "{wrong}");
     }
     assert_eq!(go(&format!("idselect/enemy/{A}/0")).unwrap_err().code, ErrorCode::Invalid);
-    assert_eq!(go("sessionpreview").unwrap_err().code, ErrorCode::Unsupported);
+    assert_eq!(go("propsearch").unwrap_err().code, ErrorCode::Unsupported);
     assert_eq!(go("select/m99_00_00_00/first").unwrap_err().code, ErrorCode::NotFound);
 }
 

@@ -5,7 +5,7 @@ use sb_params::param::{Column, Param};
 /// A param with some of its fields, which are found by their internal names without regard to case
 /// (`CharacterComposition`).
 #[derive(Debug, Clone, Copy)]
-pub(super) struct Table<'a, const N: usize> {
+pub(crate) struct Table<'a, const N: usize> {
     param: &'a Param,
     columns: [&'a Column; N],
 }
@@ -22,6 +22,11 @@ impl<'a, const N: usize> Table<'a, N> {
         let columns: Vec<_> = fields.into_iter().filter_map(find).collect();
         let columns = columns.try_into().ok()?;
         (!param.rows().is_empty()).then_some(Self { param, columns })
+    }
+
+    /// Where one of the fields is.
+    pub fn column(&self, at: usize) -> &'a Column {
+        self.columns[at]
     }
 
     /// The same for a param of the project.
@@ -50,6 +55,6 @@ impl<'a, const N: usize> Table<'a, N> {
     }
 }
 
-pub(super) fn doc<'a>(project: &'a Project, name: &str) -> Option<&'a ParamDoc> {
+pub(crate) fn doc<'a>(project: &'a Project, name: &str) -> Option<&'a ParamDoc> {
     project.parts.get::<ParamBanks>().ok()?.primary.get(name)
 }

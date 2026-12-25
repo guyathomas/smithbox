@@ -4,8 +4,10 @@ import { render } from 'vitest-browser-svelte'
 import { ApiError, projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts, type MenuItem } from '$lib/kit'
+import { fakeLists } from '$lib/kit/testing'
 import { shortcuts } from '$lib/shell/define'
 import type { CsvPanel, NamesPanel, TransferReport } from '../../../bindings/ed-param/data_transfer'
+import type { GeneratedNames } from '../../../bindings/ed-tools/row_names'
 import ExportDialog from './ExportDialog.svelte'
 import ImportDialog from './ImportDialog.svelte'
 import { followLink } from './links'
@@ -19,6 +21,7 @@ setTexts({
   PARAM_DataTransfer_Output_Size: '{0}: {1} rows, {2}',
   PARAM_DataTransfer_Files_Left_Out: 'Left out: {0}',
   PARAM_RowNames_Language_Names: '{0} Names',
+  PARAM_RowNameGen_Preview_Summary: '{0} names in {1} params',
 })
 
 const csvPanel: CsvPanel = {
@@ -390,6 +393,79 @@ test('the names of the selected rows are edited', async () => {
   )
 })
 
+test('generated names are shown before they are given', async () => {
+  let preview: GeneratedNames | null = null
+  const lists = fakeLists({
+    'param/names/generated': [
+      { id: 1, cells: ['NpcParam', '20100000', 'Blaidd', 'Param Rule', 'By its ID', ''] },
+      { id: 2, cells: ['Bullet', '8000', 'Arrow', 'Referenced By', 'By a weapon', 'Old'] },
+    ],
+  })
+  const { page, button, sent, mock, project } = await setup(
+    'names',
+    {},
+    {
+      ...lists.handlers,
+      'param/names/generated': () => preview,
+      'param/names/generate': ({ apply }) => {
+        const found = { names: 2, params: 2 }
+        if (!apply) preview = found
+        return found
+      },
+      'param/names/apply-generated': () => {
+        const given = preview!
+        preview = null
+        return given
+      },
+      'param/names/clear-generated': () => {
+        preview = null
+        return null
+      },
+      'param/names/reread-animations': () => null,
+      'project/navigate': () => null,
+    },
+  )
+  await page.getByRole('tab', { name: 'PARAM_RowNames_Tab_Generate' }).click()
+  const checkbox = (name: string) => page.getByRole('checkbox', { name })
+  await expect.element(checkbox('PARAM_RowNameGen_Source_Animations')).toBeChecked()
+  await checkbox('PARAM_RowNameGen_Source_Animations').click()
+  await checkbox('PARAM_RowNameGen_Option_Source_Label').click()
+  await expect.element(button('PARAM_RowNameGen_Action_Apply')).not.toBeInTheDocument()
+  await button('PARAM_RowNameGen_Action_Selected_Rows').click()
+  const summary = page.getByRole('status').filter({ hasText: '2 names in 2 params' })
+  await expect.element(summary).toBeVisible()
+  expect(sent('param/names/generate')).toEqual([
+    {
+      view: 0,
+      scope: 'SelectedRows',
+      options: expect.objectContaining({ animations: false, sourceLabel: true, paramRules: true, itemLotMap: false }),
+      apply: false,
+    },
+  ])
+
+  // A name leads to its row
+  await page.getByRole('button', { name: /Bullet\s+8000\s+Arrow/ }).click()
+  await vi.waitFor(() => expect(sent('project/navigate')).toEqual(['param/select/-1/Bullet/8000']))
+
+  await button('PARAM_RowNameGen_Action_Apply').click()
+  await expect.element(summary).not.toBeInTheDocument()
+  expect(sent('param/names/apply-generated')).toHaveLength(1)
+
+  await button('PARAM_RowNameGen_Action_All_Params').click()
+  await button('PARAM_RowNameGen_Action_Clear').click()
+  await expect.element(summary).not.toBeInTheDocument()
+  expect(sent('param/names/clear-generated')).toHaveLength(1)
+
+  // The params that it was for are gone after they were loaded again
+  await button('PARAM_RowNameGen_Action_Selected_Param').click()
+  await expect.element(summary).toBeVisible()
+  preview = null
+  mock.emit({ kind: 'doc-changed', project, cause: { kind: 'Replace' }, version: 9, docs: [7], ids: 'All' })
+  await expect.element(summary).not.toBeInTheDocument()
+  // The menus use the same options
+  expect(draftOf(project).names.generated.animations).toBe(false)
+})
+
 test('nothing can be edited without a selection', async () => {
   const { page, button } = await setup('names', { selected: 0 })
   await page.getByRole('tab', { name: 'PARAM_RowNames_Tab_Edit' }).click()
@@ -563,10 +639,9 @@ test('the Tools menu', () => {
     Param_RowNameImport_ReplaceEmptyNamesOnly: true,
   }
   const act = Object.fromEntries(
-    ['show', 'save', 'saveAll', 'import', 'importFile', 'set', 'importNames', 'exportNames'].map((name) => [
-      name,
-      vi.fn(),
-    ]),
+    ['show', 'save', 'saveAll', 'import', 'importFile', 'set', 'importNames', 'exportNames', 'generateNames'].map(
+      (name) => [name, vi.fn()],
+    ),
   ) as unknown as TransferActions
   const menu = (live: Partial<Live>) => toolsMenu({ csv: csvPanel, names: namesPanel, settings, ...live }, act)
   const [csv, names] = ['PARAM_Tools_Header_Data_Transfer', 'PARAM_Tools_Header_Row_Names']
@@ -584,6 +659,9 @@ test('the Tools menu', () => {
     'PARAM_RowNames_Language_All_Params',
   ).onselect?.()
   expect(act.importNames).toHaveBeenCalledWith({ kind: 'App', language: 'Japanese' }, true)
+
+  find(items, names, 'PARAM_RowNameGen_Menu_Header', 'PARAM_RowNameGen_Action_All_Params').onselect?.()
+  expect(act.generateNames).toHaveBeenCalledWith('AllParams')
 
   const delimiter = find(items, csv, 'PARAM_DataTransfer_Header_CSV_Settings', 'PARAM_DataTransfer_Header_Delimiter')
   // One that isn't among the usual ones is there too
@@ -607,6 +685,7 @@ test('the Tools menu', () => {
       [
         nameItems(
           names,
+          () => {},
           () => {},
           () => {},
         ),

@@ -7,7 +7,8 @@ import { platform, type ProjectApi, type Task } from '$lib/api'
 import { afterSelecting, isDialogOpen, t } from '$lib/kit'
 import { report as log } from '$lib/shell'
 import type { CsvSource, NamesFormat, NamesFrom, TransferReport } from '../../../bindings/ed-param/data_transfer'
-import { allLines, intoOf, refusal, type RowKind } from './state.svelte'
+import type { RowNameScope } from '../../../bindings/ed-tools/row_names'
+import { allLines, draftOf, intoOf, refusal, type RowKind } from './state.svelte'
 
 export interface Target {
   api: ProjectApi
@@ -128,6 +129,13 @@ async function exportNamesNow(at: Target, format: NamesFormat, all: boolean) {
   if (folder !== null) await run(() => at.api.startTask('param/names/export', { folder, format, param }))
 }
 export const exportNames = (...args: Parameters<typeof exportNamesNow>) => act(exportNamesNow(...args))
+
+async function generateNow({ api, view }: Target, scope: RowNameScope) {
+  const options = { ...draftOf(api.id).names.generated }
+  await api.startTask('param/names/generate', { view, scope, options, apply: true }).done
+}
+/** Gives the names at once, with the options of the page. */
+export const generateNames = (at: Target, scope: RowNameScope) => act(afterSelecting(() => generateNow(at, scope)))
 
 export type NameEdit = 'Prepend' | 'Append' | 'Remove' | 'Insert' | 'Replace' | 'Alias'
 
