@@ -1,0 +1,382 @@
+//! The Lua Editor through its commands, on a project with made scripts.
+
+mod world;
+
+use sb_containers::BinderFile;
+use sb_contract::bindings::assert_bindings;
+use sb_io::SoulsFile;
+use sb_lua::lua_lang::decompile::is_bytecode;
+use sb_scripts::luagnl::LuaGnl;
+use sb_scripts::luainfo::LuaInfo;
+use sb_settings::Settings;
+use serde_json::{json, Value as Json};
+use world::*;
+
+#[test]
+fn bindings() {
+    assert_bindings("ed-lua/editor", ed_lua::editor::register);
+}
+
+fn names(files: &[BinderFile]) -> Vec<&str> {
+    files.iter().map(|file| file.name.as_deref().unwrap()).collect()
+}
+
+fn entry<'a>(files: &'a [BinderFile], name: &str) -> &'a [u8] {
+    let found = files.iter().find(|file| file.name.as_deref() == Some(name));
+    &found.unwrap_or_else(|| panic!("{name} isn't in {:?}", names(files))).bytes
+}
+
+fn cells(row: &Json) -> Vec<&str> {
+    row["cells"].as_array().unwrap().iter().map(|cell| cell.as_str().unwrap()).collect()
+}
+
+fn search(world: &World, text: &str) {
+    world.call("lua/view/search", json!({ "text": text, "exact": false }));
+}
+
+#[test]
+fn the_list_has_the_binders_by_kind() {
+    let world = World::new();
+    let all = [
+        "Battle Goals (2)",
+        " 213000_battle",
+        " 430000_battle",
+        "Logic (1)",
+        " 430000_logic",
+        "Common (1)",
+        " aicommon",
+        "Maps (1)",
+        " m30_00_00_00",
+    ];
+    assert_eq!(world.files(), all);
+    // Who uses the goal, by the params. One without a name counts by its ID
+    let row = world.row("430000_battle");
+    assert_eq!(cells(&row)[2..5], ["c4300", "", "43000000 (+2)"]);
+    assert_eq!(cells(&row)[5].lines().count(), 3);
+    assert_eq!(cells(&world.row("213000_battle"))[4], "NpcThinkParam 4 (+4)");
+
+    // A map's scripts are found although the map is closed, and it opens for them
+    search(&world, "500100");
+    assert_eq!(world.files(), ["Maps (1)", " m30_00_00_00", "  500100_battle.lua"]);
+    assert_eq!(world.row("m30_00_00_00")["open"], true);
+    search(&world, "thinkparam 4");
+    assert_eq!(world.files(), ["Battle Goals (1)", " 213000_battle"]);
+    search(&world, "");
+    world.unfold("m30_00_00_00");
+    world.call("lua/files/unfold", json!({ "row": world.row("Battle Goals (2)")["id"], "open": false }));
+    assert_eq!(world.files()[0..2], ["Battle Goals (2)", "Logic (1)"]);
+    assert_eq!(world.files()[7..], ["  500000_battle.lua", "  500100_battle.lua"]);
+    assert_eq!(cells(&world.row("500100_battle.lua"))[2], "c5001");
+}
+
+#[test]
+fn a_script_is_shown_as_text() {
+    let world = World::new();
+    let script = world.show("430000_battle");
+    let shown = world.script(&script);
+    assert_eq!(shown["title"], "430000_battle / 430000_battle.lua");
+    assert_eq!([&shown["isBytecode"], &shown["isUnsaved"], &shown["isIncomplete"]], [true, false, false]);
+    assert!(shown["text"].as_str().unwrap().contains("GetDist"), "{shown}");
+    assert_eq!(shown["problems"], json!([]));
+
+    // Its only entry stands for the binder
+    assert_eq!(world.row("430000_battle")["open"], json!(null));
+    assert_eq!(world.row("430000_battle")["selected"], true);
+
+    // The first script of a map
+    world.show("m30_00_00_00");
+    assert_eq!(world.shown()["name"], "500000_battle.lua");
+
+    // One that can't be read says why
+    world.click("lua/files", json!({}), &world.row("213000_battle"));
+    world.run("lua/view/open", json!(null)).unwrap();
+    let view = world.call("lua/view", json!(null));
+    assert!(view["container"]["problem"].as_str().unwrap().contains("213000_battle"), "{view}");
+    assert!(cells(&world.row("213000_battle"))[6].contains("213000_battle"));
+}
+
+#[test]
+fn an_edit_is_a_step_and_needs_the_text_it_was_typed_over() {
+    let world = World::new();
+    let script = world.show("430000_battle");
+    let old = world.text(&script);
+    let try_apply = |text: &str, revision: u32, follows: bool| {
+        let args = json!({ "script": script, "text": text, "revision": revision, "follows": follows });
+        world.try_call("lua/script/apply", args)
+    };
+    assert_eq!(try_apply("x = 1", 0, false).unwrap(), json!({ "state": "Applied", "revision": 1 }));
+    assert_eq!(try_apply("x = 1", 1, false).unwrap(), json!({ "state": "Unchanged", "revision": 1 }));
+    // Typed before the answer came
+    assert_eq!(try_apply("x = 2", 0, true).unwrap()["revision"], 2);
+    assert!(try_apply("x = 3", 0, false).unwrap_err().message.contains("changed elsewhere"));
+    assert_eq!(world.unsaved(), ["/script/430000_battle.luabnd.dcx"]);
+    assert_eq!(world.row("430000_battle")["cells"][1], "*");
+
+    // Undo shows the script again
+    world.show("aicommon");
+    world.undo();
+    assert_eq!((world.text(&script), &world.shown()["script"]), ("x = 1".to_owned(), &script));
+    // The text changed since, whatever follows
+    assert!(try_apply("x = 4", 1, true).is_err());
+    world.undo();
+    assert_eq!(world.text(&script), old);
+    assert!(world.unsaved().is_empty());
+    world.redo();
+    assert_eq!(world.text(&script), "x = 1");
+
+    // A mistake is taken, and told
+    world.apply(&script, "x = = 3\ny = 1");
+    let problems = world.script(&script)["problems"].clone();
+    assert_eq!([&problems[0]["line"], &problems[0]["column"]], [0, 4], "{problems}");
+    assert!(problems[0]["message"].as_str().unwrap().starts_with("Line 1, column 5: "));
+    world.apply(&script, "x = 3 -- 한");
+    assert!(world.script(&script)["problems"][0]["message"].as_str().unwrap().contains("Shift-JIS"));
+}
+
+#[test]
+fn saving_writes_the_text_and_the_global_names() {
+    let world = World::new();
+    let script = world.show("430000_battle");
+    let before = world.text(&script);
+    world.apply(&script, "x = = 3");
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1);
+    assert!(report.failed[0].error.message.contains("Line 1, column 5"), "{:?}", report.failed[0].error);
+    assert!(!world.path("430000_battle").exists());
+
+    let text = format!("{before}\nBOSS = \"騎士\"\n");
+    world.apply(&script, &text);
+    assert!(world.save().failed.is_empty());
+    assert!(world.unsaved().is_empty());
+    let files = world.saved("430000_battle");
+    assert_eq!(names(&files), ["430000_battle.lua", "430000_battle.luagnl", "430000_battle.luainfo"]);
+    assert_eq!(sb_lua::lua_lang::shift_jis::decode(entry(&files, "430000_battle.lua")), text);
+    let globals = LuaGnl::from_bytes(entry(&files, "430000_battle.luagnl")).unwrap().globals;
+    assert_eq!(globals, ["Knight430000Battle_Activate", "Knight430000_Act01", "BOSS"]);
+    let shown = world.script(&script);
+    assert_eq!([&shown["isBytecode"], &shown["isUnsaved"]], [false, false]);
+    world.wait_for_status("430000_battle", "Modified");
+    // The change can still be undone
+    world.undo();
+    assert_eq!(world.unsaved().len(), 1);
+}
+
+#[test]
+fn saving_can_compile() {
+    let world = World::new();
+    world.host.shared.update::<Settings, _>(|all| all.lua_editor.LuaEditor_Compile_On_Save = true);
+    let script = world.show("430000_logic");
+    world.apply(&script, "function New_Logic(ai)\n    ai:SetNumber(1, 2)\nend\n");
+    assert!(world.save().failed.is_empty());
+    let files = world.saved("430000_logic");
+    assert!(is_bytecode(entry(&files, "430000_logic.lua")));
+    assert_eq!(LuaGnl::from_bytes(entry(&files, "430000_logic.luagnl")).unwrap().globals, ["New_Logic"]);
+    assert_eq!(world.script(&script)["isBytecode"], true);
+}
+
+fn new_script(copy_of: &Json, kind: &str, into: &Json, id: i32, name: &str) -> Json {
+    let of = json!({ "copyOf": copy_of, "kind": kind, "into": into });
+    json!({ "of": of, "id": id.to_string(), "name": name })
+}
+
+#[test]
+fn a_copy_gets_its_own_goal_and_binder() {
+    let world = World::new();
+    let script = world.show("430000_battle");
+    let new = |id| new_script(&script, "Battle", &json!(null), id, "");
+    world.run("lua/new/prepare", new(0)["of"].clone()).unwrap();
+    assert_eq!(world.call("lua/new/id", new(0)["of"].clone()), 430_001);
+    let refusal = |id| world.call("lua/new/plan", new(id))["refusal"].as_str().map(str::to_owned);
+    assert!(refusal(500_000).unwrap().contains("GOAL_Rat500000_Battle"));
+    assert!(refusal(430_000).is_some() && refusal(0).is_some());
+
+    let plan = world.call("lua/new/plan", new(430_500));
+    let adds: Vec<_> = plan["adds"].as_array().unwrap().iter().map(|line| line.as_str().unwrap()).collect();
+    assert_eq!(adds.len(), 3, "{plan}");
+    assert!(adds[0].contains("430500_battle.luabnd.dcx") && adds[1].contains("GOAL_Knight430500_Battle = 430500"));
+    assert!(adds[2].contains("Knight430500Battle"));
+
+    let copy = world.call("lua/new/apply", new(430_500));
+    assert_eq!(world.shown()["script"], copy);
+    let text = world.text(&copy);
+    assert!(text.contains("function Knight430500_Act01") && !text.contains("430000"), "{text}");
+    assert_eq!(world.unsaved().len(), 2);
+    // All of it is one step
+    assert_eq!(world.steps(), 1);
+    world.undo();
+    assert!(world.unsaved().is_empty() && !world.files().iter().any(|row| row.contains("430500")));
+    world.redo();
+    assert_eq!(world.text(&copy), text);
+
+    assert!(world.save().failed.is_empty());
+    let files = world.saved("430500_battle");
+    assert_eq!(names(&files), ["430500_battle.lua", "430500_battle.luagnl", "430500_battle.luainfo"]);
+    let goals = LuaInfo::from_bytes(entry(&files, "430500_battle.luainfo")).unwrap().goals;
+    assert_eq!((goals.len(), goals[0].id, &*goals[0].name), (1, 430_500, "Knight430500Battle"));
+    let list = sb_lua::lua_lang::shift_jis::decode(entry(&world.saved("aicommon"), "goal_list.lua"));
+    let lines: Vec<_> = list.lines().filter(|line| line.contains("Knight")).collect();
+    assert_eq!(lines, ["GOAL_Knight430000_Battle = 430000", "GOAL_Knight430500_Battle = 430500"]);
+    // The scripts that weren't touched stay compiled
+    assert!(is_bytecode(entry(&world.saved("aicommon"), "common.lua")));
+
+    // A file of the project alone goes into the backup folder
+    let args = json!({ "script": copy });
+    let state = world.call("lua/delete/plan", args.clone());
+    assert_eq!([&state["refusal"], &state["suggestsConstants"]], [&json!(null), &json!(true)]);
+    world.call("lua/delete/apply", json!({ "script": copy, "constants": true }));
+    assert!(!world.files().iter().any(|row| row.contains("430500")));
+    world.save();
+    assert!(!world.path("430500_battle").exists() && world.unsaved().is_empty());
+}
+
+#[test]
+fn new_scripts_go_into_a_map_or_a_binder_of_their_own() {
+    let world = World::new();
+    let map = world.row("m30_00_00_00")["id"].clone();
+    let new = new_script(&json!(null), "Battle", &map, 501_000, "Cat");
+    world.run("lua/new/prepare", new["of"].clone()).unwrap();
+    assert_eq!(world.call("lua/new/id", new["of"].clone()), 501_000);
+    let bad = new_script(&json!(null), "Battle", &map, 501_000, "1 Cat");
+    assert!(world.call("lua/new/plan", bad)["refusal"].is_string());
+    let made = world.call("lua/new/apply", new.clone());
+    assert!(world.text(&made).starts_with("function Cat501000Battle_Activate(ai, goal)"));
+    assert!(world.call("lua/new/plan", new)["refusal"].as_str().unwrap().contains("501000_battle.lua"));
+    assert_eq!(world.files().last().unwrap(), "  501000_battle.lua*");
+    world.save();
+    let files = world.saved("m30_00_00_00");
+    assert_eq!(names(&files)[..3], ["500000_battle.lua", "500100_battle.lua", "501000_battle.lua"]);
+    assert_eq!(files[2].id, 1002);
+    assert_eq!(LuaInfo::from_bytes(entry(&files, "m30_00_00_00.luainfo")).unwrap().goals.len(), 3);
+
+    // Without its goals, and the one before it is shown
+    world.call("lua/delete/apply", json!({ "script": made, "constants": false }));
+    assert_eq!(world.shown()["name"], "500100_battle.lua");
+    world.save();
+    let files = world.saved("m30_00_00_00");
+    assert_eq!(files.len(), 4);
+    assert_eq!(LuaInfo::from_bytes(entry(&files, "m30_00_00_00.luainfo")).unwrap().goals.len(), 2);
+
+    // The game's binder is used again when the project's copy is deleted
+    let script = world.show("430000_logic");
+    let delete = json!({ "script": script, "constants": false });
+    assert!(world.try_call("lua/delete/apply", delete.clone()).unwrap_err().message.contains("Only the game"));
+    world.apply(&script, "x = 1");
+    world.save();
+    world.call("lua/delete/apply", delete);
+    assert_eq!(cells(&world.row("430000_logic"))[1], "*");
+    assert!(!cells(&world.row("430000_logic"))[7].is_empty());
+    world.save();
+    assert!(!world.path("430000_logic").exists());
+    let script = world.show("430000_logic");
+    assert!(world.text(&script).contains("COMMON_Initialize"));
+
+    let logic = new_script(&json!(null), "Logic", &json!(null), 7000, "Dog");
+    world.run("lua/new/prepare", logic["of"].clone()).unwrap();
+    world.call("lua/new/apply", logic);
+    assert!(world.files().contains(&" 007000_logic*".to_owned()), "{:?}", world.files());
+}
+
+fn run_search(world: &World, text: &str, change: Json) -> Result<Json, String> {
+    let mut args = json!({
+        "text": text, "binder": "", "matchCase": false, "wholeWord": false, "regex": false,
+        "battle": true, "logic": true, "common": true, "other": true
+    });
+    for (key, value) in change.as_object().unwrap() {
+        args[key] = value.clone();
+    }
+    world.run("lua/search/run", args)
+}
+
+#[test]
+fn global_search() {
+    let world = World::new();
+    let state = run_search(&world, "getdist(", json!({})).unwrap();
+    assert_eq!([&state["lines"], &state["scripts"]], [3, 2], "{state}");
+    let args = json!({ "run": state["run"], "text": "", "exact": false });
+    let rows = world.list("lua/search", args.clone()).1;
+    let shown: Vec<_> = rows.iter().map(cells).collect();
+    assert_eq!(shown[0][0], "430000_battle");
+    assert_eq!(shown[1][2..4], ["GetDist(", "TARGET_ENE_0)"]);
+    assert_eq!(shown[2][0], "m30_00_00_00 / 500100_battle.lua");
+    assert_eq!(rows.len(), 5);
+
+    // A click shows the line
+    world.click("lua/search", args.clone(), &rows[4]);
+    let view = world.call("lua/view", json!(null));
+    assert_eq!(view["script"]["name"], "500100_battle.lua");
+    assert_eq!(view["jump"]["line"].to_string(), cells(&rows[4])[0]);
+
+    world.call("lua/search/fold", json!({ "row": rows[0]["id"], "open": false }));
+    assert_eq!(world.list("lua/search", args.clone()).1.len(), 4);
+    world.call("lua/search/fold", json!({ "row": null, "open": false }));
+    assert_eq!(world.list("lua/search", args.clone()).1.len(), 2);
+    world.call("lua/search/fold", json!({ "row": null, "open": true }));
+    let filtered = json!({ "run": state["run"], "text": "target_ene", "exact": false });
+    assert_eq!(world.list("lua/search", filtered).1.len(), 2);
+
+    let lines = |text: &str, change: Json| run_search(&world, text, change).unwrap()["lines"].clone();
+    assert_eq!(lines("getdist(", json!({ "matchCase": true })), 0);
+    assert_eq!(lines("GetDis", json!({ "wholeWord": true })), 0);
+    assert_eq!(lines("GetDist", json!({ "wholeWord": true, "binder": "M30" })), 2);
+    assert_eq!(lines(r"Get\w+\(\d", json!({ "regex": true })), 2);
+    assert_eq!(lines("GetDist", json!({ "battle": false })), 0);
+    assert!(run_search(&world, "(", json!({ "regex": true })).unwrap_err().contains("regex"));
+}
+
+#[test]
+fn names_are_known_from_the_library_and_the_binder() {
+    let world = World::new();
+    let script = world.show("430000_battle");
+    world.run("lua/names/read", json!({ "script": script })).unwrap();
+    let suggestions = world.call("lua/suggest", json!({ "script": script }));
+    let detail = |name: &str| {
+        let found = suggestions.as_array().unwrap().iter().find(|of| of["name"] == name);
+        found.unwrap_or_else(|| panic!("no {name}"))["detail"].as_str().unwrap().to_owned()
+    };
+    assert_eq!(detail("Knight430000_Act01"), "Knight430000_Act01(ai, goal)  in 430000_battle.lua");
+    assert_eq!(detail("COMMON_Initialize"), "COMMON_Initialize(ai, name)  in aicommon");
+    assert_eq!(detail("GOAL_COMMON_Attack"), "GOAL_COMMON_Attack = 2100");
+    assert!(detail("GetDist").starts_with("ai:GetDist(target) → number"));
+    assert!(detail("SetNumber").contains("Called 1 times"));
+
+    let hover = |line: &str, word: &str| {
+        let start = line.find(word).unwrap();
+        world.call("lua/hover", json!({ "line": line, "start": start, "end": start + word.len() }))
+    };
+    let common = hover("    COMMON_Initialize(ai)", "COMMON_Initialize");
+    assert_eq!(common["signature"], "function COMMON_Initialize(ai, name)");
+    assert_eq!(
+        hover("x = GOAL_Rat500000_Battle", "GOAL_Rat500000_Battle")["signature"],
+        "GOAL_Rat500000_Battle = 500000"
+    );
+    assert!(hover("  ai:GetDist(1)", "GetDist")["signature"].as_str().unwrap().starts_with("ai:GetDist("));
+    assert_eq!(hover("Goal.Activate()", "Activate"), json!(null));
+
+    let go = |name: &str| world.run("lua/definition/go", json!({ "script": script, "name": name }));
+    go("Knight430000_Act01").unwrap();
+    assert_eq!(world.call("lua/view", json!(null))["jump"]["script"], script);
+    go("GOAL_COMMON_Attack").unwrap();
+    assert_eq!(world.shown()["name"], "goal_list.lua");
+    assert!(go("Nothing").unwrap_err().contains("Nothing"));
+}
+
+#[test]
+fn the_outline_and_links() {
+    let world = World::new();
+    // The binder isn't read when the link comes
+    world.navigate(&["select", "430000_battle", "430000_battle.lua", "4"]).unwrap();
+    world.run("lua/view/open", json!(null)).unwrap();
+    let view = world.call("lua/view", json!(null));
+    assert_eq!(view["jump"]["line"], 4);
+    let script = view["script"]["script"].clone();
+    let outline = world.call("lua/outline", json!({ "script": script }));
+    let functions = outline["definitions"].as_array().unwrap().iter().map(|of| of["name"].as_str().unwrap());
+    assert_eq!(functions.collect::<Vec<_>>(), ["Knight430000Battle_Activate", "Knight430000_Act01"]);
+    assert_eq!([&outline["spEffects"][0]["id"], &outline["animations"][0]["name"]], ["5020", "a000_003004"]);
+    assert_eq!(outline["animations"][0]["uses"].as_array().unwrap().len(), 2);
+    assert_eq!(outline["character"], "c4300");
+    world.navigate(&["select", "m30_00_00_00", "500100_BATTLE.lua"]).unwrap();
+    assert_eq!(world.shown()["name"], "500100_battle.lua");
+    assert!(world.navigate(&["select", "nothing"]).is_err());
+    assert!(world.navigate(&["select", "m30_00_00_00", "nothing.lua"]).is_err());
+}

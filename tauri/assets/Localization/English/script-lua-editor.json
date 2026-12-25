@@ -1,0 +1,10 @@
+{
+  "Entries": [
+    { "Key": "LUA_Edit_Step", "Text": "Edit {0}" },
+    { "Key": "LUA_Edit_Outdated", "Text": "The script was changed elsewhere after this text was typed, so it can't be applied. Copy what you need: the text is read again when you leave it." },
+    { "Key": "LUA_Core_Being_Saved", "Text": "The Lua binders are being saved. Try again when that is done." },
+    { "Key": "LUA_Script_Missing", "Text": "The binder has no script {0}." },
+    { "Key": "LUA_Syntax_Too_Deep", "Text": "There are too many levels of blocks, brackets or operators." },
+    { "Key": "LUA_Situation_Too_Much", "Text": "The script does too much to be followed to its end." }
+  ]
+}

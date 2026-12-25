@@ -105,6 +105,15 @@ impl Pattern {
         let regex = self.regex_for(text)?;
         clock.run(|| regex.is_match(text).map_err(|_| PatternError::TooSlow))
     }
+
+    /// Every place that matches, as `Regex.Matches`. An empty match is one too.
+    pub fn find_all(&self, text: &str, clock: &Clock) -> Result<Vec<Range<usize>>> {
+        let regex = self.regex_for(text)?;
+        clock.run(|| {
+            let places = regex.find_iter(text).map(|found| Ok(found.map_err(|_| PatternError::TooSlow)?.range()));
+            places.collect()
+        })
+    }
 }
 
 /// A pattern and what goes in place of its matches (`Regex.Replace`).
@@ -929,6 +938,16 @@ mod tests {
 
     fn matches(pattern: &str, text: &str) -> Result<bool> {
         Pattern::with(pattern.to_owned(), false)?.is_match(text, &Clock::default())
+    }
+
+    #[test]
+    fn finds_every_place() {
+        let find = |pattern: &str, text: &str| {
+            Pattern::with(pattern.to_owned(), false).unwrap().find_all(text, &Clock::default()).unwrap()
+        };
+        assert_eq!(find("a+", "aa b ä aaa"), [0..2, 8..11]);
+        assert_eq!(find("x*", "ab"), [0..0, 1..1, 2..2]);
+        assert!(find("c", "ab").is_empty());
     }
 
     /// Of .NET, in `tests/fixtures/param_search_engine/patterns.json`.
