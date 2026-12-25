@@ -36,7 +36,7 @@ pub(super) fn register(r: &mut Registry) {
 
 /// What an edit made, which the view shows then.
 #[derive(Debug, Clone, PartialEq, Eq)]
-enum Made {
+pub(crate) enum Made {
     Nothing,
     Object(Place),
     Event(i32),
@@ -44,7 +44,7 @@ enum Made {
 }
 
 /// Makes a step of operations and shows what it made. `title` is the key of the step's name.
-fn act(
+pub(crate) fn act(
     cx: &TaskContext,
     view: u32,
     title: &str,

@@ -20,6 +20,7 @@ use super::show::ShowHavok;
 use super::Search;
 use crate::bank::{is_behavior_graph, BinderEntry, Category, Clipboard, HavokBank, BEHAVIOR, HAVOK};
 use crate::behavior_core::{behavior_binders, BehaviorFiles, IndexProgress};
+use crate::behavior_tools::ToolState;
 use crate::behavior_ui::{BehaviorState, NameRow, Registration};
 use crate::properties_ui::PartIds;
 use crate::scripts::ScriptView;
@@ -135,6 +136,7 @@ pub struct HavokView {
     pub(crate) behavior: BehaviorState,
     pub(crate) registration: Option<Registration>,
     pub(crate) script: ScriptView,
+    pub(crate) tools: ToolState,
     /// The search above the properties. It stays when another file is chosen, as in C#.
     pub(crate) properties: Search,
     /// Held while something is read for the view, so that a task that was cancelled can't come after the next one.

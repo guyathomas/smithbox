@@ -2,6 +2,8 @@ use std::collections::{HashMap, HashSet};
 
 use sb_contract::{AppError, ProjectType};
 use sb_havok::profile;
+use serde::Serialize;
+use ts_rs::TS;
 
 use super::animations::AnimationName;
 use super::edit::BehaviorEdit;
@@ -41,7 +43,8 @@ pub struct CategoryRow {
     pub include: bool,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[ts(rename = "BehaviorTemplateStatus")]
 pub enum CategoryStatus {
     /// At least one selector gets the clip.
     Add,

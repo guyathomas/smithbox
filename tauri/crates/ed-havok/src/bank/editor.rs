@@ -7,6 +7,7 @@ use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::{self, ProjectModel};
 use sb_settings::Localization;
 
+use crate::behavior_core::Bookmarks;
 use crate::editor_ui::{self, HavokViews};
 use crate::scripts::{Script, Scripts};
 
@@ -47,6 +48,12 @@ impl Editor for HavokEditor {
         let (names, problems) = ObjectNames::load(&model);
         for (file, error) in problems {
             tracing::error!("{}: {error}", text.format("HAVOK_Data_Havok_Object_Aliases_Fail_Read", &[&file]));
+        }
+        if *self == Self::Behavior {
+            if let Err(error) = Bookmarks::load(cx) {
+                cx.check()?;
+                tracing::error!("{error}");
+            }
         }
         cx.edit(|project| {
             HavokBank::close_all(project, self.id())?;

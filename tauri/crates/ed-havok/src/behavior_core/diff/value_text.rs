@@ -36,9 +36,7 @@ pub(super) fn value_text(ty: Type<'static>, value: &Value) -> Option<String> {
 
 /// The name of a value of an enum, or those of its bits when it is one of flags. `None` when it has none.
 fn enum_text(ty: Type<'static>, value: i64) -> Option<String> {
-    let (names, has_flags) = enum_of(ty)?;
-    // The types of Sekiro come without the names. C# has those of Elden Ring there too
-    let names = if names.presets.is_empty() { ER.registry().get(&names.identity)? } else { names };
+    let (names, has_flags) = enum_names(ty)?;
     // Those of C# are all 32 bits long, however few the file has
     let bits = |value: i64| value as u32;
     let mut presets: Vec<_> = names.presets.iter().map(|preset| (bits(preset.value), &*preset.name)).collect();
@@ -58,6 +56,14 @@ fn enum_text(ty: Type<'static>, value: i64) -> Option<String> {
         }
     }
     (rest == 0 && !found.is_empty()).then(|| found.join(", "))
+}
+
+/// The enum behind a type with the names of its values, and whether they are flags. The types of Sekiro come without the names.
+/// C# has those of Elden Ring there too.
+pub(crate) fn enum_names(ty: Type<'static>) -> Option<(Type<'static>, bool)> {
+    let (names, has_flags) = enum_of(ty)?;
+    let names = if names.presets.is_empty() { ER.registry().get(&names.identity)? } else { names };
+    Some((names, has_flags))
 }
 
 /// The enum behind a type, and whether its values are flags.

@@ -166,7 +166,7 @@ pub(super) fn change(project: &mut Project, view: u32, change: impl FnOnce(&mut 
 }
 
 /// Selects a node in the outline, or the nearest one above an object, and opens the tree down to it.
-pub(super) fn navigate(project: &mut Project, view: u32, object: &Place) -> Result<()> {
+pub(crate) fn navigate(project: &mut Project, view: u32, object: &Place) -> Result<()> {
     let shown = Shown::need(project, view)?;
     let node = shown.behavior().outline_node(object).ok_or_else(gone)?;
     let is_new = shown.node().is_none_or(|(_, place)| place != node);
@@ -306,7 +306,7 @@ fn reveal_object(project: &mut Project, view: u32, object: &Place) -> Result<()>
 }
 
 /// Shows a modifier in the outline, below the generator that has it, and the lists between.
-pub(super) fn show_modifier(project: &mut Project, view: u32, modifier: &Place) -> Result<()> {
+pub(crate) fn show_modifier(project: &mut Project, view: u32, modifier: &Place) -> Result<()> {
     let shown = Shown::need(project, view)?;
     let behavior = shown.behavior();
     let mut below = vec![modifier.clone()];

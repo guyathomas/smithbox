@@ -6,6 +6,8 @@ use sb_contract::{AppError, Part, Project, Result, TaskContext};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{ProjectFiles, VfsPath, WriteOptions};
 use sb_settings::{json, Localization};
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
 
 use super::file_index::same;
 use super::{Behavior, Locators, ObjectLocator};
@@ -16,7 +18,8 @@ use crate::doc_model::Place;
 const FILE: &str = "/.smithbox/BehaviorBookmarks.txt";
 
 /// To open its file, find the binder with [`find_behavior_binder`](super::find_behavior_binder).
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(rename = "BehaviorBookmark")]
 pub struct Bookmark {
     /// `c0000`.
     pub binder: String,

@@ -119,6 +119,7 @@ async function setup(
     'behavior/view/info': () => state.info,
     'behavior/view/selected': () => clicked,
     'behavior/changes/load': nothing,
+    'behavior/bookmark': () => false,
     'behavior/scripts': () => ({ scripts: [], shown: 0, jump: null, canGoBack: false, unread: null }),
     'havok/view/info': () => file,
     'havok/properties/load': nothing,

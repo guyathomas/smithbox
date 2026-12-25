@@ -1,0 +1,2501 @@
+{
+  "Assign": [
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "  [anim -1]  in Twice"
+      ],
+      "Members": [
+        "offsetType OffsetType 1 VARIABLE_TYPE_INT32",
+        "animId Int32 1 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 1 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 1 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 1 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 1 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 1 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 1 VARIABLE_TYPE_INT32",
+        "rideSync RideSync 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_QUATERNION",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [
+        "SkipNoMember|m_nothing|  [anim -1]  in Twice"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "a001*",
+        "Machine": "wic",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " cropEndAmountLocalTime",
+            "Comparison": "Equals",
+            "Value": "0"
+          },
+          {
+            "Field": " name",
+            "Comparison": "Less",
+            "Value": ""
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " IsAttacking",
+        "Ty": "VARIABLE_TYPE_POINTER",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "x",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_userData",
+            "Comparison": "Contains",
+            "Value": "0"
+          },
+          {
+            "Field": "m_name",
+            "Comparison": "Greater",
+            "Value": ""
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_QUATERNION",
+        "Initial": 1.5,
+        "Create": false,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_rideSync",
+            "Comparison": "Greater",
+            "Value": "RideSync_Disable"
+          },
+          {
+            "Field": "offsetType",
+            "Comparison": "Contains",
+            "Value": "n"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "MoveType",
+        "Ty": "VARIABLE_TYPE_REAL",
+        "Initial": 0,
+        "Create": false,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "x",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_flags",
+            "Comparison": "Contains",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_VECTOR3",
+        "Initial": 0,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkbBehaviorGraph  Second",
+        "hkbStateMachine  Second_SM  in Second_SM",
+        "StateInfo  Only  in Second_SM",
+        "hkbModifierGenerator  Twisted  in Second_SM",
+        "hkbStateMachine  Twice  in Twice",
+        "hkbBlendingTransitionEffect    in Twice",
+        "StateInfo  Deep  in Twice",
+        "hkbStateMachine    in ",
+        "StateInfo    in Twice",
+        "StateInfo  Same  in Twice",
+        "  [anim -1]  in Twice",
+        "other  (strange)  in Twice",
+        "  (a001_000100)  in Twice",
+        "a000_000100  (a000_000100)  in Twice",
+        "StateInfo  Same  in Twice",
+        "hkbModifierList  Modifiers  in Second_SM",
+        "hkbTwistModifier  Twist  in Second_SM",
+        "CustomLookAtTwistModifier  LookAt  in Second_SM",
+        "hkbBehaviorGraph  First"
+      ],
+      "Members": [
+        "variableMode VariableMode 2 VARIABLE_TYPE_INT32",
+        "startStateId Int32 3 VARIABLE_TYPE_INT32",
+        "returnToPreviousStateEventId Int32 3 VARIABLE_TYPE_INT32",
+        "randomTransitionEventId Int32 3 VARIABLE_TYPE_INT32",
+        "transitionToNextHigherStateEventId Int32 3 VARIABLE_TYPE_INT32",
+        "transitionToNextLowerStateEventId Int32 3 VARIABLE_TYPE_INT32",
+        "syncVariableIndex Int32 3 VARIABLE_TYPE_INT32",
+        "wrapAroundStateId Boolean 3 VARIABLE_TYPE_BOOL",
+        "maxSimultaneousTransitions SByte 3 VARIABLE_TYPE_INT32",
+        "startStateMode StartStateMode 3 VARIABLE_TYPE_INT32",
+        "selfTransitionMode StateMachineSelfTransitionMode 4 VARIABLE_TYPE_INT32",
+        "stateId Int32 5 VARIABLE_TYPE_INT32",
+        "probability Single 5 VARIABLE_TYPE_REAL",
+        "enable Boolean 8 VARIABLE_TYPE_BOOL",
+        "duration Single 1 VARIABLE_TYPE_REAL",
+        "toGeneratorStartTimeFraction Single 1 VARIABLE_TYPE_REAL",
+        "flags FlagBits 4 VARIABLE_TYPE_INT32",
+        "endMode EndMode 1 VARIABLE_TYPE_INT32",
+        "blendCurve BlendCurve 1 VARIABLE_TYPE_INT32",
+        "alignmentBone Int16 1 VARIABLE_TYPE_INT32",
+        "eventMode EventMode 1 VARIABLE_TYPE_INT32",
+        "offsetType OffsetType 1 VARIABLE_TYPE_INT32",
+        "animId Int32 1 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 1 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 1 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 1 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 1 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 1 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 1 VARIABLE_TYPE_INT32",
+        "rideSync RideSync 1 VARIABLE_TYPE_INT32",
+        "userPartitionMask UInt32 3 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "startTime Single 3 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 3 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 3 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 3 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 3 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 3 VARIABLE_TYPE_INT32",
+        "axisOfRotation Vector4 1 VARIABLE_TYPE_VECTOR4",
+        "twistAngle Single 1 VARIABLE_TYPE_REAL",
+        "startBoneIndex Int16 1 VARIABLE_TYPE_INT32",
+        "endBoneIndex Int16 1 VARIABLE_TYPE_INT32",
+        "setAngleMethod SetAngleMethod 2 VARIABLE_TYPE_INT32",
+        "rotationAxisCoordinates RotationAxisCoordinates 1 VARIABLE_TYPE_INT32",
+        "isAdditive Boolean 2 VARIABLE_TYPE_BOOL",
+        "ModifierID Int32 1 VARIABLE_TYPE_INT32",
+        "rotationAxisType MultiRotationAxisType 1 VARIABLE_TYPE_INT32",
+        "SensingDummyPoly Int32 1 VARIABLE_TYPE_INT32",
+        "UpLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "DownLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "RightLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "LeftLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "UpMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "DownMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "RightMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "LeftMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "SensingAngle Int16 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_INT8",
+        "Initial": 0,
+        "Create": true,
+        "Member": "enable",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipNoMember|m_enable|hkbBehaviorGraph  Second",
+        "SkipNoMember|m_enable|hkbStateMachine  Second_SM  in Second_SM",
+        "SkipType|Boolean / VARIABLE_TYPE_REAL|StateInfo  Only  in Second_SM",
+        "SkipNoMember|m_enable|hkbModifierGenerator  Twisted  in Second_SM",
+        "SkipNoMember|m_enable|hkbStateMachine  Twice  in Twice",
+        "SkipNoMember|m_enable|hkbBlendingTransitionEffect    in Twice",
+        "SkipType|Boolean / VARIABLE_TYPE_REAL|StateInfo  Deep  in Twice",
+        "SkipNoMember|m_enable|hkbStateMachine    in ",
+        "SkipType|Boolean / VARIABLE_TYPE_REAL|StateInfo    in Twice",
+        "SkipType|Boolean / VARIABLE_TYPE_REAL|StateInfo  Same  in Twice",
+        "SkipNoMember|m_enable|  [anim -1]  in Twice",
+        "SkipNoMember|m_enable|other  (strange)  in Twice",
+        "SkipNoMember|m_enable|  (a001_000100)  in Twice",
+        "SkipNoMember|m_enable|a000_000100  (a000_000100)  in Twice",
+        "SkipType|Boolean / VARIABLE_TYPE_REAL|StateInfo  Same  in Twice",
+        "SkipType|Boolean / VARIABLE_TYPE_REAL|hkbModifierList  Modifiers  in Second_SM",
+        "SkipType|Boolean / VARIABLE_TYPE_REAL|hkbTwistModifier  Twist  in Second_SM",
+        "SkipType|Boolean / VARIABLE_TYPE_REAL|CustomLookAtTwistModifier  LookAt  in Second_SM",
+        "SkipNoMember|m_enable|hkbBehaviorGraph  First"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "oth",
+        "Animation": "strange",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "other  (strange)  in Twice"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 1 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 1 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 1 VARIABLE_TYPE_REAL",
+        "startTime Single 1 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 1 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 1 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 1 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 1 VARIABLE_TYPE_INT32",
+        "flags SByte 1 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_POINTER",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipNoMember|m_nothing|other  (strange)  in Twice"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "",
+        "Animation": "a000*",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "  [anim -1]  in Twice",
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Members": [
+        "offsetType OffsetType 1 VARIABLE_TYPE_INT32",
+        "animId Int32 1 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 1 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 1 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 1 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 1 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 1 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 1 VARIABLE_TYPE_INT32",
+        "rideSync RideSync 1 VARIABLE_TYPE_INT32",
+        "userPartitionMask UInt32 1 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 1 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 1 VARIABLE_TYPE_REAL",
+        "startTime Single 1 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 1 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 1 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 1 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 1 VARIABLE_TYPE_INT32",
+        "flags SByte 1 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "enableScript",
+        "Replace": false
+      },
+      "Rows": [
+        "Bind||  [anim -1]  in Twice",
+        "SkipNoMember|m_enableScript|a000_000100  (a000_000100)  in Twice"
+      ],
+      "Changes": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "x",
+        "Animation": "",
+        "Machine": "wice",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "MoveType",
+        "Ty": "VARIABLE_TYPE_VECTOR4",
+        "Initial": 1.5,
+        "Create": false,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "other  (strange)  in Twice",
+        "  (a001_000100)  in Twice",
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 3 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "startTime Single 3 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 3 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 3 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 3 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 3 VARIABLE_TYPE_INT32",
+        "flags SByte 3 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 3 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "userPartitionMask",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|other  (strange)  in Twice",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|  (a001_000100)  in Twice",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_000100  (a000_000100)  in Twice"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "ge, a02?_*;A000_003000",
+        "Machine": "i",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " animationName",
+            "Comparison": "NotEquals",
+            "Value": "strange"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "IsAttacking",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "00, a02?_*;A000_003000",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_userData",
+            "Comparison": "Less",
+            "Value": "1e2"
+          },
+          {
+            "Field": "m_mode",
+            "Comparison": "Contains",
+            "Value": "PL"
+          }
+        ]
+      },
+      "Matches": [
+        "  (a001_000100)  in Twice",
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 2 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 2 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 2 VARIABLE_TYPE_REAL",
+        "startTime Single 2 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 2 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 2 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 2 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 2 VARIABLE_TYPE_INT32",
+        "flags SByte 2 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 2 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "MoveType",
+        "Ty": "VARIABLE_TYPE_VECTOR3",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "cropEndAmountLocalTime",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipType|Single / VARIABLE_TYPE_INT32|  (a001_000100)  in Twice",
+        "SkipType|Single / VARIABLE_TYPE_INT32|a000_000100  (a000_000100)  in Twice"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "a000_000100",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 1 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 1 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 1 VARIABLE_TYPE_REAL",
+        "startTime Single 1 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 1 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 1 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 1 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 1 VARIABLE_TYPE_INT32",
+        "flags SByte 1 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "MoveType",
+        "Ty": "VARIABLE_TYPE_INT16",
+        "Initial": 1.5,
+        "Create": false,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [
+        "SkipNoMember|m_nothing|a000_000100  (a000_000100)  in Twice"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "d_",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "userData",
+            "Comparison": "Equals",
+            "Value": "0"
+          },
+          {
+            "Field": "enable",
+            "Comparison": "Less",
+            "Value": "True"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_REAL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "userData",
+            "Comparison": "Contains",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [
+        "hkbBehaviorGraph  Second",
+        "hkbModifierGenerator  Twisted  in Second_SM",
+        "hkbBlendingTransitionEffect    in Twice",
+        "hkbStateMachine    in ",
+        "  [anim -1]  in Twice",
+        "hkbModifierList  Modifiers  in Second_SM",
+        "hkbTwistModifier  Twist  in Second_SM",
+        "CustomLookAtTwistModifier  LookAt  in Second_SM",
+        "hkbBehaviorGraph  First"
+      ],
+      "Members": [
+        "variableMode VariableMode 2 VARIABLE_TYPE_INT32",
+        "duration Single 1 VARIABLE_TYPE_REAL",
+        "toGeneratorStartTimeFraction Single 1 VARIABLE_TYPE_REAL",
+        "flags FlagBits 1 VARIABLE_TYPE_INT32",
+        "endMode EndMode 1 VARIABLE_TYPE_INT32",
+        "blendCurve BlendCurve 1 VARIABLE_TYPE_INT32",
+        "alignmentBone Int16 1 VARIABLE_TYPE_INT32",
+        "selfTransitionMode SelfTransitionMode 2 VARIABLE_TYPE_INT32",
+        "eventMode EventMode 1 VARIABLE_TYPE_INT32",
+        "startStateId Int32 1 VARIABLE_TYPE_INT32",
+        "returnToPreviousStateEventId Int32 1 VARIABLE_TYPE_INT32",
+        "randomTransitionEventId Int32 1 VARIABLE_TYPE_INT32",
+        "transitionToNextHigherStateEventId Int32 1 VARIABLE_TYPE_INT32",
+        "transitionToNextLowerStateEventId Int32 1 VARIABLE_TYPE_INT32",
+        "syncVariableIndex Int32 1 VARIABLE_TYPE_INT32",
+        "wrapAroundStateId Boolean 1 VARIABLE_TYPE_BOOL",
+        "maxSimultaneousTransitions SByte 1 VARIABLE_TYPE_INT32",
+        "startStateMode StartStateMode 1 VARIABLE_TYPE_INT32",
+        "offsetType OffsetType 1 VARIABLE_TYPE_INT32",
+        "animId Int32 1 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 1 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 1 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 1 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 1 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 1 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 1 VARIABLE_TYPE_INT32",
+        "rideSync RideSync 1 VARIABLE_TYPE_INT32",
+        "enable Boolean 3 VARIABLE_TYPE_BOOL",
+        "axisOfRotation Vector4 1 VARIABLE_TYPE_VECTOR4",
+        "twistAngle Single 1 VARIABLE_TYPE_REAL",
+        "startBoneIndex Int16 1 VARIABLE_TYPE_INT32",
+        "endBoneIndex Int16 1 VARIABLE_TYPE_INT32",
+        "setAngleMethod SetAngleMethod 2 VARIABLE_TYPE_INT32",
+        "rotationAxisCoordinates RotationAxisCoordinates 1 VARIABLE_TYPE_INT32",
+        "isAdditive Boolean 2 VARIABLE_TYPE_BOOL",
+        "ModifierID Int32 1 VARIABLE_TYPE_INT32",
+        "rotationAxisType MultiRotationAxisType 1 VARIABLE_TYPE_INT32",
+        "SensingDummyPoly Int32 1 VARIABLE_TYPE_INT32",
+        "UpLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "DownLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "RightLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "LeftLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "UpMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "DownMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "RightMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "LeftMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "SensingAngle Int16 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "MoveType",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "enable",
+        "Replace": true
+      },
+      "Rows": [
+        "SkipNoMember|m_enable|hkbBehaviorGraph  Second",
+        "SkipNoMember|m_enable|hkbModifierGenerator  Twisted  in Second_SM",
+        "SkipNoMember|m_enable|hkbBlendingTransitionEffect    in Twice",
+        "SkipNoMember|m_enable|hkbStateMachine    in ",
+        "SkipNoMember|m_enable|  [anim -1]  in Twice",
+        "Bind||hkbModifierList  Modifiers  in Second_SM",
+        "Bind||hkbTwistModifier  Twist  in Second_SM",
+        "Replace|#6|CustomLookAtTwistModifier  LookAt  in Second_SM",
+        "SkipNoMember|m_enable|hkbBehaviorGraph  First"
+      ],
+      "Changes": 3
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "am",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "StateInfo  Same  in Twice",
+        "StateInfo  Same  in Twice"
+      ],
+      "Members": [
+        "stateId Int32 2 VARIABLE_TYPE_INT32",
+        "probability Single 2 VARIABLE_TYPE_REAL",
+        "enable Boolean 2 VARIABLE_TYPE_BOOL"
+      ],
+      "Settings": {
+        "Variable": " MoveType",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "enable",
+        "Replace": true
+      },
+      "Rows": [
+        "Bind||StateInfo  Same  in Twice",
+        "Bind||StateInfo  Same  in Twice"
+      ],
+      "Changes": 2
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "0, a02?_*;A000_003000",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "rideSync",
+            "Comparison": "Equals",
+            "Value": "RideSync_Disable"
+          },
+          {
+            "Field": "nothing",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " MoveType",
+        "Ty": "VARIABLE_TYPE_VECTOR3",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "r",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " MoveType",
+        "Ty": "VARIABLE_TYPE_QUATERNION",
+        "Initial": 1.5,
+        "Create": false,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "  [anim -1]  in Twice"
+      ],
+      "Members": [
+        "offsetType OffsetType 1 VARIABLE_TYPE_INT32",
+        "animId Int32 1 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 1 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 1 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 1 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 1 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 1 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 1 VARIABLE_TYPE_INT32",
+        "rideSync RideSync 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "New one",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "animId",
+        "Replace": true
+      },
+      "Rows": [
+        "Bind||  [anim -1]  in Twice"
+      ],
+      "Changes": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "  [anim -1]  in Twice"
+      ],
+      "Members": [
+        "offsetType OffsetType 1 VARIABLE_TYPE_INT32",
+        "animId Int32 1 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 1 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 1 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 1 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 1 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 1 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 1 VARIABLE_TYPE_INT32",
+        "rideSync RideSync 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_REAL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "rideSync",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipType|RideSync / VARIABLE_TYPE_REAL|  [anim -1]  in Twice"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " enforcedDuration",
+            "Comparison": "Contains",
+            "Value": "0"
+          },
+          {
+            "Field": "m_userControlledTimeFraction",
+            "Comparison": "Equals",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [
+        "other  (strange)  in Twice",
+        "  (a001_000100)  in Twice",
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 3 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "startTime Single 3 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 3 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 3 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 3 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 3 VARIABLE_TYPE_INT32",
+        "flags SByte 3 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 3 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " MoveType",
+        "Ty": "VARIABLE_TYPE_INT8",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipNoMember|m_nothing|other  (strange)  in Twice",
+        "SkipNoMember|m_nothing|  (a001_000100)  in Twice",
+        "SkipNoMember|m_nothing|a000_000100  (a000_000100)  in Twice"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "i",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "  [anim -1]  in Twice"
+      ],
+      "Members": [
+        "offsetType OffsetType 1 VARIABLE_TYPE_INT32",
+        "animId Int32 1 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 1 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 1 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 1 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 1 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 1 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 1 VARIABLE_TYPE_INT32",
+        "rideSync RideSync 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "enableTae",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipType|Boolean / VARIABLE_TYPE_REAL|  [anim -1]  in Twice"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "",
+        "Animation": "0*, a02?_*;A000_003000",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_POINTER",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " enableTae",
+            "Comparison": "Equals",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [
+        "  [anim -1]  in Twice"
+      ],
+      "Members": [
+        "offsetType OffsetType 1 VARIABLE_TYPE_INT32",
+        "animId Int32 1 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 1 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 1 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 1 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 1 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 1 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 1 VARIABLE_TYPE_INT32",
+        "rideSync RideSync 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "animId",
+        "Replace": true
+      },
+      "Rows": [
+        "Bind||  [anim -1]  in Twice"
+      ],
+      "Changes": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_offsetType",
+            "Comparison": "Equals",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [
+        "  [anim -1]  in Twice"
+      ],
+      "Members": [
+        "offsetType OffsetType 1 VARIABLE_TYPE_INT32",
+        "animId Int32 1 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 1 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 1 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 1 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 1 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 1 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 1 VARIABLE_TYPE_INT32",
+        "rideSync RideSync 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " MoveType",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "enableTae",
+        "Replace": false
+      },
+      "Rows": [
+        "Bind||  [anim -1]  in Twice"
+      ],
+      "Changes": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "x",
+        "Animation": "",
+        "Machine": "e",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_enableTae",
+            "Comparison": "Greater",
+            "Value": "False"
+          },
+          {
+            "Field": "m_name",
+            "Comparison": "Contains",
+            "Value": "x"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " MoveType",
+        "Ty": "VARIABLE_TYPE_INT8",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "rator",
+        "Name": "",
+        "Animation": "a000*",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " mode",
+            "Comparison": "Contains",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_INT8",
+        "Initial": 0,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "e",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_animId",
+            "Comparison": "Contains",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [
+        "  [anim -1]  in Twice"
+      ],
+      "Members": [
+        "offsetType OffsetType 1 VARIABLE_TYPE_INT32",
+        "animId Int32 1 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 1 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 1 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 1 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 1 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 1 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 1 VARIABLE_TYPE_INT32",
+        "rideSync RideSync 1 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "MoveType",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "enableScript",
+        "Replace": true
+      },
+      "Rows": [
+        "Bind||  [anim -1]  in Twice"
+      ],
+      "Changes": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "x",
+        "Animation": "strange",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "nothing",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " MoveType",
+        "Ty": "VARIABLE_TYPE_REAL",
+        "Initial": 0,
+        "Create": false,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "wice",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "other  (strange)  in Twice",
+        "  (a001_000100)  in Twice",
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 3 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "startTime Single 3 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 3 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 3 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 3 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 3 VARIABLE_TYPE_INT32",
+        "flags SByte 3 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 3 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_REAL",
+        "Initial": 0,
+        "Create": false,
+        "Member": "startTime",
+        "Replace": true
+      },
+      "Rows": [
+        "Bind||other  (strange)  in Twice",
+        "Bind||  (a001_000100)  in Twice",
+        "Bind||a000_000100  (a000_000100)  in Twice"
+      ],
+      "Changes": 3
+    }
+  ],
+  "MassEdit": [
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Generators",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "ice",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": "userPartitionMask",
+            "Comparison": "Less",
+            "Value": "0"
+          },
+          {
+            "Field": " animationInternalId",
+            "Comparison": "NotEquals",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Subtract",
+          "Value": "2",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "Subtract",
+          "Value": " 7 ",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "All",
+        "Class": "",
+        "Name": "x",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": "m_name",
+            "Comparison": "Contains",
+            "Value": "a"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Add",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "hkbStateMach",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_transitionToNextLowerStateEventId",
+            "Comparison": "Less",
+            "Value": ""
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "AtMost",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "  [anim -1]  in Twice"
+      ],
+      "Fields": [
+        "offsetType OffsetType Enum 1",
+        "animId Int32 Number 1",
+        "animeEndEventType AnimeEndEventType Enum 1",
+        "enableScript Boolean Bool 1",
+        "enableTae Boolean Bool 1",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 1",
+        "checkAnimEndSlotNo Int32 Number 1",
+        "replanningAI ReplanningAI Enum 1",
+        "rideSync RideSync Enum 1",
+        "name String Text 1"
+      ],
+      "Steps": [
+        {
+          "Field": "rideSync",
+          "Operator": "Set",
+          "Value": "",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "'' isn't an option of RideSync (1)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "hkbstatemachine",
+        "Name": "",
+        "Animation": "*a0**",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": " transitionToNextLowerStateEventId",
+            "Comparison": "Equals",
+            "Value": "-1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "AtMost",
+          "Value": "0.5",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "tateMach",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkbStateMachine  Second_SM  in Second_SM",
+        "hkbStateMachine  Twice  in Twice",
+        "hkbStateMachine    in "
+      ],
+      "Fields": [
+        "name String Text 3",
+        "startStateId Int32 Number 3",
+        "returnToPreviousStateEventId Int32 Number 3",
+        "randomTransitionEventId Int32 Number 3",
+        "transitionToNextHigherStateEventId Int32 Number 3",
+        "transitionToNextLowerStateEventId Int32 Number 3",
+        "syncVariableIndex Int32 Number 3",
+        "wrapAroundStateId Boolean Bool 3",
+        "maxSimultaneousTransitions SByte Number 3",
+        "startStateMode StartStateMode Enum 3",
+        "selfTransitionMode StateMachineSelfTransitionMode Enum 3"
+      ],
+      "Steps": [
+        {
+          "Field": "transitionToNextLowerStateEventId",
+          "Operator": "AtLeast",
+          "Value": "",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "'' isn't a number (3)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_wrapAroundStateId",
+            "Comparison": "NotEquals",
+            "Value": "abc"
+          },
+          {
+            "Field": "returnToPreviousStateEventId",
+            "Comparison": "Contains",
+            "Value": "4"
+          }
+        ]
+      },
+      "Matches": [
+        "hkbStateMachine  Second_SM  in Second_SM",
+        "hkbStateMachine  Twice  in Twice"
+      ],
+      "Fields": [
+        "name String Text 2",
+        "startStateId Int32 Number 2",
+        "returnToPreviousStateEventId Int32 Number 2",
+        "randomTransitionEventId Int32 Number 2",
+        "transitionToNextHigherStateEventId Int32 Number 2",
+        "transitionToNextLowerStateEventId Int32 Number 2",
+        "syncVariableIndex Int32 Number 2",
+        "wrapAroundStateId Boolean Bool 2",
+        "maxSimultaneousTransitions SByte Number 2",
+        "startStateMode StartStateMode Enum 2",
+        "selfTransitionMode StateMachineSelfTransitionMode Enum 2"
+      ],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Add",
+          "Value": "",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "Has no field m_nothing (2)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "_00010, a02?_*;A000_003000",
+        "Machine": "wice",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Set",
+          "Value": "0.5",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "AtLeast",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Modifiers",
+        "Class": "",
+        "Name": "ookA",
+        "Animation": "",
+        "Machine": "M",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_rotationAxisType",
+            "Comparison": "Greater",
+            "Value": "AxisXY"
+          },
+          {
+            "Field": "DownMinimumAngle",
+            "Comparison": "Contains",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Set",
+          "Value": "0.5",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Modifiers",
+        "Class": "",
+        "Name": "Modifiers",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": "userData",
+            "Comparison": "Contains",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [
+        "hkbModifierList  Modifiers  in Second_SM"
+      ],
+      "Fields": [
+        "enable Boolean Bool 1",
+        "name String Text 1"
+      ],
+      "Steps": [
+        {
+          "Field": "name",
+          "Operator": "Suffix",
+          "Value": "a",
+          "Value2": ""
+        },
+        {
+          "Field": "enable",
+          "Operator": "Toggle",
+          "Value": "x",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "hkbModifierList  Modifiers  in Second_SM|m_name|Modifiers|Modifiersa|False",
+        "hkbModifierList  Modifiers  in Second_SM|m_enable|True|False|False"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Modifiers",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": " endBoneIndex",
+            "Comparison": "Equals",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [
+        "hkbTwistModifier  Twist  in Second_SM"
+      ],
+      "Fields": [
+        "enable Boolean Bool 1",
+        "name String Text 1",
+        "axisOfRotation Vector4 Vector 1",
+        "twistAngle Single Number 1",
+        "startBoneIndex Int16 Number 1",
+        "endBoneIndex Int16 Number 1",
+        "setAngleMethod SetAngleMethod Enum 1",
+        "rotationAxisCoordinates RotationAxisCoordinates Enum 1",
+        "isAdditive Boolean Bool 1"
+      ],
+      "Steps": [
+        {
+          "Field": "startBoneIndex",
+          "Operator": "DivideBy",
+          "Value": "abc",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "'abc' isn't a number (1)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "S",
+        "Name": "",
+        "Animation": "a000*",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [
+        "  [anim -1]  in Twice"
+      ],
+      "Fields": [
+        "offsetType OffsetType Enum 1",
+        "animId Int32 Number 1",
+        "animeEndEventType AnimeEndEventType Enum 1",
+        "enableScript Boolean Bool 1",
+        "enableTae Boolean Bool 1",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 1",
+        "checkAnimEndSlotNo Int32 Number 1",
+        "replanningAI ReplanningAI Enum 1",
+        "rideSync RideSync Enum 1",
+        "name String Text 1"
+      ],
+      "Steps": [
+        {
+          "Field": "offsetType",
+          "Operator": "Set",
+          "Value": "AnimIdOffset",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "  [anim -1]  in Twice|m_offsetType|OffsetNone (0)|AnimIdOffset (15)|False"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "All",
+        "Class": "",
+        "Name": "x",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Set",
+          "Value": "abc",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " maxSimultaneousTransitions",
+            "Comparison": "Equals",
+            "Value": ""
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Subtract",
+          "Value": "2",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "Set",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "All",
+        "Class": "Bag",
+        "Name": "x",
+        "Animation": "a0*",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "AtMost",
+          "Value": " 7 ",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Modifiers",
+        "Class": "",
+        "Name": "",
+        "Animation": "a, a02?_*;A000_003000",
+        "Machine": "nd",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "AtLeast",
+          "Value": "-3",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "other  (strange)  in Twice",
+        "  (a001_000100)  in Twice",
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Fields": [
+        "animationName String Text 3",
+        "userPartitionMask UInt32 Number 3",
+        "cropStartAmountLocalTime Single Number 3",
+        "cropEndAmountLocalTime Single Number 3",
+        "startTime Single Number 3",
+        "playbackSpeed Single Number 3",
+        "enforcedDuration Single Number 3",
+        "userControlledTimeFraction Single Number 3",
+        "mode PlaybackMode Enum 3",
+        "flags SByte Number 3",
+        "animationInternalId Int16 Number 3",
+        "name String Text 3"
+      ],
+      "Steps": [
+        {
+          "Field": "flags",
+          "Operator": "AtMost",
+          "Value": "0.5",
+          "Value2": ""
+        },
+        {
+          "Field": "startTime",
+          "Operator": "AtLeast",
+          "Value": "-3",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 3,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": " changeTypeOfSelectedIndexAfterActivate",
+            "Comparison": "NotEquals",
+            "Value": "NONE"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "DivideBy",
+          "Value": "100000",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "All",
+        "Class": "",
+        "Name": "",
+        "Animation": "a?*",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "  [anim -1]  in Twice",
+        "  (a001_000100)  in Twice",
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Fields": [
+        "offsetType OffsetType Enum 1",
+        "animId Int32 Number 1",
+        "animeEndEventType AnimeEndEventType Enum 1",
+        "enableScript Boolean Bool 1",
+        "enableTae Boolean Bool 1",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 1",
+        "checkAnimEndSlotNo Int32 Number 1",
+        "replanningAI ReplanningAI Enum 1",
+        "rideSync RideSync Enum 1",
+        "name String Text 3",
+        "animationName String Text 2",
+        "userPartitionMask UInt32 Number 2",
+        "cropStartAmountLocalTime Single Number 2",
+        "cropEndAmountLocalTime Single Number 2",
+        "startTime Single Number 2",
+        "playbackSpeed Single Number 2",
+        "enforcedDuration Single Number 2",
+        "userControlledTimeFraction Single Number 2",
+        "mode PlaybackMode Enum 2",
+        "flags SByte Number 2",
+        "animationInternalId Int16 Number 2"
+      ],
+      "Steps": [
+        {
+          "Field": "cropStartAmountLocalTime",
+          "Operator": "MultiplyBy",
+          "Value": "0.5",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "AtMost",
+          "Value": "abc",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "Has no field m_cropStartAmountLocalTime (1)",
+        "Has no field m_nothing (2)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "*000_0*",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_cropEndAmountLocalTime",
+            "Comparison": "Greater",
+            "Value": "-0.5"
+          },
+          {
+            "Field": " m_flags",
+            "Comparison": "Equals",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Fields": [
+        "animationName String Text 1",
+        "userPartitionMask UInt32 Number 1",
+        "cropStartAmountLocalTime Single Number 1",
+        "cropEndAmountLocalTime Single Number 1",
+        "startTime Single Number 1",
+        "playbackSpeed Single Number 1",
+        "enforcedDuration Single Number 1",
+        "userControlledTimeFraction Single Number 1",
+        "mode PlaybackMode Enum 1",
+        "flags SByte Number 1",
+        "animationInternalId Int16 Number 1",
+        "name String Text 1"
+      ],
+      "Steps": [
+        {
+          "Field": "startTime",
+          "Operator": "AtLeast",
+          "Value": "0.5",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "a000_000100  (a000_000100)  in Twice|m_startTime|0|0.5|False"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "All",
+        "Class": "",
+        "Name": "x",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_name",
+            "Comparison": "Contains",
+            "Value": "a"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Subtract",
+          "Value": "1",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "ce",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "other  (strange)  in Twice",
+        "  (a001_000100)  in Twice",
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Fields": [
+        "animationName String Text 3",
+        "userPartitionMask UInt32 Number 3",
+        "cropStartAmountLocalTime Single Number 3",
+        "cropEndAmountLocalTime Single Number 3",
+        "startTime Single Number 3",
+        "playbackSpeed Single Number 3",
+        "enforcedDuration Single Number 3",
+        "userControlledTimeFraction Single Number 3",
+        "mode PlaybackMode Enum 3",
+        "flags SByte Number 3",
+        "animationInternalId Int16 Number 3",
+        "name String Text 3"
+      ],
+      "Steps": [
+        {
+          "Field": "flags",
+          "Operator": "Set",
+          "Value": "",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "'' isn't a number (3)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Generators",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkbBehaviorGraph  Second",
+        "hkbStateMachine  Second_SM  in Second_SM",
+        "hkbModifierGenerator  Twisted  in Second_SM",
+        "hkbStateMachine  Twice  in Twice",
+        "hkbBlendingTransitionEffect    in Twice",
+        "hkbStateMachine    in ",
+        "  [anim -1]  in Twice",
+        "other  (strange)  in Twice",
+        "  (a001_000100)  in Twice",
+        "a000_000100  (a000_000100)  in Twice",
+        "hkbBehaviorGraph  First"
+      ],
+      "Fields": [
+        "variableMode VariableMode Enum 2",
+        "name String Text 11",
+        "startStateId Int32 Number 3",
+        "returnToPreviousStateEventId Int32 Number 3",
+        "randomTransitionEventId Int32 Number 3",
+        "transitionToNextHigherStateEventId Int32 Number 3",
+        "transitionToNextLowerStateEventId Int32 Number 3",
+        "syncVariableIndex Int32 Number 3",
+        "wrapAroundStateId Boolean Bool 3",
+        "maxSimultaneousTransitions SByte Number 3",
+        "startStateMode StartStateMode Enum 3",
+        "selfTransitionMode StateMachineSelfTransitionMode Enum 4",
+        "duration Single Number 1",
+        "toGeneratorStartTimeFraction Single Number 1",
+        "flags FlagBits Enum 4",
+        "endMode EndMode Enum 1",
+        "blendCurve BlendCurve Enum 1",
+        "alignmentBone Int16 Number 1",
+        "eventMode EventMode Enum 1",
+        "offsetType OffsetType Enum 1",
+        "animId Int32 Number 1",
+        "animeEndEventType AnimeEndEventType Enum 1",
+        "enableScript Boolean Bool 1",
+        "enableTae Boolean Bool 1",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 1",
+        "checkAnimEndSlotNo Int32 Number 1",
+        "replanningAI ReplanningAI Enum 1",
+        "rideSync RideSync Enum 1",
+        "animationName String Text 3",
+        "userPartitionMask UInt32 Number 3",
+        "cropStartAmountLocalTime Single Number 3",
+        "cropEndAmountLocalTime Single Number 3",
+        "startTime Single Number 3",
+        "playbackSpeed Single Number 3",
+        "enforcedDuration Single Number 3",
+        "userControlledTimeFraction Single Number 3",
+        "mode PlaybackMode Enum 3",
+        "animationInternalId Int16 Number 3"
+      ],
+      "Steps": [
+        {
+          "Field": "blendCurve",
+          "Operator": "Set",
+          "Value": "",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "Add",
+          "Value": " 7 ",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "Has no field m_blendCurve (10)",
+        "'' isn't an option of BlendCurve (1)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "All",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "wic",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "expression",
+            "Comparison": "NotEquals",
+            "Value": "IsAttacking == 1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "AtMost",
+          "Value": "1",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "Set",
+          "Value": "1",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "a??1_???1??",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "  (a001_000100)  in Twice"
+      ],
+      "Fields": [
+        "animationName String Text 1",
+        "userPartitionMask UInt32 Number 1",
+        "cropStartAmountLocalTime Single Number 1",
+        "cropEndAmountLocalTime Single Number 1",
+        "startTime Single Number 1",
+        "playbackSpeed Single Number 1",
+        "enforcedDuration Single Number 1",
+        "userControlledTimeFraction Single Number 1",
+        "mode PlaybackMode Enum 1",
+        "flags SByte Number 1",
+        "animationInternalId Int16 Number 1",
+        "name String Text 1"
+      ],
+      "Steps": [
+        {
+          "Field": "userControlledTimeFraction",
+          "Operator": "AtLeast",
+          "Value": "0",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 1,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Generators",
+        "Class": "",
+        "Name": "r",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " variableMode",
+            "Comparison": "Contains",
+            "Value": "_WHEN_INACTIVE"
+          },
+          {
+            "Field": "name",
+            "Comparison": "Greater",
+            "Value": "First"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Subtract",
+          "Value": "abc",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "r",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "userControlledTimeFraction",
+            "Comparison": "NotEquals",
+            "Value": "0"
+          },
+          {
+            "Field": " playbackSpeed",
+            "Comparison": "Less",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Subtract",
+          "Value": "-3",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Modifiers",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "nd",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_setAngleMethod",
+            "Comparison": "Greater",
+            "Value": "LINEAR"
+          },
+          {
+            "Field": "RightLimitAngle",
+            "Comparison": "Less",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Subtract",
+          "Value": "0.5",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "x",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_checkAnimEndSlotNo",
+            "Comparison": "Greater",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "DivideBy",
+          "Value": " 7 ",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "enerato",
+        "Name": "",
+        "Animation": "_0001, a02?_*;A000_003000",
+        "Machine": "c",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " ",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [
+        "  (a001_000100)  in Twice",
+        "a000_000100  (a000_000100)  in Twice"
+      ],
+      "Fields": [
+        "animationName String Text 2",
+        "userPartitionMask UInt32 Number 2",
+        "cropStartAmountLocalTime Single Number 2",
+        "cropEndAmountLocalTime Single Number 2",
+        "startTime Single Number 2",
+        "playbackSpeed Single Number 2",
+        "enforcedDuration Single Number 2",
+        "userControlledTimeFraction Single Number 2",
+        "mode PlaybackMode Enum 2",
+        "flags SByte Number 2",
+        "animationInternalId Int16 Number 2",
+        "name String Text 2"
+      ],
+      "Steps": [
+        {
+          "Field": "mode",
+          "Operator": "Set",
+          "Value": "MODE_USER_CONTROLLED",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "  (a001_000100)  in Twice|m_mode|MODE_SINGLE_PLAY (0)|MODE_USER_CONTROLLED (2)|False",
+        "a000_000100  (a000_000100)  in Twice|m_mode|MODE_SINGLE_PLAY (0)|MODE_USER_CONTROLLED (2)|False"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 2
+    }
+  ]
+}

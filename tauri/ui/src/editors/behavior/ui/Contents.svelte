@@ -11,7 +11,7 @@
   import Objects from './Objects.svelte'
   import Outline from './Outline.svelte'
   import Register from './Register.svelte'
-  import { useBehavior, useScripts } from './shared.svelte'
+  import { useBehavior, useScripts, useComparison } from './shared.svelte'
 
   const behavior = useBehavior()
   const { api, havok, of, info, options } = behavior
@@ -28,23 +28,7 @@
     { id: 'Paste', context, run: () => actions.byKey('paste') },
   ])
 
-  // The colours are for the file as it is: after an edit it is compared again, once no other comes for half a second
-  let compared: string | undefined
-  let timer: ReturnType<typeof setTimeout> | undefined
-  const wanted = $derived(shown && shown.uncompared !== null ? `${shown.doc}/${shown.uncompared}` : undefined)
-  $effect(() => {
-    if (!wanted || wanted === compared) return
-    const isFirst = compared?.split('/')[0] !== wanted.split('/')[0]
-    clearTimeout(timer)
-    timer = setTimeout(
-      () => {
-        compared = wanted
-        void options.changes.run((more) => api.startTask('behavior/changes/load', of, more))
-      },
-      isFirst ? 0 : 500,
-    )
-    return () => clearTimeout(timer)
-  })
+  useComparison(behavior)
 
   // The Properties window may be closed, which reads them otherwise. Once for each file: a failure isn't tried again and again
   let read: number | undefined

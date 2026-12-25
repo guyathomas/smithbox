@@ -213,8 +213,28 @@ export function actionsOf({ api, of, options, info }: Behavior) {
     ]
   }
 
+  /** Only what a bookmark can lead to has the item. */
+  function forBookmark(loaded: Loaded | undefined): MenuItem[] {
+    if (!loaded || loaded.isBookmarked === null) return []
+    const { object, isBookmarked } = loaded
+    const toggle = async () => {
+      const failure = await options.edits.run((more) =>
+        api.startTask('behavior/bookmark/toggle', { ...of, object }, more),
+      )
+      if (failure) report(failure)
+    }
+    return [
+      '-',
+      item(isBookmarked ? 'HAVOK_Bookmarks_Remove' : 'HAVOK_Bookmarks_Add', () => void toggle(), {
+        tip: t('HAVOK_Bookmarks_Add_TT'),
+      }),
+    ]
+  }
+
   interface Loaded {
     object: number
+    /** Null when it can't be one. */
+    isBookmarked: boolean | null
     count: number
     actions: BehaviorActions
   }
@@ -225,8 +245,11 @@ export function actionsOf({ api, of, options, info }: Behavior) {
     withSelected({ api, of }, async (selected) => {
       const object = first(selected)
       if (object === null) return
-      const actions = await api.call('behavior/actions', { ...of, object })
-      items.splice(0, items.length, ...make({ object, count: selected.picked.length, actions }))
+      const [actions, isBookmarked] = await Promise.all([
+        api.call('behavior/actions', { ...of, object }),
+        api.call('behavior/bookmark', { ...of, object }),
+      ])
+      items.splice(0, items.length, ...make({ object, isBookmarked, count: selected.picked.length, actions }))
     })
     return items
   }
@@ -250,6 +273,7 @@ export function actionsOf({ api, of, options, info }: Behavior) {
               ...(isCopied(kind) ? forCopied(kind, 1) : []),
               ...(loaded && !loaded.actions.isBindable ? [] : forBindings(loaded)),
             ]),
+        ...forBookmark(loaded),
         ...rest,
       ])
     },
@@ -263,6 +287,7 @@ export function actionsOf({ api, of, options, info }: Behavior) {
               ...(kind && isCopied(kind) ? forCopied(kind, loaded?.count ?? 1) : []),
               ...(kind === 'Clip' ? ['-' as const, ...forBindings(loaded)] : []),
             ]),
+        ...forBookmark(loaded),
         ...rest,
       ])
     },
