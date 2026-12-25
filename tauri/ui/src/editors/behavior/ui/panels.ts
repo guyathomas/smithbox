@@ -4,6 +4,41 @@ import { viewsOf } from '../../hkx/ui/views'
 defineViews('behavior', viewsOf('behavior'))
 
 defineTools({
+  'behavior/search': {
+    title: 'HAVOK_SearchTool_Header',
+    category: 'EDITOR_ToolCategory_Search',
+    load: () => import('../tools/Search.svelte'),
+  },
+  'behavior/mass-edit': {
+    title: 'HAVOK_MassEdit_Header',
+    category: 'EDITOR_ToolCategory_Search',
+    load: () => import('../tools/MassEdit.svelte'),
+  },
+  'behavior/changes': {
+    title: 'HAVOK_Changes_Header',
+    category: 'EDITOR_ToolCategory_Browse',
+    load: () => import('../tools/Changes.svelte'),
+  },
+  'behavior/bookmarks': {
+    title: 'HAVOK_Bookmarks_Header',
+    category: 'EDITOR_ToolCategory_Browse',
+    load: () => import('../tools/Bookmarks.svelte'),
+  },
+  'behavior/templates': {
+    title: 'HAVOK_Templates_Header',
+    category: 'EDITOR_ToolCategory_Authoring',
+    load: () => import('../tools/Templates.svelte'),
+  },
+  'behavior/variable-assignment': {
+    title: 'HAVOK_VarAssign_Header',
+    category: 'EDITOR_ToolCategory_Authoring',
+    load: () => import('../tools/VariableAssignment.svelte'),
+  },
+  'behavior/problems': {
+    title: 'HAVOK_ProblemsTool_Header',
+    category: 'EDITOR_ToolCategory_Validation',
+    load: () => import('../tools/Problems.svelte'),
+  },
   'behavior/reload-character': {
     title: 'COMMON_CharacterReloader_Title',
     category: 'EDITOR_ToolCategory_Game_Memory',

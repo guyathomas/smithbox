@@ -12,7 +12,7 @@ mod parts;
 mod paths;
 mod rows;
 mod search;
-mod values;
+pub(crate) mod values;
 
 use std::sync::Arc;
 

@@ -36,7 +36,6 @@ Links: `hkx/select/<category>/<binder>/<file>` and `behavior/select/<binder>/<fi
 
 - The Properties window: havok-properties-ui. The graph, states and events of a behavior: havok-behavior-views-ui. The state machines of
   Armored Core VI, which the Behavior Editor shows instead: havok-bhv-ui. `behavior/register/…`: havok-behavior-actions-ui.
-- The tools of the Behavior Editor but the Character Reloader: havok-behavior-tools.
 
 ## To verify by hand
 

@@ -1,0 +1,9 @@
+{
+  "Entries": [
+    { "Key": "HAVOK_VarAssign_Condition_Comparison", "Text": "Comparison" },
+    { "Key": "HAVOK_VarAssign_Initial_Value", "Text": "Initial Value" },
+    { "Key": "HAVOK_MassEdit_Step_Operator", "Text": "Operation" },
+    { "Key": "HAVOK_Templates_Source", "Text": "Animations From" },
+    { "Key": "HAVOK_Changes_Filter", "Text": "Kind" }
+  ]
+}

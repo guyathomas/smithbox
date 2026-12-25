@@ -21,6 +21,7 @@ sb-fields.workspace = true
 sb-havok.workspace = true
 sb-io.workspace = true
 sb-lua = { path = "../sb-lua" }
+sb-maps.workspace = true
 sb-params.workspace = true
 sb-scripts.workspace = true
 ed-param.workspace = true

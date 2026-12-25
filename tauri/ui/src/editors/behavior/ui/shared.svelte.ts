@@ -35,6 +35,8 @@ class Options {
   modifiers = $state<string | null>(null)
   /** Compares the file with the game's. */
   readonly changes = new Job()
+  /** The file, with its state, that was compared last. */
+  compared: string | undefined
   readonly animations = new Job()
   /** The dialog that is open. */
   form = $state.raw<BehaviorForm | null>(null)
@@ -77,6 +79,29 @@ export function useBehavior() {
   return { api, havok, of, info, options: optionsOf(api.id, view.view) }
 }
 export type Behavior = ReturnType<typeof useBehavior>
+
+/**
+ * Compares the file with the game's, for the colours and the Changes tool: after an edit again, once no other comes for half a
+ * second. Call it while the component is made.
+ */
+export function useComparison({ api, of, info, options }: Behavior) {
+  const shown = $derived(info.value)
+  const wanted = $derived(shown && shown.uncompared !== null ? `${shown.doc}/${shown.uncompared}` : undefined)
+  $effect(() => {
+    if (!wanted || wanted === options.compared) return
+    const isFirst = options.compared?.split('/')[0] !== wanted.split('/')[0]
+    const timer = setTimeout(
+      () => {
+        // Several panels need it
+        if (options.compared === wanted) return
+        options.compared = wanted
+        void options.changes.run((more) => api.startTask('behavior/changes/load', of, more))
+      },
+      isFirst ? 0 : 500,
+    )
+    return () => clearTimeout(timer)
+  })
+}
 
 /** The scripts that go with the behavior, which are read when they weren't yet. Call it while the component is made. */
 export function useScripts({ api, havok, of, options }: Pick<Behavior, 'api' | 'havok' | 'of' | 'options'>) {

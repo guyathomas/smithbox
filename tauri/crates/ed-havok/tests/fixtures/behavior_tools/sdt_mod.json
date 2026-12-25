@@ -1,0 +1,3965 @@
+{
+  "Assign": [
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_nothing",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_INT8",
+        "Initial": 1.5,
+        "Create": false,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": "animationName",
+            "Comparison": "Less",
+            "Value": "-0.5"
+          },
+          {
+            "Field": "m_enforcedDuration",
+            "Comparison": "Less",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "TurnAngle",
+        "Ty": "VARIABLE_TYPE_INT8",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "Shared  [anim 9000]  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM"
+      ],
+      "Members": [
+        "offsetType OffsetType 13 VARIABLE_TYPE_INT32",
+        "animId Int32 13 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 13 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 13 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 13 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 13 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 13 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 13 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " LockOn",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "enableTae",
+        "Replace": false
+      },
+      "Rows": [
+        "Bind||Event60001_CMSG  [anim 60001]  in Event_SM",
+        "Bind||Event60000_CMSG  [anim 60000]  in Event_SM",
+        "SkipBound|IsAttacking|Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Bind||Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "SkipBound|IsAttacking|Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Bind||Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "SkipBound|IsAttacking|Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Bind||Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Bind||Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "SkipBound|IsAttacking|Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "Bind||Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "SkipBound|IsAttacking|Shared  [anim 9000]  in Locomotion_SM",
+        "SkipBound|IsAttacking|Idle_CMSG  [anim 0]  in Locomotion_SM"
+      ],
+      "Changes": 7
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "MSG",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM"
+      ],
+      "Members": [
+        "offsetType OffsetType 12 VARIABLE_TYPE_INT32",
+        "animId Int32 12 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 12 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 12 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 12 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 12 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 12 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 12 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "MoveType",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 0,
+        "Create": true,
+        "Member": "animId",
+        "Replace": false
+      },
+      "Rows": [
+        "Bind||Event60001_CMSG  [anim 60001]  in Event_SM",
+        "Bind||Event60000_CMSG  [anim 60000]  in Event_SM",
+        "SkipBound|IsHuman|Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Bind||Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "SkipBound|IsHuman|Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Bind||Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "SkipBound|IsHuman|Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Bind||Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Bind||Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "SkipBound|IsHuman|Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "Bind||Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "SkipBound|IsHuman|Idle_CMSG  [anim 0]  in Locomotion_SM"
+      ],
+      "Changes": 7
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": " name",
+            "Comparison": "NotEquals",
+            "Value": "Turn"
+          }
+        ]
+      },
+      "Matches": [
+        "hkbBehaviorGraph  Behavior",
+        "hkbStateMachine  Root_SM  in Root_SM",
+        "hkbBlendingTransitionEffect  TaeBlend  in Root_SM",
+        "StateInfo  Event  in Root_SM",
+        "hkbScriptGenerator  Event_Script  in Root_SM",
+        "hkbStateMachine  Event_SM  in Event_SM",
+        "hkbManualSelectorTransitionEffect  Choice  in Event_SM",
+        "StateInfo  Reference  in Event_SM",
+        "hkbBehaviorReferenceGenerator  Weapon  in Event_SM",
+        "StateInfo  Event60001  in Event_SM",
+        "hkbManualSelectorGenerator  Pick  in Event_SM",
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "StateInfo  Event60000  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "StateInfo  Attack  in Root_SM",
+        "hkbStateMachine  Attack_SM  in Attack_SM",
+        "StateInfo  Attack3050  in Attack_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "StateInfo  Attack3007  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "StateInfo  Attack3006  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "StateInfo  Attack3005  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "StateInfo  Attack3003  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "StateInfo  Attack3002  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "StateInfo  Attack3001_New  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "StateInfo  Attack3000  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "StateInfo  Locomotion  in Root_SM",
+        "hkbStateMachine  Locomotion_SM  in Locomotion_SM",
+        "hkbModifierGenerator  Turn_Modifier  in Locomotion_SM",
+        "hkbLayerGenerator  Turn_Layer  in Locomotion_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "Shared  [anim 9000]  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "hkbModifierList  Modifiers  in Locomotion_SM",
+        "hkbTwistModifier  Twist  in Locomotion_SM",
+        "CustomLookAtTwistModifier  LookAt  in Locomotion_SM",
+        "StateInfo  Move  in Locomotion_SM",
+        "hkbBlenderGenerator  Move_Blend  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "StateInfo  Idle  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Members": [
+        "variableMode VariableMode 1 VARIABLE_TYPE_INT32",
+        "startStateId Int32 4 VARIABLE_TYPE_INT32",
+        "returnToPreviousStateEventId Int32 4 VARIABLE_TYPE_INT32",
+        "randomTransitionEventId Int32 4 VARIABLE_TYPE_INT32",
+        "transitionToNextHigherStateEventId Int32 4 VARIABLE_TYPE_INT32",
+        "transitionToNextLowerStateEventId Int32 4 VARIABLE_TYPE_INT32",
+        "syncVariableIndex Int32 4 VARIABLE_TYPE_INT32",
+        "wrapAroundStateId Boolean 4 VARIABLE_TYPE_BOOL",
+        "maxSimultaneousTransitions SByte 4 VARIABLE_TYPE_INT32",
+        "startStateMode StartStateMode 4 VARIABLE_TYPE_INT32",
+        "selfTransitionMode StateMachineSelfTransitionMode 6 VARIABLE_TYPE_INT32",
+        "duration Single 1 VARIABLE_TYPE_REAL",
+        "toGeneratorStartTimeFraction Single 1 VARIABLE_TYPE_REAL",
+        "flags FlagBits 31 VARIABLE_TYPE_INT32",
+        "endMode EndMode 1 VARIABLE_TYPE_INT32",
+        "blendCurve BlendCurve 1 VARIABLE_TYPE_INT32",
+        "alignmentBone Int16 1 VARIABLE_TYPE_INT32",
+        "eventMode EventMode 2 VARIABLE_TYPE_INT32",
+        "stateId Int32 16 VARIABLE_TYPE_INT32",
+        "probability Single 16 VARIABLE_TYPE_REAL",
+        "enable Boolean 19 VARIABLE_TYPE_BOOL",
+        "selectedIndex Byte 1 VARIABLE_TYPE_INT32",
+        "selectedGeneratorIndex Int16 1 VARIABLE_TYPE_INT32",
+        "selectedIndexCanChangeAfterActivate Boolean 1 VARIABLE_TYPE_BOOL",
+        "endOfClipEventId Int32 1 VARIABLE_TYPE_INT32",
+        "offsetType OffsetType 13 VARIABLE_TYPE_INT32",
+        "animId Int32 13 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 13 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 13 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 13 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 13 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 13 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 13 VARIABLE_TYPE_INT32",
+        "userPartitionMask UInt32 28 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "startTime Single 28 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 28 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 28 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 28 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 28 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 28 VARIABLE_TYPE_INT32",
+        "indexOfSyncMasterChild Int16 2 VARIABLE_TYPE_INT32",
+        "axisOfRotation Vector4 1 VARIABLE_TYPE_VECTOR4",
+        "twistAngle Single 1 VARIABLE_TYPE_REAL",
+        "startBoneIndex Int16 1 VARIABLE_TYPE_INT32",
+        "endBoneIndex Int16 1 VARIABLE_TYPE_INT32",
+        "setAngleMethod SetAngleMethod 2 VARIABLE_TYPE_INT32",
+        "rotationAxisCoordinates RotationAxisCoordinates 1 VARIABLE_TYPE_INT32",
+        "isAdditive Boolean 2 VARIABLE_TYPE_BOOL",
+        "ModifierID Int32 1 VARIABLE_TYPE_INT32",
+        "rotationAxisType MultiRotationAxisType 1 VARIABLE_TYPE_INT32",
+        "SensingDummyPoly Int32 1 VARIABLE_TYPE_INT32",
+        "UpLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "DownLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "RightLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "LeftLimitAngle Single 1 VARIABLE_TYPE_REAL",
+        "UpMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "DownMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "RightMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "LeftMinimumAngle Single 1 VARIABLE_TYPE_REAL",
+        "SensingAngle Int16 1 VARIABLE_TYPE_INT32",
+        "referencePoseWeightThreshold Single 1 VARIABLE_TYPE_REAL",
+        "blendParameter Single 1 VARIABLE_TYPE_REAL",
+        "minCyclicBlendParameter Single 1 VARIABLE_TYPE_REAL",
+        "maxCyclicBlendParameter Single 1 VARIABLE_TYPE_REAL",
+        "subtractLastChild Boolean 1 VARIABLE_TYPE_BOOL"
+      ],
+      "Settings": {
+        "Variable": " SubState",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 0,
+        "Create": true,
+        "Member": "transitionToNextHigherStateEventId",
+        "Replace": true
+      },
+      "Rows": [
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbBehaviorGraph  Behavior",
+        "Bind||hkbStateMachine  Root_SM  in Root_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbBlendingTransitionEffect  TaeBlend  in Root_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Event  in Root_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbScriptGenerator  Event_Script  in Root_SM",
+        "Bind||hkbStateMachine  Event_SM  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbManualSelectorTransitionEffect  Choice  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Reference  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbBehaviorReferenceGenerator  Weapon  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Event60001  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbManualSelectorGenerator  Pick  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Event60001_CMSG  [anim 60001]  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_060001_Clip  (a000_060001)  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_060010  (a000_060010)  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Event60000  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Event60000_CMSG  [anim 60000]  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_060000  (a000_060000)  in Event_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Attack  in Root_SM",
+        "Bind||hkbStateMachine  Attack_SM  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Attack3050  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a020_003050  (a020_003050)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_003050  (a000_003050)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Attack3007  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Attack3006  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a021_003006  (a021_003006)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a020_003006  (a020_003006)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_003006  (a000_003006)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Attack3005  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Attack3003  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Attack3002  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_003002  (a000_003002)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Attack3001_New  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Attack3000  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a021_003000  (a021_003000)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a020_003000  (a020_003000)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_003000  (a000_003000)  in Attack_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Locomotion  in Root_SM",
+        "Bind||hkbStateMachine  Locomotion_SM  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbModifierGenerator  Turn_Modifier  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbLayerGenerator  Turn_Layer  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_002100  (a000_002100)  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Shared  [anim 9000]  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a020_009000  (a020_009000)  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_009000  (a000_009000)  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbModifierList  Modifiers  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbTwistModifier  Twist  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|CustomLookAtTwistModifier  LookAt  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Move  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|hkbBlenderGenerator  Move_Blend  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_002010  (a000_002010)  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_002000  (a000_002000)  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|StateInfo  Idle  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|Idle_CMSG  [anim 0]  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a000_000000  (a000_000000)  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a020_000000  (a020_000000)  in Locomotion_SM",
+        "SkipNoMember|m_transitionToNextHigherStateEventId|a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Changes": 4
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "a",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "MoveType",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 0,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "05",
+        "Animation": "",
+        "Machine": "k_S",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "StateInfo  Attack3050  in Attack_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "StateInfo  Attack3005  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM"
+      ],
+      "Members": [
+        "stateId Int32 2 VARIABLE_TYPE_INT32",
+        "probability Single 2 VARIABLE_TYPE_REAL",
+        "enable Boolean 2 VARIABLE_TYPE_BOOL",
+        "offsetType OffsetType 2 VARIABLE_TYPE_INT32",
+        "animId Int32 2 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 2 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 2 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 2 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 2 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 2 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 2 VARIABLE_TYPE_INT32",
+        "userPartitionMask UInt32 3 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "startTime Single 3 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 3 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 3 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 3 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 3 VARIABLE_TYPE_INT32",
+        "flags SByte 3 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 3 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " MoveType",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "animId",
+        "Replace": true
+      },
+      "Rows": [
+        "SkipNoMember|m_animId|StateInfo  Attack3050  in Attack_SM",
+        "Replace|IsHuman|Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "SkipNoMember|m_animId|a020_003050  (a020_003050)  in Attack_SM",
+        "SkipNoMember|m_animId|a000_003050  (a000_003050)  in Attack_SM",
+        "SkipNoMember|m_animId|StateInfo  Attack3005  in Attack_SM",
+        "Bind||Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "SkipNoMember|m_animId|a000_003005_Clip  (a000_003005)  in Attack_SM"
+      ],
+      "Changes": 2
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "a",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " stateId",
+            "Comparison": "Greater",
+            "Value": "2"
+          },
+          {
+            "Field": "m_name",
+            "Comparison": "Contains",
+            "Value": "r"
+          }
+        ]
+      },
+      "Matches": [
+        "StateInfo  Reference  in Event_SM"
+      ],
+      "Members": [
+        "stateId Int32 1 VARIABLE_TYPE_INT32",
+        "probability Single 1 VARIABLE_TYPE_REAL",
+        "enable Boolean 1 VARIABLE_TYPE_BOOL"
+      ],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_REAL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "probability",
+        "Replace": false
+      },
+      "Rows": [
+        "Bind||StateInfo  Reference  in Event_SM"
+      ],
+      "Changes": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "a?21_??3??3",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_enforcedDuration",
+            "Comparison": "NotEquals",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "M",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_offsetType",
+            "Comparison": "Less",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM"
+      ],
+      "Members": [
+        "offsetType OffsetType 12 VARIABLE_TYPE_INT32",
+        "animId Int32 12 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 12 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 12 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 12 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 12 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 12 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 12 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "New one",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "checkAnimEndSlotNo",
+        "Replace": false
+      },
+      "Rows": [
+        "Bind||Event60001_CMSG  [anim 60001]  in Event_SM",
+        "Bind||Event60000_CMSG  [anim 60000]  in Event_SM",
+        "Bind||Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Bind||Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Bind||Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Bind||Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Bind||Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Bind||Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Bind||Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "Bind||Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "Bind||Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "Bind||Idle_CMSG  [anim 0]  in Locomotion_SM"
+      ],
+      "Changes": 12
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "0",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 28 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "startTime Single 28 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 28 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 28 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 28 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 28 VARIABLE_TYPE_INT32",
+        "flags SByte 28 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 28 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 1.5,
+        "Create": false,
+        "Member": "playbackSpeed",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipNoVariable| New one|a000_060001_Clip  (a000_060001)  in Event_SM",
+        "SkipNoVariable| New one|a000_060010  (a000_060010)  in Event_SM",
+        "SkipNoVariable| New one|a000_060000  (a000_060000)  in Event_SM",
+        "SkipNoVariable| New one|a020_003050  (a020_003050)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003050  (a000_003050)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "SkipNoVariable| New one|a021_003006  (a021_003006)  in Attack_SM",
+        "SkipNoVariable| New one|a020_003006  (a020_003006)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003006  (a000_003006)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "SkipNoVariable| New one|a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "SkipNoVariable| New one|a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003002  (a000_003002)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "SkipNoVariable| New one|a021_003000  (a021_003000)  in Attack_SM",
+        "SkipNoVariable| New one|a020_003000  (a020_003000)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003000  (a000_003000)  in Attack_SM",
+        "SkipNoVariable| New one|a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_002100  (a000_002100)  in Locomotion_SM",
+        "SkipNoVariable| New one|a020_009000  (a020_009000)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_009000  (a000_009000)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_002010  (a000_002010)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_002000  (a000_002000)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_000000  (a000_000000)  in Locomotion_SM",
+        "SkipNoVariable| New one|a020_000000  (a020_000000)  in Locomotion_SM",
+        "SkipNoVariable| New one|a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "a000*",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_userData",
+            "Comparison": "Less",
+            "Value": "43"
+          },
+          {
+            "Field": " m_userPartitionMask",
+            "Comparison": "Equals",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [
+        "a000_060000  (a000_060000)  in Event_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 15 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 15 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 15 VARIABLE_TYPE_REAL",
+        "startTime Single 15 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 15 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 15 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 15 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 15 VARIABLE_TYPE_INT32",
+        "flags SByte 15 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 15 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "Held",
+        "Ty": "VARIABLE_TYPE_INT16",
+        "Initial": 0,
+        "Create": true,
+        "Member": "enforcedDuration",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_060000  (a000_060000)  in Event_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_003006  (a000_003006)  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_003002  (a000_003002)  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_003000  (a000_003000)  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_002100  (a000_002100)  in Locomotion_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_009000  (a000_009000)  in Locomotion_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_002010  (a000_002010)  in Locomotion_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_002000  (a000_002000)  in Locomotion_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|a000_000000  (a000_000000)  in Locomotion_SM"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "nual",
+        "Name": "_",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " ",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM"
+      ],
+      "Members": [
+        "offsetType OffsetType 12 VARIABLE_TYPE_INT32",
+        "animId Int32 12 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 12 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 12 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 12 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 12 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 12 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 12 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 0,
+        "Create": false,
+        "Member": "offsetType",
+        "Replace": true
+      },
+      "Rows": [
+        "SkipNoVariable| New one|Event60001_CMSG  [anim 60001]  in Event_SM",
+        "SkipNoVariable| New one|Event60000_CMSG  [anim 60000]  in Event_SM",
+        "SkipNoVariable| New one|Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "SkipNoVariable| New one|Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "SkipNoVariable| New one|Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "SkipNoVariable| New one|Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "SkipNoVariable| New one|Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "SkipNoVariable| New one|Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "SkipNoVariable| New one|Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "SkipNoVariable| New one|Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "SkipNoVariable| New one|Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "SkipNoVariable| New one|Idle_CMSG  [anim 0]  in Locomotion_SM"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "",
+            "Comparison": "Equals",
+            "Value": "1"
+          },
+          {
+            "Field": " replanningAI",
+            "Comparison": "Contains",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "NewVariable",
+        "Ty": "VARIABLE_TYPE_REAL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "00, a02?_*;A000_003000",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 28 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "startTime Single 28 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 28 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 28 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 28 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 28 VARIABLE_TYPE_INT32",
+        "flags SByte 28 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 28 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " MoveSpeedLevel",
+        "Ty": "VARIABLE_TYPE_VECTOR4",
+        "Initial": 0,
+        "Create": true,
+        "Member": "startTime",
+        "Replace": true
+      },
+      "Rows": [
+        "Bind||a000_060001_Clip  (a000_060001)  in Event_SM",
+        "Bind||a000_060010  (a000_060010)  in Event_SM",
+        "Bind||a000_060000  (a000_060000)  in Event_SM",
+        "Bind||a020_003050  (a020_003050)  in Attack_SM",
+        "Bind||a000_003050  (a000_003050)  in Attack_SM",
+        "Bind||a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "Bind||a021_003006  (a021_003006)  in Attack_SM",
+        "Bind||a020_003006  (a020_003006)  in Attack_SM",
+        "Bind||a000_003006  (a000_003006)  in Attack_SM",
+        "Bind||a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "Bind||a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "Bind||a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "Bind||a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "Bind||a000_003002  (a000_003002)  in Attack_SM",
+        "Bind||a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "Bind||a021_003000  (a021_003000)  in Attack_SM",
+        "Bind||a020_003000  (a020_003000)  in Attack_SM",
+        "Bind||a000_003000  (a000_003000)  in Attack_SM",
+        "Bind||a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "Bind||a000_002100  (a000_002100)  in Locomotion_SM",
+        "Bind||a020_009000  (a020_009000)  in Locomotion_SM",
+        "Bind||a000_009000  (a000_009000)  in Locomotion_SM",
+        "Bind||a000_002010  (a000_002010)  in Locomotion_SM",
+        "Bind||a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "Bind||a000_002000  (a000_002000)  in Locomotion_SM",
+        "Bind||a000_000000  (a000_000000)  in Locomotion_SM",
+        "Bind||a020_000000  (a020_000000)  in Locomotion_SM",
+        "Bind||a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Changes": 28
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 28 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "startTime Single 28 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 28 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 28 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 28 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 28 VARIABLE_TYPE_INT32",
+        "flags SByte 28 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 28 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 1.5,
+        "Create": false,
+        "Member": "flags",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipNoVariable| New one|a000_060001_Clip  (a000_060001)  in Event_SM",
+        "SkipNoVariable| New one|a000_060010  (a000_060010)  in Event_SM",
+        "SkipNoVariable| New one|a000_060000  (a000_060000)  in Event_SM",
+        "SkipNoVariable| New one|a020_003050  (a020_003050)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003050  (a000_003050)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "SkipNoVariable| New one|a021_003006  (a021_003006)  in Attack_SM",
+        "SkipNoVariable| New one|a020_003006  (a020_003006)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003006  (a000_003006)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "SkipNoVariable| New one|a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "SkipNoVariable| New one|a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003002  (a000_003002)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "SkipNoVariable| New one|a021_003000  (a021_003000)  in Attack_SM",
+        "SkipNoVariable| New one|a020_003000  (a020_003000)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003000  (a000_003000)  in Attack_SM",
+        "SkipNoVariable| New one|a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_002100  (a000_002100)  in Locomotion_SM",
+        "SkipNoVariable| New one|a020_009000  (a020_009000)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_009000  (a000_009000)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_002010  (a000_002010)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_002000  (a000_002000)  in Locomotion_SM",
+        "SkipNoVariable| New one|a000_000000  (a000_000000)  in Locomotion_SM",
+        "SkipNoVariable| New one|a020_000000  (a020_000000)  in Locomotion_SM",
+        "SkipNoVariable| New one|a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "",
+        "Animation": "a0**",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_transitionToNextLowerStateEventId",
+            "Comparison": "NotEquals",
+            "Value": "-1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "MoveType",
+        "Ty": "VARIABLE_TYPE_QUATERNION",
+        "Initial": 0,
+        "Create": false,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 28 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "startTime Single 28 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 28 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 28 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 28 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 28 VARIABLE_TYPE_INT32",
+        "flags SByte 28 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 28 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "NewVariable",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 1.5,
+        "Create": false,
+        "Member": "userPartitionMask",
+        "Replace": true
+      },
+      "Rows": [
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_060001_Clip  (a000_060001)  in Event_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_060010  (a000_060010)  in Event_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_060000  (a000_060000)  in Event_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a020_003050  (a020_003050)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_003050  (a000_003050)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a021_003006  (a021_003006)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a020_003006  (a020_003006)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_003006  (a000_003006)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_003002  (a000_003002)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a021_003000  (a021_003000)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a020_003000  (a020_003000)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_003000  (a000_003000)  in Attack_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_002100  (a000_002100)  in Locomotion_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a020_009000  (a020_009000)  in Locomotion_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_009000  (a000_009000)  in Locomotion_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_002010  (a000_002010)  in Locomotion_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_002000  (a000_002000)  in Locomotion_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a000_000000  (a000_000000)  in Locomotion_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a020_000000  (a020_000000)  in Locomotion_SM",
+        "SkipType|UInt32 / VARIABLE_TYPE_REAL|a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "k_SM",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " mode",
+            "Comparison": "Greater",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_POINTER",
+        "Initial": 1.5,
+        "Create": false,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "a0, a02?_*;A000_003000",
+        "Machine": "ack_S",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM"
+      ],
+      "Members": [
+        "offsetType OffsetType 8 VARIABLE_TYPE_INT32",
+        "animId Int32 8 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 8 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 8 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 8 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 8 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 8 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 8 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " IsAttacking",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "enableTae",
+        "Replace": true
+      },
+      "Rows": [
+        "Already||Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Bind||Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Already||Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Bind||Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Already||Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Bind||Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Bind||Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "Already||Attack3000_CMSG  [anim 3000]  in Attack_SM"
+      ],
+      "Changes": 4
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "a000_003002",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": " changeTypeOfSelectedIndexAfterActivate",
+            "Comparison": "Less",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " Held",
+        "Ty": "VARIABLE_TYPE_POINTER",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "MSG",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " animId",
+            "Comparison": "Greater",
+            "Value": "abc"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": "New one",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 1.5,
+        "Create": false,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "*021_00300*",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 3 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 3 VARIABLE_TYPE_REAL",
+        "startTime Single 3 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 3 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 3 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 3 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 3 VARIABLE_TYPE_INT32",
+        "flags SByte 3 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 3 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_REAL",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "startTime",
+        "Replace": true
+      },
+      "Rows": [
+        "Bind||a021_003006  (a021_003006)  in Attack_SM",
+        "Bind||a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "Bind||a021_003000  (a021_003000)  in Attack_SM"
+      ],
+      "Changes": 3
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "3006_CMSG",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " offsetType",
+            "Comparison": "NotEquals",
+            "Value": "OffsetNone"
+          },
+          {
+            "Field": "userData",
+            "Comparison": "Equals",
+            "Value": "34"
+          }
+        ]
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " TwistGain",
+        "Ty": "VARIABLE_TYPE_INT8",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "e",
+        "Name": "",
+        "Animation": "a0*, a02?_*;A000_003000",
+        "Machine": "omo",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "Shared  [anim 9000]  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Members": [
+        "offsetType OffsetType 3 VARIABLE_TYPE_INT32",
+        "animId Int32 3 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 3 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 3 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 3 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 3 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 3 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 3 VARIABLE_TYPE_INT32",
+        "userPartitionMask UInt32 10 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 10 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 10 VARIABLE_TYPE_REAL",
+        "startTime Single 10 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 10 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 10 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 10 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 10 VARIABLE_TYPE_INT32",
+        "flags SByte 10 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 10 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": "IsAttacking",
+        "Ty": "VARIABLE_TYPE_BOOL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "enableTae",
+        "Replace": false
+      },
+      "Rows": [
+        "Bind||Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "SkipNoMember|m_enableTae|a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "SkipNoMember|m_enableTae|a000_002100  (a000_002100)  in Locomotion_SM",
+        "Already||Shared  [anim 9000]  in Locomotion_SM",
+        "SkipNoMember|m_enableTae|a020_009000  (a020_009000)  in Locomotion_SM",
+        "SkipNoMember|m_enableTae|a000_009000  (a000_009000)  in Locomotion_SM",
+        "SkipNoMember|m_enableTae|a000_002010  (a000_002010)  in Locomotion_SM",
+        "SkipNoMember|m_enableTae|a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "SkipNoMember|m_enableTae|a000_002000  (a000_002000)  in Locomotion_SM",
+        "Already||Idle_CMSG  [anim 0]  in Locomotion_SM",
+        "SkipNoMember|m_enableTae|a000_000000  (a000_000000)  in Locomotion_SM",
+        "SkipNoMember|m_enableTae|a020_000000  (a020_000000)  in Locomotion_SM",
+        "SkipNoMember|m_enableTae|a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Changes": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "",
+        "Animation": "a0*, a02?_*;A000_003000",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkbManualSelectorGenerator  Pick  in Event_SM",
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "Shared  [anim 9000]  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Members": [
+        "selectedGeneratorIndex Int16 1 VARIABLE_TYPE_INT32",
+        "selectedIndexCanChangeAfterActivate Boolean 1 VARIABLE_TYPE_BOOL",
+        "endOfClipEventId Int32 1 VARIABLE_TYPE_INT32",
+        "offsetType OffsetType 13 VARIABLE_TYPE_INT32",
+        "animId Int32 13 VARIABLE_TYPE_INT32",
+        "animeEndEventType AnimeEndEventType 13 VARIABLE_TYPE_INT32",
+        "enableScript Boolean 13 VARIABLE_TYPE_BOOL",
+        "enableTae Boolean 13 VARIABLE_TYPE_BOOL",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate 13 VARIABLE_TYPE_INT32",
+        "checkAnimEndSlotNo Int32 13 VARIABLE_TYPE_INT32",
+        "replanningAI ReplanningAI 13 VARIABLE_TYPE_INT32",
+        "userPartitionMask UInt32 28 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 28 VARIABLE_TYPE_REAL",
+        "startTime Single 28 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 28 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 28 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 28 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 28 VARIABLE_TYPE_INT32",
+        "flags SByte 28 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 28 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " MoveType",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "animId",
+        "Replace": true
+      },
+      "Rows": [
+        "SkipNoMember|m_animId|hkbManualSelectorGenerator  Pick  in Event_SM",
+        "Bind||Event60001_CMSG  [anim 60001]  in Event_SM",
+        "SkipNoMember|m_animId|a000_060001_Clip  (a000_060001)  in Event_SM",
+        "SkipNoMember|m_animId|a000_060010  (a000_060010)  in Event_SM",
+        "Bind||Event60000_CMSG  [anim 60000]  in Event_SM",
+        "SkipNoMember|m_animId|a000_060000  (a000_060000)  in Event_SM",
+        "Replace|IsHuman|Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "SkipNoMember|m_animId|a020_003050  (a020_003050)  in Attack_SM",
+        "SkipNoMember|m_animId|a000_003050  (a000_003050)  in Attack_SM",
+        "Bind||Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "SkipNoMember|m_animId|a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "Replace|IsHuman|Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "SkipNoMember|m_animId|a021_003006  (a021_003006)  in Attack_SM",
+        "SkipNoMember|m_animId|a020_003006  (a020_003006)  in Attack_SM",
+        "SkipNoMember|m_animId|a000_003006  (a000_003006)  in Attack_SM",
+        "Bind||Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "SkipNoMember|m_animId|a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "Replace|IsHuman|Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "SkipNoMember|m_animId|a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "SkipNoMember|m_animId|a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "SkipNoMember|m_animId|a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "Bind||Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "SkipNoMember|m_animId|a000_003002  (a000_003002)  in Attack_SM",
+        "Bind||Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "SkipNoMember|m_animId|a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "Replace|IsHuman|Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "SkipNoMember|m_animId|a021_003000  (a021_003000)  in Attack_SM",
+        "SkipNoMember|m_animId|a020_003000  (a020_003000)  in Attack_SM",
+        "SkipNoMember|m_animId|a000_003000  (a000_003000)  in Attack_SM",
+        "Bind||Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "SkipNoMember|m_animId|a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "SkipNoMember|m_animId|a000_002100  (a000_002100)  in Locomotion_SM",
+        "Replace|IsHuman|Shared  [anim 9000]  in Locomotion_SM",
+        "SkipNoMember|m_animId|a020_009000  (a020_009000)  in Locomotion_SM",
+        "SkipNoMember|m_animId|a000_009000  (a000_009000)  in Locomotion_SM",
+        "SkipNoMember|m_animId|a000_002010  (a000_002010)  in Locomotion_SM",
+        "SkipNoMember|m_animId|a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "SkipNoMember|m_animId|a000_002000  (a000_002000)  in Locomotion_SM",
+        "Replace|IsHuman|Idle_CMSG  [anim 0]  in Locomotion_SM",
+        "SkipNoMember|m_animId|a000_000000  (a000_000000)  in Locomotion_SM",
+        "SkipNoMember|m_animId|a020_000000  (a020_000000)  in Locomotion_SM",
+        "SkipNoMember|m_animId|a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Changes": 13
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "kb",
+        "Name": "",
+        "Animation": "",
+        "Machine": "ck",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_flags",
+            "Comparison": "NotEquals",
+            "Value": " 3000 "
+          }
+        ]
+      },
+      "Matches": [
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 15 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 15 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 15 VARIABLE_TYPE_REAL",
+        "startTime Single 15 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 15 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 15 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 15 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 15 VARIABLE_TYPE_INT32",
+        "flags SByte 15 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 15 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_VECTOR4",
+        "Initial": 1.5,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipNoMember|m_nothing|a020_003050  (a020_003050)  in Attack_SM",
+        "SkipNoMember|m_nothing|a000_003050  (a000_003050)  in Attack_SM",
+        "SkipNoMember|m_nothing|a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "SkipNoMember|m_nothing|a021_003006  (a021_003006)  in Attack_SM",
+        "SkipNoMember|m_nothing|a020_003006  (a020_003006)  in Attack_SM",
+        "SkipNoMember|m_nothing|a000_003006  (a000_003006)  in Attack_SM",
+        "SkipNoMember|m_nothing|a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "SkipNoMember|m_nothing|a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "SkipNoMember|m_nothing|a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "SkipNoMember|m_nothing|a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "SkipNoMember|m_nothing|a000_003002  (a000_003002)  in Attack_SM",
+        "SkipNoMember|m_nothing|a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "SkipNoMember|m_nothing|a021_003000  (a021_003000)  in Attack_SM",
+        "SkipNoMember|m_nothing|a020_003000  (a020_003000)  in Attack_SM",
+        "SkipNoMember|m_nothing|a000_003000  (a000_003000)  in Attack_SM"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "ye",
+        "Name": "",
+        "Animation": "",
+        "Machine": "on_S",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [],
+      "Members": [],
+      "Settings": {
+        "Variable": " LockOn",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 0,
+        "Create": true,
+        "Member": "nothing",
+        "Replace": true
+      },
+      "Rows": [],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "ATTACK_SM",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM"
+      ],
+      "Members": [
+        "userPartitionMask UInt32 15 VARIABLE_TYPE_INT32",
+        "cropStartAmountLocalTime Single 15 VARIABLE_TYPE_REAL",
+        "cropEndAmountLocalTime Single 15 VARIABLE_TYPE_REAL",
+        "startTime Single 15 VARIABLE_TYPE_REAL",
+        "playbackSpeed Single 15 VARIABLE_TYPE_REAL",
+        "enforcedDuration Single 15 VARIABLE_TYPE_REAL",
+        "userControlledTimeFraction Single 15 VARIABLE_TYPE_REAL",
+        "mode PlaybackMode 15 VARIABLE_TYPE_INT32",
+        "flags SByte 15 VARIABLE_TYPE_INT32",
+        "animationInternalId Int16 15 VARIABLE_TYPE_INT32"
+      ],
+      "Settings": {
+        "Variable": " New one",
+        "Ty": "VARIABLE_TYPE_INT32",
+        "Initial": 0,
+        "Create": false,
+        "Member": "userPartitionMask",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipNoVariable| New one|a020_003050  (a020_003050)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003050  (a000_003050)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "SkipNoVariable| New one|a021_003006  (a021_003006)  in Attack_SM",
+        "SkipNoVariable| New one|a020_003006  (a020_003006)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003006  (a000_003006)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "SkipNoVariable| New one|a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "SkipNoVariable| New one|a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003002  (a000_003002)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "SkipNoVariable| New one|a021_003000  (a021_003000)  in Attack_SM",
+        "SkipNoVariable| New one|a020_003000  (a020_003000)  in Attack_SM",
+        "SkipNoVariable| New one|a000_003000  (a000_003000)  in Attack_SM"
+      ],
+      "Changes": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "AnyBindable",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": " m_probability",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [
+        "StateInfo  Event  in Root_SM",
+        "StateInfo  Reference  in Event_SM",
+        "StateInfo  Event60001  in Event_SM",
+        "StateInfo  Event60000  in Event_SM",
+        "StateInfo  Attack  in Root_SM",
+        "StateInfo  Attack3050  in Attack_SM",
+        "StateInfo  Attack3007  in Attack_SM",
+        "StateInfo  Attack3006  in Attack_SM",
+        "StateInfo  Attack3005  in Attack_SM",
+        "StateInfo  Attack3003  in Attack_SM",
+        "StateInfo  Attack3002  in Attack_SM",
+        "StateInfo  Attack3001_New  in Attack_SM",
+        "StateInfo  Attack3000  in Attack_SM",
+        "StateInfo  Locomotion  in Root_SM",
+        "StateInfo  Turn  in Locomotion_SM",
+        "StateInfo  Move  in Locomotion_SM",
+        "StateInfo  Idle  in Locomotion_SM"
+      ],
+      "Members": [
+        "stateId Int32 17 VARIABLE_TYPE_INT32",
+        "probability Single 17 VARIABLE_TYPE_REAL",
+        "enable Boolean 17 VARIABLE_TYPE_BOOL"
+      ],
+      "Settings": {
+        "Variable": " Held",
+        "Ty": "VARIABLE_TYPE_REAL",
+        "Initial": 0,
+        "Create": true,
+        "Member": "probability",
+        "Replace": false
+      },
+      "Rows": [
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Event  in Root_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Reference  in Event_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Event60001  in Event_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Event60000  in Event_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Attack  in Root_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Attack3050  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Attack3007  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Attack3006  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Attack3005  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Attack3003  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Attack3002  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Attack3001_New  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Attack3000  in Attack_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Locomotion  in Root_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Turn  in Locomotion_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Move  in Locomotion_SM",
+        "SkipType|Single / VARIABLE_TYPE_POINTER|StateInfo  Idle  in Locomotion_SM"
+      ],
+      "Changes": 0
+    }
+  ],
+  "MassEdit": [
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "",
+        "Name": "",
+        "Animation": "a?*",
+        "Machine": "v",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_returnToPreviousStateEventId",
+            "Comparison": "Less",
+            "Value": "4"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Add",
+          "Value": " 7 ",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "tac",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkbStateMachine  Attack_SM  in Attack_SM"
+      ],
+      "Fields": [
+        "name String Text 1",
+        "startStateId Int32 Number 1",
+        "returnToPreviousStateEventId Int32 Number 1",
+        "randomTransitionEventId Int32 Number 1",
+        "transitionToNextHigherStateEventId Int32 Number 1",
+        "transitionToNextLowerStateEventId Int32 Number 1",
+        "syncVariableIndex Int32 Number 1",
+        "wrapAroundStateId Boolean Bool 1",
+        "maxSimultaneousTransitions SByte Number 1",
+        "startStateMode StartStateMode Enum 1",
+        "selfTransitionMode StateMachineSelfTransitionMode Enum 1"
+      ],
+      "Steps": [
+        {
+          "Field": "maxSimultaneousTransitions",
+          "Operator": "Set",
+          "Value": " 7 ",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "hkbStateMachine  Attack_SM  in Attack_SM|m_maxSimultaneousTransitions|32|7|False"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Modifiers",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "oti",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_enable",
+            "Comparison": "Equals",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Add",
+          "Value": " 7 ",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "MultiplyBy",
+          "Value": "",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Generators",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkbBehaviorGraph  Behavior",
+        "hkbStateMachine  Root_SM  in Root_SM",
+        "hkbBlendingTransitionEffect  TaeBlend  in Root_SM",
+        "hkbScriptGenerator  Event_Script  in Root_SM",
+        "hkbStateMachine  Event_SM  in Event_SM",
+        "hkbManualSelectorTransitionEffect  Choice  in Event_SM",
+        "hkbBehaviorReferenceGenerator  Weapon  in Event_SM",
+        "hkbManualSelectorGenerator  Pick  in Event_SM",
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "hkbStateMachine  Attack_SM  in Attack_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "hkbStateMachine  Locomotion_SM  in Locomotion_SM",
+        "hkbModifierGenerator  Turn_Modifier  in Locomotion_SM",
+        "hkbLayerGenerator  Turn_Layer  in Locomotion_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "Shared  [anim 9000]  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "hkbBlenderGenerator  Move_Blend  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Fields": [
+        "variableMode VariableMode Enum 1",
+        "name String Text 54",
+        "startStateId Int32 Number 4",
+        "returnToPreviousStateEventId Int32 Number 4",
+        "randomTransitionEventId Int32 Number 4",
+        "transitionToNextHigherStateEventId Int32 Number 4",
+        "transitionToNextLowerStateEventId Int32 Number 4",
+        "syncVariableIndex Int32 Number 4",
+        "wrapAroundStateId Boolean Bool 4",
+        "maxSimultaneousTransitions SByte Number 4",
+        "startStateMode StartStateMode Enum 4",
+        "selfTransitionMode StateMachineSelfTransitionMode Enum 6",
+        "duration Single Number 1",
+        "toGeneratorStartTimeFraction Single Number 1",
+        "flags FlagBits Enum 31",
+        "endMode EndMode Enum 1",
+        "blendCurve BlendCurve Enum 1",
+        "alignmentBone Int16 Number 1",
+        "eventMode EventMode Enum 2",
+        "onActivateScript String Text 1",
+        "onPreUpdateScript String Text 1",
+        "onGenerateScript String Text 1",
+        "onHandleEventScript String Text 1",
+        "onDeactivateScript String Text 1",
+        "selectedIndex Byte Number 1",
+        "behaviorName String Text 1",
+        "selectedGeneratorIndex Int16 Number 1",
+        "selectedIndexCanChangeAfterActivate Boolean Bool 1",
+        "endOfClipEventId Int32 Number 1",
+        "offsetType OffsetType Enum 13",
+        "animId Int32 Number 13",
+        "animeEndEventType AnimeEndEventType Enum 13",
+        "enableScript Boolean Bool 13",
+        "enableTae Boolean Bool 13",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 13",
+        "checkAnimEndSlotNo Int32 Number 13",
+        "replanningAI ReplanningAI Enum 13",
+        "animationName String Text 28",
+        "userPartitionMask UInt32 Number 28",
+        "cropStartAmountLocalTime Single Number 28",
+        "cropEndAmountLocalTime Single Number 28",
+        "startTime Single Number 28",
+        "playbackSpeed Single Number 28",
+        "enforcedDuration Single Number 28",
+        "userControlledTimeFraction Single Number 28",
+        "mode PlaybackMode Enum 28",
+        "animationInternalId Int16 Number 28",
+        "indexOfSyncMasterChild Int16 Number 2",
+        "referencePoseWeightThreshold Single Number 1",
+        "blendParameter Single Number 1",
+        "minCyclicBlendParameter Single Number 1",
+        "maxCyclicBlendParameter Single Number 1",
+        "subtractLastChild Boolean Bool 1"
+      ],
+      "Steps": [
+        {
+          "Field": "selectedIndex",
+          "Operator": "AtMost",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "Has no field m_selectedIndex (53)"
+      ],
+      "Unchanged": 1,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "",
+        "Name": "",
+        "Animation": "a0**",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_selfTransitionMode",
+            "Comparison": "NotEquals",
+            "Value": "1"
+          },
+          {
+            "Field": "startStateMode",
+            "Comparison": "Contains",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Add",
+          "Value": " 7 ",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Generators",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " startTime",
+            "Comparison": "Contains",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Fields": [
+        "animationName String Text 28",
+        "userPartitionMask UInt32 Number 28",
+        "cropStartAmountLocalTime Single Number 28",
+        "cropEndAmountLocalTime Single Number 28",
+        "startTime Single Number 28",
+        "playbackSpeed Single Number 28",
+        "enforcedDuration Single Number 28",
+        "userControlledTimeFraction Single Number 28",
+        "mode PlaybackMode Enum 28",
+        "flags SByte Number 28",
+        "animationInternalId Int16 Number 28",
+        "name String Text 28"
+      ],
+      "Steps": [
+        {
+          "Field": "userPartitionMask",
+          "Operator": "MultiplyBy",
+          "Value": "100000",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 28,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "00_00300, a02?_*;A000_003000",
+        "Machine": "ATTACK_SM",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM"
+      ],
+      "Fields": [
+        "offsetType OffsetType Enum 8",
+        "animId Int32 Number 8",
+        "animeEndEventType AnimeEndEventType Enum 8",
+        "enableScript Boolean Bool 8",
+        "enableTae Boolean Bool 8",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 8",
+        "checkAnimEndSlotNo Int32 Number 8",
+        "replanningAI ReplanningAI Enum 8",
+        "name String Text 8"
+      ],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "DivideBy",
+          "Value": "0",
+          "Value2": ""
+        },
+        {
+          "Field": "name",
+          "Operator": "Set",
+          "Value": "_",
+          "Value2": "b"
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "Has no field m_nothing (8)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": " m_enableScript",
+            "Comparison": "NotEquals",
+            "Value": "True"
+          },
+          {
+            "Field": " enableTae",
+            "Comparison": "Contains",
+            "Value": "u"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "MultiplyBy",
+          "Value": "-3",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Generators",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "animId",
+            "Comparison": "NotEquals",
+            "Value": "3001"
+          }
+        ]
+      },
+      "Matches": [
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "Shared  [anim 9000]  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM"
+      ],
+      "Fields": [
+        "offsetType OffsetType Enum 12",
+        "animId Int32 Number 12",
+        "animeEndEventType AnimeEndEventType Enum 12",
+        "enableScript Boolean Bool 12",
+        "enableTae Boolean Bool 12",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 12",
+        "checkAnimEndSlotNo Int32 Number 12",
+        "replanningAI ReplanningAI Enum 12",
+        "name String Text 12"
+      ],
+      "Steps": [
+        {
+          "Field": "enableTae",
+          "Operator": "Set",
+          "Value": "false",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "Event60001_CMSG  [anim 60001]  in Event_SM|m_enableTae|True|False|False",
+        "Event60000_CMSG  [anim 60000]  in Event_SM|m_enableTae|True|False|False",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM|m_enableTae|True|False|True",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM|m_enableTae|True|False|False",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM|m_enableTae|True|False|True",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM|m_enableTae|True|False|False",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM|m_enableTae|True|False|True",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM|m_enableTae|True|False|False",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM|m_enableTae|True|False|True",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM|m_enableTae|True|False|False",
+        "Shared  [anim 9000]  in Locomotion_SM|m_enableTae|True|False|True",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM|m_enableTae|True|False|True"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 12
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": " m_changeTypeOfSelectedIndexAfterActivate",
+            "Comparison": "NotEquals",
+            "Value": "NONE"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "MultiplyBy",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "All",
+        "Class": "",
+        "Name": "x",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_type",
+            "Comparison": "Contains",
+            "Value": "P"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "AtMost",
+          "Value": "",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "DivideBy",
+          "Value": " 7 ",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "All",
+        "Class": "",
+        "Name": "",
+        "Animation": "a0*",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": "m_exitTime",
+            "Comparison": "Equals",
+            "Value": "0"
+          },
+          {
+            "Field": " m_exitEventId",
+            "Comparison": "NotEquals",
+            "Value": "-1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Add",
+          "Value": "abc",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Generators",
+        "Class": "nera",
+        "Name": "",
+        "Animation": "a???_??3??6",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_offsetType",
+            "Comparison": "Less",
+            "Value": "0"
+          },
+          {
+            "Field": " enableTae",
+            "Comparison": "Equals",
+            "Value": "True"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "AtMost",
+          "Value": "",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "All",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_nothing",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "Set",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Modifiers",
+        "Class": "",
+        "Name": "wis",
+        "Animation": "",
+        "Machine": "ti",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_startBoneIndex",
+            "Comparison": "Greater",
+            "Value": "3"
+          },
+          {
+            "Field": "startBoneIndex",
+            "Comparison": "Less",
+            "Value": "3"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "AtLeast",
+          "Value": "2",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "Set",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "*a000_000*",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "a000_000000  (a000_000000)  in Locomotion_SM"
+      ],
+      "Fields": [
+        "animationName String Text 1",
+        "userPartitionMask UInt32 Number 1",
+        "cropStartAmountLocalTime Single Number 1",
+        "cropEndAmountLocalTime Single Number 1",
+        "startTime Single Number 1",
+        "playbackSpeed Single Number 1",
+        "enforcedDuration Single Number 1",
+        "userControlledTimeFraction Single Number 1",
+        "mode PlaybackMode Enum 1",
+        "flags SByte Number 1",
+        "animationInternalId Int16 Number 1",
+        "name String Text 1"
+      ],
+      "Steps": [
+        {
+          "Field": "animationInternalId",
+          "Operator": "MultiplyBy",
+          "Value": "abc",
+          "Value2": ""
+        },
+        {
+          "Field": "userControlledTimeFraction",
+          "Operator": "AtMost",
+          "Value": "-3",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "'abc' isn't a number (1)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_nothing",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "DivideBy",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkbStateMachine  Root_SM  in Root_SM",
+        "hkbStateMachine  Event_SM  in Event_SM",
+        "hkbStateMachine  Attack_SM  in Attack_SM",
+        "hkbStateMachine  Locomotion_SM  in Locomotion_SM"
+      ],
+      "Fields": [
+        "name String Text 4",
+        "startStateId Int32 Number 4",
+        "returnToPreviousStateEventId Int32 Number 4",
+        "randomTransitionEventId Int32 Number 4",
+        "transitionToNextHigherStateEventId Int32 Number 4",
+        "transitionToNextLowerStateEventId Int32 Number 4",
+        "syncVariableIndex Int32 Number 4",
+        "wrapAroundStateId Boolean Bool 4",
+        "maxSimultaneousTransitions SByte Number 4",
+        "startStateMode StartStateMode Enum 4",
+        "selfTransitionMode StateMachineSelfTransitionMode Enum 4"
+      ],
+      "Steps": [
+        {
+          "Field": "maxSimultaneousTransitions",
+          "Operator": "MultiplyBy",
+          "Value": "0.5",
+          "Value2": ""
+        },
+        {
+          "Field": "startStateMode",
+          "Operator": "Set",
+          "Value": "",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "'' isn't an option of StartStateMode (4)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Generators",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkbBehaviorGraph  Behavior",
+        "hkbStateMachine  Root_SM  in Root_SM",
+        "hkbBlendingTransitionEffect  TaeBlend  in Root_SM",
+        "hkbScriptGenerator  Event_Script  in Root_SM",
+        "hkbStateMachine  Event_SM  in Event_SM",
+        "hkbManualSelectorTransitionEffect  Choice  in Event_SM",
+        "hkbBehaviorReferenceGenerator  Weapon  in Event_SM",
+        "hkbManualSelectorGenerator  Pick  in Event_SM",
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "hkbStateMachine  Attack_SM  in Attack_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "hkbStateMachine  Locomotion_SM  in Locomotion_SM",
+        "hkbModifierGenerator  Turn_Modifier  in Locomotion_SM",
+        "hkbLayerGenerator  Turn_Layer  in Locomotion_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "Shared  [anim 9000]  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "hkbBlenderGenerator  Move_Blend  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Fields": [
+        "variableMode VariableMode Enum 1",
+        "name String Text 54",
+        "startStateId Int32 Number 4",
+        "returnToPreviousStateEventId Int32 Number 4",
+        "randomTransitionEventId Int32 Number 4",
+        "transitionToNextHigherStateEventId Int32 Number 4",
+        "transitionToNextLowerStateEventId Int32 Number 4",
+        "syncVariableIndex Int32 Number 4",
+        "wrapAroundStateId Boolean Bool 4",
+        "maxSimultaneousTransitions SByte Number 4",
+        "startStateMode StartStateMode Enum 4",
+        "selfTransitionMode StateMachineSelfTransitionMode Enum 6",
+        "duration Single Number 1",
+        "toGeneratorStartTimeFraction Single Number 1",
+        "flags FlagBits Enum 31",
+        "endMode EndMode Enum 1",
+        "blendCurve BlendCurve Enum 1",
+        "alignmentBone Int16 Number 1",
+        "eventMode EventMode Enum 2",
+        "onActivateScript String Text 1",
+        "onPreUpdateScript String Text 1",
+        "onGenerateScript String Text 1",
+        "onHandleEventScript String Text 1",
+        "onDeactivateScript String Text 1",
+        "selectedIndex Byte Number 1",
+        "behaviorName String Text 1",
+        "selectedGeneratorIndex Int16 Number 1",
+        "selectedIndexCanChangeAfterActivate Boolean Bool 1",
+        "endOfClipEventId Int32 Number 1",
+        "offsetType OffsetType Enum 13",
+        "animId Int32 Number 13",
+        "animeEndEventType AnimeEndEventType Enum 13",
+        "enableScript Boolean Bool 13",
+        "enableTae Boolean Bool 13",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 13",
+        "checkAnimEndSlotNo Int32 Number 13",
+        "replanningAI ReplanningAI Enum 13",
+        "animationName String Text 28",
+        "userPartitionMask UInt32 Number 28",
+        "cropStartAmountLocalTime Single Number 28",
+        "cropEndAmountLocalTime Single Number 28",
+        "startTime Single Number 28",
+        "playbackSpeed Single Number 28",
+        "enforcedDuration Single Number 28",
+        "userControlledTimeFraction Single Number 28",
+        "mode PlaybackMode Enum 28",
+        "animationInternalId Int16 Number 28",
+        "indexOfSyncMasterChild Int16 Number 2",
+        "referencePoseWeightThreshold Single Number 1",
+        "blendParameter Single Number 1",
+        "minCyclicBlendParameter Single Number 1",
+        "maxCyclicBlendParameter Single Number 1",
+        "subtractLastChild Boolean Bool 1"
+      ],
+      "Steps": [
+        {
+          "Field": "blendCurve",
+          "Operator": "Set",
+          "Value": "none",
+          "Value2": ""
+        },
+        {
+          "Field": "cropStartAmountLocalTime",
+          "Operator": "Subtract",
+          "Value": "abc",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "Has no field m_blendCurve (53)",
+        "'none' isn't an option of BlendCurve (1)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": "replanningAI",
+            "Comparison": "Less",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "DivideBy",
+          "Value": "abc",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "lipGenera",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_name",
+            "Comparison": "Equals",
+            "Value": "a000_060010"
+          }
+        ]
+      },
+      "Matches": [
+        "a000_060010  (a000_060010)  in Event_SM"
+      ],
+      "Fields": [
+        "animationName String Text 1",
+        "userPartitionMask UInt32 Number 1",
+        "cropStartAmountLocalTime Single Number 1",
+        "cropEndAmountLocalTime Single Number 1",
+        "startTime Single Number 1",
+        "playbackSpeed Single Number 1",
+        "enforcedDuration Single Number 1",
+        "userControlledTimeFraction Single Number 1",
+        "mode PlaybackMode Enum 1",
+        "flags SByte Number 1",
+        "animationInternalId Int16 Number 1",
+        "name String Text 1"
+      ],
+      "Steps": [
+        {
+          "Field": "mode",
+          "Operator": "Set",
+          "Value": "9",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "a000_060010  (a000_060010)  in Event_SM|m_mode|MODE_SINGLE_PLAY (0)|9 (9)|False"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": "m_userPartitionMask",
+            "Comparison": "Equals",
+            "Value": "0"
+          }
+        ]
+      },
+      "Matches": [
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Fields": [
+        "animationName String Text 28",
+        "userPartitionMask UInt32 Number 28",
+        "cropStartAmountLocalTime Single Number 28",
+        "cropEndAmountLocalTime Single Number 28",
+        "startTime Single Number 28",
+        "playbackSpeed Single Number 28",
+        "enforcedDuration Single Number 28",
+        "userControlledTimeFraction Single Number 28",
+        "mode PlaybackMode Enum 28",
+        "flags SByte Number 28",
+        "animationInternalId Int16 Number 28",
+        "name String Text 28"
+      ],
+      "Steps": [
+        {
+          "Field": "startTime",
+          "Operator": "Set",
+          "Value": "100000",
+          "Value2": ""
+        },
+        {
+          "Field": "nothing",
+          "Operator": "MultiplyBy",
+          "Value": "2",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "Has no field m_nothing (28)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "All",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkRootLevelContainer  ",
+        "NamedVariant  hkbBehaviorGraph",
+        "hkbBehaviorGraph  Behavior",
+        "hkbBehaviorGraphData  ",
+        "hkbBehaviorGraphStringData  ",
+        "hkbVariableValueSet  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbVariableBounds  ",
+        "hkbVariableValue  ",
+        "hkbVariableValue  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbEventInfo  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbVariableInfo  ",
+        "hkbRoleAttribute  ",
+        "hkbStateMachine  Root_SM  in Root_SM",
+        "TransitionInfoArray    in Root_SM",
+        "TransitionInfo    in Root_SM",
+        "hkbBlendingTransitionEffect  TaeBlend  in Root_SM",
+        "TimeInterval    in Root_SM",
+        "TimeInterval    in Root_SM",
+        "StateInfo  Event  in Root_SM",
+        "hkbScriptGenerator  Event_Script  in Root_SM",
+        "hkbStateMachine  Event_SM  in Event_SM",
+        "TransitionInfoArray    in Event_SM",
+        "TransitionInfo    in Event_SM",
+        "hkbManualSelectorTransitionEffect  Choice  in Event_SM",
+        "hkbVariableBindingSet    in Event_SM",
+        "Binding    in Event_SM",
+        "TimeInterval    in Event_SM",
+        "TimeInterval    in Event_SM",
+        "TransitionInfo    in Event_SM",
+        "TimeInterval    in Event_SM",
+        "TimeInterval    in Event_SM",
+        "StateInfo  Reference  in Event_SM",
+        "hkbBehaviorReferenceGenerator  Weapon  in Event_SM",
+        "StateInfo  Event60001  in Event_SM",
+        "hkbManualSelectorGenerator  Pick  in Event_SM",
+        "hkbEventProperty    in Event_SM",
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "TransitionInfoArray    in Event_SM",
+        "TransitionInfo    in Event_SM",
+        "TimeInterval    in Event_SM",
+        "TimeInterval    in Event_SM",
+        "StateInfo  Event60000  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "TransitionInfoArray    in Event_SM",
+        "TransitionInfo    in Event_SM",
+        "TimeInterval    in Event_SM",
+        "TimeInterval    in Event_SM",
+        "hkbEvent    in Event_SM",
+        "TransitionInfoArray    in Root_SM",
+        "TransitionInfo    in Root_SM",
+        "TimeInterval    in Root_SM",
+        "TimeInterval    in Root_SM",
+        "StateInfo  Attack  in Root_SM",
+        "hkbStateMachine  Attack_SM  in Attack_SM",
+        "TransitionInfoArray    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "StateInfo  Attack3050  in Attack_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "hkbVariableBindingSet    in Attack_SM",
+        "Binding    in Attack_SM",
+        "Binding    in Attack_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "TransitionInfoArray    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "StateInfo  Attack3007  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "TransitionInfoArray    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "StateInfo  Attack3006  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "hkbVariableBindingSet    in Attack_SM",
+        "Binding    in Attack_SM",
+        "Binding    in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "StateInfo  Attack3005  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "TransitionInfoArray    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "StateInfo  Attack3003  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "hkbVariableBindingSet    in Attack_SM",
+        "Binding    in Attack_SM",
+        "Binding    in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "TransitionInfoArray    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "StateInfo  Attack3002  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "StateInfo  Attack3001_New  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "StateInfo  Attack3000  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "hkbVariableBindingSet    in Attack_SM",
+        "Binding    in Attack_SM",
+        "Binding    in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "TransitionInfoArray    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TransitionInfo    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "TimeInterval    in Attack_SM",
+        "hkbEvent    in Attack_SM",
+        "hkbVariableBindingSet    in Attack_SM",
+        "Binding    in Attack_SM",
+        "TransitionInfoArray    in Root_SM",
+        "TransitionInfo    in Root_SM",
+        "TimeInterval    in Root_SM",
+        "TimeInterval    in Root_SM",
+        "StateInfo  Locomotion  in Root_SM",
+        "hkbStateMachine  Locomotion_SM  in Locomotion_SM",
+        "TransitionInfoArray    in Locomotion_SM",
+        "TransitionInfo    in Locomotion_SM",
+        "TimeInterval    in Locomotion_SM",
+        "TimeInterval    in Locomotion_SM",
+        "StateInfo  Turn  in Locomotion_SM",
+        "hkbModifierGenerator  Turn_Modifier  in Locomotion_SM",
+        "hkbLayerGenerator  Turn_Layer  in Locomotion_SM",
+        "hkbLayer    in Locomotion_SM",
+        "hkbEventDrivenBlendingObject    in Locomotion_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "hkbVariableBindingSet    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "hkbLayer    in Locomotion_SM",
+        "hkbEventDrivenBlendingObject    in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "hkbLayer    in Locomotion_SM",
+        "hkbEventDrivenBlendingObject    in Locomotion_SM",
+        "Shared  [anim 9000]  in Locomotion_SM",
+        "hkbVariableBindingSet    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "hkbModifierList  Modifiers  in Locomotion_SM",
+        "hkbTwistModifier  Twist  in Locomotion_SM",
+        "hkbVariableBindingSet    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "CustomLookAtTwistModifier  LookAt  in Locomotion_SM",
+        "hkbVariableBindingSet    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "TwistParam    in Locomotion_SM",
+        "TwistParam    in Locomotion_SM",
+        "TransitionInfoArray    in Locomotion_SM",
+        "TransitionInfo    in Locomotion_SM",
+        "TimeInterval    in Locomotion_SM",
+        "TimeInterval    in Locomotion_SM",
+        "StateInfo  Move  in Locomotion_SM",
+        "hkbBlenderGenerator  Move_Blend  in Locomotion_SM",
+        "hkbBlenderGeneratorChild    in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "hkbBlenderGeneratorChild    in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "hkbVariableBindingSet    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "hkbBlenderGeneratorChild    in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "hkbVariableBindingSet    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "StateInfo  Idle  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM",
+        "hkbVariableBindingSet    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "Binding    in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM",
+        "TransitionInfoArray    in Locomotion_SM",
+        "TransitionInfo    in Locomotion_SM",
+        "TimeInterval    in Locomotion_SM",
+        "TimeInterval    in Locomotion_SM",
+        "TransitionInfo    in Locomotion_SM",
+        "TimeInterval    in Locomotion_SM",
+        "TimeInterval    in Locomotion_SM",
+        "hkbEvent    in Locomotion_SM",
+        "TransitionInfoArray    in Root_SM",
+        "TransitionInfo    in Root_SM",
+        "TimeInterval    in Root_SM",
+        "TimeInterval    in Root_SM",
+        "hkbEvent    in Root_SM"
+      ],
+      "Fields": [
+        "name String Text 75",
+        "className String Text 1",
+        "variableMode VariableMode Enum 1",
+        "value Int32 Number 39",
+        "flags Flags Enum 99",
+        "type VariableType Enum 16",
+        "role Role Enum 16",
+        "startStateId Int32 Number 4",
+        "returnToPreviousStateEventId Int32 Number 4",
+        "randomTransitionEventId Int32 Number 4",
+        "transitionToNextHigherStateEventId Int32 Number 4",
+        "transitionToNextLowerStateEventId Int32 Number 4",
+        "syncVariableIndex Int32 Number 4",
+        "wrapAroundStateId Boolean Bool 4",
+        "maxSimultaneousTransitions SByte Number 4",
+        "startStateMode StartStateMode Enum 4",
+        "selfTransitionMode StateMachineSelfTransitionMode Enum 6",
+        "eventId Int32 Number 28",
+        "toStateId Int32 Number 28",
+        "fromNestedStateId Int32 Number 28",
+        "toNestedStateId Int32 Number 28",
+        "priority Int16 Number 28",
+        "duration Single Number 1",
+        "toGeneratorStartTimeFraction Single Number 1",
+        "endMode EndMode Enum 1",
+        "blendCurve BlendCurve Enum 1",
+        "alignmentBone Int16 Number 1",
+        "eventMode EventMode Enum 2",
+        "enterEventId Int32 Number 56",
+        "exitEventId Int32 Number 56",
+        "enterTime Single Number 56",
+        "exitTime Single Number 56",
+        "stateId Int32 Number 17",
+        "probability Single Number 17",
+        "enable Boolean Bool 20",
+        "onActivateScript String Text 1",
+        "onPreUpdateScript String Text 1",
+        "onGenerateScript String Text 1",
+        "onHandleEventScript String Text 1",
+        "onDeactivateScript String Text 1",
+        "selectedIndex Byte Number 1",
+        "indexOfBindingToEnable Int32 Number 13",
+        "memberPath String Text 22",
+        "variableIndex Int32 Number 22",
+        "bitIndex SByte Number 22",
+        "bindingType BindingType Enum 22",
+        "behaviorName String Text 1",
+        "selectedGeneratorIndex Int16 Number 1",
+        "selectedIndexCanChangeAfterActivate Boolean Bool 1",
+        "endOfClipEventId Int32 Number 1",
+        "id Int32 Number 5",
+        "offsetType OffsetType Enum 13",
+        "animId Int32 Number 13",
+        "animeEndEventType AnimeEndEventType Enum 13",
+        "enableScript Boolean Bool 13",
+        "enableTae Boolean Bool 13",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 13",
+        "checkAnimEndSlotNo Int32 Number 13",
+        "replanningAI ReplanningAI Enum 13",
+        "animationName String Text 28",
+        "userPartitionMask UInt32 Number 28",
+        "cropStartAmountLocalTime Single Number 28",
+        "cropEndAmountLocalTime Single Number 28",
+        "startTime Single Number 28",
+        "playbackSpeed Single Number 28",
+        "enforcedDuration Single Number 28",
+        "userControlledTimeFraction Single Number 28",
+        "mode PlaybackMode Enum 28",
+        "animationInternalId Int16 Number 28",
+        "indexOfSyncMasterChild Int16 Number 2",
+        "useMotion Boolean Bool 3",
+        "weight Single Number 6",
+        "fadeInDuration Single Number 3",
+        "fadeOutDuration Single Number 3",
+        "onEventId Int32 Number 3",
+        "offEventId Int32 Number 3",
+        "onByDefault Boolean Bool 3",
+        "forceFullFadeDurations Boolean Bool 3",
+        "fadeInOutCurve BlendCurve Enum 3",
+        "axisOfRotation Vector4 Vector 1",
+        "twistAngle Single Number 1",
+        "startBoneIndex Int16 Number 3",
+        "endBoneIndex Int16 Number 3",
+        "setAngleMethod SetAngleMethod Enum 2",
+        "rotationAxisCoordinates RotationAxisCoordinates Enum 1",
+        "isAdditive Boolean Bool 2",
+        "ModifierID Int32 Number 1",
+        "rotationAxisType MultiRotationAxisType Enum 1",
+        "SensingDummyPoly Int32 Number 1",
+        "UpLimitAngle Single Number 1",
+        "DownLimitAngle Single Number 1",
+        "RightLimitAngle Single Number 1",
+        "LeftLimitAngle Single Number 1",
+        "UpMinimumAngle Single Number 1",
+        "DownMinimumAngle Single Number 1",
+        "RightMinimumAngle Single Number 1",
+        "LeftMinimumAngle Single Number 1",
+        "SensingAngle Int16 Number 1",
+        "targetRotationRate Single Number 2",
+        "newTargetGain Single Number 2",
+        "onGain Single Number 2",
+        "offGain Single Number 2",
+        "referencePoseWeightThreshold Single Number 1",
+        "blendParameter Single Number 1",
+        "minCyclicBlendParameter Single Number 1",
+        "maxCyclicBlendParameter Single Number 1",
+        "subtractLastChild Boolean Bool 1",
+        "worldFromModelWeight Single Number 3"
+      ],
+      "Steps": [
+        {
+          "Field": "endOfClipEventId",
+          "Operator": "DivideBy",
+          "Value": " 7 ",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "Has no field m_endOfClipEventId (337)"
+      ],
+      "Unchanged": 1,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Generators",
+        "Class": "",
+        "Name": "A000_003050",
+        "Animation": "*0030*",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": " m_playbackSpeed",
+            "Comparison": "Contains",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [
+        "a000_003050  (a000_003050)  in Attack_SM"
+      ],
+      "Fields": [
+        "animationName String Text 1",
+        "userPartitionMask UInt32 Number 1",
+        "cropStartAmountLocalTime Single Number 1",
+        "cropEndAmountLocalTime Single Number 1",
+        "startTime Single Number 1",
+        "playbackSpeed Single Number 1",
+        "enforcedDuration Single Number 1",
+        "userControlledTimeFraction Single Number 1",
+        "mode PlaybackMode Enum 1",
+        "flags SByte Number 1",
+        "animationInternalId Int16 Number 1",
+        "name String Text 1"
+      ],
+      "Steps": [
+        {
+          "Field": "name",
+          "Operator": "Prefix",
+          "Value": "a",
+          "Value2": "b"
+        }
+      ],
+      "Changes": [
+        "a000_003050  (a000_003050)  in Attack_SM|m_name|a000_003050|aa000_003050|False"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "",
+        "Name": "",
+        "Animation": "*0*",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": [
+          {
+            "Field": "nothing",
+            "Comparison": "Equals",
+            "Value": "1"
+          }
+        ]
+      },
+      "Matches": [],
+      "Fields": [],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "AtMost",
+          "Value": "100000",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "r",
+        "Name": "",
+        "Animation": "",
+        "Machine": "SM",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "Event60001_CMSG  [anim 60001]  in Event_SM",
+        "Event60000_CMSG  [anim 60000]  in Event_SM",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM",
+        "Shared  [anim 9000]  in Locomotion_SM",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM"
+      ],
+      "Fields": [
+        "offsetType OffsetType Enum 13",
+        "animId Int32 Number 13",
+        "animeEndEventType AnimeEndEventType Enum 13",
+        "enableScript Boolean Bool 13",
+        "enableTae Boolean Bool 13",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 13",
+        "checkAnimEndSlotNo Int32 Number 13",
+        "replanningAI ReplanningAI Enum 13",
+        "name String Text 13"
+      ],
+      "Steps": [
+        {
+          "Field": "offsetType",
+          "Operator": "Set",
+          "Value": "WeaponCategoryRight",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "Event60001_CMSG  [anim 60001]  in Event_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Event60000_CMSG  [anim 60000]  in Event_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Attack3000_CMSG  [anim 3000]  in Attack_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Layer_CMSG  [anim 2101]  in Locomotion_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Shared  [anim 9000]  in Locomotion_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False",
+        "Idle_CMSG  [anim 0]  in Locomotion_SM|m_offsetType|OffsetNone (0)|WeaponCategoryRight (13)|False"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 13
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "StateMachines",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": true,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkbStateMachine  Root_SM  in Root_SM",
+        "hkbStateMachine  Event_SM  in Event_SM",
+        "hkbStateMachine  Attack_SM  in Attack_SM",
+        "hkbStateMachine  Locomotion_SM  in Locomotion_SM"
+      ],
+      "Fields": [
+        "name String Text 4",
+        "startStateId Int32 Number 4",
+        "returnToPreviousStateEventId Int32 Number 4",
+        "randomTransitionEventId Int32 Number 4",
+        "transitionToNextHigherStateEventId Int32 Number 4",
+        "transitionToNextLowerStateEventId Int32 Number 4",
+        "syncVariableIndex Int32 Number 4",
+        "wrapAroundStateId Boolean Bool 4",
+        "maxSimultaneousTransitions SByte Number 4",
+        "startStateMode StartStateMode Enum 4",
+        "selfTransitionMode StateMachineSelfTransitionMode Enum 4"
+      ],
+      "Steps": [
+        {
+          "Field": "name",
+          "Operator": "Set",
+          "Value": "0",
+          "Value2": "b"
+        }
+      ],
+      "Changes": [
+        "hkbStateMachine  Root_SM  in Root_SM|m_name|Root_SM|0|False",
+        "hkbStateMachine  Event_SM  in Event_SM|m_name|Event_SM|0|False",
+        "hkbStateMachine  Attack_SM  in Attack_SM|m_name|Attack_SM|0|False",
+        "hkbStateMachine  Locomotion_SM  in Locomotion_SM|m_name|Locomotion_SM|0|False"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 4
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Modifiers",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": []
+      },
+      "Matches": [
+        "hkbModifierList  Modifiers  in Locomotion_SM",
+        "hkbTwistModifier  Twist  in Locomotion_SM",
+        "CustomLookAtTwistModifier  LookAt  in Locomotion_SM"
+      ],
+      "Fields": [
+        "enable Boolean Bool 3",
+        "name String Text 3",
+        "axisOfRotation Vector4 Vector 1",
+        "twistAngle Single Number 1",
+        "startBoneIndex Int16 Number 1",
+        "endBoneIndex Int16 Number 1",
+        "setAngleMethod SetAngleMethod Enum 2",
+        "rotationAxisCoordinates RotationAxisCoordinates Enum 1",
+        "isAdditive Boolean Bool 2",
+        "ModifierID Int32 Number 1",
+        "rotationAxisType MultiRotationAxisType Enum 1",
+        "SensingDummyPoly Int32 Number 1",
+        "UpLimitAngle Single Number 1",
+        "DownLimitAngle Single Number 1",
+        "RightLimitAngle Single Number 1",
+        "LeftLimitAngle Single Number 1",
+        "UpMinimumAngle Single Number 1",
+        "DownMinimumAngle Single Number 1",
+        "RightMinimumAngle Single Number 1",
+        "LeftMinimumAngle Single Number 1",
+        "SensingAngle Int16 Number 1"
+      ],
+      "Steps": [
+        {
+          "Field": "endBoneIndex",
+          "Operator": "Subtract",
+          "Value": "0.5",
+          "Value2": ""
+        }
+      ],
+      "Changes": [
+        "hkbTwistModifier  Twist  in Locomotion_SM|m_endBoneIndex|0|-1|False"
+      ],
+      "Skips": [
+        "Has no field m_endBoneIndex (2)"
+      ],
+      "Unchanged": 0,
+      "Objects": 1
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Selectors",
+        "Class": "",
+        "Name": "",
+        "Animation": "",
+        "Machine": "k",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " m_animId",
+            "Comparison": "Greater",
+            "Value": "3000"
+          }
+        ]
+      },
+      "Matches": [
+        "Attack3050_CMSG  [anim 3050]  in Attack_SM",
+        "Attack3007_CMSG  [anim 3007]  in Attack_SM",
+        "Attack3006_CMSG  [anim 3006]  in Attack_SM",
+        "Attack3005_CMSG  [anim 3005]  in Attack_SM",
+        "Attack3003_CMSG  [anim 3003]  in Attack_SM",
+        "Attack3002_CMSG  [anim 3999]  in Attack_SM",
+        "Attack3001_CMSG  [anim 3001]  in Attack_SM"
+      ],
+      "Fields": [
+        "offsetType OffsetType Enum 7",
+        "animId Int32 Number 7",
+        "animeEndEventType AnimeEndEventType Enum 7",
+        "enableScript Boolean Bool 7",
+        "enableTae Boolean Bool 7",
+        "changeTypeOfSelectedIndexAfterActivate ChangeTypeOfSelectedIndexAfterActivate Enum 7",
+        "checkAnimEndSlotNo Int32 Number 7",
+        "replanningAI ReplanningAI Enum 7",
+        "name String Text 7"
+      ],
+      "Steps": [
+        {
+          "Field": "nothing",
+          "Operator": "AtLeast",
+          "Value": "0",
+          "Value2": ""
+        },
+        {
+          "Field": "replanningAI",
+          "Operator": "Set",
+          "Value": "9",
+          "Value2": ""
+        }
+      ],
+      "Changes": [],
+      "Skips": [
+        "Has no field m_nothing (7)"
+      ],
+      "Unchanged": 0,
+      "Objects": 0
+    },
+    {
+      "Query": {
+        "InBinder": false,
+        "Kind": "Clips",
+        "Class": "",
+        "Name": "00",
+        "Animation": "",
+        "Machine": "",
+        "Exact": false,
+        "Conditions": [
+          {
+            "Field": " playbackSpeed",
+            "Comparison": "NotEquals",
+            "Value": " 3000 "
+          }
+        ]
+      },
+      "Matches": [
+        "a000_060001_Clip  (a000_060001)  in Event_SM",
+        "a000_060010  (a000_060010)  in Event_SM",
+        "a000_060000  (a000_060000)  in Event_SM",
+        "a020_003050  (a020_003050)  in Attack_SM",
+        "a000_003050  (a000_003050)  in Attack_SM",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM",
+        "a021_003006  (a021_003006)  in Attack_SM",
+        "a020_003006  (a020_003006)  in Attack_SM",
+        "a000_003006  (a000_003006)  in Attack_SM",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM",
+        "a000_003002  (a000_003002)  in Attack_SM",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM",
+        "a021_003000  (a021_003000)  in Attack_SM",
+        "a020_003000  (a020_003000)  in Attack_SM",
+        "a000_003000  (a000_003000)  in Attack_SM",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM",
+        "a000_002100  (a000_002100)  in Locomotion_SM",
+        "a020_009000  (a020_009000)  in Locomotion_SM",
+        "a000_009000  (a000_009000)  in Locomotion_SM",
+        "a000_002010  (a000_002010)  in Locomotion_SM",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM",
+        "a000_002000  (a000_002000)  in Locomotion_SM",
+        "a000_000000  (a000_000000)  in Locomotion_SM",
+        "a020_000000  (a020_000000)  in Locomotion_SM",
+        "a030_000000  (a030_000000)  in Locomotion_SM"
+      ],
+      "Fields": [
+        "animationName String Text 28",
+        "userPartitionMask UInt32 Number 28",
+        "cropStartAmountLocalTime Single Number 28",
+        "cropEndAmountLocalTime Single Number 28",
+        "startTime Single Number 28",
+        "playbackSpeed Single Number 28",
+        "enforcedDuration Single Number 28",
+        "userControlledTimeFraction Single Number 28",
+        "mode PlaybackMode Enum 28",
+        "flags SByte Number 28",
+        "animationInternalId Int16 Number 28",
+        "name String Text 28"
+      ],
+      "Steps": [
+        {
+          "Field": "animationName",
+          "Operator": "Set",
+          "Value": "0",
+          "Value2": "b"
+        }
+      ],
+      "Changes": [
+        "a000_060001_Clip  (a000_060001)  in Event_SM|m_animationName|a000_060001|0|False",
+        "a000_060010  (a000_060010)  in Event_SM|m_animationName|a000_060010|0|False",
+        "a000_060000  (a000_060000)  in Event_SM|m_animationName|a000_060000|0|False",
+        "a020_003050  (a020_003050)  in Attack_SM|m_animationName|a020_003050|0|False",
+        "a000_003050  (a000_003050)  in Attack_SM|m_animationName|a000_003050|0|False",
+        "a000_003007_Clip  (a000_003007)  in Attack_SM|m_animationName|a000_003007|0|False",
+        "a021_003006  (a021_003006)  in Attack_SM|m_animationName|a021_003006|0|False",
+        "a020_003006  (a020_003006)  in Attack_SM|m_animationName|a020_003006|0|False",
+        "a000_003006  (a000_003006)  in Attack_SM|m_animationName|a000_003006|0|False",
+        "a000_003005_Clip  (a000_003005)  in Attack_SM|m_animationName|a000_003005|0|False",
+        "a021_003003_Clip  (a021_003003)  in Attack_SM|m_animationName|a021_003003|0|False",
+        "a020_003003_Clip  (a020_003003)  in Attack_SM|m_animationName|a020_003003|0|False",
+        "a000_003003_Clip  (a000_003003)  in Attack_SM|m_animationName|a000_003003|0|False",
+        "a000_003002  (a000_003002)  in Attack_SM|m_animationName|a000_003002|0|False",
+        "a000_003001_Clip  (a000_003001)  in Attack_SM|m_animationName|a000_003001|0|False",
+        "a021_003000  (a021_003000)  in Attack_SM|m_animationName|a021_003000|0|False",
+        "a020_003000  (a020_003000)  in Attack_SM|m_animationName|a020_003000|0|False",
+        "a000_003000  (a000_003000)  in Attack_SM|m_animationName|a000_003000|0|False",
+        "a000_002101_Clip  (a000_002101)  in Locomotion_SM|m_animationName|a000_002101|0|False",
+        "a000_002100  (a000_002100)  in Locomotion_SM|m_animationName|a000_002100|0|False",
+        "a020_009000  (a020_009000)  in Locomotion_SM|m_animationName|a020_009000|0|False",
+        "a000_009000  (a000_009000)  in Locomotion_SM|m_animationName|a000_009000|0|False",
+        "a000_002010  (a000_002010)  in Locomotion_SM|m_animationName|a000_002010|0|False",
+        "a000_002001_Clip  (a000_002001)  in Locomotion_SM|m_animationName|a000_002001|0|False",
+        "a000_002000  (a000_002000)  in Locomotion_SM|m_animationName|a000_002000|0|False",
+        "a000_000000  (a000_000000)  in Locomotion_SM|m_animationName|a000_000000|0|False",
+        "a020_000000  (a020_000000)  in Locomotion_SM|m_animationName|a020_000000|0|False",
+        "a030_000000  (a030_000000)  in Locomotion_SM|m_animationName|a030_000000|0|False"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Objects": 28
+    }
+  ]
+}

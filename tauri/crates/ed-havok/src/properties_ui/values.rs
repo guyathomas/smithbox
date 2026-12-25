@@ -9,7 +9,7 @@ use sb_io::Vector4;
 
 /// How a value that has a field of its own is edited: a single one, or a vector, whose parts are floats.
 #[derive(Debug, Clone, PartialEq)]
-pub(super) struct Kind {
+pub(crate) struct Kind {
     /// Of each part.
     pub ty: FieldType,
     /// 0 for a single value.

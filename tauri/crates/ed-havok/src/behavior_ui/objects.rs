@@ -83,7 +83,7 @@ pub(super) fn members(shown: &Shown, contents: BehaviorContents) -> Vec<Place> {
 }
 
 /// The animations of the character that a behavior is of, once they are read. `None` also when they can't be.
-pub(super) fn animations(shown: &Shown) -> Option<Arc<CharacterAnimations>> {
+pub(crate) fn animations(shown: &Shown) -> Option<Arc<CharacterAnimations>> {
     let (binder, _) = shown.project.parts.get::<HavokBank>().ok()?.file(shown.file).ok()?;
     Animations::get(shown.project, &binder.name).filter(|animations| animations.error.is_none())
 }

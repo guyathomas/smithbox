@@ -93,18 +93,24 @@ impl<'a> BehaviorEdit<'a> {
         self.last.as_ref().map_or_else(|| Some(place.clone()), |last| last.now(&place))
     }
 
-    /// The step that does them all. `None` when none does anything.
-    pub fn finish(self, description: Description) -> Result<Option<HavokAction>> {
-        let edits = match (self.before, self.last) {
+    /// What they all do to the behavior file. `None` when that is nothing. For operations that need no other file.
+    pub fn edits(self) -> Result<Option<Edits>> {
+        Self::joined(self.before, self.last)
+    }
+
+    fn joined(before: Option<Edits>, last: Option<Edits>) -> Result<Option<Edits>> {
+        Ok(match (before, last) {
             (Some(mut before), Some(last)) => {
                 before.join(last)?;
-                before
+                Some(before)
             }
-            (before, last) => match before.or(last) {
-                Some(edits) => edits,
-                None => return Ok(None),
-            },
-        };
+            (before, last) => before.or(last),
+        })
+    }
+
+    /// The step that does them all. `None` when none does anything.
+    pub fn finish(self, description: Description) -> Result<Option<HavokAction>> {
+        let Some(edits) = Self::joined(self.before, self.last)? else { return Ok(None) };
         let mut action = HavokAction::new(description, self.doc.id, edits);
         if let Some(character) = self.character.filter(|_| !self.animations.is_empty()) {
             let mut draft = character.doc.draft();

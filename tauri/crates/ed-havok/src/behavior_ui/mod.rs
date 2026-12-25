@@ -20,11 +20,13 @@ use sb_contract::{AppError, DocId, HistoryId, Project, Registry, Result, Target}
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
+pub(crate) use actions::{act, Made};
 pub(crate) use actions::{ask_registration, Registration};
 pub use info::{BehaviorSelected, BehaviorViewInfo};
 pub(crate) use names::NameRow;
+pub(crate) use objects::animations;
 pub use state::BehaviorState;
-pub(crate) use state::{reveal, show_name};
+pub(crate) use state::{navigate, reveal, show_modifier, show_name};
 
 use crate::bank::BEHAVIOR;
 use crate::behavior_core::{Behavior, FileChanges, Symbols};
@@ -104,7 +106,7 @@ impl<'a> Shown<'a> {
     }
 
     /// For commands that only make sense while there is one.
-    fn need(project: &'a Project, view: u32) -> Result<Self> {
+    pub fn need(project: &'a Project, view: u32) -> Result<Self> {
         Self::of(project, view)?.ok_or_else(|| AppError::not_loaded("The view shows no behavior"))
     }
 
@@ -117,7 +119,7 @@ impl<'a> Shown<'a> {
     }
 
     /// The object with an id, or the name of an event or a variable.
-    fn place(&self, id: u32) -> Option<Place> {
+    pub fn place(&self, id: u32) -> Option<Place> {
         let docs = self.project.parts.get::<HavokDocs>().ok()?;
         let (doc, place) = match docs.find(id) {
             Some((doc, object)) => (doc, Place::from(object)),
@@ -126,7 +128,7 @@ impl<'a> Shown<'a> {
         (doc.id == self.doc.id && self.is_there(&place)).then_some(place)
     }
 
-    fn is_there(&self, place: &Place) -> bool {
+    pub fn is_there(&self, place: &Place) -> bool {
         // What was taken out of the graph is kept in the document for undo
         place.exists(self.doc.document()) && (self.is_name(place) || self.symbols.contains(place))
     }
@@ -135,7 +137,7 @@ impl<'a> Shown<'a> {
         place.object == self.symbols.string_data.object && !place.steps().is_empty()
     }
 
-    fn changes(&self) -> Result<FileChanges> {
+    pub fn changes(&self) -> Result<FileChanges> {
         FileChanges::of(self.project, self.file)
     }
 

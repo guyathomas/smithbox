@@ -1311,6 +1311,7 @@ dependencies = [
  "sb-havok",
  "sb-io",
  "sb-lua",
+ "sb-maps",
  "sb-params",
  "sb-project",
  "sb-scripts",

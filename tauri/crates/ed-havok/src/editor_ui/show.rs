@@ -15,6 +15,7 @@ use super::text;
 use super::views::{emit, HavokEditorId, HavokViews};
 use crate::bank::{file_name, is_behavior_graph, open_binder, open_file, Category, HavokBank, Shown, BEHAVIOR};
 use crate::behavior_core::lock;
+use crate::behavior_tools;
 use crate::behavior_ui::{self, BehaviorContents};
 use crate::doc_model::HavokDocs;
 use crate::scripts;
@@ -61,9 +62,11 @@ impl ShowHavok {
 }
 
 /// Makes the page start [`show`]. What is chosen is marked at once.
-pub(super) fn ask(project: &mut Project, view: HistoryId, asked: ShowHavok) -> Result<()> {
+pub(crate) fn ask(project: &mut Project, view: HistoryId, asked: ShowHavok) -> Result<()> {
     choose(project, view, &asked)?;
-    project.parts.get_mut::<HavokViews>()?.get_mut(view)?.asked = Some(asked);
+    let state = project.parts.get_mut::<HavokViews>()?.get_mut(view)?;
+    state.asked = Some(asked);
+    state.tools.target = None;
     emit(project, view, ViewChange::Active);
     Ok(())
 }
@@ -100,10 +103,12 @@ fn show(cx: &TaskContext, wanted: &ShowHavok) -> Result<()> {
     let result = read(cx, view, wanted);
     cx.edit(|project| {
         let Ok(state) = project.parts.get_mut::<HavokViews>()?.get_mut(view) else { return Ok(()) };
+        let mut target = None;
         // Unless the user went on to something else
         if state.binder.as_ref().is_some_and(|binder| binder.as_str() == wanted.binder) && state.asked.is_none() {
             match &result {
                 Ok(Some(file)) => {
+                    target = state.tools.target.take().filter(|(asked, _)| asked == wanted);
                     state.file = Some(*file);
                     if !state.picked.contains(file) {
                         state.picked = vec![*file];
@@ -118,6 +123,9 @@ fn show(cx: &TaskContext, wanted: &ShowHavok) -> Result<()> {
         }
         outline::forget_closed(project);
         emit(project, view, ViewChange::Active);
+        if let Some((_, target)) = target {
+            behavior_tools::show_target(project, view.view, &target);
+        }
         Ok(())
     })?;
     result.map(drop)

@@ -30,8 +30,7 @@ Behavior". C#: `HavokBehaviorActionsView*.cs` and `HavokCommandQueue.Register`. 
 
 ## Left to others
 
-"Add Bookmark" in the menus: havok-behavior-tools. The scripts that name an event which is deleted: havok-behavior-scripts. Add Transition by
-dragging in the graph, for which `AddTransition` already has both states: havok-node-graph.
+Add Transition by dragging in the graph, for which `AddTransition` already has both states: havok-node-graph.
 
 ## To verify by hand
 

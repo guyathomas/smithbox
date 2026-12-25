@@ -86,8 +86,8 @@ pub enum KeptTarget {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OpenObject {
     pub doc: DocId,
-    place: Place,
-    moment: usize,
+    pub(crate) place: Place,
+    pub(crate) moment: usize,
 }
 
 impl KeptTarget {
@@ -117,7 +117,7 @@ pub struct ScanResult<T> {
     pub target: Option<KeptTarget>,
 }
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, TS)]
 pub enum ScanState {
     /// It hasn't run since it was made or cleared.
     #[default]
@@ -141,6 +141,11 @@ pub struct Scanned<T> {
 }
 
 impl<T> Scanned<T> {
+    /// Another one after each time that it began anew or was cleared.
+    pub fn run(&self) -> u64 {
+        self.run
+    }
+
     /// Whether it stopped because it found too much.
     pub fn is_full(&self) -> bool {
         self.results.len() >= MAX_RESULTS

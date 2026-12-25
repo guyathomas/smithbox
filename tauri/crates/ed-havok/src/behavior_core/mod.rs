@@ -28,6 +28,7 @@ pub(crate) use change_index::GameBehavior;
 pub use change_index::{load_changes, ChangeIndex, FileChanges};
 pub(crate) use copier::for_registry;
 pub use copier::Copier;
+pub(crate) use diff::enum_names;
 pub use diff::{BehaviorChange, ChangeStatus, FieldChange, FieldText, Revert, Subject};
 pub use events::{EventUse, EventUseKind};
 pub(crate) use file_index::lock;

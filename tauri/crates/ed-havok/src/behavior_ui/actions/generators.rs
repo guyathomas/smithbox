@@ -19,7 +19,7 @@ const SELECTOR: &str = "CustomManualSelectorGenerator";
 const CLIP: &str = "hkbClipGenerator";
 
 impl Shown<'_> {
-    pub(super) fn game(&self) -> Result<sb_contract::ProjectType> {
+    pub(crate) fn game(&self) -> Result<sb_contract::ProjectType> {
         Ok(self.project.parts.get::<ProjectModel>()?.descriptor.project_type)
     }
 
