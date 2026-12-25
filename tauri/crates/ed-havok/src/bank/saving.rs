@@ -26,6 +26,7 @@ use super::source::{From, Source};
 use super::{HavokBank, HavokBinder, BEHAVIOR};
 use crate::behavior_core::{Behavior, SavedNames, Symbols};
 use crate::doc_model::{HavokDocs, HavokMeta};
+use crate::scripts;
 
 /// Saves the binders of an editor with unsaved changes, or only the one that a view shows. The file that the view shows is saved in
 /// any case when the user wants that (`HavokEditor_Allow_Unmodified_Save`).
@@ -57,7 +58,11 @@ fn pending_files(
     let SaveScope::Current { view } = scope else {
         let binders = bank.binders().filter(|binder| binder.is_in(editor));
         let jobs = binders.map(|binder| Job::new(project, &source, binder, names, None));
-        return Ok(jobs.collect::<Result<Vec<_>>>()?.into_iter().flatten().map(Job::into_file).collect());
+        let mut files: Vec<_> = jobs.collect::<Result<Vec<_>>>()?.into_iter().flatten().map(Job::into_file).collect();
+        if editor == BEHAVIOR {
+            files.extend(scripts::pending_files(project, None)?);
+        }
+        return Ok(files);
     };
 
     let shown = bank.shown(HistoryId { editor, view });
@@ -69,8 +74,16 @@ fn pending_files(
         BEHAVIOR => settings.behavior_editor.BehaviorEditor_Allow_Unmodified_Save,
         _ => settings.havok_editor.HavokEditor_Allow_Unmodified_Save,
     };
+    let mut files = match shown.file.filter(|_| editor == BEHAVIOR) {
+        Some(file) => scripts::pending_files(project, Some(file))?,
+        None => Vec::new(),
+    };
     match Job::new(project, &source, binder, names, shown.file.filter(|_| is_always))? {
-        Some(job) => Ok(vec![job.into_file()]),
+        Some(job) => {
+            files.insert(0, job.into_file());
+            Ok(files)
+        }
+        None if !files.is_empty() => Ok(files),
         None if shown.file.is_none() => nothing_to_save(&source, "HAVOK_Data_Save_File_NO_FILE_SELECT"),
         None => {
             tracing::info!("{}", (source.text)("EDITOR_Data_Skip_File_Save", &[&binder.name]));

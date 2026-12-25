@@ -10,10 +10,12 @@ use sb_contract::{
 use sb_settings::Localization;
 
 use super::index_of;
+use crate::bank::HavokBank;
 use crate::behavior_core::{Behavior, Symbols};
 use crate::doc_model::{gone, HavokDoc, HavokDocs, IndexRole, Place};
 use crate::editor_ui::HavokViews;
 use crate::properties_ui::{object_action, object_options, object_rows};
+use crate::scripts::naming;
 
 pub(super) const NAMES: &str = "behavior/name";
 
@@ -101,7 +103,14 @@ impl PropertyProvider for NameProperties {
             path: NAME.to_owned(),
             help: match is_event {
                 true => {
-                    let warning = words.get("HAVOK_EventView_Rename_Warning_TT");
+                    let file =
+                        project.parts.get::<HavokBank>().ok().and_then(|bank| Some(bank.file_of(named.doc.id)?.1.uid));
+                    let scripts = file.map(|file| naming(project, file, name)).unwrap_or_default();
+                    let scripts: Vec<_> = scripts.into_iter().map(|(script, _)| script).collect();
+                    let warning = match scripts.is_empty() {
+                        true => words.get("HAVOK_EventView_Rename_Warning_TT").to_owned(),
+                        false => words.format("HAVOK_BehaviorScripts_Rename_TT", &[&scripts.join(", ")]),
+                    };
                     format!("{}\n\n{warning}", words.get("HAVOK_EventView_Name_TT"))
                 }
                 false => words.format("HAVOK_VariableView_Name_TT", &[&named.index]),

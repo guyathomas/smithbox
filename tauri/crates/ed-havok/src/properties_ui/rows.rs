@@ -155,7 +155,12 @@ pub(super) fn rows(
             sdk: document.profile.sdk,
         },
         comparison: file.and_then(|(bank, (_, entry))| bank.comparison(project, entry.uid)),
-        links: Links::of(project, doc, file.map(|(_, (binder, _))| &*binder.name)),
+        links: Links::of(
+            project,
+            doc,
+            file.map(|(_, (_, entry))| entry.uid),
+            file.map(|(_, (binder, _))| &*binder.name),
+        ),
         names: file.map(|(bank, (_, entry))| (bank, entry.uid, &*entry.name)),
         search,
         toggled: open.iter().map(String::as_str).collect(),

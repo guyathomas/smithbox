@@ -119,9 +119,9 @@ fn objects_are_listed_by_their_kind() {
 fn events_say_where_they_lead() {
     let page = Page::new();
     let row = |name: &str| page.list("Events", json!({ "text": name, "exact": true }))[0]["cells"].clone();
-    assert_eq!(row("W_Move"), json!(["3", "W_Move", "→ Locomotion_SM › Move", ""]));
-    assert_eq!(row("W_Idle"), json!(["1", "W_Idle", "x2 uses", ""]));
-    assert_eq!(row("FootStep"), json!(["11", "FootStep", "notify x28", ""]));
+    assert_eq!(row("W_Move"), json!(["3", "W_Move", "→ Locomotion_SM › Move", "", ""]));
+    assert_eq!(row("W_Idle"), json!(["1", "W_Idle", "x2 uses", "", ""]));
+    assert_eq!(row("FootStep"), json!(["11", "FootStep", "notify x28", "", ""]));
     let double = page.cells("Events", json!({ "events": "Duplicates" }), 0);
     assert_eq!(double, ["6", "8", "10"]);
     let (used, unused) = (json!({ "events": "Used" }), json!({ "events": "Unused" }));

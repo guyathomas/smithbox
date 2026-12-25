@@ -1,0 +1,21 @@
+{
+  "Entries": [
+    { "Key": "HAVOK_Script_Edit_Step", "Text": "Edit Script: {0}" },
+    { "Key": "HAVOK_Script_Revert_Step", "Text": "Revert Script: {0}" },
+    { "Key": "HAVOK_Script_Name_Official_Step", "Text": "Name Japanese Strings: {0}" },
+    {
+      "Key": "HAVOK_Script_Outdated",
+      "Text": "{0} was changed in the meantime. What you typed is still in the editor: copy it, then press Escape to see the script as it is now."
+    },
+    {
+      "Key": "HAVOK_Script_Undo_Elsewhere",
+      "Text": "The action script {0} was changed. It goes with another behavior file than the one that is shown."
+    },
+    { "Key": "HAVOK_Script_Find_Previous", "Text": "Previous Match" },
+    { "Key": "HAVOK_Script_Find_Next", "Text": "Next Match" },
+    {
+      "Key": "HAVOK_BehaviorScripts_Rename_TT",
+      "Text": "{0} name this event. After a rename, change them too: the lines that name it are listed below. In Dark Souls III, the binder's other behavior files also match events by name."
+    }
+  ]
+}

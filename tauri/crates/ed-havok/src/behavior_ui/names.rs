@@ -14,6 +14,7 @@ use super::{index_of, BehaviorContents, Shown};
 use crate::behavior_core::{Behavior, EventUse, FileChanges, Symbols};
 use crate::doc_model::{gone, HavokMeta, IndexRole, Place};
 use crate::editor_ui::{args, flag, text, Search};
+use crate::scripts::is_named;
 
 pub(super) fn register(r: &mut Registry) {
     r.list("behavior/names", Arc::new(Names));
@@ -30,10 +31,12 @@ enum EventFilter {
     Used,
     Unused,
     Duplicates,
+    NamedByScript,
+    NotNamedByScript,
 }
 
 /// `{ view, contents, text, exact, events }`. Cells: the index, the name, where an event leads or how often it is used, and `1` for
-/// one whose name another has too.
+/// one whose name another has too, and `1` for one that a script names.
 struct Names;
 
 #[derive(Deserialize)]
@@ -119,6 +122,7 @@ impl ListSource for Names {
         let (behavior, changes) = (shown.behavior(), shown.changes()?);
         let uses = (role == IndexRole::Event).then(|| shown.event_uses());
         let is_double = duplicates(&shown);
+        let is_named = is_named(project, shown.file);
         let filter = search.filter();
         let has = |index: u32, name: &str| {
             let uses = uses.as_ref().and_then(|uses| uses.get(index as usize)).map(Vec::as_slice).unwrap_or_default();
@@ -128,6 +132,8 @@ impl ListSource for Names {
                 EventFilter::Used => !uses.is_empty(),
                 EventFilter::Unused => uses.is_empty(),
                 EventFilter::Duplicates => is_double(name),
+                EventFilter::NamedByScript => is_named(name),
+                EventFilter::NotNamedByScript => !is_named(name),
             };
             if !is_kept || filter.is_empty() {
                 return is_kept;
@@ -150,7 +156,7 @@ impl ListSource for Names {
         };
         let (behavior, changes) = (shown.behavior(), shown.changes()?);
         let uses = (role == IndexRole::Event).then(|| shown.event_uses());
-        let is_double = duplicates(&shown);
+        let (is_double, is_named) = (duplicates(&shown), is_named(project, shown.file));
         let picked: Vec<_> = shown.picked(contents).iter().filter_map(index_of).collect();
         let names = behavior.names(role).unwrap_or_default();
         let row = |id: &u32| {
@@ -163,6 +169,7 @@ impl ListSource for Names {
                 name.to_owned(),
                 uses.map(|uses| suffix(project, &behavior, uses)).unwrap_or_default(),
                 flag(uses.is_some() && is_double(name)),
+                flag(uses.is_some() && is_named(name)),
             ];
             ListRow {
                 vanilla: status(&changes, role, index),

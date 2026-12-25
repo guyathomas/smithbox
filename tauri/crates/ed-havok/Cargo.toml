@@ -20,11 +20,13 @@ sb-containers.workspace = true
 sb-fields.workspace = true
 sb-havok.workspace = true
 sb-io.workspace = true
+sb-lua = { path = "../sb-lua" }
 sb-params.workspace = true
 sb-scripts.workspace = true
 ed-param.workspace = true
 fancy-regex.workspace = true
 indexmap.workspace = true
+mlua.workspace = true
 parking_lot.workspace = true
 serde.workspace = true
 serde_json.workspace = true

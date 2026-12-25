@@ -17,6 +17,7 @@ use crate::bank::{file_name, is_behavior_graph, open_binder, open_file, Category
 use crate::behavior_core::lock;
 use crate::behavior_ui::{self, BehaviorContents};
 use crate::doc_model::HavokDocs;
+use crate::scripts;
 
 pub(super) fn register(r: &mut Registry) {
     r.task("havok/view/show", |cx, args: ShowHavok| show(&cx, &args));
@@ -167,7 +168,7 @@ fn find(project: &Project, wanted: &ShowHavok, path: &VfsPath, link: &HavokLinkT
 
 /// Follows a link, which is what comes after the editor's id, in the active view: `select/<category>/<binder>/<file>`, and
 /// `select/<binder>/<file>` in the Behavior Editor. That one also has `event/<index>` and `variable/<index>` for the file that is
-/// shown, and `register/<character>/<id>,<id>…` for animations that need clips.
+/// shown, `script/<name>/<line>` for its scripts, and `register/<character>/<id>,<id>…` for animations that need clips.
 pub(crate) fn navigate(project: &mut Project, editor: &'static str, command: &[&str]) -> Result<()> {
     let unknown = || AppError::unsupported(format!("There is no \"{editor}/{}\"", command.join("/")));
     if let ["register", character, ids] = command {
@@ -178,6 +179,7 @@ pub(crate) fn navigate(project: &mut Project, editor: &'static str, command: &[&
     let (category, binder, file) = match command {
         ["event", index] if editor == BEHAVIOR => return show_name(project, BehaviorContents::Events, index),
         ["variable", index] if editor == BEHAVIOR => return show_name(project, BehaviorContents::Variables, index),
+        ["script", name, line] if editor == BEHAVIOR => return scripts::navigate(project, name, line),
         ["select", binder, file, ..] if editor == BEHAVIOR => (Category::Behavior, *binder, *file),
         ["select", category, binder, file, ..] if editor != BEHAVIOR => (category.parse()?, *binder, *file),
         _ => return Err(unknown()),
@@ -262,7 +264,7 @@ pub(super) fn is_of_type(binder: &str, setting: i32) -> bool {
 
 /// Before the page hears of an undo or redo, the view shows the file or the binder that it changed.
 pub(crate) fn show_step(project: &mut Project, view: HistoryId, docs: &[DocId]) {
-    if let Some(doc) = docs.first() {
+    if let Some(doc) = docs.first().filter(|doc| !scripts::show_step(project, view, **doc)) {
         show_doc(project, view, *doc);
     }
 }

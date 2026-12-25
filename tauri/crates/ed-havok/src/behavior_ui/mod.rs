@@ -99,6 +99,10 @@ impl<'a> Shown<'a> {
         Ok(symbols.map(|symbols| Self { project, views, state: &found.behavior, view, file, doc, symbols }))
     }
 
+    fn names(&self, role: IndexRole) -> Vec<String> {
+        self.behavior().names(role).unwrap_or_default().iter().map(str::to_owned).collect()
+    }
+
     /// For commands that only make sense while there is one.
     fn need(project: &'a Project, view: u32) -> Result<Self> {
         Self::of(project, view)?.ok_or_else(|| AppError::not_loaded("The view shows no behavior"))
@@ -140,6 +144,20 @@ impl<'a> Shown<'a> {
         let field = if role == IndexRole::Event { "eventNames" } else { "variableNames" };
         self.symbols.string_data.field(self.doc.document(), field)
     }
+}
+
+/// The names of the events of a view's behavior, and that of the one that is selected.
+pub(crate) fn event_names(project: &Project, view: u32) -> Result<(Vec<String>, Option<String>)> {
+    let Some(shown) = Shown::of(project, view)? else { return Ok(Default::default()) };
+    let names = shown.names(IndexRole::Event);
+    let chosen = shown.chosen().filter(|_| shown.state.contents == BehaviorContents::Events);
+    let index = chosen.and_then(|name| usize::try_from(index_of(&name)?).ok());
+    let chosen = index.and_then(|index| names.get(index).cloned());
+    Ok((names, chosen))
+}
+
+pub(crate) fn variable_names(project: &Project, view: u32) -> Result<Vec<String>> {
+    Ok(Shown::of(project, view)?.map(|shown| shown.names(IndexRole::Variable)).unwrap_or_default())
 }
 
 /// Which event or variable a name is.

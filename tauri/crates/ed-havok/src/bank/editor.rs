@@ -8,6 +8,7 @@ use sb_project::project_model::{self, ProjectModel};
 use sb_settings::Localization;
 
 use crate::editor_ui::{self, HavokViews};
+use crate::scripts::{Script, Scripts};
 
 use super::{saving, HavokBank, ObjectNames, BEHAVIOR, HAVOK};
 
@@ -16,6 +17,14 @@ use super::{saving, HavokBank, ObjectNames, BEHAVIOR, HAVOK};
 pub enum HavokEditor {
     Havok,
     Behavior,
+}
+
+impl HavokEditor {
+    /// Those with a text, which only the Behavior Editor has.
+    fn scripts(self, project: &Project) -> impl Iterator<Item = &Script> {
+        let scripts = project.parts.get::<Scripts>().ok().filter(|_| self == Self::Behavior);
+        scripts.into_iter().flat_map(Scripts::iter).filter(|script| script.error.is_none())
+    }
 }
 
 impl Editor for HavokEditor {
@@ -41,6 +50,9 @@ impl Editor for HavokEditor {
         }
         cx.edit(|project| {
             HavokBank::close_all(project, self.id())?;
+            if *self == Self::Behavior {
+                Scripts::close_all(project)?;
+            }
             let bank = project.parts.get_or_default::<HavokBank>();
             bank.names = names;
             bank.statuses.clear();
@@ -49,7 +61,9 @@ impl Editor for HavokEditor {
     }
 
     fn unload(&self, project: &mut Project) {
-        if let Err(error) = HavokBank::close_all(project, self.id()) {
+        let is_behavior = *self == Self::Behavior;
+        let scripts = if is_behavior { Scripts::close_all(project) } else { Ok(()) };
+        if let Err(error) = HavokBank::close_all(project, self.id()).and(scripts) {
             tracing::error!("The Havok files weren't closed: {error}");
         }
     }
@@ -69,6 +83,9 @@ impl Editor for HavokEditor {
             binder.open_files().for_each(|(entry, doc)| add(binder.title(entry), doc));
         }
         unsaved.sort_by_cached_key(|file| to_lower_invariant(&file.name));
+        unsaved.extend(self.scripts(project).filter(|script| documents.is_unsaved(script.doc)).map(|script| {
+            UnsavedFile { editor: self.id().to_owned(), name: script.name.clone(), doc: Some(script.doc) }
+        }));
         unsaved
     }
 
@@ -91,7 +108,8 @@ impl Editor for HavokEditor {
     fn mark_unsaved(&self, project: &mut Project) {
         let Ok(bank) = project.parts.get::<HavokBank>() else { return };
         let binders = bank.binders().filter(|binder| binder.is_in(self.id()));
-        let docs: Vec<_> = binders.flat_map(|binder| binder.open_files().map(|(_, doc)| doc)).collect();
+        let docs = binders.flat_map(|binder| binder.open_files().map(|(_, doc)| doc));
+        let docs: Vec<_> = docs.chain(self.scripts(project).map(|script| script.doc)).collect();
         docs.into_iter().for_each(|doc| project.mark_unsaved(doc));
     }
 }

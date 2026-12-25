@@ -1,0 +1,207 @@
+[
+  {
+    "Name": "passes",
+    "Text": "GetSpEffectID = 1116\nTRUE = 1\nfunction Update()\n  if env(GetSpEffectID, 100) == TRUE then act(Unknown, 1) end\nend\nUnknown = 3\nglobal = {}\nfunction dummy() end\nglobal.__index = function(table, element) return dummy end\nsetmetatable(_G, global)\n",
+    "Companions": [],
+    "Problems": [],
+    "Functions": 2,
+    "Names": 2
+  },
+  {
+    "Name": "syntax",
+    "Text": "function Update()\n  x = = 1\nend",
+    "Companions": [],
+    "Problems": [
+      [
+        "Error",
+        2,
+        "The script isn't written correctly here: unexpected symbol near '='"
+      ]
+    ],
+    "Functions": 0,
+    "Names": 0
+  },
+  {
+    "Name": "unfinished",
+    "Text": "function Update()\n  x = 1\n",
+    "Companions": [],
+    "Problems": [
+      [
+        "Error",
+        3,
+        "The script isn't written correctly here: 'end' expected near '<eof>'"
+      ]
+    ],
+    "Functions": 0,
+    "Names": 0
+  },
+  {
+    "Name": "runtime",
+    "Text": "x = 1\ny = nil + 1\n",
+    "Companions": [],
+    "Problems": [
+      [
+        "Error",
+        2,
+        "The script stops with an error while loading: attempt to perform arithmetic on a nil value"
+      ]
+    ],
+    "Functions": 0,
+    "Names": 0
+  },
+  {
+    "Name": "runtime_call",
+    "Text": "function f(a)\n  return a.b.c\nend\nf({})\n",
+    "Companions": [],
+    "Problems": [
+      [
+        "Error",
+        2,
+        "The script stops with an error while loading: attempt to index a nil value"
+      ]
+    ],
+    "Functions": 0,
+    "Names": 0
+  },
+  {
+    "Name": "endless",
+    "Text": "while true do end",
+    "Companions": [],
+    "Problems": [
+      [
+        "Error",
+        -1,
+        "The script never finishes loading (it seems to loop forever)."
+      ]
+    ],
+    "Functions": 0,
+    "Names": 0
+  },
+  {
+    "Name": "overwritten",
+    "Text": "function SetTurnSpeed(a) act(2004, a) end\nSetTurnSpeed = 5\n  SetTurnSpeed = 2004\nglobal = {}\nfunction dummy() end\nglobal.__index = function(table, element) return dummy end\nsetmetatable(_G, global)\n",
+    "Companions": [],
+    "Problems": [
+      [
+        "Error",
+        3,
+        "SetTurnSpeed is a function, but is later replaced by a number. Anything calling SetTurnSpeed will fail in game."
+      ]
+    ],
+    "Functions": 1,
+    "Names": 0
+  },
+  {
+    "Name": "undefined",
+    "Text": "function Update(hand)\n  env(GetSpEffectID, 1)\n  act(GetSpEffectID, 1)\n  env(hand, 1)\n  for id in pairs({}) do act(id) end\n  for i = 1, 2 do act(i) end\n  local a, b = 1, 2\n  env(a) act(b)\n  act(Text, 1) act(Yes) x.act(No) act(Update)\nend\nText = \"a\"\nYes = true\nglobal = {}\nfunction dummy() end\nglobal.__index = function(table, element) return dummy end\nsetmetatable(_G, global)\n",
+    "Companions": [],
+    "Problems": [
+      [
+        "Error",
+        2,
+        "env(GetSpEffectID, ...) uses GetSpEffectID, which isn't defined, so the game gets no number."
+      ],
+      [
+        "Error",
+        9,
+        "act(Text, ...) uses Text, which is a string, not a number."
+      ],
+      [
+        "Error",
+        9,
+        "act(Yes, ...) uses Yes, which is a boolean, not a number."
+      ],
+      [
+        "Error",
+        9,
+        "act(Update, ...) uses Update, which is a function, not a number."
+      ]
+    ],
+    "Functions": 2,
+    "Names": 0
+  },
+  {
+    "Name": "game_names",
+    "Text": "T = {}\nT[HKB_STATE_A] = 1\nT[HKB_STATE_B] = 2\nif T[HKB_STATE_A] == 2 then error('the same') end\nglobal = {}\nfunction dummy() end\nglobal.__index = function(table, element) return dummy end\nsetmetatable(_G, global)\n",
+    "Companions": [],
+    "Problems": [
+      [
+        "Warning",
+        -1,
+        "The script uses names no script defines, so they are taken to come from the game: HKB_STATE_A, HKB_STATE_B"
+      ]
+    ],
+    "Functions": 1,
+    "Names": 0
+  },
+  {
+    "Name": "many_game_names",
+    "Text": "T10 = { [NAME_10] = 1 }\nT11 = { [NAME_11] = 1 }\nT12 = { [NAME_12] = 1 }\nT13 = { [NAME_13] = 1 }\nT14 = { [NAME_14] = 1 }\nT15 = { [NAME_15] = 1 }\nT16 = { [NAME_16] = 1 }\nT17 = { [NAME_17] = 1 }\nT18 = { [NAME_18] = 1 }\nT19 = { [NAME_19] = 1 }\nT20 = { [NAME_20] = 1 }\nT21 = { [NAME_21] = 1 }\nT22 = { [NAME_22] = 1 }\nT23 = { [NAME_23] = 1 }\nglobal = {}\nfunction dummy() end\nglobal.__index = function(table, element) return dummy end\nsetmetatable(_G, global)\n",
+    "Companions": [],
+    "Problems": [
+      [
+        "Warning",
+        -1,
+        "The script uses names no script defines, so they are taken to come from the game: NAME_10, NAME_11, NAME_12, NAME_13, NAME_14, NAME_15, NAME_16, NAME_17, NAME_18, NAME_19, NAME_20, NAME_21, …"
+      ]
+    ],
+    "Functions": 1,
+    "Names": 0
+  },
+  {
+    "Name": "companions",
+    "Text": "T = { [FALSE] = 1 }\nfunction b() return a() end\nb()\nglobal = {}\nfunction dummy() end\nglobal.__index = function(table, element) return dummy end\nsetmetatable(_G, global)\n",
+    "Companions": [
+      [
+        "first.hks",
+        "FALSE = 0\nfunction a() return 1 end\nglobal = {}\nfunction dummy() end\nglobal.__index = function(table, element) return dummy end\nsetmetatable(_G, global)\n"
+      ]
+    ],
+    "Problems": [],
+    "Functions": 1,
+    "Names": 0
+  },
+  {
+    "Name": "broken_companion",
+    "Text": "x = 1\nglobal = {}\nfunction dummy() end\nglobal.__index = function(table, element) return dummy end\nsetmetatable(_G, global)\n",
+    "Companions": [
+      [
+        "broken.hks",
+        "function ("
+      ],
+      [
+        "stops.hks",
+        "y = nil + 1"
+      ],
+      [
+        "worse.hks",
+        "end"
+      ]
+    ],
+    "Problems": [
+      [
+        "Warning",
+        -1,
+        "These scripts that load with this one have errors of their own, so names they define may be missing: broken.hks, worse.hks"
+      ]
+    ],
+    "Functions": 1,
+    "Names": 0
+  },
+  {
+    "Name": "engine",
+    "Text": "V = hkVector4.new(1, 2, 3)\nW = V:Cross(V):Normalize()\nQ = hkbGetBoneLocalSpace(1):rotation()\nhkbSetVariable('a', hkbGetVariable('b') + env(1) )\nif hkbIsNodeActive('x') or hkbIsBoneValid(1) then error('no') end\nif hkbGetHandleEventName(1) ~= '' then error('no') end\nM = math.mod(5, 3) + math.pow(2, 3) + table.getn({ 1, 2 }) + unpack({ 1 })\nglobal = {}\nfunction dummy() end\nglobal.__index = function(table, element) return dummy end\nsetmetatable(_G, global)\n",
+    "Companions": [],
+    "Problems": [],
+    "Functions": 1,
+    "Names": 0
+  },
+  {
+    "Name": "made_up",
+    "Text": "function f1_local2() end\nf1_local2 = 3\nfunction Real() end\nReal, Other = Real, 1\nglobal = {}\nfunction dummy() end\nglobal.__index = function(table, element) return dummy end\nsetmetatable(_G, global)\n",
+    "Companions": [],
+    "Problems": [],
+    "Functions": 2,
+    "Names": 0
+  }
+]

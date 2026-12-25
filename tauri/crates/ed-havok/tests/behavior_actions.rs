@@ -126,7 +126,7 @@ fn states_are_copied_joined_and_made_new() {
     page.apply(&form, json!({ "new-event": ["1"], "event-name": ["W_Stop"], "from": ["-1"] })).unwrap();
     assert!(page.label().starts_with("Locomotion_SM"), "{}", page.label());
     let added = page.list("Events", json!({ "text": "W_Stop" }));
-    assert_eq!(added[0]["cells"], json!([count.to_string(), "W_Stop", "→ Locomotion_SM › Idle", ""]));
+    assert_eq!(added[0]["cells"], json!([count.to_string(), "W_Stop", "→ Locomotion_SM › Idle", "", ""]));
 
     let selector = page.object("Selectors", "Attack3050_CMSG");
     let form = json!({ "kind": "NewAction", "object": selector });

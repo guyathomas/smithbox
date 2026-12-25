@@ -1,12 +1,13 @@
 import { resource, type ProjectApi, type ProjectId } from '$lib/api'
 import { afterSelecting } from '$lib/kit'
-import { Job } from '$lib/shell'
+import { Job, openPanel } from '$lib/shell'
 import type { BehaviorContents, BehaviorForm, BehaviorSelected } from '../../../bindings/ed-havok/behavior_ui'
+import type { CheckedBehaviorScript } from '../../../bindings/ed-havok/scripts'
 import { copyText, run, useHavok } from '../../hkx/ui/shared.svelte'
 
 /** Arguments of the lists. */
 export type AnimationSort = 'File' | 'Name' | 'AnimationID' | 'State'
-export type EventFilter = 'All' | 'Used' | 'Unused' | 'Duplicates'
+export type EventFilter = 'All' | 'Used' | 'Unused' | 'Duplicates' | 'NamedByScript' | 'NotNamedByScript'
 
 export const CONTENTS = [
   { id: 'Outline', label: 'HAVOK_BehaviorView_Tab_Outline', tip: 'HAVOK_BehaviorCategory_Outline_TT' },
@@ -38,6 +39,17 @@ class Options {
   /** The dialog that is open. */
   form = $state.raw<BehaviorForm | null>(null)
   readonly edits = new Job()
+  /** Reads the scripts that go with the file. */
+  readonly scripts = new Job()
+  /** The file whose scripts are being read. */
+  unread: number | null = null
+  readonly checking = new Job<CheckedBehaviorScript>()
+  /** The last check of a script. */
+  checked = $state.raw<CheckedBehaviorScript | null>(null)
+  /** The Script window takes typing. It only reads at first. */
+  isEditing = $state(false)
+  /** The last jump that the Script window followed. */
+  followed: number | undefined
   /** A paste right after a copy waits for it. */
   copying: Promise<unknown> = Promise.resolve()
 }
@@ -65,6 +77,32 @@ export function useBehavior() {
   return { api, havok, of, info, options: optionsOf(api.id, view.view) }
 }
 export type Behavior = ReturnType<typeof useBehavior>
+
+/** The scripts that go with the behavior, which are read when they weren't yet. Call it while the component is made. */
+export function useScripts({ api, havok, of, options }: Pick<Behavior, 'api' | 'havok' | 'of' | 'options'>) {
+  const scripts = resource(() => api.call('behavior/scripts', of), {
+    outdated: (event) =>
+      havok.isMine(event) ||
+      ((event.kind === 'files-changed' || event.kind === 'doc-changed') && event.project === api.id),
+  })
+  $effect(() => {
+    if (!scripts.value) return
+    const { unread } = scripts.value
+    // Several panels ask for them. A failure isn't tried again and again
+    if (unread === options.unread) return
+    options.unread = unread
+    if (unread !== null) {
+      void options.scripts.run((more) => api.startTask('behavior/scripts/load', { ...of, again: false }, more))
+    }
+  })
+  return scripts
+}
+
+/** Opens the Script window at a line, from 0, of a script. */
+export function showScript({ api, of }: Pick<Behavior, 'api' | 'of'>, path: string, line: number) {
+  run(api.call('behavior/script/show', { ...of, path, line, from: null }))
+  openPanel('behavior/script', { ...of, focus: true })
+}
 
 /** For what is selected, also when that was clicked just now. */
 export const doSelected = (

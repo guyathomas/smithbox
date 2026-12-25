@@ -8,9 +8,16 @@
   import { item } from '../../hkx/ui/menus'
   import { actionsOf } from './actions.svelte'
   import { copyText, run, withSelected, type EventFilter, type Behavior } from './shared.svelte'
+  import ScriptStatus from './ScriptStatus.svelte'
   import Top from './Top.svelte'
 
-  let { behavior, info }: { behavior: Behavior; info: BehaviorViewInfo } = $props()
+  interface Props {
+    behavior: Behavior
+    info: BehaviorViewInfo
+    /** Some go with the behavior. */
+    hasScripts: boolean
+  }
+  let { behavior, info, hasScripts }: Props = $props()
   const { api, havok, of, options } = untrack(() => behavior)
   // The other list has another component
   const contents = untrack(() => info.contents)
@@ -24,6 +31,7 @@
     'Used',
     'Unused',
     ...(info.hasDuplicateEvents ? (['Duplicates'] as const) : []),
+    ...(hasScripts ? (['NamedByScript', 'NotNamedByScript'] as const) : []),
   ])
   const filter = $derived(filters.includes(options.events) ? options.events : 'All')
   const args = $derived({ ...of, contents, ...options.search, ...(isEvents ? { events: filter } : {}) })
@@ -51,11 +59,16 @@
 </script>
 
 {#snippet name({ cells, vanilla }: ListRow)}
-  {const [index, text, leads, isDouble] = $derived(cells)}
+  {const [index, text, leads, isDouble, isInScript] = $derived(cells)}
   <span class="name"><VanillaMark status={vanilla}>{index}: {text}</VanillaMark></span>
   {#if isDouble}
     <span class="double" {@attach tooltip({ text: t('HAVOK_EventView_Duplicate_TT'), wide: true })}>
       {t('HAVOK_EventView_Duplicate_Tag')}
+    </span>
+  {/if}
+  {#if isInScript}
+    <span class="script" {@attach tooltip(t('HAVOK_EventView_Filter_NamedByScript_TT'))}>
+      {t('HAVOK_EventView_Script_Tag')}
     </span>
   {/if}
   <span class="leads kit-cut">{leads}</span>
@@ -106,6 +119,7 @@
       onclick={copy}
     />
   </Top>
+  {#if isEvents && hasScripts}<ScriptStatus {behavior} />{/if}
   {#if isEvents && !info.events}
     <div class="none">
       <p>{t('HAVOK_EventView_No_Events')}</p>
@@ -152,6 +166,11 @@
 
   .double {
     color: var(--ImGui_Warning_Text_Color);
+    white-space: nowrap;
+  }
+
+  .script {
+    color: var(--kit-muted);
     white-space: nowrap;
   }
 

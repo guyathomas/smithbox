@@ -61,6 +61,19 @@ impl Source {
         self.profile
     }
 
+    pub(crate) fn files(&self) -> &ProjectFiles {
+        &self.files
+    }
+
+    pub(crate) fn options(&self) -> &ReadOptions {
+        &self.options
+    }
+
+    /// Texts in the user's language.
+    pub(crate) fn text(&self) -> &Text {
+        &self.text
+    }
+
     fn system(&self, from: From) -> &dyn FileSystem {
         match from {
             From::Project => self.files.fs(),
