@@ -1109,6 +1109,8 @@ name = "ed-animation"
 version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
+ "chrono",
+ "ed-preview",
  "ed-project",
  "flate2",
  "indexmap",
@@ -1116,6 +1118,7 @@ dependencies = [
  "rayon",
  "roxmltree",
  "sb-anim",
+ "sb-assets",
  "sb-clip",
  "sb-containers",
  "sb-contract",

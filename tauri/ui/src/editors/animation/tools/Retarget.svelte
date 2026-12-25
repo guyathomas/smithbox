@@ -15,9 +15,8 @@
   import { report } from '$lib/shell'
   import { run, useAnimations } from '../ui/shared.svelte'
   import BoneMap from './BoneMap.svelte'
-  import Field from './Field.svelte'
+  import Fit from './Fit.svelte'
   import Page from './Page.svelte'
-  import Vector from './Vector.svelte'
 
   const animations = useAnimations()
   const { api, shared } = animations
@@ -223,55 +222,7 @@
     />
 
     <Section title={t('ANIM_Retarget_Settings')} tip={t('ANIM_Retarget_Settings_TT')}>
-      <Checkbox
-        checked={preset.scale === null}
-        tip={t('ANIM_Retarget_Auto_Scale_TT')}
-        onchange={(on) => change({ scale: on ? null : map.scale })}
-      >
-        {t('ANIM_Retarget_Auto_Scale', map.scale.toFixed(3))}
-      </Checkbox>
-      {#if preset.scale !== null}
-        <Field
-          label="ANIM_Retarget_Scale"
-          tip="ANIM_Retarget_Auto_Scale_TT"
-          bind:value={() => preset.scale ?? map.scale, (scale) => change({ scale })}
-          range={{ min: 0.01, max: 100, step: 0.05, perUnit: 1000 }}
-        />
-      {/if}
-      <Checkbox
-        checked={preset.rootMotion}
-        tip={t('ANIM_Retarget_Root_Motion_TT')}
-        onchange={(rootMotion) => change({ rootMotion })}
-      >
-        {t('ANIM_Retarget_Root_Motion')}
-      </Checkbox>
-      <Vector
-        label="ANIM_Retarget_Master_Offset"
-        tip="ANIM_Retarget_Master_Offset_TT"
-        value={preset.masterOffset}
-        digits={3}
-        target={pairName}
-        onchange={(axis, value, of) => {
-          if (of !== pairName) return
-          const [x, y, z] = preset.masterOffset
-          change({ masterOffset: [axis === 0 ? value : x, axis === 1 ? value : y, axis === 2 ? value : z] })
-        }}
-      />
-      <Checkbox
-        checked={preset.levelFirstFrame}
-        tip={t('ANIM_Retarget_Level_First_TT')}
-        onchange={(levelFirstFrame) => change({ levelFirstFrame })}
-      >
-        {t('ANIM_Retarget_Level_First')}
-      </Checkbox>
-      <div class="line">
-        <Button
-          disabled={preset.masterOffset.every((part) => part === 0)}
-          onclick={() => change({ masterOffset: [0, 0, 0] })}
-        >
-          {t('ANIM_Retarget_Master_Reset')}
-        </Button>
-      </div>
+      <Fit {preset} scale={map.scale} target={pairName} motion onchange={change} />
       <div
         class="named"
         {@attach tooltip({

@@ -32,7 +32,7 @@ The batch of the Batch tool is `page::batch`. Undo doesn't change it, but clips 
 ## Left for others
 
 - The timeline, playback and the Bones tool: [havok-anim-timeline-ui](havok-anim-timeline-ui.md).
-- The tool for FBX files: havok-anim-fbx. The others are in [havok-anim-tools-ui](havok-anim-tools-ui.md).
+- The tool for FBX files is in [havok-anim-fbx](havok-anim-fbx.md), the others are in [havok-anim-tools-ui](havok-anim-tools-ui.md).
 - The viewport with "Show Skeleton" and the Configuration tool: havok-anim-viewport.
 
 ## To verify by hand

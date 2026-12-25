@@ -1,5 +1,12 @@
 /** What is typed and picked in the tools, which stays while no panel shows it. */
 import { SvelteSet } from 'svelte/reactivity'
+import type {
+  FbxFile,
+  FbxHandedness,
+  FbxMissingBones,
+  FbxReport,
+  FbxRootMotion,
+} from '../../../bindings/ed-animation/fbx'
 import type { KeyEase } from '../../../bindings/ed-animation/keying'
 import type {
   RetargetCharacter,
@@ -117,6 +124,45 @@ export class RetargetForm {
   }
 }
 
+export class FbxForm {
+  handedness = $state<FbxHandedness>('FlipZ')
+  /** Whether root motion is written, if there is some. */
+  withMotion = $state(true)
+  withMesh = $state(false)
+  /** Whether the clips that are picked together become takes of one file. */
+  oneFile = $state(true)
+  /** The file to import from. */
+  file = $state.raw<FbxFile>()
+  take = $state('')
+  retarget = $state(false)
+  motion = $state<FbxRootMotion>('Keep')
+  node = $state<string>()
+  bone = $state<string>()
+  missing = $state<FbxMissingBones>('KeepClip')
+  /** The name of a new clip. */
+  name = $state('')
+  /** The bone map for the skeleton of the file. */
+  preset = $state.raw<RetargetPreset>()
+  presetOf = $state('')
+  bones = $state('')
+  unmatched = $state(false)
+  /** What was done last. */
+  report = $state.raw<FbxReport>()
+  readonly job = new Job<unknown>()
+  private clip?: number
+
+  show(clip: number, name: string) {
+    if (clip !== this.clip) this.name = name
+    this.clip = clip
+  }
+
+  /** Takes over what fits a file that was opened. */
+  open(file: FbxFile) {
+    ;[this.file, this.take, this.retarget] = [file, file.take, file.retarget]
+    ;[this.motion, this.node, this.report] = [file.rootMotion, file.rootNodes[0], undefined]
+  }
+}
+
 export class ToolForms {
   readonly constraint = new ConstraintForm()
   readonly root = new RootForm()
@@ -124,4 +170,5 @@ export class ToolForms {
   readonly pose = new PoseForm()
   readonly transition = new TransitionForm()
   readonly retarget = new RetargetForm()
+  readonly fbx = new FbxForm()
 }

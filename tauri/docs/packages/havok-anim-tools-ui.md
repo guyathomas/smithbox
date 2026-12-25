@@ -30,7 +30,7 @@ Layers, constraints, root motion, batches, the pose library, transitions and ret
 ## Left for others
 
 - Aiming and following are seen in the picture, and a pose or a transition, too: havok-anim-viewport.
-- The menu "Retarget" of other editors' characters and FBX files as a source: havok-anim-fbx.
+- FBX files as a source are in the tool of [havok-anim-fbx](havok-anim-fbx.md).
 
 ## To verify by hand
 

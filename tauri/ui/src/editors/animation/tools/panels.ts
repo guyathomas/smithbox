@@ -46,4 +46,9 @@ defineTools({
     category: 'EDITOR_ToolCategory_Animation',
     load: () => import('./Retarget.svelte'),
   },
+  'animation/fbx': {
+    title: 'ANIM_Tool_Fbx',
+    category: 'EDITOR_ToolCategory_Animation',
+    load: () => import('./Fbx.svelte'),
+  },
 })

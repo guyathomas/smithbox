@@ -13,6 +13,8 @@ sb-project.workspace = true
 sb-edit.workspace = true
 sb-core.workspace = true
 ed-project.workspace = true
+ed-preview.workspace = true
+sb-assets.workspace = true
 sb-containers.workspace = true
 sb-io.workspace = true
 sb-resources.workspace = true
@@ -21,6 +23,7 @@ sb-scripts.workspace = true
 sb-anim = { path = "../sb-anim" }
 sb-clip = { path = "../sb-clip" }
 sb-fbx = { path = "../sb-fbx" }
+chrono.workspace = true
 flate2.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
