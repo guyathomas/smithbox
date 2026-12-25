@@ -1,7 +1,7 @@
 import { resource, type ProjectApi, type ProjectId } from '$lib/api'
 import { afterSelecting } from '$lib/kit'
 import { Job } from '$lib/shell'
-import type { BehaviorContents, BehaviorSelected } from '../../../bindings/ed-havok/behavior_ui'
+import type { BehaviorContents, BehaviorForm, BehaviorSelected } from '../../../bindings/ed-havok/behavior_ui'
 import { copyText, run, useHavok } from '../../hkx/ui/shared.svelte'
 
 /** Arguments of the lists. */
@@ -35,6 +35,11 @@ class Options {
   /** Compares the file with the game's. */
   readonly changes = new Job()
   readonly animations = new Job()
+  /** The dialog that is open. */
+  form = $state.raw<BehaviorForm | null>(null)
+  readonly edits = new Job()
+  /** A paste right after a copy waits for it. */
+  copying: Promise<unknown> = Promise.resolve()
 }
 
 const options = new Map<ProjectId, Map<number, Options>>()
@@ -62,15 +67,14 @@ export function useBehavior() {
 export type Behavior = ReturnType<typeof useBehavior>
 
 /** For what is selected, also when that was clicked just now. */
-export const withSelected = (
+export const doSelected = (
   { api, of }: { api: ProjectApi; of: { view: number } },
   act: (selected: BehaviorSelected) => unknown,
 ) =>
-  run(
-    afterSelecting(async () => {
-      const selected = await api.call('behavior/view/selected', of)
-      if (selected) await act(selected)
-    }),
-  )
+  afterSelecting(async () => {
+    const selected = await api.call('behavior/view/selected', of)
+    if (selected) await act(selected)
+  })
+export const withSelected = (...args: Parameters<typeof doSelected>) => run(doSelected(...args))
 
 export { copyText, run }

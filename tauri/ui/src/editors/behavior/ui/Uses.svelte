@@ -2,8 +2,11 @@
      `HavokEventView.cs` and `HavokVariableView.cs`). A click shows it in the outline. -->
 <script lang="ts">
   import { useProject, type ListRow } from '$lib/api'
-  import { Button, Section, t, tooltip, VirtualList } from '$lib/kit'
+  import { Button, Section, t, tooltip, VirtualList, type MenuItem } from '$lib/kit'
+  import { Job, report } from '$lib/shell'
   import type { BehaviorSelected } from '../../../bindings/ed-havok/behavior_ui'
+
+  import { item } from '../../hkx/ui/menus'
 
   interface Props {
     selected: BehaviorSelected
@@ -22,6 +25,28 @@
     variables: ['HAVOK_VariableView_Bindings', 'HAVOK_VariableView_Bindings_TT'],
     objects: ['HAVOK_UsedBy_Header', 'HAVOK_UsedBy_Header_TT'],
   } as const
+  function menu(row: ListRow | undefined): MenuItem[] {
+    if (!row?.cells.length) return []
+    const unlink = async () => {
+      const failure = await editing.run((more) =>
+        api.startTask('behavior/do', { view, action: { kind: 'Unlink', row: row.id } }, more),
+      )
+      if (failure) report(failure)
+    }
+    if (kind === 'objects') {
+      const others = selected.uses - 1
+      const tip = others ? t('HAVOK_UsedBy_Unlink_TT', others) : t('HAVOK_UsedBy_Unlink_Last_TT')
+      return [item('HAVOK_UsedBy_Unlink', unlink, { tip })]
+    }
+    if (kind === 'variables') {
+      return [
+        item('HAVOK_BehaviorActions_Remove_Binding', unlink, { tip: t('HAVOK_BehaviorActions_Remove_Binding_TT') }),
+      ]
+    }
+    const key = row.cells[3] ? 'HAVOK_BehaviorActions_Delete_Transition' : 'HAVOK_EventView_Set_None'
+    return [item(key, unlink, { tip: t(`${key}_TT`) })]
+  }
+  const editing = new Job()
   const title = $derived(t(headings[kind][0], selected.uses))
   /** So many rows are shown without scrolling, as in C#. */
   const MOST = 8
@@ -63,6 +88,8 @@
             label={title}
             row={use}
             multiple={false}
+            {menu}
+            menuSelects={false}
             outdated={(event) =>
               (event.kind === 'view-changed' && event.project === api.id && event.editor === 'behavior') ||
               (event.kind === 'doc-changed' && event.project === api.id)

@@ -1,7 +1,7 @@
 <!-- A question with fields. The fields change a draft of the caller's; Apply alone applies it, and Enter in a field doesn't.
      Cancel, the cross and Escape close it. A press beside it does nothing, so that no draft is lost by a slip. -->
 <script lang="ts">
-  import type { Snippet } from 'svelte'
+  import { untrack, type Snippet } from 'svelte'
   import { t } from './backend.svelte'
   import Button from './Button.svelte'
   import { finishEdits } from './edit.svelte'
@@ -58,14 +58,16 @@
     error = undefined
     busy = false
     dialog.showModal()
+    // It is no reason to open it again
+    const isDangerous = untrack(() => danger)
     // The first field, not the cross in the title
     const first =
       dialog.querySelector<HTMLElement>('[autofocus]') ??
-      (danger
+      (isDangerous
         ? undefined
         : dialog.querySelector<HTMLElement>('.kit-dialog-body :is(input, textarea, select, button)')) ??
       dialog.querySelector<HTMLElement>(
-        danger ? '.kit-dialog-buttons [data-cancel]' : '.kit-dialog-buttons [data-apply]',
+        isDangerous ? '.kit-dialog-buttons [data-cancel]' : '.kit-dialog-buttons [data-apply]',
       )
     first?.focus()
     if (first instanceof HTMLInputElement) first.select()

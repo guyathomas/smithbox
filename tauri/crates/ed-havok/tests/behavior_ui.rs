@@ -2,111 +2,13 @@
 
 mod common;
 
-use common::{elden_ring, World};
+use common::page::{Page, OUTLINE};
 use sb_contract::*;
-use sb_edit::Edit;
 use serde_json::{json, Value};
 
 #[test]
 fn the_page_has_the_types_of_the_commands() {
     assert_bindings("ed-havok/behavior_ui", ed_havok::behavior_ui::register);
-}
-
-/// A view with the graph that the enemies share, as the project has it.
-struct Page(World);
-
-const OUTLINE: &str = "behavior/outline";
-
-impl Page {
-    fn new() -> Self {
-        let world = World::of(ProjectType::ER, &elden_ring());
-        world.navigate("behavior", &["select", "c2010", "c9997.hkx"]).unwrap();
-        world.follow("behavior").unwrap();
-        world.task::<()>("behavior/changes/load", json!({ "view": 0 })).unwrap();
-        Self(world)
-    }
-
-    fn info(&self) -> Value {
-        self.0.call("behavior/view/info", json!({ "view": 0 })).unwrap()
-    }
-
-    fn selected(&self) -> Value {
-        self.0.call("behavior/view/selected", json!({ "view": 0 })).unwrap()
-    }
-
-    fn contents(&self, contents: &str) {
-        self.0.call::<()>("behavior/contents", json!({ "view": 0, "contents": contents })).unwrap();
-    }
-
-    fn outline(&self) -> Vec<Value> {
-        self.0.rows(OUTLINE, json!({ "view": 0 }))
-    }
-
-    /// The labels of the rows, each with its depth.
-    fn tree(&self) -> Vec<String> {
-        let line = |row: &Value| format!("{} {}", row["depth"], row["cells"][0].as_str().unwrap());
-        self.outline().iter().map(line).collect()
-    }
-
-    fn list(&self, contents: &str, more: Value) -> Vec<Value> {
-        let source = if matches!(contents, "Events" | "Variables") { "behavior/names" } else { "behavior/objects" };
-        self.0.rows(source, args(contents, more))
-    }
-
-    fn cells(&self, contents: &str, more: Value, cell: usize) -> Vec<String> {
-        let rows = self.list(contents, more);
-        rows.iter().map(|row| row["cells"][cell].as_str().unwrap().to_owned()).collect()
-    }
-
-    /// Selects a row of a list by its first cell, as a click does.
-    fn pick(&self, contents: &str, name: &str, mode: &str) {
-        self.contents(contents);
-        let source = if matches!(contents, "Events" | "Variables") { "behavior/names" } else { "behavior/objects" };
-        self.0.select(source, args(contents, json!({})), name, mode);
-    }
-
-    fn uses(&self) -> Vec<Value> {
-        self.0.rows("behavior/uses", json!({ "view": 0 })).iter().map(|row| row["cells"].clone()).collect()
-    }
-
-    fn show_use(&self, name: &str) {
-        self.0.select("behavior/uses", json!({ "view": 0 }), name, "Replace");
-    }
-
-    fn navigate(&self, object: &Value) {
-        self.0.call::<()>("behavior/navigate", json!({ "view": 0, "object": object })).unwrap();
-    }
-
-    fn go(&self, is_forward: bool) {
-        self.0.call::<()>("behavior/history", json!({ "view": 0, "isForward": is_forward })).unwrap();
-    }
-
-    fn target(&self) -> Value {
-        let info: Value = self.0.call("havok/properties/info", json!({ "editor": "behavior", "view": 0 })).unwrap();
-        info["target"].clone()
-    }
-
-    fn properties(&self, open: &[&str]) -> Vec<Value> {
-        let rows: Value = self.0.call("props/rows", json!({ "target": self.target(), "open": open })).unwrap();
-        rows["rows"].as_array().unwrap().clone()
-    }
-
-    fn edit(&self, edit: Value) {
-        let history = json!({ "editor": "behavior", "view": 0 });
-        let args = json!({ "target": self.target(), "history": history, "edit": edit });
-        self.0.call::<Value>("props/edit", args).unwrap();
-    }
-
-    fn undo(&self) {
-        let history = HistoryId { editor: "behavior", view: 0 };
-        self.0.host.edit_project(self.0.id, |project| project.undo(history).map(drop)).unwrap();
-    }
-}
-
-fn args(contents: &str, more: Value) -> Value {
-    let mut args = json!({ "view": 0, "contents": contents });
-    args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
-    args
 }
 
 #[test]
