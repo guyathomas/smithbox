@@ -40,7 +40,12 @@ pub fn from_base64(text: &str) -> Vec<u8> {
 pub fn hash(bytes: &[u8]) -> String {
     let mut bytes = bytes.to_vec();
     if cfg!(target_arch = "aarch64") {
-        bytes.chunks_exact_mut(4).filter(|word| **word == [0x7f, 0xc0, 0, 0]).for_each(|word| word[0] = 0xff);
+        bytes
+            .as_chunks_mut::<4>()
+            .0
+            .iter_mut()
+            .filter(|word| **word == [0x7f, 0xc0, 0, 0])
+            .for_each(|word| word[0] = 0xff);
     }
     let hash = |hash: u64, byte: &u8| (hash ^ u64::from(*byte)).wrapping_mul(0x100_0000_01b3);
     format!("{:016x}", bytes.iter().fold(0xcbf2_9ce4_8422_2325, hash))
