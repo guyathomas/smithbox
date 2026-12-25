@@ -1,7 +1,7 @@
 # Port: visual-material-core
 
 The backend of the Material Editor: the materials of a project and its game, their edits, properties, checks and scans. The lists and tools of
-the page are `visual-material-ui`.
+the page are [visual-material-ui](../packages/visual-material-ui.md).
 
 ## Where
 
@@ -50,8 +50,7 @@ The link `material/select/<path>` selects the file that a model with this path u
   of an entry), `material-uses` (`text`, `all`), `material-fix-key` (show a button for `material/entry/fix-key` with the path of the row),
   `material-texture` (a texture name for `find` and `preview`), `material-type` (when the setting for the type column is on).
 - Keys are read-only. They follow their text in the same step. Paste and `Insert` take an index; one behind the end is the end.
-- The lists of binders and files are yours to add, as list providers in this crate that read `MaterialBank`, with the filters by kind
-  (`MaterialKinds::of`), "Modified Only" (`VanillaMaterials::status`) and the marks for shared names (`binders_with_name`).
+- The lists are in `lists.rs`.
 - `edit-values` and `edit-paths` work on the last search *of that view*. An entry that moved is found by its name, one that is gone is counted as
   skipped. Search again to show new values. Closing the view forgets the search.
 - A picture is the width and height of the texture as two little-endian u32, and then a PNG of at most `size` pixels. An error stays until the

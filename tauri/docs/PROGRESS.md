@@ -69,7 +69,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |
 | Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71, visual-fx-edits #101, visual-fx-runtime #71 and #102 | | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
 | Faces | visual-facegen-core #103 | | [packages/visual-facegen-core.md](packages/visual-facegen-core.md) |
-| Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70, havok-anim-clip #93, visual-texture-core #94, havok-anim-session #95 | | [animation and textures](handover/animation-textures.md) |
+| Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70, havok-anim-clip #93, visual-texture-core #94, havok-anim-session #95, visual-material-ui #117 | | [animation and textures](handover/animation-textures.md), [Material Editor](packages/visual-material-ui.md) |
 | Havok files | havok-doc-model #69, havok-bank and havok-bhv-backend #73, havok-behavior-core and havok-behavior-ops #80 | | [Havok files](handover/havok-files.md) |
 
 Shared by several areas:

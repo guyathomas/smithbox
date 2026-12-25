@@ -13,7 +13,8 @@ In [PR 70](https://github.com/guyathomas/smithbox/pull/70), branch `claude/proje
 | `havok-pose-layers` | `sb-clip/src/pose_layers` | Which clips a behavior graph plays beside an animation, with weights and bone masks |
 | `renderer-animation-data` | `sb-resources/src/animation_data` | Skeletons, the clips of a model with its binders, poses, root motion, cutscenes, rumble cameras |
 | `visual-texture-codec` | `sb-texture` | Decodes, imports, encodes, resizes and exports textures of every game, makes mipmaps, replaces cells in a sheet, grows a sheet. Two checks: `-check.md` and `-blocks-check.md` |
-| `visual-material-core` | `ed-material` | The backend of the Material Editor: materials of the project and the game, edits, views, properties, checks, search with mass edit, scans, saving. It has no page yet |
+| `visual-material-core` | `ed-material` | The backend of the Material Editor: materials of the project and the game, edits, views, properties, checks, search with mass edit, scans, saving |
+| `visual-material-ui` | `ed-material`, `ui/src/editors/material` | The page of the Material Editor ([doc](../packages/visual-material-ui.md)) |
 
 Each was written by one agent and checked by another against the C# app, with made-up files. The reports are `formats/<package>.md` and
 `formats/<package>-check.md`. Where the two differ, the check is right.
@@ -26,7 +27,7 @@ Nothing is half done: there is no unfinished branch of this part.
 2. **`visual-texture-core`** (`ed-texture`): the backend of the Texture Editor. Written, with what its pages have to know: [packages/visual-texture-core.md](../packages/visual-texture-core.md).
 3. **`havok-anim-session`** (`ed-animation`): the backend of the Animation Editor. Written, with what its page has to know: [packages/havok-anim-session.md](../packages/havok-anim-session.md).
 4. `havok-anim-editor-ui` (wave 4).
-4. Wave 4 of textures and materials: `visual-material-ui` (`formats/visual-material-core.md` says what the page has to know), `visual-texture-ui`,
+4. Wave 4 of textures and materials: `visual-texture-ui`,
    `visual-texture-layout`, `visual-texture-gfx-ui`, `renderer-icons`. And `renderer-animation`, which is `ModelAnimator.cs` over `ModelPose`.
 5. Wave 6: `visual-material-merge`, `visual-material-reloader`, `visual-scaleform-reloader`. That their C# isn't in the crates yet is no gap.
 
@@ -94,8 +95,8 @@ go into `PROGRESS.md`, they take the next free numbers there (the lists ended at
 | G | An edited clip and an edited cutscene camera, saved, play in the game. Can be tried once the Animation Editor has its export | every save of animations |
 | G | The clips that play beside an animation of `c0000` are the same as in the C# program's Time Act Editor, for Elden Ring, Nightreign, Sekiro, Dark Souls III and Bloodborne. Can be tried once the Time Act Editor plays animations | its layered preview |
 | G | Textures of each game open, and one exported and imported again looks the same. Can be tried once the Texture Editor has its page | Texture Editor, icons, small pictures |
-| G | An icon put into a sheet of Elden Ring (BC7) looks right in the game, and no worse than one put in by the C# program. Needs the same page | every edit of BC7 and BC6H textures |
-| G | A material of Elden Ring or Armored Core VI, changed and saved: the game shows it, and the C# program shows it as the only difference. The same for Demon's Souls (`mtd.mtdbnd` and `.dcx`), Dark Souls and its unpacked Prepare to Die Edition. Can be tried once the Material Editor has its page | every save of materials |
+| G | An icon put into a sheet of Elden Ring (BC7) looks right in the game, and no worse than one put in by the C# program. Can be tried now | every edit of BC7 and BC6H textures |
+| G | A material of Elden Ring or Armored Core VI, changed and saved: the game shows it, and the C# program shows it as the only difference. The same for Demon's Souls (`mtd.mtdbnd` and `.dcx`), Dark Souls and its unpacked Prepare to Die Edition. Can be tried now | every save of materials |
 | G | Both scans of the Material Editor on a whole game: how long they take, and whether the C# program reads the two files that they leave. Needs the same page | uses of materials and textures |
 | O | With the real Oodle library: the animation, model and material binders of Elden Ring and Armored Core VI open, and the material binders save. Needs the pages above | animations and materials of the newer games |
 | W | The tests of `sb-anim`, `sb-clip`, `sb-resources`, `sb-texture` and `ed-material` pass on Windows, where sines, tangents and powers can differ in the last bit (can join W9) | nothing in the program yet |
