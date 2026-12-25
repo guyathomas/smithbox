@@ -2,6 +2,9 @@
 
 mod world;
 
+use std::fs;
+use std::path::Path;
+
 use sb_containers::BinderFile;
 use sb_contract::bindings::assert_bindings;
 use sb_io::SoulsFile;
@@ -15,6 +18,22 @@ use world::*;
 #[test]
 fn bindings() {
     assert_bindings("ed-lua/editor", ed_lua::editor::register);
+}
+
+/// For the browser test, which needs the files of a project: `UPDATE_FIXTURES=1`. The game of Dark Souls III has the library and the
+/// maps; the goals of characters are only in the project.
+#[test]
+fn the_project_of_the_browser_test() {
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/ui_project");
+    for (name, data) in files() {
+        let of = if ["m30_00_00_00", "aicommon"].contains(&name) { "game" } else { "project" };
+        let path = folder.join(format!("{of}/script/{name}.luabnd.dcx"));
+        if std::env::var_os("UPDATE_FIXTURES").is_some() {
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(&path, &data).unwrap();
+        }
+        assert!(fs::read(&path).unwrap() == data, "{} is old: UPDATE_FIXTURES=1", path.display());
+    }
 }
 
 fn names(files: &[BinderFile]) -> Vec<&str> {
@@ -369,7 +388,12 @@ fn the_outline_and_links() {
     let view = world.call("lua/view", json!(null));
     assert_eq!(view["jump"]["line"], 4);
     let script = view["script"]["script"].clone();
-    let outline = world.call("lua/outline", json!({ "script": script }));
+    let outlined = |text: &str| world.call("lua/outline", json!({ "script": script, "text": text, "exact": false }));
+    let filtered = outlined("act01+3004");
+    let count = |part: &str| filtered[part].as_array().unwrap().len();
+    assert_eq!([count("definitions"), count("spEffects"), count("animations")], [0, 0, 0]);
+    assert_eq!(outlined("3004")["animations"].as_array().unwrap().len(), 1);
+    let outline = outlined("");
     let functions = outline["definitions"].as_array().unwrap().iter().map(|of| of["name"].as_str().unwrap());
     assert_eq!(functions.collect::<Vec<_>>(), ["Knight430000Battle_Activate", "Knight430000_Act01"]);
     assert_eq!([&outline["spEffects"][0]["id"], &outline["animations"][0]["name"]], ["5020", "a000_003004"]);

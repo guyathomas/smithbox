@@ -302,6 +302,11 @@ impl Container {
         matches!(self.contents, Contents::Read(_))
     }
 
+    /// Its only script is shown with it.
+    pub fn is_leaf(&self) -> bool {
+        self.scripts().len() == 1
+    }
+
     /// Of a binder with one goal.
     pub fn goal_id(&self) -> Option<i32> {
         goal_id_of(&self.name).filter(|_| !self.kind.holds_many_goals())

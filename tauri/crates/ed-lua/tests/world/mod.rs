@@ -65,7 +65,7 @@ fn binder(name: &str, scripts: &[(&str, &str)], goals: &[Goal]) -> Vec<u8> {
     binder.to_bytes().unwrap()
 }
 
-fn files() -> Vec<(&'static str, Vec<u8>)> {
+pub fn files() -> Vec<(&'static str, Vec<u8>)> {
     let battle = binder("430000_battle", &[("430000_battle.lua", KNIGHT)], &[goal(430_000, "Knight430000Battle")]);
     let logic = binder("430000_logic", &[("430000_logic.lua", LOGIC)], &[goal(430_000, "Knight430000_Logic")]);
     let common =

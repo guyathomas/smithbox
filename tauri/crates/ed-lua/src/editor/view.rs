@@ -87,11 +87,14 @@ pub struct ViewPanel {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
 #[ts(rename = "ShownLuaContainer")]
 pub struct ShownContainer {
     pub container: DocId,
     pub name: String,
     pub kind: BinderKind,
+    /// It has only one script, which has no row of its own in `lua/files`.
+    pub is_leaf: bool,
     /// Whether its scripts are here. If not, `lua/view/open` reads them.
     pub read: bool,
     /// Why it couldn't be read.
@@ -123,6 +126,7 @@ fn panel(project: &Project) -> Result<ViewPanel> {
             container: container.doc,
             name: container.name.clone(),
             kind: container.kind,
+            is_leaf: container.is_leaf(),
             read: container.is_read(),
             problem: match &container.contents {
                 Contents::Failed(error) => Some(failed(error)),

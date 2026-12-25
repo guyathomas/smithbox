@@ -102,13 +102,19 @@ export type LuaOutlineDefinition = { name: string,
  */
 line: number, isFunction: boolean, isTopLevel: boolean, };
 
+export type LuaOutlineOf = { script: number, 
+/**
+ * Leaves out what doesn't match, by name or ID.
+ */
+text: string, exact: boolean, };
+
 export type LuaOutlineReference = { 
 /**
  * As text because it has 64 bits.
  */
 id: string, 
 /**
- * Of the row of SpEffectParam, or `a003_004000` of an animation.
+ * Of the row of SpEffectParam, or `a000_003004` of an animation.
  */
 name: string, uses: Array<LuaOutlineUse>, };
 
@@ -244,6 +250,10 @@ line: number, };
 
 export type ShownLuaContainer = { container: DocId, name: string, kind: LuaBinderKind, 
 /**
+ * It has only one script, which has no row of its own in `lua/files`.
+ */
+isLeaf: boolean, 
+/**
  * Whether its scripts are here. If not, `lua/view/open` reads them.
  */
 read: boolean, 
@@ -313,7 +323,7 @@ declare module '$lib/api' {
     'lua/search/state': { args: null; result: LuaSearchState | null }
     'lua/search/clear': { args: null; result: null }
     'lua/search/fold': { args: FoldLuaResults; result: null }
-    'lua/outline': { args: OfLuaScript; result: LuaOutline | null }
+    'lua/outline': { args: LuaOutlineOf; result: LuaOutline | null }
   }
   interface ProjectTasks {
     'lua/open': { args: OfLuaBinder; result: null }

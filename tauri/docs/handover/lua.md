@@ -14,11 +14,12 @@ Every package below is written, compared with the C#, and checked by a second ag
 | script-luadec-core, script-luadec-passes | `crates/sb-lua/src/luadec_core`, `luadec_passes` | 72 |
 | script-luadec-hks | `crates/sb-lua/src/luadec_hks` | 72 |
 | script-lua-sim | `crates/ed-lua/src/sim` | 72 |
+| script-lua-editor | `crates/ed-lua/src/editor`, `ui/src/editors/lua` | 115 |
 
 The reports are in `docs/formats`: `lua50-compiler`, `lua-lang`, `luadec`, `luadec-hks` and `lua-sim`, each with a `-check`.
 What the two decompiler checks say about merging their branches is done, in pull request 72.
 
-No part of the app uses any of this yet. There is no page, no command and no `register`.
+The Lua Editor uses all of it but the simulation: [script-lua-editor](../packages/script-lua-editor.md).
 
 ## What to call
 
@@ -34,23 +35,18 @@ No part of the app uses any of this yet. There is no page, no command and no `re
 
 ## Next step
 
-1. **script-lua-editor** (wave 4, in `ed-lua`): the page, the commands and `register`. `lua-sim.md`, "For the packages on top", lists the
-   commands it needs from the simulation. It also needs:
-   - Texts in `assets/Localization` for two new keys. `LUA_Syntax_Too_Deep`: its English is in `LuaMessage`.
-     `LUA_Situation_Too_Much`: "The script does too much to be followed to its end".
-   - serde's traits, or types of its own, for what goes to the page. None of the types here have them.
-   - `ed-lua` in the workspace's dependencies, in `headless::register` and in the README's table.
-2. **havok-behavior-scripts** (wave 4) uses `luadec_hks` for the script view of the Havok Editor.
-3. **script-lua-viewport** (wave 5): the character that acts out the simulation. It implements the traits `LuaScene` and `LuaNpcState`,
-   and carries out what comes back as `LuaSimAction`.
+1. **havok-behavior-scripts** (wave 4) uses `luadec_hks` for the script view of the Havok Editor.
+2. **script-lua-viewport** (wave 5): the character that acts out the simulation. It implements the traits `LuaScene` and `LuaNpcState`,
+   and carries out what comes back as `LuaSimAction`. `lua-sim.md`, "For the packages on top", lists the commands it needs. The types of the
+   simulation have no serde traits.
 
-Before any of these, if game files are at hand: do what "Not verified" says for the decompilers. A mistake there is easier to find
+If game files are at hand: do what "Not verified" says for the decompilers. A mistake there is easier to find
 without an editor around it.
 
 ## What other packages have to know
 
-- `is_incomplete` doesn't know the warning "SSA live range interference", as in the C#. Code can be missing there too, so an
-  editor should look for that text as well before it lets someone save.
+- `is_incomplete` doesn't know the warning "SSA live range interference", as in the C#. Code can be missing there too, so the
+  Lua Editor looks for that text as well before it lets someone save.
 - The syntax check accepts a few things that Lua refuses: Japanese names of variables, a call whose `(` is on the next line, `break`
   outside a loop. The error then comes from `to_bytecode`.
 - Decompiling runs on a thread of its own with a large stack, and may take seconds for a file made to be slow (8 s and 1.2 GB for a few

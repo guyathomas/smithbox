@@ -156,13 +156,9 @@ impl<'a> Files<'a> {
         self.matches(filter, &container.name, &Of::container(container), &|| self.status(container))
     }
 
-    fn is_leaf(container: &Container) -> bool {
-        container.scripts().len() == 1
-    }
-
     fn listed(&self, container: &'a Container, filter: &Filter) -> Option<Listed<'a>> {
         if self.matches_container(container, filter) {
-            let is_open = !Self::is_leaf(container) && self.view.unfolded.contains(&container.doc);
+            let is_open = !container.is_leaf() && self.view.unfolded.contains(&container.doc);
             let scripts = container.scripts().iter().copied().filter(|_| is_open).collect();
             return Some(Listed { container, scripts });
         }
@@ -222,7 +218,7 @@ impl<'a> Files<'a> {
 
     fn container_row(&self, words: &Localization, filter: &Filter, container: &Container) -> ListRow {
         let is_unsaved = self.project.documents().is_unsaved(container.doc) || container.is_reverting;
-        let only = self.bank.scripts_of(container).next().filter(|_| Self::is_leaf(container));
+        let only = self.bank.scripts_of(container).next().filter(|_| container.is_leaf());
         let mut cells = self.cells(words, &container.name, &Of::container(container));
         if is_unsaved {
             cells[1].push('*');
@@ -239,14 +235,15 @@ impl<'a> Files<'a> {
             only.and_then(|script| delete_refusal(self.bank, script))
                 .map_or(String::new(), |key| words.get(key).into()),
         );
-        let is_open = !Self::is_leaf(container)
+        cells.push(format!("{:?}", container.kind));
+        let is_open = !container.is_leaf()
             && (self.view.unfolded.contains(&container.doc) || !self.matches_container(container, filter));
         let shown = self.view.container() == Some(container.doc);
         let selected = shown && !(is_open && container.is_read());
         ListRow {
             vanilla: self.status(container),
             depth: 1,
-            open: (!Self::is_leaf(container)).then_some(is_open),
+            open: (!container.is_leaf()).then_some(is_open),
             selected,
             active: selected,
             ..ListRow::new(container.doc.0, cells)
@@ -266,6 +263,7 @@ impl<'a> Files<'a> {
         cells.push(script.failure().map(|error| error.message.clone()).unwrap_or_default());
         cells.push(String::new());
         cells.push(delete_refusal(self.bank, script).map_or(String::new(), |key| words.get(key).into()));
+        cells.push(format!("{:?}", script.kind));
         let selected = self.view.shown(self.bank).is_some_and(|shown| shown.id == script.id);
         let vanilla = container.map(|container| container.script_status(script, self.status(container)));
         ListRow {

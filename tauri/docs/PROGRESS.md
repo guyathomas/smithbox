@@ -64,7 +64,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Time acts | script-tae-data #36, script-tae-edit #68, script-tae-ui-lists, script-tae-ui-timeline and script-tae-massedit-ui #114 | | [packages/script-tae-edit.md](packages/script-tae-edit.md), [lists](packages/script-tae-ui-lists.md), [events](packages/script-tae-ui-timeline.md), [Mass Edit](packages/script-tae-massedit-ui.md) |
 | Cutscenes | script-cutscene-core #106 | | [packages/script-cutscene-core.md](packages/script-cutscene-core.md) |
 | GPARAM | script-gparam-core #57, script-gparam-ui #107, script-gparam-search-massedit #108, script-gparam-transfer #109 | | [GPARAM](handover/gparam.md) |
-| Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72 | | [Lua](handover/lua.md) |
+| Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72, script-lua-editor #115 | | [Lua](handover/lua.md), [page](packages/script-lua-editor.md) |
 | Sound | script-sound-formats #11, script-sound-backend #38 | | [sound](handover/sound.md) |
 | Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |
 | Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71, visual-fx-edits #101, visual-fx-runtime #71 and #102 | | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
@@ -138,6 +138,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W41 | The lists of the Time Act Editor with an installed game: finding all sources, a duplicated time act with its animation files, imports and exports, and the question before a save. Steps in [script-tae-ui-lists](packages/script-tae-ui-lists.md) | Time Act Editor |
 | W42 | The events of an animation: the same rows, colours and values as in the C# program, dragging, editing, and links to params and effects. Steps in [script-tae-ui-timeline](packages/script-tae-ui-timeline.md) | Time Act Editor |
 | W43 | Mass Edit of time acts over all sources of an installed game: how long finding and planning take, and one undo for all of it. Steps in [script-tae-massedit-ui](packages/script-tae-massedit-ui.md) | Time Act Editor |
+| W44 | The Lua Editor with an installed game: the list, a script as text, an edit saved as text and compiled, a copied goal, and how long the first Global Search takes. Steps in [script-lua-editor](packages/script-lua-editor.md) | Lua Editor |
 
 ### With real game files, for each game you have
 
@@ -159,7 +160,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G14 | A sound replaced in Elden Ring, Nightreign or Armored Core VI plays in the game, also one that several banks have | saving in the Sound Editor |
 | G15 | The materials of each game look as in the C# program. Every shader of the shipped tables was compared, but no material of an installed game | how every model is drawn |
 | G16 | Aliases and enums saved here show the same names in the C# program. An enum option renamed here shows its new name at a param field with that enum | names in all editors |
-| G17 | An AI script, saved compiled, runs in the game. Can be tried once there is a Lua Editor | saving compiled scripts |
+| G17 | An AI script, saved compiled, runs in the game | saving compiled scripts |
 | G18 | A collision mesh, box and hull made by the program load and collide in each game | collision editors, game ports |
 | G19 | A collision mesh of Demon's Souls to Dark Souls II, edited and saved, opens in the C# program and still works in the game | collision editing of the older games |
 | G20 | Every text file of each installed game loads and saves: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-text --test text_core -- --ignored --nocapture installed` | Text Editor, the names beside IDs in all editors |
@@ -178,7 +179,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G33 | A patch with all params exports and imports in good time, with the same result as in C# | patches |
 | G34 | Armored Core VI: names, parts and colours of a design are those of the C# program, and a changed and a new design show in the game | AC Assembly |
 | G35 | Demon's Souls: a talk script with one changed value, saved here, shows only that change in the C# program. Now possible with the ESD Editor | saving talk scripts of that game |
-| G36 | AI scripts of each game show no syntax problems, and Japanese text is right. Can be tried once there is a Lua Editor | Lua Editor, battle simulation |
+| G36 | AI scripts of each game show no syntax problems, and Japanese text is right | Lua Editor, battle simulation |
 | G37 | An assistant compares a param row and a text with the game's and reverts one; Smithbox can undo that; it saves | MCP tools for params and texts |
 | G38 | An assistant reads 16 bytes of a large `.bdt` and gets them at once | MCP tools for files |
 | G39 | `Smithbox.exe --mcp-capture ER --game-data game_data.txt` leaves `%LocalAppData%\Smithbox` and the game's folder as they were | the mode without a window |

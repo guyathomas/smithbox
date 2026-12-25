@@ -2,15 +2,24 @@
 
 use ed_param::bank::ParamBanks;
 use sb_contract::{Project, Registry, Result};
+use sb_core::filter::{Candidate, Filter};
 use sb_lua::lua_lang::{LuaReference, LuaReferences};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::library::OfScript;
 use super::LuaBank;
 
 pub(super) fn register(r: &mut Registry) {
-    r.query("lua/outline", |project, args: OfScript| outline(project, args.script));
+    r.query("lua/outline", |project, args: OutlineOf| outline(project, &args));
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+#[ts(rename = "LuaOutlineOf")]
+pub struct OutlineOf {
+    pub script: u32,
+    /// Leaves out what doesn't match, by name or ID.
+    pub text: String,
+    pub exact: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, TS)]
@@ -54,26 +63,28 @@ pub struct OutlineUse {
     pub call: String,
 }
 
-fn references(found: Vec<LuaReference>, name: impl Fn(i64) -> String) -> Vec<OutlineReference> {
+fn references(found: Vec<LuaReference>, filter: &Filter, name: impl Fn(i64) -> String) -> Vec<OutlineReference> {
     let of = |found: LuaReference| OutlineReference {
         id: found.id.to_string(),
         name: name(found.id),
         uses: found.uses.into_iter().map(|of| OutlineUse { line: of.line, call: of.call }).collect(),
     };
-    found.into_iter().map(of).collect()
+    let matches = |of: &OutlineReference| filter.matches(&Candidate::new(&format!("{} {}", of.id, of.name)));
+    found.into_iter().map(of).filter(matches).collect()
 }
 
 /// Null as long as the script isn't text, or when it is gone.
-fn outline(project: &Project, script: u32) -> Result<Option<Outline>> {
+fn outline(project: &Project, args: &OutlineOf) -> Result<Option<Outline>> {
     let bank = project.parts.get::<LuaBank>()?;
-    let Ok(script) = bank.script(script) else { return Ok(None) };
+    let Ok(script) = bank.script(args.script) else { return Ok(None) };
     let Some(parse) = script.text().map(|text| text.parse()) else { return Ok(None) };
     if !parse.is_valid() {
         return Ok(Some(Outline { character: script.character.clone(), ..Outline::default() }));
     }
+    let filter = Filter::parse(&args.text, args.exact);
     let definitions = parse.definitions.iter().filter_map(|definition| {
-        Some(OutlineDefinition {
-            name: definition.name.clone()?,
+        filter.matches(&Candidate::new(definition.name.as_deref()?)).then_some(OutlineDefinition {
+            name: definition.name.clone().unwrap_or_default(),
             line: definition.line,
             is_function: definition.is_function,
             is_top_level: definition.is_top_level,
@@ -88,8 +99,8 @@ fn outline(project: &Project, script: u32) -> Result<Option<Outline>> {
     Ok(Some(Outline {
         is_valid: true,
         definitions: definitions.collect(),
-        sp_effects: references(sp_effects, sp_effect),
-        animations: references(animations, |id| format!("a{:03}_{:06}", id / 1_000_000, id % 1_000_000)),
+        sp_effects: references(sp_effects, &filter, sp_effect),
+        animations: references(animations, &filter, |id| format!("a{:03}_{:06}", id / 1_000_000, id % 1_000_000)),
         character: script.character.clone(),
     }))
 }

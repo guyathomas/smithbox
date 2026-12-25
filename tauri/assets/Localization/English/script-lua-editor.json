@@ -5,6 +5,17 @@
     { "Key": "LUA_Core_Being_Saved", "Text": "The Lua binders are being saved. Try again when that is done." },
     { "Key": "LUA_Script_Missing", "Text": "The binder has no script {0}." },
     { "Key": "LUA_Syntax_Too_Deep", "Text": "There are too many levels of blocks, brackets or operators." },
-    { "Key": "LUA_Situation_Too_Much", "Text": "The script does too much to be followed to its end." }
+    { "Key": "LUA_Situation_Too_Much", "Text": "The script does too much to be followed to its end." },
+    { "Key": "LUA_Script_Not_Applied", "Text": "Not applied" },
+    { "Key": "LUA_Script_Not_Applied_TT", "Text": "The script has changes that aren't in the project yet. They apply when you click out of the script, save, undo or select another script." },
+    { "Key": "LUA_Script_Discarded", "Text": "Changes to {0} weren't applied: {1}" },
+    { "Key": "LUA_Script_Edit_Failed", "Text": "The changes couldn't be applied: {0}" },
+    { "Key": "LUA_Binder_Not_Read", "Text": "The binder couldn't be read." },
+    { "Key": "LUA_Script_Not_Read", "Text": "The script couldn't be read." },
+    { "Key": "LUA_FileList_No_Match", "Text": "No binder or script matches the search." },
+    { "Key": "LUA_Outline_No_Match", "Text": "Nothing matches the search." },
+    { "Key": "LUA_Outline_Character_TT", "Text": "Opens the animation on {0}, the character that the script's goal belongs to.\n\nThe ID is opened as the script has it: an NPC with an animation offset plays it at another ID." },
+    { "Key": "LUA_Outline_No_Character_TT", "Text": "The number of the script's goal belongs to no character, so there is nothing to open the animation on." },
+    { "Key": "LUA_Delete_TT", "Text": "Delete this script and its goal-table entries. The binder is written when you save, and until then you can undo it." }
   ]
 }
