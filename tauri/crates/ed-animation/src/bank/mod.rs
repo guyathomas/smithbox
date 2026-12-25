@@ -53,7 +53,7 @@ pub fn register(r: &mut Registry) {
 #[derive(Debug, Default)]
 pub struct AnimationBank {
     open: Option<OpenCharacter>,
-    /// What a link asked for, which the page opens. Nothing is unsaved then.
+    /// What a link or a click asked for, which the page opens.
     pub(crate) wanted: Option<Wanted>,
     assets: AssetsWithClips,
     /// How often work was saved.
@@ -222,6 +222,7 @@ pub fn select_clip(project: &mut Project, clip: Option<u32>) -> Result<()> {
     }
     if std::mem::replace(&mut open.selected, clip) != clip {
         emit(project, ViewChange::Selection);
+        crate::page::show_selected(project);
     }
     Ok(())
 }
@@ -269,7 +270,7 @@ pub fn compared_clip(cx: &TaskContext, clip: u32, with: CompareWith) -> Result<O
     })
 }
 
-fn emit(project: &Project, change: ViewChange) {
+pub(crate) fn emit(project: &Project, change: ViewChange) {
     let editor = EDITOR.to_owned();
     project.emit(Event::ViewChanged(ViewChanged { project: project.id, editor, view: HISTORY.view, change }));
 }

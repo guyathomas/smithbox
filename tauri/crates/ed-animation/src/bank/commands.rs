@@ -1,6 +1,6 @@
 use sb_contract::{DocId, Project, Registry, Result, TaskContext};
 use sb_edit::Edit;
-use sb_project::project_model::ProjectModel;
+use sb_project::project_model::{AssetLayout, GameProfile, ProjectModel};
 use sb_resources::animation_data::{is_supported_game, BlendMode, ModelKind};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -147,8 +147,10 @@ pub struct AssetList {
 pub struct AnimationState {
     /// Whether the clips of the game can be read at all.
     pub supported: bool,
+    /// Whether the game has assets. The older ones have objects.
+    pub uses_assets: bool,
     pub open: Option<OpenAnimations>,
-    /// What a link asked for. Open it with `animation/open`, and ask first when there is unsaved work.
+    /// What a link or a click asked for. Open it with `animation/open`, and ask first when there is unsaved work.
     pub wanted: Option<WantedAnimations>,
 }
 
@@ -252,7 +254,8 @@ fn state(project: &Project, (): ()) -> Result<AnimationState> {
         version: project.version(),
     });
     let wanted = bank.wanted.clone().map(|wanted| WantedAnimations { name: wanted.name, clip: wanted.clip });
-    Ok(AnimationState { supported: is_supported_game(game), open, wanted })
+    let uses_assets = GameProfile::of(game).asset_layout != AssetLayout::Objects;
+    Ok(AnimationState { supported: is_supported_game(game), uses_assets, open, wanted })
 }
 
 fn clips(project: &Project, (): ()) -> Result<ClipList> {
