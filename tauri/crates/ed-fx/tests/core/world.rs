@@ -55,7 +55,7 @@ pub fn bnd4(files: &[(i32, &str, &[u8])]) -> Vec<u8> {
     let file = |(id, name, bytes): &(i32, &str, &[u8])| {
         BinderFile::new(FileFlags::FLAG1, *id, Some((*name).to_owned()), bytes.to_vec())
     };
-    let binder = Bnd4 { files: files.iter().map(file).collect(), ..Bnd4::default() };
+    let binder = Bnd4 { files: files.iter().map(file).collect(), version: "07D7R6".to_owned(), ..Bnd4::default() };
     sb_containers::write_file(&binder, DcxType::None).unwrap()
 }
 
@@ -86,6 +86,7 @@ impl World {
             fs::write(folder.join(path), data).unwrap();
         }
         let mut registry = Registry::default();
+        sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
         ed_fx::register(&mut registry);
         // For what uses effects

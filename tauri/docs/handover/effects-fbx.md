@@ -12,9 +12,10 @@ For whoever goes on with the packages `visual-fx-*`. It needs no knowledge of th
 | visual-fx-runtime, part 2: the definitions for the older games | `crates/sb-fxmodel`, `src/fx_runtime/from_older` | 102 | `../packages/visual-fx-runtime-2.md` |
 | visual-fx-core: the FX Editor's list of effects, loading and saving | `crates/ed-fx`, `src/core` | 71 | `fx-core.md`, `fx-core-check.md` |
 | visual-fx-edits: edits with undo, what uses an effect, notes, templates, favorites and the project check | `crates/ed-fx`, `src/edits` | 101 | `../packages/visual-fx-edits.md` |
+| visual-fx-ui-list: the list of effects, its dialogs, and the tools Search, References and Resources | `crates/ed-fx`, `src/ui_list`, and `ui/src/editors/fx` | 123 | `../packages/visual-fx-ui-list.md` |
 
 Each was written by one agent and checked by another, against the C# app with made-up files. Where a report and its check differ, the
-check is right. There is no window for any of it yet. Nothing is unfinished on another branch or only on a machine.
+check is right. Nothing is unfinished on another branch or only on a machine.
 
 ## Next, in this order
 
@@ -28,9 +29,9 @@ Done: [packages/visual-fx-edits.md](../packages/visual-fx-edits.md).
 
 ### 3. The rest
 
-`visual-fx-ui-list` and `visual-fx-ui-tree` (wave 4), `visual-fx-viewport` (5), `visual-fx-merge` and `visual-fx-reloader` (6).
-`docs/map-visual.md`, from line 300, says what each does; `docs/packages.tsv` has what they depend on. For the list, `ed-fx` still
-needs commands and events, and a save of only the selected effects (`SaveScope::Current`).
+`visual-fx-ui-tree` (wave 4), `visual-fx-viewport` (5), `visual-fx-merge` and `visual-fx-reloader` (6).
+`docs/map-visual.md`, from line 300, says what each does; `docs/packages.tsv` has what they depend on. What a view shows is in `FxViews`;
+Save writes all changed effects, as in C#.
 
 ## What other packages have to know
 
@@ -41,7 +42,7 @@ needs commands and events, and a save of only the selected effects (`SaveScope::
 - **visual-fx-merge, param-merge-full-mod:** two effects are the same if `diff` finds nothing. What it doesn't see on purpose is listed in
   both checks of the model. `ed_fx::core::binders` works on the binders of a mod without a project.
 - **param references and the like:** `ed-fx` answers `Link::Effect` (see `sb_core::reference_helpers`), so a field with the id of an
-  effect shows its name. Until something starts `index`, which the page of the effect list will do, the answer is `Reading`.
+  effect shows its name. The page of the effect list starts `index`; before that the answer is `Reading`.
 - **FBX export of the Animation Editor:** `sb-fbx` is finished and waits for a user.
 
 ## Traps

@@ -1,0 +1,20 @@
+.fx-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  overflow-y: auto;
+}
+
+.fx-tool p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.fx-tool .muted {
+  color: var(--kit-muted);
+}
+
+.fx-tool .warning {
+  color: var(--ImGui_Warning_Text_Color);
+}

@@ -30,6 +30,7 @@ pub use lookups::{
     param_uses, resources, scan, started_by, starts, using_resource, ActionChoice, ActionTemplates, Example, FxLookups,
     ParamUse,
 };
+pub(crate) use nodes::PROXY_ACTION;
 pub(crate) use notes::after_save;
 pub use notes::{notes, set_note, FxNotes};
 pub use project_check::{check_project, is_changed, Problem, ProjectCheck};
@@ -46,7 +47,7 @@ pub fn register(r: &mut Registry) {
 }
 
 /// The texts in the user's language.
-fn text_of(project: &Project) -> Text {
+pub(crate) fn text_of(project: &Project) -> Text {
     let shared = project.shared.clone();
     Arc::new(move |key, arguments| {
         let arguments: Vec<_> = arguments.iter().map(|argument| argument as &dyn Argument).collect();

@@ -4,6 +4,7 @@ use super::entry::LoadState;
 use super::saving::{save, unsaved, unsaved_entries};
 use super::{EffectSource, FxBank, GameFormat, EDITOR};
 use crate::edits::after_save;
+use crate::ui_list::{FxViews, RowIds};
 use sb_contract::{
     AppError, Availability, Descriptor, DocId, Editor, Project, Result, SaveReport, SaveScope, Shared, TaskContext,
     UnsavedFile,
@@ -33,6 +34,8 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         unload(project)?;
         let ignore_asserts = project.shared.get::<Settings>().program.System_Ignore_Read_Asserts;
         project.parts.insert(FxBank::new(format, ignore_asserts, text));
+        project.parts.insert(FxViews::default());
+        project.parts.insert(RowIds::default());
         Ok(())
     })
 }
@@ -188,11 +191,15 @@ impl Editor for FxEditor {
         }
     }
 
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        FxViews::navigate(project, command)
+    }
+
     fn unsaved(&self, project: &Project) -> Vec<UnsavedFile> {
         unsaved(project)
     }
 
-    /// Only the views know what `Current` is, so everything is saved for now.
+    /// As in C#, `Current` saves everything too: an effect that was changed before another was selected is easily forgotten.
     fn save(&self, cx: &TaskContext, _scope: SaveScope) -> Result<SaveReport> {
         let report = save(cx, |project| Ok(unsaved_entries(project)))?;
         after_save(cx)?;

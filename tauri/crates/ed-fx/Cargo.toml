@@ -8,6 +8,7 @@ license.workspace = true
 
 [dependencies]
 ed-param.workspace = true
+ed-project.workspace = true
 ed-tae.workspace = true
 sb-assets = { path = "../sb-assets" }
 sb-containers.workspace = true
@@ -19,6 +20,7 @@ sb-fx = { path = "../sb-fx" }
 sb-fxmodel = { path = "../sb-fxmodel" }
 sb-io.workspace = true
 sb-maps.workspace = true
+sb-params.workspace = true
 sb-project.workspace = true
 sb-scripts.workspace = true
 sb-settings.workspace = true
@@ -27,9 +29,6 @@ flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 indexmap.workspace = true
 parking_lot.workspace = true
 serde.workspace = true
+serde_json.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
-
-[dev-dependencies]
-sb-params.workspace = true
-serde_json.workspace = true
