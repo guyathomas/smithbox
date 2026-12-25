@@ -25,4 +25,11 @@ export default definePanels({
     closable: false,
     load: () => import('../../hkx/ui/Contents.svelte'),
   },
+  'behavior/properties': {
+    title: 'HAVOK_Window_Properties',
+    dock: 'right',
+    size: 0.35,
+    closable: false,
+    load: () => import('../../hkx/ui/Properties.svelte'),
+  },
 })

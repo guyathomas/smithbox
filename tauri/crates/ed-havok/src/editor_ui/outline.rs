@@ -99,7 +99,30 @@ pub(super) fn selected(project: &Project, view: HistoryId) -> Result<Option<Outl
     let doc = project.parts.get::<HavokDocs>()?.get(id)?;
     let place = doc.follow(&selected.place, selected.moment);
     let is_there = outline_of(doc).outline.contains(&place);
-    Ok(is_there.then_some(Outlined { doc: id, place, row: selected.row }))
+    let row = selected.row.and_then(|row| row_now(project, doc, row, selected.moment));
+    Ok(is_there.then_some(Outlined { doc: id, place, row }))
+}
+
+/// The number of a row after steps that moved what it stands for, or what that is under, to other places.
+fn row_now(project: &Project, doc: &HavokDoc, row: u32, moment: usize) -> Option<u32> {
+    let rows = &project.parts.get::<HavokViews>().ok()?.outline_rows;
+    let Node { doc: id, parent, place } = rows.of(row)?;
+    let parent = match parent {
+        Some(parent) => Some(row_now(project, doc, parent, moment)?),
+        None => None,
+    };
+    Some(rows.id(project, &Node { doc: id, parent, place: doc.follow(&place, moment) }))
+}
+
+/// What the Properties window edits: what is selected, or the whole file. With its id, and the document it is in.
+pub(crate) fn selected_object(project: &Project, view: HistoryId) -> Result<Option<(DocId, u32, Place)>> {
+    let Some(id) = HavokViews::doc(project, view) else { return Ok(None) };
+    let doc = project.parts.get::<HavokDocs>()?.get(id)?;
+    let place = match selected(project, view)? {
+        Some(selected) => selected.place,
+        None => outline_of(doc).outline.root().clone(),
+    };
+    Ok(Some((id, project.parts.get::<HavokViews>()?.parts.id(project, doc, &place), place)))
 }
 
 pub(super) fn select_object(project: &mut Project, view: HistoryId, object: ObjectId) {
@@ -115,6 +138,7 @@ pub(super) fn select_object(project: &mut Project, view: HistoryId, object: Obje
 pub(super) fn forget_closed(project: &Project) {
     if let (Ok(docs), Ok(views)) = (project.parts.get::<HavokDocs>(), project.parts.get::<HavokViews>()) {
         views.outline_rows.retain(|node| docs.get(node.doc).is_ok());
+        views.parts.forget_closed(docs);
     }
 }
 

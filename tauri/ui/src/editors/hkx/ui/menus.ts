@@ -39,6 +39,15 @@ export const collisionTypes = ({ values, set }: HavokSettings): MenuItem => ({
   })),
 })
 
+/** In the Properties window. */
+export const propertiesCog = (settings: HavokSettings): MenuItem[] => [
+  onOff(settings, 'HavokEditor_Properties_Display_Community_Names', 'HAVOK_Cog_Community_Names'),
+  onOff(settings, 'HavokEditor_Properties_Display_Type_Column', 'HAVOK_Cog_Type_Column'),
+  onOff(settings, 'HavokEditor_Properties_Display_Raw_Data_Fields', 'HAVOK_Cog_Raw_Data'),
+  onOff(settings, 'HavokEditor_Properties_Display_Property_Bags', 'HAVOK_Cog_Property_Bags'),
+  onOff(settings, 'HavokEditor_Properties_Auto_Open_Tree', 'HAVOK_Cog_Tree_Auto_Open'),
+]
+
 /** In the File menu. */
 export const saveSettings = (settings: HavokSettings, editor: 'HavokEditor' | 'BehaviorEditor'): MenuItem[] => [
   onOff(settings, `${editor}_Allow_Unmodified_Save`, 'EDITOR_Menubar_Allow_Unmodified_Save'),

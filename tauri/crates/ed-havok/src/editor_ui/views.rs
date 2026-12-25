@@ -17,8 +17,10 @@ use super::names::{bare_name, is_havok_file};
 use super::outline::{Node, OutlineState};
 use super::rows::RowIds;
 use super::show::ShowHavok;
+use super::Search;
 use crate::bank::{is_behavior_graph, BinderEntry, Category, Clipboard, HavokBank, BEHAVIOR, HAVOK};
 use crate::behavior_core::{behavior_binders, BehaviorFiles, IndexProgress};
+use crate::properties_ui::PartIds;
 
 pub(super) fn register(r: &mut Registry) {
     r.query("havok/views", |project, args: OfHavokEditor| {
@@ -99,6 +101,7 @@ pub struct HavokViews {
     /// Of the files of all binders with behaviors: a binder and the name of a file in it.
     pub(super) behavior_rows: RowIds<(VfsPath, Arc<str>)>,
     pub(super) outline_rows: RowIds<Node>,
+    pub(crate) parts: PartIds,
 }
 
 impl Part for HavokViews {}
@@ -125,6 +128,8 @@ pub struct HavokView {
     /// Goes up when something else than a click chose the file, so that the lists show where it is.
     pub(super) jumps: u32,
     pub(super) outline: OutlineState,
+    /// The search above the properties. It stays when another file is chosen, as in C#.
+    pub(crate) properties: Search,
     /// Held while something is read for the view, so that a task that was cancelled can't come after the next one.
     pub(super) turn: Arc<Mutex<()>>,
 }
@@ -140,6 +145,10 @@ impl HavokView {
 
     pub fn file(&self) -> Option<u32> {
         self.file
+    }
+
+    pub(crate) fn error(&self) -> Option<AppError> {
+        self.error.clone()
     }
 
     /// Nothing of the file that was shown is chosen any more.
@@ -243,8 +252,17 @@ impl HavokViews {
         Ok(())
     }
 
+    pub(crate) fn search_properties(project: &mut Project, view: HistoryId, search: Search) -> Result<()> {
+        let state = project.parts.get_mut::<Self>()?.get_mut(view)?;
+        if state.properties != search {
+            state.properties = search;
+            emit(project, view, ViewChange::Filter);
+        }
+        Ok(())
+    }
+
     /// Something that all views of an editor show is another.
-    pub(super) fn announce(project: &Project, editor: &'static str) {
+    pub(crate) fn announce(project: &Project, editor: &'static str) {
         let Ok(views) = project.parts.get::<Self>() else { return };
         for (view, _) in views.open_views(editor) {
             emit(project, HistoryId { editor, view }, ViewChange::Active);
@@ -252,7 +270,7 @@ impl HavokViews {
     }
 }
 
-pub(super) fn emit(project: &Project, view: HistoryId, change: ViewChange) {
+pub(crate) fn emit(project: &Project, view: HistoryId, change: ViewChange) {
     let HistoryId { editor, view } = view;
     project.emit(Event::ViewChanged(ViewChanged { project: project.id, editor: editor.to_owned(), view, change }));
 }

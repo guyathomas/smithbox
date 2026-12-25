@@ -1,7 +1,15 @@
+import { defineParts } from '$lib/props'
 import { definePanels, defineTools, defineViews } from '$lib/shell'
 import { viewsOf } from './views'
 
 defineViews('hkx', viewsOf('hkx'))
+
+defineParts({
+  'havok/type': () => import('./Type.svelte'),
+  'havok/name': () => import('./Name.svelte'),
+  'havok/index': () => import('./Index.svelte'),
+  'havok/free-id': () => import('./FreeId.svelte'),
+})
 
 defineTools({
   'hkx/reload-character': {
@@ -37,5 +45,12 @@ export default definePanels({
     dock: 'center',
     closable: false,
     load: () => import('./Contents.svelte'),
+  },
+  'hkx/properties': {
+    title: 'HAVOK_Window_Properties',
+    dock: 'right',
+    size: 0.35,
+    closable: false,
+    load: () => import('./Properties.svelte'),
   },
 })

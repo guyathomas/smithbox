@@ -7,6 +7,7 @@ pub mod behavior_ops;
 pub mod bhv_backend;
 pub mod doc_model;
 pub mod editor_ui;
+pub mod properties_ui;
 
 use sb_contract::Registry;
 
@@ -18,4 +19,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-havok/bhv_backend", bhv_backend::register);
     r.module("ed-havok/doc_model", doc_model::register);
     r.module("ed-havok/editor_ui", editor_ui::register);
+    r.module("ed-havok/properties_ui", properties_ui::register);
 }

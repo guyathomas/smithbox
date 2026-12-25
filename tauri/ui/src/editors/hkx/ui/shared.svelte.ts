@@ -27,6 +27,11 @@ export const settingKeys = [
   'HavokEditor_FileList_Collision_Type_Filter',
   'HavokEditor_Allow_Unmodified_Save',
   'HavokEditor_Allow_Automatic_Save',
+  'HavokEditor_Properties_Display_Community_Names',
+  'HavokEditor_Properties_Display_Type_Column',
+  'HavokEditor_Properties_Display_Raw_Data_Fields',
+  'HavokEditor_Properties_Display_Property_Bags',
+  'HavokEditor_Properties_Auto_Open_Tree',
   'BehaviorEditor_FileList_Display_Full_Path',
   'BehaviorEditor_FileList_Display_Aliases',
   'BehaviorEditor_FileList_Truncate_Aliases',
@@ -63,6 +68,8 @@ class Shared {
 class Reading {
   readonly show = new Job()
   readonly compare = new Job()
+  /** The game's copy and the animations, for the Properties window. */
+  readonly properties = new Job()
   #asked: string | undefined
   #done: Promise<ApiError | undefined> = Promise.resolve(undefined)
 
@@ -145,6 +152,33 @@ export function useHavok() {
     await settled()
     await files((options) => api.startTask('havok/files/change', { ...of, edit }, options))
   }
-  return { api, view, editor, of, info, reading, shared, outdated, settled, files, change }
+  return { api, view, editor, of, info, isMine, reading, shared, outdated, settled, files, change }
 }
 export type Havok = ReturnType<typeof useHavok>
+
+/** The decoration `havok/type` that every field has. */
+export interface FieldType {
+  type: string
+  /** Whether the settings show the column. */
+  shown: boolean
+}
+/** `havok/name`: what the community calls an object. */
+export interface ObjectName {
+  file: number
+  object: string
+  name: string
+}
+/** `havok/index`: what a number in a behavior stands for. */
+export interface IndexOf {
+  role: string
+  value: string
+  text: string
+  tip: string
+  tone: 'none' | 'missing' | 'name'
+  /** The name of the choices for `props/options`. Null when there is nothing to pick from. */
+  options: string | null
+}
+/** `havok/free-id`: the next number that no clip has. */
+export interface FreeId {
+  free: number | null
+}

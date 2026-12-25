@@ -1,18 +1,20 @@
 <!-- What is over the lists: options, a search and buttons. -->
 <script lang="ts">
-  import type { Snippet } from 'svelte'
+  import { untrack, type Snippet } from 'svelte'
   import { Menu, SearchField, t, type MenuItem } from '$lib/kit'
 
   interface Props {
     title: string
+    /** What is searched for when the panel opens. */
+    start?: { text: string; exact: boolean }
     cog?: () => MenuItem[]
     onsearch: (text: string, exact: boolean) => void
     /** Enter in the search. */
     onleave?: () => void
     children?: Snippet
   }
-  let { title, cog, onsearch, onleave, children }: Props = $props()
-  let search = $state.raw({ text: '', exact: false })
+  let { title, start = { text: '', exact: false }, cog, onsearch, onleave, children }: Props = $props()
+  let search = $state.raw(untrack(() => start))
 </script>
 
 <div class="top">

@@ -23,9 +23,11 @@ use serde::Deserialize;
 use serde_json::Value as Json;
 
 pub use changes::{ChangeHavokFiles, HavokFileEdit};
+pub(crate) use outline::selected_object;
 pub use outline::Outlined;
 pub(crate) use show::{navigate, reveal, show_step};
 pub use show::{HavokLinkTo, ShowHavok};
+pub(crate) use views::emit;
 pub use views::{HavokEditorId, HavokView, HavokViews, OfHavokView};
 
 pub fn register(r: &mut Registry) {
@@ -39,12 +41,12 @@ pub fn register(r: &mut Registry) {
 }
 
 /// The search of a list, which is among its arguments.
-#[derive(Debug, Clone, Default, Deserialize)]
-struct Search {
+#[derive(Debug, Clone, Default, PartialEq, Deserialize)]
+pub(crate) struct Search {
     #[serde(default)]
-    text: String,
+    pub text: String,
     #[serde(default)]
-    exact: bool,
+    pub exact: bool,
 }
 
 impl Search {
