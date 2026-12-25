@@ -135,6 +135,11 @@ impl CharacterAnimations {
         self.categories.get(&id).map(BTreeSet::iter).unwrap_or_default().copied()
     }
 
+    /// The full ids of the animations with an entry in a time act.
+    pub fn time_act_ids(&self) -> impl Iterator<Item = i64> + '_ {
+        self.time_acts.keys().copied()
+    }
+
     /// The number of animations with an entry in a time act.
     pub fn time_act_entries(&self) -> usize {
         self.time_acts.len()

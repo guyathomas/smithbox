@@ -7,7 +7,7 @@ use sb_contract::Project;
 /// Numbers for rows that have none of their own. A row keeps its number as long as the project is open, also while it isn't in
 /// the list.
 #[derive(Debug)]
-pub(super) struct RowIds<K>(Mutex<Known<K>>);
+pub(crate) struct RowIds<K>(Mutex<Known<K>>);
 
 #[derive(Debug)]
 struct Known<K> {

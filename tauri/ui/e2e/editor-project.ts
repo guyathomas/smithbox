@@ -9,6 +9,8 @@ export interface EditorProject {
   name: string
   /** `gparam`, as in the ids of its panels. */
   editor: string
+  /** What the ids of its panels begin with, if that isn't the editor. */
+  panels?: string
   /** The folder with `project` and `game`, from here. */
   files: string
   /** `ProjectType` in Rust. */
@@ -20,7 +22,7 @@ export interface EditorProject {
 const guid = '5b1f3f52-7c0c-4f0e-9d0b-6c1f9f1f2a77'
 
 /** A program of its own for the tests of a file, with a project that has files for the editor: the others have none. */
-export function editorProject({ name, editor, files, game, enables }: EditorProject) {
+export function editorProject({ name, editor, panels = editor, files, game, enables }: EditorProject) {
   let folder: string
   let program: ChildProcess | undefined
 
@@ -63,7 +65,7 @@ export function editorProject({ name, editor, files, game, enables }: EditorProj
     if (folder) rmSync(folder, { recursive: true, force: true })
   })
 
-  const panel = (page: Page, list: string) => page.locator(`[data-panel="${editor}/${list}@0"]`)
+  const panel = (page: Page, list: string) => page.locator(`[data-panel="${panels}/${list}@0"]`)
   return {
     /** Shows the editor with the project. */
     async open(page: Page) {

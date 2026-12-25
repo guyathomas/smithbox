@@ -58,7 +58,7 @@ impl BhvSelection {
         Self::update(project, doc, |selection, file| selection.show(file, place))
     }
 
-    /// Follows `select/<binder>/<file>[/<index of a state>]`, which is what comes after `behavior/`.
+    /// Follows `select/<binder>/<file>[/<index of a state>|/animation/<index>]`, which is what comes after `behavior/`.
     pub(super) fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
         let ["select", binder, name, ..] = command else {
             return Err(AppError::unsupported(format!("There is no \"{EDITOR}/{}\"", command.join("/"))));

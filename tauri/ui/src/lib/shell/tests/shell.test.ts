@@ -11,6 +11,7 @@ import {
   defineHistory,
   defineMenus,
   defineOverlays,
+  definePages,
   definePanels,
   defineSaveCheck,
   defineShortcuts,
@@ -25,7 +26,7 @@ import {
 } from '..'
 import { clearLog, log } from '../log.svelte'
 import { texts } from '../demo/assets'
-import { histories, overlays, panels, saveChecks, tools, views } from '../define'
+import { histories, overlays, pages, panels, saveChecks, tools, views } from '../define'
 import Notice from './Notice.test.svelte'
 import { demoViews, defineDemo } from '../demo/panels'
 import { inOrder, moved, editors } from '../editors'
@@ -410,6 +411,37 @@ test('two projects are open at once, each with its own panels', async () => {
 
   await closeProject(two!)
   await vi.waitFor(() => expect(first!.isConnected).toBe(false))
+})
+
+test('an editor has other pages for some games', async () => {
+  const load = () => import('../demo/Note.svelte')
+  definePages('text', 'words', [9])
+  definePanels({ 'words/all': { title: 'All Words', load } })
+  defineTools({ 'words/count': { title: 'Count Words', load } })
+  try {
+    await start((program) => {
+      program.addProject('One', ['text'], 8)
+      program.addProject('Two', ['text'], 9)
+    })
+    const [one, two] = shell.open
+    await show('text', 'words/all@0')
+    expect(shell.dock!.context).toMatchObject({ editor: 'text', history: { editor: 'text', view: 0 } })
+    expect([...shell.dock!.open]).toEqual(['words/all@0', 'words/tools'])
+    expect(shell.toolsOf('text', two!.id).map(([id]) => id)).toEqual(['words/count'])
+    shell.dock!.close('words/tools')
+    expect(openTool('words/count')).toBe(true)
+    await vi.waitFor(() => expect(shell.dock!.isOpen('words/tools')).toBe(true))
+    // The other game keeps those of the editor, and its own layout
+    await shell.select(one!.id)
+    await show('text', 'text/entries@0')
+    expect([...shell.dock!.open]).toEqual(['text/entries@0'])
+    expect(shell.toolsOf('text', one!.id)).toEqual([])
+    await vi.waitFor(() => expect(Object.keys(JSON.parse(program.layout!).editors)).toContain('words'))
+  } finally {
+    pages.clear()
+    tools.delete('words/count')
+    for (const id of ['words/all', 'words/tools']) panels.delete(id)
+  }
 })
 
 test('views have their own panels, and the tools follow the active one', async () => {

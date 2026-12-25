@@ -10,7 +10,7 @@ mod changes;
 mod files;
 mod names;
 mod outline;
-mod rows;
+pub(crate) mod rows;
 mod show;
 mod views;
 
