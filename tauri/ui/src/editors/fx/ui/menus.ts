@@ -7,23 +7,28 @@ import type { FxLink } from '../../../bindings/ed-fx/edits'
 import type { FxRow } from '../../../bindings/ed-fx/ui_list'
 import { nameOf, run, type FxSettings } from './shared.svelte'
 
-interface More {
+export interface More {
   tip?: string | undefined
   /** Why it can't be done now. */
   disabled?: boolean | string
   shortcut?: KeybindId
   danger?: boolean
 }
-const item = (label: string, onselect: () => unknown, { shortcut, ...more }: More = {}): MenuItem => ({
+export const item = (label: string, onselect: () => unknown, { shortcut, ...more }: More = {}): MenuItem => ({
   label,
   onselect: () => void onselect(),
   ...more,
   ...(shortcut ? { shortcut: keyText(shortcut) } : {}),
 })
 
-const onOff = ({ values, set }: FxSettings, key: keyof FxSettings['values'], text: string): MenuAction => ({
+export const onOff = (
+  { values, set }: FxSettings,
+  key: keyof FxSettings['values'],
+  text: string,
+  tip = `${text}_TT`,
+): MenuAction => ({
   label: t(text),
-  tip: t(`${text}_TT`),
+  tip: t(tip),
   checked: values[key] ?? false,
   onselect: () => set({ [key]: !values[key] }),
 })

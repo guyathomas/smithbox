@@ -53,7 +53,11 @@ pub fn register(r: &mut Registry) {
         let note = |(node, text)| Note { node, text };
         Ok(notes(project, args.doc)?.into_iter().map(note).collect::<Vec<_>>())
     });
-    r.edit("fx/notes/set", |project, args: SetNote| set_note(project, args.doc, args.node, &args.text));
+    r.edit("fx/notes/set", |project, args: SetNote| {
+        set_note(project, args.doc, args.node, &args.text)?;
+        FxViews::announce(project);
+        Ok(())
+    });
     r.query("fx/templates/list", |project, (): ()| templates::names(project));
     r.query("fx/templates/exists", |project, args: OfName| templates::exists(project, &args.name));
     r.edit("fx/templates/save", |project, args: SaveTemplate| {
@@ -192,6 +196,7 @@ struct OfName {
 
 /// What can be pasted, by the names of the effects that it is from.
 #[derive(Debug, Default, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
 #[ts(rename = "FxClipboard")]
 struct Clipboard {
     /// A node, or an action or call of the older games.

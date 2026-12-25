@@ -50,7 +50,11 @@ export type ExitEdit = { "kind": "target", state: number, } | { "kind": "operato
 /**
  * A type of action that a state of an older game's effect can get.
  */
-export type FxActionChoice = { actionType: number, uses: number, };
+export type FxActionChoice = { actionType: number, uses: number, 
+/**
+ * None for a type that the schema doesn't have.
+ */
+name: string | null, };
 
 /**
  * What can be pasted, by the names of the effects that it is from.
@@ -63,7 +67,7 @@ item: string | null,
 /**
  * Whether that is one that goes into a state of an older game's effect, and not a node or a call.
  */
-is_state_action: boolean, 
+isStateAction: boolean, 
 /**
  * An action of the newer games.
  */

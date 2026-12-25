@@ -70,6 +70,37 @@ pub struct CurveData {
     pub component_keys: Option<Vec<Vec<CurveKey>>>,
 }
 
+impl CurveFunction {
+    /// `None` for a function that no game has.
+    pub fn of(function: FxrPropertyFunction) -> Option<Self> {
+        Some(match function {
+            FxrPropertyFunction::Zero => Self::Zero,
+            FxrPropertyFunction::One => Self::One,
+            FxrPropertyFunction::Constant => Self::Constant,
+            FxrPropertyFunction::Stepped => Self::Stepped,
+            FxrPropertyFunction::Linear => Self::Linear,
+            FxrPropertyFunction::Bezier => Self::Bezier,
+            FxrPropertyFunction::Hermite => Self::Hermite,
+            FxrPropertyFunction::ComponentHermite => Self::ComponentHermite,
+            FxrPropertyFunction::Unknown(_) => return None,
+        })
+    }
+
+    /// As the file has it.
+    pub fn stored(self) -> FxrPropertyFunction {
+        match self {
+            Self::Zero => FxrPropertyFunction::Zero,
+            Self::One => FxrPropertyFunction::One,
+            Self::Constant => FxrPropertyFunction::Constant,
+            Self::Stepped => FxrPropertyFunction::Stepped,
+            Self::Linear => FxrPropertyFunction::Linear,
+            Self::Bezier => FxrPropertyFunction::Bezier,
+            Self::Hermite => FxrPropertyFunction::Hermite,
+            Self::ComponentHermite => FxrPropertyFunction::ComponentHermite,
+        }
+    }
+}
+
 impl From<&FxrKeyframe> for CurveKey {
     fn from(key: &FxrKeyframe) -> Self {
         Self { position: key.position, value: key.value.clone(), before: key.r#in.clone(), after: key.out.clone() }
@@ -87,17 +118,7 @@ impl CurveData {
     pub fn new(curve: &FxrCurve) -> Option<Self> {
         let keys = |keys: &Vec<FxrKeyframe>| keys.iter().map(CurveKey::from).collect::<Vec<_>>();
         Some(Self {
-            function: match curve.function {
-                FxrPropertyFunction::Zero => CurveFunction::Zero,
-                FxrPropertyFunction::One => CurveFunction::One,
-                FxrPropertyFunction::Constant => CurveFunction::Constant,
-                FxrPropertyFunction::Stepped => CurveFunction::Stepped,
-                FxrPropertyFunction::Linear => CurveFunction::Linear,
-                FxrPropertyFunction::Bezier => CurveFunction::Bezier,
-                FxrPropertyFunction::Hermite => CurveFunction::Hermite,
-                FxrPropertyFunction::ComponentHermite => CurveFunction::ComponentHermite,
-                FxrPropertyFunction::Unknown(_) => return None,
-            },
+            function: CurveFunction::of(curve.function)?,
             components: curve.value_type.components() as u8,
             repeats: curve.r#loop,
             constant: curve.constant.clone(),
@@ -131,16 +152,7 @@ impl CurveData {
             return Err(AppError::invalid("A key of the curve doesn't have a number for each component"));
         }
         Ok(FxrCurve {
-            function: match self.function {
-                CurveFunction::Zero => FxrPropertyFunction::Zero,
-                CurveFunction::One => FxrPropertyFunction::One,
-                CurveFunction::Constant => FxrPropertyFunction::Constant,
-                CurveFunction::Stepped => FxrPropertyFunction::Stepped,
-                CurveFunction::Linear => FxrPropertyFunction::Linear,
-                CurveFunction::Bezier => FxrPropertyFunction::Bezier,
-                CurveFunction::Hermite => FxrPropertyFunction::Hermite,
-                CurveFunction::ComponentHermite => FxrPropertyFunction::ComponentHermite,
-            },
+            function: self.function.stored(),
             value_type,
             r#loop: self.repeats,
             constant: self.constant.clone(),
@@ -149,6 +161,16 @@ impl CurveData {
                 .map(|lists| lists.iter().map(|keys| keys.iter().map(FxrKeyframe::from).collect()).collect()),
             ..old.clone()
         })
+    }
+}
+
+/// A number of the file as it is written, such as 0.1, instead of the `f64` with the same bits.
+pub(crate) fn plain(number: f64) -> f64 {
+    let short = number as f32;
+    if f64::from(short) == number {
+        short.to_string().parse().unwrap_or(number)
+    } else {
+        number
     }
 }
 
@@ -163,7 +185,15 @@ fn curve_of(effect: &FxEffect, action: ItemId, path: ValuePath) -> Result<(FxrCu
 impl NewValue {
     pub fn set(&self, effect: &mut FxEffect, action: ItemId, path: ValuePath) -> Result<()> {
         match self {
-            Self::Numbers(numbers) => effect.set_numbers(action, path, numbers)?,
+            Self::Numbers(numbers) => {
+                let mut numbers = numbers.clone();
+                if let Some(FxContent::Numbers(old)) = effect.value(action, path).map(|value| value.content) {
+                    // One that is as it was shown stays as it is stored
+                    let shown = numbers.iter_mut().zip(old).filter(|(new, old)| **new == plain(*old));
+                    shown.for_each(|(new, old)| *new = old);
+                }
+                effect.set_numbers(action, path, &numbers)?;
+            }
             Self::List(list) => effect.set_list(action, path, list)?,
             Self::Curve(curve) => {
                 let curve = curve.onto(&curve_of(effect, action, path)?.0)?;
@@ -392,7 +422,7 @@ impl ExitEdit {
 
 /// Which action or exit is edited, and for whom.
 #[derive(Debug, Clone, Copy)]
-pub(super) struct Target {
+pub(crate) struct Target {
     pub view: u32,
     pub doc: DocId,
     pub item: ItemId,
@@ -402,7 +432,7 @@ pub(super) struct Target {
 
 /// Edits the values of an action or exit. A live edit gives `None` if the user turned them off, and only takes back the
 /// one before.
-pub(super) fn edit_values(
+pub(crate) fn edit_values(
     project: &mut Project,
     target: Target,
     name: &str,

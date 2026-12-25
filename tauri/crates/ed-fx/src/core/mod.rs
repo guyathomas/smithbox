@@ -40,7 +40,7 @@ pub use resources::{IndexedResource, ResourceIndex, ResourceKind, ResourceSample
 pub use saving::{save, unsaved_entries};
 pub use staging::PendingResource;
 
-pub(crate) use text::ends_with as has_extension;
+pub(crate) use text::{ends_with as has_extension, general, parse_int, pretty_name};
 
 use format::Content;
 use links::EffectResolver;

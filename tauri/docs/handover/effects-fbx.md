@@ -13,6 +13,7 @@ For whoever goes on with the packages `visual-fx-*`. It needs no knowledge of th
 | visual-fx-core: the FX Editor's list of effects, loading and saving | `crates/ed-fx`, `src/core` | 71 | `fx-core.md`, `fx-core-check.md` |
 | visual-fx-edits: edits with undo, what uses an effect, notes, templates, favorites and the project check | `crates/ed-fx`, `src/edits` | 101 | `../packages/visual-fx-edits.md` |
 | visual-fx-ui-list: the list of effects, its dialogs, and the tools Search, References and Resources | `crates/ed-fx`, `src/ui_list`, and `ui/src/editors/fx` | 123 | `../packages/visual-fx-ui-list.md` |
+| visual-fx-ui-tree: the tree of an effect, its values, its curves and its resources | `crates/ed-fx`, `src/ui_tree`, and `ui/src/editors/fx/tree` | 124 | `../packages/visual-fx-ui-tree.md` |
 
 Each was written by one agent and checked by another, against the C# app with made-up files. Where a report and its check differ, the
 check is right. Nothing is unfinished on another branch or only on a machine.
@@ -29,7 +30,7 @@ Done: [packages/visual-fx-edits.md](../packages/visual-fx-edits.md).
 
 ### 3. The rest
 
-`visual-fx-ui-tree` (wave 4), `visual-fx-viewport` (5), `visual-fx-merge` and `visual-fx-reloader` (6).
+`visual-fx-viewport` (wave 5), `visual-fx-merge` and `visual-fx-reloader` (wave 6).
 `docs/map-visual.md`, from line 300, says what each does; `docs/packages.tsv` has what they depend on. What a view shows is in `FxViews`;
 Save writes all changed effects, as in C#.
 
@@ -37,8 +38,8 @@ Save writes all changed effects, as in C#.
 
 - **renderer-fx, visual-fx-viewport:** "Api" in `fx-runtime.md`. The runtime has no clock, no threads and no graphics: the viewport gives
   it seconds and reads out what to draw. To go back in time, make a new instance with a new context.
-- **visual-texture-codec:** importing a texture as an effect's resource needs an encoder. `ed-fx` has the trait `TextureCodec` for it, and
-  nothing implements it yet.
+- **visual-texture-codec:** importing a texture as an effect's resource needs an encoder. `ed-fx` has the trait `TextureCodec` for it;
+  `ui_tree::GameTextures` implements it with `sb-texture`.
 - **visual-fx-merge, param-merge-full-mod:** two effects are the same if `diff` finds nothing. What it doesn't see on purpose is listed in
   both checks of the model. `ed_fx::core::binders` works on the binders of a mod without a project.
 - **param references and the like:** `ed-fx` answers `Link::Effect` (see `sb_core::reference_helpers`), so a field with the id of an

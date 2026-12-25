@@ -5,8 +5,8 @@ use crate::fx_model::effect::no_such_value;
 use crate::fx_model::{curves, modifiers};
 use crate::fx_model::{FxContent, FxCurveContent, FxEnumMember, FxValue, FxValueKind, ItemId, ValuePath};
 use sb_fx::fxr3::{
-    curve_factor, FxrAction, FxrActionView, FxrCurve, FxrFieldType, FxrGame, FxrPropDef, FxrProperty, FxrSchema,
-    FxrValueKind,
+    curve_factor, FxrAction, FxrActionView, FxrCurve, FxrFieldType, FxrGame, FxrModifier, FxrPropDef, FxrProperty,
+    FxrSchema, FxrValueKind,
 };
 use sb_io::{Error, Result};
 use std::borrow::{Borrow, BorrowMut};
@@ -70,6 +70,17 @@ impl FxrEffect {
         let view = self.view(action);
         let place = view.places().nth(index)?;
         Some(view.describe_value(place))
+    }
+
+    /// What varies a curve. None for one that the file doesn't have, or that isn't one.
+    pub fn modifiers(&self, action: ItemId, path: ValuePath) -> Vec<Arc<FxrModifier>> {
+        let action = self.action(action).filter(|_| path.inner == 0);
+        let find = |action| {
+            let view = self.view(action);
+            let place = view.places().nth(path.index)?;
+            Some(view.property(&place)?.modifiers.clone())
+        };
+        action.and_then(find).unwrap_or_default()
     }
 
     /// Changes an action through one of its values. The action stays as it is if that fails.

@@ -100,6 +100,13 @@ pub fn notes(project: &mut Project, doc: DocId) -> Result<Vec<(ItemId, String)>>
     Ok(notes.into_iter().map(|(id, text)| (*id, text.clone())).collect())
 }
 
+/// The notes that were read already, for what can't read them.
+pub(crate) fn known_notes(project: &Project, doc: DocId, effect: &FxrEffect) -> HashMap<ItemId, String> {
+    let notes = project.parts.get::<FxNotes>().ok().and_then(|notes| notes.0.get(&doc));
+    let of_effect = notes.and_then(|notes| notes.iter().find(|notes| notes.ids.are_of_same(effect.item_ids())));
+    of_effect.map(|notes| notes.texts.clone()).unwrap_or_default()
+}
+
 /// Sets the note on a node, or takes it away with an empty text.
 pub fn set_note(project: &mut Project, doc: DocId, node: ItemId, note: &str) -> Result<()> {
     let effect = open_effect(project, doc)?;
