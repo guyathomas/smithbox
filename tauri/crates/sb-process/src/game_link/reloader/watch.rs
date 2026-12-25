@@ -4,7 +4,7 @@ use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Weak};
 use std::time::{Duration, Instant};
 
-use notify::event::ModifyKind;
+use notify::event::{ModifyKind, RemoveKind};
 use notify::{EventKind, RecommendedWatcher, RecursiveMode, Watcher};
 use sb_contract::{ErrorCode, Result};
 use sb_core::app_host::crash;
@@ -145,6 +145,16 @@ fn is_change(kind: EventKind) -> bool {
     }
 }
 
+/// macOS repeats what happened to a file earlier with each new event of it, so that one that goes seems to be made again.
+fn kind_at(kind: EventKind, path: &Path) -> EventKind {
+    let is_gone = cfg!(target_os = "macos") && path.symlink_metadata().is_err();
+    if is_gone {
+        EventKind::Remove(RemoveKind::Any)
+    } else {
+        kind
+    }
+}
+
 /// Whether the name stands for something else than before, or for nothing.
 fn is_other_name(kind: EventKind) -> bool {
     matches!(kind, EventKind::Create(_) | EventKind::Remove(_) | EventKind::Modify(ModifyKind::Name(_)))
@@ -164,9 +174,10 @@ impl Folders {
         let on_event = move |event: notify::Result<notify::Event>| {
             // A failure in between, such as too many changes at once, is lost in C# too
             let Ok(event) = event else { return };
-            if is_change(event.kind) || is_other_name(event.kind) {
-                for path in event.paths {
-                    let _ = events.send(Message::Change(event.kind, path, Instant::now()));
+            for path in event.paths {
+                let kind = kind_at(event.kind, &path);
+                if is_change(kind) || is_other_name(kind) {
+                    let _ = events.send(Message::Change(kind, path, Instant::now()));
                 }
             }
         };
