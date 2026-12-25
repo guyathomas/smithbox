@@ -15,7 +15,7 @@ fn typed(param: &Param, field: &str, value: f64) -> Option<(Column, Value)> {
 
 /// Gives rows new values in one step, each its own. Fields that the param of a row doesn't have and values that don't fit are
 /// left out. `None` if nothing changes.
-pub(super) fn set_fields(
+pub(crate) fn set_fields(
     project: &mut Project,
     rows: &[(u32, Vec<(String, f64)>)],
     name: String,

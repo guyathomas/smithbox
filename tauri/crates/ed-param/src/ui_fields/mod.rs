@@ -19,7 +19,7 @@ use std::sync::Arc;
 use sb_contract::Registry;
 
 pub use commands::{FieldsPanel, PinChange};
-pub use provider::{ROW, STAY};
+pub use provider::{rows_of_fields, ROW, STAY};
 pub(crate) use rows::comparable;
 
 pub fn register(r: &mut Registry) {

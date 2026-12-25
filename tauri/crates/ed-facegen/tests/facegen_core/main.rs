@@ -3,4 +3,5 @@
 
 mod editor;
 mod parity;
+mod ui;
 mod world;

@@ -8,7 +8,8 @@
 
   interface Props {
     open: boolean
-    options: DuplicateOptions | undefined
+    /** Without them it says nothing about references. */
+    options?: DuplicateOptions
     duplicate: () => Promise<unknown>
   }
 
@@ -86,7 +87,7 @@
         {#if by}<br />{fields.map((field) => field.field).join(', ')}{/if}
       </p>
     {/if}
-  {:else}
+  {:else if options}
     <p class="hint">{t('PARAM_Duplicate_Reference_None')}</p>
   {/if}
 </Dialog>

@@ -9,7 +9,7 @@ use ed_param::bank::{ParamBanks, ParamEditor};
 use ed_param::edit_core::HISTORY;
 use ed_preview::composition::CharacterFiles;
 use sb_containers::binder::FileFlags;
-use sb_containers::{encrypt_regulation, BinderFile, Bnd4, DcxType, Game};
+use sb_containers::{decrypt_regulation, encrypt_regulation, BinderFile, Bnd4, DcxType, Game, ReadOptions};
 use sb_contract::event::ViewChanged;
 use sb_contract::*;
 use sb_edit::Edit;
@@ -24,12 +24,12 @@ use super::world::{csharp, given, given_param, written_param, Folder};
 
 const VERSION: u64 = 11601000;
 
-struct World {
-    host: Arc<Host>,
-    id: ProjectId,
+pub struct World {
+    pub host: Arc<Host>,
+    pub id: ProjectId,
     folder: Folder,
     /// How often another face was shown.
-    changes: Arc<Mutex<usize>>,
+    pub changes: Arc<Mutex<usize>>,
 }
 
 fn regulation(params: impl Iterator<Item = (String, Param)>) -> Vec<u8> {
@@ -43,7 +43,7 @@ fn regulation(params: impl Iterator<Item = (String, Param)>) -> Vec<u8> {
 }
 
 impl World {
-    fn new() -> Self {
+    pub fn new() -> Self {
         let folder = Folder::new();
         let given = given("ER", &folder.0);
         let case = csharp().games.into_iter().find(|case| case.game == "ER").unwrap();
@@ -107,7 +107,7 @@ impl World {
         TaskContext::detached(&self.host, Some(self.id))
     }
 
-    fn call(&self, name: &str, args: Json) -> Result<Json> {
+    pub fn call(&self, name: &str, args: Json) -> Result<Json> {
         let answer = self.host.call(Call { name: name.to_owned(), project: Some(self.id), args })?;
         Ok(serde_json::from_str(&answer.into_json()?).unwrap())
     }
@@ -123,19 +123,19 @@ impl World {
     }
 
     /// The id of the first row with an ID.
-    fn row(&self, param: &str, id: i32) -> u32 {
+    pub fn row(&self, param: &str, id: i32) -> u32 {
         self.read(|banks| {
             let doc = banks.primary.get(param).unwrap();
             doc.row_uid(doc.rows_with_id(id).next().unwrap())
         })
     }
 
-    fn doc(&self, param: &str) -> DocId {
+    pub fn doc(&self, param: &str) -> DocId {
         self.read(|banks| banks.primary.get(param).unwrap().id)
     }
 
     /// Everything that is in a param.
-    fn bytes(&self, param: &str) -> Vec<(i32, String, Vec<u8>)> {
+    pub fn bytes(&self, param: &str) -> Vec<(i32, String, Vec<u8>)> {
         self.read(|banks| {
             let param = banks.primary.get(param).unwrap().param();
             let rows = param.rows().iter().enumerate();
@@ -146,7 +146,7 @@ impl World {
         })
     }
 
-    fn value(&self, row: u32, field: &str) -> f64 {
+    pub fn value(&self, row: u32, field: &str) -> f64 {
         self.read(|banks| {
             let (doc, index) = banks.find(row).unwrap();
             doc.param().value(index, doc.param().column(field).unwrap()).unwrap().to_f64().unwrap()
@@ -154,7 +154,7 @@ impl World {
     }
 
     /// The ID and the name of a row.
-    fn label(&self, row: u32) -> (i32, String) {
+    pub fn label(&self, row: u32) -> (i32, String) {
         self.read(|banks| {
             let (doc, index) = banks.find(row).unwrap();
             let row = &doc.param().rows()[index];
@@ -162,16 +162,16 @@ impl World {
         })
     }
 
-    fn undo(&self) {
+    pub fn undo(&self) {
         self.host.edit_project(self.id, |project| project.undo(HISTORY).map(drop)).unwrap();
     }
 
     /// What the next step to undo is called.
-    fn undo_name(&self) -> String {
+    pub fn undo_name(&self) -> String {
         self.host.read_project(self.id, |project| Ok(project.steps(HISTORY).undo[0].name.clone())).unwrap()
     }
 
-    fn words(&self) -> Arc<Localization> {
+    pub fn words(&self) -> Arc<Localization> {
         self.host.shared.get()
     }
 }
@@ -427,4 +427,25 @@ fn libraries() {
     world.call("facegen/assign", json!({ "face": 200, "rows": [world.row("CharaInitParam", 0)] })).unwrap();
     let report = FaceGenEditor.save(&world.cx(), SaveScope::All).unwrap();
     assert!(!report.saved.is_empty(), "{report:?}");
+}
+
+/// The project of `World`, for the tests of the pages in a browser. UPDATE_FIXTURES=1 writes it again.
+#[test]
+fn the_project_for_the_pages() {
+    let world = World::new();
+    let to = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/ui_project");
+    // The salt is another one each time
+    let read = |path: &Path| {
+        let data = fs::read(path).unwrap();
+        let (binder, _) = decrypt_regulation(&data, Game::Er, &ReadOptions::default()).unwrap();
+        binder.files.into_iter().map(|file| (file.name, file.bytes)).collect::<Vec<_>>()
+    };
+    for name in ["game/regulation.bin", "project/regulation.bin"] {
+        let (made, kept) = (world.folder.0.join(name), to.join(name));
+        if std::env::var_os("UPDATE_FIXTURES").is_some() {
+            fs::create_dir_all(kept.parent().unwrap()).unwrap();
+            fs::copy(&made, &kept).unwrap();
+        }
+        assert!(read(&kept) == read(&made), "{} is old: UPDATE_FIXTURES=1", kept.display());
+    }
 }

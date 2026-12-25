@@ -9,7 +9,7 @@ import {
 import { mount, unmount, untrack } from 'svelte'
 import type { HistoryId, ProjectApi } from '$lib/api'
 import { finishEdits } from '$lib/kit'
-import { panels, panelsOf, views as viewsOf, type Context, type Panel } from './define'
+import { histories, panels, panelsOf, views as viewsOf, type Context, type Panel } from './define'
 import { layoutOf, saveLayout, type EditorLayout } from './layout'
 import PanelFrame from './PanelFrame.svelte'
 import PanelTab from './PanelTab.svelte'
@@ -76,7 +76,8 @@ export class EditorDock {
   }
 
   historyOf(view: number): HistoryId {
-    return { editor: this.editor, view: viewsOf.get(this.editor)?.sharedHistory ? 0 : view }
+    const other = histories.get(this.editor)
+    return other ?? { editor: this.editor, view: viewsOf.get(this.editor)?.sharedHistory ? 0 : view }
   }
 
   get context(): Context {
