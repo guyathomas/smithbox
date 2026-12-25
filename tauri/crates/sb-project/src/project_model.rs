@@ -29,7 +29,9 @@ pub use backups::{
     delete_backup_files, delete_backup_folders, find_backup_files, find_backup_folders, BackupFile, BackupFiles,
     BackupFolder,
 };
-pub use conditions::{available, supports, supports_fx_playback, uses_bhv_behaviors, uses_wwise};
+pub use conditions::{
+    available, behavior_registration_refusal, supports, supports_fx_playback, uses_bhv_behaviors, uses_wwise,
+};
 pub use containers::{
     compress_for_save, compression_override, containers_game, is_kraken, read_options, save_compression,
 };

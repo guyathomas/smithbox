@@ -124,6 +124,11 @@ impl TimeActs {
         }
     }
 
+    /// None could be read, or there are none.
+    pub fn is_empty(&self) -> bool {
+        self.events.is_empty()
+    }
+
     /// Whether an animation has an entry, or another entry plays its file.
     pub fn uses(&self, animation: i64) -> bool {
         self.events.contains_key(&animation) || self.played.contains(&animation)

@@ -1109,6 +1109,7 @@ name = "ed-animation"
 version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
+ "ed-project",
  "flate2",
  "indexmap",
  "parking_lot",
@@ -1122,6 +1123,7 @@ dependencies = [
  "sb-edit",
  "sb-fbx",
  "sb-io",
+ "sb-params",
  "sb-project",
  "sb-resources",
  "sb-scripts",
