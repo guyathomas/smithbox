@@ -20,6 +20,12 @@ pub struct TestGpu {
     _alone: Option<MutexGuard<'static, ()>>,
 }
 
+/// Metal has its own anisotropic filter and its own say on which pixels an edge covers. The pictures of the C# come from a
+/// software card.
+pub fn is_metal(gpu: &TestGpu) -> bool {
+    gpu.info.backend == wgpu::Backend::Metal
+}
+
 /// `None`, and the test is to be left out, where there is no card at all. With `SMITHBOX_REQUIRE_GPU`, as in CI, it fails.
 pub fn gpu() -> Option<TestGpu> {
     open(true)

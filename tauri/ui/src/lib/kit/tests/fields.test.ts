@@ -213,3 +213,10 @@ test('Ctrl with an arrow steps, after what was typed', async () => {
   expect(onstep).toHaveBeenCalledExactlyOnceWith(1, { id: 1 }, 'done')
   expect(oncommit.mock.invocationCallOrder[0]).toBeLessThan(onstep.mock.invocationCallOrder[0]!)
 })
+
+test('Command does the same, as on a Mac Ctrl with an arrow belongs to the system', async () => {
+  const { field, onstep } = await setup({ kind: 'number' })
+  await field.click()
+  await userEvent.keyboard('{Meta>}{ArrowDown}{/Meta}')
+  expect(onstep).toHaveBeenCalledExactlyOnceWith(-1, { id: 1 }, 'done')
+})

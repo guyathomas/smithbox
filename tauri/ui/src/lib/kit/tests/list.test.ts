@@ -296,6 +296,23 @@ test('rows can be dragged to a place, and Escape stops it', async () => {
   expect(ondrop).toHaveBeenCalledTimes(1)
 })
 
+// WebKit puts the text cursor into a field that a pressed pointer enters
+test('a drag across the fields of the rows leaves the focus at the list', async () => {
+  const ondrop = vi.fn()
+  const { page, box } = await setup(names(5), {
+    edits: true,
+    drag: (at) => ({ data: at.id, label: at.cells[0]! }),
+    over: (_, at, where) => !!at && where !== 'into',
+    ondrop: (data, at) => ondrop(data, at?.id),
+  })
+  await page.getByLabelText('Name of 5').click()
+  await userEvent.dragAndDrop(page.getByRole('option').first(), page.getByLabelText('Name of 3'), {
+    sourcePosition: { x: 5, y: 5 },
+  })
+  expect(ondrop).toHaveBeenCalledExactlyOnceWith(1, 3)
+  await expect.element(box).toHaveFocus()
+})
+
 test('a tree opens and closes by key, and Left goes to the parent', async () => {
   const branch = (open: boolean): FakeRow[] => [
     { id: 1, cells: ['root'], open },

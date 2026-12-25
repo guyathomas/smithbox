@@ -1034,7 +1034,10 @@ fn a_cancelled_scan_keeps_what_it_found() {
     scan.read(|scanned| {
         assert_eq!(scanned.state, ScanState::Cancelled);
         assert!(!scanned.results.is_empty());
-        assert_eq!(scanned.notes(&world.words()), ["Cancelled. The results are incomplete."]);
+        // With many processors the broken file is read before the first result, and gets a note after this
+        let notes = scanned.notes(&world.words());
+        assert_eq!(notes[0], "Cancelled. The results are incomplete.");
+        assert_eq!(notes.len(), 1 + usize::from(!scanned.failed.is_empty()));
     });
 }
 

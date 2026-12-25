@@ -3,6 +3,7 @@
  * the `draggable` attribute (architecture/ui.md §3).
  */
 import type { Attachment } from 'svelte/attachments'
+import { isTextEntry } from './focus'
 import { endPress } from './steady'
 
 export interface DragMove {
@@ -78,6 +79,7 @@ export function drag(options: DragOptions): Attachment<HTMLElement> {
       if (control && control !== element && element.contains(control)) return
       if (options.start?.(event) === false) return
       taken.add(event)
+      if (options.data && !isTextEntry(element)) keepFocus(event.target as Element)
       stop = follow(element, options, event, () => (stop = undefined))
     }
     element.addEventListener('pointerdown', down)
@@ -86,6 +88,25 @@ export function drag(options: DragOptions): Attachment<HTMLElement> {
       stop?.()
     }
   }
+}
+
+/**
+ * WebKit puts the text cursor into every field that the pointer enters while the button is down, and the field then has the
+ * focus. Only a press without its default action stops that, so the focus is moved here as the press would have done it.
+ */
+function keepFocus(pressed: Element) {
+  const press = (event: MouseEvent) => {
+    event.preventDefault()
+    const home = pressed.closest<HTMLElement>('[tabindex], a[href], button')
+    if (home) home.focus({ preventScroll: true, focusVisible: false } as FocusOptions)
+    else if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+  }
+  window.addEventListener('mousedown', press, { once: true })
+  // A finger or a pen may send no such event
+  window.addEventListener('pointerup', () => window.removeEventListener('mousedown', press), {
+    once: true,
+    capture: true,
+  })
 }
 
 /** Until the button is let go. Returns what breaks it off. */
