@@ -1,0 +1,56 @@
+{
+  "Entries": [
+    {
+      "Key": "FILE_Export_Done",
+      "Text": "{0} exported, {1} skipped (already existed), {2} failed."
+    },
+    {
+      "Key": "FILE_Export_Dismiss",
+      "Text": "Dismiss"
+    },
+    {
+      "Key": "FILE_Item_None",
+      "Text": "Select a file in the File List."
+    },
+    {
+      "Key": "FILE_Item_Read",
+      "Text": "Read File"
+    },
+    {
+      "Key": "FILE_List_Options",
+      "Text": "Options: {0}"
+    },
+    {
+      "Key": "FILE_List_Search",
+      "Text": "Search: {0}"
+    },
+    {
+      "Key": "FILE_List_Folders",
+      "Text": "Folders of the selected file"
+    },
+    {
+      "Key": "FILE_List_Remove_Bookmark",
+      "Text": "Remove the bookmark of {0}"
+    },
+    {
+      "Key": "FILE_List_No_Match",
+      "Text": "Nothing matches the search."
+    },
+    {
+      "Key": "FILE_List_Empty",
+      "Text": "There are no files."
+    },
+    {
+      "Key": "FILE_List_No_Textures",
+      "Text": "The selected entry has no textures."
+    },
+    {
+      "Key": "FILE_BinderSearch_Name",
+      "Text": "Name of the entry or texture"
+    },
+    {
+      "Key": "FILE_Unpack_More_Failed",
+      "Text": "{0} more failed. All of them are in the log."
+    }
+  ]
+}

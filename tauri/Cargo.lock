@@ -1246,6 +1246,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-files"
+version = "3.0.0"
+dependencies = [
+ "parking_lot",
+ "sb-assets",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-io",
+ "sb-project",
+ "sb-settings",
+ "sb-texture",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-fx"
 version = "3.0.0"
 dependencies = [
@@ -2280,6 +2299,7 @@ dependencies = [
  "ed-emevd",
  "ed-esd",
  "ed-facegen",
+ "ed-files",
  "ed-fx",
  "ed-gparam",
  "ed-havok",

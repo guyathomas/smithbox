@@ -8,7 +8,7 @@ use sb_contract::{AppError, InFile, ProjectType, Result};
 use sb_io::encoding::to_lower_invariant;
 
 use super::text::{explain, missing, Text};
-use super::{FileSystem, Listed, Source, VfsPath};
+use super::{FileSystem, Listed, Source, Stored, VfsPath};
 
 /// The game's archives.
 pub(super) struct Archives {
@@ -157,5 +157,16 @@ impl FileSystem for Archives {
 
     fn source(&self, path: &VfsPath) -> Option<Source> {
         self.find(path).map(|(name, ..)| Source::Archive(name.to_owned()))
+    }
+
+    fn stored(&self, path: &VfsPath) -> Option<Stored> {
+        let (name, _, file) = self.find(path)?;
+        let padded = i64::from(file.padded_file_size);
+        let size = if file.unpadded_file_size > 0 { file.unpadded_file_size.min(padded) } else { padded };
+        Some(Stored {
+            source: Source::Archive(name.to_owned()),
+            size: size.try_into().unwrap_or_default(),
+            offset: file.file_offset.try_into().unwrap_or_default(),
+        })
     }
 }
