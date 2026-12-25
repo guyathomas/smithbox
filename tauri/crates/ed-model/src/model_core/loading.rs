@@ -19,6 +19,7 @@ use super::reading::{
 };
 use super::views::{history, Begun, Reload};
 use super::{pending_files, text, text_of, ModelBank, ModelContainer, ModelMeta, ModelViews, SidecarIndex, EDITOR};
+use crate::ui_lists::navigate;
 
 /// Finds the files with models, and reads the names of the fields. No model is read.
 pub fn load(cx: &TaskContext) -> Result<()> {
@@ -327,6 +328,10 @@ impl Editor for ModelEditor {
         for doc in bank.docs().map(|doc| doc.id).collect::<Vec<_>>() {
             project.mark_unsaved(doc);
         }
+    }
+
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        navigate(project, command)
     }
 
     fn reveal(&self, project: &mut Project, view: u32, objects: &[u32]) {

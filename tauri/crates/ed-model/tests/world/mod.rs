@@ -8,6 +8,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use ed_model::model_core::*;
+use ed_project::metadata_ui;
 use parking_lot::Mutex;
 use sb_assets::flver::flver2::*;
 use sb_assets::flver::*;
@@ -20,6 +21,17 @@ use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{english, ProjectFiles, Reservation, VfsPath};
 use sb_settings::{Localization, ModelEditorSettings, Settings};
 use serde::de::DeserializeOwned;
+
+/// A row of a list, as the page gets it.
+#[derive(Debug, Clone, PartialEq, serde::Deserialize)]
+pub struct Row {
+    pub id: u32,
+    pub cells: Vec<String>,
+    pub depth: u8,
+    pub open: Option<bool>,
+    pub selected: bool,
+    pub active: bool,
+}
 
 #[derive(Default)]
 pub struct Events(Mutex<Vec<Event>>);
@@ -63,7 +75,9 @@ impl World {
         }
         fs::create_dir_all(folder.join("project")).unwrap();
         let mut registry = Registry::default();
+        sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
+        registry.module("ed-project/metadata_ui", metadata_ui::register);
         ed_model::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         // For the texts, too
@@ -86,6 +100,7 @@ impl World {
         };
         let id = host.add_project(fill).unwrap();
         let world = Self { host, id, folder, events };
+        metadata_ui::ProjectEditor.load(&world.cx()).unwrap();
         ModelEditor.load(&world.cx()).unwrap();
         world
     }
@@ -187,6 +202,22 @@ impl World {
         files.reserve(&[VfsPath::new(path).unwrap()])
     }
 
+    /// The rows of a list.
+    pub fn rows(&self, source: &str, args: serde_json::Value) -> Vec<Row> {
+        let opened: serde_json::Value =
+            self.call("list/open", serde_json::json!({ "source": source, "args": args })).unwrap();
+        let window = serde_json::json!({ "list": opened["list"], "first": 0, "count": 1000 });
+        let window: serde_json::Value = self.call("list/window", window).unwrap();
+        serde_json::from_value(window["rows"].clone()).unwrap()
+    }
+
+    /// As a click on a row of a list does.
+    pub fn click(&self, source: &str, args: serde_json::Value, rows: serde_json::Value, mode: &str) -> Result<()> {
+        let opened: serde_json::Value =
+            self.call("list/open", serde_json::json!({ "source": source, "args": args }))?;
+        self.call("list/select", serde_json::json!({ "list": opened["list"], "rows": rows, "mode": mode }))
+    }
+
     /// Until a view reads files.
     pub fn wait_for_load(&self, view: u32) {
         let start = Instant::now();
@@ -205,12 +236,14 @@ pub fn bank(project: &Project) -> &ModelBank {
     project.parts.get().unwrap()
 }
 
+/// The same bytes each time.
 pub fn binder(models: &[(&str, Flver2)]) -> Vec<u8> {
     let file = |(id, (name, model)): (i32, &(&str, Flver2))| {
         let path = format!("N:\\NTC\\data\\Target\\INTERROOT_win64\\chr\\{name}\\{name}.flver");
         BinderFile::new(FileFlags::FLAG1, 200 + id, Some(path), model.to_bytes().unwrap())
     };
-    Bnd4 { files: (0..).zip(models).map(file).collect(), ..Bnd4::default() }.to_bytes().unwrap()
+    let files = (0..).zip(models).map(file).collect();
+    Bnd4 { files, version: "07D7R6".to_owned(), ..Bnd4::default() }.to_bytes().unwrap()
 }
 
 fn vector(x: f32, y: f32, z: f32) -> Vector3 {

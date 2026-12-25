@@ -11,6 +11,7 @@ use sb_settings::Settings;
 
 use super::reading::is_same;
 use super::{text, ModelBank, EDITOR};
+use crate::ui_lists::Page;
 
 /// There is always one view. A closed one leaves its place empty for the next, so that the numbers of the others stay.
 pub struct ModelViews {
@@ -36,6 +37,8 @@ pub struct ModelView {
     selected: HashSet<u32>,
     /// The models that were shown before and keep their history, the last one at the end.
     parked: Vec<Parked>,
+    /// What the lists of the page keep.
+    pub(crate) page: Page,
 }
 
 /// A model whose files are being read for a view, also when it is the one that is shown.
@@ -141,6 +144,15 @@ impl ModelViews {
 
     fn get_mut(&mut self, view: u32) -> Result<&mut ModelView> {
         self.views.get_mut(view as usize).and_then(Option::as_mut).ok_or_else(closed)
+    }
+
+    /// What the lists keep of a view. Call [`emit`](Self::emit) after a change.
+    pub(crate) fn page_mut(project: &mut Project, view: u32) -> Result<&mut Page> {
+        Ok(&mut project.parts.get_mut::<Self>()?.get_mut(view)?.page)
+    }
+
+    pub(crate) fn emit(project: &Project, view: u32, change: ViewChange) {
+        emit(project, view, change);
     }
 
     /// The open views by their numbers.

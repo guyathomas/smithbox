@@ -1393,6 +1393,7 @@ dependencies = [
 name = "ed-model"
 version = "3.0.0"
 dependencies = [
+ "ed-project",
  "indexmap",
  "parking_lot",
  "sb-assets",

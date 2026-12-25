@@ -1,0 +1,283 @@
+<!-- What is in the model of the view (`ModelContentsView.cs`). -->
+<script lang="ts">
+  import { resource, type ListRow } from '$lib/api'
+  import {
+    afterSelecting,
+    confirm,
+    EmptyState,
+    ErrorPanel,
+    IconButton,
+    MenuList,
+    pointAnchor,
+    Popup,
+    t,
+    Tree,
+    type Anchor,
+    type MenuItem,
+  } from '$lib/kit'
+  import { defineMenus, defineShortcuts, saveCurrent } from '$lib/shell'
+  import Header from './Header.svelte'
+  import { addMenu, contentsCog, editItems, item, places, type Actions } from './menus'
+  import { copyText, isOf, run, useModels, useSettings } from './shared.svelte'
+
+  const models = useModels()
+  const { api, view } = models
+  const settings = useSettings()
+  const title = $derived(t('MODEL_Contents_Header'))
+  let list = $state<ReturnType<typeof Tree>>()
+  let search = $state.raw({ text: '', exact: false })
+
+  const answer = resource(
+    async () => {
+      const of = { view: view.view }
+      const [state, info] = await Promise.all([api.call('model/view/state', of), api.call('model/contents/info', of)])
+      return { state, info }
+    },
+    {
+      outdated: (event, value) =>
+        isOf(event, api.id, view.view) ||
+        (event.kind === 'doc-changed' &&
+          event.project === api.id &&
+          event.docs.some((doc) => value?.state.docs.includes(doc))),
+    },
+  )
+  const state_ = $derived(answer.value?.state)
+  const info = $derived(answer.value?.info)
+  const model = $derived(state_?.model)
+  const selected = $derived(state_?.selection.length ?? 0)
+  $effect(() => view.describe(model?.name ?? ''))
+
+  /** A dummy under its bone has another row than among the dummies. */
+  const UNDER_BONE = 2 ** 31
+  const objectOf = (row: ListRow) => (row.id >= UNDER_BONE ? row.id - UNDER_BONE : row.id)
+  const isModel = (row: ListRow) => row.cells[1] === 'model'
+
+  /** Opens what the last selected object is under. */
+  async function reveal() {
+    const row = await api.call('model/contents/reveal', { view: view.view })
+    if (row !== null) await list?.reveal(row)
+  }
+  // With the row that was just clicked
+  const edit = (act: () => Promise<unknown>) => run(afterSelecting(act))
+  const of = () => ({ view: view.view, objects: null })
+  const actions: Actions = {
+    add: (what) =>
+      edit(() =>
+        what === 'dummy'
+          ? api.call('model/object/add-dummy', { view: view.view, point: null })
+          : api.call(`model/object/add-${what}`, { view: view.view }),
+      ),
+    duplicate: () => edit(() => api.call('model/object/duplicate', of())),
+    remove: () => edit(() => api.call('model/object/delete', of())),
+    move: (to) => edit(() => api.call('model/object/move', { ...of(), to })),
+    jump: () => edit(reveal),
+  }
+  const show = (visible: boolean, object: number | null = null, sameKind = false) =>
+    run(api.call('model/contents/set-visible', { view: view.view, object, sameKind, visible }))
+
+  defineShortcuts([
+    { id: 'Duplicate', context: 'model', run: actions.duplicate },
+    { id: 'Delete', context: 'model', run: actions.remove },
+    { id: 'Jump', context: 'model', run: actions.jump },
+    ...places.map(({ to, key }) => ({ id: key, context: 'model', repeat: true, run: () => actions.move(to) })),
+  ])
+  defineMenus({
+    editor: 'model',
+    edit: () => [
+      addMenu(actions, !model),
+      ...editItems(actions, selected),
+      '-',
+      item('MODEL_Tools_Action_GoTo_Title', actions.jump, {
+        disabled: selected ? false : t('MODEL_Tools_Log_No_Object_Selected'),
+        shortcut: 'Jump',
+      }),
+    ],
+  })
+
+  async function reload() {
+    const name = info?.name ?? ''
+    const isSure =
+      !info?.hasChanges ||
+      (await confirm({
+        title: t('MODEL_Root_Reload_Confirm_Title'),
+        text: t('MODEL_Root_Reload_Confirm_Text', name),
+        accept: t('MODEL_Root_Reload_Confirm_Yes'),
+        danger: true,
+      }))
+    if (isSure) await api.startTask('model/view/reload', { view: view.view }).done
+  }
+
+  const modelMenu = (): MenuItem[] => [
+    item('MODEL_Root_Save', () => run(saveCurrent()), { tip: t('MODEL_Root_Save_TT') }),
+    item('MODEL_Root_Reload', () => run(reload()), { tip: t('MODEL_Root_Reload_TT') }),
+    item('MODEL_Root_Unload', () => run(api.call('model/view/unload', { view: view.view })), {
+      tip: t('MODEL_Root_Unload_TT'),
+    }),
+    '-',
+    addMenu(actions, false),
+    '-',
+    {
+      label: t('MODEL_Contents_Context_Info_Header'),
+      items: [
+        item('MODEL_Contents_Action_Copy_Model_Name', () => copyText(info?.name ?? ''), {
+          tip: t('MODEL_Contents_Action_Copy_Model_Name_TT'),
+        }),
+        item('MODEL_Root_Copy_Path', () => copyText(info?.path ?? ''), {
+          tip: t('MODEL_Root_Copy_Path_TT', info?.path ?? ''),
+        }),
+      ],
+    },
+  ]
+  function menu(row: ListRow | undefined): MenuItem[] {
+    if (!row || row.heading) return []
+    if (isModel(row)) return modelMenu()
+    // The click that opens the menu has selected the row at least
+    return [addMenu(actions, false), '-', ...editItems(actions, row.selected ? Math.max(selected, 1) : 1)]
+  }
+
+  interface Dragged {
+    object: number
+    kind: string
+  }
+  const isNode = (row: ListRow) => row.cells[1] === 'Node' && !row.heading
+  const isDummyThere = (row: ListRow) => row.id >= UNDER_BONE && row.cells[1] === 'Dummy' && !row.heading
+  const inHierarchy = $derived(!!settings.values.ModelEditor_Contents_Node_Hierarchy && !search.text)
+  const drag = (row: ListRow) =>
+    inHierarchy && (isNode(row) || isDummyThere(row))
+      ? { data: { object: objectOf(row), kind: row.cells[1] } as Dragged, label: row.cells[0] ?? '' }
+      : undefined
+  const over = (data: unknown, row: ListRow | undefined, where: string) => {
+    const { object, kind } = data as Dragged
+    if (!row || where !== 'into') return false
+    if (row.heading) return kind === 'Node' && row.cells[1] === 'Node'
+    return isNode(row) && row.id !== object
+  }
+  let pointer = { x: 0, y: 0 }
+  /** A dummy has two links to bones: which one is meant is asked. */
+  let dropped = $state.raw<{ items: MenuItem[]; anchor: Anchor }>()
+  function drop(data: unknown, row: ListRow | undefined) {
+    const { object, kind } = data as Dragged
+    if (!row) return
+    const args = { view: view.view, object, bone: row.heading ? null : row.id }
+    // The other bone can be closed
+    if (kind === 'Node') return run(api.call('model/object/reparent', args).then(reveal))
+    const bone = row.cells[0] ?? ''
+    const link = (text: string, command: 'attach' | 'reparent'): MenuItem => ({
+      label: t(text, bone),
+      tip: t(`${text}_TT`),
+      onselect: () => run(api.call(`model/object/${command}`, args)),
+    })
+    dropped = {
+      items: [link('MODEL_Contents_Drop_Dummy_Attach', 'attach'), link('MODEL_Contents_Drop_Dummy_Parent', 'reparent')],
+      anchor: pointAnchor(pointer.x, pointer.y),
+    }
+  }
+</script>
+
+<svelte:window onpointerupcapture={(event) => (pointer = { x: event.clientX, y: event.clientY })} />
+
+{#snippet entry(row: ListRow)}
+  {const [label, kind, hidden, unsaved] = $derived(row.cells)}
+  <span class={['label', { hidden, none: row.heading && row.open === null && !search.text }]}>
+    {label}{unsaved ? '*' : ''}
+  </span>
+  {#if !row.heading && kind !== 'model'}
+    <span class="eye">
+      <IconButton
+        icon={hidden ? 'EyeSlash' : 'Eye'}
+        label={t('MODEL_Contents_Visibility', label ?? '')}
+        tip={t('MODEL_Contents_Visibility_TT')}
+        onclick={(event) => show(!!hidden, objectOf(row), event.shiftKey)}
+      />
+    </span>
+  {/if}
+{/snippet}
+
+{#if answer.error && !answer.value}
+  <ErrorPanel error={answer.error} onretry={answer.refresh} />
+{:else}
+  <div class="panel">
+    <Header
+      {title}
+      cog={() => contentsCog(settings, show, !model)}
+      tip={t('MODEL_Contents_Search_TT')}
+      onsearch={(text, exact) => (search = { text, exact })}
+      onleave={() => list?.focus()}
+    >
+      <IconButton
+        icon="Eye"
+        label={t('MODEL_Contents_Toggle_Show_All')}
+        tip={t('MODEL_Contents_Toggle_Show_All_TT')}
+        disabled={!model}
+        onclick={() => show(true)}
+      />
+      <IconButton
+        icon="EyeSlash"
+        label={t('MODEL_Contents_Toggle_Hide_All')}
+        tip={t('MODEL_Contents_Toggle_Hide_All_TT')}
+        disabled={!model}
+        onclick={() => show(false)}
+      />
+    </Header>
+    {#if state_?.loading}
+      <p>{t('MODEL_Contents_Loading', state_.loading.name)}</p>
+    {:else if info}
+      <p>{t(info.hasCollision ? 'MODEL_Contents_Has_Collision_Hint' : 'MODEL_Contents_Lacks_Collision_Hint')}</p>
+    {/if}
+    <Tree
+      bind:this={list}
+      source="model/contents"
+      args={{ view: view.view, ...search }}
+      label={title}
+      row={entry}
+      outdated={models.outdated(true)}
+      ontoggle={(row, open) => run(api.call('model/contents/fold', { view: view.view, row: row.id, open }))}
+      {menu}
+      {drag}
+      {over}
+      ondrop={drop}
+    >
+      {#snippet empty()}
+        {#if state_ && !model && !state_.loading}<EmptyState title={t('MODEL_Contents_No_Flver_Hint')} />{/if}
+      {/snippet}
+    </Tree>
+  </div>
+{/if}
+
+{#if dropped}
+  {const { items, anchor } = $derived(dropped)}
+  <Popup open {anchor} onclose={() => (dropped = undefined)}>
+    <MenuList {items} label={title} onclose={() => (dropped = undefined)} />
+  </Popup>
+{/if}
+
+<style>
+  .panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  p {
+    margin: 0;
+    padding: 0 0.5rem 0.3rem;
+    color: var(--kit-muted);
+  }
+
+  .label {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hidden,
+  .none {
+    color: var(--kit-muted);
+  }
+
+  .eye {
+    flex: none;
+  }
+</style>

@@ -47,6 +47,8 @@
     ontoggle?: (row: ListRow, open: boolean) => void
     /** The menu of a row, or of the empty space. The row is selected first, unless it is already. */
     menu?: (row: ListRow | undefined) => MenuItem[]
+    /** False where selecting a row does more, such as loading it: its menu leaves the selection as it is. */
+    menuSelects?: boolean
     /** Makes rows draggable. */
     drag?: (row: ListRow) => DragData | undefined
     /** Whether something can be dropped at a row; undefined is the space after the last. */
@@ -73,6 +75,7 @@
     onactivate,
     ontoggle,
     menu,
+    menuSelects = true,
     drag,
     over,
     ondrop,
@@ -469,7 +472,7 @@
     const at = byKey && cursor ? { index: cursor.index, row: rowOf(cursor.index) } : rowFrom(event)
     const box = byKey && cursor ? document.getElementById(`${id}-${cursor.index}`)?.getBoundingClientRect() : undefined
     menuAt = box ? pointAnchor(box.left + 24, box.bottom) : pointAnchor(event.clientX, event.clientY)
-    if (at?.row && !at.row.selected && !at.row.heading) {
+    if (menuSelects && at?.row && !at.row.selected && !at.row.heading) {
       choose(at.row, at.index, 'select')
     }
     items = menu(at?.row)

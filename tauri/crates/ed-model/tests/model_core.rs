@@ -756,12 +756,15 @@ fn models_that_tools_opened_stay_open() {
 
 #[test]
 fn unloading_the_editor_closes_everything() {
+    // Those of the metadata
+    let count = |world: &World| world.read(|project| project.documents().ids().count());
+    let others = count(&World::characters());
     let (world, model) = World::with_model();
     rename(&world, 0, "One");
     world.show(0, "c1010").unwrap();
     ModelEditor.load(&world.cx()).unwrap();
     assert!(!is_open(&world, model));
-    assert_eq!(world.read(|project| project.documents().ids().count()), 0);
+    assert_eq!(count(&world), others);
     world.show(0, "c1000").unwrap();
     assert_eq!(material(&world, 0), "Cloth");
     world.edit(|project| {
