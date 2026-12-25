@@ -3,7 +3,7 @@ use std::sync::Arc;
 use sb_contract::{AppError, Result};
 
 use super::text::{missing, Text};
-use super::{sorted, FileSystem, Listed, Source, VfsPath};
+use super::{sorted, FileSystem, Listed, Source, Stored, VfsPath};
 
 /// Several file systems as one. The first that has a file gives it; if that fails, so does the read.
 pub(super) struct Merged {
@@ -39,5 +39,9 @@ impl FileSystem for Merged {
 
     fn source(&self, path: &VfsPath) -> Option<Source> {
         self.order.iter().find_map(|files| files.source(path))
+    }
+
+    fn stored(&self, path: &VfsPath) -> Option<Stored> {
+        self.order.iter().find_map(|files| files.stored(path))
     }
 }

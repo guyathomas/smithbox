@@ -137,6 +137,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G79 | Animation Editor, a clip of a character of Elden Ring: the events under the keys are those of the Time Act Editor; a foot planted over the contacts that "Find Contacts" shows, and an arm keyed with the Bones tool, saved and baked, look right in the game. The timeline stays quick with "Bone Rows" and "Curves" on in a long clip | the keys of bones |
 | G80 | Animation Editor, two characters of Elden Ring: a clip of one retargeted onto the other, saved, looks right in the game; its bone map set in the C# program is there, and the other way round. Clips of an installed game that no project is made for can be a source. A pose saved in one program is in the library of the other | layers, retargeting, the pose library |
 | G81 | Animation Editor, FBX tool: a clip with "Include Mesh" opens in Blender with the character standing the right way round. Changed there, exported again and imported, it plays in the game as in Blender. c0000 comes with a bare body | the FBX tool |
+| G82 | The File Browser lists the files of a game. Binders, textures and texts of them show what is in them, Find in Binders finds an entry in `/chr`, and an exported file opens in other tools. Unpack a small folder to an empty place, delete it again, and see that nothing else is gone | core-file-browser |
 
 ## With the real Oodle library
 

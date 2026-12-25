@@ -52,6 +52,16 @@ pub trait FileSystem: Send + Sync {
 
     fn source(&self, path: &VfsPath) -> Option<Source>;
 
+    /// How large a file is and where in its source it begins, without reading it.
+    fn stored(&self, path: &VfsPath) -> Option<Stored> {
+        let source = self.source(path)?;
+        let size = match &source {
+            Source::Project(file) | Source::GameFolder(file) => std::fs::metadata(file).ok()?.len(),
+            Source::Archive(_) => return None,
+        };
+        Some(Stored { source, size, offset: 0 })
+    }
+
     /// The error of [`read`](Self::read) when there is no such file.
     fn missing(&self, path: &VfsPath) -> AppError {
         text::missing(&english(), path)
@@ -79,6 +89,16 @@ pub enum Source {
     GameFolder(PathBuf),
     /// The header of the archive.
     Archive(PathBuf),
+}
+
+/// What [`FileSystem::stored`] knows about a file.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Stored {
+    pub source: Source,
+    /// In bytes. Without the padding that an archive puts after it, where the archive tells.
+    pub size: u64,
+    /// Files of one archive are read fastest in this order.
+    pub offset: u64,
 }
 
 /// By name. Of names that differ only in case the first one stays.

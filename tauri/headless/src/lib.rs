@@ -35,6 +35,7 @@ pub fn register(r: &mut Registry) {
     ed_preview::register(r);
     ed_projectile::register(r);
     ed_esd::register(r);
+    ed_files::register(r);
     ed_lua::register(r);
     ed_sound::register(r);
     ed_havok::register(r);

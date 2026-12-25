@@ -64,7 +64,8 @@
     flex: 1;
     min-width: 0;
     min-height: 0;
-    overflow: hidden;
+    /* Not hidden: that can still be scrolled, by what brings an element into view, and the docks go on below the box */
+    overflow: clip;
   }
 
   .wait {

@@ -17,7 +17,7 @@
     type Anchor,
     type MenuItem,
   } from '$lib/kit'
-  import { defineMenus, defineShortcuts, openTool, saveCurrent } from '$lib/shell'
+  import { defineMenus, defineShortcuts, navigate, openTool, saveCurrent } from '$lib/shell'
   import { checkNow } from '../check-diff/save-check.svelte'
   import Header from './Header.svelte'
   import { addMenu, contentsCog, editItems, item, places, saveSettings, type Actions } from './menus'
@@ -120,6 +120,11 @@
     if (isSure) await api.startTask('model/view/reload', { view: view.view }).done
   }
 
+  const editors = resource(() => api.call('project/editors'))
+  const hasFiles = $derived(
+    editors.value?.some(({ id, availability }) => id === 'file' && availability.kind === 'Available') ?? false,
+  )
+
   const modelMenu = (): MenuItem[] => [
     item('MODEL_Root_Save', () => run(saveCurrent()), { tip: t('MODEL_Root_Save_TT') }),
     item('MODEL_Root_Reload', () => run(reload()), { tip: t('MODEL_Root_Reload_TT') }),
@@ -140,6 +145,10 @@
         }),
       ],
     },
+    item('MODEL_Root_Show_In_File_Browser', () => navigate(`file/select${info?.path ?? ''}`, api.id), {
+      tip: t('MODEL_Root_Show_In_File_Browser_TT'),
+      disabled: hasFiles ? false : t('MODEL_Root_File_Browser_Off_TT'),
+    }),
   ]
   function menu(row: ListRow | undefined): MenuItem[] {
     if (!row || row.heading) return []

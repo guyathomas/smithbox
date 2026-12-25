@@ -18,6 +18,7 @@ sb-settings.workspace = true
 ed-map.workspace = true
 ed-emevd.workspace = true
 ed-esd.workspace = true
+ed-files.workspace = true
 ed-lua.workspace = true
 ed-material.workspace = true
 ed-facegen.workspace = true

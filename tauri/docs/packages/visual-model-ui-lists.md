@@ -36,7 +36,7 @@ Finding, loading and changing models is in the rest of `ed-model` ([models](../h
 
 - The viewport, Frame, Pull to Camera and Refresh Viewport: visual-model-scene.
 - Highlight Changes from Vanilla, the save check and the history: visual-model-check-diff.
-- Make Variant and Scale Character: the packages of these tools. Show in File Browser: core-file-browser.
+- Make Variant and Scale Character: the packages of these tools.
 
 ## Tests
 
