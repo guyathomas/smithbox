@@ -1,7 +1,7 @@
 # script-cutscene-core
 
 `ed-cutscene/src/core`: the cutscenes of a project (`.cutscenebnd` and `.remobnd`), what is in them, and everything that changes them.
-It registers the `Editor` for `cutscene` and has no commands: those come with script-cutscene-ui. Specification: map-script §8.
+It registers the `Editor` for `cutscene` and has no commands: those are in [script-cutscene-ui](script-cutscene-ui.md). Specification: map-script §8.
 
 ## What it exports
 
@@ -59,7 +59,6 @@ camera with keys with `CameraKeys::evaluate`.
 
 ## Left to others
 
-- script-cutscene-ui: the page, its commands, `navigate`, and subtitles with their voices (`CutsceneTalk`, which needs the texts).
 - script-cutscene-viewport: actors, playing, sounds, fades, effects, the map behind the cut, and the handles.
 
 ## Tests
