@@ -811,6 +811,7 @@ fn other_threads_change_a_scene_while_it_is_drawn() {
     let (wake, woken) = mpsc::channel();
     changes.wake_with(move || _ = wake.send(()));
     let (seen, is_seen) = mpsc::channel();
+    let (drawn, is_drawn) = mpsc::channel();
     let loading = {
         let (stage, grid, changes) = (stage.clone(), grid.clone(), changes.clone());
         thread::spawn(move || {
@@ -822,7 +823,8 @@ fn other_threads_change_a_scene_while_it_is_drawn() {
                 assert!(changes.send_later(put(&stage, &grid, SIZE, index, index)));
             }
             drop(load);
-            // Then a person changes some of it
+            // Then a person changes some of it. Not before it is there: what a person does overtakes what can wait.
+            is_drawn.recv_timeout(TIMEOUT).unwrap();
             for number in 0..500 {
                 let index = number * 7 % (SIZE * SIZE);
                 assert!(changes.send(put(&stage, &grid, SIZE, index, 5_000 + number)));
@@ -850,6 +852,7 @@ fn other_threads_change_a_scene_while_it_is_drawn() {
         let groups = stage.resources.update();
         picture.pass(&stage, &list, &groups, Part::All);
         pictures += 1;
+        let _ = drawn.send(());
     }
     loading.join().unwrap();
     assert!(pictures > 1, "{pictures} pictures");
