@@ -909,9 +909,12 @@ fn a_folder_of_csv() {
     let problem = |file: &Json| (file["file"].as_str().unwrap().to_owned(), file["kind"].as_str().unwrap().to_owned());
     let mut problems: Vec<_> = report.files.iter().map(problem).collect();
     problems.sort();
+    // There the file in small letters has replaced the other one
+    let ignores_case = cfg!(any(windows, target_os = "macos"));
+    let changed = if ignores_case { 2 } else { 1 };
     let expected = [
         // The same param as the file in small letters, or the other way round
-        (if cfg!(windows) { "" } else { "behaviorparam.csv" }, "Failed"),
+        (if ignores_case { "" } else { "behaviorparam.csv" }, "Failed"),
         ("FarModelParam.csv", "Failed"),
         ("NpcParam.csv", "NoParam"),
         ("ToughnessParam.csv", "Failed"),
@@ -923,8 +926,9 @@ fn a_folder_of_csv() {
         .collect();
     expected.sort();
     assert_eq!(problems, expected);
-    assert_eq!((report.changed, report.added), (1, 1));
-    assert!(report.message.starts_with("Imported 6 files. 1 cells affected, 1 rows added."), "{report:?}");
+    assert_eq!((report.changed, report.added), (changed, 1));
+    let message = format!("Imported 6 files. {changed} cells affected, 1 rows added.");
+    assert!(report.message.starts_with(&message), "{report:?}");
     assert!(world.undo(), "all files are one step");
     assert!(world.state() == start);
     assert!(!world.undo());
