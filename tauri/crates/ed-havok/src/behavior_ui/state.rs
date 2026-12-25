@@ -65,7 +65,7 @@ pub(super) struct Kept {
 }
 
 impl Kept {
-    fn new(doc: &HavokDoc, place: Place) -> Self {
+    pub(super) fn new(doc: &HavokDoc, place: Place) -> Self {
         Self { place, moment: doc.moment() }
     }
 }
@@ -250,7 +250,7 @@ pub(super) fn pick(
 }
 
 /// Shows an entry in its list.
-fn show_in(project: &mut Project, view: u32, contents: BehaviorContents, place: Place) -> Result<()> {
+pub(super) fn show_in(project: &mut Project, view: u32, contents: BehaviorContents, place: Place) -> Result<()> {
     let kept = Kept::new(Shown::need(project, view)?.doc, place);
     change(project, view, |state| {
         state.picked.insert(contents, vec![kept]);
@@ -306,7 +306,7 @@ fn reveal_object(project: &mut Project, view: u32, object: &Place) -> Result<()>
 }
 
 /// Shows a modifier in the outline, below the generator that has it, and the lists between.
-fn show_modifier(project: &mut Project, view: u32, modifier: &Place) -> Result<()> {
+pub(super) fn show_modifier(project: &mut Project, view: u32, modifier: &Place) -> Result<()> {
     let shown = Shown::need(project, view)?;
     let behavior = shown.behavior();
     let mut below = vec![modifier.clone()];

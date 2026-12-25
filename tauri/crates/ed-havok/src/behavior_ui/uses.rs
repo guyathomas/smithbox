@@ -30,8 +30,30 @@ struct Args {
 /// Something that uses what is selected.
 struct Use {
     cells: Vec<String>,
+    of: UseOf,
     /// What to show in the outline.
     target: Place,
+}
+
+/// What to take away so that it isn't used there.
+#[derive(Debug, Clone)]
+pub(super) enum UseOf {
+    Object {
+        parent: Place,
+        child: Place,
+    },
+    /// On an event.
+    Transition(Place),
+    /// One with the index of an event.
+    Field {
+        owner: Place,
+        field: String,
+    },
+    /// To a variable.
+    Binding {
+        object: Place,
+        binding: Place,
+    },
 }
 
 fn key(kind: EventUseKind) -> &'static str {
@@ -50,7 +72,15 @@ impl Shown<'_> {
         let to = to.and_then(|machine| behavior.state(machine, event.to)).or_else(|| event.from.clone());
         let field = behavior.record(&event.owner).map(|record| format!("m_{}", record.ty().fields()[event.field].name));
         let is_transition = if event.is_transition() { "1" } else { "" };
+        let of = match behavior.record(&event.owner) {
+            Some(record) if !event.is_transition() => {
+                let field = record.ty().fields()[event.field].name.to_string();
+                UseOf::Field { owner: event.owner.clone(), field }
+            }
+            _ => UseOf::Transition(event.owner.clone()),
+        };
         Use {
+            of,
             cells: vec![
                 key(event.kind).to_owned(),
                 behavior.describe_event_use(event),
@@ -68,7 +98,11 @@ impl Shown<'_> {
             false => behavior.outline_node(parent).map_or_else(|| "-".to_owned(), |node| behavior.outline_label(&node)),
         };
         let field = behavior.field_of(parent, object).unwrap_or_else(|| "?".to_owned());
-        Use { cells: vec![behavior.label(parent), field, via], target: parent.clone() }
+        Use {
+            cells: vec![behavior.label(parent), field, via],
+            of: UseOf::Object { parent: parent.clone(), child: object.clone() },
+            target: parent.clone(),
+        }
     }
 
     fn uses(&self) -> Vec<Use> {
@@ -85,12 +119,19 @@ impl Shown<'_> {
                 let bindings = behavior.bindings_to(index, false).into_iter();
                 let bound = |(object, binding): (Place, Place)| Use {
                     cells: vec![behavior.label(&object), behavior.text(&binding, "memberPath").to_owned()],
+                    of: UseOf::Binding { object: object.clone(), binding },
                     target: object,
                 };
                 bindings.map(bound).collect()
             }
             None => self.symbols.parents(&chosen).map(|parent| self.holder(&chosen, parent)).collect(),
         }
+    }
+
+    /// By the row of the list.
+    pub(super) fn use_at(&self, row: u32) -> Option<UseOf> {
+        let at = (row as usize).checked_sub(1)?;
+        self.uses().into_iter().nth(at).map(|one| one.of)
     }
 
     pub(super) fn use_count(&self) -> usize {

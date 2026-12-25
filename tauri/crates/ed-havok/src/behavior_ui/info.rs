@@ -8,6 +8,7 @@ use sb_project::project_model::ProjectModel;
 use serde::Serialize;
 use ts_rs::TS;
 
+use super::actions::registration;
 use super::names::{has_duplicates, row_of};
 use super::{index_of, BehaviorContents, OfBehaviorView, Shown};
 use crate::bank::{file_name, HavokBank, BEHAVIOR};
@@ -74,6 +75,8 @@ pub struct BehaviorViewInfo {
     pub animations: BehaviorAnimationsInfo,
     /// Whether selectors say if they are for a base pose.
     pub has_base_poses: bool,
+    /// Whether the dialog of `behavior/registration` is open.
+    pub is_registering: bool,
     /// Set as long as `behavior/changes/load` has something to do for the colours: another number after each edit.
     pub uncompared: Option<u32>,
 }
@@ -148,6 +151,7 @@ fn info(shown: &Shown) -> Result<BehaviorViewInfo> {
             .collect(),
         animations: animations(shown)?,
         has_base_poses: project.parts.get::<ProjectModel>()?.descriptor.project_type == ProjectType::NR,
+        is_registering: registration(project, shown.view)?.is_some(),
         uncompared: (!is_compared).then(|| shown.doc.changes() as u32),
     })
 }
@@ -190,6 +194,8 @@ pub struct BehaviorSelected {
     pub before: usize,
     /// Where a modifier runs.
     pub held_by: Option<String>,
+    /// All that is selected, by the ids that dialogs and actions take.
+    pub picked: Vec<u32>,
     /// How many rows `behavior/uses` has.
     pub uses: usize,
     /// The names of all selected events or variables, in the order of the file.
@@ -216,6 +222,10 @@ fn selected(shown: &Shown) -> Option<BehaviorSelected> {
         path: Vec::new(),
         before: 0,
         held_by: None,
+        picked: match contents {
+            BehaviorContents::Outline => vec![shown.id(&place)],
+            contents => shown.picked(contents).iter().map(|place| shown.id(place)).collect(),
+        },
         uses: shown.use_count(),
         names: Vec::new(),
     };

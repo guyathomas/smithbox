@@ -6,6 +6,7 @@
   import { navigate } from '$lib/shell'
   import type { BehaviorViewInfo } from '../../../bindings/ed-havok/behavior_ui'
   import { item } from '../../hkx/ui/menus'
+  import { actionsOf } from './actions.svelte'
   import { copyText, run, withSelected, type EventFilter, type Behavior } from './shared.svelte'
   import Top from './Top.svelte'
 
@@ -28,8 +29,25 @@
   const args = $derived({ ...of, contents, ...options.search, ...(isEvents ? { events: filter } : {}) })
 
   const copy = () => withSelected({ api, of }, ({ names }) => copyText(names.join('\n')))
-  const menu = (row: ListRow | undefined): MenuItem[] =>
-    row?.cells.length ? [item('HAVOK_EventView_Copy_Name', copy, { tip: t('HAVOK_EventView_Copy_Name_TT') })] : []
+  const actions = actionsOf(untrack(() => behavior))
+  const add = () => actions.open({ kind: isEvents ? 'AddEvent' : 'AddVariable' })
+  const noun = isEvents ? 'Event' : 'Variable'
+  const remove = isEvents ? actions.remove.Events : actions.remove.Variables
+  const adding = item(`HAVOK_BehaviorActions_Add_${noun}`, add, { tip: t(`HAVOK_BehaviorActions_Add_${noun}_TT`) })
+  const copying = item('HAVOK_EventView_Copy_Name', copy, { tip: t('HAVOK_EventView_Copy_Name_TT') })
+  const menu = (row: ListRow | undefined): MenuItem[] => {
+    if (!row?.cells.length) return [adding]
+    if (!isEvents) return [...actions.variable(), copying, adding]
+    return [
+      copying,
+      item('HAVOK_BehaviorActions_Delete_Event', remove, {
+        tip: t('HAVOK_BehaviorActions_Delete_Event_TT'),
+        shortcut: 'Delete',
+        danger: true,
+      }),
+      adding,
+    ]
+  }
 </script>
 
 {#snippet name({ cells, vanilla }: ListRow)}
@@ -58,6 +76,28 @@
         onselect={(one) => (options.events = one as EventFilter)}
       />
     {/if}
+    <IconButton
+      icon="Plus"
+      label={t(`HAVOK_BehaviorActions_Add_${noun}`)}
+      tip={t(`HAVOK_BehaviorActions_Add_${noun}_TT`)}
+      onclick={add}
+    />
+    {#if !isEvents}
+      <IconButton
+        icon="Clone"
+        label={t('HAVOK_BehaviorActions_Duplicate_Variable')}
+        tip={t('HAVOK_BehaviorActions_Duplicate_Variable_TT')}
+        disabled={info.active === null}
+        onclick={actions.duplicate.Variables}
+      />
+    {/if}
+    <IconButton
+      icon="Trash"
+      label={t(`HAVOK_BehaviorActions_Delete_${noun}`)}
+      tip={t(`HAVOK_BehaviorActions_Delete_${noun}_TT`)}
+      disabled={info.active === null}
+      onclick={remove}
+    />
     <IconButton
       icon="Clipboard"
       label={t('HAVOK_EventView_Copy_Name')}

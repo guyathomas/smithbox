@@ -20,7 +20,7 @@ use super::show::ShowHavok;
 use super::Search;
 use crate::bank::{is_behavior_graph, BinderEntry, Category, Clipboard, HavokBank, BEHAVIOR, HAVOK};
 use crate::behavior_core::{behavior_binders, BehaviorFiles, IndexProgress};
-use crate::behavior_ui::{BehaviorState, NameRow};
+use crate::behavior_ui::{BehaviorState, NameRow, Registration};
 use crate::properties_ui::PartIds;
 
 pub(super) fn register(r: &mut Registry) {
@@ -132,6 +132,7 @@ pub struct HavokView {
     pub(super) jumps: u32,
     pub(super) outline: OutlineState,
     pub(crate) behavior: BehaviorState,
+    pub(crate) registration: Option<Registration>,
     /// The search above the properties. It stays when another file is chosen, as in C#.
     pub(crate) properties: Search,
     /// Held while something is read for the view, so that a task that was cancelled can't come after the next one.
@@ -158,6 +159,7 @@ impl HavokView {
     /// Nothing of the file that was shown is chosen any more.
     pub(super) fn choose(&mut self, category: Category, binder: Option<VfsPath>, file: Option<u32>) {
         self.category = Some(category);
+        self.registration = self.registration.take().filter(|asked| Some(&asked.binder) == binder.as_ref());
         self.binder = binder;
         self.file = file;
         self.picked = file.into_iter().collect();

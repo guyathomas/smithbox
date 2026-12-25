@@ -66,7 +66,7 @@ doc: DocId | null, isBehavior: boolean, };
 /**
  * Which file of a binder.
  */
-export type HavokLinkTo = { "kind": "file", file: number, } | { "kind": "path", path: string, } | { "kind": "name", name: string, };
+export type HavokLinkTo = { "kind": "file", file: number, } | { "kind": "path", path: string, } | { "kind": "graph", character: string, } | { "kind": "name", name: string, };
 
 /**
  * What the panels of a view show of it. It changes with every `view-changed` of the view, with the files in the binder and

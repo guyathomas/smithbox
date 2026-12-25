@@ -7,6 +7,7 @@
   import type { BehaviorViewInfo } from '../../../bindings/ed-havok/behavior_ui'
   import { item, onOff } from '../../hkx/ui/menus'
   import { useSettings } from '../../hkx/ui/shared.svelte'
+  import { actionsOf } from './actions.svelte'
   import { copyText, run, type Behavior } from './shared.svelte'
   import Top from './Top.svelte'
 
@@ -37,8 +38,11 @@
     '-',
     onOff(settings, 'BehaviorEditor_Outline_Show_Modifiers', 'HAVOK_OutlineView_Show_Modifiers'),
   ]
+  const actions = actionsOf(untrack(() => behavior))
   const menu = (row: ListRow | undefined): MenuItem[] =>
-    row?.cells.length ? [item('HAVOK_FileView_ContextAction_CopyName', () => copyText(row.cells[0] ?? ''))] : []
+    row?.cells.length
+      ? actions.node(row, [item('HAVOK_FileView_ContextAction_CopyName', () => copyText(row.cells[0] ?? ''))])
+      : []
 </script>
 
 {#snippet node({ cells, vanilla }: ListRow)}

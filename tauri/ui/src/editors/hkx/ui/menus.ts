@@ -5,6 +5,8 @@ import type { KeybindId } from '../../../bindings/sb-settings/settings'
 import type { HavokSettings } from './shared.svelte'
 
 interface More {
+  /** Instead of that of the key. */
+  label?: string
   tip?: string | undefined
   /** Why it can't be done now. */
   disabled?: boolean | string

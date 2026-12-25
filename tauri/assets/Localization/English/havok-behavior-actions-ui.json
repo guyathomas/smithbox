@@ -1,0 +1,7 @@
+{
+  "Entries": [
+    { "Key": "HAVOK_BehaviorActions_Event_Name", "Text": "Name of the event" },
+    { "Key": "HAVOK_BehaviorActions_Variable_Type_Of", "Text": "Its type: {0}" },
+    { "Key": "HAVOK_CrossPaste_Lost", "Text": "They are: {0}" }
+  ]
+}

@@ -5,6 +5,7 @@
 //! What a view shows and has selected is in [`BehaviorState`], a part of the view of `editor_ui`. The Properties window gets it from
 //! [`target`].
 
+mod actions;
 mod info;
 mod names;
 mod objects;
@@ -19,6 +20,7 @@ use sb_contract::{AppError, DocId, HistoryId, Project, Registry, Result, Target}
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
+pub(crate) use actions::{ask_registration, Registration};
 pub use info::{BehaviorSelected, BehaviorViewInfo};
 pub(crate) use names::NameRow;
 pub use state::BehaviorState;
@@ -27,7 +29,7 @@ pub(crate) use state::{reveal, show_name};
 use crate::bank::BEHAVIOR;
 use crate::behavior_core::{Behavior, FileChanges, Symbols};
 use crate::doc_model::{HavokDoc, HavokDocs, IndexRole, Place, Step};
-use crate::editor_ui::HavokViews;
+use crate::editor_ui::{text, HavokViews};
 use crate::properties_ui::OBJECTS;
 
 pub fn register(r: &mut Registry) {
@@ -38,6 +40,7 @@ pub fn register(r: &mut Registry) {
     uses::register(r);
     info::register(r);
     properties::register(r);
+    actions::register(r);
 }
 
 /// What the Contents window lists.
@@ -78,6 +81,7 @@ pub(crate) struct Shown<'a> {
     pub project: &'a Project,
     pub views: &'a HavokViews,
     pub state: &'a BehaviorState,
+    pub view: u32,
     pub file: u32,
     pub doc: &'a HavokDoc,
     symbols: Arc<Symbols>,
@@ -92,7 +96,7 @@ impl<'a> Shown<'a> {
         let Some((file, doc)) = found.file().zip(HavokViews::doc(project, history)) else { return Ok(None) };
         let doc = project.parts.get::<HavokDocs>()?.get(doc)?;
         let symbols = Symbols::of(doc).filter(|symbols| !symbols.graphs.is_empty());
-        Ok(symbols.map(|symbols| Self { project, views, state: &found.behavior, file, doc, symbols }))
+        Ok(symbols.map(|symbols| Self { project, views, state: &found.behavior, view, file, doc, symbols }))
     }
 
     /// For commands that only make sense while there is one.

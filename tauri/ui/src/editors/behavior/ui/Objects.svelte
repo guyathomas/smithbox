@@ -20,6 +20,7 @@
   } from '$lib/kit'
   import type { BehaviorViewInfo } from '../../../bindings/ed-havok/behavior_ui'
   import { item } from '../../hkx/ui/menus'
+  import { actionsOf } from './actions.svelte'
   import { CONTENTS, copyText, run, withSelected, type AnimationSort, type Behavior } from './shared.svelte'
   import Top from './Top.svelte'
 
@@ -53,6 +54,7 @@
     ...(isModifiers ? { class: chosen } : {}),
   })
 
+  const actions = actionsOf(untrack(() => behavior))
   // A modifier has rows in the outline of its own
   const show = () =>
     withSelected({ api, of }, ({ object }) => {
@@ -61,10 +63,10 @@
     })
   const menu = (row: ListRow | undefined): MenuItem[] =>
     row?.cells.length
-      ? [
+      ? actions.listed(contents, !!row.cells[3], [
           item('HAVOK_Modifiers_Show_In_Outline', show, { tip: t('HAVOK_UsedBy_Show_In_Outline_TT') }),
           item('HAVOK_FileView_ContextAction_CopyName', () => copyText(row.cells[0] ?? '')),
-        ]
+        ])
       : []
 
   const columns = $derived([

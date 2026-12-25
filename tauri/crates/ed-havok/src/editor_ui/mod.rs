@@ -25,7 +25,7 @@ use serde_json::Value as Json;
 pub use changes::{ChangeHavokFiles, HavokFileEdit};
 pub use outline::Outlined;
 pub(crate) use outline::{above, row_now, selected_object, Node};
-pub(crate) use show::{navigate, reveal, show_step};
+pub(crate) use show::{navigate, reveal, show_file, show_step};
 pub use show::{HavokLinkTo, ShowHavok};
 pub(crate) use views::emit;
 pub use views::{HavokEditorId, HavokView, HavokViews, OfHavokView};

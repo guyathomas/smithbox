@@ -1,6 +1,8 @@
 //! A project with Havok files, used as the page uses it.
 #![allow(dead_code)]
 
+pub mod page;
+
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};

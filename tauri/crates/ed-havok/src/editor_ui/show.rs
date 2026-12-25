@@ -13,7 +13,7 @@ use super::names::first_part;
 use super::outline;
 use super::text;
 use super::views::{emit, HavokEditorId, HavokViews};
-use crate::bank::{file_name, open_binder, open_file, Category, HavokBank, Shown, BEHAVIOR};
+use crate::bank::{file_name, is_behavior_graph, open_binder, open_file, Category, HavokBank, Shown, BEHAVIOR};
 use crate::behavior_core::lock;
 use crate::behavior_ui::{self, BehaviorContents};
 use crate::doc_model::HavokDocs;
@@ -42,6 +42,10 @@ pub enum HavokLinkTo {
     /// As it is in the binder, with its folder.
     Path {
         path: String,
+    },
+    /// The behavior graph with the animations of a character: that of all enemies if the binder has it, else its own.
+    Graph {
+        character: String,
     },
     /// Without its folder, and maybe without its extension.
     Name {
@@ -144,6 +148,13 @@ fn find(project: &Project, wanted: &ShowHavok, path: &VfsPath, link: &HavokLinkT
     let (found, name) = match link {
         HavokLinkTo::File { file } => return Ok(*file),
         HavokLinkTo::Path { path } => (files().find(|file| *file.name == **path), path),
+        HavokLinkTo::Graph { character } => {
+            let graphs = || files().filter(|file| is_behavior_graph(&file.name));
+            let named = |name: &str| graphs().find(|file| same(first_part(&file.name), name));
+            let found = named("c9997").or_else(|| named(character)).or_else(|| graphs().next());
+            let missing = || AppError::not_found(text(project, "HAVOK_Register_No_Behavior_File", &[character]));
+            return found.map(|file| file.uid).ok_or_else(missing);
+        }
         // By the whole name, or without the extension: the Map Editor calls the files of navmeshes n30_00_00_00_000100
         HavokLinkTo::Name { name } => {
             let whole = files().find(|file| same(file_name(&file.name), name));
@@ -156,9 +167,14 @@ fn find(project: &Project, wanted: &ShowHavok, path: &VfsPath, link: &HavokLinkT
 
 /// Follows a link, which is what comes after the editor's id, in the active view: `select/<category>/<binder>/<file>`, and
 /// `select/<binder>/<file>` in the Behavior Editor. That one also has `event/<index>` and `variable/<index>` for the file that is
-/// shown.
+/// shown, and `register/<character>/<id>,<id>…` for animations that need clips.
 pub(crate) fn navigate(project: &mut Project, editor: &'static str, command: &[&str]) -> Result<()> {
     let unknown = || AppError::unsupported(format!("There is no \"{editor}/{}\"", command.join("/")));
+    if let ["register", character, ids] = command {
+        if editor == BEHAVIOR {
+            return register_animations(project, character, ids);
+        }
+    }
     let (category, binder, file) = match command {
         ["event", index] if editor == BEHAVIOR => return show_name(project, BehaviorContents::Events, index),
         ["variable", index] if editor == BEHAVIOR => return show_name(project, BehaviorContents::Variables, index),
@@ -186,6 +202,38 @@ pub(crate) fn navigate(project: &mut Project, editor: &'static str, command: &[&
         category,
         binder: entry.path.to_string(),
         file: Some(HavokLinkTo::Name { name: file.to_owned() }),
+    };
+    ask(project, view, asked)
+}
+
+/// Shows the behavior of a character, with the dialog that adds clips for some of its animations.
+fn register_animations(project: &mut Project, character: &str, ids: &str) -> Result<()> {
+    let view = project.parts.get::<HavokViews>()?.active(BEHAVIOR)?;
+    let binders = Category::Behavior.binders(&project.parts.get::<ProjectModel>()?.locator);
+    let found = binders.iter().find(|binder| binder.name.eq_ignore_ascii_case(character));
+    let missing = || AppError::not_found(text(project, "HAVOK_Register_No_Binder", &[character]));
+    let entry = found.cloned().ok_or_else(missing)?;
+    let asked = ShowHavok {
+        editor: HavokEditorId::Behavior,
+        view: view.view,
+        category: Category::Behavior,
+        binder: entry.path.to_string(),
+        file: Some(HavokLinkTo::Graph { character: character.to_owned() }),
+    };
+    ask(project, view, asked)?;
+    behavior_ui::ask_registration(project, view, entry.path.clone(), character, ids)
+}
+
+/// Shows another file of the binder that is shown.
+pub(crate) fn show_file(project: &mut Project, view: HistoryId, file: u32) -> Result<()> {
+    let state = project.parts.get::<HavokViews>()?.get(view)?;
+    let (Some(category), Some(binder)) = (state.category, &state.binder) else { return Ok(()) };
+    let asked = ShowHavok {
+        editor: HavokEditorId::of(view.editor),
+        view: view.view,
+        category,
+        binder: binder.to_string(),
+        file: Some(HavokLinkTo::File { file }),
     };
     ask(project, view, asked)
 }
