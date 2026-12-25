@@ -11,16 +11,20 @@ use sb_settings::Settings;
 use serde::Deserialize;
 use ts_rs::TS;
 
+use super::graph::{GraphState, InGraph};
 use super::{BehaviorContents, Shown};
 use crate::bank::BEHAVIOR;
 use crate::behavior_core::is_modifier;
-use crate::doc_model::{gone, HavokDoc, Place};
+use crate::doc_model::{gone, HavokDoc, IndexRole, Place};
 use crate::editor_ui::{emit, row_now, HavokViews, Node};
 
 pub(super) fn register(r: &mut Registry) {
     r.edit("behavior/contents", |project, args: ShowBehaviorContents| {
         Shown::need(project, args.view)?;
-        change(project, args.view, |state| state.contents = args.contents)
+        change(project, args.view, |state| {
+            state.contents = args.contents;
+            state.graph.is_active = false;
+        })
     });
     r.edit("behavior/navigate", |project, args: OfBehaviorObject| {
         let place = Shown::need(project, args.view)?.place(args.object).ok_or_else(gone)?;
@@ -85,6 +89,7 @@ pub struct BehaviorState {
     picked: BTreeMap<BehaviorContents, Vec<Kept>>,
     /// Goes up when something else than a click selected, so that the list shows where it is.
     pub(super) jumps: u32,
+    pub(super) graph: GraphState,
 }
 
 impl BehaviorState {
@@ -130,7 +135,16 @@ impl Shown<'_> {
         picked.into_iter().flatten().filter_map(|kept| self.now(kept)).collect()
     }
 
-    /// The one entry that the other panels show.
+    /// What the Properties window shows, with its list when it is a name. Nothing for a link of the graph, which is several.
+    pub(super) fn edited(&self) -> Option<(Option<IndexRole>, Place)> {
+        match self.in_graph() {
+            Some(InGraph::State(state)) => Some((None, state)),
+            Some(InGraph::Transitions(_)) => None,
+            None => Some((self.state.contents.role(), self.chosen()?)),
+        }
+    }
+
+    /// The one entry of the Contents window that the other panels show.
     pub(super) fn chosen(&self) -> Option<Place> {
         match self.state.contents {
             BehaviorContents::Outline => self.node().map(|(_, place)| place),
@@ -186,6 +200,7 @@ impl BehaviorState {
         self.folds.extend(above.iter().map(|(row, _)| (*row, true)));
         self.outline = Some((*row, kept));
         self.contents = BehaviorContents::Outline;
+        self.graph.is_active = false;
         self.jumps += 1;
     }
 }
@@ -214,6 +229,7 @@ pub(super) fn select_node(project: &mut Project, view: u32, row: u32, place: Pla
         state.remember(kept.clone());
     }
     state.outline = Some((row, kept));
+    state.graph.is_active = false;
     emit(project, history, ViewChange::Selection);
     Ok(())
 }
@@ -244,7 +260,9 @@ pub(super) fn pick(
     let kept = picked.into_iter().map(|place| Kept::new(shown.doc, place)).collect();
     let history = HistoryId { editor: BEHAVIOR, view };
     project.take_back()?;
-    project.parts.get_mut::<HavokViews>()?.get_mut(history)?.behavior.picked.insert(contents, kept);
+    let state = &mut project.parts.get_mut::<HavokViews>()?.get_mut(history)?.behavior;
+    state.picked.insert(contents, kept);
+    state.graph.is_active = false;
     emit(project, history, ViewChange::Selection);
     Ok(())
 }
@@ -255,6 +273,7 @@ pub(super) fn show_in(project: &mut Project, view: u32, contents: BehaviorConten
     change(project, view, |state| {
         state.picked.insert(contents, vec![kept]);
         state.contents = contents;
+        state.graph.is_active = false;
         state.jumps += 1;
     })
 }
@@ -286,7 +305,12 @@ pub(crate) fn reveal(project: &mut Project, view: HistoryId, object: ObjectId) -
 fn reveal_object(project: &mut Project, view: u32, object: &Place) -> Result<()> {
     let Some(shown) = Shown::of(project, view)? else { return Ok(()) };
     let behavior = shown.behavior();
-    let (contents, chosen) = (shown.state.contents, shown.chosen());
+    let contents = shown.state.contents;
+    let chosen = match shown.in_graph() {
+        Some(InGraph::State(place)) => Some(place),
+        Some(InGraph::Transitions(places)) => places.into_iter().next(),
+        None => shown.chosen(),
+    };
     // The lists of names and what belongs to them are below the graph, which says nothing about what was changed
     let is_data = matches!(
         behavior.class_name(object),

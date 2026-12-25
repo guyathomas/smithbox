@@ -1,11 +1,13 @@
 //! The pages of the Behavior Editor for Armored Core VI: the binders with their `.bhv` files, the lists of what is in a file, the
-//! Properties window and the tools. Package `havok-bhv-ui`; the graph is `havok-node-graph`. C#: `Editors/Behavior Editor/GUI` and
+//! Properties window and the tools. Packages `havok-bhv-ui` and `havok-node-graph`. C#: `Editors/Behavior Editor/GUI` and
 //! `Tools`.
 //!
 //! There is one view. What it shows is in [`BhvSelection`], what is open in its lists in [`BhvViews`].
 
 mod edits;
 mod files;
+mod graph;
+pub mod graph_layout;
 mod hex;
 mod info;
 mod meaning;
@@ -38,6 +40,7 @@ pub fn register(r: &mut Registry) {
     hex::register(r);
     edits::register(r);
     tools::register(r);
+    graph::register(r);
     r.edit("bhv/open", |project, args: OpenBhvRow| {
         let open = &mut project.parts.get_or_default::<BhvViews>().open;
         if args.open {

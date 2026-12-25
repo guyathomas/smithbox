@@ -28,10 +28,6 @@ Behavior". C#: `HavokBehaviorActionsView*.cs` and `HavokCommandQueue.Register`. 
 - The options of a list have no copy of the menu of its selection.
 - Another file in "Register in Behavior" keeps the ticks.
 
-## Left to others
-
-Add Transition by dragging in the graph, for which `AddTransition` already has both states: havok-node-graph.
-
 ## To verify by hand
 
 G74 in [PROGRESS](../PROGRESS.md).

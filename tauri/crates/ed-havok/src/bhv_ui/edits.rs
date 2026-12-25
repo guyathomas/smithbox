@@ -5,7 +5,7 @@ use sb_edit::Edit;
 use serde::Deserialize;
 use ts_rs::TS;
 
-use crate::bhv_backend::{delete_question, BhvChange, BhvEdit, BhvSelection, HISTORY};
+use crate::bhv_backend::{delete_question, BhvChange, BhvEdit, BhvSelection, BhvValue, HISTORY};
 use sb_contract::DocId;
 
 pub(super) fn register(r: &mut Registry) {
@@ -40,6 +40,11 @@ enum BhvUiEdit {
         state: u32,
         target: Option<u32>,
     },
+    /// It leads to another state: the one with this index.
+    Retarget {
+        transition: u32,
+        target: i32,
+    },
     AddCondition {
         transition: u32,
     },
@@ -62,6 +67,9 @@ impl From<BhvUiEdit> for BhvEdit {
             BhvUiEdit::AddState { file } => Self::AddState { file },
             BhvUiEdit::AddAnimation { file } => Self::AddAnimation { file },
             BhvUiEdit::AddTransition { state, target } => Self::AddTransition { state, target },
+            BhvUiEdit::Retarget { transition, target } => {
+                Self::Value { object: transition, value: BhvValue::TransitionTarget, to: target }
+            }
             BhvUiEdit::AddCondition { transition } => Self::AddCondition { transition },
             BhvUiEdit::Duplicate { object } => Self::Duplicate { object },
             BhvUiEdit::Delete { object } => Self::Delete { object },

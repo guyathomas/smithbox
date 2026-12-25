@@ -118,6 +118,7 @@ async function setup(
     'list/refresh': plain('list/refresh') as never,
     'behavior/view/info': () => state.info,
     'behavior/view/selected': () => clicked,
+    'behavior/view/edited': () => clicked,
     'behavior/changes/load': nothing,
     'behavior/bookmark': () => false,
     'behavior/scripts': () => ({ scripts: [], shown: 0, jump: null, canGoBack: false, unread: null }),

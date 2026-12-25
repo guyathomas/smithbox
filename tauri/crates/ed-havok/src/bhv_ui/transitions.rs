@@ -98,22 +98,8 @@ impl ListSource for Transitions {
             ListRow { open: (conditions > 0).then(|| views.open.contains(&id)), ..ListRow::new(id, cells.into()) }
         };
         let condition_row = |id: u32, place: BhvPlace, index: usize| {
-            let (Some(item), Some(parent)) = (place.condition(bhv), place.transition(bhv)) else {
-                return ListRow::gone(id);
-            };
-            let mut text = words.format("BHV_TransitionView_Condition", &[&index, &item.r#type, &item.data.len()]);
-            // The first known field says what it checks
-            let field = fields(bhv, BhvRecordKind::ConditionData, place).first();
-            if let Some((field, value)) = field.and_then(|field| Some((field, field.read(&item.data)?))) {
-                text += &format!("  {} = {}", words.get(field.label_key), format_value(field, value));
-                if let Some(meaning) = of.meaning(field, value) {
-                    text += &format!(" ({})", meaning.text());
-                }
-            }
-            if item.unk02 != 0 {
-                text += "  ";
-                text += words.get("BHV_TransitionView_Optional");
-            }
+            let Some(parent) = place.transition(bhv) else { return ListRow::gone(id) };
+            let text = condition_text(&of, place).unwrap_or_default();
             let count = parent.conditions.len();
             let numbers = [index.to_string(), count.to_string(), id_of(place.parent())];
             let cells = [text, String::new(), "condition".to_owned()].into_iter().chain(numbers).collect();
@@ -135,6 +121,26 @@ impl ListSource for Transitions {
     fn select(&self, project: &mut Project, _: &Json, selection: ListSelection) -> Result<()> {
         select_object(project, &selection)
     }
+}
+
+/// What a condition checks. `None` when there is no such one.
+pub(super) fn condition_text(of: &FieldsOf, place: BhvPlace) -> Option<String> {
+    let BhvPlace::Condition { condition, .. } = place else { return None };
+    let (words, item) = (of.words, place.condition(of.bhv)?);
+    let mut text = words.format("BHV_TransitionView_Condition", &[&condition, &item.r#type, &item.data.len()]);
+    // The first known field says what it checks
+    let field = fields(of.bhv, BhvRecordKind::ConditionData, place).first();
+    if let Some((field, value)) = field.and_then(|field| Some((field, field.read(&item.data)?))) {
+        text += &format!("  {} = {}", words.get(field.label_key), format_value(field, value));
+        if let Some(meaning) = of.meaning(field, value) {
+            text += &format!(" ({})", meaning.text());
+        }
+    }
+    if item.unk02 != 0 {
+        text += "  ";
+        text += words.get("BHV_TransitionView_Optional");
+    }
+    Some(text)
 }
 
 /// No arguments. One cell: the state that a transition is of, and which one of it. A click shows that state.

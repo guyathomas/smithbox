@@ -66,6 +66,12 @@ export default definePanels({
     closable: false,
     load: () => import('./Contents.svelte'),
   },
+  'behavior/graph': {
+    title: 'HAVOK_Window_Graph',
+    dock: 'center',
+    behind: 'behavior/contents',
+    load: () => import('./Graph.svelte'),
+  },
   'behavior/script': {
     title: 'HAVOK_Window_Script',
     dock: 'center',
