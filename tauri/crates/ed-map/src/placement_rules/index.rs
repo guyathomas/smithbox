@@ -1,12 +1,12 @@
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use sb_contract::{ErrorCode, Project, Result, TaskContext};
+use sb_contract::{Project, Result, TaskContext};
 use sb_maps::read::{entity_id, entries, maps, MapReader};
 use sb_msb::MsbEntry;
 use sb_project::project_model::names::culture_key;
 use sb_project::project_model::ProjectModel;
-use sb_settings::Settings;
+use sb_settings::{Localization, Settings};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -99,12 +99,14 @@ pub fn scan(cx: &TaskContext) -> Result<()> {
     let (model, settings) =
         cx.read(|project| Ok((project.parts.get::<ProjectModel>()?.clone(), project.shared.get::<Settings>())))?;
     let text = sb_core::app_host::text(cx.shared());
+    let words = cx.shared().get::<Localization>();
     let reader = MapReader::new(&model, &settings, &text);
     let mut all = maps(&model);
     all.sort_by_cached_key(|map| culture_key(&map.name));
     let mut parts = Vec::new();
     for (done, map) in all.iter().enumerate() {
         cx.progress(done, all.len())?;
+        cx.message(words.format("PARAM_RandomAppear_Scanning", &[&done, &all.len()]));
         let open = cx.read(|project| {
             let open = project.parts.get::<MapSession>()?.find(&map.name);
             let of = |(_, entity): (u32, &crate::session::Entity)| SessionPart::of(&map.name, entity.entry()?);
@@ -114,10 +116,12 @@ pub fn scan(cx: &TaskContext) -> Result<()> {
             parts.extend(open);
             continue;
         }
+        // The list of maps also has some without a file
+        if !model.files.fs().exists(&map.path) {
+            continue;
+        }
         match reader.read(map) {
             Ok(file) => parts.extend(entries(file.parts()).filter_map(|part| SessionPart::of(&map.name, part))),
-            // The list of maps also has some without a file
-            Err(error) if error.code == ErrorCode::NotFound => {}
             Err(error) => tracing::error!("The parts of {} aren't listed: {error}", map.name),
         }
     }

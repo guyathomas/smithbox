@@ -6,6 +6,7 @@ pub mod check_search;
 pub mod entities;
 pub mod generators;
 pub mod havok_banks;
+pub mod param_links;
 pub mod placement_rules;
 pub mod session;
 
@@ -20,4 +21,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-map/generators", generators::register);
     r.module("ed-map/havok-banks", havok_banks::register);
     r.module("ed-map/break-data", break_data::register);
+    r.module("ed-map/param-links", param_links::register);
 }

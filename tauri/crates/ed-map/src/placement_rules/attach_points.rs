@@ -99,6 +99,22 @@ impl AttachPoint {
         Ok(None)
     }
 
+    /// The region as far as it is known without reading a file. `None` when one has to be read, and an inner `None` when all
+    /// tiles are known and none has it (`TryGetCached`).
+    pub fn known_region(&self, project: &Project) -> Result<Option<Option<AttachRegion>>> {
+        if self.region == 0 {
+            return Ok(Some(None));
+        }
+        for map in self.known_tiles(project)? {
+            match self.find_quickly(project, &map)? {
+                None => return Ok(None),
+                Some(Some(name)) => return Ok(Some(Some(AttachRegion { map: map.name, name }))),
+                Some(None) => {}
+            }
+        }
+        Ok(Some(None))
+    }
+
     /// The name of the region if the map has it. `None` when its file has to be read to tell.
     fn find_quickly(&self, project: &Project, map: &MapInfo) -> Result<Option<Option<String>>> {
         let Some(open) = project.parts.get::<MapSession>()?.find(&map.name) else {
@@ -115,10 +131,13 @@ fn read_regions(cx: &TaskContext, map: &MapInfo) -> Result<RegionsById> {
     let (model, settings) =
         cx.read(|project| Ok((project.parts.get::<ProjectModel>()?.clone(), project.shared.get::<Settings>())))?;
     let text = sb_core::app_host::text(cx.shared());
-    let file = MapReader::new(&model, &settings, &text).read(map)?;
     let mut regions = HashMap::new();
-    for region in entries(file.regions()) {
-        regions.entry(entity_id_u32(region)).or_insert_with(|| region.name().to_owned());
+    // The list of maps also has some without a file
+    if model.files.fs().exists(&map.path) {
+        let file = MapReader::new(&model, &settings, &text).read(map)?;
+        for region in entries(file.regions()) {
+            regions.entry(entity_id_u32(region)).or_insert_with(|| region.name().to_owned());
+        }
     }
     let regions = Arc::new(regions);
     cx.edit(|project| {

@@ -89,7 +89,8 @@ What is there:
 - `references_to` and `references_from` are exact. `References` is for showing, and finds by name alone like the panel in C#.
 - `transform_changes` of an object of Dark Souls II names columns of a param row. They go through the param's action, not `MapEdit::set`.
 
-**Links.** `map/load`, `map/select`, `map/idselect` and `placebase` work. `propsearch` and `sessionpreview` answer `Unsupported`.
+**Links.** `map/load`, `map/select`, `map/idselect` and `placebase` work. `sessionpreview` loads the map, and doesn't show
+the variation yet. `propsearch` answers `Unsupported`.
 
 **Placing maps in the world.** `placement_rules::place_in_world` says where, when a map is loaded. `MapSession::place` moves the root without an
 undo step and without marking the map unsaved.

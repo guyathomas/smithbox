@@ -81,7 +81,7 @@ fn is_enemy(map: &OpenMap, id: u32) -> bool {
 }
 
 /// Links that only need the maps: `load/{map}`, `select/{map}[/{name}[/{kind}]]`,
-/// `idselect/{enemy|region|..}/{map}/{id}` and `placebase/{base}/{map}/{region}`.
+/// `idselect/{enemy|region|..}/{map}/{id}`, `placebase/{base}/{map}/{region}` and `sessionpreview/{map}/{variation}`.
 pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
     let view = project.parts.get::<MapViews>()?.active();
     match command {
@@ -121,6 +121,17 @@ pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
         }
         ["placebase", ..] => Err(AppError::invalid(format!(
             "The map placebase command needs a base map, an attach map and a region name: {}",
+            command.join("/")
+        ))),
+        // Which variation the map is shown with is for the tools of its visibility
+        ["sessionpreview", map, _, ..] if !map.is_empty() => {
+            match project.parts.get::<MapSession>()?.find(map).is_some() {
+                true => Ok(()),
+                false => load_map(project, view, map, LoadOptions { select: true, at_once: false }),
+            }
+        }
+        ["sessionpreview", ..] => Err(AppError::invalid(format!(
+            "The map sessionpreview command needs a map ID and a variation: {}",
             command.join("/")
         ))),
         _ => Err(AppError::unsupported(format!("There is no \"map/{}\"", command.join("/")))),

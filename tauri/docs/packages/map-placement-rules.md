@@ -36,7 +36,7 @@ The link `placebase/<base>/<map>/<region>` does the same as `map/small-base/show
 
 - A map gets its place when it is loaded, by `MapSession::place`: no step, and nothing is unsaved.
 - `connects::ways_back` needs the bounds of collisions from the caller, so it has no command. Who has the collision meshes calls it.
-- The link `sessionpreview` still answers `Unsupported`. It belongs to the visibility tools, `maptools-visibility-overlays`, which use `Appearance::is_there`.
+- The link `sessionpreview` only loads the map. Showing the variation belongs to the visibility tools, `maptools-visibility-overlays`, which use `Appearance::is_there`.
 - `is_there` takes a table of `RandomAppearParam`. Make it once for a map with `RandomAppear::of`.
 
 ## Different on purpose
