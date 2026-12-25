@@ -15,6 +15,7 @@ use super::bank::{LayoutBank, LayoutContainer};
 use super::layout::LayoutSource;
 use super::loading::{self, is_layout, project_folder};
 use crate::bank::{text_of, Reader, SavedWithTextures, EDITOR};
+use crate::icons::Icons;
 
 /// Loads, saves and unloads the layouts with the textures.
 pub(super) struct Layouts;
@@ -141,6 +142,7 @@ fn pending_file(project: &Project, container: &LayoutContainer) -> Result<Pendin
             }
             container.saved = saved;
         }
+        Icons::written(project);
         // The icons of others can be other cells now
         let files = name.into_iter().collect();
         project.emit(Event::TexturesSaved(TexturesSaved { project: project.id, files }));

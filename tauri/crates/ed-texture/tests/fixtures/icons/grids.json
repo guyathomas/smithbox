@@ -1,0 +1,777 @@
+[
+  {
+    "Game": "DS3",
+    "Own": "<TextureAtlas imagePath=\"MENU_Mine.png\" type=\"Item, Status\"><SubTexture name=\"ICON_90001.png\" x=\"0\" y=\"0\" width=\"40\" height=\"40\" half=\"0\"/><SubTexture name=\"ICON_90002.png\" x=\"40\" y=\"0\" width=\"40\" height=\"40\" half=\"0\"/></TextureAtlas>",
+    "Tpf": "/menu/01_common.tpf.dcx",
+    "Sheets": [
+      {
+        "Name": "MENU_Mine",
+        "Width": 80,
+        "Height": 40
+      },
+      {
+        "Name": "MENU_Icon_00009",
+        "Width": 500,
+        "Height": 330
+      },
+      {
+        "Name": "MENU_Icon_03015",
+        "Width": 480,
+        "Height": 160
+      },
+      {
+        "Name": "MENU_Icon_99001",
+        "Width": 320,
+        "Height": 320
+      },
+      {
+        "Name": "MENU_Icon_99002",
+        "Width": 60,
+        "Height": 60
+      },
+      {
+        "Name": "menu_icon_99003",
+        "Width": 320,
+        "Height": 320
+      },
+      {
+        "Name": "MENU_Icon_00001",
+        "Width": 160,
+        "Height": 160
+      },
+      {
+        "Name": "MENU_Other",
+        "Width": 320,
+        "Height": 320
+      }
+    ],
+    "Icons": {
+      "Item": {
+        "0": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00000|bundled layout MENU_Icon_00000.layout|ICON_00000.png|0|0|160|160",
+          "Hidden": []
+        },
+        "97": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00000|bundled layout MENU_Icon_00000.layout|ICON_00097.png|160|1280|160|160",
+          "Hidden": []
+        },
+        "194": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00001|bundled layout MENU_Icon_00001.layout|ICON_00194.png|320|640|160|160",
+          "Hidden": []
+        },
+        "1067": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01000|bundled layout MENU_Icon_01000.layout|ICON_01067.png|1120|800|160|160",
+          "Hidden": []
+        },
+        "1164": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01001|bundled layout MENU_Icon_01001.layout|ICON_01164.png|1280|160|160|160",
+          "Hidden": []
+        },
+        "1261": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01001|bundled layout MENU_Icon_01001.layout|ICON_01261.png|1440|1440|160|160",
+          "Hidden": []
+        },
+        "1296": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01002|bundled layout MENU_Icon_01002.layout|ICON_01296.png|1280|0|160|160",
+          "Hidden": [
+            "MENU_Icon_00009|generated grid|ICON_01296.png|0|0|160|160"
+          ]
+        },
+        "1297": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01002|bundled layout MENU_Icon_01002.layout|ICON_01297.png|1440|0|160|160",
+          "Hidden": [
+            "MENU_Icon_00009|generated grid|ICON_01297.png|160|0|160|160"
+          ]
+        },
+        "1298": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01002|bundled layout MENU_Icon_01002.layout|ICON_01298.png|1600|0|160|160",
+          "Hidden": [
+            "MENU_Icon_00009|generated grid|ICON_01298.png|320|0|160|160"
+          ]
+        },
+        "1308": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01002|bundled layout MENU_Icon_01002.layout|ICON_01308.png|1280|160|160|160",
+          "Hidden": [
+            "MENU_Icon_00009|generated grid|ICON_01308.png|0|160|160|160"
+          ]
+        },
+        "1309": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01002|bundled layout MENU_Icon_01002.layout|ICON_01309.png|1440|160|160|160",
+          "Hidden": [
+            "MENU_Icon_00009|generated grid|ICON_01309.png|160|160|160|160"
+          ]
+        },
+        "1310": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01002|bundled layout MENU_Icon_01002.layout|ICON_01310.png|1600|160|160|160",
+          "Hidden": [
+            "MENU_Icon_00009|generated grid|ICON_01310.png|320|160|160|160"
+          ]
+        },
+        "1358": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01002|bundled layout MENU_Icon_01002.layout|ICON_01358.png|1600|800|160|160",
+          "Hidden": []
+        },
+        "2037": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_02000|bundled layout MENU_Icon_02000.layout|ICON_02037.png|160|480|160|160",
+          "Hidden": []
+        },
+        "2134": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_02000|bundled layout MENU_Icon_02000.layout|ICON_02134.png|320|1760|160|160",
+          "Hidden": []
+        },
+        "3007": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03000|bundled layout MENU_Icon_03000.layout|ICON_03007.png|1120|0|160|160",
+          "Hidden": []
+        },
+        "3104": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03000|bundled layout MENU_Icon_03000.layout|ICON_03104.png|1280|1280|160|160",
+          "Hidden": []
+        },
+        "3201": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03001|bundled layout MENU_Icon_03001.layout|ICON_03201.png|1440|640|160|160",
+          "Hidden": []
+        },
+        "3298": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03002|bundled layout MENU_Icon_03002.layout|ICON_03298.png|1600|0|160|160",
+          "Hidden": []
+        },
+        "3395": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03002|bundled layout MENU_Icon_03002.layout|ICON_03395.png|1760|1280|160|160",
+          "Hidden": []
+        },
+        "3492": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03003|bundled layout MENU_Icon_03003.layout|ICON_03492.png|0|800|160|160",
+          "Hidden": []
+        },
+        "4074": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_04000|bundled layout MENU_Icon_04000.layout|ICON_04074.png|320|960|160|160",
+          "Hidden": []
+        },
+        "4171": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_04001|bundled layout MENU_Icon_04001.layout|ICON_04171.png|480|320|160|160",
+          "Hidden": []
+        },
+        "4268": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_04001|bundled layout MENU_Icon_04001.layout|ICON_04268.png|640|1600|160|160",
+          "Hidden": []
+        },
+        "5044": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_05000|bundled layout MENU_Icon_05000.layout|ICON_05044.png|1280|480|160|160",
+          "Hidden": []
+        },
+        "5141": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_05000|bundled layout MENU_Icon_05000.layout|ICON_05141.png|1440|1760|160|160",
+          "Hidden": []
+        },
+        "5160": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05160.png|0|0|160|160",
+          "Hidden": []
+        },
+        "5161": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05161.png|160|0|160|160",
+          "Hidden": []
+        },
+        "5162": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05162.png|320|0|160|160",
+          "Hidden": []
+        },
+        "6014": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_06000|bundled layout MENU_Icon_06000.layout|ICON_06014.png|320|160|160|160",
+          "Hidden": []
+        },
+        "6111": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_06000|bundled layout MENU_Icon_06000.layout|ICON_06111.png|480|1440|160|160",
+          "Hidden": []
+        },
+        "7081": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_07000|bundled layout MENU_Icon_07000.layout|ICON_07081.png|1440|960|160|160",
+          "Hidden": []
+        },
+        "8051": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_08000|bundled layout MENU_Icon_08000.layout|ICON_08051.png|480|640|160|160",
+          "Hidden": []
+        },
+        "9021": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_09000|bundled layout MENU_Icon_09000.layout|ICON_09021.png|1440|160|160|160",
+          "Hidden": []
+        },
+        "9118": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_09000|bundled layout MENU_Icon_09000.layout|ICON_09118.png|1600|1440|160|160",
+          "Hidden": []
+        },
+        "90001": {
+          "Tpf": null,
+          "Cell": "MENU_Mine|project layout Mine.layout|ICON_90001.png|0|0|40|40",
+          "Hidden": []
+        },
+        "90002": {
+          "Tpf": null,
+          "Cell": "MENU_Mine|project layout Mine.layout|ICON_90002.png|40|0|40|40",
+          "Hidden": []
+        },
+        "99144": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99144.png|0|0|160|160",
+          "Hidden": []
+        },
+        "99145": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99145.png|160|0|160|160",
+          "Hidden": []
+        },
+        "99156": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99156.png|0|160|160|160",
+          "Hidden": []
+        },
+        "99157": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99157.png|160|160|160|160",
+          "Hidden": []
+        }
+      }
+    }
+  },
+  {
+    "Game": "BB",
+    "Own": "<TextureAtlas imagePath=\"MENU_Mine.png\" type=\"Item, Status\"><SubTexture name=\"ICON_90001.png\" x=\"0\" y=\"0\" width=\"40\" height=\"40\" half=\"0\"/><SubTexture name=\"ICON_90002.png\" x=\"40\" y=\"0\" width=\"40\" height=\"40\" half=\"0\"/></TextureAtlas>",
+    "Tpf": "/menu/common.tpf.dcx",
+    "Sheets": [
+      {
+        "Name": "MENU_Mine",
+        "Width": 80,
+        "Height": 40
+      },
+      {
+        "Name": "MENU_Icon_00009",
+        "Width": 500,
+        "Height": 330
+      },
+      {
+        "Name": "MENU_Icon_03015",
+        "Width": 480,
+        "Height": 160
+      },
+      {
+        "Name": "MENU_Icon_99001",
+        "Width": 320,
+        "Height": 320
+      },
+      {
+        "Name": "MENU_Icon_99002",
+        "Width": 60,
+        "Height": 60
+      },
+      {
+        "Name": "menu_icon_99003",
+        "Width": 320,
+        "Height": 320
+      },
+      {
+        "Name": "MENU_Icon_00001",
+        "Width": 160,
+        "Height": 160
+      },
+      {
+        "Name": "MENU_Other",
+        "Width": 320,
+        "Height": 320
+      }
+    ],
+    "Icons": {
+      "Gem": {
+        "3007": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03001|bundled layout MENU_Icon_03001.layout|ICON_03007.png|560|0|80|80",
+          "Hidden": []
+        },
+        "3104": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03001|bundled layout MENU_Icon_03001.layout|ICON_03104.png|640|640|80|80",
+          "Hidden": []
+        },
+        "3201": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03002|bundled layout MENU_Icon_03002.layout|ICON_03201.png|720|320|80|80",
+          "Hidden": []
+        },
+        "3298": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03003|bundled layout MENU_Icon_03003.layout|ICON_03298.png|800|0|80|80",
+          "Hidden": []
+        },
+        "3395": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03003|bundled layout MENU_Icon_03003.layout|ICON_03395.png|880|640|80|80",
+          "Hidden": []
+        },
+        "3492": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03004|bundled layout MENU_Icon_03004.layout|ICON_03492.png|0|400|80|80",
+          "Hidden": []
+        },
+        "3589": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03005|bundled layout MENU_Icon_03005.layout|ICON_03589.png|80|80|80|80",
+          "Hidden": []
+        },
+        "3686": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03005|bundled layout MENU_Icon_03005.layout|ICON_03686.png|160|720|80|80",
+          "Hidden": []
+        },
+        "3783": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03006|bundled layout MENU_Icon_03006.layout|ICON_03783.png|240|400|80|80",
+          "Hidden": []
+        },
+        "3880": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03007|bundled layout MENU_Icon_03007.layout|ICON_03880.png|320|80|80|80",
+          "Hidden": []
+        },
+        "3977": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03007|bundled layout MENU_Icon_03007.layout|ICON_03977.png|400|720|80|80",
+          "Hidden": []
+        },
+        "4074": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03008|bundled layout MENU_Icon_03008.layout|ICON_04074.png|480|400|80|80",
+          "Hidden": []
+        },
+        "4171": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03009|bundled layout MENU_Icon_03009.layout|ICON_04171.png|560|80|80|80",
+          "Hidden": []
+        },
+        "4268": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03009|bundled layout MENU_Icon_03009.layout|ICON_04268.png|640|720|80|80",
+          "Hidden": []
+        },
+        "4365": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_04001|bundled layout MENU_Icon_04001.layout|ICON_04365.png|720|400|80|80",
+          "Hidden": []
+        },
+        "4462": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_04002|bundled layout MENU_Icon_04002.layout|ICON_04462.png|800|80|80|80",
+          "Hidden": []
+        },
+        "4559": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_04002|bundled layout MENU_Icon_04002.layout|ICON_04559.png|880|720|80|80",
+          "Hidden": []
+        },
+        "5016": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05016.png|0|0|80|80",
+          "Hidden": []
+        },
+        "5017": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05017.png|80|0|80|80",
+          "Hidden": []
+        },
+        "5018": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05018.png|160|0|80|80",
+          "Hidden": []
+        },
+        "5019": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05019.png|240|0|80|80",
+          "Hidden": []
+        },
+        "5020": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05020.png|320|0|80|80",
+          "Hidden": []
+        },
+        "5021": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05021.png|400|0|80|80",
+          "Hidden": []
+        },
+        "5028": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05028.png|0|80|80|80",
+          "Hidden": []
+        },
+        "5029": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05029.png|80|80|80|80",
+          "Hidden": []
+        },
+        "5030": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05030.png|160|80|80|80",
+          "Hidden": []
+        },
+        "5031": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05031.png|240|80|80|80",
+          "Hidden": []
+        },
+        "5032": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05032.png|320|80|80|80",
+          "Hidden": []
+        },
+        "5033": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_03015|generated grid|ICON_05033.png|400|80|80|80",
+          "Hidden": []
+        }
+      },
+      "GemEffect": {
+        "0": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_07001|bundled layout MENU_Icon_07001.layout|ICON_00000.png|0|0|32|32",
+          "Hidden": []
+        },
+        "97": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_07001|bundled layout MENU_Icon_07001.layout|ICON_00097.png|32|96|32|32",
+          "Hidden": []
+        },
+        "4462": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_04002|bundled layout MENU_Icon_04002.layout|ICON_04462.png|800|80|80|80",
+          "Hidden": []
+        },
+        "4559": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_04002|bundled layout MENU_Icon_04002.layout|ICON_04559.png|880|720|80|80",
+          "Hidden": []
+        }
+      },
+      "Item": {
+        "0": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00001|bundled layout MENU_Icon_00001.layout|ICON_00000.png|0|0|80|80",
+          "Hidden": []
+        },
+        "97": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00001|bundled layout MENU_Icon_00001.layout|ICON_00097.png|80|640|80|80",
+          "Hidden": []
+        },
+        "194": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00002|bundled layout MENU_Icon_00002.layout|ICON_00194.png|160|320|80|80",
+          "Hidden": []
+        },
+        "291": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00003|bundled layout MENU_Icon_00003.layout|ICON_00291.png|240|0|80|80",
+          "Hidden": []
+        },
+        "388": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00003|bundled layout MENU_Icon_00003.layout|ICON_00388.png|320|640|80|80",
+          "Hidden": []
+        },
+        "1067": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_01001|bundled layout MENU_Icon_01001.layout|ICON_01067.png|560|400|80|80",
+          "Hidden": []
+        },
+        "1152": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01152.png|0|0|80|80",
+          "Hidden": []
+        },
+        "1153": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01153.png|80|0|80|80",
+          "Hidden": []
+        },
+        "1154": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01154.png|160|0|80|80",
+          "Hidden": []
+        },
+        "1155": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01155.png|240|0|80|80",
+          "Hidden": []
+        },
+        "1156": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01156.png|320|0|80|80",
+          "Hidden": []
+        },
+        "1157": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01157.png|400|0|80|80",
+          "Hidden": []
+        },
+        "1164": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01164.png|0|80|80|80",
+          "Hidden": []
+        },
+        "1165": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01165.png|80|80|80|80",
+          "Hidden": []
+        },
+        "1166": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01166.png|160|80|80|80",
+          "Hidden": []
+        },
+        "1167": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01167.png|240|80|80|80",
+          "Hidden": []
+        },
+        "1168": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01168.png|320|80|80|80",
+          "Hidden": []
+        },
+        "1169": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01169.png|400|80|80|80",
+          "Hidden": []
+        },
+        "1176": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01176.png|0|160|80|80",
+          "Hidden": []
+        },
+        "1177": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01177.png|80|160|80|80",
+          "Hidden": []
+        },
+        "1178": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01178.png|160|160|80|80",
+          "Hidden": []
+        },
+        "1179": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01179.png|240|160|80|80",
+          "Hidden": []
+        },
+        "1180": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01180.png|320|160|80|80",
+          "Hidden": []
+        },
+        "1181": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01181.png|400|160|80|80",
+          "Hidden": []
+        },
+        "1188": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01188.png|0|240|80|80",
+          "Hidden": []
+        },
+        "1189": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01189.png|80|240|80|80",
+          "Hidden": []
+        },
+        "1190": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01190.png|160|240|80|80",
+          "Hidden": []
+        },
+        "1191": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01191.png|240|240|80|80",
+          "Hidden": []
+        },
+        "1192": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01192.png|320|240|80|80",
+          "Hidden": []
+        },
+        "1193": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_00009|generated grid|ICON_01193.png|400|240|80|80",
+          "Hidden": []
+        },
+        "2037": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_02001|bundled layout MENU_Icon_02001.layout|ICON_02037.png|80|240|80|80",
+          "Hidden": []
+        },
+        "2134": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_02001|bundled layout MENU_Icon_02001.layout|ICON_02134.png|160|880|80|80",
+          "Hidden": []
+        },
+        "2231": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_02002|bundled layout MENU_Icon_02002.layout|ICON_02231.png|240|560|80|80",
+          "Hidden": []
+        },
+        "5044": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_05001|bundled layout MENU_Icon_05001.layout|ICON_05044.png|640|240|80|80",
+          "Hidden": []
+        },
+        "5141": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_05001|bundled layout MENU_Icon_05001.layout|ICON_05141.png|720|880|80|80",
+          "Hidden": []
+        },
+        "90001": {
+          "Tpf": null,
+          "Cell": "MENU_Mine|project layout Mine.layout|ICON_90001.png|0|0|40|40",
+          "Hidden": []
+        },
+        "90002": {
+          "Tpf": null,
+          "Cell": "MENU_Mine|project layout Mine.layout|ICON_90002.png|40|0|40|40",
+          "Hidden": []
+        },
+        "99000": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99000.png|0|0|80|80",
+          "Hidden": []
+        },
+        "99001": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99001.png|80|0|80|80",
+          "Hidden": []
+        },
+        "99002": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99002.png|160|0|80|80",
+          "Hidden": []
+        },
+        "99003": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99003.png|240|0|80|80",
+          "Hidden": []
+        },
+        "99012": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99012.png|0|80|80|80",
+          "Hidden": []
+        },
+        "99013": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99013.png|80|80|80|80",
+          "Hidden": []
+        },
+        "99014": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99014.png|160|80|80|80",
+          "Hidden": []
+        },
+        "99015": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99015.png|240|80|80|80",
+          "Hidden": []
+        },
+        "99024": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99024.png|0|160|80|80",
+          "Hidden": []
+        },
+        "99025": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99025.png|80|160|80|80",
+          "Hidden": []
+        },
+        "99026": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99026.png|160|160|80|80",
+          "Hidden": []
+        },
+        "99027": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99027.png|240|160|80|80",
+          "Hidden": []
+        },
+        "99036": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99036.png|0|240|80|80",
+          "Hidden": []
+        },
+        "99037": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99037.png|80|240|80|80",
+          "Hidden": []
+        },
+        "99038": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99038.png|160|240|80|80",
+          "Hidden": []
+        },
+        "99039": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_99001|generated grid|ICON_99039.png|240|240|80|80",
+          "Hidden": []
+        }
+      },
+      "Status": {
+        "6014": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_06001|bundled layout MENU_Icon_06001.layout|ICON_06014.png|448|0|32|32",
+          "Hidden": []
+        },
+        "6111": {
+          "Tpf": null,
+          "Cell": "MENU_Icon_06001|bundled layout MENU_Icon_06001.layout|ICON_06111.png|480|96|32|32",
+          "Hidden": []
+        },
+        "90001": {
+          "Tpf": null,
+          "Cell": "MENU_Mine|project layout Mine.layout|ICON_90001.png|0|0|40|40",
+          "Hidden": []
+        },
+        "90002": {
+          "Tpf": null,
+          "Cell": "MENU_Mine|project layout Mine.layout|ICON_90002.png|40|0|40|40",
+          "Hidden": []
+        }
+      }
+    }
+  }
+]

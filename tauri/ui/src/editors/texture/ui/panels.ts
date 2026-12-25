@@ -1,4 +1,8 @@
+import { defineParts } from '$lib/props'
 import { definePanels, defineViews } from '$lib/shell'
+
+// Fields of params show it
+defineParts({ 'texture/icon': () => import('../icon/Icon.svelte') })
 
 defineViews('texture', {
   list: async (api) => (await api.call('texture/views')).map(({ view }) => view),

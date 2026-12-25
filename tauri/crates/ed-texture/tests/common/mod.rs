@@ -17,6 +17,7 @@ use sb_assets::tpf::{Platform, Texture};
 use sb_assets::Tpf;
 use sb_containers::binder::FileFlags;
 use sb_containers::{BinderFile, Bnd4, DcxType};
+use sb_contract::services::ProjectExtension;
 use sb_contract::*;
 use sb_io::SoulsFile;
 use sb_project::project_model::ProjectModel;
@@ -122,9 +123,14 @@ impl World {
             let (model, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(()))?;
             project.parts.insert(model.files.clone());
             project.parts.insert(model);
-            Ok(())
+            Ok::<_, sb_contract::AppError>(())
         };
-        let id = host.add_project(fill).unwrap();
+        let extensions = host.shared.services::<dyn ProjectExtension>();
+        let id = host.add_project(|project: &mut Project| {
+            fill(project)?;
+            extensions.iter().try_for_each(|extension| extension.opened(&host, project))
+        });
+        let id = id.unwrap();
         let world = Self { host, id, folder, events };
         world.load().unwrap();
         world

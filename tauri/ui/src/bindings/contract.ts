@@ -277,7 +277,7 @@ export type TaskState = "Waiting" | "Running" | "Done" | "Failed" | "Cancelled";
  */
 export type TexturesSaved = { project: ProjectId, 
 /**
- * The paths of the containers in the game.
+ * The paths of the containers in the game. None when any of them can be another one.
  */
 files: Array<string>, };
 

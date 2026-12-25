@@ -20,6 +20,7 @@ sb-gfx = { path = "../sb-gfx" }
 sb-params.workspace = true
 sb-texture = { path = "../sb-texture" }
 ed-param.workspace = true
+indexmap.workspace = true
 parking_lot.workspace = true
 rayon = "1.10"
 roxmltree.workspace = true

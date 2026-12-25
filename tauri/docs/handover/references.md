@@ -41,7 +41,7 @@ refers to this row".
    `{ number, soundType? }`, also in 38, and `sound/stop` ends the sound. A stop that is sent in the same moment as the
    task comes too early, so the button should cancel the task as well.
 4. ~~Warning beside event flags~~: done with [core-event-flags](../packages/core-event-flags.md).
-5. **Icons of items beside a value**: needs renderer-icons. The metadata is read already (`FieldMeta::icon_config`).
+5. ~~Icons of items beside a value~~: done with [renderer-icons](../packages/renderer-icons.md).
 6. **What values lead to in the columns for the game's and the compared values** isn't shown, only in the first column.
 
 ## Differences from the C# app on purpose

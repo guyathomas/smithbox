@@ -7,15 +7,18 @@ use std::collections::{BTreeMap, HashSet};
 
 use ed_param::assets::{IconConfiguration, ParamAssets};
 use ed_param::bank::{ParamBanks, ParamDoc};
+use ed_param::references::{icon_prefixes, icon_prefixes_of};
 use sb_contract::{DocId, Project, Result};
 use sb_params::Column;
 use sb_project::project_model::names::culture_order;
+use sb_project::vfs::VfsPath;
 use serde::Serialize;
 use ts_rs::TS;
 
 use super::bank::{same, LayoutBank, LayoutContainer};
 use super::edit::Edited;
-use super::layout::{cells_of, sheet_of};
+use super::layout::{cells_of, rect_of, sheet_of, Layout, LayoutSource};
+use crate::transfer::CellRect;
 
 /// Where an icon is.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -23,34 +26,23 @@ pub struct IconCell {
     pub cell: u32,
     pub name: String,
     pub sheet: String,
+    pub rect: CellRect,
     /// The binder with its layout, or the layouts of Smithbox.
     pub container: DocId,
+    /// The path of the binder.
+    pub binder: Option<VfsPath>,
+    /// Where the layout is from, for the user.
+    pub layout: String,
 }
 
-/// The starts of the names that a configuration has icons for (`IconIndex.AllPrefixes`).
-fn prefixes(group: &IconConfiguration) -> Vec<&str> {
-    match group.sub_texture_prefix.as_str() {
-        "AC6-Weapon" => vec!["WP_A_", "WP_R_", "WP_L_"],
-        "AC6-Armor" => ARMOR.map(|(_, prefix)| prefix).to_vec(),
-        prefix => vec![prefix],
+/// `IconIndex.DescribeLayout`
+fn origin_of(layout: &Layout) -> String {
+    let name = layout.file_name();
+    match &layout.source {
+        LayoutSource::Binder => name.to_owned(),
+        LayoutSource::Project => format!("project layout {name}"),
+        LayoutSource::File(_) => format!("bundled layout {name}"),
     }
-}
-
-/// The flags of a row that say what kind of armour it is.
-const ARMOR: [(&str, &str); 4] =
-    [("headEquip", "HD_M_"), ("bodyEquip", "BD_M_"), ("armEquip", "AM_M_"), ("legEquip", "LG_M_")];
-
-/// Those that a row is looked up with, in this order (`IconIndex.GetPrefixes`).
-fn prefixes_of<'a>(group: &'a IconConfiguration, param: &ParamDoc, row: usize) -> Vec<&'a str> {
-    if group.sub_texture_prefix != "AC6-Armor" {
-        return prefixes(group);
-    }
-    let is_set = |flag: &str| {
-        let column = param.param().column(flag);
-        column.and_then(|column| number(param, row, column)) == Some(1)
-    };
-    // The last one counts
-    vec![ARMOR.iter().rev().find(|(flag, _)| is_set(flag)).map_or("", |(_, prefix)| prefix)]
 }
 
 fn number(param: &ParamDoc, row: usize, column: &Column) -> Option<i32> {
@@ -70,7 +62,7 @@ pub fn icon_number(name: &str, prefix: &str) -> Option<i32> {
 }
 
 /// Low sheets have other sizes and places, so they aren't looked at when there is a high one.
-fn has_high(container: &LayoutContainer, all: &[LayoutContainer]) -> bool {
+fn has_high(container: &LayoutContainer, all: &[&LayoutContainer]) -> bool {
     let Some(low) = container.entry.as_ref().filter(|_| container.is_low()) else { return false };
     let (folder, name) = (low.path.parent(), low.name.to_lowercase());
     all.iter().filter_map(|other| other.entry.as_ref()).any(|high| {
@@ -86,43 +78,59 @@ fn names_group(kind: Option<String>, group: &IconConfiguration) -> bool {
     !group.name.is_empty() && kind.is_some_and(|kind| kind.split(',').any(|name| same(name.trim(), &group.name)))
 }
 
+/// The cells with a number for one start of their names, by the number.
+pub type IconCells = BTreeMap<i32, Vec<IconCell>>;
+
 impl LayoutBank {
-    /// The cells with a number for one start of their names, in the order a configuration looks at them: its own file first, then
-    /// the sheets that it lists. The first is the icon.
-    pub fn icons(&self, group: &IconConfiguration, prefix: &str) -> BTreeMap<i32, Vec<IconCell>> {
-        let mut icons = BTreeMap::<i32, Vec<IconCell>>::new();
-        let mut containers: Vec<_> =
-            self.containers().iter().filter(|container| !has_high(container, self.containers())).collect();
-        let is_own =
-            |container: &LayoutContainer| container.entry.as_ref().is_some_and(|entry| same(&entry.name, &group.file));
-        containers.sort_by_key(|container| !is_own(container));
-        for container in containers {
-            let is_restricted = group.restrict_to_internal_files.unwrap_or(container.entry.is_none());
-            let mut atlases = Vec::new();
-            for atlas in container.layouts.iter().flat_map(|layout| layout.atlases()) {
-                let sheet = sheet_of(atlas);
-                let listed = group.internal_files.iter().position(|file| same(file, &sheet));
-                let place = match listed {
-                    Some(place) => place,
-                    None if names_group(atlas.get("type"), group) => usize::MAX - 1,
-                    None => usize::MAX,
-                };
-                if place != usize::MAX || !is_restricted {
-                    atlases.push((place, sheet, atlas));
-                }
-            }
-            atlases.sort_by_key(|(place, ..)| *place);
-            for (_, sheet, atlas) in atlases {
-                for cell in cells_of(atlas) {
-                    let name = cell.get("name").unwrap_or_default();
-                    let Some(number) = icon_number(&name, prefix) else { continue };
-                    let found = IconCell { cell: cell.id, name, sheet: sheet.clone(), container: container.doc };
-                    icons.entry(number).or_default().push(found);
-                }
+    /// See [`icons`].
+    pub fn icons(&self, group: &IconConfiguration, prefix: &str) -> IconCells {
+        icons(&self.containers().iter().collect::<Vec<_>>(), group, prefix)
+    }
+}
+
+/// The cells of each icon in the order a configuration looks at them: its own file first, then the sheets that it lists. The first
+/// is the icon.
+pub(crate) fn icons(all: &[&LayoutContainer], group: &IconConfiguration, prefix: &str) -> IconCells {
+    let mut icons = IconCells::new();
+    let mut containers: Vec<_> = all.iter().filter(|container| !has_high(container, all)).collect();
+    let is_own =
+        |container: &LayoutContainer| container.entry.as_ref().is_some_and(|entry| same(&entry.name, &group.file));
+    containers.sort_by_key(|container| !is_own(container));
+    for container in containers {
+        let is_restricted = group.restrict_to_internal_files.unwrap_or(container.entry.is_none());
+        let mut atlases = Vec::new();
+        for (layout, atlas) in
+            container.layouts.iter().flat_map(|layout| layout.atlases().map(move |atlas| (layout, atlas)))
+        {
+            let sheet = sheet_of(atlas);
+            let listed = group.internal_files.iter().position(|file| same(file, &sheet));
+            let place = match listed {
+                Some(place) => place,
+                None if names_group(atlas.get("type"), group) => usize::MAX - 1,
+                None => usize::MAX,
+            };
+            if place != usize::MAX || !is_restricted {
+                atlases.push((place, sheet, layout, atlas));
             }
         }
-        icons
+        atlases.sort_by_key(|(place, ..)| *place);
+        for (_, sheet, layout, atlas) in atlases {
+            for cell in cells_of(atlas) {
+                let name = cell.get("name").unwrap_or_default();
+                let Some(number) = icon_number(&name, prefix) else { continue };
+                icons.entry(number).or_default().push(IconCell {
+                    cell: cell.id,
+                    name,
+                    sheet: sheet.clone(),
+                    rect: rect_of(cell),
+                    container: container.doc,
+                    binder: container.entry.as_ref().map(|entry| entry.path.clone()),
+                    layout: origin_of(layout),
+                });
+            }
+        }
     }
+    icons
 }
 
 /// A row whose field has the number of a cell.
@@ -187,11 +195,11 @@ pub fn cell_uses(project: &Project, view: u32) -> Result<CellUses> {
     for group in assets.icon_configurations.values() {
         let fields: Vec<_> = fields.iter().filter(|(_, _, of)| *of == group.name).collect();
         let found: Vec<_> =
-            prefixes(group).into_iter().filter_map(|prefix| Some((prefix, icon_number(&name, prefix)?))).collect();
+            icon_prefixes(group).into_iter().filter_map(|prefix| Some((prefix, icon_number(&name, prefix)?))).collect();
         if fields.is_empty() || found.is_empty() {
             continue;
         }
-        let maps: Vec<_> = prefixes(group).into_iter().map(|prefix| (prefix, bank.icons(group, prefix))).collect();
+        let maps: Vec<_> = icon_prefixes(group).into_iter().map(|prefix| (prefix, bank.icons(group, prefix))).collect();
         let first = |prefix: &str, icon: i32| -> Option<&Vec<IconCell>> {
             maps.iter().find(|(of, _)| *of == prefix)?.1.get(&icon)
         };
@@ -205,7 +213,7 @@ pub fn cell_uses(project: &Project, view: u32) -> Result<CellUses> {
                     if number(param, index, column) != Some(icon) {
                         continue;
                     }
-                    let prefixes = prefixes_of(group, param, index);
+                    let prefixes = icon_prefixes_of(group, param, index);
                     if !prefixes.contains(&prefix) {
                         continue;
                     }

@@ -1582,6 +1582,7 @@ version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
  "ed-param",
+ "indexmap",
  "parking_lot",
  "rayon",
  "roxmltree",

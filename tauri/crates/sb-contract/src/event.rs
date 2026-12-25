@@ -119,7 +119,7 @@ pub struct FilesChanged {
 #[serde(rename_all = "camelCase")]
 pub struct TexturesSaved {
     pub project: ProjectId,
-    /// The paths of the containers in the game.
+    /// The paths of the containers in the game. None when any of them can be another one.
     pub files: Vec<String>,
 }
 

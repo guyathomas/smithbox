@@ -195,7 +195,7 @@ fn others_get_small_pictures() {
     assert_eq!(picture(PATH, None, 16).unwrap(), (8, 4, vec![0, 2, 3, 255]));
     assert!(picture(PATH, Some("missing"), 16).is_err());
     assert!(picture("/chr/c1.texbnd.dcx", None, 16).is_err());
-    let icon = PictureOf::Icon { field: "iconId".to_owned(), id: 1 };
+    let icon = PictureOf::Icon { group: "Item".to_owned(), prefixes: Vec::new(), id: 1 };
     assert!(service.picture(&world.cx(), &icon, 16).unwrap().is_none());
 
     // What isn't saved is shown, but only while it is there
