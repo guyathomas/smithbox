@@ -11,3 +11,8 @@ fn the_page_has_the_types_of_the_commands() {
 fn the_effect_list_has_the_types_of_its_commands() {
     assert_bindings("ed-fx/ui_list", ed_fx::ui_list::register);
 }
+
+#[test]
+fn the_effect_tree_has_the_types_of_its_commands() {
+    assert_bindings("ed-fx/ui_tree", ed_fx::ui_tree::register);
+}

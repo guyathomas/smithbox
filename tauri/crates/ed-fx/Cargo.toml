@@ -24,6 +24,7 @@ sb-params.workspace = true
 sb-project.workspace = true
 sb-scripts.workspace = true
 sb-settings.workspace = true
+sb-texture = { path = "../sb-texture" }
 chrono.workspace = true
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 indexmap.workspace = true

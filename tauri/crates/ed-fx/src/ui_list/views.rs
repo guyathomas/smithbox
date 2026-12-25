@@ -10,7 +10,8 @@ use ts_rs::TS;
 use super::list::RowIds;
 use super::{alias_of, can_revert};
 use crate::core::{open_effect, FxBank, FxEntry, IndexState, LoadState, EDITOR};
-use crate::edits::{history, FxFavorites, FxLookups};
+use crate::edits::{history, notes, FxFavorites, FxLookups};
+use crate::ui_tree::{unfold_to, TreeState};
 
 /// The open views and which of them links use (`FxViewHandler.cs`, `FxSelection.cs`).
 #[derive(Debug)]
@@ -34,6 +35,7 @@ pub struct FxView {
     picked: Vec<DocId>,
     /// The part of the shown effect that is selected in its tree.
     item: Option<ItemId>,
+    pub(crate) tree: TreeState,
     /// Goes up when something else than a click selected the effect, so that the list shows where it is.
     jumps: u32,
 }
@@ -121,7 +123,7 @@ impl FxViews {
         self.views.get(view as usize).and_then(Option::as_ref).ok_or_else(closed)
     }
 
-    fn get_mut(&mut self, view: u32) -> Result<&mut FxView> {
+    pub(crate) fn get_mut(&mut self, view: u32) -> Result<&mut FxView> {
         self.views.get_mut(view as usize).and_then(Option::as_mut).ok_or_else(closed)
     }
 
@@ -210,9 +212,12 @@ impl FxViews {
         let state = project.parts.get_mut::<Self>()?.get_mut(view)?;
         state.shown = shown;
         state.item = None;
+        state.tree = state.tree.of_other_effect();
         if let Some(shown) = shown {
             // The reason stays with the effect, and the log has it
-            let _ = open_effect(project, shown);
+            if open_effect(project, shown).is_ok() {
+                notes(project, shown)?;
+            }
         }
         Ok(())
     }
@@ -228,7 +233,14 @@ impl FxViews {
     /// Selects a part of the shown effect.
     pub fn select_item(project: &mut Project, view: u32, item: Option<ItemId>) -> Result<()> {
         let state = project.parts.get_mut::<Self>()?.get_mut(view)?;
-        if std::mem::replace(&mut state.item, item) != item {
+        let is_other = std::mem::replace(&mut state.item, item) != item;
+        if is_other {
+            state.tree.property = None;
+        }
+        if unfold_to(project, view)? {
+            emit(project, view, ViewChange::Active);
+        }
+        if is_other {
             // A value that is still dragged is that of the old one
             project.take_back()?;
             emit(project, view, ViewChange::Selection);
@@ -278,8 +290,15 @@ impl FxViews {
     /// The parts of an effect that was read again are others.
     pub(super) fn forget_items(project: &mut Project, doc: DocId) {
         let Ok(views) = project.parts.get_mut::<Self>() else { return };
-        for view in views.views.iter_mut().flatten().filter(|view| view.shown == Some(doc)) {
-            view.item = None;
+        for view in views.views.iter_mut().flatten() {
+            view.tree.hidden.retain(|(other, _)| *other != doc);
+            if view.shown == Some(doc) {
+                view.item = None;
+                view.tree = view.tree.of_other_effect();
+            }
+        }
+        if let Err(error) = notes(project, doc) {
+            tracing::warn!("{error}");
         }
         Self::announce(project);
     }
@@ -321,7 +340,7 @@ fn closed() -> AppError {
     AppError::not_found("The view is closed")
 }
 
-fn emit(project: &Project, view: u32, change: ViewChange) {
+pub(crate) fn emit(project: &Project, view: u32, change: ViewChange) {
     let (editor, project_id) = (EDITOR.to_owned(), project.id);
     project.emit(Event::ViewChanged(ViewChanged { project: project_id, editor, view, change }));
 }

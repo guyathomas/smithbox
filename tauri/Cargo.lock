@@ -1255,6 +1255,7 @@ dependencies = [
  "sb-project",
  "sb-scripts",
  "sb-settings",
+ "sb-texture",
  "serde",
  "serde_json",
  "tracing",

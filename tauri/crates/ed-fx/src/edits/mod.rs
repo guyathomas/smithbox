@@ -30,8 +30,8 @@ pub use lookups::{
     param_uses, resources, scan, started_by, starts, using_resource, ActionChoice, ActionTemplates, Example, FxLookups,
     ParamUse,
 };
-pub(crate) use nodes::PROXY_ACTION;
-pub(crate) use notes::after_save;
+pub(crate) use nodes::{effect_name, inline_refusal, PROXY_ACTION};
+pub(crate) use notes::{after_save, known_notes};
 pub use notes::{notes, set_note, FxNotes};
 pub use project_check::{check_project, is_changed, Problem, ProjectCheck};
 pub use references::{scan as scan_references, ExternalUse, FxReferences, ReferenceScan};
@@ -40,6 +40,7 @@ pub use templates::{build_starters, Template};
 pub use tree::{
     edit_tree, exits_into, node_infos, proxy_info, slots, NodeInfo, ProxyInfo, Slot, SlotChoice, TreeEdit, TreeEdited,
 };
+pub(crate) use values::{edit_values, plain, Target};
 pub use values::{CurveData, CurveFunction, CurveKey, ExitEdit, ModifierEdit, NewValue};
 
 pub fn register(r: &mut Registry) {

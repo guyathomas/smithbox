@@ -9,6 +9,19 @@ use std::sync::Arc;
 #[serde(transparent)]
 pub struct ItemId(pub(crate) u32);
 
+impl From<ItemId> for u32 {
+    fn from(id: ItemId) -> Self {
+        id.0
+    }
+}
+
+/// The number of an item, for which nothing says that it is there.
+impl From<u32> for ItemId {
+    fn from(id: u32) -> Self {
+        Self(id)
+    }
+}
+
 /// Hands out the ids of an effect. Its clones share the count: after a change is undone by putting back a clone, no new
 /// item gets the id of one that was there before.
 #[derive(Debug, Clone, Default)]

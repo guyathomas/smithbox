@@ -23,8 +23,10 @@ use crate::edits::FxFavorites;
 pub use effects::{change_id, delete, duplicate, revert, set_binders, ChangeId, Duplicate, InBinder, SetBinders};
 pub use files::{export, import, read_import, Export, Import, ImportInfo};
 pub(crate) use list::RowIds;
+pub(crate) use resources::uses_in;
 pub use resources::{resources_of, Resource};
 pub use search::{search, FoundActions, Search};
+pub(crate) use views::emit;
 pub use views::{FxView, FxViews, PlaceInEffect};
 
 pub fn register(r: &mut Registry) {

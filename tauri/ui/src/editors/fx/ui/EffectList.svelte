@@ -193,7 +193,7 @@
   }
 
   function menu(row: ListRow | undefined): MenuItem[] {
-    if (!row || row.heading) return []
+    if (!row?.cells.length || row.heading) return []
     const effect = JSON.parse(row.cells[6]!) as FxRow
     const isPicked = info?.picked.some(({ doc }) => doc === effect.doc)
     const chosen = isPicked && info ? info.picked : [effect]

@@ -2,6 +2,7 @@ import { onEvent, platform, resource, useProject, type Event, type ProjectId } f
 import type { Outdated } from '$lib/kit'
 import { Job, report, settingsOf, useView } from '$lib/shell'
 import type { FxListArgs, FoundFxActions, FxViewInfo, SearchFx } from '../../../bindings/ed-fx/ui_list'
+import type { FxClipboard } from '../../../bindings/ed-fx/edits'
 import type { Settings } from '../../../bindings/sb-settings/settings'
 
 export const run = (done: Promise<unknown>) => void done.catch(report)
@@ -12,6 +13,12 @@ export const settingKeys = [
   'FxEditor_EffectList_Display_Aliases',
   'FxEditor_EffectList_Group_By_Binder',
   'FxEditor_EffectList_Truncate_Aliases',
+  'FxEditor_EffectTree_Highlight_Selected',
+  'FxEditor_EffectTree_Show_Checks',
+  'FxEditor_EffectTree_Show_Summaries',
+  'FxEditor_Inspector_Show_Descriptions',
+  'FxEditor_Inspector_Show_Raw',
+  'FxEditor_Inspector_Show_Unknown',
 ] as const satisfies readonly (keyof Settings)[]
 /** Call it while the component is made. */
 export const useSettings = () => settingsOf(settingKeys)
@@ -66,6 +73,10 @@ export class Shared {
   readonly #lists = $state<Record<number, Listed>>({})
   /** The last jump that a list has followed. */
   readonly followed = new Map<number, number>()
+  /** What a menu can paste and add. A menu has to know it when it opens. */
+  clipboard = $state.raw<FxClipboard>()
+  templates = $state.raw<string[]>([])
+  scanning: Promise<unknown> | undefined
   /** The effects are being found, and the panels haven't heard of it yet. */
   isIndexing = false
 
@@ -125,10 +136,13 @@ export function useEffects() {
       .finally(() => (shared.isIndexing = false))
   })
 
-  /** For the filter by resource, Used By, Delete and Change ID. It runs once. */
-  function scan() {
-    if (info.value?.isScanned || shared.lookups.running) return
-    void shared.lookups.run((options) => api.startTask('fx/lookups/scan', undefined, options))
+  /** For the filter by resource, Used By, Delete, Change ID and what a slot can have. It runs once. */
+  function scan(): Promise<unknown> {
+    if (info.value?.isScanned) return Promise.resolve()
+    shared.scanning ??= shared.lookups
+      .run((options) => api.startTask('fx/lookups/scan', undefined, options))
+      .finally(() => (shared.scanning = undefined))
+    return shared.scanning
   }
 
   const outdated = (event: Event): Outdated | undefined => {
@@ -143,7 +157,7 @@ export function useEffects() {
   /** Lists the effects that use a texture or a model. */
   function showUsers(resource: string) {
     shared.change(view.view, { filter: 'UsesResource', resource })
-    scan()
+    void scan()
   }
 
   return { api, view, shared, info, isChange, scan, outdated, go, showUsers }

@@ -56,15 +56,15 @@ pub struct Resource {
 }
 
 /// A use of a texture or model in an action.
-struct Use {
+pub(crate) struct Use {
     kind: ResourceKind,
-    id: i32,
+    pub id: i32,
     texture_type: Option<String>,
-    action: ItemId,
+    pub action: ItemId,
     name: String,
 }
 
-fn uses_in(effect: &FxEffect) -> Vec<Use> {
+pub(crate) fn uses_in(effect: &FxEffect) -> Vec<Use> {
     let actions = usage::actions(effect);
     let name_of = |type_id: i32, name: Option<&String>| name.cloned().unwrap_or_else(|| type_id.to_string());
     if let FxEffect::Fxr(fxr) = effect {

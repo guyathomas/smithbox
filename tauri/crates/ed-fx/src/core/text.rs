@@ -72,6 +72,48 @@ pub fn parse_int<T: std::str::FromStr>(text: &str) -> Option<T> {
     text.parse().ok()
 }
 
+/// `G4`, `G6` and the like of .NET.
+pub fn general(number: f64, digits: usize) -> String {
+    if number == 0.0 || !number.is_finite() {
+        return sb_params::format_f64(number);
+    }
+    // One digit, the others, and the exponent: rounded to them
+    let (more, wanted) = (digits.saturating_sub(1), digits as i32);
+    let rounded = format!("{number:.more$e}");
+    let (digits, exponent) = rounded.split_once('e').unwrap_or((&rounded, "0"));
+    let exponent: i32 = exponent.parse().unwrap_or_default();
+    if !(-4..wanted).contains(&exponent) {
+        let digits = digits.trim_end_matches('0').trim_end_matches('.');
+        let sign = if exponent < 0 { '-' } else { '+' };
+        return format!("{digits}E{sign}{:02}", exponent.abs());
+    }
+    let decimals = usize::try_from(wanted - 1 - exponent).unwrap_or_default();
+    let text = format!("{number:.decimals$}");
+    match text.contains('.') {
+        true => text.trim_end_matches('0').trim_end_matches('.').to_owned(),
+        false => text,
+    }
+}
+
+/// `FxNames.Pretty`: `particleSpeed2` as `Particle Speed 2`.
+pub fn pretty_name(name: &str) -> String {
+    let mut pretty = String::with_capacity(name.len() + 4);
+    let mut last: Option<char> = None;
+    for c in name.chars() {
+        let Some(before) = last.replace(c) else {
+            pretty.extend(c.to_uppercase());
+            continue;
+        };
+        let is_word = c.is_uppercase() && !before.is_uppercase();
+        let is_number = c.is_numeric() && !before.is_numeric() && before != '_';
+        if is_word || is_number {
+            pretty.push(' ');
+        }
+        pretty.push(c);
+    }
+    pretty
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -108,5 +150,33 @@ mod tests {
         assert_eq!(extension("s1."), "");
         assert_eq!(strip_end("é.tpf", ".TPF"), Some("é"));
         assert_eq!(strip_end("é", "xx.tpf"), None);
+    }
+
+    #[test]
+    fn numbers_have_four_digits() {
+        for (number, text) in [
+            (0.0, "0"),
+            (1.0, "1"),
+            (0.123_456, "0.1235"),
+            (12.0, "12"),
+            (-3.140_15, "-3.14"),
+            (9999.6, "1E+04"),
+            (12345.0, "1.234E+04"),
+            (1234.4, "1234"),
+            (0.000_123_45, "0.0001234"),
+            (0.000_01, "1E-05"),
+            (0.000_012_345, "1.234E-05"),
+            (1235.5, "1236"),
+            (123_456.0, "1.235E+05"),
+        ] {
+            assert_eq!(general(number, 4), text);
+        }
+    }
+
+    #[test]
+    fn names_are_made_readable() {
+        assert_eq!(pretty_name("particleSpeed2"), "Particle Speed 2");
+        assert_eq!(pretty_name("unk_ds3_p1_2"), "Unk_ds 3_p 1_2");
+        assert_eq!(pretty_name("RGBColor"), "RGBColor");
     }
 }

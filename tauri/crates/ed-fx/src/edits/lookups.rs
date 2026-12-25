@@ -78,23 +78,32 @@ impl ActionTemplates {
     }
 
     /// The types with the number of actions that have each, the commonest first.
-    fn choices(&self) -> Vec<ActionChoice> {
+    fn choices(&self, format: &GameFormat) -> Vec<ActionChoice> {
         let counts = match self {
             Self::None => return Vec::new(),
             Self::Dlse(templates) => templates.actions(),
             Self::Fxr1(templates) => templates.actions(),
         };
-        counts.into_iter().map(|(action_type, uses)| ActionChoice { action_type, uses }).collect()
+        let name = |action_type| match format {
+            GameFormat::Fxr { .. } => None,
+            GameFormat::Dlse { schema, .. } | GameFormat::Fxr1 { schema, .. } => {
+                Some(schema.actions.get(&action_type)?.name.clone())
+            }
+        };
+        let choice = |(action_type, uses)| ActionChoice { action_type, uses, name: name(action_type) };
+        counts.into_iter().map(choice).collect()
     }
 }
 
 /// A type of action that a state of an older game's effect can get.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(rename = "FxActionChoice")]
 pub struct ActionChoice {
     pub action_type: i32,
     pub uses: usize,
+    /// None for a type that the schema doesn't have.
+    pub name: Option<String>,
 }
 
 /// Looks through all effects. An effect that can't be read is in the log and left out. Does nothing if it is done.
@@ -185,7 +194,7 @@ impl FxLookups {
 
 /// What the page can offer for a new action in a state of an older game's effect. None before the scan.
 pub fn action_choices(project: &Project) -> Option<Vec<ActionChoice>> {
-    FxLookups::of(project).map(|lookups| lookups.templates.choices())
+    FxLookups::of(project).map(|lookups| lookups.templates.choices(&lookups.format))
 }
 
 /// What an effect uses: as it is now if it is open, else from the scan. None if it isn't in that.
