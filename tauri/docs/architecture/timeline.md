@@ -97,7 +97,7 @@ them (`onfold` asks for it). Items can't be selected by keyboard alone, as in th
 
 **Known and left**
 
-- No Rust command uses it yet. The gallery has a made-up Rust (`gallery/rust.svelte.ts`) that keeps the rules above and answers after 30 ms.
+- The gallery has a made-up Rust (`gallery/rust.svelte.ts`) that keeps the rules above and answers after 30 ms.
 - Keys that a drag would replace aren't marked beforehand, and the arrow keys show no `readout`.
 - The view doesn't go to the playhead by itself after a seek while paused: call `reveal`.
 - Drawing was only measured in software: 2,000 bars and 60,000 marks with 12,000 of them in sight take 18 to 39 ms for a step of panning, zooming or

@@ -134,6 +134,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G76 | Behavior Editor, c0000 of Elden Ring: an Ash of War template applied and saved, whose animations play in the game. Mass Edit of the speed of some clips, and Problems on all files of the project | the tools for behaviors |
 | G77 | Behavior Editor, the Graph window: c0000 of Elden Ring, whose largest state machines are shown without a pause; a transition made by dragging to another state, saved, which the game takes. The same with a file of Armored Core VI | the graphs of state machines |
 | G78 | Animation Editor: a character of Elden Ring with thousands of clips opens; a clip made slower with "Retime Time Act Events", saved in both editors and baked, plays in the game with its events in the right places; a copy under a new ID with its time act entry and "Register in Behavior" plays, too | the lists and the Clip tool |
+| G79 | Animation Editor, a clip of a character of Elden Ring: the events under the keys are those of the Time Act Editor; a foot planted over the contacts that "Find Contacts" shows, and an arm keyed with the Bones tool, saved and baked, look right in the game. The timeline stays quick with "Bone Rows" and "Curves" on in a long clip | the keys of bones |
 
 ## With the real Oodle library
 

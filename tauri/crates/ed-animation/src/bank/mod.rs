@@ -236,6 +236,25 @@ pub fn clip(cx: &TaskContext, clip: u32) -> Result<Option<Arc<EditableClip>>> {
     Ok(edited.or_else(|| character.saved_clip(&source)))
 }
 
+/// The clip as it plays now, if that is known without decoding.
+pub(crate) fn decoded_clip(open: &OpenCharacter, clip: u32) -> Result<Option<Arc<EditableClip>>> {
+    let source = open.source(clip)?;
+    Ok(open.edited(clip).cloned().or_else(|| source.saved.get().cloned().flatten()))
+}
+
+/// The clip for an edit, which usually was decoded to be shown.
+pub(crate) fn editable_clip(project: &Project, clip: u32) -> Result<Arc<EditableClip>> {
+    let open = opened(project)?;
+    let source = open.source(clip)?;
+    let clip = open.edited(clip).cloned().or_else(|| open.character.saved_clip(source));
+    clip.ok_or_else(|| unreadable(open, source))
+}
+
+fn unreadable(open: &OpenCharacter, source: &ClipSource) -> AppError {
+    let words = &open.character.format.words;
+    AppError::unsupported(words.format("ANIM_Clip_Unreadable", &[&source.name.as_str()]))
+}
+
 /// The clip, or an error with a message for the user.
 pub(crate) fn readable_clip(cx: &TaskContext, id: u32) -> Result<Arc<EditableClip>> {
     if let Some(clip) = clip(cx, id)? {
@@ -243,8 +262,7 @@ pub(crate) fn readable_clip(cx: &TaskContext, id: u32) -> Result<Arc<EditableCli
     }
     cx.read(|project| {
         let open = opened(project)?;
-        let name = open.source(id)?.name.as_str();
-        Err(AppError::unsupported(open.character.format.words.format("ANIM_Clip_Unreadable", &[&name])))
+        Err(unreadable(open, open.source(id)?))
     })
 }
 

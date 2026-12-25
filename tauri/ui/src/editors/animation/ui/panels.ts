@@ -15,4 +15,10 @@ export default definePanels({
     closable: false,
     load: () => import('./Clips.svelte'),
   },
+  'animation/timeline': {
+    title: 'ANIM_Window_Timeline',
+    dock: 'bottom',
+    size: 0.4,
+    load: () => import('./Timeline.svelte'),
+  },
 })

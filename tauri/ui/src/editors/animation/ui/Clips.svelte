@@ -8,6 +8,7 @@
   import Header from '../../hkx/ui/Header.svelte'
   import NameDialog from '../../tae/ui/NameDialog.svelte'
   import ExportCheck from './ExportCheck.svelte'
+  import { defineKeyShortcuts } from './keys.svelte'
   import { clipMenu, clipsCog, usedOnlyTip, type ClipActions } from './menus'
   import { run, useAnimations, useSettings } from './shared.svelte'
 
@@ -62,6 +63,7 @@
   }
   const openAll = (open: boolean) => run(api.call('animation/category/open-all', { open }))
 
+  defineKeyShortcuts(animations)
   const context = 'animation/clips'
   defineShortcuts([
     { id: 'Duplicate', context, run: actions.duplicate },

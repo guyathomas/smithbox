@@ -36,6 +36,7 @@ test.describe('Animation Editor', () => {
     await models.getByRole('option', { name: /c2050/ }).click()
     await expect(clip('a000_003000')).toBeVisible()
     await expect(clips.getByText('3 clips')).toBeVisible()
+    await tools.getByRole('navigation').getByRole('button', { name: 'Clip', exact: true }).click()
     await expect(tools.getByText('Select a clip to play and edit it.')).toBeVisible()
 
     // The Clip tool shows the selected one

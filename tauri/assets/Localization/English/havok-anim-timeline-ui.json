@@ -1,0 +1,6 @@
+{
+  "Entries": [
+    { "Key": "ANIM_Bones_Show", "Text": "Show {0}" },
+    { "Key": "ANIM_Bones_Hide", "Text": "Hide {0}" }
+  ]
+}

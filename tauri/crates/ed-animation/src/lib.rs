@@ -5,6 +5,7 @@
 //! - [`bank`]: the open character with the work on its clips, every edit, and export into the anibnds.
 //! - [`work`]: the files that keep the work of a project, so that keys can still be edited after an export.
 //! - [`checks`]: what the time acts and behaviors say about a clip, such as whether gravity is off while it rises.
+//! - [`keying`]: the bones and keys that are worked on, the timeline, the curves, and every change of a key.
 //! - [`page`]: the lists, the operations on a whole clip, and the check before an export.
 //! - [`retarget`]: characters of other projects and games to take clips from.
 //!
@@ -12,6 +13,7 @@
 
 pub mod bank;
 pub mod checks;
+pub mod keying;
 pub mod names;
 pub mod page;
 pub mod retarget;
@@ -24,4 +26,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-animation/checks", checks::register);
     r.module("ed-animation/retarget", retarget::register);
     r.module("ed-animation/page", page::register);
+    r.module("ed-animation/keying", keying::register);
 }
