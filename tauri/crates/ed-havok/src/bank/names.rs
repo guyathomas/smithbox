@@ -25,7 +25,7 @@ pub fn is_dcx_name(path: &str) -> bool {
     has_extension(path, ".dcx")
 }
 
-fn has_extension(path: &str, extension: &str) -> bool {
+pub(crate) fn has_extension(path: &str, extension: &str) -> bool {
     let end = path.len().checked_sub(extension.len()).and_then(|start| path.get(start..));
     end.is_some_and(|end| end.eq_ignore_ascii_case(extension))
 }

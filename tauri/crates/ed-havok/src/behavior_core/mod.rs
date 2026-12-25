@@ -30,6 +30,7 @@ pub(crate) use copier::for_registry;
 pub use copier::Copier;
 pub use diff::{BehaviorChange, ChangeStatus, FieldChange, FieldText, Revert, Subject};
 pub use events::{EventUse, EventUseKind};
+pub(crate) use file_index::lock;
 pub use file_index::{behavior_binders, find_behavior_binder, BehaviorFiles, FileNames, IndexProgress};
 pub(crate) use name_tables::SavedNames;
 pub use name_tables::{add_names, LongerTable, NameTable};

@@ -155,7 +155,7 @@ fn listed(binder: &VfsPath, names: Vec<String>) -> FileNames {
 }
 
 /// Waits for a lock that another task has while it reads files.
-pub(super) fn lock<'a>(cx: &TaskContext, mutex: &'a Mutex<()>) -> Result<MutexGuard<'a, ()>> {
+pub(crate) fn lock<'a>(cx: &TaskContext, mutex: &'a Mutex<()>) -> Result<MutexGuard<'a, ()>> {
     loop {
         if let Some(guard) = mutex.try_lock_for(Duration::from_millis(50)) {
             return Ok(guard);

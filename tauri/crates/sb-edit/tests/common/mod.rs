@@ -19,6 +19,8 @@ pub const OTHER: HistoryId = HistoryId { editor: "test", view: 1 };
 pub struct Data {
     pub docs: BTreeMap<DocId, Vec<(u32, i32)>>,
     pub selected: Vec<u32>,
+    /// The steps that a view was asked to show.
+    pub shown: Vec<(u32, Vec<DocId>)>,
     /// Why edits are refused.
     pub paused: Option<String>,
 }
@@ -224,6 +226,9 @@ impl Editor for TestEditor {
     }
     fn reveal(&self, project: &mut Project, _: u32, objects: &[u32]) {
         data(project).selected = objects.to_vec();
+    }
+    fn show_step(&self, project: &mut Project, view: u32, docs: &[DocId]) {
+        data(project).shown.push((view, docs.to_vec()));
     }
     fn refuse(&self, project: &Project, _: HistoryId) -> Option<String> {
         project.parts.get::<Data>().ok()?.paused.clone()

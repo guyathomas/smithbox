@@ -1,10 +1,13 @@
 use sb_contract::{
-    Availability, Descriptor, DocId, Editor, Project, Result, SaveReport, SaveScope, TaskContext, UnsavedFile,
+    Availability, Descriptor, DocId, Editor, HistoryId, Project, Result, SaveReport, SaveScope, TaskContext,
+    UnsavedFile,
 };
 use sb_edit::{wait_for_saves, Edit};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::{self, ProjectModel};
 use sb_settings::Localization;
+
+use crate::editor_ui::{self, HavokViews};
 
 use super::{saving, HavokBank, ObjectNames, BEHAVIOR, HAVOK};
 
@@ -41,7 +44,7 @@ impl Editor for HavokEditor {
             let bank = project.parts.get_or_default::<HavokBank>();
             bank.names = names;
             bank.statuses.clear();
-            Ok(())
+            HavokViews::reset(project, self.id())
         })
     }
 
@@ -67,6 +70,18 @@ impl Editor for HavokEditor {
         }
         unsaved.sort_by_cached_key(|file| to_lower_invariant(&file.name));
         unsaved
+    }
+
+    fn reveal(&self, project: &mut Project, view: u32, objects: &[u32]) {
+        editor_ui::reveal(project, HistoryId { editor: self.id(), view }, objects);
+    }
+
+    fn show_step(&self, project: &mut Project, view: u32, docs: &[DocId]) {
+        editor_ui::show_step(project, HistoryId { editor: self.id(), view }, docs);
+    }
+
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        editor_ui::navigate(project, self.id(), command)
     }
 
     fn save(&self, cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {

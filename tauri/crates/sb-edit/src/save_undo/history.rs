@@ -459,6 +459,9 @@ fn move_one(project: &mut Project, history: HistoryId, way: Way) -> Result<Optio
     begin(project)?;
     let changes = raise(move_step(project, history, way))?;
     if let Some(changes) = &changes {
+        if let Some(owner) = project.shared.editor(history.editor).cloned() {
+            owner.show_step(project, history.view, &changes.docs);
+        }
         announce(project, way.cause(history), changes);
     }
     Ok(changes)

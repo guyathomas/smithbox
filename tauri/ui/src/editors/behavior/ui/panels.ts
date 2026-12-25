@@ -1,0 +1,28 @@
+import { definePanels, defineTools, defineViews } from '$lib/shell'
+import { viewsOf } from '../../hkx/ui/views'
+
+defineViews('behavior', viewsOf('behavior'))
+
+defineTools({
+  'behavior/reload-character': {
+    title: 'COMMON_CharacterReloader_Title',
+    category: 'EDITOR_ToolCategory_Game_Memory',
+    load: () => import('$lib/game-link/CharacterReloader.svelte'),
+  },
+})
+
+export default definePanels({
+  'behavior/files': {
+    title: 'HAVOK_Window_File_List',
+    dock: 'left',
+    size: 0.2,
+    closable: false,
+    load: () => import('../../hkx/ui/Files.svelte'),
+  },
+  'behavior/contents': {
+    title: 'HAVOK_Window_Contents',
+    dock: 'center',
+    closable: false,
+    load: () => import('../../hkx/ui/Contents.svelte'),
+  },
+})

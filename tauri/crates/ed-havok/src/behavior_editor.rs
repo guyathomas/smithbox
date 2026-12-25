@@ -4,13 +4,14 @@
 use std::sync::Arc;
 
 use sb_contract::{
-    Availability, Descriptor, Editor, HistoryId, Project, ProjectType, Registry, Result, SaveReport, SaveScope,
+    Availability, Descriptor, DocId, Editor, HistoryId, Project, ProjectType, Registry, Result, SaveReport, SaveScope,
     TaskContext, UnsavedFile,
 };
 use sb_project::project_model::{uses_bhv_behaviors, ProjectModel};
 
 use crate::bank::{HavokEditor, BEHAVIOR};
 use crate::bhv_backend::BhvEditor;
+use crate::editor_ui::HavokViews;
 
 struct BehaviorEditor;
 
@@ -40,7 +41,8 @@ impl Editor for BehaviorEditor {
     }
 
     fn load(&self, cx: &TaskContext) -> Result<()> {
-        cx.read(|project| Ok(editor_of(project)))?.load(cx)
+        cx.read(|project| Ok(editor_of(project)))?.load(cx)?;
+        cx.edit(|project| HavokViews::reset(project, BEHAVIOR))
     }
 
     fn unload(&self, project: &mut Project) {
@@ -61,6 +63,10 @@ impl Editor for BehaviorEditor {
 
     fn reveal(&self, project: &mut Project, view: u32, objects: &[u32]) {
         editor_of(project).reveal(project, view, objects);
+    }
+
+    fn show_step(&self, project: &mut Project, view: u32, docs: &[DocId]) {
+        editor_of(project).show_step(project, view, docs);
     }
 
     fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
