@@ -98,6 +98,7 @@ test.describe('Behavior Editor', () => {
     const contents = project.panel(page, 'contents')
     await expect(rows).toHaveCount(2)
     await project.row(page, 'files', 'c9997').click()
+    await project.panel(page, 'categories').getByText('All Objects', { exact: true }).click()
     await expect(contents.getByRole('treeitem', { name: /^hkRootLevelContainer/ })).toBeVisible()
     await project.picture(page, '1-shown')
     await project

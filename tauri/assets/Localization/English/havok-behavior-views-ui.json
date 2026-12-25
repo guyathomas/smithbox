@@ -1,0 +1,10 @@
+{
+  "Entries": [
+    { "Key": "HAVOK_BehaviorView_Tab_Objects", "Text": "All Objects" },
+    { "Key": "HAVOK_BehaviorCategory_Objects_TT", "Text": "Every object of the file as a tree, from its root, with those that the Outline leaves out." },
+    { "Key": "HAVOK_BehaviorView_Path", "Text": "Path to the selected object" },
+    { "Key": "HAVOK_BehaviorView_Show_Variable", "Text": "Show in Variables" },
+    { "Key": "HAVOK_BehaviorView_Use_TT", "Text": "Click to show the object in the Outline." },
+    { "Key": "HAVOK_BehaviorView_Use_Transition_TT", "Text": "Click to show the state the transition leads to in the Outline." }
+  ]
+}

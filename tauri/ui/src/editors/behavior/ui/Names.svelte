@@ -1,0 +1,121 @@
+<!-- The events of a behavior with where they lead, or its variables (`HavokEventView.cs`, `HavokVariableView.cs`). -->
+<script lang="ts">
+  import { untrack } from 'svelte'
+  import type { ListRow } from '$lib/api'
+  import { Button, EmptyState, IconButton, Select, t, tooltip, VanillaMark, VirtualList, type MenuItem } from '$lib/kit'
+  import { navigate } from '$lib/shell'
+  import type { BehaviorViewInfo } from '../../../bindings/ed-havok/behavior_ui'
+  import { item } from '../../hkx/ui/menus'
+  import { copyText, run, withSelected, type EventFilter, type Behavior } from './shared.svelte'
+  import Top from './Top.svelte'
+
+  let { behavior, info }: { behavior: Behavior; info: BehaviorViewInfo } = $props()
+  const { api, havok, of, options } = untrack(() => behavior)
+  // The other list has another component
+  const contents = untrack(() => info.contents)
+  const isEvents = contents === 'Events'
+  const title = $derived(t(`HAVOK_BehaviorView_Tab_${contents}`))
+  let list = $state<ReturnType<typeof VirtualList>>()
+
+  // Only offered when the file has duplicate names
+  const filters = $derived<EventFilter[]>([
+    'All',
+    'Used',
+    'Unused',
+    ...(info.hasDuplicateEvents ? (['Duplicates'] as const) : []),
+  ])
+  const filter = $derived(filters.includes(options.events) ? options.events : 'All')
+  const args = $derived({ ...of, contents, ...options.search, ...(isEvents ? { events: filter } : {}) })
+
+  const copy = () => withSelected({ api, of }, ({ names }) => copyText(names.join('\n')))
+  const menu = (row: ListRow | undefined): MenuItem[] =>
+    row?.cells.length ? [item('HAVOK_EventView_Copy_Name', copy, { tip: t('HAVOK_EventView_Copy_Name_TT') })] : []
+</script>
+
+{#snippet name({ cells, vanilla }: ListRow)}
+  {const [index, text, leads, isDouble] = $derived(cells)}
+  <span class="name"><VanillaMark status={vanilla}>{index}: {text}</VanillaMark></span>
+  {#if isDouble}
+    <span class="double" {@attach tooltip({ text: t('HAVOK_EventView_Duplicate_TT'), wide: true })}>
+      {t('HAVOK_EventView_Duplicate_Tag')}
+    </span>
+  {/if}
+  <span class="leads kit-cut">{leads}</span>
+{/snippet}
+
+<div class="panel">
+  <Top {behavior} {info} {title} onleave={() => list?.focus()}>
+    {#if isEvents}
+      <Select
+        value={filter}
+        options={filters.map((one) => ({
+          value: one,
+          label: t(`HAVOK_EventView_Filter_${one}`),
+          tip: t(`HAVOK_EventView_Filter_${one}_TT`),
+        }))}
+        label={t('HAVOK_Cog_Filter')}
+        tip={t('HAVOK_EventView_Filter_TT')}
+        onselect={(one) => (options.events = one as EventFilter)}
+      />
+    {/if}
+    <IconButton
+      icon="Clipboard"
+      label={t('HAVOK_EventView_Copy_Name')}
+      tip={t('HAVOK_EventView_Copy_Name_TT')}
+      disabled={info.active === null}
+      onclick={copy}
+    />
+  </Top>
+  {#if isEvents && !info.events}
+    <div class="none">
+      <p>{t('HAVOK_EventView_No_Events')}</p>
+      {#if info.shared}
+        {const { name, link } = $derived(info.shared)}
+        <Button tip={t('HAVOK_EventView_Open_Shared_TT')} onclick={() => run(navigate(link, api.id))}>
+          {t('HAVOK_EventView_Open_Shared', name)}
+        </Button>
+      {/if}
+    </div>
+  {:else}
+    <VirtualList
+      bind:this={list}
+      source="behavior/names"
+      {args}
+      label={title}
+      row={name}
+      multiple={isEvents}
+      {...info.active === null ? {} : { active: info.active }}
+      outdated={havok.outdated}
+      {menu}
+    >
+      {#snippet empty()}<EmptyState title={t('HAVOK_UI_No_Match')} />{/snippet}
+    </VirtualList>
+  {/if}
+</div>
+
+<style>
+  .panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .name {
+    white-space: nowrap;
+  }
+
+  .leads {
+    min-width: 0;
+    color: var(--kit-muted);
+  }
+
+  .double {
+    color: var(--ImGui_Warning_Text_Color);
+    white-space: nowrap;
+  }
+
+  .none {
+    padding: 0 0.6rem;
+  }
+</style>

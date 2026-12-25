@@ -12,6 +12,12 @@ defineTools({
 })
 
 export default definePanels({
+  'behavior/categories': {
+    title: 'HAVOK_Window_Behavior_Categories',
+    dock: 'left',
+    size: 0.12,
+    load: () => import('./Categories.svelte'),
+  },
   'behavior/files': {
     title: 'HAVOK_Window_File_List',
     dock: 'left',
@@ -23,7 +29,7 @@ export default definePanels({
     title: 'HAVOK_Window_Contents',
     dock: 'center',
     closable: false,
-    load: () => import('../../hkx/ui/Contents.svelte'),
+    load: () => import('./Contents.svelte'),
   },
   'behavior/properties': {
     title: 'HAVOK_Window_Properties',

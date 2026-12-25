@@ -8,6 +8,7 @@ use super::behavior::unread_animations;
 use super::OBJECTS;
 use crate::bank::{load_original, set_object_name, HavokBank};
 use crate::behavior_core::Animations;
+use crate::behavior_ui::{self, Chosen};
 use crate::doc_model::{class_of, HavokDocs};
 use crate::editor_ui::{emit, selected_object, HavokEditorId, HavokViews, OfHavokView, Search};
 
@@ -23,9 +24,10 @@ pub(super) fn register(r: &mut Registry) {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct HavokPropertiesInfo {
-    /// What is edited: the object that is selected, or the whole file. Null without a file.
+    /// What is edited: the object that is selected, or the whole file. Null without a file, and when nothing is selected in
+    /// a behavior.
     pub target: Option<Target>,
-    /// The class of the object.
+    /// The class of the object. Null for an event or a variable.
     pub class: Option<String>,
     /// The name of the binder and that of the file in it.
     pub binder: Option<String>,
@@ -52,12 +54,19 @@ fn info(project: &Project, view: HistoryId) -> Result<HavokPropertiesInfo> {
     info.binder = Some(binder.name.clone());
     info.file = Some(crate::bank::file_name(&entry.name).to_owned());
     info.path = Some(entry.name.to_string());
-    let Some((doc, id, place)) = selected_object(project, view)? else { return Ok(info) };
+    let (doc, place, target) = match behavior_ui::target(project, view)? {
+        Chosen::Elsewhere => {
+            let Some((doc, id, place)) = selected_object(project, view)? else { return Ok(info) };
+            (doc, Some(place), Some(Target { source: OBJECTS.to_owned(), objects: vec![id], view: Some(view.view) }))
+        }
+        Chosen::Nothing(doc) => (doc, None, None),
+        Chosen::Entry(doc, place, target) => (doc, Some(place), Some(target)),
+    };
     info.docs = vec![doc];
     info.is_unsaved = project.documents().is_unsaved(doc);
-    info.target = Some(Target { source: OBJECTS.to_owned(), objects: vec![id], view: Some(view.view) });
+    info.target = target;
     let document = project.parts.get::<HavokDocs>()?.get(doc)?.document();
-    info.class = place.record(document).map(|record| class_of(record.ty()).name.to_string());
+    info.class = place.and_then(|place| place.record(document)).map(|record| class_of(record.ty()).name.to_string());
     let needs_reading = binder.original(entry.uid).is_none() || unread_animations(project, view).is_some();
     info.unread = needs_reading.then_some(entry.uid);
     Ok(info)

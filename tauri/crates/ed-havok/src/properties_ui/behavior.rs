@@ -10,7 +10,7 @@ use serde_json::json;
 
 use super::find;
 use super::rows::number;
-use crate::bank::{file_name, stem};
+use crate::bank::{file_name, stem, BEHAVIOR};
 use crate::behavior_core::{
     format_animation_name, parse_animation_name, Animations, Behavior, CharacterAnimations, Symbols,
 };
@@ -53,6 +53,17 @@ impl<'a> Links<'a> {
 
     fn behavior(&self) -> Behavior<'_> {
         Behavior::new(self.doc.document(), &self.symbols)
+    }
+
+    /// Shows an event or a variable in its list, when the Behavior Editor has the file.
+    fn link(&self, role: IndexRole, index: i32) -> Option<String> {
+        let kind = match role {
+            IndexRole::Event => "event",
+            IndexRole::Variable => "variable",
+            _ => return None,
+        };
+        let view = self.project.parts.get::<HavokViews>().ok()?.active(BEHAVIOR).ok()?;
+        (HavokViews::doc(self.project, view) == Some(self.doc.id)).then(|| format!("{BEHAVIOR}/{kind}/{index}"))
     }
 
     /// Adds what belongs to a value of a field of an object: `index` is that of an element.
@@ -113,6 +124,8 @@ impl<'a> Links<'a> {
             "text": text,
             "tip": self.words.format(tip, &[&role_name, &index]),
             "tone": if is_none { "none" } else if name.is_none() { "missing" } else { "name" },
+            // Shows the event or variable in its list
+            "link": name.and_then(|_| self.link(role, index)),
             // For `props/options`. Null when there is nothing to pick from
             "options": source.map(|source| format!("{role:?}/{source}")),
         });
@@ -134,7 +147,14 @@ impl<'a> Links<'a> {
         let path = behavior.text(&binding, "memberPath");
         let bit = behavior.int(&binding, "bitIndex");
         let tip = Some(self.words.format("HAVOK_Properties_Binding_TT", &[&path, &variable, &bit]));
+        let link = self.link(role, variable);
         row.decorations.push(match name {
+            Some(name) if link.is_some() => Decoration::Reference {
+                text: format!("{label} {role_name}: {name}"),
+                tip,
+                command: link,
+                new_view: None,
+            },
             Some(name) => Decoration::Hint { text: format!("{label} {role_name}: {name}"), tip },
             None => {
                 let missing = self.words.format("HAVOK_BehaviorIndex_Missing", &[&role_name, &variable]);
@@ -243,7 +263,7 @@ impl<'a> Links<'a> {
 }
 
 /// What an index can be: `Event/12`, where 12 is the object with the names, or the state machine with the states.
-pub(super) fn options(project: &Project, name: &str) -> Result<Vec<Choice>> {
+pub(crate) fn options(project: &Project, name: &str) -> Result<Vec<Choice>> {
     let wrong = || AppError::not_found(format!("There are no options \"{name}\""));
     let (role, id) = name.split_once('/').ok_or_else(wrong)?;
     let role = ROLES.into_iter().find(|known| format!("{known:?}") == role).ok_or_else(wrong)?;

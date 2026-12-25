@@ -15,6 +15,7 @@ use super::text;
 use super::views::{emit, HavokEditorId, HavokViews};
 use crate::bank::{file_name, open_binder, open_file, Category, HavokBank, Shown, BEHAVIOR};
 use crate::behavior_core::lock;
+use crate::behavior_ui::{self, BehaviorContents};
 use crate::doc_model::HavokDocs;
 
 pub(super) fn register(r: &mut Registry) {
@@ -154,10 +155,13 @@ fn find(project: &Project, wanted: &ShowHavok, path: &VfsPath, link: &HavokLinkT
 }
 
 /// Follows a link, which is what comes after the editor's id, in the active view: `select/<category>/<binder>/<file>`, and
-/// `select/<binder>/<file>` in the Behavior Editor.
+/// `select/<binder>/<file>` in the Behavior Editor. That one also has `event/<index>` and `variable/<index>` for the file that is
+/// shown.
 pub(crate) fn navigate(project: &mut Project, editor: &'static str, command: &[&str]) -> Result<()> {
     let unknown = || AppError::unsupported(format!("There is no \"{editor}/{}\"", command.join("/")));
     let (category, binder, file) = match command {
+        ["event", index] if editor == BEHAVIOR => return show_name(project, BehaviorContents::Events, index),
+        ["variable", index] if editor == BEHAVIOR => return show_name(project, BehaviorContents::Variables, index),
         ["select", binder, file, ..] if editor == BEHAVIOR => (Category::Behavior, *binder, *file),
         ["select", category, binder, file, ..] if editor != BEHAVIOR => (category.parse()?, *binder, *file),
         _ => return Err(unknown()),
@@ -184,6 +188,12 @@ pub(crate) fn navigate(project: &mut Project, editor: &'static str, command: &[&
         file: Some(HavokLinkTo::Name { name: file.to_owned() }),
     };
     ask(project, view, asked)
+}
+
+fn show_name(project: &mut Project, contents: BehaviorContents, index: &str) -> Result<()> {
+    let index = index.parse().map_err(|_| AppError::invalid(format!("\"{index}\" is no index")))?;
+    let view = project.parts.get::<HavokViews>()?.active(BEHAVIOR)?;
+    behavior_ui::show_name(project, view.view, contents, index)
 }
 
 fn binder_named(project: &Project, category: Category, name: &str) -> Result<FileEntry> {
@@ -217,7 +227,9 @@ pub(crate) fn reveal(project: &mut Project, view: HistoryId, objects: &[u32]) {
     };
     if let Some((doc, object)) = found(project) {
         show_doc(project, view, doc);
-        outline::select_object(project, view, object);
+        if !behavior_ui::reveal(project, view, object) {
+            outline::select_object(project, view, object);
+        }
     }
 }
 

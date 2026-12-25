@@ -29,6 +29,7 @@ test.describe('Havok properties', () => {
 
     await expect(panel.getByText('No source file is selected.')).toBeVisible()
     await project.row(page, 'files', 'c9997').click()
+    await project.panel(page, 'categories').getByText('All Objects', { exact: true }).click()
     await expect(row('m_namedVariants')).toBeVisible()
 
     // A clip: its numbers, and what the project doesn't have

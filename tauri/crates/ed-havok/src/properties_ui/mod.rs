@@ -21,6 +21,7 @@ use sb_contract::{
     Action, AppError, DocId, Project, PropertyEdit, PropertyProvider, PropertyRow, Registry, Result, Target,
 };
 
+pub(crate) use behavior::options as object_options;
 pub use info::{HavokPropertiesInfo, NameHavokObject, SearchHavokProperties};
 pub(crate) use parts::PartIds;
 
@@ -44,7 +45,7 @@ impl PropertyProvider for ObjectProperties {
 
     fn action(&self, project: &Project, target: &Target, edit: &PropertyEdit) -> Result<Option<Box<dyn Action>>> {
         let (doc, place) = object_of(project, target)?;
-        Ok(edits::action(project, doc, &place, edit)?.map(|action| Box::new(action) as Box<dyn Action>))
+        object_action(project, doc, &place, edit)
     }
 
     fn docs(&self, project: &Project, target: &Target) -> Result<Vec<DocId>> {
@@ -54,6 +55,27 @@ impl PropertyProvider for ObjectProperties {
     fn options(&self, project: &Project, name: &str) -> Result<Vec<Choice>> {
         behavior::options(project, name)
     }
+}
+
+/// The rows of an object that another provider shows below its own.
+pub(crate) fn object_rows(
+    project: &Project,
+    doc: &HavokDoc,
+    place: &Place,
+    view: Option<u32>,
+    open: &[String],
+) -> Result<Vec<PropertyRow>> {
+    rows::rows(project, doc, place, view, open)
+}
+
+/// The step for an edit of one of [`object_rows`].
+pub(crate) fn object_action(
+    project: &Project,
+    doc: &HavokDoc,
+    place: &Place,
+    edit: &PropertyEdit,
+) -> Result<Option<Box<dyn Action>>> {
+    Ok(edits::action(project, doc, place, edit)?.map(|action| Box::new(action) as Box<dyn Action>))
 }
 
 /// The object or stored record with an id.

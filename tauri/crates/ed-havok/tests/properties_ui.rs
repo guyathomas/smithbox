@@ -27,6 +27,8 @@ impl Page {
         let world = World::of(ProjectType::ER, &elden_ring());
         world.navigate("behavior", &["select", "c2010", "c9997.hkx"]).unwrap();
         world.follow("behavior").unwrap();
+        // All objects of the file in one tree
+        world.call::<()>("behavior/contents", json!({ "view": 0, "contents": "Objects" })).unwrap();
         Self::of(world, "behavior")
     }
 

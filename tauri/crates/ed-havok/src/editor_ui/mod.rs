@@ -9,7 +9,7 @@ mod binders;
 mod changes;
 mod files;
 mod names;
-mod outline;
+pub(crate) mod outline;
 pub(crate) mod rows;
 mod show;
 mod views;
@@ -23,8 +23,8 @@ use serde::Deserialize;
 use serde_json::Value as Json;
 
 pub use changes::{ChangeHavokFiles, HavokFileEdit};
-pub(crate) use outline::selected_object;
 pub use outline::Outlined;
+pub(crate) use outline::{above, row_now, selected_object, Node};
 pub(crate) use show::{navigate, reveal, show_step};
 pub use show::{HavokLinkTo, ShowHavok};
 pub(crate) use views::emit;
@@ -50,20 +50,20 @@ pub(crate) struct Search {
 }
 
 impl Search {
-    fn filter(&self) -> Filter {
+    pub fn filter(&self) -> Filter {
         Filter::parse(&self.text, self.exact)
     }
 }
 
-fn args<T: DeserializeOwned>(args: &Json) -> Result<T> {
+pub(crate) fn args<T: DeserializeOwned>(args: &Json) -> Result<T> {
     T::deserialize(args).map_err(|error| AppError::invalid(format!("Wrong arguments of a list: {error}")))
 }
 
-fn flag(is_it: bool) -> String {
+pub(crate) fn flag(is_it: bool) -> String {
     if is_it { "1" } else { "" }.to_owned()
 }
 
-fn text(project: &Project, key: &str, arguments: &[&str]) -> String {
+pub(crate) fn text(project: &Project, key: &str, arguments: &[&str]) -> String {
     let arguments: Vec<_> = arguments.iter().map(|argument| argument as &dyn Argument).collect();
     project.shared.get::<Localization>().format(key, &arguments)
 }
