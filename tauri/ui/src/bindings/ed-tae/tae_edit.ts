@@ -312,7 +312,7 @@ export type SetTimeAct = { view: number, timeAct: number, field: TimeActField, t
 
 export type ShowFound = { view: number, finder: Finder, 
 /**
- * The id of the row in `tae/found`.
+ * The id of the row in `tae/found` or `tae/mass-edit/plan`.
  */
 found: number, };
 

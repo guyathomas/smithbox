@@ -81,7 +81,7 @@ Rows of `tae/found` are given by an id that no later find uses again, not by the
 - The lists, and new, copied, imported and exported time acts and animations: [script-tae-ui-lists](script-tae-ui-lists.md).
 - **[script-tae-ui-timeline](script-tae-ui-timeline.md):** the lists of events, new and pasted events, dragging and event properties. The types of the timeline are in
   `sb_contract::timeline`. A drag is one step; its rules are in the comments there. `EditEvents::times` takes seconds, the timeline gives frames.
-- **script-tae-massedit-ui:** all commands are there; it is only the window.
+- The window of Mass Edit: [script-tae-massedit-ui](script-tae-massedit-ui.md).
 - **core-mcp-tools-scripts:** the commands and actions above are what its tools for time acts call.
 
 ## For the maintainer to check

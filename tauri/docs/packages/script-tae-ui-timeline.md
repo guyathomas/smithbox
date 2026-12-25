@@ -43,7 +43,7 @@ the time act, the animation and the events that a view has selected. C#: `GUI/Ti
 - The clock of the page only moves the playhead. The clip, its length, Auto Play, blending, the sounds and what the events do to the playback, with
   the texts "No animation clip" and "Event Speed", come with script-tae-playback. `usePlayer` is what it replaces.
 - The rows of a judge ID for c0000 are those of the weapon that the viewport shows. Until there is one, they are those without a weapon.
-- "Send to Mass Edit" and the like: script-tae-massedit-ui.
+- Mass Edit: [script-tae-massedit-ui](script-tae-massedit-ui.md).
 
 ## Tests
 

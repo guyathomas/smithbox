@@ -4,8 +4,10 @@
   import { Button, Checkbox, ErrorPanel, finishEdits, Progress, Section, Select, t, TextField, tooltip } from '$lib/kit'
   import type { Comparison, FindScope } from '../../../bindings/ed-tae/tae_edit'
   import { run, useTimeActs } from '../ui/shared.svelte'
+  import { openTool } from '$lib/shell'
   import Found from './Found.svelte'
-  import type { SearchForm } from './state.svelte'
+  import { startFind } from './mass-edit/find'
+  import { formsOf, type SearchForm } from './state.svelte'
   import { comparisonOptions, comparisonTip } from './texts'
 
   let { form }: { form: SearchForm } = $props()
@@ -16,6 +18,8 @@
   const { mode, job } = $derived(form)
   const hasNoSource = $derived(mode === 'Local' && !!panel && panel.source === null)
 
+  /** How many the filter leaves. */
+  let shown = $state<number>()
   let cleared = $state(0)
   const answer = resource(
     () => {
@@ -34,18 +38,25 @@
   )
   const found = $derived(answer.value)
 
-  let asked = ''
+  /** Its results can be changed all at once, by finding them again in Mass Edit. */
+  function send() {
+    if (!form.asked) return
+    const { massEdit } = formsOf(api.id, view.view)
+    massEdit.load(form.asked)
+    openTool('tae/mass-edit')
+    void startFind(api, view.view, massEdit)
+  }
+
   function start() {
     // With the mouse the last field may not have been left yet
     finishEdits()
     if (!form.hasQuery || hasNoSource) return
     const scope: FindScope = mode === 'Global' ? 'AllSources' : form.scope
-    const args = { view: view.view, scope, query: form.query }
+    const asked = { scope, query: form.query }
     // Leaving a field starts it as well, just before the button does
-    const now = JSON.stringify(args)
-    if (job.running && asked === now) return
-    asked = now
-    void job.run((options) => api.startTask('tae/search', args, options))
+    if (job.running && JSON.stringify(form.asked) === JSON.stringify(asked)) return
+    form.asked = asked
+    void job.run((options) => api.startTask('tae/search', { view: view.view, ...asked }, options))
   }
 
   async function clear() {
@@ -159,8 +170,18 @@
       <Section title={header} tip={t('TAE_SearchTool_Results_Header_TT')} fill={found.count > 0}>
         <p role="status">
           {t(found.isTruncated ? 'TAE_SearchTool_Results_Truncated' : 'TAE_SearchTool_Results', found.count)}
+          {#if shown !== undefined && shown !== found.count}{t('TAE_SearchTool_Results_Filtered', shown)}{/if}
         </p>
-        {#if found.count}<Found finder={mode} label={header} bind:filter={form.filter} />{/if}
+        {#if found.count}
+          {#if form.asked}
+            <div>
+              <Button onclick={send} tip={t('TAE_SearchTool_Send_To_Mass_Edit_TT')}>
+                {t('TAE_SearchTool_Send_To_Mass_Edit')}
+              </Button>
+            </div>
+          {/if}
+          <Found finder={mode} label={header} bind:filter={form.filter} bind:count={shown} />
+        {/if}
       </Section>
     {/if}
   {/if}

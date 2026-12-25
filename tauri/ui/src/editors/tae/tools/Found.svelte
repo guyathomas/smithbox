@@ -1,4 +1,4 @@
-<!-- What a search has found. A click goes there, which opens the source. -->
+<!-- What a search or a mass edit has found, or what the latter will do. A click goes there, which opens the source. -->
 <script lang="ts">
   import { useProject, type Event, type ListRow } from '$lib/api'
   import { SearchField, t, tooltip, VirtualList, type Outdated } from '$lib/kit'
@@ -7,20 +7,24 @@
   import { run } from '../ui/shared.svelte'
 
   interface Props {
+    source?: 'tae/found' | 'tae/mass-edit/plan'
     finder: Finder
     label: string
     filter: { text: string; exact: boolean }
+    /** How many the filter leaves. */
+    count?: number
   }
 
-  let { finder, label, filter = $bindable() }: Props = $props()
+  let { source = 'tae/found', finder, label, filter = $bindable(), count = $bindable() }: Props = $props()
 
   const api = useProject()
   const view = useView()
 
+  const tasks = ['tae/search', 'tae/mass-edit/find', 'tae/mass-edit/plan']
   function outdated(event: Event): Outdated | undefined {
     if (event.kind === 'locale-changed') return 'list'
     // They are listed as they are found
-    if (event.kind === 'task') return event.project === api.id && event.command === 'tae/search' ? 'list' : undefined
+    if (event.kind === 'task') return event.project === api.id && tasks.includes(event.command) ? 'list' : undefined
     const isShown = event.kind === 'view-changed' && event.project === api.id && event.editor === 'tae'
     return isShown && event.view === view.view && event.change !== 'Closed' ? 'rows' : undefined
   }
@@ -43,13 +47,14 @@
 />
 <div class="list">
   <VirtualList
-    source="tae/found"
+    {source}
     args={{ view: view.view, finder, filter: filter.text, exact: filter.exact }}
     {label}
     row={line}
     selectable={false}
     onactivate={show}
     {outdated}
+    bind:count
   />
 </div>
 

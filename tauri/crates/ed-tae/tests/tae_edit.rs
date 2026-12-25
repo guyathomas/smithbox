@@ -1747,7 +1747,12 @@ fn the_page_can_do_all_of_it() {
     page.task("tae/mass-edit/plan", view(json!({ "edit": edit })));
     let planned = page.call("tae/found/state", view(mass_edit.clone()))["plan"].clone();
     assert_eq!((number(&planned["count"]), number(&planned["skipped"])), (events.len(), 0));
-    assert_eq!(page.rows("tae/mass-edit/plan", view(json!({}))).len(), number(&planned["lines"]));
+    let lines = page.rows("tae/mass-edit/plan", view(json!({})));
+    assert_eq!(lines.len(), number(&planned["lines"]));
+    // A line leads to what it changes
+    page.call("tae/view/select-events", view(json!({ "events": [], "mode": "Replace" })));
+    page.task("tae/found/show", view(json!({ "finder": "MassEdit", "found": lines[0].0 })));
+    assert_eq!(page.state()["events"].as_array().unwrap().len(), 1);
     let applied = page.task("tae/mass-edit/apply", view(json!({})));
     assert_eq!((&applied["action"], &applied["count"]), (&json!("Edited"), &json!(events.len())));
     assert_eq!(page.rows("tae/mass-edit/plan", view(json!({}))), [], "it is done");

@@ -16,6 +16,11 @@ export default defineTools({
     category: 'EDITOR_ToolCategory_Search',
     load: () => import('./SearchTool.svelte'),
   },
+  'tae/mass-edit': {
+    title: 'TAE_MassEditTool_Header',
+    category: 'EDITOR_ToolCategory_Search',
+    load: () => import('./mass-edit/MassEdit.svelte'),
+  },
   'tae/reload-character': {
     title: 'COMMON_CharacterReloader_Title',
     category: 'EDITOR_ToolCategory_Game_Memory',

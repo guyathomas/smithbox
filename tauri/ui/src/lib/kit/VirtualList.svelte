@@ -54,6 +54,8 @@
     ondrop?: (data: unknown, row: ListRow | undefined, where: DropWhere) => void
     /** Rows have levels. Use Tree. */
     tree?: boolean
+    /** How many rows it has, for a text beside it. Undefined until it is known. */
+    count?: number
   }
 
   let {
@@ -75,6 +77,7 @@
     over,
     ondrop,
     tree = false,
+    count = $bindable(),
   }: Props = $props()
 
   const list = listOf({
@@ -90,6 +93,7 @@
       following = mine
     },
   })
+  $effect(() => void (count = list.ready ? list.count : undefined))
   onDestroy(() => {
     round++
     list.end()

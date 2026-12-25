@@ -24,6 +24,10 @@
     text?: string
     label?: string
     filter?: boolean
+    /** What the text in the filter is a value for itself. It is offered over the options that match. */
+    typed?: (query: string) => Choice
+    /** Said under the options. */
+    note?: string
     placeholder?: string
     error?: string
     disabled?: boolean | string
@@ -40,6 +44,8 @@
     text,
     label,
     filter = true,
+    typed: own,
+    note,
     placeholder = '',
     error,
     disabled = false,
@@ -67,7 +73,7 @@
 
   const about = $derived(JSON.stringify(target))
   const all = $derived(Array.isArray(options) ? options : loading ? [] : (fetched?.options ?? []))
-  const found = $derived.by(() => {
+  const matching = $derived.by(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean)
     if (!words.length) return all
     return all.filter((option) => {
@@ -75,6 +81,7 @@
       return words.every((word) => text.includes(word))
     })
   })
+  const found = $derived(own && query.trim() ? [own(query.trim()), ...matching] : matching)
   const known = $derived(Array.isArray(options) ? options : fetched && fetched.about === about ? fetched.options : [])
   const chosen = $derived(known.find((option) => option.value === value))
   /** The last pick, and the text from before it: until there is a new one, that belongs to another value. */
@@ -265,7 +272,8 @@
         value={query}
         oninput={(event) => {
           query = event.currentTarget.value
-          at = 0
+          // Enter takes an option before the text itself
+          at = found.length > matching.length && matching.length ? 1 : 0
           rows?.scrollToTop()
         }}
       />
@@ -277,6 +285,7 @@
     {:else}
       <div class="nothing">{!loading ? t('KIT_No_Matches') : t('KIT_Loading')}</div>
     {/if}
+    {#if note}<div class="nothing">{note}</div>{/if}
   </div>
 </Popup>
 

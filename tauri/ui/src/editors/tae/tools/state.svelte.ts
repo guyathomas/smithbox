@@ -1,6 +1,7 @@
 import { onEvent, type ProjectId } from '$lib/api'
 import { Job } from '$lib/shell'
-import type { Comparison, SearchQuery } from '../../../bindings/ed-tae/tae_edit'
+import type { Comparison, FindScope, SearchQuery } from '../../../bindings/ed-tae/tae_edit'
+import { MassEditForm } from './mass-edit/state.svelte'
 
 type Mode = 'Local' | 'Global'
 
@@ -16,6 +17,8 @@ export class SearchForm {
   value2 = $state('')
   exact = $state(false)
   filter = $state.raw({ text: '', exact: false })
+  /** What the results are of. */
+  asked = $state.raw<{ scope: FindScope; query: SearchQuery }>()
   readonly job = new Job()
 
   constructor(mode: Mode) {
@@ -42,6 +45,7 @@ export class SearchForm {
 class Forms {
   mode = $state<Mode>('Local')
   readonly searches = { Local: new SearchForm('Local'), Global: new SearchForm('Global') }
+  readonly massEdit = new MassEditForm()
 }
 
 const all = new Map<string, Forms>()

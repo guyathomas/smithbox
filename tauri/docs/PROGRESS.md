@@ -61,7 +61,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67, map-actions #77, map-placement-rules #96, map-check-search #97, map-havok-banks #98, map-ds2-generators #99, havok-break-data #100 | | [maps](handover/map-editor.md) |
 | Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35, maptools-recast and maptools-nav-model #56 | maptools-nav-rules, -nvm, -ngp and -generate | [navigation](handover/navigation-mesh.md) |
 | Event scripts, talk scripts | script-emevd-core #64, script-emevd-ui #111, script-emevd-code-tools #112, script-esd-dlse-edd #40, script-esd-core #62, script-esd-ui #113, script-esd-code #113 | | [event scripts](handover/event-scripts.md), [page](packages/script-emevd-ui.md), [tools](packages/script-emevd-code-tools.md), [talk scripts](handover/talk-scripts.md), [page](packages/script-esd-ui.md), [code](packages/script-esd-code.md) |
-| Time acts | script-tae-data #36, script-tae-edit #68, script-tae-ui-lists and script-tae-ui-timeline #114 | | [packages/script-tae-edit.md](packages/script-tae-edit.md), [lists](packages/script-tae-ui-lists.md), [events](packages/script-tae-ui-timeline.md) |
+| Time acts | script-tae-data #36, script-tae-edit #68, script-tae-ui-lists, script-tae-ui-timeline and script-tae-massedit-ui #114 | | [packages/script-tae-edit.md](packages/script-tae-edit.md), [lists](packages/script-tae-ui-lists.md), [events](packages/script-tae-ui-timeline.md), [Mass Edit](packages/script-tae-massedit-ui.md) |
 | Cutscenes | script-cutscene-core #106 | | [packages/script-cutscene-core.md](packages/script-cutscene-core.md) |
 | GPARAM | script-gparam-core #57, script-gparam-ui #107, script-gparam-search-massedit #108, script-gparam-transfer #109 | | [GPARAM](handover/gparam.md) |
 | Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72 | | [Lua](handover/lua.md) |
@@ -137,6 +137,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W40 | The Code window of the ESD Editor with an installed game: large scripts, an edit applied, saved, opened in the C# program and run. Steps in [script-esd-code](packages/script-esd-code.md) | ESD Editor |
 | W41 | The lists of the Time Act Editor with an installed game: finding all sources, a duplicated time act with its animation files, imports and exports, and the question before a save. Steps in [script-tae-ui-lists](packages/script-tae-ui-lists.md) | Time Act Editor |
 | W42 | The events of an animation: the same rows, colours and values as in the C# program, dragging, editing, and links to params and effects. Steps in [script-tae-ui-timeline](packages/script-tae-ui-timeline.md) | Time Act Editor |
+| W43 | Mass Edit of time acts over all sources of an installed game: how long finding and planning take, and one undo for all of it. Steps in [script-tae-massedit-ui](packages/script-tae-massedit-ui.md) | Time Act Editor |
 
 ### With real game files, for each game you have
 
