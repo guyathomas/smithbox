@@ -8,6 +8,7 @@ license.workspace = true
 
 [dependencies]
 sb-contract.workspace = true
+sb-core.workspace = true
 sb-settings.workspace = true
 sb-project.workspace = true
 sb-facegen.workspace = true
@@ -25,5 +26,4 @@ ts-rs.workspace = true
 
 [dev-dependencies]
 sb-containers.workspace = true
-sb-core.workspace = true
 flate2.workspace = true

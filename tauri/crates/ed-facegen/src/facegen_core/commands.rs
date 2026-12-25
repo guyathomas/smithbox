@@ -402,7 +402,7 @@ impl FaceParam {
 }
 
 impl FaceRow {
-    fn of(doc: &ParamDoc, index: usize) -> Self {
+    pub(crate) fn of(doc: &ParamDoc, index: usize) -> Self {
         let row = FieldRow::new(doc.param(), index).expect("the index is of a row");
         Self { doc: doc.id, param: doc.name.clone(), row: doc.row_uid(index), id: row.id(), label: row_label(row) }
     }
@@ -441,12 +441,12 @@ fn groups(project: &Project, params: &FaceParams, doc: &ParamDoc) -> Vec<FieldGr
     params.groups(doc, &language(project), &words)
 }
 
-fn row_of(doc: &ParamDoc, index: usize) -> FieldRow<'_> {
+pub(crate) fn row_of(doc: &ParamDoc, index: usize) -> FieldRow<'_> {
     FieldRow::new(doc.param(), index).expect("the index is of a row")
 }
 
 /// The params that say who has a face, and in which the faces are.
-fn docs_of_users(params: &FaceParams) -> Vec<DocId> {
+pub(crate) fn docs_of_users(params: &FaceParams) -> Vec<DocId> {
     params.docs().chain(params.sources()).map(|doc| doc.id).collect()
 }
 
@@ -475,10 +475,19 @@ fn layout(project: &Project, args: OfFaceParam) -> Result<FaceLayout> {
     let params = FaceParams::of(project)?;
     let doc = params.docs().find(|doc| doc.id == args.doc);
     let doc = doc.ok_or_else(|| AppError::not_found("The param has no faces, or isn't there any more"))?;
+    Ok(FaceLayout {
+        groups: group_infos(project, &params, doc),
+        version: project.version(),
+        docs: std::iter::once(doc.id).chain(Captions::doc(&params)).collect(),
+    })
+}
+
+/// The groups of a param with what the fields are called.
+pub(crate) fn group_infos(project: &Project, params: &FaceParams, doc: &ParamDoc) -> Vec<FaceGroup> {
     let labels = Labels {
-        params: &params,
+        params,
         doc,
-        captions: Captions::of(&params),
+        captions: Captions::of(params),
         has_modes: stores_modes(doc.param()),
         words: &words(project),
         language: &language(project),
@@ -488,11 +497,7 @@ fn layout(project: &Project, args: OfFaceParam) -> Result<FaceLayout> {
         title: group.title,
         fields: group.fields.iter().map(|field| labels.info(field)).collect(),
     };
-    Ok(FaceLayout {
-        groups: groups(project, &params, doc).into_iter().map(group).collect(),
-        version: project.version(),
-        docs: std::iter::once(doc.id).chain(Captions::doc(&params)).collect(),
-    })
+    groups(project, params, doc).into_iter().map(group).collect()
 }
 
 struct Labels<'a> {
@@ -609,7 +614,7 @@ fn id_of(project: &Project, row: u32) -> Result<i32> {
     Ok(doc.param().rows()[index].id)
 }
 
-fn edit_name(project: &Project, kind: &SetKind, rows: &[(u32, Vec<(String, f64)>)]) -> Result<String> {
+pub(crate) fn edit_name(project: &Project, kind: &SetKind, rows: &[(u32, Vec<(String, f64)>)]) -> Result<String> {
     let words = words(project);
     let Some((row, values)) = rows.first() else { return Ok(String::new()) };
     let id = id_of(project, *row)?;
@@ -690,7 +695,7 @@ fn randomise_faces(project: &mut Project, args: &RandomiseFaces) -> Result<Optio
     set_fields(project, &rows, name)
 }
 
-/// Returns the new faces. Unlike in C# this is one step, which takes the copies away again.
+/// Returns the new faces, which are selected then. Unlike in C# this is one step, which takes the copies away again.
 fn make_variations(project: &mut Project, args: &MakeVariations) -> Result<Vec<u32>> {
     if !(1..=MOST_VARIATIONS).contains(&args.count) {
         return Err(AppError::invalid(format!("Between 1 and {MOST_VARIATIONS} variations can be made at once")));
@@ -707,7 +712,7 @@ fn make_variations(project: &mut Project, args: &MakeVariations) -> Result<Vec<u
     let rows = (0..args.count).map(copy).collect::<Result<_>>()?;
     let doc = doc.id;
     let added = add(project, doc, rows)?;
-    project.parts.get::<FaceView>()?.show(project, added.first().copied())?;
+    project.parts.get::<FaceView>()?.show_with(project, added.first().copied(), added.clone())?;
     Ok(added)
 }
 

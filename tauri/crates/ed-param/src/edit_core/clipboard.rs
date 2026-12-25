@@ -84,6 +84,17 @@ impl Clipboard {
 
     /// The paste into the param that a view shows (`ParamPasteMenu.cs`).
     pub fn paste(project: &Project, view: u32, place: &PastePlace) -> Result<InsertRows> {
+        let shown = project.parts.get::<ParamViews>()?.get(view)?;
+        Self::paste_into(project, shown.param(), shown.rows(), place)
+    }
+
+    /// The paste into a param that is shown, with these of its rows selected.
+    pub fn paste_into(
+        project: &Project,
+        param: Option<DocId>,
+        selected: &[u32],
+        place: &PastePlace,
+    ) -> Result<InsertRows> {
         let words = project.shared.get::<Localization>();
         let refused = |key: &str| AppError::refused(words.get(key));
         let empty = || refused("PARAM_PasteMenu_Clipboard_Empty");
@@ -91,9 +102,8 @@ impl Clipboard {
         let banks = project.parts.get::<ParamBanks>()?;
         let doc = clipboard.param.and_then(|doc| banks.doc(doc)).filter(|_| !clipboard.rows.is_empty());
         let doc = doc.ok_or_else(empty)?;
-        let shown = project.parts.get::<ParamViews>()?.get(view)?;
-        if shown.param() != Some(doc.id) {
-            let name = shown.param().and_then(|doc| banks.doc(doc)).map_or("-", |doc| &doc.name);
+        if param != Some(doc.id) {
+            let name = param.and_then(|doc| banks.doc(doc)).map_or("-", |doc| &doc.name);
             return Err(AppError::refused(words.format("PARAM_PasteMenu_Different_Param", &[&doc.name, &name])));
         }
         let mut rows = clipboard.rows.clone();
@@ -108,7 +118,7 @@ impl Clipboard {
                 Place::ById(IfTaken::Next(1))
             }
             PastePlace::AfterSelection => {
-                let last = shown.rows().iter().filter_map(|row| doc.index(*row)).max();
+                let last = selected.iter().filter_map(|row| doc.index(*row)).max();
                 let last = last.ok_or_else(|| refused("PARAM_PasteMenu_No_Selection_Exists"))?;
                 number_after(doc, last, &mut rows)
                     .ok_or_else(|| AppError::invalid(words.get("PARAM_PasteMenu_ID_Out_Of_Range")))?;

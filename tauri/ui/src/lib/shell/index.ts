@@ -9,6 +9,7 @@
  * ```
  */
 export {
+  defineHistory,
   defineMenus,
   defineOverlays,
   definePanels,

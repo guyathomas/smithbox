@@ -8,6 +8,7 @@ import { setTexts, startKit } from '$lib/kit'
 import type { KeybindId } from '../../../bindings/sb-settings/settings'
 import {
   asksAboutHeld,
+  defineHistory,
   defineMenus,
   defineOverlays,
   definePanels,
@@ -24,7 +25,7 @@ import {
 } from '..'
 import { clearLog, log } from '../log.svelte'
 import { texts } from '../demo/assets'
-import { overlays, panels, saveChecks, tools, views } from '../define'
+import { histories, overlays, panels, saveChecks, tools, views } from '../define'
 import Notice from './Notice.test.svelte'
 import { demoViews, defineDemo } from '../demo/panels'
 import { inOrder, moved, editors } from '../editors'
@@ -223,6 +224,19 @@ test('the views of an editor can share a history', async () => {
   expect(shell.dock!.context).toMatchObject({ view, history: { editor: 'param', view: 0 } })
   await undo()
   expect(program.mock.calls.findLast((call) => call.name === 'edit/undo')?.args).toEqual({ editor: 'param', view: 0 })
+})
+
+test('an editor can undo in the history of another one', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/rows@0')
+  defineHistory('param', { editor: 'map', view: 0 })
+  try {
+    expect(shell.dock!.context).toMatchObject({ editor: 'param', history: { editor: 'map', view: 0 } })
+    await undo()
+    expect(program.mock.calls.findLast((call) => call.name === 'edit/undo')?.args).toEqual({ editor: 'map', view: 0 })
+  } finally {
+    histories.delete('param')
+  }
 })
 
 test('a damaged layout gives the one it begins with', async () => {

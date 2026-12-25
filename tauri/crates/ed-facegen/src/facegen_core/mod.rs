@@ -22,13 +22,15 @@ use sb_contract::Registry;
 
 pub use captions::Captions;
 pub use check::{FaceCheck, Issue, IssueKind};
+pub(crate) use commands::{docs_of_users, edit_name, group_infos, row_of, FaceFieldInfo, FaceGroup, FaceRow, SetKind};
 pub use editor::FaceGenEditor;
+pub(crate) use edits::set_fields;
 pub use file::{new_path, with_extension, FaceFile, Library, LibraryFile, EXTENSION};
 pub use import::{is_facegen_field, ImportOptions, ImportPlan};
 pub use layout::{field_groups, FieldGroup, FieldKind, LayoutField};
 pub use params::{differs, row_label, FaceParams, FaceUser, FaceUsers, FACE_FIELD};
 pub use randomise::{randomise, RandomiseOptions};
-pub use view::{FaceView, ShownFace};
+pub use view::{CopiedGroup, FaceView, FieldSearch, ShownFace};
 
 pub fn register(r: &mut Registry) {
     r.editor(Arc::new(FaceGenEditor));

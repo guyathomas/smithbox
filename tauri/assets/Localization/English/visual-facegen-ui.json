@@ -1,0 +1,17 @@
+{
+  "Entries": [
+    { "Key": "FACEGEN_Assign_None_Ticked", "Text": "No character is ticked." },
+    { "Key": "FACEGEN_Characters", "Text": "Characters" },
+    { "Key": "FACEGEN_Characters_None_Found", "Text": "No character fits." },
+    { "Key": "FACEGEN_Check_Missing_Tip", "Text": "Character rows that point at a face that doesn't exist. The game shows them with no face or a default one. The button at the end of a line makes the face from the shown one." },
+    { "Key": "FACEGEN_Library_None_Found", "Text": "No saved face fits." },
+    { "Key": "FACEGEN_List_None_Found", "Text": "No face fits." },
+    { "Key": "FACEGEN_Properties_Options", "Text": "Options" },
+    { "Key": "FACEGEN_Randomise_Strength_Label", "Text": "Strength" },
+    { "Key": "FACEGEN_Randomise_Variations_Tip", "Text": "Create copies of the shown face at the next free IDs, each varied around the face's own values using the settings above. One undo step." },
+    { "Key": "FACEGEN_Shown_Param", "Text": "Param" },
+    { "Key": "FACEGEN_Slider_Game_Value", "Text": "Game value: {0} (byte {1})\nThe byte covers {2} to {3}. Of a value that is typed, the nearest byte is stored." },
+    { "Key": "FACEGEN_Slider_Not_A_Number", "Text": "\"{0}\" isn't a number." },
+    { "Key": "FACEGEN_Slider_Value", "Text": "{0}, value" }
+  ]
+}

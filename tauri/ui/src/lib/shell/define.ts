@@ -125,6 +125,7 @@ export const panels = new SvelteMap<string, Panel>()
 export const tools = new SvelteMap<string, Tool>()
 export const overlays = new SvelteMap<string, Overlay>()
 export const views = new SvelteMap<string, Views>()
+export const histories = new Map<string, HistoryId>()
 export const saveChecks = new Map<string, SaveCheck>()
 export const menus = new SvelteMap<symbol, Menus & { owner?: PanelScope }>()
 export const shortcuts = new Map<symbol, Shortcut & { owner?: PanelScope }>()
@@ -177,6 +178,11 @@ export function defineOverlays<const T extends Record<string, Overlay>>(add: T):
   check(Object.keys(add))
   for (const [id, overlay] of Object.entries(add)) overlays.set(id, overlay)
   return add
+}
+
+/** Undo and redo of this editor are for another history, as when it edits what belongs to another editor. */
+export function defineHistory(editor: string, history: HistoryId) {
+  histories.set(editor, history)
 }
 
 export function defineViews(editor: string, how: Views) {

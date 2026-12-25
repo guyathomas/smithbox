@@ -218,23 +218,28 @@ pub struct TextOfRows {
     pub text: RowText,
 }
 
-/// The selected rows as text, one in each line, in the order of the param.
+/// The selected rows as text.
 fn text(project: &Project, args: TextOfRows) -> Result<String> {
     let view = project.parts.get::<ParamViews>()?.get(args.view)?;
     let Some(doc) = shown(project, view)? else { return Ok(String::new()) };
-    let mut rows: Vec<_> = view.rows().iter().filter_map(|row| doc.index(*row)).collect();
+    Ok(rows_text(doc, view.rows(), args.text))
+}
+
+/// Rows as text, one in each line, in the order of the param.
+pub fn rows_text(doc: &ParamDoc, rows: &[u32], what: RowText) -> String {
+    let mut rows: Vec<_> = rows.iter().filter_map(|row| doc.index(*row)).collect();
     rows.sort_unstable();
     let mut text = String::new();
     for row in rows {
         let row = &doc.param().rows()[row];
         let name = row.name.as_deref().unwrap_or_default();
-        let _ = match args.text {
+        let _ = match what {
             RowText::Ids => writeln!(text, "{}", row.id),
             RowText::Names => writeln!(text, "{name}"),
             RowText::IdsAndNames => writeln!(text, "{};{name}", row.id),
         };
     }
-    Ok(text)
+    text
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]

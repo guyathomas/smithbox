@@ -202,6 +202,27 @@ pub fn fields_named(object: &Object, path: &str) -> Result<Vec<ParamField>> {
     Ok(same.copied().map(ParamField::Column).collect())
 }
 
+/// The rows of the grid for these fields of a row, without the other columns, for editors that show some of them their own way.
+/// Edits of them go to the provider of [`ROW`]. The names that the row has no field for are left out.
+pub fn rows_of_fields(project: &Project, row: u32, names: &[&str]) -> Result<Vec<PropertyRow>> {
+    let target = Target { source: ROW.to_owned(), objects: vec![row], view: None };
+    let shown = Shown::new(project, &target)?;
+    let object = shown.edited[0];
+    let settings = project.shared.get::<Settings>();
+    let words = project.shared.get::<Localization>();
+    let assets = project.parts.get::<ParamAssets>()?;
+    let fields = Fields::new(assets, &settings.param_editor, &words, object.def()?, object.columns());
+    let columns = vec![false; shown.columns.len()];
+    let values = |column: usize| shown.values(&ParamField::Column(fields.columns[column]));
+    let rows = Rows { fields: &fields, offsets: false, shown: &columns, values: &values };
+    let place = |name: &&str| fields.paths.iter().position(|path| path == name);
+    let mut found: Vec<_> = names.iter().filter_map(place).map(|column| rows.field(column)).collect();
+    for decorator in project.shared.decorators(ROW) {
+        decorator.decorate(project, &target, &mut found)?;
+    }
+    Ok(found)
+}
+
 /// Puts the values of the game's own rows into fields of these ones. What the game doesn't have stays.
 pub fn reset<'a>(
     banks: &ParamBanks,

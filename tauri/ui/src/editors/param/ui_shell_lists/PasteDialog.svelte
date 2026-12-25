@@ -2,16 +2,25 @@
 <script lang="ts">
   import { Button, Checkbox, Dialog, NumberField, t } from '$lib/kit'
   import type { ClipboardInfo, PastePlace } from '../../../bindings/ed-param/edit_core'
-  import type { RowsPanel } from '../../../bindings/ed-param/ui_shell_lists'
   import { settingsOf, wholeNumber } from './shared'
+
+  interface Shown {
+    param: number | null
+    paramName: string
+    /** A stay param that is shown instead. */
+    stay?: string | null
+    /** How many rows are selected. */
+    selected: number
+  }
 
   interface Props {
     open: boolean
     /** What was copied. Null when nothing was. */
     clipboard: ClipboardInfo | null
-    panel: RowsPanel | undefined
+    panel: Shown | undefined
     paste: (place: PastePlace, select: boolean) => Promise<unknown>
-    show: (param: number) => Promise<unknown>
+    /** Left out: the param that the rows are of can't be shown here. */
+    show?: (param: number) => Promise<unknown>
   }
 
   let { open = $bindable(), clipboard, panel, paste, show }: Props = $props()
@@ -77,7 +86,9 @@
       <p class="warning">
         {t('PARAM_PasteMenu_Different_Param', clipboard.name, panel?.stay ?? (panel?.paramName || '-'))}
       </p>
-      <Button onclick={() => show(clipboard.param)}>{t('PARAM_PasteMenu_Action_Go_To_Param', clipboard.name)}</Button>
+      {#if show}
+        <Button onclick={() => show(clipboard.param)}>{t('PARAM_PasteMenu_Action_Go_To_Param', clipboard.name)}</Button>
+      {/if}
     {:else}
       <div>
         <Checkbox checked={select} onchange={(on) => settings.set({ Param_PasteThenSelect: on })}>
