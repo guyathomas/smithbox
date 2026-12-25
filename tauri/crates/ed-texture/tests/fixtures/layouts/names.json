@@ -1,0 +1,68 @@
+[
+  {
+    "Name": "MENU_ItemIcon_00123.png",
+    "Next": "Cell_0.png",
+    "Like": "MENU_ItemIcon_00124.png",
+    "Family": "MENU_ItemIcon_"
+  },
+  {
+    "Name": "a1b2.png",
+    "Next": "Cell_0.png",
+    "Like": "a1b3.png",
+    "Family": "a1b"
+  },
+  {
+    "Name": "a1b2c",
+    "Next": "Cell_0.png",
+    "Like": "a1b3c",
+    "Family": "a1b"
+  },
+  {
+    "Name": "none.png",
+    "Next": "Cell_0.png",
+    "Like": "none_1.png",
+    "Family": "none"
+  },
+  {
+    "Name": ".hidden",
+    "Next": "Cell_0.png",
+    "Like": ".hidden_1",
+    "Family": ".hidden"
+  },
+  {
+    "Name": "009",
+    "Next": "Cell_0.png",
+    "Like": "010",
+    "Family": ""
+  },
+  {
+    "Name": "",
+    "Next": "Cell_0.png",
+    "Like": "_1",
+    "Family": ""
+  },
+  {
+    "Name": "a.b3.png",
+    "Next": "Cell_0.png",
+    "Like": "a.b4.png",
+    "Family": "a.b"
+  },
+  {
+    "Name": "x_1_2_3.tif",
+    "Next": "Cell_0.png",
+    "Like": "x_1_2_4.tif",
+    "Family": "x_1_2_"
+  },
+  {
+    "Name": "Ü7ß.png",
+    "Next": "Cell_0.png",
+    "Like": "Ü8ß.png",
+    "Family": "Ü"
+  },
+  {
+    "Name": "a.dds2",
+    "Next": "Cell_0.png",
+    "Like": "a.dds3",
+    "Family": "a"
+  }
+]

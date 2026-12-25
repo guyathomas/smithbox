@@ -1,6 +1,8 @@
 //! What the tests of this crate share.
 #![allow(dead_code)]
 
+pub mod gfx;
+
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -321,4 +323,24 @@ pub fn binder(tpfs: &[(&str, Tpf)]) -> Vec<u8> {
     };
     let files = tpfs.iter().enumerate().map(file).collect();
     sb_containers::compress(&Bnd4 { files, ..Bnd4::default() }.to_bytes().unwrap(), DcxType::DcxDflt11000_44_9).unwrap()
+}
+
+fn cell(name: &str, [x, y, width, height]: [i32; 4]) -> String {
+    format!("\t<SubTexture name=\"{name}\" x=\"{x}\" y=\"{y}\" width=\"{width}\" height=\"{height}\" half=\"0\"/>\r\n")
+}
+
+/// A layout file.
+pub fn layout(sheet: &str, size: &str, cells: &[(&str, [i32; 4])]) -> String {
+    let cells: String = cells.iter().map(|(name, rect)| cell(name, *rect)).collect();
+    format!("<TextureAtlas imagePath=\"W:\\Menu\\{sheet}.tif\"{size}>\r\n{cells}</TextureAtlas>\r\n")
+}
+
+/// A binder of layout files.
+pub fn layout_binder(files: &[(&str, String)]) -> Vec<u8> {
+    let file = |(id, (name, data)): (usize, &(&str, String))| {
+        BinderFile::new(FileFlags::FLAG1, id as i32 * 10, Some(format!(r"N:\GR\{name}")), data.clone().into_bytes())
+    };
+    let binder =
+        Bnd4 { files: files.iter().enumerate().map(file).collect(), version: "07D7R6".to_owned(), ..Bnd4::default() };
+    sb_containers::compress(&binder.to_bytes().unwrap(), DcxType::DcxDflt11000_44_9).unwrap()
 }

@@ -21,6 +21,7 @@ pub(crate) use names::{platform_name, same_name, stem_problem, type_name, Textur
 pub(crate) use textures::changes_of;
 pub use textures::{change_texture, copy_texture, delete_texture, duplicate_texture, paste_textures};
 pub use tpfs::{add_empty_tpf, delete_tpf, duplicate_tpf, rename_tpf, tpf_problem};
+pub(crate) use views::emit;
 pub use views::{navigate, read, reveal, TextureView, TextureViews};
 
 use crate::bank::EDITOR;

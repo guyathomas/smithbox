@@ -1,0 +1,9 @@
+{
+  "Entries": [
+    { "Key": "TEXVIEW_Layout_Step_Move", "Text": "Move Cells" },
+    { "Key": "TEXVIEW_Layout_Step_Resize", "Text": "Resize Cells" },
+    { "Key": "TEXVIEW_Layout_Step_Draw", "Text": "Draw Cell" },
+    { "Key": "TEXVIEW_Layout_Step_Copy_To_Low", "Text": "Copy to Low Sheet" },
+    { "Key": "TEXVIEW_Layout_Twin_Not_High", "Text": "This sheet has no low copy." }
+  ]
+}

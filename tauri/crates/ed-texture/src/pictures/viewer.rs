@@ -4,7 +4,8 @@
 use std::sync::Arc;
 
 use parking_lot::Mutex;
-use sb_assets::tpf::TexType;
+use sb_assets::tpf::{self, TexType};
+use sb_assets::Tpf;
 use sb_contract::{AppError, Bytes, Part, Registry, Result, TaskContext};
 use sb_texture::dds::{Dimension, Metadata, Texture};
 use sb_texture::{format_label, get_dds_bytes, part_to_rgba8};
@@ -17,7 +18,7 @@ use crate::edit::{type_name, OfTexture};
 /// How many bytes of textures that were read stay in memory for the next part of them.
 const KEPT: usize = 256 << 20;
 /// How many pixels a part has at most in each direction.
-const LARGEST_PART: usize = 4096;
+pub(crate) const LARGEST_PART: usize = 4096;
 
 /// The textures that were shown last, with their headers read.
 #[derive(Debug, Default)]
@@ -133,43 +134,60 @@ fn pixels(cx: TaskContext, args: PartOf) -> Result<Bytes> {
     let rows = range(args.y, args.height, image.height());
     cx.check()?;
     let part = part_to_rgba8(image, columns.clone(), rows.clone()).map_err(failed)?;
-    let head = [level, columns.start, rows.start, part.width(), part.height()];
-    let mut answer: Vec<u8> = head.into_iter().flat_map(|number| (number as u32).to_le_bytes()).collect();
-    answer.extend(part.pixels());
-    Ok(Bytes(answer))
+    Ok(with_head(&[level, columns.start, rows.start, part.width(), part.height()], part.pixels()))
+}
+
+/// Pixels with numbers of 32 bits before them.
+pub(crate) fn with_head(head: &[usize], pixels: &[u8]) -> Bytes {
+    let mut answer: Vec<u8> = head.iter().flat_map(|number| (*number as u32).to_le_bytes()).collect();
+    answer.extend(pixels);
+    Bytes(answer)
 }
 
 /// A texture with its header read, and what the TPF says it is.
 fn shown(cx: &TaskContext, texture: u32) -> Result<(Arc<Texture>, TexType)> {
     let (pictures, source, tpf) = cx.read(|project| {
         let found = project.parts.get::<TextureBank>()?.texture(texture)?;
-        Ok((project.parts.get::<Pictures>()?.0.clone(), found.texture.clone(), found.tpf.tpf.clone()))
+        Ok((project.parts.get::<Pictures>()?.share(), found.texture.clone(), found.tpf.tpf.clone()))
     })?;
-    let find = |kept: &mut Vec<Shown>| {
-        let shown = kept.remove(kept.iter().position(|shown| Arc::ptr_eq(&shown.bytes, &source.bytes))?);
-        kept.push(shown.clone());
-        Some(shown.texture)
-    };
-    if let Some(texture) = find(&mut pictures.lock()) {
-        return Ok((texture, source.r#type));
-    }
-    let dds = get_dds_bytes(Some(&tpf), &source)?;
-    cx.check()?;
-    let texture = Arc::new(Texture::read_dds(&dds).map_err(failed)?);
-    let mut kept = pictures.lock();
-    // Another task can have been faster
-    if let Some(texture) = find(&mut kept) {
-        return Ok((texture, source.r#type));
-    }
-    kept.push(Shown { bytes: source.bytes, texture: texture.clone() });
-    let mut size: usize = kept.iter().map(Shown::size).sum();
-    while size > KEPT && kept.len() > 1 {
-        size -= kept.remove(0).size();
-    }
-    Ok((texture, source.r#type))
+    Ok((pictures.decoded(cx, &tpf, &source)?, source.r#type))
 }
 
-fn failed(error: impl std::fmt::Display) -> AppError {
+impl Pictures {
+    /// Another handle to the same pictures, for a task.
+    pub(crate) fn share(&self) -> Self {
+        Self(self.0.clone())
+    }
+
+    /// A texture with its header read.
+    pub(crate) fn decoded(&self, cx: &TaskContext, tpf: &Tpf, source: &tpf::Texture) -> Result<Arc<Texture>> {
+        let pictures = &self.0;
+        let find = |kept: &mut Vec<Shown>| {
+            let shown = kept.remove(kept.iter().position(|shown| Arc::ptr_eq(&shown.bytes, &source.bytes))?);
+            kept.push(shown.clone());
+            Some(shown.texture)
+        };
+        if let Some(texture) = find(&mut pictures.lock()) {
+            return Ok(texture);
+        }
+        let dds = get_dds_bytes(Some(tpf), source)?;
+        cx.check()?;
+        let texture = Arc::new(Texture::read_dds(&dds).map_err(failed)?);
+        let mut kept = pictures.lock();
+        // Another task can have been faster
+        if let Some(texture) = find(&mut kept) {
+            return Ok(texture);
+        }
+        kept.push(Shown { bytes: source.bytes.clone(), texture: texture.clone() });
+        let mut size: usize = kept.iter().map(Shown::size).sum();
+        while size > KEPT && kept.len() > 1 {
+            size -= kept.remove(0).size();
+        }
+        Ok(texture)
+    }
+}
+
+pub(crate) fn failed(error: impl std::fmt::Display) -> AppError {
     AppError::invalid(format!("The texture can't be shown ({error})"))
 }
 

@@ -4,7 +4,9 @@
   import { EmptyState, ErrorPanel, IconButton, Menu, t, Toolbar, type MenuItem } from '$lib/kit'
   import { keyText } from '$lib/shell'
   import type { TextureLevels } from '../../../bindings/ed-texture/pictures'
-  import { action, exportFolder } from './menus'
+  import { useLayout } from '../layout/shared.svelte'
+  import Overlay from '../layout/Overlay.svelte'
+  import { action, exportFolder, onOff } from './menus'
   import Picture from './Picture.svelte'
   import { run, useSettings, useTextures } from './shared.svelte'
   import Transfers from './Transfers.svelte'
@@ -17,6 +19,8 @@
   const settings = useSettings()
   const look = shared.lookOf(view.view)
   const texture = $derived(panel?.view.texture ?? null)
+  const layout = useLayout()
+  let overlay = $state<ReturnType<typeof Overlay>>()
 
   // An edit can give it another image
   const levels = resource<{ texture: number; info: TextureLevels; version: number } | undefined>(async () => {
@@ -96,6 +100,9 @@
         disabled: noTexture,
         shortcut: 'TextureViewer_Export_Texture',
       }),
+      '-',
+      onOff(settings, 'TextureViewerLayout_ShowCells', 'TEXVIEW_Layout_Show_Cells'),
+      onOff(settings, 'TextureViewerLayout_ShowNames', 'TEXVIEW_Layout_Show_Names'),
       ...(more.length ? ['-' as const, ...more] : []),
     ]
   }
@@ -144,7 +151,21 @@
         {slice}
         label={panel.texture?.name ?? ''}
         onpoint={(at) => (pixel = at)}
-      />
+        onkeydown={(event) => overlay?.onkeydown(event)}
+      >
+        {#snippet children(zoom)}
+          {#if layout.value?.layout && layout.value.sheet?.texture === shown.texture}
+            <Overlay
+              bind:this={overlay}
+              layout={layout.value.layout}
+              sheet={layout.value.sheet}
+              {zoom}
+              {look}
+              {settings}
+            />
+          {/if}
+        {/snippet}
+      </Picture>
     {:else if levels.error && texture !== null}
       <ErrorPanel error={levels.error} onretry={levels.refresh} />
     {:else if texture === null}

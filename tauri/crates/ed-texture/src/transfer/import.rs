@@ -110,7 +110,7 @@ impl Counts {
     }
 }
 
-pub(super) fn file_name(file: &Path) -> String {
+pub(crate) fn file_name(file: &Path) -> String {
     file.file_name().unwrap_or(file.as_os_str()).to_string_lossy().into_owned()
 }
 
@@ -218,7 +218,7 @@ pub fn add_textures(
 
 /// The images in a folder by their name without extension. A DDS file wins over others with the same name, because it is used as
 /// it is when it fits.
-pub(super) fn images_in(folder: &Path) -> Result<Vec<(String, PathBuf)>> {
+pub(crate) fn images_in(folder: &Path) -> Result<Vec<(String, PathBuf)>> {
     let failed = |error: std::io::Error| AppError::not_found(format!("{}: {error}", folder.display()));
     let mut files = Vec::new();
     for entry in std::fs::read_dir(folder).map_err(failed)? {

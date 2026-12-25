@@ -71,7 +71,10 @@ test('from a project to the saved script', async ({ page }) => {
   await file('430000_battle').click({ button: 'right' })
   await page.getByRole('menuitem', { name: 'Duplicate Script...' }).click()
   const box = page.getByRole('dialog', { name: 'Duplicate Script' })
-  await box.getByRole('textbox', { name: 'Goal ID' }).fill('430500')
+  const goal = box.getByRole('textbox', { name: 'Goal ID' })
+  // The suggestion comes a moment after the dialog, and would be in the middle of what is typed
+  await expect(goal).toHaveValue('430001')
+  await goal.fill('430500')
   await expect(box.getByText('GOAL_Knight430500_Battle = 430500', { exact: false })).toBeVisible()
   await project.picture(page, '5-copy')
   await box.getByRole('button', { name: 'Duplicate' }).click()

@@ -2,6 +2,8 @@
 <script lang="ts">
   import { resource } from '$lib/api'
   import { Button, Checkbox, Section, Select, t } from '$lib/kit'
+  import { insertCells, replaceCells, replaceCellsFromFolder } from '../layout/actions'
+  import { useLayout } from '../layout/shared.svelte'
   import { noTextureEdit, run, useSettings, useTextures } from '../ui/shared.svelte'
   import { addTextures, replaceFromFolder, replaceTexture, type Place } from '../ui/transfer'
 
@@ -20,6 +22,16 @@
   const levelOptions = $derived(
     ['Match', 'Full', 'None'].map((mode, index) => ({ value: `${index}`, label: t(`TEXVIEW_TexImport_Mips_${mode}`) })),
   )
+
+  const sizes = $derived(
+    ['Image', 'Selected'].map((mode, index) => ({
+      value: `${index}`,
+      label: t(`TEXVIEW_TexImport_Cell_Size_${mode}`),
+    })),
+  )
+  const answer = useLayout()
+  const layout = $derived(answer.value?.layout ?? undefined)
+  const selected = $derived(layout?.cells.filter(({ id }) => layout.selected.includes(id)) ?? [])
 
   const texture = $derived(panel?.texture ?? null)
   const blocked = $derived(noTextureEdit(panel) || shared.importing.running)
@@ -93,6 +105,62 @@
       </Button>
     </div>
   </Section>
+
+  {#if layout}
+    <Section title={t('TEXVIEW_TexImport_Cells_Header')} tip={t('TEXVIEW_TexImport_Cells_Header_TT')}>
+      <p>
+        {selected.length
+          ? t(
+              'TEXVIEW_TexImport_Cells_Selected',
+              selected.length,
+              selected
+                .slice(0, 3)
+                .map(({ name }) => name)
+                .join(', '),
+            )
+          : t('TEXVIEW_TexImport_Cells_None')}
+      </p>
+      <div class="actions">
+        <Button
+          tip={t('TEXVIEW_TexImport_Replace_Cell_TT')}
+          disabled={blocked || (selected.length ? false : t('TEXVIEW_TexImport_Cells_None'))}
+          onclick={() => run(replaceCells(place))}
+        >
+          {t('TEXVIEW_TexImport_Replace_Cell')}
+        </Button>
+        <Button
+          tip={t('TEXVIEW_TexImport_Replace_Cells_Folder_TT')}
+          disabled={blocked}
+          onclick={() => run(replaceCellsFromFolder(place))}
+        >
+          {t('TEXVIEW_TexImport_Replace_Cells_Folder')}
+        </Button>
+      </div>
+    </Section>
+    <Section title={t('TEXVIEW_TexImport_New_Cells_Header')} tip={t('TEXVIEW_TexImport_New_Cells_Header_TT')}>
+      <Select
+        value={`${values.TextureViewerImport_CellSizeMode ?? 0}`}
+        options={sizes}
+        label={t('TEXVIEW_TexImport_New_Cells_Header')}
+        tip={t('TEXVIEW_TexImport_Cell_Size_TT')}
+        onselect={(value) => settings.set({ TextureViewerImport_CellSizeMode: Number(value) })}
+      />
+      <Checkbox
+        checked={values.TextureViewerImport_GrowSheet ?? false}
+        tip={t('TEXVIEW_TexImport_Grow_Sheet_TT')}
+        onchange={(on) => settings.set({ TextureViewerImport_GrowSheet: on })}
+      >
+        {t('TEXVIEW_TexImport_Grow_Sheet')}
+      </Checkbox>
+      <Button
+        tip={t('TEXVIEW_TexImport_Insert_Cells_TT')}
+        disabled={blocked || (layout.problem === null ? false : t('TEXVIEW_Layout_Read_Only_Parse', layout.problem))}
+        onclick={() => run(insertCells(place))}
+      >
+        {t('TEXVIEW_TexImport_Insert_Cells')}
+      </Button>
+    </Section>
+  {/if}
 </div>
 
 <style>

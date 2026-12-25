@@ -203,12 +203,12 @@ fn jobs(cx: &TaskContext, what: ExportWhat) -> Result<(String, Vec<Job>)> {
     })
 }
 
-fn cannot_write(path: &Path, error: &std::io::Error) -> AppError {
+pub(crate) fn cannot_write(path: &Path, error: &std::io::Error) -> AppError {
     AppError::internal(format!("{}: {error}", path.display()))
 }
 
 /// A name for a file that stays in its folder.
-fn safe_name(name: &str) -> String {
+pub(crate) fn safe_name(name: &str) -> String {
     let name = to_file_name(name);
     // With the extension behind it a dot or space at the end is fine
     if is_safe_file_name(&format!("{name}.x")) && !name.trim().is_empty() {
@@ -218,7 +218,7 @@ fn safe_name(name: &str) -> String {
 }
 
 /// The name with a number when another file of the export has it.
-fn unique(names: &mut HashSet<String>, name: &str, extension: &str) -> String {
+pub(crate) fn unique(names: &mut HashSet<String>, name: &str, extension: &str) -> String {
     let numbered = (1..).map(|number: u32| format!("{name}_{number}"));
     let mut all = std::iter::once(name.to_owned()).chain(numbered);
     let free = all.find(|name| names.insert(to_lower_invariant(name))).unwrap_or_default();

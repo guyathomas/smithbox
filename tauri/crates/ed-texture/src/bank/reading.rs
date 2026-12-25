@@ -27,7 +27,7 @@ pub struct Reader {
 }
 
 /// A binder with TPFs, with the data of its files.
-pub(super) enum AnyBinder {
+pub(crate) enum AnyBinder {
     Bnd3(Bnd3),
     Bnd4(Bnd4),
     Bxf3(Bxf3),
@@ -68,7 +68,7 @@ impl Reader {
     }
 
     /// An error with a message of the editor, and what went wrong as its details.
-    pub(super) fn failed(&self, key: &str, name: &str, error: AppError) -> AppError {
+    pub(crate) fn failed(&self, key: &str, name: &str, error: AppError) -> AppError {
         let AppError { code, message, details } = error;
         // C# names its only bank, "Primary", as the second argument
         let failed = AppError { code, message: self.words.format(key, &[&name, &"Primary"]), details };
@@ -76,7 +76,7 @@ impl Reader {
     }
 
     /// One file of a container.
-    pub(super) fn data(&self, fs: &dyn FileSystem, path: &VfsPath) -> Result<Arc<[u8]>> {
+    pub(crate) fn data(&self, fs: &dyn FileSystem, path: &VfsPath) -> Result<Arc<[u8]>> {
         let failed = |key, error| self.failed(key, path.as_str(), error);
         let data = fs.try_read(path).map_err(|error| failed("TEXVIEW_DataSetup_Log_Failed_VFS_Read", error))?;
         data.ok_or_else(|| failed("TEXVIEW_DataSetup_Log_Failed_VFS_Find", fs.missing(path)))
@@ -165,7 +165,7 @@ impl Reader {
     }
 
     /// Everything in a binder, to change it and write it again, with the compression around it.
-    pub(super) fn binder(&self, fs: &dyn FileSystem, path: &VfsPath) -> Result<(AnyBinder, DcxType)> {
+    pub(crate) fn binder(&self, fs: &dyn FileSystem, path: &VfsPath) -> Result<(AnyBinder, DcxType)> {
         let data = self.data(fs, path)?;
         let read = || -> Result<_> {
             if let Some(packed) = data_path(path) {

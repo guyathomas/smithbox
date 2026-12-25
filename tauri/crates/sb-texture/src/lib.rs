@@ -22,7 +22,8 @@ pub use convert::convert;
 pub use encode::{encode, encode_image, with_game_four_cc, EncodeRequest, EncodedTexture};
 pub use error::{CodecError, Result, TextureError};
 pub use files::{
-    decode_dds, decode_image_file, export, is_image_file, write_image_file, ExportFormat, IMAGE_EXTENSIONS,
+    decode_dds, decode_image_file, export, image_file_size, is_image_file, write_image_file, ExportFormat,
+    IMAGE_EXTENSIONS,
 };
 pub use format::{bits_per_pixel, compute_pitch, full_mip_chain, is_compressed, is_srgb, make_srgb, Pitch};
 pub use image::{Image, MAX_SIZE};

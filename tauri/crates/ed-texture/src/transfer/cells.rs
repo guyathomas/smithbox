@@ -9,13 +9,16 @@ use sb_edit::{Compound, Edit};
 use sb_settings::Localization;
 use sb_texture::{decode_dds, grow, patch, CellImage, CellPatch, Image, TextureError};
 
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
 use super::import::{failure, file_name, read_image, Counts};
 use super::ImportReport;
 use crate::bank::TextureBank;
 use crate::edit::{changes_of, check_editable, history, EditTextures, TextureField, TextureViews};
 
 /// A rectangle on a sheet, in pixels.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
 pub struct CellRect {
     pub x: i32,
     pub y: i32,
@@ -169,7 +172,7 @@ fn patched(
 }
 
 /// The part of a sheet that is on it.
-fn cut(sheet: &Image, part: CellRect) -> Option<Image> {
+pub(crate) fn cut(sheet: &Image, part: CellRect) -> Option<Image> {
     let range = |start: i32, length: i32, end: usize| {
         let last = i64::from(start) + i64::from(length);
         start.max(0) as usize..last.clamp(0, end as i64) as usize

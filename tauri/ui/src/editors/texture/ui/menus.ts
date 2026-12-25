@@ -25,7 +25,7 @@ export const action = (key: string, onselect: () => void, { shortcut, tip, ...mo
   ...(shortcut ? { shortcut: keyText(shortcut) } : {}),
 })
 
-const onOff = ({ values, set }: TextureSettings, key: Switch, text: string): MenuItem => ({
+export const onOff = ({ values, set }: TextureSettings, key: Switch, text: string): MenuItem => ({
   label: t(text),
   tip: t(`${text}_TT`),
   checked: values[key] ?? false,
