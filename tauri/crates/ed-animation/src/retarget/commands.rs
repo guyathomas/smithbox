@@ -14,6 +14,7 @@ pub fn register(r: &mut Registry) {
     r.task("animation/retarget/sources", |cx, (): ()| sources(&cx));
     r.task("animation/retarget/open", |cx, args: SourceArgs| open(&cx, args));
     r.task("animation/retarget/character", |cx, args: CharacterArgs| character(&cx, &args.name));
+    super::run::register(r);
     r.task("animation/retarget/preset", |cx, args: OfPreset| {
         let (files, path) = place(&cx, &args)?;
         Ok(Preset::read(&files, &cx.shared().get::<Localization>(), &path))
@@ -44,7 +45,14 @@ pub enum SourceArgs {
 #[ts(rename = "RetargetSources")]
 pub struct SourceList {
     pub projects: Vec<SourceProject>,
-    pub games: Vec<ProjectType>,
+    pub games: Vec<SourceGame>,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(rename = "RetargetSourceGame")]
+pub struct SourceGame {
+    pub game: ProjectType,
+    pub name: String,
 }
 
 #[derive(Debug, Clone, Serialize, TS)]
@@ -52,14 +60,18 @@ pub struct SourceList {
 pub struct SourceProject {
     pub guid: String,
     pub name: String,
-    pub game: ProjectType,
+    /// Its short name, such as `DS3`.
+    pub game: String,
 }
 
 /// The characters of an open source.
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(rename = "RetargetCharacters")]
+#[serde(rename_all = "camelCase")]
 pub struct CharacterList {
     pub game: ProjectType,
+    /// Its short name, such as `DS3`.
+    pub game_name: String,
     pub characters: Vec<Named>,
 }
 
@@ -125,15 +137,20 @@ fn sources(cx: &TaskContext) -> Result<SourceList> {
     let projects = cx.shared().get::<Projects>();
     let others =
         projects.list.iter().filter(|other| other.project_guid != own && is_supported_game(other.project_type));
+    let words = cx.shared().get::<Localization>();
+    let named = |game: ProjectType| SourceGame {
+        game,
+        name: words.get(&format!("PROJECT_Enum_ProjectType_{game}")).to_owned(),
+    };
     Ok(SourceList {
         projects: others
             .map(|other| SourceProject {
                 guid: other.project_guid.clone(),
                 name: other.project_name.clone(),
-                game: other.project_type,
+                game: other.project_type.to_string(),
             })
             .collect(),
-        games: vanilla_games(&projects).into_iter().map(|(game, _)| game).collect(),
+        games: vanilla_games(&projects).into_iter().map(|(game, _)| named(game)).collect(),
     })
 }
 
@@ -145,7 +162,11 @@ fn open(cx: &TaskContext, args: SourceArgs) -> Result<CharacterList> {
     };
     let project = open_source(cx, &source)?;
     let named = |id: &String| Named { id: id.clone(), name: project.character_name(id).map(str::to_owned) };
-    Ok(CharacterList { game: project.game, characters: project.characters.iter().map(named).collect() })
+    Ok(CharacterList {
+        game: project.game,
+        game_name: project.game.to_string(),
+        characters: project.characters.iter().map(named).collect(),
+    })
 }
 
 fn character(cx: &TaskContext, name: &str) -> Result<CharacterInfo> {

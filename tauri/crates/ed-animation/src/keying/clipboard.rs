@@ -11,15 +11,15 @@ use super::{bones_by_name, emit, Tracks};
 use crate::bank::{opened, OfClip};
 
 /// No bone has this name.
-const ROOT_NAME: &str = "<root>";
+pub(crate) const ROOT_NAME: &str = "<root>";
 
-pub(super) fn register(r: &mut Registry) {
+pub(crate) fn register(r: &mut Registry) {
     r.edit("animation/keys/copy", copy_keys);
     r.edit("animation/offsets/copy", copy_offsets);
 }
 
 #[derive(Debug, Default)]
-pub(super) struct Clipboard {
+pub(crate) struct Clipboard {
     /// Their frames count from the first one.
     pub keys: Vec<Copied>,
     pub offsets: Option<CopiedOffsets>,
@@ -28,20 +28,20 @@ pub(super) struct Clipboard {
 impl Part for Clipboard {}
 
 #[derive(Debug, Clone)]
-pub(super) struct Copied {
+pub(crate) struct Copied {
     pub bone: String,
     pub key: OffsetKey,
 }
 
 #[derive(Debug, Clone)]
-pub(super) struct CopiedOffsets {
+pub(crate) struct CopiedOffsets {
     /// The clip.
     pub from: String,
     pub frame: i32,
     pub offsets: Vec<Copied>,
 }
 
-fn copied(tracks: &Tracks, track: KeyTrack, key: OffsetKey) -> Copied {
+pub(crate) fn copied(tracks: &Tracks, track: KeyTrack, key: OffsetKey) -> Copied {
     let bone = match track {
         KeyTrack::Root => ROOT_NAME.to_owned(),
         KeyTrack::Bone(index) => tracks.bone_name(index),
@@ -95,7 +95,7 @@ fn copy_offsets(project: &mut Project, args: CopyOffsets) -> Result<()> {
 }
 
 /// What becomes of a clip with something pasted.
-pub(super) struct Pasted {
+pub(crate) struct Pasted {
     pub clip: EditableClip,
     pub keys: Vec<super::Key>,
     /// The bones that the clip doesn't move, each once.
@@ -103,7 +103,7 @@ pub(super) struct Pasted {
 }
 
 /// Puts copied keys on the bones with the same names, from a frame on. Those after the last frame are left out.
-pub(super) fn paste(tracks: &Tracks, copied: &[Copied], at: i32) -> Pasted {
+pub(crate) fn paste(tracks: &Tracks, copied: &[Copied], at: i32) -> Pasted {
     let bones = bones_by_name(tracks.skeleton);
     let mut pasted = Pasted { clip: tracks.clip.clone(), keys: Vec::new(), missing: Vec::new() };
     for Copied { bone, key } in copied {

@@ -15,7 +15,7 @@ use sb_contract::{DocId, Part, Project, Registry, Result};
 use crate::bank::{emit, opened, OpenCharacter};
 use retime::EventRetime;
 
-pub(crate) use operations::rounded;
+pub(crate) use operations::{append_problem, rounded};
 pub use retime::RetimeOffer;
 
 pub fn register(r: &mut Registry) {

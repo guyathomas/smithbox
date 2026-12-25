@@ -6,12 +6,12 @@
 //! give nothing until then, and are told to ask again.
 
 mod bones;
-mod clipboard;
+pub(crate) mod clipboard;
 mod curves;
 mod drag;
-mod edits;
+pub(crate) mod edits;
 mod sets;
-mod state;
+pub(crate) mod state;
 mod timeline;
 
 use std::collections::{BTreeSet, HashMap};
@@ -97,13 +97,13 @@ pub fn hidden_bones(project: &Project) -> Vec<i32> {
     keying.map(|keying| keying.hidden.iter().copied().collect()).unwrap_or_default()
 }
 
-fn emit(project: &Project, change: ViewChange) {
+pub(crate) fn emit(project: &Project, change: ViewChange) {
     let editor = EDITOR.to_owned();
     project.emit(Event::ViewChanged(ViewChanged { project: project.id, editor, view: VIEW, change }));
 }
 
 /// The clip, decoded if it wasn't yet. For a task.
-fn load(cx: &TaskContext, clip: u32) -> Result<Arc<EditableClip>> {
+pub(crate) fn load(cx: &TaskContext, clip: u32) -> Result<Arc<EditableClip>> {
     let was_decoded = cx.read(|project| Ok(decoded_clip(opened(project)?, clip)?.is_some()))?;
     let loaded = readable_clip(cx, clip)?;
     if !was_decoded {
@@ -155,22 +155,22 @@ fn ease_text(words: &Localization, clip: &EditableClip, ease: Option<KeyEase>) -
 }
 
 /// A clip with the skeleton that it moves.
-struct Tracks<'a> {
-    clip: &'a EditableClip,
-    skeleton: &'a SkeletonData,
-    words: &'a Localization,
+pub(crate) struct Tracks<'a> {
+    pub clip: &'a EditableClip,
+    pub skeleton: &'a SkeletonData,
+    pub words: &'a Localization,
     by_bone: Vec<Option<usize>>,
 }
 
 impl<'a> Tracks<'a> {
-    fn new(open: &'a OpenCharacter, clip: &'a EditableClip) -> Self {
+    pub fn new(open: &'a OpenCharacter, clip: &'a EditableClip) -> Self {
         let skeleton: &SkeletonData = open.character.skeleton();
         let by_bone = clip.bone_tracks(skeleton.bones.len());
         Self { clip, skeleton, words: &open.character.format.words, by_bone }
     }
 
     /// `None` for a bone that the clip doesn't move, which can't have keys.
-    fn of(&self, bone: i32) -> Option<KeyTrack> {
+    pub fn of(&self, bone: i32) -> Option<KeyTrack> {
         if bone == ROOT {
             return Some(KeyTrack::Root);
         }
@@ -185,20 +185,20 @@ impl<'a> Tracks<'a> {
         }
     }
 
-    fn name(&self, track: KeyTrack) -> String {
+    pub fn name(&self, track: KeyTrack) -> String {
         match track {
             KeyTrack::Root => self.words.get("ANIM_Bones_Root").to_owned(),
             KeyTrack::Bone(index) => self.bone_name(index),
         }
     }
 
-    fn bone_name(&self, track: usize) -> String {
+    pub fn bone_name(&self, track: usize) -> String {
         let bone = self.clip.bone_of(track).and_then(|bone| self.skeleton.bones.get(bone));
         bone.map_or_else(|| format!("#{track}"), |bone| bone.name.to_string())
     }
 
     /// Those that a change of the selected bones is for, the main one first. Empty when that can't have keys.
-    fn selected(&self, project: &Project) -> Vec<KeyTrack> {
+    pub fn selected(&self, project: &Project) -> Vec<KeyTrack> {
         let bones = selected_bones(project);
         let Some(main) = bones.first().and_then(|bone| self.of(*bone)) else { return Vec::new() };
         let mut tracks = vec![main];
@@ -228,7 +228,7 @@ impl<'a> Tracks<'a> {
 }
 
 /// The first bone with each name.
-fn bones_by_name(skeleton: &SkeletonData) -> HashMap<&str, i32> {
+pub(crate) fn bones_by_name(skeleton: &SkeletonData) -> HashMap<&str, i32> {
     let mut bones = HashMap::new();
     for (index, bone) in skeleton.bones.iter().enumerate() {
         bones.entry(&*bone.name).or_insert(index as i32);
@@ -241,7 +241,7 @@ fn key_at(clip: &EditableClip, track: KeyTrack, frame: i32) -> Option<&OffsetKey
     clip.active().keys.get(&track)?.iter().find(|key| key.frame == frame)
 }
 
-fn last_frame(clip: &EditableClip) -> i32 {
+pub(crate) fn last_frame(clip: &EditableClip) -> i32 {
     clip.frame_count().saturating_sub(1) as i32
 }
 

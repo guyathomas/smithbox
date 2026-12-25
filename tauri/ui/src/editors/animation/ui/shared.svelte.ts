@@ -5,6 +5,8 @@ import { Job, report, saveWith, settingsOf } from '$lib/shell'
 import type { AnimatedKind, AnimationState, WantedAnimations } from '../../../bindings/ed-animation/bank'
 import type { AnimationClipDetails, AnimationClipsState, ClipOperation } from '../../../bindings/ed-animation/page'
 import type { SaveReport } from '../../../bindings/contract'
+import type { AnimationTransition } from '../../../bindings/ed-animation/tools'
+import { ToolForms } from '../tools/forms.svelte'
 import { Clock } from './player.svelte'
 
 export const run = (done: Promise<unknown>) => void done.catch(report)
@@ -156,6 +158,7 @@ export class Shared {
   /** What is picked in the timeline. */
   range = $state.raw<FrameRange>()
   readonly bones = new BoneForm()
+  readonly tools = new ToolForms()
   private isAsking = false
 
   /** The frame at the playhead. */
@@ -241,12 +244,21 @@ export function useAnimations() {
     return !error
   }
 
+  /** What the Transition tool has set up. */
+  function transition(): Promise<AnimationTransition | null> {
+    const clip = clips.value?.selected?.id
+    const { before, frames, blend } = shared.tools.transition
+    if (clip === undefined || !before) return Promise.resolve(null)
+    return api.startTask('animation/transition', { clip, before: before.id, frames, blend }).done
+  }
+
   return {
     api,
     shared,
     state,
     clips,
     operate,
+    transition,
     get open() {
       return state.value?.open ?? undefined
     },
