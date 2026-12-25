@@ -22,7 +22,17 @@ pub(super) fn register(r: &mut Registry) {
     });
     r.query("behavior/view/selected", |project, args: OfBehaviorView| {
         let shown = Shown::of(project, args.view)?;
-        Ok(shown.filter(|shown| shown.state.contents != BehaviorContents::Objects).and_then(|shown| selected(&shown)))
+        let shown = shown.filter(|shown| shown.state.contents != BehaviorContents::Objects);
+        Ok(shown.and_then(|shown| selected(&shown, shown.state.contents, shown.chosen()?)))
+    });
+    // The same, or the state that is selected in the graph: what the Properties window shows
+    r.query("behavior/view/edited", |project, args: OfBehaviorView| {
+        let shown = Shown::of(project, args.view)?;
+        let shown = shown.filter(|shown| shown.state.contents != BehaviorContents::Objects);
+        Ok(shown.and_then(|shown| {
+            let contents = if shown.in_graph().is_some() { BehaviorContents::Outline } else { shown.state.contents };
+            selected(&shown, contents, shown.edited()?.1)
+        }))
     });
     r.task("behavior/changes/load", |cx, args: OfBehaviorView| {
         let view = HistoryId { editor: BEHAVIOR, view: args.view };
@@ -108,6 +118,18 @@ pub struct BehaviorAnimationsInfo {
 impl Shown<'_> {
     fn character(&self) -> Result<String> {
         Ok(self.project.parts.get::<HavokBank>()?.file(self.file)?.0.name.clone())
+    }
+
+    pub(super) fn crumb(&self, node: &Place) -> BehaviorCrumb {
+        let behavior = self.behavior();
+        BehaviorCrumb {
+            object: self.id(node),
+            name: match behavior.text(node, "name") {
+                "" => behavior.outline_tag(node).to_owned(),
+                name => name.to_owned(),
+            },
+            label: behavior.outline_label(node),
+        }
     }
 
     /// The row of the list that is shown.
@@ -213,8 +235,8 @@ pub struct BehaviorCrumb {
 /// So many nodes of the path are shown, as in C#.
 const CRUMBS: usize = 6;
 
-fn selected(shown: &Shown) -> Option<BehaviorSelected> {
-    let (contents, behavior, place) = (shown.state.contents, shown.behavior(), shown.chosen()?);
+fn selected(shown: &Shown, contents: BehaviorContents, place: Place) -> Option<BehaviorSelected> {
+    let behavior = shown.behavior();
     let mut selected = BehaviorSelected {
         contents,
         object: None,
@@ -241,15 +263,7 @@ fn selected(shown: &Shown) -> Option<BehaviorSelected> {
     let mut path = behavior.outline_path(&place);
     path.reverse();
     selected.before = path.len().saturating_sub(CRUMBS);
-    let crumb = |node: &Place| BehaviorCrumb {
-        object: shown.id(node),
-        name: match behavior.text(node, "name") {
-            "" => behavior.outline_tag(node).to_owned(),
-            name => name.to_owned(),
-        },
-        label: behavior.outline_label(node),
-    };
-    selected.path = path[selected.before..].iter().map(crumb).collect();
+    selected.path = path[selected.before..].iter().map(|node| shown.crumb(node)).collect();
     selected.object = Some(shown.id(&place));
     selected.label = match behavior.is_outline_node(&place) {
         true => behavior.outline_label(&place),

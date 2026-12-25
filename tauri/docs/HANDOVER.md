@@ -28,7 +28,7 @@ no package was begun after that.
 - Merge in small steps: a pull request for each piece that stands on its own. Review it, address the findings once, merge it when the local
   checks pass.
 - No CI for pull requests: `sh tauri/ci/check.sh` takes its place. The C# build doesn't run for changes in `tauri/`.
-- Keep the plan and the progress in the repository: update `PROGRESS.md` with every piece, and this page when something on it changes.
+- Keep the plan and the progress in the repository: update `PROGRESS.md` (what to try by hand is in `PROGRESS/to-verify.md`) with every piece, and this page when something on it changes.
 - Work in parallel as much as is useful, each agent in its own git worktree.
 - Don't launch the application to verify it. Say what the maintainer should check. His checks on Windows can come later and hold up nothing.
 - The rest of `CLAUDE.md`: no Python, no deleting (move to `.archive`), how text fields and dialogs apply their values.
@@ -73,7 +73,7 @@ no package was begun after that.
 5. Merge main, then run `sh tauri/ci/check.sh`. It takes 5 to 12 minutes and ends with "All checks passed for <commit>". It needs a clean
    worktree, `PLAYWRIGHT_CHROMIUM` with the path of a Chromium, and what its first lines say. Add new packages to
    `src/Smithbox.Data/Licenses/THIRD-PARTY-NOTICES.txt`.
-6. Open the pull request with what the maintainer should check, add those lines to `PROGRESS.md`, and squash-merge.
+6. Open the pull request with what the maintainer should check, add those lines to `PROGRESS/to-verify.md`, and squash-merge.
 
 With several ready pull requests: `sh tauri/ci/check-together.sh <branch>...` merges them onto main locally and checks the result once. Then
 merge each of them at exactly the commit it named. Two that are fine alone can fail together.

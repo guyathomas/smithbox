@@ -90,6 +90,53 @@ canApply: boolean,
 isDeletion: boolean, };
 
 /**
+ * The states of a state machine. It changes with the document.
+ */
+export type BehaviorGraph = { states: Array<BehaviorGraphState>, links: Array<BehaviorGraphLink>, };
+
+/**
+ * The transitions from one state to another, by their positions in the list.
+ */
+export type BehaviorGraphLink = { from: number, to: number, transitions: Array<BehaviorGraphTransition>, };
+
+export type BehaviorGraphState = { object: number, name: string, label: string, 
+/**
+ * What it plays, with what that is.
+ */
+generator: string | null, 
+/**
+ * The state machine that it plays.
+ */
+machine: number | null, isStart: boolean, 
+/**
+ * The transitions to it from every other state.
+ */
+wildcards: Array<BehaviorGraphTransition>, 
+/**
+ * Where it is, in columns and rows as large as the largest state.
+ */
+x: number, y: number, };
+
+export type BehaviorGraphTransition = { object: number, 
+/**
+ * The name of its event, or `#` and the number of one that has none.
+ */
+event: string, };
+
+/**
+ * Which state machine the graph shows, and what is selected in it.
+ */
+export type BehaviorGraphView = { doc: DocId, 
+/**
+ * Null in a file without any.
+ */
+machine: BehaviorCrumb | null, 
+/**
+ * The state machines above it, the outermost first.
+ */
+path: Array<BehaviorCrumb>, canGoBack: boolean, follows: boolean, state: number | null, transitions: Array<number>, };
+
+/**
  * Goes back to the node of the outline that was selected before, or forward again.
  */
 export type BehaviorHistory = { view: number, isForward: boolean, };
@@ -197,6 +244,11 @@ export type DoBehavior = { view: number, action: BehaviorAction, };
 export type FileOfRegistration = { view: number, file: number, };
 
 /**
+ * Whether the graph shows the state machine of what is selected in the Contents window.
+ */
+export type FollowBehaviorSelection = { view: number, follows: boolean, };
+
+/**
  * Whether the clips of an animation are added, by its row in `behavior/registration`.
  */
 export type IncludeRegistration = { view: number, row: number, included: boolean, };
@@ -216,6 +268,8 @@ export type OfRegistration = { view: number,
  */
 all: boolean, };
 
+export type OfStateMachine = { view: number, machine: number, };
+
 /**
  * Opens or closes a row of the outline.
  */
@@ -226,6 +280,11 @@ export type PasteBehavior = { view: number,
  * What is selected, for all but variables.
  */
 target: number | null, };
+
+/**
+ * A state, the transitions of a link, both for a link that is only drawn as long as the state is selected, or nothing.
+ */
+export type SelectInBehaviorGraph = { view: number, state: number | null, transitions: Array<number>, };
 
 export type ShowBehaviorContents = { view: number, contents: BehaviorContents, };
 
@@ -238,8 +297,15 @@ export const kinds = {
   'behavior/outline/open': 'edit',
   'behavior/view/info': 'query',
   'behavior/view/selected': 'query',
+  'behavior/view/edited': 'query',
   'behavior/changes/load': 'task',
   'behavior/animations/reload': 'task',
+  'behavior/graph/view': 'query',
+  'behavior/graph': 'query',
+  'behavior/graph/open': 'edit',
+  'behavior/graph/back': 'edit',
+  'behavior/graph/follow': 'edit',
+  'behavior/graph/select': 'edit',
   'behavior/copy': 'query',
   'behavior/paste': 'task',
   'behavior/actions': 'query',
@@ -263,6 +329,13 @@ declare module '$lib/api' {
     'behavior/outline/open': { args: OpenBehaviorNode; result: null }
     'behavior/view/info': { args: OfBehaviorView; result: BehaviorViewInfo | null }
     'behavior/view/selected': { args: OfBehaviorView; result: BehaviorSelected | null }
+    'behavior/view/edited': { args: OfBehaviorView; result: BehaviorSelected | null }
+    'behavior/graph/view': { args: OfBehaviorView; result: BehaviorGraphView | null }
+    'behavior/graph': { args: OfStateMachine; result: BehaviorGraph }
+    'behavior/graph/open': { args: OfStateMachine; result: null }
+    'behavior/graph/back': { args: OfBehaviorView; result: null }
+    'behavior/graph/follow': { args: FollowBehaviorSelection; result: null }
+    'behavior/graph/select': { args: SelectInBehaviorGraph; result: null }
     'behavior/copy': { args: CopyBehavior; result: number }
     'behavior/actions': { args: OfBehaviorAction; result: BehaviorActions }
     'behavior/form': { args: BehaviorFormArgs; result: BehaviorFormView }

@@ -40,6 +40,52 @@ slots: number,
  */
 shifted: number, };
 
+export type BhvGraph = { doc: DocId, 
+/**
+ * How many states the file has.
+ */
+count: number, 
+/**
+ * What is shown: `steps` as it was asked for, or another number when that isn't possible.
+ */
+steps: number, 
+/**
+ * Files with more can't be shown whole.
+ */
+mostStates: number, mostLinks: number, 
+/**
+ * The index of the selected state.
+ */
+selected: number | null, states: Array<BhvGraphState>, 
+/**
+ * From one state to the other, by their index. Those of the selected state aren't in it, as each of its transitions has a link.
+ */
+links: Array<[number, number]>, 
+/**
+ * How many states and links there was no room for.
+ */
+hiddenStates: number, hiddenLinks: number, };
+
+export type BhvGraphState = { object: number, index: number, label: string, id: number, kind: number, 
+/**
+ * The TAE animation that it plays.
+ */
+animation: number | null, 
+/**
+ * How many transitions lead to it.
+ */
+incoming: number, isInPreamble: boolean, 
+/**
+ * In the order in which the game tries them.
+ */
+transitions: Array<BhvGraphTransition>, column: number, row: number, };
+
+export type BhvGraphTransition = { object: number, index: number, target: number, conditions: number, 
+/**
+ * All there is to say about one of the selected state. Empty for others.
+ */
+tip: string, };
+
 export type BhvHexKind = "U8" | "S8" | "S16" | "S32" | "F32" | "Bytes";
 
 /**
@@ -132,7 +178,7 @@ export type BhvTool = "Search" | "UsedBy" | "Problems";
 /**
  * An edit of the menus. What was made or moved is selected after it.
  */
-export type BhvUiEdit = { "kind": "AddState", file: DocId, } | { "kind": "AddAnimation", file: DocId, } | { "kind": "AddTransition", state: number, target: number | null, } | { "kind": "AddCondition", transition: number, } | { "kind": "Duplicate", object: number, } | { "kind": "Delete", object: number, } | { "kind": "Move", object: number, by: number, };
+export type BhvUiEdit = { "kind": "AddState", file: DocId, } | { "kind": "AddAnimation", file: DocId, } | { "kind": "AddTransition", state: number, target: number | null, } | { "kind": "Retarget", transition: number, target: number, } | { "kind": "AddCondition", transition: number, } | { "kind": "Duplicate", object: number, } | { "kind": "Delete", object: number, } | { "kind": "Move", object: number, by: number, };
 
 export type BhvUsedBy = { scope: BhvScope, reference: BhvReference, };
 
@@ -140,6 +186,12 @@ export type BhvUsedBy = { scope: BhvScope, reference: BhvReference, };
  * Opens or closes a row of one of the trees.
  */
 export type OpenBhvRow = { row: number, open: boolean, };
+
+export type ShowBhvGraph = { 
+/**
+ * How far from the selected state, at most 2. 0 for all states. Null for what suits the file.
+ */
+steps: number | null, };
 
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {
@@ -159,6 +211,7 @@ export const kinds = {
   'bhv/search': 'task',
   'bhv/used-by': 'task',
   'bhv/check': 'task',
+  'bhv/graph': 'query',
   'bhv/open': 'edit',
 } as const
 
@@ -177,6 +230,7 @@ declare module '$lib/api' {
     'bhv/search/fields': { args: null; result: Array<BhvSearchField> }
     'bhv/report': { args: BhvTool; result: BhvReport | null }
     'bhv/used-by/selected': { args: null; result: BhvReference | null }
+    'bhv/graph': { args: ShowBhvGraph; result: BhvGraph | null }
     'bhv/open': { args: OpenBhvRow; result: null }
   }
   interface ProjectTasks {

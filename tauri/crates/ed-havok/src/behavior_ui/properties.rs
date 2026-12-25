@@ -135,24 +135,10 @@ impl PropertyProvider for NameProperties {
         // The number of a variable is in the tip of its name, as in C#
         rows.extend(is_event.then_some(index));
         for (path, label, tip, place) in named.groups() {
-            let inside: Vec<_> = open.iter().filter_map(|open| open.strip_prefix(path)?.strip_prefix('.')).collect();
-            let inside: Vec<_> = inside.into_iter().map(str::to_owned).collect();
-            let fields = object_rows(project, named.doc, &place, target.view, &inside)?;
-            rows.push(PropertyRow {
-                path: path.to_owned(),
-                help: tip.map(|tip| words.get(tip).to_owned()).unwrap_or_default(),
-                children: fields.iter().filter(|row| row.depth == 0).count() as u32,
-                read_only: true,
-                ..PropertyRow::new(words.get(label).to_owned(), Widget::Group, "")
-            });
-            // The group is open until it is closed
-            if !open.iter().any(|open| open == path) {
-                rows.extend(fields.into_iter().map(|row| PropertyRow {
-                    path: format!("{path}.{}", row.path),
-                    depth: row.depth.saturating_add(1),
-                    ..row
-                }));
-            }
+            let label = words.get(label).to_owned();
+            let mut group = group(project, (named.doc, &place), target.view, path, label, open)?;
+            group[0].help = tip.map(|tip| words.get(tip).to_owned()).unwrap_or_default();
+            rows.extend(group);
         }
         Ok(rows)
     }
@@ -184,8 +170,35 @@ impl PropertyProvider for NameProperties {
     }
 }
 
+/// The fields of an object below a row of its own, with the path of that before theirs. Being in `open` closes it.
+pub(super) fn group(
+    project: &Project,
+    (doc, place): (&HavokDoc, &Place),
+    view: Option<u32>,
+    path: &str,
+    label: String,
+    open: &[String],
+) -> Result<Vec<PropertyRow>> {
+    let inside = open.iter().filter_map(|open| open.strip_prefix(path)?.strip_prefix('.'));
+    let fields = object_rows(project, doc, place, view, &inside.map(str::to_owned).collect::<Vec<_>>())?;
+    let mut rows = vec![PropertyRow {
+        path: path.to_owned(),
+        children: fields.iter().filter(|row| row.depth == 0).count() as u32,
+        read_only: true,
+        ..PropertyRow::new(label, Widget::Group, "")
+    }];
+    if !open.iter().any(|open| open == path) {
+        rows.extend(fields.into_iter().map(|row| PropertyRow {
+            path: format!("{path}.{}", row.path),
+            depth: row.depth.saturating_add(1),
+            ..row
+        }));
+    }
+    Ok(rows)
+}
+
 /// The same edit of another path.
-fn at_path(edit: &PropertyEdit, new: String) -> PropertyEdit {
+pub(super) fn at_path(edit: &PropertyEdit, new: String) -> PropertyEdit {
     let mut edit = edit.clone();
     match &mut edit {
         PropertyEdit::Set { path, .. }

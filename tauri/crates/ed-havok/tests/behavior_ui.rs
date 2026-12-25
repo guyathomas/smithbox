@@ -218,3 +218,91 @@ fn other_files_have_no_such_views() {
     page.0.follow("behavior").unwrap();
     assert!(page.info().is_null() == page.outline().is_empty());
 }
+
+fn view_of_graph(page: &Page) -> Value {
+    page.0.call("behavior/graph/view", json!({ "view": 0 })).unwrap()
+}
+
+fn graph_of(page: &Page, machine: &Value) -> Value {
+    page.0.call("behavior/graph", json!({ "view": 0, "machine": machine })).unwrap()
+}
+
+/// The state machine that the graph shows, with the ones above it.
+fn machines(page: &Page) -> Vec<String> {
+    let view = view_of_graph(page);
+    let path = view["path"].as_array().unwrap().iter().chain([&view["machine"]]);
+    path.map(|crumb| crumb["name"].as_str().unwrap().to_owned()).collect()
+}
+
+#[test]
+fn the_graph_follows_the_selection() {
+    let page = Page::new();
+    // Until something is selected, it is the first one of the file
+    assert_eq!(view_of_graph(&page)["follows"], true);
+    page.pick("Clips", "a000_002001_Clip", "Replace");
+    assert_eq!(machines(&page), ["Root_SM", "Locomotion_SM"]);
+    // An event is in no state machine: then it is that of the outline
+    page.pick("Events", "1", "Replace");
+    assert_eq!(machines(&page), ["Root_SM"]);
+    page.pick("Clips", "a000_002001_Clip", "Replace");
+
+    let above = view_of_graph(&page)["path"][0]["object"].clone();
+    let open = |machine: &Value| {
+        page.0.call::<()>("behavior/graph/open", json!({ "view": 0, "machine": machine })).unwrap();
+    };
+    open(&above);
+    let view = view_of_graph(&page);
+    assert_eq!((&view["follows"], &view["canGoBack"]), (&json!(false), &json!(true)));
+    let states = graph_of(&page, &above)["states"].as_array().unwrap().clone();
+    let nested = states.iter().find(|state| state["name"] == "Locomotion").unwrap();
+    open(&nested["machine"]);
+    assert_eq!(machines(&page), ["Root_SM", "Locomotion_SM"]);
+    page.0.call::<()>("behavior/graph/back", json!({ "view": 0 })).unwrap();
+    assert_eq!(machines(&page), ["Root_SM"]);
+    // What is selected doesn't matter any more
+    page.pick("Clips", "a000_002001_Clip", "Replace");
+    assert_eq!(machines(&page), ["Root_SM"]);
+    page.0.call::<()>("behavior/graph/follow", json!({ "view": 0, "follows": true })).unwrap();
+    assert_eq!(machines(&page), ["Root_SM", "Locomotion_SM"]);
+}
+
+#[test]
+fn the_properties_are_those_of_the_graph() {
+    let page = Page::new();
+    page.pick("Clips", "a000_002001_Clip", "Replace");
+    let machine = view_of_graph(&page)["machine"]["object"].clone();
+    let graph = graph_of(&page, &machine);
+    let select = |state: &Value, transitions: &[Value]| {
+        let args = json!({ "view": 0, "state": state, "transitions": transitions });
+        page.0.call::<()>("behavior/graph/select", args).unwrap();
+    };
+    let edited = || page.0.call::<Value>("behavior/view/edited", json!({ "view": 0 })).unwrap();
+
+    let state = &graph["states"][0]["object"];
+    select(state, &[]);
+    assert_eq!((&view_of_graph(&page)["state"], &edited()["object"]), (state, state));
+    // The Contents window goes on with its own
+    assert!(page.selected()["label"].as_str().unwrap().starts_with("a000_002001"));
+
+    let link = &graph["links"][0];
+    let transitions: Vec<_> =
+        link["transitions"].as_array().unwrap().iter().map(|transition| transition["object"].clone()).collect();
+    select(&Value::Null, &transitions);
+    assert_eq!(view_of_graph(&page)["transitions"], json!(transitions));
+    assert_eq!(page.target()["objects"], json!(transitions));
+    let field = || {
+        let rows = page.properties(&[]);
+        rows.iter().find(|row| row["path"] == "0.m_priority").unwrap()["cells"][0]["text"][0].clone()
+    };
+    let before = field();
+    page.edit(json!({ "kind": "Set", "path": "0.m_priority", "text": ["7"] }));
+    assert_eq!(field(), "7");
+    page.undo();
+    assert_eq!(field(), before);
+
+    select(&Value::Null, &[]);
+    assert_eq!(edited(), page.selected());
+    select(state, &[]);
+    page.pick("Clips", "a000_002001_Clip", "Replace");
+    assert_eq!(edited(), page.selected());
+}

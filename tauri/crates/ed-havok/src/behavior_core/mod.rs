@@ -12,6 +12,7 @@ mod copier;
 mod diff;
 mod events;
 mod file_index;
+mod graph;
 mod name_tables;
 mod names;
 mod outline;
@@ -33,6 +34,7 @@ pub use diff::{BehaviorChange, ChangeStatus, FieldChange, FieldText, Revert, Sub
 pub use events::{EventUse, EventUseKind};
 pub(crate) use file_index::lock;
 pub use file_index::{behavior_binders, find_behavior_binder, BehaviorFiles, FileNames, IndexProgress};
+pub use graph::{lay_out, StateLink};
 pub(crate) use name_tables::SavedNames;
 pub use name_tables::{add_names, LongerTable, NameTable};
 pub use names::Names;

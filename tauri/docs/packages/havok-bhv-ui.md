@@ -29,7 +29,7 @@ Links: `behavior/select/<binder>/<file>`, and behind that `/<state>` or `/animat
 
 ## Left to others
 
-- The Graph window: havok-node-graph. The viewport with the character: havok-behavior-tools.
+- The viewport with the character: havok-behavior-viewer.
 
 ## To verify by hand
 

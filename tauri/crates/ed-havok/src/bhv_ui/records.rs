@@ -30,7 +30,7 @@ pub(super) fn read_i32(data: &[u8], offset: usize) -> Option<i32> {
 }
 
 /// The index of the animation record that a state plays. -1 for none.
-fn animation_of(state: &State) -> i32 {
+pub(super) fn animation_of(state: &State) -> i32 {
     read_i16(&state.body, v12::BODY_ANIMATION_INDEX).map_or(-1, i32::from)
 }
 
@@ -52,7 +52,7 @@ pub(super) fn incoming(bhv: &Bhv, state: usize) -> impl Iterator<Item = (usize, 
 }
 
 /// How many transitions lead to each state.
-fn incoming_counts(bhv: &Bhv) -> Vec<usize> {
+pub(super) fn incoming_counts(bhv: &Bhv) -> Vec<usize> {
     let mut counts = vec![0; bhv.states.len()];
     for transition in bhv.states.iter().flat_map(|state| &state.transitions) {
         let target = usize::try_from(transition.target_state_index).ok();

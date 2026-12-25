@@ -6,6 +6,7 @@
 //! [`target`].
 
 mod actions;
+mod graph;
 mod info;
 mod names;
 mod objects;
@@ -22,6 +23,7 @@ use ts_rs::TS;
 
 pub(crate) use actions::{act, Made};
 pub(crate) use actions::{ask_registration, Registration};
+use graph::InGraph;
 pub use info::{BehaviorSelected, BehaviorViewInfo};
 pub(crate) use names::NameRow;
 pub(crate) use objects::animations;
@@ -42,6 +44,7 @@ pub fn register(r: &mut Registry) {
     uses::register(r);
     info::register(r);
     properties::register(r);
+    graph::register(r);
     actions::register(r);
 }
 
@@ -186,8 +189,24 @@ pub(crate) fn target(project: &Project, view: HistoryId) -> Result<Chosen> {
     if shown.state.contents == BehaviorContents::Objects {
         return Ok(Chosen::Elsewhere);
     }
-    let Some(place) = shown.chosen() else { return Ok(Chosen::Nothing(shown.doc.id)) };
+    let target = |source: &str, places: &[Place]| Target {
+        source: source.to_owned(),
+        objects: places.iter().map(|place| shown.id(place)).collect(),
+        view: Some(view.view),
+    };
+    let place = match shown.in_graph() {
+        Some(InGraph::Transitions(places)) => {
+            let target = target(graph::LINK, &places);
+            return Ok(places
+                .into_iter()
+                .next()
+                .map_or(Chosen::Nothing(shown.doc.id), |place| Chosen::Entry(shown.doc.id, place, target)));
+        }
+        Some(InGraph::State(place)) => Some(place),
+        None => shown.chosen(),
+    };
+    let Some(place) = place else { return Ok(Chosen::Nothing(shown.doc.id)) };
     let source = if shown.is_name(&place) { properties::NAMES } else { OBJECTS };
-    let target = Target { source: source.to_owned(), objects: vec![shown.id(&place)], view: Some(view.view) };
+    let target = target(source, std::slice::from_ref(&place));
     Ok(Chosen::Entry(shown.doc.id, place, target))
 }
