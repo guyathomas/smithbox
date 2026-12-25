@@ -1591,6 +1591,7 @@ dependencies = [
  "sb-core",
  "sb-edit",
  "sb-fields",
+ "sb-gfx",
  "sb-io",
  "sb-params",
  "sb-project",

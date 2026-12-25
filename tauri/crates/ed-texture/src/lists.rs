@@ -162,7 +162,7 @@ struct KnownFiles {
 impl Part for FileIds {}
 
 impl FileIds {
-    fn id(&self, project: &Project, entry: &FileEntry) -> u32 {
+    pub(crate) fn id(&self, project: &Project, entry: &FileEntry) -> u32 {
         let mut known = self.0.lock();
         if let Some(id) = known.ids.get(entry.path.key()) {
             return *id;
@@ -173,7 +173,7 @@ impl FileIds {
         id
     }
 
-    fn entry(&self, id: u32) -> Option<FileEntry> {
+    pub(crate) fn entry(&self, id: u32) -> Option<FileEntry> {
         self.0.lock().entries.get(&id).cloned()
     }
 }
@@ -197,11 +197,11 @@ struct OfView {
     exact: bool,
 }
 
-fn args<T: DeserializeOwned>(args: &Json) -> Result<T> {
+pub(crate) fn args<T: DeserializeOwned>(args: &Json) -> Result<T> {
     T::deserialize(args).map_err(|error| AppError::invalid(error.to_string()))
 }
 
-fn view(project: &Project, number: u32) -> Result<&TextureView> {
+pub(crate) fn view(project: &Project, number: u32) -> Result<&TextureView> {
     project.parts.get::<TextureViews>()?.get(number)
 }
 
@@ -211,11 +211,11 @@ fn container<'a>(project: &'a Project, view: &TextureView) -> Result<Option<&'a 
     Ok(view.container().and_then(|path| bank.find(path)))
 }
 
-fn one(selection: &ListSelection) -> Option<u32> {
+pub(crate) fn one(selection: &ListSelection) -> Option<u32> {
     selection.active.or(selection.ids.last().copied())
 }
 
-fn flag(is_it: bool) -> String {
+pub(crate) fn flag(is_it: bool) -> String {
     if is_it { "1" } else { "" }.to_owned()
 }
 

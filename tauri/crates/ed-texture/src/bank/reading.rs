@@ -76,7 +76,7 @@ impl Reader {
     }
 
     /// One file of a container.
-    pub(super) fn data(&self, fs: &dyn FileSystem, path: &VfsPath) -> Result<Arc<[u8]>> {
+    pub(crate) fn data(&self, fs: &dyn FileSystem, path: &VfsPath) -> Result<Arc<[u8]>> {
         let failed = |key, error| self.failed(key, path.as_str(), error);
         let data = fs.try_read(path).map_err(|error| failed("TEXVIEW_DataSetup_Log_Failed_VFS_Read", error))?;
         data.ok_or_else(|| failed("TEXVIEW_DataSetup_Log_Failed_VFS_Find", fs.missing(path)))

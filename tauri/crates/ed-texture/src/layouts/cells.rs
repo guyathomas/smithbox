@@ -217,7 +217,7 @@ pub(super) fn with_failed(mut report: ImportReport, failed: Vec<String>) -> Impo
     report
 }
 
-pub(super) fn whole(size: (i32, i32)) -> (usize, usize) {
+pub(crate) fn whole(size: (i32, i32)) -> (usize, usize) {
     (size.0.max(0) as usize, size.1.max(0) as usize)
 }
 

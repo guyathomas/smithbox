@@ -33,7 +33,7 @@ test('from a project to the saved textures', async ({ page }) => {
   const tools = page.locator('[data-panel^="texture/tools"]')
 
   // The icons are of the game, and there is no copy of them in the project yet
-  await files.getByRole('combobox').click()
+  await files.getByRole('combobox', { name: /^Category/ }).click()
   await page.getByRole('option', { name: 'Menu', exact: true }).click()
   await files.getByRole('textbox').fill('02_title')
   await project.row(page, 'files', '/menu/hi/02_title').click()
@@ -70,8 +70,8 @@ test('from a project to the saved textures', async ({ page }) => {
   await tools.getByRole('tab', { name: 'Export' }).click()
   const out = join(project.folder(), 'out')
   mkdirSync(out)
-  await tools.getByRole('textbox').fill(out)
-  await tools.getByRole('textbox').press('Tab')
+  await tools.getByRole('textbox', { name: 'Export Folder' }).fill(out)
+  await tools.getByRole('textbox', { name: 'Export Folder' }).press('Tab')
   await tools.getByRole('combobox').click()
   await page.getByRole('option', { name: 'PNG' }).click()
   await tools.getByRole('button', { name: 'Export Texture' }).click()

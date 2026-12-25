@@ -27,6 +27,10 @@ pub struct TextureView {
     wanted: Option<Wanted>,
     /// Nothing was selected since the container was.
     is_new: bool,
+    /// The movie that is shown while `shows_movies`. It may still have to be opened.
+    movie: Option<VfsPath>,
+    /// The view shows a movie, and not a texture. Selecting a texture or a container ends that.
+    shows_movies: bool,
 }
 
 /// What a link asks for.
@@ -67,8 +71,18 @@ impl TextureView {
         self.texture
     }
 
+    /// The path of the movie, which needn't be open. It stays while the view shows textures.
+    pub fn movie(&self) -> Option<&VfsPath> {
+        self.movie.as_ref()
+    }
+
+    pub fn shows_movies(&self) -> bool {
+        self.shows_movies
+    }
+
     fn select_container(&mut self, path: VfsPath, wanted: Option<Wanted>) {
-        *self = Self { container: Some(path), tpf: None, texture: None, wanted, is_new: true };
+        let movie = self.movie.take();
+        *self = Self { container: Some(path), wanted, is_new: true, movie, ..Self::default() };
     }
 
     /// Of an open container, without another selection since it was selected.
@@ -102,7 +116,7 @@ impl TextureView {
 
     /// `None` selects no texture.
     fn select(&mut self, tpf: u32, texture: Option<u32>) {
-        (self.tpf, self.texture, self.is_new) = (Some(tpf), texture, false);
+        (self.tpf, self.texture, self.is_new, self.shows_movies) = (Some(tpf), texture, false, false);
     }
 }
 
@@ -135,8 +149,9 @@ impl TextureViews {
         let shown = views.views.get_mut(view as usize).and_then(Option::as_mut).ok_or_else(closed)?;
         let old = shown.clone();
         change(shown);
-        let (is_other, has_moved) =
-            (old.container != shown.container, (old.tpf, old.texture) != (shown.tpf, shown.texture));
+        let is_other =
+            old.container != shown.container || (&old.movie, old.shows_movies) != (&shown.movie, shown.shows_movies);
+        let has_moved = (old.tpf, old.texture) != (shown.tpf, shown.texture);
         if is_other {
             emit(project, view, ViewChange::Active);
         }
@@ -149,6 +164,38 @@ impl TextureViews {
     /// Shows a container. When it isn't open, run [`read`] for the view.
     pub fn select_container(project: &mut Project, view: u32, path: VfsPath) -> Result<()> {
         Self::show(project, view, path, None)
+    }
+
+    /// Shows a movie. When it isn't open, run `texture/movie/read` for the view.
+    pub fn select_movie(project: &mut Project, view: u32, path: VfsPath) -> Result<()> {
+        if !crate::movies::bank::movies(project)?.iter().any(|entry| entry.path == path) {
+            return Err(AppError::not_found("It isn't one of the movies"));
+        }
+        Self::update(project, view, |view| (view.movie, view.shows_movies) = (Some(path), true))
+    }
+
+    /// Shows the movies, or the textures again.
+    pub fn show_movies(project: &mut Project, view: u32, movies: bool) -> Result<()> {
+        if movies && crate::movies::bank::movies(project)?.is_empty() {
+            return Err(AppError::refused("The game has no Scaleform movies"));
+        }
+        Self::update(project, view, |view| view.shows_movies = movies)
+    }
+
+    /// Tells all views that what they show can look different.
+    pub(crate) fn refresh(project: &Project) {
+        let Ok(views) = project.parts.get::<Self>() else { return };
+        for (number, _) in views.open_views() {
+            emit(project, number, ViewChange::Active);
+        }
+    }
+
+    /// Tells the views of a movie that it is open now.
+    pub(crate) fn movie_opened(project: &Project, path: &VfsPath) {
+        let Ok(views) = project.parts.get::<Self>() else { return };
+        for (number, _) in views.open_views().filter(|(_, view)| view.movie() == Some(path)) {
+            emit(project, number, ViewChange::Active);
+        }
     }
 
     fn show(project: &mut Project, view: u32, path: VfsPath, wanted: Option<Wanted>) -> Result<()> {

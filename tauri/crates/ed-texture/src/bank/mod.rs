@@ -52,6 +52,8 @@ pub struct TextureBank {
     gone_textures: HashMap<u32, (u32, Texture)>,
     /// The keys of the containers that the project's folder has.
     own: HashSet<String>,
+    /// Goes up with each change to a texture or file.
+    version: u32,
     /// What "Copy" took, for all views.
     clipboard: Arc<Vec<Texture>>,
 }
@@ -89,6 +91,7 @@ impl TextureBank {
             gone_files: HashMap::new(),
             gone_textures: HashMap::new(),
             own,
+            version: 0,
             clipboard: Arc::default(),
         }
     }
@@ -133,6 +136,11 @@ impl TextureBank {
         Err(gone())
     }
 
+    /// Goes up with each change to a texture or file, and with each container that is opened.
+    pub fn version(&self) -> u32 {
+        self.version.wrapping_add(self.containers.len() as u32)
+    }
+
     pub fn clipboard(&self) -> &Arc<Vec<Texture>> {
         &self.clipboard
     }
@@ -147,6 +155,7 @@ impl TextureBank {
         file: u32,
         change: impl FnOnce(&mut ContainerFile) -> Result<R>,
     ) -> Result<(DocId, R)> {
+        self.version += 1;
         let place = self.containers.iter_mut().find_map(|container| {
             let (doc, saves) = (container.doc, container.saves());
             Some((doc, saves, container.files_mut().iter_mut().find(|other| other.id == file)?))
@@ -223,6 +232,7 @@ impl TextureBank {
 
     /// Behind the end is the end.
     pub(crate) fn insert_file(&mut self, doc: DocId, index: usize, file: ContainerFile) -> Result<()> {
+        self.version += 1;
         let container = self.containers.iter_mut().find(|container| container.doc == doc).ok_or_else(gone)?;
         let mut file = self.gone_files.remove(&file.id).map_or(file, |(_, file)| file);
         // The container can have been saved without it
@@ -233,6 +243,7 @@ impl TextureBank {
     }
 
     pub(crate) fn remove_file(&mut self, file: u32) -> Result<(DocId, usize, ContainerFile)> {
+        self.version += 1;
         for container in &mut self.containers {
             if let Some(index) = container.files().iter().position(|other| other.id == file) {
                 let removed = container.files_mut().remove(index);

@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use common::{binder, dds, fixture, from_base64, layout, layout_binder, project, tpf, World};
+use common::{binder, dds, fixture, from_base64, gfx, layout, layout_binder, project, tpf, World};
 use sb_assets::tpf::Texture;
 use sb_containers::DcxType;
 use sb_contract::event::ViewChange;
@@ -49,6 +49,8 @@ fn the_project_of_the_browser_test() {
     let files = case["Files"].as_object().unwrap().iter();
     let files = files.map(|(name, data)| (name.clone(), from_base64(data.as_str().unwrap())));
     let own = [
+        ("game/menu/01_000_fe.gfx", gfx::menu()),
+        ("game/menu/01_001_fe_soul.gfx", gfx::icons()),
         ("game/menu/hi/02_title.tpf.dcx", sheet(&["SB_Icons_00", "SB_Icons_01"], (512, 256))),
         ("project/menu/hi/01_common.tpf.dcx", sheet(&["SB_Icons_00"], (512, 256))),
         ("project/menu/hi/01_common.sblytbnd.dcx", icon_layout(7, 64)),

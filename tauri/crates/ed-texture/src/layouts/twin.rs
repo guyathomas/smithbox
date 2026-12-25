@@ -72,22 +72,29 @@ struct Found {
 }
 
 /// A low sheet that can be edited.
-struct Low {
+pub(crate) struct Low {
     path: VfsPath,
-    atlas: u32,
-    sheet: Sheet,
+    pub atlas: u32,
+    pub sheet: Sheet,
     docs: Vec<DocId>,
 }
 
 /// `None` when the sheet of the view isn't a high one, and otherwise the low one, or why there is none.
 fn find(cx: &TaskContext, view: u32) -> Result<Option<std::result::Result<Low, String>>> {
+    let (atlas, name) = cx.read(|project| {
+        let edited = Edited::shown(project, view)?;
+        Ok((edited.atlas.id, edited.sheet.name))
+    })?;
+    find_for(cx, atlas, name)
+}
+
+/// The same for the atlas of a sheet.
+pub(crate) fn find_for(cx: &TaskContext, atlas: u32, name: String) -> Result<Option<std::result::Result<Low, String>>> {
     let words = cx.shared().get::<Localization>();
     let found = cx.read(|project| {
-        let edited = Edited::shown(project, view)?;
-        let bank = project.parts.get::<LayoutBank>()?;
-        let entry = &bank.atlas(edited.atlas.id)?.container.entry;
+        let entry = &project.parts.get::<LayoutBank>()?.atlas(atlas)?.container.entry;
         let Some(path) = entry.as_ref().and_then(low_path) else { return Ok(None) };
-        find_layout(project, &words, path, &edited.sheet.name).map(|found| Some((found, edited.sheet.name.clone())))
+        find_layout(project, &words, path, &name).map(|found| Some((found, name.clone())))
     })?;
     let (found, name) = match found {
         None => return Ok(None),

@@ -8,6 +8,7 @@ fn the_page_has_the_types_of_the_commands() {
     assert_bindings("ed-texture/edit", ed_texture::edit::register);
     assert_bindings("ed-texture/layouts", ed_texture::layouts::register);
     assert_bindings("ed-texture/lists", ed_texture::lists::register);
+    assert_bindings("ed-texture/movies", ed_texture::movies::register);
     assert_bindings("ed-texture/pictures", ed_texture::pictures::register);
     assert_bindings("ed-texture/transfer", ed_texture::transfer::register);
 }

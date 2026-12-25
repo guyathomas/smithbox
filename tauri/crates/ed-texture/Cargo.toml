@@ -16,6 +16,7 @@ sb-assets.workspace = true
 sb-containers.workspace = true
 sb-fields.workspace = true
 sb-io.workspace = true
+sb-gfx = { path = "../sb-gfx" }
 sb-params.workspace = true
 sb-texture = { path = "../sb-texture" }
 ed-param.workspace = true

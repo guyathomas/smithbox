@@ -1,0 +1,94 @@
+{
+  "Entries": [
+    [
+      "MENU_Icon_*",
+      "Any"
+    ],
+    [
+      "MENU_Icon_00000.tga",
+      "Exact"
+    ],
+    [
+      "*_00001",
+      "One"
+    ],
+    [
+      "Menu_icon_0*1",
+      "Long"
+    ],
+    [
+      "a.b[c]",
+      "Odd"
+    ],
+    [
+      "*x*y*",
+      "XY"
+    ],
+    [
+      "Empty*",
+      ""
+    ]
+  ],
+  "Names": [
+    {
+      "Name": "MENU_Icon_00000.tga",
+      "Stem": "menu_icon_00000",
+      "Substitute": "Exact"
+    },
+    {
+      "Name": "menu_icon_00002.TGA",
+      "Stem": "menu_icon_00002",
+      "Substitute": "Any"
+    },
+    {
+      "Name": "W:\\menu\\MENU_Icon_00001.tif.tga",
+      "Stem": "menu_icon_00001",
+      "Substitute": "Long"
+    },
+    {
+      "Name": "other_00001.png",
+      "Stem": "other_00001",
+      "Substitute": "One"
+    },
+    {
+      "Name": "A.B[C].dds",
+      "Stem": "a.b[c]",
+      "Substitute": "Odd"
+    },
+    {
+      "Name": "axby.psd",
+      "Stem": "axby",
+      "Substitute": "XY"
+    },
+    {
+      "Name": "ayx",
+      "Stem": "ayx",
+      "Substitute": null
+    },
+    {
+      "Name": "Empty_1.tga",
+      "Stem": "empty_1",
+      "Substitute": ""
+    },
+    {
+      "Name": "none.tga",
+      "Stem": "none",
+      "Substitute": null
+    },
+    {
+      "Name": ".tga",
+      "Stem": ".tga",
+      "Substitute": null
+    },
+    {
+      "Name": "MENU_Icon_00011.txt",
+      "Stem": "menu_icon_00011.txt",
+      "Substitute": "Any"
+    },
+    {
+      "Name": "",
+      "Stem": "",
+      "Substitute": null
+    }
+  ]
+}

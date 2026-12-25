@@ -1,7 +1,7 @@
 //! Pictures of textures: parts of them for the viewer, and small ones for everyone else.
 
 mod thumbnails;
-mod viewer;
+pub(crate) mod viewer;
 
 use std::sync::Arc;
 

@@ -1,0 +1,25 @@
+{
+  "Entries": [
+    { "Key": "TEXVIEW_Mode", "Text": "Mode" },
+    { "Key": "TEXVIEW_Movie_Show", "Text": "Show {0}" },
+    { "Key": "TEXVIEW_Movie_Hide", "Text": "Hide {0}" },
+    { "Key": "TEXVIEW_Movie_Path_TT", "Text": "The instance name path from the root, as the game addresses it. Unnamed levels are shown as [depth]." },
+    { "Key": "TEXVIEW_Movie_Align_Left", "Text": "Left" },
+    { "Key": "TEXVIEW_Movie_Align_Right", "Text": "Right" },
+    { "Key": "TEXVIEW_Movie_Align_Center", "Text": "Center" },
+    { "Key": "TEXVIEW_Movie_Align_Justify", "Text": "Justify" },
+    { "Key": "TEXVIEW_Movie_Step_Move", "Text": "Move Instance" },
+    { "Key": "TEXVIEW_Movie_Step_X", "Text": "Change X" },
+    { "Key": "TEXVIEW_Movie_Step_Y", "Text": "Change Y" },
+    { "Key": "TEXVIEW_Movie_Step_Scale", "Text": "Scale Instance" },
+    { "Key": "TEXVIEW_Movie_Step_Rotation", "Text": "Rotate Instance" },
+    { "Key": "TEXVIEW_Movie_Step_Color", "Text": "Change Colour" },
+    { "Key": "TEXVIEW_Movie_Step_Name", "Text": "Rename Instance" },
+    { "Key": "TEXVIEW_Movie_Step_Label", "Text": "Rename Frame Label" },
+    { "Key": "TEXVIEW_Movie_Step_Image", "Text": "Change Image Name" },
+    { "Key": "TEXVIEW_Movie_Step_Text", "Text": "Change Text Field" },
+    { "Key": "TEXVIEW_ScaleformConfig_Matches", "Text": "Names that match" },
+    { "Key": "TEXVIEW_IconInjector_Scanning", "Text": "Looking for movies with item icons" },
+    { "Key": "TEXVIEW_IconInjector_None", "Text": "No movie of this game has pages of item icons." }
+  ]
+}

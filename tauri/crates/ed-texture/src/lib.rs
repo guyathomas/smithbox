@@ -1,4 +1,4 @@
-//! The Texture Editor: the containers with textures of the games, with everything but the Scaleform movies.
+//! The Texture Editor: the containers with textures of the games, and the menus and HUDs in Scaleform movies.
 //!
 //! - [`bank`]: the containers of the project and the game: opening, saving, copying, and comparing with the game's.
 //! - [`edit`]: the views and every edit, each of which is one step to undo.
@@ -7,14 +7,16 @@
 //! - [`pictures`]: what the viewer shows, and small pictures for everyone else.
 //! - [`transfer`]: importing images and exporting textures.
 //! - [`layouts`]: the named cells of icon sheets.
+//! - [`movies`]: the movies, their preview and the icons of items in them.
 //!
 //! `docs/packages/visual-texture-core.md` has all commands and what a page needs to know, and
-//! `docs/packages/visual-texture-layout.md` those of the layouts.
+//! `docs/packages/visual-texture-layout.md` those of the layouts, and `docs/packages/visual-texture-gfx-ui.md` those of the movies.
 
 pub mod bank;
 pub mod edit;
 pub mod layouts;
 pub mod lists;
+pub mod movies;
 pub mod pictures;
 pub mod props;
 pub mod transfer;
@@ -29,4 +31,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-texture/pictures", pictures::register);
     r.module("ed-texture/transfer", transfer::register);
     r.module("ed-texture/layouts", layouts::register);
+    r.module("ed-texture/movies", movies::register);
 }

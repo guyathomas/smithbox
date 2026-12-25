@@ -15,6 +15,8 @@ import type { TextureContainerState, TextureEntry, TpfInfo } from '../../../bind
 import type { TextureViewState } from '../../../bindings/ed-texture/edit'
 import type { TextureCategory } from '../../../bindings/ed-texture/lists'
 import type { CellGrid, CellRect } from '../../../bindings/ed-texture/layouts'
+import { MovieImages } from '../movie/images.svelte'
+import { MovieLook } from '../movie/look.svelte'
 
 export const run = (done: Promise<unknown>) => void done.catch(report)
 export const copyText = (text: string) => run(platform.writeClipboard(text))
@@ -114,6 +116,10 @@ export class Shared {
   readonly compared = new SvelteSet<string>()
   readonly importing = new Job<unknown>()
   readonly exporting = new Job<unknown>()
+  readonly movies = new Map<number, MovieLook>()
+  /** Opens the movie of a view. */
+  readonly readingMovies = new Map<number, Job<null>>()
+  readonly movieImages = new MovieImages()
   /** What the grid generator is set to. */
   grid = $state.raw(newGrid())
   /** How the last import or export went. */
@@ -122,6 +128,18 @@ export class Shared {
   lookOf(view: number): Look {
     const known = this.looks.get(view) ?? new Look()
     this.looks.set(view, known)
+    return known
+  }
+
+  movieLookOf(view: number): MovieLook {
+    const known = this.movies.get(view) ?? new MovieLook()
+    this.movies.set(view, known)
+    return known
+  }
+
+  readingMovieOf(view: number): Job<null> {
+    const known = this.readingMovies.get(view) ?? new Job<null>()
+    this.readingMovies.set(view, known)
     return known
   }
 
@@ -140,6 +158,9 @@ export function sharedOf(project: ProjectId): Shared {
     isWatched = true
     onEvent('projects-changed', ({ open }) => {
       for (const id of [...shared.keys()]) if (!open.some((project) => project.id === id)) shared.delete(id)
+    })
+    onEvent('doc-changed', ({ project }) => {
+      for (const look of shared.get(project)?.movies.values() ?? []) look.outdated()
     })
     onEvent('textures-saved', ({ project, files }) => {
       for (const file of files) shared.get(project)?.compared.delete(file)

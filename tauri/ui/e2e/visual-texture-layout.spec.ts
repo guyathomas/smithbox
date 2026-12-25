@@ -30,7 +30,7 @@ test('from the cells of a sheet to its saved layout', async ({ page }) => {
   const viewer = project.panel(page, 'viewer')
   const layout = project.panel(page, 'layout')
 
-  await files.getByRole('combobox').click()
+  await files.getByRole('combobox', { name: /^Category/ }).click()
   await page.getByRole('option', { name: 'Menu', exact: true }).click()
   await files.getByRole('textbox').fill('01_common')
   await project.row(page, 'files', '/menu/hi/01_common').click()
