@@ -15,6 +15,7 @@ use crate::break_data::BreakTemplates;
 use crate::check_search::VanillaMaps;
 use crate::generators::LoadedGenerators;
 use crate::havok_banks::HavokFiles;
+use crate::page::{Lists, Stored};
 use crate::placement_rules::PlacementRules;
 
 /// The Map Editor as the host knows it (`MapEditorScreen`).
@@ -41,6 +42,8 @@ impl Editor for MapEditor {
             project.parts.insert(HavokFiles::default());
             project.parts.insert(LoadedGenerators::default());
             project.parts.insert(BreakTemplates::default());
+            project.parts.insert(Lists::default());
+            project.parts.insert(Stored::load(project));
             Ok(())
         })
     }
@@ -66,6 +69,8 @@ impl Editor for MapEditor {
         project.parts.remove::<HavokFiles>();
         project.parts.remove::<LoadedGenerators>();
         project.parts.remove::<BreakTemplates>();
+        project.parts.remove::<Lists>();
+        project.parts.remove::<Stored>();
     }
 
     fn unsaved(&self, project: &Project) -> Vec<UnsavedFile> {

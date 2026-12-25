@@ -86,7 +86,12 @@ export type PickArgs = { view: number, map: string | null, };
 /**
  * Why the last save of a map failed (`MapContainer.SaveError`). It is kept until one works.
  */
-export type SaveError = { message: string, missing: MissingName | null, };
+export type SaveError = { message: string, missing: MissingName | null, 
+/**
+ * Another number for each save that the user asked for, which the page tells the user about once. Null after an
+ * automatic one, or when the settings say not to.
+ */
+attempt: number | null, };
 
 export type SelectArgs = { view: number, objects: Array<number>, mode: SelectMode, };
 
