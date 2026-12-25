@@ -2,7 +2,7 @@
 
 use std::collections::HashSet;
 
-use sb_core::matching::{contains_ignore_case, eq_ignore_case, is_same, parse_number, parse_numbers};
+use sb_core::matching::{eq_ignore_case, is_same, parse_number, parse_numbers, TextTest};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -183,30 +183,6 @@ pub(super) struct Filter {
     pub rows: Option<HashSet<u32>>,
 }
 
-/// An input for text (`GparamQueryMatcher.MatchText`). An empty one matches everything.
-pub(super) struct TextTest {
-    input: String,
-    exact: bool,
-}
-
-impl TextTest {
-    pub fn new(input: &str, exact: bool) -> Self {
-        Self { input: input.trim().to_owned(), exact }
-    }
-
-    /// Whether one of the texts matches.
-    pub fn matches(&self, texts: &[&str]) -> bool {
-        let is_match = |text: &&str| {
-            if self.exact {
-                eq_ignore_case(text.trim(), &self.input)
-            } else {
-                contains_ignore_case(text, &self.input)
-            }
-        };
-        self.input.is_empty() || texts.iter().filter(|text| !text.is_empty()).any(is_match)
-    }
-}
-
 /// An input for values (`GparamQueryMatcher.Compare`).
 ///
 /// Text is matched as text, and numbers as numbers, so that `1` finds 1.0. A vector or colour is a list of numbers: it equals an
@@ -223,11 +199,11 @@ pub(super) struct ValueTest {
 impl ValueTest {
     pub fn new(condition: &Condition, exact: bool) -> Self {
         let text = TextTest::new(&condition.value, exact);
-        let (mut low, mut high) = (parse_number(&text.input), parse_number(&condition.value2));
+        let (mut low, mut high) = (parse_number(text.input()), parse_number(&condition.value2));
         if low > high && high.is_some() {
             (low, high) = (high, low);
         }
-        let numbers = parse_numbers(&text.input);
+        let numbers = parse_numbers(text.input());
         Self { part: condition.part, comparison: condition.comparison, text, numbers, low, high }
     }
 
@@ -243,7 +219,7 @@ impl ValueTest {
             })
         };
         let is_text = || {
-            let is_input = |text: &str| eq_ignore_case(text.trim(), &self.text.input);
+            let is_input = |text: &str| eq_ignore_case(text.trim(), self.text.input());
             is_input(value) || option.is_some_and(is_input)
         };
         let any = |compare: fn(f64, f64) -> bool| match (self.numbers.as_deref(), numbers.as_deref()) {
@@ -253,7 +229,7 @@ impl ValueTest {
         match self.comparison {
             Comparison::Contains => self
                 .text
-                .exact
+                .is_exact()
                 .then(equals)
                 .flatten()
                 .unwrap_or_else(|| self.text.matches(&[value, option.unwrap_or_default()])),

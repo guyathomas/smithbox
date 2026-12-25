@@ -41,11 +41,13 @@ pub enum Wanted {
     },
 }
 
-/// An object by its place, for a link.
+/// What to select in a model, for a link or a search.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct Target {
-    kind: ObjectKind,
-    index: usize,
+pub(crate) enum Target {
+    /// The root, which stands for the header.
+    Root,
+    /// An object by its place. The id comes first, when it is still that of an object of the kind.
+    Object { kind: ObjectKind, index: usize, id: Option<u32> },
 }
 
 /// The file that a view lists the models of. It changes with every `view-changed` of the view, and when files are saved.
@@ -165,9 +167,35 @@ fn list_file(project: &mut Project, view: u32, file: u32) -> Result<()> {
     Ok(())
 }
 
+/// Shows a model, and an object of it or the root, in the view that has it, or else in this one. The page then loads the model when it isn't
+/// shown (`Jump` of `ModelQueryRunner.cs`).
+pub(crate) fn go_to(project: &mut Project, view: u32, (file, name): (u32, &str), target: Option<Target>) -> Result<()> {
+    let (bank, views) = (project.parts.get::<ModelBank>()?, project.parts.get::<ModelViews>()?);
+    let open = bank.find(file, name).map(|model| model.id);
+    let showing = open.and_then(|model| views.showing(model));
+    let view = showing.or_else(|| views.keeping(open?)).unwrap_or(view);
+    let shown = views.get(view)?;
+    if showing.is_some() && shown.loading().is_none() && shown.page.asked.is_none() {
+        list_file(project, view, file)?;
+        return target.map_or(Ok(()), |target| select(project, view, target));
+    }
+    ask(project, ChooseModel { view, file, load: Wanted::Named { name: name.to_owned(), or_first: false } })?;
+    ModelViews::page_mut(project, view)?.target = target;
+    Ok(())
+}
+
 fn select(project: &mut Project, view: u32, target: Target) -> Result<()> {
-    let object = super::shown(project, view)?.and_then(|model| model.objects(target.kind).get(target.index).copied());
-    let missing = || AppError::not_found(text(project, "MODEL_Link_No_Object", &[&target.index]));
+    let Some(model) = super::shown(project, view)? else { return Err(AppError::not_found("The view shows no model")) };
+    let Target::Object { kind, index, id } = target else {
+        let root = model.id.0;
+        ModelViews::select(project, view, &[], SelectMode::Replace)?;
+        ModelViews::page_mut(project, view)?.clicked = Some(root);
+        ModelViews::emit(project, view, ViewChange::Selection);
+        return Ok(());
+    };
+    let same = id.filter(|id| model.index(kind, *id).is_some());
+    let object = same.or_else(|| model.objects(kind).get(index).copied());
+    let missing = || AppError::not_found(text(project, "MODEL_Link_No_Object", &[&index]));
     let object = object.ok_or_else(missing)?;
     ModelViews::select(project, view, &[object], SelectMode::Replace)?;
     reveal(project, view, Some(object)).map(drop)
@@ -191,7 +219,7 @@ pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
                 kind => return Err(AppError::invalid(format!("There are no objects of the kind {kind}"))),
             };
             let wrong = |_| AppError::invalid(text(project, "MODEL_Command_Invalid_Select_Index", &[index]));
-            let target = Target { kind, index: index.parse().map_err(wrong)? };
+            let target = Target::Object { kind, index: index.parse().map_err(wrong)?, id: None };
             let shown = project.parts.get::<ModelViews>()?.get(view)?;
             if shown.loading().is_some() || shown.page.asked.is_some() {
                 ModelViews::page_mut(project, view)?.target = Some(target);

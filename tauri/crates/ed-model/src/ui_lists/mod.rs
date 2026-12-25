@@ -18,7 +18,9 @@ use serde::Deserialize;
 use serde_json::Value as Json;
 
 pub use choose::*;
+pub(crate) use choose::{go_to, Target};
 pub use contents::*;
+pub(crate) use files::alias_type;
 pub use files::*;
 pub use ref_ids::RefIds;
 
@@ -73,6 +75,14 @@ fn args<T: DeserializeOwned>(args: &Json) -> Result<T> {
 fn shown(project: &Project, view: u32) -> Result<Option<&ModelDoc>> {
     let model = project.parts.get::<ModelViews>()?.get(view)?.model();
     Ok(model.and_then(|model| project.parts.get::<ModelBank>().ok()?.doc(model)))
+}
+
+/// Whether the root of the contents is selected, and nothing else.
+pub(crate) fn is_root_selected(project: &Project, view: u32) -> Result<bool> {
+    let view = project.parts.get::<ModelViews>()?.get(view)?;
+    Ok(view.selection().is_empty()
+        && view.page.clicked.is_some()
+        && view.page.clicked == view.model().map(|model| model.0))
 }
 
 fn flag(is_it: bool) -> String {

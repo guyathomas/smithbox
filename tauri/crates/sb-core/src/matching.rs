@@ -88,6 +88,40 @@ pub fn contains_ignore_case(text: &str, part: &str) -> bool {
     part.is_empty() || text.windows(part.len()).any(|window| window == part)
 }
 
+/// An input for text (`MatchText` of the query matchers). An empty one matches everything.
+#[derive(Debug, Clone, Default)]
+pub struct TextTest {
+    input: String,
+    exact: bool,
+}
+
+impl TextTest {
+    pub fn new(input: &str, exact: bool) -> Self {
+        Self { input: input.trim().to_owned(), exact }
+    }
+
+    /// Without the space around it.
+    pub fn input(&self) -> &str {
+        &self.input
+    }
+
+    pub fn is_exact(&self) -> bool {
+        self.exact
+    }
+
+    /// Whether one of the texts matches.
+    pub fn matches(&self, texts: &[&str]) -> bool {
+        let is_match = |text: &&str| {
+            if self.exact {
+                eq_ignore_case(text.trim(), &self.input)
+            } else {
+                contains_ignore_case(text, &self.input)
+            }
+        };
+        self.input.is_empty() || texts.iter().filter(|text| !text.is_empty()).any(is_match)
+    }
+}
+
 /// `Regex.Replace` of a text, not of a pattern, with `RegexOptions.IgnoreCase | RegexOptions.CultureInvariant`.
 pub fn replace_ignore_case(text: &str, find: &str, with: &str) -> String {
     let find: Vec<_> = find.chars().map(fold).collect();

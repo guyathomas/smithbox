@@ -32,7 +32,7 @@ pub use kinds::{ModelList, ObjectKind};
 pub use loading::*;
 pub use meta::*;
 pub(crate) use reading::is_same;
-pub use reading::{has_grass, model_names, read_flver, read_model, read_vanilla, ModelFiles, Source};
+pub use reading::{has_grass, model_names, read_flver, read_flvers, read_model, read_vanilla, ModelFiles, Source};
 pub use saving::{can_have_edge, can_have_grass, is_written, pending_files, pending_model};
 pub use sidecar_index::{index_sidecars, ListIndex, SidecarIndex, SidecarKind};
 pub use tree::{parent, Tree};
