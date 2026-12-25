@@ -2,10 +2,12 @@ import type { Component } from 'svelte'
 import { expect, test } from 'vitest'
 import { page as screen, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import { ApiError } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import type { AnimationState } from '../../bindings/ed-animation/bank'
+import type { FbxFile, FbxOfClip, FbxTake } from '../../bindings/ed-animation/fbx'
 import type { AnimationTimeline } from '../../bindings/ed-animation/keying'
 import type { AnimationClipsState } from '../../bindings/ed-animation/page'
 import type { RetargetMap, RetargetPreset } from '../../bindings/ed-animation/retarget'
@@ -13,6 +15,7 @@ import type { AnimationLayers, AnimationTransition } from '../../bindings/ed-ani
 import Panel from '../hkx/Panel.test.svelte'
 import Batch from './tools/Batch.svelte'
 import Constraints from './tools/Constraints.svelte'
+import Fbx from './tools/Fbx.svelte'
 import { ConstraintForm } from './tools/forms.svelte'
 import Layers from './tools/Layers.svelte'
 import Poses from './tools/Poses.svelte'
@@ -37,6 +40,15 @@ setTexts({
   ANIM_Retarget_Run_Into: 'Retarget into {0}',
   ANIM_Retarget_Pick_Shown: 'Pick {0} shown',
   ANIM_Retarget_Clear_Picks: 'Clear {0}',
+  ANIM_Fbx_Export_Button: 'Export {0}',
+  ANIM_Fbx_Batch: '{0} picked',
+  ANIM_Fbx_Batch_Button: 'Export {0} clips',
+  ANIM_Fbx_Import_Name_Matches: '{0} of {1} match',
+  ANIM_Fbx_Import_File_Skeleton: '{0} joints, {1}',
+  ANIM_Fbx_Import_Replace: 'Replace {0}',
+  ANIM_Fbx_Import_New: 'Import as {0}',
+  ANIM_Fbx_Import_All: 'Import all {0}',
+  ANIM_Fbx_Reimport: 'Reimport from {0}',
 })
 
 const state: AnimationState = {
@@ -374,4 +386,128 @@ test('clips of another character are retargeted', async () => {
     { clips: [7], into: { kind: 'Clip', clip: 1 } },
     { clips: [7, 8], into: { kind: 'SourceId', template: 1, existing: 'Skip' } },
   ])
+})
+
+const ofClip: FbxOfClip = { clip: 1, rootMotion: true, rootBones: ['Master', 'Weapon'], importedFrom: null }
+const said = (text: string) => () => ({ text, warns: false })
+
+test('clips are exported to one file or to a folder', async () => {
+  let picked: string | null = null
+  const { sent } = await setup(Fbx, {
+    'animation/fbx/clip': () => ofClip,
+    'animation/clips/state': () => ({ ...clips, batch: [1, 2] }),
+    'animation/fbx/export': said('Written'),
+    'platform/pick-save-path': () => picked,
+    'platform/pick-folder': () => '/tmp/clips',
+  })
+  await button('Export a000_003000').click()
+  await expect.poll(() => sent('platform/pick-save-path')).toMatchObject([{ fileName: 'a000_003000.fbx' }])
+  expect(sent('animation/fbx/export')).toEqual([])
+
+  picked = '/tmp/walk.fbx'
+  await choose(/^ANIM_Fbx_Handedness/, 'ANIM_Fbx_Handedness_FlipX')
+  await screen.getByRole('checkbox', { name: 'ANIM_Fbx_Include_Mesh' }).click()
+  await button('Export a000_003000').click()
+  await expect.element(screen.getByText('Written')).toBeVisible()
+  await screen.getByRole('checkbox', { name: 'ANIM_Fbx_Root_Motion' }).click()
+  await button('Export 2 clips').click()
+  await expect.poll(() => sent('animation/fbx/export').length).toBe(2)
+  await choose(/^2 picked/, 'ANIM_Fbx_Batch_Per_Clip')
+  await button('Export 2 clips').click()
+  await expect.poll(() => sent('animation/fbx/export').length).toBe(3)
+  const common = { handedness: 'FlipX', mesh: true }
+  expect(sent('animation/fbx/export')).toEqual([
+    { ...common, clips: [1], rootMotion: true, to: { kind: 'File', path: '/tmp/walk.fbx' } },
+    { ...common, clips: [1, 2], rootMotion: false, to: { kind: 'File', path: '/tmp/walk.fbx' } },
+    { ...common, clips: [1, 2], rootMotion: false, to: { kind: 'Folder', path: '/tmp/clips' } },
+  ])
+})
+
+const fbx: FbxFile = {
+  ...{ path: '/tmp/walk.fbx', name: 'walk.fbx', models: 4, frameRate: '30', axes: 'Y up', takes: ['Run', 'Walk'] },
+  ...{ rootNodes: ['RootMotion', 'root'], take: 'Walk', rootMotion: 'FromNode', retarget: false },
+}
+const fbxTake: FbxTake = { matched: 2, tracks: 3, joints: ['Hips', 'Chest'], hasBindPose: true }
+
+test('a take is imported into the clip, a new one, or all of them', async () => {
+  const { sent } = await setup(Fbx, {
+    'animation/fbx/clip': () => ({
+      ...ofClip,
+      importedFrom: { file: 'old.fbx', path: '/tmp/old.fbx', take: 'Run' },
+    }),
+    'platform/pick-file': () => '/tmp/walk.fbx',
+    'animation/fbx/open': () => fbx,
+    'animation/fbx/take': () => fbxTake,
+    'animation/fbx/import': said('Imported'),
+    'animation/fbx/reimport': said('Again'),
+  })
+  await button('Reimport from old.fbx').click()
+  await expect.element(screen.getByText('Again')).toBeVisible()
+  expect(sent('animation/fbx/reimport')).toEqual([{ clip: 1 }])
+
+  await button('ANIM_Fbx_Import_Open').click()
+  await expect.element(screen.getByText('2 of 3 match')).toBeVisible()
+  expect(sent('animation/fbx/open')).toEqual([{ path: '/tmp/walk.fbx', clip: 1, handedness: 'FlipZ' }])
+  await choose(/^ANIM_Fbx_Import_Root_Node/, 'root')
+  await button('Replace a000_003000').click()
+  await expect.element(screen.getByText('Imported')).toBeVisible()
+
+  await choose(/^ANIM_Fbx_Import_Take/, 'Run')
+  await choose(/^ANIM_Fbx_Import_Root_Motion/, 'ANIM_Fbx_Import_Root_FromBone')
+  await choose(/^ANIM_Fbx_Import_Root_Bone/, 'Weapon')
+  await choose(/^ANIM_Fbx_Import_Missing/, 'ANIM_Fbx_Import_Missing_RestPose')
+  await type('ANIM_New_Id_Name', 'a000_003009')
+  await button('Import as a000_003009').click()
+  await expect.poll(() => sent('animation/fbx/import').length).toBe(2)
+  await button('Import all 2').click()
+  await expect.poll(() => sent('animation/fbx/import').length).toBe(3)
+  const how = { handedness: 'FlipZ', retarget: false }
+  const first = { take: 'Walk', rootMotion: 'FromNode', rootNode: 'root', rootBone: null, missingBones: 'KeepClip' }
+  const then = { take: 'Run', rootMotion: 'FromBone', rootNode: null, rootBone: 'Weapon', missingBones: 'RestPose' }
+  const common = { clip: 1, preset: null }
+  expect(sent('animation/fbx/import')).toEqual([
+    { ...common, how: { ...how, ...first }, into: { kind: 'Clip' } },
+    { ...common, how: { ...how, ...then }, into: { kind: 'New', name: 'a000_003009' } },
+    { ...common, how: { ...how, ...then }, into: { kind: 'AllTakes' } },
+  ])
+})
+
+test('the file of another skeleton has a bone map of its own', async () => {
+  const preset: RetargetPreset = {
+    ...{ bones: {}, scale: null, rootMotion: true, masterOffset: [0, 0, 0], levelFirstFrame: false },
+  }
+  const map: RetargetMap = {
+    bones: [
+      { name: 'Master', depth: 0, source: 0, kind: 'Manual' },
+      { name: 'Spine', depth: 1, source: null, kind: 'None' },
+    ],
+    ...{ scale: 1.25, template: null },
+  }
+  let takes = 0
+  const { sent } = await setup(Fbx, {
+    'animation/fbx/clip': () => ofClip,
+    'platform/pick-file': () => '/tmp/walk.fbx',
+    'animation/fbx/open': () => ({ ...fbx, takes: ['Walk'], rootNodes: [], rootMotion: 'Keep', retarget: true }),
+    'animation/fbx/take': () => (takes++, fbxTake),
+    'animation/retarget/preset': () => preset,
+    'animation/retarget/preset/save': () => null,
+    'animation/fbx/map': () => map,
+    'animation/fbx/import': () => {
+      throw new ApiError({ code: 'Invalid', message: 'Nothing is mapped', details: null })
+    },
+  })
+  await button('ANIM_Fbx_Import_Open').click()
+  await expect.element(screen.getByText('2 joints, ANIM_Fbx_Import_Rest_Bind')).toBeVisible()
+  // The bones that it doesn't have rest anyway, and it has no node for root motion
+  await expect.element(screen.getByRole('combobox', { name: /^ANIM_Fbx_Import_Missing/ })).not.toBeInTheDocument()
+  await choose(/^ANIM_Retarget_Source_Bone Spine/, 'Chest')
+  await screen.getByRole('checkbox', { name: 'ANIM_Retarget_Level_First' }).click()
+  const changed = { ...preset, bones: { Spine: 'Chest' }, levelFirstFrame: true }
+  await expect
+    .poll(() => sent('animation/retarget/preset/save').at(-1))
+    .toEqual({ of: { kind: 'File', joints: ['Hips', 'Chest'] }, preset: changed })
+  await button('Replace a000_003000').click()
+  await expect.element(screen.getByText('Nothing is mapped')).toBeVisible()
+  expect(sent('animation/fbx/import')).toMatchObject([{ preset: changed, how: { retarget: true, rootNode: null } }])
+  expect(takes, 'the take is read once').toBe(1)
 })

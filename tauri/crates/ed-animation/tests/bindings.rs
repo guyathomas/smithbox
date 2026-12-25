@@ -10,4 +10,5 @@ fn the_page_has_the_types_of_the_commands() {
     assert_bindings("ed-animation/page", ed_animation::page::register);
     assert_bindings("ed-animation/keying", ed_animation::keying::register);
     assert_bindings("ed-animation/tools", ed_animation::tools::register);
+    assert_bindings("ed-animation/fbx", ed_animation::fbx::register);
 }

@@ -46,7 +46,7 @@ page asks about unsaved work and calls `animation/open`.
 - Ids of clips stay when the character is opened again.
 - **Save** writes only the work files. **Export** writes the anibnds, and all else in them keeps its bytes. It makes backups as every save does.
 - An export opens the character again, so the history of steps ends there.
-- `AnimationMeshSource` of C# needs the interchange of models, so it is left to `havok-anim-fbx`.
+- `AnimationMeshSource` of C# is in [havok-anim-fbx](havok-anim-fbx.md), with the interchange of models.
 
 ## Different on purpose
 

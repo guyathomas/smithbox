@@ -33,7 +33,7 @@ struct OfMap {
 
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(rename = "RetargetMap")]
-struct Map {
+pub(crate) struct MapInfo {
     /// The bones of the open character.
     bones: Vec<MappedBone>,
     /// The scale that fits the skeletons.
@@ -43,7 +43,7 @@ struct Map {
 
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(rename = "RetargetBone")]
-struct MappedBone {
+pub(crate) struct MappedBone {
     name: String,
     /// How many bones are above it.
     depth: usize,
@@ -55,7 +55,7 @@ struct MappedBone {
 /// How a bone got its pair.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
 #[ts(rename = "RetargetMatch")]
-enum MatchKind {
+pub(crate) enum MatchKind {
     None,
     Exact,
     Name,
@@ -77,7 +77,7 @@ impl From<RetargetMatch> for MatchKind {
 
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(rename = "RetargetTemplate")]
-struct Template {
+pub(crate) struct Template {
     tracks: usize,
     /// The bones that carry all others.
     masters: Vec<String>,
@@ -90,7 +90,8 @@ fn source(cx: &TaskContext) -> Result<Arc<RetargetCharacter>> {
     source?.ok_or_else(|| AppError::not_found("No character is open to take clips from"))
 }
 
-fn mapped(source: &SkeletonData, target: &SkeletonData, preset: &Preset) -> (RetargetMap, f32) {
+/// Which bone each follows, and the scale that fits the skeletons.
+pub(crate) fn mapped(source: &SkeletonData, target: &SkeletonData, preset: &Preset) -> (RetargetMap, f32) {
     let manual: HashMap<_, _> = preset.bones.iter().map(|(to, from)| (to.clone(), from.clone())).collect();
     let map = auto_map(source, target, &manual);
     let scale = auto_scale(source, target, &map);
@@ -109,7 +110,7 @@ fn template_clip(cx: &TaskContext, id: u32) -> Result<Arc<EditableClip>> {
     }
 }
 
-fn map(cx: TaskContext, args: OfMap) -> Result<Map> {
+fn map(cx: TaskContext, args: OfMap) -> Result<MapInfo> {
     let source = source(&cx)?;
     let character = cx.read(|project| Ok(opened(project)?.character.clone()))?;
     let target = character.skeleton();
@@ -126,6 +127,10 @@ fn map(cx: TaskContext, args: OfMap) -> Result<Map> {
         }
         None => None,
     };
+    Ok(map_info(&map, scale, target, template))
+}
+
+pub(crate) fn map_info(map: &RetargetMap, scale: f32, target: &SkeletonData, template: Option<Template>) -> MapInfo {
     let mut depths: Vec<usize> = Vec::with_capacity(target.bones.len());
     for bone in &target.bones {
         // A parent comes before its children
@@ -138,7 +143,7 @@ fn map(cx: TaskContext, args: OfMap) -> Result<Map> {
         source: map.sources[index],
         kind: map.kinds[index].into(),
     });
-    Ok(Map { bones: bones.collect(), scale, template })
+    MapInfo { bones: bones.collect(), scale, template }
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]

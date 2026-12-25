@@ -8,6 +8,7 @@ mod source;
 
 pub use commands::*;
 pub use preset::{file_skeleton_key, Preset, PresetOf};
+pub(crate) use run::{map_info, mapped, MapInfo};
 pub use source::{
     open_character, open_source, vanilla_games, RetargetCharacter, RetargetProject, RetargetSource, RetargetSources,
 };

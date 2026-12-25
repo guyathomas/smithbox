@@ -1,6 +1,7 @@
 //! The Animation Editor without its page: the clips of characters, objects and assets, which are edited as whole clips and with
 //! keys that move bones.
 //!
+//! - [`fbx`]: clips to FBX files and back.
 //! - [`names`]: the names and IDs of clips.
 //! - [`bank`]: the open character with the work on its clips, every edit, and export into the anibnds.
 //! - [`work`]: the files that keep the work of a project, so that keys can still be edited after an export.
@@ -14,6 +15,7 @@
 
 pub mod bank;
 pub mod checks;
+pub mod fbx;
 pub mod keying;
 pub mod names;
 pub mod page;
@@ -30,4 +32,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-animation/page", page::register);
     r.module("ed-animation/keying", keying::register);
     r.module("ed-animation/tools", tools::register);
+    r.module("ed-animation/fbx", fbx::register);
 }

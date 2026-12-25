@@ -1,0 +1,165 @@
+skeleton	Blink,Mouth	Master/-1	Spine/2	Pelvis/0	L_Hand/1	R Hand/1	Weapon/-1
+skeleton	Blink,Mouth	Master/-1	Spine/2	Pelvis/0	L_Hand/1	R Hand/1	Weapon/-1
+skeleton	Blink,Mouth	Bip01/-1	Bip01 Pelvis/0	bip01_spine/1	Hand_L/2	Weapon/0	Tip_end/3	Extra/2
+clip 0	6/6/2/moves/Normal/0,1,2,3,4,5/1,0
+clip 0	4/5/0/still/Normal/2,0,1,-1,90/
+clip 0	5/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+clip 0	3/5/1/still/AdditiveParentSpace//
+clip 1	5/6/2/moves/Normal/0,1,2,3,4,5/1,0
+clip 2	4/7/1/moves/Normal/0,1,2,3,4,5,6/
+clip 2	1/3/0/still/Normal/0,1,2/
+joints 0	body	Master/-1	Spine/2	Pelvis/0	L_Hand/1	R Hand/1	Weapon/-1
+joints 1	body	Master/-1	Spine/2	Pelvis/0	L_Hand/1	R Hand/1	Weapon/-1
+joints 2	body	Bip01/-1	Bip01 Pelvis/0	bip01_spine/1	Hand_L/2	Weapon/0	Tip_end/3	Extra/2
+export 0	clip0	6	x,x,x,x,x,x	True	Mouth,Blink	Smithbox clip=clip0; skeleton=body; blend=Normal; fps=30; tracks=6	bone scale written as the viewport shows it
+export 1	clip1	4	x,x,x,x,x,x	False		Smithbox clip=clip1; skeleton=body; blend=Normal; fps=30; tracks=5	bone scale written as the viewport shows it
+export 2	clip2	5	x,x,x,x,x,x	True	Blink	Smithbox clip=clip2; skeleton=body; blend=AdditiveChildSpace; fps=30; tracks=6	additive (AdditiveChildSpace): exported on the reference pose
+export 3	clip3	3	x,x,x,x,x,-	False	Blink	Smithbox clip=clip3; skeleton=body; blend=AdditiveParentSpace; fps=30; tracks=5	additive (AdditiveParentSpace): exported on the reference pose
+export 4	clip4	5	x,x,x,x,x,x	True	Mouth,Blink	Smithbox clip=clip4; skeleton=body; blend=Normal; fps=30; tracks=6	bone scale written as the viewport shows it
+export 5	clip5	4	x,x,x,x,x,x,x	True	Blink	Smithbox clip=clip5; skeleton=body; blend=Normal; fps=60; tracks=7	bone scale written as the viewport shows it
+export 6	clip6	1	x,x,x,-,-,-,-	False		Smithbox clip=clip6; skeleton=body; blend=Normal; fps=60; tracks=3	
+import 2 2 FlipZ node FromNode KeepClip -	6 6 0 0 5 True 1 []		written back as additive (AdditiveChildSpace) against the reference pose	5/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 2 3 FlipZ no-node None RestPose -	5 5 0 0 5 False 1 []		written back as additive (AdditiveParentSpace) against the reference pose	5/5/1/still/AdditiveParentSpace//
+import 4 1 FlipZ no-node Keep RestPose -	5 3 0 0 5 False 0 []			5/5/0/still/Normal/2,0,1,-1,90/
+import 1 4 FlipZ node FromBone RestPose Master	6 6 0 0 4 False 0 [Master]		float tracks not in the file kept from the clip (held at its last frame)	4/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 3 4 FlipZ node Keep KeepClip -	6 6 1 0 3 False 1 []		float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 5 1 FlipZ no-node Keep KeepClip -	5 0 0 5 3 False 0 []	Pelvis,Master,Spine		3/5/0/still/Normal/2,0,1,-1,90/
+import 3 2 FlipZ node Keep RestPose -	6 6 1 0 3 False 1 []		written back as additive (AdditiveChildSpace) against the reference pose	3/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 5 4 FlipZ node FromNode RestPose -	6 1 0 5 3 True 1 []	Master,Spine,Pelvis,L_Hand,R Hand	float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 6 1 FlipX node Keep KeepClip -	5 0 0 5 1 False 0 []	Pelvis,Master,Spine		1/5/0/still/Normal/2,0,1,-1,90/
+import 2 3 FlipZ no-node FromBone KeepClip Pelvis	5 5 0 0 5 False 1 [Master]		root motion can't come from Pelvis: Master used; written back as additive (AdditiveParentSpace) against the reference pose	5/5/1/moves/AdditiveParentSpace//
+import 5 3 FlipZ node Keep RestPose -	5 0 0 5 3 False 1 []	Master,Spine,Pelvis,L_Hand,R Hand	written back as additive (AdditiveParentSpace) against the reference pose	3/5/1/still/AdditiveParentSpace//
+import 3 4 FlipZ no-node Keep KeepClip -	6 6 1 0 3 False 1 []		float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 0 0 FlipZ node None RestPose -	6 6 0 0 6 False 2 []			6/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 0 2 FlipX node FromNode KeepClip -	6 6 0 0 6 True 1 []		written back as additive (AdditiveChildSpace) against the reference pose	6/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 5 2 FlipZ no-node FromBone KeepClip Master	6 1 0 5 3 False 1 [Master]	Master,Spine,Pelvis,L_Hand,R Hand	written back as additive (AdditiveChildSpace) against the reference pose	3/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 5 1 FlipZ no-node FromBone RestPose Master	5 0 0 5 3 False 0 [Master]	Pelvis,Master,Spine		3/5/0/moves/Normal/2,0,1,-1,90/
+import 1 3 FlipZ node Keep RestPose -	5 5 0 0 4 False 0 []		written back as additive (AdditiveParentSpace) against the reference pose; float tracks not in the file kept from the clip (held at its last frame)	4/5/1/still/AdditiveParentSpace//
+import 4 2 FlipX node None KeepClip -	6 6 0 0 5 False 1 []		written back as additive (AdditiveChildSpace) against the reference pose	5/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 2 2 FlipX node Keep KeepClip -	6 6 0 0 5 False 1 []		written back as additive (AdditiveChildSpace) against the reference pose	5/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 0 1 FlipX node FromNode RestPose -	5 3 0 0 6 True 0 []			6/5/0/moves/Normal/2,0,1,-1,90/
+import 1 4 FlipZ node Keep KeepClip -	6 6 0 0 4 False 0 []		float tracks not in the file kept from the clip (held at its last frame)	4/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 3 6 FlipX no-node FromNode RestPose -	3 0 0 5 5 False 0 []	Bip01,Bip01 Pelvis,bip01_spine		5/3/0/still/Normal/0,1,2/
+import 3 3 FlipX node None RestPose -	5 5 0 0 3 False 1 []		written back as additive (AdditiveParentSpace) against the reference pose	3/5/1/still/AdditiveParentSpace//
+import 2 1 FlipX node FromBone KeepClip Pelvis	5 3 0 1 5 False 0 [Master]		root motion can't come from Pelvis: Master used	5/5/0/moves/Normal/2,0,1,-1,90/
+import 3 0 FlipZ no-node FromBone KeepClip Master	6 6 1 0 3 False 1 [Master]		float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 3 0 FlipX node Keep RestPose -	6 6 1 0 3 False 1 []		float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 0 2 FlipZ node FromBone RestPose Nobody	6 6 0 1 6 False 1 [Master]		root motion can't come from Nobody: Master used; written back as additive (AdditiveChildSpace) against the reference pose	6/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 3 3 FlipX node Keep KeepClip -	5 5 0 0 3 False 1 []		written back as additive (AdditiveParentSpace) against the reference pose	3/5/1/still/AdditiveParentSpace//
+import 4 2 FlipX node FromBone RestPose Master	6 6 0 1 5 False 1 [Master]		written back as additive (AdditiveChildSpace) against the reference pose	5/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 6 0 FlipZ no-node Keep RestPose -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	float tracks not in the file kept from the clip (held at its last frame)	1/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 0 4 FlipX no-node FromNode KeepClip -	6 6 0 0 6 False 2 []		the file has no root motion node: the clip's root motion kept	6/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 0 0 FlipX node Keep RestPose -	6 6 0 0 6 False 2 []			6/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 2 3 FlipX node FromBone RestPose Pelvis	5 5 0 1 5 False 1 [Master]		root motion can't come from Pelvis: Master used; written back as additive (AdditiveParentSpace) against the reference pose	5/5/1/moves/AdditiveParentSpace//
+import 6 2 FlipZ node Keep RestPose -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	written back as additive (AdditiveChildSpace) against the reference pose; float tracks not in the file kept from the clip (held at its last frame)	1/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 3 1 FlipZ node FromBone RestPose -	5 3 0 0 3 False 0 [Master]			3/5/0/moves/Normal/2,0,1,-1,90/
+import 5 1 FlipZ no-node None RestPose -	5 0 0 5 3 False 0 []	Pelvis,Master,Spine		3/5/0/still/Normal/2,0,1,-1,90/
+import 5 4 FlipX node None KeepClip -	6 1 0 5 3 False 1 []	Master,Spine,Pelvis,L_Hand,R Hand	float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 1 0 FlipX node FromNode RestPose -	6 6 0 0 4 False 0 []		the file has no root motion node: the clip's root motion kept; float tracks not in the file kept from the clip (held at its last frame)	4/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 3 1 FlipX no-node None RestPose -	5 3 0 0 3 False 0 []			3/5/0/still/Normal/2,0,1,-1,90/
+import 5 0 FlipX node Keep RestPose -	6 1 0 5 3 False 1 []	Master,Spine,Pelvis,L_Hand,R Hand	float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 3 0 FlipX node FromNode KeepClip -	6 6 1 0 3 False 1 []		the file has no root motion node: the clip's root motion kept; float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 6 0 FlipZ node FromNode RestPose -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	the file has no root motion node: the clip's root motion kept; float tracks not in the file kept from the clip (held at its last frame)	1/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 5 5 FlipX node FromBone KeepClip Master	7 7 0 1 4 False 1 [Bip01]		root motion can't come from Master: Bip01 used	4/7/1/moves/Normal/0,1,2,3,4,5,6/
+import 6 4 FlipZ node None RestPose -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	float tracks not in the file kept from the clip (held at its last frame)	1/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 6 5 FlipZ node Keep RestPose -	7 7 4 0 1 False 0 []		float tracks not in the file kept from the clip (held at its last frame)	1/7/1/moves/Normal/0,1,2,3,4,5,6/
+import 1 0 FlipZ node Keep KeepClip -	6 6 0 0 4 False 0 []		float tracks not in the file kept from the clip (held at its last frame)	4/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 2 1 FlipX node None RestPose -	5 3 0 0 5 False 0 []			5/5/0/still/Normal/2,0,1,-1,90/
+import 2 0 FlipZ node None RestPose -	6 6 0 0 5 False 1 []		float tracks not in the file kept from the clip (held at its last frame)	5/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 1 2 FlipZ no-node None RestPose -	6 6 0 0 4 False 0 []		written back as additive (AdditiveChildSpace) against the reference pose; float tracks not in the file kept from the clip (held at its last frame)	4/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 6 2 FlipZ node FromNode RestPose -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	the file has no root motion node: the clip's root motion kept; written back as additive (AdditiveChildSpace) against the reference pose; float tracks not in the file kept from the clip (held at its last frame)	1/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 4 2 FlipX node Keep RestPose -	6 6 0 0 5 False 1 []		written back as additive (AdditiveChildSpace) against the reference pose	5/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 3 1 FlipX no-node FromBone RestPose Pelvis	5 3 0 0 3 False 0 [Master]		root motion can't come from Pelvis: Master used	3/5/0/moves/Normal/2,0,1,-1,90/
+import 4 0 FlipX no-node None KeepClip -	6 6 0 0 5 False 2 []			5/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 4 1 FlipX node FromBone RestPose Nobody	5 3 0 1 5 False 0 [Master]		root motion can't come from Nobody: Master used	5/5/0/moves/Normal/2,0,1,-1,90/
+import 3 4 FlipX node FromNode RestPose -	6 6 1 0 3 False 1 []		the file has no root motion node: the clip's root motion kept; float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 3 0 FlipX node FromNode KeepClip -	6 6 1 0 3 False 1 []		the file has no root motion node: the clip's root motion kept; float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 1 4 FlipZ node None KeepClip -	6 6 0 0 4 False 0 []		float tracks not in the file kept from the clip (held at its last frame)	4/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 1 4 FlipX no-node FromNode RestPose -	6 6 0 0 4 False 0 []		the file has no root motion node: the clip's root motion kept; float tracks not in the file kept from the clip (held at its last frame)	4/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 2 1 FlipZ node Keep RestPose -	5 3 0 0 5 False 0 []			5/5/0/still/Normal/2,0,1,-1,90/
+import 2 4 FlipX no-node FromNode RestPose -	6 6 0 0 5 False 1 []		the file has no root motion node: the clip's root motion kept	5/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 2 0 FlipZ no-node FromBone RestPose Pelvis	6 6 0 0 5 False 1 [Master]		root motion can't come from Pelvis: Master used; float tracks not in the file kept from the clip (held at its last frame)	5/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 0 6 FlipZ node FromNode KeepClip -	3 0 0 5 11 True 0 []	Bip01,Bip01 Pelvis,bip01_spine		11/3/0/moves/Normal/0,1,2/
+import 6 2 FlipZ node FromNode RestPose -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	the file has no root motion node: the clip's root motion kept; written back as additive (AdditiveChildSpace) against the reference pose; float tracks not in the file kept from the clip (held at its last frame)	1/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 6 0 FlipZ node None KeepClip -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	float tracks not in the file kept from the clip (held at its last frame)	1/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 6 1 FlipX node None RestPose -	5 0 0 5 1 False 0 []	Pelvis,Master,Spine		1/5/0/still/Normal/2,0,1,-1,90/
+import 6 0 FlipX no-node FromNode KeepClip -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	the file has no root motion node: the clip's root motion kept; float tracks not in the file kept from the clip (held at its last frame)	1/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 0 2 FlipZ node FromNode KeepClip -	6 6 0 0 6 True 1 []		written back as additive (AdditiveChildSpace) against the reference pose	6/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 6 0 FlipZ node Keep RestPose -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	float tracks not in the file kept from the clip (held at its last frame)	1/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 2 4 FlipZ node FromNode KeepClip -	6 6 0 0 5 True 1 []			5/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 6 2 FlipX no-node FromBone KeepClip -	6 1 1 5 1 False 0 [Master]	Master,Spine,Pelvis,L_Hand,R Hand	written back as additive (AdditiveChildSpace) against the reference pose; float tracks not in the file kept from the clip (held at its last frame)	1/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 2 3 FlipX node None KeepClip -	5 5 0 0 5 False 1 []		written back as additive (AdditiveParentSpace) against the reference pose	5/5/1/still/AdditiveParentSpace//
+import 3 5 FlipX node FromNode KeepClip -	7 1 1 5 5 False 1 []	Bip01,Bip01 Pelvis,bip01_spine,Hand_L,Tip_end,Extra	the file has no root motion node: the clip's root motion kept	5/7/1/moves/Normal/0,1,2,3,4,5,6/
+import 0 0 FlipZ no-node Keep KeepClip -	6 6 0 0 6 False 2 []			6/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 3 2 FlipX node FromNode RestPose -	6 6 1 0 3 False 1 []		the file has no root motion node: the clip's root motion kept; written back as additive (AdditiveChildSpace) against the reference pose	3/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 0 2 FlipX no-node Keep RestPose -	6 6 0 0 6 False 1 []		written back as additive (AdditiveChildSpace) against the reference pose	6/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 4 3 FlipX node None RestPose -	5 5 0 0 5 False 1 []		written back as additive (AdditiveParentSpace) against the reference pose	5/5/1/still/AdditiveParentSpace//
+import 3 4 FlipZ no-node None RestPose -	6 6 1 0 3 False 1 []		float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 1 3 FlipZ node Keep RestPose -	5 5 0 0 4 False 0 []		written back as additive (AdditiveParentSpace) against the reference pose; float tracks not in the file kept from the clip (held at its last frame)	4/5/1/still/AdditiveParentSpace//
+import 0 0 FlipX node Keep KeepClip -	6 6 0 0 6 False 2 []			6/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 3 4 FlipX no-node FromNode KeepClip -	6 6 1 0 3 False 1 []		the file has no root motion node: the clip's root motion kept; float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 4 3 FlipZ node Keep RestPose -	5 5 0 0 5 False 1 []		written back as additive (AdditiveParentSpace) against the reference pose	5/5/1/still/AdditiveParentSpace//
+import 0 2 FlipX no-node FromNode RestPose -	6 6 0 0 6 False 1 []		the file has no root motion node: the clip's root motion kept; written back as additive (AdditiveChildSpace) against the reference pose	6/6/1/moves/AdditiveChildSpace/0,1,2,3,4,5/
+import 1 3 FlipX no-node FromNode KeepClip -	5 5 0 0 4 False 0 []		written back as additive (AdditiveParentSpace) against the reference pose; float tracks not in the file kept from the clip (held at its last frame)	4/5/1/still/AdditiveParentSpace//
+import 2 4 FlipZ no-node FromBone RestPose -	6 6 0 0 5 False 1 [Master]			5/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 6 4 FlipX no-node Keep RestPose -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	float tracks not in the file kept from the clip (held at its last frame)	1/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 0 4 FlipZ node FromNode RestPose -	6 6 0 0 6 True 2 []			6/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 4 3 FlipX node FromBone RestPose Pelvis	5 5 0 1 5 False 1 [Master]		root motion can't come from Pelvis: Master used; written back as additive (AdditiveParentSpace) against the reference pose	5/5/1/moves/AdditiveParentSpace//
+import 5 0 FlipZ no-node FromNode RestPose -	6 1 0 5 3 False 1 []	Master,Spine,Pelvis,L_Hand,R Hand	the file has no root motion node: the clip's root motion kept; float tracks not in the file kept from the clip (held at its last frame)	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+import 1 1 FlipZ no-node Keep RestPose -	5 3 0 0 4 False 0 []			4/5/0/still/Normal/2,0,1,-1,90/
+import 6 0 FlipZ no-node Keep RestPose -	6 1 1 5 1 False 0 []	Master,Spine,Pelvis,L_Hand,R Hand	float tracks not in the file kept from the clip (held at its last frame)	1/6/2/moves/Normal/0,1,2,3,4,5/1,0
+own 0 FlipX		Master/-1	Pelvis/0	Spine/1	L_Hand/2	R Hand/2	Weapon/-1	6/6/0/moves/Normal//
+own 1 FlipZ		Master/-1	Pelvis/0	Spine/1	L_Hand/2	R Hand/2	Weapon/-1	4/6/0/still/Normal//
+own 2 FlipX		Master/-1	Pelvis/0	Spine/1	L_Hand/2	R Hand/2	Weapon/-1	5/6/0/moves/Normal//
+own 3 FlipZ		Master/-1	Pelvis/0	Spine/1	L_Hand/2	R Hand/2	Weapon/-1	3/6/0/still/Normal//
+own 4 FlipX		Master/-1	Pelvis/0	Spine/1	L_Hand/2	R Hand/2	Weapon/-1	5/6/0/moves/Normal//
+own 5 FlipZ		Bip01/-1	Bip01 Pelvis/0	bip01_spine/1	Hand_L/2	Weapon/0	Extra/2	3/6/0/moves/Normal//
+own 6 FlipX		Bip01/-1	Bip01 Pelvis/0	bip01_spine/1	Hand_L/2	Weapon/0	Extra/2	1/6/0/still/Normal//
+retarget 6 6 FlipZ node Keep False -	3 3 0 0 1 False 0 []			1/3/0/still/Normal/0,1,2/
+retarget 5 3 FlipX node Keep False -	5 3 0 2 3 False 0 []	Master,R Hand	the clip was additive (AdditiveParentSpace); the retargeted clip is a normal one	3/5/1/still/Normal//
+retarget 4 6 FlipX node FromNode True -	3 2 0 2 9 True 0 []	Bip01		9/3/0/moves/Normal/0,1,2/
+retarget 5 1 FlipX node Keep False -	5 2 0 2 3 False 0 []	Master		3/5/0/still/Normal/2,0,1,-1,90/
+retarget 0 1 FlipZ no-node FromNode False -	5 3 0 0 6 False 0 []			6/5/0/still/Normal/2,0,1,-1,90/
+retarget 2 1 FlipZ node None True -	5 3 0 0 5 False 0 []			5/5/0/still/Normal/2,0,1,-1,90/
+retarget 6 3 FlipX no-node None False -	5 3 0 2 1 False 0 []	Master,R Hand	the clip was additive (AdditiveParentSpace); the retargeted clip is a normal one	1/5/1/still/Normal//
+retarget 3 4 FlipX node FromNode False -	6 6 0 0 3 False 0 []		the file has no root motion node: the clip's root motion kept	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 2 4 FlipX node FromBone True -	6 6 0 0 5 False 0 [Master]			5/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 2 2 FlipZ node FromBone False Bip01	6 6 0 0 5 False 0 [Master]		root motion can't come from Bip01: Master used; the clip was additive (AdditiveChildSpace); the retargeted clip is a normal one	5/6/1/moves/Normal/0,1,2,3,4,5/
+retarget 3 1 FlipZ node FromBone True Bip01	5 3 0 0 3 False 0 [Master]		root motion can't come from Bip01: Master used	3/5/0/moves/Normal/2,0,1,-1,90/
+retarget 2 5 FlipX node Keep True -	7 4 0 2 9 False 0 []	Bip01,Tip_end,Extra		9/7/1/moves/Normal/0,1,2,3,4,5,6/
+retarget 6 0 FlipX no-node FromBone False -	6 4 0 2 1 False 0 [Master]	Master,R Hand		1/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 5 2 FlipX node None False -	6 4 0 2 3 False 0 []	Master,R Hand	the clip was additive (AdditiveChildSpace); the retargeted clip is a normal one	3/6/1/moves/Normal/0,1,2,3,4,5/
+retarget 3 4 FlipX node FromNode False -	6 6 0 0 3 False 0 []		the file has no root motion node: the clip's root motion kept	3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 2 2 FlipZ node FromBone False -	6 6 0 0 5 False 0 [Master]		the clip was additive (AdditiveChildSpace); the retargeted clip is a normal one	5/6/1/moves/Normal/0,1,2,3,4,5/
+retarget 0 4 FlipZ node FromBone False Pelvis	6 6 0 0 6 False 0 [Master]		root motion can't come from Pelvis: Master used	6/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 0 0 FlipZ node None True -	6 6 0 0 6 False 0 []			6/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 1 2 FlipX no-node Keep False -	6 6 0 0 4 False 0 []		the clip was additive (AdditiveChildSpace); the retargeted clip is a normal one	4/6/1/moves/Normal/0,1,2,3,4,5/
+retarget 4 3 FlipZ node FromBone False -	5 5 0 0 5 False 0 [Master]		the clip was additive (AdditiveParentSpace); the retargeted clip is a normal one	5/5/1/moves/Normal//
+retarget 6 2 FlipX node Keep False -	6 4 0 2 1 False 0 []	Master,R Hand	the clip was additive (AdditiveChildSpace); the retargeted clip is a normal one	1/6/1/moves/Normal/0,1,2,3,4,5/
+retarget 1 6 FlipZ node None False -	3 2 0 2 7 False 0 []	Bip01		7/3/0/still/Normal/0,1,2/
+retarget 1 6 FlipZ node FromBone False Pelvis	3 2 0 2 7 False 0 [Bip01]	Bip01	root motion can't come from Pelvis: Bip01 used	7/3/0/moves/Normal/0,1,2/
+retarget 6 0 FlipZ node FromBone False Bip01	6 4 0 2 1 False 0 [Master]	Master,R Hand	root motion can't come from Bip01: Master used	1/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 3 3 FlipX node FromBone False Bip01	5 5 0 0 3 False 0 [Master]		root motion can't come from Bip01: Master used; the clip was additive (AdditiveParentSpace); the retargeted clip is a normal one	3/5/1/moves/Normal//
+retarget 0 3 FlipZ no-node FromBone False Pelvis	5 5 0 0 6 False 0 [Master]		root motion can't come from Pelvis: Master used; the clip was additive (AdditiveParentSpace); the retargeted clip is a normal one	6/5/1/moves/Normal//
+retarget 5 0 FlipZ node FromNode False -	6 4 0 2 3 True 0 []	Master,R Hand		3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 2 0 FlipX node None False -	6 6 0 0 5 False 0 []			5/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 5 1 FlipZ node FromBone False Pelvis	5 2 0 2 3 False 0 [Master]	Master	root motion can't come from Pelvis: Master used	3/5/0/moves/Normal/2,0,1,-1,90/
+retarget 6 1 FlipX node Keep False -	5 2 0 2 1 False 0 []	Master		1/5/0/still/Normal/2,0,1,-1,90/
+retarget 1 3 FlipZ node Keep False -	5 5 0 0 4 False 0 []		the clip was additive (AdditiveParentSpace); the retargeted clip is a normal one	4/5/1/still/Normal//
+retarget 0 5 FlipX no-node None True -	7 4 0 2 11 False 0 []	Bip01,Tip_end,Extra		11/7/1/moves/Normal/0,1,2,3,4,5,6/
+retarget 2 3 FlipZ node FromBone True Bip01	5 5 0 0 5 False 0 [Master]		root motion can't come from Bip01: Master used; the clip was additive (AdditiveParentSpace); the retargeted clip is a normal one	5/5/1/moves/Normal//
+retarget 4 2 FlipX node Keep False -	6 6 0 0 5 False 0 []		the clip was additive (AdditiveChildSpace); the retargeted clip is a normal one	5/6/1/moves/Normal/0,1,2,3,4,5/
+retarget 0 4 FlipZ node Keep True -	6 6 0 0 6 False 0 []			6/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 1 4 FlipX node FromBone False -	6 6 0 0 4 False 0 [Master]			4/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 6 6 FlipX no-node None True -	3 3 0 0 1 False 0 []			1/3/0/still/Normal/0,1,2/
+retarget 3 4 FlipX node None False -	6 6 0 0 3 False 0 []			3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 5 4 FlipX node FromBone False -	6 4 0 2 3 False 0 [Master]	Master,R Hand		3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 3 4 FlipX no-node Keep True -	6 6 0 0 3 False 0 []			3/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 1 0 FlipX node FromBone False Pelvis	6 6 0 0 4 False 0 [Master]		root motion can't come from Pelvis: Master used	4/6/2/moves/Normal/0,1,2,3,4,5/1,0
+retarget 1 5 FlipZ no-node Keep True -	7 4 0 2 7 False 0 []	Bip01,Tip_end,Extra		7/7/1/moves/Normal/0,1,2,3,4,5,6/
+retarget 0 5 FlipZ no-node FromNode False -	7 4 0 2 11 False 0 []	Bip01,Tip_end,Extra	the file has no root motion node: the clip's root motion kept	11/7/1/moves/Normal/0,1,2,3,4,5,6/
+retarget 3 1 FlipX node FromBone False Pelvis	5 3 0 0 3 False 0 [Master]		root motion can't come from Pelvis: Master used	3/5/0/moves/Normal/2,0,1,-1,90/
+retarget 4 4 FlipX no-node FromBone True Bip01	6 6 0 0 5 False 0 [Master]		root motion can't come from Bip01: Master used	5/6/2/moves/Normal/0,1,2,3,4,5/1,0
+mesh 2000c	Tassel,Cloth,Alone	c0000_00/Skin/6/True/0,1,2,3,2,1,4,5,0,2,1,0/2,2,2,2,2,2,1,0,2,2,2,0,0,2,2,2,1,0,2,2,2,2,2,2/1,1,1,1,0,0	c0000_01/Cloth/6/False/0,1,2,2,1,3,5,0,3/2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0/1,1,1,1,0,0	c0000_02//6/False/0,1,2,3,2,1,4,5,0,2,1,0/2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0/1,1,1,1,0,0	c0000_03/Skin/6/True/0,1,2,2,1,3,5,0,3/0,2,0,0,0,2,2,2,2,0,1,0,1,2,0,2,0,0,0,2,0,0,0,1/1,1,1,1,0,0	c0000_05//6/True/0,1,2,2,1,3,5,0,3/2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0/1,1,1,1,0,0
+mesh 20014	Cloth,Alone,Tassel	c0000_00/Skin/6/True/0,1,2,3,2,1,4,5,0,2,1,0/0,2,1,2,1,2,0,0,0,0,2,1,2,0,2,0,2,2,0,0,0,2,2,1/1,1,1,1,0,0	c0000_01/Cloth/6/False/0,1,2,2,1,3,5,0,3/2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0/1,1,1,1,0,0	c0000_02//6/False/0,1,2,3,2,1,4,5,0,2,1,0/2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0/1,1,1,1,0,0	c0000_03/Skin/6/True/0,1,2,2,1,3,5,0,3/0,0,0,1,1,2,1,2,2,2,2,1,0,2,2,0,0,0,2,0,0,0,2,2/1,1,1,1,0,0	c0000_05//6/True/0,1,2,2,1,3,5,0,3/2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0/1,1,1,1,0,0
+mesh 2001a	Tassel,Alone,Cloth	c0000_00/Skin/6/True/0,1,2,3,2,1,4,5,0,2,1,0/2,0,2,1,2,2,0,0,0,0,2,1,2,1,2,2,0,1,2,2,2,2,0,2/1,1,1,1,0,0	c0000_01/Cloth/6/False/0,1,2,2,1,3,5,0,3/2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0/1,1,1,1,0,0	c0000_02//6/False/0,1,2,3,2,1,4,5,0,2,1,0/2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0/1,1,1,1,0,0	c0000_03/Skin/6/True/0,1,2,2,1,3,5,0,3/2,0,0,0,0,0,0,0,2,2,0,1,2,0,1,0,2,0,2,2,0,0,0,1/1,1,1,1,0,0	c0000_05//6/True/0,1,2,2,1,3,5,0,3/2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0/1,1,1,1,0,0
