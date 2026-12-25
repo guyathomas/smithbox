@@ -1,0 +1,11 @@
+{
+  "Entries": [
+    { "Key": "SOUND_View_Last", "Text": "The last view stays open." },
+    { "Key": "SOUND_Bank_Not_Found", "Text": "There is no sound bank {0}." },
+    { "Key": "SOUND_Event_Layer", "Text": "1 layer" },
+    { "Key": "SOUND_Event_Layers", "Text": "{0} layers" },
+    { "Key": "SOUND_Event_Action_Play", "Text": "Play" },
+    { "Key": "SOUND_Event_Action_Stop", "Text": "Stop" },
+    { "Key": "SOUND_Decoder_Length", "Text": "{0} ({1} samples)" }
+  ]
+}

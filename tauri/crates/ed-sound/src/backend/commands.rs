@@ -42,16 +42,8 @@ pub fn register(r: &mut Registry) {
     });
 
     r.query("sound/player", |project, (): ()| Ok(project.parts.get::<Sounds>()?.player.info()));
-    r.edit("sound/play", |project, sound: u32| {
-        let (bank, loaded, index) = project.parts.get::<Sounds>()?.find_sound(sound)?;
-        let loaded = loaded.clone();
-        play(project, bank, &loaded, index)
-    });
-    r.edit("sound/play-event", |project, event: u32| {
-        let (bank, loaded, index) = project.parts.get::<Sounds>()?.find_event(event)?;
-        let loaded = loaded.clone();
-        play_event(project, bank, &loaded, index)
-    });
+    r.edit("sound/play", play_sound);
+    r.edit("sound/play-event", play_first_sound);
     r.task("sound/play-number", |cx, what: SoundNumber| play_number(&cx, &what));
     r.edit("sound/pause", |project, (): ()| {
         project.parts.get_mut::<Sounds>()?.requests += 1;
@@ -242,6 +234,19 @@ fn control(project: &mut Project, run: impl FnOnce(&Player)) -> Result<PlayerInf
 
 fn setting_changed(project: &Project, key: &str) {
     project.emit(HostEvent::SettingsChanged(SettingsChanged { keys: vec![key.to_owned()] }));
+}
+
+pub(crate) fn play_sound(project: &mut Project, sound: u32) -> Result<PlayerInfo> {
+    let (bank, loaded, index) = project.parts.get::<Sounds>()?.find_sound(sound)?;
+    let loaded = loaded.clone();
+    play(project, bank, &loaded, index)
+}
+
+/// The first sound of an event that can be heard.
+pub(crate) fn play_first_sound(project: &mut Project, event: u32) -> Result<PlayerInfo> {
+    let (bank, loaded, index) = project.parts.get::<Sounds>()?.find_event(event)?;
+    let loaded = loaded.clone();
+    play_event(project, bank, &loaded, index)
 }
 
 fn play(project: &mut Project, bank: usize, loaded: &Arc<LoadedBank>, index: usize) -> Result<PlayerInfo> {
