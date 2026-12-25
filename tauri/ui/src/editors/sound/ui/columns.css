@@ -1,0 +1,33 @@
+/* The rows of the two lists and the titles over them. */
+.sound-columns {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.sound-columns.entries {
+  grid-template-columns: 3.5rem minmax(7rem, 2fr) minmax(0, 1.2fr) 4.5rem minmax(0, 11rem) minmax(0, 5.5rem);
+}
+
+.sound-columns.events {
+  grid-template-columns: 3.5rem minmax(7rem, 2fr) minmax(0, 1.2fr) minmax(0, 8rem) minmax(0, 6rem);
+}
+
+.sound-columns > * {
+  display: flex;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.sound-columns .muted,
+.sound-columns.titles {
+  color: var(--kit-muted);
+}
+
+.sound-columns.titles {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  border-bottom: 1px solid var(--kit-line);
+}

@@ -24,10 +24,10 @@ What the agent that wrote it reported. The crate is `ed-sound`, module `backend`
 the lists of banks (for every game, from the real file lists), what is in the banks, their colours, searches, names of exported
 files, and the files that a save writes, byte for byte.
 
-## For script-sound-ui
+## For a page
 
 - Links: `sound/event/<path of the bank with | for />/<event>[/play]`, `sound/find/<text>`, `sound/select/<path>[/<sound>]`. A
-  resolver and `FoundSound.link` make the first one, and nothing takes them yet.
+  resolver and `FoundSound.link` make the first one, and the Sound Editor takes them.
 - `sound/overview` has the three documents to follow: the list of banks, the replaced sounds, the player. What a bank has
   follows the document with the bank's id.
 - The player tells when it begins, ends or fails, not where it is. The page counts on by itself from `position`.

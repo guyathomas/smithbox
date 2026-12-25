@@ -51,6 +51,10 @@ use edits::Edits;
 use links::{IndexReader, SoundResolver};
 use sb_core::reference_helpers::Resolver;
 
+pub(crate) use commands::{play_first_sound, play_sound};
+
+use crate::ui::SoundViews;
+
 /// The editor's id, also for the keys of its documents.
 const EDITOR: &str = "sound";
 
@@ -455,6 +459,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         });
         player.set_volume(settings.sound_editor.SoundEditor_Volume);
         player.set_looping(settings.sound_editor.SoundEditor_Loop);
+        project.parts.insert(SoundViews::default());
         project.parts.insert(Sounds {
             banks: files.banks.iter().map(|_| Slot::default()).collect(),
             files: Arc::new(files),
@@ -490,6 +495,7 @@ fn close(project: &mut Project) -> Result<()> {
         project.close_doc(doc)?;
     }
     project.parts.remove::<Sounds>();
+    project.parts.remove::<SoundViews>();
     Ok(())
 }
 
@@ -525,6 +531,10 @@ impl Editor for SoundEditor {
     /// Everything, also for one view, because a sound can be in many banks.
     fn save(&self, cx: &TaskContext, _: SaveScope) -> Result<SaveReport> {
         edits::save(cx)
+    }
+
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        SoundViews::navigate(project, command)
     }
 
     // `mark_unsaved` isn't there on purpose: only the list of replaced sounds says what is unsaved, and an edit that breaks

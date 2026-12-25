@@ -36,6 +36,7 @@ sb-scripts = { path = "crates/sb-scripts" }
 sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
 sb-sound = { path = "crates/sb-sound" }
+ed-lua = { path = "crates/ed-lua" }
 ed-map = { path = "crates/ed-map" }
 ed-emevd = { path = "crates/ed-emevd" }
 ed-esd = { path = "crates/ed-esd" }

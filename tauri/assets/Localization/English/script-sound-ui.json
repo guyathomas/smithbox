@@ -1,0 +1,14 @@
+{
+  "Entries": [
+    { "Key": "SOUND_View_Last", "Text": "The last view stays open." },
+    { "Key": "SOUND_Bank_Not_Found", "Text": "There is no sound bank {0}." },
+    { "Key": "SOUND_Event_Layer", "Text": "1 layer" },
+    { "Key": "SOUND_Event_Layers", "Text": "{0} layers" },
+    { "Key": "SOUND_Event_Action_Play", "Text": "Play" },
+    { "Key": "SOUND_Event_Action_Stop", "Text": "Stop" },
+    { "Key": "SOUND_Decoder_Length", "Text": "{0} ({1} samples)" },
+    { "Key": "SOUND_Player_Position", "Text": "Position" },
+    { "Key": "SOUND_Export_Cancelled", "Text": "The export of {0} was cancelled." },
+    { "Key": "SOUND_Edits_Finding", "Text": "Finding what a save writes..." }
+  ]
+}

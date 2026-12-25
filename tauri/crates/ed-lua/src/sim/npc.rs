@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use ed_param::bank::{ParamBanks, ParamDoc};
 use sb_params::Value;
@@ -7,7 +7,7 @@ use super::message::LuaSimMessage;
 use super::world::LuaNpcState;
 
 const NPC_PARAM: &str = "NpcParam";
-const NPC_THINK_PARAM: &str = "NpcThinkParam";
+pub(crate) const NPC_THINK_PARAM: &str = "NpcThinkParam";
 const SP_EFFECT_PARAM: &str = "SpEffectParam";
 
 const MAX_RESIDENT_SP_EFFECTS: usize = 32;
@@ -188,16 +188,24 @@ impl LuaNpc {
 /// The NpcThinkParam rows, by ID and name, whose logicId or battleGoalID is this goal ID (a binder's number). Empty when
 /// the project has no such param or fields (the lookup is driven by the fields, not by game). `LuaData.UsersOf` in the C#.
 pub fn users_of(banks: &ParamBanks, goal: i32) -> Vec<(i32, String)> {
-    let Some(param) = banks.primary.get(NPC_THINK_PARAM) else { return Vec::new() };
-    let mut seen = HashSet::new();
+    all_users(banks).remove(&goal).unwrap_or_default()
+}
+
+/// The same for each goal ID that a row uses.
+pub fn all_users(banks: &ParamBanks) -> HashMap<i32, Vec<(i32, String)>> {
+    let mut users: HashMap<i32, Vec<(i32, String)>> = HashMap::new();
+    let Some(param) = banks.primary.get(NPC_THINK_PARAM) else { return users };
     let columns = ["logicId", "battleGoalID"].map(|field| param.param().column(field));
-    let is_user = |index: usize| {
-        let mut values = columns.iter().flatten().filter_map(|column| param.param().value(index, column).ok());
-        goal > 0 && values.any(|value| value.to_i32().is_ok_and(|id| id == goal))
-    };
-    let rows = param.param().rows().iter().enumerate();
-    let users = rows.filter(|&(index, row)| is_user(index) && seen.insert(row.id));
-    users.map(|(_, row)| (row.id, row.name.clone().unwrap_or_default())).collect()
+    let mut seen = HashSet::new();
+    for (index, row) in param.param().rows().iter().enumerate() {
+        let values = columns.iter().flatten().filter_map(|column| param.param().value(index, column).ok());
+        for goal in values.filter_map(|value| value.to_i32().ok()).filter(|goal| *goal > 0) {
+            if seen.insert((goal, row.id)) {
+                users.entry(goal).or_default().push((row.id, row.name.clone().unwrap_or_default()));
+            }
+        }
+    }
+    users
 }
 
 /// A field of a row of the project's params as a number, or `None` without the row or the field (`LuaNpc.ReadField`)

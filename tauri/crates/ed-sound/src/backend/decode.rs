@@ -37,7 +37,7 @@ pub struct Source {
     pub data: Arc<dyn SourceData>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct SourceKey {
     /// Of the bank that was read, or of the replacement.
     pub stamp: u64,

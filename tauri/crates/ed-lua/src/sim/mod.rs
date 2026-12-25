@@ -22,6 +22,7 @@ pub use battle_goal::*;
 pub use code::LuaSpan;
 pub use interrupts::{LuaFiredBy, LuaInterruptFiring, LuaInterrupts};
 pub use message::LuaSimMessage;
+pub(crate) use npc::{all_users, NPC_THINK_PARAM};
 pub use npc::{read_field, users_of, LuaModelSource, LuaNpc, LuaNpcRows};
 pub use numbers::{format_input, format_number};
 pub use plan::{LuaActStep, LuaInterruptResult, LuaStepKind};
