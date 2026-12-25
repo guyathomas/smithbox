@@ -18,6 +18,8 @@ export type LogName = 'actions' | 'warnings'
 
 /** More than anybody reads; the file has them all. */
 const MOST = 5000
+/** So many more come before the oldest go. That moves all others up, so with every line it froze the page. */
+const SPARE = 1000
 
 const lists = $state<Record<LogName, Entry[]>>({ actions: [], warnings: [] })
 export const log: Readonly<Record<LogName, readonly Entry[]>> = lists
@@ -51,7 +53,7 @@ function put(level: LogLevel, time: string, source: string, text: string, detail
   const entry = { key: nextKey++, time, level, source, text, details, count: 1, at: Date.now() }
   if (last && last.text === text && last.level === level) list[list.length - 1] = { ...entry, count: last.count + 1 }
   else list.push(entry)
-  if (list.length > MOST) list.splice(0, list.length - MOST)
+  if (list.length > MOST + SPARE) list.splice(0, list.length - MOST)
 }
 
 /** A line of the page's own. */
