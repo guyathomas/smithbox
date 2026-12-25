@@ -106,9 +106,9 @@ impl Shown<'_> {
     }
 
     fn uses(&self) -> Vec<Use> {
-        let Some(chosen) = self.chosen() else { return Vec::new() };
+        let Some((role, chosen)) = self.edited() else { return Vec::new() };
         let index = index_of(&chosen).unwrap_or(-1);
-        match self.state.contents.role() {
+        match role {
             Some(IndexRole::Event) => {
                 let uses = self.event_uses();
                 let uses = usize::try_from(index).ok().and_then(|index| uses.get(index).cloned());
@@ -135,9 +135,9 @@ impl Shown<'_> {
     }
 
     pub(super) fn use_count(&self) -> usize {
-        match (self.state.contents.role(), self.chosen()) {
-            (_, None) => 0,
-            (None, Some(object)) => self.symbols.parents(&object).len(),
+        match self.edited() {
+            None => 0,
+            Some((None, object)) => self.symbols.parents(&object).len(),
             _ => self.uses().len(),
         }
     }

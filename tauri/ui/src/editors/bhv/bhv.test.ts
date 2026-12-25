@@ -6,12 +6,13 @@ import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import { fakeProps } from '$lib/props/testing'
-import type { BhvHexValue, BhvInfo, BhvSelected } from '../../bindings/ed-havok/bhv_ui'
+import type { BhvGraph, BhvHexValue, BhvInfo, BhvSelected } from '../../bindings/ed-havok/bhv_ui'
 import Panel from '../hkx/Panel.test.svelte'
 import Problems from './tools/Problems.svelte'
 import Search from './tools/Search.svelte'
 import UsedBy from './tools/UsedBy.svelte'
 import Files from './ui/Files.svelte'
+import Graph from './ui/Graph.svelte'
 import './ui/panels'
 import Properties from './ui/Properties.svelte'
 import States from './ui/States.svelte'
@@ -243,4 +244,53 @@ test('notes are left out until they are asked for', async () => {
   await expect.poll(() => sent('list/refresh').at(-1)).toMatchObject({ args })
   await screen.getByRole('button', { name: 'BHV_ProblemsTool_Run' }).click()
   await expect.poll(() => sent('bhv/check')).toEqual([{ scope: 'Binder', withTae: true }])
+})
+
+test('the graph lists the transitions of the selected state', async () => {
+  const one = (object: number, index: number, target: number) => ({ object, index, target, conditions: 0, tip: 'Tip' })
+  const node = (index: number, object: number, column: number, transitions: ReturnType<typeof one>[]) => ({
+    object,
+    index,
+    label: `[${index}]`,
+    id: index,
+    kind: 0,
+    animation: null,
+    incoming: 1,
+    isInPreamble: false,
+    transitions,
+    column,
+    row: 0,
+  })
+  const graph: BhvGraph = {
+    doc: 5,
+    count: 2,
+    steps: 0,
+    mostStates: 100,
+    mostLinks: 300,
+    selected: 1,
+    states: [node(0, 20, 0, [one(31, 0, 1), one(32, 1, 1)]), node(1, 21, 1, [one(33, 1, 0), one(34, 0, 1)])],
+    links: [[0, 1]],
+    hiddenStates: 3,
+    hiddenLinks: 0,
+  }
+  const { sent } = await setup(
+    Graph,
+    'bhv/graph',
+    {},
+    { 'bhv/graph': ({ steps }) => ({ ...graph, steps: steps ?? 0 }), 'bhv/select': () => null },
+  )
+  const state = (index: number) => screen.getByRole('option', { name: `[${index}]` })
+  await expect.element(state(1)).toHaveAttribute('aria-selected', 'true')
+  const pins = () => [...state(1).element().querySelectorAll('.port.kit-cut')].map((pin) => pin.textContent?.trim())
+  expect(pins()).toEqual(['BHV_Graph_Pin', 'BHV_Graph_Pin_Self', 'BHV_Graph_Pin_Add'])
+  await expect.element(screen.getByText('BHV_Graph_Hidden')).toBeVisible()
+  // One link from the other state, and that of the selected one that doesn't lead to itself
+  await expect.poll(() => document.querySelectorAll('[data-hit="link"]').length).toBe(2)
+  document.querySelector('[data-hit="link"][data-id="p0-1"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+  await expect.poll(() => sent('bhv/select')).toEqual([31])
+  await state(0).click()
+  await expect.poll(() => sent('bhv/select')).toEqual([31, 20])
+  await screen.getByRole('combobox').click()
+  await screen.getByRole('option', { name: 'BHV_Graph_Focus_Steps' }).first().click()
+  await expect.poll(() => sent('bhv/graph').at(-1)).toEqual({ steps: 1 })
 })

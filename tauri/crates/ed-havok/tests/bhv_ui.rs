@@ -543,3 +543,34 @@ fn the_project_of_the_browser_test() {
         assert!(fs::read(&path).unwrap() == data, "{} is old: UPDATE_FIXTURES=1", path.display());
     }
 }
+
+#[test]
+fn the_states_as_a_graph() {
+    let page = Page::new();
+    let graph = |steps: Value| page.ask("bhv/graph", json!({ "steps": steps }));
+    assert!(graph(NONE).is_null());
+    page.0.navigate("behavior", &["select", "c0000", "w001.bhv"]).unwrap();
+
+    // A small file is shown whole
+    let shown = graph(NONE);
+    assert_eq!((&shown["steps"], &shown["count"], &shown["selected"]), (&json!(0), &json!(5), &NONE));
+    assert_eq!(shown["states"].as_array().unwrap().len(), 5);
+    page.select_state(2);
+    let shown = graph(json!(1));
+    assert_eq!(shown["selected"], 2);
+    let state = |index: usize| {
+        let states = graph(json!(0))["states"].as_array().unwrap().clone();
+        states.into_iter().find(|state| state["index"] == index).unwrap()
+    };
+    let transitions = state(2)["transitions"].as_array().unwrap().clone();
+    assert_eq!(transitions.len(), 3);
+    // The one that the game tries first
+    assert_eq!((&transitions[0]["index"], &transitions[0]["target"]), (&json!(2), &json!(2)));
+
+    let transition = &transitions[0]["object"];
+    let to = |target: i32| json!({ "kind": "Retarget", "transition": transition, "target": target });
+    page.0.call::<Value>("bhv/edit", to(0)).unwrap();
+    assert_eq!(state(2)["transitions"][0]["target"], 0);
+    page.undo();
+    assert_eq!(state(2)["transitions"], json!(transitions));
+}

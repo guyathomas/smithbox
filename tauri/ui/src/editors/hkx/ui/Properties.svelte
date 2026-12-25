@@ -25,7 +25,7 @@
   // What the Behavior Editor has selected in a behavior
   const isBehavior = havok.editor === 'behavior'
   const selected = resource(
-    () => (isBehavior ? api.call('behavior/view/selected', { view: view.view }) : Promise.resolve(null)),
+    () => (isBehavior ? api.call('behavior/view/edited', { view: view.view }) : Promise.resolve(null)),
     {
       outdated: (event) =>
         isBehavior &&

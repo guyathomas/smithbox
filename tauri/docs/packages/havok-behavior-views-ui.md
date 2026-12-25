@@ -29,8 +29,8 @@ View` without the actions, the graph and the scripts. The questions about a file
 
 ## Left to others
 
-Unlink, deleting transitions, "Set to None" and all other changes: [havok-behavior-actions-ui](havok-behavior-actions-ui.md). The graph: havok-node-graph. The filters and
-marks for events that a script names: havok-behavior-scripts.
+Unlink, deleting transitions, "Set to None" and all other changes: [havok-behavior-actions-ui](havok-behavior-actions-ui.md). The graph:
+[havok-node-graph](havok-node-graph.md). The filters and marks for events that a script names: havok-behavior-scripts.
 
 ## To verify by hand
 

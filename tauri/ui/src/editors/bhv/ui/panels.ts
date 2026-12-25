@@ -50,6 +50,12 @@ export default definePanels({
     behind: 'bhv/states',
     load: () => import('./Transitions.svelte'),
   },
+  'bhv/graph': {
+    title: 'BHV_Window_Graph',
+    dock: 'center',
+    behind: 'bhv/states',
+    load: () => import('./Graph.svelte'),
+  },
   'bhv/structures': {
     title: 'BHV_Window_Structures',
     dock: 'center',
