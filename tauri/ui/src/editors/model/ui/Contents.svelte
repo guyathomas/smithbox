@@ -17,10 +17,11 @@
     type Anchor,
     type MenuItem,
   } from '$lib/kit'
-  import { defineMenus, defineShortcuts, saveCurrent } from '$lib/shell'
+  import { defineMenus, defineShortcuts, openTool, saveCurrent } from '$lib/shell'
   import { checkNow } from '../check-diff/save-check.svelte'
   import Header from './Header.svelte'
   import { addMenu, contentsCog, editItems, item, places, saveSettings, type Actions } from './menus'
+  import { formsOf } from '../transfer-export/state.svelte'
   import { copyText, isOf, run, useModels, useSettings } from './shared.svelte'
 
   const models = useModels()
@@ -144,7 +145,42 @@
     if (!row || row.heading) return []
     if (isModel(row)) return modelMenu()
     // The click that opens the menu has selected the row at least
-    return [addMenu(actions, false), '-', ...editItems(actions, row.selected ? Math.max(selected, 1) : 1)]
+    const edits = [
+      addMenu(actions, false),
+      '-' as const,
+      ...editItems(actions, row.selected ? Math.max(selected, 1) : 1),
+    ]
+    return row.cells[1] === 'Dummy' ? [...edits, '-', ...dummyMenu(row)] : edits
+  }
+
+  const dummies = resource(async () => api.call('model/dummies/state', { view: view.view, ids: '' }), {
+    outdated: (event) => isOf(event, api.id, view.view) || (event.kind === 'doc-changed' && event.project === api.id),
+  })
+  function dummyMenu(row: ListRow): MenuItem[] {
+    const own = /\[(-?\d+)\]$/.exec(row.cells[0] ?? '')?.[1] ?? ''
+    // A click on a row that wasn't selected has only just selected it
+    const all = dummies.value?.selectedIds.map(String) ?? []
+    const ids = all.includes(own) ? all : [own]
+    const text = ids.length > 3 ? t('MODEL_Dummy_Context_Ids', ids.length) : ids.join(', ')
+    const select = async () => {
+      await api.call('model/dummies/select', { view: view.view, ids: ids.join(', ') })
+      await reveal()
+    }
+    return [
+      {
+        label: t('MODEL_Dummy_Context_Select_Same', text),
+        tip: t('MODEL_Dummy_Context_Select_Same_TT'),
+        onselect: () => run(select()),
+      },
+      item(
+        'MODEL_Dummy_Context_Change',
+        () => {
+          formsOf(api.id, view.view).dummies.scope = 'Selected'
+          openTool('model/dummies')
+        },
+        { tip: t('MODEL_Dummy_Context_Change_TT') },
+      ),
+    ]
   }
 
   interface Dragged {

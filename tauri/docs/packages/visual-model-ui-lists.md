@@ -36,7 +36,6 @@ Finding, loading and changing models is in the rest of `ed-model` ([models](../h
 
 - The viewport, Frame, Pull to Camera and Refresh Viewport: visual-model-scene.
 - Highlight Changes from Vanilla, the save check and the history: visual-model-check-diff.
-- The menu of dummies (Select All With Ref ID, Change Reference IDs): visual-model-transfer-export.
 - Make Variant and Scale Character: the packages of these tools. Show in File Browser: core-file-browser.
 
 ## Tests

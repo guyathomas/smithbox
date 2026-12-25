@@ -201,6 +201,12 @@ fn select(project: &mut Project, view: u32, target: Target) -> Result<()> {
     reveal(project, view, Some(object)).map(drop)
 }
 
+/// Selects objects of the model that the view shows, and opens what the first one is under.
+pub(crate) fn select_objects(project: &mut Project, view: u32, objects: &[u32]) -> Result<()> {
+    ModelViews::select(project, view, objects, SelectMode::Replace)?;
+    reveal(project, view, objects.first().copied()).map(drop)
+}
+
 /// Follows a link, which is what comes after `model/`, in the active view: `load/<file>`, then maybe the kind of file, the map and
 /// the model in the file; or `select/<kind>/<index>`.
 pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
