@@ -126,6 +126,7 @@ export const tools = new SvelteMap<string, Tool>()
 export const overlays = new SvelteMap<string, Overlay>()
 export const views = new SvelteMap<string, Views>()
 export const histories = new Map<string, HistoryId>()
+export const pages = new Map<string, { pages: string; games: readonly number[] }>()
 export const saveChecks = new Map<string, SaveCheck>()
 export const menus = new SvelteMap<symbol, Menus & { owner?: PanelScope }>()
 export const shortcuts = new Map<symbol, Shortcut & { owner?: PanelScope }>()
@@ -136,6 +137,18 @@ export interface PanelScope {
   readonly current: boolean
 }
 export const PANEL = Symbol('panel')
+
+/** Under which name an editor has its pages for a game: `definePages`. */
+export function pagesOf(editor: string, game: number | undefined): string {
+  const other = pages.get(editor)
+  return other && game !== undefined && other.games.includes(game) ? other.pages : editor
+}
+const isPagesOf = (editor: string, name: string) => name === editor || pages.get(editor)?.pages === name
+/** The editor that has a panel or a tool. */
+export function editorOfPanel(id: string): string {
+  const name = editorOf(id)
+  return [...pages.keys()].find((editor) => isPagesOf(editor, name)) ?? name
+}
 
 export const panelsOf = (editor: string) => [...panels].filter(([id]) => editorOf(id) === editor)
 /** Also those that a project doesn't have; `shell.toolsOf` leaves them out. */
@@ -178,6 +191,14 @@ export function defineOverlays<const T extends Record<string, Overlay>>(add: T):
   check(Object.keys(add))
   for (const [id, overlay] of Object.entries(add)) overlays.set(id, overlay)
   return add
+}
+
+/**
+ * For some games an editor is another one, with panels, tools, views and a layout of its own. Those are defined under the name
+ * `other`: `<other>/<name>`. For Rust, in links and in menus it is the same editor.
+ */
+export function definePages(editor: string, other: string, games: readonly number[]) {
+  pages.set(editor, { pages: other, games })
 }
 
 /** Undo and redo of this editor are for another history, as when it edits what belongs to another editor. */

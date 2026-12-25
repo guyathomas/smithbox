@@ -5,11 +5,18 @@
   import type { PanelView } from '$lib/shell'
   import { PANEL } from '$lib/shell/define'
 
-  let { of: Shown, project, panel }: { of: Component<Record<string, never>>; project: number; panel: string } = $props()
+  interface Props {
+    of: Component<Record<string, never>>
+    project: number
+    panel: string
+    /** The one of the panel when it isn't in its id. */
+    editor?: string
+  }
+  let { of: Shown, project, panel, editor: given }: Props = $props()
 
   provideProject(untrack(() => project))
   const id = untrack(() => panel)
-  const editor = id.split('/')[0]!
+  const editor = untrack(() => given) ?? id.split('/')[0]!
   setContext<PanelView>(PANEL, {
     editor,
     panel: id,

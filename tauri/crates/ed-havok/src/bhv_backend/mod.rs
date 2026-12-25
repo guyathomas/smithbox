@@ -114,14 +114,19 @@ impl BhvBank {
         Some((file, file.place(object)?))
     }
 
-    /// The file that a link names, and its state if there is one: `["select", "c0200", "w315.bhv", "11"]`, of which the
-    /// last is an index and can be left out.
+    /// The file that a link names, and the state or animation record in it if there is one: `["select", "c0200", "w315.bhv",
+    /// "11"]` or `[…, "animation", "4"]`. The last is an index, and what comes behind the file can be left out.
     pub fn linked(&self, command: &[&str]) -> Option<(&BhvFile, Option<u32>)> {
         let ["select", binder, file, rest @ ..] = command else { return None };
         let binder = self.binders.iter().find(|found| found.name.eq_ignore_ascii_case(binder))?;
         let file = binder.files.iter().find(|found| found.name().eq_ignore_ascii_case(file))?;
-        let state = rest.first().and_then(|state| sb_params::parse_integer(state).ok());
-        Some((file, state.and_then(|state| file.object(BhvPlace::State { state }))))
+        let index = |text: &str| sb_params::parse_integer(text).ok();
+        let place = match rest {
+            ["animation", animation, ..] => index(animation).map(|animation| BhvPlace::Animation { animation }),
+            [state, ..] => index(state).map(|state| BhvPlace::State { state }),
+            [] => None,
+        };
+        Some((file, place.and_then(|place| file.object(place))))
     }
 
     /// How the saved file compares with the one in the game. `None` until that is known, and then [`status_version`]

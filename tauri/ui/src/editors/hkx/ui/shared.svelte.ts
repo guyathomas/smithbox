@@ -39,6 +39,7 @@ export const settingKeys = [
   'BehaviorEditor_Allow_Unmodified_Save',
   'BehaviorEditor_Allow_Automatic_Save',
   'BehaviorEditor_Update_Name_Tables',
+  'BehaviorEditor_Outline_Show_Modifiers',
 ] as const satisfies readonly (keyof Settings)[]
 /** Call it while the component is made. */
 export const useSettings = () => settingsOf(settingKeys)
@@ -177,6 +178,8 @@ export interface IndexOf {
   tone: 'none' | 'missing' | 'name'
   /** The name of the choices for `props/options`. Null when there is nothing to pick from. */
   options: string | null
+  /** Shows the event or variable in its list. */
+  link: string | null
 }
 /** `havok/free-id`: the next number that no clip has. */
 export interface FreeId {

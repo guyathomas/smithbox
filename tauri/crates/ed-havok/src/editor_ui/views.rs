@@ -20,6 +20,7 @@ use super::show::ShowHavok;
 use super::Search;
 use crate::bank::{is_behavior_graph, BinderEntry, Category, Clipboard, HavokBank, BEHAVIOR, HAVOK};
 use crate::behavior_core::{behavior_binders, BehaviorFiles, IndexProgress};
+use crate::behavior_ui::{BehaviorState, NameRow};
 use crate::properties_ui::PartIds;
 
 pub(super) fn register(r: &mut Registry) {
@@ -100,7 +101,9 @@ pub struct HavokViews {
     pub(super) binder_rows: RowIds<VfsPath>,
     /// Of the files of all binders with behaviors: a binder and the name of a file in it.
     pub(super) behavior_rows: RowIds<(VfsPath, Arc<str>)>,
-    pub(super) outline_rows: RowIds<Node>,
+    /// Also those of the outline of a behavior.
+    pub(crate) outline_rows: RowIds<Node>,
+    pub(crate) name_rows: RowIds<NameRow>,
     pub(crate) parts: PartIds,
 }
 
@@ -128,6 +131,7 @@ pub struct HavokView {
     /// Goes up when something else than a click chose the file, so that the lists show where it is.
     pub(super) jumps: u32,
     pub(super) outline: OutlineState,
+    pub(crate) behavior: BehaviorState,
     /// The search above the properties. It stays when another file is chosen, as in C#.
     pub(crate) properties: Search,
     /// Held while something is read for the view, so that a task that was cancelled can't come after the next one.
@@ -160,6 +164,7 @@ impl HavokView {
         self.error = None;
         self.asked = None;
         self.outline = OutlineState::default();
+        self.behavior = BehaviorState::default();
     }
 }
 
@@ -191,7 +196,7 @@ impl HavokViews {
         self.of(view.editor)?.views.get(view.view as usize).and_then(Option::as_ref).ok_or_else(closed)
     }
 
-    pub(super) fn get_mut(&mut self, view: HistoryId) -> Result<&mut HavokView> {
+    pub(crate) fn get_mut(&mut self, view: HistoryId) -> Result<&mut HavokView> {
         self.of_mut(view.editor)?.views.get_mut(view.view as usize).and_then(Option::as_mut).ok_or_else(closed)
     }
 
@@ -201,7 +206,7 @@ impl HavokViews {
         (0..).zip(views).filter_map(|(number, view)| Some((number, view.as_ref()?)))
     }
 
-    pub(super) fn active(&self, editor: &'static str) -> Result<HistoryId> {
+    pub(crate) fn active(&self, editor: &'static str) -> Result<HistoryId> {
         Ok(HistoryId { editor, view: self.of(editor)?.active })
     }
 

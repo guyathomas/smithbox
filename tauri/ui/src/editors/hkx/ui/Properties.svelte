@@ -4,6 +4,8 @@
   import { EmptyState, ErrorPanel, Icon, Progress, t, tooltip, type MenuItem } from '$lib/kit'
   import { PropertyGrid } from '$lib/props'
   import { navigate } from '$lib/shell'
+  import Path from '../../behavior/ui/Path.svelte'
+  import Uses from '../../behavior/ui/Uses.svelte'
   import Header from './Header.svelte'
   import { item, propertiesCog } from './menus'
   import { copyText, run, useHavok, useSettings, type FieldType } from './shared.svelte'
@@ -19,6 +21,18 @@
       (event.kind === 'doc-changed' && event.project === api.id && event.docs.some((doc) => value?.docs.includes(doc))),
   })
   const info = $derived(answer.value)
+  // What the Behavior Editor has selected in a behavior
+  const isBehavior = havok.editor === 'behavior'
+  const selected = resource(
+    () => (isBehavior ? api.call('behavior/view/selected', { view: view.view }) : Promise.resolve(null)),
+    {
+      outdated: (event) =>
+        isBehavior &&
+        (havok.isMine(event) ||
+          ((event.kind === 'files-changed' || event.kind === 'doc-changed') && event.project === api.id)),
+    },
+  )
+  const show = (object: number) => run(api.call('behavior/navigate', { view: view.view, object }))
   const file = $derived(havok.info.value?.file)
 
   // The game's copy of the file and the animations of its character. Asked for once: a failure isn't tried again and again
@@ -77,6 +91,7 @@
       <span class="kit-cut">{`${info.binder} / ${info.file}${info.isUnsaved ? '*' : ''}`}</span>
       <span class="muted kit-cut">{info.class}</span>
     </div>
+    {#if selected.value}<Path selected={selected.value} onshow={show} />{/if}
     {#if reading.properties.error}
       <ErrorPanel error={reading.properties.error} compact />
     {/if}
@@ -92,12 +107,15 @@
         }
       />
     </div>
+    {#if selected.value}<Uses selected={selected.value} view={view.view} onshow={show} />{/if}
   </div>
 {:else if info}
   {#if info.error}
     <ErrorPanel error={info.error} />
   {:else if file && reading.show.running}
     <Progress value={null} label={t('HAVOK_UI_Reading', file.name)} />
+  {:else if info.docs.length}
+    <EmptyState title={t('HAVOK_BehaviorView_No_Entry_Selected')} />
   {:else if file}
     <EmptyState title={t('HAVOK_PropertyView_File_Not_Loaded')} />
   {:else if havok.info.value?.binder}

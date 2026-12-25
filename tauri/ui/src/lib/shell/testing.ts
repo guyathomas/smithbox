@@ -24,7 +24,7 @@ export interface FakeProgram {
   /** What `files/save` was asked for. */
   saved: { project: ProjectId; editor: string; scope: SaveScope }[]
   exited: boolean
-  addProject(name: string, editors?: string[]): OpenProjectInfo
+  addProject(name: string, editors?: string[], game?: number): OpenProjectInfo
   setUnsaved(project: ProjectId, files: UnsavedFile[]): void
   log(line: Partial<LogLine> & { text: string }): void
   task(info: Partial<TaskInfo> & { id: number }): void
@@ -41,6 +41,7 @@ export const defaultKeys: Partial<Record<KeybindId, BindingInfo[]>> = Object.fro
 export function fakeProgram(more: MockHandlers = {}): FakeProgram {
   let lines: LogLine[] = []
   let nextProject = 1
+  const games = new Map<ProjectId, number>()
   const refuse = (message: string) => new ApiError({ code: 'Refused', message, details: null })
 
   const need = (project: ProjectId | null) => {
@@ -88,12 +89,13 @@ export function fakeProgram(more: MockHandlers = {}): FakeProgram {
     settings: {},
     saved: [],
     exited: false,
-    addProject(name, editors = ['param']) {
+    addProject(name, editors = ['param'], game = 0) {
       const id = nextProject++
       const project: OpenProjectInfo = { id, guid: `guid-${name}`, name, state: 'Loaded' }
       program.open = [...program.open, project]
       program.editors[id] = Object.fromEntries(editors.map((editor) => [editor, { kind: 'Loaded' }]))
       program.unsaved[id] = []
+      games.set(id, game)
       program.selected = id
       return project
     },
@@ -166,7 +168,7 @@ export function fakeProgram(more: MockHandlers = {}): FakeProgram {
           enableExternalMaterialData: false,
           editors: [],
         },
-        game: 0,
+        game: games.get(id) ?? 0,
         gameFolder: 'ER',
         autoLoad: false,
         open: id,

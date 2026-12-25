@@ -17,7 +17,7 @@ function commonShortcuts() {
       whileTyping: true,
       run: () => {
         const { dock } = shell
-        const tools = dock && toolsPanel(dock.editor)
+        const tools = dock && toolsPanel(dock.pages)
         if (!tools || !panels.has(tools)) return false
         dock.toggle(tools)
       },

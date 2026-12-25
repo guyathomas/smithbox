@@ -1,0 +1,12 @@
+{
+  "Entries": [
+    {
+      "Key": "BHV_ProblemsTool_Check_Tae_Files_TT",
+      "Text": "Look up each animation record's TAE IDs in the character's saved time acts. This reads those time acts, so a large scope takes longer. Version 10 and 12 files only."
+    },
+    {
+      "Key": "BHV_ProblemsTool_Skipped_Time_Acts",
+      "Text": "TAE animations not checked for {0} characters whose time acts weren't found: {1}"
+    }
+  ]
+}

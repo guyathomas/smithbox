@@ -11,6 +11,7 @@ use sb_project::project_model::{uses_bhv_behaviors, ProjectModel};
 
 use crate::bank::{HavokEditor, BEHAVIOR};
 use crate::bhv_backend::BhvEditor;
+use crate::bhv_ui::BhvViews;
 use crate::editor_ui::HavokViews;
 
 struct BehaviorEditor;
@@ -42,7 +43,10 @@ impl Editor for BehaviorEditor {
 
     fn load(&self, cx: &TaskContext) -> Result<()> {
         cx.read(|project| Ok(editor_of(project)))?.load(cx)?;
-        cx.edit(|project| HavokViews::reset(project, BEHAVIOR))
+        cx.edit(|project| {
+            BhvViews::reset(project);
+            HavokViews::reset(project, BEHAVIOR)
+        })
     }
 
     fn unload(&self, project: &mut Project) {

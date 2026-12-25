@@ -38,6 +38,8 @@ const slotOf = (key: string) => (key.includes('@') ? Number(key.split('@')[1]) :
 
 export class EditorDock {
   readonly editor: string
+  /** The name that its panels, views and layout have: that of the editor, or another one for some games. */
+  readonly pages: string
   readonly api: ProjectApi | undefined
 
   views = $state<DockView[]>([])
@@ -62,8 +64,9 @@ export class EditorDock {
   #waiting: (() => void)[] = []
   #gone = false
 
-  constructor(editor: string, api: ProjectApi | undefined) {
+  constructor(editor: string, api: ProjectApi | undefined, pages = editor) {
     this.editor = editor
+    this.pages = pages
     this.api = api
   }
 
@@ -77,7 +80,7 @@ export class EditorDock {
 
   historyOf(view: number): HistoryId {
     const other = histories.get(this.editor)
-    return other ?? { editor: this.editor, view: viewsOf.get(this.editor)?.sharedHistory ? 0 : view }
+    return other ?? { editor: this.editor, view: viewsOf.get(this.pages)?.sharedHistory ? 0 : view }
   }
 
   get context(): Context {
@@ -93,7 +96,7 @@ export class EditorDock {
     this.#dock = undefined
     box.replaceChildren()
     try {
-      const saved = layoutOf(this.editor)
+      const saved = layoutOf(this.pages)
       const views = await this.#openViews(saved)
       if (this.#gone) return
       this.views = views
@@ -107,7 +110,7 @@ export class EditorDock {
   }
 
   async #openViews(saved: EditorLayout | undefined): Promise<DockView[]> {
-    const how = viewsOf.get(this.editor)
+    const how = viewsOf.get(this.pages)
     if (!how || !this.api) return [{ slot: 0, view: 0, text: '' }]
     const there = (await how.list?.(this.api)) ?? []
     const slots = saved?.slots?.length ? saved.slots : [0]
@@ -178,7 +181,7 @@ export class EditorDock {
     }
     this.#known = saved.known ?? []
     // What came with a newer version
-    const fresh = panelsOf(this.editor).filter(([id, panel]) => !this.#known.includes(id) && panel.open !== false)
+    const fresh = panelsOf(this.pages).filter(([id, panel]) => !this.#known.includes(id) && panel.open !== false)
     for (const [id, panel] of fresh) {
       for (const view of panel.shared ? this.views.slice(0, 1) : this.views) {
         this.#place(() => this.#add(id, view.slot, true))
@@ -200,7 +203,7 @@ export class EditorDock {
   }
 
   #arrangeView(slot: number) {
-    const mine = panelsOf(this.editor).filter(([id, panel]) => panel.open !== false && !this.#has(keyOf(id, slot)))
+    const mine = panelsOf(this.pages).filter(([id, panel]) => panel.open !== false && !this.#has(keyOf(id, slot)))
     const on = (side: Side) => mine.filter(([, panel]) => (panel.dock ?? 'center') === side && !panel.behind)
     // From the middle to the outside, so that each takes its share from what is there
     for (const [id] of on('center')) this.#add(id, slot, true)
@@ -314,7 +317,7 @@ export class EditorDock {
     const several = this.views.length > 1
     const own = dock.panels.filter(({ id }) => slotOf(id) === slot || (!several && slotOf(id) === undefined))
     // The next one on its side, of those defined before it
-    const order = panelsOf(this.editor)
+    const order = panelsOf(this.pages)
       .filter(([, other]) => (other.dock ?? 'center') === side)
       .map(([other]) => keyOf(other, slot))
     const place = order.indexOf(key)
@@ -387,7 +390,7 @@ export class EditorDock {
     if (!dock || this.#gone) return
     this.open = new Set(dock.panels.map((panel) => panel.id))
     // One panel alone needs no tab
-    const alone = panelsOf(this.editor).length === 1
+    const alone = panelsOf(this.pages).length === 1
     for (const group of dock.groups) {
       if (group.model.header.hidden !== alone) group.model.header.hidden = alone
       const others = group.panels.map((panel) => panel.id)
@@ -400,8 +403,8 @@ export class EditorDock {
   }
 
   #save() {
-    const known = new Set([...this.#known, ...panelsOf(this.editor).map(([id]) => id)])
-    saveLayout(this.editor, {
+    const known = new Set([...this.#known, ...panelsOf(this.pages).map(([id]) => id)])
+    saveLayout(this.pages, {
       grid: this.#dock!.toJSON(),
       slots: this.views.map((view) => view.slot),
       known: [...known],
@@ -474,18 +477,18 @@ export class EditorDock {
     const view = this.views.find((view) => view.slot === slot)
     if (!view) return
     this.slot = slot
-    if (this.api) void Promise.resolve(viewsOf.get(this.editor)?.onactive?.(this.api, view.view)).catch(report)
+    if (this.api) void Promise.resolve(viewsOf.get(this.pages)?.onactive?.(this.api, view.view)).catch(report)
   }
 
   get canAddView(): boolean {
-    return this.ready && this.api !== undefined && viewsOf.has(this.editor)
+    return this.ready && this.api !== undefined && viewsOf.has(this.pages)
   }
 
   async addView() {
     if (!this.canAddView) return
     this.#opening++
     try {
-      this.#viewOpened(await viewsOf.get(this.editor)!.open(this.api!))
+      this.#viewOpened(await viewsOf.get(this.pages)!.open(this.api!))
     } finally {
       this.#opening--
     }
@@ -495,13 +498,13 @@ export class EditorDock {
     const view = this.views.find((view) => view.slot === slot)
     if (!view || this.views.length < 2) return
     finishEdits()
-    await viewsOf.get(this.editor)!.close(this.api!, view.view)
+    await viewsOf.get(this.pages)!.close(this.api!, view.view)
     this.#viewClosed(view.view)
   }
 
   /** `view-changed` of this editor: a link may open a view too. */
   viewChanged(view: number, change: string) {
-    if (!this.ready || !viewsOf.has(this.editor)) return
+    if (!this.ready || !viewsOf.has(this.pages)) return
     if (change === 'Opened' && !this.#opening) this.#viewOpened(view)
     else if (change === 'Closed') this.#viewClosed(view)
   }

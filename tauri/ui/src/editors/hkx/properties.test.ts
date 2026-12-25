@@ -45,7 +45,15 @@ const nothingShown: HavokViewInfo = {
 const type = { kind: 'Custom', name: 'havok/type', data: { type: 'hkInt16', shown: false } } as const
 const custom = (name: string, data: unknown) => ({ kind: 'Custom', name, data }) as const
 const index = (of: object) =>
-  custom('havok/index', { role: 'State', value: '0', text: 'Locomotion', tip: 'The State', tone: 'name', ...of })
+  custom('havok/index', {
+    role: 'State',
+    value: '0',
+    text: 'Locomotion',
+    tip: 'The State',
+    tone: 'name',
+    link: null,
+    ...of,
+  })
 const rows = (): FakeRow[] => [
   {
     path: '#name',
@@ -106,7 +114,7 @@ test('the file and the class are over the fields', async () => {
 })
 
 test('without a file it says what is missing', async () => {
-  const none = { target: null, class: null, binder: null, file: null, path: null }
+  const none = { docs: [], target: null, class: null, binder: null, file: null, path: null }
   const { state, changed } = await setup(none)
   await expect.element(screen.getByText('HAVOK_PropertyView_No_Source_File_Selected')).toBeVisible()
   state.info = { ...clip, ...none, error: { code: 'Invalid', message: 'damaged', details: null } }

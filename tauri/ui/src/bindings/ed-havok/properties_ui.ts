@@ -13,11 +13,12 @@ export type HavokEditorId = "hkx" | "behavior";
  */
 export type HavokPropertiesInfo = { 
 /**
- * What is edited: the object that is selected, or the whole file. Null without a file.
+ * What is edited: the object that is selected, or the whole file. Null without a file, and when nothing is selected in
+ * a behavior.
  */
 target: Target | null, 
 /**
- * The class of the object.
+ * The class of the object. Null for an event or a variable.
  */
 class: string | null, 
 /**

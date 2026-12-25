@@ -1,0 +1,169 @@
+//! What the Behavior Editor shows of a behavior file: its generators and states as a tree, lists of its state machines, selectors,
+//! clips, modifiers, variables and events, and what uses the one that is selected (`GUI/Behavior View` in C#). Package
+//! `havok-behavior-views-ui`.
+//!
+//! What a view shows and has selected is in [`BehaviorState`], a part of the view of `editor_ui`. The Properties window gets it from
+//! [`target`].
+
+mod info;
+mod names;
+mod objects;
+mod outline;
+mod properties;
+mod state;
+mod uses;
+
+use std::sync::Arc;
+
+use sb_contract::{AppError, DocId, HistoryId, Project, Registry, Result, Target};
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
+pub use info::{BehaviorSelected, BehaviorViewInfo};
+pub(crate) use names::NameRow;
+pub use state::BehaviorState;
+pub(crate) use state::{reveal, show_name};
+
+use crate::bank::BEHAVIOR;
+use crate::behavior_core::{Behavior, FileChanges, Symbols};
+use crate::doc_model::{HavokDoc, HavokDocs, IndexRole, Place, Step};
+use crate::editor_ui::HavokViews;
+use crate::properties_ui::OBJECTS;
+
+pub fn register(r: &mut Registry) {
+    state::register(r);
+    outline::register(r);
+    objects::register(r);
+    names::register(r);
+    uses::register(r);
+    info::register(r);
+    properties::register(r);
+}
+
+/// What the Contents window lists.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, TS)]
+pub enum BehaviorContents {
+    #[default]
+    Outline,
+    /// One row for each selector, with what the character has for it.
+    Animations,
+    StateMachines,
+    Selectors,
+    Clips,
+    Variables,
+    Events,
+    Modifiers,
+    /// All objects of the file, as for the other Havok files. C# doesn't have it.
+    Objects,
+}
+
+impl BehaviorContents {
+    /// Of the two whose entries are names in lists of the graph, and no objects.
+    fn role(self) -> Option<IndexRole> {
+        match self {
+            Self::Variables => Some(IndexRole::Variable),
+            Self::Events => Some(IndexRole::Event),
+            _ => None,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+pub struct OfBehaviorView {
+    pub view: u32,
+}
+
+/// The behavior that a view shows.
+pub(crate) struct Shown<'a> {
+    pub project: &'a Project,
+    pub views: &'a HavokViews,
+    pub state: &'a BehaviorState,
+    pub file: u32,
+    pub doc: &'a HavokDoc,
+    symbols: Arc<Symbols>,
+}
+
+impl<'a> Shown<'a> {
+    /// `None` without a file, as long as it isn't read, and for one that is no behavior graph, such as that of a character.
+    pub fn of(project: &'a Project, view: u32) -> Result<Option<Self>> {
+        let history = HistoryId { editor: BEHAVIOR, view };
+        let views = project.parts.get::<HavokViews>()?;
+        let found = views.get(history)?;
+        let Some((file, doc)) = found.file().zip(HavokViews::doc(project, history)) else { return Ok(None) };
+        let doc = project.parts.get::<HavokDocs>()?.get(doc)?;
+        let symbols = Symbols::of(doc).filter(|symbols| !symbols.graphs.is_empty());
+        Ok(symbols.map(|symbols| Self { project, views, state: &found.behavior, file, doc, symbols }))
+    }
+
+    /// For commands that only make sense while there is one.
+    fn need(project: &'a Project, view: u32) -> Result<Self> {
+        Self::of(project, view)?.ok_or_else(|| AppError::not_loaded("The view shows no behavior"))
+    }
+
+    pub fn behavior(&self) -> Behavior<'_> {
+        Behavior::new(self.doc.document(), &self.symbols)
+    }
+
+    fn id(&self, place: &Place) -> u32 {
+        self.views.parts.id(self.project, self.doc, place)
+    }
+
+    /// The object with an id, or the name of an event or a variable.
+    fn place(&self, id: u32) -> Option<Place> {
+        let docs = self.project.parts.get::<HavokDocs>().ok()?;
+        let (doc, place) = match docs.find(id) {
+            Some((doc, object)) => (doc, Place::from(object)),
+            None => self.views.parts.find(docs, id)?,
+        };
+        (doc.id == self.doc.id && self.is_there(&place)).then_some(place)
+    }
+
+    fn is_there(&self, place: &Place) -> bool {
+        // What was taken out of the graph is kept in the document for undo
+        place.exists(self.doc.document()) && (self.is_name(place) || self.symbols.contains(place))
+    }
+
+    fn is_name(&self, place: &Place) -> bool {
+        place.object == self.symbols.string_data.object && !place.steps().is_empty()
+    }
+
+    fn changes(&self) -> Result<FileChanges> {
+        FileChanges::of(self.project, self.file)
+    }
+
+    /// Where the names of the events or variables are.
+    fn names_of(&self, role: IndexRole) -> Option<Place> {
+        let field = if role == IndexRole::Event { "eventNames" } else { "variableNames" };
+        self.symbols.string_data.field(self.doc.document(), field)
+    }
+}
+
+/// Which event or variable a name is.
+fn index_of(name: &Place) -> Option<i32> {
+    match name.steps().last() {
+        Some(Step::Item(index)) => i32::try_from(*index).ok(),
+        _ => None,
+    }
+}
+
+/// What the Properties window edits of a behavior.
+pub(crate) enum Chosen {
+    /// The view shows no behavior, or all objects of the file: ask the tree of those.
+    Elsewhere,
+    Nothing(DocId),
+    Entry(DocId, Place, Target),
+}
+
+pub(crate) fn target(project: &Project, view: HistoryId) -> Result<Chosen> {
+    if view.editor != BEHAVIOR {
+        return Ok(Chosen::Elsewhere);
+    }
+    let Some(shown) = Shown::of(project, view.view)? else { return Ok(Chosen::Elsewhere) };
+    if shown.state.contents == BehaviorContents::Objects {
+        return Ok(Chosen::Elsewhere);
+    }
+    let Some(place) = shown.chosen() else { return Ok(Chosen::Nothing(shown.doc.id)) };
+    let source = if shown.is_name(&place) { properties::NAMES } else { OBJECTS };
+    let target = Target { source: source.to_owned(), objects: vec![shown.id(&place)], view: Some(view.view) };
+    Ok(Chosen::Entry(shown.doc.id, place, target))
+}

@@ -12,6 +12,7 @@ export {
   defineHistory,
   defineMenus,
   defineOverlays,
+  definePages,
   definePanels,
   defineSaveCheck,
   defineShortcuts,

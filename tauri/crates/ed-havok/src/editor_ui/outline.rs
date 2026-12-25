@@ -61,11 +61,11 @@ struct SelectedNode {
 
 /// A row: an object below that of another row. An object has a row for each that refers to it.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub(super) struct Node {
-    doc: DocId,
+pub(crate) struct Node {
+    pub doc: DocId,
     /// `None` for the root.
-    parent: Option<u32>,
-    place: Place,
+    pub parent: Option<u32>,
+    pub place: Place,
 }
 
 /// What a view has open and selected in the outline of its file.
@@ -104,7 +104,7 @@ pub(super) fn selected(project: &Project, view: HistoryId) -> Result<Option<Outl
 }
 
 /// The number of a row after steps that moved what it stands for, or what that is under, to other places.
-fn row_now(project: &Project, doc: &HavokDoc, row: u32, moment: usize) -> Option<u32> {
+pub(crate) fn row_now(project: &Project, doc: &HavokDoc, row: u32, moment: usize) -> Option<u32> {
     let rows = &project.parts.get::<HavokViews>().ok()?.outline_rows;
     let Node { doc: id, parent, place } = rows.of(row)?;
     let parent = match parent {
@@ -138,6 +138,7 @@ pub(super) fn select_object(project: &mut Project, view: HistoryId, object: Obje
 pub(super) fn forget_closed(project: &Project) {
     if let (Ok(docs), Ok(views)) = (project.parts.get::<HavokDocs>(), project.parts.get::<HavokViews>()) {
         views.outline_rows.retain(|node| docs.get(node.doc).is_ok());
+        views.name_rows.retain(|(doc, ..)| docs.get(*doc).is_ok());
         views.parts.forget_closed(docs);
     }
 }
@@ -341,7 +342,7 @@ impl ListSource for Tree {
 }
 
 /// The objects that a row is under.
-fn above(views: &HavokViews, node: &Node) -> Vec<Place> {
+pub(crate) fn above(views: &HavokViews, node: &Node) -> Vec<Place> {
     let mut above = Vec::new();
     let mut parent = node.parent;
     while let Some(node) = parent.and_then(|row| views.outline_rows.of(row)) {

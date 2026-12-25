@@ -19,6 +19,8 @@ import { finishEdits } from '$lib/kit'
 import type { EditorInfo as EditorState, ListedProject } from '../../bindings/sb-core/app_host'
 import type { Settings } from '../../bindings/sb-settings/settings'
 import {
+  editorOfPanel,
+  pagesOf,
   panelsOf,
   saveChecks,
   tools as allTools,
@@ -126,6 +128,12 @@ class Shell {
     return editor === PROJECT || editor === SETTINGS ? editor : `${editor}@${project}`
   }
 
+  /** The name of an editor's pages for the game of a project. */
+  pagesOf(editor: string, project: ProjectId | null | undefined): string {
+    const guid = this.open.find(({ id }) => id === project)?.guid
+    return pagesOf(editor, this.projects.find((listed) => listed.configuration.guid === guid)?.game)
+  }
+
   /** The dock of an editor, made when it is shown for the first time. */
   needDock(editor: string, project = this.selected): EditorDock | undefined {
     const own = editor === PROJECT || editor === SETTINGS
@@ -133,7 +141,7 @@ class Shell {
     const key = this.#key(editor, project)
     let dock = this.docks.get(key)
     if (!dock) {
-      dock = new EditorDock(editor, own ? undefined : projectApi(project!))
+      dock = new EditorDock(editor, own ? undefined : projectApi(project!), this.pagesOf(editor, project))
       this.docks.set(key, dock)
     }
     return dock
@@ -146,7 +154,7 @@ class Shell {
 
   /** The tools of an editor that a project has. None until that is known of all, so that the first one isn't another soon. */
   toolsOf(editor: string, project: ProjectId | undefined): [string, Tool][] {
-    const all = toolsOf(editor)
+    const all = toolsOf(this.pagesOf(editor, project))
     const known = project === undefined ? undefined : this.hasTool.get(project)
     if (all.some(([id, tool]) => tool.available && !known?.has(id))) return []
     return all.filter(([id]) => known?.get(id) !== false)
@@ -168,7 +176,7 @@ class Shell {
       if (failure) report(failure)
       this.hasTool.set(project, new Map(this.hasTool.get(project)).set(id, is))
     }
-    await Promise.all(toolsOf(editor).map(ask))
+    await Promise.all(toolsOf(this.pagesOf(editor, project)).map(ask))
   }
 
   /** Shows an editor. False when the shown project doesn't have it. */
@@ -337,7 +345,7 @@ export function activeContext(): Context | undefined {
 
 /** Shows a panel, in the editor's active view unless a view is given. False when the shown project has no such editor. */
 export function openPanel(id: string, options: { view?: number; focus?: boolean } = {}): boolean {
-  const editor = id.slice(0, id.indexOf('/'))
+  const editor = editorOfPanel(id)
   if (!shell.activate(editor)) return false
   const dock = shell.needDock(editor)
   const slot = dock?.views.find((view) => view.view === options.view)?.slot
@@ -353,11 +361,11 @@ export const openTools = new SvelteMap<string, string>()
  * the editor is shown for the first time: before that this is true, and if the answer is no, the first tool is there.
  */
 export function openTool(id: string): boolean {
-  const editor = id.slice(0, id.indexOf('/'))
+  const editor = editorOfPanel(id)
   if (!allTools.has(id)) return false
   if (shell.selected !== null && shell.hasTool.get(shell.selected)?.get(id) === false) return false
   openTools.set(editor, id)
-  return openPanel(toolsPanel(editor))
+  return openPanel(toolsPanel(shell.pagesOf(editor, shell.selected)))
 }
 
 /** Follows a link: `param/select/new/NpcParam/100`. */
