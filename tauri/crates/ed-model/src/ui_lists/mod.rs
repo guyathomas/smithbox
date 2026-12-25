@@ -18,7 +18,7 @@ use serde::Deserialize;
 use serde_json::Value as Json;
 
 pub use choose::*;
-pub(crate) use choose::{go_to, Target};
+pub(crate) use choose::{go_to, select_objects, Target};
 pub use contents::*;
 pub(crate) use files::alias_type;
 pub use files::*;

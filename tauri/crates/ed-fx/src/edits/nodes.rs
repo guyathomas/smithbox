@@ -13,7 +13,7 @@ pub const LEVELS_OF_DETAIL: i16 = 2002;
 pub const BASIC: i16 = 2200;
 pub const EMITTER: i16 = 2202;
 
-const PROXY_ACTION: i16 = 132;
+pub const PROXY_ACTION: i16 = 132;
 pub const STATE_MAP_ACTION: i16 = 199;
 
 /// `f000300020`

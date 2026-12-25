@@ -6,3 +6,8 @@ use sb_contract::assert_bindings;
 fn the_page_has_the_types_of_the_commands() {
     assert_bindings("ed-fx/edits", ed_fx::edits::register);
 }
+
+#[test]
+fn the_effect_list_has_the_types_of_its_commands() {
+    assert_bindings("ed-fx/ui_list", ed_fx::ui_list::register);
+}

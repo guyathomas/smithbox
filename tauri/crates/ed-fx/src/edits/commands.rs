@@ -8,6 +8,7 @@ use ts_rs::TS;
 use super::values::{edit_values, Target};
 use super::*;
 use crate::core::{FxBank, FxEntry};
+use crate::ui_list::{alias_of, FxViews};
 
 pub fn register(r: &mut Registry) {
     r.edit("fx/value/set", |project, args: SetValue| {
@@ -64,7 +65,11 @@ pub fn register(r: &mut Registry) {
         let favorites = FxFavorites::ids(project)?.iter().copied().collect();
         Ok(Favorites { favorites, recent: FxFavorites::recent(project) })
     });
-    r.edit("fx/favorites/set", |project, args: SetFavorite| FxFavorites::set(project, &args.ids, args.is_favorite));
+    r.edit("fx/favorites/set", |project, args: SetFavorite| {
+        FxFavorites::set(project, &args.ids, args.is_favorite)?;
+        FxViews::announce(project);
+        Ok(())
+    });
     r.edit("fx/favorites/visit", |project, args: OfEffect| {
         FxFavorites::visit(project, args.id);
         Ok(())
@@ -241,7 +246,7 @@ fn used_by(project: &Project, args: OfDoc) -> Result<UsedBy> {
             id,
             doc: entry.map(FxEntry::id),
             name: entry.map_or_else(|| bank.stem_for(id), |entry| entry.stem().to_owned()),
-            alias: entry.map(|entry| entry.alias().to_owned()).unwrap_or_default(),
+            alias: entry.map(|_| alias_of(project, id)).unwrap_or_default(),
         }
     };
     Ok(UsedBy {

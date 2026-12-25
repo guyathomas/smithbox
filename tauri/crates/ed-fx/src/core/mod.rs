@@ -40,6 +40,8 @@ pub use resources::{IndexedResource, ResourceIndex, ResourceKind, ResourceSample
 pub use saving::{save, unsaved_entries};
 pub use staging::PendingResource;
 
+pub(crate) use text::ends_with as has_extension;
+
 use format::Content;
 use links::EffectResolver;
 use resources::{Facts, Samples};

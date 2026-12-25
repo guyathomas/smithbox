@@ -1236,6 +1236,7 @@ version = "3.0.0"
 dependencies = [
  "chrono",
  "ed-param",
+ "ed-project",
  "ed-tae",
  "flate2",
  "indexmap",
@@ -1408,6 +1409,7 @@ dependencies = [
  "sb-mapfiles",
  "sb-maps",
  "sb-msb",
+ "sb-params",
  "sb-project",
  "sb-settings",
  "serde",

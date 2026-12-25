@@ -4,7 +4,7 @@ use sb_contract::{AppError, Part, Project, Result};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{VfsPath, WriteOptions};
 use sb_settings::json;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashSet};
 
 use super::text_of;
 
@@ -43,6 +43,12 @@ impl FxFavorites {
             project.parts.get_mut::<Self>()?.ids = Some(ids);
         }
         Ok(project.parts.get_or_default::<Self>().ids.get_or_insert_default())
+    }
+
+    /// Those that are known, for what can't read the file: `fx/index` does. None before that.
+    pub fn known(project: &Project) -> HashSet<i32> {
+        let ids = project.parts.get::<Self>().ok().and_then(|favorites| favorites.ids.as_ref());
+        ids.into_iter().flatten().copied().collect()
     }
 
     /// Adds effects or takes them away, and writes the file. If that fails they are as before.

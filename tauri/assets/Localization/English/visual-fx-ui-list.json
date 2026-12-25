@@ -1,0 +1,12 @@
+{
+  "Entries": [
+    { "Key": "FX_List_Options", "Text": "Options of the effect list" },
+    { "Key": "FX_List_Search", "Text": "Search effects by ID, alias or binder" },
+    { "Key": "FX_List_Search_Found", "Text": "Search the results" },
+    { "Key": "FX_List_Scanning", "Text": "Reading every effect" },
+    { "Key": "FX_List_No_Number", "Text": "Type a number." },
+    { "Key": "FX_List_Not_Comparable", "Text": "One of the two effects can't be read, so they can't be compared." },
+    { "Key": "FX_List_Lowest", "Text": "Lowest value" },
+    { "Key": "FX_List_Highest", "Text": "Highest value" }
+  ]
+}

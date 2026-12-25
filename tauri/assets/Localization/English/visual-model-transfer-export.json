@@ -1,0 +1,11 @@
+{
+  "Entries": [
+    { "Key": "MODEL_Transfer_Material_Row", "Text": "{0} ({1}, {2} textures)" },
+    { "Key": "MODEL_Transfer_Wrong_Color", "Text": "The dummy {0} has {1} in its color, which goes from 0 to 255." },
+    { "Key": "MODEL_Transfer_Wrong_Tiling", "Text": "A texture of the material {0} has the tiling type {1}, which doesn't exist." },
+    { "Key": "MODEL_Transfer_Missing_Label", "Text": "Missing bones" },
+    { "Key": "MODEL_Transfer_Ref_Offset_Label", "Text": "ID offset" },
+    { "Key": "MODEL_Transfer_Will_Skip", "Text": "{0} dummies won't be copied: {1}" },
+    { "Key": "MODEL_Transfer_Export_File_TT", "Text": "Choose where to save the JSON file." }
+  ]
+}

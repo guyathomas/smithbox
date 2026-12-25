@@ -99,6 +99,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
     'model/view/file': () => viewed,
     'model/view/state': () => state,
     'model/contents/info': () => info,
+    'model/dummies/state': () => ({ count: 2, matching: 0, selected: 1, selectedIds: [100] }),
     'model/files/index': nothing,
     'model/view/choose': nothing,
     'model/view/load': nothing,
@@ -365,4 +366,18 @@ test('without the Material Editor there is no preview', async () => {
   })
   await vi.waitFor(() => expect(sent('material/preview')).toHaveLength(1))
   await expect.element(page.getByText('MODEL_Properties_Material_Preview_Header')).not.toBeVisible()
+})
+
+test('a dummy leads to those with its reference ID', async () => {
+  const { page, sent } = await setup(Contents, {
+    'model/dummies/state': () => ({ count: 3, matching: 0, selected: 3, selectedIds: [100, 101] }),
+    'model/dummies/select': nothing,
+    'model/contents/reveal': nothing,
+  })
+  await page.getByRole('treeitem', { name: /Master \[100\]/ }).click({ button: 'right' })
+  await item('MODEL_Dummy_Context_Select_Same').click()
+  await vi.waitFor(() => expect(sent('model/dummies/select')).toEqual([{ view: 0, ids: '100, 101' }]))
+  await page.getByRole('treeitem', { name: /Hand/ }).click({ button: 'right' })
+  await expect.element(item('MODEL_Tools_Action_Delete_Title')).toBeVisible()
+  await expect.element(item('MODEL_Dummy_Context_Change')).not.toBeInTheDocument()
 })
