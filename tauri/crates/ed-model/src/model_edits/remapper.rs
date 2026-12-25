@@ -172,7 +172,7 @@ pub fn uses_mesh_bone_table(flver: &Flver2) -> bool {
 }
 
 /// The members of all of a mesh's vertex buffers whose layout exists.
-pub(super) fn layout_members<'a>(flver: &'a Flver2, mesh: &'a Mesh) -> impl Iterator<Item = &'a LayoutMember> {
+pub(crate) fn layout_members<'a>(flver: &'a Flver2, mesh: &'a Mesh) -> impl Iterator<Item = &'a LayoutMember> {
     let layouts =
         mesh.vertex_buffers.iter().filter_map(|b| flver.buffer_layouts.get(usize::try_from(b.layout_index).ok()?));
     layouts.flat_map(|layout| &layout.0)

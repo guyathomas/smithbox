@@ -15,6 +15,7 @@ use super::doc::{object_count, ModelDoc};
 use super::flver0::ModelFile;
 use super::reading::{is_same, ModelFiles};
 use super::{ModelList, EDITOR};
+use crate::check_diff::forget_vanilla;
 
 /// The models of a project. A model is open as long as a view shows or keeps it, an undo step needs it, or it has edits that
 /// aren't saved. One that a tool opened can be open without any of these.
@@ -184,6 +185,7 @@ impl ModelBank {
         let bank = project.parts.get_mut::<Self>()?;
         bank.docs.shift_remove(&doc);
         bank.objects.retain(|owner| *owner != doc);
+        forget_vanilla(project, doc);
         Ok(dropped)
     }
 }

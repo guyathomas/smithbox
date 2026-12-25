@@ -1,0 +1,7 @@
+{
+  "Entries": [
+    { "Key": "MODEL_SearchTool_Comparison", "Text": "Comparison" },
+    { "Key": "MODEL_SearchTool_Stopped", "Text": "The search was stopped, so there may be more." },
+    { "Key": "MODEL_MassEditTool_Step_Operator", "Text": "What the step does" }
+  ]
+}

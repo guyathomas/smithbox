@@ -12,6 +12,7 @@
     type Decoration,
     type Event,
     type HistoryId,
+    type PropertyEdit,
     type PropertyRow,
     type Target,
     type Task,
@@ -24,6 +25,7 @@
     Icon,
     IconButton,
     isTextEntry,
+    Menu,
     t,
     Table,
     tooltip,
@@ -200,12 +202,15 @@
     void answer.value
     busy = false
   })
-  async function resize(row: PropertyRow, kind: 'Insert' | 'Remove', path: string, index: number) {
+  async function resize(row: PropertyRow, edit: Extract<PropertyEdit, { index: number }>) {
     if (busy) return
     busy = true
-    const worked = await grid.attempt(row, () => grid.change({ kind, path, index }, place(row)))
+    const worked = await grid.attempt(row, () => grid.change(edit, place(row)))
     if (!worked) busy = false
   }
+  const add = (row: PropertyRow, entry?: string) =>
+    void resize(row, { kind: 'Insert', path: row.path, index: row.children, ...(entry ? { entry } : {}) })
+  const kindsOf = ({ widget }: PropertyRow) => (widget.kind === 'List' ? (widget.entries ?? []) : [])
 
   function mark(row: PropertyRow, at: number): string | undefined {
     const cell = row.cells[at]
@@ -438,13 +443,23 @@
                   <Value {row} {cell} place={place(row)} {grid} />
                 {/if}
                 {#if at === 0 && kind === 'List' && lists.has(row.path)}
-                  <IconButton
-                    plain
-                    icon="Plus"
-                    label={t('EDITOR_PropEdit_Add_List_Entry_TT')}
-                    disabled={busy}
-                    onclick={() => void resize(row, 'Insert', row.path, row.children)}
-                  />
+                  {#if kindsOf(row).length}
+                    <Menu
+                      plain
+                      icon="Plus"
+                      label={t('EDITOR_PropEdit_Add_List_Entry_Typed_TT')}
+                      disabled={busy}
+                      items={() => kindsOf(row).map((label) => ({ label, onselect: () => add(row, label) }))}
+                    />
+                  {:else}
+                    <IconButton
+                      plain
+                      icon="Plus"
+                      label={t('EDITOR_PropEdit_Add_List_Entry_TT')}
+                      disabled={busy}
+                      onclick={() => add(row)}
+                    />
+                  {/if}
                 {/if}
                 {#if at === 0 && entry}
                   <IconButton
@@ -452,7 +467,7 @@
                     icon="Minus"
                     label={t('EDITOR_PropEdit_Remove_List_Entry_TT')}
                     disabled={busy}
-                    onclick={() => void resize(row, 'Remove', entry.list, entry.index)}
+                    onclick={() => void resize(row, { kind: 'Remove', path: entry.list, index: entry.index })}
                   />
                 {/if}
               </div>

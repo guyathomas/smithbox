@@ -16,6 +16,7 @@ use sb_mapfiles::edge::Edge;
 use sb_mapfiles::grass::Grass;
 use sb_mapfiles::hkxpwv::Hkxpwv;
 use sb_project::project_model::names::pure_file_name;
+use sb_settings::Settings;
 
 use super::binder::{self, is_model, name_of, FileForm, ModelBinder, Reading};
 use super::doc::{meshes_were_written, MeshSources, Sidecar};
@@ -24,12 +25,15 @@ use super::reading::{has_grass, is_same, Source};
 use super::sidecar_index::{SidecarIndex, SidecarKind};
 use super::{text, ModelBank, ModelContainer, ModelDoc, ModelViews};
 
-/// The files of the unsaved models. A file with several is written once. The setting to write a model without edits is for the
-/// shown one.
+/// Whether a save of only this model writes it. The setting to write a model without edits is for the shown one.
+pub fn is_written(project: &Project, doc: &ModelDoc) -> bool {
+    let always = project.shared.get::<Settings>().model_editor.ModelEditor_Allow_Unmodified_Save;
+    always || project.documents().is_unsaved(doc.id)
+}
+
+/// The files of the unsaved models.
 pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingFile>> {
     let bank = project.parts.get::<ModelBank>()?;
-    let source = Arc::new(Source::of(project)?);
-    let always = source.settings.model_editor.ModelEditor_Allow_Unmodified_Save;
     let documents = project.documents();
     let is_unsaved = |doc: &&ModelDoc| documents.is_unsaved(doc.id);
     let docs: Vec<&ModelDoc> = match scope {
@@ -43,14 +47,22 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
             if let Some(loading) = shown.loading() {
                 return Err(AppError::refused(text(project, "MODEL_Data_Save_While_Loading", &[&loading.name])));
             }
-            shown
-                .model()
-                .and_then(|model| bank.doc(model))
-                .filter(|doc| always || is_unsaved(doc))
-                .into_iter()
-                .collect()
+            shown.model().and_then(|model| bank.doc(model)).filter(|doc| is_written(project, doc)).into_iter().collect()
         }
     };
+    files_of(project, docs)
+}
+
+/// The file of a model, whether or not a view shows it. None when there is nothing to write.
+pub fn pending_model(project: &Project, model: DocId) -> Result<Vec<PendingFile>> {
+    let doc = project.parts.get::<ModelBank>()?.open(model)?;
+    files_of(project, is_written(project, doc).then_some(doc).into_iter().collect())
+}
+
+/// A file with several of the models is written once.
+fn files_of(project: &Project, docs: Vec<&ModelDoc>) -> Result<Vec<PendingFile>> {
+    let bank = project.parts.get::<ModelBank>()?;
+    let source = Arc::new(Source::of(project)?);
     let mut by_file: IndexMap<u32, Vec<Model>> = IndexMap::new();
     for doc in docs {
         let container = bank.container(doc.container)?;

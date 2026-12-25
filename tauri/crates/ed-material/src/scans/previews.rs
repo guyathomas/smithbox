@@ -127,7 +127,12 @@ pub(super) fn preview(cx: &TaskContext, name: &str, size: u32, reload: bool) -> 
 }
 
 /// The texture as a DDS file.
-fn find(fs: &dyn FileSystem, path: &VfsPath, name: &str, containers: &Containers) -> Result<Option<Arc<[u8]>>> {
+pub(super) fn find(
+    fs: &dyn FileSystem,
+    path: &VfsPath,
+    name: &str,
+    containers: &Containers,
+) -> Result<Option<Arc<[u8]>>> {
     let Some(data) = fs.try_read(path)? else { return Ok(None) };
     if path.has_extension("tpfbhd") {
         // Each texture has a file of its own

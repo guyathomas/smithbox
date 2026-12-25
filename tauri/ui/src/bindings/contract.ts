@@ -200,7 +200,11 @@ label: string, kind: ColumnKind, };
 /**
  * An edit in the grid. Text is parsed in Rust, by the type of the field.
  */
-export type PropertyEdit = { "kind": "Set", path: string, text: Array<string | null>, } | { "kind": "Step", path: string, part: number, steps: number, } | { "kind": "Insert", path: string, index: number, } | { "kind": "Remove", path: string, index: number, } | { "kind": "Revert", path: string, };
+export type PropertyEdit = { "kind": "Set", path: string, text: Array<string | null>, } | { "kind": "Step", path: string, part: number, steps: number, } | { "kind": "Insert", path: string, index: number, 
+/**
+ * One of the `entries` of [`Widget::List`]. Without it a default one is added.
+ */
+entry?: string, } | { "kind": "Remove", path: string, index: number, } | { "kind": "Revert", path: string, };
 
 export type PropertyRow = { 
 /**
@@ -426,4 +430,9 @@ export type Widget = { "kind": "Text", multiline: boolean, } | { "kind": "Number
 /**
  * What one step of a drag adds. Null for a number that can't be dragged.
  */
-step: number | null, } | { "kind": "Bool" } | { "kind": "Enum", options: Options, } | { "kind": "Flags", options: Options, } | { "kind": "Vector", labels: Array<string>, step: number | null, } | { "kind": "Color", alpha: boolean, max: number, } | { "kind": "Bytes" } | { "kind": "Group" } | { "kind": "List", resizable: boolean, } | { "kind": "Custom", name: string, data: unknown, };
+step: number | null, } | { "kind": "Bool" } | { "kind": "Enum", options: Options, } | { "kind": "Flags", options: Options, } | { "kind": "Vector", labels: Array<string>, step: number | null, } | { "kind": "Color", alpha: boolean, max: number, } | { "kind": "Bytes" } | { "kind": "Group" } | { "kind": "List", resizable: boolean, 
+/**
+ * The kinds of entries to choose from when one is added, by the names for [`PropertyEdit::Insert`]. Empty when all
+ * entries are of one kind.
+ */
+entries?: Array<string>, } | { "kind": "Custom", name: string, data: unknown, };

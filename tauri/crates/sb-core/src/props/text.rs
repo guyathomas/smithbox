@@ -146,6 +146,11 @@ pub fn integer_range(ty: &FieldType) -> Option<(i128, i128)> {
     })
 }
 
+/// `Enemy` of `SoulsFormats.MSBE+Part+Enemy`.
+pub fn short_name(type_name: &str) -> &str {
+    type_name.rsplit(['+', '.']).next().unwrap_or_default()
+}
+
 /// What one step of a drag adds, as in the C# property views. `None` for what isn't a number or has parts of its own.
 pub fn step_size(ty: &FieldType) -> Option<f64> {
     match ty.required() {

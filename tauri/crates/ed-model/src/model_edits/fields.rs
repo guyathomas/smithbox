@@ -339,6 +339,6 @@ pub(super) fn mark_owners(model: &mut ModelDoc, bones: &[i16]) -> IndexChanges {
     mark_dummy_owners(model.flver_mut(), &bones)
 }
 
-pub(super) fn gone() -> AppError {
+pub(crate) fn gone() -> AppError {
     AppError::not_found("The object isn't in the model anymore")
 }

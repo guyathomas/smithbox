@@ -1122,7 +1122,7 @@ fn an_edit_of_a_property_reaches_all_objects_that_have_it() {
         (set("Nothing", "1"), ErrorCode::NotFound),
         (set("[", "1"), ErrorCode::Invalid),
         (PropertyEdit::Remove { path: "EntityGroupIDs".into(), index: 1 }, ErrorCode::Refused),
-        (PropertyEdit::Insert { path: "Name".into(), index: 0 }, ErrorCode::Refused),
+        (PropertyEdit::insert("Name", 0), ErrorCode::Refused),
     ] {
         let error = edit_property(&world.project, &all, &edit).err().unwrap_or_else(|| panic!("{edit:?}"));
         assert_eq!(error.code, code, "{edit:?}: {error}");

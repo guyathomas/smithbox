@@ -5,21 +5,29 @@
 
   interface Props {
     title: string
+    /** What is searched for when the panel opens. */
+    search?: { text: string; exact: boolean }
     cog: () => MenuItem[]
     /** What can be searched for. */
     tip?: string
     onsearch: (text: string, exact: boolean) => void
     /** Enter in the search. */
-    onleave: () => void
+    onleave?: () => void
     children?: Snippet
   }
-  let { title, cog, tip, onsearch, onleave, children }: Props = $props()
+  let { title, search = { text: '', exact: false }, cog, tip, onsearch, onleave, children }: Props = $props()
 </script>
 
 <div class="top">
   <Menu icon="Cogs" label={t('MODEL_List_Options', title)} items={cog} />
   <div class="search" {@attach tooltip(tip && { text: tip, wide: true })}>
-    <SearchField value="" onfilter={onsearch} {onleave} label={t('MODEL_List_Search', title)} />
+    <SearchField
+      value={search.text}
+      exact={search.exact}
+      onfilter={onsearch}
+      {onleave}
+      label={t('MODEL_List_Search', title)}
+    />
   </div>
   {@render children?.()}
 </div>

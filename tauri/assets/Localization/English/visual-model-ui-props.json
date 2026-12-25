@@ -1,0 +1,6 @@
+{
+  "Entries": [
+    { "Key": "MODEL_Properties_Material_Preview_Export_Texture", "Text": "Export Texture" },
+    { "Key": "MODEL_Properties_Material_Preview_No_Texture", "Text": "The texture {0} is not beside this model, and no scan has found it. Scan for textures in the Material Editor." }
+  ]
+}

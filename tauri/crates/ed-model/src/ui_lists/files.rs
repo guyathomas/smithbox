@@ -39,7 +39,7 @@ struct OfFiles {
     search: Search,
 }
 
-fn alias_type(list: ModelList) -> Option<AliasType> {
+pub(crate) fn alias_type(list: ModelList) -> Option<AliasType> {
     Some(match list {
         ModelList::MapPieces => AliasType::MapPieces,
         ModelList::Characters => AliasType::Characters,

@@ -1,0 +1,6 @@
+{
+  "Entries": [
+    { "Key": "MODEL_History_Kept_Limit", "Text": "Models that keep their history" },
+    { "Key": "MODEL_Vanilla_Reading", "Text": "Reading the game's model {0}." }
+  ]
+}

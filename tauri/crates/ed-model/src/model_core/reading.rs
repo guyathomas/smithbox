@@ -246,6 +246,31 @@ pub fn read_flver(source: &Source, container: &ModelContainer, name: &str) -> Re
     Ok((pure_file_name(&file).to_owned(), model.flver))
 }
 
+/// All models of a file, one after the other, with their own names. `is_wanted` is asked for each before it is read, and `each` gets
+/// what was read, until it gives an error.
+pub fn read_flvers(
+    source: &Source,
+    container: &ModelContainer,
+    is_wanted: impl Fn(&str) -> bool,
+    mut each: impl FnMut(&str, Result<Flver2>) -> Result<()>,
+) -> Result<()> {
+    if container.form == FileForm::Loose {
+        let name = &*container.name;
+        return if is_wanted(name) {
+            each(name, read_flver(source, container, name).map(|(_, model)| model))
+        } else {
+            Ok(())
+        };
+    }
+    let binder = read_binder(source, &container.path)?;
+    for name in names(&binder).iter().filter(|name| is_wanted(name)) {
+        let model =
+            find_model(source, &binder, name).and_then(|model| Ok(model.ok_or_else(|| no_model(name))?.0.flver));
+        each(name, model)?;
+    }
+    Ok(())
+}
+
 /// Dark Souls II has one ACB in a binder. It goes with the model that is named as the binder, or with the first one. That of
 /// a map's binder is the map's own.
 fn has_acb(container: &ModelContainer, models: &[String], name: &str) -> bool {

@@ -2,7 +2,7 @@ use std::collections::HashSet;
 
 use sb_contract::props::Options;
 use sb_contract::{Cell, ColumnKind, PropertyRow, Widget};
-use sb_fields::{Attribute, FieldPath, FieldType, Items, Node, Object, Step, Value};
+use sb_fields::{Attribute, FieldDesc, FieldPath, FieldType, Items, Node, Object, Step, Value};
 use sb_settings::settings::Localization;
 
 use super::change::can_set;
@@ -28,11 +28,42 @@ pub struct RowOptions<'a> {
     pub vanilla: Option<&'a dyn Object>,
     /// The columns after the first one.
     pub columns: &'a [(ColumnKind, Option<&'a dyn Object>)],
+    /// Which fields to leave out, with all that is in them.
+    pub hidden: Option<&'a IsHidden<'a>>,
+    /// Puts labels, help and more into the row of a field or entry.
+    pub each: Option<&'a DressRow<'a>>,
+}
+
+/// Whether a field of an object isn't shown.
+pub type IsHidden<'a> = dyn Fn(&dyn Object, &FieldDesc) -> bool + 'a;
+/// Adds to a row.
+pub type DressRow<'a> = dyn Fn(&FieldOfRow, &mut PropertyRow) + 'a;
+
+/// What a row is of.
+pub struct FieldOfRow<'a> {
+    pub owner: &'a dyn Object,
+    pub field: &'a FieldDesc,
+    /// Of the value itself: for an entry that of the element.
+    pub ty: &'a FieldType,
+    /// Where an entry is in its list.
+    pub index: Option<usize>,
+    /// `None` for groups and lists.
+    pub value: Option<&'a Value>,
 }
 
 impl<'a> RowOptions<'a> {
     pub fn new(words: &'a Localization, open: &'a [String]) -> Self {
-        Self { words, open, starts_open: false, read_only: false, others: &[], vanilla: None, columns: &[] }
+        Self {
+            words,
+            open,
+            starts_open: false,
+            read_only: false,
+            others: &[],
+            vanilla: None,
+            columns: &[],
+            hidden: None,
+            each: None,
+        }
     }
 }
 
@@ -120,21 +151,26 @@ struct Rows<'a> {
 /// One field or item.
 struct Entry<'a> {
     name: String,
+    owner: &'a dyn Object,
+    field: &'a FieldDesc,
     ty: &'a FieldType,
-    attributes: &'a [Attribute],
-    can_set: bool,
+    index: Option<usize>,
+}
+
+impl Entry<'_> {
+    fn can_set(&self) -> bool {
+        self.index.is_some() || can_set(self.field)
+    }
 }
 
 impl Rows<'_> {
     fn object(&mut self, object: &dyn Object, starts_open: bool) {
         let ty = object.object_type();
         for (index, field) in ty.visible() {
-            let entry = Entry {
-                name: field.name.to_string(),
-                ty: &field.ty,
-                attributes: &field.attributes,
-                can_set: can_set(field),
-            };
+            if self.options.hidden.is_some_and(|hidden| hidden(object, field)) {
+                continue;
+            }
+            let entry = Entry { name: field.name.to_string(), owner: object, field, ty: &field.ty, index: None };
             self.path.push(Step::Field(entry.name.clone()));
             self.node(object.node_at(index), || object.get_at(index), entry, starts_open);
             self.path.pop();
@@ -142,7 +178,7 @@ impl Rows<'_> {
     }
 
     fn node(&mut self, node: Node, value: impl FnOnce() -> Option<Value>, entry: Entry, starts_open: bool) {
-        if let Some(widget) = widget_of(entry.ty, entry.attributes) {
+        if let Some(widget) = widget_of(entry.ty, &entry.field.attributes) {
             return self.value(value().unwrap_or_default(), widget, &entry);
         }
         match node {
@@ -154,7 +190,7 @@ impl Rows<'_> {
                 // Nothing is there
                 _ => {
                     let row = self.row(Widget::Group, &entry);
-                    self.rows.push(row);
+                    self.push(row, &entry, None);
                 }
             },
         }
@@ -192,6 +228,14 @@ impl Rows<'_> {
                 _ => {}
             }
         }
+        self.push(row, entry, edited[0].as_ref());
+    }
+
+    fn push(&mut self, mut row: PropertyRow, entry: &Entry, value: Option<&Value>) {
+        if let Some(each) = self.options.each {
+            let Entry { owner, field, ty, index, .. } = *entry;
+            each(&FieldOfRow { owner, field, ty, index, value }, &mut row);
+        }
         self.rows.push(row);
     }
 
@@ -200,9 +244,9 @@ impl Rows<'_> {
         let mut row = self.row(Widget::Group, &entry);
         row.children = ty.visible().count() as u32;
         // Which kind of object it is. The full name is `SoulsFormats.MSBE+Part+Enemy`
-        self.compare_group(&mut row, object.object_type().name.rsplit(['+', '.']).next().unwrap_or_default());
+        self.compare_group(&mut row, text::short_name(&ty.name), false);
         let is_open = self.is_open(&row.path, starts_open);
-        self.rows.push(row);
+        self.push(row, &entry, None);
         if is_open {
             self.depth = self.depth.saturating_add(1);
             self.object(object, starts_open);
@@ -213,18 +257,22 @@ impl Rows<'_> {
     fn list(&mut self, items: &dyn Items, entry: Entry, starts_open: bool) {
         let count = items.len();
         let resizable = matches!(entry.ty.required(), FieldType::List(_)) && !self.options.read_only;
-        let mut row = self.row(Widget::List { resizable }, &entry);
+        let entries = match entry.ty.element().map(FieldType::required) {
+            Some(FieldType::AnyOf(_, types)) => types.iter().map(|ty| text::short_name(&ty.name).to_owned()).collect(),
+            _ => Vec::new(),
+        };
+        let mut row = self.row(Widget::List { resizable, entries }, &entry);
         row.children = count as u32;
-        self.compare_group(&mut row, &count.to_string());
-        let path = row.path.clone();
         let is_long = count > PART;
+        self.compare_group(&mut row, &count.to_string(), is_long);
+        let path = row.path.clone();
         let is_open = self.is_open(&path, starts_open && !is_long);
-        self.rows.push(row);
+        self.push(row, &entry, None);
         let Some(element) = entry.ty.element().filter(|_| is_open) else { return };
 
         let item = |rows: &mut Self, index: usize| {
             let name = format!("{}[{index}]", entry.name);
-            let entry = Entry { name, ty: element, attributes: entry.attributes, can_set: true };
+            let entry = Entry { name, owner: entry.owner, field: entry.field, ty: element, index: Some(index) };
             rows.path.push(Step::Index(index));
             rows.node(items.node_item(index), || items.get_item(index), entry, starts_open && !is_long);
             rows.path.pop();
@@ -255,14 +303,23 @@ impl Rows<'_> {
     }
 
     /// Fills the cells of a group or list. Comparing means to copy it, so that is done only when there is something to
-    /// compare it with.
-    fn compare_group(&self, row: &mut PropertyRow, text: &str) {
+    /// compare it with. A long list, such as the vertices of a mesh, counts as mixed only when the others have not as many
+    /// entries: all of them would be copied for each object on every edit.
+    fn compare_group(&self, row: &mut PropertyRow, text: &str, is_long: bool) {
         row.cells = vec![Cell::default(); 1 + self.options.columns.len()];
         row.cells[0].text = vec![text.to_owned()];
         if self.options.vanilla.is_none() && self.options.others.is_empty() {
             return;
         }
         let path = FieldPath::from(self.path.clone());
+        if is_long && self.options.vanilla.is_none() {
+            let count = |other: &&dyn Object| match path.node(*other) {
+                Some(Node::Items(items)) => Some(items.len() as u32),
+                _ => None,
+            };
+            row.cells[0].mixed = self.options.others.iter().any(|other| count(other) != Some(row.children));
+            return;
+        }
         let Ok(value) = path.get(self.object) else { return };
         row.cells[0].differs =
             self.options.vanilla.and_then(|vanilla| path.get(vanilla).ok()).is_some_and(|other| other != value);
@@ -273,7 +330,7 @@ impl Rows<'_> {
         PropertyRow {
             path: FieldPath::from(self.path.clone()).to_string(),
             depth: self.depth,
-            read_only: self.options.read_only || !entry.can_set,
+            read_only: self.options.read_only || !entry.can_set(),
             cells: vec![Cell::default(); 1 + self.options.columns.len()],
             ..PropertyRow::new(entry.name.clone(), widget, "")
         }

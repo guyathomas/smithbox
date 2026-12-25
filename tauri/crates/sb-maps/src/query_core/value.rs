@@ -4,7 +4,7 @@ use std::borrow::Cow;
 use std::ops::Deref;
 
 use sb_fields::{EnumValue, FieldType, Value};
-use sb_params::format_f64;
+use sb_params::{format_f32_short, format_f64};
 
 use super::number::{is_plain_whole, parse_number, parse_numbers, push, push_f32};
 
@@ -20,6 +20,32 @@ pub fn value_text(value: &Value) -> String {
 pub fn shown_value(value: &Value) -> String {
     match value {
         Value::Enum(value) => format!("{} ({})", enum_name(value), value.value),
+        value => value_text(value),
+    }
+}
+
+/// Items of a list that are shown in a text.
+const SHOWN_ITEMS: usize = 8;
+
+/// A short text for a value, to compare two (`MapVanillaCompare.Format`).
+pub fn short_text(value: &Value) -> String {
+    let numbers = |numbers: &[f32]| numbers.iter().map(|number| format_f32_short(*number, 4)).collect::<Vec<_>>();
+    match value {
+        Value::Null => "null".to_owned(),
+        Value::String(text) => format!("\"{text}\""),
+        Value::F32(number) => format_f32_short(*number, 4),
+        Value::Vector2(v) => numbers(&[v.x, v.y]).join(", "),
+        Value::Vector3(v) => numbers(&[v.x, v.y, v.z]).join(", "),
+        Value::Enum(value) => enum_name(value).into_owned(),
+        // Its type is what tells it from the other
+        Value::Object(object) => object.ty.name.rsplit(['+', '.']).next().unwrap_or_default().to_owned(),
+        Value::Bytes(_) | Value::Array(_) => {
+            let count = value.len().unwrap_or_default();
+            let shown = (0..count.min(SHOWN_ITEMS)).filter_map(|index| value.item(index));
+            let shown = shown.map(|item| short_text(&item)).collect::<Vec<_>>().join(", ");
+            let rest = if count > SHOWN_ITEMS { format!(", … ({count})") } else { String::new() };
+            format!("[{shown}{rest}]")
+        }
         value => value_text(value),
     }
 }

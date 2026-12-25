@@ -13,6 +13,7 @@ use serde_json::Value as Json;
 use ts_rs::TS;
 
 use super::{args, flag, shown, Page, RefIds, Search};
+use crate::check_diff::{needs_vanilla, Marks};
 use crate::model_core::{history, ModelBank, ModelDoc, ModelView, ModelViews, ObjectKind, Tree};
 use crate::model_edits::OfView;
 
@@ -194,7 +195,7 @@ impl<'a> Rows<'a> {
         Some(clicked.filter(is_there).unwrap_or(object))
     }
 
-    fn row(&self, tree: Option<&Tree>, active: Option<u32>, id: u32) -> ListRow {
+    fn row(&self, tree: Option<&Tree>, marks: &Marks, active: Option<u32>, id: u32) -> ListRow {
         let cells = |label: String, kind: &str, is_hidden: bool| {
             let is_unsaved = id == self.doc.id.0 && self.project.documents().is_unsaved(self.doc.id);
             vec![label, kind.to_owned(), flag(is_hidden), flag(is_unsaved)]
@@ -213,7 +214,7 @@ impl<'a> Rows<'a> {
             return ListRow { heading: true, depth: 1, open, ..ListRow::new(id, cells(label, name, false)) };
         }
         let object = object_of_row(id);
-        let Some((kind, _)) = self.doc.place(object) else { return ListRow::gone(id) };
+        let Some(place @ (kind, _)) = self.doc.place(object) else { return ListRow::gone(id) };
         let name = CATEGORIES.iter().find(|category| category.1 == kind).map_or("", |category| category.0);
         let is_nested = kind == ObjectKind::Node || id & UNDER_BONE != 0;
         let tree = tree.filter(|_| is_nested);
@@ -223,6 +224,7 @@ impl<'a> Rows<'a> {
             open: open.filter(|_| tree.is_some_and(|tree| !tree.children(object).is_empty())),
             selected: self.view.is_selected(object),
             active: active == Some(id),
+            vanilla: marks.of(place),
             ..ListRow::new(id, cells(self.label(object), name, self.view.is_hidden(object)))
         }
     }
@@ -239,8 +241,8 @@ impl ListSource for Contents {
             return Ok(ids.iter().map(|id| ListRow::gone(*id)).collect());
         };
         let tree = rows.has_hierarchy().then(|| Tree::of(rows.doc));
-        let active = rows.active();
-        Ok(ids.iter().map(|id| rows.row(tree.as_ref(), active, *id)).collect())
+        let (marks, active) = (Marks::new(project, rows.doc), rows.active());
+        Ok(ids.iter().map(|id| rows.row(tree.as_ref(), &marks, active, *id)).collect())
     }
 
     fn text(&self, project: &Project, of: &Json, id: u32) -> Result<String> {
@@ -386,6 +388,8 @@ pub struct ContentsInfo {
     pub has_collision: bool,
     /// Whether reading it again would lose something.
     pub has_changes: bool,
+    /// The settings show how it differs from the game's, and `model/vanilla/read` wasn't called for it yet.
+    pub needs_vanilla: bool,
 }
 
 fn info(project: &Project, args: OfView) -> Result<Option<ContentsInfo>> {
@@ -397,6 +401,7 @@ fn info(project: &Project, args: OfView) -> Result<Option<ContentsInfo>> {
         path: file.path.as_str().to_owned(),
         has_collision: doc.collision().is_some(),
         has_changes: project.documents().is_unsaved(doc.id) || !steps.undo.is_empty() || !steps.redo.is_empty(),
+        needs_vanilla: needs_vanilla(project, doc),
     }))
 }
 

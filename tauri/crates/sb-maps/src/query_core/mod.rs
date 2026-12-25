@@ -32,4 +32,4 @@ pub use random::{Random, RandomSource};
 pub use run::{search, MapAccess, MapFailure, Monitor, QueryMatch, SearchSummary};
 pub use source::{all_sources, open_sources, EditorMaps, OpenState, Source, SourceData};
 pub use step::{EditStep, Operator, SkipReason};
-pub use value::{enum_name, shown_value, type_name, value_text, FieldKind};
+pub use value::{enum_name, short_text, shown_value, type_name, value_text, FieldKind};

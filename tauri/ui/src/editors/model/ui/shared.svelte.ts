@@ -1,4 +1,4 @@
-import { onEvent, platform, resource, useProject, type Event, type ProjectId } from '$lib/api'
+import { onEvent, platform, resource, useProject, type Event, type ProjectApi, type ProjectId } from '$lib/api'
 import type { Outdated } from '$lib/kit'
 import { Job, report, settingsOf, useView } from '$lib/shell'
 import type { ModelList } from '../../../bindings/ed-model/ui_lists'
@@ -16,6 +16,16 @@ export const settingKeys = [
   'ModelEditor_Contents_Auto_Open_Tree',
   'ModelEditor_Contents_Node_Hierarchy',
   'ModelEditor_Contents_NodeNameInMeshEntry',
+  'ModelEditor_Vanilla_Highlight',
+  'ModelEditor_Properties_Enable_Commmunity_Names',
+  'ModelEditor_Properties_Enable_Type_Column',
+  'ModelEditor_Properties_Enable_Mesh_Fields',
+  'ModelEditor_Properties_Auto_Open_Tree',
+  'ModelEditor_Allow_Unmodified_Save',
+  'ModelEditor_Allow_Automatic_Save',
+  'ModelEditor_SaveCheck_Enabled',
+  'ModelEditor_SaveCheck_Stop_On_Warnings',
+  'ModelEditor_History_Parked_Limit',
 ] as const satisfies readonly (keyof Settings)[]
 /** Call it while the component is made. */
 export const useSettings = () => settingsOf(settingKeys)
@@ -39,6 +49,29 @@ export class Shared {
     const known = this.#choosing.get(view) ?? new Job()
     this.#choosing.set(view, known)
     return known
+  }
+
+  /** The views whose contents are to show what is selected, once. */
+  readonly wanted = $state<Record<number, boolean>>({})
+  /** Selects an object as a click in the contents does. */
+  async select(api: ProjectApi, view: number, object: number) {
+    await api.call('model/view/select', { view, objects: [object], mode: 'Replace' })
+    this.wanted[view] = true
+  }
+
+  /** The model of each view whose vanilla is being read, or couldn't be. */
+  readonly #reading = new Map<number, number>()
+  /** Reads the game's model for the one that a view shows. Everyone who needs it can call this: it is read once. */
+  async readVanilla(api: ProjectApi, view: number, model: number) {
+    if (this.#reading.get(view) === model) return
+    this.#reading.set(view, model)
+    try {
+      await api.startTask('model/vanilla/read', { view }).done
+      // It can be needed again: only what views show is kept
+      if (this.#reading.get(view) === model) this.#reading.delete(view)
+    } catch (error) {
+      report(error)
+    }
   }
 }
 
@@ -75,3 +108,9 @@ export function useModels() {
   return { api, view, file, shared: sharedOf(api.id), outdated }
 }
 export type Models = ReturnType<typeof useModels>
+
+/** The decoration `model/type` that every field has. */
+export interface FieldType {
+  type: string
+  shown: boolean
+}

@@ -444,7 +444,7 @@ fn lists_change_through_the_property_grid() {
     let grid = |objects: &[u32], edit: PropertyEdit| {
         world.read(|project| EditFields::of_grid(project, model, objects, &edit, |_| None))
     };
-    let insert = PropertyEdit::Insert { path: "Textures".to_owned(), index: 0 };
+    let insert = PropertyEdit::insert("Textures", 0);
     // One that is given twice gets one entry
     let twice = [materials[0], materials[1], materials[0]];
     check(&world, grid(&twice, insert).unwrap().unwrap());

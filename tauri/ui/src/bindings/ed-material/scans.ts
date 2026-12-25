@@ -1,5 +1,25 @@
 // Written by the tests of the Rust crate; UPDATE_BINDINGS=1 cargo test -p <crate> updates it.
 
+export type ExportMaterialTexture = { 
+/**
+ * The name of the texture, or its path in a material.
+ */
+name: string, 
+/**
+ * The file of the model that uses it. It and those beside it are looked at first, without a scan.
+ */
+model: string | null, 
+/**
+ * Without it nothing is written over a file that is there.
+ */
+overwrite: boolean, };
+
+export type ExportedMaterialTexture = { file: string, 
+/**
+ * The question whether to write over the file, which is there. Nothing was written then.
+ */
+exists: string | null, };
+
 /**
  * Where a texture is.
  */
@@ -115,6 +135,7 @@ export const kinds = {
   'material/textures/search': 'query',
   'material/textures/find': 'query',
   'material/textures/preview': 'task',
+  'material/textures/export': 'task',
 } as const
 
 declare module '$lib/api' {
@@ -130,5 +151,6 @@ declare module '$lib/api' {
     'material/usage/scan': { args: null; result: UsageState }
     'material/textures/scan': { args: null; result: TextureIndexState }
     'material/textures/preview': { args: PreviewTexture; result: ArrayBuffer }
+    'material/textures/export': { args: ExportMaterialTexture; result: ExportedMaterialTexture }
   }
 }

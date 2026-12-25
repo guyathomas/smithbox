@@ -26,9 +26,11 @@ export {
   type Views,
 } from './define'
 export { default as EditorHost } from './EditorHost.svelte'
+export { default as FloatingWindow, type Place } from './FloatingWindow.svelte'
 export { report } from './report'
 export { settingsOf } from './settings.svelte'
 export { default as Shell } from './Shell.svelte'
+export { default as StepList } from './StepList.svelte'
 export {
   activateEditor,
   activeContext,
@@ -39,6 +41,7 @@ export {
   redo,
   saveAll,
   saveCurrent,
+  saveWith,
   shell,
   undo,
 } from './state.svelte'

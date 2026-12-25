@@ -1393,6 +1393,7 @@ dependencies = [
 name = "ed-model"
 version = "3.0.0"
 dependencies = [
+ "base64 0.22.1",
  "ed-project",
  "indexmap",
  "parking_lot",
@@ -1405,6 +1406,7 @@ dependencies = [
  "sb-havok",
  "sb-io",
  "sb-mapfiles",
+ "sb-maps",
  "sb-msb",
  "sb-project",
  "sb-settings",

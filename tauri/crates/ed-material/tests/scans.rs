@@ -362,3 +362,35 @@ fn a_picture_is_made_once_until_it_is_asked_for_again() {
     fs::remove_file(world.folder.join(&file)).unwrap();
     assert_eq!(error(preview(&world, "t50", 32, true)).code, ErrorCode::NotFound);
 }
+
+#[test]
+fn a_texture_of_a_model_is_exported() {
+    let texture = |color| dds(RGBA8, 8, 8, &[color]);
+    let files = [
+        ("/parts/a.tpf.dcx", packed(&tpf(&[("body", &texture(RED)), ("other", &texture(BLUE))]))),
+        ("/chr/c1000.tpf.dcx", packed(&tpf(&[("body", &texture(GREEN))]))),
+    ];
+    let world = world_with(&files, json!({ "body": [0], "other": [0] }));
+    world.settings(|settings| {
+        settings.texture_viewer.TextureViewerToolbar_ExportTextureType = sb_settings::settings::TextureExportType::PNG;
+    });
+    let export = |name: &str, model: Option<&str>, overwrite: bool| {
+        world.answer("material/textures/export", json!({ "name": name, "model": model, "overwrite": overwrite }))
+    };
+    let told =
+        |answer: Result<Answer>| -> Json { serde_json::from_str(&answer.unwrap().into_json().unwrap()).unwrap() };
+    let color = |file: &Json| -> [u8; 4] {
+        let image = decode_image_file(&std::fs::read(file.as_str().unwrap()).unwrap()).unwrap();
+        image.pixels()[..4].try_into().unwrap()
+    };
+    // The one beside the model comes before those of the scan
+    let first = told(export(r"N:\tex\Body.tif", Some("/chr/c1000.chrbnd.dcx"), false));
+    assert_eq!((&first["exists"], color(&first["file"])), (&Json::Null, GREEN));
+    assert!(first["file"].as_str().unwrap().replace('\\', "/").ends_with("project/output/Body.png"));
+    let again = told(export("Body", None, false));
+    assert!(again["exists"].is_string() && color(&first["file"]) == GREEN, "nothing is written");
+    let over = told(export("Body", None, true));
+    assert_eq!((&over["exists"], color(&over["file"])), (&Json::Null, RED));
+    assert_eq!(color(&told(export("other", Some("/chr/c1000.chrbnd.dcx"), false))["file"]), BLUE);
+    assert_eq!(export("nothing", None, false).unwrap_err().code, ErrorCode::NotFound);
+}

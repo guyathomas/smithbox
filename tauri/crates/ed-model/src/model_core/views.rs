@@ -205,6 +205,7 @@ impl ModelViews {
             }
             Ok(())
         })?;
+        crate::search_massedit::forget(project, view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }

@@ -166,6 +166,11 @@ pub enum Widget {
     /// A group whose rows can be added and removed.
     List {
         resizable: bool,
+        /// The kinds of entries to choose from when one is added, by the names for [`PropertyEdit::Insert`]. Empty when all
+        /// entries are of one kind.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        #[ts(optional, as = "Option<Vec<String>>")]
+        entries: Vec<String>,
     },
     /// A component that the editor registered under this name.
     Custom {
@@ -303,6 +308,10 @@ pub enum PropertyEdit {
     Insert {
         path: String,
         index: u32,
+        /// One of the `entries` of [`Widget::List`]. Without it a default one is added.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[ts(optional)]
+        entry: Option<String>,
     },
     Remove {
         path: String,
@@ -314,7 +323,19 @@ pub enum PropertyEdit {
     },
 }
 
+impl Widget {
+    /// A list whose entries are all of one kind.
+    pub fn list(resizable: bool) -> Self {
+        Self::List { resizable, entries: Vec::new() }
+    }
+}
+
 impl PropertyEdit {
+    /// Adds an entry to a list whose entries are all of one kind.
+    pub fn insert(path: impl Into<String>, index: u32) -> Self {
+        Self::Insert { path: path.into(), index, entry: None }
+    }
+
     pub fn path(&self) -> &str {
         match self {
             Self::Set { path, .. }

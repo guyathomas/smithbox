@@ -21,10 +21,10 @@ export const item = (key: string, onselect: () => unknown, { shortcut, ...more }
 
 const onOff = (
   { values, set }: ModelSettings,
-  key: keyof ModelSettings['values'],
+  key: Exclude<keyof ModelSettings['values'], 'ModelEditor_History_Parked_Limit'>,
   text: string,
   tip = `${text}_TT`,
-): MenuItem => ({
+) => ({
   label: t(text),
   tip: t(tip),
   checked: values[key] ?? false,
@@ -90,8 +90,25 @@ export const contentsCog = (
         'ModelEditor_Contents_NodeNameInMeshEntry',
         'MODEL_Editor_Contents_Display_Node_Name_in_Mesh_Entry',
       ),
+      onOff(settings, 'ModelEditor_Vanilla_Highlight', 'MODEL_Vanilla_Highlight'),
     ],
   },
+]
+
+/** In the File menu. */
+export const saveSettings = (settings: ModelSettings, check: (() => void) | undefined): MenuItem[] => [
+  onOff(settings, 'ModelEditor_Allow_Unmodified_Save', 'EDITOR_Menubar_Allow_Unmodified_Save'),
+  onOff(settings, 'ModelEditor_Allow_Automatic_Save', 'EDITOR_Menubar_Allow_Automatic_Save'),
+  '-',
+  onOff(settings, 'ModelEditor_SaveCheck_Enabled', 'MODEL_SaveCheck_Menu_Enabled'),
+  {
+    ...onOff(settings, 'ModelEditor_SaveCheck_Stop_On_Warnings', 'MODEL_SaveCheck_Menu_Stop_On_Warnings'),
+    disabled: !settings.values.ModelEditor_SaveCheck_Enabled,
+  },
+  item('MODEL_SaveCheck_Menu_Check_Now', () => check?.(), {
+    tip: t('MODEL_SaveCheck_Menu_Check_Now_TT'),
+    disabled: !check,
+  }),
 ]
 
 export type Place = 'up' | 'down' | 'top' | 'bottom'
@@ -147,5 +164,32 @@ export function editItems(actions: Actions, selected: number): MenuItem[] {
       const tip = t(`${text}_Context_TT`, keyText(key) ?? '')
       return item(`${text}_Title`, () => actions.move(to), { tip, disabled: one, shortcut: key })
     }),
+  ]
+}
+
+export function propertiesCog(settings: ModelSettings): MenuItem[] {
+  const isCommunity = settings.values.ModelEditor_Properties_Enable_Commmunity_Names ?? false
+  const naming = (text: string, wanted: boolean): MenuItem => ({
+    label: t(text),
+    tip: t(`${text}_TT`),
+    checked: isCommunity === wanted,
+    onselect: () => settings.set({ ModelEditor_Properties_Enable_Commmunity_Names: wanted }),
+  })
+  return [
+    {
+      label: t('MODEL_Properties_List_Name_Display_Menu'),
+      items: [
+        naming('MODEL_Properties_Name_Display_Internal', false),
+        naming('MODEL_Properties_Name_Display_Community', true),
+      ],
+    },
+    {
+      label: t('MODEL_Properties_List_Menu'),
+      items: [
+        onOff(settings, 'ModelEditor_Properties_Enable_Type_Column', 'MODEL_Properties_Toggle_Type_Col'),
+        onOff(settings, 'ModelEditor_Properties_Enable_Mesh_Fields', 'MODEL_PropertyView_Mesh_Data_Toggle'),
+        onOff(settings, 'ModelEditor_Properties_Auto_Open_Tree', 'MODEL_PropertyView_TreeState_Open'),
+      ],
+    },
   ]
 }

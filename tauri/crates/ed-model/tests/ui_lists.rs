@@ -394,7 +394,8 @@ fn the_menu_of_the_model_knows_what_would_be_lost() {
     assert_eq!(info(), Json::Null);
     world.show(0, "c1000").unwrap();
     let path = "/chr/c1000.chrbnd.dcx";
-    let expected = json!({ "name": "c1000", "path": path, "hasCollision": false, "hasChanges": false });
+    let mut expected = json!({ "name": "c1000", "path": path, "hasCollision": false, "hasChanges": false });
+    expected["needsVanilla"] = json!(true);
     assert_eq!(info(), expected);
     world.call::<Json>("model/object/add-bone", json!({ "view": 0 })).unwrap();
     assert_eq!(info()["hasChanges"], json!(true));

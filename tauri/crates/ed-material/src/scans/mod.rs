@@ -4,6 +4,7 @@
 //! [`MaterialUsage`] and [`TextureIndex`], and is kept in `.smithbox/Project/Material` for the next time.
 
 mod cache;
+mod export;
 mod flver_names;
 mod previews;
 mod textures;
@@ -19,6 +20,7 @@ use ts_rs::TS;
 use crate::bank::EDITOR;
 use crate::edit::MaterialViews;
 
+pub use export::{ExportMaterialTexture, ExportedMaterialTexture};
 pub use previews::TexturePreviews;
 pub use textures::{texture_name, FoundTexture, TextureIndex, TextureIndexState, TextureNames};
 pub use usage::{MaterialUsage, MaterialUse, ModelMaterials, UsageState};
@@ -42,6 +44,7 @@ pub fn register(r: &mut Registry) {
     r.task("material/textures/preview", |cx, args: PreviewTexture| {
         previews::preview(&cx, &args.name, args.size, args.reload).map(Bytes)
     });
+    r.task("material/textures/export", |cx, args| export::export(&cx, &args));
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]

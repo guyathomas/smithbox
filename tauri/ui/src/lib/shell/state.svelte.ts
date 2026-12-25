@@ -380,9 +380,9 @@ export function asksAboutHeld(project: ProjectId, ask: () => Promise<boolean>) {
 }
 
 /** Asks what an editor asks before a save. The failure of a question doesn't keep the user from saving. */
-async function maySave(api: ProjectApi, editor: string, view: number | null): Promise<boolean> {
+async function maySave(api: ProjectApi, editor: string, view: number | null, isClosing = false): Promise<boolean> {
   try {
-    return (await saveChecks.get(editor)?.(api, view)) ?? true
+    return (await saveChecks.get(editor)?.(api, view, isClosing)) ?? true
   } catch (error) {
     report(error)
     return true
@@ -390,10 +390,10 @@ async function maySave(api: ProjectApi, editor: string, view: number | null): Pr
 }
 
 /** For everything unsaved in a project. */
-export async function mayAllBeSaved(api: ProjectApi): Promise<boolean> {
+export async function mayAllBeSaved(api: ProjectApi, isClosing = false): Promise<boolean> {
   if (!saveChecks.size) return true
   const editors = new Set((await api.call('files/unsaved')).files.map(({ editor }) => editor))
-  for (const editor of editors) if (!(await maySave(api, editor, null))) return false
+  for (const editor of editors) if (!(await maySave(api, editor, null, isClosing))) return false
   return true
 }
 
@@ -427,6 +427,9 @@ export async function saveCurrent() {
     () => api.startTask('files/save', { editor, scope: { kind: 'Current', view } }).done,
   )
 }
+
+/** For a save of its own that an editor starts when the user has decided: what fails is told as after any other. */
+export const saveWith = (project: ProjectId, run: () => Promise<SaveReport>) => save(project, async () => true, run)
 
 /** Everything unsaved in the shown project. */
 export async function saveAll() {

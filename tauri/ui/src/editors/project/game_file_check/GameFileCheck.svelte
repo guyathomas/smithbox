@@ -4,9 +4,8 @@
   import { tick, untrack } from 'svelte'
   import { resource, useProject } from '$lib/api'
   import { Button, Checkbox, t, tooltip, VirtualList } from '$lib/kit'
-  import { asksAboutHeld, report } from '$lib/shell'
+  import { asksAboutHeld, FloatingWindow, report } from '$lib/shell'
   import type { GameReadSaves } from '../../../bindings/sb-gameread/guard'
-  import FloatingWindow from './FloatingWindow.svelte'
   import { gameFileCheck, known } from './state.svelte'
 
   const api = useProject()

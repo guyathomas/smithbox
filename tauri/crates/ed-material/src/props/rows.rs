@@ -164,7 +164,7 @@ impl Grid<'_> {
             label: label.clone(),
             help: help.clone(),
             children: entries.len() as u32,
-            ..PropertyRow::new(list.name(), Widget::List { resizable: true }, count.to_string())
+            ..PropertyRow::new(list.name(), Widget::list(true), count.to_string())
         };
         self.mark_type(&mut row, &format!("List<{class}.{}>", entry_class(list)));
         let is_open = !self.closed.contains(&*row.path);
@@ -262,7 +262,7 @@ impl Grid<'_> {
 
     fn floats(&mut self, place: &Place, name: &str, values: &[f32], vanilla: Option<&[f32]>) {
         let (label, help) = self.texts(place.class, name);
-        let mut row = row_of(place, name, Widget::List { resizable: true });
+        let mut row = row_of(place, name, Widget::list(true));
         (row.label, row.help) = (label.clone(), help);
         row.children = values.len() as u32;
         row.cells = vec![Cell::new(values.len().to_string())];
