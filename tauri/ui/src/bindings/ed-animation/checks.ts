@@ -38,9 +38,9 @@ windows: Array<[number, number]>,
  */
 suggestedEnd: number | null, 
 /**
- * The type of that event and the value of its first field.
+ * The link that adds that event in the Time Act Editor.
  */
-event: [number, number] | null, 
+add: string | null, 
 /**
  * The clip whose events it imports. Others may import them too, so an event shouldn't be added there.
  */

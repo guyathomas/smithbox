@@ -8,4 +8,5 @@ fn the_page_has_the_types_of_the_commands() {
     assert_bindings("ed-animation/checks", ed_animation::checks::register);
     assert_bindings("ed-animation/retarget", ed_animation::retarget::register);
     assert_bindings("ed-animation/page", ed_animation::page::register);
+    assert_bindings("ed-animation/keying", ed_animation::keying::register);
 }

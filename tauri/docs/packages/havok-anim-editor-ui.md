@@ -14,9 +14,8 @@ The page over [havok-anim-session](havok-anim-session.md) and havok-anim-bank. C
   clip isn't what it was after the step.
 - `page/links.rs`, `page/export_check.rs`: the way to the Behavior and Time Act Editors, and what is checked before an export.
 - `ui/src/editors/animation/ui`: the Models and Clips windows, "Bake Animations" in the File menu. `shared.svelte.ts` keeps what belongs
-  to a project and not to a file: the playhead (`frame`), the range of the timeline, the bones that are worked on, and what is typed in
-  the Clip tool.
-- `ui/src/editors/animation/tools`: the tools, for now the Clip tool.
+  to a project and not to a file: the playhead (`clock`), the range of the timeline, and what is typed in the tools.
+- `ui/src/editors/animation/tools`: the tools. This package has the Clip tool.
 
 The batch of the Batch tool is `page::batch`. Undo doesn't change it, but clips that are gone are left out.
 
@@ -32,8 +31,8 @@ The batch of the Batch tool is `page::batch`. Undo doesn't change it, but clips 
 
 ## Left for others
 
-- The timeline and playback: havok-anim-timeline-ui. Until then "Hold Frame" holds frame 0.
-- The other tools: havok-anim-tools-ui, havok-anim-fbx. Bones are selected there, so "Selected bones only" has none yet.
+- The timeline, playback and the Bones tool: [havok-anim-timeline-ui](havok-anim-timeline-ui.md).
+- The other tools: havok-anim-tools-ui, havok-anim-fbx.
 - The viewport with "Show Skeleton" and the Configuration tool: havok-anim-viewport.
 
 ## To verify by hand

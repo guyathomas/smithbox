@@ -5,6 +5,7 @@ import { Job, report, saveWith, settingsOf } from '$lib/shell'
 import type { AnimatedKind, AnimationState, WantedAnimations } from '../../../bindings/ed-animation/bank'
 import type { AnimationClipDetails, AnimationClipsState, ClipOperation } from '../../../bindings/ed-animation/page'
 import type { SaveReport } from '../../../bindings/contract'
+import { Clock } from './player.svelte'
 
 export const run = (done: Promise<unknown>) => void done.catch(report)
 
@@ -15,12 +16,18 @@ export const settingKeys = [
   'Interface_AnimationEditor_Clips_Truncate_Aliases',
   'Interface_AnimationEditor_Clips_Used_Only',
   'Interface_AnimationEditor_Clips_Group_By_Category',
+  'Interface_AnimationEditor_Timeline_Events',
+  'Interface_AnimationEditor_Timeline_Bone_Rows',
+  'Interface_AnimationEditor_Timeline_Curves',
+  'Interface_AnimationEditor_Curves_Offset',
+  'Interface_AnimationEditor_Curves_Channels',
 ] as const
 export const useSettings = () => settingsOf(settingKeys)
 export type AnimationSettings = ReturnType<typeof useSettings>
 
-const isOf = (event: Event, project: number) =>
-  event.kind === 'view-changed' && event.project === project && event.editor === 'animation'
+/** The view of the events about the clips is 0, and that of the bones and keys that are worked on is 1. */
+const isOf = (event: Event, project: number, last = 0) =>
+  event.kind === 'view-changed' && event.project === project && event.editor === 'animation' && event.view <= last
 
 /** What the panels show beside their lists. Without a document they are about any. */
 export const panelOutdated =
@@ -30,6 +37,22 @@ export const panelOutdated =
     if (event.kind === 'files-changed') return event.project === project
     const of = doc?.()
     return event.kind === 'doc-changed' && event.project === project && (of === undefined || event.docs.includes(of))
+  }
+
+/** The same for what is shown of bones and keys. */
+export const keysOutdated =
+  (project: number, doc: () => number | undefined) =>
+  (event: Event): boolean =>
+    isOf(event, project, 1) || panelOutdated(project, doc)(event)
+
+export const treeOutdated =
+  (project: number) =>
+  (event: Event, docs: number[]): Outdated | undefined => {
+    // Another clip has another skeleton only with another model, but bones are searched and folded
+    if (event.kind === 'view-changed' && isOf(event, project, 1)) return event.change === 'Selection' ? 'rows' : 'list'
+    if (event.kind === 'locale-changed') return 'rows'
+    const isEdit = event.kind === 'doc-changed' && event.project === project
+    return isEdit && event.docs.some((doc) => docs.includes(doc)) ? 'rows' : undefined
   }
 
 export const listOutdated =
@@ -92,6 +115,31 @@ export class ClipForm {
   }
 }
 
+/** An offset that is typed, for a bone in a frame of a clip. */
+export interface TypedOffset {
+  of: string
+  version: number
+  turn: [number, number, number]
+  move: [number, number, number]
+}
+
+/** What is typed in the Bones tool. */
+export class BoneForm {
+  offset = $state.raw<TypedOffset>()
+  tween = $state(50)
+  plant = $state<FrameRange>({ first: 0, last: 0 })
+  blend = $state(3)
+  keepTurn = $state(true)
+  height = $state(0.05)
+  speed = $state(0.3)
+  minFrames = $state(4)
+  /** The contacts that were found, and for which bone and version of the clip. */
+  found = $state.raw<{ ranges: [number, number][]; of: string; version: number }>()
+  /** The event that was last sent to the Time Act Editor, until its files are read again. */
+  gravitySent = $state<string>()
+  readonly job = new Job<unknown>()
+}
+
 /** What a project keeps while no panel shows it. */
 export class Shared {
   tab = $state<AnimatedKind>('Character')
@@ -104,13 +152,16 @@ export class Shared {
   readonly scan = new Job<unknown>()
   readonly exporting = new Job<unknown>()
   readonly clip = new ClipForm()
-  /** The frame at the playhead. */
-  frame = $state(0)
+  readonly clock = new Clock()
   /** What is picked in the timeline. */
   range = $state.raw<FrameRange>()
-  /** The bones that are worked on, the one that was selected last first. The root motion is -2. */
-  bones = $state.raw<number[]>([])
+  readonly bones = new BoneForm()
   private isAsking = false
+
+  /** The frame at the playhead. */
+  get frame() {
+    return this.clock.frame
+  }
 
   /** Opens what a click or a link asks for. The user decides what becomes of unsaved work. */
   async open(api: ProjectApi, state: AnimationState, { name, clip }: WantedAnimations) {
@@ -123,7 +174,7 @@ export class Shared {
       ;[this.name, this.failure] = [name, undefined]
       const error = await this.opening.run((options) => api.startTask('animation/open', args, options))
       if (error) this.failure = error.message
-      else [this.range, this.bones, this.frame] = [undefined, [], 0]
+      else this.range = undefined
     } finally {
       this.isAsking = false
       // Otherwise it would be asked again
@@ -204,6 +255,8 @@ export function useAnimations() {
     },
     /** For the other answers of a panel. */
     outdated: panelOutdated(api.id, doc),
+    keysOutdated: keysOutdated(api.id, doc),
+    treeOutdated: treeOutdated(api.id),
     listOutdated: listOutdated(api.id),
   }
 }

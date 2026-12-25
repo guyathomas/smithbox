@@ -103,8 +103,8 @@ pub struct GravityState {
     pub windows: Vec<[i32; 2]>,
     /// An event that disables gravity should go from frame 0 to this one.
     pub suggested_end: Option<usize>,
-    /// The type of that event and the value of its first field.
-    pub event: Option<[i32; 2]>,
+    /// The link that adds that event in the Time Act Editor.
+    pub add: Option<String>,
     /// The clip whose events it imports. Others may import them too, so an event shouldn't be added there.
     pub imported_from: Option<String>,
 }
@@ -112,16 +112,24 @@ pub struct GravityState {
 /// Null when there is nothing wrong.
 fn gravity(cx: TaskContext, args: OfClip) -> Result<Option<GravityState>> {
     let clip = readable_clip(&cx, args.clip)?;
-    let (check, acts, animation, game) = cx.read(|project| {
+    let (check, acts, animation, game, set) = cx.read(|project| {
         let open = opened(project)?;
         let animation = open.source(args.clip)?.animation_id;
-        Ok((open.gravity, open.time_acts.clone(), animation, open.character.game()))
+        let set = open.character.set.clone();
+        Ok((open.gravity, open.time_acts.clone(), animation, open.character.game(), set))
     })?;
     let result = GravityCheck::check(&check, &acts, animation, &clip);
     let (Some(rise), Some(problem)) = (result.rise, result.problem) else { return Ok(None) };
     // .NET rounds halves to the even number
     let frame = |time: f32| (time / clip.frame_duration).round_ties_even() as i32;
     let windows = check.windows(&acts, animation).unwrap_or_default();
+    let suggested_end = suggested_window(&clip);
+    // There has to be a time act that it can be added to
+    let event = check.flag.filter(|_| problem != GravityProblem::NoTimeAct);
+    let add = event.zip(suggested_end).map(|((event, flag), last)| {
+        let end = last as f32 * clip.frame_duration;
+        format!("tae/addevent/{set}/{animation}/{event}/{flag}/0/{end}")
+    });
     Ok(Some(GravityState {
         problem: match problem {
             GravityProblem::NoTimeAct => GravityProblemInfo::NoTimeAct,
@@ -132,8 +140,8 @@ fn gravity(cx: TaskContext, args: OfClip) -> Result<Option<GravityState>> {
         first: rise.first,
         peak: rise.peak,
         windows: windows.into_iter().map(|window| window.map(frame)).collect(),
-        suggested_end: suggested_window(&clip),
-        event: check.flag.map(|(event, flag)| [event, flag]),
+        suggested_end,
+        add,
         imported_from: acts.imported_from(animation).map(|id| animation_name(game, id)),
     }))
 }

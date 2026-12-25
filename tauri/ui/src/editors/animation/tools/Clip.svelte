@@ -97,10 +97,11 @@
   async function removeFrames() {
     if (await operate({ kind: 'RemoveFrames', ...$state.snapshot(form.range) })) shared.range = undefined
   }
-  const at = $derived(Math.min(Math.floor(shared.frame), last))
+  const at = $derived(Math.min(shared.frame, last))
 
   // Smoothing
-  const bones = $derived(form.selectedOnly ? shared.bones.filter((bone) => bone >= 0) : null)
+  const selected = resource(() => api.call('animation/bones/selected'), { outdated: animations.keysOutdated })
+  const bones = $derived(form.selectedOnly ? (selected.value ?? []).filter((bone) => bone >= 0) : null)
   const root = $derived(form.root && !!now?.rootFrames)
   const hasNothing = $derived(bones?.length === 0 && !root)
 

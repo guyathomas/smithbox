@@ -152,7 +152,7 @@ fn append_problem(clip: &EditableClip, other: &EditableClip) -> Option<&'static 
 }
 
 /// A number with at most so many places, as the texts have it: `1.5`, `2`.
-pub(super) fn rounded(value: f32, places: usize) -> String {
+pub(crate) fn rounded(value: f32, places: usize) -> String {
     let text = format!("{value:.places$}");
     let text = if text.contains('.') { text.trim_end_matches('0').trim_end_matches('.') } else { &text };
     if text == "-0" { "0" } else { text }.to_owned()

@@ -1,6 +1,7 @@
 //! TAE: controls when events happen during animations. Extension: .tae
 
 mod animation;
+mod color;
 mod event;
 mod event_group;
 pub mod template;
@@ -11,6 +12,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 pub use animation::{AnimMiniHeader, Animation, StandardMiniHeader};
+pub use color::event_color;
 pub use event::Event;
 pub use event_group::{CutsceneEntity, CutsceneEntityType, EventGroup};
 pub use template::{BankTemplate, EventTemplate, ParamType, ParamValue, ParameterTemplate, Parameters, Template};

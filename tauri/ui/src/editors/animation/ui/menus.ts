@@ -3,9 +3,9 @@ import { t, type MenuItem } from '$lib/kit'
 import { item } from '../../hkx/ui/menus'
 import type { AnimationSettings } from './shared.svelte'
 
-type Key = keyof AnimationSettings['values']
+type Key = Exclude<keyof AnimationSettings['values'], 'Interface_AnimationEditor_Curves_Channels'>
 
-const onOff = ({ values, set }: AnimationSettings, key: Key, text: string, tip = `${text}_TT`): MenuItem => ({
+export const onOff = ({ values, set }: AnimationSettings, key: Key, text: string, tip = `${text}_TT`): MenuItem => ({
   label: t(text),
   tip: t(tip),
   checked: values[key] ?? false,
