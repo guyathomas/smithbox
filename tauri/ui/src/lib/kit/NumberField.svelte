@@ -52,7 +52,9 @@
 
   function key(event: KeyboardEvent) {
     const up = event.key === 'ArrowUp'
-    if (!onstep || disabled || readonly || !event.ctrlKey || !(up || event.key === 'ArrowDown')) return
+    // Command too, as on a Mac Ctrl with an arrow belongs to the system
+    const ctrl = event.ctrlKey || event.metaKey
+    if (!onstep || disabled || readonly || !ctrl || !(up || event.key === 'ArrowDown')) return
     event.preventDefault()
     event.stopPropagation()
     const input = event.target as HTMLInputElement

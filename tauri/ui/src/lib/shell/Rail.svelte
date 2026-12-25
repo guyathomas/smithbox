@@ -1,4 +1,4 @@
-<!-- One button per editor, as `EditorRail.cs`. Dragging with Ctrl changes the order. -->
+<!-- One button per editor, as `EditorRail.cs`. Dragging with Ctrl, or Command on a Mac, changes the order. -->
 <script lang="ts">
   import { drag, Icon, t, tooltip } from '$lib/kit'
   import type { EditorInfo } from './define'
@@ -28,10 +28,13 @@
     })?.dataset.rail
   }
 
+  // On a Mac a click with Ctrl is a right click
+  const isMove = (event: MouseEvent) => event.ctrlKey || event.metaKey
+
   const reorder = (id: string) =>
     drag({
       cursor: 'ns-resize',
-      start: (event) => event.ctrlKey,
+      start: isMove,
       move: ({ y }) => {
         dragged = id
         const target = over(y)
@@ -78,7 +81,7 @@
     aria-current={active ? 'page' : undefined}
     style:color={loading ? undefined : color(editor.id)}
     onclick={(event) => {
-      if (!event.ctrlKey || !editor.category) shell.activate(editor.id)
+      if (!isMove(event) || !editor.category) shell.activate(editor.id)
     }}
     {@attach tooltip(tip(editor, loading, unsaved) || undefined)}
     {@attach editor.category ? reorder(editor.id) : undefined}
