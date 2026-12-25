@@ -11,4 +11,39 @@ defineTools({
     category: 'EDITOR_ToolCategory_Animation',
     load: () => import('./Bones.svelte'),
   },
+  'animation/layers': {
+    title: 'ANIM_Tool_Layers',
+    category: 'EDITOR_ToolCategory_Animation',
+    load: () => import('./Layers.svelte'),
+  },
+  'animation/poses': {
+    title: 'ANIM_Tool_Poses',
+    category: 'EDITOR_ToolCategory_Animation',
+    load: () => import('./Poses.svelte'),
+  },
+  'animation/constraints': {
+    title: 'ANIM_Tool_Constraints',
+    category: 'EDITOR_ToolCategory_Animation',
+    load: () => import('./Constraints.svelte'),
+  },
+  'animation/root-motion': {
+    title: 'ANIM_Tool_Root_Motion',
+    category: 'EDITOR_ToolCategory_Animation',
+    load: () => import('./RootMotion.svelte'),
+  },
+  'animation/transition': {
+    title: 'ANIM_Tool_Transition',
+    category: 'EDITOR_ToolCategory_Animation',
+    load: () => import('./Transition.svelte'),
+  },
+  'animation/batch': {
+    title: 'ANIM_Tool_Batch',
+    category: 'EDITOR_ToolCategory_Animation',
+    load: () => import('./Batch.svelte'),
+  },
+  'animation/retarget': {
+    title: 'ANIM_Tool_Retarget',
+    category: 'EDITOR_ToolCategory_Animation',
+    load: () => import('./Retarget.svelte'),
+  },
 })

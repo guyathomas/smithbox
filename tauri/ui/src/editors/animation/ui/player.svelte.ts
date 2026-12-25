@@ -1,18 +1,53 @@
+/** What plays while the way into the clip is shown: the end of another one before it. */
+export interface Preview {
+  /** The frame at which the clip starts. */
+  lead: number
+  /** Over how many frames the two go over into each other. */
+  blend: number
+  /** Of both together. */
+  frames: number
+}
+
 /** The clock of the selected clip. Times are frames, which may have a fraction while it plays. */
 export class Clock {
+  /** In what plays, which begins with the preview if there is one. */
   at = $state(0)
+  preview = $state.raw<Preview>()
   playing = $state(false)
   loop = $state(true)
   speed = $state(1)
+  /** Of the clip. */
   last = $state(0)
   /** Frames a second. */
   rate = $state(30)
   private clip?: number
 
-  /** The one that is seen. */
-  get frame() {
+  /** The last frame of what plays. */
+  get end() {
+    return this.preview ? this.preview.frames - 1 : this.last
+  }
+
+  /** The one that is seen, of what plays. */
+  get played() {
     // A sum of steps can end a little before a whole one
-    return Math.min(Math.floor(this.at + 1e-4), this.last)
+    return Math.min(Math.floor(this.at + 1e-4), this.end)
+  }
+
+  /** The same of the clip, its first one before it starts. */
+  get frame() {
+    return Math.min(Math.max(this.played - this.lead, 0), this.last)
+  }
+
+  private get lead() {
+    return this.preview?.lead ?? 0
+  }
+
+  /** Begins with it, or goes on in the clip alone. */
+  begin(preview: Preview | undefined) {
+    const { lead } = this
+    this.preview = preview
+    if (preview && !lead) [this.at, this.playing] = [0, true]
+    else this.at = Math.min(Math.max(this.at - lead + this.lead, 0), this.end)
   }
 
   /** Another clip begins at its start, and the same one stays where it is. */
@@ -21,29 +56,31 @@ export class Clock {
     this.rate = seconds > 0 ? 1 / seconds : 30
     if (clip !== this.clip) [this.at, this.playing] = [0, false]
     this.clip = clip
-    this.at = Math.min(this.at, this.last)
+    this.at = Math.min(this.at, this.end)
   }
 
-  /** It stops at that frame. */
-  readonly seek = (at: number) => {
+  /** It stops at that frame of the clip. */
+  readonly seek = (at: number) => this.seekPlayed(Math.max(Math.round(at), 0) + this.lead)
+
+  readonly seekPlayed = (at: number) => {
     this.playing = false
-    this.at = Math.min(Math.max(Math.round(at), 0), this.last)
+    this.at = Math.min(Math.max(Math.round(at), 0), this.end)
   }
 
-  readonly step = (by: number) => this.seek(this.frame + by)
+  readonly step = (by: number) => this.seekPlayed(this.played + by)
 
   readonly toggle = () => {
     // One that has ended begins again
-    if (!this.playing && this.at >= this.last) this.at = 0
-    this.playing = !this.playing && this.last > 0
+    if (!this.playing && this.at >= this.end) this.at = 0
+    this.playing = !this.playing && this.end > 0
   }
 
   /** So many seconds went by. */
   run(seconds: number) {
     const at = this.at + seconds * this.rate * this.speed
-    if (at <= this.last) this.at = at
-    else if (this.loop && this.last > 0) this.at = at % this.last
-    else [this.at, this.playing] = [this.last, false]
+    if (at <= this.end) this.at = at
+    else if (this.loop && this.end > 0) this.at = at % this.end
+    else [this.at, this.playing] = [this.end, false]
   }
 }
 

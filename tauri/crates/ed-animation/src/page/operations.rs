@@ -141,7 +141,7 @@ fn details(cx: TaskContext, args: OfClip) -> Result<ClipDetails> {
 }
 
 /// The key of a text that says why a clip can't be put behind another one.
-fn append_problem(clip: &EditableClip, other: &EditableClip) -> Option<&'static str> {
+pub(crate) fn append_problem(clip: &EditableClip, other: &EditableClip) -> Option<&'static str> {
     if clip.track_count() != other.track_count() || clip.track_to_bone != other.track_to_bone {
         return Some("ANIM_Op_Splice_Different_Bones");
     }

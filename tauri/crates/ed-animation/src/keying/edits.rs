@@ -116,7 +116,7 @@ impl Step {
 }
 
 /// The clip without a value that is only shown for now.
-pub(super) fn current(project: &mut Project, clip: u32) -> Result<Arc<EditableClip>> {
+pub(crate) fn current(project: &mut Project, clip: u32) -> Result<Arc<EditableClip>> {
     project.take_back()?;
     editable_clip(project, clip)
 }
@@ -343,7 +343,7 @@ pub(super) fn mirror_pairs(tracks: &Tracks, project: &Project) -> Vec<(usize, us
 }
 
 /// The limb that ends with the main bone.
-pub(super) fn limb(project: &Project, tracks: &Tracks) -> Option<IkChain> {
+pub(crate) fn limb(project: &Project, tracks: &Tracks) -> Option<IkChain> {
     let end = usize::try_from(*selected_bones(project).first()?).ok()?;
     IkChain::new(tracks.clip, tracks.skeleton, end)
 }

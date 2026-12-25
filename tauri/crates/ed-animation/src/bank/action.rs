@@ -112,6 +112,34 @@ pub fn edit_clips(project: &mut Project, clips: Vec<(u32, EditableClip)>, name: 
     project.execute(HISTORY, Box::new(action))
 }
 
+/// Where a clip goes.
+#[derive(Debug, Clone)]
+pub enum PutInto {
+    /// In the place of the content of a clip.
+    Clip(u32),
+    /// A new clip in the anibnd of `template`. The name can be in either form.
+    New { template: u32, name: String },
+}
+
+/// Changes clips and adds new ones in one step. Gives their ids.
+pub fn put_clips(
+    project: &mut Project,
+    clips: Vec<(PutInto, EditableClip)>,
+    name: impl Into<String>,
+) -> Result<Vec<u32>> {
+    let change = |(into, clip): (PutInto, EditableClip)| {
+        let source = match into {
+            PutInto::Clip(clip) => opened(project)?.source(clip)?.clone(),
+            PutInto::New { template, name } => new_source(project, template, &name)?,
+        };
+        Ok(ClipChange { source, is_listed: true, is_deleted: false, edited: Some(Arc::new(clip)) })
+    };
+    let changes = clips.into_iter().map(change).collect::<Result<Vec<_>>>()?;
+    let ids = changes.iter().map(|change| change.source.id).collect();
+    project.execute(HISTORY, Box::new(EditClips { changes, name: name.into() }))?;
+    Ok(ids)
+}
+
 /// Shows a version while it is dragged. The next edit, or [`Edit::cancel_live`], takes it back.
 pub fn live_clip(project: &mut Project, clip: u32, edited: EditableClip) -> Result<Changes> {
     let changes = versions(project, vec![(clip, Some(Arc::new(edited)))])?;

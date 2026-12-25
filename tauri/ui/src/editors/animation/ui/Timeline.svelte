@@ -46,9 +46,12 @@
   )
   const graph = $derived(asked.value?.clip === id ? asked.value : undefined)
   const last = $derived(Math.max((graph?.frames ?? 1) - 1, 0))
-  const everything = $derived({ start: 0, end: Math.max(last, 1) })
-  const seekable = $derived({ start: 0, end: last })
+  const preview = $derived(clock.preview)
+  const end = $derived(preview ? preview.frames - 1 : last)
+  const everything = $derived({ start: 0, end: Math.max(end, 1) })
+  const seekable = $derived({ start: 0, end })
   const target = $derived(graph?.clip)
+  const range = $derived(shared.range && { start: shared.range.first, end: shared.range.last })
   const selection = $derived(graph?.selection)
 
   let of = untrack(() => id)
@@ -67,6 +70,21 @@
       if (shared.range && shared.range.last >= frames) shared.range = undefined
     })
   })
+
+  // The way into the clip, which the Transition tool sets up. It goes on while that isn't shown
+  const isOn = $derived(shared.tools.transition.isOn)
+  const transition = resource(() => (isOn ? animations.transition() : Promise.resolve(null)), {
+    outdated: animations.outdated,
+  })
+  $effect(() => {
+    // Without an answer yet it stays as it was
+    if (isOn && transition.loading) return
+    const now = isOn && !transition.error ? transition.value : undefined
+    const next = now && now.problem === null ? { lead: now.lead, blend: now.blend, frames: now.frames } : undefined
+    untrack(() => clock.begin(next))
+  })
+  /** Keys and events aren't at the frames that play then. */
+  const shown = $derived(preview ? { marks: [], bars: [] } : graph)
 
   // Keys
 
@@ -109,7 +127,7 @@
   function tip(hit: Hit): string | undefined {
     if (hit.on === 'mark') return t('ANIM_Timeline_Hover_Key', nameOf.get(hit.mark.id) ?? '', hit.mark.at)
     if (hit.on === 'bar') return tipOf.get(hit.bar.id)
-    if (hit.on === 'ruler') return t('ANIM_Timeline_Hover_Frame', Math.min(Math.max(roundEven(hit.at), 0), last))
+    if (hit.on === 'ruler') return t('ANIM_Timeline_Hover_Frame', Math.min(Math.max(roundEven(hit.at), 0), end))
     if (hit.on === 'label' && graph?.bones[hit.row] != null) return t('ANIM_Timeline_Hover_Row_Name')
     return undefined
   }
@@ -183,7 +201,7 @@
   <div class="panel">
     <Toolbar label={t('ANIM_Window_Timeline')}>
       <Menu icon="Cogs" label={t('EDITOR_CogMenu_TT')} items={cog} />
-      {@render button('FastBackward', 'ANIM_Timeline_First', () => clock.seek(0))}
+      {@render button('FastBackward', 'ANIM_Timeline_First', () => clock.seekPlayed(0))}
       {@render button(
         'Backward',
         'ANIM_Timeline_Previous_Key',
@@ -204,7 +222,7 @@
         () => after !== undefined && clock.seek(after),
         after !== undefined,
       )}
-      {@render button('FastForward', 'ANIM_Timeline_Last', () => clock.seek(last))}
+      {@render button('FastForward', 'ANIM_Timeline_Last', () => clock.seekPlayed(end))}
       <IconButton
         icon="Repeat"
         label={t('ANIM_Playback_Loop')}
@@ -246,10 +264,10 @@
       <span class="text">
         {t(
           'ANIM_Timeline_Position',
-          clock.frame,
-          last,
+          clock.played,
+          end,
           (clock.at * graph.frameDuration).toFixed(2),
-          (last * graph.frameDuration).toFixed(2),
+          (end * graph.frameDuration).toFixed(2),
         )}
       </span>
     </Toolbar>
@@ -257,12 +275,12 @@
       <Timeline
         bind:this={timeline}
         {target}
-        viewKey={`${graph.clip}/${graph.frames}`}
+        viewKey={`${graph.clip}/${end}`}
         label={t('ANIM_Window_Timeline')}
         rows={graph.rows}
-        bars={graph.bars}
-        marks={graph.marks}
-        range={shared.range && { start: shared.range.first, end: shared.range.last }}
+        bars={shown?.bars ?? []}
+        marks={shown?.marks ?? []}
+        range={preview ? { start: 0, end: preview.lead } : range}
         extent={everything}
         {seekable}
         playhead={clock.at}
@@ -279,18 +297,20 @@
         onclick={(hit) => {
           // A click on a key goes to it, and one beside the keys to that frame
           if (hit.on === 'mark') clock.seek(hit.mark.at)
-          if (hit.on === 'track') clock.seek(roundEven(hit.at))
+          if (hit.on === 'track') clock.seekPlayed(roundEven(hit.at))
         }}
         oncommit={(drag, clip) => keys.edit({ kind: 'Drag', drag }, clip)}
-        onseek={clock.seek}
-        onrange={(range) => (shared.range = range && { first: range.start, last: range.end })}
+        onseek={clock.seekPlayed}
+        onrange={(range) => {
+          if (!preview) shared.range = range && { first: range.start, last: range.end }
+        }}
         onlabel={(row, { ctrl }) => selectRow(row, ctrl)}
         actions={{ play: clock.toggle, step: clock.step, start: () => timeline?.fit() }}
         nudge={({ alt }) => (alt ? graph.marks.find(({ selected }) => selected)?.id : undefined)}
         {menu}
         {tip}
         {readout}
-        below={curves ? below : undefined}
+        below={curves && !preview ? below : undefined}
         --timeline-playhead="var(--ImGui_Input_CheckMark)"
       />
     </div>
@@ -299,7 +319,11 @@
       {#if graph.layer !== null}
         <span {@attach tooltip(t('ANIM_Timeline_Layer_TT'))}>{t('ANIM_Timeline_Layer', graph.layer)}</span>
       {/if}
-      {#if shared.range}
+      {#if preview}
+        <span class="warning" {@attach tooltip({ text: t('ANIM_Timeline_Transition_TT'), wide: true })}>
+          {t('ANIM_Timeline_Transition', preview.lead)}
+        </span>
+      {:else if shared.range}
         {const { first, last } = $derived(shared.range)}
         <span {@attach tooltip(t('ANIM_Timeline_Range_TT'))}>
           {t('ANIM_Timeline_Range', first, last, last - first)}

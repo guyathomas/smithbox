@@ -72,12 +72,24 @@ struct MirrorKeys {
 
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(rename = "CopiedOffsets")]
-struct CopiedInfo {
+pub(crate) struct CopiedInfo {
     from: String,
     frame: i32,
     count: usize,
     /// The first of them.
     bones: Vec<String>,
+}
+
+impl CopiedInfo {
+    pub fn of(project: &Project) -> Option<Self> {
+        let copied = project.parts.get::<Clipboard>().ok()?.offsets.as_ref()?;
+        Some(Self {
+            from: copied.from.clone(),
+            frame: copied.frame,
+            count: copied.offsets.len(),
+            bones: copied.offsets.iter().take(8).map(|offset| offset.bone.clone()).collect(),
+        })
+    }
 }
 
 /// Null when no bone is selected.
@@ -106,7 +118,6 @@ fn keys(project: &Project, id: u32) -> Result<Option<BoneKeys>> {
     let layer = clip.active().name.clone();
     let is_weightless = track.is_some_and(|track| clip.active_weight(track) < 1e-4);
     let pair = mirror_of(tracks.skeleton, main).map(|bone| tracks.skeleton.bones[bone as usize].name.to_string());
-    let copied = project.parts.get::<Clipboard>().ok().and_then(|clipboard| clipboard.offsets.as_ref());
     let limb = limb(project, &tracks);
     Ok(Some(BoneKeys {
         version: project.documents().version(open.doc).unwrap_or_default(),
@@ -123,12 +134,7 @@ fn keys(project: &Project, id: u32) -> Result<Option<BoneKeys>> {
         can_clear: selected.iter().any(|track| clip.active().keys.contains_key(track)),
         mirror: MirrorKeys { count: mirror_pairs(&tracks, project).len(), pair },
         has_offsets: !clip.active().keys.is_empty(),
-        copied: copied.map(|copied| CopiedInfo {
-            from: copied.from.clone(),
-            frame: copied.frame,
-            count: copied.offsets.len(),
-            bones: copied.offsets.iter().take(8).map(|offset| offset.bone.clone()).collect(),
-        }),
+        copied: CopiedInfo::of(project),
         limb: limb.map(|limb| limb.bones.map(|bone| tracks.skeleton.bones[bone].name.to_string())),
     }))
 }

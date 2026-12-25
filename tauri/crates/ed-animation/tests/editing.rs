@@ -251,8 +251,11 @@ fn clips_of_other_projects_and_games() {
         Descriptor { project_guid: "unsupported".to_owned(), project_type: ProjectType::DS2S, ..descriptor.clone() };
     world.host.shared.update(|projects: &mut Projects| projects.list = [descriptor, unsupported].map(Arc::new).into());
     let sources = world.get("animation/retarget/sources", Json::Null);
-    assert_eq!(sources["projects"], json!([{ "guid": "other", "name": "Another project", "game": ProjectType::DS1R }]));
-    assert_eq!(sources["games"], json!([ProjectType::DS1R]));
+    assert_eq!(sources["projects"], json!([{ "guid": "other", "name": "Another project", "game": "DS1R" }]));
+    assert_eq!(
+        (sources["games"][0]["game"].clone(), sources["games"].as_array().unwrap().len()),
+        (json!(ProjectType::DS1R), 1)
+    );
     assert!(world.call("animation/retarget/open", json!({ "kind": "Project", "guid": "unsupported" })).is_err());
 
     // What the project alone has

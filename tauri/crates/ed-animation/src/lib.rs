@@ -8,6 +8,7 @@
 //! - [`keying`]: the bones and keys that are worked on, the timeline, the curves, and every change of a key.
 //! - [`page`]: the lists, the operations on a whole clip, and the check before an export.
 //! - [`retarget`]: characters of other projects and games to take clips from.
+//! - [`tools`]: layers, constraints, root motion, several clips at once, poses and transitions.
 //!
 //! The edits themselves are in `sb-clip`. `docs/packages/havok-anim-session.md` has all commands and what a page needs to know.
 
@@ -17,6 +18,7 @@ pub mod keying;
 pub mod names;
 pub mod page;
 pub mod retarget;
+pub mod tools;
 pub mod work;
 
 use sb_contract::Registry;
@@ -27,4 +29,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-animation/retarget", retarget::register);
     r.module("ed-animation/page", page::register);
     r.module("ed-animation/keying", keying::register);
+    r.module("ed-animation/tools", tools::register);
 }

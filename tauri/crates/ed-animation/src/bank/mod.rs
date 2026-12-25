@@ -30,7 +30,9 @@ use crate::checks::{GravityCheck, TimeActs};
 use crate::names::{animation_id, animation_name, category_size};
 use crate::work::ManifestClip;
 
-pub use action::{add_clip, delete_clip, edit_clip, edit_clips, live_clip, rename_clip, revert_clip};
+pub use action::{
+    add_clip, delete_clip, edit_clip, edit_clips, live_clip, put_clips, rename_clip, revert_clip, PutInto,
+};
 pub use assets::{scan_assets, AssetsWithClips};
 pub(crate) use character::Source;
 pub use character::{characters, kind_of, AnimationCharacter, ClipSource, GameFormat};

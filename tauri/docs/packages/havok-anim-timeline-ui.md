@@ -37,7 +37,6 @@ The clock (`shared.clock`) counts frames, runs while the Timeline is shown, and 
 
 - The buttons "Move" and "Rotate", "Reach with IK" and "Keep turned as it is" act on the gizmo, and clips begin to play by themselves only
   with a picture: havok-anim-viewport.
-- The preview of a transition in the timeline: havok-anim-tools-ui.
 
 ## To verify by hand
 
