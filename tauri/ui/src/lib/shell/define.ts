@@ -112,12 +112,19 @@ export interface EditorInfo {
   category: string
 }
 
+/**
+ * Asked before a save that the user starts writes what an editor has unsaved, for what the user has to decide first. A null
+ * view stands for everything unsaved in the project. False: nothing is saved.
+ */
+export type SaveCheck = (api: ProjectApi, view: number | null) => Promise<boolean>
+
 const editorOf = (id: string) => id.slice(0, id.indexOf('/'))
 
 export const panels = new SvelteMap<string, Panel>()
 export const tools = new SvelteMap<string, Tool>()
 export const overlays = new SvelteMap<string, Overlay>()
 export const views = new SvelteMap<string, Views>()
+export const saveChecks = new Map<string, SaveCheck>()
 export const menus = new SvelteMap<symbol, Menus & { owner?: PanelScope }>()
 export const shortcuts = new Map<symbol, Shortcut & { owner?: PanelScope }>()
 
@@ -173,6 +180,10 @@ export function defineOverlays<const T extends Record<string, Overlay>>(add: T):
 
 export function defineViews(editor: string, how: Views) {
   views.set(editor, how)
+}
+
+export function defineSaveCheck(editor: string, check: SaveCheck) {
+  saveChecks.set(editor, check)
 }
 
 /**

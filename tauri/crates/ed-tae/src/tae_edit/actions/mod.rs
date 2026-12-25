@@ -27,7 +27,8 @@ pub use properties::{
     AnimationChange, AnimationField, AnimationValue, EditAnimations, EditTimeAct, TimeActField, TimeActValue,
 };
 pub use revert::{
-    removed_animations, restore_removed, revert_events, ReorderAnimations, RevertAnimation, RevertTimeAct,
+    removed_animations, restore_removed, revert_events, revertible_events, ReorderAnimations, RevertAnimation,
+    RevertTimeAct,
 };
 
 use super::place::Common;
@@ -71,7 +72,7 @@ fn revealing_new(
 }
 
 /// What the history calls a change, with the place that these objects share in the details.
-pub(super) fn described(project: &Project, name: String, objects: impl IntoIterator<Item = u32>) -> Description {
+pub(crate) fn described(project: &Project, name: String, objects: impl IntoIterator<Item = u32>) -> Description {
     let banks = project.parts.get::<TimeActBanks>().ok();
     let place = banks.and_then(|banks| Some((banks, Common::of(banks, objects)?)));
     let several = || words(project, "TAE_HistoryTool_Several", &[]);

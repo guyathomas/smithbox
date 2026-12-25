@@ -8,6 +8,7 @@ use sb_edit::Edit;
 use super::finds::{Finder, TimeActFinds};
 use super::navigate::Waiting;
 use super::place::Common;
+use super::tracks::Tracks;
 use super::{history, info};
 use crate::tae_data::{release_source, TimeActBanks, TimeActEntry, EDITOR};
 
@@ -40,7 +41,16 @@ pub struct TimeActView {
     /// In the order they were selected. The first is the one whose values are shown.
     events: Vec<u32>,
     event_filter: String,
+    tracks: Tracks,
+    property_filter: PropertyFilter,
     changed: Changed,
+}
+
+/// What is typed above the properties.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct PropertyFilter {
+    pub text: String,
+    pub exact: bool,
 }
 
 /// What the page wasn't told yet.
@@ -74,9 +84,24 @@ impl TimeActView {
         &self.event_filter
     }
 
+    /// The types of events that the graph shows.
+    pub fn tracks(&self) -> &Tracks {
+        &self.tracks
+    }
+
+    pub fn property_filter(&self) -> &PropertyFilter {
+        &self.property_filter
+    }
+
     fn set_source(&mut self, source: Option<u32>) {
-        let event_filter = std::mem::take(&mut self.event_filter);
-        *self = Self { source, event_filter, ..Self::default() };
+        let old = std::mem::take(self);
+        *self = Self {
+            source,
+            event_filter: old.event_filter,
+            tracks: old.tracks,
+            property_filter: old.property_filter,
+            ..Self::default()
+        };
         self.changed = Changed { active: true, selection: true, filter: false };
     }
 
@@ -128,12 +153,27 @@ impl TimeActViews {
         self.open_views().find(|(_, view)| view.source == Some(source)).map(|(number, _)| number)
     }
 
+    fn view_mut(project: &mut Project, view: u32) -> Result<&mut TimeActView> {
+        let views = &mut project.parts.get_mut::<Self>()?.views;
+        views.get_mut(view as usize).and_then(Option::as_mut).ok_or_else(closed)
+    }
+
     /// Changes a view and tells the page.
     fn update<R>(project: &mut Project, view: u32, change: impl FnOnce(&mut TimeActView) -> R) -> Result<R> {
-        let views = project.parts.get_mut::<Self>()?;
-        let shown = views.views.get_mut(view as usize).and_then(Option::as_mut).ok_or_else(closed)?;
+        let shown = Self::view_mut(project, view)?;
         let result = change(shown);
-        shown.tell(project.id, view).into_iter().for_each(|event| project.emit(event));
+        // Hidden events can't be acted on unseen
+        if shown.tracks.is_filtering() && !shown.events.is_empty() {
+            let shown = shown.clone();
+            let banks = project.parts.get::<TimeActBanks>()?;
+            let type_of = |event| banks.find_event(event).ok().map(|found| found.3.data.event_type);
+            let is_shown = |event| type_of(event).is_none_or(|event_type| shown.tracks.is_shown(event_type));
+            let hidden: Vec<_> = shown.events.iter().copied().filter(|event| !is_shown(*event)).collect();
+            Self::view_mut(project, view)?.keep_events(|event| !hidden.contains(&event));
+        }
+        let id = project.id;
+        let events = Self::view_mut(project, view)?.tell(id, view);
+        events.into_iter().for_each(|event| project.emit(event));
         Ok(result)
     }
 
@@ -272,6 +312,21 @@ impl TimeActViews {
         })
     }
 
+    /// Changes which types of events the graph of a view shows. Hidden ones leave the selection.
+    pub fn change_tracks(project: &mut Project, view: u32, change: impl FnOnce(&mut Tracks)) -> Result<()> {
+        Self::update(project, view, |view| {
+            change(&mut view.tracks);
+            view.changed.filter = true;
+        })
+    }
+
+    pub fn filter_properties(project: &mut Project, view: u32, filter: PropertyFilter) -> Result<()> {
+        Self::update(project, view, |view| {
+            view.changed.filter |= view.property_filter != filter;
+            view.property_filter = filter;
+        })
+    }
+
     /// Follows a link when its source is read, and after those that wait already.
     pub(super) fn wait(project: &mut Project, link: Waiting) -> Result<()> {
         let view = link.view;
@@ -375,6 +430,19 @@ impl TimeActViews {
     }
 
     /// All of them start over.
+    /// Whether `tae/view/read` has something to do for the view.
+    pub(crate) fn is_waiting(&self, view: u32, banks: &TimeActBanks) -> bool {
+        let source = self.get(view).ok().and_then(|view| banks.source(view.source?).ok());
+        source.is_some_and(|source| source.open().is_none()) || self.waiting.iter().any(|link| link.view == view)
+    }
+
+    /// Something that every view shows changed.
+    pub(crate) fn tell_all(project: &Project) -> Result<()> {
+        let views = project.parts.get::<Self>()?;
+        views.open_views().for_each(|(number, _)| emit(project, number, ViewChange::Selection));
+        Ok(())
+    }
+
     pub(crate) fn announce(project: &Project) {
         let Ok(views) = project.parts.get::<Self>() else { return };
         for (number, _) in views.open_views() {

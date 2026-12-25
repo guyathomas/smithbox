@@ -78,12 +78,10 @@ Rows of `tae/found` are given by an id that no later find uses again, not by the
 
 ## Left to the others
 
-- **script-tae-ui-lists:** there are no lists of sources, time acts and animations for the page yet, and no commands for new, copied, pasted,
-  imported and exported time acts and animations. The actions and `tae_data` (`CopiedAnimation`, `MovedFiles`, `prepare_files`, `free_category`,
-  `check_name`) are there. A new time act or animation and its imported file are one `Compound`, with the import first.
-- **script-tae-ui-timeline:** the lists of events, new and pasted events, dragging and event properties. The types of the timeline are in
+- The lists, and new, copied, imported and exported time acts and animations: [script-tae-ui-lists](script-tae-ui-lists.md).
+- **[script-tae-ui-timeline](script-tae-ui-timeline.md):** the lists of events, new and pasted events, dragging and event properties. The types of the timeline are in
   `sb_contract::timeline`. A drag is one step; its rules are in the comments there. `EditEvents::times` takes seconds, the timeline gives frames.
-- **script-tae-massedit-ui:** all commands are there; it is only the window.
+- The window of Mass Edit: [script-tae-massedit-ui](script-tae-massedit-ui.md).
 - **core-mcp-tools-scripts:** the commands and actions above are what its tools for time acts call.
 
 ## For the maintainer to check

@@ -1519,14 +1519,17 @@ dependencies = [
 name = "ed-tae"
 version = "3.0.0"
 dependencies = [
+ "ed-param",
  "indexmap",
  "parking_lot",
  "sb-containers",
  "sb-contract",
  "sb-core",
  "sb-edit",
+ "sb-fields",
  "sb-havok",
  "sb-io",
+ "sb-params",
  "sb-project",
  "sb-scripts",
  "sb-settings",

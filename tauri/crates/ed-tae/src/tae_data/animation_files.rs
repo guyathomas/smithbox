@@ -187,7 +187,7 @@ impl AnimationFiles {
         self.binders.iter().map(|(path, _)| path).find(|path| to_lower_invariant(path.file_name()) == name)
     }
 
-    pub(super) fn is_of_character(&self) -> bool {
+    pub(crate) fn is_of_character(&self) -> bool {
         self.of.rules.is_character()
     }
 

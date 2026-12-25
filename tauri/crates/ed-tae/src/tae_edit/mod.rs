@@ -20,6 +20,7 @@ mod place;
 mod query;
 mod save_fixes;
 mod time_map;
+mod tracks;
 mod views;
 
 use std::sync::Arc;
@@ -29,6 +30,7 @@ use sb_core::reference_helpers::Resolver;
 use sb_settings::localization::Argument;
 use sb_settings::Localization;
 
+pub(crate) use commands::run;
 pub use commands::{TimeActViewInfo, TimeActViewState};
 pub use filter::EventFilter;
 pub use finds::{search, show, Find, FindScope, Finder, FoundMatch, Located, Shown, TimeActFinds, MOST_RESULTS};
@@ -38,8 +40,9 @@ pub use navigate::read;
 pub use query::{Comparison, SearchQuery};
 pub use save_fixes::{OfSave, SaveProblems};
 pub use time_map::TimeMap;
+pub use tracks::Tracks;
 pub(crate) use views::reveal;
-pub use views::{TimeActView, TimeActViews};
+pub use views::{PropertyFilter, TimeActView, TimeActViews};
 
 use crate::tae_data::EDITOR;
 
@@ -53,10 +56,10 @@ pub fn history(view: u32) -> HistoryId {
     HistoryId { editor: EDITOR, view }
 }
 
-fn words(project: &Project, key: &str, arguments: &[&dyn Argument]) -> String {
+pub(crate) fn words(project: &Project, key: &str, arguments: &[&dyn Argument]) -> String {
     project.shared.get::<Localization>().format(key, arguments)
 }
 
-fn info(project: &Project, key: &str, arguments: &[&dyn Argument]) {
+pub(crate) fn info(project: &Project, key: &str, arguments: &[&dyn Argument]) {
     tracing::info!("{}", words(project, key, arguments));
 }

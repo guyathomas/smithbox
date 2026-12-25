@@ -69,7 +69,7 @@ pub struct OfFinder {
 pub struct ShowFound {
     pub view: u32,
     pub finder: Finder,
-    /// The id of the row in `tae/found`.
+    /// The id of the row in `tae/found` or `tae/mass-edit/plan`.
     pub found: u32,
 }
 

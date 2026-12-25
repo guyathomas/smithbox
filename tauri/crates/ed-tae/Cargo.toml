@@ -16,9 +16,14 @@ sb-containers.workspace = true
 sb-io.workspace = true
 sb-scripts.workspace = true
 sb-havok.workspace = true
+sb-fields.workspace = true
+ed-param.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
+
+[dev-dependencies]
+sb-params.workspace = true

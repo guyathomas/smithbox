@@ -11,7 +11,7 @@ import { editorInfo } from './editors'
 import { groupBy } from './group'
 import { addLine } from './log.svelte'
 import { report } from './report'
-import { shell } from './state.svelte'
+import { mayAllBeSaved, shell } from './state.svelte'
 
 export type UnsavedAction = 'Exit' | 'Unload' | 'Reload' | 'Remove'
 
@@ -104,14 +104,18 @@ async function gather(action: UnsavedAction, subjects: Subject[]) {
   return { groups: [...groups.values()], saving }
 }
 
-async function saveEverything(action: UnsavedAction, subjects: Subject[]) {
+/** False when the user kept a project from being saved, to look at something first. */
+async function saveEverything(action: UnsavedAction, subjects: Subject[]): Promise<boolean> {
   const failed = (name: string) => (error: unknown) =>
     addLine('Error', t('UNSAVED_Save_Failed_Log', name), ApiError.from(error).message)
   for (const draft of draftsOf(action, subjects)) await draft.save().catch(failed(draft.name))
   for (const { id, name } of subjects) {
     if (id === undefined) continue
-    await projectApi(id).startTask('files/save-all').done.catch(failed(name))
+    const api = projectApi(id)
+    if (!(await mayAllBeSaved(api))) return false
+    await api.startTask('files/save-all').done.catch(failed(name))
   }
+  return true
 }
 
 /** Undefined: the user keeps everything as it is. */
@@ -135,7 +139,7 @@ async function ask(action: UnsavedAction, subjects: Subject[]): Promise<'nothing
       if (said === 'cancel') return undefined
       if (said === 'discard') return 'discard'
       prompt.state = 'saving'
-      await saveEverything(action, subjects)
+      if (!(await saveEverything(action, subjects))) return undefined
       incomplete = true
     }
   } finally {

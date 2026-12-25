@@ -244,16 +244,20 @@ pub fn removed_animations<'a>(source: &'a TimeActSource, entry: &TimeActEntry) -
 /// Puts those of these events back that the game has in another form. `None` when there are none. They are of one animation
 /// (`TimeActRevert.RevertEvents`).
 pub fn revert_events(project: &Project, view: u32, events: &[u32]) -> Result<Option<EditEvents>> {
-    let banks = project.parts.get::<TimeActBanks>()?;
-    let Some(first) = events.iter().find_map(|event| banks.find_event(*event).ok()) else { return Ok(None) };
+    EditEvents::revert(project, view, &revertible_events(project.parts.get()?, events))
+}
+
+/// Those of these events of one animation that the game has in another form, with that.
+pub fn revertible_events<'a>(banks: &'a TimeActBanks, events: &[u32]) -> Vec<(u32, &'a sb_scripts::tae::Event)> {
+    let Some(first) = events.iter().find_map(|event| banks.find_event(*event).ok()) else { return Vec::new() };
     let (source, entry, animation, _) = first;
     let vanilla = source.vanilla_animation(entry, animation);
-    let (Some(vanilla), Some(diff)) = (vanilla, source.animation_diff(entry, animation)) else { return Ok(None) };
+    let (Some(vanilla), Some(diff)) = (vanilla, source.animation_diff(entry, animation)) else { return Vec::new() };
     let matched = diff.events(animation, Some(vanilla));
     let revertible = events.iter().filter_map(|event| {
         let at = animation.event_index(*event)?;
         let pair = matched.pairs.get(at)?.as_ref().filter(|pair| !pair.is_same)?;
         Some((*event, vanilla.events.get(pair.other)?))
     });
-    EditEvents::revert(project, view, &revertible.collect::<Vec<_>>())
+    revertible.collect()
 }

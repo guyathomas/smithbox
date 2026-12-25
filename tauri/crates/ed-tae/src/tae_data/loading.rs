@@ -25,6 +25,7 @@ use super::sources::{with_ids, OpenSource, Scan, TimeActBanks, TimeActSource};
 use super::vanilla::VanillaSource;
 use super::{pending_files, text_of};
 use crate::tae_edit::{self, TimeActFinds, TimeActViews};
+use crate::ui;
 
 /// The editor's id, also for the keys of its documents.
 pub(crate) const EDITOR: &str = "tae";
@@ -66,6 +67,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
     for doc in docs {
         project.close_doc(doc)?;
     }
+    ui::forget(project);
     project.parts.remove::<TimeActFinds>();
     project.parts.remove::<TimeActViews>();
     project.parts.remove::<TimeActBanks>();

@@ -1,6 +1,7 @@
 {
   "Entries": [
     { "Key": "KIT_Search", "Text": "Search..." },
+    { "Key": "KIT_Toggle_Section", "Text": "{0}: show the list" },
     { "Key": "KIT_Exact", "Text": "Exact match" },
     { "Key": "KIT_No_Matches", "Text": "No matches." },
     { "Key": "KIT_Loading", "Text": "Loading..." },

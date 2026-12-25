@@ -180,6 +180,15 @@ impl Find {
         self.matches.get(self.ids.binary_search(&id).ok()?)
     }
 
+    /// The match that a row is about, of the matches or of what a mass edit will do to them.
+    fn of_row(&self, id: u32) -> Option<&Arc<FoundMatch>> {
+        let planned = || {
+            let line = self.plan.as_ref()?.rows.get(id.checked_sub(self.plan_rows)? as usize)?;
+            self.matches.get(line.found)
+        };
+        self.with_id(id).or_else(planned)
+    }
+
     /// What a mass edit will do to the matches.
     pub fn plan(&self) -> Option<&Arc<MassEditPlan>> {
         self.plan.as_ref()
@@ -590,7 +599,7 @@ pub struct Shown {
 /// Goes to the match with an id (`TimeActQueryRunner.Jump`). Opens its source.
 pub fn show(cx: &TaskContext, view: u32, finder: Finder, id: u32) -> Result<Shown> {
     let (found, view) = cx.edit(|project| {
-        let found = TimeActFinds::get(project, view, finder).and_then(|find| find.with_id(id)).cloned();
+        let found = TimeActFinds::get(project, view, finder).and_then(|find| find.of_row(id)).cloned();
         let found = found.ok_or_else(|| stale(project))?;
         let view = TimeActViews::select_source(project, view, found.time_act.source)?;
         Ok((found, view))

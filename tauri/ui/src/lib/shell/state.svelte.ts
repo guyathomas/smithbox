@@ -8,6 +8,7 @@ import {
   type ApiError,
   type EventOf,
   type OpenProjectInfo,
+  type ProjectApi,
   type ProjectId,
   type SaveReport,
   type TaskId,
@@ -17,7 +18,16 @@ import {
 import { finishEdits } from '$lib/kit'
 import type { EditorInfo as EditorState, ListedProject } from '../../bindings/sb-core/app_host'
 import type { Settings } from '../../bindings/sb-settings/settings'
-import { panelsOf, tools as allTools, toolsOf, toolsPanel, type Context, type EditorInfo, type Tool } from './define'
+import {
+  panelsOf,
+  saveChecks,
+  tools as allTools,
+  toolsOf,
+  toolsPanel,
+  type Context,
+  type EditorInfo,
+  type Tool,
+} from './define'
 import { EditorDock } from './dock.svelte'
 import { editors, inOrder, PROJECT, SETTINGS } from './editors'
 import { addLine } from './log.svelte'
@@ -369,10 +379,29 @@ export function asksAboutHeld(project: ProjectId, ask: () => Promise<boolean>) {
   return () => void (askers.get(project) === ask && askers.delete(project))
 }
 
-async function save(project: ProjectId, run: () => Promise<SaveReport>) {
+/** Asks what an editor asks before a save. The failure of a question doesn't keep the user from saving. */
+async function maySave(api: ProjectApi, editor: string, view: number | null): Promise<boolean> {
+  try {
+    return (await saveChecks.get(editor)?.(api, view)) ?? true
+  } catch (error) {
+    report(error)
+    return true
+  }
+}
+
+/** For everything unsaved in a project. */
+export async function mayAllBeSaved(api: ProjectApi): Promise<boolean> {
+  if (!saveChecks.size) return true
+  const editors = new Set((await api.call('files/unsaved')).files.map(({ editor }) => editor))
+  for (const editor of editors) if (!(await maySave(api, editor, null))) return false
+  return true
+}
+
+async function save(project: ProjectId, may: () => Promise<boolean>, run: () => Promise<SaveReport>) {
   // What is being typed belongs to the file
   finishEdits()
   try {
+    if (!(await may())) return
     // Its warnings are in the log
     const { failed } = await run()
     const others = failed.filter(({ error }) => error.code !== 'Held')
@@ -392,14 +421,22 @@ export async function saveCurrent() {
   const context = activeContext()
   if (!context?.api) return
   const { api, editor, view } = context
-  await save(api.id, () => api.startTask('files/save', { editor, scope: { kind: 'Current', view } }).done)
+  await save(
+    api.id,
+    () => maySave(api, editor, view),
+    () => api.startTask('files/save', { editor, scope: { kind: 'Current', view } }).done,
+  )
 }
 
 /** Everything unsaved in the shown project. */
 export async function saveAll() {
   if (shell.selected === null) return
   const api = projectApi(shell.selected)
-  await save(api.id, () => api.startTask('files/save-all').done)
+  await save(
+    api.id,
+    () => mayAllBeSaved(api),
+    () => api.startTask('files/save-all').done,
+  )
 }
 
 export async function undo() {
