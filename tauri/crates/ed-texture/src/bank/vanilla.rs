@@ -14,6 +14,7 @@ use sb_project::vfs::{FileSystem, ProjectFiles, VfsPath};
 
 use super::reading::{data_path, is_tpf_name, Opened, Reader};
 use super::{containers, Container, ContainerFile, ContainerKind};
+use crate::edit::TextureViews;
 
 const LONGEST_WAIT: Duration = Duration::from_secs(30);
 
@@ -117,6 +118,7 @@ pub fn compare(cx: &TaskContext, path: &VfsPath) -> Result<()> {
             let is_current = vanilla.writes == writes;
             if is_current {
                 vanilla.compared.insert(path.clone(), compared);
+                TextureViews::compared(project, path);
             }
             Ok(is_current)
         })?;

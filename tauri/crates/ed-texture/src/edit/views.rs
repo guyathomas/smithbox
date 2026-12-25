@@ -257,6 +257,14 @@ impl TextureViews {
         }
     }
 
+    /// It is known how a container compares with the game's, which the lists show and can search for.
+    pub(crate) fn compared(project: &Project, path: &VfsPath) {
+        let Ok(views) = project.parts.get::<Self>() else { return };
+        for (number, _) in views.open_views().filter(|(_, view)| view.container() == Some(path)) {
+            emit(project, number, ViewChange::Filter);
+        }
+    }
+
     pub(crate) fn announce(project: &Project) {
         let Ok(views) = project.parts.get::<Self>() else { return };
         for (number, _) in views.open_views() {

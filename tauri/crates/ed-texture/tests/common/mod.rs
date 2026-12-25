@@ -95,6 +95,7 @@ impl World {
             fs::create_dir_all(folder.join(part)).unwrap();
         }
         let mut registry = Registry::default();
+        sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
         sb_core::register(&mut registry);
         ed_texture::register(&mut registry);

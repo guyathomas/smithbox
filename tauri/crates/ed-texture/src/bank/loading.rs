@@ -18,6 +18,7 @@ use super::saving::{joined, pending_files};
 use super::vanilla::VanillaTextures;
 use super::{containers, TextureBank, EDITOR};
 use crate::edit::{navigate, reveal, TextureViews};
+use crate::lists::FileIds;
 use crate::pictures::Pictures;
 
 /// Finds out which containers the project has. No container is read. A second call closes all that are open, also with what is
@@ -40,6 +41,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
             project.parts.insert(TextureViews::default());
             project.parts.insert(VanillaTextures::default());
             project.parts.insert(Pictures::default());
+            project.parts.insert(FileIds::default());
             TextureViews::announce(project);
             Ok(true)
         })?;
@@ -127,6 +129,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
     project.parts.remove::<TextureViews>();
     project.parts.remove::<VanillaTextures>();
     project.parts.remove::<Pictures>();
+    project.parts.remove::<FileIds>();
     Ok(())
 }
 
