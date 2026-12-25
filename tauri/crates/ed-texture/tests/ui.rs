@@ -6,18 +6,16 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use common::{binder, dds, fixture, from_base64, project, tpf, World};
+use common::{binder, dds, fixture, from_base64, layout, layout_binder, project, tpf, World};
 use sb_assets::tpf::Texture;
-use sb_assets::Tpf;
 use sb_containers::DcxType;
 use sb_contract::event::ViewChange;
 use sb_contract::{Event, ProjectType};
 use sb_io::SoulsFile;
 use serde_json::{json, Value as Json};
 
-/// A sheet of icons to look at: squares of many colours with holes between them.
-fn sheet() -> Tpf {
-    let (width, height) = (512, 256);
+/// A picture of icons to look at: squares of many colours with holes between them.
+fn icons(width: u32, height: u32) -> Vec<u8> {
     let mut bytes = dds(width, height, [0; 4]);
     let pixels = bytes.len() - (width * height * 4) as usize;
     for (index, pixel) in bytes[pixels..].as_chunks_mut::<4>().0.iter_mut().enumerate() {
@@ -26,9 +24,21 @@ fn sheet() -> Tpf {
             *pixel = [(x / 64 * 36) as u8, (y / 64 * 80) as u8, (x % 64 * 4) as u8, 255];
         }
     }
-    let mut sheet = tpf(&["SB_Icons_00", "SB_Icons_01"]);
-    sheet.textures[0] = Texture { bytes: bytes.into(), ..sheet.textures[0].clone() };
-    sheet
+    bytes
+}
+
+fn sheet(names: &[&str], (width, height): (u32, u32)) -> Vec<u8> {
+    let mut sheet = tpf(names);
+    sheet.textures[0] = Texture { bytes: icons(width, height).into(), ..sheet.textures[0].clone() };
+    sb_containers::compress(&sheet.to_bytes().unwrap(), DcxType::DcxDflt11000_44_9).unwrap()
+}
+
+/// Layouts with this many icons in the upper row.
+fn icon_layout(count: i32, size: i32) -> Vec<u8> {
+    let names: Vec<_> = (1..=count).map(|number| format!("MENU_ItemIcon_{number:05}.png")).collect();
+    let cells = names.iter().zip(0..).map(|(name, at)| (name.as_str(), [at * size, 0, size, size]));
+    let cells: Vec<_> = cells.collect();
+    layout_binder(&[("SB_Icons_00.layout", layout("SB_Icons_00", "", &cells))])
 }
 
 /// For the browser test, which needs the files of a project: `UPDATE_FIXTURES=1`.
@@ -38,8 +48,15 @@ fn the_project_of_the_browser_test() {
     let case: Json = fixture("project_er.json");
     let files = case["Files"].as_object().unwrap().iter();
     let files = files.map(|(name, data)| (name.clone(), from_base64(data.as_str().unwrap())));
-    let icons = sb_containers::compress(&sheet().to_bytes().unwrap(), DcxType::DcxDflt11000_44_9).unwrap();
-    for (name, data) in files.chain([("game/menu/hi/02_title.tpf.dcx".to_owned(), icons)]) {
+    let own = [
+        ("game/menu/hi/02_title.tpf.dcx", sheet(&["SB_Icons_00", "SB_Icons_01"], (512, 256))),
+        ("project/menu/hi/01_common.tpf.dcx", sheet(&["SB_Icons_00"], (512, 256))),
+        ("project/menu/hi/01_common.sblytbnd.dcx", icon_layout(7, 64)),
+        ("project/menu/low/01_common.tpf.dcx", sheet(&["SB_Icons_00"], (256, 128))),
+        ("project/menu/low/01_common.sblytbnd.dcx", icon_layout(6, 32)),
+    ];
+    let files = files.filter(|(name, _)| own.iter().all(|(own, _)| own != name));
+    for (name, data) in files.chain(own.iter().map(|(name, data)| ((*name).to_owned(), data.clone()))) {
         let path = folder.join(name);
         if std::env::var_os("UPDATE_FIXTURES").is_some() {
             fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -96,7 +113,7 @@ fn world() -> World {
         ("game/chr/c2010_h.texbnd.dcx", chr.clone()),
         ("game/chr/c2010_l.texbnd.dcx", chr.clone()),
         ("game/asset/aet/aet001/aet001_001.tpf.dcx", loose.clone()),
-        ("game/menu/hi/01_common.tpf.dcx", loose.clone()),
+        ("project/menu/hi/01_common.tpf.dcx", loose.clone()),
         (
             "project/.smithbox/Assets/Aliases/Characters.json",
             br#"[{"ID":"c2010","Name":"Asylum Demon","Tags":[]}]"#.to_vec(),

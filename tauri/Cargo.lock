@@ -1581,8 +1581,10 @@ name = "ed-texture"
 version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
+ "ed-param",
  "parking_lot",
  "rayon",
+ "roxmltree",
  "sb-assets",
  "sb-containers",
  "sb-contract",
@@ -1590,6 +1592,7 @@ dependencies = [
  "sb-edit",
  "sb-fields",
  "sb-io",
+ "sb-params",
  "sb-project",
  "sb-settings",
  "sb-texture",

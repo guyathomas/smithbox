@@ -9,12 +9,16 @@ import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import { fakeProps } from '$lib/props/testing'
+import type { CellInfo, CellUses, LayoutState, LowSheet } from '../../bindings/ed-texture/layouts'
+import Layout from './layout/Layout.svelte'
+import { cellAt, resized, snapTo } from './layout/shared.svelte'
 import Panel from './Panel.test.svelte'
 import './tools/panels'
 import Transfer from './tools/Transfer.svelte'
 import FileList from './ui/FileList.svelte'
 import './ui/panels'
 import Properties from './ui/Properties.svelte'
+import { sharedOf } from './ui/shared.svelte'
 import TextureList from './ui/TextureList.svelte'
 import TpfList from './ui/TpfList.svelte'
 import Viewer from './ui/Viewer.svelte'
@@ -22,6 +26,15 @@ import { levelFor, partOf, toPixel, zoomIn, zoomOut } from './ui/zoom'
 
 setTexts({
   TEXVIEW_Export_Done: 'Exported {0} of {1}',
+  TEXVIEW_Layout_Aliases: 'Same: {0}',
+  TEXVIEW_Layout_Checks_Header: 'Checks ({0})',
+  TEXVIEW_Layout_Selected_Count: '{0} are selected',
+  TEXVIEW_Layout_Source_Binder: '{1} in {0}',
+  TEXVIEW_Layout_Source_Counts: '{0} cells, {1} x {2}',
+  TEXVIEW_Layout_Status_Generated: 'Added {0}',
+  TEXVIEW_Layout_Twin_Info: '{0}: {1} x {2}, {3} cells, {4}',
+  TEXVIEW_Layout_Twin_Missing: '{0} are missing: {1}',
+  TEXVIEW_Layout_Used_By_Count: '{0} show it, {1} do not',
   TEXVIEW_List_Options: '{0}: options',
   TEXVIEW_List_Search: '{0}: search',
   TEXVIEW_TexExport_Log_Exported_Texture: 'Exported {0}',
@@ -61,6 +74,37 @@ const state: TextureViewState = {
   version: 1,
 }
 
+const sheet = { texture: 8, name: 'SB_Icons', width: 512, height: 256 }
+const cell = (id: number, name: string, x: number, y: number, size: number): CellInfo => ({
+  id,
+  name,
+  rect: { x, y, width: size, height: size },
+  half: null,
+  original: null,
+})
+const cells = [
+  cell(1, 'icon_1.png', 0, 0, 64),
+  cell(2, 'icon_2.png', 64, 0, 64),
+  cell(3, 'same_as_2.png', 64, 0, 64),
+  cell(4, 'inside.png', 80, 16, 16),
+]
+const withLayout = (selected: number[] = [], more: Partial<LayoutState['layout'] & object> = {}): LayoutState => ({
+  sheet,
+  layout: {
+    file: 'Layout\\SB_Icons.layout',
+    source: { kind: 'Binder', path: '/menu/hi/01_common.sblytbnd.dcx' },
+    problem: null,
+    unsaved: false,
+    cells,
+    selected,
+    issues: [],
+    ...more,
+  },
+  canCreate: false,
+  docs: [3, 4],
+})
+const noChange = { docs: [], ids: 'All' as const, reveal: null, version: 1 }
+
 /** The pixels asked for, each in one colour. */
 function pixels({ level, x, y, width, height }: TexturePart): ArrayBuffer {
   const by = 2 ** (level ?? 0)
@@ -96,6 +140,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
     'texture/files/categories': () => ['Characters', 'Parts'],
     'texture/files/status-version': () => 1,
     'texture/view/state': () => state,
+    'texture/layout/state': () => ({ sheet, layout: null, canCreate: false, docs: [3] }),
     'texture/container/state': () => container,
     'texture/container/statuses': () => ({ container: 'Modified', missing: false, tpfs: [] }),
     'texture/tpf/textures': () => ({ doc: 3, textures: [entry(7, 'c2010_a'), entry(8, 'c2010_n')], version: 1 }),
@@ -115,7 +160,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
   const page = await render(Panel, { of, project: id })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
   const changed = () => mock.emit({ kind: 'view-changed', project: id, editor: 'texture', view: 0, change: 'Active' })
-  return { page, mock, sent, changed }
+  return { page, mock, sent, changed, id }
 }
 const item = (name: string | RegExp) => screen.getByRole('menuitem', { name })
 
@@ -341,6 +386,207 @@ test('the tool imports and exports with its options', async () => {
   await field.fill('/elsewhere')
   await userEvent.keyboard('{Tab}')
   await vi.waitFor(() => expect(sent('settings/set')).toHaveLength(2))
+})
+
+/** The viewer over a layout whose selection the test's backend keeps. */
+async function overlay(more: MockHandlers = {}, settings: object = {}) {
+  let selected: number[] = []
+  const all = await setup(Viewer, {
+    'texture/layout/state': () => withLayout(selected),
+    'texture/layout/select': (args) => {
+      selected = args.cells
+      return null
+    },
+    'texture/layout/change': nothing,
+    'texture/layout/draw': nothing,
+    'texture/layout/delete': nothing,
+    'settings/get': () => ({ TextureViewerLayout_ShowCells: true, TextureViewerLayout_Snap: 1, ...settings }),
+    ...more,
+  })
+  const region = all.page.getByRole('region', { name: 'c2010_n' })
+  await vi.waitFor(() =>
+    expect(region.element().querySelector('path')?.getAttribute('d')).toContain('M64 0h64v64h-64z'),
+  )
+  const box = region.element().getBoundingClientRect()
+  /** From one place of the sheet to another, or a click. */
+  function drag(from: [number, number], to: [number, number] = from, shiftKey = false) {
+    const target = document.elementFromPoint(box.left + from[0], box.top + from[1])!
+    const send = (type: string, [x, y]: [number, number], buttons: number) =>
+      target.dispatchEvent(
+        new PointerEvent(type, {
+          clientX: box.left + x,
+          clientY: box.top + y,
+          buttons,
+          shiftKey,
+          isPrimary: true,
+          pointerId: 1,
+          bubbles: true,
+        }),
+      )
+    send('pointermove', from, 0)
+    send('pointerdown', from, 1)
+    if (to !== from) send('pointermove', to, 1)
+    send('pointerup', to, 0)
+  }
+  return { ...all, region, drag }
+}
+
+test('cells are selected with those that have their rectangle', async () => {
+  const { sent, drag, region } = await overlay()
+  const last = () => sent('texture/layout/select').at(-1)
+  drag([70, 5])
+  await vi.waitFor(() => expect(last()).toEqual({ view: 0, cells: [2, 3] }))
+  // The smallest under the pointer
+  drag([85, 20], undefined, true)
+  await vi.waitFor(() => expect(last()).toEqual({ view: 0, cells: [2, 3, 4] }))
+  drag([70, 5], undefined, true)
+  await vi.waitFor(() => expect(last()).toEqual({ view: 0, cells: [4] }))
+  drag([300, 200])
+  await vi.waitFor(() => expect(last()).toEqual({ view: 0, cells: [] }))
+  expect(sent('texture/layout/change')).toEqual([])
+  drag([5, 5])
+  ;(region.element() as HTMLElement).focus()
+  await userEvent.keyboard('{ArrowRight}{Shift>}{ArrowUp}{/Shift}{Delete}')
+  await vi.waitFor(() => expect(sent('texture/layout/delete')).toEqual([{ view: 0 }]))
+  expect(sent('texture/layout/change')).toEqual([
+    { view: 0, cells: [1], change: { kind: 'Move', x: 1, y: 0 } },
+    { view: 0, cells: [1], change: { kind: 'Move', x: 0, y: -10 } },
+  ])
+  await userEvent.keyboard('{Escape}')
+  await vi.waitFor(() => expect(last()).toEqual({ view: 0, cells: [] }))
+})
+
+test('cells are dragged, resized and drawn', async () => {
+  const { id, sent, drag } = await overlay({}, { TextureViewerLayout_Snap: 8 })
+  const last = () => sent('texture/layout/change').at(-1)
+  drag([10, 10], [31, 55])
+  await vi.waitFor(() => expect(last()).toEqual({ view: 0, cells: [1], change: { kind: 'Move', x: 24, y: 48 } }))
+  // The lower right corner
+  drag([62, 63], [100, 41])
+  const rect = { x: 0, y: 0, width: 104, height: 40 }
+  await vi.waitFor(() => expect(last()).toEqual({ view: 0, cells: [1], change: { kind: 'Place', rect } }))
+  expect(sent('texture/layout/draw')).toEqual([])
+  sharedOf(id).lookOf(0).drawing = true
+  drag([201, 98], [161, 139])
+  const drawn = { x: 160, y: 96, width: 40, height: 40 }
+  await vi.waitFor(() => expect(sent('texture/layout/draw')).toEqual([{ view: 0, rect: drawn }]))
+})
+
+test('a layout that cannot be kept is only looked at', async () => {
+  const { sent, drag } = await overlay({ 'texture/layout/state': () => withLayout([], { problem: 'odd' }) })
+  drag([10, 10], [31, 55])
+  await vi.waitFor(() => expect(sent('texture/layout/select')).toHaveLength(1))
+  expect(sent('texture/layout/change')).toEqual([])
+})
+
+const low: LowSheet = {
+  problem: null,
+  path: '/menu/low/01_common.sblytbnd.dcx',
+  width: 256,
+  height: 128,
+  cells: 2,
+  half: true,
+  missing: [1, 4],
+  docs: [6],
+}
+const uses: CellUses = {
+  kind: 'Rows',
+  rows: [
+    {
+      param: 'EquipParamGoods',
+      row: 100,
+      rowName: 'Flask',
+      field: 'iconId',
+      group: 'Item',
+      icon: 2,
+      instead: null,
+      link: 'param/select/-1/EquipParamGoods/100',
+    },
+  ],
+  docs: [9],
+}
+
+test('the panel shows and changes the selected cell', async () => {
+  const issues = [{ kind: 'Overlap', message: 'icon_1.png, inside.png', cells: [1, 4] }]
+  const { page, sent } = await setup(Layout, {
+    'texture/layout/state': () => withLayout([2, 3], { issues, unsaved: true }),
+    'texture/layout/uses': () => uses,
+    'texture/layout/low': () => low,
+    'texture/layout/change': nothing,
+    'texture/layout/select': nothing,
+    'texture/layout/add-next': nothing,
+    'texture/layout/grid': ({ grid }) => ({ ...grid, x: 128, start: 5 }),
+    'texture/layout/generate': () => noChange,
+    'texture/layout/copy-to-low': () => ({ applied: 1, files: 2, failed: [], message: 'Copied' }),
+  })
+  await expect.element(page.getByText('SB_Icons.layout in /menu/hi/01_common.sblytbnd.dcx')).toBeVisible()
+  await expect.element(page.getByText('4 cells, 512 x 256')).toBeVisible()
+  await expect.element(page.getByText('TEXVIEW_Layout_Modified')).toBeVisible()
+  await expect.element(page.getByText('2 are selected')).toBeVisible()
+  await expect.element(page.getByText('Same: same_as_2.png')).toBeVisible()
+  await expect.element(page.getByText('1 show it, 0 do not')).toBeVisible()
+  await expect.element(page.getByText('EquipParamGoods 100 Flask')).toBeVisible()
+
+  const name = page.getByRole('textbox', { name: 'TEXVIEW_Layout_Field_Name' })
+  await name.fill('icon_7.png')
+  await userEvent.keyboard('{Tab}')
+  const x = page.getByRole('textbox', { name: 'TEXVIEW_Layout_Field_X' })
+  await x.fill('72')
+  await userEvent.keyboard('{Enter}')
+  await vi.waitFor(() =>
+    expect(sent('texture/layout/change')).toEqual([
+      { view: 0, cells: [2], change: { kind: 'Name', name: 'icon_7.png' } },
+      { view: 0, cells: [2, 3], change: { kind: 'Number', field: 'x', value: 72 } },
+    ]),
+  )
+  await page.getByRole('button', { name: /^TEXVIEW_Layout_Check_Overlap/ }).click()
+  await vi.waitFor(() => expect(sent('texture/layout/select').at(-1)).toEqual({ view: 0, cells: [1, 4] }))
+  await page.getByRole('button', { name: /^inside.png/ }).click({ modifiers: ['Shift'] })
+  await vi.waitFor(() => expect(sent('texture/layout/select').at(-1)).toEqual({ view: 0, cells: [2, 3, 4] }))
+
+  await expect.element(page.getByText('2 are missing: icon_1.png, inside.png')).toBeVisible()
+  await page.getByRole('button', { name: 'TEXVIEW_Layout_Twin_Sync_Missing' }).click()
+  await vi.waitFor(() => expect(sent('texture/layout/copy-to-low')).toEqual([{ view: 0, cells: [1, 4] }]))
+
+  await page.getByRole('button', { name: 'KIT_Toggle_Section' }).nth(1).click()
+  await page.getByRole('button', { name: 'TEXVIEW_Layout_Grid_From_Selected' }).click()
+  await expect.element(page.getByRole('textbox', { name: 'TEXVIEW_Layout_Grid_Origin_X' })).toHaveValue('128')
+  await page.getByRole('button', { name: 'TEXVIEW_Layout_Grid_Generate' }).click()
+  await vi.waitFor(() => expect(sent('texture/layout/generate')).toMatchObject([{ grid: { x: 128, start: 5 } }]))
+})
+
+test('a sheet without a layout can get one', async () => {
+  const { page, sent } = await setup(Layout, {
+    'texture/layout/state': () => ({ sheet, layout: null, canCreate: true, docs: [3, 4] }),
+    'texture/layout/create': () => noChange,
+  })
+  await page.getByRole('button', { name: 'TEXVIEW_Layout_Create' }).click()
+  await vi.waitFor(() => expect(sent('texture/layout/create')).toEqual([{ view: 0 }]))
+})
+
+test('images become cells', async () => {
+  const report = { applied: 1, files: 1, failed: [], message: 'Imported' }
+  const { page, sent } = await setup(Transfer, {
+    'texture/layout/state': () => withLayout([1]),
+    'platform/pick-file': () => '/in/a.png',
+    'platform/pick-files': () => ['/in/b.png'],
+    'texture/layout/replace': () => report,
+    'texture/layout/insert': () => report,
+  })
+  await page.getByRole('button', { name: 'TEXVIEW_TexImport_Replace_Cell', exact: true }).click()
+  await vi.waitFor(() => expect(sent('texture/layout/replace')).toEqual([{ view: 0, path: '/in/a.png' }]))
+  await page.getByRole('button', { name: 'TEXVIEW_TexImport_Insert_Cells' }).click()
+  await vi.waitFor(() => expect(sent('texture/layout/insert')).toEqual([{ view: 0, files: ['/in/b.png'] }]))
+})
+
+test('places on a sheet', () => {
+  expect(cellAt(cells, 90, 20)?.id).toBe(4)
+  expect(cellAt(cells, 64, 0)?.id).toBe(2)
+  expect(cellAt(cells, 128, 0)).toBeUndefined()
+  expect([snapTo(11, 8), snapTo(12, 8), snapTo(-3, 1), snapTo(5, 0)]).toEqual([8, 16, -3, 5])
+  const rect = { x: 10, y: 10, width: 10, height: 10 }
+  expect(resized(rect, 0, 50, 5)).toEqual({ x: 19, y: 5, width: 1, height: 15 })
+  expect(resized(rect, 2, 30, 0)).toEqual({ x: 10, y: 10, width: 20, height: 1 })
 })
 
 test('the zoom goes in steps of ten percent', () => {

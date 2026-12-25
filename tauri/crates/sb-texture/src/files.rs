@@ -90,6 +90,17 @@ pub fn decode_image_file(file: &[u8]) -> Result<Image, TextureError> {
         .map_err(|e| TextureError(format!("Failed to allocate a {width}x{height} image ({e})")))
 }
 
+/// The width and height of an image file of any kind. Most say it at their start, so that this is quicker than reading it.
+pub fn image_file_size(file: &[u8], extension: &str) -> Result<(usize, usize), TextureError> {
+    let is_plain = |format: &ImageFormat| *format != ImageFormat::Tiff;
+    if let Some(format) = image::guess_format(file).ok().filter(is_plain).filter(|_| !is_dds(extension)) {
+        if let Ok((width, height)) = ImageReader::with_format(Cursor::new(file), format).into_dimensions() {
+            return Ok((width as usize, height as usize));
+        }
+    }
+    decode_any(file, extension).map(|image| (image.width(), image.height()))
+}
+
 /// Reads a file of either kind. The extension only tells DDS files from the others.
 pub(crate) fn decode_any(file: &[u8], extension: &str) -> Result<Image, TextureError> {
     if is_dds(extension) {

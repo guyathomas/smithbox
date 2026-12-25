@@ -41,4 +41,10 @@ export default definePanels({
     size: 0.18,
     load: () => import('./Properties.svelte'),
   },
+  'texture/layout': {
+    title: 'TEXVIEW_Window_Layout',
+    dock: 'right',
+    behind: 'texture/properties',
+    load: () => import('../layout/Layout.svelte'),
+  },
 })

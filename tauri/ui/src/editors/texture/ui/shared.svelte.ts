@@ -14,7 +14,7 @@ import { Job, report, settingsOf, useView } from '$lib/shell'
 import type { TextureContainerState, TextureEntry, TpfInfo } from '../../../bindings/ed-texture/bank'
 import type { TextureViewState } from '../../../bindings/ed-texture/edit'
 import type { TextureCategory } from '../../../bindings/ed-texture/lists'
-import type { ImportReport, TextureExportReport } from '../../../bindings/ed-texture/transfer'
+import type { CellGrid, CellRect } from '../../../bindings/ed-texture/layouts'
 
 export const run = (done: Promise<unknown>) => void done.catch(report)
 export const copyText = (text: string) => run(platform.writeClipboard(text))
@@ -29,6 +29,12 @@ export const settingKeys = [
   'TextureViewerImport_Format',
   'TextureViewerImport_MipMode',
   'TextureViewerImport_MatchSize',
+  'TextureViewerImport_CellSizeMode',
+  'TextureViewerImport_GrowSheet',
+  'TextureViewerLayout_ShowCells',
+  'TextureViewerLayout_ShowNames',
+  'TextureViewerLayout_Snap',
+  'TextureViewerTwin_ScaleMode',
   'TextureViewerToolbar_ExportTextureLocation',
   'TextureViewerToolbar_ExportTexture_IncludeFolder',
   'TextureViewerToolbar_ExportTexture_DisplayConfirm',
@@ -38,18 +44,18 @@ export const settingKeys = [
 export const useSettings = () => settingsOf(settingKeys)
 export type TextureSettings = ReturnType<typeof useSettings>
 
-const isOf = (event: Event, project: number, view: number) =>
+export const isOf = (event: Event, project: number, view: number) =>
   event.kind === 'view-changed' &&
   event.project === project &&
   event.editor === 'texture' &&
   event.view === view &&
   event.change !== 'Closed'
 
-const isChanged = (event: Event, project: number, docs: readonly number[]) =>
+export const isChanged = (event: Event, project: number, docs: readonly number[]) =>
   event.kind === 'doc-changed' && event.project === project && event.docs.some((doc) => docs.includes(doc))
 
 /** Containers were written: the project has them now, and maybe new ones. */
-const isWritten = (event: Event, project: number) => event.kind === 'textures-saved' && event.project === project
+export const isWritten = (event: Event, project: number) => event.kind === 'textures-saved' && event.project === project
 
 /** For the containers. A search can be for how they compare with the game's. */
 export const filesOutdated =
@@ -77,7 +83,26 @@ export class Look {
   /** Undefined takes the mip level that fits the zoom. */
   level = $state<number>()
   slice = $state(0)
+  /** Dragging on the sheet makes a cell. */
+  drawing = $state(false)
+  /** What of the texture to scroll to. The viewer takes it away. */
+  reveal = $state.raw<CellRect>()
 }
+
+export const newGrid = (): CellGrid => ({
+  x: 0,
+  y: 0,
+  columns: 4,
+  rows: 1,
+  width: 64,
+  height: 64,
+  spacing: 0,
+  prefix: 'MENU_ItemIcon_',
+  digits: 5,
+  suffix: '.png',
+  start: 0,
+  skipOccupied: true,
+})
 
 /** What a project keeps while no panel shows it. */
 export class Shared {
@@ -87,8 +112,10 @@ export class Shared {
   readonly reading = new Map<number, Job<null>>()
   /** The containers that were compared with the game's, or are being. */
   readonly compared = new SvelteSet<string>()
-  readonly importing = new Job<ImportReport>()
-  readonly exporting = new Job<TextureExportReport>()
+  readonly importing = new Job<unknown>()
+  readonly exporting = new Job<unknown>()
+  /** What the grid generator is set to. */
+  grid = $state.raw(newGrid())
   /** How the last import or export went. */
   result = $state.raw<{ message: string; failed: string[]; folder?: string }>()
 

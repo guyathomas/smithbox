@@ -5,7 +5,7 @@ import type { Job } from '$lib/shell'
 import type { ExportWhat, ImportReport } from '../../../bindings/ed-texture/transfer'
 import type { Shared, TextureSettings } from './shared.svelte'
 
-const images = {
+export const images = {
   filters: [
     {
       name: 'DDS, PNG, TGA, TIFF, BMP, JPEG, WEBP',
@@ -24,7 +24,7 @@ export interface Place {
 }
 
 /** What a task gave, and whether the user stopped it. The job keeps the error. */
-async function finish<R>(job: Job<R>, start: (options: TaskOptions) => Task<R>) {
+export async function finish<R>(job: Job<unknown>, start: (options: TaskOptions) => Task<R>) {
   let ended = undefined as Promise<{ value?: R; cancelled: boolean }> | undefined
   await job.run((options) => {
     const task = start(options)
@@ -37,7 +37,7 @@ async function finish<R>(job: Job<R>, start: (options: TaskOptions) => Task<R>) 
   return (await ended) ?? { cancelled: false }
 }
 
-async function importWith({ shared }: Place, start: (options: TaskOptions) => Task<ImportReport>) {
+export async function importWith({ shared }: Place, start: (options: TaskOptions) => Task<ImportReport>) {
   shared.result = undefined
   const { value, cancelled } = await finish(shared.importing, start)
   if (value) shared.result = { message: value.message.split('\n')[0] ?? '', failed: value.failed }

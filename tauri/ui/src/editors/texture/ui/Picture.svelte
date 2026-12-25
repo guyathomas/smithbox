@@ -19,8 +19,9 @@
     onpoint?: (pixel: { x: number; y: number } | undefined) => void
     label: string
     children?: Snippet<[number]>
+    onkeydown?: (event: KeyboardEvent) => void
   }
-  let { texture, info, version, look, slice, onpoint, label, children }: Props = $props()
+  let { texture, info, version, look, slice, onpoint, label, children, onkeydown }: Props = $props()
 
   const api = useProject()
   const full = $derived(info.levels[0]!)
@@ -114,6 +115,15 @@
     place = { ...part, x: x * across, y: y * down, width: columns * across, height: rows * down }
   }
 
+  // Something else asks to see a part of it
+  $effect(() => {
+    const rect = look.reveal
+    if (!rect || !screen || !width) return
+    const middle = (at: number, length: number, room: number) => (at + length / 2) * look.zoom - room / 2
+    screen.scrollTo(middle(rect.x, rect.width, width), middle(rect.y, rect.height, height))
+    look.reveal = undefined
+  })
+
   /** The place under the pointer stays where it is. */
   async function wheel(event: WheelEvent) {
     if (!event.ctrlKey && !event.metaKey) return
@@ -141,6 +151,7 @@
 
 {#if error}<ErrorPanel {error} compact />{/if}
 <!-- svelte-ignore a11y_no_noninteractive_tabindex: it scrolls with the keys -->
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions: and what lies over it has keys -->
 <div
   class="screen"
   bind:this={screen}
@@ -148,6 +159,7 @@
   bind:clientHeight={height}
   onscroll={scrolled}
   onwheel={wheel}
+  {onkeydown}
   onpointermove={point}
   onpointerleave={() => onpoint?.(undefined)}
   role="region"
