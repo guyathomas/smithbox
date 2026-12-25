@@ -1,12 +1,12 @@
 //! `tests/fixtures/cutscene_core` is made by `parity-app/Generators/ScriptCutsceneCore.cs`: what C# makes of small cutscenes.
 
-use std::fs;
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
+mod world;
+
+use std::path::Path;
 use std::sync::Arc;
 
 use ed_cutscene::core::actors::{self, ActorTemplate, NewActor};
-use ed_cutscene::core::bank::{self, CutsceneBank, CutsceneEditor};
+use ed_cutscene::core::bank;
 use ed_cutscene::core::camera::*;
 use ed_cutscene::core::cuts::{self, CutClip};
 use ed_cutscene::core::length::{change_length, LengthMode};
@@ -17,49 +17,16 @@ use sb_containers::{Bnd4, DcxType};
 use sb_contract::*;
 use sb_edit::Edit;
 use sb_io::{Matrix4x4, Quaternion, SoulsFile, Vector3};
-use sb_project::project_model::ProjectModel;
-use sb_project::vfs::english;
 use sb_resources::animation_data::{AnimationReader, SceneTrack};
 use sb_settings::Settings;
 use serde_json::Value as Json;
+use world::*;
 
-const VIEW: u32 = 0;
 const NAME: &str = "s10_00_0010";
-
-fn fixture(name: &str) -> Vec<Json> {
-    match fixture_value(name) {
-        Json::Array(values) => values,
-        value => panic!("{value}"),
-    }
-}
-
-fn fixture_value(name: &str) -> Json {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/cutscene_core").join(name);
-    serde_json::from_slice(&fs::read(path).unwrap()).unwrap()
-}
-
-fn from_base64(text: &str) -> Vec<u8> {
-    let letters = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let value = |letter: u8| letters.iter().position(|l| *l == letter).unwrap() as u32;
-    let mut data = Vec::new();
-    for group in text.trim_end_matches('=').as_bytes().chunks(4) {
-        let bits = group.iter().fold(0, |bits, letter| bits << 6 | value(*letter)) << (6 * (4 - group.len()));
-        data.extend_from_slice(&bits.to_be_bytes()[1..group.len()]);
-    }
-    data
-}
 
 fn hash(data: &[u8]) -> String {
     let hash = data.iter().fold(0xcbf29ce484222325, |hash, byte| (hash ^ u64::from(*byte)).wrapping_mul(0x100000001b3));
     format!("{hash:016x}")
-}
-
-fn text(value: &Json) -> &str {
-    value.as_str().unwrap()
-}
-
-fn list(value: &Json) -> &[Json] {
-    value.as_array().unwrap()
 }
 
 fn number(value: &Json) -> i32 {
@@ -103,120 +70,7 @@ fn numbers4(value: Quaternion) -> [f32; 4] {
     [value.x, value.y, value.z, value.w]
 }
 
-fn game_of(name: &str) -> ProjectType {
-    ProjectType::GAMES.into_iter().find(|game| game.folder() == name).unwrap()
-}
-
 // ---- A project
-
-/// A project in a folder of its own, with the editor loaded.
-struct World {
-    host: Arc<Host>,
-    id: ProjectId,
-    folder: PathBuf,
-    /// The world that made the folder removes it.
-    is_first: bool,
-}
-
-impl World {
-    /// The files begin with `game/` or `project/`.
-    fn new(game: ProjectType, files: &[(&str, &[u8])]) -> Self {
-        static NEXT: AtomicU32 = AtomicU32::new(0);
-        let name = format!("cutscene-core-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
-        let folder = std::env::temp_dir().join(name);
-        for part in ["game", "project"] {
-            fs::create_dir_all(folder.join(part)).unwrap();
-        }
-        for (path, data) in files {
-            fs::create_dir_all(folder.join(path).parent().unwrap()).unwrap();
-            fs::write(folder.join(path), data).unwrap();
-        }
-        Self::in_folder(game, folder, true)
-    }
-
-    fn in_folder(game: ProjectType, folder: PathBuf, is_first: bool) -> Self {
-        let mut registry = Registry::default();
-        sb_edit::register(&mut registry);
-        ed_cutscene::register(&mut registry);
-        let host = Host::new(Shared::default(), registry);
-        // For the texts, too
-        sb_settings::load_from(&host.shared, &folder.join("settings"));
-        // The random edits make cutscenes that no game can play
-        host.shared.update::<Settings, _>(|settings| settings.project.Project_Check_Files_On_Save = false);
-        let descriptor = Descriptor {
-            project_type: game,
-            project_path: folder.join("project").display().to_string(),
-            data_path: folder.join("game").display().to_string(),
-            enable_cutscene_editor: true,
-            ..Descriptor::default()
-        };
-        let fill = |project: &mut Project| {
-            let settings = project.shared.get::<Settings>();
-            let (model, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(()))?;
-            project.parts.insert(model.files.clone());
-            project.parts.insert(model);
-            Ok(())
-        };
-        let id = host.add_project(fill).unwrap();
-        let world = Self { host, id, folder, is_first };
-        CutsceneEditor.load(&world.cx()).unwrap();
-        world
-    }
-
-    fn cx(&self) -> TaskContext {
-        TaskContext::detached(&self.host, Some(self.id))
-    }
-
-    fn open(&self, name: &str) -> DocId {
-        let doc = self.read(|_, bank| bank.find(name).unwrap_or_else(|| panic!("no {name}")).doc);
-        bank::open(&self.cx(), doc).unwrap();
-        doc
-    }
-
-    fn project<R>(&self, edit: impl FnOnce(&mut Project) -> Result<R>) -> Result<R> {
-        self.host.edit_project(self.id, edit)
-    }
-
-    fn read<R>(&self, read: impl FnOnce(&Project, &CutsceneBank) -> R) -> R {
-        self.host.read_project(self.id, |project| Ok(read(project, project.parts.get::<CutsceneBank>()?))).unwrap()
-    }
-
-    fn content(&self, doc: DocId) -> Arc<Content> {
-        self.read(|_, bank| bank.content(doc).unwrap().clone())
-    }
-
-    fn reader(&self) -> AnimationReader {
-        self.read(|project, _| bank::animation_reader(project).unwrap())
-    }
-
-    fn undo(&self) -> bool {
-        self.project(|project| project.undo(bank::history(VIEW))).unwrap().is_some()
-    }
-
-    fn redo(&self) -> bool {
-        self.project(|project| project.redo(bank::history(VIEW))).unwrap().is_some()
-    }
-
-    fn unsaved(&self) -> Vec<String> {
-        self.read(|project, _| CutsceneEditor.unsaved(project).into_iter().map(|file| file.name).collect())
-    }
-
-    fn save(&self) -> SaveReport {
-        CutsceneEditor.save(&self.cx(), SaveScope::All).unwrap()
-    }
-
-    fn saved(&self, path: &str) -> Option<Vec<u8>> {
-        fs::read(self.folder.join("project").join(path)).ok()
-    }
-}
-
-impl Drop for World {
-    fn drop(&mut self) {
-        if self.is_first {
-            let _ = fs::remove_dir_all(&self.folder);
-        }
-    }
-}
 
 // ---- Runs of random edits
 
@@ -539,11 +393,6 @@ fn camera_id(content: &Content, camera: &Resource) -> String {
 }
 
 /// `s10_00_0010`, of a path.
-fn name_of(path: &str) -> String {
-    let (_, name) = path.rsplit_once('/').unwrap();
-    name.split('.').next().unwrap().to_owned()
-}
-
 /// The clips of cameras that are made from keys can differ from C#'s in the last bits, and everything else is the same.
 fn assert_saved(world: &World, reader: &AnimationReader, path: &str, expected: &Json, about: &str) {
     let (saved, compression) = sb_containers::dcx::decompress(&world.saved(path).unwrap()).unwrap();
@@ -709,14 +558,6 @@ fn names_are_as_in_csharp() {
 }
 
 // ---- Files
-
-fn world_of(case: &Json) -> (World, DocId) {
-    let path = text(&case["Path"]);
-    let world =
-        World::new(game_of(text(&case["Game"])), &[(&format!("game/{path}"), &from_base64(text(&case["Data"])))]);
-    let doc = world.open(&name_of(path));
-    (world, doc)
-}
 
 /// Without those that the lists of the games' files have, and that aren't here.
 fn names(world: &World) -> Vec<String> {

@@ -7,8 +7,8 @@ how to use both and end with what is known and left. `code-editor.html` and `tim
 
 ## Next step
 
-No editor uses them yet. The first are script-lua-editor, script-emevd-code-tools, script-esd-code and script-text-ui for the code editor;
-script-tae-ui-timeline, the Animation Editor and script-cutscene-ui for the timeline.
+The Lua, EMEVD and ESD Editors use the code editor, the Time Act and Cutscene Editors the timeline. The Animation Editor comes next. The
+rules below hold for each new one.
 
 - **The first script editor** has to write the Rust side of an edit: accept a text when `version` is the document's, or when `follows` is true
   and the document's last change came from this same editor; refuse it otherwise. Rust has to remember who made the last change. Lines and

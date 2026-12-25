@@ -21,10 +21,10 @@ use sb_resources::animation_data::AnimationReader;
 use sb_settings::localization::Argument;
 use sb_settings::{Localization, Settings};
 
-pub use action::{commit, edit, history, snapshot};
+pub use action::{commit, edit, history, prepare, snapshot};
 pub use cutscenes::{Contents, Cutscene, CutsceneBank, Origin};
 pub use files::{add_blank, add_starter, delete, paste, rename};
-pub use index::{index, EventTemplate, Index};
+pub use index::{actor_template, index, EventTemplate, Index};
 pub use loading::{load, open, unload, CutsceneEditor};
 pub use saving::pending_files;
 
@@ -47,7 +47,7 @@ fn text(project: &Project, key: &str, arguments: &[&dyn Argument]) -> String {
     project.shared.get::<Localization>().format(key, arguments)
 }
 
-pub(super) fn text_of(project: &Project) -> Text {
+pub(crate) fn text_of(project: &Project) -> Text {
     let words = project.shared.get::<Localization>();
     Arc::new(move |key, arguments| {
         let arguments: Vec<_> = arguments.iter().map(|argument| argument as &dyn Argument).collect();

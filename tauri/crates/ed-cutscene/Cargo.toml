@@ -9,6 +9,8 @@ license.workspace = true
 [dependencies]
 sb-contract.workspace = true
 sb-settings.workspace = true
+sb-core.workspace = true
+sb-fields.workspace = true
 sb-project.workspace = true
 sb-edit.workspace = true
 sb-anim = { path = "../sb-anim" }
@@ -18,10 +20,15 @@ sb-maps.workspace = true
 sb-msb.workspace = true
 sb-resources.workspace = true
 sb-scripts.workspace = true
+ed-gparam.workspace = true
+ed-map.workspace = true
+ed-param.workspace = true
+ed-project.workspace = true
+ed-text.workspace = true
 indexmap.workspace = true
+parking_lot.workspace = true
 fancy-regex.workspace = true
 serde.workspace = true
-tracing.workspace = true
-
-[dev-dependencies]
 serde_json.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true

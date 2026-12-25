@@ -15,7 +15,7 @@ use sb_scripts::mqb;
 use super::content::{Content, Cut, Event, Link, NewId, Resource, Timeline};
 use super::resource_types::{ANIMATION, OFFSET};
 
-pub(super) fn gone() -> AppError {
+pub(crate) fn gone() -> AppError {
     AppError::not_found("It isn't in the cutscene any more")
 }
 
