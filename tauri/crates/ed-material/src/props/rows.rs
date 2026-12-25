@@ -14,7 +14,7 @@ use super::meta::MaterialMeta;
 use super::search::Search;
 use super::PropertySection;
 use crate::material::{
-    is_blank, key_of, short_name, EntryList, EntryRef, Material, MaterialSource, ShaderInfo, Value, ValueType,
+    key_of, short_name, EntryList, EntryRef, Material, MaterialSource, ShaderInfo, Value, ValueType,
 };
 
 /// What a field shows.
@@ -305,7 +305,7 @@ impl Grid<'_> {
                     row.decorations.push(custom("material-fix-key", &()));
                 }
             }
-            Shown::Text(path) if name == "Path" && !is_blank(path) => {
+            Shown::Text(path) if name == "Path" => {
                 row.decorations.push(custom("material-texture", &short_name(path)));
             }
             // A colour has four parts at most, and the fifth is none of it

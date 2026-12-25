@@ -94,7 +94,6 @@ fn file(project: &Project, args: OfFile) -> Result<MaterialInfo> {
     let usage = parts.get::<MaterialUsage>()?;
     let name = short_name(&file.key);
     let kinds = MaterialKinds::of(&file.key, material);
-    let kinds = MaterialKinds::ALL.into_iter().filter(|(kind, _)| kinds.intersects(*kind));
     let (missing_params, missing_textures): (Vec<_>, Vec<_>) =
         parts.get::<Templates>()?.missing(material).into_iter().partition(|entry| entry.list == EntryList::Params);
     let names = |entries: Vec<crate::material::TemplateEntry>| {
@@ -106,7 +105,7 @@ fn file(project: &Project, args: OfFile) -> Result<MaterialInfo> {
         source: binder.source,
         is_unsaved: file.is_modified(),
         vanilla: parts.get::<VanillaMaterials>()?.status(binder, file),
-        kinds: kinds.map(|(_, name)| name.to_owned()).collect(),
+        kinds: kinds.names(),
         shader: short_name(material.shader_path()).to_owned(),
         used_by: usage.has_scan().then(|| usage.uses(name).len()),
         removed: removed_entries(project, args.file)?

@@ -1,7 +1,7 @@
 //! Every texture name of the project and the game, and the containers that have it (`MaterialTextureIndex.cs`). Only the
 //! tables of TPFs are read, and of packed textures only the header, whose file names are the names of the textures.
 
-use std::collections::{BTreeMap, HashSet};
+use std::collections::HashSet;
 use std::fmt::Write;
 use std::ops::ControlFlow;
 use std::sync::Arc;
@@ -45,7 +45,7 @@ struct Scan {
     /// Their paths.
     containers: Vec<String>,
     /// By their keys, sorted by those.
-    names: BTreeMap<Vec<u16>, Named>,
+    names: IndexMap<Vec<u16>, Named>,
 }
 
 /// A texture name, and the containers that have it by their index.
@@ -139,6 +139,18 @@ impl TextureIndex {
         found.into_iter().flat_map(|(scan, named)| scan.of(named))
     }
 
+    /// The places of the names with a text in them, for [`name`](Self::name).
+    pub fn find(&self, text: &str) -> Vec<u32> {
+        let text = text.trim();
+        let names = (0..).zip(self.scan.iter().flat_map(|scan| scan.names.values()));
+        let found = names.filter(|(_, named)| text.is_empty() || find_name(&named.name, text).is_some());
+        found.map(|(place, _)| place).collect()
+    }
+
+    pub fn name(&self, place: u32) -> Option<&str> {
+        Some(&self.scan.as_ref()?.names.get_index(place as usize)?.1.name)
+    }
+
     /// The names with a text in them, whatever its case. A blank one is in all of them.
     pub fn search(&self, text: &str, start: usize, count: usize) -> TextureNames {
         let text = text.trim();
@@ -157,11 +169,12 @@ impl TextureIndex {
 
 impl Scan {
     fn kept(cache: Cache, is_stale: bool) -> Self {
-        let mut names = BTreeMap::new();
+        let mut names = IndexMap::new();
         for (name, mut containers) in cache.names {
             containers.retain(|index| *index < cache.containers.len());
             names.insert(name_key(&name), Named { name, containers });
         }
+        names.sort_unstable_keys();
         Self { at: cache.scanned_at, is_stale, containers: cache.containers, names }
     }
 
@@ -243,7 +256,7 @@ pub(super) fn scan(cx: &TaskContext) -> Result<TextureIndexState> {
         found
     })?;
 
-    let mut names = BTreeMap::<Vec<u16>, Named>::new();
+    let mut names = IndexMap::<Vec<u16>, Named>::new();
     for (index, found) in found.iter().enumerate() {
         for name in found.iter().map(|name| texture_name(name)) {
             let named =
@@ -253,6 +266,7 @@ pub(super) fn scan(cx: &TaskContext) -> Result<TextureIndexState> {
             }
         }
     }
+    names.sort_unstable_keys();
     let containers = sources.iter().map(|(entry, _)| entry.path.as_str().to_owned()).collect();
     let scan = Scan { at: now(), is_stale: false, containers, names };
     let json = scan.to_json()?;

@@ -41,6 +41,22 @@ impl MaterialKinds {
         self.0 & wanted.0 != 0
     }
 
+    /// Whether it is all of `wanted`, and perhaps others.
+    pub fn has_all(self, wanted: Self) -> bool {
+        self.0 & wanted.0 == wanted.0
+    }
+
+    /// The kinds with these names. Others are left out.
+    pub fn named(names: &[String]) -> Self {
+        let named = Self::ALL.iter().filter(|(_, name)| names.iter().any(|other| other == name));
+        Self(named.fold(0, |all, (kind, _)| all | kind.0))
+    }
+
+    pub fn names(self) -> Vec<String> {
+        let own = Self::ALL.iter().filter(|(kind, _)| self.intersects(*kind));
+        own.map(|(_, name)| (*name).to_owned()).collect()
+    }
+
     /// Looks at the name of the file and of its shader, which both have the marks of FromSoftware (`M[AMSN_V][Mb2]`,
     /// `P[ARSN]_e`), at the types of the textures and at the params. The rules are the same for all games: one only
     /// finds something where a game has such a field (`MaterialKinds.Classify`).

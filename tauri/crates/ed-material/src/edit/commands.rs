@@ -8,9 +8,10 @@ use super::files::{named, NameUse};
 use super::{
     add_missing, delete, duplicate, fix_key, history, import, name_problem, paste_entry, paste_over, rename,
     restore_entries, revert, revert_entry, set_texture, unique_name, EditMaterials, MaterialViews, PropertySearch,
+    SearchedList,
 };
 use crate::bank::{gone, MaterialBank};
-use crate::material::{short_name, EntryList, Field, MaterialSource};
+use crate::material::{short_name, EntryList, Field, MaterialKinds, MaterialSource};
 use crate::props::PropertySection;
 
 pub fn register(r: &mut Registry) {
@@ -26,6 +27,12 @@ pub fn register(r: &mut Registry) {
     r.edit("material/view/select-file", select_file);
     r.edit("material/view/search", |project, args: Search| {
         MaterialViews::update(project, args.view, |view| view.set_search(args.section, &args.search))
+    });
+    r.edit("material/view/search-list", |project, args: SearchList| {
+        MaterialViews::update(project, args.view, |view| view.set_list_search(args.list, args.search))
+    });
+    r.edit("material/view/show-kinds", |project, args: ShowKinds| {
+        MaterialViews::update(project, args.view, |view| view.set_kinds(MaterialKinds::named(&args.kinds)))
     });
 
     r.query("material/file/unique-name", |project, args: OfFile| {
@@ -122,6 +129,12 @@ pub struct ViewState {
     pub short_name: Option<String>,
     pub parameter_search: PropertySearch,
     pub texture_search: PropertySearch,
+    pub container_search: PropertySearch,
+    pub file_search: PropertySearch,
+    /// Only materials that are all of these are listed. Their texts are `MAT_Kind_<kind>`.
+    pub kinds: Vec<String>,
+    /// All that there are, in their order.
+    pub all_kinds: Vec<String>,
     pub version: u32,
     pub docs: Vec<DocId>,
 }
@@ -147,6 +160,23 @@ pub struct Search {
     pub section: Option<PropertySection>,
     #[serde(flatten)]
     pub search: PropertySearch,
+}
+
+/// For the search above a list.
+#[derive(Debug, Clone, Deserialize, TS)]
+#[ts(rename = "SearchMaterialList")]
+pub struct SearchList {
+    pub view: u32,
+    pub list: SearchedList,
+    #[serde(flatten)]
+    pub search: PropertySearch,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+#[ts(rename = "ShowMaterialKinds")]
+pub struct ShowKinds {
+    pub view: u32,
+    pub kinds: Vec<String>,
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -258,6 +288,10 @@ fn state(project: &Project, args: OfView) -> Result<ViewState> {
         key,
         parameter_search: view.search(PropertySection::Parameters).clone(),
         texture_search: view.search(PropertySection::Textures).clone(),
+        container_search: view.list_search(SearchedList::Containers).clone(),
+        file_search: view.list_search(SearchedList::Files).clone(),
+        kinds: view.kinds().names(),
+        all_kinds: MaterialKinds::ALL.map(|(_, name)| name.to_owned()).to_vec(),
         version: project.version(),
         docs: selection.binder.into_iter().collect(),
     })
