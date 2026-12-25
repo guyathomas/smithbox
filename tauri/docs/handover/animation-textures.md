@@ -26,7 +26,7 @@ Nothing is half done: there is no unfinished branch of this part.
 1. **`havok-anim-clip`** (`sb-clip`): clips that can be edited. Written, with a report in [packages/havok-anim-clip.md](../packages/havok-anim-clip.md).
 2. **`visual-texture-core`** (`ed-texture`): the backend of the Texture Editor. Written, with what its pages have to know: [packages/visual-texture-core.md](../packages/visual-texture-core.md). Its page: [packages/visual-texture-ui.md](../packages/visual-texture-ui.md). The layouts of icon sheets: [packages/visual-texture-layout.md](../packages/visual-texture-layout.md). The movies: [packages/visual-texture-gfx-ui.md](../packages/visual-texture-gfx-ui.md).
 3. **`havok-anim-session`** (`ed-animation`): the backend of the Animation Editor. Written, with what its page has to know: [packages/havok-anim-session.md](../packages/havok-anim-session.md).
-4. `havok-anim-editor-ui` (wave 4).
+4. `havok-anim-editor-ui` (wave 4): the lists and the Clip tool. Written: [packages/havok-anim-editor-ui.md](../packages/havok-anim-editor-ui.md).
 5. `renderer-animation`, which is `ModelAnimator.cs` over `ModelPose`.
 6. Wave 6: `visual-material-merge`, `visual-material-reloader`, `visual-scaleform-reloader`. That their C# isn't in the crates yet is no gap.
 

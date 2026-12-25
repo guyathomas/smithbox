@@ -141,7 +141,7 @@ pub struct AnimationCharacter {
     pub binders: Vec<VfsPath>,
     /// The animations that its behaviors name. `None` without behaviors.
     pub behavior_clips: Option<HashSet<i64>>,
-    pub(super) format: GameFormat,
+    pub(crate) format: GameFormat,
 }
 
 impl AnimationCharacter {

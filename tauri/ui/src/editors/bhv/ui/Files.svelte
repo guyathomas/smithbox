@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { Event, ListRow } from '$lib/api'
   import {
+    afterSelecting,
     EmptyState,
     ErrorPanel,
     IconButton,
@@ -92,10 +93,14 @@
   })
   // Not in the tools, whose lists have rows of their own
   const context = ['bhv/files', 'bhv/states', 'bhv/animations', 'bhv/transitions', 'bhv/structures', 'bhv/properties']
-  const withTarget = (act: (object: number) => void) => () => {
-    const target = changeable(info?.target)
-    return target ? act(target.object) : false
-  }
+  /** With what is selected once a click or a key before this one has arrived. */
+  const withTarget = (act: (object: number) => void) => () =>
+    run(
+      afterSelecting(async () => {
+        const target = changeable((await bhv.api.call('bhv/info')).target)
+        if (target) act(target.object)
+      }),
+    )
   defineShortcuts([
     { id: 'Duplicate', context, run: withTarget((object) => bhv.edit({ kind: 'Duplicate', object })) },
     { id: 'Delete', context, run: withTarget(bhv.remove) },

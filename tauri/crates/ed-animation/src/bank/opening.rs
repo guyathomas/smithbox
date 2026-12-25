@@ -255,7 +255,8 @@ fn show(project: &mut Project, what: &Open, read: Read) -> Result<()> {
     open.selected = found.or_else(|| Some(open.find(selected.as_deref()?)?.id));
     let bank = project.parts.get_mut::<AnimationBank>()?;
     bank.open = Some(open);
-    bank.wanted = None;
+    // Another one may have been chosen meanwhile
+    bank.wanted.take_if(|wanted| wanted.name.eq_ignore_ascii_case(&what.name));
     emit(project, ViewChange::Active);
     Ok(())
 }

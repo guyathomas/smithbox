@@ -52,9 +52,13 @@ export type AnimationState = {
 /**
  * Whether the clips of the game can be read at all.
  */
-supported: boolean, open: OpenAnimationsState | null, 
+supported: boolean, 
 /**
- * What a link asked for. Open it with `animation/open`, and ask first when there is unsaved work.
+ * Whether the game has assets. The older ones have objects.
+ */
+usesAssets: boolean, open: OpenAnimationsState | null, 
+/**
+ * What a link or a click asked for. Open it with `animation/open`, and ask first when there is unsaved work.
  */
 wanted: WantedAnimations | null, };
 

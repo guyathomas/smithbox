@@ -1,6 +1,9 @@
 //! Which editors a game has: `EditorConditions.cs` and `EditorRegistry.cs`.
 
 use sb_contract::{Availability, Descriptor, ProjectType};
+use sb_io::encoding::to_lower_invariant;
+
+use super::{FileKind, ProjectModel};
 
 /// Whether the project has this editor: `EditorEntry.IsAvailable`. For [`Editor::available`](sb_contract::Editor::available).
 pub fn available(editor: &str, descriptor: &Descriptor) -> Availability {
@@ -55,4 +58,22 @@ pub fn uses_bhv_behaviors(game: ProjectType) -> bool {
 pub fn uses_wwise(game: ProjectType) -> bool {
     use ProjectType::*;
     matches!(game, ER | NR | AC6 | DB_NT)
+}
+
+/// The key of a text that says why the Behavior Editor can't add clips for new animations of a character. `None` when it can.
+/// The text can name the character.
+pub fn behavior_registration_refusal(model: &ProjectModel, character: &str) -> Option<&'static str> {
+    use ProjectType::*;
+    let game = model.descriptor.project_type;
+    if available("behavior", &model.descriptor) != Availability::Available || uses_bhv_behaviors(game) {
+        return Some("TAE_Register_No_Behavior_Editor");
+    }
+    // Only the games whose behaviors were surveyed
+    if !matches!(game, ER | NR | DS3 | SDT) {
+        return Some("TAE_Register_Unsupported_Game");
+    }
+    let name = to_lower_invariant(character);
+    let mut behaviors = model.locator.list(FileKind::HavokBehaviors).iter();
+    let has_binder = behaviors.any(|file| to_lower_invariant(&file.name) == name);
+    (!has_binder).then_some("TAE_Register_No_Behavior")
 }
