@@ -41,6 +41,8 @@ pub struct Page {
     clicked: Option<u32>,
     /// Objects that the viewport doesn't show.
     hidden: HashSet<u32>,
+    /// The search above the properties.
+    pub(crate) properties: Search,
 }
 
 pub fn register(r: &mut Registry) {
@@ -50,12 +52,12 @@ pub fn register(r: &mut Registry) {
 }
 
 /// The search of a list, which is among its arguments.
-#[derive(Debug, Clone, Default, Deserialize)]
-struct Search {
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+pub(crate) struct Search {
     #[serde(default)]
-    text: String,
+    pub text: String,
     #[serde(default)]
-    exact: bool,
+    pub exact: bool,
 }
 
 impl Search {

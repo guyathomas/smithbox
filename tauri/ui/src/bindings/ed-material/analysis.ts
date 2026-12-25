@@ -137,6 +137,15 @@ missingParams: Array<string>,
 missingTextures: Array<string>, problems: Array<MaterialProblem>, version: number, docs: Array<DocId>, };
 
 /**
+ * What is in the file that a model gets for a path (`ModelPropertyDecorators.MaterialPreview`).
+ */
+export type MaterialPreview = { 
+/**
+ * Null when there is no such file.
+ */
+material: PreviewedMaterial | null, docs: Array<DocId>, };
+
+/**
  * Something wrong with a material.
  */
 export type MaterialProblem = { severity: Severity, text: string, 
@@ -226,6 +235,30 @@ export type OfEntryText = { file: number, list: EntryList, index: number, };
  */
 export type OfFile = { file: number, };
 
+export type OfMaterialPath = { 
+/**
+ * As a model has it. Only the file name counts.
+ */
+path: string, };
+
+export type PreviewedMaterial = { 
+/**
+ * The file name with its extension.
+ */
+name: string, source: MaterialSource, shader: string, 
+/**
+ * The source path of a MATBIN, the description of an MTD.
+ */
+note: string, 
+/**
+ * The names and values.
+ */
+params: Array<[string, string]>, 
+/**
+ * The types and paths of the samplers or textures.
+ */
+textures: Array<[string, string]>, };
+
 export type ReplacePaths = { view: number, 
 /**
  * In any case.
@@ -290,6 +323,7 @@ export const kinds = {
   'material/binders': 'query',
   'material/file': 'query',
   'material/check': 'task',
+  'material/preview': 'query',
   'material/search': 'task',
   'material/search/edit-values': 'edit',
   'material/search/edit-paths': 'edit',
@@ -306,6 +340,7 @@ declare module '$lib/api' {
   interface ProjectCommands {
     'material/binders': { args: null; result: Array<BinderInfo> }
     'material/file': { args: OfFile; result: MaterialInfo }
+    'material/preview': { args: OfMaterialPath; result: MaterialPreview }
     'material/search/edit-values': { args: ReplaceValues; result: MassEdit }
     'material/search/edit-paths': { args: ReplacePaths; result: MassEdit }
     'material/shader': { args: OfFile; result: MaterialShader }

@@ -78,6 +78,7 @@ impl World {
         sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
         registry.module("ed-project/metadata_ui", metadata_ui::register);
+        registry.module("sb-core/props", sb_core::props::register);
         ed_model::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         // For the texts, too

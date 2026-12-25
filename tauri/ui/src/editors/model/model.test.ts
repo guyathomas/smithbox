@@ -8,10 +8,13 @@ import { ApiError } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
+import { fakeProps } from '$lib/props/testing'
+import type { PropertiesInfo } from '../../bindings/ed-model/ui_props'
 import Panel from './Panel.test.svelte'
 import Contents from './ui/Contents.svelte'
 import Files from './ui/Files.svelte'
 import Models from './ui/Models.svelte'
+import Properties from './ui/Properties.svelte'
 import './ui/panels'
 
 setTexts({
@@ -21,6 +24,11 @@ setTexts({
   MODEL_List_Options: '{0}: options',
   MODEL_List_Search: '{0}: search',
   MODEL_SourceList_Indexing_Edge: 'EDGE {0} of {1}',
+  MODEL_Properties_Mixed_Types: 'Several types: {0}',
+  MODEL_Properties_Edge_Collision_Space: 'In the space of {0}',
+  MODEL_Properties_Material_Preview_Shader: 'Shader: {0}',
+  MODEL_Properties_Material_Preview_Not_Found: 'No {0}',
+  MODEL_Properties_Material_Preview_Log_Texture_Exported: 'Exported to {0}',
 })
 
 const viewed: ViewedFile = {
@@ -70,6 +78,18 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
   lists.selected.add(0)
   const mock = mockBackend({
     ...lists.handlers,
+    ...fakeProps({
+      20: [
+        {
+          path: 'Name',
+          label: 'Bone name',
+          help: 'What it is called',
+          widget: { kind: 'Text', multiline: false },
+          value: ['Hand'],
+          decorations: [{ kind: 'Custom', name: 'model/type', data: { type: 'string', shown: true } }],
+        },
+      ],
+    }).handlers,
     'model/view/file': () => viewed,
     'model/view/state': () => state,
     'model/contents/info': () => info,
@@ -226,4 +246,105 @@ test('an error of a choice is told', async () => {
     },
   })
   await vi.waitFor(() => expect(sent('model/view/choose')).toHaveLength(1))
+})
+
+const properties: PropertiesInfo = {
+  objects: [20],
+  typeName: 'Node',
+  mixed: [],
+  collision: null,
+  edge: null,
+  material: null,
+  file: '/chr/c1000.chrbnd.dcx',
+  search: '',
+  exact: false,
+  docs: [9],
+}
+
+test('the properties of a bone', async () => {
+  const { page, sent } = await setup(Properties, {
+    'model/properties/info': () => properties,
+    'model/properties/search': nothing,
+  })
+  await expect.element(page.getByRole('textbox', { name: 'Bone name' })).toHaveValue('Hand')
+  await expect.element(page.getByText('string', { exact: true })).toBeVisible()
+  await expect.element(page.getByText('MODEL_Properties_Col_Object_Type Node')).toBeVisible()
+
+  await page.getByText('Bone name', { exact: true }).click({ button: 'right' })
+  await item('MODEL_PropertyView_Context_Action_Copy_Type').click()
+  await vi.waitFor(() => expect(sent('platform/write-clipboard')).toEqual(['string']))
+
+  await page.getByRole('textbox', { name: 'MODEL_Window_Properties: search' }).fill('val:3')
+  await vi.waitFor(() => expect(sent('model/properties/search')).toEqual([{ view: 0, text: 'val:3', exact: false }]))
+
+  await page.getByRole('button', { name: 'MODEL_Window_Properties: options' }).click()
+  await item('MODEL_Properties_List_Menu').hover()
+  await screen.getByRole('menuitemcheckbox', { name: 'MODEL_Properties_Toggle_Type_Col' }).click()
+  await vi.waitFor(() => expect(sent('settings/set')).toHaveLength(1))
+})
+
+test('why there is nothing to edit', async () => {
+  let now: PropertiesInfo = { ...properties, objects: [], typeName: null, mixed: ['Node', 'Mesh'] }
+  const { page, changed } = await setup(Properties, { 'model/properties/info': () => now })
+  await expect.element(page.getByText('Several types: Node, Mesh')).toBeVisible()
+  now = { ...now, mixed: [], collision: { name: 'o100', binder: null } }
+  changed()
+  await expect.element(page.getByText('MODEL_Properties_Collision_Read_Only')).toBeVisible()
+  now = { ...now, collision: null }
+  changed()
+  await expect.element(page.getByText('MODEL_Properties_No_Selection')).toBeVisible()
+})
+
+test('the EDGE file of a map is shown at another map piece', async () => {
+  const edge = { collision: 'h001000', placements: ['m1 / h1', 'm2 / h1'], placement: 0 }
+  const { page, sent } = await setup(Properties, {
+    'model/properties/info': () => ({ ...properties, edge }),
+    'model/edge/place': nothing,
+  })
+  await expect.element(page.getByText('In the space of h001000')).toBeVisible()
+  await page.getByRole('combobox', { name: /MODEL_Properties_Edge_Placed_By/ }).click()
+  await screen.getByRole('option', { name: 'm2 / h1' }).click()
+  await vi.waitFor(() => expect(sent('model/edge/place')).toEqual([{ view: 0, placement: 1 }]))
+})
+
+test('the material that a model names', async () => {
+  const path = 'N:\\Cloth.mtd'
+  const material = {
+    name: 'Cloth.mtd',
+    source: 'MTD' as const,
+    shader: 'C.spx',
+    note: 'Soft',
+    params: [['g_Color', '1, 0, 0']] as [string, string][],
+    textures: [['g_Diffuse', 'N:\\cloth_a.tif']] as [string, string][],
+  }
+  const { page, sent } = await setup(Properties, {
+    'model/properties/info': () => ({ ...properties, material: path }),
+    'material/preview': () => ({ material: material, docs: [3] }),
+    'material/textures/export': ({ overwrite }: { overwrite: boolean }) => ({
+      file: '/output/cloth_a.dds',
+      exists: overwrite ? null : 'It is there already',
+    }),
+  })
+  await expect.element(page.getByText('Shader: C.spx')).toBeVisible()
+  await expect.element(page.getByRole('cell', { name: '1, 0, 0' })).toBeVisible()
+  await page.getByRole('button', { name: 'MODEL_Properties_Material_Preview_Export_Texture_TT' }).click()
+  await expect.element(screen.getByText('It is there already')).toBeVisible()
+  await screen.getByRole('button', { name: 'TEXVIEW_Export_Overwrite' }).click()
+  await expect.element(page.getByText('Exported to /output/cloth_a.dds')).toBeVisible()
+  const request = { name: 'N:\\cloth_a.tif', model: '/chr/c1000.chrbnd.dcx' }
+  expect(sent('material/textures/export')).toEqual([
+    { ...request, overwrite: false },
+    { ...request, overwrite: true },
+  ])
+})
+
+test('without the Material Editor there is no preview', async () => {
+  const { page, sent } = await setup(Properties, {
+    'model/properties/info': () => ({ ...properties, material: 'N:\\Cloth.mtd' }),
+    'material/preview': () => {
+      throw new ApiError({ code: 'NotLoaded', message: 'Not loaded', details: null })
+    },
+  })
+  await vi.waitFor(() => expect(sent('material/preview')).toHaveLength(1))
+  await expect.element(page.getByText('MODEL_Properties_Material_Preview_Header')).not.toBeVisible()
 })

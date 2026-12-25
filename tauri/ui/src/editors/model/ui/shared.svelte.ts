@@ -16,6 +16,10 @@ export const settingKeys = [
   'ModelEditor_Contents_Auto_Open_Tree',
   'ModelEditor_Contents_Node_Hierarchy',
   'ModelEditor_Contents_NodeNameInMeshEntry',
+  'ModelEditor_Properties_Enable_Commmunity_Names',
+  'ModelEditor_Properties_Enable_Type_Column',
+  'ModelEditor_Properties_Enable_Mesh_Fields',
+  'ModelEditor_Properties_Auto_Open_Tree',
 ] as const satisfies readonly (keyof Settings)[]
 /** Call it while the component is made. */
 export const useSettings = () => settingsOf(settingKeys)
@@ -75,3 +79,9 @@ export function useModels() {
   return { api, view, file, shared: sharedOf(api.id), outdated }
 }
 export type Models = ReturnType<typeof useModels>
+
+/** The decoration `model/type` that every field has. */
+export interface FieldType {
+  type: string
+  shown: boolean
+}

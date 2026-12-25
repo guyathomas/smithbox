@@ -413,3 +413,22 @@ fn binders_are_listed_in_the_order_of_their_names() {
     let unsaved = world.unsaved();
     assert!(unsaved.len() == 1 && !unsaved[0].contains("Skin"), "{unsaved:?}");
 }
+
+#[test]
+fn another_editor_shows_a_material_by_its_path() {
+    let world = world();
+    let preview = |path: &str| world.get("material/preview", json!({ "path": path }));
+    let skin = &preview(r"N:\other\folder\SKIN.mtd")["material"];
+    assert_eq!((&skin["name"], &skin["source"]), (&json!("Skin.matbin"), &json!("MATBIN")));
+    assert_eq!(
+        (&skin["shader"], &skin["note"]),
+        (&json!(r"N:\GR\shader\C_Skin.spx"), &json!(r"N:\GR\data\mtd\Skin.matxml"))
+    );
+    assert_eq!(skin["textures"], json!([["Albedo", r"N:\tex\skin_a.tif"], ["Normal", r"N:\tex\skin_n.tif"]]));
+    assert_eq!(skin["params"][2], json!(["g_Mode", "2"]));
+    assert_eq!(skin["params"][1][1].as_str().unwrap().split(',').count(), 3);
+    // It says when to ask again also for one that isn't there
+    let none = preview("nothing.mtd");
+    assert_eq!((&none["material"], none["docs"].as_array().unwrap().is_empty()), (&Json::Null, false));
+    assert_eq!(preview("")["material"], Json::Null);
+}

@@ -297,6 +297,17 @@ test('groups open and close; entries are added and removed one click at a time',
   await expect.element(field('Items[0]')).not.toBeInTheDocument()
 })
 
+test('an entry of one of several kinds', async () => {
+  const [items, ...rest] = list()
+  const entries = ['Point', 'Box']
+  const { page, edits } = await setup([{ ...items!, widget: { kind: 'List', resizable: true, entries } }, ...rest])
+  await page.getByRole('button', { name: 'EDITOR_PropEdit_Add_List_Entry_Typed_TT' }).click()
+  await page.getByRole('menuitem', { name: 'Box' }).click()
+  await vi.waitFor(() =>
+    expect(edits().at(-1)?.edit).toEqual({ kind: 'Insert', path: 'Items', index: 2, entry: 'Box' }),
+  )
+})
+
 test('columns to compare with are only for reading, and what differs is marked', async () => {
   const cells = [{ text: ['5'], differs: true }, { text: ['4'] }, { text: ['6'], differs: true }, {}]
   const { page, field } = await setup([{ path: 'HP', widget: number, cells }], {}, [

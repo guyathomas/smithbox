@@ -141,7 +141,7 @@ fn every_edit_of_a_property_can_be_undone() {
     let world = project("er");
     let body = matbin(&world, "c1000_Body");
     let at = |edit: fn(String, u32) -> PropertyEdit, path: &str, index| edit(path.to_owned(), index);
-    let insert = |path, index| PropertyEdit::Insert { path, index };
+    let insert = |path: String, index| PropertyEdit::insert(path, index);
     let remove = |path, index| PropertyEdit::Remove { path, index };
     undo_of(&world, property(body, PARAMETERS, set("ShaderPath", &["a.spx"])));
     undo_of(&world, property(body, PARAMETERS, set("SourcePath", &["b.matxml"])));

@@ -1,3 +1,4 @@
+import { defineParts } from '$lib/props'
 import { definePanels, defineViews } from '$lib/shell'
 
 defineViews('model', {
@@ -6,6 +7,8 @@ defineViews('model', {
   close: (api, view) => api.call('model/view/close', { view }),
   onactive: (api, view) => api.call('model/view/activate', { view }),
 })
+
+defineParts({ 'model/type': () => import('./Type.svelte') })
 
 export default definePanels({
   'model/files': {
@@ -28,5 +31,12 @@ export default definePanels({
     size: 0.2,
     closable: false,
     load: () => import('./Contents.svelte'),
+  },
+  'model/properties': {
+    title: 'MODEL_Window_Properties',
+    dock: 'right',
+    size: 0.28,
+    closable: false,
+    load: () => import('./Properties.svelte'),
   },
 })

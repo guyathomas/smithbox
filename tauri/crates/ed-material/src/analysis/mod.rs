@@ -1,6 +1,7 @@
 //! What is told about materials: a summary of one, the checks, the search with its mass edit, and materials as JSON.
 
 mod checks;
+mod preview;
 mod search;
 mod shader;
 mod transfer;
@@ -17,6 +18,7 @@ use crate::material::{short_name, EntryList, MaterialKinds, MaterialSource, Temp
 use crate::scans::MaterialUsage;
 
 pub use checks::{check_file, CheckMaterials, CheckResults, CheckScope, FileProblem, MaterialProblem};
+pub use preview::{MaterialPreview, OfPath, PreviewedMaterial};
 pub use search::{MassEdit, ReplacePaths, ReplaceValues, SearchHit, SearchMaterials, SearchResults};
 pub use shader::{MaterialShader, MaterialSlot};
 pub use transfer::{ExportFile, ExportModified, Exported, ImportFile, OfEntryText};
@@ -27,6 +29,7 @@ pub fn register(r: &mut Registry) {
     r.query("material/binders", binders);
     r.query("material/file", file);
     checks::register(r);
+    preview::register(r);
     search::register(r);
     shader::register(r);
     transfer::register(r);

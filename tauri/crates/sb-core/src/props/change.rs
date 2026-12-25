@@ -1,5 +1,5 @@
 use sb_contract::{AppError, PropertyEdit, Result};
-use sb_fields::{Access, FieldDesc, FieldPath, FieldType, Object, Step, TypeRef, Value};
+use sb_fields::{Access, FieldDesc, FieldPath, FieldType, Object, ObjectValue, Step, TypeRef, Value};
 use sb_settings::settings::Localization;
 
 use super::text::{self, part_type};
@@ -40,12 +40,16 @@ impl FieldChange {
                 let _ = index;
                 return refuse("PROPS_Fixed_Length");
             }
-            PropertyEdit::Insert { index, .. } => {
+            PropertyEdit::Insert { index, entry, .. } => {
                 let index = *index as usize;
                 if current.len().is_none_or(|count| index > count) {
                     return Err(gone());
                 }
-                return Ok(Some(Self { path, what: What::Insert { index, value: None } }));
+                let value = match entry {
+                    Some(entry) => Some(entry_of(&found.ty, entry).ok_or_else(gone)?),
+                    None => None,
+                };
+                return Ok(Some(Self { path, what: What::Insert { index, value } }));
             }
             PropertyEdit::Remove { index, .. } => {
                 let index = *index as usize;
@@ -144,6 +148,13 @@ fn step(ty: &FieldType, current: &Value, part: u32, steps: f64, words: &Localiza
     let mut texts = vec![None; count];
     texts[part] = Some(text::format(&moved));
     set(ty, current, &texts, words)
+}
+
+/// A new entry of a list that has several kinds of them.
+fn entry_of(list: &FieldType, name: &str) -> Option<Value> {
+    let FieldType::AnyOf(_, types) = list.element()?.required() else { return None };
+    let ty = types.iter().find(|ty| text::short_name(&ty.name) == name)?;
+    Some(ObjectValue::new(ty.clone()).into())
 }
 
 struct Found {

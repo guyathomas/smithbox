@@ -149,3 +149,30 @@ export function editItems(actions: Actions, selected: number): MenuItem[] {
     }),
   ]
 }
+
+export function propertiesCog(settings: ModelSettings): MenuItem[] {
+  const isCommunity = settings.values.ModelEditor_Properties_Enable_Commmunity_Names ?? false
+  const naming = (text: string, wanted: boolean): MenuItem => ({
+    label: t(text),
+    tip: t(`${text}_TT`),
+    checked: isCommunity === wanted,
+    onselect: () => settings.set({ ModelEditor_Properties_Enable_Commmunity_Names: wanted }),
+  })
+  return [
+    {
+      label: t('MODEL_Properties_List_Name_Display_Menu'),
+      items: [
+        naming('MODEL_Properties_Name_Display_Internal', false),
+        naming('MODEL_Properties_Name_Display_Community', true),
+      ],
+    },
+    {
+      label: t('MODEL_Properties_List_Menu'),
+      items: [
+        onOff(settings, 'ModelEditor_Properties_Enable_Type_Column', 'MODEL_Properties_Toggle_Type_Col'),
+        onOff(settings, 'ModelEditor_Properties_Enable_Mesh_Fields', 'MODEL_PropertyView_Mesh_Data_Toggle'),
+        onOff(settings, 'ModelEditor_Properties_Auto_Open_Tree', 'MODEL_PropertyView_TreeState_Open'),
+      ],
+    },
+  ]
+}

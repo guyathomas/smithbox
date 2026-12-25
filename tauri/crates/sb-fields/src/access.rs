@@ -58,6 +58,22 @@ impl FieldPath {
         Err(self.absent())
     }
 
+    /// What is at the end, without a copy of it. `None` where there is no such field or entry, and where only a copy could
+    /// tell.
+    pub fn node<'a>(&self, object: &'a dyn Object) -> Option<Node<'a>> {
+        let mut node = Node::Object(object);
+        for step in self.steps() {
+            node = match (node, step) {
+                (Node::Object(object), Step::Field(name)) => {
+                    object.node_at(field_index(&object.object_type(), name).ok()?)
+                }
+                (Node::Items(items), Step::Index(index)) if *index < items.len() => items.node_item(*index),
+                _ => return None,
+            };
+        }
+        Some(node)
+    }
+
     pub fn set(&self, object: &mut dyn Object, value: Value) -> Result<Value> {
         self.edit(object, |target| match target {
             Target::Field(object, index) => {

@@ -5,10 +5,10 @@ use std::sync::Arc;
 
 use sb_contract::props as contract_props;
 use sb_contract::*;
-use sb_core::props::{self, rows_of, FieldChange, RowOptions};
+use sb_core::props::{self, rows_of, FieldChange, FieldOfRow, RowOptions};
 use sb_edit::testing::assert_undo;
 use sb_edit::*;
-use sb_fields::{any_of, fields, named_values, Object};
+use sb_fields::{any_of, fields, named_values, FieldDesc, Object};
 use sb_io::{Color, Quaternion, Vector2, Vector3, Vector4};
 use sb_settings::settings::Localization;
 use serde_json::{json, Value as Json};
@@ -559,7 +559,7 @@ fn changes_undo_and_redo() {
     let path = || "Children".to_owned();
     for edit in [
         PropertyEdit::Remove { path: path(), index: 0 },
-        PropertyEdit::Insert { path: path(), index: 1 },
+        PropertyEdit::insert(path(), 1),
         PropertyEdit::Set { path: "Text".to_owned(), text: vec![Some("new".to_owned())] },
         PropertyEdit::Step { path: "Double".to_owned(), part: 0, steps: 3.0 },
     ] {
@@ -639,4 +639,72 @@ fn an_editor_can_refuse() {
     });
     let error = host.call(Call { name: "props/edit".to_owned(), project: Some(project), args }).unwrap_err();
     assert_eq!((error.code, error.message.as_str()), (ErrorCode::Refused, "being saved"));
+}
+
+impl Default for Shape {
+    fn default() -> Self {
+        Self::Point {}
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq)]
+struct Shapes {
+    shapes: Vec<Shape>,
+    many: Vec<i32>,
+}
+
+fields! {
+    Shapes as "Test.Shapes" { shapes "Shapes", many "Many" }
+}
+
+#[test]
+fn an_entry_can_be_of_several_kinds() {
+    let words = Localization::default();
+    let mut object = Shapes::default();
+    let rows = |object: &Shapes| rows_of(object, &RowOptions { starts_open: true, ..RowOptions::new(&words, &[]) });
+    let entries = vec!["Point".to_owned(), "Box".to_owned()];
+    assert_eq!(rows(&object)[0].widget, Widget::List { resizable: true, entries });
+    assert_eq!(rows(&object)[1].widget, Widget::list(true));
+
+    let mut add = |entry: Option<&str>| {
+        let edit = PropertyEdit::Insert { path: "Shapes".into(), index: 0, entry: entry.map(str::to_owned) };
+        let mut change = FieldChange::of(&object, &edit, None, &words)?.unwrap();
+        change.swap(&mut object)?;
+        Ok::<_, AppError>(object.shapes.clone())
+    };
+    assert!(matches!(add(Some("Box")).unwrap()[..], [Shape::Box { .. }]));
+    assert!(matches!(add(None).unwrap()[..], [Shape::Point { .. }, Shape::Box { .. }]), "the default one");
+    assert_eq!(add(Some("Sphere")).unwrap_err().code, ErrorCode::NotFound);
+    let edit = PropertyEdit::Insert { path: "Many".into(), index: 0, entry: Some("Box".into()) };
+    assert_eq!(FieldChange::of(&object, &edit, None, &words).unwrap_err().code, ErrorCode::NotFound);
+}
+
+#[test]
+fn a_provider_can_change_and_leave_out_rows() {
+    let words = Localization::default();
+    let object = Shapes { shapes: vec![Shape::default()], many: vec![4, 5] };
+    let each = |of: &FieldOfRow, row: &mut PropertyRow| {
+        let owner = of.owner.object_type();
+        row.help = format!("{}.{} {} {:?} {:?}", owner.name, of.field.name, of.ty, of.index, of.value);
+    };
+    let options = RowOptions { starts_open: true, each: Some(&each), ..RowOptions::new(&words, &[]) };
+    let helps: Vec<_> = rows_of(&object, &options).into_iter().map(|row| row.help).collect();
+    assert_eq!(helps[0], "Test.Shapes.Shapes List<Test.Shape> None None");
+    assert_eq!(helps[1], "Test.Shapes.Shapes Test.Shape Some(0) None");
+    assert_eq!(helps.last().unwrap(), "Test.Shapes.Many int Some(1) Some(I32(5))");
+    let hidden = |_: &dyn Object, field: &FieldDesc| field.name == "Shapes";
+    let rows = rows_of(&object, &RowOptions { hidden: Some(&hidden), ..options });
+    assert_eq!(rows.iter().map(|row| &*row.path).collect::<Vec<_>>(), ["Many", "Many[0]", "Many[1]"]);
+}
+
+#[test]
+fn long_lists_are_compared_by_their_length() {
+    let words = Localization::default();
+    let with = |last: i32, count: i32| Shapes { many: (1..count).chain([last]).collect(), ..Shapes::default() };
+    let is_mixed = |a: &Shapes, b: &Shapes| {
+        let rows = rows_of(a, &RowOptions { others: &[b], ..RowOptions::new(&words, &[]) });
+        rows[1].cells[0].mixed
+    };
+    assert!(is_mixed(&with(1, 3), &with(2, 3)) && is_mixed(&with(1, 300), &with(1, 301)));
+    assert!(!is_mixed(&with(1, 3), &with(1, 3)) && !is_mixed(&with(1, 300), &with(2, 300)));
 }
