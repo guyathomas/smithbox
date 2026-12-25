@@ -6,9 +6,7 @@ use sb_texture::{format_label, get_info, is_editable};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::{
-    copying, vanilla, Container, ContainerFile, ContainerKind, Content, TextureBank, TpfContent, VanillaTextures,
-};
+use super::{copying, vanilla, ContainerFile, ContainerKind, TextureBank, TpfContent, VanillaTextures};
 use crate::edit::split_name;
 
 pub fn register(r: &mut Registry) {
@@ -131,11 +129,6 @@ pub struct StatusOf {
     pub textures: Vec<VanillaStatus>,
 }
 
-/// The files that a list shows.
-fn shown(container: &Container) -> impl Iterator<Item = &ContainerFile> {
-    container.files().iter().filter(|file| !matches!(file.content(), Content::Other))
-}
-
 /// Null when it isn't open.
 fn state(project: &Project, args: OfContainer) -> Result<Option<ContainerState>> {
     let bank = project.parts.get::<TextureBank>()?;
@@ -165,7 +158,7 @@ fn state(project: &Project, args: OfContainer) -> Result<Option<ContainerState>>
         },
         is_own: bank.is_project_file(&path),
         unsaved: project.documents().is_unsaved(container.doc),
-        tpfs: shown(container).map(info).collect(),
+        tpfs: container.shown_files().map(info).collect(),
         version: project.version(),
     }))
 }
@@ -207,6 +200,6 @@ fn statuses(project: &Project, args: OfContainer) -> Result<Option<Statuses>> {
     Ok(Some(Statuses {
         container: VanillaTextures::container_status(files, &path),
         missing: vanilla.is_missing(files, &path),
-        tpfs: shown(container).map(of).collect(),
+        tpfs: container.shown_files().map(of).collect(),
     }))
 }

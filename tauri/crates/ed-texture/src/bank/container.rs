@@ -269,6 +269,11 @@ impl Container {
         self.files.iter().filter_map(|file| Some((file, file.tpf()?)))
     }
 
+    /// Those that the list shows, which are the TPFs, also when they can't be read.
+    pub(crate) fn shown_files(&self) -> impl Iterator<Item = &ContainerFile> {
+        self.files.iter().filter(|file| !matches!(file.content(), Content::Other))
+    }
+
     /// How many times it was saved since it was opened.
     pub(super) fn saves(&self) -> u32 {
         self.saves

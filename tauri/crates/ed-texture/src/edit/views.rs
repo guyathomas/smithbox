@@ -257,6 +257,14 @@ impl TextureViews {
         }
     }
 
+    /// Something about a container is known now that the views of it show.
+    pub(crate) fn changed(project: &Project, path: &VfsPath, change: ViewChange) {
+        let Ok(views) = project.parts.get::<Self>() else { return };
+        for (number, _) in views.open_views().filter(|(_, view)| view.container() == Some(path)) {
+            emit(project, number, change);
+        }
+    }
+
     pub(crate) fn announce(project: &Project) {
         let Ok(views) = project.parts.get::<Self>() else { return };
         for (number, _) in views.open_views() {
@@ -277,7 +285,10 @@ pub fn read(cx: &TaskContext, view: u32) -> Result<()> {
             if view.container.as_ref() == Some(&path) {
                 view.resolve(&container);
             }
-        })
+        })?;
+        // Also for other views of it, and one without textures selects nothing
+        TextureViews::changed(project, &path, ViewChange::Active);
+        Ok(())
     })
 }
 

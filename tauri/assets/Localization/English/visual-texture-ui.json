@@ -1,0 +1,104 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXVIEW_Category_Header",
+      "Text": "Category"
+    },
+    {
+      "Key": "TEXVIEW_List_Options",
+      "Text": "{0}: options"
+    },
+    {
+      "Key": "TEXVIEW_List_Search",
+      "Text": "{0}: search"
+    },
+    {
+      "Key": "TEXVIEW_List_No_Match",
+      "Text": "Nothing matches the search."
+    },
+    {
+      "Key": "TEXVIEW_List_No_Containers",
+      "Text": "There are no files of this kind."
+    },
+    {
+      "Key": "TEXVIEW_List_No_Textures",
+      "Text": "This TPF has no textures."
+    },
+    {
+      "Key": "TEXVIEW_Tpfs_No_Container",
+      "Text": "Select a file in the Container List."
+    },
+    {
+      "Key": "TEXVIEW_Tpfs_Loose",
+      "Text": "This file is a TPF by itself, so it can't have others beside it."
+    },
+    {
+      "Key": "TEXVIEW_Tpf_Unreadable_TT",
+      "Text": "This TPF can't be read. Saving keeps it as it is."
+    },
+    {
+      "Key": "TEXVIEW_No_Texture",
+      "Text": "No texture is selected."
+    },
+    {
+      "Key": "TEXVIEW_Nothing_Copied",
+      "Text": "No texture was copied."
+    },
+    {
+      "Key": "TEXVIEW_Copy_As_Packed",
+      "Text": "Packed map textures are named by their map and can't be copied under another name."
+    },
+    {
+      "Key": "TEXVIEW_Container_Reading",
+      "Text": "Reading"
+    },
+    {
+      "Key": "TEXVIEW_NamePrompt_Name",
+      "Text": "Name"
+    },
+    {
+      "Key": "TEXVIEW_Export_Asks_Folder",
+      "Text": "asks for a folder first"
+    },
+    {
+      "Key": "TEXVIEW_Export_Folder",
+      "Text": "Export Folder"
+    },
+    {
+      "Key": "TEXVIEW_Export_Overwrite",
+      "Text": "Overwrite"
+    },
+    {
+      "Key": "TEXVIEW_Export_Done",
+      "Text": "Exported {0} of {1} files."
+    },
+    {
+      "Key": "TEXVIEW_Transfer_Dismiss",
+      "Text": "Dismiss"
+    },
+    {
+      "Key": "TEXVIEW_Viewer_Level",
+      "Text": "Mip Level"
+    },
+    {
+      "Key": "TEXVIEW_Viewer_Level_TT",
+      "Text": "Which of the smaller copies of the image is shown."
+    },
+    {
+      "Key": "TEXVIEW_Viewer_Level_Auto",
+      "Text": "Fits the zoom"
+    },
+    {
+      "Key": "TEXVIEW_Viewer_Slice",
+      "Text": "Slice"
+    },
+    {
+      "Key": "TEXVIEW_Viewer_Slice_TT",
+      "Text": "Which image of an array or volume is shown, or which face of a cubemap."
+    },
+    {
+      "Key": "TEXVIEW_Viewer_Pixel",
+      "Text": "at {0}, {1}"
+    }
+  ]
+}

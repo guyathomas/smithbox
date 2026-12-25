@@ -24,12 +24,11 @@ Nothing is half done: there is no unfinished branch of this part.
 ## Next, in this order
 
 1. **`havok-anim-clip`** (`sb-clip`): clips that can be edited. Written, with a report in [packages/havok-anim-clip.md](../packages/havok-anim-clip.md).
-2. **`visual-texture-core`** (`ed-texture`): the backend of the Texture Editor. Written, with what its pages have to know: [packages/visual-texture-core.md](../packages/visual-texture-core.md).
+2. **`visual-texture-core`** (`ed-texture`): the backend of the Texture Editor. Written, with what its pages have to know: [packages/visual-texture-core.md](../packages/visual-texture-core.md). Its page: [packages/visual-texture-ui.md](../packages/visual-texture-ui.md).
 3. **`havok-anim-session`** (`ed-animation`): the backend of the Animation Editor. Written, with what its page has to know: [packages/havok-anim-session.md](../packages/havok-anim-session.md).
 4. `havok-anim-editor-ui` (wave 4).
-4. Wave 4 of textures and materials: `visual-texture-ui`,
-   `visual-texture-layout`, `visual-texture-gfx-ui`, `renderer-icons`. And `renderer-animation`, which is `ModelAnimator.cs` over `ModelPose`.
-5. Wave 6: `visual-material-merge`, `visual-material-reloader`, `visual-scaleform-reloader`. That their C# isn't in the crates yet is no gap.
+5. Wave 4 of textures and materials: `visual-texture-layout`, `visual-texture-gfx-ui`, `renderer-icons`. And `renderer-animation`, which is `ModelAnimator.cs` over `ModelPose`.
+6. Wave 6: `visual-material-merge`, `visual-material-reloader`, `visual-scaleform-reloader`. That their C# isn't in the crates yet is no gap.
 
 A BC7 encoder on the graphics card can wait until the 4 to 6 seconds for a sheet of 4096 x 2048 bother somebody. The C# has one, on Windows
 only. The BC7 arm of `compress` in `sb-texture/src/compress.rs` is the one place for it.

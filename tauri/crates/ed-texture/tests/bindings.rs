@@ -6,6 +6,7 @@ use sb_contract::assert_bindings;
 fn the_page_has_the_types_of_the_commands() {
     assert_bindings("ed-texture/bank", ed_texture::bank::register);
     assert_bindings("ed-texture/edit", ed_texture::edit::register);
+    assert_bindings("ed-texture/lists", ed_texture::lists::register);
     assert_bindings("ed-texture/pictures", ed_texture::pictures::register);
     assert_bindings("ed-texture/transfer", ed_texture::transfer::register);
 }
