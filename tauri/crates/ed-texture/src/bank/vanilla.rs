@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 use rayon::prelude::*;
 use sb_assets::Tpf;
 use sb_containers::unwrap_dcx;
+use sb_contract::event::ViewChange;
 use sb_contract::{AppError, Part, Project, Result, TaskContext, VanillaStatus};
 use sb_io::SoulsFile;
 use sb_project::project_model::ProjectModel;
@@ -118,7 +119,8 @@ pub fn compare(cx: &TaskContext, path: &VfsPath) -> Result<()> {
             let is_current = vanilla.writes == writes;
             if is_current {
                 vanilla.compared.insert(path.clone(), compared);
-                TextureViews::compared(project, path);
+                // The lists can be searched for it
+                TextureViews::changed(project, path, ViewChange::Filter);
             }
             Ok(is_current)
         })?;

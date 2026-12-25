@@ -39,7 +39,7 @@ fn the_project_of_the_browser_test() {
     let files = case["Files"].as_object().unwrap().iter();
     let files = files.map(|(name, data)| (name.clone(), from_base64(data.as_str().unwrap())));
     let icons = sb_containers::compress(&sheet().to_bytes().unwrap(), DcxType::DcxDflt11000_44_9).unwrap();
-    for (name, data) in files.chain([("game/menu/hi/02_icons.tpf.dcx".to_owned(), icons)]) {
+    for (name, data) in files.chain([("game/menu/hi/02_title.tpf.dcx".to_owned(), icons)]) {
         let path = folder.join(name);
         if std::env::var_os("UPDATE_FIXTURES").is_some() {
             fs::create_dir_all(path.parent().unwrap()).unwrap();

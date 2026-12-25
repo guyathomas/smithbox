@@ -257,11 +257,11 @@ impl TextureViews {
         }
     }
 
-    /// It is known how a container compares with the game's, which the lists show and can search for.
-    pub(crate) fn compared(project: &Project, path: &VfsPath) {
+    /// Something about a container is known now that the views of it show.
+    pub(crate) fn changed(project: &Project, path: &VfsPath, change: ViewChange) {
         let Ok(views) = project.parts.get::<Self>() else { return };
         for (number, _) in views.open_views().filter(|(_, view)| view.container() == Some(path)) {
-            emit(project, number, ViewChange::Filter);
+            emit(project, number, change);
         }
     }
 
@@ -285,7 +285,10 @@ pub fn read(cx: &TaskContext, view: u32) -> Result<()> {
             if view.container.as_ref() == Some(&path) {
                 view.resolve(&container);
             }
-        })
+        })?;
+        // Also for other views of it, and one without textures selects nothing
+        TextureViews::changed(project, &path, ViewChange::Active);
+        Ok(())
     })
 }
 

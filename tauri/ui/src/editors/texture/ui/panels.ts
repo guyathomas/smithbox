@@ -1,0 +1,44 @@
+import { definePanels, defineViews } from '$lib/shell'
+
+defineViews('texture', {
+  list: async (api) => (await api.call('texture/views')).map(({ view }) => view),
+  open: (api) => api.call('texture/view/open'),
+  close: (api, view) => api.call('texture/view/close', { view }),
+  onactive: (api, view) => api.call('texture/view/activate', { view }),
+})
+
+export default definePanels({
+  'texture/files': {
+    title: 'TEXVIEW_Window_Container_List',
+    dock: 'left',
+    size: 0.18,
+    closable: false,
+    load: () => import('./FileList.svelte'),
+  },
+  'texture/tpfs': {
+    title: 'TEXVIEW_Window_File_List',
+    dock: 'left',
+    size: 0.13,
+    closable: false,
+    load: () => import('./TpfList.svelte'),
+  },
+  'texture/textures': {
+    title: 'TEXVIEW_Window_Texture_List',
+    dock: 'left',
+    size: 0.13,
+    closable: false,
+    load: () => import('./TextureList.svelte'),
+  },
+  'texture/viewer': {
+    title: 'TEXVIEW_Window_Viewer',
+    dock: 'center',
+    closable: false,
+    load: () => import('./Viewer.svelte'),
+  },
+  'texture/properties': {
+    title: 'TEXVIEW_Window_Properties',
+    dock: 'right',
+    size: 0.18,
+    load: () => import('./Properties.svelte'),
+  },
+})

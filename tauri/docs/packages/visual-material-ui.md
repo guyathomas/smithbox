@@ -27,7 +27,7 @@ rest of `ed-material` ([visual-material-core](../formats/visual-material-core.md
 
 - "Live Preview" and the pictures of textures that a viewport has loaded: the packages of the viewport.
 - The tool Merge is visual-material-merge, In-Game is visual-material-reloader.
-- "Open in Texture Editor" and a click on a model in Used By go to pages that come with visual-texture-ui and visual-model-ui.
+- A click on a model in Used By goes to a page that comes with visual-model-ui.
 
 ## Tests
 
