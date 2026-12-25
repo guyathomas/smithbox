@@ -15,7 +15,7 @@ import type { TextureContainerState, TextureEntry, TpfInfo } from '../../../bind
 import type { TextureViewState } from '../../../bindings/ed-texture/edit'
 import type { TextureCategory } from '../../../bindings/ed-texture/lists'
 import type { CellGrid, CellRect } from '../../../bindings/ed-texture/layouts'
-import { MovieImages } from '../movie/images.svelte'
+import { MovieImages } from '../movie/pictures.svelte'
 import { MovieLook } from '../movie/look.svelte'
 
 export const run = (done: Promise<unknown>) => void done.catch(report)

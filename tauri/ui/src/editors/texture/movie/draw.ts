@@ -1,5 +1,5 @@
 /** Draws the stage (`MovieView.Canvas.cs`). */
-import type { MovieImages } from './images.svelte'
+import type { MovieImages } from './pictures.svelte'
 import { corners, multiply, plainText, tint, type Camera, type Point, type Scene, type SceneNode } from './scene'
 
 const WHITE = [1, 1, 1, 1]
