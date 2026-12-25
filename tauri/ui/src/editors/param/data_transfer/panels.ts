@@ -3,6 +3,7 @@ import { callApp, onEvent } from '$lib/api'
 import { activeContext, defineMenus, defineShortcuts, defineTools, report, type Context } from '$lib/shell'
 import {
   exportNames,
+  generateNames,
   importFile,
   importNames,
   openExport,
@@ -25,6 +26,7 @@ const actionsOf = (at: Target): TransferActions => ({
   set: (values) => void callApp('settings/set', { values }).catch(report),
   importNames: (from, all) => importNames(at, from, all),
   exportNames: (format, all) => exportNames(at, format, all),
+  generateNames: (scope) => generateNames(at, scope),
 })
 
 defineMenus({

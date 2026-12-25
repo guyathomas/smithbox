@@ -57,6 +57,7 @@ ed-tae = { path = "crates/ed-tae" }
 ed-texture = { path = "crates/ed-texture" }
 ed-animation = { path = "crates/ed-animation" }
 ed-text = { path = "crates/ed-text" }
+ed-tools = { path = "crates/ed-tools" }
 headless = { path = "headless" }
 
 arboard = { version = "3.7", default-features = false }

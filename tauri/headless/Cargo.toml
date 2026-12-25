@@ -35,6 +35,7 @@ ed-sound.workspace = true
 ed-tae.workspace = true
 ed-animation.workspace = true
 ed-text.workspace = true
+ed-tools.workspace = true
 ed-texture.workspace = true
 sb-servers.workspace = true
 serde.workspace = true

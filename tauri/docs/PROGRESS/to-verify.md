@@ -138,6 +138,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G80 | Animation Editor, two characters of Elden Ring: a clip of one retargeted onto the other, saved, looks right in the game; its bone map set in the C# program is there, and the other way round. Clips of an installed game that no project is made for can be a source. A pose saved in one program is in the library of the other | layers, retargeting, the pose library |
 | G81 | Animation Editor, FBX tool: a clip with "Include Mesh" opens in Blender with the character standing the right way round. Changed there, exported again and imported, it plays in the game as in Blender. c0000 comes with a bare body | the FBX tool |
 | G82 | The File Browser lists the files of a game. Binders, textures and texts of them show what is in them, Find in Binders finds an entry in `/chr`, and an exported file opens in other tools. Unpack a small folder to an empty place, delete it again, and see that nothing else is gone | core-file-browser |
+| G83 | Param Editor, Row Names, Generate: "All Params" of a game with its files finds names for attacks, bullets, item lots and NPCs that make sense, in a time that is bearable. Apply, look at a few rows, and undo | param-row-name-generator |
 
 ## With the real Oodle library
 

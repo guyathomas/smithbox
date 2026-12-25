@@ -1,6 +1,6 @@
 import type { MenuItem } from '$lib/kit'
 import { activeContext } from '$lib/shell'
-import { clearNames, openNameEdit, type NameEdit } from './actions'
+import { clearNames, generateNames, openNameEdit, type NameEdit } from './actions'
 import { live } from './live.svelte'
 import { nameItems } from './menus'
 
@@ -18,5 +18,9 @@ export function nameMenu(): MenuItem {
     const target = at()
     if (target) openNameEdit(target, edit)
   }
-  return nameItems(live()?.names, clear, edit)
+  const generate = () => {
+    const target = at()
+    if (target) generateNames(target, 'SelectedRows')
+  }
+  return nameItems(live()?.names, clear, edit, generate)
 }

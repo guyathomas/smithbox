@@ -1,0 +1,31 @@
+[package]
+name = "ed-tools"
+description = "Tools that need several editors"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-edit.workspace = true
+sb-io.workspace = true
+sb-params.workspace = true
+sb-scripts.workspace = true
+ed-text.workspace = true
+ed-param.workspace = true
+ed-tae.workspace = true
+ed-havok.workspace = true
+indexmap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+flate2.workspace = true
+sb-containers.workspace = true
+sb-core.workspace = true

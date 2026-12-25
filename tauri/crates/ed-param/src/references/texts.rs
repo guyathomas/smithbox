@@ -154,6 +154,15 @@ impl<'a> RowTexts<'a> {
         Self { fmgs: sources(project, false, &[(&is_base, true), (&is_dlc, dlc_wins)]) }
     }
 
+    /// Those with the names of the rows, whether or not the list shows them.
+    pub fn of_param(project: &'a Project, param: &str) -> Self {
+        let annotation = project.parts.get::<ParamAssets>().ok().and_then(|all| all.row_fmg_annotations.get(param));
+        let Some(names) = annotation else { return Self { fmgs: Vec::new() } };
+        let is_base = |fmg: &FmgDoc| is(fmg, &names.fmg_base);
+        let is_dlc = |fmg: &FmgDoc| is(fmg, &names.fmg_dlc1) || is(fmg, &names.fmg_dlc2);
+        Self { fmgs: sources(project, false, &[(&is_base, true), (&is_dlc, true)]) }
+    }
+
     /// Those that a search for rows looks in (`GetFmgEntriesByAssociatedParam`). C# looks for some of them by a name that no
     /// FMG has ("Ashes of War"); those of [`shown`](Self::shown) are always here.
     pub fn searched(project: &'a Project, param: &str) -> Self {
@@ -186,6 +195,15 @@ impl<'a> RowTexts<'a> {
             }
         }
         found
+    }
+
+    /// All texts for the ID of a row: those of the base game, then those of the DLCs.
+    pub fn all(&self, row: i32) -> impl Iterator<Item = &'a str> + '_ {
+        let of_source = move |source: &Source<'a>| {
+            let index = source.found.fmg.with_id(row).last()?;
+            FoundText { index, ..source.found }.text()
+        };
+        self.fmgs.iter().filter_map(of_source)
     }
 
     /// The text for the ID of a row, empty when there is an entry without one.

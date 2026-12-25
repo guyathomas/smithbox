@@ -38,7 +38,7 @@ Nothing is half written and there is no unfinished branch. These parts are missi
    field; `ui_fields/FieldList.svelte` would have to reveal it.
 5. **"Name Manipulation > Set Target Field"** in the menu of a field (`ui_fields/menus.ts`). The field is chosen on the page instead.
 6. **A menu that builds the selectors** of the Modified Filter's rules. It belongs to `param-ui-mass-edit`; until then they are typed.
-7. "Generate" on the Row Names page is the package `param-row-name-generator`.
+7. "Generate" on the Row Names page: done, see [its page](../packages/param-row-name-generator.md).
 
 Small things seen and left: the tabs of a narrow Tools panel are cut off without a hint (`lib/kit`); a param selector in a rule that no param
 matches shows 0 rows without a hint; a search can be cancelled between two params, not within one.

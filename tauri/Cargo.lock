@@ -1648,6 +1648,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-tools"
+version = "3.0.0"
+dependencies = [
+ "base64 0.22.1",
+ "ed-havok",
+ "ed-param",
+ "ed-tae",
+ "ed-text",
+ "flate2",
+ "indexmap",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2315,6 +2341,7 @@ dependencies = [
  "ed-tae",
  "ed-text",
  "ed-texture",
+ "ed-tools",
  "sb-contract",
  "sb-core",
  "sb-edit",

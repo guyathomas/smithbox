@@ -17,6 +17,7 @@ import type {
   NamesPanel,
   TransferReport,
 } from '../../../bindings/ed-param/data_transfer'
+import type { GeneratedNames, RowNameOptions } from '../../../bindings/ed-tools/row_names'
 
 /**
  * The most bytes of CSV in a text area. With as much a letter takes a thirtieth of a second to appear and with twice as
@@ -145,6 +146,24 @@ class NamesDraft {
   alias = $state('')
   prefix = $state(' ')
   append = $state(true)
+
+  /** What names are generated from, also by the menus. */
+  generated = $state<RowNameOptions>({
+    paramRules: true,
+    rowText: true,
+    animations: true,
+    incoming: true,
+    textRefs: true,
+    paramRefs: true,
+    aliases: true,
+    onlyUnnamed: true,
+    chain: true,
+    preferIncoming: true,
+    sourceLabel: false,
+    animationId: false,
+    itemLotMap: false,
+  })
+  readonly generate = new Job<GeneratedNames>()
 }
 
 /** The field whose aliases are used: the one that was chosen, else the first that the param has. */
