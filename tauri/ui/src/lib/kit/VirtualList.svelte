@@ -45,8 +45,9 @@
     onactivate?: (row: ListRow) => void
     /** Open or close a branch or a heading. The list shows it when Rust says so. */
     ontoggle?: (row: ListRow, open: boolean) => void
-    /** The menu of a row, or of the empty space. The row is selected first, unless it is already. */
-    menu?: (row: ListRow | undefined) => MenuItem[]
+    /** The menu of a row, or of the empty space. The row is selected first, unless it is already. A promise is for one that
+        is about more than the row; it opens once that is there, unless the user went on meanwhile. */
+    menu?: (row: ListRow | undefined) => MenuItem[] | Promise<MenuItem[]>
     /** False where selecting a row does more, such as loading it: its menu leaves the selection as it is. */
     menuSelects?: boolean
     /** Makes rows draggable. */
@@ -475,7 +476,13 @@
     if (menuSelects && at?.row && !at.row.selected && !at.row.heading) {
       choose(at.row, at.index, 'select')
     }
-    items = menu(at?.row)
+    let made = menu(at?.row)
+    if (!Array.isArray(made)) {
+      const mine = round
+      made = await made
+      if (mine !== round) return
+    }
+    items = made
     menuOpen = items.length > 0
   }
 

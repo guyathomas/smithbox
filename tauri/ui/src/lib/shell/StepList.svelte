@@ -14,9 +14,11 @@
     tip: (count: number, isUndone: boolean) => string
     /** In a box that scrolls and keeps the latest step in sight, with numbers. */
     boxed?: boolean
+    /** Leaves the other steps out. Those that are shown keep their numbers. */
+    only?: ((step: StepInfo) => boolean) | undefined
   }
 
-  let { steps, history, tip, boxed = false }: Props = $props()
+  let { steps, history, tip, boxed = false, only = () => true }: Props = $props()
 
   const api = useProject()
   const done = $derived([...steps.undo].reverse())
@@ -45,8 +47,8 @@
 {/snippet}
 
 <div bind:this={box} class={{ boxed }}>
-  {#each done as one, at (one.id)}{@render step(one, at)}{/each}
-  {#each steps.redo as one, at (one.id)}{@render step(one, done.length + at)}{/each}
+  {#each done as one, at (one.id)}{#if only(one)}{@render step(one, at)}{/if}{/each}
+  {#each steps.redo as one, at (one.id)}{#if only(one)}{@render step(one, done.length + at)}{/if}{/each}
 </div>
 
 <style>

@@ -97,6 +97,9 @@ pub trait Edit {
     /// The documents that steps still need.
     fn docs_in_history(&self) -> BTreeSet<DocId>;
 
+    /// The documents that each step of a history touched, those that were undone too. Empty for a step that didn't say.
+    fn docs_of_steps(&self, history: HistoryId) -> Vec<(StepId, Vec<DocId>)>;
+
     fn documents(&self) -> &Documents;
 
     /// Call it when the document is in the project's data, in the same edit. `Conflict` when it is open already.
@@ -762,6 +765,12 @@ impl Edit for Project {
     fn docs_in_history(&self) -> BTreeSet<DocId> {
         let Ok(state) = self.parts.get::<Histories>() else { return BTreeSet::new() };
         state.histories.values().flat_map(History::all).flat_map(|step| step.docs.iter().copied()).collect()
+    }
+
+    fn docs_of_steps(&self, history: HistoryId) -> Vec<(StepId, Vec<DocId>)> {
+        let steps = self.parts.get::<Histories>().ok().and_then(|h| h.histories.get(&history));
+        let steps = steps.into_iter().flat_map(History::all);
+        steps.map(|step| (step.id, step.docs.iter().copied().collect())).collect()
     }
 
     fn documents(&self) -> &Documents {

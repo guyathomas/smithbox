@@ -42,7 +42,7 @@ export function editorProject({ name, editor, panels = editor, files, game, enab
   test.beforeAll(() => {
     folder = mkdtempSync(join(tmpdir(), `${name}-`))
     cpSync(join(import.meta.dirname, files), folder, { recursive: true })
-    for (const path of ['data/Projects', 'project']) mkdirSync(join(folder, path), { recursive: true })
+    for (const path of ['data/Projects', 'game', 'project']) mkdirSync(join(folder, path), { recursive: true })
     const project = {
       ProjectGUID: guid,
       ProjectName: 'Weather',

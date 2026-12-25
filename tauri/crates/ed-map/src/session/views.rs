@@ -5,6 +5,7 @@ use sb_contract::list::SelectMode;
 use sb_contract::{AppError, Event, HistoryId, Part, Project, Result};
 
 use super::EDITOR;
+use crate::page::Page;
 
 /// The history of a view. A map is open in one view, so its steps are all there.
 pub const fn history(view: u32) -> HistoryId {
@@ -35,6 +36,7 @@ pub struct MapView {
     objects: Vec<u32>,
     selected: HashSet<u32>,
     changed: Changed,
+    pub(crate) page: Page,
 }
 
 /// What the page wasn't told yet.
@@ -55,6 +57,8 @@ impl MapView {
             self.map = name.map(str::to_owned);
             self.changed.map = true;
         }
+        // The user can have selected another one, which isn't open, in the list
+        self.changed.map |= self.page.follow(name);
     }
 
     /// The selected objects, in the order they were selected.
@@ -80,6 +84,11 @@ impl MapView {
                 self.add(&on);
             }
         }
+        self.changed.selection = true;
+    }
+
+    /// Something is selected in a list of the page.
+    pub(crate) fn note_selection(&mut self) {
         self.changed.selection = true;
     }
 
@@ -185,7 +194,7 @@ fn closed() -> AppError {
 }
 
 /// Tells the page that something of a view is another now.
-pub(super) fn emit(project: &Project, view: u32, change: ViewChange) {
+pub(crate) fn emit(project: &Project, view: u32, change: ViewChange) {
     let (editor, project_id) = (EDITOR.to_owned(), project.id);
     project.emit(Event::ViewChanged(ViewChanged { project: project_id, editor, view, change }));
 }
