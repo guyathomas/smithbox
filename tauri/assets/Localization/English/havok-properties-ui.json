@@ -1,0 +1,14 @@
+{
+  "Entries": [
+    { "Key": "HAVOK_Properties_Community_Name", "Text": "Community Name" },
+    { "Key": "HAVOK_Properties_Community_Name_TT", "Text": "The name that the community gave this object. It is saved in the project at once, and undo doesn't take it back." },
+    { "Key": "HAVOK_Properties_Free_ID", "Text": "Set to Free ID" },
+    { "Key": "HAVOK_Properties_Free_ID_TT", "Text": "Set the value to {0}, the next ID that no clip of this file has." },
+    { "Key": "HAVOK_Properties_Free_ID_None", "Text": "Every ID is in use." },
+    { "Key": "HAVOK_Properties_Binding_TT", "Text": "A variable binding sets this field while the behavior runs.\n\nMember path: {0}\nIndex: {1}\nBit index: {2}" },
+    { "Key": "HAVOK_Properties_Search_Hint_TT", "Text": "Search for the names of fields, or for values with val: in front, such as val:Idle." },
+    { "Key": "HAVOK_Properties_Step_Set", "Text": "Change {0}" },
+    { "Key": "HAVOK_Properties_Step_Add", "Text": "Add an entry to {0}" },
+    { "Key": "HAVOK_Properties_Step_Remove", "Text": "Remove an entry from {0}" }
+  ]
+}

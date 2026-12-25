@@ -71,6 +71,10 @@ pub trait Editor: Send + Sync {
     /// Selects these objects, which an undo or an edit changed.
     fn reveal(&self, project: &mut Project, view: u32, objects: &[u32]) {}
 
+    /// A step of a view was undone or done again, which changed these documents. For an editor whose view can show another file
+    /// by then: it shows one of them, so that nothing changes out of sight. It is called before anyone hears of the step.
+    fn show_step(&self, project: &mut Project, view: u32, docs: &[DocId]) {}
+
     /// Follows a link. `command` is what comes after the editor's id: `["select", "new", "NpcParam", "100"]`.
     fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
         Err(AppError::unsupported(format!("{} has no \"{}\"", self.id(), command.join("/"))))

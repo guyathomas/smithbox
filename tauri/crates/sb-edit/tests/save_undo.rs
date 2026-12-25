@@ -283,6 +283,24 @@ fn undo_and_redo_move_the_selection() {
 }
 
 #[test]
+fn an_undone_step_is_shown_in_its_view() {
+    let world = World::new();
+    let (a, b) = (world.open("a", &[1]), world.open("b", &[1]));
+    world.edit(|project| {
+        project.execute(MAIN, set("one", &[a], 2))?;
+        project.execute(OTHER, set("other", &[b], 2))?;
+        assert!(data(project).shown.is_empty(), "the view of an edit shows it already");
+        project.undo(OTHER)?;
+        project.undo(MAIN)?;
+        project.redo(MAIN)?;
+        assert_eq!(data(project).shown, [(1, vec![b]), (0, vec![a]), (0, vec![a])]);
+        assert!(project.undo(MAIN)?.is_some() && project.undo(MAIN)?.is_none());
+        assert_eq!(data(project).shown.len(), 4, "nothing was undone the last time");
+        Ok(())
+    });
+}
+
+#[test]
 #[should_panic(expected = "after the first undo")]
 fn assert_undo_finds_an_undo_that_does_nothing() {
     struct NoUndo(Box<dyn Action>);

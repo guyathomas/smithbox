@@ -42,7 +42,7 @@ pub fn open_binder(cx: &TaskContext, view: Option<HistoryId>, category: Category
                 let file = shown.and_then(|shown| shown.file).filter(|file| bank.file(*file).is_ok());
                 bank.show(view, Some(Shown { category, binder: path.clone(), file }));
             }
-            bank.close_unneeded(project, category.editor(), path)?;
+            bank.close_unneeded(project, category.editor(), Some(path))?;
             Ok(changed)
         })?;
         match changed {
@@ -314,10 +314,10 @@ impl HavokBank {
     }
 
     /// Closes the other binders of an editor that nothing needs.
-    fn close_unneeded(&mut self, project: &mut Project, editor: &str, except: &VfsPath) -> Result<()> {
+    fn close_unneeded(&mut self, project: &mut Project, editor: &str, except: Option<&VfsPath>) -> Result<()> {
         let needed = self.needed(project);
         let is_unneeded = |binder: &&HavokBinder| {
-            binder.path != *except
+            Some(&binder.path) != except
                 && binder.is_in(editor)
                 && !needed.contains(&binder.id)
                 && !binder.open.values().any(|doc| needed.contains(doc))
@@ -335,6 +335,14 @@ impl HavokBank {
             binder.close_file(project, uid)?;
         }
         project.close_doc(binder.id).map(drop)
+    }
+
+    /// Notes that a view shows nothing any more, and closes what was open only for it.
+    pub(crate) fn hide(project: &mut Project, view: HistoryId) -> Result<()> {
+        Self::outside(project, |project, bank| {
+            bank.show(view, None);
+            bank.close_unneeded(project, view.editor, None)
+        })
     }
 
     /// Closes the binders that only this editor opened with all that is unsaved in them. Undo steps that touched them are dropped.

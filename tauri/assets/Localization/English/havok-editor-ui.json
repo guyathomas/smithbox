@@ -1,0 +1,26 @@
+{
+  "Entries": [
+    { "Key": "HAVOK_UI_Options", "Text": "Options of {0}" },
+    { "Key": "HAVOK_UI_Search", "Text": "Search in {0}" },
+    { "Key": "HAVOK_UI_No_Match", "Text": "Nothing matches the search." },
+    { "Key": "HAVOK_UI_No_Category", "Text": "Choose a category to see its binders." },
+    { "Key": "HAVOK_UI_No_Binders", "Text": "The game has no binders of this category." },
+    { "Key": "HAVOK_UI_No_Files", "Text": "The binder has no Havok files." },
+    { "Key": "HAVOK_UI_No_File_Selected", "Text": "No file is selected." },
+    { "Key": "HAVOK_UI_Nothing_Copied", "Text": "No files were copied." },
+    { "Key": "HAVOK_UI_Loose", "Text": "This is a file of its own, not a binder. Its files can't be added, renamed or deleted." },
+    { "Key": "HAVOK_UI_Compressed", "Text": "The selected files are compressed already." },
+    { "Key": "HAVOK_UI_Not_Compressed", "Text": "The selected files aren't compressed." },
+    { "Key": "HAVOK_UI_Copy_TT", "Text": "Copy the selected files, to paste them into this or another binder. Both Havok editors can paste them." },
+    { "Key": "HAVOK_UI_Paste_TT", "Text": "Add the copied files to the binder. Undo takes them out again; the binder is written when you save." },
+    { "Key": "HAVOK_UI_Delete_TT", "Text": "Delete the selected files from the binder. Undo brings them back; the binder is written when you save." },
+    { "Key": "HAVOK_UI_Rename_TT", "Text": "Give this file another name in its binder. Undo can take it back; the binder is written when you save." },
+    { "Key": "HAVOK_UI_Insert_TT", "Text": "Add HKX files of your computer to the binder. Undo takes them out again; the binder is written when you save." },
+    { "Key": "HAVOK_UI_Export_TT", "Text": "Write the selected files into a folder, as they are now. Changes that aren't saved are in them." },
+    { "Key": "HAVOK_UI_New_Name", "Text": "New name" },
+    { "Key": "HAVOK_UI_Copy_Path", "Text": "Copy Path" },
+    { "Key": "HAVOK_UI_Copy_Class", "Text": "Copy Class Name" },
+    { "Key": "HAVOK_UI_Reading", "Text": "Reading {0}..." },
+    { "Key": "HAVOK_UI_Working", "Text": "Working on the files..." }
+  ]
+}

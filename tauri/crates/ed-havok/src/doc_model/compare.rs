@@ -54,11 +54,7 @@ impl Comparison {
             return self.changed_if(self.modified[place.object.0 as usize]);
         }
         let Some(ours) = place.find(document) else { return VanillaStatus::None };
-        let theirs = match std::ptr::eq(document.objects[place.object].ty().data(), vanilla.objects[pair].ty().data()) {
-            true => Some(Place { object: pair, steps: place.steps.clone() }),
-            // The classes of two games of one SDK
-            false => place.path(document).and_then(|path| Place::parse(&**vanilla, pair, &path)),
-        };
+        let theirs = self.their_place(document, place, vanilla, pair);
         match theirs.as_ref().and_then(|theirs| theirs.find(&**vanilla)) {
             Some(theirs) => self.changed_if(self.found_differ(ours, theirs)),
             None if matches!(place.steps().last(), Some(Step::Item(_))) => VanillaStatus::Added,
@@ -66,6 +62,29 @@ impl Comparison {
             None if place.steps().iter().any(|step| matches!(step, Step::Item(_))) => VanillaStatus::Added,
             None => VanillaStatus::Modified,
         }
+    }
+
+    /// Where the pair of a place of the document is, if it has as many elements in its lists.
+    fn their_place(
+        &self,
+        ours: &HavokDocument,
+        place: &Place,
+        theirs: &HavokDocument,
+        pair: ObjectId,
+    ) -> Option<Place> {
+        match std::ptr::eq(ours.objects[place.object].ty().data(), theirs.objects[pair].ty().data()) {
+            true => Some(Place { object: pair, steps: place.steps.clone() }),
+            // The classes of two games of one SDK
+            false => place.path(ours).and_then(|path| Place::parse(theirs, pair, &path)),
+        }
+    }
+
+    /// What the game's file has at a place of the document that this was made for. Pointers in it lead to objects of the game's
+    /// file.
+    pub fn original(&self, document: &HavokDocument, place: &Place) -> Option<Value> {
+        let vanilla = self.vanilla.as_deref()?;
+        let pair = self.pair(place.object).filter(|_| !place.steps().is_empty())?;
+        self.their_place(document, place, vanilla, pair)?.value(vanilla)
     }
 
     fn changed_if(&self, is_changed: bool) -> VanillaStatus {
