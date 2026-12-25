@@ -124,6 +124,23 @@ test('a copy of a script', async () => {
   expect(sent('lua/new/apply')).toEqual([{ of, id: '430500', name: 'NewGoal' }])
 })
 
+test('an ID typed before the suggested one comes stays', async () => {
+  let answer = (_: number) => {}
+  const { page } = await setup(FileList, {
+    'lua/new/prepare': () => null,
+    'lua/new/id': () => new Promise<number>((resolve) => (answer = resolve)),
+    'lua/new/plan': ({ id }) => ({ refusal: null, adds: [`${id}_battle.lua`], withoutGoal: false }),
+  })
+  await page.getByRole('treeitem', { name: /430000_battle/ }).click({ button: 'right' })
+  await item('LUA_Struct_Duplicate').click()
+  const box = screen.getByRole('dialog')
+  await box.getByRole('textbox').fill('430500')
+  await expect.element(box.getByText('430500_battle.lua')).toBeVisible()
+  answer(430001)
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  await expect.element(box.getByText('430500_battle.lua')).toBeVisible()
+})
+
 test('a new script in a map has the kind that is chosen', async () => {
   const { page, sent } = await setup(FileList, {
     'lua/view': () => ({

@@ -26,9 +26,11 @@
   const isCopy = $derived(of.copyOf !== null)
   const asked = $derived({ of: { ...of, kind }, id, name })
 
+  /** Unless another one is typed before the answer comes. */
   async function suggest() {
+    const before = id
     const suggested = await api.call('lua/new/id', { ...of, kind })
-    id = String(suggested)
+    if (id === before) id = String(suggested)
   }
   onMount(() => {
     void reading
