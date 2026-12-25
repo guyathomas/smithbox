@@ -731,6 +731,23 @@ fn the_map_of_a_tile() {
 }
 
 #[test]
+fn the_icon_of_an_item() {
+    let world = elden_ring();
+    world.show("EquipParamWeapon", &[0]);
+    world.live("iconId", "7");
+    let icon = |scale: &str| {
+        let of = r#"{"group":"Item","prefixes":["MENU_ItemIcon_"],"id":7}"#;
+        format!(r#"texture/icon {{"of":{of},"scale":{scale}}}"#)
+    };
+    let reload = "[Reload Icon Sheets] texture/icon/reload null";
+    assert_eq!(world.lines("iconId"), ["[Icon]", &icon("1.0"), reload]);
+    world.settings(|settings| settings.ParamEditor_Field_List_Icon_Preview_Scale = 0.5);
+    assert_eq!(world.lines("iconId")[1], icon("0.5"));
+    world.settings(|settings| settings.ParamEditor_Field_List_Display_Icon_Preview = false);
+    assert!(world.lines("iconId").is_empty());
+}
+
+#[test]
 fn how_often_each_value_is_there() {
     let world = elden_ring();
     let count = |world: &World, field: &str| {

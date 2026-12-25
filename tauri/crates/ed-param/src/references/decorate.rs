@@ -10,7 +10,7 @@ use sb_settings::{Localization, ParamEditorSettings, Settings};
 use serde_json::json;
 
 use super::resolve::{as_id, holds, FoundRow, Rows};
-use super::{color, field_offset, files, search, texts};
+use super::{color, field_offset, files, icons, search, texts};
 use crate::assets::{Alias, FieldMeta, ParamMeta};
 use crate::bank::ParamBanks;
 use crate::edit_core::ParamField;
@@ -71,6 +71,7 @@ impl Field<'_> {
         line.decorations.extend(texts::decorations(self));
         self.aliases(line);
         self.tile(line);
+        line.decorations.extend(icons::decorations(self));
         line.decorations.extend(field_offset::decorations(self));
         line.decorations.extend(color::picker(self));
         if self.settings.ParamEditor_Field_Context_Display_Reference_Search {

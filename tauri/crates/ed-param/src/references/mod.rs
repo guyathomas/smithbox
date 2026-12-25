@@ -11,6 +11,7 @@ mod distribution;
 mod field_offset;
 mod files;
 mod graph;
+mod icons;
 mod names;
 mod resolve;
 mod resolver;
@@ -26,6 +27,7 @@ use sb_core::reference_helpers::{ProjectEnums, Resolver};
 
 pub use decorate::References;
 pub use graph::{calc_correct, export as export_graph, soul_cost, Curve, ParamGraph};
+pub use icons::{icon_prefixes, icon_prefixes_of};
 pub use names::{give_names, take_names, NameSource};
 pub use resolve::{as_id, holds, FoundRow, Rows};
 pub use texts::RowTexts;

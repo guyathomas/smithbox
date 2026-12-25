@@ -11,41 +11,27 @@ use sb_assets::Tpf;
 use sb_contract::{AppError, Bytes, Part, Project, Result, TaskContext};
 use sb_project::project_model::{FileEntry, FileKind, ProjectModel};
 use sb_project::vfs::VfsPath;
-use sb_texture::{get_info, part_to_rgba8};
+use sb_texture::{get_info, part_to_rgba8, Image};
 use serde::Serialize;
 use ts_rs::TS;
 
 use super::config::MovieConfiguration;
-use crate::bank::{Reader, TextureBank};
+use crate::bank::TextureBank;
+use crate::icons::files::{SheetFiles, SheetReader};
 use crate::layouts::bank::{tpf_of, LayoutBank};
 use crate::layouts::layout::{cells_of, rect_of, sheet_of};
 use crate::pictures::viewer::{failed, with_head, LARGEST_PART};
 use crate::pictures::Pictures;
 use crate::transfer::CellRect;
 
-/// How many bytes of TPFs that aren't open in the editor stay in memory.
-const KEPT: usize = 512 << 20;
-
 /// What was found out about the images, until something changes.
 #[derive(Debug, Default)]
 pub struct MovieImages {
-    /// How often it was forgotten.
-    reloads: u32,
     /// With the version of the layouts it was made from.
     cells: Mutex<Option<(u32, Arc<Cells>)>>,
-    files: Arc<Mutex<Files>>,
 }
 
 impl Part for MovieImages {}
-
-/// The files that aren't open in the editor, as they were when they were read first.
-#[derive(Debug, Default)]
-struct Files {
-    /// The one used last is at the end.
-    tpfs: Vec<(VfsPath, Arc<Tpf>)>,
-    /// The textures of each that was read, also when that isn't kept. A file that can't be read has none.
-    textures: HashMap<VfsPath, Arc<Vec<String>>>,
-}
 
 /// By the stems of their names.
 type Cells = HashMap<String, CellOf>;
@@ -102,14 +88,9 @@ struct Found {
 }
 
 impl MovieImages {
-    /// Reads everything again when it is needed next.
-    pub fn forget(&mut self) {
-        *self = Self { reloads: self.reloads + 1, ..Self::default() };
-    }
-
     /// Another one means that images can be others.
     pub fn version(project: &Project) -> Result<String> {
-        let reloads = project.parts.get::<Self>()?.reloads;
+        let reloads = project.parts.get::<SheetFiles>()?.reloads();
         let layouts = project.parts.get::<LayoutBank>().map_or(0, LayoutBank::version);
         let textures = project.parts.get::<TextureBank>()?.version();
         let config = project.parts.get::<MovieConfiguration>()?.version();
@@ -180,13 +161,10 @@ fn candidates(project: &Project) -> Result<Vec<FileEntry>> {
 
 /// Finds images, with everything read from the editor up front.
 pub struct Finder {
-    reader: Reader,
+    files: SheetReader,
     config: MovieConfiguration,
     cells: Arc<Cells>,
     candidates: Vec<FileEntry>,
-    /// Of the containers that are open.
-    open: HashMap<VfsPath, Arc<Tpf>>,
-    files: Arc<Mutex<Files>>,
     /// The textures of the candidates by name, once they are needed.
     direct: Option<HashMap<String, (VfsPath, String)>>,
 }
@@ -195,18 +173,11 @@ impl Finder {
     pub fn new(cx: &TaskContext) -> Result<Self> {
         cx.read(|project| {
             let images = project.parts.get::<MovieImages>()?;
-            let open = project.parts.get::<TextureBank>()?.containers().iter();
-            let open = open.filter(|container| container.entry.path.key().starts_with("/menu"));
-            let first = |container: &crate::bank::Container| {
-                Some((container.entry.path.clone(), container.tpfs().next()?.1.tpf.clone()))
-            };
             Ok(Self {
-                reader: Reader::new(project)?,
+                files: SheetReader::new(project, "TEXVIEW_Movie_Log_Tpf_Failed")?,
                 config: project.parts.get::<MovieConfiguration>()?.clone(),
                 cells: images.cells(project)?,
                 candidates: candidates(project)?,
-                open: open.filter_map(first).collect(),
-                files: images.files.clone(),
                 direct: None,
             })
         })
@@ -218,7 +189,7 @@ impl Finder {
         if let Some(substitute) = substitute {
             if let Some(mut found) = self.find_exact(cx, &substitute)? {
                 let arguments: [&dyn sb_settings::localization::Argument; 2] = [&substitute, &found.source];
-                found.source = self.reader.words.format("TEXVIEW_ScaleformConfig_Substitute_Source", &arguments);
+                found.source = self.files.reader.words.format("TEXVIEW_ScaleformConfig_Substitute_Source", &arguments);
                 found.is_substitute = true;
                 return Ok(Some(found));
             }
@@ -233,7 +204,7 @@ impl Finder {
         }
         let stem = stem(name);
         if let Some(cell) = self.cells.get(&stem).cloned() {
-            if let Some(tpf) = self.tpf(&cell.tpf) {
+            if let Some(tpf) = self.files.tpf(&cell.tpf) {
                 let CellOf { sheet, rect, name, layout, .. } = &cell;
                 let source = format!("{name} in {sheet} ({layout}, {})", cell.tpf.as_str());
                 if let Some(found) = in_sheet(tpf, sheet, Some(*rect), source) {
@@ -243,14 +214,14 @@ impl Finder {
         }
         let Some((path, texture)) = self.direct(cx)?.get(&stem).cloned() else { return Ok(None) };
         let source = format!("{texture} ({})", path.as_str());
-        Ok(self.tpf(&path).and_then(|tpf| in_sheet(tpf, &texture, None, source)))
+        Ok(self.files.tpf(&path).and_then(|tpf| in_sheet(tpf, &texture, None, source)))
     }
 
     fn direct(&mut self, cx: &TaskContext) -> Result<&HashMap<String, (VfsPath, String)>> {
         if self.direct.is_none() {
             let textures = self.candidates.par_iter().map(|entry| {
                 cx.check()?;
-                Ok((&entry.path, self.textures(&entry.path)))
+                Ok((&entry.path, self.files.textures(&entry.path)))
             });
             let mut direct = HashMap::new();
             for (path, textures) in textures.collect::<Result<Vec<_>>>()? {
@@ -261,62 +232,6 @@ impl Finder {
             self.direct = Some(direct);
         }
         Ok(self.direct.get_or_insert_default())
-    }
-
-    /// The textures of a TPF.
-    fn textures(&self, path: &VfsPath) -> Arc<Vec<String>> {
-        if let Some(tpf) = self.open.get(path) {
-            return Arc::new(names(tpf));
-        }
-        if let Some(textures) = self.files.lock().textures.get(path) {
-            return textures.clone();
-        }
-        self.tpf(path);
-        self.files.lock().textures.get(path).cloned().unwrap_or_default()
-    }
-
-    /// A TPF as the editor has it, or else as the file is. `None` for one that can't be read, which is in the log.
-    fn tpf(&self, path: &VfsPath) -> Option<Arc<Tpf>> {
-        if let Some(tpf) = self.open.get(path) {
-            return Some(tpf.clone());
-        }
-        let find = |files: &mut Files| {
-            let found = files.tpfs.remove(files.tpfs.iter().position(|(other, _)| other == path)?);
-            files.tpfs.push(found.clone());
-            Some(found.1)
-        };
-        {
-            let mut files = self.files.lock();
-            if let Some(tpf) = find(&mut files) {
-                return Some(tpf);
-            }
-            if files.textures.get(path).is_some_and(|textures| textures.is_empty()) {
-                return None;
-            }
-        }
-        let read = || self.reader.tpf(path.file_name(), &self.reader.data(self.reader.files.fs(), path)?);
-        let tpf = read().map(Arc::new);
-        let mut files = self.files.lock();
-        if let Some(tpf) = find(&mut files) {
-            return Some(tpf);
-        }
-        let tpf = match tpf {
-            Ok(tpf) => tpf,
-            Err(error) => {
-                let message = self.reader.words.format("TEXVIEW_Movie_Log_Tpf_Failed", &[&path.as_str()]);
-                tracing::error!("{message} {error}");
-                files.textures.insert(path.clone(), Arc::default());
-                return None;
-            }
-        };
-        files.textures.insert(path.clone(), Arc::new(names(&tpf)));
-        files.tpfs.push((path.clone(), tpf.clone()));
-        let size = |tpf: &Tpf| tpf.textures.iter().map(|texture| texture.bytes.len()).sum::<usize>();
-        let mut kept: usize = files.tpfs.iter().map(|(_, tpf)| size(tpf)).sum();
-        while kept > KEPT && files.tpfs.len() > 1 {
-            kept -= size(&files.tpfs.remove(0).1);
-        }
-        Some(tpf)
     }
 
     /// For each name what is shown for it, or `None` for one that isn't found.
@@ -349,36 +264,43 @@ impl Finder {
     /// The image for a name: its width and height as little-endian numbers of 32 bits, and then its pixels, four bytes each. One
     /// with more than 4096 pixels on a side is smaller.
     pub fn pixels(&mut self, cx: &TaskContext, name: &str) -> Result<Bytes> {
-        let missing = || AppError::not_found(self.reader.words.get("TEXVIEW_Movie_Image_Missing_TT").to_string());
+        let missing = || AppError::not_found(self.files.reader.words.get("TEXVIEW_Movie_Image_Missing_TT").to_string());
         let missing = missing();
         let Some(found) = self.find(cx, name)? else { return Err(missing) };
         let pictures = cx.read(|project| Ok(project.parts.get::<Pictures>()?.share()))?;
-        let texture = pictures.decoded(cx, &found.tpf, &found.tpf.textures[found.index])?;
-        let CellRect { x, y, width, height } = found.rect;
-        let largest = width.max(height).max(0) as usize;
-        // The mip levels of the first image come first
-        let fits = |level: &usize| largest >> level <= LARGEST_PART;
-        let level = (0..texture.metadata.mip_levels).find(fits).unwrap_or(texture.metadata.mip_levels.max(1) - 1);
-        let image = texture.images.get(level).ok_or_else(|| missing.clone())?;
-        let range = |start: i32, length: i32, end: usize| {
-            let at = |place: i64| (place.max(0) as usize >> level).min(end);
-            let first = at(start.into());
-            let last = at(i64::from(start) + i64::from(length)).max(first);
-            first..last.min(first + LARGEST_PART)
-        };
-        let columns = range(x, width, image.width());
-        let rows = range(y, height, image.height());
-        if columns.is_empty() || rows.is_empty() {
-            return Err(missing);
-        }
-        cx.check()?;
-        let part = part_to_rgba8(image, columns, rows).map_err(failed)?;
+        let part = cut(cx, &pictures, &found.tpf, found.index, found.rect)?.ok_or(missing)?;
         Ok(with_head(&[part.width(), part.height()], part.pixels()))
     }
 }
 
-fn names(tpf: &Tpf) -> Vec<String> {
-    tpf.textures.iter().map(|texture| texture.name.clone()).collect()
+/// The pixels of a cell. `None` for one that isn't on the sheet.
+pub(crate) fn cut(
+    cx: &TaskContext,
+    pictures: &Pictures,
+    tpf: &Tpf,
+    index: usize,
+    rect: CellRect,
+) -> Result<Option<Image>> {
+    let texture = pictures.decoded(cx, tpf, &tpf.textures[index])?;
+    let CellRect { x, y, width, height } = rect;
+    let largest = width.max(height).max(0) as usize;
+    // The mip levels of the first image come first
+    let fits = |level: &usize| largest >> level <= LARGEST_PART;
+    let level = (0..texture.metadata.mip_levels).find(fits).unwrap_or(texture.metadata.mip_levels.max(1) - 1);
+    let Some(image) = texture.images.get(level) else { return Ok(None) };
+    let range = |start: i32, length: i32, end: usize| {
+        let at = |place: i64| (place.max(0) as usize >> level).min(end);
+        let first = at(start.into());
+        let last = at(i64::from(start) + i64::from(length)).max(first);
+        first..last.min(first + LARGEST_PART)
+    };
+    let columns = range(x, width, image.width());
+    let rows = range(y, height, image.height());
+    if columns.is_empty() || rows.is_empty() {
+        return Ok(None);
+    }
+    cx.check()?;
+    part_to_rgba8(image, columns, rows).map(Some).map_err(failed)
 }
 
 /// A part of a texture, or all of it. `None` when there is no such texture.

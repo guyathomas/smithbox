@@ -16,7 +16,7 @@ pub mod edit;
 pub mod geometry;
 pub mod icons;
 pub mod layout;
-mod loading;
+pub(crate) mod loading;
 mod saving;
 pub mod twin;
 

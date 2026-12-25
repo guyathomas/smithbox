@@ -54,16 +54,12 @@ impl LayoutContainer {
 
     /// Whether it describes the TPF: a binder is for the one with its name in its folder.
     pub fn is_for(&self, tpf: &FileEntry) -> bool {
-        self.entry.as_ref().is_some_and(|entry| {
-            &*tpf.extension == "tpf" && entry.path.parent() == tpf.path.parent() && same(&entry.name, &tpf.name)
-        })
+        self.entry.as_ref().is_some_and(|entry| is_beside(entry, tpf))
     }
 
-    /// Whether its sheets are the small copies of others (`IconIndex.IsLow`).
+    /// Whether its sheets are the small copies of others.
     pub fn is_low(&self) -> bool {
-        self.entry.as_ref().is_some_and(|entry| {
-            entry.path.parent().key().ends_with("/low") || entry.name.to_lowercase().ends_with("_l")
-        })
+        self.entry.as_ref().is_some_and(is_low)
     }
 
     /// A new layout has another one to look like.
@@ -72,7 +68,17 @@ impl LayoutContainer {
     }
 }
 
-pub(super) fn same(a: &str, b: &str) -> bool {
+/// Whether a file has the small copies of the sheets of another one (`IconIndex.IsLow`).
+pub fn is_low(entry: &FileEntry) -> bool {
+    entry.path.parent().key().ends_with("/low") || entry.name.to_lowercase().ends_with("_l")
+}
+
+/// Whether a binder with layouts is for the TPF.
+pub fn is_beside(binder: &FileEntry, tpf: &FileEntry) -> bool {
+    &*tpf.extension == "tpf" && binder.path.parent() == tpf.path.parent() && same(&binder.name, &tpf.name)
+}
+
+pub(crate) fn same(a: &str, b: &str) -> bool {
     a.to_lowercase() == b.to_lowercase()
 }
 

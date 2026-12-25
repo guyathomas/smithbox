@@ -18,7 +18,7 @@
 ## For other packages
 
 - **renderer-icons:** `LayoutBank::icons(group, prefix)` gives the cells by number; the first one with a number is the one that counts. The
-  grids that the C# makes for DS3 and BB sheets without a layout are not here yet.
+  grids for DS3 and BB sheets without a layout are in `icons/grids.rs`.
 - **visual-texture-gfx-ui:** the tool that injects an item icon takes `cells::plan` and `NewCells`.
 
 ## Different on purpose

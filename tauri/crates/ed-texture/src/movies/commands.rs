@@ -17,6 +17,7 @@ use super::images::{Finder, ImageInfo, MovieImages};
 use super::injector::{add_icon, scan, state, AddItemIcon};
 use crate::bank::VanillaTextures;
 use crate::edit::{history, OfView, TextureViews};
+use crate::icons::files::SheetFiles;
 use crate::lists::{args, flag, one, view, FileIds};
 
 pub fn register(r: &mut Registry) {
@@ -32,7 +33,7 @@ pub fn register(r: &mut Registry) {
     // It can be another one after each change of a document and each `view-changed`
     r.query("texture/movie/images/version", |project, (): ()| MovieImages::version(project));
     r.edit("texture/movie/images/reload", |project, (): ()| {
-        project.parts.get_mut::<MovieImages>()?.forget();
+        project.parts.get_mut::<SheetFiles>()?.forget();
         TextureViews::refresh(project);
         Ok(())
     });

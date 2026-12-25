@@ -17,6 +17,7 @@ use super::container::{Container, ContainerFile, ContainerKind, Place, Places};
 use super::loading::Joined;
 use super::reading::{is_tpf_name, Reader};
 use super::{text_of, TextureBank, VanillaTextures, EDITOR};
+use crate::icons::Icons;
 
 /// Something that is loaded, saved and unloaded with the textures, such as the layouts of icon sheets and the Scaleform movies.
 /// `r.service::<dyn SavedWithTextures>(..)` registers it. Its documents have the keys of this editor.
@@ -92,6 +93,7 @@ pub(super) fn written(project: &mut Project, paths: &[VfsPath]) {
     if let Ok(vanilla) = project.parts.get_mut::<VanillaTextures>() {
         vanilla.forget(paths);
     }
+    Icons::written(project);
     let files = paths.iter().map(|path| path.as_str().to_owned()).collect();
     project.emit(Event::TexturesSaved(TexturesSaved { project: project.id, files }));
 }

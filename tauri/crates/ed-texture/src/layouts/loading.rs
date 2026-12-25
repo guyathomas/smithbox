@@ -4,7 +4,7 @@ use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use rayon::prelude::*;
-use sb_contract::{AppError, InFile, Project, ProjectType, Result, TaskContext};
+use sb_contract::{AppError, DocId, InFile, Project, ProjectType, Result, TaskContext};
 use sb_edit::{DocKey, Edit, UnsavedRule};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::{FileEntry, FileKind, ProjectModel};
@@ -30,12 +30,15 @@ pub fn project_folder(game: ProjectType) -> Result<VfsPath> {
 }
 
 /// Whether the layouts of the game come with Smithbox, because its files have none.
-fn is_bundled(game: ProjectType) -> bool {
+pub(crate) fn is_bundled(game: ProjectType) -> bool {
     matches!(game, ProjectType::DS3 | ProjectType::BB)
 }
 
+/// The layouts of a binder, or without an entry those of Smithbox and the project, and whether the project has the file.
+type ReadContainer = (Option<FileEntry>, Vec<Layout>, bool);
+
 /// Reads all layouts. Those that can't be read are in the log.
-pub(super) fn load(cx: &TaskContext) -> Result<()> {
+fn read(cx: &TaskContext) -> Result<Vec<ReadContainer>> {
     let (reader, entries, game) = cx.read(|project| {
         let model = project.parts.get::<ProjectModel>()?;
         let entries = model.locator.list(FileKind::Shoeboxes).to_vec();
@@ -54,7 +57,20 @@ pub(super) fn load(cx: &TaskContext) -> Result<()> {
     if is_bundled(game) {
         read.push((None, read_files(&reader, game)?, true));
     }
+    Ok(read)
+}
 
+/// The layouts as they are in the files, for who only looks at them: they are no documents and have no ids.
+pub(crate) fn read_only(cx: &TaskContext) -> Result<Vec<LayoutContainer>> {
+    let container = |(entry, layouts, is_own)| {
+        let (doc, saved) = (DocId(0), HashMap::new());
+        LayoutContainer { doc, entry, layouts, saved, is_own }
+    };
+    Ok(read(cx)?.into_iter().map(container).collect())
+}
+
+pub(super) fn load(cx: &TaskContext) -> Result<()> {
+    let read = read(cx)?;
     cx.edit(|project| {
         // Unloaded meanwhile
         if !project.parts.contains::<TextureBank>() {
@@ -148,7 +164,7 @@ fn read_files(reader: &Reader, game: ProjectType) -> Result<Vec<Layout>> {
 }
 
 /// By name, which is the order that Windows gives C#.
-fn bundled_files(game: ProjectType) -> Result<Vec<PathBuf>> {
+pub(crate) fn bundled_files(game: ProjectType) -> Result<Vec<PathBuf>> {
     let folder = Assets::path(&format!("PARAM/{}/Icon Layouts", game.folder()));
     let entries = std::fs::read_dir(&folder).in_file(&folder)?;
     let paths = entries.filter_map(|entry| Some(entry.ok()?.path()));

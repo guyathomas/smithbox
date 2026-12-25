@@ -1,0 +1,1590 @@
+[
+  {
+    "Hi": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\"><SubTexture name=\"WP_A_0009.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_03.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0011_Name.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00006\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_0011.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_8_Name.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_002\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00008.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_10.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00008d\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\"><SubTexture name=\"WP_L_06.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_11.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_2.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00000\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_5.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_10_Name.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_003.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0001.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_008_073.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\"><SubTexture name=\"WP_A_00001.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_000\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_5.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00011d.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_003.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00002.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_8_073.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_9.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0010.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_010\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\" type=\"Other, group_2\"><SubTexture name=\"MENU_ItemIcon_11\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00001.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00010.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_7.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0006.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_006_073.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00005_Name.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0006\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0008d.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0003\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\"><SubTexture name=\"WP_L_009.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_10.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00007.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00002.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_02.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_1.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_A_004.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_0\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_10d.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_2_073.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\" type=\"Other, group_0\"><SubTexture name=\"WP_R_05\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0006_Name\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_09.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_010\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_11.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0000_Name.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0011d.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_6.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0009.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0010.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Low": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\"><SubTexture name=\"MENU_ItemIcon_008d.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0007.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0d.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00008.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0000\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_001_073.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_L_000.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_11.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_4.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\" type=\"Other, group_2\"><SubTexture name=\"KG_MENU_ItemIcon_006.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00010\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_9.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_03d\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_11.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_02.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0002.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_9.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_008\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00001_073.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\" type=\"Other, group_1\"><SubTexture name=\"ICON_00002_Name.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00_073.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0003\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0000\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_0008.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_09d.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00006_073.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_10.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_1.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_007.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\" type=\"Other, group_1\"><SubTexture name=\"ICON_010\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_01.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_002\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_7\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_05.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_005_073\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_0003.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_02_073.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_5d.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_07.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\" type=\"Other, group_0\"><SubTexture name=\"MENU_ItemIcon_011.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_005d.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_010d.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_04_Name.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_1.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00007d\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_000\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_03\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_05.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_004_Name.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\" type=\"Other, group_0\"><SubTexture name=\"MENU_ItemIcon_05\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0004.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0005.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_3\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_8\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0_073\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0001.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0000d\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_6.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Groups": [
+      {
+        "Name": "Group_0",
+        "File": "other",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [],
+        "Restrict": false
+      },
+      {
+        "Name": "Group_1",
+        "File": "other",
+        "Prefix": "ICON_",
+        "Sheets": [],
+        "Restrict": true
+      },
+      {
+        "Name": "Group_2",
+        "File": "01_common",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [
+          "Sheet_5"
+        ],
+        "Restrict": true
+      },
+      {
+        "Name": "Group_3",
+        "File": "other",
+        "Prefix": "ICON_",
+        "Sheets": [
+          "Sheet_3",
+          "sheet_1",
+          "Sheet_0"
+        ],
+        "Restrict": false
+      },
+      {
+        "Name": "Group_4",
+        "File": "other",
+        "Prefix": "AC6-Weapon",
+        "Sheets": [
+          "sheet_1",
+          "Sheet_5"
+        ],
+        "Restrict": null
+      }
+    ],
+    "Icons": [
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|MENU_ItemIcon_00000|64|96|32|32",
+          "Hidden": [
+            "Sheet_2|Sheet_2.layout|MENU_ItemIcon_000|0|32|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|MENU_ItemIcon_0001.png|64|96|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|MENU_ItemIcon_00006|32|32|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_11|0|64|32|32",
+          "Hidden": []
+        },
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_11|0|64|32|32",
+          "Hidden": []
+        },
+        null
+      ],
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|ICON_00001.png|96|32|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|ICON_0003|32|32|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|ICON_5.png|0|32|32|32",
+          "Hidden": [
+            "Sheet_2|Sheet_2.layout|ICON_5.png|0|64|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|ICON_0006.png|64|96|32|32",
+          "Hidden": [
+            "Sheet_5|Sheet_5.layout|ICON_6.png|32|32|32|32"
+          ]
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_00008.png|96|0|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_10.png|32|64|32|32",
+          "Hidden": [
+            "Sheet_2|Sheet_2.layout|ICON_0010.png|32|0|32|32",
+            "Sheet_2|Sheet_2.layout|ICON_010|96|64|32|32",
+            "Sheet_5|Sheet_5.layout|ICON_0010.png|64|32|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|ICON_11.png|96|0|32|32",
+          "Hidden": []
+        },
+        null
+      ],
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|WP_R_00.png|96|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|WP_A_00001.png|96|32|32|32",
+          "Hidden": [
+            "Sheet_4|Sheet_4.layout|WP_A_1.png|96|0|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_A_002|96|96|32|32",
+          "Hidden": [
+            "Sheet_2|Sheet_2.layout|WP_A_00002.png|96|0|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_A_03.png|0|96|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|WP_R_05|0|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|WP_A_006_073.png|0|96|32|32",
+          "Hidden": [
+            "Sheet_3|Sheet_3.layout|WP_A_0006|96|64|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|WP_R_00007.png|32|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|WP_A_8_073.png|32|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|WP_A_09.png|96|32|32|32",
+          "Hidden": [
+            "Sheet_5|Sheet_5.layout|WP_A_0009.png|0|32|32|32",
+            "Sheet_0|Sheet_0.layout|WP_A_0009.png|32|96|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|WP_A_10.png|32|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|WP_L_11.png|32|96|32|32",
+          "Hidden": []
+        },
+        null
+      ]
+    ]
+  },
+  {
+    "Hi": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\" type=\"Other, group_0\"><SubTexture name=\"ICON_0005.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00_Name.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0008.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_09.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_A_00011.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_08.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_6_Name\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_011\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_06\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00005\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\" type=\"Other, group_1\"><SubTexture name=\"KG_WP_R_04_Name.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_1.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_01.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_003.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0011.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_0_073\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00005.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_03.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_000_073.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_08_Name.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\"><SubTexture name=\"WP_L_0009_Name.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_09\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_10.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_004.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00008_Name.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_011.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0_Name\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0009.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_000d.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0010d.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\" type=\"Other, group_0\"><SubTexture name=\"MENU_ItemIcon_04.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0001\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_1.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_000d\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0002.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_4_073\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_003.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00001_Name\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_2.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_9_073.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\" type=\"Other, group_0\"><SubTexture name=\"WP_L_010.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_011_Name\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_002.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0004.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_007_Name.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_009\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_11\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0005\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00010\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_002_073.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\"><SubTexture name=\"WP_L_0007d\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0009.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_05_073\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_001.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_009d.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0005d.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_08.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0010.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00002_073.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_03.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Low": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\"><SubTexture name=\"WP_L_08\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0007.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_6.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_010_Name.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00000.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_004\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0011.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0005.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_3.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0008.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\"><SubTexture name=\"MENU_ItemIcon_4.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00008\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00003_073\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_011.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0011_Name.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0004d.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_000\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_06.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_11_Name\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0008_073\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\"><SubTexture name=\"KG_ICON_9.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00000_073.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_003_Name\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00001d\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0000_073.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_005.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_011.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_01.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0006.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00011.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\"><SubTexture name=\"WP_L_00011.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_5.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_009_Name.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0002\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00007.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0007d.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_10.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_10_Name\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_10_073.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_009_073.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\"><SubTexture name=\"MENU_ItemIcon_00.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_6.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00009.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_002.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_09.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0002d.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_007.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_002_Name.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_006_Name.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_11_Name.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\" type=\"Other, group_0\"><SubTexture name=\"WP_L_9.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_005.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0000_073.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_6.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0003.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0002.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_011.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00008.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00010d\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0011.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Groups": [
+      {
+        "Name": "Group_0",
+        "File": "01_common",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [
+          "sheet_2",
+          "sheet_0",
+          "Sheet_3"
+        ],
+        "Restrict": null
+      },
+      {
+        "Name": "Group_1",
+        "File": "01_common",
+        "Prefix": "ICON_",
+        "Sheets": [],
+        "Restrict": null
+      },
+      {
+        "Name": "Group_2",
+        "File": "01_common",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [],
+        "Restrict": false
+      },
+      {
+        "Name": "Group_3",
+        "File": "other",
+        "Prefix": "ICON_",
+        "Sheets": [
+          "Sheet_5",
+          "sheet_2"
+        ],
+        "Restrict": true
+      },
+      {
+        "Name": "Group_4",
+        "File": "01_common",
+        "Prefix": "AC6-Weapon",
+        "Sheets": [],
+        "Restrict": true
+      }
+    ],
+    "Icons": [
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_0001|0|96|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|MENU_ItemIcon_003.png|96|32|32|32",
+          "Hidden": [
+            "Sheet_1|Sheet_1.layout|MENU_ItemIcon_03.png|64|0|32|32",
+            "Sheet_5|Sheet_5.layout|MENU_ItemIcon_03.png|96|96|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_04.png|32|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|MENU_ItemIcon_0008.png|96|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_009|0|96|32|32",
+          "Hidden": [
+            "Sheet_5|Sheet_5.layout|MENU_ItemIcon_0009.png|64|96|32|32"
+          ]
+        },
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_001.png|64|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|ICON_0002.png|0|64|32|32",
+          "Hidden": [
+            "Sheet_3|Sheet_3.layout|ICON_2.png|64|32|32|32",
+            "Sheet_4|Sheet_4.layout|ICON_002_073.png|96|0|32|32",
+            "Sheet_5|Sheet_5.layout|ICON_00002_073.png|0|96|32|32"
+          ]
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|ICON_004.png|32|32|32|32",
+          "Hidden": [
+            "Sheet_4|Sheet_4.layout|ICON_0004.png|64|32|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_0005.png|0|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_0010.png|64|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|ICON_11|32|64|32|32",
+          "Hidden": []
+        },
+        null
+      ],
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_0001|0|96|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|MENU_ItemIcon_003.png|96|32|32|32",
+          "Hidden": [
+            "Sheet_1|Sheet_1.layout|MENU_ItemIcon_03.png|64|0|32|32",
+            "Sheet_5|Sheet_5.layout|MENU_ItemIcon_03.png|96|96|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_04.png|32|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|MENU_ItemIcon_0008.png|96|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_009|0|96|32|32",
+          "Hidden": [
+            "Sheet_5|Sheet_5.layout|MENU_ItemIcon_0009.png|64|96|32|32"
+          ]
+        },
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_001.png|64|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_00002_073.png|0|96|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|ICON_004.png|32|32|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_0010.png|64|32|32|32",
+          "Hidden": []
+        },
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "Hi": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\"><SubTexture name=\"ICON_4.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_A_0000d.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_0002d.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0009.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_03\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_L_0005.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_5_Name.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00009.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_L_7.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\" type=\"Other, group_1\"><SubTexture name=\"ICON_7_Name.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0003.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0002d.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00005.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_05.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0003_Name\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_004.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_04.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00010\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_A_010d.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\"><SubTexture name=\"KG_MENU_ItemIcon_10.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_09_Name.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00003_073\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_02.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_03_073.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00004.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_10.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_01_073\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_6.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\" type=\"Other, group_1\"><SubTexture name=\"KG_WP_R_00005_Name\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0007.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00011\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_005d.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00011\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_006.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_1.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00007\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_03.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0004d.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\"><SubTexture name=\"WP_A_06.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_02.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_010_073.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_001.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0004.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_07.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_9.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00001.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_009\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\"><SubTexture name=\"ICON_00010.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_6_073.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_03_073.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_7.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_000.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00010.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_002_Name\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0009_073.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_4.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_3.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Low": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\" type=\"Other, group_2\"><SubTexture name=\"MENU_ItemIcon_03_073\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_010.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_11\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00006_073.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_01.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_00003d.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0003.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_005_Name\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0006.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0000.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\"><SubTexture name=\"ICON_11.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_011_073.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_001_Name.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0003d.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0004.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_009.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_004.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00008\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_011.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_002_073.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\" type=\"Other, group_0\"><SubTexture name=\"ICON_4.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0001d.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_03\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00001\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0003.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_002_073.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_5_073.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_03d.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_002_073.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\" type=\"Other, group_0\"><SubTexture name=\"WP_A_00d.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0002.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_10d\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00009.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_002_073\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_010_073.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0011d.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_11d\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_08.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_5\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\" type=\"Other, group_1\"><SubTexture name=\"WP_L_001_073.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_010_073.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0005_073.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_09d.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_7d\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_06.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_008.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00003.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00_Name.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_02_073.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\"><SubTexture name=\"ICON_11\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_004.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00005d.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00004.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00006\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00011_073.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00004_Name.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0011\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00006\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00001_Name\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Groups": [
+      {
+        "Name": "Group_0",
+        "File": "other",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [
+          "Sheet_3",
+          "sheet_2",
+          "sheet_5"
+        ],
+        "Restrict": true
+      },
+      {
+        "Name": "Group_1",
+        "File": "01_common",
+        "Prefix": "ICON_",
+        "Sheets": [
+          "Sheet_2"
+        ],
+        "Restrict": false
+      },
+      {
+        "Name": "Group_2",
+        "File": "01_common",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [
+          "Sheet_3"
+        ],
+        "Restrict": true
+      },
+      {
+        "Name": "Group_3",
+        "File": "other",
+        "Prefix": "ICON_",
+        "Sheets": [
+          "Sheet_4"
+        ],
+        "Restrict": false
+      },
+      {
+        "Name": "Group_4",
+        "File": "other",
+        "Prefix": "AC6-Weapon",
+        "Sheets": [
+          "Sheet_2"
+        ],
+        "Restrict": true
+      }
+    ],
+    "Icons": [
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|MENU_ItemIcon_01_073|64|0|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_03.png|96|96|32|32",
+          "Hidden": [
+            "Sheet_2|Sheet_2.layout|MENU_ItemIcon_03_073.png|64|64|32|32"
+          ]
+        },
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_00007|96|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|MENU_ItemIcon_00010.png|0|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null
+      ],
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|ICON_0.png|64|0|32|32",
+          "Hidden": [
+            "Sheet_4|Sheet_4.layout|ICON_00.png|96|64|32|32",
+            "Sheet_5|Sheet_5.layout|ICON_000.png|96|0|32|32"
+          ]
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|ICON_02.png|32|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_3.png|96|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_4.png|32|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|ICON_00005.png|64|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_0009_073.png|32|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_00010.png|64|0|32|32",
+          "Hidden": []
+        },
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_03.png|96|96|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_00007|96|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|ICON_00.png|96|64|32|32",
+          "Hidden": [
+            "Sheet_2|Sheet_2.layout|ICON_0.png|64|0|32|32",
+            "Sheet_5|Sheet_5.layout|ICON_000.png|96|0|32|32"
+          ]
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|ICON_02.png|32|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_3.png|96|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_4.png|32|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|ICON_00005.png|64|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_0009_073.png|32|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_00010.png|64|0|32|32",
+          "Hidden": []
+        },
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|WP_R_02.png|96|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|WP_R_00003_073|96|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|WP_R_00004.png|96|0|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|WP_A_6.png|64|32|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|WP_A_10.png|96|96|32|32",
+          "Hidden": []
+        },
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "Hi": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\" type=\"Other, group_2\"><SubTexture name=\"ICON_10.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_00006.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_009_073\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_006\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00008.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0010.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_9.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_2.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0003_Name.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0008.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\" type=\"Other, group_2\"><SubTexture name=\"ICON_08.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0002.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0001_073\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_5.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00007d.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0005.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_04.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0001.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_08.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00004.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\"><SubTexture name=\"WP_R_00002.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0005d.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_A_010.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_2d\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0001.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00009.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_007.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00003d.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00004.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_04_Name.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\"><SubTexture name=\"WP_L_006.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_6.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_001.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00001.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0001_073.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0006\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_1_Name.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_005_Name.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_007_073.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0002.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\" type=\"Other, group_0\"><SubTexture name=\"MENU_ItemIcon_4.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_08.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_10d\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_011\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0000.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00002_Name.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0007.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_09\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_04_Name.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_006\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\"><SubTexture name=\"WP_A_0003d.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_003.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00007_Name.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00011_Name\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_3\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0001d.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_A_00010_Name.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_000.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_09.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_002.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Low": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\" type=\"Other, group_0\"><SubTexture name=\"ICON_00.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_04.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00006d\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00009d.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_8_Name\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0003\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00005.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00006.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_02_Name.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_09.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\" type=\"Other, group_1\"><SubTexture name=\"MENU_ItemIcon_0005.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_06d.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0007\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00006d.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_01.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_08\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00005_Name.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_004_073\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0002.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_008\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\"><SubTexture name=\"MENU_ItemIcon_01_Name.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00005.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_11.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_011d\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_08.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0006\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_0009_Name.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_4.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00008.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00010.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\"><SubTexture name=\"MENU_ItemIcon_0001.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_02\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00002\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_09_Name.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00006.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0009\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_09.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_03\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_4.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\" type=\"Other, group_1\"><SubTexture name=\"WP_R_008.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_1\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0002.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_00.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0010_073.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_11.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_006d.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_2.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_09\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0001.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\" type=\"Other, group_2\"><SubTexture name=\"WP_L_05_Name.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_05_Name.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_07_073.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00003.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_1_073\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0004.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0004_Name.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0001\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_11d.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00011_Name.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Groups": [
+      {
+        "Name": "Group_0",
+        "File": "01_common",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [
+          "sheet_4",
+          "Sheet_1"
+        ],
+        "Restrict": false
+      },
+      {
+        "Name": "Group_1",
+        "File": "other",
+        "Prefix": "ICON_",
+        "Sheets": [
+          "sheet_5",
+          "sheet_2"
+        ],
+        "Restrict": null
+      },
+      {
+        "Name": "Group_2",
+        "File": "01_common",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [
+          "sheet_3",
+          "Sheet_5"
+        ],
+        "Restrict": null
+      },
+      {
+        "Name": "Group_3",
+        "File": "01_common",
+        "Prefix": "ICON_",
+        "Sheets": [
+          "sheet_5",
+          "Sheet_0"
+        ],
+        "Restrict": true
+      },
+      {
+        "Name": "Group_4",
+        "File": "01_common",
+        "Prefix": "AC6-Weapon",
+        "Sheets": [
+          "sheet_3"
+        ],
+        "Restrict": false
+      }
+    ],
+    "Icons": [
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_0000.png|32|32|32|32",
+          "Hidden": [
+            "Sheet_5|Sheet_5.layout|MENU_ItemIcon_000.png|32|0|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|MENU_ItemIcon_0001.png|64|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_4.png|64|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|MENU_ItemIcon_5.png|0|64|32|32",
+          "Hidden": [
+            "Sheet_1|Sheet_1.layout|MENU_ItemIcon_0005.png|64|96|32|32"
+          ]
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|ICON_0001_073|0|64|32|32",
+          "Hidden": [
+            "Sheet_3|Sheet_3.layout|ICON_00001.png|64|32|32|32"
+          ]
+        },
+        null,
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_006|64|0|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|ICON_08.png|64|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_09.png|0|64|32|32",
+          "Hidden": [
+            "Sheet_2|Sheet_2.layout|ICON_00009.png|0|32|32|32",
+            "Sheet_4|Sheet_4.layout|ICON_09|96|64|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_10.png|32|32|32|32",
+          "Hidden": [
+            "Sheet_0|Sheet_0.layout|ICON_0010.png|32|64|32|32"
+          ]
+        },
+        null,
+        null
+      ],
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|MENU_ItemIcon_000.png|32|0|32|32",
+          "Hidden": [
+            "Sheet_4|Sheet_4.layout|MENU_ItemIcon_0000.png|32|32|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|MENU_ItemIcon_0001.png|64|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_4.png|64|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|MENU_ItemIcon_5.png|0|64|32|32",
+          "Hidden": [
+            "Sheet_1|Sheet_1.layout|MENU_ItemIcon_0005.png|64|96|32|32"
+          ]
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_006|64|0|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|ICON_09.png|0|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_10.png|32|32|32|32",
+          "Hidden": [
+            "Sheet_0|Sheet_0.layout|ICON_0010.png|32|64|32|32"
+          ]
+        },
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|WP_R_001.png|96|0|32|32",
+          "Hidden": [
+            "Sheet_2|Sheet_2.layout|WP_R_0001.png|0|64|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_A_2.png|0|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|WP_R_003.png|0|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|WP_A_00004.png|64|96|32|32",
+          "Hidden": [
+            "Sheet_2|Sheet_2.layout|WP_A_00004.png|32|64|32|32"
+          ]
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|WP_A_6.png|0|64|32|32",
+          "Hidden": [
+            "Sheet_3|Sheet_3.layout|WP_A_0006|96|32|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|WP_A_007_073.png|64|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_A_0008.png|0|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_A_009_073|96|32|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|WP_R_011|0|32|32|32",
+          "Hidden": []
+        },
+        null
+      ]
+    ]
+  },
+  {
+    "Hi": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\"><SubTexture name=\"KG_MENU_ItemIcon_011.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_08.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0005.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_01_073.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_1\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_009.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00008.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_01.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0008_Name\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_06.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\"><SubTexture name=\"WP_L_00007.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_07\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_07.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00000d.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00006.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_002_073.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_5_Name.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_A_00004d.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_05\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_006_073.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\"><SubTexture name=\"KG_WP_A_00009.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_011.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_000\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_007.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_3\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0001_073.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_007\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0007.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_009.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_007.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\"><SubTexture name=\"KG_WP_R_6.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_1\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0008_073.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_007.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_8_Name.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_02\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_003_073.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00005.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0001.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_007d.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\"><SubTexture name=\"WP_L_3.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_1.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0001.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_000_Name.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_11.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_09\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0008\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_7.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_03d.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_5.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\"><SubTexture name=\"WP_L_0006_073\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_03.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_009.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_006.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_006_073\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_04.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_4_Name.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00005d.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0003\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00011\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Low": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\" type=\"Other, group_0\"><SubTexture name=\"ICON_4.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_006_073.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_ICON_11.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0002d.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_003.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_000.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_02d.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_5.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00001\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0009.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\" type=\"Other, group_2\"><SubTexture name=\"ICON_06_Name.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00007d.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_A_007\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_04.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00005d.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_11\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0001_Name\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0007.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_2_Name.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_08d.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\" type=\"Other, group_1\"><SubTexture name=\"WP_A_010_073.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_08_073.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_6.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_03d.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00007.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0001.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_002.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0003.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00011_073\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0006_Name.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\" type=\"Other, group_1\"><SubTexture name=\"KG_WP_R_11_073.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_07d.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_003\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00007.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00000.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_8\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0000.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0002.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00010_Name.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_03d.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\"><SubTexture name=\"WP_R_0000_Name.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0008_Name\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_02d.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_04_Name\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_10_073.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_08.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_3.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_4_073.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_04.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_002d.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\"><SubTexture name=\"WP_L_2.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0007d.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_010\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_10.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00009.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_004.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_7d\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_4.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00009\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Groups": [
+      {
+        "Name": "Group_0",
+        "File": "other",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [
+          "sheet_0",
+          "sheet_3"
+        ],
+        "Restrict": true
+      },
+      {
+        "Name": "Group_1",
+        "File": "other",
+        "Prefix": "ICON_",
+        "Sheets": [
+          "Sheet_5",
+          "Sheet_0",
+          "Sheet_4"
+        ],
+        "Restrict": true
+      },
+      {
+        "Name": "Group_2",
+        "File": "01_common",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [
+          "sheet_3",
+          "sheet_2",
+          "sheet_5"
+        ],
+        "Restrict": false
+      },
+      {
+        "Name": "Group_3",
+        "File": "other",
+        "Prefix": "ICON_",
+        "Sheets": [
+          "sheet_5"
+        ],
+        "Restrict": false
+      },
+      {
+        "Name": "Group_4",
+        "File": "other",
+        "Prefix": "AC6-Weapon",
+        "Sheets": [
+          "sheet_2"
+        ],
+        "Restrict": false
+      }
+    ],
+    "Icons": [
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|MENU_ItemIcon_1|0|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_00005.png|32|32|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_007.png|96|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_0008_073.png|64|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_01_073.png|64|96|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_00008.png|96|32|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|MENU_ItemIcon_1|0|64|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|MENU_ItemIcon_3|96|96|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_00005.png|32|32|32|32",
+          "Hidden": [
+            "Sheet_1|Sheet_1.layout|MENU_ItemIcon_05|32|64|32|32",
+            "Sheet_4|Sheet_4.layout|MENU_ItemIcon_5.png|32|96|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|MENU_ItemIcon_006.png|96|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_007.png|96|64|32|32",
+          "Hidden": [
+            "Sheet_1|Sheet_1.layout|MENU_ItemIcon_07.png|64|32|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|MENU_ItemIcon_0008_073.png|64|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_09|64|64|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|MENU_ItemIcon_00011|32|96|32|32",
+          "Hidden": []
+        },
+        null
+      ],
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|ICON_000|32|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_01_073.png|64|96|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|ICON_007.png|64|0|32|32",
+          "Hidden": [
+            "Sheet_2|Sheet_2.layout|ICON_007|64|64|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|ICON_00008.png|96|32|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_A_01.png|0|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|WP_A_02|64|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|WP_L_3.png|0|32|32|32",
+          "Hidden": [
+            "Sheet_5|Sheet_5.layout|WP_L_03.png|0|64|32|32",
+            "Sheet_5|Sheet_5.layout|WP_L_0003|32|64|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|WP_L_04.png|64|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_L_0005.png|32|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|WP_A_006_073.png|96|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|WP_A_07|0|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_A_08.png|64|64|32|32",
+          "Hidden": [
+            "Sheet_4|Sheet_4.layout|WP_A_0008|96|32|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|WP_R_009.png|96|96|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|WP_R_011.png|64|96|32|32",
+          "Hidden": [
+            "Sheet_4|Sheet_4.layout|WP_R_11.png|32|64|32|32"
+          ]
+        },
+        null
+      ]
+    ]
+  },
+  {
+    "Hi": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\"><SubTexture name=\"WP_L_03\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_00001_Name.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00001_Name.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_08\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_01\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00001\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00010\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_005\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_2.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00000\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\"><SubTexture name=\"KG_WP_A_1d.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0006_Name.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_L_09_073\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00000_073\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_000.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0003_073.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_01\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00005\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00007d.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\" type=\"Other, group_2\"><SubTexture name=\"WP_A_006_073.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_9d.png\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00010\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00002.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_011\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_011_Name\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_R_08.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0000d.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0009\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00007.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\" type=\"Other, group_1\"><SubTexture name=\"WP_R_010.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_3.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00003.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00005.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_05.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_6.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00003_073.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0003\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00003_Name.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0010.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\" type=\"Other, group_0\"><SubTexture name=\"KG_WP_L_007.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0005.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00006.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_011_073.png\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0007.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_03d.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_03.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_11d.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0002.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_00010.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\"><SubTexture name=\"MENU_ItemIcon_00010\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_07d.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_005_Name\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_007_073.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_009.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_4\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_7_Name.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_6_Name\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_L_01\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_L_0006.png\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Low": {
+      "N:\\GR\\data\\Menu\\Sheet_0.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_0.tif\" type=\"Other, group_2\"><SubTexture name=\"WP_A_04.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0_073\" x=\"0\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0006.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_008.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_5\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_3_073\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_11d\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_07_Name.png\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_000.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0011.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_1.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_1.tif\"><SubTexture name=\"WP_A_00003.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_11.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00_073\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_A_007_Name.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0009_Name\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0005_Name.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_008_073\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_001_073.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_WP_L_9d\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0009.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_2.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_2.tif\" type=\"Other, group_0\"><SubTexture name=\"MENU_ItemIcon_3.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0011\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0005.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00001_073.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_007d.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0008_073\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_0001d.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_06_Name.png\" x=\"96\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0008d\" x=\"64\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_08.png\" x=\"32\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_3.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_3.tif\" type=\"Other, group_0\"><SubTexture name=\"WP_R_006.png\" x=\"64\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_08d\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_6d\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_11\" x=\"96\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_01d.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0011_Name.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_008.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_0005.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_00004.png\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_0000.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_4.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_4.tif\"><SubTexture name=\"WP_A_011.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00006d\" x=\"64\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_00009d.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_06_Name.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_0005_Name\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_0010.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_002.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_002.png\" x=\"96\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_04.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"KG_MENU_ItemIcon_011\" x=\"0\" y=\"0\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>",
+      "N:\\GR\\data\\Menu\\Sheet_5.layout": "<TextureAtlas imagePath=\"W:/Menu/Sheet_5.tif\"><SubTexture name=\"WP_R_7.png\" x=\"96\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_010_Name.png\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_R_8.png\" x=\"32\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"MENU_ItemIcon_2.png\" x=\"0\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_07_Name.png\" x=\"64\" y=\"64\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_08.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_11_Name.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_A_00010.png\" x=\"32\" y=\"32\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"ICON_00003\" x=\"32\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/><SubTexture name=\"WP_L_03_073.png\" x=\"0\" y=\"96\" width=\"32\" height=\"32\" half=\"0\"/></TextureAtlas>"
+    },
+    "Groups": [
+      {
+        "Name": "Group_0",
+        "File": "other",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [
+          "Sheet_2"
+        ],
+        "Restrict": false
+      },
+      {
+        "Name": "Group_1",
+        "File": "01_common",
+        "Prefix": "ICON_",
+        "Sheets": [
+          "Sheet_1",
+          "sheet_2"
+        ],
+        "Restrict": true
+      },
+      {
+        "Name": "Group_2",
+        "File": "other",
+        "Prefix": "MENU_ItemIcon_",
+        "Sheets": [
+          "sheet_1",
+          "sheet_4"
+        ],
+        "Restrict": null
+      },
+      {
+        "Name": "Group_3",
+        "File": "other",
+        "Prefix": "ICON_",
+        "Sheets": [
+          "sheet_5",
+          "Sheet_2",
+          "Sheet_4"
+        ],
+        "Restrict": false
+      },
+      {
+        "Name": "Group_4",
+        "File": "other",
+        "Prefix": "AC6-Weapon",
+        "Sheets": [
+          "sheet_2",
+          "Sheet_1"
+        ],
+        "Restrict": null
+      }
+    ],
+    "Icons": [
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|MENU_ItemIcon_00.png|0|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|MENU_ItemIcon_00001|64|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_0002.png|0|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_03.png|0|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|MENU_ItemIcon_4|32|32|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_0007.png|0|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|MENU_ItemIcon_08|96|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|MENU_ItemIcon_009.png|96|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|MENU_ItemIcon_00010|32|64|32|32",
+          "Hidden": [
+            "Sheet_5|Sheet_5.layout|MENU_ItemIcon_00010|0|32|32|32"
+          ]
+        },
+        null,
+        null
+      ],
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|ICON_00000_073|64|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|ICON_01|96|0|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|ICON_3.png|0|96|32|32",
+          "Hidden": [
+            "Sheet_3|Sheet_3.layout|ICON_00003_073.png|64|32|32|32"
+          ]
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|ICON_0009|0|96|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null
+      ],
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|MENU_ItemIcon_00.png|0|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|MENU_ItemIcon_00001|64|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_0002.png|0|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_03.png|0|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|MENU_ItemIcon_4|32|32|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|MENU_ItemIcon_0007.png|0|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|MENU_ItemIcon_08|96|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|MENU_ItemIcon_009.png|96|64|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|MENU_ItemIcon_00010|32|64|32|32",
+          "Hidden": [
+            "Sheet_5|Sheet_5.layout|MENU_ItemIcon_00010|0|32|32|32"
+          ]
+        },
+        null,
+        null
+      ],
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|ICON_00000_073|64|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|ICON_01|96|0|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|ICON_3.png|0|96|32|32",
+          "Hidden": [
+            "Sheet_3|Sheet_3.layout|ICON_00003_073.png|64|32|32|32"
+          ]
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|ICON_0005.png|32|0|32|32",
+          "Hidden": [
+            "Sheet_0|Sheet_0.layout|ICON_005|32|0|32|32"
+          ]
+        },
+        null,
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|ICON_0009|0|96|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        null
+      ],
+      [
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_1|Sheet_1.layout|WP_L_000.png|96|96|32|32",
+          "Hidden": [
+            "Sheet_0|Sheet_0.layout|WP_L_00000|96|64|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_R_01|96|32|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_A_2.png|0|96|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|WP_R_00003.png|32|96|32|32",
+          "Hidden": []
+        },
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_3|Sheet_3.layout|WP_A_00005.png|96|0|32|32",
+          "Hidden": [
+            "Sheet_3|Sheet_3.layout|WP_A_05.png|0|0|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_2|Sheet_2.layout|WP_A_006_073.png|0|0|32|32",
+          "Hidden": []
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_5|Sheet_5.layout|WP_A_007_073.png|0|64|32|32",
+          "Hidden": []
+        },
+        null,
+        null,
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_0|Sheet_0.layout|WP_A_00010|32|32|32|32",
+          "Hidden": [
+            "Sheet_3|Sheet_3.layout|WP_A_0010.png|0|64|32|32"
+          ]
+        },
+        {
+          "Tpf": "/menu/hi/01_common.tpf.dcx",
+          "Cell": "Sheet_4|Sheet_4.layout|WP_R_011_073.png|64|0|32|32",
+          "Hidden": []
+        },
+        null
+      ]
+    ]
+  }
+]

@@ -14,10 +14,13 @@ pub enum PictureOf {
         path: String,
         name: Option<String>,
     },
-    /// An icon by the id that params hold, with the name of the field that holds it.
+    /// An icon by the number that params hold.
     Icon {
-        field: String,
-        id: i32,
+        /// The icon configuration of the field.
+        group: String,
+        /// The starts of the names that the row can have it under, in this order.
+        prefixes: Vec<String>,
+        id: i64,
     },
     Model {
         path: String,

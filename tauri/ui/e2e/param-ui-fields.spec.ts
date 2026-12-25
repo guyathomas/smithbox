@@ -14,6 +14,9 @@ test.beforeAll(async () => {
   test.setTimeout(600_000)
   folder = mkdtempSync(join(tmpdir(), 'param-ui-fields-'))
   cpSync(files, folder, { recursive: true })
+  // Icons that a number of a row shows
+  const sheets = join(import.meta.dirname, '../../crates/ed-texture/tests/fixtures/ui_project/project/menu/hi')
+  cpSync(sheets, join(folder, 'project/menu/hi'), { recursive: true })
   mkdirSync(join(folder, 'data/Projects'), { recursive: true })
   const project = {
     ProjectGUID: '6b1f7f0e-3f43-4b43-9d3a-0c1f5a3f2a11',
@@ -72,10 +75,18 @@ test('the fields of a row', async ({ page }) => {
   await expect(field('Name')).toHaveValue('Kusabimaru')
   await picture(page, '1-row')
 
+  const icon = row('iconId').getByRole('img')
+  await expect(icon).toHaveCount(0)
+  await field('iconId').fill('2')
+  await field('iconId').press('Tab')
+  await expect(icon).toHaveAccessibleName(/MENU_ItemIcon_00002/)
+  await picture(page, '1-icon')
+
   // Left by Tab, then by Escape
   await field('iconId').fill('35')
   await field('iconId').press('Tab')
   await expect(row('iconId').locator('[data-column="0"]')).toHaveAttribute('data-mark', /modified/)
+  await expect(icon).toHaveCount(0)
   await field('sortId').fill('5')
   await field('sortId').press('Escape')
   await expect(field('sortId')).toHaveValue('0')
