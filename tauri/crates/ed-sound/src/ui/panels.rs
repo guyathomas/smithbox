@@ -5,7 +5,7 @@ use sb_project::project_model::ProjectModel;
 use serde::Serialize;
 use ts_rs::TS;
 
-use super::lists::listed_sounds;
+use super::lists::{docs, listed_sounds};
 use super::views::{state, FindSounds, OfView, Search, Searched, SoundTab, SoundViews};
 use crate::backend::{name_of_bank, BankKind, BankState, Sounds};
 
@@ -139,7 +139,7 @@ fn panel(project: &Project, args: OfView) -> Result<SoundPanel> {
         bank_count: sounds.files().banks.len(),
         is_wwise: sounds.files().is_wwise(),
         find: views.find().cloned(),
-        docs: vec![sounds.list_doc(), sounds.edits_doc()],
+        docs: docs(project, sounds),
         version: project.version(),
     })
 }

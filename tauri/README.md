@@ -48,6 +48,7 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/ed-project` | Project Editor |
 | `crates/ed-emevd` | EMEVD Editor |
 | `crates/ed-lua` | Lua Editor, and the simulation of its AI scripts |
+| `crates/ed-sound` | Sound Editor: playing, exporting and bringing back sounds |
 | `headless` | Puts all commands together, and serves them and the interface to a browser, for development and tests |
 | `app` | The Tauri program |
 | `ui` | The interface (Svelte) |

@@ -385,6 +385,31 @@ fn a_replacement_until_it_is_saved() {
     assert_eq!((row().cells[8].as_str(), starred()), ("", Vec::new()));
 }
 
+/// What shows a name follows it, also when it was changed on the page of the aliases.
+#[test]
+fn a_new_name_is_in_every_list() {
+    let world = world();
+    world.show(BOSS);
+    world.select("sound/sounds", 0, world.rows("sound/sounds", 0)[0].id);
+    let open = |list: &str| world.call("list/open", json!({ "source": list, "args": { "view": 0 } }));
+    let lists = ["sound/banks", "sound/sounds", "sound/events"].map(open);
+    world.events.lock().unwrap().clear();
+    world.task("sound/set-alias", json!({ "number": "325008100", "name": "Quiet Roar" }));
+    assert_eq!(world.rows("sound/sounds", 0)[0].cells[4], "Quiet Roar");
+    assert_eq!(world.properties()["alias"], json!({ "number": "325008100", "name": "Quiet Roar" }));
+    let events = world.events.lock().unwrap();
+    let is_told = |docs: &Value| {
+        events.iter().any(|event| match event {
+            sb_contract::Event::DocChanged(change) => {
+                change.docs.iter().any(|doc| docs.as_array().unwrap().contains(&json!(doc)))
+            }
+            _ => false,
+        })
+    };
+    assert!(lists.iter().all(|list| is_told(&list["docs"])), "{events:?}");
+    assert!(is_told(&world.view(0)["docs"]));
+}
+
 /// The project of the browser test `ui/e2e/script-sound-ui.spec.ts`.
 #[test]
 fn the_project_of_the_browser_test() {

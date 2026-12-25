@@ -65,7 +65,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Cutscenes | script-cutscene-core #106 | | [packages/script-cutscene-core.md](packages/script-cutscene-core.md) |
 | GPARAM | script-gparam-core #57, script-gparam-ui #107, script-gparam-search-massedit #108, script-gparam-transfer #109 | | [GPARAM](handover/gparam.md) |
 | Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72, script-lua-editor #115 | | [Lua](handover/lua.md), [page](packages/script-lua-editor.md) |
-| Sound | script-sound-formats #11, script-sound-backend #38 | | [sound](handover/sound.md) |
+| Sound | script-sound-formats #11, script-sound-backend #38, script-sound-ui #115 | | [sound](handover/sound.md), [page](packages/script-sound-ui.md) |
 | Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |
 | Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71, visual-fx-edits #101, visual-fx-runtime #71 and #102 | | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
 | Faces | visual-facegen-core #103 | | [packages/visual-facegen-core.md](packages/visual-facegen-core.md) |
@@ -123,7 +123,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W26 | Typing in a CSV of nearly 2 MB in the import window stays fluid. A CSV saved by Excel as "CSV UTF-8" comes back without a change, except floats that Excel rounds; with a decimal comma in Windows the import says that the delimiter seems to be `;` | CSV import |
 | W27 | Exporting to a folder while Excel has one of the files open lists that file as left out and writes the others | export to folders |
 | W28 | A comparison report pasted into Notepad has proper line breaks. Rules of the Modified Filter made in the C# program give the same matches here, and the other way round | comparison, the shared rules file |
-| W29 | Once there is a Sound Editor: a sound plays, pauses, seeks, loops and stops, also after the headphones were unplugged. Needs `vgmstream-cli.exe` in the folder `vgmstream` beside the program | Sound Editor |
+| W29 | A sound plays, pauses, seeks, loops and stops, also after the headphones were unplugged. Needs `vgmstream-cli.exe` in the folder `vgmstream` beside the program | Sound Editor |
 | W30 | With the first viewport: drag objects with the arrows, squares, rings and cubes, also with Ctrl for the grid and the steps, and also a grid. It feels as in the C# program | moving things in the Map and Model Editor and in every tool with handles |
 | W31 | In a running game without anti-cheat: a changed param value shows after Reload Selected Param; an item, a weapon with an Ash of War, a Nightreign relic with chosen effects and a SpEffect reach the player. Steps in [param-reloader](packages/param-reloader.md) | the Param Reloader, later the reloaders of texts, GPARAM and effects |
 | W32 | Once there is a Cutscene Editor: a cutscene of an installed game opens. After Set Length, a new actor or camera keys it is saved, and plays in the game | Cutscene Editor |
@@ -156,7 +156,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G10 | An animation with a mesh, exported to FBX, opens in Blender, and an animation saved by Blender can be imported. A joint whose rest pose is scaled keeps the clip's scale, which C# leaves out. Can be tried once the Animation Editor has its export | FBX export and import |
 | G11 | The models, textures and collision of a map, a character, an object and a part of each game are found. Compared with C# on made-up paths only | all loading of models, textures and collision |
 | G12 | Dark Souls II shows leg armor. C# looks in `/model/parts`, the shipped file lists have all 442 files in `/model/parts/leg`, so the Rust looks there | one line in `path_builder.rs` |
-| G13 | Sound banks, event projects and Wwise banks of each game open and list the same sounds and events as the C# program. Can be tried once there is a Sound Editor | Sound Editor, sound links in params and time acts |
+| G13 | Sound banks, event projects and Wwise banks of each game open and list the same sounds and events as the C# program. Steps in [script-sound-ui](packages/script-sound-ui.md) | Sound Editor, sound links in params and time acts |
 | G14 | A sound replaced in Elden Ring, Nightreign or Armored Core VI plays in the game, also one that several banks have | saving in the Sound Editor |
 | G15 | The materials of each game look as in the C# program. Every shader of the shipped tables was compared, but no material of an installed game | how every model is drawn |
 | G16 | Aliases and enums saved here show the same names in the C# program. An enum option renamed here shows its new name at a param field with that enum | names in all editors |
@@ -208,7 +208,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G62 | A report against another project, also one with another regulation version. The program's row names imported for a project with names of its own, with and without "Replace Empty Names Only", then undone | comparison, row names |
 | G63 | Nightreign, `ItemTableParam`: Tables lists the groups, Rows shows only the chosen one, and its chances add up to about 100 %. Rename a group (Alt+click), save, and compare the project's `Param Table Names/English/ItemTableParam.json` with one written by the C# program. Closing without saving asks. Undo of a deleted group brings it back | table groups |
 | G64 | An edited navmesh of Demon's Souls or Dark Souls (NVM, MCP, MCG) and of Dark Souls II (NGP) opens in the C# program, and characters walk on it. One generated from a real map's collision looks like that of the C# program | Navigation tool, once it has pages |
-| G65 | Once there is a Sound Editor: sounds of each game play and export as in the C# program (FMOD: Dark Souls to Sekiro, Wwise: Elden Ring and later) | Sound Editor |
+| G65 | Sounds of each game play and export as in the C# program (FMOD: Dark Souls to Sekiro, Wwise: Elden Ring and later) | Sound Editor |
 | G66 | A part that others refer to, renamed: the map loads in the game | every rename in maps |
 | G72 | With the first Map Editor window: an object with a community name, in a group of the user, renamed. After a save both files in `.smithbox/MSB` have the new name; after closing the map without saving they have the old one | renames in maps |
 | G67 | Time acts, once there is their window: events of a character deleted and changed, all undone, saved: nothing is marked as changed against the game. A mass edit over a whole character shows in the game. A search of all sources of Elden Ring for an event type: how long it takes | Time Act Editor |

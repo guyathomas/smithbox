@@ -1,9 +1,10 @@
 //! The three lists. Their one argument is the view; what they show and search is in [`SoundView`].
 
+use ed_project::metadata_ui::alias_doc;
 use sb_contract::list::{ListContent, ListSelection, VanillaStatus};
-use sb_contract::{AppError, ListRow, ListSource, Project, Result};
+use sb_contract::{AppError, DocId, ListRow, ListSource, Project, Result};
 use sb_core::filter::{Candidate, Filter};
-use sb_project::project_model::{Aliases, ProjectModel};
+use sb_project::project_model::{AliasType, Aliases, ProjectModel};
 use sb_settings::{Localization, Settings};
 use serde::Deserialize;
 use serde_json::Value as Json;
@@ -43,8 +44,8 @@ impl<'a> Shown<'a> {
         })
     }
 
-    fn docs(&self) -> Vec<sb_contract::DocId> {
-        vec![self.sounds.list_doc(), self.sounds.edits_doc()]
+    fn docs(&self, project: &Project) -> Vec<DocId> {
+        docs(project, self.sounds)
     }
 
     /// Only the sounds of some games can be changed, so only theirs have colours.
@@ -54,6 +55,13 @@ impl<'a> Shown<'a> {
             false => VanillaStatus::None,
         }
     }
+}
+
+/// The banks, the replaced sounds and the aliases that name them.
+pub(super) fn docs(project: &Project, sounds: &Sounds) -> Vec<DocId> {
+    let types = [AliasType::Sounds, AliasType::Characters, AliasType::Assets, AliasType::MapNames];
+    let aliases = types.into_iter().filter_map(|of| alias_doc(project, of).ok());
+    [sounds.list_doc(), sounds.edits_doc()].into_iter().chain(aliases).collect()
 }
 
 /// One thing at a time can be selected.
@@ -138,7 +146,7 @@ impl ListSource for BankList {
                 rows.extend(found);
             }
         }
-        Ok(ListContent { rows, docs: shown.docs() })
+        Ok(ListContent { rows, docs: shown.docs(project) })
     }
 
     fn rows(&self, project: &Project, args: &Json, ids: &[u32]) -> Result<Vec<ListRow>> {
@@ -321,7 +329,7 @@ pub(super) fn time(seconds: f64) -> String {
 impl ListSource for SoundList {
     fn build(&self, project: &Project, args: &Json) -> Result<ListContent> {
         let shown = Shown::new(project, args)?;
-        let mut docs = shown.docs();
+        let mut docs = shown.docs(project);
         docs.push(shown.sounds.player_doc());
         Ok(ListContent { rows: listed_sounds(project, shown.sounds, shown.view)?, docs })
     }
@@ -432,7 +440,8 @@ impl EventList {
 impl ListSource for EventList {
     fn build(&self, project: &Project, args: &Json) -> Result<ListContent> {
         let shown = Shown::new(project, args)?;
-        let docs = vec![shown.sounds.list_doc(), shown.sounds.player_doc()];
+        let mut docs = shown.docs(project);
+        docs.push(shown.sounds.player_doc());
         let loaded = shown.view.bank(shown.sounds).and_then(|bank| bank.loaded);
         let Some(loaded) = loaded else { return Ok(ListContent { rows: Vec::new(), docs }) };
         let filter = shown.view.filter(Searched::Events);
