@@ -3,8 +3,9 @@
   import { resource, type PropertyRow } from '$lib/api'
   import { EmptyState, ErrorPanel, Icon, Progress, t, tooltip, type MenuItem } from '$lib/kit'
   import { PropertyGrid } from '$lib/props'
-  import { navigate } from '$lib/shell'
+  import { navigate, openPanel } from '$lib/shell'
   import Path from '../../behavior/ui/Path.svelte'
+  import Mentions from '../../behavior/ui/Mentions.svelte'
   import Uses from '../../behavior/ui/Uses.svelte'
   import Header from './Header.svelte'
   import { item, propertiesCog } from './menus'
@@ -33,6 +34,10 @@
     },
   )
   const show = (object: number) => run(api.call('behavior/navigate', { view: view.view, object }))
+  function follow(command: string) {
+    run(navigate(command, api.id))
+    if (command.startsWith('behavior/script/')) openPanel('behavior/script', { view: view.view, focus: true })
+  }
   const file = $derived(havok.info.value?.file)
 
   // The game's copy of the file and the animations of its character. Asked for once: a failure isn't tried again and again
@@ -101,13 +106,14 @@
         history={view.history}
         label={title}
         {menu}
-        onnavigate={(command) => run(navigate(command, api.id))}
+        onnavigate={follow}
         bind:open={
           () => (isSearched ? openFound : open), (paths) => (isSearched ? (openFound = paths) : (open = paths))
         }
       />
     </div>
     {#if selected.value}<Uses selected={selected.value} view={view.view} onshow={show} />{/if}
+    {#if selected.value?.contents === 'Events'}<Mentions />{/if}
   </div>
 {:else if info}
   {#if info.error}

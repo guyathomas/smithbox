@@ -1,0 +1,210 @@
+[
+  {
+    "Name": "player",
+    "Text": "-- The player\nSetTurnSpeed = nil\nGetSpEffectID = 1116\nAIMED = \"W_Aim\"\n\n-- Turns the character\n--- by an angle\nfunction SetTurnSpeed(speed)\n    act(2004, speed)\nend\nfunction Update()\n    local hand = 1\n    if env(1116, 100) == TRUE or env(hand) then\n        hkbFireEvent(\"W_Attack\")\n        hkbFireEvent('W_Attack') hkbFireEvent(\"W_Attack\")\n        act(3, \"a \\\"quoted\\\" one\", 'it''s')\n    end\n    local inner = function ()\n        ai.env(1116) ai:act(3)\n        env(99999, 1) env( 1116 , 1) env(1.5) env(0x10)\n    end\n    local function helper(a, b) return env(a, b) end\nend\nTable.Method = function(self) hkbFireEvent(\"W_Other\") end\nfunction Table:Other() end\nfunction f12_local3() end\nact(\"特殊効果IDを取得\", 5)",
+    "Functions": [
+      [
+        "SetTurnSpeed",
+        7
+      ],
+      [
+        "Update",
+        10
+      ],
+      [
+        "helper",
+        21
+      ],
+      [
+        "Table.Method",
+        23
+      ],
+      [
+        "Table:Other",
+        24
+      ],
+      [
+        "f12_local3",
+        25
+      ]
+    ],
+    "In": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "SetTurnSpeed",
+      "SetTurnSpeed",
+      "SetTurnSpeed",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Table.Method",
+      "Table:Other",
+      "f12_local3",
+      "f12_local3",
+      null
+    ],
+    "Literals": {
+      "W_Aim": [
+        3
+      ],
+      "W_Attack": [
+        13,
+        14
+      ],
+      "W_Other": [
+        23
+      ],
+      "a \\\"quoted\\\" one": [
+        15
+      ],
+      "it": [
+        15
+      ],
+      "s": [
+        15
+      ],
+      "特殊効果IDを取得": [
+        26
+      ]
+    },
+    "Definitions": {
+      "SetTurnSpeed": 7,
+      "Update": 10,
+      "helper": 21,
+      "Table.Method": 23,
+      "Table:Other": 24,
+      "f12_local3": 25
+    }
+  },
+  {
+    "Name": "official",
+    "Text": "HasSpEffect = 12345\nAdjustedNow = 1\nfunction Update()\n    if env(\"特殊効果IDを取得\", 100) == 1 and env('AI行動タイプを取得') then\n        env(\"イベントからのコマンドIDを取得\", 1)\n        env(\"イベントからのコマンドIDを取得\", 2)\n        env(\"なにもない\", 2)\n        env([[AI行動タイプを取得]])\n        env(\"AI行動タイプ\\を取得\")\n        x.env(\"AI行動タイプを取得\")\n    end\nend",
+    "Functions": [
+      [
+        "Update",
+        2
+      ]
+    ],
+    "In": [
+      null,
+      null,
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      "Update",
+      null
+    ],
+    "Literals": {
+      "AI行動タイプ\\を取得": [
+        8
+      ],
+      "AI行動タイプを取得": [
+        3,
+        9
+      ],
+      "なにもない": [
+        6
+      ],
+      "イベントからのコマンドIDを取得": [
+        4,
+        5
+      ],
+      "特殊効果IDを取得": [
+        3
+      ]
+    },
+    "Definitions": {
+      "Update": 2
+    }
+  },
+  {
+    "Name": "empty",
+    "Text": "",
+    "Functions": [],
+    "In": [
+      null,
+      null
+    ],
+    "Literals": {},
+    "Definitions": {}
+  },
+  {
+    "Name": "no_calls",
+    "Text": "x = 1\nfunction a() end",
+    "Functions": [
+      [
+        "a",
+        1
+      ]
+    ],
+    "In": [
+      null,
+      "a",
+      null
+    ],
+    "Literals": {},
+    "Definitions": {
+      "a": 1
+    }
+  },
+  {
+    "Name": "lines",
+    "Text": "function a()\nend\n\n  function b() 'x' end\nc=function() end\n\"x\"\n",
+    "Functions": [
+      [
+        "a",
+        0
+      ],
+      [
+        "b",
+        3
+      ],
+      [
+        "c",
+        4
+      ]
+    ],
+    "In": [
+      "a",
+      "a",
+      "a",
+      "a",
+      "c",
+      "c",
+      "c",
+      null
+    ],
+    "Literals": {
+      "x": [
+        3,
+        5
+      ]
+    },
+    "Definitions": {
+      "a": 0,
+      "b": 3,
+      "c": 4
+    }
+  }
+]

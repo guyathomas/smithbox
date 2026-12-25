@@ -16,6 +16,7 @@ use crate::behavior_core::{
 };
 use crate::doc_model::{gone, FieldMeta, HavokDoc, IndexRole, Place};
 use crate::editor_ui::HavokViews;
+use crate::scripts::{find_function, FoundFunction};
 
 /// So many of the categories of a selector are named in its row, and in the tip.
 const IN_ROW: usize = 6;
@@ -26,6 +27,7 @@ pub(super) struct Links<'a> {
     words: Arc<Localization>,
     doc: &'a HavokDoc,
     symbols: Arc<Symbols>,
+    file: Option<u32>,
     /// The name of the binder, which is that of the character.
     character: Option<&'a str>,
     animations: Option<Arc<CharacterAnimations>>,
@@ -45,10 +47,10 @@ const ROLES: [IndexRole; 4] = [IndexRole::Event, IndexRole::Variable, IndexRole:
 
 impl<'a> Links<'a> {
     /// `None` for a file that is no behavior.
-    pub fn of(project: &'a Project, doc: &'a HavokDoc, character: Option<&'a str>) -> Option<Self> {
+    pub fn of(project: &'a Project, doc: &'a HavokDoc, file: Option<u32>, character: Option<&'a str>) -> Option<Self> {
         let symbols = Symbols::of(doc)?;
         let animations = character.and_then(|character| Animations::get(project, character));
-        Some(Self { project, words: project.shared.get::<Localization>(), doc, symbols, character, animations })
+        Some(Self { project, words: project.shared.get::<Localization>(), doc, symbols, file, character, animations })
     }
 
     fn behavior(&self) -> Behavior<'_> {
@@ -85,11 +87,46 @@ impl<'a> Links<'a> {
             }
         }
         self.binding(owner, field, index, row);
+        self.callback(owner, field, value, row);
         match meta {
             Some(FieldMeta { animation_name: true, .. }) => self.clip(value, row),
             Some(FieldMeta { animation_id: true, .. }) => self.selector(value, row),
             _ => {}
         }
+    }
+
+    /// `BehaviorScriptRow`: where a script defines the function that a script generator calls. The games name some that none has, so
+    /// it isn't an error.
+    fn callback(&self, owner: &Place, field: &str, value: &Plain, row: &mut PropertyRow) {
+        let Some(function) = value.as_str().filter(|value| !value.is_empty()) else { return };
+        let is_callback = field.starts_with("on") && field.ends_with("Script");
+        if !is_callback || self.behavior().class_name(owner) != "hkbScriptGenerator" {
+            return;
+        }
+        let Some(file) = self.file else { return };
+        let label = self.words.get("HAVOK_ScriptRow_Label");
+        // It is stored with its brackets: Update()
+        let function = function.replace("()", "");
+        let function = function.trim();
+        row.decorations.push(match find_function(self.project, file, function) {
+            FoundFunction::NoScripts => return,
+            FoundFunction::Unread(names) => {
+                Decoration::hint(self.words.format("HAVOK_EventView_Scripts_Loading", &[&names]))
+            }
+            FoundFunction::Found { script, line } => {
+                let place = self.words.format("HAVOK_ScriptRow_Found", &[&script, &line]);
+                Decoration::Reference {
+                    text: format!("{label} {place}"),
+                    tip: Some(self.words.format("HAVOK_ScriptRow_Found_TT", &[&function])),
+                    command: Some(format!("{BEHAVIOR}/script/{script}/{line}")),
+                    new_view: None,
+                }
+            }
+            FoundFunction::Missing(names) => Decoration::Warning {
+                text: self.words.format("HAVOK_ScriptRow_Not_Found", &[&names]),
+                tip: Some(self.words.format("HAVOK_ScriptRow_Not_Found_TT", &[&function])),
+            },
+        });
     }
 
     /// `BehaviorIndexRow`: the name of an event, a variable or a state, and a list to pick another from.

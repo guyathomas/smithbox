@@ -1,0 +1,18 @@
+-- What the actions of c2010 do, for the browser test
+function ExecEvent(name)
+    ResetEventState()
+    hkbFireEvent(name)
+end
+
+function Update()
+    if env(1116, 100) == TRUE then
+        ExecEvent("W_Move")
+    else
+        ExecEvent("W_Idle")
+    end
+end
+
+function Attack()
+    ExecEvent("W_Move")
+    ExecEvent("W_Nowhere")
+end

@@ -11,11 +11,13 @@
   import Objects from './Objects.svelte'
   import Outline from './Outline.svelte'
   import Register from './Register.svelte'
-  import { useBehavior } from './shared.svelte'
+  import { useBehavior, useScripts } from './shared.svelte'
 
   const behavior = useBehavior()
   const { api, havok, of, info, options } = behavior
   const shown = $derived(info.value)
+  // The events and the properties say what the scripts have about them
+  const scripts = useScripts(behavior)
 
   const actions = actionsOf(behavior)
   const context = 'behavior/contents'
@@ -66,7 +68,7 @@
 {:else if shown?.contents === 'Outline'}
   <Outline {behavior} info={shown} />
 {:else if shown?.contents === 'Events' || shown?.contents === 'Variables'}
-  {#key shown.contents}<Names {behavior} info={shown} />{/key}
+  {#key shown.contents}<Names {behavior} info={shown} hasScripts={!!scripts.value?.scripts.length} />{/key}
 {:else if shown}
   {#key shown.contents}<Objects {behavior} info={shown} />{/key}
 {/if}

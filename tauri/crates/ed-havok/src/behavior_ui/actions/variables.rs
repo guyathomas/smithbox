@@ -9,6 +9,7 @@ use super::forms::{Page, Values};
 use super::Made;
 use crate::behavior_ops::{BehaviorEdit, BindableMember, VariableType};
 use crate::doc_model::{HavokMeta, IndexRole, Place};
+use crate::scripts::naming;
 
 impl Shown<'_> {
     fn count(&self, role: IndexRole) -> usize {
@@ -98,6 +99,9 @@ pub(super) fn add_event(page: &mut Page, values: &Values) {
     page.muted("HAVOK_BehaviorActions_Add_Event_Note", &[&count]);
 }
 
+/// Of so many events the scripts are named.
+const MOST: usize = 8;
+
 pub(super) fn delete_events(page: &mut Page, events: &[i32]) {
     let (shown, behavior) = (page.shown, page.shown.behavior());
     page.form.is_deletion = true;
@@ -107,6 +111,12 @@ pub(super) fn delete_events(page: &mut Page, events: &[i32]) {
     }
     let deletion = behavior.describe_delete_events(&shown.event_uses(), events);
     page.notes(deletion.notes(behavior, &shown.project.shared.get::<Localization>()));
+    let names = events.iter().filter_map(|event| behavior.names(IndexRole::Event)?.get(*event));
+    for name in names.take(MOST) {
+        for (script, lines) in naming(shown.project, shown.file, name) {
+            page.warning("HAVOK_BehaviorActions_Delete_Event_Script", &[&script, &lines.to_string()]);
+        }
+    }
     page.warning("HAVOK_BehaviorActions_Delete_Event_Warning", &[]);
     page.muted("HAVOK_BehaviorActions_Delete_Undo_Note", &[]);
 }

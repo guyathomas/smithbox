@@ -1,0 +1,6 @@
+-- What all characters share
+TRUE = 1
+FALSE = 0
+
+function ResetEventState()
+end

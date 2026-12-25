@@ -4,7 +4,7 @@ use sb_contract::*;
 use sb_edit::Edit;
 use serde_json::{json, Value};
 
-use super::{elden_ring, World};
+use super::{elden_ring, Files, World};
 
 /// A view with the graph that the enemies share, as the project has it.
 pub struct Page(pub World);
@@ -13,7 +13,11 @@ pub const OUTLINE: &str = "behavior/outline";
 
 impl Page {
     pub fn new() -> Self {
-        let world = World::of(ProjectType::ER, &elden_ring());
+        Self::with(&elden_ring())
+    }
+
+    pub fn with(files: &Files) -> Self {
+        let world = World::of(ProjectType::ER, files);
         world.navigate("behavior", &["select", "c2010", "c9997.hkx"]).unwrap();
         world.follow("behavior").unwrap();
         world.task::<()>("behavior/changes/load", json!({ "view": 0 })).unwrap();
