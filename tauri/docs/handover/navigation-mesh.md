@@ -14,12 +14,12 @@ Core VI, Nightreign, Duskbloods), NVM files with MCP and MCG (Demon's Souls, Dar
 | maptools-recast | `crates/sb-recast` | done, pull request 56 |
 | maptools-nav-model | `crates/sb-navmesh/src/nav_model` | done, pull request 56 |
 | maptools-nav-rules | `src/nav_rules`, and `src/nav_stitch` for joining navmeshes | done, written again on 2026-12-27 |
-| maptools-nav-nvm | `src/nav_nvm` | not started |
+| maptools-nav-nvm | `src/nav_nvm`, and `src/nav_rules/face_add.rs` and `face_remove.rs` | done, written again on 2026-12-27 |
 | maptools-nav-ngp | `src/nav_ngp` | not started |
 | maptools-nav-generate | `src/nav_generate` | not started |
 
 There was a first version of the last four, in a patch beside this page that was never in the repository. It is lost, so they are being
-written again from the C#, in the order of the table. Every module has a page in `docs/formats`: recast, nav-model, nav-rules, nav-stitch.
+written again from the C#, in the order of the table. Every module has a page in `docs/formats`: recast, nav-model, nav-rules, nav-stitch, nav-nvm.
 Each says what is ported, what differs from C# on purpose, and what no test shows. Read the page of a module first.
 `docs/map-maptools-2.md` says which C# files belong to which package. NavigationFaceAdd.cs and NavigationFaceRemove.cs belong to
 maptools-nav-nvm, and serve both Havok and NVM meshes.
@@ -41,7 +41,7 @@ maptools-nav-nvm, and serve both Havok and NVM meshes.
 - **.NET's order and rounding.** `List.Sort` is unstable. Where equal elements can occur, use `sb_recast::sort_unstable_dotnet`. Products of
   matrices and `Transform` fuse multiply and add; use `sb_io::numerics`.
 - **One generator at a time.** `dotnet run --project parity -c Release-linux -p:Only=MaptoolsNavRules -- MaptoolsNavRules` compiles only
-  that file and `NavWorld.cs`, so a generator can't use a class of another one.
+  that file, `NavWorld.cs` and `NavScript.cs`, so a generator can't use a class of another one.
 - **Size of the fixtures.** Those of `sb-navmesh` should stay about 2 MB together. Make cases on both sides from the same steps, and
   keep only hashes of the results.
 - **Maps change when a generator runs.** Another version of .NET compresses the files under `tests/fixtures/maps` in another way, with

@@ -13,9 +13,10 @@ use sb_hkgeom::nav_volume::{NavCell, NavVolume};
 use sb_io::Vector3;
 use sb_navmesh::nav_model::{EditError, NavigationMap, NavmeshFile};
 use sb_navmesh::nav_rules::blocker::NavBlocker;
+use sb_navmesh::nav_rules::face_add::{self, FaceCorner};
 use sb_navmesh::nav_rules::user_edges::{self, EdgeMoves, UserEdgeLink};
 use sb_navmesh::nav_rules::vertex_edit::{self, VertexFile};
-use sb_navmesh::nav_rules::{clearance, cost_graph, validator, volume_envelope};
+use sb_navmesh::nav_rules::{clearance, cost_graph, face_remove, validator, volume_envelope};
 use sb_navmesh::nav_stitch::{segment_distance, EdgeFit};
 use serde_json::{json, Value};
 
@@ -145,10 +146,11 @@ fn moves(args: &Value) -> Vec<(usize, Vector3)> {
 }
 
 fn edited(file: &VertexFile) -> Value {
+    let file = &file.vertices;
     let (low, high) = file.world_bounds();
     json!({
         "Revision": file.revision(), "MovedCount": file.moved_count(), "IsEdited": file.is_edited(),
-        "Hash": hash_of(file.vertices().iter().copied().chain([low, high])),
+        "Hash": hash_of(file.now().iter().copied().chain([low, high])),
     })
 }
 
@@ -200,6 +202,38 @@ fn check_meshes(world: &str) {
                 let owner = user_edges::owner_of_user_edge(&now.mesh, edge);
                 user_edges::remove(&mut now.mesh, &mut now.caches, edge)
                     .map(|moves| json!({ "Owner": owner, "Map": moved(&moves, count) }))
+            }
+            "AddFace" => {
+                let corner = |corner: &Value| match usize::try_from(corner["V"].as_i64().unwrap()) {
+                    Ok(vertex) => FaceCorner::Existing(vertex),
+                    Err(_) => FaceCorner::New(point(&corner["P"])),
+                };
+                let corners = args["Corners"].as_array().unwrap().iter().map(corner).collect::<Vec<_>>();
+                let connected = args["Connected"].as_i64().unwrap() as i32;
+                face_add::add(now.write(), &corners.try_into().unwrap(), &|edge| edge == connected).map(|added| {
+                    now = Mesh::new(added.document);
+                    json!({
+                        "Face": added.face, "Joined": added.joined, "NewVertices": added.new_vertices,
+                        "DataFrom": added.data_from.map_or(-1, |face| face as i32),
+                        "GraphRebuilt": added.is_graph_rebuilt, "FirstEdge": added.first_edge,
+                        "Map": moved(&added.edges, count), "Clearance": clearance_value(&added.clearance),
+                    })
+                })
+            }
+            "RemoveFace" => {
+                let face = args["Face"].as_i64().unwrap() as usize;
+                let faces = now.mesh.faces.len() as i32;
+                face_remove::remove(now.write(), face).map(|removed| {
+                    now = Mesh::new(removed.document);
+                    let map = |other: i32| face_remove::moved_face(face, other).to_le_bytes();
+                    let faces = (0..faces).fold(Hash::new(), |hash, other| hash.bytes(&map(other)));
+                    json!({
+                        "LinksRemoved": removed.links_removed, "VerticesRemoved": removed.vertices_removed,
+                        "Opened": removed.opened, "GraphRebuilt": removed.is_graph_rebuilt,
+                        "Map": moved(&removed.edges, count), "Faces": faces.to_string(),
+                        "Clearance": clearance_value(&removed.clearance),
+                    })
+                })
             }
             "Strip" => {
                 now = read();
@@ -260,15 +294,16 @@ fn check_meshes(world: &str) {
                 Ok(edited(file.as_ref().unwrap()))
             }
             "MoveWorld" => {
-                let near = vertex_file().falloff(point(&args["At"]), number(&args["Inner"]), number(&args["Radius"]));
-                file.as_mut().unwrap().move_world(&near, point(&args["By"]));
+                let near =
+                    vertex_file().vertices.falloff(point(&args["At"]), number(&args["Inner"]), number(&args["Radius"]));
+                file.as_mut().unwrap().vertices.move_by(&near, point(&args["By"]));
                 let hash = near.iter().fold(Hash::new().bytes(&(near.len() as i32).to_le_bytes()), |hash, near| {
                     hash.bytes(&(near.0 as i32).to_le_bytes()).bytes(&near.1.to_le_bytes())
                 });
                 Ok(json!({ "Near": hash.to_string(), "File": edited(file.as_ref().unwrap()) }))
             }
             "OffsetWorld" => {
-                file.as_mut().unwrap().offset_world(&moves(args));
+                file.as_mut().unwrap().vertices.move_each(&moves(args));
                 Ok(edited(file.as_ref().unwrap()))
             }
             "RayCast" => {
@@ -280,11 +315,11 @@ fn check_meshes(world: &str) {
                 })))
             }
             "ResetVertices" => {
-                file.as_mut().unwrap().reset();
+                file.as_mut().unwrap().vertices.reset();
                 Ok(edited(file.as_ref().unwrap()))
             }
             "Build" => {
-                let vertices = vertex_file().vertices();
+                let vertices = vertex_file().vertices.now();
                 assert!(vertex_edit::build(&now.document, &vertices[1..]).unwrap().is_none());
                 let (built, changed) = vertex_edit::build(&now.document, vertices).unwrap().unwrap();
                 let mut result = clearance_value(&changed);

@@ -16,7 +16,7 @@ mod issue;
 pub(crate) mod map;
 pub(crate) mod mesh;
 pub(crate) mod queue;
-mod reader;
+pub(crate) mod reader;
 mod remap;
 mod settings;
 

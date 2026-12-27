@@ -14,7 +14,10 @@ It was written again from the C# on 2026-12-27, because the first version was lo
 - `cost_graph`: the coarse graph of Bloodborne, Dark Souls III and Sekiro for long paths: making, checking and moving it
   (NavigationCostGraph.cs)
 - `clearance`: how large a character can pass where, worked out again around moved vertices (NavigationClearance.cs)
-- `vertex_edit`: moving vertices, with the ray, the falloff and the finished file (NavigationVertexEdit.cs)
+- `vertex_edit`: moving vertices, with the ray and the finished file (NavigationVertexEdit.cs). `moving` has what the NVM and
+  NGP modes share with it: which vertices move, and how far
+- `face_add` and `face_remove`: adding a triangle and removing a face, with links, caches, face trees and the cost graph
+  (NavigationFaceAdd.cs and NavigationFaceRemove.cs; their NVM halves are in [nav-nvm](nav-nvm.md))
 - `blocker`: a box whose inside is cut out of polygons (NavigationBlocker.cs)
 - `volume_envelope`: the lines around the space of a fly volume (NavigationVolumeEnvelope.cs)
 
@@ -37,7 +40,7 @@ It was written again from the C# on 2026-12-27, because the first version was lo
   of all issues are compared through a hash
 - `*.hkx`: the smallest navmesh of each map with two clearance caches, which the made maps don't have. The values are those
   that the C# code works out if every vertex counts as moved
-- `*.meshes.jsonl`: links, cost graphs, clearances and vertex edits on that mesh. After each step the bytes of the whole file
+- `*.meshes.jsonl`: links, cost graphs, clearances, vertex edits, and added and removed faces on that mesh. After each step the bytes of the whole file
   are compared. Some runs begin with a damaged cache
 - `shapes.json`: boxes, fly volumes and pairs of edges
 

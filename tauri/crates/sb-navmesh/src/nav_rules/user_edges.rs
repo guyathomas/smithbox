@@ -40,21 +40,39 @@ pub struct UserEdgeLink {
 
 /// Where the edges of a mesh are after an edit.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct EdgeMoves {
+pub struct EdgeMoves(Vec<EdgeStep>);
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum EdgeStep {
     /// The new places of added edges, sorted
-    added: Vec<i32>,
+    Added(Vec<i32>),
     /// The old places of removed edges, sorted
-    removed: Vec<i32>,
+    Removed(Vec<i32>),
 }
 
 impl EdgeMoves {
     /// The new place of an old edge, or -1 for a removed one.
     pub fn map(&self, edge: i32) -> i32 {
-        if self.removed.contains(&edge) {
-            return -1;
-        }
-        let edge = edge - self.removed.iter().filter(|&&removed| removed < edge).count() as i32;
-        self.added.iter().fold(edge, |edge, &added| if edge < added { edge } else { edge + 1 })
+        self.0.iter().fold(edge, |edge, step| match step {
+            _ if edge < 0 => -1,
+            EdgeStep::Added(added) => added.iter().fold(edge, |edge, &added| edge + i32::from(edge >= added)),
+            EdgeStep::Removed(removed) if removed.contains(&edge) => -1,
+            EdgeStep::Removed(removed) => edge - removed.iter().filter(|&&removed| removed < edge).count() as i32,
+        })
+    }
+
+    pub(crate) fn added(places: Vec<i32>) -> Self {
+        Self(vec![EdgeStep::Added(places)])
+    }
+
+    pub(crate) fn removed(places: Vec<i32>) -> Self {
+        Self(vec![EdgeStep::Removed(places)])
+    }
+
+    /// These moves, and then others.
+    pub(crate) fn then(mut self, next: Self) -> Self {
+        self.0.extend(next.0);
+        self
     }
 }
 
@@ -186,7 +204,7 @@ pub fn add(
     let [forward, back] = places;
     mesh.edges[forward as usize].opposite_edge = back as u32;
     mesh.edges[back as usize].opposite_edge = forward as u32;
-    let moves = EdgeMoves { added: vec![forward.min(back), forward.max(back)], removed: Vec::new() };
+    let moves = EdgeMoves::added(vec![forward.min(back), forward.max(back)]);
     Ok((places, moves))
 }
 
@@ -263,7 +281,7 @@ pub fn remove(mesh: &mut NavMesh, caches: &mut [ClearanceCache], edge: i32) -> E
     for vertex in vertices.into_iter().rev() {
         remove_vertex(mesh, caches, vertex)?;
     }
-    Ok(EdgeMoves { added: Vec::new(), removed: edges.into_iter().rev().map(|(edge, _)| edge).collect() })
+    Ok(EdgeMoves::removed(edges.into_iter().rev().map(|(edge, _)| edge).collect()))
 }
 
 /// The face that a user edge is of.
@@ -271,8 +289,8 @@ pub fn owner_of_user_edge(mesh: &NavMesh, edge: i32) -> Option<usize> {
     mesh.faces.iter().position(|face| face.num_user_edges > 0 && user_edges_of(face).contains(&edge))
 }
 
-/// An opposite edge in the same navmesh.
-fn local(packed: u32) -> Option<i32> {
+/// An opposite edge or face in the same navmesh.
+pub(crate) fn local(packed: u32) -> Option<i32> {
     (packed >> 22 == 0).then_some(packed as i32)
 }
 

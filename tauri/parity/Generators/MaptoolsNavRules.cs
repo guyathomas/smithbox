@@ -1,8 +1,6 @@
 using System.Numerics;
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Andre.IO.VFS;
 using Havok;
 using Havok.Files;
@@ -21,18 +19,9 @@ public sealed class MaptoolsNavRules : IFixtureGenerator
 {
     public string Crate => "sb-navmesh";
 
-    private static readonly JsonSerializerOptions Options = new()
-    {
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-        NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals,
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-        IncludeFields = true,
-        Converters = { new JsonStringEnumConverter() },
-    };
-
     public void Generate(Fixtures fixtures)
     {
-        fixtures.Bytes("nav_rules/shapes.json", JsonSerializer.SerializeToUtf8Bytes(new Shapes().Run(), Options));
+        fixtures.Bytes("nav_rules/shapes.json", JsonSerializer.SerializeToUtf8Bytes(new Shapes().Run(), Script.Options));
         foreach (var kind in NavWorld.Kinds)
         {
             var fs = new RealVirtualFileSystem(NavWorld.Write(fixtures, kind), true);
@@ -73,6 +62,9 @@ public sealed class MaptoolsNavRules : IFixtureGenerator
                     cache.m_mcpData.Add((dynamic)Activator.CreateInstance(cache.m_mcpData.GetType().GetGenericArguments()[0]));
                 for (int i = 0; i < mesh.m_vertices.Count; i++)
                     cache.m_vertexClearances.Add((byte)0);
+                // As in the games' files, where all faces are worked out
+                if (ceiling > 2)
+                    cache.m_uncalculatedFacesLowerBound = mesh.m_faces.Count;
                 dynamic data = Activator.CreateInstance(seeding.m_cacheDatas.GetType().GetGenericArguments()[0]);
                 data.m_initialCache = cache;
                 seeding.m_cacheDatas.Add(data);
@@ -83,58 +75,6 @@ public sealed class MaptoolsNavRules : IFixtureGenerator
     }
 
     private static List<Vector3> Positions(IHavokNavMeshEdit mesh) => mesh.m_vertices.Select(v => new Vector3(v.X, v.Y, v.Z)).ToList();
-
-    /// <summary>FNV-1a over little-endian values.</summary>
-    private sealed class Hash
-    {
-        private ulong _value = 0xcbf29ce484222325;
-
-        public Hash Add(ReadOnlySpan<byte> bytes)
-        {
-            foreach (byte b in bytes)
-                _value = (_value ^ b) * 0x100000001b3;
-            return this;
-        }
-
-        public Hash Add(int value) => Add(BitConverter.GetBytes(value));
-        public Hash Add(float value) => Add(BitConverter.SingleToInt32Bits(value));
-        public Hash Add(Vector3 v) => Add(v.X).Add(v.Y).Add(v.Z);
-        public override string ToString() => _value.ToString("x16");
-        public static string Of(string text) => new Hash().Add(Encoding.UTF8.GetBytes(text)).ToString();
-    }
-
-    private static int[] Matrix(Matrix4x4 m) =>
-        new[] { m.M11, m.M12, m.M13, m.M14, m.M21, m.M22, m.M23, m.M24, m.M31, m.M32, m.M33, m.M34, m.M41, m.M42, m.M43, m.M44 }.Select(BitConverter.SingleToInt32Bits).ToArray();
-
-    private static float[] Floats(Vector3 v) => [v.X, v.Y, v.Z];
-
-    /// <summary>What the scripts share: seeded random values and the lines.</summary>
-    private abstract class Script(string seed)
-    {
-        protected readonly Random Random = new(seed.Aggregate(13, (hash, c) => hash * 31 + c));
-        private readonly StringBuilder _lines = new();
-
-        protected float Between(float min, float max) => MathF.Round(min + (max - min) * Random.NextSingle(), 3);
-        protected Vector3 Between3(float size) => new(Between(-size, size), Between(-size, size), Between(-size, size));
-        protected bool Sometimes(double chance) => Random.NextDouble() < chance;
-        protected T Of<T>(IReadOnlyList<T> list) => list[Random.Next(list.Count)];
-        protected void Line(object line) => _lines.Append(JsonSerializer.Serialize(line, Options)).Append('\n');
-        protected byte[] Lines => Encoding.UTF8.GetBytes(_lines.ToString());
-
-        /// <summary>Whether a step went through: what C# throws at is left out.</summary>
-        protected static bool Try(Action step)
-        {
-            try
-            {
-                step();
-                return true;
-            }
-            catch (Exception e) when (e is ArgumentException or IndexOutOfRangeException or InvalidOperationException or NullReferenceException or KeyNotFoundException)
-            {
-                return false;
-            }
-        }
-    }
 
     private sealed record Change(string What, int I, int J, int K, int Value, string Name = null);
 
@@ -331,11 +271,11 @@ public sealed class MaptoolsNavRules : IFixtureGenerator
 
         private void Done(string op, object args, object result, string error = null) => Line(new { Op = op, Args = args, Result = result, Error = error, State = State() });
 
-        private static string Map(NavUserEdgeResult result, int count)
+        private static string Map(Func<int, int> map, int count)
         {
             var hash = new Hash();
             for (int e = 0; e < count; e++)
-                hash.Add(result.EdgeMap(e));
+                hash.Add(map(e));
             return hash.ToString();
         }
 
@@ -357,6 +297,7 @@ public sealed class MaptoolsNavRules : IFixtureGenerator
                 Graph();
             Vertices();
             Clearances();
+            Faces();
             return Lines;
         }
 
@@ -407,7 +348,7 @@ public sealed class MaptoolsNavRules : IFixtureGenerator
             var (args, link) = Link();
             int count = Mesh.m_edges.Count;
             var result = NavUserEdges.Add(Mesh, Caches, link);
-            Done("Add", args, result.Ok ? new { result.Edges, Map = Map(result, count) } : null, result.Error);
+            Done("Add", args, result.Ok ? new { result.Edges, Map = Map(result.EdgeMap, count) } : null, result.Error);
         }
 
         private void Remove()
@@ -418,7 +359,7 @@ public sealed class MaptoolsNavRules : IFixtureGenerator
             int edge = original < count && Sometimes(0.9) ? Random.Next(original, count) : Random.Next(-1, count + 1);
             int owner = NavUserEdges.OwnerOfUserEdge(mesh, edge);
             var result = NavUserEdges.Remove(mesh, Caches, edge);
-            Done("Remove", new { Edge = edge }, result.Ok ? new { Owner = owner, Map = Map(result, count) } : null, result.Error);
+            Done("Remove", new { Edge = edge }, result.Ok ? new { Owner = owner, Map = Map(result.EdgeMap, count) } : null, result.Error);
         }
 
         /// <summary>Takes all links and caches away.</summary>
@@ -550,6 +491,69 @@ public sealed class MaptoolsNavRules : IFixtureGenerator
             }
         }
 
+        /// <summary>Adds and removes faces, with and without links and caches.</summary>
+        private void Faces()
+        {
+            for (int session = 0; session < 5; session++)
+            {
+                if (session == 3)
+                    Strip();
+                else
+                {
+                    Reset();
+                    Done("Reset", null, null);
+                }
+                if (session == 2)
+                    Again(() => SpoilCache());
+                // Until one is left, in the last
+                int steps = session == 4 ? Mesh.m_faces.Count : 14;
+                for (int i = 0; i < steps; i++)
+                    Again(session == 4 ? () => RemoveFace(Random.Next(Mesh.m_faces.Count)) : Random.Next(5) switch { 0 => Add, 1 or 2 => () => RemoveFace(Random.Next(-1, Mesh.m_faces.Count + 1)), _ => AddFace });
+            }
+        }
+
+        private void AddFace()
+        {
+            var mesh = Mesh;
+            int original = NavUserEdges.OriginalEdgeCount(mesh);
+            Vector3 At(int vertex) => new(mesh.m_vertices[vertex].X, mesh.m_vertices[vertex].Y, mesh.m_vertices[vertex].Z);
+            var open = mesh.m_edges.Take(original).Where(e => e.m_oppositeFace == uint.MaxValue).ToList();
+            var edge = open.Count > 0 && Sometimes(0.9) ? Of(open) : mesh.m_edges[Random.Next(mesh.m_edges.Count)];
+            var next = open.Where(e => e.m_a == edge.m_b).ToList();
+            var corners = new List<NavFaceCorner> { NavFaceCorner.Existing(edge.m_b, At(edge.m_b)), NavFaceCorner.Existing(edge.m_a, At(edge.m_a)) };
+            if (next.Count > 0 && Sometimes(0.4))
+                corners.Add(NavFaceCorner.Existing(next[0].m_b, At(next[0].m_b)));
+            else if (Sometimes(0.15))
+            {
+                int any = Of([edge.m_a, Random.Next(mesh.m_vertices.Count), mesh.m_vertices.Count]);
+                corners.Add(NavFaceCorner.Existing(any, Vector3.Zero));
+            }
+            else
+                corners.Add(NavFaceCorner.New((At(edge.m_a) + At(edge.m_b)) / 2 + Between3(Of([0.001f, 1, 3, 20]))));
+            if (Sometimes(0.1))
+                corners[0] = NavFaceCorner.New(Sometimes(0.3) ? corners[2].Point : corners[0].Point + Between3(2));
+            for (int turn = Random.Next(3); turn > 0; turn--)
+                corners = [corners[2], corners[0], corners[1]];
+            if (Sometimes(0.5))
+                corners.Reverse();
+            int connected = Sometimes(0.1) ? mesh.m_edges.IndexOf(edge) : -1;
+            int count = mesh.m_edges.Count;
+            var args = new { Corners = corners.Select(c => c.IsNew ? new { V = -1, P = Floats(c.Point) } : new { V = c.Vertex, P = (float[])null }), Connected = connected };
+            var r = NavFaceAdd.Build(_document, corners, e => e == connected);
+            _document = r.Document ?? _document;
+            Done("AddFace", args, r.Ok ? new { r.Face, r.Joined, r.NewVertices, r.DataFrom, r.GraphRebuilt, r.FirstEdge, Map = Map(r.EdgeMap, count), Clearance = Changed(r.Clearance) } : null, r.Error);
+        }
+
+        private void RemoveFace(int face)
+        {
+            int count = Mesh.m_edges.Count, faces = Mesh.m_faces.Count;
+            var r = NavFaceRemove.Build(_document, face);
+            _document = r.Document ?? _document;
+            Done("RemoveFace", new { Face = face }, r.Ok ? new { r.LinksRemoved, r.VerticesRemoved, r.Opened, r.GraphRebuilt, Map = Map(r.EdgeMap, count), Faces = Map(r.FaceMap, faces), Clearance = Changed(r.Clearance) } : null, r.Error);
+        }
+
+        private static object Changed(NavClearanceResult r) => new { r.Caches, r.Vertices, r.Edges, r.Pairs, r.Skipped };
+
         private void Clearances()
         {
             if (kind.Profile.Sdk == HavokSdk.Hk2014)
@@ -567,7 +571,7 @@ public sealed class MaptoolsNavRules : IFixtureGenerator
                     foreach (var (vertex, by) in moves)
                         Mesh.m_vertices[vertex] += new Vector4(by, 0);
                     var r = NavClearance.Recalculate(Mesh, before, moves.Select(m => m.Vertex).ToHashSet());
-                    Done("Recalculate", new { Moves = moves.Select(Move) }, new { r.Caches, r.Vertices, r.Edges, r.Pairs, r.Skipped });
+                    Done("Recalculate", new { Moves = moves.Select(Move) }, Changed(r));
                 }
             }
         }
