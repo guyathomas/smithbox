@@ -1,0 +1,11 @@
+{
+  "Entries": [
+    { "Key": "MAPWLD_Unsupported", "Text": "Only Elden Ring and Nightreign have a world map." },
+    { "Key": "MAPWLD_Options", "Text": "Mode and map source" },
+    { "Key": "MAPWLD_Brush_Size", "Text": "Brush size" },
+    { "Key": "MAPWLD_Opacity", "Text": "Opacity" },
+    { "Key": "MAPWLD_Search_Values", "Text": "Search the values" },
+    { "Key": "MAPWLD_Step_Brush", "Text": "Paint Map Information" },
+    { "Key": "MAPWLD_Step_Fill", "Text": "Fill Map Information" }
+  ]
+}

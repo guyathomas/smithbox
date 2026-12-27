@@ -1,4 +1,5 @@
-//! The open files of one kind, each a document of the Map Editor. A step of the undo has a whole file: they are small.
+//! The open files of one kind, each a document of the Map Editor. A step of the undo has whole files: they are small, or share
+//! what is large.
 
 use std::collections::BTreeMap;
 use std::mem::swap;
@@ -7,7 +8,7 @@ use std::sync::Arc;
 use ed_map::session::history;
 use sb_containers::DcxType;
 use sb_contract::{
-    Action, AppError, ChangedIds, Changes, Description, DocId, InFile, Part, Project, Result, TaskContext,
+    Action, AppError, ChangedIds, Changes, Description, DocId, HistoryId, InFile, Part, Project, Result, TaskContext,
 };
 use sb_edit::{DocKey, Edit, PendingFile, UnsavedRule};
 use sb_project::project_model::ProjectModel;
@@ -20,7 +21,8 @@ pub trait ListFile: Clone + PartialEq + Send + Sync + 'static {
     /// How the texts about it begin: `_Saved`, `_Failed_Read` and `_Failed_Write`.
     const TEXTS: &'static str;
 
-    fn read(data: &[u8]) -> sb_io::Result<Self>;
+    /// The name is that of the file, without extensions.
+    fn read(name: &str, data: &[u8]) -> sb_io::Result<Self>;
     fn write(&self) -> sb_io::Result<Vec<u8>>;
 }
 
@@ -67,7 +69,8 @@ pub fn is_unsaved<T: ListFile>(project: &Project, path: &VfsPath) -> bool {
 pub fn read<T: ListFile>(model: &ProjectModel, path: &VfsPath) -> Result<(T, DcxType)> {
     let data = model.files.fs().read(path)?;
     let (data, compression) = sb_containers::unwrap_dcx(&data, &Default::default()).in_file(path.as_str())?;
-    Ok((T::read(&data).in_file(path.as_str())?, compression))
+    let name = path.file_name().split('.').next().unwrap_or_default();
+    Ok((T::read(name, &data).in_file(path.as_str())?, compression))
 }
 
 pub fn open<T: ListFile>(cx: &TaskContext, paths: &[VfsPath]) -> Result<()> {
@@ -136,28 +139,51 @@ pub fn edit<T: ListFile>(
     change: impl FnOnce(&mut T) -> Result<()>,
 ) -> Result<()> {
     project.take_back()?;
-    let old = opened::<T>(project, path)?.now.clone();
-    let mut new = (*old).clone();
+    let mut new = (*opened::<T>(project, path)?.now).clone();
     change(&mut new)?;
-    if new != *old {
-        project.execute(history(view), Box::new(Swap { path: path.clone(), name, other: Arc::new(new) }))?;
+    replace(project, history(view), name, vec![(path.clone(), new)])
+}
+
+/// Gives files other contents as one step. Those that stay the same aren't touched.
+pub fn replace<T: ListFile>(
+    project: &mut Project,
+    history: HistoryId,
+    name: String,
+    files: Vec<(VfsPath, T)>,
+) -> Result<()> {
+    project.take_back()?;
+    let mut changed = Vec::new();
+    for (path, new) in files {
+        if new != *opened::<T>(project, &path)?.now {
+            changed.push((path, Arc::new(new)));
+        }
+    }
+    if !changed.is_empty() {
+        project.execute(history, Box::new(Swap { name, files: changed }))?;
     }
     Ok(())
 }
 
 struct Swap<T> {
-    path: VfsPath,
     name: String,
-    other: Arc<T>,
+    /// With what each of them has when the step is on the other side.
+    files: Vec<(VfsPath, Arc<T>)>,
 }
 
 impl<T: ListFile> Swap<T> {
     fn swap(&mut self, project: &mut Project) -> Result<Changes> {
-        let file = project.parts.get_mut::<Store<T>>()?.0.get_mut(&self.path);
-        let file = file.and_then(|file| file.as_mut().ok());
-        let file = file.ok_or_else(|| AppError::not_loaded(format!("{} isn't open", self.path)))?;
-        swap(&mut file.now, &mut self.other);
-        Ok(Changes { docs: vec![file.doc], ids: ChangedIds::All, reveal: None })
+        for (path, _) in &self.files {
+            opened::<T>(project, path)?;
+        }
+        let Store(open) = project.parts.get_mut::<Store<T>>()?;
+        let mut docs = Vec::new();
+        for (path, other) in &mut self.files {
+            if let Some(Ok(file)) = open.get_mut(path) {
+                swap(&mut file.now, other);
+                docs.push(file.doc);
+            }
+        }
+        Ok(Changes { docs, ids: ChangedIds::All, reveal: None })
     }
 }
 
@@ -171,7 +197,8 @@ impl<T: ListFile> Action for Swap<T> {
     }
 
     fn describe(&self) -> Description {
-        Description { name: self.name.clone(), details: Some(self.path.to_string()) }
+        let paths: Vec<_> = self.files.iter().map(|(path, _)| path.as_str()).collect();
+        Description { name: self.name.clone(), details: Some(paths.join("\n")) }
     }
 }
 

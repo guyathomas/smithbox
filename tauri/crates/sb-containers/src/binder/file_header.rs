@@ -82,7 +82,11 @@ impl BinderFileHeader {
 
     /// The file's contents, decompressed if necessary, and the compression they had.
     pub fn contents<'a>(&self, data: &'a [u8], options: &ReadOptions) -> Result<(Cow<'a, [u8]>, DcxType)> {
-        let stored = self.stored_bytes(data)?;
+        self.unpack(self.stored_bytes(data)?, options)
+    }
+
+    /// The contents of a file from its data as it is stored, as [`contents`](Self::contents).
+    pub fn unpack<'a>(&self, stored: &'a [u8], options: &ReadOptions) -> Result<(Cow<'a, [u8]>, DcxType)> {
         if self.flags.is_compressed() {
             let (contents, compression_type) = dcx::decompress_with(stored, options)?;
             Ok((Cow::Owned(contents), compression_type))

@@ -110,7 +110,9 @@
   function view(): MenuItem[] {
     const dock = shell.dock
     if (!dock) return []
-    const all = panelsOf(dock.pages)
+    const all = panelsOf(dock.pages).filter(
+      ([, { games }]) => !games || games.includes(shell.gameOf(shell.selected) ?? 0),
+    )
     const shown = all.length > 1 ? all.filter(([, panel]) => panel.closable !== false) : []
     const items: MenuItem[] = [
       ...shown.map(([id, panel]): MenuItem => ({

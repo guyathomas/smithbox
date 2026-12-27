@@ -42,7 +42,7 @@ pub struct EntryList {
 impl ListFile for EntryList {
     const TEXTS: &'static str = "MAP_Entry_File_List";
 
-    fn read(data: &[u8]) -> sb_io::Result<Self> {
+    fn read(_: &str, data: &[u8]) -> sb_io::Result<Self> {
         Ok(Self { enfl: Enfl::from_bytes(data)?, copied: BTreeMap::new(), blank: BTreeSet::new() })
     }
 

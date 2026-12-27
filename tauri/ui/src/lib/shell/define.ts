@@ -26,6 +26,8 @@ export interface Panel {
   closable?: boolean
   /** One for all views, showing the active one. The others are there once for each view. */
   shared?: boolean
+  /** The numbers of the games that it is for. The View menu of a project of another game doesn't have it. */
+  games?: readonly number[]
 }
 
 export interface Tool {

@@ -50,7 +50,7 @@ struct MapRef {
 impl ListFile for AiThreads {
     const TEXTS: &'static str = "MAP_AI_Thread_Info";
 
-    fn read(data: &[u8]) -> sb_io::Result<Self> {
+    fn read(_: &str, data: &[u8]) -> sb_io::Result<Self> {
         Ok(Self { aith: Aith::from_bytes(data)?, pending: Vec::new() })
     }
 

@@ -77,7 +77,7 @@ fn map_of(file: &BinderFile) -> String {
 impl ListFile for PartTokens {
     const TEXTS: &'static str = "MAP_Parts_Token_ID_List";
 
-    fn read(data: &[u8]) -> sb_io::Result<Self> {
+    fn read(_: &str, data: &[u8]) -> sb_io::Result<Self> {
         let binder = Bnd4::from_bytes(data)?;
         let list = |file: &BinderFile| Ok((map_of(file), read_tokens(&file.bytes)?));
         let lists = binder.files.iter().map(list).collect::<sb_io::Result<_>>()?;

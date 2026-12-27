@@ -5,6 +5,7 @@ pub mod list_files;
 pub mod obj_export;
 pub mod query;
 pub mod selection;
+pub mod world_map;
 
 use sb_contract::Registry;
 
@@ -14,4 +15,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-maptools/obj_export", obj_export::register);
     r.module("ed-maptools/query", query::register);
     r.module("ed-maptools/selection", selection::register);
+    r.module("ed-maptools/world_map", world_map::register);
 }

@@ -33,7 +33,7 @@ const [A, B] = ['m30_00_00_00', 'm31_00_00_00']
 const map = (name: string, doc: number) => ({
   name,
   alias: '',
-  state: 'Open',
+  state: 'Open' as const,
   view: 0,
   open: { doc, root: doc * 10, unsaved: [], saveError: null },
 })

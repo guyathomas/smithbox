@@ -106,6 +106,11 @@ impl BinderArchive {
         file.read_file(&self.bdt)
     }
 
+    /// Reads and decrypts a part of a file.
+    pub fn read_part(&self, file: &FileHeader, offset: usize, length: usize) -> Result<Vec<u8>> {
+        file.read_part(&self.bdt, offset, length)
+    }
+
     /// The file's data as it is, encrypted or not.
     pub fn stored_bytes(&self, file: &FileHeader) -> Result<&[u8]> {
         file.stored_bytes(&self.bdt)

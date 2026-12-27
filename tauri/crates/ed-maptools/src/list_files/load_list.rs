@@ -99,7 +99,7 @@ impl LoadList {
 impl ListFile for LoadList {
     const TEXTS: &'static str = "MAP_Load_List";
 
-    fn read(data: &[u8]) -> sb_io::Result<Self> {
+    fn read(_: &str, data: &[u8]) -> sb_io::Result<Self> {
         Ok(Self::from_bytes(data))
     }
 

@@ -43,6 +43,14 @@ pub trait FileSystem: Send + Sync {
     /// `None` when there is no such file. A file that is there and can't be read is an error.
     fn try_read(&self, path: &VfsPath) -> Result<Option<Arc<[u8]>>>;
 
+    /// A part of a file, for those that are too large to be read whole. Fails when the file ends before it does.
+    fn try_read_part(&self, path: &VfsPath, offset: usize, length: usize) -> Result<Option<Vec<u8>>> {
+        let Some(data) = self.try_read(path)? else { return Ok(None) };
+        let part = offset.checked_add(length).and_then(|end| data.get(offset..end));
+        part.map(|part| Some(part.to_vec()))
+            .ok_or_else(|| AppError::invalid(format!("{path} ends before {offset} + {length} bytes")))
+    }
+
     /// Also `true` when that can't be told, so that reading it gives the reason.
     fn exists(&self, path: &VfsPath) -> bool;
 

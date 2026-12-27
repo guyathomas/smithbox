@@ -231,6 +231,15 @@ impl Bxf4 {
     }
 }
 
+impl Bxf4<BinderFileHeader> {
+    /// Reads only a header (BHD), for data (BDT) that is too large to be read whole.
+    pub fn read_header(bhd: &[u8], options: &ReadOptions) -> Result<Self> {
+        let mut br = Reader::new(false, bhd);
+        br.ignore_asserts = options.ignore_asserts;
+        read_bhf_header(&mut br)
+    }
+}
+
 impl Bxf4Reader {
     pub fn open(bhd_path: &Path, bdt_path: &Path, options: &ReadOptions) -> Result<Self> {
         Self::new(&std::fs::read(bhd_path)?, std::fs::read(bdt_path)?, options)
@@ -239,9 +248,7 @@ impl Bxf4Reader {
     pub fn new(bhd: &[u8], bdt: Vec<u8>, options: &ReadOptions) -> Result<Self> {
         Self::new_with(bdt, DcxType::None, options, |bdt| {
             read_bdf_header(bdt)?;
-            let mut br = Reader::new(false, bhd);
-            br.ignore_asserts = options.ignore_asserts;
-            read_bhf_header(&mut br)
+            Bxf4::read_header(bhd, options)
         })
     }
 }

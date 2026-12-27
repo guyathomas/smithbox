@@ -29,6 +29,9 @@ sb-resources = { path = "../sb-resources" }
 sb-texture = { path = "../sb-texture" }
 sb-viewport = { path = "../sb-viewport" }
 sb-fields.workspace = true
+fancy-regex.workspace = true
+parking_lot.workspace = true
+roxmltree.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
@@ -38,4 +41,5 @@ rayon = "1.10"
 
 [dev-dependencies]
 base64.workspace = true
+sha2 = "0.11"
 sb-msb.workspace = true
