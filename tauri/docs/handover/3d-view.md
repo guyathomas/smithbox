@@ -24,6 +24,7 @@ are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works i
 | renderer-fog | Written, compared with the C# picture by picture, not read by anyone else yet | `src/fog`, with a report in [renderer-fog.md](../formats/renderer-fog.md) |
 | renderer-fx | Written, compared with the C# picture by picture, not read by anyone else yet | `src/particles`, with a report in [renderer-fx.md](../formats/renderer-fx.md) |
 | renderer-collision-navmesh | Written, compared with the C# byte for byte, not read by anyone else yet | `src/collision`, and `nav_volume` in sb-hkgeom, with a report in [renderer-collision-navmesh.md](../formats/renderer-collision-navmesh.md) |
+| renderer-animation | Written, compared with the C# to the bit, not read by anyone else yet | `src/animation.rs`, with a report in [renderer-animation.md](../formats/renderer-animation.md) |
 | renderer-preview-capture | Written, not read by anyone else yet | `src/previews` and `src/viewport_host/capture.rs`, with a report in [renderer-preview-capture.md](../formats/renderer-preview-capture.md) |
 | renderer-shaders-flver-base, renderer-shaders-flver-surfaces | Written, compared with the C# picture by picture, not read by anyone else yet | `src/flver_shaders`, with a report in [renderer-shaders-flver.md](../formats/renderer-shaders-flver.md) |
 | renderer-mesh-proxies | Written, compared with the C#, not read by anyone else yet | `src/mesh_proxies`, with a report in [renderer-mesh-proxies.md](../formats/renderer-mesh-proxies.md) |
