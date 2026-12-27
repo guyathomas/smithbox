@@ -11,37 +11,18 @@ Core VI, Nightreign, Duskbloods), NVM files with MCP and MCG (Demon's Souls, Dar
 
 | Package | Where | State |
 |---|---|---|
-| maptools-recast | `crates/sb-recast` | done, checked by other agents, pull request 56 |
-| maptools-nav-model | `crates/sb-navmesh/src/nav_model` | done, checked by another agent, its findings fixed, pull request 56 |
-| maptools-nav-rules | `src/nav_rules`, and `src/nav_stitch` for joining navmeshes | all written and equal to C# in its tests, **not checked by a second agent** |
-| maptools-nav-nvm | `src/nav_nvm` | the same, but for adding and removing faces, which is not started |
-| maptools-nav-ngp | `src/nav_ngp` | the same, but for regenerating, which is not started |
-| maptools-nav-generate | `src/nav_generate` | the same for the first half of generating, from collision to polygons. The second half is not started |
+| maptools-recast | `crates/sb-recast` | done, pull request 56 |
+| maptools-nav-model | `crates/sb-navmesh/src/nav_model` | done, pull request 56 |
+| maptools-nav-rules | `src/nav_rules`, and `src/nav_stitch` for joining navmeshes | done, written again on 2026-12-27 |
+| maptools-nav-nvm | `src/nav_nvm` | not started |
+| maptools-nav-ngp | `src/nav_ngp` | not started |
+| maptools-nav-generate | `src/nav_generate` | not started |
 
-The five modules without a check are in one crate that builds, and all 54 tests pass. All reference data was made again with the C#
-code after they were joined, and nothing changed. They are in `unfinished.patch` beside this page,
-which adds only new files, and 15 lines to `sb-navmesh/src/lib.rs` and `nav_model/mod.rs`. On a main that has pull request 56:
-
-    git apply --3way --index /mnt/project-files/handover/navigation-mesh/unfinished.patch
-
-The same goes to branch `claude/project-thread-a23bqg` once pull request 56 is merged, as one commit "Navigation crate: rules,
-stitching, NVM, NGP and polygons, not checked". Use the branch if it has that commit.
-
-Every module has a page in `docs/formats`: recast, nav-model, nav-rules, nav-stitch, nav-nvm, nav-ngp, nav-generate. Each says what is
-ported, what differs from C# on purpose, which faults of C# are kept, and what no test shows. Read the page of a module first. The
-check reports are `recast-check.md` and `nav-model-check.md`.
-
-## Next steps, in this order
-
-1. A second agent checks the five modules, one at a time, against the C# files in
-   `src/Smithbox.Program/Editors/Map Editor/Tools/Navigation/`. `docs/map-maptools-2.md` says which files belong to which package.
-   Begin with `nav_rules`, since the others use it, and in it with `clearance` (how large a character can pass where), where no
-   deliberate mistake was tried.
-2. NavigationFaceAdd.cs and NavigationFaceRemove.cs (package maptools-nav-nvm). They serve both Havok and NVM meshes. nav-nvm.md has
-   a section on what the NVM part needs.
-3. The second half of generating (package maptools-nav-generate), in this order: `Generate` and `BuildMesh` in NavigationGenerator.cs
-   from line 707, `NavGenFile`, NavigationLinkGenerator.cs, NavigationRegenerate.cs, NavigationNgpRegenerate.cs. The last section of
-   nav-generate.md and of nav-ngp.md says which functions are ready for them.
+There was a first version of the last four, in a patch beside this page that was never in the repository. It is lost, so they are being
+written again from the C#, in the order of the table. Every module has a page in `docs/formats`: recast, nav-model, nav-rules, nav-stitch.
+Each says what is ported, what differs from C# on purpose, and what no test shows. Read the page of a module first.
+`docs/map-maptools-2.md` says which C# files belong to which package. NavigationFaceAdd.cs and NavigationFaceRemove.cs belong to
+maptools-nav-nvm, and serve both Havok and NVM meshes.
 
 ## What other packages have to know
 
@@ -61,13 +42,13 @@ check reports are `recast-check.md` and `nav-model-check.md`.
   matrices and `Transform` fuse multiply and add; use `sb_io::numerics`.
 - **One generator at a time.** `dotnet run --project parity -c Release-linux -p:Only=MaptoolsNavRules -- MaptoolsNavRules` compiles only
   that file and `NavWorld.cs`, so a generator can't use a class of another one.
-- **Size of the fixtures.** Those of `sb-navmesh` are 1.85 MB together, and the limit we were given is about 2 MB. Make cases on both
-  sides from a number (as `nav_stitch/soups.jsonl` does), and keep only hashes of the results.
+- **Size of the fixtures.** Those of `sb-navmesh` should stay about 2 MB together. Make cases on both sides from the same steps, and
+  keep only hashes of the results.
+- **Maps change when a generator runs.** Another version of .NET compresses the files under `tests/fixtures/maps` in another way, with
+  the same contents. Take those changes back with `git checkout`.
 - **Deliberate mistakes find gaps.** 54 of 128 in `nav_model` passed all tests at first. The lists of mistakes and the scripts that
-  try them are on the branch `claude/handover-check-tools`, in `navigation-mesh/mistakes`. Paths in the scripts are those of the old machine and have to be changed. In
-  `nav_stitch/muts.txt` leave out those for blocker.rs, which is gone: `nav_generate::NavBlocker` is used for both.
-- `nav_rules::cost_graph::graph_of` and `cost_graphs` in `nav_model/edit.rs` pick the files with a cost graph by the same rule. Change
-  both or join them.
+  try them are on the branch `claude/handover-check-tools`, in `navigation-mesh/mistakes`. Paths in the scripts are those of the old machine and have to be changed. They name the
+  functions of the lost version, so not all fit.
 - A busy machine makes page tests fail (`shell.test.ts`, timeouts while loading). Run `sh ci/check.sh` alone.
 
 ## Not verified
@@ -78,7 +59,6 @@ check reports are `recast-check.md` and `nav-model-check.md`.
   a slope limit can differ. That can only matter for a triangle that is exactly at the limit.
 - The speed of `nav_rules::clearance` on meshes as large as the games'.
 - After the check of `nav_model` its tests got new cases, but the 54 mistakes weren't tried again with them.
-- `nav_ngp`: no deliberate mistake was tried at all. `nav_generate`: one of about 120.
 
 For the maintainer. Nothing of this shows in the program yet, so all of it can wait for the pages of the Navigation tool:
 

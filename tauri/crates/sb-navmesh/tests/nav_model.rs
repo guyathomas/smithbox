@@ -7,7 +7,7 @@ use std::sync::Arc;
 use common::*;
 use sb_containers::{write_file, DcxType};
 use sb_hkgeom::nav::NavMesh;
-use sb_io::{Matrix4x4, Vector3};
+use sb_io::Vector3;
 use sb_navmesh::nav_model::edit::{self, ModelEdit};
 use sb_navmesh::nav_model::gates::{self, GateEdit, GateState, GateStatus};
 use sb_navmesh::nav_model::overlay::{self, Overlay, OverlayLayer, OverlayLayers};
@@ -26,15 +26,6 @@ fn strings(value: &Value) -> Vec<&str> {
 /// A position that is -1 for none.
 fn index(value: Option<usize>) -> Value {
     json!(value.map_or(-1, |i| i as i64))
-}
-
-fn number(value: &Value) -> f32 {
-    match value.as_str() {
-        Some(name) => {
-            name.parse().unwrap_or_else(|_| if name == "-Infinity" { f32::NEG_INFINITY } else { f32::INFINITY })
-        }
-        None => value.as_f64().unwrap() as f32,
-    }
 }
 
 #[test]
@@ -276,22 +267,6 @@ fn overlay_value(overlay: &Overlay) -> Value {
         })
     });
     json!({ "UserEdgesWithoutTarget": overlay.user_edges_without_target, "Batches": batches.collect::<Vec<_>>() })
-}
-
-fn matrix(value: &Value) -> Matrix4x4 {
-    let row = |i: usize| {
-        let at = |k: usize| f32::from_bits(value[4 * i + k].as_i64().unwrap() as i32 as u32);
-        sb_io::Vector4::new(at(0), at(1), at(2), at(3))
-    };
-    Matrix4x4::from_rows([row(0), row(1), row(2), row(3)])
-}
-
-fn set(value: &Value) -> NavmeshSet {
-    if value == "O" {
-        NavmeshSet::O
-    } else {
-        NavmeshSet::N
-    }
 }
 
 fn gate_edit(edit: &GateEdit) -> Value {

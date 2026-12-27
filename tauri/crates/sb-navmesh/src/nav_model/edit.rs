@@ -508,7 +508,7 @@ pub fn empty_copy(document: &HavokDocument) -> Result<HavokDocument> {
 }
 
 /// The cost graphs of a file. Only the Havok versions of Bloodborne, DS3 and Sekiro have any that are edited.
-fn cost_graphs(document: &HavokDocument) -> Vec<ObjectId> {
+pub(crate) fn cost_graphs(document: &HavokDocument) -> Vec<ObjectId> {
     let objects = &document.objects;
     let sdk = HavokSdk::from_version_string(objects.registry().sdk_version());
     let graphs = objects.objects_of("hkaiDirectedGraphExplicitCost").map(|(id, _)| id);

@@ -3,5 +3,9 @@
 //!
 //! - [`nav_model`] joins the files of a map (NVA, navmesh binder, NVC) and has what the other modules share: the rules of
 //!   each game, face trees, gates, models, and the lines and triangles that are drawn over a map.
+//! - [`nav_rules`] checks a map, and moves the vertices and links of its navmeshes.
+//! - [`nav_stitch`] joins navmeshes along their edges.
 
 pub mod nav_model;
+pub mod nav_rules;
+pub mod nav_stitch;
