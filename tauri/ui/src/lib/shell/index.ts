@@ -17,6 +17,7 @@ export {
   defineSaveCheck,
   defineShortcuts,
   defineTools,
+  toolsIn,
   defineViews,
   type Context,
   type Menus,

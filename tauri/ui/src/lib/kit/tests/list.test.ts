@@ -84,6 +84,19 @@ test('typing goes to the row that begins so', async () => {
   await vi.waitFor(() => expect(active()).toBe('Birch 2'))
 })
 
+test('letters can be left to the shortcuts', async () => {
+  const rows = ['Ash', 'Beech'].map((name, at) => ({ id: at + 1, cells: [name] }))
+  const { row, active } = await setup(rows, { typing: false })
+  await row('Ash').click()
+  const seen: string[] = []
+  const press = (event: KeyboardEvent) => void seen.push(event.key)
+  addEventListener('keydown', press)
+  await userEvent.keyboard('b')
+  removeEventListener('keydown', press)
+  expect(seen).toEqual(['b'])
+  expect(active()).toBe('Ash')
+})
+
 test('headings are passed over', async () => {
   const heading = (id: number, name: string): FakeRow => ({ id, cells: [name], heading: true })
   const rows = [heading(10, 'First'), ...names(2), heading(11, 'Second'), { id: 3, cells: ['last'] }]

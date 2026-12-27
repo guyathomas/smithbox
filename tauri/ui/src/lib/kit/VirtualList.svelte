@@ -39,6 +39,8 @@
     outdated?: (event: RustEvent, docs: number[]) => Outdated | undefined
     selectable?: boolean
     multiple?: boolean
+    /** False: letters are the shortcuts of the editor, not the beginning of a row to go to. */
+    typing?: boolean
     /** The active row, if the panel knows it. The list scrolls there when it changes. */
     active?: number
     /** Enter or a double click. */
@@ -72,6 +74,7 @@
     outdated,
     selectable = true,
     multiple = true,
+    typing = true,
     active,
     onactivate,
     ontoggle,
@@ -380,7 +383,7 @@
         }
         return true
     }
-    if (key.length !== 1) return false
+    if (key.length !== 1 || !typing) return false
     // A letter alone may be a shortcut only where the list has nothing to search
     typeAhead(key)
     return true
