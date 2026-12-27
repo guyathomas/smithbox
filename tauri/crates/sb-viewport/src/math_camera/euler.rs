@@ -76,8 +76,8 @@ pub(super) fn axes(x: Vector3, y: Vector3, z: Vector3) -> Matrix4x4 {
     Matrix4x4::from_rows([x.extend(0.0), y.extend(0.0), z.extend(0.0), Vector4::UNIT_W])
 }
 
-/// Angles over -180 degrees.
+/// Angles over -180 degrees. The `atan2` of macOS gives half a turn a last bit short of it.
 fn wrap(euler: Vector3) -> Vector3 {
-    let wrap = |angle: f32| if angle <= -180.0 * DEG_TO_RAD { angle + 360.0 * DEG_TO_RAD } else { angle };
+    let wrap = |angle: f32| if angle.next_down() <= -180.0 * DEG_TO_RAD { angle + 360.0 * DEG_TO_RAD } else { angle };
     Vector3::new(wrap(euler.x), wrap(euler.y), wrap(euler.z))
 }

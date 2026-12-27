@@ -316,7 +316,8 @@ fn files_that_come_later_can_be_added() {
     folder.put("misdeeds/map/mapstudio/m98_00_00_00.msb.dcx.1.temp", "");
     let (new, warnings) = find(&model);
     assert_eq!((new.len(), warnings.len()), (1, 0));
-    assert_eq!(new[0].folder(), if cfg!(windows) { "/map/mapstudio" } else { "/Map/MapStudio" });
+    let ignores_case = cfg!(any(windows, target_os = "macos"));
+    assert_eq!(new[0].folder(), if ignores_case { "/map/mapstudio" } else { "/Map/MapStudio" });
     assert_eq!(model.locator.add(new.clone()), 1);
     assert_eq!(model.locator.add(new), 0);
     assert_eq!(maps(&model), ["m99_00_00_00", "m98_00_00_00"]);

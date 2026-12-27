@@ -75,7 +75,7 @@ UPDATE_BINDINGS=1 cargo test   # after a change to a command or its types: rewri
 
 `sh ci/check.sh` runs all checks before a merge. Pull requests have no CI. The workflow `tauri.yml`, started by hand, runs the tests
 on Windows too and attaches a download that runs there, `Smithbox-Tauri`. For macOS both only type-check (`ci/no-cc.sh` explains how), so linking, packaging
-and running there need a real Mac.
+and running there need a real Mac; [PROGRESS.md](docs/PROGRESS.md#on-a-mac) says how that went.
 
 ## Porting a format
 

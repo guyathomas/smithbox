@@ -54,6 +54,19 @@ fn sanitize(mut saved: Area, displays: &[Area]) -> Area {
     Area { x: primary.x + (primary.width - width) / 2, y: primary.y + (primary.height - height) / 2, width, height }
 }
 
+/// Whether no window was ever put away. The place that the settings begin with is in the pixels of a display at 100%: on a
+/// Mac's it is under the menu bar and half as large.
+fn is_first(saved: Area) -> bool {
+    let first = Settings::default().graphics;
+    saved
+        == Area {
+            x: first.GFX_Display_X,
+            y: first.GFX_Display_Y,
+            width: first.GFX_Display_Width,
+            height: first.GFX_Display_Height,
+        }
+}
+
 /// Puts a window, which isn't shown yet, where the last one was.
 pub fn apply(window: &WebviewWindow, host: &Host) -> tauri::Result<()> {
     let settings = host.shared.get::<Settings>();
@@ -64,6 +77,9 @@ pub fn apply(window: &WebviewWindow, host: &Host) -> tauri::Result<()> {
         width: graphics.GFX_Display_Width,
         height: graphics.GFX_Display_Height,
     };
+    if cfg!(target_os = "macos") && is_first(saved) {
+        return window.center();
+    }
     let primary = window.primary_monitor()?;
     let all = window.available_monitors()?;
     let displays: Vec<_> = primary
@@ -117,6 +133,12 @@ mod tests {
 
     fn area(x: i32, y: i32, width: i32, height: i32) -> Area {
         Area { x, y, width, height }
+    }
+
+    #[test]
+    fn the_place_the_settings_begin_with_is_known() {
+        assert!(is_first(area(0, 23, 1920, 1057)));
+        assert!(!is_first(area(0, 23, 1920, 1056)));
     }
 
     #[test]

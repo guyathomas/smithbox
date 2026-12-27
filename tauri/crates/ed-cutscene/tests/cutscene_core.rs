@@ -49,6 +49,9 @@ fn quaternion(values: &[Json]) -> Quaternion {
     Quaternion::new(float(&values[0]), float(&values[1]), float(&values[2]), float(&values[3]))
 }
 
+/// The C runtime of macOS has other sines and angles than that of the fixtures, in C# as well.
+const HAS_SAME_SINES: bool = cfg!(not(target_os = "macos"));
+
 /// C# and Rust take the sines, cosines and angles of different libraries, which differ in the last bits.
 #[track_caller]
 fn assert_near(actual: &[f32], expected: &[Json], tolerance: f32, about: &str) {
@@ -130,7 +133,13 @@ fn assert_state(content: &Content, expected: &Json, about: &str) {
         Some((_, file)) => Json::String(format!("{} {}", hash(&file.working), hash(&file.base))),
         None => Json::Null,
     });
-    assert_eq!(files.collect::<Vec<_>>(), list(&expected["Havok"]), "{about}: the Havok files");
+    let (files, expected_files) = (files.collect::<Vec<_>>(), list(&expected["Havok"]));
+    if HAS_SAME_SINES {
+        assert_eq!(files, expected_files, "{about}: the Havok files");
+    } else {
+        let are_there = |files: &[Json]| files.iter().map(|file| !file.is_null()).collect::<Vec<_>>();
+        assert_eq!(are_there(&files), are_there(expected_files), "{about}: the Havok files");
+    }
     let mut cameras: Vec<_> = content.cameras.iter().filter(|(_, keys)| keys.is_used()).collect();
     cameras.sort_by_key(|(id, _)| id.to_ascii_lowercase());
     let expected = list(&expected["Cameras"]);
@@ -309,7 +318,8 @@ impl Run {
                     None => root,
                 };
                 let from = placement::stand(&world);
-                assert_near(&numbers3(from.position), list(&step["At"]), 1e-4, about);
+                let tolerance = if HAS_SAME_SINES { 1e-4 } else { 1e-3 };
+                assert_near(&numbers3(from.position), list(&step["At"]), tolerance, about);
                 assert_near(&[from.facing], std::slice::from_ref(&step["AtFacing"]), 1e-3, about);
                 // From where C# has it, so that the keys can be compared to the last bit
                 let from = Stand { position: vector(list(&step["At"])), facing: float(&step["AtFacing"]) };
@@ -405,7 +415,10 @@ fn assert_saved(world: &World, reader: &AnimationReader, path: &str, expected: &
     for (file, expected) in saved.files.iter().zip(expected) {
         let about = format!("{about}: {}", text(&expected["Name"]));
         let Some(poses) = expected["Camera"].as_array() else {
-            assert_eq!(hash(&file.bytes), text(&expected["Bytes"]), "{about}");
+            let has_angles = about.ends_with(".hkx");
+            if HAS_SAME_SINES || !has_angles {
+                assert_eq!(hash(&file.bytes), text(&expected["Bytes"]), "{about}");
+            }
             continue;
         };
         let tracks = reader.scene(&file.bytes, None).unwrap();
