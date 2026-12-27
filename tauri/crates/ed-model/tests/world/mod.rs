@@ -14,6 +14,7 @@ use sb_assets::flver::flver2::*;
 use sb_assets::flver::*;
 use sb_containers::binder::{Bnd4, FileFlags};
 use sb_containers::BinderFile;
+use sb_contract::services::ProjectExtension;
 use sb_contract::*;
 use sb_edit::Edit;
 use sb_io::{SoulsFile, Vector3};
@@ -80,6 +81,7 @@ impl World {
         registry.module("ed-project/metadata_ui", metadata_ui::register);
         registry.module("sb-core/props", sb_core::props::register);
         ed_model::register(&mut registry);
+        sb_render::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         // For the texts, too
         sb_settings::load_from(&host.shared, &folder.join("settings"));
@@ -100,6 +102,11 @@ impl World {
             Ok(())
         };
         let id = host.add_project(fill).unwrap();
+        host.edit_project(id, |project| {
+            let extensions = host.shared.services::<dyn ProjectExtension>();
+            extensions.iter().try_for_each(|extension| extension.opened(&host, project))
+        })
+        .unwrap();
         let world = Self { host, id, folder, events };
         metadata_ui::ProjectEditor.load(&world.cx()).unwrap();
         ModelEditor.load(&world.cx()).unwrap();

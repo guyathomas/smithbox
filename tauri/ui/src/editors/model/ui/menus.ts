@@ -70,10 +70,16 @@ export const modelsCog = (settings: ModelSettings): MenuItem[] => [
 export const contentsCog = (
   settings: ModelSettings,
   show: (visible: boolean) => void,
+  /** Nothing without a viewport */
+  refresh: (() => void) | undefined,
   disabled: boolean,
 ): MenuItem[] => [
   item('MODEL_Contents_Toggle_Show_All', () => show(true), { tip: t('MODEL_Contents_Toggle_Show_All_TT'), disabled }),
   item('MODEL_Contents_Toggle_Hide_All', () => show(false), { tip: t('MODEL_Contents_Toggle_Hide_All_TT'), disabled }),
+  item('MODEL_Contents_Refresh_Viewport', () => refresh?.(), {
+    tip: t('MODEL_Editor_Viewport_Refresh_TT'),
+    disabled: disabled || !refresh,
+  }),
   '-',
   {
     label: t('MODEL_Contents_Model_Contents_List_Menu'),

@@ -1,6 +1,6 @@
 import type { Component } from 'svelte'
 import { expect, test, vi } from 'vitest'
-import { page as screen } from 'vitest/browser'
+import { page as screen, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import type { ModelViewState } from '../../bindings/ed-model/model_edits'
 import type { ViewedFile } from '../../bindings/ed-model/ui_lists'
@@ -15,6 +15,7 @@ import Contents from './ui/Contents.svelte'
 import Files from './ui/Files.svelte'
 import Models from './ui/Models.svelte'
 import Properties from './ui/Properties.svelte'
+import { sharedOf } from './ui/shared.svelte'
 import './ui/panels'
 
 setTexts({
@@ -380,4 +381,27 @@ test('a dummy leads to those with its reference ID', async () => {
   await page.getByRole('treeitem', { name: /Hand/ }).click({ button: 'right' })
   await expect.element(item('MODEL_Tools_Action_Delete_Title')).toBeVisible()
   await expect.element(item('MODEL_Dummy_Context_Change')).not.toBeInTheDocument()
+})
+
+test('what the contents can do in the viewport', async () => {
+  const { page, sent } = await setup(Contents, {
+    'model/viewport/frame': nothing,
+    'model/viewport/pull': nothing,
+    'model/viewport/refresh': nothing,
+  })
+  const row = page.getByRole('treeitem', { name: /^Hand/ })
+  await row.click({ button: 'right' })
+  await expect.element(item('MODEL_Tools_Action_Pull_Title')).toBeDisabled()
+  await userEvent.keyboard('{Escape}')
+  // The panel of the viewport tells which it has
+  sharedOf(project).viewports[0] = 7
+  await row.click({ button: 'right' })
+  await item('MODEL_Tools_Action_Frame_Context_Title').click()
+  await vi.waitFor(() => expect(sent('model/viewport/frame')).toEqual([{ viewport: 7 }]))
+  await row.click({ button: 'right' })
+  await item('MODEL_Tools_Action_Pull_Title').click()
+  await vi.waitFor(() => expect(sent('model/viewport/pull')).toEqual([{ viewport: 7 }]))
+  await page.getByRole('button', { name: 'MODEL_Contents_Header: options' }).click()
+  await item('MODEL_Contents_Refresh_Viewport').click()
+  await vi.waitFor(() => expect(sent('model/viewport/refresh')).toEqual([{ viewport: 7 }]))
 })

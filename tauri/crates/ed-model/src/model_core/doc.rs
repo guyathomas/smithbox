@@ -257,6 +257,11 @@ impl ModelDoc {
         &self.flver
     }
 
+    /// What [`flver0::write`](super::flver0::write) needs beside the model.
+    pub fn origin(&self) -> Option<&Arc<Flver0Origin>> {
+        self.origin.as_ref()
+    }
+
     /// To change what the lists and objects hold. Adding, removing or moving materials, nodes, dummies, meshes or the
     /// skeletons is for [`insert`](Self::insert), [`remove`](Self::remove) and [`reorder`](Self::reorder), which move the ids
     /// with them.
