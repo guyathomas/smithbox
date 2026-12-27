@@ -1,12 +1,12 @@
 //! What the viewport draws of an [`NvmMap`], and what is under the cursor.
 
-use sb_io::{Matrix4x4, Vector3};
+use sb_io::Vector3;
 use sb_nav::{Mcg, Nvm};
 
 use super::geometry::{corners, is_gate, neighbours_of, triangle};
 use super::NvmMap;
 use crate::nav_model::overlay::{
-    ray_triangle, FaceHit, Overlay, OverlayBatch, OverlayLayer, OverlayLayers, GATE_SIZE, LIFT,
+    draw_node, outline, pick_triangle, FaceHit, Overlay, OverlayBatch, OverlayLayer, OverlayLayers, GATE_SIZE, LIFT,
 };
 
 /// Other places for the vertices of a room, while they are being moved.
@@ -165,32 +165,10 @@ pub fn pick(
     for (r, room, nvm) in map.meshes().filter(|&(r, ..)| is_shown(r)) {
         let Some(inverse) = room.world.invert() else { continue };
         let vertices = vertices(r).unwrap_or(&nvm.vertices);
-        let Some(hit) = pick_in(nvm, vertices, &room.world, &inverse, origin, direction) else { continue };
+        let triangles = nvm.triangles.iter().map(|t| corners(t, vertices));
+        let Some(hit) = pick_triangle(triangles, &room.world, &inverse, origin, direction) else { continue };
         if best.is_none_or(|best| hit.distance < best.distance) {
             best = Some(FaceHit { entry: r, ..hit });
-        }
-    }
-    best
-}
-
-/// The nearest triangle of an NVM on a ray in the world.
-pub(crate) fn pick_in(
-    nvm: &Nvm,
-    vertices: &[Vector3],
-    world: &Matrix4x4,
-    inverse: &Matrix4x4,
-    origin: Vector3,
-    direction: Vector3,
-) -> Option<FaceHit> {
-    let (local_origin, local_direction) = (origin.transform(inverse), direction.transform_normal(inverse));
-    let mut best: Option<FaceHit> = None;
-    for (face, triangle) in nvm.triangles.iter().enumerate() {
-        let t = corners(triangle, vertices).and_then(|corners| ray_triangle(local_origin, local_direction, corners));
-        let Some(t) = t else { continue };
-        let point = (local_origin + local_direction * t).transform(world);
-        let distance = origin.distance(point);
-        if best.is_none_or(|best| distance < best.distance) {
-            best = Some(FaceHit { entry: 0, face, distance, point });
         }
     }
     best
@@ -212,18 +190,6 @@ pub fn pick_node(map: &NvmMap, origin: Vector3, direction: Vector3, within: f32)
         }
     }
     best.0
-}
-
-fn outline(batch: &mut OverlayBatch, corners: [Vector3; 3], lift: Vector3) {
-    let [a, b, c] = corners.map(|corner| corner + lift);
-    batch.lines.extend([[a, b], [b, c], [c, a]]);
-}
-
-/// A cross on the ground with a line up from it.
-fn draw_node(batch: &mut OverlayBatch, at: Vector3, size: f32) {
-    let half = size / 2.0;
-    let (x, z) = (Vector3::new(half, 0.0, 0.0), Vector3::new(0.0, 0.0, half));
-    batch.lines.extend([[at - x, at + x], [at - z, at + z], [at, at + Vector3::new(0.0, size, 0.0)]]);
 }
 
 fn draw_box(batch: &mut OverlayBatch, low: Vector3, high: Vector3) {

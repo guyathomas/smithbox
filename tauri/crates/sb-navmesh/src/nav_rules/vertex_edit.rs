@@ -11,8 +11,8 @@ use super::document::OpenMesh;
 use super::moving::{bounds, MovingVertices, VertexHit};
 use super::{clearance, cost_graph};
 use crate::nav_model::mesh::{edge, edges_of};
-use crate::nav_model::overlay::ray_triangle;
-use crate::nav_model::{max, min, NavigationMap, NavmeshFile};
+use crate::nav_model::overlay::{ray_hits_box, ray_triangle};
+use crate::nav_model::{max, NavigationMap, NavmeshFile};
 
 /// A navmesh whose vertices are being moved.
 #[derive(Debug, Clone)]
@@ -85,30 +85,6 @@ impl VertexFile {
 fn with_vertices(mesh: &NavMesh, vertices: &[Vector3]) -> NavMesh {
     let vertices = mesh.vertices.iter().zip(vertices).map(|(old, new)| new.extend(old.w)).collect();
     NavMesh { vertices, ..mesh.clone() }
-}
-
-fn ray_hits_box(origin: Vector3, direction: Vector3, low: Vector3, high: Vector3) -> bool {
-    let (mut near, mut far) = (0.0, f32::MAX);
-    let axes = [
-        [origin.x, direction.x, low.x, high.x],
-        [origin.y, direction.y, low.y, high.y],
-        [origin.z, direction.z, low.z, high.z],
-    ];
-    for [origin, direction, low, high] in axes {
-        if direction.abs() < 1e-12 {
-            if origin < low || origin > high {
-                return false;
-            }
-            continue;
-        }
-        let (a, b) = ((low - origin) / direction, (high - origin) / direction);
-        let (first, last) = if a > b { (b, a) } else { (a, b) };
-        (near, far) = (max(near, first), min(far, last));
-        if near > far {
-            return false;
-        }
-    }
-    true
 }
 
 /// A document of a navmesh with its vertices elsewhere, and what else follows them: the bounds, the face trees, the cost

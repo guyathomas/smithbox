@@ -19,37 +19,30 @@ use super::edit::{add_edge, gate_triangles_near, remove_edge};
 use super::geometry::{centre, edges_of, is_gate, neighbours_mut, neighbours_of, placed_box, room_box};
 use super::{boxes, NvmMap, NvmRoom};
 use crate::nav_model::reader::file_stem;
+use crate::nav_model::Corners;
 
 /// Makes an NVM from polygons that share corners at the same places. Triangles without an area are left out.
 pub fn from_polygons(polygons: &[Vec<Vector3>], big_endian: bool, padding: f32) -> Nvm {
     let mut nvm = Nvm { big_endian, ..Nvm::default() };
-    let mut known = HashMap::new();
-    for polygon in polygons {
-        let mut vertex = |&at: &Vector3| {
-            // 0 and -0 are the same place
-            let key = [at.x, at.y, at.z].map(|value| (value + 0.0).to_bits());
-            *known.entry(key).or_insert_with(|| {
-                nvm.vertices.push(at);
-                nvm.vertices.len() as i32 - 1
-            })
-        };
-        let all: Vec<_> = polygon.iter().filter(|_| polygon.len() >= 3).map(&mut vertex).collect();
+    let mut vertices = Corners::default();
+    for polygon in polygons.iter().filter(|polygon| polygon.len() >= 3) {
+        let all: Vec<_> = polygon.iter().map(|&at| vertices.add(at)).collect();
         let next = all.iter().cycle().skip(1);
         let corners: Vec<_> = all.iter().zip(next).filter(|(a, b)| a != b).map(|(&a, _)| a).collect();
         if corners.len() < 3 {
             continue;
         }
         for pair in corners[1..].windows(2) {
-            let [a, b, c] = [corners[0], pair[0], pair[1]].map(|v| nvm.vertices[v as usize]);
+            let [a, b, c] = [corners[0], pair[0], pair[1]].map(|v| vertices.points[v]);
             let normal = (b - a).cross(c - a);
             if normal.length_squared() < 1e-12 {
                 continue;
             }
             let (b, c) = if normal.y < 0.0 { (pair[1], pair[0]) } else { (pair[0], pair[1]) };
             nvm.triangles.push(Triangle {
-                vertex_index1: corners[0],
-                vertex_index2: b,
-                vertex_index3: c,
+                vertex_index1: corners[0] as i32,
+                vertex_index2: b as i32,
+                vertex_index3: c as i32,
                 edge_index1: -1,
                 edge_index2: -1,
                 edge_index3: -1,
@@ -58,6 +51,7 @@ pub fn from_polygons(polygons: &[Vec<Vector3>], big_endian: bool, padding: f32) 
             });
         }
     }
+    nvm.vertices = vertices.points;
     link_neighbours(&mut nvm);
     boxes::rebuild(&mut nvm, padding);
     nvm

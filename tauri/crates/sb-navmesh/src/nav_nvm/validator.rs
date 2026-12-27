@@ -11,7 +11,7 @@ use super::overlay::ends_of;
 use super::{boxes, NvmMap};
 use crate::nav_model::NavIssueCode::*;
 use crate::nav_model::NavIssueSeverity::{Error, Warning};
-use crate::nav_model::{NavIssue, NavIssueCode, NavIssueSeverity};
+use crate::nav_model::{rounded, NavIssue, NavIssueCode, NavIssueSeverity};
 
 macro_rules! args {
     ($($arg:expr),* $(,)?) => { vec![$($arg.to_string()),*] };
@@ -210,42 +210,12 @@ impl Checker<'_> {
             let at = mcg.nodes[n].position;
             let nearest = gates.iter().map(|gate| gate.distance(at)).reduce(f32::min);
             if nearest.is_none_or(|distance| distance > 5.0) {
-                self.add(Warning, McgNodeOffGate, args![n, nearest.map_or("-".to_owned(), one_decimal)]);
+                self.add(
+                    Warning,
+                    McgNodeOffGate,
+                    args![n, nearest.map_or("-".to_owned(), |distance| rounded(distance, 1))],
+                );
             }
-        }
-    }
-}
-
-/// A number above 1 with one decimal: rounded to seven digits first, and then half up, as in the C#.
-fn one_decimal(value: f32) -> String {
-    let text = format!("{value:.6e}");
-    let Some((digits, power)) = text.split_once('e') else { return text };
-    let digits: u64 = digits.replace('.', "").parse().unwrap_or(0);
-    let power: usize = power.parse().unwrap_or(0);
-    if power > 5 {
-        return format!("{digits}{}.0", "0".repeat(power - 6));
-    }
-    let unit = 10u64.pow(5 - power as u32);
-    let tenths = (digits + unit / 2) / unit;
-    format!("{}.{}", tenths / 10, tenths % 10)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::one_decimal;
-
-    #[test]
-    fn decimals() {
-        for (value, text) in [
-            (5.25, "5.3"),
-            (5.349_999, "5.3"),
-            (12.04, "12.0"),
-            (99.95, "100.0"),
-            (123_456.7, "123456.7"),
-            (1_234_567.0, "1234567.0"),
-            (123_456_789.0, "123456800.0"),
-        ] {
-            assert_eq!(one_decimal(value), text);
         }
     }
 }

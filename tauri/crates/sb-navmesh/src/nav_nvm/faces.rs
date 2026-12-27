@@ -7,9 +7,9 @@ use sb_io::Vector3;
 use sb_nav::nvm::{triangle_flags, Triangle};
 use sb_nav::Nvm;
 
-use super::geometry::{edges_of, neighbours_mut, neighbours_of, root_padding, vertices_of};
-use super::overlay::pick_in;
+use super::geometry::{corners, edges_of, neighbours_mut, neighbours_of, root_padding, vertices_of};
 use super::{boxes, NvmMap};
+use crate::nav_model::overlay::pick_triangle;
 use crate::nav_model::EditResult;
 use crate::nav_rules::face_add::{has_equal_corners, refused, FaceCorner, MIN_AREA};
 use crate::nav_rules::face_remove::moved_face;
@@ -35,7 +35,8 @@ impl NvmVertexFile {
     /// The first triangle on a ray in the world.
     pub fn ray_cast(&self, origin: Vector3, direction: Vector3) -> Option<VertexHit> {
         let (world, inverse) = self.vertices.placement();
-        let hit = pick_in(&self.nvm, self.vertices.now(), world, inverse, origin, direction)?;
+        let triangles = self.nvm.triangles.iter().map(|t| corners(t, self.vertices.now()));
+        let hit = pick_triangle(triangles, world, inverse, origin, direction)?;
         Some(VertexHit { face: hit.face, distance: hit.distance, point: hit.point })
     }
 

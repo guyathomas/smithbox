@@ -6,8 +6,10 @@
 //! - [`nav_rules`] checks a map, and edits the vertices, faces and links of its navmeshes.
 //! - [`nav_stitch`] joins navmeshes along their edges.
 //! - [`nav_nvm`] does all of this for the other files of Demon's Souls and Dark Souls.
+//! - [`nav_ngp`] does it for the files of Dark Souls II.
 
 pub mod nav_model;
+pub mod nav_ngp;
 pub mod nav_nvm;
 pub mod nav_rules;
 pub mod nav_stitch;

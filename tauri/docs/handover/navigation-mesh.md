@@ -15,11 +15,11 @@ Core VI, Nightreign, Duskbloods), NVM files with MCP and MCG (Demon's Souls, Dar
 | maptools-nav-model | `crates/sb-navmesh/src/nav_model` | done, pull request 56 |
 | maptools-nav-rules | `src/nav_rules`, and `src/nav_stitch` for joining navmeshes | done, written again on 2026-12-27 |
 | maptools-nav-nvm | `src/nav_nvm`, and `src/nav_rules/face_add.rs` and `face_remove.rs` | done, written again on 2026-12-27 |
-| maptools-nav-ngp | `src/nav_ngp` | not started |
+| maptools-nav-ngp | `src/nav_ngp` | done, written again on 2026-12-27 |
 | maptools-nav-generate | `src/nav_generate` | not started |
 
 There was a first version of the last four, in a patch beside this page that was never in the repository. It is lost, so they are being
-written again from the C#, in the order of the table. Every module has a page in `docs/formats`: recast, nav-model, nav-rules, nav-stitch, nav-nvm.
+written again from the C#, in the order of the table. Every module has a page in `docs/formats`: recast, nav-model, nav-rules, nav-stitch, nav-nvm, nav-ngp.
 Each says what is ported, what differs from C# on purpose, and what no test shows. Read the page of a module first.
 `docs/map-maptools-2.md` says which C# files belong to which package. NavigationFaceAdd.cs and NavigationFaceRemove.cs belong to
 maptools-nav-nvm, and serve both Havok and NVM meshes.
@@ -31,8 +31,8 @@ maptools-nav-nvm, and serve both Havok and NVM meshes.
 - Joining navmeshes: `nav_stitch::plan`, show the plan, make each of `plan.new_nvcs` with `new_nvc` and add it at the end of
   `NavigationMap::nvcs`, take a `ConnectionState`, then `apply`. Rebuilding the gates after it (`gates::rebuild_pairs`) is up to
   the caller, as in C#.
-- `map-companion-banks` waits for the NVM and NGP modules. Nothing joins `sb-msb` to `nav_nvm::read` yet: it takes
-  the function that reads the parts of an MSB from its caller.
+- Nothing joins `sb-msb` to `nav_nvm::read` and `nav_ngp::read` yet: they take the navmesh parts of an MSB from their caller,
+  which will be `map-companion-banks`.
 - `NavigationMap` has a private field, so copy one and change the copy; `NavigationMap { map_id, ..other }` doesn't compile
   outside the crate.
 
@@ -42,7 +42,7 @@ maptools-nav-nvm, and serve both Havok and NVM meshes.
   matrices and `Transform` fuse multiply and add; use `sb_io::numerics`.
 - **One generator at a time.** `dotnet run --project parity -c Release-linux -p:Only=MaptoolsNavRules -- MaptoolsNavRules` compiles only
   that file, `NavWorld.cs` and `NavScript.cs`, so a generator can't use a class of another one.
-- **Size of the fixtures.** Those of `sb-navmesh` should stay about 2 MB together. Make cases on both sides from the same steps, and
+- **Size of the fixtures.** Those of `sb-navmesh` should stay about 3 MB together. Make cases on both sides from the same steps, and
   keep only hashes of the results.
 - **Maps change when a generator runs.** Another version of .NET compresses the files under `tests/fixtures/maps` in another way, with
   the same contents. Take those changes back with `git checkout`.
