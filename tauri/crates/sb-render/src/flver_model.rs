@@ -339,7 +339,8 @@ fn source_of_flver0(material: &flver0::Material) -> MaterialSource<'_> {
     }
 }
 
-fn sources_of_flver2<'a>(materials: &'a [flver2::Material], gx_lists: &[GxList]) -> Vec<MaterialSource<'a>> {
+/// What the materials of a FLVER say, for [`FlverMaterial::new`]
+pub fn sources_of_flver2<'a>(materials: &'a [flver2::Material], gx_lists: &[GxList]) -> Vec<MaterialSource<'a>> {
     let source = |material: &'a flver2::Material| MaterialSource {
         name: Some(&material.name),
         mtd: &material.mtd,

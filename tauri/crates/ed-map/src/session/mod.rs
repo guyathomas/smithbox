@@ -37,7 +37,7 @@ use sb_maps::read::{maps, MapFile, MapInfo};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::VfsPath;
 
-pub use banks::{MapBank, MapSource, Publish, WithMsb, WriteWithMsb};
+pub use banks::{MapBank, MapSource, Publish, ToolFiles, WithMsb, WriteWithMsb};
 pub use commands::{map_items, views, MapItem, MapState, OpenMapInfo, ViewInfo};
 pub use edit::{MapEdit, NewValue};
 pub use entity::{Entity, EntityData, Node};

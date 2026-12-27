@@ -113,6 +113,11 @@ pub fn tell(project: &Project, view: u32) {
     emit(project, view, ViewChange::Filter);
 }
 
+/// Every view of the maps shows something else.
+pub fn tell_all(project: &Project) {
+    emit_to_all(project);
+}
+
 pub(crate) fn emit_to_all(project: &Project) {
     let views = project.parts.get::<MapViews>().map(|views| views.open_views().map(|(view, _)| view).collect());
     for view in views.unwrap_or_else(|_| Vec::new()) {

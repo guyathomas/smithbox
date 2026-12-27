@@ -8,7 +8,7 @@ mod export;
 mod flver_names;
 mod previews;
 mod textures;
-mod tpf_names;
+pub mod tpf_names;
 mod usage;
 
 use sb_contract::event::{ViewChange, ViewChanged};

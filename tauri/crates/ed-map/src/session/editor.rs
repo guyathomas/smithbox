@@ -7,6 +7,7 @@ use sb_maps::meta::MapData;
 use sb_project::project_model::{self, ProjectModel};
 use sb_settings::Localization;
 
+use super::banks::ToolFiles;
 use super::loading::MapLoads;
 use super::navigate::navigate;
 use super::selection::select;
@@ -71,6 +72,8 @@ impl Editor for MapEditor {
                 tracing::error!("The history of a view wasn't dropped: {error}");
             }
         }
+        let tools = project.shared.services::<dyn ToolFiles>();
+        tools.iter().for_each(|tool| tool.unload(project));
         project.parts.remove::<MapSession>();
         project.parts.remove::<MapData>();
         project.parts.remove::<PlacementRules>();

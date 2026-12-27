@@ -238,9 +238,48 @@ impl FileHeader {
         }
         Ok(data)
     }
+
+    /// Reads a part of the file and decrypts what of it is encrypted, for files that are too large to be read whole.
+    pub fn read_part(&self, bdt: &[u8], offset: usize, length: usize) -> Result<Vec<u8>> {
+        let data = self.stored_bytes(bdt)?;
+        let end = offset.checked_add(length).filter(|end| *end <= data.len()).ok_or_else(|| {
+            Error::invalid_data(format!("The part at 0x{offset:X} of 0x{length:X} bytes is outside the file."))
+        })?;
+        let mut part = data[offset..end].to_vec();
+        if let Some(aes_key) = &self.aes_key {
+            aes_key.decrypt_part(data, offset, &mut part)?;
+        }
+        Ok(part)
+    }
 }
 
 impl AesKey {
+    /// Puts what is encrypted of the file into a part of it that begins at `offset`, decrypted.
+    fn decrypt_part(&self, data: &[u8], offset: usize, part: &mut [u8]) -> Result<()> {
+        const BLOCK: usize = 16;
+        let end = offset + part.len();
+        for range in &self.ranges {
+            // A range that isn't used has -1 for both
+            let (Ok(first), Ok(last)) = (usize::try_from(range.start_offset), usize::try_from(range.end_offset)) else {
+                continue;
+            };
+            let (from, to) = (first.max(offset), last.min(end));
+            if from >= to {
+                continue;
+            }
+            // Each block is encrypted for itself, so those that the part touches are enough
+            let start = from - (from - first) % BLOCK;
+            let stop = (first + (to - first).next_multiple_of(BLOCK)).min(last);
+            let mut blocks = data
+                .get(start..stop)
+                .ok_or_else(|| Error::invalid_data(format!("The encrypted part to 0x{last:X} is outside the file.")))?
+                .to_vec();
+            decrypt_aes_ecb_in_place(&mut blocks, &self.key)?;
+            part[from - offset..to - offset].copy_from_slice(&blocks[from - start..to - start]);
+        }
+        Ok(())
+    }
+
     /// Decrypts a file's data in place.
     pub fn decrypt(&self, data: &mut [u8]) -> Result<()> {
         let used = |r: &&Range| r.start_offset != -1 && r.end_offset != -1 && r.start_offset != r.end_offset;

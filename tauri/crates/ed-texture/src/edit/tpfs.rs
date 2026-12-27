@@ -1,5 +1,7 @@
 //! The edits of the TPFs of a container (`TpfCommands.cs`).
 
+use std::collections::HashMap;
+
 use sb_assets::tpf::TpfLayout;
 use sb_assets::Tpf;
 use sb_containers::DcxType;
@@ -10,7 +12,7 @@ use sb_settings::Localization;
 use super::action::check_editable;
 use super::names::{split_name, tpf_name_problem, unique_stem};
 use super::{EditTextures, TextureChange};
-use crate::bank::{gone, Container, ContainerFile, ContainerKind, TextureBank, TpfContent};
+use crate::bank::{gone, Container, ContainerFile, ContainerKind, CopiedTpf, TextureBank, TpfContent};
 
 /// An error unless TPFs can be added, removed and renamed in the container: in a binder of a PC game, but not in a loose TPF,
 /// which is no container.
@@ -75,6 +77,41 @@ pub fn add_empty_tpf(project: &Project, view: u32, container: DocId, like: Optio
     let words = project.shared.get::<Localization>();
     let change = TextureChange::InsertTpf { container: container.doc, index, file };
     Ok(EditTextures::new(view, words.get("TEXVIEW_InternalFileList_Context_Add_TPF"), vec![change]))
+}
+
+/// Adds TPFs of other containers at the end, each into the one it comes with. They keep the spelling of their names, and get
+/// the folder and extensions of those that are there (`MapTextureTransferApply.Add`). Also for the games of consoles, as nothing
+/// in the TPFs is changed.
+pub fn add_copied_tpfs(
+    project: &Project,
+    view: u32,
+    name: &str,
+    copies: Vec<(DocId, CopiedTpf)>,
+) -> Result<EditTextures> {
+    let bank = project.parts.get::<TextureBank>()?;
+    let mut added: HashMap<DocId, usize> = HashMap::new();
+    let mut changes = Vec::with_capacity(copies.len());
+    for (doc, copy) in copies {
+        let container = bank.container(doc)?;
+        if container.kind == ContainerKind::Loose {
+            return Err(AppError::refused("A TPF outside of a binder can't get others beside it"));
+        }
+        let before = added.entry(doc).or_default();
+        let like = container.files().first();
+        let (_, stem, own_extensions) = split_name(&copy.name);
+        let (folder, _, extensions) = like.map_or(("", "", own_extensions), |like| split_name(&like.name));
+        let last = container.files().iter().map(|file| file.number).max().unwrap_or(-1);
+        let number = last.saturating_add(1 + *before as i32);
+        let ids = project.ids(copy.tpf.textures.len() as u32).collect();
+        let content = TpfContent::new(copy.tpf, ids, copy.compression);
+        let mut file =
+            ContainerFile::new(project.new_id(), format!("{folder}{stem}{extensions}"), number, like, content);
+        file.compression = copy.binder_compression;
+        let index = container.files().len() + *before;
+        *before += 1;
+        changes.push(TextureChange::InsertTpf { container: doc, index, file });
+    }
+    Ok(EditTextures::new(view, name, changes))
 }
 
 /// Adds a copy of a TPF with all its textures after it.

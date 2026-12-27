@@ -1,5 +1,5 @@
 use std::fs::{self, Metadata};
-use std::io::{self, ErrorKind};
+use std::io::{self, ErrorKind, Read, Seek};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -205,6 +205,21 @@ impl FileSystem for Folder {
         let Some(file) = self.find_written(path)? else { return Ok(None) };
         let data = fs::read(file).map_err(|error| self.explain(path, error))?;
         Ok(Some(data.into()))
+    }
+
+    fn try_read_part(&self, path: &VfsPath, offset: usize, length: usize) -> Result<Option<Vec<u8>>> {
+        let Some(file) = self.find_written(path)? else { return Ok(None) };
+        let read = || {
+            let mut file = fs::File::open(file)?;
+            file.seek(io::SeekFrom::Start(offset as u64))?;
+            let mut data = Vec::new();
+            file.take(length as u64).read_to_end(&mut data)?;
+            if data.len() < length {
+                return Err(io::ErrorKind::UnexpectedEof.into());
+            }
+            Ok(data)
+        };
+        read().map(Some).map_err(|error: io::Error| self.explain(path, error))
     }
 
     fn exists(&self, path: &VfsPath) -> bool {

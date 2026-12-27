@@ -20,7 +20,7 @@ pub use names::split_name;
 pub(crate) use names::{platform_name, same_name, stem_problem, type_name, TextureNames};
 pub(crate) use textures::changes_of;
 pub use textures::{change_texture, copy_texture, delete_texture, duplicate_texture, paste_textures};
-pub use tpfs::{add_empty_tpf, delete_tpf, duplicate_tpf, rename_tpf, tpf_problem};
+pub use tpfs::{add_copied_tpfs, add_empty_tpf, delete_tpf, duplicate_tpf, rename_tpf, tpf_problem};
 pub(crate) use views::emit;
 pub use views::{navigate, read, reveal, TextureView, TextureViews};
 

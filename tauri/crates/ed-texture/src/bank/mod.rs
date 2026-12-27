@@ -10,6 +10,7 @@ mod copying;
 mod loading;
 mod reading;
 mod saving;
+mod source;
 mod vanilla;
 
 use std::collections::{HashMap, HashSet};
@@ -29,6 +30,7 @@ pub use loading::{load, open, unload, TextureEditor};
 pub use reading::paths_of;
 pub(crate) use reading::{is_tpf_name, Opened, Reader};
 pub use saving::{pending_file, SavedWithTextures};
+pub use source::{CopiedTpf, StoredTpfs};
 pub use vanilla::{compare, TpfComparison, VanillaTextures};
 
 /// The editor's id, also for the keys of its documents.

@@ -91,7 +91,7 @@ impl World {
         let folder = std::env::temp_dir().join(name);
         fs::create_dir_all(folder.join("game")).unwrap();
         fs::write(folder.join("game/regulation.bin"), regulation(game, params)).unwrap();
-        if game == ProjectType::AC6 {
+        if matches!(game, ProjectType::ER | ProjectType::AC6) {
             for name in ["systemparam", "graphicsconfig", "eventparam"] {
                 let folder = folder.join("project/param").join(name);
                 fs::create_dir_all(&folder).unwrap();
@@ -133,7 +133,9 @@ impl World {
         let id = host.add_project(fill).unwrap();
         let world = Self { host, id, folder };
         let cx = TaskContext::detached(&world.host, Some(id));
-        for editor in ["param", "map"] {
+        // The params of these are in files that aren't made here
+        let has_params = !params.is_empty() || !matches!(game, ProjectType::DS2S | ProjectType::DS3 | ProjectType::NR);
+        for editor in ["param", "map"].into_iter().filter(|editor| has_params || *editor != "param") {
             world.host.shared.editor(editor).unwrap().clone().load(&cx).unwrap();
         }
         world

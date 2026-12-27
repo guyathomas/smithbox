@@ -286,6 +286,18 @@ fn removing_leftovers_takes_only_what_saves_left() {
 }
 
 #[test]
+fn a_part_of_a_file_can_be_read() {
+    let folder = project();
+    folder.put("game/map/b.bin", "0123456789");
+    let files = open(&folder).0;
+    let read = |file: &str, offset, length| files.fs().try_read_part(&path(file), offset, length);
+    assert_eq!(read("/map/a.bdt", 4, 4).unwrap().unwrap(), b"data");
+    assert_eq!(read("/map/b.bin", 0, 10).unwrap().unwrap(), b"0123456789");
+    assert_eq!(read("/map/c.bin", 0, 1).unwrap(), None);
+    assert!(read("/map/b.bin", 5, 6).is_err());
+}
+
+#[test]
 fn texts_get_their_arguments() {
     let text = english();
     assert_eq!(text("VFS_Read_Failed", &["{1}", "why"]), "Couldn't read {1}: why");

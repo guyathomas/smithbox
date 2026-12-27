@@ -21,6 +21,15 @@ impl FileSystem for Merged {
         Ok(None)
     }
 
+    fn try_read_part(&self, path: &VfsPath, offset: usize, length: usize) -> Result<Option<Vec<u8>>> {
+        for files in &self.order {
+            if let Some(data) = files.try_read_part(path, offset, length)? {
+                return Ok(Some(data));
+            }
+        }
+        Ok(None)
+    }
+
     fn exists(&self, path: &VfsPath) -> bool {
         self.order.iter().any(|files| files.exists(path))
     }

@@ -12,7 +12,7 @@
 
 pub mod analysis;
 pub mod bank;
-mod containers;
+pub mod containers;
 pub mod edit;
 mod lists;
 pub mod material;

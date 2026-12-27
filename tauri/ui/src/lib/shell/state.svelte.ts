@@ -128,10 +128,15 @@ class Shell {
     return editor === PROJECT || editor === SETTINGS ? editor : `${editor}@${project}`
   }
 
+  /** The number of the game that a project is for. */
+  gameOf(project: ProjectId | null | undefined): number | undefined {
+    const guid = this.open.find(({ id }) => id === project)?.guid
+    return this.projects.find((listed) => listed.configuration.guid === guid)?.game
+  }
+
   /** The name of an editor's pages for the game of a project. */
   pagesOf(editor: string, project: ProjectId | null | undefined): string {
-    const guid = this.open.find(({ id }) => id === project)?.guid
-    return pagesOf(editor, this.projects.find((listed) => listed.configuration.guid === guid)?.game)
+    return pagesOf(editor, this.gameOf(project))
   }
 
   /** The dock of an editor, made when it is shown for the first time. */

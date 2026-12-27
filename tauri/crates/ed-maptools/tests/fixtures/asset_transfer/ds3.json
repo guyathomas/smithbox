@@ -1,0 +1,119 @@
+{
+  "Binders": [
+    "/map/m30/m30_0000.tpfbhd",
+    "/map/m30/m30_0001.tpfbhd",
+    "/map/m30/m30_0002.tpfbhd",
+    "/map/m31/m31_0000.tpfbhd",
+    "/map/m32/m32_0000.tpfbhd",
+    "/map/m32/m32_0001.tpfbhd",
+    "/map/m30/m30_0003.tpfbhd"
+  ],
+  "Models": [
+    {
+      "ModelName": "m000500",
+      "ContainerPath": "/map/m30_00_00_00/m30_00_00_00_000500.mapbnd.dcx",
+      "InnerName": "m30_00_00_00_000500",
+      "Parts": 3
+    },
+    {
+      "ModelName": "m000501",
+      "ContainerPath": "/map/m30_00_00_00/m30_00_00_00_000501.mapbnd.dcx",
+      "InnerName": "m30_00_00_00_000501",
+      "Parts": 1
+    },
+    {
+      "ModelName": "m000599",
+      "ContainerPath": "/map/m30_00_00_00/m30_00_00_00_000599.mapbnd.dcx",
+      "InnerName": "m30_00_00_00_000599",
+      "Parts": 1
+    },
+    {
+      "ModelName": "o000100",
+      "ContainerPath": "/obj/o000100.objbnd.dcx",
+      "InnerName": "o000100",
+      "Parts": 1
+    },
+    {
+      "ModelName": "o000199",
+      "ContainerPath": null,
+      "InnerName": "o000199",
+      "Parts": 2
+    }
+  ],
+  "TargetKey": "m30",
+  "TargetBinders": [
+    "/map/m30/m30_0000.tpfbhd",
+    "/map/m30/m30_0001.tpfbhd",
+    "/map/m30/m30_0002.tpfbhd",
+    "/map/m30/m30_0003.tpfbhd"
+  ],
+  "ModelCount": 3,
+  "UsedCount": 9,
+  "PresentCount": 2,
+  "OwnTpfCount": 2,
+  "Missing": [
+    {
+      "Name": "m31_tree_a",
+      "Sources": [
+        "/map/m31/m31_0000.tpfbhd"
+      ],
+      "TexturePaths": [
+        "N:\\FDP\\data\\Model\\map\\M31\\tex\\M31_Tree_a.tif"
+      ],
+      "UsedBy": [
+        "m000500 (3)",
+        "m000501",
+        "o000100"
+      ]
+    },
+    {
+      "Name": "m32_z_a",
+      "Sources": [
+        "/map/m32/m32_0000.tpfbhd"
+      ],
+      "TexturePaths": [
+        "m32_Z_a.tga"
+      ],
+      "UsedBy": [
+        "m000501"
+      ]
+    },
+    {
+      "Name": "m_shared_a",
+      "Sources": [
+        "/map/m32/m32_0000.tpfbhd",
+        "/map/m31/m31_0000.tpfbhd"
+      ],
+      "TexturePaths": [
+        "N:\\FDP\\data\\Model\\map\\m32\\tex\\m_shared_a.tif",
+        "N:\\FDP\\data\\Model\\map\\m31\\tex\\m_shared_a.dds"
+      ],
+      "UsedBy": [
+        "m000500 (3)",
+        "m000501"
+      ]
+    }
+  ],
+  "NotFound": [
+    {
+      "Name": "lightmap_01",
+      "TexturePath": "N:\\x\\lightmap_01.tif",
+      "UsedBy": [
+        "m000501"
+      ]
+    },
+    {
+      "Name": "systex_dummylight",
+      "TexturePath": "N:\\FDP\\data\\Other\\tex\\SYSTEX_DummyLight.tif",
+      "UsedBy": [
+        "m000500 (3)"
+      ]
+    }
+  ],
+  "Problems": [
+    "Couldn't read the file names of /map/m32/m32_0001.tpfbhd.",
+    "Couldn't read the file names of /map/m30/m30_0003.tpfbhd.",
+    "No model found for m000599 (/map/m30_00_00_00/m30_00_00_00_000599.mapbnd.dcx).",
+    "No model found for o000199 (-)."
+  ]
+}

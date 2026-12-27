@@ -41,6 +41,7 @@ mod progress;
 mod queue;
 mod read;
 mod slot;
+mod stored;
 #[cfg(test)]
 mod tests;
 mod texture_source;
@@ -59,6 +60,7 @@ pub use options::{LoadOptions, LoadSettings, MissingTextures, Names};
 pub use pool::{OwnedPool, Pool, PoolEntry};
 pub use progress::{Category, CategoryState, Progress, Session};
 pub use slot::{Listener, Use};
+pub use stored::{containers_by_name, StoredFiles};
 pub use texture_source::ReadTextureError;
 
 impl Resource for TextureResource {

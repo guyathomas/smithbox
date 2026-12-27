@@ -66,6 +66,25 @@ fn file_decryption_matches_dotnet() {
 }
 
 #[test]
+fn parts_of_files_are_decrypted_as_the_whole_is() {
+    let ranges = vec![
+        Range { start_offset: 16, end_offset: 80 },
+        Range { start_offset: -1, end_offset: -1 },
+        Range { start_offset: 96, end_offset: 112 },
+    ];
+    let key = AesKey { key: payload("noise", 16).try_into().unwrap(), ranges };
+    let file = FileHeader { file_offset: 5, padded_file_size: 128, aes_key: Some(key), ..FileHeader::default() };
+    let bdt = payload("text", 200);
+    let whole = file.read_file(&bdt).unwrap();
+    for start in 0..=128 {
+        for end in start..=128 {
+            assert_eq!(file.read_part(&bdt, start, end - start).unwrap(), whole[start..end], "{start} {end}");
+        }
+    }
+    assert!(file.read_part(&bdt, 100, 29).is_err());
+}
+
+#[test]
 fn archives_match_dotnet() {
     for case in cases(&json("archive/archives.json")) {
         let game: Game = get(&case["Game"]);

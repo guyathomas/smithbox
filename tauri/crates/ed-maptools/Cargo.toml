@@ -8,23 +8,38 @@ license.workspace = true
 
 [dependencies]
 ed-map.workspace = true
+ed-material.workspace = true
+ed-model.workspace = true
+ed-param.workspace = true
+ed-preview.workspace = true
+ed-texture.workspace = true
 sb-contract.workspace = true
 sb-settings.workspace = true
 sb-project.workspace = true
 sb-edit.workspace = true
 sb-core.workspace = true
 sb-maps.workspace = true
+sb-mapfiles.workspace = true
+sb-assets.workspace = true
 sb-containers.workspace = true
 sb-io.workspace = true
+sb-params.workspace = true
+sb-render = { path = "../sb-render" }
+sb-resources = { path = "../sb-resources" }
+sb-texture = { path = "../sb-texture" }
 sb-viewport = { path = "../sb-viewport" }
 sb-fields.workspace = true
+fancy-regex.workspace = true
+parking_lot.workspace = true
+roxmltree.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
 uuid.workspace = true
+rayon = "1.10"
 
 [dev-dependencies]
-ed-param.workspace = true
-sb-params.workspace = true
+base64.workspace = true
+sha2 = "0.11"
 sb-msb.workspace = true

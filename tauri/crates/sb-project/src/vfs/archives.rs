@@ -143,6 +143,14 @@ impl FileSystem for Archives {
         Ok(Some(data.into()))
     }
 
+    fn try_read_part(&self, path: &VfsPath, offset: usize, length: usize) -> Result<Option<Vec<u8>>> {
+        let Some((name, archive, file)) = self.find(path) else { return Ok(None) };
+        let data = archive.read_part(file, offset, length).map_err(|error| {
+            explain(&self.text, "VFS_Read_Failed", path.as_str(), error).with_details(name.display().to_string())
+        })?;
+        Ok(Some(data))
+    }
+
     fn exists(&self, path: &VfsPath) -> bool {
         self.find(path).is_some()
     }

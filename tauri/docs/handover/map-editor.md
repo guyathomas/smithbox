@@ -24,6 +24,10 @@ the design that all editors share is in `architecture.md`.
 | map-data-ui | `crates/ed-map/src/page/data`, `ui/src/editors/map/ui/data` | The entries of a type as a table. [Its own page](../packages/map-data-ui.md) |
 | maptools-query-massedit | `crates/ed-maptools/src/query`, `ui/src/editors/map/query` | Search and Mass Edit. [Its own page](../packages/maptools-query-massedit.md) |
 | maptools-actions-selection | `crates/ed-maptools/src/selection`, `ui/src/editors/map/selection` | Selection, Selection Groups, Adjust to Grid. [Its own page](../packages/maptools-actions-selection.md) |
+| maptools-list-files | `crates/ed-maptools/src/list_files`, `ui/src/editors/map/list-files` | Load lists, entry file lists, part tokens, AI threads. [Its own page](../packages/maptools-list-files.md) |
+| maptools-obj-export | `crates/ed-maptools/src/obj_export`, `ui/src/editors/map/obj-export` | Selected parts as an OBJ with textures. [Its own page](../packages/maptools-obj-export.md) |
+| maptools-asset-transfer | `crates/ed-maptools/src/asset_transfer`, `ui/src/editors/map/asset-transfer` | Parts, map piece models and textures from another map. [Its own page](../packages/maptools-asset-transfer.md) |
+| maptools-world-map | `crates/ed-maptools/src/world_map`, `ui/src/editors/map/world-map` | The world map with its maps, and painting map information. [Its own page](../packages/maptools-world-map.md) |
 
 A second agent checked those up to map-actions against the C#. Commands and types are in `ui/src/bindings/ed-map/`.
 `packages.tsv` has the next ones: map-companion-banks and the map tools.
