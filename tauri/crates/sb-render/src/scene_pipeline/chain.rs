@@ -133,7 +133,8 @@ fn textures<'a>(
         let usage = TextureUsages::RENDER_ATTACHMENT
             | TextureUsages::TEXTURE_BINDING
             | TextureUsages::STORAGE_BINDING
-            | TextureUsages::COPY_SRC;
+            | TextureUsages::COPY_SRC
+            | TextureUsages::COPY_DST;
         let make = || texture(&resources.gpu, "effects", size, POST_FORMAT, usage);
         *textures = Some((size, [make()?, make()?]));
     }

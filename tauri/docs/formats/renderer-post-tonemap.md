@@ -9,7 +9,8 @@ The C# is `Renderer/Scene/{AutoExposurePass,BloomPass,ToneMapPass,ColorGradingLu
 - `scene_pipeline`: what ends every picture. `Finish` runs the effects, then the tone map (`tone_map.rs`, `ToneMap.wgsl`), then FXAA if it
   is on and nothing temporal has smoothed the edges.
 - `post_tonemap`: the effects `AutoExposure`, `Bloom` (also `Bloom::of_glow`) and `SurfaceView`. `add_effects` gives them to a viewport in
-  the order of the game. renderer-post-screenspace adds its own there.
+  the order of the game. Those of
+  [renderer-post-screenspace](renderer-post-screenspace.md) are among them.
 - `ColorLuts`: the tables of colours of a game. `ColorLuts::load` reads them, and `Surroundings::luts` gives them to a viewport together
   with the area. Which of them are used is told by `PostEffects::color_grading`. Whoever reads the GPARAMs (map-lighting) loads them once.
 

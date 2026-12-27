@@ -380,7 +380,7 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         let outline = self.boxes.outline(&self.camera.rect);
         let resources = &self.stage.card.resources;
         let mut change = Change::None;
-        if self.pipeline.again().take() || self.changed || of_owner == Change::Still {
+        if self.changed || of_owner == Change::Still {
             change = Change::Still;
         }
         // Without the size: the presenter knows when that is another one
@@ -395,6 +395,13 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         let moves = moves || drags || of_owner == Change::Moving || self.is_animated();
         if moves || resources.geometry.has_waiting() {
             change = Change::Moving;
+        }
+        let again = self.pipeline.again();
+        let is_asked = again.take();
+        if change != Change::None {
+            again.tell_change();
+        } else if is_asked {
+            change = Change::Still;
         }
         self.moved = (change == Change::Moving).then_some(now);
         let before = self.stage.viewport.show_camera(&self.camera);

@@ -190,8 +190,19 @@ impl<'a> Frame<'a> {
         is_wet && self.input.settings.Viewport_Post_Wet_Rain_Mask
     }
 
+    /// From a place on the screen back to the scene
+    pub fn clip_to_world(&self) -> Matrix4x4 {
+        (self.params.view * self.params.projection).invert().unwrap_or_default()
+    }
+
+    /// The `parts` of `ViewDepth` in `ScreenSpace.wgsl`
+    pub fn depth_parts(&self) -> Vector4 {
+        let projection = &self.params.projection;
+        Vector4::new(projection.m33, projection.m43, projection.m34, 0.0)
+    }
+
     /// Moves the picture by a part of a pixel, for the temporal anti-aliasing. `number` counts the frames.
-    pub(super) fn jitter(&mut self, number: u64) {
+    pub(crate) fn jitter(&mut self, number: u64) {
         let settings = self.lighting.map(|lighting| lighting.post_effects.anti_alias).unwrap_or_default();
         let by = jitter(number, settings.jitter_count);
         self.params.projection = jittered(&self.projection, by, self.size);

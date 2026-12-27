@@ -1,9 +1,9 @@
-use wgpu::{BindingResource, Buffer, BufferBinding, BufferUsages, Sampler, TextureUsages, TextureView};
+use wgpu::{BindingResource, Sampler, TextureUsages, TextureView};
 
 use crate::scene_core::SceneResources;
 use crate::scene_pipeline::{
-    create_buffer, create_texture, record, smooth_sampler, Addition, Frame, FullScreenPass, LightingProfile,
-    PipelineError, PostDraw, PostKind, PostPass, Record, Slot, POST_FORMAT,
+    create_texture, record, smooth_sampler, Addition, Frame, FullScreenPass, LightingProfile, PipelineError, PostDraw,
+    PostKind, PostPass, Slot, StepParams, POST_FORMAT,
 };
 
 record! {
@@ -41,8 +41,6 @@ enum Step {
 }
 
 const MAX_LEVELS: usize = 8;
-/// So far apart that a uniform can begin there on every card
-const STRIDE: u64 = 256;
 
 /// The light around what is bright, or around what gives off light: the picture is halved a few times, and the sizes are added up again
 /// from the smallest, each spread a little.
@@ -50,8 +48,7 @@ pub struct Bloom {
     is_glow: bool,
     pass: FullScreenPass,
     sampler: Sampler,
-    /// For each draw
-    params: Buffer,
+    params: StepParams,
     levels: Option<Levels>,
 }
 
@@ -84,12 +81,11 @@ impl Bloom {
     fn of(resources: &SceneResources, is_glow: bool) -> Result<Self, PipelineError> {
         let gpu = &resources.gpu;
         let slots = [Slot::Params, Slot::Params, Slot::Smooth, Slot::Smooth, Slot::Sampler];
-        let size = STRIDE * 2 * MAX_LEVELS as u64;
         Ok(Self {
             is_glow,
             pass: FullScreenPass::new(resources, "Bloom", &slots, POST_FORMAT)?,
             sampler: smooth_sampler(gpu),
-            params: create_buffer(gpu, "params of the bloom", size, BufferUsages::UNIFORM)?,
+            params: StepParams::new(gpu, "params of the bloom", 2 * MAX_LEVELS)?,
             levels: None,
         })
     }
@@ -214,13 +210,11 @@ impl PostPass for Bloom {
 
         let gpu = &draw.resources.gpu;
         let length = |view: &TextureView| [view.texture().width(), view.texture().height()].map(|length| length as f32);
-        for (offset, Draw { step, target, a, b }) in (0..).step_by(STRIDE as usize).zip(&draws) {
+        for (number, Draw { step, target, a, b }) in draws.iter().enumerate() {
             let texel = length(b).map(|length| 1.0 / length);
             let params = BloomParams { step: *step as u32, texel, size: length(target), ..params };
-            gpu.queue.write_buffer(&self.params, offset, &params.to_bytes());
-            let size = wgpu::BufferSize::new(BloomParams::SIZE);
             let bound = [
-                BindingResource::Buffer(BufferBinding { buffer: &self.params, offset, size }),
+                self.params.write(gpu, number, &params),
                 draw.found.exposure.as_entire_binding(),
                 BindingResource::TextureView(a),
                 BindingResource::TextureView(b),

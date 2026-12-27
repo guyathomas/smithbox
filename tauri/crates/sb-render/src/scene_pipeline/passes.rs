@@ -93,6 +93,22 @@ pub struct PostDraw<'a, 'f> {
     pub again: &'a Again,
 }
 
+impl PostDraw<'_, '_> {
+    /// The depth of what is opaque, for effects that look at the surfaces
+    pub fn depth(&self) -> &TextureView {
+        self.target.depth_copy().unwrap_or(&self.target.depth)
+    }
+
+    /// Leaves the picture as it is, for an effect that can't be drawn
+    pub fn pass_on(&mut self) {
+        if let Some(destination) = self.destination {
+            let from = self.source.texture();
+            let to = destination.texture().as_image_copy();
+            self.encoder.copy_texture_to_texture(from.as_image_copy(), to, from.size());
+        }
+    }
+}
+
 /// What the passes of a frame leave for those after them, besides the picture
 #[derive(Debug, Clone)]
 pub struct Found {

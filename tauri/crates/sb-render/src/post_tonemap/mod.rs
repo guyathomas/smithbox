@@ -13,6 +13,7 @@ mod parity_tests;
 mod surface_view;
 
 use crate::gpu_core::ShaderFile;
+use crate::post_screenspace::{AmbientOcclusion, LightShafts, ScreenReflections, TemporalSmoothing};
 use crate::scene_core::SceneResources;
 use crate::scene_pipeline::{PipelineError, ScenePipeline};
 
@@ -32,7 +33,11 @@ pub const SHADERS: &[ShaderFile] = &[
 pub fn add_effects(resources: &SceneResources, pipeline: &mut ScenePipeline) -> Result<ExposureWatch, PipelineError> {
     let exposure = AutoExposure::new(resources)?;
     let watch = exposure.watch();
+    pipeline.add_effect(Box::new(AmbientOcclusion::new(resources)?));
+    pipeline.add_effect(Box::new(ScreenReflections::new(resources)?));
+    pipeline.add_effect(Box::new(TemporalSmoothing::new(resources)?));
     pipeline.add_effect(Box::new(exposure));
+    pipeline.add_effect(Box::new(LightShafts::new(resources)?));
     pipeline.add_effect(Box::new(Bloom::new(resources)?));
     pipeline.add_effect(Box::new(Bloom::of_glow(resources)?));
     pipeline.add_effect(Box::new(SurfaceView::new(resources)?));

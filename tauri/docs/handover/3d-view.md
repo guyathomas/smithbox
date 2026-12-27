@@ -20,6 +20,7 @@ are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works i
 | renderer-lighting | Written, compared with the C#, not read by anyone else yet | `src/lighting`, with a report in [renderer-lighting.md](../formats/renderer-lighting.md) |
 | renderer-shadows-depth | Written, compared with the C#, not read by anyone else yet | `src/shadows_depth`, with a report in [renderer-shadows-depth.md](../formats/renderer-shadows-depth.md) |
 | renderer-post-tonemap | Written, compared with the C# picture by picture, not read by anyone else yet | `src/post_tonemap` and the end of `src/scene_pipeline`, with a report in [renderer-post-tonemap.md](../formats/renderer-post-tonemap.md) |
+| renderer-post-screenspace | Written, compared with the C# picture by picture, not read by anyone else yet | `src/post_screenspace`, with a report in [renderer-post-screenspace.md](../formats/renderer-post-screenspace.md) |
 | renderer-shaders-flver-base, renderer-shaders-flver-surfaces | Written, compared with the C# picture by picture, not read by anyone else yet | `src/flver_shaders`, with a report in [renderer-shaders-flver.md](../formats/renderer-shaders-flver.md) |
 | renderer-mesh-proxies | Written, compared with the C#, not read by anyone else yet | `src/mesh_proxies`, with a report in [renderer-mesh-proxies.md](../formats/renderer-mesh-proxies.md) |
 | renderer-debug-primitives | Written, compared with the C#, not read by anyone else yet | `src/debug_primitives`, with a report in [renderer-debug-primitives.md](../formats/renderer-debug-primitives.md) |

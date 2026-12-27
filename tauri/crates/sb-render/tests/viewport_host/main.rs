@@ -333,6 +333,8 @@ fn pictures_go_on_until_the_exposure_stands_still() {
             settings.viewport.Viewport_Render_Mode = mode;
             settings.viewport.Viewport_Enable_Material_Animation = false;
             settings.viewport.Viewport_Map_Lighting_Background = false;
+            // It goes on for some frames of its own
+            settings.viewport.Viewport_Post_Taa = false;
             settings.viewport.Viewport_Bg_Color = sb_settings::Vector3::new(light, light, light);
         });
     };
@@ -341,7 +343,7 @@ fn pictures_go_on_until_the_exposure_stands_still() {
     bench.act(&[]);
     bench.settle();
     let before = bench.stage.viewport.drawn();
-    assert!(before.effects.starts_with(&["Auto Exposure", "Bloom"]), "{:?}", before.effects);
+    assert_eq!(before.effects, ["SSAO", "SSR", "Auto Exposure", "Light Shafts", "Bloom", "FXAA"]);
     // The first picture is right at once
     let before = before.exposure.get().unwrap();
     assert_eq!(before.ev, before.target);
@@ -364,6 +366,36 @@ fn pictures_go_on_until_the_exposure_stands_still() {
     bench.settle();
     let after = bench.stage.viewport.drawn();
     assert_eq!((after.exposure.get(), after.effects), (None, Vec::new()));
+}
+
+#[test]
+fn pictures_go_on_until_the_edges_are_smooth() {
+    let Some(gpu) = gpu() else { return };
+    let mut bench = Bench::new(&gpu, Options { adapts: true, ..Default::default() });
+    let set = |bench: &Bench, exposure: f32| {
+        bench.host.shared.update(|settings: &mut Settings| {
+            settings.viewport.Viewport_Render_Mode = 1;
+            settings.viewport.Viewport_Enable_Material_Animation = false;
+            settings.viewport.Viewport_Post_Auto_Exposure = false;
+            settings.viewport.Viewport_Map_Lighting_Exposure_Scale = exposure;
+        });
+    };
+    let rest = |bench: &mut Bench| {
+        let mut count = 0;
+        while bench.act(&[]) == Change::Still {
+            bench.draw(SIZE);
+            count += 1;
+            assert!(count < 200, "it never comes to rest");
+        }
+        count
+    };
+    set(&bench, 1.0);
+    rest(&mut bench);
+    assert!(bench.stage.viewport.drawn().effects.contains(&"TAA"));
+    // The one with the change, and then as many as the default settings of the lighting need
+    set(&bench, 0.9);
+    assert_eq!(rest(&mut bench), 81);
+    assert_eq!(rest(&mut bench), 0);
 }
 
 #[test]

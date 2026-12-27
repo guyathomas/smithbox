@@ -9,6 +9,7 @@ type Wake = Box<dyn Fn() + Send + Sync>;
 #[derive(Clone, Default)]
 pub struct Again {
     asked: Arc<AtomicBool>,
+    changed: Arc<AtomicBool>,
     wake: Arc<Mutex<Option<Wake>>>,
 }
 
@@ -24,6 +25,16 @@ impl Again {
     /// Whether it was asked since the last call
     pub fn take(&self) -> bool {
         self.asked.swap(false, Ordering::AcqRel)
+    }
+
+    /// What the next picture shows isn't what the last one did
+    pub fn tell_change(&self) {
+        self.changed.store(true, Ordering::Release);
+    }
+
+    /// Whether anything was changed since the last call. Otherwise the picture is only drawn again because it was asked for.
+    pub fn take_change(&self) -> bool {
+        self.changed.swap(false, Ordering::AcqRel)
     }
 
     /// Called whenever it is asked. It mustn't wait.

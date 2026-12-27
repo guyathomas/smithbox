@@ -24,6 +24,7 @@
   <ItemGroup>
     <Compile Include="..\parity\Program.cs" />
     <Compile Include="..\parity\Fixtures.cs" />
+    <Compile Include="PostPictures.cs" />
     <Compile Include="Generators\*.cs" Condition="'$(Only)' == ''" />
     <Compile Include="Generators\$(Only).cs" Condition="'$(Only)' != ''" />
   </ItemGroup>

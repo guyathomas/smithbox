@@ -90,6 +90,8 @@ Oodle DLL (`oo2core_6_win64.dll` or `oo2core_8_win64.dll`) beside the program, o
   be opened again, and some Demon's Souls files grow with every save (`TAE.cs`, `previousAnimNeedsParamGen`). Fixed in the
   Rust.
 - Time Act Editor: undoing the delete of a time act after a save loses it when another time act took its ID. Fixed in the Rust.
+- The light shafts fade out when the camera turns to the sun, because `LightShaftPass.cs` takes the wrong side of the camera for its front.
+  Fixed in the Rust. The yaw for a Light1 that turns with the camera (`SceneRenderPipeline.cs`) may have the same mistake.
 - LUAINFO without goals and short LUAGNL with one name are written in a form that can't be read again. The Rust refuses.
 - Damaged compressed data is accepted without a message. The Rust does the same so far.
 - More, per format, in `formats/`.

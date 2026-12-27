@@ -49,7 +49,7 @@ pub use color_luts::{ColorLuts, MapLuts};
 #[cfg(test)]
 pub(crate) use finish::Finish;
 pub use frame::{Frame, FrameInput, LightTables, LightVolumes, NavVolumeSlice, ShadowRequest, Sun, TableRange};
-pub(crate) use full_screen::{bind, smooth_sampler, FullScreenPass, Slot};
+pub(crate) use full_screen::{bind, smooth_sampler, FullScreenPass, Slot, StepParams};
 pub use light::{LightKind, SceneLight};
 pub use lighting_profile::{ExposureModel, LightingProfile, LutFiles};
 pub use lighting_set::{CubeTextures, DirectionalLightRecord, LightingSet};
@@ -65,7 +65,7 @@ pub use post_effects::*;
 pub use profile::{RenderFamily, RenderProfile};
 pub(crate) use record::record;
 pub use record::Record;
-pub(crate) use target::{depth_attachment, texture as create_texture};
+pub(crate) use target::{depth_attachment, texture as create_texture, texture_with_levels};
 pub use target::{
     depth_state, overlay_targets, scene_targets, SceneTarget, DEPTH_FORMAT, LINEAR_OUTPUT, SCENE_FORMATS,
 };
@@ -77,6 +77,7 @@ pub use view_group::{LightingBuffer, ViewGroup, ViewLayout, ViewTextures};
 /// The shader files of this package, for [`SceneResources::new`](crate::scene_core::SceneResources::new)
 pub const SHADERS: &[ShaderFile] = &[
     ("SceneParams.wgsl", include_str!("shaders/SceneParams.wgsl")),
+    ("ScreenSpace.wgsl", include_str!("shaders/ScreenSpace.wgsl")),
     ("SceneLighting.wgsl", include_str!("shaders/SceneLighting.wgsl")),
     ("SceneTextures.wgsl", include_str!("shaders/SceneTextures.wgsl")),
     ("ExposureState.wgsl", include_str!("shaders/ExposureState.wgsl")),

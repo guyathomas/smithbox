@@ -2,6 +2,7 @@
 // squared here first. The others are light, which is shown as that of the scene is.
 
 #include "FullScreen.wgsl"
+#include "ScreenSpace.wgsl"
 
 const NORMALS: u32 = 1u;
 const ROUGHNESS: u32 = 2u;
@@ -19,15 +20,6 @@ struct surfaceViewParams {
 
 @group(0) @binding(0) var<uniform> params: surfaceViewParams;
 @group(0) @binding(1) var shown: texture_2d<f32>;
-
-fn OctahedralDecode(packed: vec2<f32>) -> vec3<f32> {
-    var normal = vec3<f32>(packed, 1.0 - abs(packed.x) - abs(packed.y));
-    if normal.z < 0.0 {
-        let side = select(vec2<f32>(-1.0), vec2<f32>(1.0), normal.xy >= vec2<f32>(0.0));
-        normal = vec3<f32>((1.0 - abs(normal.yx)) * side, normal.z);
-    }
-    return normalize(normal);
-}
 
 fn Display(texel: vec4<f32>) -> vec3<f32> {
     if params.view == OCCLUSION {
