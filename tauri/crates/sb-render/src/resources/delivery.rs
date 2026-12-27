@@ -11,6 +11,7 @@ use sb_core::app_host::crash::guarded;
 
 use super::job::{Job, Ticket};
 use super::kind::Kind;
+use super::loaders::AnyResource;
 use super::manager::{ReadWork, Shared};
 use super::missing::{Found, ToFind};
 use super::pool_state::{Arrival, Outcome, PoolInner, PoolState};
@@ -26,6 +27,8 @@ pub(super) enum Message {
     Listen(Arc<ListenerEntry>),
     /// The container in this place of the pool was unloaded
     Unload(Arc<PoolInner>, u32),
+    /// Takes the place of what is in the slot
+    Replace(Arc<Slot>, AnyResource),
     /// One resource goes, whoever uses it
     Discard(Arc<PoolInner>, Kind, String),
     Close(Arc<PoolInner>),
@@ -74,6 +77,7 @@ impl Delivery<'_> {
             Message::Ended(job) => job.end(),
             Message::Listen(listener) => listener.tell_first(),
             Message::Unload(pool, sequence) => tell_of(change(&pool, |state| state.take_unloaded(sequence))),
+            Message::Replace(slot, resource) => self.replace(&slot, resource),
             Message::Discard(pool, kind, name) => tell_of(change(&pool, |state| state.take_one(kind, &name))),
             Message::Close(pool) => close(&pool),
             Message::Found(found) => found.load(self.shared),
@@ -92,6 +96,18 @@ impl Delivery<'_> {
             }
             Outcome::Refused(resource) => drop(resource),
         }
+    }
+
+    fn replace(&mut self, slot: &Slot, resource: AnyResource) {
+        self.arrivals += 1;
+        let before = slot.state.lock().loaded.as_mut().map(|loaded| {
+            loaded.arrival = self.arrivals;
+            std::mem::replace(&mut loaded.resource, resource)
+        });
+        if before.is_some() {
+            slot.tell();
+        }
+        drop(before);
     }
 
     /// Nothing is loading, so what isn't used can go, and what is still missing can be looked for

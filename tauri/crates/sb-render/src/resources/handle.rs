@@ -103,6 +103,12 @@ impl<T: Resource> Handle<T> {
         listener
     }
 
+    /// Puts something in place of what is loaded, such as the mesh of an edited file, and tells the listeners. Nothing happens if
+    /// nothing is loaded by then. It keeps the source and the uses, and gives way to a reload.
+    pub fn replace(&self, resource: T) {
+        self.deliveries.push(Message::Replace(self.slot.clone(), Arc::new(resource)));
+    }
+
     pub(super) fn is_of(&self, pool: &Arc<PoolInner>) -> bool {
         std::ptr::eq(self.slot.pool.as_ptr(), Arc::as_ptr(pool))
     }

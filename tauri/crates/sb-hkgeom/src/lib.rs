@@ -6,6 +6,7 @@
 //! - [`hull`] makes the convex hull of points.
 //! - [`builders`] makes collision shapes.
 //! - [`nav`] reads and writes navigation meshes, their face trees, clearance caches, user edges and cost graphs.
+//! - [`nav_volume`] reads the volumes that AC6 can be flown through.
 //!
 //! ```
 //! use sb_havok::{profile, HavokDocument};
@@ -21,6 +22,7 @@ pub mod builders;
 pub mod collision;
 pub mod hull;
 pub mod nav;
+pub mod nav_volume;
 pub mod shapes;
 
 use sb_havok::{ObjectGraph, ObjectId, Record};

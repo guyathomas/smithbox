@@ -15,6 +15,7 @@ use super::{
     edit_settings, CameraOrder, DrawnFrame, Eye, GridTools, InputReader, SharedClock, Stage, Step, ToolFrame,
     ViewportOwner, Walk,
 };
+use crate::collision::is_see_through;
 use crate::fog::{DistanceFog, VolumetricFog};
 use crate::gizmos_grids::{GizmoProxies, GridProxies};
 use crate::lighting::LightClusters;
@@ -337,6 +338,7 @@ impl<O: ViewportOwner> ViewportHost<O> {
         let options = MeshOptions {
             selection_outline: settings.Viewport_Enable_Selection_Outline,
             wireframe: settings.Viewport_Wireframe_Enable,
+            see_through_collision: is_see_through(settings, self.stage.options.game),
         };
         self.stage.scene.set_options(options);
         self.stage.overlay.set_options(options);

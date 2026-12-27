@@ -89,7 +89,10 @@ impl PlacedPart {
         let pipeline_look = PipelineLook {
             selected: look.selected,
             out_of_focus: look.out_of_focus,
-            fades: look.opacity < 1.0 && self.part.is_model(),
+            fades: match self.part.is_collision_like {
+                true => options.see_through_collision,
+                false => look.opacity < 1.0 && self.part.is_model(),
+            },
             outlines: options.selection_outline,
         };
         // Until the new pipelines are made it looks as it did, or isn't there yet

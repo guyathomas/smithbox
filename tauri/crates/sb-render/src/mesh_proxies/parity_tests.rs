@@ -332,7 +332,7 @@ impl Case {
         let set = if self.overlay { RenderSet::Overlay } else { RenderSet::Scene };
         let (sender, mut queue) = scene_changes();
         let meshes = MeshScene::new(&stage.resources, &stage.view, set, sender.clone());
-        meshes.set_options(MeshOptions { selection_outline: self.outlines, wireframe: true });
+        meshes.set_options(MeshOptions { selection_outline: self.outlines, wireframe: true, ..Default::default() });
         let part = self.part(stage);
 
         let look = MeshLook {
