@@ -12,6 +12,7 @@ use ed_cutscene::core::cuts::{self, CutClip};
 use ed_cutscene::core::length::{change_length, LengthMode};
 use ed_cutscene::core::placement::{self, placements, root_of, Stand};
 use ed_cutscene::core::*;
+use ed_preview::camera_clips::{CameraClip, ClipSample};
 use sb_anim::{ClipFormat, QsTransform};
 use sb_containers::{Bnd4, DcxType};
 use sb_contract::*;
@@ -348,8 +349,9 @@ impl Run {
                     fov: float(&step["Fov"]),
                     aspect: float(&step["Aspect"]),
                     samples: samples.collect(),
+                    ..Default::default()
                 };
-                assert_eq!(clip.default_key_step(content.framerate()), number(&step["DefaultStep"]), "{about}");
+                assert_eq!(default_key_step(&clip, content.framerate()), number(&step["DefaultStep"]), "{about}");
                 let placing = Placing {
                     start_frame: number(&step["Start"]),
                     fit: step["Fit"].as_bool().unwrap(),

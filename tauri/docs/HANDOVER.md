@@ -41,9 +41,7 @@ no package was begun after that.
    Oodle or saving (G1 to G4, O1, O2) goes before everything else. The speed of the 3D view (W13) decides whether
    `renderer-native-surface` is needed.
 3. **The rest of waves 2 and 3**: `packages.tsv` against the tables in PROGRESS.md.
-4. **Wave 4, the pages of the editors.** For the maintainer this is the step with the most to see, because several backends only
-   lack their page: GPARAM, ESD, EMEVD, text, models, time acts. Follow `ed-param` and `ui/src/editors/param` as the example.
-5. **Waves 5 and 6**: what needs the 3D view, then merges of mods, the running game, game ports and the release.
+4. **Waves 5 and 6**: what needs the 3D view, then merges of mods, the running game, game ports and the release.
 
 ## The plan
 

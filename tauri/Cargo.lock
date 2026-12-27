@@ -1144,6 +1144,7 @@ dependencies = [
  "ed-gparam",
  "ed-map",
  "ed-param",
+ "ed-preview",
  "ed-project",
  "ed-text",
  "fancy-regex",
@@ -1534,12 +1535,15 @@ dependencies = [
 name = "ed-preview"
 version = "3.0.0"
 dependencies = [
+ "chrono",
  "ed-param",
  "indexmap",
  "parking_lot",
+ "rayon",
  "sb-assets",
  "sb-containers",
  "sb-contract",
+ "sb-core",
  "sb-edit",
  "sb-facegen",
  "sb-io",
@@ -1548,9 +1552,11 @@ dependencies = [
  "sb-render",
  "sb-resources",
  "sb-settings",
+ "sb-texture",
  "serde",
  "serde_json",
  "tracing",
+ "ts-rs",
 ]
 
 [[package]]

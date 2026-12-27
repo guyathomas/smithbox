@@ -168,8 +168,8 @@ impl ViewportHandle {
         WeakHandle(Arc::downgrade(&self.shared))
     }
 
-    /// Tells the page
-    pub(super) fn tell(&self, host: &Host, change: ViewportChange) {
+    /// Tells the page of a change that it shows
+    pub fn tell(&self, host: &Host, change: ViewportChange) {
         if let Some(ViewportId(viewport)) = self.id() {
             host.emit(Event::ViewportChanged(ViewportChanged { viewport, change }));
         }

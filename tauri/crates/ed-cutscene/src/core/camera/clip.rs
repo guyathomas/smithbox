@@ -1,35 +1,9 @@
 //! Camera clips that the Map Editor recorded, as the keys of a camera.
 
-use std::f32::consts::PI;
-
-use sb_contract::Result;
-use sb_io::{Matrix4x4, Quaternion, Vector3};
-use sb_settings::json;
-use serde::Deserialize;
+use ed_preview::camera_clips::CameraClip;
+use sb_io::{Matrix4x4, Vector3};
 
 use super::{Axes, CameraKeys, CameraMode, CameraPose};
-
-/// How the camera of the viewport was moved. It is in the space of the map it was recorded in, which is also that of a
-/// cutscene in that map.
-#[derive(Debug, Clone, PartialEq)]
-pub struct CameraClip {
-    /// Samples a second.
-    pub capture_rate: f32,
-    /// The vertical field of view in degrees.
-    pub fov: f32,
-    pub aspect: f32,
-    /// In the order of their times. The first one is at 0.
-    pub samples: Vec<ClipSample>,
-}
-
-/// The camera looks along the +Z of its rotation with +Y above it.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct ClipSample {
-    /// In seconds.
-    pub time: f32,
-    pub position: Vector3,
-    pub rotation: Quaternion,
-}
 
 /// How a clip is put into a cut.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -51,63 +25,9 @@ pub struct ImportedKeys {
     pub is_cut_off: bool,
 }
 
-#[derive(Deserialize)]
-#[serde(rename_all = "PascalCase", default)]
-struct ClipJson {
-    capture_rate: f32,
-    fov_degrees: f32,
-    aspect: f32,
-    samples: Vec<Option<Vec<f32>>>,
-}
-
-impl Default for ClipJson {
-    fn default() -> Self {
-        Self { capture_rate: 30.0, fov_degrees: 60.0, aspect: 16.0 / 9.0, samples: Vec::new() }
-    }
-}
-
-impl CameraClip {
-    /// From a file of the folder `.smithbox/Camera Clips`.
-    pub fn parse(data: &[u8]) -> Result<Self> {
-        let json: ClipJson = json::from_str(&json::decode(data))?;
-        let samples = json.samples.iter().flatten().filter_map(|numbers| match numbers[..] {
-            [time, px, py, pz, x, y, z, w, ..] => {
-                let rotation = Quaternion::new(x, y, z, w).normalize();
-                Some(ClipSample { time, position: Vector3::new(px, py, pz), rotation })
-            }
-            _ => None,
-        });
-        let mut samples: Vec<_> = samples.collect();
-        samples.sort_by(|a, b| a.time.total_cmp(&b.time));
-        Ok(Self { capture_rate: json.capture_rate, fov: json.fov_degrees, aspect: json.aspect, samples })
-    }
-
-    /// In seconds.
-    pub fn duration(&self) -> f32 {
-        self.samples.last().map_or(0.0, |sample| sample.time)
-    }
-
-    /// The step with which there is about one key for each sample.
-    pub fn default_key_step(&self, framerate: f32) -> i32 {
-        ((framerate / self.capture_rate.max(1.0)).round_ties_even() as i32).max(1)
-    }
-
-    /// The camera at a time. Before the start and after the end it stands still.
-    pub fn sample(&self, time: f32) -> ClipSample {
-        let next = self.samples.partition_point(|sample| sample.time <= time);
-        match (next.checked_sub(1).and_then(|last| self.samples.get(last)), self.samples.get(next)) {
-            (Some(a), Some(b)) => {
-                let amount = (time - a.time) / (b.time - a.time);
-                ClipSample {
-                    time,
-                    position: a.position.lerp(b.position, amount),
-                    rotation: a.rotation.slerp(b.rotation, amount).normalize(),
-                }
-            }
-            (Some(only), None) | (None, Some(only)) => *only,
-            (None, None) => ClipSample { time: 0.0, position: Vector3::ZERO, rotation: Quaternion::IDENTITY },
-        }
-    }
+/// The step with which there is about one key for each sample.
+pub fn default_key_step(clip: &CameraClip, framerate: f32) -> i32 {
+    ((framerate / clip.capture_rate.max(1.0)).round_ties_even() as i32).max(1)
 }
 
 /// Makes a clip the keys of a camera.
@@ -159,11 +79,4 @@ pub fn import(
     keys.set_keys(list);
     let is_cut_off = !placing.fit && recorded_end > last as f32 + 0.5;
     ImportedKeys { keys, first_frame: start, last_frame: end, is_cut_off }
-}
-
-impl CameraClip {
-    /// The vertical field of view.
-    pub fn fov_radians(&self) -> f32 {
-        self.fov * PI / 180.0
-    }
 }

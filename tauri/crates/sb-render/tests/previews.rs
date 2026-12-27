@@ -43,7 +43,7 @@ struct Project {
     /// The ids of the models that have changed
     changed: mpsc::Receiver<String>,
     resources: Arc<Resources>,
-    shared: Arc<Shared>,
+    shared: Shared,
     folder: TempFolder,
     _card: Arc<Card>,
     _gpu: TestGpu,
@@ -82,7 +82,7 @@ fn open(name: &str) -> Option<Project> {
     let options = LoadSettings::of(&settings, ProjectType::DS3, "Additional");
     let tables = card.resources.textures.clone();
     let resources = Arc::new(Resources::new(project, gpu.clone(), tables, loaders, options).unwrap());
-    let shared = Arc::<Shared>::default();
+    let shared = Shared::default();
     shared.update(|all: &mut Settings| *all = settings);
     let (sender, changed) = mpsc::channel();
     let tell = move |model: &PreviewModel| _ = sender.send(model.id.clone());
@@ -129,7 +129,7 @@ fn lit(picture: &Picture) -> usize {
 }
 
 fn decode(state: PreviewState) -> Picture {
-    let PreviewState::Ready(png) = state else { panic!("there is no picture: {state:?}") };
+    let PreviewState::Ready { png, .. } = state else { panic!("there is no picture: {state:?}") };
     let mut reader = png::Decoder::new(std::io::Cursor::new(&png[..])).read_info().unwrap();
     let mut rgba = vec![0; (SIZE * SIZE * 4) as usize];
     reader.next_frame(&mut rgba).unwrap();

@@ -17,6 +17,7 @@ pub enum Event {
     Navigate(Navigate),
     ProjectsChanged(ProjectsChanged),
     TexturesSaved(TexturesSaved),
+    PreviewsChanged(PreviewsChanged),
     Log(LogLine),
     SettingsChanged(SettingsChanged),
     ViewportChanged(ViewportChanged),
@@ -104,6 +105,8 @@ pub enum ViewportChange {
     Grids,
     /// The progress of what is being loaded.
     Loads,
+    /// The animations that its objects play. Not their time.
+    Animation,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
@@ -121,6 +124,13 @@ pub struct TexturesSaved {
     pub project: ProjectId,
     /// The paths of the containers in the game. None when any of them can be another one.
     pub files: Vec<String>,
+}
+
+/// More pictures of models are there, or known to be impossible.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct PreviewsChanged {
+    pub project: ProjectId,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]

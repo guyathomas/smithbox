@@ -23,6 +23,7 @@ sb-scripts.workspace = true
 ed-gparam.workspace = true
 ed-map.workspace = true
 ed-param.workspace = true
+ed-preview.workspace = true
 ed-project.workspace = true
 ed-text.workspace = true
 indexmap.workspace = true

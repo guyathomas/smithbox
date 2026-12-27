@@ -46,8 +46,8 @@ pub struct PreviewModel {
 pub enum PreviewState {
     /// It is drawn if it is [shown](ModelPreviews::show)
     Pending,
-    /// A PNG
-    Ready(Arc<[u8]>),
+    /// The number is another one when it was drawn again.
+    Ready { number: u32, png: Arc<[u8]> },
     /// Why there is none. It isn't tried again until the pictures are [cleared](ModelPreviews::clear).
     Unavailable(Arc<str>),
 }
@@ -68,7 +68,9 @@ struct State {
     shown: Vec<PreviewModel>,
     /// These go before the browsers
     taken: VecDeque<(PreviewModel, Taken)>,
-    ready: Kept<Arc<[u8]>>,
+    ready: Kept<(u32, Arc<[u8]>)>,
+    /// How many were drawn
+    drawn: u32,
     unavailable: HashMap<String, Arc<str>>,
     /// How often it was cleared
     cleared: u64,
@@ -83,7 +85,7 @@ fn key(model: &PreviewModel) -> String {
 impl ModelPreviews {
     /// `changed` is called on the thread of the previews when one is ready, or turns out to be unavailable.
     pub fn new(
-        shared: &Arc<Shared>,
+        shared: &Shared,
         card: &Arc<Card>,
         resources: &Arc<Resources>,
         changed: impl Fn(&PreviewModel) + Send + 'static,
@@ -92,6 +94,7 @@ impl ModelPreviews {
             shown: Vec::new(),
             taken: VecDeque::new(),
             ready: Kept::new(LIMIT),
+            drawn: 0,
             unavailable: HashMap::new(),
             cleared: 0,
             ended: false,
@@ -113,7 +116,7 @@ impl ModelPreviews {
     pub fn get(&self, model: &PreviewModel) -> PreviewState {
         let (state, key) = (self.0.state.lock(), key(model));
         match (state.ready.get(&key), state.unavailable.get(&key)) {
-            (Some(picture), _) => PreviewState::Ready(picture.clone()),
+            (Some((number, png)), _) => PreviewState::Ready { number: *number, png: png.clone() },
             (None, Some(reason)) => PreviewState::Unavailable(reason.clone()),
             _ => PreviewState::Pending,
         }
@@ -167,7 +170,7 @@ enum Work {
 /// What the thread has
 struct Artist {
     inner: Arc<Inner>,
-    shared: Arc<Shared>,
+    shared: Shared,
     card: Arc<Card>,
     pool: OwnedPool,
     /// Made with the first picture
@@ -243,7 +246,11 @@ impl Artist {
                 return;
             }
             match picture {
-                Ok(picture) => state.ready.add(key(model), picture),
+                Ok(png) => {
+                    state.drawn = state.drawn.wrapping_add(1);
+                    let picture = (state.drawn, png);
+                    state.ready.add(key(model), picture);
+                }
                 Err(reason) => _ = state.unavailable.insert(key(model), reason.into()),
             }
         }

@@ -12,7 +12,7 @@ mod view;
 
 pub(super) use bake::shape;
 pub use bake::{bake, Baked};
-pub use clip::{import, CameraClip, ClipSample, ImportedKeys, Placing};
+pub use clip::{default_key_step, import, ImportedKeys, Placing};
 pub use keys::{CameraKey, CameraKeys, CameraMode, CameraPose, Interpolation, KeyValues};
 pub use rotation::{Axes, Axis};
 pub use store::{keys_path, parse, to_json};
