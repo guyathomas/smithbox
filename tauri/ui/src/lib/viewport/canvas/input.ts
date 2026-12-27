@@ -140,7 +140,7 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [] }: Inpu
   function keyModifiers(event: KeyboardEvent): Modifiers {
     const said = modifiers(event)
     const isHeld = (name: string) => held.has(`${name}Left`) || held.has(`${name}Right`)
-    if (event.code.startsWith('Control')) said.ctrl = isHeld('Control')
+    if (/^(Control|Meta)/.test(event.code)) said.ctrl = isHeld('Control') || isHeld('Meta')
     if (event.code.startsWith('Shift')) said.shift = isHeld('Shift')
     if (event.code.startsWith('Alt')) said.alt = isHeld('Alt')
     return said
@@ -152,6 +152,7 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [] }: Inpu
   }
 }
 
+/** Command counts as Ctrl, with which a Mac makes a right click. */
 function modifiers(event: MouseEvent | KeyboardEvent): Modifiers {
-  return { ctrl: event.ctrlKey, shift: event.shiftKey, alt: event.altKey }
+  return { ctrl: event.ctrlKey || event.metaKey, shift: event.shiftKey, alt: event.altKey }
 }

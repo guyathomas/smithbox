@@ -221,3 +221,12 @@ test('it stops', async () => {
   await mouse('mouseMoved', [60, 50])
   expect(events).toEqual([])
 })
+
+test('Command counts as Ctrl, with which a Mac makes a right click', () => {
+  const said = () => events.map((event) => ('modifiers' in event ? event.modifiers.ctrl : undefined))
+  canvas.dispatchEvent(new MouseEvent('mousedown', { button: 0, metaKey: true, cancelable: true }))
+  canvas.dispatchEvent(new KeyboardEvent('keydown', { code: 'MetaLeft', metaKey: true }))
+  // WebKit still says that it is down
+  canvas.dispatchEvent(new KeyboardEvent('keyup', { code: 'MetaLeft', metaKey: true }))
+  expect(said()).toEqual([true, true, false])
+})

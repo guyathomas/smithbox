@@ -103,6 +103,24 @@ Pull requests are checked on Linux only. The code for Windows and macOS is type-
 
 Last run on Windows that passed: 2026-12-23, #10.
 
+### On a Mac
+
+First built and opened on 2026-12-25 (Apple M chip, macOS 27, by hand; no workflow does it). All tests in Rust pass, and the window opens,
+closes and opens again. All editors that have a page were opened there with made-up files. Not tried: files of a game, sound, and
+dragging in the real window (a test in WebKit, the engine of that window, covers the fix for it).
+
+What differs there, for who writes tests:
+
+- `sin`, `cos`, `atan2`, `acos` and `powf` round the last digit differently, and the NaN of 0 / 0 is positive on ARM. Fixtures from
+  Linux are compared with a tolerance, or without the sign of a NaN
+- Metal filters textures differently from Mesa's software card, so pictures aren't equal to the pixel
+- a file that was deleted is told as created or renamed once more
+- WebKit puts the focus into text fields that a pressed pointer enters
+
+`pnpm test` has 65 failures of 1,632 there, with and without the fixes of that day. 44 press Ctrl or Home where a Mac uses Command. The other
+21 were not all explained: the clipboard, Shift+F10 for a menu, and the locked pointer of the 3D view don't work in the test browser
+on a Mac.
+
 ## Known and still open
 
 | What | Where it belongs |
@@ -121,6 +139,10 @@ Last run on Windows that passed: 2026-12-23, #10.
 | Settings of the lists without effect yet: row name wrapping (on by default in C#), compact mode, table borders. Vanilla Highlight off affects the lists but not the fields | param-ui-shell-lists, param-ui-fields |
 | The tooltip mode "Click on the Icon" and the Information part of the field menu are missing | param-ui-fields |
 | The row name tool's page doesn't offer names from referenced rows and texts; the command `param/references/take-names` is there | param-data-transfer |
+| Elden Ring, Sekiro, Armored Core VI and Nightreign need Oodle, and a Mac can't load the DLL of the game. The program looks for `liboo2coremac64`, which no game brings along | release on macOS |
+| There is no `vgmstream-cli` for macOS in the repository, so sounds don't play there | sound pages, release on macOS |
+| On a Mac no key opens the menu of a row: Shift+F10 does nothing there | core-ui-kit |
+| The mouse in the 3D view (locked pointer, wheel) wasn't tried in the window of a Mac, as no page shows a 3D view yet | renderer-viewport-host |
 | `vgmstream-cli.exe`, which decodes sounds, isn't in the repository (`*.exe` is ignored by git), so a build made from git can't play or export sounds. The maintainer has to add it (vgmstream r2168) | sound pages, release |
 | A `doc-changed` that comes while the first request for a newly selected object is on its way may be dropped, and a link then stays at "---". Found by reading `ui/src/lib/api/resource.svelte.ts` | core-app-host |
 | A save that begins and ends while the params or texts are being read goes unnoticed, and the old contents would be shown as saved. Found by reading `ed-param` `bank/loading.rs` and `ed-text` `text_core/loading.rs`; `ed-model` (`read_then`) has the way to do it | param-bank, script-text-core |

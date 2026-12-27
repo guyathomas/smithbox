@@ -583,7 +583,7 @@ test('the rail follows the order, the state and the unsaved files', async () => 
     one.getBoundingClientRect(),
   )
   const target = document.querySelector('[data-rail=text]')!
-  const at = (type: string, y: number) =>
+  const at = (type: string, y: number, held: PointerEventInit = { ctrlKey: true }) =>
     target.dispatchEvent(
       new PointerEvent(type, {
         bubbles: true,
@@ -592,7 +592,7 @@ test('the rail follows the order, the state and the unsaved files', async () => 
         isPrimary: true,
         button: 0,
         buttons: 1,
-        ctrlKey: true,
+        ...held,
         clientX: 20,
         clientY: y,
       }),
@@ -605,6 +605,15 @@ test('the rail follows the order, the state and the unsaved files', async () => 
   await vi.waitFor(() => expect(rail()).toEqual(['text', 'param']))
   const saved = program.settings.Interface_Editor_Rail_Order as string[]
   expect(saved.indexOf('text')).toBeLessThan(saved.indexOf('param'))
+
+  // And with Command, as a Mac makes a right click with Ctrl
+  const command = { metaKey: true }
+  at('pointerdown', first!.top + 5, command)
+  at('pointermove', second!.top - 10, command)
+  await tick()
+  at('pointermove', second!.top + 5, command)
+  at('pointerup', second!.top + 5, command)
+  await vi.waitFor(() => expect(rail()).toEqual(['param', 'text']))
 })
 
 test('the log', async () => {

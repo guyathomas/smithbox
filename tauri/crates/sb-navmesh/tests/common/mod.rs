@@ -52,7 +52,10 @@ impl Hash {
     }
 
     pub fn point(self, v: Vector3) -> Self {
-        self.bytes(&v.x.to_le_bytes()).bytes(&v.y.to_le_bytes()).bytes(&v.z.to_le_bytes())
+        // The NaN of 0 / 0 is negative on x86, where the fixtures were made, and positive on ARM
+        let is_arm = cfg!(target_arch = "aarch64");
+        let bytes = |x: f32| if is_arm && x.is_nan() { 0xffc0_0000_u32.to_le_bytes() } else { x.to_le_bytes() };
+        self.bytes(&bytes(v.x)).bytes(&bytes(v.y)).bytes(&bytes(v.z))
     }
 }
 

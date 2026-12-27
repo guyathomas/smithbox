@@ -132,6 +132,21 @@ fn is_near(a: f32, b: f32) -> bool {
     (a - b).abs() <= 1e-5 * a.abs().max(b.abs()).max(1.0)
 }
 
+/// The C runtime of macOS has other sines than that of the fixtures, which changes the last bits of what a node moves.
+fn is_same(a: f32, b: f32) -> bool {
+    a == b || (cfg!(target_os = "macos") && is_near(a, b))
+}
+
+/// The position is first, in floats. After it a packed number can be one off.
+fn are_same_vertices(a: &[u8], b: &[u8]) -> bool {
+    let position = |bytes: &[u8]| [0, 4, 8].map(|at| f32::from_le_bytes(bytes[at..at + 4].try_into().unwrap()));
+    let is_near = || {
+        position(a).into_iter().zip(position(b)).all(|(a, b)| is_same(a, b))
+            && a[12..].iter().zip(&b[12..]).all(|(a, b)| a.abs_diff(*b) <= 1)
+    };
+    a == b || (cfg!(target_os = "macos") && is_near())
+}
+
 /// Where the formats that have a second UV have it
 const SECOND_UV: std::ops::Range<usize> = 32..36;
 
@@ -144,7 +159,8 @@ fn compare_mesh(place: &str, mesh: &MeshGeometry, expected: &Mesh, second_uv: Op
         if let Some(other) = second_uv.filter(|_| size >= SECOND_UV.end) {
             expected[SECOND_UV].copy_from_slice(&other.vertices.get()[i * size..][SECOND_UV]);
         }
-        assert_eq!(vertex, expected, "{place}: vertex {i} as {:?}", mesh.format);
+        let format = mesh.format;
+        assert!(are_same_vertices(vertex, &expected), "{place}: vertex {i} as {format:?}: {vertex:?}, {expected:?}");
     }
 
     // A mesh whose face sets are all empty has no format in C#
@@ -159,12 +175,13 @@ fn compare_mesh(place: &str, mesh: &MeshGeometry, expected: &Mesh, second_uv: Op
     assert_eq!(mesh.face_sets.iter().map(face_set).collect::<Vec<_>>(), expected_sets, "{place}: face sets");
 
     let bounds = [numbers(mesh.bounds.min), numbers(mesh.bounds.max)];
-    assert_eq!(bounds.as_flattened(), expected.bounds, "{place}: bounds");
+    let are_same = |a: &[f32], b: &[f32]| a.len() == b.len() && a.iter().zip(b).all(|(a, b)| is_same(*a, *b));
+    assert!(are_same(bounds.as_flattened(), &expected.bounds), "{place}: bounds {bounds:?}, {:?}", expected.bounds);
     let m = &mesh.local_transform;
     let local = [
         m.m11, m.m12, m.m13, m.m14, m.m21, m.m22, m.m23, m.m24, m.m31, m.m32, m.m33, m.m34, m.m41, m.m42, m.m43, m.m44,
     ];
-    assert_eq!(local, expected.local, "{place}: transform");
+    assert!(are_same(&local, &expected.local), "{place}: transform {local:?}, {:?}", expected.local);
     assert_eq!(mesh.has_node_in_normal, expected.node, "{place}: node in the normal");
 }
 

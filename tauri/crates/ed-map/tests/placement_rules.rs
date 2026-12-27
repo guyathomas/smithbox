@@ -218,6 +218,15 @@ struct Place {
     scale: [f32; 3],
 }
 
+impl Place {
+    /// The same, but for the last bits where the C runtime has other angles than that of the fixtures.
+    fn is_as(&self, other: &Self) -> bool {
+        let numbers = |place: &Self| [place.position, place.rotation, place.scale].concat();
+        let is_near = |(a, b): (f32, f32)| (a - b).abs() <= 1e-6 * b.abs().max(1.0);
+        self == other || (cfg!(target_os = "macos") && numbers(self).into_iter().zip(numbers(other)).all(is_near))
+    }
+}
+
 fn empty(game: ProjectType) -> Vec<u8> {
     MapFile::new(game).unwrap().to_bytes().unwrap()
 }
@@ -274,7 +283,8 @@ fn maps_are_where_they_are_in_the_csharp() {
                 case.others.iter().map(|o| &o.map).collect::<Vec<_>>()
             );
             let default = Place { position: [0.0; 3], rotation: [0.0; 3], scale: [1.0; 3] };
-            assert_eq!(world.place(&case.map), case.place.clone().unwrap_or(default), "{context}");
+            let (place, expected) = (world.place(&case.map), case.place.clone().unwrap_or(default));
+            assert!(place.is_as(&expected), "{context}: {place:?} and not {expected:?}");
             placed += usize::from(case.place.is_some());
             assert!(world.read(|project| Ok(project.documents().unsaved("map").next().is_none())));
             world.close_all();

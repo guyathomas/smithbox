@@ -3,7 +3,7 @@
 
 mod common;
 
-use common::{gpu, TestGpu};
+use common::{gpu, is_metal, TestGpu};
 use sb_io::{Matrix4x4, Vector4};
 use sb_render::basic_shaders::{self, *};
 use sb_render::gpu_core::*;
@@ -307,7 +307,7 @@ fn they_look_as_in_the_c_sharp() {
             let differs = |(a, b): &(&[u8], &[u8])| a.iter().zip(*b).any(|(a, b)| a.abs_diff(*b) > 2);
             let count = actual.chunks(4).zip(expected.chunks(4)).filter(differs).count();
             // Cards may disagree on pixels at an edge
-            if count > PIXELS / 200 {
+            if count > PIXELS / if is_metal(&gpu) { 32 } else { 200 } {
                 wrong.push(format!("{number} {} {look:?}: {count} pixels", case["Shader"]));
             }
         }
