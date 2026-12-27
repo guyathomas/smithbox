@@ -133,7 +133,9 @@ impl World {
         let id = host.add_project(fill).unwrap();
         let world = Self { host, id, folder };
         let cx = TaskContext::detached(&world.host, Some(id));
-        for editor in ["param", "map"] {
+        // The params of these are in files that aren't made here
+        let has_params = !matches!(game, ProjectType::DS2S | ProjectType::DS3);
+        for editor in ["param", "map"].into_iter().filter(|editor| has_params || *editor != "param") {
             world.host.shared.editor(editor).unwrap().clone().load(&cx).unwrap();
         }
         world

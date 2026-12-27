@@ -1,0 +1,76 @@
+{
+  "Binders": [
+    "/model/map/t10_02_00_00.tpfbhd",
+    "/model/map/t10_04_00_00.tpfbhd",
+    "/model/map/t10_10_00_00.tpfbhd"
+  ],
+  "Models": [
+    {
+      "ModelName": "m0001",
+      "ContainerPath": "/model/map/m10_02_00_00.mapbhd",
+      "InnerName": "m0001",
+      "Parts": 1
+    },
+    {
+      "ModelName": "m0002",
+      "ContainerPath": "/model/map/m10_02_00_00.mapbhd",
+      "InnerName": "m0002",
+      "Parts": 1
+    },
+    {
+      "ModelName": "m0009",
+      "ContainerPath": "/model/map/m10_02_00_00.mapbhd",
+      "InnerName": "m0009",
+      "Parts": 1
+    }
+  ],
+  "TargetKey": "m10_02_00_00",
+  "TargetBinders": [
+    "/model/map/t10_02_00_00.tpfbhd"
+  ],
+  "ModelCount": 2,
+  "UsedCount": 4,
+  "PresentCount": 1,
+  "OwnTpfCount": 0,
+  "Missing": [
+    {
+      "Name": "b",
+      "Sources": [
+        "/model/map/t10_10_00_00.tpfbhd",
+        "/model/map/t10_04_00_00.tpfbhd"
+      ],
+      "TexturePaths": [
+        "N:\\x\\map\\m10_10_00_00\\tex\\b.tif",
+        "N:\\x\\map\\m10\\tex\\b.tif"
+      ],
+      "UsedBy": [
+        "m0001",
+        "m0002"
+      ]
+    },
+    {
+      "Name": "c",
+      "Sources": [
+        "/model/map/t10_04_00_00.tpfbhd"
+      ],
+      "TexturePaths": [
+        "c.tif"
+      ],
+      "UsedBy": [
+        "m0002"
+      ]
+    }
+  ],
+  "NotFound": [
+    {
+      "Name": "d",
+      "TexturePath": "d.tif",
+      "UsedBy": [
+        "m0002"
+      ]
+    }
+  ],
+  "Problems": [
+    "No model found for m0009 (/model/map/m10_02_00_00.mapbhd)."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "Entries": [
+    { "Key": "MAPTRF_Checking_Textures", "Text": "Checking the textures" },
+    { "Key": "MAPTRF_Name", "Text": "Name" },
+    { "Key": "MAPTRF_Model", "Text": "Model" },
+    { "Key": "MAPTRF_Kind", "Text": "Kind" },
+    { "Key": "MAPTRF_No_Parts", "Text": "No parts match." }
+  ]
+}

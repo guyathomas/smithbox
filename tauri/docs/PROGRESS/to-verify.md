@@ -147,6 +147,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G89 | Map Editor: a selection group made here is there in the C# program and the other way round (`.smithbox/MSB/Map Groups.json`). In Armored Core VI, right-click the map in Map Contents, Rename Map Objects: the names fit the objects of a map that was not edited | maptools-actions-selection |
 | G90 | Map Editor, tool Map Lists: a load list, an entry file list and (Armored Core VI) the part token lists look as in the C# program, and saving one without a change leaves the file as it was. Armored Core VI, tool AI Thread Info: with the maps of a mission loaded, "Make Rows from Maps" gives the rows that the game's file has, but for those of enemies that appear later | maptools-list-files |
 | G91 | Map Editor, tool Map Extraction: a few selected map pieces and assets, exported and opened in Blender, are placed as in the game and have their textures | maptools-obj-export |
+| G92 | Map Editor, tool Transfer, in Dark Souls III, Sekiro or Bloodborne: map pieces and objects of another area, transferred with their textures, are there in the game and look as they did | maptools-asset-transfer |
 
 ## With the real Oodle library
 

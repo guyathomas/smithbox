@@ -9,7 +9,10 @@ license.workspace = true
 [dependencies]
 ed-map.workspace = true
 ed-material.workspace = true
+ed-model.workspace = true
 ed-param.workspace = true
+ed-preview.workspace = true
+ed-texture.workspace = true
 sb-contract.workspace = true
 sb-settings.workspace = true
 sb-project.workspace = true
@@ -31,6 +34,7 @@ serde_json.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
 uuid.workspace = true
+rayon = "1.10"
 
 [dev-dependencies]
 base64.workspace = true
