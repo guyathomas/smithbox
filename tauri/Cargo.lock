@@ -1409,6 +1409,7 @@ version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
  "ed-map",
+ "ed-material",
  "ed-param",
  "sb-assets",
  "sb-containers",
@@ -1422,7 +1423,10 @@ dependencies = [
  "sb-msb",
  "sb-params",
  "sb-project",
+ "sb-render",
+ "sb-resources",
  "sb-settings",
+ "sb-texture",
  "sb-viewport",
  "serde",
  "serde_json",

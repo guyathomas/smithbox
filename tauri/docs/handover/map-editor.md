@@ -25,6 +25,7 @@ the design that all editors share is in `architecture.md`.
 | maptools-query-massedit | `crates/ed-maptools/src/query`, `ui/src/editors/map/query` | Search and Mass Edit. [Its own page](../packages/maptools-query-massedit.md) |
 | maptools-actions-selection | `crates/ed-maptools/src/selection`, `ui/src/editors/map/selection` | Selection, Selection Groups, Adjust to Grid. [Its own page](../packages/maptools-actions-selection.md) |
 | maptools-list-files | `crates/ed-maptools/src/list_files`, `ui/src/editors/map/list-files` | Load lists, entry file lists, part tokens, AI threads. [Its own page](../packages/maptools-list-files.md) |
+| maptools-obj-export | `crates/ed-maptools/src/obj_export`, `ui/src/editors/map/obj-export` | Selected parts as an OBJ with textures. [Its own page](../packages/maptools-obj-export.md) |
 
 A second agent checked those up to map-actions against the C#. Commands and types are in `ui/src/bindings/ed-map/`.
 `packages.tsv` has the next ones: map-companion-banks and the map tools.

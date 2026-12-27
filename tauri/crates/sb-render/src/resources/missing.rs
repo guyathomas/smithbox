@@ -305,7 +305,7 @@ fn is_effect_binder(path: &str) -> bool {
 }
 
 /// The `c1234` that a texture's name begins with
-fn character(name: &str) -> Option<&str> {
+pub(super) fn character(name: &str) -> Option<&str> {
     has_digits_after(name, "c", 4).then(|| &name[..5])
 }
 

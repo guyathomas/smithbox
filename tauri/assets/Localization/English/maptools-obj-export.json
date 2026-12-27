@@ -1,0 +1,8 @@
+{
+  "Entries": [
+    { "Key": "MAPOBJ_Format", "Text": "Texture Format" },
+    { "Key": "MAPOBJ_Skip_No_File", "Text": "the file of its model isn't there" },
+    { "Key": "MAPOBJ_Warnings", "Text": "{0} warnings:" },
+    { "Key": "MAPOBJ_Skipped_Count", "Text": "{0} objects were skipped:" }
+  ]
+}
