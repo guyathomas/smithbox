@@ -8,12 +8,15 @@ license.workspace = true
 
 [dependencies]
 ed-map.workspace = true
+ed-param.workspace = true
 sb-contract.workspace = true
 sb-settings.workspace = true
 sb-project.workspace = true
 sb-edit.workspace = true
 sb-core.workspace = true
 sb-maps.workspace = true
+sb-mapfiles.workspace = true
+sb-assets.workspace = true
 sb-containers.workspace = true
 sb-io.workspace = true
 sb-viewport = { path = "../sb-viewport" }
@@ -25,6 +28,6 @@ ts-rs.workspace = true
 uuid.workspace = true
 
 [dev-dependencies]
-ed-param.workspace = true
+base64.workspace = true
 sb-params.workspace = true
 sb-msb.workspace = true

@@ -12,7 +12,7 @@ use sb_settings::{Localization, Settings};
 use serde::Serialize;
 use ts_rs::TS;
 
-use super::banks::{banks, guarded, WithMsb};
+use super::banks::{banks, guarded, ToolFiles, WithMsb};
 use super::loading::{log_duplicate_ids, MapLoads};
 use super::snapshot::{references_to, Contents};
 use super::views::emit;
@@ -125,6 +125,9 @@ fn pending_files(project: &Project, names: Option<&[String]>, outcome: &Arc<Outc
     let mut files = Vec::new();
     for map in session.in_file_order(project)?.into_iter().filter(|map| is_wanted(map.name())) {
         files.extend(files_of(project, map, outcome));
+    }
+    if names.is_none() {
+        files.extend(project.shared.services::<dyn ToolFiles>().iter().flat_map(|tool| tool.save(project)));
     }
     Ok(files)
 }

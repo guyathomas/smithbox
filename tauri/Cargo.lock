@@ -1407,14 +1407,17 @@ dependencies = [
 name = "ed-maptools"
 version = "3.0.0"
 dependencies = [
+ "base64 0.22.1",
  "ed-map",
  "ed-param",
+ "sb-assets",
  "sb-containers",
  "sb-contract",
  "sb-core",
  "sb-edit",
  "sb-fields",
  "sb-io",
+ "sb-mapfiles",
  "sb-maps",
  "sb-msb",
  "sb-params",
