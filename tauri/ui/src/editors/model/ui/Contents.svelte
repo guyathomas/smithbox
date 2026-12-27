@@ -21,6 +21,7 @@
   import { checkNow } from '../check-diff/save-check.svelte'
   import Header from './Header.svelte'
   import { addMenu, contentsCog, editItems, item, places, saveSettings, type Actions } from './menus'
+  import { inViewport } from '../scene/actions'
   import { formsOf } from '../transfer-export/state.svelte'
   import { copyText, isOf, run, useModels, useSettings } from './shared.svelte'
 
@@ -150,6 +151,9 @@
       disabled: hasFiles ? false : t('MODEL_Root_File_Browser_Off_TT'),
     }),
   ]
+  const viewport = $derived(shared.viewports[view.view])
+  const inScene = $derived(inViewport(api, viewport))
+
   function menu(row: ListRow | undefined): MenuItem[] {
     if (!row || row.heading) return []
     if (isModel(row)) return modelMenu()
@@ -158,6 +162,8 @@
       addMenu(actions, false),
       '-' as const,
       ...editItems(actions, row.selected ? Math.max(selected, 1) : 1),
+      '-' as const,
+      ...inScene.items('MODEL_Tools_Action_Frame_Context_Title'),
     ]
     return row.cells[1] === 'Dummy' ? [...edits, '-', ...dummyMenu(row)] : edits
   }
@@ -256,7 +262,7 @@
   <div class="panel">
     <Header
       {title}
-      cog={() => contentsCog(settings, show, !model)}
+      cog={() => contentsCog(settings, show, viewport === undefined ? undefined : inScene.refresh, !model)}
       tip={t('MODEL_Contents_Search_TT')}
       onsearch={(text, exact) => (search = { text, exact })}
       onleave={() => list?.focus()}
@@ -286,6 +292,7 @@
       source="model/contents"
       args={{ view: view.view, ...search }}
       label={title}
+      typing={false}
       row={entry}
       outdated={models.outdated(true)}
       ontoggle={(row, open) => run(api.call('model/contents/fold', { view: view.view, row: row.id, open }))}

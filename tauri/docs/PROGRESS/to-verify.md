@@ -150,6 +150,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G92 | Map Editor, tool Transfer, in Dark Souls III, Sekiro or Bloodborne: map pieces and objects of another area, transferred with their textures, are there in the game and look as they did | maptools-asset-transfer |
 | G93 | Map Editor, View > Map Information, in Elden Ring and Nightreign: the image of the world map appears quickly and sharp when enlarged, a right-click offers the maps that are there, and in Elden Ring a painted weather is there in the game after saving | maptools-world-map |
 | G94 | Model Editor or Map Editor, render mode Game: edges are smooth after about a second without a movement, corners are darker, glossy floors reflect what is near, and nothing drags behind while the camera moves. The settings for exposure, curve and bloom of the viewport change the picture, and the computer comes to rest when nothing moves and material animation is off | renderer-post-tonemap, renderer-post-screenspace |
+| G95 | The Model Editor shows a character of each game with its textures, bones and dummies as the C# program does; dragging a mesh, a bone and a dummy of a big character is smooth, and undo puts them back | the 3D view of the Model Editor |
 
 ## With the real Oodle library
 

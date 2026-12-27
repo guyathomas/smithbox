@@ -35,15 +35,15 @@ pub fn register(r: &mut Registry) {
 
     r.edit("model/object/add-dummy", |project, args: AddDummy| {
         let point = vector(args.point.unwrap_or_default());
-        with_model(project, args.view, |project, model, selected| {
+        edit_model(project, args.view, |project, model, selected| {
             Ok(boxed(Some(new_dummy(project, model, selected, point)?)))
         })
     });
     r.edit("model/object/add-bone", |project, args: OfView| {
-        with_model(project, args.view, |project, model, selected| Ok(boxed(Some(new_bone(project, model, selected)?))))
+        edit_model(project, args.view, |project, model, selected| Ok(boxed(Some(new_bone(project, model, selected)?))))
     });
     r.edit("model/object/add-material", |project, args: OfView| {
-        with_model(project, args.view, |project, model, selected| {
+        edit_model(project, args.view, |project, model, selected| {
             Ok(boxed(Some(new_material(project, model, selected)?)))
         })
     });
@@ -67,10 +67,10 @@ pub fn register(r: &mut Registry) {
         })
     });
     r.edit("model/object/reparent", |project, args: SetBone| {
-        with_model(project, args.view, |project, model, _| Ok(boxed(reparent(project, model, args.object, args.bone)?)))
+        edit_model(project, args.view, |project, model, _| Ok(boxed(reparent(project, model, args.object, args.bone)?)))
     });
     r.edit("model/object/attach", |project, args: SetBone| {
-        with_model(project, args.view, |project, model, _| Ok(boxed(attach(project, model, args.object, args.bone)?)))
+        edit_model(project, args.view, |project, model, _| Ok(boxed(attach(project, model, args.object, args.bone)?)))
     });
     r.edit("model/object/pull", |project, args: PullObjects| {
         let point = vector(args.point);
@@ -259,7 +259,7 @@ fn boxed<A: Action + 'static>(action: Option<A>) -> Option<Box<dyn Action>> {
 }
 
 /// Runs an action on the model of a view, made from what is selected there. Null when there is nothing to do.
-fn with_model(
+pub(crate) fn edit_model(
     project: &mut Project,
     view: u32,
     action: impl FnOnce(&Project, DocId, &[u32]) -> Result<Option<Box<dyn Action>>>,
@@ -277,7 +277,7 @@ fn with_objects(
     args: &OfObjects,
     action: impl FnOnce(&Project, DocId, &[u32]) -> Result<Option<Box<dyn Action>>>,
 ) -> Result<Option<Changes>> {
-    with_model(project, args.view, |project, model, selected| {
+    edit_model(project, args.view, |project, model, selected| {
         let doc = project.parts.get::<ModelBank>()?.open(model)?;
         let objects: Vec<u32> = match &args.objects {
             Some(objects) => objects.iter().copied().filter(|object| doc.place(*object).is_some()).collect(),
@@ -298,7 +298,7 @@ fn any(project: &Project, action: Option<Box<dyn Action>>) -> Result<Option<Box<
     action.map(Some).ok_or_else(|| nothing_selected(project))
 }
 
-fn nothing_selected(project: &Project) -> AppError {
+pub(crate) fn nothing_selected(project: &Project) -> AppError {
     AppError::refused(text(project, "MODEL_Tools_Log_No_Object_Selected", &[]))
 }
 

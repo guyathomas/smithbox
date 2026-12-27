@@ -16,10 +16,12 @@ export interface Panel {
   /** Where it is until the user moves it. Panels of one side are beside each other, in the order they are defined. */
   dock?: 'left' | 'center' | 'right' | 'bottom'
   load: Load
-  /** The share of the editor it begins with, from 0 to 1. Without it 0.2, and 0.3 at the bottom. */
+  /** The share of the editor it begins with, from 0 to 1. Without it 0.2, and 0.3 at the bottom. Of its height with `below`. */
   size?: number
   /** The id of a panel that it begins behind, as another tab. */
   behind?: string
+  /** The id of a panel that it begins under, in the same column. */
+  below?: string
   /** False: only after the user or `openPanel` opens it. */
   open?: boolean
   /** False: without a way to close it. */
@@ -169,21 +171,22 @@ export function definePanels<const T extends Record<string, Panel>>(add: T): T {
   return add
 }
 
+/** The Tools panel, for an editor that wants it elsewhere than at the right: as `<editor>/tools` in its panels. */
+export const toolsIn = (place: Pick<Panel, 'size' | 'behind' | 'below'>): Panel => ({
+  title: 'EDITOR_Menubar_Header_Tools',
+  dock: 'right',
+  shared: true,
+  load: () => import('./ToolsPanel.svelte') as unknown as ReturnType<Load>,
+  ...place,
+})
+
 /** Pages of the editor's Tools panel. They follow the active view. */
 export function defineTools<const T extends Record<string, Tool>>(add: T): T {
   check(Object.keys(add))
   for (const [id, tool] of Object.entries(add)) {
     tools.set(id, tool)
     const panel = toolsPanel(editorOf(id))
-    if (!panels.has(panel)) {
-      panels.set(panel, {
-        title: 'EDITOR_Menubar_Header_Tools',
-        dock: 'right',
-        size: 0.28,
-        shared: true,
-        load: () => import('./ToolsPanel.svelte') as unknown as ReturnType<Load>,
-      })
-    }
+    if (!panels.has(panel)) panels.set(panel, toolsIn({ size: 0.28 }))
   }
   return add
 }

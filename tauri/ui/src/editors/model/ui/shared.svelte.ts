@@ -51,6 +51,9 @@ export class Shared {
     return known
   }
 
+  /** The viewport of each view that shows its model in 3D. */
+  readonly viewports = $state<Record<number, number>>({})
+
   /** The views whose contents are to show what is selected, once. */
   readonly wanted = $state<Record<number, boolean>>({})
   /** Selects an object as a click in the contents does. */

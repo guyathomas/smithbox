@@ -262,6 +262,38 @@ test('panels keep their widths when one is put in or taken out', async () => {
   await vi.waitFor(() => expect(['param/params@0', 'param/rows@0', 'param/fields@0'].map(width)).toEqual(before))
 })
 
+test('panels begin under others', async () => {
+  const load = () => import('../demo/Note.svelte')
+  definePanels({
+    'text/first': { title: 'First', dock: 'left', size: 0.2, load },
+    'text/second': { title: 'Second', dock: 'left', below: 'text/first', size: 0.2, load },
+    'text/third': { title: 'Third', dock: 'left', below: 'text/second', size: 0.5, load },
+    'text/main': { title: 'Main', dock: 'center', load },
+  })
+  try {
+    await start((program) => program.addProject('One', ['text']))
+    await show('text', 'text/main@0')
+    const box = (id: string) => panel(`text/${id}@0`)!.getBoundingClientRect()
+    // Between two tops are the first one and the tabs of the second
+    const share = (id: string, next: string) => (box(next).top - box(id).top) / box('main').height
+    await vi.waitFor(() => expect(share('first', 'second')).toBeCloseTo(0.3, 1))
+    expect(share('second', 'third')).toBeCloseTo(0.2, 1)
+    for (const id of ['second', 'third']) {
+      expect(box(id).left).toBe(box('first').left)
+      expect(box(id).width).toBe(box('first').width)
+    }
+    // The middle has two of the shell's tests
+    expect(box('first').width / (2 * box('main').width + box('first').width)).toBeCloseTo(0.2, 1)
+    // One comes back to its place
+    shell.dock!.close('text/second')
+    shell.dock!.show('text/second')
+    await vi.waitFor(() => expect(box('second').top).toBeGreaterThan(box('first').top))
+    expect(box('second').left).toBe(box('first').left)
+  } finally {
+    for (const id of ['first', 'second', 'third', 'main']) panels.delete(`text/${id}`)
+  }
+})
+
 test('it asks about unsaved files before a project is closed and before it ends', async () => {
   await start((program) => {
     const one = program.addProject('One')

@@ -11,10 +11,12 @@ license.workspace = true
 unused_dependencies = "allow"
 
 [dependencies]
+ed-material.workspace = true
 ed-project.workspace = true
 sb-contract.workspace = true
 sb-settings.workspace = true
 sb-project.workspace = true
+sb-render.workspace = true
 sb-edit.workspace = true
 sb-core.workspace = true
 sb-assets.workspace = true
@@ -26,6 +28,7 @@ sb-mapfiles.workspace = true
 sb-maps.workspace = true
 sb-msb.workspace = true
 sb-params.workspace = true
+sb-viewport = { path = "../sb-viewport" }
 base64.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true

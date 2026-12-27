@@ -204,12 +204,14 @@ export class EditorDock {
 
   #arrangeView(slot: number) {
     const mine = panelsOf(this.pages).filter(([id, panel]) => panel.open !== false && !this.#has(keyOf(id, slot)))
-    const on = (side: Side) => mine.filter(([, panel]) => (panel.dock ?? 'center') === side && !panel.behind)
+    const on = (side: Side) =>
+      mine.filter(([, panel]) => (panel.dock ?? 'center') === side && !panel.behind && !panel.below)
     // From the middle to the outside, so that each takes its share from what is there
     for (const [id] of on('center')) this.#add(id, slot, true)
     for (const [id] of on('bottom')) this.#add(id, slot, true)
     for (const [id] of on('left').reverse()) this.#add(id, slot, true)
     for (const [id] of on('right')) this.#add(id, slot, true)
+    for (const [id, panel] of mine) if (panel.below) this.#add(id, slot, true)
     for (const [id, panel] of mine) if (panel.behind) this.#add(id, slot, true)
   }
 
@@ -246,9 +248,18 @@ export class EditorDock {
     const box = this.#box!
     const columns = dock.groups.filter((group) => side(group) !== 'bottom')
     const old = columns.filter((group) => before.has(group))
+    const isUnder = (group: DockviewGroupPanel) => {
+      const below = first(group)?.below
+      return (
+        below !== undefined &&
+        dock.groups.some(
+          (other) => lefts.get(other) === lefts.get(group) && other.panels.some(({ id }) => idOf(id) === below),
+        )
+      )
+    }
     // One above or below an older one has its width
     const taken = new Set(old.map((group) => lefts.get(group)))
-    const added = columns.filter((group) => !before.has(group) && !taken.has(lefts.get(group)))
+    const added = columns.filter((group) => !before.has(group) && !taken.has(lefts.get(group)) && !isUnder(group))
     if (!columns.length || !box.clientWidth) return
     const wanted = new Map(old.map((group) => [group, before.get(group)!]))
     const share = (group: DockviewGroupPanel) => first(group)?.size ?? (side(group) === 'center' ? undefined : 0.2)
@@ -292,6 +303,12 @@ export class EditorDock {
         group.api.setSize({ height: box.clientHeight * (first(group)?.size ?? 0.3) })
       }
     }
+    // From the lowest: each takes from those above it
+    for (const group of dock.groups.toReversed()) {
+      if (isUnder(group) && !before.has(group)) {
+        group.api.setSize({ height: box.clientHeight * (first(group)?.size ?? 0.5) })
+      }
+    }
     // Not reported by dockview
     if (!this.#quiet) this.#save()
   }
@@ -313,12 +330,18 @@ export class EditorDock {
       return
     }
 
+    const above = panel.below && keyOf(panel.below, slot)
+    if (above && this.#has(above)) {
+      dock.addPanel({ ...options, floating: false, position: { referencePanel: above, direction: 'below' } })
+      return
+    }
+
     const side = panel.dock ?? 'center'
     const several = this.views.length > 1
     const own = dock.panels.filter(({ id }) => slotOf(id) === slot || (!several && slotOf(id) === undefined))
     // The next one on its side, of those defined before it
     const order = panelsOf(this.pages)
-      .filter(([, other]) => (other.dock ?? 'center') === side)
+      .filter(([other, { dock = 'center', below }]) => dock === side && (other === id || !below))
       .map(([other]) => keyOf(other, slot))
     const place = order.indexOf(key)
     const near = order.slice(0, place).reverse().find(this.#has)
