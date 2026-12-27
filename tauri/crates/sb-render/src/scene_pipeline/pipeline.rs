@@ -5,12 +5,11 @@ use sb_settings::ViewportSettings;
 use sb_viewport::Frustum;
 use wgpu::{BindGroup, CommandEncoder, TextureUsages, TextureView};
 
-use super::chain::PostChain;
+use super::finish::Finish;
 use super::picking::{self, Picking};
 use super::target::{attachment, depth_attachment, texture};
-use super::tone_map::ToneMap;
 use super::{
-    Frame, FrameInput, LightingBuffer, PickFrom, Picked, PostPass, SceneDraw, ScenePass, SceneTarget, ViewGroup,
+    Again, Frame, FrameInput, LightingBuffer, PickFrom, Picked, PostPass, SceneDraw, ScenePass, SceneTarget, ViewGroup,
     ViewLayout, ViewTextures, DEPTH_FORMAT,
 };
 use crate::gpu_core::{self, read_buffer, OutOfMemory};
@@ -44,8 +43,7 @@ pub struct ScenePipeline {
     resources: Arc<SceneResources>,
     layout: Arc<ViewLayout>,
     passes: Vec<Box<dyn ScenePass>>,
-    effects: PostChain,
-    tone_map: ToneMap,
+    finish: Finish,
     lighting: LightingBuffer,
     view: ViewGroup,
     /// As `view`, without the jitter
@@ -68,8 +66,7 @@ impl ScenePipeline {
         let lighting = LightingBuffer::new(gpu)?;
         Ok(Self {
             passes: Vec::new(),
-            effects: PostChain::default(),
-            tone_map: ToneMap::new(resources)?,
+            finish: Finish::new(resources)?,
             view: ViewGroup::new(layout, &lighting)?,
             steady_view: ViewGroup::new(layout, &lighting)?,
             lighting,
@@ -90,7 +87,7 @@ impl ScenePipeline {
     }
 
     pub fn add_effect(&mut self, effect: Box<dyn PostPass>) {
-        self.effects.add(effect);
+        self.finish.chain.add(effect);
     }
 
     /// The lightings of the view, for the [`ViewGroup`] of a pass
@@ -107,6 +104,16 @@ impl ScenePipeline {
         self.times
     }
 
+    /// The names of the effects over the whole picture that the last frame has
+    pub fn effects(&self) -> &[&'static str] {
+        &self.finish.chain.ran
+    }
+
+    /// Through this an effect asks for one more frame
+    pub fn again(&self) -> &Again {
+        &self.finish.chain.again
+    }
+
     /// Draws `scene` into `output`, which has the [format of pictures](crate::presenter::TARGET_FORMAT) and the size of the
     /// view. False without memory for it: `output` is then as it was.
     pub fn draw(&mut self, scene: &RenderScene, input: &FrameInput, output: &TextureView) -> bool {
@@ -115,7 +122,7 @@ impl ScenePipeline {
         if !self.resize(frame.size) {
             return false;
         }
-        if self.effects.needs_jitter(&frame) {
+        if self.finish.chain.needs_jitter(&frame) {
             frame.jitter(self.jittered);
             self.jittered += 1;
         }
@@ -139,8 +146,7 @@ impl ScenePipeline {
         let mut encoder = resources.gpu.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label });
         self.draw_scene(&mut encoder, &groups, &frame, textures);
         let Some(target) = &self.target else { return false };
-        let finished = self.effects.run(&mut encoder, &resources, &frame, target);
-        self.tone_map.draw(&mut encoder, &resources, &finished, output);
+        self.finish.draw(&mut encoder, &resources, &frame, target, output);
         self.draw_overlay(&mut encoder, &groups, output);
         resources.gpu.queue.submit([encoder.finish()]);
         let (scene, overlay) = (self.scene_list.times(), self.overlay_list.times());

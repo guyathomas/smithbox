@@ -18,6 +18,7 @@ use super::{
 use crate::gizmos_grids::{GizmoProxies, GridProxies};
 use crate::lighting::LightClusters;
 use crate::mesh_proxies::MeshOptions;
+use crate::post_tonemap::{self, ExposureWatch};
 use crate::presenter::protocol::{Camera, InputEvent};
 use crate::presenter::{Change, Scene};
 use crate::scene_core::{ChangeQueue, RenderScene, RenderSet};
@@ -44,6 +45,7 @@ pub struct ViewportHost<O: ViewportOwner> {
     empty: RenderScene,
     is_loading: bool,
     pipeline: ScenePipeline,
+    exposure: ExposureWatch,
     selection_box: SelectionBox,
 
     camera: ViewportCamera,
@@ -91,6 +93,9 @@ impl<O: ViewportOwner> ViewportHost<O> {
         pipeline.add_pass(Box::new(RainMap::new(resources, layout, &lighting)?));
         pipeline.add_pass(Box::new(LightClusters::new(resources)?));
         owner.add_passes(stage, &mut pipeline);
+        let exposure = post_tonemap::add_effects(resources, &mut pipeline)?;
+        let handle = stage.viewport.clone();
+        pipeline.again().wake_with(move || handle.changed());
         let grid = |kind| Ok::<_, PipelineError>((kind, GridProxies::new(resources, &stage.scene)?));
         let [first, second, third] = GridKind::ALL;
         let grids = match stage.options.grids {
@@ -111,6 +116,7 @@ impl<O: ViewportOwner> ViewportHost<O> {
             empty: RenderScene::new(),
             is_loading: false,
             pipeline,
+            exposure,
             reader: InputReader::default(),
             input: Input::default(),
             steps: Vec::new(),
@@ -374,7 +380,7 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         let outline = self.boxes.outline(&self.camera.rect);
         let resources = &self.stage.card.resources;
         let mut change = Change::None;
-        if self.changed || of_owner == Change::Still {
+        if self.pipeline.again().take() || self.changed || of_owner == Change::Still {
             change = Change::Still;
         }
         // Without the size: the presenter knows when that is another one
@@ -427,7 +433,12 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         // Without memory for it the picture stays as it was, which the card has reported
         self.pipeline.draw(scene, &input, target);
         let geometry = resources.geometry.footprint();
-        self.stage.viewport.show_drawn(DrawnFrame { times: self.pipeline.times(), geometry });
+        self.stage.viewport.show_drawn(DrawnFrame {
+            times: self.pipeline.times(),
+            effects: self.pipeline.effects().to_vec(),
+            exposure: self.exposure.clone(),
+            geometry,
+        });
         if let Some(corners) = outline {
             let scale = [size[0] as f32 / width.max(1) as f32, size[1] as f32 / height.max(1) as f32];
             self.selection_box.draw(resources, encoder, target, size, corners, scale);

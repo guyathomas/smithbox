@@ -58,8 +58,6 @@ The order of a frame is in the documentation of the module.
 
 - Nobody else has read it yet. The packages before it had one to four other readers.
 - The chain of effects and the order of the passes were only read in the C#, not run there.
-- With a map's lighting the finished picture isn't as in the C#: the tone map only has what Editor mode needs. Exposure, curves and
-  grading come with renderer-post-tonemap.
 - DX12, Metal and any real card. `pick` uses a viewport that begins left of and above its target, which all three allow.
 
 ## For the packages that build on it
@@ -72,7 +70,7 @@ The order of a frame is in the documentation of the module.
 - The lights of a map have more than a `SceneLight`: a colour for highlights and another width of the cone. That is left to
   renderer-lighting, with the tables.
 - The names of files, the hours and the sources of the values in `GparamLighting` belong to who reads the GPARAMs, and the tables of
-  colours to renderer-post-tonemap.
+  colours are `ColorLuts`, see [renderer-post-tonemap](renderer-post-tonemap.md).
 - `Matrix4x4.CreateLookAt` is only needed for looking from the sun, so it isn't in `sb_io::numerics` yet.
 
 Fixtures: `parity-app/Generators/RendererScenePipeline.cs`.

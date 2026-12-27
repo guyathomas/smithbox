@@ -423,6 +423,7 @@ fn shaders_are_told_the_same_of_a_frame() {
             lighting: map_lighting.as_ref(),
             part_lighting: &parts,
             lights: &lights,
+            luts: None,
             tables: LightTables {
                 volumes: (!volumes.is_null()).then(|| LightVolumes {
                     entries: range(&volumes["Start"], &volumes["Count"]),

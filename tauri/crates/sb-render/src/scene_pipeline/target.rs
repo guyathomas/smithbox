@@ -90,6 +90,13 @@ impl SceneTarget {
         })
     }
 
+    /// With pictures of a test, in the order of [`SCENE_FORMATS`]
+    #[cfg(test)]
+    pub fn of(gpu: &Arc<Gpu>, colors: [TextureView; 5]) -> Self {
+        let size = [colors[0].texture().width(), colors[0].texture().height()];
+        Self { colors, ..Self::new(gpu, size).unwrap() }
+    }
+
     pub fn color(&self) -> &TextureView {
         &self.colors[0]
     }

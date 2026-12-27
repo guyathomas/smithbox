@@ -7,6 +7,7 @@ use sb_settings::{Settings, ViewportSettings};
 use sb_viewport::{SettingsChange, Transform, ViewportCamera};
 
 use super::ViewportOptions;
+use crate::post_tonemap::ExposureWatch;
 use crate::presenter::{ViewportId, Viewports};
 use crate::resources::Resources;
 use crate::scene_pipeline::FrameTimes;
@@ -32,9 +33,13 @@ struct Shared {
 pub type SettingsEdit = Box<dyn FnOnce(&mut Settings)>;
 
 /// For the numbers over the picture
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct DrawnFrame {
     pub times: FrameTimes,
+    /// The names of the effects over the whole picture
+    pub effects: Vec<&'static str>,
+    /// Of the auto exposure. What it measures comes a little after the picture.
+    pub exposure: ExposureWatch,
     /// Bytes of vertices and of indices on the graphics card, for all viewports
     pub geometry: (u64, u64),
 }
@@ -117,7 +122,7 @@ impl ViewportHandle {
 
     /// About the last picture
     pub fn drawn(&self) -> DrawnFrame {
-        *self.shared.drawn.lock()
+        self.shared.drawn.lock().clone()
     }
 
     pub(super) fn show_drawn(&self, drawn: DrawnFrame) {

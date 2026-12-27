@@ -10,6 +10,7 @@ pub mod gizmos_grids;
 pub mod gpu_core;
 pub mod lighting;
 pub mod mesh_proxies;
+pub mod post_tonemap;
 pub mod presenter;
 pub mod resources;
 pub mod scene_core;

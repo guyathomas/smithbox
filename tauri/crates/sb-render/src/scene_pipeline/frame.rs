@@ -6,8 +6,8 @@ use sb_viewport::CameraView;
 
 use super::lighting_set::premultiplied;
 use super::{
-    angle_to_direction, CubeTextures, Features, LightingProfile, LightingSet, MapLighting, SceneLight, SceneParams,
-    ShadowSettings, MAX_LIGHTS,
+    angle_to_direction, CubeTextures, Features, LightingProfile, LightingSet, MapLighting, MapLuts, SceneLight,
+    SceneParams, ShadowSettings, MAX_LIGHTS,
 };
 
 /// What a frame is made of, besides the scene
@@ -25,6 +25,8 @@ pub struct FrameInput<'a> {
     pub part_lighting: &'a [MapLighting],
     /// Besides the sun, the camera's own and those of the map
     pub lights: &'a [SceneLight],
+    /// The tables that the colour grading of `lighting` names
+    pub luts: Option<MapLuts<'a>>,
     pub tables: LightTables,
     /// From [`MaterialClock::time`]
     pub material_time: f32,
