@@ -171,7 +171,7 @@ pub(super) fn attachment(view: &TextureView, clear: Option<wgpu::Color>) -> Rend
     }
 }
 
-pub(super) fn depth_attachment(view: &TextureView, clears: bool) -> RenderPassDepthStencilAttachment<'_> {
+pub(crate) fn depth_attachment(view: &TextureView, clears: bool) -> RenderPassDepthStencilAttachment<'_> {
     let load = if clears { wgpu::LoadOp::Clear(0.0) } else { wgpu::LoadOp::Load };
     RenderPassDepthStencilAttachment {
         view,
@@ -181,7 +181,7 @@ pub(super) fn depth_attachment(view: &TextureView, clears: bool) -> RenderPassDe
 }
 
 /// A texture with one level, or `None` without memory for it
-pub(super) fn texture(
+pub(crate) fn texture(
     gpu: &Gpu,
     label: &str,
     [width, height]: [u32; 2],

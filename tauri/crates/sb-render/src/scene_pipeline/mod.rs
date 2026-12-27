@@ -55,6 +55,7 @@ pub use post_effects::*;
 pub use profile::{RenderFamily, RenderProfile};
 pub(crate) use record::record;
 pub use record::Record;
+pub(crate) use target::{depth_attachment, texture as create_texture};
 pub use target::{
     depth_state, overlay_targets, scene_targets, SceneTarget, DEPTH_FORMAT, LINEAR_OUTPUT, SCENE_FORMATS,
 };

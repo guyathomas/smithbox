@@ -18,6 +18,7 @@ are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works i
 | renderer-flver-geometry | Written, compared with the C# byte by byte, not read by anyone else yet | `src/flver_geometry`, with a report in [renderer-flver-geometry.md](../formats/renderer-flver-geometry.md) |
 | renderer-flver-materials | Written, compared with the C#, not read by anyone else yet | `src/flver_materials` and `src/flver_model.rs`, with a report in [renderer-flver-materials.md](../formats/renderer-flver-materials.md) |
 | renderer-lighting | Written, compared with the C#, not read by anyone else yet | `src/lighting`, with a report in [renderer-lighting.md](../formats/renderer-lighting.md) |
+| renderer-shadows-depth | Written, compared with the C#, not read by anyone else yet | `src/shadows_depth`, with a report in [renderer-shadows-depth.md](../formats/renderer-shadows-depth.md) |
 | renderer-shaders-flver-base, renderer-shaders-flver-surfaces | Written, compared with the C# picture by picture, not read by anyone else yet | `src/flver_shaders`, with a report in [renderer-shaders-flver.md](../formats/renderer-shaders-flver.md) |
 | renderer-mesh-proxies | Written, compared with the C#, not read by anyone else yet | `src/mesh_proxies`, with a report in [renderer-mesh-proxies.md](../formats/renderer-mesh-proxies.md) |
 | renderer-debug-primitives | Written, compared with the C#, not read by anyone else yet | `src/debug_primitives`, with a report in [renderer-debug-primitives.md](../formats/renderer-debug-primitives.md) |

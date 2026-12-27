@@ -22,6 +22,7 @@ use crate::presenter::protocol::{Camera, InputEvent};
 use crate::presenter::{Change, Scene};
 use crate::scene_core::{ChangeQueue, RenderScene, RenderSet};
 use crate::scene_pipeline::{Features, PickFrom, PipelineError, ScenePipeline};
+use crate::shadows_depth::{RainMap, SunShadows};
 use crate::viewport_ui::CameraState;
 
 /// How long a frame counts that comes after a pause, in seconds
@@ -85,6 +86,9 @@ impl<O: ViewportOwner> ViewportHost<O> {
         let resources = &stage.card.resources;
         let settings = stage.host.shared.get::<Settings>();
         let mut pipeline = ScenePipeline::new(resources, &stage.card.layout)?;
+        let (layout, lighting) = (&stage.card.layout, pipeline.lighting().clone());
+        pipeline.add_pass(Box::new(SunShadows::new(resources, layout, &lighting)?));
+        pipeline.add_pass(Box::new(RainMap::new(resources, layout, &lighting)?));
         pipeline.add_pass(Box::new(LightClusters::new(resources)?));
         owner.add_passes(stage, &mut pipeline);
         let grid = |kind| Ok::<_, PipelineError>((kind, GridProxies::new(resources, &stage.scene)?));

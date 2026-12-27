@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 
 use sb_contract::ProjectType;
 use sb_io::{Matrix4x4, Vector3};
-use sb_render::gpu_core::{read_texture, Gpu};
+use sb_render::gpu_core::{read_texture, Gpu, ShaderFiles};
 use sb_render::mesh_proxies::MeshScene;
 use sb_render::presenter::TARGET_FORMAT;
 use sb_render::scene_core::*;
@@ -32,10 +32,14 @@ pub struct Stage {
 
 impl Stage {
     pub fn new(gpu: &Arc<Gpu>, set: RenderSet) -> Self {
+        Self::with_shaders(gpu, set, &[])
+    }
+
+    pub fn with_shaders(gpu: &Arc<Gpu>, set: RenderSet, more: &[ShaderFiles]) -> Self {
         let textures = TableSizes { textures: 64, cubes: 4, volumes: 4, fill_up: false };
         // Room for 10 instances in the grass
         let sizes = SceneSizes { instances: 384, grass: 960, materials: 1 << 12, bones: 1 << 10, textures };
-        let shaders = [scene_pipeline::SHADERS, basic_shaders::SHADERS];
+        let shaders = [&[scene_pipeline::SHADERS, basic_shaders::SHADERS], more].concat();
         let resources = SceneResources::new(gpu, sizes, &shaders).unwrap();
         let layout = Arc::new(ViewLayout::new(&resources).unwrap());
         let (changes, queue) = scene_changes();

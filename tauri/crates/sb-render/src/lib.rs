@@ -14,6 +14,7 @@ pub mod presenter;
 pub mod resources;
 pub mod scene_core;
 pub mod scene_pipeline;
+pub mod shadows_depth;
 pub mod textures;
 pub mod viewport_host;
 pub mod viewport_ui;

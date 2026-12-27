@@ -25,7 +25,7 @@ pub trait ViewportOwner: Send + 'static {
     /// What the handles can move, besides the grids
     type Target: Copy + Send;
 
-    /// Adds what is drawn around the scene. The light clusters are there already.
+    /// Adds what is drawn around the scene. The shadows, the map of the rain and the light clusters are there already.
     fn add_passes(&mut self, _stage: &Stage, _pipeline: &mut ScenePipeline) {}
 
     /// Moves on what moves by itself, such as an animation that plays, and the camera when something else moves it. Asked
