@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { editorProject } from './editor-project'
 
@@ -87,8 +86,5 @@ test('selecting map objects, keeping them as a group and putting them on a grid'
   await page.keyboard.press('Delete')
   await expect(tools.getByText('This map has no selection groups yet.')).toBeVisible()
   await expect(tree(/^\s*c1000_9000/)).toBeVisible()
-  const files = project.path('.smithbox')
-  expect(files).toBeTruthy()
-  expect(readFileSync).toBeTruthy()
   expect(problems).toEqual([])
 })

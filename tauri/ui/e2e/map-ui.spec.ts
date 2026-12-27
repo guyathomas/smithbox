@@ -49,6 +49,7 @@ test.describe('Map Editor', () => {
 
     // Steps
     const tools = page.locator('[data-panel^="map/tools"]')
+    await tools.getByRole('button', { name: 'Edit History', exact: true }).last().click()
     await expect(tools.getByText(/1\. /)).toBeVisible()
     await project.picture(page, '4-history')
     await page.keyboard.press('Control+z')
