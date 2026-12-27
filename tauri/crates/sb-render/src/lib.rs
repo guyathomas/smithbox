@@ -11,6 +11,9 @@ pub mod gizmos_grids;
 pub mod gpu_core;
 pub mod lighting;
 pub mod mesh_proxies;
+#[cfg(test)]
+mod parity_pictures;
+pub mod particles;
 pub mod post_screenspace;
 pub mod post_tonemap;
 pub mod presenter;

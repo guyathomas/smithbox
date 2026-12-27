@@ -10,8 +10,8 @@ use crate::basic_shaders::DebugMaterial;
 use crate::gpu_core::{BufferSlot, Constants, PipelineState, RenderPipelineDesc};
 use crate::mesh_proxies::{MeshScene, ALPHA_BLEND};
 use crate::scene_core::{
-    DrawOrder, InstanceData, InstancePool, Instances, MeshDraw, MeshPipelines, Pending, RenderScene, RenderSet,
-    Renderable, RenderableId,
+    DrawOrder, InstanceData, InstancePool, Instances, MeshPipelines, Pending, RenderScene, RenderSet, Renderable,
+    RenderableId,
 };
 use crate::scene_pipeline::{depth_state, overlay_targets, picking_targets, scene_targets, LINEAR_OUTPUT};
 
@@ -205,10 +205,7 @@ impl<L: ProxyLook> Shared<L> {
         let Some((_, pipelines)) = &state.pipelines else { return };
 
         let new = |instance: &BufferSlot| {
-            let instances = Instances::all_in(InstancePool::Meshes, instance);
-            let indices = 0..primitive.index_count;
-            let stride = Primitive::vertices().stride;
-            let mesh = MeshDraw::new(&primitive.geometry, stride, primitive.index_format, indices, instances)?;
+            let mesh = primitive.mesh(Instances::all_in(InstancePool::Meshes, instance))?;
             let bounds = primitive.bounds.transform(&look.place());
             Some(look.dress(Renderable::new(bounds, mesh, pipelines.clone())))
         };

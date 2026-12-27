@@ -2,13 +2,12 @@
 
 use std::sync::Arc;
 
-use half::f16;
 use sb_contract::ProjectType;
-use sb_io::{Matrix4x4, Vector2, Vector3, Vector4};
+use sb_io::Vector3;
 use sb_settings::ViewportSettings;
 use sb_viewport::{CameraView, ViewMode, ViewportRect};
 use serde_json::Value;
-use wgpu::{BufferUsages, TextureFormat, TextureUsages, TextureView};
+use wgpu::BufferUsages;
 
 use super::boxes::FogBoxRecord;
 use super::distance::DistanceFogParams;
@@ -18,28 +17,19 @@ use crate::basic_shaders;
 use crate::debug_primitives::{ProxyLook, Shape};
 use crate::gpu_core::{self, check_shader, layouts_of, memory_tests, read_texture, Gpu, ShaderFiles};
 use crate::lighting::{self, LightClusters};
+use crate::parity_pictures::*;
 use crate::scene_core::{InstanceData, RenderScene, RenderSet, SceneResources, SceneSizes};
 use crate::scene_pipeline::{
-    self, create_texture, Frame, FrameInput, LightTables, LightingBuffer, MapLighting, NavVolumeSlice, Record,
-    ScenePass, SceneTarget, TableRange, ViewGroup, ViewTextures, DEPTH_FORMAT, SCENE_FORMATS,
+    self, Frame, FrameInput, LightTables, LightingBuffer, MapLighting, NavVolumeSlice, Record, ScenePass, SceneTarget,
+    TableRange, ViewGroup, ViewTextures, SCENE_FORMATS,
 };
-use crate::textures::{self, TableSizes, TextureKind, TextureSlot};
+use crate::textures::{self, TableSizes, TextureSlot};
 
 const WIDTH: u32 = 32;
 const HEIGHT: u32 = 20;
 const MAP_SIZE: u32 = 32;
 const FILES: &[ShaderFiles] =
     &[scene_pipeline::SHADERS, lighting::SHADERS, basic_shaders::SHADERS, SHADERS, TEST_FILES];
-/// Puts a colour into a depth texture, which nothing can be copied to
-const TEST_FILES: ShaderFiles = &[(
-    "TestDepth.wgsl",
-    "#include \"FullScreen.wgsl\"
-    @group(0) @binding(0) var colors: texture_2d<f32>;
-    @fragment fn fs_main(in: FullScreenVertex) -> @builtin(frag_depth) f32 {
-        return textureLoad(colors, vec2<i32>(in.position.xy), 0).r;
-    }",
-)];
-
 #[test]
 fn shaders_read_what_is_written() {
     let files = [&[gpu_core::SHADERS, textures::SHADERS, crate::scene_core::SHADERS], FILES].concat();
@@ -58,37 +48,6 @@ fn shaders_read_what_is_written() {
         assert_eq!(size, *theirs, "{name}");
     }
     assert_eq!(FogBoxRecord::SIZE, 16 * 16);
-}
-
-fn number(value: &Value) -> f32 {
-    value.as_f64().unwrap_or_else(|| panic!("{value}")) as f32
-}
-
-fn whole(value: &Value) -> i32 {
-    value.as_i64().unwrap() as i32
-}
-
-fn is(value: &Value) -> bool {
-    value.as_bool().unwrap()
-}
-
-fn vector2(value: &Value) -> Vector2 {
-    Vector2::new(number(&value["X"]), number(&value["Y"]))
-}
-
-fn vector3(value: &Value) -> Vector3 {
-    Vector3::new(number(&value["X"]), number(&value["Y"]), number(&value["Z"]))
-}
-
-fn vector4(value: &Value) -> Vector4 {
-    vector3(value).extend(number(&value["W"]))
-}
-
-fn matrix(value: &Value) -> Matrix4x4 {
-    let row = |at: usize| {
-        Vector4::new(number(&value[at]), number(&value[at + 1]), number(&value[at + 2]), number(&value[at + 3]))
-    };
-    Matrix4x4::from([row(0), row(4), row(8), row(12)])
 }
 
 /// Each setting by its name, as there is no other way in from outside of its crate
@@ -168,10 +127,9 @@ fn fog_box(value: &Value) -> FogBoxLook {
 
 /// What all cases are drawn with
 struct Bench {
-    gpu: Arc<Gpu>,
     resources: Arc<SceneResources>,
     layout: Arc<ViewLayout>,
-    depth: (wgpu::RenderPipeline, wgpu::BindGroupLayout),
+    pictures: Pictures,
     fog_box: wgpu::RenderPipeline,
     corners: wgpu::Buffer,
 }
@@ -182,11 +140,6 @@ impl Bench {
         let sizes = SceneSizes { instances: 8, grass: 8, materials: 256, bones: 8, textures };
         let resources = SceneResources::new(gpu, sizes, FILES).unwrap();
         let layout = Arc::new(ViewLayout::new(&resources).unwrap());
-        let slot = scene_pipeline::Slot::Pixels.entry(0, wgpu::ShaderStages::FRAGMENT);
-        let colors = resources.pipelines.layout("test", &[slot]);
-        let mut desc = RenderPipelineDesc::full_screen(ShaderKey::new("TestDepth"), vec![colors.clone()], DEPTH_FORMAT);
-        desc.targets = Vec::new();
-        desc.depth = Some(scene_pipeline::depth_state(true));
         let shape = FogBox::shape(&resources).unwrap();
         let corners = Shape::solid_box(Vector3::splat(-0.5), Vector3::splat(0.5)).points;
         let corners: Vec<u8> =
@@ -196,66 +149,13 @@ impl Bench {
         let corners = buffer;
         let (fog_box, _) = FogBoxLook::describe(&shape, (), RenderSet::Scene, &layout.all(&resources));
         Self {
-            depth: (resources.pipelines.render(&desc).unwrap(), colors),
+            pictures: Pictures::new(&resources),
             fog_box: resources.pipelines.render(&fog_box).unwrap(),
-            gpu: gpu.clone(),
             layout,
             resources,
             corners,
         }
     }
-
-    fn upload(&self, format: TextureFormat, size: [u32; 2], bytes: &[u8]) -> TextureView {
-        let usage = TextureUsages::TEXTURE_BINDING
-            | TextureUsages::COPY_DST
-            | TextureUsages::COPY_SRC
-            | TextureUsages::RENDER_ATTACHMENT;
-        let view = create_texture(&self.gpu, "test", size, format, usage).unwrap();
-        let texture = view.texture();
-        let bytes_per_row = Some(bytes.len() as u32 / size[1]);
-        let layout = wgpu::TexelCopyBufferLayout { offset: 0, bytes_per_row, rows_per_image: None };
-        self.gpu.queue.write_texture(texture.as_image_copy(), bytes, layout, texture.size());
-        view
-    }
-
-    fn depth(&self, size: [u32; 2], bytes: &[u8]) -> TextureView {
-        let colors = self.upload(TextureFormat::R32Float, size, bytes);
-        let usage = TextureUsages::TEXTURE_BINDING | TextureUsages::RENDER_ATTACHMENT;
-        let depth = create_texture(&self.gpu, "test", size, DEPTH_FORMAT, usage).unwrap();
-        let group =
-            scene_pipeline::bind(&self.gpu, "test", &self.depth.1, &[wgpu::BindingResource::TextureView(&colors)]);
-        let mut encoder = self.gpu.device.create_command_encoder(&Default::default());
-        let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-            depth_stencil_attachment: Some(scene_pipeline::depth_attachment(&depth, true)),
-            ..Default::default()
-        });
-        pass.set_pipeline(&self.depth.0);
-        pass.set_bind_group(0, &group, &[]);
-        pass.draw(0..3, 0..1);
-        drop(pass);
-        self.gpu.queue.submit([encoder.finish()]);
-        depth
-    }
-
-    fn texture(&self, bytes: &[u8]) -> TextureSlot {
-        let slot = self.resources.textures.reserve(TextureKind::D2).unwrap();
-        slot.fill(self.upload(TextureFormat::Rgba8Unorm, [WIDTH, HEIGHT], bytes).texture().clone()).unwrap();
-        slot
-    }
-}
-
-fn halves(bytes: &[u8]) -> Vec<f32> {
-    bytes.as_chunks::<2>().0.iter().map(|&bytes| f16::from_le_bytes(bytes).to_f32()).collect()
-}
-
-/// How far apart two pictures are at the worst place, as a part of the light that is there or was there before
-fn differs(ours: &[u8], theirs: &[u8], before: &[u8]) -> f32 {
-    let numbers = halves(ours).into_iter().zip(halves(theirs)).zip(halves(before));
-    let apart = numbers.map(|((ours, theirs), before)| {
-        assert!(ours.is_finite() && theirs.is_finite(), "{ours} {theirs}");
-        (ours - theirs).abs() / theirs.abs().max(before.abs()).max(0.05)
-    });
-    apart.fold(0.0, f32::max)
 }
 
 #[test]
@@ -275,7 +175,7 @@ fn fog_looks_as_in_the_csharp() {
         let case: Value = serde_json::from_str(case).unwrap();
         let pixels = WIDTH * HEIGHT;
         let (light, depth, shadows) = (take(pixels * 8), take(pixels * 4), take(MAP_SIZE * MAP_SIZE * 4));
-        let maps = [take(pixels * 4), take(pixels * 4)].map(|bytes| bench.texture(bytes));
+        let maps = [take(pixels * 4), take(pixels * 4)].map(|bytes| bench.pictures.texture([WIDTH, HEIGHT], bytes));
         let expected = take(pixels * 8);
         let settings = settings(&case["Settings"]);
         let map_lighting = map_lighting(&case["Lighting"]);
@@ -328,7 +228,7 @@ fn fog_looks_as_in_the_csharp() {
         params.shadow_strength = number(&theirs["Strength"]);
         params.shadow_map_size = MAP_SIZE as f32;
 
-        let shadow_map = Some(bench.depth([MAP_SIZE; 2], shadows));
+        let shadow_map = Some(bench.pictures.depth([MAP_SIZE; 2], shadows));
         let mut textures = ViewTextures { shadow_map, ..Default::default() };
         let lighting = LightingBuffer::new(&gpu).unwrap();
         lighting.write(&gpu, &frame.lighting_sets);
@@ -367,7 +267,7 @@ fn fog_looks_as_in_the_csharp() {
         let empty = vec![0; expected.len()];
         let colors = std::array::from_fn(|at| {
             let bytes = if at == 0 { light } else { &empty[..(pixels * if at == 1 { 8 } else { 4 }) as usize] };
-            bench.upload(SCENE_FORMATS[at], [WIDTH, HEIGHT], bytes)
+            bench.pictures.upload(SCENE_FORMATS[at], [WIDTH, HEIGHT], bytes)
         });
         let target = SceneTarget::of(&gpu, colors);
         let mut encoder = gpu.device.create_command_encoder(&Default::default());
@@ -387,7 +287,7 @@ fn fog_looks_as_in_the_csharp() {
             };
         }
         draw!(before_scene);
-        textures.scene_depth = Some(bench.depth([WIDTH, HEIGHT], depth));
+        textures.scene_depth = Some(bench.pictures.depth([WIDTH, HEIGHT], depth));
         draw!(after_opaque);
         for (_, instance) in &boxes {
             let mut pass = target.begin(&mut encoder, "box", None);

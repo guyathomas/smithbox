@@ -94,6 +94,8 @@ Oodle DLL (`oo2core_6_win64.dll` or `oo2core_8_win64.dll`) beside the program, o
   Fixed in the Rust. The yaw for a Light1 that turns with the camera (`SceneRenderPipeline.cs`) may have the same mistake.
 - Behind the volume of the fog, transparent models get far more of it than what is behind them if they are low: `FogDensity` in `FlverShader.frag`
   grows without an end below the height where the fog begins, but the fog's own shaders level off as the game does. Fixed in the Rust.
+- Lens flares of effects are hidden by what is on the other half of the screen: `FxBillboard.vert` looks for their source in the depth with the
+  height turned over. Fixed in the Rust.
 - LUAINFO without goals and short LUAGNL with one name are written in a form that can't be read again. The Rust refuses.
 - Damaged compressed data is accepted without a message. The Rust does the same so far.
 - More, per format, in `formats/`.

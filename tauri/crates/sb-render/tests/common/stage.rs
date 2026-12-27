@@ -31,6 +31,7 @@ pub struct Stage {
 }
 
 impl Stage {
+    #[allow(dead_code, reason = "not every test has only markers and plain meshes")]
     pub fn new(gpu: &Arc<Gpu>, set: RenderSet) -> Self {
         Self::with_shaders(gpu, set, &[])
     }

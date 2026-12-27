@@ -9,7 +9,7 @@ use crate::gpu_core::{Gpu, GpuError, GpuOptions, OutOfMemory, ShaderFiles};
 use crate::presenter::{self, Viewports};
 use crate::scene_core::{ResourcesError, SceneResources, SceneSizes};
 use crate::scene_pipeline::{self, ViewLayout};
-use crate::{basic_shaders, flver_shaders, fog, lighting, post_screenspace, post_tonemap, shadows_depth};
+use crate::{basic_shaders, flver_shaders, fog, lighting, particles, post_screenspace, post_tonemap, shadows_depth};
 
 /// What all viewports of the program draw with
 const SHADERS: &[ShaderFiles] = &[
@@ -21,6 +21,7 @@ const SHADERS: &[ShaderFiles] = &[
     post_tonemap::SHADERS,
     basic_shaders::SHADERS,
     fog::SHADERS,
+    particles::SHADERS,
     flver_shaders::SHADERS,
     selection_box::SHADERS,
 ];

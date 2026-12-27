@@ -1,6 +1,5 @@
 use std::sync::Arc;
 
-use parking_lot::Mutex;
 use sb_io::{Matrix4x4, Vector2, Vector3, Vector4};
 
 use sb_settings::RenderFilter;
@@ -10,10 +9,10 @@ use wgpu::{BindGroupLayout, PrimitiveState};
 use crate::debug_primitives::{Primitive, PrimitiveProxy, ProxyLook, Shape};
 use crate::gpu_core::{Constants, OutOfMemory, RenderPipelineDesc, ShaderKey};
 use crate::mesh_proxies::{MeshScene, ALPHA_BLEND};
-use crate::resources::{AccessLevel, Handle, Listener, Use};
+use crate::resources::Handle;
 use crate::scene_core::{DrawOrder, RenderSet, Renderable, SceneResources, SelectableId};
 use crate::scene_pipeline::{record, scene_targets, Record, LINEAR_OUTPUT};
-use crate::textures::{TextureKind, TextureResource};
+use crate::textures::{number_of, TextureResource, WatchedTextures};
 
 /// What the fog of a box is like: a row of the GPARAM group "FogVolume ParamEditor"
 ///
@@ -151,10 +150,6 @@ impl Default for FogBoxLook {
 impl FogBoxLook {
     pub(super) fn record(&self) -> FogBoxRecord {
         let s = &self.settings;
-        let number = |map: &Option<Handle<TextureResource>>| {
-            let texture = map.as_ref()?.get()?;
-            (texture.slot.kind() == TextureKind::D2).then(|| texture.slot.index().into())
-        };
         let size =
             [Vector3::UNIT_X, Vector3::UNIT_Y, Vector3::UNIT_Z].map(|axis| axis.transform_normal(&self.world).length());
         let angle = s.light_angle.unwrap_or(Vector2::ZERO);
@@ -176,12 +171,7 @@ impl FogBoxLook {
             ambient: s.ambient_color,
             light: Vector4::new(angle.x, angle.y, has_angle, s.color_map_intensity),
             color_map: Vector4::new(s.color_map_tiling.x, s.color_map_tiling.y, 0.0, 0.0),
-            numbers: [
-                number(&self.height_map).unwrap_or(0),
-                number(&self.color_map).unwrap_or(0),
-                s.noise_octaves,
-                s.max_sample_count,
-            ],
+            numbers: [number_of(&self.height_map), number_of(&self.color_map), s.noise_octaves, s.max_sample_count],
             march: Vector4::new(s.max_injecting_depth, s.stepping_distance, s.suspended_transmittance, 0.0),
         }
     }
@@ -242,13 +232,7 @@ impl ProxyLook for FogBoxLook {
 /// Dropping it takes it out.
 pub struct FogBox {
     proxy: PrimitiveProxy<FogBoxLook>,
-    /// Those of the height map and of the colour map
-    bound: Mutex<[Option<Bound>; 2]>,
-}
-
-struct Bound {
-    handle: Handle<TextureResource>,
-    _listening: (Listener, Use),
+    textures: WatchedTextures<2>,
 }
 
 impl FogBox {
@@ -259,7 +243,7 @@ impl FogBox {
 
     /// `shape` is [`FogBox::shape`], and `scene` has to be the one that isn't the overlay
     pub fn new(scene: &Arc<MeshScene>, shape: &Arc<Primitive>, look: FogBoxLook) -> Self {
-        let fog = Self { proxy: PrimitiveProxy::new(scene, shape, look), bound: Mutex::default() };
+        let fog = Self { proxy: PrimitiveProxy::new(scene, shape, look), textures: Default::default() };
         fog.bind();
         fog
     }
@@ -285,21 +269,7 @@ impl FogBox {
 
     /// Has textures loaded and waits for them, if there are others than before
     fn bind(&self) {
-        let mut bound = self.bound.lock();
         let look = self.proxy.look();
-        let mut before = Vec::new();
-        for (bound, wanted) in bound.iter_mut().zip([look.height_map, look.color_map]) {
-            if bound.as_ref().map(|bound| &bound.handle) == wanted.as_ref() {
-                continue;
-            }
-            let new = wanted.map(|handle| {
-                let refresh = self.proxy.refresher();
-                let listener = handle.listen(AccessLevel::Drawing, move |_| refresh());
-                Bound { _listening: (listener, handle.acquire()), handle }
-            });
-            before.push(std::mem::replace(bound, new));
-        }
-        // They tell their pool, which may call someone
-        drop(bound);
+        self.textures.watch([look.height_map, look.color_map], || self.proxy.refresher());
     }
 }

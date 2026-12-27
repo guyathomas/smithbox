@@ -5,7 +5,7 @@ use wgpu::{vertex_attr_array, IndexFormat, PrimitiveTopology, VertexStepMode};
 
 use super::{Shape, ShapeKind};
 use crate::gpu_core::{GeometrySlot, OutOfMemory, ShaderKey, VertexLayout};
-use crate::scene_core::SceneResources;
+use crate::scene_core::{Instances, MeshDraw, SceneResources};
 
 /// A [`Shape`] on the graphics card. Any number of [`PrimitiveProxy`](super::PrimitiveProxy) can show it.
 pub struct Primitive {
@@ -37,6 +37,15 @@ impl Primitive {
             bounds: shape.bounds(),
             framing: shape.framing,
         }))
+    }
+
+    pub(crate) fn geometry(&self) -> &GeometrySlot {
+        &self.geometry
+    }
+
+    /// Draws it so many times. `None` while it isn't on the card.
+    pub(crate) fn mesh(&self, instances: Instances) -> Option<MeshDraw> {
+        MeshDraw::new(&self.geometry, STRIDE, self.index_format, 0..self.index_count, instances)
     }
 
     pub(crate) fn vertices() -> VertexLayout {
