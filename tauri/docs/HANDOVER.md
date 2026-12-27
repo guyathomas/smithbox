@@ -41,9 +41,7 @@ no package was begun after that.
    Oodle or saving (G1 to G4, O1, O2) goes before everything else. The speed of the 3D view (W13) decides whether
    `renderer-native-surface` is needed.
 3. **The rest of waves 2 and 3**: `packages.tsv` against the tables in PROGRESS.md.
-4. **Wave 4, the pages of the editors.** For the maintainer this is the step with the most to see, because several backends only
-   lack their page: GPARAM, ESD, EMEVD, text, models, time acts. Follow `ed-param` and `ui/src/editors/param` as the example.
-5. **Waves 5 and 6**: what needs the 3D view, then merges of mods, the running game, game ports and the release.
+4. **Waves 5 and 6**: what needs the 3D view, then merges of mods, the running game, game ports and the release.
 
 ## The plan
 
@@ -90,6 +88,14 @@ Oodle DLL (`oo2core_6_win64.dll` or `oo2core_8_win64.dll`) beside the program, o
   be opened again, and some Demon's Souls files grow with every save (`TAE.cs`, `previousAnimNeedsParamGen`). Fixed in the
   Rust.
 - Time Act Editor: undoing the delete of a time act after a save loses it when another time act took its ID. Fixed in the Rust.
+- The light shafts fade out when the camera turns to the sun, because `LightShaftPass.cs` takes the wrong side of the camera for its front.
+  Fixed in the Rust. The yaw for a Light1 that turns with the camera (`SceneRenderPipeline.cs`) may have the same mistake.
+- Behind the volume of the fog, transparent models get far more of it than what is behind them if they are low: `FogDensity` in `FlverShader.frag`
+  grows without an end below the height where the fog begins, but the fog's own shaders level off as the game does. Fixed in the Rust.
+- An `.nvm` file with a triangle that points past its vertices keeps everything from being drawn that shares its memory:
+  `NVMNavmeshResource.ProcessMesh` never marks its part as filled when it throws.
+- Lens flares of effects are hidden by what is on the other half of the screen: `FxBillboard.vert` looks for their source in the depth with the
+  height turned over. Fixed in the Rust.
 - LUAINFO without goals and short LUAGNL with one name are written in a form that can't be read again. The Rust refuses.
 - Damaged compressed data is accepted without a message. The Rust does the same so far.
 - More, per format, in `formats/`.

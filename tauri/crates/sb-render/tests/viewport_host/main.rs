@@ -1,5 +1,6 @@
 //! A viewport with an editor that has three boxes: what the user does there, step by step, and one that is opened as the program does it.
 
+mod capture;
 mod panels;
 
 #[path = "../common/mod.rs"]
@@ -17,7 +18,7 @@ use sb_render::gpu_core::read_texture;
 use sb_render::presenter::protocol::{InputEvent, Modifiers};
 use sb_render::presenter::{Change, FramePresenter, Scene, Viewports, TARGET_FORMAT};
 use sb_render::scene_core::{SceneSizes, SelectableId};
-use sb_render::scene_pipeline::PickFrom;
+use sb_render::scene_pipeline::{MapLighting, PickFrom};
 use sb_render::textures::TableSizes;
 use sb_render::viewport_host::*;
 use sb_settings::{GizmosMode, Settings};
@@ -40,6 +41,7 @@ struct Boxes {
     log: Arc<Mutex<Log>>,
     boxes: Vec<PrimitiveProxy>,
     options: Options,
+    lighting: MapLighting,
 }
 
 #[derive(Clone, Copy, Default)]
@@ -50,6 +52,8 @@ struct Options {
     tool: bool,
     walks: bool,
     selection: Option<Transform>,
+    /// It is in a map with an auto exposure
+    adapts: bool,
 }
 
 impl ViewportOwner for Boxes {
@@ -103,6 +107,10 @@ impl ViewportOwner for Boxes {
     fn select(&mut self, mode: SelectMode, found: &[u32]) {
         self.log.lock().selected.push((mode, found.to_vec()));
     }
+
+    fn surroundings(&self) -> Surroundings<'_> {
+        Surroundings { lighting: self.options.adapts.then_some(&self.lighting), ..Default::default() }
+    }
 }
 
 const CLICK: sb_settings::MousebindId = sb_settings::MousebindId::Viewport_Picking_Action;
@@ -133,7 +141,10 @@ fn boxes(stage: &Stage, options: Options) -> (Boxes, Arc<Mutex<Log>>) {
         PrimitiveProxy::new(&stage.scene, &primitive, look)
     });
     let log = Arc::<Mutex<Log>>::default();
-    (Boxes { log: log.clone(), boxes: boxes.collect(), options }, log)
+    let mut lighting = MapLighting { auto_exposure: true, middle_gray: -1.0, ..Default::default() };
+    let adapt = &mut lighting.post_effects.auto_exposure;
+    (adapt.adaption_min, adapt.adaption_max) = (-9.0, 9.0);
+    (Boxes { log: log.clone(), boxes: boxes.collect(), options, lighting }, log)
 }
 
 /// Without a page: the test does what the presenter does
@@ -312,6 +323,80 @@ fn nothing_is_drawn_while_nothing_changes() {
     assert_ne!(bench.act(&[]), Change::None);
     let picture = bench.draw(SIZE);
     assert!(picture.as_chunks().0.iter().any(|pixel| *pixel != [255u8, 0, 0, 255]));
+}
+
+#[test]
+fn pictures_go_on_until_the_exposure_stands_still() {
+    let Some(gpu) = gpu() else { return };
+    let mut bench = Bench::new(&gpu, Options { adapts: true, ..Default::default() });
+    let set = |bench: &Bench, mode: i32, light: f32| {
+        bench.host.shared.update(|settings: &mut Settings| {
+            settings.viewport.Viewport_Render_Mode = mode;
+            settings.viewport.Viewport_Enable_Material_Animation = false;
+            settings.viewport.Viewport_Map_Lighting_Background = false;
+            // It goes on for some frames of its own
+            settings.viewport.Viewport_Post_Taa = false;
+            settings.viewport.Viewport_Bg_Color = sb_settings::Vector3::new(light, light, light);
+        });
+    };
+    assert_eq!(bench.stage.viewport.drawn().exposure.get(), None);
+    set(&bench, 1, 0.2);
+    bench.act(&[]);
+    bench.settle();
+    let before = bench.stage.viewport.drawn();
+    assert_eq!(before.effects, ["SSAO", "SSR", "Auto Exposure", "Light Shafts", "Bloom", "FXAA"]);
+    // The first picture is right at once
+    let before = before.exposure.get().unwrap();
+    assert_eq!(before.ev, before.target);
+
+    set(&bench, 1, 1.0);
+    let mut seen = Vec::new();
+    let end = Instant::now() + Duration::from_secs(60);
+    while bench.act(&[]) == Change::Still {
+        bench.draw(SIZE);
+        seen.extend(bench.stage.viewport.drawn().exposure.get());
+        assert!(Instant::now() < end, "it never comes to rest");
+    }
+    let after = seen.last().unwrap();
+    assert!(seen.len() > 4 && after.target < before.target - 1.0, "{seen:?}");
+    assert!((after.ev - after.target).abs() < 0.006, "{after:?}");
+    assert!(seen.windows(2).all(|pair| pair[1].ev <= pair[0].ev), "{seen:?}");
+
+    set(&bench, 0, 1.0);
+    bench.act(&[]);
+    bench.settle();
+    let after = bench.stage.viewport.drawn();
+    assert_eq!((after.exposure.get(), after.effects), (None, Vec::new()));
+}
+
+#[test]
+fn pictures_go_on_until_the_edges_are_smooth() {
+    let Some(gpu) = gpu() else { return };
+    let mut bench = Bench::new(&gpu, Options { adapts: true, ..Default::default() });
+    let set = |bench: &Bench, exposure: f32| {
+        bench.host.shared.update(|settings: &mut Settings| {
+            settings.viewport.Viewport_Render_Mode = 1;
+            settings.viewport.Viewport_Enable_Material_Animation = false;
+            settings.viewport.Viewport_Post_Auto_Exposure = false;
+            settings.viewport.Viewport_Map_Lighting_Exposure_Scale = exposure;
+        });
+    };
+    let rest = |bench: &mut Bench| {
+        let mut count = 0;
+        while bench.act(&[]) == Change::Still {
+            bench.draw(SIZE);
+            count += 1;
+            assert!(count < 200, "it never comes to rest");
+        }
+        count
+    };
+    set(&bench, 1.0);
+    rest(&mut bench);
+    assert!(bench.stage.viewport.drawn().effects.contains(&"TAA"));
+    // The one with the change, and then as many as the default settings of the lighting need
+    set(&bench, 0.9);
+    assert_eq!(rest(&mut bench), 81);
+    assert_eq!(rest(&mut bench), 0);
 }
 
 #[test]

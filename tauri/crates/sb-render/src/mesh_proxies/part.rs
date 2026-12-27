@@ -38,6 +38,8 @@ pub struct MeshPart {
     /// Something shows through, so it is drawn after what is opaque
     pub is_transparent: bool,
     pub depth_write: bool,
+    /// Whether [`MeshOptions::see_through_collision`](super::MeshOptions::see_through_collision) is about it
+    pub is_collision_like: bool,
     /// Which faces aren't drawn. The front is counterclockwise.
     pub cull: Option<Face>,
     /// It lies on another surface
@@ -104,6 +106,7 @@ impl MeshPart {
             blend: None,
             is_transparent: false,
             depth_write: true,
+            is_collision_like: false,
             cull: None,
             is_decal: false,
             has_selected_look: true,

@@ -121,6 +121,13 @@ fn to_upper(text: &str) -> String {
     text.chars().map(upper).collect()
 }
 
+impl AnimationEntry {
+    /// Whether its clip was asked for, and can't be read.
+    pub fn is_unreadable(&self) -> bool {
+        matches!(self.clip.get(), Some(None))
+    }
+}
+
 impl AnimationPackage {
     /// Reads the binders of a model, but none of its clips. `None` when the model has no animations or no skeleton for
     /// them.

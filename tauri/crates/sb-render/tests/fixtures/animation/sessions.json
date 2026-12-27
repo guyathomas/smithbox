@@ -1,0 +1,2216 @@
+{
+  "Roots": [
+    [
+      "2.7179546 -0.53664654 0.5405878 1.9730673",
+      "2.8226109 2.0940952 -0.5616433 -1.7124925",
+      "0.022413969 1.005234 -2.8790584 0.32930803",
+      "0.3983438 0.17500556 2.2799096 -1.526096",
+      "-1.6198887 1.4117714 1.5696055 -1.482529"
+    ],
+    [
+      "-2.7123637 1.433865 -2.9682722 1.7290316",
+      "-1.5217084 -2.6917443 -2.1844747 -0.41026723",
+      "1.8912967 -2.4372094 0.68286395 0.94261",
+      "-1.4356964 2.5138907 0.17670894 -1.6000365",
+      "1.8797454 2.138481 0.17723286 0.71316886"
+    ]
+  ],
+  "Sessions": [
+    {
+      "Model": "0_2000D",
+      "Game": "ER",
+      "Name": "C2000D",
+      "HasBoneFollowingMeshes": true,
+      "MappedNodeCount": 7,
+      "Steps": [
+        {
+          "What": "Turn",
+          "Value": "0",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Turn",
+          "Value": "0.980896",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "1 1 1",
+          "Delta": "0.033333335",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Seek",
+          "Value": "0.21054187",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "2.13095 -4.910404 -2.4333925",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.016666668",
+          "Playing": true,
+          "Frame": "0.34722224"
+        },
+        {
+          "What": "Turn",
+          "Value": "1.6799644",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.033333335",
+          "Playing": true,
+          "Frame": "0.6944445"
+        },
+        {
+          "What": "Loop",
+          "Value": "0",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.033333335",
+          "Playing": true,
+          "Frame": "0.6944445"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "0.25889587 -1.9271662 -0.28804123",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.06666667",
+          "Playing": true,
+          "Frame": "1.388889"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "0.91277003 -0.33256078 0.9516556",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.06666667",
+          "Playing": true,
+          "Frame": "1.388889"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0.06666667",
+          "Playing": false,
+          "Frame": "1.388889"
+        },
+        {
+          "What": "Speed",
+          "Value": "2",
+          "Delta": "0",
+          "Changed": false,
+          "Time": "0.06666667",
+          "Playing": false,
+          "Frame": "1.388889"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.24",
+          "Playing": false,
+          "Frame": "5"
+        },
+        {
+          "What": "Turn",
+          "Value": "1.5858976",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.24",
+          "Playing": false,
+          "Frame": "5"
+        },
+        {
+          "What": "Seek",
+          "Value": "-0.03513804",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Turn",
+          "Value": "-2.4409728",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Seek",
+          "Value": "0.3937026",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.24",
+          "Playing": false,
+          "Frame": "5"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "-1.1293747 -2.7014966 -3.9545631",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.24",
+          "Playing": false,
+          "Frame": "5"
+        },
+        {
+          "What": "Seek",
+          "Value": "-0.038465828",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "-3.7098808 -2.641673 -1.5897548",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Turn",
+          "Value": "0",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "Seek",
+          "Value": "0.119820505",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.18648717",
+          "Playing": true,
+          "Frame": "3.8851492"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "1 0.91126895 0.94848704 0 2 0.6666362 0.332291 1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.24",
+          "Playing": false,
+          "Frame": "5"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.06666667",
+          "Playing": true,
+          "Frame": "1.388889"
+        },
+        {
+          "What": "Speed",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.06666667",
+          "Playing": true,
+          "Frame": "1.388889"
+        },
+        {
+          "What": "Play",
+          "Value": "0",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "1.2158899 1.7737474 0.8728118",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.033333335",
+          "Playing": true,
+          "Frame": "1"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.06666667",
+          "Playing": true,
+          "Frame": "2"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.083333336",
+          "Playing": true,
+          "Frame": "2.5"
+        },
+        {
+          "What": "Play",
+          "Value": "3",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.033333335",
+          "Playing": true,
+          "Frame": "0.8888889"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.03333333",
+          "Playing": true,
+          "Frame": "0.8888888"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.06666666",
+          "Playing": true,
+          "Frame": "1.7777776"
+        },
+        {
+          "What": "Play",
+          "Value": "3",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "Speed",
+          "Value": "0.5",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.008333334",
+          "Playing": true,
+          "Frame": "0.22222222"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "1 1 1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.025000002",
+          "Playing": true,
+          "Frame": "0.6666667"
+        },
+        {
+          "What": "Play",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.008333334",
+          "Playing": true,
+          "Frame": "0.25"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.008333334",
+          "Playing": true,
+          "Frame": "0.25"
+        },
+        {
+          "What": "Loop",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.016666668",
+          "Playing": true,
+          "Frame": "0.5"
+        },
+        {
+          "What": "Speed",
+          "Value": "2",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.016666668",
+          "Playing": true,
+          "Frame": "0.5"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.6166667",
+          "Playing": true,
+          "Frame": "18.5"
+        },
+        {
+          "What": "Speed",
+          "Value": "0.5",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.625",
+          "Playing": true,
+          "Frame": "18.749998"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.6333333",
+          "Playing": true,
+          "Frame": "18.999998"
+        },
+        {
+          "What": "Seek",
+          "Value": "-0.23512813",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.016666668",
+          "Playing": true,
+          "Frame": "0.5"
+        },
+        {
+          "What": "Seek",
+          "Value": "1.0761268",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.6333334",
+          "Playing": false,
+          "Frame": "19"
+        },
+        {
+          "What": "Play",
+          "Value": "3",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.008333334",
+          "Playing": true,
+          "Frame": "0.22222222"
+        },
+        {
+          "What": "Seek",
+          "Value": "1.3703372",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.3",
+          "Playing": false,
+          "Frame": "8"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "1 1 1",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0.3",
+          "Playing": false,
+          "Frame": "8"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0.3",
+          "Playing": false,
+          "Frame": "8"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "-0.93152285 -3.641395 3.7895732",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.3",
+          "Playing": false,
+          "Frame": "8"
+        },
+        {
+          "What": "Seek",
+          "Value": "-0.29749188",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Seek",
+          "Value": "0.94432914",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.3",
+          "Playing": false,
+          "Frame": "8"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.3",
+          "Changed": false,
+          "Time": "0.3",
+          "Playing": false,
+          "Frame": "8"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.3",
+          "Playing": false,
+          "Frame": "8"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "-0.011628032 -1.6797644 -1.0138183",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.3",
+          "Playing": false,
+          "Frame": "8"
+        },
+        {
+          "What": "Play",
+          "Value": "3",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.016666668",
+          "Playing": true,
+          "Frame": "0.44444445"
+        }
+      ]
+    },
+    {
+      "Model": "0_10",
+      "Game": "DES",
+      "Name": "c1000",
+      "HasBoneFollowingMeshes": false,
+      "MappedNodeCount": 7,
+      "Steps": [
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "0.8693285 1.9993024 1.3161197",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "-1.4002655 -2.0305324 1.4671487",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Play",
+          "Value": "0",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.3",
+          "Playing": true,
+          "Frame": "9"
+        },
+        {
+          "What": "Speed",
+          "Value": "0.5",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.30833334",
+          "Playing": true,
+          "Frame": "9.25"
+        },
+        {
+          "What": "Speed",
+          "Value": "-1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.29166666",
+          "Playing": true,
+          "Frame": "8.749999"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.25833333",
+          "Playing": true,
+          "Frame": "7.7499995"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.24166666",
+          "Playing": true,
+          "Frame": "7.2499995"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.225",
+          "Playing": true,
+          "Frame": "6.7499995"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.20833333",
+          "Playing": true,
+          "Frame": "6.2499995"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.175",
+          "Playing": true,
+          "Frame": "5.2499995"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.175",
+          "Playing": true,
+          "Frame": "5.2499995"
+        },
+        {
+          "What": "Speed",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.175",
+          "Playing": true,
+          "Frame": "5.2499995"
+        },
+        {
+          "What": "Loop",
+          "Value": "0",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.175",
+          "Playing": true,
+          "Frame": "5.2499995"
+        },
+        {
+          "What": "Seek",
+          "Value": "-0.23013088",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.016666668",
+          "Playing": true,
+          "Frame": "0.5"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.033333335",
+          "Playing": true,
+          "Frame": "1"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.06666667",
+          "Playing": true,
+          "Frame": "2"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.033333335",
+          "Playing": true,
+          "Frame": "0.6944445"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "0",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.24",
+          "Playing": false,
+          "Frame": "5"
+        },
+        {
+          "What": "Play",
+          "Value": "4",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.16",
+          "Playing": false,
+          "Frame": "3"
+        },
+        {
+          "What": "Seek",
+          "Value": "0.46835032",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.16",
+          "Playing": false,
+          "Frame": "3"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "0",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.033333335",
+          "Playing": true,
+          "Frame": "0.6944445"
+        },
+        {
+          "What": "Loop",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.050000004",
+          "Playing": true,
+          "Frame": "1.0416667"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.08333334",
+          "Playing": true,
+          "Frame": "1.7361113"
+        },
+        {
+          "What": "Turn",
+          "Value": "0",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.08333334",
+          "Playing": true,
+          "Frame": "1.7361113"
+        },
+        {
+          "What": "Turn",
+          "Value": "1.1689078",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.116666675",
+          "Playing": true,
+          "Frame": "2.4305556"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.15",
+          "Playing": true,
+          "Frame": "3.125"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "-0.43523997 -3.7167912 -1.6503137",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.15",
+          "Playing": true,
+          "Frame": "3.125"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.18333334",
+          "Playing": true,
+          "Frame": "3.8194444"
+        },
+        {
+          "What": "Turn",
+          "Value": "0",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.00333336",
+          "Playing": true,
+          "Frame": "0.069445"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "1 1 1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.06333338",
+          "Playing": true,
+          "Frame": "1.3194454"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "1.92491 3.9974136 1.9464177",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.12333341",
+          "Playing": true,
+          "Frame": "2.569446"
+        },
+        {
+          "What": "Speed",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.18333341",
+          "Playing": true,
+          "Frame": "3.819446"
+        },
+        {
+          "What": "Speed",
+          "Value": "0.5",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.20000008",
+          "Playing": true,
+          "Frame": "4.1666684"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "0 0.82504964 0.09077561 0",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.20833342",
+          "Playing": true,
+          "Frame": "4.3402796"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.20833342",
+          "Playing": true,
+          "Frame": "4.3402796"
+        },
+        {
+          "What": "Play",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.008333334",
+          "Playing": true,
+          "Frame": "0.25"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0.3",
+          "Changed": false,
+          "Time": "0.008333334",
+          "Playing": false,
+          "Frame": "0.25"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "3 -0.42252818 -0.9397657 1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.008333334",
+          "Playing": false,
+          "Frame": "0.25"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "1 1 1",
+          "Delta": "0.033333335",
+          "Changed": false,
+          "Time": "0.008333334",
+          "Playing": false,
+          "Frame": "0.25"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "2 0.5347563 0.9038912 1 3 0.72602975 -0.14933491 1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.008333334",
+          "Playing": false,
+          "Frame": "0.25"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0.008333334",
+          "Playing": false,
+          "Frame": "0.25"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0.3",
+          "Changed": false,
+          "Time": "0.008333334",
+          "Playing": false,
+          "Frame": "0.25"
+        },
+        {
+          "What": "Seek",
+          "Value": "0.50005424",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.50005424",
+          "Playing": false,
+          "Frame": "15.001626"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "0.24120784 0.69624305 -0.21591175",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.50005424",
+          "Playing": false,
+          "Frame": "15.001626"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "-0.6057925 0.56734633 -0.16711259",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.50005424",
+          "Playing": false,
+          "Frame": "15.001626"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "1.7328088 -1.9285607 0.40297127",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.50005424",
+          "Playing": false,
+          "Frame": "15.001626"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.15",
+          "Playing": true,
+          "Frame": "3.125"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.16666667",
+          "Playing": true,
+          "Frame": "3.4722223"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.15",
+          "Playing": true,
+          "Frame": "3.125"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.16666667",
+          "Playing": true,
+          "Frame": "3.4722223"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.16666667",
+          "Playing": true,
+          "Frame": "3.4722223"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0.033333335",
+          "Changed": false,
+          "Time": "0.16666667",
+          "Playing": false,
+          "Frame": "3.4722223"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "0",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.16666667",
+          "Playing": false,
+          "Frame": "3.4722223"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0",
+          "Changed": false,
+          "Time": "0.16666667",
+          "Playing": false,
+          "Frame": "3.4722223"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0.16666667",
+          "Playing": false,
+          "Frame": "3.4722223"
+        }
+      ]
+    },
+    {
+      "Model": "0_2001A",
+      "Game": "ER",
+      "Name": "C2001A",
+      "HasBoneFollowingMeshes": true,
+      "MappedNodeCount": 7,
+      "Steps": [
+        {
+          "What": "Play",
+          "Value": "4",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.033333335",
+          "Playing": true,
+          "Frame": "0.62500006"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.033333335",
+          "Playing": true,
+          "Frame": "0.62500006"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "1 1 1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.06666667",
+          "Playing": true,
+          "Frame": "1.2500001"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.06666667",
+          "Playing": true,
+          "Frame": "1.2500001"
+        },
+        {
+          "What": "Speed",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.06666667",
+          "Playing": true,
+          "Frame": "1.2500001"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "3 -0.3537213 -0.044427574 0 4 0.21899155 -0.113076866 1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.10000001",
+          "Playing": true,
+          "Frame": "1.8750002"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.10000001",
+          "Playing": true,
+          "Frame": "1.8750002"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.08000004",
+          "Playing": true,
+          "Frame": "1.5000008"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.060000062",
+          "Playing": true,
+          "Frame": "1.1250012"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.07666673",
+          "Playing": true,
+          "Frame": "1.4375012"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.11000006",
+          "Playing": true,
+          "Frame": "2.0625012"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.14333339",
+          "Playing": true,
+          "Frame": "2.6875012"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "5.9604645E-08",
+          "Playing": true,
+          "Frame": "1.1175871E-06"
+        },
+        {
+          "What": "Seek",
+          "Value": "1.2591984",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.14000002",
+          "Playing": true,
+          "Frame": "2.6250005"
+        },
+        {
+          "What": "Turn",
+          "Value": "-1.3619266",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.15666668",
+          "Playing": true,
+          "Frame": "2.9375005"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.030000016",
+          "Playing": true,
+          "Frame": "0.5625003"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "4.329854 0.7771677 1.357184",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.01000005",
+          "Playing": true,
+          "Frame": "0.18750095"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.043333385",
+          "Playing": true,
+          "Frame": "0.812501"
+        },
+        {
+          "What": "Speed",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.043333385",
+          "Playing": true,
+          "Frame": "0.812501"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.07666672",
+          "Playing": true,
+          "Frame": "1.4375011"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.07666672",
+          "Playing": true,
+          "Frame": "1.4375011"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0.3",
+          "Changed": false,
+          "Time": "0.07666672",
+          "Playing": false,
+          "Frame": "1.4375011"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.07666672",
+          "Playing": false,
+          "Frame": "1.4375011"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.016666668",
+          "Playing": true,
+          "Frame": "0.34722224"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "1 1 1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.0766667",
+          "Playing": true,
+          "Frame": "1.5972228"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "-1.9531742 1.7696643 -1.6058868",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.0766667",
+          "Playing": true,
+          "Frame": "1.5972228"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "0 0 0",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.0766667",
+          "Playing": true,
+          "Frame": "1.5972228"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.0766667",
+          "Playing": true,
+          "Frame": "1.5972228"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "1 0.022681206 -0.72805834 0 2 1.1729035 -0.07313597 1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.0766667",
+          "Playing": true,
+          "Frame": "1.5972228"
+        },
+        {
+          "What": "Speed",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.13666673",
+          "Playing": true,
+          "Frame": "2.8472235"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.19666673",
+          "Playing": true,
+          "Frame": "4.0972238"
+        },
+        {
+          "What": "Loop",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.2133334",
+          "Playing": true,
+          "Frame": "4.4444456"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.2133334",
+          "Playing": true,
+          "Frame": "4.4444456"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.2133334",
+          "Playing": true,
+          "Frame": "4.4444456"
+        },
+        {
+          "What": "Speed",
+          "Value": "0.5",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.2133334",
+          "Playing": true,
+          "Frame": "4.4444456"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "0 0 0",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.2133334",
+          "Playing": true,
+          "Frame": "4.4444456"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "4.7184806 1.3895297 4.81271",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.23000006",
+          "Playing": true,
+          "Frame": "4.791668"
+        },
+        {
+          "What": "Play",
+          "Value": "4",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.15",
+          "Playing": true,
+          "Frame": "2.8125002"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.15833335",
+          "Playing": true,
+          "Frame": "2.9687505"
+        },
+        {
+          "What": "Seek",
+          "Value": "0.86640716",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.15",
+          "Playing": true,
+          "Frame": "2.8125002"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.15833335",
+          "Playing": true,
+          "Frame": "2.9687505"
+        },
+        {
+          "What": "Speed",
+          "Value": "2",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.1183334",
+          "Playing": true,
+          "Frame": "2.2187514"
+        },
+        {
+          "What": "Play",
+          "Value": "2",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.06666667",
+          "Playing": true,
+          "Frame": "2"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "-1.0229259 1.8845928 -0.85700524",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.10000001",
+          "Playing": true,
+          "Frame": "3"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.16666669",
+          "Playing": true,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0.033333335",
+          "Changed": false,
+          "Time": "0.16666669",
+          "Playing": false,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "0.95872426 -0.5749366 -1.1777091",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.16666669",
+          "Playing": false,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0.16666669",
+          "Playing": false,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "0.6585777 -1.6613152 -1.5477493",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.16666669",
+          "Playing": false,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0.16666669",
+          "Playing": false,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "Speed",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": false,
+          "Time": "0.16666669",
+          "Playing": false,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0",
+          "Changed": false,
+          "Time": "0.16666669",
+          "Playing": false,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": false,
+          "Time": "0.16666669",
+          "Playing": false,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "0.15962005 0.6340511 -0.8575046",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.16666669",
+          "Playing": false,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0",
+          "Changed": false,
+          "Time": "0.16666669",
+          "Playing": false,
+          "Frame": "5.0000005"
+        },
+        {
+          "What": "Play",
+          "Value": "4",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.033333335",
+          "Playing": true,
+          "Frame": "0.62500006"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.01333335",
+          "Playing": true,
+          "Frame": "0.25000033"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.15333337",
+          "Playing": true,
+          "Frame": "2.8750007"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.0266667",
+          "Playing": true,
+          "Frame": "0.50000066"
+        }
+      ]
+    },
+    {
+      "Model": "0_15",
+      "Game": "DES",
+      "Name": "c1000",
+      "HasBoneFollowingMeshes": false,
+      "MappedNodeCount": 7,
+      "Steps": [
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Seek",
+          "Value": "1.1245327",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "4.174742 2.418052 -2.7994947",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "0 0.20617107 0.15618408 1 0 -0.59633696 -0.1728273 0",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Seek",
+          "Value": "0.3243402",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "1 -0.47035584 -0.33691996 1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "1 1 1",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Seek",
+          "Value": "0.90568125",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Turn",
+          "Value": "1.1816701",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Speed",
+          "Value": "2",
+          "Delta": "0",
+          "Changed": false,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Turn",
+          "Value": "0",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0",
+          "Playing": false,
+          "Frame": "0"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.120000035",
+          "Playing": true,
+          "Frame": "2.5000007"
+        },
+        {
+          "What": "Speed",
+          "Value": "0.5",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.030000046",
+          "Playing": true,
+          "Frame": "0.62500095"
+        },
+        {
+          "What": "RootMotionScale",
+          "Value": "-0.3048613 -0.5960194 0.14161897",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.18000005",
+          "Playing": true,
+          "Frame": "3.750001"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.19666672",
+          "Playing": true,
+          "Frame": "4.0972233"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.19666672",
+          "Playing": true,
+          "Frame": "4.0972233"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.21333338",
+          "Playing": true,
+          "Frame": "4.4444456"
+        },
+        {
+          "What": "Speed",
+          "Value": "0.5",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.23000005",
+          "Playing": true,
+          "Frame": "4.7916675"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "0 0 0",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.00666672",
+          "Playing": true,
+          "Frame": "0.13889"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.15666673",
+          "Playing": true,
+          "Frame": "3.26389"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.17333339",
+          "Playing": true,
+          "Frame": "3.6111124"
+        },
+        {
+          "What": "Seek",
+          "Value": "-0.4282284",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.016666668",
+          "Playing": true,
+          "Frame": "0.34722224"
+        },
+        {
+          "What": "Loop",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.16666667",
+          "Playing": true,
+          "Frame": "3.4722223"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.18333334",
+          "Playing": true,
+          "Frame": "3.8194444"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.19166668",
+          "Playing": true,
+          "Frame": "3.9930558"
+        },
+        {
+          "What": "Turn",
+          "Value": "0.6644379",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.19166668",
+          "Playing": true,
+          "Frame": "3.9930558"
+        },
+        {
+          "What": "Play",
+          "Value": "4",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "2 -0.4664074 -0.53890955 1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "-3.9213717 -3.9727087 2.700253",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.15",
+          "Playing": true,
+          "Frame": "2.8125002"
+        },
+        {
+          "What": "Speed",
+          "Value": "-1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.15",
+          "Playing": true,
+          "Frame": "2.8125002"
+        },
+        {
+          "What": "Seek",
+          "Value": "0.98712707",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.12666667",
+          "Playing": true,
+          "Frame": "2.375"
+        },
+        {
+          "What": "Play",
+          "Value": "2",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.06666666",
+          "Playing": true,
+          "Frame": "1.9999998"
+        },
+        {
+          "What": "Seek",
+          "Value": "1.2581851",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.35",
+          "Playing": true,
+          "Frame": "10.499999"
+        },
+        {
+          "What": "Play",
+          "Value": "2",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.06666666",
+          "Playing": true,
+          "Frame": "1.9999998"
+        },
+        {
+          "What": "Speed",
+          "Value": "-1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.13333333",
+          "Playing": true,
+          "Frame": "3.9999995"
+        },
+        {
+          "What": "SetPlaying",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0.13333333",
+          "Playing": true,
+          "Frame": "3.9999995"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "0 0 0",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.099999994",
+          "Playing": true,
+          "Frame": "2.9999998"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0",
+          "Changed": true,
+          "Time": "0",
+          "Playing": true,
+          "Frame": "0"
+        },
+        {
+          "What": "ApplyRootMotion",
+          "Value": "0",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.22333333",
+          "Playing": true,
+          "Frame": "4.6527777"
+        },
+        {
+          "What": "Speed",
+          "Value": "2",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.016666666",
+          "Playing": true,
+          "Frame": "0.3472222"
+        },
+        {
+          "What": "SetLayers",
+          "Value": "3 1.2536933 0.6328416 1",
+          "Delta": "0.033333335",
+          "Changed": true,
+          "Time": "0.083333336",
+          "Playing": true,
+          "Frame": "1.7361112"
+        },
+        {
+          "What": "RootOffset",
+          "Value": "-0.075828135 3.663752 -1.9854736",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.20333335",
+          "Playing": true,
+          "Frame": "4.236111"
+        },
+        {
+          "What": "Play",
+          "Value": "1",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.120000035",
+          "Playing": true,
+          "Frame": "2.5000007"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.016666668",
+          "Changed": true,
+          "Time": "0.15333337",
+          "Playing": true,
+          "Frame": "3.1944451"
+        },
+        {
+          "What": "",
+          "Value": "",
+          "Delta": "0.3",
+          "Changed": true,
+          "Time": "0.033333406",
+          "Playing": true,
+          "Frame": "0.69444597"
+        }
+      ]
+    }
+  ]
+}

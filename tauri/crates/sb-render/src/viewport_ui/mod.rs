@@ -77,7 +77,7 @@ pub struct FrameNumbers {
 }
 
 fn frame_times(app: &App, viewport: ViewportId) -> Result<FrameNumbers> {
-    let DrawnFrame { times, geometry: (vertices, indices) } = find(app, viewport)?.drawn();
+    let DrawnFrame { times, geometry: (vertices, indices), .. } = find(app, viewport)?.drawn();
     let megabytes = |bytes: u64| u32::try_from(bytes >> 20).unwrap_or(u32::MAX);
     Ok(FrameNumbers {
         cull: times.cull.as_secs_f32() * 1000.0,

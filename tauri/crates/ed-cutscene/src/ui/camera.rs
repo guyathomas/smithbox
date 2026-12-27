@@ -1,6 +1,8 @@
 //! The keys of a camera, and clips recorded in the Map Editor as keys (`CutscenePropertiesView.cs`, `CameraClipStore`).
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+
+use ed_preview::camera_clips::{CameraClip, ClipStore};
 use std::sync::Arc;
 
 use sb_anim::ClipFormat;
@@ -10,7 +12,6 @@ use sb_core::props::format;
 use sb_edit::Edit;
 use sb_io::Vector3;
 use sb_project::project_model::ProjectModel;
-use sb_settings::settings::AppData;
 use sb_settings::{Localization, Settings};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -21,7 +22,7 @@ use super::views::{changes, CutsceneViews, OfView};
 use super::{no_cut, words};
 use crate::core::bank::{self, CutsceneBank};
 use crate::core::camera::{
-    file_fov, import, Axes, CameraClip, CameraKey, CameraKeys, CameraMode, Interpolation, Placing,
+    default_key_step, file_fov, import, Axes, CameraKey, CameraKeys, CameraMode, Interpolation, Placing,
 };
 use crate::core::placement::root_of;
 
@@ -472,76 +473,25 @@ pub struct ApplyClip {
     pub key_step: i32,
 }
 
-/// What a file has beside the samples.
-#[derive(Default, Deserialize)]
-#[serde(rename_all = "PascalCase", default)]
-struct About {
-    name: Option<String>,
-    map_id: Option<String>,
-    created: Option<String>,
+fn store(cx: &TaskContext) -> Result<ClipStore> {
+    let game = cx.read(|project| Ok(project.parts.get::<ProjectModel>()?.descriptor.project_type))?;
+    Ok(ClipStore::new(game))
 }
 
-/// The clips of this app and those that the C# program made beside itself.
-fn folders(project: &Project) -> Result<Vec<PathBuf>> {
-    let game = project.parts.get::<ProjectModel>()?.descriptor.project_type.to_string();
-    let program = std::env::current_exe().ok();
-    let program = program.and_then(|program| Some(program.parent()?.join(".smithbox")));
-    let folders = std::iter::once(AppData::root().to_owned()).chain(program);
-    Ok(folders.map(|folder| folder.join("Camera Clips").join(&game)).collect())
-}
-
-/// The files with their content, the newest first.
+/// The newest first.
 fn clips(cx: &TaskContext) -> Result<Vec<RecordedClip>> {
-    let mut found = Vec::new();
-    for folder in cx.read(folders)? {
-        for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
-            cx.check()?;
-            let path = entry.path();
-            if path.extension().is_none_or(|extension| !extension.eq_ignore_ascii_case("json")) {
-                continue;
-            }
-            let read = std::fs::read(&path).map_err(AppError::from).and_then(|data| {
-                let about: About =
-                    serde_json::from_slice(strip_mark(&data)).map_err(|error| AppError::invalid(error.to_string()))?;
-                Ok((about, CameraClip::parse(&data)?))
-            });
-            match read {
-                Ok((about, clip)) => {
-                    let stem = path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
-                    let clip = RecordedClip {
-                        file: path.to_string_lossy().into_owned(),
-                        name: about.name.filter(|name| !name.is_empty()).unwrap_or(stem),
-                        map: about.map_id.filter(|map| !map.is_empty()),
-                        duration: clip.duration(),
-                    };
-                    found.push((about.created.unwrap_or_default(), clip));
-                }
-                Err(error) => tracing::warn!("Couldn't read the camera clip {}: {error}", path.display()),
-            }
-        }
-    }
-    // The dates are written so that their order is that of the texts
-    found.sort_by(|(a, _), (b, _)| b.cmp(a));
-    Ok(found.into_iter().map(|(_, clip)| clip).collect())
-}
-
-fn strip_mark(data: &[u8]) -> &[u8] {
-    data.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(data)
+    let clip = |(path, clip): (PathBuf, CameraClip)| RecordedClip {
+        file: path.to_string_lossy().into_owned(),
+        duration: clip.duration(),
+        name: clip.name,
+        map: Some(clip.map).filter(|map| !map.is_empty()),
+    };
+    Ok(store(cx)?.list().into_iter().map(clip).collect())
 }
 
 /// Makes a recorded clip the motion of a camera. The answer says what was done.
 fn apply_clip(cx: &TaskContext, args: ApplyClip) -> Result<String> {
-    let path = PathBuf::from(&args.file);
-    // Only what the list has
-    if !cx.read(folders)?.iter().any(|folder| path.parent() == Some(folder)) {
-        return Err(AppError::invalid("This isn't a camera clip"));
-    }
-    let data = std::fs::read(&path)?;
-    let clip = CameraClip::parse(&data)?;
-    let about: About =
-        serde_json::from_slice(strip_mark(&data)).map_err(|error| AppError::invalid(error.to_string()))?;
-    let stem = || path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
-    let name = about.name.filter(|name| !name.is_empty()).unwrap_or_else(stem);
+    let clip = store(cx)?.read(Path::new(&args.file))?;
     cx.edit(|project| {
         let settings = project.shared.get::<Settings>();
         let axes = Axes::from_settings(&settings);
@@ -551,7 +501,7 @@ fn apply_clip(cx: &TaskContext, args: ApplyClip) -> Result<String> {
             let framerate = scene.content.framerate();
             let key_step = match args.key_step {
                 step if step > 0 => step.min(300),
-                _ => clip.default_key_step(framerate),
+                _ => default_key_step(&clip, framerate),
             };
             let placing = Placing { start_frame: args.start_frame, fit: args.fit, key_step };
             let animation = camera.resource.parent.id();
@@ -567,6 +517,6 @@ fn apply_clip(cx: &TaskContext, args: ApplyClip) -> Result<String> {
         })?;
         let (is_cut_off, count, first, last) = done.ok_or_else(no_camera)?;
         let key = if is_cut_off { "CUTSCENE_Clip_Applied_Truncated" } else { "CUTSCENE_Clip_Applied" };
-        Ok(words(project, key, &[&name, &count, &first, &last]))
+        Ok(words(project, key, &[&clip.name, &count, &first, &last]))
     })
 }

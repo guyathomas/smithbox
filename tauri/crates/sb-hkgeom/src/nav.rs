@@ -158,6 +158,12 @@ record_struct! {
     }
 }
 
+impl Aabb {
+    pub(crate) fn read(record: &Record) -> Result<Self> {
+        Self::read_fields(record)
+    }
+}
+
 /// hkaiNavMesh, without its streaming sets, clearance caches and face iterator, which stay in the object.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct NavMesh {

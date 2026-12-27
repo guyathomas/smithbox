@@ -6,7 +6,8 @@ use sb_contract::{Event, Host};
 use sb_settings::{Settings, ViewportSettings};
 use sb_viewport::{SettingsChange, Transform, ViewportCamera};
 
-use super::ViewportOptions;
+use super::{capture, Capture, CaptureError, CaptureRequest, ViewportOptions};
+use crate::post_tonemap::ExposureWatch;
 use crate::presenter::{ViewportId, Viewports};
 use crate::resources::Resources;
 use crate::scene_pipeline::FrameTimes;
@@ -24,6 +25,7 @@ struct Shared {
     viewport: OnceLock<ViewportId>,
     options: ViewportOptions,
     orders: Mutex<Vec<Order>>,
+    captures: Mutex<Vec<capture::Order>>,
     camera: Mutex<ViewportCamera>,
     drawn: Mutex<DrawnFrame>,
     resources: Mutex<Weak<Resources>>,
@@ -32,9 +34,13 @@ struct Shared {
 pub type SettingsEdit = Box<dyn FnOnce(&mut Settings)>;
 
 /// For the numbers over the picture
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct DrawnFrame {
     pub times: FrameTimes,
+    /// The names of the effects over the whole picture
+    pub effects: Vec<&'static str>,
+    /// Of the auto exposure. What it measures comes a little after the picture.
+    pub exposure: ExposureWatch,
     /// Bytes of vertices and of indices on the graphics card, for all viewports
     pub geometry: (u64, u64),
 }
@@ -68,6 +74,7 @@ impl ViewportHandle {
                 viewport: OnceLock::new(),
                 options,
                 orders: Mutex::default(),
+                captures: Mutex::default(),
                 camera: Mutex::new(camera),
                 drawn: Mutex::default(),
                 resources: Mutex::default(),
@@ -79,6 +86,7 @@ impl ViewportHandle {
         let _ = self.shared.viewport.set(id);
         // For what was asked before
         self.changed();
+        self.work();
     }
 
     /// `None` while it is being opened
@@ -110,6 +118,29 @@ impl ViewportHandle {
         self.changed();
     }
 
+    /// Takes a picture of what the viewport shows once all that is being loaded is there, whether a page shows it or not. `then` is
+    /// called once, on the thread of the viewport, which waits for it.
+    ///
+    /// It counts as loaded when [`resources`](Self::resources) have nothing to do. What isn't asked for yet isn't waited for.
+    pub fn capture(&self, request: CaptureRequest, then: impl FnOnce(Result<Capture, CaptureError>) + Send + 'static) {
+        let order = capture::Order::new(request, Box::new(then));
+        if self.id().is_some() && !self.is_open() {
+            return drop(order);
+        }
+        self.shared.captures.lock().push(order);
+        self.work();
+    }
+
+    fn work(&self) {
+        if let Some((viewports, id)) = self.shared.viewports.upgrade().zip(self.id()) {
+            viewports.work(id);
+        }
+    }
+
+    pub(super) fn take_captures(&self) -> Vec<capture::Order> {
+        std::mem::take(&mut self.shared.captures.lock())
+    }
+
     /// As it was for the last picture
     pub fn camera(&self) -> ViewportCamera {
         self.shared.camera.lock().clone()
@@ -117,7 +148,7 @@ impl ViewportHandle {
 
     /// About the last picture
     pub fn drawn(&self) -> DrawnFrame {
-        *self.shared.drawn.lock()
+        self.shared.drawn.lock().clone()
     }
 
     pub(super) fn show_drawn(&self, drawn: DrawnFrame) {
@@ -137,8 +168,8 @@ impl ViewportHandle {
         WeakHandle(Arc::downgrade(&self.shared))
     }
 
-    /// Tells the page
-    pub(super) fn tell(&self, host: &Host, change: ViewportChange) {
+    /// Tells the page of a change that it shows
+    pub fn tell(&self, host: &Host, change: ViewportChange) {
         if let Some(ViewportId(viewport)) = self.id() {
             host.emit(Event::ViewportChanged(ViewportChanged { viewport, change }));
         }

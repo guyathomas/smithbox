@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use wgpu::{
     BlendState, ColorTargetState, ColorWrites, CompareFunction, DepthStencilState, Extent3d, RenderPass,
-    RenderPassColorAttachment, RenderPassDepthStencilAttachment, TextureFormat, TextureUsages, TextureView,
+    RenderPassColorAttachment, RenderPassDepthStencilAttachment, Texture, TextureFormat, TextureUsages, TextureView,
 };
 
 use crate::gpu_core::Gpu;
@@ -90,6 +90,23 @@ impl SceneTarget {
         })
     }
 
+    /// With pictures of a test, in the order of [`SCENE_FORMATS`]
+    #[cfg(test)]
+    pub fn of(gpu: &Arc<Gpu>, colors: [TextureView; 5]) -> Self {
+        let size = [colors[0].texture().width(), colors[0].texture().height()];
+        Self { colors, ..Self::new(gpu, size).unwrap() }
+    }
+
+    /// With the depth of one frame or of more, the last of which is this one
+    #[cfg(test)]
+    pub fn with_depths(mut self, depths: &[TextureView]) -> Self {
+        self.copied = depths.len() as u64;
+        for (number, depth) in (1..).zip(depths) {
+            self.depth_copies[number % 2] = depth.clone();
+        }
+        self
+    }
+
     pub fn color(&self) -> &TextureView {
         &self.colors[0]
     }
@@ -138,7 +155,17 @@ impl SceneTarget {
     }
 
     /// Begins a pass that draws into all of it. With a `background` it is emptied before.
-    pub(super) fn begin<'e>(
+    /// To draw over all of the scene, without what is in front of it
+    pub(crate) fn begin_without_depth<'e>(&self, encoder: &'e mut wgpu::CommandEncoder, label: &str) -> RenderPass<'e> {
+        let attachments = [0, 1, 2, 3, 4].map(|number| Some(attachment(&self.colors[number], None)));
+        encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+            label: Some(label),
+            color_attachments: &attachments,
+            ..Default::default()
+        })
+    }
+
+    pub(crate) fn begin<'e>(
         &self,
         encoder: &'e mut wgpu::CommandEncoder,
         label: &str,
@@ -171,7 +198,7 @@ pub(super) fn attachment(view: &TextureView, clear: Option<wgpu::Color>) -> Rend
     }
 }
 
-pub(super) fn depth_attachment(view: &TextureView, clears: bool) -> RenderPassDepthStencilAttachment<'_> {
+pub(crate) fn depth_attachment(view: &TextureView, clears: bool) -> RenderPassDepthStencilAttachment<'_> {
     let load = if clears { wgpu::LoadOp::Clear(0.0) } else { wgpu::LoadOp::Load };
     RenderPassDepthStencilAttachment {
         view,
@@ -181,25 +208,36 @@ pub(super) fn depth_attachment(view: &TextureView, clears: bool) -> RenderPassDe
 }
 
 /// A texture with one level, or `None` without memory for it
-pub(super) fn texture(
+pub(crate) fn texture(
     gpu: &Gpu,
     label: &str,
-    [width, height]: [u32; 2],
+    size: [u32; 2],
     format: TextureFormat,
     usage: TextureUsages,
 ) -> Option<TextureView> {
-    let texture = gpu.create_texture(&wgpu::TextureDescriptor {
+    Some(texture_with_levels(gpu, label, size, 1, format, usage)?.create_view(&Default::default()))
+}
+
+/// `None` without memory for it
+pub(crate) fn texture_with_levels(
+    gpu: &Gpu,
+    label: &str,
+    [width, height]: [u32; 2],
+    levels: u32,
+    format: TextureFormat,
+    usage: TextureUsages,
+) -> Option<Texture> {
+    gpu.create_texture(&wgpu::TextureDescriptor {
         label: Some(label),
         size: Extent3d { width, height, depth_or_array_layers: 1 },
-        mip_level_count: 1,
+        mip_level_count: levels,
         sample_count: 1,
         dimension: wgpu::TextureDimension::D2,
         format,
         usage,
         view_formats: &[],
         texture_binding_view_dimension: None,
-    })?;
-    Some(texture.create_view(&Default::default()))
+    })
 }
 
 fn copy(encoder: &mut wgpu::CommandEncoder, from: &TextureView, to: &TextureView) {

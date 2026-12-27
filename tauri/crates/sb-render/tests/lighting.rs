@@ -219,6 +219,7 @@ impl Stage {
             lighting: None,
             part_lighting: &[],
             lights: &[],
+            luts: None,
             tables: LightTables {
                 volumes: Some(self.volumes.volumes()),
                 lights: Some(self.lights.range()),

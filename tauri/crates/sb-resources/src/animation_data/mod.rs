@@ -51,7 +51,7 @@ pub use clip::{BlendMode, Clip, Frames, TrackBinding};
 pub use package::{
     animation_set_names, find_character_binders, AnimatedModel, AnimationEntry, AnimationPackage, ModelKind,
 };
-pub use pose::{ModelPose, PoseLayer};
+pub use pose::{product, ModelPose, PoseLayer};
 pub use reader::{AnimationReader, ReadError, SceneTrack};
 pub use rig::{has_bone_indices, rigid_vertex_node, MeshRig, MeshSkin, Model, ModelRig, RigDummy, RigNode, SkinVertex};
 pub use root_motion::{RootMotion, RootMotionScale};

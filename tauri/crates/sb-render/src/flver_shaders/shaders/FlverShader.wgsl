@@ -15,7 +15,7 @@
 #include "FlverLight.wgsl"
 #include "FlverAmbient.wgsl"
 #include "FlverShadow.wgsl"
-#include "FlverFog.wgsl"
+#include "FogInFront.wgsl"
 #include "FlverWater.wgsl"
 #include "FlverLaser.wgsl"
 
@@ -292,7 +292,7 @@ fn Write(lit: Lit, normal: vec3<f32>, roughness: f32, F0: vec3<f32>, wires: f32)
 #endif
     if isTransparent && linearOutput && sceneparam.fogVolumeTexture != 0u {
         // Light that is added would bring the fog's again with each layer
-        let fog = FogAt(pixel.worldPosition, pixel.position.xy);
+        let fog = FogInFront(pixel.worldPosition, pixel.position.xy);
         color = max(color, vec3<f32>(0.0)) * fog.a + select(vec3<f32>(0.0), fog.rgb, blending == BLENDING_ALPHA);
     }
     // As it is shown. The tone map of the scene takes the root itself.

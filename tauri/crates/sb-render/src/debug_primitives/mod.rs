@@ -23,5 +23,5 @@ mod shape;
 pub use look::PrimitiveLook;
 pub use markers::{light_shape, Marker, MarkerLook, MarkerShape, Markers};
 pub use primitive::Primitive;
-pub use proxy::PrimitiveProxy;
+pub use proxy::{PrimitiveProxy, ProxyLook};
 pub use shape::{Arrow, CapsulePart, Shape, ShapeKind};

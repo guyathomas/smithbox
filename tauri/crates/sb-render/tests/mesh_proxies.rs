@@ -116,7 +116,7 @@ fn an_outline_takes_the_place_of_what_is_selected() {
         stage.until("the look is made", |_| proxy.is_complete());
         assert_eq!((stage.count(set), ids(&stage.scene)), (1, 1));
 
-        stage.meshes.set_options(MeshOptions { selection_outline: true, wireframe: false });
+        stage.meshes.set_options(MeshOptions { selection_outline: true, wireframe: false, ..Default::default() });
         stage.until("the outline is made", |scene| scene.iter(set).count() == 2);
         assert_eq!(ids(&stage.scene), 1);
         let outlined = stage.draw().at(16, 16);
@@ -192,7 +192,7 @@ fn the_wireframe_view_shows_the_edges_of_triangles() {
 
     stage.settings.Viewport_Wireframe_Enable = true;
     stage.settings.Viewport_Wireframe_Only = true;
-    stage.meshes.set_options(MeshOptions { selection_outline: false, wireframe: true });
+    stage.meshes.set_options(MeshOptions { selection_outline: false, wireframe: true, ..Default::default() });
     stage.until("each has a pipeline for it", |scene| {
         scene.iter(RenderSet::Scene).all(|(_, renderable)| renderable.pipelines.wireframe.is_some())
     });
@@ -272,7 +272,11 @@ fn other_threads_can_change_objects_while_they_come() {
                     let source = MeshSource::parts([parts[round % 2].clone()]);
                     let proxy = MeshProxy::new(meshes, [source], MeshLook::default());
                     proxy.change(|look| look.selected = round % 3 == 0);
-                    meshes.set_options(MeshOptions { selection_outline: round % 5 < 2, wireframe: false });
+                    meshes.set_options(MeshOptions {
+                        selection_outline: round % 5 < 2,
+                        wireframe: false,
+                        ..Default::default()
+                    });
                     proxy.change(|look| look.out_of_focus = round % 4 == 0);
                     if round == 39 {
                         last.lock().unwrap().push((number, proxy));

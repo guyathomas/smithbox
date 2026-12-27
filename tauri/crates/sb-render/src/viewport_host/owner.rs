@@ -12,7 +12,7 @@ use super::Stage;
 use crate::presenter::Change;
 use crate::scene_core::{ChangeQueue, RenderScene, SceneResources, SelectableId};
 use crate::scene_pipeline::{
-    CubeTextures, FrameInput, LightTables, MapLighting, NavVolumeSlice, PickFrom, SceneLight, ScenePipeline,
+    CubeTextures, FrameInput, LightTables, MapLighting, MapLuts, NavVolumeSlice, PickFrom, SceneLight, ScenePipeline,
 };
 
 /// The editor that a viewport belongs to: what is selected, what the handles move, which tools take the mouse, and what
@@ -25,7 +25,8 @@ pub trait ViewportOwner: Send + 'static {
     /// What the handles can move, besides the grids
     type Target: Copy + Send;
 
-    /// Adds what is drawn around the scene. The light clusters are there already.
+    /// Adds what is drawn around the scene. The shadows, the map of the rain and the light clusters are there already.
+    /// It is asked again for each [picture that is taken](super::ViewportHandle::capture).
     fn add_passes(&mut self, _stage: &Stage, _pipeline: &mut ScenePipeline) {}
 
     /// Moves on what moves by itself, such as an animation that plays, and the camera when something else moves it. Asked
@@ -97,6 +98,7 @@ pub struct Surroundings<'a> {
     pub lighting: Option<&'a MapLighting>,
     pub part_lighting: &'a [MapLighting],
     pub lights: &'a [SceneLight],
+    pub luts: Option<MapLuts<'a>>,
     pub tables: LightTables,
     pub nav_volume_slice: NavVolumeSlice,
     pub env_map: u32,
@@ -109,6 +111,7 @@ impl Default for Surroundings<'_> {
             lighting: None,
             part_lighting: &[],
             lights: &[],
+            luts: None,
             tables: LightTables::default(),
             nav_volume_slice: NavVolumeSlice::default(),
             env_map: 0,
@@ -182,7 +185,7 @@ impl Eye<'_> {
 }
 
 impl<'a> Surroundings<'a> {
-    pub(super) fn input(
+    pub(crate) fn input(
         self,
         view: CameraView,
         focus_distance: f32,
@@ -200,6 +203,7 @@ impl<'a> Surroundings<'a> {
             lighting: self.lighting,
             part_lighting: self.part_lighting,
             lights: self.lights,
+            luts: self.luts,
             tables: self.tables,
             material_time,
             nav_volume_slice: self.nav_volume_slice,

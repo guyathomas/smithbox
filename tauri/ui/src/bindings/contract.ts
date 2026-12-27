@@ -102,7 +102,7 @@ export type ErrorCode = "Invalid" | "NotFound" | "NotLoaded" | "Refused" | "Held
 /**
  * Tells the page, the viewport and the servers that something changed. Events are small: whoever needs more asks.
  */
-export type Event = { "kind": "doc-changed" } & DocChanged | { "kind": "view-changed" } & ViewChanged | { "kind": "files-changed" } & FilesChanged | { "kind": "task" } & TaskInfo | { "kind": "navigate" } & Navigate | { "kind": "projects-changed" } & ProjectsChanged | { "kind": "textures-saved" } & TexturesSaved | { "kind": "log" } & LogLine | { "kind": "settings-changed" } & SettingsChanged | { "kind": "viewport-changed" } & ViewportChanged | { "kind": "locale-changed" } | { "kind": "close-requested" };
+export type Event = { "kind": "doc-changed" } & DocChanged | { "kind": "view-changed" } & ViewChanged | { "kind": "files-changed" } & FilesChanged | { "kind": "task" } & TaskInfo | { "kind": "navigate" } & Navigate | { "kind": "projects-changed" } & ProjectsChanged | { "kind": "textures-saved" } & TexturesSaved | { "kind": "previews-changed" } & PreviewsChanged | { "kind": "log" } & LogLine | { "kind": "settings-changed" } & SettingsChanged | { "kind": "viewport-changed" } & ViewportChanged | { "kind": "locale-changed" } | { "kind": "close-requested" };
 
 export type FailedFile = { name: string, error: AppError, };
 
@@ -183,6 +183,11 @@ export type OpenProjectInfo = { id: ProjectId,
 guid: string, name: string, state: LoadState, };
 
 export type Options = { "Inline": Array<Choice> } | { "Named": string };
+
+/**
+ * More pictures of models are there, or known to be impossible.
+ */
+export type PreviewsChanged = { project: ProjectId, };
 
 /**
  * One open project. A project that is opened again gets a new one, so an outdated id never reaches it.
@@ -416,7 +421,7 @@ export type ViewChange = "Opened" | "Closed" | "Active" | "Selection" | "Filter"
 
 export type ViewChanged = { project: ProjectId, editor: string, view: number, change: ViewChange, };
 
-export type ViewportChange = "Camera" | "Grids" | "Loads";
+export type ViewportChange = "Camera" | "Grids" | "Loads" | "Animation";
 
 /**
  * Something that the page shows beside or over the picture of a 3D viewport.

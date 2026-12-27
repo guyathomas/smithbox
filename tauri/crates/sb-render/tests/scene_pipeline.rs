@@ -204,6 +204,7 @@ impl Stage {
             lighting: None,
             part_lighting: &[],
             lights: &[],
+            luts: None,
             tables: LightTables::default(),
             material_time: 0.0,
             nav_volume_slice: NavVolumeSlice::default(),

@@ -18,7 +18,7 @@
 //! | `FlverRecord`, `FlverMaterial` | the record of a material, its constants and textures |
 //! | `FlverLayers` | how much each layer shows |
 //! | `FlverDetail`, `FlverCustomize`, `FlverPaint`, `FlverWater`, `FlverLaser` | what only some materials have |
-//! | `FlverLight`, `FlverAmbient`, `FlverShadow`, `FlverFog` | the light |
+//! | `FlverLight`, `FlverAmbient`, `FlverShadow` | the light |
 //!
 //! See `docs/formats/renderer-shaders-flver.md`.
 
@@ -61,5 +61,4 @@ pub const SHADERS: &[ShaderFile] = &[
     ("FlverLight.wgsl", include_str!("shaders/FlverLight.wgsl")),
     ("FlverAmbient.wgsl", include_str!("shaders/FlverAmbient.wgsl")),
     ("FlverShadow.wgsl", include_str!("shaders/FlverShadow.wgsl")),
-    ("FlverFog.wgsl", include_str!("shaders/FlverFog.wgsl")),
 ];
