@@ -6,7 +6,7 @@ use sb_contract::{Event, Host};
 use sb_settings::{Settings, ViewportSettings};
 use sb_viewport::{SettingsChange, Transform, ViewportCamera};
 
-use super::ViewportOptions;
+use super::{capture, Capture, CaptureError, CaptureRequest, ViewportOptions};
 use crate::post_tonemap::ExposureWatch;
 use crate::presenter::{ViewportId, Viewports};
 use crate::resources::Resources;
@@ -25,6 +25,7 @@ struct Shared {
     viewport: OnceLock<ViewportId>,
     options: ViewportOptions,
     orders: Mutex<Vec<Order>>,
+    captures: Mutex<Vec<capture::Order>>,
     camera: Mutex<ViewportCamera>,
     drawn: Mutex<DrawnFrame>,
     resources: Mutex<Weak<Resources>>,
@@ -73,6 +74,7 @@ impl ViewportHandle {
                 viewport: OnceLock::new(),
                 options,
                 orders: Mutex::default(),
+                captures: Mutex::default(),
                 camera: Mutex::new(camera),
                 drawn: Mutex::default(),
                 resources: Mutex::default(),
@@ -84,6 +86,7 @@ impl ViewportHandle {
         let _ = self.shared.viewport.set(id);
         // For what was asked before
         self.changed();
+        self.work();
     }
 
     /// `None` while it is being opened
@@ -113,6 +116,29 @@ impl ViewportHandle {
     pub fn move_camera(&self, order: impl FnOnce(&mut CameraOrder) + Send + 'static) {
         self.shared.orders.lock().push(Box::new(order));
         self.changed();
+    }
+
+    /// Takes a picture of what the viewport shows once all that is being loaded is there, whether a page shows it or not. `then` is
+    /// called once, on the thread of the viewport, which waits for it.
+    ///
+    /// It counts as loaded when [`resources`](Self::resources) have nothing to do. What isn't asked for yet isn't waited for.
+    pub fn capture(&self, request: CaptureRequest, then: impl FnOnce(Result<Capture, CaptureError>) + Send + 'static) {
+        let order = capture::Order::new(request, Box::new(then));
+        if self.id().is_some() && !self.is_open() {
+            return drop(order);
+        }
+        self.shared.captures.lock().push(order);
+        self.work();
+    }
+
+    fn work(&self) {
+        if let Some((viewports, id)) = self.shared.viewports.upgrade().zip(self.id()) {
+            viewports.work(id);
+        }
+    }
+
+    pub(super) fn take_captures(&self) -> Vec<capture::Order> {
+        std::mem::take(&mut self.shared.captures.lock())
     }
 
     /// As it was for the last picture

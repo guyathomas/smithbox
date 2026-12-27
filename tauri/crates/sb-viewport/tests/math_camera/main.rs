@@ -611,3 +611,28 @@ fn odd_values_do_no_harm() {
     assert!(!ViewportRect::new(i32::MAX, i32::MAX, i32::MAX, i32::MAX).has_pointer(Vector2::new(nan, 1e30)));
     assert_eq!(Transform::from_matrix(Matrix4x4::IDENTITY), Transform::default());
 }
+
+#[test]
+fn a_camera_looks_at_a_place_and_goes_around_it() {
+    let settings = ViewportSettings::default();
+    let mut camera = ViewportCamera::new(ViewportRect::new(0, 0, 200, 100), &settings);
+    let forward = |camera: &ViewportCamera| Vector3::UNIT_Z.transform(&camera.transform.rotation_matrix());
+    let target = Vector3::new(4.0, 5.0, 6.0);
+    for way in [[1.0, 2.0, 3.0], [-3.0, -1.0, 2.0], [2.0, 1.0, -5.0], [0.0, 4.0, 0.0], [0.0, -4.0, 0.0]] {
+        let position = target - Vector3::new(way[0], way[1], way[2]);
+        camera.look_at(position, target, &settings);
+        let distance = target.distance(position);
+        assert!(camera.transform.position.distance(position) < 1e-3, "{way:?}");
+        assert!(forward(&camera).distance((target - position) / distance) < 1e-3, "{way:?}");
+        assert!((camera.focus_distance - distance).abs() < 1e-3);
+    }
+    let before = camera.transform;
+    camera.look_at(target, target, &settings);
+    assert_eq!(camera.transform, before);
+
+    camera.orbit(90.0, 0.0, None, &settings);
+    assert!(camera.transform.position.distance(target - Vector3::UNIT_X * 4.0) < 1e-3);
+    camera.orbit(0.0, 90.0, Some(7.0), &settings);
+    assert!(camera.transform.position.distance(target + Vector3::UNIT_Y * 7.0) < 1e-3);
+    assert_eq!(camera.focus_distance, 7.0);
+}

@@ -1,5 +1,6 @@
 //! A viewport with an editor that has three boxes: what the user does there, step by step, and one that is opened as the program does it.
 
+mod capture;
 mod panels;
 
 #[path = "../common/mod.rs"]

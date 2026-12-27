@@ -54,6 +54,7 @@ pub struct ScenePipeline {
     /// Of the overlay, which isn't hidden by the scene
     overlay_depth: Option<TextureView>,
     picking: Option<Picking>,
+    has_overlay: bool,
     /// How many frames were moved by a part of a pixel
     jittered: u64,
     times: FrameTimes,
@@ -75,6 +76,7 @@ impl ScenePipeline {
             target: None,
             overlay_depth: None,
             picking: None,
+            has_overlay: true,
             jittered: 0,
             times: FrameTimes::default(),
             resources: resources.clone(),
@@ -88,6 +90,11 @@ impl ScenePipeline {
 
     pub fn add_effect(&mut self, effect: Box<dyn PostPass>) {
         self.finish.chain.add(effect);
+    }
+
+    /// For pictures without what is over the scene, such as the handles
+    pub fn leave_out_overlay(&mut self) {
+        self.has_overlay = false;
     }
 
     /// The lightings of the view, for the [`ViewGroup`] of a pass
@@ -135,7 +142,9 @@ impl ScenePipeline {
         let look = if input.settings.Viewport_Wireframe_Enable { Look::Wireframe } else { Look::Shaded };
         let view = view_of(&frame, input.view.frustum(), look);
         scene.list_view(RenderSet::Scene, &view, &mut self.scene_list);
-        scene.list_view(RenderSet::Overlay, &view, &mut self.overlay_list);
+        if self.has_overlay {
+            scene.list_view(RenderSet::Overlay, &view, &mut self.overlay_list);
+        }
         frame.can_glow = self.scene_list.can_glow();
 
         let resources = self.resources.clone();

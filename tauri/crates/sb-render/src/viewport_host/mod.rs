@@ -18,6 +18,7 @@
 //!
 //! Then the changes that were sent to the scene are made, and it is drawn if the picture would be another one.
 
+mod capture;
 mod card;
 mod handle;
 mod host;
@@ -35,6 +36,7 @@ use sb_resources::material_definitions::MaterialClock;
 use sb_settings::Settings;
 use sb_viewport::{GridEditor, GridTool, ViewportCamera, ViewportRect};
 
+pub use capture::{Capture, CaptureError, CaptureRequest};
 pub use card::{Card, CardError, Graphics};
 pub use handle::{CameraOrder, DrawnFrame, SettingsEdit, ViewportHandle};
 pub use host::ViewportHost;

@@ -41,6 +41,12 @@ pub trait Scene: Send {
     /// Moves on what moves by itself, such as the camera while a key is held. Asked before each picture.
     fn advance(&mut self) -> Change;
 
+    /// Does what doesn't need a page, such as a picture that a command takes. It is called when [`Viewport::work`] was, and again after the
+    /// time that it says.
+    fn work(&mut self) -> Option<Duration> {
+        None
+    }
+
     /// Records the drawing of a picture in [`TARGET_FORMAT`](super::TARGET_FORMAT). The encoder is always submitted.
     fn draw(&mut self, encoder: &mut wgpu::CommandEncoder, target: &wgpu::TextureView, size: [u32; 2]) -> Camera;
 }
@@ -90,6 +96,8 @@ struct State {
     resized: u64,
     /// Something changed that the scene must be asked about
     changed: bool,
+    /// The scene has work to do
+    has_work: bool,
     quality: MovingQuality,
     closed: bool,
 }
@@ -110,7 +118,13 @@ pub struct Connection {
 }
 
 /// What to draw next
-struct Turn {
+enum Turn {
+    Frame(FrameTurn),
+    /// Something without a page
+    Work,
+}
+
+struct FrameTurn {
     page: Page,
     size: [u32; 2],
     resized: u64,
@@ -196,6 +210,12 @@ impl Viewport {
     /// Makes the scene look for changes. Call it when something else than input changes the picture.
     pub fn changed(&self) {
         self.shared.state.lock().changed = true;
+        self.shared.wake.notify_all();
+    }
+
+    /// Has the scene [work](Scene::work), also without a page
+    pub fn work(&self) {
+        self.shared.state.lock().has_work = true;
         self.shared.wake.notify_all();
     }
 
@@ -303,7 +323,18 @@ enum Drawn {
 impl Drawing {
     fn run(mut self) {
         let mut last: Option<Shown> = None;
-        while let Some(turn) = self.next_turn(last.as_ref()) {
+        let mut works_at = None;
+        while let Some(turn) = self.next_turn(last.as_ref(), works_at) {
+            let turn = match turn {
+                Turn::Frame(frame) => frame,
+                Turn::Work => {
+                    works_at = self.scene.work().map(|pause| Instant::now() + pause);
+                    if self.gpu.lost().is_some() {
+                        return;
+                    }
+                    continue;
+                }
+            };
             self.scene.input(turn.size, &turn.events);
             let change = self.scene.advance();
             let now = Instant::now();
@@ -334,12 +365,15 @@ impl Drawing {
         }
     }
 
-    /// Waits until the page can take a picture, and there may be one to draw
-    fn next_turn(&self, last: Option<&Shown>) -> Option<Turn> {
+    /// Waits until the page can take a picture, and there may be one to draw, or until there is work
+    fn next_turn(&self, last: Option<&Shown>, works_at: Option<Instant>) -> Option<Turn> {
         let mut state = self.shared.state.lock();
         loop {
             if state.closed {
                 return None;
+            }
+            if std::mem::take(&mut state.has_work) || works_at.is_some_and(|at| at <= Instant::now()) {
+                return Some(Turn::Work);
             }
             let State { page, request, resized, changed, quality, .. } = &mut *state;
             let has_room = request.size.iter().all(|&length| length > 0);
@@ -352,24 +386,24 @@ impl Drawing {
                 let is_moving = last.is_some_and(|last| last.is_moving);
                 if is_new || rests || is_moving || *changed || !request.events.is_empty() {
                     *changed = false;
-                    return Some(Turn {
+                    return Some(Turn::Frame(FrameTurn {
                         page: page.clone(),
                         size: request.size,
                         resized: *resized,
                         input: request.input,
                         events: std::mem::take(&mut request.events),
                         quality: *quality,
-                    });
+                    }));
                 }
             }
-            match deadline {
+            match deadline.into_iter().chain(works_at).min() {
                 Some(deadline) => _ = self.shared.wake.wait_until(&mut state, deadline),
                 None => self.shared.wake.wait(&mut state),
             }
         }
     }
 
-    fn draw(&mut self, turn: &Turn, is_final: bool) -> Drawn {
+    fn draw(&mut self, turn: &FrameTurn, is_final: bool) -> Drawn {
         let Some(mut readback) = self.unused.take().or_else(|| self.free.recv().ok()) else { return Drawn::Ended };
         let begun = Instant::now();
         let (format, scale) =

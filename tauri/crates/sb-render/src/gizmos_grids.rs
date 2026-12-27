@@ -5,7 +5,7 @@
 use std::sync::Arc;
 
 use sb_io::{Matrix4x4, Vector3};
-use sb_settings::{GizmosMode, ViewportGridSettings, ViewportSettings};
+use sb_settings::{GizmosMode, RenderFilter, ViewportGridSettings, ViewportSettings};
 use sb_viewport::{Axis, GizmoView, GridPlane, HandleShape};
 
 use crate::basic_shaders::DebugMaterial;
@@ -13,6 +13,9 @@ use crate::debug_primitives::{Primitive, PrimitiveLook, PrimitiveProxy, Shape};
 use crate::gpu_core::OutOfMemory;
 use crate::mesh_proxies::MeshScene;
 use crate::scene_core::{DrawOrder, SceneResources};
+
+/// The kind of the grids, which no other kind is and no menu has
+pub(crate) const GRIDS: RenderFilter = RenderFilter(1 << 27);
 
 /// The handles of a viewport. Dropping them takes them out.
 pub struct GizmoProxies {
@@ -98,8 +101,14 @@ impl GridProxies {
         let plane = Primitive::new(resources, &Shape::grid())?;
         let proxy = |only_hidden| {
             let order = DrawOrder::BeforeTransparent;
-            let look =
-                PrimitiveLook { order, only_hidden, visible: false, can_be_clicked: false, ..Default::default() };
+            let look = PrimitiveLook {
+                order,
+                only_hidden,
+                visible: false,
+                can_be_clicked: false,
+                filter: GRIDS,
+                ..Default::default()
+            };
             PrimitiveProxy::new(scene, &plane, look)
         };
         Ok(Self { grid: proxy(false), hidden: proxy(true), drawn: [None; 2] })

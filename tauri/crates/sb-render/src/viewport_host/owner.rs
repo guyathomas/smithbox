@@ -26,6 +26,7 @@ pub trait ViewportOwner: Send + 'static {
     type Target: Copy + Send;
 
     /// Adds what is drawn around the scene. The shadows, the map of the rain and the light clusters are there already.
+    /// It is asked again for each [picture that is taken](super::ViewportHandle::capture).
     fn add_passes(&mut self, _stage: &Stage, _pipeline: &mut ScenePipeline) {}
 
     /// Moves on what moves by itself, such as an animation that plays, and the camera when something else moves it. Asked
@@ -184,7 +185,7 @@ impl Eye<'_> {
 }
 
 impl<'a> Surroundings<'a> {
-    pub(super) fn input(
+    pub(crate) fn input(
         self,
         view: CameraView,
         focus_distance: f32,

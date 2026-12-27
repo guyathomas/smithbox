@@ -103,6 +103,28 @@ impl ViewportCamera {
         }
     }
 
+    /// Goes to a position, and looks at another from there. C#: `ViewportCapture.LookAt`.
+    pub fn look_at(&mut self, position: Vector3, target: Vector3, settings: &ViewportSettings) {
+        let way = target - position;
+        let distance = way.length();
+        if distance.is_finite() && distance >= 1e-4 {
+            let direction = way / distance;
+            let pitch = -direction.y.clamp(-1.0, 1.0).asin();
+            self.transform.set_euler(Vector3::new(pitch, direction.x.atan2(direction.z), 0.0));
+            self.frame_position(target, distance, settings);
+        }
+    }
+
+    /// Turns around what is in focus until it looks in a direction, in degrees. Without a distance it stays as far away as it is. C#:
+    /// `ViewportCapture.Orbit`.
+    pub fn orbit(&mut self, yaw: f32, pitch: f32, distance: Option<f32>, settings: &ViewportSettings) {
+        let focus = if self.focus_distance > 0.01 { self.focus_distance } else { 10.0 };
+        let center = self.transform.position + Vector3::UNIT_Z.transform(&self.transform.rotation_matrix()) * focus;
+        self.transform.set_euler(Vector3::new(pitch.to_radians(), yaw.to_radians(), 0.0));
+        let distance = distance.filter(|distance| *distance > 0.0).unwrap_or(focus);
+        self.frame_position(center, distance, settings);
+    }
+
     /// Going to orthographic takes the height that the perspective view shows at the focus. Going back moves the camera
     /// to where it shows the same height. C#: `KeepFocusSize`.
     fn keep_focus_size(&mut self, previous: ViewMode, settings: &ViewportSettings) {

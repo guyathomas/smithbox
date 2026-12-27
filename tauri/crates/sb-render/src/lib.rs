@@ -18,6 +18,7 @@ pub mod particles;
 pub mod post_screenspace;
 pub mod post_tonemap;
 pub mod presenter;
+pub mod previews;
 pub mod resources;
 pub mod scene_core;
 pub mod scene_pipeline;
