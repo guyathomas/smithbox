@@ -3,7 +3,8 @@ use sb_contract::{
     Availability, Descriptor, Editor, HistoryId, Project, Result, SaveReport, SaveScope, TaskContext, UnsavedFile,
 };
 use sb_edit::Edit;
-use sb_project::project_model;
+use sb_maps::meta::MapData;
+use sb_project::project_model::{self, ProjectModel};
 use sb_settings::Localization;
 
 use super::loading::MapLoads;
@@ -32,8 +33,15 @@ impl Editor for MapEditor {
 
     /// The maps are loaded when the user opens them.
     fn load(&self, cx: &TaskContext) -> Result<()> {
+        let model = cx.read(|project| Ok(project.parts.get::<ProjectModel>()?.clone()))?;
+        let text = sb_core::app_host::text(cx.shared());
+        let (data, warnings) = MapData::load(model.descriptor.project_type, &model.files, &text);
+        for warning in warnings {
+            tracing::warn!("{}", warning.message);
+        }
         cx.edit(|project| {
             self.unload(project);
+            project.parts.insert(data);
             project.parts.insert(MapSession::default());
             project.parts.insert(MapViews::default());
             project.parts.insert(MapLoads::new(cx.host()));
@@ -64,6 +72,7 @@ impl Editor for MapEditor {
             }
         }
         project.parts.remove::<MapSession>();
+        project.parts.remove::<MapData>();
         project.parts.remove::<PlacementRules>();
         project.parts.remove::<VanillaMaps>();
         project.parts.remove::<HavokFiles>();

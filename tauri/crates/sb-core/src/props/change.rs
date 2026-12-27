@@ -94,6 +94,11 @@ impl FieldChange {
 fn set(ty: &FieldType, current: &Value, texts: &[Option<String>], words: &Localization) -> Result<Value> {
     let wrong = || AppError::invalid(words.format("PROPS_Invalid_Value", &[&""]));
     let ty = ty.required();
+    // An object of another type, such as the shape of a region
+    if let (FieldType::AnyOf(..), [Some(name)]) = (ty, texts) {
+        let is_it = matches!(current, Value::Object(object) if text::short_name(&object.ty.name) == name);
+        return if is_it { Ok(current.clone()) } else { new_of(ty, name).ok_or_else(wrong) };
+    }
     let Some((part_type, count)) = part_type(ty) else {
         return match texts {
             [Some(text)] => text::parse(ty, text, words),
@@ -152,7 +157,12 @@ fn step(ty: &FieldType, current: &Value, part: u32, steps: f64, words: &Localiza
 
 /// A new entry of a list that has several kinds of them.
 fn entry_of(list: &FieldType, name: &str) -> Option<Value> {
-    let FieldType::AnyOf(_, types) = list.element()?.required() else { return None };
+    new_of(list.element()?.required(), name)
+}
+
+/// An object as it is made, of the one of several types that has this name.
+fn new_of(ty: &FieldType, name: &str) -> Option<Value> {
+    let FieldType::AnyOf(_, types) = ty else { return None };
     let ty = types.iter().find(|ty| text::short_name(&ty.name) == name)?;
     Some(ObjectValue::new(ty.clone()).into())
 }

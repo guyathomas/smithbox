@@ -1,4 +1,5 @@
 import { ApiError } from '$lib/api'
+import { defineParts } from '$lib/props'
 import { defineOverlays, definePanels, defineSaveCheck, defineTools, defineViews } from '$lib/shell'
 import { withAnswer } from './files'
 import { checkBeforeSave } from './save-check.svelte'
@@ -15,6 +16,12 @@ defineViews('map', {
 })
 defineSaveCheck('map', checkBeforeSave)
 defineOverlays({ 'map/save-check': { load: () => import('./SaveCheck.svelte') } })
+defineParts({
+  'map/field': () => import('./parts/About.svelte'),
+  'map/type': () => import('./parts/ShapeType.svelte'),
+  'map/light-atlas': () => import('./parts/LightAtlas.svelte'),
+  'map/asset-mask': () => import('./parts/AssetMask.svelte'),
+})
 defineTools({
   'map/history': {
     title: 'MAP_ToolWindow_History',
@@ -37,5 +44,18 @@ export default definePanels({
     size: 0.22,
     closable: false,
     load: () => import('./Contents.svelte'),
+  },
+  'map/data': {
+    title: 'MAP_Window_Map_Data',
+    dock: 'bottom',
+    size: 0.4,
+    load: () => import('./data/Data.svelte'),
+  },
+  'map/properties': {
+    title: 'MAP_Window_Properties',
+    dock: 'right',
+    size: 0.28,
+    closable: false,
+    load: () => import('./Properties.svelte'),
   },
 })

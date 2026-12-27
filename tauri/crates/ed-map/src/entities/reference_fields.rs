@@ -20,7 +20,7 @@ impl Scope {
     }
 
     /// `None` for a field that refers to nothing, or to a model. Models aren't objects, and are saved by name alone.
-    fn of(field: &FieldDesc) -> Option<Self> {
+    pub fn of(field: &FieldDesc) -> Option<Self> {
         let ty = field.attribute("MSBReference")?.arg("ReferenceType")?;
         let mut classes = ty.split('+').skip(1);
         let (list, kind) = match classes.next() {

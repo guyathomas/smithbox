@@ -28,6 +28,7 @@ sb-havok.workspace = true
 sb-nav.workspace = true
 sb-navmesh.workspace = true
 ed-param.workspace = true
+ed-text.workspace = true
 fancy-regex.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true

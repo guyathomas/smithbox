@@ -7,13 +7,13 @@
     title: string
     search: { text: string; exact: boolean }
     cog: () => MenuItem[]
-    exactTip: string
+    exactTip?: string
     onsearch: (text: string, exact: boolean) => void
     /** Enter in the search. */
-    onleave: () => void
+    onleave?: () => void
     children?: Snippet
   }
-  let { title, search, cog, exactTip, onsearch, onleave, children }: Props = $props()
+  let { title, search, cog, exactTip, onsearch, onleave = () => {}, children }: Props = $props()
 </script>
 
 <div class="top">

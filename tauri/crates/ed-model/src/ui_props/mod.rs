@@ -7,7 +7,6 @@
 mod info;
 mod references;
 mod rows;
-mod search;
 
 use std::sync::Arc;
 

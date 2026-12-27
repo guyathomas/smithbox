@@ -95,6 +95,136 @@ needsVanilla: boolean,
 problems: Array<SearchProblem>, };
 
 /**
+ * The two lists of the panel Map Data.
+ */
+export type MapDataCategories = { map: DocId, name: string, categories: Array<MapDataCategory>, 
+/**
+ * Null when no category is chosen, or one with a single type.
+ */
+types: Array<MapDataCategory> | null, };
+
+export type MapDataCategory = { name: string, count: number, };
+
+/**
+ * What the user chose: a category, and a type below it unless it has only one.
+ */
+export type MapDataChoice = { category: string, name: string | null, };
+
+/**
+ * A field that is shown as a column.
+ */
+export type MapDataColumn = { path: string, 
+/**
+ * The last part of the path.
+ */
+title: string, };
+
+/**
+ * A field of the first entry, for the choice of columns.
+ */
+export type MapDataField = { path: string, 
+/**
+ * The name that is known for it, when that is another one.
+ */
+name: string | null, value: string, };
+
+/**
+ * Entity IDs that nothing uses, between some that are used.
+ */
+export type MapDataGap = { from: number, to: number, };
+
+/**
+ * The table of the chosen type.
+ */
+export type MapDataInfo = { map: DocId, 
+/**
+ * The C# name of the type. The setting with the columns has it.
+ */
+typeName: string, 
+/**
+ * Whether its entries can be selected and edited.
+ */
+isObjects: boolean, 
+/**
+ * For `map/object/create`, when a new one can be made.
+ */
+create: MapDataNew | null, columns: Array<MapDataColumn>, 
+/**
+ * Whether the user chose the columns.
+ */
+isCustom: boolean, 
+/**
+ * The name of the first entry. Null without one.
+ */
+sample: string | null, count: number, 
+/**
+ * Whether the game's own map was read, which [`OfEntries::only_changed`] needs.
+ */
+isCompared: boolean, };
+
+export type MapDataNew = { kind: EntityKind, class: string, };
+
+/**
+ * An object to go to.
+ */
+export type MapDataObject = { object: number, text: string, };
+
+export type MapDataOverview = { map: DocId, parts: number, regions: number, events: number, models: number, 
+/**
+ * How many were added and changed since the game's own map. Null until that is read.
+ */
+added: number | null, modified: number | null, errors: number, warnings: number, 
+/**
+ * The first ones, with errors before warnings.
+ */
+problems: Array<MapDataObject>, placement: MapDataPlacement | null, 
+/**
+ * How many entity IDs are used, and the lowest and the highest.
+ */
+ids: number, firstId: number, lastId: number, 
+/**
+ * The widest ones.
+ */
+gaps: Array<MapDataGap>, unusedModels: number, 
+/**
+ * The first of those that no part places.
+ */
+unused: Array<MapDataObject>, 
+/**
+ * The models with the most parts, with their number.
+ */
+mostUsed: Array<MapDataObject>, };
+
+/**
+ * Where an object is listed.
+ */
+export type MapDataPlace = { map: DocId, object: number, choice: MapDataChoice, };
+
+/**
+ * Which sessions of Nightreign have the parts of a map.
+ */
+export type MapDataPlacement = { parts: number, 
+/**
+ * Those that are there in every variation.
+ */
+always: number, variations: Array<MapDataVariation>, random: Array<MapDataRandomRow>, };
+
+export type MapDataRandomRow = { row: number, parts: number, 
+/**
+ * How many of a hundred sessions have the parts. Null when the param has no such row.
+ */
+slots: number | null, };
+
+/**
+ * A variation of a map in Nightreign.
+ */
+export type MapDataVariation = { variation: number, parts: number, 
+/**
+ * How many of the lot results pick it. Null for a map that they don't place.
+ */
+lots: number | null, };
+
+/**
  * The objects under a category, type or file, as far as the search found them.
  */
 export type MapGroup = { objects: Array<number>, 
@@ -151,6 +281,18 @@ hasLights: boolean,
 hasOrder: boolean, };
 
 export type OfMapContents = { view: number, text: string, exact: boolean, flat: boolean, };
+
+export type OfMapDataCategories = { view: number, category: string | null, 
+/**
+ * The search over the categories, and that over the types of the chosen one.
+ */
+text: string, exact: boolean, typeText: string, typeExact: boolean, };
+
+export type OfMapDataFields = { text: string, exact: boolean, view: number, category: string, name: string | null, };
+
+export type OfMapDataType = { view: number, category: string, name: string | null, };
+
+export type OfMapDataValue = { object: number, path: string, };
 
 export type OfMapGroup = { row: number, view: number, text: string, exact: boolean, flat: boolean, };
 
@@ -216,6 +358,11 @@ id: string | null, name: string, needsAll: boolean, patterns: Array<string>, };
 export type SearchProblem = { "Incomplete": string } | { "NoProperty": string } | { "NotANumber": { value: string, comparator: string, } };
 
 /**
+ * Sets a field from the text of a cell: on all selected entries of the type if the cell is of one of them.
+ */
+export type SetMapData = { object: number, path: string, text: string, view: number, category: string, name: string | null, };
+
+/**
  * Shows or hides objects in the viewports. The files don't have this.
  */
 export type SetMapObjectsVisible = { view: number, 
@@ -257,6 +404,13 @@ export const kinds = {
   'map/selection': 'query',
   'map/light-files': 'query',
   'map/history/maps': 'query',
+  'map/data/categories': 'query',
+  'map/data/place': 'query',
+  'map/data/info': 'query',
+  'map/data/fields': 'query',
+  'map/data/value': 'query',
+  'map/data/set': 'edit',
+  'map/data/overview': 'query',
 } as const
 
 declare module '$lib/api' {
@@ -278,5 +432,12 @@ declare module '$lib/api' {
     'map/selection': { args: OfMapView; result: MapSelection }
     'map/light-files': { args: LightFilesOf; result: Array<LightFile> }
     'map/history/maps': { args: OfMapView; result: Array<StepMaps> }
+    'map/data/categories': { args: OfMapDataCategories; result: MapDataCategories | null }
+    'map/data/place': { args: number; result: MapDataPlace | null }
+    'map/data/info': { args: OfMapDataType; result: MapDataInfo | null }
+    'map/data/fields': { args: OfMapDataFields; result: Array<MapDataField> }
+    'map/data/value': { args: OfMapDataValue; result: string | null }
+    'map/data/set': { args: SetMapData; result: string | null }
+    'map/data/overview': { args: number; result: MapDataOverview | null }
   }
 }

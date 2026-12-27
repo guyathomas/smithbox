@@ -27,6 +27,20 @@ export const settingKeys = [
   'MapEditor_Allow_Automatic_Save',
   'MapEditor_SaveCheck_Enabled',
   'MapEditor_SaveCheck_Stop_On_Warnings',
+  'MapEditor_Properties_Enable_Commmunity_Names',
+  'MapEditor_Properties_Display_Unknown_Properties',
+  'MapEditor_Properties_Enable_Referenced_Rename',
+  'MapEditor_Properties_Display_Additional_Information_at_Top',
+  'MapEditor_Properties_Display_Behavior_Information',
+  'MapEditor_Properties_Display_Reference_Information',
+  'MapEditor_Field_List_Display_Padding',
+  'MapDataEditor_CategoryView_Display_Empty_Base_Categories',
+  'MapDataEditor_CategoryView_Display_Empty_Sub_Categories',
+  'MapDataEditor_EntryView_Columns',
+  'MapDataEditor_EntryView_Follow_Selection',
+  'SavedPosition',
+  'SavedRotation',
+  'SavedScale',
 ] as const satisfies readonly (keyof Settings)[]
 /** Call it while the component is made. */
 export const useSettings = () => settingsOf(settingKeys)

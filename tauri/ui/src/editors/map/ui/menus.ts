@@ -1,7 +1,7 @@
 /** The menus of the two lists, and what is in the File and Edit menus. */
 import { t, type MenuAction, type MenuItem } from '$lib/kit'
 import { keyText } from '$lib/shell'
-import type { MapOrderDirection } from '../../../bindings/ed-map/actions'
+import type { MapOrderDirection, Saved } from '../../../bindings/ed-map/actions'
 import type { ChosenMaps, MapListFilter, MapListInfo, SpecialMaps } from '../../../bindings/ed-map/page'
 import type { KeybindId } from '../../../bindings/sb-settings/settings'
 import type { Actions } from './actions'
@@ -26,7 +26,14 @@ export const item = (key: string, onselect: () => unknown, { shortcut, label, ..
 
 const onOff = (
   { values, set }: MapSettings,
-  key: Exclude<keyof MapSettings['values'], 'MapEditor_MapObjectName_DisplayType'>,
+  key: Exclude<
+    keyof MapSettings['values'],
+    | 'MapEditor_MapObjectName_DisplayType'
+    | 'MapDataEditor_EntryView_Columns'
+    | 'SavedPosition'
+    | 'SavedRotation'
+    | 'SavedScale'
+  >,
   text: string,
   tip = `${text}_TT`,
 ): MenuAction => ({
@@ -322,6 +329,68 @@ export function contentsCog(
     ...(has.lightAtlases
       ? [{ label: t('MAP_Options_LightAtlas_Header'), items: [atlas('Adjust'), atlas('Add'), atlas('Delete')] }]
       : []),
+  ]
+}
+
+// ---- The properties ----
+
+export function propertiesCog(
+  settings: MapSettings,
+  hasObject: boolean,
+  { jump, show }: { jump: () => void; show: (visible: boolean) => void },
+): MenuItem[] {
+  const hasOther = settings.values.MapEditor_Properties_Enable_Commmunity_Names
+  const name = (text: string, isOther: boolean): MenuItem => ({
+    label: t(`MAP_Properties_GearMenu_Name_Display_${text}`),
+    tip: t(`MAP_Properties_Toggle_Community_Names_${text}`),
+    checked: hasOther === isOther,
+    onselect: () => settings.set({ MapEditor_Properties_Enable_Commmunity_Names: isOther }),
+  })
+  const act = (text: string, onselect: () => void) =>
+    item(`MAP_Properties_GearMenu_${text}`, onselect, {
+      tip: t(`MAP_Properties_GearMenu_${text}_TT`),
+      disabled: !hasObject,
+    })
+  const fields = 'MAP_Properties_GearMenu_Display'
+  return [
+    act('Go_to_in_List', jump),
+    act('Show', () => show(true)),
+    act('Hide', () => show(false)),
+    '-',
+    { label: t('MAP_Properties_GearMenu_Name_Display'), items: [name('Internal', false), name('Community', true)] },
+    {
+      label: t('MAP_Properties_GearMenu_Properties_List'),
+      items: [
+        onOff(settings, 'MapEditor_Properties_Display_Unknown_Properties', `${fields}_Unknown_Properties`),
+        onOff(settings, 'MapEditor_Field_List_Display_Padding', `${fields}_Padding_Properties`),
+      ],
+    },
+  ]
+}
+
+/** What a row says about its field. */
+export interface FieldAbout {
+  name: string
+  type: string
+  saved: Saved | null
+  about: string | null
+}
+
+export function fieldMenu(
+  { name, type, saved }: FieldAbout,
+  act: { copy: (text: string) => void; keep: (saved: Saved) => void; paste: (saved: Saved) => void },
+): MenuItem[] {
+  const words = saved && [t(`MAP_Properties_${saved}`)]
+  return [
+    ...(saved && words
+      ? [
+          item('', () => act.keep(saved), { label: t('MAP_Properties_Copy', ...words) }),
+          item('', () => act.paste(saved), { label: t('MAP_Properties_Paste', ...words) }),
+          '-' as const,
+        ]
+      : []),
+    item('MAP_Properties_Copy_Name', () => act.copy(name)),
+    item('MAP_Properties_Copy_Type', () => act.copy(type)),
   ]
 }
 
