@@ -15,6 +15,7 @@ use super::{
     edit_settings, CameraOrder, DrawnFrame, Eye, GridTools, InputReader, SharedClock, Stage, Step, ToolFrame,
     ViewportOwner, Walk,
 };
+use crate::fog::{DistanceFog, VolumetricFog};
 use crate::gizmos_grids::{GizmoProxies, GridProxies};
 use crate::lighting::LightClusters;
 use crate::mesh_proxies::MeshOptions;
@@ -92,6 +93,9 @@ impl<O: ViewportOwner> ViewportHost<O> {
         pipeline.add_pass(Box::new(SunShadows::new(resources, layout, &lighting)?));
         pipeline.add_pass(Box::new(RainMap::new(resources, layout, &lighting)?));
         pipeline.add_pass(Box::new(LightClusters::new(resources)?));
+        // The older games have the first, and the newer ones the other
+        pipeline.add_pass(Box::new(DistanceFog::new(resources, layout)?));
+        pipeline.add_pass(Box::new(VolumetricFog::new(resources, layout, &lighting)?));
         owner.add_passes(stage, &mut pipeline);
         let exposure = post_tonemap::add_effects(resources, &mut pipeline)?;
         let handle = stage.viewport.clone();

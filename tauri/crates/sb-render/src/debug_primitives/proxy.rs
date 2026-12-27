@@ -1,6 +1,7 @@
 use std::sync::{Arc, Weak};
 
 use parking_lot::{Mutex, MutexGuard};
+use sb_io::Matrix4x4;
 use sb_viewport::BoundingBox;
 use wgpu::{BindGroupLayout, CompareFunction, DepthStencilState, PrimitiveState};
 
@@ -15,24 +16,46 @@ use crate::scene_core::{
 use crate::scene_pipeline::{depth_state, overlay_targets, picking_targets, scene_targets, LINEAR_OUTPUT};
 
 /// A marker in a scene. Dropping it takes it out.
-pub struct PrimitiveProxy {
-    shared: Arc<Shared>,
+pub struct PrimitiveProxy<L: ProxyLook = PrimitiveLook> {
+    shared: Arc<Shared<L>>,
 }
 
-struct Shared {
+/// How something is drawn that has the shape of a [`Primitive`]
+pub trait ProxyLook: Clone + Send + 'static {
+    /// What of it needs other pipelines
+    type Pipelines: Copy + PartialEq + Send;
+    /// Of its record in the materials
+    const MATERIAL_SIZE: u64;
+
+    fn place(&self) -> Matrix4x4;
+    /// The record that its shader finds by the number of the material
+    fn material(&self) -> Vec<u8>;
+    /// Gives it the rest of the look, such as whether it is visible
+    fn dress(&self, renderable: Renderable) -> Renderable;
+    fn pipelines(&self, primitive: &Primitive) -> Self::Pipelines;
+    /// What it is drawn with, and what finds it by a click
+    fn describe(
+        primitive: &Primitive,
+        look: Self::Pipelines,
+        set: RenderSet,
+        layouts: &[BindGroupLayout],
+    ) -> (RenderPipelineDesc, Option<RenderPipelineDesc>);
+}
+
+struct Shared<L: ProxyLook> {
     scene: Arc<MeshScene>,
     primitive: Arc<Primitive>,
     /// For the callbacks that wait for something
     own: Weak<Self>,
-    state: Mutex<State>,
+    state: Mutex<State<L>>,
 }
 
-struct State {
-    look: PrimitiveLook,
+struct State<L: ProxyLook> {
+    look: L,
     is_gone: bool,
     pending: Pending,
     placed: Option<Placed>,
-    pipelines: Option<(PipelineLook, MeshPipelines)>,
+    pipelines: Option<(L::Pipelines, MeshPipelines)>,
     /// The upload of the geometry will call
     waits_for_geometry: bool,
 }
@@ -44,16 +67,15 @@ struct Placed {
     id: RenderableId,
 }
 
-/// What of a look needs other pipelines
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct PipelineLook {
+pub struct PipelineLook {
     writes_depth: bool,
     only_hidden: bool,
     can_be_clicked: bool,
 }
 
-impl PrimitiveProxy {
-    pub fn new(scene: &Arc<MeshScene>, primitive: &Arc<Primitive>, look: PrimitiveLook) -> Self {
+impl<L: ProxyLook> PrimitiveProxy<L> {
+    pub fn new(scene: &Arc<MeshScene>, primitive: &Arc<Primitive>, look: L) -> Self {
         let state = State {
             look,
             is_gone: false,
@@ -72,12 +94,12 @@ impl PrimitiveProxy {
         Self { shared }
     }
 
-    pub fn look(&self) -> PrimitiveLook {
+    pub fn look(&self) -> L {
         self.shared.state.lock().look.clone()
     }
 
     /// Changes how it looks or where it is, from any thread. `change` can't use the proxy.
-    pub fn change(&self, change: impl FnOnce(&mut PrimitiveLook)) {
+    pub fn change(&self, change: impl FnOnce(&mut L)) {
         change(&mut self.shared.state.lock().look);
         self.shared.request_refresh();
     }
@@ -88,9 +110,16 @@ impl PrimitiveProxy {
     }
 
     pub fn bounds(&self) -> BoundingBox {
-        world_bounds(&self.shared.primitive, &self.shared.state.lock().look)
+        self.shared.primitive.bounds.transform(&self.shared.state.lock().look.place())
     }
 
+    /// Draws it anew after something has changed that its look only refers to
+    pub(crate) fn refresher(&self) -> impl Fn() + Send + 'static {
+        self.shared.when_ready()
+    }
+}
+
+impl PrimitiveProxy {
     /// Before [`PrimitiveLook::world`]
     pub fn local_bounds(&self) -> BoundingBox {
         self.shared.primitive.bounds.transform(&self.shared.state.lock().look.shape)
@@ -102,7 +131,7 @@ impl PrimitiveProxy {
     }
 }
 
-impl Drop for PrimitiveProxy {
+impl<L: ProxyLook> Drop for PrimitiveProxy<L> {
     fn drop(&mut self) {
         let mut state = self.shared.state.lock();
         state.is_gone = true;
@@ -110,7 +139,7 @@ impl Drop for PrimitiveProxy {
     }
 }
 
-impl Shared {
+impl<L: ProxyLook> Shared<L> {
     /// What is there already is changed before the next frame. What isn't yet waits its turn, as when a map is loaded.
     fn request_refresh(&self) {
         let state = self.state.lock();
@@ -118,7 +147,7 @@ impl Shared {
         self.request(state, is_there);
     }
 
-    fn request(&self, mut state: MutexGuard<State>, is_urgent: bool) {
+    fn request(&self, mut state: MutexGuard<State<L>>, is_urgent: bool) {
         let Some(shared) = self.own.upgrade().filter(|_| state.pending.ask(is_urgent)) else { return };
         drop(state);
         // If the scene is gone, so is what was in it
@@ -130,7 +159,7 @@ impl Shared {
     }
 
     /// For something that is being waited for: asks again when it is there
-    fn when_ready(&self) -> impl FnOnce() + Send + 'static {
+    fn when_ready(&self) -> impl Fn() + Send + 'static {
         let own = self.own.clone();
         move || {
             if let Some(shared) = own.upgrade() {
@@ -166,7 +195,7 @@ impl Shared {
             }
         }
         let look = &state.look;
-        let pipeline_look = PipelineLook::of(primitive, look);
+        let pipeline_look = look.pipelines(primitive);
         // Until the new pipelines are made it looks as it did, or isn't there yet
         if state.pipelines.as_ref().is_none_or(|(look, _)| *look != pipeline_look) {
             if let Some(ready) = self.pipelines(pipeline_look) {
@@ -180,14 +209,8 @@ impl Shared {
             let indices = 0..primitive.index_count;
             let stride = Primitive::vertices().stride;
             let mesh = MeshDraw::new(&primitive.geometry, stride, primitive.index_format, indices, instances)?;
-            Some(Renderable {
-                order: look.order,
-                filter: look.filter,
-                groups: look.groups.clone(),
-                visible: look.visible,
-                selects: look.selects,
-                ..Renderable::new(world_bounds(primitive, look), mesh, pipelines.clone())
-            })
+            let bounds = primitive.bounds.transform(&look.place());
+            Some(look.dress(Renderable::new(bounds, mesh, pipelines.clone())))
         };
         if let Some(placed) = &state.placed {
             if let Some(new) = new(&placed.instance) {
@@ -196,9 +219,8 @@ impl Shared {
         } else {
             let resources = &self.scene.resources;
             let instance = resources.instances.allocate(InstanceData::SIZE, InstanceData::SIZE);
-            let slots = instance.and_then(|instance| {
-                Ok((instance, resources.materials.allocate(DebugMaterial::SIZE, DebugMaterial::SIZE)?))
-            });
+            let slots = instance
+                .and_then(|instance| Ok((instance, resources.materials.allocate(L::MATERIAL_SIZE, L::MATERIAL_SIZE)?)));
             match slots {
                 Ok((instance, material)) => {
                     let Some(new) = new(&instance) else { return };
@@ -214,8 +236,8 @@ impl Shared {
     }
 
     /// `None` while some are being made, and for ever if the main one can't be
-    fn pipelines(&self, look: PipelineLook) -> Option<MeshPipelines> {
-        let (main, picking) = describe(&self.primitive, look, self.scene.set, &self.scene.layouts);
+    fn pipelines(&self, look: L::Pipelines) -> Option<MeshPipelines> {
+        let (main, picking) = L::describe(&self.primitive, look, self.scene.set, &self.scene.layouts);
         let request = |desc| self.scene.resources.pipelines.request(desc, self.when_ready());
         // Both are asked for at once, so that they are made side by side
         let (main, picking) = (request(&main), picking.as_ref().map(request));
@@ -232,32 +254,58 @@ impl Shared {
 }
 
 impl Placed {
-    fn write(&self, look: &PrimitiveLook) {
+    fn write<L: ProxyLook>(&self, look: &L) {
         let instance = InstanceData {
-            material: self.material.index(DebugMaterial::SIZE),
+            material: self.material.index(L::MATERIAL_SIZE),
             entity: self.id.entity(),
-            ..InstanceData::new(look.shape * look.world)
+            ..InstanceData::new(look.place())
         };
         self.instance.write(&instance.to_bytes());
-        self.material.write(&DebugMaterial { color: look.color(), ..look.material }.to_bytes());
+        self.material.write(&look.material());
     }
 }
 
-impl PipelineLook {
-    fn of(primitive: &Primitive, look: &PrimitiveLook) -> Self {
-        Self {
-            writes_depth: !look.only_hidden && matches!(look.order, DrawOrder::Opaque | DrawOrder::OnTop),
-            only_hidden: look.only_hidden,
-            can_be_clicked: look.can_be_clicked && primitive.kind != ShapeKind::Grid,
+impl ProxyLook for PrimitiveLook {
+    type Pipelines = PipelineLook;
+    const MATERIAL_SIZE: u64 = DebugMaterial::SIZE;
+
+    fn place(&self) -> Matrix4x4 {
+        self.shape * self.world
+    }
+
+    fn material(&self) -> Vec<u8> {
+        DebugMaterial { color: self.color(), ..self.material }.to_bytes().to_vec()
+    }
+
+    fn dress(&self, renderable: Renderable) -> Renderable {
+        Renderable {
+            order: self.order,
+            filter: self.filter,
+            groups: self.groups.clone(),
+            visible: self.visible,
+            selects: self.selects,
+            ..renderable
         }
     }
+
+    fn pipelines(&self, primitive: &Primitive) -> PipelineLook {
+        PipelineLook {
+            writes_depth: !self.only_hidden && matches!(self.order, DrawOrder::Opaque | DrawOrder::OnTop),
+            only_hidden: self.only_hidden,
+            can_be_clicked: self.can_be_clicked && primitive.kind != ShapeKind::Grid,
+        }
+    }
+
+    fn describe(
+        primitive: &Primitive,
+        look: PipelineLook,
+        set: RenderSet,
+        layouts: &[BindGroupLayout],
+    ) -> (RenderPipelineDesc, Option<RenderPipelineDesc>) {
+        describe(primitive, look, set, layouts)
+    }
 }
 
-fn world_bounds(primitive: &Primitive, look: &PrimitiveLook) -> BoundingBox {
-    primitive.bounds.transform(&(look.shape * look.world))
-}
-
-/// What it is drawn with, and what finds it by a click
 fn describe(
     primitive: &Primitive,
     look: PipelineLook,
@@ -312,7 +360,7 @@ mod tests {
             let state = state.lock();
             let placed = state.placed.as_ref().unwrap();
             let (main, picking) =
-                describe(primitive, PipelineLook::of(primitive, &state.look), scene.set, &scene.layouts);
+                PrimitiveLook::describe(primitive, state.look.pipelines(primitive), scene.set, &scene.layouts);
             scene.resources.update();
             let read = |pool: &crate::gpu_core::BufferPool, slot: &BufferSlot| {
                 let range = slot.offset()..slot.offset() + slot.size();

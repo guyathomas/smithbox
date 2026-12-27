@@ -15,13 +15,19 @@ use sb_render::gpu_core::*;
 use sb_render::scene_core::{self, *};
 use sb_render::scene_pipeline::{self, *};
 use sb_render::textures::{self, TableSizes, TextureKind, TextureSlot};
-use sb_render::{flver_shaders, lighting};
+use sb_render::{flver_shaders, fog, lighting};
 use serde_json::Value;
 use wgpu::util::DeviceExt;
 use wgpu::{BufferUsages, Extent3d, TextureFormat, TextureUsages, TextureView};
 
-const FILES: &[ShaderFiles] =
-    &[scene_pipeline::SHADERS, basic_shaders::SHADERS, lighting::SHADERS, flver_shaders::SHADERS, DEPTH_FILES];
+const FILES: &[ShaderFiles] = &[
+    scene_pipeline::SHADERS,
+    basic_shaders::SHADERS,
+    lighting::SHADERS,
+    fog::SHADERS,
+    flver_shaders::SHADERS,
+    DEPTH_FILES,
+];
 /// Puts a colour into a depth texture, which nothing can be copied to
 const DEPTH_FILES: ShaderFiles = &[(
     "TestDepth.wgsl",
@@ -418,6 +424,9 @@ fn halves(bytes: &[u8]) -> Vec<f32> {
 /// software card reads them, change their pictures as much as they are away from the C#
 const SENSITIVE: [usize; 8] = [53, 67, 136, 140, 158, 166, 216, 243];
 
+/// The C# has ever more fog below the height where that starts, and the port only up to twice as much. This one shows a little of that.
+const THICK_FOG: usize = 157;
+
 /// Half floats have 11 bits, and light can be above 1
 fn is_near(a: f32, b: f32, tolerance: f32) -> bool {
     a == b || (a.is_nan() && b.is_nan()) || (a - b).abs() <= tolerance * b.abs().max(1.0)
@@ -436,8 +445,11 @@ fn averages(picture: &[f32]) -> [f32; 4] {
 fn they_look_as_in_the_c_sharp() {
     const NAMES: [&str; TARGETS] = ["color", "surface", "indirect", "reflection", "glow"];
     let check = |stage: &Stage, case: &Case| {
-        let (tolerance, most) =
-            if SENSITIVE.contains(&case.number) { (0.05, PIXELS / 12) } else { (0.01, PIXELS / 100) };
+        let (tolerance, most) = match case.number {
+            number if SENSITIVE.contains(&number) => (0.05, PIXELS / 12),
+            THICK_FOG => (0.03, PIXELS / 100),
+            _ => (0.01, PIXELS / 100),
+        };
         let mut wrong = Vec::new();
         let actual = stage.draw(case, Pass::Scene);
         let is_multiplied =

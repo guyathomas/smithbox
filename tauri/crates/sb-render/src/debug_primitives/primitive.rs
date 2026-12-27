@@ -39,7 +39,7 @@ impl Primitive {
         }))
     }
 
-    pub(super) fn vertices() -> VertexLayout {
+    pub(crate) fn vertices() -> VertexLayout {
         let attributes = vertex_attr_array![0 => Float32x3].to_vec();
         VertexLayout { stride: STRIDE, step: VertexStepMode::Vertex, attributes }
     }
@@ -48,7 +48,7 @@ impl Primitive {
         ShaderKey::new(if self.kind == ShapeKind::Grid { "ViewportGrid" } else { "DebugWire" })
     }
 
-    pub(super) fn topology(&self) -> PrimitiveTopology {
+    pub(crate) fn topology(&self) -> PrimitiveTopology {
         match self.kind {
             ShapeKind::Lines => PrimitiveTopology::LineList,
             ShapeKind::Triangles | ShapeKind::Grid => PrimitiveTopology::TriangleList,

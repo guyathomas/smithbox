@@ -155,7 +155,17 @@ impl SceneTarget {
     }
 
     /// Begins a pass that draws into all of it. With a `background` it is emptied before.
-    pub(super) fn begin<'e>(
+    /// To draw over all of the scene, without what is in front of it
+    pub(crate) fn begin_without_depth<'e>(&self, encoder: &'e mut wgpu::CommandEncoder, label: &str) -> RenderPass<'e> {
+        let attachments = [0, 1, 2, 3, 4].map(|number| Some(attachment(&self.colors[number], None)));
+        encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+            label: Some(label),
+            color_attachments: &attachments,
+            ..Default::default()
+        })
+    }
+
+    pub(crate) fn begin<'e>(
         &self,
         encoder: &'e mut wgpu::CommandEncoder,
         label: &str,
