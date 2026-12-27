@@ -16,6 +16,7 @@ sb-project.workspace = true
 sb-render.workspace = true
 sb-settings.workspace = true
 ed-map.workspace = true
+ed-maptools.workspace = true
 ed-emevd.workspace = true
 ed-esd.workspace = true
 ed-files.workspace = true

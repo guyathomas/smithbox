@@ -9,7 +9,7 @@ C#: `ModelPropertyView.cs`, `ModelPropertyDecorators.cs`, `ModelReferencePicker.
 - `rows.rs`: names, help, types, flags. The rows come from `sb_core::props::rows_of`, whose options `each` and `hidden` are new.
 - `references.rs`: bones and materials that are picked by name, and links to params and objects of the model. The name of a list of choices has a
   number that changes with the names in it, because the page keeps the lists by name.
-- `search.rs`: field names, or values after `val:`.
+- `sb-core/src/props/search.rs`, shared with the Map Editor: field names, or values after `val:`.
 - `info.rs`: `model/properties/info`, all that the panel shows beside the fields, and `model/edge/place`.
 - `ed-material`: `material/preview` tells what is in the MTD or MATBIN for a path, and `material/textures/export` writes a texture of it.
 

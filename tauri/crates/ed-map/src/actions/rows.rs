@@ -82,7 +82,7 @@ pub(super) fn free_id(used: &mut HashSet<i32>, id: i32) -> i32 {
 
 /// A copy of the rows of an object, with the columns of both as fields of one object.
 #[derive(Debug, Clone)]
-pub(super) struct LooseRows {
+pub(crate) struct LooseRows {
     kind: EntityKind,
     pub fields: ObjectValue,
     rows: Vec<(MapParam, DetachedRow)>,
@@ -251,7 +251,7 @@ impl LooseRows {
 
 /// A row that isn't in its param yet.
 #[derive(Debug, Clone)]
-pub(super) struct NewRow {
+pub(crate) struct NewRow {
     pub doc: DocId,
     pub id: u32,
     pub row: DetachedRow,

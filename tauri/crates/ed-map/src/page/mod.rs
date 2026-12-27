@@ -1,13 +1,15 @@
 //! The lists of the Map Editor's page: the maps, and what is in the one that a view shows. Packages `map-shell-ui`,
-//! `map-list-ui` and `map-content-ui` (tauri/docs/packages/map-page.md).
+//! `map-list-ui` and `map-content-ui` (tauri/docs/packages/map-page.md), and `map-data-ui` (map-data-ui.md beside it).
 //!
 //! - [`maps`]: the list of maps, what is selected in it, and the tiles beside one.
 //! - [`stored`]: the pinned maps and the filters for the list, which are files of the project.
 //! - [`contents`]: the tree of a map, with what is open and hidden in it.
+//! - [`data`]: the entries of a map as a table, by category.
 //! - [`asks`]: smaller questions, such as what is selected and which maps an edit changed.
 
 mod asks;
 mod contents;
+mod data;
 mod maps;
 mod stored;
 
@@ -24,6 +26,7 @@ use serde_json::Value as Json;
 
 pub use asks::*;
 pub use contents::*;
+pub use data::*;
 pub use maps::*;
 pub use stored::*;
 
@@ -38,6 +41,8 @@ pub struct Page {
     folds: HashMap<u32, bool>,
     /// The same for what a search found, which is open until the user closes it. Forgotten with another search.
     found_folds: (Search, HashMap<u32, bool>),
+    /// What is searched for among the properties.
+    pub(crate) properties: Search,
 }
 
 /// What the lists need besides the maps. It is there as long as the Map Editor is.
@@ -50,6 +55,10 @@ pub(crate) struct Lists {
     found: Mutex<HashMap<u32, Found>>,
     /// Objects that the viewports don't show.
     hidden: HashSet<u32>,
+    /// Entries that are no objects: the map, the list, and the place in it.
+    listed: RowIds<(u32, &'static str, usize)>,
+    /// What the check before a save says about the maps whose data is shown.
+    checked: Mutex<HashMap<u32, data::Checked>>,
 }
 
 impl Part for Lists {}
@@ -78,6 +87,7 @@ pub fn register(r: &mut Registry) {
     stored::register(r);
     contents::register(r);
     asks::register(r);
+    data::register(r);
 }
 
 /// The search of a list, which is among its arguments.
@@ -98,7 +108,12 @@ fn flag(is_it: bool) -> String {
 }
 
 /// Tells every view that its lists are other ones now.
-fn emit_to_all(project: &Project) {
+/// Tells that the page of a view looks different, for the tools of other crates.
+pub fn tell(project: &Project, view: u32) {
+    emit(project, view, ViewChange::Filter);
+}
+
+pub(crate) fn emit_to_all(project: &Project) {
     let views = project.parts.get::<MapViews>().map(|views| views.open_views().map(|(view, _)| view).collect());
     for view in views.unwrap_or_else(|_| Vec::new()) {
         emit(project, view, ViewChange::Filter);

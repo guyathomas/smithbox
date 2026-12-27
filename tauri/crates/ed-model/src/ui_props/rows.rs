@@ -3,7 +3,7 @@ use std::collections::HashSet;
 
 use sb_contract::props::{Choice, Options};
 use sb_contract::{Decoration, Project, PropertyRow, Result, Target, Widget};
-use sb_core::props::{rows_of, short_name, FieldOfRow, RowOptions};
+use sb_core::props::{rows_of, short_name, FieldOfRow, RowOptions, RowSearch};
 use sb_core::reference_helpers::convert_to_i64;
 use sb_fields::{FieldDesc, FieldType, Object};
 use sb_settings::settings::ModelEditorSettings;
@@ -11,7 +11,6 @@ use sb_settings::{Localization, Settings};
 use serde_json::json;
 
 use super::references::References;
-use super::search::Search;
 use crate::model_core::{ModelDoc, ModelMeta, ModelViews, ObjectKind};
 
 /// What the rows get beside their values.
@@ -21,7 +20,7 @@ struct Decorator<'a> {
     /// The folder of the names: that of the file the object is of.
     kind: &'static str,
     references: References<'a>,
-    search: Option<Search>,
+    search: Option<RowSearch>,
     /// The paths of the rows that the search finds.
     found: RefCell<HashSet<String>>,
 }
@@ -45,7 +44,7 @@ pub(super) fn rows(
         meta: project.parts.get::<ModelMeta>()?,
         kind: doc.place(first).map_or("FLVER", |place| meta_kind(place.0)),
         references: References { project, words: &words, doc, object: first },
-        search: view.and_then(|view| Search::new(&view.page.properties)),
+        search: view.and_then(|view| RowSearch::new(&view.page.properties.text, view.page.properties.exact)),
         found: RefCell::default(),
     };
     let is_searched = decorator.search.is_some();
@@ -61,7 +60,7 @@ pub(super) fn rows(
         },
     );
     Ok(match is_searched {
-        true => Search::filter(rows, &decorator.found.borrow(), open),
+        true => RowSearch::filter(rows, &decorator.found.borrow(), open),
         false => rows,
     })
 }

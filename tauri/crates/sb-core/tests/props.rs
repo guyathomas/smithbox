@@ -352,6 +352,44 @@ fn groups_that_start_open_and_long_lists() {
     assert_eq!((part.label.as_str(), part.children), ("200 - 249", 50));
 }
 
+#[derive(Debug, Clone, Default)]
+struct Lights {
+    probes: Vec<i32>,
+    others: Vec<i32>,
+}
+
+fields! {
+    Lights as "Test.Lights" { probes "Probes" [MsbCollapsedList], others "Others" }
+}
+
+#[test]
+fn a_list_can_be_closed_from_the_start() {
+    let object = Lights { probes: vec![1], others: vec![2] };
+    let words = Localization::default();
+    let paths = |open: &[String]| {
+        let rows = rows_of(&object, &RowOptions { starts_open: true, ..RowOptions::new(&words, open) });
+        rows.into_iter().map(|row| row.path).collect::<Vec<_>>()
+    };
+    assert_eq!(paths(&[]), ["Probes", "Others", "Others[0]"]);
+    assert_eq!(paths(&["Probes".to_owned()]), ["Probes", "Probes[0]", "Others", "Others[0]"]);
+}
+
+#[test]
+fn an_object_is_replaced_by_one_of_another_type() {
+    let world = World::new();
+    let first = world.object(0).shape;
+    let other = if matches!(first, Shape::Point {}) { "Box" } else { "Point" };
+    let own = if other == "Box" { "Point" } else { "Box" };
+    // It is of that type already
+    world.set(&[0], "Shape", &[own]).unwrap();
+    assert_eq!(world.undo_steps(), 0);
+    world.set(&[0], "Shape", &[other]).unwrap();
+    assert_ne!(world.object(0).shape, first);
+    assert_eq!(world.set(&[0], "Shape", &["Sphere"]).unwrap_err().code, ErrorCode::Invalid);
+    world.call("edit/undo", json!({ "editor": "test", "view": 0 })).unwrap();
+    assert_eq!(world.object(0).shape, first);
+}
+
 #[test]
 fn every_value_reads_its_own_text() {
     let world = World::new();

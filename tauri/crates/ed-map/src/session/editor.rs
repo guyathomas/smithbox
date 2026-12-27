@@ -3,14 +3,15 @@ use sb_contract::{
     Availability, Descriptor, Editor, HistoryId, Project, Result, SaveReport, SaveScope, TaskContext, UnsavedFile,
 };
 use sb_edit::Edit;
-use sb_project::project_model;
+use sb_maps::meta::MapData;
+use sb_project::project_model::{self, ProjectModel};
 use sb_settings::Localization;
 
 use super::loading::MapLoads;
 use super::navigate::navigate;
 use super::selection::select;
 use super::unloading::unload_map;
-use super::{history, saving, MapSession, MapViews, OpenMap, EDITOR};
+use super::{history, saving, MapSession, MapViews, OpenMap, ViewData, EDITOR};
 use crate::break_data::BreakTemplates;
 use crate::check_search::VanillaMaps;
 use crate::generators::LoadedGenerators;
@@ -32,8 +33,15 @@ impl Editor for MapEditor {
 
     /// The maps are loaded when the user opens them.
     fn load(&self, cx: &TaskContext) -> Result<()> {
+        let model = cx.read(|project| Ok(project.parts.get::<ProjectModel>()?.clone()))?;
+        let text = sb_core::app_host::text(cx.shared());
+        let (data, warnings) = MapData::load(model.descriptor.project_type, &model.files, &text);
+        for warning in warnings {
+            tracing::warn!("{}", warning.message);
+        }
         cx.edit(|project| {
             self.unload(project);
+            project.parts.insert(data);
             project.parts.insert(MapSession::default());
             project.parts.insert(MapViews::default());
             project.parts.insert(MapLoads::new(cx.host()));
@@ -64,6 +72,7 @@ impl Editor for MapEditor {
             }
         }
         project.parts.remove::<MapSession>();
+        project.parts.remove::<MapData>();
         project.parts.remove::<PlacementRules>();
         project.parts.remove::<VanillaMaps>();
         project.parts.remove::<HavokFiles>();
@@ -71,6 +80,7 @@ impl Editor for MapEditor {
         project.parts.remove::<BreakTemplates>();
         project.parts.remove::<Lists>();
         project.parts.remove::<Stored>();
+        project.parts.remove::<ViewData>();
     }
 
     fn unsaved(&self, project: &Project) -> Vec<UnsavedFile> {

@@ -1,13 +1,15 @@
 use sb_core::filter::{Candidate, Filter};
 use sb_fields::Value;
 use serde::{Deserialize, Serialize};
+use ts_rs::TS;
 
 use super::number::{parse_number, parse_numbers};
 use super::value::{enum_name, value_text, Numbers};
 use sb_core::matching::{eq_ignore_case, is_same};
 
 /// How the input is compared with a value (`MsbQueryComparison`).
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
+#[ts(rename = "MapComparison")]
 pub enum Comparison {
     #[default]
     Contains,

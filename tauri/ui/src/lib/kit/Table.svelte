@@ -8,11 +8,18 @@
     /** Its share of the width at first. 1 when left out. */
     share?: number
   }
+
+  export interface TableSort {
+    /** Of a column. */
+    id: string
+    descending: boolean
+  }
 </script>
 
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import { drag } from './drag'
+  import Icon from './Icon.svelte'
   import Rows from './Rows.svelte'
   import { tooltip } from './tooltip'
 
@@ -30,6 +37,10 @@
     cell?: Snippet<[number, TableColumn]>
     /** Every row has this height in rem, and only those on screen are made. Left out: as high as they need, all of them. */
     rowHeight?: number
+    /** How the rows are sorted. */
+    sort?: TableSort
+    /** With this, a click on a title sorts by that column, and another one the other way round. */
+    onsort?: (sort: TableSort) => void
     children?: Snippet
   }
 
@@ -43,6 +54,8 @@
     key = (index) => index,
     cell,
     rowHeight,
+    sort,
+    onsort,
     children,
   }: Props = $props()
 
@@ -110,7 +123,22 @@
   {#if !bare}
     <div class="kit-table-row head" role="row">
       {#each columns as column (column.id)}
-        <div role="columnheader" class="kit-cut" {@attach tooltip(column.tip)}>{column.label}</div>
+        {#if onsort}
+          {const sorted = $derived(sort?.id === column.id ? sort : undefined)}
+          <div role="columnheader" aria-sort={sorted ? (sorted.descending ? 'descending' : 'ascending') : 'none'}>
+            <button
+              type="button"
+              class="title kit-cut"
+              onclick={() => onsort({ id: column.id, descending: !!sorted && !sorted.descending })}
+              {@attach tooltip(column.tip)}
+            >
+              {column.label}
+              {#if sorted}<Icon name={sorted.descending ? 'CaretDown' : 'CaretUp'} />{/if}
+            </button>
+          </div>
+        {:else}
+          <div role="columnheader" class="kit-cut" {@attach tooltip(column.tip)}>{column.label}</div>
+        {/if}
       {/each}
     </div>
   {/if}
@@ -141,6 +169,18 @@
 </div>
 
 <style>
+  .title {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
   .table {
     /* The scroll bar is always there, so that titles and cells are in line */
     --kit-table-bar: 0.8rem;

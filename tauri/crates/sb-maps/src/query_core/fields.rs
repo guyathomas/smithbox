@@ -84,7 +84,7 @@ impl QueryField {
 
 /// Every field of an entry that has a value, in the order of the Properties window (`MsbQueryMatcher.GetFields`): those
 /// of nested classes, and the items of arrays and lists. The entry's own name isn't one of them.
-pub fn fields(entry: &dyn MsbEntry, names: &dyn FieldNames) -> Vec<QueryField> {
+pub fn fields(entry: &dyn Object, names: &dyn FieldNames) -> Vec<QueryField> {
     let mut fields = Vec::new();
     let _ = Layouts::new(names, Vec::new()).visit(entry, &mut |field| {
         fields.push(field.to_owned());
@@ -94,7 +94,7 @@ pub fn fields(entry: &dyn MsbEntry, names: &dyn FieldNames) -> Vec<QueryField> {
 }
 
 /// The field at a path (`MsbQueryMatcher.GetField`).
-pub fn field_at(entry: &dyn MsbEntry, path: &str, names: &dyn FieldNames) -> Option<QueryField> {
+pub fn field_at(entry: &dyn Object, path: &str, names: &dyn FieldNames) -> Option<QueryField> {
     let mut found = None;
     let _ = Layouts::new(names, Vec::new()).visit(entry, &mut |field| {
         if field.info().path != path {
@@ -200,7 +200,7 @@ impl<'n> Layouts<'n> {
         Self { cx: Context { names, tests }, by_type: HashMap::new() }
     }
 
-    pub fn visit(&mut self, entry: &dyn MsbEntry, visit: &mut FieldVisitor) -> ControlFlow<()> {
+    pub fn visit(&mut self, entry: &dyn Object, visit: &mut FieldVisitor) -> ControlFlow<()> {
         let ty = entry.object_type();
         let layout = self.by_type.entry(&*ty).or_insert_with(|| Layout::new(ty, String::new(), 0, &self.cx));
         layout.visit(entry, &self.cx, visit)

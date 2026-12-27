@@ -15,7 +15,7 @@ export async function loadKeybinds() {
 
 /** The first key of an action, for menus and tooltips: `Ctrl+D`. Undefined when it has none. */
 export function keyText(id: KeybindId): string | undefined {
-  return bindings[id]?.find((binding) => binding.text)?.text
+  return bindings[id]?.find(({ code, text }) => code !== null && text)?.text
 }
 
 const mac = navigator.platform.startsWith('Mac')

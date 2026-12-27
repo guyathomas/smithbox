@@ -2,7 +2,7 @@
 //!
 //! A load is a task: it reads without a lock and then shows the map in one short step, which also starts the next one.
 
-use std::collections::{BTreeMap, HashSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 use std::sync::{Arc, Weak};
 
 use ed_param::bank::ParamBanks;
@@ -36,7 +36,12 @@ pub struct MapLoads {
     views: BTreeMap<u32, ViewLoads>,
     /// What a link wants to select once everything is loaded.
     pub(super) link: Option<PendingLink>,
+    held: Vec<Weak<BTreeSet<String>>>,
 }
+
+/// Maps that can't be loaded until this is dropped.
+#[must_use]
+pub struct ClosedMaps(#[expect(dead_code, reason = "Only kept")] Arc<BTreeSet<String>>);
 
 impl Part for MapLoads {}
 
@@ -164,6 +169,21 @@ impl MapLoads {
     }
 }
 
+/// Keeps maps from being loaded while a task writes their files. A load that reads one before it is written would show
+/// the old contents, and the next save would bring them back. Refused when one is being loaded already.
+pub fn hold_closed(project: &mut Project, maps: BTreeSet<String>) -> Result<ClosedMaps> {
+    remove_dead(project)?;
+    let loads = project.parts.get_mut::<MapLoads>()?;
+    if let Some((map, ..)) = loads.pending(&project.shared).into_iter().find(|(map, ..)| maps.contains(*map)) {
+        let words = project.shared.get::<Localization>();
+        return Err(AppError::refused(words.format("MAPQRY_Is_Loading", &[&map])));
+    }
+    let maps = Arc::new(maps);
+    loads.held.retain(|held| held.strong_count() > 0);
+    loads.held.push(Arc::downgrade(&maps));
+    Ok(ClosedMaps(maps))
+}
+
 /// Loads a map into a view, or puts it in the queue when the view is loading another. One that is loading already isn't
 /// loaded twice.
 pub fn load_map(project: &mut Project, view: u32, name: &str, options: LoadOptions) -> Result<()> {
@@ -251,6 +271,10 @@ fn check_params(project: &Project) -> Result<()> {
 fn start(project: &mut Project, view: u32, name: &str) -> Result<()> {
     let ticket = project.new_id();
     let loads = project.parts.get::<MapLoads>()?;
+    if loads.held.iter().filter_map(Weak::upgrade).any(|held| held.contains(name)) {
+        let words = project.shared.get::<Localization>();
+        return Err(AppError::refused(words.format("MAPQRY_Is_Written", &[&name])));
+    }
     let host = loads.host.upgrade().ok_or_else(|| AppError::not_loaded("The Map Editor isn't loaded"))?;
     let is_target = loads.views.get(&view).and_then(|loads| loads.target.as_ref()).is_some_and(|t| t.map == name);
     let args = serde_json::to_value(LoadTask { view, map: name.to_owned(), ticket })?;

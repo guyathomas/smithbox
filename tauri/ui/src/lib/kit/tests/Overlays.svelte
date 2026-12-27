@@ -11,6 +11,7 @@
     Tabs,
     TextField,
     type MenuItem,
+    type TableSort,
   } from '..'
 
   interface Props {
@@ -33,6 +34,8 @@
     { label: 'Aliases', checked, onselect: () => (checked = !checked) },
     { label: 'More', items: [{ label: 'Inner', onselect: () => onselect?.('Inner') }] },
   ]
+
+  let sort = $state.raw<TableSort>()
 </script>
 
 <Button onclick={() => (open = true)}>Open</Button>
@@ -89,5 +92,20 @@
     onresized={(shares) => onselect?.(JSON.stringify(shares))}
   >
     {#snippet cell(index, column)}{column.id}{index}{/snippet}
+  </Table>
+  <Table
+    label="Sorted table"
+    columns={[
+      { id: 'x', label: 'Sorted X' },
+      { id: 'y', label: 'Sorted Y' },
+    ]}
+    count={1}
+    {sort}
+    onsort={(now) => {
+      sort = now
+      onselect?.(JSON.stringify(now))
+    }}
+  >
+    {#snippet cell(index, column)}sorted {column.id}{index}{/snippet}
   </Table>
 </div>

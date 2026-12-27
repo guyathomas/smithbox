@@ -9,6 +9,7 @@ pub mod havok_banks;
 pub mod page;
 pub mod param_links;
 pub mod placement_rules;
+pub mod props;
 pub mod session;
 
 use sb_contract::Registry;
@@ -24,4 +25,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-map/break-data", break_data::register);
     r.module("ed-map/page", page::register);
     r.module("ed-map/param-links", param_links::register);
+    r.module("ed-map/props", props::register);
 }

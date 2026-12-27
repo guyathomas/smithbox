@@ -19,7 +19,8 @@ pub struct RowOptions<'a> {
     pub words: &'a Localization,
     /// As the provider got it.
     pub open: &'a [String],
-    /// Groups and lists start open, but for lists of more than 100, as in the Map and Havok Editor.
+    /// Groups and lists start open, but for lists of more than 100 and those with `[MsbCollapsedList]`, as in the Map and
+    /// Havok Editor.
     pub starts_open: bool,
     pub read_only: bool,
     /// The objects that are edited together with this one.
@@ -266,7 +267,8 @@ impl Rows<'_> {
         let is_long = count > PART;
         self.compare_group(&mut row, &count.to_string(), is_long);
         let path = row.path.clone();
-        let is_open = self.is_open(&path, starts_open && !is_long);
+        let is_closed = is_long || entry.field.attributes.iter().any(|attribute| attribute.name == "MsbCollapsedList");
+        let is_open = self.is_open(&path, starts_open && !is_closed);
         self.push(row, &entry, None);
         let Some(element) = entry.ty.element().filter(|_| is_open) else { return };
 

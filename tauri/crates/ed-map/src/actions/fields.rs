@@ -210,13 +210,13 @@ fn new_items(project: &Project, object: u32, path: &FieldPath, values: &[Value])
 }
 
 /// What an object holds, or for rows of params what their columns hold.
-enum Fields<'a> {
+pub(crate) enum Fields<'a> {
     Own(&'a dyn Object),
     Rows(Loose),
 }
 
 impl Fields<'_> {
-    fn get(&self) -> &dyn Object {
+    pub fn get(&self) -> &dyn Object {
         match self {
             Self::Own(object) => *object,
             Self::Rows(rows) => rows.get(),
@@ -224,7 +224,7 @@ impl Fields<'_> {
     }
 }
 
-fn fields_of(project: &Project, object: u32) -> Result<Fields<'_>> {
+pub(crate) fn fields_of(project: &Project, object: u32) -> Result<Fields<'_>> {
     let map = project.parts.get::<MapSession>()?.map_of(object)?;
     match map.entity(object)?.data() {
         rows @ EntityData::Rows { .. } => Ok(Fields::Rows(Loose::copy_of(project, rows)?)),

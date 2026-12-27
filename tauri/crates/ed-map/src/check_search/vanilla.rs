@@ -65,6 +65,8 @@ pub fn read_vanilla(cx: &TaskContext, map: DocId) -> Result<bool> {
         // It can have been closed since
         if project.parts.get::<MapSession>()?.map(map).is_ok() {
             project.parts.get_mut::<VanillaMaps>()?.0.insert(map, entries);
+            // Marks and comparisons waited for it
+            crate::page::emit_to_all(project);
         }
         Ok(())
     })?;

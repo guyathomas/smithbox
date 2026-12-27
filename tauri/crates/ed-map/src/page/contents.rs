@@ -83,7 +83,7 @@ impl Groups {
 }
 
 /// The kinds of objects that maps of a game can have, in the order of their names.
-fn categories(model: &ProjectModel) -> Vec<EntityKind> {
+pub(super) fn categories(model: &ProjectModel) -> Vec<EntityKind> {
     use EntityKind::*;
     use ProjectType as Game;
     let game = model.descriptor.project_type;
@@ -128,7 +128,7 @@ struct Rows<'a> {
     found: Option<Arc<HashSet<u32>>>,
 }
 
-fn shown(project: &Project, view: u32) -> Result<Option<&OpenMap>> {
+pub(super) fn shown(project: &Project, view: u32) -> Result<Option<&OpenMap>> {
     let name = project.parts.get::<MapViews>()?.get(view)?.map();
     Ok(name.and_then(|name| project.parts.get::<MapSession>().ok()?.find(name)))
 }
@@ -557,15 +557,20 @@ fn set_visible(project: &mut Project, args: SetVisible) -> Result<()> {
             }
         }
     };
+    show_objects(project, args.view, &objects, args.visible)
+}
+
+/// Shows or hides objects in the viewports.
+pub fn show_objects(project: &mut Project, view: u32, objects: &[u32], visible: bool) -> Result<()> {
     let hidden = &mut project.parts.get_mut::<Lists>()?.hidden;
     for object in objects {
-        if args.visible {
-            hidden.remove(&object);
+        if visible {
+            hidden.remove(object);
         } else {
-            hidden.insert(object);
+            hidden.insert(*object);
         }
     }
-    emit(project, args.view, ViewChange::Filter);
+    emit(project, view, ViewChange::Filter);
     Ok(())
 }
 

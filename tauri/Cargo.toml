@@ -39,6 +39,7 @@ sb-sound = { path = "crates/sb-sound" }
 ed-files = { path = "crates/ed-files" }
 ed-lua = { path = "crates/ed-lua" }
 ed-map = { path = "crates/ed-map" }
+ed-maptools = { path = "crates/ed-maptools" }
 ed-emevd = { path = "crates/ed-emevd" }
 ed-esd = { path = "crates/ed-esd" }
 ed-material = { path = "crates/ed-material" }

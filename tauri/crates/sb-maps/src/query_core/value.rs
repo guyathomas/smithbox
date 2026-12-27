@@ -5,6 +5,7 @@ use std::ops::Deref;
 
 use sb_fields::{EnumValue, FieldType, Value};
 use sb_params::{format_f32_short, format_f64};
+use ts_rs::TS;
 
 use super::number::{is_plain_whole, parse_number, parse_numbers, push, push_f32};
 
@@ -145,7 +146,8 @@ fn from_text(value: f32) -> f64 {
 }
 
 /// The kinds of value, which decide what a step can do with them (`MsbMassEditFieldKind`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize, TS)]
+#[ts(rename = "MapFieldKind")]
 pub enum FieldKind {
     Unsupported,
     Number,

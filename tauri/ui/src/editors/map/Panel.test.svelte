@@ -5,7 +5,13 @@
   import type { PanelView } from '$lib/shell'
   import { PANEL } from '$lib/shell/define'
 
-  let { of: Shown, project }: { of: Component<Record<string, never>>; project: number } = $props()
+  interface Props {
+    of: Component<Record<string, never>>
+    project: number
+    /** For a dialog. */
+    onclose?: () => void
+  }
+  let { of: Shown, project, ...more }: Props = $props()
 
   provideProject(untrack(() => project))
   setContext<PanelView>(PANEL, {
@@ -20,4 +26,6 @@
   })
 </script>
 
-<div style:height="700px" style:width="620px" style:display="flex" style:flex-direction="column"><Shown /></div>
+<div style:height="700px" style:width="620px" style:display="flex" style:flex-direction="column">
+  <Shown {...more as Record<string, never>} />
+</div>

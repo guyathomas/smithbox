@@ -12,7 +12,7 @@ use crate::session::EntityData;
 
 /// A copy of what an object holds, to change it before it is in a map.
 #[derive(Debug, Clone)]
-pub(super) enum Loose {
+pub(crate) enum Loose {
     Entry(Arc<dyn MapEntry>),
     Object(Arc<dyn MapObject>),
     /// Dark Souls II.

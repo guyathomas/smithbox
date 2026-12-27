@@ -3,6 +3,7 @@
   import { untrack } from 'svelte'
   import { resource, type ListRow } from '$lib/api'
   import {
+    afterSelecting,
     Alias,
     EmptyState,
     ErrorPanel,
@@ -16,11 +17,22 @@
     type MenuItem,
   } from '$lib/kit'
   import { defineMenus, defineShortcuts } from '$lib/shell'
-  import type { CreatableType, SearchProblem } from '../../../bindings/ed-map/page'
+  import type { CreatableType } from '../../../bindings/ed-map/page'
   import { actionsOf, deleteObjects } from './actions'
   import Header from './Header.svelte'
+  import { searchMaps } from '../query/find'
+  import {
+    nameItems,
+    selectionActions,
+    selectionItems,
+    selectionShortcuts,
+    type SelectionDialog,
+  } from '../selection/actions'
+  import GridDialog from '../selection/GridDialog.svelte'
+  import MatchingDialog from '../selection/MatchingDialog.svelte'
   import { contentsCog, editItems, item, orderItems, orders, pasteItems, saveSettings } from './menus'
   import { checkNow } from './save-check.svelte'
+  import { problemText, searchHelp } from './search-texts'
   import { copyText, isOf, run, useMaps, useSelection, useSettings } from './shared.svelte'
   import ToMap from './ToMap.svelte'
 
@@ -71,6 +83,12 @@
     () => view.view,
     (how) => (toMap = how),
   )
+  let dialog = $state<SelectionDialog>()
+  const select = selectionActions(
+    api,
+    () => view.view,
+    (which) => (dialog = which),
+  )
   const show = (visible: boolean, object: number | null = null, sameType = false) =>
     run(api.call('map/contents/set-visible', { view: view.view, object, sameType, visible }))
 
@@ -83,6 +101,7 @@
     { id: 'MapEditor_Deselect_All', context: 'map', run: act.deselect },
     { id: 'Jump', context: 'map', run: act.jump },
     ...orders.map(({ to, key }) => ({ id: key, context: 'map', repeat: true, run: () => act.reorder(to) })),
+    ...selectionShortcuts(select).map((shortcut) => ({ ...shortcut, context: 'map' })),
   ])
   const target = $derived({ map: info?.map, name: info?.name })
   defineMenus({
@@ -149,36 +168,36 @@
       }),
     ]
   }
-  function mapMenu(): MenuItem[] {
+  async function mapMenu(): Promise<MenuItem[]> {
     if (!info) return []
+    const hasNames = await api.call('map/names/available')
     return [
       item('MAP_List_Copy_Map_ID', () => copyText(info.name)),
       item('MAP_List_Copy_Map_Name', () => copyText(info.alias)),
+      item('MAPQRY_Add_Map', () => searchMaps(api.id, view.view, [info.name]), { tip: t('MAPQRY_Add_Map_TT') }),
+      ...(hasNames ? [nameItems(api, view.view)] : []),
       ...(shared.clipboard.count ? ['-' as const, ...pasteItems(act, shared.clipboard, target)] : []),
     ]
   }
-  function menu(row: ListRow | undefined): MenuItem[] {
-    if (!row) return []
-    const [, , what, kind] = row.cells
-    if (what === 'map') return mapMenu()
-    if (what !== 'object') return groupMenu(row)
+  /** The clicked row is selected by the time that the menu opens. */
+  async function objectMenu(kind: string | null | undefined): Promise<MenuItem[]> {
+    const about = await afterSelecting(() => api.call('map/selection/about', { view: view.view }))
     const hasOrder = kind === 'Part' || kind === 'Region' || kind === 'Event'
     return [
       ...(hasOrder ? [...orderItems(act, false), '-' as const] : []),
       ...editItems(act, false, shared.clipboard, target),
       '-',
       item('MAP_Actions_Go_To', act.jump, { tip: t('MAP_Actions_Go_To_TT'), shortcut: 'Jump' }),
+      ...selectionItems(select, about),
     ]
   }
-
-  const problemText = (problem: SearchProblem) => {
-    if ('Incomplete' in problem) return t('MAP_Contents_Search_Incomplete', problem.Incomplete)
-    if ('NoProperty' in problem) return t('MAP_Contents_Search_No_Property', problem.NoProperty)
-    return t('MAP_Contents_Search_Not_A_Number', problem.NotANumber.value, problem.NotANumber.comparator)
+  function menu(row: ListRow | undefined): MenuItem[] | Promise<MenuItem[]> {
+    if (!row) return []
+    const [, , what, kind] = row.cells
+    if (what === 'map') return mapMenu()
+    return what === 'object' ? objectMenu(kind) : groupMenu(row)
   }
-  const helpTexts = $derived(
-    ['Commands', 'Types', 'Fields', 'Examples'].map((name) => t(`MAP_Contents_Search_Help_${name}`)),
-  )
+
   const cut = $derived(settings.values.MapEditor_Map_Contents_Truncate_Aliases ? 'cut' : 'full')
 </script>
 
@@ -214,7 +233,7 @@
       onsearch={(text, exact) => (search = { text, exact })}
       onleave={() => list?.focus()}
     >
-      <HelpButton title={t('MAP_Contents_Search_Help')} texts={helpTexts} />
+      <HelpButton title={t('MAP_Contents_Search_Help')} texts={searchHelp()} />
       <IconButton
         icon="Eye"
         label={t('MAP_Contents_Show_All_Action')}
@@ -259,6 +278,8 @@
 {/if}
 
 {#if toMap}<ToMap how={toMap} onclose={() => (toMap = undefined)} />{/if}
+{#if dialog === 'matching'}<MatchingDialog onclose={() => (dialog = undefined)} />{/if}
+{#if dialog === 'grid'}<GridDialog onclose={() => (dialog = undefined)} />{/if}
 
 <style>
   .panel {

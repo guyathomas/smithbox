@@ -170,6 +170,11 @@ impl MapFile {
     pub fn parts_mut(&mut self) -> &mut dyn MsbParam {
         with_map!(self, msb => &mut msb.parts)
     }
+
+    /// The list with a C# name, such as `Routes`. `None` for a game without it.
+    pub fn param(&self, name: &str) -> Option<&dyn MsbParam> {
+        with_map!(self, msb => msb.param(name))
+    }
 }
 
 impl Msb for MapFile {

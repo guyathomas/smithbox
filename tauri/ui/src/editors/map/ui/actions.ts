@@ -19,10 +19,13 @@ export async function askToClear({ question }: References): Promise<boolean | un
   return answer && answer === 'clear'
 }
 
-export async function deleteObjects(api: ProjectApi, objects: number[]) {
-  if (!objects.length) return
+/** Whether they are gone: the user can leave the question about what refers to them. */
+export async function deleteObjects(api: ProjectApi, objects: number[]): Promise<boolean> {
+  if (!objects.length) return true
   const clearReferences = await askToClear(await api.call('map/object/broken-references', { objects, map: null }))
-  if (clearReferences !== undefined) await api.call('map/object/delete', { objects, clearReferences })
+  if (clearReferences === undefined) return false
+  await api.call('map/object/delete', { objects, clearReferences })
+  return true
 }
 
 export function actionsOf(api: ProjectApi, view: () => number, toMap: (how: 'duplicate' | 'move') => void) {

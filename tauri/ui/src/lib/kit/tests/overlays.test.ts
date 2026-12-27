@@ -187,3 +187,16 @@ test('the bars of Splitter and Table move', async () => {
   expect(shares.x).toBeLessThan(1)
   expect(shares.x + shares.y).toBeCloseTo(2)
 })
+
+test('a title of a Table sorts by its column, and again the other way round', async () => {
+  const { page, onselect } = await setup()
+  const title = page.getByRole('columnheader', { name: 'Sorted X' })
+  await expect.element(title).toHaveAttribute('aria-sort', 'none')
+  await title.getByRole('button').click()
+  await expect.element(title).toHaveAttribute('aria-sort', 'ascending')
+  await title.getByRole('button').click()
+  await expect.element(title).toHaveAttribute('aria-sort', 'descending')
+  await page.getByRole('columnheader', { name: 'Sorted Y' }).getByRole('button').click()
+  await expect.element(title).toHaveAttribute('aria-sort', 'none')
+  expect(onselect).toHaveBeenLastCalledWith('{"id":"y","descending":false}')
+})

@@ -1,25 +1,24 @@
 use std::collections::HashSet;
 
 use sb_contract::PropertyRow;
-use sb_core::filter::{Candidate, Filter};
-use sb_core::props::FieldOfRow;
 
-use crate::ui_lists::Search as Asked;
+use super::FieldOfRow;
+use crate::filter::{Candidate, Filter};
 
-/// The search above the properties: for the names of fields, or for values after `val:`.
-pub(super) struct Search {
+/// The search above the fields of the Model and the Map Editor: for their names, or for values after `val:`.
+pub struct RowSearch {
     filter: Filter,
     is_for_values: bool,
 }
 
-impl Search {
+impl RowSearch {
     /// `None` when nothing is searched for.
-    pub fn new(asked: &Asked) -> Option<Self> {
-        if asked.text.trim().is_empty() {
+    pub fn new(text: &str, exact: bool) -> Option<Self> {
+        if text.trim().is_empty() {
             return None;
         }
-        let values = asked.text.strip_prefix("val:");
-        let filter = Filter::parse(values.unwrap_or(&asked.text), asked.exact);
+        let values = text.strip_prefix("val:");
+        let filter = Filter::parse(values.unwrap_or(text), exact);
         Some(Self { filter, is_for_values: values.is_some() })
     }
 
