@@ -1130,7 +1130,17 @@ fn a_bank_that_cannot_save_leaves_its_file_unsaved() {
         world.gate.broken.lock().insert(A.to_owned(), broken);
         let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
         assert_eq!((report.saved.len(), report.failed.len(), world.is_unsaved(doc)), (0, 1, true));
-        assert_eq!(world.save_error(A), Some(SaveError { message: message.to_owned(), missing: None }));
+        let error = world.save_error(A).map(|error| (error.message, error.missing));
+        assert_eq!(error, Some((message.to_owned(), None)));
+        // The user is told about each save once, and not about automatic ones
+        let attempt = || world.save_error(A).unwrap().attempt;
+        let first = attempt();
+        assert!(first.is_some());
+        world.settings(|settings| settings.MapEditor_Allow_Automatic_Save = true);
+        sb_edit::automatic_save(|| world.editor().save(&world.cx(), SaveScope::All)).unwrap();
+        assert_eq!(attempt(), None);
+        world.editor().save(&world.cx(), SaveScope::All).unwrap();
+        assert!(attempt().is_some() && attempt() != first);
         assert_eq!(world.written(ProjectType::ER, A) == before, broken == Broken::Prepare);
     }
 }

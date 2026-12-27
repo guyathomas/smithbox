@@ -140,6 +140,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G82 | The File Browser lists the files of a game. Binders, textures and texts of them show what is in them, Find in Binders finds an entry in `/chr`, and an exported file opens in other tools. Unpack a small folder to an empty place, delete it again, and see that nothing else is gone | core-file-browser |
 | G83 | Param Editor, Row Names, Generate: "All Params" of a game with its files finds names for attacks, bullets, item lots and NPCs that make sense, in a time that is bearable. Apply, look at a few rows, and undo | param-row-name-generator |
 | G84 | Param Editor: a bonfire, a boss area and an item lot of a map have a button that shows the right object in the Map Editor, and an asset row one that opens its model. Nightreign: a site of LotResultSmallBaseAndSpot names the right attach point and base, Scan Maps finds the objects of a RandomAppearParam row, and a cloned pattern has all rows of the first | param-map-links |
+| G85 | Map Editor: a map loads from its menu, a large one in a time that is bearable, and Map Contents lists the same objects as the C#. Pins and filters made in the C# are there. Duplicate, move and delete a few objects, undo, save, and the map still loads in the game. The save check names what a deleted object leaves behind | map-shell-ui, map-list-ui, map-content-ui |
 
 ## With the real Oodle library
 

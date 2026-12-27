@@ -126,7 +126,7 @@ impl Places<'_> {
     }
 
     /// The params that names and aliases come from, for a list to be made again when one changes.
-    pub(super) fn docs(&self, project: &Project) -> Vec<DocId> {
+    pub(crate) fn docs(&self, project: &Project) -> Vec<DocId> {
         let Some(params) = self.params else { return Vec::new() };
         let named = [Some("NpcParam"), lot_param(project)].into_iter().flatten();
         let mut docs: Vec<_> = named.filter_map(|name| Some(params.primary.get(name)?.id)).collect();

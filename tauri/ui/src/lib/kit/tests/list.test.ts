@@ -4,7 +4,7 @@ import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { ApiError, projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
-import { afterSelecting, setTexts } from '..'
+import { afterSelecting, setTexts, type MenuItem } from '..'
 import { fakeLists, type FakeRow } from '../testing'
 import List from './List.svelte'
 
@@ -255,6 +255,23 @@ test('the menu of a row selects it first', async () => {
   expect(run).toHaveBeenCalledOnce()
   await expect.element(page.getByRole('menuitem')).not.toBeInTheDocument()
   void box
+})
+
+test('a menu that has to be asked for opens when it is there', async () => {
+  const answers: ((items: MenuItem[]) => void)[] = []
+  const { page, row } = await setup(names(5), {
+    menu: () => new Promise<MenuItem[]>((resolve) => answers.push(resolve)),
+  })
+  await row('row 1 name 1').click({ button: 'right' })
+  await vi.waitFor(() => expect(answers).toHaveLength(1))
+  expect(page.getByRole('menuitem').query()).toBeNull()
+  // The user has gone on
+  await row('row 2 name 2').click({ button: 'right' })
+  await vi.waitFor(() => expect(answers).toHaveLength(2))
+  answers[0]!([{ label: 'Old', onselect: () => {} }])
+  answers[1]!([{ label: 'New', onselect: () => {} }])
+  await expect.element(page.getByRole('menuitem', { name: 'New' })).toBeVisible()
+  expect(page.getByText('Old').query()).toBeNull()
 })
 
 test('rows can be dragged to a place, and Escape stops it', async () => {

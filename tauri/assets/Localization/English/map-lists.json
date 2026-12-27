@@ -1,0 +1,284 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_List_Filters_Read_Failed",
+      "Text": "Couldn't read the map list filters from {0}."
+    },
+    {
+      "Key": "MAP_List_Filters_Write_Failed",
+      "Text": "Couldn't save the map list filters to {0}."
+    },
+    {
+      "Key": "MAP_List_Options",
+      "Text": "Options: {0}"
+    },
+    {
+      "Key": "MAP_List_Search",
+      "Text": "Search: {0}"
+    },
+    {
+      "Key": "MAP_List_Empty",
+      "Text": "The game and the project have no maps."
+    },
+    {
+      "Key": "MAP_List_Load_Map",
+      "Text": "Load Map"
+    },
+    {
+      "Key": "MAP_List_Save_Map",
+      "Text": "Save Map"
+    },
+    {
+      "Key": "MAP_List_Unload_Map",
+      "Text": "Unload Map"
+    },
+    {
+      "Key": "MAP_List_Copy_Map_ID",
+      "Text": "Copy Map ID"
+    },
+    {
+      "Key": "MAP_List_Copy_Map_Name",
+      "Text": "Copy Map Name"
+    },
+    {
+      "Key": "MAP_List_Load_Related",
+      "Text": "Load Related Maps"
+    },
+    {
+      "Key": "MAP_List_Load_Related_TT",
+      "Text": "Load the maps, and the larger and smaller tiles at the same place."
+    },
+    {
+      "Key": "MAP_List_BTL_Default_Only",
+      "Text": "Default BTL Variant Only"
+    },
+    {
+      "Key": "MAP_List_Filter_None",
+      "Text": "There are no map list filters yet."
+    },
+    {
+      "Key": "MAP_List_Filter_Create_Title",
+      "Text": "Create Map List Filter"
+    },
+    {
+      "Key": "MAP_List_Filter_Edit_Title",
+      "Text": "Edit Map List Filter"
+    },
+    {
+      "Key": "MAP_List_Filter_Save",
+      "Text": "Save"
+    },
+    {
+      "Key": "MAP_List_Filter_Name",
+      "Text": "Name"
+    },
+    {
+      "Key": "MAP_List_Filter_Needs_Name",
+      "Text": "Enter a name for the filter."
+    },
+    {
+      "Key": "MAP_List_Filter_Match",
+      "Text": "Show a map when"
+    },
+    {
+      "Key": "MAP_List_Filter_Match_Any",
+      "Text": "Any pattern matches"
+    },
+    {
+      "Key": "MAP_List_Filter_Match_All",
+      "Text": "All patterns match"
+    },
+    {
+      "Key": "MAP_List_Filter_Hint",
+      "Text": "Each pattern is a regular expression that is matched against the map ID, ignoring case. Examples: ^m60 for the maps that begin with m60, _00$ for those that end in _00."
+    },
+    {
+      "Key": "MAP_List_Filter_Pattern",
+      "Text": "Pattern {0}"
+    },
+    {
+      "Key": "MAP_List_Filter_Bad_Pattern",
+      "Text": "This isn't a valid regular expression."
+    },
+    {
+      "Key": "MAP_List_Filter_Bad_Patterns",
+      "Text": "The list filter has patterns that aren't valid regular expressions: {0}"
+    },
+    {
+      "Key": "MAP_List_Filter_Remove",
+      "Text": "Remove pattern {0}"
+    },
+    {
+      "Key": "MAP_List_Filter_Add",
+      "Text": "Add Pattern"
+    },
+    {
+      "Key": "MAP_List_Filter_Delete_Title",
+      "Text": "Delete Map List Filter"
+    },
+    {
+      "Key": "MAP_List_Filter_Delete_Text",
+      "Text": "Delete the map list filter \"{0}\"?"
+    },
+    {
+      "Key": "MAP_Target_Picker_Map",
+      "Text": "Target Map"
+    },
+    {
+      "Key": "MAP_Target_Picker_Lights",
+      "Text": "Target Lights File"
+    },
+    {
+      "Key": "MAP_Target_Picker_No_Map",
+      "Text": "No loaded map is targeted."
+    },
+    {
+      "Key": "MAP_Actions_Nothing_Selected",
+      "Text": "No map object is selected."
+    },
+    {
+      "Key": "MAP_Actions_Duplicate",
+      "Text": "Duplicate"
+    },
+    {
+      "Key": "MAP_Actions_Duplicate_TT",
+      "Text": "Duplicate the selected map objects in their own maps."
+    },
+    {
+      "Key": "MAP_Actions_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "MAP_Actions_Delete_TT",
+      "Text": "Delete the selected map objects."
+    },
+    {
+      "Key": "MAP_Actions_Duplicate_To_Map",
+      "Text": "Duplicate to Map"
+    },
+    {
+      "Key": "MAP_Actions_Duplicate_To_Map_TT",
+      "Text": "Duplicate the selected map objects into another loaded map."
+    },
+    {
+      "Key": "MAP_Actions_Move_To_Map",
+      "Text": "Move to Map"
+    },
+    {
+      "Key": "MAP_Actions_Move_To_Map_TT",
+      "Text": "Move the selected map objects into another loaded map."
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Up",
+      "Text": "Move Up"
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Up_TT",
+      "Text": "Move the selected map objects up by one among those of their type."
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Down",
+      "Text": "Move Down"
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Down_TT",
+      "Text": "Move the selected map objects down by one among those of their type."
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Top",
+      "Text": "Move to Top"
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Top_TT",
+      "Text": "Move the selected map objects before the others of their type."
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Bottom",
+      "Text": "Move to Bottom"
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Bottom_TT",
+      "Text": "Move the selected map objects after the others of their type."
+    },
+    {
+      "Key": "MAP_Actions_Go_To",
+      "Text": "Go to in List"
+    },
+    {
+      "Key": "MAP_Actions_Go_To_TT",
+      "Text": "Show the selected map object in the Map Contents list."
+    },
+    {
+      "Key": "MAP_Actions_Deselect",
+      "Text": "Deselect All"
+    },
+    {
+      "Key": "MAP_Contents_No_Map",
+      "Text": "Select a loaded map in the map list."
+    },
+    {
+      "Key": "MAP_Contents_Tree_Open_TT",
+      "Text": "When enabled, the categories and types of a map are open at first. Those you open or close yourself stay that way."
+    },
+    {
+      "Key": "MAP_Contents_Create",
+      "Text": "Create"
+    },
+    {
+      "Key": "MAP_Contents_Select_All",
+      "Text": "Select All"
+    },
+    {
+      "Key": "MAP_Contents_Select_All_TT",
+      "Text": "Select the {0} map objects in this group."
+    },
+    {
+      "Key": "MAP_Contents_Delete_All",
+      "Text": "Delete All"
+    },
+    {
+      "Key": "MAP_Contents_Delete_All_TT",
+      "Text": "Delete the {0} map objects in this group."
+    },
+    {
+      "Key": "MAP_Contents_Visibility",
+      "Text": "Show or hide {0}"
+    },
+    {
+      "Key": "MAP_Contents_Visibility_TT",
+      "Text": "Show or hide this map object in the viewport. Shift+click does the same for all objects of its type in the map."
+    },
+    {
+      "Key": "MAP_Contents_Search_Incomplete",
+      "Text": "\"{0}\" has no property name, comparator or value. A command looks like prop:EntityID > 0."
+    },
+    {
+      "Key": "MAP_Contents_Search_No_Property",
+      "Text": "No map object here has a property named \"{0}\"."
+    },
+    {
+      "Key": "MAP_Contents_Search_Not_A_Number",
+      "Text": "\"{0}\" isn't a number, which the comparator {1} needs."
+    },
+    {
+      "Key": "MAP_Contents_Search_Help",
+      "Text": "Search Commands"
+    },
+    {
+      "Key": "MAP_Contents_Search_Help_Commands",
+      "Text": "Text finds the map objects with it in their name or alias, as name:<text> does.\nJoin commands with + or ; to require all of them, or with | to accept any of them. Start a command with ! to show the objects it doesn't match."
+    },
+    {
+      "Key": "MAP_Contents_Search_Help_Types",
+      "Text": "type:<name> finds the objects of a category (Part, Region, Event) or type (Enemy, MapPiece, Collision).\nmodified and added find the objects that differ from the vanilla map or aren't in it."
+    },
+    {
+      "Key": "MAP_Contents_Search_Help_Fields",
+      "Text": "prop:<property name> <comparator> <value> compares a property. The comparators are =, !=, <, >, <= and >=.\nAdd [<index>] to the name for one slot of an array. Without it, any slot may match.\nNames and values ignore case."
+    },
+    {
+      "Key": "MAP_Contents_Search_Help_Examples",
+      "Text": "prop:IsShadowOnly = 1\nprop:EntityGroupIDs[1] > 0\nprop:EntityID >= 1000 + prop:EntityID < 2000\nc1000 + prop:EntityID > 0 | modified"
+    }
+  ]
+}

@@ -49,6 +49,7 @@ pub use saving::{save_maps, MissingName, SaveError};
 pub use selection::select;
 pub use services::{HeldMaps, TaskMaps};
 pub use unloading::{close_view, unload_all, unload_maps, Unloaded, UnsavedAnswer};
+pub(crate) use views::emit;
 pub use views::{history, MapView, MapViews};
 
 /// The editor's id, also for the keys of its documents.

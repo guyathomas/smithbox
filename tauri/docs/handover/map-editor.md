@@ -19,10 +19,10 @@ the design that all editors share is in `architecture.md`.
 | map-havok-banks | `crates/ed-map/src/havok_banks` | merged, #98. Collision and nav mesh files, and the NVA files that place them. [Its own page](../packages/map-havok-banks.md) |
 | map-ds2-generators | `crates/ed-map/src/generators` | merged, #99. Generators, events and object instances of Dark Souls II. [Its own page](../packages/map-ds2-generators.md) |
 | havok-break-data | `crates/ed-map/src/break_data` | What the objects of a map break into. [Its own page](../packages/havok-break-data.md) |
+| map-shell-ui, map-list-ui, map-content-ui | `crates/ed-map/src/page`, `ui/src/editors/map` | The list of maps, the contents, the check before a save. [Their own page](../packages/map-page.md) |
 
-A second agent checked those up to map-actions against the C#. Nothing has a window yet: commands and types are in
-`ui/src/bindings/ed-map/`. `packages.tsv` has the next ones: map-companion-banks, and then the pages, starting with
-map-shell-ui.
+A second agent checked those up to map-actions against the C#. Commands and types are in `ui/src/bindings/ed-map/`.
+`packages.tsv` has the next ones: map-companion-banks, map-properties-ui and map-data-ui.
 
 ## map-actions
 

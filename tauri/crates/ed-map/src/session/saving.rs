@@ -3,7 +3,8 @@
 use std::sync::Arc;
 
 use parking_lot::Mutex;
-use sb_contract::{DocId, InFile, Project, Result, SaveReport, TaskContext};
+use sb_contract::event::ViewChange;
+use sb_contract::{AppError, DocId, InFile, Project, Result, SaveReport, TaskContext};
 use sb_edit::{Edit, PendingFile};
 use sb_maps::read::MapFile;
 use sb_msb::Msb;
@@ -14,6 +15,7 @@ use ts_rs::TS;
 use super::banks::{banks, guarded, WithMsb};
 use super::loading::{log_duplicate_ids, MapLoads};
 use super::snapshot::{references_to, Contents};
+use super::views::emit;
 use super::{FileKind, MapSession, OpenMap};
 use crate::actions::{ChangedLists, UnsavedLists};
 
@@ -23,6 +25,15 @@ use crate::actions::{ChangedLists, UnsavedLists};
 pub struct SaveError {
     pub message: String,
     pub missing: Option<MissingName>,
+    /// Another number for each save that the user asked for, which the page tells the user about once. Null after an
+    /// automatic one, or when the settings say not to.
+    pub attempt: Option<u32>,
+}
+
+impl SaveError {
+    fn new(error: &AppError, missing: Option<MissingName>) -> Self {
+        Self { message: error.message.clone(), missing, attempt: None }
+    }
 }
 
 /// A reference to an object that isn't there. The user can clear it or go to the object that has it.
@@ -66,12 +77,14 @@ pub(super) fn save(cx: &TaskContext) -> Result<SaveReport> {
 /// others too. One that fails doesn't keep the others from being saved.
 pub fn save_maps(cx: &TaskContext, names: Option<&[String]>) -> Result<SaveReport> {
     let outcome = Arc::new(Outcome::default());
+    let is_silent =
+        sb_edit::is_automatic_save() || cx.shared().get::<Settings>().map_editor.MapEditor_IgnoreSaveExceptions;
     let mut report = sb_edit::save(cx, |project| pending_files(project, names, &outcome))?;
     if cx.shared().get::<Settings>().map_editor.MapEditor_IgnoreSaveExceptions {
         // Each is in the log, and the map list marks the map
         report.warnings.extend(report.failed.drain(..).map(|failed| format!("{}: {}", failed.name, failed.error)));
     }
-    let noted = cx.uncancellable().edit(|project| note(project, &outcome));
+    let noted = cx.uncancellable().edit(|project| note(project, &outcome, is_silent));
     // The project can have been closed since. Its files are written
     if let Err(error) = noted {
         tracing::debug!("The result of a save wasn't noted: {error}");
@@ -79,11 +92,15 @@ pub fn save_maps(cx: &TaskContext, names: Option<&[String]>) -> Result<SaveRepor
     Ok(report)
 }
 
-fn note(project: &mut Project, outcome: &Outcome) -> Result<()> {
+fn note(project: &mut Project, outcome: &Outcome, is_silent: bool) -> Result<()> {
+    let attempt = (!is_silent).then(|| project.new_id());
     for (map, error) in outcome.errors.lock().drain(..) {
         let session = project.parts.get_mut::<MapSession>()?;
         if session.map(map).is_ok() {
-            session.save_errors.insert(map, error);
+            session.save_errors.insert(map, SaveError { attempt, ..error });
+        }
+        if let Ok(view) = project.parts.get::<MapSession>()?.map(map).map(OpenMap::view) {
+            emit(project, view, ViewChange::Active);
         }
     }
     let words = project.shared.get::<Localization>();
@@ -180,7 +197,7 @@ fn msb_file(project: &Project, map: &OpenMap, lists: Option<UnsavedLists>, outco
     let others = match others.chain(lists).collect::<Result<Vec<_>>>() {
         Ok(others) => others,
         Err(error) => {
-            outcome.errors.lock().push((doc, SaveError { message: error.message.clone(), missing: None }));
+            outcome.errors.lock().push((doc, SaveError::new(&error, None)));
             return PendingFile::failed(map.name(), vec![doc], error);
         }
     };
@@ -194,7 +211,7 @@ fn msb_file(project: &Project, map: &OpenMap, lists: Option<UnsavedLists>, outco
         let written = written.and_then(|()| others.into_iter().try_for_each(|other| (other.write)(files)));
         written.inspect_err(|error| {
             let missing = msb.ok().and_then(|msb| missing_name(&contents, &msb));
-            outcome.errors.lock().push((doc, SaveError { message: error.message.clone(), missing }));
+            outcome.errors.lock().push((doc, SaveError::new(error, missing)));
         })
     });
     file.on_saved(move |project| {
