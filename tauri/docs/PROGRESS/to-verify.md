@@ -143,6 +143,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G85 | Map Editor: a map loads from its menu, a large one in a time that is bearable, and Map Contents lists the same objects as the C#. Pins and filters made in the C# are there. Duplicate, move and delete a few objects, undo, save, and the map still loads in the game. The save check names what a deleted object leaves behind | map-shell-ui, map-list-ui, map-content-ui |
 | G86 | Map Editor, Properties: enemies, assets, regions and events show the same fields and names as in the C#. A rename with "Update references when renaming" on reaches treasures and groups. Compare with Vanilla shows a changed field. Save, and the map loads in the game | map-properties-ui |
 | G87 | Map Editor, Map Data: the counts of a large map are those of the C#. The table scrolls and sorts without a long wait. Issues, Uses and the overview look right. Chosen columns are still there after a restart | map-data-ui |
+| G88 | Map Editor, Search and Mass Edit: a search in all maps of a game ends in a bearable time and Cancel stops it soon. After a mass edit of maps that are not loaded, the game loads them and shows the change | maptools-query-massedit |
 
 ## With the real Oodle library
 

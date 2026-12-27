@@ -167,6 +167,8 @@ export interface MapActions {
   pin: (maps: string[], pinned: boolean) => void
   clearPins: () => void
   copy: (text: string) => void
+  /** In the search of all maps. */
+  search: (maps: string[]) => void
 }
 
 const directions = ['North', 'North_East', 'East', 'South_East', 'South', 'South_West', 'West', 'North_West']
@@ -257,6 +259,7 @@ export function mapMenu(chosen: ChosenMaps, clicked: string, clipboard: Shared['
       () => act.copy(maps.map(({ alias }) => alias).join('\n')),
       many('MAP_List_Copy_Map_Name', 'MAP_List_Copy_Map_Names', maps.length),
     ),
+    item('MAPQRY_Add_Map', () => act.search(names(maps)), { tip: t('MAPQRY_Add_Map_TT') }),
   )
   return items
 }
@@ -374,11 +377,21 @@ export interface FieldAbout {
   type: string
   saved: Saved | null
   about: string | null
+  /** With the index, as the tool Search finds it. */
+  field: string
+  /** Null for what has fields or items of its own. */
+  value: string | null
 }
 
 export function fieldMenu(
-  { name, type, saved }: FieldAbout,
-  act: { copy: (text: string) => void; keep: (saved: Saved) => void; paste: (saved: Saved) => void },
+  { name, type, saved, field, value }: FieldAbout,
+  act: {
+    copy: (text: string) => void
+    keep: (saved: Saved) => void
+    paste: (saved: Saved) => void
+    search: (field: string, value: string) => void
+    searchField: (field: string) => void
+  },
 ): MenuItem[] {
   const words = saved && [t(`MAP_Properties_${saved}`)]
   return [
@@ -389,8 +402,13 @@ export function fieldMenu(
           '-' as const,
         ]
       : []),
+    item('MAP_SearchTool_Search', () => act.search(field, value ?? ''), {
+      tip: t('MAPQRY_Same_Value_TT'),
+      disabled: value === null,
+    }),
     item('MAP_Properties_Copy_Name', () => act.copy(name)),
     item('MAP_Properties_Copy_Type', () => act.copy(type)),
+    item('MAPQRY_Add_Field', () => act.searchField(field), { tip: t('MAPQRY_Add_Field_TT') }),
   ]
 }
 

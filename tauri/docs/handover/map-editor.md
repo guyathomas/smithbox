@@ -22,6 +22,7 @@ the design that all editors share is in `architecture.md`.
 | map-shell-ui, map-list-ui, map-content-ui | `crates/ed-map/src/page`, `ui/src/editors/map` | The list of maps, the contents, the check before a save. [Their own page](../packages/map-page.md) |
 | map-properties-ui | `crates/ed-map/src/props`, `ui/src/editors/map/ui` | The properties of an object and what it is connected to. [Its own page](../packages/map-properties-ui.md) |
 | map-data-ui | `crates/ed-map/src/page/data`, `ui/src/editors/map/ui/data` | The entries of a type as a table. [Its own page](../packages/map-data-ui.md) |
+| maptools-query-massedit | `crates/ed-maptools/src/query`, `ui/src/editors/map/query` | Search and Mass Edit. [Its own page](../packages/maptools-query-massedit.md) |
 
 A second agent checked those up to map-actions against the C#. Commands and types are in `ui/src/bindings/ed-map/`.
 `packages.tsv` has the next ones: map-companion-banks and the map tools.
@@ -112,7 +113,6 @@ undo step and without marking the map unsaved.
 
 | What | Where |
 |---|---|
-| Nothing stops a mass edit (`sb_maps::query_core`) from writing a map while a load reads it. The load would then show the old contents as saved, and the next save would undo the mass edit. The commands of the mass edit don't exist yet; they have to look at `MapLoads` first, or the load has to notice it like `read_then` in `ed-model` (`model_core/loading.rs`) | `session/loading.rs` |
 | A load that was cancelled before its task began holds the queue until the next request | needs a change in `sb-contract` |
 | Loads and open maps have no event of their own; `ViewChange::Active` is sent for them | `session/views.rs`, `sb-contract` |
 | `enemy_by_id`, `asset_by_id`, `region_by_id`, `collision_by_id` and `next_unique` may go: nothing in C# calls their originals | `entities/find.rs` |

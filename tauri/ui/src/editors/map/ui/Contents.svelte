@@ -19,6 +19,7 @@
   import type { CreatableType, SearchProblem } from '../../../bindings/ed-map/page'
   import { actionsOf, deleteObjects } from './actions'
   import Header from './Header.svelte'
+  import { searchMaps } from '../query/find'
   import { contentsCog, editItems, item, orderItems, orders, pasteItems, saveSettings } from './menus'
   import { checkNow } from './save-check.svelte'
   import { copyText, isOf, run, useMaps, useSelection, useSettings } from './shared.svelte'
@@ -154,6 +155,7 @@
     return [
       item('MAP_List_Copy_Map_ID', () => copyText(info.name)),
       item('MAP_List_Copy_Map_Name', () => copyText(info.alias)),
+      item('MAPQRY_Add_Map', () => searchMaps(api.id, view.view, [info.name]), { tip: t('MAPQRY_Add_Map_TT') }),
       ...(shared.clipboard.count ? ['-' as const, ...pasteItems(act, shared.clipboard, target)] : []),
     ]
   }

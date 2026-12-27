@@ -21,7 +21,6 @@ Crate `ed-map`, module `props`, and `ui/src/editors/map/ui/`. The panel Properti
 ## Left for others
 
 - `map-scene`: Frame, View From Here.
-- `maptools-query-massedit`: Search for the value, Add to Property Filter.
 - Connecting back from the other map, and Add Light Atlas Entry from the panel.
 
 ## Tests

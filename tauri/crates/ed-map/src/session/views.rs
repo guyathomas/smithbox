@@ -4,6 +4,7 @@ use sb_contract::event::{ViewChange, ViewChanged};
 use sb_contract::list::SelectMode;
 use sb_contract::{AppError, Event, HistoryId, Part, Project, Result};
 
+use super::view_data::ViewData;
 use super::EDITOR;
 use crate::page::Page;
 
@@ -164,6 +165,7 @@ impl MapViews {
         if views.active == view {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
+        ViewData::forget(project, view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }

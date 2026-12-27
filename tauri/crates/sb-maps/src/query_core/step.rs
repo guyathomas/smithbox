@@ -3,13 +3,15 @@ use sb_fields::{EnumDesc, EnumRef, EnumRepr, EnumValue, FieldType, Value};
 use sb_io::{Vector2, Vector3, Vector4};
 use sb_project::vfs::Text;
 use serde::{Deserialize, Serialize};
+use ts_rs::TS;
 
 use super::number::{parse_bool, parse_number, parse_numbers};
 use super::random::RandomSource;
 use super::value::{type_name, FieldKind};
 
 /// What a step does with a value (`MsbMassEditOperator`).
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
+#[ts(rename = "MapStepOperator")]
 pub enum Operator {
     #[default]
     Set,
@@ -58,8 +60,9 @@ impl Operator {
 }
 
 /// One step of an edit: an operator with its value on a field (`MsbMassEditStep`).
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase", default)]
+#[ts(rename = "MapMassEditStep")]
 pub struct EditStep {
     /// The path of the field. A step without one does nothing.
     pub field: String,

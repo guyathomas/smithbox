@@ -18,6 +18,7 @@
   import { askAboutMissing, saveMaps, unloadAll, unloadMaps } from './files'
   import FilterDialog from './FilterDialog.svelte'
   import Header from './Header.svelte'
+  import { searchMaps } from '../query/find'
   import { loadingOf, mapMenu, mapsCog, type MapActions, type Narrowed } from './menus'
   import { copyText, isOf, run, useMaps, useSettings } from './shared.svelte'
 
@@ -103,6 +104,7 @@
       pin: (maps, pinned) => run(api.call('map/list/pin', { maps, pinned })),
       clearPins: () => run(api.call('map/list/clear-pins')),
       copy: copyText,
+      search: (maps) => searchMaps(api.id, view.view, maps),
     }
     try {
       const [chosen] = await Promise.all([

@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    { "Key": "MAPQRY_Add_Field", "Text": "Add to Property Filter" },
+    { "Key": "MAPQRY_Add_Field_TT", "Text": "Put this field into the search of all maps." },
+    { "Key": "MAPQRY_Add_Map", "Text": "Add to Map Filter" },
+    { "Key": "MAPQRY_Add_Map_TT", "Text": "Search only in this map and the others that were added, in the search of all maps." },
+    { "Key": "MAPQRY_Same_Value_TT", "Text": "Find the objects of the loaded maps with this value in the field." },
+    { "Key": "MAPQRY_Comparison", "Text": "How to compare" },
+    { "Key": "MAPQRY_Is_Loading", "Text": "{0} is being loaded. Try again when it is there." },
+    { "Key": "MAPQRY_Is_Written", "Text": "Mass Edit is writing {0}. Load it again when that is done." },
+    { "Key": "MAPQRY_Operator", "Text": "Operation" },
+    { "Key": "MAPQRY_Stopped", "Text": "The search was stopped, so there may be more." },
+    { "Key": "MAPQRY_Apply_Stopped", "Text": "The edit was stopped. The maps after that are as they were." },
+    { "Key": "MAPQRY_Failed", "Text": "These maps couldn't be read: {0}" }
+  ]
+}

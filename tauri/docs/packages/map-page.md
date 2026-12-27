@@ -38,7 +38,7 @@ history. C#: `MapEditorScreen`, `MapEditorView`, `MapListView`, `MapTargetPicker
 ## Left for others
 
 - `map-scene`: the viewport and its menus, Frame, Pull to Camera, the outlines of tiles.
-- `maptools-*`: the other tools, their entries in the Edit menu, "Add to Map Filter", the button Map Information, new lights, fog volumes and edges.
+- `maptools-*`: the other tools, their entries in the Edit menu, the button Map Information, new lights, fog volumes and edges.
 
 ## Different on purpose
 

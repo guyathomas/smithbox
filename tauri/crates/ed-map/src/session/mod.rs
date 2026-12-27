@@ -23,6 +23,7 @@ mod snapshot;
 #[cfg(test)]
 mod tests;
 mod unloading;
+mod view_data;
 mod views;
 
 use std::collections::HashMap;
@@ -42,13 +43,14 @@ pub use edit::{MapEdit, NewValue};
 pub use entity::{Entity, EntityData, Node};
 pub use kinds::{EntityKind, FileKind};
 pub(crate) use loading::remove_dead;
-pub use loading::{load_map, load_maps, LoadOptions, LoadProgress, MapLoads};
+pub use loading::{hold_closed, load_map, load_maps, ClosedMaps, LoadOptions, LoadProgress, MapLoads};
 pub use navigate::navigate;
 pub use open_map::{NewEntity, OpenFile, OpenMap, Placed};
 pub use saving::{save_maps, MissingName, SaveError};
 pub use selection::select;
 pub use services::{HeldMaps, TaskMaps};
 pub use unloading::{close_view, unload_all, unload_maps, Unloaded, UnsavedAnswer};
+pub use view_data::ViewData;
 pub(crate) use views::emit;
 pub use views::{history, MapView, MapViews};
 

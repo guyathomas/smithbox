@@ -8,6 +8,7 @@
   import Compare from './Compare.svelte'
   import Connections from './Connections.svelte'
   import Header from './Header.svelte'
+  import { searchField, searchValue } from '../query/find'
   import { fieldMenu, propertiesCog, type FieldAbout } from './menus'
   import References from './References.svelte'
   import { copyText, isOf, run, useMaps, useSettings } from './shared.svelte'
@@ -59,7 +60,13 @@
       settings.set({ [`Saved${saved}` as const]: { X, Y, Z } })
     }
     const paste = (value: Saved) => run(api.call('map/object/apply-saved', { objects, value }))
-    return fieldMenu(about.data as FieldAbout, { copy: copyText, keep, paste })
+    return fieldMenu(about.data as FieldAbout, {
+      copy: copyText,
+      keep,
+      paste,
+      search: (field, value) => run(searchValue(api, view.view, field, value)),
+      searchField: (field) => searchField(api.id, view.view, field),
+    })
   }
 
   // Reading the game's map takes a moment, so it waits until it is asked for

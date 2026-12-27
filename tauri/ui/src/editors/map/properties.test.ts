@@ -64,7 +64,7 @@ const entity = (id: number, name: string): EntityInfo => ({
 const field = (name: string, saved: string | null = null) => ({
   kind: 'Custom' as const,
   name: 'map/field',
-  data: { name, type: 'Vector3', saved, about: null },
+  data: { name, type: 'Vector3', saved, about: null, field: name, value: '1,2.5,3' },
 })
 
 let project = 1500

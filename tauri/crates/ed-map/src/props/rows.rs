@@ -9,6 +9,7 @@ use sb_core::props::{integer_range, rows_of, short_name, FieldOfRow, RowOptions,
 use sb_core::reference_helpers::convert_to_i64;
 use sb_fields::{Access, FieldDesc, FieldPath, FieldType, Object, Value};
 use sb_maps::meta::{FieldMeta, MapData};
+use sb_maps::query_core::value_text;
 use sb_settings::settings::MapEditorSettings;
 use sb_settings::{Localization, Settings};
 use serde_json::json;
@@ -172,7 +173,15 @@ impl Dresser<'_> {
             Some((min, max)) => format!("{}: {ty} ({min} – {max})", of.field.name),
             None => format!("{}: {ty}", of.field.name),
         });
-        let data = json!({ "name": of.field.name, "type": ty.to_string(), "saved": saved, "about": about });
+        // What the tool Search would look for
+        let field = match of.index {
+            Some(index) => format!("{}[{index}]", of.field.name),
+            None => of.field.name.to_string(),
+        };
+        let value = of.value.filter(|value| !matches!(value, Value::Object(_) | Value::Array(_))).map(value_text);
+        let data = json!({
+            "name": of.field.name, "type": ty.to_string(), "saved": saved, "about": about, "field": field, "value": value,
+        });
         row.decorations.push(Decoration::Custom { name: "map/field".to_owned(), data });
         if let (FieldType::AnyOf(_, types), None) = (ty, of.index) {
             let types: Vec<_> = types.iter().map(|ty| short_name(&ty.name)).collect();

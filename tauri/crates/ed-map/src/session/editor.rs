@@ -11,7 +11,7 @@ use super::loading::MapLoads;
 use super::navigate::navigate;
 use super::selection::select;
 use super::unloading::unload_map;
-use super::{history, saving, MapSession, MapViews, OpenMap, EDITOR};
+use super::{history, saving, MapSession, MapViews, OpenMap, ViewData, EDITOR};
 use crate::break_data::BreakTemplates;
 use crate::check_search::VanillaMaps;
 use crate::generators::LoadedGenerators;
@@ -80,6 +80,7 @@ impl Editor for MapEditor {
         project.parts.remove::<BreakTemplates>();
         project.parts.remove::<Lists>();
         project.parts.remove::<Stored>();
+        project.parts.remove::<ViewData>();
     }
 
     fn unsaved(&self, project: &Project) -> Vec<UnsavedFile> {

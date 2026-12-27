@@ -139,7 +139,10 @@ fn fields_are_shown_with_what_they_stand_for() {
     // The name is above the fields
     let paths: Vec<_> = world.rows(&[enemy]).iter().map(|row| row["path"].as_str().unwrap().to_owned()).collect();
     assert!(!paths.contains(&"Name".to_owned()), "{paths:?}");
-    assert_eq!(custom(&world.row(enemy, "Position"), "map/field")["saved"], "Position");
+    let position = custom(&world.row(enemy, "Position"), "map/field");
+    assert_eq!(position["saved"], "Position");
+    assert_eq!(position["field"], "Position");
+    assert_eq!(position["value"].as_str().unwrap().split(',').count(), 3);
 
     let treasure = world.row(world.object(MAP, "treasure"), "TreasurePartName");
     let link = format!("AEG099_610_9000 > map/select/{MAP}/AEG099_610_9000/Part");

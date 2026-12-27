@@ -76,6 +76,16 @@ pub struct World {
 impl World {
     /// The files are below the project's folder.
     pub fn new(game: ProjectType, files: &[(String, Vec<u8>)], params: &[(&str, Vec<Row>)]) -> Self {
+        Self::with(game, files, params, |_| {})
+    }
+
+    /// `more` registers other crates.
+    pub fn with(
+        game: ProjectType,
+        files: &[(String, Vec<u8>)],
+        params: &[(&str, Vec<Row>)],
+        more: fn(&mut Registry),
+    ) -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let name = format!("ed-map-param-links-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
         let folder = std::env::temp_dir().join(name);
@@ -106,6 +116,7 @@ impl World {
         registry.module("sb-core/props", sb_core::props::register);
         ed_param::register(&mut registry);
         ed_map::register(&mut registry);
+        more(&mut registry);
         let host = Host::new(shared, registry);
         let fill = |project: &mut Project| {
             project.parts.insert(model.files.clone());

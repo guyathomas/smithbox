@@ -2,6 +2,7 @@ use std::collections::HashSet;
 use std::ops::ControlFlow;
 
 use serde::{Deserialize, Serialize};
+use ts_rs::TS;
 
 use super::compare::{Comparison, TextTest, ValueTest};
 use super::entry::{Category, Entry};
@@ -53,7 +54,8 @@ pub trait QueryFilter: Send + Sync {
 }
 
 /// Which of a map's lists to go through (`MsbQueryCategory`).
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
+#[ts(rename = "MapQueryCategory")]
 pub enum QueryCategory {
     #[default]
     All,
@@ -75,8 +77,9 @@ impl QueryCategory {
 
 /// The inputs of the map search (`MsbQuery`). With a field or a value it finds the fields that match, and otherwise
 /// entries.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase", default)]
+#[ts(rename = "MapQuery")]
 pub struct Query {
     pub map: String,
     pub category: QueryCategory,
@@ -179,8 +182,9 @@ impl EntryTest {
 
 /// A condition on the fields of an entry: one of those with the name has to compare with the value
 /// (`MsbMassEditCondition`).
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase", default)]
+#[ts(rename = "MapCondition")]
 pub struct Condition {
     pub field: String,
     pub comparison: Comparison,
@@ -196,8 +200,9 @@ impl Condition {
 
 /// What a mass edit is to find (`MsbMassEditFilter`): entries that meet all conditions. The matches keep their fields
 /// for [`plan`](super::plan()).
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase", default)]
+#[ts(rename = "MapMassEditFilter")]
 pub struct MassEditFilter {
     pub map: String,
     pub category: QueryCategory,
