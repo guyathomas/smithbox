@@ -50,14 +50,14 @@ pub struct OfScope {
 }
 
 /// The map that a view shows, if it is loaded there.
-pub(super) fn shown_map(project: &Project, view: u32) -> Result<Option<&OpenMap>> {
+pub(crate) fn shown_map(project: &Project, view: u32) -> Result<Option<&OpenMap>> {
     let name = project.parts.get::<MapViews>()?.get(view)?.map();
     let session = project.parts.get::<MapSession>()?;
     Ok(name.and_then(|name| session.find(name)).filter(|map| map.view() == view))
 }
 
 /// The selected objects that are entries of a map's lists, with their maps.
-pub(super) fn selected_entries(project: &Project, view: u32) -> Result<Vec<(&OpenMap, u32)>> {
+pub(crate) fn selected_entries(project: &Project, view: u32) -> Result<Vec<(&OpenMap, u32)>> {
     let session = project.parts.get::<MapSession>()?;
     let entry = |object: &u32| {
         let map = session.map_of(*object).ok()?;

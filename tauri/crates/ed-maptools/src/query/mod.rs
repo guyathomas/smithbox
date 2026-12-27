@@ -6,7 +6,7 @@
 mod mass_edit;
 mod plan;
 mod rows;
-mod scope;
+pub(crate) mod scope;
 mod search;
 
 pub use mass_edit::{Applied, FailedMap, FoundState, MassEditAction, MassEditState};

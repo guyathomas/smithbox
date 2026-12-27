@@ -91,6 +91,13 @@ impl World {
         let folder = std::env::temp_dir().join(name);
         fs::create_dir_all(folder.join("game")).unwrap();
         fs::write(folder.join("game/regulation.bin"), regulation(game, params)).unwrap();
+        if game == ProjectType::AC6 {
+            for name in ["systemparam", "graphicsconfig", "eventparam"] {
+                let folder = folder.join("project/param").join(name);
+                fs::create_dir_all(&folder).unwrap();
+                fs::write(folder.join(format!("{name}.parambnd.dcx")), regulation(game, &[])).unwrap();
+            }
+        }
         for (path, data) in files {
             let path = folder.join("project").join(path);
             fs::create_dir_all(path.parent().unwrap()).unwrap();

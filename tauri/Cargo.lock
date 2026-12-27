@@ -1420,10 +1420,12 @@ dependencies = [
  "sb-params",
  "sb-project",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "tracing",
  "ts-rs",
+ "uuid",
 ]
 
 [[package]]

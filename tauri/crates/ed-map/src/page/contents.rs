@@ -557,15 +557,20 @@ fn set_visible(project: &mut Project, args: SetVisible) -> Result<()> {
             }
         }
     };
+    show_objects(project, args.view, &objects, args.visible)
+}
+
+/// Shows or hides objects in the viewports.
+pub fn show_objects(project: &mut Project, view: u32, objects: &[u32], visible: bool) -> Result<()> {
     let hidden = &mut project.parts.get_mut::<Lists>()?.hidden;
     for object in objects {
-        if args.visible {
-            hidden.remove(&object);
+        if visible {
+            hidden.remove(object);
         } else {
-            hidden.insert(object);
+            hidden.insert(*object);
         }
     }
-    emit(project, args.view, ViewChange::Filter);
+    emit(project, view, ViewChange::Filter);
     Ok(())
 }
 

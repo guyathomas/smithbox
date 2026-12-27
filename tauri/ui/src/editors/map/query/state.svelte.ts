@@ -1,4 +1,3 @@
-import { onEvent, type ProjectId } from '$lib/api'
 import { Job } from '$lib/shell'
 import type {
   MapCondition,
@@ -12,6 +11,7 @@ import type {
   MapSearchMode,
   MapSearchState,
 } from '../../../bindings/ed-maptools/query'
+import { perView } from '../ui/per-view'
 
 const newCondition = (comparison: MapCondition['comparison']): MapCondition => ({
   field: '',
@@ -148,30 +148,7 @@ class Forms {
   readonly massEdit = new MassEditForm()
 }
 
-const all = new Map<string, Forms>()
-
-export function formsOf(project: ProjectId, view: number): Forms {
-  watch()
-  const key = `${project}/${view}`
-  const forms = all.get(key) ?? new Forms()
-  all.set(key, forms)
-  return forms
-}
-
-let isWatched = false
-
-/** The next view can get the number of one that was closed. */
-function watch() {
-  if (isWatched) return
-  isWatched = true
-  onEvent('view-changed', ({ project, editor, view, change }) => {
-    if (editor === 'map' && change === 'Closed') all.delete(`${project}/${view}`)
-  })
-  onEvent('projects-changed', ({ open }) => {
-    const isOpen = (key: string) => open.some(({ id }) => key.startsWith(`${id}/`))
-    for (const key of [...all.keys()]) if (!isOpen(key)) all.delete(key)
-  })
-}
+export const formsOf = perView(() => new Forms())
 
 /** Whatever order the keys are in: what comes back from Rust has another one. */
 const sorted = (value: unknown): unknown => {

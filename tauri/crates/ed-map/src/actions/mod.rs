@@ -53,7 +53,7 @@ pub use fields::{add_item, copy_array, edit_property, remove_item, set_field, se
 pub(crate) use fields::{can_set, fields_of, Fields};
 pub use ids::{IdOptions, UsedIds};
 pub use light_atlas::{atlas_entries, atlas_files};
-pub use lists::{ChangedLists, UnsavedLists};
+pub use lists::{change_groups, ChangedLists, UnsavedLists};
 pub use names::{name_clashes, PartNumber, PartNumbers, UsedNames};
 pub use new_atlas_entry::{add_atlas_entry, atlas_regions, bake_of, can_add_atlas_entry, NewAtlasEntry};
 pub use order::{reorder, Direction};

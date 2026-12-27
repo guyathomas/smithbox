@@ -123,6 +123,8 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
     'map/contents/reveal': () => 21,
     'map/contents/set-visible': nothing,
     'map/selection': () => ({ objects: [20], hasLights: false, hasOrder: true }),
+    'map/selection/about': () => ({ count: 1, hasModel: true, hasLayer: false, partner: 'Collision' }),
+    'map/names/available': () => false,
     'map/select': nothing,
     'map/light-files': () => [{ node: 70, name: 'm10_0000' }],
     'map/object/copied': () => clipboard,

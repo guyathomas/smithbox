@@ -108,6 +108,11 @@ fn flag(is_it: bool) -> String {
 }
 
 /// Tells every view that its lists are other ones now.
+/// Tells that the page of a view looks different, for the tools of other crates.
+pub fn tell(project: &Project, view: u32) {
+    emit(project, view, ViewChange::Filter);
+}
+
 pub(crate) fn emit_to_all(project: &Project) {
     let views = project.parts.get::<MapViews>().map(|views| views.open_views().map(|(view, _)| view).collect());
     for view in views.unwrap_or_else(|_| Vec::new()) {

@@ -1,8 +1,12 @@
 use std::collections::BTreeMap;
 
-use sb_contract::{Part, Project, Result};
+use sb_contract::{AppError, Part, Project, Result};
 use sb_maps::meta::{MapData, MapGroupEntry, MapGroupsList, MapObjectNames, ProjectList, RenamedInGroup};
+use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{ProjectFiles, VfsPath};
+use sb_settings::Localization;
+
+use crate::page::emit_to_all;
 
 /// A change to what the project keeps about the objects of a map, beside the map. Doing it gives its opposite.
 #[derive(Debug, Clone, PartialEq)]
@@ -131,6 +135,34 @@ impl ChangedLists {
             changes.drain(..count.min(changes.len()));
         }
     }
+}
+
+/// Changes the selection groups as the user wants, and writes them. If that fails they are as before.
+///
+/// The file gets no names and groups of maps that aren't saved: those are written with their map.
+pub fn change_groups(project: &mut Project, change: impl FnOnce(&mut MapGroupsList)) -> Result<()> {
+    let old = &project.parts.get::<MapData>()?.groups;
+    let mut new = old.clone();
+    change(&mut new);
+    if new == *old {
+        return Ok(());
+    }
+    let mut saved = new.clone();
+    if let Ok(changed) = project.parts.get::<ChangedLists>() {
+        for (map, changes) in &changed.opposites {
+            for change in changes.iter().rev() {
+                change.clone().apply_to_groups(&mut saved, map);
+            }
+        }
+    }
+    let words = project.shared.get::<Localization>();
+    saved.save(&project.parts.get::<ProjectModel>()?.files).map_err(|error| {
+        let message = words.format("MAP_Data_Setup_Failed_Write_Map_Object_Selections", &[&MapGroupsList::PATH]);
+        AppError { message, ..error.clone().with_details(error.message) }
+    })?;
+    project.parts.get_mut::<MapData>()?.groups = new;
+    emit_to_all(project);
+    Ok(())
 }
 
 impl UnsavedLists {
