@@ -12,6 +12,7 @@ use sb_render::collision::{hit_filter_color, CollisionResource, NavmeshResource}
 use sb_render::debug_primitives::{Marker, Markers, Primitive, PrimitiveProxy};
 use sb_render::flver_model::ModelResource;
 use sb_render::fog::FogBox;
+use sb_render::lighting::LightmapBinding;
 use sb_render::mesh_proxies::{MeshLook, MeshProxy, MeshScene, MeshSource, ModelFilter};
 use sb_render::resources::Resources;
 use sb_render::scene_core::{RenderSet, SceneResources, SelectableId};
@@ -50,6 +51,22 @@ struct Thing {
     instead: Vec<Line>,
     dress: Worn,
     seen: Seen,
+    light: PartLight,
+}
+
+/// What lights a part differently from the others
+#[derive(Clone, Default)]
+pub(super) struct PartLight {
+    /// The number of its lighting, 0 for that of the view
+    pub set: u8,
+    pub lightmaps: Option<Arc<LightmapBinding>>,
+}
+
+impl PartialEq for PartLight {
+    fn eq(&self, other: &Self) -> bool {
+        let pointer = |light: &Self| light.lightmaps.as_ref().map(Arc::as_ptr);
+        (self.set, pointer(self)) == (other.set, pointer(other))
+    }
 }
 
 struct Piece {
@@ -132,6 +149,15 @@ impl Piece {
             look.groups.clone_from(&seen.groups);
             (look.casts_shadow, look.receives_shadow) = (seen.shadow.casts, seen.shadow.receives);
             look.collision_color = seen.color;
+        });
+    }
+}
+
+impl Piece {
+    fn light(&self, light: &PartLight) {
+        self.proxy.change(|look| {
+            look.lighting_set = light.set;
+            look.lightmaps.clone_from(&light.lightmaps);
         });
     }
 }
@@ -225,6 +251,7 @@ impl Shown {
             instead: Vec::new(),
             dress: Worn::default(),
             seen,
+            light: PartLight::default(),
         };
         if drawn.dress.fog.is_some() {
             if self.fog.is_none() {
@@ -305,6 +332,17 @@ impl Shown {
         parts.into_iter().flatten().filter_map(line).collect()
     }
 
+    /// Lights the parts as this says, and those that aren't in it like the view
+    pub fn light(&mut self, mut lights: HashMap<u32, PartLight>) {
+        for (id, thing) in &mut self.things {
+            let light = lights.remove(id).unwrap_or_default();
+            if thing.light != light {
+                thing.meshes.iter().for_each(|piece| piece.light(&light));
+                thing.light = light;
+            }
+        }
+    }
+
     /// Changes what the objects show beside themselves. Returns what has to be worked out for that.
     pub fn dress(&mut self, wanted: &Wanted) -> Vec<Asked> {
         self.things.iter_mut().flat_map(|(id, thing)| thing.dress.ask(*id, wanted)).collect()
@@ -334,6 +372,7 @@ impl Shown {
         if matches!(&thing.drawn.shape, Shape::Composite { appearance, .. } if *appearance == of.appearance) {
             let piece = Piece { proxy, place: Matrix4x4::IDENTITY };
             piece.show(&thing.seen);
+            piece.light(&thing.light);
             thing.meshes = vec![piece];
         }
     }
@@ -409,6 +448,12 @@ impl Shown {
     #[cfg(test)]
     pub fn dress_of(&self, object: u32) -> Option<&Worn> {
         Some(&self.things.get(&object)?.dress)
+    }
+
+    /// What its model is drawn with
+    #[cfg(test)]
+    pub fn mesh_of(&self, object: u32) -> MeshLook {
+        self.things[&object].meshes[0].proxy.look()
     }
 
     /// How many lines of an object are seen

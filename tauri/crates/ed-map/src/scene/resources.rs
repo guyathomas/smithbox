@@ -21,6 +21,7 @@ use sb_settings::{Localization, MapEditorSettings, Settings};
 
 use super::drawn::{file_stem, Drawn, Shape};
 use super::dress::DressFiles;
+use super::light::LightFiles;
 use super::picture::MapPicture;
 use crate::companion_banks::{prefab_members, PrefabMember};
 use crate::dressing::fog::texture_binder;
@@ -36,6 +37,7 @@ pub(super) struct MapResources {
     /// The document that a collision resource was made of last, if that isn't its file
     edited: Mutex<HashMap<String, Arc<HavokDocument>>>,
     pub dressing: Arc<DressFiles>,
+    pub light: Arc<LightFiles>,
 }
 
 impl MapResources {
@@ -66,6 +68,7 @@ impl MapResources {
             prefabs: Mutex::default(),
             edited: Mutex::default(),
             dressing: Arc::default(),
+            light: Arc::default(),
         })
     }
 
@@ -192,7 +195,7 @@ impl MapResources {
     }
 
     /// Only the textures that something has asked for: about half of what is in the files isn't used by the models of the map
-    fn load_textures(&self, settings: &Settings, map: &str, models: &[String]) -> Load {
+    pub fn load_textures(&self, settings: &Settings, map: &str, models: &[String]) -> Load {
         if !settings.viewport.Viewport_Enable_Texturing {
             return Load::finished();
         }

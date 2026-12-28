@@ -3,6 +3,7 @@
 use std::f32::consts::PI;
 
 use sb_containers::binder::Bnd4;
+use sb_containers::read_file;
 use sb_contract::Result;
 use sb_io::{Matrix4x4, Quaternion, SoulsFile, Vector3};
 use sb_mapfiles::edge::EdgeType;
@@ -111,7 +112,7 @@ pub fn segment([start, end]: [Vector3; 2], radius: f32) -> Matrix4x4 {
 
 /// The edges of an object, which are in its own binder. `None` for one without any.
 pub fn read_object_edges(project: &ProjectModel, path: &VfsPath) -> Result<Option<Edge>> {
-    let binder = Bnd4::from_bytes(&project.files.fs().read(path)?)?;
+    let binder: Bnd4 = read_file(&project.files.fs().read(path)?)?.0;
     let is_edge = |name: &String| name.to_ascii_lowercase().ends_with(".edge");
     let file = binder.files.iter().find(|file| file.name.as_ref().is_some_and(is_edge));
     Ok(file.map(|file| Edge::from_bytes(&file.bytes)).transpose()?)

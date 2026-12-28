@@ -5,8 +5,9 @@ use std::sync::Arc;
 
 use ed_param::bank::ParamBanks;
 use parking_lot::Mutex;
+use sb_containers::read_file;
 use sb_contract::{Project, Result};
-use sb_io::{Color, SoulsFile, Vector2, Vector3, Vector4};
+use sb_io::{Color, Vector2, Vector3, Vector4};
 use sb_params::Value as Cell;
 use sb_project::project_model::{FileKind, ProjectModel};
 use sb_scripts::gparam::{Field, FieldValue, FieldValues, Gparam, Param};
@@ -27,7 +28,7 @@ impl StoredGparams {
         let read = || -> Result<Option<Gparam>> {
             let Some(file) = file else { return Ok(None) };
             let fs = project.files.fs();
-            fs.exists(&file.path).then(|| Ok(Gparam::from_bytes(&fs.read(&file.path)?)?)).transpose()
+            fs.exists(&file.path).then(|| Ok(read_file(&fs.read(&file.path)?)?.0)).transpose()
         };
         let read = read().unwrap_or_else(|error| {
             tracing::error!("{name}: {error}");
@@ -160,6 +161,17 @@ impl FromReading for f32 {
     }
 }
 
+impl FromReading for i32 {
+    fn take(reading: Reading) -> Option<Self> {
+        let number = match reading {
+            Reading::Number(number) => number.round_ties_even(),
+            Reading::Bool(is_on) => f64::from(u8::from(is_on)),
+            _ => return None,
+        };
+        (f64::from(i32::MIN)..=f64::from(i32::MAX)).contains(&number).then_some(number as i32)
+    }
+}
+
 impl FromReading for u32 {
     fn take(reading: Reading) -> Option<Self> {
         let number = match reading {
@@ -230,6 +242,24 @@ fn around<T>(values: &[FieldValue<T>], id: i32, hours: f32) -> Option<(&FieldVal
         return Some((previous, previous, 0.0));
     }
     Some((previous, next, within_a_day(hours - previous.time_of_day) / span))
+}
+
+/// The numbers of the times before and after a time of day, and how far it is from the first to the second, for a number that names
+/// something
+pub fn keys_around(field: &Field, id: i32, hours: f32) -> Option<(i32, i32, f32)> {
+    macro_rules! around {
+        ($($kind:ident)*) => {
+            match &field.values {
+                $(FieldValues::$kind(values) => {
+                    let (from, to, amount) = around(values, id, hours)?;
+                    let [from, to] = [from, to].map(|key| i32::take(Reading::Number(key.value as f64)));
+                    Some((from?, to?, amount))
+                })*
+                _ => None,
+            }
+        };
+    }
+    around!(Sbyte Short Int Long Byte Ushort Uint Ulong Float Double)
 }
 
 /// The value of a field for an ID at a time of day, between the two that are nearest to it. Whole numbers and switches don't change

@@ -15,6 +15,7 @@ mod commands;
 mod drawn;
 mod dress;
 mod groups;
+mod light;
 mod owner;
 mod picture;
 mod resources;
@@ -88,6 +89,8 @@ struct Open {
     handle: ViewportHandle,
     /// The project may have something new
     is_stale: AtomicBool,
+    /// Something that lights the maps is there, or another one
+    has_new_light: AtomicBool,
     /// The objects whose files were loaded since the last picture
     loaded: Mutex<Vec<u32>>,
     /// What was worked out for them since then
@@ -141,6 +144,7 @@ impl MapScenes {
                 view,
                 handle: stage.viewport.clone(),
                 is_stale: true.into(),
+                has_new_light: false.into(),
                 loaded: Mutex::default(),
                 dressed: Mutex::default(),
                 shown: Mutex::new(Shown::new(stage)),
@@ -197,6 +201,7 @@ impl EventSink for Listener {
                 let is_ours = change.project == scenes.project;
                 if let (true, Some(resources)) = (is_ours, scenes.resources.lock().as_ref()) {
                     resources.dressing.forget_saved();
+                    resources.light.forget_saved();
                 }
                 is_ours
             }

@@ -22,7 +22,8 @@ the drawing part of `Entity` and `MsbEntity`.
 - `Shared.menus` has the menu of an object and that of an empty place, for whatever shows objects outside the contents.
 - An object needs new meshes only when its `Shape` changes. Everything else changes the ones it has.
 - Grass, walls, edges, fog and region filters are in [map-scene-dressing](map-scene-dressing.md).
-- Still to come: lighting (map-lighting), moving with keys (maptools-transform), what
+- What lights it in Game mode is in [map-lighting](map-lighting.md).
+- Still to come: moving with keys (maptools-transform), what
   the overlays show (maptools-visibility-overlays) and other groups (maptools-display-groups). The filters for some of these are there already.
 
 Never lock the project while `Open::shown` is locked.

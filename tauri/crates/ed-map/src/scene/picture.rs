@@ -12,6 +12,7 @@ use sb_viewport::{without_children, Transform};
 
 use super::drawn::{file_stem, read_drawn, Drawn, FindPrefab};
 use super::dress::{DressFiles, Wanted};
+use super::light::{LitPlaces, SceneLight};
 use crate::entities::{self, Places};
 use crate::havok_banks::{HavokFile, HavokFiles};
 use crate::page;
@@ -29,6 +30,7 @@ pub(super) struct Picture {
     pub is_loading: bool,
     /// What the objects should show beside themselves
     pub wanted: Wanted,
+    pub light: SceneLight,
     settings: Option<Arc<Settings>>,
 }
 
@@ -37,6 +39,7 @@ pub(super) struct MapPicture {
     pub name: String,
     pub objects: Vec<(u32, Drawn)>,
     pub collision: Vec<CollisionFile>,
+    pub lit: LitPlaces,
     changes: u64,
 }
 
@@ -80,13 +83,14 @@ impl Picture {
             let collision = collision(project, map)?;
             let is_current =
                 |old: &MapPicture| is_same && !has_rows && old.changes == map.changes() && old.collision == collision;
-            maps.push(match old.filter(is_current) {
-                Some(old) => old,
-                None => MapPicture {
+            maps.push(match old {
+                Some(old) if is_current(&old) => old,
+                old => MapPicture {
                     map: map.id(),
                     name: map.name().to_owned(),
                     objects: read_drawn(project, map, prefab)?,
                     collision,
+                    lit: LitPlaces::read(project, map, old.as_ref().map(|old| &old.lit))?,
                     changes: map.changes(),
                 },
             });
@@ -100,6 +104,7 @@ impl Picture {
             movable: movable(project, shown.objects())?,
             is_loading: progress.total > progress.done,
             wanted,
+            light: SceneLight::read(project, view, &settings.viewport, &dressing.gparams)?,
             settings: Some(settings),
         })
     }

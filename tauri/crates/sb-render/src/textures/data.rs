@@ -222,6 +222,26 @@ impl TextureData {
         self.levels = (0..).zip(&levels).take_while(is_shown).count() as u32;
     }
 
+    /// A volume of colours that weren't read from a file, along x, then y, then z. In half precision, as not every graphics
+    /// card can blend between more exact ones.
+    pub fn volume([width, height, depth]: [u32; 3], colors: &[[f32; 4]]) -> Self {
+        assert_eq!(colors.len(), width as usize * height as usize * depth as usize);
+        let bytes: Arc<[u8]> =
+            colors.iter().flatten().flat_map(|part| half::f16::from_f32(*part).to_le_bytes()).collect();
+        Self {
+            kind: TextureKind::Volume,
+            format: TextureFormat::Rgba16Float,
+            width,
+            height,
+            depth,
+            levels: 1,
+            legacy_srgb_bc1: false,
+            layer_size: bytes.len(),
+            bytes,
+            start: 0,
+        }
+    }
+
     /// Of the first level, in whole blocks. Volumes have their depth here, others 1.
     pub fn size(&self) -> Extent3d {
         let size = Extent3d { width: self.width, height: self.height, depth_or_array_layers: self.depth };

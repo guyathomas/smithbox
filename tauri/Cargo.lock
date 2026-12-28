@@ -1381,6 +1381,7 @@ dependencies = [
  "ed-preview",
  "ed-text",
  "fancy-regex",
+ "half",
  "indexmap",
  "parking_lot",
  "rayon",

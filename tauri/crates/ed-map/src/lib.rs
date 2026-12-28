@@ -11,6 +11,7 @@ pub mod dressing;
 pub mod entities;
 pub mod generators;
 pub mod havok_banks;
+pub mod lighting;
 pub mod page;
 pub mod param_links;
 pub mod placement_rules;

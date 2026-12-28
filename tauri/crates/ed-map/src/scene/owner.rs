@@ -14,10 +14,11 @@ use sb_render::debug_primitives::{Marker, Markers, PrimitiveProxy};
 use sb_render::mesh_proxies::MeshProxy;
 use sb_render::presenter::Change;
 use sb_render::scene_core::{RenderSet, SelectableId};
-use sb_render::viewport_host::{Stage, ViewportOwner};
+use sb_render::viewport_host::{Stage, Surroundings, ViewportOwner};
 use sb_settings::{GizmosMode, GizmosSpace, MapEditorSettings, RenderFilter, Settings, ViewportSettings};
 use sb_viewport::{selection_place, Drag, GizmoChoice, GizmoTarget, ObjectKind, Transform, ViewportCamera};
 
+use super::light::Light;
 use super::picture::{dragged, place_of, Picture};
 use super::resources::MapResources;
 use super::shown::{Composite, State};
@@ -36,10 +37,19 @@ pub(super) struct Owner {
     moved: Option<HashMap<u32, Matrix4x4>>,
     filters: Vec<(RenderFilter, bool)>,
     orb: Option<PrimitiveProxy>,
+    pub light: Light,
 }
 
 impl Owner {
     pub fn new(stage: &Stage, project: ProjectId, open: Arc<Open>, resources: &Arc<MapResources>) -> Self {
+        let light = {
+            let open = open.clone();
+            let again = move || {
+                open.has_new_light.store(true, Relaxed);
+                open.handle.changed();
+            };
+            Light::new(resources, Arc::new(again))
+        };
         Self {
             stage: stage.clone(),
             project,
@@ -49,6 +59,7 @@ impl Owner {
             moved: None,
             filters: Vec::new(),
             orb: None,
+            light,
         }
     }
 
@@ -71,7 +82,15 @@ impl Owner {
                 return self.open.shown.lock().clear();
             }
         }
+        let has_new_textures = self.light.set_scene(std::mem::take(&mut self.picture.light));
         self.show(&settings);
+        if has_new_textures {
+            // The maps can be there already
+            for map in &self.picture.maps {
+                self.resources.load_textures(&settings, &map.name, &[]);
+            }
+        }
+        self.light(&settings);
         self.dress();
         if had.iter().any(|map| !self.picture.maps.iter().any(|now| now.map == *map)) {
             self.resources.resources.unload_unused();
@@ -103,6 +122,12 @@ impl Owner {
             };
             self.resources.load(settings, &map.name, &map.name, &drawn, then);
         }
+    }
+
+    /// Shows as much of the light as is there
+    fn light(&mut self, settings: &Settings) {
+        let parts = self.light.update(&self.picture.maps, settings);
+        self.open.shown.lock().light(parts);
     }
 
     /// Has worked out what the objects should show and don't yet
@@ -292,9 +317,16 @@ impl ViewportOwner for Owner {
         let settings = self.settings();
         self.take_loaded(&settings);
         self.take_dressed(&settings);
+        if self.open.has_new_light.swap(false, Relaxed) {
+            self.light(&settings);
+        }
         self.filter(&settings.map_editor);
         self.place_orb(camera, &settings);
         Change::None
+    }
+
+    fn surroundings(&self) -> Surroundings<'_> {
+        self.light.surroundings()
     }
 
     fn refuses_edits(&self) -> bool {
