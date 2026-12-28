@@ -41,6 +41,8 @@ use crate::dressing::edges::edge_markers;
 use crate::havok_banks::{read_files, replace_files, NewContent};
 use crate::session::{self, history, load_map, FileKind, LoadOptions, MapSession, MapViews};
 
+mod light;
+
 const MAP: &str = "m10_00_00_00";
 
 /// A card for one test. The validation layers can crash when two are there at a time.
@@ -202,6 +204,12 @@ fn with_card(gpu: &TestGpu) -> (World, DocId) {
 }
 
 fn world_with(gpu: &TestGpu, game: ProjectType, files: &[(String, Vec<u8>)]) -> (World, DocId) {
+    let world = world_of(gpu, game, files);
+    let map = load(&world, MAP);
+    (world, map)
+}
+
+fn world_of(gpu: &TestGpu, game: ProjectType, files: &[(String, Vec<u8>)]) -> World {
     let world = World::with(game, files, &[], |r| {
         ed_material::register(r);
         ed_preview::register(r);
@@ -210,26 +218,25 @@ fn world_with(gpu: &TestGpu, game: ProjectType, files: &[(String, Vec<u8>)]) -> 
     let extensions = world.host.shared.services::<dyn ProjectExtension>();
     let open = |project: &mut Project| extensions.iter().try_for_each(|other| other.opened(&world.host, project));
     world.host.edit_project(world.id, open).unwrap();
-    let textures = TableSizes { textures: 64, cubes: 4, volumes: 4, fill_up: false };
-    let sizes = SceneSizes { instances: 1 << 14, grass: 960, materials: 1 << 18, bones: 1 << 12, textures };
+    let textures = TableSizes { textures: 64, cubes: 4, volumes: 16, fill_up: false };
+    let sizes = SceneSizes { instances: 1 << 14, grass: 960, materials: 1 << 21, bones: 1 << 12, textures };
     world.host.shared.get::<Graphics>().set(&world.host.shared, Card::new(&gpu.0, sizes).unwrap());
     world.host.shared.update(|settings: &mut Settings| {
         let settings = &mut settings.map_editor;
         settings.MapEditor_ModelLoad_Collisions = true;
         (settings.MapEditor_Display_Low_Collision, settings.MapEditor_Display_High_Collision) = (true, false);
     });
-    let map = load(&world);
-    (world, map)
+    world
 }
 
-fn load(world: &World) -> DocId {
+fn load(world: &World, map: &str) -> DocId {
     let options = LoadOptions { select: true, at_once: true };
-    world.host.edit_project(world.id, |project| load_map(project, 0, MAP, options)).unwrap();
+    world.host.edit_project(world.id, |project| load_map(project, 0, map, options)).unwrap();
     let tasks = world.host.shared.tasks();
     while let Some(task) = tasks.list().into_iter().find(|task| task.command == "map/load-file") {
         tasks.wait(task.id).unwrap();
     }
-    read(world, |project| project.parts.get::<MapSession>().unwrap().find(MAP).unwrap().id())
+    read(world, |project| project.parts.get::<MapSession>().unwrap().find(map).unwrap().id())
 }
 
 fn read<R>(world: &World, read: impl FnOnce(&Project) -> R) -> R {
@@ -297,6 +304,7 @@ impl Bench {
             view: 0,
             handle: stage.viewport.clone(),
             is_stale: true.into(),
+            has_new_light: false.into(),
             loaded: Mutex::default(),
             dressed: Default::default(),
             shown: Mutex::new(Shown::new(&stage)),

@@ -11,6 +11,7 @@ pub mod dressing;
 pub mod entities;
 pub mod generators;
 pub mod havok_banks;
+pub mod lighting;
 pub mod page;
 pub mod param_links;
 pub mod placement_rules;
@@ -36,5 +37,6 @@ pub fn register(r: &mut Registry) {
     r.module("ed-map/param-links", param_links::register);
     r.module("ed-map/props", props::register);
     r.module("ed-map/scene", scene::register);
+    r.module("ed-map/rendering", scene::rendering::register);
     r.module("ed-map/dressing", dressing::register);
 }

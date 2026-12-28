@@ -3,6 +3,7 @@
 use sb_contract::event::ViewportChange;
 use sb_contract::{assert_bindings, Answer, Call, Event, EventSink};
 use sb_render::viewport_ui;
+use sb_settings::ViewportSettings;
 use serde_json::{json, Value};
 
 use super::*;
@@ -201,4 +202,33 @@ fn the_numbers_of_a_picture_are_there_and_no_resources_without_a_loader() {
     assert_eq!(viewport.ask("viewport/loads")["categories"], json!([]));
     let list = json!({ "viewport": viewport.id, "tab": "Resources", "filter": "", "exact": false });
     assert_eq!(viewport.call("viewport/resources", list).unwrap(), json!([]));
+}
+
+#[test]
+fn it_says_how_the_picture_is_lit() {
+    let Some(gpu) = gpu() else { return };
+    let viewport = Opened::new(&gpu, MAP, Options { adapts: true, ..Default::default() });
+    let set = |change: fn(&mut ViewportSettings)| {
+        viewport.host.shared.update(|settings: &mut Settings| change(&mut settings.viewport));
+    };
+    let place = Vector3::new(0.0, 0.0, -10.0);
+    viewport.stage.viewport.move_camera(move |order| order.camera.transform.position = place);
+    viewport.until("a picture with the boxes", |it| it.ask("viewport/frame-times")["visible"].as_u64() >= Some(3));
+    // In Editor mode none of it is there
+    let plain = viewport.ask("viewport/look");
+    assert_eq!((&plain["effects"], &plain["exposure"], &plain["shadowEnds"]), (&json!([]), &Value::Null, &json!([])));
+    assert_eq!((&plain["isLitByMap"], &plain["volumes"], &plain["rain"]), (&json!(false), &json!(0), &Value::Null));
+
+    set(|settings| {
+        settings.Viewport_Render_Mode = 1;
+        settings.Viewport_Shadows = true;
+    });
+    viewport.until("the exposure is measured", |it| it.ask("viewport/look")["exposure"].is_object());
+    let lit = viewport.ask("viewport/look");
+    assert!(lit["effects"].as_array().unwrap().contains(&json!("Bloom")), "{lit}");
+    assert!(lit["whitePoint"].as_f64() > Some(0.0) && !lit["toneMap"].as_str().unwrap().is_empty(), "{lit}");
+    let ends: Vec<_> = lit["shadowEnds"].as_array().unwrap().iter().map(|end| end.as_f64().unwrap()).collect();
+    assert!(!ends.is_empty() && ends.is_sorted(), "{lit}");
+    set(|settings| settings.Viewport_Shadows = false);
+    viewport.until("the shadows are off", |it| it.ask("viewport/look")["shadowEnds"] == json!([]));
 }

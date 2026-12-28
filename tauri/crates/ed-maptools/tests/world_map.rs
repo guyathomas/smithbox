@@ -14,7 +14,7 @@ use ed_maptools::world_map::info::{InfoTile, Layer};
 use ed_maptools::world_map::layout::{tiles, WorldMapSource};
 use sb_assets::{tpf, Tpf};
 use sb_containers::binder::FileFlags;
-use sb_containers::{BinderFile, Bnd4, Bxf4, DcxType};
+use sb_containers::{unwrap_dcx, BinderFile, Bnd4, Bxf4, DcxType, ReadOptions};
 use sb_contract::*;
 use sb_io::SoulsFile;
 use sb_texture::dds::HeaderStyle;
@@ -129,8 +129,10 @@ impl World {
         self.call("map/map-info/state", json!({ "area": "m60" })).unwrap()
     }
 
+    /// Without the compression, which that of the C# doesn't have here
     fn saved(&self, name: &str) -> Vec<u8> {
-        fs::read(self.folder.join("project").join(info_path(name))).unwrap()
+        let file = fs::read(self.folder.join("project").join(info_path(name))).unwrap();
+        unwrap_dcx(&file, &ReadOptions::default()).unwrap().0.into_owned()
     }
 
     fn undo(&self, name: &str) {

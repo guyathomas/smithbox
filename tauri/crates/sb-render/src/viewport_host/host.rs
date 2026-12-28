@@ -480,6 +480,7 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         let geometry = resources.geometry.footprint();
         self.stage.viewport.show_drawn(DrawnFrame {
             times: self.pipeline.times(),
+            look: self.pipeline.look().clone(),
             effects: self.pipeline.effects().to_vec(),
             exposure: self.exposure.clone(),
             geometry,

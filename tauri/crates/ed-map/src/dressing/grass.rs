@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 use ed_param::bank::{ParamBanks, ParamDoc};
 use sb_containers::binder::Bnd4;
+use sb_containers::read_file;
 use sb_contract::{Project, ProjectType, Result};
 use sb_fields::Value;
 use sb_io::random::Random;
@@ -145,7 +146,7 @@ pub fn grass_files(project: &ProjectModel) -> HashMap<String, VfsPath> {
 
 /// `None` for a model without grass
 pub fn read_grass(project: &ProjectModel, path: &VfsPath) -> Result<Option<Grass>> {
-    let binder = Bnd4::from_bytes(&project.files.fs().read(path)?)?;
+    let binder: Bnd4 = read_file(&project.files.fs().read(path)?)?.0;
     let is_grass = |name: &String| name.to_ascii_lowercase().ends_with(".grass");
     let file = binder.files.iter().find(|file| file.name.as_ref().is_some_and(is_grass));
     Ok(file.map(|file| Grass::from_bytes(&file.bytes)).transpose()?)

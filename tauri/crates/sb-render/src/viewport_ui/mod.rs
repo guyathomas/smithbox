@@ -5,6 +5,7 @@
 
 mod camera;
 mod grids;
+mod look;
 mod monitor;
 
 use sb_contract::{App, AppError, Registry, Result};
@@ -13,6 +14,7 @@ use ts_rs::TS;
 
 pub use camera::{CameraChange, CameraState, CameraValue};
 pub use grids::{GridChange, GridState, GridsState};
+pub use look::ViewportLook;
 pub use monitor::{MonitorTab, ResourceRow};
 
 use crate::presenter::ViewportId;
@@ -26,6 +28,7 @@ pub fn register(r: &mut Registry) {
     r.app_query("viewport/loads", loads);
     camera::register(r);
     grids::register(r);
+    look::register(r);
     monitor::register(r);
 }
 

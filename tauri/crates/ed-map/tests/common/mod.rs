@@ -8,7 +8,7 @@ use std::sync::Arc;
 
 use ed_param::bank::ParamBanks;
 use sb_containers::binder::FileFlags;
-use sb_containers::{BinderFile, Bnd4};
+use sb_containers::{compress, is_dcx, BinderFile, Bnd4, DcxType};
 use sb_contract::*;
 use sb_fields::ObjectValue;
 use sb_io::SoulsFile;
@@ -36,6 +36,8 @@ pub fn param(game: ProjectType, name: &str, rows: &[Row]) -> Param {
         "ItemLotParam_map" => "ItemLotParam",
         "AssetEnvironmentGeometryParam" => "AssetGeometryParam",
         "Bullet" => "BulletParam",
+        // Those of an area
+        name if name.ends_with("Bank") => name.split_once('_').map_or(name, |(_, name)| name),
         name => name,
     };
     let xml = fs::read(folder.join(format!("{file}.xml"))).unwrap();
@@ -101,7 +103,10 @@ impl World {
         for (path, data) in files {
             let path = folder.join("project").join(path);
             fs::create_dir_all(path.parent().unwrap()).unwrap();
-            fs::write(path, data).unwrap();
+            // As in the games, so that nothing forgets it
+            let is_plain = path.extension().is_some_and(|ending| ending == "dcx") && !is_dcx(data);
+            let packed = is_plain.then(|| compress(data, DcxType::DcxDflt10000_44_9).unwrap());
+            fs::write(path, packed.as_ref().unwrap_or(data)).unwrap();
         }
         fs::create_dir_all(folder.join("project")).unwrap();
         let shared = Shared::default();
@@ -180,4 +185,18 @@ pub fn add(list: &mut dyn MsbParam, kind: &str, name: &str, values: Vec<(&str, s
 
 pub fn msb(name: &str, map: &MapFile) -> (String, Vec<u8>) {
     (format!("map/mapstudio/{name}.msb.dcx"), map.to_bytes().unwrap())
+}
+
+/// A picture without colours. A volume if it is deeper than one pixel.
+pub fn dds([width, height, depth]: [u32; 3]) -> Vec<u8> {
+    let is_volume = depth > 1;
+    let flags = 0x1007 | if is_volume { 0x80_0000 } else { 0 };
+    let mut header = [0_u32; 32];
+    header[0] = u32::from_le_bytes(*b"DDS ");
+    header[1..8].copy_from_slice(&[124, flags, height, width, width * 4, depth, 1]);
+    // 32 bits a pixel, as BGRA
+    header[19..27].copy_from_slice(&[32, 0x41, 0, 32, 0xFF_0000, 0xFF00, 0xFF, 0xFF00_0000]);
+    header[27..29].copy_from_slice(&if is_volume { [0x1008, 0x20_0000] } else { [0x1000, 0] });
+    let pixels = vec![128; (width * height * depth) as usize * 4];
+    header.iter().flat_map(|word| word.to_le_bytes()).chain(pixels).collect()
 }

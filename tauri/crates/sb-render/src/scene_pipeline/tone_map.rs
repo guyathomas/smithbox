@@ -26,7 +26,7 @@ pub(super) struct ToneMap {
 /// How light becomes a display colour. The numbers are those of `ToneMap.wgsl`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u32)]
-enum Curve {
+pub(super) enum Curve {
     /// What is brighter than white is cut off
     Clamp = 0,
     Reinhard = 1,
@@ -34,6 +34,19 @@ enum Curve {
     /// The table of Dark Souls 3, which gives display colours
     YebisFilmic = 3,
     Bloodborne = 4,
+}
+
+impl Curve {
+    /// Of `ToneMapOperator`
+    pub(super) fn name(self) -> &'static str {
+        match self {
+            Self::Clamp => "Clamp",
+            Self::Reinhard => "Reinhard",
+            Self::Filmic => "Filmic",
+            Self::YebisFilmic => "YebisFilmic",
+            Self::Bloodborne => "Bloodborne",
+        }
+    }
 }
 
 record! {
@@ -121,7 +134,8 @@ impl ToneMapParams {
     }
 }
 
-fn curve(settings: &sb_settings::ViewportSettings, lighting: Option<&MapLighting>) -> (Curve, f32) {
+/// What the settings choose, or what the map says, and what becomes white
+pub(super) fn curve(settings: &sb_settings::ViewportSettings, lighting: Option<&MapLighting>) -> (Curve, f32) {
     let white_point = settings.Viewport_ToneMap_White_Point.max(1e-3);
     let mode = lighting.map(|lighting| lighting.tone_map_mode);
     let curve = match (settings.Viewport_ToneMap, mode) {

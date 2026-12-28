@@ -9,15 +9,19 @@
     name: CheckKey
     /** The key of what it is called. */
     text: string
+    disabled?: boolean
+    /** Instead of the text of the key. */
+    tip?: string
   }
 
-  let { settings, name, text }: Props = $props()
+  let { settings, name, text, disabled, tip }: Props = $props()
 </script>
 
 {#if settings.value}
   <Checkbox
     checked={settings.value[name]}
-    tip={hasText(`${text}_TT`) ? t(`${text}_TT`) : undefined}
+    tip={tip ?? (hasText(`${text}_TT`) ? t(`${text}_TT`) : undefined)}
+    {disabled}
     onchange={(on) => settings.change({ [name]: on })}
   >
     {t(text)}

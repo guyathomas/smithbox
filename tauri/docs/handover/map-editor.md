@@ -32,6 +32,7 @@ the design that all editors share is in `architecture.md`.
 | maptools-world-map | `crates/ed-maptools/src/world_map`, `ui/src/editors/map/world-map` | The world map with its maps, and painting map information. [Its own page](../packages/maptools-world-map.md) |
 | map-scene | `crates/ed-map/src/scene`, `ui/src/editors/map/scene` | The maps in 3D. [Its own page](../packages/map-scene.md) |
 | map-scene-dressing | `crates/ed-map/src/dressing`, `src/scene/dress.rs` | Grass, walls, ledges and fog in it, and hiding types of regions. [Its own page](../packages/map-scene-dressing.md) |
+| map-lighting | `crates/ed-map/src/lighting`, `src/scene/light.rs` | The light of maps in Game mode. [Its own page](../packages/map-lighting.md) |
 
 A second agent checked those up to map-actions against the C#. Commands and types are in `ui/src/bindings/ed-map/`.
 `packages.tsv` has the next ones: what else the 3D view shows, and the map tools.

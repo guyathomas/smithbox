@@ -254,7 +254,7 @@ enum MadeOf {
 /// What it is made with, which the viewports of a project share
 #[derive(Default)]
 pub(super) struct DressFiles {
-    pub gparams: StoredGparams,
+    pub gparams: Arc<StoredGparams>,
     /// Where the meshes for grass and the edges of objects are, by their names
     paths: Mutex<Option<Arc<HashMap<String, VfsPath>>>>,
     grass: Kept<String, Grass>,
@@ -291,6 +291,10 @@ impl<T> Kept<String, T> {
 }
 
 impl DressFiles {
+    pub fn new(gparams: Arc<StoredGparams>) -> Self {
+        Self { gparams, ..Self::default() }
+    }
+
     /// When a map was closed
     pub fn clear(&self) {
         self.grass.0.lock().clear();

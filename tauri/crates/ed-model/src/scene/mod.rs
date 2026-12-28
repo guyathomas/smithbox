@@ -23,6 +23,7 @@ use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::{Arc, OnceLock, Weak};
 
+use ed_map::scene::EnvironmentLight;
 use parking_lot::Mutex;
 use sb_contract::services::ProjectExtension;
 use sb_contract::{AppError, Event, EventSink, Host, Part, Project, ProjectId, Registry, Result, TaskContext};
@@ -124,11 +125,12 @@ impl ModelScenes {
     fn open(&self, cx: &TaskContext, view: u32) -> Result<ViewportId> {
         let resources = self.resources(cx)?;
         self.0.is_listening.get_or_init(|| cx.host().subscribe(Arc::new(Listener(Arc::downgrade(&self.0)))));
+        let game = resources.resources.default_pool().project().descriptor.project_type;
         let options = ViewportOptions {
             editor: EDITOR,
-            game: resources.resources.default_pool().project().descriptor.project_type,
+            game,
             grids: Some(GridEditor::Model),
-            lights: Default::default(),
+            lights: EnvironmentLight::options(game),
         };
         let mut opened = None;
         let (id, stage) = viewport_host::open(cx.host(), options, |stage| {

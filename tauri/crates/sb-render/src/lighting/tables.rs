@@ -88,12 +88,13 @@ record! {
         pub info: Vector4,
         /// x: scales the reflections
         pub params: Vector4,
-        _reserved: [Vector4; 2],
+        /// Nothing reads it. It makes the size that the shaders expect.
+        pub _reserved: [Vector4; 2],
     }
 }
 
 impl LightVolumeRecord {
-    /// To begin with, as not all fields can be named outside of this module
+    /// To begin with
     pub const EMPTY: Self = Self {
         bounds_min: Vector4::ZERO,
         bounds_max: Vector4::ZERO,

@@ -153,6 +153,8 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G95 | The Model Editor shows a character of each game with its textures, bones and dummies as the C# program does; dragging a mesh, a bone and a dummy of a big character is smooth, and undo puts them back | the 3D view of the Model Editor |
 | G96 | The Map Editor shows a map of each game as the C# program does: models, textures, collision, regions and lights; a large map of Elden Ring stays smooth while objects are dragged; edited collision is drawn at once | the 3D view of the Map Editor |
 | G97 | In the Map Editor, grass (Elden Ring, Sekiro), walls and ledges (Sekiro) and fog in boxes (Elden Ring) are where the C# program has them; types of regions can be hidden | what the 3D view shows beside the objects |
+| G98 | In Game mode, maps in the Map Editor are lit as in the C# program: sun, exposure and fog by time of day and weather; light volumes (Elden Ring, Nightreign, Armored Core VI); probes and lightmaps (Bloodborne); parts with their own light (Demon's Souls) | the lighting of maps |
+| G99 | The tool "Viewport Rendering" of the Map Editor and the Model Editor: another GPARAM, weather or time of day changes the picture at once; its tables have the same values as in the C# program; in Game mode the Model Editor's models stand in the light of the map that is chosen there (Elden Ring: Stormveil Castle) | the tool for the look of the 3D view |
 
 ## With the real Oodle library
 

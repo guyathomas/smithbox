@@ -68,5 +68,18 @@ test('a map in its viewports', async ({ page }) => {
   const type = page.locator('.kit-popup').getByRole('menuitemcheckbox').last()
   await expect(type).toBeVisible()
   await project.picture(page, '3-regions')
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+
+  // The tool for the look of the active viewport
+  const tools = page.locator('[data-panel^="map/tools"]')
+  await tools.getByRole('button', { name: 'Viewport Rendering', exact: true }).click()
+  await tools.getByText('Shadows', { exact: true }).click()
+  const shadows = tools.getByRole('checkbox', { name: 'Sun Shadows', exact: true })
+  await expect(shadows).toBeVisible()
+  await tools.getByText('Map Lighting', { exact: true }).click()
+  await expect(tools.getByRole('combobox', { name: /^GPARAM: / })).toBeVisible()
+  await project.picture(page, '4-rendering')
   expect(problems).toEqual([])
 })

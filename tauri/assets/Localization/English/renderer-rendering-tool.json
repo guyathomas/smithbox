@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Env_Textures",
+      "Text": "Env: diffuse {0} x {1}; specular {2} x {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Near",
+      "Text": "Lights near the camera: {0}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lit",
+      "Text": "Lit from {0}"
+    }
+  ]
+}

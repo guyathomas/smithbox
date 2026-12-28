@@ -1,0 +1,4992 @@
+{
+  "Regions": [
+    {
+      "Game": "ER",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 3,
+      "Source": "Name"
+    },
+    {
+      "Game": "ER",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 3,
+      "Source": "Name"
+    },
+    {
+      "Game": "ER",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 120,
+      "Source": "Name"
+    },
+    {
+      "Game": "ER",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 120,
+      "Source": "Name"
+    },
+    {
+      "Game": "ER",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 1017,
+      "Source": "Name"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 1017,
+      "Source": "Name"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 1955,
+      "Source": "Name"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 1955,
+      "Source": "Name"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "ER",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 3,
+      "Source": "Name"
+    },
+    {
+      "Game": "NR",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 3,
+      "Source": "Name"
+    },
+    {
+      "Game": "NR",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 120,
+      "Source": "Name"
+    },
+    {
+      "Game": "NR",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 120,
+      "Source": "Name"
+    },
+    {
+      "Game": "NR",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 1017,
+      "Source": "Name"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 1017,
+      "Source": "Name"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 1955,
+      "Source": "Name"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": 1955,
+      "Source": "Name"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": 3,
+      "Source": "Property"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "NR",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "GIIVBOX003",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "GIIVBOX003",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "envbox_120",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "envbox_120",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume 9:A",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume 9:A",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume  -1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Volume  -1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "too long_012",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "too long_012",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "short_1",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "short_1",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_/00",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_/00",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_1é5",
+      "IsBox": true,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": -1,
+      "Source": "None"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": -1,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 12,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 12,
+        "FixedEnvMapNumber": 7,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 7,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": -1,
+        "FixedEnvMapNumber": 0,
+        "UseIrradianceVolume": 1
+      },
+      "Volume": 0,
+      "Source": "Property"
+    },
+    {
+      "Game": "AC6",
+      "Name": "Region_1é5",
+      "IsBox": false,
+      "Values": {
+        "EnvMapNumber": 3,
+        "FixedEnvMapNumber": 4,
+        "UseIrradianceVolume": 0
+      },
+      "Volume": -1,
+      "Source": "None"
+    }
+  ],
+  "Bakes": [
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 0,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0.939,
+      "From": 0,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 1,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 0,
+      "To": 1,
+      "Ratio": 0.25
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 2,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.913,
+      "From": 0,
+      "To": 1,
+      "Ratio": 0.5
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 3,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.793,
+      "From": 0,
+      "To": 1,
+      "Ratio": 0.75
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 4,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.64,
+      "From": 1,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 5,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0.712,
+      "From": 1,
+      "To": 2,
+      "Ratio": 0.25
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 6,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 4,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 7,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.22,
+      "From": 6,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 8,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 2,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 9,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.728,
+      "From": 2,
+      "To": 3,
+      "Ratio": 0.25
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 10,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0.933,
+      "From": 2,
+      "To": 3,
+      "Ratio": 0.5
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 11,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.242,
+      "From": 2,
+      "To": 3,
+      "Ratio": 0.75
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 12,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.617,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 13,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.941,
+      "From": 3,
+      "To": 4,
+      "Ratio": 0.33333334
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 14,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.642,
+      "From": 0,
+      "To": 2,
+      "Ratio": 0.642
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 15,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.02,
+      "From": 4,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 16,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.16666667
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 17,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 18,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0.8,
+      "From": 3,
+      "To": 6,
+      "Ratio": 0.8
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 19,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.394,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.6666667
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 20,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.845,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.8333333
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 21,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.635,
+      "From": 6,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.222,
+      "From": 2,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 23,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0.62,
+      "From": 6,
+      "To": 0,
+      "Ratio": 0.33333334
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 24,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 0,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 21.074,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 5,
+      "To": 6,
+      "Ratio": 0.049331665
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 11.435,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 2,
+      "To": 3,
+      "Ratio": 0.85875034
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 5.133,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 1,
+      "To": 2,
+      "Ratio": 0.28324986
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 16.122,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.18700027
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 20.558,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.9263331
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 10.46,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.887,
+      "From": 2,
+      "To": 3,
+      "Ratio": 0.6149998
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 20.629,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.038,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.9381663
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 2.021,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 6,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 23.262,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0.839,
+      "From": 6,
+      "To": 0,
+      "Ratio": 0.5080007
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22.418,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.777,
+      "From": 5,
+      "To": 6,
+      "Ratio": 0.9453328
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 11.774,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 11.301,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.575,
+      "From": 2,
+      "To": 3,
+      "Ratio": 0.8252497
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 5.471,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 0,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 20.487,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.171,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.91449994
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 21.658,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0.56,
+      "From": 5,
+      "To": 6,
+      "Ratio": 0.4386673
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 15.104,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.436,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.01733335
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 17.91,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.929,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.48499998
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22.751,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.485,
+      "From": 6,
+      "To": 0,
+      "Ratio": 0.16733296
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 14.835,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.04,
+      "From": 3,
+      "To": 1,
+      "Ratio": 0.04
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 17.636,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.792,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.4393336
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22.031,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.085,
+      "From": 5,
+      "To": 6,
+      "Ratio": 0.68733215
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 12.211,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0.899,
+      "From": 3,
+      "To": 4,
+      "Ratio": 0.07033285
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 2.312,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 0,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 16.945,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.32416663
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 3.462,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0.352,
+      "From": 1,
+      "To": 3,
+      "Ratio": 0.352
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 15.979,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.384,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.16316669
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 21.142,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.75,
+      "From": 5,
+      "To": 6,
+      "Ratio": 0.09466553
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 6.287,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 1,
+      "To": 2,
+      "Ratio": 0.57175016
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 14.602,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.997,
+      "From": 1,
+      "To": 5,
+      "Ratio": 0.997
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 7.952,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.253,
+      "From": 4,
+      "To": 2,
+      "Ratio": 0.253
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 19.598,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 4,
+      "To": 5,
+      "Ratio": 0.7663333
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 10.216,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0.705,
+      "From": 2,
+      "To": 6,
+      "Ratio": 0.705
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22.715,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 6,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 0.529,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.433,
+      "From": 0,
+      "To": 1,
+      "Ratio": 0.13224983
+    },
+    {
+      "Game": "ER",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 2.765,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.016,
+      "From": 0,
+      "To": 1,
+      "Ratio": 0.69124985
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 0,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.438,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 1,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.191,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 2,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0.231,
+      "From": 6,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 3,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.029,
+      "From": 4,
+      "To": 1,
+      "Ratio": 0.029
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 4,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 6,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 5,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0.114,
+      "From": 4,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 6,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 0,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 7,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.17,
+      "From": 0,
+      "To": 4,
+      "Ratio": 0.17
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 8,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.094,
+      "From": 2,
+      "To": 1,
+      "Ratio": 0.094
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 9,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.167,
+      "From": 2,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 10,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.151,
+      "From": 3,
+      "To": 2,
+      "Ratio": 0.151
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 11,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 1,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 12,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 2,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 13,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.056,
+      "From": 1,
+      "To": 2,
+      "Ratio": 0.056
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 14,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.832,
+      "From": 3,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 15,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.397,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 16,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 1,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 17,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.547,
+      "From": 2,
+      "To": 0,
+      "Ratio": 0.547
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 18,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.294,
+      "From": 1,
+      "To": 0,
+      "Ratio": 0.294
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 19,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.184,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 20,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.637,
+      "From": 1,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 21,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.843,
+      "From": 6,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.76,
+      "From": 1,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 23,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0.153,
+      "From": 5,
+      "To": 3,
+      "Ratio": 0.153
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 24,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.91,
+      "From": 4,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 12.191,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0.898,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 12.69,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 0,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 19.077,
+      "Viewport_GI_Bake": 0,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.464,
+      "From": 0,
+      "To": 1,
+      "Ratio": 0.464
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 23.93,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0.135,
+      "From": 3,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22.397,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 3.934,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.39,
+      "From": 1,
+      "To": 5,
+      "Ratio": 0.39
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 12.458,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.527,
+      "From": 2,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 14.299,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.694,
+      "From": 1,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22.424,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0.721,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 2.9,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0.747,
+      "From": 6,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 11.341,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.077,
+      "From": 6,
+      "To": 4,
+      "Ratio": 0.077
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 4.281,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 11.288,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 2,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 20.564,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.825,
+      "From": 5,
+      "To": 0,
+      "Ratio": 0.825
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 6.289,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 9.023,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.339,
+      "From": 2,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 9.756,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.619,
+      "From": 4,
+      "To": 2,
+      "Ratio": 0.619
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 5.392,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.126,
+      "From": 4,
+      "To": 0,
+      "Ratio": 0.126
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 4.222,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.691,
+      "From": 5,
+      "To": 4,
+      "Ratio": 0.691
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 1.854,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0.432,
+      "From": 1,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22.367,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.501,
+      "From": 5,
+      "To": 2,
+      "Ratio": 0.501
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22.176,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.544,
+      "From": 6,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 20.513,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 6,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 17.163,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 1,
+      "Viewport_GI_Blend_Ratio": 0.709,
+      "From": 1,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 19.028,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.071,
+      "From": 3,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 16.204,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 1,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22.017,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 3,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 5.04,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.083,
+      "From": 4,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 20.328,
+      "Viewport_GI_Bake": 3,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 5,
+      "Viewport_GI_Blend_Ratio": 0.615,
+      "From": 3,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 22.823,
+      "Viewport_GI_Bake": 1,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 2,
+      "Viewport_GI_Blend_Ratio": 0.68,
+      "From": 1,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 2.298,
+      "Viewport_GI_Bake": 4,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0.194,
+      "From": 4,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 19.877,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 0,
+      "Viewport_GI_Blend_Ratio": 0.058,
+      "From": 6,
+      "To": 0,
+      "Ratio": 0.058
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": false,
+      "Viewport_Map_Lighting_Hours": 1.712,
+      "Viewport_GI_Bake": 2,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0,
+      "From": 2,
+      "To": -1,
+      "Ratio": 0
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": false,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 17.611,
+      "Viewport_GI_Bake": 6,
+      "Viewport_GI_Bake_Blend": true,
+      "Viewport_GI_Blend_Bake": 3,
+      "Viewport_GI_Blend_Ratio": 0.425,
+      "From": 6,
+      "To": 3,
+      "Ratio": 0.425
+    },
+    {
+      "Game": "AC6",
+      "Viewport_Map_Lighting": true,
+      "Viewport_Map_Lighting_Follow_Bakes": true,
+      "Viewport_Map_Lighting_Hours": 12.714,
+      "Viewport_GI_Bake": 5,
+      "Viewport_GI_Bake_Blend": false,
+      "Viewport_GI_Blend_Bake": 4,
+      "Viewport_GI_Blend_Ratio": 0.162,
+      "From": 5,
+      "To": -1,
+      "Ratio": 0
+    }
+  ],
+  "Probes": [
+    {
+      "Counts": [
+        9,
+        3,
+        8
+      ],
+      "Origin": [
+        -4.859,
+        -10.246,
+        -86.355
+      ],
+      "Spacing": [
+        5.045,
+        2.275,
+        5.087
+      ],
+      "World": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "Color": [
+        0.895,
+        1.139,
+        0.548
+      ],
+      "Record": [
+        -7.3815002,
+        -11.3835,
+        -88.898506,
+        0,
+        38.0235,
+        -4.5585003,
+        -48.202503,
+        0,
+        0.044048015,
+        0,
+        0,
+        0,
+        0,
+        0.2930403,
+        0,
+        0,
+        0,
+        0,
+        0.049144875,
+        0,
+        -0.6748596,
+        2.3358243,
+        3.368906,
+        1,
+        22.7025,
+        3.4125,
+        20.348001,
+        0.4395604,
+        9,
+        3,
+        8,
+        1,
+        1E-45,
+        3E-45,
+        4E-45,
+        6E-45,
+        1E-45,
+        3E-45,
+        4E-45,
+        6E-45,
+        0.895,
+        1.139,
+        0.548,
+        1,
+        0.895,
+        1.139,
+        0.548,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Textures": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "Counts": [
+        6,
+        2,
+        4
+      ],
+      "Origin": [
+        16.422,
+        17.695,
+        -49.7
+      ],
+      "Spacing": [
+        1.164,
+        3.736,
+        3.88
+      ],
+      "World": [
+        0.31342378,
+        0.12592655,
+        -0.9412269,
+        0,
+        0,
+        0.99116856,
+        0.13260823,
+        0,
+        0.94961333,
+        -0.041562576,
+        0.3106558,
+        0,
+        36.733,
+        46.464,
+        45.822,
+        1
+      ],
+      "Color": [
+        1.423,
+        0.791,
+        1.248
+      ],
+      "Record": [
+        -7.340397,
+        65.64714,
+        10.395958,
+        0,
+        9.58655,
+        74.577675,
+        22.781715,
+        0,
+        0.08975481,
+        0,
+        0.12237288,
+        0,
+        0.036061443,
+        0.26530206,
+        -0.005356003,
+        0,
+        -0.26953807,
+        0.03549471,
+        0.04003297,
+        0,
+        1.8421679,
+        -19.189781,
+        -0.42601228,
+        1,
+        3.492,
+        3.736,
+        7.7599983,
+        0.8591065,
+        6,
+        2,
+        4,
+        1,
+        7E-45,
+        8E-45,
+        1E-44,
+        1.1E-44,
+        7E-45,
+        8E-45,
+        1E-44,
+        1.1E-44,
+        1.423,
+        0.791,
+        1.248,
+        1,
+        1.423,
+        0.791,
+        1.248,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Textures": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "Counts": [
+        5,
+        4,
+        11
+      ],
+      "Origin": [
+        -32.237,
+        15.263,
+        43.228
+      ],
+      "Spacing": [
+        0.664,
+        5.218,
+        0.842
+      ],
+      "World": [
+        0.9915619,
+        -0.03582513,
+        -0.1245856,
+        0,
+        0,
+        0.96105546,
+        -0.27635565,
+        0,
+        0.12963414,
+        0.27402374,
+        0.95294595,
+        0,
+        -41.585,
+        -39.367,
+        9.227,
+        1
+      ],
+      "Color": [
+        0.069,
+        1.711,
+        1.179
+      ],
+      "Record": [
+        -68.329926,
+        -14.427822,
+        44.398663,
+        0,
+        -63.837273,
+        8.288277,
+        59.406567,
+        0,
+        0.5973265,
+        0,
+        0.027992686,
+        0,
+        -0.021581406,
+        0.09209039,
+        0.05917161,
+        0,
+        -0.075051576,
+        -0.026480993,
+        0.2057754,
+        0,
+        43.302612,
+        1.6571294,
+        -8.648781,
+        1,
+        1.6599998,
+        10.436001,
+        4.6310005,
+        1.5060241,
+        5,
+        4,
+        11,
+        1,
+        1.3E-44,
+        1.4E-44,
+        1.5E-44,
+        1.7E-44,
+        1.3E-44,
+        1.4E-44,
+        1.5E-44,
+        1.7E-44,
+        0.069,
+        1.711,
+        1.179,
+        1,
+        0.069,
+        1.711,
+        1.179,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Textures": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "Counts": [
+        6,
+        1,
+        5
+      ],
+      "Origin": [
+        -38.73,
+        7.077,
+        5.597
+      ],
+      "Spacing": [
+        5.851,
+        0.829,
+        5.383
+      ],
+      "World": [
+        -0.889479,
+        0.3319257,
+        -0.31408992,
+        0,
+        0,
+        0.68732244,
+        0.7263524,
+        0,
+        0.45697612,
+        0.6460752,
+        -0.6113589,
+        0,
+        -12.347,
+        -44.439,
+        38.135,
+        1
+      ],
+      "Color": [
+        1.325,
+        0.902,
+        0.679
+      ],
+      "Record": [
+        -5.193614,
+        -51.809074,
+        26.800426,
+        0,
+        38.331944,
+        -22.197586,
+        54.883736,
+        0,
+        -0.050673906,
+        0,
+        0.033956986,
+        0,
+        0.018909914,
+        1.6581978,
+        0.048008565,
+        0,
+        -0.017893806,
+        1.7523593,
+        -0.045428865,
+        0,
+        2.2701745,
+        -10.21117,
+        3.069247,
+        1.0000001,
+        17.553,
+        0.41449976,
+        13.4574995,
+        1.2062726,
+        6,
+        1,
+        5,
+        1,
+        1.8E-44,
+        2E-44,
+        2.1E-44,
+        2.2E-44,
+        1.8E-44,
+        2E-44,
+        2.1E-44,
+        2.2E-44,
+        1.325,
+        0.902,
+        0.679,
+        1,
+        1.325,
+        0.902,
+        0.679,
+        1,
+        3,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Textures": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "Counts": [
+        5,
+        2,
+        7
+      ],
+      "Origin": [
+        81.571,
+        3.591,
+        8.403
+      ],
+      "Spacing": [
+        1.439,
+        4.35,
+        4.865
+      ],
+      "World": [
+        0.3502109,
+        0.5705817,
+        -0.7428249,
+        0,
+        0,
+        0.79304796,
+        0.60915923,
+        0,
+        0.93667084,
+        -0.2133342,
+        0.27773404,
+        0,
+        3.536,
+        3.731,
+        -38.354,
+        1
+      ],
+      "Color": [
+        1.065,
+        0.024,
+        0.75
+      ],
+      "Record": [
+        37.44347,
+        42.447533,
+        -101.23636,
+        0,
+        71.861565,
+        60.71748,
+        -81.13381,
+        0,
+        0.097348414,
+        0,
+        0.05500931,
+        0,
+        0.15860505,
+        0.18230988,
+        -0.012528805,
+        0,
+        -0.20648365,
+        0.14003661,
+        0.016310913,
+        0,
+        -32.32981,
+        3.3652484,
+        -0.872818,
+        1,
+        3.5974998,
+        4.3499994,
+        17.027498,
+        0.69492704,
+        5,
+        2,
+        7,
+        1,
+        2.4E-44,
+        2.5E-44,
+        2.7E-44,
+        2.8E-44,
+        2.4E-44,
+        2.5E-44,
+        2.7E-44,
+        2.8E-44,
+        1.065,
+        0.024,
+        0.75,
+        1,
+        1.065,
+        0.024,
+        0.75,
+        1,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Textures": [
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "Counts": [
+        6,
+        2,
+        11
+      ],
+      "Origin": [
+        -28.934,
+        10.478,
+        -9.926
+      ],
+      "Spacing": [
+        5.786,
+        1.18,
+        5.912
+      ],
+      "World": [
+        -0.20180817,
+        -0.55786514,
+        -0.8050217,
+        0,
+        0,
+        0.8219329,
+        -0.5695843,
+        0,
+        0.9794251,
+        -0.11494677,
+        -0.16587278,
+        0,
+        -0.796,
+        -42.251,
+        14.038,
+        1
+      ],
+      "Color": [
+        1.395,
+        1.267,
+        1.534
+      ],
+      "Record": [
+        -13.995977,
+        -41.729874,
+        -3.91424,
+        0,
+        56.703964,
+        -12.948048,
+        36.16415,
+        0,
+        -0.011626235,
+        0,
+        0.030121328,
+        0,
+        -0.032138795,
+        0.6965534,
+        -0.0035350835,
+        0,
+        -0.046377566,
+        -0.48269865,
+        -0.005101267,
+        0,
+        0.11746145,
+        26.826542,
+        -0.6575985,
+        1,
+        17.357998,
+        1.1799998,
+        32.516,
+        0.84745765,
+        6,
+        2,
+        11,
+        1,
+        3E-44,
+        3.1E-44,
+        3.2E-44,
+        3.4E-44,
+        3E-44,
+        3.1E-44,
+        3.2E-44,
+        3.4E-44,
+        1.395,
+        1.267,
+        1.534,
+        1,
+        1.395,
+        1.267,
+        1.534,
+        1,
+        5,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Textures": [
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "Counts": [
+        2,
+        3,
+        3
+      ],
+      "Origin": [
+        24.537,
+        16.39,
+        35.323
+      ],
+      "Spacing": [
+        1.089,
+        3.395,
+        5.213
+      ],
+      "World": [
+        -0.3923671,
+        -0.59606713,
+        -0.70053697,
+        0,
+        0,
+        0.7616116,
+        -0.6480338,
+        0,
+        0.9198087,
+        -0.25426713,
+        -0.2988313,
+        0,
+        9.555,
+        -14.094,
+        32.806,
+        1
+      ],
+      "Color": [
+        0.748,
+        0.729,
+        1.361
+      ],
+      "Record": [
+        29.37948,
+        -30.79861,
+        -16.098999,
+        0,
+        44.618942,
+        -17.76688,
+        -3.2995834,
+        0,
+        -0.36030045,
+        0,
+        0.117630154,
+        0,
+        -0.54735285,
+        0.14955555,
+        -0.032517064,
+        0,
+        -0.6432848,
+        -0.1272526,
+        -0.038216177,
+        0,
+        -6.1998057,
+        2.397359,
+        -5.512497,
+        1,
+        1.0889997,
+        5.0924997,
+        7.819498,
+        0.9182736,
+        2,
+        3,
+        3,
+        1,
+        3.5E-44,
+        3.6E-44,
+        3.8E-44,
+        3.9E-44,
+        3.5E-44,
+        3.6E-44,
+        3.8E-44,
+        3.9E-44,
+        0.748,
+        0.729,
+        1.361,
+        1,
+        0.748,
+        0.729,
+        1.361,
+        1,
+        6,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Textures": [
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "Counts": [
+        5,
+        1,
+        6
+      ],
+      "Origin": [
+        -89.957,
+        7.676,
+        -85.188
+      ],
+      "Spacing": [
+        4.017,
+        4.591,
+        3.647
+      ],
+      "World": [
+        0.064750955,
+        -0.79814434,
+        -0.59897655,
+        0,
+        0,
+        0.6002362,
+        -0.7998228,
+        0,
+        0.99790144,
+        0.05178929,
+        0.038865864,
+        0,
+        -26.938,
+        23.179,
+        -43.821,
+        1
+      ],
+      "Color": [
+        0.26,
+        1.804,
+        1.541
+      ],
+      "Record": [
+        -119.721756,
+        79.27332,
+        -12.123476,
+        0,
+        -96.58516,
+        99.192986,
+        4.4294167,
+        0,
+        0.006447693,
+        -8.114332E-10,
+        0.0912075,
+        0,
+        -0.07947666,
+        0.26148382,
+        0.004733505,
+        0,
+        -0.05964417,
+        -0.34843072,
+        0.003552313,
+        0,
+        7.559841,
+        -24.673447,
+        9.455687,
+        1,
+        10.0425,
+        2.2955003,
+        10.941002,
+        0.27419797,
+        5,
+        1,
+        6,
+        1,
+        4E-44,
+        4.2E-44,
+        4.3E-44,
+        4.5E-44,
+        4E-44,
+        4.2E-44,
+        4.3E-44,
+        4.5E-44,
+        0.26,
+        1.804,
+        1.541,
+        1,
+        0.26,
+        1.804,
+        1.541,
+        1,
+        7,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Textures": [
+        29,
+        30,
+        31,
+        32
+      ]
+    }
+  ]
+}

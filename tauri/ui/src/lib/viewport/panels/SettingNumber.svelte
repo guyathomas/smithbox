@@ -10,22 +10,26 @@
     name: NumberKey
     /** The key of what it is called. */
     text: string
+    disabled?: boolean
+    /** Instead of the text of the key. */
+    tip?: string
     range: Range
     /** Left out: the setting changes while it is dragged, and the picture with it. */
     late?: boolean
   }
 
-  let { settings, name, text, range, late = false }: Props = $props()
+  let { settings, name, text, range, late = false, disabled, tip }: Props = $props()
 </script>
 
 {#if settings.value}
-  <Row label={t(text)} tip={hasText(`${text}_TT`) ? t(`${text}_TT`) : undefined}>
+  <Row label={t(text)} tip={tip ?? (hasText(`${text}_TT`) ? t(`${text}_TT`) : undefined)}>
     <RangeField
       value={settings.value[name]}
       {range}
       label={t(text)}
       live={!late}
       bare
+      {disabled}
       onchange={(value) => settings.change({ [name]: value })}
     />
   </Row>

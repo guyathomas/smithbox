@@ -1,6 +1,6 @@
 use wgpu::{BindGroup, Buffer, CommandEncoder, TextureView};
 
-use super::{Again, Frame, SceneTarget, ViewTextures};
+use super::{Again, Frame, FrameLook, SceneTarget, ViewTextures};
 use crate::scene_core::{RenderScene, SceneResources, SharedGroups};
 
 /// Something that is drawn or computed around the scene: shadows, the map of the rain, light clusters, fog, or a test
@@ -26,6 +26,9 @@ pub trait ScenePass: Send {
 
     /// After all of the scene, before the effects over the whole picture
     fn after_scene(&mut self, _draw: &mut SceneDraw) {}
+
+    /// Adds what it does in this frame. Called after [`prepare`](Self::prepare).
+    fn report(&self, _frame: &Frame, _look: &mut FrameLook) {}
 }
 
 /// What a pass draws with
