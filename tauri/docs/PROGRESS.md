@@ -329,6 +329,9 @@ mesh edit in Edit History, then checks the model again and saves it.
 The Model Editor waits for the updated collision data before enabling another tab or layer.
 The Material to Create regression checks the version sent when requesting meshes.
 
+The ledge editor waits for both the mode change and the new selection before enabling
+point actions. A browser test checks that Pick End uses the current selection.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
