@@ -320,6 +320,9 @@ that a resized box duplicates with its new size and a deletion can be undone.
 The map browser check replaces an MSB externally during an edit. It verifies that the
 other file survives and that a retry after restoration persists the edit on disk.
 
+Merge lists measure rows when a conflict choice wraps. The text merge workflow checks the
+conflict and the neighbouring checkbox independently before applying the plan.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

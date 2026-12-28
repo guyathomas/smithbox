@@ -181,11 +181,13 @@
         <span class="text">{t(editor === 'text' ? 'TEXT_TextMerge_Column_Text' : 'MERGE_Details')}</span>
       </div>
       <div class="rows">
+        <!-- In a narrow column the conflict choices occupy two lines. Measure the row so the next one stays clear. -->
         <VirtualList
           source="{editor}/merge"
           args={{ view: view.view, run: plan.run, group: shown.id, filter: form.filter, round: form.round }}
           label={shown.label}
           row={line}
+          wrap
           multiple={false}
           outdated={(event) =>
             event.kind === 'settings-changed' ||
