@@ -3,12 +3,12 @@
 //!
 //! - [`nav_model`] joins the files of a map (NVA, navmesh binder, NVC) and has what the other modules share: the rules of
 //!   each game, face trees, gates, models, and the lines and triangles that are drawn over a map.
-//! - [`nav_rules`] checks a map, and edits the vertices, faces and links of its navmeshes.
-//! - [`nav_generate`] makes navmeshes of triangles, and makes those of a map again from their own faces.
-//! - [`nav_stitch`] joins navmeshes along their edges.
-//! - [`nav_nvm`] does all of this for the other files of Demon's Souls and Dark Souls.
-//! - [`nav_ngp`] does it for the files of Dark Souls II.
+//! - [`nav_rules`] and [`nav_stitch`] edit links and clearances, check files, and plan connectors between tiles.
+//! - [`nav_nvm`] joins DeS and DS1 meshes to their room and gate graphs. [`nav_faces`] edits individual faces.
+//! - [`nav_ngp`] rebuilds the DS2 mesh graph and creates ladder and drop strips.
+//! - [`nav_generate`] builds walkable surfaces from collision and writes them to game-specific templates.
 
+pub mod nav_faces;
 pub mod nav_generate;
 pub mod nav_model;
 pub mod nav_ngp;

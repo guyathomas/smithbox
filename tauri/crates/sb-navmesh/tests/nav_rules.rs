@@ -1,400 +1,262 @@
-//! Compares the checks, links, cost graphs, clearances and vertex edits with the Navigation tool's (tauri/parity,
-//! MaptoolsNavRules.cs).
-
+//! Cross-check topology, cache edits, gate diagnostics, AC6 envelopes and saved bytes against the linked C# tools.
 mod common;
 
-use std::collections::{BTreeMap, HashSet};
-use std::sync::Arc;
+use std::collections::HashSet;
 
 use common::*;
 use sb_havok::HavokDocument;
-use sb_hkgeom::nav::{self, ClearanceCache, DirectedGraph, NavMesh};
-use sb_hkgeom::nav_volume::{NavCell, NavVolume};
-use sb_io::Vector3;
-use sb_navmesh::nav_model::{EditError, NavigationMap, NavmeshFile};
-use sb_navmesh::nav_rules::blocker::NavBlocker;
-use sb_navmesh::nav_rules::face_add::{self, FaceCorner};
-use sb_navmesh::nav_rules::user_edges::{self, EdgeMoves, UserEdgeLink};
-use sb_navmesh::nav_rules::vertex_edit::{self, VertexFile};
-use sb_navmesh::nav_rules::{clearance, cost_graph, face_remove, validator, volume_envelope};
-use sb_navmesh::nav_stitch::{segment_distance, EdgeFit};
+use sb_hkgeom::nav::DirectedGraph;
+use sb_io::{Matrix4x4, Vector3};
+use sb_navmesh::nav_model::{edit, tree};
+use sb_navmesh::nav_rules::user_edges::{self, MeshState, UserLink};
+use sb_navmesh::nav_rules::{self, clearance, cost_graph, vertex, volume, NavBlocker};
 use serde_json::{json, Value};
 
-fn hash_of(points: impl IntoIterator<Item = Vector3>) -> String {
-    points.into_iter().fold(Hash::new(), Hash::point).to_string()
+fn expected() -> Value {
+    serde_json::from_str(&text("nav_rules/rules.json")).unwrap()
 }
-
-fn points(value: &Value) -> Vec<Vector3> {
-    value.as_array().unwrap().iter().map(point).collect()
-}
-
-fn check_issues(world: &str) {
-    let read = |id: &str| {
-        let mut other = read_world(world);
-        other
-            .nva
-            .entries11
-            .iter_mut()
-            .flat_map(|section| section.entries.first_mut())
-            .for_each(|entry| entry.unk00 += 7);
-        NavigationMap::new(id, other.nva, other.files, Vec::new(), other.profile)
-    };
-    for (i, line) in lines(&format!("nav_rules/{world}.issues.jsonl")).iter().enumerate() {
-        let mut map = read_world(world);
-        line["Changes"].as_array().unwrap().iter().for_each(|change| spoil(&mut map, change));
-        let others: BTreeMap<_, _> = (map.nvcs.iter().map(|nvc| nvc.opposite(&map.map_id).to_owned()))
-            .filter(|_| line["HasNeighbours"] == true)
-            .map(|id| (id.clone(), read(&id)))
-            .collect();
-        let issues = validator::validate(&map, &|id| others.get(id)).unwrap();
-        let mut codes = BTreeMap::<_, usize>::new();
-        let texts = issues.iter().map(|issue| {
-            *codes.entry(format!("{:?}", issue.code)).or_default() += 1;
-            let text = |value: Option<String>| value.unwrap_or_default();
-            format!(
-                "{:?} {:?} {} {} {} {} {} {} {}",
-                issue.severity,
-                issue.code,
-                issue.file,
-                issue.args.join(","),
-                text(issue.map_id.clone()),
-                text(issue.name_id.map(|id| id.to_string())),
-                text(issue.face.map(|face| face.to_string())),
-                text(issue.gate.map(|gate| gate.to_string())),
-                text(issue.room.map(|room| room.to_string())),
-            )
-        });
-        let texts: Vec<_> = texts.collect();
-        assert_eq!(json!(codes), line["Codes"], "{world} {i}: {line} {texts:#?}");
-        assert_eq!(json!(texts[texts.len().saturating_sub(3)..]), line["Some"], "{world} {i}");
-        assert_eq!(json!(Hash::of(texts.join("\n").as_bytes())), line["Hash"], "{world} {i}: {texts:#?}");
-
-        // The game's own files have them too
-        let mut inherited = issues.clone();
-        validator::mark_inherited(&mut inherited, &issues[..issues.len() / 2]);
-        let key = |i: usize| (issues[i].code, &issues[i].file, &issues[i].args);
-        for (k, issue) in inherited.iter().enumerate() {
-            assert_eq!(issue.is_inherited, (0..issues.len() / 2).any(|i| key(i) == key(k)));
-        }
-    }
-}
-
-/// A navmesh file whose mesh and caches are being edited.
-struct Mesh {
-    document: HavokDocument,
-    mesh: NavMesh,
-    caches: Vec<ClearanceCache>,
-}
-
-impl Mesh {
-    fn new(document: HavokDocument) -> Self {
-        let objects = &document.objects;
-        let id = Self::id(&document);
-        let caches = nav::clearance_caches(objects, id).unwrap();
-        let caches = caches.into_iter().map(|cache| ClearanceCache::read(objects, cache).unwrap()).collect();
-        Self { mesh: NavMesh::read(objects, id).unwrap(), caches, document }
-    }
-
-    fn id(document: &HavokDocument) -> sb_havok::ObjectId {
-        document.objects.objects_of("hkaiNavMesh").next().unwrap().0
-    }
-
-    fn write(&mut self) -> &HavokDocument {
-        let id = Self::id(&self.document);
-        let objects = &mut self.document.objects;
-        self.mesh.write(objects, id).unwrap();
-        for (cache, id) in self.caches.iter().zip(nav::clearance_caches(objects, id).unwrap()) {
-            cache.write(objects, id).unwrap();
-        }
-        &self.document
-    }
-
-    fn shift(&mut self, moves: &[(usize, Vector3)]) -> NavMesh {
-        let before = self.mesh.clone();
-        for &(vertex, by) in moves {
-            self.mesh.vertices[vertex] += by.extend(0.0);
-        }
-        before
-    }
-
-    fn graph(&self) -> (sb_havok::ObjectId, DirectedGraph) {
-        let id = graph_id(&self.document).unwrap();
-        (id, DirectedGraph::read(&self.document.objects, id).unwrap())
-    }
-}
-
-fn link(args: &Value) -> UserEdgeLink {
-    let face = |name: &str| args[name].as_u64().unwrap() as usize;
-    UserEdgeLink {
-        from_face: face("From"),
-        from: point(&args["A"]),
-        to_face: face("To"),
-        to: point(&args["B"]),
-        is_bidirectional: args["Both"] == true,
-        edge_data: args["Data"].as_i64().unwrap() as i32,
-        clearance: args["Clearance"].as_u64().unwrap() as u8,
-    }
-}
-
-fn moved(moves: &EdgeMoves, count: usize) -> String {
-    (0..count as i32).fold(Hash::new(), |hash, edge| hash.bytes(&moves.map(edge).to_le_bytes())).to_string()
-}
-
-fn moves(args: &Value) -> Vec<(usize, Vector3)> {
-    let moves = args["Moves"].as_array().unwrap();
-    moves.iter().map(|by| (by["Vertex"].as_u64().unwrap() as usize, point(&by["By"]))).collect()
-}
-
-fn edited(file: &VertexFile) -> Value {
-    let file = &file.vertices;
-    let (low, high) = file.world_bounds();
-    json!({
-        "Revision": file.revision(), "MovedCount": file.moved_count(), "IsEdited": file.is_edited(),
-        "Hash": hash_of(file.now().iter().copied().chain([low, high])),
-    })
-}
-
-fn graph_state(mesh: &Mesh) -> Value {
-    let (_, graph) = mesh.graph();
-    let faces = cost_graph::node_faces(&graph, &mesh.mesh).unwrap();
-    let faces =
-        faces.iter().fold(Hash::new(), |hash, face| hash.bytes(&face.map_or(-1, |face| face as i32).to_le_bytes()));
-    let mut state = json!({ "Faces": faces.to_string() });
-    if let Some(problem) = cost_graph::check(&graph, &mesh.mesh).unwrap() {
-        state["Problem"] = json!(problem);
-    }
-    state
-}
-
-fn check_meshes(world: &str) {
-    let data = std::fs::read(path(&format!("nav_rules/{world}.hkx"))).unwrap();
-    let game = WORLDS.iter().find(|(name, ..)| *name == world).unwrap().1;
-    let read = || Mesh::new(HavokDocument::read(&data, havok_profile(game), None).unwrap());
-    let mut now = read();
-    let mut unlinked = now.mesh.clone();
-    let mut file = None;
-    for (i, line) in lines(&format!("nav_rules/{world}.meshes.jsonl")).iter().enumerate() {
-        let args = &line["Args"];
-        let count = now.mesh.edges.len();
-        let vertex_file = || file.as_ref().unwrap();
-        let result: Result<Value, EditError> = match line["Op"].as_str().unwrap() {
-            "Reset" => {
-                now = read();
-                Ok(Value::Null)
-            }
-            "SpoilCache" => {
-                let at = |name: &str| args[name].as_u64().unwrap() as usize;
-                let cache = &mut now.caches[at("Cache")];
-                match at("What") {
-                    0 => _ = cache.mcp_data.pop(),
-                    1 => _ = cache.vertex_clearances.pop(),
-                    2 => cache.face_offsets[at("Face")] = u32::MAX,
-                    3 => cache.clearance_ceiling = 0.0,
-                    4 => cache.vertex_clearances.iter_mut().step_by(2).for_each(|clearance| *clearance = 0xFF),
-                    _ => cache.edge_pair_clearances.extend([3, 4]),
-                }
-                Ok(Value::Null)
-            }
-            "Add" => user_edges::add(&mut now.mesh, &mut now.caches, &link(args))
-                .map(|(edges, moves)| json!({ "Edges": edges, "Map": moved(&moves, count) })),
-            "Remove" => {
-                let edge = args["Edge"].as_i64().unwrap() as i32;
-                let owner = user_edges::owner_of_user_edge(&now.mesh, edge);
-                user_edges::remove(&mut now.mesh, &mut now.caches, edge)
-                    .map(|moves| json!({ "Owner": owner, "Map": moved(&moves, count) }))
-            }
-            "AddFace" => {
-                let corner = |corner: &Value| match usize::try_from(corner["V"].as_i64().unwrap()) {
-                    Ok(vertex) => FaceCorner::Existing(vertex),
-                    Err(_) => FaceCorner::New(point(&corner["P"])),
-                };
-                let corners = args["Corners"].as_array().unwrap().iter().map(corner).collect::<Vec<_>>();
-                let connected = args["Connected"].as_i64().unwrap() as i32;
-                face_add::add(now.write(), &corners.try_into().unwrap(), &|edge| edge == connected).map(|added| {
-                    now = Mesh::new(added.document);
-                    json!({
-                        "Face": added.face, "Joined": added.joined, "NewVertices": added.new_vertices,
-                        "DataFrom": added.data_from.map_or(-1, |face| face as i32),
-                        "GraphRebuilt": added.is_graph_rebuilt, "FirstEdge": added.first_edge,
-                        "Map": moved(&added.edges, count), "Clearance": clearance_value(&added.clearance),
-                    })
-                })
-            }
-            "RemoveFace" => {
-                let face = args["Face"].as_i64().unwrap() as usize;
-                let faces = now.mesh.faces.len() as i32;
-                face_remove::remove(now.write(), face).map(|removed| {
-                    now = Mesh::new(removed.document);
-                    let map = |other: i32| face_remove::moved_face(face, other).to_le_bytes();
-                    let faces = (0..faces).fold(Hash::new(), |hash, other| hash.bytes(&map(other)));
-                    json!({
-                        "LinksRemoved": removed.links_removed, "VerticesRemoved": removed.vertices_removed,
-                        "Opened": removed.opened, "GraphRebuilt": removed.is_graph_rebuilt,
-                        "Map": moved(&removed.edges, count), "Faces": faces.to_string(),
-                        "Clearance": clearance_value(&removed.clearance),
-                    })
-                })
-            }
-            "Strip" => {
-                now = read();
-                while now.mesh.edges.len() > user_edges::original_edge_count(&now.mesh) as usize {
-                    let last = now.mesh.edges.len() as i32 - 1;
-                    user_edges::remove(&mut now.mesh, &mut now.caches, last).unwrap();
-                }
-                now.write();
-                let id = Mesh::id(&now.document);
-                nav::drop_clearance_seeding(&mut now.document.objects, id).unwrap();
-                let bytes = now.document.write().unwrap();
-                now = Mesh::new(HavokDocument::read(&bytes, havok_profile(game), None).unwrap());
-                Ok(Value::Null)
-            }
-            "AddAll" => {
-                unlinked = now.mesh.clone();
-                let links: Vec<_> = args["Links"].as_array().unwrap().iter().map(link).collect();
-                user_edges::add_all(&mut now.mesh, !now.caches.is_empty(), &links).map(|edges| {
-                    let mut all = edges.concat();
-                    all.sort_unstable();
-                    json!({ "Edges": all })
-                })
-            }
-            "Unlink" => {
-                now.mesh = unlinked.clone();
-                Ok(Value::Null)
-            }
-            "Rebuild" => {
-                let graph = cost_graph::rebuild(&mut now.mesh, args["Size"].as_u64().unwrap() as usize).unwrap();
-                let id = now.graph().0;
-                graph.write(&mut now.document.objects, id).unwrap();
-                Ok(graph_state(&now))
-            }
-            "Follow" => {
-                let before = now.shift(&moves(args));
-                let (id, mut graph) = now.graph();
-                cost_graph::follow_moved_vertices(&mut graph, &now.mesh, &before).unwrap();
-                graph.write(&mut now.document.objects, id).unwrap();
-                Ok(graph_state(&now))
-            }
-            "Recalculate" => {
-                let moves = moves(args);
-                let before = now.shift(&moves);
-                let moved: HashSet<_> = moves.iter().map(|&(vertex, _)| vertex as i32).collect();
-                let changed = clearance::recalculate(&now.mesh, &mut now.caches, &before, &moved).unwrap();
-                Ok(clearance_value(&changed))
-            }
-            "Edit" => {
-                let mut map = read_world(world);
-                let entry =
-                    map.navmeshes().iter().position(|e| map.file_of(e).is_some_and(|file| file.face_count() > 0));
-                let entry = entry.unwrap();
-                let name = map.file_name_of(&map.navmeshes()[entry]);
-                map.files[&name] = NavmeshFile::new(&name, Arc::new(now.document.clone())).unwrap();
-                assert!(VertexFile::new(&map, 900, &matrix(&args["World"])).is_none());
-                let made = VertexFile::new(&map, entry, &matrix(&args["World"])).unwrap();
-                file = Some(made);
-                Ok(edited(file.as_ref().unwrap()))
-            }
-            "MoveWorld" => {
-                let near =
-                    vertex_file().vertices.falloff(point(&args["At"]), number(&args["Inner"]), number(&args["Radius"]));
-                file.as_mut().unwrap().vertices.move_by(&near, point(&args["By"]));
-                let hash = near.iter().fold(Hash::new().bytes(&(near.len() as i32).to_le_bytes()), |hash, near| {
-                    hash.bytes(&(near.0 as i32).to_le_bytes()).bytes(&near.1.to_le_bytes())
-                });
-                Ok(json!({ "Near": hash.to_string(), "File": edited(file.as_ref().unwrap()) }))
-            }
-            "OffsetWorld" => {
-                file.as_mut().unwrap().vertices.move_each(&moves(args));
-                Ok(edited(file.as_ref().unwrap()))
-            }
-            "RayCast" => {
-                let hit = vertex_file().ray_cast(point(&args["Origin"]), point(&args["Direction"]));
-                Ok(json!(hit.map(|hit| {
-                    let hash = Hash::new().bytes(&hit.distance.to_le_bytes()).point(hit.point);
-                    let corner = vertex_file().nearest_corner(hit.face, hit.point);
-                    json!({ "Face": hit.face, "Corner": corner, "Hash": hash.to_string() })
-                })))
-            }
-            "ResetVertices" => {
-                file.as_mut().unwrap().vertices.reset();
-                Ok(edited(file.as_ref().unwrap()))
-            }
-            "Build" => {
-                let vertices = vertex_file().vertices.now();
-                assert!(vertex_edit::build(&now.document, &vertices[1..]).unwrap().is_none());
-                let (built, changed) = vertex_edit::build(&now.document, vertices).unwrap().unwrap();
-                let mut result = clearance_value(&changed);
-                result["File"] = json!(document_hash(&built));
-                Ok(result)
-            }
-            op => panic!("{op}"),
-        };
-        match result {
-            Ok(result) => assert_eq!(result, line["Result"], "{world} {i}: {line}"),
-            Err(EditError::Refused(error)) => assert_eq!(json!(error), line["Error"], "{world} {i}: {line}"),
-            Err(EditError::Failed(error)) => panic!("{world} {i}: {error} {line}"),
-        }
-        assert_eq!(json!(document_hash(now.write())), line["State"], "{world} {i}: {line}");
-    }
-}
-
-fn clearance_value(changed: &clearance::ClearanceResult) -> Value {
-    json!({
-        "Caches": changed.caches, "Vertices": changed.vertices, "Edges": changed.edges, "Pairs": changed.pairs,
-        "Skipped": changed.skipped,
-    })
-}
-
-macro_rules! worlds {
-    ($($world:ident),*) => {
-        mod issues {
-            $(#[test] fn $world() { super::check_issues(stringify!($world)) })*
-        }
-        mod meshes {
-            $(#[test] fn $world() { super::check_meshes(stringify!($world)) })*
-        }
-    };
-}
-worlds!(er, er_tile, nr, db_nt, ac6, ds3, bb, sdt);
 
 #[test]
-fn shapes() {
-    let shapes: Value = serde_json::from_str(&text("nav_rules/shapes.json")).unwrap();
-    assert_eq!(json!(cost_graph::CLUSTER_FACES), shapes["ClusterFaces"]);
-    for case in shapes["Blockers"].as_array().unwrap() {
-        let blocker = NavBlocker::from_corners(&points(&case["Corners"]).try_into().unwrap());
-        assert_eq!(json!(hash_of(blocker.triangles().concat())), case["Triangles"], "{case}");
-        let wide = blocker.widened(number(&case["Margin"]), number(&case["Below"]));
-        assert_eq!(json!(hash_of(wide.corners())), case["Wide"], "{case}");
-        let polygon = points(&case["Polygon"]);
-        let outside = wide.outside(&polygon).unwrap_or_else(|| vec![polygon]);
-        assert_eq!(json!(outside.iter().map(Vec::len).collect::<Vec<_>>()), case["Outside"], "{case}");
-        assert_eq!(json!(hash_of(outside.concat())), case["OutsideHash"], "{case}");
+fn validation_and_inheritance_match_the_map_editor() {
+    for item in expected()["Worlds"].as_array().unwrap() {
+        let name = item["Name"].as_str().unwrap();
+        let mut map = world(name);
+        let original = nav_rules::validate(&map, |_| None).unwrap();
+        assert_eq!(item["Issues"], issues(&original), "{name}: {original:#?}");
+        let list = &mut map.nva.navmeshes.as_mut().unwrap().entries;
+        list[0].face_count += 7;
+        list[0].face_data_index = -14;
+        list[0].unk4c |= 1;
+        list[1].name_id = list[0].name_id;
+        map.files[item["File"].as_str().unwrap()].binder_id = Some(57);
+        if let Some(g) = list[0].gate_nodes.first_mut() {
+            g.connected_navmesh_index = -3
+        }
+        if let Some(c) = map.nva.connectors.as_mut().and_then(|s| s.entries.first_mut()) {
+            c.target_name_id = -235;
+            if let Some(x) = c.nav_mesh_connections.first_mut() {
+                x.face_index = -16
+            }
+        }
+        let mut result = nav_rules::validate(&map, |_| None).unwrap();
+        assert_eq!(item["Edited"], issues(&result), "{name}: {result:#?}");
+        nav_rules::mark_inherited(&mut result, &original);
+        assert!(result.iter().all(|issue| issue.is_inherited == original.iter().any(|other| other.is_same(issue))));
     }
-    for case in shapes["Volumes"].as_array().unwrap() {
-        let ints = |value: &Value| [0, 1, 2].map(|i| value[i].as_i64().unwrap() as i32);
-        let cells = case["Cells"].as_array().unwrap().iter().map(|cell| NavCell {
-            min: ints(&cell["Min"]).map(|at| at as u16),
-            max: ints(&cell["Max"]).map(|at| at as u16),
-            ..NavCell::default()
-        });
-        let volume = NavVolume {
-            cells: cells.collect(),
-            scale: point(&case["Scale"]),
-            offset: point(&case["Offset"]),
-            resolution: ints(&case["Size"]),
-            ..NavVolume::default()
-        };
-        let lines = volume_envelope::build(&volume, case["Tiles"].as_i64().unwrap() as i32);
-        assert_eq!(json!(lines.len()), case["Lines"], "{case}");
-        assert_eq!(json!(hash_of(lines.concat())), case["Hash"], "{case}");
+}
+
+#[test]
+fn moving_vertices_and_reclustering_matches_saved_havok_files() {
+    for item in expected()["Worlds"].as_array().unwrap() {
+        let name = item["Name"].as_str().unwrap();
+        let map = world(name);
+        let file = &map.files[item["File"].as_str().unwrap()];
+        let mesh = file.mesh.as_ref().unwrap();
+        let mut edit = vertex::VertexEdit::new(mesh, Matrix4x4::from_translation(Vector3::new(8., 4., -2.))).unwrap();
+        let weights = edit.falloff(edit.world_vertex(0).unwrap(), 1.5, 4.);
+        edit.move_world(&weights, Vector3::new(1.25, 2., -0.125)).unwrap();
+        edit.offset_world(&[(2, Vector3::new(1., 0., 0.)), (0, Vector3::new(0., 0.5, 1.))]).unwrap();
+        assert_eq!(item["MovedCount"], edit.moved_count(), "{name}");
+        assert_eq!(item["Vertices"], points(edit.vertices().iter().copied()), "{name}");
+        let (moved, _) = vertex::build(&file.document, edit.vertices()).unwrap().unwrap();
+        assert_eq!(item["Moved"], document_hash(&moved), "{name}");
+        edit.reset();
+        assert_eq!(edit.moved_count(), 0);
+        assert_eq!(mesh, &edit.preview(mesh).unwrap());
+        let mut copy = edit::reload(&file.document).unwrap();
+        if let Some(graph) = cost_graph::graph_of(&copy) {
+            let mesh_id = tree::meshes(&copy.objects).next().unwrap();
+            let mut mesh = mesh.clone();
+            let new = cost_graph::rebuild(&mut mesh, 3).unwrap();
+            assert_eq!(cost_graph::check(&new, &mesh).unwrap(), None);
+            new.write(&mut copy.objects, graph).unwrap();
+            mesh.write(&mut copy.objects, mesh_id).unwrap();
+            assert_eq!(item["Graph"], document_hash(&copy), "{name}");
+            let graph = DirectedGraph::read(&copy.objects, graph).unwrap();
+            assert!(cost_graph::node_faces(&graph, &mesh, None).unwrap().iter().all(Option::is_some));
+        } else {
+            assert!(item["Graph"].is_null())
+        }
     }
-    for case in shapes["Edges"].as_array().unwrap() {
-        let [a0, a1, b0, b1] = points(&case["Points"]).try_into().unwrap();
-        let fit = EdgeFit::new([a0, a1], [b0, b1]);
-        let distance = segment_distance([a0, a1], [b0, b1]);
-        let hash = [fit.alignment, fit.separation, fit.overlap, fit.step, distance]
-            .into_iter()
-            .fold(Hash::new(), |hash, value| hash.bytes(&value.to_le_bytes()));
-        assert_eq!(json!(hash.to_string()), case["Hash"], "{case} {fit:?} {distance}");
+}
+
+fn cached() -> HavokDocument {
+    HavokDocument::read(&std::fs::read(path("nav_rules/cached.hkx")).unwrap(), havok_profile("ER"), None).unwrap()
+}
+
+#[test]
+fn clearance_follows_only_the_moved_area() {
+    let document = cached();
+    let state = MeshState::read(&document).unwrap();
+    let mut vertices: Vec<_> = state.mesh.vertices.iter().map(|v| v.xyz()).collect();
+    vertices[0] += Vector3::new(1.75, 1., -0.25);
+    vertices[3] += Vector3::new(0., 0.5, 1.);
+    let (after, result) = vertex::build(&document, &vertices).unwrap().unwrap();
+    let item = &expected()["Worlds"][0]["Cache"];
+    assert_eq!(
+        item["Summary"],
+        json!({"Caches":result.caches,"Vertices":result.vertices,"Edges":result.edges,"Pairs":result.pairs,"Skipped":result.skipped})
+    );
+    assert_eq!(item["Hash"], document_hash(&after));
+    let mut bad = state.caches.clone();
+    bad[0].mcp_data.pop();
+    bad[1].face_offsets.pop();
+    bad[2].clearance_ceiling = 0.;
+    let old = bad.clone();
+    let result = clearance::recalculate(&state.mesh, &mut bad, &vertices, &HashSet::from([0, 3])).unwrap();
+    assert_eq!(result.skipped, 3);
+    assert_eq!(old, bad);
+}
+
+fn links() -> Vec<UserLink> {
+    [1, 3, 2, 0, 3, 2]
+        .into_iter()
+        .zip([3, 1, 1, 1, 0, 3])
+        .enumerate()
+        .map(|(i, (a, b))| UserLink {
+            from_face: a,
+            from_point: Vector3::new(a as f32, i as f32, 3.),
+            to_face: b,
+            to_point: Vector3::new(b as f32, 0., i as f32),
+            bidirectional: i % 2 == 0,
+            edge_data: 2 + i as i32,
+            clearance: 121 + i as u8,
+        })
+        .collect()
+}
+
+fn link_steps(document: &HavokDocument, item: &Value, name: &str) {
+    let mut copy = edit::reload(document).unwrap();
+    let mut state = MeshState::read(&copy).unwrap();
+    let original = state.clone();
+    let links = links();
+    let mut step = 0;
+    let mut compare = |state: &MeshState| {
+        state.write(&mut copy).unwrap();
+        assert_eq!(item["Steps"][step]["Hash"], document_hash(&copy), "{name}, step {step}");
+        assert_eq!(json!(user_edges::check(state)), item["Steps"][step]["Problem"]);
+        assert_eq!(item["Steps"][step]["Mismatched"], state.mismatched_blocks().unwrap());
+        step += 1;
+    };
+    for link in &links {
+        let result = user_edges::add(&mut state, link).unwrap();
+        assert_eq!(result.edges.len(), 2);
+        compare(&state);
     }
+    for i in 0..links.len() {
+        let k = state.mesh.edges.len() - 1 - i % 2;
+        let result = user_edges::remove(&mut state, k).unwrap();
+        assert_eq!(result.edge_map(k as i32), -1);
+        compare(&state);
+    }
+    let mut state = original.clone();
+    let result = user_edges::add_all(&mut state, &links);
+    if item["Batch"].is_null() {
+        assert!(result.is_err());
+        assert_eq!(state, original);
+    } else {
+        assert_eq!(result.unwrap().len(), 2 * links.len());
+        state.write(&mut copy).unwrap();
+        assert_eq!(item["Batch"], document_hash(&copy), "{name}, batch");
+    }
+}
+
+#[test]
+fn one_way_and_paired_links_repack_edges_and_caches() {
+    for item in expected()["Worlds"].as_array().unwrap() {
+        let name = item["Name"].as_str().unwrap();
+        let map = world(name);
+        let file = &map.files[item["File"].as_str().unwrap()];
+        link_steps(&file.document, &item["Links"], name);
+        if !item["Cache"].is_null() {
+            link_steps(&cached(), &item["Cache"]["Links"], "cached")
+        }
+    }
+}
+
+#[test]
+fn malformed_links_are_refused_before_any_edits() {
+    let mut state = MeshState::read(&cached()).unwrap();
+    let mut link = links()[0];
+    let old = state.clone();
+    link.to_face = link.from_face;
+    assert!(user_edges::add(&mut state, &link).is_err());
+    assert!(user_edges::remove(&mut state, 0).is_err());
+    assert_eq!(old, state);
+    state.caches[0].face_offsets[1] = u32::MAX;
+    let old = state.clone();
+    assert!(user_edges::add(&mut state, &links()[0]).is_err());
+    assert_eq!(old, state);
+}
+
+#[test]
+fn ac6_flight_shell_and_blocker_clipping() {
+    let mut cells = Vec::new();
+    for x in 0..13 {
+        for z in 0..11 {
+            if (x + z) % 7 != 0 {
+                cells.push(volume::Cell { min: [x, (x * z) % 4, z], max: [x + 1, 8 - (x + z) % 4, z + 1] });
+            }
+        }
+    }
+    let v = volume::Volume {
+        resolution: [13, 8, 11],
+        scale: Vector3::new(1.5, 2., 3.),
+        offset: Vector3::new(-17., 1., 7.),
+        cells,
+    };
+    let reference = expected();
+    for (i, n) in [1, 2, 5, 7, 13, 128].into_iter().enumerate() {
+        assert_eq!(reference["Volumes"][i], points(v.envelope(n).unwrap().into_iter().flatten()));
+    }
+    let p = Vector3::new;
+    let blocker =
+        NavBlocker { origin: p(0., 2., 0.), axes: [p(3., 0., 1.), p(0., -2., 0.), p(-1., 0., 3.)] }.widened(0.25, 1.);
+    assert_eq!(reference["Blockers"]["Corners"], points(blocker.corners()));
+    assert_eq!(reference["Blockers"]["Triangles"], points(blocker.triangles()));
+    let pieces = blocker.outside(&[p(-4., 1., -4.), p(-4., 1., 5.), p(5., 1., 5.), p(5., 1., -4.)]);
+    assert_eq!(reference["Blockers"]["Outside"], json!(pieces.into_iter().map(points).collect::<Vec<_>>()));
+}
+
+#[test]
+fn brush_uses_world_units_and_picks_the_edited_triangle() {
+    let p = Vector3::new;
+    let world = Matrix4x4::from_scale(p(3., 1., 0.5));
+    let mut edit =
+        vertex::VertexEdit::triangles(&[p(0., 0., 0.), p(1., 0., 0.), p(0., 0., 1.)], [[0, 1, 2], [4, 5, 6]], world)
+            .unwrap();
+    let weights = edit.falloff(Vector3::ZERO, 0.5, 0.);
+    assert_eq!(weights, vec![(0, 1.), (2, 1.)]);
+    edit.move_world(&weights, p(0., 3., 0.)).unwrap();
+    let hit = edit.ray_cast(p(1., 8., 0.1), p(0., -2., 0.)).unwrap();
+    assert_eq!(hit.distance, 6.);
+    assert_eq!(edit.nearest_corner(0, hit.point), Some(0));
+    assert!(!edit.set_world(Matrix4x4::from_scale(Vector3::ZERO)));
+    assert_eq!(edit.world(), world);
+    let before = edit.vertices().to_vec();
+    assert!(edit.move_world(&[(0, 1.), (9, 1.)], p(2., 2., 2.)).is_err());
+    assert_eq!(before, edit.vertices());
+}
+
+#[test]
+fn invalid_placements_and_non_finite_brush_moves_leave_no_partial_edits() {
+    let state = MeshState::read(&cached()).unwrap();
+    let mut edit = vertex::VertexEdit::new(&state.mesh, Matrix4x4::IDENTITY).unwrap();
+    for scale in [0., f32::INFINITY, f32::NAN] {
+        let world = Matrix4x4::from_scale(Vector3::new(1., scale, 1.));
+        assert!(!edit.set_world(world));
+        assert!(vertex::VertexEdit::new(&state.mesh, world).is_err());
+        assert!(vertex::VertexEdit::triangles(&[Vector3::ZERO], [], world).is_err());
+    }
+    assert_eq!(edit.world(), Matrix4x4::IDENTITY);
+    assert!(edit.move_world(&[(0, 1.), (1, f32::NAN)], Vector3::ONE).is_err());
+    let huge = Vector3::splat(f32::MAX);
+    assert!(edit.offset_world(&[(0, Vector3::ONE), (1, huge), (1, huge)]).is_err());
+    assert_eq!(edit.revision(), 0);
+    assert_eq!(edit.vertices(), edit.original());
+    assert!(!edit.is_edited());
+    let axes = [Vector3::ZERO, Vector3::UNIT_X, Vector3::UNIT_Y];
+    let widened = NavBlocker { origin: Vector3::ZERO, axes }.widened(1., 4.);
+    assert_eq!(widened.axes, [Vector3::ZERO, Vector3::UNIT_X * 3., Vector3::UNIT_Y * 5.]);
+    assert_eq!(widened.origin, Vector3::new(-1., -4., 0.));
 }

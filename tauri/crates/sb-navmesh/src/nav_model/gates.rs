@@ -614,6 +614,22 @@ pub fn move_to(
     Ok(GateEdit { touched, ..GateEdit::default() })
 }
 
+/// The snapped map-space position during a drag. A viewport with a shared snapshot can
+/// draw the new position without cloning the NVA or changing the document before release.
+pub fn preview_position(
+    map: &NavigationMap,
+    owner: usize,
+    gate: usize,
+    point: Vector3,
+    to_map: &Placement,
+) -> Result<Option<Vector3>> {
+    let Some(node) = map.navmeshes().get(owner).and_then(|entry| entry.gate_nodes.get(gate)) else {
+        return Ok(None);
+    };
+    let Some(target) = target_of(map, node) else { return Ok(None) };
+    snap(map, owner, target, point, to_map)
+}
+
 /// Moves a gate and its partner without their costs, for a drag; [`move_to`] walks them at the end. Returns where the gate
 /// went, or `None` if it leads nowhere.
 pub fn drag_to(
@@ -623,8 +639,7 @@ pub fn drag_to(
     point: Vector3,
     to_map: &Placement,
 ) -> Result<Option<Vector3>> {
-    let Some(target) = target_of(map, &map.navmeshes()[owner].gate_nodes[gate]) else { return Ok(None) };
-    let Some(point) = snap(map, owner, target, point, to_map)? else { return Ok(None) };
+    let Some(point) = preview_position(map, owner, gate, point, to_map)? else { return Ok(None) };
     for (entry, gate) in std::iter::once((owner, gate)).chain(partner(map, owner, gate)) {
         map.navmeshes_mut()[entry].gate_nodes[gate].position = point;
     }

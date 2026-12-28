@@ -1,386 +1,354 @@
-//! Joins a map's navmeshes again: which connections no longer fit, which open edges fit each other, and the changes to the
-//! NVA and NVC files.
-//!
-//! A connection within the map is in the NVA in both directions. One between two maps is in their NVC file once, from the
-//! first map of its name to the second.
+//! A preview of missing and broken connections. Applying a plan touches only the NVA and loaded NVCs.
+//! The caller controls whether to create new files and whether to rebuild gates afterwards.
 
 use std::collections::{HashMap, HashSet};
 
+use indexmap::IndexSet;
 use sb_io::{Result, Vector3};
-use sb_nav::nva::{Connector, NavMeshConnection};
+use sb_nav::nva::{Connector, NavMeshConnection, Section};
 use sb_nav::Nvc;
 
-use super::{find, gap, StitchEnd, StitchMesh, StitchParameters};
-use crate::nav_model::map::entries_mut;
+use super::{find, gap, Pair, Parameters, Placed};
 use crate::nav_model::mesh::edges_of;
 use crate::nav_model::profile::is_open_world;
 use crate::nav_model::{
     entry_placement, map_uid, packed_map_id, NavigationMap, NavmeshSet, NvcFile, RemapResult, NO_FACE,
 };
-use crate::nav_rules::validator::Neighbours;
 
-/// A connection whose edges are further apart than this, in metres, doesn't fit any more.
 pub const BROKEN_GAP: f32 = 5.0;
 
-/// A connection of the map's files, by where it is.
-#[derive(Debug, Clone, PartialEq)]
-pub struct StoredConnection {
-    /// The NVC file it is in, by position in [`NavigationMap::nvcs`]; `None` for the NVA
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Stored {
+    /// None denotes the map's NVA. Keep list positions to distinguish duplicate connection records.
     pub nvc: Option<usize>,
     pub connector: usize,
-    pub position: usize,
-    pub map_a: String,
-    pub main_name_id: i32,
-    pub map_b: String,
-    pub target_name_id: i32,
-    pub connection: NavMeshConnection,
+    pub index: usize,
+    pub pair: Pair,
 }
 
-impl StoredConnection {
-    fn ends(&self) -> [StitchEnd<&str>; 2] {
-        let c = &self.connection;
-        [
-            StitchEnd { map: &self.map_a, name_id: self.main_name_id, face: c.face_index, edge: c.edge_index },
-            StitchEnd {
-                map: &self.map_b,
-                name_id: self.target_name_id,
-                face: c.opposite_face_index,
-                edge: c.opposite_edge_index,
-            },
-        ]
-    }
-}
-
-/// What joining a map again would change.
 #[derive(Debug, Clone, PartialEq)]
-pub struct StitchPlan {
+pub struct Plan {
     pub map_id: String,
     pub set: NavmeshSet,
-    /// How many connections were looked at
     pub checked: usize,
-    /// Those that don't fit any more, with the distance of their edges. [`f32::MAX`] if an edge isn't there or no border
-    pub broken: Vec<(StoredConnection, f32)>,
-    /// New ones, from the first end to the second
-    pub added: Vec<[StitchEnd<String>; 2]>,
-    /// How many of the new ones are the way back of one that is there
+    pub broken: Vec<(Stored, f32)>,
+    pub added: Vec<Pair>,
     pub missing_reverse: usize,
-    /// The other maps that were looked at
     pub neighbours: Vec<String>,
-    /// NVC files that new connections need and that aren't there yet
     pub new_nvcs: Vec<String>,
 }
 
-impl StitchPlan {
-    /// How many new connections are within the map, and how many across two.
-    pub fn added_counts(&self) -> [usize; 2] {
-        let across = self.added.iter().filter(|[a, b]| a.map != b.map).count();
-        [self.added.len() - across, across]
-    }
-
+impl Plan {
     pub fn is_empty(&self) -> bool {
         self.broken.is_empty() && self.added.is_empty()
     }
-}
-
-/// What to look for.
-#[derive(Debug, Clone, Copy)]
-pub struct StitchRequest {
-    pub set: NavmeshSet,
-    pub parameters: StitchParameters,
-    /// Only the connections of the navmesh with this NameID
-    pub only: Option<i32>,
-    /// Leaves out edges that have a connection already
-    pub is_open_edges_only: bool,
-    /// Also joins tiles next to the map without an NVC file for both
-    pub creates_nvcs: bool,
-}
-
-impl StitchRequest {
-    pub fn new(set: NavmeshSet) -> Self {
-        let parameters = StitchParameters::default();
-        Self { set, parameters, only: None, is_open_edges_only: true, creates_nvcs: false }
+    pub fn added_in_map(&self) -> usize {
+        self.added.iter().filter(|p| p.map_a == p.map_b).count()
+    }
+    pub fn added_cross_map(&self) -> usize {
+        self.added.len() - self.added_in_map()
     }
 }
 
-/// How far a tile of the open world is from another, for tiles of any size. `None` for maps that aren't in one world.
-pub fn tile_offset(from: &str, to: &str) -> Option<Vector3> {
-    fn origin(map: &str) -> Option<(&str, Vector3)> {
-        let (x, z): (i32, i32) = (map.get(4..6)?.parse().ok()?, map.get(7..9)?.parse().ok()?);
-        let (tiles, centre) = match map.as_bytes().get(11)? {
-            b'1' => (2, 128.0),
-            b'2' => (4, 384.0),
-            _ => (1, 0.0),
-        };
-        let at = Vector3::new((x * tiles * 256) as f32, 0.0, (z * tiles * 256) as f32);
-        is_open_world(map).then_some((&map[..3], at + Vector3::new(centre, 0.0, centre)))
-    }
-    let ((world, from), (other_world, to)) = (origin(from)?, origin(to)?);
-    (world == other_world).then(|| to - from)
-}
-
-/// The navmeshes of a set in their places, moved by an offset.
-pub fn meshes(map: &NavigationMap, set: NavmeshSet, offset: Vector3) -> Vec<StitchMesh<'_>> {
-    let entries = map.entries_of(set).filter(|(_, entry)| entry.unk4c != 1);
-    let mesh = entries.filter_map(|(_, entry)| {
-        let mesh = map.mesh_of(entry).filter(|mesh| !mesh.faces.is_empty())?;
-        let turn = entry_placement(entry);
-        let offset = if turn.is_some() { offset } else { entry.position + offset };
-        Some(StitchMesh { map_id: &map.map_id, name_id: entry.name_id, mesh, turn, offset })
-    });
-    mesh.collect()
-}
-
-/// All connections of a map's files.
-pub fn stored(map: &NavigationMap) -> Vec<StoredConnection> {
-    let mut result = Vec::new();
-    let mut add = |nvc: Option<usize>, [a, b]: [&str; 2], connectors: &[Connector]| {
-        for (c, connector) in connectors.iter().enumerate() {
-            result.extend(connector.nav_mesh_connections.iter().enumerate().map(|(position, connection)| {
-                StoredConnection {
-                    nvc,
-                    connector: c,
-                    position,
-                    map_a: a.to_owned(),
-                    main_name_id: connector.main_name_id,
-                    map_b: b.to_owned(),
-                    target_name_id: connector.target_name_id,
-                    connection: connection.clone(),
-                }
-            }));
+/// B's origin in A's map space. Tile scale affects origin and centre independently.
+pub fn tile_offset(a: &str, b: &str) -> Option<Vector3> {
+    fn origin(m: &str) -> Option<Vector3> {
+        if !is_open_world(m) {
+            return None;
         }
-    };
-    add(None, [&map.map_id; 2], map.connectors());
-    for (i, nvc) in map.nvcs.iter().enumerate() {
-        add(Some(i), [nvc.map_a(), nvc.map_b()], &nvc.nvc.connectors);
+        let [_, x, z, version] = packed_map_id(m)?.to_be_bytes();
+        let (factor, centre) = match version % 10 {
+            1 => (2., 128.),
+            2 => (4., 384.),
+            _ => (1., 0.),
+        };
+        Some(Vector3::new(x as f32 * factor * 256. + centre, 0., z as f32 * factor * 256. + centre))
     }
-    result
+    if a.get(..3) != b.get(..3) {
+        return None;
+    }
+    Some(origin(b)? - origin(a)?)
 }
 
-/// The tiles around a tile of the open world, whether they exist or not.
-pub fn grid_neighbours(map_id: &str) -> Vec<String> {
-    let parts = (packed_map_id(map_id).filter(|_| is_open_world(map_id)))
-        .and_then(|_| Some((map_id.get(4..6)?.parse::<i32>().ok()?, map_id.get(7..9)?.parse::<i32>().ok()?)));
-    let Some((x, z)) = parts else { return Vec::new() };
+pub fn grid_neighbours(map: &str) -> Vec<String> {
     let mut result = Vec::new();
+    let Some(packed) = packed_map_id(map).filter(|_| is_open_world(map)) else { return result };
+    let [area, x, z, version] = packed.to_be_bytes();
     for dx in -1..=1 {
         for dz in -1..=1 {
-            let (x, z) = (x + dx, z + dz);
+            let (x, z) = (i32::from(x) + dx, i32::from(z) + dz);
             if (dx, dz) != (0, 0) && (0..=99).contains(&x) && (0..=99).contains(&z) {
-                result.push(format!("{}{x:02}_{z:02}{}", &map_id[..4], &map_id[9..]));
+                result.push(format!("m{area:02}_{x:02}_{z:02}_{version:02}"));
             }
         }
     }
     result
 }
 
-/// The name of the NVC file of two maps, that with the smaller packed ID first.
 pub fn nvc_name(a: &str, b: &str) -> String {
-    if packed_map_id(a).unwrap_or(0) <= packed_map_id(b).unwrap_or(0) {
+    if packed_map_id(a).unwrap_or_default() <= packed_map_id(b).unwrap_or_default() {
         format!("{a}_{b}")
     } else {
         format!("{b}_{a}")
     }
 }
 
-/// An empty NVC file for two maps.
 pub fn new_nvc(name: &str, a: &NavigationMap, b: &NavigationMap) -> NvcFile {
-    let mut file = NvcFile {
+    let (first, second) = if name.get(..12) == Some(&a.map_id) { (a, b) } else { (b, a) };
+    NvcFile {
         name: name.to_owned(),
-        nvc: Nvc { version: 3, map_uid: 0, opposite_map_uid: 0, connectors: Vec::new() },
-    };
-    let (first, second) = if file.map_a() == a.map_id { (a, b) } else { (b, a) };
-    file.nvc.map_uid = map_uid(&first.nva).unwrap_or(0);
-    file.nvc.opposite_map_uid = map_uid(&second.nva).unwrap_or(0);
-    file
+        nvc: Nvc {
+            map_uid: map_uid(&first.nva).unwrap_or_default(),
+            opposite_map_uid: map_uid(&second.nva).unwrap_or_default(),
+            ..Nvc::default()
+        },
+    }
 }
 
-/// Works out how to join a map's navmeshes again. `neighbours` finds the other maps that are open.
-pub fn plan(map: &NavigationMap, neighbours: &Neighbours, request: &StitchRequest) -> Result<StitchPlan> {
-    let set = request.set;
-    let mut plan = StitchPlan {
-        map_id: map.map_id.clone(),
-        set,
-        checked: 0,
-        broken: Vec::new(),
-        added: Vec::new(),
-        missing_reverse: 0,
-        neighbours: Vec::new(),
-        new_nvcs: Vec::new(),
-    };
-    let mut all = meshes(map, set, Vector3::ZERO);
-    let mut join = |plan: &mut StitchPlan, other: &str| {
-        let is_known = other == map.map_id || plan.neighbours.iter().any(|known| known == other);
-        let offset = tile_offset(&map.map_id, other).filter(|_| !is_known);
-        let found = offset.and_then(|offset| Some((neighbours(other)?, offset)));
-        if let Some((other_map, offset)) = found {
-            plan.neighbours.push(other.to_owned());
-            all.extend(meshes(other_map, set, offset));
-        }
-        found.is_some()
-    };
-    for nvc in &map.nvcs {
-        join(&mut plan, nvc.opposite(&map.map_id));
-    }
-    let mut new_nvcs = Vec::new();
-    if request.creates_nvcs {
-        for other in grid_neighbours(&map.map_id) {
-            let name = nvc_name(&map.map_id, &other);
-            if !map.nvcs.iter().any(|nvc| nvc.name == name) && join(&mut plan, &other) {
-                new_nvcs.push(name);
-            }
-        }
-    }
-
-    let mut placed = HashMap::new();
-    for mesh in &all {
-        placed.insert((mesh.map_id, mesh.name_id), mesh);
-    }
-    let is_in_scope = |ends: &[StitchEnd<&str>; 2]| {
-        request.only.is_none_or(|only| ends.iter().any(|end| end.map == map.map_id && end.name_id == only))
-    };
-    let mesh_of = |end: &StitchEnd<&str>| placed.get(&(end.map, end.name_id)).copied();
-
-    let stored = stored(map);
-    let mut kept = Vec::new();
-    for connection in &stored {
-        let ends = connection.ends();
-        // Only those of this set, with both navmeshes there
-        if let (Some(a), Some(b), true) = (mesh_of(&ends[0]), mesh_of(&ends[1]), is_in_scope(&ends)) {
-            plan.checked += 1;
-            let gap = if is_border(a, &ends[0]) && is_border(b, &ends[1]) {
-                gap(a, ends[0].edge, b, ends[1].edge)
-            } else {
-                f32::MAX
-            };
-            if gap > BROKEN_GAP {
-                plan.broken.push((connection.clone(), gap));
-                continue;
-            }
-        }
-        kept.push((connection.nvc, ends));
-    }
-
-    // A kept one in the NVA without its way back gets it
-    let edges = |[a, b]: &[StitchEnd<&str>; 2]| [(a.name_id, a.edge), (b.name_id, b.edge)];
-    let in_map = || kept.iter().filter(|(nvc, _)| nvc.is_none()).map(|(_, ends)| ends);
-    let there: HashSet<_> = in_map().map(edges).collect();
-    let owned = |end: &StitchEnd<&str>| StitchEnd {
-        map: end.map.to_owned(),
-        name_id: end.name_id,
-        face: end.face,
-        edge: end.edge,
-    };
-    for ends in in_map() {
-        let [a, b] = edges(ends);
-        if !there.contains(&[b, a]) && ends.iter().all(|end| mesh_of(end).is_some()) && is_in_scope(ends) {
-            plan.added.push([owned(&ends[1]), owned(&ends[0])]);
-            plan.missing_reverse += 1;
-        }
-    }
-
-    // The edges of a broken connection are free again, unless another one has them too
-    let key = |end: &StitchEnd<&str>| (end.map.to_owned(), end.name_id, end.edge);
-    let mut used = HashSet::new();
-    let mut pairs = HashSet::new();
-    for (_, [a, b]) in &kept {
-        let (a, b) = (key(a), key(b));
-        used.extend([a.clone(), b.clone()]);
-        pairs.extend([(a.clone(), b.clone()), (b, a)]);
-    }
-    let has_file = |a: &str, b: &str| {
-        map.nvcs.iter().any(|nvc| nvc.map_a() == a && nvc.map_b() == b)
-            || new_nvcs.iter().any(|name| name.strip_prefix(a).and_then(|rest| rest.strip_prefix('_')) == Some(b))
-    };
-    let filter = |a: &StitchMesh, b: &StitchMesh| a.map_id == map.map_id || b.map_id == map.map_id;
-    for ends in find(&all, &request.parameters, filter)? {
-        let [a, b] = [key(&ends[0]), key(&ends[1])];
-        let is_taken = request.is_open_edges_only && (used.contains(&a) || used.contains(&b));
-        let is_wanted = !is_taken && !pairs.contains(&(a, b)) && is_in_scope(&ends);
-        // Across maps only the way that the file has
-        if is_wanted && (ends[0].map == ends[1].map || has_file(ends[0].map, ends[1].map)) {
-            plan.added.push([owned(&ends[0]), owned(&ends[1])]);
-        }
-    }
-    let is_needed = |name: &String| plan.added.iter().any(|[a, b]| *name == format!("{}_{}", a.map, b.map));
-    plan.new_nvcs = new_nvcs.into_iter().filter(is_needed).collect();
-    Ok(plan)
+/// AC6 has some nonempty overlaid navigation entries marked 1. The game never connects them.
+pub fn meshes(map: &NavigationMap, set: NavmeshSet, offset: Vector3) -> Vec<Placed<'_>> {
+    map.entries_of(set)
+        .filter(|(_, n)| n.unk4c != 1)
+        .filter_map(|(_, n)| {
+            let mesh = map.mesh_of(n).filter(|m| !m.faces.is_empty())?;
+            let turn = entry_placement(n);
+            let offset = if turn.is_some() { offset } else { n.position + offset };
+            Some(Placed { name_id: n.name_id, mesh, offset, map_id: &map.map_id, turn })
+        })
+        .collect()
 }
 
-/// Whether an end is an edge of its face that leads nowhere in its own navmesh.
-fn is_border(mesh: &StitchMesh, end: &StitchEnd<&str>) -> bool {
-    let face = usize::try_from(end.face).ok().and_then(|face| mesh.mesh.faces.get(face));
-    let edge = usize::try_from(end.edge).ok().and_then(|edge| mesh.mesh.edges.get(edge));
-    face.is_some_and(|face| edges_of(face).contains(&end.edge))
-        && edge.is_some_and(|edge| edge.opposite_face == NO_FACE)
-}
-
-/// Makes the changes of a plan, on the map as it was planned for. New NVC files must be in the map before: a connection
-/// without its file is left out.
-pub fn apply(map: &mut NavigationMap, plan: &StitchPlan, removes_broken: bool, adds_new: bool) -> RemapResult {
-    let mut result = RemapResult::default();
-    if removes_broken {
-        // The last first, so that the others stay where they are
-        for (broken, _) in plan.broken.iter().rev() {
-            let connectors = match broken.nvc {
-                None => entries_mut(&mut map.nva.connectors),
-                Some(i) => map.nvcs.get_mut(i).map_or(&mut [][..], |nvc| &mut nvc.nvc.connectors),
-            };
-            let connections = connectors.get_mut(broken.connector).map(|connector| &mut connector.nav_mesh_connections);
-            if let Some(connections) = connections.filter(|list| list.get(broken.position) == Some(&broken.connection))
-            {
-                connections.remove(broken.position);
-                match broken.nvc {
-                    None => result.is_nva_changed = true,
-                    Some(nvc) => _ = result.nvcs_changed.insert(nvc),
-                }
+pub fn stored(map: &NavigationMap) -> Vec<Stored> {
+    let mut result = Vec::new();
+    let mut collect = |nvc, map_a: &str, map_b: &str, connectors: &[Connector]| {
+        for (connector, c) in connectors.iter().enumerate() {
+            for (index, item) in c.nav_mesh_connections.iter().enumerate() {
+                result.push(Stored {
+                    nvc,
+                    connector,
+                    index,
+                    pair: Pair {
+                        map_a: map_a.to_owned(),
+                        name_a: c.main_name_id,
+                        face_a: item.face_index,
+                        edge_a: item.edge_index,
+                        map_b: map_b.to_owned(),
+                        name_b: c.target_name_id,
+                        face_b: item.opposite_face_index,
+                        edge_b: item.opposite_edge_index,
+                    },
+                });
             }
-            result.dropped += 1;
         }
-        let is_used = |connector: &Connector| {
-            !connector.nav_mesh_connections.is_empty() || !connector.graph_connections.is_empty()
-        };
-        if let Some(section) = &mut map.nva.connectors {
-            let count = section.entries.len();
-            section.entries.retain(is_used);
-            result.is_nva_changed |= section.entries.len() < count;
-        }
-        for &nvc in &result.nvcs_changed {
-            map.nvcs[nvc].nvc.connectors.retain(is_used);
-        }
-    }
-    if adds_new {
-        for [a, b] in &plan.added {
-            let connectors = if a.map == b.map {
-                let Some(section) = &mut map.nva.connectors else { continue };
-                result.is_nva_changed = true;
-                &mut section.entries
-            } else {
-                let file =
-                    map.nvcs.iter_mut().enumerate().find(|(_, nvc)| nvc.map_a() == a.map && nvc.map_b() == b.map);
-                let Some((i, file)) = file else { continue };
-                result.nvcs_changed.insert(i);
-                &mut file.nvc.connectors
-            };
-            connector_of(connectors, a.name_id, b.name_id).nav_mesh_connections.push(NavMeshConnection {
-                face_index: a.face,
-                edge_index: a.edge,
-                opposite_face_index: b.face,
-                opposite_edge_index: b.edge,
-            });
-            result.changed += 1;
-        }
+    };
+    collect(None, &map.map_id, &map.map_id, map.connectors());
+    for (i, file) in map.nvcs.iter().enumerate() {
+        collect(Some(i), file.map_a(), file.map_b(), &file.nvc.connectors)
     }
     result
 }
 
-/// The connector of two navmeshes, or a new one where the game's order of NameIDs has it.
-fn connector_of(connectors: &mut Vec<Connector>, main: i32, target: i32) -> &mut Connector {
-    let key = |connector: &Connector| (connector.main_name_id as u32, connector.target_name_id as u32);
-    let wanted = (main as u32, target as u32);
-    let at = connectors.iter().position(|connector| key(connector) == wanted).unwrap_or_else(|| {
-        let at = connectors.iter().position(|connector| key(connector) > wanted).unwrap_or(connectors.len());
-        connectors.insert(at, Connector { main_name_id: main, target_name_id: target, ..Connector::default() });
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PlanOptions {
+    pub parameters: Parameters,
+    pub only_name_id: Option<i32>,
+    pub open_edges_only: bool,
+    pub create_nvcs: bool,
+}
+
+impl Default for PlanOptions {
+    fn default() -> Self {
+        Self { parameters: Parameters::default(), only_name_id: None, open_edges_only: true, create_nvcs: false }
+    }
+}
+
+fn fits(m: &Placed, face: i32, index: i32) -> bool {
+    m.mesh.faces.get(face as usize).is_some_and(|f| edges_of(f).contains(&index))
+        && m.mesh.edges.get(index as usize).is_some_and(|e| e.opposite_face == NO_FACE)
+}
+
+pub fn plan<'a>(
+    map: &NavigationMap,
+    set: NavmeshSet,
+    neighbour: impl Fn(&str) -> Option<&'a NavigationMap>,
+    options: &PlanOptions,
+) -> Result<Plan> {
+    let mut plan = Plan {
+        map_id: map.map_id.clone(),
+        set,
+        checked: 0,
+        broken: vec![],
+        added: vec![],
+        missing_reverse: 0,
+        neighbours: vec![],
+        new_nvcs: vec![],
+    };
+    let mut all = meshes(map, set, Vector3::ZERO);
+    let mut new_pairs = IndexSet::new();
+    let existing: HashSet<_> = map.nvcs.iter().map(|n| n.name.as_str()).collect();
+    let current = map.nvcs.iter().map(|n| (n.opposite(&map.map_id).to_owned(), false));
+    let nearby = grid_neighbours(&map.map_id).into_iter().filter(|_| options.create_nvcs).map(|m| (m, true));
+    for (other, new) in current.chain(nearby) {
+        if other == map.map_id || plan.neighbours.contains(&other) {
+            continue;
+        }
+        let name = nvc_name(&map.map_id, &other);
+        if new && existing.contains(name.as_str()) {
+            continue;
+        }
+        let Some(offset) = tile_offset(&map.map_id, &other) else { continue };
+        let Some(other_map) = neighbour(&other) else { continue };
+        plan.neighbours.push(other);
+        all.extend(meshes(other_map, set, offset));
+        if new {
+            new_pairs.insert((name[..12].to_owned(), name[13..].to_owned()));
+        }
+    }
+    let placed: HashMap<_, _> = all.iter().map(|m| ((m.map_id, m.name_id), m)).collect();
+    let scope = |p: &Pair| {
+        options
+            .only_name_id
+            .is_none_or(|id| (p.map_a == map.map_id && p.name_a == id) || (p.map_b == map.map_id && p.name_b == id))
+    };
+    let stored = stored(map);
+    let mut kept = Vec::new();
+    for item in &stored {
+        let p = &item.pair;
+        let a = placed.get(&(p.map_a.as_str(), p.name_a));
+        let b = placed.get(&(p.map_b.as_str(), p.name_b));
+        if let (Some(a), Some(b)) = (a, b) {
+            if scope(p) {
+                plan.checked += 1;
+                let d = if !fits(a, p.face_a, p.edge_a) || !fits(b, p.face_b, p.edge_b) {
+                    f32::MAX
+                } else {
+                    gap(a, p.edge_a, b, p.edge_b)?
+                };
+                if d > BROKEN_GAP {
+                    plan.broken.push((item.clone(), d));
+                    continue;
+                }
+            }
+        }
+        kept.push(item);
+    }
+    let nva_keys: HashSet<_> = kept.iter().filter(|s| s.nvc.is_none()).map(|s| s.pair.keys()).collect();
+    let mut connected = HashSet::new();
+    let mut pairs = HashSet::new();
+    for item in kept {
+        let p = &item.pair;
+        let (a, b) = p.keys();
+        if item.nvc.is_none()
+            && !nva_keys.contains(&(b, a))
+            && placed.contains_key(&(a.0, a.1))
+            && placed.contains_key(&(b.0, b.1))
+            && scope(p)
+        {
+            plan.added.push(p.reversed());
+            plan.missing_reverse += 1;
+        }
+        connected.extend([a, b]);
+        pairs.extend([(a, b), (b, a)]);
+    }
+    let nvc_pairs: HashSet<_> = map
+        .nvcs
+        .iter()
+        .map(|n| (n.map_a(), n.map_b()))
+        .chain(new_pairs.iter().map(|(a, b)| (a.as_str(), b.as_str())))
+        .collect();
+    for pair in find(&all, &options.parameters, |x, y| x.map_id == map.map_id || y.map_id == map.map_id)? {
+        let (a, b) = pair.keys();
+        if pairs.contains(&(a, b)) || !scope(&pair) {
+            continue;
+        }
+        if options.open_edges_only && (connected.contains(&a) || connected.contains(&b)) {
+            continue;
+        }
+        if a.0 != b.0 && !nvc_pairs.contains(&(a.0, b.0)) {
+            continue;
+        }
+        plan.added.push(pair);
+    }
+    for (a, b) in new_pairs {
+        if plan.added.iter().any(|p| p.map_a == a && p.map_b == b) {
+            plan.new_nvcs.push(format!("{a}_{b}"))
+        }
+    }
+    Ok(plan)
+}
+
+fn insert(connectors: &mut Vec<Connector>, pair: &Pair) {
+    let key = (pair.name_a as u32, pair.name_b as u32);
+    let key_of = |c: &Connector| (c.main_name_id as u32, c.target_name_id as u32);
+    let i = connectors.iter().position(|c| key_of(c) == key).unwrap_or_else(|| {
+        let at = connectors.iter().position(|c| key_of(c) > key).unwrap_or(connectors.len());
+        connectors
+            .insert(at, Connector { main_name_id: pair.name_a, target_name_id: pair.name_b, ..Default::default() });
         at
     });
-    &mut connectors[at]
+    connectors[i].nav_mesh_connections.push(NavMeshConnection {
+        face_index: pair.face_a,
+        edge_index: pair.edge_a,
+        opposite_face_index: pair.face_b,
+        opposite_edge_index: pair.edge_b,
+    });
+}
+
+/// Apply to the same map used for planning, after appending any new NVCs. Remove in reverse order to retain
+/// the original indices. A stale index is never used to remove a different connection.
+pub fn apply(map: &mut NavigationMap, plan: &Plan, remove_broken: bool, add_new: bool) -> RemapResult {
+    let mut result = RemapResult::default();
+    if map.map_id != plan.map_id {
+        return result;
+    }
+    if remove_broken {
+        for (item, _) in plan.broken.iter().rev() {
+            let connectors = match item.nvc {
+                None => map.nva.connectors.as_mut().map(|s| &mut s.entries),
+                Some(i) => map.nvcs.get_mut(i).map(|f| &mut f.nvc.connectors),
+            };
+            let Some(c) = connectors.and_then(|list| list.get_mut(item.connector)) else { continue };
+            let p = &item.pair;
+            let Some(record) = c.nav_mesh_connections.get(item.index) else { continue };
+            if c.main_name_id != p.name_a
+                || c.target_name_id != p.name_b
+                || (record.face_index, record.edge_index, record.opposite_face_index, record.opposite_edge_index)
+                    != (p.face_a, p.edge_a, p.face_b, p.edge_b)
+            {
+                continue;
+            }
+            c.nav_mesh_connections.remove(item.index);
+            if let Some(i) = item.nvc {
+                result.nvcs_changed.insert(i);
+            } else {
+                result.is_nva_changed = true
+            }
+            result.dropped += 1;
+        }
+        let keep = |c: &Connector| !c.nav_mesh_connections.is_empty() || !c.graph_connections.is_empty();
+        if let Some(section) = &mut map.nva.connectors {
+            let count = section.entries.len();
+            section.entries.retain(keep);
+            result.is_nva_changed |= count != section.entries.len();
+        }
+        for &i in &result.nvcs_changed {
+            map.nvcs[i].nvc.connectors.retain(keep)
+        }
+    }
+    if add_new {
+        for p in &plan.added {
+            if p.map_a == p.map_b {
+                insert(&mut map.nva.connectors.get_or_insert_with(|| Section::new(1)).entries, p);
+                result.is_nva_changed = true;
+            } else {
+                let Some(i) = map.nvcs.iter().position(|f| f.map_a() == p.map_a && f.map_b() == p.map_b) else {
+                    continue;
+                };
+                insert(&mut map.nvcs[i].nvc.connectors, p);
+                result.nvcs_changed.insert(i);
+            }
+            result.changed += 1;
+        }
+    }
+    result
 }

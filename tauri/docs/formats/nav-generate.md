@@ -1,53 +1,19 @@
-# Port: nav-generate
+# Building navigation from collision
 
-## Crate
+`sb-navmesh::nav_generate` accepts a flat list of collision triangles in mesh space. Each group of three points is one triangle. The caller gathers those points from the selected parts and applies their placements.
 
-sb-navmesh (tauri/crates/sb-navmesh), module `nav_generate`. Generator parity/Generators/MaptoolsNavGenerate.cs, tests in
-tests/nav_generate.rs. Package maptools-nav-generate. Written again from the C# on 2026-12-27, like [nav-rules](nav-rules.md).
-Recast itself is [recast](recast.md).
+- `generate_polygons` rasterizes collision and the original solid blockers, then excludes the widened blocker volumes. Height projection uses the collision alone. The face shape chooses grid clipping or shared-edge refinement. The later contour pass samples the path to a proposed corner before splitting a slope. Boundary expansion checks the character's low and high paths against solid triangles. A final clipping pass and optional simplification finish the polygons.
+- `generate` welds coincident points, closes T-junctions and makes the directed edge graph of a Havok mesh. `links::find` rejects short walks and obstructed routes before adding jumps or one-way falls.
+- `build_file` takes the class set, flags and user data from a current template. It rebuilds the face trees and any supported cost graph, removes stale streaming and clearance data, and reloads the result through the game's Havok reader. A missing tree and cost graph makes the template unusable.
+- `regenerate::prepare` grows reachable areas from explicit seeds and optionally the existing mesh. It assigns models and face data, transfers old links, moves landing faces and records all cuts. `regenerate::apply` works on its captured map and returns all replacements together. It remaps node banks by position, rebuilds gates and can stitch loaded neighbours. Generated vertices are in map space, so each replaced or new model gets an identity placement. This fixes the C# tool's double placement on translated, rotated and scaled models. Skipped models keep their original placement. A map split into quarters is rejected. The caller checks `Prepared::matches` against the live map and must also check the generation inputs and neighbour snapshots before installing a background result.
+- `ngp::run` uses the same polygon pipeline with DS2-specific reachability, group assignment and flag voting. Mesh slots with no assigned faces keep their original data. A mesh above the format's 15-bit limit causes regeneration with a larger contour tolerance, up to three doublings followed by one attempt without contour splitting. The requested settings remain unchanged.
 
-## Ported
+The single-tile heightfield is bounded at 64 million cells. The spatial queries keep oversized triangles separately and bound the total number of extra cell references. Nonfinite inputs, arithmetic that cannot advance a grid or sample, and unrepresentable mesh indices are rejected.
 
-- `polygons`: Recast over the collision and blockers, and what follows it: faces of an even size, faces that follow the ground,
-  reaching past ledges, the border with other maps, cutting out blockers, simplifying (NavigationGenerator.cs, NavTriangles,
-  NavSimplify). It knows nothing of Havok, so NVM and NGP files can be made with it too
-- `mesh`: a Havok navmesh of these faces
-- `links`: jumps and falls (NavLinkGenerator)
-- `file`: a file with a new navmesh, its face tree and cost graph, from another file of the map (NavGenFile)
-- `regenerate`: the navmeshes of a whole map (NavigationRegenerate.cs)
+## Verification
 
-The settings are `nav_model::NavGenParameters`.
+Run `cargo test --locked -p sb-navmesh`. The linked C# generators are `MaptoolsNavGenerate`, `MaptoolsNavGenerateScripts`, `MaptoolsNavRegenerate`, and `MaptoolsNavNgpRegenerate`. Generate the DS2 source files with `MaptoolsNavNgp` first. Use `dotnet run --project parity -c Release-linux -p:Only=MaptoolsNavGenerate -- MaptoolsNavGenerate` with the generator name in both positions.
 
-## Not ported
+The synthetic fixtures compare ordered polygon and vertex float bits, generation counters, reloaded Havok bytes in eight worlds, whole-map reachability order, slots, cuts, bank remaps, and the resulting NVA, NVC and NGP files. The scripted tests add 320 terrains and 80 whole-map generations. They place the original meshes in map space before comparing all bytes with C#. A separate test checks world-space bounds on translated and rotated entries. The earlier regression suite restores C# placements after checking identity, then rebuilds the gates and projects `NodeBankPlacements` again for its byte comparisons.
 
-- Collecting the collision of a map's parts: belongs to maptools-collision-world and maptools-nav-ui-generate
-- `NvmGenerator` and `NgpRegenerate`: belong to the pages for those files
-
-## Deliberate differences
-
-- **`regenerate::apply` puts the entries of new meshes at the origin.** The new meshes are in the space of the map, but C# leaves
-  the position, rotation and scale of an entry as they were, so where they aren't zero its new meshes end up in the wrong place.
-  That matters for Dark Souls III, where 689 of 1,529 entries are turned. Nearly all of Elden Ring's are at the origin
-- `regenerate::apply` changes the map it gets, or leaves it as it was if it fails. C# returns a new map that shares the NVA
-- A face whose corners aren't in the file is an error. C# throws
-
-## Tests
-
-- `*.grounds.jsonl`: 320 made grounds with holes, steps, boxes, ramps and blockers, with settings changed at random. Compared are
-  the counts of each step, the faces, the mesh with its links, and the bytes of the file
-- `*.maps.jsonl`: 80 times all navmeshes of a map of `NavWorld` are generated from their own faces, some of which were raised,
-  given to another model, or left out. Compared are the reports, the meshes, every file, the NVA and the NVC files. The meshes
-  are first put where their entries place them, because of the difference above, which has a test of its own
-
-Of 103 deliberate mistakes in the code, 88 made a test fail. These didn't:
-
-- Ties and small tolerances: the 1e-4 around a line in `polygon` and `refine`, rounding half to even, and equal distances.
-- Rules that no made ground needs: the longest edge when the settings have none, more than two rounds of taking out slivers in
-  `mesh`, the fall height of links, a ground whose outlines are all empty, a cell count of 0, and a polygon of Recast that
-  looks down.
-- In `regenerate`: a pair of faces that is already linked, a gate that already has its face, and the face data index, which
-  the step after it computes again.
-
-## Not verified
-
-- No collision of a real map was used, and no generated navmesh was tried in a game
+Retail collision and in-game AI traversal still need a manual check.

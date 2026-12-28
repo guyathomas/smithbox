@@ -1,52 +1,21 @@
-# Port: nav-rules
+# Navigation rules and stitching
 
-## Crate
+Package `maptools-nav-rules` in `sb-navmesh` contains two modules.
 
-sb-navmesh (tauri/crates/sb-navmesh), module `nav_rules`. Generator parity/Generators/MaptoolsNavRules.cs, tests in
-tests/nav_rules.rs. Package maptools-nav-rules, together with [nav-stitch](nav-stitch.md).
+- `nav_rules` checks the NVA, NVCs, binder IDs, gates, node banks, and the cost graph used by BB, DS3 and Sekiro. The validator accepts an optional lookup of neighbouring maps. A missing NVA has a separate diagnostic because the Rust model requires an NVA.
+- `nav_rules::vertex` keeps a working copy of a mesh in its own space, with picking and a weighted world-space brush. A commit creates a fresh Havok document, preserves bounds on unmoved axes, and rebuilds the face trees, cost graph positions and local clearance values. The brush also accepts the triangles of NVM and NGP files.
+- `nav_rules::user_edges` creates one-way and bidirectional links, packs generated links by face, and repairs edge indices, vertices and the triangular pair blocks of each clearance cache. A refused manual edit leaves its input untouched.
+- `nav_rules::NavBlocker` clips convex polygons against an oriented box. `nav_rules::volume` reads AC6 navigation volumes and outlines the top air band of their columns.
+- `nav_stitch` places meshes and adjacent tiles, compares overlapping boundary edges and proposes new connectors, missing reverse links, broken connections and NVC files. Create the approved files before calling `apply`. Capture `nav_model::edit::ConnectionState` for undo and rebuild the affected gates separately.
 
-It was written again from the C# on 2026-12-27, because the first version was lost before it was merged.
+To avoid pathological allocations in damaged files, clearance queries fall back to a linear scan for oversized segments. Stitching refuses an edge spanning over a million grid cells. The AC6 envelope bounds its temporary coverage grid to 32 million elements. An invalid mesh cluster index or vertex returns an error where appropriate.
 
-## Ported
+## Verification
 
-- `validator`: the 29 checks of a map's NVA, navmesh files, connectors and NVC files (NavigationValidator.cs)
-- `user_edges`: adding and removing links between faces of a navmesh, with its clearance caches (NavigationUserEdges.cs)
-- `cost_graph`: the coarse graph of Bloodborne, Dark Souls III and Sekiro for long paths: making, checking and moving it
-  (NavigationCostGraph.cs)
-- `clearance`: how large a character can pass where, worked out again around moved vertices (NavigationClearance.cs)
-- `vertex_edit`: moving vertices, with the ray and the finished file (NavigationVertexEdit.cs). `moving` has what the NVM and
-  NGP modes share with it: which vertices move, and how far
-- `face_add` and `face_remove`: adding a triangle and removing a face, with links, caches, face trees and the cost graph
-  (NavigationFaceAdd.cs and NavigationFaceRemove.cs; their NVM halves are in [nav-nvm](nav-nvm.md))
-- `blocker`: a box whose inside is cut out of polygons (NavigationBlocker.cs)
-- `volume_envelope`: the lines around the space of a fly volume (NavigationVolumeEnvelope.cs)
+`parity/Generators/MaptoolsNavRules.cs` and `MaptoolsNavStitch.cs` call the original C# tool against the eight generated NavWorld maps. The fixtures include a generated ER mesh with three clearance caches. The Rust tests compare byte hashes of changed Havok files and NVAs, including deliberate damage, plus exact issue keys and locations, vertex coordinates, envelope lines, clip geometry and candidate fits. The stitch tests cover new NVCs in both map orders, missing counterparts and undo.
 
-## Not ported
+Run `cargo test --locked -p sb-navmesh --test nav_rules --test nav_stitch --test nav_issues_scripts --test nav_rules_scripts --test nav_stitch_scripts`. To regenerate a reference, run `dotnet run --project parity -c Release-linux -p:Only=MaptoolsNavRules -- MaptoolsNavRules`, substituting `MaptoolsNavStitch` for its cases.
 
-- `NavMeshState`: an edit works on a copy of the mesh and its caches, so there is nothing to put back
-- `NavUserEdges.Check` and `MismatchedBlocks`, and `NavBlocker.Contains`: nothing calls them
-- `NavIssue.Key` and `Describe`: `mark_inherited` compares the parts itself
+The `MaptoolsNavRulesScripts` generator adds randomized checks to each world. These include 30 sets of deliberate damage per map, mesh edits with two clearance caches, links, added and removed faces, cost graphs, blockers, AC6 volumes and [stitching](nav-stitch.md). The tests compare issue counts and text, edited document bytes and ordered changes.
 
-## Deliberate differences
-
-- Navmesh entries are named by their position. C# holds on to the objects
-- A mesh whose faces or edges lead out of it is an error. C# throws, sometimes halfway through an edit
-- `user_edges::add_all` returns the two edges of each link. C# returns all of them in the order of the mesh
-- Negative faces of a link can't be written down. C# refuses them
-
-## Tests
-
-- `*.issues.jsonl`: every map as it is, and 30 times with up to six values made wrong. Each kind of issue occurs, and the texts
-  of all issues are compared through a hash
-- `*.hkx`: the smallest navmesh of each map with two clearance caches, which the made maps don't have. The values are those
-  that the C# code works out if every vertex counts as moved
-- `*.meshes.jsonl`: links, cost graphs, clearances, vertex edits, and added and removed faces on that mesh. After each step the bytes of the whole file
-  are compared. Some runs begin with a damaged cache
-- `shapes.json`: boxes, fly volumes and pairs of edges
-
-15 deliberate mistakes were tried here and in `nav_stitch`. All that change a result are found.
-
-## Not verified
-
-- No file of a real game has been read
-- The speed of `clearance` on meshes as large as the games'
+Real games still need a save/reopen and walkability check on large meshes. Check an ER cross-tile connection, a BB or DS3 rotated entry, a Sekiro cost graph, and an AC6 flight envelope. On maps with initial clearance caches, check brush latency and confirm that a link removed and undone returns its original clearances.

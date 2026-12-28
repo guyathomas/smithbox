@@ -1,213 +1,257 @@
-//! Joining navmeshes: finds the edges of two navmeshes that lie along each other. [`plan`](mod@plan) does it for a map.
-//!
-//! How the game's connections are: they join border edges, without an opposite face, of navmeshes of the same set. The edges
-//! run opposite ways. Two in three meet end to end within a millimetre, and the others along a part.
+//! Join boundary edges of different meshes where the two walkable surfaces overlap.
+//! The NVA stores both directions, while each NVC stores just the direction of its name.
 
-pub mod plan;
+mod plan;
+pub use plan::*;
 
 use std::collections::HashSet;
 
 use indexmap::IndexMap;
 use sb_hkgeom::nav::NavMesh;
-use sb_io::{Matrix4x4, Result, Vector2, Vector3};
+use sb_io::{Error, Matrix4x4, Result, Vector2, Vector3};
 
 use crate::nav_model::mesh::{edge, edges_of};
 use crate::nav_model::{max, min, NavMeshExt, NO_FACE};
 
-/// How well two edges must fit.
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct StitchParameters {
-    /// How far apart they may be, seen from above
+pub struct Parameters {
     pub max_separation: f32,
     pub max_step_height: f32,
-    /// How long the part along each other must be
     pub min_overlap: f32,
-    /// How straight against each other they must run: 1 is exactly opposite
     pub min_alignment: f32,
 }
 
-impl Default for StitchParameters {
+impl Default for Parameters {
     fn default() -> Self {
         Self { max_separation: 0.1, max_step_height: 0.5, min_overlap: 0.02, min_alignment: 0.98 }
     }
 }
 
-/// A navmesh in its place.
+impl Parameters {
+    pub fn accepts(&self, fit: &EdgeFit) -> bool {
+        fit.alignment >= self.min_alignment
+            && fit.separation <= self.max_separation
+            && fit.overlap >= self.min_overlap
+            && fit.step <= self.max_step_height
+    }
+}
+
 #[derive(Debug, Clone, Copy)]
-pub struct StitchMesh<'a> {
-    pub map_id: &'a str,
+pub struct Placed<'a> {
     pub name_id: i32,
     pub mesh: &'a NavMesh,
-    /// How the mesh is turned, before it is moved
-    pub turn: Option<Matrix4x4>,
     pub offset: Vector3,
+    pub map_id: &'a str,
+    pub turn: Option<Matrix4x4>,
 }
 
-impl StitchMesh<'_> {
-    fn placed(&self, vertex: i32) -> Result<Vector3> {
-        let at = self.mesh.vertex(vertex)?;
-        Ok(self.turn.map_or(at, |turn| at.transform(&turn)) + self.offset)
+impl Placed<'_> {
+    pub fn placed(&self, index: i32) -> Result<Vector3> {
+        let p = self.mesh.vertex(index)?;
+        Ok(self.turn.as_ref().map_or(p, |m| p.transform(m)) + self.offset)
     }
 
-    fn placed_edge(&self, index: i32) -> Result<[Vector3; 2]> {
-        let edge = edge(self.mesh, index)?;
-        Ok([self.placed(edge.a)?, self.placed(edge.b)?])
+    fn segment(&self, k: i32) -> Result<[Vector3; 2]> {
+        let e = edge(self.mesh, k)?;
+        Ok([self.placed(e.a)?, self.placed(e.b)?])
     }
 }
 
-/// One side of two edges that meet.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct StitchEnd<M> {
-    pub map: M,
-    pub name_id: i32,
-    pub face: i32,
-    pub edge: i32,
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct Pair {
+    pub map_a: String,
+    pub name_a: i32,
+    pub face_a: i32,
+    pub edge_a: i32,
+    pub map_b: String,
+    pub name_b: i32,
+    pub face_b: i32,
+    pub edge_b: i32,
 }
 
-/// How two edges lie to each other.
+impl Pair {
+    pub fn reversed(&self) -> Self {
+        Self {
+            map_a: self.map_b.clone(),
+            name_a: self.name_b,
+            face_a: self.face_b,
+            edge_a: self.edge_b,
+            map_b: self.map_a.clone(),
+            name_b: self.name_a,
+            face_b: self.face_a,
+            edge_b: self.edge_a,
+        }
+    }
+
+    fn keys(&self) -> ((&str, i32, i32), (&str, i32, i32)) {
+        ((&self.map_a, self.name_a, self.edge_a), (&self.map_b, self.name_b, self.edge_b))
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct EdgeFit {
-    /// 1 if they run exactly opposite ways, -1 if they run the same way
     pub alignment: f32,
     pub separation: f32,
     pub overlap: f32,
     pub step: f32,
 }
 
-impl EdgeFit {
-    /// Of an edge from `a0` to `a1` and one from `b0` to `b1`.
-    pub fn new([a0, a1]: [Vector3; 2], [b0, b1]: [Vector3; 2]) -> Self {
-        let flat = |to: Vector3, from: Vector3| Vector2::new(to.x - from.x, to.z - from.z);
-        let (da, db) = (flat(a1, a0), flat(b1, b0));
-        let (la, lb) = (da.length(), db.length());
-        let apart = Self { alignment: -1.0, separation: f32::MAX, overlap: 0.0, step: f32::MAX };
-        if la < 1e-5 || lb < 1e-5 {
-            return apart;
-        }
-        let ua = da / la;
-        let alignment = -ua.dot(db / lb);
-        // Along the line of the first
-        let (t0, t1) = (flat(b0, a0).dot(ua), flat(b1, a0).dot(ua));
-        let (low, high) = (max(0.0, min(t0, t1)), min(la, max(t0, t1)));
-        let overlap = high - low;
-        if overlap <= 0.0 {
-            return Self { alignment, overlap, ..apart };
-        }
-        let normal = Vector2::new(-ua.y, ua.x);
-        let (mut separation, mut step) = (0.0, 0.0);
-        for t in [low, high] {
-            let on_a = a0 + (a1 - a0) * (t / la);
-            let on_b = b0 + (b1 - b0) * ((t - t0) / (t1 - t0));
-            separation = max(separation, flat(on_b, on_a).dot(normal).abs());
-            step = max(step, (on_b.y - on_a.y).abs());
-        }
-        Self { alignment, separation, overlap, step }
+/// Project B onto the horizontal line of A and compare both ends of the overlapping interval.
+pub fn fit(a0: Vector3, a1: Vector3, b0: Vector3, b1: Vector3) -> EdgeFit {
+    let xz = |p: Vector3| Vector2::new(p.x, p.z);
+    let (da, db) = (xz(a1 - a0), xz(b1 - b0));
+    let (la, lb) = (da.length(), db.length());
+    let mut result = EdgeFit { alignment: -1., separation: f32::MAX, overlap: 0., step: f32::MAX };
+    if la < 1e-5 || lb < 1e-5 {
+        return result;
     }
-
-    pub fn is_accepted(&self, parameters: &StitchParameters) -> bool {
-        self.alignment >= parameters.min_alignment
-            && self.separation <= parameters.max_separation
-            && self.overlap >= parameters.min_overlap
-            && self.step <= parameters.max_step_height
+    let ua = da / la;
+    result.alignment = -ua.dot(db / lb);
+    let (t0, t1) = (xz(b0 - a0).dot(ua), xz(b1 - a0).dot(ua));
+    let lo = max(0., min(t0, t1));
+    let hi = min(la, max(t0, t1));
+    result.overlap = hi - lo;
+    if result.overlap <= 0. {
+        return result;
     }
+    let normal = Vector2::new(-ua.y, ua.x);
+    result.separation = 0.;
+    result.step = 0.;
+    for t in [lo, hi] {
+        let a = a0 + (a1 - a0) * (t / la);
+        let b = b0 + (b1 - b0) * ((t - t0) / (t1 - t0));
+        result.separation = max(result.separation, xz(b - a).dot(normal).abs());
+        result.step = max(result.step, (b.y - a.y).abs());
+    }
+    result
 }
 
-/// How far two edges are from each other. [`f32::MAX`] if one isn't there.
-pub fn gap(a: &StitchMesh, edge_a: i32, b: &StitchMesh, edge_b: i32) -> f32 {
-    match (a.placed_edge(edge_a), b.placed_edge(edge_b)) {
-        (Ok(a), Ok(b)) => segment_distance(a, b),
-        _ => f32::MAX,
+pub fn gap(a: &Placed, edge_a: i32, b: &Placed, edge_b: i32) -> Result<f32> {
+    if edge_a as usize >= a.mesh.edges.len() || edge_b as usize >= b.mesh.edges.len() {
+        return Ok(f32::MAX);
     }
+    let [a0, a1] = a.segment(edge_a)?;
+    let [b0, b1] = b.segment(edge_b)?;
+    Ok(segment_distance(a0, a1, b0, b1))
 }
 
-/// The edges that fit each other, both ways, of every two navmeshes that the filter lets through.
-pub fn find<'a>(
-    meshes: &[StitchMesh<'a>],
-    parameters: &StitchParameters,
-    filter: impl Fn(&StitchMesh, &StitchMesh) -> bool,
-) -> Result<Vec<[StitchEnd<&'a str>; 2]>> {
-    const CELL: f32 = 4.0;
-    struct Border {
-        owner: usize,
-        face: i32,
-        edge: i32,
-        line: [Vector3; 2],
-    }
-    let mut borders = Vec::new();
-    for (owner, mesh) in meshes.iter().enumerate() {
-        for (f, face) in mesh.mesh.faces.iter().enumerate() {
-            for k in edges_of(face) {
-                if edge(mesh.mesh, k)?.opposite_face == NO_FACE {
-                    borders.push(Border { owner, face: f as i32, edge: k, line: mesh.placed_edge(k)? });
-                }
-            }
-        }
-    }
-
-    // By the squares they are in, in the order the squares are first met
-    let mut squares: IndexMap<_, Vec<usize>> = IndexMap::new();
-    for (i, Border { line: [a, b], .. }) in borders.iter().enumerate() {
-        let squares_of = |a: f32, b: f32| {
-            let square = |at: f32| (at / CELL).floor() as i32;
-            square(min(a, b) - parameters.max_separation)..=square(max(a, b) + parameters.max_separation)
-        };
-        for x in squares_of(a.x, b.x) {
-            for z in squares_of(a.z, b.z) {
-                squares.entry((x, z)).or_default().push(i);
-            }
-        }
-    }
-
-    let mut seen = HashSet::new();
-    let mut found = Vec::new();
-    for square in squares.values() {
-        for (n, &i) in square.iter().enumerate() {
-            for &j in &square[n + 1..] {
-                let (a, b) = (&borders[i], &borders[j]);
-                let owners = [a, b].map(|border| &meshes[border.owner]);
-                if a.owner == b.owner || !filter(owners[0], owners[1]) || !seen.insert((i, j)) {
-                    continue;
-                }
-                if EdgeFit::new(a.line, b.line).is_accepted(parameters) {
-                    let end = |border: &Border| {
-                        let owner = &meshes[border.owner];
-                        StitchEnd { map: owner.map_id, name_id: owner.name_id, face: border.face, edge: border.edge }
-                    };
-                    let (a, b) = (end(a), end(b));
-                    found.extend([[a, b], [b, a]]);
-                }
-            }
-        }
-    }
-    Ok(found)
-}
-
-/// The distance of two lines.
-pub fn segment_distance([p0, p1]: [Vector3; 2], [q0, q1]: [Vector3; 2]) -> f32 {
-    const TINY: f32 = 1e-10;
+pub fn segment_distance(p0: Vector3, p1: Vector3, q0: Vector3, q1: Vector3) -> f32 {
     let (d1, d2, r) = (p1 - p0, q1 - q0, p0 - q0);
     let (a, e, f) = (d1.dot(d1), d2.dot(d2), d2.dot(r));
-    let (s, t) = if a < TINY && e < TINY {
+    let clamp = |x: f32| x.clamp(0., 1.);
+    if a < 1e-10 && e < 1e-10 {
         return r.length();
-    } else if a < TINY {
-        (0.0, (f / e).clamp(0.0, 1.0))
+    }
+    let (s, t) = if a < 1e-10 {
+        (0., clamp(f / e))
     } else {
         let c = d1.dot(r);
-        if e < TINY {
-            ((-c / a).clamp(0.0, 1.0), 0.0)
+        if e < 1e-10 {
+            (clamp(-c / a), 0.)
         } else {
             let b = d1.dot(d2);
-            let denominator = a * e - b * b;
-            let s = if denominator > TINY { ((b * f - c * e) / denominator).clamp(0.0, 1.0) } else { 0.0 };
+            let denom = a * e - b * b;
+            let s = if denom > 1e-10 { clamp((b * f - c * e) / denom) } else { 0. };
             let t = (b * s + f) / e;
-            if t < 0.0 {
-                ((-c / a).clamp(0.0, 1.0), 0.0)
-            } else if t > 1.0 {
-                (((b - c) / a).clamp(0.0, 1.0), 1.0)
+            if t < 0. {
+                (clamp(-c / a), 0.)
+            } else if t > 1. {
+                (clamp((b - c) / a), 1.)
             } else {
                 (s, t)
             }
         }
     };
     (p0 + d1 * s).distance(q0 + d2 * t)
+}
+
+struct Boundary {
+    owner: usize,
+    face: i32,
+    edge: i32,
+    a: Vector3,
+    b: Vector3,
+}
+
+/// Insertion order of grid cells is significant. A candidate found twice uses the first occurrence, and both
+/// directions use the fit measured in that direction.
+pub fn find_with_fit(
+    meshes: &[Placed],
+    parameters: &Parameters,
+    filter: impl Fn(&Placed, &Placed) -> bool,
+) -> Result<Vec<(Pair, EdgeFit)>> {
+    const CELL: f32 = 4.;
+    let mut edges = Vec::new();
+    let mut grid = IndexMap::<(i32, i32), Vec<usize>>::new();
+    let pad = parameters.max_separation;
+    for (owner, m) in meshes.iter().enumerate() {
+        for (f, face) in m.mesh.faces.iter().enumerate() {
+            for k in edges_of(face) {
+                if edge(m.mesh, k)?.opposite_face != NO_FACE {
+                    continue;
+                }
+                let [a, b] = m.segment(k)?;
+                let index = edges.len();
+                edges.push(Boundary { owner, face: f as i32, edge: k, a, b });
+                let cell = |v: f32| (v / CELL).floor() as i32;
+                let (x0, x1) = (cell(min(a.x, b.x) - pad), cell(max(a.x, b.x) + pad));
+                let (z0, z1) = (cell(min(a.z, b.z) - pad), cell(max(a.z, b.z) + pad));
+                if (x0.abs_diff(x1) as u64 + 1).saturating_mul(z0.abs_diff(z1) as u64 + 1) > 1_000_000 {
+                    return Err(Error::invalid_data("Navigation edge too large to stitch"));
+                }
+                for x in x0..=x1 {
+                    for z in z0..=z1 {
+                        grid.entry((x, z)).or_default().push(index);
+                    }
+                }
+            }
+        }
+    }
+    let mut found = HashSet::new();
+    let mut result = Vec::new();
+    for list in grid.values() {
+        for (i, &left) in list.iter().enumerate() {
+            let a = &edges[left];
+            for &right in &list[i + 1..] {
+                let b = &edges[right];
+                if a.owner == b.owner {
+                    continue;
+                }
+                let (x, y) = (&meshes[a.owner], &meshes[b.owner]);
+                if !filter(x, y) || !found.insert((left, right)) {
+                    continue;
+                }
+                let fit = fit(a.a, a.b, b.a, b.b);
+                if fit.overlap <= 0. || fit.separation > pad {
+                    continue;
+                }
+                let pair = Pair {
+                    map_a: x.map_id.to_owned(),
+                    name_a: x.name_id,
+                    face_a: a.face,
+                    edge_a: a.edge,
+                    map_b: y.map_id.to_owned(),
+                    name_b: y.name_id,
+                    face_b: b.face,
+                    edge_b: b.edge,
+                };
+                let reverse = pair.reversed();
+                result.push((pair, fit));
+                result.push((reverse, fit));
+            }
+        }
+    }
+    Ok(result)
+}
+
+pub fn find(
+    meshes: &[Placed],
+    parameters: &Parameters,
+    filter: impl Fn(&Placed, &Placed) -> bool,
+) -> Result<Vec<Pair>> {
+    Ok(find_with_fit(meshes, parameters, filter)?
+        .into_iter()
+        .filter(|(_, fit)| parameters.accepts(fit))
+        .map(|(pair, _)| pair)
+        .collect())
 }

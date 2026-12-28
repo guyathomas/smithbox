@@ -2,8 +2,8 @@
 
 ## Crate
 
-sb-navmesh (tauri/crates/sb-navmesh), module `nav_stitch`. Generator parity/Generators/MaptoolsNavRules.cs, tests in
-tests/nav_stitch.rs. Package maptools-nav-rules, together with [nav-rules](nav-rules.md).
+sb-navmesh (tauri/crates/sb-navmesh), module `nav_stitch`. The generators are `MaptoolsNavStitch` and `MaptoolsNavRulesScripts`. Tests live in
+`tests/nav_stitch.rs` and `tests/nav_stitch_scripts.rs`. Package maptools-nav-rules, together with [nav-rules](nav-rules.md).
 
 ## Ported
 
@@ -13,7 +13,7 @@ tests/nav_stitch.rs. Package maptools-nav-rules, together with [nav-rules](nav-r
 
 ## How to use it
 
-Take a `StitchRequest`, make a `plan`, and show it. Make each of `new_nvcs` with `new_nvc` and add it at the end of
+Pass the mesh set, neighbouring map lookup and `PlanOptions` to `plan`, then show its proposals. Make each of `new_nvcs` with `new_nvc` and add it at the end of
 `NavigationMap::nvcs`. Take a `ConnectionState` for undo, then `apply`. Rebuilding the gates afterwards (`gates::rebuild_pairs`)
 is up to the caller, as in C#.
 

@@ -137,11 +137,6 @@ impl NavGenParameters {
         }
     }
 
-    /// How far above or below a face its collision is looked for.
-    pub(crate) fn surface_range(&self) -> f32 {
-        self.max_climb + 2.0 * self.cell_height
-    }
-
     /// These settings with another face shape. The contour error moves to the new shape's default when it is at the old
     /// one's, so a value chosen by hand is kept.
     #[must_use]
