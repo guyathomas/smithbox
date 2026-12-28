@@ -682,6 +682,7 @@ fn make_binder(project: &mut Project, plan: &Plan, like: DocId, name: &str, path
         saved_goals: Goals::default(),
         goals,
         vanilla: None,
+        disk: None,
     };
     bank.scripts.insert(id, Script::made(id, &container, plan.entry_name.clone(), plan.text.clone()));
     bank.containers.insert(doc, container);

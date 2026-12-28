@@ -12,6 +12,7 @@ mod hover;
 mod library;
 mod loading;
 mod outline;
+mod revision;
 mod saving;
 mod script;
 mod search;

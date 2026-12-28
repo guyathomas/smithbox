@@ -209,6 +209,11 @@ a C# comparison, conflicting renames and retries with unchanged data.
 For G188, keep matching raw and compressed files. Check both after recovery, including a native
 DS2 binder stored under a DCX name. An independent copy should block an ordinary save.
 
+## Lua script saves
+
+Use G187 to check file creation, external changes and deletions. All 17 Lua editor tests passed.
+The recovery fixture checks both a new external script and an updated sibling.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -115,6 +115,7 @@ pub struct Container {
     pub goals: Goals,
     /// The table as the file has it.
     pub(super) saved_goals: Goals,
+    pub(super) disk: Option<Arc<super::revision::Revision>>,
     /// The scripts of the game's own binder by their names in lower case. `None` when it has none, or couldn't be read.
     pub(super) vanilla: Option<HashMap<String, Arc<[u8]>>>,
 }
