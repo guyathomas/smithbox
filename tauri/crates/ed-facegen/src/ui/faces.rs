@@ -7,7 +7,7 @@ use ed_param::bank::{ParamBanks, ParamDoc};
 use ed_param::edit_core::{duplicate, Clipboard, DeleteRows, InsertRows, PastePlace, HISTORY};
 use ed_param::ui_shell_lists::{rows_text, RowText};
 use sb_contract::list::{ListContent, ListSelection, SelectMode};
-use sb_contract::{ChangedIds, Changes, DocId, ListRow, ListSource, Project, Registry, Result};
+use sb_contract::{AppError, ChangedIds, Changes, DocId, ListRow, ListSource, Project, Registry, Result};
 use sb_core::filter::{Candidate, Filter};
 use sb_edit::Edit;
 use serde::Deserialize;
@@ -15,12 +15,13 @@ use serde_json::Value as Json;
 use ts_rs::TS;
 
 use super::panel::{doc_of, is_referenced};
-use super::parsed;
+use super::{parsed, words};
 use crate::facegen_core::{docs_of_users, FaceParams, FaceView};
 
 pub fn register(r: &mut Registry) {
     r.list("facegen/faces", Arc::new(FaceList));
     r.edit("facegen/rows/select-all", |project, args: FacesShown| {
+        check_param(project, args.param)?;
         let rows = found(project, &args)?;
         project.parts.get::<FaceView>()?.select(project, &rows, SelectMode::Add, None)
     });
@@ -87,6 +88,16 @@ pub struct TextOfFaces {
 /// The faces of a param. Cells: the ID, the name, and how many characters have it, which is empty for none.
 struct FaceList;
 
+/// A link can change the shown param before a command from its previous list arrives.
+fn check_param(project: &Project, expected: DocId) -> Result<()> {
+    let params = FaceParams::of(project)?;
+    let view = project.parts.get::<FaceView>()?;
+    if view.param(&params).is_none_or(|doc| doc.id != expected) {
+        return Err(AppError::conflict(words(project).get("PROPS_Gone")));
+    }
+    Ok(())
+}
+
 /// How many characters have each face, by its ID. Empty for a param that they don't point at.
 fn counts(params: &FaceParams, doc: &ParamDoc) -> HashMap<i32, usize> {
     match is_referenced(params, doc) {
@@ -150,7 +161,8 @@ impl ListSource for FaceList {
         Ok(ids.iter().map(row).collect())
     }
 
-    fn select(&self, project: &mut Project, _args: &Json, selection: ListSelection) -> Result<()> {
+    fn select(&self, project: &mut Project, args: &Json, selection: ListSelection) -> Result<()> {
+        check_param(project, parsed::<FacesShown>(args)?.param)?;
         project.parts.get::<FaceView>()?.select(project, &selection.ids, selection.mode, selection.active)
     }
 }
@@ -184,6 +196,7 @@ fn new_face(project: &mut Project, (): ()) -> Result<Option<Changes>> {
 
 /// Deletes the selected faces and shows the next one of the list, or else the one before them.
 fn delete(project: &mut Project, args: FacesShown) -> Result<Option<Changes>> {
+    check_param(project, args.param)?;
     project.take_back()?;
     let params = FaceParams::of(project)?;
     let rows = project.parts.get::<FaceView>()?.selected(&params);

@@ -1,5 +1,6 @@
 //! What the pages ask for, in the project of `editor`.
 
+use ed_facegen::facegen_core::FaceGenEditor;
 use ed_facegen::ui;
 use ed_param::edit_core::HISTORY;
 use sb_contract::*;
@@ -57,6 +58,34 @@ fn at<'a>(rows: &'a [Json], path: &str) -> &'a Json {
 #[test]
 fn bindings() {
     assert_bindings("ed-facegen/ui", ui::register);
+}
+
+#[test]
+fn an_old_face_list_cannot_change_or_delete_a_linked_selection_in_another_param() {
+    let world = World::with_faces(|_| {}, true);
+    let args = world.faces("", "All");
+    let (list, _) = world.list("facegen/faces", &args);
+    world.select(&list, &[100], "Replace");
+    let before = ["FaceParam", "FaceGenParam"].map(|name| world.bytes(name));
+    let jump = |project: &mut Project| FaceGenEditor.navigate(project, &["select", "FaceGenParam", "100"]);
+    world.host.edit_project(world.id, jump).unwrap();
+    let old = world.row("FaceParam", 200);
+    let click = json!({ "list": list, "rows": { "kind": "One", "id": old }, "mode": "Replace" });
+    for (command, request) in
+        [("list/select", click), ("facegen/rows/select-all", args.clone()), ("facegen/rows/delete", args.clone())]
+    {
+        assert_eq!(world.call(command, request).unwrap_err().code, ErrorCode::Conflict, "{command}");
+    }
+    assert_eq!(["FaceParam", "FaceGenParam"].map(|name| world.bytes(name)), before);
+    let selected = world.call("facegen/panel", Json::Null).unwrap()["selected"].clone();
+    assert_eq!(selected, json!([world.row("FaceGenParam", 100)]));
+    let mut current = args;
+    current["param"] = json!(world.doc("FaceGenParam"));
+    world.call("facegen/rows/delete", current).unwrap();
+    assert_eq!(world.bytes("FaceParam"), before[0]);
+    assert_eq!(world.bytes("FaceGenParam").len(), before[1].len() - 1);
+    world.undo();
+    assert_eq!(world.bytes("FaceGenParam"), before[1]);
 }
 
 #[test]

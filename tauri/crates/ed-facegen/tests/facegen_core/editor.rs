@@ -48,6 +48,10 @@ impl World {
     }
 
     pub(super) fn with_files(write: impl FnOnce(&Path)) -> Self {
+        Self::with_faces(write, false)
+    }
+
+    pub(super) fn with_faces(write: impl FnOnce(&Path), both: bool) -> Self {
         let folder = Folder::new();
         let given = given("ER", &folder.0);
         write(&folder.0.join("game"));
@@ -62,8 +66,10 @@ impl World {
             let rows = case.params.get(name)?;
             Some((name.to_owned(), written_param(VERSION, "ER", name, rows)))
         };
-        let game = regulation(names.into_iter().filter_map(|name| old(name).or_else(|| new(name))));
-        let project = regulation(names.into_iter().filter_map(|name| new(name).or_else(|| old(name))));
+        // Exercise the two distinct face params that can coexist in the same game.
+        let other = || both.then(|| ("FaceGenParam".to_owned(), new("FaceParam").unwrap().1));
+        let game = regulation(names.into_iter().filter_map(|name| old(name).or_else(|| new(name))).chain(other()));
+        let project = regulation(names.into_iter().filter_map(|name| new(name).or_else(|| old(name))).chain(other()));
         fs::write(folder.0.join("game/regulation.bin"), game).unwrap();
         fs::write(folder.0.join("project/regulation.bin"), project).unwrap();
 

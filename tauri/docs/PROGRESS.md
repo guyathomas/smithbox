@@ -335,6 +335,11 @@ A model request stays active while the file list is being read. A stale callback
 cannot consume a later choice or select a node on the previous model. A cancelled
 or failed request can be retried. See G177.
 
+## FaceGen lists after navigation
+
+A selection or deletion from an older face list cannot change a second table that
+has just become active, even when both use the same numeric IDs. See G178.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
