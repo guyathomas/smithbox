@@ -169,6 +169,11 @@ retain newer values in that sibling. Ambiguous names and damaged files still blo
 Check W50 with a split clip. Recovery can replace a payload in a separate copy when the name and ID
 still match. Both original binders stay in place. All 16 merge cases passed.
 
+## Event script recovery
+
+W48 covers loose events and DS2 regulations. A pending comment stays listed even when the event was
+saved. Removing the last comment writes an empty object in the recovery folder.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

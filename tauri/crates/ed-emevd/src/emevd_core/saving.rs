@@ -100,6 +100,9 @@ impl Save {
         }
         if let Some(comments) = self.comments.as_ref().filter(|_| self.has_comments.get().is_some()) {
             comments.note(project);
+        } else if self.comments.is_some() {
+            // A successful event save can leave only the sidecar waiting for a retry.
+            content.comments.pending = true;
         }
     }
 }
@@ -128,7 +131,7 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
         }
         _ => saves.into_iter().map(loose).collect(),
     };
-    pending.extend(comments::pending_files(project)?);
+    pending.extend(comments::pending_files(project, shown)?);
     Ok(pending)
 }
 
@@ -141,8 +144,10 @@ fn loose(save: Save) -> PendingFile {
     let write = move |files: &SaveFiles| {
         let data = compress_for_save(save.to_bytes()?, save.compression, &save.text)?;
         let review = files.files().review_write(std::slice::from_ref(&save.path))?;
-        let current = files.files().fs().try_read(&save.path)?.ok_or_else(|| save.changed())?;
-        save.check(&current, &data)?;
+        if !files.files().writes_redirected() {
+            let current = files.files().fs().try_read(&save.path)?.ok_or_else(|| save.changed())?;
+            save.check(&current, &data)?;
+        }
         files.write_reviewed(review, &[(&save.path, &data)])?;
         written.set(Arc::<[u8]>::from(data)).map_err(|_| AppError::internal("The event file was saved twice"))?;
         save.finish(files);
@@ -173,6 +178,7 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
     let write = move |files: &SaveFiles| {
         let find_failed = |path: &VfsPath| text("EMEVD_Data_Log_Failed_to_Find_File", &[path.as_str()]);
         let review = files.files().review_write(std::slice::from_ref(&path))?;
+        let recovery = files.files().writes_redirected();
         let data = files.files().fs().try_read(&path)?.ok_or_else(|| AppError::not_found(find_failed(&path)))?;
         let is_encrypted = !sb_containers::is_dcx(&data) && !Bnd4::is(&data);
         let (mut binder, compression) = sb_containers::decrypt_regulation(&data, game, &options)?;
@@ -187,14 +193,24 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
                 continue;
             };
             let member = save.member.as_ref().ok_or_else(|| save.changed())?;
-            if matching.count() + 1 != member.occurrences
+            let mut occurrences = 1;
+            let mut same_id = false;
+            for other in matching {
+                occurrences += 1;
+                same_id |= other.id == member.id;
+            }
+            if occurrences != member.occurrences
                 || entry.name.as_ref() != Some(&member.path)
                 || member.occurrences > 1 && entry.id != member.id
             {
                 return Err(save.changed());
             }
             let data = save.to_bytes()?;
-            save.check(&entry.bytes, &data)?;
+            // Only a separate recovery copy can supersede an external edit, and
+            // only for the exact, unambiguous entry that was opened.
+            if !recovery || entry.id != member.id || same_id {
+                save.check(&entry.bytes, &data)?;
+            }
             entry.bytes = data;
             replaced.push(Some(Arc::<[u8]>::from(entry.bytes.as_slice())));
         }

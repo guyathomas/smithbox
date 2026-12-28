@@ -11,7 +11,7 @@ use std::fmt::Display;
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use sb_contract::{AppError, Project, Result, TaskContext};
+use sb_contract::{AppError, DocId, Project, Result, TaskContext};
 use sb_edit::{Edit, PendingFile, SaveFiles};
 use sb_project::vfs::{ProjectFiles, Text, VfsPath, WriteOptions};
 use sb_settings::{json, Localization};
@@ -36,6 +36,9 @@ pub(super) struct FileComments {
     /// What a save would have written when they were read or written the last time. As long as it is the same, there is nothing to
     /// write.
     known: Option<String>,
+    /// The user edited a comment or the sidecar failed after an event save.
+    /// Most files never need another comparison during an unsaved-files query.
+    pub(super) pending: bool,
     on_disk: OnDisk,
 }
 
@@ -124,7 +127,13 @@ impl Content {
             Some(text) => drop(self.comments.texts.insert(uid, text.to_owned())),
             None => drop(self.comments.texts.remove(&uid)),
         }
+        self.comments.pending = true;
         true
+    }
+
+    /// Undo can put comments back in their old places without a sidecar write.
+    pub(super) fn pending_comments(&self) -> bool {
+        self.comments.pending && !matches!(self.comments_as_json(), Ok(json) if json == self.comments.known)
     }
 
     /// The file with the comments as a save would write it now, or `None` when there are none, so that the file goes.
@@ -193,6 +202,7 @@ impl PartialOrd for Key {
 /// The comments of a file as a save writes them, with those of the events that it writes.
 pub(super) struct CommentFile {
     file: u32,
+    doc: DocId,
     path: VfsPath,
     /// Where one goes that has other comments than those that were read.
     copy: VfsPath,
@@ -214,7 +224,7 @@ impl CommentFile {
         let path = path_of(&file.name)?;
         let copy = path.with_suffix(".bak")?;
         let on_disk = content.comments.on_disk.clone();
-        Ok(Some(Self { file: file.id, path, copy, json, on_disk, text: text.clone() }))
+        Ok(Some(Self { file: file.id, doc: content.doc, path, copy, json, on_disk, text: text.clone() }))
     }
 
     /// The files that it writes.
@@ -223,7 +233,7 @@ impl CommentFile {
     }
 
     /// A retry can find the same copy again. Keep all distinct outside revisions.
-    fn keep_copy(&self, files: &ProjectFiles, old: &[u8]) -> Result<()> {
+    fn keep_copy(&self, files: &ProjectFiles, review: &mut sb_project::vfs::WriteReview, old: &[u8]) -> Result<()> {
         for index in 0.. {
             let copy = if index == 0 { self.copy.clone() } else { self.copy.with_suffix(&format!(".{index}"))? };
             match files.project().try_read(&copy)? {
@@ -232,6 +242,7 @@ impl CommentFile {
                 Some(_) => {}
                 None => files.write_new(&copy, old)?,
             }
+            files.protect_copy(review, &copy, old)?;
             let message = (self.text)("EMEVD_Comments_Others_Kept", &[self.path.as_str(), copy.as_str()]);
             tracing::warn!("{message}");
             break;
@@ -241,14 +252,20 @@ impl CommentFile {
 
     /// Writes it if it is different. An old file without comments isn't deleted, but moved to the project's backups.
     fn write(&self, files: &ProjectFiles) -> Result<()> {
-        let review = files.review_write(std::slice::from_ref(&self.path))?;
+        let mut review = files.review_write(std::slice::from_ref(&self.path))?;
+        if files.writes_redirected() {
+            // Recovery leaves the live file alone. An empty object lets the user
+            // restore removal of the last comment by copying this file back.
+            let json = self.json.as_deref().unwrap_or("{}");
+            return files.write_reviewed(review, &[(&self.path, json.as_bytes())], &WriteOptions::NO_COPIES);
+        }
         let old = files.project().try_read(&self.path)?;
         let changed = old.as_ref().filter(|old| !matches!(&self.on_disk, OnDisk::Found(known) if known == *old));
         match &self.json {
             Some(json) if old.as_deref() != Some(json.as_bytes()) => {
                 // Nobody has seen those that couldn't be read, or that another program wrote meanwhile
                 if let Some(old) = changed {
-                    self.keep_copy(files, old)?;
+                    self.keep_copy(files, &mut review, old)?;
                 }
                 files.write_reviewed(review, &[(&self.path, json.as_bytes())], &WriteOptions::NO_COPIES)
             }
@@ -276,22 +293,29 @@ impl CommentFile {
     /// To be called with the project locked, after it was written.
     pub fn note(&self, project: &mut Project) {
         let data = project.parts.get_mut::<EmevdData>().ok();
-        if let Some(content) = data.and_then(|data| data.file_mut(self.file)?.content.as_mut()) {
+        let content = data.and_then(|data| data.file_mut(self.file)?.content.as_mut());
+        if let Some(content) = content.filter(|content| content.doc == self.doc) {
             content.comments.known = self.json.clone();
             let data = self.json.as_ref().map(|json| Arc::from(json.as_bytes()));
             content.comments.on_disk = data.map_or(OnDisk::Missing, OnDisk::Found);
+            // A new comment may have arrived while the saved snapshot was being written.
+            content.comments.pending = content.pending_comments();
         }
     }
 }
 
-/// The files of comments that wait for nothing else: their event file has no unsaved changes.
-pub(super) fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
+/// A comment gets a separate job only when its event file is not being
+/// written, including an unmodified file explicitly saved from a view.
+pub(super) fn pending_files(project: &Project, shown: Option<u32>) -> Result<Vec<PendingFile>> {
     let data = EmevdData::of(project)?;
     let text = text_of(words(project));
     let is_waiting =
         |file: &&EventFile| file.content.as_ref().is_some_and(|content| !project.documents().is_unsaved(content.doc));
     let mut pending = Vec::new();
     for file in data.files().iter().filter(is_waiting) {
+        if Some(file.id) == shown {
+            continue;
+        }
         let Some(comments) = CommentFile::new(file, &text)? else { continue };
         let comments = Arc::new(comments);
         let written = comments.clone();
@@ -315,6 +339,7 @@ pub fn set_comment(cx: &TaskContext, uid: u32, comment: &str) -> Result<()> {
         if is_new {
             let version = project.next_version();
             super::reading::announce(project, version, Some(doc), &[uid]);
+            project.update_unsaved();
         }
         Ok(is_new)
     })?;
@@ -338,13 +363,14 @@ pub(crate) fn set_comments<'a>(
     if !new.is_empty() {
         let version = project.next_version();
         super::reading::announce(project, version, Some(doc), &new);
+        project.update_unsaved();
     }
     Ok(!new.is_empty())
 }
 
 /// Writes the comments of all files that have no unsaved changes.
 pub(crate) fn write_comments(cx: &TaskContext) -> Result<()> {
-    let report = sb_edit::save(cx, pending_files)?;
+    let report = sb_edit::save(cx, |project| pending_files(project, None))?;
     match report.failed.into_iter().next() {
         Some(failed) => {
             let message = cx.shared().get::<Localization>().format("EMEVD_Comments_Failed_Save", &[&failed.name]);

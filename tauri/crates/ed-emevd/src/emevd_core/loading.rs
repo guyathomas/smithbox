@@ -303,7 +303,11 @@ impl Editor for EmevdEditor {
         let Ok(data) = EmevdData::of(project) else { return Vec::new() };
         let documents = project.documents();
         let unsaved = data.files().iter().filter_map(|file| {
-            let doc = file.doc().filter(|doc| documents.is_unsaved(*doc))?;
+            let content = file.content()?;
+            let doc = content.doc;
+            if !documents.is_unsaved(doc) && !content.pending_comments() {
+                return None;
+            }
             Some(UnsavedFile { editor: EDITOR.to_owned(), name: file.path.as_str().to_owned(), doc: Some(doc) })
         });
         unsaved.collect()
