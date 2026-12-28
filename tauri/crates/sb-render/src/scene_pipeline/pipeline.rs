@@ -9,8 +9,8 @@ use super::finish::Finish;
 use super::picking::{self, Picking};
 use super::target::{attachment, depth_attachment, texture};
 use super::{
-    Again, Frame, FrameInput, LightingBuffer, PickFrom, Picked, PostPass, SceneDraw, ScenePass, SceneTarget, ViewGroup,
-    ViewLayout, ViewTextures, DEPTH_FORMAT,
+    Again, Frame, FrameInput, FrameLook, LightingBuffer, PickFrom, Picked, PostPass, SceneDraw, ScenePass, SceneTarget,
+    ViewGroup, ViewLayout, ViewTextures, DEPTH_FORMAT,
 };
 use crate::gpu_core::{self, read_buffer, OutOfMemory};
 use crate::scene_core::{DrawList, Look, Part, RenderScene, RenderSet, SceneResources, SharedGroups, View};
@@ -58,6 +58,7 @@ pub struct ScenePipeline {
     /// How many frames were moved by a part of a pixel
     jittered: u64,
     times: FrameTimes,
+    look: FrameLook,
 }
 
 impl ScenePipeline {
@@ -79,6 +80,7 @@ impl ScenePipeline {
             has_overlay: true,
             jittered: 0,
             times: FrameTimes::default(),
+            look: FrameLook::default(),
             resources: resources.clone(),
             layout: layout.clone(),
         })
@@ -109,6 +111,10 @@ impl ScenePipeline {
 
     pub fn times(&self) -> FrameTimes {
         self.times
+    }
+
+    pub fn look(&self) -> &FrameLook {
+        &self.look
     }
 
     /// The names of the effects over the whole picture that the last frame has
@@ -146,6 +152,8 @@ impl ScenePipeline {
             scene.list_view(RenderSet::Overlay, &view, &mut self.overlay_list);
         }
         frame.can_glow = self.scene_list.can_glow();
+        self.look = FrameLook::of(&frame);
+        self.passes.iter().for_each(|pass| pass.report(&frame, &mut self.look));
 
         let resources = self.resources.clone();
         // It submits, so the buffers of the frame are written after it

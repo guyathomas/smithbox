@@ -4,24 +4,22 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
-use parking_lot::Mutex;
-use sb_containers::{unwrap_dcx, ReadOptions};
 use sb_contract::{Project, ProjectType, Result};
 use sb_fields::Value;
 use sb_io::{Vector3, Vector4};
 use sb_mapfiles::btpb::Group;
 use sb_project::locators::textures;
 use sb_project::project_model::ProjectModel;
-use sb_project::vfs::VfsPath;
 use sb_render::lighting::{LightVolumeRecord, LightVolumeTable, LightmapBinding, LightmapGlobals, LightmapTable};
-use sb_render::resources::{AccessLevel, Handle, Kind, Kinds, Listener, Load, LoadOptions, Names, Pool, Use};
+use sb_render::resources::{
+    AccessLevel, Handle, Kind, Kinds, Listener, Load, LoadOptions, Names, Pool, Resources, Use,
+};
 use sb_render::scene_pipeline::{ColorLuts, Features, LightTables, LightingProfile, LutFiles, MapLuts};
 use sb_render::textures::{upload, TextureData, TextureKind, TextureResource, TextureSlot};
 use sb_render::viewport_host::{Card, Surroundings};
 use sb_settings::{Localization, Settings, ViewportSettings};
 
-use super::picture::MapPicture;
-use super::resources::MapResources;
+use super::light_files::{read_luts, LightFiles};
 use super::shown::PartLight;
 use crate::dressing::gparams::StoredGparams;
 use crate::entities::{Places, Role};
@@ -43,7 +41,18 @@ pub(super) struct LitPlaces {
     pieces: Vec<Piece>,
 }
 
+/// A map with them
+#[derive(Clone, Copy)]
+pub(super) struct LitMap<'a> {
+    pub name: &'a str,
+    pub lit: &'a LitPlaces,
+}
+
 impl LitPlaces {
+    pub fn of_volume(place: VolumeBox) -> Self {
+        Self { boxes: vec![place], ..Self::default() }
+    }
+
     /// `before` is how it was before a change
     pub fn read(project: &Project, map: &OpenMap, before: Option<&Self>) -> Result<Self> {
         let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
@@ -114,6 +123,10 @@ pub(super) struct SceneLight {
 }
 
 impl SceneLight {
+    pub fn of_map(map: Option<MapLight>) -> Self {
+        Self { map, parts: PartLighting::default() }
+    }
+
     pub fn read(project: &Project, view: u32, settings: &ViewportSettings, gparams: &StoredGparams) -> Result<Self> {
         let model = project.parts.get::<ProjectModel>()?;
         let session = project.parts.get::<MapSession>()?;
@@ -126,7 +139,7 @@ impl SceneLight {
                 return Ok(Self::default());
             };
             let map = MapLight::of(project, map, settings, |name| gparams.get(model, name))?;
-            return Ok(Self { map, parts: PartLighting::default() });
+            return Ok(Self::of_map(map));
         }
         let mut by_name = maps.clone();
         by_name.sort_by_key(|map| map.name().to_ascii_lowercase());
@@ -149,101 +162,6 @@ impl SceneLight {
         let names = all.flat_map(|light| light.env.specular_textures.iter().chain([&light.env.diffuse_texture]));
         names.flatten().map(String::as_str).filter(|name| !name.is_empty()).collect()
     }
-}
-
-type Told = Box<dyn FnOnce() + Send>;
-
-/// Files that are read once on another thread
-struct Files<T>(Mutex<HashMap<String, File<T>>>);
-
-struct File<T> {
-    /// How it was before stays until it has been read again
-    there: Option<Arc<T>>,
-    /// Those that wait for a read that has begun, and its number
-    reading: Option<(u64, Vec<Told>)>,
-    is_old: bool,
-    reads: u64,
-}
-
-impl<T> Default for Files<T> {
-    fn default() -> Self {
-        Self(Mutex::default())
-    }
-}
-
-impl<T: Send + Sync + 'static> Files<T> {
-    /// What is there now. `then` is called when there is something else.
-    fn get(
-        self: &Arc<Self>,
-        name: &str,
-        then: impl FnOnce() + Send + 'static,
-        read: impl FnOnce() -> T + Send + 'static,
-    ) -> Option<Arc<T>> {
-        let mut files = self.0.lock();
-        let file =
-            files.entry(name.to_owned()).or_insert_with(|| File { there: None, reading: None, is_old: true, reads: 0 });
-        if file.is_old {
-            file.is_old = false;
-            file.reads += 1;
-            let (number, files, name) = (file.reads, self.clone(), name.to_owned());
-            let waiting = file.reading.take().map(|(_, waiting)| waiting).unwrap_or_default();
-            file.reading = Some((number, waiting));
-            rayon::spawn(move || {
-                let read = Arc::new(read());
-                let told = {
-                    let mut files = files.0.lock();
-                    let Some(file) = files.get_mut(&name) else { return };
-                    // Another read has begun since
-                    if file.reading.as_ref().is_none_or(|(current, _)| *current != number) {
-                        return;
-                    }
-                    file.there = Some(read);
-                    file.reading.take().map(|(_, told)| told).unwrap_or_default()
-                };
-                told.into_iter().for_each(|then| then());
-            });
-        }
-        if let Some((_, waiting)) = &mut file.reading {
-            waiting.push(Box::new(then));
-        }
-        file.there.clone()
-    }
-
-    fn read_again(&self) {
-        self.0.lock().values_mut().for_each(|file| file.is_old = true);
-    }
-}
-
-/// The files that the viewports of a project share
-#[derive(Default)]
-pub(super) struct LightFiles {
-    volumes: Arc<Files<BakedVolumes>>,
-    /// By area. They are of the game and large, so they aren't read again.
-    lightmaps: Arc<Files<AreaLightmaps>>,
-    luts: Arc<Files<Option<Arc<ColorLuts>>>>,
-}
-
-impl LightFiles {
-    /// When files were saved, which can be some of these
-    pub fn forget_saved(&self) {
-        self.volumes.read_again();
-        self.luts.read_again();
-    }
-}
-
-fn read_luts(project: &ProjectModel) -> Option<Arc<ColorLuts>> {
-    let fs = project.files.fs();
-    let read = |path: &str| -> sb_io::Result<Option<Vec<u8>>> {
-        let Ok(path) = VfsPath::new(path) else { return Ok(None) };
-        if !fs.exists(&path) {
-            return Ok(None);
-        }
-        let bytes = fs.read(&path).map_err(|error| sb_io::Error::InvalidData(error.to_string()))?;
-        Ok(Some(unwrap_dcx(&bytes, &ReadOptions::default())?.0.into_owned()))
-    };
-    let failed = |path: &str, error| tracing::error!("{path}: {error}");
-    let files = LightingProfile::of(project.descriptor.project_type).luts;
-    ColorLuts::load(files, read, failed).map(Arc::new)
 }
 
 /// A texture that stays loaded, and tells when it is there or another one
@@ -350,14 +268,20 @@ pub(super) struct Light {
 }
 
 impl Light {
-    pub fn new(resources: &MapResources, again: Again) -> Self {
-        let pool = resources.resources.default_pool();
+    pub fn new(
+        resources: &Resources,
+        card: &Arc<Card>,
+        texts: Arc<Localization>,
+        files: Arc<LightFiles>,
+        again: Again,
+    ) -> Self {
+        let pool = resources.default_pool();
         Self {
-            card: resources.card.clone(),
+            card: card.clone(),
             game: pool.project().descriptor.project_type,
             pool: pool.clone(),
-            texts: resources.texts.clone(),
-            files: resources.light.clone(),
+            texts,
+            files,
             again,
             scene: SceneLight::default(),
             luts: None,
@@ -398,7 +322,8 @@ impl Light {
 
     /// Makes the light around as the maps and settings are, as far as its files are there. Returns that of parts, for which `lights`
     /// says whose.
-    pub fn update(&mut self, maps: &[MapPicture], settings: &Settings) -> HashMap<u32, PartLight> {
+    /// `bakes` are the times of day for its volumes, `None` as the settings say.
+    pub fn update(&mut self, maps: &[LitMap], bakes: Option<Bakes>, settings: &Settings) -> HashMap<u32, PartLight> {
         let settings = &settings.viewport;
         let features = Features::new(settings, self.game, true);
         if self.scene.map.is_some() && self.has_luts() {
@@ -407,7 +332,8 @@ impl Light {
             self.luts = read.and_then(|luts| (*luts).clone());
         }
         let is_drawn = settings.Viewport_Enable_Rendering;
-        self.show_volumes(if is_drawn && features.has_full_lighting() { maps } else { &[] }, settings);
+        let bakes = bakes.unwrap_or_else(|| Bakes::of(self.game, settings));
+        self.show_volumes(if is_drawn && features.has_full_lighting() { maps } else { &[] }, bakes, settings);
         self.show_lightmaps(if is_drawn && !features.map_lights_only { maps } else { &[] }, settings);
         let mut parts: HashMap<u32, PartLight> = HashMap::new();
         for (part, set) in &self.scene.parts.of_parts {
@@ -425,22 +351,21 @@ impl Light {
         LightingProfile::of(self.game).luts != LutFiles::None
     }
 
-    fn show_volumes(&mut self, maps: &[MapPicture], settings: &ViewportSettings) {
+    fn show_volumes(&mut self, maps: &[LitMap], wanted: Bakes, settings: &ViewportSettings) {
         let mut read = Vec::new();
         for map in maps.iter().filter(|map| !map.lit.boxes.is_empty()) {
-            let (project, name) = (self.pool.project().clone(), map.name.clone());
-            let volumes = self.files.volumes.get(&map.name, self.then(), move || BakedVolumes::read(&project, &name));
+            let (project, name) = (self.pool.project().clone(), map.name.to_owned());
+            let volumes = self.files.volumes.get(map.name, self.then(), move || BakedVolumes::read(&project, &name));
             read.extend(volumes.map(|volumes| (map, volumes)));
         }
-        let wanted = Bakes::of(self.game, settings);
         let all = settings.Viewport_Map_Lighting_Load_All_Bakes && Bakes::follow_time(self.game, settings);
         let mut needed = BTreeSet::new();
         for (map, volumes) in &read {
             for bake in volumes.files.keys().copied().filter(|bake| all || wanted.numbers().any(|of| of == *bake)) {
-                let key = (map.name.clone(), bake);
+                let key = (map.name.to_owned(), bake);
                 if !self.bakes.contains_key(&key) {
                     let job = self.texts.format("MAP_GI_Load_Bake", &[&map.name, &bake]);
-                    let load = Bake::load(&self.pool, &map.name, bake, volumes, job, &self.again);
+                    let load = Bake::load(&self.pool, map.name, bake, volumes, job, &self.again);
                     self.bakes.insert(key.clone(), load);
                 }
                 needed.insert(key);
@@ -456,7 +381,7 @@ impl Light {
             _ => wanted,
         };
         self.shown = (!read.is_empty()).then_some(shown);
-        let maps_there: BTreeSet<&str> = read.iter().map(|(map, _)| map.name.as_str()).collect();
+        let maps_there: BTreeSet<&str> = read.iter().map(|(map, _)| map.name).collect();
         self.bakes.retain(|key, _| {
             needed.contains(key) || maps_there.contains(key.0.as_str()) && shown.numbers().any(|of| of == key.1)
         });
@@ -464,7 +389,7 @@ impl Light {
         let mut found = Vec::new();
         let mut luminances = Vec::new();
         for (map, volumes) in &read {
-            let bake = |volume, bake| self.bakes.get(&(map.name.clone(), bake))?.of(volume, bake, volumes);
+            let bake = |volume, bake| self.bakes.get(&(map.name.to_owned(), bake))?.of(volume, bake, volumes);
             for lit in &map.lit.boxes {
                 let Some(from) = bake(lit.volume, shown.from) else { continue };
                 let to = shown.to.and_then(|(to, amount)| Some((bake(lit.volume, to)?, amount)));
@@ -489,7 +414,7 @@ impl Light {
         }
     }
 
-    fn add_probes(&mut self, maps: &[MapPicture], found: &mut Vec<((i32, f32), LightVolumeRecord)>) {
+    fn add_probes(&mut self, maps: &[LitMap], found: &mut Vec<((i32, f32), LightVolumeRecord)>) {
         let grids: Vec<&ProbeGrid> = maps.iter().flat_map(|map| &map.lit.probes).collect();
         self.probes.retain(|(group, _)| grids.iter().any(|grid| Arc::ptr_eq(&grid.group, group)));
         let color = self.scene.map.as_ref().map_or(Vector3::ONE, |map| map.lighting.sh_color);
@@ -521,18 +446,18 @@ impl Light {
         slots.try_into().ok()
     }
 
-    fn show_lightmaps(&mut self, maps: &[MapPicture], settings: &ViewportSettings) {
+    fn show_lightmaps(&mut self, maps: &[LitMap], settings: &ViewportSettings) {
         let profile = LightingProfile::of(self.game);
         let is_on = settings.Viewport_Map_Lightmaps && profile.has_dol_lightmaps;
         let mut there = HashMap::new();
         for map in maps.iter().filter(|map| is_on && !map.lit.pieces.is_empty()) {
-            let Some(name) = area_of(&map.name) else { continue };
+            let Some(name) = area_of(map.name) else { continue };
             let (project, area) = (self.pool.project().clone(), name.to_owned());
             let read = move || AreaLightmaps::read(&project, &area);
             let Some(area) = self.files.lightmaps.get(name, self.then(), read) else { continue };
             let mut new = BTreeSet::new();
             for piece in &map.lit.pieces {
-                let Some(lightmap) = Lightmap::of(&area, &map.name, piece) else { continue };
+                let Some(lightmap) = Lightmap::of(&area, map.name, piece) else { continue };
                 let known = self.pieces.remove(&piece.object).filter(|known| known.lightmap == lightmap);
                 let light = known.unwrap_or_else(|| {
                     new.extend(lightmap.textures.iter().cloned());
@@ -544,7 +469,7 @@ impl Light {
             if new.is_empty() {
                 continue;
             }
-            let file = textures::dol_lightmaps(&map.name).and_then(|file| file.container(self.pool.project()));
+            let file = textures::dol_lightmaps(map.name).and_then(|file| file.container(self.pool.project()));
             let options = LoadOptions {
                 kinds: Kinds::of(Kind::Texture),
                 only: Some(Names::from_iter(new)),

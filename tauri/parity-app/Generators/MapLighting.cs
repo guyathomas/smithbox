@@ -5,6 +5,7 @@ using StudioCore;
 using StudioCore.Application;
 using StudioCore.Editors.MapEditor;
 using StudioCore.Editors.ParamEditor;
+using StudioCore.Editors.Viewport;
 using StudioCore.Renderer;
 using System.Collections;
 using System.Drawing;
@@ -36,6 +37,40 @@ public sealed class MapLighting : IFixtureGenerator
         CFG.Current = new CFG();
         fixtures.Json("lighting/draw-params.json", DrawParams());
         fixtures.Json("lighting/volumes.json", new { Regions = Regions(), Bakes = Bakes(), Probes = Probes() });
+        fixtures.Json("lighting/rendering-tool.json", new { Numbers = Numbers(), Medians = Medians() });
+    }
+
+    /// <summary>The number formats of the tables in the Rendering tool</summary>
+    private object[] Numbers()
+    {
+        float[] fixedOnes = [0f, 1f, -1f, 0.004f, 1e-05f, 0.06f, 1.23456f, 99.95f, 999.4f, 999.6f, 1234.5f, 0.00012349f, 1.5e-06f, 100f, 0.0005f, -0.0004f, 24f];
+        var numbers = fixedOnes.Concat(Enumerable.Range(0, 40).Select(_ => (float)((Random.NextDouble() - 0.3) * Math.Pow(10, Random.Next(-7, 6)))));
+        return numbers.Select(n => (object)new
+        {
+            Bits = BitConverter.SingleToUInt32Bits(n), General = $"{n:G3}", Three = $"{n:0.###}", Color = GparamLightingBank.FormatColor(new Vector4(n, 1, -n, n)),
+            Angle = GparamLightingBank.FormatAngle(new Vector2(n, 0.5f))
+        }).ToArray();
+    }
+
+    /// <summary>Which volume the editors without maps borrow, of made-up ones</summary>
+    private object[] Medians()
+    {
+        var find = typeof(ViewportEnvironment).GetMethod("FindMedianVolume", All)!;
+        return Enumerable.Range(0, 30).Select(round =>
+        {
+            var volumes = new IrradianceVolumeBank.MapVolumes();
+            var infos = new List<object>();
+            for (var id = Random.Next(3); id < Random.Next(2, 12); id += Random.Next(1, 4))
+            {
+                foreach (var bake in Enumerable.Range(0, Random.Next(1, 4)))
+                {
+                    var light = round % 6 == 5 ? 0f : MathF.Round((float)(Random.NextDouble() * 2 - 0.4), 2);
+                    volumes.Infos[(id, bake)] = new IVINFO { ShLuminance = new Vector4(0, 0, 0, light) };
+                    infos.Add(new { Id = id, Bake = bake, Light = light });
+                }
+            }
+            return (object)new { Infos = infos, Median = (int)find.Invoke(null, [volumes])! };
+        }).ToArray();
     }
 
     private object DrawParams()

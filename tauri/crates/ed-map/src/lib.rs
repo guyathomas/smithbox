@@ -37,5 +37,6 @@ pub fn register(r: &mut Registry) {
     r.module("ed-map/param-links", param_links::register);
     r.module("ed-map/props", props::register);
     r.module("ed-map/scene", scene::register);
+    r.module("ed-map/rendering", scene::rendering::register);
     r.module("ed-map/dressing", dressing::register);
 }

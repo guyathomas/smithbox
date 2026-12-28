@@ -18,7 +18,7 @@ use sb_render::viewport_host::{Stage, Surroundings, ViewportOwner};
 use sb_settings::{GizmosMode, GizmosSpace, MapEditorSettings, RenderFilter, Settings, ViewportSettings};
 use sb_viewport::{selection_place, Drag, GizmoChoice, GizmoTarget, ObjectKind, Transform, ViewportCamera};
 
-use super::light::Light;
+use super::light::{Light, LitMap};
 use super::picture::{dragged, place_of, Picture};
 use super::resources::MapResources;
 use super::shown::{Composite, State};
@@ -48,7 +48,8 @@ impl Owner {
                 open.has_new_light.store(true, Relaxed);
                 open.handle.changed();
             };
-            Light::new(resources, Arc::new(again))
+            let MapResources { card, texts, light, .. } = &**resources;
+            Light::new(&resources.resources, card, texts.clone(), light.clone(), Arc::new(again))
         };
         Self {
             stage: stage.clone(),
@@ -126,7 +127,8 @@ impl Owner {
 
     /// Shows as much of the light as is there
     fn light(&mut self, settings: &Settings) {
-        let parts = self.light.update(&self.picture.maps, settings);
+        let maps: Vec<LitMap> = self.picture.maps.iter().map(|map| LitMap { name: &map.name, lit: &map.lit }).collect();
+        let parts = self.light.update(&maps, None, settings);
         self.open.shown.lock().light(parts);
     }
 

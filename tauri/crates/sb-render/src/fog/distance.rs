@@ -3,7 +3,7 @@ use wgpu::{BindGroupLayout, ShaderStages};
 use super::Overlay;
 use crate::scene_core::{RenderScene, SceneResources};
 use crate::scene_pipeline::{
-    bind, record, Frame, PipelineError, SceneDraw, ScenePass, Slot, StepParams, ViewLayout, ViewTextures,
+    bind, record, Frame, FrameLook, PipelineError, SceneDraw, ScenePass, Slot, StepParams, ViewLayout, ViewTextures,
 };
 use sb_io::Vector4;
 
@@ -68,5 +68,9 @@ impl ScenePass for DistanceFog {
         let gpu = &draw.resources.gpu;
         let group = bind(gpu, "distance fog", &self.layout, &[self.buffer.write(gpu, 0, &params)]);
         self.overlay.draw(draw, &group);
+    }
+
+    fn report(&self, _frame: &Frame, look: &mut FrameLook) {
+        look.fog = self.params.as_ref().map(|_| "Distance Fog").or(look.fog);
     }
 }

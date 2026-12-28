@@ -11,12 +11,12 @@
   - `draw_params.rs`: the same for Demon's Souls, from its draw params. `PartLighting` has the light of the parts that name another row than the view has.
   - `volumes.rs`: the light volumes of Elden Ring, Nightreign and Armored Core VI: which box has which, and the bakes for a time of day.
   - `probes.rs` and `lightmaps.rs`: the light probes and the lightmaps of Dark Souls III and Bloodborne.
-- `scene/light.rs` has what a viewport shows of it. `SceneLight` and `LitPlaces` are read with the picture of the project. `LightFiles` has the files that the
+- `scene/light.rs` has what a viewport shows of it. `SceneLight` and `LitPlaces` are read with the picture of the project. `LightFiles` (`light_files.rs`) has the files that the
   viewports of a project share, which are read on other threads. `Light` loads the textures and keeps the tables for the shaders.
 
 ## For other packages
 
-- renderer-rendering-tool: `MapLight` has the file and the weather that were used, and where each value is from (`sources`). `rendered_fields(game)` are the
+- [renderer-rendering-tool](renderer-rendering-tool.md): `MapLight` has the file and the weather that were used, and where each value is from (`sources`). `rendered_fields(game)` are the
   fields of a GPARAM that change something. `DrawParams::chosen` has the rows that light the view.
 - script-gparam-viewport: `MapLight::of` takes a function that gives a GPARAM by its name, so an edited one can be put in place of the stored one.
 - maptools: `volume_of` says which volume a region shows and how the game finds it. `BakedVolumes` has those of a map, and `AreaLightmaps::atlas_ids` the shared

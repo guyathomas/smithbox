@@ -2,12 +2,14 @@
 //! out here. [`scene`](crate::scene) shows it.
 //!
 //! - [`draw_params`]: the light of a map of Demon's Souls, from its draw params.
+//! - [`environment`]: the map whose light editors without maps borrow.
 //! - [`gparams`]: the light of a map at a time of day, from its GPARAMs.
 //! - [`lightmaps`]: the light on the map pieces of Dark Souls III and Bloodborne.
 //! - [`probes`]: the light around a place in the same games.
 //! - [`volumes`]: the light around a place in Elden Ring, Nightreign and Armored Core VI.
 
 pub mod draw_params;
+pub mod environment;
 pub mod gparams;
 pub mod lightmaps;
 pub mod probes;

@@ -6,7 +6,9 @@ use wgpu::TextureView;
 use super::straight_view::{begin, make_map, StraightView};
 use crate::gpu_core::{Gpu, OutOfMemory};
 use crate::scene_core::{DrawList, Part, RenderScene, SceneResources};
-use crate::scene_pipeline::{Frame, LightingBuffer, SceneDraw, ScenePass, ViewGroup, ViewLayout, ViewTextures};
+use crate::scene_pipeline::{
+    Frame, FrameLook, LightingBuffer, SceneDraw, ScenePass, ViewGroup, ViewLayout, ViewTextures,
+};
 
 /// What the rain reaches, in a square around the camera, so that it is dry under a roof. The map is kept, and only drawn again when the
 /// camera is far from its middle, or when something that casts shadows is another one or elsewhere.
@@ -113,5 +115,10 @@ impl ScenePass for RainMap {
         let mut pass = begin(draw.encoder, "rain", map);
         pass.set_bind_group(0, self.group.group(), &[]);
         self.list.record(&mut pass, draw.groups, Part::All);
+    }
+
+    fn report(&self, frame: &Frame, look: &mut FrameLook) {
+        let drawn = self.drawn.as_ref().filter(|_| frame.params.rain_texture == 1);
+        look.rain = drawn.map(|drawn| (drawn.center, self.list.draws()));
     }
 }

@@ -26,6 +26,7 @@ mod fxaa;
 mod light;
 mod lighting_profile;
 mod lighting_set;
+mod look;
 mod map_lighting;
 mod mode;
 mod params;
@@ -53,6 +54,7 @@ pub(crate) use full_screen::{bind, smooth_sampler, FullScreenPass, Slot, StepPar
 pub use light::{LightKind, SceneLight};
 pub use lighting_profile::{ExposureModel, LightingProfile, LutFiles};
 pub use lighting_set::{CubeTextures, DirectionalLightRecord, LightingSet};
+pub use look::FrameLook;
 pub use map_lighting::{
     angle_to_direction, DirectionalLight, EnvLighting, MapLighting, ShadowSettings, ToneCorrection,
 };

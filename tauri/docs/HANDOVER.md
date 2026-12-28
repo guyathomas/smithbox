@@ -5,10 +5,11 @@ Start here. This page is for somebody who knows nothing of the work so far; ever
 The goal is the whole of Smithbox (about 690,000 lines of C# besides the format libraries) rewritten in Rust with a web interface on Tauri 3,
 with no .NET at the end. The C# application in `src/` stays unchanged as the reference for behaviour. Everything new is in `tauri/`.
 
-**In one paragraph:** all file formats are ported. The program starts, opens projects, and its Param Editor works from end to end. Of the other
-editors the backends are written or under way, but none has a page yet. The 3D view has its foundation and draws nothing of a game so far.
-Nothing has been tried with a real game file, a real Oodle library or a real graphics card. On 2026-12-23 the maintainer asked to wrap up;
-no package was begun after that.
+**In one paragraph:** 206 of 262 packages are done. All file formats are ported. The program starts, opens projects, and every editor has its
+pages. The Map Editor and the Model Editor show their maps and models in 3D, with the light of the game. What is missing are the tools that work in
+the 3D view, the 3D views of the other editors, the merges of mods, the connection with the running game, game ports and the release. Nothing has
+been tried with a real game file, a real Oodle library or a real graphics card. On 2026-12-28 the maintainer asked to wrap up; no package was begun
+after that. **[plan-remaining.md](plan-remaining.md) says what is left, in which order.**
 
 ## Read in this order
 
@@ -19,6 +20,7 @@ no package was begun after that.
    owns which files, and the tests.
 5. The page of the area you go on with, in [handover/](handover/): what is done, what is unfinished and on which branch, and the next step.
 6. [traps.md](traps.md): what cost time.
+7. [plan-remaining.md](plan-remaining.md): the order of what is left.
 
 ## The maintainer's rules
 
@@ -35,17 +37,19 @@ no package was begun after that.
 
 ## What comes next
 
-1. **Open pull requests and unfinished branches**, listed in [PROGRESS.md](PROGRESS.md#not-merged). Finish or merge these before starting
-   anything new, as branches from before a squash-merge get harder to merge with every week.
-2. **The maintainer's first tests** ([To verify](PROGRESS.md#to-verify-by-the-maintainer)), when results come in. A fault in reading games,
+[plan-remaining.md](plan-remaining.md) has the order of what is left. In short:
+
+1. **The maintainer's first tests** ([To verify](PROGRESS.md#to-verify-by-the-maintainer)), when results come in. A fault in reading games,
    Oodle or saving (G1 to G4, O1, O2) goes before everything else. The speed of the 3D view (W13) decides whether
    `renderer-native-surface` is needed.
-3. **The rest of waves 2 and 3**: `packages.tsv` against the tables in PROGRESS.md.
-4. **Waves 5 and 6**: what needs the 3D view, then merges of mods, the running game, game ports and the release.
+2. **The rest of wave 5**: the tools of the Map and Model Editor in 3D, then the 3D views of the other editors.
+3. **Wave 6**: merges of mods, the running game, the MCP server, game ports and the release.
+
+No branch is unfinished.
 
 ## The plan
 
-257 packages, each a piece that one agent can finish, in waves by what they depend on.
+262 packages, each a piece that one agent can finish, in waves by what they depend on.
 
 - `waves.md`: the packages in the order of the work. `packages.tsv`: each with its crate, wave and dependencies. `crates.txt`: the order of
   the crates. After a change run `sh tauri/ci/check-packages.sh`.
@@ -68,7 +72,7 @@ no package was begun after that.
    - `-p:Only=<Generator>` compiles one generator, `--artifacts-path <folder>` keeps parallel builds apart
 4. Have another agent compare the result with the C# and try to break it, and fix what it finds. That found real faults every time. Code
    without that second look isn't merged.
-5. Merge main, then run `sh tauri/ci/check.sh`. It takes 5 to 12 minutes and ends with "All checks passed for <commit>". It needs a clean
+5. Merge main, then run `sh tauri/ci/check.sh`. It takes a little over an hour and ends with "All checks passed for <commit>". It needs a clean
    worktree, `PLAYWRIGHT_CHROMIUM` with the path of a Chromium, and what its first lines say. Add new packages to
    `src/Smithbox.Data/Licenses/THIRD-PARTY-NOTICES.txt`.
 6. Open the pull request with what the maintainer should check, add those lines to `PROGRESS/to-verify.md`, and squash-merge.

@@ -19,7 +19,7 @@ use sb_settings::ViewportSettings;
 use crate::entities::Places;
 
 /// The others have the same volumes in less detail
-const QUALITY: &str = "high";
+pub(super) const QUALITY: &str = "high";
 
 /// The average light that a view is brought to if its map has no exposure: that of the usual surroundings of a model
 pub const AMBIENT_TARGET: f64 = 0.5;

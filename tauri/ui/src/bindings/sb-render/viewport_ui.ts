@@ -121,6 +121,15 @@ export type ListResources = { viewport: ViewportId, tab: MonitorTab,
  */
 filter: string, exact: boolean, };
 
+/**
+ * In stops: 1 is twice the light
+ */
+export type MeasuredExposure = { 
+/**
+ * The mean of the light in the units of the game, as a power of 2
+ */
+mean: number, now: number, target: number, };
+
 export type MonitorTab = "Resources" | "Meshes";
 
 /**
@@ -153,6 +162,15 @@ categories: Array<Category>,
  * The container that was last opened, or the resource that was last loaded
  */
 currentFile: string | null, };
+
+/**
+ * Where the rain is stopped by what is above
+ */
+export type RainArea = { x: number, z: number, 
+/**
+ * How many things can stop it
+ */
+drawn: number, };
 
 export type ResourceRow = { 
 /**
@@ -198,6 +216,47 @@ mapLighting: boolean,
  */
 mapLightsOnly: boolean, };
 
+/**
+ * How the last picture was lit, for the tool that sets it (`ViewportRenderingTool`)
+ */
+export type ViewportLook = { 
+/**
+ * By the files of a map, not by the light of the settings
+ */
+isLitByMap: boolean, 
+/**
+ * What makes colours of the light
+ */
+toneMap: string, 
+/**
+ * The light that becomes white
+ */
+whitePoint: number, 
+/**
+ * Where each part of the shadows ends, in metres from the camera. Empty without shadows.
+ */
+shadowEnds: Array<number>, 
+/**
+ * The names of the fog and of the effects over the picture, in the order they are drawn in
+ */
+effects: Array<string>, 
+/**
+ * Of the auto exposure, `null` while it is off. What it measures comes a little after the picture.
+ */
+exposure: MeasuredExposure | null, rain: RainArea | null, 
+/**
+ * How many volumes light the scene
+ */
+volumes: number, 
+/**
+ * What brings the light of the volumes to that of the view, without the exposure of a map
+ */
+volumeExposure: number, 
+/**
+ * How many lights of maps are near the camera
+ */
+lights: number, };
+
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {
   'viewport/info': 'query',
@@ -207,6 +266,7 @@ export const kinds = {
   'viewport/set-camera': 'edit',
   'viewport/grids': 'query',
   'viewport/set-grid': 'edit',
+  'viewport/look': 'query',
   'viewport/resources': 'query',
   'viewport/unload-resource': 'edit',
 } as const
@@ -220,6 +280,7 @@ declare module '$lib/api' {
     'viewport/set-camera': { args: SetCamera; result: null }
     'viewport/grids': { args: ViewportId; result: GridsState }
     'viewport/set-grid': { args: SetGrid; result: null }
+    'viewport/look': { args: ViewportId; result: ViewportLook }
     'viewport/resources': { args: ListResources; result: Array<ResourceRow> }
     'viewport/unload-resource': { args: UnloadResource; result: null }
   }

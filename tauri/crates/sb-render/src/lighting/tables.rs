@@ -89,7 +89,7 @@ record! {
         /// x: scales the reflections
         pub params: Vector4,
         /// Nothing reads it. It makes the size that the shaders expect.
-        pub reserved: [Vector4; 2],
+        pub _reserved: [Vector4; 2],
     }
 }
 
@@ -107,7 +107,7 @@ impl LightVolumeRecord {
         sh_luminance1: Vector4::ZERO,
         info: Vector4::ZERO,
         params: Vector4::ZERO,
-        reserved: [Vector4::ZERO; 2],
+        _reserved: [Vector4::ZERO; 2],
     };
 }
 

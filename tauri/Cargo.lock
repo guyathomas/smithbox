@@ -1487,6 +1487,7 @@ name = "ed-model"
 version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
+ "ed-map",
  "ed-material",
  "ed-project",
  "indexmap",

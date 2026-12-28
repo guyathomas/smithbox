@@ -14,10 +14,13 @@
 mod commands;
 mod drawn;
 mod dress;
+mod environment;
 mod groups;
 mod light;
+mod light_files;
 mod owner;
 mod picture;
+pub mod rendering;
 mod resources;
 mod shown;
 #[cfg(test)]
@@ -32,16 +35,19 @@ use sb_contract::event::ViewChange;
 use sb_contract::services::ProjectExtension;
 use sb_contract::{AppError, Event, EventSink, Host, Part, Project, ProjectId, Registry, Result, TaskContext};
 use sb_render::presenter::ViewportId;
-use sb_render::viewport_host::{self, Graphics, ViewportHandle, ViewportOptions};
+use sb_render::viewport_host::{self, Graphics, LightOptions, ViewportHandle, ViewportOptions};
 use sb_settings::Settings;
 use sb_viewport::GridEditor;
 
 use crate::session::EDITOR;
+use environment::Environments;
+use light_files::SharedLight;
 use owner::Owner;
 use resources::MapResources;
 use shown::Shown;
 
 pub use drawn::{read_drawn, Drawn, Dress, MarkerShape, Member, Shadow, Shape};
+pub use environment::EnvironmentLight;
 pub use groups::{groups_of, Grouped, Groups};
 
 pub fn register(r: &mut Registry) {
@@ -53,6 +59,10 @@ struct Extension;
 
 impl ProjectExtension for Extension {
     fn opened(&self, host: &Arc<Host>, project: &mut Project) -> Result<()> {
+        let (light, environments) = (SharedLight::default(), Environments::default());
+        environments.listen(host, project.id, &light.0);
+        project.parts.insert(light);
+        project.parts.insert(environments);
         project.parts.insert(MapScenes(Arc::new(Scenes {
             host: Arc::downgrade(host),
             project: project.id,
@@ -136,7 +146,7 @@ impl MapScenes {
             editor: EDITOR,
             game: resources.resources.default_pool().project().descriptor.project_type,
             grids: Some(GridEditor::Map),
-            lights: Default::default(),
+            lights: LightOptions { volumes: true, map: true },
         };
         let mut opened = None;
         let (id, stage) = viewport_host::open(cx.host(), options, |stage| {
@@ -201,7 +211,6 @@ impl EventSink for Listener {
                 let is_ours = change.project == scenes.project;
                 if let (true, Some(resources)) = (is_ours, scenes.resources.lock().as_ref()) {
                     resources.dressing.forget_saved();
-                    resources.light.forget_saved();
                 }
                 is_ours
             }

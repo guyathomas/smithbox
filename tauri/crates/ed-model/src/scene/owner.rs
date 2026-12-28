@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Instant;
 
+use ed_map::scene::EnvironmentLight;
 use sb_assets::flver::flver2::Flver2;
 use sb_assets::flver::{Dummy, Node};
 use sb_contract::list::SelectMode;
@@ -12,7 +13,7 @@ use sb_io::{Matrix4x4, Vector3};
 use sb_render::presenter::Change;
 use sb_render::resources::Session;
 use sb_render::scene_core::SelectableId;
-use sb_render::viewport_host::{Stage, ViewportOwner};
+use sb_render::viewport_host::{Stage, Surroundings, ViewportOwner};
 use sb_settings::{GizmosMode, GizmosSpace, RenderFilter, Settings, ViewportSettings};
 use sb_viewport::{selection_place, Drag, GizmoChoice, GizmoTarget, Transform, ViewportCamera};
 
@@ -53,6 +54,8 @@ pub(super) struct Owner {
     /// The camera is to go to the model once it is there
     is_fit_wanted: bool,
     filters: [Option<bool>; 4],
+    /// There is no map here, so that of one is borrowed, in games with light volumes
+    light: Option<EnvironmentLight>,
 }
 
 /// A model on its way into memory
@@ -87,7 +90,13 @@ struct Order {
 
 impl Owner {
     pub fn new(stage: &Stage, project: ProjectId, open: Arc<Open>, resources: &Arc<ModelResources>) -> Self {
+        let is_lit = stage.viewport.options().lights.map;
+        let light = is_lit.then(|| EnvironmentLight::new(stage, project, &resources.resources));
         Self {
+            light: light.transpose().unwrap_or_else(|error| {
+                tracing::error!("{error}");
+                None
+            }),
             stage: stage.clone(),
             project,
             open,
@@ -374,6 +383,9 @@ impl ViewportOwner for Owner {
         if self.open.is_refresh_wanted.swap(false, Relaxed) {
             self.is_outdated = self.picture.as_ref().is_some_and(|picture| !picture.meshes.is_empty());
         }
+        if let Some(light) = &mut self.light {
+            light.advance();
+        }
         self.take_written(&settings);
         self.write(&settings);
         self.filter(&settings);
@@ -412,6 +424,10 @@ impl ViewportOwner for Owner {
         let id = u32::try_from(id).ok()?;
         let object = self.picture.as_ref()?.objects.get(&id).filter(|object| !object.is_hidden)?;
         Some((id, viewport_kind(object.kind)))
+    }
+
+    fn surroundings(&self) -> Surroundings<'_> {
+        self.light.as_ref().map(EnvironmentLight::surroundings).unwrap_or_default()
     }
 
     fn select(&mut self, mode: sb_viewport::SelectMode, found: &[u32]) {

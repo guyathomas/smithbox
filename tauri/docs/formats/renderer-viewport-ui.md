@@ -66,7 +66,7 @@ typed or dragged until then.
 
 ## Left to others
 
-- The rendering tool with all its settings: renderer-rendering-tool.
+- The rendering tool with all its settings: [renderer-rendering-tool](../packages/renderer-rendering-tool.md).
 - The compass itself: maptools-visibility-overlays. Its switch and its settings are here.
 - The hints for the increments, the active map, the quick view and the labels of dummies and nodes: the map and model editors, with `lines`,
   `menus` and `children`. The switches are here.

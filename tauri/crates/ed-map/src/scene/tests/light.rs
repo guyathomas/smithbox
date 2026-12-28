@@ -2,6 +2,8 @@
 
 use sb_assets::tpf::{FloatStruct, TexType, Texture};
 use sb_assets::{Btab, BtabEntry, Tpf};
+use sb_contract::event::SettingsChanged;
+use sb_contract::Event;
 use sb_fields::{FieldType, ObjectValue};
 use sb_io::{Vector2, Vector4};
 use sb_mapfiles::btpb::{Btpb, Group, Probe};
@@ -263,4 +265,63 @@ fn parts_of_demons_souls_have_their_own_light() {
     assert_eq!((sets(&bench), suns(&bench)), ([0; 3], (Some(of_parts[0]), Vec::new())));
     bench.set_viewport(|settings| settings.Viewport_Map_Lighting = false);
     assert_eq!(suns(&bench), (None, Vec::new()));
+}
+
+#[test]
+fn another_editor_borrows_the_light_of_a_map() {
+    let Some(gpu) = gpu() else { return };
+    let gparam = |name: &str| {
+        let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/lighting/ER");
+        fs::read(folder.join(format!("{name}.gparam.dcx"))).unwrap()
+    };
+    let mut files = with_a_volume();
+    files.push(("param/drawparam/m95_12_0000.gparam.dcx".to_owned(), gparam("m10_00_0000")));
+    files.push(("param/drawparam/m95_12_0002.gparam.dcx".to_owned(), gparam("m10_00_0002")));
+    let world = world_of(&gpu, ProjectType::ER, &files);
+    let set = |change: fn(&mut ViewportSettings)| {
+        world.host.shared.update(|settings: &mut Settings| change(&mut settings.viewport));
+        world.host.emit(Event::SettingsChanged(SettingsChanged { keys: Vec::new() }));
+    };
+    set(|settings| {
+        settings.Viewport_Render_Mode = 1;
+        settings.Viewport_Environment_Map = NEW.to_owned();
+        (settings.Viewport_Map_Lighting_Follow_Bakes, settings.Viewport_GI_Bake) = (false, 0);
+        settings.Viewport_Map_Lighting = false;
+    });
+    let scenes = read(&world, |project| MapScenes::of(project).unwrap());
+    let resources = scenes.resources(&TaskContext::detached(&world.host, Some(world.id))).unwrap();
+    let lights = EnvironmentLight::options(ProjectType::ER);
+    assert!(lights.volumes && lights.map);
+    let options = ViewportOptions { editor: "model", game: ProjectType::ER, grids: None, lights };
+    let (stage, _queue) = Stage::new(&world.host, &resources.card, options);
+    let mut light = EnvironmentLight::new(&stage, world.id, &resources.resources).unwrap();
+    // Its one volume is there without a map being open
+    let mut has = |what: &str, is_so: fn(&Surroundings) -> bool| {
+        until(what, || {
+            light.advance();
+            is_so(&light.surroundings())
+        });
+    };
+    let exposure = |around: &Surroundings| around.tables.volumes.map(|volumes| volumes.auto_exposure);
+    assert_eq!(read(&world, |project| project.parts.get::<MapSession>().unwrap().maps().len()), 0);
+    has("the volume is there", |around| around.tables.volumes.is_some() && around.lighting.is_none());
+    // A setting is enough for it to look again
+    set(|settings| settings.Viewport_GI_Bake = 1);
+    has("the other bake is there", |around| around.tables.volumes.is_some_and(|volumes| volumes.auto_exposure == 0.25));
+    set(|settings| settings.Viewport_Map_Lighting = true);
+    has("the GPARAM lights it", |around| around.lighting.is_some());
+    light.advance();
+    let sun = |light: &EnvironmentLight| light.surroundings().lighting.unwrap().sun;
+    let before = sun(&light);
+    // The choice for the maps of the Map Editor is another one
+    set(|settings| settings.Viewport_Map_Lighting_File = "m95_12_0002".to_owned());
+    light.advance();
+    assert_eq!(sun(&light), before);
+    set(|settings| settings.Viewport_Environment_Lighting_File = "m95_12_0002".to_owned());
+    light.advance();
+    assert_ne!(sun(&light), before);
+    assert_eq!(exposure(&light.surroundings()), Some(0.25));
+    set(|settings| settings.Viewport_Render_Mode = 0);
+    light.advance();
+    assert_eq!(exposure(&light.surroundings()), None);
 }

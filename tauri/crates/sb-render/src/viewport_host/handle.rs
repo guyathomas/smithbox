@@ -10,7 +10,7 @@ use super::{capture, Capture, CaptureError, CaptureRequest, ViewportOptions};
 use crate::post_tonemap::ExposureWatch;
 use crate::presenter::{ViewportId, Viewports};
 use crate::resources::Resources;
-use crate::scene_pipeline::FrameTimes;
+use crate::scene_pipeline::{FrameLook, FrameTimes};
 
 type Order = Box<dyn FnOnce(&mut CameraOrder) + Send>;
 
@@ -37,6 +37,7 @@ pub type SettingsEdit = Box<dyn FnOnce(&mut Settings)>;
 #[derive(Debug, Clone, Default)]
 pub struct DrawnFrame {
     pub times: FrameTimes,
+    pub look: FrameLook,
     /// The names of the effects over the whole picture
     pub effects: Vec<&'static str>,
     /// Of the auto exposure. What it measures comes a little after the picture.

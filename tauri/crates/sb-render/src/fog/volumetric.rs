@@ -7,8 +7,8 @@ use super::Overlay;
 use crate::gpu_core::{ComputePass, Constants, Gpu, ShaderKey};
 use crate::scene_core::{RenderScene, SceneResources};
 use crate::scene_pipeline::{
-    bind, record, smooth_sampler, Frame, LightingBuffer, LightingProfile, PipelineError, SceneDraw, ScenePass, Slot,
-    StepParams, ViewGroup, ViewLayout, ViewTextures,
+    bind, record, smooth_sampler, Frame, FrameLook, LightingBuffer, LightingProfile, PipelineError, SceneDraw,
+    ScenePass, Slot, StepParams, ViewGroup, ViewLayout, ViewTextures,
 };
 
 const FORMAT: TextureFormat = TextureFormat::Rgba16Float;
@@ -216,5 +216,9 @@ impl ScenePass for VolumetricFog {
         if std::mem::take(&mut self.is_built) {
             self.overlay.draw(draw, &self.sampler);
         }
+    }
+
+    fn report(&self, _frame: &Frame, look: &mut FrameLook) {
+        look.fog = self.params.as_ref().map(|_| "Volumetric Fog").or(look.fog);
     }
 }

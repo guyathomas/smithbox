@@ -29,6 +29,16 @@ pub struct DrawRows {
     pub fog: i32,
 }
 
+impl DrawRows {
+    /// The params that they are in, without the area
+    pub const BANKS: [&str; 5] = ["LightBank", "ToneMapBank", "ShadowBank", "ToneCorrectBank", "FogBank"];
+
+    /// As in [`BANKS`](Self::BANKS)
+    pub fn in_order(self) -> [i32; 5] {
+        [self.light, self.tone_map, self.shadow, self.tone_correct, self.fog]
+    }
+}
+
 /// The rows that the parts of a map name
 #[derive(Debug, Default, PartialEq)]
 pub struct PartRows {
@@ -116,6 +126,12 @@ impl<'a> DrawParams<'a> {
     fn row(&self, bank: &str, id: i32) -> Option<Row<'a>> {
         let doc = self.bank(bank)?;
         Some(Row { param: doc.param(), index: doc.rows_with_id(id).next()? })
+    }
+
+    /// The rows of one of the [`BANKS`](DrawRows::BANKS) with their names. `None` if the project doesn't have it.
+    pub fn rows_of(&self, bank: &str) -> Option<impl Iterator<Item = (i32, &'a str)>> {
+        let rows = self.bank(bank)?.param().rows().iter();
+        Some(rows.map(|row| (row.id, row.name.as_deref().unwrap_or_default())))
     }
 
     pub fn has_light(&self, id: i32) -> bool {

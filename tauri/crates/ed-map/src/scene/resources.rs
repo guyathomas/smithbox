@@ -21,7 +21,7 @@ use sb_settings::{Localization, MapEditorSettings, Settings};
 
 use super::drawn::{file_stem, Drawn, Shape};
 use super::dress::DressFiles;
-use super::light::LightFiles;
+use super::light_files::{LightFiles, SharedLight};
 use super::picture::MapPicture;
 use crate::companion_banks::{prefab_members, PrefabMember};
 use crate::dressing::fog::texture_binder;
@@ -42,7 +42,8 @@ pub(super) struct MapResources {
 
 impl MapResources {
     pub fn new(cx: &TaskContext, card: Arc<Card>) -> Result<Self> {
-        let project = cx.read(|project| project.parts.get::<ProjectModel>().cloned())?;
+        let (project, light) =
+            cx.read(|project| Ok((project.parts.get::<ProjectModel>()?.clone(), SharedLight::of(project)?)))?;
         let (id, settings) = (cx.project()?, cx.shared().get::<Settings>());
         let host = Arc::downgrade(cx.host());
         // As it is while a model is loaded, so that it is drawn with what was edited in the Material Editor
@@ -67,8 +68,8 @@ impl MapResources {
             collision,
             prefabs: Mutex::default(),
             edited: Mutex::default(),
-            dressing: Arc::default(),
-            light: Arc::default(),
+            dressing: Arc::new(DressFiles::new(light.gparams.clone())),
+            light,
         })
     }
 
