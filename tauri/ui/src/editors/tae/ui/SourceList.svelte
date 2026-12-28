@@ -1,10 +1,11 @@
 <!-- The characters, assets and behavior files with time acts. A click opens one in this view. -->
 <script lang="ts">
-  import { tick } from 'svelte'
+  import { onDestroy, tick, untrack } from 'svelte'
   import type { ListRow } from '$lib/api'
   import { Alias, confirm, EmptyState, ErrorPanel, IconButton, t, Tabs, tooltip, VirtualList } from '$lib/kit'
   import { mergeFromFile } from '$lib/merge/from-file'
-  import { defineMenus, openTool, settingsOf } from '$lib/shell'
+  import { defineMenus, openTool, settingsOf, shell } from '$lib/shell'
+  import { showLinkedView } from '$lib/shell/linked-view'
   import type { SourceKind } from '../../../bindings/ed-tae/ui'
   import Header from './Header.svelte'
   import { saveSettings, settingKeys, sourceCog } from './menus'
@@ -20,6 +21,32 @@
   $effect(() => view.describe(panel?.sourceName ?? ''))
   const source = $derived(panel?.source ?? undefined)
   const kind = $derived(panel?.kind)
+  // SelectSource can activate the owner of an already open source behind a different set of tabs.
+  // Verify the current owner again in case another selection was made while this panel refreshed.
+  let followed = 0
+  onDestroy(() => (followed = Number.POSITIVE_INFINITY))
+  async function focusOwner(request: number, name: string) {
+    if (request <= followed) return
+    followed = request
+    const owner = view.view
+    if (shell.selected !== api.id || shell.editor !== 'tae') return
+    const before = shell.dock?.view
+    const current = (await api.call('tae/views')).find(({ active }) => active)
+    if (followed !== request || panel?.focusRequest !== request || before !== shell.dock?.view) return
+    if (current?.view !== owner || current.shown !== name || view.view !== owner) return
+    showLinkedView(api.id, owner, 'tae/animations', [
+      'tae/sources',
+      'tae/time-acts',
+      'tae/graph',
+      'tae/viewport',
+      'tae/properties',
+    ])
+  }
+  $effect(() => {
+    const request = panel?.focusRequest
+    const name = panel?.sourceName
+    if (request && name && !answer.loading) untrack(() => run(focusOwner(request, name)))
+  })
   // A link or a search can show one of another tab
   $effect(() => {
     if (source !== undefined && kind) tab = kind

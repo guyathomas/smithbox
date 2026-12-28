@@ -20,6 +20,8 @@ use crate::tae_data::{release_source, TimeActBanks, TimeActEntry, EDITOR};
 pub struct TimeActViews {
     views: Vec<Option<TimeActView>>,
     active: u32,
+    /// Source and request of FocusView when a link or list chose a source that was open elsewhere.
+    focus: Option<(u32, u32)>,
     /// Links to sources that aren't read yet. They are followed in this order.
     waiting: VecDeque<Waiting>,
 }
@@ -28,7 +30,7 @@ impl Part for TimeActViews {}
 
 impl Default for TimeActViews {
     fn default() -> Self {
-        Self { views: vec![Some(TimeActView::default())], active: 0, waiting: VecDeque::new() }
+        Self { views: vec![Some(TimeActView::default())], active: 0, focus: None, waiting: VecDeque::new() }
     }
 }
 
@@ -149,6 +151,11 @@ impl TimeActViews {
         self.active
     }
 
+    pub(crate) fn focus_request(&self, view: u32) -> Option<u32> {
+        let (source, request) = self.focus?;
+        (self.active == view && self.get(view).ok()?.source == Some(source)).then_some(request)
+    }
+
     /// The view that a source is open in.
     pub fn view_of(&self, source: u32) -> Option<u32> {
         self.open_views().find(|(_, view)| view.source == Some(source)).map(|(number, _)| number)
@@ -202,6 +209,7 @@ impl TimeActViews {
         }
         views.views[free] = Some(TimeActView::default());
         views.active = free as u32;
+        views.focus = None;
         emit(project, free as u32, ViewChange::Opened);
         Ok(free as u32)
     }
@@ -221,6 +229,7 @@ impl TimeActViews {
         views.views[view as usize] = None;
         if views.active == view {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
+            views.focus = None;
         }
         // Another one follows its links then
         let active = views.active;
@@ -238,6 +247,7 @@ impl TimeActViews {
         views.get(view)?;
         if views.active != view {
             views.active = view;
+            views.focus = None;
             emit(project, view, ViewChange::Active);
         }
         Ok(())
@@ -252,10 +262,15 @@ impl TimeActViews {
             return Ok(view);
         }
         if let Some(other) = views.view_of(source) {
-            Self::activate(project, other)?;
+            let request = project.new_id();
+            let views = project.parts.get_mut::<Self>()?;
+            views.active = other;
+            views.focus = Some((source, request));
+            emit(project, other, ViewChange::Active);
             info(project, "TAE_SourceWindow_Open_In_Other_View", &[&name, &other]);
             return Ok(other);
         }
+        project.parts.get_mut::<Self>()?.focus = None;
         show(project, view, Some(source))?;
         Ok(view)
     }

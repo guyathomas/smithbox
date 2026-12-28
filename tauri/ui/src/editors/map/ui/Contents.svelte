@@ -17,6 +17,7 @@
     type MenuItem,
   } from '$lib/kit'
   import { defineMenus, defineShortcuts, openPanel, openTool, shell } from '$lib/shell'
+  import { showLinkedView } from '$lib/shell/linked-view'
   import type { CreatableType, MapJump } from '../../../bindings/ed-map/page'
   import { actionsOf, deleteObjects } from './actions'
   import { install as selectionMenu } from '../../maptools/selection/actions.svelte'
@@ -114,9 +115,8 @@
     if (!current()) return
     const row = await api.call('map/contents/reveal', { ...args, text: '', request, object })
     if (row === null || mine !== round || !current() || shared.lastJump !== request || jump?.request !== request) return
+    if (!showLinkedView(api.id, owner, 'map/contents', ['map/maps', 'map/properties', 'map/viewport'])) return
     if (search.text) search = { ...search, text: '' }
-    for (const id of ['map/maps', 'map/properties', 'map/viewport']) openPanel(id, { view: owner, focus: false })
-    openPanel('map/contents', { view: owner })
     // Tree retries the active row when the unfolded list arrives.
     opened = request
   }

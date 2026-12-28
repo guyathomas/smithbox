@@ -226,6 +226,12 @@ The Time Act viewport offers the node and dummy controls. Changing marker sizes 
 draw while retaining camera position, playback and crossfades. Labels follow the full scale range in
 both Model and Time Act. See G162.
 
+## Return to the active Time Act source
+
+Following an animation link brings the view that owns its source forward and preserves the file in
+the other view. Map and Time Act use the same dock focus helper. A browser check exercises the
+two-view case. See G163.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
