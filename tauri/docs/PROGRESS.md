@@ -340,6 +340,12 @@ or failed request can be retried. See G177.
 A selection or deletion from an older face list cannot change a second table that
 has just become active, even when both use the same numeric IDs. See G178.
 
+## Jumps between Projectile and Param
+
+The browser test now checks both rows with ID 100. The first is selected and
+the second remains unselected after opening Param. The Projectile and FaceGen
+workflows passed with the headless backend on Linux. See G179.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
