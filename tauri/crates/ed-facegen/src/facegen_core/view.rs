@@ -24,6 +24,7 @@ struct State {
     selected: Vec<u32>,
     fields: FieldSearch,
     copied: Option<CopiedGroup>,
+    outfit: ed_preview::wardrobe::Dressing,
 }
 
 impl Part for FaceView {}
@@ -90,6 +91,15 @@ fn changed(project: &Project, change: ViewChange) {
 }
 
 impl FaceView {
+    pub fn outfit(&self) -> ed_preview::wardrobe::Dressing {
+        self.0.lock().outfit.clone()
+    }
+
+    pub(crate) fn set_outfit(&self, project: &Project, outfit: ed_preview::wardrobe::Dressing) {
+        self.0.lock().outfit = outfit;
+        changed(project, ViewChange::Filter);
+    }
+
     /// The face. When it was deleted nothing is shown any more.
     pub fn shown(&self, params: &FaceParams) -> Option<ShownFace> {
         let mut state = self.0.lock();

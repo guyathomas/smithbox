@@ -357,6 +357,11 @@ Use G132 to compare values at different times of day and verify capture and undo
 The [Projectile Editor](packages/visual-projectile-ui.md) edits the selected projectile or spell and previews its
 trajectory, trail and impact. G121 covers live changes to effects and Param rows.
 
+## FaceGen viewport
+
+Each [FaceGen view](packages/visual-facegen-viewport.md) keeps its own character resources for sculpting, coloring,
+outfits and turntable controls. G123 checks that other views stay unchanged.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -262,3 +262,27 @@ fn characters_and_references() {
     assert_eq!(references()["users"].as_array().unwrap().len(), 5);
     assert_eq!(references()["missing"].as_array().unwrap().len(), missing.len() - 1);
 }
+
+#[test]
+fn preview_an_outfit_without_editing_the_face_or_displacing_param_undo() {
+    let world = World::new();
+    let references = || world.call("facegen/references", Json::Null).unwrap();
+    let dress = |row| world.call("facegen/references/dress", row);
+    let face = world.row("FaceParam", 100);
+    let character = world.row("CharaInitParam", 10);
+    let original = world.bytes("CharaInitParam");
+    world.call("facegen/select", json!({ "row": face })).unwrap();
+    assert!(dress(json!(character)).is_err());
+    world.call("facegen/assign", json!({ "face": 100, "rows": [character] })).unwrap();
+    let assigned = world.bytes("CharaInitParam");
+    let undo = world.undo_name();
+    dress(json!(character)).unwrap();
+    assert_eq!(references()["dressed"], 10);
+    assert_eq!(world.bytes("CharaInitParam"), assigned);
+    assert_eq!(world.undo_name(), undo);
+    dress(Json::Null).unwrap();
+    assert_eq!(references()["dressed"], Json::Null);
+    world.undo();
+    assert_eq!(world.bytes("CharaInitParam"), original);
+    assert!(dress(json!(character)).is_err());
+}

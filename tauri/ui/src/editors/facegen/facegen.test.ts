@@ -37,6 +37,9 @@ setTexts({
   FACEGEN_Randomise_Make_Variations: 'Make {0} Variations',
   FACEGEN_Randomise_Selected: 'Randomise {0} Selected Faces',
   FACEGEN_References_Missing: 'Missing ({0})',
+  FACEGEN_References_Dress: 'Preview in This Outfit',
+  FACEGEN_References_Dressed: '(previewed)',
+  FACEGEN_References_Undress: 'Preview Bare',
   FACEGEN_References_Other_Param: 'Only for {0}',
   FACEGEN_References_Users: 'Characters ({0})',
   FACEGEN_Slider_Not_A_Number: '{0} is no number',
@@ -262,20 +265,44 @@ test('the fields are edited as values of the game', async () => {
 })
 
 test('the references lead to the characters', async () => {
-  const { sent } = await setup(References, {
+  let dressed: number | null = null
+  const { sent, mock, id } = await setup(References, {
     'facegen/references': () => ({
       other: null,
       users: [person(12, 20)],
       missing: [{ row: person(11, 10), face: 5000 }],
+      dressed,
       version: 1,
       docs: [7, 8],
     }),
+    'facegen/references/dress': (row) => {
+      dressed = row === 12 ? 20 : null
+      return null
+    },
     'project/navigate': nothing,
   })
-  await screen.getByRole('button', { name: 'CharaInitParam: 20 Npc' }).click()
+  const user = screen.getByRole('button', { name: 'CharaInitParam: 20 Npc' })
+  await user.click()
   await expect.poll(() => sent('project/navigate')).toEqual(['param/select/-1/CharaInitParam/20'])
+  const dress = screen.getByRole('menuitem', { name: 'Preview in This Outfit' })
+  const bare = screen.getByRole('menuitem', { name: 'Preview Bare' })
+  await user.click({ button: 'right' })
+  await expect.element(bare).toHaveAttribute('aria-disabled', 'true')
+  await dress.click()
+  await expect.poll(() => sent('facegen/references/dress')).toEqual([12])
+  const refresh = () => mock.emit({ kind: 'view-changed', editor: 'facegen', project: id, view: 0, change: 'Filter' })
+  refresh()
+  await expect.element(user).toHaveAttribute('aria-current', 'true')
+  await expect.element(screen.getByText('(previewed)')).toBeVisible()
   await screen.getByRole('button', { name: 'KIT_Toggle_Section' }).click()
-  await expect.element(screen.getByRole('button', { name: 'CharaInitParam: 10 Npc → 5000' })).toBeVisible()
+  const missing = screen.getByRole('button', { name: 'CharaInitParam: 10 Npc → 5000' })
+  await missing.click({ button: 'right' })
+  await expect.element(dress).toHaveAttribute('aria-disabled', 'true')
+  await bare.click()
+  await expect.poll(() => sent('facegen/references/dress')).toEqual([12, null])
+  refresh()
+  await expect.element(screen.getByText('(previewed)')).not.toBeInTheDocument()
+  expect(sent('project/navigate')).toHaveLength(1)
 })
 
 test('random values leave the locked groups, and each use has another seed', async () => {
