@@ -5,6 +5,7 @@
 //! `HistoryId { editor: "gparam", view }`, as in C#.
 
 mod commands;
+mod file_checks;
 mod lists;
 mod panels;
 mod provider;
@@ -25,6 +26,7 @@ pub(crate) const EDITOR: &str = "gparam";
 
 pub fn register(r: &mut Registry) {
     commands::register(r);
+    file_checks::register(r);
     panels::register(r);
     r.list("gparam/files", Arc::new(lists::FileList));
     r.list("gparam/groups", Arc::new(lists::GroupList));

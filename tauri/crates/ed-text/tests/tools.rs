@@ -83,6 +83,42 @@ fn bindings() {
 }
 
 #[test]
+fn reload_checks_serialize_a_snapshot_of_the_selected_texts() {
+    let world = World::weapons();
+    let check = |source: &str| world.run("text/reload/check", json!({ "view": 0, "source": source })).unwrap();
+    let before = check("Selected");
+    assert_eq!(before["game"], "DS3");
+    assert_eq!(before["supported"], true);
+    let first = &before["files"][0];
+    assert_eq!(first["name"], "item_dlc2 / 武器名.fmg [11]");
+    assert_eq!(first["path"], format!("/{}", world::NEWEST));
+    assert_eq!(first["range"], json!([1, 1000]));
+    assert!(first["bytes"].as_u64().unwrap() > 0);
+    assert_eq!(first["modified"], false);
+    assert_eq!(check("Container")["files"].as_array().unwrap().len(), 4);
+    assert_eq!(check("Modified")["files"], json!([]));
+    let vanilla = check("Vanilla");
+    world.select(7, "Replace");
+    world.call("text/selection/edit", json!({ "view": 0, "with": { "kind": "Set", "text": "x" } }));
+    let edited = check("Modified");
+    assert_eq!(edited["files"].as_array().unwrap().len(), 1);
+    assert_eq!(edited["files"][0]["modified"], true);
+    assert_ne!(edited["files"][0]["bytes"], first["bytes"]);
+    assert_eq!(check("Selected"), edited);
+    assert_eq!(check("Vanilla"), vanilla);
+    world.undo();
+    // Text uses AnyEdit. Undo restores the payload but leaves it dirty until save.
+    let restored = check("Modified");
+    assert_eq!(restored["files"][0]["bytes"], first["bytes"]);
+    assert_eq!(restored["files"][0]["modified"], true);
+    let cx = TaskContext::detached(&world.host, Some(world.id));
+    ed_text::text_core::TextEditor.save(&cx, SaveScope::Current { view: 0 }).unwrap();
+    assert_eq!(check("Modified")["files"], json!([]));
+    assert_eq!(check("Selected"), before);
+    assert!(world.run("text/reload/check", json!({ "view": 300, "source": "Selected" })).is_err());
+}
+
+#[test]
 fn searching() {
     let world = World::new();
     let desk = with_clipboard(&world);

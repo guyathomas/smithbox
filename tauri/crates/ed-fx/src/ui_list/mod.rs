@@ -3,6 +3,7 @@
 //! What a view has selected is in [`FxViews`], also the part of the effect that the tree and the inspector show.
 
 mod effects;
+mod file_checks;
 mod files;
 mod list;
 mod resources;
@@ -33,6 +34,7 @@ pub fn register(r: &mut Registry) {
     list::register(r);
     views::register(r);
     effects::register(r);
+    file_checks::register(r);
     files::register(r);
     resources::register(r);
     search::register(r);

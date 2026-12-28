@@ -19,6 +19,37 @@ fn bindings() {
     assert_bindings("ed-gparam/ui", ed_gparam::ui::register);
 }
 
+#[test]
+fn reload_checks_validate_the_uncompressed_gparam_and_leave_edits_alone() {
+    let world = World::new();
+    let check = |source: &str| world.run("gparam/reload/check", json!({ "view": 0, "source": source }));
+    assert!(check("Selected").is_err());
+    world.show(MAP, 0, 1);
+    let before = check("Selected").unwrap();
+    assert_eq!(before["game"], "SDT");
+    assert_eq!(before["supported"], true);
+    let one = &before["files"][0];
+    assert_eq!(one["name"], "m11_00_0000");
+    assert_eq!(one["path"], format!("/{MAP}"));
+    assert_eq!(one["modified"], false);
+    assert!(one["bytes"].as_u64().unwrap() > 0);
+    let vanilla = check("Vanilla").unwrap();
+    assert!(vanilla["files"][0]["bytes"].as_u64().unwrap() > 0);
+    assert_eq!(check("Modified").unwrap()["files"], json!([]));
+    world.set(0, "Value", json!(["-0.5"]));
+    let edited = check("Modified").unwrap();
+    assert_eq!(edited["files"][0]["modified"], true);
+    assert_eq!(check("Selected").unwrap(), edited);
+    assert_eq!(check("Vanilla").unwrap(), vanilla);
+    world.undo();
+    // GPARAM uses AnyEdit. An undo also counts as an edit until the next save.
+    assert_eq!(check("Modified").unwrap()["files"][0]["modified"], true);
+    let cx = TaskContext::detached(&world.host, Some(world.id));
+    GparamEditor.save(&cx, SaveScope::Current { view: 0 }).unwrap();
+    assert_eq!(check("Selected").unwrap(), before);
+    assert_eq!(check("Modified").unwrap()["files"], json!([]));
+}
+
 /// For the browser test, which needs the files of a project: `UPDATE_FIXTURES=1`.
 #[test]
 fn the_project_of_the_browser_test() {

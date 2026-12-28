@@ -210,6 +210,10 @@ Use configured font slots with size and type checks, and respect display scaling
 
 Old links can open a renamed tool without adding a duplicate entry in the list. A command can read its repeat preference on a held key.
 
+## Check editor output files
+
+File checks in the Text, GPARAM, Material, FX and Texture editors inspect the selected content, report its source and size, and leave open edits in place. Saved Scaleform movies are checked on disk. The five Windows commands for modifying a live game remain unavailable. See W60 for the manual file checks.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -1,0 +1,24 @@
+{
+  "Entries": [
+    { "Key": "GAMELINK_Files_Hint", "Text": "Live game reload is unavailable. Check the files the editor can prepare without saving changes or connecting to the game." },
+    { "Key": "GAMELINK_Files_Selected", "Text": "Check selection" },
+    { "Key": "GAMELINK_Files_Modified", "Text": "Check unsaved files" },
+    { "Key": "GAMELINK_Files_Container", "Text": "Check container" },
+    { "Key": "GAMELINK_Files_Vanilla", "Text": "Check original" },
+    { "Key": "GAMELINK_Files_Working", "Text": "Checking files…" },
+    { "Key": "GAMELINK_Files_Snapshot", "Text": "Last check for {0} · Files {1} · Errors {2}" },
+    { "Key": "GAMELINK_Files_NoFiles", "Text": "No matching files." },
+    { "Key": "GAMELINK_Files_NoProfile", "Text": "This game has no matching reload profile." },
+    { "Key": "GAMELINK_Files_Size", "Text": "{0} bytes" },
+    { "Key": "GAMELINK_Files_Range", "Text": "IDs {0} to {1}" },
+    { "Key": "GAMELINK_Files_Dirty", "Text": "Unsaved" },
+    { "Key": "GAMELINK_Files_TextTitle", "Text": "FMG file checks" },
+    { "Key": "GAMELINK_Files_TextHint", "Text": "Unsaved files are checked in the project’s primary language and the item and menu binders for this game. The game may use a different binder." },
+    { "Key": "GAMELINK_Files_Saved", "Text": "Check saved movies" },
+    { "Key": "GAMELINK_Files_SavedHint", "Text": "Open a movie saved in this project or check the files saved during this session. An unsaved badge means newer edits are still in the editor." },
+    { "Key": "GAMELINK_Files_MaterialTitle", "Text": "Material file checks" },
+    { "Key": "GAMELINK_Files_GparamTitle", "Text": "GPARAM file checks" },
+    { "Key": "GAMELINK_Files_FxTitle", "Text": "Effect file checks" },
+    { "Key": "GAMELINK_Files_ScaleformTitle", "Text": "Scaleform file checks" }
+  ]
+}

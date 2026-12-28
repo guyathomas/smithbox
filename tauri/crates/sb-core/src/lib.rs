@@ -2,6 +2,7 @@
 
 pub mod app_host;
 pub mod filter;
+pub mod game_files;
 pub mod matching;
 pub mod merge;
 pub mod pattern;

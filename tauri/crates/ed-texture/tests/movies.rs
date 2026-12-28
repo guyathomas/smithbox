@@ -190,6 +190,36 @@ fn a_scene_has_what_the_page_draws() {
 }
 
 #[test]
+fn reload_checks_saved_movies_on_disk_only() {
+    let world = world();
+    let check = |source: &str| world.call("texture/reload/check", json!({ "view": 0, "source": source }));
+    assert!(check("Selected").is_err());
+    let doc = show(&world, MENU);
+    assert!(check("Selected").is_err());
+    assert_eq!(check("Saved").unwrap()["files"], json!([]));
+    let first = scene(&world, &doc, &frames(0, json!({})));
+    let icon = instance(&first, "Icon");
+    let change = || edit(&world, &doc, &icon, json!({ "kind": "Move", "x": 10.0, "y": 5.0, "whole": true })).unwrap();
+    change();
+    assert!(check("Selected").is_err());
+    world.save();
+    let saved = check("Saved").unwrap();
+    assert_eq!(saved, check("Selected").unwrap());
+    assert_eq!(saved["files"].as_array().unwrap().len(), 1);
+    let file = &saved["files"][0];
+    assert_eq!(file["path"], MENU);
+    assert_eq!(file["bytes"], world.files()[&format!("project{MENU}")].len());
+    assert_eq!(file["modified"], false);
+    change();
+    assert!(check("Selected").is_err());
+    let latest = check("Saved").unwrap();
+    assert_eq!(latest["files"][0]["modified"], true);
+    assert_eq!(latest["files"][0]["bytes"], file["bytes"]);
+    world.save();
+    assert_eq!(check("Saved").unwrap()["files"].as_array().unwrap().len(), 1);
+}
+
+#[test]
 fn edits_are_undone_and_saved() {
     let world = world();
     let before = world.files();

@@ -64,6 +64,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W55 | Right-click a Param field name and value. Check its description, type and range. Copy its internal name. Compare the help icon and hover modes, toggle Vanilla Highlight, wrap long row names, and switch compact mode and table borders. | Param Editor |
 | W57 | Turn on the project load log and open a large project. Check project_load_log.txt beside the executable or in the application data folder, including a failed editor and memory samples. Turn the option off and confirm later loads add nothing. | Project diagnostics |
 | W59 | Switch between monitors with different scale factors. Check the DPI toggle, custom and bundled fonts, panel locking and headers, fixed and expanding searches, and the tooltips on the unsaved changes prompt. | Preferences |
+| W60 | In a scratch project, check original and edited files from each of the five game file tools. Check a missing original, a changed entry and a saved Scaleform movie. Verify checks leave the file, undo history and selection alone. | File checks |
 | W61 | Review the same project copy in both Release tabs. Try a custom root folder, exclusions and an existing archive. Cancel a replacement, verify the old ZIP and then extract the new release. Select a different, closed project with a single click and check its name, input files and destination before creating its ZIP. | [Project Release](../packages/core-project-release.md) |
 
 ## With real game files, for each game you have

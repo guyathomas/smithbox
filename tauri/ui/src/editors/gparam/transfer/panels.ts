@@ -6,4 +6,9 @@ export default defineTools({
     category: 'EDITOR_ToolCategory_Data',
     load: () => import('./DataTransfer.svelte'),
   },
+  'gparam/reload': {
+    title: 'GAMELINK_Files_GparamTitle',
+    category: 'EDITOR_ToolCategory_Validation',
+    load: () => import('./FileChecks.svelte'),
+  },
 })

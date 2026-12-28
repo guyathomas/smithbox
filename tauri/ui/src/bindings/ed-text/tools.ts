@@ -14,6 +14,8 @@ export type ApplyTextImport = { view: number,
  */
 id: number, };
 
+export type CheckGameFiles = { view: number, source: GameFileSource, };
+
 /**
  * `<editor>/merge/choose`
  */
@@ -56,6 +58,28 @@ filter: ExportModifier, };
 export type ExportType = number;
 
 export type FmgImportType = number;
+
+export type GameFileCheck = { 
+/**
+ * Game-facing name, or the file and its binder ID.
+ */
+name: string, 
+/**
+ * File in the game's virtual file system.
+ */
+path: string, modified: boolean, bytes: number | null, error: string | null, 
+/**
+ * Inclusive entry IDs of an FMG. An empty one has no range.
+ */
+range: [number, number] | null, };
+
+export type GameFileChecks = { game: string, 
+/**
+ * Whether the C# source has a profile for this game.
+ */
+supported: boolean, files: Array<GameFileCheck>, };
+
+export type GameFileSource = "Selected" | "Container" | "Modified" | "Vanilla";
 
 export type ImportBehavior = number;
 
@@ -449,6 +473,7 @@ export const kinds = {
   'text/merge/fill': 'task',
   'text/coverage': 'task',
   'text/dump': 'task',
+  'text/reload/check': 'task',
 } as const
 
 declare module '$lib/api' {
@@ -489,5 +514,6 @@ declare module '$lib/api' {
     'text/merge/fill': { args: OfTextView; result: string }
     'text/coverage': { args: TextCoverageOf; result: Array<TextCoverage> }
     'text/dump': { args: DumpTexts; result: number }
+    'text/reload/check': { args: CheckGameFiles; result: GameFileChecks }
   }
 }

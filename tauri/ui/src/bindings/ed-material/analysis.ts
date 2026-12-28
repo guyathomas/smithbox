@@ -15,6 +15,8 @@ name: string, path: string,
  */
 files: number, isUnsaved: boolean, };
 
+export type CheckGameFiles = { view: number, source: GameFileSource, };
+
 export type CheckMaterials = { scope: CheckScope, };
 
 export type CheckResults = { 
@@ -73,6 +75,28 @@ export type FileProblem = { file: number, shortName: string, severity: Severity,
  * The param, sampler, texture or field it is about, for the search above the properties. Can be empty.
  */
 target: string, };
+
+export type GameFileCheck = { 
+/**
+ * Game-facing name, or the file and its binder ID.
+ */
+name: string, 
+/**
+ * File in the game's virtual file system.
+ */
+path: string, modified: boolean, bytes: number | null, error: string | null, 
+/**
+ * Inclusive entry IDs of an FMG. An empty one has no range.
+ */
+range: [number, number] | null, };
+
+export type GameFileChecks = { game: string, 
+/**
+ * Whether the C# source has a profile for this game.
+ */
+supported: boolean, files: Array<GameFileCheck>, };
+
+export type GameFileSource = "Selected" | "Container" | "Modified" | "Vanilla";
 
 export type ImportFile = { 
 /**
@@ -323,6 +347,7 @@ export const kinds = {
   'material/binders': 'query',
   'material/file': 'query',
   'material/check': 'task',
+  'material/reload/check': 'task',
   'material/preview': 'query',
   'material/search': 'task',
   'material/search/edit-values': 'edit',
@@ -350,6 +375,7 @@ declare module '$lib/api' {
   }
   interface ProjectTasks {
     'material/check': { args: CheckMaterials; result: CheckResults }
+    'material/reload/check': { args: CheckGameFiles; result: GameFileChecks }
     'material/search': { args: SearchMaterials; result: SearchResults }
     'material/file/export': { args: ExportFile; result: Exported }
     'material/file/import': { args: ImportFile; result: Changes | null }
