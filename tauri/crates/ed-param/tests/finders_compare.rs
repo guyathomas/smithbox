@@ -659,6 +659,16 @@ fn rules_can_be_changed() {
         assert_eq!(panel["rows"], 1);
     }
 
+    // Scripts can still use the first rule, even with a recursive rule alongside it.
+    for rows in ["modifiedfilter", "semijoin ID EquipParamAccessory ID modifiedfilter"] {
+        let script = format!("EquipParamAccessory: {rows}: Name: = Matched");
+        let result = world
+            .host
+            .edit_project(world.id, |project| ed_param::mass_edit_engine::preview(project, 0, &script))
+            .unwrap();
+        assert_eq!(result.changed, 1, "{script}: {result:?}");
+    }
+
     // Mass edit finds nothing with these, and with a `!` everything, without a word
     for (selector, name) in [
         ("Sword", "Sword"),

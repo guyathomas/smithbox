@@ -1,7 +1,9 @@
 <!-- One rule of the Modified Filter. -->
 <script lang="ts">
+  import { useProject } from '$lib/api'
   import { Checkbox, IconButton, t, TextField, tooltip } from '$lib/kit'
   import type { FilterChange, FilterRule } from '../../../bindings/ed-param/finders_compare'
+  import Autofill from '../ui_mass_edit/Autofill.svelte'
 
   interface Props {
     rule: FilterRule
@@ -15,6 +17,7 @@
   }
 
   let { rule, number, isLast, isActive, change }: Props = $props()
+  const api = useProject()
 
   const run = (what: FilterChange) => void change(what).catch(() => {})
 </script>
@@ -54,6 +57,7 @@
   <span class="kit-cut" {@attach tooltip(t('PARAM_ModifiedFilter_Param_TT'))}>
     {t('PARAM_ModifiedFilter_Param_Selector')}
   </span>
+  <Autofill {api} part="Params" onfill={(params) => run({ kind: 'Edit', rule: rule.id, params })} />
   <TextField
     value={rule.params}
     target={rule.id}
@@ -64,6 +68,12 @@
   <span class="kit-cut" {@attach tooltip(t('PARAM_ModifiedFilter_Row_Selector_TT'))}>
     {t('PARAM_ModifiedFilter_Row_Selector')}
   </span>
+  <Autofill
+    {api}
+    part="Rows"
+    excludeFilter="modifiedfilter"
+    onfill={(rows) => run({ kind: 'Edit', rule: rule.id, rows })}
+  />
   <TextField
     value={rule.rows}
     target={rule.id}
@@ -82,7 +92,7 @@
 <style>
   .rule {
     display: grid;
-    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    grid-template-columns: fit-content(36%) auto minmax(0, 1fr);
     align-items: center;
     gap: 0.2rem 0.5rem;
     padding: 0.3rem;

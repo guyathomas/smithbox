@@ -1028,6 +1028,11 @@ fn texts_of_values_and_rows() {
     assert_eq!(find("EquipParamWeapon", "sword", true), [3000]);
     assert_eq!(find("EquipParamWeapon", "fmg dagger", true), [1000]);
     assert_eq!(find("EquipParamWeapon", "fmg Great Katana", false), [4000]);
+    let script = "EquipParamWeapon: fmg Great Katana: Name: = Matched";
+    let result =
+        world.host.edit_project(world.id, |project| ed_param::mass_edit_engine::preview(project, 0, script)).unwrap();
+    assert_eq!(result.changed, 1, "{result:?}");
+    assert_eq!(find("EquipParamWeapon", "name Matched", false), Vec::<i32>::new());
     assert_eq!(find("EquipParamGem", "lion", true), [10]);
 
     // Which documents the list and the panel follow

@@ -174,6 +174,12 @@ The grid can reveal a field when the matching target and rows are ready, disting
 in a context menu, and show help from an icon. Panels may choose whether to highlight modified fields. The shared
 search can include a translated name while retaining the internal name for exact searches.
 
+## Modified Filter in mass edits
+
+The row list and Mass Edit use the same Modified Filter. When editing a rule, the selector offers parameter and
+row filters without offering the rule itself. Recursive use is diagnosed before changing any rows. The tests
+cover rule editing, text-based searches, and row selection in the mass edit preview.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

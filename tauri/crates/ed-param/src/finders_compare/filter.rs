@@ -181,7 +181,7 @@ fn run_rule(project: &Project, rule: &Rule, doc: &ParamDoc, modified: &[u32]) ->
         return Err(AppError::invalid(cx.texts.format("PARAM_SE_Error_Unknown_Command", &[&name])));
     }
     let modified = modified.iter().filter_map(|row| RowRef::new(doc, doc.index(*row)?)).collect();
-    // Without the project, so `modifiedfilter` in a rule is an error and doesn't lead back here
+    // Use the ordinary context so that a rule cannot lead back here through `modifiedfilter`.
     let found = RowSearch::parse(rows, false).run_on(&cx, doc, modified)?;
     Ok(found.iter().filter_map(RowRef::uid).collect())
 }
@@ -514,8 +514,8 @@ fn change(cx: &TaskContext, change: FilterChange) -> Result<FilterPanel> {
     cx.read(panel)
 }
 
-/// `modifiedfilter` where it can't work: in a rule of the filter itself, and in mass edit, whose searches don't know the
-/// project.
+/// A rule cannot run its own Modified Filter. C# treats the recursive match as
+/// empty, so its negation could unintentionally select every modified row.
 pub(crate) fn not_here(words: &Localization) -> AppError {
     AppError::new(ErrorCode::Unsupported, words.get("PARAM_ModifiedFilter_Not_Here"))
 }

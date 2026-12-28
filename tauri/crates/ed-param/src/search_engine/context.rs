@@ -22,6 +22,7 @@ impl Part for Variables {}
 /// Everything a search looks at. Make a new one for each search, because it also counts the time that patterns take.
 pub struct SearchContext<'a> {
     pub(super) project: &'a Project,
+    pub(super) allow_modified_filter: bool,
     pub banks: &'a ParamBanks,
     pub assets: &'a ParamAssets,
     pub texts: Arc<Localization>,
@@ -40,6 +41,7 @@ impl<'a> SearchContext<'a> {
     pub fn new(project: &'a Project, view: u32) -> Result<Self> {
         Ok(Self {
             project,
+            allow_modified_filter: false,
             banks: project.parts.get()?,
             assets: project.parts.get()?,
             texts: project.shared.get(),
@@ -49,6 +51,12 @@ impl<'a> SearchContext<'a> {
             clock: Clock::default(),
             depth: AtomicU32::new(0),
         })
+    }
+
+    /// A row list or mass edit can query the Modified Filter. The filter's own rules
+    /// use a fresh ordinary context, so even nested searches cannot re-enter it.
+    pub(crate) fn with_modified_filter(project: &'a Project, view: u32) -> Result<Self> {
+        Ok(Self { allow_modified_filter: true, ..Self::new(project, view)? })
     }
 
     pub(super) fn invalid(&self, key: &str, args: &[&dyn Argument]) -> AppError {
