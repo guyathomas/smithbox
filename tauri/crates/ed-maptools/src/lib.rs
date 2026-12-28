@@ -10,6 +10,7 @@ pub mod extraction;
 pub mod first_person;
 pub mod forbidden;
 pub mod ledges;
+pub mod light_shell;
 pub mod lists;
 pub mod live_preview;
 pub mod nav;
@@ -36,6 +37,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-maptools/first-person", first_person::register);
     r.module("ed-maptools/forbidden", forbidden::register);
     r.module("ed-maptools/ledges", ledges::register);
+    r.module("ed-maptools/light-shell", light_shell::register);
     r.module("ed-maptools/lists", lists::register);
     r.module("ed-maptools/live-preview", live_preview::register);
     r.module("ed-maptools/nav", nav::register);

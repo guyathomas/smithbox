@@ -306,6 +306,11 @@ The combined editor targets pass Clippy and the page passes the Svelte check. Th
 depth, fog, lighting and rendered effect fixtures. The [editor checks](PROGRESS/editor-checks.md) cover game
 installations and device-specific behavior. Software Vulkan results do not establish physical GPU performance.
 
+## Light Shell and Break Data
+
+Map pieces can generate geometry for shadow shells and break data. The converter uses the map's own naming and texture rules.
+Compare the converted geometry against the C# fixtures and try the lighting and destruction checks in G118.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
