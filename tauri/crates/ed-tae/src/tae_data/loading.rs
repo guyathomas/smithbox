@@ -301,7 +301,7 @@ fn announce(project: &Project, docs: Vec<DocId>) {
 }
 
 /// The time acts of a source as they are in the project, without opening it. Their ids are none of the project.
-pub(crate) fn read_copy(
+pub fn read_copy(
     files: &ProjectFiles,
     path: &VfsPath,
     rules: SourceRules,

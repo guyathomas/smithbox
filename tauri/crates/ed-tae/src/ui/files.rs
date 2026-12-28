@@ -45,19 +45,19 @@ fn because(message: String, error: &AppError) -> AppError {
 }
 
 /// Reading the files of a source takes a while, so it is done outside of the lock.
-struct Files {
+pub(crate) struct Files {
     of: AnimationFilesOf,
     project: sb_project::vfs::ProjectFiles,
     format: BinderFormat,
 }
 
 impl Files {
-    fn of(project: &Project, source: &TimeActSource) -> Result<Self> {
+    pub(crate) fn of(project: &Project, source: &TimeActSource) -> Result<Self> {
         let files = project.parts.get::<ProjectModel>()?.files.clone();
         Ok(Self { of: AnimationFilesOf::new(source), project: files, format: Reading::of(project)?.format })
     }
 
-    fn open(self, with_shared_sets: bool) -> Result<AnimationFiles> {
+    pub(crate) fn open(self, with_shared_sets: bool) -> Result<AnimationFiles> {
         self.of.open(self.project.fs(), &self.format, with_shared_sets)
     }
 }

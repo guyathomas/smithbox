@@ -126,7 +126,16 @@ pub(super) fn add_rows(
             ..PropertyRow::new(&parameter.name, widget, text)
         };
         if let Some(meta) = meta {
-            refer(grid, &mut row, source, meta, value);
+            let weapon = if meta.behavior_ref.is_empty() {
+                None
+            } else {
+                let number = |key: &str| values.get(key).and_then(whole).and_then(|i| i32::try_from(i).ok());
+                let hand = crate::playback::behavior::source_hand(number("PCBehaviorType"), number("Source"));
+                view_of(grid.project, target)
+                    .ok()
+                    .and_then(|view| crate::viewport::weapon(grid.project, view, &source.name, hand))
+            };
+            refer(grid, &mut row, source, meta, value, weapon);
         }
         if let Some(default) = default {
             row.decorations.push(reset(grid, target, &row.path, parameter, value, default));
@@ -168,7 +177,14 @@ fn reset(
 }
 
 /// What the value leads to, by the metadata of the parameter.
-fn refer(grid: &Grid, row: &mut PropertyRow, source: &TimeActSource, meta: &FieldMeta, value: &ParamValue) {
+fn refer(
+    grid: &Grid,
+    row: &mut PropertyRow,
+    source: &TimeActSource,
+    meta: &FieldMeta,
+    value: &ParamValue,
+    weapon: Option<i32>,
+) {
     let settings = grid.project.shared.get::<Settings>();
     let Some(plain) = value_of(value) else { return };
     let whole = whole(value);
@@ -187,7 +203,7 @@ fn refer(grid: &Grid, row: &mut PropertyRow, source: &TimeActSource, meta: &Fiel
         whole.filter(|_| is_behavior && settings.param_editor.ParamEditor_Field_List_Display_References)
     {
         let is_common = meta.behavior_ref.eq_ignore_ascii_case("Common");
-        row.decorations.extend(behavior::decorations(grid, &source.name, judge, is_common));
+        row.decorations.extend(behavior::decorations(grid, &source.name, judge, is_common, weapon));
     }
     if !settings.param_editor.ParamEditor_Field_List_Display_Enums {
         return;

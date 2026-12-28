@@ -10,7 +10,7 @@ use super::grid::Grid;
 use super::{parameters, raw, typed, view_of};
 use crate::tae_data::{Animation, Event, GroupLookup, TimeActAssets, TimeActBanks, TimeActDef};
 use crate::tae_edit::actions::EditEvents;
-use crate::tae_edit::numbers::{end_text, frame_text, parse_time};
+use crate::tae_edit::numbers::{end_text_at, frame_text_at, parse_time_at, FRAME_DURATION};
 use crate::tae_edit::{value_text, words};
 
 /// Events that are edited together.
@@ -32,6 +32,10 @@ impl PropertyProvider for EventProvider {
         let mut grid = Grid::new(project, &words, target);
         let (data, big_endian) = (&event.data, entry.big_endian());
 
+        let frame = view_of(project, target)
+            .ok()
+            .and_then(|v| crate::viewport::timing(project, v, animation.uid))
+            .map_or(FRAME_DURATION, |t| t.0);
         let vanilla = source.vanilla_animation(entry, animation);
         let diff = source.animation_diff(entry, animation);
         let matched = diff.as_ref().map(|diff| diff.events(animation, vanilla));
@@ -39,14 +43,14 @@ impl PropertyProvider for EventProvider {
         let status = matched.map(|matched| matched.status(place));
         let other = matched.and_then(|matched| vanilla?.events.get((*matched.pairs.get(place)?)?.other));
         let details = match other.filter(|_| status == Some(VanillaStatus::Modified)) {
-            Some(other) => details(&grid, def, data, other, big_endian),
+            Some(other) => details(&grid, def, data, other, big_endian, frame),
             None => Vec::new(),
         };
         grid.vanilla(source, status, &details);
 
         let text = Widget::Text { multiline: false };
         let to_end = grid.text("TAE_PropertiesWindow_Time_To_End");
-        let times = [(START, frame_text(data.start_time)), (END, end_text(data, &to_end))];
+        let times = [(START, frame_text_at(data.start_time, frame)), (END, end_text_at(data, &to_end, frame))];
         for ((path, label), time) in times {
             let row = PropertyRow::new(path, text.clone(), time);
             let help = grid.text("TAE_PropertiesWindow_Time_TT");
@@ -85,7 +89,9 @@ impl PropertyProvider for EventProvider {
         } else {
             let known = [START, END].into_iter().find(|(name, _)| *name == path);
             let (_, key) = known.ok_or_else(|| AppError::not_found(format!("There is no \"{path}\"")))?;
-            let time = parse_time(text).ok_or_else(|| {
+            let uid = project.parts.get::<TimeActBanks>()?.find_event(first(target)?)?.2.uid;
+            let frame = crate::viewport::timing(project, view, uid).map_or(FRAME_DURATION, |t| t.0);
+            let time = parse_time_at(text, frame).ok_or_else(|| {
                 AppError::invalid(words(project, "TAE_PropertiesWindow_Invalid_Time", &[&text, &label(key)]))
             })?;
             let banks = project.parts.get::<TimeActBanks>()?;
@@ -164,14 +170,15 @@ fn details(
     event: &tae::Event,
     vanilla: &tae::Event,
     big_endian: bool,
+    frame: f32,
 ) -> Vec<String> {
     let mut all = Vec::new();
     let mut add = |name: &str, value: &str| all.push(grid.format("TAE_Vanilla_Detail_Value", &[&name, &value]));
     if vanilla.start_time != event.start_time {
-        add(&grid.text(START.1), &frame_text(vanilla.start_time));
+        add(&grid.text(START.1), &frame_text_at(vanilla.start_time, frame));
     }
     if vanilla.end_time != event.end_time {
-        add(&grid.text(END.1), &end_text(vanilla, &grid.text("TAE_PropertiesWindow_Time_To_End")));
+        add(&grid.text(END.1), &end_text_at(vanilla, &grid.text("TAE_PropertiesWindow_Time_To_End"), frame));
     }
     if vanilla.unk04 != event.unk04 {
         add("Unk04", &vanilla.unk04.to_string());

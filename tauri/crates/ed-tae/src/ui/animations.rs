@@ -59,7 +59,13 @@ pub(super) fn full_name(source: &TimeActSource, entry: &TimeActEntry, id: i64) -
 
 /// The file name of an animation often has its own name in it, which becomes that of the new ID. Without it the fallback is
 /// used.
-fn file_name(source: &TimeActSource, entry: &TimeActEntry, of: &Animation, id: i64, fallback: &str) -> String {
+pub(crate) fn file_name(
+    source: &TimeActSource,
+    entry: &TimeActEntry,
+    of: &Animation,
+    id: i64,
+    fallback: &str,
+) -> String {
     let old = source.animation_name(entry, of);
     let name = &of.data.anim_file_name;
     if name.is_empty() || !name.to_ascii_lowercase().contains(&old.to_ascii_lowercase()) {

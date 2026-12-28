@@ -1,4 +1,4 @@
-import type { Component } from 'svelte'
+import { flushSync, type Component } from 'svelte'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { page as screen, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
@@ -128,9 +128,12 @@ test('without the loop it stops at the end', async () => {
   await page.getByRole('button', { name: 'TAE_GraphWindow_Play' }).click()
   await expect.element(page.getByText('Frame: 6')).toBeVisible()
   await expect.element(page.getByRole('button', { name: 'TAE_GraphWindow_Play' })).toBeVisible()
-  // From the start again
-  await page.getByRole('button', { name: 'TAE_GraphWindow_Play' }).click()
-  await expect.element(page.getByText('Frame: 6')).not.toBeInTheDocument()
+  // Inspect the restart before the first animation callback. A slow
+  // browser round trip can outlast this entire 200 ms clip.
+  const play = page.getByRole('button', { name: 'TAE_GraphWindow_Play' }).element() as HTMLButtonElement
+  flushSync(() => play.click())
+  expect(page.getByText('Frame: 0').element()).toBeVisible()
+  expect(page.getByRole('button', { name: 'TAE_GraphWindow_Pause' }).element()).toBeVisible()
 })
 
 test('the menu of a track', async () => {

@@ -2,8 +2,8 @@
 //!
 //! The selection is in [`TimeActViews`](crate::tae_edit::TimeActViews). What a list is filtered by is in its arguments.
 
-mod animations;
-mod files;
+pub(crate) mod animations;
+pub(crate) mod files;
 mod graph;
 mod lists;
 mod panels;

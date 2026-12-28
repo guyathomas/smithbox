@@ -184,6 +184,7 @@ export interface AnimationActions {
   revert: () => void
   importFile: () => void
   exportFile: () => void
+  combo: () => void
   editClip: () => void
   register: () => void
   create: () => void
@@ -241,6 +242,7 @@ export function animationMenu(
       onselect: act.exportFile,
     },
     '-',
+    item(`${texts}_Add_To_Combo`, act.combo),
     item(`${texts}_Edit_Clip`, act.editClip, { disabled: hasClip ? false : t(`${texts}_Edit_Clip_Unavailable`) }),
     item(`${texts}_Register`, act.register, { disabled: panel.whyNotRegister ?? false }),
     '-',

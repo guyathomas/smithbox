@@ -10,10 +10,12 @@
   import Links from './Links.svelte'
   import { propertiesCog, settingKeys } from './menus'
   import { panelOutdated, run, useTimeActs } from './shared.svelte'
+  import { useTransport } from '../viewport/transport.svelte'
 
   const timeActs = useTimeActs()
   const { api, view } = timeActs
   const settings = settingsOf(settingKeys)
+  const transport = useTransport()
   const outdated = panelOutdated(api.id, () => view.view)
   const answer = resource(() => api.call('tae/properties', { view: view.view }), {
     outdated: (event, value) => event.kind === 'settings-changed' || outdated(event, value),
@@ -115,6 +117,10 @@
         label={tabs.find(({ id }) => id === page)?.label}
       />
     </div>
+    {#if page === 'event' && shown.events.length === 1}
+      {const caption = $derived(transport.active?.picture?.captions.find((c) => c.id === shown.events[0]))}
+      {#if caption?.text}<p class="resolution">{caption.text}</p>{/if}
+    {/if}
     {#if (page === 'event' && shown.noLayout) || (page !== 'time-act' && hasLinks)}
       <div class="more">
         {#if page === 'event' && shown.noLayout}{@render bytes(shown.noLayout, shown.events[0])}{/if}
@@ -172,6 +178,13 @@
 {/if}
 
 <style>
+  .resolution {
+    margin: 0.25rem 0;
+    max-height: 6rem;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
   .panel,
   .page {
     display: flex;

@@ -1,5 +1,6 @@
 import { defineParts } from '$lib/props'
 import { definePanels, defineSaveCheck, defineViews } from '$lib/shell'
+import { viewportTools } from '$lib/viewport/panels/tools'
 import { checkBeforeSave } from './save-check'
 
 defineViews('tae', {
@@ -10,6 +11,7 @@ defineViews('tae', {
 })
 
 defineSaveCheck('tae', checkBeforeSave)
+viewportTools('tae')
 defineParts({ 'tae/vanilla': () => import('./Vanilla.svelte') })
 
 export default definePanels({
@@ -41,9 +43,16 @@ export default definePanels({
     closable: false,
     load: () => import('./Graph.svelte'),
   },
+  'tae/viewport': {
+    title: 'VIEWPORT_Editor_Panel',
+    dock: 'center',
+    closable: false,
+    load: () => import('../viewport/Viewport.svelte'),
+  },
   'tae/properties': {
     title: 'TAE_PropertiesWindow_List_Header',
-    dock: 'center',
+    dock: 'right',
+    size: 0.22,
     closable: false,
     load: () => import('./Properties.svelte'),
   },

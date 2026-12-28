@@ -1,0 +1,185 @@
+[
+  {
+    "Game": "DS3",
+    "First": "ds3_interleaved",
+    "Second": "ds3_spline",
+    "Name": "ds3_interleaved_ds3_spline",
+    "FrameCount": 8,
+    "Duration": 0.32666665,
+    "HasRootMotion": false,
+    "Format": "Spline",
+    "Events": [
+      {
+        "Type": 4,
+        "StartTime": 0,
+        "EndTime": 0.18666667,
+        "Group": 0,
+        "Unk04": 0
+      },
+      {
+        "Type": 2,
+        "StartTime": 0,
+        "EndTime": 0.18666667,
+        "Group": 0,
+        "Unk04": 0
+      },
+      {
+        "Type": 5,
+        "StartTime": 0,
+        "EndTime": 0,
+        "Group": -1,
+        "Unk04": 0
+      },
+      {
+        "Type": 4,
+        "StartTime": 0.18666667,
+        "EndTime": 0.35333335,
+        "Group": 1,
+        "Unk04": 1
+      },
+      {
+        "Type": 2,
+        "StartTime": 0.18666667,
+        "EndTime": 100,
+        "Group": 1,
+        "Unk04": 1
+      },
+      {
+        "Type": 5,
+        "StartTime": 0.18666667,
+        "EndTime": 0.18666667,
+        "Group": -1,
+        "Unk04": 1
+      },
+      {
+        "Type": 1,
+        "StartTime": 0.32000002,
+        "EndTime": 0.32000002,
+        "Group": 1,
+        "Unk04": 1
+      }
+    ]
+  },
+  {
+    "Game": "ER",
+    "First": "er_spline",
+    "Second": "er_quantized",
+    "Name": "er_spline_er_quantized",
+    "FrameCount": 10,
+    "Duration": 0.3,
+    "HasRootMotion": true,
+    "Format": "Interleaved",
+    "Events": [
+      {
+        "Type": 4,
+        "StartTime": 0,
+        "EndTime": 0.13333336,
+        "Group": 0,
+        "Unk04": 0
+      },
+      {
+        "Type": 2,
+        "StartTime": 0,
+        "EndTime": 0.13333336,
+        "Group": 0,
+        "Unk04": 0
+      },
+      {
+        "Type": 5,
+        "StartTime": 0,
+        "EndTime": 0,
+        "Group": -1,
+        "Unk04": 0
+      },
+      {
+        "Type": 4,
+        "StartTime": 0.13333336,
+        "EndTime": 0.32777777,
+        "Group": 1,
+        "Unk04": 1
+      },
+      {
+        "Type": 2,
+        "StartTime": 0.13333336,
+        "EndTime": 100,
+        "Group": 1,
+        "Unk04": 1
+      },
+      {
+        "Type": 5,
+        "StartTime": 0.13333336,
+        "EndTime": 0.13333336,
+        "Group": -1,
+        "Unk04": 1
+      },
+      {
+        "Type": 1,
+        "StartTime": 0.2888889,
+        "EndTime": 0.2888889,
+        "Group": 1,
+        "Unk04": 1
+      }
+    ]
+  },
+  {
+    "Game": "ER",
+    "First": "er_quantized",
+    "Second": "er_interleaved",
+    "Name": "er_quantized_er_interleaved",
+    "FrameCount": 10,
+    "Duration": 0.35000002,
+    "HasRootMotion": true,
+    "Format": "Interleaved",
+    "Events": [
+      {
+        "Type": 4,
+        "StartTime": 0,
+        "EndTime": 0.15555556,
+        "Group": 0,
+        "Unk04": 0
+      },
+      {
+        "Type": 2,
+        "StartTime": 0,
+        "EndTime": 0.15555556,
+        "Group": 0,
+        "Unk04": 0
+      },
+      {
+        "Type": 5,
+        "StartTime": 0,
+        "EndTime": 0,
+        "Group": -1,
+        "Unk04": 0
+      },
+      {
+        "Type": 4,
+        "StartTime": 0.15555556,
+        "EndTime": 0.3888889,
+        "Group": 1,
+        "Unk04": 1
+      },
+      {
+        "Type": 2,
+        "StartTime": 0.15555556,
+        "EndTime": 100,
+        "Group": 1,
+        "Unk04": 1
+      },
+      {
+        "Type": 5,
+        "StartTime": 0.15555556,
+        "EndTime": 0.15555556,
+        "Group": -1,
+        "Unk04": 1
+      },
+      {
+        "Type": 1,
+        "StartTime": 0.3422222,
+        "EndTime": 0.3422222,
+        "Group": 1,
+        "Unk04": 1
+      }
+    ]
+  }
+]

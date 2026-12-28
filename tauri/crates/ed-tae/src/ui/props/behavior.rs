@@ -1,76 +1,36 @@
-//! The rows of BehaviorParam that a behavior judge ID picks (`TimeActEventResolver.GetBehaviorRows`). The ID isn't that of a row:
-//! it is added to the behavior variation of the attacker.
-//!
-//! In C# the first row for the player follows the weapon that they hold in the viewport. That comes with the viewport.
-
+//! Links to all matching behavior rows, most specific first.
+use crate::playback::behavior::{npc_ids, npc_variations, player_ids};
 use ed_param::bank::{Bank, ParamBanks};
-use sb_contract::{Decoration, ProjectType};
+use ed_preview::composition::{is_composite, FieldRow};
+use sb_contract::Decoration;
 use sb_project::project_model::{AliasType, ProjectModel};
 
 use super::grid::Grid;
-
-const NPC_BASE: i32 = 200_000_000;
-const PLAYER_BASE: i32 = 100_000_000;
-const VARIATION_SCALE: i32 = 1000;
-/// Rows of NpcParam have the number of the character times one of these, plus a variant.
-const NPC_ROW_SCALES: [i32; 3] = [10_000, 1000, 100];
 /// More are only in the menu.
 const SHOWN: usize = 4;
 const IN_MENU: usize = 32;
 
-fn is_player(character: &str) -> bool {
-    character.eq_ignore_ascii_case("c0000")
-}
-
-/// The variations of the rows of a character, which mostly agree. A variant without rows has those of its base.
-fn npc_variations(params: &Bank, character: &str) -> Vec<i32> {
-    let number = character.strip_prefix(['c', 'C']).filter(|digits| digits.len() == 4);
-    let (Some(number), Some(npcs)) = (number.and_then(|digits| digits.parse::<i32>().ok()), params.get("NpcParam"))
-    else {
-        return Vec::new();
-    };
-    let param = npcs.param();
-    let field = param.columns().iter().find(|column| {
-        param.field(column).is_some_and(|field| field.internal_name.eq_ignore_ascii_case("behaviorVariationId"))
-    });
-    let characters = [number, number / 10 * 10, number / 100 * 100];
-    let places = characters.iter().flat_map(|character| NPC_ROW_SCALES.map(|scale| (*character, scale)));
-    let of_place = |(character, scale): (i32, i32)| {
-        let mut variations = Vec::new();
-        for (index, _) in param.rows().iter().enumerate().filter(|(_, row)| row.id / scale == character) {
-            let value = field.and_then(|field| param.value(index, field).ok()).and_then(|value| value.to_i32().ok());
-            let value = value.unwrap_or(0);
-            if !variations.contains(&value) {
-                variations.push(value);
-            }
-        }
-        variations
-    };
-    places.map(of_place).find(|variations| !variations.is_empty()).unwrap_or_default()
-}
-
-/// Without a weapon: the row without a variation, and the one with the ID as it is, which kicks and the like use.
-fn player_ids(game: ProjectType, judge: i32) -> Vec<i32> {
-    // Elden Ring has a further category in the thousands
-    let has_category = matches!(game, ProjectType::ER | ProjectType::NR) && (1000..=9999).contains(&judge);
-    let row = match has_category {
-        true => PLAYER_BASE * (judge / 1000) + judge % 1000,
-        false => PLAYER_BASE.wrapping_add(judge),
-    };
-    vec![row, judge]
-}
-
 /// The rows by ID, with their names, the best first.
-fn rows(grid: &Grid, params: &Bank, param: &str, character: &str, judge: i32, is_common: bool) -> Vec<(i32, String)> {
+fn rows(
+    grid: &Grid,
+    params: &Bank,
+    param: &str,
+    character: &str,
+    judge: i32,
+    is_common: bool,
+    weapon: Option<i32>,
+) -> Vec<(i32, String)> {
     let game = grid.project.parts.get::<ProjectModel>().map(|model| model.descriptor.project_type);
     let mut ids = match (is_common, game) {
         (true, _) | (_, Err(_)) => vec![judge],
-        (_, Ok(game)) if is_player(character) => player_ids(game, judge),
-        _ => {
-            let row =
-                |variation: i32| variation.wrapping_mul(VARIATION_SCALE).wrapping_add(NPC_BASE).wrapping_add(judge);
-            npc_variations(params, character).into_iter().map(row).collect()
+        (_, Ok(game)) if is_composite(character) => {
+            let variation = weapon.and_then(|id| {
+                let row = FieldRow::with_id(params.get("EquipParamWeapon")?, id)?;
+                Some(row.int("behaviorVariationId"))
+            });
+            player_ids(game, judge, variation, true)
         }
+        _ => npc_ids(&npc_variations(params.get("NpcParam"), character), judge),
     };
     let mut seen = Vec::new();
     ids.retain(|id| {
@@ -95,14 +55,21 @@ fn rows(grid: &Grid, params: &Bank, param: &str, character: &str, judge: i32, is
 }
 
 /// What to show at a judge ID of a time act of this character. Nothing when the game has no such param.
-pub(super) fn decorations(grid: &Grid, character: &str, judge: i64, is_common: bool) -> Vec<Decoration> {
-    let param = if is_player(character) { "BehaviorParam_PC" } else { "BehaviorParam" };
+pub(super) fn decorations(
+    grid: &Grid,
+    character: &str,
+    judge: i64,
+    is_common: bool,
+    weapon: Option<i32>,
+) -> Vec<Decoration> {
+    let param = if is_composite(character) { "BehaviorParam_PC" } else { "BehaviorParam" };
     let Ok(banks) = grid.project.parts.get::<ParamBanks>() else { return Vec::new() };
     if banks.primary.get(param).is_none() {
         return Vec::new();
     }
     let judge = i32::try_from(judge).ok();
-    let rows = judge.map(|judge| rows(grid, &banks.primary, param, character, judge, is_common)).unwrap_or_default();
+    let rows =
+        judge.map(|judge| rows(grid, &banks.primary, param, character, judge, is_common, weapon)).unwrap_or_default();
     let mut all = vec![Decoration::Label { text: format!("<{param}>"), active: true }];
     let command = |view: &str, id: i32| format!("param/select/{view}/{param}/{id}");
     let tip = Some(grid.text("TAE_PropertiesWindow_Behavior_Link_TT"));

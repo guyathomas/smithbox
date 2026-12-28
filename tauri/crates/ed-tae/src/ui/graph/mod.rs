@@ -11,7 +11,7 @@ use sb_settings::Settings;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use self::layout::{frames, shown, Shown};
+use self::layout::{shown, Shown};
 use super::words;
 use crate::tae_data::TimeActAssets;
 use crate::tae_edit::actions::revertible_events;
@@ -152,7 +152,7 @@ fn graph(project: &Project, args: OfGraph) -> Result<TimeActGraph> {
         let event = &placed.event.data;
         let name = &tracks[placed.row as usize].name;
         let is_dull = !filter.matches(def, event, big_endian, name);
-        let end = (!event.is_infinite_end()).then(|| frames(event.end_time));
+        let end = (!event.is_infinite_end()).then(|| shown.frames(event.end_time));
         let color = event_color(event.event_type, is_dull);
         Bar {
             label: name.clone(),
@@ -161,7 +161,7 @@ fn graph(project: &Project, args: OfGraph) -> Result<TimeActGraph> {
             edit: if shown.import.is_none() { Edit::ALL } else { Edit::default() },
             locked: shown.import.is_some(),
             corner: corners(placed.event.uid),
-            ..Bar::new(placed.event.uid, placed.row, frames(event.start_time), end, color)
+            ..Bar::new(placed.event.uid, placed.row, shown.frames(event.start_time), end, color)
         }
     };
     let import = shown.import.as_ref().map(|import| ImportedEvents {

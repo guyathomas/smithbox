@@ -37,7 +37,10 @@ pub fn time_text(time: f32) -> String {
 
 /// A time as the properties show it: `0.43333334 (13f)`. Frames that aren't whole have two decimals.
 pub fn frame_text(time: f32) -> String {
-    let frames = time / FRAME_DURATION;
+    frame_text_at(time, FRAME_DURATION)
+}
+pub(crate) fn frame_text_at(time: f32, frame: f32) -> String {
+    let frames = time / frame;
     let whole = frames.round_ties_even();
     let shown = if (frames - whole).abs() < 0.001 { whole } else { (frames * 100.0).round_ties_even() / 100.0 };
     format!("{} ({}f)", float_text(time), float_text(shown))
@@ -45,17 +48,23 @@ pub fn frame_text(time: f32) -> String {
 
 /// The end of an event. `to_end` is the word for one that lasts to the end of the animation. A later time is a real one.
 pub fn end_text(event: &Event, to_end: &str) -> String {
+    end_text_at(event, to_end, FRAME_DURATION)
+}
+pub(crate) fn end_text_at(event: &Event, to_end: &str, frame: f32) -> String {
     match event.is_infinite_end() {
         true => format!("{} ({to_end})", float_text(event.end_time)),
-        false => frame_text(event.end_time),
+        false => frame_text_at(event.end_time, frame),
     }
 }
 
 /// Seconds (`0.5`) or frames (`15f`). What is in brackets doesn't count, so that what [`frame_text`] gives can be edited.
 pub fn parse_time(text: &str) -> Option<f32> {
+    parse_time_at(text, FRAME_DURATION)
+}
+pub(crate) fn parse_time_at(text: &str, frame: f32) -> Option<f32> {
     let text = text.split('(').next().unwrap_or_default().trim();
     match text.strip_suffix(['f', 'F']) {
-        Some(frames) => Some(parse_float(frames)? * FRAME_DURATION),
+        Some(frames) => Some(parse_float(frames)? * frame),
         None => parse_float(text),
     }
 }
@@ -81,7 +90,7 @@ pub fn short_time_text(time: f32) -> String {
 }
 
 /// `None` for what isn't one number.
-pub(super) fn to_number(value: &ParamValue) -> Option<f64> {
+pub(crate) fn to_number(value: &ParamValue) -> Option<f64> {
     Some(match value {
         ParamValue::U8(value) => f64::from(*value),
         ParamValue::S8(value) => f64::from(*value),
@@ -141,6 +150,8 @@ mod tests {
 
     #[test]
     fn times_are_printed_with_their_frames() {
+        assert_eq!(frame_text_at(0.5, 1. / 60.), "0.5 (30f)");
+        assert_eq!(parse_time_at("30f", 1. / 60.), Some(0.5));
         assert_eq!(time_text(1.5), "1.5 (45f)");
         assert_eq!(time_text(0.1), "0.1 (3f)");
         assert_eq!(time_text(0.05), "0.05 (1.5f)");

@@ -19,8 +19,8 @@ const OVERLAP_TOLERANCE: f32 = 0.001;
 const PADDING: f64 = 10.0;
 
 /// Most times are whole frames, which seconds only have nearly.
-pub(super) fn frames(time: f32) -> f64 {
-    let frames = f64::from(time / FRAME_DURATION);
+pub(super) fn frames(time: f32, frame: f32) -> f64 {
+    let frames = f64::from(time / frame);
     let whole = frames.round();
     if (frames - whole).abs() < 0.001 {
         whole
@@ -31,6 +31,8 @@ pub(super) fn frames(time: f32) -> f64 {
 
 /// What the graph of a view shows.
 pub(super) struct Shown<'a> {
+    pub frame: f32,
+    duration: Option<f32>,
     pub view: &'a TimeActView,
     pub source: &'a TimeActSource,
     pub entry: &'a TimeActEntry,
@@ -48,6 +50,7 @@ pub(super) struct Imported<'a> {
 
 /// `None` when no animation is selected.
 pub(super) fn shown(project: &Project, view: u32) -> Result<Option<Shown<'_>>> {
+    let number = view;
     let view = project.parts.get::<TimeActViews>()?.get(view)?;
     let banks = project.parts.get::<TimeActBanks>()?;
     let Some((source, entry, animation)) = view.animation().and_then(|animation| banks.find_animation(animation).ok())
@@ -56,7 +59,9 @@ pub(super) fn shown(project: &Project, view: u32) -> Result<Option<Shown<'_>>> {
     };
     let import = animation.import().filter(|import| import.with_events);
     let import = import.map(|import| Imported { id: import.id, origin: origin(source, entry, animation) });
-    Ok(Some(Shown { view, source, entry, animation, import }))
+    let (frame, duration) = crate::viewport::timing(project, number, animation.uid)
+        .map_or((FRAME_DURATION, None), |(frame, duration)| (frame, Some(duration)));
+    Ok(Some(Shown { frame, duration, view, source, entry, animation, import }))
 }
 
 /// The first animation with events of its own. `None` when one is missing or they go round in circles.
@@ -103,12 +108,18 @@ impl Shown<'_> {
     }
 
     pub fn layout(&self) -> (Vec<Lane>, Vec<Placed<'_>>) {
-        layout(self.events(), self.view.tracks())
+        layout(self.events(), self.view.tracks(), self.frame)
     }
 
     /// How many frames the animation has. Without its file it is as long as its events, and has at least one.
     pub fn length(&self) -> f64 {
-        self.events().iter().map(|event| frames(last(&event.data))).fold(1.0, f64::max)
+        self.duration.map_or_else(|| self.event_length(), |duration| self.frames(duration))
+    }
+    pub fn frames(&self, time: f32) -> f64 {
+        frames(time, self.frame)
+    }
+    fn event_length(&self) -> f64 {
+        self.events().iter().map(|event| self.frames(last(&event.data))).fold(1.0, f64::max)
     }
 
     /// The first and the last frame that the graph shows.
@@ -117,8 +128,8 @@ impl Shown<'_> {
         if !settings.time_act_editor.TimeActEditor_Graph_Display_Outside_Playback {
             return (0.0, length.ceil());
         }
-        let first = self.events().iter().map(|event| frames(event.data.start_time)).fold(0.0, f64::min);
-        (first.floor() - PADDING, length.ceil() + PADDING)
+        let first = self.events().iter().map(|event| self.frames(event.data.start_time)).fold(0.0, f64::min);
+        (first.floor() - PADDING, length.max(self.event_length()).ceil() + PADDING)
     }
 }
 
@@ -131,7 +142,7 @@ fn last(event: &tae::Event) -> f32 {
 }
 
 /// By type, and by their start. Each goes into the first row of its type where there is room.
-fn layout<'a>(events: &'a [Event], tracks: &Tracks) -> (Vec<Lane>, Vec<Placed<'a>>) {
+fn layout<'a>(events: &'a [Event], tracks: &Tracks, frame: f32) -> (Vec<Lane>, Vec<Placed<'a>>) {
     let mut types = BTreeMap::<i32, Vec<&Event>>::new();
     for event in events.iter().filter(|event| tracks.is_shown(event.data.event_type)) {
         types.entry(event.data.event_type).or_default().push(event);
@@ -153,7 +164,7 @@ fn layout<'a>(events: &'a [Event], tracks: &Tracks) -> (Vec<Lane>, Vec<Placed<'a
                 ends.len() - 1
             });
             // An event takes up at least a frame, however short it is
-            ends[lane] = end.max(start + FRAME_DURATION);
+            ends[lane] = end.max(start + frame);
             placed.push(Placed { event, row: (first + lane) as u32 });
         }
     }
@@ -169,7 +180,7 @@ mod tests {
     }
 
     fn rows(events: &[Event], tracks: &Tracks) -> Vec<(u32, u32)> {
-        layout(events, tracks).1.iter().map(|placed| (placed.event.uid, placed.row)).collect()
+        layout(events, tracks, FRAME_DURATION).1.iter().map(|placed| (placed.event.uid, placed.row)).collect()
     }
 
     #[test]
@@ -188,6 +199,6 @@ mod tests {
         assert_eq!(rows(&events, &tracks), [(2, 0), (5, 1), (1, 2), (3, 2), (4, 2)]);
         tracks.hide(1);
         assert_eq!(rows(&events, &tracks), [(1, 0), (3, 0), (4, 0)]);
-        assert_eq!(layout(&events, &tracks).0.len(), 1);
+        assert_eq!(layout(&events, &tracks, FRAME_DURATION).0.len(), 1);
     }
 }

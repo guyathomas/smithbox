@@ -1,13 +1,47 @@
-<!-- What the editor shows (`TimeActFiltersTool.cs`). The settings of the viewport and the playback come with those. -->
+<!-- What the editor shows (`TimeActFiltersTool.cs`). -->
 <script lang="ts">
   import { Checkbox, Section, t } from '$lib/kit'
   import { settingsOf } from '$lib/shell'
   import { settingKeys } from '../ui/menus'
+  import { display, filters, playback } from '../viewport/filters'
+  import { useTransport } from '../viewport/transport.svelte'
 
   const settings = settingsOf(settingKeys)
+  const viewport = filters()
+  const transport = useTransport()
+  const picture = $derived(transport.active?.picture)
+  const media = $derived(transport.active?.status?.media)
 </script>
 
 <div class="filters">
+  <p>{t('TAE_FiltersTool_Hint')}</p>
+  {#each [{ section: 'Playback', items: playback }, { section: 'Viewport', items: display }] as group (group.section)}
+    <Section
+      title={t('TAE_FiltersTool_' + group.section + '_Header')}
+      tip={t('TAE_FiltersTool_' + group.section + '_Header_TT')}
+    >
+      {#each group.items as [key, label] (key)}
+        <Checkbox
+          checked={viewport.settings.values[key] ?? false}
+          tip={t(label + '_TT')}
+          onchange={() => viewport.toggle(key)}
+        >
+          {t(label)}
+        </Checkbox>
+        {#if key === 'TimeActEditor_Display_Effects' && viewport.settings.values[key] && picture}
+          {#if !picture.effectsAvailable}
+            <p>{t('TAE_FiltersTool_Effects_No_Fx')}</p>
+          {:else if picture.animation && media}
+            <p>
+              {media.cues
+                ? t('TAE_FiltersTool_Effects_Status', media.cues, media.running, media.particles, media.missing)
+                : t('TAE_FiltersTool_Effects_None')}
+            </p>
+          {/if}
+        {/if}
+      {/each}
+    </Section>
+  {/each}
   <Section title={t('TAE_FiltersTool_Graph_Header')} tip={t('TAE_FiltersTool_Graph_Header_TT')}>
     <Checkbox
       checked={settings.values.TimeActEditor_Graph_Display_Outside_Playback ?? true}
@@ -36,6 +70,10 @@
 </div>
 
 <style>
+  p {
+    margin: 0.2rem 0;
+    color: var(--kit-muted);
+  }
   .filters {
     display: flex;
     flex-direction: column;

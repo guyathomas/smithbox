@@ -1701,9 +1701,16 @@ dependencies = [
 name = "ed-tae"
 version = "3.0.0"
 dependencies = [
+ "ed-map",
  "ed-param",
+ "ed-preview",
+ "ed-projectile",
+ "ed-sound",
  "indexmap",
  "parking_lot",
+ "sb-anim",
+ "sb-assets",
+ "sb-clip",
  "sb-containers",
  "sb-contract",
  "sb-core",
@@ -1713,8 +1720,11 @@ dependencies = [
  "sb-io",
  "sb-params",
  "sb-project",
+ "sb-render",
+ "sb-resources",
  "sb-scripts",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "tracing",
