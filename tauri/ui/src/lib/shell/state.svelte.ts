@@ -187,6 +187,7 @@ class Shell {
   /** Shows an editor. False when the shown project doesn't have it. */
   activate(editor: string): boolean {
     if (editor !== PROJECT && editor !== SETTINGS && !this.available.some(({ id }) => id === editor)) return false
+    if (this.#selecting) this.#selecting.editor = undefined
     this.chosen = editor
     try {
       sessionStorage.setItem(PLACE, editor)
@@ -196,12 +197,29 @@ class Shell {
     return true
   }
 
-  async select(project: ProjectId) {
-    if (project === this.selected) return
-    finishEdits()
-    await callApp('project/select', { project })
-    // The event may be late
-    this.selected = project
+  #selecting: { editor: string | undefined } | undefined
+
+  select(project: ProjectId) {
+    return this.#show(project)
+  }
+
+  async #show(project: ProjectId, editor?: string) {
+    const request = { editor }
+    // A later choice of editor cancels the link's focus. A later choice of project
+    // replaces the whole request, even when returning to the project still on screen.
+    if (project !== this.selected || this.#selecting) {
+      finishEdits()
+      this.#selecting = request
+      try {
+        await callApp('project/select', { project })
+        if (this.#selecting !== request) return
+        // The event may be late
+        this.selected = project
+      } finally {
+        if (this.#selecting === request) this.#selecting = undefined
+      }
+    }
+    if (request.editor && this.activate(request.editor)) this.needDock(request.editor, project)
   }
 
   #round = 0
@@ -270,13 +288,7 @@ class Shell {
   }
 
   #navigate({ project, command }: EventOf<'navigate'>) {
-    const editor = command.split('/')[0]!
-    const go = () => {
-      if (!this.activate(editor)) return
-      this.needDock(editor)
-    }
-    if (project === this.selected) go()
-    else this.select(project).then(go, report)
+    this.#show(project, command.split('/')[0]!).catch(report)
   }
 
   /** Everything there is, and what changes from now on. */

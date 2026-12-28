@@ -482,6 +482,37 @@ test('an older list of projects doesn’t close what was opened meanwhile', asyn
   expect(panel('param/rows@0')).not.toBeNull()
 })
 
+test.each(['settings', 'another project', 'the current project'])(
+  'a delayed cross-project link yields to %s',
+  async (later) => {
+    await start((program) => {
+      program.addProject('One', ['param', 'text'])
+      program.addProject('Two', ['param', 'text'])
+      program.addProject('Three')
+    })
+    await show('param', 'param/rows@0')
+    const [one, two, three] = shell.open
+    let release!: () => void
+    const gate = new Promise<void>((resolve) => (release = resolve))
+    program.mock.use({
+      'project/select': async ({ project }) => {
+        program.selected = project
+        if (project === one!.id) await gate
+        return null
+      },
+    })
+    await navigate('text/select/1', one!.id)
+    await vi.waitFor(() => expect(program.selected).toBe(one!.id))
+    const target = later === 'settings' ? one! : later === 'another project' ? two! : three!
+    const selected = later === 'settings' ? shell.activate('settings') : shell.select(target.id)
+    release()
+    await selected
+    await vi.waitFor(() => expect(shell.selected).toBe(target.id))
+    expect(program.selected).toBe(target.id)
+    expect(shell.editor).toBe(later === 'settings' ? 'settings' : 'param')
+  },
+)
+
 test('two projects are open at once, each with its own panels', async () => {
   await start((program) => {
     program.addProject('One', ['param', 'text'])

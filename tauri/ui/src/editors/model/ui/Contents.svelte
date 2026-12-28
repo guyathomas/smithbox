@@ -103,7 +103,7 @@
   }
   $effect(() => {
     const target = jump
-    if (target && !answer.loading) untrack(() => run(follow(target)))
+    if (target && !answer.loading) run(follow(target))
   })
   $effect(() => {
     if (!shared.wanted[view.view]) return

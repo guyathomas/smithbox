@@ -118,7 +118,7 @@
   }
   $effect(() => {
     const target = jump
-    if (target && !selection.loading) untrack(() => run(follow(target)))
+    if (target && !selection.loading) run(follow(target))
   })
 
   $effect(() => {

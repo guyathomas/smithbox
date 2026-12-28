@@ -1,6 +1,6 @@
 <!-- The characters, assets and behavior files with time acts. A click opens one in this view. -->
 <script lang="ts">
-  import { tick, untrack } from 'svelte'
+  import { tick } from 'svelte'
   import type { ListRow } from '$lib/api'
   import {
     Alias,
@@ -49,7 +49,7 @@
   $effect(() => {
     const request = panel?.focusRequest
     const name = panel?.sourceName
-    if (request && name && !answer.loading) untrack(() => run(focusOwner(request, name)))
+    if (request && name && !answer.loading) run(focusOwner(request, name))
   })
   // A link or a search can show one of another tab
   $effect(() => {

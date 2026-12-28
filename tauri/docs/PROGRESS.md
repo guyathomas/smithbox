@@ -296,6 +296,11 @@ name stays a bone label. See G171.
 The viewport tests now load the C# fixture bytes under the game directory with the MSB in the
 project. The helper preserves the original regulation file without adding a second compression wrapper.
 
+## Editor links while tabs load
+
+A link waits for both the requested view and its selection. A later selection,
+project switch or visit to Settings cancels a pending request. See G172 and G173.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

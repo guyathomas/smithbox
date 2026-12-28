@@ -404,6 +404,67 @@ test('a cross-editor jump opens the owner tabs and reveals the row once, through
   }
 })
 
+test.each(['editor', 'project'])('a jump can arrive ahead of the %s switch', async (late) => {
+  const { mock, sent, id } = await setup(Contents)
+  const { selected, chosen } = shell
+  const editor = vi.spyOn(shell, 'editor', 'get').mockImplementation(() => shell.chosen)
+  const tabs = vi.mocked(openPanel).mockClear()
+  try {
+    shell.selected = late === 'project' ? id + 1 : id
+    shell.chosen = late === 'editor' ? 'param' : 'map'
+    await expect.element(screen.getByText('c1000_9000')).toBeVisible()
+    const jump = { object: 21, request: 42 }
+    const before = sent('map/selection').length
+    mock.use({ 'map/selection': () => ({ objects: [21], hasLights: false, hasOrder: true, jump }) })
+    mock.emit({ kind: 'view-changed', project: id, editor: 'map', view: 0, change: 'Selection' })
+    await vi.waitFor(() => expect(sent('map/selection').length).toBeGreaterThan(before))
+    await userEvent.tab()
+    expect(sent('map/contents/reveal')).toEqual([])
+    expect(tabs).not.toHaveBeenCalled()
+
+    // Navigate makes this editor current. No second selection event follows.
+    shell.selected = id
+    shell.chosen = 'map'
+    await vi.waitFor(() => expect(tabs).toHaveBeenCalledTimes(4))
+    expect(sent('map/contents/reveal')).toEqual([{ ...jump, view: 0, text: '', flat: false, exact: false }])
+  } finally {
+    editor.mockRestore()
+    shell.selected = selected
+    shell.chosen = chosen
+  }
+})
+
+test('the same jump can arrive on Active and Selection while its reveal is pending', async () => {
+  const { mock, sent, id } = await setup(Contents)
+  const old = shell.selected
+  const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('map')
+  const tabs = vi.mocked(openPanel).mockClear()
+  let resolve!: (value: number) => void
+  const promise = new Promise<number>((done) => (resolve = done))
+  try {
+    shell.selected = id
+    await expect.element(screen.getByText('c1000_9000')).toBeVisible()
+    const jump = { object: 21, request: 42 }
+    mock.use({
+      'map/selection': () => ({ objects: [21], hasLights: false, hasOrder: true, jump }),
+      'map/contents/reveal': () => promise,
+    })
+    const changed = (change: 'Active' | 'Selection') =>
+      mock.emit({ kind: 'view-changed', project: id, editor: 'map', view: 0, change })
+    changed('Active')
+    await vi.waitFor(() => expect(sent('map/contents/reveal')).toHaveLength(1))
+    const before = sent('map/selection').length
+    changed('Selection')
+    resolve(jump.object)
+    await vi.waitFor(() => expect(sent('map/selection').length).toBeGreaterThan(before))
+    await vi.waitFor(() => expect(tabs).toHaveBeenCalledTimes(4))
+    expect(sent('map/contents/reveal')).toHaveLength(1)
+  } finally {
+    editor.mockRestore()
+    shell.selected = old
+  }
+})
+
 const interruptions = ['selection', 'project', 'editor', 'tab', 'closure']
 test.each(interruptions)('a later %s supersedes a slow object jump', async (what) => {
   const { mock, sent, id } = await setup(Contents)
