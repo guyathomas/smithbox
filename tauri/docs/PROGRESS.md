@@ -299,6 +299,10 @@ An open MSB now checks the bytes it read or last wrote. A changed or removed pro
 blocks the next save. Eight tests cover edits during loading, approval, retries after a generator
 failure, undo and recovery.
 
+Loose lights and DS2 lighting pairs check the original light data and keep other archive
+members. Eleven tests passed, including a sibling edit, occupied recovery destinations and
+reopening the map.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

@@ -1362,6 +1362,9 @@ fn everything_open_is_unsaved_after_a_fault() {
 
 // ---- Lights ----
 
+#[path = "session/lights_save.rs"]
+mod lights_save;
+
 #[derive(Deserialize)]
 #[serde(rename_all = "PascalCase")]
 struct LightCase {
