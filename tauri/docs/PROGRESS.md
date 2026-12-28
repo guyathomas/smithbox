@@ -297,6 +297,12 @@ A split binder can be saved when both project files are available. If only one i
 restore the other before retrying. If both disappear, the editor uses the project header,
 member IDs and compression. It refuses a stale reconstruction. Check both halves in G196.
 
+## Layout recovery
+
+Move an edited layout binder aside. Check that saving twice retains the project IDs and the
+other members of the last saved binder. A duplicate ID or an ambiguous name should be reported.
+See G196.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

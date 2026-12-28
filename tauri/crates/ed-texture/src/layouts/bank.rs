@@ -23,6 +23,14 @@ pub struct LayoutBank {
 
 impl Part for LayoutBank {}
 
+/// The project copy includes uneditable layouts and unrelated members.
+/// Keep its compressed bytes so a lost file can be restored as a whole.
+#[derive(Debug, Clone, Default)]
+pub(super) struct SavedBinder {
+    pub member_ids: HashMap<String, i32>,
+    pub project_bytes: Option<Arc<[u8]>>,
+}
+
 /// A binder of the game, or the layouts of Smithbox with those of the project over them.
 #[derive(Debug, Clone)]
 pub struct LayoutContainer {
@@ -32,8 +40,7 @@ pub struct LayoutContainer {
     pub layouts: Vec<Layout>,
     /// The keys of the layouts that the file has, or the folder of the project.
     pub(super) saved: HashMap<String, Arc<[u8]>>,
-    /// The file is in the project's folder.
-    pub(super) is_own: bool,
+    pub(super) binder: SavedBinder,
 }
 
 /// The layout of a sheet.

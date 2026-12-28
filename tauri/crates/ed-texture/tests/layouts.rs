@@ -11,10 +11,10 @@ use ed_param::bank::{Bank, ParamBanks};
 use sb_assets::tpf::Texture;
 use sb_assets::Tpf;
 use sb_containers::{BinderFile, Bnd4};
-use sb_contract::{Event, ProjectType};
+use sb_contract::{ErrorCode, Event, ProjectType};
 use sb_io::SoulsFile;
 use sb_params::{Param, ParamDef};
-use sb_project::vfs::english;
+use sb_project::vfs::{english, ProjectFiles};
 use sb_settings::{Assets, Settings};
 use sb_texture::{export, ExportFormat};
 use serde_json::{json, Value as Json};
@@ -315,6 +315,210 @@ fn a_save_writes_only_the_edited_layouts() {
     let saved = on_disk(&world, LAYOUTS);
     assert_eq!(saved.len(), 4);
     assert_eq!(saved[0].2.as_bytes(), before[0].bytes);
+}
+
+fn layout_conflict(world: &World, path: &str) {
+    let before = world.disk(&format!("project{path}"));
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.disk(&format!("project{path}")), before);
+    assert_eq!(world.unsaved(), [path]);
+}
+
+fn ambiguous_binder(world: &World) {
+    layout_conflict(world, LAYOUTS);
+    let folder = world.folder.join("recovered");
+    world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().redirect_writes(&folder).unwrap());
+    layout_conflict(world, LAYOUTS);
+    assert!(!folder.join(LAYOUTS.trim_start_matches('/')).exists());
+}
+
+fn recover_layout(world: &World, path: &str) -> Vec<u8> {
+    let folder = world.folder.join("recovered");
+    world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().redirect_writes(&folder).unwrap());
+    let before = world.disk(&format!("project{path}"));
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    assert_eq!(world.disk(&format!("project{path}")), before);
+    assert!(world.unsaved().is_empty());
+    world.disk(&format!("recovered{path}"))
+}
+
+#[test]
+fn a_missing_layout_binder_keeps_the_last_complete_project_copy_through_two_saves() {
+    use sb_containers::binder::FileFlags;
+    use sb_containers::{compress, DcxType};
+
+    for save_before_loss in [false, true] {
+        let mut source = files();
+        let disk = format!("project{LAYOUTS}");
+        let mut binder = Bnd4::from_bytes(&content(&source[&format!("game{LAYOUTS}")]).1).unwrap();
+        binder.files[0].id = 100;
+        binder.files[0].flags |= FileFlags::FLAG2;
+        // The game has Other.txt. Only the project has this opaque member.
+        binder.files.pop();
+        binder.files.push(BinderFile::new(FileFlags::FLAG1, 200, Some("project.bin".into()), vec![0xff, 1]));
+        let packed = |binder: &Bnd4| compress(&binder.to_bytes().unwrap(), DcxType::DcxDflt11000_44_9).unwrap();
+        source.insert(disk.clone(), packed(&binder));
+        let world = World::new(ProjectType::ER, &source);
+        world.open(TPF);
+        if save_before_loss {
+            change(&world, &[0], json!({ "kind": "Name", "name": "Before.png" }));
+            binder.files.last_mut().unwrap().bytes = vec![0xff, 9];
+            world.put(&disk, &packed(&binder));
+            assert!(world.save().failed.is_empty());
+        }
+        std::fs::rename(world.folder.join(&disk), world.folder.join(format!("{disk}.old"))).unwrap();
+        for name in ["First.png", "Second.png"] {
+            change(&world, &[0], json!({ "kind": "Name", "name": name }));
+            let report = world.save();
+            assert!(report.failed.is_empty(), "{report:?}");
+            let (compression, bytes) = content(&world.disk(&disk));
+            assert_eq!(compression, DcxType::DcxDflt11000_44_9);
+            let saved = Bnd4::from_bytes(&bytes).unwrap();
+            assert_eq!(saved.files[0].id, 100);
+            assert_eq!(saved.files[0].flags, binder.files[0].flags);
+            assert!(String::from_utf8_lossy(&saved.files[0].bytes).contains(name));
+            assert_eq!(saved.files[1..], binder.files[1..]);
+        }
+    }
+}
+
+#[test]
+fn undo_cannot_drop_an_externally_edited_layout_after_its_first_save() {
+    let world = world();
+    show(&world, 2);
+    world.get("texture/layout/create", view());
+    assert!(world.save().failed.is_empty());
+    world.undo();
+    let path = format!("project{LAYOUTS}");
+    let original = world.disk(&path);
+    let mut binder = Bnd4::from_bytes(&content(&original).1).unwrap();
+    binder.files.last_mut().unwrap().bytes = layout("New", "", &HIGH_CELLS).into_bytes();
+    world.put(&path, &binder.to_bytes().unwrap());
+    layout_conflict(&world, LAYOUTS);
+    world.put(&path, &original);
+    assert!(world.save().failed.is_empty());
+    assert_eq!(on_disk(&world, LAYOUTS).len(), 4);
+}
+
+#[test]
+fn a_layout_binder_without_ids_can_be_saved_again_after_undo() {
+    let mut source = files();
+    let path = format!("game{LAYOUTS}");
+    let mut binder = Bnd4::from_bytes(&content(&source[&path]).1).unwrap();
+    binder.format.remove(sb_containers::binder::Format::IDS);
+    source.insert(path, binder.to_bytes().unwrap());
+    let world = World::new(ProjectType::ER, &source);
+    world.open(TPF);
+    change(&world, &[0], json!({ "kind": "Name", "name": "Local.png" }));
+    show(&world, 2);
+    world.get("texture/layout/create", view());
+    assert!(world.save().failed.is_empty());
+    assert_eq!(on_disk(&world, LAYOUTS).len(), 5);
+    world.undo();
+    world.undo();
+    assert!(world.save().failed.is_empty());
+    let saved = on_disk(&world, LAYOUTS);
+    assert_eq!(saved.len(), 4);
+    assert_eq!(saved[0].2.as_bytes(), binder.files[0].bytes);
+}
+
+#[test]
+fn a_new_layout_cannot_overflow_the_largest_binder_id() {
+    let world = world();
+    show(&world, 2);
+    world.get("texture/layout/create", view());
+    let mut binder = Bnd4::from_bytes(&content(&world.disk(&format!("game{LAYOUTS}"))).1).unwrap();
+    binder.files.last_mut().unwrap().id = i32::MAX;
+    let path = format!("project{LAYOUTS}");
+    let before = binder.to_bytes().unwrap();
+    world.put(&path, &before);
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Invalid);
+    assert_eq!(world.disk(&path), before);
+    assert_eq!(world.unsaved(), [LAYOUTS]);
+}
+
+#[test]
+fn recovery_cannot_reclaim_a_deleted_layout_recreated_with_its_old_id_and_name() {
+    let world = world();
+    show(&world, 2);
+    world.get("texture/layout/create", view());
+    assert!(world.save().failed.is_empty());
+    let path = format!("project{LAYOUTS}");
+    let mut binder = Bnd4::from_bytes(&content(&world.disk(&path)).1).unwrap();
+    world.undo();
+    assert!(world.save().failed.is_empty());
+    assert_eq!(on_disk(&world, LAYOUTS).len(), 4);
+    let other = binder.files.last_mut().unwrap();
+    other.name = other.name.take().map(|name| name.to_lowercase());
+    other.bytes = layout("New", "", &HIGH_CELLS).into_bytes();
+    world.put(&path, &binder.to_bytes().unwrap());
+    world.redo();
+    ambiguous_binder(&world);
+}
+
+#[test]
+fn recovery_refuses_a_renumbered_layout_even_when_the_name_and_bytes_still_match() {
+    let world = world();
+    change(&world, &[0], json!({ "kind": "Name", "name": "Local.png" }));
+    let mut binder = Bnd4::from_bytes(&content(&world.disk(&format!("game{LAYOUTS}"))).1).unwrap();
+    binder.files[0].id = 255;
+    world.put(&format!("project{LAYOUTS}"), &binder.to_bytes().unwrap());
+    ambiguous_binder(&world);
+}
+
+#[test]
+fn recovery_refuses_a_newly_occupied_or_duplicated_layout_name() {
+    for creating in [true, false] {
+        let world = world();
+        if creating {
+            show(&world, 2);
+            world.get("texture/layout/create", view());
+        } else {
+            change(&world, &[0], json!({ "kind": "Name", "name": "Local.png" }));
+        }
+        let mut binder = Bnd4::from_bytes(&content(&world.disk(&format!("game{LAYOUTS}"))).1).unwrap();
+        let mut other = binder.files[0].clone();
+        other.id = 31;
+        if creating {
+            other.name = Some(r"N:\GR\New.layout".to_owned());
+        }
+        other.bytes = layout("New", "", &HIGH_CELLS).into_bytes();
+        binder.files.push(other);
+        world.put(&format!("project{LAYOUTS}"), &binder.to_bytes().unwrap());
+        ambiguous_binder(&world);
+    }
+}
+
+#[test]
+fn recovery_of_a_changed_layout_keeps_other_current_binder_entries() {
+    let world = world();
+    change(&world, &[0], json!({ "kind": "Name", "name": "Local.png" }));
+    let mut binder = Bnd4::from_bytes(&content(&world.disk(&format!("game{LAYOUTS}"))).1).unwrap();
+    binder.files[0].bytes = layout("SB_Icon_00", "", &HIGH_CELLS).into_bytes();
+    binder.files[3].bytes = b"Keep me".to_vec();
+    world.put(&format!("project{LAYOUTS}"), &binder.to_bytes().unwrap());
+    layout_conflict(&world, LAYOUTS);
+    let copy = Bnd4::from_bytes(&content(&recover_layout(&world, LAYOUTS)).1).unwrap();
+    assert!(std::str::from_utf8(&copy.files[0].bytes).unwrap().contains("Local.png"));
+    assert_eq!(copy.files[3].bytes, b"Keep me");
+}
+
+#[test]
+fn recovery_of_a_loose_layout_preserves_a_new_project_override() {
+    let icons = sheets(&[("MENU_Icon_00001", 1024, 1024, [1; 4])]);
+    let files = [("game/menu/common.tpf.dcx".to_owned(), icons)];
+    let world = World::new(ProjectType::BB, &files.into_iter().collect());
+    world.open("/menu/common.tpf.dcx");
+    let path = "/.smithbox/Assets/PARAM/BB/Icon Layouts/MENU_Icon_00001.layout";
+    change(&world, &[0], json!({ "kind": "Name", "name": "Local.png" }));
+    world.put(&format!("project{path}"), layout("MENU_Icon_00001", "", &HIGH_CELLS).as_bytes());
+    layout_conflict(&world, path);
+    assert!(String::from_utf8(recover_layout(&world, path)).unwrap().contains("Local.png"));
 }
 
 #[test]
