@@ -186,6 +186,12 @@ The Param Editor offers built-in names when a new project first needs them. Row 
 text or other rows. ID and name edits share an undo step. A finder result opens its target field after the
 new selection has loaded. The checks for a new project and reopening it are in W54.
 
+## Param field details
+
+The field menu shows the description, data type, range and internal name. The help setting switches
+between a tooltip and a help button. Vanilla Highlight also applies to changed values in a single row.
+The metadata reader preserves the ordering of inline options.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

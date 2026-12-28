@@ -12,6 +12,8 @@ param: string,
  */
 path: string | null, };
 
+export type DescribeParamField = { row: number, path: string, };
+
 export type FieldsOf = { view: number, };
 
 /**
@@ -52,6 +54,14 @@ pins: Array<string>,
  */
 resettable: number, compareField: string | null, version: number, docs: Array<DocId>, };
 
+export type ParamFieldAttributes = { 
+/**
+ * The storage type, as displayed by ImGui_DisplayPropertyInfo.
+ */
+kind: string, length: number | null, bits: number | null, range: [string, string] | null, };
+
+export type ParamFieldInformation = { name: string, description: string | null, attributes: ParamFieldAttributes | null, };
+
 /**
  * A field is given by its name.
  */
@@ -84,6 +94,7 @@ export const kinds = {
   'param/fields/pin': 'edit',
   'param/fields/reset': 'edit',
   'param/fields/compare': 'edit',
+  'param/fields/information': 'query',
 } as const
 
 declare module '$lib/api' {
@@ -93,5 +104,6 @@ declare module '$lib/api' {
     'param/fields/pin': { args: PinFields; result: null }
     'param/fields/reset': { args: ResetFields; result: Changes | null }
     'param/fields/compare': { args: CompareField; result: null }
+    'param/fields/information': { args: DescribeParamField; result: ParamFieldInformation }
   }
 }

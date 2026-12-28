@@ -5,7 +5,9 @@ import type { Settings } from '../../../bindings/sb-settings/settings'
 
 /** The settings that change what the panel shows. */
 export const settingKeys = [
+  'ParamEditor_Enable_Compact_Mode',
   'ParamEditor_FieldNameMode',
+  'ParamEditor_Field_List_Tooltip_Mode',
   'ParamEditor_Field_List_Display_Offsets',
   'ParamEditor_Field_List_Display_Padding',
   'ParamEditor_Field_List_Display_Modified_Field_Bg',
@@ -17,7 +19,7 @@ export const settingKeys = [
 ] as const satisfies readonly (keyof Settings)[]
 
 export type PanelSettings = Partial<Pick<Settings, (typeof settingKeys)[number]>>
-type Switch = Exclude<(typeof settingKeys)[number], 'ParamEditor_FieldNameMode'>
+type Switch = Exclude<(typeof settingKeys)[number], 'ParamEditor_FieldNameMode' | 'ParamEditor_Field_List_Tooltip_Mode'>
 
 /** `ParamFieldNameMode` */
 const nameModes = [

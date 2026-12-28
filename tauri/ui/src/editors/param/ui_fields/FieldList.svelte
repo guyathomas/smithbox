@@ -1,7 +1,9 @@
 <!-- The fields of the row that is active in this view, or of the stay param it shows. -->
 <script lang="ts">
-  import { callApp, resource, useProject, type Event, type HistoryId } from '$lib/api'
-  import { EmptyState, ErrorPanel, Icon, IconButton, Menu, SearchField, t } from '$lib/kit'
+  import { callApp, platform, resource, useProject, type Event, type HistoryId, type PropertyRow } from '$lib/api'
+  import { EmptyState, ErrorPanel, Icon, IconButton, look, Menu, SearchField, t, type MenuItem } from '$lib/kit'
+  import type { FieldsPanel } from '../../../bindings/ed-param/ui_fields'
+  import FieldInformation from './FieldInformation.svelte'
   import { PropertyGrid } from '$lib/props'
   import { defineShortcuts, keyText, navigate, report, useView } from '$lib/shell'
   import { setNameTarget } from '../data_transfer/state.svelte'
@@ -94,10 +96,36 @@
     nameTarget: (path) => setNameTarget(api.id, path),
   })
 
+  let clicked = $state.raw<{ row: number; path: string; onName: boolean }>()
+  function menu(row: PropertyRow, onName: boolean, panel: FieldsPanel, param: string): MenuItem[] {
+    const items = fieldMenu(row, panel, actions(param))
+    const id = panel.target?.objects[0]
+    if (panel.isStay || row.widget.kind === 'Group' || id === undefined) return items
+    clicked = { row: id, path: row.path, onName }
+    const details: MenuItem = row.path === 'ID' || row.path === 'Name' ? { heading: row.name } : { fields: information }
+    return [
+      {
+        label: t('PARAM_FieldWindow_Context_Info_Header'),
+        items: [
+          details,
+          {
+            label: t('PARAM_FieldWindow_Context_Action_Copy_Field_Name'),
+            onselect: () => void platform.writeClipboard(row.name).catch(report),
+          },
+        ],
+      },
+      ...items,
+    ]
+  }
+
   defineShortcuts([
     { id: 'ParamEditor_Focus_Searchbar', context: 'param/fields', run: () => (field ? field.focus() : false) },
   ])
 </script>
+
+{#snippet information()}
+  {#if clicked}<FieldInformation {api} {...clicked} />{/if}
+{/snippet}
 
 {#if answer.error && !panel}
   <ErrorPanel error={answer.error} onretry={answer.refresh} />
@@ -108,7 +136,7 @@
   {const error = $derived(
     panel.searchError === null ? undefined : `${t('PARAM_SE_Error_Search_Header')} ${panel.searchError}`,
   )}
-  <div class="fields">
+  <div class={['fields', { compact: settings.ParamEditor_Enable_Compact_Mode }]}>
     <div class="top">
       <Menu
         icon="Cogs"
@@ -155,12 +183,14 @@
         {target}
         {history}
         label={t('PARAM_FieldWindow_Title')}
+        helpOnIcon={settings.ParamEditor_Field_List_Tooltip_Mode === 0}
+        highlightChanges={look.Interface_Vanilla_Highlight}
         background={settings.ParamEditor_Field_List_Display_Modified_Field_Bg}
         outdated={mine}
         frozen={!panel.isStay && settings.ParamEditor_Field_List_Pinned_Stay_Visible
           ? (row) => row.widget.kind !== 'Group'
           : undefined}
-        menu={(row) => fieldMenu(row, panel, actions(param))}
+        menu={(row, onName) => menu(row, onName, panel, param)}
         onnavigate={(command) => void navigate(command, api.id).catch(report)}
         bind:open={() => closed[param] ?? [], (paths) => (closed[param] = paths)}
       />
@@ -174,6 +204,11 @@
 {/if}
 
 <style>
+  .fields.compact {
+    --kit-control: 1.3rem;
+    --kit-gap: 0.15rem;
+  }
+
   .fields {
     display: flex;
     flex-direction: column;

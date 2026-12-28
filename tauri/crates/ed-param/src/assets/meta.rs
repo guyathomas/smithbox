@@ -2,6 +2,7 @@
 
 use std::collections::HashMap;
 
+use indexmap::IndexMap;
 use roxmltree::{Document, Node, ParsingOptions};
 use sb_io::{Error, Result};
 use sb_params::{parse_integer, xml_text, ParamDef};
@@ -42,6 +43,10 @@ pub const MAP_FMGS: [&str; 25] = [
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ParamMeta {
+    /// The inline `Enums/Enum` tables in definition order. The DokuWiki
+    /// exporter uses their original labels independently of project enums.
+    #[serde(skip)]
+    pub inline_enums: IndexMap<String, IndexMap<String, String>>,
     pub wiki: String,
     /// The localization key of a note above the fields, such as "the game doesn't read this param". Empty for none.
     pub notice: String,
@@ -231,6 +236,13 @@ impl ParamMeta {
         let mut meta = Self::blank(def);
         if let Some(node) = children(root, "Self").next() {
             meta.read_self(node)?;
+        }
+        for node in grandchildren(root, "Enums", "Enum") {
+            let name = attribute(node, "Name").unwrap_or_default();
+            let options = children(node, "Option")
+                .filter_map(|item| Some((attribute(item, "Value")?, attribute(item, "Name")?)))
+                .collect();
+            meta.inline_enums.insert(name, options);
         }
         meta.color_editors = grandchildren(root, "ColorEdit", "ColorEditor")
             .map(|node| ColorEditor {
@@ -470,6 +482,18 @@ fn attribute(node: Node, name: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn inline_enums_keep_first_position_and_last_label_per_value() {
+        let xml = br#"<PARAMMETA XmlVersion="0"><Enums><Enum Name="Action">
+            <Option Value="7" Name="A"/><Option Value="2" Name="B"/>
+            <Option Name="Missing"/><Option Value="7" Name="C &amp; D"/>
+        </Enum></Enums></PARAMMETA>"#;
+        let (meta, _) = ParamMeta::from_xml(xml, &ParamDef::default()).unwrap();
+        let options = &meta.inline_enums["Action"];
+        assert_eq!(options.keys().collect::<Vec<_>>(), ["7", "2"]);
+        assert_eq!(options["7"], "C & D");
+    }
 
     #[test]
     fn names_of_elements() {

@@ -259,6 +259,34 @@ fn the_project_of_the_browser_tests() {
 }
 
 #[test]
+fn the_field_menu_uses_the_clicked_row_and_its_storage_type() {
+    let world = World::new();
+    world.show("EquipParamWeapon", &[0]);
+    let row = world.panel()["target"]["objects"][0].clone();
+    let info = |path: &str| world.call("param/fields/information", json!({ "row": row, "path": path }));
+    world.settings(|settings| {
+        settings.ParamEditor_Field_Context_Display_Field_Description = false;
+        settings.ParamEditor_Field_Context_Display_Field_Attributes = false;
+    });
+    let name = info("attackBasePhysics").unwrap();
+    assert!(name["name"].as_str().unwrap().starts_with("attackBasePhysics  /  "));
+    assert!(name["attributes"].is_null() && name["description"].is_null());
+    world.settings(|settings| {
+        settings.ParamEditor_Field_Context_Display_Field_Description = true;
+        settings.ParamEditor_Field_Context_Display_Field_Attributes = true;
+    });
+    world.show("ItemLotParam", &[0]);
+    let value = info("attackBasePhysics").unwrap();
+    assert!(value["description"].is_string());
+    assert_eq!(value["attributes"]["kind"], "UInt16");
+    assert_eq!(value["attributes"]["range"], json!(["0", "65535"]));
+    let bit = info("rightHandEquipable").unwrap();
+    assert_eq!(bit["attributes"]["bits"], 1);
+    assert_eq!(bit["attributes"]["range"], json!(["0", "1"]));
+    assert!(info("doesNotExist").is_err());
+}
+
+#[test]
 fn a_row_beside_the_games() {
     let world = World::new();
     assert_eq!(world.panel()["target"], Json::Null);
