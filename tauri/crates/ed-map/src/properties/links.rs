@@ -73,8 +73,12 @@ impl<'a> Links<'a> {
             let label = self.words.get("MAP_Props_Atlas");
             let mut text = label.to_owned();
             if atlases.len() > 1 {
+                if let Some(file) = self.map.entity(*id).ok().and_then(|entry| entry.parent()) {
+                    text.push_str(" · ");
+                    text.push_str(&self.map.name_of(file));
+                }
                 if let Ok(name) = self.map.value(*id, "MaterialName") {
-                    if let Some(material) = name.as_str() {
+                    if let Some(material) = name.as_str().filter(|name| !name.is_empty()) {
                         text.push_str(" · ");
                         text.push_str(material);
                     }

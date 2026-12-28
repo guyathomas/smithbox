@@ -330,6 +330,12 @@ Mass delete rechecks each selected entry, including an entry with a unique name.
 makes the result stale. Closed maps keep the destination review from before reading through the final write.
 G146 covers both live and saved maps.
 
+## Light atlas entries
+
+In DS3 and Bloodborne, Map Properties can add a [light atlas entry](packages/map-lighting.md) from a matching texture
+and reveal it in Map Contents. It checks the selected model, region and texture again before applying. The four picker
+tests passed in Chromium. See G144 for checks with two bakes.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

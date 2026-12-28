@@ -24,9 +24,9 @@ use ts_rs::TS;
 
 use crate::actions::{edit_property, object_fields};
 use crate::check_search::revert;
-use crate::entities::{references_to, EntityInfo, Places, Use};
+use crate::entities::{references_to, EntityInfo, Places, Role, Use};
 use crate::page::Search;
-use crate::session::{emit, EntityData, MapSession, MapViews, OpenMap};
+use crate::session::{emit, EntityData, FileKind, MapSession, MapViews, OpenMap};
 
 pub const ENTITY: &str = "map/entity";
 
@@ -73,6 +73,7 @@ struct MapProperties {
     map_alias: String,
     first: Option<EntityInfo>,
     entry: bool,
+    can_add_atlas: bool,
     rename: Option<RenamePreview>,
     community: String,
     shape: Option<String>,
@@ -147,7 +148,7 @@ fn rename_preview(project: &Project, session: &MapSession, objects: &[u32]) -> R
 }
 
 /// A companion may link back to the MSB. DS2 generator fields may be edited from either source param.
-fn add_docs(project: &Project, map: &OpenMap, id: u32, docs: &mut Vec<DocId>) -> Result<()> {
+fn add_docs(project: &Project, map: &OpenMap, id: u32, single: bool, docs: &mut Vec<DocId>) -> Result<()> {
     let mut add = |doc| {
         if !docs.contains(&doc) {
             docs.push(doc);
@@ -155,7 +156,14 @@ fn add_docs(project: &Project, map: &OpenMap, id: u32, docs: &mut Vec<DocId>) ->
     };
     add(map.doc_of(id)?);
     add(map.id());
-    if let EntityData::Rows { .. } = map.entity(id)?.data() {
+    let entity = map.entity(id)?;
+    // The links below a part's model and the light atlas picker also read its map's BTABs.
+    if single && matches!(entity.role(), Some(Role::Asset | Role::MapPiece)) {
+        for file in map.files().iter().filter(|file| file.kind == FileKind::BTAB) {
+            add(file.doc);
+        }
+    }
+    if let EntityData::Rows { .. } = entity.data() {
         let banks = project.parts.get::<ParamBanks>()?;
         for doc in crate::actions::rows::rows_of(map.entity(id)?.data()).filter_map(|row| banks.doc_of(row)) {
             add(doc);
@@ -179,6 +187,7 @@ fn info(project: &Project, args: PropertyView) -> Result<MapProperties> {
         map_alias: String::new(),
         first: None,
         entry: false,
+        can_add_atlas: false,
         rename: None,
         community: String::new(),
         shape: None,
@@ -194,7 +203,7 @@ fn info(project: &Project, args: PropertyView) -> Result<MapProperties> {
         if !is_row && map.fields(object).is_none() {
             continue;
         }
-        add_docs(project, map, object, &mut info.docs)?;
+        add_docs(project, map, object, view.objects().len() == 1, &mut info.docs)?;
         let ty = map.fields(object).map(|o| o.object_type());
         named &= !is_row
             && ty.as_ref().and_then(|ty| ty.field("Name")).is_some_and(|field| field.access == Access::ReadWrite);
@@ -204,6 +213,7 @@ fn info(project: &Project, args: PropertyView) -> Result<MapProperties> {
             info.map_alias = sb_maps::read::map_alias(project.parts.get::<ProjectModel>()?, map.name()).to_owned();
             let first = EntityInfo::new(project, map, object)?;
             info.entry = entity.entry().is_some();
+            info.can_add_atlas = view.objects().len() == 1 && crate::actions::can_add_atlas_entry(map, object);
             if let Some(shape) = entity.entry().and_then(|entry| entry.shape()) {
                 info.shape = Some(shape.name().to_owned());
                 info.shapes = shapes(project)?.map(|shape| shape.name().to_owned()).collect();
@@ -253,7 +263,7 @@ impl PropertyProvider for Properties {
         let session = project.parts.get::<MapSession>()?;
         let mut docs = Vec::new();
         for &id in &target.objects {
-            add_docs(project, session.map_of(id)?, id, &mut docs)?;
+            add_docs(project, session.map_of(id)?, id, target.objects.len() == 1, &mut docs)?;
         }
         Ok(docs)
     }

@@ -1,6 +1,7 @@
 import { expect, test, vi } from 'vitest'
 import { page as screen, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import type { AtlasRegion } from '../../bindings/ed-map/actions'
 import type { MapProperties } from '../../bindings/ed-map/properties'
 import { projectApi } from '$lib/api'
 import { sharedOf } from './ui/shared.svelte'
@@ -12,6 +13,9 @@ import './ui/panels'
 import Properties from './ui/Properties.svelte'
 
 setTexts({
+  MAP_LightAtlas_Add_Entry_Region_Of: '{0} (offset {1}, scale {2})',
+  MAP_LightAtlas_Add_Entry_Existing: 'Another entry in {0}',
+  MAP_LightAtlas_Add_Entry_None: '{0} has no atlas in {1} for bake {2}',
   KIT_Toggle_Section: 'Show or hide {0}',
   MAP_ConnectCollision_Load_Target: 'Load {0}',
   MAP_List_Options: '{0}: options',
@@ -68,6 +72,7 @@ const summary: MapProperties = {
     parent: 90,
   },
   entry: true,
+  canAddAtlas: false,
   rename: { hasModels: true, references: 0, referrers: 0, named: [] },
   community: '',
   shape: null,
@@ -290,6 +295,154 @@ test('name from model and a shape choice apply to the selected object', async ()
   await screen.getByRole('combobox', { name: /^MAP_Props_Shape/ }).click()
   await screen.getByRole('option', { name: 'Sphere' }).click()
   await vi.waitFor(() => expect(sent('map/properties/shape')).toEqual([{ object: 20, shape: 'Sphere' }]))
+})
+
+const atlasPart: MapProperties = {
+  ...summary,
+  canAddAtlas: true,
+  first: { ...summary.first!, typeName: 'MapPiece', role: 'MapPiece', name: 'm1_9000' },
+}
+const atlasFiles = [
+  { node: 83, name: A + '_0002', bake: '0002', hasEntry: false },
+  { node: 84, name: A + '_0000', bake: '0000', hasEntry: true },
+]
+const atlasRegions: AtlasRegion[] = [
+  { entry: 71, partName: 'm1_0100', offset: [0, 0], scale: [1, 1] },
+  { entry: 72, partName: 'm1_0101', offset: [0.11111, 0.5], scale: [0.25, 1] },
+]
+const lightAtlas = (field: string) =>
+  screen.getByRole('combobox', { name: new RegExp('^MAP_LightAtlas_Add_Entry_' + field) })
+
+test('a part uses bake 0000, the lowest available atlas and the last matching region', async () => {
+  const { id, sent } = await setup({
+    'map/properties/info': () => atlasPart,
+    'map/light-atlas/files': () => atlasFiles,
+    'map/light-atlas/textures': () => ({ model: 'm1', ids: [3, 6] }),
+    'map/light-atlas/regions': () => atlasRegions,
+    'map/light-atlas/apply': () => ({ ...changes, reveal: { editor: 'map', view: 0, objects: [88] } }),
+  })
+  await button('MAP_LightAtlas_Add_Entry').click()
+  await expect.element(screen.getByRole('combobox', { name: /Entry_Atlas: 003$/ })).toBeVisible()
+  await expect
+    .element(screen.getByRole('combobox', { name: /Entry_Region: m1_0101 \(offset 0\.111, 0\.5, scale 0\.25, 1\)$/ }))
+    .toBeVisible()
+  await expect.element(screen.getByText('Another entry in ' + A + '_0000')).toBeVisible()
+  await button('MAP_LightAtlas_Add_Entry_Apply').click()
+  await vi.waitFor(() =>
+    expect(sent('map/light-atlas/apply')).toEqual([
+      { part: 20, model: 'm1', file: atlasFiles[1], atlasId: 3, region: atlasRegions[1] },
+    ]),
+  )
+  await vi.waitFor(() => expect(sharedOf(id).wanted[0]).toEqual({ object: 88 }))
+  expect(sent('map/select')).toEqual([])
+})
+
+test('changing the atlas or bake clears the old region and never adds a missing texture', async () => {
+  const { sent } = await setup({
+    'map/properties/info': () => atlasPart,
+    'map/light-atlas/files': () => atlasFiles,
+    'map/light-atlas/textures': ({ file }) => ({ model: 'm1', ids: file === 84 ? [3, 6] : [] }),
+    'map/light-atlas/regions': ({ atlasId }) => (atlasId === 3 ? atlasRegions : []),
+    'map/light-atlas/apply': () => changes,
+  })
+  await button('MAP_LightAtlas_Add_Entry').click()
+  await expect.element(screen.getByRole('combobox', { name: /Entry_Region: m1_0101/ })).toBeVisible()
+  await lightAtlas('File').click()
+  await screen.getByRole('option', { name: A + '_0002' }).click()
+  await expect.element(screen.getByText('m1 has no atlas in ' + A + ' for bake 0002')).toBeVisible()
+  await expect.element(button('MAP_LightAtlas_Add_Entry_Apply')).not.toBeInTheDocument()
+  await lightAtlas('File').click()
+  await screen.getByRole('option', { name: A + '_0000' }).click()
+  await lightAtlas('Atlas').click()
+  await screen.getByRole('option', { name: '006' }).click()
+  await expect
+    .element(screen.getByRole('combobox', { name: /Entry_Region: MAP_LightAtlas_Add_Entry_Whole$/ }))
+    .toBeVisible()
+  await button('MAP_LightAtlas_Add_Entry_Apply').click()
+  await vi.waitFor(() =>
+    expect(sent('map/light-atlas/apply')).toEqual([
+      { part: 20, model: 'm1', file: atlasFiles[1], atlasId: 6, region: null },
+    ]),
+  )
+})
+
+test('the picker keeps a chosen bake, atlas and region through edits and uses the latest UVs', async () => {
+  let offset = 0
+  const { id, mock, sent } = await setup({
+    'map/properties/info': () => ({ ...atlasPart, docs: [7, 14] }),
+    'map/light-atlas/files': () => atlasFiles,
+    'map/light-atlas/textures': () => ({ model: 'm1', ids: [3, 6] }),
+    'map/light-atlas/regions': () => [{ ...atlasRegions[0]!, offset: [offset, 0] }, atlasRegions[1]!],
+    'map/light-atlas/apply': () => changes,
+  })
+  await button('MAP_LightAtlas_Add_Entry').click()
+  await lightAtlas('File').click()
+  await screen.getByRole('option', { name: A + '_0002' }).click()
+  await lightAtlas('Atlas').click()
+  await screen.getByRole('option', { name: '006' }).click()
+  await lightAtlas('Region').click()
+  await screen.getByRole('option', { name: /m1_0100/ }).click()
+  const changed = (doc: number) =>
+    mock.emit({
+      kind: 'doc-changed',
+      project: id,
+      cause: { kind: 'Replace' },
+      version: 2,
+      docs: [doc],
+      ids: 'All',
+    })
+  const before = sent('map/light-atlas/files').length
+  changed(33)
+  await new Promise((resolve) => requestAnimationFrame(resolve))
+  expect(sent('map/light-atlas/files')).toHaveLength(before)
+  offset = 0.75
+  changed(14)
+  await expect.element(screen.getByRole('combobox', { name: /Entry_Region: m1_0100 \(offset 0\.75, 0/ })).toBeVisible()
+  await button('MAP_LightAtlas_Add_Entry_Apply').click()
+  await vi.waitFor(() =>
+    expect(sent('map/light-atlas/apply')).toEqual([
+      { part: 20, model: 'm1', file: atlasFiles[0], atlasId: 6, region: { ...atlasRegions[0], offset: [0.75, 0] } },
+    ]),
+  )
+})
+
+test('a stale whole-texture choice refreshes the picker and waits for a new Apply', async () => {
+  let model = 'm1'
+  const { id, sent } = await setup({
+    'map/properties/info': () => atlasPart,
+    'map/light-atlas/files': () => atlasFiles,
+    'map/light-atlas/textures': () => ({ model, ids: model === 'm1' ? [3, 6] : [9] }),
+    'map/light-atlas/regions': () => atlasRegions,
+    'map/light-atlas/apply': () => {
+      if (model === 'm1') {
+        model = 'm2'
+        throw new Error('The model changed')
+      }
+      return changes
+    },
+  })
+  await button('MAP_LightAtlas_Add_Entry').click()
+  await lightAtlas('Atlas').click()
+  await screen.getByRole('option', { name: '006' }).click()
+  await lightAtlas('Region').click()
+  await screen.getByRole('option', { name: /Entry_Whole/ }).click()
+  await button('MAP_LightAtlas_Add_Entry_Apply').click()
+  await expect.element(screen.getByRole('alert').getByText('The model changed')).toBeVisible()
+  await expect.element(screen.getByRole('combobox', { name: /Entry_Atlas: 009$/ })).toBeVisible()
+  expect(sharedOf(id).wanted[0]).toBeUndefined()
+  expect(sent('map/light-atlas/apply')).toEqual([
+    { part: 20, model: 'm1', file: atlasFiles[1], atlasId: 6, region: null },
+  ])
+  await button('MAP_LightAtlas_Add_Entry_Apply').click()
+  await vi.waitFor(() =>
+    expect(sent('map/light-atlas/apply')[1]).toEqual({
+      part: 20,
+      model: 'm2',
+      file: atlasFiles[1],
+      atlasId: 9,
+      region: atlasRegions[1],
+    }),
+  )
 })
 
 test.each(['Position', 'Rotation', 'Scale'])('keeps a %s in settings to apply to other objects', async (path) => {
