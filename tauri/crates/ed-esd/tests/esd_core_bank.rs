@@ -733,6 +733,29 @@ fn hook(world: &World, run: impl Fn(&str) -> Result<()> + Send + Sync + 'static)
 }
 
 #[test]
+fn delete_and_revert_leave_replaced_project_files_in_place() {
+    for (map, already_open) in [("m31_00_00_00.talkesdbnd", true), ("m99_00_00_00.talkesdbnd", false)] {
+        let world = World::named("containers");
+        let doc = world.container(map);
+        if already_open {
+            open(&world.cx(), doc).unwrap();
+        }
+        let path = world.folder.join(format!("project/script/talk/{map}.dcx"));
+        let before = fs::read(&path).unwrap();
+        delete_container(&world.cx(), 0, doc).unwrap();
+        fs::write(&path, b"replacement").unwrap();
+        let report = world.save();
+        assert_eq!(report.failed.len(), 1);
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(fs::read(&path).unwrap(), b"replacement");
+        assert!(!world.unsaved().is_empty());
+        fs::write(&path, before).unwrap();
+        assert!(world.save().failed.is_empty());
+        assert!(!path.exists() && world.unsaved().is_empty());
+    }
+}
+
+#[test]
 fn a_late_binder_replacement_is_not_overwritten_and_the_edit_can_be_saved_again() {
     let world = World::named("binders");
     let file = world.open(M30, "t300010");

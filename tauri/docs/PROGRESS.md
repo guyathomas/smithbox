@@ -394,6 +394,12 @@ The ESD Editor reads the encoded binder before recording its new script set.
 This accounts for binders that omit numeric IDs. For W49, add and undo a script
 in a binder without IDs, saving after each step.
 
+## Script deletions and reverts
+
+Deleting or reverting a project script checks the whole file before moving it to
+backup. Unopened binders can still be removed without parsing. For W49, replace a
+project file after marking it for removal and check that the new copy survives.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

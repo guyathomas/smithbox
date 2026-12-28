@@ -12,7 +12,7 @@ use sb_project::vfs::VfsPath;
 use sb_scripts::Esd;
 
 use super::action::history;
-use super::containers::{is_same_name, no_container, no_file, Template};
+use super::containers::{is_same_name, no_container, no_file, DiskImage, Template};
 use super::loading::Reading;
 use super::{comments, open, text, Container, Contents, EsdBank, EsdFile, Origin, EDITOR};
 use crate::esd_core::{count_objects, EsdModel, ScriptKind};
@@ -427,10 +427,29 @@ fn make_container(cx: &TaskContext, view: u32, source: DocId, stem: &str, first:
 /// the backup folder with the next save, and an undo before that brings the container back.
 pub fn delete_container(cx: &TaskContext, view: u32, container: DocId) -> Result<Changes> {
     wait_for_saves(cx)?;
+    // Deleting an unopened or unreadable binder does not require parsing it.
+    // Keep the bytes the user chose to remove distinct from any later replacement.
+    let unread = cx.read(|project| {
+        let bank = project.parts.get::<EsdBank>()?;
+        refuse(project, bank.delete_container_refusal(container), "")?;
+        let target = bank.container(container)?;
+        if target.origin == Origin::Project && target.disk.is_none() {
+            Ok(Some((project.parts.get::<ProjectModel>()?.files.clone(), target.path.clone())))
+        } else {
+            Ok(None)
+        }
+    })?;
+    let disk = unread
+        .map(|(files, path)| files.project().read(&path).map(|bytes| DiskImage::new(&bytes, None)))
+        .transpose()?;
     cx.edit(|project| {
         let bank = project.parts.get::<EsdBank>()?;
         refuse(project, bank.delete_container_refusal(container), "")?;
-        let container = bank.container(container)?;
+        let bank = project.parts.get_mut::<EsdBank>()?;
+        let container = bank.containers.get_mut(&container).ok_or_else(no_container)?;
+        if container.disk.is_none() && container.origin == Origin::Project {
+            container.disk = disk;
+        }
         let history = if container.is_binder { "ESD_File_Delete_Binder" } else { "ESD_File_Delete_Loose" };
         let doc = container.doc;
         let change = match container.origin == Origin::Project && container.in_game {

@@ -21,7 +21,7 @@ use sb_project::vfs::{Text, VfsPath};
 use sb_scripts::{Edd, Esd};
 use sb_settings::{Assets, Localization, Settings};
 
-use super::containers::{kind_of, no_container, unsaved, Contents, Scripts};
+use super::containers::{kind_of, no_container, unsaved, Contents, DiskImage, Scripts};
 use super::links::Opener;
 use super::{comments, explained, text, text_of, Container, EsdBank, EsdFile, Origin, EDITOR};
 use crate::esd_core::catalog::Catalog;
@@ -285,7 +285,7 @@ impl Wanted {
         Self { path: path.clone(), name: name.clone(), is_binder: *is_binder, edd: edd.clone(), version }
     }
 
-    fn read(&self, reading: &Reading) -> Result<(Vec<ReadFile>, Scripts)> {
+    fn read(&self, reading: &Reading) -> Result<(Vec<ReadFile>, DiskImage)> {
         let text = &reading.text;
         let failed = |error| explained(text("ESD_Data_Log_Failed_to_Read_File", &[self.path.as_str()]), error);
         let missing = || AppError::not_found(text("ESD_Data_Log_Failed_to_Find_File", &[self.path.as_str()]));
@@ -299,11 +299,11 @@ impl Wanted {
             let content = content(&self.name, &data);
             return Ok((
                 vec![ReadFile { name: self.name.clone(), entry_name: None, content, names }],
-                Scripts::loose(&data),
+                DiskImage::new(&data, None),
             ));
         }
         let (mut binder, _) = AnyBinder::read(&data, &reading.options).map_err(failed)?;
-        let disk = Scripts::binder(binder.files_mut());
+        let disk = DiskImage::new(&data, Some(Scripts::binder(binder.files_mut())));
         let files = binder
             .files_mut()
             .iter()

@@ -55,10 +55,23 @@ pub struct Container {
     pub is_reverting: bool,
     pub contents: Contents,
     /// What was read or last saved. Undo only changes the editor's copy.
-    pub(super) disk: Option<Scripts>,
+    pub(super) disk: Option<DiskImage>,
     /// Dark Souls II: the file with the names of the machines and states.
     pub edd: Option<VfsPath>,
     pub(super) comments: Sidecar,
+}
+
+/// A save replaces the scripts. A deletion or a revert moves the whole file.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct DiskImage {
+    pub whole: Scripts,
+    pub members: Option<Scripts>,
+}
+
+impl DiskImage {
+    pub fn new(bytes: &[u8], members: Option<Scripts>) -> Self {
+        Self { whole: Scripts::file(bytes), members }
+    }
 }
 
 /// The binder rebuild replaces the entire set of ESDs, including removals.
@@ -67,7 +80,7 @@ pub struct Container {
 pub(super) struct Scripts([u8; 32]);
 
 impl Scripts {
-    pub(super) fn loose(bytes: &[u8]) -> Self {
+    pub(super) fn file(bytes: &[u8]) -> Self {
         Self(Sha256::digest(bytes).into())
     }
 

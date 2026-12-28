@@ -13,7 +13,7 @@ use sb_project::project_model::{compress_for_save, containers_game, read_options
 use sb_project::vfs::{Text, VfsPath};
 use sb_settings::{Localization, Settings};
 
-use super::containers::{unsaved, Contents, Scripts, Template};
+use super::containers::{unsaved, Contents, DiskImage, Scripts, Template};
 use super::loading::AnyBinder;
 use super::{explained, text_of, Container, EsdBank, EsdFile, Origin};
 use crate::esd_core::EsdModel;
@@ -38,9 +38,9 @@ pub fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
     // First, because they are made from the files of others, which may be about to be deleted
     let mut jobs = new.into_iter().map(|container| write_job(&save, bank, container)).collect::<Result<Vec<_>>>()?;
     for container in others {
-        let (doc, path) = (container.doc, container.path.clone());
+        let doc = container.doc;
         if bank.deleted.contains(&doc) {
-            jobs.push(remove_job(&save, doc, path).on_saved(move |project| {
+            jobs.push(remove_job(&save, container).on_saved(move |project| {
                 if let Err(error) = project.close_doc(doc) {
                     tracing::error!("{error}");
                 }
@@ -49,7 +49,7 @@ pub fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
                 }
             }));
         } else if container.is_reverting {
-            jobs.push(remove_job(&save, doc, path).on_saved(move |project| {
+            jobs.push(remove_job(&save, container).on_saved(move |project| {
                 if let Err(error) = project.replace(&[doc], |project| reset_to_game(project, doc)) {
                     tracing::error!("{error}");
                 }
@@ -64,12 +64,20 @@ pub fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
 }
 
 /// Moves the project's file into its backup folder.
-fn remove_job(save: &Arc<Save>, doc: DocId, path: VfsPath) -> PendingFile {
+fn remove_job(save: &Arc<Save>, container: &Container) -> PendingFile {
+    let (doc, path, disk) = (container.doc, container.path.clone(), container.disk);
+    let save = save.clone();
     let text = save.text.clone();
     PendingFile::new(path.to_string(), vec![doc], vec![path.clone()], move |files| {
+        let review = files.files().review_write(std::slice::from_ref(&path))?;
+        let current = files.files().project().try_read(&path)?;
+        if let Some(bytes) = current {
+            if disk.map(|old| old.whole) != Some(Scripts::file(&bytes)) {
+                return Err(save.changed(&path));
+            }
+        }
         let moved = files
-            .files()
-            .remove(&path)
+            .remove_reviewed(review, &path)
             .map_err(|error| explained(text("ESD_Data_Log_Move_To_Backup_Failed", &[path.as_str()]), error))?;
         if let Some(moved) = moved {
             tracing::info!("{}", text("ESD_Data_Log_Moved_To_Backup", &[path.as_str(), &moved.display().to_string()]));
@@ -156,7 +164,7 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
     paths.extend(comments.iter().map(|comments| comments.path.clone()));
 
     let (save, is_binder) = (save.clone(), container.is_binder);
-    let expected = container.disk;
+    let expected = container.disk.map(|disk| disk.members.unwrap_or(disk.whole));
     let saved = Arc::new(OnceLock::new());
     let on_disk = saved.clone();
     let (name, are_comments_written) = (path.to_string(), Arc::new(AtomicBool::new(false)));
@@ -171,7 +179,7 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
         } else {
             if let Some(expected) = expected {
                 let current = out.files().fs().try_read(&path)?;
-                if current.as_deref().map(Scripts::loose) != Some(expected) {
+                if current.as_deref().map(Scripts::file) != Some(expected) {
                     return Err(save.changed(&path));
                 }
             }
@@ -186,7 +194,7 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
             None => out.write_new(&path, &data),
         }
         .map_err(failed)?;
-        let _ = on_disk.set(scripts.unwrap_or_else(|| Scripts::loose(&data)));
+        let _ = on_disk.set(DiskImage::new(&data, scripts));
         // Only now do they fit the file
         if let Some(comments) = new_comments {
             match comments.write(out) {
