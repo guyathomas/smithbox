@@ -10,7 +10,7 @@ mod text;
 
 pub use change::FieldChange;
 pub use rows::{rows_of, widget_of, Cells, DressRow, FieldOfRow, IsHidden, RowOptions};
-pub use search::RowSearch;
+pub use search::{PropertySearch, PropertySearch as RowSearch};
 pub use text::{format, integer_range, parse, short_name, step, step_size};
 
 use std::collections::HashSet;

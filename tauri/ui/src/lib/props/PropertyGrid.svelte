@@ -22,6 +22,7 @@
     ContextMenu,
     EmptyState,
     ErrorPanel,
+    HelpButton,
     Icon,
     IconButton,
     isTextEntry,
@@ -55,7 +56,11 @@
     /** The first rows for which this is true stay on top while the others scroll. */
     frozen?: (row: PropertyRow, index: number) => boolean
     /** More entries for the menu of a row, above those that every grid has. */
-    menu?: (row: PropertyRow) => MenuItem[]
+    menu?: (row: PropertyRow, onName: boolean) => MenuItem[]
+    /** Fields with help open it in a popup from an icon instead of on hover. */
+    helpOnIcon?: boolean
+    /** The preference affects colors only. Revert and conflict warnings remain available. */
+    highlightChanges?: boolean
     /** Other events after which the rows are asked for again. */
     outdated?: (event: Event) => boolean
     /** Changed values get another background and not another colour (ParamEditor_Field_List_Display_Modified_Field_Bg). */
@@ -75,6 +80,8 @@
     open = $bindable([]),
     frozen,
     menu,
+    helpOnIcon = false,
+    highlightChanges = true,
     outdated,
     background = false,
     shares = $bindable({}),
@@ -217,13 +224,13 @@
     const kind = shown?.columns[at]?.kind ?? 'Edited'
     if (at === 0) {
       if (cell?.conflict) return 'conflict'
-      if (cell?.differs) return background ? 'modified-back' : 'modified'
+      if (highlightChanges && cell?.differs) return background ? 'modified-back' : 'modified'
       return row.decorations.some(({ kind }) => kind === 'Reference' || kind === 'IsReference')
         ? 'reference'
         : undefined
     }
     if (kind !== 'Compared' && row.cells[0]?.conflict) return 'other-conflict'
-    if (!cell?.differs) return 'other'
+    if (!cell?.differs || (!highlightChanges && kind !== 'Compared')) return 'other'
     return kind === 'Compared' ? 'compared' : background ? 'other-modified-back' : 'other-modified'
   }
 
@@ -330,7 +337,7 @@
       }
       return []
     })
-    own.push(...(menu?.(row) ?? []))
+    own.push(...(menu?.(row, !!(event.target as Element).closest('[role="rowheader"]')) ?? []))
     const isValue = row.widget.kind !== 'Group' && row.widget.kind !== 'List'
     return [
       ...own,
@@ -359,7 +366,9 @@
   }
 
   /** Scrolls to a row. False when it isn't there, because its group is closed or a filter hides it. */
-  export function reveal(path: string): boolean {
+  export function reveal(path: string, expected?: Target): boolean {
+    // A panel can already have a new target while this grid is still loading its rows.
+    if (expected && (targetKey !== JSON.stringify(expected) || !inner || !line || answer.loading)) return false
     const index = rows.findIndex((row, index) => index >= fixed && row.path === path)
     if (index >= 0) virtual.scrollTo(index - fixed)
     return index >= 0 || rows.some((row) => row.path === path)
@@ -420,7 +429,15 @@
                 <Icon name={opened ? 'CaretDown' : 'CaretRight'} />
               </button>
             {/if}
-            <span class="kit-cut" {@attach tooltip(row.help ? { text: row.help, wide: true } : undefined)}>
+            {#if helpOnIcon && row.help}
+              {#key row.path}
+                <HelpButton title={row.label} texts={row.help.split('\n\n')} />
+              {/key}
+            {/if}
+            <span
+              class="kit-cut"
+              {@attach tooltip(!helpOnIcon && row.help ? { text: row.help, wide: true } : undefined)}
+            >
               {row.label}
             </span>
           </div>

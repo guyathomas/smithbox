@@ -168,6 +168,12 @@ When the main binder is absent, the Param Editor can open an older project saved
 Saving uses the full game's file name and leaves the original copy in place. A regression test covers loading,
 editing, saving and opening the result.
 
+## Property navigation and help
+
+The grid can reveal a field when the matching target and rows are ready, distinguish the field label from its value
+in a context menu, and show help from an icon. Panels may choose whether to highlight modified fields. The shared
+search can include a translated name while retaining the internal name for exact searches.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
