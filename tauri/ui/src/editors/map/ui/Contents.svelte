@@ -1,6 +1,6 @@
 <!-- What is in the map that the view shows (`MapContentView.cs`). -->
 <script lang="ts">
-  import { untrack } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { resource, type ListRow } from '$lib/api'
   import {
     afterSelecting,
@@ -100,9 +100,12 @@
     { id: 'MapEditor_Duplicate_To_Map', context: 'map', run: () => act.toMap('duplicate') },
     { id: 'MapEditor_Deselect_All', context: 'map', run: act.deselect },
     { id: 'Jump', context: 'map', run: act.jump },
+    { id: 'Frame', context: 'map', run: act.frame },
     ...orders.map(({ to, key }) => ({ id: key, context: 'map', repeat: true, run: () => act.reorder(to) })),
     ...selectionShortcuts(select).map((shortcut) => ({ ...shortcut, context: 'map' })),
   ])
+  const frameItem = (none: false | string) =>
+    item('MAP_Actions_Frame', act.frame, { tip: t('MAP_Actions_Frame_TT'), disabled: none, shortcut: 'Frame' })
   const target = $derived({ map: info?.map, name: info?.name })
   defineMenus({
     editor: 'map',
@@ -120,13 +123,17 @@
           disabled: none,
           shortcut: 'Jump',
         }),
+        frameItem(none),
         item('MAP_Actions_Deselect', act.deselect, { disabled: none, shortcut: 'MapEditor_Deselect_All' }),
       ]
     },
   })
 
-  const create = ({ kind, class: name }: CreatableType) =>
-    info && run(api.call('map/object/create', { map: info.map, kind, class: name, fields: [], at: null }))
+  async function createAt(map: number, { kind, class: name }: CreatableType) {
+    const at = await shared.placement(api, view.view)
+    await api.call('map/object/create', { map, kind, class: name, fields: [], at })
+  }
+  const create = (type: CreatableType) => info && run(createAt(info.map, type))
 
   /** Of the types that a category doesn't have yet, or of one type. */
   function createItems(row: ListRow): MenuItem[] {
@@ -187,10 +194,32 @@
       ...(hasOrder ? [...orderItems(act, false), '-' as const] : []),
       ...editItems(act, false, shared.clipboard, target),
       '-',
+      frameItem(false),
       item('MAP_Actions_Go_To', act.jump, { tip: t('MAP_Actions_Go_To_TT'), shortcut: 'Jump' }),
       ...selectionItems(select, about),
     ]
   }
+  function creationMenu(): MenuItem[] {
+    const kinds = new Set(info?.creatable.map(({ kind }) => kind))
+    const ofKind = (kind: string) => info?.creatable.filter((type) => type.kind === kind) ?? []
+    const items = [...kinds].map((kind) => ({
+      label: kind,
+      items: ofKind(kind).map((type) => ({ label: type.class, onselect: () => create(type) })),
+    }))
+    return [
+      { label: t('MAP_Contents_Create'), items, disabled: !items.length },
+      ...pasteItems(act, shared.clipboard, target),
+    ]
+  }
+  // A viewport shows them, too. What is selected there isn't always in one of the lists that have an order
+  onMount(() => {
+    const id = view.view
+    shared.menus[id] = {
+      object: () => objectMenu(selection.value?.hasOrder ? 'Part' : undefined),
+      empty: creationMenu,
+    }
+    return () => (shared.menus[id] = undefined)
+  })
   function menu(row: ListRow | undefined): MenuItem[] | Promise<MenuItem[]> {
     if (!row) return []
     const [, , what, kind] = row.cells
@@ -269,6 +298,10 @@
       }}
       ontoggle={(row, open) => run(api.call('map/contents/fold', { ...args, row: row.id, open }))}
       {menu}
+      onactivate={(row) => {
+        if (row.cells[2] === 'object' || row.cells[2] === 'map') run(shared.frame(api, view.view, [row.id]))
+      }}
+      typing={false}
     >
       {#snippet empty()}
         {#if answer.value === null}<EmptyState title={t('MAP_Contents_No_Map')} />{/if}

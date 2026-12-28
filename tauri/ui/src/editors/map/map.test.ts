@@ -8,7 +8,7 @@ import type { ChosenMaps, MapContentsInfo, MapListFilter, MapListInfo } from '..
 import type { MapItem, SaveError, Unloaded } from '../../bindings/ed-map/session'
 import { projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
-import { setTexts } from '$lib/kit'
+import { setTexts, type MenuItem } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import Panel from './Panel.test.svelte'
 import Contents from './ui/Contents.svelte'
@@ -16,6 +16,7 @@ import History from './ui/History.svelte'
 import Maps from './ui/Maps.svelte'
 import { checkBeforeSave } from './ui/save-check.svelte'
 import SaveCheck from './ui/SaveCheck.svelte'
+import { sharedOf } from './ui/shared.svelte'
 import './ui/panels'
 
 setTexts({
@@ -297,6 +298,39 @@ test('the menu of an object has what can be done with the selection', async () =
   await openMenu('c1000_9000')
   await menuItem(/^MAP_Actions_Reorder_Top/).click()
   await vi.waitFor(() => expect(sent('map/object/reorder')).toEqual([{ objects: [20], direction: 'top' }]))
+})
+
+test('a viewport shows objects, and has their menu', async () => {
+  const { id, sent } = await setup(Contents, {
+    'map/viewport/frame': nothing,
+    'map/viewport/placement': () => ({ position: [1, 2, 3] }),
+  })
+  const shared = sharedOf(id)
+  await expect.element(screen.getByText('c1000_9000')).toBeVisible()
+  // Without one, nothing happens
+  await screen.getByText('c1000_9000').dblClick()
+  expect(sent('map/viewport/frame')).toEqual([])
+  shared.scenes[0] = { key: 1, viewport: 7 }
+  await screen.getByText('c1000_9001').dblClick()
+  await openMenu('c1000_9000')
+  await menuItem('MAP_Actions_Frame').click()
+  await shared.select(projectApi(id), 0, 21)
+  await vi.waitFor(() =>
+    expect(sent('map/viewport/frame')).toEqual([
+      { viewport: 7, objects: [21] },
+      { viewport: 7, objects: null },
+      { viewport: 7, objects: null },
+    ]),
+  )
+  const labels = (items: MenuItem[]) => items.flatMap((item) => (item !== '-' && 'label' in item ? [item.label] : []))
+  expect(labels(await shared.menus[0]!.object())).toContain('MAP_Actions_Frame')
+  const empty = shared.menus[0]!.empty()
+  expect(labels(empty)).toEqual(expect.arrayContaining(['MAP_Contents_Create', 'Paste (Ape)']))
+  const [create] = empty as { items: { label: string; items: { label: string; onselect: () => void }[] }[] }[]
+  create!.items[0]!.items[1]!.onselect()
+  await vi.waitFor(() =>
+    expect(sent('map/object/create')).toEqual([{ map: 9, kind: 'Part', class: 'Player', fields: [], at: [1, 2, 3] }]),
+  )
 })
 
 test('deleting asks what happens to the references', async () => {

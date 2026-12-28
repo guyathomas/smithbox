@@ -1,0 +1,1742 @@
+{
+  "File": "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",
+  "Selected": 7,
+  "Markers": [
+    {
+      "Kind": "Segment",
+      "Entry": 0,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.049587067,
+        0.0049203164,
+        0.004112558,
+        0,
+        -0.6900001,
+        1.2100006,
+        6.872,
+        0,
+        0.004112558,
+        -0.04900349,
+        0.009041316,
+        0,
+        -2.425,
+        1.748,
+        -3.312,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 1,
+      "Selected": false,
+      "Color": [
+        255,
+        110,
+        200
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        2.951,
+        0.843,
+        1.305,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 2,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        2.846,
+        -0.209,
+        1.988,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 2,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        3.44,
+        -2.618,
+        1.195,
+        1
+      ]
+    },
+    {
+      "Kind": "PullLine",
+      "Entry": 2,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.019459667,
+        0.004560818,
+        0.00072135526,
+        0,
+        -0.5940001,
+        2.409,
+        0.793,
+        0,
+        0.00072135526,
+        -0.0060887677,
+        0.01903698,
+        0,
+        3.44,
+        -2.618,
+        1.195,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 3,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.03261029,
+        0.033963885,
+        0.016823305,
+        0,
+        -6.692999,
+        3.2190003,
+        6.474999,
+        0,
+        0.016823305,
+        -0.032857634,
+        0.033724654,
+        0,
+        2.963,
+        -2.263,
+        -4.286,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 4,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        -3.968,
+        -1.12,
+        3.306,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 4,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        1.12,
+        0.385,
+        -0.96,
+        1
+      ]
+    },
+    {
+      "Kind": "PullLine",
+      "Entry": 4,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.0056598214,
+        0.0149466945,
+        0.012023428,
+        0,
+        -5.0880003,
+        -1.5050004,
+        4.266,
+        0,
+        0.012023428,
+        -0.012531956,
+        0.009919037,
+        0,
+        1.12,
+        0.385,
+        -0.96,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 5,
+      "Selected": false,
+      "Color": [
+        255,
+        110,
+        200
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        -3.429,
+        1.936,
+        1.321,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 6,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        -3.469,
+        -3.452,
+        2.316,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 6,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        4.005,
+        4.961,
+        4.882,
+        1
+      ]
+    },
+    {
+      "Kind": "PullLine",
+      "Entry": 6,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        -0.010931783,
+        0.012950677,
+        -0.010619611,
+        0,
+        -7.473999,
+        -8.413,
+        -2.5659997,
+        0,
+        -0.010619611,
+        0.0044462727,
+        0.01635404,
+        0,
+        4.005,
+        4.961,
+        4.882,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 7,
+      "Selected": true,
+      "Color": [
+        255,
+        255,
+        255
+      ],
+      "Place": [
+        -0.0534818,
+        0.03443495,
+        0.029222097,
+        0,
+        -2.3409996,
+        -4.1059995,
+        0.554,
+        0,
+        0.029222097,
+        -0.008149067,
+        0.06308456,
+        0,
+        3.616,
+        4.357,
+        -4.433,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 8,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.05,
+        0,
+        0,
+        0,
+        0,
+        -1.0000002,
+        -8.74228E-08,
+        0,
+        0,
+        4.371139E-09,
+        -0.05,
+        0,
+        -2.845,
+        4.9560003,
+        4.699,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 9,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.05,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -8.742278E-08,
+        0,
+        0,
+        4.371139E-09,
+        -0.05,
+        0,
+        -2.916,
+        5.965,
+        0.705,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 10,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.05,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -8.742278E-08,
+        0,
+        0,
+        4.371139E-09,
+        -0.05,
+        0,
+        -2.656,
+        3.115,
+        0.424,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 11,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.046783548,
+        0.0028848723,
+        -0.017406242,
+        0,
+        -0.43000013,
+        -7.0669994,
+        -2.327,
+        0,
+        -0.017406242,
+        0.01561185,
+        -0.04419607,
+        0,
+        2.434,
+        4.018,
+        -1.827,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 12,
+      "Selected": false,
+      "Color": [
+        255,
+        110,
+        200
+      ],
+      "Place": [
+        0.05,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.05,
+        0,
+        -3.627,
+        -2.55,
+        -4.135,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 13,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0.205,
+        -3.427,
+        2.998,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 13,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        3.998,
+        1.648,
+        -0.35,
+        1
+      ]
+    },
+    {
+      "Kind": "PullLine",
+      "Entry": 13,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.00079720624,
+        0.010586098,
+        0.016949898,
+        0,
+        -3.7929993,
+        -5.0749993,
+        3.3479996,
+        0,
+        0.016949898,
+        -0.009344122,
+        0.0050386908,
+        0,
+        3.998,
+        1.648,
+        -0.35,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 14,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        -2.468,
+        -1.22,
+        -0.355,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 14,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        -2.468,
+        -1.22,
+        -0.355,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 15,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.0076792687,
+        0.036432985,
+        -0.033371642,
+        0,
+        -4.3459997,
+        -2.2229993,
+        -3.4269996,
+        0,
+        -0.033371642,
+        0.028728908,
+        0.023685087,
+        0,
+        3.396,
+        -2.069,
+        -1.326,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 16,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        2.729,
+        -2.422,
+        -1.468,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 16,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        -4.792,
+        1.076,
+        0.24,
+        1
+      ]
+    },
+    {
+      "Kind": "PullLine",
+      "Entry": 16,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        -0.006874989,
+        -0.017761897,
+        0.0061032423,
+        0,
+        7.521,
+        -3.498,
+        -1.7080002,
+        0,
+        0.0061032423,
+        0.0040336824,
+        0.01861397,
+        0,
+        -4.792,
+        1.076,
+        0.24,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 17,
+      "Selected": false,
+      "Color": [
+        255,
+        110,
+        200
+      ],
+      "Place": [
+        0.047743604,
+        0.014462272,
+        -0.0033750755,
+        0,
+        -1.4219998,
+        4.198,
+        -2.1269996,
+        0,
+        -0.0033750755,
+        0.021632385,
+        0.04495163,
+        0,
+        2.596,
+        -3.017,
+        3.817,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 18,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        3.676,
+        -0.932,
+        2.563,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 19,
+      "Selected": false,
+      "Color": [
+        255,
+        110,
+        200
+      ],
+      "Place": [
+        0.049834006,
+        0.0040451433,
+        0.00045692935,
+        0,
+        -0.46899986,
+        5.632,
+        1.291,
+        0,
+        0.00045692935,
+        -0.011134928,
+        0.048742227,
+        0,
+        2.826,
+        -4.581,
+        -4.225,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 20,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        -3.854,
+        4.779,
+        -2.635,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 21,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        -4.042,
+        -0.15,
+        0.166,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 21,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        1.705,
+        3.72,
+        4.189,
+        1
+      ]
+    },
+    {
+      "Kind": "PullLine",
+      "Entry": 21,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        9.3806986E-05,
+        0.014346284,
+        -0.013934684,
+        0,
+        -5.7469997,
+        -3.8700004,
+        -4.0230002,
+        0,
+        -0.013934684,
+        0.010042649,
+        0.010245479,
+        0,
+        1.705,
+        3.72,
+        4.189,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 22,
+      "Selected": false,
+      "Color": [
+        255,
+        110,
+        200
+      ],
+      "Place": [
+        -0.049126294,
+        0.003285388,
+        -0.008707046,
+        0,
+        -0.296001,
+        -4.494999,
+        -0.026000107,
+        0,
+        -0.008707046,
+        0.0002885816,
+        0.04923519,
+        0,
+        4.216,
+        0.792,
+        3.816,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 23,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.05,
+        0,
+        0,
+        0,
+        0,
+        0.9999999,
+        0,
+        0,
+        0,
+        0,
+        0.05,
+        0,
+        1.283,
+        -2.271,
+        -1.418,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 24,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        -1.95,
+        -2.339,
+        -4.145,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 24,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        -1.95,
+        -2.339,
+        -4.145,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 25,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.05,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -8.742278E-08,
+        0,
+        0,
+        4.371139E-09,
+        -0.05,
+        0,
+        -3.931,
+        -0.952,
+        -2.019,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 26,
+      "Selected": false,
+      "Color": [
+        255,
+        110,
+        200
+      ],
+      "Place": [
+        0.043838594,
+        -0.019240657,
+        -0.014421335,
+        0,
+        2.5719998,
+        1.3480009,
+        6.0199995,
+        0,
+        -0.014421335,
+        -0.04503451,
+        0.016245553,
+        0,
+        -1.672,
+        -3.176,
+        -2.634,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 27,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        -1.73,
+        3.991,
+        1.381,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 27,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        -4.346,
+        -2.136,
+        -2.516,
+        1
+      ]
+    },
+    {
+      "Kind": "PullLine",
+      "Entry": 27,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.018719168,
+        -0.006778807,
+        -0.0019080304,
+        0,
+        2.616,
+        6.127,
+        3.8969994,
+        0,
+        -0.0019080304,
+        -0.010098245,
+        0.01715765,
+        0,
+        -4.346,
+        -2.136,
+        -2.516,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 28,
+      "Selected": false,
+      "Color": [
+        255,
+        110,
+        200
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        1.924,
+        2.018,
+        -1.764,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 29,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0.002,
+        1.667,
+        1.639,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 30,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        -3.46,
+        -0.991,
+        -0.648,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 30,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        2.308,
+        4.931,
+        1.567,
+        1
+      ]
+    },
+    {
+      "Kind": "PullLine",
+      "Entry": 30,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        -0.009490188,
+        0.01347916,
+        -0.011324684,
+        0,
+        -5.7679987,
+        -5.9219985,
+        -2.2149997,
+        0,
+        -0.011324684,
+        0.005176204,
+        0.01565115,
+        0,
+        2.308,
+        4.931,
+        1.567,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 31,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        3.667,
+        2.094,
+        -4.01,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 31,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        1.309,
+        3.588,
+        -3.381,
+        1
+      ]
+    },
+    {
+      "Kind": "PullLine",
+      "Entry": 31,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        -0.008420027,
+        -0.016481211,
+        0.007581087,
+        0,
+        2.358,
+        -1.494,
+        -0.6290002,
+        0,
+        0.007581087,
+        0.004396389,
+        0.017977735,
+        0,
+        1.309,
+        3.588,
+        -3.381,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 32,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.05,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.05,
+        0,
+        -3.853,
+        2.269,
+        -2.676,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 33,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        -0.0061184405,
+        -0.049623016,
+        -0.00034782692,
+        0,
+        8.066999,
+        -0.9949993,
+        0.049999956,
+        0,
+        -0.00034782692,
+        -0.0003075677,
+        0.049997848,
+        0,
+        -4.454,
+        -2.555,
+        -1.68,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 34,
+      "Selected": false,
+      "Color": [
+        255,
+        110,
+        200
+      ],
+      "Place": [
+        0.029691702,
+        0.018516768,
+        0.03571459,
+        0,
+        -1.9429995,
+        -3.4749992,
+        3.416999,
+        0,
+        0.03571459,
+        -0.03256397,
+        -0.012808412,
+        0,
+        1.785,
+        4.81,
+        1.156,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 35,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.049828716,
+        -0.0040895357,
+        -0.000612281,
+        0,
+        0.40199995,
+        4.6829996,
+        1.437,
+        0,
+        -0.000612281,
+        -0.014618565,
+        0.047811326,
+        0,
+        3.967,
+        -4.946,
+        0.645,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 36,
+      "Selected": false,
+      "Color": [
+        40,
+        220,
+        255
+      ],
+      "Place": [
+        0.05,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.05,
+        0,
+        -2.011,
+        -3.34,
+        -4.197,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 37,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        3.38,
+        -3.067,
+        2.785,
+        1
+      ]
+    },
+    {
+      "Kind": "Pull",
+      "Entry": 37,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        0,
+        0,
+        0,
+        0.09,
+        0,
+        -0.006,
+        0.308,
+        -4.71,
+        1
+      ]
+    },
+    {
+      "Kind": "PullLine",
+      "Entry": 37,
+      "Selected": false,
+      "Color": [
+        255,
+        140,
+        0
+      ],
+      "Place": [
+        0.015323004,
+        -0.0076176194,
+        -0.010352656,
+        0,
+        3.3860006,
+        -3.3750002,
+        7.4950004,
+        0,
+        -0.010352656,
+        -0.016861798,
+        -0.0029158737,
+        0,
+        -0.006,
+        0.308,
+        -4.71,
+        1
+      ]
+    },
+    {
+      "Kind": "Point",
+      "Entry": 38,
+      "Selected": false,
+      "Color": [
+        255,
+        220,
+        40
+      ],
+      "Place": [
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.15,
+        0,
+        2.708,
+        1.238,
+        4.696,
+        1
+      ]
+    },
+    {
+      "Kind": "Segment",
+      "Entry": 39,
+      "Selected": false,
+      "Color": [
+        255,
+        110,
+        200
+      ],
+      "Place": [
+        0.04555259,
+        0.013191834,
+        -0.015841004,
+        0,
+        -1.148,
+        -0.94600064,
+        -4.0889997,
+        0,
+        -0.015841004,
+        0.046987288,
+        -0.0064232172,
+        0,
+        -1.51,
+        1.9,
+        0.029,
+        1
+      ]
+    }
+  ]
+}

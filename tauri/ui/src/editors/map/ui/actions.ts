@@ -39,10 +39,11 @@ export function actionsOf(api: ProjectApi, view: () => number, toMap: (how: 'dup
       }),
     )
   async function paste(map: number | undefined) {
-    if (map !== undefined && shared.clipboard.count) await api.call('map/object/paste', { map, at: null })
+    if (map === undefined || !shared.clipboard.count) return
+    await api.call('map/object/paste', { map, at: await shared.placement(api, view()) })
   }
   async function pasteBack() {
-    const { warning } = await api.call('map/object/paste-back', { at: null })
+    const { warning } = await api.call('map/object/paste-back', { at: await shared.placement(api, view()) })
     if (warning) report(new ApiError({ code: 'Refused', message: warning, details: null }))
   }
   return {
@@ -55,6 +56,7 @@ export function actionsOf(api: ProjectApi, view: () => number, toMap: (how: 'dup
     toMap: (how: 'duplicate' | 'move') => withSelected(async () => toMap(how)),
     reorder: (direction: MapOrderDirection) =>
       withSelected((objects) => api.call('map/object/reorder', { objects, direction })),
+    frame: () => run(afterSelecting(() => shared.frame(api, view()))),
     jump: () => withSelected(async () => void (shared.wanted[view()] = { object: null })),
     deselect: () => run(afterSelecting(() => api.call('map/select', { view: view(), objects: [], mode: 'Replace' }))),
   }

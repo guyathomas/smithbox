@@ -131,7 +131,10 @@
   function create() {
     if (!info?.create) return
     const { kind, class: name } = info.create
-    run(api.call('map/object/create', { map: info.map, kind, class: name, fields: [], at: null }))
+    const { map } = info
+    const create = async () =>
+      api.call('map/object/create', { map, kind, class: name, fields: [], at: await shared.placement(api, view.view) })
+    run(create())
   }
 </script>
 
