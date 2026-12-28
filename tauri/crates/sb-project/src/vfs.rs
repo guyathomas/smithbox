@@ -595,6 +595,17 @@ impl ProjectFiles {
                     if sb_containers::is_dcx(data) {
                         let (plain, _) = sb_containers::decompress(data).in_file(path.as_str())?;
                         files.push((twin, plain.into()));
+                    } else if checked && raw_fx_binder(path, data) {
+                        // FfxBinders.TwinOf mirrors by name even when a repack
+                        // left the .dcx as a native binder. Keep both raw.
+                        if !is_redirected {
+                            if let Some(other) = self.project().try_read(twin)? {
+                                if self.fs().try_read(path)?.as_deref() != Some(other.as_ref()) {
+                                    return Err(changed());
+                                }
+                            }
+                        }
+                        files.push((twin, Cow::Borrowed(*data)));
                     } else {
                         tracing::warn!("{path} isn't compressed, so {twin} wasn't written");
                     }
@@ -779,6 +790,19 @@ fn open_archives(
         error: Err::<(), _>(error).in_file(&path).err(),
     });
     Ok((Some(Arc::new(archives)), failures.collect()))
+}
+
+/// Only the reviewed Demon's Souls FX twin path accepts an unwrapped binder.
+/// A suffix or a magic number alone must not turn unrelated bytes into a mirror.
+fn raw_fx_binder(path: &VfsPath, data: &[u8]) -> bool {
+    if !path.key().starts_with("/sfx/") || !path.key().ends_with(".ffxbnd.dcx") {
+        return false;
+    }
+    match data.get(..4) {
+        Some(b"BND3") => sb_containers::read_file::<sb_containers::Bnd3>(data).is_ok(),
+        Some(b"BND4") => sb_containers::read_file::<sb_containers::Bnd4>(data).is_ok(),
+        _ => false,
+    }
 }
 
 fn join<'a>(paths: impl IntoIterator<Item = &'a VfsPath>) -> String {

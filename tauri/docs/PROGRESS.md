@@ -184,6 +184,11 @@ encrypted DS2 regulation must remain independent until the new regulation has be
 For W51 change a resource in a binder externally. Recovery can write a separate copy of a change
 to the same resource. Renamed or repeated members should stop it.
 
+## Native Demon’s Souls FX binders
+
+Try W51 with a raw BND3 or BND4 under a compressed filename. A checked save keeps the plain
+companion in sync. An independent project copy must block a conflicting save.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
