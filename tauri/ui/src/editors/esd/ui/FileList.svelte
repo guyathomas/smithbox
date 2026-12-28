@@ -14,7 +14,8 @@
     VanillaMark,
     type MenuItem,
   } from '$lib/kit'
-  import { settingsOf } from '$lib/shell'
+  import { mergeFromFile } from '$lib/merge/from-file'
+  import { defineMenus, settingsOf } from '$lib/shell'
   import type { Named } from '../../../bindings/ed-esd/esd_core'
   import type { EsdNameFor, EsdViewPanel } from '../../../bindings/ed-esd/ui'
   import AliasField from './AliasField.svelte'
@@ -25,6 +26,18 @@
 
   const esd = useEsd()
   const { api, view, answer } = esd
+  defineMenus({
+    editor: 'esd',
+    file: () => [
+      mergeFromFile(api, view, 'esd', 'EsdEditor', 'ESD_Merge_From_File_Action', [
+        'esd',
+        'talkesdbnd',
+        'chresdbnd',
+        'menuesdbnd',
+        'dcx',
+      ]),
+    ],
+  })
   const panel = $derived(esd.panel)
   const settings = settingsOf(settingKeys)
   let list = $state<ReturnType<typeof Tree>>()

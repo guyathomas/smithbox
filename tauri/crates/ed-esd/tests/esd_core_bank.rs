@@ -676,6 +676,34 @@ fn a_copy_of_an_unsaved_binder_can_be_saved() {
     assert!(names.iter().any(|name| name.ends_with(r"\m96_00_00_00\/t300010.esd")), "{names:?}");
 }
 
+#[test]
+fn new_and_edited_loose_scripts_refuse_a_different_file_on_disk() {
+    let world = World::named("containers");
+    world.run("duplicate c0000 c0001");
+    let path = world.folder.join("project/chr/c0001.esd.dcx");
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    let before = world.unsaved();
+    let competing_write = || {
+        fs::write(&path, b"an unrelated file").unwrap();
+        let report = world.save();
+        assert_eq!(report.failed.len(), 1);
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(fs::read(&path).unwrap(), b"an unrelated file");
+        assert_eq!(world.unsaved(), before);
+    };
+    competing_write();
+    fs::rename(&path, world.folder.join("other.bin")).unwrap();
+    assert!(world.save().failed.is_empty());
+    let saved = fs::read(&path).unwrap();
+    let file = world.open("c0001", "c0001");
+    world.change(file, |esd| esd.header_mut().unk70 = 87).unwrap().unwrap();
+    competing_write();
+    fs::write(&path, &saved).unwrap();
+    assert!(world.save().failed.is_empty());
+    assert_ne!(fs::read(&path).unwrap(), saved);
+    assert!(world.unsaved().is_empty());
+}
+
 /// A container that was made and saved is a file, so taking it back has to delete that.
 #[test]
 fn a_saved_new_container_can_be_taken_back() {

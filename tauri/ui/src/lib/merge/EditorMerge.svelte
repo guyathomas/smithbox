@@ -31,6 +31,7 @@
     removeKey,
     'TimeActEditor_Merge_Include_Clips',
     'EmevdEditor_Merge_Lines',
+    'EsdEditor_Merge_Lists',
     'MaterialEditor_Merge_Include_Additions',
   ] as const
   const saved = settingsOf(keys)
@@ -87,6 +88,18 @@
       }}
     >
       {t('EMEVD_Merge_Lines')}
+    </Checkbox>
+  {/if}
+  {#if prefix === 'EsdEditor'}
+    <Checkbox
+      checked={saved.values.EsdEditor_Merge_Lists ?? true}
+      tip={t('ESD_Merge_Lists_TT')}
+      onchange={(on) => {
+        saved.set({ EsdEditor_Merge_Lists: on })
+        panel.clear()
+      }}
+    >
+      {t('ESD_Merge_Lists')}
     </Checkbox>
   {/if}
   {#if prefix === 'TimeActEditor'}

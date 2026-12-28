@@ -2,7 +2,7 @@
 //! isn't one, and an ESD that couldn't be read, stays as it is.
 
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 use sb_containers::{write_file, DcxType, ReadOptions};
 use sb_contract::{AppError, DocId, Project, ProjectType, Result};
@@ -13,7 +13,7 @@ use sb_project::project_model::{compress_for_save, containers_game, read_options
 use sb_project::vfs::{Text, VfsPath};
 use sb_settings::{Localization, Settings};
 
-use super::containers::{unsaved, Contents, Template};
+use super::containers::{unsaved, Contents, Scripts, Template};
 use super::loading::AnyBinder;
 use super::{explained, text_of, Container, EsdBank, EsdFile, Origin};
 use crate::esd_core::EsdModel;
@@ -85,6 +85,7 @@ fn reset_to_game(project: &mut Project, doc: DocId) -> Result<Replaced> {
         container.origin = Origin::Game;
         container.is_reverting = false;
         container.contents = Contents::NotRead;
+        container.disk = None;
         container.comments = Default::default();
         bank.files.retain(|_, file| file.container != doc);
     }
@@ -155,16 +156,33 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
     paths.extend(comments.iter().map(|comments| comments.path.clone()));
 
     let (save, is_binder) = (save.clone(), container.is_binder);
+    let expected = container.disk;
+    let saved = Arc::new(OnceLock::new());
+    let on_disk = saved.clone();
     let (name, are_comments_written) = (path.to_string(), Arc::new(AtomicBool::new(false)));
     let (written, new_comments) = (are_comments_written.clone(), comments.clone());
     let job = PendingFile::new(name, vec![doc], paths, move |out| {
-        let (data, compression) = match is_binder {
-            true => save.binder(out, &path, template.as_ref(), files)?,
-            false => save.loose(&path, files.into_iter().next())?,
+        if expected.is_none() && out.files().fs().exists(&path) {
+            return Err(save.changed(&path));
+        }
+        let (data, compression, scripts) = if is_binder {
+            let (data, compression, scripts) = save.binder(out, &path, template.as_ref(), files, expected)?;
+            (data, compression, Some(scripts))
+        } else {
+            if let Some(expected) = expected {
+                let current = out.files().fs().try_read(&path)?;
+                if current.as_deref().map(Scripts::loose) != Some(expected) {
+                    return Err(save.changed(&path));
+                }
+            }
+            let (data, compression) = save.loose(&path, files.into_iter().next())?;
+            (data, compression, None)
         };
         let compression = save_compression(save.game, &save.settings, compression);
         let failed = |error| explained((save.text)("ESD_Data_Log_Failed_to_Write_File", &[path.as_str()]), error);
-        compress_for_save(data, compression, &save.text).and_then(|data| out.write(&path, &data)).map_err(failed)?;
+        let data = compress_for_save(data, compression, &save.text).map_err(failed)?;
+        out.write(&path, &data).map_err(failed)?;
+        let _ = on_disk.set(scripts.unwrap_or_else(|| Scripts::loose(&data)));
         // Only now do they fit the file
         if let Some(comments) = new_comments {
             match comments.write(out) {
@@ -181,6 +199,7 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
         let bank = project.parts.get_mut::<EsdBank>();
         let Some(container) = bank.ok().and_then(|bank| bank.containers.get_mut(&doc)) else { return };
         container.origin = Origin::Project;
+        container.disk = saved.get().copied();
         match comments {
             Some(comments) if are_comments_written.load(Relaxed) => comments.note_saved(&mut container.comments),
             // So that the next save tries it again
@@ -191,6 +210,10 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
 }
 
 impl Save {
+    fn changed(&self, path: &VfsPath) -> AppError {
+        AppError::conflict((self.text)("ESD_Core_Changed_On_Disk", &[path.as_str()]))
+    }
+
     /// The binder without its compression, and which one that is.
     fn binder(
         &self,
@@ -198,13 +221,17 @@ impl Save {
         path: &VfsPath,
         template: Option<&Template>,
         files: Vec<EsdToSave>,
-    ) -> Result<(Vec<u8>, DcxType)> {
+        expected: Option<Scripts>,
+    ) -> Result<(Vec<u8>, DcxType, Scripts)> {
         let text = &self.text;
         let source = template.map_or(path, |template| &template.path);
         let missing = || AppError::not_found(text("ESD_Data_Log_Failed_to_Find_File", &[source.as_str()]));
         let failed = |error| explained(text("ESD_Data_Log_Failed_to_Write_File", &[path.as_str()]), error);
         let data = out.files().fs().try_read(source)?.ok_or_else(missing)?;
         let (mut binder, compression) = AnyBinder::read(&data, &self.options).map_err(failed)?;
+        if expected.is_some_and(|old| old != Scripts::binder(binder.files_mut())) {
+            return Err(self.changed(path));
+        }
         let wanted = files.into_iter().filter_map(|file| file.into_wanted().transpose());
         let wanted = wanted.collect::<Result<_>>().map_err(failed)?;
         let retarget = template.map(|template| (&*template.stem, &*template.new_stem));
@@ -212,7 +239,16 @@ impl Save {
             let error = error.to_string();
             AppError::refused(text("ESD_Data_Log_Binder_Rebuild_Failed", &[&error, path.as_str()]))
         })?;
-        Ok((binder.to_bytes().map_err(failed)?, compression))
+        // A binder can omit IDs or encode its names as Shift-JIS. Check the
+        // representation that the next save will read from the file.
+        let bytes = binder.to_bytes().map_err(failed)?;
+        let names: Vec<_> = binder.files_mut().iter_mut().map(|f| f.name.take()).collect();
+        drop(binder);
+        let (mut encoded, _) = AnyBinder::read(&bytes, &self.options).map_err(failed)?;
+        if !names.iter().eq(encoded.files_mut().iter().map(|f| &f.name)) {
+            return Err(AppError::refused(text("ESD_Core_Unsupported_Name", &[path.as_str()])));
+        }
+        Ok((bytes, compression, Scripts::binder(encoded.files_mut())))
     }
 
     /// The ESD without its compression, and which one that is.

@@ -550,3 +550,21 @@ impl EsdModel {
         self.reachable(machine.values().flat_map(|state| self[*state].conditions.iter().copied()))
     }
 }
+
+impl EsdModel {
+    /// IDs for a scratch copy, above even the objects that are only in the undo history.
+    pub(crate) fn local_ids(&self) -> impl FnMut() -> u32 {
+        let mut next = self
+            .states
+            .iter()
+            .map(|(id, _)| id.uid())
+            .chain(self.conditions.iter().map(|(id, _)| id.uid()))
+            .chain(self.commands.iter().map(|(id, _)| id.uid()))
+            .max()
+            .unwrap_or_default();
+        move || {
+            next += 1;
+            next
+        }
+    }
+}
