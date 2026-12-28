@@ -10,6 +10,8 @@ import { projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
+import Create from '../maptools/creation/Create.svelte'
+import Visibility from '../maptools/visibility/Visibility.svelte'
 import Panel from './Panel.test.svelte'
 import Contents from './ui/Contents.svelte'
 import History from './ui/History.svelte'
@@ -19,6 +21,11 @@ import SaveCheck from './ui/SaveCheck.svelte'
 import './ui/panels'
 
 setTexts({
+  MAP_Creation_Type: 'Kind',
+  MAP_Creation_Add: 'Add {0}',
+  MAP_Visibility_Tag: 'Alias tag',
+  MAP_Visibility_ShowTag: 'Show tagged',
+  MAP_Visibility_HideTag: 'Hide tagged',
   MAP_Clipboard_Paste_Count: 'Paste ({0})',
   MAP_Clipboard_Paste_Here: 'Paste {0} Here',
   MAP_Contents_Search_No_Property: 'No property {0}',
@@ -355,6 +362,69 @@ test('a file row creates its light under that exact parent', async () => {
         target: { view: 0, instance: 18, map: 9, version: 2 },
         destination: { kind: 'Light', class: 'Light', parent: 70, file: 'm10_0000.btl' },
       },
+    ]),
+  )
+})
+
+test('create restores the category in C# precedence and keeps file-specific choices local', async () => {
+  const { sent } = await setup(Create, {
+    'settings/get': () => ({ Toolbar_Create_Light: true, Toolbar_Create_Region: true }),
+    'map/create/targets': () => [
+      { kind: 'Part', class: 'Enemy', parent: null, file: null },
+      { kind: 'Event', class: 'Treasure', parent: null, file: null },
+      { kind: 'Region', class: 'Sound', parent: null, file: null },
+      { kind: 'Light', class: 'Light', parent: 70, file: 'm10_0000.btl' },
+      { kind: 'FogVolume', class: 'Volume', parent: 71, file: 'm10.fvb' },
+    ],
+  })
+  const select = (value: string) => screen.getByRole('combobox', { name: 'Kind: ' + value })
+  await expect.element(screen.getByRole('button', { name: 'Add Light' })).toBeVisible()
+  await select('Light').click()
+  await screen.getByRole('option', { name: 'FogVolume' }).click()
+  await expect.element(screen.getByRole('button', { name: 'Add Volume' })).toBeVisible()
+  expect(sent('settings/set')).toHaveLength(0)
+  await select('FogVolume').click()
+  await screen.getByRole('option', { name: 'Event' }).click()
+  await expect.element(screen.getByRole('button', { name: 'Add Treasure' })).toBeVisible()
+  expect(sent('settings/set')).toEqual([
+    {
+      values: {
+        Toolbar_Create_Part: false,
+        Toolbar_Create_Region: false,
+        Toolbar_Create_Event: true,
+        Toolbar_Create_Light: false,
+      },
+    },
+  ])
+})
+
+test('tag visibility restores its target and remembers the submitted tag and direction', async () => {
+  const { sent } = await setup(Visibility, {
+    'settings/get': () => ({ Toolbar_Tag_Visibility_Target: 'LOD', Toolbar_Tag_Visibility_State_Disabled: true }),
+    'map/visibility/page': () => ({
+      focused: [],
+      dummy: false,
+      edition: false,
+      session: false,
+      selected: 1,
+      hidden: 0,
+      total: 5,
+    }),
+    'map/visibility/editor': () => 1,
+  })
+  const field = screen.getByRole('textbox', { name: 'Alias tag' })
+  await expect.element(field).toHaveValue('LOD')
+  await field.fill(' water ')
+  await screen.getByRole('button', { name: 'Show tagged' }).click()
+  await vi.waitFor(() =>
+    expect(sent('map/visibility/editor')).toEqual([{ view: 0, action: { Tag: { tag: 'water', visible: true } } }]),
+  )
+  await screen.getByRole('button', { name: 'Hide tagged' }).click()
+  await vi.waitFor(() =>
+    expect(sent('settings/set')).toEqual([
+      { values: { Toolbar_Tag_Visibility_Target: 'water' } },
+      { values: { Toolbar_Tag_Visibility_State_Enabled: true, Toolbar_Tag_Visibility_State_Disabled: false } },
+      { values: { Toolbar_Tag_Visibility_State_Enabled: false, Toolbar_Tag_Visibility_State_Disabled: true } },
     ]),
   )
 })

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { resource } from '$lib/api'
   import { Button, Combo, ErrorPanel, Section, Select } from '$lib/kit'
+  import { liveSettings } from '$lib/settings'
   import type { MapChoice } from '../../../bindings/ed-maptools/creation'
   import { useMaps, run } from '../../map/ui/shared.svelte'
   import { l } from './shared'
@@ -8,11 +9,36 @@
   let { map, busy = $bindable(false) }: { map: MapChoice; busy: boolean } = $props()
   const { api } = useMaps()
   const targets = resource(() => api.call('map/create/targets', map.target))
-  let kind = $state('Part')
+  const config = liveSettings()
+  // CreateAction restores these four flags in order. Map-specific file types have no saved flag.
+  const saved = $derived.by(() => {
+    const settings = config.value
+    if (settings?.Toolbar_Create_Light) return 'Light'
+    if (settings?.Toolbar_Create_Region) return 'Region'
+    if (settings?.Toolbar_Create_Event) return 'Event'
+    return 'Part'
+  })
+  let local = $state<string>()
   let subtype = $state('')
   let message = $state('')
   const all = $derived(targets.value ?? [])
   const kinds = $derived([...new Set(all.map((item) => item.kind))])
+  const kind = $derived(kinds.find((k) => k === (local ?? saved)) ?? kinds[0] ?? '')
+  function choose(value: string) {
+    subtype = ''
+    message = ''
+    if (!['Part', 'Region', 'Event', 'Light'].includes(value)) {
+      local = value
+      return
+    }
+    local = undefined
+    return config.change({
+      Toolbar_Create_Part: value === 'Part',
+      Toolbar_Create_Region: value === 'Region',
+      Toolbar_Create_Event: value === 'Event',
+      Toolbar_Create_Light: value === 'Light',
+    })
+  }
   const items = $derived(all.filter((item) => item.kind === kind))
   const choices = $derived(
     items.map((item) => ({
@@ -37,20 +63,18 @@
   }
 </script>
 
-{#if targets.error}
+{#if config.error}
+  <ErrorPanel error={config.error} compact />
+{:else if targets.error}
   <ErrorPanel error={targets.error} onretry={targets.refresh} />
-{:else if all.length}
+{:else if all.length && config.value}
   <Section title={l('Category')}>
     <div class="stack">
       <Select
         value={kind}
         label={l('Type')}
         options={kinds.map((value) => ({ value, label: value }))}
-        onselect={(v) => {
-          kind = v
-          subtype = ''
-          message = ''
-        }}
+        onselect={choose}
       />
       {#if selected}
         <Combo

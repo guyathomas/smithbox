@@ -6,6 +6,11 @@ The Map Editor offers three ways to create new objects. Pick the destination map
 - **Mass Create** filters the project's character or asset files. Low-detail asset variants share their original model. Use the preview to check the order of the parts, row length, grid height, spacing and gap. The worker creates a copy for every match and checks the destination before adding them all in one history step.
 - **Create at Point** uses an editable part or region template. Start from defaults or copy a selected object of the same subtype. A template has its own property undo and redo controls. Pick a surface and click the marker again to place a copy. Click elsewhere to move the marker, or set its coordinates in the tool. Escape cancels picking. Height, random rotation on each enabled axis, automatic naming and repeated placement are independent. Changing a template leaves its previously placed copies alone.
 
+The Create panel restores the last Part, Region, Event or Light choice. When old settings select more
+than one category, the editor looks for Light first, then Region, Event and Part, as in `CreateAction.cs`.
+If the target has no entries of that type, the first available category is shown. Selecting a file-specific
+category such as a fog volume keeps the preference for the next map.
+
 ## Prefabs
 
 Choose parts, regions or events and export them to a named project file under `.smithbox/MSB/Prefabs`. Tags are comma-separated. Export keeps references between the selected objects of each map, clears those to objects outside the selection and disambiguates names before combining maps. The entity ID and entity group switches apply to the exported copies.

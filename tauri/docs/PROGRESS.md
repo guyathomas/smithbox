@@ -140,6 +140,12 @@ the current one. W56 covers installation, playback and client checks on each hos
 Eight more crates now report unused dependencies. Their manifests drop the temporary allowances, remove
 the unused entries and keep test-only dependencies with the tests.
 
+## Map creation and visibility settings
+
+Create restores the last Part, Region, Event or Light category. Options that belong to a companion file stay
+local to the map. The Visibility panel restores the tag and saves the chosen direction without changing
+visibility on open. All 17 panel tests passed in Chromium. G150 covers reopening the tools on different maps.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

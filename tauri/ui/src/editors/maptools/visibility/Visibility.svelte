@@ -14,8 +14,22 @@
   const data = $derived(page.value)
   const tabs = $derived(['Editor_Visibility', 'Low_Detail'].map((id) => ({ id, label: title(id) })))
   let tab = $state('Editor_Visibility')
-  let tag = $state('')
+  const tag = $derived(config.value?.Toolbar_Tag_Visibility_Target?.trim() ?? '')
   let report = $state('')
+  function commitTag(value: string) {
+    report = ''
+    return config.change({ Toolbar_Tag_Visibility_Target: value.trim() })
+  }
+  function byTag(visible: boolean) {
+    if (!tag) return
+    run(
+      config.change({
+        Toolbar_Tag_Visibility_State_Enabled: visible,
+        Toolbar_Tag_Visibility_State_Disabled: !visible,
+      }),
+    )
+    change({ Tag: { tag, visible } })
+  }
   function change(action: EyeAction) {
     report = ''
     run(
@@ -64,11 +78,12 @@
         label={label('Tag')}
         placeholder={label('Tag')}
         value={tag}
-        oncommit={(value) => (tag = value.trim())}
+        disabled={!config.value}
+        oncommit={commitTag}
       />
       <div class="line">
         {#each [true, false] as visible (visible)}
-          <Button disabled={!tag} onclick={() => change({ Tag: { tag, visible } })}>
+          <Button disabled={!tag} onclick={() => byTag(visible)}>
             {label(visible ? 'ShowTag' : 'HideTag')}
           </Button>
         {/each}
