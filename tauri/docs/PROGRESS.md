@@ -264,6 +264,9 @@ The undo test keeps two keys in the same time window. The hover test checks both
 tooltip request and teardown just before the next request. The 37 WebKit and 49 Chromium
 tests passed. The editor uses the original delays.
 
+Collision creation also checks layers missing from the preview. The test cases cover
+an external addition and a previously saved member removed by undo.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

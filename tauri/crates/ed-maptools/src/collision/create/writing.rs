@@ -9,7 +9,7 @@ use super::{
 };
 use ed_map::{
     entities::Role,
-    havok_banks::{read_template, Layer},
+    havok_banks::{read_template, CollisionReview, Layer},
 };
 use sb_collision::{fall_shapes, naming::Naming, shapes};
 use sb_contract::{AppError, Result, TaskContext};
@@ -113,9 +113,11 @@ fn apply(cx: &TaskContext, request: &Finish, guard: Claim, session: &Session) ->
         return Err(AppError::refused("No fall protection walls matched these options"));
     }
     for change in &changes {
+        cx.check()?;
         if let Some(review) = draft.originals.get(&change.name) {
-            cx.check()?;
             review.check(cx)?;
+        } else {
+            CollisionReview::check_new(cx, change.map, &change.name)?;
         }
     }
     let files = changes.iter().map(|f| f.name.clone()).collect();

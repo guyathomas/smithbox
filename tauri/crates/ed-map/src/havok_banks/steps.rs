@@ -6,7 +6,7 @@ use sb_edit::Edit;
 use sb_havok::HavokDocument;
 use sb_settings::Localization;
 
-use super::files::{Content, HavokFile, Layer};
+use super::files::{Archive, Content, HavokFile, Layer};
 use super::store::{view_of, HavokFiles};
 use crate::session::{history, FileKind};
 
@@ -26,6 +26,29 @@ pub struct HavokStep {
     description: Description,
 }
 
+/// A removed file still belongs to its old archive until the map closes.
+/// Use the same destination for the preflight and the undoable edit.
+pub(super) fn destination<'a>(
+    archives: &[(DocId, &'a Archive)],
+    kind: FileKind,
+    name: &str,
+) -> Result<(DocId, &'a Archive, Option<&'a HavokFile>)> {
+    for &(doc, archive) in archives {
+        if let Some(file) = archive.find(name) {
+            return Ok((doc, archive, Some(file)));
+        }
+    }
+    for &(doc, archive) in archives {
+        if archive.takes(name) {
+            return Ok((doc, archive, None));
+        }
+    }
+    Err(match Layer::of(name).filter(|_| kind == FileKind::Collision) {
+        Some(layer) => AppError::refused(format!("The map cannot store {name} as a {layer:?} collision")),
+        None => AppError::refused(format!("The map has no binder for {name}")),
+    })
+}
+
 /// `None` without files.
 pub fn replace_files(
     project: &Project,
@@ -39,17 +62,10 @@ pub fn replace_files(
     let archives = store.archives(map, kind);
     let mut changes = Vec::with_capacity(files.len());
     for NewContent { name, document } in files {
-        let known = archives.iter().find_map(|(doc, archive)| Some((*doc, archive.find(&name)?)));
-        if let Some((_, HavokFile { content: Content::Stored, .. })) = known {
+        let (doc, _, known) = destination(&archives, kind, &name)?;
+        if let Some(HavokFile { content: Content::Stored, .. }) = known {
             return Err(AppError::invalid(format!("{name} has to be read before it is changed")));
         }
-        let doc = known.map(|(doc, _)| doc);
-        let new = || archives.iter().find(|(_, archive)| archive.takes(&name)).map(|(doc, _)| *doc);
-        let no_place = || match Layer::of(&name).filter(|_| kind == FileKind::Collision) {
-            Some(layer) => AppError::refused(format!("The map cannot store {name} as a {layer:?} collision")),
-            None => AppError::refused(format!("The map has no binder for {name}")),
-        };
-        let doc = doc.or_else(new).ok_or_else(no_place)?;
         changes.push((doc, name, document.map_or(Content::Absent, Content::Document)));
     }
     Ok(HavokStep::new(view, changes, description))
