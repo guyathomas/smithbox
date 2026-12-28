@@ -322,6 +322,9 @@ A new desktop page retires the previous page’s viewports. Recording saves foll
 interactive panel across reloads. A detached capture leaves a recovered take alone.
 The last retired map panel releases its pending placement.
 
+First Person shows the C# waiting instruction during a collision build. The browser test
+checks the instruction and the Cancel button while picking.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

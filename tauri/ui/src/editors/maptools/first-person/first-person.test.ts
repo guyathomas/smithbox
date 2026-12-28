@@ -14,6 +14,8 @@ test('Cancel Pick releases the viewport during a rebuild even if collision loadi
     ...texts,
     MAP_FirstPerson_Pick: 'Pick spawn',
     MAP_FirstPerson_Pick_Cancel: 'Cancel pick',
+    MAP_FirstPerson_Status_Picking: 'Click to place the spawn',
+    MAP_FirstPerson_Status_Picking_Wait: 'Wait for the collision to finish',
     MAP_FirstPerson_Build: 'Build collision',
     MAP_FirstPerson_Building: 'Building collision',
     MAP_FirstPerson_Collision_Loading_Off: 'Loading disabled',
@@ -75,9 +77,12 @@ test('Cancel Pick releases the viewport during a rebuild even if collision loadi
   render(Panel, { of: FirstPerson, project: 3298 })
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   await button('Pick spawn').click()
+  await expect.element(page.getByText('Click to place the spawn')).toBeVisible()
   await button('Build collision').click()
   try {
     await expect.element(page.getByText('Building collision', { exact: true })).toBeVisible()
+    await expect.element(page.getByText('Wait for the collision to finish')).toBeVisible()
+    await expect.element(page.getByText('Click to place the spawn')).not.toBeInTheDocument()
     await expect.element(button('Cancel pick')).toBeEnabled()
     settings.MapEditor_ModelLoad_Collisions = false
     mock.emit({ kind: 'settings-changed', keys: ['MapEditor_ModelLoad_Collisions'] })
