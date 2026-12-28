@@ -374,9 +374,9 @@ What differs there, for who writes tests:
 - a file that was deleted is told as created or renamed once more
 - WebKit puts the focus into text fields that a pressed pointer enters
 
-`pnpm test` has 65 failures of 1,632 there, with and without the fixes of that day. 44 press Ctrl or Home where a Mac uses Command. The other
-21 were not all explained: the clipboard, Shift+F10 for a menu, and the locked pointer of the 3D view don't work in the test browser
-on a Mac.
+In that run, 65 of 1,632 UI tests failed. Of these, 44 used Ctrl or Home in place of Command.
+New checks use the platform modifier. Replace uses Command+Shift+H on macOS so the shell can leave
+Command+H to Hide. The editor and shell shortcut checks passed in Chromium on Linux.
 
 ## Known and still open
 

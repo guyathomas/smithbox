@@ -55,7 +55,7 @@ export function menuItems(core: Core, { hosts, line, folds }: Where): MenuItem[]
     '-',
     { label: t('CODE_Menu_Find'), shortcut: `${modifier}+F`, onselect: () => finder.show(false) },
     ...only(editable, [
-      { label: t('CODE_Menu_Replace'), shortcut: `${modifier}+H`, onselect: () => finder.show(true) },
+      { label: t('CODE_Menu_Replace'), shortcut: finder.replaceShortcut.label, onselect: () => finder.show(true) },
     ]),
     {
       label: t('CODE_Menu_Go_To_Bracket'),

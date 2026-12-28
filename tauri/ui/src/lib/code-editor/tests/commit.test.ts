@@ -6,7 +6,7 @@ import { render } from 'vitest-browser-svelte'
 import { finishEdits } from '$lib/kit'
 import { flushCodeEditors, pendingCodeEdits } from '..'
 import type { CodeDoc, CodeEdit, CommitResult, EditStatus, Refusal } from '../types'
-import { doc, keys, later, open, type Target } from './drive'
+import { doc, keys, later, open, replaceKeys, type Target } from './drive'
 import LiveHost from './LiveHost.svelte'
 
 const applied = (version: number): CommitResult => ({ state: 'applied', version })
@@ -72,7 +72,7 @@ test('what belongs to the editor is not elsewhere', async () => {
   await click(8)
   await keys('{End}p')
   await screen.getByRole('option').click()
-  await keys('{ControlOrMeta>}h{/ControlOrMeta}')
+  await keys(replaceKeys)
   await screen.getByRole('textbox', { name: 'CODE_Find_Hint' }).click()
   await keys('a')
   await screen.getByRole('button', { name: 'CODE_Find_Next_TT' }).click()

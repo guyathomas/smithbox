@@ -57,7 +57,22 @@ interface Search {
   found: Promise<Found | null> | Found
 }
 
+/** macOS reserves Command+H for Hide. The menu, CodeMirror and the find bar share the replacement shortcut. */
+function replaceShortcut() {
+  const mac = navigator.platform.startsWith('Mac')
+  return {
+    key: mac ? 'Cmd-Shift-h' : 'Ctrl-h',
+    label: mac ? 'Cmd+Shift+H' : 'Ctrl+H',
+    matches: ({ key, ctrlKey, metaKey, shiftKey, altKey }: KeyboardEvent) =>
+      key.toLowerCase() === 'h' &&
+      !altKey &&
+      (mac ? metaKey && shiftKey && !ctrlKey : ctrlKey && !shiftKey && !metaKey),
+  }
+}
+
 export class Finder {
+  readonly replaceShortcut = replaceShortcut()
+
   open = $state(false)
   replacing = $state(false)
   query = $state<Query>({ text: '', matchCase: false, wholeWord: false, regex: false })

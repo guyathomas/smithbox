@@ -33,7 +33,7 @@
     if (name === 'escape') finder.close()
     else if (name === 'f3') void finder.step(!event.shiftKey)
     else if (withCtrl(event) && !event.shiftKey && name === 'f') finder.ask(false)
-    else if (withCtrl(event) && !event.shiftKey && name === 'h') finder.ask(!readonly)
+    else if (finder.replaceShortcut.matches(event)) finder.ask(!readonly)
     else return
     event.preventDefault()
     // Not also the dialog around the editor

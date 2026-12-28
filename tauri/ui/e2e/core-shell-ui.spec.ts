@@ -13,6 +13,20 @@ async function open(page: Page, query = '') {
   await expect(page.getByRole('listbox', { name: 'Rows of view 1' }).getByRole('option').first()).toContainText('10000')
 }
 
+test('the Mac shell leaves Hide available and still suppresses browser history', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'platform', { value: 'MacIntel' }))
+  await open(page)
+  const canceled = await page.evaluate(() => {
+    const press = (mods: KeyboardEventInit) => {
+      const event = new KeyboardEvent('keydown', { key: 'h', code: 'KeyH', bubbles: true, cancelable: true, ...mods })
+      document.body.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+    return { hide: press({ metaKey: true }), history: press({ ctrlKey: true }) }
+  })
+  expect(canceled).toEqual({ hide: false, history: true })
+})
+
 test('tabs and edges are dragged, and the page finds them again', async ({ page }) => {
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
@@ -57,17 +71,17 @@ test('tabs and edges are dragged, and the page finds them again', async ({ page 
   expect(problems).toEqual([])
 })
 
-test('the rail is put in another order with Ctrl', async ({ page }) => {
+test('the rail is put in another order with the platform modifier', async ({ page }) => {
   await open(page)
   const rail = page.locator('[data-rail]')
   const [first, second] = [(await rail.nth(0).boundingBox())!, (await rail.nth(1).boundingBox())!]
-  await page.keyboard.down('Control')
+  await page.keyboard.down('ControlOrMeta')
   await page.mouse.move(second.x + 10, second.y + 10)
   await page.mouse.down()
   await page.mouse.move(first.x + 10, first.y + 20, { steps: 4 })
   await page.mouse.move(first.x + 10, first.y + 6, { steps: 4 })
   await page.mouse.up()
-  await page.keyboard.up('Control')
+  await page.keyboard.up('ControlOrMeta')
   await expect(rail.nth(0)).toHaveAttribute('data-rail', 'text')
   // Without going there
   await expect(page.locator('[data-editor-shown]')).toHaveAttribute('data-editor', 'param')

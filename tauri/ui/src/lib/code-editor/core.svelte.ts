@@ -394,7 +394,7 @@ export class Core {
       { key: 'Mod-/', run: toggleComment },
       { key: 'Mod-Shift-\\', run: goToBracket },
       { key: 'Mod-f', run: find(false) },
-      { key: 'Mod-h', run: find(true) },
+      { key: this.finder.replaceShortcut.key, run: find(true) },
       { key: 'F3', run: step(true), shift: step(false) },
     ]
     if (this.options.script) {
@@ -431,7 +431,7 @@ export class Core {
   private pointer(): Extension {
     /** Shift and Alt only mean something in a text that has the keyboard already. */
     let active = false
-    const adds = (event: MouseEvent) => active && event.altKey && !event.ctrlKey
+    const adds = (event: MouseEvent) => active && event.altKey && !event.ctrlKey && !event.metaKey
     return [
       EditorView.clickAddsSelectionRange.of(adds),
       pressForLines,

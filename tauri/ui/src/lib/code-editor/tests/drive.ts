@@ -49,11 +49,17 @@ export function later<T>() {
 const viewIn = (container: Element) => EditorView.findFromDOM(container.querySelector<HTMLElement>('.cm-editor')!)!
 
 export const keys = (what: string) => userEvent.keyboard(what)
+export const replaceKeys = navigator.platform.startsWith('Mac')
+  ? '{Meta>}{Shift>}h{/Shift}{/Meta}'
+  : '{Control>}h{/Control}'
 
 /** Mouse and keys for what is on the page, found by its `EditorView`. */
 function pointer(container: Element) {
   const view = () => viewIn(container)
-  const at = (offset: number) => {
+  const at = async (offset: number) => {
+    // WebKit can still be drawing fallback glyphs on the first press. Their widths move the word under the pointer.
+    const style = getComputedStyle(view().contentDOM)
+    await document.fonts.load(`${style.fontSize} ${style.fontFamily}`)
     const box = view().coordsForChar(offset) ?? view().coordsAtPos(offset)!
     const { left, top } = view().contentDOM.getBoundingClientRect()
     // Left of the middle, so that a click goes before the character
@@ -63,9 +69,9 @@ function pointer(container: Element) {
   return {
     /** As in `stateOf`: with the carets in it. */
     shown: () => marked(view().state),
-    click: (offset: number, options: Click = {}) =>
-      userEvent.click(view().contentDOM, { position: at(offset), ...options }),
-    hover: (offset: number) => userEvent.hover(view().contentDOM, { position: at(offset) }),
+    click: async (offset: number, options: Click = {}) =>
+      userEvent.click(view().contentDOM, { position: await at(offset), ...options }),
+    hover: async (offset: number) => userEvent.hover(view().contentDOM, { position: await at(offset) }),
     view,
   }
 }
