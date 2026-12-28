@@ -24,10 +24,14 @@ sb-io.workspace = true
 sb-msb.workspace = true
 sb-mapfiles.workspace = true
 sb-params.workspace = true
+sb-render.workspace = true
 sb-havok.workspace = true
 sb-nav.workspace = true
 sb-navmesh.workspace = true
+sb-viewport = { path = "../sb-viewport" }
+ed-material.workspace = true
 ed-param.workspace = true
+ed-preview.workspace = true
 ed-text.workspace = true
 fancy-regex.workspace = true
 indexmap.workspace = true

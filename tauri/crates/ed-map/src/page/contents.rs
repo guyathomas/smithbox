@@ -1,7 +1,7 @@
 //! What is in the map that a view shows, as a tree (`MapContentView.cs`, `MapEntityTypeCache.cs`).
 
 use std::collections::{HashMap, HashSet};
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock};
 
 use sb_contract::event::ViewChange;
 use sb_contract::list::{ListContent, ListSelection};
@@ -572,6 +572,12 @@ pub fn show_objects(project: &mut Project, view: u32, objects: &[u32], visible: 
     }
     emit(project, view, ViewChange::Filter);
     Ok(())
+}
+
+/// All objects that the user hid in the viewports.
+pub fn hidden_objects(project: &Project) -> &HashSet<u32> {
+    static NONE: LazyLock<HashSet<u32>> = LazyLock::new(HashSet::new);
+    project.parts.get::<Lists>().map_or(&NONE, |lists| &lists.hidden)
 }
 
 /// Whether the user hid an object of a map in the viewports (`Entity.EditorVisible`).

@@ -11,7 +11,10 @@ pub mod page;
 pub mod param_links;
 pub mod placement_rules;
 pub mod props;
+pub mod scene;
 pub mod session;
+
+extern crate self as ed_map;
 
 use sb_contract::Registry;
 
@@ -28,4 +31,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-map/page", page::register);
     r.module("ed-map/param-links", param_links::register);
     r.module("ed-map/props", props::register);
+    r.module("ed-map/scene", scene::register);
 }

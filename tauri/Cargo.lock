@@ -1376,7 +1376,9 @@ name = "ed-map"
 version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
+ "ed-material",
  "ed-param",
+ "ed-preview",
  "ed-text",
  "fancy-regex",
  "indexmap",
@@ -1396,7 +1398,9 @@ dependencies = [
  "sb-navmesh",
  "sb-params",
  "sb-project",
+ "sb-render",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "tracing",
