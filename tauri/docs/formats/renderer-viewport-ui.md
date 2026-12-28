@@ -59,6 +59,8 @@ typed or dragged until then.
 - The current one of a few choices has a tick, also for the mode, space and origin of the handles.
 - An editor without entries in Settings has no empty Settings menu.
 - The numbers over the picture are read four times a second. In the C# they change with every frame.
+- Narrow or short docks keep the centre clear by placing frame timings at the bottom. Use the question mark
+  to read the camera controls in these docks. Escape closes the help. Expanding the dock restores the overlay.
 - "Unload" of a resource that isn't loaded can't be pressed. The access level of one is empty.
 - "Mesh Providers" are the models, collision and navmeshes that are in use. The C# has a list of its own for them, with the same names.
 - A grid can't be moved while it is hidden, so that warning is left out: moving shows the grid, and hiding it
@@ -66,7 +68,7 @@ typed or dragged until then.
 
 ## Left to others
 
-- The rendering tool with all its settings: [renderer-rendering-tool](../packages/renderer-rendering-tool.md).
+- See the [rendering tool](../packages/renderer-rendering-tool.md) for its settings.
 - The compass itself: maptools-visibility-overlays. Its switch and its settings are here.
 - The hints for the increments, the active map, the quick view and the labels of dummies and nodes: the map and model editors, with `lines`,
   `menus` and `children`. The switches are here.

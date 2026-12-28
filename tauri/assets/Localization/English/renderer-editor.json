@@ -1,0 +1,31 @@
+{
+  "Entries": [
+    { "Key": "MAP_CameraRecord_Playing", "Text": "Playing {0} at {1} s" },
+    { "Key": "MAP_CameraRecord_Retry", "Text": "Retry save" },
+    { "Key": "MAP_CameraRecord_Unsaved", "Text": "Unsaved clip. Open Record Camera to retry." },
+    { "Key": "MAP_CameraRecord_Capture_Rate", "Text": "Samples per second" },
+    { "Key": "MAP_CameraRecord_Smooth_Seconds", "Text": "Smoothing window (seconds)" },
+    { "Key": "MODEL_DisplayRotation_Speed", "Text": "Speed (°/s)" },
+    { "Key": "VIEWPORT_Editor_Camera", "Text": "Camera" },
+    { "Key": "VIEWPORT_Editor_Grids", "Text": "Grids" },
+    { "Key": "VIEWPORT_Editor_Resources", "Text": "Resources" },
+    { "Key": "VIEWPORT_Editor_Frame_Active", "Text": "Frame active map" },
+    { "Key": "VIEWPORT_Editor_Map_Count", "Text": "{0} of {1} objects visible" },
+    { "Key": "VIEWPORT_Editor_Map_Meshes", "Text": "{0} objects with loaded meshes" },
+    { "Key": "VIEWPORT_Editor_Map_Filters", "Text": "Object filters" },
+    { "Key": "VIEWPORT_Editor_Map_Presets", "Text": "Filter presets" },
+    { "Key": "VIEWPORT_Editor_Map_Layers", "Text": "Collision layers" },
+    { "Key": "VIEWPORT_Editor_Map_Low", "Text": "Low detail" },
+    { "Key": "VIEWPORT_Editor_Map_High", "Text": "High detail" },
+    { "Key": "VIEWPORT_Editor_Map_Fall", "Text": "Fall protection" },
+    { "Key": "VIEWPORT_Editor_Map_Regions", "Text": "Region types" },
+    { "Key": "VIEWPORT_Editor_Map_Layer_Tip", "Text": "Select at least one collision layer." },
+    { "Key": "VIEWPORT_Editor_Map_Region", "Text": "{0} ({1})" },
+    { "Key": "VIEWPORT_Editor_Panel", "Text": "Viewport" },
+    { "Key": "VIEWPORT_Editor_Frame_Selection", "Text": "Frame selection" },
+    { "Key": "VIEWPORT_Editor_Frame_All", "Text": "Frame all" },
+    { "Key": "VIEWPORT_Editor_Triangles", "Text": "{0} meshes, {1} triangles" },
+    { "Key": "VIEWPORT_Editor_Reload", "Text": "Reload viewport" },
+    { "Key": "VIEWPORT_Editor_Loading", "Text": "Opening viewport…" }
+  ]
+}

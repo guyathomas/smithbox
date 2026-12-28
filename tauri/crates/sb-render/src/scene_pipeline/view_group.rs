@@ -16,7 +16,7 @@ pub struct ViewLayout {
     gpu: Arc<Gpu>,
     layout: BindGroupLayout,
     /// In place of textures that aren't there
-    no_depth: TextureView,
+    pub(super) no_depth: TextureView,
     no_color: TextureView,
     no_volume: TextureView,
     no_clusters: Buffer,
@@ -63,7 +63,7 @@ impl ViewLayout {
             .zip(types)
             .map(|(binding, ty)| wgpu::BindGroupLayoutEntry {
                 binding,
-                visibility: ShaderStages::VERTEX_FRAGMENT | ShaderStages::COMPUTE,
+                visibility: ShaderStages::VERTEX_FRAGMENT,
                 ty,
                 count: None,
             })
@@ -93,15 +93,6 @@ impl ViewLayout {
             no_volume: volume.ok_or_else(no_memory)?.create_view(&Default::default()),
             no_clusters: buffer(gpu, "no light clusters", 16, BufferUsages::STORAGE)?,
         })
-    }
-
-    pub(crate) fn gpu(&self) -> &Arc<Gpu> {
-        &self.gpu
-    }
-
-    /// Of group 0
-    pub(crate) fn layout(&self) -> &BindGroupLayout {
-        &self.layout
     }
 
     /// The groups of every pipeline that draws a renderable, for [`RenderPipelineDesc`](crate::gpu_core::RenderPipelineDesc)

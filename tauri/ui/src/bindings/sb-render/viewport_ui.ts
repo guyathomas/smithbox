@@ -130,6 +130,10 @@ export type MeasuredExposure = {
  */
 mean: number, now: number, target: number, };
 
+export type ModelPreviewEntry = { id: string, kind: ModelPreviewKind, mapId: string | null, };
+
+export type ModelPreviewKind = "Character" | "Asset" | "MapPiece";
+
 export type MonitorTab = "Resources" | "Meshes";
 
 /**
@@ -257,8 +261,14 @@ volumeExposure: number,
  */
 lights: number, };
 
+export type ViewportPicture = { viewport: ViewportId, size: [number, number], hideHelpers: boolean, stable: boolean, };
+
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {
+  'viewport/capture': 'task',
+  'viewport/model-thumbnail': 'task',
+  'viewport/clear-thumbnails': 'edit',
+  'viewport/release': 'edit',
   'viewport/info': 'query',
   'viewport/frame-times': 'query',
   'viewport/loads': 'query',
@@ -272,6 +282,14 @@ export const kinds = {
 } as const
 
 declare module '$lib/api' {
+  interface ProjectCommands {
+    'viewport/clear-thumbnails': { args: null; result: null }
+    'viewport/release': { args: ViewportId; result: null }
+  }
+  interface ProjectTasks {
+    'viewport/capture': { args: ViewportPicture; result: ArrayBuffer }
+    'viewport/model-thumbnail': { args: ModelPreviewEntry; result: ArrayBuffer }
+  }
   interface AppCommands {
     'viewport/info': { args: ViewportId; result: ViewportInfo }
     'viewport/frame-times': { args: ViewportId; result: FrameNumbers }

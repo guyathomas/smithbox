@@ -9,14 +9,14 @@ use std::sync::{Arc, Mutex};
 
 use common::gpu;
 use sb_contract::ProjectType;
-use sb_io::{Matrix4x4, Vector3};
+use sb_io::{Matrix4x4, Vector3, Vector4};
 use sb_render::gpu_core::*;
 use sb_render::presenter::TARGET_FORMAT;
 use sb_render::scene_core::*;
 use sb_render::scene_pipeline::SHADERS;
 use sb_render::scene_pipeline::*;
 use sb_render::textures::TableSizes;
-use sb_settings::ViewportSettings;
+use sb_settings::{RenderFilter, ViewportSettings};
 use sb_viewport::{BoundingBox, CameraView, ViewMode, ViewportRect};
 use wgpu::{BlendState, IndexFormat, TextureFormat};
 
@@ -62,6 +62,9 @@ const FILES: ShaderFiles = &[
         }
 
         @fragment fn fs_main(in: Varyings) -> Targets {
+            if kind == 5u {
+                return Targets(Colour(in), vec4<f32>(1.0,0.0,0.0,1.0), vec4<f32>(0.0), vec4<f32>(0.0), vec4<f32>(0.0));
+            }
             return Targets(Colour(in), vec4<f32>(0.25, 0.5, 0.75, 1.0), vec4<f32>(1.0), vec4<f32>(0.5), in.colour);
         }
         @fragment fn fs_overlay(in: Varyings) -> @location(0) vec4<f32> { return Colour(in); }
@@ -97,6 +100,9 @@ enum Kind {
     Plain = 0,
     ShowsDepth = 1,
     Inverts = 2,
+    Depth = 3,
+    Collision = 4,
+    Mirror = 5,
 }
 
 impl Stage {
@@ -126,7 +132,7 @@ impl Stage {
         let constants = if entry == "fs_main" { constants.with(LINEAR_OUTPUT, true) } else { constants };
         let desc = RenderPipelineDesc {
             constants,
-            fragment: Some(entry),
+            fragment: (entry != "depth").then_some(entry),
             vertices: Some(VertexLayout {
                 stride: 12,
                 step: wgpu::VertexStepMode::Vertex,
@@ -173,9 +179,21 @@ impl Stage {
         if number != 0 {
             pipelines.picking = Some(self.pipeline("fs_pick", kind, reach, picking_targets()));
         }
+        if matches!(kind, Kind::Depth | Kind::Collision) {
+            pipelines.depth = Some(self.pipeline("depth", kind, 0, vec![]));
+            if kind == Kind::Depth {
+                pipelines.shadow = pipelines.depth.clone();
+            }
+        }
         let unit = Vector3::new(1.0, 1.0, 0.0);
         let mut renderable = Renderable::new(BoundingBox::new(-unit, unit).transform(&world), mesh, pipelines);
         renderable.order = order;
+        if kind == Kind::Depth {
+            renderable.filter = RenderFilter::MapPiece;
+        } else if kind == Kind::Collision {
+            renderable.filter = RenderFilter::Collision;
+        }
+        renderable.can_glow = true;
         renderable.selects = (number != 0).then_some(SelectableId(number));
         let id = self.scene.add(set, renderable);
         let data = InstanceData { material: material.index(16), entity: id.entity(), ..InstanceData::new(world) };
@@ -204,7 +222,6 @@ impl Stage {
             lighting: None,
             part_lighting: &[],
             lights: &[],
-            luts: None,
             tables: LightTables::default(),
             material_time: 0.0,
             nav_volume_slice: NavVolumeSlice::default(),
@@ -218,9 +235,33 @@ impl Stage {
     }
 
     fn draw(&self, pipeline: &mut ScenePipeline, size: u32) -> Picture {
+        self.draw_with(pipeline, size, None)
+    }
+
+    fn draw_with(&self, pipeline: &mut ScenePipeline, size: u32, lighting: Option<&MapLighting>) -> Picture {
         let target = presenter_target(&self.gpu, size);
         let view = target.create_view(&Default::default());
-        assert!(self.with_input(size, |input| pipeline.draw(&self.scene, input, &view)));
+        assert!(self.with_input(size, |input| pipeline.draw(&self.scene, &FrameInput { lighting, ..*input }, &view)));
+        Picture(read_texture(&self.gpu, &target).unwrap())
+    }
+
+    /// The unit quad covers this camera at z=0. The depth is 0.1 there and 0 at infinity.
+    fn perspective(&self, pipeline: &mut ScenePipeline, size: u32, lighting: &MapLighting) -> Picture {
+        let target = presenter_target(&self.gpu, size);
+        let output = target.create_view(&Default::default());
+        self.with_input(size, |input| {
+            let mut view = input.view;
+            view.mode = ViewMode::Perspective;
+            view.view = Matrix4x4::from_translation(-Vector3::UNIT_Z);
+            view.drawn_view = view.view;
+            view.projection.m33 = 0.0;
+            view.projection.m34 = -1.0;
+            view.projection.m43 = 0.1;
+            view.projection.m44 = 0.0;
+            view.view_projection = view.view * view.projection;
+            let input = FrameInput { view, lighting: Some(lighting), ..*input };
+            assert!(pipeline.draw(&self.scene, &input, &output));
+        });
         Picture(read_texture(&self.gpu, &target).unwrap())
     }
 
@@ -312,6 +353,129 @@ fn a_frame_is_drawn_in_order() {
 }
 
 type Seen = Arc<Mutex<Vec<String>>>;
+
+#[test]
+fn snap_reduces_visible_surfaces_and_hidden_collision_to_planes() {
+    let Some(gpu) = gpu() else { return };
+    let mut stage = Stage::new(&gpu);
+    stage.add(RenderSet::Scene, 42, [[0.0, 0.0], [8.0, 16.0]], 0.65, [0.5; 4], (Kind::Depth, DrawOrder::Opaque, 0));
+    stage.add(
+        RenderSet::Scene,
+        43,
+        [[8.0, 0.0], [16.0, 16.0]],
+        0.35,
+        [0.5; 4],
+        (Kind::Collision, DrawOrder::Opaque, 0),
+    );
+    stage.scene.show(RenderFilter::Collision, false);
+    let pipeline = stage.pipeline_of();
+    let snap =
+        |request: &SnapDepthRequest| stage.with_input(SIZE, |input| pipeline.snap_depth(&stage.scene, input, request));
+    let bounds = |x| {
+        let center = Vector3::new(x, 0.0, 0.0);
+        BoundingBox::new(center - Vector3::splat(0.1), center + Vector3::splat(0.1))
+    };
+    let mut request = SnapDepthRequest {
+        direction: Vector3::UNIT_Z,
+        max_distance: 5.0,
+        groups: vec![bounds(-0.5), bounds(0.5)],
+        target_meshes: true,
+        ..Default::default()
+    };
+    let first = snap(&request).unwrap();
+    assert!((first[0].unwrap() - 0.65).abs() < 1e-4);
+    assert_eq!(first[1], None);
+    request.max_distance = 0.1;
+    request.groups[1] = BoundingBox::new(Vector3::UNIT_Z, Vector3::UNIT_Z);
+    assert_eq!(snap(&request).unwrap(), vec![None; 2]);
+    request.max_distance = 5.0;
+    request.groups[1] = bounds(0.5);
+    request.target_collision = true;
+    request.excluded.insert(SelectableId(42));
+    let next = snap(&request).unwrap();
+    assert_eq!(next[0], None);
+    assert!((next[1].unwrap() - 0.35).abs() < 1e-4);
+    request.target_meshes = false;
+    request.target_collision = false;
+    assert_eq!(snap(&request).unwrap(), vec![None; 2]);
+    request.direction.x = f32::NAN;
+    assert!(snap(&request).is_err());
+}
+
+struct DepthRead {
+    tester: IconOcclusion,
+    answer: Arc<Mutex<Vec<bool>>>,
+}
+
+impl ScenePass for DepthRead {
+    fn name(&self) -> &'static str {
+        "Read depths"
+    }
+    fn prepare(&mut self, frame: &mut Frame, _scene: &RenderScene, textures: &mut ViewTextures) {
+        if !frame.input.settings.Viewport_Shadows {
+            assert!(textures.shadow_map.is_none() && textures.rain_map.is_none());
+            return;
+        }
+        assert!(textures.shadow_map.is_some());
+        assert_eq!(frame.params.shadow_texture, 1);
+        assert_eq!(frame.params.shadow_cascade_count, 1);
+        assert_eq!(frame.depth.cascade_count, 1);
+        assert_eq!(frame.depth.ends[0], frame.params.shadow_splits.x);
+        assert!(textures.rain_map.is_some());
+        assert_eq!(frame.params.rain_texture, 1);
+        assert_eq!(frame.depth.rain.unwrap().1, 1);
+    }
+    fn report(&self, frame: &Frame, look: &mut FrameLook) {
+        if frame.input.settings.Viewport_Shadows {
+            assert_eq!(look.shadow_ends, [frame.depth.ends[0]]);
+            let (center, drawn) = look.rain.unwrap();
+            assert_eq!([center.x, center.z], frame.depth.rain.unwrap().0);
+            assert_eq!(drawn, 1);
+        }
+    }
+    fn after_scene(&mut self, draw: &mut SceneDraw) {
+        let answer = self.answer.clone();
+        let points = [
+            Vector4::new(0.25, 0.5, 0.4, 0.0),
+            Vector4::new(0.25, 0.5, 0.8, 0.0),
+            Vector4::new(0.49, 0.5, 0.4, 2.0),
+            Vector4::new(0.75, 0.5, 0.4, 0.0),
+        ];
+        assert!(self.tester.test(draw, &points, move |flags| *answer.lock().unwrap() = flags));
+    }
+}
+
+#[test]
+fn sun_rain_and_icon_depth_passes_run_and_allow_partial_icon_visibility() {
+    let Some(gpu) = gpu() else { return };
+    let mut stage = Stage::new(&gpu);
+    stage.add(RenderSet::Scene, 42, [[0.0, 0.0], [8.0, 16.0]], 0.65, [0.5; 4], (Kind::Depth, DrawOrder::Opaque, 0));
+    stage.settings.Viewport_Render_Mode = 1;
+    stage.settings.Viewport_Map_Lighting = true;
+    stage.settings.Viewport_Post_Effects = true;
+    stage.settings.Viewport_Shadows = true;
+    stage.settings.Viewport_Shadow_Resolution = 256;
+    stage.settings.Viewport_Post_Wet = true;
+    stage.settings.Viewport_Post_Wet_Rain_Mask = true;
+    let mut light = MapLighting { exposure: 1.0, ..Default::default() };
+    light.sun.diffuse.w = 1.0;
+    light.post_effects.wet.wetness = 1.0;
+    light.post_effects.wet.albedo_rate = 1.0;
+    let mut pipeline = stage.pipeline_of();
+    let answer = Arc::new(Mutex::new(vec![]));
+    let tester = IconOcclusion::new(&stage.resources).unwrap();
+    pipeline.add_pass(Box::new(DepthRead { tester, answer: answer.clone() }));
+    for _ in 0..2 {
+        stage.draw_with(&mut pipeline, SIZE, Some(&light));
+        assert_eq!(*answer.lock().unwrap(), vec![false, true, true, true]);
+        assert!(!pipeline.look().shadow_ends.is_empty() && pipeline.look().shadow_ends.is_sorted());
+        answer.lock().unwrap().clear();
+    }
+    stage.settings.Viewport_Shadows = false;
+    stage.settings.Viewport_Post_Wet_Rain_Mask = false;
+    stage.draw_with(&mut pipeline, SIZE, Some(&light));
+    assert!(pipeline.look().shadow_ends.is_empty() && pipeline.look().rain.is_none());
+}
 
 /// Says when it was called, and draws the shadow map that the scene can read
 struct Notes {
@@ -514,12 +678,15 @@ fn effects_follow_each_other_and_what_adds_light_waits_for_the_end() {
     stage.settings.Viewport_Post_Effects = false;
     assert_eq!(stage.draw(&mut pipeline, SIZE).at(1, 1), [20; 3]);
     assert_eq!(took(), Vec::<String>::new());
+    assert!(pipeline.effects().is_empty());
 
     stage.settings.Viewport_Post_Effects = true;
     let order = ["adds first writes", "doubles writes", "measures", "adds last"];
     // (0.04 + 0.06) * 2, and 0.125 twice
     assert_eq!(stage.draw(&mut pipeline, SIZE).at(1, 1), shown(0.45));
     assert_eq!(took(), order);
+    let names = ["adds first", "doubles", "measures", "adds last"];
+    assert!(pipeline.effects().windows(names.len()).any(|effects| effects == names));
     // As in the frame before, also from the other of the two textures and in another size
     pipeline.add_effect(Effect::new(&stage, &seen, "adds more", Adds, 1.0, 0.9));
     pipeline.add_effect(Effect::new(&stage, &seen, "adds too much", Adds, 1.0, 0.05));
@@ -533,6 +700,7 @@ fn effects_follow_each_other_and_what_adds_light_waits_for_the_end() {
     pipeline.add_effect(view);
     assert_eq!(stage.draw(&mut pipeline, SIZE).at(1, 1), [50; 3]);
     assert_eq!(took(), ["shows writes"]);
+    assert_eq!(pipeline.effects(), ["shows"]);
 }
 
 #[test]
@@ -541,6 +709,8 @@ fn only_the_scene_is_moved_by_parts_of_a_pixel() {
     let mut stage = Stage::new(&gpu);
     stage.settings.Viewport_Render_Mode = 1;
     stage.settings.Viewport_Post_Effects = true;
+    // Observe raw jitter with the test pass, before the real TAA resolve blends its neighbours.
+    stage.settings.Viewport_Post_Taa = false;
     // Its left edge is on the middle of a pixel, so that the smallest move changes it
     stage.add(RenderSet::Scene, 1, [[4.51, 0.0], [12.0, 8.0]], 0.5, [1.0, 1.0, 1.0, 1.0], PLAIN);
     stage.add(RenderSet::Overlay, 2, [[4.51, 8.0], [12.0, 16.0]], 0.5, [1.0, 1.0, 1.0, 1.0], PLAIN);
@@ -607,4 +777,331 @@ fn a_click_hits_what_is_in_front_and_lines_that_are_near() {
     let ids: Vec<RenderableId> = stage.scene.iter(Overlay).map(|(id, _)| id).collect();
     stage.scene.update(ids[0], |renderable| renderable.selects = None);
     assert_eq!(stage.pick(&mut pipeline, [1, 13], PickFrom::All), Some((None, 0.5)));
+}
+
+#[test]
+fn tone_curves_meter_bloom_glow_and_surface_values_reach_the_presenter() {
+    let Some(gpu) = gpu() else { return };
+    let mut stage = Stage::new(&gpu);
+    stage.add(RenderSet::Scene, 1, [[0.0, 0.0], [16.0, 16.0]], 0.75, [0.5, 0.5, 0.5, 1.0], PLAIN);
+    let mut pipeline = stage.pipeline_of();
+    let mut light = MapLighting { exposure: 1.0, tone_map_mode: 0, ..Default::default() };
+    light.post_effects.bloom.is_enabled = false;
+    light.post_effects.glow.is_enabled = false;
+    light.post_effects.anti_alias.kind = 4;
+    stage.settings.Viewport_Map_Lighting = true;
+    stage.settings.Viewport_Map_Lighting_Exposure_Scale = 1.0;
+    stage.settings.Viewport_Post_Effects = true;
+    stage.settings.Viewport_ToneMap_Exposure = 0.25;
+    stage.settings.Viewport_ToneMap_White_Point = 3.5;
+    let sample = |pipeline: &mut ScenePipeline, stage: &Stage, light: &MapLighting| {
+        stage.draw_with(pipeline, SIZE, Some(light)).at(8, 8)
+    };
+
+    // Editor mode ignores the game presentation controls, including viewport exposure.
+    assert_eq!(sample(&mut pipeline, &stage, &light), [50; 3]);
+    assert_eq!(pipeline.look().tone_map, ("Clamp", 3.5));
+    assert!(pipeline.effects().is_empty() && !pipeline.look().is_lit_by_map);
+    stage.settings.Viewport_Render_Mode = 1;
+    assert_eq!(sample(&mut pipeline, &stage, &light), [25; 3]);
+    stage.settings.Viewport_ToneMap_Exposure = 1.0;
+    light.tone_map_mode = 8;
+    light.reinhard_contrast = 2.0;
+    light.reinhard_white_balance = 2.0;
+    assert_eq!(sample(&mut pipeline, &stage, &light), [45; 3]);
+    assert_eq!(pipeline.look().tone_map, ("Reinhard", 4.0));
+    assert!(pipeline.look().is_lit_by_map);
+    light.tone_map_mode = 7;
+    let filmic = (0.25_f32 * (2.51 * 0.25 + 0.03) / (0.25 * (2.43 * 0.25 + 0.59) + 0.14)).sqrt();
+    assert_eq!(sample(&mut pipeline, &stage, &light), [(100.0 * filmic).round() as u32; 3]);
+    assert_eq!(pipeline.look().tone_map.0, "Filmic");
+    light.tone_map_mode = MapLighting::YEBIS_FILMIC;
+    let x = 0.246_f32;
+    let yebis = x * (6.2 * x + 0.5) / (x * (6.2 * x + 1.7) + 0.06);
+    assert_eq!(sample(&mut pipeline, &stage, &light), [(100.0 * yebis).round() as u32; 3]);
+    assert_eq!(pipeline.look().tone_map.0, "YebisFilmic");
+    light.tone_map_mode = MapLighting::BLOODBORNE;
+    let t = 1.0 - (-1.0342_f32 * 0.25).exp();
+    let bb = (t * (1.0 + 0.46387 * (t - 1.0)).powi(2)).powf(1.0 / 2.2);
+    assert_eq!(sample(&mut pipeline, &stage, &light), [(100.0 * bb).round() as u32; 3]);
+    assert_eq!(pipeline.look().tone_map, ("Bloodborne", 3.5));
+    light.tone_map_mode = 0;
+
+    // Mean log luminance of this flat field is -2. One stop more light takes 0.25 to 0.5.
+    light.auto_exposure = true;
+    light.middle_gray = -1.0;
+    light.post_effects.auto_exposure.adaption_max = 2.0;
+    assert_eq!(sample(&mut pipeline, &stage, &light), [71; 3]);
+    let meter = pipeline.exposure().expect("meter has completed before the picture was read");
+    assert!(pipeline.effects().contains(&"Auto Exposure"));
+    assert!((meter.ev - 1.0).abs() < 0.001 && (meter.mean_log + 2.0).abs() < 0.001 && meter.settled());
+    light.auto_exposure = false;
+    assert_eq!(sample(&mut pipeline, &stage, &light), [50; 3]);
+    assert!(pipeline.exposure().is_none());
+    assert!(!pipeline.effects().contains(&"Auto Exposure"));
+    light.post_effects.bloom =
+        Bloom { is_enabled: true, num_levels: 8, threshold: 0.0, alpha: 1.0, ..Default::default() };
+    assert_eq!(sample(&mut pipeline, &stage, &light), [71; 3]);
+    light.post_effects.glow = Glow { is_enabled: true, num_levels: 3, blur_rgb_scale: 0.5, ..Default::default() };
+    assert_eq!(sample(&mut pipeline, &stage, &light), [87; 3]);
+    light.post_effects.bloom.num_levels = 1;
+    assert_eq!(stage.draw_with(&mut pipeline, 15, Some(&light)).at(7, 7), [87; 3]);
+
+    // These values are presentation space, so neither the older bank's correction nor exposure applies.
+    light.tone_correction =
+        ToneCorrection { is_enabled: true, brightness: Vector3::new(1.0, 0.5, 0.0), ..Default::default() };
+    stage.settings.Viewport_Post_Tone_Correction = true;
+    stage.settings.Viewport_Post_Surface_View = 2;
+    assert_eq!(sample(&mut pipeline, &stage, &light), [75; 3]);
+    stage.settings.Viewport_Post_Surface_View = 3;
+    assert_eq!(sample(&mut pipeline, &stage, &light), [100; 3]);
+    stage.settings.Viewport_Post_Surface_View = 0;
+    light.post_effects.bloom.is_enabled = false;
+    light.post_effects.glow.is_enabled = false;
+    assert_eq!(sample(&mut pipeline, &stage, &light), [50, 25, 0]);
+}
+
+fn effects_stage(gpu: &Arc<Gpu>) -> (Stage, MapLighting) {
+    let mut stage = Stage::new(gpu);
+    stage.settings.Viewport_Render_Mode = 1;
+    stage.settings.Viewport_Map_Lighting = true;
+    stage.settings.Viewport_Map_Lighting_Exposure_Scale = 1.0;
+    stage.settings.Viewport_Post_Effects = true;
+    stage.settings.Viewport_Post_Taa = false;
+    stage.settings.Viewport_Post_Fxaa = false;
+    stage.settings.Viewport_Post_Auto_Exposure = false;
+    stage.settings.Viewport_ToneMap_Exposure = 1.0;
+    let mut light = MapLighting { exposure: 1.0, tone_map_mode: 0, ..Default::default() };
+    light.post_effects.bloom.is_enabled = false;
+    light.post_effects.glow.is_enabled = false;
+    light.post_effects.light_shaft.is_enabled = false;
+    light.post_effects.volumetric_fog.is_enabled = false;
+    (stage, light)
+}
+
+#[test]
+fn half_size_occlusion_is_upsampled_and_applied_to_indirect_light() {
+    let Some(gpu) = gpu() else { return };
+    let (mut stage, mut light) = effects_stage(&gpu);
+    stage.add(RenderSet::Scene, 1, [[0.0, 0.0], [16.0, 16.0]], 0.0, [1.0; 4], PLAIN);
+    let mut pipeline = stage.pipeline_of();
+    let config = &mut light.post_effects.ssao;
+    config.scale = 0.0;
+    config.offset = 0.5;
+    // Constant 50% visibility, including the last pixel of an odd-sized target.
+    stage.settings.Viewport_Post_Surface_View = 5;
+    assert_eq!(stage.perspective(&mut pipeline, 17, &light).at(16, 16), [50; 3]);
+    assert!(pipeline.effects().contains(&"Surface View"));
+    stage.settings.Viewport_Post_Surface_View = 0;
+    let color = stage.perspective(&mut pipeline, 17, &light).at(8, 8);
+    assert!((70..=71).contains(&color[0]), "{color:?}");
+    stage.settings.Viewport_Post_Ssao = false;
+    assert_eq!(stage.perspective(&mut pipeline, 17, &light).at(8, 8), [100; 3]);
+    stage.settings.Viewport_Post_Surface_View = 5;
+    assert_eq!(stage.perspective(&mut pipeline, 17, &light).at(8, 8), [10; 3]);
+}
+
+#[test]
+fn reflections_find_the_red_surface_and_replace_environment_only_on_a_hit() {
+    let Some(gpu) = gpu() else { return };
+    let (mut stage, light) = effects_stage(&gpu);
+    stage.settings.Viewport_Post_Ssao = false;
+    // The left surface has a +X normal. Its reflected ray from pixel 4 crosses the
+    // plane of the right red surface just before the centre of pixel 8.
+    stage.add(
+        RenderSet::Scene,
+        1,
+        [[0.0, 0.0], [8.0, 16.0]],
+        0.0,
+        [0.0, 0.0, 0.0, 1.0],
+        (Kind::Mirror, DrawOrder::Opaque, 0),
+    );
+    stage.add(RenderSet::Scene, 2, [[8.0, -16.0], [32.0, 32.0]], -1.32, [1.0, 0.0, 0.0, 1.0], PLAIN);
+    let mut pipeline = stage.pipeline_of();
+    stage.settings.Viewport_Post_Surface_View = 7;
+    let trace = stage.perspective(&mut pipeline, SIZE, &light);
+    let hit = trace.at(4, 8);
+    assert!(hit[0] > 30 && hit[1] == 0 && hit[2] == 0, "{hit:?}");
+    assert_eq!(trace.at(12, 8), [0; 3]);
+    stage.settings.Viewport_Post_Surface_View = 0;
+    assert!(stage.perspective(&mut pipeline, SIZE, &light).at(4, 8)[0] > 20);
+    stage.settings.Viewport_Post_Ssr = false;
+    assert_eq!(stage.perspective(&mut pipeline, SIZE, &light).at(4, 8), [0; 3]);
+}
+
+#[test]
+fn sun_light_uses_the_sky_mask_and_temporal_history_resets_on_size_changes() {
+    let Some(gpu) = gpu() else { return };
+    let (mut stage, mut light) = effects_stage(&gpu);
+    stage.settings.Viewport_Post_Ssao = false;
+    stage.settings.Viewport_Post_Ssr = false;
+    stage.add(RenderSet::Scene, 1, [[0.0, 0.0], [8.0, 16.0]], 0.0, [0.0, 1.0, 0.0, 1.0], PLAIN);
+    let mut pipeline = stage.pipeline_of();
+    let shaft = &mut light.post_effects.light_shaft;
+    shaft.is_enabled = true;
+    shaft.angle = sb_io::Vector2::ZERO;
+    shaft.sky_add_color = Vector4::new(1.0, 0.0, 0.0, 1.0);
+    shaft.fade_out_begin_angle = 2.0;
+    shaft.fade_out_end_angle = 3.0;
+    shaft.blur_count = 4;
+    shaft.blur_range_parallel = 0.0;
+    let rays = stage.perspective(&mut pipeline, SIZE, &light);
+    assert!(pipeline.effects().contains(&"Light Shafts"));
+    assert_eq!(rays.at(3, 8)[0], 0);
+    assert!(rays.at(10, 8)[0] > 35, "{:?}", rays.at(10, 8));
+    light.post_effects.light_shaft.is_enabled = false;
+    stage.settings.Viewport_Post_Taa = true;
+    stage.settings.Viewport_Post_Fxaa = true;
+    light.post_effects.anti_alias.sharpen_intensity = 0.0;
+    let mut values = Vec::new();
+    for _ in 0..8 {
+        let image = stage.perspective(&mut pipeline, SIZE, &light);
+        assert_eq!(image.at(2, 8), [0, 100, 0]);
+        let edge = image.at(7, 8)[1];
+        assert!((55..=100).contains(&edge), "edge {edge}");
+        values.push(edge);
+    }
+    assert!(values.windows(2).any(|w| w[0] != w[1]), "{values:?}");
+    assert!(pipeline.effects().contains(&"TAA") && !pipeline.effects().contains(&"FXAA"));
+    assert_eq!(stage.perspective(&mut pipeline, SIZE * 2, &light).at(2, 8), [0, 100, 0]);
+    stage.settings.Viewport_Post_Taa = false;
+    stage.perspective(&mut pipeline, SIZE, &light);
+    assert_eq!(pipeline.effects().last(), Some(&"FXAA"));
+    stage.settings.Viewport_Post_Fxaa = false;
+    assert_eq!(stage.perspective(&mut pipeline, SIZE, &light).at(7, 8), [0, 100, 0]);
+}
+
+fn fog_stage(gpu: &Arc<Gpu>) -> (Stage, MapLighting) {
+    let (mut stage, light) = effects_stage(gpu);
+    stage.settings.Viewport_Post_Ssao = false;
+    stage.settings.Viewport_Post_Ssr = false;
+    stage.add(RenderSet::Scene, 1, [[0.0, 0.0], [16.0, 16.0]], 0.0, [0.0, 1.0, 0.0, 1.0], PLAIN);
+    (stage, light)
+}
+
+fn half_fog(color: [u32; 3]) {
+    assert!((69..=72).contains(&color[0]) && (69..=72).contains(&color[1]) && color[2] == 0, "{color:?}");
+}
+
+#[test]
+fn distance_fog_and_transparency_are_absent_from_the_material_buffers() {
+    use sb_render::capture::MaterialOracleImages;
+    let Some(gpu) = gpu() else { return };
+    let (mut stage, mut light) = fog_stage(&gpu);
+    let mut pipeline = stage.pipeline_of();
+    pipeline.capture_materials(true);
+    let config = &mut light.post_effects.distance_fog;
+    config.is_enabled = true;
+    config.end = 2.0;
+    config.color = Vector4::new(1.0, 0.0, 0.0, 1.0);
+    stage.add(
+        RenderSet::Scene,
+        2,
+        [[0.0, 0.0], [4.0, 4.0]],
+        0.25,
+        [0.0, 0.0, 1.0, 1.0],
+        (Kind::Plain, DrawOrder::Transparent, 0),
+    );
+    let image = stage.perspective(&mut pipeline, SIZE, &light);
+    half_fog(image.at(8, 8));
+    assert_eq!(pipeline.look().fog, Some("Distance Fog"));
+    assert_eq!(image.at(1, 1), [0, 0, 100]);
+    let data = MaterialOracleImages::read(&gpu, pipeline.target().unwrap()).unwrap();
+    for offset in [4 * (16 + 1), 4 * (16 * 8 + 8)] {
+        assert_eq!(data.color[offset..offset + 4], [0.0, 1.0, 0.0, 1.0]);
+        assert_eq!(data.surface[offset..offset + 4], [0.25, 0.5, 0.75, 1.0]);
+    }
+    pipeline.capture_materials(false);
+    let config = &mut light.post_effects.distance_fog;
+    config.is_exponential = true;
+    config.density = 1.0;
+    half_fog(stage.perspective(&mut pipeline, SIZE, &light).at(8, 8));
+    stage.settings.Viewport_Post_Distance_Fog = false;
+    assert_eq!(stage.perspective(&mut pipeline, SIZE, &light).at(8, 8), [0, 100, 0]);
+}
+
+#[test]
+fn volumetric_fog_integrates_to_the_surface_across_the_end_of_the_volume() {
+    let Some(gpu) = gpu() else { return };
+    let (mut stage, mut light) = fog_stage(&gpu);
+    let mut pipeline = stage.pipeline_of();
+    let config = &mut light.post_effects.volumetric_fog;
+    config.is_enabled = true;
+    config.volume_width = 17;
+    config.volume_depth = 20;
+    config.sample_count = 3;
+    config.far_depth = 1.0;
+    config.fog_end_depth = 2.0;
+    config.fixed_density = std::f32::consts::LN_2 / 0.9;
+    config.height_fog_density_scale = 0.0;
+    config.sky_start_distance = 0.0;
+    config.sky_color = Vector4::new(1.0, 0.0, 0.0, 1.0);
+    config.direct_color = Vector4::ZERO;
+    config.opposite_color = Vector4::ZERO;
+    let first = stage.perspective(&mut pipeline, 17, &light);
+    assert!(gpu.errors().is_empty(), "{:?}", gpu.errors());
+    half_fog(first.at(8, 8));
+    assert_eq!(pipeline.look().fog, Some("Volumetric Fog"));
+    let config = &mut light.post_effects.volumetric_fog;
+    config.volume_width = 8;
+    config.far_depth = 0.2;
+    let short = stage.perspective(&mut pipeline, 17, &light).at(8, 8);
+    assert!((25..=29).contains(&short[0]), "{short:?}");
+    light.post_effects.volumetric_fog.enable_analytical_fog = true;
+    half_fog(stage.perspective(&mut pipeline, 17, &light).at(8, 8));
+    assert_eq!(stage.draw_with(&mut pipeline, SIZE, Some(&light)).at(8, 8), [0, 100, 0]);
+    stage.settings.Viewport_Post_Volumetric_Fog = false;
+    assert_eq!(stage.perspective(&mut pipeline, SIZE, &light).at(8, 8), [0, 100, 0]);
+    assert_eq!(pipeline.look().fog, None);
+}
+
+#[test]
+fn a_local_fog_volume_ends_at_opaque_geometry_and_moves_with_its_box() {
+    use sb_render::debug_primitives::{FogVolume, FogVolumeSettings, PrimitiveLook, PrimitiveProxy};
+    use sb_render::mesh_proxies::MeshScene;
+    use std::time::{Duration, Instant};
+    let Some(gpu) = gpu() else { return };
+    let (mut stage, light) = fog_stage(&gpu);
+    let mut pipeline = stage.pipeline_of();
+    let (changes, mut queue) = scene_changes();
+    let meshes = MeshScene::new(&stage.resources, &stage.layout, RenderSet::Scene, changes.clone());
+    stage.scene.show(RenderFilter::FogVolume, true);
+    let red = Vector4::new(1.0, 0.0, 0.0, 1.0);
+    let settings = FogVolumeSettings {
+        directional_light_color: red,
+        directional_light_opposite_color: red,
+        density_intensity: 4.0,
+        perlin_noise_offset: 1.0,
+        edge_fade_distance: 0.0,
+        ..Default::default()
+    };
+    let volume = FogVolume { settings, ..Default::default() };
+    let fog = PrimitiveProxy::fog_volume(&meshes, PrimitiveLook::default(), volume).unwrap();
+    stage.resources.geometry.flush();
+    let mut apply = |stage: &mut Stage| {
+        let until = Instant::now() + Duration::from_secs(30);
+        loop {
+            queue.run(&mut stage.scene, &stage.resources);
+            if changes.waiting() == 0 && fog.is_there() {
+                break;
+            }
+            assert!(Instant::now() < until, "pipeline did not become ready: {:?}", gpu.errors());
+            std::thread::yield_now();
+        }
+    };
+    apply(&mut stage);
+    let image = stage.perspective(&mut pipeline, 17, &light);
+    let [r, g, b] = image.at(8, 8);
+    assert!(r >= 90 && (32..=44).contains(&g) && b == 0, "{r} {g} {b}");
+    assert!(sb_render::capture::MaterialOracleImages::read(&gpu, pipeline.target().unwrap()).is_err());
+    // Entire box behind the opaque quad.
+    fog.change(|look| look.world = Matrix4x4::from_translation(-Vector3::UNIT_Z));
+    apply(&mut stage);
+    assert_eq!(stage.perspective(&mut pipeline, 17, &light).at(8, 8), [0, 100, 0]);
+    // Eye inside the box.
+    fog.change(|look| look.world = Matrix4x4::from_translation(Vector3::UNIT_Z));
+    apply(&mut stage);
+    assert!(stage.perspective(&mut pipeline, 17, &light).at(8, 8)[0] > 88);
+    stage.scene.show(RenderFilter::FogVolume, false);
+    assert_eq!(stage.perspective(&mut pipeline, 17, &light).at(8, 8), [0, 100, 0]);
 }

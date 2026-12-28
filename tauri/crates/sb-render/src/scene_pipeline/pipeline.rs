@@ -5,11 +5,12 @@ use sb_settings::ViewportSettings;
 use sb_viewport::Frustum;
 use wgpu::{BindGroup, CommandEncoder, TextureUsages, TextureView};
 
-use super::finish::Finish;
+use super::chain::PostChain;
 use super::picking::{self, Picking};
 use super::target::{attachment, depth_attachment, texture};
+use super::tone_map::ToneMap;
 use super::{
-    Again, Frame, FrameInput, FrameLook, LightingBuffer, PickFrom, Picked, PostPass, SceneDraw, ScenePass, SceneTarget,
+    Frame, FrameInput, FrameLook, LightingBuffer, PickFrom, Picked, PostPass, SceneDraw, ScenePass, SceneTarget,
     ViewGroup, ViewLayout, ViewTextures, DEPTH_FORMAT,
 };
 use crate::gpu_core::{self, read_buffer, OutOfMemory};
@@ -43,7 +44,10 @@ pub struct ScenePipeline {
     resources: Arc<SceneResources>,
     layout: Arc<ViewLayout>,
     passes: Vec<Box<dyn ScenePass>>,
-    finish: Finish,
+    effects: PostChain,
+    pub(crate) probe: super::Probe,
+    tone_map: ToneMap,
+    fxaa: super::post::fxaa::Fxaa,
     lighting: LightingBuffer,
     view: ViewGroup,
     /// As `view`, without the jitter
@@ -54,21 +58,44 @@ pub struct ScenePipeline {
     /// Of the overlay, which isn't hidden by the scene
     overlay_depth: Option<TextureView>,
     picking: Option<Picking>,
-    has_overlay: bool,
     /// How many frames were moved by a part of a pixel
     jittered: u64,
+    /// Additional samples for up to one temporal cycle when the user stops moving.
+    /// Cap idle redraws even if a GPARAM specifies a very long jitter sequence.
+    pub(crate) temporal_samples: u8,
+    material_capture: bool,
+    pub(crate) depth: super::DepthStatus,
     times: FrameTimes,
     look: FrameLook,
 }
 
 impl ScenePipeline {
-    /// It has no passes at first, which draws what Editor mode shows
+    /// Includes the built-in effects. Editor mode bypasses them except for surface inspection.
     pub fn new(resources: &Arc<SceneResources>, layout: &Arc<ViewLayout>) -> Result<Self, PipelineError> {
         let gpu = &resources.gpu;
         let lighting = LightingBuffer::new(gpu)?;
+        let meter = super::post::exposure::Meter::new(resources)?;
+        let probe = meter.probe.clone();
+        let exposure = meter.state.clone();
+        let mut effects = PostChain::default();
+        let inspection = super::post::screen_space::Inspection::default();
+        effects.add(Box::new(super::post::screen_space::ambient::Ambient::new(resources, &inspection)?));
+        effects.add(Box::new(super::post::screen_space::reflection::Reflection::new(resources, &inspection)?));
+        effects.add(Box::new(super::post::screen_space::temporal::Temporal::new(resources)?));
+        effects.add(Box::new(meter));
+        effects.add(Box::new(super::post::screen_space::shaft::Shaft::new(resources, &exposure)?));
+        for source in [super::post::bloom::Source::Bloom, super::post::bloom::Source::Glow] {
+            effects.add(Box::new(super::post::bloom::Filter::new(resources, &exposure, source)?));
+        }
+        effects.add(Box::new(super::post::surface::Surface::new(resources, inspection)?));
+        let mut passes = super::depth::passes(gpu, layout, &lighting)?;
+        passes.push(Box::new(super::fog::Fog::new(resources, layout)?));
         Ok(Self {
-            passes: Vec::new(),
-            finish: Finish::new(resources)?,
+            passes,
+            effects,
+            probe,
+            tone_map: ToneMap::new(resources, exposure)?,
+            fxaa: super::post::fxaa::Fxaa::new(resources)?,
             view: ViewGroup::new(layout, &lighting)?,
             steady_view: ViewGroup::new(layout, &lighting)?,
             lighting,
@@ -77,8 +104,10 @@ impl ScenePipeline {
             target: None,
             overlay_depth: None,
             picking: None,
-            has_overlay: true,
             jittered: 0,
+            temporal_samples: 0,
+            material_capture: false,
+            depth: super::DepthStatus::default(),
             times: FrameTimes::default(),
             look: FrameLook::default(),
             resources: resources.clone(),
@@ -91,12 +120,7 @@ impl ScenePipeline {
     }
 
     pub fn add_effect(&mut self, effect: Box<dyn PostPass>) {
-        self.finish.chain.add(effect);
-    }
-
-    /// For pictures without what is over the scene, such as the handles
-    pub fn leave_out_overlay(&mut self) {
-        self.has_overlay = false;
+        self.effects.add(effect);
     }
 
     /// The lightings of the view, for the [`ViewGroup`] of a pass
@@ -109,8 +133,25 @@ impl ScenePipeline {
         self.target.as_ref()
     }
 
+    /// Enable before drawing a frame for [`crate::capture::MaterialOracleImages`].
+    /// Ordinary viewports can avoid reserving an extra full HDR image.
+    pub fn capture_materials(&mut self, enabled: bool) {
+        self.material_capture = enabled;
+    }
+
     pub fn times(&self) -> FrameTimes {
         self.times
+    }
+
+    /// The plane along the requested direction under each group of the selection. This draws
+    /// a private 512 square depth map and reads one float per group, without changing the view.
+    pub fn snap_depth(
+        &self,
+        scene: &RenderScene,
+        input: &FrameInput,
+        request: &super::SnapDepthRequest,
+    ) -> sb_contract::Result<Vec<Option<f32>>> {
+        request.draw(&self.resources, &self.layout, &self.lighting, scene, &Frame::new(input))
     }
 
     pub fn look(&self) -> &FrameLook {
@@ -119,12 +160,12 @@ impl ScenePipeline {
 
     /// The names of the effects over the whole picture that the last frame has
     pub fn effects(&self) -> &[&'static str] {
-        &self.finish.chain.ran
+        &self.effects.ran
     }
 
-    /// Through this an effect asks for one more frame
-    pub fn again(&self) -> &Again {
-        &self.finish.chain.again
+    /// The last completed exposure reading for the rendering tool.
+    pub fn exposure(&self) -> Option<super::ExposureReading> {
+        self.probe.reading()
     }
 
     /// Draws `scene` into `output`, which has the [format of pictures](crate::presenter::TARGET_FORMAT) and the size of the
@@ -132,10 +173,19 @@ impl ScenePipeline {
     pub fn draw(&mut self, scene: &RenderScene, input: &FrameInput, output: &TextureView) -> bool {
         let begun = Instant::now();
         let mut frame = Frame::new(input);
+        if !super::post::exposure::enabled(&frame) {
+            self.probe.clear();
+        }
         if !self.resize(frame.size) {
             return false;
         }
-        if self.finish.chain.needs_jitter(&frame) {
+        let temporal = self.effects.needs_jitter(&frame);
+        self.temporal_samples = if temporal {
+            frame.lighting.map_or(8, |l| l.post_effects.anti_alias.jitter_count).clamp(1, 64) as u8 - 1
+        } else {
+            0
+        };
+        if temporal {
             frame.jitter(self.jittered);
             self.jittered += 1;
         }
@@ -148,12 +198,8 @@ impl ScenePipeline {
         let look = if input.settings.Viewport_Wireframe_Enable { Look::Wireframe } else { Look::Shaded };
         let view = view_of(&frame, input.view.frustum(), look);
         scene.list_view(RenderSet::Scene, &view, &mut self.scene_list);
-        if self.has_overlay {
-            scene.list_view(RenderSet::Overlay, &view, &mut self.overlay_list);
-        }
+        scene.list_view(RenderSet::Overlay, &view, &mut self.overlay_list);
         frame.can_glow = self.scene_list.can_glow();
-        self.look = FrameLook::of(&frame);
-        self.passes.iter().for_each(|pass| pass.report(&frame, &mut self.look));
 
         let resources = self.resources.clone();
         // It submits, so the buffers of the frame are written after it
@@ -163,10 +209,21 @@ impl ScenePipeline {
         let mut encoder = resources.gpu.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label });
         self.draw_scene(&mut encoder, &groups, &frame, textures);
         let Some(target) = &self.target else { return false };
-        self.finish.draw(&mut encoder, &resources, &frame, target, output);
+        let finished = self.effects.run(&mut encoder, &resources, &frame, target);
+        // A temporal pass already reconstructs the jittered picture. Never filter that result a second time.
+        let intermediate = if temporal { None } else { self.fxaa.image(&resources, &frame) };
+        let tone_map =
+            self.tone_map.draw(&mut encoder, &resources, &frame, &finished, intermediate.as_ref().unwrap_or(output));
+        self.look = FrameLook::of(&frame, tone_map);
+        self.passes.iter().for_each(|pass| pass.report(&frame, &mut self.look));
+        if let Some(source) = intermediate {
+            self.fxaa.draw(&mut encoder, &resources, &frame, &source, output);
+            self.effects.ran.push("FXAA");
+        }
         self.draw_overlay(&mut encoder, &groups, output);
         resources.gpu.queue.submit([encoder.finish()]);
         let (scene, overlay) = (self.scene_list.times(), self.overlay_list.times());
+        self.depth = frame.depth;
         self.times = FrameTimes {
             cull: scene.cull + overlay.cull,
             build: scene.build + overlay.build,
@@ -237,7 +294,7 @@ impl ScenePipeline {
             self.overlay_depth = None;
             self.target = SceneTarget::new(&self.resources.gpu, size);
         }
-        self.target.is_some()
+        self.target.as_mut().is_some_and(|t| t.reserve_opaque_color(&self.resources.gpu, self.material_capture))
     }
 
     fn write(&self, frame: &Frame) {
@@ -274,9 +331,12 @@ impl ScenePipeline {
             draw_part(target.begin(encoder, "transparent", None), view, groups, list, Part::Transparent);
         }
         if !list.is_empty(Part::ScreenEffects) {
-            textures.scene_color = target.copy_color(&resources.gpu, encoder).cloned();
-            let view = self.view.with(layout, &textures);
-            draw_part(target.begin(encoder, "screen effects", None), view, groups, list, Part::ScreenEffects);
+            // Distortion and blur must leave the scene alone if no copy could be made.
+            if let Some(color) = target.copy_color(&resources.gpu, encoder).cloned() {
+                textures.scene_color = Some(color);
+                let view = self.view.with(layout, &textures);
+                draw_part(target.begin(encoder, "screen effects", None), view, groups, list, Part::ScreenEffects);
+            }
         }
         let view = self.view.group();
         for pass in &mut self.passes {

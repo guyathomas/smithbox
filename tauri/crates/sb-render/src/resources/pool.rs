@@ -49,6 +49,12 @@ impl Pool {
         &self.inner.name
     }
 
+    pub(crate) fn loaded_model(&self, name: &str, bytes: usize) {
+        if let Some(observe) = self.shared.consumption.get() {
+            observe(Kind::Model, name, bytes);
+        }
+    }
+
     /// Whether only the shapes of models are of interest here: they are not to ask for their textures
     pub fn is_models_only(&self) -> bool {
         self.inner.is_models_only

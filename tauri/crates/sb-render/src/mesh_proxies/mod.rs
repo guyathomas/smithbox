@@ -38,6 +38,8 @@ pub use look::{MeshLook, MeshPose, ModelFilter, PosedMesh, SourceLook};
 pub(crate) use part::ALPHA_BLEND;
 pub use part::{MeshPart, Outline, PartKind};
 pub use proxy::MeshProxy;
+#[cfg(test)]
+pub(crate) use raw::line_data;
 pub use raw::{line_part, triangle_part};
 pub(crate) use source::Parts;
 pub use source::{HasMeshes, MeshSource};
@@ -50,9 +52,6 @@ pub struct MeshOptions {
     /// Whether the wireframe view is shown, `Viewport_Wireframe_Enable`. It only matters for cards that can't tell shaders where the
     /// edges of a triangle are: those need copies of the meshes, which are made when the view is first shown.
     pub wireframe: bool,
-    /// Whether collision and navmeshes are blended, [`is_see_through`](crate::collision::is_see_through). They then don't hide
-    /// each other. How see-through they are is up to the view and to [`MeshLook::collision_color`].
-    pub see_through_collision: bool,
 }
 
 /// One set of a scene, for the meshes that are put into it

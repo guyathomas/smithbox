@@ -1,0 +1,25 @@
+{
+  "Entries": [
+    { "Key": "PREVIEW_Equipment_No_Target", "Text": "Load c0000 to preview equipment." },
+    { "Key": "PREVIEW_Equipment_Parts", "Text": "Displayed parts" },
+    { "Key": "PREVIEW_Equipment_Count", "Text": "{0} character parts" },
+    { "Key": "PREVIEW_Equipment_Empty", "Text": "No character parts are displayed." },
+    { "Key": "PREVIEW_Equipment_Tab", "Text": "Equipment source" },
+    { "Key": "PREVIEW_Equipment_Individual", "Text": "Individual parts" },
+    { "Key": "PREVIEW_Equipment_No_Param", "Text": "CharaInitParam is unavailable. You can still choose individual parts." },
+    { "Key": "PREVIEW_Equipment_No_Row", "Text": "Bare body" },
+    { "Key": "PREVIEW_Equipment_Sex", "Text": "Body" },
+    { "Key": "PREVIEW_Equipment_Male", "Text": "Male" },
+    { "Key": "PREVIEW_Equipment_Female", "Text": "Female" },
+    { "Key": "PREVIEW_Equipment_Clear", "Text": "Clear all slots" },
+    { "Key": "PREVIEW_Equipment_Empty_Slot", "Text": "Empty" },
+    { "Key": "PREVIEW_Equipment_Head", "Text": "Head" },
+    { "Key": "PREVIEW_Equipment_Body", "Text": "Body" },
+    { "Key": "PREVIEW_Equipment_Arms", "Text": "Arms" },
+    { "Key": "PREVIEW_Equipment_Legs", "Text": "Legs" },
+    { "Key": "PREVIEW_Equipment_Right", "Text": "Right hand" },
+    { "Key": "PREVIEW_Equipment_Left", "Text": "Left hand" },
+    { "Key": "PREVIEW_Masks_All", "Text": "Show all meshes" },
+    { "Key": "PREVIEW_Masks_Empty", "Text": "No NpcParam rows match this model." }
+  ]
+}

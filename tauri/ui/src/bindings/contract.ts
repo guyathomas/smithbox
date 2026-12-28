@@ -185,7 +185,7 @@ guid: string, name: string, state: LoadState, };
 export type Options = { "Inline": Array<Choice> } | { "Named": string };
 
 /**
- * More pictures of models are there, or known to be impossible.
+ * The cached model pictures of this project were cleared.
  */
 export type PreviewsChanged = { project: ProjectId, };
 
@@ -421,7 +421,7 @@ export type ViewChange = "Opened" | "Closed" | "Active" | "Selection" | "Filter"
 
 export type ViewChanged = { project: ProjectId, editor: string, view: number, change: ViewChange, };
 
-export type ViewportChange = "Camera" | "Grids" | "Loads" | "Animation";
+export type ViewportChange = "Camera" | "Grids" | "Loads";
 
 /**
  * Something that the page shows beside or over the picture of a 3D viewport.

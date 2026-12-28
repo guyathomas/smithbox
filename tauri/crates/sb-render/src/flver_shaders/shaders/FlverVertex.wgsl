@@ -124,6 +124,14 @@ fn Place(in: Attributes, vertex: u32, index: u32) -> Varyings {
 #ifdef WIREFRAME_CORNERS
     out.edges = TriangleCorner(vertex);
 #endif
+    // The material oracle uses the UV frame of the comparison renderer.
+    // Tangent points along V, and bitangent along U, independent of winding.
+    if sceneparam.lightingDebugView == 6u {
+        out.position = vec4<f32>(out.uv.xy * 2.0 - 1.0, 0.5, 1.0);
+        out.tangent = vec3<f32>(0.0, 1.0, 0.0);
+        out.binormal = vec3<f32>(1.0, 0.0, 0.0);
+        out.normal = vec3<f32>(0.0, 0.0, 1.0);
+    }
     return out;
 }
 

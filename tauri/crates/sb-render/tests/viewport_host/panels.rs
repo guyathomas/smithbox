@@ -210,6 +210,7 @@ fn it_says_how_the_picture_is_lit() {
     let viewport = Opened::new(&gpu, MAP, Options { adapts: true, ..Default::default() });
     let set = |change: fn(&mut ViewportSettings)| {
         viewport.host.shared.update(|settings: &mut Settings| change(&mut settings.viewport));
+        viewport.stage.viewport.changed();
     };
     let place = Vector3::new(0.0, 0.0, -10.0);
     viewport.stage.viewport.move_camera(move |order| order.camera.transform.position = place);
@@ -221,14 +222,24 @@ fn it_says_how_the_picture_is_lit() {
 
     set(|settings| {
         settings.Viewport_Render_Mode = 1;
+        settings.Viewport_Map_Lighting = true;
+        settings.Viewport_Post_Effects = true;
+        settings.Viewport_Post_Auto_Exposure = true;
+        settings.Viewport_Post_Bloom = true;
         settings.Viewport_Shadows = true;
     });
-    viewport.until("the exposure is measured", |it| it.ask("viewport/look")["exposure"].is_object());
+    viewport.until("the exposure is measured", |it| {
+        let look = it.ask("viewport/look");
+        look["isLitByMap"] == json!(true) && look["exposure"].is_object()
+    });
     let lit = viewport.ask("viewport/look");
     assert!(lit["effects"].as_array().unwrap().contains(&json!("Bloom")), "{lit}");
     assert!(lit["whitePoint"].as_f64() > Some(0.0) && !lit["toneMap"].as_str().unwrap().is_empty(), "{lit}");
-    let ends: Vec<_> = lit["shadowEnds"].as_array().unwrap().iter().map(|end| end.as_f64().unwrap()).collect();
-    assert!(!ends.is_empty() && ends.is_sorted(), "{lit}");
-    set(|settings| settings.Viewport_Shadows = false);
-    viewport.until("the shadows are off", |it| it.ask("viewport/look")["shadowEnds"] == json!([]));
+    // Debug primitives do not cast shadows. The depth pass test covers a real caster.
+    assert_eq!(lit["shadowEnds"], json!([]));
+    set(|settings| settings.Viewport_Render_Mode = 0);
+    viewport.until("post effects and exposure are off", |it| {
+        let look = it.ask("viewport/look");
+        look["effects"] == json!([]) && look["exposure"] == Value::Null && look["isLitByMap"] == json!(false)
+    });
 }

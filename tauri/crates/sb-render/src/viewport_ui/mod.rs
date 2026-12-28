@@ -23,6 +23,9 @@ use crate::scene_pipeline::LightingProfile;
 use crate::viewport_host::{DrawnFrame, ViewportHandle, ViewportHandles};
 
 pub fn register(r: &mut Registry) {
+    crate::capture::register(r);
+    crate::preview::register(r);
+    r.edit("viewport/release", crate::editor::release);
     r.app_query("viewport/info", info);
     r.app_query("viewport/frame-times", frame_times);
     r.app_query("viewport/loads", loads);

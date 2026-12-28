@@ -1,6 +1,7 @@
 //! One viewport: a thread that draws when the page can take a picture and something has changed, and one that waits for
 //! the graphics card and sends. So the next picture can be drawn while the last one is on its way.
 
+use std::collections::VecDeque;
 use std::io;
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::Arc;
@@ -13,7 +14,9 @@ use sb_core::app_host::crash::guarded;
 use super::pictures::{Converter, Copier, Layout, Readback, Target};
 use super::protocol::{Camera, FrameRequest, Header, InputEvent, PixelFormat};
 use super::ViewportId;
+use crate::capture::{self, CaptureRequest, Captured, Job, PendingCapture, Readiness};
 use crate::gpu_core::Gpu;
+use crate::scene_pipeline::SnapDepthRequest;
 
 /// After this long without movement comes the final picture
 const REST: Duration = Duration::from_millis(150);
@@ -41,10 +44,29 @@ pub trait Scene: Send {
     /// Moves on what moves by itself, such as the camera while a key is held. Asked before each picture.
     fn advance(&mut self) -> Change;
 
-    /// Does what doesn't need a page, such as a picture that a command takes. It is called when [`Viewport::work`] was, and again after the
-    /// time that it says.
-    fn work(&mut self) -> Option<Duration> {
-        None
+    /// Drain pending scene changes before rendering a picture or sampling
+    /// the existing geometry for placement tools (`None`).
+    fn capture_ready(&mut self, _picture: Option<&CaptureRequest>) -> Readiness {
+        Readiness::Ready
+    }
+
+    /// Project the scene's surfaces along a given direction for placement tools.
+    fn snap_depth(&mut self, _request: &SnapDepthRequest) -> sb_contract::Result<Vec<Option<f32>>> {
+        Err(sb_contract::AppError::refused("This view has no depth geometry"))
+    }
+
+    /// Draw to a separate target. Editor scenes can hide helpers or substitute a camera here.
+    fn capture(&mut self, gpu: &Gpu, request: &CaptureRequest) -> sb_contract::Result<Captured> {
+        if request.material {
+            return Err(sb_contract::AppError::invalid("This scene has no material targets"));
+        }
+        let output = capture::output(gpu, request.size)?;
+        let mut encoder = gpu.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("capture") });
+        self.draw(&mut encoder, &output, request.size);
+        if gpu.queue.submit([encoder.finish()]).is_none() {
+            return Err(sb_contract::AppError::internal("The snapshot did not render"));
+        }
+        capture::read(gpu, &output, None)
     }
 
     /// Records the drawing of a picture in [`TARGET_FORMAT`](super::TARGET_FORMAT). The encoder is always submitted.
@@ -96,10 +118,11 @@ struct State {
     resized: u64,
     /// Something changed that the scene must be asked about
     changed: bool,
-    /// The scene has work to do
-    has_work: bool,
     quality: MovingQuality,
     closed: bool,
+    // A snapshot is independent of the page and its frame credits.
+    captures: VecDeque<Box<Job>>,
+    active_capture: std::sync::Weak<()>,
 }
 
 #[derive(Clone)]
@@ -117,14 +140,13 @@ pub struct Connection {
     shared: Arc<Mailbox>,
 }
 
-/// What to draw next
-enum Turn {
-    Frame(FrameTurn),
-    /// Something without a page
-    Work,
+enum Work {
+    Live(Turn),
+    Capture(Box<Job>),
 }
 
-struct FrameTurn {
+/// What to draw next
+struct Turn {
     page: Page,
     size: [u32; 2],
     resized: u64,
@@ -144,6 +166,31 @@ struct Pending {
 }
 
 impl Viewport {
+    /// Enqueues a picture even when no page is currently connected.
+    pub fn capture(&self, request: CaptureRequest) -> sb_contract::Result<PendingCapture> {
+        request.validate()?;
+        self.enqueue(Job::new(request))
+    }
+
+    pub fn snap_depth(&self, request: SnapDepthRequest) -> sb_contract::Result<PendingCapture<Vec<Option<f32>>>> {
+        request.validate()?;
+        self.enqueue(Job::snap(request))
+    }
+
+    fn enqueue<T>(&self, (job, pending): (Job, PendingCapture<T>)) -> sb_contract::Result<PendingCapture<T>> {
+        let mut state = self.shared.state.lock();
+        if state.closed {
+            return Err(sb_contract::AppError::not_found("The viewport is closed"));
+        }
+        state.captures.retain(|job| job.requested.strong_count() != 0);
+        if state.captures.len() + usize::from(state.active_capture.strong_count() != 0) >= 4 {
+            return Err(sb_contract::AppError::conflict("The snapshot queue for this viewport is full"));
+        }
+        state.captures.push_back(Box::new(job));
+        self.shared.wake.notify_all();
+        Ok(pending)
+    }
+
     pub(super) fn open(
         id: ViewportId,
         gpu: Arc<Gpu>,
@@ -213,12 +260,6 @@ impl Viewport {
         self.shared.wake.notify_all();
     }
 
-    /// Has the scene [work](Scene::work), also without a page
-    pub fn work(&self) {
-        self.shared.state.lock().has_work = true;
-        self.shared.wake.notify_all();
-    }
-
     pub fn set_moving_quality(&self, quality: MovingQuality) {
         self.shared.state.lock().quality = quality;
     }
@@ -285,6 +326,7 @@ impl Mailbox {
     fn close(&self) {
         let mut state = self.state.lock();
         state.closed = true;
+        state.captures.clear();
         if let Some(page) = state.page.take() {
             page.presenter.stop();
         }
@@ -323,14 +365,15 @@ enum Drawn {
 impl Drawing {
     fn run(mut self) {
         let mut last: Option<Shown> = None;
-        let mut works_at = None;
-        while let Some(turn) = self.next_turn(last.as_ref(), works_at) {
-            let turn = match turn {
-                Turn::Frame(frame) => frame,
-                Turn::Work => {
-                    works_at = self.scene.work().map(|pause| Instant::now() + pause);
-                    if self.gpu.lost().is_some() {
-                        return;
+        while let Some(work) = self.next_turn(last.as_ref()) {
+            let turn = match work {
+                Work::Live(turn) => turn,
+                Work::Capture(job) => {
+                    let next = job.step(self.scene.as_mut(), &self.gpu);
+                    let mut state = self.shared.state.lock();
+                    state.active_capture = Default::default();
+                    if let Some(job) = next.filter(|job| !state.closed && job.requested.strong_count() != 0) {
+                        state.captures.push_front(Box::new(job));
                     }
                     continue;
                 }
@@ -365,15 +408,18 @@ impl Drawing {
         }
     }
 
-    /// Waits until the page can take a picture, and there may be one to draw, or until there is work
-    fn next_turn(&self, last: Option<&Shown>, works_at: Option<Instant>) -> Option<Turn> {
+    /// Waits until the page can take a picture, and there may be one to draw
+    fn next_turn(&self, last: Option<&Shown>) -> Option<Work> {
         let mut state = self.shared.state.lock();
         loop {
             if state.closed {
                 return None;
             }
-            if std::mem::take(&mut state.has_work) || works_at.is_some_and(|at| at <= Instant::now()) {
-                return Some(Turn::Work);
+            let capture_at = state.captures.front().map(|job| job.due);
+            if capture_at.is_some_and(|due| due <= Instant::now()) {
+                let job = state.captures.pop_front()?;
+                state.active_capture = job.requested.clone();
+                return Some(Work::Capture(job));
             }
             let State { page, request, resized, changed, quality, .. } = &mut *state;
             let has_room = request.size.iter().all(|&length| length > 0);
@@ -386,7 +432,7 @@ impl Drawing {
                 let is_moving = last.is_some_and(|last| last.is_moving);
                 if is_new || rests || is_moving || *changed || !request.events.is_empty() {
                     *changed = false;
-                    return Some(Turn::Frame(FrameTurn {
+                    return Some(Work::Live(Turn {
                         page: page.clone(),
                         size: request.size,
                         resized: *resized,
@@ -396,14 +442,15 @@ impl Drawing {
                     }));
                 }
             }
-            match deadline.into_iter().chain(works_at).min() {
+            let deadline = deadline.into_iter().chain(capture_at).min();
+            match deadline {
                 Some(deadline) => _ = self.shared.wake.wait_until(&mut state, deadline),
                 None => self.shared.wake.wait(&mut state),
             }
         }
     }
 
-    fn draw(&mut self, turn: &FrameTurn, is_final: bool) -> Drawn {
+    fn draw(&mut self, turn: &Turn, is_final: bool) -> Drawn {
         let Some(mut readback) = self.unused.take().or_else(|| self.free.recv().ok()) else { return Drawn::Ended };
         let begun = Instant::now();
         let (format, scale) =

@@ -133,6 +133,13 @@ impl ViewportCamera {
         self.look_from.is_some()
     }
 
+    /// Release the manual controls when a clip or another editor takes over camera movement.
+    pub fn release_input(&mut self) {
+        self.look_from = None;
+        self.pan_from = None;
+        self.was_reset_pressed = false;
+    }
+
     /// Half the thickness of the slice.
     pub fn slice_half_depth(&self) -> f32 {
         self.slice_half_depth

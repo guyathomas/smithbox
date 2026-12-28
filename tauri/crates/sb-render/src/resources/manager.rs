@@ -1,6 +1,6 @@
 use std::io;
 use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
@@ -18,7 +18,7 @@ use super::progress::{Session, Tracker};
 use super::queue::{Queue, Taken};
 use super::read::{read, ToParse, ToRead};
 use super::texture_source::{read_texture, ReadTextureError};
-use super::{uploads, Handle, LoadSettings, Loaders, OwnedPool, Pool, Progress};
+use super::{uploads, Handle, Kind, LoadSettings, Loaders, OwnedPool, Pool, Progress};
 use crate::gpu_core::Gpu;
 use crate::textures::{TextureResource, TextureTables};
 
@@ -37,8 +37,11 @@ pub struct Resources {
     threads: Mutex<Threads>,
 }
 
+type ConsumptionObserver = Box<dyn Fn(Kind, &str, usize) + Send + Sync>;
+
 /// What the threads and the pools have in common
 pub(super) struct Shared {
+    pub consumption: OnceLock<ConsumptionObserver>,
     pub project: ProjectModel,
     pub gpu: Arc<Gpu>,
     pub tables: Arc<TextureTables>,
@@ -88,6 +91,10 @@ impl Shared {
 }
 
 impl Resources {
+    pub(crate) fn observe_consumption(&self, observe: impl Fn(Kind, &str, usize) + Send + Sync + 'static) {
+        let _ = self.shared.consumption.set(Box::new(observe));
+    }
+
     /// Fails if the system has no more threads
     pub fn new(
         project: ProjectModel,
@@ -98,6 +105,7 @@ impl Resources {
     ) -> io::Result<Self> {
         let deliveries = Arc::new(Queue::default());
         let shared = Arc::new(Shared {
+            consumption: OnceLock::new(),
             project,
             gpu,
             tables,

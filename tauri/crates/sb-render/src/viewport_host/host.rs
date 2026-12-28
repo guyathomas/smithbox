@@ -10,23 +10,19 @@ use sb_viewport::{
 };
 use wgpu::{CommandEncoder, TextureView};
 
-use super::capture::{Captures, Shown};
 use super::selection_box::SelectionBox;
 use super::{
     edit_settings, CameraOrder, DrawnFrame, Eye, GridTools, InputReader, SharedClock, Stage, Step, ToolFrame,
     ViewportOwner, Walk,
 };
-use crate::collision::is_see_through;
-use crate::fog::{DistanceFog, VolumetricFog};
+use crate::capture::{self, CaptureRequest, Captured, Readiness};
 use crate::gizmos_grids::{GizmoProxies, GridProxies};
 use crate::lighting::LightClusters;
 use crate::mesh_proxies::MeshOptions;
-use crate::post_tonemap::{self, ExposureWatch};
 use crate::presenter::protocol::{Camera, InputEvent};
 use crate::presenter::{Change, Scene};
 use crate::scene_core::{ChangeQueue, RenderScene, RenderSet};
 use crate::scene_pipeline::{Features, PickFrom, PipelineError, ScenePipeline};
-use crate::shadows_depth::{RainMap, SunShadows};
 use crate::viewport_ui::CameraState;
 
 /// How long a frame counts that comes after a pause, in seconds
@@ -42,17 +38,16 @@ pub struct ViewportHost<O: ViewportOwner> {
     owner: O,
     settings: Arc<Settings>,
 
-    captures: Captures,
     queue: ChangeQueue,
     scene: RenderScene,
     /// Shown while the scene is loading, so that only the background is
     empty: RenderScene,
     is_loading: bool,
     pipeline: ScenePipeline,
-    exposure: ExposureWatch,
     selection_box: SelectionBox,
 
     camera: ViewportCamera,
+    captured_camera: Option<ViewportCamera>,
     reader: InputReader,
     input: Input,
     /// What came since the last frame
@@ -68,6 +63,9 @@ pub struct ViewportHost<O: ViewportOwner> {
     drawn: Option<Drawn>,
     /// The scene was changed since the last picture
     changed: bool,
+    /// Refine at the full presentation resolution after motion stops.
+    temporal: u8,
+    refining: bool,
 }
 
 /// What the handles move
@@ -91,9 +89,11 @@ impl<O: ViewportOwner> ViewportHost<O> {
     pub fn new(stage: &Stage, queue: ChangeQueue, mut owner: O) -> Result<Self, PipelineError> {
         let resources = &stage.card.resources;
         let settings = stage.host.shared.get::<Settings>();
-        let (pipeline, exposure) = new_pipeline(stage, &mut owner)?;
-        let handle = stage.viewport.clone();
-        pipeline.again().wake_with(move || handle.changed());
+        let mut pipeline = ScenePipeline::new(resources, &stage.card.layout)?;
+        pipeline.add_pass(Box::new(LightClusters::new(resources)?));
+        owner.add_passes(stage, &mut pipeline);
+        owner.add_live_passes(stage, &mut pipeline);
+        stage.viewport.observe_exposure(pipeline.probe.clone());
         let grid = |kind| Ok::<_, PipelineError>((kind, GridProxies::new(resources, &stage.scene)?));
         let [first, second, third] = GridKind::ALL;
         let grids = match stage.options.grids {
@@ -105,17 +105,16 @@ impl<O: ViewportOwner> ViewportHost<O> {
             handles: GizmoProxies::new(resources, &stage.overlay)?,
             grids,
             camera: stage.viewport.camera(),
+            captured_camera: None,
             boxes: BoxSelection::new(stage.options.editor),
             stage: stage.clone(),
             owner,
             settings,
-            captures: Captures::default(),
             queue,
             scene: RenderScene::new(),
             empty: RenderScene::new(),
             is_loading: false,
             pipeline,
-            exposure,
             reader: InputReader::default(),
             input: Input::default(),
             steps: Vec::new(),
@@ -124,6 +123,8 @@ impl<O: ViewportOwner> ViewportHost<O> {
             moved: None,
             drawn: None,
             changed: false,
+            temporal: 0,
+            refining: false,
         })
     }
 
@@ -158,14 +159,6 @@ impl<O: ViewportOwner> ViewportHost<O> {
             if !change.is_empty() {
                 self.edit_settings(|settings| change.apply(&mut settings.viewport));
             }
-        }
-    }
-
-    /// Lets others know where the camera is
-    fn show_camera(&self) {
-        let before = self.stage.viewport.show_camera(&self.camera);
-        if CameraState::of(&before) != CameraState::of(&self.camera) {
-            self.stage.viewport.tell(&self.stage.host, ViewportChange::Camera);
         }
     }
 
@@ -340,7 +333,6 @@ impl<O: ViewportOwner> ViewportHost<O> {
         let options = MeshOptions {
             selection_outline: settings.Viewport_Enable_Selection_Outline,
             wireframe: settings.Viewport_Wireframe_Enable,
-            see_through_collision: is_see_through(settings, self.stage.options.game),
         };
         self.stage.scene.set_options(options);
         self.stage.overlay.set_options(options);
@@ -359,44 +351,13 @@ impl<O: ViewportOwner> ViewportHost<O> {
     fn is_animated(&self) -> bool {
         let settings = &self.settings.viewport;
         let features = Features::new(settings, self.stage.options.game, self.is_map_editor());
-        settings.Viewport_Enable_Material_Animation && features.is_game && !self.is_loading
-    }
-}
-
-impl<O: ViewportOwner> Drop for ViewportHost<O> {
-    /// Nobody is left who could take these
-    fn drop(&mut self) {
-        drop(self.stage.viewport.take_captures());
+        (settings.Viewport_Enable_Material_Animation || self.pipeline.probe.adapting())
+            && features.is_game
+            && !self.is_loading
     }
 }
 
 impl<O: ViewportOwner> Scene for ViewportHost<O> {
-    fn work(&mut self) -> Option<Duration> {
-        self.captures.add(self.stage.viewport.take_captures());
-        if self.captures.is_empty() {
-            return None;
-        }
-        self.settings = self.stage.host.shared.get();
-        self.follow_orders();
-        self.show_camera();
-        self.renew_scene();
-        let resources = &self.stage.card.resources;
-        let loads = self.stage.viewport.resources();
-        let is_loading = self.is_loading
-            || loads.is_some_and(|loads| loads.is_loading())
-            || resources.geometry.has_waiting()
-            || resources.pipelines.is_building()
-            || self.stage.changes.waiting() > 0;
-        self.captures.work(Shown {
-            stage: &self.stage,
-            owner: &mut self.owner,
-            scene: &mut self.scene,
-            settings: &self.settings.viewport,
-            camera: &self.camera,
-            is_loading,
-        })
-    }
-
     fn input(&mut self, size: [u32; 2], events: &[InputEvent]) {
         self.camera.rect = ViewportRect::new(0, 0, size[0] as i32, size[1] as i32);
         self.steps.extend(self.reader.read(events));
@@ -415,13 +376,14 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         for step in &steps {
             self.step(step, passed / steps.len() as f32, now);
         }
+        let camera_change = self.stage.viewport.update_camera(now, &mut self.camera, &self.settings.viewport);
         self.renew_scene();
 
         let view = self.camera.view(&self.settings.viewport);
         let outline = self.boxes.outline(&self.camera.rect);
         let resources = &self.stage.card.resources;
         let mut change = Change::None;
-        if self.changed || of_owner == Change::Still {
+        if self.changed || of_owner == Change::Still || camera_change == Change::Still {
             change = Change::Still;
         }
         // Without the size: the presenter knows when that is another one
@@ -433,20 +395,134 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         });
         // While meshes wait for the graphics card nobody else says that it is time to send them
         let drags = self.gizmo.is_dragging() && change != Change::None;
-        let moves = moves || drags || of_owner == Change::Moving || self.is_animated();
+        let moves =
+            moves || drags || of_owner == Change::Moving || camera_change == Change::Moving || self.is_animated();
         if moves || resources.geometry.has_waiting() {
             change = Change::Moving;
         }
-        let again = self.pipeline.again();
-        let is_asked = again.take();
-        if change != Change::None {
-            again.tell_change();
-        } else if is_asked {
+        self.refining = change == Change::None && self.temporal > 0 && !self.is_loading;
+        if self.refining {
             change = Change::Still;
         }
         self.moved = (change == Change::Moving).then_some(now);
-        self.show_camera();
+        let before = self.stage.viewport.show_camera(&self.camera);
+        if CameraState::of(&before) != CameraState::of(&self.camera) {
+            self.stage.viewport.tell(&self.stage.host, ViewportChange::Camera);
+        }
         change
+    }
+
+    fn capture_ready(&mut self, picture: Option<&CaptureRequest>) -> Readiness {
+        self.settings = self.stage.host.shared.get::<Settings>();
+        self.follow_orders();
+        // Detached captures can run with no live frame credits. Flush the
+        // owner's pending pose, lighting and visibility before draining the
+        // scene queue, but leave live input and gizmo gestures untouched.
+        if let Some(request) = picture {
+            let mut camera = request.camera.as_ref().unwrap_or(&self.camera).clone();
+            let [width, height] = request.size;
+            camera.rect = ViewportRect::new(0, 0, width as i32, height as i32);
+            self.changed |=
+                self.owner.advance_capture(Instant::now(), &mut camera, &self.settings.viewport) != Change::None;
+            self.captured_camera = Some(camera);
+        }
+        self.renew_scene();
+        if self.is_loading {
+            Readiness::Loading
+        } else if self.stage.card.resources.geometry.has_waiting()
+            || self.stage.card.resources.pipelines.is_building()
+            || self.stage.changes.waiting() != 0
+            || self.stage.viewport.resources().is_some_and(|pool| pool.is_loading())
+        {
+            Readiness::Settling
+        } else {
+            Readiness::Ready
+        }
+    }
+
+    fn snap_depth(
+        &mut self,
+        request: &crate::scene_pipeline::SnapDepthRequest,
+    ) -> sb_contract::Result<Vec<Option<f32>>> {
+        let settings = &self.settings.viewport;
+        let game = self.stage.options.game;
+        let is_map_editor = self.is_map_editor();
+        let is_game = Features::new(settings, game, is_map_editor).is_game;
+        let clock = self.stage.host.shared.get::<SharedClock>();
+        let time = clock.0.lock().time(Instant::now(), settings, is_game);
+        let input = self.owner.surroundings(self.camera.transform.position, settings).input(
+            self.camera.view(settings),
+            self.camera.focus_distance,
+            settings,
+            game,
+            is_map_editor,
+            time,
+        );
+        self.stage.card.resources.textures.update();
+        self.pipeline.snap_depth(&self.scene, &input, request)
+    }
+
+    fn capture(&mut self, gpu: &crate::gpu_core::Gpu, request: &CaptureRequest) -> sb_contract::Result<Captured> {
+        use sb_settings::RenderFilter as Filter;
+        let output = capture::output(gpu, request.size)?;
+        // An override can have a completely different view of the light. A new meter goes straight to
+        // the requested view's target EV. Its history, targets and temporal frames stay out of the live view.
+        let resources = &self.stage.card.resources;
+        let error = |e: PipelineError| sb_contract::AppError::internal(e.to_string());
+        let mut pipeline = ScenePipeline::new(resources, &self.stage.card.layout).map_err(error)?;
+        pipeline.capture_materials(request.material);
+        pipeline.add_pass(Box::new(LightClusters::new(resources).map_err(error)?));
+        self.owner.add_passes(&self.stage, &mut pipeline);
+        let [width, height] = request.size;
+        let mut camera = request.camera.clone().or(self.captured_camera.take()).unwrap_or_else(|| self.camera.clone());
+        camera.rect = ViewportRect::new(0, 0, width as i32, height as i32);
+        let mut settings = self.settings.viewport.clone();
+        self.owner.capture_settings(&mut settings);
+        // A single offscreen frame has no history with which to resolve a jittered sample.
+        settings.Viewport_Post_Taa = false;
+        let game = self.stage.options.game;
+        let is_map_editor = self.is_map_editor();
+        let is_game = Features::new(&settings, game, is_map_editor).is_game;
+        let clock = self.stage.host.shared.get::<SharedClock>();
+        let time = clock.0.lock().time(Instant::now(), &settings, is_game);
+        let input = self.owner.surroundings(camera.transform.position, &settings).input(
+            camera.view(&settings),
+            camera.focus_distance,
+            &settings,
+            game,
+            is_map_editor,
+            time,
+        );
+        let old_filter = self.scene.filter;
+        if request.hide_helpers {
+            for kind in [
+                crate::gizmos_grids::GRIDS,
+                Filter::Debug,
+                Filter::Editor,
+                Filter::Collision,
+                Filter::Navmesh,
+                Filter::Region,
+                Filter::Light,
+                Filter::AutoInvade,
+                Filter::Dummies,
+                Filter::Nodes,
+                Filter::LightProbe,
+                Filter::ConnectCollision,
+                Filter::ObjectCollision,
+            ] {
+                self.scene.show(kind, false);
+            }
+        }
+        self.stage.card.resources.textures.update();
+        let drawn = pipeline.draw(&self.scene, &input, &output);
+        self.scene.filter = old_filter;
+        // The page keeps its camera, rectangle and frame credits. Its next draw must use the live targets again.
+        self.changed = true;
+        self.stage.viewport.changed();
+        if !drawn {
+            return Err(sb_contract::AppError::internal("Not enough graphics memory for the scene"));
+        }
+        capture::read(gpu, &output, pipeline.target().filter(|_| request.material))
     }
 
     fn draw(&mut self, encoder: &mut CommandEncoder, target: &TextureView, size: [u32; 2]) -> Camera {
@@ -466,7 +542,7 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         let time = clock.0.lock().time(Instant::now(), settings, is_game);
         // The picture can be smaller than the canvas
         let drawn_view = CameraView { rect: ViewportRect::new(0, 0, size[0] as i32, size[1] as i32), ..view };
-        let input = self.owner.surroundings().input(
+        let input = self.owner.surroundings(drawn_view.position, settings).input(
             drawn_view,
             self.camera.focus_distance,
             settings,
@@ -476,14 +552,25 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         );
         let scene = if self.is_loading { &self.empty } else { &self.scene };
         // Without memory for it the picture stays as it was, which the card has reported
-        self.pipeline.draw(scene, &input, target);
+        if self.pipeline.draw(scene, &input, target) {
+            self.temporal = if size != [width.max(1) as u32, height.max(1) as u32] {
+                0
+            } else if self.refining && self.drawn.as_ref().is_some_and(|last| last.view == view) {
+                self.temporal.saturating_sub(1)
+            } else {
+                self.pipeline.temporal_samples
+            };
+            if self.temporal > 0 && !self.is_loading {
+                self.stage.viewport.changed();
+            }
+        }
         let geometry = resources.geometry.footprint();
         self.stage.viewport.show_drawn(DrawnFrame {
             times: self.pipeline.times(),
             look: self.pipeline.look().clone(),
             effects: self.pipeline.effects().to_vec(),
-            exposure: self.exposure.clone(),
             geometry,
+            depth: self.pipeline.depth,
         });
         if let Some(corners) = outline {
             let scale = [size[0] as f32 / width.max(1) as f32, size[1] as f32 / height.max(1) as f32];
@@ -492,25 +579,6 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         self.drawn = Some(Drawn { view, settings: self.settings.clone(), outline, textures });
         Camera { view: columns(&view.drawn_view), projection: columns(&view.projection) }
     }
-}
-
-/// With all that the viewports of an editor draw
-pub(super) fn new_pipeline<O: ViewportOwner>(
-    stage: &Stage,
-    owner: &mut O,
-) -> Result<(ScenePipeline, ExposureWatch), PipelineError> {
-    let resources = &stage.card.resources;
-    let mut pipeline = ScenePipeline::new(resources, &stage.card.layout)?;
-    let (layout, lighting) = (&stage.card.layout, pipeline.lighting().clone());
-    pipeline.add_pass(Box::new(SunShadows::new(resources, layout, &lighting)?));
-    pipeline.add_pass(Box::new(RainMap::new(resources, layout, &lighting)?));
-    pipeline.add_pass(Box::new(LightClusters::new(resources)?));
-    // The older games have the first, and the newer ones the other
-    pipeline.add_pass(Box::new(DistanceFog::new(resources, layout)?));
-    pipeline.add_pass(Box::new(VolumetricFog::new(resources, layout, &lighting)?));
-    owner.add_passes(stage, &mut pipeline);
-    let exposure = post_tonemap::add_effects(resources, &mut pipeline)?;
-    Ok((pipeline, exposure))
 }
 
 /// Of the matrix that WGSL has, which multiplies from the other side

@@ -60,6 +60,14 @@ impl<T: Resource> Handle<T> {
         resource.downcast().ok()
     }
 
+    /// Read the resource and the file it came from under one lock. A simultaneous reload cannot
+    /// replace the source between these two reads.
+    pub fn with_source(&self) -> Option<(Arc<Source>, Arc<T>)> {
+        let state = self.slot.state.lock();
+        let loaded = state.loaded.as_ref()?;
+        Some((loaded.source.clone(), loaded.resource.clone().downcast().ok()?))
+    }
+
     pub fn is_loaded(&self) -> bool {
         self.slot.is_loaded()
     }

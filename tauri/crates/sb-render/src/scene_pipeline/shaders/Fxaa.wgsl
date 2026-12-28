@@ -1,58 +1,36 @@
-// FXAA of the finished picture, in its first version, by Timothy Lottes. It looks for edges in display colours, not in light.
-
 #include "FullScreen.wgsl"
 
-struct fxaaParams {
-    // How much of the smoothed picture there is
-    alpha: f32,
-    // The least that the direction of an edge is reduced by, and the part of the light around by which it is
-    reduceMin: f32,
-    reduceMul: f32,
-    // How far along an edge it looks, in pixels
-    spanMax: f32,
-}
-
-@group(0) @binding(0) var<uniform> params: fxaaParams;
+@group(0) @binding(0) var<uniform> settings: vec4f;
 @group(0) @binding(1) var picture: texture_2d<f32>;
-@group(0) @binding(2) var smoothSampler: sampler;
+@group(0) @binding(2) var linearClamp: sampler;
 
-fn At(uv: vec2<f32>) -> vec3<f32> {
-    return textureSampleLevel(picture, smoothSampler, uv, 0.0).rgb;
+fn luma(color: vec3f) -> f32 {
+    return dot(color, vec3f(0.299, 0.587, 0.114));
 }
 
-fn Luma(color: vec3<f32>) -> f32 {
-    return dot(color, vec3<f32>(0.299, 0.587, 0.114));
+fn sampleAt(uv: vec2f) -> vec3f {
+    return textureSampleLevel(picture, linearClamp, uv, 0.0).rgb;
 }
 
 @fragment
-fn fs_main(in: FullScreenVertex) -> @location(0) vec4<f32> {
-    let size = vec2<f32>(textureDimensions(picture));
+fn fs_main(in: FullScreenVertex) -> @location(0) vec4f {
+    let size = vec2f(textureDimensions(picture));
     let texel = 1.0 / size;
     let uv = in.position.xy / size;
+    let center = sampleAt(uv);
+    let nw = luma(sampleAt(uv + vec2f(-1,-1) * texel));
+    let ne = luma(sampleAt(uv + vec2f(1,-1) * texel));
+    let sw = luma(sampleAt(uv + vec2f(-1,1) * texel));
+    let se = luma(sampleAt(uv + vec2f(1,1) * texel));
+    let low = min(luma(center), min(min(nw, ne), min(sw, se)));
+    let high = max(luma(center), max(max(nw, ne), max(sw, se)));
+    let dir = vec2f(-((nw + ne) - (sw + se)), (nw + sw) - (ne + se));
+    let reduce = max((nw + ne + sw + se) * 0.25 * settings.z, settings.y);
+    let scale = 1.0 / (min(abs(dir.x), abs(dir.y)) + reduce);
+    let step = clamp(dir * scale, vec2f(-settings.w), vec2f(settings.w)) * texel;
 
-    let middle = At(uv);
-    let northWest = Luma(At(uv + vec2<f32>(-1.0, -1.0) * texel));
-    let northEast = Luma(At(uv + vec2<f32>(1.0, -1.0) * texel));
-    let southWest = Luma(At(uv + vec2<f32>(-1.0, 1.0) * texel));
-    let southEast = Luma(At(uv + vec2<f32>(1.0, 1.0) * texel));
-    let own = Luma(middle);
-    let least = min(own, min(min(northWest, northEast), min(southWest, southEast)));
-    let most = max(own, max(max(northWest, northEast), max(southWest, southEast)));
-
-    // Along the edge, so across where the corners differ most
-    let along = vec2<f32>(
-        -((northWest + northEast) - (southWest + southEast)),
-        (northWest + southWest) - (northEast + southEast),
-    );
-    let around = (northWest + northEast + southWest + southEast) * 0.25;
-    let reduce = max(around * params.reduceMul, params.reduceMin);
-    let scale = 1.0 / (min(abs(along.x), abs(along.y)) + reduce);
-    let step = clamp(along * scale, vec2<f32>(-params.spanMax), vec2<f32>(params.spanMax)) * texel;
-
-    let near = 0.5 * (At(uv + step * (1.0 / 3.0 - 0.5)) + At(uv + step * (2.0 / 3.0 - 0.5)));
-    let wide = near * 0.5 + 0.25 * (At(uv + step * -0.5) + At(uv + step * 0.5));
-    // The wider one, unless it is brighter or darker than all around, because then it went over another edge
-    let luma = Luma(wide);
-    let smoothed = select(wide, near, luma < least || luma > most);
-    return vec4<f32>(mix(middle, smoothed, clamp(params.alpha, 0.0, 1.0)), 1.0);
+    let a = 0.5 * (sampleAt(uv - step / 6.0) + sampleAt(uv + step / 6.0));
+    let b = a * 0.5 + 0.25 * (sampleAt(uv - step * 0.5) + sampleAt(uv + step * 0.5));
+    let filtered = select(b, a, luma(b) < low || luma(b) > high);
+    return vec4f(mix(center, filtered, saturate(settings.x)), 1);
 }

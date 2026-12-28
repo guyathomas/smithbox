@@ -6,8 +6,8 @@ use sb_viewport::CameraView;
 
 use super::lighting_set::premultiplied;
 use super::{
-    angle_to_direction, CubeTextures, Features, LightingProfile, LightingSet, MapLighting, MapLuts, SceneLight,
-    SceneParams, ShadowSettings, MAX_LIGHTS,
+    angle_to_direction, CubeTextures, Features, LightingProfile, LightingSet, MapLighting, SceneLight, SceneParams,
+    ShadowSettings, MAX_LIGHTS,
 };
 
 /// What a frame is made of, besides the scene
@@ -25,8 +25,6 @@ pub struct FrameInput<'a> {
     pub part_lighting: &'a [MapLighting],
     /// Besides the sun, the camera's own and those of the map
     pub lights: &'a [SceneLight],
-    /// The tables that the colour grading of `lighting` names
-    pub luts: Option<MapLuts<'a>>,
     pub tables: LightTables,
     /// From [`MaterialClock::time`]
     pub material_time: f32,
@@ -88,6 +86,16 @@ pub struct Frame<'a> {
     /// Whether anything that is drawn may give off light, see
     /// [`DrawList::can_glow`](crate::scene_core::DrawList::can_glow). Known once the lists are filled.
     pub can_glow: bool,
+    pub depth: DepthStatus,
+}
+
+/// What the depth passes actually drew. Culling can leave all cascades
+/// inactive even while shadow rendering is selected in the settings.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct DepthStatus {
+    pub cascade_count: u32,
+    pub ends: [f32; 4],
+    pub rain: Option<([f32; 2], u32)>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -168,6 +176,7 @@ impl<'a> Frame<'a> {
             background: background(settings, lighting),
             size: [side(view.rect.width), side(view.rect.height)],
             can_glow: false,
+            depth: DepthStatus::default(),
         }
     }
 
@@ -190,19 +199,19 @@ impl<'a> Frame<'a> {
         is_wet && self.input.settings.Viewport_Post_Wet_Rain_Mask
     }
 
-    /// From a place on the screen back to the scene
-    pub fn clip_to_world(&self) -> Matrix4x4 {
-        (self.params.view * self.params.projection).invert().unwrap_or_default()
-    }
-
-    /// The `parts` of `ViewDepth` in `ScreenSpace.wgsl`
-    pub fn depth_parts(&self) -> Vector4 {
-        let projection = &self.params.projection;
-        Vector4::new(projection.m33, projection.m43, projection.m34, 0.0)
+    /// Displacement from the steady projection to this frame's depth buffer, in normalized device coordinates.
+    pub(super) fn jitter_offset(&self) -> [f32; 2] {
+        let original = self.projection;
+        let projection = self.params.projection;
+        if original.m34.abs() > 1e-6 {
+            [(projection.m31 - original.m31) / original.m34, (projection.m32 - original.m32) / original.m34]
+        } else {
+            [projection.m41 - original.m41, projection.m42 - original.m42]
+        }
     }
 
     /// Moves the picture by a part of a pixel, for the temporal anti-aliasing. `number` counts the frames.
-    pub(crate) fn jitter(&mut self, number: u64) {
+    pub(super) fn jitter(&mut self, number: u64) {
         let settings = self.lighting.map(|lighting| lighting.post_effects.anti_alias).unwrap_or_default();
         let by = jitter(number, settings.jitter_count);
         self.params.projection = jittered(&self.projection, by, self.size);

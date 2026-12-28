@@ -71,6 +71,9 @@ pub struct Opened {
     triangles: u32,
     /// Of this program
     version: String,
+    // A software or virtual device cannot establish a physical PC's performance.
+    adapter_type: String,
+    debug_build: bool,
 }
 
 fn open(app: &App, (): ()) -> Result<Opened> {
@@ -90,6 +93,8 @@ fn open(app: &App, (): ()) -> Result<Opened> {
         objects,
         triangles: scene::triangles(objects),
         version: option_env!("GITHUB_SHA").unwrap_or("local").to_owned(),
+        adapter_type: format!("{:?}", info.device_type),
+        debug_build: cfg!(debug_assertions),
     })
 }
 

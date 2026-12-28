@@ -12,6 +12,8 @@
 //!
 //! See `docs/formats/renderer-debug-primitives.md`.
 
+mod fog;
+mod lines;
 mod look;
 mod markers;
 #[cfg(test)]
@@ -20,8 +22,10 @@ mod primitive;
 mod proxy;
 mod shape;
 
+pub use fog::{FogVolume, FogVolumeMaterial, FogVolumeSettings};
+pub use lines::{BufferedLines, Lines};
 pub use look::PrimitiveLook;
 pub use markers::{light_shape, Marker, MarkerLook, MarkerShape, Markers};
 pub use primitive::Primitive;
-pub use proxy::{PrimitiveProxy, ProxyLook};
+pub use proxy::PrimitiveProxy;
 pub use shape::{Arrow, CapsulePart, Shape, ShapeKind};

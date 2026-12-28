@@ -187,6 +187,12 @@ impl LoadedMaterial {
         self.shared.state.lock().material.customize.clone()
     }
 
+    /// Tint a private character material. [`Self::material`] keeps its
+    /// original colour so successive edits never compound the tint.
+    pub fn set_diffuse(&self, diffuse: [f32; 4]) {
+        self.shared.change(|state| state.material.diffuse = diffuse);
+    }
+
     /// Changes the colours of a character. Nothing happens if the material has none.
     pub fn set_customize(&self, values: CustomizeValues) {
         self.shared.change(|state| {

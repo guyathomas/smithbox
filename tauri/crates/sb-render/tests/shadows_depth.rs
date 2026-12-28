@@ -1,5 +1,5 @@
-//! That the maps of the depth have what the sun and the rain reach, and that the answers about surfaces and points are right. A floor
-//! has a roof over a part of it. `src/shadows_depth/parity_tests.rs` has what can be compared with the C#.
+//! Shadows, rain masking, snapping and icon visibility over a floor with a partial roof.
+//! `scene_pipeline/depth/parity_tests.rs` compares the projections with the C# references.
 
 mod common;
 #[path = "common/stage.rs"]
@@ -7,17 +7,14 @@ mod common;
 mod stage;
 
 use std::collections::HashSet;
-use std::sync::{Arc, Mutex};
+use std::sync::{mpsc, Arc, Mutex};
 
 use common::gpu;
-use sb_io::{Matrix4x4, Vector3};
+use sb_io::{Matrix4x4, Vector3, Vector4};
 use sb_render::gpu_core::{read_texture, Gpu, Image, ShaderFile, ShaderKey};
 use sb_render::mesh_proxies::*;
 use sb_render::scene_core::*;
 use sb_render::scene_pipeline::*;
-use sb_render::shadows_depth::{
-    self, PointDepth, PointProbe, RainMap, ScreenPoint, SnapDepth, SnapProbe, SnapRequest, SunShadows,
-};
 use sb_settings::RenderFilter;
 use sb_viewport::{BoundingBox, CameraView, ViewMode};
 use stage::{Stage, SIZE};
@@ -69,8 +66,6 @@ impl ScenePass for Look {
 struct World {
     stage: Stage,
     seen: Arc<Mutex<Seen>>,
-    snap: SnapProbe,
-    points: PointProbe,
     floor: MeshProxy,
     roof: MeshProxy,
     eye: Vector3,
@@ -79,24 +74,17 @@ struct World {
 
 impl World {
     fn new(gpu: &Arc<Gpu>) -> Self {
-        let mut stage = Stage::with_shaders(gpu, RenderSet::Scene, &[shadows_depth::SHADERS, &[PLATE]]);
+        let mut stage = Stage::with_shaders(gpu, RenderSet::Scene, &[&[PLATE]]);
         stage.settings.Viewport_Render_Mode = 1;
         stage.settings.Viewport_Shadow_Resolution = 256;
-        let layout = ViewLayout::new(&stage.resources).unwrap();
-        let lighting = stage.pipeline.lighting().clone();
+        stage.settings.Viewport_Shadows = true;
         let seen = Arc::new(Mutex::new(Seen::default()));
-        stage.pipeline.add_pass(Box::new(SunShadows::new(&stage.resources, &layout, &lighting).unwrap()));
-        stage.pipeline.add_pass(Box::new(RainMap::new(&stage.resources, &layout, &lighting).unwrap()));
-        let (pass, snap) = SnapDepth::new(&stage.resources, &layout, &lighting).unwrap();
-        stage.pipeline.add_pass(Box::new(pass));
-        let (pass, points) = PointDepth::new(&stage.resources).unwrap();
-        stage.pipeline.add_pass(Box::new(pass));
         stage.pipeline.add_pass(Box::new(Look(seen.clone())));
 
         let floor = plate(&stage, PartKind::Model { has_opacity_limit: false }, 20.0, 0.0, 1);
         let roof = plate(&stage, PartKind::Model { has_opacity_limit: false }, 2.0, ROOF, 2);
         stage.until("both are there", |_| floor.is_complete() && roof.is_complete());
-        Self { stage, seen, snap, points, floor, roof, eye: EYE, lighting: None }
+        Self { stage, seen, floor, roof, eye: EYE, lighting: None }
     }
 
     fn view(&self) -> CameraView {
@@ -127,6 +115,10 @@ impl World {
     }
 
     fn draw(&mut self) {
+        self.draw_with_view(self.view());
+    }
+
+    fn draw_with_view(&mut self, view: CameraView) {
         self.stage.queue.run(&mut self.stage.scene, &self.stage.resources);
         let format = sb_render::presenter::TARGET_FORMAT;
         let target = self.stage.gpu.device.create_texture(&wgpu::TextureDescriptor {
@@ -141,12 +133,18 @@ impl World {
             texture_binding_view_dimension: None,
         });
         let output = target.create_view(&Default::default());
-        let (view, lighting) = (self.view(), self.lighting.clone());
+        let lighting = self.lighting.as_ref();
         self.stage.with_input(|pipeline, scene, input| {
-            let input = FrameInput { view, lighting: lighting.as_ref(), ..*input };
+            let input = FrameInput { view, lighting, ..*input };
             assert!(pipeline.draw(scene, &input, &output));
         });
         assert!(self.stage.gpu.wait());
+    }
+
+    fn snap(&mut self, request: &SnapDepthRequest) -> sb_contract::Result<Vec<Option<f32>>> {
+        let view = self.view();
+        self.stage
+            .with_input(|pipeline, scene, input| pipeline.snap_depth(scene, &FrameInput { view, ..*input }, request))
     }
 
     fn params(&self) -> SceneParams {
@@ -199,7 +197,7 @@ fn is_under(point: Vector3, direction: Vector3, offset: f32, blur: f32) -> Optio
 }
 
 #[test]
-fn the_sun_doesnt_reach_what_is_under_a_roof() {
+fn roof_casts_shadows_across_sun_cascades() {
     let Some(gpu) = gpu() else { return };
     let mut world = World::new(&gpu);
     let direction = Vector3::new(0.4, -1.0, 0.3);
@@ -242,7 +240,7 @@ fn the_sun_doesnt_reach_what_is_under_a_roof() {
 }
 
 #[test]
-fn it_is_dry_under_a_roof_and_the_map_is_kept() {
+fn roof_keeps_floor_dry_and_rain_map_refreshes_on_motion() {
     let Some(gpu) = gpu() else { return };
     let mut world = World::new(&gpu);
     let mut lighting = MapLighting::default();
@@ -250,6 +248,7 @@ fn it_is_dry_under_a_roof_and_the_map_is_kept() {
     lighting.post_effects.wet.shininess_rate = 1.0;
     world.lighting = Some(lighting);
     world.stage.settings.Viewport_Map_Lighting = true;
+    world.stage.settings.Viewport_Post_Effects = true;
     world.stage.settings.Viewport_Post_Wet = true;
     world.stage.settings.Viewport_Post_Wet_Rain_Mask = true;
 
@@ -298,7 +297,7 @@ fn groups_find_the_surface_ahead_of_them() {
     world.stage.until("it is there", |_| hidden.is_complete());
     world.stage.scene.show(RenderFilter::Collision, false);
     let around = |x, y, z| BoundingBox::around(Vector3::new(x, y, z), Vector3::new(0.5, 0.5, 0.5));
-    let mut request = SnapRequest {
+    let mut request = SnapDepthRequest {
         direction: Vector3::new(0.0, -2.0, 0.0),
         max_distance: 50.0,
         // Over the roof, beside it, under it, beside the floor, and a point
@@ -310,15 +309,11 @@ fn groups_find_the_surface_ahead_of_them() {
             BoundingBox::new(Vector3::new(-8.0, 4.0, -8.0), Vector3::new(-8.0, 4.0, -8.0)),
         ],
         excluded: HashSet::new(),
-        meshes: true,
-        collision: false,
+        target_meshes: true,
+        target_collision: false,
     };
-    let mut ask = |request: &SnapRequest| {
-        let answer = world.snap.ask(request.clone());
-        assert!(world.snap.is_waiting());
-        world.draw();
-        assert!(!world.snap.is_waiting());
-        let answer = answer.try_recv().unwrap();
+    let mut ask = |request: &SnapDepthRequest| {
+        let answer = world.snap(request).unwrap();
         // To a tenth of a millimetre
         answer.into_iter().map(|plane| plane.map(|plane| (plane * 1e4).round() / 1e4 + 0.0)).collect::<Vec<_>>()
     };
@@ -328,33 +323,78 @@ fn groups_find_the_surface_ahead_of_them() {
     request.excluded.insert(SelectableId(2));
     assert_eq!(ask(&request), [Some(0.0), Some(0.0), Some(0.0), None, Some(0.0)]);
     // Collision is found while it is hidden
-    request.collision = true;
+    request.target_collision = true;
     assert_eq!(ask(&request), [Some(-1.0), Some(-1.0), Some(-1.0), None, Some(-1.0)]);
-    request.meshes = false;
+    request.target_meshes = false;
     request.excluded.insert(SelectableId(3));
     assert_eq!(ask(&request), [None; 5]);
     // Too far away
-    request = SnapRequest { max_distance: 1.0, meshes: true, collision: false, excluded: HashSet::new(), ..request };
+    request = SnapDepthRequest {
+        max_distance: 1.0,
+        target_meshes: true,
+        target_collision: false,
+        excluded: HashSet::new(),
+        ..request
+    };
     request.groups.truncate(1);
     assert_eq!(ask(&request), [None]);
     request.direction = Vector3::ZERO;
-    assert_eq!(ask(&request), [None]);
-
-    // The later one counts
-    let first = world.snap.ask(request.clone());
-    let second = world.snap.ask(request);
-    assert!(first.recv().is_err());
-    world.draw();
-    assert_eq!(second.recv().unwrap(), [None]);
+    assert!(world.snap(&request).is_err());
+    request.direction = -Vector3::UNIT_Y;
+    request.max_distance = 50.0;
+    let plane = world.snap(&request).unwrap()[0].unwrap();
+    assert!((plane + ROOF).abs() < 5e-5, "{plane}");
     drop(world.floor);
+}
+
+struct IconTest {
+    tester: IconOcclusion,
+    requests: mpsc::Receiver<Vec<Vector4>>,
+    answers: mpsc::Sender<Vec<bool>>,
+}
+
+fn test_icons(stage: &mut Stage) -> (mpsc::Sender<Vec<Vector4>>, mpsc::Receiver<Vec<bool>>) {
+    let (send, requests) = mpsc::channel();
+    let (answers, receive) = mpsc::channel();
+    let tester = IconOcclusion::new(&stage.resources).unwrap();
+    stage.pipeline.add_pass(Box::new(IconTest { tester, requests, answers }));
+    (send, receive)
+}
+
+impl ScenePass for IconTest {
+    fn name(&self) -> &'static str {
+        "Icon depth test"
+    }
+
+    fn after_opaque(&mut self, draw: &mut SceneDraw) {
+        let points = self.requests.try_recv().unwrap();
+        let answers = self.answers.clone();
+        let submitted = self.tester.test(draw, &points, move |flags| answers.send(flags).unwrap());
+        assert_eq!(submitted, !points.is_empty());
+        if submitted {
+            assert!(self.tester.busy());
+            assert!(!self.tester.test(draw, &points, |_| panic!("second readback while one is pending")));
+        }
+    }
 }
 
 #[test]
 fn points_behind_a_surface_are_hidden() {
+    check_icons(false);
+}
+
+#[test]
+fn icon_depth_follows_temporal_jitter() {
+    check_icons(true);
+}
+
+fn check_icons(taa: bool) {
     let Some(gpu) = gpu() else { return };
     let mut world = World::new(&gpu);
     // Seen from above and before, so that there is floor all around
     world.eye = Vector3::new(0.0, 6.0, -12.0);
+    world.stage.settings.Viewport_Post_Effects = true;
+    world.stage.settings.Viewport_Post_Taa = taa;
     let view = world.view();
     let mut points = Vec::new();
     let mut expected = Vec::new();
@@ -371,29 +411,71 @@ fn points_behind_a_surface_are_hidden() {
             if x.abs() > 0.95 || y.abs() > 0.95 || (at_roof - 2.0).abs() < 0.8 || !is_on_floor {
                 continue;
             }
-            points.push(ScreenPoint { at: [x * 0.5 + 0.5, 0.5 - y * 0.5], depth: clip.z / clip.w, radius: 0.0 });
+            points.push(Vector4::new(x * 0.5 + 0.5, 0.5 - y * 0.5, clip.z / clip.w, 0.0));
             expected.push(is_visible && at_roof > 2.0);
         }
     }
     let count = |of: bool| expected.iter().filter(|&&visible| visible == of).count();
     assert!(count(true) > 20 && count(false) > 20, "{expected:?}");
-    let answer = world.points.ask(points.clone());
+    let (send, receive) = test_icons(&mut world.stage);
+    send.send(points.clone()).unwrap();
     world.draw();
-    assert_eq!(answer.try_recv().unwrap(), expected);
+    assert_eq!(world.params().projection != view.projection, taa);
+    let seen = receive.try_recv().unwrap();
+    assert_eq!(seen.len(), expected.len());
+    for ((visible, expected), point) in seen.iter().zip(&expected).zip(&points) {
+        assert_eq!(visible, expected, "icon {point:?}");
+    }
 
-    // An icon that reaches past what hides it is seen
-    let hidden: Vec<ScreenPoint> =
-        points.iter().zip(&expected).filter(|(_, visible)| !**visible).map(|(p, _)| *p).collect();
-    let near = hidden.iter().map(|point| ScreenPoint { radius: 40.0, depth: 0.03, ..*point }).collect();
-    let answer = world.points.ask(near);
+    // An icon that reaches past what hides it is seen.
+    let hidden = points.iter().zip(&expected).filter(|(_, visible)| !**visible);
+    let near = hidden.map(|(point, _)| Vector4::new(point.x, point.y, 0.03, 40.0)).collect();
+    send.send(near).unwrap();
     world.draw();
-    assert!(answer.try_recv().unwrap().contains(&true));
+    assert!(receive.try_recv().unwrap().contains(&true));
 
-    let answer = world.points.ask(Vec::new());
+    send.send(Vec::new()).unwrap();
     world.draw();
-    assert!(answer.try_recv().unwrap().is_empty());
-    let too_many = vec![points[0]; PointDepth::MAX_POINTS + 10];
-    let answer = world.points.ask(too_many);
+    assert_eq!(receive.try_recv(), Err(mpsc::TryRecvError::Empty));
+    send.send(vec![points[0]; MAX_ICON_POINTS + 10]).unwrap();
     world.draw();
-    assert_eq!(answer.try_recv().unwrap().len(), PointDepth::MAX_POINTS);
+    assert_eq!(receive.try_recv().unwrap(), vec![expected[0]; MAX_ICON_POINTS]);
+}
+
+#[test]
+fn orthographic_icons_track_jitter_on_both_axes() {
+    let Some(gpu) = gpu() else { return };
+    let mut world = World::new(&gpu);
+    world.stage.settings.Viewport_Post_Effects = true;
+    world.stage.settings.Viewport_Post_Taa = true;
+    let (send, receive) = test_icons(&mut world.stage);
+
+    // Look down at the roof. Its edges are 3.625 pixels from the viewport centre.
+    let view = Matrix4x4::from_rows([
+        Vector4::new(1.0, 0.0, 0.0, 0.0),
+        Vector4::new(0.0, 0.0, -1.0, 0.0),
+        Vector4::new(0.0, 1.0, 0.0, 0.0),
+        Vector4::new(0.0, 0.0, 6.0, 1.0),
+    ]);
+    let size = SIZE as f32;
+    let mut projection = Matrix4x4::from_scale(Vector3::new(3.625 / size, 3.625 / size, -0.1));
+    projection.m43 = 1.0;
+    let camera = CameraView {
+        mode: ViewMode::Orthographic,
+        position: Vector3::new(0.0, 6.0, 0.0),
+        forward: -Vector3::UNIT_Y,
+        view,
+        drawn_view: view,
+        projection,
+        view_projection: view * projection,
+        ..world.stage_view()
+    };
+    // The upper edge moves past the nearest pixel centre on frame one and the right edge on frame two.
+    let point = |x: f32, y: f32| Vector4::new(0.5 + x / size, 0.5 + y / size, 0.55, 0.0);
+    for _ in 0..2 {
+        send.send(vec![point(0.0, -3.1), point(3.1, 0.0), point(5.0, 0.0)]).unwrap();
+        world.draw_with_view(camera);
+        assert_ne!(world.params().projection, projection);
+        assert_eq!(receive.try_recv().unwrap(), [false, false, true]);
+    }
 }

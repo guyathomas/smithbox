@@ -10,19 +10,20 @@ license.workspace = true
 sb-assets = { path = "../sb-assets" }
 sb-containers.workspace = true
 sb-contract.workspace = true
-sb-core.workspace = true
 sb-havok.workspace = true
 sb-hkgeom = { path = "../sb-hkgeom" }
-sb-io.workspace = true
 sb-nav.workspace = true
+sb-core.workspace = true
+sb-io.workspace = true
 sb-project.workspace = true
 sb-resources = { path = "../sb-resources" }
 sb-settings.workspace = true
+sb-texture = { path = "../sb-texture" }
 sb-viewport = { path = "../sb-viewport" }
 half = "2.7"
 parking_lot.workspace = true
-png = "0.18"
 pollster = "1"
+png = "0.18"
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

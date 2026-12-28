@@ -205,8 +205,8 @@ effects! {
         cancel_by_depth: Vector4 = Vector4::new(0.0, 0.2, 0.4, 0.8),
     }
 
-    /// Two tables of colours and how far it is from the first to the second. -1 is none. The tables themselves are
-    /// [`ColorLuts`](super::ColorLuts).
+    /// Two tables of colours and how far it is from the first to the second. -1 is none. The tables themselves come with
+    /// renderer-post-tonemap.
     ColorGrading {
         is_enabled: bool = false,
         lut_source_id: i32 = -1,

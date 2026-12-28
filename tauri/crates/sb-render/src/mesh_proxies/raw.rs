@@ -55,16 +55,9 @@ pub fn line_part(
     indices: &[u32],
     color: [u8; 4],
 ) -> Result<Arc<MeshPart>, OutOfMemory> {
-    let vertex = |position: &Vector3| {
-        let [x, y, z] = [position.x, position.y, position.z].map(f32::to_le_bytes);
-        [x, y, z, color].into_iter().flatten()
-    };
-    let is_there = |line: &&[u32; 2]| line.iter().all(|index| (*index as usize) < positions.len());
-    let numbers = indices.as_chunks::<2>().0.iter().filter(is_there).flatten().flat_map(|index| index.to_le_bytes());
+    let (vertices, indices, bounds) = line_data(positions, indices, color);
     let layout = line_vertices();
-    let vertices = positions.iter().flat_map(vertex).collect();
-    let geometry = Arc::new(scene.geometry.add(vertices, layout.stride, numbers.collect())?);
-    let bounds = BoundingBox::from_points(positions.iter().copied()).unwrap_or_default();
+    let geometry = Arc::new(scene.geometry.add(vertices, layout.stride, indices)?);
     Ok(Arc::new(MeshPart {
         topology: PrimitiveTopology::LineList,
         has_selected_look: false,
@@ -72,4 +65,16 @@ pub fn line_part(
         outline: Outline::None,
         ..MeshPart::new(ShaderKey::new("NavWire"), geometry, layout, IndexFormat::Uint32, bounds)
     }))
+}
+
+pub(crate) fn line_data(positions: &[Vector3], indices: &[u32], color: [u8; 4]) -> (Vec<u8>, Vec<u8>, BoundingBox) {
+    let vertex = |position: &Vector3| {
+        let [x, y, z] = [position.x, position.y, position.z].map(f32::to_le_bytes);
+        [x, y, z, color].into_iter().flatten()
+    };
+    let is_there = |line: &&[u32; 2]| line.iter().all(|index| (*index as usize) < positions.len());
+    let numbers = indices.as_chunks::<2>().0.iter().filter(is_there).flatten().flat_map(|index| index.to_le_bytes());
+    let vertices = positions.iter().flat_map(vertex).collect();
+    let bounds = BoundingBox::from_points(positions.iter().copied()).unwrap_or_default();
+    (vertices, numbers.collect(), bounds)
 }

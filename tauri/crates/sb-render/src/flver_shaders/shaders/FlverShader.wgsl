@@ -15,7 +15,7 @@
 #include "FlverLight.wgsl"
 #include "FlverAmbient.wgsl"
 #include "FlverShadow.wgsl"
-#include "FogInFront.wgsl"
+#include "FlverFog.wgsl"
 #include "FlverWater.wgsl"
 #include "FlverLaser.wgsl"
 
@@ -105,6 +105,11 @@ struct Material {
     normal: vec3<f32>,
 }
 
+// Only requested by the offscreen material oracle. Capture the dry surface
+// before metallic energy redistribution, weather and face-normal flipping.
+var<private> oracleColor: vec4<f32>;
+var<private> oracleSurface: vec4<f32>;
+
 fn FindMaterial(albedo: vec3<f32>) -> Material {
     let normalSample = SampleLayers(NORMAL, blendNormal);
     var normal = NormalSample(normalSample);
@@ -155,6 +160,8 @@ fn FindMaterial(albedo: vec3<f32>) -> Material {
     }
 #endif
 
+    oracleColor = vec4<f32>(albedo, 0.0);
+    oracleSurface = vec4<f32>(worldNormal * 0.5 + 0.5, 1.0 - roughness);
     var found = Material(albedo, F0, roughness, worldNormal);
     if sceneparam.wetAlbedo.a > 0.0 || sceneparam.wetShininess.y > 0.0 {
         found = MakeWet(found);
@@ -168,11 +175,13 @@ fn FindMaterial(albedo: vec3<f32>) -> Material {
             metallic = Metallic();
         }
         found.F0 = mix(vec3<f32>(0.04), found.albedo, metallic);
+        oracleColor.a = metallic;
         found.albedo *= 1.0 - metallic;
     }
     if dsrSpecular == DSR_SPECULAR_PACKED && !IsWater() {
         let reflectance = saturate(packed.b * 0.2 * dsrSpecularScale);
         found.F0 = mix(vec3<f32>(reflectance), found.albedo, packed.g) * packed.a;
+        oracleColor.a = packed.g;
         found.albedo *= (1.0 - packed.g) * packed.a;
     }
     if surfaceKind == SURFACE_SNOW {
@@ -292,7 +301,7 @@ fn Write(lit: Lit, normal: vec3<f32>, roughness: f32, F0: vec3<f32>, wires: f32)
 #endif
     if isTransparent && linearOutput && sceneparam.fogVolumeTexture != 0u {
         // Light that is added would bring the fog's again with each layer
-        let fog = FogInFront(pixel.worldPosition, pixel.position.xy);
+        let fog = FogAt(pixel.worldPosition, pixel.position.xy);
         color = max(color, vec3<f32>(0.0)) * fog.a + select(vec3<f32>(0.0), fog.rgb, blending == BLENDING_ALPHA);
     }
     // As it is shown. The tone map of the scene takes the root itself.
@@ -372,6 +381,7 @@ fn IsLaser() -> bool {
     ChooseLighting();
 #ifdef DEFORM
     if IsLaser() {
+        if sceneparam.lightingDebugView == 6u { discard; }
         let laser = LaserSurface();
         return Write(Lit(laser.rgb, laser.a, laser.rgb), normalize(in.normal), 1.0, vec3<f32>(0.0), wires);
     }
@@ -410,7 +420,12 @@ fn IsLaser() -> bool {
         // Its colour comes from below, so only what it reflects is lit
         surface.diffuse = vec3<f32>(0.0);
     }
-    return Write(LightSurface(surface, albedo), surface.N, surface.roughness, surface.F0, wires);
+    let lit = LightSurface(surface, albedo);
+    if sceneparam.lightingDebugView == 6u {
+        return Written(oracleColor, oracleSurface, vec4<f32>(1.0, 0.0, 0.0, 1.0), NOTHING,
+            vec4<f32>(max(lit.glow, vec3<f32>(0.0)), 1.0));
+    }
+    return Write(lit, surface.N, surface.roughness, surface.F0, wires);
 }
 
 // Whether the material has nothing at a pixel

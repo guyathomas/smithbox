@@ -224,8 +224,12 @@ impl TextureData {
 
     /// A volume of colours that weren't read from a file, along x, then y, then z. In half precision, as not every graphics
     /// card can blend between more exact ones.
+    ///
+    /// # Panics
+    /// Each dimension must be a positive texture size and each cell needs exactly one colour.
     pub fn volume([width, height, depth]: [u32; 3], colors: &[[f32; 4]]) -> Self {
-        assert_eq!(colors.len(), width as usize * height as usize * depth as usize);
+        assert!([width, height, depth].iter().all(|side| (1..=MAX_SIDE as u32).contains(side)));
+        assert_eq!(colors.len() as u64, u64::from(width) * u64::from(height) * u64::from(depth));
         let bytes: Arc<[u8]> =
             colors.iter().flatten().flat_map(|part| half::f16::from_f32(*part).to_le_bytes()).collect();
         Self {
