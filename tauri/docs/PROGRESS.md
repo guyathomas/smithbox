@@ -467,6 +467,12 @@ Time Act checks the binder before publishing it. When a different program adds
 an entry, the save stops. A retry keeps the new member. The 13 focused merge
 tests passed, including this case. See W50.
 
+## Newly available FX binders
+
+The first successful read of a previously missing binder records its resources.
+Only imports reviewed after that read can use those destinations. Six focused
+cases passed. See W51.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
