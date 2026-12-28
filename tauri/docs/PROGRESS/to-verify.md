@@ -68,6 +68,8 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W59 | Switch between monitors with different scale factors. Check the DPI toggle, custom and bundled fonts, panel locking and headers, fixed and expanding searches, and the tooltips on the unsaved changes prompt. | Preferences |
 | W60 | In a scratch project, check original and edited files from each of the five game file tools. Check a missing original, a changed entry and a saved Scaleform movie. Verify checks leave the file, undo history and selection alone. | File checks |
 | W61 | Review the same project copy in both Release tabs. Try a custom root folder, exclusions and an existing archive. Cancel a replacement, verify the old ZIP and then extract the new release. Select a different, closed project with a single click and check its name, input files and destination before creating its ZIP. | [Project Release](../packages/core-project-release.md) |
+| W62 | Open two Param views. Put a param under two categories, change its English label, save a pin group and reopen the project. Check both headings, the other translations and the saved pins. | Param organization |
+| W63 | Select different rows in two Param views. Filter on the selection through a semijoin, then switch the selection and check Select All. Try dragging a selection to the other view. Only a drop in the source list should reorder rows. | Param searches and row moves |
 
 ## With real game files, for each game you have
 

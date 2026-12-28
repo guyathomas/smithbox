@@ -314,6 +314,12 @@ Both the exposure test and the eight-sample temporal history test passed on lava
 Editing a display name retains the other entries, including repeated languages and additional fields.
 All 26 list and category tests passed with the updated bindings.
 
+## Row actions in multiple Param views
+
+Selection changes rebuild search results even inside a semijoin. Edits to a referenced param also
+refresh other views of the same project. A row drag belongs to the view that started it. The browser
+checks cover saved pins, duplicate category entries and filtered selections. See W62 and W63.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

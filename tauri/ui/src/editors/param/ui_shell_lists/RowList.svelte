@@ -212,22 +212,27 @@
     }
   }
 
+  // A null row list means the selection of this view. Another view can show the same param.
+  const dragOwner = Symbol()
   interface Dragged {
+    owner: symbol
     param: number
     /** Null for the selected ones. */
     rows: number[] | null
   }
-  const isDragged = (data: unknown): data is Dragged => typeof data === 'object' && !!data && 'param' in data
+  const isDragged = (data: unknown): data is Dragged => {
+    const item = data as Partial<Dragged> | null
+    return item?.owner === dragOwner && item.param === param
+  }
   const drag = (row: ListRow) =>
     param === null
       ? undefined
       : {
-          data: { param, rows: row.selected ? null : [row.id] } satisfies Dragged,
+          data: { owner: dragOwner, param, rows: row.selected ? null : [row.id] } satisfies Dragged,
           label: t('PARAM_RowWindow_Row_Drag_TT', row.cells[0]),
         }
   const over = (data: unknown, row: ListRow | undefined, where: DropWhere) =>
     isDragged(data) &&
-    data.param === param &&
     !!row &&
     where !== 'into' &&
     // At the top of this list they aren't in their place

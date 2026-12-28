@@ -12,7 +12,7 @@ import DuplicateDialog from './DuplicateDialog.svelte'
 import FindDialog from './FindDialog.svelte'
 import { rowMenu } from './menus'
 import Panel from './Panel.test.svelte'
-import { listOutdated, wholeNumber } from './shared'
+import { listOutdated, panelOutdated, wholeNumber } from './shared'
 
 setTexts({
   PARAM_RowWindow_Context_Same_ID_Warning: 'All {0}',
@@ -115,13 +115,50 @@ async function setup(which: 'params' | 'rows' | 'history', change: object = {}, 
   }
 }
 
-test('selecting a row can change membership in a compound search without changing the result count', async () => {
-  const { mock, row, lists } = await setup('rows', { search: 'id 1 && !selected' })
-  await expect.element(row('Wolf')).toBeVisible()
-  lists.rows['param/rows'] = [{ id: 18, cells: ['1', 'Fox'] }, ...(lists.rows['param/rows'] ?? []).slice(1)]
-  mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view: 0, change: 'Selection' })
-  await expect.element(row('Fox')).toBeVisible()
-  await expect.element(row('Wolf')).not.toBeInTheDocument()
+test.each(['id 1 && !selected', 'semijoin ID EquipParamAccessory ID !selected'])(
+  'selecting a row changes membership in %s without changing the result count',
+  async (search) => {
+    const { mock, row, lists } = await setup('rows', { search })
+    await expect.element(row('Wolf')).toBeVisible()
+    lists.rows['param/rows'] = [{ id: 18, cells: ['1', 'Fox'] }, ...(lists.rows['param/rows'] ?? []).slice(1)]
+    mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view: 0, change: 'Selection' })
+    await expect.element(row('Fox')).toBeVisible()
+    await expect.element(row('Wolf')).not.toBeInTheDocument()
+  },
+)
+
+test.each([
+  'semijoin materialId01 EquipParamAccessory ID prop basicPrice 1000',
+  'all && !propref materialId01 wolf',
+  '!modifiedfilter',
+])('a change in another param refreshes the panel and search results for %s in the same project', (search) => {
+  const panel = panelOutdated(1, () => 0)
+  const list = listOutdated(
+    1,
+    () => 0,
+    () => search,
+  )
+  const docs = [7]
+  const change = {
+    kind: 'doc-changed' as const,
+    project: 1,
+    cause: { kind: 'Replace' as const },
+    docs: [8],
+    version: 2,
+    ids: 'All' as const,
+  }
+  expect(panel(change, { docs, search })).toBe(true)
+  expect(list(change, docs)).toBe('list')
+  expect(panel({ ...change, project: 2 }, { docs, search })).toBe(false)
+  expect(list({ ...change, project: 2 }, docs)).toBeUndefined()
+  expect(panel(change, { docs, search: 'name semijoin' })).toBe(false)
+  expect(
+    listOutdated(
+      1,
+      () => 0,
+      () => 'name propref',
+    )(change, docs),
+  ).toBeUndefined()
 })
 
 test('a filtered selection is explicit and can be narrowed without editing or deleting rows', async () => {
@@ -535,7 +572,13 @@ test('a search for fields leaves the lists as they are', () => {
   const filter = { kind: 'view-changed', project: 1, editor: 'param', view: 0, change: 'Filter' } as const
   expect(outdated(filter, [7])).toBe('rows')
   const selection = { ...filter, change: 'Selection' } as const
-  for (const text of ['selected', ' !selected', 'id 1&&selected&&name wolf']) {
+  for (const text of [
+    'selected',
+    ' !selected',
+    'id 1&&selected&&name wolf',
+    'all && !semijoin ID EquipParamWeapon ID selected',
+    'semijoin ID A ID semijoin ID B ID !selected',
+  ]) {
     expect(
       listOutdated(
         1,
@@ -586,6 +629,23 @@ test('the list gets a search before the panel says so', async () => {
   await userEvent.keyboard('{Enter}')
   await vi.waitFor(() => expect(sent('list/refresh').at(-1)).toMatchObject({ args: { param: 7, search: 'dog' } }))
   expect(sent('param/view/search')).toEqual([{ view: 0, param: 7, rows: 'dog', fields: null }])
+})
+
+test.each([
+  { where: 'another view', project: 1, view: 1 },
+  { where: 'another project', project: 2, view: 0 },
+])('dragging selected rows into $where cannot move its selection', async ({ project, view }) => {
+  const { page, sent } = await setup('rows', {}, { 'param/row/move': () => null })
+  const other = await render(Panel, { which: 'rows', project, view })
+  page.container.style.cssText = 'position: fixed; top: 0; left: 0; width: 48vw'
+  other.container.style.cssText = 'position: fixed; top: 0; right: 0; width: 48vw'
+  const here = screen.elementLocator(page.container)
+  const there = screen.elementLocator(other.container)
+  const wolf = here.getByRole('option', { name: /Wolf/ })
+  await expect.element(wolf).toHaveAttribute('aria-selected', 'true')
+  await wolf.dropTo(there.getByRole('option', { name: /Dog/ }))
+  await wolf.dropTo(here.getByRole('option', { name: /3/ }))
+  await vi.waitFor(() => expect(sent('param/row/move')).toMatchObject([{ view: 0, rows: null, target: 13 }]))
 })
 
 test('nothing is dropped beside a pinned row that is at the top only because it is pinned', async () => {

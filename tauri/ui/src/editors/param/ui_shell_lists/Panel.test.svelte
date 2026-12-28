@@ -8,13 +8,23 @@
   import ParamList from './ParamList.svelte'
   import RowList from './RowList.svelte'
 
-  let { which, described }: { which: 'params' | 'rows' | 'history'; described?: (text: string) => void } = $props()
+  let {
+    which,
+    described,
+    project = 1,
+    view = 0,
+  }: {
+    which: 'params' | 'rows' | 'history'
+    described?: (text: string) => void
+    project?: number
+    view?: number
+  } = $props()
 
-  provideProject(1)
+  provideProject(untrack(() => project))
   setContext<PanelView>(PANEL, {
     editor: 'param',
     panel: untrack(() => `param/${which}`),
-    view: 0,
+    view: untrack(() => view),
     history: { editor: 'param', view: 0 },
     active: true,
     current: true,
