@@ -111,6 +111,31 @@ impl Characters<'_> {
         has_materials: bool,
     ) -> Option<CharacterMesh> {
         let parts = self.part_models(appearance, uses_masks, has_materials);
+        CharacterMesh::from_parts(resources, scene, look, job, &parts)
+    }
+
+    /// The parts that an animation of the character moves. What is in a binder of its own isn't.
+    pub fn animated_parts(&self, appearance: &Appearance) -> Vec<AnimatedPart> {
+        let parts = appearance.parts.iter().enumerate().filter(|(_, part)| part.container.is_none());
+        let animated = parts.map(|(source, part)| AnimatedPart {
+            source,
+            name: part.name.clone(),
+            container: models::part(self.model, &part.name).container(self.model),
+            attachment: self.attachment(part),
+        });
+        animated.collect()
+    }
+}
+
+impl CharacterMesh {
+    /// A task can resolve the parts under the project lock and start the actual loads afterwards.
+    pub fn from_parts(
+        resources: &Resources,
+        scene: &Arc<MeshScene>,
+        look: MeshLook,
+        job: &str,
+        parts: &[PartModel],
+    ) -> Option<Self> {
         if parts.is_empty() {
             return None;
         }
@@ -136,17 +161,5 @@ impl Characters<'_> {
         // So that the uploads are spread over the frames, as those of a map are
         resources.track(job, &load);
         Some(CharacterMesh { proxy, load })
-    }
-
-    /// The parts that an animation of the character moves. What is in a binder of its own isn't.
-    pub fn animated_parts(&self, appearance: &Appearance) -> Vec<AnimatedPart> {
-        let parts = appearance.parts.iter().enumerate().filter(|(_, part)| part.container.is_none());
-        let animated = parts.map(|(source, part)| AnimatedPart {
-            source,
-            name: part.name.clone(),
-            container: models::part(self.model, &part.name).container(self.model),
-            attachment: self.attachment(part),
-        });
-        animated.collect()
     }
 }

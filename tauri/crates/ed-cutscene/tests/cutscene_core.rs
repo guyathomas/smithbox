@@ -12,7 +12,6 @@ use ed_cutscene::core::cuts::{self, CutClip};
 use ed_cutscene::core::length::{change_length, LengthMode};
 use ed_cutscene::core::placement::{self, placements, root_of, Stand};
 use ed_cutscene::core::*;
-use ed_preview::camera_clips::{CameraClip, ClipSample};
 use sb_anim::{ClipFormat, QsTransform};
 use sb_containers::{Bnd4, DcxType};
 use sb_contract::*;
@@ -346,7 +345,7 @@ impl Run {
                 });
                 let clip = CameraClip {
                     capture_rate: float(&step["Rate"]),
-                    fov: float(&step["Fov"]),
+                    fov_degrees: float(&step["Fov"]),
                     aspect: float(&step["Aspect"]),
                     samples: samples.collect(),
                     ..Default::default()

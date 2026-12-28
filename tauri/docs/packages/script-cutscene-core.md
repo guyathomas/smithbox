@@ -57,12 +57,12 @@ camera with keys with `CameraKeys::evaluate`.
   deleted, its keys go to the backup folder with it.
 - An imported camera clip in a cut with a scale of 0 is placed as in the world; C# writes keys that aren't numbers.
 
-## Left to others
+## Viewport
 
-- script-cutscene-viewport: actors, playing, sounds, fades, effects, the map behind the cut, and the handles.
+See [script-cutscene-viewport](script-cutscene-viewport.md) for actor animation, the map, camera keys, gizmos, effects, audio and playback.
 
 ## Tests
 
 `tests/cutscene_core.rs` plays 20 rows of 14 random edits in made-up cutscenes of five games. After each edit the MQB, the Havok
-files and the camera keys are compared with C#, and at the end the saved file. No real cutscene was read yet: that is W32 in
-[PROGRESS](../PROGRESS.md).
+files and the camera keys are compared with C#, and at the end the saved file. Playback in an installed game remains
+an open check under [W32](../PROGRESS/to-verify.md).

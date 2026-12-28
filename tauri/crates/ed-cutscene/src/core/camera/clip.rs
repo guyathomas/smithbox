@@ -1,6 +1,6 @@
 //! Camera clips that the Map Editor recorded, as the keys of a camera.
 
-use ed_preview::camera_clips::CameraClip;
+use ed_preview::clips::CameraClip;
 use sb_io::{Matrix4x4, Vector3};
 
 use super::{Axes, CameraKeys, CameraMode, CameraPose};
@@ -61,7 +61,7 @@ pub fn import(
     let mut list = Vec::new();
     let mut frame = start;
     loop {
-        let sample = clip.sample(time_at(frame));
+        let sample = clip.sample_or_origin(time_at(frame));
         let at = frame as f32;
         // A cut that is squashed flat has no way back. C# writes NaN then
         let to_cut = cut_root(at).invert().unwrap_or(Matrix4x4::IDENTITY);
