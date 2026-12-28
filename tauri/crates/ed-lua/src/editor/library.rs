@@ -115,6 +115,18 @@ impl LuaBank {
         self.scripts_of(container).filter(is_shared).collect()
     }
 
+    /// The simulation uses the same scripts, order and decompiler status
+    /// as completion and definition lookup.
+    pub(crate) fn simulation_library(&self) -> crate::sim::LuaLibrary {
+        let mut library = crate::sim::LuaLibrary::default();
+        for script in self.library_scripts() {
+            if let Some(text) = script.text() {
+                library.add(text.parsed(), !script.is_incomplete);
+            }
+        }
+        library
+    }
+
     pub fn library(&self) -> Arc<Library> {
         let scripts = self.library_scripts();
         let stamp = stamp(&scripts);
@@ -196,7 +208,7 @@ impl Names {
 }
 
 /// Makes the scripts of the library into text. The list says why one can't be.
-pub(super) fn read_library(cx: &TaskContext) -> Result<()> {
+pub(crate) fn read_library(cx: &TaskContext) -> Result<()> {
     let scripts: Vec<_> =
         cx.read(|project| Ok(project.parts.get::<LuaBank>()?.library_scripts().iter().map(|s| s.id).collect()))?;
     read_texts(cx, scripts)

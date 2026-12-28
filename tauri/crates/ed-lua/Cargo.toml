@@ -18,6 +18,14 @@ sb-lua = { path = "../sb-lua" }
 sb-params.workspace = true
 sb-scripts.workspace = true
 ed-param.workspace = true
+ed-map.workspace = true
+ed-preview.workspace = true
+ed-tae.workspace = true
+ed-fx.workspace = true
+ed-projectile.workspace = true
+sb-resources.workspace = true
+sb-render.workspace = true
+sb-viewport = { path = "../sb-viewport" }
 indexmap.workspace = true
 parking_lot.workspace = true
 serde.workspace = true

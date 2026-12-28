@@ -41,13 +41,13 @@ Link: `lua/select/<binder>[/<entry>[/<line>]]`.
 - An edit that was typed over a text that changed meanwhile, such as by an undo, is refused and stays in the editor. C# overwrites the change.
 - The decompiler's warning "SSA live range interference" also marks a script as incomplete, since code can be missing there too.
 - The animations of Act Outline open on the character that the script's goal belongs to. C# takes the one in the AI Simulation.
-- The script is in the middle, where C# has the viewport, until that is there.
+- The viewport and script share the middle column.
 - Compile on Save works on every system; the C# has it on Windows only.
 - Undo, redo and save have no buttons over the script. They are in the menus and have their keys.
 
-## Left to others
+## Related work
 
-The AI Simulation and all that belongs to its viewport: script-lua-viewport.
+The [Lua viewport](script-lua-viewport.md) runs the selected battle goal from the current script.
 
 ## Tests
 

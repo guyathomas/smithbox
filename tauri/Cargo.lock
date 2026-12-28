@@ -1390,7 +1390,12 @@ dependencies = [
 name = "ed-lua"
 version = "3.0.0"
 dependencies = [
+ "ed-fx",
+ "ed-map",
  "ed-param",
+ "ed-preview",
+ "ed-projectile",
+ "ed-tae",
  "indexmap",
  "parking_lot",
  "sb-containers",
@@ -1401,8 +1406,11 @@ dependencies = [
  "sb-lua",
  "sb-params",
  "sb-project",
+ "sb-render",
+ "sb-resources",
  "sb-scripts",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "thiserror 2.0.23",

@@ -10,7 +10,8 @@ export default definePanels({
   },
   'lua/script': {
     title: 'LUA_Window_Script',
-    dock: 'center',
+    dock: 'bottom',
+    size: 0.5,
     closable: false,
     load: () => import('./Script.svelte'),
   },

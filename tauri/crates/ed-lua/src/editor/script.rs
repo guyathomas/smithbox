@@ -47,7 +47,7 @@ pub struct ScriptText {
 }
 
 /// What is wrong with the syntax, in the user's language.
-pub(super) fn syntax_message(words: &Localization, message: &LuaMessage) -> String {
+pub fn syntax_message(words: &Localization, message: &LuaMessage) -> String {
     let arguments: Vec<_> = message
         .arguments()
         .into_iter()
@@ -157,4 +157,16 @@ fn apply(project: &mut Project, args: ApplyScript) -> Result<Applied> {
     let revision = project.parts.get::<LuaBank>()?.script(args.script)?.revision;
     project.parts.get_mut::<LuaView>()?.last_applied = Some((args.script, revision));
     Ok(Applied { state, revision })
+}
+
+impl LuaText {
+    /// The first problem that prevents this text from being saved. Used
+    /// by the editor, the checks panel and external editor integrations.
+    pub fn save_problem(&self, words: &Localization, incomplete: bool) -> Option<String> {
+        if incomplete {
+            Some(words.get("LUA_Data_Decompile_Incomplete").to_owned())
+        } else {
+            first_problem(self).map(|problem| problem_text(words, problem))
+        }
+    }
 }
