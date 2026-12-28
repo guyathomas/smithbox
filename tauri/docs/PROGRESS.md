@@ -391,6 +391,11 @@ Enable [Soapstone](packages/core-soapstone.md) explicitly in Settings to let a l
 supported project data. The older C# startup setting alone does not grant access. The linked C# wire fixtures
 and HTTP/2 checks cover the protocol. Check a client against a project copy as described in W58.
 
+## Texture variants and undo
+
+Changing a variant’s colours now saves both texture resolutions and the variant record together. Undo and
+redo check the last values and the files again, so they leave outside edits intact. G107 covers a shared material.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

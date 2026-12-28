@@ -17,7 +17,7 @@ use sb_contract::{event::TexturesSaved, Action, AppError, Changes, Description, 
 use sb_edit::Edit;
 use sb_project::{
     project_model::ProjectModel,
-    vfs::{ProjectFiles, VfsPath, WriteOptions},
+    vfs::{VfsPath, WriteOptions},
 };
 use sb_settings::Settings;
 use serde::{Deserialize, Serialize};
@@ -126,8 +126,8 @@ impl File {
             &self.before
         }
     }
-    fn write(&self, forward: bool) -> (&VfsPath, &[u8]) {
-        (&self.path, &self.image(forward).bytes)
+    fn change(&self, forward: bool) -> (&VfsPath, &[u8], &[u8]) {
+        (&self.path, &self.image(!forward).bytes, &self.image(forward).bytes)
     }
 }
 
@@ -211,7 +211,7 @@ fn asset_files(data: &Data, set: &Set, shift: &Shift) -> Result<Vec<File>> {
 
 struct Step {
     variant: String,
-    source: String,
+    origin: Record,
     set: String,
     before: Option<Shift>,
     after: Option<Shift>,
@@ -219,30 +219,32 @@ struct Step {
 }
 
 impl Step {
-    fn save(&self, files: &ProjectFiles, options: &WriteOptions, forward: bool) -> Result<()> {
-        match self.files.as_slice() {
-            [a] => files.write(&a.path, &a.image(forward).bytes, options),
-            [a, b] => files.write_pair(a.write(forward), b.write(forward), options),
-            _ => Err(AppError::invalid("Missing texture files")),
-        }
-    }
-    fn run(&self, p: &mut Project, forward: bool) -> Result<Changes> {
-        let model = p.parts.get::<ProjectModel>()?;
-        let files = &model.files;
-        if p.is_saving() || files.writes_redirected() {
-            return Err(AppError::conflict("A save is in progress"));
-        }
-        let mut lineage = Lineage::load(model)?;
+    fn update_record(&self, lineage: &mut Lineage, forward: bool) -> Result<()> {
         let record = lineage.update(&self.variant)?;
         let (previous, desired) = if forward { (&self.before, &self.after) } else { (&self.after, &self.before) };
-        if record.source != self.source || get(&record.shifts, &self.set) != previous.as_ref() {
+        if record.source != self.origin.source
+            || record.created != self.origin.created
+            || record.textures != self.origin.textures
+            || record.texture_sources != self.origin.texture_sources
+            || get(&record.shifts, &self.set) != previous.as_ref()
+        {
             return Err(AppError::conflict("The variant colour shift has changed"));
         }
         record.shifts.retain(|k, _| !k.eq_ignore_ascii_case(&self.set));
         if let Some(s) = desired {
             record.shifts.insert(self.set.clone(), s.clone());
         }
-        let staged = lineage.prepare()?;
+        Ok(())
+    }
+
+    fn run(&self, p: &mut Project, forward: bool) -> Result<Changes> {
+        let files = &p.parts.get::<ProjectModel>()?.files;
+        if p.is_saving() || files.writes_redirected() {
+            return Err(AppError::conflict("A save is in progress"));
+        }
+        if !(1..=2).contains(&self.files.len()) {
+            return Err(AppError::invalid("Missing texture files"));
+        }
         for item in &self.files {
             let path = &item.path;
             if let Ok(bank) = p.parts.get::<TextureBank>() {
@@ -259,23 +261,14 @@ impl Step {
                     }
                 }
             }
-            if files.project().read(path)?.as_ref() != item.image(!forward).bytes.as_ref() {
-                return Err(AppError::conflict(format!("File changed: {path}")));
-            }
         }
         let settings = p.shared.get::<Settings>();
         let options = WriteOptions {
             prev: settings.project.Project_Enable_Backup_Saves,
             backup: settings.project.Project_Enable_Comprehensive_Backups,
         };
-        staged.check()?;
-        self.save(files, &options, forward)?;
-        if let Err(e) = staged.commit() {
-            if let Err(other) = self.save(files, &WriteOptions::NO_COPIES, !forward) {
-                return Err(AppError::conflict(format!("{e}. Failed to restore original textures: {other}")));
-            }
-            return Err(e);
-        }
+        let changes: Vec<_> = self.files.iter().map(|item| item.change(forward)).collect();
+        Lineage::write_shift(files, &changes, &options, |lineage| self.update_record(lineage, forward))?;
         if let Ok(bank) = p.parts.get_mut::<TextureBank>() {
             for item in &self.files {
                 bank.refresh_saved_textures(&item.path, &item.image(forward).textures);
@@ -330,7 +323,7 @@ pub(super) fn apply(cx: TaskContext, args: Change) -> Result<()> {
     };
     let step = Step {
         variant: name,
-        source: record.source.clone(),
+        origin: record.clone(),
         set: set.name,
         before: set.applied,
         after: (!shift.identity()).then_some(shift),
