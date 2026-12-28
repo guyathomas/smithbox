@@ -105,12 +105,31 @@ fn apply(material: &mut Material, changes: &[Change]) {
 
 /// Adds a copy of a material right after it. The copy is selected in the view.
 pub fn duplicate(project: &Project, view: u32, file: u32, name: &str) -> Result<EditMaterials> {
+    duplicate_with_textures(project, view, file, name, |_| None)
+}
+
+/// A variant may redirect some of its samplers. Keep those edits in the
+/// insertion so that undo removes only the copy and never edits the original.
+pub fn duplicate_with_textures(
+    project: &Project,
+    view: u32,
+    file: u32,
+    name: &str,
+    redirect: impl Fn(&str) -> Option<String>,
+) -> Result<EditMaterials> {
     let key = new_key(project, file, name, NameUse::Duplicate)?.ok_or_else(crate::bank::gone)?;
     let bank = project.parts.get::<MaterialBank>()?;
     let (binder, index, _) = bank.find(file).ok_or_else(crate::bank::gone)?;
     let (_, source, material) = bank.material(file)?;
     let mut material = Material::clone(material);
-    let changes = follow_name(&material, short_name(&source.key), name.trim());
+    let mut changes = follow_name(&material, short_name(&source.key), name.trim());
+    let list = material.texture_list();
+    for (index, texture) in material.list(list).enumerate() {
+        if let Some(path) = texture.path().and_then(&redirect) {
+            let field = Field::Entry(list, index, crate::material::EntryField::Path);
+            changes.push(Change::Set(field, FieldValue::Text(path)));
+        }
+    }
     apply(&mut material, &changes);
 
     let words = project.shared.get::<Localization>();

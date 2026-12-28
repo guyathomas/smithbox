@@ -42,6 +42,11 @@ impl Templates {
         Self { materials: shaders, counted: Mutex::default() }
     }
 
+    /// Number of materials used to build the shader template.
+    pub fn material_count(&self, material: &Material) -> usize {
+        self.materials.get(&shader_of(material)).map_or(0, Vec::len)
+    }
+
     /// The params in the order in which they first come in a material of this shader, then the samplers or textures.
     pub fn entries(&self, source: MaterialSource, shader_path: &str) -> Arc<Vec<TemplateEntry>> {
         self.count(&(source, to_lower_invariant(shader_path)))

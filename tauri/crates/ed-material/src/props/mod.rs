@@ -31,7 +31,7 @@ use crate::edit::MaterialViews;
 use crate::material::ShaderInfo;
 
 pub use meta::MaterialMeta;
-pub use rows::{EntryMark, EntryUses};
+pub use rows::{is_color, EntryMark, EntryUses};
 
 /// The fields of the material itself and its params.
 pub const PARAMETERS: &str = "material/parameters";

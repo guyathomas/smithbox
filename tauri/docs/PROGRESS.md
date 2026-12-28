@@ -272,6 +272,11 @@ Event scripts and talk binders can load the original game version for comparison
 problems with their line numbers and handles repeated copies of a conditional instruction with distinct parameters.
 Unreadable talk entries retain their names so that the comparison can distinguish an error from a deletion.
 
+## Material copies for asset variants
+
+Sampler replacements belong to the inserted material. Undo removes the copy without touching the source.
+The Material Editor also exposes shader use counts, colour fields and stable identifiers for analysis findings.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

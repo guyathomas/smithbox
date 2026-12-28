@@ -71,10 +71,11 @@ pub fn check_file(project: &Project, binder: &Binder, file: &MaterialFile) -> Re
             target: finding.target,
         }
     };
-    Ok(find(project, binder, file)?.into_iter().map(problem).collect())
+    Ok(findings(project, binder, file)?.into_iter().map(problem).collect())
 }
 
-fn find(project: &Project, binder: &Binder, file: &MaterialFile) -> Result<Vec<Finding>> {
+/// The complete findings with stable check codes, for protocol clients.
+pub fn findings(project: &Project, binder: &Binder, file: &MaterialFile) -> Result<Vec<Finding>> {
     let bank = project.parts.get::<MaterialBank>()?;
     let Some(material) = file.material() else { return Ok(Vec::new()) };
     let mut findings = check(material);
