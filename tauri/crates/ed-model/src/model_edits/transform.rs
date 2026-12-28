@@ -27,10 +27,13 @@ fn placed(model: &ModelDoc, object: u32) -> Option<Placed> {
     }
 }
 
+pub(super) fn has_transform(model: &ModelDoc, object: u32) -> bool {
+    matches!(model.place(object), Some((ObjectKind::Node | ObjectKind::Dummy | ObjectKind::Mesh, _)))
+}
+
 /// The bones, dummies and meshes of these that move on their own: one under another of them moves with that.
 pub fn movable(model: &ModelDoc, objects: &[u32]) -> Vec<u32> {
-    let has_place = |object: &u32| placed(model, *object).is_some() || model.index(ObjectKind::Mesh, *object).is_some();
-    let chosen: HashSet<u32> = objects.iter().copied().filter(has_place).collect();
+    let chosen: HashSet<u32> = objects.iter().copied().filter(|&object| has_transform(model, object)).collect();
     let follows = |object: u32| {
         let mut seen = HashSet::from([object]);
         let mut next = parent(model, object);

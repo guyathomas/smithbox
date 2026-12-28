@@ -52,7 +52,7 @@ selection: Array<number>,
 /**
  * What the only selected object is called.
  */
-selectedName: string | null, 
+selectedName: string | null, rootSelected: boolean, canPull: boolean, 
 /**
  * The models it showed before that keep their history, the last one at the end.
  */

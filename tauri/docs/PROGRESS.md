@@ -6,7 +6,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
 **Current progress**
 
-This revision includes implementations for 253 of 262 packages. Native and installed-game checks are tracked separately.
+This revision includes implementations for 254 of 262 packages. Native and installed-game checks are tracked separately.
 
 **Next:** [plan-remaining.md](plan-remaining.md) has what is left, in order. The maintainer's checks on Windows come later and hold up nothing
 (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
@@ -24,7 +24,7 @@ This revision includes implementations for 253 of 262 packages. Native and insta
 | 3 | Editor backends, param tools, first viewport | 59 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 66 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 35 of 36 | |
-| 6 | Merges, running game, servers, game ports, release | 17 of 25 | |
+| 6 | Merges, running game, servers, game ports, release | 18 of 25 | |
 
 ## Wave 1
 
@@ -104,6 +104,13 @@ The [MCP scene tools](packages/core-mcp-tools-scene.md) use the render thread’
 orbit starts at that camera’s focus. Capturing a paused canvas leaves its next displayed picture, camera and
 connection intact. G134 compares mounted and detached captures.
 
+## Scale Character and Model Editor selection
+
+The Model Editor can [scale a character](packages/visual-character-scale.md) or make a new copy. The review
+includes shared behavior, attack and camera references. The editor checks animation splits before assigning
+the copy an ID. G115 covers the resulting files and Param Editor history. G145 covers selecting and framing the
+model and positioning dummies in two different views.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
@@ -119,7 +126,7 @@ selection order when duplicating blocks. The original time limits and C# parity 
 
 ## Still to integrate
 
-Character scaling, model snapshots and release packaging are tracked separately.
+Model snapshots and release packaging are tracked separately.
 Windows live reloads remain unavailable. The decision on a native viewport depends on W13.
 
 ## To verify by the maintainer

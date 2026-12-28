@@ -602,6 +602,18 @@ fn a_drag_moves_everything_that_is_selected_once() {
 }
 
 #[test]
+fn adding_a_dummy_without_a_viewport_falls_back_to_the_model_origin() {
+    let (world, model) = World::with_model();
+    let previous = world.objects(model, ObjectKind::Dummy);
+    world.call::<serde_json::Value>("model/object/add-dummy", json!({"view": VIEW, "point": null})).unwrap();
+    let saved = flver(&world, model);
+    assert_eq!(saved.dummies.len(), previous.len() + 1);
+    assert!(close(dummy_position(&saved, previous.len()), Vector3::ZERO));
+    undo(&world);
+    assert_eq!(world.objects(model, ObjectKind::Dummy), previous);
+}
+
+#[test]
 fn new_objects_are_as_those_of_the_games() {
     let (world, model) = World::with_model();
     let nodes = world.objects(model, ObjectKind::Node);
@@ -671,6 +683,37 @@ fn references_are_picked_by_name() {
         let missing = reference_label(&words, doc.flver(), ObjectKind::Material, 9);
         assert_eq!(missing, format!("9: {}", words.get("MODEL_Properties_Reference_Missing")));
     });
+}
+
+#[test]
+fn model_view_reports_frame_and_pull_for_the_model_and_objects() {
+    let (world, model) = World::with_model();
+    let flags = || {
+        let state = world.call::<serde_json::Value>("model/view/state", json!({"view": VIEW})).unwrap();
+        (state["rootSelected"].as_bool().unwrap(), state["canPull"].as_bool().unwrap())
+    };
+    let root = |mode| {
+        world.click("model/contents", json!({"view": VIEW}), json!({"kind": "One", "id": model.0}), mode).unwrap();
+    };
+    assert_eq!(flags(), (false, false));
+    world.events();
+    root("Replace");
+    assert_eq!(flags(), (true, false));
+    assert!(world.events().iter().any(|event| matches!(event, Event::ViewChanged(_))));
+    let rows = world.rows("model/contents", json!({"view": VIEW}));
+    assert!(rows[0].selected && rows[0].active);
+    root("Toggle");
+    assert_eq!(flags(), (false, false));
+    root("Replace");
+    select(&world, &[]);
+    assert_eq!(flags(), (false, false));
+    let material = world.objects(model, ObjectKind::Material)[0];
+    select(&world, &[material]);
+    assert_eq!(flags(), (false, false));
+    for kind in [ObjectKind::Node, ObjectKind::Dummy, ObjectKind::Mesh] {
+        select(&world, &[material, world.objects(model, kind)[0]]);
+        assert_eq!(flags(), (false, true));
+    }
 }
 
 #[test]

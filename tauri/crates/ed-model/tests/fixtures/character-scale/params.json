@@ -1,0 +1,360 @@
+{
+  "Rows": [
+    {
+      "Param": "NpcParam",
+      "Id": 12340000,
+      "Fields": {
+        "hitHeight": 1.5,
+        "lockCameraParamId": 10,
+        "behaviorVariationId": 12340
+      }
+    },
+    {
+      "Param": "NpcParam",
+      "Id": 12340001,
+      "Fields": {
+        "hitRadius": 0.75,
+        "lockCameraParamId": 10,
+        "behaviorVariationId": 12341,
+        "normalChangeTexChrId": 9999
+      }
+    },
+    {
+      "Param": "NpcParam",
+      "Id": 12340002,
+      "Fields": {
+        "normalChangeModelId": 9876,
+        "hitHeight": 5
+      }
+    },
+    {
+      "Param": "NpcParam",
+      "Id": 98760000,
+      "Fields": {
+        "lockCameraParamId": 10,
+        "behaviorVariationId": 12340,
+        "normalChangeAnimChrId": 1234
+      }
+    },
+    {
+      "Param": "NpcParam",
+      "Id": 98760001,
+      "Fields": {
+        "normalChangeModelId": 1234,
+        "hitHeight": 6
+      }
+    },
+    {
+      "Param": "NpcThinkParam",
+      "Id": 12340001,
+      "Fields": {}
+    },
+    {
+      "Param": "BehaviorParam",
+      "Id": 112340001,
+      "Fields": {
+        "variationId": 12340,
+        "refType": 0,
+        "refId": 50
+      }
+    },
+    {
+      "Param": "BehaviorParam",
+      "Id": 112340002,
+      "Fields": {
+        "variationId": 12340,
+        "refType": 1,
+        "refId": 5000
+      }
+    },
+    {
+      "Param": "BehaviorParam",
+      "Id": 112341002,
+      "Fields": {
+        "variationId": 12341,
+        "refType": 0,
+        "refId": 50
+      }
+    },
+    {
+      "Param": "BehaviorParam",
+      "Id": 112341003,
+      "Fields": {
+        "variationId": 12341,
+        "refType": 0,
+        "refId": 75
+      }
+    },
+    {
+      "Param": "BehaviorParam",
+      "Id": 112341004,
+      "Fields": {
+        "variationId": 12341,
+        "refType": 0,
+        "refId": 99
+      }
+    },
+    {
+      "Param": "AtkParam_Npc",
+      "Id": 50,
+      "Fields": {
+        "hit0_Radius": 0.125,
+        "hit15_Radius": 3.5
+      }
+    },
+    {
+      "Param": "AtkParam_Npc",
+      "Id": 51,
+      "Fields": {}
+    },
+    {
+      "Param": "AtkParam_Npc",
+      "Id": 75,
+      "Fields": {
+        "hit0_Radius": 1
+      }
+    },
+    {
+      "Param": "AtkParam_Npc",
+      "Id": 99,
+      "Fields": {
+        "hit0_Radius": 2
+      }
+    },
+    {
+      "Param": "BulletParam",
+      "Id": 1,
+      "Fields": {
+        "atkId_Bullet": 75
+      }
+    },
+    {
+      "Param": "LockCamParam",
+      "Id": 10,
+      "Fields": {
+        "camDistTarget": 12.5,
+        "chrOrgOffset_Y": 1.25
+      }
+    },
+    {
+      "Param": "LockCamParam",
+      "Id": 11,
+      "Fields": {}
+    }
+  ],
+  "Direct": {
+    "Copies": [
+      {
+        "Param": "BehaviorParam",
+        "Id": 112340001,
+        "NewId": 112342001,
+        "Fields": {
+          "variationId": 12342,
+          "refId": 52
+        }
+      },
+      {
+        "Param": "BehaviorParam",
+        "Id": 112340002,
+        "NewId": 112342002,
+        "Fields": {
+          "variationId": 12342
+        }
+      },
+      {
+        "Param": "AtkParam_Npc",
+        "Id": 50,
+        "NewId": 52,
+        "Fields": {
+          "hit0_Radius": 0.21875,
+          "hit15_Radius": 6.125
+        }
+      },
+      {
+        "Param": "AtkParam_Npc",
+        "Id": 75,
+        "NewId": 76,
+        "Fields": {
+          "hit0_Radius": 1.75
+        }
+      },
+      {
+        "Param": "LockCamParam",
+        "Id": 10,
+        "NewId": 12,
+        "Fields": {
+          "camDistTarget": 21.875,
+          "chrOrgOffset_Y": 2.1875
+        }
+      }
+    ],
+    "Edits": [
+      {
+        "Param": "NpcParam",
+        "Id": 12340000,
+        "Field": "behaviorVariationId",
+        "Value": 12342
+      },
+      {
+        "Param": "BehaviorParam",
+        "Id": 112341002,
+        "Field": "refId",
+        "Value": 52
+      },
+      {
+        "Param": "BehaviorParam",
+        "Id": 112341003,
+        "Field": "refId",
+        "Value": 76
+      },
+      {
+        "Param": "AtkParam_Npc",
+        "Id": 99,
+        "Field": "hit0_Radius",
+        "Value": 3.5
+      },
+      {
+        "Param": "NpcParam",
+        "Id": 12340000,
+        "Field": "lockCameraParamId",
+        "Value": 12
+      },
+      {
+        "Param": "NpcParam",
+        "Id": 12340001,
+        "Field": "lockCameraParamId",
+        "Value": 12
+      },
+      {
+        "Param": "NpcParam",
+        "Id": 12340000,
+        "Field": "hitHeight",
+        "Value": 2.625
+      },
+      {
+        "Param": "NpcParam",
+        "Id": 12340001,
+        "Field": "hitRadius",
+        "Value": 1.3125
+      },
+      {
+        "Param": "NpcParam",
+        "Id": 98760001,
+        "Field": "hitHeight",
+        "Value": 10.5
+      }
+    ]
+  },
+  "Copy": {
+    "Copies": [
+      {
+        "Param": "NpcParam",
+        "Id": 12340000,
+        "NewId": 56780000,
+        "Fields": {
+          "normalChangeTexChrId": 1234,
+          "normalChangeAnimChrId": -1,
+          "hitHeight": 2.625,
+          "behaviorVariationId": 56780,
+          "lockCameraParamId": 12
+        }
+      },
+      {
+        "Param": "NpcParam",
+        "Id": 12340001,
+        "NewId": 56780001,
+        "Fields": {
+          "normalChangeAnimChrId": -1,
+          "hitRadius": 1.3125,
+          "behaviorVariationId": 56781,
+          "lockCameraParamId": 12
+        }
+      },
+      {
+        "Param": "NpcThinkParam",
+        "Id": 12340001,
+        "NewId": 56780001,
+        "Fields": {}
+      },
+      {
+        "Param": "BehaviorParam",
+        "Id": 112340001,
+        "NewId": 156780001,
+        "Fields": {
+          "variationId": 56780,
+          "refId": 52
+        }
+      },
+      {
+        "Param": "BehaviorParam",
+        "Id": 112340002,
+        "NewId": 156780002,
+        "Fields": {
+          "variationId": 56780
+        }
+      },
+      {
+        "Param": "BehaviorParam",
+        "Id": 112341002,
+        "NewId": 156781002,
+        "Fields": {
+          "variationId": 56781,
+          "refId": 52
+        }
+      },
+      {
+        "Param": "BehaviorParam",
+        "Id": 112341003,
+        "NewId": 156781003,
+        "Fields": {
+          "variationId": 56781,
+          "refId": 76
+        }
+      },
+      {
+        "Param": "BehaviorParam",
+        "Id": 112341004,
+        "NewId": 156781004,
+        "Fields": {
+          "variationId": 56781,
+          "refId": 100
+        }
+      },
+      {
+        "Param": "AtkParam_Npc",
+        "Id": 50,
+        "NewId": 52,
+        "Fields": {
+          "hit0_Radius": 0.21875,
+          "hit15_Radius": 6.125
+        }
+      },
+      {
+        "Param": "AtkParam_Npc",
+        "Id": 75,
+        "NewId": 76,
+        "Fields": {
+          "hit0_Radius": 1.75
+        }
+      },
+      {
+        "Param": "AtkParam_Npc",
+        "Id": 99,
+        "NewId": 100,
+        "Fields": {
+          "hit0_Radius": 3.5
+        }
+      },
+      {
+        "Param": "LockCamParam",
+        "Id": 10,
+        "NewId": 12,
+        "Fields": {
+          "camDistTarget": 21.875,
+          "chrOrgOffset_Y": 2.1875
+        }
+      }
+    ],
+    "Edits": []
+  }
+}

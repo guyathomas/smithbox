@@ -10,7 +10,7 @@ use super::add::{new_bone, new_dummy_in, new_material};
 use super::describe::name_object;
 use super::fields::gone;
 use super::objects::{listed, DeleteObjects, DuplicateObjects, Move, ReorderObject};
-use super::transform::{attach, movable, pull_to_in, reparent};
+use super::transform::{attach, has_transform, movable, pull_to_in, reparent};
 use crate::model_core::{
     self, history, reload_from_disk, revert_to_vanilla, show_model, text, ModelBank, ModelList, ModelViews,
 };
@@ -34,8 +34,8 @@ pub fn register(r: &mut Registry) {
     r.task("model/index-sidecars", |cx: TaskContext, args: OfList| model_core::index_sidecars(&cx, args.list));
 
     r.edit("model/object/add-dummy", |project, args: AddDummy| {
-        let point = vector(args.point.unwrap_or_default());
         with_model(project, args.view, |project, model, selected| {
+            let point = args.point.map(vector).unwrap_or_else(|| crate::scene::dummy_point(project, args.view));
             Ok(boxed(Some(new_dummy_in(
                 project,
                 model,
@@ -203,6 +203,8 @@ pub struct ViewState {
     pub selection: Vec<u32>,
     /// What the only selected object is called.
     pub selected_name: Option<String>,
+    pub root_selected: bool,
+    pub can_pull: bool,
     /// The models it showed before that keep their history, the last one at the end.
     pub parked: Vec<ParkedModel>,
     pub version: u32,
@@ -250,7 +252,8 @@ fn state(project: &Project, args: OfView) -> Result<ViewState> {
         Some(ShownModel { model, file: doc.container, name: doc.name.clone(), unsaved })
     };
     let loading = view.loading();
-    let selected_name = match (view.selection(), view.model().and_then(|model| bank.doc(model))) {
+    let doc = view.model().and_then(|model| bank.doc(model));
+    let selected_name = match (view.selection(), doc) {
         ([object], Some(doc)) => Some(name_object(&project.shared.get::<Localization>(), doc, *object)),
         _ => None,
     };
@@ -261,6 +264,8 @@ fn state(project: &Project, args: OfView) -> Result<ViewState> {
         loading: loading.map(|loading| LoadingModel { file: loading.container, name: loading.name.clone() }),
         selection: view.selection().to_vec(),
         selected_name,
+        root_selected: view.root_selected(),
+        can_pull: doc.is_some_and(|doc| view.selection().iter().any(|&object| has_transform(doc, object))),
         parked: parked.filter_map(|p| Some(ParkedModel { model: shown(p.model)?, steps: p.steps() })).collect(),
         version: project.version(),
         docs: view.model().into_iter().chain(view.parked().iter().map(|parked| parked.model)).collect(),

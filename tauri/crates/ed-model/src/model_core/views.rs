@@ -37,6 +37,8 @@ pub struct ModelView {
     /// In the order they were selected.
     selection: Vec<u32>,
     selected: HashSet<u32>,
+    /// The model root can be selected even though it has no object ID.
+    root_selected: bool,
     /// The models that were shown before and keep their history, the last one at the end.
     parked: Vec<Parked>,
     /// What the lists of the page keep.
@@ -120,7 +122,12 @@ impl ModelView {
         self.selected.contains(&object)
     }
 
+    pub(crate) fn root_selected(&self) -> bool {
+        self.root_selected
+    }
+
     fn set_selection(&mut self, objects: impl IntoIterator<Item = u32>) {
+        self.root_selected = false;
         self.selection.clear();
         self.selected.clear();
         self.add(objects);
@@ -235,6 +242,13 @@ impl ModelViews {
             objects.iter().copied().filter(|object| doc.is_some_and(|doc| doc.place(*object).is_some())).collect();
         let shown = project.parts.get_mut::<Self>()?.get_mut(view)?;
         let before = shown.selection.clone();
+        let was_root = shown.root_selected;
+        let root = shown.model.is_some_and(|model| objects.contains(&model.0));
+        let select_root = match mode {
+            SelectMode::Replace => root,
+            SelectMode::Add => root || was_root,
+            SelectMode::Toggle => root != was_root,
+        };
         match mode {
             SelectMode::Replace => shown.set_selection(known),
             SelectMode::Add => shown.add(known),
@@ -244,7 +258,8 @@ impl ModelViews {
                 shown.add(on);
             }
         }
-        if shown.selection != before {
+        shown.root_selected = select_root && shown.selection.is_empty();
+        if shown.selection != before || shown.root_selected != was_root {
             emit(project, view, ViewChange::Selection);
         }
         Ok(())

@@ -202,7 +202,13 @@ impl<'a> Rows<'a> {
         };
         let open = (!self.is_searched()).then(|| self.is_open(id));
         if id == self.doc.id.0 {
-            return ListRow { open, ..ListRow::new(id, cells(self.doc.name.clone(), "model", false)) };
+            let selected = self.view.root_selected();
+            return ListRow {
+                open,
+                selected,
+                active: selected,
+                ..ListRow::new(id, cells(self.doc.name.clone(), "model", false))
+            };
         }
         if let Some((name, kind)) = category_of_row(id) {
             let count = self.doc.objects(kind).len();
@@ -254,7 +260,7 @@ impl ListSource for Contents {
         })
     }
 
-    /// The row of the model and those of the kinds are no objects: a click on one alone selects nothing.
+    /// The root can be selected on its own. Neither it nor a heading belongs in the object selection.
     fn select(&self, project: &mut Project, of: &Json, selection: ListSelection) -> Result<()> {
         let view = args::<OfContents>(of)?.view;
         ModelViews::page_mut(project, view)?.clicked = selection.active;

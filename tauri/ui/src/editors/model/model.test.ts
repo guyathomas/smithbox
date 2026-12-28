@@ -12,6 +12,7 @@ import { fakeProps } from '$lib/props/testing'
 import type { PropertiesInfo } from '../../bindings/ed-model/ui_props'
 import Panel from './Panel.test.svelte'
 import Contents from './ui/Contents.svelte'
+import DisplayRotation from './ui/DisplayRotation.svelte'
 import Files from './ui/Files.svelte'
 import Models from './ui/Models.svelte'
 import Properties from './ui/Properties.svelte'
@@ -46,6 +47,8 @@ const state: ModelViewState = {
   loading: null,
   selection: [],
   selectedName: null,
+  rootSelected: false,
+  canPull: false,
   parked: [],
   version: 1,
   docs: [9],
@@ -79,6 +82,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
       { id: 20, cells: ['Master', 'Node', '', ''], depth: 2, open: true, vanilla: 'Modified' },
       { id: 21, cells: ['Hand', 'Node', '1', ''], depth: 3 },
       { id: UNDER_BONE + 30, cells: ['Master [100]', 'Dummy', '', ''], depth: 3 },
+      { id: 22, cells: ['Skin', 'Material', '', ''], depth: 2 },
     ],
   })
   // The one that is shown
@@ -225,6 +229,8 @@ test("what differs from the game's model is asked for once and coloured", async 
 test('the menus of the contents', async () => {
   const { page, sent } = await setup(Contents, {
     'model/object/add-dummy': () => changes,
+    'model/object/add-bone': () => changes,
+    'model/object/add-material': () => changes,
     'model/object/move': () => changes,
     'model/view/reload': nothing,
   })
@@ -236,6 +242,16 @@ test('the menus of the contents', async () => {
   await item('MODEL_Tools_Action_Add_Title').click()
   await item('MODEL_Tools_Action_Add_Dummy').click()
   await vi.waitFor(() => expect(sent('model/object/add-dummy')).toEqual([{ view: 0, point: null }]))
+
+  await row(/Hand/).click({ button: 'right' })
+  await item('MODEL_Tools_Action_Add_Title').click()
+  await item('MODEL_Tools_Action_Add_Bone').click()
+  await vi.waitFor(() => expect(sent('model/object/add-bone')).toEqual([{ view: 0 }]))
+
+  await row(/c1000\*/).click({ button: 'right' })
+  await item('MODEL_Tools_Action_Add_Title').click()
+  await item('MODEL_Tools_Action_Add_Material').click()
+  await vi.waitFor(() => expect(sent('model/object/add-material')).toEqual([{ view: 0 }]))
 
   await row(/c1000\*/).click({ button: 'right' })
   await item('MODEL_Root_Reload').click()
@@ -269,6 +285,35 @@ test('contents frame, pull and refresh only the viewport of their view', async (
   await expect.element(item('MODEL_Tools_Action_Pull_Title')).toBeDisabled()
 })
 
+test('a new material selection cannot be pulled even while a bone is still selected in the view', async () => {
+  const { page, id } = await setup(Contents, {
+    'model/view/state': () => ({ ...state, selection: [21], canPull: true }),
+  })
+  sharedOf(id).viewports[0] = { id: 7, refresh: vi.fn() }
+  await page.getByRole('treeitem').filter({ hasText: 'Skin' }).click({ button: 'right' })
+  await expect.element(item('MODEL_Tools_Action_Pull_Title')).toBeDisabled()
+  await expect.element(item('MODEL_Tools_Action_Frame_Context_Title')).toBeEnabled()
+})
+
+test('activating a contents row frames the object or the entire model at its root', async () => {
+  const { page, sent, id } = await setup(Contents, { 'model/viewport/frame': nothing })
+  const { viewports } = sharedOf(id)
+  viewports[1] = { id: 6, refresh: vi.fn() }
+  viewports[0] = { id: 7, refresh: vi.fn() }
+  const row = (name: RegExp) => page.getByRole('treeitem').filter({ hasText: name })
+  await row(/Hand/).dblClick()
+  await row(/c1000\*/).dblClick()
+  await vi.waitFor(() =>
+    expect(sent('model/viewport/frame')).toEqual([
+      { viewport: 7, selection: true },
+      { viewport: 7, selection: false },
+    ]),
+  )
+  delete viewports[0]
+  await row(/Hand/).dblClick()
+  expect(sent('model/viewport/frame')).toHaveLength(2)
+})
+
 test('the model root can fork the parent asset even when its FLVER has a different name', async () => {
   const { page, sent } = await setup(Contents, {
     'model/contents/info': () => ({ ...info, path: '/asset/aeg/aeg001/AEG001_020.geombnd.dcx' }),
@@ -294,6 +339,30 @@ test('bones and dummies are dropped on bones', async () => {
   await row('Master [100]').dropTo(row('Hand'))
   await item('Attach to Hand').click()
   await vi.waitFor(() => expect(sent('model/object/attach')).toEqual([{ view: 0, object: 30, bone: 21 }]))
+  await row('Master [100]').dropTo(row('Hand'))
+  await item('Move to Hand').click()
+  await vi.waitFor(() => expect(sent('model/object/reparent').at(-1)).toEqual({ view: 0, object: 30, bone: 21 }))
+})
+
+test('display rotation changes individual axes and turntable settings on this view', async () => {
+  const { page, sent } = await setup(DisplayRotation, {
+    'model/viewport/turntable': () => ({ angles: [0, 0, 0], spin: false, speed: 30 }),
+    'model/viewport/set-turntable': nothing,
+  })
+  await page.getByRole('textbox', { name: 'Y', exact: true }).fill('-27.5')
+  await page.getByRole('button', { name: 'MODEL_DisplayRotation_Quick_Z' }).click()
+  await page.getByRole('checkbox', { name: 'MODEL_DisplayRotation_Spin' }).click()
+  await page.getByRole('textbox', { name: 'MODEL_DisplayRotation_Speed' }).fill('-48')
+  await page.getByRole('button', { name: 'MODEL_DisplayRotation_Reset' }).click()
+  await vi.waitFor(() =>
+    expect(sent('model/viewport/set-turntable')).toEqual([
+      { view: 0, change: { kind: 'axis', axis: 1, degrees: -27.5 } },
+      { view: 0, change: { kind: 'quick', axis: 2 } },
+      { view: 0, change: { kind: 'spin', on: true } },
+      { view: 0, change: { kind: 'speed', speed: -48 } },
+      { view: 0, change: { kind: 'reset' } },
+    ]),
+  )
 })
 
 test('an error of a choice is told', async () => {

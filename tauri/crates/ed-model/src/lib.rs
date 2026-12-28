@@ -3,6 +3,7 @@
 #[cfg(test)]
 extern crate self as ed_model;
 
+pub mod character_scale;
 pub mod check_diff;
 pub mod collision;
 pub mod edge;
@@ -27,6 +28,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-model/preview", preview::register);
     r.module("ed-model/model_edits", model_edits::register);
     r.module("ed-model/check_diff", check_diff::register);
+    r.module("ed-model/character_scale", character_scale::register);
     r.module("ed-model/search_massedit", search_massedit::register);
     r.module("ed-model/transfer_export", transfer_export::register);
     r.module("ed-model/ui_lists", ui_lists::register);
