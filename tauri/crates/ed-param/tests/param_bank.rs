@@ -27,6 +27,9 @@ use serde::Deserialize;
 #[path = "param_bank/ds3_merge.rs"]
 mod ds3_merge;
 
+#[path = "param_bank/editor_rows.rs"]
+mod editor_rows;
+
 const HISTORY: HistoryId = HistoryId { editor: "param", view: 0 };
 
 #[derive(Deserialize)]

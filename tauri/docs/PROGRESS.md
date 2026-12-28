@@ -291,6 +291,10 @@ Apple’s `lipo` reads all arguments after `-verify_arch` as CPU names. The deco
 the path first. LLVM’s `lipo` accepted arm64 and universal Mach-O samples and rejected x86_64
 alone. W56 still needs the packaged Mac build.
 
+Three Param Editor tests change a field, then add, copy, remove and reorder rows. They check
+undo, redo, raw data and stay params. C# separately reopened the six synthetic DS2, DS3 and ER
+saves and matched all 113 rows. G2 and G3 still need real installations.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
