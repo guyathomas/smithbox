@@ -65,6 +65,9 @@ json! {
     /// `Param Categories/*.json`: a heading in the list of params.
     ParamCategory {
         key: String,
+        /// An empty project entry can mask a shipped category in addition mode.
+        #[serde(rename = "SmithboxHidden", skip_serializing_if = "std::ops::Not::not")]
+        hidden: bool,
         force_bottom: bool,
         force_top: bool,
         display_names: Vec<LanguageName>,

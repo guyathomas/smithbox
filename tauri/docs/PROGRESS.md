@@ -255,6 +255,11 @@ Delete a script, save a replacement under the same name, then undo the changes. 
 retains the restored script. The ESD project fixture and the Lua editor checks cover normal saves
 and recovery. G194 and G195 also cover the earlier changes to recovery across editors.
 
+## Project categories for params
+
+Create, edit and remove a category, then reopen the project. The editor reads individual files
+and can import the C# single-file export. Restoring defaults backs up the project files. See G189.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

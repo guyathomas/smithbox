@@ -3,6 +3,7 @@
 pub mod ac_assembly;
 pub mod assets;
 pub mod bank;
+pub mod categories;
 pub mod data_transfer;
 pub mod delta_patcher;
 pub mod edit_core;
@@ -26,6 +27,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-param/ac_assembly", ac_assembly::register);
     r.module("ed-param/assets", assets::register);
     r.module("ed-param/bank", bank::register);
+    r.module("ed-param/categories", categories::register);
     r.module("ed-param/data_transfer", data_transfer::register);
     r.module("ed-param/delta_patcher", delta_patcher::register);
     r.module("ed-param/edit_core", edit_core::register);

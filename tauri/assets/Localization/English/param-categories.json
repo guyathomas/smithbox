@@ -1,0 +1,27 @@
+{
+  "Entries": [
+    { "Key": "PARAM_Category_Changed", "Text": "Param categories changed. Keep a copy of your edits, then reload the list and try again." },
+    { "Key": "PARAM_Category_Invalid_Export", "Text": "The older category file is empty or contains missing or repeated keys." },
+    { "Key": "PARAM_Category_Invalid_File", "Text": "Could not read {0}. Check the JSON and make sure each category has a unique key." },
+    { "Key": "PARAM_Category_Additions_Disabled", "Text": "Turn on project category additions in Param settings to edit this list." },
+    { "Key": "PARAM_Category_Name_Required", "Text": "Enter a category name of 1 to 255 characters on a single line." },
+    { "Key": "PARAM_Category_Duplicate", "Text": "A category with this key already exists. Edit it or choose another name." },
+    { "Key": "PARAM_Category_Name", "Text": "Name ({0})" },
+    { "Key": "PARAM_Category_Normal", "Text": "Normal order" },
+    { "Key": "PARAM_Category_Position", "Text": "Position" },
+    { "Key": "PARAM_Category_Confirm_Delete", "Text": "Remove “{0}” from this project’s Param list? The params themselves will stay in the project." },
+    { "Key": "PARAM_Category_Confirm_Restore", "Text": "Move all {0} project category files to the backup folder? This also clears any hidden categories." },
+    { "Key": "PARAM_Category_Confirm_Import", "Text": "Import {0} categories from Param Categories.json? This will replace {1} matching project entries. A backup will be kept." },
+    { "Key": "PARAM_Category_Import", "Text": "Import categories" },
+    { "Key": "PARAM_Category_Legacy", "Text": "Older category file" },
+    { "Key": "PARAM_Category_Import_Hint", "Text": "Smithbox found Param Categories.json. Importing creates one file per category and keeps the original export." },
+    { "Key": "PARAM_Category_Legacy_Problem", "Text": "Could not import Param Categories.json. {0}" },
+    { "Key": "PARAM_Category_Reload", "Text": "Reload categories" },
+    { "Key": "PARAM_Category_Loading", "Text": "Loading categories…" },
+    { "Key": "PARAM_Category_No_Params", "Text": "No params assigned." },
+    { "Key": "PARAM_Category_Overrides", "Text": "Base categories are disabled in Param settings. Restore will leave this list empty." },
+    { "Key": "PARAM_Category_Display_Disabled", "Text": "To see these headings in the Param list, enable category display in Param settings." },
+    { "Key": "PARAM_Category_Custom", "Text": "Project category" },
+    { "Key": "PARAM_Category_Bundled", "Text": "Base category" }
+  ]
+}

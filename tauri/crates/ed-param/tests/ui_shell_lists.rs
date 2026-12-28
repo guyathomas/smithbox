@@ -20,6 +20,9 @@ use serde_json::{json, Value as Json};
 
 const PARAMS: &str = "param/gameparam/gameparam.parambnd.dcx";
 
+#[path = "ui_shell_lists/categories.rs"]
+mod categories;
+
 fn param(file: &str, rows: impl IntoIterator<Item = (i32, String)>) -> Vec<u8> {
     let xml = fs::read(Assets::path("PARAM").join(format!("SDT/Defs/{file}.xml"))).unwrap();
     let def = Arc::new(ParamDef::from_xml(&xml, true).unwrap());
