@@ -162,6 +162,12 @@ A reload can overlap a save in another editor. The Param and Text Editors now re
 changed during the load, so the bank receives the saved version. The save tests exercise the retry and the case
 where the original read can be kept.
 
+## Duskbloods project files
+
+When the main binder is absent, the Param Editor can open an older project saved under the network-test file name.
+Saving uses the full game's file name and leaves the original copy in place. A regression test covers loading,
+editing, saving and opening the result.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

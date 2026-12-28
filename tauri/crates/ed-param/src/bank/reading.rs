@@ -11,13 +11,13 @@ use sb_io::encoding::to_lower_invariant;
 use sb_io::SoulsFile;
 use sb_params::{Param, ParamDef};
 use sb_project::project_model::{containers_game, read_options};
-use sb_project::vfs::{FileSystem, Text, VfsPath, Warning};
+use sb_project::vfs::{FileSystem, Source, Text, VfsPath, Warning};
 use sb_settings::Settings;
 
 use super::doc::Origin;
 use super::files::{
-    expand_rows, has_extension, has_tentative_types, stem, wanted, AnyBinder, Kind, ParamFile, Role, DS2_REGULATION,
-    DS3_LOOSE, DS3_REGULATION,
+    expand_rows, has_extension, has_tentative_types, stem, wanted, AnyBinder, Kind, ParamFile, Role, DB_NETWORK,
+    DS2_REGULATION, DS3_LOOSE, DS3_REGULATION,
 };
 use super::{Bank, ParamDoc, StayParam};
 use crate::assets::ParamTypeInfo;
@@ -70,6 +70,30 @@ impl Reader<'_> {
         for wanted in wanted(self.reading.project_type) {
             (self.reading.check)()?;
             let paths = wanted.paths.iter().map(|path| VfsPath::new(path)).collect::<Result<Vec<_>>>()?;
+            if self.reading.project_type == ProjectType::DB && wanted.role == Role::Game {
+                // SaveParameters_DB wrote the project binder under the network test's name.
+                // This exception is only for a project copy. Never load the game's network test
+                // file or replace a newer, correctly named project binder with the old one.
+                let legacy = VfsPath::new(DB_NETWORK)?;
+                let current = &paths[0];
+                if matches!(self.fs.source(&legacy), Some(Source::Project(_))) {
+                    let args = &[legacy.relative(), current.relative()];
+                    if matches!(self.fs.source(current), Some(Source::Project(_))) {
+                        self.warn("PARAM_Data_DB_Both_GameParams", args, None);
+                    } else {
+                        self.warn("PARAM_Data_DB_Legacy_GameParam", args, None);
+                        let file = ParamFile {
+                            path: legacy,
+                            kind: wanted.kind,
+                            role: wanted.role,
+                            write_to: Some(current.clone()),
+                            missing: None,
+                        };
+                        self.add_file(file, true);
+                        continue;
+                    }
+                }
+            }
             let found = paths.iter().find(|path| self.fs.exists(path)).cloned();
             let missing = (found.is_none() && wanted.is_required).then(|| wanted.role.keys().1);
             let path = found.clone().unwrap_or_else(|| paths[0].clone());

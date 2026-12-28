@@ -73,6 +73,7 @@ pub(super) const DS3_REGULATION: &str = "Data0.bdt";
 pub(super) const DS3_LOOSE: &str = "param/gameparam/gameparam_dlc2.parambnd.dcx";
 
 const GAME: &str = "param/gameparam/gameparam.parambnd.dcx";
+pub(super) const DB_NETWORK: &str = "param/gameparam/gameparam_nt.parambnd.dcx";
 const SYSTEM: &str = "param/systemparam/systemparam.parambnd.dcx";
 const GRAPHICS: &str = "param/graphicsconfig/graphicsconfig.parambnd.dcx";
 const EVENT: &str = "param/eventparam/eventparam.parambnd.dcx";
@@ -108,7 +109,7 @@ pub(super) fn wanted(game: ProjectType) -> Vec<Wanted> {
         ProjectType::NR => vec![main(&["regulation.bin"], Kind::Regulation), system(), event(false)],
         // The key of their regulation.bin isn't known
         ProjectType::DB_NT => {
-            vec![main(&["param/gameparam/gameparam_nt.parambnd.dcx"], Kind::Bnd4), system(), graphics(true)]
+            vec![main(&[DB_NETWORK], Kind::Bnd4), system(), graphics(true)]
         }
         ProjectType::DB => vec![main(&[GAME], Kind::Bnd4), system(), graphics(true)],
         ProjectType::DS2 | ProjectType::DS2S | ProjectType::DS3 | ProjectType::Undefined => Vec::new(),

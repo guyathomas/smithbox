@@ -1,5 +1,7 @@
 {
   "Entries": [
+    { "Key": "PARAM_Data_DB_Legacy_GameParam", "Text": "This project uses an older Smithbox filename, {0}. The next save of these params will write {1} and keep the old file." },
+    { "Key": "PARAM_Data_DB_Both_GameParams", "Text": "The project contains both {0} and {1}. Smithbox is using {1}. The older file is unchanged." },
     { "Key": "PARAM_Save_Names_Not_Written", "Text": "The params weren't saved, because their row names couldn't be stored first." },
     { "Key": "PARAM_Save_Param_Gone", "Text": "{0} isn't in the file any more, so its changes can't be saved. The file was changed since it was loaded." },
     { "Key": "PARAM_Save_Compression_Failed", "Text": "The compressed file can't be read back, so the old one was kept. Check the Oodle library, or choose another compression in the settings." },

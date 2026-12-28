@@ -394,6 +394,39 @@ fn check(name: &str, own_files: &[&str]) {
 }
 
 #[test]
+fn duskbloods_recovers_the_legacy_project_binder_without_overwriting_it() {
+    const LEGACY: &str = "project/param/gameparam/gameparam_nt.parambnd.dcx";
+    const CURRENT: &str = "project/param/gameparam/gameparam.parambnd.dcx";
+    let mut case = fixture("db");
+    let original = from_base64(&case.saved[LEGACY]);
+    // The network test file in a game installation is never a fallback for the full game.
+    case.files.insert(LEGACY.replacen("project", "game", 1), case.saved[LEGACY].clone());
+    let game = World::of(&case);
+    game.load().unwrap();
+    assert_eq!(game.read(|_, banks| loaded(banks)), case.loaded);
+
+    case.files.insert(LEGACY.to_owned(), case.saved[LEGACY].clone());
+    let world = World::of(&case);
+    world.load().unwrap();
+    let loaded_row = |world: &World| {
+        world.read(|_, banks| loaded(banks).params.into_iter().find(|doc| doc.name == "KeyRepeat").unwrap())
+    };
+    let from_csharp = loaded_row(&world);
+    assert!(from_csharp.rows.iter().any(|name| name.ends_with(":renamed 名")));
+    assert!(world.unsaved().is_empty());
+    assert!(!world.folder.join(CURRENT).exists());
+    world.change("KeyRepeat");
+    let edited = loaded_row(&world);
+    assert_ne!(edited.data, from_csharp.data);
+    assert!(world.save().failed.is_empty());
+    assert_eq!(bytes_of(&world, LEGACY), original);
+    assert!(world.folder.join(CURRENT).exists());
+    world.load().unwrap();
+    assert_eq!(loaded_row(&world), edited);
+    assert_eq!(bytes_of(&world, LEGACY), original);
+}
+
+#[test]
 fn saves_as_csharp_for_every_game() {
     let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/param_bank");
     let files = fs::read_dir(folder).unwrap().map(|file| file.unwrap().path());
