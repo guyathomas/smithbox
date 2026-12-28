@@ -282,6 +282,10 @@ An override chosen on a compatible game remains in preferences when switching to
 Where unsupported, Smithbox uses the original file compression. Test G193 and G51 separately.
 The Game File Check fixture now starts with a deliberately incompatible file.
 
+## Projectile editor browser test
+
+The projectile navigation test now follows the repository formatter. Its workflow is unchanged.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

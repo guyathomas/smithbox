@@ -38,9 +38,13 @@ test('frame and replay a projectile, inspect its attack and toggle the bullets o
   await fields.getByRole('button', { name: 'Open in Param Editor' }).click()
   const bullets = page.locator('[data-panel="param/rows@0"]').getByRole('listbox', { name: 'Rows' })
   // The row count arrives before the virtual list has fetched the first page.
-  await expect(bullets.getByRole('option', { name: '100 Dart', exact: true })).toHaveAttribute('aria-selected', 'true', {
-    timeout: 60_000,
-  })
+  await expect(bullets.getByRole('option', { name: '100 Dart', exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true',
+    {
+      timeout: 60_000,
+    },
+  )
   await expect(bullets.getByRole('option', { name: /Dart again/ })).toHaveAttribute('aria-selected', 'false')
   await bullets.getByRole('option', { name: '200 Heavy', exact: true }).click({ button: 'right' })
   await page.getByRole('menuitem', { name: 'Jump', exact: true }).click()
