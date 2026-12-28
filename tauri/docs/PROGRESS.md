@@ -254,6 +254,12 @@ The core and Param workflows share the headless test launcher. Each project keep
 
 The code editors import CodeMirror commands, state and view directly. The UI no longer installs the unused aggregate package and the extra extensions it brought in.
 
+## Guard saves and recovery against redirected paths
+
+The project checks file identity and parent paths before ordinary writes, backup moves, rollback and journal replay.
+This includes hard links to game files and project folders opened through a stable alias. Failed exclusive moves leave
+the other writer's file in place. The virtual file system suite passed all 54 tests, including repeated concurrent saves.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

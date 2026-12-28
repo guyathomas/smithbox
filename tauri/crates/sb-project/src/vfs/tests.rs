@@ -9,6 +9,7 @@ use super::*;
 
 #[path = "../../tests/common/mod.rs"]
 mod common;
+mod guarded;
 use common::TempFolder;
 
 fn open(folder: &TempFolder) -> (ProjectFiles, Vec<Warning>) {

@@ -612,10 +612,18 @@ fn a_status_follows_writes_and_removals() {
 
 #[test]
 fn a_project_opened_during_saves_leaves_them_alone() {
+    struct Finish<'a>(&'a AtomicBool);
+    impl Drop for Finish<'_> {
+        fn drop(&mut self) {
+            self.0.store(true, Relaxed);
+        }
+    }
     let folder = empty();
     let files = open(&folder);
     let is_done = AtomicBool::new(false);
     std::thread::scope(|scope| {
+        // Even a failed assertion in the writer must let the readers stop.
+        let _finish = Finish(&is_done);
         for _ in 0..3 {
             scope.spawn(|| {
                 while !is_done.load(Relaxed) {
@@ -631,7 +639,6 @@ fn a_project_opened_during_saves_leaves_them_alone() {
             files.write_pair((&header, a), (&data, b), &WriteOptions::default()).unwrap();
             assert_eq!((read(files.fs(), "a.bhd"), read(files.fs(), "a.bdt")), (Some(text.clone()), Some(text)));
         }
-        is_done.store(true, Relaxed);
     });
     assert_eq!(folder.names("project"), ["a.bdt", "a.bdt.prev", "a.bhd", "a.bhd.prev"]);
 }

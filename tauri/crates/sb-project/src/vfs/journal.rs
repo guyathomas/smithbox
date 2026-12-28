@@ -6,9 +6,11 @@ use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, UNIX_EPOCH};
 
+use sb_settings::settings::FileIdentity;
 use serde::{Deserialize, Serialize};
 
 use super::disk::is_missing;
+use super::guard::{changed, Directory, Watched};
 use super::{operations, VfsPath};
 
 const FOLDER: &str = ".smithbox";
@@ -23,6 +25,15 @@ pub struct Entry {
     pub before: Option<Stamp>,
     /// The new file, which is complete and waits under the name of [`temporary`].
     pub after: Stamp,
+    /// Older journals only have the two size/time pairs.
+    #[serde(default)]
+    pub folder: Option<u64>,
+    #[serde(default)]
+    pub original: Option<u64>,
+    #[serde(default)]
+    pub pending: Option<u64>,
+    #[serde(default)]
+    pub copy: Option<u64>,
 }
 
 /// Tells whether a file is still the one that was written.
@@ -91,49 +102,61 @@ fn is_id(id: &str) -> bool {
 
 /// Locked while the save runs, so that another Smithbox with the same project doesn't take it for a save that was cut off.
 pub struct Journal {
-    path: PathBuf,
+    file: Watched,
     _lock: File,
 }
 
 impl Journal {
     pub fn write(root: &Path, id: &str, entries: &[Entry]) -> io::Result<Self> {
         let folder = root.join(FOLDER);
-        fs::create_dir_all(&folder)?;
+        let directory = Directory::internal(root, &folder)?.create()?;
         let path = folder.join(format!("{PREFIX}{id}.json"));
-        let mut file = Self::create(&path)?;
+        let (mut file, identity) = Self::create(&path)?;
         let written = (|| {
             operations::fault::step()?;
             file.write_all(&serde_json::to_vec_pretty(entries)?)?;
             file.sync_all()
         })();
+        directory.check()?;
+        let current = Watched::at(&path)?;
+        if !current.belongs_to(&identity) {
+            return Err(changed(&path));
+        }
         if let Err(error) = written {
-            let _ = operations::remove(&path);
+            let _ = current.remove();
             return Err(error);
         }
         operations::sync_folder(&folder);
-        Ok(Self { path, _lock: file })
+        Ok(Self { file: current, _lock: file })
     }
 
     /// Locks it while it is still empty. A project that is opened at this moment can be faster: it finds an empty list, takes
     /// it away, and must not come back to it once it is full.
-    fn create(path: &Path) -> io::Result<File> {
+    fn create(path: &Path) -> io::Result<(File, FileIdentity)> {
         loop {
             let file = OpenOptions::new().write(true).create_new(true).open(path)?;
             // Some network drives have no locks
             if matches!(file.try_lock(), Err(TryLockError::WouldBlock)) {
                 file.lock()?;
-                if !path.try_exists()? {
-                    continue;
-                }
             }
-            return Ok(file);
+            // A reader can finish removing the empty list and release its lock
+            // before our very first lock attempt. Never write to a detached handle.
+            let identity = FileIdentity::of(&file)?;
+            let meta = match path.symlink_metadata() {
+                Err(error) if is_missing(&error) => continue,
+                result => result?,
+            };
+            if FileIdentity::at(path, &meta)? != identity {
+                return Err(changed(path));
+            }
+            return Ok((file, identity));
         }
     }
 
     pub fn remove(self) {
-        if let Err(error) = operations::remove(&self.path) {
+        if let Err(error) = self.file.remove() {
             // The next start sees that there is nothing left to do
-            tracing::warn!("Couldn't remove {}: {error}", self.path.display());
+            tracing::warn!("Couldn't remove {}: {error}", self.file.path.display());
         }
     }
 }
@@ -167,6 +190,7 @@ enum State {
 
 /// Finishes the saves that were cut off. `reserve` keeps others in this program away from the files meanwhile.
 pub fn recover<R>(root: &Path, reserve: impl Fn(&[VfsPath]) -> R) -> io::Result<Vec<Recovered>> {
+    let folder = Directory::internal(root, &root.join(FOLDER))?;
     let entries = match fs::read_dir(root.join(FOLDER)) {
         Ok(entries) => entries,
         Err(error) if is_missing(&error) => return Ok(Vec::new()),
@@ -178,6 +202,7 @@ pub fn recover<R>(root: &Path, reserve: impl Fn(&[VfsPath]) -> R) -> io::Result<
         let name = path.file_name().and_then(|name| name.to_str()).unwrap_or_default();
         let id = name.strip_prefix(PREFIX).and_then(|name| name.strip_suffix(".json")).filter(|id| is_id(id));
         let Some(id) = id.map(str::to_owned) else { continue };
+        folder.check()?;
         let mut file = match operations::open(&path) {
             Ok(file) => file,
             // Its save is done
@@ -185,6 +210,14 @@ pub fn recover<R>(root: &Path, reserve: impl Fn(&[VfsPath]) -> R) -> io::Result<
             Err(error) => return Err(error),
         };
         if matches!(file.try_lock(), Err(TryLockError::WouldBlock)) {
+            continue;
+        }
+        // The writer can finish and remove its list between open and try_lock.
+        let list = match Watched::at(&path) {
+            Err(error) if is_missing(&error) => continue,
+            current => current?,
+        };
+        if !list.belongs_to(&FileIdentity::of(&file)?) {
             continue;
         }
         let mut text = Vec::new();
@@ -202,7 +235,7 @@ pub fn recover<R>(root: &Path, reserve: impl Fn(&[VfsPath]) -> R) -> io::Result<
         recovered.extend(result);
         // A file may only be locked now, so a broken save is tried again next time, unless something else changed
         if !is_broken {
-            match operations::remove(&path) {
+            match list.remove() {
                 // Its save was only just done, and took it away
                 Err(error) if !is_missing(&error) => return Err(error),
                 _ => {}
@@ -214,40 +247,66 @@ pub fn recover<R>(root: &Path, reserve: impl Fn(&[VfsPath]) -> R) -> io::Result<
 
 fn finish(root: &Path, id: &str, entries: &[Entry]) -> io::Result<Option<Recovered>> {
     let mut states = Vec::new();
+    let mut paths = Vec::new();
+    let files = || entries.iter().map(|entry| entry.path.clone()).collect::<Vec<_>>();
+    let broken = || Some(Recovered::Broken { files: files(), id: id.to_owned() });
     for entry in entries {
         let file = root.join(entry.path.relative());
-        let (current, waiting) = (Stamp::of(&file)?, Stamp::of(&temporary(&file, id))?);
+        let parent = file.parent().unwrap_or(root);
+        let directory = Directory::at(parent)?;
+        if entry.folder.is_some_and(|version| directory.version() != version)
+            || (entry.folder.is_none() && Directory::internal(root, parent).is_err())
+        {
+            return Ok(broken());
+        }
+        let target = Watched::at(&file)?;
+        let staged = Watched::at(&temporary(&file, id))?;
+        let (current, waiting) = (Stamp::of(&file)?, Stamp::of(&staged.path)?);
         states.push(match waiting {
             None if current == Some(entry.after) => State::Replaced,
             None if current == entry.before => State::Old,
-            Some(stamp) if stamp == entry.after && current == entry.before => State::Waiting,
+            Some(stamp)
+                if stamp == entry.after
+                    && current == entry.before
+                    && (entry.folder.is_none()
+                        || (entry.pending == staged.version() && entry.original == target.version())) =>
+            {
+                State::Waiting
+            }
             Some(_) => State::Overtaken,
             None => State::Other,
         });
+        paths.push((target, staged));
     }
     let has = |state| states.contains(&state);
-    let files = || entries.iter().map(|entry| entry.path.clone()).collect::<Vec<_>>();
 
     let mut result = None;
     if has(State::Waiting) && states.iter().all(|state| matches!(state, State::Waiting | State::Replaced)) {
-        for entry in entries.iter().zip(&states).filter(|(_, state)| **state == State::Waiting).map(|(entry, _)| entry)
-        {
-            let file = root.join(entry.path.relative());
-            if let Err(error) = operations::replace(&temporary(&file, id), &file) {
-                tracing::error!("Couldn't finish the save of {}: {error}", file.display());
-                return Ok(Some(Recovered::Broken { files: files(), id: id.to_owned() }));
+        for ((target, staged), state) in paths.iter().zip(&states) {
+            if *state != State::Waiting {
+                continue;
             }
-            operations::sync_folder(file.parent().unwrap_or(root));
+            if let Err(error) = staged.install(target) {
+                tracing::error!("Couldn't finish the save of {}: {error}", target.path.display());
+                return Ok(broken());
+            }
+            operations::sync_folder(target.path.parent().unwrap_or(root));
         }
         result = Some(Recovered::Finished { files: files() });
     } else if has(State::Replaced) && [State::Waiting, State::Old, State::Overtaken].into_iter().any(has) {
-        return Ok(Some(Recovered::Broken { files: files(), id: id.to_owned() }));
+        return Ok(broken());
     }
-    for entry in entries {
-        let file = root.join(entry.path.relative());
-        for leftover in [temporary(&file, id), old(&file, id)] {
-            match operations::remove(&leftover) {
-                Err(error) if !is_missing(&error) => tracing::warn!("Couldn't remove {}: {error}", leftover.display()),
+    for ((target, staged), entry) in paths.into_iter().zip(entries) {
+        target.folder.check()?;
+        let copy = Watched::at(&old(&target.path, id))?;
+        for (leftover, expected) in [(staged, entry.pending), (copy, entry.copy)] {
+            if !leftover.present() || (entry.folder.is_some() && expected != leftover.version()) {
+                continue;
+            }
+            match leftover.remove() {
+                Err(error) if !is_missing(&error) => {
+                    tracing::warn!("Couldn't remove {}: {error}", leftover.path.display())
+                }
                 _ => {}
             }
         }

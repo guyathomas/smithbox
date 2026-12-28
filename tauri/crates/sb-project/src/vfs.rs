@@ -7,6 +7,7 @@
 mod archives;
 mod create;
 mod disk;
+mod guard;
 mod journal;
 mod merged;
 mod operations;
@@ -164,6 +165,7 @@ impl Part for ProjectFiles {}
 struct Inner {
     project: Arc<Folder>,
     game_folder: Arc<dyn FileSystem>,
+    game_root: Option<PathBuf>,
     archives: Arc<dyn FileSystem>,
     merged: Merged,
     vanilla: Arc<dyn FileSystem>,
@@ -226,6 +228,7 @@ impl ProjectFiles {
         let merged = |order| Merged { order, text: text.clone() };
         let nothing = || Arc::new(merged(Vec::new())) as Arc<dyn FileSystem>;
         let (mut game_folder, mut archives) = (nothing(), nothing());
+        let mut game_root = None;
         let mut is_game_folder = false;
         if descriptor.project_type != ProjectType::Undefined {
             match folder(game_path, false) {
@@ -235,6 +238,7 @@ impl ProjectFiles {
                     warnings.extend(failures);
                     let root = VfsPath::root();
                     is_game_folder = game.target().0.reserved_as(&root) == project.target().0.reserved_as(&root);
+                    game_root = Some(game.target().0.opened.resolved.clone());
                     game_folder = Arc::new(game);
                 }
                 Err(error) => {
@@ -253,6 +257,7 @@ impl ProjectFiles {
             statuses: Statuses::new(project.clone(), vanilla.clone()),
             project,
             game_folder,
+            game_root,
             archives,
             merged: merged(order),
             vanilla,
@@ -427,8 +432,23 @@ impl ProjectFiles {
             let (disk, is_redirected) = self.0.project.target();
             // Files saved after a crash are written whatever is wrong with them
             let hook = self.0.before_write.read().clone().filter(|_| !is_redirected);
+            let game = self.0.game_root.as_deref();
+            disk.opened.check().in_file(&disk.root)?;
+            let reviewed = paths
+                .iter()
+                .map(|path| {
+                    let target = guard::Watched::project(&disk, path, game).in_file(path.as_str())?;
+                    Ok((path, target))
+                })
+                .collect::<Result<std::collections::HashMap<_, _>>>()?;
             if let Some(hook) = hook {
                 hook(given)?;
+                if !Arc::ptr_eq(&disk, &self.0.project.target().0) {
+                    return Err(AppError::conflict("The project save location changed"));
+                }
+                for (path, target) in &reviewed {
+                    target.check_project(&disk, path).in_file(path.as_str())?;
+                }
             }
             let mut files: Vec<(&VfsPath, Cow<[u8]>)> =
                 given.iter().map(|(path, data)| (*path, Cow::Borrowed(*data))).collect();
@@ -442,7 +462,8 @@ impl ProjectFiles {
                     }
                 }
             }
-            let files: Vec<_> = files.iter().map(|(path, data)| NewFile { path, data }).collect();
+            let files: Vec<_> =
+                files.iter().map(|(path, data)| NewFile { path, data, target: &reviewed[path] }).collect();
             // After a crash the project's own files aren't touched, so there is nothing to copy
             let copies = Copies {
                 prev: options.prev && !is_redirected,
@@ -486,7 +507,7 @@ impl ProjectFiles {
                 disk.check_root().map_err(explained)?;
                 return Ok(None);
             }
-            let moved = write::move_to_backup(&disk, &paths).map_err(explained);
+            let moved = write::move_to_backup(&disk, &paths, self.0.game_root.as_deref()).map_err(explained);
             for path in &paths {
                 self.0.statuses.forget(path);
             }
