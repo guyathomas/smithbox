@@ -152,7 +152,7 @@
           under(`${head}_Compass`, [{ fields: compass }]),
         ]
       case 'model':
-      case 'timeact':
+      case 'tae':
         return [
           ...own,
           under(`${head}_Viewport_Refresh`, [

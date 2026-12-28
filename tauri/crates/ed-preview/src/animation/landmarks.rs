@@ -1,6 +1,6 @@
 //! Non-selectable bone and attachment markers in animation previews.
 use sb_contract::{AppError, Result};
-use sb_io::Matrix4x4;
+use sb_io::{Matrix4x4, Vector3};
 use sb_render::{
     animation::ModelAnimator,
     debug_primitives::{Marker, Markers, PrimitiveProxy},
@@ -8,7 +8,7 @@ use sb_render::{
     viewport_host::Stage,
 };
 use sb_resources::animation_data::ModelRig;
-use sb_settings::Settings;
+use sb_settings::{Settings, ViewportSettings};
 use serde::Serialize;
 use ts_rs::TS;
 
@@ -30,9 +30,17 @@ struct Point {
 
 pub struct Landmarks(Vec<Point>);
 
+// Size the sphere and its arrows inside the pose, so changing size leaves the
+// label anchor, actor, camera and active animation alone.
+fn marker_sizes(viewport: &ViewportSettings) -> (Matrix4x4, Matrix4x4) {
+    let scale = |size| Matrix4x4::from_scale(Vector3::splat(size));
+    (scale(viewport.NodeMeshSize), scale(viewport.DummyMeshSize))
+}
+
 impl Landmarks {
     pub fn new(stage: &Stage, rig: &ModelRig, settings: &Settings) -> Result<Self> {
         let parts = Markers::new(&stage.card.resources);
+        let unit = ViewportSettings { NodeMeshSize: 1., DummyMeshSize: 1., ..settings.viewport.clone() };
         let mut points = Vec::with_capacity(rig.nodes().len() + rig.dummies.len());
         let add = |marker| {
             parts
@@ -42,7 +50,7 @@ impl Landmarks {
                         RenderSet::Overlay => &stage.overlay,
                     },
                     marker,
-                    &settings.viewport,
+                    &unit,
                     &settings.graphics,
                     |look| {
                         look.visible = false;
@@ -76,18 +84,27 @@ impl Landmarks {
         Ok(Self(points))
     }
 
-    pub fn show(&self, animator: Option<&ModelAnimator>, world: Matrix4x4, nodes: bool, dummies: bool) {
+    pub fn show(
+        &self,
+        animator: Option<&ModelAnimator>,
+        world: Matrix4x4,
+        nodes: bool,
+        dummies: bool,
+        viewport: &ViewportSettings,
+    ) {
+        let (node_size, dummy_size) = marker_sizes(viewport);
         for point in &self.0 {
-            let visible = if point.dummy { dummies } else { nodes };
+            let (visible, shape) = if point.dummy { (dummies, dummy_size) } else { (nodes, node_size) };
             let old = point.proxy.look();
             if !visible && !old.visible {
                 continue;
             }
             let bone = point.node.and_then(|i| animator?.nodes().get(i));
             let posed = bone.map_or(point.rest, |bone| point.local * *bone) * world;
-            if old.visible != visible || old.world != posed {
+            if old.visible != visible || old.world != posed || old.shape != shape {
                 point.proxy.change(|l| {
                     l.visible = visible;
+                    l.shape = shape;
                     l.world = posed
                 });
             }
@@ -108,5 +125,23 @@ impl Landmarks {
                 look.visible.then(|| RigLabel { text: p.name.clone(), position: [v.x, v.y, v.z], selected: false })
             })
             .collect()
+    }
+}
+
+#[test]
+fn changing_marker_sizes_matches_rebuilt_spheres_and_arrows_without_moving_labels() {
+    use sb_render::debug_primitives::MarkerShape;
+
+    let unit = ViewportSettings { NodeMeshSize: 1., DummyMeshSize: 1., ..Default::default() };
+    let anchor = Vector3::new(3., 4., 5.);
+    let world = Matrix4x4::from_translation(anchor);
+    for (node, dummy) in [(0.25, 0.125), (0.5, 0.0625)] {
+        let viewport = ViewportSettings { NodeMeshSize: node, DummyMeshSize: dummy, ..Default::default() };
+        let (nodes, dummies) = marker_sizes(&viewport);
+        for (marker, shape) in [(MarkerShape::Bone, nodes), (MarkerShape::Dummy, dummies)] {
+            assert_eq!((shape * world).translation(), anchor);
+            let points: Vec<_> = marker.shape(&unit).points.iter().map(|p| p.transform(&shape)).collect();
+            assert_eq!(points, marker.shape(&viewport).points);
+        }
     }
 }

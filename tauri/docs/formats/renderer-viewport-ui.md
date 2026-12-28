@@ -72,10 +72,9 @@ typed or dragged until then.
 - The compass itself: maptools-visibility-overlays. Its switch and its settings are here.
 - The hints for the increments, the active map, the quick view and the labels of dummies and nodes: the map and model editors, with `lines`,
   `menus` and `children`. The switches are here.
-- New models for dummies and nodes when their size changes: the editor that shows them, by the event `settings-changed`.
+- The Model Editor rebuilds its dummy and node markers on `settings-changed`. [Time Act](../packages/script-tae-playback.md) scales the markers in the current pose. Both editors use the full label scale range from 0.25 to 5.
 - The keys for the views and the handles are read by the viewport itself, see renderer-viewport-host.
 
 ## Checked
 
-The commands are called on an open viewport that draws with a software graphics card. The page is tested in Chromium with a backend that
-stands in for Rust, and looked at in pictures. Nobody has used it with a real scene, as no editor has a viewport yet.
+The command tests use an open viewport with a software graphics card. Chromium tests use a mock backend. The Time Act viewport test opens the Display Nodes menu, changes both marker sizes, and measures the displayed label at both ends of the scale.

@@ -28,6 +28,8 @@ export function invalidation(project: number, view: () => number) {
         return 'reload' as const
       return event.keys.some(
         (key) =>
+          key === 'NodeMeshSize' ||
+          key === 'DummyMeshSize' ||
           key.startsWith('TimeActEditor_') ||
           key.startsWith('Viewport_') ||
           key.startsWith('ProjectileEditor_') ||

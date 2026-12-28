@@ -20,7 +20,7 @@
   bind:clientHeight={height}
   class="labels"
   aria-hidden="true"
-  style:font-size={`${Math.max(0.5, Math.min(4, scale))}em`}
+  style:font-size={`${Math.max(0.25, Math.min(5, scale))}em`}
 >
   <i aria-hidden="true" bind:clientHeight={line}></i>
   {#each points as { x, y, label }}

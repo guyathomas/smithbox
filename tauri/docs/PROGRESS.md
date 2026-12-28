@@ -220,6 +220,12 @@ Holding the camera look button reserves keystrokes for movement. This keeps Ctrl
 saving a project or duplicating objects during slow movement. The 29 Chromium input and viewport
 checks include the fallback when pointer lock fails. See G161.
 
+## Time Act markers and labels
+
+The Time Act viewport offers the node and dummy controls. Changing marker sizes applies at the next
+draw while retaining camera position, playback and crossfades. Labels follow the full scale range in
+both Model and Time Act. See G162.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

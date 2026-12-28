@@ -296,6 +296,7 @@ impl State {
             Matrix4x4::IDENTITY,
             options.TimeActEditor_DisplayNodes,
             options.TimeActEditor_DisplayDummies,
+            &settings.viewport,
         );
         if let Some(take) = take {
             self.markers = self.display.show(&scene.stage, &pose, &current.visuals, take, &self.clock, options)?;

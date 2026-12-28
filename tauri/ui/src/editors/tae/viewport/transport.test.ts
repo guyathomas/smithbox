@@ -1,7 +1,16 @@
 import { expect, test, vi } from 'vitest'
+import { page, userEvent } from 'vitest/browser'
+import { render } from 'vitest-browser-svelte'
 import type { ProjectApi } from '$lib/api'
+import { setTexts, startKit } from '$lib/kit'
+import { newSettings, texts } from '$lib/settings/testing'
+import { startShell } from '$lib/shell'
+import { fakeProgram } from '$lib/shell/testing'
+import { FakeSocket } from '$lib/viewport/canvas/tests/samples'
 import type { Control, TaePicture, TaeStatus } from '../../../bindings/ed-tae/viewport'
+import Panel from '../ui/Panel.test.svelte'
 import { invalidation, Transport } from './transport.svelte'
+import Viewport from './Viewport.svelte'
 
 const pose = (animation: number, time = 0): TaeStatus => ({
   combo: null,
@@ -145,4 +154,72 @@ test('selection, wardrobe and resource changes invalidate only the relevant view
   expect(check({ kind: 'settings-changed', keys: ['TimeActEditor_Sim_Speed_Events'] }, undefined)).toBe(true)
   expect(check({ kind: 'settings-changed', keys: ['ProjectileEditor_UseEnemyAttacks'] }, undefined)).toBe(true)
   expect(check({ kind: 'settings-changed', keys: ['FxEditor_Viewport_Light_Brightness'] }, undefined)).toBe(true)
+})
+
+test('marker sizes redraw the current rig and labels rescale without reloading the actor', async () => {
+  const settings = newSettings()
+  settings.ModelEditor_LabelScale = 0.25
+  const status = pose(4)
+  status.labels = [{ text: 'Hand', position: [0, 0, 0], selected: false }]
+  const program = fakeProgram({
+    'settings/get': () => ({ ...settings }),
+    'settings/set': ({ values }) => {
+      Object.assign(settings, values)
+      program.mock.emit({ kind: 'settings-changed', keys: Object.keys(values) })
+      return null
+    },
+    'settings/localization': () => ({ language: 'English', texts }),
+    'viewport/socket': () => ({ port: 1, token: 't' }),
+    'viewport/info': () => ({
+      editor: 'tae',
+      hasGrids: true,
+      lightVolumes: false,
+      mapLighting: false,
+      mapLightsOnly: false,
+    }),
+    'viewport/loads': () => ({ session: null, otherSessions: 0, categories: [], currentFile: null }),
+    'tae/viewport/open': () => 8,
+    'tae/viewport/sync': () => ({ status, loaded: true }) as TaePicture,
+    'tae/viewport/status': () => status,
+    'viewport/release': () => null,
+  })
+  const syncs = () => program.mock.calls.filter((call) => call.name === 'tae/viewport/sync').map((call) => call.args)
+  FakeSocket.all = []
+  FakeSocket.works = true
+  vi.stubGlobal('WebSocket', FakeSocket)
+  const kit = await startKit()
+  setTexts(texts)
+  const stop = await startShell()
+  try {
+    await page.viewport(1200, 800)
+    const screen = await render(Panel, { of: Viewport, view: 0 })
+    await vi.waitFor(() => expect(FakeSocket.last.requests.length).toBeGreaterThan(0))
+    FakeSocket.last.give({ width: 90, height: 60 })
+    const label = page.getByText('Hand', { exact: true })
+    await expect.element(label).toBeVisible()
+    const size = () => parseFloat(getComputedStyle(label.element()).fontSize)
+    const small = size()
+    const name = (id: string) => ({ name: texts['VIEWPORT_Menubar_' + id]!, exact: true })
+    await page.getByRole('button', name('Header_Settings')).click()
+    await page.getByRole('menuitem', name('Header_Settings')).click()
+    await page.getByRole('menuitem', name('Header_Display_Nodes')).click()
+    const change = async (id: string, value: string) => {
+      await page.getByRole('textbox', name('Setting_' + id)).fill(value)
+      await userEvent.keyboard('{Enter}')
+    }
+    await change('Label_Scale', '5')
+    await vi.waitFor(() => expect(size() / small).toBeCloseTo(20))
+    expect(syncs()).toEqual([{ viewport: 8, reload: false }])
+    for (const key of ['Dummy_Size', 'Node_Size']) {
+      const count = syncs().length
+      await change(key, '0.25')
+      await vi.waitFor(() => expect(syncs()).toHaveLength(count + 1))
+      expect(syncs().at(-1)).toEqual({ viewport: 8, reload: false })
+    }
+    await screen.unmount()
+  } finally {
+    stop()
+    kit.stop()
+    vi.unstubAllGlobals()
+  }
 })
