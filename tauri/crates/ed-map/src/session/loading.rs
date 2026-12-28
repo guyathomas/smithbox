@@ -20,9 +20,11 @@ use ts_rs::TS;
 use super::banks::{banks, guarded, MapSource, Publish};
 use super::navigate::follow_link;
 use super::offset::map_offset;
+use super::open_map::SavedMap;
 use super::selection::select;
 use super::views::emit;
 use super::{explained, MapSession, MapViews, Node, OpenMap};
+use crate::companion::Fingerprint;
 use crate::placement_rules::{move_map, place_in_world, place_waiting};
 
 /// The task that reads a map. Only [`load_map`] starts it.
@@ -278,6 +280,7 @@ fn start(project: &mut Project, view: u32, name: &str) -> Result<()> {
 struct Loaded {
     info: MapInfo,
     file: MapFile,
+    saved: SavedMap,
     offset: Node,
     files: Vec<Publish>,
 }
@@ -311,11 +314,14 @@ fn read(cx: &TaskContext, args: &LoadTask) -> Result<Loaded> {
     });
 
     let reader = MapReader::new(&source.model, &source.settings, &source.text);
-    let file = reader.read(&source.map).map_err(|error| {
+    let in_project = source.model.files.project().exists(&source.map.path);
+    let (file, bytes) = reader.read_with_source(&source.map).map_err(|error| {
         tracing::error!(details = error.details.as_deref().unwrap_or_default(), "{error}");
         let message = (source.text)("MAP_Universe_Map_Load_No_MSB", &[&args.map]);
         explained(message, error)
     })?;
+    let saved = SavedMap { bytes: Fingerprint::of(&bytes), in_project };
+    drop(bytes);
     let banks = banks(cx.shared());
     let mut files = Vec::new();
     for (done, bank) in banks.iter().enumerate() {
@@ -328,7 +334,7 @@ fn read(cx: &TaskContext, args: &LoadTask) -> Result<Loaded> {
     }
     cx.check()?;
     let offset = map_offset(&file);
-    Ok(Loaded { info: source.map, file, offset, files })
+    Ok(Loaded { info: source.map, file, saved, offset, files })
 }
 
 fn failed(shared: &Shared, args: &LoadTask, error: AppError) -> AppError {
@@ -356,6 +362,7 @@ fn finish(project: &mut Project, args: &LoadTask, loaded: Result<Loaded>) -> Res
 fn show(project: &mut Project, args: &LoadTask, loaded: Loaded) -> Result<()> {
     let map = MapSession::open(project, loaded.info, args.view, loaded.file, loaded.offset);
     let map = map.map_err(|error| failed(&project.shared, args, error))?;
+    *project.parts.get::<MapSession>()?.map(map)?.saved.lock() = loaded.saved;
     for publish in loaded.files {
         if let Err(error) = guarded(|| publish(project, map)) {
             tracing::error!("{}: {error}", args.map);

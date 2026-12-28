@@ -13,6 +13,14 @@ use sb_project::vfs::VfsPath;
 use super::entity::{Entity, EntityData, Node};
 use super::nested;
 use super::{EntityKind, FileKind, NewNode};
+use crate::companion::Fingerprint;
+
+#[derive(Debug, Default, Clone, Copy)]
+pub(super) struct SavedMap {
+    pub bytes: Fingerprint,
+    /// Removing a project file is an edit even if an identical game copy becomes visible.
+    pub in_project: bool,
+}
 
 /// A map that is open (`MapContainer`): its objects, and what its MSB has beside them.
 ///
@@ -24,6 +32,8 @@ pub struct OpenMap {
     pub(super) view: u32,
     /// The MSB without its objects: routes, layers and what only the game reads.
     pub(super) rest: Arc<MapFile>,
+    /// The packed MSB last loaded or successfully written. Undo snapshots share this value.
+    pub(super) saved: Arc<Mutex<SavedMap>>,
     pub(super) entities: HashMap<u32, Entity>,
     /// In the order they are saved.
     pub(super) objects: Vec<u32>,
@@ -104,6 +114,7 @@ impl OpenMap {
             info,
             view,
             rest: Arc::new(file),
+            saved: Arc::default(),
             entities: HashMap::new(),
             objects: Vec::new(),
             models: Vec::new(),

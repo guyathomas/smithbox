@@ -295,6 +295,10 @@ Three Param Editor tests change a field, then add, copy, remove and reorder rows
 undo, redo, raw data and stay params. C# separately reopened the six synthetic DS2, DS3 and ER
 saves and matched all 113 rows. G2 and G3 still need real installations.
 
+An open MSB now checks the bytes it read or last wrote. A changed or removed project map
+blocks the next save. Eight tests cover edits during loading, approval, retries after a generator
+failure, undo and recovery.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
