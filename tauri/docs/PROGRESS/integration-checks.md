@@ -109,7 +109,9 @@ also signals its workers to stop polling without stopping the other views on the
 ## Viewport measurements
 
 W13 requires the desktop webview to stay visible and focused for the whole run. External browsers still
-produce a diagnostic report. The 73 focused Chromium tests passed. Hardware measurements are pending.
+produce a diagnostic report. Frame Speed discards an orbit if the canvas cannot draw, even if the
+context returns before the next frame. All 75 Chromium canvas tests passed. Hardware measurements
+are pending.
 
 ## Camera movement without Pointer Lock
 

@@ -41,7 +41,9 @@ The decision uses the editor's full-size **1080p, planes, 2 ahead** socket row. 
 | fail | Below 45 fps, or more than 35 ms of added median delay. Confirm on the affected platform before implementing a native presenter there. |
 | unverified | Follow the reason printed in the report. A qualifying frame rate still needs a C# timing for approval. |
 
-Check that the report says `Window    desktop webview`. Running with `--serve` in an external browser still records the measurements for diagnostics. Only a full, focused desktop run in a release build on a physical discrete or integrated GPU can settle W13. The display must reach 45 Hz. A broken stream invalidates its orbit.
+Check that the report says `Window    desktop webview`. Running with `--serve` in an external browser still records the measurements for diagnostics. Only a full, focused desktop run in a release build on a physical discrete or integrated GPU can settle W13. The display must reach 45 Hz.
+
+If the stream breaks or the canvas cannot acquire or keep its drawing context, the report records an error for that orbit. If this affects the 1080p production row, restore the connection or graphics context and repeat the run.
 
 - `Many textures in one draw` must say `right`. Resolve a texture indexing failure before interpreting the delivery result.
 - A second WebView2 instance runs with local network access checks enabled. Check the socket line for the connection result and whether the browser requested permission. A blocked connection needs separate WebView2 investigation.

@@ -337,6 +337,12 @@ On Windows and macOS a focused desktop viewport can capture movement when the br
 Pointer Lock. The app and Frame Speed release it on focus loss, close or a stalled webview.
 Chromium passed 39 focused tests. W20 covers physical pointer movement and scaling.
 
+## Incomplete Frame Speed runs
+
+Frame Speed rejects a run if a drawing context cannot be created or is lost during the orbit.
+All 75 canvas tests passed in Chromium. The W13 decision still needs a focused desktop measurement
+on physical hardware.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
