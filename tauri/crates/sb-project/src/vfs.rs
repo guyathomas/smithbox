@@ -180,6 +180,25 @@ pub struct WriteReview {
     replayable: bool,
 }
 
+impl WriteReview {
+    fn changed() -> AppError {
+        AppError::conflict("The project files changed while preparing the edit")
+    }
+
+    fn check(&mut self, disk: &Arc<Disk>, paths: &[VfsPath], retry: bool) -> Result<()> {
+        if !Arc::ptr_eq(disk, &self.disk) || !paths.iter().eq(self.targets.iter().map(|(p, _)| p)) {
+            return Err(Self::changed());
+        }
+        for (path, target) in &mut self.targets {
+            if retry {
+                target.allow_removed_obstruction();
+            }
+            target.check_project(disk, path).map_err(|e| Self::changed().with_details(e.to_string()))?;
+        }
+        Ok(())
+    }
+}
+
 /// Whoever opens a project puts one in, for saves (`sb-edit`).
 impl Part for ProjectFiles {}
 
@@ -465,7 +484,7 @@ impl ProjectFiles {
         options: &WriteOptions,
         review: Option<WriteReview>,
     ) -> Result<()> {
-        let changed = || AppError::conflict("The project files changed while preparing the edit");
+        let changed = WriteReview::changed;
         if review.as_ref().is_some_and(|r| r.targets.is_empty() != given.is_empty()) {
             return Err(changed());
         }
@@ -508,15 +527,7 @@ impl ProjectFiles {
             let retry = review.as_ref().is_some_and(|review| review.replayable);
             let review = match review {
                 Some(mut review) => {
-                    if !Arc::ptr_eq(&disk, &review.disk) || !paths.iter().eq(review.targets.iter().map(|(p, _)| p)) {
-                        return Err(changed());
-                    }
-                    for (path, target) in &mut review.targets {
-                        if review.replayable {
-                            target.allow_removed_obstruction();
-                        }
-                        target.check_project(&disk, path).map_err(|error| changed().with_details(error.to_string()))?;
-                    }
+                    review.check(&disk, &paths, retry)?;
                     review
                 }
                 None => WriteReview {
@@ -596,6 +607,17 @@ impl ProjectFiles {
     /// `.backup/<time>_deleted`; the answer is where. `None` when the project doesn't have it, and after
     /// [`redirect_writes`](Self::redirect_writes), when the project must stay as it is.
     pub fn remove(&self, path: &VfsPath) -> Result<Option<PathBuf>> {
+        self.remove_inner(path, None)
+    }
+
+    /// As [Self::remove], using the destinations captured by [Self::review_write]
+    /// before checking that this is still the file owned by an undo action.
+    /// The review must be for this path alone, including its automatic plain twin.
+    pub fn remove_reviewed(&self, review: WriteReview, path: &VfsPath) -> Result<Option<PathBuf>> {
+        self.remove_inner(path, Some(review))
+    }
+
+    fn remove_inner(&self, path: &VfsPath, mut review: Option<WriteReview>) -> Result<Option<PathBuf>> {
         let paths: Vec<_> = [path.clone()].into_iter().chain(self.twin(path)).collect();
         let reservation = Reservation::for_write(self.reserved_as(&paths)).ok_or_else(|| {
             AppError::new(ErrorCode::Conflict, (self.0.text)("VFS_File_Is_Being_Saved", &[path.as_str()]))
@@ -606,11 +628,25 @@ impl ProjectFiles {
                 return Ok(None);
             }
             let explained = |error| explain(&self.0.text, "VFS_Remove_Failed", path.as_str(), error);
+            if let Some(review) = &mut review {
+                review.check(&disk, &paths, false)?;
+            }
             if disk.file(path).map_err(explained)?.is_none() {
                 disk.check_root().map_err(explained)?;
                 return Ok(None);
             }
-            let moved = write::move_to_backup(&disk, &paths, self.0.game_root.as_deref()).map_err(explained);
+            let targets = match review {
+                Some(review) => review.targets,
+                None => paths
+                    .iter()
+                    .map(|path| {
+                        let target =
+                            guard::Watched::project(&disk, path, self.0.game_root.as_deref()).map_err(explained)?;
+                        Ok((path.clone(), target))
+                    })
+                    .collect::<Result<_>>()?,
+            };
+            let moved = write::move_to_backup(&disk, targets).map_err(explained);
             for path in &paths {
                 self.0.statuses.forget(path);
             }

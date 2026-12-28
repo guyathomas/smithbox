@@ -97,7 +97,7 @@ impl MapBank for Bank {
                 };
                 let bytes = document.to_bytes()?;
                 match &next.original {
-                    Some(original) => files.write(&path, &original.pack(&writing, bytes)?),
+                    Some(original) => original.write(files, &path, &writing, bytes),
                     None => created.write(files, &path, writing.pack(bytes, DcxType::DcxKrak)?),
                 }
             }));

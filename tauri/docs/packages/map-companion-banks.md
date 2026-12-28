@@ -25,6 +25,17 @@ The [map actions](../handover/map-editor.md) edit these objects. The light bank 
 - `companion::sekiro` supplies collision and object edges, wall and no-jump marks and editing support for collision shape keys.
 - `companion::prefab::members` resolves a prefab map to its placed members. Scene code retains their transforms and associates them with the root selection.
 
+## Saving while another program is open
+
+Before replacing an edited object in a shared archive, Smithbox compares that member with the one it
+loaded or last saved. It uses a fresh copy of the archive for the write, keeping changes to other members.
+It also checks the destinations again before replacing the files. A conflict leaves the edit available in
+the session. Copy the external version before deciding how to reconcile the two changes.
+
+The same checks cover MFR and NVC files, Sekiro markings and older navigation data. Undo of a new
+file checks that the file still belongs to this edit before moving it to the deleted-file backup.
+See [collision and navigation banks](map-havok-banks.md) for the Havok files.
+
 ## Checks
 
 `cargo test --locked -p ed-map --test companion --test havok_banks` covers shared archives, stale edits, undo, bad input, cross-map connections, triangle keys, navigation and saving. The fixtures use synthetic game files.

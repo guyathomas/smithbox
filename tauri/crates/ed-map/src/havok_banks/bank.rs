@@ -16,6 +16,7 @@ use sb_settings::Settings;
 use super::archive::{data_path, list, listed_name, loose_bytes, put, read_document, Container, Reading};
 use super::files::{Archive, Content, HavokFile, Layer, Place};
 use super::store::HavokFiles;
+use crate::companion::{Fingerprint, SavedBytes};
 use crate::session::{explained, FileKind, MapBank, MapSession, MapSource, NewFile, OpenMap, Publish};
 
 /// Lists the collision or the nav meshes of a map when it loads, and saves those that changed.
@@ -194,11 +195,13 @@ pub(super) fn read(
         cx.edit(|project| {
             // The map can have been closed since
             let Some(archive) = project.parts.get_mut::<HavokFiles>()?.archives.get_mut(&doc) else { return Ok(()) };
-            for (name, content) in found {
+            for (name, loaded) in found {
                 let Some(file) = archive.find_mut(&name) else { continue };
-                file.is_broken = !matches!(content, Some(Content::Document(_)));
-                let content = content.filter(|content| keep_broken || matches!(content, Content::Document(_)));
-                if let (Content::Stored, Some(content)) = (&file.content, content) {
+                file.is_broken = !matches!(loaded, Some(Loaded { content: Content::Document(_), .. }));
+                if let (Content::Stored, Some(Loaded { content, fingerprint })) =
+                    (&file.content, loaded.filter(|_| keep_broken || !file.is_broken))
+                {
+                    *file.disk.lock() = fingerprint;
                     (file.content, file.saved) = (content.clone(), content);
                 }
             }
@@ -257,8 +260,13 @@ pub(super) fn loose_path(folder: &VfsPath, name: &str) -> Result<VfsPath> {
     VfsPath::new(&format!("{folder}/{name}"))
 }
 
+struct Loaded {
+    content: Content,
+    fingerprint: Fingerprint,
+}
+
 /// Reads files on all processors, as they don't depend on each other. `Raw` for one that isn't a Havok file.
-fn parsed(cx: &TaskContext, kind: FileKind, found: Found, reading: &Reading) -> Result<Vec<(String, Option<Content>)>> {
+fn parsed(cx: &TaskContext, kind: FileKind, found: Found, reading: &Reading) -> Result<Vec<(String, Option<Loaded>)>> {
     let Found { files, compendium } = found;
     let key = match kind {
         FileKind::Navmesh => "MAP_Data_Failed_Read_NVA_HKX",
@@ -266,13 +274,14 @@ fn parsed(cx: &TaskContext, kind: FileKind, found: Found, reading: &Reading) -> 
     };
     let parse = |(name, data): &(String, Option<Vec<u8>>)| {
         let data = data.as_ref()?;
-        Some(match read_document(data, reading, compendium.as_ref()) {
+        let content = match read_document(data, reading, compendium.as_ref()) {
             Ok(document) => Content::Document(Arc::new(document)),
             Err(error) => {
                 log(&failed(&reading.text, key, name, error));
                 Content::Raw(data.as_slice().into())
             }
-        })
+        };
+        Some(Loaded { content, fingerprint: Fingerprint::of(data) })
     };
     let next = AtomicUsize::new(0);
     let count = thread::available_parallelism().map_or(1, NonZeroUsize::get).min(files.len());
@@ -337,6 +346,7 @@ struct Changed {
     name: String,
     id: Option<i32>,
     content: Content,
+    disk: SavedBytes,
 }
 
 /// The files that were written, by their place among those that changed, with their IDs.
@@ -346,7 +356,12 @@ type Written = Vec<(usize, Option<i32>)>;
 fn pending_file(doc: DocId, archive: &Archive, reading: &Reading) -> Option<PendingFile> {
     let changed = archive.files.iter().filter(|file| file.is_unsaved());
     let changed: Vec<_> = changed
-        .map(|file| Changed { name: file.name().to_owned(), id: file.id, content: file.content.clone() })
+        .map(|file| Changed {
+            name: file.name().to_owned(),
+            id: file.id,
+            content: file.content.clone(),
+            disk: file.disk.clone(),
+        })
         .collect();
     let (place, kind, reading) = (archive.place.clone(), archive.kind, reading.clone());
     let paths = match &place {
@@ -397,31 +412,55 @@ fn write_binder(
         _ => ("MAP_Data_Failed_Write_HKXBND", "MAP_Data_Failed_Serialize_HKX"),
     };
     let explain = |error| failed(&reading.text, binder_key, path.as_str(), error);
+    let paths: Vec<_> = [path.clone()].into_iter().chain(data_path(path)).collect();
+    let review = files.files().review_write(&paths).map_err(explain)?;
     let fs = files.files().fs();
     let container = Container::read(fs, path, &reading.options).map_err(explain)?;
     let mut container = container.ok_or_else(|| explain(fs.missing(path)))?;
     let mut written = Vec::with_capacity(changed.len());
+    let mut published = Vec::with_capacity(changed.len());
     for (index, file) in changed.iter().enumerate() {
-        let id = put(&mut container, kind, &file.name, file.id, &file.content, reading)
-            .map_err(|error| failed(&reading.text, file_key, &file.name, error))?;
+        let (id, fingerprint) =
+            put(&mut container, kind, &file.name, file.id, &file.content, *file.disk.lock(), reading)
+                .map_err(|error| failed(&reading.text, file_key, &file.name, error))?;
+        published.push(fingerprint);
         written.push((index, id));
     }
     if kind == FileKind::Navmesh {
         container.files_mut().sort_by_key(|file| file.id);
     }
-    container.write(files, path, &reading.text).map_err(explain)?;
+    container.write(files, review, path, &reading.text).map_err(explain)?;
+    for (file, fingerprint) in changed.iter().zip(published) {
+        *file.disk.lock() = fingerprint;
+    }
     Ok(written)
 }
 
 fn write_loose(files: &SaveFiles, folder: &VfsPath, changed: &[Changed], reading: &Reading) -> Result<Written> {
     let mut written = Vec::with_capacity(changed.len());
-    for (index, Changed { name, content, .. }) in changed.iter().enumerate() {
+    for (index, Changed { name, content, disk, .. }) in changed.iter().enumerate() {
         let write = || {
             let path = loose_path(folder, name)?;
+            let expected = *disk.lock();
+            let review = files.files().review_write(std::slice::from_ref(&path))?;
+            let bytes = files.files().fs().try_read(&path)?;
+            expected.check(bytes.as_deref(), &reading.text, path.as_str())?;
             match loose_bytes(content, reading)? {
-                Some(data) => files.write(&path, &data),
-                None => files.files().remove(&path).map(drop),
+                Some(data) => {
+                    if expected.is_missing() {
+                        files.write_new(&path, &data)?;
+                    } else if bytes.as_deref() != Some(data.as_slice()) {
+                        files.write_reviewed(review, &[(&path, &data)])?;
+                    }
+                    *disk.lock() = Fingerprint::of(&data);
+                }
+                None => {
+                    if files.files().remove_reviewed(review, &path)?.is_some() {
+                        *disk.lock() = Fingerprint::default();
+                    }
+                }
             }
+            Ok(())
         };
         write().map_err(|error| failed(&reading.text, "MAP_Data_Failed_Serialize_HKX", name, error))?;
         written.push((index, None));

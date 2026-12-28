@@ -38,6 +38,12 @@ Crate `ed-map`, module `havok_banks`. The Havok files of the open maps, and the 
 - Sekiro's collision is read when it is asked for, as in the other games.
 - A file that comes back by an undo gets its old ID if that is free.
 
+## Changes on disk
+
+Saving verifies the source of each edited member and reads the latest binder so that changes to other
+members survive. Loose collision files and NVA or NVVA data have their own source checks. A new file
+must still be absent when created. Check G155 on a disposable copy with a second writer.
+
 ## Compared with C#
 
 Generator: `parity-app/Generators/MapHavokBanks.cs`: edits, new files, removals and saves in 11 games, with the names, IDs, compression and contents of all files

@@ -1454,6 +1454,7 @@ dependencies = [
  "sb-viewport",
  "serde",
  "serde_json",
+ "sha2",
  "tracing",
  "ts-rs",
  "uuid",

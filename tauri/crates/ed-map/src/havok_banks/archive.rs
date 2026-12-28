@@ -11,9 +11,10 @@ use sb_havok::{HavokCompendium, HavokDocument, HavokFileInfo, HavokProfile};
 use sb_io::SoulsFile;
 use sb_navmesh::nav_model::BinderKind;
 use sb_project::project_model::compress_for_save;
-use sb_project::vfs::{FileSystem, Text, VfsPath};
+use sb_project::vfs::{FileSystem, Text, VfsPath, WriteReview};
 
 use super::files::Content;
+use crate::companion::Fingerprint;
 use crate::session::FileKind;
 
 /// What files are read and written with.
@@ -78,16 +79,17 @@ impl Container {
         }
     }
 
-    pub fn write(&self, files: &SaveFiles, path: &VfsPath, text: &Text) -> Result<()> {
+    pub fn write(&self, files: &SaveFiles, review: WriteReview, path: &VfsPath, text: &Text) -> Result<()> {
         let (header, data) = match self {
             Self::Bnd4(binder, compression) => {
-                return files.write(path, &compress_for_save(binder.to_bytes()?, *compression, text)?);
+                let packed = compress_for_save(binder.to_bytes()?, *compression, text)?;
+                return files.write_reviewed(review, &[(path, &packed)]);
             }
             Self::Bxf3(binder) => binder.write()?,
             Self::Bxf4(binder) => binder.write()?,
         };
         let data_path = data_path(path).ok_or_else(|| AppError::internal(format!("{path} isn't a header")))?;
-        files.write_pair((path, &header), (&data_path, &data))
+        files.write_reviewed(review, &[(path, &header), (&data_path, &data)])
     }
 
     /// The types that the binder's files refer to, if it has any.
@@ -160,22 +162,29 @@ pub(super) fn put(
     name: &str,
     old_id: Option<i32>,
     content: &Content,
+    expected: Fingerprint,
     reading: &Reading,
-) -> Result<Option<i32>> {
+) -> Result<(Option<i32>, Fingerprint)> {
     let is_same = |file: &BinderFile| {
         let listed = file.name.as_deref().and_then(|name| listed_name(kind, name));
         listed.is_some_and(|listed| listed.eq_ignore_ascii_case(name))
     };
     let files = container.files_mut();
+    let mut matching = files.iter().filter(|file| is_same(file));
+    let current = matching.next();
+    if matching.next().is_some() {
+        return Err(Fingerprint::changed(&reading.text, name));
+    }
+    expected.check(current.map(|file| file.bytes.as_slice()), &reading.text, name)?;
     if let Content::Absent = content {
         files.retain(|file| !is_same(file));
-        return Ok(None);
+        return Ok((None, Fingerprint::default()));
     }
     if let Some(file) = files.iter_mut().find(|file| is_same(file)) {
         if let Some(bytes) = to_bytes(content, Some(&file.bytes), reading)? {
             file.bytes = bytes;
         }
-        return Ok(Some(file.id));
+        return Ok((Some(file.id), Fingerprint::of(&file.bytes)));
     }
 
     // As the others in the binder are
@@ -208,6 +217,7 @@ pub(super) fn put(
         file
     };
     let id = new.id;
+    let fingerprint = Fingerprint::of(&new.bytes);
     files.push(new);
-    Ok(Some(id))
+    Ok((Some(id), fingerprint))
 }

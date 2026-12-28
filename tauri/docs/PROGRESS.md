@@ -168,6 +168,12 @@ from another view. The generated character scale types include the field descrip
 List files compare the last loaded or saved bytes with the current file before publication. The world map
 editor keeps its reviewed target through the final write. G154 covers concurrent changes in another program.
 
+## Companion files, collision and navigation
+
+Map [companion files](packages/map-companion-banks.md) and [Havok files](packages/map-havok-banks.md)
+check the contents of edited members and keep unrelated changes when updating a binder. Undo checks
+the identity of a newly created file before backing it up. G155 covers loose files and split binders.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

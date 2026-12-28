@@ -6,7 +6,7 @@ use crate::{
     companion::{
         store::{Created, Slot},
         writing::Original,
-        Writing,
+        Fingerprint, SavedBytes, Writing,
     },
     session::{FileKind, MapBank, MapSource, OpenMap, Publish},
 };
@@ -126,6 +126,25 @@ impl MapBank for Bank {
 }
 
 impl Archive {
+    /// Read the latest binder to keep other entries, but require the precise
+    /// member that this undo state is about to change or remove.
+    fn check_member(&self, binder: &Bxf4, name: &str, writing: &Writing) -> Result<SavedBytes> {
+        let disk = match self.originals.get(name) {
+            Some(original) => original.saved.clone(),
+            None => self.additions.lock().entry(name.to_owned()).or_default().clone(),
+        };
+        let mut entries = binder
+            .files
+            .iter()
+            .filter(|file| file.name.as_deref().is_some_and(|s| filename(s).eq_ignore_ascii_case(name)));
+        let current = entries.next();
+        if entries.next().is_some() {
+            return Err(Fingerprint::changed(&writing.text, name));
+        }
+        disk.lock().check(current.map(|file| file.bytes.as_slice()), &writing.text, name)?;
+        Ok(disk)
+    }
+
     fn write(
         &self,
         files: &SaveFiles,
@@ -139,6 +158,9 @@ impl Archive {
         if saved.files == self.files {
             return Ok(());
         }
+        // A new pair must still be absent when published. An existing pair
+        // must still be the exact binder whose other members we preserved.
+        let review = files.files().review_write(paths)?;
         if !self.loaded {
             created.check(files, header, true)?;
             created.check(files, data, true)?;
@@ -146,7 +168,7 @@ impl Archive {
         let fs = files.files().fs();
         let mut binder = match (fs.try_read(header)?, fs.try_read(data)?) {
             (Some(h), Some(d)) => Bxf4::read_with(&h, &d, &writing.options)?,
-            (None, None) if saved.files.is_empty() => Bxf4 {
+            (None, None) if !self.loaded && !created.contains(header) => Bxf4 {
                 version: "07D7R6".into(),
                 format: Format::IDS | Format::NAMES1 | Format::NAMES2 | Format::COMPRESSION,
                 unicode: kind == FileKind::Edge,
@@ -155,7 +177,11 @@ impl Archive {
             },
             _ => return Err(AppError::conflict(format!("Incomplete binder {header}"))),
         };
+        let mut published = Vec::new();
         for name in saved.files.keys().filter(|name| !self.files.contains_key(*name)) {
+            if self.loaded {
+                published.push((self.check_member(&binder, name, writing)?, Fingerprint::default()));
+            }
             binder.files.retain(|f| !f.name.as_deref().is_some_and(|s| filename(s).eq_ignore_ascii_case(name)));
         }
         for (name, value) in &self.files {
@@ -168,6 +194,9 @@ impl Archive {
             } else {
                 writing.pack(bytes, DcxType::DcxKrak)?
             };
+            if self.loaded {
+                published.push((self.check_member(&binder, name, writing)?, Fingerprint::of(&packed)));
+            }
             if let Some(file) = binder
                 .files
                 .iter_mut()
@@ -192,7 +221,10 @@ impl Archive {
             }
         }
         let (head, bytes) = binder.write()?;
-        files.write_pair((header, &head), (data, &bytes))?;
+        files.write_reviewed(review, &[(header, &head), (data, &bytes)])?;
+        for (disk, fingerprint) in published {
+            *disk.lock() = fingerprint;
+        }
         if !self.loaded {
             created.remember(header, head);
             created.remember(data, bytes);

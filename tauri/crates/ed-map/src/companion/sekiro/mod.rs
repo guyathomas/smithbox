@@ -33,6 +33,8 @@ struct Archive {
     loaded: bool,
     files: IndexMap<String, Content>,
     originals: HashMap<String, Arc<Original>>,
+    /// Members added to an existing binder do not have an original stream.
+    additions: Arc<parking_lot::Mutex<HashMap<String, super::SavedBytes>>>,
     damaged: HashSet<String>,
     prefix: String,
 }

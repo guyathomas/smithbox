@@ -471,6 +471,42 @@ fn with_high_files(case: &mut Case, change: impl FnOnce(&mut Bxf4)) {
 }
 
 #[test]
+fn a_collision_save_must_match_the_edited_member_but_keeps_other_disk_changes() {
+    let mut fixture = case("er");
+    let mut world = World::of(&fixture);
+    let name = collision('h', 200);
+    let doc = world.edited(FileKind::Collision, &name);
+    world.put(FileKind::Collision, &name, Some(doc));
+    let header = format!("game/map/m10/{MAP}/h{TAIL}.hkxbhd");
+    let data = header.replace("bhd", "bdt");
+    let project = world.folder.join("project");
+    let target = |path: &str| project.join(path.strip_prefix("game/").unwrap());
+    let install = |fixture: &Case| {
+        for path in [&header, &data] {
+            fs::write(target(path), BASE64_STANDARD.decode(&fixture.files[path]).unwrap()).unwrap();
+        }
+    };
+    let mut original = Vec::new();
+    with_high_files(&mut fixture, |binder| {
+        original = std::mem::replace(&mut binder.files_mut()[0].bytes, b"changed by another writer".to_vec());
+        binder.files_mut()[1].bytes = b"keep this member".to_vec();
+    });
+    install(&fixture);
+    let report = save_maps(&world.cx(), None).unwrap();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    for path in [&header, &data] {
+        assert_eq!(fs::read(target(path)).unwrap(), BASE64_STANDARD.decode(&fixture.files[path]).unwrap());
+    }
+    with_high_files(&mut fixture, |binder| binder.files_mut()[0].bytes = original.clone());
+    install(&fixture);
+    world.save();
+    let saved = binder_files(&target(&header));
+    assert_ne!(saved[0].bytes, original);
+    assert_eq!(saved[1].bytes, b"keep this member");
+}
+
+#[test]
 fn a_broken_file_doesnt_stop_the_others() {
     let mut case = case("er");
     with_high_files(&mut case, |binder| binder.files_mut()[0].bytes = b"broken".to_vec());
@@ -553,6 +589,29 @@ fn a_new_collision_in_a_binder_must_be_visible_after_a_reload() {
             "l10_00_00_00/extra.hkx.dcx",
         ],
     );
+}
+
+#[test]
+fn undo_of_a_new_loose_collision_refuses_a_replaced_file_and_can_be_retried() {
+    let world = World::of(&case("des"));
+    let name = "h0005B0A10.hkx";
+    let document = world.document(FileKind::Collision, "h0000B0A10.hkx");
+    world.put(FileKind::Collision, name, Some(document));
+    world.save();
+    let target = world.folder.join("project/map").join(MAP).join(name);
+    let own = fs::read(&target).unwrap();
+    assert!(world.undo());
+    fs::write(&target, b"keep this file").unwrap();
+    let report = save_maps(&world.cx(), None).unwrap();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&target).unwrap(), b"keep this file");
+    fs::write(&target, &own).unwrap();
+    world.save();
+    assert!(!target.exists());
+    assert!(world.redo());
+    world.save();
+    assert_eq!(fs::read(target).unwrap(), own);
 }
 
 #[test]
@@ -749,6 +808,14 @@ fn nva_files_are_objects_of_the_map() {
                 Ok(())
             });
             world.edit(mark);
+            let mut external = data.clone();
+            external.push(42);
+            fs::write(&saved, &external).unwrap();
+            let report = save_maps(&world.cx(), None).unwrap();
+            assert_eq!(report.failed.len(), 1, "{report:?}");
+            assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+            assert_eq!(fs::read(&saved).unwrap(), external);
+            fs::write(&saved, data).unwrap();
             world.save();
             let written = Nva::from_bytes(&fs::read(&saved).unwrap()).unwrap();
             assert_eq!(written.navmeshes.unwrap().entries[0].model_id, 1);

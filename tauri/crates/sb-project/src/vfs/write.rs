@@ -295,13 +295,18 @@ pub(super) fn back_up_new(
 
 /// Moves the files to `.backup/<time>_deleted/<path>`, all or none, and gives their new places. Those that aren't there
 /// are left out.
-pub(super) fn move_to_backup(disk: &Disk, paths: &[VfsPath], game: Option<&Path>) -> io::Result<Vec<PathBuf>> {
+pub(super) fn move_to_backup(disk: &Disk, wanted: Vec<(VfsPath, Watched)>) -> io::Result<Vec<PathBuf>> {
     disk.opened.check()?;
     let _naming = NAMING.lock();
-    let wanted = paths.iter().map(|path| Watched::project(disk, path, game)).collect::<io::Result<Vec<_>>>()?;
     let mut moved: Vec<(Watched, Watched)> = Vec::new();
-    for file in wanted.into_iter().filter(Watched::is_file) {
+    for (path, file) in wanted {
         let move_one = || {
+            // Keep the original observation through the move. A previously
+            // absent twin that appeared during the first rename also matters.
+            file.check_project(disk, &path)?;
+            if !file.is_file() {
+                return Ok(None);
+            }
             let to = deleted_path(disk, &file.path)?;
             disk.opened.check()?;
             Directory::internal(&disk.root, to.parent().unwrap_or(&disk.root))?.create()?;
@@ -310,10 +315,11 @@ pub(super) fn move_to_backup(disk: &Disk, paths: &[VfsPath], game: Option<&Path>
                 return Err(io::ErrorKind::AlreadyExists.into());
             }
             file.install(&target)?;
-            file.moved_to(&target)
+            file.moved_to(&target).map(Some)
         };
         match move_one() {
-            Ok(receipt) => moved.push((file.vacant(), receipt)),
+            Ok(Some(receipt)) => moved.push((file.vacant(), receipt)),
+            Ok(None) => {}
             Err(error) => {
                 for (original, backup) in moved.iter().rev() {
                     if let Err(second) = backup.install(original) {

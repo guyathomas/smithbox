@@ -15,6 +15,7 @@ use writing::Writing;
 
 pub use objects::fog_textures;
 pub(crate) use objects::preview_lighting;
+pub(crate) use writing::{Fingerprint, SavedBytes};
 
 pub fn register(r: &mut Registry) {
     use crate::session::{FileKind, MapBank};

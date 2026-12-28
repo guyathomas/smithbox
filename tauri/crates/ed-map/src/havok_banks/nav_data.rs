@@ -16,6 +16,7 @@ use sb_settings::Settings;
 
 use super::bank::has_havok_nav_meshes;
 use super::store::HavokFiles;
+use crate::companion::{Fingerprint, SavedBytes};
 use crate::session::{
     explained, EntityData, EntityKind, FileKind, MapBank, MapSession, MapSource, NewFile, NewNode, OpenFile, OpenMap,
     Placed, Publish,
@@ -33,15 +34,16 @@ impl MapBank for NavDataBank {
         let Some(entry) = entry(&source.model, self.0, &source.map.name) else { return Ok(None) };
         let game = source.model.descriptor.project_type;
         let options = read_options(game, &source.settings);
-        let (nva, _) = match read_if_present(&source.model.files, &entry.path, &options, &source.text) {
-            Ok(Some(file)) => file,
-            // The locator includes possible companion paths. Plenty of maps have no nav mesh file.
-            Ok(None) => return Ok(None),
-            Err(error) => {
-                tracing::error!(details = error.details.as_deref().unwrap_or_default(), "{error}");
-                return Ok(None);
-            }
-        };
+        let (nva, _, fingerprint) =
+            match read_if_present(&source.model.files, &entry.path, &options, &source.text, None) {
+                Ok(Some(file)) => file,
+                // The locator includes possible companion paths. Plenty of maps have no nav mesh file.
+                Ok(None) => return Ok(None),
+                Err(error) => {
+                    tracing::error!(details = error.details.as_deref().unwrap_or_default(), "{error}");
+                    return Ok(None);
+                }
+            };
         let (kind, path) = (self.0, entry.path.clone());
         Ok(Some(Box::new(move |project, map| {
             let paths = entries_of(&nva);
@@ -50,6 +52,8 @@ impl MapBank for NavDataBank {
             let data = EntityData::object(nva);
             let node = NewNode { at_root, data, kind: EntityKind::Navmesh, children: Vec::new() };
             let doc = MapSession::open_file(project, map, NewFile { kind, path, node: Some(node) })?;
+            let disk = std::sync::Arc::new(parking_lot::Mutex::new(fingerprint));
+            project.parts.get_or_default::<HavokFiles>().nav_data.insert((map, kind), disk);
             let open = project.parts.get::<MapSession>()?.map(map)?;
             let Some(of) = open.files().iter().find(|file| file.doc == doc).and_then(|file| file.node) else {
                 return Ok(());
@@ -69,8 +73,20 @@ impl MapBank for NavDataBank {
         let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
         let options = read_options(game, &project.shared.get::<Settings>());
         let text = sb_core::app_host::text(&project.shared);
-        let files = map.files().iter().filter(|file| due.contains(&file.doc));
-        files.map(|file| pending_file(map, file, options, text.clone())).collect()
+        let files = map.files().iter().filter(|file| file.kind == self.0 && due.contains(&file.doc));
+        files
+            .map(|file| {
+                let saved = project.parts.get::<HavokFiles>()?.nav_data.get(&(map.id(), file.kind));
+                let saved = saved.ok_or_else(|| Fingerprint::changed(&text, file.path.as_str()))?;
+                pending_file(map, file, options, text.clone(), saved.clone())
+            })
+            .collect()
+    }
+
+    fn unload(&self, project: &mut Project, map: DocId) {
+        if let Ok(files) = project.parts.get_mut::<HavokFiles>() {
+            files.nav_data.remove(&(map, self.0));
+        }
     }
 }
 
@@ -92,43 +108,62 @@ fn entry<'a>(model: &'a ProjectModel, kind: FileKind, map: &str) -> Option<&'a F
     model.locator.list(kind).iter().find(|entry| entry.name == map)
 }
 
-fn read(files: &ProjectFiles, path: &VfsPath, options: &ReadOptions, text: &Text) -> Result<(Nva, DcxType)> {
-    read_if_present(files, path, options, text)?
-        .ok_or_else(|| explained(text("MAP_Data_Failed_Find_VPS", &[path.as_str()]), files.fs().missing(path)))
-}
-
 fn read_if_present(
     files: &ProjectFiles,
     path: &VfsPath,
     options: &ReadOptions,
     text: &Text,
-) -> Result<Option<(Nva, DcxType)>> {
+    expected: Option<Fingerprint>,
+) -> Result<Option<(Nva, DcxType, Fingerprint)>> {
     let failed = |key: &str, error: AppError| explained(text(key, &[path.as_str()]), error);
     let data = files.fs().try_read(path).map_err(|error| failed("MAP_Data_Failed_Read_VPS", error))?;
-    data.map(|bytes| {
-        read_file_with::<Nva>(&bytes, options).map_err(|error| failed("MAP_Data_Failed_Read_NVA", error.into()))
-    })
-    .transpose()
+    let Some(bytes) = data else { return Ok(None) };
+    let fingerprint = Fingerprint::of(&bytes);
+    if expected.is_some_and(|saved| saved != fingerprint) {
+        return Err(Fingerprint::changed(text, path.as_str()));
+    }
+    let (nva, compression) =
+        read_file_with::<Nva>(&bytes, options).map_err(|error| failed("MAP_Data_Failed_Read_NVA", error.into()))?;
+    Ok(Some((nva, compression, fingerprint)))
 }
 
-fn pending_file(map: &OpenMap, file: &OpenFile, options: ReadOptions, text: Text) -> Result<PendingFile> {
+fn pending_file(
+    map: &OpenMap,
+    file: &OpenFile,
+    options: ReadOptions,
+    text: Text,
+    saved: SavedBytes,
+) -> Result<PendingFile> {
     let node = file.node.ok_or_else(|| AppError::internal("The nav meshes have no object"))?;
     let nva = map.entity(node)?.data().downcast_ref::<Nva>().cloned();
     let nva = nva.ok_or_else(|| AppError::internal("The object of the nav meshes isn't their file"))?;
     let path = file.path.clone();
     Ok(PendingFile::new(file.path.as_str(), vec![file.doc], vec![path.clone()], move |files| {
-        write(files, &path, &nva, &options, &text)
+        write(files, &path, &nva, &options, &text, &saved)
             .map_err(|error| explained(text("MAP_Data_Failed_Write_NVA", &[path.as_str()]), error))
     }))
 }
 
 /// Leaves a file alone that has the same already, so that one of the game doesn't get into the project.
-fn write(files: &SaveFiles, path: &VfsPath, nva: &Nva, options: &ReadOptions, text: &Text) -> Result<()> {
-    let (old, compression) = read(files.files(), path, options, text)?;
+fn write(
+    files: &SaveFiles,
+    path: &VfsPath,
+    nva: &Nva,
+    options: &ReadOptions,
+    text: &Text,
+    saved: &SavedBytes,
+) -> Result<()> {
+    let review = files.files().review_write(std::slice::from_ref(path))?;
+    let expected = *saved.lock();
+    let (old, compression, _) = read_if_present(files.files(), path, options, text, Some(expected))?
+        .ok_or_else(|| Fingerprint::changed(text, path.as_str()))?;
     if old.to_bytes()? == nva.to_bytes()? {
         return Ok(());
     }
-    files.write(path, &write_file(nva, compression)?)
+    let bytes = write_file(nva, compression)?;
+    files.write_reviewed(review, &[(path, &bytes)])?;
+    *saved.lock() = Fingerprint::of(&bytes);
+    Ok(())
 }
 
 /// The nav mesh file that each entry of the NVA of a map shows, by the id of its object (`MapContainer.LoadNVA`). The view

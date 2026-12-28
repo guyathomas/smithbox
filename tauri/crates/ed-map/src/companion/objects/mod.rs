@@ -3,7 +3,7 @@
 mod archive;
 mod entries;
 
-use super::Writing;
+use super::{Fingerprint, SavedBytes, Writing};
 use crate::session::{
     EntityData, EntityKind, FileKind, MapBank, MapSession, MapSource, NewFile, NewNode, OpenFile, OpenMap, Publish,
 };
@@ -13,7 +13,10 @@ use sb_edit::PendingFile;
 use sb_mapfiles::fvb::Volume;
 use sb_maps::read::read_options;
 use sb_project::project_model::{FileEntry, FileKind as SourceKind};
-use std::{collections::HashSet, sync::Arc};
+use std::{
+    collections::{HashMap, HashSet},
+    sync::Arc,
+};
 
 pub(super) fn register(r: &mut Registry) {
     use FileKind::*;
@@ -25,7 +28,7 @@ pub(super) fn register(r: &mut Registry) {
 struct Objects(FileKind);
 
 #[derive(Default)]
-struct Opened(HashSet<DocId>);
+struct Opened(HashMap<DocId, SavedBytes>);
 impl Part for Opened {}
 
 impl Objects {
@@ -115,10 +118,11 @@ impl MapBank for Objects {
         for entry in self.sources(source) {
             cx.check()?;
             let storage = archive::Storage::new(self.0, &entry.path, &source.map.name)?;
-            let loaded = storage
-                .read(source.model.files.fs(), &options)
-                .and_then(|raw| raw.map(|bytes| Document::read(self.0, &bytes, &options).map(|(d, _)| d)).transpose());
-            let doc = match loaded {
+            let loaded = storage.read(source.model.files.fs(), &options).and_then(|raw| {
+                raw.map(|bytes| Document::read(self.0, &bytes, &options).map(|(d, _)| (d, Fingerprint::of(&bytes))))
+                    .transpose()
+            });
+            let (doc, fingerprint) = match loaded {
                 Ok(Some(doc)) => doc,
                 Ok(None) => continue,
                 Err(error) => {
@@ -137,15 +141,15 @@ impl MapBank for Objects {
                 data: EntityData::File(name),
                 children: doc.objects(),
             };
-            files.push(NewFile { kind: self.0, path: entry.path.clone(), node: Some(node) });
+            files.push((NewFile { kind: self.0, path: entry.path.clone(), node: Some(node) }, fingerprint));
         }
         if files.is_empty() {
             return Ok(None);
         }
         Ok(Some(Box::new(move |project, map| {
-            for f in files {
+            for (f, fingerprint) in files {
                 let doc = MapSession::open_file(project, map, f)?;
-                project.parts.get_or_default::<Opened>().0.insert(doc);
+                project.parts.get_or_default::<Opened>().0.insert(doc, Arc::new(parking_lot::Mutex::new(fingerprint)));
             }
             Ok(())
         })))
@@ -156,8 +160,8 @@ impl MapBank for Objects {
         let writing = Writing::new(project)?;
         map.files()
             .iter()
-            .filter(|f| due.contains(&f.doc) && opened.0.contains(&f.doc))
-            .map(|f| pending(map, f, writing.clone()))
+            .filter(|f| due.contains(&f.doc))
+            .filter_map(|f| Some(pending(map, f, writing.clone(), opened.0.get(&f.doc)?.clone())))
             .collect()
     }
 
@@ -175,13 +179,13 @@ impl MapBank for Objects {
     }
 }
 
-fn pending(map: &OpenMap, file: &OpenFile, writing: Writing) -> Result<PendingFile> {
+fn pending(map: &OpenMap, file: &OpenFile, writing: Writing, saved: SavedBytes) -> Result<PendingFile> {
     let storage = archive::Storage::new(file.kind, &file.path, map.name())?;
     let node = file.node.ok_or_else(|| AppError::internal("Missing companion file node"))?;
     let items = Items::of(map, node)?;
     let kind = file.kind;
     Ok(PendingFile::new(format!("{} ({kind:?})", file.path), vec![file.doc], storage.paths(), move |files| {
-        storage.write(files, &writing, |data| {
+        storage.write(files, &writing, &saved, |data| {
             let (mut doc, compression) = Document::read(kind, data, &writing.options)?;
             let before = doc.bytes()?;
             doc.replace(items)?;

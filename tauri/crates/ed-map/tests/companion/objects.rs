@@ -53,6 +53,46 @@ fn shared_aip_binder_preserves_edits_of_other_loaded_maps_and_unrelated_entries(
 }
 
 #[test]
+fn an_external_edit_to_the_same_aip_member_blocks_save_until_the_original_is_restored() {
+    let map = "m60_40_40_00";
+    let mut aip = Aip {
+        version: 7,
+        block_id: BlockId { area: 60, block: 40, region: 40, index: 0 },
+        points: vec![AutoInvadePoint::default()],
+    };
+    let name = format!("folder/{map}.aip");
+    let original = aip.to_bytes().unwrap();
+    let mut binder = Bnd4::default();
+    binder.files.push(file(0, &name, original.clone()));
+    binder.files.push(file(1, "other.aip", vec![1]));
+    let path = "other/autoinvadepoint.aipbnd";
+    let world = World::new(ProjectType::ER, &[map], vec![(path.to_owned(), binder.to_bytes().unwrap())]);
+    let target = world.folder.join("project").join(path);
+    world.set(map, EntityKind::AutoInvadePoint, "RotationY", 1.0f32);
+    binder.files[1].bytes = vec![2, 3];
+    aip.points[0].rotation_y = 9.0;
+    binder.files[0].bytes = aip.to_bytes().unwrap();
+    let conflict = |binder: &Bnd4| {
+        let bytes = binder.to_bytes().unwrap();
+        fs::write(&target, &bytes).unwrap();
+        let report = save_maps(&world.cx(), None).unwrap();
+        assert_eq!(report.failed.len(), 1, "{report:?}");
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(world.bytes(path), bytes);
+    };
+    conflict(&binder);
+    binder.files[0].bytes = original.clone();
+    binder.files.push(file(2, &name.to_ascii_uppercase(), original));
+    conflict(&binder);
+    binder.files.pop();
+    fs::write(&target, binder.to_bytes().unwrap()).unwrap();
+    world.save();
+    let written = Bnd4::from_bytes(&world.bytes(path)).unwrap();
+    assert_eq!(Aip::from_bytes(&written.files[0].bytes).unwrap().points[0].rotation_y, 1.0);
+    assert_eq!(written.files[1].bytes, [2, 3]);
+}
+
+#[test]
 fn loose_multiplayer_walls_and_fog_volumes_use_edited_children_and_header() {
     let wall = Mpw { panels: vec![Panel::default()], ..Default::default() };
     let fog = Fvb {

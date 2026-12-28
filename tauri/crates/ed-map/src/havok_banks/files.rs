@@ -7,6 +7,7 @@ use sb_project::vfs::VfsPath;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
+use crate::companion::SavedBytes;
 use crate::session::FileKind;
 
 /// The kinds of collision of a map (`HavokCollisionType`).
@@ -73,6 +74,8 @@ pub struct HavokFile {
     pub(super) id: Option<i32>,
     pub(super) content: Content,
     pub(super) saved: Content,
+    /// Shared with pending saves so an early loose write remains known if a later one fails.
+    pub(super) disk: SavedBytes,
     /// Whether reading it failed, which is in the log then.
     pub(super) is_broken: bool,
     pub(super) is_in_game: bool,
@@ -81,7 +84,15 @@ pub struct HavokFile {
 impl HavokFile {
     pub(super) fn listed(name: &str, id: Option<i32>, is_in_game: bool) -> Self {
         let name = name.to_owned();
-        Self { name, id, content: Content::Stored, saved: Content::Stored, is_broken: false, is_in_game }
+        Self {
+            name,
+            id,
+            content: Content::Stored,
+            saved: Content::Stored,
+            disk: Default::default(),
+            is_broken: false,
+            is_in_game,
+        }
     }
 
     pub(super) fn new(name: &str) -> Self {
