@@ -294,11 +294,14 @@ Search results keep the map entry's type, ID when available, and the number of m
 Before applying a change or deletion the query engine checks that the requested entry still matches, including
 duplicate entries excluded by the filter. Open map edits carry that identity through to the editor.
 
-## Navigation fixtures and C# reference cases
+## Editor scenes and map tools
 
-The navigation generator writes different filenames for the DS2 script and mesh cases,
-including on a volume that ignores case. The tests use the corresponding world. Compare
-geometry, links and strip endpoints when regenerating the cases.
+Maps and models now use the same camera, lighting, previews and drawing code. The navigation editor
+works on companion files and geometry. The Map Editor can move and transform selections, edit world map data,
+transfer parts and textures, work with patrols and lists, build maps and export selected geometry.
+The Model Editor can edit collision and inspect materials. Camera clips use the shared preview library.
+
+The [editor checks](PROGRESS/editor-checks.md) cover the corresponding workflows.
 
 ## Local checks
 

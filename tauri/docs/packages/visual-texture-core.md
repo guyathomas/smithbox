@@ -58,6 +58,9 @@ then the first packed one.
 
 An edited binder is read again from the disk. Only edited TPFs are written anew, all else keeps its bytes. What another program changed or added
 meanwhile stays. A `.tpfbhd` and its `.tpfbdt` are written as a pair. Every save writes all edited containers and nothing else.
+If an entry to be retained disappeared or was renamed while the binder was open, saving reports a conflict and
+preserves the external change. Importing into a mixed binder takes its folder and extension from a TPF. Metadata
+entries remain untouched. Split binder reads hold both paths together until the two buffers have been copied.
 
 ## Different on purpose
 

@@ -171,6 +171,8 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G98 | In Game mode, maps in the Map Editor are lit as in the C# program: sun, exposure and fog by time of day and weather; light volumes (Elden Ring, Nightreign, Armored Core VI); probes and lightmaps (Bloodborne); parts with their own light (Demon's Souls) | the lighting of maps |
 | G99 | The tool "Viewport Rendering" of the Map Editor and the Model Editor: another GPARAM, weather or time of day changes the picture at once; its tables have the same values as in the C# program; in Game mode the Model Editor's models stand in the light of the map that is chosen there (Elden Ring: Stormveil Castle) | the tool for the look of the 3D view |
 
+[Additional editor checks](editor-checks.md) cover G100 onward, including the Map and Model Editors, playback and external clients.
+
 ## With the real Oodle library
 
 | # | What to try | Rests on it |
