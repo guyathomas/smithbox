@@ -199,6 +199,11 @@ saved contents, comment markers and the list of unsaved files. All 41 bank tests
 Use G185 to check which files the recovery folder contains. The map generator and Param tests
 covered mixed sets of edited and untouched files, including retries after a failed save.
 
+## Havok changes to unopened files
+
+Check G186 and try undoing an insertion after another editor changes it. The 40 bank tests include
+a C# comparison, conflicting renames and retries with unchanged data.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
