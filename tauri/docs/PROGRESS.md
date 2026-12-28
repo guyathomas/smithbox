@@ -323,6 +323,9 @@ Text saves preserve unrelated FMGs. Repeated IDs follow full paths. Identical pa
 the last saved bytes to match. Approve a retry and save again for those binders.
 Demon's Souls saves check for independent changes to the plain binder. The Text suite passed 45 tests.
 
+Param saves preserve changed siblings in packed and loose files. Tests cover normalization,
+repairs to row sizes and loose extraction in Dark Souls II. The five Dark Souls II save checks passed.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

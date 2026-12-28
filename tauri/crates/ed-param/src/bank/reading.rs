@@ -130,7 +130,10 @@ impl Reader<'_> {
             let (path, kind) = (file.path.clone(), file.kind);
             let binder = self.fs.read(&path).and_then(|data| AnyBinder::read(&data, kind, self.game, &self.options));
             match binder {
-                Ok((binder, _)) => self.take_params(&binder, file.role),
+                Ok((binder, _)) => {
+                    self.bank.members.read(&path, binder.files(), self.options.ignore_asserts);
+                    self.take_params(&binder, file.role);
+                }
                 Err(error) => self.failed(file.role, path.as_str(), error),
             }
         }
@@ -244,9 +247,11 @@ impl Reader<'_> {
         }
     }
 
-    /// A file that is a single param.
-    fn read_param(&mut self, path: &VfsPath) -> Result<(Param, DcxType)> {
-        Ok(sb_containers::read_file_with(&self.fs.read(path)?, &self.options)?)
+    /// A file that is a single param, including the exact bytes that were parsed.
+    fn read_param(&self, path: &VfsPath) -> Result<(Param, DcxType, Arc<[u8]>)> {
+        let data = self.fs.read(path)?;
+        let (param, compression) = sb_containers::read_file_with(&data, &self.options)?;
+        Ok((param, compression, data))
     }
 
     fn read_ds2(&mut self) -> Result<()> {
@@ -266,7 +271,7 @@ impl Reader<'_> {
         for path in self.list("Param", &[".param"], Role::Loose)? {
             (self.reading.check)()?;
             let name = stem(path.file_name()).to_owned();
-            let (param, compression) = match self.read_param(&path) {
+            let (param, compression, data) = match self.read_param(&path) {
                 Ok(read) => read,
                 Err(error) => {
                     let bank = self.bank.name.clone();
@@ -289,6 +294,9 @@ impl Reader<'_> {
             }
             let file = self.bank.files.len();
             self.take_param(&name, param, u64::MAX, file, compression, loose_wins);
+            if self.bank.get(&name).is_some_and(|doc| doc.origin.file == file) {
+                self.bank.members.loose(&path, &name, &data);
+            }
             let file = ParamFile { path, kind: Kind::Loose, role: Role::Loose, write_to: None, missing: None };
             self.bank.files.push(file);
         }
@@ -313,6 +321,8 @@ impl Reader<'_> {
         let read = self.fs.read(&packed);
         match read.and_then(|data| AnyBinder::read(&data, Kind::Regulation, self.game, &self.options)) {
             Ok((binder, _)) => {
+                // Even in loose mode a stay-param edit can write Data0.bdt.
+                self.bank.members.read(&packed, binder.files(), self.options.ignore_asserts);
                 self.take_stay_params(&binder);
                 let is_loose = self.reading.settings.param_editor.ParamEditor_Loose_Param_Mode_DS3;
                 if is_loose && self.fs.exists(&loose) {
@@ -371,7 +381,7 @@ impl Reader<'_> {
             }
             (self.reading.check)()?;
             match self.read_param(&path) {
-                Ok((param, compression)) => {
+                Ok((param, compression, _)) => {
                     let (version, file) = (self.bank.version, self.bank.files.len());
                     self.take_param(&name, param, version, file, compression, false);
                     let (kind, role) = (Kind::Loose, Role::FarModel);

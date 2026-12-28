@@ -81,6 +81,8 @@ pub struct Bank {
     stay_params: Vec<StayParam>,
     version: u64,
     files: Vec<ParamFile>,
+    /// Records the last read or written revision of each param independently of any edits in memory.
+    members: saving::BinderRevisions,
     /// A row without a name has none, and isn't one that was saved without it.
     has_restored_names: bool,
     /// Dark Souls II: the enemies as the map generators mean them, also when `docs` has others.

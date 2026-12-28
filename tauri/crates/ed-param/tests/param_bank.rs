@@ -492,15 +492,316 @@ fn recovery_leaves_unchanged_param_binders_out_even_for_forced_saves() {
     world.load().unwrap();
     world.change("SeActivationRangeParam");
     let path = "project/regulation.bin";
-    let before = bytes_of(&world, path);
+    // The project has since been restored from a different regulation.
+    let before = bytes_of(&world, "game/regulation.bin");
+    fs::write(world.folder.join(path), &before).unwrap();
     let recovered = world.folder.join("recovery");
     world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().redirect_writes(&recovered).unwrap());
     let report = world.save();
     assert!(report.failed.is_empty(), "{report:?}");
-    assert!(recovered.join("regulation.bin").is_file());
+    let written = params_in(&fs::read(recovered.join("regulation.bin")).unwrap(), Game::Er);
+    let current = params_in(&before, Game::Er);
+    assert_eq!(written["ReverbAuxSendBusParam.param"], current["ReverbAuxSendBusParam.param"]);
+    assert_ne!(written["SeActivationRangeParam.param"], current["SeActivationRangeParam.param"]);
     assert!(!recovered.join("param/systemparam/systemparam.parambnd.dcx").exists());
     assert_eq!(bytes_of(&world, path), before);
     assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn an_ordinary_param_save_can_be_approved_but_a_write_during_the_check_wins() {
+    const FILE: &str = "project/regulation.bin";
+    let world = world_of("er_project", |_| ());
+    world.load().unwrap();
+    world.change("SeActivationRangeParam");
+    let path = world.folder.join(FILE);
+    let external = bytes_of(&world, "game/regulation.bin");
+    world.read(|project, _| {
+        project.parts.get::<ProjectFiles>().unwrap().before_checked_write(move |_, check| {
+            assert!(matches!(check, sb_project::vfs::WriteCheck::Save(_)));
+            fs::write(&path, &external)?;
+            Ok(())
+        });
+    });
+    assert_eq!(world.save().failed.len(), 1);
+    assert_eq!(bytes_of(&world, FILE), bytes_of(&world, "game/regulation.bin"));
+    assert_eq!(world.unsaved(), ["SeActivationRangeParam"]);
+    hook(&world, |_| Ok(()));
+    assert!(world.save().failed.is_empty());
+    assert!(world.unsaved().is_empty());
+    assert_eq!(
+        params_in(&bytes_of(&world, FILE), Game::Er)["ChrModelParam.param"],
+        params_in(&bytes_of(&world, "game/regulation.bin"), Game::Er)["ChrModelParam.param"]
+    );
+}
+
+#[test]
+fn later_param_destinations_are_guarded_before_the_first_binder_write() {
+    for (fixture, param, first, later) in [
+        ("ds3_loose", "GameProgressParam", "Data0.bdt", "param/gameparam/gameparam_dlc2.parambnd.dcx"),
+        ("ds2s_first_loose", "EnemyParam", "enc_regulation.bnd.dcx.bak", "enc_regulation.bnd.dcx"),
+        ("ds2s_first_loose", "EnemyParam", "EnemyParam.param", "Param/MapStateActParam.param"),
+        ("des", "GameAreaParam", "gameparamna.parambnd.dcx", "param/gameparam/gameparam.parambnd"),
+    ] {
+        // Force both DS3 binders to be published, as for simultaneous regular and stay edits.
+        let world = world_of(fixture, |settings| settings.ParamEditor_Allow_Unmodified_Save = fixture == "ds3_loose");
+        world.load().unwrap();
+        world.change(param);
+        let target = world.folder.join("project").join(later);
+        let other = target.clone();
+        hook(&world, move |written| {
+            if written.ends_with(first) {
+                fs::create_dir_all(other.parent().unwrap())?;
+                fs::write(&other, b"another writer")?;
+            }
+            Ok(())
+        });
+        let report = world.save();
+        assert_eq!(report.failed.len(), 1, "{fixture}: {report:?}");
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict, "{fixture}: {report:?}");
+        assert_eq!(fs::read(target).unwrap(), b"another writer", "{fixture}");
+        assert_eq!(world.unsaved(), [param], "{fixture}");
+    }
+}
+
+#[test]
+fn an_approved_param_save_replays_the_held_contents_and_keeps_new_edits_dirty() {
+    const FILE: &str = "project/regulation.bin";
+    let world = world_of("er_project", |_| ());
+    world.load().unwrap();
+    let before = bytes_of(&world, FILE);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let (send, receive) = std::sync::mpsc::channel();
+    files.before_checked_write(move |given, check| {
+        let sb_project::vfs::WriteCheck::Save(review) = check else { panic!("expected an independent save") };
+        let (path, data) = given[0];
+        send.send((review.clone(), path.clone(), data.to_vec())).unwrap();
+        Err(AppError::new(ErrorCode::Held, "waiting for approval"))
+    });
+    world.change("SeActivationRangeParam");
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Held);
+    assert_eq!(bytes_of(&world, FILE), before);
+    let (review, path, data) = receive.try_recv().unwrap();
+    world.change("SeActivationRangeParam");
+    hook(&world, |_| Ok(()));
+    files.write_reviewed(review, &[(&path, &data)], &Default::default()).unwrap();
+    assert_eq!(bytes_of(&world, FILE), data);
+    assert_eq!(bytes_of(&world, "project/regulation.bin.prev"), before);
+    assert_eq!(world.unsaved(), ["SeActivationRangeParam"]);
+    assert!(world.save().failed.is_empty());
+    assert_ne!(bytes_of(&world, FILE), data);
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn a_clean_sibling_keeps_the_external_revision_across_saves_and_undo() {
+    const FILE: &str = "project/regulation.bin";
+    const SIBLING: &str = "ReverbAuxSendBusParam.param";
+    let world = world_of("er_project", |_| ());
+    world.load().unwrap();
+    let initial = bytes_of(&world, FILE);
+    let external = bytes_of(&world, "game/regulation.bin");
+    let current = || params_in(&bytes_of(&world, FILE), Game::Er);
+    let sibling = &params_in(&external, Game::Er)[SIBLING];
+    assert_ne!(&current()[SIBLING], sibling);
+    world.change("SeActivationRangeParam");
+    world.change("ReverbAuxSendBusParam");
+    world.edit(|project| project.undo(HISTORY).map(drop));
+    assert_eq!(world.unsaved(), ["SeActivationRangeParam"]);
+    fs::write(world.folder.join(FILE), &external).unwrap();
+    assert!(world.save().failed.is_empty());
+    assert!(world.unsaved().is_empty());
+    assert_eq!(&current()[SIBLING], sibling);
+    assert_eq!(bytes_of(&world, "project/regulation.bin.prev"), external);
+
+    // Repacking a clean binder must not adopt another writer's sibling as ours.
+    world.set_settings(|settings| settings.ParamEditor_Allow_Unmodified_Save = true);
+    let report = world.save();
+    assert!(report.failed.is_empty() && !report.saved.is_empty(), "{report:?}");
+    assert_eq!(&current()[SIBLING], sibling);
+
+    // An explicit edit still wins. Then another writer restores the exact bytes from load.
+    world.change("ReverbAuxSendBusParam");
+    assert!(world.save().failed.is_empty());
+    let saved = world.read(|_, banks| banks.primary.get("ReverbAuxSendBusParam").unwrap().param().to_bytes().unwrap());
+    assert_eq!(current()[SIBLING], saved);
+    assert_ne!(params_in(&initial, Game::Er)[SIBLING], saved);
+    fs::write(world.folder.join(FILE), &initial).unwrap();
+    world.change("SeActivationRangeParam");
+    assert!(world.save().failed.is_empty());
+    assert_eq!(current()[SIBLING], params_in(&initial, Game::Er)[SIBLING]);
+}
+
+#[test]
+fn a_ds3_param_edit_keeps_an_externally_changed_stay_param() {
+    let world = world_of("ds3", |_| ());
+    world.load().unwrap();
+    world.change("GameProgressParam");
+    let (mut binder, compression) =
+        sb_containers::decrypt_regulation(&bytes_of(&world, "game/Data0.bdt"), Game::Ds3, &Default::default()).unwrap();
+    let entry = binder.files.iter_mut().find(|entry| entry.name.as_deref().unwrap().ends_with(".stayparam")).unwrap();
+    entry.bytes[0] ^= 1;
+    let changed = entry.bytes.clone();
+    fs::write(
+        world.folder.join("project/Data0.bdt"),
+        sb_containers::encrypt_regulation(&binder, compression, Game::Ds3, None).unwrap(),
+    )
+    .unwrap();
+    assert!(world.save().failed.is_empty());
+    assert_eq!(params_in(&bytes_of(&world, "project/Data0.bdt"), Game::Ds3)["EnemyCommonParam.stayparam"], changed);
+}
+
+#[test]
+fn converting_ds2_to_loose_keeps_a_newer_sibling_in_the_regulation() {
+    const FILE: &str = "project/enc_regulation.bnd.dcx";
+    const LOOSE: &str = "project/Param/MapStateActParam.param";
+    let world = world_of("ds2s_first_loose", |_| ());
+    world.load().unwrap();
+    world.change("EnemyParam");
+    let (mut binder, _) = sb_containers::decrypt_regulation(
+        &bytes_of(&world, "game/enc_regulation.bnd.dcx"),
+        Game::Ds2s,
+        &Default::default(),
+    )
+    .unwrap();
+    let changed = from_base64(&fixture("ds2s_repack").files[LOOSE]);
+    let entry = binder
+        .files
+        .iter_mut()
+        .find(|entry| entry.name.as_deref().unwrap().ends_with("MapStateActParam.param"))
+        .unwrap();
+    assert_ne!(entry.bytes, changed);
+    entry.bytes.clone_from(&changed);
+    fs::write(world.folder.join(FILE), binder.to_bytes().unwrap()).unwrap();
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    assert!(!world.folder.join(LOOSE).exists());
+    assert!(world.folder.join("project/Param/EnemyParam.param").exists());
+    let (saved, _) = sb_containers::read_file::<Bnd4>(&bytes_of(&world, FILE)).unwrap();
+    assert!(saved.files.iter().any(|entry| entry.bytes == changed));
+}
+
+#[test]
+fn forcing_a_first_ds2_extraction_keeps_a_loose_sibling_added_after_load() {
+    const LOOSE: &str = "project/Param/MapStateActParam.param";
+    let world = world_of("ds2s_first_loose", |settings| settings.ParamEditor_Allow_Unmodified_Save = true);
+    world.load().unwrap();
+    let other = from_base64(&fixture("ds2s_repack").files[LOOSE]);
+    fs::create_dir_all(world.folder.join("project/Param")).unwrap();
+    fs::write(world.folder.join(LOOSE), &other).unwrap();
+    world.change("EnemyParam");
+    for _ in 0..2 {
+        let report = world.save();
+        assert!(report.failed.is_empty(), "{report:?}");
+        assert!(world.unsaved().is_empty());
+        assert!(world.folder.join("project/Param/EnemyParam.param").exists());
+        assert_eq!(bytes_of(&world, LOOSE), other);
+        let data = bytes_of(&world, "project/enc_regulation.bnd.dcx");
+        let (saved, _) = sb_containers::read_file::<Bnd4>(&data).unwrap();
+        assert!(saved.files.iter().any(|entry| entry.name.as_deref().unwrap().ends_with("MapStateActParam.param")));
+    }
+
+    // Editing the param itself still replaces the loose copy and backs it up.
+    world.change("MapStateActParam");
+    assert!(world.save().failed.is_empty());
+    assert_ne!(bytes_of(&world, LOOSE), other);
+    assert_eq!(bytes_of(&world, &format!("{LOOSE}.prev")), other);
+}
+
+#[test]
+fn forcing_a_ds2_save_only_normalizes_the_last_extraction() {
+    const LOOSE: &str = "project/Param/MapStateActParam.param";
+    for fixture in ["ds2_encrypted", "ds2s_first_loose"] {
+        let world = world_of(fixture, |settings| {
+            settings.ParamEditor_Loose_Param_Mode_DS2 = true;
+            settings.ParamEditor_Row_Name_Strip_DS2 = true;
+        });
+        world.load().unwrap();
+        world.change("EnemyParam");
+        assert!(world.save().failed.is_empty());
+        let stripped = bytes_of(&world, LOOSE);
+        world.set_settings(|settings| {
+            settings.ParamEditor_Allow_Unmodified_Save = true;
+            settings.ParamEditor_Row_Name_Strip_DS2 = false;
+        });
+        assert!(world.save().failed.is_empty());
+        assert_ne!(bytes_of(&world, LOOSE), stripped, "{fixture}");
+
+        // Another writer restores the previous revision after the member left the regulation.
+        fs::write(world.folder.join(LOOSE), &stripped).unwrap();
+        assert!(world.save().failed.is_empty());
+        assert_eq!(bytes_of(&world, LOOSE), stripped, "{fixture}");
+    }
+}
+
+#[test]
+fn forcing_a_reopened_ds2_save_respects_changed_loose_siblings() {
+    const LOOSE: &str = "project/Param/MapStateActParam.param";
+    for fixture in ["ds2_encrypted", "ds2s_first_loose"] {
+        let world = world_of(fixture, |settings| {
+            settings.ParamEditor_Loose_Param_Mode_DS2 = true;
+            settings.ParamEditor_Row_Name_Strip_DS2 = false;
+        });
+        world.load().unwrap();
+        world.change("EnemyParam");
+        assert!(world.save().failed.is_empty());
+        let original = bytes_of(&world, LOOSE);
+        world.load().unwrap();
+
+        // The loaded revision, then our last successful write, can still be normalized.
+        world.set_settings(|settings| {
+            settings.ParamEditor_Allow_Unmodified_Save = true;
+            settings.ParamEditor_Row_Name_Strip_DS2 = true;
+        });
+        assert!(world.save().failed.is_empty());
+        let stripped = bytes_of(&world, LOOSE);
+        assert_ne!(stripped, original, "{fixture}");
+        world.set_settings(|settings| settings.ParamEditor_Row_Name_Strip_DS2 = false);
+        assert!(world.save().failed.is_empty());
+        assert_eq!(bytes_of(&world, LOOSE), original, "{fixture}");
+
+        // A later external change survives both a sibling edit and a second forced save.
+        fs::write(world.folder.join(LOOSE), &stripped).unwrap();
+        world.change("EnemyParam");
+        for _ in 0..2 {
+            let report = world.save();
+            assert!(report.failed.is_empty(), "{fixture}: {report:?}");
+            assert!(world.unsaved().is_empty());
+            assert_eq!(bytes_of(&world, LOOSE), stripped, "{fixture}");
+        }
+        // An explicit edit still takes precedence and backs up the previous loose file.
+        world.set_settings(|settings| settings.ParamEditor_Allow_Unmodified_Save = false);
+        world.change("MapStateActParam");
+        assert!(world.save().failed.is_empty());
+        assert_ne!(bytes_of(&world, LOOSE), stripped);
+        assert_eq!(bytes_of(&world, &format!("{LOOSE}.prev")), stripped);
+    }
+}
+
+#[test]
+fn a_reopened_ds2_loose_destination_is_reviewed_before_sibling_writes() {
+    const LOOSE: &str = "project/Param/MapStateActParam.param";
+    let world = world_of("ds2s_first_loose", |settings| settings.ParamEditor_Allow_Unmodified_Save = true);
+    world.load().unwrap();
+    world.change("EnemyParam");
+    assert!(world.save().failed.is_empty());
+    world.load().unwrap();
+    world.change("EnemyParam");
+    let target = world.folder.join(LOOSE);
+    hook(&world, move |path| {
+        if path.ends_with("EnemyParam.param") {
+            fs::write(&target, b"another writer")?;
+        }
+        Ok(())
+    });
+    let report = world.save();
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict, "{report:?}");
+    assert_eq!(bytes_of(&world, LOOSE), b"another writer");
+    assert_eq!(world.unsaved(), ["EnemyParam"]);
+    hook(&world, |_| Ok(()));
+    assert!(world.save().failed.is_empty());
+    assert!(world.unsaved().is_empty());
+    assert_eq!(bytes_of(&world, LOOSE), b"another writer");
 }
 
 #[test]
@@ -969,11 +1270,21 @@ fn what_only_the_loose_file_of_ds3_has_stays() {
     }
     fs::write(world.folder.join(FILE), sb_containers::write_file(&binder, compression).unwrap()).unwrap();
     world.load().unwrap();
+    // An external writer replaces the first copy, keeping a second different copy.
+    let original = binder.files[0].clone();
+    let changed = params_in(&bytes_of(&world, "game/Data0.bdt"), Game::Ds3)["BulletCreateLimitParam.param"].clone();
+    assert_ne!(original.bytes, changed);
+    binder.files[0].bytes.clone_from(&changed);
+    binder.files.push(original.clone());
+    fs::write(world.folder.join(FILE), sb_containers::write_file(&binder, compression).unwrap()).unwrap();
     world.change("GameProgressParam");
     assert!(world.save().failed.is_empty());
     let (binder, _) = sb_containers::read_file::<Bnd4>(&bytes_of(&world, FILE)).unwrap();
     let kept = binder.files.iter().filter(|file| file.bytes == b"mine");
     assert_eq!(kept.count(), 2);
+    let copies: Vec<_> =
+        binder.files.into_iter().filter(|entry| entry.name == original.name).map(|entry| entry.bytes).collect();
+    assert_eq!(copies, [changed, original.bytes]);
 }
 
 /// Takes the last rows out until there are `count`, or puts new ones behind them.
