@@ -4,6 +4,10 @@ The project owns the selected bullet or spell, the editable Param rows and the s
 
 Follow a bullet from the list to its spell and attack rows to edit the source data. The editor uses the same Param documents and undo history as the Param Editor. When a selected row disappears, the list picks a remaining row from the current filter.
 
+The Param Editor offers **Jump → Open in Projectile Editor** on bullet and spell rows when the editor
+is enabled. It recognizes the param type, including games with different table names. It checks the row
+again before sending the command.
+
 ## Checks
 
 - `cargo test --locked -p ed-projectile --test projectile_sim` compares generated flights, ranges and spell children. The `viewport::` cases also cover filtering after deletion, Param edits and a scrubbed scene. Set `SMITHBOX_REQUIRE_GPU=1` for the image check.

@@ -460,6 +460,27 @@ fn names(params: &Json) -> Vec<&str> {
 }
 
 #[test]
+fn param_row_jumps_offer_bullets_and_spells_only_while_the_editor_is_enabled() {
+    let world = World::loaded();
+    let links = |name, id| world.call("param/rows/jumps", json!(world.row(name, id).unwrap())).unwrap();
+    for (name, id) in [("Bullet", 100), ("Magic", 10)] {
+        assert_eq!(
+            links(name, id),
+            json!([{
+                "label": "PARAM_RowWindow_Context_Action_Open_In_Projectile_Editor",
+                "command": format!("projectile/select/{name}/{id}")
+            }])
+        );
+    }
+    assert_eq!(links("AtkParam_Npc", 1001), json!([]));
+    world.edit(|project| {
+        project.parts.get_mut::<ProjectModel>()?.descriptor.enable_projectile_editor = false;
+        Ok(())
+    });
+    assert_eq!(links("Bullet", 100), json!([]));
+}
+
+#[test]
 fn params_of_dark_souls_2_are_found_by_their_own_names() {
     let csharp = csharp();
     let world = World::of(ProjectType::DS2S, "enc_regulation.bnd.dcx", &csharp.regulation2).load();

@@ -34,6 +34,18 @@ test('a face is found, edited, given to a character and saved', async ({ page })
   await expect(references.getByText('Worn by 4')).toBeVisible()
   await project.picture(page, 'facegen-1-shown')
 
+  // A character's param row links back to its face, whose ID differs from the character ID.
+  await references
+    .getByRole('button', { name: /^CharaInitParam:/ })
+    .first()
+    .click()
+  const characters = page.locator('[data-panel="param/rows@0"]').getByRole('listbox', { name: 'Rows' })
+  await characters.getByRole('option', { selected: true }).click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'Jump', exact: true }).click()
+  await page.getByRole('menuitem', { name: 'Open in FaceGen Editor', exact: true }).click()
+  await expect(row('Face 1')).toHaveAttribute('aria-selected', 'true')
+  await expect(references.getByText('Worn by 4')).toBeVisible()
+
   // A slider, by its value in the game and by its grip. Undo is that of the Param Editor
   const age = fields.locator('[data-path="faceGeoData00"]')
   const text = age.getByRole('textbox')

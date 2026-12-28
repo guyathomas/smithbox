@@ -174,6 +174,12 @@ Map [companion files](packages/map-companion-banks.md) and [Havok files](package
 check the contents of edited members and keep unrelated changes when updating a binder. Undo checks
 the identity of a newly created file before backing it up. G155 covers loose files and split binders.
 
+## Jump from a param row
+
+Projectiles, spells, faces and a character's referenced face can be opened from the Param Editor's Jump
+menu. Each enabled editor supplies its destinations. The menu checks the row again before navigating.
+All 33 Param list tests passed in Chromium. See G156 for the checks with real files.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

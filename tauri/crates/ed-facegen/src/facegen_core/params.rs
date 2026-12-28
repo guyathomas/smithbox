@@ -13,7 +13,7 @@ use super::layout::{field_groups, FieldGroup};
 
 /// The one that characters point at comes first: `FaceParam` stores sliders and `FaceGenParam`, of the older games, coefficients.
 /// Some games still have the older one too.
-const FACE_PARAMS: [&str; 2] = ["FaceParam", "FaceGenParam"];
+pub(super) const FACE_PARAMS: [&str; 2] = ["FaceParam", "FaceGenParam"];
 
 /// The field that points a character at its face.
 pub const FACE_FIELD: &str = "npcPlayerFaceGenId";
