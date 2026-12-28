@@ -114,6 +114,8 @@ struct Job {
     open: BTreeMap<u32, OpenFile>,
     /// Files were added, removed, renamed or compressed in another way.
     is_list_changed: bool,
+    /// Only a job prepared for recovery may substitute changed graph bytes.
+    recovering: bool,
     files: Vec<ChangedFile>,
     writes: Arc<AtomicU64>,
     names: Arc<SavedNames>,
@@ -162,6 +164,10 @@ impl Job {
     ) -> Result<Option<Self>> {
         let documents = project.documents();
         let is_list_changed = documents.is_unsaved(binder.id);
+        // A recovery copy is for unsaved edits only. A clean selected graph may
+        // have newer bytes on disk even when the user normally forces a save.
+        let recovering = source.files().writes_redirected();
+        let always = always.filter(|_| !recovering);
         let is_due = |(entry, doc): &(&BinderEntry, DocId)| documents.is_unsaved(*doc) || always == Some(entry.uid);
         let files = binder.open_files().filter(is_due).map(|(entry, doc)| {
             let document = project.parts.get::<HavokDocs>()?.get(doc)?.shared();
@@ -187,6 +193,7 @@ impl Job {
             list_seen: if is_list_changed { binder.list_seen.clone() } else { HashMap::new() },
             open,
             is_list_changed,
+            recovering,
             files,
             writes: binder.writes.clone(),
             names: names.clone(),
@@ -288,7 +295,9 @@ impl Job {
     /// all the old positions. A missing group retains the normal missing-file handling.
     fn validate(&self, container: &Container) -> Result<()> {
         let known = places(container);
-        let game_only = paths(&self.path).iter().all(|path| !self.source.files().project().exists(path));
+        let redirected = self.source.files().writes_redirected();
+        let recovering = self.recovering && redirected;
+        let game_only = !redirected && paths(&self.path).iter().all(|path| !self.source.files().project().exists(path));
         if self.is_list_changed {
             // A deletion or rename can target a file that was never opened.
             // Inserting a duplicate ahead of it would redirect that action.
@@ -310,7 +319,7 @@ impl Job {
                 // A deletion or rename alone must never consume a replacement.
                 let writing = self.files.iter().any(|file| file.uid == *uid);
                 let matched = found.get(*nth).is_some_and(|&index| {
-                    seen.matches(&container.files()[index].bytes, found.len(), game_only && writing)
+                    seen.matches(&container.files()[index], found.len(), game_only && writing, recovering && writing)
                 });
                 if !matched {
                     return Err(self.changed(name));
@@ -324,9 +333,13 @@ impl Job {
         }
         for (uid, open) in &self.open {
             let Some(Stored::Disk { name, nth }) = self.stored.get(uid) else { continue };
-            let Some(found) = known.get(&**name) else { continue };
+            let found = known.get(&**name).map(Vec::as_slice).unwrap_or_default();
+            if found.is_empty() && !recovering {
+                continue;
+            }
             let matches = found.get(*nth).is_some_and(|&index| {
-                open.seen.is_some_and(|seen| seen.matches(&container.files()[index].bytes, found.len(), game_only))
+                open.seen
+                    .is_some_and(|seen| seen.matches(&container.files()[index], found.len(), game_only, recovering))
             });
             if !matches {
                 return Err(self.changed(name));
@@ -374,7 +387,7 @@ impl Job {
             }
             let member = &container.files()[*index];
             let name = container.written_name(member.name.as_deref().unwrap_or_default());
-            revisions.push((entry.uid, doc, Revision::of(&member.bytes, copies[&name], true)));
+            revisions.push((entry.uid, doc, Revision::of(member, copies[&name], true)));
         }
         revisions
     }

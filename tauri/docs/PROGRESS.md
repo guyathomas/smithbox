@@ -134,6 +134,11 @@ All nine workflows passed together in Chromium with the headless host. The tests
 applying changes, cancelling and confirming Param export replacement, undoing a talk script merge,
 undoing and redoing a Behavior merge before saving, and publishing a full mod in a separate folder.
 
+## Recovering a Behavior graph
+
+When an edited graph and a newer sibling share a binder, the separate recovery copy keeps both.
+Check W52 with two graphs in the same file. Missing, renamed or ambiguous entries should stop recovery.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

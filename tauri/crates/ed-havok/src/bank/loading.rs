@@ -244,17 +244,19 @@ impl Contents {
             let data = self.compendium.as_ref().map(bytes).transpose()?;
             data.map(|data| compendium(data, source.profile, &source.options)).transpose()
         };
-        let data = bytes(&self.stored)?;
+        let (data, seen) = match &self.stored {
+            Stored::Disk { name, nth } => {
+                let matches = |file: &&BinderFile| file.name.as_deref().unwrap_or_default() == &**name;
+                let mut group = container.files().iter().filter(matches);
+                let member = group.nth(*nth).ok_or_else(|| missing(source, &self.name))?;
+                let copies = *nth + 1 + group.count();
+                let from_project = source.files().project().exists(&self.binder);
+                (member.bytes.as_slice(), Some(Revision::of(member, copies, from_project)))
+            }
+            Stored::Memory(data) => (&data[..], None),
+        };
         let document = read_document(data, source.profile, &source.options, compendium)
             .map_err(|error| source.explain(self.category.read_error(), stem(&self.name), error))?;
-        let seen = match &self.stored {
-            Stored::Disk { name, .. } => {
-                let matches = |file: &&BinderFile| file.name.as_deref().unwrap_or_default() == &**name;
-                let from_project = source.files().project().exists(&self.binder);
-                Some(Revision::of(data, container.files().iter().filter(matches).count(), from_project))
-            }
-            Stored::Memory(_) => None,
-        };
         Ok((document, seen))
     }
 }

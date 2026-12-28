@@ -297,7 +297,7 @@ impl Files {
         for (uid, name, nth) in members {
             let group = known.get(&**name).ok_or_else(|| missing(&self.source, name))?;
             let index = *group.get(nth).ok_or_else(|| missing(&self.source, name))?;
-            seen.push((uid, Revision::of(&container.files()[index].bytes, group.len(), from_project)));
+            seen.push((uid, Revision::of(&container.files()[index], group.len(), from_project)));
         }
         Ok(seen)
     }

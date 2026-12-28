@@ -365,6 +365,79 @@ fn a_new_occurrence_cannot_redirect_a_merge_even_when_the_first_graph_is_identic
     }
 }
 
+fn redirect(page: &Page) -> std::path::PathBuf {
+    let folder = page.0.folder.join("recovered");
+    page.0.host.read_project(page.0.id, |p| p.parts.get::<ProjectFiles>()?.redirect_writes(&folder)).unwrap();
+    folder.join(FILE)
+}
+
+#[test]
+fn recovery_can_keep_an_edit_to_a_changed_graph_only_in_the_separate_copy() {
+    let original = sample("er.hkx");
+    let page = project(&original, &graph(3));
+    take(&page, &analyse(&page).unwrap());
+    let changed = graph(2);
+    let live = page.0.folder.join("project").join(FILE);
+    // Refreshing the list with a replacement ID must not retarget the open document.
+    let replaced = binder(&[("notes", b"new"), (NAME, &changed)]);
+    refuses_changed_graph(&page, &replaced);
+    let copy = redirect(&page);
+    assert_save_conflict(&page, &replaced);
+    assert!(!copy.exists());
+    for bytes in [binder(&[(NAME, &changed), (NAME, &original)]), binder(&[("notes", b"new")])] {
+        std::fs::write(&live, &bytes).unwrap();
+        assert_save_conflict(&page, &bytes);
+        assert!(!copy.exists());
+    }
+
+    let outside = binder(&[(NAME, &changed), ("notes", b"new")]);
+    std::fs::write(&live, &outside).unwrap();
+    let report = save(&page);
+    assert_eq!((report.saved.len(), report.failed.len()), (1, 0), "{report:?}");
+    assert_eq!(std::fs::read(live).unwrap(), outside);
+    let recovered = Bnd4::from_bytes(&std::fs::read(copy).unwrap()).unwrap();
+    assert_eq!(recovered.files.len(), 2);
+    assert_eq!(saved_value(&recovered.files[0].bytes), 3);
+    assert_eq!(recovered.files[1].bytes, b"new");
+}
+
+#[test]
+fn recovery_skips_forced_saves_of_a_clean_selected_behavior() {
+    let page = project(&sample("er.hkx"), &graph(3));
+    page.0.host.shared.update::<sb_settings::Settings, _>(|settings| {
+        settings.behavior_editor.BehaviorEditor_Allow_Unmodified_Save = true;
+    });
+    let live = page.0.folder.join("project").join(FILE);
+    let outside = binder(&[(NAME, &graph(2))]);
+    std::fs::write(&live, &outside).unwrap();
+    let cx = TaskContext::detached(&page.0.host, Some(page.0.id));
+    let current = || HavokEditor::Behavior.save(&cx, SaveScope::Current { view: HISTORY.view }).unwrap();
+    assert_eq!(current().failed[0].error.code, ErrorCode::Conflict);
+    let copy = redirect(&page);
+    let report = current();
+    assert!(report.saved.is_empty() && report.failed.is_empty(), "{report:?}");
+    assert!(!copy.exists());
+    assert_eq!(std::fs::read(live).unwrap(), outside);
+}
+
+#[test]
+fn recovery_cannot_guess_which_duplicate_graph_changed() {
+    let original = sample("er.hkx");
+    let other = graph(2);
+    let files = Files::from([
+        (format!("game/{FILE}"), binder(&[(NAME, &original)])),
+        (format!("project/{FILE}"), binder(&[(NAME, &original), (NAME, &other)])),
+        ("other.hkx".to_owned(), graph(3)),
+    ]);
+    let page = Page::with(&files);
+    take(&page, &analyse(&page).unwrap());
+    let swapped = binder(&[(NAME, &other), (NAME, &original)]);
+    refuses_changed_graph(&page, &swapped);
+    let copy = redirect(&page);
+    assert_save_conflict(&page, &swapped);
+    assert!(!copy.exists());
+}
+
 #[test]
 fn publishing_a_graph_cannot_overwrite_an_unrelated_late_addition() {
     let original = sample("er.hkx");

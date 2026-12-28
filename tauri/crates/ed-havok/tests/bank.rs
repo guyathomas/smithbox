@@ -432,6 +432,43 @@ fn names_with_folders() {
 }
 
 #[test]
+fn recovery_can_keep_a_renamed_edit_but_cannot_delete_a_newer_unopened_member() {
+    for deleting in [false, true] {
+        let path = format!("project{CHARACTERS}");
+        let initial = binder(&[("a.hkx", vanilla()), ("notes", b"text".to_vec())]);
+        let world = World::new(&[(path.clone(), initial)].into());
+        let target = world.folder.join(path);
+        world.open(CHARACTERS);
+        let id = world.uid(CHARACTERS, "a.hkx");
+        let action = if deleting {
+            FileChange::Delete(vec![id])
+        } else {
+            world.rename_variant(id, "pending");
+            FileChange::Rename { file: id, name: "renamed".to_owned() }
+        };
+        world.change(CHARACTERS, action).unwrap();
+        let outside = binder(&[("a.hkx", b"newer".to_vec()), ("notes", b"text".to_vec())]);
+        fs::write(&target, &outside).unwrap();
+        assert_eq!(world.save(SaveScope::All).failed[0].error.code, ErrorCode::Conflict);
+        let folder = world.folder.join("recovered");
+        world.read_files().redirect_writes(&folder).unwrap();
+        let report = world.save(SaveScope::All);
+        assert_eq!(fs::read(&target).unwrap(), outside);
+        let copy = folder.join(CHARACTERS.trim_start_matches('/'));
+        if deleting {
+            assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+            assert!(!copy.exists());
+        } else {
+            assert_eq!((report.saved.len(), report.failed.len()), (1, 0), "{report:?}");
+            let recovered = Bnd4::from_bytes(&fs::read(copy).unwrap()).unwrap();
+            assert_eq!(recovered.files[0].name.as_deref(), Some("renamed.hkx"));
+            let saved = HavokDocument::read(&recovered.files[0].bytes, &profile::SDT, None).unwrap();
+            assert_eq!(name_in(&saved), "pending");
+        }
+    }
+}
+
+#[test]
 fn a_completed_compression_does_not_make_that_member_part_of_an_unrelated_rename() {
     let path = format!("project{CHARACTERS}");
     let data = binder(&[("a.hkx", vanilla()), ("b.hkx", vanilla())]);
@@ -1225,6 +1262,28 @@ fn a_changed_game_member_cannot_redirect_the_first_project_save() {
     assert_eq!((report.saved.len(), report.failed.len()), (0, 1), "{report:?}");
     assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
     assert!(!world.folder.join(format!("project{CHARACTERS}")).exists());
+}
+
+#[test]
+fn recovery_keeps_the_newer_clean_file_beside_the_dirty_one_even_with_forced_save() {
+    let initial = binder(&[("a.hkx", vanilla()), ("b.hkx", vanilla())]);
+    let world = World::new(&[(format!("project{CHARACTERS}"), initial)].into());
+    world.open(CHARACTERS);
+    world.rename_variant(world.uid(CHARACTERS, "b.hkx"), "pending");
+    open_file(&world.cx(), Some(LIST), world.uid(CHARACTERS, "a.hkx")).unwrap();
+    world.host.shared.update::<Settings, _>(|all| all.havok_editor.HavokEditor_Allow_Unmodified_Save = true);
+    let live = world.folder.join(format!("project{CHARACTERS}"));
+    let outside = binder(&[("a.hkx", b"newer".to_vec()), ("b.hkx", vanilla())]);
+    fs::write(&live, &outside).unwrap();
+    let copy = world.folder.join("recovered");
+    world.read_files().redirect_writes(&copy).unwrap();
+    let report = world.save(SaveScope::Current { view: LIST.view });
+    assert_eq!((report.saved.len(), report.failed.len()), (1, 0), "{report:?}");
+    assert_eq!(fs::read(live).unwrap(), outside);
+    let recovered = Bnd4::from_bytes(&fs::read(copy.join(CHARACTERS.trim_start_matches('/'))).unwrap()).unwrap();
+    assert_eq!(recovered.files[0].bytes, b"newer");
+    let saved = HavokDocument::read(&recovered.files[1].bytes, &profile::SDT, None).unwrap();
+    assert_eq!(name_in(&saved), "pending");
 }
 
 #[test]
