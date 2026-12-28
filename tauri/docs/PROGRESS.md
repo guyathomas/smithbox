@@ -385,6 +385,12 @@ The MCP host exposes [data](packages/core-mcp-tools-data.md), [script](packages/
 passed with software Vulkan, including camera restoration and the checks on writing. G126 and G134 cover use with
 a client and real project files.
 
+## Soapstone clients
+
+Enable [Soapstone](packages/core-soapstone.md) explicitly in Settings to let a local client navigate and edit
+supported project data. The older C# startup setting alone does not grant access. The linked C# wire fixtures
+and HTTP/2 checks cover the protocol. Check a client against a project copy as described in W58.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

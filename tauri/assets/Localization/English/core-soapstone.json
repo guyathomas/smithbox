@@ -1,0 +1,36 @@
+{
+  "Entries": [
+    {
+      "Key": "PREF_Category_Soapstone",
+      "Text": "Soapstone server"
+    },
+    {
+      "Key": "PREF_Soapstone_Access",
+      "Text": "Local access through Soapstone"
+    },
+    {
+      "Key": "PREF_Soapstone_Access_TT",
+      "Text": "Any program on this computer can read the open project, change the editor selection and make undoable parameter edits without a password. Enable this only when you trust the other programs on this computer."
+    },
+    {
+      "Key": "PREF_Soapstone_Enable",
+      "Text": "Allow local tools to read and edit through Soapstone"
+    },
+    {
+      "Key": "PREF_Soapstone_Running",
+      "Text": "Listening on 127.0.0.1 at port {0}"
+    },
+    {
+      "Key": "PREF_Soapstone_Starting",
+      "Text": "Starting the Soapstone server…"
+    },
+    {
+      "Key": "PREF_Soapstone_Stopped",
+      "Text": "Soapstone is off"
+    },
+    {
+      "Key": "PREF_Soapstone_Retry",
+      "Text": "Try starting Soapstone again"
+    }
+  ]
+}

@@ -49,6 +49,7 @@ fn main() {
             window::follow_title(app.handle(), &start_host);
             app_host::start(&start_host, version);
             mcp_host::start(&start_host, version);
+            sb_servers::soapstone::start(&start_host);
             window::open(app.handle(), &start_host)?;
             watchdog::start(app.handle(), &start_host)?;
             Ok(())

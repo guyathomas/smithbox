@@ -5,7 +5,8 @@
   import { changesSettings, liveSettings } from '$lib/settings'
   import Section from '../project_ui/Section.svelte'
   import { pages } from './definitions'
-  import type { Item, Page } from './definitions/define'
+  import { own, type Item, type Page, type Section as PreferenceSection } from './definitions/define'
+  import SoapstoneStatus from './SoapstoneStatus.svelte'
   import { keepScroll, type Places } from './scroll'
   import Setting from './Setting.svelte'
   import { isOfGame, isShown, matches } from './store.svelte'
@@ -24,8 +25,14 @@
   const shown = $derived(pages.filter(isShown))
   const tabs = $derived(shown.map(({ id, title }) => ({ id, label: t(title) })))
 
+  // Local service consent lives in Startup.json, outside the imported
+  // preference definitions. It participates in the same section search.
+  const local: PreferenceSection = {
+    title: 'PREF_Category_Soapstone',
+    items: [own('PREF_Soapstone_Access', SoapstoneStatus)],
+  }
   const found = (page: Page | undefined) =>
-    (page?.sections ?? [])
+    (page?.id === 'system' ? [...page.sections, local] : (page?.sections ?? []))
       .map(({ title, items }) => ({ title, items: items.filter((item) => isOfGame(item) && matches(item, search)) }))
       .filter(({ items }) => items.length > 0)
 

@@ -68,6 +68,7 @@ fn run() -> Result<(), String> {
     let host = Host::new(shared, registry);
     app_host::start(&host, env!("CARGO_PKG_VERSION"));
     mcp_host::start(&host, env!("CARGO_PKG_VERSION"));
+    sb_servers::soapstone::start(&host);
 
     let listener = TcpListener::bind(("127.0.0.1", port)).map_err(|error| format!("Port {port}: {error}"))?;
     println!("http://{}", listener.local_addr().map_err(|error| error.to_string())?);

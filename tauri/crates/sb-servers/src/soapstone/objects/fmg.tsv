@@ -1,0 +1,747 @@
+DemonsSouls
+AccessoryCaption	AccessoryCaption	Item	アクセサリうんちく	27
+AccessoryInfo	AccessoryInfo	Item	アクセサリ説明	23
+AccessoryName	AccessoryName	Item	アクセサリ名	13
+BloodMsg	BloodMsg	Menu	血文字	2
+Dialogues	Dialogues	Menu	ダイアログ	78
+EventText	EventText	Menu	イベントテキスト	30
+FeatureCaption	FeatureCaption	Item	特徴うんちく	17
+FeatureInfo	FeatureInfo	Item	特徴説明	16
+FeatureName	FeatureName	Item	特徴名	15
+GoodsCaption	GoodsCaption	Item	アイテムうんちく	24
+GoodsInfo	GoodsInfo	Item	アイテム説明	20
+GoodsName	GoodsName	Item	アイテム名	10
+InGameMenu	InGameMenu	Menu	インゲームメニュー	70
+KeyGuide	KeyGuide	Menu	キーガイド	79
+LineHelp	LineHelp	Menu	一行ヘルプ	80
+MagicCaption	MagicCaption	Item	魔法うんちく	29
+MagicInfo	MagicInfo	Item	魔法説明	28
+MagicName	MagicName	Item	魔法名	14
+MenuContext	MenuContext	Menu	項目ヘルプ	81
+MenuGeneralText	MenuGeneralText	Menu	メニュー共通テキスト	76
+MenuOther	MenuOther	Menu	メニューその他	77
+MovieSubtitle	MovieSubtitle	Menu	ムービー字幕	3
+NpcName	NpcName	Item	NPC名	18
+PlaceName	PlaceName	Item	地名	19
+ProtectorCaption	ProtectorCaption	Item	防具うんちく	26
+ProtectorInfo	ProtectorInfo	Item	防具説明	22
+ProtectorName	ProtectorName	Item	防具名	12
+TalkMsg	TalkMsg	Menu	会話	1
+TextDisplayTagList	TextDisplayTagList	Menu	テキスト表示用タグ一覧	90
+WeaponCaption	WeaponCaption	Item	武器うんちく	25
+WeaponInfo	WeaponInfo	Item	武器説明	21
+WeaponName	WeaponName	Item	武器名	11
+AsiaEnglish	asia_english
+French	french
+German	german
+Italian	italian
+Japanese	japanese
+Korean	korean
+English	na_english
+SpainSpanish	spanish
+TraditionalChinese	tchinese
+BritishEnglish	uk_english
+DarkSoulsPtde
+AccessoryCaption	AccessoryCaption	Item	アクセサリうんちく	27
+AccessoryCaption_Patch	AccessoryCaption	Menu	アクセサリうんちくパッチ	109
+AccessoryInfo	AccessoryInfo	Item	アクセサリ説明	23
+AccessoryInfo_Patch	AccessoryInfo	Menu	アクセサリ説明パッチ	112
+AccessoryName	AccessoryName	Item	アクセサリ名	13
+AccessoryName_Patch	AccessoryName	Menu	アクセサリ名パッチ	113
+BloodMsg	BloodMsg	Menu	血文字	2
+BloodMsg_Patch	BloodMsg	Menu	血文字パッチ	107
+Dialogues	Dialogues	Menu	ダイアログ	78
+Dialogues_Patch	Dialogues	Menu	ダイアログパッチ	102
+EventText	EventText	Menu	イベントテキスト	30
+EventText_Patch	EventText	Menu	イベントテキストパッチ	101
+FeatureCaption	FeatureCaption	Item	特徴うんちく	17
+FeatureInfo	FeatureInfo	Item	特徴説明	16
+FeatureName	FeatureName	Item	特徴名	15
+GoodsCaption	GoodsCaption	Item	アイテムうんちく	24
+GoodsCaption_Patch	GoodsCaption	Menu	アイテムうんちくパッチ	100
+GoodsInfo	GoodsInfo	Item	アイテム説明	20
+GoodsInfo_Patch	GoodsInfo	Menu	アイテム説明パッチ	110
+GoodsName	GoodsName	Item	アイテム名	10
+GoodsName_Patch	GoodsName	Menu	アイテム名パッチ	111
+InGameMenu	InGameMenu	Menu	インゲームメニュー	70
+KeyGuide	KeyGuide	Menu	キーガイド	79
+KeyGuide_Patch	KeyGuide	Menu	キーガイドパッチ	122
+LineHelp	LineHelp	Menu	一行ヘルプ	80
+LineHelp_Patch	LineHelp	Menu	一行ヘルプパッチ	121
+MagicCaption	MagicCaption	Item	魔法うんちく	29
+MagicCaption_Patch	MagicCaption	Menu	魔法うんちくパッチ	105
+MagicInfo	MagicInfo	Item	魔法説明	28
+MagicName	MagicName	Item	魔法名	14
+MagicName_Patch	MagicName	Menu	魔法名パッチ	118
+MenuContext	MenuContext	Menu	項目ヘルプ	81
+MenuGeneralText	MenuGeneralText	Menu	メニュー共通テキスト	76
+MenuGeneralText_Patch	MenuGeneralText	Menu	メニュー共通テキストパッチ	124
+MenuOther	MenuOther	Menu	メニューその他	77
+MenuOther_Patch	MenuOther	Menu	メニューその他パッチ	123
+MovieSubtitle	MovieSubtitle	Menu	ムービー字幕	3
+NpcName	NpcName	Item	NPC名	18
+NpcName_Patch	NpcName	Menu	NPC名パッチ	119
+PlaceName	PlaceName	Item	地名	19
+PlaceName_Patch	PlaceName	Menu	地名パッチ	120
+ProtectorCaption	ProtectorCaption	Item	防具うんちく	26
+ProtectorCaption_Patch	ProtectorCaption	Menu	防具うんちくパッチ	108
+ProtectorInfo	ProtectorInfo	Item	防具説明	22
+ProtectorInfo_Patch	ProtectorInfo	Menu	防具説明パッチ	116
+ProtectorName	ProtectorName	Item	防具名	12
+ProtectorName_Patch	ProtectorName	Menu	防具名パッチ	117
+SystemMessageWindows	SystemMessageWindows	Menu	システムメッセージ_win32	92
+SystemMessageWindows_Patch	SystemMessageWindows	Menu	システムメッセージ_win32パッチ	103
+SystemTagsWindows	SystemTagsWindows	Menu	機種別タグ_win32	91
+TalkMsg	TalkMsg	Menu	会話	1
+TalkMsg_Patch	TalkMsg	Menu	会話パッチ	104
+TextDisplayTagList	TextDisplayTagList	Menu	テキスト表示用タグ一覧	90
+WeaponCaption	WeaponCaption	Item	武器うんちく	25
+WeaponCaption_Patch	WeaponCaption	Menu	武器うんちくパッチ	106
+WeaponInfo	WeaponInfo	Item	武器説明	21
+WeaponInfo_Patch	WeaponInfo	Menu	武器説明パッチ	114
+WeaponName	WeaponName	Item	武器名	11
+WeaponName_Patch	WeaponName	Menu	武器名パッチ	115
+English	english
+French	french
+German	german
+Italian	italian
+Japanese	japanese
+Korean	korean
+Polish	polish
+Russian	russian
+SpainSpanish	spanish
+TraditionalChinese	tchinese
+DarkSoulsRemastered
+AccessoryCaption	AccessoryCaption	Item	Accessory_long_desc_	27
+AccessoryCaption_Patch	AccessoryCaption	Item	Accessory_long_desc_	109
+AccessoryInfo	AccessoryInfo	Item	Accessory_description_	23
+AccessoryInfo_Patch	AccessoryInfo	Item	Accessory_description_	112
+AccessoryName	AccessoryName	Item	Accessory_name_	13
+AccessoryName_Patch	AccessoryName	Item	Accessory_name_	113
+BloodMsg	BloodMsg	Menu	Blood_writing_	2
+BloodMsg_Patch	BloodMsg	Menu	Blood_writing_	107
+Dialogues	Dialogues	Menu	Dialogue_	78
+Dialogues_Patch	Dialogues	Menu	Dialogue_	102
+EventText	EventText	Menu	Event_text_	30
+EventText_Patch	EventText	Menu	Event_text_	101
+FeatureCaption	FeatureCaption	Item	Feature_long_desc_	17
+FeatureInfo	FeatureInfo	Item	Feature_description_	16
+FeatureName	FeatureName	Item	Feature_name_	15
+GoodsCaption	GoodsCaption	Item	Item_long_desc_	24
+GoodsCaption_Patch	GoodsCaption	Item	Item_long_desc_	100
+GoodsInfo	GoodsInfo	Item	Item_description_	20
+GoodsInfo_Patch	GoodsInfo	Item	Item_description_	110
+GoodsName	GoodsName	Item	Item_name_	10
+GoodsName_Patch	GoodsName	Item	Item_name_	111
+InGameMenu	InGameMenu	Menu	Ingame_menu_	70
+KeyGuide	KeyGuide	Menu	Key_guide_	79
+KeyGuide_Patch	KeyGuide	Menu	Key_guide_	122
+LineHelp	LineHelp	Menu	Single_line_help_	80
+LineHelp_Patch	LineHelp	Menu	Single_line_help_	121
+MagicCaption	MagicCaption	Item	Magic_long_desc_	29
+MagicCaption_Patch	MagicCaption	Item	Magic_long_desc_	105
+MagicInfo	MagicInfo	Item	Magic_description_	28
+MagicName	MagicName	Item	Magic_name_	14
+MagicName_Patch	MagicName	Item	Magic_name_	118
+MenuContext	MenuContext	Menu	Item_help_	81
+MenuGeneralText	MenuGeneralText	Menu	Menu_general_text_	76
+MenuGeneralText_Patch	MenuGeneralText	Menu	Menu_general_text_	124
+MenuOther	MenuOther	Menu	Menu_others_	77
+MenuOther_Patch	MenuOther	Menu	Menu_others_	123
+MovieSubtitle	MovieSubtitle	Menu	Movie_subtitles_	3
+NpcName	NpcName	Item	NPC_name_	18
+NpcName_Patch	NpcName	Item	NPC_name_	119
+PlaceName	PlaceName	Item	Place_name_	19
+PlaceName_Patch	PlaceName	Item	Place_name_	120
+ProtectorCaption	ProtectorCaption	Item	Armor_long_desc_	26
+ProtectorCaption_Patch	ProtectorCaption	Item	Armor_long_desc_	108
+ProtectorInfo	ProtectorInfo	Item	Armor_description_	22
+ProtectorInfo_Patch	ProtectorInfo	Item	Armor_description_	116
+ProtectorName	ProtectorName	Item	Armor_name_	12
+ProtectorName_Patch	ProtectorName	Item	Armor_name_	117
+SystemMessageWindows	SystemMessageWindows	Menu	System_message_win32_	92
+SystemMessageWindows_Patch	SystemMessageWindows	Menu	System_message_win32_	103
+SystemTagsWindows	SystemTagsWindows	Menu	System_specific_tags_win32_	91
+TalkMsg	TalkMsg	Menu	Conversation_	1
+TalkMsg_Patch	TalkMsg	Menu	Conversation_	104
+TextDisplayTagList	TextDisplayTagList	Menu	Text_display_tag_list_	90
+WeaponCaption	WeaponCaption	Item	Weapon_long_desc_	25
+WeaponCaption_Patch	WeaponCaption	Item	Weapon_long_desc_	106
+WeaponInfo	WeaponInfo	Item	Weapon_description_	21
+WeaponInfo_Patch	WeaponInfo	Item	Weapon_description_	114
+WeaponName	WeaponName	Item	Weapon_name_	11
+WeaponName_Patch	WeaponName	Item	Weapon_name_	115
+English	english
+French	french
+German	german
+Italian	italian
+Japanese	japanese
+Korean	korean
+Spanish	nspanish
+Polish	polish
+BrazilPortuguese	portuguese
+Russian	russian
+SimplifiedChinese	schinese
+SpainSpanish	spanish
+TraditionalChinese	tchinese
+DarkSouls2
+BloodMsgConjunction	BloodMsgConjunction	None	bloodmessageconjunction	-1
+BloodMsgSentence	BloodMsgSentence	None	bloodmessagesentence	-1
+BloodMsgWord	BloodMsgWord	None	bloodmessageword	-1
+BloodMsgWordCategory	BloodMsgWordCategory	None	bloodmessagewordcategory	-1
+BonfireMenu	BonfireMenu	None	bofire	-1
+BonfireName	BonfireName	None	bonfirename	-1
+CharaMaking	CharaMaking	None	charamaking	-1
+CharaName	CharaName	None	charaname	-1
+DS2Common	DS2Common	None	common	-1
+DS2Shop	DS2Shop	None	shop	-1
+EventTextForMap	EventTextForMap	None	mapevent	-1
+IconHelp	IconHelp	None	iconhelp	-1
+InGameMenu	InGameMenu	None	ingamemenu	-1
+InGameSystem	InGameSystem	None	ingamesystem	-1
+ItemCaption	ItemCaption	None	detailedexplanation	-1
+ItemInfo	ItemInfo	None	simpleexplanation	-1
+ItemName	ItemName	None	itemname	-1
+KeyGuide	KeyGuide	None	keyguide	-1
+NpcMenu	NpcMenu	None	npcmenu	-1
+PlaceName	PlaceName	None	mapname	-1
+PluralSelect	PluralSelect	None	pluralselect	-1
+Prologue	Prologue	None	prologue	-1
+StaffRoll	StaffRoll	None	staffroll	-1
+SystemMessageWindows	SystemMessageWindows	None	win32onlymessage	-1
+TitleFlow	TitleFlow	None	titleflow	-1
+TitleMenu	TitleMenu	None	titlemenu	-1
+WeaponType	WeaponType	None	weapontype	-1
+TraditionalChinese	chinese
+English	english
+French	french
+German	germany
+Italian	italian
+Japanese	japanese
+Korean	korean
+Polish	polish
+BrazilPortuguese	portuguese
+Russian	russian
+SpainSpanish	spanish
+DarkSouls2Sotfs
+BloodMsgConjunction	BloodMsgConjunction	None	bloodmessageconjunction	-1
+BloodMsgSentence	BloodMsgSentence	None	bloodmessagesentence	-1
+BloodMsgWord	BloodMsgWord	None	bloodmessageword	-1
+BloodMsgWordCategory	BloodMsgWordCategory	None	bloodmessagewordcategory	-1
+BonfireMenu	BonfireMenu	None	bofire	-1
+BonfireName	BonfireName	None	bonfirename	-1
+CharaMaking	CharaMaking	None	charamaking	-1
+CharaName	CharaName	None	charaname	-1
+DS2Common	DS2Common	None	common	-1
+DS2Shop	DS2Shop	None	shop	-1
+EventTextForMap	EventTextForMap	None	mapevent	-1
+IconHelp	IconHelp	None	iconhelp	-1
+InGameMenu	InGameMenu	None	ingamemenu	-1
+InGameSystem	InGameSystem	None	ingamesystem	-1
+ItemCaption	ItemCaption	None	detailedexplanation	-1
+ItemInfo	ItemInfo	None	simpleexplanation	-1
+ItemName	ItemName	None	itemname	-1
+KeyGuide	KeyGuide	None	keyguide	-1
+NpcMenu	NpcMenu	None	npcmenu	-1
+PlaceName	PlaceName	None	mapname	-1
+PluralSelect	PluralSelect	None	pluralselect	-1
+Prologue	Prologue	None	prologue	-1
+StaffRoll	StaffRoll	None	staffroll	-1
+SystemMessageDC	SystemMessageDC	None	dconlymessage	-1
+SystemMessageWindows	SystemMessageWindows	None	win32onlymessage	-1
+TitleFlow	TitleFlow	None	titleflow	-1
+TitleMenu	TitleMenu	None	titlemenu	-1
+WeaponType	WeaponType	None	weapontype	-1
+TraditionalChinese	chinese
+English	english
+French	french
+German	germany
+Italian	italian
+Japanese	japanese
+Korean	korean
+Spanish	neutralspanish
+Polish	polish
+BrazilPortuguese	portuguese
+Russian	russian
+SpainSpanish	spanish
+Bloodborne
+AccessoryCaption	AccessoryCaption	Item	アクセサリうんちく	27
+AccessoryInfo	AccessoryInfo	Item	アクセサリ説明	23
+AccessoryName	AccessoryName	Item	アクセサリ名	13
+BloodMsg	BloodMsg	Menu	血文字	2
+CauseOfDeath	CauseOfDeath	Menu	死因	4
+Dialogues	Dialogues	Menu	ダイアログ	78
+EventText	EventText	Menu	イベントテキスト	30
+GameDialogues	GameDialogues	Menu	SP_ダイアログ	204
+GameKeyGuide	GameKeyGuide	Menu	SP_キーガイド	202
+GameLineHelp	GameLineHelp	Menu	SP_一行ヘルプ	201
+GameMenuText	GameMenuText	Menu	SP_メニューテキスト	200
+GameSystemMessageWindows	GameSystemMessageWindows	Menu	SP_システムメッセージ_win64	203
+GemCaption	GemCaption	Menu	魔石うんちく	33
+GemEffect	GemEffect	Menu	魔石効果	35
+GemInfo	GemInfo	Menu	魔石説明	32
+GemName	GemName	Menu	魔石名	31
+GemPrefix	GemPrefix	Menu	魔石接頭語	34
+GoodsCaption	GoodsCaption	Item	アイテムうんちく	24
+GoodsInfo	GoodsInfo	Item	アイテム説明	20
+GoodsName	GoodsName	Item	アイテム名	10
+InGameMenu	InGameMenu	Menu	インゲームメニュー	70
+KeyGuide	KeyGuide	Menu	キーガイド	79
+LineHelp	LineHelp	Menu	一行ヘルプ	80
+MagicCaption	MagicCaption	Item	魔法うんちく	29
+MagicInfo	MagicInfo	Item	魔法説明	28
+MagicName	MagicName	Item	魔法名	14
+MenuGeneralText	MenuGeneralText	Menu	メニュー共通テキスト	76
+MenuOther	MenuOther	Menu	メニューその他	77
+MovieSubtitle	MovieSubtitle	Menu	ムービー字幕	3
+NpcName	NpcName	Item	NPC名	18
+PlaceName	PlaceName	Item	地名	19
+ProtectorCaption	ProtectorCaption	Item	防具うんちく	26
+ProtectorInfo	ProtectorInfo	Item	防具説明	22
+ProtectorName	ProtectorName	Item	防具名	12
+SystemMessageWindows	SystemMessageWindows	Menu	システムメッセージ_win64	92
+SystemTagsWindows	SystemTagsWindows	Menu	機種別タグ_win64	91
+TalkMsg	TalkMsg	Menu	会話	1
+TextDisplayTagList	TextDisplayTagList	Menu	テキスト表示用タグ一覧	90
+WeaponCaption	WeaponCaption	Item	武器うんちく	25
+WeaponInfo	WeaponInfo	Item	武器説明	21
+WeaponName	WeaponName	Item	武器名	11
+Danish	dandk
+German	deude
+BritishEnglish	enggb
+English	engus
+Finnish	finfi
+French	frafr
+Italian	itait
+Japanese	jpnjp
+Korean	korkr
+Dutch	nldnl
+Norwegian	norno
+Polish	polpl
+BrazilPortuguese	porbr
+PortugalPortuguese	porpt
+Russian	rusru
+Spanish	spaar
+SpainSpanish	spaes
+Swedish	swese
+Turkish	turtr
+SimplifiedChinese	zhocn
+TraditionalChinese	zhotw
+DarkSouls3
+AccessoryCaption	AccessoryCaption	Item	アクセサリうんちく	27
+AccessoryCaption_DLC1	AccessoryCaption	Item	アクセサリうんちく_dlc1	224
+AccessoryCaption_DLC2	AccessoryCaption	Item	アクセサリうんちく_dlc2	264
+AccessoryInfo	AccessoryInfo	Item	アクセサリ説明	23
+AccessoryInfo_DLC1	AccessoryInfo	Item	アクセサリ説明_dlc1	220
+AccessoryInfo_DLC2	AccessoryInfo	Item	アクセサリ説明_dlc2	260
+AccessoryName	AccessoryName	Item	アクセサリ名	13
+AccessoryName_DLC1	AccessoryName	Item	アクセサリ名_dlc1	213
+AccessoryName_DLC2	AccessoryName	Item	アクセサリ名_dlc2	253
+BloodMsg	BloodMsg	Menu	血文字	2
+BloodMsg_DLC1	BloodMsg	Menu	血文字_dlc1	239
+BloodMsg_DLC2	BloodMsg	Menu	血文字_dlc2	279
+Dialogues	Dialogues	Menu	ダイアログ	78
+EventText	EventText	Menu	イベントテキスト	30
+EventText_DLC1	EventText	Menu	イベントテキスト_dlc1	231
+EventText_DLC2	EventText	Menu	イベントテキスト_dlc2	271
+GameDialogues	GameDialogues	Menu	FDP_ダイアログ	204
+GameDialogues_DLC1	GameDialogues	Menu	FDP_ダイアログ_dlc1	236
+GameDialogues_DLC2	GameDialogues	Menu	FDP_ダイアログ_dlc2	276
+GameKeyGuide	GameKeyGuide	Menu	FDP_キーガイド	202
+GameLineHelp	GameLineHelp	Menu	FDP_一行ヘルプ	201
+GameLineHelp_DLC1	GameLineHelp	Menu	FDP_一行ヘルプ_dlc1	233
+GameLineHelp_DLC2	GameLineHelp	Menu	FDP_一行ヘルプ_dlc2	273
+GameMenuText	GameMenuText	Menu	FDP_メニューテキスト	200
+GameMenuText_DLC1	GameMenuText	Menu	FDP_メニューテキスト_dlc1	232
+GameMenuText_DLC2	GameMenuText	Menu	FDP_メニューテキスト_dlc2	272
+GameSystemMessagePS4	GameSystemMessagePS4	Menu	FDP_システムメッセージ_ps4	205
+GameSystemMessagePS4_DLC1	GameSystemMessagePS4	Menu	FDP_システムメッセージ_ps4_dlc1	237
+GameSystemMessagePS4_DLC2	GameSystemMessagePS4	Menu	FDP_システムメッセージ_ps4_dlc2	277
+GameSystemMessageWindows	GameSystemMessageWindows	Menu	FDP_システムメッセージ_win64	203
+GameSystemMessageWindows_DLC1	GameSystemMessageWindows	Menu	FDP_システムメッセージ_win64_dlc1	235
+GameSystemMessageWindows_DLC2	GameSystemMessageWindows	Menu	FDP_システムメッセージ_win64_dlc2	275
+GameSystemMessageXboxOne	GameSystemMessageXboxOne	Menu	FDP_システムメッセージ_xboxone	206
+GameSystemMessageXboxOne_DLC1	GameSystemMessageXboxOne	Menu	FDP_システムメッセージ_xboxone_dlc1	238
+GameSystemMessageXboxOne_DLC2	GameSystemMessageXboxOne	Menu	FDP_システムメッセージ_xboxone_dlc2	278
+GoodsCaption	GoodsCaption	Item	アイテムうんちく	24
+GoodsCaption_DLC1	GoodsCaption	Item	アイテムうんちく_dlc1	221
+GoodsCaption_DLC2	GoodsCaption	Item	アイテムうんちく_dlc2	261
+GoodsInfo	GoodsInfo	Item	アイテム説明	20
+GoodsInfo_DLC1	GoodsInfo	Item	アイテム説明_dlc1	217
+GoodsInfo_DLC2	GoodsInfo	Item	アイテム説明_dlc2	257
+GoodsName	GoodsName	Item	アイテム名	10
+GoodsName_DLC1	GoodsName	Item	アイテム名_dlc1	210
+GoodsName_DLC2	GoodsName	Item	アイテム名_dlc2	250
+InGameMenu	InGameMenu	Menu	インゲームメニュー	70
+KeyGuide	KeyGuide	Menu	キーガイド	79
+LineHelp	LineHelp	Menu	一行ヘルプ	80
+MagicCaption	MagicCaption	Item	魔法うんちく	29
+MagicCaption_DLC1	MagicCaption	Item	魔法うんちく_dlc1	226
+MagicCaption_DLC2	MagicCaption	Item	魔法うんちく_dlc2	266
+MagicInfo	MagicInfo	Item	魔法説明	28
+MagicInfo_DLC1	MagicInfo	Item	魔法説明_dlc1	225
+MagicInfo_DLC2	MagicInfo	Item	魔法説明_dlc2	265
+MagicName	MagicName	Item	魔法名	14
+MagicName_DLC1	MagicName	Item	魔法名_dlc1	214
+MagicName_DLC2	MagicName	Item	魔法名_dlc2	254
+MenuContext	MenuContext	Menu	項目ヘルプ	81
+MenuGeneralText	MenuGeneralText	Menu	メニュー共通テキスト	76
+MenuOther	MenuOther	Menu	メニューその他	77
+MovieSubtitle	MovieSubtitle	Menu	ムービー字幕	3
+NpcName	NpcName	Item	NPC名	18
+NpcName_DLC1	NpcName	Item	NPC名_dlc1	215
+NpcName_DLC2	NpcName	Item	NPC名_dlc2	255
+PlaceName	PlaceName	Item	地名	19
+PlaceName_DLC1	PlaceName	Item	地名_dlc1	216
+PlaceName_DLC2	PlaceName	Item	地名_dlc2	256
+ProtectorCaption	ProtectorCaption	Item	防具うんちく	26
+ProtectorCaption_DLC1	ProtectorCaption	Item	防具うんちく_dlc1	223
+ProtectorCaption_DLC2	ProtectorCaption	Item	防具うんちく_dlc2	263
+ProtectorInfo	ProtectorInfo	Item	防具説明	22
+ProtectorName	ProtectorName	Item	防具名	12
+ProtectorName_DLC1	ProtectorName	Item	防具名_dlc1	212
+ProtectorName_DLC2	ProtectorName	Item	防具名_dlc2	252
+Skills	Skills	Item	戦技種別	40
+TalkMsg	TalkMsg	Menu	会話	1
+TalkMsg_DLC1	TalkMsg	Menu	会話_dlc1	230
+TalkMsg_DLC2	TalkMsg	Menu	会話_dlc2	270
+TextDisplayTagList	TextDisplayTagList	Menu	テキスト表示用タグ一覧	90
+WeaponCaption	WeaponCaption	Item	武器うんちく	25
+WeaponCaption_DLC1	WeaponCaption	Item	武器うんちく_dlc1	222
+WeaponCaption_DLC2	WeaponCaption	Item	武器うんちく_dlc2	262
+WeaponInfo	WeaponInfo	Item	武器説明	21
+WeaponName	WeaponName	Item	武器名	11
+WeaponName_DLC1	WeaponName	Item	武器名_dlc1	211
+WeaponName_DLC2	WeaponName	Item	武器名_dlc2	251
+German	deude
+English	engus
+French	frafr
+Italian	itait
+Japanese	jpnjp
+Korean	korkr
+Polish	polpl
+BrazilPortuguese	porbr
+Russian	rusru
+Spanish	spaar
+SpainSpanish	spaes
+SimplifiedChinese	zhocn
+TraditionalChinese	zhotw
+Sekiro
+AccessoryCaption	AccessoryCaption	Item	アクセサリうんちく	27
+AccessoryInfo	AccessoryInfo	Item	アクセサリ説明	23
+AccessoryName	AccessoryName	Item	アクセサリ名	13
+BloodMsg	BloodMsg	Menu	血文字	2
+Dialogues	Dialogues	Menu	ダイアログ	78
+EventText	EventText	Menu	イベントテキスト	30
+GameDialogues	GameDialogues	Menu	NTC_ダイアログ	204
+GameKeyGuide	GameKeyGuide	Menu	NTC_キーガイド	202
+GameLineHelp	GameLineHelp	Menu	NTC_一行ヘルプ	201
+GameMenuText	GameMenuText	Menu	NTC_メニューテキスト	200
+GameSystemMessageWindows	GameSystemMessageWindows	Menu	NTC_システムメッセージ_win64	203
+GoodsCaption	GoodsCaption	Item	アイテムうんちく	24
+GoodsInfo	GoodsInfo	Item	アイテム説明	20
+GoodsName	GoodsName	Item	アイテム名	10
+InGameMenu	InGameMenu	Menu	インゲームメニュー	70
+KeyGuide	KeyGuide	Menu	キーガイド	79
+LineHelp	LineHelp	Menu	一行ヘルプ	80
+LoadingText	LoadingText	Menu	ローディングテキスト	205
+LoadingTitle	LoadingTitle	Menu	ローディングタイトル	206
+MagicCaption	MagicCaption	Item	魔法うんちく	29
+MagicInfo	MagicInfo	Item	魔法説明	28
+MagicName	MagicName	Item	魔法名	14
+MenuContext	MenuContext	Menu	項目ヘルプ	81
+MenuGeneralText	MenuGeneralText	Menu	メニュー共通テキスト	76
+MenuOther	MenuOther	Menu	メニューその他	77
+MovieSubtitle	MovieSubtitle	Menu	ムービー字幕	3
+NpcName	NpcName	Item	NPC名	18
+PlaceName	PlaceName	Item	地名	19
+ProtectorCaption	ProtectorCaption	Item	防具うんちく	26
+ProtectorInfo	ProtectorInfo	Item	防具説明	22
+ProtectorName	ProtectorName	Item	防具名	12
+Skills	Skills	Item	戦技種別	40
+TalkMsg	TalkMsg	Menu	会話	1
+TextDisplayTagList	TextDisplayTagList	Menu	テキスト表示用タグ一覧	90
+WeaponCaption	WeaponCaption	Item	武器うんちく	25
+WeaponInfo	WeaponInfo	Item	武器説明	21
+WeaponName	WeaponName	Item	武器名	11
+German	deude
+English	engus
+French	frafr
+Italian	itait
+Japanese	jpnjp
+Korean	korkr
+Polish	polpl
+BrazilPortuguese	porbr
+Russian	rusru
+Spanish	spaar
+SpainSpanish	spaes
+Thai	thath
+SimplifiedChinese	zhocn
+TraditionalChinese	zhotw
+EldenRing
+AccessoryCaption	AccessoryCaption	Item	AccessoryCaption	27
+AccessoryCaption_DLC1	AccessoryCaption	Item	AccessoryCaption_dlc01	318
+AccessoryCaption_DLC2	AccessoryCaption	Item	AccessoryCaption_dlc02	418
+AccessoryInfo	AccessoryInfo	Item	AccessoryInfo	23
+AccessoryInfo_DLC1	AccessoryInfo	Item	AccessoryInfo_dlc01	317
+AccessoryInfo_DLC2	AccessoryInfo	Item	AccessoryInfo_dlc02	417
+AccessoryName	AccessoryName	Item	AccessoryName	13
+AccessoryName_DLC1	AccessoryName	Item	AccessoryName_dlc01	316
+AccessoryName_DLC2	AccessoryName	Item	AccessoryName_dlc02	416
+ActionButtonText	ActionButtonText	Menu	ActionButtonText	32
+ActionButtonText_DLC1	ActionButtonText	Menu	ActionButtonText_dlc01	365
+ActionButtonText_DLC2	ActionButtonText	Menu	ActionButtonText_dlc02	465
+ArtsCaption	ArtsCaption	Item	ArtsCaption	43
+ArtsCaption_DLC1	ArtsCaption	Item	ArtsCaption_dlc01	332
+ArtsCaption_DLC2	ArtsCaption	Item	ArtsCaption_dlc02	432
+ArtsName	ArtsName	Item	ArtsName	42
+ArtsName_DLC1	ArtsName	Item	ArtsName_dlc01	331
+ArtsName_DLC2	ArtsName	Item	ArtsName_dlc02	431
+BloodMsg	BloodMsg	Menu	BloodMsg	2
+BloodMsg_DLC1	BloodMsg	Menu	BloodMsg_dlc01	361
+BloodMsg_DLC2	BloodMsg	Menu	BloodMsg_dlc02	461
+EventTextForMap	EventTextForMap	Menu	EventTextForMap	34
+EventTextForMap_DLC1	EventTextForMap	Menu	EventTextForMap_dlc01	367
+EventTextForMap_DLC2	EventTextForMap	Menu	EventTextForMap_dlc02	467
+EventTextForTalk	EventTextForTalk	Menu	EventTextForTalk	33
+EventTextForTalk_DLC1	EventTextForTalk	Menu	EventTextForTalk_dlc01	366
+EventTextForTalk_DLC2	EventTextForTalk	Menu	EventTextForTalk_dlc02	466
+GameDialogues	GameDialogues	Menu	GR_Dialogues	204
+GameDialogues_DLC1	GameDialogues	Menu	GR_Dialogues_dlc01	372
+GameDialogues_DLC2	GameDialogues	Menu	GR_Dialogues_dlc02	472
+GameKeyGuide	GameKeyGuide	Menu	GR_KeyGuide	202
+GameKeyGuide_DLC1	GameKeyGuide	Menu	GR_KeyGuide_dlc01	370
+GameKeyGuide_DLC2	GameKeyGuide	Menu	GR_KeyGuide_dlc02	470
+GameLineHelp	GameLineHelp	Menu	GR_LineHelp	201
+GameLineHelp_DLC1	GameLineHelp	Menu	GR_LineHelp_dlc01	369
+GameLineHelp_DLC2	GameLineHelp	Menu	GR_LineHelp_dlc02	469
+GameMenuText	GameMenuText	Menu	GR_MenuText	200
+GameMenuText_DLC1	GameMenuText	Menu	GR_MenuText_dlc01	368
+GameMenuText_DLC2	GameMenuText	Menu	GR_MenuText_dlc02	468
+GameSystemMessageWindows	GameSystemMessageWindows	Menu	GR_System_Message_win64	203
+GameSystemMessageWindows_DLC1	GameSystemMessageWindows	Menu	GR_System_Message_win64_dlc01	371
+GameSystemMessageWindows_DLC2	GameSystemMessageWindows	Menu	GR_System_Message_win64_dlc02	471
+GemCaption	GemCaption	Item	GemCaption	37
+GemCaption_DLC1	GemCaption	Item	GemCaption_dlc01	324
+GemCaption_DLC2	GemCaption	Item	GemCaption_dlc02	424
+GemEffect	GemEffect	Item	GemEffect	45
+GemEffect_DLC1	GemEffect	Item	GemEffect_dlc01	334
+GemEffect_DLC2	GemEffect	Item	GemEffect_dlc02	434
+GemInfo	GemInfo	Item	GemInfo	36
+GemInfo_DLC1	GemInfo	Item	GemInfo_dlc01	323
+GemInfo_DLC2	GemInfo	Item	GemInfo_dlc02	423
+GemName	GemName	Item	GemName	35
+GemName_DLC1	GemName	Item	GemName_dlc01	322
+GemName_DLC2	GemName	Item	GemName_dlc02	422
+GoodsCaption	GoodsCaption	Item	GoodsCaption	24
+GoodsCaption_DLC1	GoodsCaption	Item	GoodsCaption_dlc01	321
+GoodsCaption_DLC2	GoodsCaption	Item	GoodsCaption_dlc02	421
+GoodsDialog	GoodsDialog	Item	GoodsDialog	41
+GoodsDialog_DLC1	GoodsDialog	Item	GoodsDialog_dlc01	330
+GoodsDialog_DLC2	GoodsDialog	Item	GoodsDialog_dlc02	430
+GoodsInfo	GoodsInfo	Item	GoodsInfo	20
+GoodsInfo_DLC1	GoodsInfo	Item	GoodsInfo_dlc01	320
+GoodsInfo_DLC2	GoodsInfo	Item	GoodsInfo_dlc02	420
+GoodsInfo2	GoodsInfo2	Item	GoodsInfo2	46
+GoodsInfo2_DLC1	GoodsInfo2	Item	GoodsInfo2_dlc01	335
+GoodsInfo2_DLC2	GoodsInfo2	Item	GoodsInfo2_dlc02	435
+GoodsName	GoodsName	Item	GoodsName	10
+GoodsName_DLC1	GoodsName	Item	GoodsName_dlc01	319
+GoodsName_DLC2	GoodsName	Item	GoodsName_dlc02	419
+LoadingText	LoadingText	Menu	LoadingText	206
+LoadingText_DLC1	LoadingText	Menu	LoadingText_dlc01	374
+LoadingText_DLC2	LoadingText	Menu	LoadingText_dlc02	474
+LoadingTitle	LoadingTitle	Menu	LoadingTitle	205
+LoadingTitle_DLC1	LoadingTitle	Menu	LoadingTitle_dlc01	373
+LoadingTitle_DLC2	LoadingTitle	Menu	LoadingTitle_dlc02	473
+MagicCaption	MagicCaption	Item	MagicCaption	29
+MagicCaption_DLC1	MagicCaption	Item	MagicCaption_dlc01	327
+MagicCaption_DLC2	MagicCaption	Item	MagicCaption_dlc02	427
+MagicInfo	MagicInfo	Item	MagicInfo	28
+MagicInfo_DLC1	MagicInfo	Item	MagicInfo_dlc01	326
+MagicInfo_DLC2	MagicInfo	Item	MagicInfo_dlc02	426
+MagicName	MagicName	Item	MagicName	14
+MagicName_DLC1	MagicName	Item	MagicName_dlc01	325
+MagicName_DLC2	MagicName	Item	MagicName_dlc02	425
+MovieSubtitle	MovieSubtitle	Menu	MovieSubtitle	3
+MovieSubtitle_DLC1	MovieSubtitle	Menu	MovieSubtitle_dlc01	362
+MovieSubtitle_DLC2	MovieSubtitle	Menu	MovieSubtitle_dlc02	462
+NetworkMessage	NetworkMessage	Menu	NetworkMessage	31
+NetworkMessage_DLC1	NetworkMessage	Menu	NetworkMessage_dlc01	364
+NetworkMessage_DLC2	NetworkMessage	Menu	NetworkMessage_dlc02	464
+NpcName	NpcName	Item	NpcName	18
+NpcName_DLC1	NpcName	Item	NpcName_dlc01	328
+NpcName_DLC2	NpcName	Item	NpcName_dlc02	428
+PlaceName	PlaceName	Item	PlaceName	19
+PlaceName_DLC1	PlaceName	Item	PlaceName_dlc01	329
+PlaceName_DLC2	PlaceName	Item	PlaceName_dlc02	429
+ProtectorCaption	ProtectorCaption	Item	ProtectorCaption	26
+ProtectorCaption_DLC1	ProtectorCaption	Item	ProtectorCaption_dlc01	315
+ProtectorCaption_DLC2	ProtectorCaption	Item	ProtectorCaption_dlc02	415
+ProtectorInfo	ProtectorInfo	Item	ProtectorInfo	22
+ProtectorInfo_DLC1	ProtectorInfo	Item	ProtectorInfo_dlc01	314
+ProtectorInfo_DLC2	ProtectorInfo	Item	ProtectorInfo_dlc02	414
+ProtectorName	ProtectorName	Item	ProtectorName	12
+ProtectorName_DLC1	ProtectorName	Item	ProtectorName_dlc01	313
+ProtectorName_DLC2	ProtectorName	Item	ProtectorName_dlc02	413
+TalkMsg	TalkMsg	Menu	TalkMsg	1
+TalkMsg_DLC1	TalkMsg	Menu	TalkMsg_dlc01	360
+TalkMsg_DLC2	TalkMsg	Menu	TalkMsg_dlc02	460
+TalkMsgFemalePCAlt	TalkMsgFemalePCAlt	Menu	TalkMsg_FemalePC_Alt	4
+TalkMsgFemalePCAlt_DLC1	TalkMsgFemalePCAlt	Menu	TalkMsg_FemalePC_Alt_dlc01	363
+TalkMsgFemalePCAlt_DLC2	TalkMsgFemalePCAlt	Menu	TalkMsg_FemalePC_Alt_dlc02	463
+TextEmbedImageNameWindows	TextEmbedImageNameWindows	Menu	TextEmbedImageName_win64	209
+TosWindows	TosWindows	Menu	ToS_win64	210
+TutorialBody	TutorialBody	Menu	TutorialBody	208
+TutorialBody_DLC1	TutorialBody	Menu	TutorialBody_dlc01	376
+TutorialBody_DLC2	TutorialBody	Menu	TutorialBody_dlc02	476
+TutorialTitle	TutorialTitle	Menu	TutorialTitle	207
+TutorialTitle_DLC1	TutorialTitle	Menu	TutorialTitle_dlc01	375
+TutorialTitle_DLC2	TutorialTitle	Menu	TutorialTitle_dlc02	475
+WeaponCaption	WeaponCaption	Item	WeaponCaption	25
+WeaponCaption_DLC1	WeaponCaption	Item	WeaponCaption_dlc01	312
+WeaponCaption_DLC2	WeaponCaption	Item	WeaponCaption_dlc02	412
+WeaponEffect	WeaponEffect	Item	WeaponEffect	44
+WeaponEffect_DLC1	WeaponEffect	Item	WeaponEffect_dlc01	333
+WeaponEffect_DLC2	WeaponEffect	Item	WeaponEffect_dlc02	433
+WeaponInfo	WeaponInfo	Item	WeaponInfo	21
+WeaponInfo_DLC1	WeaponInfo	Item	WeaponInfo_dlc01	311
+WeaponInfo_DLC2	WeaponInfo	Item	WeaponInfo_dlc02	411
+WeaponName	WeaponName	Item	WeaponName	11
+WeaponName_DLC1	WeaponName	Item	WeaponName_dlc01	310
+WeaponName_DLC2	WeaponName	Item	WeaponName_dlc02	410
+Arabic	araae
+German	deude
+English	engus
+French	frafr
+Italian	itait
+Japanese	jpnjp
+Korean	korkr
+Polish	polpl
+BrazilPortuguese	porbr
+Russian	rusru
+Spanish	spaar
+SpainSpanish	spaes
+Thai	thath
+SimplifiedChinese	zhocn
+TraditionalChinese	zhotw
+ArmoredCore6
+ArchiveContent	ArchiveContent	Menu	アーカイブ内容	66
+ArchiveName	ArchiveName	Menu	アーカイブ名	65
+BoosterInfo	BoosterInfo	Item	ブースター説明	39
+BoosterName	BoosterName	Item	ブースター名	38
+EventText	EventText	Menu	イベントテキスト	30
+FCSInfo	FCSInfo	Item	FCS説明	42
+FCSName	FCSName	Item	FCS名	41
+GameDialogues	GameDialogues	Menu	FNR_ダイアログ	204
+GameKeyGuide	GameKeyGuide	Menu	FNR_キーガイド	202
+GameLineHelp	GameLineHelp	Menu	FNR_一行ヘルプ	201
+GameMenuText	GameMenuText	Menu	FNR_メニューテキスト	200
+GameSystemMessageWindows	GameSystemMessageWindows	Menu	FNR_システムメッセージ_win64	203
+GeneratorInfo	GeneratorInfo	Item	ジェネレーター説明	36
+GeneratorName	GeneratorName	Item	ジェネレーター名	35
+GoodsName	GoodsName	Item	アイテム名	10
+LoadingText	LoadingText	Menu	ローディングテキスト	208
+LoadingTitle	LoadingTitle	Menu	ローディングタイトル	207
+MenuContext	MenuContext	Menu	項目ヘルプ	205
+MissionName	MissionName	Menu	ミッション名	60
+MissionObjective	MissionObjective	Menu	ミッション目標	62
+MissionPlaceName	MissionPlaceName	Menu	ミッション地点名	63
+MissionSummary	MissionSummary	Menu	ミッション概要	61
+MovieSubtitle	MovieSubtitle	Menu	ムービー字幕	3
+NpcName	NpcName	Item	NPC名	18
+ProtectorInfo	ProtectorInfo	Item	防具説明	22
+ProtectorName	ProtectorName	Item	防具名	12
+RankerProfile	RankerProfile	Menu	ランカープロフィール	50
+TalkMsg	TalkMsg	Menu	会話	1
+TextEmbedImageNameWindows	TextEmbedImageNameWindows	Menu	テキスト埋込イメージ名_win64	210
+TutorialBody	TutorialBody	Menu	チュートリアル本文	74
+TutorialTitle	TutorialTitle	Menu	チュートリアルタイトル	73
+WeaponInfo	WeaponInfo	Item	武器説明	21
+WeaponName	WeaponName	Item	武器名	11
+Arabic	araae
+German	deude
+English	engus
+French	frafr
+Italian	itait
+Japanese	jpnjp
+Korean	korkr
+Polish	polpl
+BrazilPortuguese	porbr
+Russian	rusru
+Spanish	spaar
+SpainSpanish	spaes
+Thai	thath
+SimplifiedChinese	zhocn
+TraditionalChinese	zhotw
+Nightreign
+AccessoryCaption	AccessoryCaption	Item	AccessoryCaption	27
+AccessoryInfo	AccessoryInfo	Item	AccessoryInfo	23
+AccessoryName	AccessoryName	Item	AccessoryName	13
+ActionButtonText	ActionButtonText	Menu	ActionButtonText	32
+AntiqueCaption	AntiqueCaption	Item	AntiqueCaption	49
+AntiqueInfo	AntiqueInfo	Item	AntiqueInfo	48
+AntiqueName	AntiqueName	Item	AntiqueName	47
+ArtsCaption	ArtsCaption	Item	ArtsCaption	43
+ArtsInfo	ArtsInfo	Item	ArtsInfo	45
+ArtsName	ArtsName	Item	ArtsName	42
+AttachEffectInfo	AttachEffectInfo	Item	AttachEffectInfo	50
+AttachEffectName	AttachEffectName	Item	AttachEffectName	44
+BloodMsg	BloodMsg	Menu	BloodMsg	2
+EventTextForMap	EventTextForMap	Menu	EventTextForMap	34
+EventTextForTalk	EventTextForTalk	Menu	EventTextForTalk	33
+GameDialogues	GameDialogues	Menu	CL_Dialogues	204
+GameKeyGuide	GameKeyGuide	Menu	CL_KeyGuide	202
+GameLineHelp	GameLineHelp	Menu	CL_LineHelp	201
+GameMenuText	GameMenuText	Menu	CL_MenuText	200
+GameSystemMessageWindows	GameSystemMessageWindows	Menu	CL_System_Message_win64	203
+GoodsCaption	GoodsCaption	Item	GoodsCaption	24
+GoodsDialog	GoodsDialog	Item	GoodsDialog	41
+GoodsInfo	GoodsInfo	Item	GoodsInfo	20
+GoodsInfo2	GoodsInfo2	Item	GoodsInfo2	46
+GoodsName	GoodsName	Item	GoodsName	10
+LoadingText	LoadingText	Menu	LoadingText	206
+LoadingTitle	LoadingTitle	Menu	LoadingTitle	205
+MagicCaption	MagicCaption	Item	MagicCaption	29
+MagicInfo	MagicInfo	Item	MagicInfo	28
+MagicName	MagicName	Item	MagicName	14
+MovieSubtitle	MovieSubtitle	Menu	MovieSubtitle	3
+NetworkMessage	NetworkMessage	Menu	NetworkMessage	31
+NpcName	NpcName	Item	NpcName	18
+PermanentBuffCaption	PermanentBuffCaption	Item	PermanentBuffCaption	53
+PermanentBuffInfo	PermanentBuffInfo	Item	PermanentBuffInfo	52
+PermanentBuffName	PermanentBuffName	Item	PermanentBuffName	51
+PersonalScenarioBody	PersonalScenarioBody	Menu	PersonalScenarioBody	213
+PersonalScenarioObjective	PersonalScenarioObjective	Menu	PersonalScenarioObjective	211
+PersonalScenarioTitle	PersonalScenarioTitle	Menu	PersonalScenarioTitle	212
+PlaceName	PlaceName	Item	PlaceName	19
+ProtectorCaption	ProtectorCaption	Item	ProtectorCaption	26
+ProtectorInfo	ProtectorInfo	Item	ProtectorInfo	22
+ProtectorName	ProtectorName	Item	ProtectorName	12
+SpEffectCaption	SpEffectCaption	Menu	SpEffectCaption	216
+SpEffectInfo	SpEffectInfo	Menu	SpEffectInfo	215
+SpEffectName	SpEffectName	Menu	SpEffectName	214
+TalkMsg	TalkMsg	Menu	TalkMsg	1
+TalkMsgFemalePCAlt	TalkMsgFemalePCAlt	Menu	TalkMsg_FemalePC_Alt	4
+TextEmbedImageNameWindows	TextEmbedImageNameWindows	Menu	TextEmbedImageName_win64	209
+TosWindows	TosWindows	Menu	ToS_win64	210
+TutorialBody	TutorialBody	Menu	TutorialBody	208
+TutorialTitle	TutorialTitle	Menu	TutorialTitle	207
+WeaponCaption	WeaponCaption	Item	WeaponCaption	25
+WeaponInfo	WeaponInfo	Item	WeaponInfo	21
+WeaponName	WeaponName	Item	WeaponName	11
+Arabic	araae
+German	deude
+English	engus
+French	frafr
+Italian	itait
+Japanese	jpnjp
+Korean	korkr
+Polish	polpl
+BrazilPortuguese	porbr
+Russian	rusru
+Spanish	spaar
+SpainSpanish	spaes
+Thai	thath
+SimplifiedChinese	zhocn
+TraditionalChinese	zhotw

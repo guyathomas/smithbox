@@ -21,9 +21,11 @@ let refuse: boolean
 /** What the next dialog gives. */
 let picked: string | null
 let mcp: McpStatus
+let soapstone: { enabled: boolean; running: boolean; port: number; error: string | null }
 let stops: (() => void)[] = []
 
 async function start(prepare: () => void = () => {}) {
+  soapstone = { enabled: false, running: false, port: 22720, error: null }
   refuse = false
   mcp = { running: false, url: 'http://127.0.0.1:22730/mcp', error: null, bridge: null, groups: [] }
   theme = { name: '', colors: { ...themes['Dark']! } }
@@ -74,6 +76,11 @@ async function start(prepare: () => void = () => {}) {
     }),
     'settings/reload-param-meta': () => null,
     'mcp/status': () => mcp,
+    'soapstone/status': () => soapstone,
+    'soapstone/enable': (on) => {
+      soapstone = { ...soapstone, enabled: on, running: on, error: null }
+      return null
+    },
   })
   program.settings = newSettings() as unknown as Record<string, unknown>
   prepare()
@@ -413,4 +420,22 @@ test('the memory profiles are those of LoadMemoryBudget.cs', () => {
   expect(of(2)).toEqual({ budget: 8192, readers: 12 })
   expect(of(3)).toEqual({ budget: 0, readers: 0 })
   expect(of(CUSTOM)).toEqual({ budget: 0, readers: 3 })
+})
+
+test('Soapstone requires a separate opt-in and reports local address and listener conflicts', async () => {
+  await start()
+  const toggle = checkbox('PREF_Soapstone_Enable')
+  await expect.element(toggle).not.toBeChecked()
+  await expect.element(page.getByText(texts.PREF_Soapstone_Stopped!)).toBeVisible()
+  await toggle.click()
+  await expect.element(toggle).toBeChecked()
+  await expect.element(page.getByText(/127\.0\.0\.1.*22720/)).toBeVisible()
+  soapstone = { ...soapstone, running: false, error: 'Soapstone port in use' }
+  await expect.element(page.getByText('Soapstone port in use'), { timeout: 5000 }).toBeVisible()
+  await page.getByRole('button', { name: texts.PREF_Soapstone_Retry! }).click()
+  await expect.element(page.getByText(/127\.0\.0\.1.*22720/)).toBeVisible()
+  await toggle.click()
+  await expect.element(toggle).not.toBeChecked()
+  expect(calls('soapstone/enable')).toEqual([true, true, false])
+  expect(changes()).toEqual([])
 })
