@@ -51,7 +51,7 @@ pub fn index_binder(cx: &TaskContext, binder: &FileEntry) -> Result<Vec<String>>
 fn add_binder(project: &mut Project, found: InBinder, is_in_game: bool) -> Result<Vec<String>> {
     let version = project.next_version();
     let aliases = aliases(project)?;
-    let InBinder { binder, effects, resources, lists, has_table, .. } = found;
+    let InBinder { binder, effects, resources, mut resource_files, lists, has_table, .. } = found;
     let (mut left_out, mut known, mut new) = (Vec::new(), Vec::new(), Vec::new());
     for effect in effects {
         let place = BinderRef { binder: binder.clone(), name: effect.name.clone() };
@@ -82,6 +82,11 @@ fn add_binder(project: &mut Project, found: InBinder, is_in_game: bool) -> Resul
         }
     }
     let bank = project.parts.get_mut::<FxBank>()?;
+    // Adding a binder doesn't authorize an earlier import to overwrite a file that just arrived.
+    for pending in bank.pending_resources().filter(|resource| resource.target(&binder.path).is_some()) {
+        resource_files.remove(&text::fold(&pending.file_name));
+    }
+    bank.resource_files.entry(binder.path.key().to_owned()).or_insert(resource_files);
     for (kind, key, name) in resources {
         bank.found_resource(kind, &key, BinderRef { binder: binder.clone(), name });
     }

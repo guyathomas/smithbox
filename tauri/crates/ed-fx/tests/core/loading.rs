@@ -280,6 +280,43 @@ fn entry(path: &str) -> FileEntry {
 }
 
 #[test]
+fn a_listed_binder_first_read_later_only_allows_imports_reviewed_after_it_arrived() {
+    let path = format!("project/{COMMON}");
+    let files = [(format!("game/{MAP}"), bnd4(&[])), (path.clone(), bnd4(&[]))];
+    let world = World::unread(ProjectType::ER, &files.into());
+    let binder = world.binder(&format!("/{COMMON}"));
+    // The dictionary lists the binder even though the initial index can't open it.
+    std::fs::rename(world.folder.join(&path), world.folder.join("unavailable")).unwrap();
+    index(&world.cx()).unwrap();
+    let stage = |name: &str| {
+        world.edit(|project| {
+            let import = project.parts.get_mut::<FxBank>()?.stage_file(
+                ResourceKind::Texture,
+                name,
+                &format!("{name}.tpf"),
+                b"mine".to_vec(),
+                std::slice::from_ref(&binder),
+                None,
+            )?;
+            project.update_unsaved();
+            Ok(import)
+        })
+    };
+    let early = stage("s00001_a");
+    let incoming = bnd4(&[(100_000, "s00001_a.tpf", b"first"), (100_001, "s00002_a.tpf", b"second")]);
+    world.write(&path, &incoming);
+    assert!(index_binder(&world.cx(), &binder).unwrap().is_empty());
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.file(&path), incoming);
+
+    assert!(world.edit(|project| Ok(project.parts.get_mut::<FxBank>()?.remove_pending(&early))));
+    stage("s00002_a");
+    world.save_all();
+    assert_eq!(world.bytes_in(&path, "s00001_a.tpf"), b"first");
+    assert_eq!(world.bytes_in(&path, "s00002_a.tpf"), b"mine");
+}
+
+#[test]
 fn a_binder_that_comes_later() {
     let world = with(&[(0, "f000000300.fxr", &sample("small_ER.fxr")), (1, "f000000301.fxr", &sample("empty_ER.fxr"))]);
     let new = entry("/sfx/sfxbnd_c7777.ffxbnd.dcx");

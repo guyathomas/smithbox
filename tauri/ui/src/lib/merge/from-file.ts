@@ -25,7 +25,8 @@ export function mergeFromFile(
       filters: [{ name: extensions.join(', ').toUpperCase(), extensions }],
     })
     if (path === null || view.view !== origin || editorForm(api.id, editor, origin) !== form) return
-    const transfer = editor === 'gparam' && /\.json$/i.test(path)
+    const transfer =
+      (editor === 'gparam' && /\.json$/i.test(path)) || (editor === 'fx' && /\.(fxr|ffx)(\.dcx)?$/i.test(path))
     const sourceKey = `${prefix}_Merge_Source_Type` as const
     const conflictKey = `${prefix}_Merge_Conflict_Mode` as const
     const removeKey = `${prefix}_Merge_Include_Removals` as const

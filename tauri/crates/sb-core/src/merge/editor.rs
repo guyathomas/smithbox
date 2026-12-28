@@ -210,6 +210,11 @@ pub trait Driver: Sized + Send + Sync + 'static {
         Ok(())
     }
 
+    /// Index a newly published file outside the project lock when reading it can be expensive.
+    fn index_added(_cx: &TaskContext, _path: &sb_project::vfs::VfsPath) -> Result<Vec<String>> {
+        Ok(Vec::new())
+    }
+
     fn new_id(_plan: &EditorPlan<Self>, _item: u32, _value: &str) -> Result<String> {
         Err(AppError::unsupported("This item cannot be renumbered"))
     }

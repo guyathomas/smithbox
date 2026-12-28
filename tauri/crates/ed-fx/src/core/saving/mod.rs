@@ -10,6 +10,7 @@ mod write;
 
 use super::binders::TableRecords;
 use super::entry::{is_in, FxEntry};
+use super::resources::StoredResource;
 use super::{FxBank, PendingResource, EDITOR};
 use effect::SavedEffect;
 use indexmap::IndexMap;
@@ -125,7 +126,7 @@ impl Progress {
     fn count<'a>(&mut self, jobs: impl Iterator<Item = &'a Job>) {
         for job in jobs {
             job.docs_written().into_iter().for_each(|doc| *self.effects.entry(doc).or_default() += 1);
-            job.resources.iter().for_each(|resource| *self.resources.entry(address(resource)).or_default() += 1);
+            job.resources.iter().for_each(|write| *self.resources.entry(address(&write.resource)).or_default() += 1);
             self.tables += usize::from(job.has_records());
         }
     }
@@ -149,7 +150,13 @@ struct Job {
     docs: Vec<DocId>,
     add_records: Vec<NewRecord>,
     remove_records: Vec<(DocId, i32)>,
-    resources: Vec<Arc<PendingResource>>,
+    resources: Vec<ResourceWrite>,
+}
+
+struct ResourceWrite {
+    resource: Arc<PendingResource>,
+    /// Missing at index time means the import can only add a file.
+    previous: Option<StoredResource>,
 }
 
 /// A file of an effect that isn't to be in the binder any more.
@@ -254,8 +261,10 @@ impl Jobs {
         }
         jobs.add_records(bank, &saved);
         for resource in bank.pending_resources() {
+            let key = super::text::fold(&resource.file_name);
             for binder in resource.binders() {
-                jobs.of(binder).resources.push(resource.clone());
+                let previous = bank.resource_files.get(binder.path.key()).and_then(|files| files.get(&key)).cloned();
+                jobs.of(binder).resources.push(ResourceWrite { resource: resource.clone(), previous });
             }
         }
         jobs

@@ -9,6 +9,7 @@ use super::binders::{classify, read_order, FileKind, SfxReader};
 use super::changes::open_doc;
 use super::entry::{sorted, BinderRef, FxEntry, LoadState, RecordState, ResourceList};
 use super::loading::failure;
+use super::resources::{ResourceFiles, StoredResource};
 use super::{fxr3_stem, text, FxBank, GameFormat, IndexState, Packed, ResourceIndex, ResourceKind};
 use parking_lot::{Condvar, Mutex};
 use sb_containers::ReadOptions;
@@ -177,16 +178,24 @@ impl Source {
         found.is_open = true;
         for file in reader.files() {
             let name: Arc<str> = file.name.as_deref().unwrap_or_default().into();
-            let resource = |kind, key| (kind, key, name.clone());
+            let mut resource = |kind, key| {
+                let leaf = text::fold(text::file_name(&name));
+                found
+                    .resource_files
+                    .entry(leaf)
+                    .and_modify(|known| known.digest = None)
+                    .or_insert_with(|| StoredResource::new(name.clone(), reader.read(file).ok().as_deref()));
+                found.resources.push((kind, key, name.clone()));
+            };
             match classify(&name, self.format.extension()) {
                 FileKind::EffectTable => found.has_table = true,
                 FileKind::ResourceList(stem) => match reader.read(file) {
                     Ok(content) => _ = found.lists.insert(text::fold(&stem), (*content).into()),
                     Err(error) => self.log(&binder.path, &error.into()),
                 },
-                FileKind::Texture(key) => found.resources.push(resource(ResourceKind::Texture, key)),
-                FileKind::Model(key) => found.resources.push(resource(ResourceKind::Model, key)),
-                FileKind::Animation(key) => found.resources.push(resource(ResourceKind::Animation, key)),
+                FileKind::Texture(key) => resource(ResourceKind::Texture, key),
+                FileKind::Model(key) => resource(ResourceKind::Model, key),
+                FileKind::Animation(key) => resource(ResourceKind::Animation, key),
                 FileKind::Effect(id) => match reader.read(file) {
                     Ok(bytes) => {
                         let content = Packed::new(&bytes);
@@ -256,6 +265,7 @@ struct InBinder {
     effects: Vec<FoundEffect>,
     /// With the name in the index and the full one.
     resources: Vec<(ResourceKind, String, Arc<str>)>,
+    resource_files: ResourceFiles,
     /// By the stem of the effect in upper case.
     lists: HashMap<String, Arc<[u8]>>,
     has_table: bool,
@@ -279,6 +289,7 @@ impl InBinder {
             binder,
             effects: Vec::new(),
             resources: Vec::new(),
+            resource_files: ResourceFiles::new(),
             lists: HashMap::new(),
             has_table: false,
             is_open: false,
@@ -295,6 +306,7 @@ struct Found {
     textures: ResourceIndex,
     models: ResourceIndex,
     animations: ResourceIndex,
+    resource_files: HashMap<String, ResourceFiles>,
     table_binders: Vec<FileEntry>,
 }
 
@@ -310,7 +322,11 @@ struct NewVersion {
 impl Found {
     fn merge(binders: Vec<InBinder>, format: &GameFormat) -> Self {
         let mut found = Self::default();
-        for InBinder { binder, effects, resources, lists, has_table, .. } in binders {
+        // A dictionary entry without a readable binder must not mask its first real index later.
+        for InBinder { binder, effects, resources, resource_files, lists, has_table, .. } in
+            binders.into_iter().filter(|entry| entry.is_open)
+        {
+            found.resource_files.insert(binder.path.key().to_owned(), resource_files);
             if has_table {
                 found.table_binders.push(binder.clone());
             }
@@ -373,6 +389,7 @@ fn place(project: &mut Project, found: Found, binders: &[FileEntry]) -> Result<(
         bank.insert(entry);
     }
     (bank.textures, bank.models, bank.animations) = (found.textures, found.models, found.animations);
+    bank.resource_files = found.resource_files;
     bank.table_binders = found.table_binders;
     bank.expect_records();
     bank.binders = binders.to_vec();

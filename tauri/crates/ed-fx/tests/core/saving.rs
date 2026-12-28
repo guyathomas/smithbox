@@ -148,6 +148,53 @@ fn world_binder(bank: &FxBank, doc: DocId, path: &str) -> sb_project::project_mo
 }
 
 #[test]
+fn a_second_import_checks_the_member_written_by_the_first_save() {
+    let effect = sample("small_ER.fxr");
+    let file = "sfx/tex/s00001_a.tpf";
+    let path = format!("project{COMMON}");
+    let binder = |data: &[u8]| bnd4(&[(0, "f000000300.fxr", &effect), (100_000, file, data)]);
+    let world = World::new(ProjectType::ER, &[(path.clone(), binder(b"initial"))].into());
+    let main = world.main(300);
+    let stage = |data: &[u8]| world.stage(main, 1, ResourceKind::Texture, None, data.to_vec());
+    assert!(stage(b"first").is_replacing);
+    world.save_all();
+    let first = world.file(&path);
+    assert_eq!(world.bytes_in(&path, "s00001_a.tpf"), b"first");
+
+    assert!(stage(b"second").is_replacing);
+    // Returning to the original input is itself a change since the last successful save.
+    let external = binder(b"initial");
+    world.write(&path, &external);
+    let report = world.save();
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.file(&path), external);
+    assert_eq!(world.read(|bank| bank.pending_resources().len()), 1);
+
+    world.write(&path, &first);
+    world.save_all();
+    assert_eq!(world.bytes_in(&path, "s00001_a.tpf"), b"second");
+}
+
+#[test]
+fn duplicate_names_at_index_time_are_not_a_review_of_both_files() {
+    let effect = sample("small_ER.fxr");
+    let path = format!("project{COMMON}");
+    let files: [(i32, &str, &[u8]); 3] = [
+        (0, "f000000300.fxr", &effect),
+        (100_000, "sfx/tex/s00001_a.tpf", b"one"),
+        (100_001, "other/S00001_A.TPF", b"two"),
+    ];
+    let world = World::new(ProjectType::ER, &[(path.clone(), bnd4(&files))].into());
+    world.stage(world.main(300), 1, ResourceKind::Texture, None, b"new".to_vec());
+    for current in [bnd4(&files), bnd4(&files[..2])] {
+        world.write(&path, &current);
+        assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(world.file(&path), current);
+        assert_eq!(world.read(|bank| bank.pending_resources().len()), 1);
+    }
+}
+
+#[test]
 fn an_import_during_a_save_waits_for_the_next() {
     let file = "s00310_a.tpf";
     let world = World::of("er_files");

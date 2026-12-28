@@ -32,6 +32,7 @@
     'TimeActEditor_Merge_Include_Clips',
     'EmevdEditor_Merge_Lines',
     'EsdEditor_Merge_Lists',
+    'FxEditor_Merge_Bring_Resources',
     'MaterialEditor_Merge_Include_Additions',
   ] as const
   const saved = settingsOf(keys)
@@ -101,6 +102,19 @@
     >
       {t('ESD_Merge_Lists')}
     </Checkbox>
+  {/if}
+  {#if prefix === 'FxEditor'}
+    <Checkbox
+      checked={saved.values.FxEditor_Merge_Bring_Resources ?? true}
+      tip={t('FX_Merge_Bring_Resources_TT')}
+      onchange={(on) => {
+        saved.set({ FxEditor_Merge_Bring_Resources: on })
+        panel.clear()
+      }}
+    >
+      {t('FX_Merge_Bring_Resources')}
+    </Checkbox>
+    <p>{t('FX_Merge_Apply_TT')}</p>
   {/if}
   {#if prefix === 'TimeActEditor'}
     <Checkbox

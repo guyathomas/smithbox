@@ -11,8 +11,30 @@ use sb_contract::Result;
 use sb_io::SoulsFile;
 use sb_project::project_model::FileEntry;
 use sb_project::vfs::{ProjectFiles, VfsPath};
+use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
+
+/// The members a save can replace in one binder, by folded file name including its extension.
+/// Keep their full internal paths and fingerprints, never a second copy of the resources.
+pub(super) type ResourceFiles = HashMap<String, StoredResource>;
+
+#[derive(Clone)]
+pub(super) struct StoredResource {
+    pub name: Arc<str>,
+    /// None when the member couldn't be read or its name isn't unique in this binder.
+    pub digest: Option<[u8; 32]>,
+}
+
+impl StoredResource {
+    pub fn new(name: Arc<str>, bytes: Option<&[u8]>) -> Self {
+        Self { name, digest: bytes.map(|data| Sha256::digest(data).into()) }
+    }
+
+    pub fn matches(&self, name: &str, bytes: &[u8]) -> bool {
+        &*self.name == name && self.digest.is_some_and(|old| <[u8; 32]>::from(Sha256::digest(bytes)) == old)
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ResourceKind {

@@ -166,7 +166,7 @@
       </Rows>
     </div>
     {#if shown}
-      {#if editor === 'material' || editor === 'esd'}
+      {#if editor === 'material' || editor === 'esd' || editor === 'fx'}
         {#key [plan.run, shown.id].join('/')}
           <FileDetails {editor} {form} run={plan.run} group={shown.id} {act} />
         {/key}

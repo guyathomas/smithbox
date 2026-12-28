@@ -44,7 +44,7 @@ pub(crate) use text::{ends_with as has_extension, general, parse_int, pretty_nam
 
 use format::Content;
 use links::EffectResolver;
-use resources::{Facts, Samples};
+use resources::{Facts, ResourceFiles, Samples};
 use staging::Waiting;
 
 /// The editor's id, also for the keys of its documents.
@@ -81,6 +81,8 @@ pub struct FxBank {
     textures: ResourceIndex,
     models: ResourceIndex,
     animations: ResourceIndex,
+    /// The resource members read while indexing, updated only after their own successful saves.
+    resource_files: HashMap<String, ResourceFiles>,
     /// Every binder that could have an effect.
     binders: Vec<FileEntry>,
     table_binders: Vec<FileEntry>,
@@ -109,6 +111,7 @@ impl FxBank {
             textures: ResourceIndex::default(),
             models: ResourceIndex::default(),
             animations: ResourceIndex::default(),
+            resource_files: HashMap::new(),
             binders: Vec::new(),
             table_binders: Vec::new(),
             saves: AtomicU32::new(0),

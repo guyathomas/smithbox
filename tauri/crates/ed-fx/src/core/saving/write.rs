@@ -1,9 +1,10 @@
-use super::{Job, Removal, Save, SavedEffect, Write};
+use super::{Job, Removal, ResourceWrite, Save, SavedEffect, Write};
 use crate::core::binders::{
     add_fxr3_effect, add_resource, apply, remove_fxr3_effect, resource_list, BinderEdit, NewEffect, NewList,
     NewResource, RecordAdd, SfxBinder, TableRecords,
 };
 use crate::core::loading::failure;
+use crate::core::resources::StoredResource;
 use crate::core::{text, PendingResource};
 use sb_containers::BinderFile;
 use sb_contract::{AppError, DocId, FailedFile, InFile, Result};
@@ -25,7 +26,7 @@ pub struct Outcome {
     /// A table that is damaged was left as it is.
     pub has_unread_tables: bool,
     /// With the full names they got.
-    pub resources: Vec<(Arc<PendingResource>, String)>,
+    pub resources: Vec<(Arc<PendingResource>, StoredResource)>,
 }
 
 /// An effect that goes into the binder, with its bytes.
@@ -54,6 +55,7 @@ impl Save {
         let data = files.files().fs().read(path)?;
         let (mut binder, compression) = SfxBinder::read(&data, self.is_ffx, &self.options).in_file(path.as_str())?;
         drop(data);
+        self.check_resources(job, binder.files())?;
         let missing = match self.is_ffx {
             true => self.edit_ffx(job, &removals, &ready, binder.files_mut(), &mut outcome, files),
             false => edit_fxr3(&removals, &ready, binder.files_mut()),
@@ -170,6 +172,27 @@ impl Save {
         known.iter().filter(is_missing).map(|ready| &*ready.write.effect).collect()
     }
 
+    /// add_resource replaces every matching basename. A merge only reviews one resource of each name,
+    /// so a second match in another folder is never safe to replace, even with the same bytes.
+    fn check_resources(&self, job: &Job, files: &[BinderFile]) -> Result<()> {
+        for ResourceWrite { resource, previous } in &job.resources {
+            let mut matches = files.iter().filter_map(|file| {
+                let name = file.name.as_deref()?;
+                text::is_same(text::file_name(name), &resource.file_name).then_some((name, &file.bytes))
+            });
+            let unchanged = match (previous, matches.next()) {
+                (None, None) => true,
+                (Some(known), Some((name, bytes))) => known.matches(name, bytes) && matches.next().is_none(),
+                _ => false,
+            };
+            if !unchanged {
+                let path = job.binder.path.as_str();
+                return Err(AppError::conflict((self.text)("FX_Data_Resource_Conflict", &[&resource.file_name, path])));
+            }
+        }
+        Ok(())
+    }
+
     fn log(&self, job: &Job, size: usize, outcome: &Outcome) {
         let count = job.writes.len() + job.removals.len();
         let (path, count, size) = (job.binder.path.as_str(), count.to_string(), (size / 1024).to_string());
@@ -240,8 +263,9 @@ fn split_lines(text: &[u8]) -> Vec<&[u8]> {
     lines
 }
 
-fn add_resources(job: &Job, files: &mut Vec<BinderFile>) -> Vec<(Arc<PendingResource>, String)> {
-    let add = |resource: &Arc<PendingResource>| {
+fn add_resources(job: &Job, files: &mut Vec<BinderFile>) -> Vec<(Arc<PendingResource>, StoredResource)> {
+    let add = |write: &ResourceWrite| {
+        let resource = &write.resource;
         let template = resource.target(&job.binder.path).and_then(|target| target.template.as_deref());
         let new = NewResource {
             file_name: &resource.file_name,
@@ -250,7 +274,8 @@ fn add_resources(job: &Job, files: &mut Vec<BinderFile>) -> Vec<(Arc<PendingReso
             folder: resource.kind.folder(),
             is_banded: resource.is_banded,
         };
-        (resource.clone(), add_resource(files, &new))
+        let name = add_resource(files, &new);
+        (resource.clone(), StoredResource::new(name.into(), Some(&resource.bytes)))
     };
     job.resources.iter().map(add).collect()
 }

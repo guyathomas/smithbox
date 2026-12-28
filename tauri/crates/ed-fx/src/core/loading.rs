@@ -50,6 +50,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
         project.parts.insert(bank);
         return Err(error);
     }
+    crate::merge::unload(project);
     Ok(())
 }
 
