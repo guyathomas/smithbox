@@ -234,6 +234,10 @@ The shared EDGE editor checks chain structure and edits grapple and hang points,
 
 The collision reader gathers placed mesh triangles and their material keys for the brush and first-person controller. The controller checks capsule sweeps, steps, clearance and ground contact against the C# fixtures.
 
+## Keep existing map name data
+
+The map name table supports restoring a complete saved file, including duplicate IDs and unknown data. Updating one object changes each matching entry. Editor importers can reuse the project locator’s map ID check.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

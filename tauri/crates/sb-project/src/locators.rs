@@ -20,6 +20,6 @@ mod texture_upgrades;
 pub mod textures;
 
 pub use descriptor::ResourceDescriptor;
-pub use path_builder::{asset_map_id, relative_path};
+pub use path_builder::{asset_map_id, is_map_id, relative_path};
 pub use texture_index::{choose_container, Container, TextureIndex};
 pub use texture_upgrades::upgraded_texture;
