@@ -1,5 +1,11 @@
 # Param patch and regulation merge
 
+An exported regulation starts from the original game file. Smithbox compares its decoded header and
+ordered members with what the Param Editor loaded. A new version number is unnecessary for a change
+to invalidate a review. This also protects unknown entries that the editor carries through unchanged.
+If the game files changed, reload the project and review the merge again. Saving the same contents
+with a different outer encoding still works. A delta patch can be exported independently.
+
 The Param Editor's merge panel analyses two or more delta patches, or regulations from projects and files. The current project's unsaved edits can take the first place in a direct merge. A source project is read from disk. The source order and output path are shared with C#.
 
 The Rust implementation is in `ed-param/src/merge`. Its references are `ParamDeltaAutoMerge.cs`, `ParamRegulationAutoMerge.cs`, the delta patcher and the regulation upgrader.

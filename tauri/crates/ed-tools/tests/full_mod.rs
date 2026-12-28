@@ -484,6 +484,41 @@ fn source_aliases_count_once_and_hard_linked_mods_keep_their_precedence() {
 }
 
 #[test]
+fn a_same_version_vanilla_edit_blocks_publication_until_the_reviewed_data_returns() {
+    use ed_param::upgrader::{Context, Regulation};
+    use sb_containers::{decrypt_regulation, encrypt_regulation, Game, ReadOptions};
+    use sb_params::Value as Field;
+
+    let w = World::with(true);
+    let original = w.read("game/regulation.bin");
+    w.put("first/regulation.bin", &regulation(2., 10));
+    w.put("second/regulation.bin", &regulation(3., 10));
+    w.put("first/early.bin", b"staged before the regulation");
+    let id = w.analyse("PreferFirst").unwrap();
+
+    // Neither mod changes sellValue. Applying the sparse patch to a newer copy would leak 99.
+    let replacement = regulation(1., 99);
+    w.put("game/regulation.bin", &replacement);
+    assert_eq!(w.output(&id, "out", true).unwrap_err().code, ErrorCode::Conflict);
+    assert!(!w.folder.join("out").exists());
+    assert_eq!(w.read("game/regulation.bin"), replacement);
+
+    // A fresh encoding of the original binder and an unrelated game file are harmless.
+    let (binder, compression) = decrypt_regulation(&original, Game::Er, &ReadOptions::default()).unwrap();
+    let restored = encrypt_regulation(&binder, compression, Game::Er, Some([7; 16])).unwrap();
+    assert_ne!(restored, original);
+    w.put("game/regulation.bin", &restored);
+    w.put("game/other.bin", b"unrelated");
+    w.output(&id, "out", true).unwrap();
+    let context = w.host.read_project(w.id, Context::of).unwrap();
+    let result = Regulation::read(&w.read("out/regulation.bin"), &context).unwrap();
+    let param = &result.params["EquipParamAccessory"];
+    let values = ["weight", "sellValue"].map(|field| param.value(0, param.column(field).unwrap()).unwrap());
+    assert_eq!(values, [Field::F32(2.), Field::I32(10)]);
+    assert_eq!(w.read("out/early.bin"), b"staged before the regulation");
+}
+
+#[test]
 fn direct_regulation_conflicts_share_the_field_editor_and_unmodified_baseline() {
     use ed_param::upgrader::{Context, Regulation};
     use sb_params::Value as Field;

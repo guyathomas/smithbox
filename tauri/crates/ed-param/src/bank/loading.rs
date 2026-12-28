@@ -41,6 +41,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
             let game = model.descriptor.project_type;
             let check = || cx.check();
             let reading = Reading {
+                vanilla: false,
                 project_type: game,
                 defs: &assets.defs,
                 type_info: &assets.type_info,
@@ -49,7 +50,8 @@ pub fn load(cx: &TaskContext) -> Result<()> {
                 check: &check,
             };
             let (primary, vanilla) = thread::scope(|scope| {
-                let vanilla = scope.spawn(|| read_bank("Vanilla", model.files.vanilla(), &reading));
+                let vanilla =
+                    scope.spawn(|| read_bank("Vanilla", model.files.vanilla(), &Reading { vanilla: true, ..reading }));
                 let primary = read_bank("Primary", model.files.fs(), &reading);
                 (
                     primary,
@@ -126,6 +128,7 @@ pub(crate) fn read_other(cx: &TaskContext, name: &str, files: &ProjectFiles) -> 
     })?;
     let check = || cx.check();
     let reading = Reading {
+        vanilla: false,
         project_type: game,
         defs: &defs,
         type_info: &type_info,

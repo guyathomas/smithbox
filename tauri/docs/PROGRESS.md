@@ -303,6 +303,9 @@ Full Mod Merge identifies source folders by their filesystem identities. Tests c
 whose names differ only by case, links to an existing source and shared regulation files.
 All 15 Full Mod checks and 7 Param merge checks passed in focused runs.
 
+Param and Full Mod Merge check the original regulation again before export. A change to an
+unopened member or a field under the same version requires a fresh review.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
