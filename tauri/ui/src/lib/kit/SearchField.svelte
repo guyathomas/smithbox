@@ -1,8 +1,8 @@
 <!-- The box over a list. Unlike other fields it sends its text while typing. The filter itself is kept and read in Rust. -->
 <script lang="ts">
   import { onDestroy } from 'svelte'
-  import { ApiError } from '$lib/api'
-  import { t } from './backend.svelte'
+  import { ApiError, callApp } from '$lib/api'
+  import { look, t } from './backend.svelte'
   import { newId } from './focus'
   import IconButton from './IconButton.svelte'
   import { tooltip } from './tooltip'
@@ -29,13 +29,28 @@
   /** Undefined: the field follows `value`. */
   let typed = $state<string>()
   let refused = $state<string>()
+  let resizeError = $state<string>()
+  let resizing = $state(false)
   let input: HTMLInputElement
   let timer: ReturnType<typeof setTimeout> | undefined
   let round = 0
 
   const id = newId('error')
   const text = $derived(typed ?? value)
-  const problem = $derived(refused ?? error)
+  const problem = $derived(resizeError ?? refused ?? error)
+  const fixed = $derived(look.Interface_Display_Searchbar_Minimize && look.Interface_Searchbar_Fixed_Width)
+
+  async function resize() {
+    resizing = true
+    resizeError = undefined
+    try {
+      await callApp('settings/set', { values: { Interface_Searchbar_Fixed_Width: !fixed } })
+    } catch (error) {
+      resizeError = ApiError.from(error).message
+    } finally {
+      resizing = false
+    }
+  }
 
   export function focus() {
     input.focus()
@@ -108,7 +123,17 @@
       {@attach tooltip(exactTip ?? t('EDITOR_List_Filter_Exact_Match_TT'))}
     />
   {/if}
-  <div class="box">
+  {#if look.Interface_Display_Searchbar_Minimize}
+    <IconButton
+      plain
+      icon={fixed ? 'CaretRight' : 'CaretLeft'}
+      label={t('EDITOR_Search_Size_Toggle_TT')}
+      aria-expanded={!fixed}
+      disabled={resizing}
+      onclick={resize}
+    />
+  {/if}
+  <div class={['box', { fixed }]}>
     <input
       type="text"
       class="kit-input"
@@ -153,5 +178,9 @@
   .box {
     flex: 1;
     min-width: 0;
+  }
+
+  .fixed {
+    flex: 0 1 var(--kit-search-width, 80px);
   }
 </style>

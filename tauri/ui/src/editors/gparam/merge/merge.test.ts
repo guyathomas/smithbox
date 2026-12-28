@@ -31,7 +31,11 @@ async function setup(source: number) {
   })
   const plain = (name: 'list/open' | 'list/refresh') => (args: unknown) =>
     list.handlers[name]!({ ...(args as object), args: null } as never, null as never)
-  const settings: Partial<Settings> = { GparamEditor_Merge_Source_Type: source, GparamEditor_Merge_Conflict_Mode: 2 }
+  const settings: Partial<Settings> = {
+    GparamEditor_Merge_Source_Type: source,
+    GparamEditor_Merge_Conflict_Mode: 2,
+    GparamEditor_Merge_Last_Folder: '/previous',
+  }
   let plan: EditorMergeState | null = null
   const mock = mockBackend({
     ...list.handlers,
@@ -77,6 +81,9 @@ async function setup(source: number) {
 test('a transfer merges into the correct view after a conflict choice', async () => {
   const { page, sent, button, settings } = await setup(3)
   await button('GPARAM_Merge_Browse_Transfer').click()
+  expect(sent('platform/pick-file')[0]).toMatchObject({ folder: '/previous' })
+  expect(sent('platform/pick-file')[0]).not.toHaveProperty('place')
+  await expect.poll(() => settings.GparamEditor_Merge_Last_Folder).toBe('/mod')
   await page.getByRole('checkbox', { name: 'MERGE_Include_Removals' }).click()
   await expect.poll(() => settings.GparamEditor_Merge_Include_Removals).toBe(true)
   await button('TEXT_TextMerge_Action_Analyse').click()
@@ -100,8 +107,10 @@ test('a transfer merges into the correct view after a conflict choice', async ()
 })
 
 test('adding a new stored file is a separate confirmed operation', async () => {
-  const { page, sent, button } = await setup(1)
+  const { page, sent, button, settings } = await setup(1)
   await button('GPARAM_Merge_Browse_Folder').click()
+  expect(sent('platform/pick-folder')[0]).toMatchObject({ folder: '/previous' })
+  await expect.poll(() => settings.GparamEditor_Merge_Last_Folder).toBe('/mod')
   await button('TEXT_TextMerge_Action_Analyse').click()
   await page.getByRole('checkbox', { name: extra }).click()
   await button('Copy 1 files').click()

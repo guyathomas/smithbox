@@ -15,6 +15,8 @@ updatesCallers: boolean, };
 
 export type CheckFxId = { id: number, };
 
+export type CheckGameFiles = { view: number, source: GameFileSource, };
+
 /**
  * A copy of an effect with another id.
  */
@@ -232,6 +234,28 @@ jumps: number,
  */
 row: number | null, heading: number | null, };
 
+export type GameFileCheck = { 
+/**
+ * Game-facing name, or the file and its binder ID.
+ */
+name: string, 
+/**
+ * File in the game's virtual file system.
+ */
+path: string, modified: boolean, bytes: number | null, error: string | null, 
+/**
+ * Inclusive entry IDs of an FMG. An empty one has no range.
+ */
+range: [number, number] | null, };
+
+export type GameFileChecks = { game: string, 
+/**
+ * Whether the C# source has a profile for this game.
+ */
+supported: boolean, files: Array<GameFileCheck>, };
+
+export type GameFileSource = "Selected" | "Container" | "Modified" | "Vanilla";
+
 /**
  * Shows an effect in the view, and where in it.
  */
@@ -378,6 +402,7 @@ export const kinds = {
   'fx/effects/delete': 'edit',
   'fx/effects/revert': 'edit',
   'fx/effects/change-id': 'edit',
+  'fx/reload/check': 'task',
   'fx/effects/export': 'task',
   'fx/import/read': 'task',
   'fx/import/run': 'task',
@@ -419,6 +444,7 @@ declare module '$lib/api' {
     'fx/effects/reload': { args: OfFxEffect; result: null }
   }
   interface ProjectTasks {
+    'fx/reload/check': { args: CheckGameFiles; result: GameFileChecks }
     'fx/effects/export': { args: ExportFx; result: number }
     'fx/import/read': { args: ReadFxFile; result: FxImportInfo }
     'fx/import/run': { args: ImportFx; result: Changes }

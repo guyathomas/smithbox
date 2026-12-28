@@ -8,6 +8,7 @@ import { fakeLists } from '$lib/kit/testing'
 import { shortcuts } from '$lib/shell/define'
 import type { ParamsPanel, RowsPanel } from '../../../bindings/ed-param/ui_shell_lists'
 import { help } from '../ui_mass_edit/testing'
+import DuplicateDialog from './DuplicateDialog.svelte'
 import FindDialog from './FindDialog.svelte'
 import { rowMenu } from './menus'
 import Panel from './Panel.test.svelte'
@@ -104,6 +105,39 @@ async function setup(which: 'params' | 'rows' | 'history', change: object = {}, 
     row: (name: string) => page.getByRole('option', { name: new RegExp(name) }),
   }
 }
+
+test('wrapped names move later rows and can return to compact single lines without borders', async () => {
+  const { lists, mock, settings, row } = await setup('rows')
+  const long = 'A long name for a weapon '.repeat(9)
+  lists.rows['param/rows'] = [
+    { id: 11, cells: ['1', long] },
+    { id: 12, cells: ['2', 'Dog'] },
+    { id: 13, cells: ['3', 'Wolf'] },
+  ]
+  lists.changed(mock)
+  const first = row('A long name')
+  const next = row('Dog')
+  const rect = () => first.element().getBoundingClientRect()
+  const height = () => next.element().getBoundingClientRect().height
+  const border = () => getComputedStyle(first.element().querySelector('.line')!).boxShadow
+  await vi.waitFor(() => {
+    expect(rect().height).toBeGreaterThan(height())
+    expect(next.element().getBoundingClientRect().top).toBeGreaterThanOrEqual(rect().bottom - 1)
+    expect(border()).not.toBe('none')
+  })
+  const normal = height()
+  Object.assign(settings, {
+    ParamEditor_Row_List_Enable_Line_Wrapping: false,
+    ParamEditor_Enable_Compact_Mode: true,
+    ParamEditor_Enable_Table_Borders: false,
+  })
+  mock.emit({ kind: 'settings-changed', keys: Object.keys(settings) })
+  await vi.waitFor(() => {
+    expect(height()).toBeLessThan(normal)
+    expect(rect().height).toBe(height())
+    expect(border()).toBe('none')
+  })
+})
 
 test('the text of the game after the name, and what refers to a row', async () => {
   const use = { editor: 'param', text: 'Shop / equipId / 5 Bone', command: 'param/select/-1/Shop/5' }
@@ -215,6 +249,24 @@ test('a refused ID keeps the field and shows the reason', async () => {
   await expect.element(page.getByRole('textbox', { name: 'PARAM_RowWindow_Col_ID' })).toHaveValue('x')
 })
 
+test.each([true, false])('first open offers row names and remembers the choice, accept %s', async (accept) => {
+  const change = { namePrompt: { language: 'English', label: 'English' } }
+  const { page, sent } = await setup('params', change, {
+    'param/names/import': () => ({ message: 'done', notes: [], files: [], changed: 4, added: 0 }),
+    'param/params/names-answered': () => {
+      Reflect.deleteProperty(change, 'namePrompt')
+      return null
+    },
+  })
+  const action = page.getByRole('button', { name: accept ? 'PARAM_RowNames_Import_Now' : 'PARAM_RowNames_Skip' })
+  await action.click()
+  await expect.element(action).not.toBeInTheDocument()
+  expect(sent('param/params/names-answered')).toHaveLength(1)
+  expect(sent('param/names/import')).toEqual(
+    accept ? [{ param: null, from: { kind: 'App', language: 'English' } }] : [],
+  )
+})
+
 test('the ID and name of several rows are set only by Apply, and only what was changed', async () => {
   const { page, row, sent, lists } = await setup('rows', { selected: 2 })
   lists.selected.add(13)
@@ -230,6 +282,20 @@ test('the ID and name of several rows are set only by Apply, and only what was c
   await dialog.getByRole('button', { name: 'KIT_Apply' }).click()
   await vi.waitFor(() => expect(sent('param/row/set-id')).toEqual([{ view: 0, rows: [11, 13], id: '5' }]))
   expect(sent('param/row/rename')).toEqual([])
+})
+
+test('one edit applies a new ID and name together', async () => {
+  const { page, row, sent } = await setup('rows')
+  await row('Wolf').click({ button: 'right' })
+  await page.getByText('PARAM_RowWindow_Edit_Row').click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('textbox').first().fill('55')
+  await dialog.getByRole('textbox').nth(1).fill('White wolf')
+  await dialog.getByRole('button', { name: 'KIT_Apply' }).click()
+  await vi.waitFor(() =>
+    expect(sent('param/row/rename')).toEqual([{ view: 0, rows: [11], name: 'White wolf', id: '55' }]),
+  )
+  expect(sent('param/row/set-id')).toEqual([])
 })
 
 test('pasting: the row and the offset follow each other', async () => {
@@ -268,6 +334,44 @@ test('rows of another param are not pasted', async () => {
   mock.emit({ kind: 'navigate', project: 1, command: 'param/menu/ctrlVPopup' })
   await expect.element(page.getByRole('button', { name: 'PARAM_PasteMenu_Action_Go_To_Param' })).toBeVisible()
   await expect.element(page.getByRole('button', { name: 'PARAM_PasteMenu_Action_Submit' })).not.toBeInTheDocument()
+})
+
+test('duplicate options wait for the current settings and ignore an earlier dialog', async () => {
+  let previous!: (values: { Param_Toolbar_Duplicate_Offset: number }) => void
+  const mock = mockBackend({
+    'settings/get': () => new Promise((resolve) => (previous = resolve)),
+  } as MockHandlers)
+  const page = await render(DuplicateDialog, { open: true, duplicate: async () => {} })
+  const dialog = page.getByRole('dialog')
+  await vi.waitFor(() => expect(previous).toBeDefined())
+  await expect.element(dialog.getByRole('status')).toBeVisible()
+  await expect.element(dialog.getByRole('textbox')).not.toBeInTheDocument()
+  await page.rerender({ open: false })
+  mock.use({
+    'settings/get': () => {
+      throw new Error('Unavailable')
+    },
+  })
+  await page.rerender({ open: true })
+  const failure = dialog.getByRole('alert')
+  await expect.element(failure).toBeVisible()
+  expect(failure.element().textContent).toContain('Unavailable')
+  mock.use({ 'settings/get': () => ({ Param_Toolbar_Duplicate_Offset: 10 }) })
+  await dialog.getByRole('button', { name: 'EDITOR_Fault_Retry' }).click()
+  const offset = dialog.getByRole('textbox').first()
+  await expect.element(offset).toHaveValue('10')
+  await offset.fill('25')
+  await userEvent.keyboard('{Tab}')
+  previous({ Param_Toolbar_Duplicate_Offset: 1 })
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  await expect.element(offset).toHaveValue('25')
+  const apply = dialog.getByRole('button', { name: 'PARAM_RowWindow_Context_Duplicate_Header' })
+  await offset.fill('-2147483649')
+  await userEvent.keyboard('{Tab}')
+  await expect.element(apply).toHaveAttribute('aria-disabled', 'true')
+  await offset.fill('-2147483648')
+  await userEvent.keyboard('{Tab}')
+  await expect.element(apply).not.toHaveAttribute('aria-disabled', 'true')
 })
 
 test('duplicating with options keeps them in the settings', async () => {
@@ -367,7 +471,7 @@ test('the list gets a search before the panel says so', async () => {
   await page.getByRole('search').getByRole('textbox').fill('dog')
   await userEvent.keyboard('{Enter}')
   await vi.waitFor(() => expect(sent('list/refresh').at(-1)).toMatchObject({ args: { param: 7, search: 'dog' } }))
-  expect(sent('param/view/search')).toEqual([{ view: 0, rows: 'dog', fields: null }])
+  expect(sent('param/view/search')).toEqual([{ view: 0, param: 7, rows: 'dog', fields: null }])
 })
 
 test('nothing is dropped beside a pinned row that is at the top only because it is pinned', async () => {
@@ -474,7 +578,9 @@ test('the autofill menus write the searches', async () => {
   const { page, sent } = await setup('rows', {}, more)
   await page.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Select_Rows' }).click()
   await page.getByRole('button', { name: 'modified', exact: true }).click()
-  await vi.waitFor(() => expect(sent('param/view/search')).toEqual([{ view: 0, rows: 'modified', fields: null }]))
+  await vi.waitFor(() =>
+    expect(sent('param/view/search')).toEqual([{ view: 0, param: 7, rows: 'modified', fields: null }]),
+  )
   await vi.waitFor(() => expect(sent('list/refresh').at(-1)).toMatchObject({ args: { search: 'modified' } }))
 })
 

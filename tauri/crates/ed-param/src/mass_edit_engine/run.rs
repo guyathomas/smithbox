@@ -59,12 +59,20 @@ struct Failure {
 
 type Step<T> = std::result::Result<T, Failure>;
 
-pub(super) fn run(project: &mut Project, view: u32, script: &str) -> std::result::Result<Done, Stop> {
+pub(super) fn run(
+    project: &mut Project,
+    view: u32,
+    script: &str,
+    keep_running: impl Fn() -> bool,
+) -> std::result::Result<Done, Stop> {
     SearchContext::new(project, view).map_err(Stop::Error)?;
     let words = project.shared.get::<Localization>();
     let mut run = Run::default();
     let mut has_changed = false;
     for (line, text) in commands(script) {
+        if !keep_running() {
+            return Err(Stop::Error(AppError::cancelled()));
+        }
         let changed = run.command(project, view, line, text).map_err(Stop::Error)?;
         let done = changed
             .and_then(|changed| changed.put(project, &mut has_changed).map_err(|error| on_line(&words, line, &error)));
@@ -73,6 +81,9 @@ pub(super) fn run(project: &mut Project, view: u32, script: &str) -> std::result
             let command = words.format("PARAM_MassEdit_Result_Failing_Command", &command);
             return Err(Stop::Failed { outcome, text: format!("{why}\n{command}"), has_changed });
         }
+    }
+    if !keep_running() {
+        return Err(Stop::Error(AppError::cancelled()));
     }
     Ok(run.done())
 }
@@ -151,7 +162,7 @@ struct Run {
 
 impl Run {
     fn command(&mut self, project: &Project, view: u32, line: usize, text: &str) -> Result<Step<Changed>> {
-        let cx = SearchContext::new(project, view)?;
+        let cx = SearchContext::with_modified_filter(project, view)?;
         let mut worker = Worker { run: self, project, view, line, cx: &cx, changed: Changed::default() };
         let done = worker.work(text);
         let changed = worker.changed;

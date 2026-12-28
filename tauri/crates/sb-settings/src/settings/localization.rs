@@ -2,6 +2,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 use sb_contract::Shared;
 use serde::Deserialize;
@@ -19,8 +20,7 @@ pub struct Localization {
     pub language: String,
     /// Those the user can choose from.
     pub languages: Vec<Language>,
-    texts: HashMap<String, String>,
-    english: HashMap<String, String>,
+    texts: Arc<HashMap<String, String>>,
 }
 
 /// An entry of Languages.json.
@@ -79,14 +79,14 @@ impl Localization {
 
     /// For keys made from data, where a missing one is expected.
     pub fn has(&self, key: &str) -> bool {
-        self.texts.contains_key(key) || self.english.contains_key(key)
+        self.texts.contains_key(key)
     }
 
     fn find(&self, key: &str) -> Option<&str> {
         if self.language == TEST_LANGUAGE {
             return None;
         }
-        self.texts.get(key).or_else(|| self.english.get(key)).map(String::as_str)
+        self.texts.get(key).map(String::as_str)
     }
 
     /// Every text that [`get`](Self::get) finds. Empty for the language that shows the keys.
@@ -94,8 +94,7 @@ impl Localization {
         if self.language == TEST_LANGUAGE {
             return BTreeMap::new();
         }
-        let texts = self.english.iter().chain(&self.texts);
-        texts.map(|(key, text)| (key.clone(), text.clone())).collect()
+        self.texts.iter().map(|(key, text)| (key.clone(), text.clone())).collect()
     }
 
     /// Reads the texts for the language in `startup`, which is chosen here on the first start.
@@ -119,12 +118,13 @@ impl Localization {
         let known = |name: &str| languages.iter().find(|l| l.name == name && !l.folder.is_empty());
         let language = known(&startup.Program_Language).or_else(|| known(ENGLISH)).cloned().unwrap_or_else(english);
 
-        Self {
-            texts: read_texts(folders, &language.folder),
-            english: read_texts(folders, ENGLISH),
-            language: language.name,
-            languages,
+        // Resolve fallback once per load. In particular the default locale
+        // should not read, parse and retain a second copy of every English file.
+        let mut texts = read_texts(folders, ENGLISH);
+        if language.folder != ENGLISH {
+            texts.extend(read_texts(folders, &language.folder));
         }
+        Self { texts: Arc::new(texts), language: language.name, languages }
     }
 }
 
@@ -545,6 +545,14 @@ mod tests {
         startup.Program_Language = TEST_LANGUAGE.to_owned();
         let keys = load(&mut startup, "");
         assert_eq!((keys.get("one"), keys.format("three", &[&1]).as_str(), keys.table().len()), ("one", "three", 0));
+        assert!(keys.has("one"));
+        // Switching language rereads the files, while commands that hold
+        // an earlier snapshot still see their original translations.
+        fs::write(own.join("English/x.json"), r#"{ "Entries": [{ "Key": "two", "Text": "updated" }] }"#).unwrap();
+        startup.Program_Language = ENGLISH.to_owned();
+        let updated = load(&mut startup, "");
+        assert_eq!(updated.table()["two"], "updated");
+        assert_eq!(german.get("two"), "own");
         for folder in folders {
             fs::remove_dir_all(folder).unwrap();
         }

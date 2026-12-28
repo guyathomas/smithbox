@@ -8,6 +8,9 @@ import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import { fakeProps, type FakeRow } from '$lib/props/testing'
+import { menus } from '$lib/shell/define'
+import { openTools } from '$lib/shell/state.svelte'
+import './merge/panels'
 import Panel from './Panel.test.svelte'
 import Check from './tools/Check.svelte'
 import './tools/panels'
@@ -144,6 +147,19 @@ test('nothing is written when no material was changed', async () => {
   await item('MAT_Transfer_Export_Modified...').click()
   await vi.waitFor(() => expect(sent('material/modified-count')).toEqual([{ binder: null }]))
   expect(sent('platform/pick-save-path')).toEqual([])
+})
+
+test('Data Transfer opens Merge even before selecting a material', async () => {
+  await setup(FileList, { 'material/view/state': () => ({ ...panel, file: null }) })
+  const editor = 'material'
+  const transfer = [...menus.values()]
+    .find((menu) => menu.editor === editor)
+    ?.more?.find((menu) => menu.label === 'MAT_Tools_Data_Transfer')
+  const [merge] = transfer!.items({ api: undefined, editor, view: 0, history: { editor, view: 0 } })
+  expect(merge).toMatchObject({ label: 'MAT_Merge_Menu', tip: 'MAT_Merge_Menu_TT' })
+  if (merge && merge !== '-' && 'onselect' in merge) merge.onselect?.()
+  expect(openTools.get(editor)).toBe('material/merge')
+  openTools.delete(editor)
 })
 
 test('a copy of a material gets a name that is free', async () => {

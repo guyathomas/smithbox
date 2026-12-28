@@ -45,6 +45,9 @@ pub struct Icon {
     pub rect: CellRect,
     /// Where it is from, for the user.
     pub about: String,
+    /// The sheet file and the layout from which its rectangle came.
+    pub path: String,
+    pub layout: String,
 }
 
 /// The cells of each configuration and start of their names, for one version of everything.
@@ -197,7 +200,14 @@ impl Snapshot {
                 let lines = hidden.iter().map(line).collect::<Vec<_>>().join("\n");
                 about = format!("{about}\n{}", self.words.format("PARAM_FieldDecorator_TexRef_Shadowed_TT", &[&lines]));
             }
-            return Ok(Some(Icon { tpf, index, rect: cell.rect, about }));
+            return Ok(Some(Icon {
+                tpf,
+                index,
+                rect: cell.rect,
+                about,
+                path: path.as_str().to_owned(),
+                layout: cell.layout.clone(),
+            }));
         }
         Ok(None)
     }
@@ -271,5 +281,5 @@ fn find_file(cx: &TaskContext, known: &Known, of: &IconOf) -> Result<Option<Icon
         (rect.width, rect.height) = (info.width, info.height);
     }
     let about = about(&words, &texture.name, path, layout, &name, rect);
-    Ok(Some(Icon { tpf: tpf.clone(), index: 0, rect, about }))
+    Ok(Some(Icon { tpf: tpf.clone(), index: 0, rect, about, path: path.clone(), layout: layout.clone() }))
 }

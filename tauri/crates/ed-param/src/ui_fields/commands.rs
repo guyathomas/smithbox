@@ -6,7 +6,7 @@ use sb_settings::{Localization, Settings};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::fields::Fields;
+use super::fields::{Fields, Item};
 use super::provider::{field_at, fields_named, pins, reset, Object, ROW, STAY};
 use super::search::{self, StaySearches};
 use crate::assets::ParamAssets;
@@ -36,6 +36,9 @@ pub struct FieldsPanel {
     pub target: Option<Target>,
     /// The name of the param or stay param.
     pub param: Option<String>,
+    /// The search box belongs to this document, also while the selection changes.
+    pub doc: Option<DocId>,
+    pub reveal: Option<RevealField>,
     pub is_stay: bool,
     pub search: String,
     /// Why the search doesn't work. Then every field is shown.
@@ -54,12 +57,21 @@ pub struct FieldsPanel {
     pub docs: Vec<DocId>,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+pub struct RevealField {
+    pub request: u32,
+    pub path: String,
+    /// Only this group has to be expanded to show the field.
+    pub group: Option<String>,
+}
+
 fn panel(project: &Project, args: Of) -> Result<FieldsPanel> {
     let banks = project.parts.get::<ParamBanks>()?;
     let view = project.parts.get::<ParamViews>()?.get(args.view)?;
     let stay = view.stay().and_then(|stay| banks.stay_param(stay.0));
     let mut panel = FieldsPanel {
         is_stay: stay.is_some(),
+        doc: view.stay().or_else(|| view.param()),
         version: project.version(),
         docs: view.param().into_iter().chain(view.stay()).collect(),
         ..FieldsPanel::default()
@@ -88,6 +100,24 @@ fn panel(project: &Project, args: Of) -> Result<FieldsPanel> {
     panel.found = found.count;
     panel.total = fields.columns.len();
     if let Object::Row(doc, _) = object {
+        if let Some((request, _, path)) = view.field_reveal.as_ref().filter(|(_, row, _)| *row == id) {
+            let game = app_host::descriptor(project)?.project_type;
+            let mut heading = None;
+            for item in fields.arrange(game, &found.shown, &[], &|_| String::new()) {
+                match item {
+                    Item::Heading { path, .. } => heading = Some(path),
+                    Item::Field { column, depth } if fields.paths[column] == *path => {
+                        panel.reveal = Some(RevealField {
+                            request: *request,
+                            path: path.clone(),
+                            group: if depth == 0 { None } else { heading },
+                        });
+                        break;
+                    }
+                    _ => {}
+                }
+            }
+        }
         let notice = fields.meta.map(|meta| meta.notice.as_str()).filter(|notice| !notice.is_empty());
         panel.notice = notice.map(|notice| words.get(notice).to_owned());
         panel.pins = pins(project, &doc.name)?;
@@ -102,12 +132,17 @@ fn panel(project: &Project, args: Of) -> Result<FieldsPanel> {
 #[ts(rename = "SearchStayFields")]
 pub struct SearchStay {
     pub view: u32,
+    #[ts(optional)]
+    pub param: Option<DocId>,
     pub text: String,
 }
 
 /// The search for the fields of a row is `param/view/search`.
 fn search_stay(project: &mut Project, args: SearchStay) -> Result<()> {
-    project.parts.get::<ParamViews>()?.get(args.view)?;
+    let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+    if args.param.is_some() && args.param != view.stay() {
+        return Ok(());
+    }
     project.parts.get_or_default::<StaySearches>().0.insert(args.view, args.text);
     changed(project, args.view);
     Ok(())

@@ -187,6 +187,31 @@ fn effects_are_grouped_by_their_binders() {
 }
 
 #[test]
+fn reload_checks_the_editor_original_and_new_unsaved_effects() {
+    let world = world();
+    let check = |source: &str| task::<Value>(&world, "fx/reload/check", json!({ "view": 0, "source": source }));
+    assert!(check("Selected").is_err());
+    click(&world, one(&world, 301), "Replace");
+    let before = check("Selected").unwrap();
+    assert_eq!(before["game"], "ER");
+    assert_eq!(before["files"][0]["path"], COMMON);
+    assert!(before["files"][0]["name"].as_str().unwrap().starts_with("301"));
+    let original = check("Vanilla").unwrap();
+    let bytes = |report: &Value| report["files"][0]["bytes"].as_u64().unwrap();
+    assert_ne!(bytes(&before), bytes(&original));
+    assert_eq!(check("Modified").unwrap()["files"], json!([]));
+    let args = json!({ "view": 0, "doc": world.main(300), "id": 303, "binders": [MAP] });
+    call::<Value>(&world, "fx/effects/duplicate", args).unwrap();
+    click(&world, one(&world, 303), "Replace");
+    let edited = check("Modified").unwrap();
+    assert_eq!(edited["files"].as_array().unwrap().len(), 1);
+    assert_eq!(edited["files"][0]["modified"], true);
+    assert_eq!(edited["files"][0]["path"], MAP);
+    assert_eq!(edited, check("Selected").unwrap());
+    assert!(check("Vanilla").unwrap()["files"][0]["error"].is_string());
+}
+
+#[test]
 fn effects_are_selected() {
     let world = world();
     click(&world, one(&world, 301), "Replace");

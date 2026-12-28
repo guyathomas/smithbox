@@ -262,6 +262,36 @@ fn problem(severity: &str, name: &str, text: &str) -> (String, String, String) {
 }
 
 #[test]
+fn reload_checks_follow_matbin_selection_and_modifications() {
+    let world = world();
+    let check = |source: &str| world.call("material/reload/check", json!({ "view": 0, "source": source }));
+    let select = |file| world.get("material/view/select-file", json!({ "view": 0, "file": file }));
+    let skin = world.file("Skin");
+    select(skin);
+    let before = check("Selected").unwrap();
+    let one = &before["files"][0];
+    assert_eq!(one["name"], "Skin");
+    assert_eq!(one["path"], "/material/allmaterial.matbinbnd.dcx");
+    assert_eq!(one["modified"], false);
+    assert!(one["bytes"].as_u64().unwrap() > 0);
+    let original = check("Vanilla").unwrap();
+    assert!(original["files"][0]["bytes"].as_u64().unwrap() > 0);
+    assert_eq!(check("Modified").unwrap()["files"], json!([]));
+    world.set(skin, json!({ "kind": "Set", "path": "Samplers[0].Path", "text": ["diffuse.tif"] })).unwrap();
+    let edited = check("Modified").unwrap();
+    assert_eq!(edited["files"].as_array().unwrap().len(), 1);
+    assert_eq!(edited["files"][0]["modified"], true);
+    assert_eq!(check("Selected").unwrap(), edited);
+    assert_eq!(check("Vanilla").unwrap(), original);
+    world.undo();
+    assert_eq!(check("Selected").unwrap(), before);
+    select(world.file("Extra"));
+    assert!(check("Vanilla").unwrap()["files"][0]["error"].is_string());
+    select(world.file("Old"));
+    assert!(check("Selected").is_err());
+}
+
+#[test]
 fn checks_are_for_what_changed_or_a_binder_or_all() {
     let world = world();
     let shared = |name| {

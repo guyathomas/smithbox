@@ -6,6 +6,7 @@
 mod coverage;
 mod dump;
 mod export;
+mod file_checks;
 mod import;
 mod merge;
 mod replace;
@@ -47,6 +48,7 @@ pub fn register(r: &mut Registry) {
     merge::register(r);
     coverage::register(r);
     dump::register(r);
+    file_checks::register(r);
 }
 
 /// For a view that is closed: the next one can get its number.

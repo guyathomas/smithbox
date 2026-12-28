@@ -205,18 +205,45 @@ pub fn fields_named(object: &Object, path: &str) -> Result<Vec<ParamField>> {
 /// The rows of the grid for these fields of a row, without the other columns, for editors that show some of them their own way.
 /// Edits of them go to the provider of [`ROW`]. The names that the row has no field for are left out.
 pub fn rows_of_fields(project: &Project, row: u32, names: &[&str]) -> Result<Vec<PropertyRow>> {
+    selected_fields(project, row, Some(names), None)
+}
+
+/// The fields in paramdef order, with decorators and with padding hidden according to the Param Editor setting.
+/// Editors which show one row without the Param Editor's groups can use this and send edits to [`ROW`].
+pub fn flat_fields(project: &Project, row: u32, mode: sb_settings::ParamFieldNameMode) -> Result<Vec<PropertyRow>> {
+    selected_fields(project, row, None, Some(mode))
+}
+
+fn selected_fields(
+    project: &Project,
+    row: u32,
+    names: Option<&[&str]>,
+    mode: Option<sb_settings::ParamFieldNameMode>,
+) -> Result<Vec<PropertyRow>> {
     let target = Target { source: ROW.to_owned(), objects: vec![row], view: None };
     let shown = Shown::new(project, &target)?;
     let object = shown.edited[0];
     let settings = project.shared.get::<Settings>();
     let words = project.shared.get::<Localization>();
     let assets = project.parts.get::<ParamAssets>()?;
-    let fields = Fields::new(assets, &settings.param_editor, &words, object.def()?, object.columns());
+    let custom = mode.map(|mode| {
+        let mut editor = settings.param_editor.clone();
+        editor.ParamEditor_FieldNameMode = mode;
+        editor
+    });
+    let fields =
+        Fields::new(assets, custom.as_ref().unwrap_or(&settings.param_editor), &words, object.def()?, object.columns());
     let columns = vec![false; shown.columns.len()];
     let values = |column: usize| shown.values(&ParamField::Column(fields.columns[column]));
     let rows = Rows { fields: &fields, offsets: false, shown: &columns, values: &values };
     let place = |name: &&str| fields.paths.iter().position(|path| path == name);
-    let mut found: Vec<_> = names.iter().filter_map(place).map(|column| rows.field(column)).collect();
+    let mut found: Vec<_> = match names {
+        Some(names) => names.iter().filter_map(place).map(|column| rows.field(column)).collect(),
+        None => (0..fields.columns.len())
+            .filter(|column| !fields.is_hidden(*column))
+            .map(|column| rows.field(column))
+            .collect(),
+    };
     for decorator in project.shared.decorators(ROW) {
         decorator.decorate(project, &target, &mut found)?;
     }

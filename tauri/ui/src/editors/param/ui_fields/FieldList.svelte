@@ -1,9 +1,12 @@
 <!-- The fields of the row that is active in this view, or of the stay param it shows. -->
 <script lang="ts">
-  import { callApp, resource, useProject, type Event, type HistoryId } from '$lib/api'
-  import { EmptyState, ErrorPanel, Icon, IconButton, Menu, SearchField, t } from '$lib/kit'
+  import { callApp, platform, resource, useProject, type Event, type HistoryId, type PropertyRow } from '$lib/api'
+  import { EmptyState, ErrorPanel, Icon, IconButton, look, Menu, SearchField, t, type MenuItem } from '$lib/kit'
+  import type { FieldsPanel } from '../../../bindings/ed-param/ui_fields'
+  import FieldInformation from './FieldInformation.svelte'
   import { PropertyGrid } from '$lib/props'
   import { defineShortcuts, keyText, navigate, report, useView } from '$lib/shell'
+  import { setNameTarget } from '../data_transfer/state.svelte'
   import Placement from '../map_links/Placement.svelte'
   import RandomAppear from '../map_links/RandomAppear.svelte'
   import Distribution from '../references/Distribution.svelte'
@@ -43,13 +46,33 @@
   /** The groups that the user closed, by param: they have the same names in many. */
   let closed = $state<Record<string, string[]>>({})
 
+  let grid = $state<ReturnType<typeof PropertyGrid>>()
+  let lastReveal: number | undefined
+  $effect(() => {
+    const jump = panel?.reveal
+    const param = panel?.param
+    if (!jump || !target || !param || lastReveal === jump.request) return
+    const groups = closed[param] ?? []
+    if (jump.group && groups.includes(jump.group)) {
+      closed[param] = groups.filter((path) => path !== jump.group)
+      return
+    }
+    if (grid?.reveal(jump.path, target)) lastReveal = jump.request
+  })
+
   let field = $state<SearchField>()
   const isModified = $derived(panel?.search === modified)
 
-  const search = (text: string) =>
-    panel?.isStay
-      ? api.call('param/fields/search-stay', { view: view.view, text })
-      : api.call('param/view/search', { view: view.view, rows: null, fields: text })
+  const search = $derived.by(() => {
+    const param = panel?.doc
+    const isStay = panel?.isStay
+    const id = view.view
+    return async (text: string) => {
+      if (param == null) return
+      if (isStay) await api.call('param/fields/search-stay', { view: id, param, text })
+      else await api.call('param/view/search', { view: id, param, rows: null, fields: text })
+    }
+  })
   const toggleModified = () => void search(isModified ? '' : modified).catch(report)
 
   let counted = $state<string>()
@@ -59,19 +82,50 @@
     pin: (change) => void api.call('param/fields/pin', { param, change }).catch(report),
     reset: (path) => void api.call('param/fields/reset', { view: view.view, param, path }).catch(report),
     compare: (path) => void api.call('param/fields/compare', { view: view.view, param, path }).catch(report),
-    searchRows: (text) =>
-      void api.call('param/view/search', { view: view.view, rows: text, fields: null }).catch(report),
+    searchRows: (text) => {
+      if (panel?.doc != null)
+        void api
+          .call('param/view/search', { view: view.view, param: panel.doc, rows: text, fields: null })
+          .catch(report)
+    },
     count:
       settings.ParamEditor_Field_Context_Display_Field_Value_Distribution === false
         ? undefined
         : (name) => (counted = name),
     massEdit: (how, field) => massEditField(api, view.view, how, field),
+    nameTarget: (path) => setNameTarget(api.id, path),
   })
+
+  let clicked = $state.raw<{ row: number; path: string; onName: boolean }>()
+  function menu(row: PropertyRow, onName: boolean, panel: FieldsPanel, param: string): MenuItem[] {
+    const items = fieldMenu(row, panel, actions(param))
+    const id = panel.target?.objects[0]
+    if (panel.isStay || row.widget.kind === 'Group' || id === undefined) return items
+    clicked = { row: id, path: row.path, onName }
+    const details: MenuItem = row.path === 'ID' || row.path === 'Name' ? { heading: row.name } : { fields: information }
+    return [
+      {
+        label: t('PARAM_FieldWindow_Context_Info_Header'),
+        items: [
+          details,
+          {
+            label: t('PARAM_FieldWindow_Context_Action_Copy_Field_Name'),
+            onselect: () => void platform.writeClipboard(row.name).catch(report),
+          },
+        ],
+      },
+      ...items,
+    ]
+  }
 
   defineShortcuts([
     { id: 'ParamEditor_Focus_Searchbar', context: 'param/fields', run: () => (field ? field.focus() : false) },
   ])
 </script>
+
+{#snippet information()}
+  {#if clicked}<FieldInformation {api} {...clicked} />{/if}
+{/snippet}
 
 {#if answer.error && !panel}
   <ErrorPanel error={answer.error} onretry={answer.refresh} />
@@ -82,22 +136,24 @@
   {const error = $derived(
     panel.searchError === null ? undefined : `${t('PARAM_SE_Error_Search_Header')} ${panel.searchError}`,
   )}
-  <div class="fields">
+  <div class={['fields', { compact: settings.ParamEditor_Enable_Compact_Mode }]}>
     <div class="top">
       <Menu
         icon="Cogs"
         label={t('PARAM_FieldWindow_Options')}
         items={() => cogMenu(settings, panel.isStay, set, { modified: isModified, toggle: toggleModified })}
       />
-      <SearchField
-        bind:this={field}
-        value={panel.search}
-        onfilter={search}
-        {error}
-        label={t('PARAM_FieldWindow_Search_Label')}
-        placeholder={t('PARAM_FieldWindow_Search_Hint')}
-        tip={error ?? t('PARAM_FieldWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
-      />
+      {#key panel.doc}
+        <SearchField
+          bind:this={field}
+          value={panel.search}
+          onfilter={search}
+          {error}
+          label={t('PARAM_FieldWindow_Search_Label')}
+          placeholder={t('PARAM_FieldWindow_Search_Hint')}
+          tip={error ?? t('PARAM_FieldWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
+        />
+      {/key}
       {#if !panel.isStay}
         <Autofill {api} part="Fields" onfill={(text) => void search(text).catch(report)} />
         <IconButton
@@ -123,15 +179,18 @@
     {/if}
     <div class="grid">
       <PropertyGrid
+        bind:this={grid}
         {target}
         {history}
         label={t('PARAM_FieldWindow_Title')}
+        helpOnIcon={settings.ParamEditor_Field_List_Tooltip_Mode === 0}
+        highlightChanges={look.Interface_Vanilla_Highlight}
         background={settings.ParamEditor_Field_List_Display_Modified_Field_Bg}
         outdated={mine}
         frozen={!panel.isStay && settings.ParamEditor_Field_List_Pinned_Stay_Visible
           ? (row) => row.widget.kind !== 'Group'
           : undefined}
-        menu={(row) => fieldMenu(row, panel, actions(param))}
+        menu={(row, onName) => menu(row, onName, panel, param)}
         onnavigate={(command) => void navigate(command, api.id).catch(report)}
         bind:open={() => closed[param] ?? [], (paths) => (closed[param] = paths)}
       />
@@ -145,6 +204,11 @@
 {/if}
 
 <style>
+  .fields.compact {
+    --kit-control: 1.3rem;
+    --kit-gap: 0.15rem;
+  }
+
   .fields {
     display: flex;
     flex-direction: column;

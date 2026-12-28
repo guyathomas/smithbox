@@ -1,6 +1,6 @@
 import type { Component } from 'svelte'
 import { expect, test, vi } from 'vitest'
-import { userEvent } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { ApiError, projectApi, type ListRow } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
@@ -15,6 +15,7 @@ import type {
   ReportState,
 } from '../../../bindings/ed-param/finders_compare'
 import Comparison from './Comparison.svelte'
+import { help } from '../ui_mass_edit/testing'
 import { findValue } from './find'
 import { newForm, onlyField, rowIndex, searchOf, termOf } from './finders'
 import Finders from './Finders.svelte'
@@ -295,6 +296,27 @@ test('a rule is changed when its field is left, and shows why it failed', async 
   await expect
     .element(first.getByRole('button', { name: 'PARAM_ModifiedFilter_Rule_Move_Up_TT' }))
     .toHaveAttribute('aria-disabled', 'true')
+})
+
+test('a rule can build both selectors without offering itself as a row filter', async () => {
+  const rows = help.filters.find((entry) => entry.name === 'modified' && entry.kind === 'Rows')!
+  const { view, sent } = await setup(ModifiedFilter, {
+    'param/mass-edit/help': () => ({ ...help, filters: [...help.filters, { ...rows, name: 'modifiedfilter' }] }),
+  })
+  const first = view.getByRole('group', { name: 'Rule 1' })
+  const menu = page.getByRole('dialog')
+  await first.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Select_Params' }).click()
+  await menu.getByRole('button', { name: 'modified', exact: true }).click()
+  await vi.waitFor(() =>
+    expect(sent('param/filter/change')).toEqual([{ change: { kind: 'Edit', rule: 21, params: 'modified' } }]),
+  )
+  await first.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Select_Rows' }).click()
+  await menu.getByRole('textbox', { name: 'id: row id' }).fill('101')
+  await expect.element(menu.getByRole('button', { name: 'modifiedfilter' })).not.toBeInTheDocument()
+  await menu.getByRole('button', { name: 'id', exact: true }).click()
+  await vi.waitFor(() =>
+    expect(sent('param/filter/change').at(-1)).toEqual({ change: { kind: 'Edit', rule: 21, rows: 'id 101' } }),
+  )
 })
 
 test('all rules are only removed after a question', async () => {

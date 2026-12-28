@@ -8,6 +8,7 @@
 
 mod commands;
 pub(crate) mod fields;
+mod information;
 mod provider;
 mod rows;
 mod search;
@@ -20,11 +21,12 @@ use sb_contract::Registry;
 
 pub use commands::{FieldsPanel, PinChange};
 pub use fields::ID;
-pub use provider::{rows_of_fields, ROW, STAY};
+pub use provider::{flat_fields, rows_of_fields, ROW, STAY};
 pub(crate) use rows::comparable;
 
 pub fn register(r: &mut Registry) {
     r.provider(ROW, Arc::new(provider::ParamFields));
     r.provider(STAY, Arc::new(provider::ParamFields));
     commands::register(r);
+    information::register(r);
 }

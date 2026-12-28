@@ -18,11 +18,13 @@
   interface Props {
     api: ProjectApi
     part: Exclude<Part, 'Operation'>
+    /** Rule editors cannot offer a selector that refers back to the rule being edited. */
+    excludeFilter?: string
     /** Gets what was written once it is complete, and with what the menu was told to begin. */
     onfill: (text: string, begun: string) => void
   }
 
-  let { api, part, onfill }: Props = $props()
+  let { api, part, onfill, excludeFilter }: Props = $props()
 
   const titles: Record<typeof part, string> = {
     Command: 'PARAM_MassEdit_AutoFill_Add_Command',
@@ -54,7 +56,10 @@
     error = undefined
     try {
       await go([])
-      help = await helpOf(api)
+      const choices = await helpOf(api)
+      help = excludeFilter
+        ? { ...choices, filters: choices.filters.filter(({ name }) => name !== excludeFilter) }
+        : choices
       await go([{ written: begun, sections: sections(help, begun ? 'Operation' : part) }])
     } catch (reason) {
       error = reason

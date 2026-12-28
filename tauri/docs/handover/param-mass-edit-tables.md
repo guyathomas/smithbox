@@ -33,10 +33,11 @@ answered. What each does differently from the C#, and why, is at the top of its 
 - `mass_edit_engine::operate` gives a value of the field's type, but doesn't know how many bits the field has. Ask `check_field` before writing it.
 - The MCP server can use `apply` and `preview` as they are: the engine holds no state of the interface.
 
+Scripts can select rows by a linked text (`fmg`) or by the Modified Filter (`modifiedfilter`). See the previews in
+`ed-param/tests/references.rs` and `ed-param/tests/finders_compare.rs`.
+
 ## Not there
 
-- The searches `fmg` and `modifiedfilter` inside a mass edit. The first finds nothing and gives a warning. For the second, `param-finders-data-transfer.md`
-  says what a `SearchContext` lacks.
 - The button that writes the group names into the C# source, for developers (`ParamDebugTools.DisplayQuickTableNameExport`).
 - Widths of columns that the user sets, as in the other lists.
 

@@ -31,4 +31,9 @@ export default defineTools({
     category: 'EDITOR_ToolCategory_Validation',
     load: () => import('./Coverage.svelte'),
   },
+  'text/reload': {
+    title: 'GAMELINK_Files_TextTitle',
+    category: 'EDITOR_ToolCategory_Validation',
+    load: () => import('./FileChecks.svelte'),
+  },
 })

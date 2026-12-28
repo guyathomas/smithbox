@@ -52,7 +52,7 @@
 //!
 //! Nothing is refused while the params are saved, as a save has its own copy.
 //!
-//! Not there: the search `modifiedfilter`, which fails in a script (see [`crate::search_engine`]).
+//! Row searches use the same text and Modified Filter matches as the row list (see [`crate::search_engine`]).
 
 mod arguments;
 mod commands;
@@ -119,13 +119,28 @@ pub struct ParamStats {
 
 /// Runs a script for a view, as one step of the history. A script that fails is an answer, not an error.
 pub fn apply(project: &mut Project, view: u32, script: &str) -> Result<MassEditResult> {
+    apply_while(project, view, script, || true)
+}
+
+/// Check the caller's lease between commands and just before the grouped
+/// action commits. A lost lease rolls back earlier commands, copied rows
+/// and variables through the same path as a failed command.
+pub fn apply_while(
+    project: &mut Project,
+    view: u32,
+    script: &str,
+    keep_running: impl Fn() -> bool,
+) -> Result<MassEditResult> {
+    if !keep_running() {
+        return Err(AppError::cancelled());
+    }
     let words = project.shared.get::<Localization>();
     let name = words.format("PARAM_Action_Name_Mass_Edit", &[&on_one_line(script, 60)]);
     let description = Description { name, details: Some(script.trim().to_owned()) };
     let before = Kept::of(project);
     let mut failed = None;
     let done = project.group(HISTORY, description, |project| {
-        run(project, view, script).map_err(|stop| match stop {
+        run(project, view, script, keep_running).map_err(|stop| match stop {
             Stop::Error(error) => error,
             Stop::Failed { outcome, text, has_changed } => {
                 failed = Some((outcome, text, has_changed));
@@ -147,7 +162,7 @@ pub fn apply(project: &mut Project, view: u32, script: &str) -> Result<MassEditR
 pub fn preview(project: &mut Project, view: u32, script: &str) -> Result<MassEditResult> {
     let words = project.shared.get::<Localization>();
     let before = Kept::of(project);
-    let done = project.trial(|project| Ok(run(project, view, script)));
+    let done = project.trial(|project| Ok(run(project, view, script, || true)));
     before.put_back(project);
     match done? {
         Ok(done) => {

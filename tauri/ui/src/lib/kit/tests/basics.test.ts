@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { ApiError } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
-import { Checkbox, ColorField, Combo, icons, look, SearchField, setTexts, setTheme, startKit, t } from '..'
+import { Checkbox, ColorField, Combo, icons, look, SearchField, setLook, setTexts, setTheme, startKit, t } from '..'
 import { fromHex, fromHsv, toHex, toHsv } from '../color'
 import { format } from '../format'
 import { themes } from '../gallery/assets'
@@ -55,6 +55,23 @@ test('the kit follows the settings of the program', async () => {
   setTheme({})
   expect(variable()).toBe('')
   document.documentElement.style.fontSize = ''
+})
+
+test('only compensate for the webview pixel ratio when DPI scaling is off', () => {
+  const root = document.documentElement
+  const before = { ...look }
+  try {
+    vi.stubGlobal('devicePixelRatio', 2)
+    setLook({ Interface_UI_Scale: 1.5, Interface_Font_Size: 16, Interface_Scale_by_DPI: true })
+    expect(root.style.fontSize).toBe('24px')
+    expect(root.style.getPropertyValue('--kit-search-width')).toBe('120px')
+    setLook({ Interface_Scale_by_DPI: false })
+    expect(root.style.fontSize).toBe('12px')
+    expect(root.style.getPropertyValue('--kit-search-width')).toBe('60px')
+  } finally {
+    vi.unstubAllGlobals()
+    setLook(before)
+  }
 })
 
 test('the colours before the theme arrives are those of the C# program', () => {
@@ -133,6 +150,41 @@ test('SearchField waits, drops old answers and clears by Escape', async () => {
   expect(onleave).toHaveBeenCalled()
   await page.getByRole('checkbox').click()
   expect(onfilter).toHaveBeenLastCalledWith('x', true)
+})
+
+test('the width button updates the shared setting and hiding it always stretches the filter', async () => {
+  const before = { ...look }
+  const set = vi.fn()
+  mockBackend({
+    'settings/set': ({ values }) => {
+      set(values)
+      setLook(values)
+      return null
+    },
+  })
+  try {
+    setLook({
+      Interface_UI_Scale: 1,
+      Interface_Display_Searchbar_Minimize: true,
+      Interface_Searchbar_Fixed_Width: true,
+    })
+    const page = await render(SearchField, { value: 'text', onfilter: () => {}, label: 'Filter' })
+    const input = page.getByLabelText('Filter', { exact: true })
+    const width = () => input.element().getBoundingClientRect().width
+    const toggle = page.getByRole('button', { name: 'EDITOR_Search_Size_Toggle_TT' })
+    expect(width()).toBeCloseTo(80, 0)
+    await toggle.click()
+    expect(set).toHaveBeenCalledWith({ Interface_Searchbar_Fixed_Width: false })
+    await vi.waitFor(() => expect(width()).toBeGreaterThan(80))
+    await toggle.click()
+    await vi.waitFor(() => expect(width()).toBeCloseTo(80, 0))
+    setLook({ Interface_Display_Searchbar_Minimize: false })
+    await expect.element(toggle).not.toBeInTheDocument()
+    expect(width()).toBeGreaterThan(80)
+    await expect.element(input).toHaveValue('text')
+  } finally {
+    setLook(before)
+  }
 })
 
 test('a filter that is set elsewhere shows', async () => {

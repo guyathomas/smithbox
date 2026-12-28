@@ -14,7 +14,7 @@
   const view = useView()
   const draft = draftOf(api.id).names
 
-  const answer = resource(() => api.call('param/names/panel', { view: view.view }), {
+  const answer = resource(() => api.call('param/names/panel', { view: view.view, rows: null }), {
     outdated: panelOutdated(api.id, () => view.view),
   })
 </script>

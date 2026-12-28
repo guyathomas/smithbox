@@ -9,6 +9,7 @@ mod container;
 mod copying;
 mod loading;
 mod reading;
+mod refresh;
 mod saving;
 mod source;
 mod vanilla;
@@ -27,8 +28,8 @@ pub use commands::*;
 pub use container::{Container, ContainerFile, ContainerKind, Content, TpfContent};
 pub use copying::{copy_as, copy_as_path, copy_as_problem, copy_to_project};
 pub use loading::{load, open, unload, TextureEditor};
-pub use reading::paths_of;
-pub(crate) use reading::{is_tpf_name, Opened, Reader};
+pub use reading::{is_tpf_name, paths_of};
+pub(crate) use reading::{Opened, Reader};
 pub use saving::{pending_file, SavedWithTextures};
 pub use source::{CopiedTpf, StoredTpfs};
 pub use vanilla::{compare, TpfComparison, VanillaTextures};
@@ -86,6 +87,27 @@ pub fn container_named<'a>(project: &'a Project, name: &str) -> Result<Option<&'
 }
 
 impl TextureBank {
+    /// A companion editor saved a set of texture pixels directly. Mirror
+    /// them without changing IDs or discarding the texture selection. The
+    /// caller holds the project lock and has rejected unsaved documents.
+    pub fn refresh_saved_textures(&mut self, path: &VfsPath, replacements: &HashMap<String, Texture>) {
+        self.generation = self.generation.wrapping_add(1);
+        self.version = self.version.wrapping_add(1);
+        self.own.insert(path.key().to_owned());
+        let Some(container) = self.containers.iter_mut().find(|c| c.entry.path == *path) else { return };
+        for file in container.files_mut() {
+            let Some((textures, _)) = file.parts_mut() else { continue };
+            for texture in textures {
+                if let Some(next) = replacements.get(&texture.name.to_ascii_lowercase()) {
+                    *texture = next.clone();
+                }
+            }
+        }
+        container.is_own = true;
+        let written = container.clone();
+        container.saved(&written, std::iter::empty());
+    }
+
     fn new(generation: u32, own: HashSet<String>) -> Self {
         Self {
             generation,

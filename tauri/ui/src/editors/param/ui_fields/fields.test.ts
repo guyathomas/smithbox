@@ -3,14 +3,15 @@ import { page as screen, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import type { Widget } from '$lib/api'
 import { mockBackend } from '$lib/api/mock'
-import { setTexts } from '$lib/kit'
+import { setLook, setTexts } from '$lib/kit'
 import { fakeProps, refusal, type FakeRow } from '$lib/props/testing'
 import type { FieldsPanel } from '../../../bindings/ed-param/ui_fields'
+import { draftOf } from '../data_transfer/state.svelte'
 import { pageOf } from '../ui_mass_edit/state.svelte'
 import { help } from '../ui_mass_edit/testing'
 import Panel from './Panel.test.svelte'
 
-setTexts({})
+setTexts({ PARAM_FieldInformation_Range: '{0} to {1}' })
 const number: Widget = { kind: 'Number', step: null }
 const text: Widget = { kind: 'Text', multiline: false }
 const group: Widget = { kind: 'Group' }
@@ -19,15 +20,17 @@ const fields = (): FakeRow[] => [
   { path: 'Name', widget: text, value: ['Kusabimaru'] },
   { path: 'ID', widget: number, value: ['1000'] },
   { path: '-', widget: group, label: '' },
-  { path: 'weight', widget: number, value: ['2.5'] },
+  { path: 'weight', widget: number, value: ['2.5'], help: 'The weight of this weapon.' },
   { path: 'pad 1', widget: number, value: ['0'] },
 ]
 
-async function setup(change: Partial<FieldsPanel> = {}, view = 0) {
-  const fake = fakeProps({ 1: fields(), 2: fields() })
+async function setup(change: Partial<FieldsPanel> = {}, view = 0, rows = fields()) {
+  const fake = fakeProps({ 1: rows, 2: fields() })
   const panel: FieldsPanel = {
     target: { source: 'param/row', objects: [1], view },
     param: 'EquipParamWeapon',
+    doc: 7,
+    reveal: null,
     isStay: false,
     search: '',
     searchError: null,
@@ -45,7 +48,14 @@ async function setup(change: Partial<FieldsPanel> = {}, view = 0) {
   const mock = mockBackend({
     ...fake.handlers,
     'param/fields/panel': () => panel,
-    'param/view/search': ({ fields }) => {
+    'param/fields/information': () => ({
+      name: 'weight / Weight',
+      description: 'How much it weighs',
+      attributes: { kind: 'UInt16', range: ['0', '65535'], bits: null, length: null },
+    }),
+    'platform/write-clipboard': () => null,
+    'param/view/search': ({ param, fields }) => {
+      if (param !== undefined && param !== panel.doc) return null
       if (fields !== null) panel.search = fields
       changed()
       return null
@@ -70,6 +80,7 @@ async function setup(change: Partial<FieldsPanel> = {}, view = 0) {
   return {
     fake,
     mock,
+    settings,
     page,
     panel,
     changed,
@@ -125,11 +136,50 @@ test('without a row there is a hint, and what was typed is not lost', async () =
   ])
 })
 
+test('switching documents discards the draft search for the previous one', async () => {
+  const { page, sent, panel, changed } = await setup()
+  const search = page.getByRole('textbox', { name: 'PARAM_FieldWindow_Search_Label' })
+  // Issue both events in the same turn, even on a slow browser.
+  const input = search.element() as HTMLInputElement
+  input.value = 'wei'
+  input.dispatchEvent(new Event('input', { bubbles: true }))
+  panel.doc = 9
+  panel.param = 'NpcParam'
+  panel.search = 'hp'
+  changed()
+  await expect.element(search).toHaveValue('hp')
+  await search.fill('guard')
+  await vi.waitFor(() => expect(sent('param/view/search').at(-1)).toMatchObject({ param: 9, fields: 'guard' }))
+  expect(sent('param/view/search')).not.toContainEqual(expect.objectContaining({ param: 9, fields: 'wei' }))
+})
+
+test('a finder jump waits for the right row before scrolling its fields', async () => {
+  const { field, fake, panel, changed } = await setup()
+  await expect.element(field('weight')).toBeVisible()
+  fake.objects[2] = Array.from({ length: 200 }, (_, i) => ({ path: `field${i}`, widget: number, value: [String(i)] }))
+  panel.target = { source: 'param/row', objects: [2], view: 0 }
+  panel.reveal = { request: 1, path: 'field191', group: null }
+  changed()
+  await expect.element(field('field191')).toHaveValue('191')
+  panel.reveal = { request: 2, path: 'field1', group: null }
+  changed()
+  await expect.element(field('field1')).toHaveValue('1')
+})
+
+test('a field can be set as the target of row name manipulation', async () => {
+  const { page } = await setup()
+  await page.getByRole('rowheader', { name: 'weight' }).click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_Comparison_Name_Manipulation' }).click()
+  await page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_Action_Set_Target_Field' }).click()
+  expect(draftOf(1).names.target).toBe('weight')
+  expect(draftOf(1).names.edit).toBe('inherit')
+})
+
 test('the search', async () => {
   const { page, sent, panel, changed } = await setup()
   const search = page.getByRole('textbox', { name: 'PARAM_FieldWindow_Search_Label' })
   await search.fill('wei')
-  await vi.waitFor(() => expect(sent('param/view/search')).toEqual([{ view: 0, rows: null, fields: 'wei' }]))
+  await vi.waitFor(() => expect(sent('param/view/search')).toEqual([{ view: 0, param: 7, rows: null, fields: 'wei' }]))
   await expect.element(page.getByRole('status')).toBeVisible()
   panel.searchError = 'bad pattern'
   changed()
@@ -143,6 +193,70 @@ test('the search', async () => {
   await vi.waitFor(() => expect(panel.search).toBe(''))
 })
 
+test('the information menu distinguishes a name from its value and copies the internal name', async () => {
+  const { page, field, sent } = await setup()
+  const info = page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_Info_Header' })
+  const heading = page.getByRole('rowheader', { name: 'weight', exact: true })
+  await heading.click({ button: 'right' })
+  expect(sent('param/fields/information')).toHaveLength(0)
+  await info.click()
+  await expect.element(page.getByText('weight / Weight')).toBeVisible()
+  await expect.element(page.getByText('How much it weighs')).toBeVisible()
+  expect(sent('param/fields/information')).toEqual([{ row: 1, path: 'weight' }])
+  await page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_Action_Copy_Field_Name' }).click()
+  await vi.waitFor(() => expect(sent('platform/write-clipboard')).toEqual(['weight']))
+  await field('weight').click({ button: 'right' })
+  await info.click()
+  await expect.element(page.getByText('UInt16')).toBeVisible()
+  await expect.element(page.getByText('0 to 65535')).toBeVisible()
+  await expect.element(page.getByText('How much it weighs')).not.toBeInTheDocument()
+})
+
+test('a real field named ID gets its own information and copies the unsuffixed name', async () => {
+  const { page, sent } = await setup({}, 0, [...fields(), { path: 'ID#2', name: 'ID', widget: number, value: ['1'] }])
+  await page.getByRole('rowheader', { name: 'ID#2', exact: true }).click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_Info_Header' }).click()
+  await vi.waitFor(() => expect(sent('param/fields/information')).toEqual([{ row: 1, path: 'ID#2' }]))
+  await page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_Action_Copy_Field_Name' }).click()
+  await vi.waitFor(() => expect(sent('platform/write-clipboard')).toEqual(['ID']))
+})
+
+test('the click setting offers help on the icon only for fields with a description', async () => {
+  const { page, settings, mock } = await setup()
+  const icon = page.getByRole('button', { name: 'EDITOR_Help_Button_TT' })
+  const change = (mode: number) => {
+    settings.ParamEditor_Field_List_Tooltip_Mode = mode
+    mock.emit({ kind: 'settings-changed', keys: ['ParamEditor_Field_List_Tooltip_Mode'] })
+  }
+  await expect.element(page.getByText('weight', { exact: true })).toBeVisible()
+  await expect.element(icon).not.toBeInTheDocument()
+  change(0)
+  await icon.click()
+  await expect
+    .element(page.getByRole('dialog', { name: 'weight' }))
+    .toHaveTextContent('weight The weight of this weapon.')
+  change(1)
+  await expect.element(icon).not.toBeInTheDocument()
+  await expect.element(page.getByRole('dialog', { name: 'weight' })).not.toBeInTheDocument()
+})
+
+test('turning off vanilla highlighting keeps the ability to revert', async () => {
+  const { fake, mock, field, page } = await setup()
+  const weight = fake.objects[1]!.find((row) => row.path === 'weight')!
+  weight.cells = [{ text: ['2.5'], differs: true }]
+  fake.changed(mock)
+  const mark = () => field('weight').element().closest('[role="cell"]')?.getAttribute('data-mark')
+  await vi.waitFor(() => expect(mark()).toBe('modified'))
+  try {
+    setLook({ Interface_Vanilla_Highlight: false })
+    await vi.waitFor(() => expect(mark()).toBeNull())
+    await field('weight').click({ button: 'right' })
+    await expect.element(page.getByRole('menuitem', { name: 'PROPS_Revert' })).toBeVisible()
+  } finally {
+    setLook({ Interface_Vanilla_Highlight: true })
+  }
+})
+
 test('the menu of a field', async () => {
   const { page, sent } = await setup({ pins: ['pad 1', 'weight'] })
   const open = async (name: string, header: string, item: string) => {
@@ -152,7 +266,9 @@ test('the menu of a field', async () => {
   }
   const param = 'EquipParamWeapon'
   await open('pad 1', 'Search_Header', 'Add_to_Searchbar')
-  await vi.waitFor(() => expect(sent('param/view/search')).toEqual([{ view: 0, rows: 'prop pad\\s1 ', fields: null }]))
+  await vi.waitFor(() =>
+    expect(sent('param/view/search')).toEqual([{ view: 0, param: 7, rows: 'prop pad\\s1 ', fields: null }]),
+  )
   await open('weight', 'Pin_Header', 'Pin_Up')
   await vi.waitFor(() => expect(sent('param/fields/pin')).toEqual([{ param, change: { kind: 'Up', field: 'weight' } }]))
   await open('weight', 'Value_Header', 'Reset_to_Vanilla_Count')
@@ -227,7 +343,7 @@ test('the menu of a field leads to the command palette', async () => {
 test('a stay param has its own search and no pins', async () => {
   const { page, sent } = await setup({ isStay: true, target: { source: 'param/stay', objects: [1], view: 0 } })
   await page.getByRole('textbox', { name: 'PARAM_FieldWindow_Search_Label' }).fill('wei')
-  await vi.waitFor(() => expect(sent('param/fields/search-stay')).toEqual([{ view: 0, text: 'wei' }]))
+  await vi.waitFor(() => expect(sent('param/fields/search-stay')).toEqual([{ view: 0, param: 7, text: 'wei' }]))
   expect(page.getByRole('button', { name: 'PARAM_FieldWindow_CogMenu_Filter_By_Modified' }).query()).toBeNull()
   expect(page.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Select_Fields' }).query()).toBeNull()
   await page.getByRole('rowheader', { name: 'weight', exact: true }).click({ button: 'right' })

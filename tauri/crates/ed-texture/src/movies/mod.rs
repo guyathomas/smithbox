@@ -11,6 +11,7 @@ mod commands;
 pub mod config;
 pub mod details;
 pub mod edit;
+mod file_checks;
 pub mod icons;
 pub mod images;
 pub mod injector;
@@ -28,4 +29,5 @@ pub use commands::*;
 pub fn register(r: &mut Registry) {
     r.service::<dyn SavedWithTextures>(Arc::new(bank::Movies));
     commands::register(r);
+    file_checks::register(r);
 }

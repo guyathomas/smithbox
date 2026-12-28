@@ -45,6 +45,8 @@ export type FieldLayoutUnsortedPlacement = number;
 
 export type FmgImportType = number;
 
+export type FontSlot = "English_Font" | "Arabic_Font" | "Additional_Font_1" | "Additional_Font_2" | "Additional_Font_3" | "Additional_Font_4" | "Additional_Font_5";
+
 export type GetSettings = { 
 /**
  * All settings without it.
@@ -175,6 +177,7 @@ export const kinds = {
   'settings/keybinds': 'query',
   'settings/theme': 'query',
   'settings/localization': 'query',
+  'settings/font': 'task',
 } as const
 
 declare module '$lib/api' {
@@ -184,5 +187,8 @@ declare module '$lib/api' {
     'settings/keybinds': { args: null; result: KeybindTable }
     'settings/theme': { args: null; result: ThemeInfo }
     'settings/localization': { args: null; result: LocalizationTable }
+  }
+  interface AppTasks {
+    'settings/font': { args: FontSlot; result: ArrayBuffer }
   }
 }

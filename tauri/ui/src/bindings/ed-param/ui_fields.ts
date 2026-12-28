@@ -12,6 +12,8 @@ param: string,
  */
 path: string | null, };
 
+export type DescribeParamField = { row: number, path: string, };
+
 export type FieldsOf = { view: number, };
 
 /**
@@ -26,7 +28,11 @@ target: Target | null,
 /**
  * The name of the param or stay param.
  */
-param: string | null, isStay: boolean, search: string, 
+param: string | null, 
+/**
+ * The search box belongs to this document, also while the selection changes.
+ */
+doc: DocId | null, reveal: RevealField | null, isStay: boolean, search: string, 
 /**
  * Why the search doesn't work. Then every field is shown.
  */
@@ -48,6 +54,14 @@ pins: Array<string>,
  */
 resettable: number, compareField: string | null, version: number, docs: Array<DocId>, };
 
+export type ParamFieldAttributes = { 
+/**
+ * The storage type, as displayed by ImGui_DisplayPropertyInfo.
+ */
+kind: string, length: number | null, bits: number | null, range: [string, string] | null, };
+
+export type ParamFieldInformation = { name: string, description: string | null, attributes: ParamFieldAttributes | null, };
+
 /**
  * A field is given by its name.
  */
@@ -65,7 +79,13 @@ export type ResetFields = { view: number,
  */
 param: string, path: string, };
 
-export type SearchStayFields = { view: number, text: string, };
+export type RevealField = { request: number, path: string, 
+/**
+ * Only this group has to be expanded to show the field.
+ */
+group: string | null, };
+
+export type SearchStayFields = { view: number, param?: DocId, text: string, };
 
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {
@@ -74,6 +94,7 @@ export const kinds = {
   'param/fields/pin': 'edit',
   'param/fields/reset': 'edit',
   'param/fields/compare': 'edit',
+  'param/fields/information': 'query',
 } as const
 
 declare module '$lib/api' {
@@ -83,5 +104,6 @@ declare module '$lib/api' {
     'param/fields/pin': { args: PinFields; result: null }
     'param/fields/reset': { args: ResetFields; result: Changes | null }
     'param/fields/compare': { args: CompareField; result: null }
+    'param/fields/information': { args: DescribeParamField; result: ParamFieldInformation }
   }
 }

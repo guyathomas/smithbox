@@ -9,6 +9,7 @@
   import Changes from './Changes.svelte'
   import Choice from './Choice.svelte'
   import Source from './Source.svelte'
+  import type { FolderSetting } from './folder'
   import type { MergeForm } from './state.svelte'
   import ExtraFiles from './ExtraFiles.svelte'
   import type { MergeEditor, SourceKind } from './types'
@@ -24,6 +25,7 @@
     onconflicts: (conflicts: number) => void
     extensions: string[]
     sourcePrefix?: string
+    folder?: FolderSetting
     sources?: SourceKind[]
     /** Options that only this editor has. */
     options?: Snippet<[MergeFrom['kind']]>
@@ -45,6 +47,7 @@
     onconflicts,
     extensions,
     sourcePrefix,
+    folder,
     sources = ['Project', 'Folder', 'File'],
     options,
     analyse,
@@ -122,6 +125,7 @@
     {extensions}
     {sources}
     prefix={sourcePrefix}
+    {folder}
     place="{editor}-merge"
     onkind={(next) => {
       onsource(sources.indexOf(next))

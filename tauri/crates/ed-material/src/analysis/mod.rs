@@ -1,6 +1,7 @@
 //! What is told about materials: a summary of one, the checks, the search with its mass edit, and materials as JSON.
 
 mod checks;
+mod file_checks;
 mod preview;
 mod search;
 mod shader;
@@ -29,6 +30,7 @@ pub fn register(r: &mut Registry) {
     r.query("material/binders", binders);
     r.query("material/file", file);
     checks::register(r);
+    file_checks::register(r);
     preview::register(r);
     search::register(r);
     shader::register(r);

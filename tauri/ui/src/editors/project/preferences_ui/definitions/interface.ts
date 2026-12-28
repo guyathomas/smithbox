@@ -37,7 +37,7 @@ const railColors = [projectEditor, ...editors, settingsEditor].map(({ id, title 
   },
 }))
 
-const fontPath = (key: KeyOf<string>) => path(key, font, { note: () => t('PREF_Font_Not_Used_Yet') })
+const fontPath = (key: KeyOf<string>) => path(key, font, { note: () => t('PREF_Font_Fallback') })
 
 export const interface_: Section[] = [
   {
@@ -49,7 +49,7 @@ export const interface_: Section[] = [
         { reset: resetTo('Interface_UI_Scale', 1, 'PREF_Theme_Reset') },
       ),
       check('Interface_Scale_by_DPI', {
-        note: () => `DPI: ${Math.round(devicePixelRatio * 100)}%\n${t('PREF_DPI_Always')}`,
+        note: () => `DPI: ${Math.round(devicePixelRatio * 100)}%`,
       }),
       number('Interface_Font_Size', { min: 8, max: 32, perUnit: 1 }),
       check('Interface_Alias_Wordwrap_General'),

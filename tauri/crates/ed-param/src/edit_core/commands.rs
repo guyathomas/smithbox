@@ -68,13 +68,15 @@ pub fn register(r: &mut Registry) {
     });
     r.edit("param/row/sort", sort);
     r.edit("param/row/rename", |project, args: RenameRows| {
-        set(project, &args.rows, ParamField::Name, Value::Text(args.name.clone()))
+        let mut fields = vec![(ParamField::Name, Value::Text(args.name))];
+        if let Some(text) = args.id {
+            fields.push((ParamField::Id, row_id(project, &text)?));
+        }
+        set(project, &args.rows, &fields)
     });
     r.edit("param/row/set-id", |project, args: SetRowId| {
-        let words = project.shared.get::<Localization>();
-        let rules = InputRules::of(&project.shared.get::<Settings>(), None);
-        let id = parse_field(&ParamField::Id, &args.id, rules, &words)?;
-        set(project, &args.rows, ParamField::Id, id)
+        let id = row_id(project, &args.id)?;
+        set(project, &args.rows, &[(ParamField::Id, id)])
     });
     r.edit("param/row/reset", |project, args: OfRows| {
         with_rows(project, &args, |project, doc, rows| Ok(boxed(reset_rows(project, doc, rows)?)))
@@ -168,6 +170,9 @@ pub struct SelectRows {
 #[derive(Debug, Clone, Deserialize, TS)]
 pub struct Search {
     pub view: u32,
+    /// The param displayed when the user typed. Omit for commands aimed at the current selection.
+    #[ts(optional)]
+    pub param: Option<DocId>,
     pub rows: Option<String>,
     pub fields: Option<String>,
 }
@@ -233,6 +238,9 @@ pub struct RenameRows {
     #[serde(flatten)]
     pub rows: OfRows,
     pub name: String,
+    /// When the Edit dialog changed both values, apply and undo them together.
+    #[ts(optional)]
+    pub id: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -304,6 +312,12 @@ fn select_rows(project: &mut Project, args: SelectRows) -> Result<()> {
 }
 
 fn search(project: &mut Project, args: Search) -> Result<()> {
+    if let Some(param) = args.param {
+        let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+        if view.param() != Some(param) || view.stay().is_some() {
+            return Ok(());
+        }
+    }
     ParamViews::update(project, args.view, |view| {
         if let Some(text) = args.rows {
             view.set_row_search(text);
@@ -358,10 +372,18 @@ fn with_rows(
     run(project, action)
 }
 
-fn set(project: &mut Project, args: &OfRows, field: ParamField, value: Value) -> Result<Option<Changes>> {
+fn row_id(project: &Project, text: &str) -> Result<Value> {
+    let words = project.shared.get::<Localization>();
+    let rules = InputRules::of(&project.shared.get::<Settings>(), None);
+    parse_field(&ParamField::Id, text, rules, &words)
+}
+
+fn set(project: &mut Project, args: &OfRows, fields: &[(ParamField, Value)]) -> Result<Option<Changes>> {
     with_rows(project, args, |project, _, rows| {
-        let edit = |row: &u32| FieldEdit { row: *row, field, value: value.clone() };
-        Ok(boxed(SetFields::new(project, rows.iter().map(edit).collect())?))
+        let edits = rows.iter().flat_map(|&row| {
+            fields.iter().map(move |(field, value)| FieldEdit { row, field: *field, value: value.clone() })
+        });
+        Ok(boxed(SetFields::new(project, edits.collect())?))
     })
 }
 

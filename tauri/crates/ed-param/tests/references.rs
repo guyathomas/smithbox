@@ -547,6 +547,32 @@ fn the_row_name_tool() {
         world.call("param/references/take-names", json!({ "view": 0, "field": field, "from": from, "append": append }))
     };
     world.show("EquipParamWeapon", &[0, 1, 2]);
+    let panel = world.call("param/names/panel", json!({ "view": 0 })).unwrap();
+    assert!(panel["rowFields"].as_array().unwrap().iter().any(|f| f["path"] == "residentSpEffectId"));
+    let first = world.rows["EquipParamWeapon"][0];
+    // The dialog owns its selection. Its action still targets the old row after switching the view.
+    world.show("SpEffectParam", &[1]);
+    let pinned = |rows: Json| world.call("param/names/panel", json!({ "view": 0, "rows": rows }));
+    let original = pinned(json!([first])).unwrap();
+    assert_eq!(original["param"], panel["param"]);
+    assert_eq!(original["rowFields"], panel["rowFields"]);
+    assert_eq!(original["selected"], 1);
+    assert_ne!(pinned(Json::Null).unwrap()["param"], original["param"]);
+    assert!(pinned(json!([first, world.rows["SpEffectParam"][1]])).is_err());
+    let transfer = |rows: Json, from: Json| {
+        let args = json!({ "view": 0, "rows": rows, "field": "residentSpEffectId", "from": from, "append": null });
+        world.call("param/names/from-reference", args)
+    };
+    assert_eq!(transfer(json!([first]), json!("Rows")).unwrap()["changed"], 1);
+    assert_eq!(world.name("EquipParamWeapon", 0), "Poison");
+    assert_eq!(transfer(json!([first]), json!("Rows")).unwrap()["changed"], 0);
+    world.undo();
+    assert_eq!(world.name("EquipParamWeapon", 0), "Dagger");
+    assert_eq!(transfer(json!([first]), Json::Null).unwrap()["changed"], 1);
+    assert_eq!(world.name("SpEffectParam", 1), "Dagger");
+    world.undo();
+    assert!(transfer(json!([first, world.rows["SpEffectParam"][1]]), Json::Null).is_err());
+    world.show("EquipParamWeapon", &[0, 1, 2]);
     take("residentSpEffectId", json!("Rows"), Json::Null).unwrap();
     assert_eq!(world.names("EquipParamWeapon")[..3], ["Poison", "", "Parrying Dagger"]);
     world.undo();
@@ -1005,6 +1031,12 @@ fn texts_of_values_and_rows() {
 
     // The names of rows
     world.show("EquipParamWeapon", &[0, 1, 2, 3, 4]);
+    let panel = world.call("param/names/panel", json!({ "view": 0 })).unwrap();
+    assert_eq!(panel["rowTexts"], true);
+    let args = json!({ "view": 0, "rows": null, "field": "", "from": "RowTexts", "append": ", " });
+    assert_eq!(world.call("param/names/from-reference", args).unwrap()["changed"], 3);
+    assert_eq!(world.names("EquipParamWeapon"), ["Knife, Dagger II", "", ", Long Sword", ", Great Katana", "Club"]);
+    world.undo();
     let take = |field: &str, from: &str, append: Json| {
         let args = json!({ "view": 0, "field": field, "from": from, "append": append });
         world.call("param/references/take-names", args).unwrap();
@@ -1013,6 +1045,12 @@ fn texts_of_values_and_rows() {
     assert_eq!(world.names("EquipParamWeapon"), ["Knife, Dagger II", "", ", Long Sword", ", Great Katana", "Club"]);
     world.undo();
     world.show("ShopLineupParam", &[0, 1, 2]);
+    let panel = world.call("param/names/panel", json!({ "view": 0 })).unwrap();
+    assert!(panel["textFields"].as_array().unwrap().iter().any(|f| f["path"] == field));
+    let args = json!({ "view": 0, "rows": null, "field": field, "from": "Texts", "append": null });
+    assert_eq!(world.call("param/names/from-reference", args).unwrap()["changed"], 1);
+    assert_eq!(world.names("ShopLineupParam"), ["\n Rune", "", "x"]);
+    world.undo();
     take(field, "Texts", Json::Null);
     assert_eq!(world.names("ShopLineupParam"), ["\n Rune", "", "x"]);
 
@@ -1028,6 +1066,11 @@ fn texts_of_values_and_rows() {
     assert_eq!(find("EquipParamWeapon", "sword", true), [3000]);
     assert_eq!(find("EquipParamWeapon", "fmg dagger", true), [1000]);
     assert_eq!(find("EquipParamWeapon", "fmg Great Katana", false), [4000]);
+    let script = "EquipParamWeapon: fmg Great Katana: Name: = Matched";
+    let result =
+        world.host.edit_project(world.id, |project| ed_param::mass_edit_engine::preview(project, 0, script)).unwrap();
+    assert_eq!(result.changed, 1, "{result:?}");
+    assert_eq!(find("EquipParamWeapon", "name Matched", false), Vec::<i32>::new());
     assert_eq!(find("EquipParamGem", "lion", true), [10]);
 
     // Which documents the list and the panel follow

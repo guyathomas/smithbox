@@ -5,12 +5,12 @@
   import type { TransferReport } from '../../../bindings/ed-param/data_transfer'
   import { panelOutdated } from '../ui_shell_lists/shared'
   import { showReport, type NameEdit } from './actions'
-  import AliasFields from './AliasFields.svelte'
-  import { editNames } from './names'
+  import NameTarget from './NameTarget.svelte'
+  import { editNames, isReference, nameFields, nameUnavailable } from './names'
   import ReplaceFields from './ReplaceFields.svelte'
   import Report from './Report.svelte'
   import Section from './Section.svelte'
-  import { aliasOf, draftOf } from './state.svelte'
+  import { targetOf, draftOf } from './state.svelte'
 
   interface Props {
     api: ProjectApi
@@ -29,6 +29,10 @@
     Insert: 'PARAM_RowNameManip_Action_Insert_Row_Name',
     Replace: 'PARAM_RowNameManip_Action_Replace',
     Alias: 'PARAM_RowNameManip_Action_Inherit_Name_From_Alias',
+    Give: 'PARAM_RowNameManip_Action_Proliferate_Name',
+    Rows: 'PARAM_RowNameManip_Action_Inherit_Name_From_Ref',
+    Texts: 'PARAM_RowNameManip_Action_Inherit_Name_From_FMG',
+    RowTexts: 'PARAM_RowWindow_Context_Action_Inherit_Name_From_Row_FMG',
   }
 
   let open = $state(true)
@@ -41,15 +45,16 @@
   })
 
   const draft = $derived(draftOf(api.id).names)
-  const panel = resource(() => api.call('param/names/panel', { view }), {
+  const panel = resource(() => api.call('param/names/panel', { view, rows }), {
     outdated: (event, value) => panelOutdated(api.id, () => view)(event, value),
   })
-  const alias = $derived(aliasOf(draft, panel.value))
+  const fields = $derived(nameFields(panel.value, edit))
+  const target = $derived(targetOf(draft, fields))
   const text = $derived(t(edit === 'Remove' ? 'PARAM_RowNames_Text_To_Remove' : 'PARAM_RowNameManip_Text_to_Add'))
   let said = $state.raw<TransferReport>()
 
   async function apply() {
-    const report = await editNames(api, { view, rows }, edit, draft, alias)
+    const report = await editNames(api, { view, rows }, edit, draft, target)
     // It stays open when no name changed
     if (report && !report.changed) {
       said = report
@@ -64,15 +69,15 @@
   bind:open
   title={t(titles[edit])}
   apply={t(titles[edit])}
-  blocked={edit === 'Alias' && !alias && t('PARAM_RowNames_No_Alias_Fields')}
+  blocked={nameUnavailable(edit, panel.value, target)}
   onapply={apply}
 >
   <div class="content">
     <p>{t('PARAM_RowWindow_Context_Row_Selection_Count_TT', rows.length)}</p>
     {#if edit === 'Replace'}
       <ReplaceFields {draft} />
-    {:else if edit === 'Alias'}
-      {#if panel.value}<AliasFields {draft} fields={panel.value.aliasFields} />{/if}
+    {:else if edit === 'Alias' || isReference(edit)}
+      {#if panel.value}<NameTarget {draft} {fields} />{/if}
     {:else}
       <Section title={text}>
         <TextField value={draft.text} label={text} oncommit={(text) => void (draft.text = text)} />

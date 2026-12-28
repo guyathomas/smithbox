@@ -4,6 +4,7 @@ import type { CsvPanel, NamesFormat, NamesFrom, NamesPanel } from '../../../bind
 import type { RowNameScope } from '../../../bindings/ed-tools/row_names'
 import type { NameEdit } from './actions'
 import type { Live, MenuSettings } from './live.svelte'
+import { nameUnavailable } from './names'
 import { NAME, type RowKind } from './state.svelte'
 
 /** Without a field an action is for all of them. */
@@ -237,11 +238,11 @@ export function nameItems(
       ),
     ]),
     menu('PARAM_RowNameManip_Inherit_Tab', [
-      row(
-        'Inherit_Name_From_Alias',
-        () => edit('Alias'),
-        !names || (!names.aliasFields.length && t('PARAM_RowNames_No_Alias_Fields')),
-      ),
+      row('Proliferate_Name', () => edit('Give'), nameUnavailable('Give', names)),
+      row('Inherit_Name_From_Ref', () => edit('Rows'), nameUnavailable('Rows', names)),
+      row('Inherit_Name_From_FMG', () => edit('Texts'), nameUnavailable('Texts', names)),
+      row('Inherit_Name_From_Alias', () => edit('Alias'), nameUnavailable('Alias', names)),
+      row('Inherit_Name_From_Row_FMG', () => edit('RowTexts'), nameUnavailable('RowTexts', names)),
     ]),
     row('Replace', () => edit('Replace')),
     item('PARAM_RowNameGen_Context_Action', generate, false, 'PARAM_RowNameGen_Context_Action_TT'),

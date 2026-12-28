@@ -15,6 +15,8 @@ use super::search::{Finder, Hit, Prepared, Search};
 use super::{parsed, show};
 use crate::assets::{ParamAnnotation, ParamAssets};
 use crate::bank::{ParamBanks, ParamDoc};
+use crate::edit_core::{ParamField, ParamViews};
+use crate::search_engine::FieldSearch;
 use crate::ui_fields::fields::paths;
 
 pub fn register(r: &mut Registry) {
@@ -270,6 +272,21 @@ fn go(project: &mut Project, finder: Finder, run: u32, id: u32) -> Result<Option
         found.chosen = Some(id);
     }
     let view = show(project, hit.doc, hit.row)?;
+    let current = project.parts.get::<ParamViews>()?.get(view)?;
+    if let (Some(row), Some(index), Some(path)) = (current.active_row(), hit.field, field.as_ref()) {
+        let filter = current.field_search();
+        let hidden = !filter.is_empty()
+            && FieldSearch::parse(filter, true).run(project, view, row).is_ok_and(|found| {
+                !found.iter().any(|f| matches!(f, ParamField::Column(c) if c.field_index() == index as usize))
+            });
+        let request = project.new_id();
+        ParamViews::update(project, view, |current| {
+            if hidden {
+                current.set_field_search("");
+            }
+            current.field_reveal = Some((request, row, path.clone()));
+        })?;
+    }
     Ok(Some(HitPlace { view, field }))
 }
 

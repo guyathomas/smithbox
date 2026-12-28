@@ -28,6 +28,7 @@ pub fn register(r: &mut Registry) {
     r.query("param/params/panel", panel);
     r.edit("param/params/search", search);
     r.edit("param/params/pin", pin);
+    r.edit("param/params/names-answered", names_answered);
     r.task("param/params/export", |cx, args: ExportParam| export(&cx, args.param));
 }
 
@@ -53,6 +54,10 @@ pub struct Of {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ParamsPanel {
+    /// On first open, offer to import the built-in row names in the configured language.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub name_prompt: Option<RowNamePrompt>,
     pub search: String,
     /// Why the search doesn't work. Then every param is shown.
     pub search_error: Option<String>,
@@ -74,6 +79,34 @@ pub struct ParamsPanel {
     pub docs: Vec<DocId>,
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+pub struct RowNamePrompt {
+    pub language: String,
+    pub label: String,
+}
+
+fn name_prompt(project: &Project) -> Result<Option<RowNamePrompt>> {
+    if app_host::descriptor(project)?.imported_param_row_names {
+        return Ok(None);
+    }
+    let settings = project.shared.get::<Settings>();
+    let language = &settings.param_editor.ParamEditor_Import_Language;
+    let languages = &project.parts.get::<ParamAssets>()?.row_name_languages;
+    let Some(found) = languages.iter().find(|entry| &entry.name == language) else { return Ok(None) };
+    let words = project.shared.get::<Localization>();
+    let label = if words.has(&found.key) { words.get(&found.key) } else { language };
+    Ok(Some(RowNamePrompt { language: language.clone(), label: label.to_owned() }))
+}
+
+/// Both an explicit skip and a successful import end the prompt for this project.
+fn names_answered(project: &mut Project, (): ()) -> Result<()> {
+    app_host::edit_descriptor(project, |descriptor| descriptor.imported_param_row_names = true)?;
+    for (view, _) in project.parts.get::<ParamViews>()?.open_views() {
+        filter_changed(project, view);
+    }
+    Ok(())
+}
+
 fn panel(project: &Project, args: Of) -> Result<ParamsPanel> {
     let banks = project.parts.get::<ParamBanks>()?;
     let view = project.parts.get::<ParamViews>()?.get(args.view)?;
@@ -82,6 +115,7 @@ fn panel(project: &Project, args: Of) -> Result<ParamsPanel> {
     let (found, search_error) = found(project, args.view, &search)?;
     let version = bank.version();
     Ok(ParamsPanel {
+        name_prompt: if bank.docs().len() == 0 { None } else { name_prompt(project)? },
         search,
         search_error,
         found: found.len(),

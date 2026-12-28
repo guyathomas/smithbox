@@ -16,6 +16,7 @@ pub fn register(r: &mut Registry) {
     r.app_query("settings/keybinds", keybinds);
     r.app_query("settings/theme", theme);
     r.app_query("settings/localization", localization);
+    r.app_task("settings/font", super::fonts::font);
 }
 
 /// Some of the settings by their C# names: `Partial<Settings>`.

@@ -27,6 +27,8 @@ pub struct MovieBank {
     open: Vec<OpenMovie>,
     /// The keys of the movies that the project's folder has.
     own: HashSet<String>,
+    /// Movies successfully saved during this editor session. A check never consumes them.
+    pub(super) saved: HashSet<String>,
 }
 
 impl Part for MovieBank {}
@@ -178,7 +180,7 @@ impl SavedWithTextures for Movies {
             }
             self.unload(project);
             let generation = project.new_id();
-            project.parts.insert(MovieBank { generation, open: Vec::new(), own });
+            project.parts.insert(MovieBank { generation, open: Vec::new(), own, saved: HashSet::new() });
             project.parts.insert(config);
             project.parts.insert(MovieImages::default());
             project.parts.insert(IconMovies::default());
@@ -243,6 +245,9 @@ fn pending_file(project: &Project, open: &OpenMovie) -> Result<PendingFile> {
     Ok(PendingFile::new(saved.as_str(), vec![doc], vec![saved.clone()], write).on_saved(move |project| {
         if let Ok(bank) = project.parts.get_mut::<MovieBank>() {
             bank.own.insert(saved.key().to_owned());
+            if bank.find(&saved).is_some_and(|open| open.doc == doc) {
+                bank.saved.insert(saved.key().to_owned());
+            }
         }
     }))
 }

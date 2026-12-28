@@ -290,6 +290,24 @@ fn an_unsaved_param_has_a_mark() {
 }
 
 #[test]
+fn row_name_prompt_uses_the_import_language_and_records_the_answer() {
+    let world = World::new();
+    world.settings(|settings| {
+        settings.ParamEditor_Annotation_Language = "Japanese".to_owned();
+        settings.ParamEditor_Import_Language = "English".to_owned();
+    });
+    assert_eq!(world.panel("params")["namePrompt"]["language"], "English");
+    world.settings(|settings| settings.ParamEditor_Import_Language = "Unavailable".to_owned());
+    assert!(world.panel("params")["namePrompt"].is_null());
+    world.settings(|settings| settings.ParamEditor_Import_Language = "English".to_owned());
+    world.call("param/params/names-answered", Json::Null).unwrap();
+    assert!(world.panel("params")["namePrompt"].is_null());
+    assert!(
+        world.host.shared.get::<sb_core::app_host::Projects>().descriptor("test").unwrap().imported_param_row_names
+    );
+}
+
+#[test]
 fn pinned_params() {
     let world = World::new();
     world.settings(|settings| settings.ParamEditor_Param_List_Display_Categories = false);

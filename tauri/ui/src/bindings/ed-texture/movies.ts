@@ -12,6 +12,8 @@ image: string | null,
  */
 atlas: number | null, };
 
+export type CheckMovies = { view: number, source: MovieSource, };
+
 /**
  * What an edit is about.
  */
@@ -24,6 +26,26 @@ view: number, movie: DocId, frames: MovieFrames,
  * The placements from the outermost instance to the one to edit. Not needed for a label.
  */
 instance: Array<number>, edit: MovieEdit, };
+
+export type GameFileCheck = { 
+/**
+ * Game-facing name, or the file and its binder ID.
+ */
+name: string, 
+/**
+ * File in the game's virtual file system.
+ */
+path: string, modified: boolean, bytes: number | null, error: string | null, 
+/**
+ * Inclusive entry IDs of an FMG. An empty one has no range.
+ */
+range: [number, number] | null, };
+
+export type GameFileChecks = { game: string, 
+/**
+ * Whether the C# source has a profile for this game.
+ */
+supported: boolean, files: Array<GameFileCheck>, };
 
 /**
  * How an import went.
@@ -297,6 +319,8 @@ characters: { [key in number]: MovieCharacter },
  */
 images: Array<MovieImageUse>, };
 
+export type MovieSource = "Selected" | "Saved";
+
 /**
  * What a view shows of the movies. It changes with every `view-changed` of the view.
  */
@@ -357,6 +381,7 @@ export const kinds = {
   'texture/item-icon/scan': 'task',
   'texture/item-icon/state': 'query',
   'texture/item-icon/add': 'task',
+  'texture/reload/check': 'task',
 } as const
 
 declare module '$lib/api' {
@@ -381,5 +406,6 @@ declare module '$lib/api' {
     'texture/movie/image/pixels': { args: MovieImageName; result: ArrayBuffer }
     'texture/item-icon/scan': { args: null; result: boolean }
     'texture/item-icon/add': { args: AddItemIcon; result: ImportReport }
+    'texture/reload/check': { args: CheckMovies; result: GameFileChecks }
   }
 }

@@ -71,6 +71,8 @@ test('choose a matching graph, compare against the game and apply a resolved con
   const sent = (name: string) => mock.calls.filter((c) => c.name === name).map((c) => c.args)
   await screen.getByRole('button', { name: 'HAVOK_Merge_Pick' }).click()
   await expect.element(screen.getByText('Behaviors/c9997.hkx')).toBeVisible()
+  expect(sent('platform/pick-file')[0]).toMatchObject({ folder: '/mods' })
+  expect(sent('platform/pick-file')[0]).not.toHaveProperty('place')
   await screen.getByRole('button', { name: 'HAVOK_Merge_Analyze' }).click()
   await expect.element(screen.getByText('· syncVariableIndex')).toBeVisible()
   expect(sent('behavior/merge/analyse')).toEqual([

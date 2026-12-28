@@ -13,6 +13,8 @@
   danger
   apply={t('UNSAVED_Action_Save_All')}
   cancel={t('UNSAVED_Action_Cancel')}
+  applyTip={t('UNSAVED_Action_Save_All_TT')}
+  cancelTip={t('UNSAVED_Action_Cancel_TT')}
   blocked={!asking && t('UNSAVED_Saving')}
   onapply={() => {
     answerPrompt('save')

@@ -21,4 +21,10 @@ export default defineTools({
     available: hasMovies,
     load: () => import('./ItemIconInjector.svelte'),
   },
+  'texture/reload': {
+    title: 'GAMELINK_Files_ScaleformTitle',
+    category: 'TEXVIEW_ToolCategory_GFX',
+    available: hasMovies,
+    load: () => import('./FileChecks.svelte'),
+  },
 })

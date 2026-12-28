@@ -5,12 +5,12 @@
   import { useView } from '$lib/shell'
   import type { NamesPanel, TransferReport } from '../../../bindings/ed-param/data_transfer'
   import type { NameEdit } from './actions'
-  import AliasFields from './AliasFields.svelte'
-  import { editNames } from './names'
+  import NameTarget from './NameTarget.svelte'
+  import { editNames, nameFields, nameUnavailable } from './names'
   import ReplaceFields from './ReplaceFields.svelte'
   import Report from './Report.svelte'
   import Section from './Section.svelte'
-  import { aliasOf, type NamesDraft } from './state.svelte'
+  import { targetOf, type NamesDraft } from './state.svelte'
 
   let { draft, panel }: { draft: NamesDraft; panel: NamesPanel } = $props()
 
@@ -20,14 +20,15 @@
   let said = $state.raw<TransferReport>()
   let error = $state.raw<ApiError>()
   let busy = $state(false)
-  const alias = $derived(aliasOf(draft, panel))
+  const fields = $derived(nameFields(panel))
+  const target = $derived(targetOf(draft, fields))
 
   async function run(edit: NameEdit | 'Clear') {
     said = error = undefined
     busy = true
     try {
       const rows = { view: view.view, rows: null }
-      said = await afterSelecting(() => editNames(api, rows, edit, draft, alias))
+      said = await afterSelecting(() => editNames(api, rows, edit, draft, target))
     } catch (reason) {
       error = ApiError.from(reason)
     } finally {
@@ -37,11 +38,13 @@
 </script>
 
 {#snippet button(edit: NameEdit | 'Clear', key: string)}
-  {const text = $derived(`PARAM_RowNameManip_Action_${key}`)}
+  {const text = $derived(
+    edit === 'RowTexts'
+      ? 'PARAM_RowWindow_Context_Action_Inherit_Name_From_Row_FMG'
+      : `PARAM_RowNameManip_Action_${key}`,
+  )}
   {const missing = $derived(
-    panel.selected
-      ? edit === 'Alias' && !alias && t('PARAM_RowNames_No_Alias_Fields')
-      : t('PARAM_PasteMenu_No_Selection_Exists'),
+    panel.selected ? nameUnavailable(edit, panel, target) : t('PARAM_PasteMenu_No_Selection_Exists'),
   )}
   <Button tip={t(`${text}_TT`)} disabled={busy || missing} onclick={() => void run(edit)}>{t(text)}</Button>
 {/snippet}
@@ -75,8 +78,8 @@
           />
         </Section>
       {:else if tab === 'inherit'}
-        <p>{t('PARAM_RowNames_Inherit_Alias_Hint')}</p>
-        <AliasFields {draft} fields={panel.aliasFields} />
+        <p>{t('PARAM_RowNames_Inherit_Hint')}</p>
+        <NameTarget {draft} {fields} />
       {:else}
         <p>{t('PARAM_RowNameManip_Replace_Tab_Hint')}</p>
         <ReplaceFields {draft} />
@@ -92,7 +95,11 @@
             {@render button('Remove', 'Remove_Row_Name')}
             {@render button('Insert', 'Insert_Row_Name')}
           {:else if tab === 'inherit'}
+            {@render button('Give', 'Proliferate_Name')}
+            {@render button('Rows', 'Inherit_Name_From_Ref')}
+            {@render button('Texts', 'Inherit_Name_From_FMG')}
             {@render button('Alias', 'Inherit_Name_From_Alias')}
+            {@render button('RowTexts', 'Inherit_Name_From_Row_FMG')}
           {:else}
             {@render button('Replace', 'Replace')}
           {/if}

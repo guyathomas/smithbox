@@ -360,3 +360,28 @@ fn mtd_export_preserves_description_and_conflict_default_can_skip_the_material()
     theirs.description = "mine".into();
     assert_eq!(w.material(id), Material::Mtd(theirs));
 }
+
+#[test]
+fn refreshing_one_saved_map_port_binder_keeps_unsaved_edits_and_rebuilds_the_name_index() {
+    use ed_material::bank::SavedMatbins;
+    use sb_project::vfs::VfsPath;
+    let w = world();
+    let before = w.file("body");
+    let mut changed = file("body");
+    changed.params[1].value = Int(73);
+    let files = vec![
+        BinderFile::new(FileFlags::FLAG1, 0, Some(r"N:\game\body.matbin".into()), changed.to_bytes().unwrap()),
+        BinderFile::new(FileFlags::FLAG1, 1, Some(r"N:\game\stone.matbin".into()), file("stone").to_bytes().unwrap()),
+    ];
+    let saved = SavedMatbins::read(VfsPath::new(PATH).unwrap(), files).unwrap();
+    edit(&w, "body", "Params[1].Value", "12");
+    assert!(w.edit(|p| saved.check(p)).is_err());
+    assert_eq!(body(&w).params[1].value, Int(12));
+    w.undo();
+    w.edit(|p| saved.apply(p)).unwrap();
+    assert_eq!(body(&w).params[1].value, Int(73));
+    assert_ne!(w.file("body"), before);
+    assert!(w.read(|_, b| b.find(before).is_none()));
+    assert_ne!(w.file("stone"), 0);
+    assert!(w.unsaved().is_empty());
+}

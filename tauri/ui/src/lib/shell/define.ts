@@ -33,6 +33,8 @@ export interface Panel {
 }
 
 export interface Tool {
+  /** Earlier command links that open this same tool. */
+  aliases?: readonly string[]
   /** The key of its name. */
   title: string
   /** The key of the heading it is under: `EDITOR_ToolCategory_Data`. */
@@ -76,7 +78,7 @@ export interface Shortcut {
   /** Also while a text has the focus, a search included. Only where the C# program does the same. */
   whileTyping?: boolean
   /** Again and again while the key is held. */
-  repeat?: boolean
+  repeat?: boolean | (() => boolean)
   /** False: it wasn't for this one, and the next that fits is asked. A failure is shown to the user. */
   run: (context: Context) => unknown
 }
@@ -157,6 +159,12 @@ export function editorOfPanel(id: string): string {
 export const panelsOf = (editor: string) => [...panels].filter(([id]) => editorOf(id) === editor)
 /** Also those that a project doesn't have; `shell.toolsOf` leaves them out. */
 export const toolsOf = (editor: string) => [...tools].filter(([id]) => editorOf(id) === editor)
+/** Resolve saved links without showing a second entry in the Tools panel. */
+export function toolId(id: string): string | undefined {
+  if (tools.has(id)) return id
+  return [...tools].find(([, tool]) => tool.aliases?.includes(id))?.[0]
+}
+
 /** The panel that the tools of an editor are in. The shell makes it. */
 export const toolsPanel = (editor: string) => `${editor}/tools`
 

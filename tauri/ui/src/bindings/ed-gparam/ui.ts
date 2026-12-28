@@ -8,6 +8,8 @@ export type AddMissingToGparam = { view: number,
  */
 ids: Array<string> | null, };
 
+export type CheckGameFiles = { view: number, source: GameFileSource, };
+
 export type CopyGparamAs = { view: number, 
 /**
  * The file to copy, as `gparam/files` gives it.
@@ -34,6 +36,28 @@ export type DuplicateGparamValues = { view: number,
  * Null for the IDs that they have plus the offset of the view, as the shortcut does it.
  */
 to: DuplicateGparamTo | null, };
+
+export type GameFileCheck = { 
+/**
+ * Game-facing name, or the file and its binder ID.
+ */
+name: string, 
+/**
+ * File in the game's virtual file system.
+ */
+path: string, modified: boolean, bytes: number | null, error: string | null, 
+/**
+ * Inclusive entry IDs of an FMG. An empty one has no range.
+ */
+range: [number, number] | null, };
+
+export type GameFileChecks = { game: string, 
+/**
+ * Whether the C# source has a profile for this game.
+ */
+supported: boolean, files: Array<GameFileCheck>, };
+
+export type GameFileSource = "Selected" | "Container" | "Modified" | "Vanilla";
 
 export type GparamDuplicate = { 
 /**
@@ -147,6 +171,7 @@ export const kinds = {
   'gparam/values/delete': 'edit',
   'gparam/values/add-first': 'edit',
   'gparam/values/duplicate': 'edit',
+  'gparam/reload/check': 'task',
   'gparam/views': 'query',
   'gparam/view': 'query',
   'gparam/files/status-version': 'query',
@@ -180,5 +205,6 @@ declare module '$lib/api' {
     'gparam/view/open-file': { args: OfGparamView; result: null }
     'gparam/file/copy-as': { args: CopyGparamAs; result: string }
     'gparam/file/delete': { args: DeleteGparamFile; result: boolean }
+    'gparam/reload/check': { args: CheckGameFiles; result: GameFileChecks }
   }
 }

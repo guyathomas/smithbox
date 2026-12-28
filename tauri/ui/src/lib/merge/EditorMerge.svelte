@@ -5,10 +5,11 @@
   import { settingsOf, useView } from '$lib/shell'
   import type { MergeConflicts, MergeFrom } from '../../bindings/ed-text/tools'
   import { editorForm } from './forms.svelte'
+  import type { MergePrefix } from './folder'
   import MergePanel from './MergePanel.svelte'
   import type { FileMergeEditor, SourceKind } from './types'
 
-  type Prefix = 'GparamEditor' | 'TimeActEditor' | 'EmevdEditor' | 'EsdEditor' | 'MaterialEditor' | 'FxEditor'
+  type Prefix = MergePrefix | 'MaterialEditor'
   interface Props {
     editor: FileMergeEditor
     settings: Prefix
@@ -25,6 +26,7 @@
   const sourceKey = `${prefix}_Merge_Source_Type` as const
   const conflictKey = `${prefix}_Merge_Conflict_Mode` as const
   const removeKey = `${prefix}_Merge_Include_Removals` as const
+  const folder = prefix === 'MaterialEditor' ? undefined : (`${prefix}_Merge_Last_Folder` as const)
   const keys = [
     sourceKey,
     conflictKey,
@@ -137,6 +139,7 @@
   {hint}
   {extensions}
   {sourcePrefix}
+  {folder}
   {sources}
   source={saved.values[sourceKey] ?? 0}
   conflicts={saved.values[conflictKey] ?? 0}

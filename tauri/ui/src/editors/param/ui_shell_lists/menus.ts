@@ -8,6 +8,7 @@ import { nameMenu } from '../data_transfer/rowMenu'
 import { searchForReferences } from '../finders_compare/find'
 
 export const paramSettings = [
+  'ParamEditor_Enable_Compact_Mode',
   'ParamEditor_Param_List_Display_Community_Names',
   'ParamEditor_Param_List_Display_Categories',
   'ParamEditor_Param_List_Display_StayParams',
@@ -17,6 +18,9 @@ export const paramSettings = [
 export type ParamSettings = Partial<Pick<Settings, (typeof paramSettings)[number]>>
 
 export const rowSettings = [
+  'ParamEditor_Enable_Compact_Mode',
+  'ParamEditor_Enable_Table_Borders',
+  'ParamEditor_Row_List_Enable_Line_Wrapping',
   'ParamEditor_Row_List_Display_Modified_Row_Bg',
   'ParamEditor_Row_List_Pinned_Stay_Visible',
   'ParamEditor_Row_List_Display_Decorators',

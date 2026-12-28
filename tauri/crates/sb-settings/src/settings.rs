@@ -11,6 +11,7 @@ mod colors;
 mod commands;
 mod escapes;
 mod files;
+mod fonts;
 pub mod json;
 pub mod keybinds;
 pub mod localization;

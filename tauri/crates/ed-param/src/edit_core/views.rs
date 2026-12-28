@@ -32,6 +32,8 @@ impl Default for ParamViews {
 pub struct ParamView {
     param: Option<DocId>,
     stay: Option<DocId>,
+    /// Request number, row and field path of the most recent finder jump.
+    pub(crate) field_reveal: Option<(u32, u32, String)>,
     states: HashMap<DocId, State>,
     /// Where Back leads, the last one at the end.
     past: Vec<(DocId, Option<u32>)>,
@@ -180,6 +182,7 @@ impl ParamView {
     }
 
     fn show(&mut self, param: DocId) {
+        self.field_reveal = None;
         self.changed.active |= self.param != Some(param) || self.stay.is_some();
         self.stay = None;
         self.param = Some(param);
@@ -187,6 +190,7 @@ impl ParamView {
     }
 
     pub fn select_stay(&mut self, stay: DocId) {
+        self.field_reveal = None;
         self.changed.active |= self.stay != Some(stay);
         self.stay = Some(stay);
     }
@@ -201,6 +205,7 @@ impl ParamView {
     }
 
     pub(super) fn set_active(&mut self, row: Option<u32>) {
+        self.field_reveal = None;
         if let Some(state) = self.state_mut() {
             state.set_active(row);
             self.changed.selection = true;
@@ -271,6 +276,7 @@ impl ParamView {
     }
 
     pub fn set_field_search(&mut self, text: impl Into<String>) {
+        self.field_reveal = None;
         if let Some(state) = self.state_mut() {
             state.field_search = text.into();
             self.changed.filter = true;
@@ -442,6 +448,7 @@ impl ParamViews {
             view.param = view.param.and_then(param);
             view.stay = view.stay.and_then(stay);
             view.past.clear();
+            view.field_reveal = None;
         }
         self
     }

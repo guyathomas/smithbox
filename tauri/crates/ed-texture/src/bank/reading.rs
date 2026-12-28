@@ -55,7 +55,7 @@ pub(super) fn data_path(path: &VfsPath) -> Option<VfsPath> {
 }
 
 /// Whether a file in a binder is a TPF, going by its name as C# does.
-pub(crate) fn is_tpf_name(name: &str) -> bool {
+pub fn is_tpf_name(name: &str) -> bool {
     name.to_ascii_lowercase().contains(".tpf")
 }
 
@@ -84,11 +84,11 @@ impl Reader {
 
     /// Opens a container without its files.
     pub(crate) fn open(&self, fs: &dyn FileSystem, path: &VfsPath) -> Result<Opened> {
-        let data = self.data(fs, path)?;
-        let packed = data_path(path).map(|path| self.data(fs, &path)).transpose()?;
-        let opened = match packed {
-            Some(packed) => packed_files(&data, &packed, &self.options).map(|files| Opened::Packed(files, packed)),
-            None => self.open_single(&data),
+        let opened = if let Some(other) = data_path(path) {
+            let [data, packed] = self.files.read_pair(path, &other, |file| self.data(fs, file))?;
+            packed_files(&data, &packed, &self.options).map(|files| Opened::Packed(files, packed))
+        } else {
+            self.open_single(self.data(fs, path)?.as_ref())
         };
         opened.map_err(|error| self.failed("TEXVIEW_DataSetup_Log_Failed_BND4_Read", path.as_str(), error))
     }
@@ -166,16 +166,16 @@ impl Reader {
 
     /// Everything in a binder, to change it and write it again, with the compression around it.
     pub(crate) fn binder(&self, fs: &dyn FileSystem, path: &VfsPath) -> Result<(AnyBinder, DcxType)> {
-        let data = self.data(fs, path)?;
         let read = || -> Result<_> {
-            if let Some(packed) = data_path(path) {
-                let packed = self.data(fs, &packed)?;
+            if let Some(other) = data_path(path) {
+                let [data, packed] = self.files.read_pair(path, &other, |file| self.data(fs, file))?;
                 let binder = match Bxf3::is_bhd(&data, &self.options) {
                     true => AnyBinder::Bxf3(Bxf3::read_with(&data, &packed, &self.options)?),
                     false => AnyBinder::Bxf4(Bxf4::read_with(&data, &packed, &self.options)?),
                 };
                 return Ok((binder, DcxType::None));
             }
+            let data = self.data(fs, path)?;
             let (plain, compression) = unwrap_dcx(&data, &self.options)?;
             let binder = match plain.starts_with(b"BND3") {
                 true => AnyBinder::Bnd3(sb_containers::read_file_with(&plain, &self.options)?.0),
@@ -217,6 +217,16 @@ impl Opened {
 }
 
 impl AnyBinder {
+    pub(super) fn has_ids(&self) -> bool {
+        match self {
+            Self::Bnd3(binder) => binder.format,
+            Self::Bnd4(binder) => binder.format,
+            Self::Bxf3(binder) => binder.format,
+            Self::Bxf4(binder) => binder.format,
+        }
+        .has_ids()
+    }
+
     pub fn files_mut(&mut self) -> &mut Vec<sb_containers::BinderFile> {
         match self {
             Self::Bnd3(binder) => &mut binder.files,

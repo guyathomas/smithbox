@@ -2,6 +2,7 @@
 <script lang="ts">
   import { ApiError, platform, resource, useProject, type ListRow } from '$lib/api'
   import {
+    Button,
     confirm,
     EmptyState,
     ErrorPanel,
@@ -14,15 +15,18 @@
     VirtualList,
   } from '$lib/kit'
   import { defineShortcuts, keyText, report, useView } from '$lib/shell'
+  import { showReport } from '../data_transfer/actions'
+  import { draftOf } from '../data_transfer/state.svelte'
   import Marked from '../finders_compare/Marked.svelte'
   import { paramMarks } from '../finders_compare/marks.svelte'
   import Autofill from '../ui_mass_edit/Autofill.svelte'
   import { paramCog, paramMenu, paramSettings, type Filter, type ParamActions } from './menus'
-  import { listOutdated, panelOutdated, pinnedShown, rowHeight, settingsOf } from './shared'
+  import { listHeight, listOutdated, panelOutdated, pinnedShown, settingsOf } from './shared'
 
   const api = useProject()
   const view = useView()
   const settings = settingsOf(paramSettings)
+  const rowHeight = $derived(listHeight(settings.values.ParamEditor_Enable_Compact_Mode))
 
   const answer = resource(() => api.call('param/params/panel', { view: view.view }), {
     outdated: panelOutdated(api.id, () => view.view),
@@ -30,6 +34,28 @@
   const panel = $derived(answer.value)
   const outdated = listOutdated(api.id, () => view.view)
   const marks = paramMarks()
+  const names = draftOf(api.id).names
+
+  async function answerNames(accept: boolean) {
+    const prompt = panel?.namePrompt
+    if (!prompt || names.answering) return
+    names.answering = true
+    try {
+      const result = accept
+        ? await api.startTask('param/names/import', {
+            param: null,
+            from: { kind: 'App', language: prompt.language },
+          }).done
+        : undefined
+      await api.call('param/params/names-answered')
+      answer.refresh()
+      if (result && (result.notes.length || result.files.length)) await showReport(result)
+    } catch (error) {
+      report(error)
+    } finally {
+      names.answering = false
+    }
+  }
 
   /** The headings that the user closed. */
   let closed = $state<number[]>([])
@@ -89,6 +115,15 @@
     panel.searchError === null ? undefined : `${t('PARAM_SE_Error_Search_Header')} ${panel.searchError}`,
   )}
   <div class="params">
+    {#if panel.namePrompt && view.active}
+      <div class="import" role="group" aria-label={t('PARAM_RowName_Dialog_Prompt', panel.namePrompt.label)}>
+        <p>{t('PARAM_RowName_Dialog_Prompt', panel.namePrompt.label)}</p>
+        <Button disabled={names.answering} onclick={() => void answerNames(true)}>
+          {t('PARAM_RowNames_Import_Now')}
+        </Button>
+        <Button disabled={names.answering} onclick={() => void answerNames(false)}>{t('PARAM_RowNames_Skip')}</Button>
+      </div>
+    {/if}
     <div class="top">
       <Menu
         icon="Cogs"
@@ -181,6 +216,20 @@
     align-items: flex-start;
     gap: 0.3rem;
     padding: 0.3rem;
+  }
+
+  .import {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.4rem;
+    border-bottom: 1px solid var(--kit-border);
+  }
+
+  .import p {
+    flex: 1 1 10rem;
+    margin: 0;
   }
 
   .search {

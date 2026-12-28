@@ -2,7 +2,7 @@
 <script lang="ts">
   import type { ListRow } from '$lib/api'
   import { confirm, EmptyState, ErrorPanel, IconButton, t, tooltip, VanillaMark, VirtualList } from '$lib/kit'
-  import { defineMenus, defineShortcuts, settingsOf } from '$lib/shell'
+  import { defineMenus, defineShortcuts, openTool, settingsOf } from '$lib/shell'
   import type { NameUse } from '../../../bindings/ed-material/edit'
   import Header from './Header.svelte'
   import { exportMenu, fileCog, fileMenu, saveMenu, settingKeys, type FileActions } from './menus'
@@ -85,6 +85,8 @@
       {
         label: 'MAT_Tools_Data_Transfer',
         items: () => [
+          { label: t('MAT_Merge_Menu'), tip: t('MAT_Merge_Menu_TT'), onselect: () => openTool('material/merge') },
+          '-',
           { heading: t('MAT_Transfer_Menu_Hint') },
           ...exportMenu(panel, (binder) => run(exportModified(api, binder))),
         ],

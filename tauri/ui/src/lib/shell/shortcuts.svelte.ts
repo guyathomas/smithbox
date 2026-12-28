@@ -32,6 +32,11 @@ function matches(binding: BindingInfo, event: KeyboardEvent): boolean {
   )
 }
 
+/** For an input owner which needs to consume a key before it reaches editor shortcuts. */
+export function boundTo(id: KeybindId, event: KeyboardEvent): boolean {
+  return bindings[id]?.some((binding) => matches(binding, event)) ?? false
+}
+
 /** Where the keyboard was last, as a program's window keeps the focus while its menu is used. */
 let last: Element | undefined
 
@@ -64,7 +69,7 @@ function find(event: KeyboardEvent, typing: boolean): Shortcut[] {
   for (const shortcut of shortcuts.values()) {
     age++
     if (typing && !shortcut.whileTyping) continue
-    if (event.repeat && !shortcut.repeat) continue
+    if (event.repeat && !(typeof shortcut.repeat === 'function' ? shortcut.repeat() : shortcut.repeat)) continue
     if (shortcut.owner && !shortcut.owner.current) continue
     const near = fits(shortcut, here)
     if (near < 0) continue

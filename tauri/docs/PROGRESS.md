@@ -174,6 +174,58 @@ The grid can reveal a field when the matching target and rows are ready, disting
 in a context menu, and show help from an icon. Panels may choose whether to highlight modified fields. The shared
 search can include a translated name while retaining the internal name for exact searches.
 
+## Modified Filter in mass edits
+
+The row list and Mass Edit use the same Modified Filter. When editing a rule, the selector offers parameter and
+row filters without offering the rule itself. Recursive use is diagnosed before changing any rows. The tests
+cover rule editing, text-based searches, and row selection in the mass edit preview.
+
+## Row names and field navigation
+
+The Param Editor offers built-in names when a new project first needs them. Row names can also come from
+text or other rows. ID and name edits share an undo step. A finder result opens its target field after the
+new selection has loaded. The checks for a new project and reopening it are in W54.
+
+## Param field details
+
+The field menu shows the description, data type, range and internal name. The help setting switches
+between a tooltip and a help button. Vanilla Highlight also applies to changed values in a single row.
+The metadata reader preserves the ordering of inline options.
+
+## Param lists and tables
+
+Changing row wrapping, compact mode or table borders preserves the current scroll position and cursor.
+Duplication waits for the current offset preferences in both the list and the table. See W55 for the
+field menu, tooltip, compact layout and long-name checks.
+
+## Remember merge source folders
+
+A file or folder picked for an editor’s merge becomes its starting directory for subsequent choices. Switching views or changing the source kind during a native dialog leaves the new form alone. The file menu and panel share the choice.
+
+## Apply desktop preferences
+
+Use configured font slots with size and type checks, and respect display scaling, dialog and panel movement, title bars and search controls. Reuse one localization dictionary per locale with English fallback. The preferences describe the project load log and font fallback. Monitor changes and native font choices are tracked in W59.
+
+## Preserve tool links and shortcut behavior
+
+Old links can open a renamed tool without adding a duplicate entry in the list. A command can read its repeat preference on a held key.
+
+## Check editor output files
+
+File checks in the Text, GPARAM, Material, FX and Texture editors inspect the selected content, report its source and size, and leave open edits in place. Saved Scaleform movies are checked on disk. The five Windows commands for modifying a live game remain unavailable. See W60 for the manual file checks.
+
+## Material merge menu
+
+The Material Editor’s Data Transfer menu opens its Merge panel. A menu test checks the item and destination.
+
+## Refresh transferred materials
+
+The Material Editor refreshes a saved MATBIN binder and its name index without reloading other binders. The revision check guards an in-flight bank load. The project exposes material definitions to preview and map loaders, and TPF name scans share the reader in sb-assets.
+
+## Refresh transferred textures
+
+Keep the texture browser and documents in sync after saving a transfer. Preserve open edits to other textures, retain binder details when copying entries, and guard saves against concurrent source changes.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
