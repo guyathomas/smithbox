@@ -262,14 +262,16 @@
     {/if}
     <Button onclick={refresh} tip={t('EDITOR_ModelPreview_Refresh_TT')}>{t('EDITOR_ModelPreview_Refresh')}</Button>
   </div>
-  <SearchField
-    value={search}
-    {exact}
-    onfilter={(value, whole) => {
-      search = value
-      exact = whole
-    }}
-  />
+  <div class="controls">
+    <SearchField
+      value={search}
+      {exact}
+      onfilter={(value, whole) => {
+        search = value
+        exact = whole
+      }}
+    />
+  </div>
   {#if actionError}<ErrorPanel compact error={actionError} />{/if}
   {#if preview && thumbnailError}
     <ErrorPanel compact error={thumbnailError} onretry={() => previews.retry()} />

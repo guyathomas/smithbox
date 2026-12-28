@@ -268,6 +268,10 @@ focused checks include a renamed ID and removing or reordering entries with a du
 Dark Souls III object variants track the texture member inside each binder. All 14 variant
 checks passed, including repeated file IDs, external edits, reopening a shifted set and undo.
 
+The Model Browser can open an asset by its literal name, including names that look like
+filter expressions. All 20 list checks passed. The browser test filters the list, opens the
+asset, checks the mesh tree and waits for a rendered picture in Chromium and WebKit.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

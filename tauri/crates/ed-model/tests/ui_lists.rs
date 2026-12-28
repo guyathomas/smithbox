@@ -107,6 +107,19 @@ fn files_are_found_by_name_and_alias() {
 }
 
 #[test]
+fn the_asset_browser_matches_literal_file_names_without_filter_operators() {
+    let world = World::of(
+        ProjectType::ER,
+        &[("asset/aeg/aeg001/aeg001_003.geombnd.dcx", Vec::new())],
+        &[("asset/aeg/aeg001/aeg001_003+alt.geombnd.dcx", Vec::new())],
+    );
+    let named = |name: &str| world.rows("model/files", json!({ "view": 0, "list": "assets", "name": name }));
+    let found = named("AEG001_003+ALT");
+    assert_eq!(labels(&found), ["aeg001_003+alt"]);
+    assert!(named("!aeg001_003").is_empty());
+}
+
+#[test]
 fn a_file_with_unsaved_models_has_a_mark() {
     let (world, _) = World::with_model();
     let bones = json!({ "view": 0 });

@@ -35,6 +35,8 @@ struct Files;
 struct OfFiles {
     view: u32,
     list: ModelList,
+    /// A file picked by a browser, including literal search operators in its name.
+    name: Option<String>,
     #[serde(flatten)]
     search: Search,
 }
@@ -62,8 +64,12 @@ fn command(text: &str) -> Option<(SidecarKind, &str)> {
 
 impl ListSource for Files {
     fn build(&self, project: &Project, of: &Json) -> Result<ListContent> {
-        let OfFiles { list, search, .. } = args(of)?;
+        let OfFiles { list, name, search, .. } = args(of)?;
         let (bank, aliases) = (project.parts.get::<ModelBank>()?, &project.parts.get::<ProjectModel>()?.aliases);
+        if let Some(name) = name {
+            let rows = bank.list(list).filter(|file| is_same(&file.name, &name)).map(|file| file.id).collect();
+            return Ok(ListContent { rows, docs: Vec::new() });
+        }
         let command = command(&search.text);
         let filter = match command {
             Some((_, rest)) => Search { text: rest.to_owned(), exact: search.exact }.filter(),
