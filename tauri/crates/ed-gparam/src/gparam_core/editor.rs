@@ -40,6 +40,7 @@ impl Editor for GparamEditor {
     }
 
     fn unload(&self, project: &mut Project) {
+        crate::merge::unload(project);
         let docs: Vec<DocId> = match project.parts.get::<GparamFiles>() {
             Ok(files) => files.docs().map(|doc| doc.id).collect(),
             Err(_) => Vec::new(),

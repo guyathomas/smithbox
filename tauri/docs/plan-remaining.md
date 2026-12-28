@@ -1,6 +1,6 @@
 # The plan for what is left
 
-The port has 55 packages left, including 31 in wave 5 and 24 in wave 6. See [PROGRESS.md](PROGRESS.md) for completed packages and outstanding checks.
+The port has 54 packages left, including 31 in wave 5 and 23 in wave 6. See [PROGRESS.md](PROGRESS.md) for completed packages and outstanding checks.
 
 The size in the tables is in lines of C#. What each package has to do is in the table or list of its area (`map-<area>.md` or `map-<area>-2.md`), and what it needs in
 [packages.tsv](packages.tsv). [HANDOVER.md](HANDOVER.md) says how to work on one.
@@ -63,11 +63,10 @@ Then what builds on them:
 
 Implemented in this step so far
 
-[param-merge](packages/param-merge.md).
+[param-merge](packages/param-merge.md), [script-gparam-merge](packages/script-gparam-merge.md).
 
 Still to implement
 
-- script-gparam-merge
 - visual-material-merge
 - script-emevd-merge
 - script-esd-merge

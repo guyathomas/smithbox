@@ -303,3 +303,22 @@ fn texts_get_their_arguments() {
     assert_eq!(text("VFS_Read_Failed", &["{1}", "why"]), "Couldn't read {1}: why");
     assert_eq!(text("PROJECT_Setup_Archive_Skipped", &["x"]), "PROJECT_Setup_Archive_Skipped x");
 }
+
+#[test]
+fn publish_new_never_waits_or_replaces_an_existing_file() {
+    let folder = project();
+    let (files, _) = open(&folder);
+    let name = path("/Map/sub/new.bdt");
+    assert!(files.stage_new(&path("/MAP/a.bhd"), b"x").is_err());
+    let new = files.stage_new(&name, b"new").unwrap();
+    let reservation = files.reserve(std::slice::from_ref(&name));
+    assert!(new.commit().is_err());
+    drop(reservation);
+    let new = files.stage_new(&name, b"new").unwrap();
+    folder.put("project/map/sub/New.bdt", "existing");
+    assert!(new.commit().is_err());
+    assert_eq!(&*files.fs().read(&name).unwrap(), b"existing");
+    let other = path("/Map/sub/other.bdt");
+    files.stage_new(&other, b"added").unwrap().commit().unwrap();
+    assert_eq!(folder.text("project/map/sub/other.bdt").unwrap(), "added");
+}

@@ -1897,6 +1897,57 @@ fn installed_games_survive_a_save() {
 }
 
 #[test]
+fn binder_saves_require_the_member_that_was_loaded_and_allow_legacy_names() {
+    let path = "param/drawparam/m21_00_0000.gparambnd.dcx";
+    let name = "m21_00_0000.gparam";
+    let content = sample(GparamVersion::V3).to_bytes().unwrap();
+    let binder = |input: &[(&str, &[u8])]| {
+        let files = input
+            .iter()
+            .enumerate()
+            .map(|(index, (name, data))| BinderFile {
+                id: index as i32,
+                name: Some(format!(r"N:\SPRJ\data\param\drawparam\{name}")),
+                bytes: data.to_vec(),
+                ..BinderFile::default()
+            })
+            .collect();
+        Bnd4 { files, ..Bnd4::default() }.to_bytes().unwrap()
+    };
+    for loaded in [name, "m21_00_0000.legacy"] {
+        let initial = binder(&[(loaded, &content)]);
+        let world = World::new(ProjectType::BB, &[(&format!("project/{path}"), &initial)]);
+        let doc = world.open(path);
+        let group = ids(&world, doc, 0).0;
+        world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[group])).unwrap();
+        let target = world.folder.join("project").join(path);
+        let refuse = |bytes: Vec<u8>| {
+            fs::write(&target, &bytes).unwrap();
+            let result = world.save();
+            assert_eq!(result.failed.len(), 1);
+            assert!(result.saved.is_empty());
+            assert_eq!(world.unsaved().len(), 1);
+            assert_eq!(fs::read(&target).unwrap(), bytes);
+        };
+        refuse(binder(&[("m21_00_0000.txt", b"unrelated text")]));
+        refuse(binder(&[(r"other\m21_00_0000.gparam", &content), (loaded, &content)]));
+        refuse(binder(&[(loaded, &content), (loaded, b"competing addition")]));
+        if loaded != name {
+            refuse(binder(&[(loaded, b"now a text file")]));
+        }
+        // Repacking a unique member can change its ID. Keep newly added
+        // unrelated files even for a valid GPARAM with a legacy extension.
+        let changed = binder(&[("sidecar.txt", b"late edit"), (loaded, &content)]);
+        fs::write(&target, changed).unwrap();
+        assert_eq!(world.save().saved.len(), 1);
+        let saved = Bnd4::from_bytes(&fs::read(&target).unwrap()).unwrap();
+        assert_eq!(saved.files[0].bytes, b"late edit");
+        assert_eq!(saved.files[1].bytes, world.gparam(doc).to_bytes().unwrap());
+        assert!(saved.files[1].name.as_deref().unwrap().ends_with(loaded));
+    }
+}
+
+#[test]
 fn a_binder_without_the_file() {
     let path = "param/drawparam/m21_00_0000.gparambnd.dcx";
     let entry = |id, name: &str, bytes: &[u8]| BinderFile {

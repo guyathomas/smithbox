@@ -77,8 +77,47 @@ impl GparamFiles {
 #[derive(Debug, Clone)]
 pub(super) struct Loaded {
     pub compression: DcxType,
+    pub member: Option<Member>,
     /// As the game has it.
     pub vanilla: Option<Arc<Gparam>>,
+}
+
+/// The member that was actually decoded. A same-stem sidecar may become
+/// the first match when a binder is updated while the document is open.
+#[derive(Debug, Clone)]
+pub(super) struct Member {
+    name: String,
+    id: i32,
+    occurrences: usize,
+}
+
+impl Member {
+    fn of(binder: &Bnd4, index: usize) -> Self {
+        let entry = &binder.files[index];
+        let name = entry.name.as_deref().unwrap_or_default().replace('\\', "/");
+        let occurrences = binder.files.iter().filter(|other| Self::named(other, &name)).count();
+        Self { name, id: entry.id, occurrences }
+    }
+
+    fn named(entry: &BinderFile, name: &str) -> bool {
+        entry.name.as_deref().is_some_and(|key| name.eq_ignore_ascii_case(&key.replace('\\', "/")))
+    }
+
+    pub fn matches(&self, binder: &Bnd4, index: usize) -> bool {
+        let now = Self::of(binder, index);
+        if !self.name.eq_ignore_ascii_case(&now.name) || self.occurrences != now.occurrences {
+            return false;
+        }
+        // Repacking can renumber a unique member. For repeated names the
+        // ID still has to identify the same occurrence unambiguously.
+        if self.occurrences == 1 {
+            return true;
+        }
+        self.id == now.id
+            && !binder.files.iter().any(|other| {
+                other.id == now.id && Self::named(other, &now.name) && other.bytes != binder.files[index].bytes
+            })
+    }
 }
 
 /// The GPARAM files of the game and the project, open or not. Bloodborne has `x.gparam` and `x.gparambnd` with the same name.
@@ -115,10 +154,10 @@ impl Reader {
     pub fn read_vanilla(&self, file: &FileEntry) -> Result<Option<Gparam>> {
         let vanilla = self.model.files.vanilla();
         let read = vanilla.exists(&file.path).then(|| self.read_from(vanilla, file)).transpose()?;
-        Ok(read.map(|(gparam, _)| gparam))
+        Ok(read.map(|(gparam, _, _)| gparam))
     }
 
-    fn read_from(&self, fs: &dyn FileSystem, file: &FileEntry) -> Result<(Gparam, DcxType)> {
+    fn read_from(&self, fs: &dyn FileSystem, file: &FileEntry) -> Result<(Gparam, DcxType, Option<Member>)> {
         let failed = |key: &str, path: &str, error: AppError| self.failed(key, path, error);
         let path = file.path.as_str();
         let is_binder = is_binder(file);
@@ -130,7 +169,9 @@ impl Reader {
         let data = data.ok_or_else(|| failed(gone, path, fs.missing(&file.path)))?;
         if !is_binder {
             let read = sb_containers::read_file_with(&data, &self.options);
-            return read.map_err(|error| failed(unreadable, path, error.into()));
+            return read
+                .map(|(data, compression)| (data, compression, None))
+                .map_err(|error| failed(unreadable, path, error.into()));
         }
         let (binder, _) = self.read_binder(file, &data)?;
         // C# shows an empty file then, without a word
@@ -138,9 +179,14 @@ impl Reader {
             return Err(AppError::invalid(self.words.format("EDITOR_Data_Failed_Locate_Internal_File", &[&file.name]))
                 .with_details(path));
         };
-        let name = binder.files[entry].name.as_deref().unwrap_or_default();
-        sb_containers::read_file_with(&binder.files[entry].bytes, &self.options)
-            .map_err(|error| failed("EDITOR_Data_Failed_Read_Internal_File", name, error.into()))
+        let (data, compression) = self.read_member(&binder.files[entry])?;
+        Ok((data, compression, Some(Member::of(&binder, entry))))
+    }
+
+    pub(super) fn read_member(&self, entry: &BinderFile) -> Result<(Gparam, DcxType)> {
+        let name = entry.name.as_deref().unwrap_or_default();
+        sb_containers::read_file_with(&entry.bytes, &self.options)
+            .map_err(|error| self.failed("EDITOR_Data_Failed_Read_Internal_File", name, error.into()))
     }
 
     pub(super) fn read_binder(&self, file: &FileEntry, data: &[u8]) -> Result<(Bnd4, DcxType)> {
@@ -158,13 +204,13 @@ impl Reader {
     /// The file, and what the game has in its place.
     fn load(&self, file: &FileEntry) -> Result<(Gparam, Loaded)> {
         let files = &self.model.files;
-        let (gparam, compression) = self.read_from(files.fs(), file)?;
+        let (gparam, compression, member) = self.read_from(files.fs(), file)?;
         // Loose files in the game's folder can come before its archives, but not for the comparison
         let vanilla = match files.fs().source(&file.path) == files.vanilla().source(&file.path) {
             true => Some(gparam.clone()),
             false => self.read_vanilla(file).inspect_err(|error| tracing::error!("{error}")).ok().flatten(),
         };
-        Ok((gparam, Loaded { compression, vanilla: vanilla.map(Arc::new) }))
+        Ok((gparam, Loaded { compression, member, vanilla: vanilla.map(Arc::new) }))
     }
 }
 
@@ -180,17 +226,18 @@ pub(super) fn is_named(entry: &BinderFile, name: &str) -> bool {
     entry.rsplit_once('.').map_or(entry, |(stem, _)| stem).eq_ignore_ascii_case(name)
 }
 
+pub(super) fn is_gparam(entry: &BinderFile) -> bool {
+    let extension = entry.name.as_deref().unwrap_or_default().rsplit_once('.').map(|(_, extension)| extension);
+    extension.is_some_and(|extension| extension.eq_ignore_ascii_case("gparam"))
+}
+
 /// The first GPARAM file with this name, or else whatever has it.
 pub(super) fn find_entry(binder: &Bnd4, name: &str) -> Option<usize> {
-    let is_gparam = |entry: &BinderFile| {
-        let extension = entry.name.as_deref().unwrap_or_default().rsplit_once('.').map(|(_, extension)| extension);
-        extension.is_some_and(|extension| extension.eq_ignore_ascii_case("gparam"))
-    };
     let mut named = (0..).zip(&binder.files).filter(|(_, entry)| is_named(entry, name));
     named.clone().find(|(_, entry)| is_gparam(entry)).or_else(|| named.next()).map(|(index, _)| index)
 }
 
-pub(super) fn find_open(project: &Project, path: &VfsPath) -> Option<DocId> {
+pub(crate) fn find_open(project: &Project, path: &VfsPath) -> Option<DocId> {
     project.documents().find(&DocKey::new(EDITOR, path.as_str()))
 }
 
@@ -288,4 +335,24 @@ pub fn close(project: &mut Project, doc: DocId) -> Result<()> {
     project.close_doc(doc)?;
     project.parts.get_mut::<GparamFiles>()?.remove(doc);
     Ok(())
+}
+
+/// A temporary in-memory document for the whole-mod tool. It has the same edit machinery as a
+/// normal file, but has no host, view, save targets or events belonging to the user's project.
+pub(crate) fn detached(cx: &TaskContext, gparam: Gparam) -> Result<(Project, DocId)> {
+    let mut project = Project::new(sb_contract::ProjectId(0), cx.shared().clone());
+    let file = sb_project::project_model::FileData {
+        path: VfsPath::new("merge.gparam")?,
+        name: "merge".into(),
+        extension: "gparam".into(),
+        archive: "".into(),
+        is_added: false,
+    };
+    let id = project.open_doc(DocKey::new(EDITOR, file.path.as_str()), UnsavedRule::AnyEdit)?;
+    let origin = Loaded { compression: DcxType::None, member: None, vanilla: None };
+    let doc = GparamDoc::new(&project, id, file.into(), gparam, origin)?;
+    let mut files = GparamFiles::default();
+    files.insert(doc);
+    project.parts.insert(files);
+    Ok((project, id))
 }

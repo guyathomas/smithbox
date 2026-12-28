@@ -1,0 +1,33 @@
+{
+  "Entries": [
+    { "Key": "MERGE_Summary", "Text": "{0} · {1} files · {2} added, {3} changed, {4} conflicts, {5} removed" },
+    { "Key": "MERGE_Files_Added", "Text": "Added {0} files to the project." },
+    { "Key": "MERGE_Only_In_Source", "Text": "Files only in the source" },
+    { "Key": "MERGE_Copy", "Text": "Add files to project ({0})" },
+    { "Key": "MERGE_Copy_TT", "Text": "Copy selected files into the project at their original paths. Existing files are left alone." },
+    { "Key": "MERGE_Copy_Confirm", "Text": "Copy {0} new files into the project? This writes the files immediately and cannot be undone." },
+    { "Key": "MERGE_Source_Project", "Text": "Project" },
+    { "Key": "MERGE_Source_Project_TT", "Text": "Read the saved files of another project for this game." },
+    { "Key": "MERGE_Source_Folder", "Text": "Mod folder" },
+    { "Key": "MERGE_Source_Folder_TT", "Text": "Read files from a mod's folder." },
+    { "Key": "MERGE_Source_File", "Text": "File" },
+    { "Key": "MERGE_Source_File_TT", "Text": "Choose one file to merge." },
+    { "Key": "MERGE_Source_Transfer", "Text": "Export" },
+    { "Key": "MERGE_Source_Transfer_TT", "Text": "Read an exported JSON file." },
+    { "Key": "MERGE_Browse_File", "Text": "Browse file" },
+    { "Key": "MERGE_Browse_File_TT", "Text": "Choose the file to merge from." },
+    { "Key": "MERGE_Browse_Folder", "Text": "Browse folder" },
+    { "Key": "MERGE_Browse_Folder_TT", "Text": "Choose the mod folder." },
+    { "Key": "MERGE_Browse_Transfer", "Text": "Browse export" },
+    { "Key": "MERGE_Browse_Transfer_TT", "Text": "Choose an exported JSON file." },
+    { "Key": "MERGE_Include_Removals", "Text": "Include removals" },
+    { "Key": "MERGE_Include_Removals_TT", "Text": "Select items deleted by the source. Items you changed start unticked." },
+    { "Key": "MERGE_Include_Additions", "Text": "Include additions" },
+    { "Key": "MERGE_Include_Clips", "Text": "Include animation clips" },
+    { "Key": "MERGE_Item", "Text": "Item" },
+    { "Key": "MERGE_Details", "Text": "Details" },
+    { "Key": "MERGE_Renumber", "Text": "New ID" },
+    { "Key": "MERGE_Renumber_TT", "Text": "Keep your entry and add the other one with this ID." },
+    { "Key": "MERGE_Applying", "Text": "Applying selected changes" }
+  ]
+}

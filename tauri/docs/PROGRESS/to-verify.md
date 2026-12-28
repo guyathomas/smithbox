@@ -52,6 +52,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W43 | Mass Edit of time acts over all sources of an installed game: how long finding and planning take, and one undo for all of it. Steps in [script-tae-massedit-ui](../packages/script-tae-massedit-ui.md) | Time Act Editor |
 | W44 | The Lua Editor with an installed game: the list, a script as text, an edit saved as text and compiled, a copied goal, and how long the first Global Search takes. Steps in [script-lua-editor](../packages/script-lua-editor.md) | Lua Editor |
 | W45 | On a scratch project, merge two patches with a shared row, resolve one conflicting field and leave another unchanged. Undo and redo, export a regulation to a new file, and verify the original files still open unchanged. Replace the output while an overwrite prompt is open and check that confirmation keeps the replacement. Try exporting over either input and verify that both are protected. | [Param merge](../packages/param-merge.md) |
+| W46 | Merge two edits to the same value, review a conflict, save the chosen value to the project and reopen it. Confirm both input files are unchanged. Before another save, remove the selected member but leave a text file with the same stem. Check that the text file is untouched and the GPARAM remains unsaved. | [GPARAM merge](../packages/script-gparam-merge.md) |
 
 ## With real game files, for each game you have
 

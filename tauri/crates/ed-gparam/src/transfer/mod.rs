@@ -6,7 +6,7 @@
 
 mod json;
 mod paste;
-mod payload;
+pub(crate) mod payload;
 
 use std::collections::HashMap;
 use std::path::Path;

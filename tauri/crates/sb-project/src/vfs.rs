@@ -5,6 +5,7 @@
 //! when the disk is full, another program has the file open, or the program ends in between.
 
 mod archives;
+mod create;
 mod disk;
 mod journal;
 mod merged;
@@ -31,6 +32,7 @@ use status::Statuses;
 use text::explain;
 use write::{Copies, Failure, NewFile};
 
+pub use create::NewProjectFile;
 pub use path::VfsPath;
 pub use reserve::Reservation;
 pub use text::{english, Text, Warning};
@@ -270,6 +272,48 @@ impl ProjectFiles {
     /// The project's folder. Use [`write`](Self::write) for files in it.
     pub fn root(&self) -> &Path {
         self.0.project.root()
+    }
+
+    /// Refuse links below the chosen project root. Recursive tools use this
+    /// before entering a directory or publishing a file from a library.
+    /// Use the same case resolution as read and write, including on Linux.
+    pub fn check_unlinked(&self, path: &VfsPath) -> Result<()> {
+        let (disk, redirected) = self.0.project.target();
+        if redirected {
+            return Err(AppError::conflict("The project is saving to a recovery folder"));
+        }
+        disk.check_root().in_file(&disk.root)?;
+        let check = |mut location: PathBuf| -> Result<()> {
+            while location != disk.root {
+                match location.symlink_metadata() {
+                    Ok(metadata) => {
+                        #[cfg(windows)]
+                        let linked = std::os::windows::fs::MetadataExt::file_attributes(&metadata) & 0x400 != 0;
+                        #[cfg(not(windows))]
+                        let linked = metadata.is_symlink();
+                        if linked {
+                            return Err(AppError::invalid(format!("Path contains a link: {}", location.display())));
+                        }
+                    }
+                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(error) => return Err(error).in_file(&location),
+                }
+                if !location.pop() {
+                    return Err(AppError::invalid("Expected a path within the project"));
+                }
+            }
+            Ok(())
+        };
+        if path != &VfsPath::root() {
+            let (destination, _) = disk.place(path).in_file(path.as_str())?;
+            if let Some(folder) = disk.folder(path).in_file(path.as_str())? {
+                if folder != destination {
+                    check(folder)?;
+                }
+            }
+            check(destination)?;
+        }
+        Ok(())
     }
 
     /// Makes everyone else who uses these files wait until the reservation is dropped. Waits itself while another save has one

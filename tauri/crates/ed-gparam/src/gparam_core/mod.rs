@@ -14,7 +14,7 @@ mod doc;
 mod editor;
 mod edits;
 mod extras;
-mod files;
+pub(crate) mod files;
 mod saving;
 mod value;
 

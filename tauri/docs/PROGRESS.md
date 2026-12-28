@@ -6,7 +6,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
 **Current progress**
 
-207 of 262 packages are implemented. The merge tools have 1 of their nine planned packages.
+208 of 262 packages are implemented. The merge tools have 2 of their nine planned packages.
 
 **Next:** [plan-remaining.md](plan-remaining.md) has what is left, in order. The maintainer's checks on Windows come later and hold up nothing
 (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
@@ -24,7 +24,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | 3 | Editor backends, param tools, first viewport | 59 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 66 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 5 of 36 | |
-| 6 | Merges, running game, servers, game ports, release | 1 of 25 | |
+| 6 | Merges, running game, servers, game ports, release | 2 of 25 | |
 
 ## Wave 1
 
@@ -65,7 +65,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Event scripts, talk scripts | script-emevd-core #64, script-emevd-ui #111, script-emevd-code-tools #112, script-esd-dlse-edd #40, script-esd-core #62, script-esd-ui #113, script-esd-code #113 | | [event scripts](handover/event-scripts.md), [page](packages/script-emevd-ui.md), [tools](packages/script-emevd-code-tools.md), [talk scripts](handover/talk-scripts.md), [page](packages/script-esd-ui.md), [code](packages/script-esd-code.md) |
 | Time acts | script-tae-data #36, script-tae-edit #68, script-tae-ui-lists, script-tae-ui-timeline and script-tae-massedit-ui #114 | | [packages/script-tae-edit.md](packages/script-tae-edit.md), [lists](packages/script-tae-ui-lists.md), [events](packages/script-tae-ui-timeline.md), [Mass Edit](packages/script-tae-massedit-ui.md) |
 | Cutscenes | script-cutscene-core #106, script-cutscene-ui #116 | | [core](packages/script-cutscene-core.md), [page](packages/script-cutscene-ui.md) |
-| GPARAM | script-gparam-core #57, script-gparam-ui #107, script-gparam-search-massedit #108, script-gparam-transfer #109 | | [GPARAM](handover/gparam.md) |
+| GPARAM | script-gparam-core #57, script-gparam-ui #107, script-gparam-search-massedit #108, script-gparam-transfer #109, script-gparam-merge | | [GPARAM](handover/gparam.md), [merge](packages/script-gparam-merge.md) |
 | Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72, script-lua-editor #115 | | [Lua](handover/lua.md), [page](packages/script-lua-editor.md) |
 | Sound | script-sound-formats #11, script-sound-backend #38, script-sound-ui #115 | | [sound](handover/sound.md), [page](packages/script-sound-ui.md) |
 | Models | visual-model-core #23, visual-model-edits #54, visual-model-ui-lists #121, visual-model-ui-props #122, visual-model-check-diff #122, visual-model-search-massedit #122, visual-model-transfer-export #123, visual-model-scene #143 | | [models](handover/model-backend.md), [lists](packages/visual-model-ui-lists.md), [properties](packages/visual-model-ui-props.md), [changes and save check](packages/visual-model-check-diff.md), [search and mass edit](packages/visual-model-search-massedit.md), [transfer and export](packages/visual-model-transfer-export.md), [3D view](packages/visual-model-scene.md) |

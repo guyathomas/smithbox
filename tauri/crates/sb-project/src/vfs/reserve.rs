@@ -45,6 +45,13 @@ impl Reservation {
         Self { id, files }
     }
 
+    /// Acquires every file at once or fails immediately. Safe while holding a project lock.
+    pub(super) fn try_for_write(files: Vec<String>) -> Option<Self> {
+        let mut pending = PENDING.lock();
+        let is_free = !files.iter().any(|file| pending.contains_key(file));
+        is_free.then(|| Self::insert(&mut pending, files))
+    }
+
     /// For a write of these files on this thread: those that the running save doesn't have yet. A save that has some
     /// files doesn't wait for more, because the save that has those may wait for the first. It gets `None` instead.
     pub(super) fn for_write(mut files: Vec<String>) -> Option<Self> {

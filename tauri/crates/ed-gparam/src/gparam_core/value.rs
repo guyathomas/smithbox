@@ -63,7 +63,7 @@ macro_rules! value_types {
             }
 
             /// Rows as a file has them. They all have to be of this type.
-            pub(super) fn to_file<'a>(self, rows: impl Iterator<Item = &'a ValueRow>) -> FieldValues {
+            pub(crate) fn to_file<'a>(self, rows: impl Iterator<Item = &'a ValueRow>) -> FieldValues {
                 match self {
                     $(Self::$name => FieldValues::$name(rows.filter_map(|row| match &row.value {
                         Value::$name(value) => {

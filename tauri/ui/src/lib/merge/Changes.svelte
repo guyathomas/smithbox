@@ -1,7 +1,7 @@
 <!-- The plan: its files, and the changes in one of them with a tick or a choice for each. -->
 <script lang="ts">
   import { useProject, type ListRow } from '$lib/api'
-  import { Button, Checkbox, Section, Select, t, tooltip, VirtualList } from '$lib/kit'
+  import { Button, Checkbox, Section, Select, TextField, t, tooltip, VirtualList } from '$lib/kit'
   import { useView } from '$lib/shell'
   import type { MergeChoice, MergeGroup, MergeState } from '../../bindings/ed-text/tools'
   import Choice from './Choice.svelte'
@@ -51,6 +51,11 @@
 
   const choose = (items: number[] | null, choice: MergeChoice) =>
     act(() => api.call(`${editor}/merge/choose`, { view: view.view, run: plan.run, items, choice }))
+  function renumber(value: string, item: number) {
+    if (editor === 'text') return
+    const task = `${editor}/merge/new-id` as const
+    return act(() => api.call(task, { view: view.view, run: plan.run, item, value }))
+  }
   const include = (group: number, included: boolean) =>
     act(() => api.call(`${editor}/merge/include`, { view: view.view, run: plan.run, group, included }))
   const versions = (row: ListRow) => t('TEXT_TextMerge_Row_Versions_TT', ...row.cells.slice(4, 7))
@@ -69,7 +74,7 @@
     {#if kind === 'Conflict'}
       <Choice
         label={name ?? ''}
-        value={choice === 'Unresolved' ? undefined : (choice as MergeChoice)}
+        value={choice === 'Unresolved' || row.cells[7] ? undefined : (choice as MergeChoice)}
         options={sides}
         onselect={(side) => void choose([row.id], side)}
       />
@@ -83,14 +88,30 @@
       />
     {/if}
   </span>
-  <span class="name kit-cut" {@attach tooltip(t('TEXT_TextMerge_Row_Jump_TT'))}>{name}</span>
+  <span
+    class={['name kit-cut', { path: editor !== 'text' }]}
+    {@attach tooltip(name ?? t('TEXT_TextMerge_Row_Jump_TT'))}
+  >
+    {name}
+  </span>
+  {#if row.cells[7] !== undefined}
+    <span class="renumber" {@attach tooltip(t('MERGE_Renumber_TT'))}>
+      <TextField
+        value={row.cells[7]}
+        target={row.id}
+        label={t('MERGE_Renumber')}
+        placeholder={t('MERGE_Renumber')}
+        oncommit={renumber}
+      />
+    </span>
+  {/if}
   <span class="kind kit-cut">{kind ? t(kinds[kind] ?? kind) : ''}</span>
   <span class="text kit-cut" dir="auto" {@attach tooltip({ text: versions(row), wide: true })}>{row.cells[3]}</span>
 {/snippet}
 
 <Section title={t('TEXT_TextMerge_Header_Plan')} tip={t('TEXT_TextMerge_Header_Plan_TT')} fill={plan.groups.length > 0}>
   <p role="status">{plan.summary}</p>
-  {#each plan.notices as { text, details } (text)}
+  {#each plan.notices as { text, details }, i (i)}
     <p class="notice"><span {@attach tooltip(details ? { text: details, wide: true } : undefined)}>{text}</span></p>
   {/each}
   {#if plan.groups.length}
@@ -128,9 +149,11 @@
     {#if shown}
       <div class="head" aria-hidden="true">
         <span class="use">{t('TEXT_TextMerge_Column_Use')}</span>
-        <span class="name">{t('TEXT_TextMerge_Column_ID')}</span>
+        <span class={['name', { path: editor !== 'text' }]}>
+          {t(editor === 'text' ? 'TEXT_TextMerge_Column_ID' : 'MERGE_Item')}
+        </span>
         <span class="kind">{t('TEXT_TextMerge_Column_Kind')}</span>
-        <span class="text">{t('TEXT_TextMerge_Column_Text')}</span>
+        <span class="text">{t(editor === 'text' ? 'TEXT_TextMerge_Column_Text' : 'MERGE_Details')}</span>
       </div>
       <div class="rows">
         <VirtualList
@@ -222,6 +245,17 @@
 
   .name {
     flex: 0 0 5rem;
+  }
+
+  .path {
+    flex: 2;
+    min-width: 5rem;
+  }
+
+  .renumber {
+    display: flex;
+    flex: 0 1 7rem;
+    min-width: 4rem;
   }
 
   .kind {

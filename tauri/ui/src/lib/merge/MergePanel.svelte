@@ -5,12 +5,13 @@
   import { resource, useProject, type Task, type TaskOptions } from '$lib/api'
   import { Button, ErrorPanel, Progress, Section, t } from '$lib/kit'
   import { useView } from '$lib/shell'
-  import type { MergeConflicts, MergeFrom } from '../../bindings/ed-text/tools'
+  import type { MergeConflicts, MergeFrom, MergeState } from '../../bindings/ed-text/tools'
   import Changes from './Changes.svelte'
   import Choice from './Choice.svelte'
   import Source from './Source.svelte'
   import type { MergeForm } from './state.svelte'
-  import type { MergeEditor } from './types'
+  import ExtraFiles from './ExtraFiles.svelte'
+  import type { MergeEditor, SourceKind } from './types'
 
   interface Props<Merged> {
     editor: MergeEditor
@@ -22,6 +23,8 @@
     onsource: (source: number) => void
     onconflicts: (conflicts: number) => void
     extensions: string[]
+    sourcePrefix?: string
+    sources?: SourceKind[]
     /** Options that only this editor has. */
     options?: Snippet<[MergeFrom['kind']]>
     analyse: (from: MergeFrom, conflicts: MergeConflicts, options: TaskOptions) => Task<null>
@@ -41,6 +44,8 @@
     onsource,
     onconflicts,
     extensions,
+    sourcePrefix,
+    sources = ['Project', 'Folder', 'File'],
     options,
     analyse,
     apply,
@@ -50,9 +55,8 @@
 
   const api = useProject()
   const view = useView()
-  const kinds = ['Project', 'Folder', 'File'] as const
   const modes = ['KeepMine', 'TakeTheirs', 'AskEach'] as const
-  const kind = $derived(kinds[source] ?? 'Project')
+  const kind = $derived(sources[source] ?? sources[0] ?? 'Project')
   const mode = $derived(modes[conflicts] ?? 'KeepMine')
   const job = $derived(form.analysing)
 
@@ -63,23 +67,25 @@
     },
     { outdated: ({ kind }) => kind === 'settings-changed' || kind === 'locale-changed' },
   )
-  const plan = $derived(answer.value)
+  const plan: (MergeState & { extras?: string[] }) | null | undefined = $derived(answer.value)
   let failure = $state.raw<unknown>()
 
   const from = $derived.by((): MergeFrom | undefined => {
     if (kind === 'Project') return form.project ? { kind, guid: form.project } : undefined
+    if (kind === 'Transfer') return form.transfer ? { kind: 'File', path: form.transfer } : undefined
     const path = kind === 'Folder' ? form.folder : form.file
     return path ? { kind, path } : undefined
   })
 
   async function act(what: () => Promise<unknown>) {
+    const origin = form
     failure = undefined
     try {
       await what()
     } catch (reason) {
-      failure = reason
+      if (origin === form) failure = reason
     }
-    form.round++
+    origin.round++
   }
   export function clear() {
     // An analysis of what isn't chosen any more
@@ -95,12 +101,17 @@
     form.group = undefined
     void job.run((options) => analyse(wanted, mode, options))
   }
-  const accept = (run: number) =>
-    act(async () => {
+  let applying = $state(false)
+  async function accept(run: number) {
+    const origin = form
+    applying = true
+    await act(async () => {
       const merged = await apply(run)
-      form.messages = merged.messages
-      onapplied?.(merged)
+      origin.messages = merged.messages
+      if (origin === form) onapplied?.(merged)
     })
+    applying = false
+  }
 </script>
 
 <div class="tool">
@@ -109,15 +120,17 @@
     {form}
     {kind}
     {extensions}
+    {sources}
+    prefix={sourcePrefix}
     place="{editor}-merge"
     onkind={(next) => {
-      onsource(kinds.indexOf(next))
+      onsource(sources.indexOf(next))
       clear()
     }}
     onchanged={clear}
   />
   <Section title={t('TEXT_TextMerge_Header_Options')} tip={t('TEXT_TextMerge_Header_Options_TT')}>
-    {@render options?.(kind)}
+    {@render options?.(kind === 'Transfer' ? 'File' : kind)}
     <p>{t('TEXT_TextMerge_Conflict_Label')}</p>
     <Choice
       label={t('TEXT_TextMerge_Conflict_Label')}
@@ -126,14 +139,18 @@
         const key = `TEXT_TextMerge_Conflict_${value.replace(/(?<=.)[A-Z]/, '_$&')}`
         return { value, label: t(key), tip: t(`${key}_TT`) }
       })}
-      onselect={(next) => onconflicts(modes.indexOf(next))}
+      onselect={(next) => {
+        if (next === mode) return
+        onconflicts(modes.indexOf(next))
+        clear()
+      }}
     />
   </Section>
   <div class="buttons">
     <Button
       primary={!plan}
       tip={t('TEXT_TextMerge_Action_Analyse_TT')}
-      disabled={job.running || (!from && t('MERGE_No_Source'))}
+      disabled={job.running || applying || (!from && t('MERGE_No_Source'))}
       onclick={start}
     >
       {t('TEXT_TextMerge_Action_Analyse')}
@@ -141,12 +158,12 @@
     <Button
       primary={!!plan}
       tip={t('TEXT_TextMerge_Action_Apply_TT')}
-      disabled={job.running || !plan?.groups.length || (plan.unresolved > 0 && t('MERGE_Unresolved_First'))}
+      disabled={job.running || applying || !plan?.groups.length || (plan.unresolved > 0 && t('MERGE_Unresolved_First'))}
       onclick={() => plan && accept(plan.run)}
     >
       {t('TEXT_TextMerge_Action_Apply')}
     </Button>
-    <Button tip={t('TEXT_TextMerge_Action_Clear_TT')} disabled={!plan} onclick={clear}>
+    <Button tip={t('TEXT_TextMerge_Action_Clear_TT')} disabled={applying || !plan} onclick={clear}>
       {t('TEXT_TextMerge_Action_Clear')}
     </Button>
   </div>
@@ -158,6 +175,7 @@
       oncancel={() => job.cancel()}
     />
   {/if}
+  {#if applying}<Progress value={null} label={t('MERGE_Applying')} />{/if}
   {#if failure ?? job.error ?? answer.error}<ErrorPanel error={failure ?? job.error ?? answer.error} compact />{/if}
   {#if form.messages.length}
     <div role="status">
@@ -167,6 +185,11 @@
   {@render children?.()}
   {#if plan && !job.running}
     {#if plan.unresolved}<p class="open">{t('TEXT_TextMerge_Unresolved_Hint', plan.unresolved)}</p>{/if}
+    {#if editor !== 'text' && plan.extras?.length}
+      {#key plan.run}
+        <ExtraFiles {editor} {form} run={plan.run} files={plan.extras} {act} />
+      {/key}
+    {/if}
     <Changes {editor} {form} {plan} {act} />
   {/if}
 </div>

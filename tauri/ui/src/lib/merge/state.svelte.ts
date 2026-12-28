@@ -7,6 +7,7 @@ export class MergeForm {
   project = $state('')
   folder = $state('')
   file = $state('')
+  transfer = $state('')
   readonly analysing = new Job()
   /** The file whose changes are shown. */
   group = $state<number>()

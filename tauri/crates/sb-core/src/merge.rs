@@ -3,7 +3,7 @@
 //!
 //! An editor fills a [`Plan`] and answers `<editor>/merge/…` with it. The panel for that is `$lib/merge`.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use sb_contract::{AppError, Descriptor, Part, Project, ProjectType, Result, TaskContext};
@@ -301,14 +301,23 @@ impl<G, I> Plan<G, I> {
     }
 
     pub fn choose(&mut self, items: Option<&[u32]>, choice: MergeChoice) -> Result<()> {
-        for item in self.groups.iter_mut().flat_map(|group| &mut group.items) {
-            let is_conflict = item.kind == MergeKind::Conflict;
-            if !items.map_or(is_conflict, |items| items.contains(&item.id)) {
-                continue;
+        // Invalid bulk decisions must not change a prefix of the selection.
+        let selected = items.map(|items| items.iter().copied().collect::<HashSet<_>>());
+        let applies =
+            |item: &Item<I>| selected.as_ref().map_or(item.kind == MergeKind::Conflict, |ids| ids.contains(&item.id));
+        if let Some(ids) = &selected {
+            let mut found = 0;
+            for item in self.groups.iter().flat_map(|group| &group.items).filter(|item| applies(item)) {
+                found += 1;
+                if choice == MergeChoice::Unresolved && item.kind != MergeKind::Conflict {
+                    return Err(AppError::invalid("Only a conflict can be left open"));
+                }
             }
-            if choice == MergeChoice::Unresolved && !is_conflict {
-                return Err(AppError::invalid("Only a conflict can be left open"));
+            if found != ids.len() {
+                return Err(AppError::invalid("The merge item is no longer available"));
             }
+        }
+        for item in self.groups.iter_mut().flat_map(|group| &mut group.items).filter(|item| applies(item)) {
             item.choice = choice;
         }
         Ok(())
@@ -395,3 +404,6 @@ pub fn mod_folder(
 pub fn is_outdated(project: &Project) -> AppError {
     AppError::refused(project.shared.get::<Localization>().get("MERGE_Outdated"))
 }
+
+pub mod editor;
+pub mod source;

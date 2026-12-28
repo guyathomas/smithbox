@@ -262,6 +262,7 @@ impl GparamViews {
         project.forget(history(view))?;
         search_massedit::forget(project, view);
         transfer::forget(project, view);
+        crate::merge::forget(project, view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }
@@ -384,7 +385,7 @@ impl GparamViews {
     }
 
     /// The list of files changed, or how they compare with the game's.
-    pub(super) fn files_changed(project: &mut Project, gone: Option<&VfsPath>) -> Result<()> {
+    pub(crate) fn files_changed(project: &mut Project, gone: Option<&VfsPath>) -> Result<()> {
         let views = project.parts.get_mut::<Self>()?;
         for view in views.views.iter_mut().flatten() {
             if gone.is_some() && view.file.as_ref() == gone {
