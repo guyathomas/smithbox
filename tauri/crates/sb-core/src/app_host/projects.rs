@@ -16,6 +16,7 @@ use sb_project::project_model::{apply_configuration, validate, Draft, ProjectMod
 use sb_settings::{Localization, Settings};
 
 use super::crash::guarded;
+use super::load_trace::Trace;
 use super::state::{self, change, Projects, Store};
 use super::{files, log_warning, text, EditorInfo, EditorState, ListedProject, ProjectConfiguration, ProjectList};
 
@@ -127,7 +128,9 @@ impl Drop for Loading<'_> {
 
 fn load_and_select(cx: &TaskContext, descriptor: &Descriptor, assign: bool, at_start: bool) -> Result<ProjectId> {
     let loading = Loading::new(cx.host(), &descriptor.project_guid)?;
-    let result = load(cx, descriptor, assign);
+    let trace = Trace::begin(cx.shared(), &descriptor.project_name);
+    let result = trace.run("project", || load(cx, descriptor, assign, &trace));
+    drop(trace);
     drop(loading);
     if let Err(error) = result.as_ref().filter_cancelled() {
         let localization = cx.shared().get::<Localization>();
@@ -176,7 +179,7 @@ fn extend(host: &Arc<Host>, project: &mut Project) {
     }
 }
 
-fn load(cx: &TaskContext, descriptor: &Descriptor, assign: bool) -> Result<ProjectId> {
+fn load(cx: &TaskContext, descriptor: &Descriptor, assign: bool, trace: &Trace) -> Result<ProjectId> {
     let (host, shared) = (cx.host(), cx.shared());
     let settings = shared.get::<Settings>();
     let text = text(shared);
@@ -187,6 +190,7 @@ fn load(cx: &TaskContext, descriptor: &Descriptor, assign: bool) -> Result<Proje
     let (model, warnings) = ProjectModel::open(descriptor, &settings, &text, |step| {
         // In the file at once, to see how far it got if the program is killed
         tracing::debug!("{step:?}");
+        trace.note(&format!("{step:?}"));
         cx.message(text(step.key(), &[]));
         progress(cx, step.fraction())
     })?;
@@ -216,7 +220,8 @@ fn load(cx: &TaskContext, descriptor: &Descriptor, assign: bool) -> Result<Proje
             projects.open.push(opened);
             Ok(())
         })?;
-        load_editors(cx, id)?;
+        load_editors(cx, id, trace)?;
+        trace.note("finalizing");
         cx.message(text("PROJECT_Setup_Progress_Step_Finalizing", &[]));
         progress(cx, 1.0)?;
         change(host, |projects| {
@@ -245,7 +250,7 @@ fn load(cx: &TaskContext, descriptor: &Descriptor, assign: bool) -> Result<Proje
 }
 
 /// Loads the data of the editors beside each other. One that fails is unavailable, the others go on.
-fn load_editors(cx: &TaskContext, id: ProjectId) -> Result<()> {
+fn load_editors(cx: &TaskContext, id: ProjectId, trace: &Trace) -> Result<()> {
     let (host, shared) = (cx.host(), cx.shared());
     cx.message(text(shared)("PROJECT_Setup_Progress_Step_Load_Project_Editors", &[]));
     let waiting = host.read_project(id, |project| {
@@ -254,7 +259,7 @@ fn load_editors(cx: &TaskContext, id: ProjectId) -> Result<()> {
     })?;
     if let [only] = waiting[..] {
         // It can show its own steps
-        load_editor(&cx.for_project(id).part(EDITORS_FROM, 1.0), id, only);
+        load_editor(&cx.for_project(id).part(EDITORS_FROM, 1.0), id, only, trace);
         return cx.for_project(id).check();
     }
 
@@ -264,7 +269,7 @@ fn load_editors(cx: &TaskContext, id: ProjectId) -> Result<()> {
             // Their progress would jump back and forth, so only finished ones count
             let (send, cx) = (send.clone(), TaskContext::detached(host, Some(id)));
             scope.spawn(move || {
-                load_editor(&cx, id, editor);
+                load_editor(&cx, id, editor, trace);
                 let _ = send.send(());
             });
         }
@@ -289,11 +294,12 @@ fn load_editors(cx: &TaskContext, id: ProjectId) -> Result<()> {
     })
 }
 
-fn load_editor(cx: &TaskContext, id: ProjectId, editor_id: &'static str) {
+fn load_editor(cx: &TaskContext, id: ProjectId, editor_id: &'static str, trace: &Trace) {
     let Some(editor) = cx.shared().editor(editor_id) else { return };
     tracing::debug!("Loading the data of {editor_id}");
-    let result = guarded(|| editor.load(cx));
-    let result = result.unwrap_or_else(|| Err(AppError::internal("Something went wrong inside Smithbox")));
+    let result = trace.run(editor_id, || {
+        guarded(|| editor.load(cx)).unwrap_or_else(|| Err(AppError::internal("Something went wrong inside Smithbox")))
+    });
     let state = match result {
         Ok(()) => EditorState::Loaded,
         Err(error) => {

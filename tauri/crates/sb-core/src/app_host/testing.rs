@@ -19,6 +19,7 @@ pub fn start_in(host: &Arc<Host>, app_data: &Path) -> Result<()> {
     let configuration = app_data.join("Configuration");
     sb_settings::settings::load_from(&host.shared, &configuration);
     super::log::attach(host);
+    super::load_trace::configure(&host.shared, vec![app_data.to_owned()]);
     super::keep::load(&host.shared, &configuration);
     state::load(host, Descriptors::in_folder(app_data.join("Projects")))
 }

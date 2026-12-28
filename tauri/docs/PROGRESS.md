@@ -131,6 +131,13 @@ The scanner and archive layout match the C# fixture. The 23 Rust tests passed on
 edits during publication, cancellation and folder replacements. The browser test created and replaced a ZIP
 and selected a different closed project without changing the first archive.
 
+## Optional project load log
+
+With the project load log enabled the application records editor timings, memory samples and errors
+in `project_load_log.txt`. The log is flushed during loading. Opening a project still works when neither
+the program folder nor the application data folder accepts the log. The application host tests exercise
+those cases and check that the option can be turned off. See W57.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
