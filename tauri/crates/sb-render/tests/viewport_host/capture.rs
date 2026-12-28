@@ -66,5 +66,6 @@ fn captures_offscreen_and_while_connected_without_consuming_canvas_credits() {
     assert_eq!(stage.viewport.camera().transform, unchanged.transform);
     connection.close();
     drop(viewport);
-    close(&host, id);
+    join_close(close(&host, id));
+    assert_eq!(Arc::strong_count(&observed), 1, "the scene is still in use");
 }

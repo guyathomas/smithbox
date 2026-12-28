@@ -292,6 +292,10 @@ Backup cleanup checks the reviewed folders and file versions again. A changed sa
 intact when confirmed. The 31 project model tests include four new cleanup regressions.
 The focused unit test checks for a replacement after reading the reviewed file.
 
+Resource progress updates stop when a viewport closes. A status check under a project lock
+borrows the viewport. The two regressions passed. The viewport host ran 17 tests and 30
+filtered processes with joins at shutdown. The current resource and viewport suites passed 46 tests.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

@@ -93,10 +93,19 @@ impl Viewports {
         drop(closed);
     }
 
+    // These short checks can run with a project locked. Borrow the entry so a concurrent close cannot leave
+    // this caller holding the final Arc and joining a worker that needs the same project.
+    fn with_viewport<T>(&self, id: ViewportId, check: impl FnOnce(&Viewport) -> T) -> Option<T> {
+        self.open.lock().get(&id).map(|viewport| check(viewport))
+    }
+
+    pub(crate) fn is_open(&self, id: ViewportId) -> bool {
+        self.with_viewport(id, Viewport::is_open).unwrap_or(false)
+    }
+
     /// [`Viewport::changed`] of one of them. What it returns is false if it is closed.
     pub fn changed(&self, id: ViewportId) -> bool {
-        // Who has the last reference to a viewport waits for its threads, so this takes none
-        self.open.lock().get(&id).map(|viewport| viewport.changed()).is_some()
+        self.with_viewport(id, Viewport::changed).is_some()
     }
 
     /// For what all scenes share, such as the settings and the textures

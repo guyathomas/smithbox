@@ -14,7 +14,7 @@ use super::load::{helps_loading, Load};
 use super::missing::{self, Requests, ToFind};
 use super::parse::parse;
 use super::pool_state::PoolInner;
-use super::progress::{Session, Tracker};
+use super::progress::{ProgressWatch, Session, Tracker};
 use super::queue::{Queue, Taken};
 use super::read::{read, ToParse, ToRead};
 use super::texture_source::{read_texture, ReadTextureError};
@@ -243,7 +243,12 @@ impl Resources {
 
     /// Calls this when the progress has changed, ten times a second at most, on the thread that calls the other listeners
     pub fn on_progress(&self, listener: impl FnMut(&Progress) + Send + 'static) {
-        self.shared.tracker.listen(Box::new(listener));
+        let listener = Mutex::new(listener);
+        self.shared.tracker.listen(Arc::new(move |progress| listener.lock()(progress)));
+    }
+
+    pub(crate) fn watch_progress(&self, listener: impl Fn(&Progress) + Send + Sync + 'static) -> ProgressWatch {
+        self.shared.tracker.watch(Arc::new(listener))
     }
 
     /// Something is loaded as a whole, such as a map, until what is returned is dropped

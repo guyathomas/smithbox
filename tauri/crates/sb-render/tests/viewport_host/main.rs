@@ -149,6 +149,17 @@ fn card(gpu: &TestGpu) -> Arc<Card> {
     Card::new(gpu, sizes).unwrap()
 }
 
+// Removal from the registry precedes the draw and send threads' shutdown. Keep TestGpu's exclusive access until
+// both have finished, including when this is the last test in the process.
+fn join_close(closer: std::thread::JoinHandle<()>) {
+    let end = Instant::now() + Duration::from_secs(60);
+    while !closer.is_finished() {
+        assert!(Instant::now() < end, "the viewport workers did not finish");
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    closer.join().unwrap();
+}
+
 fn boxes(stage: &Stage, options: Options) -> (Boxes, Arc<Mutex<Log>>) {
     let half = Vector3::splat(0.5);
     let shape = Shape::solid_box(-half, half);
@@ -593,13 +604,15 @@ fn it_opens_and_draws_when_something_changes() {
     wait(before);
 
     drop(viewport);
-    close(&host, id);
+    let closer = close(&host, id);
     let end = Instant::now() + Duration::from_secs(60);
     while stage.viewport.is_open() {
         assert!(Instant::now() < end, "it stays open");
         std::thread::sleep(Duration::from_millis(5));
     }
     assert!(host.shared.get::<ViewportHandles>().get(id).is_none());
+    join_close(closer);
+    assert_eq!(Arc::strong_count(&pictures), 1, "the presenter is still in use");
 }
 
 #[test]
@@ -644,11 +657,12 @@ fn gpu_diagnostics_follow_live_preferences_and_allow_shutdown() {
     }
     drop(count);
     drop(viewport);
-    close(&host, id);
+    let closer = close(&host, id);
     while stage.viewport.is_open() {
         assert!(Instant::now() < end, "the viewport did not close");
         std::thread::sleep(Duration::from_millis(5));
     }
+    join_close(closer);
 }
 
 #[test]
@@ -675,7 +689,8 @@ fn a_lost_card_ends_the_viewport_and_another_is_opened() {
         assert!(Instant::now() < end, "it stays open");
         std::thread::sleep(Duration::from_millis(5));
     }
+    drop(viewport);
+    join_close(close(&host, id));
     let second = graphics.card(&host.shared).unwrap();
     assert!(!Arc::ptr_eq(&second, &first) && second.gpu.lost().is_none());
-    close(&host, id);
 }

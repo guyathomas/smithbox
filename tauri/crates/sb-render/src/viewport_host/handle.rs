@@ -10,7 +10,7 @@ use sb_viewport::{SettingsChange, Transform, ViewportCamera};
 
 use super::ViewportOptions;
 use crate::presenter::{Change, ViewportId, Viewports};
-use crate::resources::Resources;
+use crate::resources::{ProgressWatch, Resources};
 use crate::scene_pipeline::{FrameLook, FrameTimes};
 
 /// A final camera update after the owning editor handles input. Recording observes the final pose,
@@ -34,7 +34,12 @@ struct Shared {
     camera: Mutex<ViewportCamera>,
     drawn: Mutex<DrawnFrame>,
     probe: OnceLock<crate::scene_pipeline::Probe>,
-    resources: Mutex<Weak<Resources>>,
+    resources: Mutex<Option<Loader>>,
+}
+
+struct Loader {
+    resources: Weak<Resources>,
+    _watch: ProgressWatch,
 }
 
 pub type SettingsEdit = Box<dyn FnOnce(&mut Settings)>;
@@ -116,7 +121,7 @@ impl ViewportHandle {
     /// Whether it still draws. It doesn't after it was closed, or when its graphics card was lost.
     pub fn is_open(&self) -> bool {
         let found = self.shared.viewports.upgrade().zip(self.id());
-        found.and_then(|(viewports, id)| viewports.get(id)).is_some_and(|viewport| viewport.is_open())
+        found.is_some_and(|(viewports, id)| viewports.is_open(id))
     }
 
     /// Makes the viewport look for changes. Those of its [scene](super::Stage::changes) do that themselves.
@@ -178,11 +183,11 @@ impl ViewportHandle {
 
     /// What its editor loads, if it has said so and still has them
     pub fn resources(&self) -> Option<Arc<Resources>> {
-        self.shared.resources.lock().upgrade()
+        self.shared.resources.lock().as_ref()?.resources.upgrade()
     }
 
-    pub(super) fn show_resources(&self, resources: &Arc<Resources>) {
-        *self.shared.resources.lock() = Arc::downgrade(resources);
+    pub(super) fn show_resources(&self, resources: &Arc<Resources>, watch: ProgressWatch) {
+        *self.shared.resources.lock() = Some(Loader { resources: Arc::downgrade(resources), _watch: watch });
     }
 
     pub(super) fn downgrade(&self) -> WeakHandle {

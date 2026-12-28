@@ -1,6 +1,6 @@
 //! What is being loaded, for the page: `ResourceLoadTracker.cs`
 
-use std::sync::Arc;
+use std::sync::{Arc, Weak};
 use std::time::{Duration, Instant};
 
 use parking_lot::Mutex;
@@ -53,7 +53,22 @@ pub enum CategoryState {
     Done,
 }
 
-type Listener = Box<dyn FnMut(&Progress) + Send>;
+type Listener = Arc<dyn Fn(&Progress) + Send + Sync>;
+
+/// A viewport can close while other viewports keep this project's loader alive.
+#[must_use = "dropping the watch stops progress updates"]
+pub(crate) struct ProgressWatch {
+    tracker: Weak<Tracker>,
+    listener: Listener,
+}
+
+impl Drop for ProgressWatch {
+    fn drop(&mut self) {
+        if let Some(tracker) = self.tracker.upgrade() {
+            tracker.listeners.lock().retain(|other| !Arc::ptr_eq(other, &self.listener));
+        }
+    }
+}
 
 pub(super) struct Tracker {
     state: Mutex<State>,
@@ -229,6 +244,11 @@ impl Tracker {
         self.listeners.lock().push(listener);
     }
 
+    pub fn watch(self: &Arc<Self>, listener: Listener) -> ProgressWatch {
+        self.listen(listener.clone());
+        ProgressWatch { tracker: Arc::downgrade(self), listener }
+    }
+
     /// Whether [`Tracker::tick`] has something to do
     pub fn is_ticking(&self) -> bool {
         self.state.lock().is_ticking
@@ -249,19 +269,38 @@ impl Tracker {
             state.told = progress.clone();
             progress
         };
-        let mut listeners = std::mem::take(&mut *self.listeners.lock());
-        for listener in &mut listeners {
+        // A listener can unregister during delivery. Take a snapshot so it stays removed afterwards.
+        let listeners = self.listeners.lock().clone();
+        for listener in listeners {
             guarded(|| listener(&progress));
         }
-        let mut now = self.listeners.lock();
-        listeners.append(&mut now);
-        *now = listeners;
     }
 
     pub fn forget_listeners(&self) {
         let listeners = std::mem::take(&mut *self.listeners.lock());
         drop(listeners);
     }
+}
+
+#[test]
+fn reopening_a_viewport_does_not_accumulate_progress_listeners() {
+    let tracker = Tracker::new(Arc::default());
+    let current = Arc::new(Mutex::new(None));
+    let closing = current.clone();
+    let other = tracker.watch(Arc::new(move |_| drop(closing.lock().take())));
+    for _ in 0..16 {
+        let listener: Listener = Arc::new(|_| {});
+        let old = Arc::downgrade(&listener);
+        *current.lock() = Some(tracker.watch(listener));
+        assert_eq!(tracker.listeners.lock().len(), 2);
+        // One canvas closes the other in the middle of a delivery.
+        tracker.state.lock().told.session = Some("finished".to_owned());
+        tracker.tick();
+        assert_eq!(tracker.listeners.lock().len(), 1);
+        assert!(old.upgrade().is_none());
+    }
+    drop(other);
+    assert!(tracker.listeners.lock().is_empty());
 }
 
 impl State {
