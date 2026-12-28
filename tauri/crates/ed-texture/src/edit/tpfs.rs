@@ -30,11 +30,14 @@ fn new_file(
     like: Option<&ContainerFile>,
     stem: &str,
     tpf: TpfContent,
-) -> ContainerFile {
+) -> Result<ContainerFile> {
     let (folder, _, extensions) = like.map_or(("", "", ".tpf"), |like| split_name(&like.name));
     let last = container.files().iter().map(|file| file.number).max();
-    let number = last.filter(|last| *last >= 0).map_or(-1, |last| last.saturating_add(1));
-    ContainerFile::new(project.new_id(), format!("{folder}{stem}{extensions}"), number, like, tpf)
+    let number = match last.filter(|last| *last >= 0) {
+        Some(last) => last.checked_add(1).ok_or_else(|| AppError::invalid("Texture binder ID overflow"))?,
+        None => -1,
+    };
+    Ok(ContainerFile::new(project.new_id(), format!("{folder}{stem}{extensions}"), number, like, tpf))
 }
 
 fn index_in(container: &Container, file: u32) -> Result<usize> {
@@ -72,7 +75,7 @@ pub fn add_empty_tpf(project: &Project, view: u32, container: DocId, like: Optio
     });
     let content = TpfContent::new(tpf, Vec::new(), like.map_or(DcxType::None, |(_, like)| like.compression));
     let stem = like.map_or("new".to_owned(), |(file, _)| format!("{}_new", split_name(&file.name).1));
-    let file = new_file(project, container, like.map(|(file, _)| file), &unique_stem(container, &stem), content);
+    let file = new_file(project, container, like.map(|(file, _)| file), &unique_stem(container, &stem), content)?;
     let index = like.map_or(Ok(container.files().len()), |(file, _)| index_in(container, file.id).map(|at| at + 1))?;
     let words = project.shared.get::<Localization>();
     let change = TextureChange::InsertTpf { container: container.doc, index, file };
@@ -97,11 +100,15 @@ pub fn add_copied_tpfs(
             return Err(AppError::refused("A TPF outside of a binder can't get others beside it"));
         }
         let before = added.entry(doc).or_default();
-        let like = container.files().first();
+        let like = container.tpfs().next().map(|(file, _)| file);
         let (_, stem, own_extensions) = split_name(&copy.name);
         let (folder, _, extensions) = like.map_or(("", "", own_extensions), |like| split_name(&like.name));
         let last = container.files().iter().map(|file| file.number).max().unwrap_or(-1);
-        let number = last.saturating_add(1 + *before as i32);
+        let number = i32::try_from(*before)
+            .ok()
+            .and_then(|offset| last.checked_add(offset))
+            .and_then(|number| number.checked_add(1))
+            .ok_or_else(|| AppError::invalid("Texture binder ID overflow"))?;
         let ids = project.ids(copy.tpf.textures.len() as u32).collect();
         let content = TpfContent::new(copy.tpf, ids, copy.compression);
         let mut file =
@@ -123,7 +130,7 @@ pub fn duplicate_tpf(project: &Project, view: u32, tpf: u32) -> Result<EditTextu
     let ids = project.ids(copy.textures.len() as u32).collect();
     let content = TpfContent::new(copy, ids, content.compression);
     let stem = split_name(&file.name).1;
-    let copy = new_file(project, container, Some(file), &unique_stem(container, &format!("{stem}_copy")), content);
+    let copy = new_file(project, container, Some(file), &unique_stem(container, &format!("{stem}_copy")), content)?;
     let index = index_in(container, tpf)? + 1;
     let change = TextureChange::InsertTpf { container: container.doc, index, file: copy };
     Ok(EditTextures::new(view, step(project, "TEXVIEW_InternalFileList_Context_Duplicate_TPF", stem), vec![change]))

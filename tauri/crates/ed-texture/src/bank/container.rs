@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use sb_assets::tpf::{Texture, Tpf};
@@ -18,8 +18,8 @@ pub struct Container {
     /// Whether it was read from the project, or saved to it, and not only from the game.
     pub(super) is_own: bool,
     files: Vec<ContainerFile>,
-    /// The files that were in the container when it was last read or saved, by name.
-    names_on_disk: Arc<HashSet<Arc<str>>>,
+    /// Includes files deleted by an edit, so a save can verify which occurrence it would remove.
+    pub(super) originals: Arc<HashMap<Place, Original>>,
     /// How many times it was saved. A file that wasn't in the container at the last save has an older number.
     saves: u32,
 }
@@ -83,8 +83,26 @@ pub(super) struct Place {
     pub occurrence: usize,
 }
 
+/// Binder IDs as well as names can repeat. Share the original texture data with the undo history.
+#[derive(Debug, Clone)]
+pub(super) struct Original {
+    pub number: i32,
+    pub flags: FileFlags,
+    pub tpf: Option<Arc<Tpf>>,
+}
+
+impl Original {
+    fn new(number: i32, flags: FileFlags, content: &Content) -> Self {
+        let tpf = match content {
+            Content::Tpf(content) => Some(content.tpf.clone()),
+            _ => None,
+        };
+        Self { number, flags, tpf }
+    }
+}
+
 /// Counts the files of each name.
-#[derive(Default)]
+#[derive(Debug, Default)]
 pub(super) struct Places(HashMap<Arc<str>, usize>);
 
 impl Places {
@@ -144,7 +162,7 @@ impl Content {
 
 impl ContainerFile {
     /// One that isn't in the container on the disk yet.
-    pub(crate) fn new(id: u32, name: String, number: i32, like: Option<&Self>, tpf: TpfContent) -> Self {
+    pub fn new(id: u32, name: String, number: i32, like: Option<&Self>, tpf: TpfContent) -> Self {
         Self {
             id,
             name: name.into(),
@@ -227,6 +245,7 @@ impl Container {
         mut new_ids: impl FnMut(usize) -> Vec<u32>,
     ) -> Self {
         let mut places = Places::default();
+        let mut originals = HashMap::with_capacity(files.len());
         let ids = new_ids(files.len());
         let mut file = |(id, file): (u32, ReadFile)| {
             let content = match file.content {
@@ -238,6 +257,7 @@ impl Container {
                 ReadContent::Other => Content::Other,
             };
             let saved = Saved { place: places.next(&file.name), content: content.clone(), saves: 0 };
+            originals.insert(saved.place.clone(), Original::new(file.number, file.flags, &content));
             ContainerFile {
                 id,
                 name: file.name,
@@ -250,8 +270,7 @@ impl Container {
             }
         };
         let files: Vec<_> = ids.into_iter().zip(files).map(&mut file).collect();
-        let names_on_disk = Arc::new(files.iter().map(|file| file.name.clone()).collect());
-        Self { doc, entry, kind, is_own: false, files, names_on_disk, saves: 0 }
+        Self { doc, entry, kind, is_own: false, files, originals: Arc::new(originals), saves: 0 }
     }
 
     /// The files that a save writes: two for a packed one.
@@ -279,10 +298,6 @@ impl Container {
         self.saves
     }
 
-    pub(super) fn names_on_disk(&self) -> &HashSet<Arc<str>> {
-        &self.names_on_disk
-    }
-
     pub(super) fn files_mut(&mut self) -> &mut Vec<ContainerFile> {
         &mut self.files
     }
@@ -292,12 +307,14 @@ impl Container {
     pub(super) fn saved<'a>(&'a mut self, written: &Self, gone: impl Iterator<Item = &'a mut ContainerFile>) {
         self.saves += 1;
         let mut places = Places::default();
-        self.names_on_disk = Arc::new(written.files.iter().map(|file| file.name.clone()).collect());
+        let mut originals = HashMap::with_capacity(written.files.len());
         let on_disk = |file: &ContainerFile| {
             let saved = Saved { place: places.next(&file.name), content: file.content.clone(), saves: self.saves };
+            originals.insert(saved.place.clone(), Original::new(file.number, file.flags, &file.content));
             (file.id, saved)
         };
         let mut saved: HashMap<_, _> = written.files.iter().map(on_disk).collect();
+        self.originals = Arc::new(originals);
         for file in self.files.iter_mut().chain(gone) {
             file.saved = saved.remove(&file.id);
             file.update(self.saves);

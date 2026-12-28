@@ -5,15 +5,16 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use rayon::prelude::*;
-use sb_containers::{BinderFile, DcxType};
+use sb_containers::{unwrap_dcx, BinderFile, DcxType};
 use sb_contract::event::TexturesSaved;
 use sb_contract::{AppError, DocId, Event, Project, Result, Shared, TaskContext, UnsavedFile};
 use sb_edit::{Edit, PendingFile};
+use sb_io::encoding::to_lower_invariant;
 use sb_io::SoulsFile;
 use sb_project::project_model::compress_for_save;
 use sb_project::vfs::VfsPath;
 
-use super::container::{Container, ContainerFile, ContainerKind, Place, Places};
+use super::container::{Container, ContainerFile, ContainerKind, Original, Places};
 use super::loading::Joined;
 use super::reading::{is_tpf_name, Reader};
 use super::{text_of, TextureBank, VanillaTextures, EDITOR};
@@ -129,7 +130,7 @@ pub(super) fn build(
         let Some(tpf) = file.tpf().filter(|_| is_lost || file.is_content_modified()) else { return Ok(None) };
         compress_for_save(tpf.tpf.to_bytes()?, tpf.compression, &text).map(Some)
     };
-    let mut files = rebuild(container, on_disk, write)?;
+    let mut files = rebuild(reader, container, on_disk, binder.has_ids(), is_lost, write)?;
     if let Some(name) = new_name {
         files.iter_mut().for_each(|file| rename(file, name));
     }
@@ -142,25 +143,112 @@ pub(super) fn build(
     })
 }
 
+/// Validate only entries this save would change or remove. Even the pair
+/// (name, binder ID) can repeat, so a reordered binder needs a content check.
+fn matches_original(reader: &Reader, original: &Original, source: &BinderFile, has_ids: bool) -> Result<bool> {
+    if source.flags != original.flags || (has_ids && source.id != original.number) {
+        return Ok(false);
+    }
+    let Some(tpf) = &original.tpf else { return Ok(true) };
+    let Ok((bytes, _)) = unwrap_dcx(&source.bytes, &reader.options) else { return Ok(false) };
+    let expected = tpf.to_bytes()?;
+    if bytes.as_ref() == expected {
+        return Ok(true);
+    }
+    // A game file may have padding the writer normalizes. Compare both
+    // decoded TPFs in that case, keeping all this work outside the edit lock.
+    let Ok(actual) = reader.tpf(source.name.as_deref().unwrap_or_default(), &bytes) else { return Ok(false) };
+    Ok(actual.to_bytes().is_ok_and(|actual| actual == expected))
+}
+
 /// The files of a container in the order of the editor. Those that didn't change keep their bytes, which is why they are found by
 /// their place on the disk and not by the name they have now.
 fn rebuild(
+    reader: &Reader,
     container: &Container,
     on_disk: Vec<BinderFile>,
+    has_ids: bool,
+    recovering: bool,
     write: impl Fn(&ContainerFile) -> Result<Option<Vec<u8>>> + Sync,
 ) -> Result<Vec<BinderFile>> {
+    let mut added_ids = HashSet::new();
+    let mut unchanged = HashSet::new();
+    for file in container.files() {
+        if let Some(place) = file.place(container) {
+            if !file.is_modified() {
+                unchanged.insert(place);
+            }
+        } else if file.number >= 0 {
+            added_ids.insert(file.number);
+        }
+    }
     let mut places = Places::default();
-    let mut on_disk: Vec<_> = on_disk
-        .into_iter()
-        .map(|file| (places.next(&file.name.as_deref().unwrap_or_default().into()), Some(file)))
-        .collect();
-    let by_place: HashMap<Place, usize> =
-        on_disk.iter().enumerate().map(|(index, (place, _))| (place.clone(), index)).collect();
+    let mut known = HashMap::with_capacity(on_disk.len());
+    let mut foreign = Vec::new();
+    for file in on_disk {
+        let place = places.next(&file.name.as_deref().unwrap_or_default().into());
+        let original = container.originals.get(&place);
+        // Existing duplicates and binders without IDs are valid. Reject
+        // only an ID newly claimed elsewhere while an insertion was pending.
+        if has_ids && !recovering && added_ids.contains(&file.id) && original.is_none_or(|old| old.number != file.id) {
+            return Err(AppError::conflict(format!(
+                "ID {} is now used by {} in {}. Reload the container before saving.",
+                file.id, place.name, container.entry.path
+            )));
+        }
+        if original.is_some() {
+            known.insert(place, file);
+        } else {
+            foreign.push(file);
+        }
+    }
+
+    // The save now holds the binder reservation. A second project may have
+    // added a TPF after this editor opened it. Use the editor's name rules,
+    // which ignore the binder's directory, casing and compression suffix.
+    if !foreign.is_empty() {
+        let key = |name: &str| to_lower_invariant(crate::edit::split_name(name).1);
+        let mut edited: HashSet<_> = container
+            .files()
+            .iter()
+            .filter(|file| file.is_modified() && file.tpf().is_some())
+            .map(|file| key(&file.name))
+            .collect();
+        // A deletion or rename must also protect the old occurrence.
+        edited.extend(container.originals.keys().filter(|place| !unchanged.contains(*place)).map(|p| key(&p.name)));
+        for file in &foreign {
+            let Some(name) = file.name.as_deref().filter(|name| is_tpf_name(name)) else { continue };
+            if edited.contains(&key(name)) {
+                return Err(AppError::conflict(format!(
+                    "{name} was added to {} outside this editor. Reload the container before saving.",
+                    container.entry.path
+                )));
+            }
+        }
+    }
+
+    // Include locally deleted entries. Recovering a missing project binder
+    // from the game's original is a separate case.
+    if !recovering {
+        for (place, original) in container.originals.iter() {
+            let Some(source) = known.get(place) else {
+                return Err(AppError::conflict(format!(
+                    "{} was removed from or renamed in {} outside this editor. Reload the container before saving.",
+                    place.name, container.entry.path
+                )));
+            };
+            if !unchanged.contains(place) && !matches_original(reader, original, source, has_ids)? {
+                return Err(AppError::conflict(format!(
+                    "{} changed in {} outside this editor. Reload the container before saving.",
+                    place.name, container.entry.path
+                )));
+            }
+        }
+    }
 
     let mut files = Vec::with_capacity(container.files().len());
     for file in container.files() {
-        let index = file.place(container).and_then(|place| by_place.get(place));
-        let source = index.and_then(|index| on_disk[*index].1.take());
+        let source = file.place(container).and_then(|place| known.remove(place));
         // Another program can have removed one that can't be written anew
         if source.is_some() || file.tpf().is_some() {
             files.push((file, source));
@@ -189,10 +277,8 @@ fn rebuild(
         })
         .collect::<Result<_>>()?;
 
-    // What another program added since the container was read. C# drops these
-    let own: HashSet<_> = container.files().iter().map(|file| &*file.name).collect();
-    let is_foreign = |place: &Place| !container.names_on_disk().contains(&place.name) && !own.contains(&*place.name);
-    files.extend(on_disk.into_iter().filter_map(|(place, file)| file.filter(|_| is_foreign(&place))));
+    // Unrelated external additions retain their original order and bytes.
+    files.extend(foreign);
     Ok(files)
 }
 

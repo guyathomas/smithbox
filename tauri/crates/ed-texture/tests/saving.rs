@@ -99,6 +99,288 @@ fn only_edited_files_are_written_anew() {
 }
 
 #[test]
+fn a_save_cannot_restore_an_unrelated_file_removed_or_renamed_in_an_open_binder() {
+    for removed in [true, false] {
+        let world = world();
+        world.open(PATH);
+        rename(&world, PATH, 0, "edited");
+        change_disk(&world, |files| {
+            if removed {
+                files.remove(2);
+            } else {
+                files[2].name = Some(r"N:\GR\renamed.tpf".to_owned());
+            }
+        });
+        let external = world.disk(DISK);
+        let report = world.save();
+        assert!(report.saved.is_empty());
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(world.disk(DISK), external);
+        assert_eq!(world.unsaved().len(), 1);
+    }
+}
+
+fn insert_shared_tpf(world: &World) {
+    use ed_texture::bank::CopiedTpf;
+    use ed_texture::edit::{add_copied_tpfs, history};
+    use sb_edit::Edit;
+    let doc = world.open(PATH);
+    let copy = CopiedTpf {
+        name: "shared.tpf".into(),
+        tpf: tpf(&["transferred"]),
+        compression: DcxType::None,
+        binder_compression: DcxType::None,
+    };
+    world
+        .edit(|project| {
+            let step = add_copied_tpfs(project, 0, "Map transfer", vec![(doc, copy)])?;
+            project.execute(history(0), Box::new(step)).map(drop)
+        })
+        .unwrap();
+}
+
+#[test]
+fn copied_textures_use_a_texture_as_the_template_in_mixed_or_empty_binders() {
+    for only_metadata in [false, true] {
+        let world = world();
+        change_disk(&world, |files| {
+            if only_metadata {
+                files.clear();
+            }
+            files.insert(0, BinderFile::new(FileFlags::FLAG1, 41, Some("notes.txt".into()), b"notes".to_vec()));
+        });
+        insert_shared_tpf(&world);
+        assert!(world.save().failed.is_empty());
+        let files = read(&world, DISK).files;
+        assert_eq!(files[0].bytes, b"notes");
+        assert!(files.last().unwrap().name.as_deref().unwrap().ends_with("shared.tpf"));
+        assert_eq!(on_disk(&world, DISK).last().unwrap().1, ["transferred"]);
+    }
+}
+
+#[test]
+fn transferred_entries_in_binders_without_ids_can_be_edited_again() {
+    let world = world();
+    let mut binder = read(&world, DISK);
+    binder.format.remove(sb_containers::binder::Format::IDS);
+    world.put(DISK, &sb_containers::compress(&binder.to_bytes().unwrap(), DcxType::DcxDflt11000_44_9).unwrap());
+    insert_shared_tpf(&world);
+    assert!(world.save().failed.is_empty());
+    rename(&world, PATH, 3, "changed");
+    assert!(world.save().failed.is_empty());
+    assert_eq!(on_disk(&world, DISK)[3].1, ["changed"]);
+    assert!(read(&world, DISK).files.iter().all(|file| file.id == -1));
+}
+
+#[test]
+fn an_external_renumbering_cannot_take_a_pending_transfer_id() {
+    let world = world();
+    insert_shared_tpf(&world);
+    change_disk(&world, |files| files[1].id = 3);
+    assert_external_edit_preserved(&world);
+}
+
+#[test]
+fn a_transfer_cannot_replace_a_tpf_added_after_the_packed_binder_was_opened() {
+    conflicting_transfer("shared", 50);
+}
+
+#[test]
+fn a_transfer_cannot_reuse_an_id_added_to_the_packed_binder_by_another_instance() {
+    conflicting_transfer("other", 1);
+}
+
+fn conflicting_transfer(name: &str, id: i32) {
+    use ed_texture::bank::CopiedTpf;
+    use ed_texture::edit::{add_copied_tpfs, history};
+    use sb_containers::Bxf4;
+    use sb_edit::Edit;
+
+    const HEADER: &str = "/map/m10/m10_0000.tpfbhd";
+    const DATA: &str = "/map/m10/m10_0000.tpfbdt";
+    let entry = |name: &str, number, texture| {
+        BinderFile::new(
+            FileFlags::FLAG1,
+            number,
+            Some(format!(r"N:\GR\{name}.tpf")),
+            tpf(&[texture]).to_bytes().unwrap(),
+        )
+    };
+    let mut binder = Bxf4 { files: vec![entry("existing", 0, "original")], ..Bxf4::default() };
+    let (header, data) = binder.write().unwrap();
+    let header_path = format!("project{HEADER}");
+    let data_path = format!("project{DATA}");
+    let files = BTreeMap::from([(header_path.clone(), header), (data_path.clone(), data)]);
+    let world = World::new(ProjectType::ER, &files);
+    let doc = world.open(HEADER);
+    let copy = CopiedTpf {
+        name: "shared.tpf".into(),
+        tpf: tpf(&["from_map"]),
+        compression: DcxType::None,
+        binder_compression: DcxType::None,
+    };
+    world
+        .edit(|project| {
+            let step = add_copied_tpfs(project, 0, "Map transfer", vec![(doc, copy)])?;
+            project.execute(history(0), Box::new(step)).map(drop)
+        })
+        .unwrap();
+
+    // A second instance claims the planned name or ID before the transfer's save reservation.
+    binder.files.push(entry(name, id, "from_other_project"));
+    let (header, data) = binder.write().unwrap();
+    world.put(&header_path, &header);
+    world.put(&data_path, &data);
+    world.events();
+    let report = sb_edit::save(&world.cx(), |project| Ok(vec![pending_file(project, doc)?])).unwrap();
+    assert_eq!(report.failed.len(), 1);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert!(report.saved.is_empty());
+    assert_eq!(world.unsaved(), [DATA, HEADER]);
+    assert_eq!(world.disk(&header_path), header);
+    assert_eq!(world.disk(&data_path), data);
+    assert!(!world.events().iter().any(|event| matches!(event, Event::TexturesSaved(_))));
+    // A plain Texture Editor save cannot bypass the same conflict.
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+    world.undo();
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn a_renamed_tpf_conflicts_with_a_new_name_even_in_another_folder_or_case() {
+    let world = world();
+    world.open(PATH);
+    let tpf_id = world.tpf(PATH, 0).0;
+    world.get("texture/tpf/rename", json!({ "view": 0, "tpf": tpf_id, "name": "brick" }));
+    change_disk(&world, |files| {
+        files.push(BinderFile::new(
+            FileFlags::FLAG1,
+            50,
+            Some("Elsewhere/BRICK.TPF.DCX".into()),
+            tpf(&["outside"]).to_bytes().unwrap(),
+        ));
+    });
+    let before = world.disk(DISK);
+    let report = world.save();
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert!(report.failed[0].error.details.as_deref().unwrap().contains("BRICK.TPF.DCX"));
+    assert_eq!(world.disk(DISK), before);
+    assert_eq!(world.unsaved().len(), 1);
+}
+
+fn assert_external_edit_preserved(world: &World) {
+    let before = world.disk(DISK);
+    world.events();
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert!(report.saved.is_empty());
+    assert_eq!(world.disk(DISK), before);
+    assert_eq!(world.unsaved().len(), 1);
+    assert!(!world.events().iter().any(|event| matches!(event, Event::TexturesSaved(_))));
+}
+
+#[test]
+fn deleting_a_tpf_cannot_drop_an_identically_named_file_inserted_ahead_of_it() {
+    let world = world();
+    world.open(PATH);
+    world.get("texture/tpf/delete", json!({ "view": 0, "tpf": world.tpf(PATH, 0).0 }));
+    change_disk(&world, |files| {
+        let mut extra = files[0].clone();
+        extra.bytes = tpf(&["inserted"]).to_bytes().unwrap();
+        files.insert(0, extra);
+    });
+    assert_external_edit_preserved(&world);
+}
+
+fn with_duplicate_tpfs() -> World {
+    let world = world();
+    change_disk(&world, |files| {
+        files[2].id = files[0].id;
+        files[2].name = files[0].name.clone();
+    });
+    world.open(PATH);
+    world
+}
+
+#[test]
+fn reordered_duplicates_cannot_redirect_an_edit_even_when_both_binder_ids_match() {
+    let world = with_duplicate_tpfs();
+    rename(&world, PATH, 0, "renamed");
+    change_disk(&world, |files| files.swap(0, 2));
+    assert_external_edit_preserved(&world);
+}
+
+#[test]
+fn existing_duplicate_names_and_ids_survive_edits_saves_deletion_and_undo() {
+    let world = with_duplicate_tpfs();
+    rename(&world, PATH, 0, "edited");
+    assert!(world.save().failed.is_empty());
+    let first = read(&world, DISK).files;
+    assert_eq!(first[0].id, first[2].id);
+    assert_eq!(first[0].name, first[2].name);
+    assert_eq!(on_disk(&world, DISK)[0].1, ["edited", "b"]);
+    assert_eq!(on_disk(&world, DISK)[2].1, ["d"]);
+    world.get("texture/tpf/delete", json!({ "view": 0, "tpf": world.tpf(PATH, 0).0 }));
+    assert!(world.save().failed.is_empty());
+    assert_eq!(on_disk(&world, DISK)[1].1, ["d"]);
+    world.undo();
+    assert!(world.save().failed.is_empty());
+    let restored = read(&world, DISK).files;
+    assert_eq!(restored[0].id, restored[2].id);
+    assert_eq!(restored[0].name, restored[2].name);
+    assert_eq!(restored[0].bytes, first[0].bytes);
+    assert_eq!(restored[2].bytes, first[2].bytes);
+}
+
+#[test]
+fn an_external_edit_to_the_same_tpf_blocks_save_until_the_original_is_restored() {
+    let world = world();
+    world.open(PATH);
+    let original = world.disk(DISK);
+    rename(&world, PATH, 0, "pending");
+    change_disk(&world, |files| files[0].bytes = tpf(&["external"]).to_bytes().unwrap());
+    assert_external_edit_preserved(&world);
+    world.put(DISK, &original);
+    assert!(world.save().failed.is_empty());
+    assert_eq!(on_disk(&world, DISK)[0].1, ["pending", "b"]);
+}
+
+#[test]
+fn adding_or_duplicating_cannot_reuse_the_largest_binder_id() {
+    let world = world();
+    change_disk(&world, |files| files[0].id = i32::MAX);
+    let doc = world.open(PATH);
+    let tpf = world.tpf(PATH, 0).0;
+    let add = world.call("texture/tpf/add-empty", json!({ "view": 0, "doc": doc, "like": null }));
+    let duplicate = world.call("texture/tpf/duplicate", json!({ "view": 0, "tpf": tpf }));
+    assert_eq!(add.unwrap_err().code, ErrorCode::Invalid);
+    assert_eq!(duplicate.unwrap_err().code, ErrorCode::Invalid);
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn unrelated_external_duplicate_occurrences_survive_repeated_saves() {
+    let world = world();
+    world.open(PATH);
+    change_disk(&world, |files| {
+        let mut extra = files[2].clone();
+        extra.id = 40;
+        extra.bytes = tpf(&["external"]).to_bytes().unwrap();
+        files.push(extra);
+    });
+    for name in ["one", "two"] {
+        rename(&world, PATH, 0, name);
+        assert!(world.save().failed.is_empty());
+        let contents = on_disk(&world, DISK);
+        assert_eq!(contents.len(), 4);
+        assert_eq!(contents[0].1, [name, "b"]);
+        assert_eq!(contents[2].1, ["d"]);
+        assert_eq!(contents[3].1, ["external"]);
+    }
+}
+
+#[test]
 fn a_container_that_cannot_be_written_stays_unsaved() {
     let world = world();
     world.open(OTHER);
@@ -242,4 +524,34 @@ fn other_parts_are_loaded_and_saved_too() {
     let world = World::with(ProjectType::ER, &files(), move |r| r.service::<dyn SavedWithTextures>(service));
     assert!(layouts.0.load(Relaxed));
     assert_eq!(world.save().saved, ["layout"]);
+}
+
+#[test]
+fn map_port_refresh_preserves_texture_occurrences_and_rejects_dirty_or_packed_documents() {
+    use ed_texture::bank::TextureBank;
+    use sb_project::vfs::VfsPath;
+    let path = "/menu/hi/01_common.tpf.dcx";
+    let vfs = VfsPath::new(path).unwrap();
+    let mut files = files();
+    files.insert(format!("game{path}"), tpf(&["A", "a", "b", "old"]).to_bytes().unwrap());
+    let w = World::new(ProjectType::ER, &files);
+    w.open(PATH);
+    assert!(w.edit(|p| TextureBank::replace_saved_tpf(p, &VfsPath::new(PATH)?, None)).is_err());
+    let doc = w.open(path);
+    let (id, ids) = w.tpf(path, 0);
+    let changed = || Some((tpf(&["B", "new", "a", "A"]), DcxType::None));
+    assert!(!w.set(ids[2], "Name", "changed").unwrap().is_null());
+    assert!(w.edit(|p| TextureBank::replace_saved_tpf(p, &vfs, changed())).is_err());
+    assert_eq!(w.names(id)[2], "changed");
+    w.undo();
+    w.get("texture/view/select-texture", json!({"view":0,"texture":ids[3]}));
+    w.edit(|p| TextureBank::replace_saved_tpf(p, &vfs, changed())).unwrap();
+    let (after, next) = w.tpf(path, 0);
+    assert_eq!(w.container(path).doc, doc);
+    assert_eq!(after, id);
+    assert_eq!((next[0], next[2], next[3]), (ids[2], ids[0], ids[1]));
+    assert!(!ids.contains(&next[1]));
+    assert_eq!(w.names(id), ["B", "new", "a", "A"]);
+    assert_ne!(w.shown(0).2, Some(ids[3]));
+    assert!(w.unsaved().is_empty());
 }

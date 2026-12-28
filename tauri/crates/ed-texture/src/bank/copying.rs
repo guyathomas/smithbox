@@ -96,7 +96,8 @@ pub fn copy_as(cx: &TaskContext, source: &VfsPath, name: &str) -> Result<VfsPath
         let path = target.clone();
         let write = move |files: &sb_edit::SaveFiles| {
             let name = NewName { path, old: &container.entry.name, new: &new_name };
-            build(&reader, &container, Some(&name))?.iter().try_for_each(|(path, data)| files.write(path, data))
+            // A second writer can create the target after the name check, even while the copy is encoded.
+            build(&reader, &container, Some(&name))?.iter().try_for_each(|(path, data)| files.write_new(path, data))
         };
         // The source is read again, and nobody may write it meanwhile
         let paths = vec![target.clone(), source.clone()];
