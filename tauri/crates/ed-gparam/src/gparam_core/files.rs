@@ -105,6 +105,13 @@ impl Member {
         entry.name.as_deref().is_some_and(|key| name.eq_ignore_ascii_case(&key.replace('\\', "/")))
     }
 
+    /// When the original bytes no longer identify the member, recovery needs
+    /// both the original full name and ID to identify one slot.
+    pub fn same_slot(&self, binder: &Bnd4, index: usize) -> bool {
+        binder.files[index].id == self.id
+            && binder.files.iter().filter(|file| file.id == self.id && Self::named(file, &self.name)).count() == 1
+    }
+
     pub fn matches(&self, binder: &Bnd4, index: usize) -> bool {
         let now = Self::of(binder, index);
         if !self.name.eq_ignore_ascii_case(&now.name) || self.occurrences != now.occurrences {

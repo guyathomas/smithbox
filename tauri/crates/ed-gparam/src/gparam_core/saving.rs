@@ -94,21 +94,26 @@ impl Save {
             false => "EDITOR_Data_Failed_Locate_External_File",
         };
         let review = files.files().review_write(std::slice::from_ref(path))?;
+        let recovery = files.files().writes_redirected();
         let fs = files.files().fs();
         // C# doesn't write one that was deleted in the meantime either
-        let current = fs
-            .try_read(path)?
-            .ok_or_else(|| AppError { message: self.words.format(gone, &[&path.as_str()]), ..fs.missing(path) })?;
+        let current = || {
+            fs.try_read(path)?
+                .ok_or_else(|| AppError { message: self.words.format(gone, &[&path.as_str()]), ..fs.missing(path) })
+        };
         check_counts(&self.gparam, &self.words)?;
         let plain = self.gparam.to_bytes()?;
         let data = self.compress(plain, self.compression)?;
         if !is_binder {
-            self.check(&current, &data)?;
+            // A loose file is self-contained, even if the live original is gone.
+            if !recovery {
+                self.check(&current()?, &data)?;
+            }
             files.write_reviewed(review, &[(path, &data)])?;
             return Ok(data.into());
         }
 
-        let (mut binder, compression) = self.reader.read_binder(&self.file, &current)?;
+        let (mut binder, compression) = self.reader.read_binder(&self.file, &current()?)?;
         let name = &self.file.name;
         let entry = find_entry(&binder, name)
             .filter(|&index| self.member.as_ref().is_some_and(|loaded| loaded.matches(&binder, index)))
@@ -121,14 +126,16 @@ impl Save {
             self.reader.read_member(&binder.files[entry])?;
         }
         // Repacking tools can leave an empty, named GPARAM slot for the editor to fill.
-        if !binder.files[entry].bytes.is_empty() {
+        let same_slot = recovery && self.member.as_ref().is_some_and(|old| old.same_slot(&binder, entry));
+        if !binder.files[entry].bytes.is_empty() && !same_slot {
             self.check(&binder.files[entry].bytes, &data)?;
         }
         // The one that was loaded, and copies of it. C# replaces every file with its name before the extension
         let old = std::mem::take(&mut binder.files[entry].bytes);
-        for copy in binder.files.iter_mut().filter(|file| !old.is_empty() && is_named(file, name) && file.bytes == old)
-        {
-            copy.bytes.clone_from(&data);
+        if !old.is_empty() && (!recovery || old.as_slice() == self.stored.as_ref()) {
+            for copy in binder.files.iter_mut().filter(|file| is_named(file, name) && file.bytes == old) {
+                copy.bytes.clone_from(&data);
+            }
         }
         binder.files[entry].bytes = data;
         let archive = self.compress(binder.to_bytes()?, compression)?;

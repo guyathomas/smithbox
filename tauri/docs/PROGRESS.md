@@ -154,6 +154,11 @@ also needs a content check. All 51 VFS tests passed.
 Recovery writes new files into a separate folder and uses the fallback when the project has moved.
 A pending deletion stays on the list of unrecovered changes. See G183.
 
+## GPARAM recovery
+
+For W46 edit one GPARAM and then move the loose file or change a binder member. A recovery copy
+can keep the edit. A missing binder member or a change of identity should stop it.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

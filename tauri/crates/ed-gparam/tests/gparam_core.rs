@@ -1951,6 +1951,78 @@ fn a_changed_loose_gparam_can_be_copied_and_saved_after_restoring_the_original()
 }
 
 #[test]
+fn recovery_can_save_a_loose_gparam_after_its_live_file_moved() {
+    let path = path_of(ProjectType::ER);
+    let initial = sample(GparamVersion::V5).to_bytes().unwrap();
+    let world = World::new(ProjectType::ER, &[(&format!("project/{path}"), &initial)]);
+    let doc = world.open(path);
+    let group = ids(&world, doc, 0).0;
+    world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[group])).unwrap();
+    let target = world.folder.join("project").join(path);
+    let moved = target.with_extension("moved");
+    fs::rename(&target, &moved).unwrap();
+    assert_eq!(world.save().failed.len(), 1);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let recovery = world.folder.join("recovery");
+    files.redirect_writes(&recovery).unwrap();
+    assert_eq!(world.save().saved.len(), 1);
+    assert_eq!(Gparam::from_bytes(&fs::read(recovery.join(path)).unwrap()).unwrap(), world.gparam(doc));
+    assert_eq!(fs::read(moved).unwrap(), initial);
+    assert!(!target.exists());
+}
+
+#[test]
+fn recovery_changes_only_the_original_gparam_slot_in_its_copy() {
+    let path = "param/drawparam/m21_00_0000.gparambnd.dcx";
+    let entry = BinderFile {
+        id: 9,
+        name: Some("m21_00_0000.gparam".into()),
+        bytes: sample(GparamVersion::V3).to_bytes().unwrap(),
+        ..BinderFile::default()
+    };
+    let mut binder = Bnd4 { files: vec![entry], ..Bnd4::default() };
+    let world = World::new(ProjectType::BB, &[(&format!("project/{path}"), &binder.to_bytes().unwrap())]);
+    let doc = world.open(path);
+    let group = ids(&world, doc, 0).0;
+    world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[group])).unwrap();
+    binder.files[0].bytes = b"external edit".to_vec();
+    let target = world.folder.join("project").join(path);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let recovery = world.folder.join("recovery");
+    files.redirect_writes(&recovery).unwrap();
+    let refuse = |archive: Bnd4| {
+        let data = archive.to_bytes().unwrap();
+        fs::write(&target, &data).unwrap();
+        assert_eq!(world.save().failed.len(), 1);
+        assert_eq!(fs::read(&target).unwrap(), data);
+        assert!(!recovery.join(path).exists());
+    };
+    let mut other = binder.clone();
+    other.files[0].id += 1;
+    refuse(other);
+    let mut other = binder.clone();
+    other.files[0].name = Some("another/m21_00_0000.gparam".into());
+    refuse(other);
+    let mut other = binder.clone();
+    other.files.push(other.files[0].clone());
+    refuse(other);
+    refuse(Bnd4::default());
+    binder.files.push(BinderFile {
+        id: 10,
+        name: Some("m21_00_0000.txt".into()),
+        bytes: binder.files[0].bytes.clone(),
+        ..BinderFile::default()
+    });
+    let live = binder.to_bytes().unwrap();
+    fs::write(&target, &live).unwrap();
+    assert_eq!(world.save().saved.len(), 1);
+    let saved = Bnd4::from_bytes(&fs::read(recovery.join(path)).unwrap()).unwrap();
+    assert_eq!(saved.files[0].bytes, world.gparam(doc).to_bytes().unwrap());
+    assert_eq!(saved.files[1].bytes, b"external edit");
+    assert_eq!(fs::read(&target).unwrap(), live);
+}
+
+#[test]
 fn a_racing_copy_as_target_is_never_replaced() {
     let (world, _) = World::of(ProjectType::ER, &sample(GparamVersion::V5));
     let path = VfsPath::new(path_of(ProjectType::ER)).unwrap();
