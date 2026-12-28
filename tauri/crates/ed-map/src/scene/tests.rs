@@ -194,6 +194,8 @@ fn with_card(gpu: &TestGpu) -> (World, DocId) {
         ),
         ("obj/o000100.objbnd.dcx".to_owned(), model_file("obj", "o000100", Some(("edge", edge())))),
     ];
+    // Only grass uses it
+    files.push(("obj/o000200.objbnd.dcx".to_owned(), model_file("obj", "o000200", None)));
     files.extend(collision_files());
     files.extend(sekiro_files());
     world_with(gpu, ProjectType::SDT, &files)
@@ -573,7 +575,7 @@ fn grass_grows_on_a_map_piece() {
     let path = bench.world.folder.join("project/param/gameparam/gameparam.parambnd.dcx");
     fs::create_dir_all(path.parent().unwrap()).unwrap();
     let mut row = crate::common::row(7, "Grass", &[("baseDensity", 1)]);
-    row.values.push(("modelName", "o000100".to_owned()));
+    row.values.push(("modelName", "o000200".to_owned()));
     fs::write(path, crate::common::regulation(ProjectType::SDT, &[("GrassTypeParam", vec![row])])).unwrap();
     let cx = TaskContext::detached(&bench.world.host, Some(bench.world.id));
     bench.world.host.shared.editor("param").unwrap().clone().load(&cx).unwrap();

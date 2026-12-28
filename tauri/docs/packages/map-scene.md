@@ -44,6 +44,8 @@ Never lock the project while `Open::shown` is locked.
 viewports. Groups and shadow flags are compared with the C# for the maps of ten games, with random values (`parity-app/Generators/MapScene.cs`).
 `pnpm vitest run src/editors/map`, and `e2e/map-scene.spec.ts`: a map with markers, framed and clicked, and four viewports. No map of a real game was opened.
 
+Deliberate mistakes that no test finds: the place of a prefab of The Duskbloods, models that are unloaded with a closed map, and files that are loaded twice.
+
 ## To check with real files
 
 - A map of each game looks as in the C# program: models, textures, collision, regions, lights.
