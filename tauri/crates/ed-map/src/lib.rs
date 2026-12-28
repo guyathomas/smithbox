@@ -3,6 +3,7 @@
 pub mod actions;
 pub mod break_data;
 pub mod check_search;
+pub mod companion_banks;
 pub mod entities;
 pub mod generators;
 pub mod havok_banks;
@@ -22,6 +23,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-map/check-search", check_search::register);
     r.module("ed-map/generators", generators::register);
     r.module("ed-map/havok-banks", havok_banks::register);
+    r.module("ed-map/companion-banks", companion_banks::register);
     r.module("ed-map/break-data", break_data::register);
     r.module("ed-map/page", page::register);
     r.module("ed-map/param-links", param_links::register);

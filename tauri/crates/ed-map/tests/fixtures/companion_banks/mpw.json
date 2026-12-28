@@ -1,0 +1,54 @@
+{
+  "Game": "ER",
+  "Files": {
+    "/map/m10/m10_00_00_00/m10_00_00_00.mpw.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAGAAAABpRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjayy0Id2NkYGBIAGJWIN5SdOOQHs/dQ82dy51adeqc5smfcRLdqXr45R9D55K35w8JZAg4zmV1O2xeMPNQybIopw1N9YcUVp13WjX/1iGWqseHdvzlPnwiNNnRYO5dpy9lPIcBAu8qlw==",
+    "/map/m10/m10_01_00_00/m10_01_00_00.mpw": "bXBXRgEAAAAQAAAAAAAAAA=="
+  },
+  "Steps": [
+    {
+      "Command": "list",
+      "State": [
+        "m10_00_00_00 (MPW): MultiPlayerWall MultiPlayerWall MultiPlayerWall MultiPlayerWall MultiPlayerWall"
+      ]
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10/m10_00_00_00/m10_00_00_00.mpw.dcx|0|DCX_DFLT_10000_44_9|464ccec9",
+        "/map/m10/m10_01_00_00/m10_01_00_00.mpw|0|None|e64ef610"
+      ]
+    },
+    {
+      "Command": "remove 0 0",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10/m10_00_00_00/m10_00_00_00.mpw.dcx|0|DCX_DFLT_10000_44_9|1d1e6849",
+        "/map/m10/m10_01_00_00/m10_01_00_00.mpw|0|None|e64ef610"
+      ]
+    },
+    {
+      "Command": "copy 0 0",
+      "State": []
+    },
+    {
+      "Command": "set 0 0 Position 4 5 6",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10/m10_00_00_00/m10_00_00_00.mpw.dcx|0|DCX_DFLT_10000_44_9|ae084246",
+        "/map/m10/m10_01_00_00/m10_01_00_00.mpw|0|None|e64ef610"
+      ]
+    },
+    {
+      "Command": "list",
+      "State": [
+        "m10_00_00_00 (MPW): MultiPlayerWall MultiPlayerWall MultiPlayerWall MultiPlayerWall MultiPlayerWall"
+      ]
+    }
+  ]
+}

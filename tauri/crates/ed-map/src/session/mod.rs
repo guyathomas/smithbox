@@ -45,6 +45,7 @@ pub use kinds::{EntityKind, FileKind};
 pub(crate) use loading::remove_dead;
 pub use loading::{hold_closed, load_map, load_maps, ClosedMaps, LoadOptions, LoadProgress, MapLoads};
 pub use navigate::navigate;
+pub(crate) use offset::map_offset;
 pub use open_map::{NewEntity, OpenFile, OpenMap, Placed};
 pub use saving::{save_maps, MissingName, SaveError};
 pub use selection::select;
@@ -162,11 +163,13 @@ impl MapSession {
 
     /// Adds a file to an open map, and gives its document.
     pub fn open_file(project: &mut Project, map: DocId, file: NewFile) -> Result<DocId> {
-        project.parts.get::<Self>()?.map(map)?;
-        // Dark Souls II has files of several kinds in one binder, and each is saved by itself
-        let name = match file.path.has_extension(".gibhd") {
-            true => format!("{} ({:?})", file.path, file.kind),
-            false => file.path.to_string(),
+        let map_name = project.parts.get::<Self>()?.map(map)?.name().to_owned();
+        let name = match file.kind {
+            // These are for several maps, and each saves its own part
+            FileKind::AIP | FileKind::NVC => format!("{} ({map_name})", file.path),
+            // Dark Souls II has files of several kinds in one binder, and each is saved by itself
+            _ if file.path.has_extension(".gibhd") => format!("{} ({:?})", file.path, file.kind),
+            _ => file.path.to_string(),
         };
         let doc = project.open_doc(DocKey::new(EDITOR, name), UnsavedRule::default())?;
         // Taken out, because the ids for its objects come from the project

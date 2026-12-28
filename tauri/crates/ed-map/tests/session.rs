@@ -1073,7 +1073,7 @@ fn banks_take_part_in_the_order_of_their_files() {
     world.edit(|project| project.execute(history(0), Set::text(light, "Name", "lamp")));
     assert_eq!((world.is_unsaved(doc), world.is_unsaved(files[0].1)), (false, true));
     let names = |world: &World| world.read(|project| world.editor().unsaved(project)).into_iter().map(|file| file.name);
-    assert_eq!(names(&world).collect::<Vec<_>>(), [format!("/other/{A}.AIP")]);
+    assert_eq!(names(&world).collect::<Vec<_>>(), [format!("/other/{A}.AIP ({A})")]);
     let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
     assert_eq!(report.saved, ["AIP"]);
     assert_eq!(done(), ["save AIP", "saved AIP"].map(|text| format!("{text} {A}")));

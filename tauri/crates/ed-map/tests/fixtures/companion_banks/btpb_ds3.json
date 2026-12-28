@@ -1,0 +1,50 @@
+{
+  "Game": "DS3",
+  "Files": {
+    "/map/m10_00_00_00/m10_00_00_00_0000.btpb.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABxwAAAQURENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaY2aAAHYg3sEEYc8AYg8g5vOROrx/h7DzZbZlh15MlDr8/7K9k4GjjDMDGkiE0iLv6pdcljPl38LVs/vYNrFzSxTNtu6YeiAr4/K/mUdCzzilCqkeNitmxdCPaV4SmI4qz1f90LnI43+wwJonMzfYveOersOssmdvHduxB3YBOoeTLyQf+nR15SFC5q3jsLnYEvbx5yqxM4klCqc+NfYKBEqH2pZtTZ62Nyb+uJPpyYuHtu5mO0yMu5KBdM3LG1dr3RhunzxS5LHqLZNeeBub7frz2neqHThYV4r9dHq6xfkQR9xlJ0LmWe5h+17DJLnI/bB0HkPmt5LJHMYzuhxrli04P2Pq2f9WzkrTNh+aJX2KoP9O2trHrPj9wqzhasWuJrX1E69eW+F+MeTtf4PYtdV/a646xSyeaF+m003QPdcN3hr8MbhmAOOvX+vfVnSyRuX8zUUf5pzc4La3QvSR4hyLpvsXvCR/r653VLa0d85hq3MkZO6jSTZ+Xo9PXGg876dw/+elu2ab74Xcv3/whfKCPV7zdvx2MtX5ckhmgQjBdLFt5aTX2x0zDNYr/ZY0clw+5ezLBQvud/3/tWflAa2PNsJOT8tdDslZWxM0BwYevpCWBdEqgqeYk63kqqsFVuYHPLvoxBOv7PTxyLRDZ2v8Dkn9nXJo/s3zTtf+mx5aaWl7uHyX5WEOqP5pfwSct6fZOJ8+6U60nbhAyPqJDDBzHY+mZTAC6ctaPlrej8+k/BS/V/Axqs3pfKK7c8QFX6eeo/LOrMJMjpk3/x9iajJx/q7f4bRwsYuzAFS/vL6qc0KkyuE3mxwodtd5A26GCCi7PnV7AaiIKPJJDBKP3hRusuZaXqWN2uHTZt8OiR22dw5JVT3cHnzukK/oYqe3LGedwjd4OEXHfDuYANX/TMXt8PkJ553maFkTzGuEgCSPFMMHKHvvC0V+ZiDNtUtz43EVZq9lGmIWLOWfD53xOHhImkXncGywitPsAufD7yo0Dl/kO+50dWXkoTDfVw4/oPoXf+M7/Oo5v/OmmwsI5jVC4F7MDYYLjBD274k9jSB69aFWIzH/KQ47Fq64PG9OoNMMX57DPxeIH5IVFnLOdVU6dEZjj5PnkWlOR592OrWp2jg+gOr/s5n9cKzFGafNsn0E8xghcHtxOJy9o2g7L8gK/zmndl9S3fnwiebp71Pech++XapxWIGn86DX54mOTIenHYp4Hnto+xEmJ+lzCYeSvs9zgrnLccq/g9POhTu9uWBGcTxOL5kHZ8cwT/AApa/f3UsVWHkbKpamHDyvLWjsLPb/g1NzvOHhQ5lih6+q3DvUOEXMSXDbCSdOr2KnMDWmwxrQemt/9qNDahzzDoW4ziVY1hECD9v2MQAAHoKyew=="
+  },
+  "Steps": [
+    {
+      "Command": "list",
+      "State": [
+        "m10_00_00_00_0000: LightProbeVolume LightProbeVolume LightProbeVolume LightProbeVolume LightProbeVolume LightProbeVolume LightProbeVolume"
+      ]
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00_0000.btpb.dcx|0|DCX_DFLT_10000_44_9|30a45c80"
+      ]
+    },
+    {
+      "Command": "set 0 0 Unk28 1 2 3",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00_0000.btpb.dcx|0|DCX_DFLT_10000_44_9|ce60fba2"
+      ]
+    },
+    {
+      "Command": "copy 0 0",
+      "State": []
+    },
+    {
+      "Command": "remove 0 0",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00_0000.btpb.dcx|0|DCX_DFLT_10000_44_9|c7d21856"
+      ]
+    },
+    {
+      "Command": "list",
+      "State": [
+        "m10_00_00_00_0000: LightProbeVolume LightProbeVolume LightProbeVolume LightProbeVolume LightProbeVolume LightProbeVolume LightProbeVolume"
+      ]
+    }
+  ]
+}

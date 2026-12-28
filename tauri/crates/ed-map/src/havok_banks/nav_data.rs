@@ -73,7 +73,7 @@ impl MapBank for NavDataBank {
 }
 
 /// The objects of a file, by their paths in it.
-fn entries_of(nva: &Nva) -> Vec<String> {
+pub(crate) fn entries_of(nva: &Nva) -> Vec<String> {
     let count = |count: Option<usize>| 0..count.unwrap_or_default();
     let navmeshes = count(nva.navmeshes.as_ref().map(|section| section.entries.len()));
     let connectors = count(nva.level_connectors.as_ref().map(|section| section.entries.len()));
