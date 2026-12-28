@@ -1,0 +1,4039 @@
+{
+  "States": [
+    {
+      "Name": "hang",
+      "Handles": [
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "wall",
+      "Handles": [
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "grapple",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            0,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "pull",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            0,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Pull",
+          "Position": [
+            1,
+            0.5,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 3
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "move",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Pull",
+          "Position": [
+            1,
+            0.5,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 3
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "remove_pull",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "extend",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            },
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "extend_head",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            },
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            },
+            {
+              "Entry": 3,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "shared",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            },
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            2,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            },
+            {
+              "Entry": 3,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "split",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            },
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0.00999999,
+            1.98,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            },
+            {
+              "Entry": 3,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            2,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 2
+            },
+            {
+              "Entry": 4,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 5,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 5,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "remove_point",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            },
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            2,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            },
+            {
+              "Entry": 3,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "chain",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            },
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            2,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            },
+            {
+              "Entry": 3,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            0,
+            4
+          ],
+          "Points": [
+            {
+              "Entry": 5,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            4,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 5,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "join",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            0,
+            4
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            4,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            },
+            {
+              "Entry": 3,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 2
+            },
+            {
+              "Entry": 4,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 2
+            },
+            {
+              "Entry": 5,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            2,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 5,
+              "Point": 2
+            },
+            {
+              "Entry": 6,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 6,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "loop",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            0,
+            4
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 1
+            },
+            {
+              "Entry": 7,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            4,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            },
+            {
+              "Entry": 3,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 2
+            },
+            {
+              "Entry": 4,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 2
+            },
+            {
+              "Entry": 5,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            2,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 5,
+              "Point": 2
+            },
+            {
+              "Entry": 6,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 6,
+              "Point": 2
+            },
+            {
+              "Entry": 7,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "remove_chain",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "object",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            },
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": []
+    },
+    {
+      "Name": "broken",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            },
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Pull",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 3
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 1
+            },
+            {
+              "Entry": 3,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            },
+            {
+              "Entry": 3,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            0,
+            1
+          ],
+          "Points": [
+            {
+              "Entry": 4,
+              "Point": 1
+            },
+            {
+              "Entry": 4,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 5,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 5,
+              "Point": 2
+            },
+            {
+              "Entry": 6,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0.021
+          ],
+          "Points": [
+            {
+              "Entry": 6,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        }
+      ],
+      "Issues": [
+        {
+          "Kind": "PullFlag",
+          "Entry": 0,
+          "Detail": 0
+        },
+        {
+          "Kind": "GrappleNoDirection",
+          "Entry": 0,
+          "Detail": 0
+        },
+        {
+          "Kind": "PullFlag",
+          "Entry": 1,
+          "Detail": 0
+        },
+        {
+          "Kind": "PullOnSegment",
+          "Entry": 2,
+          "Detail": 0
+        },
+        {
+          "Kind": "Duplicate",
+          "Entry": 3,
+          "Detail": 2
+        },
+        {
+          "Kind": "PullOnSegment",
+          "Entry": 3,
+          "Detail": 0
+        },
+        {
+          "Kind": "DegenerateSegment",
+          "Entry": 4,
+          "Detail": 0
+        },
+        {
+          "Kind": "ChainGap",
+          "Entry": 6,
+          "Detail": 21
+        }
+      ]
+    },
+    {
+      "Name": "fixed",
+      "Handles": [
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            2,
+            3
+          ],
+          "Points": [
+            {
+              "Entry": 0,
+              "Point": 1
+            },
+            {
+              "Entry": 0,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Grapple",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 1
+            },
+            {
+              "Entry": 1,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Pull",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 1,
+              "Point": 3
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 1
+            }
+          ],
+          "End": "Head"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 2,
+              "Point": 2
+            }
+          ],
+          "End": "Tail"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            1,
+            0,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 1
+            },
+            {
+              "Entry": 4,
+              "Point": 2
+            }
+          ],
+          "End": "None"
+        },
+        {
+          "Kind": "Vertex",
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Points": [
+            {
+              "Entry": 3,
+              "Point": 2
+            },
+            {
+              "Entry": 4,
+              "Point": 1
+            }
+          ],
+          "End": "None"
+        }
+      ],
+      "Issues": []
+    }
+  ],
+  "Count": 8,
+  "Rays": [
+    {
+      "O": [
+        0.78357416,
+        0.6993995,
+        0.3269755
+      ],
+      "D": [
+        -0.56332123,
+        -0.6540317,
+        -0.50488776
+      ],
+      "A": [
+        0.78357416,
+        0.6993995,
+        0.3269755
+      ],
+      "B": [
+        0.78357416,
+        0.6993995,
+        0.3269755
+      ],
+      "R": 0.31539693,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.5098216,
+        0.6700778,
+        0.5428244
+      ],
+      "D": [
+        0.22582962,
+        -0.38215524,
+        -0.8960795
+      ],
+      "A": [
+        0.7955376,
+        0.87267,
+        0.49390903
+      ],
+      "B": [
+        0.52337676,
+        0.9351203,
+        0.79990137
+      ],
+      "R": 0.280923,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.5942793,
+        0.5265189,
+        0.94659066
+      ],
+      "D": [
+        0.2340943,
+        0.2807178,
+        -0.9308047
+      ],
+      "A": [
+        0.6748115,
+        0.4955027,
+        0.6305951
+      ],
+      "B": [
+        0.48729202,
+        0.6000235,
+        0.22142623
+      ],
+      "R": 0.284532,
+      "Sphere": 0.3042755,
+      "Segment": 0.3066015
+    },
+    {
+      "O": [
+        0.4373439,
+        0.31589362,
+        0.3678752
+      ],
+      "D": [
+        -0.5226239,
+        -0.55678815,
+        -0.64564013
+      ],
+      "A": [
+        0.30709267,
+        0.21866287,
+        0.3426058
+      ],
+      "B": [
+        0.93239516,
+        0.40971974,
+        0.58562243
+      ],
+      "R": 0.19964844,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.99175006,
+        0.73661536,
+        0.06960505
+      ],
+      "D": [
+        -0.3774049,
+        -0.28647223,
+        0.8806243
+      ],
+      "A": [
+        0.5371174,
+        0.1439374,
+        0.6723099
+      ],
+      "B": [
+        0.5371174,
+        0.1439374,
+        0.6723099
+      ],
+      "R": 0.089969344,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.7528088,
+        0.56478894,
+        0.76056135
+      ],
+      "D": [
+        -0.8621559,
+        -0.22626068,
+        -0.45331374
+      ],
+      "A": [
+        0.8792265,
+        0.18278578,
+        0.9428009
+      ],
+      "B": [
+        0.34866795,
+        0.75513417,
+        0.866322
+      ],
+      "R": 0.1678754,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.50479484,
+        0.30979857,
+        0.47727063
+      ],
+      "D": [
+        0.87083644,
+        0.424663,
+        0.24759886
+      ],
+      "A": [
+        0.50479484,
+        0.30979857,
+        0.47727063
+      ],
+      "B": [
+        0.25167352,
+        0.59412366,
+        0.53687096
+      ],
+      "R": 0.061797444,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.15744331,
+        0.28720865,
+        0.9381961
+      ],
+      "D": [
+        0.41935673,
+        0.9075793,
+        -0.020969715
+      ],
+      "A": [
+        0.9952436,
+        0.6843088,
+        0.6690112
+      ],
+      "B": [
+        0.765034,
+        0.058838323,
+        0.61506635
+      ],
+      "R": 0.21676253,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.28554478,
+        0.9772664,
+        0.91945845
+      ],
+      "D": [
+        0.6979567,
+        -0.6799621,
+        -0.22473985
+      ],
+      "A": [
+        0.4669189,
+        0.23695444,
+        0.8152899
+      ],
+      "B": [
+        0.4669189,
+        0.23695444,
+        0.8152899
+      ],
+      "R": 0.04389981,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.25697136,
+        0.5648102,
+        0.45259422
+      ],
+      "D": [
+        -0.3646665,
+        0.33952826,
+        -0.8670288
+      ],
+      "A": [
+        0.5599631,
+        0.4206364,
+        0.6629316
+      ],
+      "B": [
+        0.21593788,
+        0.3882248,
+        0.60311806
+      ],
+      "R": 0.27669603,
+      "Sphere": null,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.4494381,
+        0.9797338,
+        0.011024239
+      ],
+      "D": [
+        -0.28086194,
+        -0.047210187,
+        0.9585864
+      ],
+      "A": [
+        0.08612301,
+        0.10128798,
+        0.4208057
+      ],
+      "B": [
+        0.8897284,
+        0.6904771,
+        0.19172585
+      ],
+      "R": 0.31598654,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.57335025,
+        0.77094287,
+        0.78829426
+      ],
+      "D": [
+        0.35368124,
+        -0.91430736,
+        0.19736183
+      ],
+      "A": [
+        0.34215337,
+        0.16178061,
+        0.68122476
+      ],
+      "B": [
+        0.8610874,
+        0.41560808,
+        0.83952296
+      ],
+      "R": 0.0946921,
+      "Sphere": null,
+      "Segment": 0.4403716
+    },
+    {
+      "O": [
+        0.6400001,
+        0.109048046,
+        0.34439766
+      ],
+      "D": [
+        -0.6168906,
+        0.7331125,
+        -0.28634247
+      ],
+      "A": [
+        0.6400001,
+        0.109048046,
+        0.34439766
+      ],
+      "B": [
+        0.6400001,
+        0.109048046,
+        0.34439766
+      ],
+      "R": 0.23884936,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.18670623,
+        0.47002038,
+        0.8332976
+      ],
+      "D": [
+        0.64507014,
+        0.052391205,
+        -0.7623251
+      ],
+      "A": [
+        0.5725953,
+        0.7291669,
+        0.024140047
+      ],
+      "B": [
+        0.83616567,
+        0.6750818,
+        0.76211715
+      ],
+      "R": 0.31273317,
+      "Sphere": 0.8793436,
+      "Segment": 0.740504
+    },
+    {
+      "O": [
+        0.821876,
+        0.4709585,
+        0.78902024
+      ],
+      "D": [
+        -0.25101206,
+        0.4601623,
+        -0.8516123
+      ],
+      "A": [
+        0.44861513,
+        0.2609647,
+        0.62877953
+      ],
+      "B": [
+        0.76821333,
+        0.1186464,
+        0.5954162
+      ],
+      "R": 0.14647171,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.6770084,
+        0.024359055,
+        0.977075
+      ],
+      "D": [
+        0.1620356,
+        0.0010951702,
+        -0.98678434
+      ],
+      "A": [
+        0.45938033,
+        0.50929916,
+        0.71611255
+      ],
+      "B": [
+        0.10332986,
+        0.93764526,
+        0.33593926
+      ],
+      "R": 0.12352148,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.55059046,
+        0.3670144,
+        0.61298645
+      ],
+      "D": [
+        -0.5415919,
+        0.626965,
+        -0.55999374
+      ],
+      "A": [
+        0.6534909,
+        0.9459996,
+        0.4486729
+      ],
+      "B": [
+        0.6534909,
+        0.9459996,
+        0.4486729
+      ],
+      "R": 0.05916456,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.3200278,
+        0.7120555,
+        0.57748944
+      ],
+      "D": [
+        -0.36392567,
+        0.3831919,
+        -0.8489535
+      ],
+      "A": [
+        0.55792665,
+        0.701807,
+        0.7146512
+      ],
+      "B": [
+        0.85693884,
+        0.07310517,
+        0.8423533
+      ],
+      "R": 0.19188268,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.75209194,
+        0.2672497,
+        0.8112667
+      ],
+      "D": [
+        -0.79810166,
+        0.049897503,
+        -0.60045326
+      ],
+      "A": [
+        0.75209194,
+        0.2672497,
+        0.8112667
+      ],
+      "B": [
+        0.10576346,
+        0.36762863,
+        0.851375
+      ],
+      "R": 0.103741005,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.4654988,
+        0.5953954,
+        0.08160072
+      ],
+      "D": [
+        0.21037552,
+        -0.120194316,
+        0.9702038
+      ],
+      "A": [
+        0.9326408,
+        0.9419252,
+        0.472491
+      ],
+      "B": [
+        0.22833548,
+        0.8553175,
+        0.65704715
+      ],
+      "R": 0.01569218,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.44740954,
+        0.2374573,
+        0.6768988
+      ],
+      "D": [
+        -0.7820337,
+        -0.17240739,
+        -0.59891486
+      ],
+      "A": [
+        0.22299404,
+        0.4790004,
+        0.27981332
+      ],
+      "B": [
+        0.22299404,
+        0.4790004,
+        0.27981332
+      ],
+      "R": 0.247883,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.81877816,
+        0.8608945,
+        0.87039083
+      ],
+      "D": [
+        -0.61584216,
+        -0.67419916,
+        -0.40766883
+      ],
+      "A": [
+        0.5617754,
+        0.34290943,
+        0.80141294
+      ],
+      "B": [
+        0.4686528,
+        0.41565266,
+        0.11199059
+      ],
+      "R": 0.23021154,
+      "Sphere": 0.5356184,
+      "Segment": 0.6220833
+    },
+    {
+      "O": [
+        0.7008809,
+        0.7734838,
+        0.06678769
+      ],
+      "D": [
+        0.09130017,
+        0.010009812,
+        0.99577314
+      ],
+      "A": [
+        0.6006142,
+        0.6140178,
+        0.6929188
+      ],
+      "B": [
+        0.0950448,
+        0.22241491,
+        0.36385715
+      ],
+      "R": 0.33145857,
+      "Sphere": 0.6127339,
+      "Segment": 0.6127339
+    },
+    {
+      "O": [
+        0.62583804,
+        0.29638714,
+        0.9475776
+      ],
+      "D": [
+        0.6903423,
+        0.6735559,
+        -0.26410195
+      ],
+      "A": [
+        0.18568549,
+        0.8871582,
+        0.26282254
+      ],
+      "B": [
+        0.78708375,
+        0.62074816,
+        0.88936186
+      ],
+      "R": 0.32589096,
+      "Sphere": null,
+      "Segment": 0.3451649
+    },
+    {
+      "O": [
+        0.59117115,
+        0.9107156,
+        0.88542604
+      ],
+      "D": [
+        -0.57401323,
+        -0.7717247,
+        -0.27376977
+      ],
+      "A": [
+        0.59117115,
+        0.9107156,
+        0.88542604
+      ],
+      "B": [
+        0.59117115,
+        0.9107156,
+        0.88542604
+      ],
+      "R": 0.11739664,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.57971007,
+        0.9760179,
+        0.31435332
+      ],
+      "D": [
+        -0.7929846,
+        -0.5734876,
+        0.20563883
+      ],
+      "A": [
+        0.5639868,
+        0.67919916,
+        0.09421936
+      ],
+      "B": [
+        0.1258594,
+        0.7658497,
+        0.6479759
+      ],
+      "R": 0.23447733,
+      "Sphere": null,
+      "Segment": 0.3786204
+    },
+    {
+      "O": [
+        0.054499216,
+        0.72491604,
+        0.26538828
+      ],
+      "D": [
+        0.5031628,
+        0.16296773,
+        0.8486865
+      ],
+      "A": [
+        0.5982502,
+        0.9263051,
+        0.770589
+      ],
+      "B": [
+        0.43805832,
+        0.9864,
+        0.44603956
+      ],
+      "R": 0.31125182,
+      "Sphere": 0.7351723,
+      "Segment": 0.7351723
+    },
+    {
+      "O": [
+        0.8508934,
+        0.32384244,
+        0.68989855
+      ],
+      "D": [
+        -0.30454558,
+        0.7848153,
+        0.5397379
+      ],
+      "A": [
+        0.59323275,
+        0.028438192,
+        0.36731452
+      ],
+      "B": [
+        0.64982015,
+        0.9820338,
+        0.8561794
+      ],
+      "R": 0.12013253,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.18739732,
+        0.25341567,
+        0.50648636
+      ],
+      "D": [
+        0.7717121,
+        -0.148409,
+        -0.61841345
+      ],
+      "A": [
+        0.97277224,
+        0.21942663,
+        0.87661785
+      ],
+      "B": [
+        0.97277224,
+        0.21942663,
+        0.87661785
+      ],
+      "R": 0.3031893,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.6453273,
+        0.4900942,
+        0.21859734
+      ],
+      "D": [
+        -0.5131417,
+        -0.7927707,
+        0.32893798
+      ],
+      "A": [
+        0.809121,
+        0.5379596,
+        0.32795328
+      ],
+      "B": [
+        0.6453586,
+        0.7335791,
+        0.5900903
+      ],
+      "R": 0.08405053,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.9893006,
+        0.36562762,
+        0.4868451
+      ],
+      "D": [
+        -0.3508666,
+        -0.8384152,
+        0.4170762
+      ],
+      "A": [
+        0.9893006,
+        0.36562762,
+        0.4868451
+      ],
+      "B": [
+        0.6871847,
+        0.07509585,
+        0.28335446
+      ],
+      "R": 0.18870333,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.49207136,
+        0.6528746,
+        0.3448345
+      ],
+      "D": [
+        -0.2153078,
+        0.96780884,
+        -0.13034035
+      ],
+      "A": [
+        0.965166,
+        0.47326735,
+        0.6698643
+      ],
+      "B": [
+        0.9742755,
+        0.45758727,
+        0.04457124
+      ],
+      "R": 0.08347413,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.42041695,
+        0.558528,
+        0.5623008
+      ],
+      "D": [
+        0.40395245,
+        -0.00067932426,
+        -0.9147797
+      ],
+      "A": [
+        0.6540805,
+        0.21082084,
+        0.60965675
+      ],
+      "B": [
+        0.6540805,
+        0.21082084,
+        0.60965675
+      ],
+      "R": 0.20905748,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.013271315,
+        0.51718575,
+        0.42731127
+      ],
+      "D": [
+        0.72457427,
+        -0.404074,
+        0.55831563
+      ],
+      "A": [
+        0.5779296,
+        0.18943311,
+        0.79115933
+      ],
+      "B": [
+        0.36197287,
+        0.95094186,
+        0.72652596
+      ],
+      "R": 0.24333675,
+      "Sphere": 0.7447152,
+      "Segment": 0.715145
+    },
+    {
+      "O": [
+        0.68609744,
+        0.98929507,
+        0.8314709
+      ],
+      "D": [
+        -0.4428351,
+        -0.6175852,
+        -0.64998883
+      ],
+      "A": [
+        0.063714765,
+        0.6158147,
+        0.78255713
+      ],
+      "B": [
+        0.9447293,
+        0.12713009,
+        0.066428125
+      ],
+      "R": 0.105234936,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.49244234,
+        0.0221727,
+        0.12899123
+      ],
+      "D": [
+        0.59316474,
+        0.76490337,
+        0.25115427
+      ],
+      "A": [
+        0.88241464,
+        0.055567496,
+        0.33156317
+      ],
+      "B": [
+        0.902633,
+        0.55033886,
+        0.6509771
+      ],
+      "R": 0.2810959,
+      "Sphere": null,
+      "Segment": 0.5164064
+    },
+    {
+      "O": [
+        0.5552383,
+        0.09193472,
+        0.78484243
+      ],
+      "D": [
+        0.14253436,
+        0.7571735,
+        -0.6374734
+      ],
+      "A": [
+        0.5552383,
+        0.09193472,
+        0.78484243
+      ],
+      "B": [
+        0.5552383,
+        0.09193472,
+        0.78484243
+      ],
+      "R": 0.24286184,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.86328006,
+        0.87620336,
+        0.63002926
+      ],
+      "D": [
+        -0.37389642,
+        -0.003305421,
+        -0.9274646
+      ],
+      "A": [
+        0.038729563,
+        0.54594195,
+        0.98149234
+      ],
+      "B": [
+        0.2307142,
+        0.5724564,
+        0.30018118
+      ],
+      "R": 0.20429148,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.8613636,
+        0.42558673,
+        0.55575687
+      ],
+      "D": [
+        -0.8766686,
+        0.44038817,
+        0.19367628
+      ],
+      "A": [
+        0.6226103,
+        0.8441113,
+        0.6396804
+      ],
+      "B": [
+        0.35453427,
+        0.08666207,
+        0.28113204
+      ],
+      "R": 0.20506057,
+      "Sphere": null,
+      "Segment": 0.36162326
+    },
+    {
+      "O": [
+        0.55965626,
+        0.616853,
+        0.97178006
+      ],
+      "D": [
+        0.29817852,
+        -0.55029964,
+        -0.7799102
+      ],
+      "A": [
+        0.8395744,
+        0.37253714,
+        0.43739116
+      ],
+      "B": [
+        0.61623895,
+        0.39214346,
+        0.40226865
+      ],
+      "R": 0.030883709,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.33798075,
+        0.28960198,
+        0.33647266
+      ],
+      "D": [
+        -0.8132172,
+        -0.5816367,
+        -0.019401055
+      ],
+      "A": [
+        0.25015768,
+        0.06728712,
+        0.9417675
+      ],
+      "B": [
+        0.25015768,
+        0.06728712,
+        0.9417675
+      ],
+      "R": 0.045378044,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.5361778,
+        0.7244006,
+        0.8385039
+      ],
+      "D": [
+        0.9894712,
+        -0.1421952,
+        0.026967525
+      ],
+      "A": [
+        0.22359967,
+        0.5216691,
+        0.5433672
+      ],
+      "B": [
+        0.44559056,
+        0.28910872,
+        0.73163694
+      ],
+      "R": 0.1476568,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.5741619,
+        0.15052012,
+        0.11458504
+      ],
+      "D": [
+        -0.6305299,
+        0.741061,
+        0.23078261
+      ],
+      "A": [
+        0.5741619,
+        0.15052012,
+        0.11458504
+      ],
+      "B": [
+        0.42397243,
+        0.80934775,
+        0.16361344
+      ],
+      "R": 0.23036061,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.7396849,
+        0.39471817,
+        0.3330083
+      ],
+      "D": [
+        -0.77633923,
+        0.571724,
+        -0.26538488
+      ],
+      "A": [
+        0.75648546,
+        0.030974356,
+        0.5186003
+      ],
+      "B": [
+        0.61788875,
+        0.48720142,
+        0.43560222
+      ],
+      "R": 0.037300095,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.27762523,
+        0.31223154,
+        0.17462903
+      ],
+      "D": [
+        0.88808036,
+        -0.35663462,
+        -0.29004312
+      ],
+      "A": [
+        0.8487763,
+        0.9566781,
+        0.79913044
+      ],
+      "B": [
+        0.8487763,
+        0.9566781,
+        0.79913044
+      ],
+      "R": 0.21222033,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.86772543,
+        0.76231074,
+        0.923555
+      ],
+      "D": [
+        0.1552138,
+        -0.9721733,
+        -0.1754644
+      ],
+      "A": [
+        0.8561343,
+        0.5177951,
+        0.32030383
+      ],
+      "B": [
+        0.37256438,
+        0.06622733,
+        0.098819055
+      ],
+      "R": 0.19431344,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.33193707,
+        0.34214094,
+        0.6579944
+      ],
+      "D": [
+        -0.12515414,
+        0.8703404,
+        -0.4762816
+      ],
+      "A": [
+        0.77050847,
+        0.11374821,
+        0.93467516
+      ],
+      "B": [
+        0.13855968,
+        0.043948416,
+        0.8369598
+      ],
+      "R": 0.34933287,
+      "Sphere": null,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.28597772,
+        0.6883953,
+        0.21018092
+      ],
+      "D": [
+        0.5705657,
+        -0.4970602,
+        0.65374756
+      ],
+      "A": [
+        0.9405544,
+        0.78837436,
+        0.4652829
+      ],
+      "B": [
+        0.74532795,
+        0.64205027,
+        0.26742136
+      ],
+      "R": 0.25782198,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.24142343,
+        0.662466,
+        0.10009366
+      ],
+      "D": [
+        -0.12277909,
+        -0.9875403,
+        -0.098435216
+      ],
+      "A": [
+        0.24142343,
+        0.662466,
+        0.10009366
+      ],
+      "B": [
+        0.24142343,
+        0.662466,
+        0.10009366
+      ],
+      "R": 0.062582165,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.7570503,
+        0.84269196,
+        0.18061656
+      ],
+      "D": [
+        -0.85926294,
+        -0.06876484,
+        -0.506891
+      ],
+      "A": [
+        0.5420619,
+        0.028622005,
+        0.4925956
+      ],
+      "B": [
+        0.9330503,
+        0.6237511,
+        0.8796066
+      ],
+      "R": 0.052256446,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.02175728,
+        0.5035732,
+        0.167739
+      ],
+      "D": [
+        0.8855062,
+        0.3158218,
+        -0.3407864
+      ],
+      "A": [
+        0.3647322,
+        0.15826465,
+        0.7668069
+      ],
+      "B": [
+        0.8666542,
+        0.596813,
+        0.015944133
+      ],
+      "R": 0.00019683562,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.05024744,
+        0.17319275,
+        0.108042486
+      ],
+      "D": [
+        -0.061336055,
+        0.9966275,
+        -0.054510266
+      ],
+      "A": [
+        0.0036040521,
+        0.6581536,
+        0.24104363
+      ],
+      "B": [
+        0.4432858,
+        0.50777876,
+        0.65438384
+      ],
+      "R": 0.3108671,
+      "Sphere": 0.47893634,
+      "Segment": 0.47893634
+    },
+    {
+      "O": [
+        0.25294262,
+        0.15943323,
+        0.9119324
+      ],
+      "D": [
+        0.04896033,
+        0.42609784,
+        -0.90335125
+      ],
+      "A": [
+        0.76244366,
+        0.11811725,
+        0.714877
+      ],
+      "B": [
+        0.76244366,
+        0.11811725,
+        0.714877
+      ],
+      "R": 0.25824758,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.49472696,
+        0.7924795,
+        0.5613716
+      ],
+      "D": [
+        -0.6625338,
+        -0.15820597,
+        -0.73213375
+      ],
+      "A": [
+        0.9902434,
+        0.97603774,
+        0.58380353
+      ],
+      "B": [
+        0.539853,
+        0.82602376,
+        0.011647114
+      ],
+      "R": 0.1291042,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.9205795,
+        0.47894105,
+        0.16527273
+      ],
+      "D": [
+        -0.586907,
+        0.6258574,
+        0.513656
+      ],
+      "A": [
+        0.9205795,
+        0.47894105,
+        0.16527273
+      ],
+      "B": [
+        0.7807136,
+        0.060287416,
+        0.65996027
+      ],
+      "R": 0.2286306,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.7173343,
+        0.8047846,
+        0.20529898
+      ],
+      "D": [
+        -0.7962424,
+        -0.5642248,
+        0.21828544
+      ],
+      "A": [
+        0.47523618,
+        0.2535005,
+        0.88244516
+      ],
+      "B": [
+        0.33537042,
+        0.43534252,
+        0.6133155
+      ],
+      "R": 0.07741126,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.2064059,
+        0.0702112,
+        0.3279919
+      ],
+      "D": [
+        0.88399154,
+        0.37021554,
+        0.28548115
+      ],
+      "A": [
+        0.9239752,
+        0.11453084,
+        0.062167946
+      ],
+      "B": [
+        0.9239752,
+        0.11453084,
+        0.062167946
+      ],
+      "R": 0.08445343,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.79056406,
+        0.99135286,
+        0.8168377
+      ],
+      "D": [
+        -0.7069763,
+        -0.69763196,
+        0.11616492
+      ],
+      "A": [
+        0.6269667,
+        0.93416333,
+        0.67756283
+      ],
+      "B": [
+        0.8347667,
+        0.13924919,
+        0.84403735
+      ],
+      "R": 0.07018412,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.4703132,
+        0.77420926,
+        0.5192152
+      ],
+      "D": [
+        0.23605016,
+        -0.9172338,
+        -0.3208776
+      ],
+      "A": [
+        0.9435786,
+        0.6762767,
+        0.93352664
+      ],
+      "B": [
+        0.307264,
+        0.25776604,
+        0.95886683
+      ],
+      "R": 0.16730632,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.54801065,
+        0.85353845,
+        0.52991337
+      ],
+      "D": [
+        0.35683656,
+        -0.9315684,
+        0.069627
+      ],
+      "A": [
+        0.6551663,
+        0.5634891,
+        0.4147349
+      ],
+      "B": [
+        0.25497937,
+        0.6541904,
+        0.96746165
+      ],
+      "R": 0.31566098,
+      "Sphere": 0.30041835,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.36705938,
+        0.2554784,
+        0.4012071
+      ],
+      "D": [
+        0.5376065,
+        0.7197119,
+        -0.43931082
+      ],
+      "A": [
+        0.36705938,
+        0.2554784,
+        0.4012071
+      ],
+      "B": [
+        0.36705938,
+        0.2554784,
+        0.4012071
+      ],
+      "R": 0.126829,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.8696852,
+        0.8576787,
+        0.8634028
+      ],
+      "D": [
+        -0.92267585,
+        -0.21411172,
+        -0.32066402
+      ],
+      "A": [
+        0.82817835,
+        0.118589334,
+        0.56501883
+      ],
+      "B": [
+        0.8570374,
+        0.6840889,
+        0.55907166
+      ],
+      "R": 0.14283258,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.095329575,
+        0.33843043,
+        0.77342826
+      ],
+      "D": [
+        0.39390534,
+        -0.3237576,
+        -0.8602439
+      ],
+      "A": [
+        0.6005497,
+        0.18887103,
+        0.637037
+      ],
+      "B": [
+        0.055578295,
+        0.51922995,
+        0.8650248
+      ],
+      "R": 0.23595408,
+      "Sphere": null,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.2066788,
+        0.9192931,
+        0.6881002
+      ],
+      "D": [
+        0.08957464,
+        -0.97385734,
+        -0.20875412
+      ],
+      "A": [
+        0.1758402,
+        0.5964983,
+        0.6083329
+      ],
+      "B": [
+        0.690332,
+        0.99013567,
+        0.79832834
+      ],
+      "R": 0.26859263,
+      "Sphere": 0.3282455,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.9205771,
+        0.71052116,
+        0.536577
+      ],
+      "D": [
+        0.4452866,
+        -0.87363714,
+        0.19615774
+      ],
+      "A": [
+        0.09511877,
+        0.5593686,
+        0.80655897
+      ],
+      "B": [
+        0.09511877,
+        0.5593686,
+        0.80655897
+      ],
+      "R": 0.010020136,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.48205012,
+        0.9969571,
+        0.6732563
+      ],
+      "D": [
+        0.26547578,
+        -0.6922736,
+        -0.671029
+      ],
+      "A": [
+        0.23264816,
+        0.8021004,
+        0.34417287
+      ],
+      "B": [
+        0.8665602,
+        0.15147732,
+        0.6087291
+      ],
+      "R": 0.31810984,
+      "Sphere": null,
+      "Segment": 0.44450197
+    },
+    {
+      "O": [
+        0.43048912,
+        0.28994924,
+        0.6812905
+      ],
+      "D": [
+        -0.8640955,
+        0.29298526,
+        0.4092659
+      ],
+      "A": [
+        0.43048912,
+        0.28994924,
+        0.6812905
+      ],
+      "B": [
+        0.48699668,
+        0.64809847,
+        0.7832926
+      ],
+      "R": 0.21207257,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.3171159,
+        0.17820455,
+        0.89002854
+      ],
+      "D": [
+        0.48476985,
+        0.6658242,
+        -0.5671652
+      ],
+      "A": [
+        0.94833946,
+        0.76990604,
+        0.114785925
+      ],
+      "B": [
+        0.4001198,
+        0.89066416,
+        0.20605007
+      ],
+      "R": 0.09733938,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.50249064,
+        0.848948,
+        0.6944641
+      ],
+      "D": [
+        -0.15359317,
+        -0.91445637,
+        0.37440455
+      ],
+      "A": [
+        0.6459628,
+        0.9317681,
+        0.6159302
+      ],
+      "B": [
+        0.6459628,
+        0.9317681,
+        0.6159302
+      ],
+      "R": 0.10914681,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.8016359,
+        0.10608787,
+        0.708521
+      ],
+      "D": [
+        0.23486862,
+        0.97196966,
+        0.010574104
+      ],
+      "A": [
+        0.7477738,
+        0.31956232,
+        0.3805305
+      ],
+      "B": [
+        0.6987575,
+        0.39103547,
+        0.35614038
+      ],
+      "R": 0.1755469,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.5913476,
+        0.5212035,
+        0.5940814
+      ],
+      "D": [
+        -0.48841894,
+        -0.21326071,
+        -0.84614825
+      ],
+      "A": [
+        0.036691397,
+        0.2086093,
+        0.018221086
+      ],
+      "B": [
+        0.22443905,
+        0.011836732,
+        0.17879985
+      ],
+      "R": 0.107249,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.6887674,
+        0.388594,
+        0.11131195
+      ],
+      "D": [
+        0.114590295,
+        -0.40495968,
+        0.9071255
+      ],
+      "A": [
+        0.70118564,
+        0.8663565,
+        0.08839265
+      ],
+      "B": [
+        0.5462062,
+        0.9300457,
+        0.6214739
+      ],
+      "R": 0.18648796,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.05801873,
+        0.3670121,
+        0.080557495
+      ],
+      "D": [
+        0.48345265,
+        0.15000382,
+        0.8624224
+      ],
+      "A": [
+        0.05801873,
+        0.3670121,
+        0.080557495
+      ],
+      "B": [
+        0.05801873,
+        0.3670121,
+        0.080557495
+      ],
+      "R": 0.051222604,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.3473854,
+        0.10311652,
+        0.9017973
+      ],
+      "D": [
+        0.47251314,
+        0.5233074,
+        -0.70914084
+      ],
+      "A": [
+        0.8351139,
+        0.57923883,
+        0.10323875
+      ],
+      "B": [
+        0.78341484,
+        0.88164884,
+        0.6966843
+      ],
+      "R": 0.24416249,
+      "Sphere": 1.0459069,
+      "Segment": 1.0025747
+    },
+    {
+      "O": [
+        0.10909103,
+        0.023119925,
+        0.35917982
+      ],
+      "D": [
+        0.15527894,
+        0.9357258,
+        0.31671086
+      ],
+      "A": [
+        0.71688193,
+        0.65495473,
+        0.6352061
+      ],
+      "B": [
+        0.5029549,
+        0.97499734,
+        0.6640357
+      ],
+      "R": 0.23896097,
+      "Sphere": null,
+      "Segment": 1.0484062
+    },
+    {
+      "O": [
+        0.8630107,
+        0.038635477,
+        0.6696793
+      ],
+      "D": [
+        -0.84150535,
+        0.5375081,
+        0.054348525
+      ],
+      "A": [
+        0.12475969,
+        0.032449562,
+        0.9590403
+      ],
+      "B": [
+        0.58565086,
+        0.48679674,
+        0.32970864
+      ],
+      "R": 0.061549213,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.8872004,
+        0.8390396,
+        0.121946834
+      ],
+      "D": [
+        -0.16085568,
+        -0.69233567,
+        0.7034179
+      ],
+      "A": [
+        0.23336145,
+        0.9238668,
+        0.42373168
+      ],
+      "B": [
+        0.23336145,
+        0.9238668,
+        0.42373168
+      ],
+      "R": 0.012214582,
+      "Sphere": null,
+      "Segment": null
+    },
+    {
+      "O": [
+        0.007832287,
+        0.8723071,
+        0.88947004
+      ],
+      "D": [
+        0.7580251,
+        -0.56737745,
+        -0.3216844
+      ],
+      "A": [
+        0.7121793,
+        0.6001616,
+        0.92679995
+      ],
+      "B": [
+        0.11756763,
+        0.90126634,
+        0.38711867
+      ],
+      "R": 0.27876744,
+      "Sphere": null,
+      "Segment": 0.4937651
+    },
+    {
+      "O": [
+        0.90955955,
+        0.97518694,
+        0.27532738
+      ],
+      "D": [
+        -0.79892373,
+        -0.43241763,
+        0.41801423
+      ],
+      "A": [
+        0.90955955,
+        0.97518694,
+        0.27532738
+      ],
+      "B": [
+        0.15005073,
+        0.43746907,
+        0.8723831
+      ],
+      "R": 0.3074896,
+      "Sphere": 0,
+      "Segment": 0
+    },
+    {
+      "O": [
+        0.44480872,
+        0.6742273,
+        0.87784225
+      ],
+      "D": [
+        0.12360719,
+        0.27729344,
+        -0.9528009
+      ],
+      "A": [
+        0.31044,
+        0.43067423,
+        0.7588788
+      ],
+      "B": [
+        0.43927905,
+        0.0037366715,
+        0.661847
+      ],
+      "R": 0.089510635,
+      "Sphere": null,
+      "Segment": null
+    }
+  ]
+}

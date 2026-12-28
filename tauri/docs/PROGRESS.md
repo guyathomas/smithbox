@@ -226,6 +226,10 @@ The Material Editor refreshes a saved MATBIN binder and its name index without r
 
 Keep the texture browser and documents in sync after saving a transfer. Preserve open edits to other textures, retain binder details when copying entries, and guard saves against concurrent source changes.
 
+## Edit Sekiro edge data
+
+The shared EDGE editor checks chain structure and edits grapple and hang points, handles, links and wall flags. Binary fixtures cover extension, splitting, joining, broken chains and repairs.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
