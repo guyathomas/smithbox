@@ -126,15 +126,27 @@ impl Reader<'_> {
         }
     }
 
-    fn record_binder(&mut self, file: &ParamFile, binder: &AnyBinder) {
-        // Only the primary bank saves individual members. For the game regulation keep one
-        // revision instead, since merge exports start from the entire binder.
+    fn record_binder(&mut self, file: &ParamFile, binder: &AnyBinder, loaded: &[bool], mirror: bool) {
+        // Merge exports start from the entire game regulation. Upgrade saves only need its
+        // individual member selections when a name occurs more than once.
         let merge_base = self.reading.vanilla && matches!(self.game, Game::Ds3 | Game::Er | Game::Ac6 | Game::Nr);
         if let (true, Kind::Regulation, AnyBinder::Bnd4(binder)) = (merge_base, file.kind, binder) {
             self.bank.regulation_revision = Some(super::regulation_revision(binder));
-        } else {
-            self.bank.members.read(&file.path, binder.files(), self.options.ignore_asserts);
         }
+        // Remember the exact occurrence accepted by the loader, including game-specific
+        // exclusions. Only DS3's packed mirror needs a separate check of ordinary params.
+        self.bank.members.read(&file.path, binder.files(), merge_base, |index| {
+            if !mirror || loaded[index] {
+                return loaded[index];
+            }
+            let entry = &binder.files()[index];
+            let path = entry.name.as_deref().unwrap_or_default();
+            if !has_extension(path, ".param") {
+                return false;
+            }
+            Param::from_bytes_with(&entry.bytes, self.options.ignore_asserts)
+                .is_ok_and(|mut param| self.prepare_param(stem(path), &mut param, binder.version()).is_ok())
+        });
     }
 
     fn add_file(&mut self, file: ParamFile, is_there: bool) {
@@ -143,8 +155,9 @@ impl Reader<'_> {
             let binder = self.fs.read(&path).and_then(|data| AnyBinder::read(&data, kind, self.game, &self.options));
             match binder {
                 Ok((binder, _)) => {
-                    self.record_binder(&file, &binder);
-                    self.take_params(&binder, file.role);
+                    let mut loaded = vec![false; binder.files().len()];
+                    self.take_params(&binder, file.role, &mut loaded);
+                    self.record_binder(&file, &binder, &loaded, false);
                 }
                 Err(error) => self.failed(file.role, path.as_str(), error),
             }
@@ -185,13 +198,13 @@ impl Reader<'_> {
     }
 
     /// The params in a binder. Of params with the same name the first one counts, also over several binders.
-    fn take_params(&mut self, binder: &AnyBinder, role: Role) {
+    fn take_params(&mut self, binder: &AnyBinder, role: Role, loaded: &mut [bool]) {
         let version = binder.version();
         if matches!(role, Role::Game | Role::LooseGame) {
             self.bank.version = version;
         }
         let file = self.bank.files.len();
-        for entry in binder.files() {
+        for (entry, loaded) in binder.files().iter().zip(loaded) {
             let Some(name) = entry.name.as_deref().filter(|name| has_extension(name, ".param")) else { continue };
             let name = stem(name);
             // They were made to be read by nothing
@@ -204,7 +217,10 @@ impl Reader<'_> {
                 continue;
             }
             match Param::from_bytes_with(&entry.bytes, self.options.ignore_asserts) {
-                Ok(param) => self.take_param(name, param, version, file, DcxType::None, false),
+                Ok(param) => {
+                    self.take_param(name, param, version, file, DcxType::None, false);
+                    *loaded = self.bank.get(name).is_some();
+                }
                 Err(error) => {
                     let bank = self.bank.name.clone();
                     self.warn("PARAM_Data_Failed_Read_Param", &[name, &bank], Some(error.into()));
@@ -222,7 +238,26 @@ impl Reader<'_> {
         compression: DcxType,
         replaces: bool,
     ) {
+        let file_type = match self.prepare_param(name, &mut param, version) {
+            Ok(file_type) => file_type,
+            Err(warning) => return self.warnings.push(warning),
+        };
+        let doc = ParamDoc::new(name.to_owned(), param, Origin { file, file_type, compression });
+        match self.bank.docs.entry(to_lower_invariant(name)) {
+            Entry::Vacant(entry) => drop(entry.insert(doc)),
+            Entry::Occupied(mut entry) if replaces => drop(entry.insert(doc)),
+            Entry::Occupied(_) => {}
+        }
+    }
+
+    fn prepare_param(
+        &self,
+        name: &str,
+        param: &mut Param,
+        version: u64,
+    ) -> std::result::Result<Option<Option<String>>, Warning> {
         let reading = self.reading;
+        let warning = |key: &str, args: &[&str], error| Warning { message: (reading.text)(key, args), error };
         let own = param.param_type.clone().filter(|own| !own.is_empty());
         let mut file_type = None;
         if has_tentative_types(self.reading.project_type) {
@@ -232,31 +267,25 @@ impl Reader<'_> {
                 let Some(tentative) = info.mapping.get(name) else {
                     let key =
                         if own.is_some() { "PARAM_Data_Missing_ParamDef" } else { "PARAM_Data_Missing_ParamType" };
-                    return self.warn(key, &[name], None);
+                    return Err(warning(key, &[name], None));
                 };
                 file_type = Some(param.param_type.replace(tentative.clone()));
             }
         }
         let used = param.param_type.clone().unwrap_or_default();
         let Some(def) = reading.defs.get(&used) else {
-            return self.warn("PARAM_Data_Missing_ParamDef_ParamType", &[name, &used], None);
+            return Err(warning("PARAM_Data_Missing_ParamDef_ParamType", &[name, &used], None));
         };
-        let applied = expand_rows(self.reading.project_type, version, &mut param).and_then(|is_expanded| {
+        let applied = expand_rows(self.reading.project_type, version, param).and_then(|is_expanded| {
             if is_expanded {
                 tracing::info!("{}", (self.reading.text)("PARAM_Data_Fixed_Up_Param", &[&used]));
             }
             Ok(param.apply_paramdef(def.clone(), version)?)
         });
         if let Err(error) = applied {
-            let bank = self.bank.name.clone();
-            return self.warn("PARAM_Data_Failed_to_Apply_ParamDef_Bank", &[name, &bank], Some(error));
+            return Err(warning("PARAM_Data_Failed_to_Apply_ParamDef_Bank", &[name, &self.bank.name], Some(error)));
         }
-        let doc = ParamDoc::new(name.to_owned(), param, Origin { file, file_type, compression });
-        match self.bank.docs.entry(to_lower_invariant(name)) {
-            Entry::Vacant(entry) => drop(entry.insert(doc)),
-            Entry::Occupied(mut entry) if replaces => drop(entry.insert(doc)),
-            Entry::Occupied(_) => {}
-        }
+        Ok(file_type)
     }
 
     /// A file that is a single param, including the exact bytes that were parsed.
@@ -334,16 +363,18 @@ impl Reader<'_> {
         match read.and_then(|data| AnyBinder::read(&data, Kind::Regulation, self.game, &self.options)) {
             Ok((binder, _)) => {
                 // Even in loose mode a stay-param edit can write Data0.bdt.
-                self.record_binder(&file, &binder);
-                self.take_stay_params(&binder);
-                let is_loose = self.reading.settings.param_editor.ParamEditor_Loose_Param_Mode_DS3;
-                if is_loose && self.fs.exists(&loose) {
-                    self.bank.files.push(file);
+                let mut loaded = vec![false; binder.files().len()];
+                self.take_stay_params(&binder, &mut loaded);
+                let mirror =
+                    self.reading.settings.param_editor.ParamEditor_Loose_Param_Mode_DS3 && self.fs.exists(&loose);
+                if !mirror {
+                    self.take_params(&binder, Role::Game, &mut loaded);
+                }
+                self.record_binder(&file, &binder, &loaded, mirror);
+                self.bank.files.push(file);
+                if mirror {
                     let (kind, role) = (Kind::Bnd4, Role::LooseGame);
                     self.add_file(ParamFile { path: loose, kind, role, write_to: None, missing: None }, true);
-                } else {
-                    self.take_params(&binder, Role::Game);
-                    self.bank.files.push(file);
                 }
             }
             Err(error) => {
@@ -355,23 +386,29 @@ impl Reader<'_> {
     }
 
     /// They have no loose form: also in the loose mode they are in `Data0.bdt`.
-    fn take_stay_params(&mut self, binder: &AnyBinder) {
-        for entry in binder.files() {
+    fn take_stay_params(&mut self, binder: &AnyBinder, loaded: &mut [bool]) {
+        for (entry, loaded) in binder.files().iter().zip(loaded) {
             let Some(name) = entry.name.as_deref().filter(|name| has_extension(name, ".stayparam")) else { continue };
             let name = stem(name);
             if self.bank.stay_params.iter().any(|stay| stay.name.eq_ignore_ascii_case(name)) {
                 continue;
             }
-            let reading = self.reading;
-            let def = reading.type_info.mapping.get(name).and_then(|used| reading.defs.get(used));
-            let read = match def {
-                Some(def) => StayParam::read(name.to_owned(), &entry.bytes, def),
-                None => Err(AppError::not_found(format!("There is no paramdef for {name}"))),
-            };
-            match read {
-                Ok(stay) => self.bank.stay_params.push(stay),
+            match self.read_stay(name, &entry.bytes) {
+                Ok(stay) => {
+                    self.bank.stay_params.push(stay);
+                    *loaded = true;
+                }
                 Err(error) => self.warn("PARAM_Data_Failed_to_Load_StayParam", &[name], Some(error)),
             }
+        }
+    }
+
+    fn read_stay(&self, name: &str, data: &[u8]) -> Result<StayParam> {
+        let reading = self.reading;
+        let def = reading.type_info.mapping.get(name).and_then(|used| reading.defs.get(used));
+        match def {
+            Some(def) => StayParam::read(name.to_owned(), data, def),
+            None => Err(AppError::not_found(format!("There is no paramdef for {name}"))),
         }
     }
 

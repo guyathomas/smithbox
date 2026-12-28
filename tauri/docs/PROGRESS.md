@@ -307,6 +307,10 @@ The Text Editor checks loose DS2 and Scholar FMGs against the files it opened or
 Six tests cover external changes, approved retries, undo and recovery. Forced saves of
 unchanged FMGs now return to the editor after approval.
 
+The Param Editor keeps duplicate and skipped entries separate across edits, extraction,
+undo and retry. A DS3 switch to loose files fills missing params on first use and respects
+later deletions. C# reopened all six row samples again and matched all 113 records.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

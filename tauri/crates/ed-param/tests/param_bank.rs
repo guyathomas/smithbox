@@ -26,6 +26,8 @@ use serde::Deserialize;
 
 #[path = "param_bank/ds3_merge.rs"]
 mod ds3_merge;
+#[path = "param_bank/duplicates.rs"]
+mod duplicates;
 
 #[path = "param_bank/editor_rows.rs"]
 mod editor_rows;
@@ -785,6 +787,72 @@ fn forcing_a_reopened_ds2_save_respects_changed_loose_siblings() {
         assert!(world.save().failed.is_empty());
         assert_ne!(bytes_of(&world, LOOSE), stripped);
         assert_eq!(bytes_of(&world, &format!("{LOOSE}.prev")), stripped);
+    }
+}
+
+#[test]
+fn ds2_regulation_mode_protects_standalone_params_on_forced_save_and_retry() {
+    const GENERATOR: &str = "generatorparam_m10_02_00_00";
+    const LOOSE: &str = "project/Param/generatorparam_m10_02_00_00.param";
+    for fixture in ["ds2_encrypted", "ds2s_encrypted"] {
+        let world = world_of(fixture, |settings| {
+            settings.ParamEditor_Loose_Param_Mode_DS2 = false;
+            settings.ParamEditor_Allow_Unmodified_Save = true;
+            settings.ParamEditor_Row_Name_Strip_DS2 = false;
+        });
+        world.load().unwrap();
+        assert!(world.save().failed.is_empty());
+        let original = bytes_of(&world, LOOSE);
+        world.set_settings(|settings| settings.ParamEditor_Row_Name_Strip_DS2 = true);
+        assert!(world.save().failed.is_empty());
+        assert_ne!(bytes_of(&world, LOOSE), original);
+
+        // Replace our last successful write between preparing and publishing the next one.
+        world.change("MapStateActParam");
+        world.set_settings(|settings| settings.ParamEditor_Row_Name_Strip_DS2 = false);
+        let target = world.folder.join(LOOSE);
+        hook(&world, move |path| {
+            if path.ends_with("generatorparam_m10_02_00_00.param") {
+                fs::write(&target, b"another writer")?;
+            }
+            Ok(())
+        });
+        let report = world.save();
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict, "{fixture}: {report:?}");
+        assert_eq!(world.unsaved(), ["MapStateActParam"]);
+        hook(&world, |_| Ok(()));
+        for _ in 0..2 {
+            let report = world.save();
+            assert!(report.failed.is_empty(), "{fixture}: {report:?}");
+            assert!(world.unsaved().is_empty());
+            assert_eq!(bytes_of(&world, LOOSE), b"another writer");
+        }
+        // A deliberate edit still takes precedence and backs up what was actually there.
+        world.change(GENERATOR);
+        assert!(world.save().failed.is_empty());
+        assert_eq!(bytes_of(&world, &format!("{LOOSE}.prev")), b"another writer");
+    }
+}
+
+#[test]
+fn a_missing_ds2_loose_override_does_not_consume_its_regulation_member() {
+    const LOOSE: &str = "project/Param/MapStateActParam.param";
+    const FILE: &str = "project/enc_regulation.bnd.dcx";
+    for always in [false, true] {
+        let world = world_of("ds2s_first_loose", |settings| settings.ParamEditor_Allow_Unmodified_Save = always);
+        let target = world.folder.join(LOOSE);
+        fs::create_dir_all(target.parent().unwrap()).unwrap();
+        fs::write(&target, from_base64(&fixture("ds2s_repack").files[LOOSE])).unwrap();
+        world.load().unwrap();
+        fs::rename(&target, target.with_extension("moved")).unwrap();
+        world.change("EnemyParam");
+        let report = world.save();
+        assert!(report.failed.is_empty(), "{report:?}");
+        assert!(!target.exists());
+        let (saved, _) = sb_containers::read_file::<Bnd4>(&bytes_of(&world, FILE)).unwrap();
+        assert!(saved.files.iter().any(|entry| entry.name.as_deref().unwrap().ends_with("MapStateActParam.param")));
+        world.load().unwrap();
+        assert!(world.read(|_, banks| banks.primary.get("MapStateActParam").is_some()));
     }
 }
 

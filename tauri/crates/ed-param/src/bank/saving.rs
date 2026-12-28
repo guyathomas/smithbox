@@ -16,7 +16,7 @@ use sb_params::Param;
 use sb_project::project_model::{
     compress_for_save, compression_override, containers_game, is_kraken, read_options, ProjectModel,
 };
-use sb_project::vfs::{FileSystem, Text, VfsPath};
+use sb_project::vfs::{FileSystem, Text, VfsPath, WriteReview};
 use sb_settings::{Localization, Settings};
 use sha2::{Digest, Sha256};
 
@@ -25,7 +25,129 @@ use super::{names, text_of, Against, ParamBanks, ParamDoc};
 use crate::ac_assembly;
 use crate::assets::source::in_parallel;
 
-type Members = HashMap<String, [u8; 32]>;
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+struct Members {
+    params: Selections,
+    stays: Selections,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+struct Selections {
+    loaded: HashMap<String, [u8; 32]>,
+    // Only duplicate names need the original order and membership. Two different
+    // entries can become byte-identical after an edit and must stay distinct on undo.
+    groups: HashMap<String, Vec<Occurrence>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Occurrence {
+    id: i32,
+    path: Option<String>,
+    role: MemberRole,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum MemberRole {
+    Skipped([u8; 32]),
+    Loaded,
+    Copy,
+    Other,
+}
+
+impl Selections {
+    fn read(
+        entries: &[BinderFile],
+        places: HashMap<String, Vec<usize>>,
+        duplicates_only: bool,
+        readable: &impl Fn(usize) -> bool,
+    ) -> Self {
+        let mut records = Self::default();
+        for (name, indices) in places {
+            if let [index] = indices.as_slice() {
+                if !duplicates_only && readable(*index) {
+                    records.loaded.insert(name, revision(&entries[*index].bytes));
+                }
+                continue;
+            }
+            let selected = indices.iter().copied().find(|index| readable(*index));
+            let mut group = Vec::with_capacity(indices.len());
+            for index in indices {
+                let entry = &entries[index];
+                let role = match selected {
+                    Some(first) if index == first => {
+                        records.loaded.insert(name.clone(), revision(&entry.bytes));
+                        MemberRole::Loaded
+                    }
+                    Some(first) if index > first && entries[first].bytes == entry.bytes => MemberRole::Copy,
+                    Some(first) if index > first => MemberRole::Other,
+                    _ => MemberRole::Skipped(revision(&entry.bytes)),
+                };
+                group.push(Occurrence { id: entry.id, path: entry.name.clone(), role });
+            }
+            records.groups.insert(name, group);
+        }
+        records
+    }
+
+    /// A single entry still accepts a deliberate edit. With duplicates, never switch to a
+    /// different copy, or save behind a new entry which could take precedence on reload.
+    fn selected(&mut self, name: &str, entries: &[BinderFile], indices: &[usize], replace: bool) -> Option<Vec<usize>> {
+        let Some(group) = self.groups.get_mut(name) else {
+            let [index] = indices else { return None };
+            // Even clean params can need row-size fixes or stripped names. Only normalize
+            // our own version and never adopt an externally modified sibling.
+            let ours = replace || self.loaded.get(name) == Some(&revision(&entries[*index].bytes));
+            return Some(if ours { vec![*index] } else { Vec::new() });
+        };
+        let loaded = self.loaded.get(name)?;
+        if group.len() != indices.len() {
+            return None;
+        }
+        let mut copies = Vec::new();
+        for (member, &index) in group.iter_mut().zip(indices) {
+            let entry = &entries[index];
+            if member.id != entry.id || member.path != entry.name {
+                return None;
+            }
+            match member.role {
+                MemberRole::Skipped(hash) if hash != revision(&entry.bytes) => return None,
+                MemberRole::Loaded if *loaded != revision(&entry.bytes) => return None,
+                MemberRole::Copy if *loaded != revision(&entry.bytes) => member.role = MemberRole::Other,
+                MemberRole::Loaded | MemberRole::Copy => copies.push(index),
+                MemberRole::Skipped(_) | MemberRole::Other => {}
+            }
+        }
+        Some(copies)
+    }
+
+    fn copies(&mut self, name: &str, entries: &[BinderFile], indices: &[usize], replace: bool) -> Result<Vec<usize>> {
+        let key = to_lower_invariant(name);
+        let Some(copies) = self.selected(&key, entries, indices, replace) else {
+            if replace {
+                return Err(AppError::conflict(format!(
+                    "The copies of {name} in the binder changed. Reload before saving."
+                )));
+            }
+            return Ok(Vec::new());
+        };
+        Ok(copies)
+    }
+
+    /// DS3's loose binder has the packed member paths and no IDs. Keep the original
+    /// group size and roles even if another writer added or removed an occurrence.
+    fn loose_layout(&mut self, entries: &[BinderFile]) {
+        for (name, indices) in places(entries, ".param") {
+            let Some(group) = self.groups.get_mut(&name) else { continue };
+            if group.len() != indices.len() {
+                continue;
+            }
+            for (member, index) in group.iter_mut().zip(indices) {
+                member.id = -1;
+                member.path.clone_from(&entries[index].name);
+            }
+        }
+    }
+}
 
 /// Independent of undo. A save holds the save turn and shares this record with the loaded bank.
 /// The packed and loose DS3 binders can have different bytes for the same param.
@@ -38,20 +160,37 @@ impl BinderRevisions {
         self.0.lock().keys().cloned().collect()
     }
 
-    pub(super) fn read(&self, path: &VfsPath, entries: &[BinderFile], ignore_asserts: bool) {
-        let members = places(entries).into_iter().map(|(name, indices)| {
-            let loaded = first_readable(entries, &indices, ignore_asserts);
-            (name, revision(&entries[loaded].bytes))
-        });
-        self.saved(path, members.collect());
+    pub(super) fn read(
+        &self,
+        path: &VfsPath,
+        entries: &[BinderFile],
+        duplicates_only: bool,
+        readable: impl Fn(usize) -> bool,
+    ) {
+        let params = Selections::read(entries, places(entries, ".param"), duplicates_only, &readable);
+        let stays = Selections::read(entries, places(entries, ".stayparam"), duplicates_only, &readable);
+        self.saved(path, Members { params, stays });
     }
 
     fn at(&self, path: &VfsPath) -> Members {
         self.0.lock().get(path).cloned().unwrap_or_default()
     }
 
+    fn knows(&self, path: &VfsPath) -> bool {
+        self.0.lock().contains_key(path)
+    }
+
+    fn has_duplicates(&self, path: &VfsPath) -> bool {
+        self.0
+            .lock()
+            .get(path)
+            .is_some_and(|entries| !entries.params.groups.is_empty() || !entries.stays.groups.is_empty())
+    }
+
     pub(super) fn loose(&self, path: &VfsPath, name: &str, data: &[u8]) {
-        self.saved(path, Members::from([(to_lower_invariant(name), revision(data))]));
+        let mut members = Members::default();
+        members.params.loaded.insert(to_lower_invariant(name), revision(data));
+        self.saved(path, members);
     }
 
     fn for_save(&self, redirected: bool) -> Self {
@@ -118,6 +257,7 @@ fn param_files(project: &Project) -> Result<Vec<PendingFile>> {
         always,
         from_vanilla: banks.start_from_vanilla,
         members: bank.members.for_save(redirected),
+        vanilla: banks.vanilla.members.clone(),
         is_stripped,
         are_names_safe: AtomicBool::new(!is_stripped),
         warnings: Mutex::new(missing.map(|key| text(key, &[&bank.name])).collect()),
@@ -223,6 +363,7 @@ pub fn map_param_files(project: &Project, map: &str, always: bool) -> Result<Opt
         always,
         from_vanilla: false,
         members: BinderRevisions::default(), // Single loose files have no binder members.
+        vanilla: BinderRevisions::default(),
         is_stripped: false,
         are_names_safe: AtomicBool::new(true),
         warnings: Mutex::new(Vec::new()),
@@ -274,11 +415,21 @@ struct Save {
     always: bool,
     from_vanilla: bool,
     members: BinderRevisions,
+    vanilla: BinderRevisions,
     is_stripped: bool,
     /// Nothing is written without names while they are nowhere else.
     are_names_safe: AtomicBool,
     warnings: Mutex<Vec<String>>,
     text: Text,
+}
+
+#[derive(PartialEq, Eq)]
+enum WriteMode {
+    Project,
+    Vanilla,
+    /// DS3 loose edits are saved separately. Only mirror them into unchanged, loadable
+    /// packed entries when a stay param needs Data0.bdt written as well.
+    Mirror,
 }
 
 impl Save {
@@ -332,36 +483,32 @@ impl Save {
     /// Replaces the params in a binder. Of entries with the same name it is the first one that can be read, as when loading,
     /// and those that are its copies: nobody knows which one the game takes. C# also replaces the ones that differ. A param
     /// that has changes but no entry would be lost, so that is an error, unless the binder is one of a newer version.
-    /// An upgrade or repack starts from vanilla (`base` is None) and deliberately replaces every matching member.
-    fn replace(&self, entries: &mut [BinderFile], docs: &[&Doc], base: Option<&VfsPath>) -> Result<Members> {
-        let mut members = base.map(|path| self.members.at(path)).unwrap_or_default();
-        let places = places(entries);
+    /// An upgrade or repack starts from vanilla and deliberately replaces every matching member.
+    fn replace(&self, entries: &mut [BinderFile], docs: &[&Doc], base: &VfsPath, mode: WriteMode) -> Result<Members> {
+        let vanilla = mode == WriteMode::Vanilla;
+        let mut members = if vanilla { self.vanilla.at(base) } else { self.members.at(base) };
+        let places = places(entries, ".param");
         let mut found = Vec::with_capacity(docs.len());
         for doc in docs {
             let name = to_lower_invariant(&doc.name);
+            let edited = doc.is_unsaved && mode == WriteMode::Project;
             match places.get(&name) {
                 Some(indices) => {
-                    let loaded = first_readable(entries, indices, self.options.ignore_asserts);
-                    let original = &entries[loaded].bytes;
-                    // Even clean params may need row-size fixes or stripped names. Only do that to our own revision.
-                    // Never adopt a skipped sibling as the new baseline for the next save.
-                    if base.is_some() && !doc.is_unsaved && members.get(&name) != Some(&revision(original)) {
-                        continue;
+                    let copies = members.params.copies(&doc.name, entries, indices, vanilla || edited)?;
+                    if !copies.is_empty() {
+                        found.push((copies, *doc));
                     }
-                    let copies: Vec<_> =
-                        indices.iter().copied().filter(|index| entries[*index].bytes == *original).collect();
-                    found.push((copies, *doc));
                 }
-                None if base.is_none() || !doc.is_unsaved => {}
+                None if !edited => {}
                 None => return Err(AppError::not_found((self.text)("PARAM_Save_Param_Gone", &[&doc.name]))),
             }
         }
         for ((indices, doc), bytes) in found.iter().zip(in_parallel(&found, |(_, doc)| self.param_bytes(doc))) {
             let bytes = bytes?;
-            if entries[indices[0]].bytes == bytes && base.is_some() && !doc.is_unsaved {
+            if entries[indices[0]].bytes == bytes && !vanilla && !doc.is_unsaved {
                 continue;
             }
-            members.insert(to_lower_invariant(&doc.name), revision(&bytes));
+            members.params.loaded.insert(to_lower_invariant(&doc.name), revision(&bytes));
             for index in indices {
                 entries[*index].bytes.clone_from(&bytes);
             }
@@ -415,22 +562,14 @@ fn param_name(entry: &BinderFile) -> Option<String> {
     entry.name.as_deref().filter(|name| has_extension(name, ".param")).map(|name| to_lower_invariant(stem(name)))
 }
 
-fn places(entries: &[BinderFile]) -> HashMap<String, Vec<usize>> {
-    let mut places: HashMap<String, Vec<usize>> = HashMap::with_capacity(entries.len());
+fn places(entries: &[BinderFile], extension: &str) -> HashMap<String, Vec<usize>> {
+    let mut places: HashMap<String, Vec<usize>> = HashMap::new();
     for (index, entry) in entries.iter().enumerate() {
-        if let Some(name) = param_name(entry) {
-            places.entry(name).or_default().push(index);
+        if let Some(name) = entry.name.as_deref().filter(|name| has_extension(name, extension)) {
+            places.entry(to_lower_invariant(stem(name))).or_default().push(index);
         }
     }
     places
-}
-
-fn first_readable(entries: &[BinderFile], indices: &[usize], ignore_asserts: bool) -> usize {
-    if indices.len() < 2 {
-        return indices[0];
-    }
-    let is_readable = |index: &usize| Param::from_bytes_with(&entries[*index].bytes, ignore_asserts).is_ok();
-    indices.iter().copied().find(is_readable).unwrap_or(indices[0])
 }
 
 /// For the files that start from the game's when the params were upgraded.
@@ -442,6 +581,16 @@ fn end_upgrade(project: &mut Project) {
 
 fn ids(docs: &[Doc]) -> Vec<DocId> {
     docs.iter().map(|doc| doc.id).collect()
+}
+
+/// A save that needs to record its member selections must return to the editor
+/// after approval. Independent replay bypasses the update of the bank's revisions.
+fn review_binder(files: &SaveFiles, target: &VfsPath, retry_in_editor: bool) -> Result<WriteReview> {
+    if retry_in_editor {
+        files.files().review_write(std::slice::from_ref(target))
+    } else {
+        files.files().review_save(target)
+    }
 }
 
 /// A file whose params are only in it.
@@ -474,12 +623,14 @@ fn file_job(save: &Arc<Save>, file: ParamFile, docs: Vec<Doc>, game: ProjectType
         };
         let target = file.write_to.as_ref().unwrap_or(&file.path);
         // Capture the destination before deciding between a project override and its fallback.
-        let review = project.review_save(target)?;
+        let revisions = if is_upgrade { &save.vanilla } else { &save.members };
+        let review =
+            review_binder(files, target, revisions.has_duplicates(target) || revisions.has_duplicates(&file.path))?;
         let base = if fs.exists(target) { target } else { &file.path };
         let data = fs.try_read(base)?.ok_or_else(|| save.missing(file.role))?;
         let (mut binder, compression) = AnyBinder::read(&data, file.kind, save.game, &save.options)?;
-        let members =
-            save.replace(binder.files_mut(), &docs.iter().collect::<Vec<_>>(), (!is_upgrade).then_some(base))?;
+        let mode = if is_upgrade { WriteMode::Vanilla } else { WriteMode::Project };
+        let members = save.replace(binder.files_mut(), &docs.iter().collect::<Vec<_>>(), base, mode)?;
         let data = save.binder_bytes(&binder, file.kind, compression)?;
         files.write_reviewed(review, &[(target, &data)])?;
         save.members.saved(target, members);
@@ -490,10 +641,11 @@ fn file_job(save: &Arc<Save>, file: ParamFile, docs: Vec<Doc>, game: ProjectType
 /// Demon's Souls: all variants of the file, since nobody knows which one the game will use.
 fn save_des(save: &Save, files: &SaveFiles, paths: &[VfsPath], docs: &[Doc]) -> Result<()> {
     let fs = files.files().fs();
-    let reviews = paths.iter().map(|path| files.files().review_save(path)).collect::<Result<Vec<_>>>()?;
+    let duplicates = paths.iter().any(|path| save.members.has_duplicates(path));
+    let reviews = paths.iter().map(|path| review_binder(files, path, duplicates)).collect::<Result<Vec<_>>>()?;
     let base = paths.iter().find(|path| fs.exists(path)).ok_or_else(|| save.missing(Role::Game))?;
     let (mut binder, _) = AnyBinder::read(&fs.read(base)?, Kind::Bnd3, save.game, &save.options)?;
-    let members = save.replace(binder.files_mut(), &docs.iter().collect::<Vec<_>>(), Some(base))?;
+    let members = save.replace(binder.files_mut(), &docs.iter().collect::<Vec<_>>(), base, WriteMode::Project)?;
     let packed = save.binder_bytes(&binder, Kind::Bnd3, DcxType::DcxEdge)?;
     let plain = save.binder_bytes(&binder, Kind::Bnd3, DcxType::None)?;
     for ((pair, checks), is_always) in paths.chunks(2).zip(reviews.chunks(2)).zip([false, true]) {
@@ -502,14 +654,19 @@ fn save_des(save: &Save, files: &SaveFiles, paths: &[VfsPath], docs: &[Doc]) -> 
         let is_packed_written = is_always || fs.exists(packed_path);
         if is_packed_written {
             files.write_reviewed(packed_check.clone(), &[(packed_path, &packed)])?;
+            // A later variant may fail. The next save can start from any variant already
+            // published, including a newly created DCX or its automatic plain twin.
+            save.members.saved(packed_path, members.clone());
         }
         // One that is there was written with the other. Writing it again would make its backup the new file
         let is_done = has_plain && is_packed_written && sb_containers::is_dcx(&packed);
         if (is_always || has_plain) && !is_done {
             files.write_reviewed(plain_check.clone(), &[(plain_path, &plain)])?;
         }
+        if is_always || has_plain {
+            save.members.saved(plain_path, members.clone());
+        }
     }
-    save.members.saved(base, members);
     Ok(())
 }
 
@@ -534,16 +691,9 @@ fn ds2_job(save: &Arc<Save>, bank_files: &[ParamFile], docs: Vec<Doc>, settings:
     Ok(PendingFile::new(name, ids(&docs), paths, move |files| {
         save.begin(files, &docs)?;
         let fs = files.files().fs();
-        let review = files.files().review_save(&path)?;
-        // Guard both new extractions and loose params read directly on a subsequent load.
-        let mut loose_reviews = HashMap::new();
-        if is_loose {
-            for (doc, target) in docs.iter().zip(&loose) {
-                if doc.file == regulation || save.always || doc.is_unsaved {
-                    loose_reviews.insert(doc.id, files.files().review_save(target)?);
-                }
-            }
-        }
+        let duplicates = save.members.has_duplicates(&path)
+            || (save.from_vanilla || !is_loose && is_repacked) && save.vanilla.has_duplicates(&path);
+        let review = review_binder(files, &path, duplicates)?;
         let read = |fs: &dyn FileSystem| -> Result<_> {
             let data = fs.try_read(&path)?.ok_or_else(|| save.missing(Role::Game))?;
             let is_encrypted = !sb_containers::is_dcx(&data) && !Bnd4::is(&data);
@@ -561,76 +711,95 @@ fn ds2_job(save: &Arc<Save>, bank_files: &[ParamFile], docs: Vec<Doc>, settings:
             is_changed = true;
         }
 
+        let mut members = if replace_all { save.vanilla.at(&path) } else { save.members.at(&path) };
         let in_binder: HashSet<String> = binder.files().iter().filter_map(param_name).collect();
-        let is_in = |doc: &Doc| in_binder.contains(&to_lower_invariant(&doc.name));
+        // A loose-only param can have an unreadable namesake in the regulation.
+        let is_in = |doc: &Doc| {
+            let name = to_lower_invariant(&doc.name);
+            in_binder.contains(&name) && members.params.loaded.contains_key(&name)
+        };
         // Converting to loose would remove the newer member and publish a stale loose copy over it.
         let mut changed = HashSet::new();
         if is_loose && !replace_all {
-            let members = save.members.at(&path);
             for entry in binder.files() {
                 if let Some(name) = param_name(entry) {
-                    if members.get(&name) != Some(&revision(&entry.bytes)) {
+                    if members.params.loaded.get(&name) != Some(&revision(&entry.bytes)) {
                         changed.insert(name);
                     }
                 }
             }
-            // A forced save may normalize the loose version this bank read or wrote.
-            // Reopening an extracted param makes its loose file the document's origin.
-            if save.always {
-                for (doc, target) in docs.iter().zip(&loose) {
-                    if doc.is_unsaved || !fs.exists(target) {
+        }
+        // Standalone params (e.g. generators) are loose even in regulation mode. Review
+        // every destination before the first write and before testing its current bytes.
+        let mut writes = Vec::new();
+        for (doc, target) in docs.iter().zip(&loose) {
+            let extracting = is_loose && doc.file == regulation && is_in(doc);
+            let write = extracting || (save.always || doc.is_unsaved) && (is_loose || !is_in(doc));
+            if !write {
+                continue;
+            }
+            let check = files.files().review_save(target)?;
+            let name = to_lower_invariant(&doc.name);
+            if !doc.is_unsaved {
+                if changed.contains(&name) {
+                    continue;
+                }
+                // A forced save may normalize only the loose version we read or last wrote.
+                let known = save.members.at(target);
+                let previous = known.params.loaded.get(&name);
+                if fs.exists(target) {
+                    if !save.always || previous != Some(&revision(&fs.read(target)?)) {
                         continue;
                     }
-                    let name = to_lower_invariant(&doc.name);
-                    let ours = match save.members.at(target).get(&name) {
-                        Some(written) => *written == revision(&fs.read(target)?),
-                        None => false,
-                    };
-                    if !ours {
-                        changed.insert(name);
-                    }
+                } else if previous.is_some() {
+                    continue;
                 }
             }
+            writes.push((doc, target, check, extracting));
         }
-        // Leave an unreadable loose file and its regulation entry alone until the user edits this param.
-        let is_kept = |(doc, path): (&Doc, &VfsPath)| {
-            is_loose
-                && !doc.is_unsaved
-                && (changed.contains(&to_lower_invariant(&doc.name))
-                    || !save.always && doc.file == regulation && is_in(doc) && fs.exists(path))
-        };
-        let kept: Vec<bool> = docs.iter().zip(&loose).map(is_kept).collect();
-        for ((doc, path), is_kept) in docs.iter().zip(&loose).zip(&kept) {
-            let is_written = match is_loose {
-                _ if *is_kept => false,
-                // Those that are taken out of the regulation below must not be lost. C# doesn't write them
-                true => save.always || doc.is_unsaved || doc.file == regulation && is_in(doc),
-                false => (save.always || doc.is_unsaved) && !is_in(doc),
-            };
-            if is_written {
-                if let Some(check) = loose_reviews.remove(&doc.id) {
-                    let data = save.loose_bytes(doc)?;
-                    files.write_reviewed(check, &[(path, &data)])?;
-                    save.members.loose(path, &doc.name, &data);
-                } else {
-                    save.write_param(files, path, doc)?;
-                }
+        let mut taken = HashSet::new();
+        for (doc, path, check, extracting) in writes {
+            let data = save.loose_bytes(doc)?;
+            files.write_reviewed(check, &[(path, &data)])?;
+            save.members.loose(path, &doc.name, &data);
+            // A loose-origin edit after reopening must not consume a distinct member
+            // left behind by an earlier extraction.
+            if extracting {
+                taken.insert(to_lower_invariant(&doc.name));
             }
         }
-        let mut members = None;
+        let mut replaced = None;
         if is_loose {
-            // Those that couldn't be loaded stay. C# loses them
-            let taken = docs.iter().zip(&kept).filter(|(_, is_kept)| !**is_kept);
-            let taken: HashSet<_> = taken.map(|(doc, _)| to_lower_invariant(&doc.name)).collect();
             let entries = binder.files_mut();
             let count = entries.len();
-            entries.retain(|entry| param_name(entry).is_none_or(|name| !taken.contains(&name)));
-            is_changed |= entries.len() != count;
+            // Only a successful loose write consumes its regulation copies. An unchanged
+            // loose override may have disappeared since load or even during this save.
+            let mut keep = vec![true; count];
+            for (name, indices) in places(entries, ".param") {
+                if !taken.contains(&name) {
+                    continue;
+                }
+                let copies = members.params.copies(&name, entries, &indices, false)?;
+                if !copies.is_empty() {
+                    for index in copies {
+                        keep[index] = false;
+                    }
+                    members.params.loaded.remove(&name);
+                    members.params.groups.remove(&name);
+                }
+            }
+            let mut keep = keep.into_iter();
+            entries.retain(|_| keep.next().unwrap_or(true));
+            if entries.len() != count {
+                is_changed = true;
+                replaced = Some(members);
+            }
         } else {
             let docs: Vec<_> = docs.iter().filter(|doc| is_in(doc)).collect();
             is_changed |= save.always || docs.iter().any(|doc| doc.is_unsaved);
             if is_changed {
-                members = Some(save.replace(binder.files_mut(), &docs, (!replace_all).then_some(&path))?);
+                let mode = if replace_all { WriteMode::Vanilla } else { WriteMode::Project };
+                replaced = Some(save.replace(binder.files_mut(), &docs, &path, mode)?);
             }
         }
         if is_changed {
@@ -647,12 +816,50 @@ fn ds2_job(save: &Arc<Save>, bank_files: &[ParamFile], docs: Vec<Doc>, settings:
             }
             let data = save.binder_bytes(&binder, Kind::Regulation, compression)?;
             files.write_reviewed(review, &[(&path, &data)])?;
-            if let Some(members) = members {
+            if let Some(members) = replaced {
                 save.members.saved(&path, members);
             }
         }
         Ok(())
     }))
+}
+
+/// When loose mode is enabled after loading Data0.bdt, a pre-existing loose binder
+/// can cover just part of the bank. Seed only the absent names from the loaded source.
+/// Once the loose file was read or saved, a missing edit target is a real removal.
+fn ds3_loose_members(
+    save: &Save,
+    docs: &[&Doc],
+    packed: &VfsPath,
+    entries: &mut Vec<BinderFile>,
+    loose: &VfsPath,
+    old: &mut [BinderFile],
+) -> Result<Members> {
+    let known = save.members.knows(loose);
+    let mut present = places(old, ".param");
+    if known {
+        for doc in docs {
+            present.entry(to_lower_invariant(&doc.name)).or_default();
+        }
+    }
+    // The packed layout supplies at most one slot per existing loose occurrence.
+    // This preserves partial groups on first load as well as subsequent deletions.
+    entries.retain(|entry| {
+        let slots = param_name(entry).and_then(|name| present.get_mut(&name));
+        slots.is_none_or(|indices| indices.pop().is_some())
+    });
+    if known {
+        return save.replace(old, docs, loose, WriteMode::Project);
+    }
+    let (existing, missing): (Vec<_>, Vec<_>) =
+        docs.iter().copied().partition(|doc| present.contains_key(&to_lower_invariant(&doc.name)));
+    let mut members = save.replace(old, &existing, loose, WriteMode::Project)?;
+    if !missing.is_empty() {
+        let inherited = save.replace(entries, &missing, packed, WriteMode::Project)?.params;
+        members.params.loaded.extend(inherited.loaded.into_iter().filter(|(name, _)| !present.contains_key(name)));
+        members.params.groups.extend(inherited.groups.into_iter().filter(|(name, _)| !present.contains_key(name)));
+    }
+    Ok(members)
 }
 
 /// Dark Souls III: `Data0.bdt`, and in the loose mode the binder that replaces the params in it.
@@ -675,8 +882,15 @@ fn ds3_job(
         let project = files.files();
         let are_params_written = save.is_regulation_due() || docs.iter().any(|doc| doc.is_unsaved);
         let are_stays_written = !stays.is_empty() && (save.always || stays.iter().any(|stay| stay.is_unsaved));
-        let packed_review = (!is_loose || are_stays_written).then(|| project.review_save(&packed)).transpose()?;
-        let loose_review = (is_loose && are_params_written).then(|| project.review_save(&loose)).transpose()?;
+        let revisions = if save.from_vanilla { &save.vanilla } else { &save.members };
+        let duplicates = revisions.has_duplicates(&packed);
+        // The first loose save establishes the source for subsequent edits. Without
+        // that record a later removal would be mistaken for another first extraction.
+        let conditional_loose = duplicates || revisions.has_duplicates(&loose) || !save.members.knows(&loose);
+        let packed_review =
+            (!is_loose || are_stays_written).then(|| review_binder(files, &packed, duplicates)).transpose()?;
+        let loose_review =
+            (is_loose && are_params_written).then(|| review_binder(files, &loose, conditional_loose)).transpose()?;
         let fs = if save.from_vanilla { project.vanilla() } else { project.fs() };
         let data = fs.try_read(&packed)?.ok_or_else(|| save.missing(Role::Game))?;
         let (mut binder, compression) = AnyBinder::read(&data, Kind::Regulation, save.game, &save.options)?;
@@ -686,13 +900,19 @@ fn ds3_job(
         if let Some(review) = loose_review {
             let is_param = |entry: &&BinderFile| param_name(entry).is_some();
             let mut entries: Vec<_> = binder.files().iter().filter(is_param).cloned().collect();
-            let mut base = (!save.from_vanilla).then_some(&packed);
+            let mode = if save.from_vanilla { WriteMode::Vanilla } else { WriteMode::Project };
+            // An editor retry after approval must reproduce the checked bytes, even in
+            // another minute. Reuse the source version instead of a fresh timestamp.
+            let mut header = Bnd4::default();
             // What couldn't be loaded, or is only in the loose one
-            if let Some(data) = project.fs().try_read(&loose)?.filter(|_| !save.from_vanilla) {
-                base = Some(&loose);
-                let (old, _) = AnyBinder::read(&data, Kind::Bnd4, save.game, &save.options)?;
+            let mut members = if let Some(data) = project.fs().try_read(&loose)?.filter(|_| !save.from_vanilla) {
+                let (mut old, _) = AnyBinder::read(&data, Kind::Bnd4, save.game, &save.options)?;
+                if conditional_loose {
+                    header.version = old.version_text().to_owned();
+                }
+                let members = ds3_loose_members(&save, &all, &packed, &mut entries, &loose, old.files_mut())?;
                 // Overlay each occurrence once. A second copy can have different data.
-                let mut available = places(&entries);
+                let mut available = places(&entries, ".param");
                 for indices in available.values_mut() {
                     indices.reverse();
                 }
@@ -703,29 +923,43 @@ fn ds3_job(
                         None => entries.push(old.clone()),
                     }
                 }
-            }
-            let members = save.replace(&mut entries, &all, base)?;
+                members
+            } else {
+                if !save.from_vanilla && !project.writes_redirected() && save.members.knows(&loose) {
+                    return Err(save.missing(Role::LooseGame));
+                }
+                if conditional_loose {
+                    header.version = binder.version_text().to_owned();
+                }
+                save.replace(&mut entries, &all, &packed, mode)?
+            };
+            members.params.loose_layout(&entries);
+            members.stays = Selections::default();
             let format = Format::COMPRESSION | Format::FLAG6 | Format::LONG_OFFSETS | Format::NAMES1;
-            let new = AnyBinder::Bnd4(Bnd4 { files: entries, format, ..Bnd4::default() });
+            let new = AnyBinder::Bnd4(Bnd4 { files: entries, format, ..header });
             loose_data = Some((review, save.binder_bytes(&new, Kind::Bnd4, DcxType::DcxDflt10000_44_9)?, members));
         }
         if let Some(review) = packed_review {
-            // In the loose mode it may lack params that only the loose file has
-            let has = |doc: &Doc| {
-                let name = to_lower_invariant(&doc.name);
-                binder.files().iter().any(|entry| param_name(entry).as_ref() == Some(&name))
+            let mode = if save.from_vanilla {
+                WriteMode::Vanilla
+            } else if is_loose {
+                WriteMode::Mirror
+            } else {
+                WriteMode::Project
             };
-            let docs: Vec<_> = all.into_iter().filter(|doc| !is_loose || has(doc)).collect();
-            let members = save.replace(binder.files_mut(), &docs, (!save.from_vanilla).then_some(&packed))?;
+            let mut members = save.replace(binder.files_mut(), &all, &packed, mode)?;
             // Stay params are already raw bytes. Clean ones need no transformations on a normal save.
+            let places = places(binder.files(), ".stayparam");
             for stay in stays.iter().filter(|stay| stay.is_unsaved || save.from_vanilla) {
-                let is_it = |entry: &&mut BinderFile| {
-                    entry.name.as_deref().is_some_and(|name| {
-                        has_extension(name, ".stayparam") && stem(name).eq_ignore_ascii_case(&stay.name)
-                    })
-                };
-                match binder.files_mut().iter_mut().find(is_it) {
-                    Some(entry) => entry.bytes.clone_from(&stay.data),
+                let key = to_lower_invariant(&stay.name);
+                match places.get(&key) {
+                    Some(indices) => {
+                        let copies = members.stays.copies(&stay.name, binder.files(), indices, true)?;
+                        for index in copies {
+                            binder.files_mut()[index].bytes.clone_from(&stay.data);
+                        }
+                        members.stays.loaded.insert(key, revision(&stay.data));
+                    }
                     None if !stay.is_unsaved => {}
                     None => return Err(AppError::not_found((save.text)("PARAM_Save_Param_Gone", &[&stay.name]))),
                 }
@@ -746,8 +980,10 @@ fn ds3_job(
 fn recovery_tracks_the_copy_without_changing_the_open_banks_binder_revisions() {
     let path = VfsPath::new("regulation.bin").unwrap();
     let bank = BinderRevisions::default();
-    let old = Members::from([("param".to_owned(), revision(b"original"))]);
-    let new = Members::from([("param".to_owned(), revision(b"recovered"))]);
+    let mut old = Members::default();
+    old.params.loaded.insert("param".to_owned(), revision(b"original"));
+    let mut new = Members::default();
+    new.params.loaded.insert("param".to_owned(), revision(b"recovered"));
     bank.for_save(false).saved(&path, old.clone());
     let recovery = bank.for_save(true);
     assert_eq!(recovery.at(&path), old);
