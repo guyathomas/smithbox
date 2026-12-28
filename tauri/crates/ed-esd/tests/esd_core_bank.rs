@@ -824,21 +824,29 @@ fn recovery_of_changed_script_bytes_requires_the_original_member_identities() {
     }
 }
 
+fn two_scripts(unreadable: Option<&[u8]>) -> (World, std::path::PathBuf, u32, u32) {
+    let world = World::named("binders");
+    let path = world.folder.join("project").join(TALK);
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    let mut binder = read_file::<Bnd4>(&world.files()[&format!("game/{TALK}")]).unwrap().0;
+    binder.files.truncate(1);
+    let mut sibling = binder.files[0].clone();
+    sibling.id += 1;
+    sibling.name = Some("t300012.esd".to_owned());
+    binder.files.push(sibling);
+    if let Some(bytes) = unreadable {
+        binder.files[0].bytes = bytes.to_vec();
+    }
+    fs::write(&path, binder.to_bytes().unwrap()).unwrap();
+    let file = world.open(M30, "t300010");
+    let sibling = world.open(M30, "t300012");
+    (world, path, file, sibling)
+}
+
 #[test]
 fn recovery_preserves_a_newer_sibling_that_has_no_local_changes() {
     for (after_save, undo) in [(false, false), (true, false), (false, true), (true, true)] {
-        let world = World::named("binders");
-        let path = world.folder.join("project").join(TALK);
-        fs::create_dir_all(path.parent().unwrap()).unwrap();
-        let mut binder = read_file::<Bnd4>(&world.files()[&format!("game/{TALK}")]).unwrap().0;
-        binder.files.truncate(1);
-        let mut sibling = binder.files[0].clone();
-        sibling.id += 1;
-        sibling.name = Some("t300012.esd".to_owned());
-        binder.files.push(sibling);
-        fs::write(&path, binder.to_bytes().unwrap()).unwrap();
-        let file = world.open(M30, "t300010");
-        let sibling = world.open(M30, "t300012");
+        let (world, path, file, sibling) = two_scripts(None);
         if after_save || undo {
             world.change(sibling, |esd| esd.header_mut().unk70 = 4).unwrap().unwrap();
         }
@@ -866,6 +874,76 @@ fn recovery_preserves_a_newer_sibling_that_has_no_local_changes() {
         assert_eq!(read_file::<Esd>(&recovered[0].bytes).unwrap().0.unk70, 5);
         assert_eq!(recovered[1].bytes, newer);
     }
+}
+
+fn recover_undone_deletion(replace: bool, unreadable: Option<&[u8]>) {
+    let (world, path, file, _) = two_scripts(unreadable);
+    if unreadable.is_none() {
+        world.change(file, |esd| esd.header_mut().unk70 = 5).unwrap().unwrap();
+        assert!(world.save().failed.is_empty());
+    }
+    world.edit(|project| delete_file(project, 0, file)).unwrap();
+    if replace {
+        let container = world.container(M30);
+        world.edit(|project| add_blank_file(project, 0, container, "t300010")).unwrap();
+    }
+    assert!(world.save().failed.is_empty());
+    if replace {
+        world.edit(|project| project.undo(HISTORY)).unwrap().unwrap();
+    }
+    world.edit(|project| project.undo(HISTORY)).unwrap().unwrap();
+    assert_eq!(world.file(M30, "t300010"), file);
+    assert!(!world.unsaved().is_empty());
+
+    let before = fs::read(&path).unwrap();
+    if unreadable.is_some() {
+        // A normal save cannot restore an unreadable entry, including over a
+        // different script with the same name. Recovery can still keep its bytes.
+        assert_eq!(world.save().failed.len(), 1);
+        assert!(!world.unsaved().is_empty());
+        assert_eq!(fs::read(&path).unwrap(), before);
+    }
+    let mut binder = read_file::<Bnd4>(&before).unwrap().0;
+    assert_eq!(binder.files.len(), if replace { 2 } else { 1 });
+    if replace {
+        assert_ne!(read_file::<Esd>(&binder.files[0].bytes).unwrap().0.unk70, 5);
+    }
+    // An independent edit to the other script must survive the restore.
+    let sibling = binder.files.last_mut().unwrap();
+    let mut other = read_file::<Esd>(&sibling.bytes).unwrap().0;
+    other.unk70 = 8;
+    let newer = other.to_bytes().unwrap();
+    sibling.bytes.clone_from(&newer);
+    let live = binder.to_bytes().unwrap();
+    fs::write(&path, &live).unwrap();
+    let copy = redirect(&world).join(TALK);
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    assert!(world.unsaved().is_empty());
+    assert_eq!(fs::read(path).unwrap(), live);
+    let restored = entries_of(&fs::read(copy).unwrap());
+    assert_eq!(restored.len(), 2);
+    match unreadable {
+        Some(bytes) => assert_eq!(restored[0].bytes, bytes),
+        None => assert_eq!(read_file::<Esd>(&restored[0].bytes).unwrap().0.unk70, 5),
+    }
+    assert_eq!(restored[1].bytes, newer);
+}
+
+#[test]
+fn recovery_restores_a_script_after_undo_of_a_saved_deletion() {
+    recover_undone_deletion(false, None);
+}
+
+#[test]
+fn recovery_restores_the_original_script_after_undo_of_a_same_name_replacement() {
+    recover_undone_deletion(true, None);
+}
+
+#[test]
+fn recovery_restores_undecodable_bytes_after_undo_of_a_saved_deletion_or_replacement() {
+    recover_undone_deletion(false, Some(b"unknown ESD format"));
+    recover_undone_deletion(true, Some(b"unknown ESD format"));
 }
 
 #[test]

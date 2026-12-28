@@ -342,7 +342,7 @@ fn set_scripts(entries: &mut Vec<BinderFile>, scripts: &[ToSave], written: &Writ
         let bytes = new.map_or(&script.bytes, |(_, _, bytes)| bytes);
         let is_this = |entry: &&mut BinderFile| is_script(entry) && is_same_name(name, entry_name(entry));
         if let Some(entry) = entries.iter_mut().find(is_this) {
-            if new.is_none() && recovery.is_some() {
+            if new.is_none() && recovery.is_some_and(|saved| saved.matches_script(name, bytes)) {
                 continue;
             }
             if *entry.bytes != **bytes {

@@ -60,6 +60,13 @@ impl Revision {
         self.scripts.as_ref().is_some_and(|files| files.contains_key(&to_lower_invariant(name)))
     }
 
+    /// A script restored by undo can have saved text while its name was
+    /// most recently used to save another script.
+    pub fn matches_script(&self, name: &str, bytes: &[u8]) -> bool {
+        let saved = self.scripts.as_ref().and_then(|files| files.get(&to_lower_invariant(name)));
+        saved.is_some_and(|member| member.bytes == <[u8; 32]>::from(Sha256::digest(bytes)))
+    }
+
     /// A separate recovery copy can supersede newer bytes at the same slot.
     /// Keep any external additions that don't compete with a local insertion.
     pub fn accepts(&self, entries: &[BinderFile], recovering: bool, adding: impl Fn(&str) -> bool) -> bool {

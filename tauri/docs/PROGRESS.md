@@ -249,6 +249,12 @@ both clips without the original work folder and reporting an unreadable entry.
 Change a camera file during a cutscene save and check that the binder stays unchanged. Preserve
 outside edits to unrelated Havok clips. All ten focused checks passed with the fixture math library.
 
+## Recovering scripts with a reused name
+
+Delete a script, save a replacement under the same name, then undo the changes. Recovery
+retains the restored script. The ESD project fixture and the Lua editor checks cover normal saves
+and recovery. G194 and G195 also cover the earlier changes to recovery across editors.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

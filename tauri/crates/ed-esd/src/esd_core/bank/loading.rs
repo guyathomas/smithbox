@@ -167,6 +167,7 @@ struct ReadFile {
     name: String,
     entry_name: Option<String>,
     content: Result<Parsed>,
+    unreadable: Option<Arc<[u8]>>,
     names: EddNames,
 }
 
@@ -179,6 +180,7 @@ impl ReadFile {
             entry_name: self.entry_name,
             is_dlse: is_des || matches!(self.content, Ok(Parsed::Dlse(..))),
             content: self.content.map(|parsed| Arc::new(parsed.into_model(project))),
+            unreadable: self.unreadable,
             revision: 0,
             saved: Some(0),
             names: self.names,
@@ -300,7 +302,7 @@ impl Wanted {
             let names = self.edd.as_ref().map(|edd| EddNames::read(reading, edd)).unwrap_or_default();
             let content = content(&self.name, &data);
             return Ok((
-                vec![ReadFile { name: self.name.clone(), entry_name: None, content, names }],
+                vec![ReadFile { name: self.name.clone(), entry_name: None, content, unreadable: None, names }],
                 DiskImage::new(&data, None),
             ));
         }
@@ -308,15 +310,17 @@ impl Wanted {
         let disk = DiskImage::new(&data, Some(Scripts::binder(binder.files_mut())));
         let files = binder
             .files_mut()
-            .iter()
+            .iter_mut()
             .filter(|entry| is_esd(entry))
             .map(|entry| {
                 let entry_name = entry_name(entry);
                 let name = entry_name.rsplit_once('.').map_or(entry_name, |(name, _)| name);
+                let content = content(entry_name, &entry.bytes);
                 ReadFile {
                     name: name.to_owned(),
                     entry_name: Some(entry_name.to_owned()),
-                    content: content(entry_name, &entry.bytes),
+                    unreadable: content.is_err().then(|| Arc::from(std::mem::take(&mut entry.bytes))),
+                    content,
                     names: EddNames::default(),
                 }
             })

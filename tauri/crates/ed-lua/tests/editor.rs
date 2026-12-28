@@ -225,6 +225,47 @@ fn a_changed_lua_binder_keeps_external_edits_and_added_scripts_in_recovery() {
 }
 
 #[test]
+fn recovery_restores_the_original_bytecode_after_undo_of_a_same_name_replacement() {
+    const MAP: &str = "m30_00_00_00";
+    let world = World::new();
+    let map = world.row(MAP)["id"].clone();
+    let script = world.show(MAP);
+    let game = world.folder.join(format!("game/script/{MAP}.luabnd.dcx"));
+    let original = Bnd4::from_bytes(&fs::read(game).unwrap()).unwrap().files[0].bytes.clone();
+    assert!(is_bytecode(&original));
+    let new = new_script(&json!(null), "Battle", &map, 500_000, "Rat");
+    world.run("lua/new/prepare", new["of"].clone()).unwrap();
+    world.call("lua/delete/apply", json!({ "script": script, "constants": false }));
+    world.call("lua/new/apply", new);
+    assert!(world.save().failed.is_empty());
+    let live = world.path(MAP);
+    let mut binder = Bnd4::from_bytes(&fs::read(&live).unwrap()).unwrap();
+    assert_ne!(binder.files[0].bytes, original);
+    world.undo();
+    world.undo();
+    assert!(!world.unsaved().is_empty());
+
+    // The restored script has no unsaved text, but the same name most recently
+    // held a different script. Retain the external change to its sibling too.
+    binder.files[1].bytes = b"NEWER_SIBLING = 3\n".to_vec();
+    let external = binder.to_bytes().unwrap();
+    fs::write(&live, &external).unwrap();
+    let recovered = world.folder.join("recovery");
+    world
+        .host
+        .read_project(world.id, |project| project.parts.get::<ProjectFiles>()?.redirect_writes(&recovered))
+        .unwrap();
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let copy = fs::read(recovered.join(format!("script/{MAP}.luabnd.dcx"))).unwrap();
+    let entries = Bnd4::from_bytes(&copy).unwrap().files;
+    assert_eq!(entries[0].bytes, original);
+    assert_eq!(entries[1], binder.files[1]);
+    assert_eq!(fs::read(live).unwrap(), external);
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
 fn lua_publication_requires_the_file_that_was_checked_and_can_be_retried() {
     let world = World::new();
     let script = world.show("430000_battle");

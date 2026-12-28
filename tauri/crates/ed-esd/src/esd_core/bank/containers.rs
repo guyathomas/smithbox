@@ -162,6 +162,9 @@ pub struct EsdFile {
     pub entry_name: Option<String>,
     /// The error for the user when it couldn't be read. Such a file keeps its bytes when its binder is saved.
     pub content: Result<Arc<EsdModel>>,
+    /// Only a binder entry that couldn't be decoded. Undo may need to put
+    /// it back after a save removed it or changed what its name refers to.
+    pub(super) unreadable: Option<Arc<[u8]>>,
     /// The document covers the whole binder. Recovery also needs to distinguish
     /// changed entries from their untouched siblings, including after undo.
     pub(super) revision: u64,
@@ -201,6 +204,7 @@ impl EsdFile {
             entry_name: is_binder.then(|| format!("{name}.esd")),
             is_dlse: is_des,
             content: Ok(Arc::new(model)),
+            unreadable: None,
             revision: 0,
             saved: None,
             names: EddNames::default(),
