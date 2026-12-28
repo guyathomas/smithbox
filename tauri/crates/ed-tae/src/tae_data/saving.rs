@@ -151,14 +151,15 @@ impl Save {
     fn write_binder(&self, files: &SaveFiles, path: &VfsPath, bytes: &[Arc<[u8]>]) -> Result<()> {
         let missing = || AppError::not_found((self.text)("MODEL_Data_Failed_To_Find_Binder", &[path.as_str()]));
         let review = files.files().review_write(&paths_of(path)?)?;
+        let recovery = files.files().writes_redirected();
         let mut binder = AnyBinder::open(files.files().fs(), path, &self.format)?.ok_or_else(missing)?;
         let damaged = || AppError::internal((self.text)("TAE_Save_Compression_Failed", &[]));
         binder.change(&self.format, self.deflate, &damaged, |stored| {
             if self.writes_time_acts && *path == self.path {
-                self.update_time_acts(stored, bytes)?;
+                self.update_time_acts(stored, bytes, recovery)?;
             }
             for file in self.pending.iter().filter(|file| file.binders.contains(path)) {
-                self.update_animation_file(stored, path, file)?;
+                self.update_animation_file(stored, path, file, recovery)?;
             }
             Ok(())
         })?;
@@ -186,7 +187,7 @@ impl Save {
     }
 
     /// Only remove members the editor actually opened or wrote. Leave additions and all untouched members as found.
-    fn update_time_acts(&self, files: &mut Vec<BinderFile>, bytes: &[Arc<[u8]>]) -> Result<()> {
+    fn update_time_acts(&self, files: &mut Vec<BinderFile>, bytes: &[Arc<[u8]>], recovery: bool) -> Result<()> {
         let stored = self.stored.lock();
         let mut old = HashMap::new();
         for member in stored.iter() {
@@ -204,7 +205,9 @@ impl Save {
         for member in stored.iter().filter(|member| !ids.contains(&member.file_id)) {
             let mut matching = files.iter().filter(|file| file.id == member.file_id);
             if let Some(file) = matching.next() {
-                if matching.next().is_some() || file.name != member.path || file.bytes != *member.bytes {
+                let same_slot = recovery && unique_path(files, member.path.as_deref(), member.file_id);
+                if matching.next().is_some() || file.name != member.path || (!same_slot && file.bytes != *member.bytes)
+                {
                     return Err(self.changed(&member.name));
                 }
                 removed.insert(member.file_id);
@@ -223,12 +226,14 @@ impl Save {
                     return Err(conflict());
                 }
             }
+            let same_slot = recovery && before.is_some_and(|old| unique_path(files, old.path.as_deref(), old.file_id));
             let mut matching = files.iter_mut().filter(|file| file.id == target.file_id);
             match matching.next() {
                 Some(file) => {
                     // An interrupted save can have put the exact requested bytes on disk.
                     let written = file.name == target.path && file.bytes == **bytes;
-                    let original = before.is_some_and(|old| file.name == old.path && file.bytes == *old.bytes);
+                    let original =
+                        before.is_some_and(|old| file.name == old.path && (same_slot || file.bytes == *old.bytes));
                     // The game also reserves named, zero-byte slots omitted from the time act list.
                     let slot =
                         before.is_none() && file.name.is_some() && file.name == target.path && file.bytes.is_empty();
@@ -251,6 +256,7 @@ impl Save {
         files: &mut Vec<BinderFile>,
         path: &VfsPath,
         animation: &PendingAnimationFile,
+        recovery: bool,
     ) -> Result<()> {
         let id = self.rules.animation_file_id(animation.id);
         let file_name = format!("{}.hkx", self.rules.animation_name(animation.id));
@@ -258,6 +264,8 @@ impl Save {
             .reviewed
             .get(&animation.id)
             .and_then(|copies| copies.lock().iter().find(|copy| copy.binder == *path).cloned());
+        let same_slot = recovery
+            && reviewed.as_ref().is_some_and(|old| old.bytes.is_some() && unique_path(files, old.name.as_deref(), id));
         let mut matching = files.iter_mut().filter(|file| file.id == id);
         if let Some(file) = matching.next() {
             let name = file.name.as_deref().unwrap_or_default();
@@ -269,7 +277,9 @@ impl Save {
                     || name[folder_of(name).len()..].eq_ignore_ascii_case(&file_name),
                     |expected| name == expected,
                 );
-                if !expected_name || (before.bytes.as_deref() != Some(&file.bytes) && file.bytes != animation.bytes) {
+                if !expected_name
+                    || (!same_slot && before.bytes.as_deref() != Some(&file.bytes) && file.bytes != animation.bytes)
+                {
                     return Err(self.changed(&file_name));
                 }
             }
@@ -319,6 +329,12 @@ impl Save {
 
 fn same_path(file: &BinderFile, path: &str) -> bool {
     file.name.as_deref().is_some_and(|name| name.eq_ignore_ascii_case(path))
+}
+
+/// Recovery can supersede changed bytes in a separate folder only after
+/// matching one member by its original full name and ID.
+fn unique_path(files: &[BinderFile], path: Option<&str>, id: i32) -> bool {
+    path.is_some_and(|path| !files.iter().any(|file| file.id != id && same_path(file, path)))
 }
 
 /// In the order of the IDs.

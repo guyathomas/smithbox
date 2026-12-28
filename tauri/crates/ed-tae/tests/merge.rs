@@ -268,6 +268,83 @@ fn merged_clips_check_each_split_copy_and_retry_after_a_partial_save() {
 }
 
 #[test]
+fn recovery_uses_only_the_original_time_act_slots_and_keeps_other_live_changes() {
+    let base = tae(vec![event(1, 1)]);
+    let incoming = tae(vec![event(1, 2)]);
+    let external = tae(vec![event(1, 3)]);
+    let original = binder(&[(0, &base), (1, &base)], &[]);
+    let files = [
+        (format!("game/{ROOT}"), original.clone()),
+        (format!("project/{ROOT}"), original),
+        (format!("mod/{ROOT}"), binder(&[(0, &incoming)], &[])),
+    ];
+    let w = World::new(ProjectType::DS3, &files.into_iter().collect()).opened();
+    apply(&w, &analyse(&w, false, true));
+    let project = w.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let recovery = w.folder.join("recovery");
+    project.redirect_writes(&recovery).unwrap();
+    must_conflict(&w, &binder(&[(1, &external)], &[]));
+    must_conflict(&w, &binder(&[(0, &external), (0, &external)], &[]));
+    let current = binder(&[(0, &external), (1, &external), (2, &external)], &[]);
+    let mut renamed = archive(&current);
+    renamed.files[0].name = Some("moved/a000.tae".into());
+    must_conflict(&w, &renamed.to_bytes().unwrap());
+    renamed = archive(&current);
+    renamed.files[1].name = Some("moved/a001.tae".into());
+    must_conflict(&w, &renamed.to_bytes().unwrap());
+    assert!(!recovery.join(ROOT).exists());
+
+    let path = w.folder.join(format!("project/{ROOT}"));
+    fs::write(&path, &current).unwrap();
+    assert!(w.save(SaveScope::All).failed.is_empty());
+    let saved = archive(&fs::read(recovery.join(ROOT)).unwrap());
+    assert_eq!(saved.files.iter().map(|f| f.id).collect::<Vec<_>>(), [3_000_000, 3_000_002]);
+    assert_eq!(saved.files[0].bytes, incoming.to_bytes().unwrap());
+    assert_eq!(saved.files[1].bytes, external.to_bytes().unwrap());
+    assert_eq!(fs::read(&path).unwrap(), current);
+}
+
+#[test]
+fn recovery_keeps_unrelated_files_and_requires_the_same_animation_clip_in_each_binder() {
+    let base = tae(vec![event(1, 1)]);
+    let main = binder(&[(0, &base)], &[(20, b"original")]);
+    let split = "chr/c0000_a00_hi.anibnd.dcx";
+    let copy = binder(&[], &[(20, b"split original")]);
+    let files = [
+        (format!("game/{ROOT}"), main.clone()),
+        (format!("project/{ROOT}"), main),
+        (format!("game/{split}"), copy.clone()),
+        (format!("project/{split}"), copy),
+        (format!("mod/{ROOT}"), binder(&[(0, &base)], &[(20, b"new"), (30, b"added")])),
+    ];
+    let w = World::new(ProjectType::DS3, &files.into_iter().collect()).opened();
+    apply(&w, &analyse(&w, true, false));
+    let project = w.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let recovery = w.folder.join("recovery");
+    project.redirect_writes(&recovery).unwrap();
+    let paired = w.folder.join(format!("project/{split}"));
+    let other = binder(&[], &[(20, b"external"), (40, b"unrelated")]);
+    fs::write(&paired, &other).unwrap();
+    let current = binder(&[(0, &base)], &[(20, b"changed")]);
+    must_conflict(&w, &binder(&[(0, &base)], &[(20, b"changed"), (30, b"competing")]));
+    must_conflict(&w, &binder(&[(0, &base)], &[]));
+    must_conflict(&w, &binder(&[(0, &base)], &[(20, b"changed"), (20, b"duplicate")]));
+    let mut renamed = archive(&current);
+    renamed.files[1].name = Some("other/a000_000020.hkx".into());
+    must_conflict(&w, &renamed.to_bytes().unwrap());
+    let path = w.folder.join(format!("project/{ROOT}"));
+    fs::write(&path, &current).unwrap();
+    assert!(w.save(SaveScope::All).failed.is_empty());
+    let saved = archive(&fs::read(recovery.join(ROOT)).unwrap());
+    assert_eq!(saved.files[1].bytes, b"new");
+    let second = archive(&fs::read(recovery.join(split)).unwrap());
+    assert_eq!(second.files[0].bytes, b"new");
+    assert_eq!(second.files.last().unwrap().bytes, b"unrelated");
+    assert_eq!(fs::read(path).unwrap(), current);
+    assert_eq!(fs::read(paired).unwrap(), other);
+}
+
+#[test]
 fn a_new_time_act_can_fill_its_own_empty_slot() {
     let base = tae(vec![event(1, 1)]);
     let added = tae(vec![event(2, 2)]);

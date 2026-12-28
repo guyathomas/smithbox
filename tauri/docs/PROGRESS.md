@@ -164,6 +164,11 @@ can keep the edit. A missing binder member or a change of identity should stop i
 For W47 edit a material, then select an unchanged sibling with forced saving enabled. Recovery must
 retain newer values in that sibling. Ambiguous names and damaged files still block it.
 
+## Time Act recovery
+
+Check W50 with a split clip. Recovery can replace a payload in a separate copy when the name and ID
+still match. Both original binders stay in place. All 16 merge cases passed.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
