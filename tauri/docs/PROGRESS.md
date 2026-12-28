@@ -115,6 +115,11 @@ The VFS tests now cover a moved parent and a late plain companion. All 23 passed
 use the full file ID on filesystems that supply it and the legacy file index on older volumes.
 Native Windows file replacement and sharing checks remain in the manual verification list.
 
+## Wrapped rows in file lists
+
+Lists with long paths can measure wrapped rows while keeping the visible item in place. Fixed-height lists keep
+the existing path. Browser tests cover measuring, updating and finding rows by their position.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
