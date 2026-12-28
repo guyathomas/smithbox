@@ -128,6 +128,12 @@ an existing time act from outside the editor should still cause a conflict when 
 The options help describes the current editor. Full Mod Merge waits for the editor list to arrive
 before reporting a disabled Param Editor. Check the loading message while switching projects.
 
+## Browser checks for W45 to W53
+
+All nine workflows passed together in Chromium with the headless host. The tests cover reviewing and
+applying changes, cancelling and confirming Param export replacement, undoing a talk script merge,
+undoing and redoing a Behavior merge before saving, and publishing a full mod in a separate folder.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
