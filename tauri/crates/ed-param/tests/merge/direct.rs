@@ -113,7 +113,18 @@ fn a_direct_regulation_export_cannot_inherit_an_unreviewed_binder_entry() {
 
 #[test]
 fn a_reviewed_export_protects_source_names_and_only_replaces_the_reviewed_regulation() {
-    let world = World::of(&new(), &new());
+    let game_system = "game/param/systemparam/systemparam.parambnd.dcx";
+    let project_system = "project/param/systemparam/systemparam.parambnd.dcx";
+    let system = system();
+    let world = World::with(
+        ProjectType::ER,
+        &[
+            ("game/regulation.bin", &new()),
+            ("project/regulation.bin", &new()),
+            (game_system, &system),
+            (project_system, &system),
+        ],
+    );
     let incoming = [(100, 13., 12), (200, 2., 20), (200, 2.5, 26), (250, 7., 7), (300, 3., 33)];
     let source = world.write("in.bin", &regulation(NEW, &[("EquipParamAccessory", accessories(NEW, &incoming))]));
     let args =
@@ -129,10 +140,12 @@ fn a_reviewed_export_protects_source_names_and_only_replaces_the_reviewed_regula
         )
     };
     fs::rename(world.folder.join("in.bin"), world.folder.join("moved.bin")).unwrap();
-    for path in ["in.bin", "IN.bin", "game/regulation.bin", "project/regulation.bin"] {
+    for path in ["in.bin", "IN.bin", "game/regulation.bin", "project/regulation.bin", game_system, project_system] {
         assert!(review(path).is_err(), "{path}");
         assert!(export(path, &Json::Null, true).is_err(), "{path}");
     }
+    assert_eq!(world.file(game_system), system);
+    assert_eq!(world.file(project_system), system);
     assert!(!world.folder.join("in.bin").exists());
 
     let name = "nested/output.bin";

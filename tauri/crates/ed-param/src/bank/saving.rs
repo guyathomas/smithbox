@@ -34,6 +34,10 @@ type Members = HashMap<String, [u8; 32]>;
 pub(super) struct BinderRevisions(Arc<Mutex<HashMap<VfsPath, Members>>>);
 
 impl BinderRevisions {
+    pub(super) fn paths(&self) -> HashSet<VfsPath> {
+        self.0.lock().keys().cloned().collect()
+    }
+
     pub(super) fn read(&self, path: &VfsPath, entries: &[BinderFile], ignore_asserts: bool) {
         let members = places(entries).into_iter().map(|(name, indices)| {
             let loaded = first_readable(entries, &indices, ignore_asserts);

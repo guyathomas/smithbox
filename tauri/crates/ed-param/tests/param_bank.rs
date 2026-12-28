@@ -21,6 +21,9 @@ use sb_project::vfs::{english, ProjectFiles};
 use sb_settings::{ParamEditorSettings, ParamSaveCompressionType, Settings};
 use serde::Deserialize;
 
+#[path = "param_bank/ds3_merge.rs"]
+mod ds3_merge;
+
 const HISTORY: HistoryId = HistoryId { editor: "param", view: 0 };
 
 #[derive(Deserialize)]
@@ -138,6 +141,7 @@ impl World {
         let mut registry = Registry::default();
         sb_edit::register(&mut registry);
         registry.module("ed-param/bank", ed_param::bank::register);
+        registry.module("ed-param/merge", ed_param::merge::register);
         let host = Host::new(Shared::default(), registry);
         // For the texts, too
         sb_settings::load_from(&host.shared, &folder.join("settings"));

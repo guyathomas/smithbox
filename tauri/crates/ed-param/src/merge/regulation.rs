@@ -10,7 +10,7 @@ use sb_core::merge::other_project;
 use sb_io::SoulsFile;
 use sb_params::{parse_integer, Param};
 use sb_project::project_model::{containers_game, ProjectModel};
-use sb_project::vfs::{ProjectFiles, Source as FileSource, VfsPath};
+use sb_project::vfs::{FileSystem, Source as FileSource, VfsPath};
 use sb_settings::{FileIdentity, Localization};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -166,13 +166,17 @@ pub(super) fn remember_input(inputs: &mut Vec<PathBuf>, path: &Path) -> Result<P
     Ok(real)
 }
 
-fn protect_regulation(inputs: &mut Vec<PathBuf>, files: &ProjectFiles, game: ProjectType) -> Result<()> {
-    if !supports_files(game) {
-        return Ok(());
-    }
-    let path = VfsPath::new(regulation_path(game))?;
-    if let Some(FileSource::Project(file) | FileSource::GameFolder(file)) = files.fs().source(&path) {
-        remember_input(inputs, &file)?;
+/// Keep all backing files, even when the project overrides only one of the game's binders.
+/// Resolve names outside the project lock as the folders can be on a network drive.
+fn protect_inputs<'a>(
+    inputs: &mut Vec<PathBuf>,
+    files: &dyn FileSystem,
+    paths: impl IntoIterator<Item = &'a VfsPath>,
+) -> Result<()> {
+    for path in paths {
+        if let Some(FileSource::Project(file) | FileSource::GameFolder(file)) = files.source(path) {
+            remember_input(inputs, &file)?;
+        }
     }
     Ok(())
 }
@@ -185,16 +189,25 @@ pub fn analyse(
     auto_upgrade: bool,
     strategy: Strategy,
 ) -> Result<Analysis> {
-    let (base, context, own, files, own_params) = cx.read(|project| {
+    let (base, context, own, files, vanilla_paths, own_params) = cx.read(|project| {
         let model = project.parts.get::<ProjectModel>()?;
         let own = model.descriptor.project_guid.clone();
         let banks = project.parts.get::<ParamBanks>()?;
+        // A game that only exports JSON patches can't overwrite a param binder with a regulation.
+        let paths = |bank: &Bank| {
+            if supports_files(model.descriptor.project_type) {
+                bank.source_paths()
+            } else {
+                HashSet::new()
+            }
+        };
         Ok((
             Base::of(project)?,
             Context::of(project)?,
             own,
             model.files.clone(),
-            include_project.then(|| params_of(&banks.primary)),
+            paths(&banks.vanilla),
+            include_project.then(|| (params_of(&banks.primary), paths(&banks.primary))),
         ))
     })?;
     let words = &base.words;
@@ -202,9 +215,13 @@ pub fn analyse(
     let mut seen_projects = HashSet::new();
     let mut names = HashMap::new();
     let mut inputs = Vec::new();
-    if include_project {
-        protect_regulation(&mut inputs, &files, base.game)?;
-    }
+    protect_inputs(&mut inputs, files.vanilla(), &vanilla_paths)?;
+    let own_params = if let Some((params, paths)) = own_params {
+        protect_inputs(&mut inputs, files.fs(), &paths)?;
+        Some(params)
+    } else {
+        None
+    };
     let mut specs = Vec::new();
     for source in sources {
         match source {
@@ -249,10 +266,17 @@ pub fn analyse(
             Ok((v, params)) => (words.get("PARAM_DirectMerge_Project_Source").to_owned(), v, params),
             Err(Source::Project { guid }) => {
                 let model = other_project(cx, guid)?;
-                protect_regulation(&mut inputs, &model.files, base.game)?;
+                // Preserve the selected regulation name even if it moves while the other binders are being read.
+                if supports_files(base.game) {
+                    let path = VfsPath::new(regulation_path(base.game))?;
+                    protect_inputs(&mut inputs, model.files.fs(), [&path])?;
+                }
                 let name = model.descriptor.project_name.clone();
                 cx.message(&name);
                 let (bank, notes) = read_other(cx, &name, &model.files)?;
+                if supports_files(base.game) {
+                    protect_inputs(&mut inputs, model.files.fs(), &bank.source_paths())?;
+                }
                 warnings.extend(notes.into_iter().map(|note| note.message));
                 let (v, params) = params_of(&bank);
                 (name, v, params)
@@ -288,6 +312,8 @@ pub fn analyse(
     cx.message(words.get("PARAM_DirectMerge_Progress_Merge"));
     cx.progress(total, total + 1)?;
     let plan = base.analyse(entries, strategy)?;
+    inputs.sort();
+    inputs.dedup();
     Ok(Analysis { plan, sources: info, warnings, inputs })
 }
 

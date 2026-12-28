@@ -270,6 +270,10 @@ an external addition and a previously saved member removed by undo.
 All 26 app host tests passed. The crash test compares the reported recovery path with
 the folder on disk and checks the original and recovered copies separately.
 
+Param Merge protects the game and project binders used for comparison and export. Four DS3
+tests passed, including the first loose save without reopening. The Elden Ring regression
+also passed for both system binders.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

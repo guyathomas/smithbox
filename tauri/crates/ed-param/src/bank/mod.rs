@@ -16,7 +16,7 @@ mod reading;
 mod saving;
 mod upgrade;
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use indexmap::IndexMap;
@@ -25,7 +25,7 @@ use sb_contract::{AppError, DocId, Part, Registry, Result};
 use sb_edit::IdBlocks;
 use sb_io::encoding::to_lower_invariant;
 use sb_params::{Column, Param, Value};
-use sb_project::vfs::Text;
+use sb_project::vfs::{Text, VfsPath};
 use sb_settings::localization::Argument;
 use sb_settings::Localization;
 
@@ -102,6 +102,13 @@ impl Bank {
 
     pub fn name(&self) -> &str {
         &self.name
+    }
+
+    /// The first save in DS3 loose mode can add a binder that wasn't there when the bank opened.
+    pub(crate) fn source_paths(&self) -> HashSet<VfsPath> {
+        let mut paths = self.members.paths();
+        paths.extend(self.files.iter().filter(|file| file.missing.is_none()).map(|file| file.path.clone()));
+        paths
     }
 
     /// Case doesn't count.
