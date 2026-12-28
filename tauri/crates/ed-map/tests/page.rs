@@ -548,6 +548,32 @@ fn types_that_can_be_added_say_if_the_map_has_them() {
 }
 
 #[test]
+fn a_jump_reveals_only_its_own_current_selection() {
+    let world = World::elden_ring();
+    world.open(&[TILE, DUNGEON]);
+    let first = world.object(TILE, "first");
+    let other = world.object(DUNGEON, "first");
+    let second = world.edit(MapViews::open);
+    let jump = || {
+        world.edit(|p| navigate(p, &["select", TILE, "first"]));
+        let selected = world.call("map/selection", json!({"view": 0}));
+        assert_eq!(selected["jump"]["object"], first);
+        assert_eq!(world.call("map/selection", json!({"view": second}))["jump"], Value::Null);
+        selected["jump"]["request"].as_u64().unwrap()
+    };
+    let reveal = |request| world.call("map/contents/reveal", of_contents(json!({"object": first, "request": request})));
+    let original = jump();
+    assert_eq!(reveal(original), first);
+    let again = jump();
+    assert_ne!(original, again);
+    assert_eq!(reveal(original), Value::Null);
+    assert_eq!(reveal(again), first);
+    world.call("map/select", json!({"view":0, "objects":[other], "mode":"Replace"}));
+    assert_eq!(reveal(again), Value::Null);
+    assert_eq!(world.call("map/contents/info", of_contents(json!({})))["name"], DUNGEON);
+}
+
+#[test]
 fn the_page_knows_what_is_selected_and_which_maps_an_edit_changed() {
     let world = World::elden_ring();
     world.open(&[TILE, DUNGEON]);

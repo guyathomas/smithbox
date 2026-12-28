@@ -13,6 +13,9 @@ pub fn select(project: &mut Project, view: u32, objects: &[u32], mode: SelectMod
     if !objects.is_empty() || clears {
         MapViews::update(project, view, |view| view.select(&objects, mode))?;
         show_map_of_selection(project, view, first)?;
+    } else if mode == SelectMode::Replace {
+        // Clearing even an empty view supersedes a link still waiting for its map.
+        project.parts.get_mut::<MapViews>()?.cancel_jump();
     }
     Ok(())
 }

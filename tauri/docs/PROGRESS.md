@@ -208,6 +208,12 @@ The map viewport lists the collision layers supported by the game. Changing laye
 preferred collision detail level for the Model Editor. All 16 viewport filter checks passed in Chromium.
 See G159 for a check across games.
 
+## Follow a link into a map
+
+Opening a map object from another editor brings the owning view forward. The contents list clears a
+blocking filter, scrolls to the object and frames it in the focused viewport. A newer selection cancels
+a pending link. Chromium covered a filtered, offscreen destination. See G160 for checks across views.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

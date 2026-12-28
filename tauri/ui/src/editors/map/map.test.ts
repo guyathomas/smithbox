@@ -6,6 +6,7 @@ import type { Clipboard } from '../../bindings/ed-map/actions'
 import type { Problem } from '../../bindings/ed-map/check-search'
 import type { ChosenMaps, MapContentsInfo, MapListFilter, MapListInfo } from '../../bindings/ed-map/page'
 import type { MapItem, SaveError, Unloaded } from '../../bindings/ed-map/session'
+import { openPanel, shell } from '$lib/shell'
 import { projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
@@ -90,8 +91,13 @@ const maps = (saveError: SaveError | null = null): MapItem[] => [
 const changes = { docs: [], ids: 'All' as const, reveal: null, version: 1 }
 const nothing = () => null
 
+vi.mock('$lib/shell', async (original) => ({
+  ...(await original<typeof import('$lib/shell')>()),
+  openPanel: vi.fn(),
+}))
+
 let project = 1300
-async function setup(of: Component<Record<string, never>>, more: MockHandlers = {}) {
+async function setup(of: Component<Record<string, never>>, more: MockHandlers = {}, view = 0) {
   await screen.viewport(900, 750)
   const lists = fakeLists({
     'map/list': [
@@ -176,7 +182,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
     ...more,
   })
   const id = ++project
-  render(Panel, { of, project: id })
+  render(Panel, { of, project: id, view })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
   return { id, lists, mock, sent }
 }
@@ -301,6 +307,91 @@ test('a save that failed because of a name can be repaired', async () => {
 })
 
 // ---- The contents ----
+
+test('a cross-editor jump opens the owner tabs and reveals the row once, through a filter', async () => {
+  const view = 3
+  const { mock, sent, id, lists } = await setup(Contents, {}, view)
+  const old = shell.selected
+  const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('map')
+  const tabs = vi.mocked(openPanel).mockClear()
+  try {
+    shell.selected = id
+    const search = screen.getByRole('textbox', { name: /search/ })
+    await search.fill('unrelated')
+    await vi.waitFor(() => expect(sent('map/contents/info').at(-1)).toMatchObject({ text: 'unrelated' }))
+    const jump = { object: 21, request: 42 }
+    mock.use({
+      'map/selection': () => ({ objects: [21], hasLights: false, hasOrder: true, jump }),
+      'map/contents/reveal': () => {
+        // Opening a folded group puts the requested row well outside the previous window.
+        const above = Array.from({ length: 500 }, (_, i) => ({
+          id: 1000 + i,
+          cells: [`other-${i}`, '', 'object', 'Part', '', '', '', '', 'other'],
+          depth: 3,
+        }))
+        lists.rows['map/contents']!.splice(4, 0, ...above)
+        mock.emit({ kind: 'view-changed', project: id, editor: 'map', view, change: 'Filter' })
+        return jump.object
+      },
+    })
+    const changed = () => mock.emit({ kind: 'view-changed', project: id, editor: 'map', view, change: 'Selection' })
+    changed()
+    await vi.waitFor(() => expect(tabs).toHaveBeenCalledTimes(4))
+    expect(tabs.mock.calls).toEqual([
+      ['map/maps', { view, focus: false }],
+      ['map/properties', { view, focus: false }],
+      ['map/viewport', { view, focus: false }],
+      ['map/contents', { view }],
+    ])
+    expect(sent('map/contents/reveal')).toEqual([{ ...jump, view, text: '', flat: false, exact: false }])
+    await expect.element(search).toHaveValue('')
+    await vi.waitFor(() => expect(sent('list/index')).toContainEqual(expect.objectContaining({ id: 21 })))
+    await vi.waitFor(() => {
+      const box = screen.getByText('c1000_9001').element().getBoundingClientRect()
+      expect(box.top).toBeGreaterThan(0)
+      expect(box.bottom).toBeLessThan(window.innerHeight)
+    })
+    const before = sent('map/selection').length
+    changed()
+    await vi.waitFor(() => expect(sent('map/selection').length).toBeGreaterThan(before))
+    expect(tabs).toHaveBeenCalledTimes(4)
+  } finally {
+    editor.mockRestore()
+    shell.selected = old
+  }
+})
+
+test.each(['selection', 'project', 'editor'])('a later %s supersedes a slow object jump', async (what) => {
+  const { mock, sent, id } = await setup(Contents)
+  const old = shell.selected
+  const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('map')
+  const tabs = vi.mocked(openPanel).mockClear()
+  let resolve!: (value: number) => void
+  const promise = new Promise<number>((done) => (resolve = done))
+  try {
+    shell.selected = id
+    await expect.element(screen.getByText('c1000_9000')).toBeVisible()
+    const jump = { object: 21, request: 42 }
+    const changed = () => mock.emit({ kind: 'view-changed', project: id, editor: 'map', view: 0, change: 'Selection' })
+    mock.use({
+      'map/selection': () => ({ objects: [21], hasLights: false, hasOrder: true, jump }),
+      'map/contents/reveal': () => promise,
+    })
+    changed()
+    await vi.waitFor(() => expect(sent('map/contents/reveal')).toHaveLength(1))
+    if (what === 'selection') {
+      mock.use({ 'map/selection': () => ({ objects: [20], hasLights: false, hasOrder: true }) })
+      changed()
+    } else if (what === 'project') shell.selected = id + 1
+    else editor.mockReturnValue('model')
+    resolve(21)
+    await userEvent.tab()
+    expect(tabs).not.toHaveBeenCalled()
+  } finally {
+    editor.mockRestore()
+    shell.selected = old
+  }
+})
 
 test('the menu of an object has what can be done with the selection', async () => {
   const { sent } = await setup(Contents)

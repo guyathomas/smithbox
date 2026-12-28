@@ -18,7 +18,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use super::banks::{banks, guarded, MapSource, Publish};
-use super::navigate::{follow_link, PendingLink};
+use super::navigate::follow_link;
 use super::offset::map_offset;
 use super::selection::select;
 use super::views::emit;
@@ -34,8 +34,6 @@ pub struct MapLoads {
     /// Starts the tasks.
     host: Weak<Host>,
     views: BTreeMap<u32, ViewLoads>,
-    /// What a link wants to select once everything is loaded.
-    pub(super) link: Option<PendingLink>,
 }
 
 impl Part for MapLoads {}
@@ -197,6 +195,9 @@ pub fn load_map(project: &mut Project, view: u32, name: &str, options: LoadOptio
         check_params(project)?;
     }
 
+    if options.select {
+        project.parts.get_mut::<MapViews>()?.cancel_jump();
+    }
     let loads = project.parts.get_mut::<MapLoads>()?.views.entry(view).or_default();
     let target = options.select.then(|| Target { map: name.to_owned(), picked_before, is_loaded: false });
     let old_target = target.map(|target| loads.target.replace(target));
@@ -265,7 +266,7 @@ fn start(project: &mut Project, view: u32, name: &str) -> Result<()> {
     let loads = project.parts.get_mut::<MapLoads>()?.views.entry(view).or_default();
     loads.running.push(Running { map: name.to_owned(), ticket, task });
     loads.started += 1;
-    if is_target {
+    if is_target && project.parts.get::<MapViews>()?.pending.is_none() {
         // Whatever is selected when it is loaded was selected by the user since
         select(project, view, &[], SelectMode::Replace)?;
     }
@@ -370,7 +371,8 @@ fn show(project: &mut Project, args: &LoadTask, loaded: Loaded) -> Result<()> {
     let loads = project.parts.get_mut::<MapLoads>()?.views.entry(args.view).or_default();
     let Some(target) = loads.target.as_mut().filter(|target| target.map == args.map) else { return Ok(()) };
     target.is_loaded = true;
-    if project.parts.get::<MapViews>()?.get(args.view)?.objects().is_empty() {
+    let views = project.parts.get::<MapViews>()?;
+    if views.pending.is_none() && views.get(args.view)?.objects().is_empty() {
         select(project, args.view, &[root], SelectMode::Replace)?;
     }
     Ok(())
@@ -407,7 +409,7 @@ fn go_on(project: &mut Project, view: u32) {
 /// Shows the map that was asked for last, unless the user picked another one since (`ApplyPendingSelections`).
 fn pick_target(project: &mut Project, view: u32, target: &Target) {
     let is_open = project.parts.get::<MapSession>().is_ok_and(|maps| maps.find(&target.map).is_some());
-    if is_open {
+    if is_open && project.parts.get::<MapViews>().is_ok_and(|views| views.pending.is_none()) {
         // The view can't be closed while it loads
         let _ = MapViews::update(project, view, |view| {
             let picked = view.map();

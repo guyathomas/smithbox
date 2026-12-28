@@ -252,7 +252,7 @@ fn synchronize_scene(cx: TaskContext, args: DrawMap, capture: bool) -> Result<Ma
     let mut loader = scene.loading.lock();
     cx.check()?;
     let settings = cx.shared().get::<Settings>();
-    let (mut snapshot, marks) = cx.read(|project| {
+    let (mut snapshot, marks, jump) = cx.read(|project| {
         let mut snapshot = loader.environment.snapshot(project, scene.view)?;
         loader.grass.snapshot(project, &mut snapshot);
         loader.prefabs.snapshot(project, &snapshot);
@@ -263,7 +263,7 @@ fn synchronize_scene(cx: TaskContext, args: DrawMap, capture: bool) -> Result<Ma
             &settings,
             scene.edge_highlight.read().as_ref(),
         );
-        Ok((snapshot, marks))
+        Ok((snapshot, marks, project.parts.get::<MapViews>()?.needs_frame(scene.view)))
     })?;
     if args.reload {
         scene.animation.clear_library();
@@ -280,10 +280,36 @@ fn synchronize_scene(cx: TaskContext, args: DrawMap, capture: bool) -> Result<Ma
     snapshot.prefabs = loader.prefabs.prepare(&cx, &scene, &snapshot, &settings, args.reload)?;
     snapshot.sekiro = loader.sekiro.prepare(&cx, &scene, marks, &settings, args.reload)?;
     let picture = Changes::run(&scene, &cx, snapshot, &settings, args.reload, environment)?;
+    if let Some(jump) = jump {
+        cx.edit(|project| frame_jump(project, args.viewport, &scene, jump))?;
+    }
     if !opening.is_empty() {
         animation::apply(&cx, &scene, Some(&opening), animation::Scope::Assets, true)?;
     }
     Ok(picture)
+}
+
+/// ApplyViewportFrame runs after the linked object's geometry is ready. Other canvases, ordinary selections,
+/// repeated syncs and an old draw that finished after another click must leave the camera alone.
+fn frame_jump(project: &mut Project, viewport: ViewportId, scene: &Scene, jump: crate::page::MapJump) -> Result<()> {
+    if editor::lookup(project, EDITOR, scene.view).ok() != Some(viewport)
+        || project.parts.get::<MapViews>()?.needs_frame(scene.view) != Some(jump)
+    {
+        return Ok(());
+    }
+    let map = project.parts.get::<session::MapSession>()?.map_of(jump.object)?;
+    let bounds = if map.root() == jump.object {
+        let center = crate::entities::Places::of(project, map).world_matrix(jump.object)?.translation();
+        let extent = Vector3::new(10.0, 10.0, 10.0);
+        Some(sb_viewport::BoundingBox::new(center - extent, center + extent))
+    } else {
+        scene.drawn.read().objects.get(&jump.object).and_then(|held| held.bounds())
+    };
+    if let Some(bounds) = bounds {
+        editor::frame(&scene.stage.viewport, bounds);
+    }
+    project.parts.get_mut::<MapViews>()?.mark_framed();
+    Ok(())
 }
 
 /// Bring the open view up to date before requesting a settled capture.

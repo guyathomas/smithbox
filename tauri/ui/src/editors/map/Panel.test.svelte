@@ -8,17 +8,18 @@
   interface Props {
     of: Component<Record<string, never>>
     project: number
+    view?: number
     /** For a dialog. */
     onclose?: () => void
   }
-  let { of: Shown, project, ...more }: Props = $props()
+  let { of: Shown, project, view = 0, ...more }: Props = $props()
 
   provideProject(untrack(() => project))
   setContext<PanelView>(PANEL, {
     editor: 'map',
     panel: 'map/maps',
-    view: 0,
-    history: { editor: 'map', view: 0 },
+    view: untrack(() => view),
+    history: { editor: 'map', view: untrack(() => view) },
     active: true,
     current: true,
     describe: () => {},

@@ -1,7 +1,7 @@
 <!-- What is in the map that the view shows (`MapContentView.cs`). -->
 <script lang="ts">
-  import { untrack } from 'svelte'
-  import { resource, type ListRow } from '$lib/api'
+  import { onDestroy, untrack } from 'svelte'
+  import { onEvent, resource, type ListRow } from '$lib/api'
   import {
     afterSelecting,
     Alias,
@@ -16,8 +16,8 @@
     VanillaMark,
     type MenuItem,
   } from '$lib/kit'
-  import { defineMenus, defineShortcuts, openPanel, openTool } from '$lib/shell'
-  import type { CreatableType } from '../../../bindings/ed-map/page'
+  import { defineMenus, defineShortcuts, openPanel, openTool, shell } from '$lib/shell'
+  import type { CreatableType, MapJump } from '../../../bindings/ed-map/page'
   import { actionsOf, deleteObjects } from './actions'
   import { install as selectionMenu } from '../../maptools/selection/actions.svelte'
   import { install as displayKeys } from '../../maptools/display/actions'
@@ -91,6 +91,40 @@
     const row = await api.call('map/contents/reveal', { ...args, object })
     if (row !== null) await list?.reveal(row)
   }
+
+  // The selection arrives when the map finishes loading. Its owner can be behind another tab.
+  // Fold changes refresh the tree while this is in flight, but a new selection supersedes it.
+  let round = 0
+  let opened = $state<number>()
+  const jump = $derived(selection.value?.jump)
+  const active = $derived(jump && jump.request === opened ? jump.object : undefined)
+  const stop = onEvent('view-changed', (event) => {
+    if (event.project === api.id && event.editor === 'map' && ['Selection', 'Closed'].includes(event.change)) round++
+  })
+  onDestroy(() => {
+    round++
+    stop()
+  })
+  async function follow({ request, object }: MapJump) {
+    if (request <= shared.lastJump) return
+    shared.lastJump = request
+    const owner = view.view
+    const mine = ++round
+    const current = () => shell.selected === api.id && shell.editor === 'map' && view.view === owner
+    if (!current()) return
+    const row = await api.call('map/contents/reveal', { ...args, text: '', request, object })
+    if (row === null || mine !== round || !current() || shared.lastJump !== request || jump?.request !== request) return
+    if (search.text) search = { ...search, text: '' }
+    for (const id of ['map/maps', 'map/properties', 'map/viewport']) openPanel(id, { view: owner, focus: false })
+    openPanel('map/contents', { view: owner })
+    // Tree retries the active row when the unfolded list arrives.
+    opened = request
+  }
+  $effect(() => {
+    const target = jump
+    if (target && !selection.loading) untrack(() => run(follow(target)))
+  })
+
   $effect(() => {
     const wanted = shared.wanted[view.view]
     if (!wanted) return
@@ -348,6 +382,7 @@
     <Tree
       bind:this={list}
       source="map/contents"
+      {active}
       {args}
       label={title}
       row={entry}

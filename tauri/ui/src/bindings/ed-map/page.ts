@@ -104,6 +104,11 @@ export type MapGroup = { objects: Array<number>,
 deletable: Array<number>, };
 
 /**
+ * The target of an explicit link, including a map root. Following the same link again creates a new request.
+ */
+export type MapJump = { request: number, object: number, };
+
+/**
  * A filter for the list of maps.
  */
 export type MapListFilter = { id: string, name: string, 
@@ -148,7 +153,7 @@ hasLights: boolean,
 /**
  * Whether some have an order that the user can change.
  */
-hasOrder: boolean, };
+hasOrder: boolean, jump?: MapJump, };
 
 export type OfMapContents = { view: number, text: string, exact: boolean, flat: boolean, };
 
@@ -202,7 +207,7 @@ export type RevealMapObject = {
 /**
  * Null for the last one that is selected.
  */
-object: number | null, view: number, text: string, exact: boolean, flat: boolean, };
+object: number | null, request?: number, view: number, text: string, exact: boolean, flat: boolean, };
 
 export type SaveMapListFilter = { 
 /**

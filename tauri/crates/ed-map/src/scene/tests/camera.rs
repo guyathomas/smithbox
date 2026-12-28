@@ -79,6 +79,37 @@ impl<'a> Panel<'a> {
 }
 
 #[test]
+fn an_explicit_map_link_frames_once_and_only_in_the_focused_canvas() {
+    let Some(gpu) = gpu() else { return };
+    let (world, map) = with_card(&gpu);
+    world.host.shared.update(|s: &mut Settings| {
+        s.viewport.Viewport_Frame_Offset = sb_settings::Vector3 { x: 0.0, y: 0.0, z: 0.0 };
+    });
+    let panel = Panel::open(&world);
+    let other = Panel::open(&world);
+    world.call("map/viewport/focus", json!(panel.id)).unwrap();
+    let first = object(&world, map, "o000100_0000");
+    read(&world, |p| crate::scene::frame(p, 0, map, &[first]).unwrap());
+    panel.looking_at(x(20.0) + MIDDLE);
+    let jump = || edit(&world, |p| session::navigate(p, &["select", MAP, "Place", "Region"]));
+    jump();
+    other.sync();
+    assert!(read(&world, |p| p.parts.get::<MapViews>().unwrap().needs_frame(0).is_some()));
+    panel.sync();
+    panel.looking_at(x(50.0));
+    assert!(read(&world, |p| p.parts.get::<MapViews>().unwrap().needs_frame(0).is_none()));
+    read(&world, |p| crate::scene::frame(p, 0, map, &[first]).unwrap());
+    panel.looking_at(x(20.0) + MIDDLE);
+    panel.sync();
+    // A click supersedes another link before the viewport sync gets it.
+    jump();
+    edit(&world, |p| session::select(p, 0, &[first], sb_contract::list::SelectMode::Replace));
+    assert!(read(&world, |p| p.parts.get::<MapViews>().unwrap().needs_frame(0).is_none()));
+    panel.sync();
+    panel.looking_at(x(20.0) + MIDDLE);
+}
+
+#[test]
 fn the_camera_frames_selected_and_visible_objects() {
     let Some(gpu) = gpu() else { return };
     let (world, map) = with_card(&gpu);

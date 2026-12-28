@@ -98,6 +98,8 @@ export class Shared {
 
   /** The objects that the contents of a view are to show, once. Null: the last one that is selected. */
   readonly wanted = $state<Record<number, { object: number | null } | undefined>>({})
+  /** A completed cross-editor link opens the owning tabs only once, even if a panel remounts. */
+  lastJump = 0
   readonly makeVariant = $state<Record<number, string | undefined>>({})
 
   /** Selects an object as a click in the contents does. */
