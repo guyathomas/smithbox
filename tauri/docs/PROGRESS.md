@@ -449,6 +449,12 @@ Refreshing a binder keeps the original version of an open graph for the
 next save check. Eleven merge tests passed, including retry after an external
 change, undo after saving and reading the merged graph again. See W52.
 
+## Time Act merge destinations
+
+A merge records the time acts, animation clips and split copies it reviewed.
+After a partial save, a retry checks the new versions of the files that were
+saved. Twelve merge and nine save cases passed. See W50.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
