@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use indexmap::IndexMap;
 use std::sync::Arc;
 
 use sb_contract::list::VanillaStatus;
@@ -12,7 +12,7 @@ use crate::material::Material;
 #[derive(Debug, Default)]
 pub struct VanillaMaterials {
     /// By the path of the binder in lower case and the name of the file. Of files with the same name the last one counts.
-    binders: HashMap<String, HashMap<Arc<str>, Arc<Material>>>,
+    binders: IndexMap<String, IndexMap<Arc<str>, Arc<Material>>>,
 }
 
 impl Part for VanillaMaterials {}
@@ -25,6 +25,13 @@ impl VanillaMaterials {
             (binder.path.key().to_owned(), materials.collect())
         };
         Self { binders: binders.iter().map(materials).collect() }
+    }
+
+    /// Includes game files deleted in the project, in binder load order.
+    pub(crate) fn records(&self) -> impl Iterator<Item = (&str, &Arc<str>, &Arc<Material>)> {
+        self.binders
+            .iter()
+            .flat_map(|(path, files)| files.iter().map(move |(key, material)| (path.as_str(), key, material)))
     }
 
     /// The material of the game for a file of the project, which has to have the same name in the same binder.

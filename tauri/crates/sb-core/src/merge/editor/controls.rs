@@ -39,6 +39,8 @@ pub struct Control {
 pub struct Details {
     pub controls: Vec<Control>,
     pub notices: Vec<MergeNotice>,
+    /// Read-only differences inside an item that must be decided as a whole.
+    pub comparisons: Vec<(String, [Option<String>; 3])>,
 }
 
 pub(super) fn details<D: Driver>(project: &Project, args: Request) -> Result<Details> {

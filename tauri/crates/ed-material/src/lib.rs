@@ -16,6 +16,7 @@ pub mod containers;
 pub mod edit;
 mod lists;
 pub mod material;
+pub mod merge;
 pub mod props;
 pub mod scans;
 
@@ -28,4 +29,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-material/props", props::register);
     r.module("ed-material/scans", scans::register);
     r.module("ed-material/analysis", analysis::register);
+    r.module("ed-material/merge", merge::register);
 }

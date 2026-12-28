@@ -24,6 +24,7 @@
     { "Key": "MERGE_Include_Removals_TT", "Text": "Select items deleted by the source. Items you changed start unticked." },
     { "Key": "MERGE_Include_Additions", "Text": "Include additions" },
     { "Key": "MERGE_Include_Clips", "Text": "Include animation clips" },
+    { "Key": "MERGE_Filter_Name", "Text": "Filter by name" },
     { "Key": "MERGE_Item", "Text": "Item" },
     { "Key": "MERGE_Details", "Text": "Details" },
     { "Key": "MERGE_Renumber", "Text": "New ID" },

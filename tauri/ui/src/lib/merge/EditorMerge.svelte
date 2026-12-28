@@ -51,28 +51,31 @@
   const apply = (run: number) => api.startTask(`${editor}/merge/apply`, { view: view.view, run }).done
 </script>
 
-{#snippet options()}
+{#snippet options(kind: MergeFrom['kind'])}
   {#if prefix === 'MaterialEditor'}
     <Checkbox
       checked={additions}
+      tip={t('MAT_Merge_Include_Additions_TT')}
       onchange={(on) => {
         saved.set({ MaterialEditor_Merge_Include_Additions: on })
         panel.clear()
       }}
     >
-      {t('MERGE_Include_Additions')}
+      {t('MAT_Merge_Include_Additions')}
     </Checkbox>
   {/if}
-  <Checkbox
-    checked={removals}
-    tip={t('MERGE_Include_Removals_TT')}
-    onchange={(on) => {
-      saved.set({ [removeKey]: on })
-      panel.clear()
-    }}
-  >
-    {t('MERGE_Include_Removals')}
-  </Checkbox>
+  {#if prefix !== 'MaterialEditor' || kind === 'Project'}
+    <Checkbox
+      checked={removals}
+      tip={t(prefix === 'MaterialEditor' ? 'MAT_Merge_Include_Removals_TT' : 'MERGE_Include_Removals_TT')}
+      onchange={(on) => {
+        saved.set({ [removeKey]: on })
+        panel.clear()
+      }}
+    >
+      {t(prefix === 'MaterialEditor' ? 'MAT_Merge_Include_Removals' : 'MERGE_Include_Removals')}
+    </Checkbox>
+  {/if}
   {#if prefix === 'TimeActEditor'}
     <Checkbox
       checked={clips}

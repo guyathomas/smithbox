@@ -1,9 +1,10 @@
 <!-- The plan: its files, and the changes in one of them with a tick or a choice for each. -->
 <script lang="ts">
   import { useProject, type ListRow } from '$lib/api'
-  import { Button, Checkbox, Section, Select, TextField, t, tooltip, VirtualList } from '$lib/kit'
+  import { Button, Checkbox, Rows, Section, Select, TextField, t, tooltip, VirtualList } from '$lib/kit'
   import { useView } from '$lib/shell'
   import type { MergeChoice, MergeGroup, MergeState } from '../../bindings/ed-text/tools'
+  import FileDetails from './FileDetails.svelte'
   import Choice from './Choice.svelte'
   import type { MergeForm } from './state.svelte'
   import type { MergeEditor, MergeFilter } from './types'
@@ -44,9 +45,13 @@
       Unresolved: counts.unresolved,
       Removed: counts.removed,
     })[form.filter]
-  const groups = $derived(plan.groups.filter((group) => count(group) > 0))
+  let search = $state('')
+  const matching = $derived(
+    plan.groups.filter(({ label }) => label.toLocaleLowerCase().includes(search.toLocaleLowerCase())),
+  )
+  const groups = $derived(matching.filter((group) => count(group) > 0))
   // It stays when the last open conflict of it was decided
-  const shown = $derived(plan.groups.find(({ id }) => id === form.group) ?? groups[0])
+  const shown = $derived(matching.find(({ id }) => id === form.group) ?? groups[0])
   const conflicts = $derived(plan.groups.some(({ counts }) => counts.conflicts > 0))
 
   const choose = (items: number[] | null, choice: MergeChoice) =>
@@ -132,21 +137,40 @@
         tip={t('TEXT_TextMerge_Filter_TT')}
       />
     </div>
-    <ul class="groups">
-      {#each groups as { id, label, included } (id)}
-        <li class={{ shown: id === shown?.id }}>
-          <Checkbox
-            checked={included}
-            target={id}
-            onchange={(on, group) => include(group, on)}
-            {label}
-            tip={t('TEXT_TextMerge_Group_Include_TT')}
-          />
-          <button type="button" aria-pressed={id === shown?.id} onclick={() => void (form.group = id)}>{label}</button>
-        </li>
-      {/each}
-    </ul>
+    {#if editor === 'material' || plan.groups.length > 8}
+      <input
+        class="kit-input"
+        type="search"
+        bind:value={search}
+        aria-label={t('MERGE_Filter_Name')}
+        placeholder={t('MERGE_Filter_Name')}
+      />
+    {/if}
+    <div class="groups" style:height="{Math.min(5, groups.length) * 1.9}rem">
+      <Rows count={groups.length} role="list" rowHeight={1.9} style="height: 100%" key={(index) => groups[index]!.id}>
+        {#snippet row(index: number)}
+          {const { id, label, included } = $derived(groups[index]!)}
+          <div role="listitem" class={['group', { shown: id === shown?.id }]}>
+            <Checkbox
+              checked={included}
+              target={id}
+              onchange={(on, group) => include(group, on)}
+              {label}
+              tip={t('TEXT_TextMerge_Group_Include_TT')}
+            />
+            <button type="button" aria-pressed={id === shown?.id} onclick={() => void (form.group = id)}>
+              {label}
+            </button>
+          </div>
+        {/snippet}
+      </Rows>
+    </div>
     {#if shown}
+      {#if editor === 'material'}
+        {#key [plan.run, shown.id].join('/')}
+          <FileDetails {editor} {form} run={plan.run} group={shown.id} {act} />
+        {/key}
+      {/if}
       <div class="head" aria-hidden="true">
         <span class="use">{t('TEXT_TextMerge_Column_Use')}</span>
         <span class={['name', { path: editor !== 'text' }]}>
@@ -202,12 +226,12 @@
     max-height: 10rem;
     margin: 0;
     padding: 0;
-    overflow-y: auto;
+    min-height: 0;
     border: 1px solid var(--kit-line);
-    list-style: none;
   }
 
-  li {
+  .group {
+    height: 100%;
     display: flex;
     align-items: center;
     gap: 0.4rem;
@@ -218,7 +242,7 @@
     background: var(--kit-selected);
   }
 
-  li button {
+  .group button {
     flex: 1;
     min-width: 0;
     padding: 0.15rem 0;

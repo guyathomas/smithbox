@@ -58,7 +58,11 @@ export type MergeFileControl = { key: string, label: string, value: string,
  */
 options: Array<[string, string]>, };
 
-export type MergeFileDetails = { controls: Array<MergeFileControl>, notices: Array<MergeNotice>, };
+export type MergeFileDetails = { controls: Array<MergeFileControl>, notices: Array<MergeNotice>, 
+/**
+ * Read-only differences inside an item that must be decided as a whole.
+ */
+comparisons: Array<[string, [string | null, string | null, string | null]]>, };
 
 export type MergeFileRequest = { view: number, run: number, group: number, };
 

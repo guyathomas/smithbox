@@ -57,7 +57,7 @@ pub fn name_problem(project: &Project, file: u32, name: &str, usage: NameUse) ->
 }
 
 /// Whether Windows allows it in the name of a file (`Path.GetInvalidFileNameChars`), on any system.
-fn is_file_name(name: &str) -> bool {
+pub(crate) fn is_file_name(name: &str) -> bool {
     !name.contains(|c| c < ' ' || matches!(c, '"' | '<' | '>' | '|' | ':' | '*' | '?' | '\\' | '/'))
 }
 
@@ -88,7 +88,7 @@ fn new_key(project: &Project, file: u32, name: &str, usage: NameUse) -> Result<O
 
 /// The path that a MATBIN was made from has its file name in the games, so it follows a new name when it had the old one,
 /// and the key follows it.
-fn follow_name(material: &Material, old: &str, new: &str) -> Vec<Change> {
+pub(crate) fn follow_name(material: &Material, old: &str, new: &str) -> Vec<Change> {
     match material.get(Field::SourcePath) {
         Some(FieldValue::Text(path)) if same_name(short_name(&path), old) => {
             material.text_changes(Field::SourcePath, &with_short_name(&path, new))

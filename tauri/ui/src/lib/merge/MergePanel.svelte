@@ -136,7 +136,10 @@
       label={t('TEXT_TextMerge_Conflict_Label')}
       value={mode}
       options={modes.map((value) => {
-        const key = `TEXT_TextMerge_Conflict_${value.replace(/(?<=.)[A-Z]/, '_$&')}`
+        const key =
+          sourcePrefix === 'MAT_Merge'
+            ? `MAT_Merge_Conflict_Mode_${value === 'AskEach' ? 'Skip' : value}`
+            : `TEXT_TextMerge_Conflict_${value.replace(/(?<=.)[A-Z]/, '_$&')}`
         return { value, label: t(key), tip: t(`${key}_TT`) }
       })}
       onselect={(next) => {

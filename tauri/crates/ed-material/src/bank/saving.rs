@@ -18,7 +18,7 @@ use super::binder::{Binder, Content, MaterialFile, Place, Places};
 use super::{text_of, MaterialBank, EDITOR};
 use crate::containers::Containers;
 use crate::edit::MaterialViews;
-use crate::material::{check, short_name, MaterialSource, Severity};
+use crate::material::{check, name_key, short_name, Material, MaterialSource, Severity};
 
 /// What the binders of a save are written with.
 struct Save {
@@ -84,7 +84,8 @@ impl Save {
         // loses those that were saved before
         let is_lost = binder.is_own && !files.files().project().exists(&binder.path);
         let is_written_anew = |file: &MaterialFile| is_lost || file.is_modified() || self.forced == Some(file.id);
-        let result = self.check(binder, is_written_anew).and_then(|()| self.write(files, binder, is_written_anew));
+        let result =
+            self.check(binder, is_written_anew).and_then(|()| self.write(files, binder, is_lost, is_written_anew));
         // The files of a save are written one after the other
         if self.unfinished.fetch_sub(1, Ordering::Relaxed) == 1 {
             let warnings = self.warnings.load(Ordering::Relaxed);
@@ -119,6 +120,7 @@ impl Save {
         &self,
         files: &SaveFiles,
         binder: &Binder,
+        is_lost: bool,
         is_written_anew: impl Fn(&MaterialFile) -> bool + Sync,
     ) -> Result<()> {
         let path = binder.path.as_str();
@@ -132,7 +134,7 @@ impl Save {
         drop(data);
 
         let on_disk = std::mem::take(container.files_mut());
-        *container.files_mut() = rebuild(binder, on_disk, is_written_anew)?;
+        *container.files_mut() = rebuild(binder, on_disk, is_lost, is_written_anew)?;
         let plain = container.write()?;
         drop(container);
         files.write(&binder.path, &compress_for_save(plain, compression, &self.text)?)
@@ -145,17 +147,69 @@ impl Save {
 fn rebuild(
     binder: &Binder,
     on_disk: Vec<BinderFile>,
+    is_lost: bool,
     is_written_anew: impl Fn(&MaterialFile) -> bool + Sync,
 ) -> Result<Vec<BinderFile>> {
     let (flags, compression) =
         on_disk.first().map_or((FileFlags::FLAG1, DcxType::Zlib), |first| (first.flags, first.compression_type));
+    // A rename claims both names. A removal claims its old occurrence even though
+    // the corresponding editor file is no longer in the binder.
+    let original = binder.on_disk();
+    let mut unchanged = HashSet::new();
+    let mut claimed = HashSet::new();
+    let mut additions = HashSet::new();
+    for file in binder.files() {
+        if is_written_anew(file) {
+            claimed.insert(&*file.key);
+            // Models resolve material names without the folder or case (MaterialBank::lookup).
+            if !is_lost && file.place(binder).is_none_or(|place| place.key != file.key) {
+                additions.insert(name_key(short_name(&file.key)));
+            }
+        } else if let Some(place) = file.place(binder) {
+            unchanged.insert(place);
+        }
+    }
+    claimed.extend(original.keys().filter(|place| !unchanged.contains(place)).map(|place| &*place.key));
+
+    let conflict = |key: &str| {
+        AppError::conflict(format!(
+            "{} changed on disk at {key}. Review the binder before saving.",
+            binder.path.as_str()
+        ))
+    };
     let mut places = Places::default();
-    let mut on_disk: Vec<_> = on_disk
-        .into_iter()
-        .map(|file| (places.next(&file.name.as_deref().unwrap_or_default().into()), Some(file)))
-        .collect();
+    let mut current = Vec::with_capacity(on_disk.len());
+    for file in on_disk {
+        let place = places.next(&file.name.as_deref().unwrap_or_default().into());
+        // The game is only a template when the project's whole binder disappeared.
+        if !is_lost {
+            let collision = match original.get(&place) {
+                None => {
+                    claimed.contains(&*place.key)
+                        || (!additions.is_empty() && additions.contains(&name_key(short_name(&place.key))))
+                }
+                Some(Content::Material(saved)) if !unchanged.contains(&place) => {
+                    !Material::read(binder.source, &file.bytes).is_ok_and(|now| saved.is_same(&now))
+                }
+                _ => false,
+            };
+            if collision {
+                return Err(conflict(&place.key));
+            }
+        }
+        current.push((place, Some(file)));
+    }
+    let mut on_disk = current;
     let by_place: HashMap<Place, usize> =
         on_disk.iter().enumerate().map(|(index, (place, _))| (place.clone(), index)).collect();
+    // If just one duplicate disappeared the surviving entries may have shifted.
+    if !is_lost {
+        for place in original.keys() {
+            if !by_place.contains_key(place) && places.contains(&place.key) {
+                return Err(conflict(&place.key));
+            }
+        }
+    }
 
     let mut files = Vec::with_capacity(binder.files().len());
     for file in binder.files() {
@@ -187,9 +241,8 @@ fn rebuild(
         })
         .collect::<Result<_>>()?;
 
-    // What another program added since the binder was read. C# drops these
-    let own: HashSet<_> = binder.files().iter().map(|file| &*file.key).collect();
-    let is_foreign = |place: &Place| !binder.names_on_disk().contains(&place.key) && !own.contains(&*place.key);
+    // Preserve foreign occurrences, including later copies of an untouched name.
+    let is_foreign = |place: &Place| !original.contains_key(place) && !claimed.contains(&*place.key);
     files.extend(on_disk.into_iter().filter_map(|(place, file)| file.filter(|_| is_foreign(&place))));
     for (id, file) in (0..).zip(&mut files) {
         file.id = id;

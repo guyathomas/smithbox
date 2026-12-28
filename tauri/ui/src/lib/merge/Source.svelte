@@ -37,6 +37,12 @@
     onchanged()
   }
   function key(kind: SourceKind, part: 'Source' | 'Browse') {
+    if (prefix === 'MAT_Merge' && kind === 'File') {
+      return part === 'Source' ? 'MAT_Merge_Source_MaterialFile' : 'MAT_Merge_Browse_Material'
+    }
+    if (prefix === 'MAT_Merge' && kind === 'Transfer') {
+      return part === 'Source' ? 'MAT_Merge_Source_JsonExport' : 'MAT_Merge_Browse_Json'
+    }
     return `${prefix ?? 'TEXT_TextMerge'}_${part}_${!prefix && kind === 'File' ? 'Json' : kind}`
   }
   const button = $derived(key(kind, 'Browse'))

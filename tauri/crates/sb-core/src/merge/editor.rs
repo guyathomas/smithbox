@@ -195,7 +195,7 @@ pub trait Driver: Sized + Send + Sync + 'static {
     fn set_option(_group: &mut EditorGroup<Self>, _key: &str, _value: &str) -> Result<()> {
         Err(AppError::unsupported("This file has no merge options"))
     }
-    fn entry_chosen(_target: &mut Self::Target) {}
+    fn entry_chosen(_group: &mut EditorGroup<Self>, _all: bool, _choice: MergeChoice) {}
 
     fn can_add(_project: &Project, _path: &sb_project::vfs::VfsPath) -> Result<bool> {
         Ok(true)
@@ -327,7 +327,7 @@ fn choose<D: Driver>(project: &mut Project, args: ChooseMerge) -> Result<()> {
             }
         }
         if touched {
-            D::entry_chosen(&mut group.of.target);
+            D::entry_chosen(group, items.is_none(), args.choice);
         }
     }
     Ok(())

@@ -16,6 +16,7 @@ pub use action::{EditMaterials, FileChange};
 pub use commands::*;
 pub use entries::{add_missing, fix_key, paste_entry, removed_entries, restore_entries, revert_entry, set_texture};
 pub use files::{delete, duplicate, import, name_problem, paste_over, rename, revert, unique_name, NameCheck, NameUse};
+pub(crate) use files::{follow_name, is_file_name};
 pub use views::{navigate, reveal, MaterialView, MaterialViews, PropertySearch, SearchedList, Selection};
 
 use crate::bank::EDITOR;

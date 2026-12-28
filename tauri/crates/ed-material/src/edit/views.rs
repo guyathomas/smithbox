@@ -205,6 +205,7 @@ impl MaterialViews {
         }
         project.forget(history(view))?;
         project.parts.get::<LastSearches>()?.forget(view);
+        sb_core::merge::editor::forget::<crate::merge::Materials>(project, view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }
