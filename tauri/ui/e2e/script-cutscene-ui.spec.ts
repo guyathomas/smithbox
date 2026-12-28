@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { editorProject } from './editor-project'
+import { approveRetry, editorProject } from './editor-project'
 
 // The path of a user through the Cutscene Editor, from the project to the saved file. The files are made by
 // crates/ed-cutscene/tests/ui.rs
@@ -91,10 +91,11 @@ test('from a project to the saved cutscene', async ({ page }) => {
 
   await page.keyboard.press('Control+s')
   // The small files of the test aren't ones that the game would play
-  await page.getByRole('button', { name: 'Save Anyway' }).click()
-  await expect.poll(() => existsSync(project.path('cutscene/s10_00_0010.cutscenebnd.dcx'))).toBe(true)
-  // The mark goes with the next save, as the cutscene may have changed since the first
+  const saved = 'cutscene/s10_00_0010.cutscenebnd.dcx'
+  await approveRetry(page, saved)
+  expect(existsSync(project.path(saved))).toBe(false)
   await page.keyboard.press('Control+s')
+  await expect.poll(() => existsSync(project.path(saved))).toBe(true)
   await expect(project.row(page, 'list', 's10_00_0010')).not.toContainText('*')
   expect(problems).toEqual([])
 })

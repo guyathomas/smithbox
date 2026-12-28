@@ -244,6 +244,11 @@ its unsaved marker should remain. Five focused cases passed.
 Recover a project with two clips and edit only one of them. The 13 editing tests include reopening
 both clips without the original work folder and reporting an unreadable entry.
 
+## Camera and clip saves
+
+Change a camera file during a cutscene save and check that the binder stays unchanged. Preserve
+outside edits to unrelated Havok clips. All ten focused checks passed with the fixture math library.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -15,7 +15,7 @@ use sb_project::vfs::{Text, VfsPath};
 use sb_scripts::mqb::Mqb;
 use sb_settings::{Assets, Settings};
 
-use super::binder::{AnyBinder, HavokEntries};
+use super::binder::{AnyBinder, HavokEntries, Stored};
 use super::cutscenes::{no_cutscene, sort_key, unsaved};
 use super::{explained, text, text_of, Contents, Cutscene, CutsceneBank, Origin, EDITOR};
 use crate::core::camera::{keys_path, parse, CameraKeys};
@@ -38,6 +38,7 @@ struct ReadCutscene {
     mqb: Mqb,
     havok: IndexMap<String, HavokFile>,
     keys: Vec<(String, Arc<CameraKeys>)>,
+    stored: Arc<Stored>,
     /// It has to be saved so that the game can read it.
     is_repaired: bool,
 }
@@ -65,14 +66,19 @@ impl Reading {
         let (binder, _, is_repaired) = AnyBinder::read(&self.data(path)?, self.game, &self.options)?;
         let is_own = self.model.files.project().exists(path);
         let of_game = if is_own { self.of_game(path) } else { None };
-        let files = binder.havok(&self.options)?.into_iter().map(|(key, (working, compression))| {
+        let path = keys_path(name)?;
+        let data = self.model.files.project().try_read(&path)?;
+        let keys = data.as_deref().map(|bytes| self.keys(&path, bytes)).unwrap_or_default();
+        let stored = Arc::new(binder.stored(binder.havok(&self.options)?, data)?);
+        let files = stored.havok.iter().map(|(key, (working, compression))| {
+            let (key, working, compression) = (key.clone(), working.clone(), *compression);
             let base = of_game.as_ref().and_then(|files| files.get(&key)).map(|(bytes, _)| bytes.clone());
             // Without the project's file it is the game's
             let has_own_base = base.is_some() || !is_own;
             (key, HavokFile { base: base.unwrap_or_else(|| working.clone()), working, has_own_base, compression })
         });
         let havok = files.collect();
-        Ok(ReadCutscene { mqb: binder.mqb(&self.options)?, havok, keys: self.keys(name)?, is_repaired })
+        Ok(ReadCutscene { mqb: binder.mqb(&self.options)?, havok, keys, stored, is_repaired })
     }
 
     /// The Havok files of the game's own copy. `None` if it has none.
@@ -88,13 +94,11 @@ impl Reading {
     }
 
     /// The camera keys of a cutscene. A file that can't be read is none.
-    fn keys(&self, name: &str) -> Result<Vec<(String, Arc<CameraKeys>)>> {
-        let path = keys_path(name)?;
-        let Some(data) = self.model.files.project().try_read(&path)? else { return Ok(Vec::new()) };
-        Ok(parse(&data).unwrap_or_else(|error| {
+    fn keys(&self, path: &VfsPath, data: &[u8]) -> Vec<(String, Arc<CameraKeys>)> {
+        parse(data).unwrap_or_else(|error| {
             tracing::error!("{} {error}", (self.text)("CUTSCENE_Keys_Load_Failed", &[path.as_str()]));
             Vec::new()
-        }))
+        })
     }
 }
 
@@ -147,6 +151,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
                 is_reverting: false,
                 contents: Contents::NotRead,
                 as_read: None,
+                stored: None,
             };
             bank.listed.push(doc);
             bank.cutscenes.insert(doc, cutscene);
@@ -213,7 +218,8 @@ pub fn open(cx: &TaskContext, doc: DocId) -> Result<()> {
         let read = cx.read(|project| {
             Ok(read.map(|read| {
                 let is_repaired = read.is_repaired;
-                (Arc::new(read.into_content(project)), is_repaired)
+                let stored = read.stored.clone();
+                (Arc::new(read.into_content(project)), stored, is_repaired)
             }))
         })?;
         let result = cx.edit(|project| {
@@ -224,7 +230,8 @@ pub fn open(cx: &TaskContext, doc: DocId) -> Result<()> {
                 return Ok(None);
             }
             let result = match read {
-                Ok((content, is_repaired)) => {
+                Ok((content, stored, is_repaired)) => {
+                    cutscene.stored = Some(stored);
                     cutscene.as_read = Some(content.clone());
                     cutscene.contents = Contents::Read(content);
                     if is_repaired {

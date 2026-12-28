@@ -20,6 +20,17 @@ pub(super) enum AnyBinder {
 /// The Havok files of a binder by their keys, without their compression.
 pub(super) type HavokEntries = IndexMap<String, (Arc<[u8]>, DcxType)>;
 
+/// What this editor read or last wrote. Share the large clip buffers with
+/// the document and keep the baked bytes for clips with camera keys.
+#[derive(Debug)]
+pub(super) struct Stored {
+    mqb_name: String,
+    mqb: Arc<[u8]>,
+    paths: HashMap<String, String>,
+    pub havok: HavokEntries,
+    pub keys: Option<Arc<[u8]>>,
+}
+
 impl AnyBinder {
     /// Old versions of the C# Smithbox encrypted cutscenes when they saved them, and the game can't read those. The last
     /// answer says whether this is one.
@@ -66,6 +77,12 @@ impl AnyBinder {
         let entry = self.files().iter().find(|entry| is_mqb(entry)).ok_or_else(no_mqb)?;
         let (raw, _) = dcx::unwrap_dcx(&entry.bytes, options)?;
         Ok(read_file_with::<Mqb>(&raw, options)?.0)
+    }
+
+    pub fn stored(&self, havok: HavokEntries, keys: Option<Arc<[u8]>>) -> Result<Stored> {
+        let entry = self.files().iter().find(|entry| is_mqb(entry)).ok_or_else(no_mqb)?;
+        let paths = self.files().iter().filter_map(|file| Some((key_of(file)?, name_of(file).to_owned()))).collect();
+        Ok(Stored { mqb_name: name_of(entry).to_owned(), mqb: Arc::from(&*entry.bytes), paths, havok, keys })
     }
 
     pub fn havok(&self, options: &ReadOptions) -> Result<HavokEntries> {
@@ -116,9 +133,20 @@ pub(super) fn rebuild(
     mqb: Vec<u8>,
     havok: &HavokEntries,
     options: &ReadOptions,
+    stored: Option<&Stored>,
+    recovering: bool,
 ) -> Result<()> {
     let place = entries.iter().position(is_mqb).ok_or_else(no_mqb)?;
     let mqb_name = name_of(&entries[place]).to_owned();
+    let changed = |key: &str| AppError::conflict(format!("{key} changed in {cutscene} outside this editor"));
+    if let Some(old) = stored {
+        if mqb_name != old.mqb_name
+            || entries.iter().filter(|entry| is_mqb(entry)).nth(1).is_some()
+            || !recovering && old.mqb.as_ref() != entries[place].bytes.as_slice()
+        {
+            return Err(changed(&mqb_name));
+        }
+    }
     let start = file_start(&mqb_name);
     let separator = if mqb_name[..start].ends_with('/') { "/" } else { "\\" };
     let old = mqb_name[start..].split('.').next().unwrap_or_default();
@@ -142,8 +170,29 @@ pub(super) fn rebuild(
     let mut flags = mqb_entry.flags;
     let mut rebuilt = vec![mqb_entry];
     let mut kept = HashMap::new();
+    let mut found = HashSet::new();
     for mut entry in entries.drain(..) {
         if let Some(key) = key_of(&entry) {
+            if let Some(old) = stored {
+                let requested = havok.get(&key);
+                let Some(previous) = old.havok.get(&key) else {
+                    // An externally added clip is not a local deletion.
+                    if requested.is_some() {
+                        return Err(changed(&key));
+                    }
+                    rebuilt.push(entry);
+                    continue;
+                };
+                if !found.insert(key.clone()) || old.paths.get(&key).map(String::as_str) != entry.name.as_deref() {
+                    return Err(changed(&key));
+                }
+                if requested != Some(previous)
+                    && (!recovering || requested.is_none())
+                    && dcx::unwrap_dcx(&entry.bytes, options)?.0.as_ref() != &*previous.0
+                {
+                    return Err(changed(&key));
+                }
+            }
             flags = entry.flags;
             if !havok.contains_key(&key) || kept.contains_key(&key) {
                 continue;
@@ -154,8 +203,16 @@ pub(super) fn rebuild(
         rebuilt.push(entry);
     }
 
+    if let Some(key) = stored.and_then(|old| old.havok.keys().find(|key| !found.contains(*key))) {
+        return Err(changed(key));
+    }
+
     let mut ids: HashSet<_> = rebuilt.iter().map(|entry| entry.id).collect();
     for (key, (bytes, compression)) in havok {
+        if stored.is_some_and(|old| old.havok.get(key) == havok.get(key)) {
+            // Leave the latest bytes in place, including their compression.
+            continue;
+        }
         let packed = || match compression {
             DcxType::None => Ok(bytes.to_vec()),
             compression => dcx::compress(bytes, *compression),

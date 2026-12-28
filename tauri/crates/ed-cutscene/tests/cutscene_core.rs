@@ -2,6 +2,7 @@
 
 mod world;
 
+use std::fs;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -17,6 +18,7 @@ use sb_containers::{Bnd4, DcxType};
 use sb_contract::*;
 use sb_edit::Edit;
 use sb_io::{Matrix4x4, Quaternion, SoulsFile, Vector3};
+use sb_project::vfs::ProjectFiles;
 use sb_resources::animation_data::{AnimationReader, SceneTrack};
 use sb_settings::Settings;
 use serde_json::Value as Json;
@@ -756,9 +758,7 @@ fn recovery_reports_deletion_and_revert_but_saves_other_cutscenes() {
     bank::delete(&cx, VIEW, doc).unwrap(); // Revert the game's cutscene.
     bank::delete(&cx, VIEW, copy).unwrap(); // Remove a project-only cutscene.
     let folder = world.folder.join("recovered");
-    world.read(|project, _| {
-        project.parts.get::<sb_project::vfs::ProjectFiles>().unwrap().redirect_writes(&folder).unwrap()
-    });
+    world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().redirect_writes(&folder).unwrap());
     let report = world.save();
     assert_eq!(report.failed.len(), 2, "{report:?}");
     assert!(report.failed.iter().all(|file| file.error.code == ErrorCode::Refused));
@@ -771,6 +771,103 @@ fn recovery_reports_deletion_and_revert_but_saves_other_cutscenes() {
     let new = "cutscene/s10_00_8002.cutscenebnd.dcx";
     assert!(folder.join(new).is_file());
     assert!(world.saved(new).is_none());
+}
+
+fn clip<'a>(binder: &'a Bnd4, key: &str) -> &'a [u8] {
+    let file = binder.files.iter().find(|file| file.name.as_deref().and_then(paths::havok_key).as_deref() == Some(key));
+    &file.unwrap().bytes
+}
+
+#[test]
+fn a_duration_edit_preserves_new_and_replaced_clips_and_does_not_claim_them() {
+    let case = &fixture("files.json")[0];
+    let (world, doc) = world_of(case);
+    let path = text(&case["Path"]);
+    let live = world.folder.join("project").join(path);
+    fs::create_dir_all(live.parent().unwrap()).unwrap();
+    let (mut binder, _) = sb_containers::read_file::<Bnd4>(&from_base64(text(&case["Data"]))).unwrap();
+    let first = "cut0010/a1000";
+    let newer = clip(&binder, "cut0020/a2000").to_vec();
+    let original = binder.files.iter_mut().find(|file| file.name.as_ref().unwrap().ends_with("a1000.hkx")).unwrap();
+    assert!(original.bytes != newer);
+    let mut extra = original.clone();
+    extra.name = Some(r"cut0030\a3000.hkx".to_owned());
+    extra.id += 30_000;
+    original.bytes.clone_from(&newer);
+    binder.files.push(extra.clone());
+    fs::write(&live, binder.to_bytes().unwrap()).unwrap();
+    lengthen(&world, doc);
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let saved = fs::read(&live).unwrap();
+    let (on_disk, _) = sb_containers::read_file::<Bnd4>(&saved).unwrap();
+    assert_eq!(clip(&on_disk, first), newer);
+    assert_eq!(clip(&on_disk, "cut0030/a3000"), extra.bytes);
+
+    // The in-memory clip still has the old bytes. A later edit to it conflicts.
+    let local = world.content(doc).havok["cut0020/a2001"].working.clone();
+    let change = |content: &mut Content, _: NewId<'_>| {
+        Arc::make_mut(&mut content.havok).get_mut(first).unwrap().working = local.clone();
+        Ok(())
+    };
+    world.project(|project| bank::edit(project, VIEW, doc, "CUTSCENE_Saved", change)).unwrap().unwrap();
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&live).unwrap(), saved);
+    assert_eq!(world.unsaved(), [format!("/{path}")]);
+
+    let folder = world.folder.join("recovered");
+    world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().redirect_writes(&folder).unwrap());
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let (copy, _) = sb_containers::read_file::<Bnd4>(&fs::read(folder.join(path)).unwrap()).unwrap();
+    assert_eq!(clip(&copy, first), &*local);
+    assert_eq!(clip(&copy, "cut0030/a3000"), extra.bytes);
+    assert_eq!(fs::read(&live).unwrap(), saved);
+}
+
+#[test]
+fn a_changed_mqb_or_ambiguous_clip_stops_the_save() {
+    let case = &fixture("files.json")[0];
+    let (world, doc) = world_of(case);
+    let path = text(&case["Path"]);
+    let live = world.folder.join("project").join(path);
+    fs::create_dir_all(live.parent().unwrap()).unwrap();
+    lengthen(&world, doc);
+    for scenario in ["mqb", "duplicate", "missing"] {
+        let (mut binder, _) = sb_containers::read_file::<Bnd4>(&from_base64(text(&case["Data"]))).unwrap();
+        match scenario {
+            "mqb" => binder.files[0].bytes.push(0),
+            "duplicate" => {
+                let mut duplicate = binder.files[1].clone();
+                duplicate.id += 30_000;
+                binder.files.push(duplicate);
+            }
+            _ => {
+                binder.files.remove(1);
+            }
+        }
+        let external = binder.to_bytes().unwrap();
+        fs::write(&live, &external).unwrap();
+        let report = world.save();
+        assert_eq!(report.failed.len(), 1, "{scenario}: {report:?}");
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(fs::read(&live).unwrap(), external);
+        assert_eq!(world.unsaved(), [format!("/{path}")]);
+    }
+}
+
+#[test]
+fn a_new_cutscene_does_not_replace_a_file_created_after_paste() {
+    let case = &fixture("files.json")[0];
+    let (world, doc) = world_of(case);
+    bank::paste(&world.cx(), VIEW, doc, "s10_00_8001").unwrap();
+    let path = "cutscene/s10_00_8001.cutscenebnd.dcx";
+    let live = world.folder.join("project").join(path);
+    fs::create_dir_all(live.parent().unwrap()).unwrap();
+    fs::write(&live, b"from another tool").unwrap();
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&live).unwrap(), b"from another tool");
+    assert_eq!(world.unsaved(), [format!("/{path}")]);
 }
 
 #[test]
@@ -855,6 +952,48 @@ fn camera_keys_always_apply_to_the_clip_of_the_game() {
     // Without the keys it is as in the game
     set(&again, doc, None);
     assert_eq!(saved(), *of_game);
+}
+
+#[test]
+fn a_racing_camera_file_cannot_leave_a_partially_saved_binder() {
+    let case = &fixture("files.json")[0];
+    let path = text(&case["Path"]);
+    let (world, doc) = world_of(case);
+    let content = world.content(doc);
+    let camera = content.resources.iter().find(|resource| resource.kind() == resource_types::CAMERA).unwrap();
+    let id = camera_id(&content, camera);
+    let up = KeyValues { position: Vector3::new(0.0, 5.0, 0.0), ..KeyValues::default() };
+    let up = CameraKey { frame: 0, values: up, interpolation: Interpolation::Hold };
+    let keys = CameraKeys::new(CameraMode::Offset, ClipFormat::Interleaved, vec![up]);
+    let change = |content: &mut Content, _: NewId<'_>| {
+        Arc::make_mut(&mut content.cameras).set(&id, Some(Arc::new(keys.clone())));
+        Ok(())
+    };
+    world.project(|project| bank::edit(project, VIEW, doc, "CUTSCENE_Saved", change)).unwrap().unwrap();
+    let target = keys_path(NAME).unwrap();
+    let live = world.folder.join("project").join(target.relative());
+    fs::create_dir_all(live.parent().unwrap()).unwrap();
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let other = live.clone();
+    files.before_write(move |_| {
+        fs::write(&other, b"{}").unwrap();
+        Ok(())
+    });
+    assert_eq!(world.save().failed.len(), 1);
+    files.before_write(|_| Ok(()));
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+    assert!(world.saved(path).is_none());
+    assert_eq!(world.unsaved(), [format!("/{path}")]);
+
+    let folder = world.folder.join("recovered");
+    files.redirect_writes(&folder).unwrap();
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let recovered = parse(&fs::read(folder.join(target.relative())).unwrap()).unwrap();
+    assert!(recovered.iter().any(|(camera, saved)| camera == &id && **saved == keys));
+    assert!(folder.join(path).is_file());
+    assert!(world.saved(path).is_none());
+    assert_eq!(fs::read(&live).unwrap(), b"{}");
 }
 
 #[test]
