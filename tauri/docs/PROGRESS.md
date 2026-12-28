@@ -239,6 +239,11 @@ including backups of the originals and refusal during redirected recovery.
 Check recovery of a modified bank and an external stream. If an edited WEM has no matching file,
 its unsaved marker should remain. Five focused cases passed.
 
+## Animation recovery from the work folder
+
+Recover a project with two clips and edit only one of them. The 13 editing tests include reopening
+both clips without the original work folder and reporting an unreadable entry.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

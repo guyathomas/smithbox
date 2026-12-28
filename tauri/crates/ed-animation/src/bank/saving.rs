@@ -5,7 +5,7 @@ use std::sync::atomic::Ordering::Relaxed;
 use indexmap::IndexMap;
 use sb_contract::{AppError, Project, Result};
 use sb_edit::{Edit, PendingFile, SaveFiles};
-use sb_project::vfs::WriteOptions;
+use sb_project::vfs::{ProjectFiles, WriteOptions};
 
 use super::{is_same, AnimationBank, Version};
 use crate::work::{write_base, write_keys, Manifest, ManifestClip, ManifestImport, WorkFolder};
@@ -22,6 +22,7 @@ pub(super) fn pending_files(project: &Project, always: bool) -> Result<Vec<Pendi
     let manifest_path = folder.manifest()?;
     let has_folder = !open.stored.is_empty() || !open.unreadable.is_empty();
     let is_half_saved = open.is_half_saved.clone();
+    let recovering = project.parts.get::<ProjectFiles>()?.writes_redirected();
 
     let mut edited: Vec<_> = open.edited.values().cloned().collect();
     edited.sort_by_key(|version| version.source.animation_id);
@@ -34,16 +35,18 @@ pub(super) fn pending_files(project: &Project, always: bool) -> Result<Vec<Pendi
     });
     // Work that couldn't be read is kept, unless there is new work on the clip
     let unreadable = open.unreadable.iter().filter(|clip| !is_edited(&clip.name)).cloned();
+    let unavailable = if recovering { unreadable.clone().next() } else { None };
     let manifest = Manifest {
         clips: clips.chain(unreadable).collect(),
         deleted: open.deleted.iter().map(|clip| clip.name.clone()).collect(),
         ..Manifest::default()
     };
 
-    // After a save that failed the files can have anything
+    // A recovery folder starts empty. Even a clip unchanged since loading
+    // needs its base and keys there when the manifest refers to it.
     let is_stored = |version: &Version| {
         let stored = open.stored.get(&version.source.id).map(|stored| &stored.clip);
-        !is_half_saved.load(Relaxed) && is_same(Some(&version.clip), stored)
+        !recovering && !is_half_saved.load(Relaxed) && is_same(Some(&version.clip), stored)
     };
     let changed: Vec<_> = edited.iter().filter(|version| !is_stored(version)).cloned().collect();
     let gone = open.stored.values().map(|version| version.source.name.clone()).filter(|name| !is_edited(name));
@@ -76,7 +79,15 @@ pub(super) fn pending_files(project: &Project, always: bool) -> Result<Vec<Pendi
                 let keys = write_keys(&source.name, clip, character.skeleton())?;
                 files.write(&folder.keys(&source.name)?, keys.as_bytes(), &options)?;
             }
-            files.write(&manifest_path, manifest.write()?.as_bytes(), &options)
+            files.write(&manifest_path, manifest.write()?.as_bytes(), &options)?;
+            // Keep all recoverable work, but don't claim the character was
+            // recovered in full when a listed clip was never loaded.
+            if let Some(entry) = &unavailable {
+                let path = folder.path().as_str();
+                let message = words.format("ANIM_Work_Clip_Load_Failed", &[&entry.name.as_str(), &path]);
+                return Err(AppError::not_found(message));
+            }
+            Ok(())
         };
         write().map_err(|error| {
             let message = words.format("ANIM_Work_Save_Failed", &[&folder.path().as_str()]);
