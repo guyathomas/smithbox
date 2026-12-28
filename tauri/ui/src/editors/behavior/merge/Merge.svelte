@@ -3,6 +3,7 @@
   import { callApp, platform, resource } from '$lib/api'
   import { Button, ErrorPanel, Progress, Section, Select, t, tooltip } from '$lib/kit'
   import { useBehavior, useComparison } from '../ui/shared.svelte'
+  import { folderOf } from '$lib/merge/folder'
   import { formsOf } from '../tools/state.svelte'
   import Page from '../tools/Page.svelte'
   import Choice from '../tools/Choice.svelte'
@@ -48,12 +49,11 @@
       const values = await callApp('settings/get', { keys: [last] })
       const path = await platform.pickFile({
         title: t('HAVOK_Merge_Pick'),
-        place: 'behavior-merge',
-        folder: values[last],
+        folder: (input.path && folderOf(input.path)) || values[last],
         filters: [{ name: 'HKX, BEHBND, DCX', extensions: ['hkx', 'behbnd', 'dcx'] }],
       })
       if (!path || formsOf(api.id, of.view).merge !== form) return
-      const folder = path.slice(0, Math.max(0, path.lastIndexOf('/'), path.lastIndexOf('\\')))
+      const folder = folderOf(path)
       await callApp('settings/set', { values: { [last]: folder } })
       await forget()
       input.path = path

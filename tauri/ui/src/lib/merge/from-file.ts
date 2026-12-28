@@ -2,16 +2,15 @@ import { callApp, platform, type ProjectApi } from '$lib/api'
 import { t, type MenuItem } from '$lib/kit'
 import { openTool, report } from '$lib/shell'
 import { editorForm } from './forms.svelte'
+import { folderOf, startIn, type MergePrefix } from './folder'
 import type { FileMergeEditor } from './types'
-
-type Prefix = 'GparamEditor' | 'TimeActEditor' | 'EmevdEditor' | 'EsdEditor' | 'FxEditor'
 
 /** File and Edit menu commands pick a file and begin the same analysis as the Merge panel. */
 export function mergeFromFile(
   api: ProjectApi,
   view: { readonly view: number },
   editor: FileMergeEditor,
-  prefix: Prefix,
+  prefix: MergePrefix,
   key: string,
   extensions: string[],
 ): MenuItem {
@@ -19,9 +18,12 @@ export function mergeFromFile(
   async function pick() {
     const origin = view.view
     const form = editorForm(api.id, editor, origin)
+    const lastKey = `${prefix}_Merge_Last_Folder` as const
+    const start = await startIn(lastKey, `${editor}-merge-file`)
+    if (view.view !== origin || editorForm(api.id, editor, origin) !== form) return
     const path = await platform.pickFile({
       title: label,
-      place: `${editor}-merge-file`,
+      ...start,
       filters: [{ name: extensions.join(', ').toUpperCase(), extensions }],
     })
     if (path === null || view.view !== origin || editorForm(api.id, editor, origin) !== form) return
@@ -30,8 +32,7 @@ export function mergeFromFile(
     const sourceKey = `${prefix}_Merge_Source_Type` as const
     const conflictKey = `${prefix}_Merge_Conflict_Mode` as const
     const removeKey = `${prefix}_Merge_Include_Removals` as const
-    const lastKey = `${prefix}_Merge_Last_Folder` as const
-    const folder = path.slice(0, Math.max(0, path.lastIndexOf('/'), path.lastIndexOf('\\')))
+    const folder = folderOf(path)
     const keys = [conflictKey, removeKey, 'TimeActEditor_Merge_Include_Clips'] as const
     const values = await callApp('settings/get', { keys: [...keys] })
     await callApp('settings/set', { values: { [sourceKey]: transfer ? 3 : 2, [lastKey]: folder } })

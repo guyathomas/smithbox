@@ -198,6 +198,10 @@ Changing row wrapping, compact mode or table borders preserves the current scrol
 Duplication waits for the current offset preferences in both the list and the table. See W55 for the
 field menu, tooltip, compact layout and long-name checks.
 
+## Remember merge source folders
+
+A file or folder picked for an editor’s merge becomes its starting directory for subsequent choices. Switching views or changing the source kind during a native dialog leaves the new form alone. The file menu and panel share the choice.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

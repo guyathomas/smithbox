@@ -5,6 +5,7 @@
   import { report } from '$lib/shell'
   import type { SourceKind } from './types'
   import Choice from './Choice.svelte'
+  import { folderOf, startIn, type FolderSetting } from './folder'
   import type { MergeForm } from './state.svelte'
 
   interface Props {
@@ -16,12 +17,13 @@
     extensions: string[]
     /** Where the dialogs open: they remember it by this name. */
     place: string
+    folder?: FolderSetting
     onkind: (kind: SourceKind) => void
     /** Something else was chosen, so the plan is one of the past. */
     onchanged: () => void
   }
 
-  let { form, kind, extensions, place, onkind, onchanged, sources, prefix }: Props = $props()
+  let { form, kind, extensions, place, folder, onkind, onchanged, sources, prefix }: Props = $props()
 
   const api = useProject()
   const list = resource(() => callApp('project/list'), { outdated: ({ kind }) => kind === 'projects-changed' })
@@ -31,8 +33,12 @@
   })
   const others = $derived(list.value?.projects.filter((other) => own && other !== own && other.game === own.game) ?? [])
 
-  function choose(what: 'project' | 'folder' | 'file' | 'transfer', value: string | null) {
+  function choose(what: 'project' | 'folder' | 'file' | 'transfer', value: string | null, looseFolder = false) {
     if (value === null || form[what] === value) return
+    if (folder && what !== 'project') {
+      const directory = what === 'folder' || looseFolder ? value : folderOf(value)
+      void callApp('settings/set', { values: { [folder]: directory } }).catch(report)
+    }
     form[what] = value
     onchanged()
   }
@@ -56,14 +62,17 @@
     const origin = form
     const source = kind
     const title = t(looseFolder ? 'FX_Merge_Browse_Loose_Folder' : button)
-    if (kind === 'Folder' || looseFolder) {
-      const folder = await platform.pickFolder({ title, place: `${place}-folder` })
-      if (origin === form && source === kind) choose(looseFolder ? 'transfer' : 'folder', folder)
+    const selected = kind === 'Transfer' ? 'transfer' : 'file'
+    const directory = kind === 'Folder' || looseFolder
+    const start = await startIn(folder, `${place}-${directory ? 'folder' : selected}`)
+    if (origin !== form || source !== kind) return
+    if (directory) {
+      const result = await platform.pickFolder({ title, ...start })
+      if (origin === form && source === kind) choose(looseFolder ? 'transfer' : 'folder', result, looseFolder)
     } else {
-      const selected = kind === 'Transfer' ? 'transfer' : 'file'
       const allowed = selected === 'transfer' ? (prefix === 'FX_Merge' ? ['fxr', 'ffx', 'dcx'] : ['json']) : extensions
       const filters = [{ name: allowed.join(', ').toUpperCase(), extensions: allowed }]
-      const file = await platform.pickFile({ title, filters, place: `${place}-${selected}` })
+      const file = await platform.pickFile({ title, filters, ...start })
       if (origin === form && source === kind) choose(selected, file)
     }
   }
