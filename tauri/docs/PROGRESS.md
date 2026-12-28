@@ -250,6 +250,10 @@ The script, animation, preferences and timeline tests use Command on macOS for e
 
 The core and Param workflows share the headless test launcher. Each project keeps a separate settings folder and port. Browser checks cover the custom English font, a combined ID and name edit, wrapped rows and undo. The prebuilt binary and port overrides are optional.
 
+## Keep the editor dependencies in use
+
+The code editors import CodeMirror commands, state and view directly. The UI no longer installs the unused aggregate package and the extra extensions it brought in.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
