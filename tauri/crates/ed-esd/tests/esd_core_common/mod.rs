@@ -49,8 +49,8 @@ impl World {
     }
 
     /// An empty project of an installed game.
-    pub fn of_game(game: ProjectType, game_folder: &Path) -> Self {
-        Self::make(game, new_folder(), game_folder)
+    pub fn of_game(game: ProjectType, folder: PathBuf, game_folder: &Path) -> Self {
+        Self::make(game, folder, game_folder)
     }
 
     fn make(game: ProjectType, folder: PathBuf, game_folder: &Path) -> Self {

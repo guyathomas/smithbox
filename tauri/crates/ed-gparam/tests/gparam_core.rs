@@ -1,5 +1,8 @@
 //! `tests/fixtures/gparam_core` is made by `parity-app/Generators/ScriptGparamCore.cs`: what C# makes of small files.
 
+#[path = "../../sb-project/tests/common/game_data.rs"]
+mod game_data;
+
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -1839,20 +1842,14 @@ fn which_files_are_saved() {
 #[test]
 #[ignore = "needs installed games"]
 fn installed_games_survive_a_save() {
-    let games = fs::read_to_string(std::env::var("SMITHBOX_GAME_DATA").expect("SMITHBOX_GAME_DATA")).unwrap();
     let mut wrong = Vec::new();
     let bytes = |gparam: &Gparam| gparam.to_bytes().unwrap();
-    for line in games.lines() {
-        let Some((name, path)) = line.split_once('=').map(|(name, path)| (name.trim(), path.trim().trim_matches('"')))
-        else {
-            continue;
-        };
-        let game = (0..100).filter_map(ProjectType::from_number).find(|game| game.folder() == name);
-        let (Some(game), true) = (game, Path::new(path).is_dir()) else { continue };
-        oodle::set_folder(Some(path.into()));
-        let folder = std::env::temp_dir().join(format!("gparam-core-real-{}-{name}", std::process::id()));
+    for (game, path) in game_data::installed("gparam") {
+        let name = game.folder();
+        oodle::set_folder(Some(path.clone()));
+        let folder = game_data::scratch("gparam", name);
         fs::create_dir_all(folder.join("project")).unwrap();
-        let world = World::in_folder(game, folder, Path::new(path), |_| {});
+        let world = World::in_folder(game, folder, &path, |_| {});
         // The shipped list of files has some that are only there with a DLC
         let (files, missing): (Vec<FileEntry>, Vec<_>) = world.read(|project, _| {
             let fs = project.parts.get::<ProjectModel>().unwrap().files.fs();
@@ -1865,6 +1862,7 @@ fn installed_games_survive_a_save() {
                 Err(error) => wrong.push(format!("{name}: {error}\n{}", error.details.as_deref().unwrap_or_default())),
             }
         }
+        assert!(!opened.is_empty(), "{name}: no readable GPARAM files");
         // All rows are deleted and come back
         for (file, doc, before) in &opened {
             let ids: Vec<u32> = world.doc(*doc, |doc| {
@@ -1885,7 +1883,14 @@ fn installed_games_survive_a_save() {
         });
         let report = world.save();
         wrong.extend(report.failed.iter().map(|failed| format!("{name}: {}: {}", failed.name, failed.error)));
-        let reader = world.read(|project, _| Reader::new(project).unwrap());
+        assert_eq!(report.saved.len(), opened.len(), "{name}: unsaved GPARAM files");
+        let reader = world.read(|project, _| {
+            let files = &project.parts.get::<ProjectModel>().unwrap().files;
+            for (file, _, _) in &opened {
+                assert!(files.project().exists(&file.path), "{name}: missing saved copy of {}", file.path);
+            }
+            Reader::new(project).unwrap()
+        });
         for (file, _, before) in &opened {
             match reader.read(file) {
                 Ok(saved) if bytes(&saved) == *before => {}

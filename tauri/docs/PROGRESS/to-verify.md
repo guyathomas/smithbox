@@ -75,6 +75,22 @@ what would have to change if the check fails. Each pull request adds its own lin
 
 ## With real game files, for each game you have
 
+For a save and reopen check, set `SMITHBOX_GAME_DATA` to the path of a text file outside
+version control. A relative list path starts at the repository root. Use one installation
+per line, for example `DS3: "D:\Games\Dark Souls III\Game"`. The Rust tests also accept
+`DS3=D:\Games\Dark Souls III\Game`. Use absolute game folders. Missing installations
+and unsupported games are skipped with a message. An explicit run needs at least one
+compatible folder and must save files into a fresh temporary project.
+
+From `tauri`, for a game such as DS3 that uses all five editors, run
+
+```sh
+cargo test --locked --release -p ed-param -p ed-text -p ed-gparam -p ed-emevd -p ed-esd --test param_bank --test text_core --test gparam_core --test emevd_core --test esd_core_whole -- --ignored --exact installed_games_survive_a_save --nocapture
+```
+
+For one editor, keep just its `-p` and `--test` pair in the same order. Check the printed
+counts for each game. The in-game checks and comparison with C# still follow.
+
 | # | What to try | Rests on it |
 |---|---|---|
 | G1 | A new project in an empty folder loads its params without warnings in the log | everything that reads the game |

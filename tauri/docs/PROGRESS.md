@@ -282,6 +282,11 @@ A first DS3 loose save after analysis now blocks overwriting its binder. Both ar
 are protected. Regulations built from delta patches also check the game’s active binders.
 Five DS3 tests, two Elden Ring tests and the archive pair test passed.
 
+The five optional save checks accept C# game lists, including UTF-16. Each needs a compatible
+installation and an actual save. Synthetic DS3 samples passed in all five editors and AC6 GPARAM
+saved one file. The ten checks with missing or empty folders failed as expected. See G227 for
+checks on installations.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

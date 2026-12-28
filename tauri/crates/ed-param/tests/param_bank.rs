@@ -1,6 +1,9 @@
 //! `tests/fixtures/param_bank` is made by `parity-app/Generators/ParamBank.cs`: small projects of every game, what C# loads
 //! from them, and the files it saves after an edit.
 
+#[path = "../../sb-project/tests/common/game_data.rs"]
+mod game_data;
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -1171,25 +1174,25 @@ fn kraken_needs_the_library() {
 #[test]
 #[ignore = "needs installed games"]
 fn installed_games_survive_a_save() {
-    let list = fs::read_to_string(std::env::var("SMITHBOX_GAME_DATA").expect("SMITHBOX_GAME_DATA")).unwrap();
-    for line in list.lines() {
-        let Some((name, path)) = line.split_once('=').map(|(name, path)| (name.trim(), path.trim().trim_matches('"')))
-        else {
-            continue;
-        };
-        let game = (0..100).filter_map(ProjectType::from_number).find(|game| game.folder() == name);
-        let (Some(game), true) = (game, Path::new(path).is_dir()) else { continue };
-        oodle::set_folder(Some(path.into()));
-        let folder = std::env::temp_dir().join(format!("param-bank-real-{}-{name}", std::process::id()));
+    for (game, path) in game_data::installed("param") {
+        let name = game.folder();
+        oodle::set_folder(Some(path.clone()));
+        let folder = game_data::scratch("param", name);
         fs::create_dir_all(folder.join("project")).unwrap();
-        let world = World::open(game, ParamEditorSettings::default(), folder, Path::new(path));
+        let world = World::open(game, ParamEditorSettings::default(), folder, &path);
         let start = Instant::now();
         world.load().unwrap();
         let loading = start.elapsed();
         let param = world.read(|_, banks| {
             let changed = banks.primary.docs().filter(|doc| !banks.changed_rows(doc.id, Against::Vanilla).is_empty());
             assert_eq!(changed.count(), 0, "{name}: an empty project is the game");
-            banks.primary.docs().find(|doc| doc.rows().len() > 2).unwrap().name.clone()
+            banks
+                .primary
+                .docs()
+                .find(|doc| doc.rows().len() > 2)
+                .unwrap_or_else(|| panic!("{name}: no editable param with three rows"))
+                .name
+                .clone()
         });
         world.change(&param);
         let edited = world.read(|_, banks| loaded(banks));
@@ -1202,9 +1205,11 @@ fn installed_games_survive_a_save() {
             start.elapsed()
         );
         assert!(report.failed.is_empty(), "{name}: {report:?}");
+        assert!(!report.saved.is_empty(), "{name}: no files saved");
         world.load().unwrap();
         assert_eq!(world.read(|_, banks| loaded(banks)), edited, "{name}");
     }
+    oodle::set_folder(None);
 }
 
 /// `cargo test --release -p ed-param --test param_bank -- --ignored --nocapture speed`

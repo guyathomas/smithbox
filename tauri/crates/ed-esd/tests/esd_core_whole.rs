@@ -2,6 +2,9 @@
 
 mod esd_core_common;
 
+#[path = "../../sb-project/tests/common/game_data.rs"]
+mod game_data;
+
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::sync::Arc;
@@ -134,6 +137,7 @@ fn survives_a_save(world: &World, name: &str, game: ProjectType) -> Counts {
             |container| bank.files_of(container).find(|file| file.model().is_some_and(has_a_state)).map(|file| file.id);
         bank.containers().filter_map(first).collect()
     });
+    assert!(!first_files.is_empty(), "{name}: no readable ESD with an editable state");
     for file in &first_files {
         let model = world.read(|_, bank| bank.model(*file).unwrap().clone());
         let (machine, states) = model.machines().iter().find(|(_, states)| !states.is_empty()).unwrap();
@@ -154,6 +158,7 @@ fn survives_a_save(world: &World, name: &str, game: ProjectType) -> Counts {
         start.elapsed()
     );
     assert!(report.failed.is_empty(), "{name}: {report:?}");
+    assert!(!report.saved.is_empty(), "{name}: no talk binders saved");
 
     load(&world.cx()).unwrap();
     let again = read_all(world, &mut Counts::default());
@@ -214,16 +219,11 @@ fn small_binders_survive_a_save() {
 #[test]
 #[ignore = "needs installed games"]
 fn installed_games_survive_a_save() {
-    let list = std::fs::read_to_string(std::env::var("SMITHBOX_GAME_DATA").expect("SMITHBOX_GAME_DATA")).unwrap();
-    for line in list.lines() {
-        let Some((name, path)) = line.split_once('=').map(|(name, path)| (name.trim(), path.trim().trim_matches('"')))
-        else {
-            continue;
-        };
-        let game = (0..100).filter_map(ProjectType::from_number).find(|game| game.folder() == name);
-        let (Some(game), true) = (game, Path::new(path).is_dir()) else { continue };
-        oodle::set_folder(Some(path.into()));
-        let world = World::of_game(game, Path::new(path));
+    for (game, path) in game_data::installed("esd") {
+        let name = game.folder();
+        oodle::set_folder(Some(path.clone()));
+        let folder = game_data::scratch("esd", name);
+        let world = World::of_game(game, folder, &path);
         survives_a_save(&world, name, game);
     }
     oodle::set_folder(None);
