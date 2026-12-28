@@ -28,11 +28,41 @@ pub struct NewList<'a> {
 
 /// Adds an effect after the others, and its resource list after the other lists if the binder has any.
 pub fn add_effect(files: &mut Vec<BinderFile>, file_name: &str, stem: &str, bytes: Vec<u8>, list: NewList) {
+    insert_effect(files, file_name, bytes);
+    add_list(files, stem, list);
+}
+
+fn insert_effect(files: &mut Vec<BinderFile>, file_name: &str, bytes: Vec<u8>) -> usize {
     let flags = files.iter().find(|file| is_effect(file)).map_or(FileFlags::FLAG1, |file| file.flags);
     let after = files.iter().rposition(is_effect).map_or(files.len(), |last| last + 1);
     let file = BinderFile::new(flags, next_id(files, is_effect), Some(file_name.to_owned()), bytes);
     files.insert(after, file);
-    add_list(files, stem, list);
+    after
+}
+
+/// Restore the removed member even in a now listless binder. If other lists remain, their IDs may have closed up.
+pub fn restore_effect(
+    files: &mut Vec<BinderFile>,
+    file_name: &str,
+    stem: &str,
+    bytes: Vec<u8>,
+    kept: &BinderFile,
+) -> bool {
+    let effect = insert_effect(files, file_name, bytes);
+    if resource_list(files, stem).is_some() {
+        return true; // Another occurrence of this effect already restored its list.
+    }
+    let mut list = kept.clone();
+    let mut after = effect;
+    if let Some(last) = files.iter().rposition(is_list) {
+        list.id = next_id(files, is_list);
+        after = last;
+    }
+    if list.id >= 0 && files.iter().any(|file| file.id == list.id) {
+        return false;
+    }
+    files.insert(after + 1, list);
+    true
 }
 
 fn add_list(files: &mut Vec<BinderFile>, stem: &str, list: NewList) {
@@ -56,15 +86,22 @@ fn next_id(files: &[BinderFile], is_kind: impl Fn(&BinderFile) -> bool) -> i32 {
 /// Removes an effect and its resource list. What follows takes the next lower ids, unless they weren't in a row. Tells
 /// whether the effect was there.
 pub fn remove_effect(files: &mut Vec<BinderFile>, file_name: &str, stem: &str) -> bool {
-    let Some(effect) = files.iter().position(|file| text::is_same(name(file), file_name)) else { return false };
-    remove_and_close_gap(files, effect, is_effect);
-    if let Some(list) = resource_list(files, stem) {
-        remove_and_close_gap(files, list, is_list);
-    }
-    true
+    take_effect(files, file_name, stem).0
 }
 
-fn remove_and_close_gap(files: &mut Vec<BinderFile>, index: usize, is_kind: impl Fn(&BinderFile) -> bool) {
+/// The removed list belongs to this effect in this binder only.
+pub fn take_effect(files: &mut Vec<BinderFile>, file_name: &str, stem: &str) -> (bool, Option<BinderFile>) {
+    let Some(effect) = files.iter().position(|file| text::is_same(name(file), file_name)) else { return (false, None) };
+    remove_and_close_gap(files, effect, is_effect);
+    let list = resource_list(files, stem).map(|index| remove_and_close_gap(files, index, is_list));
+    (true, list)
+}
+
+fn remove_and_close_gap(
+    files: &mut Vec<BinderFile>,
+    index: usize,
+    is_kind: impl Fn(&BinderFile) -> bool,
+) -> BinderFile {
     let is_in_a_row = super::is_in_a_row(files.iter().filter(|file| is_kind(file)));
     let removed = files.remove(index);
     if is_in_a_row {
@@ -72,4 +109,5 @@ fn remove_and_close_gap(files: &mut Vec<BinderFile>, index: usize, is_kind: impl
             file.id -= 1;
         }
     }
+    removed
 }

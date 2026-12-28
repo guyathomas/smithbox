@@ -15,13 +15,13 @@ use super::{FxBank, PendingResource, EDITOR};
 use effect::SavedEffect;
 use indexmap::IndexMap;
 use parking_lot::Mutex;
-use sb_containers::ReadOptions;
+use sb_containers::{BinderFile, ReadOptions};
 use sb_contract::{DocId, FailedFile, Project, Result, SaveReport, TaskContext, UnsavedFile};
 use sb_edit::{Edit, PendingFile};
 use sb_project::project_model::{containers_game, read_options, FileEntry, ProjectModel};
 use sb_project::vfs::{Text, VfsPath};
 use sb_settings::Settings;
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::Arc;
 
 /// The effects that a save of everything has to write: those with unsaved changes, by rising id.
@@ -82,6 +82,7 @@ fn pending_files(
     let model = project.parts.get::<ProjectModel>()?;
     let save = Save {
         is_ffx: bank.format.is_ffx(),
+        effect_extension: bank.format.extension(),
         options: read_options(containers_game(model.descriptor.project_type)?, &project.shared.get::<Settings>()),
         has_plain_twins: bank.format.is_ffx() && model.descriptor.project_type != sb_contract::ProjectType::DES,
         text: bank.text.clone(),
@@ -100,6 +101,7 @@ fn pending_files(
 /// What all binders of a save share.
 struct Save {
     is_ffx: bool,
+    effect_extension: &'static str,
     options: ReadOptions,
     /// Dark Souls II has a binder both compressed and not. For Demon's Souls the project's files take care of that.
     has_plain_twins: bool,
@@ -150,7 +152,10 @@ struct Job {
     docs: Vec<DocId>,
     add_records: Vec<NewRecord>,
     remove_records: Vec<(DocId, i32)>,
+    added_records: BTreeMap<i32, TableRecords>,
     resources: Vec<ResourceWrite>,
+    /// A list is shared by all occurrences of a stem in this binder.
+    lists: BTreeMap<String, Option<StoredResource>>,
 }
 
 struct ResourceWrite {
@@ -169,6 +174,7 @@ struct Removal {
 struct Write {
     effect: Arc<SavedEffect>,
     name: Arc<str>,
+    removed_list: Option<Arc<BinderFile>>,
     /// Whether the binder has it, or it is new there.
     is_on_disk: bool,
 }
@@ -193,7 +199,9 @@ impl Job {
             docs: Vec::new(),
             add_records: Vec::new(),
             remove_records: Vec::new(),
+            added_records: BTreeMap::new(),
             resources: Vec::new(),
+            lists: BTreeMap::new(),
         }
     }
 
@@ -248,7 +256,8 @@ impl Jobs {
             let Some(effect) = SavedEffect::new(bank, entry).map(Arc::new) else { continue };
             for place in entry.binders.iter() {
                 let is_on_disk = is_in(&entry.on_disk, place.path());
-                let write = Write { effect: effect.clone(), name: place.name.clone(), is_on_disk };
+                let removed_list = entry.removed_lists.get(place.path()).cloned();
+                let write = Write { effect: effect.clone(), name: place.name.clone(), removed_list, is_on_disk };
                 jobs.of(&place.binder).writes.push(write);
             }
         }
@@ -258,6 +267,18 @@ impl Jobs {
             let job = jobs.of(&removal.place.binder);
             job.docs.extend(is_part.then_some(removal.doc));
             job.removals.push(removal);
+        }
+        if !bank.format.is_ffx() {
+            for job in jobs.0.values_mut() {
+                let files = bank.resource_files.get(job.binder.path.key());
+                let writes = job.writes.iter().map(|write| &write.effect.stem);
+                let removals = job.removals.iter().map(|removal| &removal.stem);
+                for stem in writes.chain(removals) {
+                    let key = super::text::fold(&format!("{stem}.ffxreslist"));
+                    let previous = files.and_then(|files| files.get(&key)).cloned();
+                    job.lists.insert(key, previous);
+                }
+            }
         }
         jobs.add_records(bank, &saved);
         for resource in bank.pending_resources() {
@@ -307,6 +328,12 @@ impl Jobs {
             job.docs.extend(removed.iter().map(|entry| entry.id));
             job.docs.extend(added.iter().map(|entry| entry.id).filter(|doc| saved.contains(doc)));
             job.remove_records = removed.iter().map(|entry| (entry.id, entry.effect_id)).collect();
+            for entry in added.iter().chain(&removed) {
+                if let Some(records) = bank.added_records.get(&entry.effect_id) {
+                    let rows = records.get(binder.path.key()).cloned().unwrap_or_default();
+                    job.added_records.insert(entry.effect_id, rows);
+                }
+            }
             let record = |entry: &&FxEntry| NewRecord {
                 doc: entry.id,
                 request: entry.record_requests,

@@ -190,7 +190,15 @@ impl Source {
             match classify(&name, self.format.extension()) {
                 FileKind::EffectTable => found.has_table = true,
                 FileKind::ResourceList(stem) => match reader.read(file) {
-                    Ok(content) => _ = found.lists.insert(text::fold(&stem), (*content).into()),
+                    Ok(content) => {
+                        let key = text::fold(text::file_name(&name));
+                        found
+                            .resource_files
+                            .entry(key)
+                            .and_modify(|known| known.digest = None)
+                            .or_insert_with(|| StoredResource::new(name, Some(&content)));
+                        found.lists.insert(text::fold(&stem), (*content).into());
+                    }
                     Err(error) => self.log(&binder.path, &error.into()),
                 },
                 FileKind::Texture(key) => resource(ResourceKind::Texture, key),
@@ -436,6 +444,7 @@ fn open_versions(
             vanilla_packed: version.vanilla_packed,
             resource_list: ResourceList { content: version.resource_list, ..ResourceList::default() },
             is_list_replaced: false,
+            removed_lists: Default::default(),
             record: RecordState::default(),
             record_requests: 0,
             has_record: false,
@@ -454,6 +463,8 @@ impl FxBank {
     /// Puts a version of an effect that the binders have in the bank.
     fn insert(&mut self, entry: FxEntry) {
         if entry.is_main() {
+            // A newly indexed binder can reuse an ID whose last edit was undone.
+            self.added_records.remove(&entry.effect_id);
             self.effects.insert(entry.effect_id, entry.id);
         }
         self.entries.insert(entry.id, entry);

@@ -53,6 +53,7 @@ pub fn new_entry(project: &mut Project, new: NewEntry) -> Result<DocId> {
         vanilla_packed: None,
         resource_list: new.resource_list,
         is_list_replaced: false,
+        removed_lists: Default::default(),
         record: new.record,
         record_requests: 0,
         has_record: false,
@@ -112,6 +113,10 @@ impl FxBank {
             Some(known) if *known == main => return Ok(()),
             Some(_) => return Err(AppError::refused((self.text)("FX_Data_Id_Taken", &[&effect_id.to_string()]))),
             None => {}
+        }
+        // Reusing an ID without a save in between takes over the previous owner's rows.
+        if entry.is_new() && self.format.is_ffx() && !self.is_id_taken(effect_id) {
+            self.added_records.entry(effect_id).or_default();
         }
         self.effects.insert(effect_id, main);
         let entry = self.entry_mut(main)?;

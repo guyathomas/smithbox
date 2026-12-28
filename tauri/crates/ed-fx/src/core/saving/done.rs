@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 impl Save {
     /// Notes what a binder has now. The bank may have changed since the save began, so only what was written counts.
-    pub(super) fn note(&self, project: &mut Project, job: &Job, outcome: Outcome) {
+    pub(super) fn note(&self, project: &mut Project, job: &Job, mut outcome: Outcome) {
         let Ok(bank) = project.parts.get_mut::<FxBank>() else { return };
         for (id, records) in &outcome.removed_records {
             self.note_removed_records(bank, job, *id, records);
@@ -24,8 +24,13 @@ impl Save {
         for removal in job.removals.iter().filter(is_gone) {
             set_on_disk(bank, removal.doc, job, Vec::new());
         }
-        self.note_tables(bank, job, &outcome);
-        self.note_resources(bank, job, &outcome);
+        for (doc, list) in outcome.removed_lists.drain(..) {
+            if let Ok(entry) = bank.entry_mut(doc) {
+                entry.removed_lists.insert(job.binder.path.clone(), Arc::new(list));
+            }
+        }
+        self.note_tables(bank, job, &mut outcome);
+        self.note_resources(bank, job, &mut outcome);
         bank.note_save();
         bank.touch();
         // Their documents count as saved, because the file was written
@@ -77,9 +82,15 @@ impl Save {
         }
     }
 
-    fn note_tables(&self, bank: &mut FxBank, job: &Job, outcome: &Outcome) {
+    fn note_tables(&self, bank: &mut FxBank, job: &Job, outcome: &mut Outcome) {
         if !job.has_records() {
             return;
+        }
+        // A different binder may still fail. An undo must remove exactly the rows that reached disk.
+        for (id, rows) in std::mem::take(&mut outcome.added_records) {
+            if let Some(records) = bank.added_records.get_mut(&id) {
+                records.insert(job.binder.path.key().to_owned(), rows);
+            }
         }
         job.add_records.iter().for_each(|record| bank.set_has_record(record.doc, true));
         let mut progress = self.progress.lock();
@@ -97,7 +108,14 @@ impl Save {
         }
     }
 
-    fn note_resources(&self, bank: &mut FxBank, job: &Job, outcome: &Outcome) {
+    fn note_resources(&self, bank: &mut FxBank, job: &Job, outcome: &mut Outcome) {
+        if !job.lists.is_empty() {
+            let files = bank.resource_files.entry(job.binder.path.key().to_owned()).or_default();
+            for key in job.lists.keys() {
+                files.remove(key);
+            }
+            files.extend(std::mem::take(&mut outcome.lists));
+        }
         for (resource, stored) in &outcome.resources {
             bank.resource_written(resource, &job.binder, &stored.name);
             let files = bank.resource_files.entry(job.binder.path.key().to_owned()).or_default();
@@ -124,6 +142,9 @@ fn count_down(count: Option<&mut usize>) -> bool {
 /// Sets the files that a binder has of an effect. It may have been deleted or restored during the save.
 fn set_on_disk(bank: &mut FxBank, doc: DocId, job: &Job, places: Vec<BinderRef>) {
     let Ok(entry) = bank.entry_mut(doc) else { return };
+    if !places.is_empty() {
+        entry.removed_lists.remove(&job.binder.path);
+    }
     let others = entry.on_disk.iter().filter(|place| place.path() != &job.binder.path).cloned();
     entry.on_disk = sorted(others.chain(places).collect());
     share_places(entry);

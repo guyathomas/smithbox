@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
-import { editorProject } from './editor-project'
+import { approveRetry, editorProject } from './editor-project'
 
 // The list of effects from its search to a save, with a copy, a deletion, an import and the tools. The files are made by
 // crates/ed-fx/tests/ui_list.rs: 300 starts 900, and the project has changed 301 and added 302
@@ -146,6 +146,7 @@ test('effects are found, copied, deleted and imported', async ({ page }) => {
   await expect(row(300).first()).toHaveAttribute('aria-selected', 'true')
   await tools.getByRole('button', { name: 'References', exact: true }).click()
   await expect(tools.getByRole('button', { name: /^f000000950/ })).toBeVisible()
+  await expect(tools.getByRole('button', { name: 'Viewport resources', exact: true })).toBeVisible()
   await tools.getByRole('button', { name: 'Resources', exact: true }).click()
   await expect(tools.getByText(/^\d+ resource\(s\)/)).toBeVisible()
   await project.picture(page, '6-tools')
@@ -157,7 +158,10 @@ test('effects are found, copied, deleted and imported', async ({ page }) => {
   const before = readFileSync(saved('commoneffects'))
   await page.keyboard.press('Control+s')
   // The values in the made-up effects are rightly refused
-  await dialog.getByRole('button', { name: 'Save Anyway' }).click()
+  for (const binder of ['c2040', 'commoneffects', 'm10'])
+    await expect(dialog.getByRole('alert')).toContainText(`sfx/sfxbnd_${binder}.ffxbnd.dcx`, { timeout: 30_000 })
+  await approveRetry(page, 'sfx/sfxbnd_commoneffects.ffxbnd.dcx')
+  await page.keyboard.press('Control+s')
   await expect(() => {
     expect(readFileSync(saved('commoneffects')).equals(before)).toBe(false)
     expect(existsSync(saved('m10')) && existsSync(saved('c2040'))).toBe(true)

@@ -75,19 +75,30 @@ for (const [editor, game, enabled, file] of [
         await page.getByRole('menuitem', { name: /^Save All/ }).click()
       }
       await saveAll()
-      if (editor === 'material' || editor === 'tae') {
-        // An unreadable material and dummy animations require another reviewed write.
+      if (editor === 'material' || editor === 'tae' || editor === 'fx') {
+        // The unreadable material, dummy animations and synthetic effects require another reviewed write.
         await approveRetry(page, file)
         expect(existsSync(project.path(file))).toBe(false)
         await saveAll()
-      } else if (editor === 'fx') {
-        // The synthetic effect values can be saved directly after approval.
-        const check = page.getByRole('dialog', { name: 'Game File Check' })
-        await expect(check).toContainText(file, { timeout: 30_000 })
-        await check.getByRole('button', { name: 'Save Anyway' }).click()
       }
       await expect.poll(() => existsSync(project.path(file)), { timeout: 30_000 }).toBe(true)
       expect(readFileSync(project.path(file)).equals(original)).toBe(false)
+      if (editor === 'fx') {
+        const added = project.row(page, 'effects', 'f000000302')
+        await expect(added).toBeVisible()
+        await added.click()
+        await page.keyboard.press('Control+z')
+        await expect(added).toHaveCount(0)
+        const merged = readFileSync(project.path(file))
+        await saveAll()
+        await approveRetry(page, file)
+        expect(readFileSync(project.path(file)).equals(merged)).toBe(true)
+        await saveAll()
+        await expect.poll(() => readFileSync(project.path(file)).equals(merged), { timeout: 30_000 }).toBe(false)
+        await project.open(page)
+        await expect(project.row(page, 'effects', 'f000000301')).toBeVisible()
+        await expect(added).toHaveCount(0)
+      }
       expect(readFileSync(join(game, file)).equals(original)).toBe(true)
       expect(readFileSync(join(incoming, file)).equals(input)).toBe(true)
       expect(problems).toEqual([])

@@ -503,6 +503,105 @@ fn records(world: &World, table: &str) -> Vec<(i32, Vec<u8>)> {
     table.records().iter().map(|(id, record)| (*id, record.clone())).collect()
 }
 
+/// An edit outside the FX bank, applied to both project copies.
+fn set_table_row(world: &World, name: &str, id: i32, value: u8) {
+    use ed_fx::core::binders::SfxBinder;
+
+    let target = format!("project{TABLES}");
+    let (mut binder, _) = SfxBinder::read(&world.file(&target), true, &Default::default()).unwrap();
+    let file = binder.files_mut().iter_mut().find(|file| file.name.as_deref() == Some(name)).unwrap();
+    let mut table = EffectTable::read(&file.bytes).unwrap();
+    let _ = table.remove(id);
+    assert!(table.add(id, &vec![value; table.record_size()]));
+    file.bytes = table.to_bytes();
+    let changed = binder.to_bytes().unwrap();
+    world.write(&target, &changed);
+    world.write(target.strip_suffix(".dcx").unwrap(), &changed);
+}
+
+#[test]
+fn undo_of_a_new_effect_preserves_an_unrelated_ds2_record_after_a_retry() {
+    let world = with_tables();
+    let new = like_10(&world, 31);
+    world.presence(&[new], true);
+    set_table_row(&world, BOTH_TABLES[0], 31, 71);
+    let before = record_of(&world, 31);
+    assert!(before[0].is_some() && before[1].is_none());
+    let blocked = refuse(&world, TABLES);
+    assert_eq!(world.save().failed.len(), 1);
+    assert!(world.is_unsaved(new));
+    assert_eq!(record_of(&world, 31), before);
+    blocked.store(false, Relaxed);
+    world.save_all();
+    let added = record_of(&world, 31);
+    assert_eq!(added[0], before[0]);
+    assert!(added[1].is_some());
+
+    world.undo();
+    world.save_all();
+    assert_eq!(record_of(&world, 31), before);
+    world.edit(|project| project.redo(HISTORY));
+    world.save_all();
+    assert_eq!(record_of(&world, 31), added);
+    set_table_row(&world, BOTH_TABLES[1], 31, added[1].as_ref().unwrap()[4].wrapping_add(1));
+    let external = record_of(&world, 31);
+    assert_ne!(external[1], added[1]);
+    world.undo();
+    world.save_all();
+    assert_eq!(record_of(&world, 31), external);
+}
+
+#[test]
+fn undo_after_a_partial_save_removes_only_the_ds2_rows_that_were_added() {
+    let world = with_tables();
+    let other = "/sfx/sfx5035.ffxbnd.dcx";
+    let new = world.make(31, &sample("ds2_random8.bin"), &[other]);
+    world.execute(SetRecord { doc: new, record: RecordState::needed(Some(30)) });
+    world.presence(&[new], true);
+    set_table_row(&world, BOTH_TABLES[1], 31, 73);
+    let before = record_of(&world, 31);
+    assert!(before[0].is_none() && before[1].is_some());
+    let blocked = refuse(&world, other);
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1);
+    assert_eq!(report.saved, [TABLES]);
+    assert!(record_of(&world, 31)[0].is_some());
+    world.undo();
+    blocked.store(false, Relaxed);
+    assert_eq!(world.save_all(), [TABLES]);
+    assert_eq!(record_of(&world, 31), before);
+}
+
+#[test]
+fn ds2s_table_ownership_survives_a_second_binder_retry_and_same_id_takeover() {
+    let world = World::of("ds2s_tables");
+    world.put(world.main(20), &sample("ds2_random8.bin"));
+    world.save_all();
+    let append = "/sfx/sfx9999_Append.ffxbnd.dcx";
+    let added_to_append = || {
+        let table = world.bytes_in(&format!("project{append}"), BOTH_TABLES[0]);
+        EffectTable::read(&table).unwrap().records().contains_key(&31)
+    };
+    set_table_row(&world, BOTH_TABLES[0], 31, 72);
+    let before = record_of(&world, 31);
+    let first = like_10(&world, 31);
+    world.presence(&[first], true);
+    let blocked = refuse(&world, append);
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1);
+    assert_eq!(report.saved, [TABLES]);
+    blocked.store(false, Relaxed);
+    world.save_all();
+    assert!(added_to_append());
+    let second = world.make(31, &sample("ds2_random9.bin"), &[TABLES]);
+    world.execute(exchange(first, second));
+    world.save_all();
+    world.presence(&[second], false);
+    world.save_all();
+    assert_eq!(record_of(&world, 31), before);
+    assert!(!added_to_append());
+}
+
 /// C# loses the record.
 #[test]
 fn records_that_a_save_removes_come_back() {
@@ -969,6 +1068,41 @@ fn a_record_goes_back_to_the_first_effect_with_the_id() {
     assert_eq!(record_of(&world, 30), [None, None]);
     world.save_all();
     assert_eq!(record_of(&world, 30), before);
+}
+
+#[test]
+fn recreating_an_id_does_not_claim_an_extra_copy_on_disk() {
+    use ed_fx::core::binders::{effect_id, SfxBinder};
+
+    let world = with_tables();
+    let new = like_10(&world, 30);
+    world.presence(&[world.main(30)], false);
+    world.presence(&[new], true);
+    let target = format!("project{TABLES}");
+    let twin = "project/sfx/sfx9999.ffxbnd";
+    let original = world.file(&target);
+    let plain = world.file(twin);
+    let (mut binder, _) = SfxBinder::read(&original, true, &Default::default()).unwrap();
+    let mut extra = binder
+        .files()
+        .iter()
+        .find(|f| f.name.as_deref().and_then(|n| effect_id(n, ".ffx")) == Some(30))
+        .unwrap()
+        .clone();
+    extra.id += 1000;
+    extra.bytes = b"another writer's copy".to_vec();
+    binder.files_mut().push(extra);
+    let changed = binder.to_bytes().unwrap();
+    world.write(&target, &changed);
+    world.write(twin, &changed);
+    let report = world.save();
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.file(&target), changed);
+    assert_eq!(world.file(twin), changed);
+    assert!(world.is_unsaved(new));
+    world.write(&target, &original);
+    world.write(twin, &plain);
+    world.save_all();
 }
 
 /// C# leaves the record of the new effect.

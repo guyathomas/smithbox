@@ -251,6 +251,7 @@ mod tests {
             vanilla_packed: None,
             resource_list: ResourceList::default(),
             is_list_replaced: false,
+            removed_lists: Default::default(),
             record: RecordState::default(),
             record_requests: 0,
             has_record: false,
