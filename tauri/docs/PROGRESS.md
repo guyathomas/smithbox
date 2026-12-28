@@ -311,6 +311,9 @@ The Param Editor keeps duplicate and skipped entries separate across edits, extr
 undo and retry. A DS3 switch to loose files fills missing params on first use and respects
 later deletions. C# reopened all six row samples again and matched all 113 records.
 
+The display group test starts with the C# default, shows unused groups, then checks
+that automatic assignment sets group 0 on the collision and Undo clears it.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
