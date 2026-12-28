@@ -8,6 +8,7 @@ mod commands;
 mod patterns;
 mod placement;
 mod places;
+pub mod sfx;
 mod slots;
 mod treasures;
 

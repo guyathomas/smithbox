@@ -28,8 +28,8 @@ use super::probes::ProbeGrid;
 use super::volumes::{auto_exposure, volume_of, BakedVolumes, Bakes, Link, LoadedBake, VolumeBox};
 use super::{lighting_map, MapLight};
 use crate::common::{add, dds, msb, param, Row, World};
-use crate::dressing::gparams::StoredGparams;
 use crate::entities::Places;
+use crate::lighting::files::StoredGparams;
 use crate::session::{load_map, EntityKind, LoadOptions, MapSession};
 
 fn fixture(name: &str) -> PathBuf {
@@ -492,6 +492,15 @@ fn probes_are_where_they_say() {
     assert_eq!([1, 2, 3, 4].map(|at| texel(3, at)), [[0.0; 4]; 4]);
     let empty = Group { unk10: 0, ..(*grid.group).clone() };
     assert!(ProbeGrid::new(Matrix4x4::IDENTITY, Arc::new(empty)).is_none());
+    for invalid in [
+        Group { unk10: i32::MAX, unk14: i32::MAX, unk18: i32::MAX, ..(*grid.group).clone() },
+        Group { unk10: 65_537, unk14: 1, unk18: 1, ..(*grid.group).clone() },
+        Group { unk10: 4096, unk14: 4096, unk18: 2, ..(*grid.group).clone() },
+        Group { unk20: f32::INFINITY, ..(*grid.group).clone() },
+        Group { unk28: Vector3::splat(f32::NAN), ..(*grid.group).clone() },
+    ] {
+        assert!(ProbeGrid::new(Matrix4x4::IDENTITY, Arc::new(invalid)).is_none());
+    }
 }
 
 #[test]

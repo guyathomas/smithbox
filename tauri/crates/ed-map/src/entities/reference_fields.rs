@@ -20,7 +20,7 @@ impl Scope {
     }
 
     /// `None` for a field that refers to nothing, or to a model. Models aren't objects, and are saved by name alone.
-    pub fn of(field: &FieldDesc) -> Option<Self> {
+    fn of(field: &FieldDesc) -> Option<Self> {
         let ty = field.attribute("MSBReference")?.arg("ReferenceType")?;
         let mut classes = ty.split('+').skip(1);
         let (list, kind) = match classes.next() {
@@ -75,6 +75,18 @@ pub(super) fn for_each_name(object: &dyn Object, field: usize, visit: &mut dyn F
         Some(value) => name(None, &value),
         None => {}
     }
+}
+
+/// All nonempty references to parts. Paths include array indices and nested
+/// structures so the map port can clear and restore precisely the affected slots.
+pub fn part_references(object: &dyn Object) -> Vec<(sb_fields::FieldPath, String)> {
+    let mut names = Vec::new();
+    visit_references(object, &mut |steps, scope, name| {
+        if scope.list() == ParamId::Parts {
+            names.push((steps.to_vec().into(), name.to_owned()));
+        }
+    });
+    names
 }
 
 type Visit<'a> = dyn FnMut(&[Step], &Scope, &str) + 'a;

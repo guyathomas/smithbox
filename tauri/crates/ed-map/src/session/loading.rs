@@ -2,7 +2,7 @@
 //!
 //! A load is a task: it reads without a lock and then shows the map in one short step, which also starts the next one.
 
-use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
+use std::collections::{BTreeMap, HashSet, VecDeque};
 use std::sync::{Arc, Weak};
 
 use ed_param::bank::ParamBanks;
@@ -36,12 +36,7 @@ pub struct MapLoads {
     views: BTreeMap<u32, ViewLoads>,
     /// What a link wants to select once everything is loaded.
     pub(super) link: Option<PendingLink>,
-    held: Vec<Weak<BTreeSet<String>>>,
 }
-
-/// Maps that can't be loaded until this is dropped.
-#[must_use]
-pub struct ClosedMaps(#[expect(dead_code, reason = "Only kept")] Arc<BTreeSet<String>>);
 
 impl Part for MapLoads {}
 
@@ -157,7 +152,8 @@ impl MapLoads {
         changed
     }
 
-    /// The tickets of the loads whose task was cancelled before it began. Nobody else says that these are over.
+    /// A fallback for tasks that ended without a notification, for instance
+    /// after a panic while installing the map.
     fn dead(&self, shared: &Shared) -> HashSet<u32> {
         let running: Vec<_> = self.views.values().flat_map(|loads| &loads.running).collect();
         if running.is_empty() {
@@ -169,24 +165,12 @@ impl MapLoads {
     }
 }
 
-/// Keeps maps from being loaded while a task writes their files. A load that reads one before it is written would show
-/// the old contents, and the next save would bring them back. Refused when one is being loaded already.
-pub fn hold_closed(project: &mut Project, maps: BTreeSet<String>) -> Result<ClosedMaps> {
-    remove_dead(project)?;
-    let loads = project.parts.get_mut::<MapLoads>()?;
-    if let Some((map, ..)) = loads.pending(&project.shared).into_iter().find(|(map, ..)| maps.contains(*map)) {
-        let words = project.shared.get::<Localization>();
-        return Err(AppError::refused(words.format("MAPQRY_Is_Loading", &[&map])));
-    }
-    let maps = Arc::new(maps);
-    loads.held.retain(|held| held.strong_count() > 0);
-    loads.held.push(Arc::downgrade(&maps));
-    Ok(ClosedMaps(maps))
-}
-
 /// Loads a map into a view, or puts it in the queue when the view is loading another. One that is loading already isn't
 /// loaded twice.
 pub fn load_map(project: &mut Project, view: u32, name: &str, options: LoadOptions) -> Result<()> {
+    if project.parts.get::<DiskWriters>().is_ok_and(|writers| writers.0.lock().contains(name)) {
+        return Err(AppError::conflict(format!("{name} is being written")));
+    }
     remove_dead(project)?;
     let words = project.shared.get::<Localization>();
     let picked_before = project.parts.get::<MapViews>()?.get(view)?.map().map(str::to_owned);
@@ -271,10 +255,6 @@ fn check_params(project: &Project) -> Result<()> {
 fn start(project: &mut Project, view: u32, name: &str) -> Result<()> {
     let ticket = project.new_id();
     let loads = project.parts.get::<MapLoads>()?;
-    if loads.held.iter().filter_map(Weak::upgrade).any(|held| held.contains(name)) {
-        let words = project.shared.get::<Localization>();
-        return Err(AppError::refused(words.format("MAPQRY_Is_Written", &[&name])));
-    }
     let host = loads.host.upgrade().ok_or_else(|| AppError::not_loaded("The Map Editor isn't loaded"))?;
     let is_target = loads.views.get(&view).and_then(|loads| loads.target.as_ref()).is_some_and(|t| t.map == name);
     let args = serde_json::to_value(LoadTask { view, map: name.to_owned(), ticket })?;
@@ -305,6 +285,12 @@ struct Loaded {
 pub(super) fn run(cx: &TaskContext, args: &LoadTask) -> Result<()> {
     let loaded = guarded(|| Ok(read(cx, args))).unwrap_or_else(|error| Err(failed(cx.shared(), args, error)));
     cx.uncancellable().edit(|project| finish(project, args, loaded))
+}
+
+/// No files have been read. Complete this ticket and wake the next load
+/// before the cancelled task reports completion to observers.
+pub(super) fn cancelled(cx: &TaskContext, args: &LoadTask) -> Result<()> {
+    cx.uncancellable().edit(|project| finish(project, args, Err(AppError::cancelled())))
 }
 
 fn read(cx: &TaskContext, args: &LoadTask) -> Result<Loaded> {
@@ -432,7 +418,7 @@ fn pick_target(project: &mut Project, view: u32, target: &Target) {
     }
 }
 
-/// Goes on without the loads whose task was cancelled before it began.
+/// Goes on without loads whose workers terminated unexpectedly.
 pub(crate) fn remove_dead(project: &mut Project) -> Result<()> {
     let loads = project.parts.get::<MapLoads>()?;
     let dead = loads.dead(&project.shared);
@@ -472,5 +458,44 @@ pub(super) fn log_duplicate_ids(shared: &Shared, map: &OpenMap) {
             }
             None => drop(names.insert(number, name)),
         }
+    }
+}
+
+/// A direct map writer cannot race an open of the same file. Claims live only for the duration of
+/// the write and are released even when the task is cancelled or a disk operation fails.
+#[derive(Default)]
+struct DiskWriters(Arc<parking_lot::Mutex<HashSet<String>>>);
+impl Part for DiskWriters {}
+
+pub struct MapWriteClaim {
+    held: Arc<parking_lot::Mutex<HashSet<String>>>,
+    names: Vec<String>,
+}
+
+impl Drop for MapWriteClaim {
+    fn drop(&mut self) {
+        let mut held = self.held.lock();
+        for name in &self.names {
+            held.remove(name);
+        }
+    }
+}
+
+impl MapWriteClaim {
+    pub fn acquire(project: &mut Project, names: &[String]) -> Result<Self> {
+        let session = project.parts.get::<MapSession>()?;
+        let pending = project.parts.get::<MapLoads>()?.pending(&project.shared);
+        for name in names {
+            if session.find(name).is_some() || pending.iter().any(|(other, ..)| other == name) {
+                return Err(AppError::conflict(format!("{name} is open or being loaded")));
+            }
+        }
+        let held = &project.parts.get_or_default::<DiskWriters>().0;
+        let mut writing = held.lock();
+        if let Some(name) = names.iter().find(|name| writing.contains(*name)) {
+            return Err(AppError::conflict(format!("{name} is being written")));
+        }
+        writing.extend(names.iter().cloned());
+        Ok(Self { held: held.clone(), names: names.to_vec() })
     }
 }

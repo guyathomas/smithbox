@@ -10,7 +10,7 @@ use serde_json::{Map, Value as Json};
 use ts_rs::TS;
 use uuid::Uuid;
 
-use super::emit_to_all;
+use super::tell_all;
 
 const PINS: &str = "/.smithbox/MSB/Pinned Maps.json";
 const FILTERS: &str = "/.smithbox/MSB/Map List Filters.json";
@@ -197,7 +197,7 @@ fn pin(project: &mut Project, change: impl FnOnce(&mut BTreeSet<String>)) -> Res
     let file = PinsFile { maps: Some(pins.iter().cloned().map(Some).collect()) };
     write(project, PINS, "MAP_List_Pins_Write_Failed", &file)?;
     project.parts.get_mut::<Stored>()?.pins = pins;
-    emit_to_all(project);
+    tell_all(project);
     Ok(())
 }
 
@@ -206,7 +206,7 @@ fn change_filters<R>(project: &mut Project, change: impl FnOnce(&mut Vec<FilterS
     let result = change(file.entries.get_or_insert_default())?;
     write(project, FILTERS, "MAP_List_Filters_Write_Failed", &file)?;
     project.parts.get_mut::<Stored>()?.filters = file.entries.unwrap_or_default();
-    emit_to_all(project);
+    tell_all(project);
     Ok(result)
 }
 

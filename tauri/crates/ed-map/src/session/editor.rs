@@ -4,18 +4,16 @@ use sb_contract::{
 };
 use sb_edit::Edit;
 use sb_maps::meta::MapData;
-use sb_project::project_model::{self, ProjectModel};
+use sb_project::project_model;
 use sb_settings::Localization;
 
-use super::banks::ToolFiles;
 use super::loading::MapLoads;
 use super::navigate::navigate;
 use super::selection::select;
 use super::unloading::unload_map;
-use super::{history, saving, MapSession, MapViews, OpenMap, ViewData, EDITOR};
+use super::{history, saving, MapSession, MapViews, OpenMap, EDITOR};
 use crate::break_data::BreakTemplates;
 use crate::check_search::VanillaMaps;
-use crate::companion_banks::CompanionFiles;
 use crate::generators::LoadedGenerators;
 use crate::havok_banks::HavokFiles;
 use crate::page::{Lists, Stored};
@@ -35,22 +33,33 @@ impl Editor for MapEditor {
 
     /// The maps are loaded when the user opens them.
     fn load(&self, cx: &TaskContext) -> Result<()> {
-        let model = cx.read(|project| Ok(project.parts.get::<ProjectModel>()?.clone()))?;
-        let text = sb_core::app_host::text(cx.shared());
-        let (data, warnings) = MapData::load(model.descriptor.project_type, &model.files, &text);
-        for warning in warnings {
-            tracing::warn!("{}", warning.message);
-        }
+        // The property grid, query tools and community lists all need the same metadata.
+        // Load the files outside the project lock, before any view can query its fields.
+        let needed = cx.read(|project| {
+            if project.parts.get::<MapData>().is_ok() {
+                return Ok(None);
+            }
+            let model = project.parts.get::<project_model::ProjectModel>()?;
+            Ok(Some((model.descriptor.project_type, model.files.clone())))
+        })?;
+        let data = needed.map(|(game, files)| {
+            let (data, warnings) = MapData::load(game, &files, &sb_core::app_host::text(cx.shared()));
+            for warning in warnings {
+                tracing::warn!("{}", warning.message);
+            }
+            data
+        });
         cx.edit(|project| {
             self.unload(project);
-            project.parts.insert(data);
+            if let Some(data) = data {
+                project.parts.insert(data);
+            }
             project.parts.insert(MapSession::default());
             project.parts.insert(MapViews::default());
             project.parts.insert(MapLoads::new(cx.host()));
             project.parts.insert(PlacementRules::default());
             project.parts.insert(VanillaMaps::default());
             project.parts.insert(HavokFiles::default());
-            project.parts.insert(CompanionFiles::default());
             project.parts.insert(LoadedGenerators::default());
             project.parts.insert(BreakTemplates::default());
             project.parts.insert(Lists::default());
@@ -60,6 +69,11 @@ impl Editor for MapEditor {
     }
 
     fn unload(&self, project: &mut Project) {
+        for tool in project.shared.services::<dyn super::ToolFiles>() {
+            if let Err(error) = tool.close(project) {
+                tracing::error!("Closing map tool files failed: {error}");
+            }
+        }
         // Without it a load that is running shows nothing
         project.parts.remove::<MapLoads>();
         let maps = project.parts.get::<MapSession>().map(|session| session.maps().iter().map(OpenMap::id).collect());
@@ -74,19 +88,15 @@ impl Editor for MapEditor {
                 tracing::error!("The history of a view wasn't dropped: {error}");
             }
         }
-        let tools = project.shared.services::<dyn ToolFiles>();
-        tools.iter().for_each(|tool| tool.unload(project));
         project.parts.remove::<MapSession>();
-        project.parts.remove::<MapData>();
         project.parts.remove::<PlacementRules>();
         project.parts.remove::<VanillaMaps>();
         project.parts.remove::<HavokFiles>();
-        project.parts.remove::<CompanionFiles>();
         project.parts.remove::<LoadedGenerators>();
         project.parts.remove::<BreakTemplates>();
         project.parts.remove::<Lists>();
         project.parts.remove::<Stored>();
-        project.parts.remove::<ViewData>();
+        project.parts.remove::<super::ViewData>();
     }
 
     fn unsaved(&self, project: &Project) -> Vec<UnsavedFile> {

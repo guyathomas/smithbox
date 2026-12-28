@@ -26,6 +26,15 @@ impl HavokFiles {
         self.archives(map, kind).into_iter().flat_map(|(_, archive)| archive.there())
     }
 
+    /// Removed files still exist on disk until the map is saved. Viewports must not reload them.
+    pub fn removed_names(&self, map: DocId, kind: FileKind) -> impl Iterator<Item = &str> {
+        self.archives(map, kind)
+            .into_iter()
+            .flat_map(|(_, archive)| archive.files.iter())
+            .filter(|file| !file.is_there())
+            .map(HavokFile::name)
+    }
+
     pub fn find(&self, map: DocId, kind: FileKind, name: &str) -> Option<&HavokFile> {
         self.of(map, kind).find(|file| file.is_named(name))
     }

@@ -1,5 +1,27 @@
-//! The light of maps, which are made for this
+//! Light a real map viewport from synthetic game files. The worker builds the light tables,
+//! then the owner consumes them in the same way as it would for a presented frame.
 
+use std::fs;
+use std::path::Path;
+use std::sync::{Mutex as StdMutex, MutexGuard, PoisonError};
+use std::time::{Duration, Instant};
+
+use sb_containers::binder::{Bnd4, FileFlags};
+use sb_containers::{BinderFile, Bxf4};
+use sb_contract::services::ProjectExtension;
+use sb_contract::ProjectType;
+use sb_fields::Value;
+use sb_io::SoulsFile;
+use sb_maps::read::MapFile;
+use sb_render::gpu_core::{Gpu, GpuError, GpuOptions};
+use sb_render::scene_core::SceneSizes;
+use sb_render::textures::{TableSizes, TextureResource};
+use sb_render::viewport_host::{Card, Graphics, ViewportOwner};
+use sb_settings::ViewportSettings;
+use sb_viewport::{ViewportCamera, ViewportRect};
+
+use crate::common::{add, msb, World};
+use crate::session::{load_map, LoadOptions, MapSession};
 use sb_assets::tpf::{FloatStruct, TexType, Texture};
 use sb_assets::{Btab, BtabEntry, Tpf};
 use sb_contract::event::SettingsChanged;
@@ -15,22 +37,163 @@ use super::*;
 use crate::common::dds;
 use crate::lighting::tests::with_draw_params;
 
+// These tests share the card lock and project setup.
+#[path = "viewport.rs"]
+mod viewport;
+
 /// Not one of the games
 const NEW: &str = "m95_12_00_00";
+/// A card for one test. The validation layers can crash when two are there at a time.
+struct TestGpu(Arc<Gpu>, #[allow(dead_code)] MutexGuard<'static, ()>);
+
+/// `None`, and the test is to be left out, where there is no card at all. With `SMITHBOX_REQUIRE_GPU`, as in CI, it fails.
+fn gpu() -> Option<TestGpu> {
+    static ALONE: StdMutex<()> = StdMutex::new(());
+    let alone = ALONE.lock().unwrap_or_else(PoisonError::into_inner);
+    let opened: std::result::Result<_, GpuError> = Gpu::open(GpuOptions { validation: true, ..Default::default() });
+    match opened {
+        Ok(gpu) => Some(TestGpu(gpu, alone)),
+        Err(error) if std::env::var("SMITHBOX_REQUIRE_GPU").is_ok_and(|value| !value.is_empty()) => panic!("{error}"),
+        Err(error) => {
+            eprintln!("left out: {error}");
+            None
+        }
+    }
+}
+
+impl Drop for TestGpu {
+    fn drop(&mut self) {
+        if !std::thread::panicking() {
+            assert_eq!(self.0.errors(), [] as [String; 0]);
+        }
+    }
+}
+fn world_of(gpu: &TestGpu, game: ProjectType, files: &[(String, Vec<u8>)]) -> World {
+    let world = World::with(game, files, &[], |r| {
+        ed_preview::register(r);
+        sb_render::register(r);
+    });
+    let extensions = world.host.shared.services::<dyn ProjectExtension>();
+    let open = |project: &mut Project| extensions.iter().try_for_each(|other| other.opened(&world.host, project));
+    world.host.edit_project(world.id, open).unwrap();
+    let textures = TableSizes { textures: 64, cubes: 128, volumes: 16, fill_up: false };
+    let sizes = SceneSizes { instances: 1 << 14, grass: 960, materials: 1 << 21, bones: 1 << 12, textures };
+    world.host.shared.get::<Graphics>().set(&world.host.shared, Card::new(&gpu.0, sizes).unwrap());
+    world.host.shared.update(|settings: &mut Settings| {
+        let settings = &mut settings.map_editor;
+        settings.MapEditor_ModelLoad_Collisions = true;
+        (settings.MapEditor_Display_Low_Collision, settings.MapEditor_Display_High_Collision) = (true, false);
+    });
+    world
+}
+
+fn load(world: &World, map: &str) -> DocId {
+    let options = LoadOptions { select: true, at_once: true };
+    world.host.edit_project(world.id, |project| load_map(project, 0, map, options)).unwrap();
+    let tasks = world.host.shared.tasks();
+    while let Some(task) = tasks.list().into_iter().find(|task| task.command == "map/load-file") {
+        tasks.wait(task.id).unwrap();
+    }
+    read(world, |project| project.parts.get::<MapSession>().unwrap().find(map).unwrap().id())
+}
+
+fn read<R>(world: &World, read: impl FnOnce(&Project) -> R) -> R {
+    world.host.read_project(world.id, |project| Ok(read(project))).unwrap()
+}
+
+fn edit<R>(world: &World, edit: impl FnOnce(&mut Project) -> Result<R>) -> R {
+    world.host.edit_project(world.id, edit).unwrap()
+}
+
+fn object(world: &World, map: DocId, name: &str) -> u32 {
+    read(world, |project| {
+        let map = project.parts.get::<MapSession>().unwrap().map(map).unwrap();
+        map.objects().iter().copied().find(|id| map.name_of(*id) == name).unwrap()
+    })
+}
+#[track_caller]
+fn until(what: &str, mut is_so: impl FnMut() -> bool) {
+    let end = Instant::now() + Duration::from_secs(20);
+    while !is_so() {
+        assert!(Instant::now() < end, "never: {what}");
+        std::thread::sleep(Duration::from_millis(2));
+    }
+}
+
+fn x(x: f32) -> Vector3 {
+    Vector3::new(x, 0.0, 0.0)
+}
+
+struct Bench {
+    owner: Owner,
+    scene: Arc<Scene>,
+    camera: ViewportCamera,
+    world: World,
+    map: DocId,
+    id: ViewportId,
+    _gpu: TestGpu,
+}
+
+impl Drop for Bench {
+    fn drop(&mut self) {
+        let _ = self.world.host.edit_project(self.world.id, |project| editor::release(project, self.id));
+    }
+}
 
 impl Bench {
+    fn of(gpu: TestGpu, world: World, map: DocId) -> Self {
+        let cx = TaskContext::detached(&world.host, Some(world.id));
+        let id = open_capture(&cx, 0).unwrap();
+        let scene = cx.read(|project| editor::state::<Scene>(project, id)).unwrap();
+        let owner = Owner::new(scene.clone());
+        let camera = ViewportCamera::new(ViewportRect::new(0, 0, 200, 200), &ViewportSettings::default());
+        Self { owner, scene, camera, world, map, id, _gpu: gpu }
+    }
+
+    fn advance(&mut self) {
+        let cx = TaskContext::detached(&self.world.host, Some(self.world.id));
+        sync(cx, DrawMap { viewport: self.id, reload: false }).unwrap();
+        let settings = self.world.host.shared.get::<Settings>();
+        self.owner.advance(Instant::now(), &mut self.camera, &settings.viewport);
+    }
+
+    fn surroundings(&self) -> Surroundings<'_> {
+        self.owner.surroundings(Vector3::ZERO, &self.world.host.shared.get::<Settings>().viewport)
+    }
+
+    fn object(&self, name: &str) -> u32 {
+        object(&self.world, self.map, name)
+    }
+
+    fn bakes(&self) -> usize {
+        if self.volumes().is_none() {
+            return 0;
+        }
+        let pool = self.scene.assets.resources.default_pool();
+        (0..=1)
+            .filter(|bake| {
+                ["X", "Y", "Z", "W"].into_iter().all(|axis| {
+                    let name = format!("{NEW}_GIIV0004_{bake:02}_{axis}");
+                    pool.find::<TextureResource>(&name).get().is_some()
+                })
+            })
+            .count()
+    }
+
+    fn mesh(&self, object: u32) -> (u8, Option<Arc<LightmapBinding>>) {
+        self.scene.drawn.read().objects[&object].lighting()
+    }
     fn light(gpu: TestGpu, game: ProjectType, files: &[(String, Vec<u8>)], more: fn(&World)) -> Self {
         let world = world_of(&gpu, game, files);
         more(&world);
         let map = load(&world, if game == ProjectType::DES { "m02_00_00_00" } else { NEW });
-        let mut bench = Self::of(gpu, world, map, game);
+        let mut bench = Self::of(gpu, world, map);
         bench.set_viewport(|settings| settings.Viewport_Render_Mode = 1);
         bench
     }
 
     fn set_viewport(&mut self, change: impl FnOnce(&mut ViewportSettings)) {
         self.world.host.shared.update(|settings: &mut Settings| change(&mut settings.viewport));
-        self.open.tell();
         self.advance();
     }
 
@@ -43,15 +206,10 @@ impl Bench {
 
     /// How many volumes are shown, and what scales their light
     fn volumes(&self) -> Option<(u32, f32)> {
-        let volumes = self.owner.surroundings().tables.volumes?;
+        let volumes = self.surroundings().tables.volumes?;
         Some((volumes.entries.count, volumes.auto_exposure))
     }
-
-    fn mesh(&self, object: u32) -> MeshLook {
-        self.open.shown.lock().mesh_of(object)
-    }
 }
-
 fn texture(name: &str, size: [u32; 3], scale: Option<f32>) -> (String, Vec<u8>) {
     let float_struct = scale.map(|scale| FloatStruct { unk00: 0, values: vec![scale, 1.0, 1.0, 1.0] });
     let texture = Texture { name: name.to_owned(), bytes: dds(size).into(), float_struct, ..Default::default() };
@@ -124,7 +282,6 @@ fn volumes_follow_the_time_of_day() {
             let mut map = project.parts.get_mut::<MapSession>()?.edit(bench.map)?;
             map.set(region, &"EnvMapNumber".parse().unwrap(), Value::I16(number)).map(drop)
         });
-        bench.open.tell();
         bench.advance();
     };
     number(&mut bench, 5);
@@ -133,7 +290,7 @@ fn volumes_follow_the_time_of_day() {
     bench.until_lit("the volume is back", |bench| bench.volumes() == Some((1, 0.5)));
     bench.set_viewport(|settings| settings.Viewport_Render_Mode = 0);
     assert_eq!(bench.volumes(), None);
-    let bakes = |bench: &mut Bench| bench.owner.light.bakes().len();
+    let bakes = |bench: &mut Bench| bench.bakes();
     assert_eq!(bakes(&mut bench), 0);
 
     // With the time of day all of them can be there
@@ -143,7 +300,7 @@ fn volumes_follow_the_time_of_day() {
         settings.Viewport_Map_Lighting_Follow_Bakes = true;
         settings.Viewport_Map_Lighting_Load_All_Bakes = true;
     });
-    bench.until_lit("both are loaded", |bench| bench.owner.light.bakes().len() == 2);
+    bench.until_lit("both are loaded", |bench| bench.bakes() == 2);
 }
 
 /// A map of Bloodborne with two map pieces, one of which is in a shared lightmap, and with probes
@@ -193,9 +350,9 @@ fn map_pieces_show_their_lightmaps() {
     let Some(gpu) = gpu() else { return };
     let mut bench = Bench::light(gpu, ProjectType::BB, &with_lightmaps(), |_| {});
     let pieces = ["m000100_0000", "m000200_0000", "m000300_0000"].map(|name| bench.object(name));
-    let has = |bench: &Bench| pieces.map(|piece| bench.mesh(piece).lightmaps.is_some());
+    let has = |bench: &Bench| pieces.map(|piece| bench.mesh(piece).1.is_some());
     bench.until_lit("the lightmaps are there", |bench| has(bench) == [true, true, false]);
-    let index = |bench: &Bench, piece: u32| match bench.mesh(piece).lightmaps.as_deref() {
+    let index = |bench: &Bench, piece: u32| match bench.mesh(piece).1.as_deref() {
         Some(LightmapBinding::One(entry)) => entry.index(),
         _ => panic!(),
     };
@@ -208,7 +365,6 @@ fn map_pieces_show_their_lightmaps() {
         let mut map = project.parts.get_mut::<MapSession>()?.edit(bench.map)?;
         map.set(pieces[0], &"ModelName".parse().unwrap(), Value::String("m000300".to_owned())).map(drop)
     });
-    bench.open.tell();
     bench.advance();
     assert_eq!(has(&bench), [false, true, false]);
     bench.set_viewport(|settings| settings.Viewport_Map_Lightmaps = false);
@@ -243,16 +399,16 @@ fn parts_of_demons_souls_have_their_own_light() {
     let mut bench = Bench::light(gpu, ProjectType::DES, &[msb("m02_00_00_00", &map), cubes], with);
     bench.set_viewport(|settings| settings.Viewport_Map_Lighting = true);
     let pieces = ["m0000", "m0001", "m0002"].map(|name| bench.object(name));
-    let sets = |bench: &Bench| pieces.map(|piece| bench.mesh(piece).lighting_set);
+    let sets = |bench: &Bench| pieces.map(|piece| bench.mesh(piece).0);
     assert_eq!(sets(&bench), [0, 0, 1]);
     let suns = |bench: &Bench| {
-        let around = bench.owner.surroundings();
+        let around = bench.surroundings();
         (around.lighting.map(|light| light.sun), around.part_lighting.iter().map(|light| light.sun).collect::<Vec<_>>())
     };
     let (sun, of_parts) = suns(&bench);
     assert!(sun.is_some() && of_parts.len() == 1 && sun != Some(of_parts[0]));
     let cube_of = |bench: &Bench, light: fn(&Surroundings) -> Option<String>| {
-        let around = bench.owner.surroundings();
+        let around = bench.surroundings();
         (around.cube_texture)(&light(&around)?)
     };
     let of_view = |around: &Surroundings| around.lighting?.env.diffuse_texture.clone();
@@ -288,17 +444,24 @@ fn another_editor_borrows_the_light_of_a_map() {
         (settings.Viewport_Map_Lighting_Follow_Bakes, settings.Viewport_GI_Bake) = (false, 0);
         settings.Viewport_Map_Lighting = false;
     });
-    let scenes = read(&world, |project| MapScenes::of(project).unwrap());
-    let resources = scenes.resources(&TaskContext::detached(&world.host, Some(world.id))).unwrap();
-    let lights = EnvironmentLight::options(ProjectType::ER);
+    let cx = TaskContext::detached(&world.host, Some(world.id));
+    let resources = Assets::acquire(&cx).unwrap();
+    let lights = rendering::Preview::lights(ProjectType::ER);
     assert!(lights.volumes && lights.map);
     let options = ViewportOptions { editor: "model", game: ProjectType::ER, grids: None, lights };
     let (stage, _queue) = Stage::new(&world.host, &resources.card, options);
-    let mut light = EnvironmentLight::new(&stage, world.id, &resources.resources).unwrap();
+    // A snapshot borrows the settings of the model editor without a live viewport.
+    assert!(stage.viewport.id().is_none());
+    let preview = rendering::Preview::new(&stage, &resources);
+    let mut light = rendering::Frame::default();
+    let refresh = |light: &mut rendering::Frame| {
+        preview.sync(&cx, false, None).unwrap();
+        light.refresh(&preview);
+    };
     // Its one volume is there without a map being open
     let mut has = |what: &str, is_so: fn(&Surroundings) -> bool| {
         until(what, || {
-            light.advance();
+            refresh(&mut light);
             is_so(&light.surroundings())
         });
     };
@@ -310,18 +473,18 @@ fn another_editor_borrows_the_light_of_a_map() {
     has("the other bake is there", |around| around.tables.volumes.is_some_and(|volumes| volumes.auto_exposure == 0.25));
     set(|settings| settings.Viewport_Map_Lighting = true);
     has("the GPARAM lights it", |around| around.lighting.is_some());
-    light.advance();
-    let sun = |light: &EnvironmentLight| light.surroundings().lighting.unwrap().sun;
+    refresh(&mut light);
+    let sun = |light: &rendering::Frame| light.surroundings().lighting.unwrap().sun;
     let before = sun(&light);
     // The choice for the maps of the Map Editor is another one
     set(|settings| settings.Viewport_Map_Lighting_File = "m95_12_0002".to_owned());
-    light.advance();
+    refresh(&mut light);
     assert_eq!(sun(&light), before);
     set(|settings| settings.Viewport_Environment_Lighting_File = "m95_12_0002".to_owned());
-    light.advance();
+    refresh(&mut light);
     assert_ne!(sun(&light), before);
     assert_eq!(exposure(&light.surroundings()), Some(0.25));
     set(|settings| settings.Viewport_Render_Mode = 0);
-    light.advance();
+    refresh(&mut light);
     assert_eq!(exposure(&light.surroundings()), None);
 }

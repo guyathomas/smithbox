@@ -3,7 +3,7 @@
 /**
  * What an object of a map is, to show it anywhere.
  */
-export type EntityInfo = { id: number, kind: EntityKind, 
+export type EntityInfo = { entityId?: number, id: number, kind: EntityKind, 
 /**
  * The last part of the C# type, such as `Enemy`.
  */

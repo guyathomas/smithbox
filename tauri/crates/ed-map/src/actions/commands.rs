@@ -285,7 +285,14 @@ fn follows(project: &Project) -> bool {
 }
 
 fn create_object(project: &mut Project, args: Create) -> Result<Option<Changes>> {
-    let at = args.at.map(|[x, y, z]| Vector3::new(x, y, z));
+    let view = project.parts.get::<MapSession>()?.map(args.map)?.view();
+    let at = match args.at {
+        Some([x, y, z]) => Some(Vector3::new(x, y, z)),
+        None if args.fields.is_empty() && args.kind.has_transform() && crate::scene::stage(project, view).is_ok() => {
+            Some(crate::scene::placement(project, view)?)
+        }
+        None => None,
+    };
     if !params_of(args.kind).is_empty() {
         return run(project, |project| Ok(Some(create_rows(project, args.map, args.kind, at)?.step)));
     }

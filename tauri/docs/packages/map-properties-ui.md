@@ -1,33 +1,17 @@
-# map-properties-ui: the properties in the Map Editor
+# Map properties
 
-Crate `ed-map`, module `props`, and `ui/src/editors/map/ui/`. The panel Properties: what an object is, its fields, and what it is connected to. C#:
-`MapPropertyView`, `MapMsbPropertyView`, `MapPropertySections`, `MapVanillaCompare`.
+The Properties panel shows the selected objects, their fields, references and connections, and a comparison with the game. Its C# counterparts are `MapPropertyView`, `MapMsbPropertyView`, `MapPropertySections` and `MapVanillaCompare`.
 
-## Where
+- `ed_map::properties` registers the `map/entity` provider for the shared property grid. `map/properties/info` supplies the summary. The provider and summary watch the map and the documents that own the selected fields.
+- `ui/src/editors/map/ui/Properties.svelte` hosts the summary, grid and related information. `Field.svelte` and `PropertyInfo.svelte` render the map-specific controls. `sb-core/src/props/search.rs` implements field search, including `val:`.
+- For Dark Souls II, a generator and its location can share a grid. The location supplies duplicate columns. The provider looks up annotations in the source param, prefers merged metadata for paired rows and watches both param documents. Padding visibility follows the map field list setting.
+- A numeric flag appears as a checkbox only for 0 and 1. Other values stay editable as numbers. Enemy scale is fixed. Objects of different types can be renamed together when every object has a writable name. The field grid requires one object type. Edit param rows individually.
+- Copy Position, Rotation or Scale to keep it in Smithbox settings for other objects. The clipboard commands copy and paste vector text. A mixed value cannot replace a saved vector.
+- The options menu shows or hides selected objects, reveals them in Map Contents and frames them in the active camera. Each map view remembers its own camera.
+- Comparison shares a pending read with Map Contents and Map Data. A failed read offers Retry. Reference lists show a destination once with the names of all fields that point to it.
+- Use Rename to change an entry name. The preview counts affected fields and distinct referring objects in each map. Updating references is optional. Name changes and their effects on selection groups share a history step. Editing a community name directly writes the project list. Region shape changes keep the previous dimensions and children for undo.
+- `properties/related` resolves connections, placement bases and framing. `properties/masks.rs` handles asset masks. See [Map Data and tools](map-data-tools.md) for shared editing behavior.
 
-- Rust `props` is the property provider of the target `map` and the queries of the parts around the grid.
-- `sb-core/src/props/search.rs` is the search of fields (`val:` and the rest). It was the Model Editor's, and both use it now.
-- `ui/Properties.svelte` is the panel. `Summary` is its top, then the grid, then `Links`, `References`, `Connections` and `Compare`.
-- `ui/parts/` has the widgets of single fields: shape, light atlas, asset masks, and what a field says about itself.
+## Checks
 
-## What to know
-
-- The box of a `PropertyGrid` needs `overflow: auto`. Without it the grid covers what is below.
-- The reference fields of params, texts and other maps come from `MapData`, which the session now loads with the first map. Before, it was never loaded,
-  so the names of objects had no aliases from params.
-- A community name that is saved while a rename is unsaved belongs to the new object name.
-- "Update references when renaming" is a setting. Without it the references keep the old name, and the save check names them.
-
-## Left for others
-
-- `map-scene`: Frame, View From Here.
-- Connecting back from the other map, and Add Light Atlas Entry from the panel.
-
-## Tests
-
-`cargo test -p ed-map --test props --test param_links`, `cargo test -p sb-core --test props`, `pnpm vitest run src/editors/map/properties.test.ts` and
-`e2e/map-properties.spec.ts`, on made-up maps. No file of a real game was used.
-
-## To verify by hand
-
-G86 in [the list](../PROGRESS/to-verify.md).
+Run `cargo test --locked -p ed-map --test page --test param_links --test generators` and `cargo test --locked -p sb-core --test props`. From `ui`, run `pnpm exec vitest run src/editors/map/properties.test.ts src/editors/map/ui/viewports.test.ts`. The tests use synthetic maps. G86 and G100 in [the verification list](../PROGRESS/to-verify.md) cover installed game files.

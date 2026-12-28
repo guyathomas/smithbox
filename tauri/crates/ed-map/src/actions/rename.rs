@@ -143,27 +143,41 @@ fn follow_in_lists(project: &Project, names: &[(u32, String)]) -> Result<Vec<Cha
     let Ok(data) = project.parts.get::<MapData>() else { return Ok(Vec::new()) };
     // First all are taken, so that objects can trade their names
     let (mut taken, mut given) = (Vec::new(), Vec::new());
-    let mut renamed: Vec<(&OpenMap, HashMap<String, String>)> = Vec::new();
+    #[derive(Default)]
+    struct Moves {
+        names: HashMap<String, String>,
+        unlabelled: Vec<u32>,
+    }
+    let mut renamed: Vec<(&OpenMap, Moves)> = Vec::new();
     for (object, new) in names {
         let map = session.map_of(*object)?;
         let old = map.name_of(*object).into_owned();
         if old.is_empty() || new.is_empty() {
             continue;
         }
+        let index = renamed.iter().position(|(other, _)| other.id() == map.id()).unwrap_or_else(|| {
+            renamed.push((map, Moves::default()));
+            renamed.len() - 1
+        });
+        let moves = &mut renamed[index].1;
         if let Some(name) = data.object_names.get(map.name(), &old) {
             let of_map = |change| Change::List { map: map.name().to_owned(), change };
-            taken.push(of_map(ListChange::CommunityName { object: old.clone(), name: String::new() }));
-            given.push(of_map(ListChange::CommunityName { object: new.clone(), name: name.to_owned() }));
+            taken.push(of_map(ListChange::CommunityName { object: old.clone(), name: String::new(), owner: None }));
+            given.push(of_map(ListChange::CommunityName { object: new.clone(), name: name.to_owned(), owner: None }));
+        } else if map.entity(*object)?.entry().is_some() {
+            moves.unlabelled.push(*object);
         }
-        match renamed.iter_mut().find(|(other, _)| other.id() == map.id()) {
-            Some((_, names)) => drop(names.entry(old).or_insert_with(|| new.clone())),
-            None => renamed.push((map, HashMap::from([(old, new.clone())]))),
-        }
+        moves.names.entry(old).or_insert_with(|| new.clone());
     }
     taken.append(&mut given);
-    if project.shared.get::<Settings>().map_editor.MapEditor_MapContentGroup_AutoAdjustName {
-        for (map, names) in renamed {
-            let names = data.groups.renamed(map.name(), &names);
+    let adjust = project.shared.get::<Settings>().map_editor.MapEditor_MapContentGroup_AutoAdjustName;
+    for (map, moves) in renamed {
+        if !moves.unlabelled.is_empty() {
+            let change = ListChange::RenamedWithoutAlias(moves.unlabelled);
+            taken.push(Change::List { map: map.name().to_owned(), change });
+        }
+        if adjust {
+            let names = data.groups.renamed(map.name(), &moves.names);
             if !names.is_empty() {
                 taken.push(Change::List { map: map.name().to_owned(), change: ListChange::NamesInGroups(names) });
             }

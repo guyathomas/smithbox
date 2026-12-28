@@ -98,10 +98,7 @@ fn loose_files(source: &MapSource, folder: &str) -> Option<Listed> {
     let listed = source.model.files.fs().list(&folder);
     let listed =
         listed.map_err(|error| log(&failed(&source.text, "MAP_Data_Failed_Read_HKXBND", &source.map.name, error)));
-    let is_collision = |name: &str| {
-        name.to_ascii_lowercase().ends_with(".hkx") && matches!(Layer::of(name), Some(Layer::High | Layer::Low))
-    };
-    let names = listed.ok()?.into_iter().filter(|file| !file.is_folder && is_collision(&file.name));
+    let names = listed.ok()?.into_iter().filter(|file| !file.is_folder && Layer::is_loose(&file.name));
     let files: Vec<_> = names.map(|file| HavokFile::listed(&file.name, None, true)).collect();
     (!files.is_empty()).then_some((None, Place::Folder(folder), files))
 }

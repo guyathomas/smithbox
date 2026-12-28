@@ -24,6 +24,9 @@ const DUNGEON: &str = "m10_00_00_00";
 const TILE: &str = "m60_44_50_00";
 const NORTH: &str = "m60_44_51_00";
 
+#[path = "page/property_links.rs"]
+mod property_links;
+
 #[test]
 fn bindings() {
     sb_contract::bindings::assert_bindings("ed-map/page", ed_map::page::register);
@@ -96,6 +99,7 @@ impl World {
         let model = ProjectModel::open(&descriptor, &shared.get::<Settings>(), &text, |_| Ok(())).unwrap().0;
         let mut registry = Registry::default();
         sb_edit::register(&mut registry);
+        registry.module("sb-core/props", sb_core::props::register);
         sb_contract::register(&mut registry);
         ed_map::register(&mut registry);
         self.host = Host::new(shared, registry);
@@ -626,4 +630,193 @@ fn the_project_of_the_browser_test() {
         }
         assert!(fs::read(&file).unwrap() == *data, "{map} is old: UPDATE_FIXTURES=1");
     }
+}
+
+#[test]
+fn property_bindings() {
+    sb_contract::bindings::assert_bindings("ed-map/properties", ed_map::properties::register);
+}
+
+fn target(ids: &[u32]) -> Value {
+    json!({ "source": "map/entity", "view": 0, "objects": ids })
+}
+
+fn property_args(ids: &[u32], path: &str, text: &[&str]) -> Value {
+    json!({ "target": target(ids), "history": { "editor": "map", "view": 0 },
+        "edit": { "kind": "Set", "path": path, "text": text } })
+}
+
+#[test]
+fn rename_preview_counts_the_references_in_each_selected_map() {
+    let world = World::elden_ring();
+    for map in [DUNGEON, TILE] {
+        fs::write(world.folder.join(format!("project/map/mapstudio/{map}.msb.dcx")), map_with_references()).unwrap();
+    }
+    world.open(&[DUNGEON, TILE]);
+    let select = |ids: &[u32]| {
+        world.call("map/select", json!({"view": 0, "mode": "Replace", "objects": ids}));
+        world.call("map/properties/info", json!({"view": 0}))["rename"].clone()
+    };
+    let collision = world.object(DUNGEON, "h000100");
+    let other = world.object(TILE, "h000100");
+    let enemy = world.object(DUNGEON, "c1000_9000");
+    let one = select(&[collision]);
+    assert_eq!(one["references"], 1);
+    assert_eq!(one["referrers"], 1);
+    let tip = one["named"][0].as_str().unwrap();
+    assert!(tip.contains("c1000_9000") && tip.contains("CollisionPartName") && tip.contains("h000100"), "{tip}");
+    let both = select(&[collision, other]);
+    assert_eq!(both["references"], 2);
+    assert_eq!(both["referrers"], 2);
+    // A cached preview must follow edits and undo even when the selected IDs do not change.
+    world.call("map/object/rename", json!({"objects": [collision], "name": "h000200"}));
+    assert_eq!(select(&[collision, other])["references"], 1);
+    world.call("edit/undo", json!({"editor": "map", "view": 0}));
+    assert_eq!(select(&[collision, other]), both);
+    assert_eq!(select(&[enemy])["references"], 0);
+    let mixed = select(&[enemy, collision]);
+    assert_eq!(mixed["references"], 1);
+    assert_eq!(mixed["hasModels"], true);
+}
+
+#[test]
+fn property_grid_filters_rejects_mixed_types_and_edits_same_type_as_one_step() {
+    let world = World::elden_ring();
+    world.open(&[DUNGEON]);
+    let asset = world.object(DUNGEON, "AEG001_001_9000");
+    let other = world.object(DUNGEON, "AEG001_001_9001");
+    let enemy = world.object(DUNGEON, "c0000_9000");
+    let select = |ids: &[u32]| world.call("map/select", json!({"view": 0, "mode": "Replace", "objects": ids}));
+    let info = || world.call("map/properties/info", json!({"view":0}));
+    let grid = |ids: &[u32]| world.call("props/rows", json!({"target":target(ids), "open":[]}));
+    let rows = |ids: &[u32]| grid(ids)["rows"].as_array().unwrap().clone();
+    let search = |text: &str| world.call("map/properties/search", json!({"view":0,"text":text,"exact":true}));
+    select(&[asset, enemy]);
+    assert_eq!(info()["mixed"], true);
+    assert!(info()["rename"].is_object());
+    assert!(world.try_call("props/edit", property_args(&[asset, enemy], "Position", &["1", "2", "3"])).is_err());
+    select(&[enemy]);
+    let fields = rows(&[enemy]);
+    assert!(!fields.iter().any(|r| r["path"] == "Name"));
+    assert!(fields.iter().any(|r| r["path"] == "Scale" && r["readOnly"] == true));
+    assert!(world.try_call("props/edit", property_args(&[enemy], "Scale", &["2", "3", "4"])).is_err());
+    assert!(world.try_call("props/edit", property_args(&[enemy], "Scale.X", &["2"])).is_err());
+    assert!(world.try_call("props/edit", property_args(&[asset], "Name", &["c0000_9000"])).is_err());
+    select(&[asset, other]);
+    assert_eq!(info()["mixed"], false);
+    assert_eq!(info()["docs"], json!([world.doc(DUNGEON)]));
+    search("Position");
+    assert_eq!(rows(&[asset, other]).len(), 1);
+    let before = rows(&[asset, other])[0]["cells"][0].clone();
+    world.call("props/edit", property_args(&[asset], "Position", &["1", "2", "3"]));
+    assert_eq!(rows(&[asset, other])[0]["cells"][0]["mixed"], true);
+    world.call("props/edit", property_args(&[asset, other], "Position", &["4", "5", "6"]));
+    assert_eq!(rows(&[asset, other])[0]["cells"][0]["mixed"], false);
+    assert_eq!(rows(&[other])[0]["cells"][0]["text"], json!(["4", "5", "6"]));
+    world.call("edit/undo", json!({"editor":"map","view":0}));
+    assert_eq!(rows(&[asset, other])[0]["cells"][0]["mixed"], true);
+    world.call("edit/undo", json!({"editor":"map","view":0}));
+    assert_eq!(rows(&[asset, other])[0]["cells"][0], before);
+    search("val:AEG001_001");
+    assert_eq!(rows(&[asset])[0]["path"], "ModelName");
+    search("");
+    assert!(rows(&[asset]).len() > 1);
+}
+
+#[test]
+fn property_summary_changes_shape_with_undo_and_persists_a_community_name() {
+    let world = World::elden_ring();
+    world.open(&[DUNGEON]);
+    let first = world.object(DUNGEON, "first");
+    world.call("map/select", json!({"view": 0, "mode": "Replace", "objects": [first]}));
+    let info = || world.call("map/properties/info", json!({"view":0}));
+    let before = info()["shape"].clone();
+    assert_eq!(before, "Point");
+    let shape = |name: &str| json!({"object":first, "shape":name});
+    assert!(world.try_call("map/properties/shape", shape("Unknown")).is_err());
+    world.call("map/properties/shape", shape("Box"));
+    assert_eq!(info()["shape"], "Box");
+    world.call("props/edit", property_args(&[first], "Shape.Width", &["6.25"]));
+    world.call("map/properties/shape", shape("Sphere"));
+    world.call("edit/undo", json!({"editor":"map","view":0}));
+    assert_eq!(info()["shape"], "Box");
+    let fields = world.call("props/rows", json!({"target":target(&[first]), "open":[]}));
+    let width = fields["rows"].as_array().unwrap().iter().find(|r| r["path"] == "Shape.Width").unwrap();
+    assert_eq!(width["cells"][0]["text"][0], "6.25");
+    world.call("map/properties/community-name", json!({"object":first,"name":"The chapel"}));
+    assert_eq!(info()["community"], "The chapel");
+    world.read(|p| {
+        let model = p.parts.get::<ProjectModel>().unwrap();
+        let (data, _) = MapData::load(ProjectType::ER, &model.files, &sb_project::vfs::english());
+        assert_eq!(data.object_names.get(DUNGEON, "first"), Some("The chapel"));
+    });
+}
+
+#[test]
+fn property_grid_offers_only_shapes_the_format_can_save() {
+    let world = World::new(ProjectType::BB, &[DUNGEON], "Region");
+    world.open(&[DUNGEON]);
+    let first = world.object(DUNGEON, "first");
+    world.call("map/select", json!({"view": 0, "mode": "Replace", "objects": [first]}));
+    let info = world.call("map/properties/info", json!({"view":0}));
+    assert_eq!(info["shapes"], json!(["Point", "Circle", "Sphere", "Cylinder", "Rectangle", "Box"]));
+    assert!(world.try_call("map/properties/shape", json!({"object":first,"shape":"Composite"})).is_err());
+}
+
+#[test]
+fn data_bindings() {
+    sb_contract::assert_bindings("ed-map/data", ed_map::data::register);
+}
+
+#[test]
+fn data_table_columns_sort_filter_and_multi_edit_use_the_live_entries() {
+    let world = World::elden_ring();
+    world.open(&[DUNGEON]);
+    let map = world.doc(DUNGEON);
+    let one = world.object(DUNGEON, "AEG001_001_9000");
+    let two = world.object(DUNGEON, "AEG001_001_9001");
+    let enemy = world.object(DUNGEON, "c0000_9000");
+    let table = |patch: Value| {
+        let mut args = json!({"view":0,"map":map,"class":{"kind":"Part","name":"Asset"},
+            "text":"","exact":false,"changed":false,"issues":false,"sort":"","descending":false,"start":0,"count":50,"follow":null});
+        args.as_object_mut().unwrap().extend(patch.as_object().unwrap().clone());
+        world.call("map/data/table", args)
+    };
+    let info = world.call("map/data/info", json!({"view":0}));
+    assert_eq!(info["name"], DUNGEON);
+    let parts = info["groups"].as_array().unwrap().iter().find(|g| g["kind"] == "Part").unwrap();
+    assert_eq!(parts["count"], 3);
+    let data = table(json!({}));
+    assert_eq!(data["total"], 2);
+    assert_eq!(data["key"], "SoulsFormats.MSBE+Part+Asset");
+    assert_eq!(data["columns"][0], "ModelName");
+    assert_eq!(data["rows"][0]["object"], one);
+    let key = data["key"].as_str().unwrap().to_owned();
+    world.settings(|s| {
+        s.MapDataEditor_EntryView_Columns.insert(key, vec!["EntityID".into(), "Position".into()]);
+    });
+    let args =
+        |objects: &[u32], path: &str, text: &str| json!({"view":0,"map":map,"objects":objects,"path":path,"text":text});
+    world.call("map/data/set", args(&[one], "EntityID", "100"));
+    world.call("map/data/set", args(&[two], "EntityID", "20"));
+    let sorted = table(json!({"sort":"EntityID","count":1}));
+    assert_eq!(sorted["rows"][0]["object"], two);
+    assert_eq!(sorted["rows"][0]["index"], 1);
+    assert_eq!(sorted["rows"][0]["cells"][0]["value"], "20");
+    assert_eq!(sorted["custom"], true);
+    assert_eq!(table(json!({"text":"100","exact":true}))["total"], 1);
+    assert_eq!(table(json!({"count":1,"follow":two}))["start"], 1);
+    assert!(world.try_call("map/data/set", args(&[one, enemy], "EntityID", "200")).is_err());
+    assert!(world.try_call("map/data/set", args(&[one], "EntityID", "999999999999")).is_err());
+    assert!(world.try_call("map/data/set", args(&[one], "Name", "duplicate")).is_err());
+    world.call("map/data/set", args(&[one, two], "EntityID", "300"));
+    assert_eq!(table(json!({"issues":true}))["total"], 2);
+    let overview = world.call("map/data/overview", json!({"map":map,"view":0}));
+    assert_eq!(overview["uniqueIds"], 1);
+    assert_eq!(overview["minimum"], "300");
+    assert_eq!(overview["issues"].as_array().unwrap().iter().filter(|p| p["kind"] == "DuplicateEntityID").count(), 2);
+    world.call("edit/undo", json!({"editor":"map","view":0}));
+    let restored = table(json!({"sort":"EntityID"}));
+    assert_eq!(restored["rows"][0]["cells"][0]["value"], "20");
+    assert_eq!(restored["rows"][1]["cells"][0]["value"], "100");
 }

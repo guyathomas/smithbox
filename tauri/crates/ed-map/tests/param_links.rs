@@ -126,8 +126,11 @@ impl World {
 
 /// A map of Elden Ring with a treasure on an asset, and one without a part.
 fn with_treasure() -> MapFile {
+    with_treasure_on("AEG099_610_9000")
+}
+
+fn with_treasure_on(part: &str) -> MapFile {
     let mut map = MapFile::new(ProjectType::ER).unwrap();
-    let part = "AEG099_610_9000";
     let of_lot = |lot: i32| ("ItemLotID", sb_fields::Value::I32(lot));
     add(map.events_mut(), "Treasure", "empty", vec![of_lot(10_000_020)]);
     let holder = ("TreasurePartName", sb_fields::Value::String(part.to_owned()));
@@ -135,6 +138,35 @@ fn with_treasure() -> MapFile {
     add(map.parts_mut(), "Asset", part, vec![("ModelName", sb_fields::Value::String("AEG099_610".to_owned()))]);
     map.rebuild_models(DUNGEON);
     map
+}
+
+#[test]
+fn treasure_lookup_follows_the_current_file_until_its_map_is_open() {
+    let file = msb(DUNGEON, &with_treasure());
+    let path = file.0.clone();
+    let world = World::new(ProjectType::ER, &[file], &[("ItemLotParam_map", vec![row(10_000_010, "", &[])])]);
+    let path = world.folder.join("project").join(path);
+    let uid = world.uid("ItemLotParam_map", 10_000_010);
+    let find = || world.call("map/treasure/find", json!({ "row": uid })).unwrap();
+    let original = json!({ "map": DUNGEON, "part": "AEG099_610_9000" });
+    let changed = json!({ "map": DUNGEON, "part": "AEG099_610_9001" });
+    assert_eq!(find(), original);
+    assert_eq!(find(), original);
+    // Same path and same file size, written without a Map Editor load or save.
+    let bytes = with_treasure_on("AEG099_610_9001").to_bytes().unwrap();
+    assert_eq!(bytes.len(), fs::read(&path).unwrap().len());
+    fs::write(&path, &bytes).unwrap();
+    assert_eq!(find(), changed);
+    let empty = MapFile::new(ProjectType::ER).unwrap().to_bytes().unwrap();
+    fs::write(&path, &empty).unwrap();
+    assert_eq!(find(), Value::Null);
+    fs::write(&path, &bytes).unwrap();
+    world.call("map/load", json!({ "view": 0, "map": DUNGEON, "select": false, "atOnce": false })).unwrap();
+    for task in world.host.shared.tasks().list() {
+        let _ = world.host.shared.tasks().wait(task.id);
+    }
+    fs::write(&path, &empty).unwrap();
+    assert_eq!(find(), changed);
 }
 
 #[test]
@@ -402,6 +434,20 @@ fn a_link_with_a_variation_opens_the_map() {
     }
     let is_open = |project: &Project| Ok(project.parts.get::<ed_map::session::MapSession>()?.find(BASE).is_some());
     assert!(world.host.read_project(world.id, is_open).unwrap());
+    let variation = || {
+        world
+            .host
+            .read_project(world.id, |p| {
+                let info = ed_map::visibility::info(p, 0)?;
+                assert!(info.options.enabled);
+                Ok(info.options.variations.get(BASE).copied())
+            })
+            .unwrap()
+    };
+    assert_eq!(variation(), Some(2));
     go(&["sessionpreview", BASE, "3"]).unwrap();
+    assert_eq!(variation(), Some(3));
+    assert!(go(&["sessionpreview", BASE, "bad"]).is_err());
+    assert_eq!(variation(), Some(3));
     assert_eq!(go(&["sessionpreview"]).unwrap_err().code, ErrorCode::Invalid);
 }

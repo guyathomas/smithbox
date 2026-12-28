@@ -11,12 +11,12 @@ SoulsFormats.MSB1+Event+Sound	EntityID PartName RegionName
 SoulsFormats.MSB1+Event+SpawnPoint	EntityID PartName RegionName
 SoulsFormats.MSB1+Event+Treasure	EntityID TreasurePartName PartName RegionName
 SoulsFormats.MSB1+Event+Wind	EntityID PartName RegionName
-SoulsFormats.MSB1+Model+Collision	
-SoulsFormats.MSB1+Model+Enemy	
-SoulsFormats.MSB1+Model+MapPiece	
-SoulsFormats.MSB1+Model+Navmesh	
-SoulsFormats.MSB1+Model+Object	
-SoulsFormats.MSB1+Model+Player	
+SoulsFormats.MSB1+Model+Collision
+SoulsFormats.MSB1+Model+Enemy
+SoulsFormats.MSB1+Model+MapPiece
+SoulsFormats.MSB1+Model+Navmesh
+SoulsFormats.MSB1+Model+Object
+SoulsFormats.MSB1+Model+Player
 SoulsFormats.MSB1+Part+Collision	ModelName EntityID Position
 SoulsFormats.MSB1+Part+ConnectCollision	ModelName EntityID Position
 SoulsFormats.MSB1+Part+DummyEnemy	ModelName EntityID NPCParamID ThinkParamID
@@ -27,17 +27,17 @@ SoulsFormats.MSB1+Part+Navmesh	ModelName EntityID Position
 SoulsFormats.MSB1+Part+Object	ModelName EntityID Position
 SoulsFormats.MSB1+Part+Player	ModelName EntityID Position
 SoulsFormats.MSB1+Region	EntityID Position
-SoulsFormats.MSB2+Event+CheapMode	
-SoulsFormats.MSB2+Event+Fog	
-SoulsFormats.MSB2+Event+Light	
-SoulsFormats.MSB2+Event+MapColor	
-SoulsFormats.MSB2+Event+MapOffset	
-SoulsFormats.MSB2+Event+Shadow	
+SoulsFormats.MSB2+Event+CheapMode
+SoulsFormats.MSB2+Event+Fog
+SoulsFormats.MSB2+Event+Light
+SoulsFormats.MSB2+Event+MapColor
+SoulsFormats.MSB2+Event+MapOffset
+SoulsFormats.MSB2+Event+Shadow
 SoulsFormats.MSB2+Event+Warp	Position
-SoulsFormats.MSB2+Model+Collision	
-SoulsFormats.MSB2+Model+MapPiece	
-SoulsFormats.MSB2+Model+Navmesh	
-SoulsFormats.MSB2+Model+Object	
+SoulsFormats.MSB2+Model+Collision
+SoulsFormats.MSB2+Model+MapPiece
+SoulsFormats.MSB2+Model+Navmesh
+SoulsFormats.MSB2+Model+Object
 SoulsFormats.MSB2+Part+Collision	ModelName Position
 SoulsFormats.MSB2+Part+ConnectCollision	ModelName Position
 SoulsFormats.MSB2+Part+MapPiece	ModelName Position
@@ -61,13 +61,13 @@ SoulsFormats.MSB3+Event+PatrolInfo	EntityID PartName
 SoulsFormats.MSB3+Event+PlatoonInfo	EntityID PartName
 SoulsFormats.MSB3+Event+PseudoMultiplayer	EntityID PartName
 SoulsFormats.MSB3+Event+Treasure	EntityID TreasurePartName PartName
-SoulsFormats.MSB3+Layer	
-SoulsFormats.MSB3+Model+Collision	
-SoulsFormats.MSB3+Model+Enemy	
-SoulsFormats.MSB3+Model+MapPiece	
-SoulsFormats.MSB3+Model+Object	
-SoulsFormats.MSB3+Model+Other	
-SoulsFormats.MSB3+Model+Player	
+SoulsFormats.MSB3+Layer
+SoulsFormats.MSB3+Model+Collision
+SoulsFormats.MSB3+Model+Enemy
+SoulsFormats.MSB3+Model+MapPiece
+SoulsFormats.MSB3+Model+Object
+SoulsFormats.MSB3+Model+Other
+SoulsFormats.MSB3+Model+Player
 SoulsFormats.MSB3+Part+Collision	ModelName EntityID Position
 SoulsFormats.MSB3+Part+ConnectCollision	ModelName EntityID Position
 SoulsFormats.MSB3+Part+DummyEnemy	ModelName EntityID NPCParamID ThinkParamID
@@ -95,7 +95,7 @@ SoulsFormats.MSB3+Region+SpawnPoint	EntityID Position
 SoulsFormats.MSB3+Region+WarpPoint	EntityID Position
 SoulsFormats.MSB3+Region+WindArea	EntityID Position
 SoulsFormats.MSB3+Region+WindSFX	EntityID Position
-SoulsFormats.MSB3+Route	
+SoulsFormats.MSB3+Route
 SoulsFormats.MSBB+Event+DarkLock	EntityID PartName RegionName
 SoulsFormats.MSBB+Event+Environment	EntityID PartName RegionName
 SoulsFormats.MSBB+Event+Generator	EntityID PartName RegionName
@@ -112,14 +112,14 @@ SoulsFormats.MSBB+Event+Sound	EntityID PartName RegionName
 SoulsFormats.MSBB+Event+SpawnPoint	EntityID PartName RegionName
 SoulsFormats.MSBB+Event+Treasure	EntityID TreasurePartName PartName RegionName
 SoulsFormats.MSBB+Event+WindSFX	EntityID PartName RegionName
-SoulsFormats.MSBB+Model+Collision	
-SoulsFormats.MSBB+Model+Enemy	
-SoulsFormats.MSBB+Model+Item	
-SoulsFormats.MSBB+Model+MapPiece	
-SoulsFormats.MSBB+Model+Navmesh	
-SoulsFormats.MSBB+Model+Object	
-SoulsFormats.MSBB+Model+Other	
-SoulsFormats.MSBB+Model+Player	
+SoulsFormats.MSBB+Model+Collision
+SoulsFormats.MSBB+Model+Enemy
+SoulsFormats.MSBB+Model+Item
+SoulsFormats.MSBB+Model+MapPiece
+SoulsFormats.MSBB+Model+Navmesh
+SoulsFormats.MSBB+Model+Object
+SoulsFormats.MSBB+Model+Other
+SoulsFormats.MSBB+Model+Player
 SoulsFormats.MSBB+Part+Collision	ModelName EntityID Position
 SoulsFormats.MSBB+Part+ConnectCollision	ModelName EntityID Position
 SoulsFormats.MSBB+Part+DummyEnemy	ModelName EntityID NPCParamID ThinkParamID
@@ -138,12 +138,12 @@ SoulsFormats.MSBD+Event+SFX	EntityID PartName RegionName
 SoulsFormats.MSBD+Event+Sound	EntityID PartName RegionName
 SoulsFormats.MSBD+Event+Treasure	EntityID TreasurePartName PartName RegionName
 SoulsFormats.MSBD+Event+Wind	EntityID PartName RegionName
-SoulsFormats.MSBD+Model+Collision	
-SoulsFormats.MSBD+Model+Enemy	
-SoulsFormats.MSBD+Model+MapPiece	
-SoulsFormats.MSBD+Model+Navmesh	
-SoulsFormats.MSBD+Model+Object	
-SoulsFormats.MSBD+Model+Player	
+SoulsFormats.MSBD+Model+Collision
+SoulsFormats.MSBD+Model+Enemy
+SoulsFormats.MSBD+Model+MapPiece
+SoulsFormats.MSBD+Model+Navmesh
+SoulsFormats.MSBD+Model+Object
+SoulsFormats.MSBD+Model+Player
 SoulsFormats.MSBD+Part+Collision	ModelName EntityID Position
 SoulsFormats.MSBD+Part+ConnectCollision	ModelName EntityID Position
 SoulsFormats.MSBD+Part+DummyEnemy	ModelName EntityID NPCParamID Position
@@ -167,11 +167,11 @@ SoulsFormats.MSBE+Event+PseudoMultiplayer	EntityID PartName RegionName
 SoulsFormats.MSBE+Event+RetryPoint	EntityID PartName RegionName
 SoulsFormats.MSBE+Event+SignPool	EntityID PartName RegionName
 SoulsFormats.MSBE+Event+Treasure	EntityID TreasurePartName ItemLotID PartName
-SoulsFormats.MSBE+Model+Asset	
-SoulsFormats.MSBE+Model+Collision	
-SoulsFormats.MSBE+Model+Enemy	
-SoulsFormats.MSBE+Model+MapPiece	
-SoulsFormats.MSBE+Model+Player	
+SoulsFormats.MSBE+Model+Asset
+SoulsFormats.MSBE+Model+Collision
+SoulsFormats.MSBE+Model+Enemy
+SoulsFormats.MSBE+Model+MapPiece
+SoulsFormats.MSBE+Model+Player
 SoulsFormats.MSBE+Part+Asset	ModelName EntityID Position
 SoulsFormats.MSBE+Part+Collision	ModelName EntityID Position
 SoulsFormats.MSBE+Part+ConnectCollision	ModelName EntityID Position
@@ -218,9 +218,9 @@ SoulsFormats.MSBE+Region+WindSFX	EntityID Position
 SoulsFormats.MSBE+Region+WorldMapDiscoveryPoint	EntityID Position
 SoulsFormats.MSBE+Region+WorldMapPoint	EntityID Position
 SoulsFormats.MSBE+Region+WorldMapReentryPoint	EntityID Position
-SoulsFormats.MSBE+Route+MufflingBoxLink	
-SoulsFormats.MSBE+Route+MufflingPortalLink	
-SoulsFormats.MSBE+Route+Other	
+SoulsFormats.MSBE+Route+MufflingBoxLink
+SoulsFormats.MSBE+Route+MufflingPortalLink
+SoulsFormats.MSBE+Route+Other
 SoulsFormats.MSBS+Event+AutoDrawGroupCollision	EntityID PartName RegionName
 SoulsFormats.MSBS+Event+Generator	EntityID PartName RegionName
 SoulsFormats.MSBS+Event+GrassLodParam	EntityID PartName RegionName
@@ -235,11 +235,11 @@ SoulsFormats.MSBS+Event+ResourceItemInfo	EntityID PartName RegionName
 SoulsFormats.MSBS+Event+SkitInfo	EntityID PartName RegionName
 SoulsFormats.MSBS+Event+Talk	EntityID PartName RegionName
 SoulsFormats.MSBS+Event+Treasure	EntityID TreasurePartName ItemLotID PartName
-SoulsFormats.MSBS+Model+Collision	
-SoulsFormats.MSBS+Model+Enemy	
-SoulsFormats.MSBS+Model+MapPiece	
-SoulsFormats.MSBS+Model+Object	
-SoulsFormats.MSBS+Model+Player	
+SoulsFormats.MSBS+Model+Collision
+SoulsFormats.MSBS+Model+Enemy
+SoulsFormats.MSBS+Model+MapPiece
+SoulsFormats.MSBS+Model+Object
+SoulsFormats.MSBS+Model+Player
 SoulsFormats.MSBS+Part+Collision	ModelName EntityID Position
 SoulsFormats.MSBS+Part+ConnectCollision	ModelName EntityID Position
 SoulsFormats.MSBS+Part+DummyEnemy	ModelName EntityID NPCParamID ThinkParamID
@@ -268,8 +268,8 @@ SoulsFormats.MSBS+Region+SpawnPoint	EntityID Position
 SoulsFormats.MSBS+Region+WarpPoint	EntityID Position
 SoulsFormats.MSBS+Region+WindArea	EntityID Position
 SoulsFormats.MSBS+Region+WindSFX	EntityID Position
-SoulsFormats.MSBS+Route+MufflingBoxLink	
-SoulsFormats.MSBS+Route+MufflingPortalLink	
+SoulsFormats.MSBS+Route+MufflingBoxLink
+SoulsFormats.MSBS+Route+MufflingPortalLink
 SoulsFormats.MSB_AC6+Event+Generator	EntityID RegionName
 SoulsFormats.MSB_AC6+Event+MapGimmick	EntityID RegionName
 SoulsFormats.MSB_AC6+Event+MapOffset	EntityID RegionName
@@ -277,12 +277,12 @@ SoulsFormats.MSB_AC6+Event+Other	EntityID RegionName
 SoulsFormats.MSB_AC6+Event+PatrolRoute	EntityID RegionName
 SoulsFormats.MSB_AC6+Event+PlatoonInfo	EntityID RegionName
 SoulsFormats.MSB_AC6+Event+Treasure	EntityID TreasurePartName ItemLotID RegionName
-SoulsFormats.MSB_AC6+Layer	
-SoulsFormats.MSB_AC6+Model+Asset	
-SoulsFormats.MSB_AC6+Model+Collision	
-SoulsFormats.MSB_AC6+Model+Enemy	
-SoulsFormats.MSB_AC6+Model+MapPiece	
-SoulsFormats.MSB_AC6+Model+Player	
+SoulsFormats.MSB_AC6+Layer
+SoulsFormats.MSB_AC6+Model+Asset
+SoulsFormats.MSB_AC6+Model+Collision
+SoulsFormats.MSB_AC6+Model+Enemy
+SoulsFormats.MSB_AC6+Model+MapPiece
+SoulsFormats.MSB_AC6+Model+Player
 SoulsFormats.MSB_AC6+Part+Asset	ModelName EntityID Position
 SoulsFormats.MSB_AC6+Part+Collision	ModelName EntityID Position
 SoulsFormats.MSB_AC6+Part+ConnectCollision	ModelName EntityID Position
@@ -319,7 +319,7 @@ SoulsFormats.MSB_AC6+Region+TopdownView	EntityID Position
 SoulsFormats.MSB_AC6+Region+WindPlacement	EntityID Position
 SoulsFormats.MSB_AC6+Region+WindSFX	EntityID Position
 SoulsFormats.MSB_AC6+Region+WwiseEnvironmentSound	EntityID Position
-SoulsFormats.MSB_AC6+Route	
+SoulsFormats.MSB_AC6+Route
 SoulsFormats.MSB_NR+Event+AutoDrawGroup	EntityID PartName RegionName
 SoulsFormats.MSB_NR+Event+BirdRoute	EntityID PartName RegionName
 SoulsFormats.MSB_NR+Event+Generator	EntityID PartName RegionName
@@ -336,13 +336,13 @@ SoulsFormats.MSB_NR+Event+SignPuddle	EntityID PartName RegionName
 SoulsFormats.MSB_NR+Event+TalkInfo	EntityID PartName RegionName
 SoulsFormats.MSB_NR+Event+TeamFight	EntityID PartName RegionName
 SoulsFormats.MSB_NR+Event+Treasure	EntityID TreasurePartName ItemLotID PartName
-SoulsFormats.MSB_NR+Model+Asset	
-SoulsFormats.MSB_NR+Model+Collision	
-SoulsFormats.MSB_NR+Model+Enemy	
-SoulsFormats.MSB_NR+Model+MapPiece	
-SoulsFormats.MSB_NR+Model+Player	
-SoulsFormats.MSB_NR+Model+UniqueAsset	
-SoulsFormats.MSB_NR+Model+UniqueCharacter	
+SoulsFormats.MSB_NR+Model+Asset
+SoulsFormats.MSB_NR+Model+Collision
+SoulsFormats.MSB_NR+Model+Enemy
+SoulsFormats.MSB_NR+Model+MapPiece
+SoulsFormats.MSB_NR+Model+Player
+SoulsFormats.MSB_NR+Model+UniqueAsset
+SoulsFormats.MSB_NR+Model+UniqueCharacter
 SoulsFormats.MSB_NR+Part+Asset	ModelName EntityData.EntityID Position EntityData.Variation EntityData.RandomAppearParamID
 SoulsFormats.MSB_NR+Part+Collision	ModelName EntityData.EntityID Position EntityData.Variation EntityData.RandomAppearParamID
 SoulsFormats.MSB_NR+Part+ConnectCollision	ModelName EntityData.EntityID Position EntityData.Variation EntityData.RandomAppearParamID
@@ -402,6 +402,6 @@ SoulsFormats.MSB_NR+Region+WindSFX	Common_EntityID Position
 SoulsFormats.MSB_NR+Region+WorldMapDiscoveryPoint	Common_EntityID Position
 SoulsFormats.MSB_NR+Region+WorldMapPoint	Common_EntityID Position
 SoulsFormats.MSB_NR+Region+WorldMapReentryPoint	Common_EntityID Position
-SoulsFormats.MSB_NR+Route+MufflingBoxLink	
-SoulsFormats.MSB_NR+Route+MufflingPortalLink	
-SoulsFormats.MSB_NR+Route+Other	
+SoulsFormats.MSB_NR+Route+MufflingBoxLink
+SoulsFormats.MSB_NR+Route+MufflingPortalLink
+SoulsFormats.MSB_NR+Route+Other

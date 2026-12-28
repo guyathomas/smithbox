@@ -100,6 +100,7 @@ impl World {
         let mut registry = Registry::default();
         sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
+        registry.module("sb-core/props", sb_core::props::register);
         registry.module("ed-param/bank", ed_param::bank::register);
         ed_map::register(&mut registry);
         let host = Host::new(shared, registry);
@@ -442,6 +443,26 @@ fn rows_go_to_other_maps() {
     assert_eq!(world.saved_ids(MapParam::Generator, MAP), [10, 40, 50, 20]);
     assert!(world.undo());
     assert!((world.objects(MAP), world.objects(OTHER), world.rows()) == before);
+}
+
+#[test]
+fn generator_properties_follow_both_source_params_and_the_map() {
+    let world = World::new(&case("plain"), &[MAP]);
+    let generator = world.find(MAP, "generator_10");
+    world.call("map/select", json!({"view":0,"objects":[generator],"mode":"Replace"}));
+    let info = world.call("map/properties/info", json!({"view":0}));
+    let target = json!({"source":"map/entity","objects":[generator],"view":0});
+    let grid = world.call("props/rows", json!({"target":target,"open":[]}));
+    assert!(!grid["rows"].as_array().unwrap().is_empty());
+    let docs = info["docs"].as_array().unwrap();
+    assert_eq!(docs.len(), 3);
+    assert!(docs.contains(&json!(world.doc(MAP))));
+    world.read(|project| {
+        let bank = &project.parts.get::<ParamBanks>().unwrap().primary;
+        for kind in [MapParam::Generator, MapParam::GeneratorLocation] {
+            assert!(docs.contains(&json!(bank.map_param(kind, MAP).unwrap().id)));
+        }
+    });
 }
 
 #[test]

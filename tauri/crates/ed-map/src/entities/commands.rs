@@ -38,6 +38,9 @@ pub struct OfObjects {
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct EntityInfo {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub entity_id: Option<u32>,
     pub id: u32,
     pub kind: EntityKind,
     /// The last part of the C# type, such as `Enemy`.
@@ -57,6 +60,7 @@ impl EntityInfo {
         let entity = map.entity(id)?;
         let places = Places::of(project, map);
         Ok(Self {
+            entity_id: map.fields(id).map(sb_maps::read::entity_id_u32).filter(|id| *id != 0 && *id != u32::MAX),
             id,
             kind: entity.kind(),
             type_name: map.type_name(id)?,
