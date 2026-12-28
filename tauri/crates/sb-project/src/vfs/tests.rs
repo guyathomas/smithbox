@@ -12,9 +12,13 @@ mod common;
 use common::TempFolder;
 
 fn open(folder: &TempFolder) -> (ProjectFiles, Vec<Warning>) {
+    open_with_game(folder, "game")
+}
+
+fn open_with_game(folder: &TempFolder, game: &str) -> (ProjectFiles, Vec<Warning>) {
     let descriptor = Descriptor {
         project_path: folder.path("project").display().to_string(),
-        data_path: folder.path("game").display().to_string(),
+        data_path: folder.path(game).display().to_string(),
         project_type: ProjectType::DES,
         ..Descriptor::default()
     };
@@ -525,6 +529,28 @@ fn grouped_writes_reject_duplicate_names_before_touching_the_project() {
         assert!(!files.project().exists(&extra));
     }
     assert!(leftovers(&folder).is_empty());
+}
+
+#[test]
+fn grouped_writes_cannot_use_a_backup_as_a_folder() {
+    for (game, suffix) in [("game", "prev"), ("project", "bak")] {
+        let folder = project();
+        folder.put("project/map/existing", "original");
+        let (files, _) = open_with_game(&folder, game);
+        let file = path("/map/existing");
+        for name in ["existing", "EXISTING"] {
+            let other = path(&format!("/map/{name}.{suffix}/child"));
+            let result = files.write_all(&[(&file, b"new"), (&other, b"child")], &EVERYTHING);
+            assert_eq!(result.unwrap_err().code, ErrorCode::Conflict, "{other}");
+            assert_eq!(folder.text("project/map/existing").as_deref(), Some("original"));
+            assert!(!folder.path(&format!("project/map/{name}.{suffix}")).exists());
+            assert!(leftovers(&folder).is_empty());
+        }
+        let other = path(&format!("/map/existing.{suffix}/child"));
+        files.write_all(&[(&file, b"new"), (&other, b"child")], &WriteOptions::NO_COPIES).unwrap();
+        assert_eq!(folder.text("project/map/existing").as_deref(), Some("new"));
+        assert_eq!(folder.text(&format!("project/map/existing.{suffix}/child")).as_deref(), Some("child"));
+    }
 }
 
 #[test]

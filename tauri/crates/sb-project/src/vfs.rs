@@ -409,12 +409,14 @@ impl ProjectFiles {
                 return Err(AppError::internal(format!("{path} can't be written in this way")));
             }
         }
+        // A backup cannot also serve as a parent directory for another member.
+        let backup = |key: &str| {
+            let of_member = |suffix| key.strip_suffix(suffix).is_some_and(|file| keys.contains(file));
+            options.prev && (of_member(".prev") || self.0.is_game_folder && of_member(".bak"))
+        };
         for path in &paths {
             let key = path.key();
-            let collides = |suffix| key.strip_suffix(suffix).is_some_and(|file| keys.contains(file));
-            if key.match_indices('/').any(|(at, _)| keys.contains(&key[..at]))
-                || options.prev && (collides(".prev") || self.0.is_game_folder && collides(".bak"))
-            {
+            if backup(key) || key.match_indices('/').any(|(at, _)| keys.contains(&key[..at]) || backup(&key[..at])) {
                 return Err(AppError::conflict(format!("{path} would overlap another file in the same save.")));
             }
         }

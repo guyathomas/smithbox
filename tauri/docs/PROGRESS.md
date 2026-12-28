@@ -238,6 +238,10 @@ The collision reader gathers placed mesh triangles and their material keys for t
 
 The map name table supports restoring a complete saved file, including duplicate IDs and unknown data. Updating one object changes each matching entry. Editor importers can reuse the project locator’s map ID check.
 
+## Reserve backup names before writing
+
+A grouped save refuses an output routed through another member’s backup path before it creates directories. Tests cover case differences, .prev, game-folder .bak and saves that disable backups.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
