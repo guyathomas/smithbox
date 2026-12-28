@@ -352,6 +352,12 @@ A reply to an older project selection is ignored if that project has closed,
 is loading again, or has been replaced. All 40 shell tests passed, including
 these three cases. See G180.
 
+## The GPARAM member being saved
+
+An opened lighting file remembers its binder member. A missing or ambiguous
+member stops a save, including when a text file has the same stem. The legacy
+fallback still opens a readable GPARAM. See W46.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
