@@ -55,7 +55,7 @@ struct OfEffectDoc {
 }
 
 /// Finds the effects, and shows the one that a link asked for before they were there.
-fn index(cx: &TaskContext) -> Result<()> {
+pub fn index(cx: &TaskContext) -> Result<()> {
     core::index(cx)?;
     cx.edit(|project| {
         // The list can only read what is there

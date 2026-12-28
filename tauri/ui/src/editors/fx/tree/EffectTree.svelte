@@ -23,6 +23,7 @@
   import type { FxTreeItem } from '../../../bindings/ed-fx/ui_tree'
   import { item } from '../ui/menus'
   import { run, useEffects, useSettings } from '../ui/shared.svelte'
+  import { usePlayback } from '../viewport/playback.svelte'
   import DeleteState from './DeleteState.svelte'
   import Extract from './Extract.svelte'
   import Inline from './Inline.svelte'
@@ -31,6 +32,8 @@
   import SaveTemplate from './SaveTemplate.svelte'
 
   const effects = useEffects()
+  const player = usePlayback()
+  const frame = () => void player.active?.send({ kind: 'frame', selected: true })
   const { api, view, shared, scan } = effects
   const settings = useSettings()
   const at = { view: view.view }
@@ -76,6 +79,7 @@
   }
   const show: TreeActions['show'] = (node, how) => run(api.call('fx/tree/show', { ...at, node, how }))
   const actions: TreeActions = {
+    frame,
     edit: (edit) => run(change(edit)),
     copy: (item) => run(copy(item)),
     cut: (item) => run(copy(item).then(() => change({ kind: 'delete', item }))),
@@ -185,6 +189,7 @@
   }
   const context = 'fx/tree'
   defineShortcuts([
+    { id: 'Frame', context, run: onSelected(frame) },
     {
       id: 'Copy',
       context,

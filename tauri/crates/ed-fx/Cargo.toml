@@ -7,6 +7,12 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+ed-map.workspace = true
+ed-preview.workspace = true
+sb-render.workspace = true
+sb-resources.workspace = true
+sb-anim = { path = "../sb-anim" }
+sb-viewport = { path = "../sb-viewport" }
 ed-param.workspace = true
 ed-project.workspace = true
 ed-tae.workspace = true

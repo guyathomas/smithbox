@@ -118,6 +118,12 @@ impl FxView {
 }
 
 impl FxViews {
+    /// The view that follows links and receives external edits.
+    pub fn active(&self) -> Result<u32> {
+        self.get(self.active)?;
+        Ok(self.active)
+    }
+
     /// `NotFound` when it is closed.
     pub fn get(&self, view: u32) -> Result<&FxView> {
         self.views.get(view as usize).and_then(Option::as_ref).ok_or_else(closed)

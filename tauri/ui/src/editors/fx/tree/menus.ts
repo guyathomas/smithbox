@@ -7,6 +7,7 @@ import type { FxSettings } from '../ui/shared.svelte'
 
 /** What can be done with a part. `item` is that of the row. */
 export interface TreeActions {
+  frame: () => void
   edit: (edit: FxTreeEdit) => void
   copy: (item: number) => void
   cut: (item: number) => void
@@ -125,6 +126,7 @@ function nodeMenu(node: FxTreeItem, info: FxTreeInfo, act: TreeActions, { clipbo
       act.show(id, node.isHidden ? 'Show' : 'Hide'),
     ),
     withTip('FX_EffectTree_Solo', () => act.show(id, 'Solo')),
+    withTip('FX_EffectTree_Frame', act.frame, { shortcut: 'Frame' }),
     withTip('FX_EffectTree_Edit_Note', () => act.editNote(node)),
     ...(proxy
       ? [
