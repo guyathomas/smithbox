@@ -85,6 +85,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
                 _ => ParamViews::default(),
             };
             project.parts.insert(assets);
+            project.parts.insert(crate::ui_shell_lists::ParamListIds::default());
             project.parts.insert(banks);
             project.parts.insert(views);
             ParamViews::announce(project);

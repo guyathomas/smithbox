@@ -125,6 +125,7 @@ impl Context {
 fn run(cx: &TaskContext, change: Option<Change>) -> Result<Panel> {
     let lock = cx.edit(|project| Ok(project.parts.get_or_default::<CategoryWrites>().0.clone()))?;
     let _writing = lock.lock();
+    cx.check()?;
     let (game, files, mut params) = cx.read(|project| {
         let model = project.parts.get::<ProjectModel>()?;
         project.parts.get::<ParamAssets>()?;
@@ -148,6 +149,7 @@ fn run(cx: &TaskContext, change: Option<Change>) -> Result<Panel> {
         if change.revision != catalog.revision {
             return Err(ctx.changed());
         }
+        cx.check()?;
         catalog.apply(&ctx, change.action)?;
         catalog = Catalog::read(&ctx)?;
     }
@@ -159,6 +161,7 @@ fn run(cx: &TaskContext, change: Option<Change>) -> Result<Panel> {
         let active = &mut project.parts.get_mut::<ParamAssets>()?.categories;
         if !active.iter().eq(categories.iter()) {
             *active = categories;
+            project.parts.get_or_default::<crate::ui_shell_lists::ParamListIds>().revision = project.new_id();
             pins_changed(project)?;
         }
         Ok(())

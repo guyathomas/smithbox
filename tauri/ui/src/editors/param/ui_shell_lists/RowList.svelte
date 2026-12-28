@@ -4,6 +4,7 @@
   import { ApiError, onEvent, platform, resource, useProject, type ListRow } from '$lib/api'
   import {
     afterSelecting,
+    Button,
     confirm,
     EmptyState,
     ErrorPanel,
@@ -44,7 +45,6 @@
   })
   const panel = $derived(answer.value)
   const param = $derived(panel?.param ?? null)
-  const outdated = listOutdated(api.id, () => view.view)
   const marks = rowMarks(() => param)
 
   // They change only with the param
@@ -76,6 +76,11 @@
     }
   }
   const searched = $derived(asked?.param === param ? asked.text : (panel?.search ?? ''))
+  const outdated = listOutdated(
+    api.id,
+    () => view.view,
+    () => searched,
+  )
   $effect(() => {
     if (asked?.text === panel?.search) asked = undefined
   })
@@ -361,7 +366,7 @@
       class={wrap && column === 1 ? 'wrapped' : 'kit-cut'}
       onclick={(event) => void editInline(event, row, column, pinned)}
     >
-      <Marked {marks} {row} enabled={!hasBackground}>{row.cells[column] || '\u00a0'}</Marked>
+      <Marked {marks} {row}>{row.cells[column] || '\u00a0'}</Marked>
       {#if column === 1 && textOf(row) !== undefined}<span class="text">&lt;{textOf(row)}&gt;</span>{/if}
     </span>
   {/if}
@@ -448,6 +453,14 @@
         onclick={actions.add}
       />
     </div>
+    {#if panel.hiddenSelected > 0}
+      <div class="selection">
+        <span role="status">{t('PARAM_RowWindow_Hidden_Selection', panel.selected, panel.hiddenSelected)}</span>
+        <Button onclick={() => onSelected(() => api.call('param/rows/keep-visible', { view: view.view }))}>
+          {t('PARAM_RowWindow_Keep_Visible')}
+        </Button>
+      </div>
+    {/if}
     <div class={['line', 'header', isComparing && 'comparing', hasChances && 'chances']}>
       <span>{t('PARAM_RowWindow_Col_ID')}</span>
       <span class="name">
@@ -628,16 +641,22 @@
     white-space: nowrap;
   }
 
-  .marked[data-status='Modified'] {
-    background: color-mix(in srgb, var(--ImGui_Vanilla_Modified_Text) 25%, transparent);
+  .selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 0.3rem 0.3rem;
+    color: var(--kit-warning);
   }
 
+  .marked[data-status='Modified'],
   .marked[data-status='Added'] {
-    background: color-mix(in srgb, var(--ImGui_Vanilla_Added_Text) 25%, transparent);
+    background: var(--ParamRowDiffBackgroundColor);
   }
 
   .marked[data-filtered='true'] {
-    background: color-mix(in srgb, var(--ParamRowModifiedFilterBackgroundColor) 70%, transparent);
+    background: var(--ParamRowModifiedFilterBackgroundColor);
   }
 
   .text {

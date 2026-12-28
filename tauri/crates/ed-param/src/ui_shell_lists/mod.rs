@@ -10,6 +10,7 @@ use serde_json::Value as Json;
 
 use crate::edit_core::{ParamViews, HISTORY};
 
+pub(crate) use params::ParamListIds;
 pub use rows::{rows_text, RowJump, RowLink, RowText};
 
 pub fn register(r: &mut Registry) {

@@ -49,9 +49,11 @@ fn category_saves_update_the_lists_and_the_same_categories_load_after_reopening(
     let world = World::new();
     let initial = world.categories();
     assert_eq!(initial["language"], "English");
+    let revision = world.panel("params")["categoryRevision"].clone();
     assert_eq!(initial["projectFiles"], 0);
     let name = "../Actors:敵";
     let added = world.change_category(&initial, add(name)).unwrap();
+    assert_ne!(world.panel("params")["categoryRevision"], revision);
     assert_eq!(entry(&added, name).unwrap()["params"], json!(["NpcParam"]));
     assert_eq!(world.params(json!({ "view": 0 }))[..2], [format!("#{name}"), "NpcParam".to_owned()]);
     assert!(world.change_category(&added, add(name)).is_err());
@@ -59,6 +61,30 @@ fn category_saves_update_the_lists_and_the_same_categories_load_after_reopening(
         json!({ "kind": "Save", "key": name, "name": "Characters", "params": ["NpcParam"], "position": "Bottom" });
     let saved = world.change_category(&added, edit).unwrap();
     assert_eq!(entry(&saved, name).unwrap()["position"], "Bottom");
+    let (list, rows) = world.open("param/params", json!({ "view": 0 }));
+    let occurrences: Vec<_> = rows.iter().filter(|row| row["cells"][1] == "NpcParam").collect();
+    assert_eq!(occurrences.len(), 2);
+    let first = &occurrences[0]["id"];
+    let copy = &occurrences[1]["id"];
+    assert_ne!(first, copy);
+    assert_eq!(occurrences[1]["cells"][4], first.to_string());
+    let heading = rows.iter().position(|row| row["cells"][0] == "Characters").unwrap();
+    assert_eq!(&rows[heading + 1]["id"], copy);
+    world
+        .call("list/select", json!({ "list": list, "rows": { "kind": "One", "id": copy }, "mode": "Replace" }))
+        .unwrap();
+    assert_eq!(&world.panel("params")["active"], first);
+    assert_eq!(&world.panel("params")["activeCopy"], copy);
+    assert_eq!(world.panel("rows")["paramName"], "NpcParam");
+    let (_, reopened) = world.open("param/params", json!({ "view": 0 }));
+    for id in [first, copy] {
+        let row = reopened.iter().find(|row| &row["id"] == id).unwrap();
+        assert_eq!(row["selected"], true);
+        assert_eq!(row["active"], id == copy);
+    }
+    let (_, collapsed) = world.open("param/params", json!({ "view": 0, "closed": [rows[heading]["id"]] }));
+    assert_eq!(collapsed.iter().find(|row| &row["id"] == first).unwrap()["active"], true);
+    assert_eq!(world.panel("params")["activeCopy"], Json::Null);
     let mut files = files();
     for file in fs::read_dir(world.folder.join(FOLDER)).unwrap() {
         let file = file.unwrap();

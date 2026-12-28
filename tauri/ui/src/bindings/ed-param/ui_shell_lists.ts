@@ -48,7 +48,11 @@ pins: Array<string>,
 /**
  * The param or stay param that the view shows.
  */
-active: DocId | null, version: number, docs: Array<DocId>, };
+active: DocId | null, 
+/**
+ * The occurrence chosen in the main list if the same param is in several categories.
+ */
+activeCopy?: number, categoryRevision: number, version: number, docs: Array<DocId>, };
 
 export type PinParam = { 
 /**
@@ -94,6 +98,10 @@ searchError: string | null,
  * How many rows pass the search.
  */
 found: number, total: number, active: RowInfo | null, selected: number, 
+/**
+ * Selected rows missing from both the filtered list and the visible pins.
+ */
+hiddenSelected: number, 
 /**
  * How many of the selected rows the game has too, for a reset.
  */
@@ -144,6 +152,7 @@ export const kinds = {
   'param/rows/selected': 'query',
   'param/rows/pin': 'edit',
   'param/rows/select-all': 'edit',
+  'param/rows/keep-visible': 'edit',
   'param/rows/select-id': 'edit',
   'param/rows/compare': 'edit',
   'param/rows/step': 'edit',
@@ -161,6 +170,7 @@ declare module '$lib/api' {
     'param/rows/selected': { args: RowsOf; result: Array<number> }
     'param/rows/pin': { args: PinRows; result: null }
     'param/rows/select-all': { args: RowsOf; result: null }
+    'param/rows/keep-visible': { args: RowsOf; result: null }
     'param/rows/select-id': { args: SelectId; result: number | null }
     'param/rows/compare': { args: CompareRow; result: null }
     'param/rows/step': { args: StepRows; result: Changes | null }

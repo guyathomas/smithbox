@@ -10,6 +10,7 @@ import Categories from './Categories.svelte'
 
 setTexts({
   PARAM_Category_Name: 'Name ({0})',
+  PARAM_Category_Use_Name: 'Use {0}',
   PARAM_Category_Confirm_Import: 'Import {0}, replacing {1}?',
   PARAM_Category_Confirm_Restore: 'Back up {0} files?',
   PARAM_Category_Confirm_Delete: 'Remove {0}?',
@@ -68,6 +69,18 @@ test('a category uses the current language, chosen params and list position', as
       },
     ]),
   )
+})
+
+test('a category can include a param that is not loaded, only once', async () => {
+  const { view, button, sent } = await open()
+  await button('PARAM_ListCat_Action_Edit_Entry').click()
+  for (let i = 0; i < 2; i++) {
+    await view.getByRole('combobox', { name: /PARAM_Find_Target_Add/ }).click()
+    await view.getByRole('combobox', { name: 'KIT_Search' }).fill('FutureParam')
+    await view.getByRole('option', { name: 'Use FutureParam' }).click()
+  }
+  await button('PARAM_ListCat_Action_Save').click()
+  await vi.waitFor(() => expect(sent()).toMatchObject([{ action: { params: ['NpcParam', 'FutureParam'] } }]))
 })
 
 test('a conflict keeps the typed name and the key the user actually opened', async () => {

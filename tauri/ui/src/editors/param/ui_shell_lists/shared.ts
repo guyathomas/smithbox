@@ -29,9 +29,20 @@ export const panelOutdated =
  * make them anew and scroll them.
  */
 export const listOutdated =
-  (project: number, view: () => number) =>
+  (project: number, view: () => number, search?: () => string) =>
   (event: Event, docs: number[]): Outdated | undefined => {
-    if (isOf(event, project, view())) return 'rows'
+    if (isOf(event, project, view())) {
+      // Both selected and !selected can replace the entire result without changing its size.
+      if (
+        event.kind === 'view-changed' &&
+        event.change === 'Selection' &&
+        search &&
+        /(?:^|&&)\s*!?selected(?:\s|&&|$)/.test(search())
+      ) {
+        return 'list'
+      }
+      return 'rows'
+    }
     if (event.kind === 'settings-changed' || event.kind === 'locale-changed') return 'list'
     // The mark of an unsaved param
     if (event.kind === 'files-changed' && event.project === project) return 'rows'

@@ -19,21 +19,24 @@
 
   const nameOf = (entry: ParamCategoryItem) => entry.name || entry.key
   async function remove(entry: ParamCategoryItem) {
+    if (!panel) return
+    const revision = panel.revision
     const title = t('PARAM_ListCat_Action_Delete_Entry')
     if (
       await confirm({ title, text: t('PARAM_Category_Confirm_Delete', nameOf(entry)), accept: title, danger: true })
     ) {
-      await state.run({ kind: 'Delete', key: entry.key })
+      await state.run({ kind: 'Delete', key: entry.key }, revision)
     }
   }
   async function replace(kind: 'Restore' | 'Import') {
     if (!panel) return
+    const revision = panel.revision
     const restore = kind === 'Restore'
     const title = restore ? t('PARAM_ListCat_Action_Restore') : t('PARAM_Category_Import')
     const text = restore
       ? t('PARAM_Category_Confirm_Restore', panel.projectFiles)
       : t('PARAM_Category_Confirm_Import', panel.legacy.length, panel.legacy.filter((item) => item.custom).length)
-    if (await confirm({ title, text, accept: title, danger: true })) await state.run({ kind })
+    if (await confirm({ title, text, accept: title, danger: true })) await state.run({ kind }, revision)
   }
   function save() {
     finishEdits()
@@ -76,10 +79,13 @@
         value=""
         label={t('PARAM_Find_Target_Add')}
         placeholder={t('PARAM_Find_Target_Add')}
+        typed={(name) => ({ value: name, label: t('PARAM_Category_Use_Name', name) })}
         options={async () =>
           panel.params.filter((name) => !draft.params.includes(name)).map((name) => ({ value: name, label: name }))}
         disabled={state.busy}
-        onselect={(name) => draft.params.push(name)}
+        onselect={(name) => {
+          if (!draft.params.includes(name)) draft.params.push(name)
+        }}
       />
       {#if draft.params.length}
         <ul class="targets">

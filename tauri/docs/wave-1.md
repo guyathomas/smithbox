@@ -519,7 +519,7 @@ filter, colours for added and modified, context menus, all shortcuts of the tabl
 - The third cell of a row in `param/rows` is the field that is compared.
 - What acts on the selected rows (`rows: null`) goes through `afterSelecting` of the kit, or it can overtake a selection by key. A dialog keeps the ids of
   `param/rows/selected` from when it was opened.
-- Left out so far: the tools for pin groups and for editing categories, table groups, FMG names beside row names, colours of other projects.
+- Categories, pin groups, table groups, FMG names and comparison colours are covered. See G189 to G191 in the editor checks.
 
 **Tests**: against `headless` with a synthetic project: search, select, duplicate, undo, save. A list of 406 rows scrolls there; `tests/ui_shell_lists.rs` reads one of 65,535, the most a file can have.
 

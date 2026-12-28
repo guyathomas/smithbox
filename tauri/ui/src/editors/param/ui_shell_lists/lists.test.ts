@@ -14,7 +14,13 @@ import { rowMenu } from './menus'
 import Panel from './Panel.test.svelte'
 import { listOutdated, wholeNumber } from './shared'
 
-setTexts({ PARAM_RowWindow_Context_Same_ID_Warning: 'All {0}', PARAM_PasteMenu_Resulting_IDs: '{0} to {1}' })
+setTexts({
+  PARAM_RowWindow_Context_Same_ID_Warning: 'All {0}',
+  PARAM_PasteMenu_Resulting_IDs: '{0} to {1}',
+  PARAM_RowWindow_Hidden_Selection: '{0} selected, {1} hidden',
+  PARAM_RowWindow_Context_Row_Selection_Count_TT: '{0} rows',
+  PARAM_RowWindow_Find_Row_Missing: 'no {0}',
+})
 
 const params: ParamsPanel = {
   search: '',
@@ -25,6 +31,7 @@ const params: ParamsPanel = {
   isOld: true,
   stayParams: [],
   hasFarModels: false,
+  categoryRevision: 0,
   pins: [],
   active: null,
   version: 1,
@@ -40,6 +47,7 @@ const rows: RowsPanel = {
   total: 3,
   active: { row: 11, id: 1, name: 'Wolf' },
   selected: 1,
+  hiddenSelected: 0,
   resettable: 1,
   compareRow: null,
   compareField: null,
@@ -106,6 +114,28 @@ async function setup(which: 'params' | 'rows' | 'history', change: object = {}, 
     row: (name: string) => page.getByRole('option', { name: new RegExp(name) }),
   }
 }
+
+test('selecting a row can change membership in a compound search without changing the result count', async () => {
+  const { mock, row, lists } = await setup('rows', { search: 'id 1 && !selected' })
+  await expect.element(row('Wolf')).toBeVisible()
+  lists.rows['param/rows'] = [{ id: 18, cells: ['1', 'Fox'] }, ...lists.rows['param/rows'].slice(1)]
+  mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view: 0, change: 'Selection' })
+  await expect.element(row('Fox')).toBeVisible()
+  await expect.element(row('Wolf')).not.toBeInTheDocument()
+})
+
+test('a filtered selection is explicit and can be narrowed without editing or deleting rows', async () => {
+  const { page, sent } = await setup(
+    'rows',
+    { selected: 3, hiddenSelected: 2 },
+    { 'param/rows/keep-visible': () => null },
+  )
+  await expect.element(page.getByText('3 selected, 2 hidden')).toBeVisible()
+  expect(sent('param/rows/keep-visible')).toEqual([])
+  await page.getByRole('button', { name: 'PARAM_RowWindow_Keep_Visible' }).click()
+  await vi.waitFor(() => expect(sent('param/rows/keep-visible')).toEqual([{ view: 0 }]))
+  expect(sent('param/row/delete')).toEqual([])
+})
 
 test('wrapped names move later rows and can return to compact single lines without borders', async () => {
   const { lists, mock, settings, row } = await setup('rows')
@@ -231,6 +261,30 @@ test('a closed heading and the search are arguments of the list', async () => {
   )
   await page.getByText('General').click()
   await vi.waitFor(() => expect(sent('list/refresh').at(-1)).toMatchObject({ args: { closed: [] } }))
+})
+
+test('changing categories refreshes an open list and actions on a repeated param address its document', async () => {
+  const change = { categoryRevision: 0 }
+  const { page, row, lists, mock, sent } = await setup('params', change, {
+    'param/reset-preview': () => ({ changed: 1, removed: 0, restored: 0 }),
+    'param/params/export': () => 'NpcParam.param',
+  })
+  await expect.element(row('Bullet')).toBeVisible()
+  lists.rows['param/params'] = [
+    ...lists.rows['param/params'],
+    { id: 14, cells: ['Characters'], heading: true, open: true },
+    { id: 15, cells: ['NpcParam*', 'NpcParam', 'NPC_PARAM_ST', '', '7'] },
+  ]
+  change.categoryRevision++
+  mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view: 0, change: 'Filter' })
+  await expect.element(page.getByText('Characters')).toBeVisible()
+  await row('NpcParam').nth(1).click({ button: 'right' })
+  await page.getByText('PARAM_ParamWindow_Context_Action_Reset_To_Vanilla').click()
+  await page.getByRole('button', { name: 'INTERFACE_Message_Box_Cancel' }).click()
+  expect(sent('param/reset-preview')).toEqual([{ param: 7 }])
+  await row('NpcParam').nth(1).click({ button: 'right' })
+  await page.getByText('PARAM_ParamWindow_Context_Action_Export_Loose_Param').click()
+  await vi.waitFor(() => expect(sent('param/params/export')).toEqual([{ param: 7 }]))
 })
 
 test('a reset asks with what it changes', async () => {
@@ -460,7 +514,6 @@ test('a click on a step of the history undoes or redoes up to it', async () => {
 })
 
 test('the menu of a row that was selected by the click itself is for that row alone', () => {
-  setTexts({ PARAM_RowWindow_Context_Row_Selection_Count_TT: '{0} rows' })
   const row: ListRow = {
     id: 12,
     cells: ['2', 'Dog'],
@@ -481,6 +534,23 @@ test('a search for fields leaves the lists as they are', () => {
   const outdated = listOutdated(1, () => 0)
   const filter = { kind: 'view-changed', project: 1, editor: 'param', view: 0, change: 'Filter' } as const
   expect(outdated(filter, [7])).toBe('rows')
+  const selection = { ...filter, change: 'Selection' } as const
+  for (const text of ['selected', ' !selected', 'id 1&&selected&&name wolf']) {
+    expect(
+      listOutdated(
+        1,
+        () => 0,
+        () => text,
+      )(selection, [7]),
+    ).toBe('list')
+  }
+  expect(
+    listOutdated(
+      1,
+      () => 0,
+      () => 'name selected',
+    )(selection, [7]),
+  ).toBe('rows')
   expect(outdated({ ...filter, view: 1 }, [7])).toBeUndefined()
   expect(outdated({ kind: 'files-changed', project: 1, unsaved: [] }, [7])).toBe('rows')
 })
@@ -552,7 +622,6 @@ test('nothing is dropped beside a pinned row that is at the top only because it 
 
 test('an ID that no row can have is said to be missing', async () => {
   const find = vi.fn(() => null)
-  setTexts({ PARAM_RowWindow_Find_Row_Missing: 'no {0}' })
   const page = await render(FindDialog, { open: true, find: async () => find() !== null })
   await page.getByRole('textbox').fill('3000000000')
   await userEvent.keyboard('{Enter}')
@@ -646,4 +715,66 @@ test('the menu of a row leads to the command palette', async () => {
   await expect.element(input).toHaveValue('selection: clear;')
   await userEvent.keyboard('{Escape}{Escape}')
   await expect.element(popup).not.toBeInTheDocument()
+})
+
+test('comparison conflicts outrank the filter for text, and the chosen row backgrounds preserve both text colors', async () => {
+  const { row, mock, lists, settings } = await setup(
+    'rows',
+    {},
+    {
+      'param/filter/load': () => ({
+        loaded: true,
+        problem: null,
+        enabled: true,
+        mode: 'Any',
+        active: true,
+        rules: [],
+        params: 1,
+        rows: 1,
+        round: 1,
+        version: 1,
+        docs: [7],
+      }),
+      'param/filter/marks': () => ({
+        round: 1,
+        params: [],
+        rows: [
+          { row: 11, filter: true, others: 'Conflict' },
+          { row: 12, filter: false, others: 'Changed' },
+        ],
+      }),
+    },
+  )
+  lists.rows['param/rows'] = [
+    { id: 11, cells: ['1', 'Both'], vanilla: 'Modified' },
+    { id: 12, cells: ['2', 'Theirs'], vanilla: 'Unchanged' },
+    { id: 13, cells: ['3', 'Ours'], vanilla: 'Added' },
+    { id: 14, cells: ['4', 'Edited'], vanilla: 'Modified' },
+  ]
+  lists.changed(mock)
+  Object.assign(settings, { ParamEditor_Row_List_Display_Modified_Row_Bg: true })
+  mock.emit({ kind: 'settings-changed', keys: Object.keys(settings) })
+  const line = (name: string) => row(name).element().querySelector<HTMLElement>('.line')!
+  await vi.waitFor(() => expect(line('Both').dataset.filtered).toBe('true'))
+  const list = line('Both').closest('[role="listbox"]') as HTMLElement
+  list.style.setProperty('--ImGui_AuxConflict_Text', 'rgb(11, 22, 33)')
+  list.style.setProperty('--ImGui_AuxAdded_Text', 'rgb(22, 33, 44)')
+  list.style.setProperty('--ImGui_Vanilla_Added_Text', 'rgb(33, 44, 55)')
+  list.style.setProperty('--ImGui_Vanilla_Modified_Text', 'rgb(44, 55, 66)')
+  list.style.setProperty('--ParamRowDiffBackgroundColor', 'rgb(55, 66, 77)')
+  list.style.setProperty('--ParamRowModifiedFilterBackgroundColor', 'rgb(66, 77, 88)')
+  const foreground = (name: string) => getComputedStyle(line(name).querySelector(':scope > span > span')!).color
+  const background = (name: string) => getComputedStyle(line(name)).backgroundColor
+  expect(foreground('Both')).toBe('rgb(11, 22, 33)')
+  expect(foreground('Theirs')).toBe('rgb(22, 33, 44)')
+  expect(foreground('Ours')).toBe('rgb(33, 44, 55)')
+  expect(foreground('Edited')).toBe('rgb(44, 55, 66)')
+  expect(background('Ours')).toBe('rgb(55, 66, 77)')
+  expect(background('Edited')).toBe('rgb(55, 66, 77)')
+  expect(background('Both')).toBe('rgb(66, 77, 88)')
+  expect(background('Theirs')).toBe('rgba(0, 0, 0, 0)')
+  settings.ParamEditor_Row_List_Display_Modified_Row_Bg = false
+  mock.emit({ kind: 'settings-changed', keys: Object.keys(settings) })
+  await vi.waitFor(() => expect(background('Edited')).toBe('rgba(0, 0, 0, 0)'))
+  expect(foreground('Both')).toBe('rgb(11, 22, 33)')
 })

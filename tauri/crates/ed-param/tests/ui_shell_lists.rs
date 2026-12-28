@@ -491,6 +491,37 @@ fn the_most_rows_a_file_can_have() {
 }
 
 #[test]
+fn keep_visible_handles_search_duplicates_and_the_pinned_copy_even_before_a_list_refresh() {
+    for separate in [true, false] {
+        let world = World::new();
+        let name = "EquipParamWeapon";
+        world.show(name);
+        let search = |text| world.call("param/view/search", json!({ "view": 0, "rows": text })).unwrap();
+        let pin = || world.call("param/rows/pin", json!({ "view": 0, "change": "Pin" })).unwrap();
+        let keep = || world.call("param/rows/keep-visible", json!({ "view": 0 })).unwrap();
+        world.select(name, &[2]);
+        pin();
+        world.select(name, &[1, 2, 4]);
+        world.settings(|settings| settings.ParamEditor_Row_List_Pinned_Stay_Visible = separate);
+        search("id 3500");
+        let panel = world.panel("rows");
+        assert_eq!((panel["selected"].as_u64(), panel["hiddenSelected"].as_u64()), (Some(3), Some(1)));
+        keep();
+        assert_eq!(world.panel("rows")["selected"], 2);
+        assert_eq!(world.panel("rows")["hiddenSelected"], 0);
+        // Search matches and visible pins can refer to the same internal row.
+        search("id 2000");
+        assert_eq!(world.panel("rows")["hiddenSelected"], 1);
+        world.settings(|settings| settings.Param_PinGroups_ShowOnlyPinnedRows = true);
+        search("id 3500");
+        assert_eq!(world.panel("rows")["hiddenSelected"], 2);
+        keep();
+        assert_eq!(world.panel("rows")["selected"], 0);
+        assert_eq!(world.panel("rows")["hiddenSelected"], 0);
+    }
+}
+
+#[test]
 fn select_all_right_after_a_search_takes_only_what_it_finds() {
     let world = World::new();
     world.show("EquipParamWeapon");

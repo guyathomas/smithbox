@@ -39,14 +39,14 @@ class Categories {
     if (this.draft) return this.run({ kind: 'Save', ...this.draft, params: [...this.draft.params] })
   }
 
-  async run(action?: ParamCategoryAction) {
-    if (this.busy || (action && !this.panel)) return
+  async run(action?: ParamCategoryAction, revision = this.panel?.revision) {
+    if (this.busy || (action && revision === undefined)) return
     this.busy = true
     this.error = undefined
     try {
       const panel =
-        action && this.panel
-          ? await this.#api.startTask('param/categories/change', { revision: this.panel.revision, action }).done
+        action && revision !== undefined
+          ? await this.#api.startTask('param/categories/change', { revision, action }).done
           : await this.#api.startTask('param/categories/load').done
       const wanted = action?.kind === 'Save' ? (action.key ?? action.name.trim()) : this.selected
       this.panel = panel

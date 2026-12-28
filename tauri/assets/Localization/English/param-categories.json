@@ -7,6 +7,7 @@
     { "Key": "PARAM_Category_Name_Required", "Text": "Enter a category name of 1 to 255 characters on a single line." },
     { "Key": "PARAM_Category_Duplicate", "Text": "A category with this key already exists. Edit it or choose another name." },
     { "Key": "PARAM_Category_Name", "Text": "Name ({0})" },
+    { "Key": "PARAM_Category_Use_Name", "Text": "Use the param name “{0}”" },
     { "Key": "PARAM_Category_Normal", "Text": "Normal order" },
     { "Key": "PARAM_Category_Position", "Text": "Position" },
     { "Key": "PARAM_Category_Confirm_Delete", "Text": "Remove “{0}” from this project’s Param list? The params themselves will stay in the project." },

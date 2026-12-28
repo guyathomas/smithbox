@@ -265,6 +265,12 @@ and can import the C# single-file export. Restoring defaults backs up the projec
 Save named groups of params, rows or fields. Preview one before loading or replacing it.
 Check that only the chosen kind changes. The JSON and folder names follow C#. See G190.
 
+## Selection in filtered lists
+
+A param can appear in multiple categories. Its menu and marks refer to the same document.
+Switch categories and use arrow keys from a repeated entry. With several rows selected,
+check the hidden count and narrow the selection with and without a separate pinned list. See G191.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
