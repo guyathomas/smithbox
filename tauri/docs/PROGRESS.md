@@ -358,6 +358,12 @@ An opened lighting file remembers its binder member. A missing or ambiguous
 member stops a save, including when a text file has the same stem. The legacy
 fallback still opens a readable GPARAM. See W46.
 
+## Additional material binder entries
+
+An extra occurrence of an untouched name remains in place. A new conflicting
+material, partial removal or external change to an edited entry stops the save.
+All 11 merge tests and 17 save tests passed in the focused run. See W47.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
