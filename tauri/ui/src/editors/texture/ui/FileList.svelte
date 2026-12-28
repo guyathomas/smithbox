@@ -128,7 +128,7 @@
           {row.cells[0]}
         </VanillaMark>{/if}
     </span>
-    <Alias text={row.cells[1] ?? ''} mode="cut" />
+    <Alias text={row.cells[1] ?? ''} mode={settings.values.TextureViewer_File_List_Truncate_Aliases ? 'cut' : 'full'} />
   </span>
 {/snippet}
 

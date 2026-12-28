@@ -182,6 +182,29 @@ test('the containers of a category', async () => {
   await expect.element(item('TEXVIEW_ContainerList_Context_Copy_As')).toBeDisabled()
 })
 
+test('the container menu restores alias truncation and can show full names', async () => {
+  const settings = { TextureViewer_File_List_Truncate_Aliases: true }
+  const { page, mock, sent } = await setup(FileList, {
+    'settings/get': () => ({ ...settings }),
+    'settings/set': ({ values }) => {
+      Object.assign(settings, values)
+      mock.emit({ kind: 'settings-changed', keys: Object.keys(values) })
+      return null
+    },
+  })
+  const alias = page.getByText('Giant', { exact: true })
+  await expect.element(alias).toHaveClass('cut')
+  await page.getByRole('button', { name: /: options/ }).click()
+  await item('TEXVIEW_Cog_Container_Aliases').click()
+  const toggle = screen.getByRole('menuitemcheckbox', { name: 'EDITOR_Alias_Truncate' })
+  await expect.element(toggle).toBeChecked()
+  await toggle.click()
+  await expect.element(alias).toHaveClass('full')
+  await vi.waitFor(() =>
+    expect(sent('settings/set')).toEqual([{ values: { TextureViewer_File_List_Truncate_Aliases: false } }]),
+  )
+})
+
 test('a container is opened once it is selected', async () => {
   let isOpen = false
   const { page, sent, changed } = await setup(FileList, {
