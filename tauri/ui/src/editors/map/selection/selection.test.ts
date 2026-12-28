@@ -72,7 +72,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
     await screen.getByRole('combobox', { name: new RegExp(`^${combo}`) }).click()
     await screen.getByRole('option', { name: option, exact: true }).click()
   }
-  return { page, sent, button, choose, onclose, project: own }
+  return { page, sent, button, choose, onclose, project: own, lists, mock }
 }
 
 test('conditions are added, joined and used by the button alone', async () => {
@@ -164,10 +164,28 @@ test('a group is made, renamed and changed', async () => {
   )
 })
 
+test('a document change without a view event refreshes selection group rows', async () => {
+  const { page, lists, mock, project } = await setup(Groups)
+  const gate = page.getByRole('option', { name: /Gate/ })
+  await expect.element(gate).toBeVisible()
+  lists.rows['map/groups'] = [{ id: 0, cells: ['Camp', '2', 'guid'] }]
+  mock.emit({ kind: 'doc-changed', project, cause: { kind: 'Replace' }, version: 2, docs: [lists.doc], ids: 'All' })
+  await expect.element(gate).not.toBeInTheDocument()
+  await expect.element(page.getByRole('option', { name: /Camp/ })).toBeVisible()
+})
+
 test('a group stays when its objects do', async () => {
   let question: string | null = '2 will break'
   const { sent, button } = await setup(Groups, {
     'map/object/broken-references': () => ({ references: [], question }),
+    'map/selection/groups': () => ({
+      map: 3,
+      game: 7,
+      name: 'm10',
+      selected: [20],
+      groups: [{ guid: group.id, name: group.name, objects: [20, 21], missing: [] }],
+    }),
+    'map/selection/group': () => null,
   })
   const both = button('MAP_SelectionGroups_Delete_Group_And_Objects')
   await both.click()
@@ -176,10 +194,16 @@ test('a group stays when its objects do', async () => {
   await expect.element(screen.getByText('2 will break')).not.toBeInTheDocument()
   expect(sent('map/object/delete')).toEqual([])
   expect(sent('map/groups/delete')).toEqual([])
+  expect(sent('map/selection/group')).toEqual([])
   question = null
   await both.click()
-  await vi.waitFor(() => expect(sent('map/groups/delete')).toEqual([{ view: 0, group: 'guid' }]))
-  expect(sent('map/object/delete')).toEqual([{ objects: [20, 21], clearReferences: false }])
+  await vi.waitFor(() =>
+    expect(sent('map/selection/group')).toEqual([
+      { view: 0, map: 3, action: 'DeleteWithObjects', guid: 'guid', name: '', objects: [20, 21], clear: false },
+    ]),
+  )
+  expect(sent('map/groups/delete')).toEqual([])
+  expect(sent('map/object/delete')).toEqual([])
 })
 
 test('without a map there are no groups', async () => {

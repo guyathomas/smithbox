@@ -48,7 +48,9 @@
 
 <div class="overlay">
   {#if now && settings.value?.Viewport_DisplayControls}
-    <p>{t(isFlat ? 'VIEWPORT_Overlay_OrthoOblique_Controls' : 'VIEWPORT_Overlay_Perspective_Controls')}</p>
+    <p class="controls">
+      {t(isFlat ? 'VIEWPORT_Overlay_OrthoOblique_Controls' : 'VIEWPORT_Overlay_Perspective_Controls')}
+    </p>
   {/if}
   {#if now && isFlat && now.slice}
     <p>{t('VIEWPORT_Overlay_Slice', round(now.sliceThickness), round(now.sliceDistance))}</p>
@@ -56,12 +58,14 @@
   {@render children?.()}
   {#if measures && times.value}
     {const { cull, build, total, visible, vertices, indices } = $derived(times.value)}
-    <p>{t('VIEWPORT_Overlay_Cull_Time', round(cull))}</p>
-    <p>{t('VIEWPORT_Overlay_Work_Creation_Time', round(build))}</p>
-    <p>{t('VIEWPORT_Overlay_Scene_Render_CPU_Time', round(total))}</p>
-    <p>{t('VIEWPORT_Overlay_Visible_Objects', visible)}</p>
-    <p>{t('VIEWPORT_Overlay_Vertex_Buffers_Size', vertices)}</p>
-    <p>{t('VIEWPORT_Overlay_Index_Buffers_Size', indices)}</p>
+    <div class="profiling">
+      <p>{t('VIEWPORT_Overlay_Cull_Time', round(cull))}</p>
+      <p>{t('VIEWPORT_Overlay_Work_Creation_Time', round(build))}</p>
+      <p>{t('VIEWPORT_Overlay_Scene_Render_CPU_Time', round(total))}</p>
+      <p>{t('VIEWPORT_Overlay_Visible_Objects', visible)}</p>
+      <p>{t('VIEWPORT_Overlay_Vertex_Buffers_Size', vertices)}</p>
+      <p>{t('VIEWPORT_Overlay_Index_Buffers_Size', indices)}</p>
+    </div>
   {/if}
 </div>
 {#if scale}
@@ -81,6 +85,29 @@
   .overlay :global(p) {
     margin: 0;
     white-space: pre-line;
+  }
+
+  /* The controls also have a permanent help button. In a small dock the
+     instructions and timing readout together can cover the entire mesh. */
+  @container viewport-image (width < 44rem) or (height < 32rem) {
+    .controls {
+      display: none;
+    }
+
+    .overlay {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profiling {
+      margin-top: auto;
+      font-size: 0.82rem;
+      line-height: 1.2;
+    }
+
+    .overlay:has(+ .scale) .profiling {
+      padding-bottom: 3rem;
+    }
   }
 
   .scale {

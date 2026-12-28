@@ -7,21 +7,25 @@
   import type { ViewportId } from '../../../bindings/sb-render/presenter'
   import { ViewportClient } from './client'
   import { listen } from './input'
+  import type { MouseLook } from './mouse-look'
   import { createPainter } from './painter'
   import type { Picture, PictureInfo } from './picture'
 
   interface Props {
     viewport: ViewportId
     onpicture?: (picture: PictureInfo) => void
+    /** Stop media while another dock or browser tab covers the viewport. */
+    onvisibility?: (visible: boolean) => void
     /** The viewport was closed, or can't be reached. */
     onended?: () => void
     /** Buttons that look around while they are held: 0 is the left one, 1 the middle one, 2 the right one. */
     lock?: readonly number[]
+    look?: MouseLook | undefined
     /** What lies over the picture. */
     children?: Snippet
   }
 
-  const { viewport: given, onpicture, onended, lock, children }: Props = $props()
+  const { viewport: given, onpicture, onvisibility, onended, lock, look, children }: Props = $props()
   /** Whatever else changes in the object that the parent takes it from, the canvas stays. */
   const viewport = $derived(given)
 
@@ -54,22 +58,39 @@
       if (last && size[0] && size[1]) painter.paint(last, size)
     }
 
-    const isVisible = () => canvas.checkVisibility({ visibilityProperty: true })
+    const page = canvas.ownerDocument
+    let seen: boolean | undefined
+    const isVisible = () =>
+      !page.hidden && size[0] > 0 && size[1] > 0 && canvas.checkVisibility({ visibilityProperty: true })
+
+    function visible(value: boolean) {
+      if (seen === value) return
+      seen = value
+      onvisibility?.(value)
+    }
 
     /** Behind another tab of the dock it keeps its size, so nobody says that it can't be seen. */
     function rest() {
       if (hidden !== undefined) return
+      visible(false)
       client.resize(0, 0)
       const look = () => {
         hidden = isVisible() ? undefined : requestAnimationFrame(look)
-        if (hidden === undefined) client.resize(...size)
+        if (hidden === undefined) {
+          visible(true)
+          client.resize(...size)
+        }
       }
       hidden = requestAnimationFrame(look)
     }
 
     function resize(width: number, height: number) {
       size = [width, height]
-      if (hidden === undefined) client.resize(width, height)
+      if (!isVisible()) rest()
+      else if (hidden === undefined) {
+        visible(true)
+        client.resize(width, height)
+      }
       // Until the next picture comes. In WebKit the canvas is also empty after it was taken out of the page
       paint()
     }
@@ -111,12 +132,28 @@
     }
     canvas.addEventListener('webglcontextlost', lost, { signal: stop.signal })
     canvas.addEventListener('webglcontextrestored', restored, { signal: stop.signal })
-    const stopListening = listen(canvas, { add: (event) => client.add(event), lock: () => lock ?? [] })
+    // First-person input follows focus between map canvases. Rebind just
+    // its listeners so the streaming client and rendered picture stay put.
+    $effect(() => listen(canvas, { add: (event) => client.add(event), lock: () => lock ?? [], look }))
+
+    // A paused scene may never receive another frame. Observe the dock's
+    // visibility as well as its dimensions while a media owner is listening.
+    const check = () => {
+      if (!isVisible()) rest()
+    }
+    const visibility = onvisibility ? new MutationObserver(check) : undefined
+    if (visibility) {
+      for (let at: HTMLElement | null = canvas; at; at = at.parentElement) {
+        visibility.observe(at, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] })
+      }
+    }
+    page.addEventListener('visibilitychange', check, { signal: stop.signal })
 
     return () => {
+      visibility?.disconnect()
+      visible(false)
       clearTimeout(timer)
       if (hidden !== undefined) cancelAnimationFrame(hidden)
-      stopListening()
       stop.abort()
       observer.disconnect()
       client.close()

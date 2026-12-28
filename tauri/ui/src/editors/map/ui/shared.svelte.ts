@@ -3,11 +3,24 @@ import type { MenuItem } from '$lib/kit'
 import { report, settingsOf, useView } from '$lib/shell'
 import type { Clipboard } from '../../../bindings/ed-map/actions'
 import type { Settings } from '../../../bindings/sb-settings/settings'
+import { WalkView } from '../../maptools/first-person/state.svelte'
 
 export const run = (done: Promise<unknown>) => void done.catch(report)
 export const copyText = (text: string) => run(platform.writeClipboard(text))
 
 export const settingKeys = [
+  'MapEditor_Display_Tile_Outlines',
+  'MapEditor_Properties_Enable_Commmunity_Names',
+  'MapEditor_Properties_Display_Unknown_Properties',
+  'MapEditor_Field_List_Display_Padding',
+  'MapEditor_Properties_Display_Property_Attributes',
+  'MapEditor_Properties_Enable_Referenced_Rename',
+  'MapEditor_Properties_Display_Reference_Information',
+  'MapEditor_Properties_Display_Behavior_Information',
+  'MapEditor_Properties_Display_Additional_Information_at_Top',
+  'MapEditor_Properties_Display_Reference_Alias',
+  'MapEditor_Properties_Display_Reference_Entity_ID',
+  'MapEditor_Properties_Display_Reference_Name',
   'MapEditor_Map_List_Display_Map_Aliases',
   'MapEditor_Map_List_Truncate_Aliases',
   'MapEditor_Map_List_Enable_Load_on_Double_Click',
@@ -28,20 +41,6 @@ export const settingKeys = [
   'MapEditor_Allow_Automatic_Save',
   'MapEditor_SaveCheck_Enabled',
   'MapEditor_SaveCheck_Stop_On_Warnings',
-  'MapEditor_Properties_Enable_Commmunity_Names',
-  'MapEditor_Properties_Display_Unknown_Properties',
-  'MapEditor_Properties_Enable_Referenced_Rename',
-  'MapEditor_Properties_Display_Additional_Information_at_Top',
-  'MapEditor_Properties_Display_Behavior_Information',
-  'MapEditor_Properties_Display_Reference_Information',
-  'MapEditor_Field_List_Display_Padding',
-  'MapDataEditor_CategoryView_Display_Empty_Base_Categories',
-  'MapDataEditor_CategoryView_Display_Empty_Sub_Categories',
-  'MapDataEditor_EntryView_Columns',
-  'MapDataEditor_EntryView_Follow_Selection',
-  'SavedPosition',
-  'SavedRotation',
-  'SavedScale',
 ] as const satisfies readonly (keyof Settings)[]
 /** Call it while the component is made. */
 export const useSettings = () => settingsOf(settingKeys)
@@ -57,6 +56,39 @@ export const isOf = (event: Event, project: number, view?: number) =>
 
 /** What a project keeps while no panel shows it. */
 export class Shared {
+  /** Property section visibility follows the project across selections, map views and panel switches. */
+  readonly propertySections = $state({
+    summary: true,
+    fields: true,
+    vanilla: false,
+    references: true,
+    referencedBy: true,
+    params: true,
+    connection: true,
+    collision: true,
+    destination: true,
+    bases: true,
+  })
+
+  /** A map sync has finished loading its geometry. Tools may now sample the new scene. */
+  readonly sceneRevision = $state<Record<number, number>>({})
+
+  /** Commands in another panel use the focused canvas of this map view. */
+  readonly activeViewport = $state<Record<number, number | undefined>>({})
+
+  /** The contents panel owns the dialogs used by the viewport context menu. */
+  readonly viewportMenus = new Map<
+    number,
+    { object: (ordered: boolean) => Promise<MenuItem[]>; empty: () => MenuItem[] }
+  >()
+
+  private walkers = new Map<number, WalkView>()
+  walk(view: number) {
+    let walker = this.walkers.get(view)
+    if (!walker) this.walkers.set(view, (walker = new WalkView()))
+    return walker
+  }
+
   /** What was copied, for every view. */
   clipboard = $state.raw<Clipboard>({ count: 0, text: '', maps: [], open: [] })
 
@@ -66,44 +98,41 @@ export class Shared {
 
   /** The objects that the contents of a view are to show, once. Null: the last one that is selected. */
   readonly wanted = $state<Record<number, { object: number | null } | undefined>>({})
+  readonly makeVariant = $state<Record<number, string | undefined>>({})
 
-  /** Selects an object as a click in the contents does, and shows it in the viewport. */
+  /** Selects an object as a click in the contents does. */
   async select(api: ProjectApi, view: number, object: number) {
     await api.call('map/select', { view, objects: [object], mode: 'Replace' })
     this.wanted[view] = { object }
-    await this.frame(api, view)
   }
 
-  /** The viewport of each view that was used last. Its `key` is its own while it is opened again. */
-  readonly scenes = $state<Record<number, { key: number; viewport: number | undefined } | undefined>>({})
-  /** The menus that a viewport shows, too. The contents have them. */
-  readonly menus: Record<number, { object: () => Promise<MenuItem[]>; empty: () => MenuItem[] } | undefined> = {}
-
-  /** Moves the camera of the view to objects, or to what is selected. */
-  async frame(api: ProjectApi, view: number, objects: number[] | null = null) {
-    const viewport = this.scenes[view]?.viewport
-    if (viewport !== undefined) await api.call('map/viewport/frame', { viewport, objects })
+  readonly #reading = new Map<number, Promise<void>>()
+  readonly #failedReads = new Set<number>()
+  /** Contents and Map Data request this in the background. Report a failure once
+   * and leave deliberate retries to the comparison panel. */
+  prepareVanilla(api: ProjectApi, map: number) {
+    if (this.#reading.has(map) || this.#failedReads.has(map)) return
+    run(this.readVanilla(api, map))
   }
 
-  /** Where new objects of the view go: before its camera. Null without a viewport. */
-  async placement(api: ProjectApi, view: number) {
-    const viewport = this.scenes[view]?.viewport
-    if (viewport === undefined) return null
-    return (await api.call('map/viewport/placement', { viewport })).position
-  }
-
-  readonly #reading = new Set<number>()
-  /** Reads the game's file of a map. Everyone who needs it can call this: it is read once. */
-  async readVanilla(api: ProjectApi, map: number) {
-    if (this.#reading.has(map)) return
-    this.#reading.add(map)
-    try {
-      await api.startTask('map/vanilla/read', { map }).done
-      this.#reading.delete(map)
-    } catch (error) {
-      // Not again and again
-      report(error)
-    }
+  /** Comparison shares any outstanding load and can retry a failed read. */
+  readVanilla(api: ProjectApi, map: number) {
+    const reading = this.#reading.get(map)
+    if (reading) return reading
+    const done = api
+      .startTask('map/vanilla/read', { map })
+      .done.then(
+        () => {
+          this.#failedReads.delete(map)
+        },
+        (error) => {
+          this.#failedReads.add(map)
+          throw error
+        },
+      )
+      .finally(() => this.#reading.delete(map))
+    this.#reading.set(map, done)
+    return done
   }
 }
 

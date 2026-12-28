@@ -22,7 +22,13 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-async function show(props: { onpicture?: (picture: PictureInfo) => void; onended?: () => void } = {}) {
+async function show(
+  props: {
+    onpicture?: (picture: PictureInfo) => void
+    onended?: () => void
+    onvisibility?: (visible: boolean) => void
+  } = {},
+) {
   const target = document.createElement('div')
   target.style.cssText = 'position: fixed; left: 10px; top: 20px; width: 200px; height: 100px'
   document.body.append(target)
@@ -83,6 +89,24 @@ test('nothing is drawn while nobody can see it', async () => {
   expect([canvas.width, canvas.height]).toEqual([200, 100])
   target.style.display = ''
   await vi.waitFor(() => expect(sizes().at(-1)).toEqual([200, 100]))
+})
+
+test('media owners can follow hidden dock and browser tabs without another picture', async () => {
+  const states: boolean[] = []
+  const { target, screen } = await show({ onvisibility: (visible) => states.push(visible) })
+  expect(states).toEqual([true])
+  target.style.visibility = 'hidden'
+  await vi.waitFor(() => expect(states).toEqual([true, false]))
+  target.style.visibility = ''
+  await vi.waitFor(() => expect(states.at(-1)).toBe(true))
+  const background = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+  document.dispatchEvent(new Event('visibilitychange'))
+  expect(states.at(-1)).toBe(false)
+  background.mockReturnValue(false)
+  document.dispatchEvent(new Event('visibilitychange'))
+  await vi.waitFor(() => expect(states.at(-1)).toBe(true))
+  await screen.unmount()
+  expect(states).toEqual([true, false, true, false, true, false])
 })
 
 test('the last picture stays until there is one of the new size', async () => {

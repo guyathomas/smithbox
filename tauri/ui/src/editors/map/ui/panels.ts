@@ -1,6 +1,7 @@
+import { viewportTools } from '$lib/viewport/panels/tools'
 import { ApiError } from '$lib/api'
 import { defineParts } from '$lib/props'
-import { defineOverlays, definePanels, defineSaveCheck, defineTools, defineViews, toolsIn } from '$lib/shell'
+import { defineOverlays, definePanels, defineSaveCheck, defineTools, defineViews } from '$lib/shell'
 import { withAnswer } from './files'
 import { checkBeforeSave } from './save-check.svelte'
 
@@ -15,13 +16,12 @@ defineViews('map', {
   onactive: (api, view) => api.call('map/activate-view', { view }),
 })
 defineSaveCheck('map', checkBeforeSave)
-defineOverlays({ 'map/save-check': { load: () => import('./SaveCheck.svelte') } })
 defineParts({
-  'map/field': () => import('./parts/About.svelte'),
-  'map/type': () => import('./parts/ShapeType.svelte'),
-  'map/light-atlas': () => import('./parts/LightAtlas.svelte'),
-  'map/asset-mask': () => import('./parts/AssetMask.svelte'),
+  'map/field': () => import('./Field.svelte'),
+  'map/object-link': () => import('./properties/ObjectLink.svelte'),
+  'map/mask': () => import('./properties/AssetMask.svelte'),
 })
+defineOverlays({ 'map/save-check': { load: () => import('./SaveCheck.svelte') } })
 defineTools({
   'map/history': {
     title: 'MAP_ToolWindow_History',
@@ -30,7 +30,22 @@ defineTools({
   },
 })
 
+viewportTools('map')
+
 export default definePanels({
+  'map/viewport': {
+    title: 'VIEWPORT_Editor_Panel',
+    dock: 'center',
+    closable: false,
+    load: () => import('./Viewports.svelte'),
+  },
+  'map/properties': {
+    title: 'MAP_Window_Properties',
+    dock: 'right',
+    size: 0.28,
+    closable: false,
+    load: () => import('./Properties.svelte'),
+  },
   'map/maps': {
     title: 'MAP_Window_Map_List',
     dock: 'left',
@@ -41,29 +56,8 @@ export default definePanels({
   'map/contents': {
     title: 'MAP_Window_Map_Contents',
     dock: 'left',
-    below: 'map/maps',
-    size: 0.6,
+    size: 0.22,
     closable: false,
     load: () => import('./Contents.svelte'),
   },
-  'map/viewport': {
-    title: 'VIEWPORT_Window_Name',
-    dock: 'center',
-    closable: false,
-    load: () => import('../scene/Viewports.svelte'),
-  },
-  'map/data': {
-    title: 'MAP_Window_Map_Data',
-    dock: 'bottom',
-    size: 0.4,
-    load: () => import('./data/Data.svelte'),
-  },
-  'map/properties': {
-    title: 'MAP_Window_Properties',
-    dock: 'right',
-    size: 0.28,
-    closable: false,
-    load: () => import('./Properties.svelte'),
-  },
-  'map/tools': toolsIn({ below: 'map/properties', size: 0.45 }),
 })

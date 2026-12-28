@@ -1,6 +1,6 @@
 <!-- Selections that are kept with a map, to select or change them again (`SelectionGroupsTool.cs`). -->
 <script lang="ts">
-  import { resource, type ListRow } from '$lib/api'
+  import { resource, type Event, type ListRow } from '$lib/api'
   import {
     afterSelecting,
     Button,
@@ -15,7 +15,8 @@
     type MenuItem,
   } from '$lib/kit'
   import { defineShortcuts, keyText, settingsOf } from '$lib/shell'
-  import { deleteObjects } from '../ui/actions'
+  import { askToClear, deleteObjects } from '../ui/actions'
+  import { edit as editGroup } from '../../maptools/selection/actions.svelte'
   import { item } from '../ui/menus'
   import { isOf, run, useMaps } from '../ui/shared.svelte'
   import { choicesOf } from './state.svelte'
@@ -25,9 +26,10 @@
   const choices = $derived(choicesOf(api.id, view.view))
   const title = $derived(t('MAP_SelectionGroups_Groups_Header'))
 
-  const answer = resource(() => api.call('map/groups/state', { view: view.view }), {
-    outdated: (event) => isOf(event, api.id, view.view) || (event.kind === 'doc-changed' && event.project === api.id),
-  })
+  // An undo or redo of a group edit can change the map without changing the view.
+  const outdated = (event: Event) =>
+    isOf(event, api.id, view.view) || (event.kind === 'doc-changed' && event.project === api.id)
+  const answer = resource(() => api.call('map/groups/state', { view: view.view }), { outdated })
   const state = $derived(answer.value)
   const group = $derived(state?.group)
   const noSelection = $derived(!state?.hasSelection && t('MAP_Actions_Nothing_Selected'))
@@ -55,13 +57,24 @@
     })
   const change = (add: boolean) => withPicked((of) => api.call('map/groups/change-objects', { ...of, add }))
   const show = (visible: boolean) => withPicked((of) => api.call('map/groups/show', { ...of, visible }))
-  /** Undo doesn't bring a group back, but it does the objects. */
   const remove = () => withPicked((of) => api.call('map/groups/delete', of))
   const removeObjects = (andGroup: boolean) =>
     withPicked(async (of) => {
-      const objects = await api.call('map/groups/select', { ...of, add: false })
-      const isDone = await deleteObjects(api, objects)
-      if (andGroup && isDone) await api.call('map/groups/delete', of)
+      if (!andGroup) {
+        const objects = await api.call('map/groups/select', { ...of, add: false })
+        return deleteObjects(api, objects)
+      }
+      // Keep the exact membership the user reviewed. The edit checks it again after the dialog,
+      // then changes the group and its objects in one undo step.
+      const list = await api.call('map/selection/groups', { view: of.view })
+      const group = list?.groups.find((entry) => entry.guid === of.group)
+      if (!list || !group) return
+      const { objects } = group
+      const clear = objects.length
+        ? await askToClear(await api.call('map/object/broken-references', { objects, map: null }))
+        : false
+      if (clear !== undefined)
+        await editGroup(api, of.view, list.map, 'DeleteWithObjects', of.group, '', objects, clear)
     })
 
   // More specific than those of Map Contents: they are about the group, not the selected objects
@@ -141,7 +154,7 @@
               {args}
               label={title}
               {menu}
-              outdated={(event) => (isOf(event, api.id, view.view) ? 'list' : undefined)}
+              outdated={(event) => (outdated(event) ? 'list' : undefined)}
               onactivate={() => select(false)}
             >
               {#snippet row(row)}

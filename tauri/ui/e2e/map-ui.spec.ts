@@ -31,11 +31,14 @@ test.describe('Map Editor', () => {
     await tree(/^\s*Part/).dblclick()
     await tree(/^\s*Collision/).dblclick()
     await tree(/^\s*h000100/).click()
+    await expect(
+      project.panel(page, 'properties').getByRole('textbox', { name: 'Model Name', exact: true }),
+    ).toHaveValue('h000100', { timeout: 30_000 })
     await project.picture(page, '1-loaded')
 
     // An enemy stands on it
     await page.keyboard.press('Delete')
-    await expect(page.getByRole('dialog')).toContainText('h000100')
+    await expect(page.getByRole('dialog')).toContainText('h000100', { timeout: 15_000 })
     await project.picture(page, '2-references')
     await page.getByRole('button', { name: 'No', exact: true }).click()
     await expect(tree(/^\s*h000100/)).toHaveCount(0)
@@ -49,7 +52,9 @@ test.describe('Map Editor', () => {
 
     // Steps
     const tools = page.locator('[data-panel^="map/tools"]')
-    await tools.getByRole('button', { name: 'Edit History', exact: true }).last().click()
+    const picker = tools.getByRole('combobox', { name: 'The tool to show' })
+    if (await picker.count()) await picker.click()
+    await page.getByText('Edit History', { exact: true }).last().click()
     await expect(tools.getByText(/1\. /)).toBeVisible()
     await project.picture(page, '4-history')
     await page.keyboard.press('Control+z')
@@ -59,7 +64,8 @@ test.describe('Map Editor', () => {
     await tree(/^\s*h000100/).click({ button: 'right' })
     await project.picture(page, '5-menu')
     await menu(/^Duplicate Ctrl/).click()
-    await expect(tree(/^\s*h000100_/)).toBeVisible()
+    await expect(tree(/^\s*h000100_/)).toBeVisible({ timeout: 30000 })
+    await expect(project.panel(page, 'properties').getByText(/nothing to show "map\/field"/)).toHaveCount(0)
     const before = readFileSync(project.path('map/mapstudio/m10_00_00_00.msb.dcx'))
     await page.keyboard.press('Control+s')
     await expect(async () => {

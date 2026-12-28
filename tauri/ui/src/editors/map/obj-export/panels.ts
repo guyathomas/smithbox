@@ -1,9 +1,2 @@
-import { defineTools } from '$lib/shell'
-
-export default defineTools({
-  'map/obj-export': {
-    title: 'MAP_MapExtraction_Header',
-    category: 'EDITOR_ToolCategory_Data',
-    load: () => import('./ObjExport.svelte'),
-  },
-})
+// Both tool links resolve to the same registration.
+export { default } from '../../maptools/extraction/panels'

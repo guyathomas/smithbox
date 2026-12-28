@@ -39,7 +39,7 @@ test('selecting map objects, keeping them as a group and putting them on a grid'
   await isSelected(/^\s*c0000_9000/)
   await isSelected(/^\s*c1000_9000/)
 
-  // The key makes a group of both, which is written at once
+  // Creating a group of both objects is undoable until the map is saved.
   await button('Selection Groups').click()
   await button('Create from Selection').click()
   const name = tools.getByRole('textbox', { name: 'Name', exact: true })

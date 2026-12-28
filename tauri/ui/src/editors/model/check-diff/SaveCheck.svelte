@@ -23,6 +23,8 @@
   const places = resource(
     async () => {
       const asked = shown
+      // The window is mounted even in projects where the Model Editor is disabled.
+      if (!asked.length) return null
       const { views, docs } = await api.call(
         'model/check/places',
         asked.map(({ model, object }) => ({ model, object })),

@@ -1,6 +1,6 @@
 <!-- What is in the map that the view shows (`MapContentView.cs`). -->
 <script lang="ts">
-  import { onMount, untrack } from 'svelte'
+  import { untrack } from 'svelte'
   import { resource, type ListRow } from '$lib/api'
   import {
     afterSelecting,
@@ -16,11 +16,22 @@
     VanillaMark,
     type MenuItem,
   } from '$lib/kit'
-  import { defineMenus, defineShortcuts } from '$lib/shell'
+  import { defineMenus, defineShortcuts, openPanel, openTool } from '$lib/shell'
   import type { CreatableType } from '../../../bindings/ed-map/page'
   import { actionsOf, deleteObjects } from './actions'
+  import { install as selectionMenu } from '../../maptools/selection/actions.svelte'
+  import { install as displayKeys } from '../../maptools/display/actions'
+  import { install as transformKeys } from '../../maptools/transform/shared'
+  import { install as visibilityKeys } from '../../maptools/visibility/shared'
   import Header from './Header.svelte'
+  import { contentsCog, editItems, item, orderItems, orders, pasteItems, saveSettings } from './menus'
+  import { checkNow } from './save-check.svelte'
+  import { problemText, searchHelp } from './search-texts'
+  import { copyText, isOf, run, useMaps, useSelection, useSettings } from './shared.svelte'
+  import ToMap from './ToMap.svelte'
   import { searchMaps } from '../query/find'
+  import GridDialog from '../selection/GridDialog.svelte'
+  import MatchingDialog from '../selection/MatchingDialog.svelte'
   import {
     nameItems,
     selectionActions,
@@ -28,15 +39,11 @@
     selectionShortcuts,
     type SelectionDialog,
   } from '../selection/actions'
-  import GridDialog from '../selection/GridDialog.svelte'
-  import MatchingDialog from '../selection/MatchingDialog.svelte'
-  import { contentsCog, editItems, item, orderItems, orders, pasteItems, saveSettings } from './menus'
-  import { checkNow } from './save-check.svelte'
-  import { problemText, searchHelp } from './search-texts'
-  import { copyText, isOf, run, useMaps, useSelection, useSettings } from './shared.svelte'
-  import ToMap from './ToMap.svelte'
 
   const { api, view, shared } = useMaps()
+  displayKeys(api, () => view.view)
+  const transform = transformKeys(api, () => view.view)
+  const visibility = visibilityKeys(api, () => view.view)
   const settings = useSettings()
   const title = $derived(t('MAP_Window_Map_Contents'))
   let list = $state<ReturnType<typeof Tree>>()
@@ -52,12 +59,26 @@
       (event.kind === 'doc-changed' && event.project === api.id && !!value && event.docs.includes(value.map)),
   })
   const info = $derived(answer.value ?? undefined)
+  const companions = resource(async () => {
+    const current = info
+    if (!current) return undefined
+    const target = (await api.call('map/create/maps', view.view)).find((one) => one.target.map === current.map)?.target
+    if (!target) return undefined
+    const entries = await api.call('map/create/targets', target)
+    return { target, entries: entries.filter((item) => item.parent !== null) }
+  })
   $effect(() => view.describe(info?.name ?? ''))
   $effect(() => {
-    if (info?.needsVanilla) void shared.readVanilla(api, info.map)
+    if (info?.needsVanilla) shared.prepareVanilla(api, info.map)
   })
   const selection = useSelection(api, () => view.view)
   const selected = $derived(selection.value?.objects.length ?? 0)
+  const variants = resource(() => api.call('map/variant/supported'))
+  const variant = resource(
+    async () =>
+      variants.value && selection.value?.objects.length ? api.call('map/variant/selected', view.view) : null,
+    { outdated: (event) => event.kind === 'doc-changed' && event.project === api.id },
+  )
 
   // The copied objects are from maps that can be closed since
   $effect(() => {
@@ -83,16 +104,17 @@
     () => view.view,
     (how) => (toMap = how),
   )
+  const show = (visible: boolean, object: number | null = null, sameType = false) =>
+    run(api.call('map/contents/set-visible', { view: view.view, object, sameType, visible }))
+
   let dialog = $state<SelectionDialog>()
   const select = selectionActions(
     api,
     () => view.view,
-    (which) => (dialog = which),
+    (name) => (dialog = name),
   )
-  const show = (visible: boolean, object: number | null = null, sameType = false) =>
-    run(api.call('map/contents/set-visible', { view: view.view, object, sameType, visible }))
-
   defineShortcuts([
+    ...selectionShortcuts(select).map((shortcut) => ({ ...shortcut, context: 'map' as const })),
     { id: 'Copy', context: 'map', run: act.copy },
     { id: 'Paste', context: 'map', run: () => act.paste(info?.map) },
     { id: 'Duplicate', context: 'map', run: act.duplicate },
@@ -100,12 +122,9 @@
     { id: 'MapEditor_Duplicate_To_Map', context: 'map', run: () => act.toMap('duplicate') },
     { id: 'MapEditor_Deselect_All', context: 'map', run: act.deselect },
     { id: 'Jump', context: 'map', run: act.jump },
-    { id: 'Frame', context: 'map', run: act.frame },
     ...orders.map(({ to, key }) => ({ id: key, context: 'map', repeat: true, run: () => act.reorder(to) })),
-    ...selectionShortcuts(select).map((shortcut) => ({ ...shortcut, context: 'map' })),
   ])
-  const frameItem = (none: false | string) =>
-    item('MAP_Actions_Frame', act.frame, { tip: t('MAP_Actions_Frame_TT'), disabled: none, shortcut: 'Frame' })
+  const extra = selectionMenu(api, () => view.view)
   const target = $derived({ map: info?.map, name: info?.name })
   defineMenus({
     editor: 'map',
@@ -117,23 +136,44 @@
         ...editItems(act, none, shared.clipboard, target),
         '-',
         ...orderItems(act, noOrder),
+        ...(selected ? selectionItems(select, null) : []),
+        ...extra(none),
+        ...transform(none),
+        visibility(none),
         '-',
         item('MAP_Actions_Go_To', act.jump, {
           tip: t('MAP_Actions_Go_To_TT'),
           disabled: none,
           shortcut: 'Jump',
         }),
-        frameItem(none),
         item('MAP_Actions_Deselect', act.deselect, { disabled: none, shortcut: 'MapEditor_Deselect_All' }),
       ]
     },
   })
 
-  async function createAt(map: number, { kind, class: name }: CreatableType) {
-    const at = await shared.placement(api, view.view)
-    await api.call('map/object/create', { map, kind, class: name, fields: [], at })
+  const create = ({ kind, class: name }: CreatableType) =>
+    info && run(api.call('map/object/create', { map: info.map, kind, class: name, fields: [], at: null }))
+
+  function companionItems(row: ListRow): MenuItem[] {
+    const data = companions.value
+    if (!data || data.target.map !== info?.map || data.target.view !== view.view) return []
+    const [, , what, kind, , , , , name] = row.cells
+    const matches = data.entries.filter((entry) => {
+      if (what === 'object') return kind === 'MapLimitArea' && entry.kind === 'MapLimitEdge' && entry.parent === row.id
+      if (what === 'file') return entry.parent === row.id
+      if (what === 'type') return entry.kind === kind && entry.class === name
+      return what === 'category' && entry.kind === kind
+    })
+    if (!matches.length) return []
+    const items = matches.map((destination) => ({
+      label: destination.file && what !== 'file' ? destination.class + ' · ' + destination.file : destination.class,
+      onselect: () => run(api.call('map/create/blank', { target: data.target, destination })),
+    }))
+    const first = items[0]
+    return first && items.length === 1
+      ? [item('MAP_Contents_Create', first.onselect, { tip: first.label }), '-']
+      : [{ label: t('MAP_Contents_Create'), items }, '-']
   }
-  const create = (type: CreatableType) => info && run(createAt(info.map, type))
 
   /** Of the types that a category doesn't have yet, or of one type. */
   function createItems(row: ListRow): MenuItem[] {
@@ -162,6 +202,7 @@
     const deletable = Number(row.cells[7] || 0)
     return [
       ...createItems(row),
+      ...companionItems(row),
       item(
         'MAP_Contents_Select_All',
         () =>
@@ -176,57 +217,75 @@
     ]
   }
   async function mapMenu(): Promise<MenuItem[]> {
-    if (!info) return []
+    const current = info
+    if (!current) return []
     const hasNames = await api.call('map/names/available')
     return [
-      item('MAP_List_Copy_Map_ID', () => copyText(info.name)),
-      item('MAP_List_Copy_Map_Name', () => copyText(info.alias)),
-      item('MAPQRY_Add_Map', () => searchMaps(api.id, view.view, [info.name]), { tip: t('MAPQRY_Add_Map_TT') }),
+      item('MAP_List_Copy_Map_ID', () => copyText(current.name)),
+      item('MAP_List_Copy_Map_Name', () => copyText(current.alias)),
+      item('MAPQRY_Add_Map', () => searchMaps(api.id, view.view, [current.name]), { tip: t('MAPQRY_Add_Map_TT') }),
       ...(hasNames ? [nameItems(api, view.view)] : []),
       ...(shared.clipboard.count ? ['-' as const, ...pasteItems(act, shared.clipboard, target)] : []),
     ]
   }
-  /** The clicked row is selected by the time that the menu opens. */
-  async function objectMenu(kind: string | null | undefined): Promise<MenuItem[]> {
+  async function menu(row: ListRow | undefined): Promise<MenuItem[]> {
+    if (!row) return []
+    const [, , what, kind] = row.cells
+    if (what === 'map') return mapMenu()
+    if (what !== 'object') return groupMenu(row)
+    return objectMenu(kind === 'Part' || kind === 'Region' || kind === 'Event', row)
+  }
+
+  async function objectMenu(hasOrder: boolean, row?: ListRow): Promise<MenuItem[]> {
     const about = await afterSelecting(() => api.call('map/selection/about', { view: view.view }))
-    const hasOrder = kind === 'Part' || kind === 'Region' || kind === 'Event'
+    const model = !variant.loading && !variant.error && variant.value?.model
     return [
+      ...(row ? companionItems(row) : []),
       ...(hasOrder ? [...orderItems(act, false), '-' as const] : []),
       ...editItems(act, false, shared.clipboard, target),
-      '-',
-      frameItem(false),
-      item('MAP_Actions_Go_To', act.jump, { tip: t('MAP_Actions_Go_To_TT'), shortcut: 'Jump' }),
       ...selectionItems(select, about),
+      ...extra(false),
+      ...transform(false, row?.cells[3] === 'Part' && row.cells[8] === 'Asset'),
+      visibility(false),
+      ...(model
+        ? [
+            item(
+              'MAP_AssetVariant_Context',
+              () => {
+                if (openTool('map/variant')) shared.makeVariant[view.view] = model
+              },
+              { tip: t('MAP_AssetVariant_Context_TT', model) },
+            ),
+          ]
+        : []),
+      '-',
+      item('MAP_Actions_Go_To', act.jump, { tip: t('MAP_Actions_Go_To_TT'), shortcut: 'Jump' }),
     ]
   }
+
   function creationMenu(): MenuItem[] {
-    const kinds = new Set(info?.creatable.map(({ kind }) => kind))
-    const ofKind = (kind: string) => info?.creatable.filter((type) => type.kind === kind) ?? []
+    const types = info?.creatable ?? []
+    const kinds = new Set(types.map(({ kind }) => kind))
     const items = [...kinds].map((kind) => ({
       label: kind,
-      items: ofKind(kind).map((type) => ({ label: type.class, onselect: () => create(type) })),
+      items: types.filter((one) => one.kind === kind).map((one) => ({ label: one.class, onselect: () => create(one) })),
     }))
     return [
       { label: t('MAP_Contents_Create'), items, disabled: !items.length },
       ...pasteItems(act, shared.clipboard, target),
     ]
   }
-  // A viewport shows them, too. What is selected there isn't always in one of the lists that have an order
-  onMount(() => {
-    const id = view.view
-    shared.menus[id] = {
-      object: () => objectMenu(selection.value?.hasOrder ? 'Part' : undefined),
-      empty: creationMenu,
-    }
-    return () => (shared.menus[id] = undefined)
-  })
-  function menu(row: ListRow | undefined): MenuItem[] | Promise<MenuItem[]> {
-    if (!row) return []
-    const [, , what, kind] = row.cells
-    if (what === 'map') return mapMenu()
-    return what === 'object' ? objectMenu(kind) : groupMenu(row)
-  }
 
+  $effect(() => {
+    const index = view.view
+    const menus = { object: objectMenu, empty: creationMenu }
+    shared.viewportMenus.set(index, menus)
+    return () => {
+      if (shared.viewportMenus.get(index) === menus) shared.viewportMenus.delete(index)
+    }
+  })
+
+  const helpTexts = $derived(searchHelp())
   const cut = $derived(settings.values.MapEditor_Map_Contents_Truncate_Aliases ? 'cut' : 'full')
 </script>
 
@@ -262,7 +321,7 @@
       onsearch={(text, exact) => (search = { text, exact })}
       onleave={() => list?.focus()}
     >
-      <HelpButton title={t('MAP_Contents_Search_Help')} texts={searchHelp()} />
+      <HelpButton title={t('MAP_Contents_Search_Help')} texts={helpTexts} />
       <IconButton
         icon="Eye"
         label={t('MAP_Contents_Show_All_Action')}
@@ -276,6 +335,11 @@
         tip={t('MAP_Contents_Hide_All_Action_TT')}
         disabled={!info}
         onclick={() => show(false)}
+      />
+      <IconButton
+        icon="Table"
+        label={t('MAP_Window_Map_Data')}
+        onclick={() => openPanel('map/data', { view: view.view })}
       />
     </Header>
     {#each info?.problems ?? [] as problem, at (at)}
@@ -298,10 +362,6 @@
       }}
       ontoggle={(row, open) => run(api.call('map/contents/fold', { ...args, row: row.id, open }))}
       {menu}
-      onactivate={(row) => {
-        if (row.cells[2] === 'object' || row.cells[2] === 'map') run(shared.frame(api, view.view, [row.id]))
-      }}
-      typing={false}
     >
       {#snippet empty()}
         {#if answer.value === null}<EmptyState title={t('MAP_Contents_No_Map')} />{/if}
@@ -310,9 +370,9 @@
   </div>
 {/if}
 
-{#if toMap}<ToMap how={toMap} onclose={() => (toMap = undefined)} />{/if}
 {#if dialog === 'matching'}<MatchingDialog onclose={() => (dialog = undefined)} />{/if}
 {#if dialog === 'grid'}<GridDialog onclose={() => (dialog = undefined)} />{/if}
+{#if toMap}<ToMap how={toMap} onclose={() => (toMap = undefined)} />{/if}
 
 <style>
   .panel {

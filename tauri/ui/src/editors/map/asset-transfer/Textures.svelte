@@ -4,7 +4,6 @@
   import {
     Button,
     Checkbox,
-    confirm,
     ErrorPanel,
     Progress,
     SearchField,
@@ -18,7 +17,7 @@
   import { settingsOf } from '$lib/shell'
   import type { MissingMapTexture } from '../../../bindings/ed-maptools/asset_transfer'
   import { isOf, run, useMaps } from '../ui/shared.svelte'
-  import { result, texturesOf } from './state.svelte'
+  import { result, reviewTextures, texturesOf } from './state.svelte'
 
   const { api, view } = useMaps()
   const shown = $derived(texturesOf(api.id, view.view))
@@ -77,17 +76,10 @@
     if (!map) return
     const [at, target] = [shown, map]
     const textures = checked.map((texture) => ({ name: texture.name, source: sourceOf(texture) }))
-    // The Texture Editor can have changed one since the page was shown
-    const now = await api.call('map/texture-transfer/state', { view: view.view })
-    const question = t('MAP_TextureTransfer_Confirm', textures.length, target.name, target.binders.join(', '))
-    const isSure = await confirm({
-      title: t('MAP_TextureTransfer_Confirm_Title'),
-      text: now.map?.hasUnsaved ? `${question}\n\n${t('MAP_TextureTransfer_Confirm_Edits')}` : question,
-      accept: t('MAP_TextureTransfer_Confirm_Add'),
-    })
-    if (!isSure) return
+    const approved = await reviewTextures(api, target.name, textures.length)
+    if (!approved || map?.name !== target.name) return
     at.added = undefined
-    const args = { map: target.name, textures }
+    const args = { map: target.name, textures, ...approved }
     const added = await result(at.adding, (options) => api.startTask('map/texture-transfer/add', args, options))
     if (!added) return
     at.added = added

@@ -21,7 +21,6 @@
   import { checkNow } from '../check-diff/save-check.svelte'
   import Header from './Header.svelte'
   import { addMenu, contentsCog, editItems, item, places, saveSettings, type Actions } from './menus'
-  import { inViewport } from '../scene/actions'
   import { formsOf } from '../transfer-export/state.svelte'
   import { copyText, isOf, run, useModels, useSettings } from './shared.svelte'
 
@@ -48,6 +47,13 @@
   )
   const state_ = $derived(answer.value?.state)
   const info = $derived(answer.value?.info)
+  const variantBinder = $derived.by(() => {
+    if (!info) return
+    const binder = info.path.split('/').at(-1)?.toLowerCase() ?? ''
+    return /^(aeg\d{3}_\d{3})\.geombnd\.dcx$/.exec(binder)?.[1] ?? /^(o\d{4}(?:\d\d)?)\.objbnd\.dcx$/.exec(binder)?.[1]
+  })
+  const variants = resource(async () => (variantBinder ? api.call('map/variant/supported') : false))
+  const variantName = $derived(variants.value ? variantBinder : undefined)
   const model = $derived(state_?.model)
   const selected = $derived(state_?.selection.length ?? 0)
   $effect(() => view.describe(model?.name ?? ''))
@@ -87,11 +93,44 @@
   }
   const show = (visible: boolean, object: number | null = null, sameKind = false) =>
     run(api.call('model/contents/set-visible', { view: view.view, object, sameKind, visible }))
+  const viewport = $derived(shared.viewports[view.view])
+  const frame = () => {
+    const id = viewport?.id
+    if (id !== undefined) edit(() => api.call('model/viewport/frame', { viewport: id, selection: true }))
+  }
+  const pull = () => {
+    const id = viewport?.id
+    if (id === undefined || !model) return
+    edit(async () => {
+      const changes = await api.call('model/viewport/pull', id)
+      // A deliberate move must be visible even with live property preview switched off.
+      if (changes && viewport?.id === id && settings.values.ModelEditor_Viewport_Live_Preview === false) {
+        viewport.refresh()
+      }
+    })
+  }
+  const inViewport = (context: boolean): MenuItem[] => {
+    const disabled = !viewport || (!context && !selected)
+    return [
+      item(context ? 'MODEL_Tools_Action_Frame_Context_Title' : 'MODEL_Tools_Action_Frame_Menu_Title', frame, {
+        tip: t('MODEL_Tools_Action_Frame_Menu_TT'),
+        shortcut: 'Frame',
+        disabled,
+      }),
+      item('MODEL_Tools_Action_Pull_Title', pull, {
+        tip: t('MODEL_Tools_Action_Pull_Menu_TT'),
+        shortcut: 'Pull',
+        disabled,
+      }),
+    ]
+  }
 
   defineShortcuts([
     { id: 'Duplicate', context: 'model', run: actions.duplicate },
     { id: 'Delete', context: 'model', run: actions.remove },
     { id: 'Jump', context: 'model', run: actions.jump },
+    { id: 'Frame', context: 'model', run: frame },
+    { id: 'Pull', context: 'model', run: pull },
     ...places.map(({ to, key }) => ({ id: key, context: 'model', repeat: true, run: () => actions.move(to) })),
   ])
   defineMenus({
@@ -105,6 +144,8 @@
         disabled: selected ? false : t('MODEL_Tools_Log_No_Object_Selected'),
         shortcut: 'Jump',
       }),
+      '-',
+      ...inViewport(false),
     ],
   })
 
@@ -132,6 +173,23 @@
     item('MODEL_Root_Unload', () => run(api.call('model/view/unload', { view: view.view })), {
       tip: t('MODEL_Root_Unload_TT'),
     }),
+    ...(variantName
+      ? [
+          item(
+            'MAP_AssetVariant_Context',
+            () => {
+              shared.makeVariant[view.view] = variantName
+              openTool('model/variant')
+            },
+            {
+              tip: t(
+                'MAP_AssetVariant_Model_Editor_TT',
+                variantName.startsWith('o') ? variantName : variantName.toUpperCase(),
+              ),
+            },
+          ),
+        ]
+      : []),
     '-',
     addMenu(actions, false),
     '-',
@@ -151,9 +209,6 @@
       disabled: hasFiles ? false : t('MODEL_Root_File_Browser_Off_TT'),
     }),
   ]
-  const viewport = $derived(shared.viewports[view.view])
-  const inScene = $derived(inViewport(api, viewport))
-
   function menu(row: ListRow | undefined): MenuItem[] {
     if (!row || row.heading) return []
     if (isModel(row)) return modelMenu()
@@ -163,7 +218,7 @@
       '-' as const,
       ...editItems(actions, row.selected ? Math.max(selected, 1) : 1),
       '-' as const,
-      ...inScene.items('MODEL_Tools_Action_Frame_Context_Title'),
+      ...inViewport(true),
     ]
     return row.cells[1] === 'Dummy' ? [...edits, '-', ...dummyMenu(row)] : edits
   }
@@ -262,7 +317,7 @@
   <div class="panel">
     <Header
       {title}
-      cog={() => contentsCog(settings, show, viewport === undefined ? undefined : inScene.refresh, !model)}
+      cog={() => contentsCog(settings, show, !model, viewport?.refresh)}
       tip={t('MODEL_Contents_Search_TT')}
       onsearch={(text, exact) => (search = { text, exact })}
       onleave={() => list?.focus()}

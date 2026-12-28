@@ -1,20 +1,21 @@
 import type { InputEvent, Modifiers } from '../../../bindings/sb-render/presenter'
+import type { MouseLook } from './mouse-look'
 
 export interface InputOptions {
   add: (event: InputEvent) => void
   /**
    * While one of these buttons is held the pointer is hidden and can move without end, to look around. macOS refuses
-   * that, and there it ends at the edge of the screen. The first person mode, which holds the pointer without a button,
-   * isn't here yet.
+   * that, and there it ends at the edge of the screen.
    */
   lock?: () => readonly number[]
+  look?: MouseLook | undefined
 }
 
 /** Pixels, lines or pages for one step of the wheel, where the browser doesn't count steps itself. */
 const STEP = [100, 3, 1]
 
 /** Hands on what the user does on the canvas. Returns how to stop. */
-export function listen(canvas: HTMLCanvasElement, { add, lock = () => [] }: InputOptions): () => void {
+export function listen(canvas: HTMLCanvasElement, { add, lock = () => [], look }: InputOptions): () => void {
   const stop = new AbortController()
   const on = <K extends keyof HTMLElementEventMap>(name: K, handle: (event: HTMLElementEventMap[K]) => void) =>
     canvas.addEventListener(name, handle, { signal: stop.signal, passive: false })
@@ -32,6 +33,7 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [] }: Inpu
   }
   const isLocked = () => document.pointerLockElement === canvas
   const looksAround = () => lock().some((button) => buttons.has(button))
+  const detach = look?.attach(canvas, clear)
 
   on('pointerdown', (event) => {
     canvas.focus({ preventScroll: true })
@@ -42,12 +44,20 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [] }: Inpu
   // nobody touched. Without `preventDefault` the middle button scrolls and the ones at the side leave the page
   on('mousedown', (event) => {
     event.preventDefault()
+    if (look?.active) {
+      if (event.button === 0) look.capture()
+      return
+    }
     last = place(event)
     buttons.add(event.button)
     add({ kind: 'down', button: event.button, at: last, modifiers: modifiers(event) })
-    if (!isLocked() && lock().includes(event.button)) {
-      // It may be refused, and then the pointer stays as it is
-      void Promise.resolve(canvas.requestPointerLock()).catch(() => {})
+    if (!isLocked() && lock().includes(event.button) && canvas.requestPointerLock) {
+      // When a webview denies the lock, keep the ordinary captured drag.
+      try {
+        void Promise.resolve(canvas.requestPointerLock()).catch(() => {})
+      } catch {
+        // Older implementations can throw before they return a promise.
+      }
     }
   })
   on('mouseup', (event) => {
@@ -84,6 +94,7 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [] }: Inpu
     add({ kind: 'wheel', steps, at: place(event), modifiers: modifiers(event) })
   })
   on('keydown', (event) => {
+    if (look?.key(event) || (look?.active && !look.captured)) return
     // The space bar and the arrows would scroll, tab and alt would go elsewhere, also while they are held
     if (['Space', 'Tab', 'AltLeft'].includes(event.code) || event.code.startsWith('Arrow')) event.preventDefault()
     if (event.repeat || held.has(event.code)) return
@@ -104,7 +115,7 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [] }: Inpu
     () => {
       if (isLocked()) {
         // The button was let go before the pointer was locked
-        if (!looksAround()) document.exitPointerLock()
+        if (!look?.active && !looksAround()) document.exitPointerLock()
       } else if (buttons.size && !capture()) {
         // After Escape the button can be let go outside of the canvas
         letGo()
@@ -126,13 +137,19 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [] }: Inpu
   function release(button: number, event: MouseEvent) {
     if (!buttons.delete(button)) return
     add({ kind: 'up', button, at: (isLocked() && last) || place(event), modifiers: modifiers(event) })
-    if (isLocked() && !looksAround()) document.exitPointerLock()
+    if (isLocked() && !look?.active && !looksAround()) document.exitPointerLock()
   }
 
   function letGo() {
+    if (look?.active && !look.captured) return
+    if (isLocked()) document.exitPointerLock()
+    clear()
+  }
+
+  function clear() {
     held.clear()
     buttons.clear()
-    if (isLocked()) document.exitPointerLock()
+    last = undefined
     add({ kind: 'blur' })
   }
 
@@ -148,6 +165,7 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [] }: Inpu
 
   return () => {
     stop.abort()
+    detach?.()
     if (isLocked()) document.exitPointerLock()
   }
 }

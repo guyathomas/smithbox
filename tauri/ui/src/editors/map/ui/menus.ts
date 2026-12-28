@@ -1,7 +1,7 @@
 /** The menus of the two lists, and what is in the File and Edit menus. */
 import { t, type MenuAction, type MenuItem } from '$lib/kit'
 import { keyText } from '$lib/shell'
-import type { MapOrderDirection, Saved } from '../../../bindings/ed-map/actions'
+import type { MapOrderDirection } from '../../../bindings/ed-map/actions'
 import type { ChosenMaps, MapListFilter, MapListInfo, SpecialMaps } from '../../../bindings/ed-map/page'
 import type { KeybindId } from '../../../bindings/sb-settings/settings'
 import type { Actions } from './actions'
@@ -26,14 +26,7 @@ export const item = (key: string, onselect: () => unknown, { shortcut, label, ..
 
 const onOff = (
   { values, set }: MapSettings,
-  key: Exclude<
-    keyof MapSettings['values'],
-    | 'MapEditor_MapObjectName_DisplayType'
-    | 'MapDataEditor_EntryView_Columns'
-    | 'SavedPosition'
-    | 'SavedRotation'
-    | 'SavedScale'
-  >,
+  key: Exclude<keyof MapSettings['values'], 'MapEditor_MapObjectName_DisplayType'>,
   text: string,
   tip = `${text}_TT`,
 ): MenuAction => ({
@@ -167,7 +160,6 @@ export interface MapActions {
   pin: (maps: string[], pinned: boolean) => void
   clearPins: () => void
   copy: (text: string) => void
-  /** In the search of all maps. */
   search: (maps: string[]) => void
 }
 
@@ -249,6 +241,7 @@ export function mapMenu(chosen: ChosenMaps, clicked: string, clipboard: Shared['
   items.push(
     item('MAP_List_Clear_Pins', act.clearPins, { tip: t('MAP_List_Clear_Pins_TT'), disabled: !chosen.pins }),
     '-',
+    item('MAPQRY_Add_Map', () => act.search(names(maps)), { tip: t('MAPQRY_Add_Map_TT') }),
     item(
       '',
       () => act.copy(names(maps).join('\n')),
@@ -259,7 +252,6 @@ export function mapMenu(chosen: ChosenMaps, clicked: string, clipboard: Shared['
       () => act.copy(maps.map(({ alias }) => alias).join('\n')),
       many('MAP_List_Copy_Map_Name', 'MAP_List_Copy_Map_Names', maps.length),
     ),
-    item('MAPQRY_Add_Map', () => act.search(names(maps)), { tip: t('MAPQRY_Add_Map_TT') }),
   )
   return items
 }
@@ -332,83 +324,6 @@ export function contentsCog(
     ...(has.lightAtlases
       ? [{ label: t('MAP_Options_LightAtlas_Header'), items: [atlas('Adjust'), atlas('Add'), atlas('Delete')] }]
       : []),
-  ]
-}
-
-// ---- The properties ----
-
-export function propertiesCog(
-  settings: MapSettings,
-  hasObject: boolean,
-  { jump, show }: { jump: () => void; show: (visible: boolean) => void },
-): MenuItem[] {
-  const hasOther = settings.values.MapEditor_Properties_Enable_Commmunity_Names
-  const name = (text: string, isOther: boolean): MenuItem => ({
-    label: t(`MAP_Properties_GearMenu_Name_Display_${text}`),
-    tip: t(`MAP_Properties_Toggle_Community_Names_${text}`),
-    checked: hasOther === isOther,
-    onselect: () => settings.set({ MapEditor_Properties_Enable_Commmunity_Names: isOther }),
-  })
-  const act = (text: string, onselect: () => void) =>
-    item(`MAP_Properties_GearMenu_${text}`, onselect, {
-      tip: t(`MAP_Properties_GearMenu_${text}_TT`),
-      disabled: !hasObject,
-    })
-  const fields = 'MAP_Properties_GearMenu_Display'
-  return [
-    act('Go_to_in_List', jump),
-    act('Show', () => show(true)),
-    act('Hide', () => show(false)),
-    '-',
-    { label: t('MAP_Properties_GearMenu_Name_Display'), items: [name('Internal', false), name('Community', true)] },
-    {
-      label: t('MAP_Properties_GearMenu_Properties_List'),
-      items: [
-        onOff(settings, 'MapEditor_Properties_Display_Unknown_Properties', `${fields}_Unknown_Properties`),
-        onOff(settings, 'MapEditor_Field_List_Display_Padding', `${fields}_Padding_Properties`),
-      ],
-    },
-  ]
-}
-
-/** What a row says about its field. */
-export interface FieldAbout {
-  name: string
-  type: string
-  saved: Saved | null
-  about: string | null
-  /** With the index, as the tool Search finds it. */
-  field: string
-  /** Null for what has fields or items of its own. */
-  value: string | null
-}
-
-export function fieldMenu(
-  { name, type, saved, field, value }: FieldAbout,
-  act: {
-    copy: (text: string) => void
-    keep: (saved: Saved) => void
-    paste: (saved: Saved) => void
-    search: (field: string, value: string) => void
-    searchField: (field: string) => void
-  },
-): MenuItem[] {
-  const words = saved && [t(`MAP_Properties_${saved}`)]
-  return [
-    ...(saved && words
-      ? [
-          item('', () => act.keep(saved), { label: t('MAP_Properties_Copy', ...words) }),
-          item('', () => act.paste(saved), { label: t('MAP_Properties_Paste', ...words) }),
-          '-' as const,
-        ]
-      : []),
-    item('MAP_SearchTool_Search', () => act.search(field, value ?? ''), {
-      tip: t('MAPQRY_Same_Value_TT'),
-      disabled: value === null,
-    }),
-    item('MAP_Properties_Copy_Name', () => act.copy(name)),
-    item('MAP_Properties_Copy_Type', () => act.copy(type)),
-    item('MAPQRY_Add_Field', () => act.searchField(field), { tip: t('MAPQRY_Add_Field_TT') }),
   ]
 }
 
@@ -504,5 +419,56 @@ export function editItems(
       tip: t('MAP_Actions_Move_To_Map_TT'),
       disabled: none,
     }),
+  ]
+}
+
+export function propertiesCog(
+  settings: MapSettings,
+  hasObject: boolean,
+  { jump, show, frame }: { jump: () => void; show: (visible: boolean) => void; frame: (() => void) | undefined },
+): MenuItem[] {
+  const name = (text: string, community: boolean): MenuItem => ({
+    label: t(`MAP_Properties_GearMenu_Name_Display_${text}`),
+    tip: t(`MAP_Properties_Toggle_Community_Names_${text}`),
+    checked: settings.values.MapEditor_Properties_Enable_Commmunity_Names === community,
+    onselect: () => settings.set({ MapEditor_Properties_Enable_Commmunity_Names: community }),
+  })
+  const act = (text: string, onselect: () => void) =>
+    item(`MAP_Properties_GearMenu_${text}`, onselect, {
+      tip: t(`MAP_Properties_GearMenu_${text}_TT`),
+      disabled: !hasObject,
+    })
+  const keys = [
+    'MapEditor_Properties_Display_Property_Attributes',
+    'MapEditor_Properties_Enable_Referenced_Rename',
+    'MapEditor_Properties_Display_Reference_Information',
+    'MapEditor_Properties_Display_Behavior_Information',
+    'MapEditor_Properties_Display_Additional_Information_at_Top',
+    'MapEditor_Properties_Display_Reference_Alias',
+    'MapEditor_Properties_Display_Reference_Entity_ID',
+    'MapEditor_Properties_Display_Reference_Name',
+  ] as const
+  return [
+    act('Go_to_in_List', jump),
+    item('MAP_Properties_GearMenu_Frame', () => frame?.(), {
+      tip: t('MAP_Properties_GearMenu_Frame_TT'),
+      disabled: !hasObject || !frame,
+    }),
+    act('Show', () => show(true)),
+    act('Hide', () => show(false)),
+    '-',
+    { label: t('MAP_Properties_GearMenu_Name_Display'), items: [name('Internal', false), name('Community', true)] },
+    {
+      label: t('MAP_Properties_GearMenu_Properties_List'),
+      items: [
+        onOff(
+          settings,
+          'MapEditor_Properties_Display_Unknown_Properties',
+          'MAP_Properties_GearMenu_Display_Unknown_Properties',
+        ),
+        onOff(settings, 'MapEditor_Field_List_Display_Padding', 'MAP_Properties_GearMenu_Display_Padding_Properties'),
+      ],
+    },
+    ...keys.map((key) => onOff(settings, key, 'PREF_' + key)),
   ]
 }

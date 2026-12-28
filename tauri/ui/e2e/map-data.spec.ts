@@ -1,77 +1,95 @@
 import { expect, test } from '@playwright/test'
 import { editorProject } from './editor-project'
 
-// The maps are made by crates/ed-map/tests/page.rs
-test.describe('Map Data', () => {
-  const project = editorProject({
-    name: 'map-data',
-    editor: 'map',
-    files: '../../crates/ed-map/tests/fixtures/page_project',
-    game: 8,
-    enables: { EnableMapEditor: true },
-  })
+const project = editorProject({
+  name: 'map-data',
+  editor: 'map',
+  files: '../../crates/ed-map/tests/fixtures/page_project',
+  game: 8,
+  enables: { EnableMapEditor: true },
+})
 
-  test('the entries of a map are a table that can be edited', async ({ page }) => {
-    test.setTimeout(120_000)
-    const problems: string[] = []
-    page.on('pageerror', (error) => problems.push(error.message))
-    await page.setViewportSize({ width: 1720, height: 1300 })
-    await project.open(page)
-    const maps = project.panel(page, 'maps')
-    const contents = project.panel(page, 'contents')
-    const data = project.panel(page, 'data')
-    const properties = project.panel(page, 'properties')
-    const row = (name: string) => data.getByRole('option').filter({ hasText: name })
-    const map = 'm10_00_00_00'
+test('Map Data and Mass Edit share selection, values and history', async ({ page }) => {
+  test.setTimeout(180_000)
+  await page.setViewportSize({ width: 1850, height: 1250 })
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await project.open(page)
+  const maps = project.panel(page, 'maps')
+  const contents = project.panel(page, 'contents')
+  const data = project.panel(page, 'data')
+  const tools = page.locator('[data-panel^="map/tools"]')
+  await maps.getByRole('textbox').fill('m10_00')
+  await maps.getByRole('option', { name: /m10_00_00_00/ }).click({ button: 'right' })
+  await page.getByRole('menuitem', { name: /^Load Map( |$)/ }).click()
+  const root = contents.getByRole('treeitem', { name: /^\s*m10_00_00_00/ })
+  await expect(root).toBeVisible({ timeout: 30000 })
+  await contents.getByRole('button', { name: 'Map Data', exact: true }).click()
+  await expect(data.getByText('Entity IDs', { exact: true })).toBeVisible({ timeout: 15000 })
+  await expect(project.panel(page, 'properties').getByText(/The data for this/)).toHaveCount(0)
+  await project.picture(page, '1-overview')
+  await data
+    .getByRole('button', { name: /^Enemy\s*2$/ })
+    .last()
+    .click()
+  const id = data.getByRole('textbox', { name: /^EntityID of c1000_9000/ })
+  await expect(id).toBeVisible()
+  const original = await id.inputValue()
+  await id.fill('101314')
+  await id.press('Escape')
+  await expect(id).toHaveValue(original)
+  await id.fill('101314')
+  await id.press('Enter')
+  await expect(id).toHaveValue('101314')
+  await data.getByRole('button', { name: 'Columns', exact: true }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('SoulsFormats.MSBE+Part+Enemy')
+  await dialog.getByRole('button', { name: 'Remove ThinkParamID' }).click()
+  await dialog.getByRole('button', { name: 'Apply', exact: true }).click()
+  await expect(data.getByRole('textbox', { name: /^ThinkParamID of/ })).toHaveCount(0)
+  await project.picture(page, '2-table')
 
-    await expect(data.getByText('No loaded map has been selected')).toBeVisible()
-    await maps.getByRole('textbox').fill(map)
-    await maps.getByRole('option', { name: new RegExp(map) }).click({ button: 'right' })
-    await page.getByRole('menuitem', { name: /^Load Map( |$)/ }).click()
-    await expect(data.getByText(`Current Map: ${map}`)).toBeVisible({ timeout: 30_000 })
-    await expect(data.getByText('An overview of the map')).toBeVisible()
-    await project.picture(page, '1-overview')
-
-    await data.getByRole('button', { name: /^Part/ }).click()
-    await data.getByRole('button', { name: /^Enemy/ }).click()
-    await expect(row('c1000_9000')).toBeVisible()
-    await row('c1000_9000').click()
-    await expect(properties.locator('dl').getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('c1000_9000')
-
-    // One value for both
-    await row('c0000_9000').click({ modifiers: ['Control'] })
-    const cells = data.locator('[data-column="NPCParamID"]')
-    await row('c1000_9000').click({ button: 'right' })
-    await page.locator('.kit-popup').getByRole('menuitem', { name: 'Edit', exact: true }).click()
-    await page.getByRole('menuitem', { name: 'NPCParamID' }).click()
-    const input = data.getByRole('textbox', { name: 'NPCParamID' })
-    await input.fill('77')
-    await input.press('Enter')
-    await expect(cells).toHaveText(['77', '77'])
-    await project.picture(page, '2-table')
-    await page.keyboard.press('Control+z')
-    await expect(cells.first()).not.toHaveText('77')
-    await expect(cells.last()).not.toHaveText('77')
-
-    // And of one entry
-    await cells.first().dblclick()
-    await input.fill('78')
-    await input.press('Tab')
-    await expect(cells.first()).toHaveText('78')
-    await expect(cells.last()).not.toHaveText('78')
-
-    await data.getByRole('button', { name: 'Columns' }).click()
-    await page.getByRole('textbox', { name: 'Search the fields' }).fill('Position')
-    await page.getByRole('checkbox', { name: /^Position/ }).click()
-    await expect(data.locator('[data-column="Position"]').first()).toHaveText('0, 0, 0')
-    await project.picture(page, '3-columns')
-    await page.keyboard.press('Escape')
-
-    // The table goes where the selection goes
-    await contents.getByRole('treeitem', { name: /^\s*Part/ }).dblclick()
-    await contents.getByRole('treeitem', { name: /^\s*Collision/ }).dblclick()
-    await contents.getByRole('treeitem', { name: /^\s*h000100/ }).click()
-    await expect(row('h000100')).toHaveAttribute('aria-selected', 'true')
-    expect(problems).toEqual([])
-  })
+  const tool = (name: string) => tools.getByRole('button', { name, exact: true })
+  await tool('Mass Edit').click()
+  const name = tools.getByRole('textbox', { name: 'Name', exact: true })
+  await name.fill('c1000_9000')
+  await name.press('Enter')
+  await tool('Find').click()
+  await expect(tools.getByText('1 map objects.', { exact: true })).toBeVisible({ timeout: 15000 })
+  await tools.getByRole('tab', { name: 'Edit' }).click()
+  await tools.getByRole('combobox', { name: /^Pick a field/ }).click()
+  await page
+    .locator('.kit-popup')
+    .getByRole('option', { name: /^EntityID\b/ })
+    .click()
+  const value = tools.getByRole('textbox', { name: 'Value', exact: true })
+  await value.fill('101315')
+  await value.press('Tab')
+  await expect(tools.getByText('1 changes to 1 map objects in 1 maps.')).toBeVisible({ timeout: 15000 })
+  await expect(id).toHaveValue('101314')
+  await project.picture(page, '3-preview')
+  // Applying to the loaded map is undoable and does not write the file.
+  await tool('Apply').click()
+  await expect(tools.getByText('Changed 1 map objects.', { exact: true })).toBeVisible({ timeout: 15000 })
+  await expect(id).toHaveValue('101315')
+  await page.keyboard.press('Control+z')
+  await expect(id).toHaveValue('101314')
+  await page.keyboard.press('Control+z')
+  await expect(id).toHaveValue(original)
+  // The category and the tool have the same name.
+  await tool('Selection').last().click()
+  const condition = tools.getByRole('textbox', { name: 'Condition 1' })
+  await condition.fill('prop:ModelName = c1000')
+  await tool('Select').click()
+  await expect(tools.getByText('1 selected.', { exact: true })).toBeVisible()
+  await tool('Selection Groups').click()
+  await tool('Create from Selection').click()
+  const row = tools.getByRole('listbox', { name: 'Groups' }).getByRole('option', { name: /Untitled/ })
+  await expect(row).toContainText('1')
+  await project.picture(page, '4-group')
+  await page.keyboard.press('Control+z')
+  await expect(row).toHaveCount(0)
+  await page.keyboard.press('Control+y')
+  await expect(row).toBeVisible()
+  expect(errors).toEqual([])
 })

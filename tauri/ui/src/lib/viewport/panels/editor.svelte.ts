@@ -1,0 +1,177 @@
+import { ApiError, onAnyEvent, onMissedEvents, type Event, type ProjectApi } from '$lib/api'
+import type { ViewportId } from '../../../bindings/sb-render/presenter'
+import type { PictureInfo } from '../canvas'
+import { useViewport } from './active.svelte'
+
+interface Editor<T> {
+  api: ProjectApi
+  /** Reads the view now. Called once for every view the panel is assigned to. */
+  open: () => Promise<ViewportId>
+  draw: (viewport: ViewportId, reload: boolean) => Promise<T>
+  /** In a view with several canvases only the focused one owns its tools. */
+  active?: () => boolean
+  /** Commit transient work owned by this view before its lease is released. */
+  beforeRelease?: (viewport: ViewportId) => Promise<void> | undefined
+  outdated: (event: Event, last: T | undefined) => boolean | 'reload'
+}
+
+/** A mounted panel owns a viewport. There can be just one rebuild at a time. Changes that arrive during
+ * a load are combined into a single follow-up, and late answers of an old panel cannot replace the new one. */
+export function editorViewport<T>({ api, open, draw, outdated, beforeRelease, active }: Editor<T>) {
+  let id = $state<ViewportId>()
+  useViewport().bind(() => (active && !active() ? undefined : id))
+  let picture = $state.raw<T>()
+  let error = $state.raw<ApiError>()
+  let attempt = $state(0)
+  let refresh = (_reload: boolean) => {}
+
+  $effect(() => {
+    void attempt
+    let disposed = false
+    let viewport: ViewportId | undefined
+    let loading = false
+    let pending = false
+    let reload = false
+    id = undefined
+    error = undefined
+    picture = undefined
+
+    const release = (value: ViewportId) =>
+      void api.call('viewport/release', value).catch(() => {
+        // A closed project has already disposed its viewports.
+      })
+    async function update() {
+      if (loading || disposed || viewport === undefined) return
+      loading = true
+      try {
+        while (pending && !disposed) {
+          pending = false
+          const full = reload
+          reload = false
+          try {
+            const next = await draw(viewport, full)
+            if (!disposed) {
+              picture = next
+              error = undefined
+            }
+          } catch (reason) {
+            if (!disposed) error = ApiError.from(reason)
+          }
+        }
+      } finally {
+        loading = false
+      }
+    }
+    refresh = (full) => {
+      pending = true
+      reload ||= full
+      void update()
+    }
+    const stop = onAnyEvent((event) => {
+      // A replacement may already be reading a different document.
+      const change = outdated(event, loading ? undefined : picture)
+      if (change) refresh(change === 'reload')
+    })
+    const resume = onMissedEvents(() => refresh(true))
+    void open().then(
+      (value) => {
+        if (disposed) return release(value)
+        id = viewport = value
+        refresh(false)
+      },
+      (reason) => {
+        if (!disposed) error = ApiError.from(reason)
+      },
+    )
+    return () => {
+      disposed = true
+      stop()
+      resume()
+      if (viewport !== undefined) {
+        const value = viewport
+        const pending = beforeRelease?.(value)
+        if (pending)
+          void pending.then(
+            () => release(value),
+            () => release(value),
+          )
+        else release(value)
+      }
+    }
+  })
+
+  return {
+    get id() {
+      return id
+    },
+    get picture() {
+      return picture
+    },
+    get error() {
+      return error
+    },
+    refresh: () => refresh(true),
+    reopen: () => {
+      attempt++
+    },
+  }
+}
+
+/** Project a world-space label with the exact view and projection matrices of the displayed picture. */
+export function labelPosition(picture: PictureInfo, position: readonly number[]) {
+  function multiply(matrix: Float32Array, point: readonly number[]) {
+    return [0, 1, 2, 3].map(
+      (i) =>
+        matrix[i]! * point[0]! +
+        matrix[i + 4]! * point[1]! +
+        matrix[i + 8]! * point[2]! +
+        matrix[i + 12]! * (point[3] ?? 1),
+    )
+  }
+  const clip = multiply(picture.projection, multiply(picture.view, position))
+  const w = clip[3]!
+  if (!(w > 0 && clip[2]! >= 0 && clip[2]! <= w)) return
+  const x = clip[0]! / w
+  const y = clip[1]! / w
+  if (Math.abs(x) <= 1 && Math.abs(y) <= 1) return { x: (x + 1) * 50, y: (1 - y) * 50 }
+}
+
+interface Label {
+  text: string
+  position: number[]
+  selected: boolean
+}
+
+/** Reserve a few screen rows around each marker, giving selected labels the first choice.
+ * Dense clusters can contain hundreds of bones at a single point. Keep unselected names near
+ * their markers and omit those with no free row until the camera or selection changes. */
+export function placeLabels(picture: PictureInfo, labels: Label[], width: number, height: number, line: number) {
+  const points: { x: number; y: number; label: Label }[] = []
+  if (line < 1 || width < 1 || height < 1) return points
+  const used = new Set<number>()
+  const columns = Math.ceil(width / line) + 1
+  const rows = Math.floor(height / line)
+  for (const label of [...labels].sort((a, b) => Number(b.selected) - Number(a.selected))) {
+    const position = labelPosition(picture, label.position)
+    if (!position) continue
+    const half = Math.min(width / 2, (label.text.length * 0.3 + 0.6) * line)
+    const x = Math.max(half, Math.min(width - half, (width * position.x) / 100))
+    const left = Math.floor((x - half) / line)
+    const right = Math.floor((x + half) / line)
+    const original = Math.floor((height * position.y) / 100 / line)
+    const room = (row: number) => {
+      for (let col = left; col <= right; col++) {
+        if (used.has(row * columns + col)) return false
+      }
+      return true
+    }
+    for (const offset of [-1, -2, 0, -3, 1, -4, 2]) {
+      const row = original + offset
+      if (row < 0 || row >= rows || !room(row)) continue
+      for (let col = left; col <= right; col++) used.add(row * columns + col)
+      points.push({ x, y: row * line, label })
+      break
+    }
+  }
+  return points
+}
