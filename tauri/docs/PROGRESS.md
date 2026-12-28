@@ -324,6 +324,12 @@ their destinations before installing any remaining companions. It keeps recovery
 even if the replacement has the original length and modification time. A reviewed destination can also be rechecked when
 an editor is ready to write. The Linux substitution regression reproduced the overwrite before this change.
 
+## Changes during a map query
+
+Mass delete rechecks each selected entry, including an entry with a unique name. An edit to the entry after review
+makes the result stale. Closed maps keep the destination review from before reading through the final write.
+G146 covers both live and saved maps.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

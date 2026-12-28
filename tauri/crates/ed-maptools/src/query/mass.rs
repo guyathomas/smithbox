@@ -7,6 +7,7 @@ use ed_map::actions;
 use ed_map::session::{HeldMaps, MapSession, MapViews, MapWriteClaim, NewValue};
 use sb_contract::{AppError, Part, Project, Registry, Result, TaskContext};
 use sb_edit::Edit;
+use sb_maps::meta::MapData;
 use sb_maps::query_core::{
     self, all_sources, matched_fields, open_sources, unopened_maps, Applied, EditStep, EditorMaps, MapAccess,
     MassEditFilter, OpenEntry, OpenState, Operator, Plan, QueryMatch, Random,
@@ -463,8 +464,8 @@ pub(super) fn apply_open(
             values.push(NewValue { object: edit.entity, path: c.path.parse()?, value: c.new.clone() });
         }
     }
-    let deleted: Vec<_> =
-        applied.deletions.iter().filter_map(|d| known(&d.map, d.entity, &d.expected).map(|_| d.entity)).collect();
+    let names = project.parts.get::<MapData>().map_or(&() as &dyn query_core::FieldNames, |data| &*data.meta);
+    let deleted = applied.current_deletions(names, |d| known(&d.map, d.entity, &d.expected)?.fields(d.entity));
     stale += applied.deletions.len() - deleted.len();
     let step = if !deleted.is_empty() {
         actions::delete(project, &deleted, clear_references)?

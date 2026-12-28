@@ -2,17 +2,19 @@ use std::collections::{BTreeSet, HashSet};
 
 use indexmap::IndexMap;
 use sb_contract::{AppError, Result};
-use sb_fields::Value;
+use sb_fields::{Object, Value};
 use sb_msb::MsbEntry;
 use sb_project::project_model::names::culture_key;
 use sb_project::vfs::WriteOptions;
 
 use super::entry::{EntryKey, OpenEntry, Resolved, Resolver};
+use super::fields::{FieldNames, Layouts};
+use super::kept::KeptFields;
 use super::plan::{Plan, PlannedChange};
 use super::references::{explain, keep_references, Place};
 use super::run::{MapAccess, MapFailure, Monitor, QueryMatch};
 use super::source::{EditorMaps, OpenState};
-use crate::read::{find_map, write_map, MapFile};
+use crate::read::{find_map, write_reviewed_map, MapFile};
 
 /// What an edit or a deletion did, and what is left for the Map Editor to do (`MsbMassEditApplier.Result`).
 #[derive(Debug, Clone, Default)]
@@ -53,12 +55,29 @@ pub struct FieldChange {
 }
 
 /// An entry of an open map to delete.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct OpenDeletion {
     pub map: String,
     pub entity: u32,
     /// What the user reviewed, for checking again after taking the editor lock.
     pub expected: EntryKey,
+    fields: KeptFields,
+}
+
+impl Applied {
+    /// Under the editor lock, resolve each original ID, name and type, then check
+    /// that the object to be removed still has every field the user reviewed.
+    pub fn current_deletions<'a>(
+        &self,
+        names: &dyn FieldNames,
+        mut resolve: impl FnMut(&OpenDeletion) -> Option<&'a dyn Object>,
+    ) -> Vec<u32> {
+        let mut layouts = Layouts::new(names, Vec::new());
+        self.deletions
+            .iter()
+            .filter_map(|item| item.fields.matches(resolve(item)?, &mut layouts).then_some(item.entity))
+            .collect()
+    }
 }
 
 /// The maps of matches that aren't open, which an edit writes straight to the project, in the order of their names
@@ -113,16 +132,14 @@ struct Work<'a> {
 }
 
 impl Work<'_> {
-    fn resolve<'a>(&self, resolver: &mut Resolver<'a>) -> Option<Resolved<'a>> {
+    fn resolve<'a>(&self, resolver: &mut Resolver<'a>, layouts: &mut Layouts) -> Option<Resolved<'a>> {
         let key = &self.found.entry;
         let row = resolver.for_write(key)?;
-        if key.occurrences.is_some_and(|count| count > 1) {
-            // Two duplicates can swap positions without changing their names or the size of
-            // the group. The review already holds the original fields for a mass edit.
-            let mut fields = self.found.fields.as_ref()?.iter();
-            if !fields.all(|(field, old)| sb_fields::get(row.object, &field.path).is_ok_and(|value| value == *old)) {
-                return None;
-            }
+        // Deleting discards the entire object. Duplicate names also need a full
+        // comparison for edits because two siblings can swap places unnoticed.
+        let check_all = self.changes.is_empty() || key.occurrences.is_some_and(|count| count > 1);
+        if check_all && !self.found.fields.as_ref()?.matches(row.object, layouts) {
+            return None;
         }
         Some(row)
     }
@@ -160,11 +177,12 @@ impl Applier<'_> {
             (OpenState::Elsewhere, _) => self.result.other_view += work.len(),
             (OpenState::Here, Some(editor)) => {
                 let result = &mut self.result;
+                let mut layouts = Layouts::new(self.access.names, Vec::new());
                 let mut lend = |open: &[OpenEntry]| {
                     if is_delete {
-                        delete_from_open(map, open, work, result);
+                        delete_from_open(map, open, work, &mut layouts, result);
                     } else {
-                        edit_open(map, open, work, result);
+                        edit_open(map, open, work, &mut layouts, result);
                     }
                 };
                 if !editor.with_entries(map, &mut lend) {
@@ -185,10 +203,11 @@ impl Applier<'_> {
         let project = self.access.project;
         let text = |key: &str| (self.access.text)(key, &[name]);
         let map = find_map(project, name).ok_or_else(|| AppError::not_found(text("MAP_MassEditTool_Map_Not_Found")))?;
+        let review = project.files.review_write(std::slice::from_ref(&map.path))?;
         let file = self.access.read_saved(&map)?;
         let mut file = file.ok_or_else(|| AppError::not_found(text("MAP_MassEditTool_Map_Not_Read")))?;
 
-        let found = resolve_all(&file, work);
+        let found = resolve_all(&file, work, self.access.names);
         let applied = if is_delete {
             // One that was matched twice counts once
             let places: BTreeSet<_> = found.into_iter().flatten().collect();
@@ -201,7 +220,7 @@ impl Applier<'_> {
             edited
         };
         if applied > 0 {
-            write_map(project, &map, &mut file, self.write).map_err(|error| explain(&file, error))?;
+            write_reviewed_map(project, &map, &mut file, self.write, review).map_err(|error| explain(&file, error))?;
             tracing::info!("{}", text("MAP_MassEditTool_Written"));
             self.result.written.push(name.to_owned());
             self.result.applied += applied;
@@ -214,10 +233,10 @@ fn state(editor: Option<&dyn EditorMaps>, map: &str) -> OpenState {
     editor.map_or(OpenState::Closed, |editor| editor.state(map))
 }
 
-fn edit_open(map: &str, open: &[OpenEntry], work: &[Work], result: &mut Applied) {
+fn edit_open(map: &str, open: &[OpenEntry], work: &[Work], layouts: &mut Layouts, result: &mut Applied) {
     let mut resolver = Resolver::of_open(open);
     for item in work {
-        let found = item.resolve(&mut resolver).filter(|found| is_as_planned(found.object, &item.changes));
+        let found = item.resolve(&mut resolver, layouts).filter(|found| is_as_planned(found.object, &item.changes));
         let Some(entity) = found.and_then(|found| found.id) else {
             result.stale += 1;
             continue;
@@ -237,13 +256,19 @@ fn edit_open(map: &str, open: &[OpenEntry], work: &[Work], result: &mut Applied)
     }
 }
 
-fn delete_from_open(map: &str, open: &[OpenEntry], work: &[Work], result: &mut Applied) {
+fn delete_from_open(map: &str, open: &[OpenEntry], work: &[Work], layouts: &mut Layouts, result: &mut Applied) {
     let mut resolver = Resolver::of_open(open);
     let mut taken = HashSet::new();
     for item in work {
-        match item.resolve(&mut resolver).and_then(|found| found.id).filter(|id| taken.insert(*id)) {
-            Some(entity) => {
-                result.deletions.push(OpenDeletion { map: map.to_owned(), expected: item.found.entry.clone(), entity });
+        let id = item.resolve(&mut resolver, layouts).and_then(|row| row.id).filter(|id| taken.insert(*id));
+        match id.zip(item.found.fields.as_ref()) {
+            Some((entity, fields)) => {
+                result.deletions.push(OpenDeletion {
+                    map: map.to_owned(),
+                    expected: item.found.entry.clone(),
+                    entity,
+                    fields: fields.clone(),
+                });
                 result.applied += 1;
             }
             None => result.stale += 1,
@@ -252,9 +277,12 @@ fn delete_from_open(map: &str, open: &[OpenEntry], work: &[Work], result: &mut A
 }
 
 /// Where the entries are now. `None` for those that are gone.
-fn resolve_all(file: &MapFile, work: &[Work]) -> Vec<Option<Place>> {
+fn resolve_all(file: &MapFile, work: &[Work], names: &dyn FieldNames) -> Vec<Option<Place>> {
     let mut resolver = Resolver::new(file);
-    work.iter().map(|item| Some((item.found.entry.category, item.resolve(&mut resolver)?.index))).collect()
+    let mut layouts = Layouts::new(names, Vec::new());
+    work.iter()
+        .map(|item| Some((item.found.entry.category, item.resolve(&mut resolver, &mut layouts)?.index)))
+        .collect()
 }
 
 /// Whether the fields still have the values that the changes were planned from.

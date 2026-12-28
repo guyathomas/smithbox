@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
 use std::ops::ControlFlow;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU32, AtomicUsize, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering::Relaxed};
 use std::sync::{Arc, Mutex};
 
 use sb_containers::{dcx, ReadOptions};
@@ -1159,6 +1159,83 @@ fn an_edit_finds_entries_that_moved() {
 }
 
 #[test]
+fn a_concurrent_update_to_an_unrelated_object_survives_the_direct_write() {
+    // The field walk happens after reading the map and before serializing it.
+    struct Writer {
+        path: PathBuf,
+        data: Vec<u8>,
+        fired: AtomicBool,
+    }
+    impl FieldNames for Writer {
+        fn field(&self, _owner: &str, _field: &str) -> Option<&FieldMeta> {
+            if !self.fired.swap(true, Relaxed) {
+                fs::write(&self.path, &self.data).unwrap();
+            }
+            None
+        }
+    }
+
+    let (world, small) = small_world();
+    let access = world.access(&(), None);
+    let filter = MassEditFilter { map: FIRST.into(), name: "c1000_9004".into(), ..enemies() };
+    let (found, _) = find(&access, &*filter.filter(None), &sources(&world, None), 0);
+    assert_eq!(found.len(), 1);
+    let mut external = read(ProjectType::ER, &small);
+    set(&mut external, Category::Part, "c1000_9000", "EntityID", Value::U32(777));
+    let writer = Writer {
+        data: external.to_bytes().unwrap(),
+        path: world.folder.join("project").join(map_path(ProjectType::ER, FIRST)),
+        fired: AtomicBool::new(false),
+    };
+    let access = world.access(&writer, None);
+    let result = apply_delete(&access, &found, &WriteOptions::default(), &());
+    assert!(writer.fired.load(Relaxed));
+    assert_eq!((result.applied, result.written.len(), result.failed.len()), (0, 0, 1));
+    assert_eq!(result.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.saved(FIRST), writer.data);
+}
+
+#[test]
+fn deleting_a_unique_entry_checks_all_reviewed_fields_but_an_edit_checks_its_own() {
+    let (world, small) = small_world();
+    let editor = Editor::default();
+    editor.open(&world, FIRST, OpenState::Here);
+    let access = world.access(&(), Some(&editor));
+    let only = Condition {
+        field: "EntityID".into(),
+        comparison: Comparison::Equals,
+        value: "1004".into(),
+        ..Condition::default()
+    };
+    let filter = MassEditFilter { conditions: vec![only], ..enemies() };
+    let (found, _) = find(&access, &*filter.filter(None), &sources(&world, Some(&editor)), 0);
+    assert_eq!(found.len(), 3);
+    assert!(found.iter().all(|item| item.entry.name == "c1000_9004"));
+    let change = |map: &mut MapFile| set(map, Category::Part, "c1000_9004", "EntityID", Value::U32(77));
+    editor.change(FIRST, change);
+    let mut map = read(ProjectType::ER, &small);
+    change(&mut map);
+    let changed = map.to_bytes().unwrap();
+    world.save(SECOND, &changed);
+
+    let write = WriteOptions::default();
+    let deleted = apply_delete(&access, &found, &write, &());
+    assert_eq!((deleted.applied, deleted.stale), (1, 2));
+    assert_eq!(deleted.written, [THIRD]);
+    assert!(deleted.deletions.is_empty());
+    assert_eq!(world.saved(SECOND), changed);
+
+    // A reviewed edit to a different field still has the value it needs to build on.
+    let plan = plan(&found, &[step("EntityGroupIDs[7]", Operator::Set, "5")], &mut Random::new());
+    let edited = apply_edit(&access, &found, &plan, &write, &());
+    assert_eq!((edited.applied, edited.stale, edited.edits.len()), (2, 1, 1));
+    assert_eq!(edited.written, [SECOND]);
+    let saved = read(ProjectType::ER, &world.saved(SECOND));
+    assert_eq!(get(&saved, Category::Part, "c1000_9004", "EntityID"), Value::U32(77));
+    assert_eq!(get(&saved, Category::Part, "c1000_9004", "EntityGroupIDs[7]"), Value::U32(5));
+}
+
+#[test]
 fn a_missing_duplicate_does_not_redirect_a_deletion_to_its_sibling() {
     let game = ProjectType::BB;
     let mut map = read(game, &map_bytes("bb/patrols"));
@@ -1241,6 +1318,19 @@ fn a_deletion_takes_each_entry_once() {
     assert_eq!((result.applied, result.stale, result.other_view), (10, 2, 5));
     let entities: Vec<_> = result.deletions.iter().map(|deletion| (deletion.map.as_str(), deletion.entity)).collect();
     assert_eq!(entities, [1001, 1002, 1003, 1004, 1005].map(|id| (FIRST, id)));
+    // A field can change while the other map is being written. The editor checks
+    // again after it takes the lock, without dropping the unchanged siblings.
+    let remaining = || {
+        let mut ids = Vec::new();
+        assert!(editor.with_entries(FIRST, &mut |entries| {
+            ids = result
+                .current_deletions(&(), |item| Some(entries.iter().find(|entry| entry.id == item.entity)?.object));
+        }));
+        ids
+    };
+    assert_eq!(remaining(), [1001, 1002, 1003, 1004, 1005]);
+    editor.change(FIRST, |map| set(map, Category::Part, "c1000_9004", "EntityID", Value::U32(77)));
+    assert_eq!(remaining(), [1001, 1002, 1003, 1004]);
 
     let written = read(ProjectType::ER, &world.saved(SECOND));
     let names =

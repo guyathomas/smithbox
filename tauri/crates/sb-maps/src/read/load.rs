@@ -5,7 +5,7 @@ use sb_contract::services::open_maps::MapSnapshot;
 use sb_contract::services::OpenMaps;
 use sb_contract::{AppError, InFile, Project, Result};
 use sb_project::project_model::ProjectModel;
-use sb_project::vfs::{FileSystem, Text, WriteOptions};
+use sb_project::vfs::{FileSystem, Text, WriteOptions, WriteReview};
 use sb_settings::Settings;
 
 use super::{read_options, MapFile, MapInfo};
@@ -98,7 +98,19 @@ fn parse(project: &ProjectModel, map: &MapInfo, data: &[u8], options: &ReadOptio
 ///
 /// A part whose model can't be told from its name is an error that names both.
 pub fn write_map(project: &ProjectModel, map: &MapInfo, edited: &mut MapFile, options: &WriteOptions) -> Result<()> {
+    let review = project.files.review_write(std::slice::from_ref(&map.path))?;
+    write_reviewed_map(project, map, edited, options, review)
+}
+
+/// A direct edit also guards the time taken to read, parse and change the map.
+pub(crate) fn write_reviewed_map(
+    project: &ProjectModel,
+    map: &MapInfo,
+    edited: &mut MapFile,
+    options: &WriteOptions,
+    review: WriteReview,
+) -> Result<()> {
     edited.rebuild_models(&map.name);
     let data = edited.to_compressed_bytes().in_file(map.path.as_str())?;
-    project.files.write(&map.path, &data, options)
+    project.files.write_reviewed(review, &[(&map.path, &data)], options)
 }

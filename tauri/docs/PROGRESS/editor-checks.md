@@ -34,3 +34,4 @@ Start with [G1 to G4 and the Oodle checks](to-verify.md). Use project copies and
 | G140 | Open two cameras in one map view and a third in a different view. Frame the selection from Properties. Hide regions by type, then show them in Map Contents. Check which cameras move and which maps change visibility. | Map viewports |
 | G141 | Open a second map view. Use a linked region to load another map, then follow the region again. Check that the destination is selected in the chosen view. | Map connections |
 | G142 | Switch objects with a property menu open. Check that it closes and that a saved transform applies only to the object whose properties have loaded. | Map Properties |
+| G146 | Edit or replace an object after finding it in a mass delete query. Check that the changed entry survives in an open and a closed map. Save a pair of files, interrupt publication, and verify recovery refuses a substituted companion. Use a disposable project. | Map queries and saves |
