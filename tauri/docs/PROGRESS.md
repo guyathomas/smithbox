@@ -229,6 +229,11 @@ pending removal. Four focused cases passed, including a comparison with C#.
 A missing edited CLM2 must leave its model unsaved even if the C# editor skipped it. All seven
 bank cases passed, including the byte comparisons for all eleven game fixture sets.
 
+## Restoring project files together
+
+Try restoring a set of files after one changes or disappears. All 55 file system checks passed,
+including backups of the originals and refusal during redirected recovery.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

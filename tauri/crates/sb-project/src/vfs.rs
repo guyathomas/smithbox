@@ -661,23 +661,49 @@ impl ProjectFiles {
         self.remove_inner(path, Some(review))
     }
 
-    fn remove_inner(&self, path: &VfsPath, mut review: Option<WriteReview>) -> Result<Option<PathBuf>> {
-        let paths: Vec<_> = [path.clone()].into_iter().chain(self.twin(path)).collect();
+    fn remove_inner(&self, path: &VfsPath, review: Option<WriteReview>) -> Result<Option<PathBuf>> {
+        Ok(self.remove_set(std::slice::from_ref(path), review, false)?.into_iter().next())
+    }
+
+    /// Move a group of existing project files to the backup folder together. A missing member,
+    /// redirected writes or a change since [Self::review_write] stops a restore of project defaults.
+    pub fn remove_all_reviewed(&self, review: WriteReview, files: &[VfsPath]) -> Result<Vec<PathBuf>> {
+        self.remove_set(files, Some(review), true)
+    }
+
+    fn remove_set(
+        &self,
+        files: &[VfsPath],
+        mut review: Option<WriteReview>,
+        require_all: bool,
+    ) -> Result<Vec<PathBuf>> {
+        let path = files.first().ok_or_else(WriteReview::changed)?;
+        let paths: Vec<_> = files.iter().cloned().chain(files.iter().filter_map(|p| self.twin(p))).collect();
+        let mut keys = std::collections::HashSet::with_capacity(paths.len());
+        if paths.iter().any(|p| p.file_name().is_empty() || !keys.insert(p.key())) {
+            return Err(WriteReview::changed());
+        }
         let reservation = Reservation::for_write(self.reserved_as(&paths)).ok_or_else(|| {
             AppError::new(ErrorCode::Conflict, (self.0.text)("VFS_File_Is_Being_Saved", &[path.as_str()]))
         })?;
         reservation.run(|| {
             let (disk, is_redirected) = self.0.project.target();
             if is_redirected {
-                return Ok(None);
+                return if require_all { Err(WriteReview::changed()) } else { Ok(Vec::new()) };
             }
             let explained = |error| explain(&self.0.text, "VFS_Remove_Failed", path.as_str(), error);
             if let Some(review) = &mut review {
                 review.check(&disk, &paths, false)?;
+                if require_all && review.targets.iter().take(files.len()).any(|(_, target)| !target.is_file()) {
+                    return Err(WriteReview::changed());
+                }
+                for copy in &review.copies {
+                    copy.check().map_err(|error| WriteReview::changed().with_details(error.to_string()))?;
+                }
             }
             if disk.file(path).map_err(explained)?.is_none() {
                 disk.check_root().map_err(explained)?;
-                return Ok(None);
+                return if require_all { Err(WriteReview::changed()) } else { Ok(Vec::new()) };
             }
             let targets = match review {
                 Some(review) => review.targets,
@@ -694,7 +720,7 @@ impl ProjectFiles {
             for path in &paths {
                 self.0.statuses.forget(path);
             }
-            Ok(moved?.into_iter().next())
+            moved
         })
     }
 

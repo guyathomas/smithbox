@@ -3,6 +3,37 @@ use super::operations::fault::on_replace;
 use super::*;
 
 #[test]
+fn restoring_a_set_requires_every_reviewed_file_and_keeps_the_originals() {
+    let folder = project();
+    let (files, _) = open(&folder);
+    let paths = [path("map/a.bhd"), path("map/a.bdt")];
+    let review = files.review_write(&paths).unwrap();
+    folder.put(DATA, "outside");
+    let before = folder.tree("project");
+    assert_eq!(files.remove_all_reviewed(review, &paths).unwrap_err().code, ErrorCode::Conflict);
+    let absent = [paths[0].clone(), path("missing.json")];
+    assert!(files.remove_all_reviewed(files.review_write(&absent).unwrap(), &absent).is_err());
+    assert_eq!(folder.tree("project"), before);
+    let moved = files.remove_all_reviewed(files.review_write(&paths).unwrap(), &paths).unwrap();
+    assert_eq!(moved.len(), 2);
+    assert_eq!(fs::read(&moved[0]).unwrap(), b"old header");
+    assert_eq!(fs::read(&moved[1]).unwrap(), b"outside");
+    assert!(folder.text(HEADER).is_none() && folder.text(DATA).is_none());
+}
+
+#[test]
+fn restoring_a_set_cannot_be_redirected() {
+    let folder = project();
+    let (files, _) = open(&folder);
+    let paths = [path("map/a.bhd"), path("map/a.bdt")];
+    let review = files.review_write(&paths).unwrap();
+    files.redirect_writes(&folder.path("recovery")).unwrap();
+    assert_eq!(files.remove_all_reviewed(review, &paths).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(folder.text(DATA).as_deref(), Some("old data"));
+    assert_eq!(folder.text(HEADER).as_deref(), Some("old header"));
+}
+
+#[test]
 fn a_reviewed_write_keeps_the_whole_group_if_a_file_changed_since_the_read() {
     let folder = project();
     let files = open(&folder).0;
