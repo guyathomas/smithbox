@@ -499,7 +499,12 @@ impl ProjectFiles {
             // Files saved after a crash are written whatever is wrong with them
             let hook = self.0.before_write.read().clone().filter(|_| !is_redirected);
             let game = self.0.game_root.as_deref();
-            disk.opened.check().in_file(&disk.root)?;
+            let checked = review.is_some();
+            if checked {
+                disk.opened.check().map_err(|error| changed().with_details(error.to_string()))?;
+            } else {
+                disk.opened.check().in_file(&disk.root)?;
+            }
             let retry = review.as_ref().is_some_and(|review| review.replayable);
             let review = match review {
                 Some(mut review) => {
@@ -532,7 +537,7 @@ impl ProjectFiles {
                     return Err(AppError::conflict("The project save location changed"));
                 }
                 for (path, target) in &review.targets {
-                    if retry {
+                    if checked {
                         target.check_project(&disk, path).map_err(|error| changed().with_details(error.to_string()))?;
                     } else {
                         target.check_project(&disk, path).in_file(path.as_str())?;

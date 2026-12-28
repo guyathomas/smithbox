@@ -1,7 +1,7 @@
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
-use super::{bank, closed, file, find, formats::Threads, Bank, Content, File, ListKind, Revision};
+use super::{bank, closed, file, find, formats::Threads, Bank, Content, File, ListKind, Revision, Saved};
 use ed_map::session::{MapSession, ToolFiles};
 use sb_containers::{DcxType, ReadOptions};
 use sb_contract::{AppError, DocId, Project, ProjectType, Result, SaveReport, TaskContext};
@@ -37,27 +37,42 @@ impl ToolFiles for Lists {
 fn pending(project: &Project, doc: DocId) -> Result<PendingFile> {
     let f = file(project, doc)?;
     let path = f.path.clone();
-    let is_new = f.saved.is_none();
+    let original = f.saved.as_ref().map(|saved| saved.bytes.clone());
     let text = sb_core::app_host::text(&project.shared);
     let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
     let compression = save_compression(game, &project.shared.get::<Settings>(), f.compression);
     let current = f.content.clone();
     let snapshot = current.clone();
+    let written = Arc::new(OnceLock::new());
+    let saved = written.clone();
     Ok(PendingFile::new(path.file_name().to_owned(), vec![doc], vec![path.clone()], move |files| {
-        if is_new && files.files().fs().exists(&path) {
-            return Err(duplicate());
-        }
-        let bytes = compress_for_save(current.write()?, compression, &text)?;
-        if is_new {
-            files.write_new(&path, &bytes)
+        let review = if let Some(original) = original {
+            let review = files.files().review_write(std::slice::from_ref(&path))?;
+            if !files.files().writes_redirected()
+                && files.files().fs().try_read(&path)?.as_deref() != Some(original.as_ref())
+            {
+                return Err(AppError::conflict(text("MAPLST_Save_Changed", &[path.relative()])));
+            }
+            Some(review)
         } else {
-            files.write(&path, &bytes)
+            if files.files().fs().exists(&path) {
+                return Err(duplicate());
+            }
+            None
+        };
+        let bytes: Arc<[u8]> = compress_for_save(current.write()?, compression, &text)?.into();
+        if let Some(review) = review {
+            files.write_reviewed(review, &[(&path, &bytes)])?;
+        } else {
+            files.write_new(&path, &bytes)?;
         }
+        written.get_or_init(|| bytes);
+        Ok(())
     })
     .on_saved(move |project| {
-        if let Ok(b) = project.parts.get_mut::<Bank>() {
+        if let (Some(bytes), Ok(b)) = (saved.get(), project.parts.get_mut::<Bank>()) {
             if let Some(f) = b.0.get_mut(&doc) {
-                f.saved = Some(snapshot);
+                f.saved = Some(Saved { content: snapshot, bytes: bytes.clone() });
             }
         }
     }))
@@ -135,7 +150,7 @@ pub(super) fn revert(project: &mut Project, args: Revision) -> Result<()> {
 
 fn restore(project: &mut Project, args: Revision) -> Result<()> {
     project.check_version(args.doc, args.version)?;
-    let saved = file(project, args.doc)?.saved.clone();
+    let saved = file(project, args.doc)?.saved.as_ref().map(|saved| saved.content.clone());
     if let Some(saved) = saved {
         project.replace(&[args.doc], |project| {
             project.parts.get_mut::<Bank>()?.0.get_mut(&args.doc).ok_or_else(closed)?.content = saved;
@@ -205,14 +220,11 @@ pub(super) fn open(cx: TaskContext, args: OpenList) -> Result<DocId> {
         .iter()
         .find(|e| e.path == requested)
         .ok_or_else(|| AppError::invalid("The list is not in this project"))?;
-    let (content, compression) = Content::read(args.kind, &model.files.fs().read(&entry.path)?, &options)?;
+    let bytes = model.files.fs().read(&entry.path)?;
+    let (content, compression) = Content::read(args.kind, &bytes, &options)?;
     let content = Arc::new(content);
-    cx.edit(|project| {
-        publish(
-            project,
-            File { kind: args.kind, path: entry.path.clone(), saved: Some(content.clone()), content, compression },
-        )
-    })
+    let saved = Some(Saved { content: content.clone(), bytes });
+    cx.edit(|project| publish(project, File { kind: args.kind, path: entry.path.clone(), saved, content, compression }))
 }
 
 /// Use open missions first, including edits. Read other missions in the background,

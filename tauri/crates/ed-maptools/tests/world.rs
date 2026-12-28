@@ -178,6 +178,37 @@ fn changed_or_missing_edited_bitmaps_are_conflicts_and_leave_the_paint_unsaved()
 }
 
 #[test]
+fn a_writer_after_the_tile_merge_is_preserved_until_the_next_fresh_save() {
+    use sb_project::vfs::{ProjectFiles, WriteCheck};
+
+    let w = open();
+    paint(&w, "Weather", 0, 0, 253);
+    let path = w.folder.join("project").join(FILE);
+    let (mut changed, compression) = read_file::<Bnd4>(BEFORE).unwrap();
+    changed.files[1].bytes.extend_from_slice(b"late external edit");
+    let outside = sb_containers::compress(&changed.to_bytes().unwrap(), compression).unwrap();
+    let cx = TaskContext::detached(&w.host, Some(w.id));
+    let files = cx.read(|p| Ok(p.parts.get::<ProjectFiles>()?.clone())).unwrap();
+    let (target, bytes) = (path.clone(), outside.clone());
+    files.before_checked_write(move |_, check| {
+        assert!(matches!(check, WriteCheck::Edit));
+        fs::write(&target, &bytes)?;
+        Ok(())
+    });
+    let failed = save_tile(&w);
+    assert_eq!(failed["failed"][0]["error"]["code"], "Conflict", "{failed}");
+    assert_eq!(fs::read(&path).unwrap(), outside);
+    assert_eq!(info(&w)["tiles"][0]["dirty"], true);
+    files.before_write(|_| Ok(()));
+    assert_eq!(save_tile(&w)["failed"], json!([]));
+    let (saved, _) = read_file::<Bnd4>(&fs::read(path).unwrap()).unwrap();
+    assert_eq!(saved.files[1].bytes, changed.files[1].bytes);
+    let weather = &saved.files[2];
+    assert_eq!(weather.bytes[weather_at_origin(weather)], 253);
+    assert_eq!(info(&w)["tiles"][0]["dirty"], false);
+}
+
+#[test]
 fn saving_a_stroke_does_not_acknowledge_a_later_stroke() {
     use sb_project::vfs::ProjectFiles;
     use std::sync::{mpsc::channel, Mutex};

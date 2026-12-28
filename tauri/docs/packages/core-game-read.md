@@ -6,7 +6,7 @@ of other games aren't checked. The C# is `Andre.Formats/GameRead` and `Project E
 
 - **The check:** `checker.rs` opens the compression and the archives, and `profile.rs` has the rules of each game. One reader for each format is in
   `formats/`, or in `havok/` for animations, navigation and cutscenes.
-- **The guard:** `guard/` is a `ProjectExtension` that sets the only hook of `ProjectFiles::before_write`. It never locks the project there.
+- **The guard:** `guard/` is a `ProjectExtension` that installs a hook with `ProjectFiles::before_checked_write`. It never locks the project there.
 - **Commands `game-read/*`:** the query `saves`, the list `findings`, the edits `noticed` and `drop-held`, and the task `save-held`.
 - **The window:** `ui/src/editors/project/game_file_check`. As in C# it only opens by itself.
 - **The setting** is `Project_Check_Files_On_Save`, "Check Saved Files for Game Problems" in the preferences. It is on by default.
@@ -70,7 +70,8 @@ The guard and the window:
 - **Approval applies to the revision shown in the window.** If another check holds the same path, review it again.
   For a normal save, Smithbox checks the original destinations again and saves any companion files together.
 - **Approve Retry leaves the tool's files unsaved.** Repeat the action in its editor to apply the files and any edits
-  to its documents together. Approval applies once to the same input and findings. A changed input needs a new review.
+  to its documents together. Approval applies once to the same checked input and findings. For new files, the approval
+  lasts until the group commits so that another held companion can be reviewed. A changed input needs a new review.
 - **After an undo, a document with a held file still counts as unsaved until it is saved**, also after Don't Save.
 - **Save Anyway also makes the timestamped backups**, if they are turned on.
 - **The place and the size of the window last until the program ends.** It is resized at the right edge, the lower edge and the corner between them.

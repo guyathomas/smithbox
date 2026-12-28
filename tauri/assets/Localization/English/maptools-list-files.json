@@ -1,6 +1,7 @@
 {
   "Entries": [
     { "Key": "MAPLST_Save_All", "Text": "Save all ({0})" },
+    { "Key": "MAPLST_Save_Changed", "Text": "{0} changed outside the editor. Keep a copy of your edits and review the file on disk before reloading the project." },
     { "Key": "MAPLST_Revert_All", "Text": "Revert all ({0})" },
     { "Key": "MAPLST_Add_Blank_Line", "Text": "Add Blank Line" },
     { "Key": "MAPLST_Add_Blank", "Text": "Add Without Hash" },
