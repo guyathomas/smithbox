@@ -58,6 +58,16 @@ test('from changes to a save that is stopped', async ({ page }) => {
   await dialog.getByRole('button', { name: 'Mesh 1' }).click()
   await expect(entry(/^Entry 1 \[Body\]/).and(contents.locator('[aria-selected=true]'))).toHaveCount(1)
 
+  // Leave the floating check open for Check Again, but move it clear of Edit History.
+  const box = (await dialog.boundingBox())!
+  const panel = (await tools.boundingBox())!
+  const left = panel.x < box.x ? box.x * 2 : 0
+  await page.mouse.move(box.x + 160, box.y + 12)
+  await page.mouse.down()
+  await page.mouse.move(left + 160, box.y + 12, { steps: 4 })
+  await page.mouse.up()
+  await expect.poll(async () => (await dialog.boundingBox())!.x).toBeCloseTo(left)
+
   // Back to before the mesh was changed
   await tools.getByRole('button', { name: 'Edit History' }).click()
   await expect(tools.getByRole('heading', { name: 'Steps (2 of 2)' })).toBeVisible()

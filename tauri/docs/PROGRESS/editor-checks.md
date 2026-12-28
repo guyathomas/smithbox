@@ -140,3 +140,4 @@ Start with [G1 to G4 and the Oodle checks](to-verify.md). Use project copies and
 | G233 | With a map whose groups are empty, check that unused groups start hidden. Show them, preview a preset and run Auto Assign. Check that the new group on the first collision goes away on Undo. | Display Groups |
 | G234 | In Forbidden Regions add a box, set Size X to 8, press Enter and duplicate it. Check Box 1 has size 8. Frame it, delete it and undo. Try the same sequence while the map is busy. | Map Editor |
 | G235 | Open a mod merge with a conflict, using Ask Each. With a font that places Mine and Theirs on separate lines, choose Theirs and toggle a neighbouring change. Check only the intended entries change, then undo. | Merge tools |
+| G236 | Give a mesh a missing material, save and follow the reported mesh. Drag Model Save Check away from Edit History, undo the mesh edit and use Check Again. Confirm the file appears only after a successful save. | Model Editor |

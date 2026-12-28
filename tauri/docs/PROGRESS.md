@@ -323,6 +323,9 @@ other file survives and that a retry after restoration persists the edit on disk
 Merge lists measure rows when a conflict choice wraps. The text merge workflow checks the
 conflict and the neighbouring checkbox independently before applying the plan.
 
+The Model Save Check workflow moves the floating window by its title to undo an invalid
+mesh edit in Edit History, then checks the model again and saves it.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
