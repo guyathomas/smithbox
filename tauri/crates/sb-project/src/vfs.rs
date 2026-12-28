@@ -159,6 +159,13 @@ pub type BeforeWrite = dyn Fn(&[(&VfsPath, &[u8])]) -> Result<()> + Send + Sync;
 #[derive(Clone)]
 pub struct ProjectFiles(Arc<Inner>);
 
+/// The exact project destinations selected before reading files for an edit.
+/// Includes any plain Demon's Souls companions, even when they don't yet exist.
+pub struct WriteReview {
+    disk: Arc<Disk>,
+    targets: Vec<(VfsPath, guard::Watched)>,
+}
+
 /// Whoever opens a project puts one in, for saves (`sb-edit`).
 impl Part for ProjectFiles {}
 
@@ -395,6 +402,33 @@ impl ProjectFiles {
         self.write_all(&[(path, data)], options)
     }
 
+    /// Capture destinations before reading their contents for a read-modify-write
+    /// operation. No reservation is held while the caller works on the data.
+    pub fn review_write(&self, paths: &[VfsPath]) -> Result<WriteReview> {
+        let (disk, _) = self.0.project.target();
+        disk.opened.check().in_file(&disk.root)?;
+        let paths = paths.iter().cloned().chain(paths.iter().filter_map(|path| self.twin(path)));
+        let targets = paths
+            .map(|path| {
+                let target =
+                    guard::Watched::project(&disk, &path, self.0.game_root.as_deref()).in_file(path.as_str())?;
+                Ok((path, target))
+            })
+            .collect::<Result<_>>()?;
+        Ok(WriteReview { disk, targets })
+    }
+
+    /// Like [Self::write_all], requiring the same destinations in the same order as
+    /// [Self::review_write]. A changed file, folder or project aborts the whole write.
+    pub fn write_reviewed(
+        &self,
+        review: WriteReview,
+        given: &[(&VfsPath, &[u8])],
+        options: &WriteOptions,
+    ) -> Result<()> {
+        self.write_inner(given, options, Some(review))
+    }
+
     /// Writes two files that only fit each other, such as the header and the data of a split binder: both are replaced or
     /// neither is.
     pub fn write_pair(&self, header: (&VfsPath, &[u8]), data: (&VfsPath, &[u8]), options: &WriteOptions) -> Result<()> {
@@ -408,6 +442,19 @@ impl ProjectFiles {
     /// A path may appear only once, including any plain twins and backup names. Comparisons
     /// use the same case-insensitive keys as the VFS. An empty set has nothing to save.
     pub fn write_all(&self, given: &[(&VfsPath, &[u8])], options: &WriteOptions) -> Result<()> {
+        self.write_inner(given, options, None)
+    }
+
+    fn write_inner(
+        &self,
+        given: &[(&VfsPath, &[u8])],
+        options: &WriteOptions,
+        review: Option<WriteReview>,
+    ) -> Result<()> {
+        let changed = || AppError::conflict("The project files changed while preparing the edit");
+        if review.as_ref().is_some_and(|r| r.targets.is_empty() != given.is_empty()) {
+            return Err(changed());
+        }
         if given.is_empty() {
             return Ok(());
         }
@@ -439,13 +486,26 @@ impl ProjectFiles {
             let hook = self.0.before_write.read().clone().filter(|_| !is_redirected);
             let game = self.0.game_root.as_deref();
             disk.opened.check().in_file(&disk.root)?;
-            let reviewed = paths
-                .iter()
-                .map(|path| {
-                    let target = guard::Watched::project(&disk, path, game).in_file(path.as_str())?;
-                    Ok((path, target))
-                })
-                .collect::<Result<std::collections::HashMap<_, _>>>()?;
+            let reviewed = match &review {
+                Some(review) => {
+                    if !Arc::ptr_eq(&disk, &review.disk) || !paths.iter().eq(review.targets.iter().map(|(p, _)| p)) {
+                        return Err(changed());
+                    }
+                    let mut checked = std::collections::HashMap::new();
+                    for (path, target) in &review.targets {
+                        target.check_project(&disk, path).map_err(|error| changed().with_details(error.to_string()))?;
+                        checked.insert(path, target.clone());
+                    }
+                    checked
+                }
+                None => paths
+                    .iter()
+                    .map(|path| {
+                        let target = guard::Watched::project(&disk, path, game).in_file(path.as_str())?;
+                        Ok((path, target))
+                    })
+                    .collect::<Result<std::collections::HashMap<_, _>>>()?,
+            };
             if let Some(hook) = hook {
                 hook(given)?;
                 if !Arc::ptr_eq(&disk, &self.0.project.target().0) {

@@ -3,6 +3,106 @@ use super::operations::fault::on_replace;
 use super::*;
 
 #[test]
+fn a_reviewed_write_keeps_the_whole_group_if_a_file_changed_since_the_read() {
+    let folder = project();
+    let files = open(&folder).0;
+    let paths = [path("map/a.bhd"), path("map/a.bdt")];
+    let review = files.review_write(&paths).unwrap();
+    folder.put(DATA, "someone else's data");
+    let before = folder.tree("project");
+    let given: [(&VfsPath, &[u8]); 2] = [(&paths[0], b"new header"), (&paths[1], b"new data")];
+    let error = files.write_reviewed(review, &given, &EVERYTHING).unwrap_err();
+    assert_eq!(error.code, ErrorCode::Conflict);
+    assert_eq!(folder.tree("project"), before);
+
+    let review = files.review_write(&paths).unwrap();
+    files.clone().write_reviewed(review, &given, &EVERYTHING).unwrap();
+    assert_eq!(state(&folder), ("new".into(), "new".into()));
+    assert_eq!(folder.text("project/map/a.bdt.prev").as_deref(), Some("someone else's data"));
+}
+
+#[test]
+fn a_reviewed_write_stays_with_its_project_path_and_redirect() {
+    let folder = project();
+    let files = open(&folder).0;
+    let reopened = open(&folder).0;
+    let file = path("map/a.bhd");
+    let review = || files.review_write(std::slice::from_ref(&file)).unwrap();
+    let install = |files: &ProjectFiles, review, at: &VfsPath| {
+        files.write_reviewed(review, &[(at, b"new")], &WriteOptions::NO_COPIES)
+    };
+    assert_eq!(install(&reopened, review(), &file).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(install(&files, review(), &path("map/a.bdt")).unwrap_err().code, ErrorCode::Conflict);
+    let original = review();
+    files.redirect_writes(&folder.path("recovery")).unwrap();
+    assert_eq!(install(&files, original, &file).unwrap_err().code, ErrorCode::Conflict);
+    assert!(folder.names("recovery").is_empty());
+    install(&files, review(), &file).unwrap();
+    assert_eq!(folder.text("recovery/map/a.bhd").as_deref(), Some("new"));
+    assert_eq!(state(&folder), ("old".into(), "old".into()));
+}
+
+#[test]
+fn a_reviewed_write_rejects_a_new_or_changed_plain_companion() {
+    let dcx = sb_containers::compress(b"new", sb_containers::DcxType::DcxDflt10000_24_9).unwrap();
+    for exists in [true, false] {
+        let folder = project();
+        let files = open(&folder).0;
+        let file = path("map/m.bin.dcx");
+        folder.put("project/map/m.bin.dcx", "old");
+        if exists {
+            folder.put("project/map/m.bin", "old");
+        }
+        let review = || files.review_write(std::slice::from_ref(&file)).unwrap();
+        let install = |review| files.write_reviewed(review, &[(&file, &dcx)], &EVERYTHING);
+        let earlier = review();
+        folder.put("project/map/m.bin", "another writer");
+        let before = folder.tree("project");
+        assert_eq!(install(earlier).unwrap_err().code, ErrorCode::Conflict);
+        assert_eq!(folder.tree("project"), before);
+        install(review()).unwrap();
+        assert_eq!(folder.text("project/map/m.bin").as_deref(), Some("new"));
+        assert_eq!(fs::read(folder.path("project/map/m.bin.dcx")).unwrap(), dcx);
+    }
+}
+
+#[test]
+fn a_reviewed_missing_file_never_follows_a_replacement_parent() {
+    let folder = project();
+    let files = open(&folder).0;
+    let file = path("map/new.bin");
+    let review = files.review_write(std::slice::from_ref(&file)).unwrap();
+    fs::rename(folder.path("project/map"), folder.path("moved")).unwrap();
+    fs::create_dir(folder.path("project/map")).unwrap();
+    let error = files.write_reviewed(review, &[(&file, b"new")], &EVERYTHING).unwrap_err();
+    assert_eq!(error.code, ErrorCode::Conflict);
+    assert!(folder.names("project/map").is_empty());
+    assert!(!folder.path("moved/new.bin").exists());
+}
+
+#[cfg(unix)]
+#[test]
+fn a_reviewed_write_through_a_stable_alias_rejects_a_retarget() {
+    use std::os::unix::fs::symlink;
+
+    let folder = project();
+    let files = open(&folder).0;
+    let alias = folder.path("project/shared");
+    symlink("map", &alias).unwrap();
+    let file = path("shared/new.bin");
+    let review = || files.review_write(std::slice::from_ref(&file)).unwrap();
+    let install = |review| files.write_reviewed(review, &[(&file, b"new")], &WriteOptions::NO_COPIES);
+    install(review()).unwrap();
+    let earlier = review();
+    fs::rename(&alias, folder.path("project/first")).unwrap();
+    folder.put("project/other/new.bin", "original");
+    symlink("other", &alias).unwrap();
+    assert_eq!(install(earlier).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(folder.text("project/other/new.bin").as_deref(), Some("original"));
+    assert_eq!(folder.text("project/map/new.bin").as_deref(), Some("new"));
+}
+
+#[test]
 fn new_files_do_not_switch_to_a_replacement_project_folder() {
     let folder = project();
     let (files, _) = open(&folder);
@@ -263,6 +363,95 @@ fn a_failed_removal_keeps_a_new_file_at_the_original_name() {
     let backups = folder.tree("project/.backup");
     assert_eq!(backups.len(), 1);
     assert!(backups.values().any(|bytes| bytes.as_slice() == b"packed"));
+}
+
+#[test]
+fn recovery_keeps_both_versions_if_a_published_header_cannot_be_verified() {
+    for (replace, bytes, reset_time) in [
+        (true, "new header", true),
+        (true, "ext header", true),
+        (false, "ext header", true),
+        (false, "changed after the crash", false),
+    ] {
+        let folder = project();
+        cut_in_half(&folder);
+        let header = folder.path(HEADER);
+        let time = header.metadata().unwrap().modified().unwrap();
+        if replace {
+            fs::rename(&header, folder.path("original")).unwrap();
+        }
+        fs::write(&header, bytes).unwrap();
+        if reset_time {
+            fs::File::options().write(true).open(&header).unwrap().set_modified(time).unwrap();
+        }
+        let before = folder.tree("project");
+        let (_, warnings) = open(&folder);
+        assert_eq!(folder.tree("project"), before, "{replace} {bytes}");
+        assert_eq!(warnings.len(), 1);
+        assert!(warnings[0].message.contains("may not fit together"), "{warnings:?}");
+    }
+}
+
+#[test]
+fn recovery_checks_the_published_header_again_when_installing_the_data() {
+    let folder = project();
+    cut_in_half(&folder);
+    let header = folder.path(HEADER);
+    let data = folder.path(DATA);
+    let waiting = leftovers(&folder);
+    on_replace(move |target| {
+        if target == data {
+            fs::write(&header, b"edited during recovery").unwrap();
+        }
+    });
+    let (_, warnings) = open(&folder);
+    set(Fault::None);
+    assert_eq!(folder.text(HEADER).as_deref(), Some("edited during recovery"));
+    assert_eq!(folder.text(DATA).as_deref(), Some("old data"));
+    assert_eq!(leftovers(&folder), waiting);
+    assert_eq!(warnings.len(), 1);
+    assert!(warnings[0].message.contains("may not fit together"), "{warnings:?}");
+}
+
+#[test]
+fn earlier_journals_need_every_temporary_to_finish() {
+    let id = "0123abcd";
+    for (partial, identities) in [(false, false), (false, true), (true, false), (true, true)] {
+        let folder = project();
+        let mut list = Vec::new();
+        for (path, bytes) in [(HEADER, "new header"), (DATA, "new data")] {
+            let file = folder.path(path);
+            let temp = journal::temporary(&file, id);
+            fs::write(&temp, bytes).unwrap();
+            let stamp = |path: &std::path::Path| journal::Stamp::new(&path.metadata().unwrap()).unwrap();
+            let mut entry = serde_json::json!({
+                "path": path.strip_prefix("project").unwrap(),
+                "before": stamp(&file),
+                "after": stamp(&temp)
+            });
+            if identities {
+                let target = guard::Watched::at(&file).unwrap();
+                entry["folder"] = target.folder.version().into();
+                entry["original"] = target.version().unwrap().into();
+                entry["pending"] = guard::Watched::at(&temp).unwrap().version().unwrap().into();
+            }
+            list.push(entry);
+            if partial && path == HEADER {
+                fs::rename(&temp, &file).unwrap();
+            }
+        }
+        folder.put(&format!("project/.smithbox/unfinished-save-{id}.json"), serde_json::to_vec(&list).unwrap());
+        let before = folder.tree("project");
+        let (_, warnings) = open(&folder);
+        assert_eq!(warnings.len(), 1, "{partial} {identities}");
+        if partial {
+            assert!(warnings[0].message.contains("may not fit together"), "{warnings:?}");
+            assert_eq!(folder.tree("project"), before);
+        } else {
+            assert_eq!(state(&folder), ("new".into(), "new".into()));
+            assert!(leftovers(&folder).is_empty());
+        }
+    }
 }
 
 #[test]

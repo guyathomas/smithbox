@@ -317,6 +317,13 @@ The Map Editor can export selected objects to a project preset, inspect saved pr
 edit. The linked C# generator and browser test cover the file format and editor workflow. Check placement and references
 across two loaded maps in G112.
 
+## Recovery of interrupted saves
+
+A multi-file save records the identities and contents of its staged files. Recovery checks the files that already reached
+their destinations before installing any remaining companions. It keeps recovery material when a file has been replaced,
+even if the replacement has the original length and modification time. A reviewed destination can also be rechecked when
+an editor is ready to write. The Linux substitution regression reproduced the overwrite before this change.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
