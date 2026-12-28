@@ -71,3 +71,4 @@ Start with [G1 to G4 and the Oodle checks](to-verify.md). Use project copies and
 | G164 | Search an open map for two objects with the same name. Jump to the second match and verify that only its row, details and camera follow it. Repeat with a map opened from the results. | Map search |
 | G165 | Link to an offscreen dummy, material or node in a collapsed Model hierarchy. Check that the correct ancestors expand and the target row scrolls into view. Select something else before an earlier link finishes. | Model links |
 | G166 | Use the custom Create Map Object shortcut from Map Contents, Map Data and the viewport. Switch between an active map and a chosen target with the tool closed. Check Light when a map has no light file, one file and multiple files. | Map object creation |
+| G168 | Open Light Shell and expand How this works. Switch tools and return, then collapse the instructions. Check that the choice persists when the project is reopened. | Light Shell |

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ApiError, resource } from '$lib/api'
   import { Button, EmptyState, ErrorPanel, Section, TextField, t } from '$lib/kit'
+  import { settingsOf } from '$lib/shell'
   import { isOf, useMaps } from '../../map/ui/shared.svelte'
   import PointShape from '../point-shape/PointShape.svelte'
   import type { ShellResult, Texture } from '../../../bindings/ed-maptools/light-shell'
@@ -13,7 +14,8 @@
   let typed = $state.raw<{ map: number; value: string }>()
   let result = $state.raw<{ map: number; area: string; shell: ShellResult }>()
   let error = $state.raw<ApiError>()
-  let help = $state(false)
+  const settings = settingsOf(['MapEditor_LightShell_Help_Seen'])
+  const help = $derived(settings.values.MapEditor_LightShell_Help_Seen ?? false)
   const created = $derived(
     result && {
       view: view.view,
@@ -92,8 +94,12 @@
 
 <div class="shell" aria-busy={busy}>
   <p>{l('Description')}</p>
-  <Section title={l('Help_Header')} bind:open={help}>
-    <p class="help">{l('Help')}</p>
+  <Section
+    title={l('Help_Header')}
+    tip={l('Help_Header_TT')}
+    bind:open={() => help, (open) => settings.set({ MapEditor_LightShell_Help_Seen: !!open })}
+  >
+    {#if help}<p class="help">{l('Help')}</p>{/if}
   </Section>
   {#if page.error}
     <ErrorPanel error={page.error} onretry={page.refresh} />

@@ -265,6 +265,11 @@ The creation shortcut uses the current view's active or chosen map. A named butt
 subtype. The shortcut needs a deliberate subtype choice or a previous creation. Light stays selected
 on a map with no light file, and multiple light files require an explicit choice. See G166.
 
+## Light Shell instructions
+
+The help button now hides and reveals the instructions, including when no map is loaded. Reopening
+the tool restores the choice from the map settings. See G168.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

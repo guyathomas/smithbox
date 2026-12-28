@@ -13,6 +13,7 @@ import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import Create from '../maptools/creation/Create.svelte'
+import LightShell from '../maptools/light-shell/LightShell.svelte'
 import Visibility from '../maptools/visibility/Visibility.svelte'
 import Panel from './Panel.test.svelte'
 import Contents from './ui/Contents.svelte'
@@ -191,6 +192,30 @@ const menuItem = (name: string | RegExp) => screen.getByRole('menuitem', { name 
 const openMenu = (row: string) => screen.getByText(row, { exact: true }).click({ button: 'right' })
 
 // ---- The list of maps ----
+
+test('Light Shell help follows the saved visibility choice even without a loaded map', async () => {
+  const settings = { MapEditor_LightShell_Help_Seen: true }
+  const { mock, sent } = await setup(LightShell, {
+    'map/light-shell/page': () => ({ active: null, assets: false, needs_instance: false, loaded: [] }),
+    'settings/get': () => ({ ...settings }),
+    'settings/set': ({ values }) => {
+      Object.assign(settings, values)
+      mock.emit({ kind: 'settings-changed', keys: Object.keys(values) })
+      return null
+    },
+  })
+  const help = screen.getByText('MAP_LightShell_Help', { exact: true })
+  const toggle = screen.getByRole('button', { name: 'KIT_Toggle_Section' })
+  await expect.element(help).toBeVisible()
+  await toggle.click()
+  await expect.element(help).not.toBeInTheDocument()
+  await toggle.click()
+  await expect.element(help).toBeVisible()
+  expect(sent('settings/set')).toEqual([
+    { values: { MapEditor_LightShell_Help_Seen: false } },
+    { values: { MapEditor_LightShell_Help_Seen: true } },
+  ])
+})
 
 test('maps show their state, and a double click loads one', async () => {
   const { sent } = await setup(Maps)
