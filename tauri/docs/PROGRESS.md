@@ -335,6 +335,10 @@ point actions. A browser test checks that Pick End uses the current selection.
 The map and model ledge pickers remember the original entry and revision. A component test
 changes the selection while the picker is open and checks the target sent to Rust.
 
+The code editor test starts a hover over a second word and verifies that closing the editor
+one millisecond before the delay expires cancels the pending request. Synchronous mouse moves
+keep browser command latency out of the timing check.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

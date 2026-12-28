@@ -364,14 +364,25 @@ test('taken down it leaves nothing behind', async ({ onTestFinished }) => {
   await page.screen.getByRole('button', { name: 'CODE_Find_Regex_TT' }).click()
   // WebKit can skip buttons in the Tab order. The regex must reach the field to start the worker.
   await page.screen.getByRole('textbox', { name: 'CODE_Find_Hint' }).fill('(a+)+$')
-  // The earlier clicks can legitimately show a tooltip. Control only the final two hover delays.
+  // Vitest advances fake timers while waiting for browser commands. Move over the actual
+  // characters synchronously so the last hover is still pending one millisecond before it fires.
+  await measured()
+  const view = page.view()
+  const move = (at: number) => {
+    const { left, right, top, bottom } = view.coordsForChar(at)!
+    const clientX = (left + right) / 2
+    const clientY = (top + bottom) / 2
+    view.contentDOM.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX, clientY }))
+  }
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   hover.mockClear()
-  await page.hover(5)
+  move(5)
   vi.advanceTimersByTime(350)
   expect(hover).toHaveBeenCalledOnce()
   hover.mockClear()
-  await page.hover(1)
+  const timers = vi.getTimerCount()
+  move(1)
+  expect(vi.getTimerCount()).toBeGreaterThan(timers)
   vi.advanceTimersByTime(349)
   expect(hover).not.toHaveBeenCalled()
   await page.set({ mounted: false })
