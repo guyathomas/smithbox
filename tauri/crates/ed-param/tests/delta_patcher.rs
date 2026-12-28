@@ -896,3 +896,6 @@ fn an_import_with_a_preview() {
     world.task::<()>("param/delta/preview/close", json!({ "preview": second["preview"] })).unwrap();
     assert_eq!(import(&second).unwrap_err().code, ErrorCode::NotFound);
 }
+
+#[path = "merge/patches.rs"]
+mod merge_patches;

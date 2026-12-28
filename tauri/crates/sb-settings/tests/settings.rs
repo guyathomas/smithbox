@@ -575,3 +575,23 @@ fn two_programs_that_save_at_once_leave_a_whole_file() {
     );
     assert_eq!(folder.names().len(), 5, "no temporary file, and none taken for broken: {:?}", folder.names());
 }
+
+#[test]
+fn staged_writes_are_discarded_or_published_exactly_once() {
+    let folder = Folder::new();
+    let path = folder.0.join("merged.bin");
+    drop(stage_file(&path, b"cancelled").unwrap());
+    assert!(folder.names().is_empty());
+    let first = stage_file(&path, b"original").unwrap();
+    let second = stage_file(&path, b"concurrent").unwrap();
+    assert!(!path.exists());
+    first.commit(false).unwrap();
+    assert_eq!(second.commit(false).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(folder.names(), ["merged.bin"]);
+    assert_eq!(folder.text("merged.bin"), "original");
+    let replacement = stage_file(&path, b"replacement").unwrap();
+    assert_eq!(folder.text("merged.bin"), "original");
+    replacement.commit(true).unwrap();
+    assert_eq!(folder.text("merged.bin"), "replacement");
+    assert_eq!(folder.names(), ["merged.bin"]);
+}

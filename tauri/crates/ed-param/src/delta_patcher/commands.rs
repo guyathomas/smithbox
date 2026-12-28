@@ -130,7 +130,7 @@ fn words(cx: &TaskContext) -> Arc<Localization> {
     cx.shared().get::<Localization>()
 }
 
-fn folder(cx: &TaskContext) -> Result<PatchFolder> {
+pub(crate) fn folder(cx: &TaskContext) -> Result<PatchFolder> {
     cx.read(|project| Ok(project.parts.get::<DeltaPatches>().map(|patches| patches.folder.clone()).unwrap_or_default()))
 }
 

@@ -1132,3 +1132,6 @@ fn speed_with_ten_versions_like_those_of_elden_ring() {
     let (_, conflicts) = upgrade(regulations[1].params.clone(), &diffs, &versions, &cx).unwrap();
     println!("one with changes in every param: {:?}, {} conflicts", start.elapsed(), conflicts.len());
 }
+
+#[path = "merge/direct.rs"]
+mod direct;

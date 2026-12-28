@@ -51,6 +51,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W42 | The events of an animation: the same rows, colours and values as in the C# program, dragging, editing, and links to params and effects. Steps in [script-tae-ui-timeline](../packages/script-tae-ui-timeline.md) | Time Act Editor |
 | W43 | Mass Edit of time acts over all sources of an installed game: how long finding and planning take, and one undo for all of it. Steps in [script-tae-massedit-ui](../packages/script-tae-massedit-ui.md) | Time Act Editor |
 | W44 | The Lua Editor with an installed game: the list, a script as text, an edit saved as text and compiled, a copied goal, and how long the first Global Search takes. Steps in [script-lua-editor](../packages/script-lua-editor.md) | Lua Editor |
+| W45 | On a scratch project, merge two patches with a shared row, resolve one conflicting field and leave another unchanged. Undo and redo, export a regulation to a new file, and verify the original files still open unchanged. Replace the output while an overwrite prompt is open and check that confirmation keeps the replacement. Try exporting over either input and verify that both are protected. | [Param merge](../packages/param-merge.md) |
 
 ## With real game files, for each game you have
 

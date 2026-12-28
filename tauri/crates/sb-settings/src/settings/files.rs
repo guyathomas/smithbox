@@ -7,7 +7,7 @@ use std::any::Any;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, SystemTime};
 use std::{fs, io, process, thread};
 
 use parking_lot::Mutex;
@@ -38,41 +38,390 @@ pub(super) fn read_text(path: &Path) -> io::Result<Option<String>> {
 /// Writes a file of the app data through a temporary one, so that a crash or a full disk leaves the old file whole. For
 /// files of a project there is `sb-project`'s `write`.
 pub fn write_file(path: &Path, bytes: &[u8]) -> Result<()> {
-    static NEXT: AtomicU32 = AtomicU32::new(0);
-    // Not the C# program's `.tmp`: it may be writing at this moment
-    let mut temp = path.as_os_str().to_owned();
-    temp.push(format!(".{}-{}.tmp", process::id(), NEXT.fetch_add(1, Relaxed)));
-    let temp = PathBuf::from(temp);
-
-    let write = || {
-        if let Some(folder) = path.parent() {
-            fs::create_dir_all(folder)?;
-        }
-        let mut file = fs::File::create(&temp)?;
-        io::Write::write_all(&mut file, bytes)?;
-        file.sync_all()?;
-        drop(file);
-        replace(&temp, path)
-    };
-    write()
-        .inspect_err(|_| {
-            let _ = fs::remove_file(&temp);
-        })
-        .in_file(path)
+    stage_file(path, bytes)?.commit(true)
 }
 
-/// On Windows a file that another program reads can't be replaced at that moment. The last save, when the program ends, has no
-/// later one that would make up for it.
-fn replace(from: &Path, to: &Path) -> io::Result<()> {
-    for _ in 0..3 {
-        match fs::rename(from, to) {
-            Err(error) if cfg!(windows) && matches!(error.raw_os_error(), Some(5 | 32 | 33)) => {
-                thread::sleep(Duration::from_millis(50));
-            }
-            result => return result,
+/// A complete, flushed file in the destination folder. Committing does only the final rename/link.
+/// This lets a task validate its inputs once more without locking the project during the write.
+/// Dropping a staged file without publishing it cleans up the temporary copy.
+#[derive(Debug)]
+pub struct StagedFile {
+    destination: PathBuf,
+    temporary: PathBuf,
+    identity: FileIdentity,
+    sealed: Option<FileStamp>,
+    // Unix may reuse an inode as soon as its last handle goes away. Hold it
+    // through the final checks of a streamed archive or media export.
+    streaming: Option<fs::File>,
+}
+
+/// Metadata shared by the release scanner, streamed writes and grouped saves.
+#[derive(Debug, Hash, PartialEq, Eq)]
+pub struct FileStamp {
+    identity: FileIdentity,
+    size: u64,
+    modified: Option<SystemTime>,
+    #[cfg(unix)]
+    changed: (i64, i64),
+    #[cfg(windows)]
+    changed: Option<i64>,
+}
+
+impl FileStamp {
+    /// Whether this stamp includes a change time finer than a millisecond.
+    /// A missing or rounded change time can hide a same-length edit whose
+    /// last-write time was restored. In that case compare the contents again.
+    /// A precise clock that landed on an exact millisecond also takes the safe path.
+    pub fn has_submillisecond_change_time(&self) -> bool {
+        #[cfg(unix)]
+        {
+            self.changed.1 % 1_000_000 != 0
+        }
+        #[cfg(windows)]
+        {
+            // FILE_BASIC_INFO counts intervals of 100 nanoseconds.
+            self.changed.is_some_and(|time| time % 10_000 != 0)
         }
     }
-    fs::rename(from, to)
+}
+
+#[cfg(unix)]
+impl FileStamp {
+    fn from_meta(meta: &fs::Metadata) -> Self {
+        use std::os::unix::fs::MetadataExt;
+        Self {
+            identity: FileIdentity::from_meta(meta),
+            size: meta.len(),
+            modified: meta.modified().ok(),
+            changed: (meta.ctime(), meta.ctime_nsec()),
+        }
+    }
+
+    pub fn at(_path: &Path, meta: &fs::Metadata) -> io::Result<Self> {
+        Ok(Self::from_meta(meta))
+    }
+
+    pub fn of(file: &fs::File) -> io::Result<Self> {
+        Ok(Self::from_meta(&file.metadata()?))
+    }
+}
+
+#[cfg(windows)]
+fn file_error(error: windows::core::Error) -> io::Error {
+    // std::io classifies a Win32 status, whereas windows::core::Error holds an HRESULT.
+    match windows::Win32::Foundation::WIN32_ERROR::from_error(&error) {
+        Some(status) => io::Error::from_raw_os_error(status.0 as i32),
+        None => error.into(),
+    }
+}
+
+#[cfg(windows)]
+fn unsupported_info(error: &io::Error) -> bool {
+    matches!(error.raw_os_error(), Some(1 | 50 | 87))
+}
+
+#[cfg(windows)]
+impl FileStamp {
+    pub fn at(path: &Path, _meta: &fs::Metadata) -> io::Result<Self> {
+        Self::of(&attributes(path)?)
+    }
+
+    pub fn of(file: &fs::File) -> io::Result<Self> {
+        use std::os::windows::{fs::MetadataExt, io::AsRawHandle};
+        use windows::Win32::Foundation::HANDLE;
+        use windows::Win32::Storage::FileSystem::{
+            FileBasicInfo, GetFileInformationByHandleEx, FILE_ATTRIBUTE_REPARSE_POINT, FILE_BASIC_INFO,
+        };
+        let meta = file.metadata()?;
+        if !meta.is_file() || meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT.0 != 0 {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "Expected an ordinary file"));
+        }
+        let mut info = FILE_BASIC_INFO::default();
+        // SAFETY: file remains open. FileBasicInfo fills this FILE_BASIC_INFO synchronously.
+        let status = unsafe {
+            GetFileInformationByHandleEx(
+                HANDLE(file.as_raw_handle()),
+                FileBasicInfo,
+                (&raw mut info).cast(),
+                size_of::<FILE_BASIC_INFO>() as u32,
+            )
+        };
+        // Some file systems only expose creation and last-write times.
+        let changed = match status.map_err(file_error) {
+            Ok(()) => Some(info.ChangeTime),
+            Err(error) if unsupported_info(&error) => None,
+            Err(error) => return Err(error),
+        };
+        Ok(Self { identity: FileIdentity::of(file)?, size: meta.len(), modified: meta.modified().ok(), changed })
+    }
+}
+
+/// Compare a directory entry with a previously reviewed file or an open handle.
+/// A file keeps its identity across ordinary writes. Use [FileStamp] to check for edits too.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct FileIdentity(u64, u128, Option<SystemTime>);
+
+/// A new file that may need to be moved to a backup if a companion write fails.
+/// Store its identity and the final timestamps, without keeping hundreds of files open.
+#[derive(Debug)]
+pub struct PublishedFile {
+    path: PathBuf,
+    parent: PathBuf,
+    stamp: FileStamp,
+}
+
+impl PublishedFile {
+    pub fn path(&self) -> &Path {
+        &self.path
+    }
+
+    /// Keep later edits or replacements at the original name. Never overwrite an existing backup.
+    pub fn move_unchanged(&self, backup: &Path) -> Result<()> {
+        let path = &self.path;
+        let meta = match path.symlink_metadata() {
+            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(()),
+            result => result.in_file(path)?,
+        };
+        if !meta.is_file()
+            || FileStamp::at(path, &meta).in_file(path)? != self.stamp
+            || path.parent().and_then(|parent| parent.canonicalize().ok()).as_ref() != Some(&self.parent)
+        {
+            return Err(AppError::conflict(format!("Kept a file that changed after creation: {}", path.display())));
+        }
+        move_exclusive(path, backup).in_file(backup)
+    }
+}
+
+/// Move a file within one filesystem without replacing an existing destination.
+/// On Windows and Unix a racing creator keeps its file, the source stays put
+/// and the move returns an error. The caller owns the source and both parents.
+/// Some Unix filesystems require a hard link followed by unlink, so a crash
+/// during a successful move can leave both names pointing to the same file.
+pub fn move_exclusive(source: &Path, destination: &Path) -> io::Result<()> {
+    move_new(source, destination)
+}
+
+#[cfg(unix)]
+fn move_new(source: &Path, destination: &Path) -> io::Result<()> {
+    let mut path = tempfile::TempPath::try_from_path(source.to_owned())?;
+    path.disable_cleanup(true);
+    path.persist_noclobber(destination).map_err(|error| error.error)
+}
+
+// A failed rollback must not set FILE_ATTRIBUTE_TEMPORARY on the original file.
+#[cfg(windows)]
+fn move_new(source: &Path, destination: &Path) -> io::Result<()> {
+    use std::os::windows::ffi::OsStrExt;
+    use windows::core::PCWSTR;
+    use windows::Win32::Storage::FileSystem::{MoveFileExW, MOVE_FILE_FLAGS};
+    let wide = |path: &Path| {
+        let mut name: Vec<_> = path.as_os_str().encode_wide().collect();
+        if name.contains(&0) {
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, "Invalid file name"));
+        }
+        name.push(0);
+        Ok(name)
+    };
+    let source = wide(source)?;
+    let destination = wide(destination)?;
+    // SAFETY: both buffers are NUL terminated and alive for the call. Zero flags refuse replacement.
+    unsafe { MoveFileExW(PCWSTR(source.as_ptr()), PCWSTR(destination.as_ptr()), MOVE_FILE_FLAGS(0)) }
+        .map_err(file_error)
+}
+
+#[cfg(unix)]
+impl FileIdentity {
+    fn from_meta(meta: &fs::Metadata) -> Self {
+        use std::os::unix::fs::MetadataExt;
+        Self(meta.dev(), meta.ino().into(), meta.created().ok())
+    }
+
+    pub fn of(file: &fs::File) -> io::Result<Self> {
+        file.metadata().map(|meta| Self::from_meta(&meta))
+    }
+
+    pub fn at(_path: &Path, meta: &fs::Metadata) -> io::Result<Self> {
+        Ok(Self::from_meta(meta))
+    }
+}
+
+#[cfg(windows)]
+fn attributes(path: &Path) -> io::Result<fs::File> {
+    use std::os::windows::fs::OpenOptionsExt;
+    use windows::Win32::Storage::FileSystem::{
+        FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_READ_ATTRIBUTES,
+    };
+    fs::File::options()
+        .access_mode(FILE_READ_ATTRIBUTES.0)
+        .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT.0 | FILE_FLAG_BACKUP_SEMANTICS.0)
+        .open(path)
+}
+
+#[cfg(windows)]
+impl FileIdentity {
+    pub fn of(file: &fs::File) -> io::Result<Self> {
+        use std::os::windows::io::AsRawHandle;
+        use windows::Win32::Foundation::HANDLE;
+        use windows::Win32::Storage::FileSystem::{
+            FileIdInfo, GetFileInformationByHandle, GetFileInformationByHandleEx, BY_HANDLE_FILE_INFORMATION,
+            FILE_ID_INFO,
+        };
+        // ReFS needs the full 128-bit identifier. Older volumes only provide the legacy index.
+        let handle = HANDLE(file.as_raw_handle());
+        let created = file.metadata()?.created().ok();
+        let mut id = FILE_ID_INFO::default();
+        // SAFETY: the open handle and the FILE_ID_INFO buffer outlive this synchronous call.
+        let status = unsafe {
+            GetFileInformationByHandleEx(handle, FileIdInfo, (&raw mut id).cast(), size_of::<FILE_ID_INFO>() as u32)
+        };
+        match status.map_err(file_error) {
+            Ok(()) => return Ok(Self(id.VolumeSerialNumber, u128::from_le_bytes(id.FileId.Identifier), created)),
+            Err(error) if unsupported_info(&error) => {}
+            Err(error) => return Err(error),
+        }
+        let mut info = BY_HANDLE_FILE_INFORMATION::default();
+        // SAFETY: file owns the handle throughout this call. info is a writable
+        // BY_HANDLE_FILE_INFORMATION and Windows retains neither argument.
+        unsafe { GetFileInformationByHandle(handle, &mut info) }.map_err(file_error)?;
+        let index = (u64::from(info.nFileIndexHigh) << 32) | u64::from(info.nFileIndexLow);
+        Ok(Self(u64::from(info.dwVolumeSerialNumber), index.into(), created))
+    }
+
+    pub fn at(path: &Path, _meta: &fs::Metadata) -> io::Result<Self> {
+        Self::of(&attributes(path)?)
+    }
+}
+
+pub fn stage_file(path: &Path, bytes: &[u8]) -> Result<StagedFile> {
+    // A grouped publish can prepare hundreds of files. Keep the identity and
+    // timestamps, but do not require an open descriptor for every file.
+    stage(path, false, |file| io::Write::write_all(file, bytes).in_file(path))
+}
+
+/// Stages a file from a stream or encoder. Any read, write or cancellation
+/// error drops the incomplete file without touching the prior destination.
+pub fn stage_with(path: &Path, write: impl FnOnce(&mut fs::File) -> Result<()>) -> Result<StagedFile> {
+    stage(path, true, write)
+}
+
+fn stage(path: &Path, streaming: bool, write: impl FnOnce(&mut fs::File) -> Result<()>) -> Result<StagedFile> {
+    static NEXT: AtomicU32 = AtomicU32::new(0);
+    if let Some(folder) = path.parent() {
+        fs::create_dir_all(folder).in_file(path)?;
+    }
+    let (temporary, mut file) = loop {
+        let mut temp = path.as_os_str().to_owned();
+        temp.push(format!(".{}-{}.tmp", process::id(), NEXT.fetch_add(1, Relaxed)));
+        let temporary = PathBuf::from(temp);
+        match fs::File::create_new(&temporary) {
+            Ok(file) => break (temporary, file),
+            Err(err) if err.kind() == io::ErrorKind::AlreadyExists => continue,
+            Err(err) => return Err(err).in_file(path),
+        }
+    };
+    let identity = FileIdentity::of(&file).in_file(path)?;
+    let mut staged = StagedFile { destination: path.to_owned(), temporary, identity, sealed: None, streaming: None };
+    let result = write(&mut file).and_then(|_| file.sync_all().in_file(path));
+    if streaming && cfg!(unix) {
+        staged.streaming = Some(file);
+    } else {
+        drop(file);
+    }
+    result?;
+    // Windows can finish setting the modification time when the writer closes.
+    let meta = fs::symlink_metadata(&staged.temporary).in_file(path)?;
+    staged.sealed = Some(FileStamp::at(&staged.temporary, &meta).in_file(path)?);
+    Ok(staged)
+}
+
+impl StagedFile {
+    fn unchanged(&self) -> io::Result<bool> {
+        let meta = match fs::symlink_metadata(&self.temporary) {
+            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(false),
+            result => result?,
+        };
+        if !meta.is_file() {
+            return Ok(false);
+        }
+        let current = FileStamp::at(&self.temporary, &meta)?;
+        Ok(self.identity == current.identity && self.sealed.as_ref().is_none_or(|stamp| *stamp == current))
+    }
+
+    fn verify(&self) -> Result<()> {
+        if !self.unchanged().in_file(&self.temporary)? {
+            return Err(AppError::conflict("The staged file changed before publication")
+                .with_details(self.destination.display().to_string()));
+        }
+        Ok(())
+    }
+
+    /// With overwrite disabled, even a concurrent creator after the caller's last check wins.
+    pub fn commit(self, overwrite: bool) -> Result<()> {
+        self.commit_if(overwrite, || Ok(()))
+    }
+
+    /// Preserve the identity across the rename, which can change the Unix status-change timestamp.
+    pub fn publish_new(self) -> Result<PublishedFile> {
+        let path = self.destination.clone();
+        let parent = path.parent().unwrap_or(Path::new(".")).canonicalize().in_file(&path)?;
+        let identity = self.identity.clone();
+        let original = self.sealed.as_ref().map(|s| (s.size, s.modified));
+        self.commit(false)?;
+        let meta = path.symlink_metadata().in_file(&path)?;
+        let stamp = FileStamp::at(&path, &meta).in_file(&path)?;
+        if !meta.is_file() || identity != stamp.identity || Some((stamp.size, stamp.modified)) != original {
+            return Err(AppError::conflict(format!("Changed during creation: {}", path.display())));
+        }
+        Ok(PublishedFile { path, parent, stamp })
+    }
+
+    /// Recheck the caller's conditions before each publication attempt, including sharing retries.
+    pub fn commit_if(mut self, overwrite: bool, check: impl Fn() -> Result<()>) -> Result<()> {
+        if overwrite {
+            self.replace(check)?;
+            self.temporary.clear();
+            return Ok(());
+        }
+        // Prefer an exclusive move so removable drives without hard links can accept new files.
+        // On failure our Drop must check identity before removing the temporary.
+        check()?;
+        self.verify()?;
+        match move_exclusive(&self.temporary, &self.destination) {
+            Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
+                Err(AppError::conflict(format!("{} already exists", self.destination.display())))
+            }
+            Err(error) => Err(error).in_file(&self.destination),
+            Ok(()) => {
+                self.temporary.clear();
+                Ok(())
+            }
+        }
+    }
+
+    // On Windows another program may be reading the destination. Recheck after each delay.
+    fn replace(&self, check: impl Fn() -> Result<()>) -> Result<()> {
+        for _ in 0..3 {
+            check()?;
+            self.verify()?;
+            match fs::rename(&self.temporary, &self.destination) {
+                Err(error) if cfg!(windows) && matches!(error.raw_os_error(), Some(5 | 32 | 33)) => {
+                    thread::sleep(Duration::from_millis(50));
+                }
+                result => return result.in_file(&self.destination),
+            }
+        }
+        check()?;
+        self.verify()?;
+        fs::rename(&self.temporary, &self.destination).in_file(&self.destination)
+    }
+}
+
+impl Drop for StagedFile {
+    fn drop(&mut self) {
+        if !self.temporary.as_os_str().is_empty() && self.unchanged().unwrap_or(false) {
+            let _ = fs::remove_file(&self.temporary);
+        }
+    }
 }
 
 struct ConfigFile {
@@ -381,4 +730,131 @@ pub(super) fn select_language(shared: &Shared, name: &str) {
         value.Program_Language.clone_from(&localization.language);
     });
     shared.update(|value| *value = localization);
+}
+
+#[cfg(test)]
+mod staged_tests {
+    use super::*;
+    use sb_contract::ErrorCode;
+
+    #[test]
+    fn a_missing_or_rounded_change_time_calls_for_a_content_check() -> Result<()> {
+        let mut stamp = FileStamp::of(&tempfile::tempfile()?)?;
+        #[cfg(windows)]
+        {
+            stamp.changed = None;
+            assert!(!stamp.has_submillisecond_change_time());
+            stamp.changed = Some(10_000);
+        }
+        #[cfg(unix)]
+        {
+            stamp.changed = (1, 1_000_000);
+        }
+        assert!(!stamp.has_submillisecond_change_time());
+        #[cfg(windows)]
+        {
+            stamp.changed = Some(10_001);
+        }
+        #[cfg(unix)]
+        {
+            stamp.changed.1 += 1;
+        }
+        assert!(stamp.has_submillisecond_change_time());
+        Ok(())
+    }
+
+    #[test]
+    fn a_rejected_publication_never_writes_the_destination() -> Result<()> {
+        let folder = tempfile::tempdir()?;
+        let path = folder.path().join("release.zip");
+        for overwrite in [false, true] {
+            let staged = stage_file(&path, b"new")?;
+            fs::write(&path, b"other")?;
+            let error = staged.commit_if(overwrite, || Err(AppError::conflict("destination changed"))).unwrap_err();
+            assert_eq!(error.code, ErrorCode::Conflict);
+            assert_eq!(fs::read(&path)?, b"other");
+            assert_eq!(fs::read_dir(folder.path())?.count(), 1);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn a_receipt_keeps_a_changed_file_and_an_existing_backup() -> Result<()> {
+        let root = tempfile::tempdir()?;
+        let path = root.path().join("item.bin");
+        let backup = root.path().join("backup.bin");
+        let published = stage_file(&path, b"new")?.publish_new()?;
+        fs::write(&backup, b"prior")?;
+        #[cfg(windows)]
+        use std::os::windows::fs::MetadataExt;
+        #[cfg(windows)]
+        let attributes = path.metadata()?.file_attributes();
+        assert!(published.move_unchanged(&backup).is_err());
+        #[cfg(windows)]
+        assert_eq!(path.metadata()?.file_attributes(), attributes);
+        assert_eq!(fs::read(&backup)?, b"prior");
+        assert_eq!(fs::read(&path)?, b"new");
+        fs::write(&path, b"revised")?;
+        assert_eq!(published.move_unchanged(&root.path().join("next.bin")).unwrap_err().code, ErrorCode::Conflict);
+        assert_eq!(fs::read(&path)?, b"revised");
+        Ok(())
+    }
+
+    #[test]
+    fn a_substituted_temporary_is_neither_published_nor_deleted() -> Result<()> {
+        let folder = tempfile::tempdir()?;
+        for overwrite in [false, true] {
+            let path = folder.path().join(format!("archive-{overwrite}.zip"));
+            if overwrite {
+                fs::write(&path, b"original")?;
+            }
+            let staged = stage_file(&path, b"stage")?;
+            let temporary = staged.temporary.clone();
+            let time = fs::metadata(&temporary)?.modified()?;
+            fs::rename(&temporary, path.with_extension("moved"))?;
+            fs::write(&temporary, b"other")?;
+            fs::File::options().write(true).open(&temporary)?.set_modified(time)?;
+            assert_eq!(staged.commit(overwrite).unwrap_err().code, ErrorCode::Conflict);
+            assert_eq!(fs::read(&temporary)?, b"other");
+            if overwrite {
+                assert_eq!(fs::read(&path)?, b"original");
+            } else {
+                assert!(!path.exists());
+            }
+        }
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn an_unlinked_stream_cannot_be_replaced_by_recreating_its_name() -> Result<()> {
+        let folder = tempfile::tempdir()?;
+        let path = folder.path().join("archive.zip");
+        let staged = stage_with(&path, |file| Ok(std::io::Write::write_all(file, b"stage")?))?;
+        let temporary = staged.temporary.clone();
+        let time = fs::metadata(&temporary)?.modified()?;
+        fs::remove_file(&temporary)?;
+        fs::write(&temporary, b"other")?;
+        fs::File::options().write(true).open(&temporary)?.set_modified(time)?;
+        assert_eq!(staged.commit(false).unwrap_err().code, ErrorCode::Conflict);
+        assert_eq!(fs::read(temporary)?, b"other");
+        assert!(!path.exists());
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_link_back_to_the_staged_file_is_not_the_staged_file() -> Result<()> {
+        let folder = tempfile::tempdir()?;
+        let path = folder.path().join("archive.zip");
+        let staged = stage_file(&path, b"archive")?;
+        let temporary = staged.temporary.clone();
+        let moved = folder.path().join("moved");
+        fs::rename(&temporary, &moved)?;
+        std::os::unix::fs::symlink(&moved, &temporary)?;
+        assert_eq!(staged.commit(false).unwrap_err().code, ErrorCode::Conflict);
+        assert!(!path.exists());
+        assert_eq!(fs::read_link(temporary)?, moved);
+        Ok(())
+    }
 }
