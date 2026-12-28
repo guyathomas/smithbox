@@ -214,6 +214,10 @@ Old links can open a renamed tool without adding a duplicate entry in the list. 
 
 File checks in the Text, GPARAM, Material, FX and Texture editors inspect the selected content, report its source and size, and leave open edits in place. Saved Scaleform movies are checked on disk. The five Windows commands for modifying a live game remain unavailable. See W60 for the manual file checks.
 
+## Material merge menu
+
+The Material Editor’s Data Transfer menu opens its Merge panel. A menu test checks the item and destination.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
