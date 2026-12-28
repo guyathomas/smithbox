@@ -149,6 +149,11 @@ an ID to match a pending insertion should also stop the save. The 35 bank and 16
 Every save retry checks that the independent backup survives. A filesystem with coarse timestamps
 also needs a content check. All 51 VFS tests passed.
 
+## Recovery folders
+
+Recovery writes new files into a separate folder and uses the fallback when the project has moved.
+A pending deletion stays on the list of unrecovered changes. See G183.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

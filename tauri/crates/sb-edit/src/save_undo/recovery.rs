@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 
 use chrono::Local;
 use sb_contract::{AppError, Host, ProjectId, Result, SaveScope, TaskContext, UnsavedFile};
-use sb_project::vfs::ProjectFiles;
+use sb_project::vfs::{ProjectFiles, VfsPath};
 use sb_settings::settings::AppData;
 
 use super::history::{histories, Edit};
@@ -122,7 +122,7 @@ fn recover_one(
     }
     let files = cx.read(|project| Ok(project.parts.get::<ProjectFiles>()?.clone()))?;
     check()?;
-    let folder = make_folder(files.root(), name, fallback)?;
+    let folder = make_folder(&files, name, fallback)?;
     check()?;
     files.redirect_writes(&folder)?;
 
@@ -137,8 +137,9 @@ fn recover_one(
     }
 
     let mut lines = vec![
-        format!("The unsaved changes of \"{name}\" were saved to \"{}\".", folder.display()),
-        "Your mod's own files weren't changed. To restore the changes, copy the recovered files over them.".to_owned(),
+        format!("The recovery folder for \"{name}\" is \"{}\".", folder.display()),
+        "Back up your mod, then compare the recovered files with your current files before restoring any changes."
+            .to_owned(),
     ];
     for (editor, files) in self::unsaved(cx)? {
         let names: Vec<_> = files.into_iter().map(|file| file.name).collect();
@@ -163,9 +164,11 @@ fn unsaved(cx: &TaskContext) -> Result<BTreeMap<&'static str, Vec<UnsavedFile>>>
 }
 
 /// In the project, where the user will look, or else (read-only, a full disk) in the program's own folder.
-fn make_folder(project: &Path, name: &str, fallback: &Path) -> io::Result<PathBuf> {
+fn make_folder(files: &ProjectFiles, name: &str, fallback: &Path) -> io::Result<PathBuf> {
     let time = Local::now().format("%Y-%m-%d_%H-%M-%S").to_string();
-    make_writable(&project.join(".recovery"), &time).or_else(|error| {
+    // Do not recreate a moved project or put its edits in another project that took its place.
+    let project = files.check_unlinked(&VfsPath::root()).map_err(|error| io::Error::other(error.to_string()));
+    project.and_then(|()| make_writable(&files.root().join(".recovery"), &time)).or_else(|error| {
         tracing::warn!("The recovered files can't go into the project: {error}");
         let safe = |c: char| if c.is_control() || r#"<>:"/\|?*"#.contains(c) { '_' } else { c };
         let name: String = name.chars().take(100).map(safe).collect();
@@ -175,6 +178,14 @@ fn make_folder(project: &Path, name: &str, fallback: &Path) -> io::Result<PathBu
 
 fn make_writable(parent: &Path, name: &str) -> io::Result<PathBuf> {
     fs::create_dir_all(parent)?;
+    let metadata = parent.symlink_metadata()?;
+    #[cfg(windows)]
+    let linked = std::os::windows::fs::MetadataExt::file_attributes(&metadata) & 0x400 != 0;
+    #[cfg(not(windows))]
+    let linked = metadata.is_symlink();
+    if linked || !metadata.is_dir() {
+        return Err(io::Error::other(format!("Invalid recovery directory: {}", parent.display())));
+    }
     let mut folder = parent.join(name);
     let mut number = 2;
     while let Err(error) = fs::create_dir(&folder) {
@@ -184,10 +195,12 @@ fn make_writable(parent: &Path, name: &str) -> io::Result<PathBuf> {
         folder = parent.join(format!("{name}_{number}"));
         number += 1;
     }
-    fs::write(
-        folder.join("About these files.txt"),
-        "Smithbox closed because of an error. These are the changes that weren't saved at that moment.\n\
-         The mod's own files weren't changed. Check these files, then copy them over the mod's files to restore them.\n",
+    use std::io::Write;
+    let mut about = fs::File::create_new(folder.join("About these files.txt"))?;
+    about.write_all(
+        b"Smithbox closed because of an error. This folder contains recovered edits.\n\
+          The mod's own files weren't changed. Back them up before restoring these files.\n\
+          Compare your current files with these copies, especially if another program edited them.\n",
     )?;
     Ok(folder)
 }

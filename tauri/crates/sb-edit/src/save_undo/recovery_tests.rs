@@ -28,6 +28,14 @@ impl Editor for TestEditor {
         save(cx, |project| {
             let files = project.documents().unsaved("test").map(|(doc, key)| match key.name() {
                 "bad" => PendingFile::failed("bad", vec![doc], AppError::invalid("half edited")),
+                "fresh" => {
+                    let path = VfsPath::new("fresh").unwrap();
+                    PendingFile::new("fresh", vec![doc], vec![path.clone()], move |out| {
+                        out.write_new(&path, b"first")?;
+                        assert!(out.write_new(&path, b"second").is_err());
+                        Ok(())
+                    })
+                }
                 name => PendingFile::bytes(name, vec![doc], VfsPath::new(name).unwrap(), b"new".to_vec()),
             });
             Ok(files.collect())
@@ -70,14 +78,18 @@ fn saves_beside_the_project() {
     assert_eq!(run(&host, id, second), Vec::<String>::new());
     assert!(!root.join("clean/.recovery").exists());
 
-    let (host, id) = open(&root.join("a"), &["good", "bad"]);
+    let (host, id) = open(&root.join("a"), &["good", "fresh", "bad"]);
+    fs::write(root.join("a/fresh"), "someone else's file").unwrap();
     let lines = run(&host, id, second);
     let recovered = folders(&root.join("a").join(".recovery"));
     assert_eq!(recovered.len(), 1);
     assert_eq!(lines.len(), 3, "{lines:?}");
     assert!(lines[0].contains("My: mod") && lines[0].contains(&recovered[0].display().to_string()));
+    assert!(lines[1].contains("Back up") && lines[1].contains("compare"));
     assert_eq!(lines[2], "Not recovered from test: bad");
     assert_eq!(fs::read(recovered[0].join("good")).unwrap(), b"new");
+    assert_eq!(fs::read(recovered[0].join("fresh")).unwrap(), b"first");
+    assert_eq!(fs::read(root.join("a/fresh")).unwrap(), b"someone else's file");
     assert!(recovered[0].join("About these files.txt").is_file());
     assert_eq!(fs::read(root.join("a/good")).unwrap(), b"old", "the project's own file");
     assert!(!is_recovering());
@@ -89,6 +101,35 @@ fn saves_beside_the_project() {
     let recovered = folders(&root.join("fallback"));
     assert!(recovered[0].display().to_string().ends_with(" My_ mod"));
     assert_eq!(fs::read(recovered[0].join("good")).unwrap(), b"new");
+
+    #[cfg(unix)]
+    {
+        let (host, id) = open(&root.join("linked"), &["good"]);
+        let other = root.join("elsewhere");
+        fs::create_dir_all(&other).unwrap();
+        std::os::unix::fs::symlink(&other, root.join("linked/.recovery")).unwrap();
+        assert_eq!(run(&host, id, second).len(), 2);
+        assert!(folders(&other).is_empty());
+        assert_eq!(folders(&root.join("fallback")).len(), 2);
+    }
+
+    for replace in [false, true] {
+        let project = root.join(format!("move-{replace}"));
+        let (host, id) = open(&project, &["good"]);
+        fs::rename(&project, root.join(format!("away-{replace}"))).unwrap();
+        if replace {
+            fs::create_dir(&project).unwrap();
+        }
+        let before = folders(&root.join("fallback"));
+        let lines = run(&host, id, second);
+        assert_eq!(lines.len(), 2, "{lines:?}");
+        let after = folders(&root.join("fallback"));
+        assert_eq!(after.len(), before.len() + 1);
+        let recovered = after.iter().find(|dir| !before.contains(dir)).unwrap();
+        assert_eq!(fs::read(recovered.join("good")).unwrap(), b"new");
+        assert_eq!(project.exists(), replace);
+        assert!(folders(&project).is_empty());
+    }
 
     // A save that hangs, with the file that is recovered
     let (host, id) = open(&root.join("c"), &["good"]);
