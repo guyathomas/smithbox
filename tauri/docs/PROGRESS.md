@@ -276,6 +276,12 @@ check the hidden count and narrow the selection with and without a separate pinn
 On a new setup, check Simplified Chinese and English locales. A language already chosen
 in preferences takes precedence over the system setting. See G192.
 
+## Saved compression settings across games
+
+An override chosen on a compatible game remains in preferences when switching to another game.
+Where unsupported, Smithbox uses the original file compression. Test G193 and G51 separately.
+The Game File Check fixture now starts with a deliberately incompatible file.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

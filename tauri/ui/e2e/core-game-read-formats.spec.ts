@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { startHeadless } from './headless'
 
 // A program of its own: the others have no project with files. The game's are made by the comparison with C# in ed-param
-const fixture = join(import.meta.dirname, '../../crates/ed-param/tests/fixtures/param_bank/ds3.json')
+const fixtures = join(import.meta.dirname, '../../crates/ed-param/tests/fixtures')
 let folder: string
 let server: ReturnType<typeof startHeadless> | undefined
 let url: string
@@ -13,10 +13,14 @@ let url: string
 test.beforeAll(async () => {
   test.setTimeout(600_000)
   folder = mkdtempSync(join(tmpdir(), 'core-game-read-formats-'))
-  const { Files: files } = JSON.parse(readFileSync(fixture, 'utf8')) as { Files: Record<string, string> }
+  const source = readFileSync(join(fixtures, 'param_bank/ds3.json'), 'utf8')
+  const { Files: files } = JSON.parse(source) as { Files: Record<string, string> }
   for (const [path, data] of Object.entries(files)) {
     mkdirSync(dirname(join(folder, path)), { recursive: true })
-    writeFileSync(join(folder, path), Buffer.from(data, 'base64'))
+    // A mod may already use ZSTD. Default preserves the source codec, so the real game reader must catch it.
+    const bytes =
+      path === 'game/Data0.bdt' ? readFileSync(join(fixtures, 'game_read/ds3-zstd.dcx')) : Buffer.from(data, 'base64')
+    writeFileSync(join(folder, path), bytes)
   }
   for (const path of ['project', 'data/Projects']) mkdirSync(join(folder, path), { recursive: true })
   const project = {
@@ -57,9 +61,6 @@ test('a file the game cannot load is held back until the user decides', async ({
   await page.locator('[data-rail=param]').click()
   const fields = page.locator('[data-panel="param/fields@0"]')
   await expect(fields.getByText('Select a row to see its properties.')).toBeVisible({ timeout: 30_000 })
-  // DCX_ZSTD, which only newer games can unpack
-  await call(page, 'settings/set', { values: { ParamEditor_CompressionOverride: 5 } })
-
   const { selected } = await call(page, 'project/list', null)
   const unsaved = async () => (await call(page, 'files/unsaved', null, selected)).files.length
   await call(page, 'project/navigate', 'param/select/0/GameProgressParam/200', selected)

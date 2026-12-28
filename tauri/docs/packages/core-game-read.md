@@ -97,5 +97,9 @@ with a harmless one. The window must stay closed, and the log must not say that 
 - Materials: `.matbin` in ER, NR and AC6, `.mtd` in the others.
 - Navigation: `.nva` in ER, NR, AC6, SDT and DS3, `.nvc` in ER, NR and AC6, `.nvva` in AC6, `.nvm`, `.mcg` and `.mcp` in DS1R, `.ngp` in DS2.
 
-To see the window at work, set "Param Save Compression" to "ZSTD [ER:SOTE]" (`DCX_ZSTD`), change a param in a Dark Souls III project and save. The
-window opens, and the file in the project stays as it was until Save Anyway. Set the compression back afterwards, as all projects share the setting.
+To exercise the window, run `pnpm e2e core-game-read-formats` in `tauri/ui`. This test gives a disposable Dark Souls III project
+the C# sample regulation repacked with ZSTD (`ed-param/tests/fixtures/game_read/ds3-zstd.dcx`). Default preserves the input codec,
+so the game file check holds the edited regulation until Save Anyway. Don't Save leaves the edit pending.
+
+Choosing ZSTD in another game and switching to Dark Souls III keeps the shared preference. Smithbox ignores that override
+for Dark Souls III and preserves the compression of each file.

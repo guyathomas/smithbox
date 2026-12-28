@@ -31,7 +31,7 @@ C# paths are relative to `src/Smithbox.Program/Editors/Param Editor/`.
 1. Nothing is written unless something is dirty, or `ParamEditor_Allow_Unmodified_Save` is on. A binder is written only when it holds a dirty param; with unmodified save, system, graphics and event binders are written only when they differ from vanilla (`ParamUtils.Is*ParamTouched`).
 2. The binder is re-read from the project (else the game), its entries' bytes replaced, all else kept.
 3. After an upgrade (ER, AC6, NR) the save starts from the game's vanilla regulation instead.
-4. Regulations are encrypted again with a zero IV (DS3, ER, NR, AC6), compressed as the source, or as `ParamEditor_CompressionOverride` says (`ParamSaveCompressionType`; KRAK_MAX is ignored for ER and SDT).
+4. Smithbox encrypts regulations again with a zero IV (DS3, ER, NR, AC6) and uses the source compression unless `ParamEditor_CompressionOverride` specifies a supported codec. Dark Souls projects ignore ZSTD, KRAK and KRAK_MAX overrides. ER and SDT ignore KRAK_MAX.
 5. Writes go through `ProjectUtils.WriteWithBackup`: write `<path>.temp`, copy the old file to `.prev` (or `.bak` when writing into the game folder), move the temp over. Full backups go to `P/.backup/yyyy-MM-dd_HH-mm-ss/`. A crash save redirects the same writes to a recovery folder.
 6. The save returns false when a required secondary binder is missing, even after the regulation was written: keep the params of the missing one dirty and say which.
 

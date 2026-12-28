@@ -18,6 +18,8 @@ export interface Choice {
   value: string
   /** The key of what it is called. */
   text: string
+  /** Shared preferences retain their original numeric codes in every project. */
+  unavailableIn?: string[]
   /** The key of an explanation. */
   tip?: string
 }

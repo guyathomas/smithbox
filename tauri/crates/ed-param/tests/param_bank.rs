@@ -1080,6 +1080,39 @@ fn names_of_rows_survive_a_deletion_that_is_not_saved() {
 }
 
 #[test]
+fn a_zstd_preference_from_another_game_keeps_the_ds3_regulation_codec() {
+    let world =
+        world_of("ds3", |settings| settings.ParamEditor_CompressionOverride = ParamSaveCompressionType::DCX_ZSTD);
+    world.load().unwrap();
+    let source = "game/Data0.bdt";
+    let (codec, encrypted, before) = content("DS3", source, &bytes_of(&world, source));
+    assert_eq!((codec, encrypted), (DcxType::DcxDflt10000_44_9, true));
+    world.change("GameProgressParam");
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let saved = "project/Data0.bdt";
+    let (written, encrypted, after) = content("DS3", saved, &bytes_of(&world, saved));
+    assert_eq!((written, encrypted), (codec, true));
+    assert_ne!(before, after);
+    assert!(world.unsaved().is_empty());
+    assert_eq!(
+        world.host.shared.get::<Settings>().param_editor.ParamEditor_CompressionOverride,
+        ParamSaveCompressionType::DCX_ZSTD
+    );
+}
+
+/// The Game File Check browser test needs a source file already using an incompatible codec.
+/// Its input is the C# case's unpacked BND4 written with `sb_containers::write_file(_, DcxType::DcxZstd)`.
+#[test]
+fn the_game_read_sample_is_the_ds3_regulation_repacked_with_zstd() {
+    let source = "game/Data0.bdt";
+    let original = from_base64(&fixture("ds3").files[source]);
+    let (plain, codec) = sb_containers::decompress(include_bytes!("fixtures/game_read/ds3-zstd.dcx")).unwrap();
+    assert_eq!(codec, DcxType::DcxZstd);
+    assert_eq!(plain, content("DS3", source, &original).2);
+}
+
+#[test]
 fn the_compression_of_a_regulation_can_be_chosen_again() {
     for name in ["er_project", "ds3", "ac6", "nr"] {
         let case = fixture(name);

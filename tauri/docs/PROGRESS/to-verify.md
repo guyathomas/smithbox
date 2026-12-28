@@ -123,7 +123,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G48 | Once an editor shows the tools, without EAC: Reload World, Quit Out and reloading characters in Elden Ring, Nightreign, Armored Core VI, Sekiro and Dark Souls III. The table is in `packages/core-game-link.md` | every tool that changes the running game |
 | G49 | Reload World at the title screen, close Smithbox at once, then load a save: the game neither quits nor loads by itself | the same |
 | G50 | One file of each kind in `packages/core-game-read.md`, saved without a change: the Game File Check window stays closed | every save of every editor: a wrong rule holds good files back |
-| G51 | A Dark Souls III project with "Param Save Compression" on "ZSTD [ER:SOTE]": saving a param opens the Game File Check window, and the file stays as it was until Save Anyway. With the setting "Check Saved Files for Game Problems" off it saves | the same |
+| G51 | In a disposable Dark Souls III project whose source Data0.bdt already uses ZSTD, save a param with Default compression. Game File Check holds the write until Save Anyway. With "Check Saved Files for Game Problems" off it saves. See the [test fixture](../packages/core-game-read.md). | the same |
 | G52 | The sides of a cube map of Bloodborne, Dark Souls III or Sekiro fit together, also in its smaller levels. Can be tried once textures can be seen | reflections in the 3D view |
 | G53 | GPARAM: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-gparam --test gparam_core -- --ignored --nocapture installed` | GPARAM Editor |
 | G54 | Talk scripts: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-esd --test esd_core_whole -- --ignored --nocapture installed` | ESD Editor, links to talk scripts |
