@@ -18,13 +18,13 @@ use crate::{
 };
 use ed_map::{
     entities::{Places, Role},
-    havok_banks::{HavokFiles, Layer},
+    havok_banks::{CollisionReview, HavokFiles, Layer},
     scene,
     session::{EntityKind, FileKind, MapSession, OpenMap},
 };
 use geometry::{CreationShape, Geometry};
 use models::{SourceMeshes, Sources};
-use sb_collision::naming::Naming;
+use sb_collision::{fall_shapes, naming::Naming, shapes};
 use sb_contract::{AppError, Bytes, DocId, Part, Project, ProjectType, Registry, Result, TaskContext};
 use sb_fields::Value;
 use sb_io::Matrix4x4;
@@ -317,6 +317,7 @@ struct Draft {
     target: CreateTarget,
     spec: Spec,
     mesh: Geometry,
+    originals: HashMap<String, CollisionReview>,
 }
 
 impl Draft {
@@ -336,6 +337,25 @@ fn preview(cx: TaskContext, input: PreviewRequest) -> Result<CreatePreview> {
     })?;
     let mesh =
         Geometry::new(&input.shape, input.material, input.up, spec.sources.as_deref(), spec.points.as_ref(), &world)?;
+    // Like BuildOverwritePlan, inspect the existing shapes before asking for
+    // confirmation. The draft refers to these members, not the whole binder.
+    let mut originals = HashMap::new();
+    for file in spec.files.iter().filter(|f| f.exists) {
+        cx.check()?;
+        let review = CollisionReview::read(&cx, spec.target.map, &file.name)?;
+        let doc = review.document();
+        let supported = if file.layer == Layer::FallProtection {
+            fall_shapes::system(doc)?
+                .and_then(|id| doc.objects.get(id))
+                .is_some_and(|s| s.list::<sb_havok::Record>("bodyCinfos").is_ok())
+        } else {
+            shapes::template_body(&doc.objects)?.is_some()
+        };
+        if !supported {
+            return Err(AppError::refused(format!("Cannot overwrite unsupported collision in {}", file.name)));
+        }
+        originals.insert(file.name.clone(), review);
+    }
     cx.check()?;
     cx.edit(|p| {
         spec.verify(p)?;
@@ -351,7 +371,7 @@ fn preview(cx: TaskContext, input: PreviewRequest) -> Result<CreatePreview> {
             triangles: mesh.triangles.len(),
         };
         let target = spec.target;
-        let plan = Draft { token, target, spec, mesh };
+        let plan = Draft { token, target, spec, mesh, originals };
         p.parts.get_or_default::<Drafts>().plans.insert(target.view, Arc::new(plan));
         Ok(summary)
     })
