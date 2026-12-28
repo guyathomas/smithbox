@@ -309,6 +309,11 @@ The renderer test checks that a change in scene brightness keeps requesting fram
 settles. It measures the change on each draw so slow software rendering can reach the target in fewer frames.
 Both the exposure test and the eight-sample temporal history test passed on lavapipe.
 
+## Category translations
+
+Editing a display name retains the other entries, including repeated languages and additional fields.
+All 26 list and category tests passed with the updated bindings.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

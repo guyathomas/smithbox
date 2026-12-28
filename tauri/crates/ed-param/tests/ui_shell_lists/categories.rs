@@ -153,7 +153,12 @@ fn category_deletion_masks_the_bundled_entry_and_restore_brings_it_back() {
 fn category_edits_reject_changed_files_races_and_disabled_additions() {
     let mut data = files();
     let path = format!("{FOLDER}/mine.json");
-    let original = br#"{"Key":"Mine","Params":["NpcParam"],"Extra":123}"#;
+    let original = r#"{"Key":"Mine","Params":["NpcParam"],"Extra":123,"DisplayNames":[
+        {"Language":"Japanese","Name":"武器","Note":{"keep":[1,null]}},
+        {"Language":"English","Name":"Weapons","Source":"project"},
+        {"Language":"Japanese","Name":"別名","Note":"duplicate"}
+    ]}"#
+    .as_bytes();
     data.insert(path.clone(), original.to_vec());
     let world = World::of(&data);
     let initial = world.categories();
@@ -177,6 +182,9 @@ fn category_edits_reject_changed_files_races_and_disabled_additions() {
     world.change_category(&initial, edit).unwrap();
     let current: Json = serde_json::from_slice(&fs::read(&live).unwrap()).unwrap();
     assert_eq!(current["Extra"], 123);
+    let mut expected: Json = serde_json::from_slice(original).unwrap();
+    expected["DisplayNames"][1]["Name"] = json!("Mine");
+    assert_eq!(current["DisplayNames"], expected["DisplayNames"]);
     world.settings(|settings| settings.Param_Editor_Enable_Param_Category_Addition = false);
     let disabled = world.categories();
     assert!(entry(&disabled, "Mine").is_none());

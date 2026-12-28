@@ -60,6 +60,9 @@ json! {
     LanguageName {
         language: String,
         name: String,
+        // Saving one label rewrites DisplayNames as a whole. Keep extensions on every translation.
+        #[serde(flatten)]
+        extra: IndexMap<String, Value>,
     }
 
     /// `Param Categories/*.json`: a heading in the list of params.

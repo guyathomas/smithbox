@@ -182,7 +182,11 @@ impl Catalog {
                 if let Some(label) = entry.display_names.iter_mut().find(|v| v.language == ctx.language) {
                     label.name = name.to_owned();
                 } else {
-                    entry.display_names.push(LanguageName { language: ctx.language.clone(), name: name.to_owned() });
+                    entry.display_names.push(LanguageName {
+                        language: ctx.language.clone(),
+                        name: name.to_owned(),
+                        ..Default::default()
+                    });
                 }
                 entry.force_top = position == Position::Top;
                 entry.force_bottom = position == Position::Bottom;
