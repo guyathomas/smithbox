@@ -312,6 +312,9 @@ bank tests and 15 collision tests passed, including a new preview after an exter
 First-person picking releases the mouse if the map stops loading collisions. Cancel stays
 available while a build runs. The six focused Rust tests and the browser control test passed.
 
+The Time Act command test now restores a closed tab. It checks the reused slot and the
+active animation. All 33 Time Act editing tests passed.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
