@@ -70,6 +70,9 @@ impl Save {
             true => "EDITOR_Data_Failed_Locate_Container",
             false => "EDITOR_Data_Failed_Locate_External_File",
         };
+        // A binder save reuses the other members read below. Do not replace
+        // a newer revision with those older members after rebuilding it.
+        let review = is_binder.then(|| files.files().review_write(std::slice::from_ref(path))).transpose()?;
         let fs = files.files().fs();
         // C# doesn't write one that was deleted in the meantime either
         let current = fs
@@ -78,9 +81,9 @@ impl Save {
         check_counts(&self.gparam, &self.words)?;
         let plain = self.gparam.to_bytes()?;
         let data = self.compress(plain, self.compression)?;
-        if !is_binder {
+        let Some(review) = review else {
             return files.write(path, &data);
-        }
+        };
 
         let (mut binder, compression) = self.reader.read_binder(&self.file, &current)?;
         let name = &self.file.name;
@@ -101,7 +104,8 @@ impl Save {
             copy.bytes.clone_from(&data);
         }
         binder.files[entry].bytes = data;
-        files.write(path, &self.compress(binder.to_bytes()?, compression)?)
+        let data = self.compress(binder.to_bytes()?, compression)?;
+        files.write_reviewed(review, &[(path, &data)])
     }
 
     fn compress(&self, plain: Vec<u8>, compression: DcxType) -> Result<Vec<u8>> {

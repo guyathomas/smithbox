@@ -1952,6 +1952,47 @@ fn binder_saves_require_the_member_that_was_loaded_and_allow_legacy_names() {
 }
 
 #[test]
+fn a_binder_changed_during_save_keeps_the_competing_write_and_the_pending_edit() {
+    let path = "param/drawparam/m21_00_0000.gparambnd.dcx";
+    let entry = BinderFile {
+        id: 0,
+        name: Some("m21_00_0000.gparam".into()),
+        bytes: sample(GparamVersion::V3).to_bytes().unwrap(),
+        ..BinderFile::default()
+    };
+    let mut binder = Bnd4 { files: vec![entry], ..Bnd4::default() };
+    let world = World::new(ProjectType::BB, &[(&format!("project/{path}"), &binder.to_bytes().unwrap())]);
+    let doc = world.open(path);
+    let group = ids(&world, doc, 0).0;
+    world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[group])).unwrap();
+    binder.files.push(BinderFile {
+        id: 1,
+        name: Some("external.txt".into()),
+        bytes: b"external edit".to_vec(),
+        ..BinderFile::default()
+    });
+    let competing = binder.to_bytes().unwrap();
+    let target = world.folder.join("project").join(path);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let (other, saved) = (competing.clone(), target.clone());
+    files.before_write(move |_| {
+        fs::write(&saved, &other).unwrap();
+        Ok(())
+    });
+    let failed = world.save();
+    assert_eq!(failed.failed[0].error.code, ErrorCode::Conflict);
+    assert!(failed.saved.is_empty());
+    assert_eq!(world.unsaved().len(), 1);
+    assert_eq!(fs::read(&target).unwrap(), competing);
+
+    files.before_write(|_| Ok(()));
+    assert_eq!(world.save().saved.len(), 1);
+    let current = Bnd4::from_bytes(&fs::read(&target).unwrap()).unwrap();
+    assert_eq!(current.files[0].bytes, world.gparam(doc).to_bytes().unwrap());
+    assert_eq!(current.files[1].bytes, b"external edit");
+}
+
+#[test]
 fn a_binder_without_the_file() {
     let path = "param/drawparam/m21_00_0000.gparambnd.dcx";
     let entry = |id, name: &str, bytes: &[u8]| BinderFile {

@@ -370,6 +370,12 @@ ESD checks the complete set of scripts from the last successful load or save.
 A new non-script member is kept. External script changes leave the file untouched
 and the edit available to retry. All 16 merge tests passed in isolation. See W49.
 
+## Changes during GPARAM encoding
+
+The editor reviews the destination before reading the latest binder and checks
+it again before publication. A conflicting write leaves the lighting edit pending
+and a retry includes the latest unrelated members. See W46.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
