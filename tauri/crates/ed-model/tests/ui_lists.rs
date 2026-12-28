@@ -4,6 +4,7 @@ mod world;
 
 use std::fs;
 use std::path::Path;
+use std::time::{Duration, Instant};
 
 use ed_model::model_core::*;
 use sb_contract::*;
@@ -67,6 +68,10 @@ fn choose(world: &World, file: &str, load: &Json) -> Result<Option<DocId>> {
 
 fn viewed(world: &World) -> Json {
     world.call("model/view/file", json!({ "view": 0 })).unwrap()
+}
+
+fn request(asked: &Json) -> u64 {
+    asked["request"].as_u64().expect("the UI echoes the request number when starting the task")
 }
 
 /// Two models in one file, and one in the other.
@@ -174,7 +179,7 @@ fn clicks_ask_for_a_file_and_a_model() {
     };
     world.set(|settings| settings.ModelEditor_ModelSourceList_RequireDoubleClick = true);
     click_file();
-    assert_eq!(asked(), json!({ "view": 0, "file": file, "load": { "kind": "none" } }));
+    assert_eq!(asked(), json!({ "view": 0, "file": file, "load": { "kind": "none" }, "request": request(&asked()) }));
     world.task::<Json>("model/view/choose", asked()).unwrap();
     click_model(1);
     assert_eq!(asked(), Json::Null);
@@ -222,7 +227,7 @@ fn links_name_a_file_and_a_model() {
     let asked = || viewed(&world)["asked"].clone();
     let ask = |file: &str, name: &str, or_first: bool| {
         let load = json!({ "kind": "named", "name": name, "orFirst": or_first });
-        json!({ "view": 0, "file": world.file(file), "load": load })
+        json!({ "view": 0, "file": world.file(file), "load": load, "request": request(&asked()) })
     };
     follow(&["load", "C1000"]).unwrap();
     assert_eq!(asked(), ask("c1000", "C1000", true));
@@ -255,6 +260,107 @@ fn links_name_a_file_and_a_model() {
     assert_eq!(message(&["select", "mesh", "x"]), world.text("MODEL_Command_Invalid_Select_Index", &[&"x"]));
     assert_eq!(message(&["load", "c1010", "Part"]), world.text("MODEL_Link_No_File", &[&"c1010"]));
     assert!(follow(&["open"]).is_err());
+}
+
+/// The caller holds c1000's binder. Its names are still being read, before the FLVER load even starts.
+fn wait_for_binder(world: &World) -> TaskId {
+    world.edit(|project| ModelEditor.navigate(project, &["load", "c1000"]));
+    let task = world.call("model/view/choose", viewed(world)["asked"].clone()).unwrap();
+    let start = Instant::now();
+    while !viewed(world)["asked"].is_null() {
+        assert!(start.elapsed() < Duration::from_secs(60), "The choice wasn't taken");
+        std::thread::sleep(Duration::from_millis(1));
+    }
+    assert!(world.view(0, |view| view.loading().is_none()));
+    task
+}
+
+#[test]
+fn a_select_during_the_binder_read_waits_for_its_model() {
+    let world = two_files();
+    let old = world.show(0, "c1010").unwrap().unwrap();
+    let held = world.hold("/chr/c1000.chrbnd.dcx");
+    let task = wait_for_binder(&world);
+    world.edit(|project| ModelEditor.navigate(project, &["select", "node", "3"]));
+    assert_eq!(world.view(0, ModelView::model), Some(old));
+    assert!(world.view(0, |view| view.selection().is_empty()));
+    drop(held);
+    world.host.shared.tasks().wait(task).unwrap();
+    let new = world.view(0, ModelView::model).unwrap();
+    assert_ne!(new, old);
+    assert_eq!(world.view(0, |view| view.selection().to_vec()), [world.objects(new, ObjectKind::Node)[3]]);
+}
+
+#[test]
+fn a_later_manual_selection_cancels_a_waiting_object_jump() {
+    let world = two_files();
+    let old = world.show(0, "c1010").unwrap().unwrap();
+    let held = world.hold("/chr/c1000.chrbnd.dcx");
+    let task = wait_for_binder(&world);
+    world.edit(|project| ModelEditor.navigate(project, &["select", "node", "3"]));
+    let selected = world.objects(old, ObjectKind::Mesh)[0];
+    let click = json!({ "view": 0, "objects": [selected], "mode": "Replace" });
+    world.call::<()>("model/view/select", click).unwrap();
+    assert_eq!(world.view(0, |view| view.selection().to_vec()), [selected]);
+    drop(held);
+    world.host.shared.tasks().wait(task).unwrap();
+    assert_ne!(world.view(0, ModelView::model).unwrap(), old);
+    assert!(world.view(0, |view| view.selection().is_empty()));
+    assert!(world.call::<Json>("model/contents/info", json!({ "view": 0 })).unwrap()["jump"].is_null());
+}
+
+#[test]
+fn late_tasks_for_the_same_file_never_take_a_newer_link() {
+    let world = two_files();
+    let follow = |link: &[&str]| world.edit(|project| ModelEditor.navigate(project, link));
+    let ask = || {
+        follow(&["load", "c1000"]);
+        viewed(&world)["asked"].clone()
+    };
+    let late = ask();
+    let held = world.hold("/chr/c1000.chrbnd.dcx");
+    let reading = wait_for_binder(&world);
+    let newest = ask();
+    assert_ne!(request(&late), request(&newest));
+    follow(&["select", "mesh", "1"]);
+    drop(held);
+    world.host.shared.tasks().wait(reading).unwrap();
+    let choose = |args| world.task::<Option<DocId>>("model/view/choose", args).unwrap();
+    assert_eq!(choose(late), None);
+    assert_eq!(viewed(&world)["asked"], newest);
+    assert_eq!(world.view(0, ModelView::model), None);
+    let model = choose(newest.clone()).unwrap();
+    assert_eq!(choose(newest), None, "a duplicated callback must not reload the model");
+    assert_eq!(world.view(0, |view| view.selection().to_vec()), [world.objects(model, ObjectKind::Mesh)[1]]);
+}
+
+#[test]
+fn cancelled_and_failed_binder_reads_release_their_selection() {
+    let world = World::new(&[
+        ("chr/c1000.chrbnd.dcx", binder(&[("c1000", model())])),
+        ("chr/c1010.chrbnd.dcx", binder(&[("c1010", model())])),
+        ("chr/c1020.chrbnd.dcx", b"BND4 and no more".to_vec()),
+    ]);
+    let old = world.show(0, "c1010").unwrap().unwrap();
+    let nodes = world.objects(old, ObjectKind::Node);
+    let follow = |link: &[&str]| world.edit(|project| ModelEditor.navigate(project, link));
+    let held = world.hold("/chr/c1000.chrbnd.dcx");
+    let task = wait_for_binder(&world);
+    follow(&["select", "mesh", "1"]);
+    world.host.shared.tasks().cancel(task).unwrap();
+    drop(held);
+    assert_eq!(world.host.shared.tasks().wait(task).unwrap_err().code, ErrorCode::Cancelled);
+    follow(&["select", "node", "3"]);
+    assert_eq!(world.view(0, |view| view.selection().to_vec()), [nodes[3]]);
+    follow(&["load", "c1020"]);
+    follow(&["select", "mesh", "0"]);
+    let choose = || world.task::<Option<DocId>>("model/view/choose", viewed(&world)["asked"].clone());
+    assert!(choose().is_err());
+    follow(&["select", "node", "2"]);
+    assert_eq!(world.view(0, |view| view.selection().to_vec()), [nodes[2]]);
+    follow(&["load", "c1000"]);
+    assert_ne!(choose().unwrap().unwrap(), old);
+    assert!(world.view(0, |view| view.selection().is_empty()));
 }
 
 #[test]

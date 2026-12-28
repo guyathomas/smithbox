@@ -329,6 +329,12 @@ counts and examples. The log preference hides dictionary warnings in the status
 line and Error Log. Turning it off restores the messages. Archive errors stay
 visible. The focused Rust test and 38 browser tests passed. See G176.
 
+## Model selections during binder loading
+
+A model request stays active while the file list is being read. A stale callback
+cannot consume a later choice or select a node on the previous model. A cancelled
+or failed request can be retried. See G177.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

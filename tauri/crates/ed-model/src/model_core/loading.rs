@@ -207,7 +207,7 @@ pub fn show_model_while(
     show_checked(cx, view, container, name, true, check)
 }
 
-fn show_checked(
+pub(crate) fn show_checked(
     cx: &TaskContext,
     view: u32,
     container: u32,

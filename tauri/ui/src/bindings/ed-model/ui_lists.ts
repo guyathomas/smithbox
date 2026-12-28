@@ -5,7 +5,7 @@ import type { AppError, DocId, ErrorCode, FailedFile, SaveReport } from '../cont
 /**
  * Lists the models of a file in a view, and loads one of them. The answer is null when it loads none.
  */
-export type ChooseModel = { view: number, file: number, load: WantedModel, };
+export type ChooseModel = { view: number, file: number, load: WantedModel, request?: number, };
 
 /**
  * The model of a view, for its menu.

@@ -29,9 +29,18 @@
 
   const choosing = $derived(shared.choosing(view.view))
   const asked = $derived(file.value?.asked)
+  let starting: number | undefined
   $effect(() => {
-    // The task takes it away
-    if (asked) void choosing.run((options) => api.startTask('model/view/choose', asked, options)).then(failed)
+    const choice = asked
+    // A second panel refresh can still see the same request before its task takes it away.
+    if (!choice || (choice.request !== undefined && starting === choice.request)) return
+    starting = choice.request
+    void choosing
+      .run((options) => api.startTask('model/view/choose', choice, options))
+      .then((error) => {
+        if (starting === choice.request) starting = undefined
+        failed(error)
+      })
   })
   /** Why a file can't be read is in the list of its models. */
   function failed(error: ApiError | undefined) {
