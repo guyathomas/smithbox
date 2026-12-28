@@ -486,6 +486,93 @@ fn an_edit_that_no_file_needs() {
 }
 
 #[test]
+fn recovery_keeps_a_replacement_with_no_bank_or_stream_pending() {
+    for indexed in [false, true] {
+        let (world, _) = elden_ring_world();
+        world.revert(BOSS, 888);
+        let pending = world.unsaved();
+        assert_eq!(pending.len(), 1);
+        if indexed {
+            world.task("sound/find-edited-banks", Value::Null);
+            assert_eq!(world.unsaved(), [BOSS]);
+        }
+        // Either the list is already stale, or the scan finds no bank at all.
+        let path = world.folder.join("project/sd/cs_c3250.bnk");
+        let original = fs::read(&path).unwrap();
+        fs::copy(world.folder.join("game/cs_smain.bnk"), &path).unwrap();
+        if !indexed {
+            world.task("sound/find-edited-banks", Value::Null);
+            assert_eq!(world.unsaved(), pending);
+        }
+        let before = world.files();
+        let folder = world.folder.join("recovered");
+        let files = world.read(|_, sounds| sounds.files().files.clone());
+        files.redirect_writes(&folder).unwrap();
+        assert_eq!(world.save().failed.len(), 1);
+        assert!(!world.unsaved().is_empty());
+        assert!(world.read(|project, sounds| project.documents().is_unsaved(sounds.edits_doc())));
+        assert_eq!(world.read(|_, sounds| sounds.edit_count()), 1);
+        assert_eq!(world.files(), before);
+        assert!(!folder.join("sd/cs_c3250.bnk").exists());
+
+        if indexed {
+            // A retry can use the same replacement once the bank is back.
+            fs::write(&path, original).unwrap();
+            assert!(world.save().failed.is_empty());
+            assert!(world.unsaved().is_empty());
+            assert!(folder.join("sd/cs_c3250.bnk").is_file());
+        }
+    }
+}
+
+#[test]
+fn recovery_checks_each_replacement_even_when_the_same_bank_was_written() {
+    let (world, _) = elden_ring_world();
+    world.revert(BOSS, 888);
+    world.revert(MAIN, 15243803);
+    world.task("sound/find-edited-banks", Value::Null);
+    // Take only 888 out of the media table. References to it may still be patched.
+    let path = world.folder.join("project/sd/cs_c3250.bnk");
+    let mut bank = fs::read(&path).unwrap();
+    let at = bank.windows(4).position(|id| id == b"DIDX").unwrap() + 4;
+    let size = u32::from_le_bytes(bank[at..at + 4].try_into().unwrap()) as usize;
+    let (entries, _) = bank[at + 4..at + 4 + size].as_chunks_mut::<12>();
+    let entry = entries.iter_mut().find(|entry| entry[..4] == 888_u32.to_le_bytes()).unwrap();
+    entry[..4].copy_from_slice(&889_u32.to_le_bytes());
+    fs::write(path, &bank).unwrap();
+    let before = world.files();
+    let folder = world.folder.join("recovered");
+    let files = world.read(|_, sounds| sounds.files().files.clone());
+    files.redirect_writes(&folder).unwrap();
+    assert_eq!(world.save().failed.len(), 1);
+    assert!(folder.join("sd/cs_c3250.bnk").is_file());
+    assert!(!world.unsaved().is_empty());
+    assert_eq!(world.read(|_, sounds| sounds.edit_count()), 2);
+    assert_eq!(world.files(), before);
+}
+
+#[test]
+fn recovery_writes_complete_replacements_across_banks_and_streams() {
+    let (world, case) = elden_ring_world();
+    let edits = case.edits.unwrap();
+    for sound in &edits.reverted {
+        let (path, media) = sound.split_once('|').unwrap();
+        world.revert(path, media.parse().unwrap());
+    }
+    let before = world.files();
+    let folder = world.folder.join("recovered");
+    let files = world.read(|_, sounds| sounds.files().files.clone());
+    files.redirect_writes(&folder).unwrap();
+    assert!(world.save().failed.is_empty());
+    assert!(world.unsaved().is_empty());
+    assert_eq!(world.files(), before);
+    for (path, data) in edits.saved {
+        let copy = folder.join(path.strip_prefix("project/").unwrap());
+        assert_eq!(fs::read(copy).unwrap(), from_base64(&data));
+    }
+}
+
+#[test]
 fn an_edit_during_a_save_stays() {
     for _ in 0..5 {
         let (world, _) = elden_ring_world();

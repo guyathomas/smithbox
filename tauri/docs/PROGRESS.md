@@ -234,6 +234,11 @@ bank cases passed, including the byte comparisons for all eleven game fixture se
 Try restoring a set of files after one changes or disappears. All 55 file system checks passed,
 including backups of the originals and refusal during redirected recovery.
 
+## Sound recovery and incomplete banks
+
+Check recovery of a modified bank and an external stream. If an edited WEM has no matching file,
+its unsaved marker should remain. Five focused cases passed.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

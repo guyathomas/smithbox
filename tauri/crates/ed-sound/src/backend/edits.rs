@@ -5,7 +5,7 @@
 //! sound of the game.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed};
 use std::sync::{Arc, OnceLock};
 
 use indexmap::IndexMap;
@@ -193,11 +193,14 @@ pub(super) fn unsaved_files(sounds: &Sounds, localization: &Localization) -> Vec
         }
     };
     for (key, edit) in sounds.edits.iter() {
-        let Some(map) = sounds.files.media_map.get() else {
+        let banks = sounds.files.media_map.get().map(|map| map.banks(key));
+        // Recovery asks what is unsaved before redirecting writes. A scan that
+        // found no destination must not hide the only copy of a replacement.
+        let Some(banks) = banks.filter(|banks| !banks.is_empty() || edit.stream_path.is_some()) else {
             add(localization.format("SOUND_Edits_Pending_Sound", &[&key.to_string(), &edit.label]));
             continue;
         };
-        map.banks(key).iter().for_each(|bank| add(sounds.files.banks[*bank].path.as_str().to_owned()));
+        banks.iter().for_each(|bank| add(sounds.files.banks[*bank].path.as_str().to_owned()));
         if let Some(path) = &edit.stream_path {
             add(path.as_str().to_owned());
         }
@@ -244,6 +247,8 @@ type WriteFile = Box<dyn FnOnce(&Saving, &sb_edit::SaveFiles) -> Result<()> + Se
 struct Saving {
     files: Arc<SoundFiles>,
     edits: Vec<(MediaKey, Arc<MediaEdit>)>,
+    /// Only for recovery. Each replacement without its own stream needs a whole WEM in at least one written bank.
+    needs_bank: Vec<AtomicBool>,
     left: AtomicUsize,
 }
 
@@ -269,10 +274,16 @@ fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
     });
 
     let doc = sounds.edits_doc;
-    // Without any file, such as after another program took the sound out of the bank, the edits are dropped as well
-    let has_more = warning.is_some() || by_bank.is_empty() && streamed.is_empty();
+    // A normal save drops edits no file needs, as in C#. A recovery save must account
+    // for every replacement, even when some other sound in the same bank was written.
+    let needs_bank = if files.files.writes_redirected() && streamed.len() < edits.len() {
+        edits.iter().map(|(_, edit)| AtomicBool::new(edit.stream_path.is_none())).collect()
+    } else {
+        Vec::new()
+    };
+    let has_more = warning.is_some() || by_bank.is_empty() && streamed.is_empty() || !needs_bank.is_empty();
     let left = AtomicUsize::new(by_bank.len() + streamed.len() + usize::from(has_more));
-    let saving = Arc::new(Saving { files: files.clone(), edits, left });
+    let saving = Arc::new(Saving { files: files.clone(), edits, needs_bank, left });
     let mut jobs = Vec::new();
     let mut add = |name: &str, paths, write: WriteFile| {
         let (writing, saved) = (saving.clone(), saving.clone());
@@ -300,11 +311,15 @@ fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
         }
     }
     if has_more {
-        let warn = move |_: &Saving, to: &sb_edit::SaveFiles| {
+        let check = move |saving: &Saving, to: &sb_edit::SaveFiles| {
             warning.into_iter().for_each(|warning| to.warn(warning));
+            if let Some(index) = saving.needs_bank.iter().position(|needed| needed.load(Relaxed)) {
+                let key = &saving.edits[index].0;
+                return Err(AppError::not_found(format!("No bank could recover sound {key}")));
+            }
             Ok(())
         };
-        add("", Vec::new(), Box::new(warn));
+        add("", Vec::new(), Box::new(check));
     }
     Ok(jobs)
 }
@@ -324,10 +339,25 @@ impl Saving {
         let data = self.files.read_from(to.files(), path)?;
         let data = data.ok_or_else(|| AppError::new(ErrorCode::NotFound, format!("{} is gone", path.as_str())))?;
         let written = write_bank(&data, &new)?;
-        match written.changed() {
-            true => to.write(&self.files.project_path(path), &written.bytes),
-            false => Ok(()),
+        if !written.changed() {
+            return Ok(());
         }
+        to.write(&self.files.project_path(path), &written.bytes)?;
+        // The index may be stale. A bank can have only a reference to a sound,
+        // or just its prefix, even when the writer patched that sound's metadata.
+        if !self.needs_bank.is_empty() && edits.iter().any(|&index| self.needs_bank[index].load(Relaxed)) {
+            let bank = WwiseBank::read(&written.bytes)?;
+            for &index in edits {
+                let (key, edit) = &self.edits[index];
+                for media in bank.in_bank_media.iter().filter(|media| media.id == key.media) {
+                    if media.data(&written.bytes)? == edit.wem.as_ref() {
+                        self.needs_bank[index].store(false, Relaxed);
+                        break;
+                    }
+                }
+            }
+        }
+        Ok(())
     }
 
     /// Every file is written: what was saved isn't an edit any more, and the banks are read again when they are needed. An
