@@ -85,27 +85,12 @@ Shared by several areas:
 
 ## Local integration
 
-These checks include runs before #140 through #145 merged.
+[Earlier integration runs](PROGRESS/integration-checks.md#earlier-integration-runs) cover changes to
+lighting, camera framing, file ownership and merge tools. All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples)
+passed with both glibc 2.36 and 2.41.
 
-At `5285a76cf`, 119 navigation and geometry tests, 46 Model browser tests and eight Mesa scene tests passed. The [animation tests](packages/renderer-animation.md#linux-animation-samples) match one complete C# recording on Linux.
-All 44 pose and playback checks passed with both glibc 2.36 and 2.41. File lists and the world map now use one document owner each. Their component and browser workflows passed with synthetic projects.
-
-The nine merge tools passed 89 focused Rust integration tests before #146.
-The browser checks wait for panels and count the frames delivered in the measured interval.
-The 13 event logic tests passed their original time limits with batched duplication and reused
-input sizes. On the merge tools branch at `6d8458a51`, all 1,797 Chromium tests passed in 129
-files. Linux lint and the Windows and macOS cross-checks also passed.
-The Rust run there had 4,200 passes, six failures and 23 ignored tests. Two Dark Souls II slope
-comparisons and two animation samples passed on Debian 12. The slope checks now allow two units
-in the last place. Height and mesh checks are unchanged. Fog checks distinguish Mesa versions.
-Exposure settled within 0.00022 EV of the target with 510 ms between frames and redraws stopped.
-
-Of 93 browser workflows, 91 passed on that branch. Focused reruns passed after fixing centering
-on a Model bone and opening Material Search explicitly. Material, Cutscene and FX checks cover
-approving a held write and repeating the save in the editor.
-
-Browser tests cover scrolling on a timeline drag, reloading Game File Check, and using shortcuts
-and nested folds without modifying the document.
+At `c7dc0ff15`, Linux lint and the Windows and macOS cross-checks passed. Chromium passed
+2,121 component tests in 174 files. The platform cross-checks exclude the desktop app.
 
 A map port switches between a source and a destination. Smithbox keeps their two most recent game dictionaries
 and the last two bundled versions of each alias list. Reuse requires identical contents. The file dictionary must
@@ -315,7 +300,8 @@ keeps unrelated table rows. FX shows separate tools for effect resources and vie
 The 19 FX merge tests and the three focused Chromium workflows passed.
 
 AC Assembly, Model and Animation also repeat the original save or export after
-approval. Tests check design undo, grass and collision edits, and the animation work folder.
+approval. The AC Assembly workflow passed with eight captures. Collision tests wait for the
+four remapped faces. Grass, collision and animation work folder checks passed in Chromium.
 
 The file checker rechecks the destination before repeating an independent save.
 

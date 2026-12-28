@@ -46,7 +46,9 @@ test('build both asset collision layers and remap their material together', asyn
   const material = button(/2 high, 2 low/)
   await material.click()
   await button('Replace (4 faces)').click()
-  await expect(tools.getByRole('status')).toContainText('4', { timeout: 45_000 })
+  await expect(tools.getByRole('status').filter({ hasText: /^Replaced .+ on 4 faces\./ })).toBeVisible({
+    timeout: 45_000,
+  })
   await project.picture(page, '3-remapped')
   await page.keyboard.press('Control+z')
   await expect(button(/2 high, 2 low/)).toBeVisible()

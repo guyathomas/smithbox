@@ -47,6 +47,9 @@ async function picture(page: Page, name: string) {
 }
 
 test('the design of an AC', async ({ page }) => {
+  // This workflow edits parts and colours, saves twice and can capture eight screenshots.
+  // Keep the timeouts for individual actions and assertions unchanged.
+  test.setTimeout(120_000)
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
   await page.setViewportSize({ width: 1500, height: 1000 })
