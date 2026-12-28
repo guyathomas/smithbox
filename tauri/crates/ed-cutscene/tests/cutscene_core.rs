@@ -741,6 +741,39 @@ fn deleted_files_go_to_the_backup() {
 }
 
 #[test]
+fn recovery_reports_deletion_and_revert_but_saves_other_cutscenes() {
+    let case = &fixture("files.json")[0];
+    let (world, doc) = world_of(case);
+    let cx = world.cx();
+    lengthen(&world, doc);
+    let copy = bank::paste(&cx, VIEW, doc, "s10_00_8001").unwrap();
+    assert!(world.save().failed.is_empty());
+    let original = text(&case["Path"]);
+    let copied = "cutscene/s10_00_8001.cutscenebnd.dcx";
+    let before = [original, copied].map(|path| world.saved(path).unwrap());
+
+    bank::paste(&cx, VIEW, doc, "s10_00_8002").unwrap();
+    bank::delete(&cx, VIEW, doc).unwrap(); // Revert the game's cutscene.
+    bank::delete(&cx, VIEW, copy).unwrap(); // Remove a project-only cutscene.
+    let folder = world.folder.join("recovered");
+    world.read(|project, _| {
+        project.parts.get::<sb_project::vfs::ProjectFiles>().unwrap().redirect_writes(&folder).unwrap()
+    });
+    let report = world.save();
+    assert_eq!(report.failed.len(), 2, "{report:?}");
+    assert!(report.failed.iter().all(|file| file.error.code == ErrorCode::Refused));
+    assert_eq!(world.unsaved(), [format!("/{original}"), format!("/{copied}")]);
+    assert!(world.read(|_, bank| bank.cutscene(doc).unwrap().is_reverting));
+    for (path, bytes) in [original, copied].into_iter().zip(before) {
+        assert_eq!(world.saved(path).unwrap(), bytes);
+        assert!(!folder.join(path).exists());
+    }
+    let new = "cutscene/s10_00_8002.cutscenebnd.dcx";
+    assert!(folder.join(new).is_file());
+    assert!(world.saved(new).is_none());
+}
+
+#[test]
 fn two_views_edit_one_cutscene() {
     let case = &fixture("files.json")[0];
     let (world, doc) = world_of(case);

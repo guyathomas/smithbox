@@ -67,7 +67,10 @@ fn remove_job(save: &Arc<Save>, cutscene: &Cutscene) -> Result<PendingFile> {
     Ok(PendingFile::new(cutscene.path.to_string(), vec![cutscene.doc], paths, move |out| {
         for path in &moved {
             let failed = |error| explained(text("CUTSCENE_File_Move_To_Backup_Failed", &[path.as_str()]), error);
-            if let Some(backup) = out.files().remove(path).map_err(failed)? {
+            // A recovery copy cannot express a deletion. Keep the job pending
+            // so the crash report names this cutscene instead of dropping it.
+            let review = out.files().review_write(std::slice::from_ref(path)).map_err(failed)?;
+            if let Some(backup) = out.remove_reviewed(review, path).map_err(failed)? {
                 let backup = backup.display().to_string();
                 tracing::info!("{}", text("CUTSCENE_File_Moved_To_Backup", &[path.as_str(), &backup]));
             }

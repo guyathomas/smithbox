@@ -219,6 +219,11 @@ The recovery fixture checks both a new external script and an updated sibling.
 For W50, change the target slot after importing an animation, then try a duplicate and a bake.
 Check that each operation stops on conflict and keeps the unsaved edit.
 
+## Cutscene removal during recovery
+
+Try deleting one cutscene and editing a second. Recovery should keep the edit and report the
+pending removal. Four focused cases passed, including a comparison with C#.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
