@@ -68,6 +68,9 @@ test('renumber an incoming event and change the line policy for a later review',
   await expect.poll(() => sent('emevd/merge/new-id')).toEqual([{ view: 1, run: 4, item: 12, value: '142' }])
   await button('TEXT_TextMerge_Action_Apply').click()
   await expect.element(page.getByText('Added an event')).toBeVisible()
+  review.groups = []
+  await button('TEXT_TextMerge_Action_Analyse').click()
+  await expect.element(page.getByText('MERGE_Plan_Empty', { exact: true })).toBeVisible()
   await page.getByRole('checkbox', { name: 'EMEVD_Merge_Lines' }).click()
   await expect.poll(() => settings.EmevdEditor_Merge_Lines).toBe(false)
 })

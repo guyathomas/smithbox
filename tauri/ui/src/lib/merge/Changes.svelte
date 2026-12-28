@@ -18,6 +18,7 @@
   }
 
   let { editor, form, plan, act }: Props = $props()
+  const prefix = $derived(editor === 'text' ? 'TEXT_TextMerge' : 'MERGE')
 
   const api = useProject()
   const view = useView()
@@ -68,7 +69,7 @@
     (['Mine', 'Theirs'] as const).map((value) => ({
       value,
       label: t(`TEXT_TextMerge_Choice_${value}`),
-      tip: t(`TEXT_TextMerge_Choice_${value}_TT`),
+      tip: t(`${prefix}_Choice_${value}_TT`),
     })),
   )
 </script>
@@ -114,7 +115,7 @@
   <span class="text kit-cut" dir="auto" {@attach tooltip({ text: versions(row), wide: true })}>{row.cells[3]}</span>
 {/snippet}
 
-<Section title={t('TEXT_TextMerge_Header_Plan')} tip={t('TEXT_TextMerge_Header_Plan_TT')} fill={plan.groups.length > 0}>
+<Section title={t('TEXT_TextMerge_Header_Plan')} tip={t(`${prefix}_Header_Plan_TT`)} fill={plan.groups.length > 0}>
   <p role="status">{plan.summary}</p>
   {#each plan.notices as { text, details }, i (i)}
     <p class="notice"><span {@attach tooltip(details ? { text: details, wide: true } : undefined)}>{text}</span></p>
@@ -122,10 +123,10 @@
   {#if plan.groups.length}
     <div class="bar">
       {#if conflicts}
-        <Button tip={t('TEXT_TextMerge_Action_Keep_All_Mine_TT')} onclick={() => choose(null, 'Mine')}>
+        <Button tip={t(`${prefix}_Action_Keep_All_Mine_TT`)} onclick={() => choose(null, 'Mine')}>
           {t('TEXT_TextMerge_Action_Keep_All_Mine')}
         </Button>
-        <Button tip={t('TEXT_TextMerge_Action_Take_All_Theirs_TT')} onclick={() => choose(null, 'Theirs')}>
+        <Button tip={t(`${prefix}_Action_Take_All_Theirs_TT`)} onclick={() => choose(null, 'Theirs')}>
           {t('TEXT_TextMerge_Action_Take_All_Theirs')}
         </Button>
       {/if}
@@ -156,7 +157,7 @@
               target={id}
               onchange={(on, group) => include(group, on)}
               {label}
-              tip={t('TEXT_TextMerge_Group_Include_TT')}
+              tip={t(`${prefix}_Group_Include_TT`)}
             />
             <button type="button" aria-pressed={id === shown?.id} onclick={() => void (form.group = id)}>
               {label}
@@ -202,7 +203,7 @@
       </div>
     {/if}
   {:else}
-    <p>{t('TEXT_TextMerge_Plan_Empty')}</p>
+    <p>{t(`${prefix}_Plan_Empty`)}</p>
   {/if}
 </Section>
 

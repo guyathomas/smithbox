@@ -485,6 +485,12 @@ A delayed copy completes without redirecting a different selection. A new link
 can retry a read while the displayed source stays the same. Seven edit tests,
 three command tests and 21 Chromium tests passed. See G181 and G182.
 
+## Merge panel guidance
+
+The file merge tools describe conflicts, choices and empty reviews in terms
+of the items being edited. Text Merge keeps its instructions for FMG files.
+Thirteen tests across seven browser suites passed.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

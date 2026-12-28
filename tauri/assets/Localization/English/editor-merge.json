@@ -1,5 +1,16 @@
 {
   "Entries": [
+    { "Key": "MERGE_Header_Target_Project_TT", "Text": "Choose where to read the changes you want to merge." },
+    { "Key": "MERGE_Header_Plan_TT", "Text": "Select the files and changes to apply. Choose a version for each conflict." },
+    { "Key": "MERGE_Plan_Empty", "Text": "No changes to merge in matching files." },
+    { "Key": "MERGE_Action_Keep_All_Mine_TT", "Text": "Keep your version of every conflicting item." },
+    { "Key": "MERGE_Action_Take_All_Theirs_TT", "Text": "Use the incoming version of every conflicting item." },
+    { "Key": "MERGE_Group_Include_TT", "Text": "Include the selected changes in this group." },
+    { "Key": "MERGE_Choice_Mine_TT", "Text": "Keep your version." },
+    { "Key": "MERGE_Choice_Theirs_TT", "Text": "Use the incoming version." },
+    { "Key": "MERGE_Conflict_Keep_Mine_TT", "Text": "Start with your version selected for each conflict." },
+    { "Key": "MERGE_Conflict_Take_Theirs_TT", "Text": "Start with the incoming version selected for each conflict." },
+    { "Key": "MERGE_Unresolved_Hint", "Text": "{0} conflicts need a choice. Select Mine or Theirs for each, or deselect the group." },
     { "Key": "MERGE_Summary", "Text": "{0} · {1} files · {2} added, {3} changed, {4} conflicts, {5} removed" },
     { "Key": "MERGE_Files_Added", "Text": "Added {0} files to the project." },
     { "Key": "MERGE_Only_In_Source", "Text": "Files only in the source" },

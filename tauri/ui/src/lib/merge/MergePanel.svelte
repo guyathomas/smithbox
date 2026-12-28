@@ -144,7 +144,8 @@
           sourcePrefix === 'MAT_Merge'
             ? `MAT_Merge_Conflict_Mode_${value === 'AskEach' ? 'Skip' : value}`
             : `TEXT_TextMerge_Conflict_${value.replace(/(?<=.)[A-Z]/, '_$&')}`
-        return { value, label: t(key), tip: t(`${key}_TT`) }
+        const help = editor === 'text' || value === 'AskEach' ? key : key.replace(/^TEXT_TextMerge_/, 'MERGE_')
+        return { value, label: t(key), tip: t(`${help}_TT`) }
       })}
       onselect={(next) => {
         if (next === mode) return
@@ -191,7 +192,9 @@
   {/if}
   {@render children?.()}
   {#if plan && !job.running}
-    {#if plan.unresolved}<p class="open">{t('TEXT_TextMerge_Unresolved_Hint', plan.unresolved)}</p>{/if}
+    {#if plan.unresolved}<p class="open">
+        {t(editor === 'text' ? 'TEXT_TextMerge_Unresolved_Hint' : 'MERGE_Unresolved_Hint', plan.unresolved)}
+      </p>{/if}
     {#if editor !== 'text' && plan.extras?.length}
       {#key plan.run}
         <ExtraFiles {editor} {form} run={plan.run} files={plan.extras} {act} />
