@@ -376,6 +376,12 @@ The editor reviews the destination before reading the latest binder and checks
 it again before publication. A conflicting write leaves the lighting edit pending
 and a retry includes the latest unrelated members. See W46.
 
+## Changes during ESD encoding
+
+The editor checks the destination throughout a binder rebuild or loose script
+save. A new script must still have an unused destination at publication.
+W49 covers saving after another program changes the project file.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

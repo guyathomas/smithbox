@@ -733,6 +733,40 @@ fn hook(world: &World, run: impl Fn(&str) -> Result<()> + Send + Sync + 'static)
 }
 
 #[test]
+fn a_late_binder_replacement_is_not_overwritten_and_the_edit_can_be_saved_again() {
+    let world = World::named("binders");
+    let file = world.open(M30, "t300010");
+    world.change(file, |esd| esd.header_mut().unk70 = 5).unwrap().unwrap();
+    let mut binder = read_file::<Bnd4>(&world.files()[&format!("game/{TALK}")]).unwrap().0;
+    binder.files.push(BinderFile {
+        id: 999,
+        name: Some("other.txt".into()),
+        bytes: b"kept".to_vec(),
+        ..Default::default()
+    });
+    let disk = world.folder.join("project").join(TALK);
+    fs::create_dir_all(disk.parent().unwrap()).unwrap();
+    let incoming = binder.to_bytes().unwrap();
+    let copy = incoming.clone();
+    hook(&world, move |path| {
+        if path.trim_start_matches('/') == TALK {
+            fs::write(&disk, &copy).unwrap();
+        }
+        Ok(())
+    });
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.files()[&format!("project/{TALK}")], incoming);
+    assert_eq!(world.unsaved(), [format!("/{TALK}")]);
+    hook(&world, |_| Ok(()));
+    assert!(world.save().failed.is_empty());
+    let entries = entries_of(&world.files()[&format!("project/{TALK}")]);
+    assert_eq!(entries.iter().find(|e| e.id == 999).unwrap().bytes, b"kept");
+    assert_eq!(read_file::<Esd>(&entries[0].bytes).unwrap().0.unk70, 5);
+}
+
+#[test]
 fn what_changes_during_a_save() {
     let world = World::named("binders");
     let file = world.open(M30, "t300010");

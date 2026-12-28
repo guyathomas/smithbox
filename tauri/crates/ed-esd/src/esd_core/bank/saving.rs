@@ -162,9 +162,9 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
     let (name, are_comments_written) = (path.to_string(), Arc::new(AtomicBool::new(false)));
     let (written, new_comments) = (are_comments_written.clone(), comments.clone());
     let job = PendingFile::new(name, vec![doc], paths, move |out| {
-        if expected.is_none() && out.files().fs().exists(&path) {
-            return Err(save.changed(&path));
-        }
+        // Start the review before reading the binder. A sidecar added during
+        // encoding must not be lost when the rebuilt binder is published.
+        let review = expected.map(|_| out.files().review_write(std::slice::from_ref(&path))).transpose()?;
         let (data, compression, scripts) = if is_binder {
             let (data, compression, scripts) = save.binder(out, &path, template.as_ref(), files, expected)?;
             (data, compression, Some(scripts))
@@ -181,7 +181,11 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
         let compression = save_compression(save.game, &save.settings, compression);
         let failed = |error| explained((save.text)("ESD_Data_Log_Failed_to_Write_File", &[path.as_str()]), error);
         let data = compress_for_save(data, compression, &save.text).map_err(failed)?;
-        out.write(&path, &data).map_err(failed)?;
+        match review {
+            Some(review) => out.write_reviewed(review, &[(&path, &data)]),
+            None => out.write_new(&path, &data),
+        }
+        .map_err(failed)?;
         let _ = on_disk.set(scripts.unwrap_or_else(|| Scripts::loose(&data)));
         // Only now do they fit the file
         if let Some(comments) = new_comments {
