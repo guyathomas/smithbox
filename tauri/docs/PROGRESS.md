@@ -103,6 +103,11 @@ Confirm that Smithbox leaves the external edit in place and the graph pending.
 With duplicate Havok names, delete the first member and open the second one while saving.
 Check that the surviving graph stays editable. A focused Rust test covers this sequence.
 
+## Behavior merge references
+
+For W52 merge two states that use transitions and variables, then close and reopen the project.
+Check the destination of each transition and the variables used in bindings.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

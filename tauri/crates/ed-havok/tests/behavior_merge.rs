@@ -187,12 +187,18 @@ fn extra_state(name: &str, id: i32) -> Vec<u8> {
         let new = d.add(state);
         d.push(&list, new).unwrap();
         d.set_field(&root, "startStateId", id).unwrap();
+        let wildcard = f.wildcards(&root).next().unwrap();
+        d.set_field(&wildcard, "toStateId", id).unwrap();
     })
 }
 
 #[test]
 fn state_id_collisions_are_reserved_and_fields_use_the_new_number() {
     let page = project(&extra_state("Mine", 8), &extra_state("Other", 8));
+    let event = live(&page, |file| {
+        let transition = file.wildcards_to(&named(file, "Root_SM"), 8).next().unwrap();
+        file.int(&transition, "eventId")
+    });
     let plan = analyse(&page).unwrap();
     let plan = choose(&page, &plan, json!({"kind":"Strategy"}), "Theirs");
     let report = take(&page, &plan);
@@ -202,6 +208,9 @@ fn state_id_collisions_are_reserved_and_fields_use_the_new_number() {
         assert_eq!(file.state_name(&machine, 8), Some("Mine"));
         assert_eq!(file.state_name(&machine, 9), Some("Other"));
         assert_eq!(file.int(&machine, "startStateId"), 9);
+        for target in [8, 9] {
+            assert!(file.wildcards_to(&machine, target).any(|transition| file.int(&transition, "eventId") == event));
+        }
     });
     page.undo();
     live(&page, |f| assert_eq!(f.state_name(&named(f, "Root_SM"), 9), None));
@@ -261,6 +270,31 @@ fn changing_variable_storage_replaces_the_word_and_initial_value_together() {
     });
     page.undo();
     live(&page, |f| assert_eq!(f.variable_type(0), Some(VariableType::Bool)));
+}
+
+#[test]
+fn the_same_variable_index_can_name_different_variables_in_the_two_graphs() {
+    let with_variable = |name: &str| {
+        edit(|f, d| {
+            let names = f.symbols.string_data.field(f.document, "variableNames").unwrap();
+            d.set_item(&names, 3, name).unwrap();
+            d.set_field(&named(f, "Root_SM"), "syncVariableIndex", 3).unwrap();
+        })
+    };
+    let page = project(&with_variable("Mine"), &with_variable("Other"));
+    let plan = analyse(&page).unwrap();
+    let plan = choose(&page, &plan, json!({"kind":"Strategy"}), "Theirs");
+    take(&page, &plan);
+    live_and_reopened(&page, |file| {
+        let variable = file.int(&named(file, "Root_SM"), "syncVariableIndex");
+        assert_eq!(file.variable_name(3), Some("Mine"));
+        assert_eq!(file.variable_name(variable), Some("Other"));
+    });
+    page.undo();
+    live(&page, |file| {
+        assert_eq!(file.int(&named(file, "Root_SM"), "syncVariableIndex"), 3);
+        assert_eq!(file.find_variable("Other"), None);
+    });
 }
 
 #[test]
