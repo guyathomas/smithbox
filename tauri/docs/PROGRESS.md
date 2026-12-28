@@ -230,6 +230,10 @@ Keep the texture browser and documents in sync after saving a transfer. Preserve
 
 The shared EDGE editor checks chain structure and edits grapple and hang points, handles, links and wall flags. Binary fixtures cover extension, splitting, joining, broken chains and repairs.
 
+## Collision picking and first-person movement
+
+The collision reader gathers placed mesh triangles and their material keys for the brush and first-person controller. The controller checks capsule sweeps, steps, clearance and ground contact against the C# fixtures.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

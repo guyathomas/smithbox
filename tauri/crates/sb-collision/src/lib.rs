@@ -1,6 +1,7 @@
 //! The geometry behind collision editing, for every game alike.
 //!
 //! - [`mesh`] has a body's collision as vertices to move and triangles to repaint.
+//! - [`brush`] picks, moves and repaints placed collision bodies.
 //! - [`shapes`] tells what a body's shape is, and makes new ones in its place.
 //! - [`subtract`] cuts a box out of a mesh, and [`simplify`] reduces the detail of one.
 //! - [`plane`] fits a plane to points, for the Smooth brushes.
@@ -10,6 +11,7 @@
 //!
 //! Meshes are vertices with triangles of three indices each, and a collision material per triangle.
 
+pub mod brush;
 pub mod fall_shapes;
 pub mod fall_walls;
 pub mod flver;
@@ -20,6 +22,7 @@ pub mod shapes;
 pub mod simplify;
 pub mod subtract;
 pub mod weld;
+pub mod world;
 
 use std::cmp::Ordering;
 
