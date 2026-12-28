@@ -319,6 +319,10 @@ approval. Tests check design undo, grass and collision edits, and the animation 
 
 The file checker rechecks the destination before repeating an independent save.
 
+Text saves preserve unrelated FMGs. Repeated IDs follow full paths. Identical paths also need
+the last saved bytes to match. Approve a retry and save again for those binders.
+Demon's Souls saves check for independent changes to the plain binder. The Text suite passed 45 tests.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

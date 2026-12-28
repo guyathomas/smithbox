@@ -1,18 +1,21 @@
-//! Writes the project's containers (`TextBank.PrepareContainer`). A binder is read again and only the FMGs in it are replaced,
-//! so that everything else in it stays.
+//! Writes the project's containers (`TextBank.PrepareContainer`). Apply edits to the current binder
+//! so that another writer's changes to unrelated FMGs and other members survive.
 
+use std::borrow::Cow;
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use sb_containers::DcxType;
-use sb_contract::{AppError, DocId, ErrorCode, Project, Result, SaveReport, TaskContext};
+use sb_contract::{AppError, DocId, Project, ProjectType, Result, SaveReport, TaskContext};
 use sb_edit::{Edit, PendingFile, SaveFiles};
 use sb_io::SoulsFile;
 use sb_project::project_model::{compress_for_save, FileEntry, ProjectModel};
-use sb_project::vfs::Text;
+use sb_project::vfs::{Text, VfsPath};
 use sb_scripts::fmg::Fmg;
 use sb_settings::{Localization, Settings};
 
-use super::reading::{fmg_name, in_parallel, AnyBinder, Reader};
+use super::doc::SavedOccurrence;
+use super::reading::{fmg_path, in_parallel, AnyBinder, Reader};
 use super::{text_of, Container, FmgDoc, TextBanks};
 
 /// The files of these containers of the project that have something unsaved, or of all. With
@@ -53,13 +56,23 @@ struct Doc {
     id: DocId,
     fmg_id: i32,
     name: String,
+    member_path: String,
+    occurrence: Option<SavedOccurrence>,
     fmg: Arc<Fmg>,
     is_unsaved: bool,
 }
 
 impl Doc {
     fn new(fmg: &FmgDoc, is_unsaved: bool) -> Self {
-        Self { id: fmg.id, fmg_id: fmg.fmg_id, name: fmg.name.clone(), fmg: fmg.fmg().clone(), is_unsaved }
+        Self {
+            id: fmg.id,
+            fmg_id: fmg.fmg_id,
+            name: fmg.name.clone(),
+            member_path: fmg.member_path.clone(),
+            occurrence: fmg.occurrence.clone(),
+            fmg: fmg.fmg().clone(),
+            is_unsaved,
+        }
     }
 
     /// Sorted by ID, whatever the order in the editor is. That one stays as it is; in C# a save sorts it, too.
@@ -93,10 +106,31 @@ impl Save {
     }
 
     fn write(&self, files: &SaveFiles) -> Result<()> {
-        let plain = if self.is_loose { self.loose()? } else { self.binder(files)? };
+        let path = &self.file.path;
+        let review = if self.is_loose {
+            None
+        } else if self.docs.iter().any(|doc| doc.occurrence.is_some()) {
+            // Repeated members are identified by their last written bytes.
+            // Retry here so that approval cannot bypass the update below.
+            Some(files.files().review_write(std::slice::from_ref(path))?)
+        } else {
+            Some(files.files().review_save(path)?)
+        };
+        let mut written = Vec::new();
+        let plain = if self.is_loose { self.loose()? } else { self.binder(files, &mut written)? };
         // That of the file. In C#, too, the setting for another one isn't for texts
         let data = compress_for_save(plain, self.compression, &self.text)?;
-        files.write(&self.file.path, &data)?;
+        if let Some(review) = review {
+            files.write_reviewed(review, &[(path, &data)])?;
+            // Only a successful write to the project changes the known order of repeated names.
+            if !files.files().writes_redirected() {
+                for (occurrence, bytes) in written {
+                    *occurrence.lock() = bytes;
+                }
+            }
+        } else {
+            files.write(path, &data)?;
+        }
         tracing::info!("{}", (self.text)("EDITOR_Data_Save_File", &[&self.file.name]));
         Ok(())
     }
@@ -112,33 +146,95 @@ impl Save {
         AppError::not_found((self.text)(key, &[self.file.path.as_str()]))
     }
 
-    fn binder(&self, files: &SaveFiles) -> Result<Vec<u8>> {
+    fn binder(&self, files: &SaveFiles, written: &mut Vec<(SavedOccurrence, Vec<u8>)>) -> Result<Vec<u8>> {
         let path = &self.file.path;
         let data = files.files().fs().try_read(path)?;
         let data = data.ok_or_else(|| self.missing("EDITOR_Data_Failed_Locate_Container"))?;
+        // DES hides the plain twin and mirrors a compressed save to both paths. The review
+        // guards both against later writes. Check for independent project edits already there.
+        let data = if self.reader.game == ProjectType::DES
+            && self.compression != DcxType::None
+            && path.has_extension(".dcx")
+            && !files.files().writes_redirected()
+        {
+            let twin = VfsPath::new(&path.as_str()[..path.as_str().len() - 4])?;
+            let (plain, _) = sb_containers::unwrap_dcx(&data, &self.reader.options)?;
+            if files.files().project().try_read(&twin)?.is_some_and(|copy| *copy != *plain) {
+                let message = (self.text)("TEXT_Save_Twin_Conflict", &[twin.as_str(), path.as_str()]);
+                return Err(AppError::conflict(message));
+            }
+            plain
+        } else {
+            Cow::Borrowed(data.as_ref())
+        };
         let (mut binder, _) =
             AnyBinder::read(self.reader.game, &data, &self.reader.options).map_err(|error| AppError {
                 message: format!("{}: {}", self.missing("EDITOR_Data_Failed_Read_Container").message, error.message),
                 ..error
             })?;
 
-        // Of FMGs with the same ID each keeps its own texts. C# writes those of the first one into all of them
-        let mut taken = vec![false; self.docs.len()];
-        let mut places = Vec::with_capacity(self.docs.len());
-        for (index, file) in binder.files().iter().enumerate().filter(|(_, file)| fmg_name(file).is_some()) {
-            let found = self.docs.iter().enumerate().find(|(at, doc)| !taken[*at] && doc.fmg_id == file.id);
-            if let Some((at, doc)) = found {
-                taken[at] = true;
-                places.push((index, doc));
+        // The same ID can name distinct FMGs, and the binder may have been reordered.
+        let mut members: BTreeMap<_, Vec<_>> = BTreeMap::new();
+        for (index, file) in binder.files().iter().enumerate() {
+            if let Some(name) = fmg_path(file) {
+                members.entry((file.id, name)).or_default().push(index);
             }
         }
-        // C# doesn't notice, and the changes are lost
-        if let Some((_, doc)) = taken.iter().zip(&self.docs).find(|(taken, doc)| !**taken && doc.is_unsaved) {
-            return Err(AppError::new(ErrorCode::Conflict, (self.text)("TEXT_Save_FMG_Gone", &[&doc.name])));
+        let mut loaded: BTreeMap<_, Vec<_>> = BTreeMap::new();
+        for doc in &self.docs {
+            loaded.entry((doc.fmg_id, doc.member_path.as_str())).or_default().push(doc);
+        }
+        let unmodified_save = !self.docs.iter().any(|doc| doc.is_unsaved);
+        let mut places = Vec::new();
+        for (key, docs) in loaded {
+            let dirty = docs.iter().any(|doc| doc.is_unsaved);
+            if !dirty && !unmodified_save {
+                continue;
+            }
+            let slots = members.get(&key).map(Vec::as_slice).unwrap_or_default();
+            let ambiguous = || AppError::conflict((self.text)("TEXT_Save_FMG_Ambiguous", &[key.1, path.as_str()]));
+            if slots.len() != docs.len() {
+                if !dirty {
+                    continue;
+                }
+                return Err(if slots.len() < docs.len() {
+                    AppError::conflict((self.text)("TEXT_Save_FMG_Gone", &[&docs[0].name]))
+                } else {
+                    ambiguous()
+                });
+            }
+            for (&index, doc) in slots.iter().zip(docs) {
+                let bytes = &binder.files()[index].bytes;
+                // Equal IDs and full paths leave only the saved bytes to identify a slot.
+                // Check dirty occurrences too, even when all of them have edits.
+                if doc.occurrence.as_ref().is_some_and(|saved| *saved.lock() != *bytes) {
+                    if !dirty {
+                        continue;
+                    }
+                    return Err(ambiguous());
+                }
+                if doc.is_unsaved {
+                    places.push((index, doc));
+                    continue;
+                }
+                // A requested unmodified save still sorts the FMGs that haven't changed.
+                if unmodified_save
+                    && Fmg::from_bytes_with(bytes, self.reader.options.ignore_asserts)
+                        .is_ok_and(|current| current == *doc.fmg)
+                {
+                    places.push((index, doc));
+                }
+            }
         }
         for ((index, _), bytes) in places.iter().zip(in_parallel(&places, 8, |(_, doc)| doc.bytes())) {
             binder.files_mut()[*index].bytes = bytes?;
         }
-        binder.to_bytes()
+        let data = binder.to_bytes()?;
+        for (index, doc) in places {
+            if let Some(occurrence) = &doc.occurrence {
+                written.push((occurrence.clone(), std::mem::take(&mut binder.files_mut()[index].bytes)));
+            }
+        }
+        Ok(data)
     }
 }

@@ -1,5 +1,6 @@
 //! Reads containers, outside of any lock of the project.
 
+use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::sync::Arc;
 use std::thread;
@@ -30,7 +31,8 @@ pub(super) struct ReadFile {
 #[derive(Clone)]
 pub(super) struct ReadFmg {
     pub id: i32,
-    pub name: String,
+    pub member_path: String,
+    pub repeated: Option<Vec<u8>>,
     pub fmg: Arc<Fmg>,
 }
 
@@ -50,17 +52,26 @@ impl Reader {
     fn read(&self, file: &FileEntry, bytes: &[u8]) -> Result<ReadFile> {
         if is_loose(file) {
             let (fmg, compression) = sb_containers::read_file_with::<Fmg>(bytes, &self.options)?;
-            let fmg = ReadFmg { id: -1, name: file.name.clone(), fmg: Arc::new(fmg) };
+            let fmg = ReadFmg { id: -1, member_path: file.name.clone(), repeated: None, fmg: Arc::new(fmg) };
             return Ok(ReadFile { compression, fmgs: vec![fmg] });
         }
         let (binder, compression) = AnyBinder::read(self.game, bytes, &self.options)?;
-        let is_fmg = |file: &&sb_containers::BinderFile| fmg_name(file).is_some();
-        let files: Vec<_> = binder.files().iter().filter(is_fmg).collect();
-        let fmgs = in_parallel(&files, 4, |file| {
-            let name = fmg_name(file).unwrap_or_default().to_owned();
+        let mut counts = BTreeMap::new();
+        let mut files = Vec::new();
+        for file in binder.files() {
+            if let Some(path) = fmg_path(file) {
+                *counts.entry((file.id, path)).or_insert(0usize) += 1;
+                files.push((file, path));
+            }
+        }
+        let fmgs = in_parallel(&files, 4, |&(file, path)| {
             match Fmg::from_bytes_with(&file.bytes, self.options.ignore_asserts) {
-                Ok(fmg) => Ok(ReadFmg { id: file.id, name, fmg: Arc::new(fmg) }),
+                Ok(fmg) => {
+                    let repeated = (counts[&(file.id, path)] > 1).then(|| file.bytes.clone());
+                    Ok(ReadFmg { id: file.id, member_path: path.to_owned(), repeated, fmg: Arc::new(fmg) })
+                }
                 Err(error) => {
+                    let name = path.rsplit(['/', '\\']).next().unwrap_or_default();
                     let error = AppError::from(error);
                     Err(AppError { message: format!("{name}: {}", error.message), ..error })
                 }
@@ -97,10 +108,10 @@ pub(super) fn is_loose(file: &FileEntry) -> bool {
     &*file.extension == "fmg"
 }
 
-/// The name of an FMG in a binder, without its folder. `None` for other files.
-pub(super) fn fmg_name(file: &sb_containers::BinderFile) -> Option<&str> {
+/// The full name of an FMG in a binder. `None` for other files.
+pub(super) fn fmg_path(file: &sb_containers::BinderFile) -> Option<&str> {
     // Case counts, and it can be anywhere in the name, as in C#
-    file.name.as_deref().filter(|name| name.contains(".fmg")).and_then(|name| name.rsplit(['/', '\\']).next())
+    file.name.as_deref().filter(|name| name.contains(".fmg"))
 }
 
 /// A binder of either kind.
@@ -155,7 +166,7 @@ pub(super) fn to_docs(
 ) -> Result<Vec<FmgDoc>> {
     let path = file.path.as_str();
     let mut docs: Vec<FmgDoc> = Vec::with_capacity(read.fmgs.len());
-    for ReadFmg { id, name, fmg } in read.fmgs {
+    for ReadFmg { id, member_path, repeated, fmg } in read.fmgs {
         let doc = match is_open {
             true => {
                 let earlier = docs.iter().filter(|other| other.fmg_id == id).count();
@@ -170,7 +181,10 @@ pub(super) fn to_docs(
         }?;
         let count = u32::try_from(fmg.entries.len()).map_err(|error| AppError::internal(error.to_string()))?;
         let naming = Naming::of(game, path, id);
-        let mut fmg = FmgDoc::new(id, name, naming, fmg);
+        let mut fmg = FmgDoc::new(id, member_path, naming, fmg);
+        if is_open {
+            fmg.occurrence = repeated.map(|bytes| Arc::new(Mutex::new(bytes)));
+        }
         fmg.set_ids(doc, project.ids(count));
         docs.push(fmg);
     }
