@@ -294,6 +294,12 @@ Search results keep the map entry's type, ID when available, and the number of m
 Before applying a change or deletion the query engine checks that the requested entry still matches, including
 duplicate entries excluded by the filter. Open map edits carry that identity through to the editor.
 
+## Navigation fixtures and C# reference cases
+
+The navigation generator writes different filenames for the DS2 script and mesh cases,
+including on a volume that ignores case. The tests use the corresponding world. Compare
+geometry, links and strip endpoints when regenerating the cases.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
