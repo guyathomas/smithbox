@@ -11,7 +11,7 @@ use sb_io::SoulsFile;
 use sb_params::{parse_integer, Param};
 use sb_project::project_model::{containers_game, ProjectModel};
 use sb_project::vfs::{ProjectFiles, Source as FileSource, VfsPath};
-use sb_settings::Localization;
+use sb_settings::{FileIdentity, Localization};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -198,7 +198,8 @@ pub fn analyse(
         ))
     })?;
     let words = &base.words;
-    let mut seen = HashSet::new();
+    let mut seen_files = HashSet::new();
+    let mut seen_projects = HashSet::new();
     let mut names = HashMap::new();
     let mut inputs = Vec::new();
     if include_project {
@@ -215,13 +216,18 @@ pub fn analyse(
                 }
                 let path = path(text);
                 let real = remember_input(&mut inputs, &path)?;
-                if !seen.insert(format!("file:{}", real.display()).to_lowercase()) {
+                // Resolve aliases but keep distinct source folders, even if they differ only
+                // in case or their copies of regulation.bin are hard links to the same file.
+                let parent = real.parent().ok_or_else(|| AppError::invalid("Expected a regulation file"))?;
+                let identity = |p: &Path| FileIdentity::at(p, &p.metadata().in_file(p)?).in_file(p);
+                let name = real.file_name().unwrap_or_default().to_string_lossy().to_lowercase();
+                if !seen_files.insert((identity(parent)?, name, identity(&real)?)) {
                     continue;
                 }
                 let file = path.file_name().unwrap_or_default().to_string_lossy().to_lowercase();
                 *names.entry(file).or_insert(0) += 1;
             }
-            Source::Project { guid } if *guid != own && !guid.is_empty() && seen.insert(format!("project:{guid}")) => {}
+            Source::Project { guid } if *guid != own && !guid.is_empty() && seen_projects.insert(guid) => {}
             _ => continue,
         }
         specs.push(source);

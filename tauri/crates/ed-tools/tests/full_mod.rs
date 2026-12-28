@@ -413,6 +413,77 @@ fn regulation(weight: f32, sell: i32) -> Vec<u8> {
 }
 
 #[test]
+fn source_folder_case_follows_the_filesystem_for_both_files_and_regulation_fields() {
+    use ed_param::upgrader::{Context, Regulation};
+    use sb_params::Value as Field;
+    let w = World::with(true);
+    let distinct = !w.folder.join("FIRST").exists();
+    w.put("first/regulation.bin", &regulation(2., 10));
+    if distinct {
+        w.put("FIRST/unique.bin", b"second source");
+        w.put("FIRST/regulation.bin", &regulation(1., 30));
+    }
+    w.put("third/regulation.bin", &regulation(1., 10));
+    let sources = ["first", "FIRST", "third"].map(|name| w.folder.join(name));
+    let id = w
+        .task(
+            "analyse",
+            json!({
+                "sources": sources,
+                "options":{"strategy":"StopOnConflict","merge_entries":true,"auto_upgrade":true,"ignore_metadata":true}
+            }),
+        )
+        .unwrap();
+    let summary = &w.state(&id).unwrap()["summary"];
+    assert_eq!(summary["scanned"], if distinct { 4 } else { 2 });
+    assert_eq!(summary["regulation"], 1);
+    w.output(&id, "out", false).unwrap();
+    if distinct {
+        assert_eq!(w.read("out/unique.bin"), b"second source");
+    }
+    let context = w.host.read_project(w.id, Context::of).unwrap();
+    let result = Regulation::read(&w.read("out/regulation.bin"), &context).unwrap();
+    let param = &result.params["EquipParamAccessory"];
+    let values = ["weight", "sellValue"].map(|field| param.value(0, param.column(field).unwrap()).unwrap());
+    assert_eq!(values, [Field::F32(2.), Field::I32(if distinct { 30 } else { 10 })]);
+}
+
+#[cfg(unix)]
+#[test]
+fn source_aliases_count_once_and_hard_linked_mods_keep_their_precedence() {
+    use ed_param::merge::{
+        regulation::{analyse, Source},
+        Strategy,
+    };
+    use std::os::unix::fs::symlink;
+    let w = World::with(true);
+    w.put("first/regulation.bin", &regulation(2., 10));
+    w.put("second/regulation.bin", &regulation(3., 10));
+    fs::hard_link(w.folder.join("first/regulation.bin"), w.folder.join("third/regulation.bin")).unwrap();
+    symlink("first", w.folder.join("alias")).unwrap();
+    symlink("first/regulation.bin", w.folder.join("alias.bin")).unwrap();
+    let sources = ["first", "second", "alias", "third"].map(|name| w.folder.join(name));
+    let id = w
+        .task(
+            "analyse",
+            json!({
+                "sources": sources,
+                "options":{"strategy":"PreferLast","merge_entries":true,"auto_upgrade":true,"ignore_metadata":true}
+            }),
+        )
+        .unwrap();
+    assert_eq!(w.state(&id).unwrap()["summary"]["scanned"], 3);
+    let files =
+        ["first/regulation.bin", "second/regulation.bin", "alias/regulation.bin", "alias.bin", "third/regulation.bin"]
+            .map(|name| Source::File { path: w.folder.join(name).display().to_string() });
+    let cx = TaskContext::detached(&w.host, Some(w.id));
+    let merged = analyse(&cx, &files, false, true, Strategy::PreferLast).unwrap();
+    let names: Vec<_> = merged.sources.iter().map(|s| s.name.as_str()).collect();
+    assert_eq!(names, ["first/regulation.bin", "second/regulation.bin", "third/regulation.bin"]);
+    assert_eq!(merged.plan.conflicts[0].selected().unwrap().sources, ["first/regulation.bin", "third/regulation.bin"]);
+}
+
+#[test]
 fn direct_regulation_conflicts_share_the_field_editor_and_unmodified_baseline() {
     use ed_param::upgrader::{Context, Regulation};
     use sb_params::Value as Field;

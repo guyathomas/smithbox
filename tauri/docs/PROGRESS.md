@@ -299,6 +299,10 @@ filtered processes with joins at shutdown. The current resource and viewport sui
 Light Shell rechecks the selected texture against both archive files. Seven tests passed,
 including a changed cached pair, a misleading extension and unsaved texture edits.
 
+Full Mod Merge identifies source folders by their filesystem identities. Tests cover inputs
+whose names differ only by case, links to an existing source and shared regulation files.
+All 15 Full Mod checks and 7 Param merge checks passed in focused runs.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

@@ -2,6 +2,8 @@
 
 Select a project with the Param Editor loaded, then open Project Merge. Pick two or more saved mod folders for that game. Order matters. The tool compares a later source with the accumulated earlier sources using the selected game's original files where applicable.
 
+Smithbox counts a source folder once, even if you also selected a symbolic link to it. On a case-sensitive drive, `Mods/First` and `Mods/first` can be two different folders. Both participate in the merge in the order you chose, including their regulation changes. The game paths inside each folder still use case-insensitive comparisons.
+
 Analyse first, then review the file list and conflicts. The review groups paths without regard to case, skips project metadata and identifies identical files. It can merge regulation fields, nested binders, material parameters and samplers, scripts, GPARAM, Time Act and FX entries. Unsupported differences stay available as whole-file or whole-entry choices. Manual values are available for supported fields. Bulk choices use the filters shown in the review.
 
 Changing an earlier choice can alter the conflicts shown for later sources. A choice only carries over when the same inputs still apply. For an editor-specific merge, Smithbox checks the input bytes and earlier sources' decisions even when the descriptions in the review stay the same. Reanalyse after changing source files, options or the project's parameter data.

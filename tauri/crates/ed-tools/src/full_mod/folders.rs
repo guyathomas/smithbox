@@ -4,6 +4,7 @@
 use sb_contract::{AppError, InFile, Result, TaskContext};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::vfs::VfsPath;
+use sb_settings::FileIdentity;
 use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, HashMap, HashSet},
@@ -102,11 +103,13 @@ impl Folders {
         let mut roots = HashSet::new();
         for path in sources.iter().map(|p| clean(p)).filter(|p| !p.is_empty()) {
             let root = fs::canonicalize(path).in_file(path)?;
-            if !root.is_dir() {
+            let meta = root.metadata().in_file(path)?;
+            if !meta.is_dir() {
                 return Err(AppError::invalid(format!("{path} is not a folder")));
             }
             let name = text(&root)?;
-            if roots.insert(to_lower_invariant(name)) {
+            // Game paths ignore case. Source folders follow the host filesystem, including aliases.
+            if roots.insert(FileIdentity::at(&root, &meta).in_file(path)?) {
                 result.roots.push(name.to_owned());
             }
         }
