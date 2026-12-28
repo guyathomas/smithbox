@@ -87,7 +87,8 @@ pub fn registry(register: impl FnOnce(&mut Registry)) -> Registry {
     sb_core::register(&mut registry);
     ed_param::register(&mut registry);
     ed_text::register(&mut registry);
-    sb_servers::register(&mut registry);
+    // These host tests add the providers under test explicitly.
+    registry.module("sb-servers/mcp_host", sb_servers::mcp_host::register);
     register(&mut registry);
     registry
 }
@@ -108,11 +109,23 @@ impl World {
     /// `register` adds what a later package would.
     pub fn without_server(register: impl FnOnce(&mut Registry)) -> Self {
         // Recursive, because a test can have two of them
-        Self::logging(LOGGING.read_recursive(), register)
+        Self::logging(LOGGING.read_recursive(), ProjectType::SDT, register)
     }
 
-    fn logging(log: impl Any, register: impl FnOnce(&mut Registry)) -> Self {
-        let folder = TempFolder::with_files();
+    pub fn game(game: ProjectType, register: impl FnOnce(&mut Registry)) -> Self {
+        Self::logging(LOGGING.read_recursive(), game, register).start()
+    }
+
+    fn logging(log: impl Any, game: ProjectType, register: impl FnOnce(&mut Registry)) -> Self {
+        let folder = if game == ProjectType::SDT {
+            TempFolder::with_files()
+        } else {
+            let folder = TempFolder::new();
+            for path in ["game/chr", "project/chr"] {
+                fs::create_dir_all(folder.0.join(path)).unwrap();
+            }
+            folder
+        };
         let registry = registry(register);
         let shared = Shared::default();
         shared.update(|version: &mut app_host::Version| version.0 = "3.0.0".to_owned());
@@ -122,7 +135,7 @@ impl World {
         let mut descriptor = Descriptor {
             project_guid: guid.clone(),
             project_name: "Test".to_owned(),
-            project_type: ProjectType::SDT,
+            project_type: game,
             project_path: folder.0.join("project").display().to_string(),
             data_path: folder.0.join("game").display().to_string(),
             ..new_descriptor()
@@ -140,12 +153,12 @@ impl World {
 
     /// With the server running.
     pub fn with(register: impl FnOnce(&mut Registry)) -> Self {
-        Self::without_server(register).start()
+        Self::game(ProjectType::SDT, register)
     }
 
     /// Nobody else logs meanwhile.
     pub fn alone() -> Self {
-        Self::logging(LOGGING.write(), |_| {}).start()
+        Self::logging(LOGGING.write(), ProjectType::SDT, |_| {}).start()
     }
 
     fn start(mut self) -> Self {
@@ -286,6 +299,17 @@ impl Client {
     }
 
     pub fn send(&self, method: &str, path: &str, headers: &[(&str, &str)], body: &str) -> HttpReply {
+        self.send_with_timeout(method, path, headers, body, LONG)
+    }
+
+    fn send_with_timeout(
+        &self,
+        method: &str,
+        path: &str,
+        headers: &[(&str, &str)],
+        body: &str,
+        wait: Duration,
+    ) -> HttpReply {
         let answer = async {
             let response = Self::request(self.port, method, path, headers, body).await;
             let header = |name: &str| response.headers().get(name).map(|value| value.to_str().unwrap().to_owned());
@@ -300,7 +324,7 @@ impl Client {
             };
             HttpReply { status, content_type, session, messages, text }
         };
-        self.runtime.block_on(async { timeout(LONG, answer).await.expect("the server doesn't answer") })
+        self.runtime.block_on(async { timeout(wait, answer).await.expect("the server doesn't answer") })
     }
 
     pub fn initialize(self) -> Session {
@@ -351,7 +375,12 @@ impl Session {
 
     /// The answer without the keys that all have.
     pub fn request(&self, method: &str, params: Value) -> Map<String, Value> {
-        let mut reply = self.post(&message(self.next.fetch_add(1, Relaxed), method, params));
+        // Software rendering can outlast a normal request. Give the host
+        // time to return its own three-minute capture timeout.
+        let render = method == "tools/call" && params["name"].as_str().is_some_and(|n| n.starts_with("render_"));
+        let wait = if render { Duration::from_secs(180) + LONG } else { LONG };
+        let body = message(self.next.fetch_add(1, Relaxed), method, params);
+        let mut reply = self.client.send_with_timeout("POST", "/mcp", &self.headers(), &body, wait);
         let answer = reply.messages.pop().unwrap_or_else(|| panic!("{method}: {reply:?}"));
         let Value::Object(mut answer) = answer else { panic!("{answer}") };
         answer.remove("id");

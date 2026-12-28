@@ -2,7 +2,7 @@
 
 use serde_json::{json, Value};
 
-use super::super::editors::{self, Checked};
+use super::super::editors::{self, Checked, IssueSeverity};
 use super::super::tool::{Kind, Tool, ToolCall, ToolError, ToolResult};
 
 const MAX_ISSUES: usize = 300;
@@ -49,10 +49,11 @@ fn run_checks(call: &ToolCall) -> ToolResult<Value> {
         return Err(ToolError::new(text));
     };
     let Checked { files, issues } = editors::require_part(&call.host().shared, editor)?.check(call)?;
-    let errors = issues.iter().filter(|issue| issue.is_error).count();
+    let errors = issues.iter().filter(|issue| issue.severity == IssueSeverity::Error).count();
+    let warnings = issues.iter().filter(|issue| issue.severity == IssueSeverity::Warning).count();
     let shown = issues.iter().take(MAX_ISSUES).map(|issue| {
         json!({
-            "severity": if issue.is_error { "error" } else { "warning" },
+            "severity": issue.severity,
             "file": issue.file,
             "location": issue.location,
             "kind": issue.kind,
@@ -64,7 +65,7 @@ fn run_checks(call: &ToolCall) -> ToolResult<Value> {
         "editor": name,
         "checked": files,
         "errors": errors,
-        "warnings": issues.len() - errors,
+        "warnings": warnings,
         "issues": shown.collect::<Vec<_>>(),
         "truncated": (issues.len() > MAX_ISSUES).then_some(true),
         "message": files.is_empty().then_some(nothing)

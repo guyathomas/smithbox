@@ -1,4 +1,6 @@
 using Andre.Formats;
+using Protobuf = Google.Protobuf;
+using Wire = SoapstoneLib.Proto.Internal;
 using ModelContextProtocol.Server;
 using SoulsFormats;
 using StudioCore;
@@ -6,6 +8,7 @@ using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MetadataEditor;
 using StudioCore.Editors.ParamEditor;
+using StudioCore.Editors.ProjectileEditor;
 using StudioCore.Editors.TextEditor;
 using StudioCore.Logger;
 using StudioCore.Utilities;
@@ -34,7 +37,9 @@ public sealed class CoreMcpHost : IFixtureGenerator
     private const string GameParam = "param/gameparam/gameparam.parambnd.dcx";
     private static readonly string[] Params = ["AtkParam_Npc", "AtkParam_Pc", "BehaviorParam", "Bullet"];
 
-    public void Generate(Fixtures fixtures)
+    public void Generate(Fixtures fixtures) => Generate(fixtures, false);
+
+    internal void Generate(Fixtures fixtures, bool dataOnly, bool soapstoneOnly = false)
     {
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         var root = typeof(CoreMcpHost).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().First(a => a.Key == "ProjectDirectory").Value;
@@ -69,8 +74,21 @@ public sealed class CoreMcpHost : IFixtureGenerator
         try
         {
             var files = WriteFiles(temp);
-            fixtures.Json("mcp_host/files.json", files);
+            if (soapstoneOnly)
+            {
+                var project = Open(temp);
+                project.Initialized = true;
+                StudioCore.Smithbox.Orchestrator.SelectedProject = project;
+                fixtures.Json("soapstone/wire.json", CoreSoapstone.Calls());
+                return;
+            }
             var client = Start();
+            if (dataOnly)
+            {
+                fixtures.Json("mcp_data/calls.json", new Calls(client.Initialize(), temp).Data());
+                return;
+            }
+            fixtures.Json("mcp_host/files.json", files);
             fixtures.Json("mcp_host/protocol.json", new Protocol(client).Cases());
 
             var session = client.Initialize();
@@ -468,6 +486,64 @@ public sealed class CoreMcpHost : IFixtureGenerator
         private readonly List<object> steps = [];
 
 
+        public object[] Data()
+        {
+            var project = Open(temp);
+            var screen = project.Handler.ParamEditor;
+            var view = screen.ViewHandler.ActiveView;
+            view.Editor = screen;
+            view.Selection = new(screen, project);
+            view.MassEdit = new(screen, project, view);
+            var projectiles = (ProjectileEditorScreen)RuntimeHelpers.GetUninitializedObject(typeof(ProjectileEditorScreen));
+            projectiles.Project = project;
+            projectiles.View = (ProjectileEditorView)RuntimeHelpers.GetUninitializedObject(typeof(ProjectileEditorView));
+            projectiles.View.Editor = projectiles;
+            projectiles.View.Project = project;
+            project.Handler.ProjectileEditor = projectiles;
+            project.Initialized = true;
+            State("ready", project);
+            Set(true, false);
+
+            const string param = "Bullet";
+            Call("list_projectiles", new { });
+            Call("list_projectiles", new { param, filter = "10", offset = 2 });
+            Call("get_projectile", new { param, row = 101 });
+            Call("simulate_projectile", new { param, row = 101, sampleEvery = 0.25f, target = true, targetPosition = "1, 1, 3" });
+            Call("simulate_projectile", new { param, row = 101, orientation = "bad" });
+            Call("list_params", new { filter = "AtK" });
+            Call("list_rows", new { param, offset = 1, limit = 4 });
+            Call("describe_param", new { param, fieldFilter = "life" });
+            Call("get_row", new { param, id = 100, occurrence = 2, fields = new[] { "life", "HitBulletID" } });
+            Call("get_row", new { param, id = 100, occurrence = 3 });
+            Call("find_rows", new { param, query = "id 101" });
+            Call("set_fields", new { param, id = 101, values = new { life = "2.5", dist = "3" } });
+            Call("get_row", new { param, id = 101, fields = new[] { "life", "dist" } });
+            Call("undo", new { editor = "params" });
+            Call("duplicate_row", new { param, sourceId = 101, newId = 999, newName = "Another" });
+            Call("set_row_id_and_name", new { param, id = 999, newId = 998, name = "Renamed" });
+            Call("delete_rows", new { param, ids = new[] { 100, 100, 998 } });
+            Call("list_rows", new { param });
+            Call("add_row", new { param, id = 999, name = "Default" });
+            Call("get_row", new { param, id = 999, fields = new[] { "life", "dist", "HitBulletID" } });
+            Call("run_mass_edit", new { script = "param Bullet: id 999: life: = 3;" });
+            Call("get_row", new { param, id = 999, fields = new[] { "life" } });
+
+            const string file = "/msg/engus/item.msgbnd.dcx";
+            const string fmg = "10";
+            Call("list_text_files", new { language = "engus" });
+            Call("list_fmgs", new { file });
+            Call("get_text", new { file, fmg, ids = new[] { 100, 102, 999 } });
+            Call("get_text", new { file, fmg, offset = 1, limit = 3 });
+            Call("search_text", new { language = "frafr", query = "BOUCLIER" });
+            Call("set_text", new { file, fmg, id = 100, text = "A new sword" });
+            Call("duplicate_text", new { file, fmg, id = 100, newId = 999 });
+            Call("change_text_id", new { file, fmg, id = 999, newId = 998 });
+            Call("delete_text", new { file, fmg, id = 998 });
+            Call("undo", new { editor = "text" });
+            Call("get_text", new { file, fmg, ids = new[] { 998, 999 } });
+            return steps.ToArray();
+        }
+
         public object[] Steps()
         {
             var orchestrator = StudioCore.Smithbox.Orchestrator;
@@ -849,4 +925,61 @@ public sealed class CoreMcpHost : IFixtureGenerator
         return entry;
     }
     #endregion
+}
+
+/// <summary>The same project, with the editor tools and their own history.</summary>
+public sealed class CoreMcpToolsData : IFixtureGenerator
+{
+    public string Crate => "sb-servers";
+    public void Generate(Fixtures fixtures) => new CoreMcpHost().Generate(fixtures, true);
+}
+
+/// <summary>Soapstone V1 request and reply bytes from the original generated protocol
+/// and the service's UI-thread implementations. The project is the MCP fixture.</summary>
+public sealed class CoreSoapstone : IFixtureGenerator
+{
+    public string Crate => "sb-servers";
+    public void Generate(Fixtures fixtures) => new CoreMcpHost().Generate(fixtures, false, true);
+
+    internal static object[] Calls()
+    {
+        var service = new SoapstoneService("3.0.0");
+        var calls = new List<object>();
+        void Record(string method, Protobuf.IMessage request, params object[] args)
+        {
+            var handler = typeof(SoapstoneService).GetMethod(method + "OnUiThread",
+                BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+            var answer = handler.Invoke(service, handler.IsStatic ? args : [null, .. args]);
+            if (answer is Task task)
+            {
+                task.GetAwaiter().GetResult();
+                answer = task.GetType().GetProperty("Result").GetValue(task);
+            }
+            calls.Add(new
+            {
+                Method = method,
+                Request = Convert.ToBase64String(Protobuf.MessageExtensions.ToByteArray(request)),
+                Response = Convert.ToBase64String(Protobuf.MessageExtensions.ToByteArray((Protobuf.IMessage)answer))
+            });
+        }
+
+        const string table = "Bullet";
+        Record("ListParams", new Wire.ListParamsRequest());
+        foreach (var name in new[] { table, "Unknown" })
+            Record("DescribeParam", new Wire.DescribeParamRequest { ParamName = name }, name);
+        foreach (var vanilla in new[] { false, true })
+        {
+            Record("ListParamRows", new Wire.ListParamRowsRequest { ParamName = table, Vanilla = vanilla }, table, vanilla);
+            Record("GetParamRow", new Wire.GetParamRowRequest { ParamName = table, RowIndex = 1, Vanilla = vanilla }, table, 1, vanilla);
+        }
+        Record("GetParamRows", new Wire.GetParamRowsRequest { ParamName = table, RowId = 100 }, table, 100, false);
+        Record("GetParamRow", new Wire.GetParamRowRequest { ParamName = table, RowIndex = -5 }, table, -5, false);
+        foreach (var (index, field) in new[] { (-1, "life"), (1, "missing"), (1, "life"), (1, "life") })
+        {
+            var cell = new Wire.SetParamCellRequest { ParamName = table, RowIndex = index, FieldName = field, Value = "42.5" };
+            Record("SetParamCell", cell, table, index, field, cell.Value);
+        }
+        Record("GetParamRow", new Wire.GetParamRowRequest { ParamName = table, RowIndex = 1 }, table, 1, false);
+        return calls.ToArray();
+    }
 }

@@ -4,15 +4,13 @@ use std::sync::Arc;
 
 use sb_contract::{Call, Descriptor, Project, TaskId};
 use sb_core::app_host::{self, Version};
-use sb_edit::Edit;
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
 
 use super::super::access::{self, Selected};
 use super::super::capture_mode::CaptureMode;
 use super::super::editors::{self, EditorPart, EDITORS};
-use super::super::tool::{Hints, Kind, Tool, ToolCall, ToolError, ToolResult};
-use super::vanilla::refused;
+use super::super::tool::{Hints, Kind, Tool, ToolCall, ToolResult};
 
 pub(super) fn tools() -> Vec<Tool> {
     let status = Tool::reads(
@@ -133,16 +131,7 @@ fn undo(call: &ToolCall) -> ToolResult<Value> {
     call.require_edits()?;
     call.project()?;
     let part = editors::require_part(&call.host().shared, editor)?;
-    let undone = call.edit(|project| {
-        part.require(project)?;
-        let history = part.history(project, call)?;
-        // One that is being dragged isn't in the history
-        project.take_back()?;
-        let next = project.steps(history).undo.into_iter().next();
-        let next = next.ok_or_else(|| ToolError::new(part.nothing_to_undo()))?;
-        project.undo(history).map_err(refused)?;
-        Ok(next.name)
-    })?;
+    let undone = part.undo(call)?;
     let unnamed = "(unnamed action)".to_owned();
     Ok(json!({ "undone": if undone.is_empty() { unnamed } else { undone } }))
 }

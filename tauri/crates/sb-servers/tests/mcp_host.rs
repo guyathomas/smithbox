@@ -1,6 +1,9 @@
 //! `tests/fixtures/mcp_host` is made by `parity-app/Generators/CoreMcpHost.cs`: what the C# program's server answers, with
 //! a small project of Sekiro. The rest is what the Rust server does with clients and settings that do something else.
 
+mod mcp_data;
+mod mcp_scene;
+mod mcp_scripts;
 mod support;
 
 use std::collections::{BTreeMap, HashMap};
@@ -989,7 +992,11 @@ impl EditorPart for Maps {
     fn check(&self, call: &ToolCall) -> ToolResult<Checked> {
         let file = call.trimmed("file").ok_or_else(|| ToolError::new("Give a map."))?.to_owned();
         let issue = |is_error: bool| Issue {
-            is_error,
+            severity: if is_error {
+                sb_servers::mcp_host::IssueSeverity::Error
+            } else {
+                sb_servers::mcp_host::IssueSeverity::Warning
+            },
             file: Some(file.clone()),
             location: None,
             kind: "Name".to_owned(),

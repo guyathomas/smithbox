@@ -45,6 +45,22 @@ pub trait EditorPart: Send + Sync {
     /// How `save` calls changes and files of this editor: `("text", "text file(s)")`.
     fn words(&self) -> (&'static str, &'static str);
 
+    /// Undo a step, usually the most recent one in the active view.
+    fn undo(&self, call: &ToolCall) -> ToolResult<String> {
+        use super::tools::vanilla::refused;
+        use sb_edit::Edit;
+        call.edit(|project| {
+            self.require(project)?;
+            let history = self.history(project, call)?;
+            // One that is being dragged isn't in the history
+            project.take_back()?;
+            let next = project.steps(history).undo.into_iter().next();
+            let next = next.ok_or_else(|| ToolError::new(self.nothing_to_undo()))?;
+            project.undo(history).map_err(refused)?;
+            Ok(next.name)
+        })
+    }
+
     fn nothing_to_undo(&self) -> &'static str {
         "There is nothing to undo."
     }
@@ -79,9 +95,17 @@ pub struct Checked {
     pub issues: Vec<Issue>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum IssueSeverity {
+    Error,
+    Warning,
+    Note,
+}
+
 #[derive(Debug, Clone)]
 pub struct Issue {
-    pub is_error: bool,
+    pub severity: IssueSeverity,
     pub file: Option<String>,
     pub location: Option<String>,
     pub kind: String,

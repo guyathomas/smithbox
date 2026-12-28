@@ -86,7 +86,7 @@ impl EditorPart for ParamPart {
 }
 
 /// Without regard to case. A miss lists similar names.
-fn require_param<'a>(bank: &'a Bank, name: &str) -> ToolResult<&'a ParamDoc> {
+pub(super) fn require_param<'a>(bank: &'a Bank, name: &str) -> ToolResult<&'a ParamDoc> {
     let name = name.trim();
     if name.is_empty() {
         return Err(ToolError::new("A param name is required."));
@@ -121,7 +121,7 @@ fn row_id(item: &str, given: &str) -> ToolResult<i32> {
 }
 
 /// Nothing for a name that says nothing.
-fn name_of(doc: &ParamDoc, index: usize) -> Option<&str> {
+pub(super) fn name_of(doc: &ParamDoc, index: usize) -> Option<&str> {
     doc.param().rows()[index].name.as_deref().filter(|name| !name.trim().is_empty())
 }
 
@@ -130,7 +130,7 @@ fn first_row(doc: &ParamDoc, id: i32) -> Option<usize> {
 }
 
 /// Numbers as .NET writes them, bytes as hexadecimal digits.
-fn cell_text(value: &Cell) -> String {
+pub(super) fn cell_text(value: &Cell) -> String {
     match value {
         Cell::Bytes(bytes) => bytes.iter().map(|byte| format!("{byte:02X}")).collect(),
         value => value.to_string(),
