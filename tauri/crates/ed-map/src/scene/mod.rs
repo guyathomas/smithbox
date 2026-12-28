@@ -172,10 +172,22 @@ fn failed(error: impl std::fmt::Display) -> AppError {
 /// A disconnected viewport for one capture when no panel is mounted.
 /// The caller owns this lease and releases it with editor::release.
 pub fn open_capture(cx: &TaskContext, view: u32) -> Result<ViewportId> {
-    open(cx.clone(), OpenMapViewport { view })
+    open_view(cx.clone(), OpenMapViewport { view }, false)
 }
 
 fn open(cx: TaskContext, args: OpenMapViewport) -> Result<ViewportId> {
+    open_view(cx, args, true)
+}
+
+/// Before the desktop releases an outgoing panel, keep its take and disarm tools that capture a click.
+pub fn retire_viewport(project: &mut Project, id: ViewportId) {
+    ed_preview::clips::preserve_recording(project, id);
+    if let Some(view) = editor::last_retiring_view(project, id, EDITOR) {
+        capture::close(project, view);
+    }
+}
+
+fn open_view(cx: TaskContext, args: OpenMapViewport, interactive: bool) -> Result<ViewportId> {
     let (game, tools, instance) = cx.edit(|project| {
         let instance = project.parts.get::<MapViews>()?.get(args.view)?.instance();
         let game = project.parts.get::<ProjectModel>()?.profile.project_type;
@@ -215,7 +227,10 @@ fn open(cx: TaskContext, args: OpenMapViewport) -> Result<ViewportId> {
         if project.parts.get::<MapViews>()?.get(args.view)?.instance() != instance {
             return Err(AppError::not_found("The map view was closed while loading the viewport"));
         }
-        ed_preview::clips::attach(project, id, &scene.stage.viewport, clip_placement, &scene.playback);
+        // A detached capture has no recorder UI and cannot adopt an unsaved camera take.
+        if interactive {
+            ed_preview::clips::attach(project, id, &scene.stage.viewport, clip_placement, &scene.playback);
+        }
         ed_preview::animation::attach(project, id, &scene.animation);
         let panels = project.parts.get_or_default::<Views>().open.entry(args.view).or_default();
         panels.retain(|entry| entry.strong_count() > 0);

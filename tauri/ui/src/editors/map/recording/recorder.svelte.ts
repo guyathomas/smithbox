@@ -7,16 +7,18 @@ import type { CameraStatus, ClipFile, ClipInfo, ViewportId } from '../../../bind
 const shortcut = 'MapEditor_Camera_Record_Toggle'
 const mounted = new SvelteMap<string, Recorder>()
 
-/** Keep the take and transport with the view while the Tools panel is closed. Poll only active
- * recordings and playback. A late poll must never bring a stopped recording back. */
+/** Keep the take and transport with the view while the Tools panel is closed. A late poll
+ * must never bring a stopped recording back. A previous panel may still be saving a clip. */
 export class Recorder {
   armed = $state(false)
-  busy = $state(false)
+  private running = $state(false)
   status = $state.raw<CameraStatus>({ mode: 'Idle', name: '', seconds: 0, samples: 0 })
+  busy = $derived(this.running || this.status.mode === 'Saving')
   error = $state.raw<ApiError>()
   message = $state('')
   revision = $state(0)
   active = $derived(this.status.mode === 'Recording' || this.status.mode === 'Playing')
+  polling = $derived(!this.running && (this.active || this.status.mode === 'Saving'))
   hasTake = $derived(this.status.mode === 'Recording' || this.status.mode === 'Unsaved')
   key = $derived(keyText(shortcut) || t('MAP_CameraRecord_Record_Header'))
   private current = $state.raw<ClipInfo>()
@@ -34,6 +36,7 @@ export class Recorder {
     try {
       const next = await this.api.call('preview/clips/status', this.viewport)
       if (id === this.sequence) {
+        if (this.status.mode === 'Saving' && next.mode === 'Idle') this.revision++
         this.status = next
         if (next.mode !== 'Playing') this.current = undefined
       }
@@ -44,7 +47,7 @@ export class Recorder {
 
   private action(job: () => Promise<void>) {
     if (this.busy) return this.last
-    this.busy = true
+    this.running = true
     this.error = undefined
     this.message = ''
     this.sequence++
@@ -54,7 +57,7 @@ export class Recorder {
       })
       .finally(async () => {
         await this.update()
-        this.busy = false
+        this.running = false
       })
     return this.last
   }
@@ -145,7 +148,7 @@ export function mountRecorder(api: ProjectApi, id: () => ViewportId | undefined,
   })
   $effect(() => {
     const value = recorder
-    if (!value?.active || value.busy) return
+    if (!value?.polling) return
     let disposed = false
     let timer: ReturnType<typeof setTimeout>
     const poll = async () => {

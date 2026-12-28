@@ -318,6 +318,10 @@ active animation. All 33 Time Act editing tests passed.
 Backup searches can be cancelled. Changing either saved folder invalidates the search
 and its confirmation. The UI tests include a path change with the same project ID.
 
+A new desktop page retires the previous page’s viewports. Recording saves follow the
+interactive panel across reloads. A detached capture leaves a recovered take alone.
+The last retired map panel releases its pending placement.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

@@ -120,6 +120,11 @@ impl Entry {
 }
 
 impl Tasks {
+    /// Includes queued tasks and tasks whose results have already been collected.
+    pub fn last_issued(&self) -> TaskId {
+        TaskId(self.next.load(Relaxed))
+    }
+
     /// Those running or waiting, and those whose result hasn't been fetched.
     pub fn list(&self) -> Vec<TaskInfo> {
         self.entries.lock().values().map(|entry| entry.info.lock().clone()).collect()

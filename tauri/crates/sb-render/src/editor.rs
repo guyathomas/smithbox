@@ -12,7 +12,7 @@ use std::sync::{Arc, Weak};
 use std::time::Duration;
 
 use parking_lot::Mutex;
-use sb_contract::{AppError, Host, Part, Project, Result, TaskContext};
+use sb_contract::{AppError, Host, Part, Project, Result, TaskContext, TaskId};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::ProjectModel;
 use sb_resources::material_definitions::{Definitions, MaterialPreview};
@@ -124,6 +124,7 @@ struct Scenes {
     assets: Weak<Assets>,
     history: history::History,
     views: HashMap<ViewportId, Lease>,
+    retired_through: u32,
 }
 
 impl Part for Scenes {}
@@ -138,6 +139,7 @@ type State = dyn Any + Send + Sync;
 struct Lease {
     host: Weak<Host>,
     id: ViewportId,
+    opened_by: TaskId,
     editor: &'static str,
     view: u32,
     focused: bool,
@@ -182,16 +184,35 @@ pub fn open_view<S: Any + Send + Sync, O: ViewportOwner>(
         viewport_host::close(cx.host(), id);
         return Err(AppError::internal("No viewport state"));
     };
-    let lease =
-        Lease { host: Arc::downgrade(&stage.host), id, editor, view, focused: false, state: Arc::downgrade(&state) };
+    let lease = Lease {
+        host: Arc::downgrade(&stage.host),
+        id,
+        opened_by: cx.id(),
+        editor,
+        view,
+        focused: false,
+        state: Arc::downgrade(&state),
+    };
     cx.check()?;
-    cx.edit(|project| {
-        project.parts.get_or_default::<Scenes>().views.insert(id, lease);
-        Ok(id)
-    })
+    cx.edit(|project| project.parts.get_or_default::<Scenes>().insert(lease))
 }
 
 impl Scenes {
+    // Detached captures have no page. Their caller owns their lifetime.
+    fn expired(&self, task: TaskId) -> bool {
+        task.0 != 0 && task.0 <= self.retired_through
+    }
+
+    fn insert(&mut self, lease: Lease) -> Result<ViewportId> {
+        // A queued or slow open from the old page can finish after its replacement.
+        if self.expired(lease.opened_by) {
+            return Err(AppError::cancelled());
+        }
+        let id = lease.id;
+        self.views.insert(id, lease);
+        Ok(id)
+    }
+
     fn focus(&mut self, id: ViewportId) -> Result<()> {
         let lease = self
             .views
@@ -237,7 +258,15 @@ fn focus_is_local_to_one_editor_view_and_expires_with_its_lease() {
     let other: Arc<State> = Arc::new(());
     let mut open = |id, editor, view, state: &Arc<State>| {
         let id = ViewportId(id);
-        let lease = Lease { host: Weak::new(), id, editor, view, focused: false, state: Arc::downgrade(state) };
+        let lease = Lease {
+            host: Weak::new(),
+            id,
+            opened_by: TaskId(id.0),
+            editor,
+            view,
+            focused: false,
+            state: Arc::downgrade(state),
+        };
         scenes.views.insert(id, lease);
         id
     };
@@ -294,6 +323,85 @@ pub fn release(project: &mut Project, id: ViewportId) -> Result<()> {
         scenes.views.remove(&id);
     }
     Ok(())
+}
+
+/// A replaced desktop page cannot release its own panels. Mark its opens obsolete under the same project lock
+/// that registers a lease. Keep detached captures and anything opened by the replacement.
+pub fn release_page(project: &mut Project, through: TaskId, before_release: impl Fn(&mut Project, ViewportId)) {
+    let scenes = project.parts.get_or_default::<Scenes>();
+    scenes.retired_through = scenes.retired_through.max(through.0);
+    let old: Vec<_> =
+        scenes.views.values().filter(|lease| scenes.expired(lease.opened_by)).map(|lease| lease.id).collect();
+    for id in old {
+        before_release(project, id);
+        let _ = release(project, id);
+    }
+}
+
+/// In a page release callback, retire a view's shared input only with its last interactive panel.
+/// A detached capture has no input, and a replacement page can already have its own panel.
+pub fn last_retiring_view(project: &Project, id: ViewportId, editor: &str) -> Option<u32> {
+    let scenes = project.parts.get::<Scenes>().ok()?;
+    let panel = scenes.views.get(&id)?;
+    if panel.editor != editor || !scenes.expired(panel.opened_by) {
+        return None;
+    }
+    let other = scenes
+        .views
+        .values()
+        .any(|lease| lease.id != id && lease.editor == editor && lease.view == panel.view && lease.opened_by.0 != 0);
+    (!other).then_some(panel.view)
+}
+
+#[test]
+fn replacing_the_page_releases_only_its_leases_and_rejects_late_opens() {
+    use sb_contract::{ErrorCode, Registry, Shared};
+
+    let host = Host::new(Shared::default(), Registry::default());
+    let state: Arc<State> = Arc::new(());
+    let lease = |id, task| Lease {
+        host: Weak::new(),
+        id: ViewportId(id),
+        opened_by: TaskId(task),
+        editor: "map",
+        view: 0,
+        focused: false,
+        state: Arc::downgrade(&state),
+    };
+    let id = host.add_project(|_| Ok(())).unwrap();
+    host.edit_project(id, |project| {
+        let scenes = project.parts.get_or_default::<Scenes>();
+        scenes.insert(lease(1, 0))?; // Detached MCP capture.
+        let old = scenes.insert(lease(2, 3))?;
+        scenes.focus(old)?;
+        let fresh = scenes.insert(lease(3, 5))?;
+        release_page(project, TaskId(4), |project, viewport| {
+            assert_eq!(viewport, old);
+            assert!(check_open(project, old).is_ok(), "save transient state before release");
+            assert_eq!(last_retiring_view(project, old, "map"), None, "replacement already open");
+        });
+        assert!(check_open(project, old).is_err());
+        assert_eq!(lookup(project, "map", 0)?, fresh);
+        check_open(project, ViewportId(1))?;
+        // Out-of-order cleanup must never move the boundary backwards.
+        release_page(project, TaskId(2), |_, _| panic!("no remaining leases belong to this page"));
+        let scenes = project.parts.get_mut::<Scenes>()?;
+        assert_eq!(scenes.insert(lease(4, 4)).unwrap_err().code, ErrorCode::Cancelled);
+        let reopened = scenes.insert(lease(5, 6))?;
+        assert_eq!(lookup(project, "map", 0)?, reopened);
+        let last = std::cell::Cell::new(0);
+        release_page(project, TaskId(6), |project, viewport| {
+            assert_eq!(last_retiring_view(project, viewport, "model"), None);
+            if last_retiring_view(project, viewport, "map") == Some(0) {
+                last.set(last.get() + 1);
+            }
+        });
+        assert_eq!(last.get(), 1);
+        check_open(project, ViewportId(1))?;
+        assert_eq!(last_retiring_view(project, ViewportId(1), "map"), None);
+        Ok(())
+    })
+    .unwrap();
 }
 
 /// Frame an object's bounds on the render thread.

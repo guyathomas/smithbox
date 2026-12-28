@@ -53,3 +53,14 @@ pub fn host(shared: Shared) -> Arc<Host> {
     register(&mut registry);
     Host::new(shared, registry)
 }
+
+/// Only the desktop shell has one page that replaces another. HTTP clients can reconnect independently.
+pub fn release_desktop_viewports(host: &Host, through: sb_contract::TaskId) {
+    for project in host.projects() {
+        // A project closed in the meantime has already dropped its leases.
+        let _ = host.edit_project(project, |project| {
+            sb_render::editor::release_page(project, through, ed_map::scene::retire_viewport);
+            Ok(())
+        });
+    }
+}

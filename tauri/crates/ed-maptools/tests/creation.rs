@@ -1,6 +1,10 @@
 //! Creation commands use the editor's actual project, map and undo history.
 mod support;
 
+#[allow(dead_code)] // This fixture only needs the camera and the project lease.
+#[path = "../../sb-render/tests/common/editor.rs"]
+mod editor;
+
 use ed_map::session::MapSession;
 use sb_contract::ProjectType;
 use sb_fields::Value as Field;
@@ -105,6 +109,52 @@ fn edit(w: &World, id: &Value, path: &str, text: &[&str]) -> Value {
 
 fn point(w: &World, op: Value) {
     w.call("map/create/point", action(w, op));
+}
+
+#[test]
+fn replacing_the_desktop_page_disarms_point_placement_only_for_the_last_panel() {
+    use sb_render::editor::{check_open, release, release_page};
+    use sb_render::presenter::ViewportId;
+    let w = world();
+    if !editor::with_card(&w.host) {
+        return;
+    }
+    let open = || serde_json::from_value::<ViewportId>(w.call("map/viewport/open", json!({"view":0}))).unwrap();
+    let retire = |through| {
+        w.host
+            .edit_project(w.id, |p| {
+                release_page(p, through, ed_map::scene::retire_viewport);
+                Ok(())
+            })
+            .unwrap();
+    };
+    let old = open();
+    let through = w.host.shared.tasks().last_issued();
+    let current = open();
+    let id = template(&w, "Part", "Enemy", None);
+    point(&w, json!({"kind":"Arm"}));
+    point(&w, json!({"kind":"At","point":[1,2,3]}));
+    let stale = action(&w, json!({"kind":"Place"}));
+    retire(through);
+    assert_eq!(status(&w)["placement"]["armed"], true);
+    let cx = sb_contract::TaskContext::detached(&w.host, Some(w.id));
+    let detached = ed_map::scene::open_capture(&cx, 0).unwrap();
+    retire(w.host.shared.tasks().last_issued());
+    cx.edit(|p| {
+        assert!(check_open(p, old).is_err());
+        assert!(check_open(p, current).is_err());
+        assert!(ed_maptools::capture::current(p, 0).is_none());
+        check_open(p, detached)?;
+        release(p, detached)
+    })
+    .unwrap();
+    let next = open();
+    let page = status(&w);
+    assert_eq!(page["id"], id);
+    assert_eq!(page["placement"]["armed"], false);
+    assert!(page["placement"]["point"].is_null());
+    assert!(w.try_call("map/create/point", stale).is_err());
+    cx.edit(|p| release(p, next)).unwrap();
 }
 
 #[test]
