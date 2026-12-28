@@ -1,39 +1,23 @@
-<!-- What the cut shows in the viewport, and what it plays (`CutsceneFiltersTool.cs`). The draw groups and what the effects
-     are doing come with script-cutscene-viewport. -->
+<!-- What the cut shows in the viewport, and what it plays (CutsceneFiltersTool.cs). -->
 <script lang="ts">
   import { Checkbox, Section, t } from '$lib/kit'
-  import { settingsOf } from '$lib/shell'
+  import { display, overlays, playback, scene, type Row } from '../viewport/display'
+  import Groups from '../viewport/Groups.svelte'
+  import { useScene } from '../viewport/live.svelte'
 
-  const scene = [
-    ['CutsceneEditor_Load_Map', 'CUTSCENE_FiltersTool_Map'],
-    ['CutsceneEditor_Map_Load_Assets', 'CUTSCENE_FiltersTool_Map_Assets'],
-    ['CutsceneEditor_Map_Load_Characters', 'CUTSCENE_FiltersTool_Map_Characters'],
-    ['CutsceneEditor_Load_Models', 'CUTSCENE_FiltersTool_Models'],
-  ] as const
-  const overlays = [
-    ['CutsceneEditor_Display_Camera_Path', 'CUTSCENE_FiltersTool_Camera_Path'],
-    ['CutsceneEditor_Display_Camera', 'CUTSCENE_FiltersTool_Camera'],
-    ['CutsceneEditor_Display_Markers', 'CUTSCENE_FiltersTool_Markers', 'CUTSCENE_Menu_Display_Markers_TT'],
-    ['CutsceneEditor_Display_Subtitles', 'CUTSCENE_FiltersTool_Subtitles', 'CUTSCENE_Menu_Display_Subtitles_TT'],
-    ['CutsceneEditor_Display_Fades', 'CUTSCENE_FiltersTool_Fades'],
-    ['CutsceneEditor_Display_Effects', 'CUTSCENE_FiltersTool_Effects'],
-  ] as const
-  const playback = [
-    ['CutsceneEditor_Play_Voices', 'CUTSCENE_FiltersTool_Voices', 'CUTSCENE_Menu_Play_Voices_TT'],
-    ['CutsceneEditor_Play_Sounds', 'CUTSCENE_FiltersTool_Sounds', 'CUTSCENE_Menu_Play_Sounds_TT'],
-  ] as const
-  type Row = (typeof scene | typeof overlays | typeof playback)[number]
-  const settings = settingsOf([...scene, ...overlays, ...playback].map(([key]) => key))
-  const ofMap = ['CutsceneEditor_Map_Load_Assets', 'CutsceneEditor_Map_Load_Characters']
+  const options = display()
+  const live = useScene()
+  const picture = $derived(live.active?.picture)
+  const stats = $derived(live.active?.overlay?.effects)
 </script>
 
 {#snippet boxes(rows: readonly Row[])}
-  {#each rows as [key, text, tip] (key)}
+  {#each rows as [key, text, , tip] (key)}
     <Checkbox
-      checked={settings.values[key] ?? false}
-      disabled={ofMap.includes(key) && !settings.values.CutsceneEditor_Load_Map}
-      onchange={(on) => settings.set({ [key]: on })}
-      tip={t(tip ?? `${text}_TT`)}
+      checked={options.checked(key)}
+      disabled={options.disabled(key)}
+      onchange={() => options.toggle(key)}
+      tip={t(tip ?? text + '_TT')}
     >
       {t(text)}
     </Checkbox>
@@ -45,11 +29,26 @@
   <Section title={t('CUTSCENE_FiltersTool_Scene_Header')} tip={t('CUTSCENE_FiltersTool_Scene_Header_TT')}>
     {@render boxes(scene)}
   </Section>
+  <Section title={t('CUTSCENE_FiltersTool_Draw_Groups_Header')} tip={t('CUTSCENE_FiltersTool_Draw_Groups_Header_TT')}>
+    {#if live.active && picture?.scenery}
+      <Groups map={picture.scenery} choose={live.active.choose} />
+    {:else}<p>{t('CUTSCENE_FiltersTool_Groups_No_Map')}</p>{/if}
+  </Section>
   <Section title={t('CUTSCENE_FiltersTool_Overlays_Header')} tip={t('CUTSCENE_FiltersTool_Overlays_Header_TT')}>
     {@render boxes(overlays)}
+    {#if options.checked('CutsceneEditor_Display_Effects') && picture?.cut != null}
+      {#if picture.effects === null}<p>{t('CUTSCENE_FiltersTool_Effects_No_Fx')}</p>
+      {:else if !picture.effects}<p>{t('CUTSCENE_FiltersTool_Effects_None')}</p>
+      {:else if stats}<p>
+          {t('CUTSCENE_FiltersTool_Effects_Status', picture.effects, stats.active, stats.particles, stats.missing)}
+        </p>{/if}
+    {/if}
   </Section>
   <Section title={t('CUTSCENE_FiltersTool_Playback_Header')} tip={t('CUTSCENE_FiltersTool_Playback_Header_TT')}>
     {@render boxes(playback)}
+    {#if (options.checked('CutsceneEditor_Play_Voices') || options.checked('CutsceneEditor_Play_Sounds')) && picture?.cut != null && !picture.audio}
+      <p>{t('CUTSCENE_FiltersTool_No_Sound')}</p>
+    {/if}
   </Section>
 </div>
 
@@ -60,7 +59,6 @@
     gap: 0.7rem;
     padding: 0.4rem;
   }
-
   p {
     margin: 0;
   }

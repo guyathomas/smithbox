@@ -19,12 +19,17 @@ sb-io.workspace = true
 sb-maps.workspace = true
 sb-msb.workspace = true
 sb-resources.workspace = true
+sb-assets.workspace = true
+sb-collision = { path = "../sb-collision" }
+sb-render.workspace = true
+sb-viewport = { path = "../sb-viewport" }
 sb-scripts.workspace = true
 ed-gparam.workspace = true
 ed-map.workspace = true
 ed-param.workspace = true
-ed-preview.workspace = true
 ed-project.workspace = true
+ed-preview.workspace = true
+ed-sound.workspace = true
 ed-text.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true

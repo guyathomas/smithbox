@@ -53,7 +53,8 @@ test('from a project to the saved cutscene', async ({ page }) => {
   await project.picture(page, '2-camera')
 
   // Back to the cut, with one step for the key and one for the event
-  await timeline.getByRole('application').click({ position: { x: 700, y: 200 } })
+  // Focus without moving the playhead. Docking the viewport can change the timeline width.
+  await timeline.getByRole('application').focus()
   await page.keyboard.press('Escape')
   await expect(properties.getByText('Key at frame 15')).toBeHidden()
   await expect(properties.getByText('Camera Clip', { exact: true })).toBeVisible()

@@ -38,7 +38,7 @@ export const listOutdated =
     return event.kind === 'files-changed' && event.project === project ? 'rows' : undefined
   }
 
-/** The clock of the cut that a view shows, in frames. The viewport gets one in Rust with script-cutscene-viewport. */
+/** The clock of the cut that a view shows, in frames. The native clock follows this playhead between seeks. */
 export class Clock {
   at = $state(0)
   playing = $state(false)
@@ -46,13 +46,15 @@ export class Clock {
   last = $state(0)
   framerate = $state(30)
   /** What it was last for. */
-  cut: number | null = null
+  doc = $state<number>()
+  cut = $state<number | null>(null)
 
   /** Another cut begins at its start, and plays on if the last one did. */
-  show = ({ id, frames, framerate }: { id: number; frames: number; framerate: number }) => {
+  show = ({ id, frames, framerate }: { id: number; frames: number; framerate: number }, doc?: number) => {
     ;[this.last, this.framerate] = [Math.max(frames - 1, 0), framerate]
-    if (id !== this.cut) this.at = 0
+    if (doc !== this.doc || id !== this.cut) this.at = 0
     else if (this.at > this.last) this.at = this.last
+    this.doc = doc
     this.cut = id
   }
 
@@ -114,7 +116,8 @@ export function useCutscenes() {
   })
   $effect(() => {
     const cut = answer.value?.cut
-    if (cut) untrack(() => clockOf(api.id, view.view).show(cut))
+    const doc = answer.value?.cutscene?.doc
+    if (cut) untrack(() => clockOf(api.id, view.view).show(cut, doc))
   })
   return {
     api,

@@ -4,8 +4,6 @@
 keys, the placement of a cut, and its actors. C#: `Editors/Cutscene Editor/{Framework,GUI,Tools,Data}`. What reads, changes and
 saves cutscenes is in `ed-cutscene/src/core` ([script-cutscene-core](script-cutscene-core.md)).
 
-There is no 3D view yet: that is script-cutscene-viewport, with everything under "Left to others".
-
 ## Where
 
 - `views`: what each view shows and has selected, and links. `scene`: what the Havok files and maps say of a cut, kept by the file
@@ -30,6 +28,8 @@ There is no 3D view yet: that is script-cutscene-viewport, with everything under
 | `cutscene/camera*` | The mode and the keys of a camera, and clips recorded in the Map Editor |
 | `cutscene/placement*`, `cutscene/maps`, `cutscene/map/objects` | Moving a cut, and what stands in the map |
 | `cutscene/actors*`, `cutscene/characters`, `cutscene/character/read`, `cutscene/param-rows` | The actors |
+| `cutscene/viewport/{open,sync,finish}` | Open a view, update its scene and finish a pending gizmo edit |
+| `cutscene/viewport/{pose,overlay,choose}` | Move playback, read the displayed frame and change preview choices or camera keys |
 
 Properties are the sources of `ui/props`. An edit there is a step of the view's history, through `bank::prepare`.
 
@@ -38,11 +38,9 @@ Properties are the sources of `ui/props`. An edit there is a step of the view's 
 - A name, a number and a text apply when their field is left. Dialogs with several fields apply with their button.
 - An animation is a list to search in "Add Actor", as are the character and the param row.
 
-## Left to others
+## Viewport
 
-script-cutscene-viewport: the 3D view with models, sounds, fades and effects; the handles; "Key From View" and "Pick in Viewport";
-the section "Move Actor"; the draw groups and the status of effects in Filters; the tool Character Preview. The clock is in
-the page (`Clock` in `shared.svelte.ts`); the viewport gets one in Rust.
+See [script-cutscene-viewport](script-cutscene-viewport.md) for actor animation, the map, camera keys, gizmos, effects, audio and playback.
 
 ## Tests
 
@@ -57,6 +55,6 @@ Nothing was compared with the running C# program, and no cutscene of a real game
 - The cutscenes, cuts, events, actors and maps of an installed game are as in the C# program, one with `cutscenebnd` and one with
   `remobnd`.
 - Playback runs at the speed of the game, goes on with the next cut, and loops.
-- W32 in [PROGRESS](../PROGRESS.md): Change Length, a new actor (all three kinds) and camera keys, saved, play in the game.
+- For [W32](../PROGRESS/to-verify.md), save changes to length, new actors of all three kinds and camera keys. Check playback in the game.
 - A cut moved with "Cut Placement" to where the player stands is there in the game.
 - The first "Add Event" reads every cutscene for its templates: how long it takes.

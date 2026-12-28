@@ -5,6 +5,9 @@
   import { Button, RangeField, Section, Select, t, Table, tooltip } from '$lib/kit'
   import { PropertyGrid } from '$lib/props'
   import type { CameraClipFormat, CameraKeyCurve, CameraKeysMode, ShownCut } from '../../../bindings/ed-cutscene/ui'
+  import { settingsOf } from '$lib/shell'
+  import { useScene } from '../viewport/live.svelte'
+  import Gizmo from '../viewport/Gizmo.svelte'
   import RecordedClip from './RecordedClip.svelte'
   import { run, short, vector, type Cutscenes } from './shared.svelte'
 
@@ -28,6 +31,13 @@
   const playhead = $derived(Math.round(clock.at))
   const last = $derived(Math.max((camera?.clip?.frames ?? cut.frames) - 1, 0))
   const key = $derived(camera?.keys.find(({ frame }) => frame === camera.key))
+  const live = useScene()
+  const options = settingsOf(['CutsceneEditor_Look_Through_Camera'])
+  const through = $derived(options.values.CutsceneEditor_Look_Through_Camera ?? false)
+  const fromView = (camera: number) => {
+    if (!through && live.active?.picture.cut === cut.id)
+      run(live.active.choose({ kind: 'Key', camera, frame: playhead }))
+  }
   let every = $state(15)
 
   const modes: CameraKeysMode[] = ['Vanilla', 'Offset', 'Keyed']
@@ -95,7 +105,7 @@
             onchange={(value) => void (every = value)}
             bare
           />
-          <div>
+          <div class="convert">
             <Button
               tip={t('CUTSCENE_Keys_Convert_TT')}
               onclick={() => run(api.call('cutscene/camera/convert', { ...ofCamera(id), every }))}
@@ -121,6 +131,14 @@
             {t('CUTSCENE_Keys_Add')}
           </Button>
           <Button
+            icon="Camera"
+            tip={t('CUTSCENE_Keys_From_View_TT')}
+            disabled={through ? t('CUTSCENE_Keys_From_View_Disabled_TT') : live.active?.picture.cut !== cut.id}
+            onclick={() => fromView(id)}
+          >
+            {t('CUTSCENE_Keys_From_View')}
+          </Button>
+          <Button
             icon="Times"
             disabled={!key}
             onclick={() => key && run(api.call('cutscene/camera/keys/delete', { ...ofCamera(id), frame: key.frame }))}
@@ -129,6 +147,7 @@
           </Button>
           <span class="muted">{t('CUTSCENE_Keys_Count', keys.length)}</span>
         </div>
+        {#if key}<Gizmo />{/if}
         {#if keys.length}
           <div class="table">
             <Table {columns} label={t('CUTSCENE_Keys_Count', keys.length)} count={keys.length}>
@@ -205,6 +224,18 @@
     grid-template-columns: 8rem minmax(0, 1fr);
     align-items: center;
     gap: 0.3rem;
+  }
+
+  .convert :global(button) {
+    max-width: 100%;
+    min-height: var(--kit-control);
+    height: auto;
+  }
+
+  .convert :global(.kit-cut) {
+    padding-block: 0.16rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .wide {

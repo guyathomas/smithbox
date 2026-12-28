@@ -4,6 +4,7 @@
   import { Button, Combo, ErrorPanel, RangeField, Section, t } from '$lib/kit'
   import { run, short, useCutscenes, vector } from '../ui/shared.svelte'
   import Vector from '../ui/Vector.svelte'
+  import Pick from '../viewport/Pick.svelte'
   import { useMapObjects } from './objects.svelte'
 
   const cutscenes = useCutscenes()
@@ -110,6 +111,22 @@
     </Section>
     <Section title={t('CUTSCENE_Place_Actions_Header')} tip={t('CUTSCENE_Place_Actions_Header_TT')}>
       <div class="buttons">
+        <Pick
+          tool="Place"
+          cut={shown.cut}
+          onpick={(point) => {
+            position = point
+            apply()
+          }}
+        />
+        <Button
+          disabled={shown.placement === null}
+          tip={t('CUTSCENE_Place_Gizmo_TT')}
+          onclick={() =>
+            shown && run(api.call('cutscene/view/select-placement', { ...ofView(), animation: shown.placement }))}
+        >
+          {t('CUTSCENE_Place_Gizmo')}
+        </Button>
         <Button primary tip={t('CUTSCENE_Place_Apply_TT')} onclick={apply}>{t('CUTSCENE_Place_Apply')}</Button>
         <Button tip={t('CUTSCENE_Place_Reset_TT')} onclick={reset}>{t('CUTSCENE_Place_Reset')}</Button>
       </div>

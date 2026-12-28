@@ -18,6 +18,7 @@
   import type { CutActors, CutsceneMapEnemy, NewActorSource } from '../../../bindings/ed-cutscene/ui'
   import { run, type Cutscenes } from '../ui/shared.svelte'
   import Vector from '../ui/Vector.svelte'
+  import Pick from '../viewport/Pick.svelte'
   import { formOf } from './form.svelte'
   import { useMapObjects } from './objects.svelte'
   import ParamRow from './ParamRow.svelte'
@@ -314,6 +315,7 @@
       bare
     />
     <div>
+      <Pick tool="Actor" cut={shown.cut} onpick={(point) => (form.position = point)} />
       <Button tip={t('CUTSCENE_Actor_Add_Front_TT')} onclick={inFront}>{t('CUTSCENE_Actor_Add_Front')}</Button>
     </div>
   </Section>

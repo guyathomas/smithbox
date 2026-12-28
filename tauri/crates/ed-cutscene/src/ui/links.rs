@@ -44,6 +44,10 @@ fn named<'a>(parameters: &'a [Parameter], name: &str) -> Option<&'a Parameter> {
     parameters.iter().find(|parameter| parameter.name.eq_ignore_ascii_case(name))
 }
 
+pub(super) fn integer(parameters: &[Parameter], name: &str) -> Option<i32> {
+    named(parameters, name).and_then(number)
+}
+
 fn role(parameters: &[Parameter], place: usize) -> Option<Role<'_>> {
     let name = parameters.get(place)?.name.as_str();
     match name.to_ascii_lowercase().as_str() {
@@ -56,7 +60,7 @@ fn role(parameters: &[Parameter], place: usize) -> Option<Role<'_>> {
         "overlaymaterialparamid" => return Some(Role::Param("OverlayMaterialParam")),
         "sfxid" => return Some(Role::Effect),
         "eventflagid" => return Some(Role::EventFlag),
-        "seid" => return Some(Role::Sound { kind: named(parameters, "seType").and_then(number) }),
+        "seid" => return Some(Role::Sound { kind: integer(parameters, "seType") }),
         _ => {}
     }
     let stem = name.strip_suffix("Id").or_else(|| name.strip_suffix("ID"))?;

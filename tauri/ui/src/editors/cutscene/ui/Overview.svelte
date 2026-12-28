@@ -4,6 +4,8 @@
   import { resource } from '$lib/api'
   import { Button, ErrorPanel, Section, t, Table } from '$lib/kit'
   import type { ShownCut } from '../../../bindings/ed-cutscene/ui'
+  import { useScene } from '../viewport/live.svelte'
+  import { status, bones } from '../viewport/status'
   import LengthDialog from './LengthDialog.svelte'
   import { run, short, vector, type Cutscenes } from './shared.svelte'
 
@@ -20,11 +22,16 @@
   const answer = resource(() => api.call('cutscene/overview', { ...ofView(), frame }), { outdated })
   const shown = $derived(answer.value)
   let resizing = $state(false)
+  const live = useScene()
+  const picture = $derived(live.active?.picture)
+  const current = $derived(picture?.cut === cut.id && picture.doc === cutscene ? picture : undefined)
+  const problems = $derived([...new Set([...(shown?.problems ?? []), ...(current?.problems ?? [])])])
 
   const columns = [
-    { id: 'name', label: t('CUTSCENE_Properties_Name') },
+    { id: 'name', label: t('CUTSCENE_Properties_Name'), share: 1.7 },
     { id: 'model', label: t('CUTSCENE_Properties_Model') },
-    { id: 'bones', label: t('CUTSCENE_Properties_Bones'), share: 0.6 },
+    { id: 'bones', label: t('CUTSCENE_Properties_Bones'), share: 0.8 },
+    { id: 'state', label: t('CUTSCENE_Properties_State') },
   ]
   const actors = $derived(shown?.actors ?? [])
   const select = (event: number) => run(api.call('cutscene/view/select-event', { ...ofView(), event }))
@@ -33,11 +40,15 @@
 {#snippet cell(index: number, column: { id: string })}
   {const actor = $derived(actors[index])}
   {#if actor}
+    {const state = $derived(current?.actors.find((row) => row.event === actor.event && row.name === actor.name)?.state)}
     {#if column.id === 'name'}
       {#if actor.event !== null}
-        <Button plain onclick={() => select(actor.event!)}>{actor.name}</Button>
+        <Button plain tip={actor.name} onclick={() => select(actor.event!)}>{actor.name}</Button>
       {:else}{actor.name}{/if}
-    {:else}{(column.id === 'model' ? actor.model : actor.bones) ?? '-'}{/if}
+    {:else if column.id === 'state'}
+      <span class={{ warning: !!state && typeof state === 'object' && 'Failed' in state }}>{status(state)}</span>
+    {:else if column.id === 'bones'}{bones(actor.bones, state)}
+    {:else}{actor.model ?? '-'}{/if}
   {/if}
 {/snippet}
 
@@ -60,7 +71,7 @@
           {t('CUTSCENE_Length_Change')}
         </Button>
       </div>
-      {#each shown.problems as problem, index (index)}<p class="warning">{problem}</p>{/each}
+      {#each problems as problem, index (index)}<p class="warning">{problem}</p>{/each}
     </Section>
     <Section title={t('CUTSCENE_Properties_Cameras', shown.cameraCount)}>
       {#each shown.cameras as { name, event, frames, fov, near, far }, index (index)}
@@ -74,7 +85,9 @@
       {/each}
     </Section>
     <Section title={t('CUTSCENE_Properties_Actors', shown.actorCount)}>
-      <Table {columns} count={actors.length} {cell} label={t('CUTSCENE_Properties_Actors', shown.actorCount)} />
+      <div class="actors">
+        <Table {columns} count={actors.length} {cell} label={t('CUTSCENE_Properties_Actors', shown.actorCount)} />
+      </div>
     </Section>
     <Section title={t('CUTSCENE_Properties_Placements', shown.placementCount)}>
       {#each shown.placements as { animation, name, position, canMove, isUnplaced, atOrigin } (animation)}
@@ -113,6 +126,15 @@
     min-height: 0;
     padding: 0.3rem;
     overflow: auto;
+  }
+
+  .actors {
+    overflow-wrap: anywhere;
+  }
+
+  .actors :global([role='cell'] button) {
+    max-width: 100%;
+    padding-inline: 0.15rem;
   }
 
   .line {

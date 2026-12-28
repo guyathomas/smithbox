@@ -140,7 +140,7 @@ pub struct CameraOfCut {
 }
 
 /// The name of a type of resources.
-pub(super) fn type_name(project: &Project, kind: i32) -> String {
+pub fn type_name(project: &Project, kind: i32) -> String {
     match name_key(kind) {
         Some(key) => words(project, &key, &[]),
         None => words(project, "CUTSCENE_Type_Unknown", &[&kind]),

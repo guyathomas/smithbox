@@ -296,14 +296,15 @@ duplicate entries excluded by the filter. Open map edits carry that identity thr
 
 ## Editor scenes and map tools
 
-Maps and models now use the same camera, lighting, previews and drawing code. The navigation editor
-works on companion files and geometry. The Map Editor can move and transform selections, edit world map data,
-transfer parts and textures, work with patrols and lists, build maps and export selected geometry.
-The Model Editor can edit collision and inspect materials. Camera clips use the shared preview library.
+The Map, Model, Cutscene and FX Editors now share the updated camera, renderer and resource loading code.
+This includes lighting and weather, collision surfaces, region icons, overlays, model previews and navigation
+editing. The Map Editor can move and transform selections, edit world map data, transfer parts and textures,
+work with patrols and lists, build maps and export selected geometry. The Model Editor can edit collision and
+inspect materials in the viewport.
 
-The [editor checks](PROGRESS/editor-checks.md) cover the corresponding workflows.
-
-Brush materials across collision bodies and build collision from a model or a drawn outline. See G113.
+The combined editor targets pass Clippy and the page passes the Svelte check. The reference comparisons include
+depth, fog, lighting and rendered effect fixtures. The [editor checks](PROGRESS/editor-checks.md) cover game
+installations and device-specific behavior. Software Vulkan results do not establish physical GPU performance.
 
 ## Local checks
 
