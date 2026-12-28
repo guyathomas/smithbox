@@ -373,6 +373,11 @@ Compare an individual clip and a chained attack using G125 and G128.
 The [battle simulator](packages/script-lua-viewport.md) reads an edited goal and displays character, target, movement
 and attack state. G130 covers changes to the active goal and scene.
 
+## Developer panel
+
+[Developer tools](packages/havok-dev-tools.md) are available in Projects when enabled in Settings. G131 covers
+creating output, checking the sources and retrying with an occupied destination.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

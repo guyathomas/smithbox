@@ -5,6 +5,7 @@
   import { Button, ContextMenu, Icon, SearchField, t, tooltip, type MenuItem } from '$lib/kit'
   import { report, shell } from '$lib/shell'
   import type { ListedProject } from '../../../bindings/sb-core/app_host'
+  import Developer from '../developer/Launcher.svelte'
   import { editor, gameName, guidOf } from './store.svelte'
   import { groupProjects } from './sidebar'
 
@@ -24,8 +25,14 @@
 
   const SETTING = 'Interface_Project_List_Collapsed_Groups'
   let collapsed = $state.raw<string[]>([])
+  let developer = $state(false)
+  let request = 0
   async function loadCollapsed() {
-    collapsed = (await callApp('settings/get', { keys: [SETTING] }))[SETTING] ?? []
+    const current = ++request
+    const settings = await callApp('settings/get', { keys: [SETTING, 'Developer_Enable_Tools'] })
+    if (request !== current) return
+    collapsed = settings[SETTING] ?? []
+    developer = !!settings.Developer_Enable_Tools
   }
   onMount(() => {
     loadCollapsed().catch(report)
@@ -131,6 +138,7 @@
     <Button icon="Download" tip={t('PROJECT_Sidebar_Import_Project_TT')} onclick={() => void editor.import()}>
       {t('PROJECT_Sidebar_Import_Project')}
     </Button>
+    {#if developer}<Developer />{/if}
   </div>
   <div class="search">
     <SearchField
