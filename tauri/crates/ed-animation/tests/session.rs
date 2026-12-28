@@ -360,3 +360,43 @@ fn presets() {
     assert!(world.call("animation/retarget/preset", outside).is_err());
     assert_eq!(animation_id(ProjectType::ER, "a000_003000"), Some(3000));
 }
+
+#[test]
+fn a_cancelled_character_read_keeps_the_previous_selection() {
+    use ed_animation::bank::{open_while, Open};
+    use sb_contract::{AppError, ErrorCode};
+    use std::cell::Cell;
+    let fixture = session("ds3");
+    let world = World::of(&fixture);
+    world.open(&fixture.character);
+    let selected = || world.read(|_, open| (open.doc, open.selected().map(|s| s.id)));
+    let before = selected();
+    let wanted = Open { name: fixture.character, clip: Some(fixture.edited), kind: None, discard: false };
+    let reading = Cell::new(false);
+    let error =
+        open_while(&world.cx(), &wanted, |_| if reading.replace(true) { Err(AppError::cancelled()) } else { Ok(()) })
+            .unwrap_err();
+    assert_eq!(error.code, ErrorCode::Cancelled);
+    assert_eq!(selected(), before);
+}
+
+#[test]
+fn a_character_open_retries_after_an_external_animation_write_during_read() {
+    use ed_animation::bank::{open_while, AnimationBank, Open};
+    use std::cell::Cell;
+    let fixture = session("ds3");
+    let world = World::of(&fixture);
+    let wanted = Open { name: fixture.character, clip: Some(fixture.edited.clone()), kind: None, discard: false };
+    let checks = Cell::new(0);
+    open_while(&world.cx(), &wanted, |project| {
+        checks.set(checks.get() + 1);
+        if checks.get() == 2 {
+            // The first read finished, but another editor published its files before this install.
+            AnimationBank::sources_changed(project);
+        }
+        Ok(())
+    })
+    .unwrap();
+    assert_eq!(checks.get(), 4);
+    assert_eq!(world.read(|_, open| open.selected().unwrap().name.clone()), fixture.edited);
+}

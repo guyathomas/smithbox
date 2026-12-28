@@ -86,8 +86,8 @@ pub(super) fn pending_files(project: &Project, always: bool) -> Result<Vec<Pendi
     let (doc, saved) = (open.doc, edited.iter().map(|version| (version.source.id, version.clone())));
     let saved: IndexMap<_, _> = saved.collect();
     Ok(vec![PendingFile::new(name, vec![doc], paths, write).on_saved(move |project| {
+        AnimationBank::sources_changed(project);
         let Ok(bank) = project.parts.get_mut::<AnimationBank>() else { return };
-        bank.saves = bank.saves.wrapping_add(1);
         if let Some(open) = bank.open.as_mut().filter(|open| open.doc == doc) {
             is_half_saved.store(false, Relaxed);
             open.stored = saved;

@@ -26,7 +26,7 @@ pub use changes::{ChangeHavokFiles, HavokFileEdit};
 pub use outline::Outlined;
 pub(crate) use outline::{above, row_now, selected_object, Node};
 pub(crate) use show::{ask, navigate, reveal, show_file, show_step};
-pub use show::{HavokLinkTo, ShowHavok};
+pub use show::{select_loaded, HavokLinkTo, ShowHavok};
 pub(crate) use views::emit;
 pub use views::{HavokEditorId, HavokView, HavokViews, OfHavokView};
 

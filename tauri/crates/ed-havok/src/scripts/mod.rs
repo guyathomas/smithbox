@@ -18,8 +18,9 @@ use sb_contract::Registry;
 
 pub use annotations::{Annotation, Annotations, Call};
 pub(crate) use bank::pending_files;
-pub use bank::{Script, Scripts};
+pub use bank::{load_paired, Paired, Script, Scripts};
 pub use check::{check, Companion, ScriptCheck, ScriptProblem, ScriptSeverity};
+pub use edit::set_text;
 pub(crate) use edit::show_step;
 pub(crate) use mentions::{find_function, is_named, naming, FoundFunction};
 pub use script_text::ScriptText;

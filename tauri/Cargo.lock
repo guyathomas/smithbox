@@ -1119,6 +1119,7 @@ version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
  "chrono",
+ "ed-map",
  "ed-preview",
  "ed-project",
  "flate2",
@@ -1137,9 +1138,11 @@ dependencies = [
  "sb-io",
  "sb-params",
  "sb-project",
+ "sb-render",
  "sb-resources",
  "sb-scripts",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "tracing",
@@ -1345,7 +1348,9 @@ dependencies = [
 name = "ed-havok"
 version = "3.0.0"
 dependencies = [
+ "ed-map",
  "ed-param",
+ "ed-preview",
  "fancy-regex",
  "indexmap",
  "mlua",
@@ -1361,8 +1366,11 @@ dependencies = [
  "sb-maps",
  "sb-params",
  "sb-project",
+ "sb-render",
+ "sb-resources",
  "sb-scripts",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "sha2",

@@ -341,6 +341,12 @@ tests passed in Chromium. See G144 for checks with two bakes.
 The FX viewport menu and preview controls share playback state. Switching animations, scrubbing during preparation and
 retrying an unavailable clip keep the requested position consistent with the active clip.
 
+## Animation and Behavior viewports
+
+[Animation](packages/havok-anim-viewport.md) draws the character, skeleton and comparison pose. The
+[Behavior viewer](packages/havok-behavior-viewer.md) resolves a selected generator to a playable character clip.
+An external collision save invalidates a pending binder load. Compare both editors on the same character in G129.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

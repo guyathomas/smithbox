@@ -101,6 +101,8 @@ impl World {
         sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
         registry.module("sb-core/props", sb_core::props::register);
+        sb_render::register(&mut registry);
+        ed_preview::register(&mut registry);
         ed_havok::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         sb_settings::load_from(&host.shared, &folder.join("settings"));
@@ -113,6 +115,7 @@ impl World {
         let fill = |project: &mut Project| {
             let settings = project.shared.get::<Settings>();
             let (model, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(()))?;
+            project.parts.insert(ed_preview::composition::CharacterFiles::default());
             project.parts.insert(model.files.clone());
             project.parts.insert(model);
             Ok(())

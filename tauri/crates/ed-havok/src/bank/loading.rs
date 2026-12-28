@@ -88,15 +88,19 @@ pub(super) fn read_steadily<T>(cx: &TaskContext, paths: &[VfsPath], read: impl F
     Err(AppError::conflict("The files change all the time"))
 }
 
-/// How binders are, and nothing for one that isn't open.
-type States = Vec<Option<(DocId, u64, u64)>>;
+/// External replacements of each path, and the state of its list if open.
+type States = Vec<(u64, Option<(DocId, u64, u64)>)>;
 
 /// `None` while a save has written one of them and the list doesn't know yet.
 fn states_of(project: &Project, paths: &[VfsPath]) -> Option<States> {
     let bank = project.parts.get::<HavokBank>().ok();
-    let state = |path: &VfsPath| match bank.and_then(|bank| bank.binder(path)) {
-        Some(binder) => binder.state().map(Some),
-        None => Some(None),
+    let state = |path: &VfsPath| {
+        let writes = bank.and_then(|bank| bank.external_writes.get(path)).copied().unwrap_or_default();
+        let listed = match bank.and_then(|bank| bank.binder(path)) {
+            Some(binder) => Some(binder.state()?),
+            None => None,
+        };
+        Some((writes, listed))
     };
     paths.iter().map(state).collect()
 }
@@ -113,6 +117,58 @@ fn states(cx: &TaskContext, paths: &[VfsPath]) -> Result<States> {
 /// Whether the list of a binder isn't the one on the disk, or can be brought back to one that isn't.
 fn is_changed(project: &Project, binder: &HavokBinder) -> bool {
     project.documents().is_unsaved(binder.id) || project.docs_in_history().contains(&binder.id)
+}
+
+/// The list from another editor's verified output. Keep only metadata, so a
+/// large split collision binder need not be decoded again under the edit lock.
+pub struct SavedHavokBinder {
+    path: VfsPath,
+    entries: Vec<(BinderEntry, Stored)>,
+}
+
+impl SavedHavokBinder {
+    pub fn new(path: VfsPath, files: &[BinderFile]) -> Self {
+        Self { path, entries: super::binder::entries_of(files) }
+    }
+
+    /// A clean file list can be refreshed. An open document or undoable list
+    /// change could later overwrite the replacement.
+    pub fn check(&self, project: &Project) -> Result<()> {
+        let Some(binder) = project.parts.get::<HavokBank>().ok().and_then(|b| b.binder(&self.path)) else {
+            return Ok(());
+        };
+        if !binder.open.is_empty() || is_changed(project, binder) || binder.state().is_none() {
+            return Err(AppError::conflict(format!(
+                "Save your changes and close {} in the Havok Editor before replacing it.",
+                self.path
+            )));
+        }
+        Ok(())
+    }
+
+    /// After a successful write, in the same project edit as the checks.
+    pub fn apply_all(project: &mut Project, written: Vec<Self>) -> Result<()> {
+        if written.is_empty() {
+            return Ok(());
+        }
+        let lists = HavokBank::outside(project, |project, bank| {
+            let mut lists = Vec::new();
+            for Self { path, entries } in written {
+                *bank.external_writes.entry(path.clone()).or_default() += 1;
+                bank.statuses.remove(&path);
+                let Some(category) = bank.binder(&path).map(|binder| binder.category) else { continue };
+                if let Some(list) = bank.place(project, category, &path, Some(entries))? {
+                    bank.hide_deleted(&path);
+                    lists.push(list);
+                }
+            }
+            Ok(lists)
+        })?;
+        if !lists.is_empty() {
+            project.replace(&lists, |_| Ok(Replaced::AsSaved))?;
+        }
+        Ok(())
+    }
 }
 
 /// Reads a file of an open binder, unless it is open, and gives its document (`HavokBank.LoadHavokFile`). The view, if there
@@ -425,6 +481,30 @@ impl HavokBinder {
         self.list_seen.clear();
         (self.entries, self.stored) = (Arc::new(entries), stored);
         new
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn an_external_save_during_the_first_load_retries_only_that_binder() {
+    use sb_contract::{Host, Registry, Shared};
+    use std::cell::Cell;
+
+    let host = Host::new(Shared::default(), Registry::default());
+    let project = host.add_project(|_| Ok(())).unwrap();
+    let cx = TaskContext::detached(&host, Some(project));
+    let path = VfsPath::new("/map/a.hkxbhd").unwrap();
+    for (saved, expected) in [(path.clone(), 2), (VfsPath::new("/map/b.hkxbhd").unwrap(), 1)] {
+        let count = Cell::new(0);
+        let read = || {
+            count.set(count.get() + 1);
+            if count.get() == 1 {
+                let binder = SavedHavokBinder::new(saved.clone(), &[]);
+                cx.edit(|p| SavedHavokBinder::apply_all(p, vec![binder]))?;
+            }
+            Ok(count.get())
+        };
+        assert_eq!(retry(&cx, &path, read, |_, result| Ok(result)).unwrap(), expected);
     }
 }
 

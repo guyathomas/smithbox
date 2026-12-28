@@ -14,6 +14,9 @@ sb-edit.workspace = true
 sb-core.workspace = true
 ed-project.workspace = true
 ed-preview.workspace = true
+ed-map.workspace = true
+sb-render.workspace = true
+sb-viewport = { path = "../sb-viewport" }
 sb-assets.workspace = true
 sb-containers.workspace = true
 sb-io.workspace = true

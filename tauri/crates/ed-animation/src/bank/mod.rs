@@ -16,7 +16,7 @@ mod opening;
 mod saving;
 
 use std::collections::HashMap;
-use std::sync::atomic::AtomicBool;
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
 
 use indexmap::IndexMap;
@@ -38,7 +38,7 @@ pub(crate) use character::Source;
 pub use character::{characters, kind_of, AnimationCharacter, ClipSource, GameFormat};
 pub use commands::*;
 pub use export::{export, Exported};
-pub use opening::{navigate, open, AnimationEditor, Open, Wanted};
+pub use opening::{inspect, navigate, open, open_while, AnimationEditor, Inspection, Open, Wanted};
 
 /// The editor's id, also for the keys of its documents.
 pub const EDITOR: &str = "animation";
@@ -58,8 +58,8 @@ pub struct AnimationBank {
     /// What a link or a click asked for, which the page opens.
     pub(crate) wanted: Option<Wanted>,
     assets: AssetsWithClips,
-    /// How often work was saved.
-    saves: u32,
+    /// Identifies the work files and animation binders the next read should see.
+    source_revision: AtomicU32,
 }
 
 impl Part for AnimationBank {}
@@ -114,6 +114,18 @@ fn is_same(a: Option<&Arc<EditableClip>>, b: Option<&Arc<EditableClip>>) -> bool
 }
 
 impl AnimationBank {
+    /// Call under the project lock after replacing animation binders or saved work.
+    /// A reader that began before the write must discard its snapshot.
+    pub fn sources_changed(project: &Project) {
+        if let Ok(bank) = project.parts.get::<Self>() {
+            bank.source_revision.store(project.new_id(), Relaxed);
+        }
+    }
+
+    fn revision(&self) -> u32 {
+        self.source_revision.load(Relaxed)
+    }
+
     /// `NotFound` when no character is open.
     pub fn open(&self) -> Result<&OpenCharacter> {
         self.open.as_ref().ok_or_else(|| AppError::not_found("No character is open"))

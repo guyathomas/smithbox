@@ -75,6 +75,16 @@ fn name_official(project: &mut Project, args: OfBehaviorScript) -> Result<usize>
     Ok(count)
 }
 
+/// Apply an independent edit. A pending revision from a webview must
+/// not be allowed to follow this edit and overwrite the new text.
+pub fn set_text(project: &mut Project, view: u32, script: DocId, text: String) -> Result<bool> {
+    let of = OfBehaviorScript { view, script };
+    project.parts.get::<HavokViews>()?.get(of.history())?;
+    let source = project.parts.get::<Scripts>()?.get(script)?;
+    let step = said(project, "HAVOK_Script_Edit_Step", source);
+    set(project, of, step, Arc::new(ScriptText::new(text)))
+}
+
 /// `false` when it has that text already.
 fn set(project: &mut Project, of: OfBehaviorScript, name: String, new: Arc<ScriptText>) -> Result<bool> {
     project.take_back()?;

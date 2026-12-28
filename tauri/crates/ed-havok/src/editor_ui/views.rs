@@ -35,7 +35,13 @@ pub(super) fn register(r: &mut Registry) {
     r.edit("havok/view/activate", |project, args: OfHavokView| {
         let views = project.parts.get_mut::<HavokViews>()?;
         views.get(args.history())?;
-        views.of_mut(args.history().editor)?.active = args.view;
+        let active = &mut views.of_mut(args.history().editor)?.active;
+        if *active != args.view {
+            *active = args.view;
+            if args.history().editor == BEHAVIOR {
+                emit(project, args.history(), ViewChange::Active);
+            }
+        }
         Ok(())
     });
     r.edit("havok/view/category", |project, args: ChooseCategory| {
@@ -156,6 +162,11 @@ impl HavokView {
         self.file
     }
 
+    /// May be selected before an individual behavior file is opened.
+    pub(crate) fn binder_path(&self) -> Option<&VfsPath> {
+        self.binder.as_ref()
+    }
+
     pub(crate) fn error(&self) -> Option<AppError> {
         self.error.clone()
     }
@@ -212,7 +223,7 @@ impl HavokViews {
         (0..).zip(views).filter_map(|(number, view)| Some((number, view.as_ref()?)))
     }
 
-    pub(crate) fn active(&self, editor: &'static str) -> Result<HistoryId> {
+    pub fn active(&self, editor: &'static str) -> Result<HistoryId> {
         Ok(HistoryId { editor, view: self.of(editor)?.active })
     }
 

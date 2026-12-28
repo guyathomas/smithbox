@@ -1,6 +1,16 @@
 import { defineTools } from '$lib/shell'
 
 defineTools({
+  'animation/configuration': {
+    title: 'ANIM_Tool_Configuration',
+    category: 'EDITOR_ToolCategory_Viewport',
+    load: () => import('../viewport/Configuration.svelte'),
+  },
+  'animation/character-preview': {
+    title: 'ANIM_Tool_Character_Preview',
+    category: 'EDITOR_ToolCategory_Viewport',
+    load: () => import('../viewport/Character.svelte'),
+  },
   'animation/clip': {
     title: 'ANIM_Tool_Clip',
     category: 'EDITOR_ToolCategory_Animation',

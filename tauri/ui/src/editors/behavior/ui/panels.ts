@@ -1,7 +1,9 @@
 import { definePanels, defineTools, defineViews } from '$lib/shell'
+import { viewportTools } from '$lib/viewport/panels/tools'
 import { viewsOf } from '../../hkx/ui/views'
 
 defineViews('behavior', viewsOf('behavior'))
+viewportTools('behavior')
 
 defineTools({
   'behavior/search': {
@@ -38,6 +40,16 @@ defineTools({
     title: 'HAVOK_ProblemsTool_Header',
     category: 'EDITOR_ToolCategory_Validation',
     load: () => import('../tools/Problems.svelte'),
+  },
+  'behavior/characters': {
+    title: 'BHV_Viewer_Character_Selector_Header',
+    category: 'EDITOR_ToolCategory_Viewport',
+    load: () => import('../viewport/Characters.svelte'),
+  },
+  'behavior/character-preview': {
+    title: 'MODEL_ToolWindow_View_Character_Preview',
+    category: 'EDITOR_ToolCategory_Viewport',
+    load: () => import('../viewport/Character.svelte'),
   },
   'behavior/reload-character': {
     title: 'COMMON_CharacterReloader_Title',
@@ -77,6 +89,20 @@ export default definePanels({
     dock: 'center',
     behind: 'behavior/contents',
     load: () => import('./Script.svelte'),
+  },
+  'behavior/viewport': {
+    title: 'BHV_Viewer_View_Toggle_Viewport',
+    dock: 'bottom',
+    size: 0.4,
+    shared: true,
+    load: () => import('../viewport/Viewport.svelte'),
+  },
+  'behavior/animation': {
+    title: 'BHV_Viewer_Window_Animation',
+    dock: 'bottom',
+    size: 0.4,
+    shared: true,
+    load: () => import('../viewport/Animation.svelte'),
   },
   'behavior/properties': {
     title: 'HAVOK_Window_Properties',

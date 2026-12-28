@@ -139,6 +139,7 @@ fn pending_file(
 }
 
 fn note(project: &mut Project, doc: sb_contract::DocId, outcome: &Mutex<Outcome>, removed: &HashSet<u32>) {
+    AnimationBank::sources_changed(project);
     let Ok(bank) = project.parts.get_mut::<AnimationBank>() else { return };
     if let Some(open) = bank.open.as_mut().filter(|open| open.doc == doc) {
         open.exported.extend(std::mem::take(&mut outcome.lock().exported));

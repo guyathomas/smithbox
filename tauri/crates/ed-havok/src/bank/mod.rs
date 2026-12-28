@@ -34,7 +34,7 @@ pub use binder::{BinderEntry, HavokBinder};
 pub use category::{is_behavior_graph, Category};
 pub use changes::{export, Clipboard, FileChange};
 pub use editor::HavokEditor;
-pub use loading::{load_original, open_binder, open_file};
+pub use loading::{load_original, open_binder, open_file, SavedHavokBinder};
 pub use names::{file_name, is_dcx_name};
 pub(crate) use names::{has_extension, stem};
 pub use object_names::{set_object_name, ObjectNames};
@@ -62,6 +62,8 @@ pub struct HavokBank {
     pub names: ObjectNames,
     /// How the files of saved binders compare with the game's, by name. Also of binders that aren't open.
     statuses: HashMap<VfsPath, HashMap<String, VanillaStatus>>,
+    /// Replacements by another editor, including while the first list is loading.
+    external_writes: BTreeMap<VfsPath, u64>,
 }
 
 impl Part for HavokBank {}

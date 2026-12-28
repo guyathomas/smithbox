@@ -84,6 +84,11 @@ impl Keying {
     }
 }
 
+/// The same selection from a projected joint as from the bone tree.
+pub(crate) fn select_bone(p: &mut Project, bone: i32, add: bool) -> Result<()> {
+    bones::select(p, bone, add)
+}
+
 /// The bones that are worked on, the main one first.
 pub fn selected_bones(project: &Project) -> Vec<i32> {
     let keying = opened(project).ok().and_then(|open| Keying::of(project, open));

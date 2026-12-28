@@ -124,7 +124,7 @@ impl Script {
     }
 
     /// Why it can't be saved.
-    fn problem(&self, words: &Localization) -> Option<String> {
+    pub fn problem(&self, words: &Localization) -> Option<String> {
         // Whoever puts back what is missing takes away the warning of the decompiler
         if self.is_incomplete && is_incomplete(self.text.as_str()) {
             return Some(words.format("HAVOK_Script_Save_Incomplete", &[&self.name]));
@@ -164,7 +164,7 @@ fn names_of(project: &Project, file: u32) -> Option<(String, String)> {
 }
 
 /// The scripts of a file with a behavior.
-pub(super) struct Paired<'a> {
+pub struct Paired<'a> {
     /// In their order, those that weren't read too.
     pub entries: Vec<FileEntry>,
     scripts: Option<&'a Scripts>,
@@ -256,6 +256,15 @@ pub(super) fn announce(project: &Project) {
 }
 
 fn load(cx: &TaskContext, LoadBehaviorScripts { view, again }: LoadBehaviorScripts) -> Result<()> {
+    load_selected(cx, again, |project| Paired::of(project, view))
+}
+
+/// Read scripts for a specific behavior without changing the active view.
+pub fn load_paired(cx: &TaskContext, file: u32) -> Result<()> {
+    load_selected(cx, false, |project| Ok(Paired::with(project, file)))
+}
+
+fn load_selected(cx: &TaskContext, again: bool, select: impl Fn(&Project) -> Result<Paired<'_>>) -> Result<()> {
     let reading = cx.edit(|project| Ok(project.parts.get_or_default::<Scripts>().reading.clone()))?;
     let _reading = lock(cx, &reading)?;
     if again {
@@ -270,7 +279,7 @@ fn load(cx: &TaskContext, LoadBehaviorScripts { view, again }: LoadBehaviorScrip
         })?;
     }
     let (due, source, names, words) = cx.read(|project| {
-        let paired = Paired::of(project, view)?;
+        let paired = select(project)?;
         let due = paired.entries.iter().filter(|entry| paired.get(&entry.path).is_none());
         let due: Vec<_> = due.map(|entry| entry.path.clone()).collect();
         let is_annotated = project.shared.get::<Settings>().behavior_editor.BehaviorEditor_Script_Annotate;
