@@ -2,6 +2,7 @@
 pub mod asset_transfer;
 pub mod browsers;
 pub mod capture;
+pub mod collision;
 pub mod collision_world;
 pub mod creation;
 pub mod display;
@@ -14,6 +15,7 @@ pub mod live_preview;
 pub mod nav;
 pub mod obj_export;
 pub mod overlays;
+pub mod point_shape;
 pub mod query;
 pub mod selection;
 pub mod transfer;
@@ -27,6 +29,7 @@ use sb_contract::Registry;
 pub fn register(r: &mut Registry) {
     r.module("ed-maptools/asset_transfer", asset_transfer::register);
     r.module("ed-maptools/browsers", browsers::register);
+    r.module("ed-maptools/collision", collision::register);
     r.module("ed-maptools/collision-world", collision_world::register);
     r.module("ed-maptools/creation", creation::register);
     r.module("ed-maptools/display", display::register);
@@ -39,6 +42,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-maptools/obj", extraction::register);
     r.module("ed-maptools/obj_export", obj_export::register);
     r.module("ed-maptools/overlays", overlays::register);
+    r.module("ed-maptools/point-shape", point_shape::register);
     r.module("ed-maptools/query", query::register);
     r.module("ed-maptools/selection", selection::register);
     r.module("ed-maptools/transfer", transfer::register);

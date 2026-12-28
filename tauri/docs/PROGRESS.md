@@ -303,6 +303,8 @@ The Model Editor can edit collision and inspect materials. Camera clips use the 
 
 The [editor checks](PROGRESS/editor-checks.md) cover the corresponding workflows.
 
+Brush materials across collision bodies and build collision from a model or a drawn outline. See G113.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
