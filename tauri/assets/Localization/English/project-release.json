@@ -1,0 +1,11 @@
+{
+  "Entries": [
+    { "Key": "PROJECT_Release_Reason_Link", "Text": "Link or special file" },
+    { "Key": "PROJECT_Release_Incomplete", "Text": "Some excluded folders could not be read. Their counts and sizes may be incomplete." },
+    { "Key": "PROJECT_Release_Stale", "Text": "Refresh the list to check the current project files." },
+    { "Key": "PROJECT_Release_Reload", "Text": "Reload settings" },
+    { "Key": "PROJECT_Release_Select_Project", "Text": "Select a project in Projects to prepare a release." },
+    { "Key": "PROJECT_Release_Saving", "Text": "Saving release settings…" },
+    { "Key": "PROJECT_Release_Saving_Failed", "Text": "Could not save the release settings. Correct your changes or reload the saved settings." }
+  ]
+}

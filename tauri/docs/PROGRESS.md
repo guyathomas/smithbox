@@ -120,6 +120,17 @@ Native Windows file replacement and sharing checks remain in the manual verifica
 Lists with long paths can measure wrapped rows while keeping the visible item in place. Fixed-height lists keep
 the existing path. Browser tests cover measuring, updating and finding rows by their position.
 
+## Project Release
+
+The Projects page can now build a ZIP from the selected project, including one that is closed. Review the
+included files, sizes and exclusions, choose the output folder and archive name and confirm any replacement.
+Settings are stored per project. If an input, the project selection or the destination changes, refresh the
+review before releasing. See [Project Release](packages/core-project-release.md) and W61.
+
+The scanner and archive layout match the C# fixture. The 23 Rust tests passed on Linux, including settings
+edits during publication, cancellation and folder replacements. The browser test created and replaced a ZIP
+and selected a different closed project without changing the first archive.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
