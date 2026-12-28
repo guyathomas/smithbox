@@ -9,6 +9,7 @@
     ErrorPanel,
     IconButton,
     isDialogOpen,
+    look,
     Menu,
     SearchField,
     t,
@@ -29,11 +30,14 @@
   import FindDialog from './FindDialog.svelte'
   import { gameText, rowCog, rowMenu, rowMenubar, rowSettings, type Filter, type RowActions } from './menus'
   import PasteDialog from './PasteDialog.svelte'
-  import { history, listOutdated, panelOutdated, pinnedShown, rowHeight, settingsOf } from './shared'
+  import { history, listHeight, listOutdated, panelOutdated, pinnedShown, settingsOf } from './shared'
 
   const api = useProject()
   const view = useView()
   const settings = settingsOf(rowSettings)
+  const rowHeight = $derived(listHeight(settings.values.ParamEditor_Enable_Compact_Mode))
+  const wrap = $derived(settings.values.ParamEditor_Row_List_Enable_Line_Wrapping !== false)
+  const borders = $derived(settings.values.ParamEditor_Enable_Table_Borders !== false)
 
   const answer = resource(() => api.call('param/rows/panel', { view: view.view }), {
     outdated: panelOutdated(api.id, () => view.view),
@@ -328,7 +332,10 @@
     </span>
   {:else}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <span class="kit-cut" onclick={(event) => void editInline(event, row, column, pinned)}>
+    <span
+      class={wrap && column === 1 ? 'wrapped' : 'kit-cut'}
+      onclick={(event) => void editInline(event, row, column, pinned)}
+    >
       <Marked {marks} {row} enabled={!hasBackground}>{row.cells[column] || '\u00a0'}</Marked>
       {#if column === 1 && textOf(row) !== undefined}<span class="text">&lt;{textOf(row)}&gt;</span>{/if}
     </span>
@@ -338,7 +345,7 @@
 {#snippet cells(row: ListRow, pinned: boolean)}
   <span
     class={['line', isComparing && 'comparing', hasChances && 'chances', hasBackground && 'marked']}
-    data-status={row.vanilla}
+    data-status={look.Interface_Vanilla_Highlight ? row.vanilla : undefined}
     data-filtered={marks.of(row.id)?.filter}
   >
     {@render cell(row, 0, pinned)}
@@ -365,7 +372,7 @@
   {const error = $derived(
     panel.searchError === null ? undefined : `${t('PARAM_SE_Error_Search_Header')} ${panel.searchError}`,
   )}
-  <div class="rows">
+  <div class={['rows', { borders }]} style:--kit-control="{rowHeight}rem">
     <div class="top">
       <Menu
         icon="Cogs"
@@ -439,6 +446,7 @@
           label={t('PARAM_RowWindow_Pinned')}
           row={pinnedLine}
           {rowHeight}
+          {wrap}
           {outdated}
           {menu}
         />
@@ -460,6 +468,7 @@
         row={line}
         active={panel.active?.row}
         {rowHeight}
+        {wrap}
         {outdated}
         {menu}
         {drag}
@@ -521,6 +530,26 @@
     flex: 1;
     min-width: 0;
     height: 100%;
+  }
+
+  .wrapped {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .line:has(.wrapped) {
+    min-height: var(--row);
+    height: auto;
+  }
+
+  .borders .line:not(.header) {
+    box-shadow: inset 0 -1px var(--kit-line);
+  }
+
+  .borders .line > * + * {
+    border-inline-start: 1px solid var(--kit-line);
+    padding-inline-start: 0.35rem;
   }
 
   .comparing {

@@ -8,6 +8,7 @@ import { fakeLists } from '$lib/kit/testing'
 import { shortcuts } from '$lib/shell/define'
 import type { ParamsPanel, RowsPanel } from '../../../bindings/ed-param/ui_shell_lists'
 import { help } from '../ui_mass_edit/testing'
+import DuplicateDialog from './DuplicateDialog.svelte'
 import FindDialog from './FindDialog.svelte'
 import { rowMenu } from './menus'
 import Panel from './Panel.test.svelte'
@@ -104,6 +105,39 @@ async function setup(which: 'params' | 'rows' | 'history', change: object = {}, 
     row: (name: string) => page.getByRole('option', { name: new RegExp(name) }),
   }
 }
+
+test('wrapped names move later rows and can return to compact single lines without borders', async () => {
+  const { lists, mock, settings, row } = await setup('rows')
+  const long = 'A long name for a weapon '.repeat(9)
+  lists.rows['param/rows'] = [
+    { id: 11, cells: ['1', long] },
+    { id: 12, cells: ['2', 'Dog'] },
+    { id: 13, cells: ['3', 'Wolf'] },
+  ]
+  lists.changed(mock)
+  const first = row('A long name')
+  const next = row('Dog')
+  const rect = () => first.element().getBoundingClientRect()
+  const height = () => next.element().getBoundingClientRect().height
+  const border = () => getComputedStyle(first.element().querySelector('.line')!).boxShadow
+  await vi.waitFor(() => {
+    expect(rect().height).toBeGreaterThan(height())
+    expect(next.element().getBoundingClientRect().top).toBeGreaterThanOrEqual(rect().bottom - 1)
+    expect(border()).not.toBe('none')
+  })
+  const normal = height()
+  Object.assign(settings, {
+    ParamEditor_Row_List_Enable_Line_Wrapping: false,
+    ParamEditor_Enable_Compact_Mode: true,
+    ParamEditor_Enable_Table_Borders: false,
+  })
+  mock.emit({ kind: 'settings-changed', keys: Object.keys(settings) })
+  await vi.waitFor(() => {
+    expect(height()).toBeLessThan(normal)
+    expect(rect().height).toBe(height())
+    expect(border()).toBe('none')
+  })
+})
 
 test('the text of the game after the name, and what refers to a row', async () => {
   const use = { editor: 'param', text: 'Shop / equipId / 5 Bone', command: 'param/select/-1/Shop/5' }
@@ -300,6 +334,44 @@ test('rows of another param are not pasted', async () => {
   mock.emit({ kind: 'navigate', project: 1, command: 'param/menu/ctrlVPopup' })
   await expect.element(page.getByRole('button', { name: 'PARAM_PasteMenu_Action_Go_To_Param' })).toBeVisible()
   await expect.element(page.getByRole('button', { name: 'PARAM_PasteMenu_Action_Submit' })).not.toBeInTheDocument()
+})
+
+test('duplicate options wait for the current settings and ignore an earlier dialog', async () => {
+  let previous!: (values: { Param_Toolbar_Duplicate_Offset: number }) => void
+  const mock = mockBackend({
+    'settings/get': () => new Promise((resolve) => (previous = resolve)),
+  } as MockHandlers)
+  const page = await render(DuplicateDialog, { open: true, duplicate: async () => {} })
+  const dialog = page.getByRole('dialog')
+  await vi.waitFor(() => expect(previous).toBeDefined())
+  await expect.element(dialog.getByRole('status')).toBeVisible()
+  await expect.element(dialog.getByRole('textbox')).not.toBeInTheDocument()
+  await page.rerender({ open: false })
+  mock.use({
+    'settings/get': () => {
+      throw new Error('Unavailable')
+    },
+  })
+  await page.rerender({ open: true })
+  const failure = dialog.getByRole('alert')
+  await expect.element(failure).toBeVisible()
+  expect(failure.element().textContent).toContain('Unavailable')
+  mock.use({ 'settings/get': () => ({ Param_Toolbar_Duplicate_Offset: 10 }) })
+  await dialog.getByRole('button', { name: 'EDITOR_Fault_Retry' }).click()
+  const offset = dialog.getByRole('textbox').first()
+  await expect.element(offset).toHaveValue('10')
+  await offset.fill('25')
+  await userEvent.keyboard('{Tab}')
+  previous({ Param_Toolbar_Duplicate_Offset: 1 })
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  await expect.element(offset).toHaveValue('25')
+  const apply = dialog.getByRole('button', { name: 'PARAM_RowWindow_Context_Duplicate_Header' })
+  await offset.fill('-2147483649')
+  await userEvent.keyboard('{Tab}')
+  await expect.element(apply).toHaveAttribute('aria-disabled', 'true')
+  await offset.fill('-2147483648')
+  await userEvent.keyboard('{Tab}')
+  await expect.element(apply).not.toHaveAttribute('aria-disabled', 'true')
 })
 
 test('duplicating with options keeps them in the settings', async () => {

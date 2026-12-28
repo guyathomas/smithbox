@@ -64,3 +64,6 @@ export function wholeNumber(text: string): number | undefined {
 export const pinnedShown = 10
 /** In rem. */
 export const rowHeight = 1.6
+
+/** A single line of text with less vertical padding in compact mode. */
+export const listHeight = (compact?: boolean) => (compact ? 1.3 : rowHeight)

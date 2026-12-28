@@ -192,6 +192,12 @@ The field menu shows the description, data type, range and internal name. The he
 between a tooltip and a help button. Vanilla Highlight also applies to changed values in a single row.
 The metadata reader preserves the ordering of inline options.
 
+## Param lists and tables
+
+Changing row wrapping, compact mode or table borders preserves the current scroll position and cursor.
+Duplication waits for the current offset preferences in both the list and the table. See W55 for the
+field menu, tooltip, compact layout and long-name checks.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

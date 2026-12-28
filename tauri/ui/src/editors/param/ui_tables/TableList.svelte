@@ -17,17 +17,21 @@
     type MenuItem,
   } from '$lib/kit'
   import { defineShortcuts, keyText, report, useView } from '$lib/shell'
-  import { listOutdated, panelOutdated, rowHeight, settingsOf } from '../ui_shell_lists/shared'
+  import { listHeight, listOutdated, panelOutdated, settingsOf } from '../ui_shell_lists/shared'
   import DuplicateDialog from './DuplicateDialog.svelte'
   import GroupDialog, { type Values } from './GroupDialog.svelte'
 
   const api = useProject()
   const view = useView()
   const settings = settingsOf([
+    'ParamEditor_Enable_Compact_Mode',
+    'ParamEditor_Enable_Table_Borders',
     'ParamEditor_Display_Table_List',
     'ParamEditor_Table_List_Display_Group_Stats',
     'ParamEditor_Table_List_Search_Rows',
   ])
+  const rowHeight = $derived(listHeight(settings.values.ParamEditor_Enable_Compact_Mode))
+  const borders = $derived(settings.values.ParamEditor_Enable_Table_Borders !== false)
 
   // The names of the groups become a document with the first rename, so no list of documents is complete
   const isEdit = (event: Event) => event.kind === 'doc-changed' && event.project === api.id
@@ -211,7 +215,7 @@
   {const error = $derived(
     panel.searchError === null ? undefined : `${t('PARAM_SE_Error_Search_Header')} ${panel.searchError}`,
   )}
-  <div class="tables">
+  <div class={['tables', { borders }]} style:--kit-control="{rowHeight}rem">
     <div class="top">
       <div class="search">
         <SearchField
@@ -321,6 +325,15 @@
     flex-direction: column;
     height: 100%;
     min-height: 0;
+  }
+
+  .borders .line:not(.header) {
+    box-shadow: inset 0 -1px var(--kit-line);
+  }
+
+  .borders .line > * + * {
+    border-inline-start: 1px solid var(--kit-line);
+    padding-inline-start: 0.35rem;
   }
 
   .top {

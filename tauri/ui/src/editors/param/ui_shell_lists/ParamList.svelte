@@ -21,11 +21,12 @@
   import { paramMarks } from '../finders_compare/marks.svelte'
   import Autofill from '../ui_mass_edit/Autofill.svelte'
   import { paramCog, paramMenu, paramSettings, type Filter, type ParamActions } from './menus'
-  import { listOutdated, panelOutdated, pinnedShown, rowHeight, settingsOf } from './shared'
+  import { listHeight, listOutdated, panelOutdated, pinnedShown, settingsOf } from './shared'
 
   const api = useProject()
   const view = useView()
   const settings = settingsOf(paramSettings)
+  const rowHeight = $derived(listHeight(settings.values.ParamEditor_Enable_Compact_Mode))
 
   const answer = resource(() => api.call('param/params/panel', { view: view.view }), {
     outdated: panelOutdated(api.id, () => view.view),
