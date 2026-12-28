@@ -317,6 +317,9 @@ that automatic assignment sets group 0 on the collision and Undo clears it.
 Forbidden region actions wait for the edit and the updated page. Chromium verified
 that a resized box duplicates with its new size and a deletion can be undone.
 
+The map browser check replaces an MSB externally during an edit. It verifies that the
+other file survives and that a retry after restoration persists the edit on disk.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

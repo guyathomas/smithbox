@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { editorProject } from './editor-project'
 
@@ -13,23 +13,25 @@ test.describe('Map Editor', () => {
   })
 
   test('a map is loaded, edited, checked and saved', async ({ page }) => {
-    test.setTimeout(120_000)
+    test.setTimeout(180_000)
     const problems: string[] = []
     page.on('pageerror', (error) => problems.push(error.message))
     await page.setViewportSize({ width: 1720, height: 1300 })
-    await project.open(page)
     const maps = project.panel(page, 'maps')
     const contents = project.panel(page, 'contents')
     const tree = (name: RegExp) => contents.getByRole('treeitem', { name })
     const menu = (name: RegExp) => page.getByRole('menuitem', { name })
 
-    // The list has the maps of the game too
-    await maps.getByRole('textbox').fill('m10_00')
-    await maps.getByRole('option', { name: /m10_00_00_00/ }).click({ button: 'right' })
-    await menu(/^Load Map( |$)/).click()
-    await expect(tree(/^\s*m10_00_00_00/)).toBeVisible({ timeout: 30_000 })
-    await tree(/^\s*Part/).dblclick()
-    await tree(/^\s*Collision/).dblclick()
+    const openCollisions = async () => {
+      await project.open(page)
+      await maps.getByRole('textbox').fill('m10_00')
+      await maps.getByRole('option', { name: /m10_00_00_00/ }).click({ button: 'right' })
+      await menu(/^Load Map( |$)/).click()
+      await expect(tree(/^\s*m10_00_00_00/)).toBeVisible({ timeout: 30_000 })
+      await tree(/^\s*Part/).dblclick()
+      await tree(/^\s*Collision/).dblclick()
+    }
+    await openCollisions()
     await tree(/^\s*h000100/).click()
     await expect(
       project.panel(page, 'properties').getByRole('textbox', { name: 'Model Name', exact: true }),
@@ -44,7 +46,7 @@ test.describe('Map Editor', () => {
     await expect(tree(/^\s*h000100/)).toHaveCount(0)
 
     // The check finds what it left
-    await page.keyboard.press('Control+s')
+    await page.keyboard.press('ControlOrMeta+s')
     const check = page.locator('.window').filter({ hasText: 'c1000_9000' })
     await expect(check).toBeVisible()
     await project.picture(page, '3-check')
@@ -57,7 +59,7 @@ test.describe('Map Editor', () => {
     await page.getByText('Edit History', { exact: true }).last().click()
     await expect(tools.getByText(/1\. /)).toBeVisible()
     await project.picture(page, '4-history')
-    await page.keyboard.press('Control+z')
+    await page.keyboard.press('ControlOrMeta+z')
     await expect(tree(/^\s*h000100/)).toBeVisible()
 
     // A copy, and its menu
@@ -66,15 +68,33 @@ test.describe('Map Editor', () => {
     await menu(/^Duplicate Ctrl/).click()
     await expect(tree(/^\s*h000100_/)).toBeVisible({ timeout: 30000 })
     await expect(project.panel(page, 'properties').getByText(/nothing to show "map\/field"/)).toHaveCount(0)
-    const before = readFileSync(project.path('map/mapstudio/m10_00_00_00.msb.dcx'))
-    await page.keyboard.press('Control+s')
+    // Another editor replaces the map. Show the conflict without losing the pending copy.
+    const file = project.path('map/mapstudio/m10_00_00_00.msb.dcx')
+    const before = readFileSync(file)
+    const external = readFileSync(project.path('map/mapstudio/m60_44_50_00.msb.dcx'))
+    writeFileSync(file, external)
+    await page.keyboard.press('ControlOrMeta+s')
+    const conflict = page.getByRole('dialog').filter({ hasText: 'changed outside Smithbox' })
+    await expect(conflict).toContainText('m10_00_00_00.msb.dcx', { timeout: 15_000 })
+    expect(readFileSync(file).equals(external)).toBe(true)
+    await page.keyboard.press('Escape')
+    await expect(conflict).toBeHidden()
+    await expect(tree(/^\s*h000100_/)).toBeVisible()
+
+    // Restoring the original input lets the same edit be saved without reopening the map.
+    writeFileSync(file, before)
+    await page.keyboard.press('ControlOrMeta+s')
     await expect(async () => {
-      expect(readFileSync(project.path('map/mapstudio/m10_00_00_00.msb.dcx')).equals(before)).toBe(false)
+      expect(readFileSync(file).equals(before)).toBe(false)
     }).toPass()
 
     await expect(tree(/^\s*m10_00_00_00 *Stormveil/)).toBeVisible()
 
-    // A second one, then all are unloaded
+    // A fresh process must see the duplicate in the saved file.
+    await openCollisions()
+    await expect(tree(/^\s*h000100_/)).toBeVisible()
+
+    // Load a second map alongside the saved one.
     await maps.getByRole('textbox').fill('m60_44_50_00')
     await maps.getByRole('option', { name: /m60_44_50_00/ }).click({ button: 'right' })
     await project.picture(page, '6-map-menu')
