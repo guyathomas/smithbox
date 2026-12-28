@@ -307,6 +307,14 @@ Map collision batches remember which layer supplies their color. The hit filter 
 painted faces retain their own colors. Changes to collision and marker settings apply
 to the current scene and sculpting previews. See G174 and G175.
 
+## Safety checks for Full Mod Merge
+
+Full Mod Merge verifies the output tree after its source checks, including the
+number and identity of the staged files. It leaves changed files in place when it
+cancels a merge. The 15 focused publication tests passed on Linux on both the
+workspace volume and tmpfs. W53 includes an interrupted build. Native Windows
+and macOS filesystem behavior still needs checking.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
