@@ -406,6 +406,12 @@ If a binder cannot store a name exactly, the ESD Editor keeps the edits open.
 For W49, try names containing characters absent from Shift-JIS in a non-Unicode
 binder. Check that no entry is renamed or combined on disk.
 
+## Resource destinations in FX Merge
+
+The editor compares pending resource names and bytes to the binder it opened.
+It refuses a changed or ambiguous destination before replacing entries. W51
+includes a competing resource added from another program.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
