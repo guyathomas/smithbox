@@ -143,13 +143,17 @@ fn with_treasure_on(part: &str) -> MapFile {
 #[test]
 fn treasure_lookup_follows_the_current_file_until_its_map_is_open() {
     let file = msb(DUNGEON, &with_treasure());
-    let path = file.0.clone();
-    let world = World::new(ProjectType::ER, &[file], &[("ItemLotParam_map", vec![row(10_000_010, "", &[])])]);
-    let path = world.folder.join("project").join(path);
+    let params = [("ItemLotParam_map", vec![row(10_000_010, "", &[])])];
+    let world = World::new(ProjectType::ER, std::slice::from_ref(&file), &params);
+    let path = world.folder.join("project").join(file.0);
     let uid = world.uid("ItemLotParam_map", 10_000_010);
     let find = || world.call("map/treasure/find", json!({ "row": uid })).unwrap();
     let original = json!({ "map": DUNGEON, "part": "AEG099_610_9000" });
     let changed = json!({ "map": DUNGEON, "part": "AEG099_610_9001" });
+    assert_eq!(find(), original);
+    // World packs .dcx files. Prime the cache with the plain MSB so a rename of
+    // the same length does not change the byte count through compression.
+    fs::write(&path, file.1).unwrap();
     assert_eq!(find(), original);
     assert_eq!(find(), original);
     // Same path and same file size, written without a Map Editor load or save.

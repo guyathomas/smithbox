@@ -21,7 +21,8 @@ fn floor() -> [(String, Vec<u8>); 2] {
     };
     let bodies = make_bodies(&mut document.objects, &[ground], 0, NO_MOTION_PROPERTIES).unwrap();
     document.objects[system].set("bodyCinfos", bodies).unwrap();
-    let mut binder = Bxf4::default();
+    // The committed BHD and BDT share this version. The default varies with local time.
+    let mut binder = Bxf4 { version: "26M27D34".into(), ..Default::default() };
     let stem = "h10_00_00_00";
     binder.files.push(BinderFile::new(
         FileFlags::FLAG1,

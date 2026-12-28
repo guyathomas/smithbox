@@ -284,6 +284,10 @@ existing textures. All 23 focused canvas checks passed in Chromium and WebKit on
 The button and editor tests cover delayed clicks after dragging in WebKit and disposing
 an editor’s worker after editing a field. All 23 focused tests passed in both browsers.
 
+The combined run found five fixture issues. Focused reruns passed 5 Lua battle tests,
+11 map link tests, 7 collision world tests, the first-person walk and 15 asset transfers.
+The walk uses the recorded binder version. The piece picker includes the game dictionary.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
