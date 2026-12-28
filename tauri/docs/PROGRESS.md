@@ -326,6 +326,9 @@ conflict and the neighbouring checkbox independently before applying the plan.
 The Model Save Check workflow moves the floating window by its title to undo an invalid
 mesh edit in Edit History, then checks the model again and saves it.
 
+The Model Editor waits for the updated collision data before enabling another tab or layer.
+The Material to Create regression checks the version sent when requesting meshes.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

@@ -1,4 +1,4 @@
-import { untrack } from 'svelte'
+import { tick, untrack } from 'svelte'
 import { ApiError, resource, type Task } from '$lib/api'
 import { hasText, t } from '$lib/kit'
 import { settingsOf } from '$lib/shell'
@@ -42,6 +42,7 @@ export function useCollision() {
   const currentId = $derived(model?.model)
   const page = $derived(model && data?.page?.id === model.model ? data.page : undefined)
   let pending = $state.raw<Task<unknown>>()
+  const busy = $derived(!!pending || state.loading)
   let failed = $state.raw<ApiError>()
   let attempted = $state<number>()
   let message = $state('')
@@ -71,8 +72,17 @@ export function useCollision() {
     state.refresh()
   }
 
+  async function finish(task: Task<unknown>) {
+    if (pending !== task) return
+    // Even a tab switch publishes a new collision version. Keep the old page inert
+    // until the refresh effect has started loading the replacement.
+    state.refresh()
+    await tick()
+    if (pending === task) pending = undefined
+  }
+
   async function send(action: Action) {
-    if (!page || pending) return false
+    if (!page || busy) return false
     const previous = page
     const task = api.startTask('model/collision/action', { view: view.view, version: page.version, action })
     pending = task
@@ -103,10 +113,7 @@ export function useCollision() {
       if (task === pending) failed = ApiError.from(error)
       return false
     } finally {
-      if (task === pending) {
-        pending = undefined
-        state.refresh()
-      }
+      await finish(task)
     }
   }
 
@@ -127,7 +134,7 @@ export function useCollision() {
   }
 
   $effect(() => {
-    if (!model || data?.subject.loading || state.loading || pending) return
+    if (!model || data?.subject.loading || busy) return
     if (page) {
       attempted = undefined
       return
@@ -142,12 +149,7 @@ export function useCollision() {
       .catch((error) => {
         if (pending === task) failed = ApiError.from(error)
       })
-      .finally(() => {
-        if (pending === task) {
-          pending = undefined
-          state.refresh()
-        }
-      })
+      .finally(() => finish(task))
   })
 
   $effect(() => {
@@ -186,7 +188,7 @@ export function useCollision() {
       return showing
     },
     get busy() {
-      return !!pending
+      return busy
     },
   }
 }

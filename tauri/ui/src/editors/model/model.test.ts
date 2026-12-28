@@ -2,6 +2,7 @@ import type { Component } from 'svelte'
 import { expect, test, vi } from 'vitest'
 import { page as screen } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import type { Page as CollisionPage } from '../../bindings/ed-model/collision'
 import type { ModelViewState } from '../../bindings/ed-model/model_edits'
 import type { ViewedFile } from '../../bindings/ed-model/ui_lists'
 import { ApiError } from '$lib/api'
@@ -14,6 +15,7 @@ import { loadKeybinds } from '$lib/shell/shortcuts.svelte'
 import { openTools } from '$lib/shell/state.svelte'
 import type { PropertiesInfo } from '../../bindings/ed-model/ui_props'
 import Panel from './Panel.test.svelte'
+import Collision from './collision/Collision.svelte'
 import Contents from './ui/Contents.svelte'
 import DisplayRotation from './ui/DisplayRotation.svelte'
 import Files from './ui/Files.svelte'
@@ -506,6 +508,83 @@ test('bones and dummies are dropped on bones', async () => {
   await row('Master [100]').dropTo(row('Hand'))
   await item('Move to Hand').click()
   await vi.waitFor(() => expect(sent('model/object/reparent').at(-1)).toEqual({ view: 0, object: 30, bone: 21 }))
+})
+
+test('collision waits for the Material page before switching to Create and reading meshes', async () => {
+  const collision: CollisionPage = {
+    id: shown.model,
+    version: 7,
+    display: { layer: 'Low', mode: 'Off', materials: false, hidden: [], create: false },
+    changed: false,
+    selected: null,
+    preview: null,
+    meshes: null,
+    layers: [
+      {
+        layer: 'Low',
+        name: 'aeg001_003_l',
+        path: null,
+        dirty: false,
+        exists: true,
+        error: null,
+        bodies: 1,
+        triangles: 50,
+        vertices: 40,
+        painted: 0,
+        moved: 0,
+        counts: [],
+        choices: [
+          {
+            name: null,
+            shape: null,
+            motion: null,
+            template: false,
+            current: 'CompressedMesh',
+            kinds: ['CompressedMesh'],
+            dynamic: false,
+          },
+        ],
+      },
+    ],
+  }
+  let release!: () => void
+  const hold = new Promise<void>((resolve) => (release = resolve))
+  let refreshing = false
+  const { page, sent } = await setup(Collision, {
+    'settings/keybinds': () => ({ keys: [], mouse: [] }),
+    'havok/collision/surfaces': () => [],
+    'model/collision/hide': nothing,
+    'model/collision/hover': nothing,
+    'model/collision/page': async () => {
+      if (collision.display.materials) {
+        refreshing = true
+        await hold
+      }
+      return collision
+    },
+    'model/collision/action': ({ action, version }) => {
+      if (version !== collision.version) throw new Error('Stale collision version')
+      if (action.kind === 'Display') collision.display = action.display
+      if (action.kind === 'Source') collision.meshes = [{ material: 'Stone', triangles: 2, parsed: null }]
+      collision.version += 2
+      return { faces: 0, template: null }
+    },
+  })
+  const tab = (name: string) => page.getByRole('tab', { name: 'MAP_CollisionEditor_Tab_' + name })
+  try {
+    await tab('Material').click()
+    await vi.waitFor(() => expect(refreshing).toBe(true))
+    expect(page.container.querySelector('[role="tablist"]')?.closest('[inert]')).toBeTruthy()
+  } finally {
+    release()
+  }
+  await tab('Create').click()
+  await expect.element(page.getByRole('button', { name: 'MODEL_CollisionTool_Create_Build' })).toBeEnabled()
+  expect(sent('model/collision/action').slice(0, 3)).toMatchObject([
+    { version: 7, action: { kind: 'Display', display: { materials: true, create: false } } },
+    { version: 9, action: { kind: 'Display', display: { materials: false, create: true } } },
+    { version: 11, action: { kind: 'Source' } },
+  ])
 })
 
 test('display rotation changes individual axes and turntable settings on this view', async () => {
