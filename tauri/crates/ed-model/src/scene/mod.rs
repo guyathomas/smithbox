@@ -80,6 +80,7 @@ pub struct ModelLabel {
     text: String,
     position: [f32; 3],
     selected: bool,
+    dummy: bool,
 }
 
 struct Scene {

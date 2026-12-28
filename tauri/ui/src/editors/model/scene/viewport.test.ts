@@ -18,6 +18,7 @@ const text = (key: string) => texts[key]!
 const nothing = () => null
 const label = (more: Partial<ModelLabel>): ModelLabel => ({
   selected: false,
+  dummy: true,
   text: '100',
   position: [0, 0, 0],
   ...more,
@@ -47,7 +48,7 @@ function picture(): ModelPicture {
   if (settings.ModelEditor_DisplayDummies && settings.ModelEditor_DisplayDummyLabels)
     labels.push(label({}), label({ text: '200', selected: true }), label({ text: '300', position: [-10, -10, -10] }))
   if (settings.ModelEditor_DisplayNodes && settings.ModelEditor_DisplayNodeLabels)
-    labels.push(label({ text: 'Master' }))
+    labels.push(label({ text: 'Master', dummy: false }))
   return {
     doc: 11,
     meshes: 2,
@@ -249,6 +250,29 @@ test('labels lie over the picture', async () => {
   program.mock.emit({ kind: 'settings-changed', keys: [] })
   await expect.element(page.getByText('100', { exact: true })).not.toBeInTheDocument()
   await expect.element(page.getByText('200', { exact: true })).toBeVisible()
+})
+
+test('bone and dummy names follow their own live base colors, even with numeric names or selection', async () => {
+  settings.Viewport_Dummy_Polygon_Base_Color = { X: 1, Y: 0, Z: 0 }
+  settings.Viewport_Bone_Marker_Base_Color = { X: 0, Y: 1, Z: 0 }
+  await setup({
+    'model/viewport/sync': () => ({
+      ...picture(),
+      labels: [label({ selected: true }), label({ text: '123', dummy: false })],
+    }),
+  })
+  await vi.waitFor(() => expect(FakeSocket.last.requests.length).toBeGreaterThan(0))
+  FakeSocket.last.give({ width: 90, height: 60 })
+  const dummy = page.getByText('100', { exact: true })
+  const bone = page.getByText('123', { exact: true })
+  await expect.element(dummy).toHaveStyle({ color: 'rgb(255, 0, 0)' })
+  await expect.element(bone).toHaveStyle({ color: 'rgb(0, 255, 0)' })
+  settings.Viewport_Bone_Marker_Base_Color = { X: 0, Y: 0.5, Z: 1 }
+  program.mock.emit({ kind: 'settings-changed', keys: ['Viewport_Bone_Marker_Base_Color'] })
+  await expect.element(bone).toHaveStyle({ color: 'rgb(0, 128, 255)' })
+  await expect.element(dummy).toHaveStyle({ color: 'rgb(255, 0, 0)' })
+  expect(sent('model/viewport/open')).toHaveLength(1)
+  expect(sent('model/viewport/sync')).not.toContainEqual({ viewport: 7, reload: true })
 })
 
 test('spinning refreshes the labels without reloading geometry', async () => {

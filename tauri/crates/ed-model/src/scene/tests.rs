@@ -287,6 +287,8 @@ fn bones_carry_descendants_once_and_the_labels_move_with_them() {
     assert_eq!(labels.len(), 10);
     assert_eq!(labels[0]["text"], "Spine");
     assert_eq!(labels[0]["selected"], true);
+    assert_eq!(labels[0]["dummy"], false);
+    assert_eq!(labels.iter().filter(|label| label["dummy"] == true).count(), dummies.len());
     let label = labels.iter().find(|label| label["text"] == "Hand").unwrap();
     let [x, y, z] = serde_json::from_value(label["position"].clone()).unwrap();
     close_to(Vector3::new(x, y, z), bench.marker(hand));

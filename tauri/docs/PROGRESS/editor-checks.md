@@ -75,3 +75,4 @@ Start with [G1 to G4 and the Oodle checks](to-verify.md). Use project copies and
 | G168 | Open Light Shell and expand How this works. Switch tools and return, then collapse the instructions. Check that the choice persists when the project is reopened. | Light Shell |
 | G169 | With two maps open, switch the active map. Check that its code and translated alias appear in the viewport and update after you rename it. Disable the active map indicator and verify that both disappear. | Active map display |
 | G170 | Save two Map, Model and Time Act views. Reopen the project and make the first visit to each editor through a link. Verify the link is still selected after the second tab returns, then open another view manually. | Dock restoration |
+| G171 | With bone and dummy labels visible in Model and Time Act, give them contrasting colors. Check the live labels, including a bone with a numeric name, before and after changing label scale. | Viewport label colors |

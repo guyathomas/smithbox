@@ -259,7 +259,9 @@
         {/if}
       {/snippet}
       {#snippet children(picture)}
-        {#if shown?.labels.length}<Labels {picture} labels={moving ?? shown.labels} scale={shown.labelScale} />{/if}
+        {#if shown?.labels.length}
+          <Labels {picture} labels={moving ?? shown.labels} scale={shown.labelScale} colors={scene.settings.value} />
+        {/if}
         {#if scene.error}<ErrorPanel error={scene.error} compact onretry={scene.refresh} />{/if}
         {#if kinds.error}<ErrorPanel error={kinds.error} compact onretry={kinds.refresh} />{/if}
       {/snippet}

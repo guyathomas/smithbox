@@ -585,7 +585,12 @@ impl Drawn {
                 let p = proxy.look().world.translation();
                 labels.push((
                     id,
-                    ModelLabel { text: object.label.clone(), position: [p.x, p.y, p.z], selected: object.selected },
+                    ModelLabel {
+                        text: object.label.clone(),
+                        position: [p.x, p.y, p.z],
+                        selected: object.selected,
+                        dummy: object.kind == ObjectKind::Dummy,
+                    },
                 ));
             }
         }

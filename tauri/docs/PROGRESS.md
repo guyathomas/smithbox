@@ -286,6 +286,11 @@ indicator switch hides both. See G169.
 Restoring extra slots in a saved layout preserves the active view and any pending navigation when
 entering Map, Model or Time Act. Opening a view by hand still activates it. See G170.
 
+## Bone and dummy label colors
+
+Model and Time Act use each marker's kind to apply the corresponding label color. A numeric bone
+name stays a bone label. See G171.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -6,7 +6,7 @@ export type DrawModel = { viewport: ViewportId, reload: boolean, };
 
 export type FrameModel = { viewport: ViewportId, selection: boolean, };
 
-export type ModelLabel = { text: string, position: [number, number, number], selected: boolean, };
+export type ModelLabel = { text: string, position: [number, number, number], selected: boolean, dummy: boolean, };
 
 export type ModelPicture = { doc: DocId | null, meshes: number, triangles: number, characterParts: number, previewParams: Array<DocId>, labels: Array<ModelLabel>, labelScale: number, angles: [number, number, number], spinning: boolean, };
 

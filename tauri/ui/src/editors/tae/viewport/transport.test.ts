@@ -159,8 +159,13 @@ test('selection, wardrobe and resource changes invalidate only the relevant view
 test('marker sizes redraw the current rig and labels rescale without reloading the actor', async () => {
   const settings = newSettings()
   settings.ModelEditor_LabelScale = 0.25
+  settings.Viewport_Bone_Marker_Base_Color = { X: 1, Y: 0, Z: 1 }
+  settings.Viewport_Dummy_Polygon_Base_Color = { X: 0, Y: 1, Z: 1 }
   const status = pose(4)
-  status.labels = [{ text: 'Hand', position: [0, 0, 0], selected: false }]
+  status.labels = [
+    { text: 'Hand', position: [0, 0, 0], selected: false, dummy: false },
+    { text: '401', position: [0, 0, 0], selected: false, dummy: true },
+  ]
   const program = fakeProgram({
     'settings/get': () => ({ ...settings }),
     'settings/set': ({ values }) => {
@@ -197,6 +202,9 @@ test('marker sizes redraw the current rig and labels rescale without reloading t
     FakeSocket.last.give({ width: 90, height: 60 })
     const label = page.getByText('Hand', { exact: true })
     await expect.element(label).toBeVisible()
+    await expect.element(label).toHaveStyle({ color: 'rgb(255, 0, 255)' })
+    const dummy = page.getByText('401', { exact: true })
+    await expect.element(dummy).toHaveStyle({ color: 'rgb(0, 255, 255)' })
     const size = () => parseFloat(getComputedStyle(label.element()).fontSize)
     const small = size()
     const name = (id: string) => ({ name: texts['VIEWPORT_Menubar_' + id]!, exact: true })
@@ -216,6 +224,11 @@ test('marker sizes redraw the current rig and labels rescale without reloading t
       await vi.waitFor(() => expect(syncs()).toHaveLength(count + 1))
       expect(syncs().at(-1)).toEqual({ viewport: 8, reload: false })
     }
+    settings.Viewport_Dummy_Polygon_Base_Color = { X: 1, Y: 1, Z: 0 }
+    program.mock.emit({ kind: 'settings-changed', keys: ['Viewport_Dummy_Polygon_Base_Color'] })
+    await expect.element(dummy).toHaveStyle({ color: 'rgb(255, 255, 0)' })
+    await expect.element(label).toHaveStyle({ color: 'rgb(255, 0, 255)' })
+    expect(syncs()).not.toContainEqual({ viewport: 8, reload: true })
     await screen.unmount()
   } finally {
     stop()

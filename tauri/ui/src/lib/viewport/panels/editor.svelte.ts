@@ -172,10 +172,12 @@ export function labelPosition(picture: PictureInfo, position: readonly number[])
   if (Math.abs(x) <= 1 && Math.abs(y) <= 1) return { x: (x + 1) * 50, y: (1 - y) * 50 }
 }
 
-interface Label {
+export interface Label {
   text: string
   position: number[]
   selected: boolean
+  /** Absent for map overlays. Bone names can be numbers, so the text cannot identify the kind. */
+  dummy?: boolean
 }
 
 /** Reserve a few screen rows around each marker, giving selected labels the first choice.

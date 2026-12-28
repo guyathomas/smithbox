@@ -17,6 +17,7 @@ pub struct RigLabel {
     pub position: [f32; 3],
     pub text: String,
     pub selected: bool,
+    pub dummy: bool,
 }
 
 struct Point {
@@ -122,7 +123,12 @@ impl Landmarks {
                 }
                 let look = p.proxy.look();
                 let v = look.world.translation();
-                look.visible.then(|| RigLabel { text: p.name.clone(), position: [v.x, v.y, v.z], selected: false })
+                look.visible.then(|| RigLabel {
+                    text: p.name.clone(),
+                    position: [v.x, v.y, v.z],
+                    selected: false,
+                    dummy: p.dummy,
+                })
             })
             .collect()
     }

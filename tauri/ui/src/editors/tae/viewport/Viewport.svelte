@@ -112,7 +112,12 @@
       {/snippet}
       {#snippet children(picture)}
         {#if status?.labels.length}
-          <Labels {picture} labels={status.labels} scale={scene.settings.value?.ModelEditor_LabelScale ?? 1} />
+          <Labels
+            {picture}
+            labels={status.labels}
+            scale={scene.settings.value?.ModelEditor_LabelScale ?? 1}
+            colors={scene.settings.value}
+          />
         {/if}
         {#if scene.error}<ErrorPanel error={scene.error} compact onretry={scene.refresh} />
         {:else if active?.error}<ErrorPanel error={active.error} compact onretry={() => active?.poll()} />{/if}

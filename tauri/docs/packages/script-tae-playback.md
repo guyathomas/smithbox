@@ -6,7 +6,7 @@ The graph, transport and viewport use one clock. A temporary capture can hold th
 
 The Model Editor's character, object and part loading preferences also apply to Time Act. A disabled base mesh keeps its rig and animation available for posing, event placement and timing.
 
-In the viewport, open **Settings → Settings → Display Nodes** to change the size of dummy polygons and nodes or scale their labels from 0.25 to 5. These preferences are shared with the Model Editor. Time Act applies the marker sizes inside the current pose, preserving the camera position and any animation blend. Label size changes immediately.
+In the viewport, open **Settings → Settings → Display Nodes** to change the size of dummy polygons and nodes or scale their labels from 0.25 to 5. These preferences are shared with the Model Editor. Time Act applies the marker sizes inside the current pose, preserving the camera position and any animation blend. Label size and the base colors of bone and dummy labels update immediately.
 
 ## Checks
 

@@ -1,14 +1,19 @@
 <script lang="ts">
+  import type { Settings, Vector3 } from '../../../bindings/sb-settings/settings'
   import type { PictureInfo } from '../canvas'
-  import { placeLabels } from './editor.svelte'
+  import { placeLabels, type Label } from './editor.svelte'
 
   interface Props {
     picture: PictureInfo
-    labels: { text: string; position: number[]; selected: boolean }[]
+    labels: Label[]
     scale?: number
+    colors?: Pick<Settings, 'Viewport_Dummy_Polygon_Base_Color' | 'Viewport_Bone_Marker_Base_Color'>
   }
 
-  const { picture, labels, scale = 1 }: Props = $props()
+  const { picture, labels, scale = 1, colors }: Props = $props()
+  const rgb = ({ X, Y, Z }: Vector3) => `rgb(${255 * X} ${255 * Y} ${255 * Z})`
+  const bone = $derived(colors && rgb(colors.Viewport_Bone_Marker_Base_Color))
+  const dummy = $derived(colors && rgb(colors.Viewport_Dummy_Polygon_Base_Color))
   let width = $state(0)
   let height = $state(0)
   let line = $state(0)
@@ -24,7 +29,14 @@
 >
   <i aria-hidden="true" bind:clientHeight={line}></i>
   {#each points as { x, y, label }}
-    <span class={{ selected: label.selected }} style:left={`${x}px`} style:top={`${y}px`}>{label.text}</span>
+    <span
+      class={{ selected: label.selected }}
+      style:left={`${x}px`}
+      style:top={`${y}px`}
+      style:color={label.dummy === undefined ? undefined : label.dummy ? dummy : bone}
+    >
+      {label.text}
+    </span>
   {/each}
 </div>
 
