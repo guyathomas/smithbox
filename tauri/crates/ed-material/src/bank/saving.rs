@@ -46,7 +46,10 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
         let (_, _, file) = bank.find(views.get(view).ok()?.selection().file?)?;
         (!file.is_modified() && file.material().is_some()).then_some(file.id)
     };
-    let is_forced = settings.material_editor.MaterialEditor_Allow_Unmodified_Save && !is_automatic_save();
+    // An emergency save must keep unrelated live materials as found even if one was selected.
+    let is_forced = settings.material_editor.MaterialEditor_Allow_Unmodified_Save
+        && !is_automatic_save()
+        && !project.parts.get::<ProjectModel>()?.files.writes_redirected();
     let forced = is_forced.then(selected).flatten();
 
     let mut docs: Vec<_> = project.documents().unsaved(EDITOR).map(|(doc, _)| doc).collect();
@@ -135,7 +138,7 @@ impl Save {
         drop(data);
 
         let on_disk = std::mem::take(container.files_mut());
-        *container.files_mut() = rebuild(binder, on_disk, is_lost, is_written_anew)?;
+        *container.files_mut() = rebuild(binder, on_disk, is_lost, files.files().writes_redirected(), is_written_anew)?;
         let plain = container.write()?;
         drop(container);
         let packed = compress_for_save(plain, compression, &self.text)?;
@@ -150,6 +153,7 @@ fn rebuild(
     binder: &Binder,
     on_disk: Vec<BinderFile>,
     is_lost: bool,
+    recovering: bool,
     is_written_anew: impl Fn(&MaterialFile) -> bool + Sync,
 ) -> Result<Vec<BinderFile>> {
     let (flags, compression) =
@@ -158,6 +162,7 @@ fn rebuild(
     // the corresponding editor file is no longer in the binder.
     let original = binder.on_disk();
     let mut unchanged = HashSet::new();
+    let mut recoverable = HashSet::new();
     let mut claimed = HashSet::new();
     let mut additions = HashSet::new();
     for file in binder.files() {
@@ -166,6 +171,16 @@ fn rebuild(
             // Models resolve material names without the folder or case (MaterialBank::lookup).
             if !is_lost && file.place(binder).is_none_or(|place| place.key != file.key) {
                 additions.insert(name_key(short_name(&file.key)));
+            } else if recovering && file.is_modified() {
+                // A recovery copy may carry the pending edit even if the live material was edited too.
+                // Require the same unique name. The claimed-name check below rejects new duplicates.
+                if let Some(place) = file.place(binder).filter(|place| {
+                    place.key == file.key
+                        && place.occurrence == 0
+                        && !original.contains_key(&Place { key: place.key.clone(), occurrence: 1 })
+                }) {
+                    recoverable.insert(place);
+                }
             }
         } else if let Some(place) = file.place(binder) {
             unchanged.insert(place);
@@ -191,7 +206,8 @@ fn rebuild(
                         || (!additions.is_empty() && additions.contains(&name_key(short_name(&place.key))))
                 }
                 Some(Content::Material(saved)) if !unchanged.contains(&place) => {
-                    !Material::read(binder.source, &file.bytes).is_ok_and(|now| saved.is_same(&now))
+                    !Material::read(binder.source, &file.bytes)
+                        .is_ok_and(|now| saved.is_same(&now) || recoverable.contains(&place))
                 }
                 _ => false,
             };

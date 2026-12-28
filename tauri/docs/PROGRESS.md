@@ -159,6 +159,11 @@ A pending deletion stays on the list of unrecovered changes. See G183.
 For W46 edit one GPARAM and then move the loose file or change a binder member. A recovery copy
 can keep the edit. A missing binder member or a change of identity should stop it.
 
+## Material recovery
+
+For W47 edit a material, then select an unchanged sibling with forced saving enabled. Recovery must
+retain newer values in that sibling. Ambiguous names and damaged files still block it.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

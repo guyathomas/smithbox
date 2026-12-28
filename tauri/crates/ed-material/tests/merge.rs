@@ -218,6 +218,61 @@ fn saving_a_merge_refuses_ambiguous_changes_to_the_edited_key() {
     }
 }
 
+fn recover(w: &World) {
+    let files = w.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    files.redirect_writes(&w.folder.join("recovery")).unwrap();
+}
+
+#[test]
+fn recovery_keeps_the_pending_material_when_the_live_copy_changed() {
+    let w = world();
+    merge_body(&w);
+    w.get("material/view/select-file", json!({ "view": 0, "file": w.file("armor") }));
+    w.settings(|settings| settings.material_editor.MaterialEditor_Allow_Unmodified_Save = true);
+    let outside = file("outside").to_bytes().unwrap();
+    let before = external_change(&w, |files| {
+        files[0].bytes.clone_from(&outside);
+        files[1].bytes.clone_from(&outside);
+    });
+    refuses_changed_binder(&w, &before);
+    recover(&w);
+    assert_eq!(w.save().saved.len(), 1);
+    assert_eq!(disk(&w, "project"), before);
+    let files = files_on_disk(&w, "recovery");
+    assert_eq!(Matbin::from_bytes(&files[0].bytes).unwrap(), body(&w));
+    assert_eq!(files[1].bytes, outside);
+    assert!(w.unsaved().is_empty());
+}
+
+#[test]
+fn recovery_does_not_guess_a_duplicate_or_unreadable_material() {
+    for duplicate in [false, true] {
+        let w = world();
+        merge_body(&w);
+        let before = if duplicate {
+            add_external(&w, "body")
+        } else {
+            external_change(&w, |files| files[0].bytes = b"damaged".to_vec())
+        };
+        recover(&w);
+        refuses_changed_binder(&w, &before);
+        assert!(!w.folder.join("recovery").join(PATH).exists());
+    }
+
+    // The duplicate was present from the start. Reordering it changes the meaning of each occurrence.
+    let w = world();
+    add_external(&w, "body");
+    w.load().unwrap();
+    edit(&w, "body", "Params[0].Value", "17");
+    let before = external_change(&w, |files| {
+        files.push(files[0].clone());
+        files[0].bytes = file("outside").to_bytes().unwrap();
+    });
+    recover(&w);
+    refuses_changed_binder(&w, &before);
+    assert!(!w.folder.join("recovery").join(PATH).exists());
+}
+
 #[test]
 fn merges_per_entry_in_source_order_repairs_taken_keys_and_keeps_the_unsaved_side() {
     let w = world();
