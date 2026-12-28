@@ -98,6 +98,12 @@ textures, allocation manifest and report together. Compare imported objects in t
 G114 and G143 cover first and repeated imports, including edits made after a port. The package notes cover the
 [legacy games](packages/maptools-port-ds3.md) and [modern assets](packages/maptools-port-ernr.md).
 
+## Captures with a queued camera move
+
+The [MCP scene tools](packages/core-mcp-tools-scene.md) use the render thread’s latest camera. A relative
+orbit starts at that camera’s focus. Capturing a paused canvas leaves its next displayed picture, camera and
+connection intact. G134 compares mounted and detached captures.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -129,10 +129,11 @@ impl<'a> Capture<'a> {
         let handle = shared.get::<ViewportHandles>().get(lease.id).ok_or_else(closed)?;
         let mut camera = self.preset.clone().unwrap_or_else(|| handle.camera());
         let settings = shared.get::<Settings>();
-        self.orbit.place(&mut camera, self.size, bounds, &settings.viewport, lease.editor, lease.owned)?;
+        let placed = self.orbit.place(&mut camera, self.size, bounds, &settings.viewport, lease.editor, lease.owned)?;
         let request = CaptureRequest {
             size: self.size,
-            camera: (!self.owner_camera).then_some(camera),
+            camera: (!self.owner_camera && (placed || self.preset.is_some())).then_some(camera),
+            orbit: self.orbit.relative(bounds),
             hide_helpers: self.c.flag("hideHelpers").unwrap_or(true),
             stable: true,
             material: false,

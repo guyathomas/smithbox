@@ -10,6 +10,7 @@ pub(crate) use queue::Job;
 pub use queue::{PendingCapture, Readiness};
 
 use sb_contract::{AppError, Bytes, Registry, Result, TaskContext};
+use sb_settings::ViewportSettings;
 use sb_viewport::ViewportCamera;
 use serde::Deserialize;
 use ts_rs::TS;
@@ -18,11 +19,39 @@ use crate::gpu_core::{read_texture, Gpu};
 use crate::presenter::{ViewportId, Viewports, TARGET_FORMAT};
 use crate::scene_pipeline::SceneTarget;
 
+/// Turn around the current focus after the viewport applies queued camera
+/// commands. Omitted angles keep the view's own orientation.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct CaptureOrbit {
+    pub yaw: Option<f32>,
+    pub pitch: Option<f32>,
+    pub distance: Option<f32>,
+}
+
+impl CaptureOrbit {
+    pub fn place(self, camera: &mut ViewportCamera, settings: &ViewportSettings) -> Result<()> {
+        let current = camera.transform.euler();
+        let yaw = self.yaw.unwrap_or_else(|| current.y.to_degrees());
+        let pitch = self.pitch.unwrap_or_else(|| current.x.to_degrees());
+        if !yaw.is_finite() || !pitch.is_finite() || self.distance.is_some_and(|d| !d.is_finite()) {
+            return Err(AppError::invalid("The capture orbit must be finite."));
+        }
+        camera.orbit(yaw, pitch, self.distance, settings);
+        let p = camera.transform.position;
+        if ![p.x, p.y, p.z, camera.focus_distance].into_iter().all(f32::is_finite) {
+            return Err(AppError::invalid("The requested camera position is outside the viewport's range."));
+        }
+        Ok(())
+    }
+}
+
 /// A camera override is a private copy. It is never written to the view.
 #[derive(Debug, Clone)]
 pub struct CaptureRequest {
     pub size: [u32; 2],
     pub camera: Option<ViewportCamera>,
+    /// Applied to the private override or to the current camera.
+    pub orbit: Option<CaptureOrbit>,
     pub hide_helpers: bool,
     pub stable: bool,
     /// Include the four floating point targets used by the material comparisons.
@@ -31,11 +60,20 @@ pub struct CaptureRequest {
 
 impl Default for CaptureRequest {
     fn default() -> Self {
-        Self { size: [768, 512], camera: None, hide_helpers: true, stable: true, material: false }
+        Self { size: [768, 512], camera: None, orbit: None, hide_helpers: true, stable: true, material: false }
     }
 }
 
 impl CaptureRequest {
+    pub(crate) fn camera_at(&self, current: &ViewportCamera, settings: &ViewportSettings) -> Result<ViewportCamera> {
+        let mut camera = self.camera.as_ref().unwrap_or(current).clone();
+        camera.rect = sb_viewport::ViewportRect::new(0, 0, self.size[0] as i32, self.size[1] as i32);
+        if let Some(orbit) = self.orbit {
+            orbit.place(&mut camera, settings)?;
+        }
+        Ok(camera)
+    }
+
     pub(crate) fn validate(&self) -> Result<()> {
         // The full set of targets includes five colour planes, three depth planes, history and a readback.
         // Reject abusive sizes before allocating even the output texture.
@@ -139,4 +177,30 @@ pub fn register(r: &mut Registry) {
         let image = capture(&cx, args.viewport, request)?;
         image.pixels.png().map(Bytes)
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use sb_io::Vector3;
+    use sb_viewport::ViewportRect;
+
+    #[test]
+    fn orbit_uses_the_latest_focus_without_accumulating_or_mutating_the_view() {
+        let settings = ViewportSettings::default();
+        let mut live = ViewportCamera::new(ViewportRect::new(0, 0, 640, 480), &settings);
+        let mut request =
+            CaptureRequest { orbit: Some(CaptureOrbit { yaw: Some(90.), ..Default::default() }), ..Default::default() };
+        let first = request.camera_at(&live, &settings).unwrap();
+        let target = Vector3::new(17., 3., 10.);
+        live.frame_position(target, 4., &settings);
+        let before = live.clone();
+        let next = request.camera_at(&live, &settings).unwrap();
+        assert_ne!(first.transform.position, next.transform.position);
+        assert!((next.transform.position + Vector3::UNIT_X * 4.).distance(target) < 0.0001);
+        assert_eq!(request.camera_at(&live, &settings).unwrap(), next);
+        request.orbit = Some(CaptureOrbit { distance: Some(f32::INFINITY), ..Default::default() });
+        assert!(request.camera_at(&live, &settings).is_err());
+        assert_eq!(live, before);
+    }
 }
