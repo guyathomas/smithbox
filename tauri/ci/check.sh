@@ -40,7 +40,7 @@ page() {
   step ui-build pnpm build
 }
 
-if [ -n "${SMITHBOX_REQUIRE_GPU:-}" ] || [ -n "${VK_DRIVER_FILES:-}${VK_ICD_FILENAMES:-}" ] ||
+if [ -n "${SMITHBOX_REQUIRE_GPU:-}" ] || [ -n "${VK_DRIVER_FILES:-}${VK_ADD_DRIVER_FILES:-}${VK_ICD_FILENAMES:-}" ] ||
     [ -n "$(find /usr/share/vulkan/icd.d /etc/vulkan/icd.d -name '*.json' 2> /dev/null)" ]; then
   # Then they fail instead of being skipped
   export SMITHBOX_REQUIRE_GPU=1
