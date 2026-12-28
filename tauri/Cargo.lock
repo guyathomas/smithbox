@@ -1718,12 +1718,14 @@ name = "ed-tools"
 version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
+ "ed-fx",
  "ed-havok",
  "ed-param",
  "ed-tae",
  "ed-text",
  "flate2",
  "indexmap",
+ "sb-assets",
  "sb-containers",
  "sb-contract",
  "sb-core",
@@ -1735,6 +1737,7 @@ dependencies = [
  "sb-settings",
  "serde",
  "serde_json",
+ "sha2",
  "tracing",
  "ts-rs",
 ]

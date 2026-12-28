@@ -8,6 +8,8 @@ license.workspace = true
 
 [dependencies]
 sb-contract.workspace = true
+sb-containers.workspace = true
+sb-assets.workspace = true
 sb-settings.workspace = true
 sb-project.workspace = true
 sb-edit.workspace = true
@@ -18,14 +20,15 @@ ed-text.workspace = true
 ed-param.workspace = true
 ed-tae.workspace = true
 ed-havok.workspace = true
+ed-fx.workspace = true
 indexmap.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+sha2 = "0.11"
 tracing.workspace = true
 ts-rs.workspace = true
 
 [dev-dependencies]
 base64.workspace = true
 flate2.workspace = true
-sb-containers.workspace = true
 sb-core.workspace = true
