@@ -7,7 +7,7 @@ fn bindings() {
 
 use ed_map::session::MapSession;
 use sb_assets::{Flver2, Tpf};
-use sb_containers::{read_file, Bnd4, Bxf4};
+use sb_containers::{binder::FileFlags, read_file, BinderFile, Bnd4, Bxf4};
 use sb_contract::{DocId, ProjectType, TaskContext};
 use sb_io::{SoulsFile, Vector3};
 use sb_msb::{
@@ -84,9 +84,25 @@ fn world(vanilla: bool) -> (World, DocId, Value) {
     let args = json!({"target":{"view":0,"map":map,"number":options["number"]},"stem":options["stem"],"version":page["version"]});
     (w, map, args)
 }
-fn saved(w: &World) -> Bxf4 {
+fn pair(w: &World) -> (Vec<u8>, Vec<u8>) {
     let read = |ext: &str| fs::read(w.folder.join(format!("project/map/m10/m10_0000.{ext}"))).unwrap();
-    Bxf4::read(&read("tpfbhd"), &read("tpfbdt")).unwrap()
+    (read("tpfbhd"), read("tpfbdt"))
+}
+fn replace_pair(w: &World, bytes: &(Vec<u8>, Vec<u8>)) {
+    let project = w.folder.join("project");
+    write(&project, "map/m10/m10_0000.tpfbhd", &bytes.0);
+    write(&project, "map/m10/m10_0000.tpfbdt", &bytes.1);
+}
+fn saved(w: &World) -> Bxf4 {
+    let (header, data) = pair(w);
+    Bxf4::read(&header, &data).unwrap()
+}
+fn assert_template(w: &World, result: &Value) {
+    assert_eq!(result["texture"]["NotSaved"]["path"], "/map/m10/m10_0000.tpfbhd", "{result}");
+    let path = w.folder.join("project").join(result["path"].as_str().unwrap().trim_start_matches('/'));
+    let binder = read_file::<Bnd4>(&fs::read(path).unwrap()).unwrap().0;
+    let model = read_file::<Flver2>(&binder.files[0].bytes).unwrap().0;
+    assert!(!model.materials[0].textures[0].path.contains("lightshell_black"));
 }
 
 #[test]
@@ -150,6 +166,59 @@ fn writes_a_black_texture_once_and_a_shadow_part_that_undo_keeps_on_disk() {
 }
 
 #[test]
+fn cached_black_texture_is_not_reused_after_an_external_pair_replacement() {
+    for keep_member in [false, true] {
+        let (w, _, mut args) = world(true);
+        let original = pair(&w);
+        let first = w.call("map/light-shell/create", args.clone());
+        assert_eq!(first["texture"]["Added"]["name"], "m10_lightshell_black_a");
+        w.call("edit/undo", json!({"editor":"map","view":0}));
+        let outside = if keep_member {
+            let mut binder = saved(&w);
+            binder.files[1].bytes = binder.files[0].bytes.clone();
+            binder.write().unwrap()
+        } else {
+            original
+        };
+        replace_pair(&w, &outside);
+        args["target"]["number"] = json!("900002");
+        args["stem"] = json!("m10_00_00_00_900002");
+        assert_template(&w, &w.call("map/light-shell/create", args));
+        assert_eq!(pair(&w), outside);
+    }
+}
+
+#[test]
+fn matching_member_name_requires_a_readable_tpf_containing_the_named_texture() {
+    for bytes in [Vec::new(), include_bytes!("fixtures/light-shell/bc1.before").to_vec()] {
+        let (w, _, args) = world(true);
+        let mut binder = saved(&w);
+        binder.files.push(BinderFile::new(FileFlags::FLAG1, 13, Some("m10_lightshell_black_a.tpf".into()), bytes));
+        let before = binder.write().unwrap();
+        replace_pair(&w, &before);
+        assert_template(&w, &w.call("map/light-shell/create", args));
+        assert_eq!(pair(&w), before);
+    }
+}
+
+#[test]
+fn a_same_stem_text_file_is_neither_an_albedo_nor_a_naming_template() {
+    let (w, _, args) = world(true);
+    let mut binder = saved(&w);
+    let notes = BinderFile::new(FileFlags::FLAG1, 1, Some("m10_lightshell_black_a.txt".into()), b"notes".to_vec());
+    binder.files.insert(0, notes);
+    replace_pair(&w, &binder.write().unwrap());
+    let result = w.call("map/light-shell/create", args);
+    assert_eq!(result["texture"]["Added"]["name"], "m10_lightshell_black_a", "{result}");
+    let binder = saved(&w);
+    assert_eq!(binder.files.len(), 3);
+    assert_eq!(binder.files[0].bytes, b"notes");
+    assert_eq!(binder.files[2].name.as_deref(), Some(r"N:\map\m10\m10_lightshell_black_a.tpf"));
+    let tpf = read_file::<Tpf>(&binder.files[2].bytes).unwrap().0;
+    assert_eq!(tpf.textures[0].name, "m10_lightshell_black_a");
+}
+
+#[test]
 fn invalid_and_stale_requests_never_publish_and_unreadable_templates_are_skipped() {
     let (w, _, mut args) = world(false);
     let mut invalid = args.clone();
@@ -192,8 +261,5 @@ fn a_dirty_texture_binder_is_never_saved_by_the_shell() {
     assert_eq!(result["texture"]["NotSaved"]["path"], path.as_str());
     assert_eq!(fs::read(data).unwrap(), before);
     assert!(cx.read(|p| Ok(p.documents().is_unsaved(doc))).unwrap());
-    let path = w.folder.join("project").join(result["path"].as_str().unwrap().trim_start_matches('/'));
-    let binder = read_file::<Bnd4>(&fs::read(path).unwrap()).unwrap().0;
-    let model = read_file::<Flver2>(&binder.files[0].bytes).unwrap().0;
-    assert!(!model.materials[0].textures[0].path.contains("lightshell_black"));
+    assert_template(&w, &result);
 }

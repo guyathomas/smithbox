@@ -296,6 +296,9 @@ Resource progress updates stop when a viewport closes. A status check under a pr
 borrows the viewport. The two regressions passed. The viewport host ran 17 tests and 30
 filtered processes with joins at shutdown. The current resource and viewport suites passed 46 tests.
 
+Light Shell rechecks the selected texture against both archive files. Seven tests passed,
+including a changed cached pair, a misleading extension and unsaved texture edits.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

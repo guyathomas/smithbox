@@ -196,7 +196,7 @@ fn create(cx: TaskContext, args: CreateShell) -> Result<ShellResult> {
     if plan.bank.files.fs().exists(&target) {
         return Err(AppError::conflict(format!("{target} already exists")));
     }
-    let texture = texture::prepare(&cx, &plan.bank, &options, &plan.folder, plan.texture.as_deref())?;
+    let mut texture = texture::prepare(&cx, &plan.bank, &options, &plan.folder, plan.texture.as_deref())?;
     let stage = |shell: Shell, albedo: Option<&str>| {
         let bytes = shell.build(&triangles, &template.stem, &plan.stem, &template.map, &plan.folder, albedo)?;
         plan.bank.files.stage_new(&target, &bytes)
@@ -204,13 +204,14 @@ fn create(cx: TaskContext, args: CreateShell) -> Result<ShellResult> {
     let using_black = texture.albedo().is_some();
     let mut file = stage(shell, texture.albedo())?;
     cx.check()?;
-    let texture = texture.save(&cx, |p| plan.verify(p))?;
-    // A failed paired save must not leave the shell pointing at a missing texture.
-    if using_black && matches!(texture, Texture::NotSaved { .. }) {
+    texture.save(&cx, |p| plan.verify(p))?;
+    // A failed paired save or stale binder must not leave a missing texture reference.
+    if using_black && texture.albedo().is_none() {
         file = stage(Shell::open(&bytes, &options)?.ok_or_else(stale)?, None)?;
     }
     cx.uncancellable().edit(|p| {
         plan.verify(p)?;
+        let texture = texture.finish(p)?;
         let map = plan.target.open(p)?;
         let part = parts::prepare(map, Naming::new(game), &plan.model, plan.place, Role::MapPiece, flags::shadow_only)?;
         let added = parts::add(p, map, part, plan.place)?;
