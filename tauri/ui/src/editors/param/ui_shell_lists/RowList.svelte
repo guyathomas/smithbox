@@ -257,7 +257,10 @@
     })
   }
 
-  const pinsApart = $derived(settings.values.ParamEditor_Row_List_Pinned_Stay_Visible !== false)
+  const pinsApart = $derived(
+    !settings.values.Param_PinGroups_ShowOnlyPinnedRows &&
+      settings.values.ParamEditor_Row_List_Pinned_Stay_Visible !== false,
+  )
   const hasBackground = $derived(settings.values.ParamEditor_Row_List_Display_Modified_Row_Bg ?? false)
   const isComparing = $derived(panel?.compareField != null)
   const hasChances = $derived(panel?.hasChances ?? false)

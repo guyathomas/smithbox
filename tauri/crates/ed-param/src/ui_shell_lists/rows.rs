@@ -230,6 +230,10 @@ fn found(project: &Project, view: u32, doc: &ParamDoc, search: &str) -> Result<(
         },
     };
     ui_tables::only_shown_group(project, view, doc, &mut rows)?;
+    if project.shared.get::<Settings>().param_editor.Param_PinGroups_ShowOnlyPinnedRows {
+        let shown: HashSet<_> = rows.into_iter().collect();
+        rows = pinned(project, doc)?.into_iter().filter(|row| shown.contains(row)).collect();
+    }
     Ok((rows, error))
 }
 
@@ -242,6 +246,9 @@ struct Shown {
 
 fn in_list(project: &Project, view: u32, doc: &ParamDoc, search: &str) -> Result<Shown> {
     let (mut others, _) = found(project, view, doc, search)?;
+    if project.shared.get::<Settings>().param_editor.Param_PinGroups_ShowOnlyPinnedRows {
+        return Ok(Shown { pins: others, others: Vec::new() });
+    }
     let mut pins = Vec::new();
     if !project.shared.get::<Settings>().param_editor.ParamEditor_Row_List_Pinned_Stay_Visible {
         pins = pinned(project, doc)?;

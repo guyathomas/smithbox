@@ -94,7 +94,10 @@
   const toggle = ({ id }: ListRow) =>
     (closed = closed.includes(id) ? closed.filter((other) => other !== id) : [...closed, id])
 
-  const pinsApart = $derived(settings.values.ParamEditor_Param_List_Pinned_Stay_Visible !== false)
+  const pinsApart = $derived(
+    !settings.values.Param_PinGroups_ShowOnlyPinnedParams &&
+      settings.values.ParamEditor_Param_List_Pinned_Stay_Visible !== false,
+  )
 
   defineShortcuts([
     { id: 'ParamEditor_Focus_Searchbar', context: 'param/params', run: () => (field ? field.focus() : false) },

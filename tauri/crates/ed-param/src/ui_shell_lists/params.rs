@@ -134,7 +134,12 @@ fn panel(project: &Project, args: Of) -> Result<ParamsPanel> {
 /// The params that pass a search, in the order of the bank. All of them when it doesn't work.
 fn found(project: &Project, view: u32, search: &str) -> Result<(Vec<DocId>, Option<String>)> {
     let bank = &project.parts.get::<ParamBanks>()?.primary;
-    let all = || bank.docs().map(|doc| doc.id);
+    let pins = if project.shared.get::<Settings>().param_editor.Param_PinGroups_ShowOnlyPinnedParams {
+        Some(pinned(project)?.into_iter().map(|doc| doc.id).collect::<HashSet<_>>())
+    } else {
+        None
+    };
+    let all = || bank.docs().map(|doc| doc.id).filter(|id| pins.as_ref().is_none_or(|set| set.contains(id)));
     if search.trim().is_empty() {
         return Ok((all().collect(), None));
     }
@@ -260,6 +265,10 @@ fn groups(project: &Project, args: &ListArgs) -> Result<Vec<Group>> {
     }
     let (found, _) = found(project, args.view, &args.search)?;
     let found: HashSet<_> = found.into_iter().collect();
+    if settings.Param_PinGroups_ShowOnlyPinnedParams {
+        let params = pins.into_iter().filter(|id| found.contains(id)).collect();
+        return Ok(vec![Group { heading: None, params }]);
+    }
     let mut docs: Vec<_> = bank.docs().filter(|doc| found.contains(&doc.id)).collect();
     if settings.ParamEditor_Param_List_Sort_Alphabetically {
         docs.sort_by(|a, b| {

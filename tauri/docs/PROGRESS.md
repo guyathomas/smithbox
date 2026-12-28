@@ -260,6 +260,11 @@ and recovery. G194 and G195 also cover the earlier changes to recovery across ed
 Create, edit and remove a category, then reopen the project. The editor reads individual files
 and can import the C# single-file export. Restoring defaults backs up the project files. See G189.
 
+## Saved groups of param pins
+
+Save named groups of params, rows or fields. Preview one before loading or replacing it.
+Check that only the chosen kind changes. The JSON and folder names follow C#. See G190.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

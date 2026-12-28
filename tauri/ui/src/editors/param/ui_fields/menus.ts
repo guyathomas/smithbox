@@ -13,6 +13,7 @@ export const settingKeys = [
   'ParamEditor_Field_List_Display_Modified_Field_Bg',
   'ParamEditor_Field_List_Enable_Field_Layouts',
   'ParamEditor_Field_List_Pinned_Stay_Visible',
+  'Param_PinGroups_ShowOnlyPinnedFields',
   'ParamEditor_Field_Context_Display_Field_Value_Distribution',
   'Param_ShowVanillaColumn',
   'Param_ShowAuxColumn',

@@ -585,3 +585,36 @@ fn from_base64(text: &str) -> Vec<u8> {
     }
     bytes
 }
+
+#[test]
+fn pin_groups_only_filters_the_editor_grid_and_keeps_the_row_identity() {
+    let world = World::new();
+    world.show("EquipParamWeapon", &[0]);
+    world
+        .call(
+            "param/fields/pin",
+            json!({
+                "param": "EquipParamWeapon", "change": { "kind":"Pin", "field":"weight" }
+            }),
+        )
+        .unwrap();
+    for separate in [true, false] {
+        world.settings(|settings| {
+            settings.Param_PinGroups_ShowOnlyPinnedFields = true;
+            settings.ParamEditor_Field_List_Pinned_Stay_Visible = separate;
+        });
+        assert_eq!(paths(&world.grid()), ["Name", "ID", "weight"]);
+        assert_eq!(world.panel()["found"], 1);
+        world.search("sortId");
+        assert_eq!(paths(&world.grid()), ["Name", "ID"]);
+        assert_eq!(world.panel()["found"], 0);
+        world.search("");
+    }
+    let target = json!({ "source": "param/row", "objects": [world.row("EquipParamWeapon", 0)] });
+    let outside = world.call("props/rows", json!({ "target": target, "open": [] })).unwrap();
+    assert!(paths(&outside).contains(&"sortId"));
+    world.call("param/pin-groups/clear", json!({"kind":"Fields"})).unwrap();
+    assert_eq!(paths(&world.grid()), ["Name", "ID"]);
+    world.settings(|settings| settings.Param_PinGroups_ShowOnlyPinnedFields = false);
+    assert!(paths(&world.grid()).contains(&"sortId"));
+}

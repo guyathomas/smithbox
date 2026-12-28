@@ -14,6 +14,7 @@ export const paramSettings = [
   'ParamEditor_Param_List_Display_StayParams',
   'ParamEditor_Param_List_Display_FarModelParams',
   'ParamEditor_Param_List_Pinned_Stay_Visible',
+  'Param_PinGroups_ShowOnlyPinnedParams',
 ] as const satisfies readonly (keyof Settings)[]
 export type ParamSettings = Partial<Pick<Settings, (typeof paramSettings)[number]>>
 
@@ -23,6 +24,7 @@ export const rowSettings = [
   'ParamEditor_Row_List_Enable_Line_Wrapping',
   'ParamEditor_Row_List_Display_Modified_Row_Bg',
   'ParamEditor_Row_List_Pinned_Stay_Visible',
+  'Param_PinGroups_ShowOnlyPinnedRows',
   'ParamEditor_Row_List_Display_Decorators',
   'ParamEditor_Row_Context_Display_Row_Name_Input',
   'ParamEditor_Allow_Unmodified_Save',
