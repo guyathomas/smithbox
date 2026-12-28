@@ -275,6 +275,215 @@ fn own_object_texture_follows_the_model_without_material_editor() {
     assert_eq!(fs::read(&path).unwrap(), before);
 }
 
+mod object_shifts {
+    use super::*;
+    use ed_texture::bank::{self, TextureBank};
+    use sb_assets::Tpf;
+    use sb_containers::{read_file, write_file, DcxType};
+    use sb_edit::Edit;
+    use sb_project::vfs::VfsPath;
+
+    const OBJECT: &str = "obj/o990009.objbnd.dcx";
+    const SOURCE: &str = "/obj/o120045.objbnd.dcx";
+
+    fn original() -> Bnd4 {
+        read_file::<Bnd4>(include_bytes!("fixtures/variant/object.after")).unwrap().0
+    }
+
+    fn package(binder: &Bnd4) -> Tpf {
+        read_file::<Tpf>(&binder.files[1].bytes).unwrap().0
+    }
+
+    fn add_package(binder: &mut Bnd4, tpf: Tpf) {
+        binder.files.push(BinderFile::new(
+            FileFlags::FLAG1,
+            301,
+            Some("extra.TPF.dcx".into()),
+            write_file(&tpf, DcxType::DcxZstd).unwrap(),
+        ));
+    }
+
+    fn world(target: &Bnd4) -> World {
+        World::with_project(ProjectType::DS3, |root| {
+            put(root, "obj/o120045.objbnd.dcx", include_bytes!("fixtures/variant/object.before"));
+            put(root, OBJECT, &target.to_bytes().unwrap());
+            let lineage = json!({"Variants":[{
+                "Variant":"o990009", "Source":"o120045", "Created":"2026-12-26T00:00:00Z",
+                "Textures":{"o120045_a":"o990009_a","o120045_s":"o990009_s"},
+                "TextureSources":{"o990009_a":SOURCE,"o990009_s":SOURCE}
+            }]});
+            put(root, FILE, &serde_json::to_vec(&lineage).unwrap());
+        })
+    }
+
+    fn input(w: &World) -> Value {
+        let set = &w.call("map/variant/sets", json!("o990009"))[0];
+        assert_eq!(set["suffixes"], json!(["_a", "_s"]));
+        json!({"variant":"o990009","host":host(),"set":set,"shift":{"Hue":90.0,"Suffixes":["_a"]}})
+    }
+
+    fn open(w: &World) {
+        let cx = TaskContext::detached(&w.host, Some(w.id));
+        bank::load(&cx).unwrap();
+        bank::open(&cx, &VfsPath::new(&format!("/{OBJECT}")).unwrap()).unwrap();
+    }
+
+    fn refuses(w: &World) {
+        let root = w.folder.join("project");
+        let before = [OBJECT, FILE].map(|path| fs::read(root.join(path)).unwrap());
+        assert!(w.try_call("map/variant/shift", input(w)).is_err());
+        assert_eq!([OBJECT, FILE].map(|path| fs::read(root.join(path)).unwrap()), before);
+    }
+
+    #[test]
+    fn duplicate_cannot_mask_a_missing_texture_in_the_same_set() {
+        let mut binder = original();
+        let mut tpf = package(&binder);
+        tpf.textures.iter_mut().find(|t| t.name == "o990009_s").unwrap().name = "O990009_A".into();
+        binder.files[1].bytes = tpf.to_bytes().unwrap();
+        refuses(&world(&binder));
+    }
+
+    #[test]
+    fn checks_later_packages_for_duplicates_and_read_errors_before_writing() {
+        let mut binder = original();
+        let mut tpf = package(&binder);
+        tpf.textures.retain(|t| t.name == "o990009_a");
+        add_package(&mut binder, tpf);
+        refuses(&world(&binder));
+        binder.files.last_mut().unwrap().bytes = b"unreadable TPF".to_vec();
+        refuses(&world(&binder));
+    }
+
+    #[test]
+    fn a_stale_open_container_cannot_redirect_the_saved_texture_update() {
+        let mut binder = original();
+        let mut tpf = package(&binder);
+        tpf.textures.swap(0, 1);
+        binder.files[1].bytes = tpf.to_bytes().unwrap();
+        let w = world(&binder);
+        open(&w);
+        put(&w.folder.join("project"), OBJECT, &original().to_bytes().unwrap());
+        refuses(&w);
+    }
+
+    #[test]
+    fn a_target_moved_between_same_name_and_same_id_packages_needs_a_reload() {
+        let mut binder = original();
+        let mut unrelated = binder.files[1].clone();
+        let mut tpf = package(&binder);
+        tpf.textures.retain(|t| t.name == "o120045_s");
+        unrelated.bytes = tpf.to_bytes().unwrap();
+        binder.files.insert(2, unrelated);
+        let w = world(&binder);
+        open(&w);
+        binder.files.swap(1, 2);
+        put(&w.folder.join("project"), OBJECT, &binder.to_bytes().unwrap());
+        refuses(&w);
+        // The duplicate member identities themselves are valid once the
+        // open editor and the file agree on which one owns the textures.
+        open(&w);
+        w.call("map/variant/shift", input(&w));
+        let saved = fs::read(w.folder.join("project").join(OBJECT)).unwrap();
+        let saved = read_file::<Bnd4>(&saved).unwrap().0;
+        assert_eq!(saved.files[1].bytes, binder.files[1].bytes);
+        assert_ne!(saved.files[2].bytes, binder.files[2].bytes);
+    }
+
+    #[test]
+    fn opening_after_a_shift_uses_the_serialized_mip_count_for_undo_and_redo() {
+        let w = world(&original());
+        let root = w.folder.join("project");
+        let mut source = read_file::<Bnd4>(include_bytes!("fixtures/variant/object.before")).unwrap().0;
+        let mut tpf = package(&source);
+        tpf.textures[0].mipmaps = 0;
+        source.files[1].bytes = tpf.to_bytes().unwrap();
+        assert_eq!(package(&source).textures[0].mipmaps, 0);
+        put(&root, "obj/o120045.objbnd.dcx", &source.to_bytes().unwrap());
+
+        let disk = || fs::read(root.join(OBJECT)).unwrap();
+        let before = disk();
+        w.call("map/variant/shift", input(&w));
+        let after = disk();
+        let mipmaps = package(&read_file::<Bnd4>(&after).unwrap().0).textures[0].mipmaps;
+        assert_ne!(mipmaps, 0);
+        open(&w);
+        w.call("edit/undo", host());
+        assert_eq!(disk(), before);
+        w.call("edit/redo", host());
+        assert_eq!(disk(), after);
+        TaskContext::detached(&w.host, Some(w.id))
+            .read(|p| {
+                let container = &p.parts.get::<TextureBank>()?.containers()[0];
+                assert_eq!(container.files()[1].tpf().unwrap().tpf.textures[0].mipmaps, mipmaps);
+                Ok(())
+            })
+            .unwrap();
+    }
+
+    #[test]
+    fn split_set_preserves_other_occurrences_and_refreshes_only_the_targets_on_shift_undo_and_redo() {
+        let mut binder = original();
+        let mut first = package(&binder);
+        let mut shifted = first.textures.remove(0);
+        assert_eq!(shifted.name, "o990009_a");
+        shifted.name = "O990009_A".into();
+        let mut unrelated = first.textures[0].clone();
+        *std::sync::Arc::make_mut(&mut unrelated.bytes).last_mut().unwrap() ^= 1;
+        let other_pixels = unrelated.bytes.clone();
+        let old_pixels = shifted.bytes.clone();
+        let extra = Tpf { textures: vec![shifted, unrelated], ..Tpf::default() };
+        binder.files[1].bytes = first.to_bytes().unwrap();
+        add_package(&mut binder, extra);
+        let w = world(&binder);
+        open(&w);
+        let path = w.folder.join("project").join(OBJECT);
+        let disk = || fs::read(&path).unwrap();
+        let check = || {
+            let now = read_file::<Bnd4>(&disk()).unwrap().0;
+            let (last, mode) = read_file::<Tpf>(&now.files.last().unwrap().bytes).unwrap();
+            assert_eq!(mode, DcxType::DcxZstd);
+            assert_eq!(last.textures[0].name, "O990009_A");
+            assert_eq!(last.textures[1].bytes, other_pixels);
+            assert_eq!(package(&now).textures[0].bytes, first.textures[0].bytes);
+            let packages = [package(&now), last];
+            TaskContext::detached(&w.host, Some(w.id))
+                .read(|p| {
+                    let container = &p.parts.get::<TextureBank>()?.containers()[0];
+                    assert!(!p.documents().is_unsaved(container.doc));
+                    assert_eq!(container.tpfs().count(), packages.len());
+                    let mut ids = Vec::new();
+                    for ((file, cached), actual) in container.tpfs().zip(packages) {
+                        assert!(!file.is_modified());
+                        assert_eq!(cached.textures().len(), actual.textures.len());
+                        for ((id, texture), value) in cached.textures().zip(actual.textures) {
+                            assert_eq!(texture.name, value.name);
+                            assert_eq!(texture.bytes, value.bytes);
+                            ids.push((file.id, id));
+                        }
+                    }
+                    Ok(ids)
+                })
+                .unwrap()
+        };
+        let before = disk();
+        let ids = check();
+        w.call("map/variant/shift", input(&w));
+        let after = disk();
+        assert_ne!(before, after);
+        let saved = read_file::<Bnd4>(&after).unwrap().0;
+        let changed = read_file::<Tpf>(&saved.files.last().unwrap().bytes).unwrap().0;
+        assert_ne!(changed.textures[0].bytes, old_pixels);
+        assert_eq!(check(), ids);
+        w.call("edit/undo", host());
+        assert_eq!(before, disk());
+        assert_eq!(check(), ids);
+        w.call("edit/redo", host());
+        assert_eq!(after, disk());
+        assert_eq!(check(), ids);
+    }
+}
+
 #[test]
 fn switch_only_the_selected_parts_and_reject_a_changed_selection() {
     let w = World::with_project(ProjectType::ER, |root| {

@@ -265,6 +265,9 @@ including mismatched BND4 name flags and a version change in a nested BND3.
 Text Merge checks that a reviewed change still points at the first matching FMG entry. The 12
 focused checks include a renamed ID and removing or reordering entries with a duplicate ID.
 
+Dark Souls III object variants track the texture member inside each binder. All 14 variant
+checks passed, including repeated file IDs, external edits, reopening a shifted set and undo.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
