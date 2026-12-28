@@ -1,6 +1,6 @@
 //! What the pages show beside the settings.
 
-use sb_contract::{DocId, Project, Registry, Result};
+use sb_contract::{AppError, DocId, Project, Registry, Result};
 use sb_settings::Settings;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -9,7 +9,7 @@ use super::rename::alias_type;
 use super::words;
 use crate::assets::{Language, ParamAssets};
 use crate::bank::{Against, ParamBanks, ParamDoc};
-use crate::edit_core::{ParamView, ParamViews};
+use crate::edit_core::{OfRows, ParamView, ParamViews};
 use crate::ui_fields::fields::Fields;
 
 pub(super) fn register(r: &mut Registry) {
@@ -69,6 +69,12 @@ pub struct NamesPanel {
     pub languages: Vec<LanguageChoice>,
     /// The fields whose values have names in a list of aliases.
     pub alias_fields: Vec<FieldChoice>,
+    /// Fields that reference other rows, directly or through a group.
+    pub row_fields: Vec<FieldChoice>,
+    /// Fields with a link to an FMG entry.
+    pub text_fields: Vec<FieldChoice>,
+    /// Whether the list can show texts of the rows themselves.
+    pub row_texts: bool,
     pub version: u32,
     pub docs: Vec<DocId>,
 }
@@ -97,8 +103,22 @@ fn csv(project: &Project, args: Of) -> Result<CsvPanel> {
     })
 }
 
-fn names(project: &Project, args: Of) -> Result<NamesPanel> {
-    let (view, doc) = shown(project, args.view)?;
+fn names(project: &Project, args: OfRows) -> Result<NamesPanel> {
+    let (view, shown) = shown(project, args.view)?;
+    // A context dialog keeps the rows it was opened for even if a link navigates the view.
+    let (doc, owner, selected) = if let Some(rows) = &args.rows {
+        let banks = project.parts.get::<ParamBanks>()?;
+        let (doc, _) = rows
+            .first()
+            .and_then(|row| banks.find(*row))
+            .ok_or_else(|| AppError::not_found("The selected row is no longer available"))?;
+        if rows.iter().skip(1).any(|row| banks.find(*row).is_none_or(|(other, _)| other.id != doc.id)) {
+            return Err(AppError::invalid("The selected rows must belong to one param"));
+        }
+        (Some(doc), Some(doc.id), rows.len())
+    } else {
+        (shown, view.param(), view.rows().len())
+    };
     let words = words(project);
     let choice = |language: &Language| LanguageChoice {
         name: language.name.clone(),
@@ -107,17 +127,26 @@ fn names(project: &Project, args: Of) -> Result<NamesPanel> {
     let panel = NamesPanel {
         languages: project.parts.get::<ParamAssets>()?.row_name_languages.iter().map(choice).collect(),
         version: project.version(),
-        docs: view.param().into_iter().collect(),
+        docs: owner.into_iter().collect(),
         ..NamesPanel::default()
     };
     let Some(doc) = doc else { return Ok(panel) };
+    let texts = crate::references::RowTexts::shown(project, &doc.name);
     Ok(NamesPanel {
         param: Some(doc.id),
         param_name: doc.name.clone(),
-        selected: view.rows().len(),
+        selected,
         alias_fields: choices(project, doc, |fields, column| {
             fields.meta(column).is_some_and(|meta| alias_type(meta).is_some())
         })?,
+        row_fields: choices(project, doc, |fields, column| {
+            fields.meta(column).is_some_and(|meta| !meta.refs.is_empty() || meta.ref_group.is_some())
+        })?,
+        text_fields: choices(project, doc, |fields, column| {
+            fields.meta(column).is_some_and(|meta| !meta.fmg_refs.is_empty())
+        })?,
+        row_texts: !texts.is_empty(),
+        docs: panel.docs.iter().copied().chain(texts.docs()).collect(),
         ..panel
     })
 }

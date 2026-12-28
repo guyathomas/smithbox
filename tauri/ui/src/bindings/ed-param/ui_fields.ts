@@ -26,7 +26,11 @@ target: Target | null,
 /**
  * The name of the param or stay param.
  */
-param: string | null, isStay: boolean, search: string, 
+param: string | null, 
+/**
+ * The search box belongs to this document, also while the selection changes.
+ */
+doc: DocId | null, reveal: RevealField | null, isStay: boolean, search: string, 
 /**
  * Why the search doesn't work. Then every field is shown.
  */
@@ -65,7 +69,13 @@ export type ResetFields = { view: number,
  */
 param: string, path: string, };
 
-export type SearchStayFields = { view: number, text: string, };
+export type RevealField = { request: number, path: string, 
+/**
+ * Only this group has to be expanded to show the field.
+ */
+group: string | null, };
+
+export type SearchStayFields = { view: number, param?: DocId, text: string, };
 
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {

@@ -28,6 +28,7 @@ use sb_core::reference_helpers::{ProjectEnums, Resolver};
 pub use decorate::References;
 pub use graph::{calc_correct, export as export_graph, soul_cost, Curve, ParamGraph};
 pub use icons::{icon_prefixes, icon_prefixes_of};
+pub(crate) use names::names_for_rows;
 pub use names::{give_names, take_names, NameSource};
 pub use resolve::{as_id, holds, FoundRow, Rows};
 pub use texts::RowTexts;

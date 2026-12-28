@@ -16,6 +16,7 @@ use super::{note, words, TransferReport};
 use crate::assets::{Alias, FieldMeta, ParamAssets};
 use crate::bank::{ParamBanks, ParamDoc};
 use crate::edit_core::{FieldEdit, OfRows, ParamField, ParamViews, SetFields, HISTORY};
+use crate::references::{names_for_rows, NameSource};
 
 pub(super) fn register(r: &mut Registry) {
     r.edit("param/names/adjust", |project, args: AdjustNames| {
@@ -29,6 +30,7 @@ pub(super) fn register(r: &mut Registry) {
         action.map(|action| project.execute(HISTORY, Box::new(action))).transpose()
     });
     r.edit("param/names/from-alias", from_alias);
+    r.edit("param/names/from-reference", from_reference);
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -139,6 +141,44 @@ fn rename(project: &Project, rows: &[u32], new: impl Fn(&str) -> String) -> Resu
     let action = SetFields::new(project, rows.iter().filter_map(edit).collect())?;
     let doc = rows.first().and_then(|row| banks.find(*row)).map_or("", |(doc, _)| &doc.name);
     Ok(action.map(|action| action.described(super::step(&words(project), "PARAM_RowNames_Step_Edit", doc))))
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct NamesFromReference {
+    #[serde(flatten)]
+    pub rows: OfRows,
+    pub field: String,
+    /// Null sends the selected names to the referenced rows.
+    pub from: Option<NameSource>,
+    pub append: Option<String>,
+}
+
+fn from_reference(project: &mut Project, args: NamesFromReference) -> Result<TransferReport> {
+    let rows = rows_of(project, &args.rows)?;
+    let names = names_for_rows(project, &rows, &args.field, args.from, args.append.as_deref())?;
+    let banks = project.parts.get::<ParamBanks>()?;
+    let changed = names
+        .into_iter()
+        .filter_map(|(row, name)| {
+            let (doc, index) = banks.find(row)?;
+            (name != name_of(doc.param(), index)).then_some(FieldEdit {
+                row,
+                field: ParamField::Name,
+                value: Value::Text(name),
+            })
+        })
+        .collect::<Vec<_>>();
+    let words = words(project);
+    let count = changed.len();
+    if let Some(action) = SetFields::new(project, changed)? {
+        let step = super::step(&words, "PARAM_RowNames_Step_Edit", &args.field);
+        project.execute(HISTORY, Box::new(action.described(step)))?;
+    }
+    Ok(TransferReport {
+        message: words.format("PARAM_RowNames_Changed", &[&count]),
+        changed: count,
+        ..TransferReport::default()
+    })
 }
 
 fn from_alias(project: &mut Project, args: NamesFromAlias) -> Result<TransferReport> {

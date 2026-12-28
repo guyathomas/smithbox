@@ -89,6 +89,7 @@ export interface FieldActions {
   count?: (field: string) => void
   /** `Add` writes the field into the command palette; the others open it. */
   massEdit: (how: 'Add' | 'Palette' | 'Autofill', field: string) => void
+  nameTarget: (path: string) => void
 }
 
 /** What the menu of a field has above the entries of every grid. */
@@ -139,6 +140,16 @@ export function fieldMenu(row: PropertyRow, panel: FieldsPanel, act: FieldAction
   ]
   if (ofValue.length) items.push({ label: t('PARAM_FieldWindow_Context_Value_Header'), items: ofValue })
   if (isField) {
+    items.push({
+      label: t('PARAM_FieldWindow_Context_Comparison_Name_Manipulation'),
+      items: [
+        {
+          label: t('PARAM_FieldWindow_Context_Action_Set_Target_Field'),
+          tip: t('PARAM_FieldWindow_Context_Action_Set_Target_Field_TT'),
+          onselect: () => act.nameTarget(row.path),
+        },
+      ],
+    })
     items.push({
       label: t('PARAM_FieldWindow_Context_Pin_Header'),
       items: [

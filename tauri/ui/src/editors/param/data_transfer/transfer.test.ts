@@ -46,6 +46,9 @@ const namesPanel: NamesPanel = {
     { name: 'Japanese', label: 'Japanisch' },
   ],
   aliasFields: [{ path: 'sfxId', label: 'Particle' }],
+  rowFields: [{ path: 'spEffect', label: 'Status effect' }],
+  textFields: [{ path: 'msgId', label: 'Message' }],
+  rowTexts: true,
   version: 1,
   docs: [7],
 }
@@ -84,6 +87,7 @@ async function setup(tool: 'csv' | 'names' | undefined, change: object = {}, mor
     'param/names/adjust': () => null,
     'param/names/replace': () => null,
     'param/names/from-alias': () => done(),
+    'param/names/from-reference': () => done(),
     'platform/pick-folder': () => 'C:/csv',
     'platform/pick-file': () => 'C:/npc.csv',
     'platform/read-clipboard': () => 'ID,Name\n',
@@ -351,6 +355,28 @@ test('nothing is imported when the user picks no file', async () => {
   expect(sent('param/names/import')).toEqual([])
 })
 
+test('referenced rows and text can supply or receive names from the tool', async () => {
+  const { page, button, choose, sent } = await setup('names')
+  await page.getByRole('tab', { name: 'PARAM_RowNames_Tab_Edit' }).click()
+  await page.getByRole('tab', { name: 'PARAM_RowNameManip_Inherit_Tab' }).click()
+  const target = 'PARAM_RowNameManip_TargetField'
+  await choose(target, 'Status effect')
+  await button('PARAM_RowNameManip_Action_Inherit_Name_From_Ref').click()
+  await button('PARAM_RowNameManip_Action_Proliferate_Name').click()
+  await choose(target, 'Message')
+  await page.getByRole('checkbox', { name: 'PARAM_RowNameManip_AppendName' }).click()
+  await button('PARAM_RowNameManip_Action_Inherit_Name_From_FMG').click()
+  await button('PARAM_RowWindow_Context_Action_Inherit_Name_From_Row_FMG').click()
+  await vi.waitFor(() =>
+    expect(sent('param/names/from-reference')).toEqual([
+      { view: 0, rows: null, field: 'spEffect', from: 'Rows', append: ' ' },
+      { view: 0, rows: null, field: 'spEffect', from: null, append: ' ' },
+      { view: 0, rows: null, field: 'msgId', from: 'Texts', append: null },
+      { view: 0, rows: null, field: '', from: 'RowTexts', append: null },
+    ]),
+  )
+})
+
 test('the names of the selected rows are edited', async () => {
   const { page, button, sent } = await setup('names')
   await page.getByRole('tab', { name: 'PARAM_RowNames_Tab_Edit' }).click()
@@ -489,6 +515,19 @@ test('the dialog for names is for the rows it was opened for', async () => {
   expect(isOpen()).toBe(false)
   const args = { view: 0, rows: [11, 12], adjust: { kind: 'Append', text: '!' } }
   expect(sent('param/names/adjust')).toEqual([args, args])
+})
+
+test('a reference dialog keeps its opening selection and offers matching fields', async () => {
+  const { project, sent } = await setup(undefined)
+  const props = { api: projectApi(project), view: 0, rows: [11, 12], edit: 'Give' as const, onclose: vi.fn() }
+  await render(NamesDialog, props)
+  await expect.element(page.getByRole('combobox', { name: /: Status effect$/ })).toBeVisible()
+  expect(sent('param/names/panel')).toContainEqual({ view: 0, rows: [11, 12] })
+  await page.getByRole('button', { name: 'PARAM_RowNameManip_Action_Proliferate_Name' }).click()
+  await vi.waitFor(() => expect(props.onclose).toHaveBeenCalledOnce())
+  expect(sent('param/names/from-reference')).toEqual([
+    { view: 0, rows: [11, 12], field: 'spEffect', from: null, append: ' ' },
+  ])
 })
 
 test('what an alias edit left out is said once its dialog is closed', async () => {

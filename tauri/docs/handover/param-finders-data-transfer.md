@@ -1,6 +1,6 @@
 # Handover: param finders, comparison, CSV and row names
 
-For an agent that knows nothing of the earlier sessions. State of 2026-12-23. Read `tauri/docs/HANDOVER.md` first.
+For an agent that knows nothing of the earlier sessions. State of 2026-12-27. Read `tauri/docs/HANDOVER.md` first.
 
 ## Done
 
@@ -21,24 +21,25 @@ What each does differently from the C#, and why, is at the top of its `mod.rs`. 
 Changed in other packages: `modifiedfilter` in `search_engine/rows.rs`; the CSV links in `edit_core/navigate.rs`; colours and menu entries in
 `ui_shell_lists`; `lib/shell/TopBar.svelte`, where menus with the same label become one, so any package can add to Tools.
 
-## Not done
+## Local follow-up
 
-Nothing is half written and there is no unfinished branch. These parts are missing, in the order I would do them:
-
-1. **Names from referenced rows and texts** (Inherit and Proliferate, `ParamRowNameManipulationTool.cs`). The command is there:
-   `param/references/take-names {view, field, from, append}` in `references/names.rs`. What is missing is the page: `NamesEdit.svelte`, `NamesDialog.svelte` and
-   `rowMenu.ts` in `data_transfer/` only offer names from aliases (`param/names/from-alias`). The command has a source for aliases too, so then
-   decide which of the two stays.
-2. **`modifiedfilter` in a mass edit** fails with a message. A `SearchContext` (`search_engine/context.rs`) doesn't have the filter; `RowSearch::run`
-   passes the project on instead.
-3. **The question on first opening a project** whether to import row names (`ImportRowNamesPrompt` in `ParamEditorScreen.cs`) is asked nowhere.
-   `param/names/import` with the program's own names and no param does what a "yes" needs. The project file has the field
-   `imported_param_row_names`.
-4. **A click on a finder's result** goes to the param and row, as in C#, but doesn't scroll to the field. `param/find/go` returns the path of the
-   field; `ui_fields/FieldList.svelte` would have to reveal it.
-5. **"Name Manipulation > Set Target Field"** in the menu of a field (`ui_fields/menus.ts`). The field is chosen on the page instead.
-6. **A menu that builds the selectors** of the Modified Filter's rules. It belongs to `param-ui-mass-edit`; until then they are typed.
-7. "Generate" on the Row Names page: done, see [its page](../packages/param-row-name-generator.md).
+1. The row menu, Names page and edit dialog offer both directions of a row reference, field and row text,
+   and aliases. The dialog uses the same captured rows to find matching fields and to apply a change, even
+   after a link switches tables. A field's context menu sets the target field.
+2. Mass edits have the list's `modifiedfilter` and `fmg` searches. A filter rule cannot use its own result,
+   including through a semijoin or negation. The rule's two selector menus reuse Mass Edit's autofill.
+3. A non-blocking prompt in the Param list offers row names when the configured language is available.
+   Skip or a successful import records the answer on the project. Failed imports can be retried.
+4. Picking a field value in the finder opens its row and reveals the field, expanding its containing group
+   and clearing only a search that hides it. A field-name result without a row selects the param.
+5. One undo rolls back both the row ID and name. A delayed field or row filter is scoped to its original
+   document. A stale request from a previous param leaves the new one unchanged.
+6. [Generate](../packages/param-row-name-generator.md) is available on the Row Names page.
+7. The field menu loads information on demand. A name shows its alias and description, a value its type
+   and range. A real field called ID or Name has its own path but still copies the unsuffixed name.
+8. Wrapped row names use measured heights. The list tracks the extra height of visible rows so selection,
+   dragging and scrolling use the same positions. Compact mode, table borders, help icons and the vanilla
+   highlight switch work on the corresponding lists and fields.
 
 Small things seen and left: the tabs of a narrow Tools panel are cut off without a hint (`lib/kit`); a param selector in a rule that no param
 matches shows 0 rows without a hint; a search can be cancelled between two params, not within one.

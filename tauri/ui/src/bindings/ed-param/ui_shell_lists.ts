@@ -16,7 +16,11 @@ export type ParamsOf = { view: number, };
  * What is shown beside the list of params. It changes with every `view-changed` of the view, with its `docs` and with the
  * settings.
  */
-export type ParamsPanel = { search: string, 
+export type ParamsPanel = { 
+/**
+ * On first open, offer to import the built-in row names in the configured language.
+ */
+namePrompt?: RowNamePrompt, search: string, 
 /**
  * Why the search doesn't work. Then every param is shown.
  */
@@ -55,6 +59,8 @@ param: string, pinned: boolean, };
 export type PinRows = { view: number, change: RowPinChange, };
 
 export type RowInfo = { row: number, id: number, name: string, };
+
+export type RowNamePrompt = { language: string, label: string, };
 
 /**
  * The rows are the selected ones.
@@ -128,6 +134,7 @@ export const kinds = {
   'param/params/panel': 'query',
   'param/params/search': 'edit',
   'param/params/pin': 'edit',
+  'param/params/names-answered': 'edit',
   'param/params/export': 'task',
   'param/rows/panel': 'query',
   'param/rows/text': 'query',
@@ -144,6 +151,7 @@ declare module '$lib/api' {
     'param/params/panel': { args: ParamsOf; result: ParamsPanel }
     'param/params/search': { args: SearchParams; result: null }
     'param/params/pin': { args: PinParam; result: null }
+    'param/params/names-answered': { args: null; result: null }
     'param/rows/panel': { args: RowsOf; result: RowsPanel }
     'param/rows/text': { args: TextOfRows; result: string }
     'param/rows/selected': { args: RowsOf; result: Array<number> }

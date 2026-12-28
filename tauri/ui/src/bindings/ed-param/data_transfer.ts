@@ -126,6 +126,11 @@ export type KeptCsv = { kept: number, };
  */
 export type NameAdjustment = { "kind": "Clear" } | { "kind": "Prepend", text: string, } | { "kind": "Append", text: string, } | { "kind": "Remove", text: string, } | { "kind": "Insert", text: string, at: number, };
 
+/**
+ * What the row name tool takes a name from.
+ */
+export type NameSource = "Rows" | "Texts" | "RowTexts" | "Aliases";
+
 export type NamesFormat = "Json" | "Text";
 
 export type NamesFrom = { "kind": "App", language: string, } | { "kind": "Json", folder: string, } | { "kind": "Csv", file: string, } | { "kind": "Text", folder: string, };
@@ -139,6 +144,12 @@ field: string,
  * Put behind the name that is there, with `prefix` between them, instead of in its place.
  */
 append: boolean, prefix: string, view: number, rows: Array<number> | null, };
+
+export type NamesFromReference = { field: string, 
+/**
+ * Null sends the selected names to the referenced rows.
+ */
+from: NameSource | null, append: string | null, view: number, rows: Array<number> | null, };
 
 /**
  * For the names of rows. It changes like [`CsvPanel`].
@@ -155,7 +166,24 @@ languages: Array<RowNameLanguage>,
 /**
  * The fields whose values have names in a list of aliases.
  */
-aliasFields: Array<FieldChoice>, version: number, docs: Array<DocId>, };
+aliasFields: Array<FieldChoice>, 
+/**
+ * Fields that reference other rows, directly or through a group.
+ */
+rowFields: Array<FieldChoice>, 
+/**
+ * Fields with a link to an FMG entry.
+ */
+textFields: Array<FieldChoice>, 
+/**
+ * Whether the list can show texts of the rows themselves.
+ */
+rowTexts: boolean, version: number, docs: Array<DocId>, };
+
+/**
+ * The rows an edit is for: these, or without them those that the view has selected.
+ */
+export type OfRows = { view: number, rows: Array<number> | null, };
 
 export type ReplaceInNames = { 
 /**
@@ -227,15 +255,17 @@ export const kinds = {
   'param/names/adjust': 'edit',
   'param/names/replace': 'edit',
   'param/names/from-alias': 'edit',
+  'param/names/from-reference': 'edit',
 } as const
 
 declare module '$lib/api' {
   interface ProjectCommands {
     'param/csv/panel': { args: TransferOf; result: CsvPanel }
-    'param/names/panel': { args: TransferOf; result: NamesPanel }
+    'param/names/panel': { args: OfRows; result: NamesPanel }
     'param/names/adjust': { args: AdjustNames; result: Changes | null }
     'param/names/replace': { args: ReplaceInNames; result: Changes | null }
     'param/names/from-alias': { args: NamesFromAlias; result: TransferReport }
+    'param/names/from-reference': { args: NamesFromReference; result: TransferReport }
   }
   interface ProjectTasks {
     'param/csv/text': { args: CsvToText; result: CsvText }

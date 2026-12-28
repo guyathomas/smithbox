@@ -58,11 +58,12 @@
   /** A search on its way to the panel. The list gets it at once, so that the next key is for what it finds. */
   let asked = $state.raw<{ param: number | null; text: string }>()
   async function search(text: string) {
+    if (param === null) return
     const mine = { param, text }
     asked = mine
     const done = () => asked === mine && (asked = undefined)
     try {
-      await api.call('param/view/search', { view: view.view, rows: text, fields: null })
+      await api.call('param/view/search', { view: view.view, param, rows: text, fields: null })
       // Another search can have come after it, as from a link
       setTimeout(done, 1000)
     } catch (error) {
@@ -113,8 +114,8 @@
   async function rename({ id, name }: { id?: string; name?: string }) {
     if (!edited) return
     const of = { view: view.view, rows: edited.rows }
-    if (id !== undefined) await api.call('param/row/set-id', { ...of, id })
-    if (name !== undefined) await api.call('param/row/rename', { ...of, name })
+    if (name !== undefined) await api.call('param/row/rename', { ...of, name, ...(id !== undefined && { id }) })
+    else if (id !== undefined) await api.call('param/row/set-id', { ...of, id })
   }
 
   async function copyText(text: 'Ids' | 'Names' | 'IdsAndNames') {
@@ -372,16 +373,18 @@
         items={() => rowCog(settings.values, settings.set, filter)}
       />
       <div class="search">
-        <SearchField
-          bind:this={field}
-          value={panel.search}
-          onfilter={search}
-          onleave={() => list?.focus()}
-          {error}
-          label={t('PARAM_RowWindow_Search_Label')}
-          placeholder={t('PARAM_RowWindow_Search_Hint')}
-          tip={error ?? t('PARAM_RowWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
-        />
+        {#key param}
+          <SearchField
+            bind:this={field}
+            value={panel.search}
+            onfilter={search}
+            onleave={() => list?.focus()}
+            {error}
+            label={t('PARAM_RowWindow_Search_Label')}
+            placeholder={t('PARAM_RowWindow_Search_Hint')}
+            tip={error ?? t('PARAM_RowWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
+          />
+        {/key}
       </div>
       <Autofill {api} part="Rows" onfill={(text) => void search(text).catch(report)} />
       <IconButton

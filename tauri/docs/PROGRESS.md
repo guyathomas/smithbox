@@ -180,6 +180,12 @@ The row list and Mass Edit use the same Modified Filter. When editing a rule, th
 row filters without offering the rule itself. Recursive use is diagnosed before changing any rows. The tests
 cover rule editing, text-based searches, and row selection in the mass edit preview.
 
+## Row names and field navigation
+
+The Param Editor offers built-in names when a new project first needs them. Row names can also come from
+text or other rows. ID and name edits share an undo step. A finder result opens its target field after the
+new selection has loaded. The checks for a new project and reopening it are in W54.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

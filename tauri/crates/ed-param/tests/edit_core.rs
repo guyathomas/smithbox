@@ -462,6 +462,21 @@ fn a_deleted_row_comes_back_as_itself() {
 }
 
 #[test]
+fn editing_an_id_and_name_has_one_undo_step() {
+    let world = World::sekiro();
+    let rows = world.select("Bullet", &[3, 4]);
+    let old = world.dump("Bullet").rows;
+    let rename = |id: &str| json!({ "view": 0, "rows": rows, "name": "new", "id": id });
+    assert!(world.call::<serde_json::Value>("param/row/rename", rename("invalid")).is_err());
+    assert_eq!(world.dump("Bullet").rows, old);
+    world.run("param/row/rename", rename("77"));
+    assert_eq!(world.dump("Bullet").rows[3..5], ["77:new", "77:new"]);
+    assert!(world.undo());
+    assert_eq!(world.dump("Bullet").rows, old);
+    assert!(!world.undo());
+}
+
+#[test]
 fn an_edit_reaches_the_row_it_was_begun_for() {
     let world = World::sekiro();
     let row = world.select("Bullet", &[4])[0];

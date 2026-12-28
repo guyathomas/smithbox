@@ -439,6 +439,19 @@ fn results_lead_to_their_place() {
         world.call("param/find/go", json!({ "finder": "FieldValues", "run": run, "hit": hit })).unwrap()
     };
     assert_eq!(go(4, &state["run"]), json!({ "view": 0, "field": "equipModelId" }));
+    let fields = || world.call("param/fields/panel", json!({ "view": 0 })).unwrap();
+    let first = fields();
+    assert_eq!(first["reveal"]["path"], "equipModelId");
+    world.call("param/view/search", json!({ "view": 0, "fields": "weight" })).unwrap();
+    assert_eq!(fields()["reveal"], Json::Null);
+    go(4, &state["run"]);
+    let second = fields();
+    assert_eq!(second["search"], "");
+    assert_ne!(first["reveal"]["request"], second["reveal"]["request"]);
+    world.call("param/view/search", json!({ "view": 0, "fields": "equipModel" })).unwrap();
+    go(4, &state["run"]);
+    assert_eq!(fields()["search"], "equipModel");
+    world.call("param/view/search", json!({ "view": 0, "fields": "" })).unwrap();
     let shown = || {
         let read = |project: &Project| {
             let view = project.parts.get::<ParamViews>()?.get(0)?;
@@ -660,13 +673,14 @@ fn rules_can_be_changed() {
     }
 
     // Scripts can still use the first rule, even with a recursive rule alongside it.
-    for rows in ["modifiedfilter", "semijoin ID EquipParamAccessory ID modifiedfilter"] {
+    // Two rows share ID 100. Only Sword of Night is modified, but the join by ID finds both swords.
+    for (rows, expected) in [("modifiedfilter", 1), ("semijoin ID EquipParamAccessory ID modifiedfilter", 2)] {
         let script = format!("EquipParamAccessory: {rows}: Name: = Matched");
         let result = world
             .host
             .edit_project(world.id, |project| ed_param::mass_edit_engine::preview(project, 0, &script))
             .unwrap();
-        assert_eq!(result.changed, 1, "{script}: {result:?}");
+        assert_eq!(result.changed, expected, "{script}: {result:?}");
     }
 
     // Mass edit finds nothing with these, and with a `!` everything, without a word

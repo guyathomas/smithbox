@@ -215,6 +215,24 @@ test('a refused ID keeps the field and shows the reason', async () => {
   await expect.element(page.getByRole('textbox', { name: 'PARAM_RowWindow_Col_ID' })).toHaveValue('x')
 })
 
+test.each([true, false])('first open offers row names and remembers the choice, accept %s', async (accept) => {
+  const change = { namePrompt: { language: 'English', label: 'English' } }
+  const { page, sent } = await setup('params', change, {
+    'param/names/import': () => ({ message: 'done', notes: [], files: [], changed: 4, added: 0 }),
+    'param/params/names-answered': () => {
+      Reflect.deleteProperty(change, 'namePrompt')
+      return null
+    },
+  })
+  const action = page.getByRole('button', { name: accept ? 'PARAM_RowNames_Import_Now' : 'PARAM_RowNames_Skip' })
+  await action.click()
+  await expect.element(action).not.toBeInTheDocument()
+  expect(sent('param/params/names-answered')).toHaveLength(1)
+  expect(sent('param/names/import')).toEqual(
+    accept ? [{ param: null, from: { kind: 'App', language: 'English' } }] : [],
+  )
+})
+
 test('the ID and name of several rows are set only by Apply, and only what was changed', async () => {
   const { page, row, sent, lists } = await setup('rows', { selected: 2 })
   lists.selected.add(13)
@@ -230,6 +248,20 @@ test('the ID and name of several rows are set only by Apply, and only what was c
   await dialog.getByRole('button', { name: 'KIT_Apply' }).click()
   await vi.waitFor(() => expect(sent('param/row/set-id')).toEqual([{ view: 0, rows: [11, 13], id: '5' }]))
   expect(sent('param/row/rename')).toEqual([])
+})
+
+test('one edit applies a new ID and name together', async () => {
+  const { page, row, sent } = await setup('rows')
+  await row('Wolf').click({ button: 'right' })
+  await page.getByText('PARAM_RowWindow_Edit_Row').click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('textbox').first().fill('55')
+  await dialog.getByRole('textbox').nth(1).fill('White wolf')
+  await dialog.getByRole('button', { name: 'KIT_Apply' }).click()
+  await vi.waitFor(() =>
+    expect(sent('param/row/rename')).toEqual([{ view: 0, rows: [11], name: 'White wolf', id: '55' }]),
+  )
+  expect(sent('param/row/set-id')).toEqual([])
 })
 
 test('pasting: the row and the offset follow each other', async () => {
@@ -367,7 +399,7 @@ test('the list gets a search before the panel says so', async () => {
   await page.getByRole('search').getByRole('textbox').fill('dog')
   await userEvent.keyboard('{Enter}')
   await vi.waitFor(() => expect(sent('list/refresh').at(-1)).toMatchObject({ args: { param: 7, search: 'dog' } }))
-  expect(sent('param/view/search')).toEqual([{ view: 0, rows: 'dog', fields: null }])
+  expect(sent('param/view/search')).toEqual([{ view: 0, param: 7, rows: 'dog', fields: null }])
 })
 
 test('nothing is dropped beside a pinned row that is at the top only because it is pinned', async () => {
@@ -474,7 +506,9 @@ test('the autofill menus write the searches', async () => {
   const { page, sent } = await setup('rows', {}, more)
   await page.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Select_Rows' }).click()
   await page.getByRole('button', { name: 'modified', exact: true }).click()
-  await vi.waitFor(() => expect(sent('param/view/search')).toEqual([{ view: 0, rows: 'modified', fields: null }]))
+  await vi.waitFor(() =>
+    expect(sent('param/view/search')).toEqual([{ view: 0, param: 7, rows: 'modified', fields: null }]),
+  )
   await vi.waitFor(() => expect(sent('list/refresh').at(-1)).toMatchObject({ args: { search: 'modified' } }))
 })
 

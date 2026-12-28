@@ -14,7 +14,7 @@ import type {
   CsvRows,
   CsvSource,
   CsvText,
-  NamesPanel,
+  FieldChoice,
   TransferReport,
 } from '../../../bindings/ed-param/data_transfer'
 import type { GeneratedNames, RowNameOptions } from '../../../bindings/ed-tools/row_names'
@@ -133,6 +133,7 @@ class CsvDraft {
 }
 
 class NamesDraft {
+  answering = $state(false)
   tab = $state('import')
   language = $state('')
   readonly import = new Job<TransferReport>()
@@ -143,7 +144,7 @@ class NamesDraft {
   at = $state('0')
   texts = $state([''])
   by = $state('')
-  alias = $state('')
+  target = $state('')
   prefix = $state(' ')
   append = $state(true)
 
@@ -166,10 +167,16 @@ class NamesDraft {
   readonly generate = new Job<GeneratedNames>()
 }
 
-/** The field whose aliases are used: the one that was chosen, else the first that the param has. */
-export function aliasOf({ alias }: NamesDraft, panel: Pick<NamesPanel, 'aliasFields'> | undefined): string {
-  const fields = panel?.aliasFields ?? []
-  return (fields.find(({ path }) => path === alias) ?? fields[0])?.path ?? ''
+/** Prefer the field chosen from the field menu or a previous edit if it is available here. */
+export function targetOf({ target }: NamesDraft, fields: FieldChoice[]): string {
+  return (fields.find(({ path }) => path === target) ?? fields[0])?.path ?? ''
+}
+
+export function setNameTarget(project: ProjectId, path: string) {
+  const names = draftOf(project).names
+  names.target = path
+  names.tab = 'edit'
+  names.edit = 'inherit'
 }
 
 const drafts = new Map<ProjectId, { csv: CsvDraft; names: NamesDraft }>()

@@ -346,6 +346,23 @@ fn wrong_values_change_nothing() {
 }
 
 #[test]
+fn a_search_that_arrives_after_switching_params() {
+    let world = World::new();
+    world.show("EquipParamWeapon", &[0]);
+    let first = world.panel()["doc"].clone();
+    world.show("ItemLotParam", &[0]);
+    let second = world.panel()["doc"].clone();
+    assert_ne!(first, second);
+    let search = |param: &Json| {
+        world.call("param/view/search", json!({ "view": 0, "param": param, "fields": "lotItemId" })).unwrap();
+    };
+    search(&first);
+    assert_eq!(world.panel()["search"], "");
+    search(&second);
+    assert_eq!(world.panel()["search"], "lotItemId");
+}
+
+#[test]
 fn searching() {
     let world = World::new();
     world.show("EquipParamWeapon", &[0]);
@@ -504,7 +521,15 @@ fn a_stay_param() {
     world.undo();
     assert_eq!(at(&world.grid(), path), &field);
 
-    world.call("param/fields/search-stay", json!({ "view": 0, "text": path.to_uppercase() })).unwrap();
+    let search = |param: u32| {
+        world
+            .call("param/fields/search-stay", json!({ "view": 0, "param": param, "text": path.to_uppercase() }))
+            .unwrap();
+    };
+    assert_eq!(panel["doc"], stay.0);
+    search(stay.0.wrapping_add(1));
+    assert_eq!(world.panel()["search"], "");
+    search(stay.0);
     let grid = world.grid();
     assert!(paths(&grid).contains(&path));
     assert!(paths(&grid).len() < panel["total"].as_u64().unwrap() as usize);

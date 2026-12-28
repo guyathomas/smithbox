@@ -1,25 +1,23 @@
-<!-- Which field has the alias, and where its name goes. -->
+<!-- Which field to follow, and whether to append to or replace a name. -->
 <script lang="ts">
   import { Checkbox, Combo, t, TextField } from '$lib/kit'
   import type { FieldChoice } from '../../../bindings/ed-param/data_transfer'
   import Section from './Section.svelte'
-  import { aliasOf, type NamesDraft } from './state.svelte'
+  import { targetOf, type NamesDraft } from './state.svelte'
 
-  let { draft, fields }: { draft: NamesDraft; fields: FieldChoice[] } = $props()
+  let { draft, fields }: { draft: NamesDraft; fields?: FieldChoice[] } = $props()
 </script>
 
-<Section title={t('PARAM_RowNameManip_TargetField')} tip={t('PARAM_RowNameManip_TargetField_TT')}>
-  {#if fields.length}
+{#if fields?.length}
+  <Section title={t('PARAM_RowNameManip_TargetField')} tip={t('PARAM_RowNameManip_TargetField_TT')}>
     <Combo
-      value={aliasOf(draft, { aliasFields: fields })}
+      value={targetOf(draft, fields)}
       label={t('PARAM_RowNameManip_TargetField')}
       options={fields.map(({ path, label }) => ({ value: path, label }))}
-      onselect={(field) => void (draft.alias = field)}
+      onselect={(field) => void (draft.target = field)}
     />
-  {:else}
-    <p>{t('PARAM_RowNames_No_Alias_Fields')}</p>
-  {/if}
-</Section>
+  </Section>
+{/if}
 <div>
   <Checkbox
     checked={draft.append}
@@ -38,9 +36,3 @@
     />
   </Section>
 {/if}
-
-<style>
-  p {
-    margin: 0;
-  }
-</style>

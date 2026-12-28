@@ -1,6 +1,34 @@
 {
   "Entries": [
     {
+      "Key": "PARAM_RowNames_Import_Now",
+      "Text": "Import"
+    },
+    {
+      "Key": "PARAM_RowNames_Skip",
+      "Text": "Skip"
+    },
+    {
+      "Key": "PARAM_RowNames_Inherit_Hint",
+      "Text": "Choose a field to use its alias or follow its links to rows and text. The row’s own text can be used without choosing a field."
+    },
+    {
+      "Key": "PARAM_RowNames_No_Row_Fields",
+      "Text": "This param has no fields that reference other rows."
+    },
+    {
+      "Key": "PARAM_RowNames_No_Text_Fields",
+      "Text": "This param has no fields that reference FMG entries."
+    },
+    {
+      "Key": "PARAM_RowNames_No_Row_Text",
+      "Text": "The row list has no linked text to use. Check the loaded text files and the row decoration setting."
+    },
+    {
+      "Key": "PARAM_RowNames_Other_Field",
+      "Text": "Choose a target field that has this kind of reference."
+    },
+    {
       "Key": "PARAM_DataTransfer_Invalid_Delimiter",
       "Text": "A quote or a line break can't be the delimiter. Choose another character in the CSV settings."
     },

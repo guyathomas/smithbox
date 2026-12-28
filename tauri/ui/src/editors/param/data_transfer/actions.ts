@@ -137,7 +137,8 @@ async function generateNow({ api, view }: Target, scope: RowNameScope) {
 /** Gives the names at once, with the options of the page. */
 export const generateNames = (at: Target, scope: RowNameScope) => act(afterSelecting(() => generateNow(at, scope)))
 
-export type NameEdit = 'Prepend' | 'Append' | 'Remove' | 'Insert' | 'Replace' | 'Alias'
+export type ReferenceEdit = 'Rows' | 'Texts' | 'RowTexts' | 'Give'
+export type NameEdit = 'Prepend' | 'Append' | 'Remove' | 'Insert' | 'Replace' | 'Alias' | ReferenceEdit
 
 /** Asks for what the edit needs. It is for the rows that are selected now. */
 export const openNameEdit = (at: Target, edit: NameEdit) =>

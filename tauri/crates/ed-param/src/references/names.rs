@@ -12,7 +12,7 @@ use ts_rs::TS;
 use super::resolve::{as_id, holds, FoundRow, Rows};
 use super::texts::{self, RowTexts};
 use crate::assets::{FieldMeta, ParamAssets};
-use crate::bank::ParamBanks;
+use crate::bank::{ParamBanks, ParamDoc};
 use crate::edit_core::{FieldEdit, OfView, ParamField, ParamViews, SetFields, HISTORY};
 use crate::search_engine::RowRef;
 use crate::ui_fields::fields::{Fields, Item};
@@ -131,22 +131,33 @@ struct Selected<'a> {
     selected: Vec<(u32, RowRef<'a>)>,
 }
 
+fn source<'a>(banks: &'a ParamBanks, rows: &[u32]) -> Result<Option<&'a ParamDoc>> {
+    let Some(id) = rows.first().and_then(|row| banks.doc_of(*row)) else { return Ok(None) };
+    if rows.iter().any(|row| banks.doc_of(*row) != Some(id)) {
+        return Err(AppError::invalid("The rows are of several params"));
+    }
+    Ok(banks.primary.docs().find(|doc| doc.id == id))
+}
+
 impl<'a> Selected<'a> {
-    fn of(project: &'a Project, words: &'a Localization, view: u32, field: &str) -> Result<Option<Self>> {
+    fn of(project: &'a Project, words: &'a Localization, ids: &[u32], field: &str) -> Result<Option<Self>> {
         let banks = project.parts.get::<ParamBanks>()?;
         let rows = Rows { banks, assets: project.parts.get()?, words };
-        let view = project.parts.get::<ParamViews>()?.get(view)?;
-        let Some(doc) = view.param().and_then(|param| banks.primary.docs().find(|doc| doc.id == param)) else {
-            return Ok(None);
-        };
-        let found = ParamField::of(doc.param(), field);
+        let Some(doc) = source(banks, ids)? else { return Ok(None) };
+        let found = ParamField::of(doc.param(), field).or_else(|| {
+            // The grid disambiguates a repeated internal name with its field index.
+            let param = doc.param();
+            let paths = crate::ui_fields::fields::paths(param.applied_paramdef()?, param.columns());
+            let index = paths.iter().position(|path| path == field)?;
+            Some(ParamField::Column(param.columns()[index]))
+        });
         let Some(field @ ParamField::Column(column)) = found else {
             let key = "PARAM_ProliferateRowName_Log_Failed_to_Find_Field";
             return Err(AppError::invalid(words.format(key, &[&field])));
         };
         let Some(meta) = rows.meta(doc).and_then(|meta| meta.fields.get(column.field_index())) else { return Ok(None) };
         let row = |uid: &u32| Some((*uid, RowRef::new(doc, doc.index(*uid)?)?));
-        let selected = view.rows().iter().filter_map(row).collect();
+        let selected = ids.iter().filter_map(row).collect();
         Ok(Some(Self { rows, field, meta, selected }))
     }
 }
@@ -159,11 +170,26 @@ pub fn take_names(
     from: NameSource,
     append: Option<&str>,
 ) -> Result<Vec<(u32, String)>> {
+    let ids = project.parts.get::<ParamViews>()?.get(view)?.rows();
+    names_for_rows(project, ids, field, Some(from), append)
+}
+
+/// A dialog keeps the rows it was opened for even if the list selection changes.
+pub(crate) fn names_for_rows(
+    project: &Project,
+    ids: &[u32],
+    field: &str,
+    from: Option<NameSource>,
+    append: Option<&str>,
+) -> Result<Vec<(u32, String)>> {
+    let Some(from) = from else {
+        return give_to_references(project, ids, field, append);
+    };
     if let NameSource::RowTexts = from {
-        return texts_of_rows(project, view, append);
+        return texts_of_rows(project, ids, append);
     }
     let words = project.shared.get::<Localization>();
-    let Some(of) = Selected::of(project, &words, view, field)? else { return Ok(Vec::new()) };
+    let Some(of) = Selected::of(project, &words, ids, field)? else { return Ok(Vec::new()) };
     let model = project.parts.get::<ProjectModel>().ok();
     let mut names = Vec::new();
     for (uid, row) in &of.selected {
@@ -189,19 +215,16 @@ pub fn take_names(
     Ok(names)
 }
 
-fn texts_of_rows(project: &Project, view: u32, append: Option<&str>) -> Result<Vec<(u32, String)>> {
+fn texts_of_rows(project: &Project, ids: &[u32], append: Option<&str>) -> Result<Vec<(u32, String)>> {
     let banks = project.parts.get::<ParamBanks>()?;
-    let view = project.parts.get::<ParamViews>()?.get(view)?;
-    let Some(doc) = view.param().and_then(|param| banks.primary.docs().find(|doc| doc.id == param)) else {
-        return Ok(Vec::new());
-    };
+    let Some(doc) = source(banks, ids)? else { return Ok(Vec::new()) };
     let texts = RowTexts::shown(project, &doc.name);
     let name = |uid: &u32| {
         let row = RowRef::new(doc, doc.index(*uid)?)?;
         let text = texts.text(row.id).filter(is_named)?;
         Some((*uid, joined(row.name.unwrap_or_default(), append, text)))
     };
-    Ok(view.rows().iter().filter_map(name).collect())
+    Ok(ids.iter().filter_map(name).collect())
 }
 
 /// In the order of C#, where the last one stays if they are not added to each other.
@@ -226,8 +249,13 @@ fn aliases(model: &ProjectModel, field: &FieldMeta, value: &Value) -> Vec<String
 
 /// The names that the rows which the field refers to get from the selected ones, as far as those have one.
 pub fn give_names(project: &Project, view: u32, field: &str, append: Option<&str>) -> Result<Vec<(u32, String)>> {
+    let ids = project.parts.get::<ParamViews>()?.get(view)?.rows();
+    give_to_references(project, ids, field, append)
+}
+
+fn give_to_references(project: &Project, ids: &[u32], field: &str, append: Option<&str>) -> Result<Vec<(u32, String)>> {
     let words = project.shared.get::<Localization>();
-    let Some(of) = Selected::of(project, &words, view, field)? else { return Ok(Vec::new()) };
+    let Some(of) = Selected::of(project, &words, ids, field)? else { return Ok(Vec::new()) };
     let mut names: indexmap::IndexMap<u32, String> = indexmap::IndexMap::new();
     for (_, row) in &of.selected {
         let Some(own) = row.name.filter(is_named) else { continue };

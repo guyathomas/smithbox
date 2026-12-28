@@ -39,7 +39,7 @@ function follow() {
     try {
       const [csv, names, settings] = await Promise.all([
         api.call('param/csv/panel', { view }),
-        api.call('param/names/panel', { view }),
+        api.call('param/names/panel', { view, rows: null }),
         callApp('settings/get', { keys: [...keys] }) as Promise<MenuSettings>,
       ])
       if (!stopped) now = { project: api.id, view, value: { csv, names, settings } }

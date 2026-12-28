@@ -75,7 +75,11 @@ select: boolean, };
  */
 export type ReferenceField = { field: string, kinds: Array<string>, };
 
-export type RenameRows = { name: string, view: number, rows: Array<number> | null, };
+export type RenameRows = { name: string, 
+/**
+ * When the Edit dialog changed both values, apply and undo them together.
+ */
+id?: string, view: number, rows: Array<number> | null, };
 
 /**
  * What a reset does, for the question before it.
@@ -85,7 +89,11 @@ export type ResetCounts = { changed: number, removed: number, restored: number, 
 /**
  * Null leaves a search as it is.
  */
-export type Search = { view: number, rows: string | null, fields: string | null, };
+export type Search = { view: number, 
+/**
+ * The param displayed when the user typed. Omit for commands aimed at the current selection.
+ */
+param?: DocId, rows: string | null, fields: string | null, };
 
 export type SelectMode = "Replace" | "Add" | "Toggle";
 
