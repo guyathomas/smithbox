@@ -56,7 +56,7 @@ pub use loading::{load, unload, EmevdEditor};
 pub use map_entities::{map_entities, MapEntity};
 pub use mass_edit::{plan, MassChange, MassQuery, PlannedChange};
 pub use names::{event_alias, event_name, file_alias, set_alias};
-pub use reading::{read_file, read_files};
+pub use reading::{read_file, read_files, read_vanilla};
 pub use saving::pending_files;
 pub use script::{
     arg_name, assign_lanes, id_of, int_of, key_of, range_of, slots, BlockKind, Layouts, Line, Script, Slot, Span,
@@ -65,8 +65,8 @@ pub use structure::{
     compile, decompile, flat_rows, lines_of, rows, structured_lines, Compiled, Node, NodeKind, Part, Row, RowKind, Rows,
 };
 pub use structure_edit::{
-    copy, find, finish_checked, place_of, unit_leads, unit_of, ClipLine, ClipParam, EditResult, ListOf, Origin, Patch,
-    Place, Refusal, TreeEdit, Unit,
+    copy, find, finish_checked, place_of, review, unit_leads, unit_of, ClipLine, ClipParam, EditResult, ListOf, Origin,
+    Patch, Place, Refusal, Review, TreeEdit, Unit,
 };
 pub use templates::{
     archive_template, load_templates, save_template, template_file_name, template_path, EmevdTemplate, TemplateField,

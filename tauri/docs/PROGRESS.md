@@ -266,6 +266,12 @@ When the next selection is still loading, editor actions wait for the fields the
 closes on a selection change. An in-progress field edit still applies to its original object. Both menu cases have
 browser regressions, alongside the existing edit test.
 
+## Script comparisons and edit review
+
+Event scripts and talk binders can load the original game version for comparison. EMEVD edit review reports
+problems with their line numbers and handles repeated copies of a conditional instruction with distinct parameters.
+Unreadable talk entries retain their names so that the comparison can distinguish an error from a deletion.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

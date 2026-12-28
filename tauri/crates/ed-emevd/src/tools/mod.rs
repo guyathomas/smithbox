@@ -9,6 +9,7 @@ mod mass_edit;
 mod problems;
 mod search;
 pub mod templates;
+pub use problems::file_problems;
 
 use std::collections::HashMap;
 use std::sync::Arc;

@@ -49,6 +49,19 @@ pub(super) fn options_of(game: ProjectType, settings: &Settings) -> Result<ReadO
     Ok(read_options(containers_game(game)?, settings))
 }
 
+/// The unmodified game file, including its properties and original order of events.
+/// Both loose scripts and scripts in a regulation use the editor's normal read options.
+pub fn read_vanilla(cx: &TaskContext, id: u32) -> Result<Option<Emevd>> {
+    let (source, files, options) = cx.read(|project| {
+        let file = EmevdData::of(project)?.file(id)?;
+        let model = project.parts.get::<ProjectModel>()?;
+        let options = options_of(model.descriptor.project_type, &project.shared.get::<Settings>())?;
+        Ok((super::loading::Input::of(file), model.files.clone(), options))
+    })?;
+    let Some(bytes) = source.vanilla(&files)? else { return Ok(None) };
+    Ok(Some(sb_containers::read_file_with::<Emevd>(&bytes, &options)?.0))
+}
+
 impl Job {
     /// `None` when there is nothing to read: somebody else did it, or the editor was closed.
     fn new(project: &Project, file: u32) -> Result<Option<Self>> {

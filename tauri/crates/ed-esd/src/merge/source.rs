@@ -258,3 +258,25 @@ pub(super) fn analyse(cx: &TaskContext, args: &Analyse) -> Result<EditorAnalysis
     }
     Ok(work.output)
 }
+
+/// Entries of a game binder in its original order. Preserve the name of
+/// an unreadable entry so that compare can distinguish it from a removal.
+pub type GameScripts = IndexMap<String, Result<Arc<EsdModel>>>;
+
+pub fn game_scripts(cx: &TaskContext, doc: DocId) -> Result<Option<GameScripts>> {
+    let (files, options, path, name, binder) = cx.read(|project| {
+        let model = project.parts.get::<ProjectModel>()?;
+        let c = project.parts.get::<EsdBank>()?.container(doc)?;
+        let options = read_options(containers_game(model.descriptor.project_type)?, &project.shared.get::<Settings>());
+        Ok((model.files.clone(), options, c.path.clone(), c.name.clone(), c.is_binder))
+    })?;
+    let Some(bytes) = files.vanilla().try_read(&path)? else { return Ok(None) };
+    let entries = entries(&name, binder, bytes, &options)?;
+    let mut scripts = GameScripts::new();
+    for e in entries.into_values() {
+        cx.check()?;
+        let result = e.read(&options);
+        scripts.insert(e.name, result);
+    }
+    Ok(Some(scripts))
+}
