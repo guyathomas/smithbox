@@ -401,6 +401,60 @@ fn new_companions_revalidate_the_whole_set_and_back_out_if_lineage_fails() {
     assert_eq!(&*files.fs().read(&b).unwrap(), b"existing");
 }
 
+#[cfg(unix)]
+#[test]
+fn grouped_publication_rejects_a_moved_folder_even_with_the_original_temporary() {
+    use std::os::unix::fs::symlink;
+    let folder = project();
+    let (files, _) = open(&folder);
+    let first = path("/map/first.bin");
+    let later = path("/map/nested/later.bin");
+    let group = vec![files.stage_new(&first, b"one").unwrap(), files.stage_new(&later, b"two").unwrap()];
+    let nested = folder.path("project/map/nested");
+    let outside = folder.path("outside");
+    let result = NewProjectFile::commit_group_with(
+        group,
+        |name| {
+            if *name == later {
+                assert_eq!(folder.text("project/map/first.bin").as_deref(), Some("one"));
+                fs::rename(&nested, &outside)?;
+                symlink(&outside, &nested)?;
+            }
+            Ok(())
+        },
+        || panic!("metadata must not be committed"),
+    );
+    assert!(result.is_err());
+    assert_eq!(fs::read_link(&nested).unwrap(), outside);
+    assert!(!outside.join("later.bin").exists());
+    assert!(!files.project().exists(&first));
+    assert!(folder.names("project/.backup").iter().any(|name| name.ends_with("map/first.bin")));
+    assert!(files.try_reserve(&[first, later]).is_some());
+}
+
+#[test]
+fn grouped_publication_rejects_a_plain_twin_added_after_the_first_publish() {
+    let folder = project();
+    let (files, _) = open(&folder);
+    let first = path("/map/first.bin");
+    let later = path("/map/later.flver.dcx");
+    let group = vec![files.stage_new(&first, b"one").unwrap(), files.stage_new(&later, b"two").unwrap()];
+    let result = NewProjectFile::commit_group_with(
+        group,
+        |name| {
+            if *name == later {
+                assert_eq!(folder.text("project/map/first.bin").as_deref(), Some("one"));
+                folder.put("project/map/Later.flver", "external");
+            }
+            Ok(())
+        },
+        || panic!("metadata must not be committed"),
+    );
+    assert_eq!(result.unwrap_err().code, sb_contract::ErrorCode::Conflict);
+    assert_eq!(folder.text("project/map/Later.flver").as_deref(), Some("external"));
+    assert!(!files.project().exists(&first) && !files.project().exists(&later));
+}
+
 #[test]
 fn grouped_rollback_keeps_another_writers_file_but_backs_up_our_companion() {
     for panics in [false, true] {

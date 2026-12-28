@@ -105,6 +105,16 @@ renaming it. Saving to a busy folder on Windows repeats the destination checks b
 Five staging tests and 21 project file tests passed on Linux. Sharing violations on a Windows drive still need
 a native check.
 
+## Confirming project files before publication
+
+Grouped creates recheck the destination of every file immediately before publishing it, including links and
+compressed companions. Project settings have a guarded write for rechecking both the previous values and
+the selected project. A failed Windows rollback leaves the source file's attributes alone.
+
+The VFS tests now cover a moved parent and a late plain companion. All 23 passed on Linux. Windows checks
+use the full file ID on filesystems that supply it and the legacy file index on older volumes.
+Native Windows file replacement and sharing checks remain in the manual verification list.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

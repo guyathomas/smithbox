@@ -19,6 +19,45 @@ pub struct NewProjectFile {
 }
 
 impl ProjectFiles {
+    /// Write a single settings file without game-file backups. The caller can recheck the
+    /// project and the previous contents after a write hook and before each rename attempt.
+    pub fn write_settings_if(&self, path: &VfsPath, bytes: &[u8], check: impl Fn() -> Result<()>) -> Result<()> {
+        if !path.key().starts_with("/.smithbox/") || !path.has_extension(".json") {
+            return Err(AppError::invalid("Expected a project settings file"));
+        }
+        let reservation = self
+            .try_reserve(std::slice::from_ref(path))
+            .ok_or_else(|| AppError::conflict(format!("{path} is being saved")))?;
+        reservation.run(|| {
+            let place = || {
+                self.check_unlinked(path)?;
+                check()?;
+                let (disk, redirected) = self.0.project.target();
+                if redirected {
+                    return Err(AppError::conflict("The project is saving to a recovery folder"));
+                }
+                let (location, previous) = disk.place(path).in_file(path.as_str())?;
+                Ok((location, previous.is_some()))
+            };
+            let original = place()?;
+            let unchanged = || {
+                if place()? != original {
+                    return Err(AppError::conflict(format!("Destination changed for {path}")));
+                }
+                Ok(())
+            };
+            let hook = self.0.before_write.read().clone();
+            if let Some(hook) = hook {
+                hook(&[(path, bytes)])?;
+                unchanged()?;
+            }
+            let staged = stage_file(&original.0, bytes)?;
+            let result = staged.commit_if(original.1, unchanged);
+            self.0.statuses.forget(path);
+            result
+        })
+    }
+
     fn creation_paths(&self, path: &VfsPath) -> Result<Vec<VfsPath>> {
         let mut paths = vec![path.clone()];
         // Map pieces are addressed by stem. A plain and a compressed file
@@ -91,6 +130,14 @@ impl NewProjectFile {
     /// installing the first one. On failure, move only the new files to
     /// backup, keeping the reservation until the caller's metadata is saved.
     pub fn commit_group(items: Vec<Self>, finish: impl FnOnce() -> Result<()>) -> Result<()> {
+        Self::commit_group_with(items, |_| Ok(()), finish)
+    }
+
+    pub(super) fn commit_group_with(
+        items: Vec<Self>,
+        mut before_publish: impl FnMut(&VfsPath) -> Result<()>,
+        finish: impl FnOnce() -> Result<()>,
+    ) -> Result<()> {
         let Some(first) = items.first() else { return finish() };
         let disk = first.disk.clone();
         let files = first.files.clone();
@@ -109,15 +156,15 @@ impl NewProjectFile {
             .ok_or_else(|| AppError::conflict("One of the destinations is being saved"))?;
         reservation.run(|| {
             for item in &items {
-                if !Arc::ptr_eq(&disk, &files.0.project.target().0)
-                    || files.new_destination(&disk, &item.paths)? != item.destination
-                {
-                    return Err(AppError::conflict(format!("Destination changed for {}", item.path)));
-                }
+                item.check_destination()?;
             }
             let mut installed = Vec::new();
             let result = catch_unwind(AssertUnwindSafe(|| {
                 for item in items {
+                    before_publish(&item.path)?;
+                    // Another writer can move a later folder, along with its temporary,
+                    // or add the plain twin while earlier companions are published.
+                    item.check_destination()?;
                     let created = item.staged.publish_new()?;
                     files.0.statuses.forget(&item.path);
                     installed.push((item.path, created));
@@ -153,13 +200,19 @@ impl NewProjectFile {
         reservation.run(|| self.publish_reserved())
     }
 
-    fn publish_reserved(self) -> Result<()> {
-        let Self { files, path, paths, disk, destination, staged } = self;
-        if !Arc::ptr_eq(&disk, &files.0.project.target().0) || files.new_destination(&disk, &paths)? != destination {
-            return Err(AppError::conflict(format!("Destination changed for {path}")));
+    fn check_destination(&self) -> Result<()> {
+        if !Arc::ptr_eq(&self.disk, &self.files.0.project.target().0)
+            || self.files.new_destination(&self.disk, &self.paths)? != self.destination
+        {
+            return Err(AppError::conflict(format!("Destination changed for {}", self.path)));
         }
-        staged.commit(false)?;
-        files.0.statuses.forget(&path);
+        Ok(())
+    }
+
+    fn publish_reserved(self) -> Result<()> {
+        self.check_destination()?;
+        self.staged.commit(false)?;
+        self.files.0.statuses.forget(&self.path);
         Ok(())
     }
 }
