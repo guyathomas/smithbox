@@ -174,6 +174,11 @@ still match. Both original binders stay in place. All 16 merge cases passed.
 W48 covers loose events and DS2 regulations. A pending comment stays listed even when the event was
 saved. Removing the last comment writes an empty object in the recovery folder.
 
+## Event script status and regulation backups
+
+The event file list and file queries use the same unsaved mark as the close dialog. A backup of an
+encrypted DS2 regulation must remain independent until the new regulation has been written.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

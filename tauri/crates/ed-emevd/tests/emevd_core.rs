@@ -1118,6 +1118,49 @@ fn a_regulation_keeps_a_racing_backup_of_the_encrypted_original() {
 }
 
 #[test]
+fn a_regulation_requires_the_encrypted_copy_until_the_save_is_committed() {
+    let world = World::of(&case("DS2"));
+    world.read_all();
+    let path = "project/enc_regulation.bnd.dcx";
+    let copy = format!("{path}.bak");
+    let backup = world.path(&copy);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    do_edit(&world, &EditOf::new(&format!("Rest|{MAP}|0||1||0"))).unwrap();
+    files.before_write(move |given| {
+        if given.iter().any(|(path, _)| path.as_str().ends_with(".bnd.dcx")) {
+            fs::rename(&backup, backup.with_extension("moved")).unwrap();
+        }
+        Ok(())
+    });
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.unsaved().len(), 1);
+    assert!(!world.path(path).exists());
+    files.before_write(|_| Ok(()));
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    assert_eq!(world.bytes(&copy), world.bytes("game/enc_regulation.bnd.dcx"));
+    assert!(sb_containers::read_file::<Bnd4>(&world.bytes(path)).is_ok());
+}
+
+#[cfg(unix)]
+#[test]
+fn a_linked_regulation_backup_is_not_a_safe_copy_of_the_encrypted_original() {
+    let world = World::of(&case("DS2"));
+    world.read_all();
+    let path = "project/enc_regulation.bnd.dcx";
+    let original = "game/enc_regulation.bnd.dcx";
+    let copy = world.path(&format!("{path}.bak"));
+    std::os::unix::fs::symlink(world.path(original), &copy).unwrap();
+    do_edit(&world, &EditOf::new(&format!("Rest|{MAP}|0||1||0"))).unwrap();
+    assert_eq!(world.save(SaveScope::All).failed.len(), 1);
+    assert!(!world.path(path).exists());
+    assert!(copy.is_symlink());
+    fs::rename(&copy, world.path("linked-backup")).unwrap();
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    assert_eq!(fs::read(&copy).unwrap(), world.bytes(original));
+}
+
+#[test]
 fn a_regulation_changed_during_save_is_rechecked_on_retry() {
     let world = World::of(&case("DS2S_own"));
     world.read_all();
@@ -1790,14 +1833,21 @@ fn recovery_saves_loose_events_and_comments_apart_from_the_changed_originals() {
 fn reverting_a_failed_comment_edit_clears_the_unsaved_marker_without_a_write() {
     let world = World::edited();
     let uid = world.event("common", 0);
+    let marked = || {
+        let list = world.ok("emevd/files", Value::Null);
+        let common = list["files"].as_array().unwrap().iter().find(|file| file["name"] == "common").unwrap();
+        common["unsaved"].as_bool().unwrap()
+    };
     let path = format!("{COMMENTS}/common.json");
     let original = world.bytes(&path);
     let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
     files.before_write(|_| Err(AppError::conflict("Another writer")));
     assert_eq!(set_comment(&world.cx(), uid, "will not save").unwrap_err().code, ErrorCode::Conflict);
     assert_eq!(world.unsaved(), ["/event/common.emevd.dcx"]);
+    assert!(marked());
     set_comment(&world.cx(), uid, "").unwrap();
     assert!(world.unsaved().is_empty());
+    assert!(!marked());
     assert!(world.save(SaveScope::All).failed.is_empty());
     assert_eq!(world.bytes(&path), original);
 }

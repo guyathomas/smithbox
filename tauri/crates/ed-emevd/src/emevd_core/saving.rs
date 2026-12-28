@@ -177,7 +177,7 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
     let name = path.as_str().to_owned();
     let write = move |files: &SaveFiles| {
         let find_failed = |path: &VfsPath| text("EMEVD_Data_Log_Failed_to_Find_File", &[path.as_str()]);
-        let review = files.files().review_write(std::slice::from_ref(&path))?;
+        let mut review = files.files().review_write(std::slice::from_ref(&path))?;
         let recovery = files.files().writes_redirected();
         let data = files.files().fs().try_read(&path)?.ok_or_else(|| AppError::not_found(find_failed(&path)))?;
         let is_encrypted = !sb_containers::is_dcx(&data) && !Bnd4::is(&data);
@@ -221,11 +221,17 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
             ));
         }
 
-        if is_encrypted && files.options().prev {
-            let backup = files.files().review_write(std::slice::from_ref(&copy))?;
-            if !files.files().project().exists(&copy) {
-                files.files().write_reviewed(backup, &[(&copy, &data)], &WriteOptions::NO_COPIES)?;
+        if !recovery && is_encrypted && files.options().prev {
+            let project = files.files();
+            project.check_unlinked(&copy)?;
+            let backup = project.review_write(std::slice::from_ref(&copy))?;
+            let earlier = project.project().try_read(&copy)?;
+            if earlier.is_none() {
+                project.write_reviewed(backup, &[(&copy, &data)], &WriteOptions::NO_COPIES)?;
             }
+            // A previous backup can contain a different revision. Keep the first
+            // one, and require it to survive until the regulation is published.
+            project.protect_copy(&mut review, &copy, earlier.as_deref().unwrap_or(&data))?;
         }
         let rebuilt = compress_for_save(binder.to_bytes()?, compression, &text)?;
         files.write_reviewed(review, &[(&path, &rebuilt)])?;

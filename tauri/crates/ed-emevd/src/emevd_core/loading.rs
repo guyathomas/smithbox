@@ -301,16 +301,11 @@ impl Editor for EmevdEditor {
 
     fn unsaved(&self, project: &Project) -> Vec<UnsavedFile> {
         let Ok(data) = EmevdData::of(project) else { return Vec::new() };
-        let documents = project.documents();
-        let unsaved = data.files().iter().filter_map(|file| {
-            let content = file.content()?;
-            let doc = content.doc;
-            if !documents.is_unsaved(doc) && !content.pending_comments() {
-                return None;
-            }
-            Some(UnsavedFile { editor: EDITOR.to_owned(), name: file.path.as_str().to_owned(), doc: Some(doc) })
-        });
-        unsaved.collect()
+        data.files()
+            .iter()
+            .filter(|file| file.is_unsaved(project))
+            .map(|file| UnsavedFile { editor: EDITOR.to_owned(), name: file.path.as_str().to_owned(), doc: file.doc() })
+            .collect()
     }
 
     /// `Current` saves everything unsaved too, as in C#.
