@@ -1,7 +1,7 @@
 <script lang="ts">
   import { useProject } from '$lib/api'
-  import { EmptyState, ErrorPanel, t, type MenuItem } from '$lib/kit'
-  import { editorViewport, Viewport } from '$lib/viewport/panels'
+  import { ErrorPanel, t, type MenuItem } from '$lib/kit'
+  import { editorViewport, Viewport, ViewportStatus } from '$lib/viewport/panels'
   import { controlMenu } from '$lib/viewport/panels/tools'
   import type { BehaviorPicture } from '../../../bindings/ed-havok/viewport'
   import Quick from './Quick.svelte'
@@ -26,11 +26,15 @@
 </script>
 
 {#if scene.id === undefined}
-  {#if scene.error}<ErrorPanel error={scene.error} onretry={scene.reopen} />
-  {:else}<EmptyState title={t('VIEWPORT_Editor_Loading')} />{/if}
+  <ViewportStatus {scene} />
 {:else}
   {#key scene.id}
-    <Viewport viewport={scene.id} menus={{ first, settings: () => controlMenu('behavior') }} onended={scene.reopen}>
+    <Viewport
+      settings={scene.settings}
+      viewport={scene.id}
+      menus={{ first, settings: () => controlMenu('behavior') }}
+      onended={scene.reopen}
+    >
       {#snippet quick()}<Quick {viewer} />{/snippet}
       {#snippet lines()}
         {#if shown?.character}

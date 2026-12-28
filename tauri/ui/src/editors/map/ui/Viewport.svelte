@@ -2,10 +2,10 @@
 <script lang="ts">
   import { ApiError, callApp, resource, useProject } from '$lib/api'
   import { mountTransport } from '$lib/preview/animation.svelte'
-  import { ColorField, Dialog, EmptyState, ErrorPanel, IconButton, RangeField, t, type MenuItem } from '$lib/kit'
+  import { ColorField, Dialog, ErrorPanel, IconButton, RangeField, t, type MenuItem } from '$lib/kit'
   import { liveSettings } from '$lib/settings'
   import { openTool, shell, useView } from '$lib/shell'
-  import { editorViewport, Labels, Viewport } from '$lib/viewport/panels'
+  import { editorViewport, Labels, Viewport, ViewportStatus } from '$lib/viewport/panels'
   import { controlMenu } from '$lib/viewport/panels/tools'
   import type { FrameScope, MapPicture, PresetView } from '../../../bindings/ed-map/scene'
   import { mountRecorder, releaseRecorder } from '../recording/recorder.svelte'
@@ -20,6 +20,7 @@
   import Distance from '../../maptools/overlays/Distance.svelte'
   import { mountEffects } from '../../maptools/overlays/effect-playback.svelte'
   import { act, guides, patrol } from '../../maptools/overlays/shared'
+  import { increment, position, rotation } from '../../maptools/transform/shared'
 
   let {
     viewport = $bindable(),
@@ -54,6 +55,7 @@
   let oriented: number | undefined
   const scene = editorViewport<MapPicture>({
     api,
+    settings,
     active: () => active,
     beforeRelease: (id) => releaseRecorder(api, id),
     open: () => api.startTask('map/viewport/open', { view: view.view }).done,
@@ -333,14 +335,11 @@
 </script>
 
 {#if scene.id === undefined}
-  {#if scene.error}
-    <ErrorPanel error={scene.error} onretry={scene.reopen} />
-  {:else}
-    <EmptyState title={t('VIEWPORT_Editor_Loading')} />
-  {/if}
+  <ViewportStatus {scene} />
 {:else}
   {#key scene.id}
     <Viewport
+      settings={scene.settings}
       viewport={scene.id}
       look={active ? walker.look : undefined}
       menus={{ first: actions, filters, settings: () => controlMenu('map', settings.value?.Developer_Enable_Tools) }}
@@ -376,6 +375,12 @@
       {/snippet}
       {#snippet lines()}
         {#if shown?.active && settings.value?.Viewport_DisplayActiveMap}<p>{shown.active}</p>{/if}
+        {#if settings.value?.Viewport_DisplayRotationIncrement}
+          <p>{t('VIEWPORT_Menubar_Toggle_Rotation_Increment')} {increment(settings.value, rotation)}°</p>
+        {/if}
+        {#if settings.value?.Viewport_DisplayTranslationIncrement}
+          <p>{t('VIEWPORT_Menubar_Toggle_Translation_Increment')} {increment(settings.value, position)}</p>
+        {/if}
         {#if shown?.maps}
           <p>{t('VIEWPORT_Editor_Map_Count', shown.visible, shown.objects)}</p>
           {#if settings.value?.Viewport_Display_Profiling}<p>{t('VIEWPORT_Editor_Map_Meshes', shown.meshes)}</p>{/if}

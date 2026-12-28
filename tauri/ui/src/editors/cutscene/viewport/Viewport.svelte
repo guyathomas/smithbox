@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { EmptyState, ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
+  import { ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
   import { ApiError } from '$lib/api'
   import { openTool, report } from '$lib/shell'
-  import { editorViewport, Viewport } from '$lib/viewport/panels'
+  import { editorViewport, Viewport, ViewportStatus } from '$lib/viewport/panels'
   import { controlMenu } from '$lib/viewport/panels/tools'
   import type { CutscenePicture } from '../../../bindings/ed-cutscene/viewport'
   import { usePlayer } from '../ui/player.svelte'
@@ -61,11 +61,11 @@
 </script>
 
 {#if scene.id === undefined}
-  {#if scene.error}<ErrorPanel error={scene.error} onretry={scene.reopen} />
-  {:else}<EmptyState title={t('VIEWPORT_Editor_Loading')} />{/if}
+  <ViewportStatus {scene} />
 {:else}
   {#key scene.id}
     <Viewport
+      settings={scene.settings}
       viewport={scene.id}
       menus={{ first, settings: () => controlMenu('cutscene') }}
       onended={scene.reopen}

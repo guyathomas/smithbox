@@ -1,20 +1,23 @@
 <script lang="ts">
   import { SvelteSet } from 'svelte/reactivity'
   import { Checkbox } from '$lib/kit'
+  import { settingsOf } from '$lib/shell'
   import type { Page } from '../../../bindings/ed-maptools/display'
   import { has, l, labels, painted, type Send } from './actions'
   let { page, send, edit, busy }: { page: Page; send: Send; edit: boolean; busy: boolean } = $props()
-  let unused = $state(true)
+  const settings = settingsOf(['MapEditor_DisplayGroups_Show_Unused'])
+  const unused = $derived(settings.values.MapEditor_DisplayGroups_Show_Unused)
   const keys = $derived(labels(page))
   const rows = $derived(
     page.drawn.map((draw, i) => ({
       i,
       draw,
       ground: page.ground[i]!,
-      selected: page.columns.some((c) => c.bits[i]),
+      selected: edit && page.columns.some((c) => c.bits[i]),
     })),
   )
   const used = $derived(rows.filter((r) => r.draw || r.ground).length)
+  const visible = $derived(unused ? rows : rows.filter((r) => r.draw || r.ground || r.selected))
   const changes = new SvelteSet<number>()
   let stroke = $state.raw<{ column: number; enabled: boolean; page: Page }>()
   function checked(i: number, column: number): boolean | 'mixed' {
@@ -73,10 +76,20 @@
   </button>
 {/snippet}
 <div class="bar">
-  <Checkbox checked={unused} onchange={(v) => (unused = v)}>{l('Show_Unused')}</Checkbox>
+  <Checkbox
+    checked={unused ?? false}
+    disabled={unused === undefined}
+    tip={l('Show_Unused_TT')}
+    onchange={(v) => settings.set({ MapEditor_DisplayGroups_Show_Unused: v })}
+  >
+    {l('Show_Unused')}
+  </Checkbox>
 </div>
 <p>{l('Status', used, rows.length, page.hidden, page.total, page.always)}</p>
-<div class="scroll">
+{#if !visible.length}
+  <p>{l(page.total ? 'Empty_No_Groups' : 'Empty_No_Maps')}</p>
+{/if}
+<div class="scroll" hidden={!visible.length}>
   <table>
     <thead>
       <tr>
@@ -87,34 +100,32 @@
       </tr>
     </thead>
     <tbody>
-      {#each rows as r (r.i)}
-        {#if unused || r.draw || r.ground || r.selected}
-          <tr class={{ selected: !!r.selected }}>
-            <th scope="row">{r.i}</th>
-            <td>{@render tick(r.i, -1, l('Column_Shown'))}</td>
-            <td>
-              <button
-                type="button"
-                disabled={!r.draw || busy}
-                aria-label={l('Column_Drawn') + ' ' + r.i}
-                onclick={() => send({ kind: 'Members', bit: r.i, display: false })}
-              >
-                {r.draw || '–'}
-              </button>
-            </td>
-            <td>
-              <button
-                type="button"
-                disabled={!r.ground || busy}
-                aria-label={l('Column_Shown_By') + ' ' + r.i}
-                onclick={() => send({ kind: 'Members', bit: r.i, display: true })}
-              >
-                {r.ground || '–'}
-              </button>
-            </td>
-            {#if edit}{#each keys as key, column (key)}<td>{@render tick(r.i, column, key)}</td>{/each}{/if}
-          </tr>
-        {/if}
+      {#each visible as r (r.i)}
+        <tr class={{ selected: !!r.selected }}>
+          <th scope="row">{r.i}</th>
+          <td>{@render tick(r.i, -1, l('Column_Shown'))}</td>
+          <td>
+            <button
+              type="button"
+              disabled={!r.draw || busy}
+              aria-label={l('Column_Drawn') + ' ' + r.i}
+              onclick={() => send({ kind: 'Members', bit: r.i, display: false })}
+            >
+              {r.draw || '–'}
+            </button>
+          </td>
+          <td>
+            <button
+              type="button"
+              disabled={!r.ground || busy}
+              aria-label={l('Column_Shown_By') + ' ' + r.i}
+              onclick={() => send({ kind: 'Members', bit: r.i, display: true })}
+            >
+              {r.ground || '–'}
+            </button>
+          </td>
+          {#if edit}{#each keys as key, column (key)}<td>{@render tick(r.i, column, key)}</td>{/each}{/if}
+        </tr>
       {/each}
     </tbody>
   </table>

@@ -71,6 +71,53 @@ test('it says who it is and asks for as many pictures as may be on their way', a
   expect(socket.requests.at(-1)!.pictures).toBe(4)
 })
 
+test('the live picture limit paces requests and still forwards input on skipped refreshes', async () => {
+  backend()
+  let next: FrameRequestCallback | undefined
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+    next = callback
+    return 1
+  })
+  vi.spyOn(performance, 'now').mockReturnValue(2000)
+  let rate = 45
+  const client = open({ frameRate: () => rate, ahead: 1 })
+  client.resize(640, 480)
+  await vi.waitFor(() => expect(FakeSocket.last?.requests.length).toBe(1))
+  const socket = FakeSocket.last
+  socket.give({ number: 1 })
+  let pictures = 1
+  function tick(now: number) {
+    const draw = next!
+    next = undefined
+    draw(now)
+    const count = socket.requests.at(-1)!.pictures
+    if (count > pictures) socket.give({ number: count })
+    pictures = count
+  }
+  for (let frame = 1; frame <= 60; frame++) tick(2000 + frame * (1000 / 60))
+  expect(pictures).toBe(46)
+
+  rate = 1 // The editor enforces the 20 to 240 range even for hand-edited settings.
+  tick(3001)
+  client.add(wheel(2))
+  client.resize(400, 200)
+  tick(3010)
+  expect(socket.requests.at(-1)).toMatchObject({ pictures: 47, events: [wheel(2)], size: [400, 200] })
+  tick(3051)
+  expect(pictures).toBe(48)
+  tick(5000)
+  tick(5001)
+  expect(pictures).toBe(49)
+  rate = 400
+  tick(5002)
+  tick(5003)
+  tick(5004)
+  expect(pictures).toBe(50)
+  tick(5007)
+  expect(pictures).toBe(51)
+  expect(FakeSocket.all).toHaveLength(1)
+})
+
 test('what the user does goes once per frame of the screen', async () => {
   backend()
   const client = open({ ahead: 1 })

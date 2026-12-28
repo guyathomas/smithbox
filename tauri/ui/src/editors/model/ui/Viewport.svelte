@@ -3,10 +3,10 @@
   import { controlMenu } from '$lib/viewport/panels/tools'
   import { resource, useProject } from '$lib/api'
   import { mountTransport } from '$lib/preview/animation.svelte'
-  import { EmptyState, ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
+  import { ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
   import { liveSettings } from '$lib/settings'
   import { openTool, shell, useView } from '$lib/shell'
-  import { editorViewport, Labels, Viewport } from '$lib/viewport/panels'
+  import { editorViewport, Labels, Viewport, ViewportStatus } from '$lib/viewport/panels'
   import type { ModelPicture, ViewportState } from '../../../bindings/ed-model/scene'
   import { isOf, run, sharedOf } from './shared.svelte'
 
@@ -15,6 +15,7 @@
   const settings = liveSettings()
   const scene = editorViewport<ModelPicture>({
     api,
+    settings,
     open: () => api.startTask('model/viewport/open', { view: view.view }).done,
     draw: (viewport, reload) => api.startTask('model/viewport/sync', { viewport, reload }).done,
     outdated: (event, last) => {
@@ -209,14 +210,11 @@
 <svelte:window onpointerdown={trackDrag} onpointerup={endDrag} onpointercancel={endDrag} onblur={endDrag} />
 
 {#if scene.id === undefined}
-  {#if scene.error}
-    <ErrorPanel error={scene.error} onretry={scene.reopen} />
-  {:else}
-    <EmptyState title={t('VIEWPORT_Editor_Loading')} />
-  {/if}
+  <ViewportStatus {scene} />
 {:else}
   {#key scene.id}
     <Viewport
+      settings={scene.settings}
       viewport={scene.id}
       menus={{ first: actions, filters, settings: () => controlMenu('model', settings.value?.Developer_Enable_Tools) }}
       onended={scene.reopen}

@@ -117,6 +117,13 @@ model and positioning dummies in two different views.
 line. A private scene keeps the open view’s selection and camera unchanged. The writer reserves its output and
 archives earlier results. G120 covers a batch captured from game files.
 
+## Rendering settings and map hints
+
+The editor views honor the rendering switch. A disabled panel offers a way to turn it back on. The canvas
+paces picture requests at the configured frame rate while continuing to deliver input and resize messages on
+each display frame. Map hints show the current steps and respond to the two display switches. G148 covers
+these changes in the running app.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

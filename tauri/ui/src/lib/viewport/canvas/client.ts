@@ -10,6 +10,8 @@ export interface ClientOptions {
   ended?: () => void
   /** How many pictures may be on their way at the same time. */
   ahead?: number
+  /** A live editor preference. Measurements without it use the display rate. */
+  frameRate?: () => number | undefined
   only?: SourceOptions['only']
 }
 
@@ -33,6 +35,8 @@ export class ViewportClient {
   #asked = 0
   /** A frame of the screen has passed since the last picture was asked for. */
   #due = true
+  #interval = 0
+  #nextPicture = 0
   #changed = false
   #frame: number | undefined
   #retries = 0
@@ -81,6 +85,7 @@ export class ViewportClient {
 
   async #connect() {
     this.#received = this.#asked = 0
+    this.#nextPicture = 0
     let over = false
     const listener: Listener = {
       picture: (data) => this.#take(data),
@@ -128,20 +133,34 @@ export class ViewportClient {
   }
 
   #schedule() {
-    this.#frame ??= requestAnimationFrame(() => {
+    this.#frame ??= requestAnimationFrame((now) => {
       this.#frame = undefined
       this.#due = true
-      this.#send()
+      this.#send(now)
     })
   }
 
-  #send() {
-    if (!this.#source) return
-    const asks = this.#due && this.#asked < this.#received + this.#ahead
-    if (asks) {
-      this.#asked++
-      this.#due = false
+  #ready(now: number) {
+    const rate = this.#options.frameRate?.()
+    const interval = rate !== undefined && Number.isFinite(rate) ? 1000 / Math.min(240, Math.max(20, rate)) : 0
+    if (this.#interval !== interval) {
+      this.#interval = interval
+      this.#nextPicture = 0
     }
+    // Browser timestamps are rounded. Carry the fraction across refreshes for
+    // rates like 45 on a 60 Hz display, but skip missed intervals after a stall.
+    if (now + 0.5 < this.#nextPicture) return false
+    this.#nextPicture = (now - this.#nextPicture < interval ? this.#nextPicture : now) + interval
+    return true
+  }
+
+  #send(now = performance.now()) {
+    if (!this.#source) return
+    const room = this.#due && this.#asked < this.#received + this.#ahead
+    const asks = room && this.#ready(now)
+    // Input and resize still travel every display frame, even at a low picture rate.
+    if (room) this.#due = false
+    if (asks) this.#asked++
     if (asks || this.#changed || this.#events.length) {
       this.#source.request({ size: this.#size, pictures: this.#asked, input: this.#input, events: this.#events })
       this.#events = []

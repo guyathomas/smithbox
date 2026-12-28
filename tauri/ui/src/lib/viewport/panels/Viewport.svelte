@@ -5,7 +5,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import { ErrorPanel } from '$lib/kit'
-  import { liveSettings } from '$lib/settings'
+  import { liveSettings, type LiveSettings } from '$lib/settings'
   import type { ViewportId } from '../../../bindings/sb-render/presenter'
   import { ViewportCanvas, type PictureInfo } from '../canvas'
   import type { MouseLook } from '../canvas/mouse-look'
@@ -17,6 +17,7 @@
 
   interface Props {
     viewport: ViewportId
+    settings?: LiveSettings
     look?: MouseLook
     menus?: EditorMenus
     /** Buttons in the bar for what the editor shows. */
@@ -30,9 +31,17 @@
     onvisibility?: (visible: boolean) => void
   }
 
-  const { viewport, menus, quick, lines, children, onended, onvisibility, look }: Props = $props()
-
-  const settings = liveSettings()
+  const {
+    viewport,
+    settings = liveSettings(),
+    menus,
+    quick,
+    lines,
+    children,
+    onended,
+    onvisibility,
+    look,
+  }: Props = $props()
   const camera = liveCamera(() => viewport)
   const about = info(() => viewport)
   let picture = $state.raw<PictureInfo>()
@@ -43,7 +52,15 @@
   {#if about.value}<ViewportMenu info={about.value} {settings} {camera} {menus} {quick} />{/if}
   <div class="picture">
     <!-- The right button turns the camera, however far the mouse goes -->
-    <ViewportCanvas {viewport} {onended} {onvisibility} {look} lock={[2]} onpicture={(next) => (picture = next)}>
+    <ViewportCanvas
+      {viewport}
+      frameRate={settings.value?.Viewport_Frame_Rate}
+      {onended}
+      {onvisibility}
+      {look}
+      lock={[2]}
+      onpicture={(next) => (picture = next)}
+    >
       {#if picture}{@render children?.(picture)}{/if}
       <Overlay {viewport} {settings} {camera} {picture}>{@render lines?.()}</Overlay>
     </ViewportCanvas>

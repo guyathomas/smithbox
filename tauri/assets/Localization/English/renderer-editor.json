@@ -26,6 +26,7 @@
     { "Key": "VIEWPORT_Editor_Frame_All", "Text": "Frame all" },
     { "Key": "VIEWPORT_Editor_Triangles", "Text": "{0} meshes, {1} triangles" },
     { "Key": "VIEWPORT_Editor_Reload", "Text": "Reload viewport" },
-    { "Key": "VIEWPORT_Editor_Loading", "Text": "Opening viewport…" }
+    { "Key": "VIEWPORT_Editor_Loading", "Text": "Opening viewport…" },
+    { "Key": "VIEWPORT_Editor_Rendering_Off", "Text": "Viewport rendering is off for all editors" }
   ]
 }
