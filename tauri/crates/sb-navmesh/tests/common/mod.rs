@@ -6,11 +6,13 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use sb_containers::{write_file, DcxType};
 use sb_havok::{profile, HavokDocument, HavokProfile, ObjectId};
 use sb_hkgeom::nav::DirectedGraph;
 use sb_io::{Matrix4x4, Vector3, Vector4};
 use sb_nav::nva::NavMeshConnection;
 use sb_navmesh::nav_model::{self, NavigationMap, NavmeshSet};
+use sb_navmesh::nav_stitch::plan;
 use serde_json::{json, Value};
 
 pub fn path(name: &str) -> PathBuf {
@@ -220,4 +222,31 @@ pub fn read_world(world: &str) -> NavigationMap {
 /// The lines of a script.
 pub fn lines(name: &str) -> Vec<Value> {
     text(name).lines().map(|line| serde_json::from_str(line).unwrap()).collect()
+}
+
+/// A hash of the files that hold a map's navmesh list and connections.
+pub fn state(map: &NavigationMap) -> String {
+    let hash = Hash::new().bytes(&write_file(&map.nva, DcxType::None).unwrap());
+    let nvcs = map.nvcs.iter();
+    nvcs.fold(hash, |hash, nvc| hash.bytes(nvc.name.as_bytes()).bytes(&write_file(&nvc.nvc, DcxType::None).unwrap()))
+        .to_string()
+}
+
+/// The map as one next to it, whose navmeshes begin where the map's end, or are in the same place.
+pub fn other(world: &str, id: &str, is_over: bool) -> NavigationMap {
+    let mut map = read_world(world);
+    let offset = plan::tile_offset(&map.map_id, id).unwrap_or_default();
+    let side = if is_over {
+        Vector3::ZERO
+    } else if offset.z != 0.0 && offset.x == 0.0 {
+        Vector3::new(0.0, 0.0, 24.0 * offset.z.signum())
+    } else {
+        Vector3::new(if offset.x < 0.0 { -24.0 } else { 24.0 }, 0.0, 0.0)
+    };
+    for entry in &mut map.nva.navmeshes.as_mut().unwrap().entries {
+        entry.position += side - offset;
+    }
+    map.nva.entries11.iter_mut().flat_map(|section| section.entries.first_mut()).for_each(|entry| entry.unk00 += 7);
+    let files = map.files.into_iter().map(|(name, file)| (format!("{}{}{}", &name[..1], &id[1..], &name[12..]), file));
+    NavigationMap::new(id, map.nva, files.collect(), Vec::new(), map.profile)
 }

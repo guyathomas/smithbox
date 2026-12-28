@@ -23,7 +23,7 @@ use sb_containers::{read_file_with, ReadOptions};
 use sb_io::{Matrix4x4, Quaternion, Result, Vector3};
 use sb_nav::{Mcg, Mcp, Nvm};
 
-use crate::nav_model::packed_map_id;
+pub use crate::nav_model::packed_map_id;
 use crate::nav_model::reader::file_stem;
 
 /// What differs between the games.
@@ -183,15 +183,18 @@ impl NvmMap {
                 None => map.files.push(NvmFile { name, nvm }),
             }
         }
-        map.rooms = (parts.iter())
-            .map(|part| NvmRoom {
-                part_name: part.name.clone(),
-                model_name: part.model.clone(),
-                file: map.file_of_model(&part.model),
-                world: part_world(part.position, part.rotation, part.scale),
-            })
-            .collect();
+        map.rooms = parts.iter().map(|part| map.room(part)).collect();
         map
+    }
+
+    /// The room that a part of the MSB is.
+    pub fn room(&self, part: &NvmPart) -> NvmRoom {
+        NvmRoom {
+            part_name: part.name.clone(),
+            model_name: part.model.clone(),
+            file: self.file_of_model(&part.model),
+            world: part_world(part.position, part.rotation, part.scale),
+        }
     }
 
     pub fn file_named(&self, name: &str) -> Option<usize> {

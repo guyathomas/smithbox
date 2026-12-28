@@ -365,7 +365,8 @@ fn shapes() {
         assert_eq!(json!(hash_of(blocker.triangles().concat())), case["Triangles"], "{case}");
         let wide = blocker.widened(number(&case["Margin"]), number(&case["Below"]));
         assert_eq!(json!(hash_of(wide.corners())), case["Wide"], "{case}");
-        let outside = wide.outside(&points(&case["Polygon"]));
+        let polygon = points(&case["Polygon"]);
+        let outside = wide.outside(&polygon).unwrap_or_else(|| vec![polygon]);
         assert_eq!(json!(outside.iter().map(Vec::len).collect::<Vec<_>>()), case["Outside"], "{case}");
         assert_eq!(json!(hash_of(outside.concat())), case["OutsideHash"], "{case}");
     }

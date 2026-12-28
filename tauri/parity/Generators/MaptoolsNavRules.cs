@@ -586,30 +586,8 @@ public sealed class MaptoolsNavRules : IFixtureGenerator
         private NavigationMap _map;
         private readonly Dictionary<string, NavigationMap> _others = [];
 
-        /// <summary>A copy of the map as one next to it, whose navmeshes begin where the map's end.</summary>
-        private NavigationMap Other(string id)
-        {
-            if (_others.TryGetValue(id, out var known))
-                return known;
-            var other = read();
-            var offset = NavStitchPlanner.TileOffset(kind.MapId, id) ?? Vector3.Zero;
-            var side = offset.Z != 0 && offset.X == 0 ? new Vector3(0, 0, 24 * Math.Sign(offset.Z)) : new Vector3(offset.X < 0 ? -24 : 24, 0, 0);
-            foreach (var entry in other.Nva.Navmeshes)
-                entry.Position += side - offset;
-            if (other.Nva.Entries11?.Count > 0)
-                other.Nva.Entries11[0].Unk00 += 7;
-            // The files carry the name of their map: n10_01_00_00_001000
-            var files = other.Files.Values.ToDictionary(f => f.Name[0] + id[1..] + f.Name[12..]);
-            return _others[id] = new NavigationMap(id, other.Nva, files, [], other.Profile);
-        }
-
-        private string State()
-        {
-            var hash = new Hash().Add(_map.Nva.Write(DCX.Type.None));
-            foreach (var nvc in _map.Nvcs)
-                hash.Add(Encoding.UTF8.GetBytes(nvc.Name)).Add(nvc.Nvc.Write(DCX.Type.None));
-            return hash.ToString();
-        }
+        private NavigationMap Other(string id) => _others.TryGetValue(id, out var known) ? known : _others[id] = NavWorld.Beside(read(), id);
+        private string State() => NavWorld.State(_map);
 
         public byte[] Run()
         {

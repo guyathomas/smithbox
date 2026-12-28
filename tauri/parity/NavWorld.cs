@@ -50,6 +50,29 @@ public sealed class NavWorld
         return Path.Join(fixtures.Directory, "maps", kind.Name);
     }
 
+    /// <summary>Makes a copy of a map into one next to it, whose navmeshes begin where the map's end, or are in the same place.</summary>
+    public static NavigationMap Beside(NavigationMap map, string id, bool isOver = false)
+    {
+        var offset = NavStitchPlanner.TileOffset(map.MapId, id) ?? Vector3.Zero;
+        var side = offset.Z != 0 && offset.X == 0 ? new Vector3(0, 0, 24 * Math.Sign(offset.Z)) : new Vector3(offset.X < 0 ? -24 : 24, 0, 0);
+        foreach (var entry in map.Nva.Navmeshes)
+            entry.Position += (isOver ? Vector3.Zero : side) - offset;
+        if (map.Nva.Entries11?.Count > 0)
+            map.Nva.Entries11[0].Unk00 += 7;
+        // The files carry the name of their map: n10_01_00_00_001000
+        var files = map.Files.Values.ToDictionary(f => f.Name[0] + id[1..] + f.Name[12..]);
+        return new NavigationMap(id, map.Nva, files, [], map.Profile);
+    }
+
+    /// <summary>A hash of the files that hold a map's navmesh list and connections.</summary>
+    public static string State(NavigationMap map)
+    {
+        var hash = new Hash().Add(map.Nva.Write(DCX.Type.None));
+        foreach (var nvc in map.Nvcs)
+            hash.Add(Encoding.UTF8.GetBytes(nvc.Name)).Add(nvc.Nvc.Write(DCX.Type.None));
+        return hash.ToString();
+    }
+
     private NavWorld(NavWorldKind kind)
     {
         _kind = kind;

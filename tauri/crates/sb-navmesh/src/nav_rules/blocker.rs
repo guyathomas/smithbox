@@ -66,8 +66,19 @@ impl NavBlocker {
         wide
     }
 
-    /// The parts of a convex polygon outside of the box. A box without a volume blocks nothing.
-    pub fn outside(&self, polygon: &[Vector3]) -> Vec<Vec<Vector3>> {
+    /// Whether a point is in the box, or less than a tolerance away from it. With a negative one it must be that far inside.
+    pub fn contains(&self, point: Vector3, tolerance: f32) -> bool {
+        let to_point = point - self.origin;
+        self.axes.iter().all(|&axis| {
+            let length = axis.length();
+            let along = to_point.dot(axis / length);
+            // Not `contains` of a range: NaN is inside
+            !(length < 1e-6 || along < -tolerance || along > length + tolerance)
+        })
+    }
+
+    /// The parts of a convex polygon outside of the box, or `None` if it isn't touched. A box without a volume blocks nothing.
+    pub fn outside(&self, polygon: &[Vector3]) -> Option<Vec<Vec<Vector3>>> {
         let bounds = |points: &[Vector3]| {
             points.iter().fold((Vector3::splat(f32::MAX), Vector3::splat(f32::MIN)), |(low, high), &point| {
                 (low.min(point), high.max(point))
@@ -79,30 +90,35 @@ impl NavBlocker {
             || is_apart(low.y, high.y, box_low.y, box_high.y)
             || is_apart(low.z, high.z, box_low.z, box_high.z)
         {
-            return vec![polygon.to_vec()];
+            return None;
         }
 
+        let mut is_whole = true;
         let mut pieces = Vec::new();
         let mut rest = polygon.to_vec();
         for axis in self.axes {
             let length = axis.length();
             if length < 1e-6 {
-                return vec![polygon.to_vec()];
+                return None;
             }
             let normal = axis / length;
             let start = self.origin.dot(normal);
             for (normal, offset) in [(-normal, -start), (normal, start + length)] {
                 let (outside, inside) = split(rest, |point| point.dot(normal) - offset);
+                if is_whole && inside.is_empty() && outside.len() >= 3 {
+                    return None;
+                }
+                is_whole &= outside.is_empty();
                 if outside.len() >= 3 {
                     pieces.push(outside);
                 }
                 rest = inside;
                 if rest.len() < 3 {
-                    return pieces;
+                    return Some(pieces);
                 }
             }
         }
-        pieces
+        Some(pieces)
     }
 }
 
