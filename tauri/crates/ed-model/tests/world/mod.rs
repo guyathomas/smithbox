@@ -14,7 +14,6 @@ use sb_assets::flver::flver2::*;
 use sb_assets::flver::*;
 use sb_containers::binder::{Bnd4, FileFlags};
 use sb_containers::BinderFile;
-use sb_contract::services::ProjectExtension;
 use sb_contract::*;
 use sb_edit::Edit;
 use sb_io::{SoulsFile, Vector3};
@@ -78,10 +77,11 @@ impl World {
         let mut registry = Registry::default();
         sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
+        sb_render::register(&mut registry);
+        ed_preview::register(&mut registry);
         registry.module("ed-project/metadata_ui", metadata_ui::register);
         registry.module("sb-core/props", sb_core::props::register);
         ed_model::register(&mut registry);
-        sb_render::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         // For the texts, too
         sb_settings::load_from(&host.shared, &folder.join("settings"));
@@ -98,15 +98,11 @@ impl World {
             let settings = project.shared.get::<Settings>();
             let (model, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(()))?;
             project.parts.insert(model.files.clone());
+            project.parts.insert(ed_preview::composition::CharacterFiles::default());
             project.parts.insert(model);
             Ok(())
         };
         let id = host.add_project(fill).unwrap();
-        host.edit_project(id, |project| {
-            let extensions = host.shared.services::<dyn ProjectExtension>();
-            extensions.iter().try_for_each(|extension| extension.opened(&host, project))
-        })
-        .unwrap();
         let world = Self { host, id, folder, events };
         metadata_ui::ProjectEditor.load(&world.cx()).unwrap();
         ModelEditor.load(&world.cx()).unwrap();
@@ -120,6 +116,26 @@ impl World {
             ("chr/c1010.chrbnd.dcx", binder(&[("c1010", model())])),
             ("chr/c1020.chrbnd.dcx", binder(&[("c1020", model())])),
         ])
+    }
+
+    /// A Sekiro map piece with a read-only EDGE file and three placements
+    /// in the C# bank fixture, with optional extra files in the mod.
+    pub fn with_map_edge(project: &[(&str, Vec<u8>)]) -> (Self, DocId) {
+        use base64::{engine::general_purpose::STANDARD, Engine};
+        let fixture: serde_json::Value =
+            serde_json::from_str(include_str!("../fixtures/model_core/bank/sdt.json")).unwrap();
+        let files: Vec<_> = fixture["Files"]
+            .as_object()
+            .unwrap()
+            .iter()
+            .filter_map(|(key, bytes)| {
+                let key = key.strip_prefix("game/")?;
+                key.starts_with("map/").then(|| (key, STANDARD.decode(bytes.as_str().unwrap()).unwrap()))
+            })
+            .collect();
+        let world = Self::of(ProjectType::SDT, &files, project);
+        let id = world.show(0, "m11_00_00_00_000003").unwrap().unwrap();
+        (world, id)
     }
 
     /// With c1000 shown in view 0, which is always there.

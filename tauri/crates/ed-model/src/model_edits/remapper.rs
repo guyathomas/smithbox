@@ -331,7 +331,7 @@ pub fn relink_node(flver: &mut Flver2, index: usize, old_parent: i16, new_parent
 }
 
 /// Whether a node can have this parent: there is one, or it is -1, and it is neither the node itself nor a descendant.
-pub(super) fn can_be_under(nodes: &[Node], index: usize, parent: i16) -> bool {
+pub fn can_be_under(nodes: &[Node], index: usize, parent: i16) -> bool {
     if index >= nodes.len() || i16::try_from(index).is_err() {
         return false;
     }

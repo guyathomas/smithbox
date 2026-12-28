@@ -6,11 +6,11 @@ use sb_settings::Localization;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::add::{new_bone, new_dummy, new_material};
+use super::add::{new_bone, new_dummy_in, new_material};
 use super::describe::name_object;
 use super::fields::gone;
 use super::objects::{listed, DeleteObjects, DuplicateObjects, Move, ReorderObject};
-use super::transform::{attach, movable, pull_to, reparent};
+use super::transform::{attach, movable, pull_to_in, reparent};
 use crate::model_core::{
     self, history, reload_from_disk, revert_to_vanilla, show_model, text, ModelBank, ModelList, ModelViews,
 };
@@ -35,15 +35,21 @@ pub fn register(r: &mut Registry) {
 
     r.edit("model/object/add-dummy", |project, args: AddDummy| {
         let point = vector(args.point.unwrap_or_default());
-        edit_model(project, args.view, |project, model, selected| {
-            Ok(boxed(Some(new_dummy(project, model, selected, point)?)))
+        with_model(project, args.view, |project, model, selected| {
+            Ok(boxed(Some(new_dummy_in(
+                project,
+                model,
+                selected,
+                point,
+                project.parts.get::<ModelViews>()?.get(args.view)?.display_rotation(),
+            )?)))
         })
     });
     r.edit("model/object/add-bone", |project, args: OfView| {
-        edit_model(project, args.view, |project, model, selected| Ok(boxed(Some(new_bone(project, model, selected)?))))
+        with_model(project, args.view, |project, model, selected| Ok(boxed(Some(new_bone(project, model, selected)?))))
     });
     r.edit("model/object/add-material", |project, args: OfView| {
-        edit_model(project, args.view, |project, model, selected| {
+        with_model(project, args.view, |project, model, selected| {
             Ok(boxed(Some(new_material(project, model, selected)?)))
         })
     });
@@ -67,10 +73,10 @@ pub fn register(r: &mut Registry) {
         })
     });
     r.edit("model/object/reparent", |project, args: SetBone| {
-        edit_model(project, args.view, |project, model, _| Ok(boxed(reparent(project, model, args.object, args.bone)?)))
+        with_model(project, args.view, |project, model, _| Ok(boxed(reparent(project, model, args.object, args.bone)?)))
     });
     r.edit("model/object/attach", |project, args: SetBone| {
-        edit_model(project, args.view, |project, model, _| Ok(boxed(attach(project, model, args.object, args.bone)?)))
+        with_model(project, args.view, |project, model, _| Ok(boxed(attach(project, model, args.object, args.bone)?)))
     });
     r.edit("model/object/pull", |project, args: PullObjects| {
         let point = vector(args.point);
@@ -78,7 +84,14 @@ pub fn register(r: &mut Registry) {
             // Nothing to do when they are there already
             match movable(project.parts.get::<ModelBank>()?.open(model)?, objects)[..] {
                 [] => Err(nothing_selected(project)),
-                _ => pull_to(project, model, objects, point),
+                _ => pull_to_in(
+                    project,
+                    model,
+                    objects,
+                    point,
+                    project.parts.get::<ModelViews>()?.get(args.objects.view)?.display_rotation(),
+                    |_| None,
+                ),
             }
         })
     });
@@ -259,7 +272,7 @@ fn boxed<A: Action + 'static>(action: Option<A>) -> Option<Box<dyn Action>> {
 }
 
 /// Runs an action on the model of a view, made from what is selected there. Null when there is nothing to do.
-pub(crate) fn edit_model(
+pub(crate) fn with_model(
     project: &mut Project,
     view: u32,
     action: impl FnOnce(&Project, DocId, &[u32]) -> Result<Option<Box<dyn Action>>>,
@@ -277,7 +290,7 @@ fn with_objects(
     args: &OfObjects,
     action: impl FnOnce(&Project, DocId, &[u32]) -> Result<Option<Box<dyn Action>>>,
 ) -> Result<Option<Changes>> {
-    edit_model(project, args.view, |project, model, selected| {
+    with_model(project, args.view, |project, model, selected| {
         let doc = project.parts.get::<ModelBank>()?.open(model)?;
         let objects: Vec<u32> = match &args.objects {
             Some(objects) => objects.iter().copied().filter(|object| doc.place(*object).is_some()).collect(),

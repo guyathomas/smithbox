@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 use sb_contract::{Action, AppError, DocId, Project, Result};
 use sb_edit::Compound;
-use sb_io::{Matrix4x4, Vector3};
+use sb_io::{Matrix4x4, Quaternion, Vector3};
 use sb_project::project_model::ProjectModel;
 use sb_settings::Localization;
 
@@ -52,17 +52,28 @@ pub fn movable(model: &ModelDoc, objects: &[u32]) -> Vec<u32> {
 
 /// Where the gizmo sits for an object, in the space of the viewport. `None` for one that has no place.
 pub fn gizmo_pose(project: &Project, doc: DocId, object: u32) -> Result<Option<Pose>> {
+    let display = project.parts.get::<ModelBank>()?.open(doc)?.display_rotation;
+    gizmo_pose_in(project, doc, object, display)
+}
+
+pub(crate) fn gizmo_pose_in(project: &Project, doc: DocId, object: u32, display: Quaternion) -> Result<Option<Pose>> {
     let model = project.parts.get::<ModelBank>()?.open(doc)?;
     let bones = match model.place(object) {
         Some((ObjectKind::Mesh, _)) => bone_world_matrices(&model.flver().nodes),
         _ => Vec::new(),
     };
-    gizmo_pose_with(project, model, &bones, object)
+    gizmo_pose_with(project, model, &bones, object, display)
 }
 
 /// `bones` are the places of all nodes, which take a while to find. Only a mesh needs them.
-fn gizmo_pose_with(project: &Project, model: &ModelDoc, bones: &[Matrix4x4], object: u32) -> Result<Option<Pose>> {
-    let (flver, display) = (model.flver(), model.display_rotation);
+fn gizmo_pose_with(
+    project: &Project,
+    model: &ModelDoc,
+    bones: &[Matrix4x4],
+    object: u32,
+    display: Quaternion,
+) -> Result<Option<Pose>> {
+    let flver = model.flver();
     if let Some(mesh) = model.index(ObjectKind::Mesh, object) {
         let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
         let center = drawn_center(flver, bones, mesh, game).unwrap_or(Vector3::ZERO);
@@ -81,11 +92,25 @@ pub fn transform(
     to: &Pose,
     with_scale: bool,
 ) -> Result<Option<Box<dyn Action>>> {
+    let display = project.parts.get::<ModelBank>()?.open(doc)?.display_rotation;
+    transform_in(project, doc, objects, from, to, with_scale, display)
+}
+
+/// A parked model can be moved to another view. Use the rotation of the view that began the drag.
+pub(crate) fn transform_in(
+    project: &Project,
+    doc: DocId,
+    objects: &[u32],
+    from: &Pose,
+    to: &Pose,
+    with_scale: bool,
+    display: Quaternion,
+) -> Result<Option<Box<dyn Action>>> {
     if from == to {
         return Ok(None);
     }
     let model = project.parts.get::<ModelBank>()?.open(doc)?;
-    let (flver, display) = (model.flver(), model.display_rotation);
+    let flver = model.flver();
     let objects = movable(model, objects);
     let mut edits = Vec::new();
     for &object in &objects {
@@ -129,18 +154,35 @@ pub fn transform(
 ///
 /// When the gizmo is set to sit in the middle of what is drawn, C# takes that for bones and dummies. Only the viewport knows it.
 pub fn pull_to(project: &Project, doc: DocId, objects: &[u32], point: Vector3) -> Result<Option<Box<dyn Action>>> {
+    let display = project.parts.get::<ModelBank>()?.open(doc)?.display_rotation;
+    pull_to_in(project, doc, objects, point, display, |_| None)
+}
+
+pub(crate) fn pull_to_in(
+    project: &Project,
+    doc: DocId,
+    objects: &[u32],
+    point: Vector3,
+    display: Quaternion,
+    marker_center: impl Fn(u32) -> Option<Vector3>,
+) -> Result<Option<Box<dyn Action>>> {
     let model = project.parts.get::<ModelBank>()?.open(doc)?;
     let objects = movable(model, objects);
     let bones = bone_world_matrices(&model.flver().nodes);
     let mut sum = Vector3::ZERO;
     for object in &objects {
-        sum += gizmo_pose_with(project, model, &bones, *object)?.map_or(Vector3::ZERO, |pose| pose.position);
+        sum += match marker_center(*object) {
+            Some(center) => center,
+            None => {
+                gizmo_pose_with(project, model, &bones, *object, display)?.map_or(Vector3::ZERO, |pose| pose.position)
+            }
+        };
     }
     if objects.is_empty() {
         return Ok(None);
     }
     let from = Pose { position: sum / objects.len() as f32, ..Pose::IDENTITY };
-    transform(project, doc, &objects, &from, &Pose { position: point, ..Pose::IDENTITY }, false)
+    transform_in(project, doc, &objects, &from, &Pose { position: point, ..Pose::IDENTITY }, false, display)
 }
 
 /// Puts a bone or dummy under another bone, where it keeps its place in the model (`ReparentAction.cs`). A bone without a

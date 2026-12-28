@@ -30,6 +30,8 @@ impl Default for ModelViews {
 /// What a view shows and has selected. Every view has its own undo history.
 #[derive(Default)]
 pub struct ModelView {
+    pub(crate) turntable: crate::scene::Turntable,
+    pub(crate) preview: crate::preview::Preview,
     model: Option<DocId>,
     loading: Option<Loading>,
     /// In the order they were selected.
@@ -89,6 +91,11 @@ impl Parked {
 }
 
 impl ModelView {
+    /// Display-only rotation, independent of every other view of the same document.
+    pub fn display_rotation(&self) -> sb_io::Quaternion {
+        self.turntable.rotation()
+    }
+
     /// The model it shows. `None` while another one is loaded. One that is read again stays.
     pub fn model(&self) -> Option<DocId> {
         self.model
@@ -142,7 +149,7 @@ impl ModelViews {
         self.views.get(view as usize).and_then(Option::as_ref).ok_or_else(closed)
     }
 
-    fn get_mut(&mut self, view: u32) -> Result<&mut ModelView> {
+    pub(crate) fn get_mut(&mut self, view: u32) -> Result<&mut ModelView> {
         self.views.get_mut(view as usize).and_then(Option::as_mut).ok_or_else(closed)
     }
 
@@ -198,6 +205,8 @@ impl ModelViews {
         }
         Self::release(project, |project| {
             project.forget(history(view))?;
+            crate::collision::close(project, view);
+            crate::edge::close(project, view);
             let views = project.parts.get_mut::<Self>()?;
             views.views[view as usize] = None;
             if views.active == view {
@@ -380,6 +389,8 @@ impl ModelViews {
         project.take_back()?;
         project.parts.get::<Self>()?.get(view)?;
         Self::release(project, |project| {
+            crate::collision::close(project, view);
+            crate::edge::close(project, view);
             let shown = project.parts.get_mut::<Self>()?.get_mut(view)?;
             shown.model = None;
             shown.loading = None;
@@ -394,6 +405,8 @@ impl ModelViews {
     /// Takes the shown model out of the view, and keeps it when it has steps and may be kept.
     fn put_away(project: &mut Project, view: u32, model: DocId, is_same: bool) -> Result<()> {
         let steps = project.take(history(view))?;
+        crate::collision::close(project, view);
+        crate::edge::close(project, view);
         let is_kept = parked_limit(project) > 0 && !steps.is_empty() && !is_same;
         let shown = project.parts.get_mut::<Self>()?.get_mut(view)?;
         shown.model = None;

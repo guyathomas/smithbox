@@ -97,12 +97,24 @@ fn read_then<T, R>(
     loop {
         let mut saves = None;
         let result = catch_unwind(AssertUnwindSafe(|| {
-            let (source, file) = cx.edit(|project| {
-                let bank = project.parts.get_mut::<ModelBank>()?;
-                saves = Some(bank.saves(container));
-                let file = bank.container(container)?.clone();
-                Ok((Source::of(project)?, file))
-            })?;
+            // A save announces its generation before it writes. Starting
+            // between that announcement and the saved-state update would
+            // let a reload install the new bytes with the old save mark.
+            let (source, file) = loop {
+                let start = cx.edit(|project| {
+                    if project.is_saving() {
+                        return Ok(None);
+                    }
+                    let bank = project.parts.get_mut::<ModelBank>()?;
+                    saves = Some(bank.saves(container));
+                    let file = bank.container(container)?.clone();
+                    Ok(Some((Source::of(project)?, file)))
+                })?;
+                if let Some(start) = start {
+                    break start;
+                }
+                wait_for_saves(cx)?;
+            };
             let read = read(&source, &file)?;
             cx.check().map(|()| read)
         }));
@@ -178,18 +190,62 @@ fn find_edge_placements(cx: &TaskContext, model: DocId) -> Result<()> {
 /// Shows a model in a view. Its files are only read when it isn't open. `None` when the view was told to show another one
 /// meanwhile; of two calls it is the one that comes later to its first lock of the project.
 pub fn show_model(cx: &TaskContext, view: u32, container: u32, name: &str) -> Result<Option<DocId>> {
-    let shown = load_model(cx, view, container, name)?;
+    show_checked(cx, view, container, name, false, |_| Ok(()))
+}
+
+/// Like [show_model], but check a long-running caller's request under
+/// the project lock before selecting a model and after reading files.
+/// A tool keeps the current selection and undo history when this model is
+/// already visible. A cancelled read releases its ticket without publishing.
+pub fn show_model_while(
+    cx: &TaskContext,
+    view: u32,
+    container: u32,
+    name: &str,
+    check: impl Fn(&Project) -> Result<()>,
+) -> Result<Option<DocId>> {
+    show_checked(cx, view, container, name, true, check)
+}
+
+fn show_checked(
+    cx: &TaskContext,
+    view: u32,
+    container: u32,
+    name: &str,
+    keep_current: bool,
+    check: impl Fn(&Project) -> Result<()>,
+) -> Result<Option<DocId>> {
+    let shown = load_model(cx, view, container, name, keep_current, check)?;
     shown.map_or(Ok(()), |model| find_edge_placements(cx, model))?;
     Ok(shown)
 }
 
-fn load_model(cx: &TaskContext, view: u32, container: u32, name: &str) -> Result<Option<DocId>> {
-    let ticket = match cx.edit(|project| ModelViews::begin_load(project, view, container, name))? {
+fn load_model(
+    cx: &TaskContext,
+    view: u32,
+    container: u32,
+    name: &str,
+    keep_current: bool,
+    check: impl Fn(&Project) -> Result<()>,
+) -> Result<Option<DocId>> {
+    let ticket = match cx.edit(|project| {
+        check(project)?;
+        if keep_current {
+            let shown = project.parts.get::<ModelViews>()?.get(view)?;
+            if let Some(model) = shown.model().filter(|_| shown.loading().is_none()) {
+                if project.parts.get::<ModelBank>()?.find(container, name).is_some_and(|found| found.id == model) {
+                    return Ok(Begun::Shown(model));
+                }
+            }
+        }
+        ModelViews::begin_load(project, view, container, name)
+    })? {
         Begun::Shown(model) => return Ok(Some(model)),
         Begun::Reading(ticket) => ticket,
     };
     let read = |source: &Source, file: &ModelContainer| read_for_view(source, file, name);
     finish_load(cx, view, ticket, container, read, |project, files| {
+        check(project)?;
         // By its own name it can be open already, in this view or another one
         if !is_same(&files.name, name) {
             match ModelViews::begin_load(project, view, container, &files.name)? {
@@ -266,6 +322,16 @@ pub fn reload_from_disk(cx: &TaskContext, view: u32) -> Result<()> {
     let text = text_of(cx.shared().get::<Localization>());
     tracing::info!("{}", text("MODEL_Root_Reload_Done", &[&name]));
     Ok(())
+}
+
+/// Refresh the active model from a converted character binder, with the same
+/// history and selection behavior as reloading the view from disk.
+pub fn install_character(project: &mut Project, view: u32, doc: DocId, files: ModelFiles) -> Result<()> {
+    if project.parts.get::<ModelViews>()?.get(view)?.model() != Some(doc) || project.documents().is_unsaved(doc) {
+        return Err(AppError::conflict("The character view changed during conversion."));
+    }
+    project.replace(&[doc], |project| ModelBank::replace_doc(project, doc, files).map(|()| Replaced::AsSaved))?;
+    ModelViews::show(project, view, doc)
 }
 
 /// Gives the name of the model. It stays as it was after an error.

@@ -135,46 +135,60 @@ pub fn has_grass(game: ProjectType) -> bool {
 /// Reads a model and its files. A file beside the model that can't be read is left out; without the model it fails. The only
 /// model of a file is found by any name, and the answer has its own.
 pub fn read_model(source: &Source, container: &ModelContainer, name: &str) -> Result<ModelFiles> {
-    let game = source.game();
     if container.form == FileForm::Loose {
         let model = source.model(name, &source.model.files.fs().read(&container.path)?)?;
         return Ok(ModelFiles::only(container.name.clone(), model, None));
     }
     let binder = read_binder(source, &container.path)?;
-    let (model, file) = find_model(source, &binder, name)?.ok_or_else(|| no_model(name))?;
-    let own_name = pure_file_name(&file).to_owned();
-    let name = &*own_name;
-    let mut files = ModelFiles::only(own_name.clone(), model, Some(file.to_lowercase()));
-    let models = names(&binder);
-    // Of two files that fit it is the last one that can be read, as in C#
-    for file in binder.files() {
-        let (full, bytes) = (name_of(file).to_lowercase(), &file.bytes[..]);
-        let pure = pure_file_name(name_of(file));
-        // `o0000.hkx`, or `o00_0100_h.hkx` in Dark Souls II. Others are its skeleton, animations and broken pieces
-        let is_collision = is_same(pure, name) || is_same(pure, &format!("{name}_h"));
-        if full.contains(".hkx") && !full.contains(".hkxpwv") && is_collision {
-            files.collision = Some(read_collision(source, pure, None, bytes));
+    source.model_from_binder(container, name, &binder)
+}
+
+impl Source {
+    /// Decode the identical model and sidecars from an already validated binder.
+    /// A character conversion can prepare this snapshot before writing anything.
+    pub fn model_from_binder(
+        &self,
+        container: &ModelContainer,
+        name: &str,
+        binder: &ModelBinder,
+    ) -> Result<ModelFiles> {
+        let source = self;
+        let game = source.game();
+        let (model, file) = find_model(source, binder, name)?.ok_or_else(|| no_model(name))?;
+        let own_name = pure_file_name(&file).to_owned();
+        let name = &*own_name;
+        let mut files = ModelFiles::only(own_name.clone(), model, Some(file.to_lowercase()));
+        let models = names(binder);
+        // Of two files that fit it is the last one that can be read, as in C#
+        for file in binder.files() {
+            let (full, bytes) = (name_of(file).to_lowercase(), &file.bytes[..]);
+            let pure = pure_file_name(name_of(file));
+            // `o0000.hkx`, or `o00_0100_h.hkx` in Dark Souls II. Others are its skeleton, animations and broken pieces
+            let is_collision = is_same(pure, name) || is_same(pure, &format!("{name}_h"));
+            if full.contains(".hkx") && !full.contains(".hkxpwv") && is_collision {
+                files.collision = Some(read_collision(source, pure, None, bytes));
+            }
+            if full.contains(".clm2") && pure.contains(name) {
+                files.clm2 = source.read_beside("MODEL_Data_Failed_To_Read_CLM2", &full, bytes).or(files.clm2);
+            }
+            if full.contains(".hkxpwv") && pure == name {
+                files.hkxpwv = source.read_beside("MODEL_Data_Failed_To_Read_HKXPWV", &full, bytes).or(files.hkxpwv);
+            }
+            if has_grass(game) && full.contains(".grass") && is_same(pure, name) {
+                files.grass = source.read_beside("MODEL_Data_Failed_To_Read_GRASS", &full, bytes).or(files.grass);
+            }
+            // An object has one. That of a map piece isn't in its binder
+            if game == ProjectType::SDT && full.contains(".edge") {
+                files.edge = source.read_beside("MODEL_Data_Failed_To_Read_EDGE", &full, bytes).or(files.edge);
+            }
+            if full.ends_with(".acb") && files.acb.is_none() && has_acb(container, &models, name) {
+                files.acb = source.read_beside("MODEL_Data_Failed_To_Read_ACB", &full, bytes);
+            }
         }
-        if full.contains(".clm2") && pure.contains(name) {
-            files.clm2 = source.read_beside("MODEL_Data_Failed_To_Read_CLM2", &full, bytes).or(files.clm2);
-        }
-        if full.contains(".hkxpwv") && pure == name {
-            files.hkxpwv = source.read_beside("MODEL_Data_Failed_To_Read_HKXPWV", &full, bytes).or(files.hkxpwv);
-        }
-        if has_grass(game) && full.contains(".grass") && is_same(pure, name) {
-            files.grass = source.read_beside("MODEL_Data_Failed_To_Read_GRASS", &full, bytes).or(files.grass);
-        }
-        // An object has one. That of a map piece isn't in its binder
-        if game == ProjectType::SDT && full.contains(".edge") {
-            files.edge = source.read_beside("MODEL_Data_Failed_To_Read_EDGE", &full, bytes).or(files.edge);
-        }
-        if full.ends_with(".acb") && files.acb.is_none() && has_acb(container, &models, name) {
-            files.acb = source.read_beside("MODEL_Data_Failed_To_Read_ACB", &full, bytes);
-        }
+        files.collision = read_asset_collision(source, container, name).or(files.collision);
+        files.edge = read_map_edge(source, container, name).or(files.edge);
+        Ok(files)
     }
-    files.collision = read_asset_collision(source, container, name).or(files.collision);
-    files.edge = read_map_edge(source, container, name).or(files.edge);
-    Ok(files)
 }
 
 impl ModelFiles {
@@ -281,13 +295,18 @@ fn has_acb(container: &ModelContainer, models: &[String], name: &str) -> bool {
     owner.is_some_and(|owner| is_same(owner, name))
 }
 
-fn read_collision(source: &Source, name: &str, binder: Option<String>, bytes: &[u8]) -> Collision {
+pub(crate) fn read_collision(source: &Source, name: &str, binder: Option<String>, bytes: &[u8]) -> Collision {
     let read = || {
         let profile = HavokProfile::from_game(source.game().folder())?;
         let data = source.reading().ok()?.plain(bytes).ok()?;
         HavokDocument::read(&data, profile, None).ok()
     };
-    Collision { name: name.to_owned(), binder, document: read().map(Arc::new) }
+    Collision {
+        name: name.to_owned(),
+        binder,
+        document: read().map(Arc::new),
+        digest: crate::collision::save::digest(bytes),
+    }
 }
 
 /// An asset's collision is in two binders beside its own, one for each level of detail, with an entry for each model.
