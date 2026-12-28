@@ -9,11 +9,12 @@ use sb_hkgeom::{
     collision::{bodies, compressed_triangles},
     shapes::Shape,
 };
-use sb_io::{Vector2, Vector3};
+use sb_io::{Matrix4x4, Vector2, Vector3};
 use sb_mapfiles::{
     wall::{Cell, CellType},
     NoJumpWall, Wall,
 };
+use sb_settings::ViewportSettings;
 use sb_viewport::{BoundingBox, Ray};
 
 use super::failed;
@@ -42,6 +43,17 @@ pub fn front_normal([a, b, c]: Face) -> Vector3 {
     } else {
         normal.normalize()
     }
+}
+
+pub(super) fn color(view: &ViewportSettings, rgb: sb_settings::Vector3) -> [u8; 4] {
+    [rgb.x as u8, rgb.y as u8, rgb.z as u8, (255.0 * (view.Viewport_Wall_Alpha / 100.0)) as u8]
+}
+
+/// WallPaintTool lifts the cursor farther than both the wall and no-jump fills.
+/// The lift is in collision-local space, before the instance's world transform.
+pub fn hover(face: Face, world: &Matrix4x4, view: &ViewportSettings) -> (Face, [u8; 4]) {
+    let offset = front_normal(face) * 0.05;
+    (face.map(|v| (v + offset).transform(world)), color(view, view.Viewport_Wall_Hover_Color))
 }
 
 impl Geometry {
@@ -187,6 +199,25 @@ mod tests {
     fn sample() -> Geometry {
         let triangle = [Vector3::ZERO, Vector3::UNIT_X, Vector3::UNIT_Y];
         Geometry::new(vec![(44, triangle.map(|p| p + Vector3::UNIT_Z * 2.0)), (7, triangle)]).unwrap()
+    }
+
+    #[test]
+    fn wall_cursor_uses_the_hover_color_and_clears_the_no_jump_fill() {
+        let face = sample().triangle(7).unwrap();
+        let view = ViewportSettings {
+            Viewport_Wall_Hover_Color: sb_settings::Vector3::new(68.0, 89.0, 201.0),
+            Viewport_Wall_Alpha: 50.0,
+            ..ViewportSettings::default()
+        };
+        let mut world = Matrix4x4::IDENTITY;
+        world.m33 = 3.0;
+        world.set_translation(Vector3::UNIT_Y);
+        let (triangle, color) = hover(face, &world, &view);
+        assert_eq!(color, [68, 89, 201, 127]);
+        for (point, original) in triangle.into_iter().zip(face) {
+            let expected = original + Vector3::UNIT_Y + Vector3::UNIT_Z * 0.15;
+            assert!(point.distance(expected) < 1e-6);
+        }
     }
 
     #[test]

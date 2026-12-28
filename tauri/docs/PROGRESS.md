@@ -180,6 +180,11 @@ Projectiles, spells, faces and a character's referenced face can be opened from 
 menu. Each enabled editor supplies its destinations. The menu checks the row again before navigating.
 All 33 Param list tests passed in Chromium. See G156 for the checks with real files.
 
+## Map placement and wall painting
+
+Each map view draws the optional placement orb at the camera's placement distance. The wall painting
+cursor uses the configured hover color. G157 covers camera movement and captures without helpers.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

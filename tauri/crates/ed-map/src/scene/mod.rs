@@ -38,7 +38,7 @@ use parking_lot::{Mutex, RwLock};
 use sb_contract::{AppError, DocId, Project, ProjectId, Registry, Result, TaskContext};
 use sb_io::Vector3;
 use sb_project::project_model::ProjectModel;
-use sb_render::debug_primitives::Markers;
+use sb_render::debug_primitives::{Markers, PrimitiveProxy};
 use sb_render::editor::{self, Assets};
 use sb_render::presenter::ViewportId;
 use sb_render::viewport_host::{LightOptions, Stage, ViewportOptions};
@@ -149,6 +149,7 @@ struct Scene {
     assets: Arc<Assets>,
     lamp_counts: Mutex<(usize, u32)>,
     markers: Markers,
+    placement_orb: Mutex<Option<PrimitiveProxy>>,
     project: ProjectId,
     view: u32,
     loading: Mutex<Loader>,
@@ -190,6 +191,7 @@ fn open(cx: TaskContext, args: OpenMapViewport) -> Result<ViewportId> {
             playback: ed_preview::clips::Playback::default(),
             animation: ed_preview::animation::Controller::new(stage),
             markers: Markers::new(&assets.card.resources),
+            placement_orb: Mutex::default(),
             project,
             view: args.view,
             assets,
@@ -215,6 +217,7 @@ fn open(cx: TaskContext, args: OpenMapViewport) -> Result<ViewportId> {
         let panels = project.parts.get_or_default::<Views>().open.entry(args.view).or_default();
         panels.retain(|entry| entry.strong_count() > 0);
         panels.push(Arc::downgrade(&scene));
+        tools::attach_placement_orb(&scene);
         Ok(id)
     });
     if linked.is_err() {
@@ -298,8 +301,16 @@ pub fn synchronize(cx: &TaskContext, view: u32) -> Result<Option<sb_viewport::Bo
 
 fn focus(project: &mut Project, viewport: ViewportId) -> Result<()> {
     // Only the map editor can opt its canvases into explicit focus.
-    editor::state::<Scene>(project, viewport)?;
-    editor::focus(project, viewport)
+    let scene = editor::state::<Scene>(project, viewport)?;
+    editor::focus(project, viewport)?;
+    if project.shared.get::<Settings>().map_editor.DisplayPlacementOrb {
+        if let Some(panels) = project.parts.get::<Views>()?.open.get(&scene.view) {
+            for panel in panels.iter().filter_map(std::sync::Weak::upgrade) {
+                panel.stage.viewport.changed();
+            }
+        }
+    }
+    Ok(())
 }
 
 #[derive(Debug, Deserialize, TS)]

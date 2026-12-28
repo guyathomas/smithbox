@@ -181,17 +181,12 @@ impl State {
         if let Some(hit) = &self.hover {
             if let Ok(c) = self.part(hit.id) {
                 match &hit.what {
-                    Pick::Triangle(key) => {
+                    Pick::Triangle(key) if self.mode.painting() => {
                         if let Some(face) = c.geometry.as_ref().and_then(|g| g.triangle(*key)) {
-                            let world = face.map(|v| v.transform(&c.world));
-                            if self.mode.painting() {
-                                overlay.triangles.push((world, [235, 204, 95, 105]));
-                                for i in 0..3 {
-                                    overlay.front_lines.push((world[i], world[(i + 1) % 3], [253, 222, 92, 255]));
-                                }
-                            }
+                            overlay.triangles.push(scene::walls::hover(face, &c.world, &settings.viewport));
                         }
                     }
+                    Pick::Triangle(_) => {}
                     what => {
                         if let Some(file) = &c.file {
                             for marker in edges::markers(file, None).into_iter().filter(|m| match what {

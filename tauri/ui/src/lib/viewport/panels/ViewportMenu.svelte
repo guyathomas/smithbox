@@ -61,6 +61,7 @@
     return [
       ...items,
       check('Viewport_DisplayActiveMap', `${bar}_Active_Map`),
+      check('DisplayPlacementOrb', `${bar}_Placement_Orb`),
       check('Viewport_DisplayTranslationIncrement', `${bar}_Translation_Increment`),
       check('Viewport_DisplayRotationIncrement', `${bar}_Rotation_Increment`),
       check('QuickView_DisplayTooltip', `${bar}_Viewport_Tooltip`),

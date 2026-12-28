@@ -7,6 +7,8 @@ The map snapshot reuses each open map's derived object data. Selection changes c
 ## Integration points
 
 - `scene::stage`, `cursor` and `frame` give other tools the live camera, world-space hit and framing controls.
+- **Settings → Overlay → Placement Orb** marks the point used by create, paste and transfer in the active map viewport.
+  Change the distance under **Settings → Settings → Placement Orb**. The orb ignores clicks and stays out of captures that hide helpers.
 - Register a `Tools` implementation with `set_tools` to consume mouse or walking input before normal viewport controls. Remove the same key to stop handling input.
 - `set_overlay` replaces the named layer's geometry, markers and projected labels. Pass `Overlay::default()` to remove it.
 - `set_display_groups`, `set_display_mask`, `set_draw_groups` and `set_visible` change what is shown while the document remains editable through the normal map actions.

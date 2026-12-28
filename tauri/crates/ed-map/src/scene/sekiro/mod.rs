@@ -100,10 +100,9 @@ impl From<&Settings> for Look {
             v.Viewport_Wall_None_Color,
             v.Viewport_Wall_NoJump_Color,
         ];
-        let alpha = (255.0 * (v.Viewport_Wall_Alpha / 100.0)) as u8;
         Self {
             edge: Style::from(v),
-            walls: walls.map(|c| [c.x as u8, c.y as u8, c.z as u8, alpha]),
+            walls: walls.map(|c| super::walls::color(v, c)),
             cells: settings.map_editor.MapEditor_Wall_Display_Cells,
             no_jump: settings.map_editor.MapEditor_Wall_Display_NoJump,
         }
