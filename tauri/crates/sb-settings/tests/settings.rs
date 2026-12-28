@@ -589,6 +589,12 @@ fn staged_writes_are_discarded_or_published_exactly_once() {
     assert_eq!(second.commit(false).unwrap_err().code, ErrorCode::Conflict);
     assert_eq!(folder.names(), ["merged.bin"]);
     assert_eq!(folder.text("merged.bin"), "original");
+    let interrupted = stage_with(&path, |file| {
+        std::io::Write::write_all(file, b"partial audio stream").unwrap();
+        Err(sb_contract::AppError::cancelled())
+    });
+    assert_eq!(interrupted.unwrap_err().code, ErrorCode::Cancelled);
+    assert_eq!(folder.names(), ["merged.bin"]);
     let replacement = stage_file(&path, b"replacement").unwrap();
     assert_eq!(folder.text("merged.bin"), "original");
     replacement.commit(true).unwrap();

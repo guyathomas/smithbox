@@ -198,6 +198,39 @@ fn copy_whole(from: &Path, to: &Path, id: &str) -> io::Result<()> {
     replace(&temporary, to)
 }
 
+fn deleted_path(disk: &Disk, file: &Path) -> io::Result<PathBuf> {
+    let relative = file.strip_prefix(&disk.root).map_err(io::Error::other)?;
+    Ok(free_name(|time| {
+        // The number goes last: the C# program looks for nothing here, but people sort by it
+        let (time, number) = time.split_at(19);
+        disk.root.join(".backup").join(format!("{time}_deleted{number}")).join(relative)
+    }))
+}
+
+/// The source must still be the exact file installed by the current group.
+pub(super) fn back_up_new(
+    files: &super::ProjectFiles,
+    disk: &Disk,
+    published: &sb_settings::settings::PublishedFile,
+) -> sb_contract::Result<()> {
+    use sb_contract::InFile;
+    let _naming = NAMING.lock();
+    let from = published.path();
+    let to = deleted_path(disk, from)?;
+    let relative = to.strip_prefix(&disk.root).map_err(io::Error::other)?;
+    let backup = VfsPath::new(&relative.to_string_lossy())?;
+    files.check_unlinked(&backup)?;
+    let parent = to.parent().unwrap_or(&to);
+    fs::create_dir_all(parent).in_file(&to)?;
+    files.check_unlinked(&backup)?;
+    published.move_unchanged(&to)?;
+    sync_folder(parent);
+    if let Some(folder) = from.parent() {
+        sync_folder(folder);
+    }
+    Ok(())
+}
+
 /// Moves the files to `.backup/<time>_deleted/<path>`, all or none, and gives their new places. Those that aren't there
 /// are left out.
 pub(super) fn move_to_backup(disk: &Disk, paths: &[VfsPath]) -> io::Result<Vec<PathBuf>> {
@@ -206,12 +239,7 @@ pub(super) fn move_to_backup(disk: &Disk, paths: &[VfsPath]) -> io::Result<Vec<P
     let mut moved: Vec<(PathBuf, PathBuf)> = Vec::new();
     for path in paths {
         let Some((file, _)) = disk.named_file(path)? else { continue };
-        let relative = file.strip_prefix(&disk.root).map_err(io::Error::other)?;
-        let to = free_name(|time| {
-            // The number goes last: the C# program looks for nothing here, but people sort by it
-            let (time, number) = time.split_at(19);
-            disk.root.join(".backup").join(format!("{time}_deleted{number}")).join(relative)
-        });
+        let to = deleted_path(disk, &file)?;
         let result = fs::create_dir_all(to.parent().unwrap_or(&to)).and_then(|()| replace(&file, &to));
         if let Err(error) = result {
             for (file, to) in moved.iter().rev() {

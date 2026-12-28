@@ -1,8 +1,8 @@
-import { spawn, type ChildProcess } from 'node:child_process'
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type Page } from '@playwright/test'
+import { startHeadless } from './headless'
 
 export interface EditorProject {
   /** The name of the test. */
@@ -24,19 +24,11 @@ const guid = '5b1f3f52-7c0c-4f0e-9d0b-6c1f9f1f2a77'
 /** A program of its own for the tests of a file, with a project that has files for the editor: the others have none. */
 export function editorProject({ name, editor, panels = editor, files, game, enables }: EditorProject) {
   let folder: string
-  let program: ChildProcess | undefined
+  let server: ReturnType<typeof startHeadless> | undefined
 
   async function start(): Promise<string> {
-    const args = ['run', '--locked', '-p', 'headless', '--', '--port', '0', '--ui', 'dist-e2e', '--demo', '--data']
-    const started = spawn('cargo', [...args, join(folder, 'data')], { stdio: ['ignore', 'pipe', 'inherit'] })
-    program = started
-    return new Promise((resolve, reject) => {
-      started.on('exit', (code) => reject(new Error(`headless ended with ${code}`)))
-      started.stdout.on('data', (data: Buffer) => {
-        const found = /http:\/\/\S+/.exec(String(data))
-        if (found) resolve(found[0])
-      })
-    })
+    server = startHeadless(join(folder, 'data'))
+    return server.address
   }
 
   test.beforeAll(() => {
@@ -55,13 +47,7 @@ export function editorProject({ name, editor, panels = editor, files, game, enab
   })
 
   test.afterAll(async () => {
-    const old = program
-    if (old && old.exitCode === null) {
-      await new Promise((resolve) => {
-        old.on('exit', resolve)
-        old.kill()
-      })
-    }
+    await server?.stop()
     if (folder) rmSync(folder, { recursive: true, force: true })
   })
 
@@ -71,7 +57,12 @@ export function editorProject({ name, editor, panels = editor, files, game, enab
     async open(page: Page) {
       await page.goto(await start())
       await page.getByText('Weather').first().dblclick()
-      await page.locator(`[data-rail=${editor}]`).click({ timeout: 60_000 })
+      // The uncategorized Project Editor is always present and has no draggable rail ID.
+      const button =
+        editor === 'project'
+          ? page.getByRole('button', { name: 'Project Editor', exact: true })
+          : page.locator(`[data-rail=${editor}]`)
+      await button.click({ timeout: 60_000 })
     },
     folder: () => folder,
     /** Where a file of the project is. */

@@ -379,6 +379,55 @@ fn a_project_is_opened_edited_saved_and_closed() {
 }
 
 #[test]
+fn project_load_log_is_optional_and_flushed_while_a_loader_runs() {
+    let folder = TempFolder::new();
+    let first = folder.project(1, "before", json!({}));
+    let second = folder.project(2, "active", json!({}));
+    let third = folder.project(3, "after", json!({}));
+    let path = folder.0.join("project_load_log.txt");
+    let program = start(&folder);
+    program.open(&first).unwrap();
+    assert!(!path.exists());
+    program.host.shared.update(|s: &mut Settings| s.program.Logger_Enable_Project_Load_Log = true);
+    program.behaviour.load_waits.store(true, SeqCst);
+    let task = program.start_task("project/open", None, json!({ "guid": second }));
+    until(|| {
+        let log = fs::read_to_string(&path).unwrap_or_default();
+        log.contains("active: test: start") && log.contains("memory sample")
+    });
+    program.behaviour.load_waits.store(false, SeqCst);
+    program.wait(task).unwrap();
+    let log = fs::read_to_string(&path).unwrap();
+    assert!(log.starts_with("Smithbox ") && !log.contains("before:"));
+    assert!(log.contains("active: test: done (ok)"));
+    assert!(log.contains("active: project: done (ok)"));
+    program.host.shared.update(|s: &mut Settings| s.program.Logger_Enable_Project_Load_Log = false);
+    program.open(&third).unwrap();
+    assert!(!fs::read_to_string(&path).unwrap().contains("after:"));
+}
+
+#[test]
+fn project_load_log_does_not_block_loads_or_hide_failures() {
+    let folder = TempFolder::new();
+    let one = folder.project(1, "one", json!({}));
+    let bad = folder.project(2, "bad", json!({ "DataPath": folder.0.join("missing") }));
+    let path = folder.0.join("project_load_log.txt");
+    fs::create_dir(&path).unwrap();
+    let program = start(&folder);
+    program.host.shared.update(|s: &mut Settings| s.program.Logger_Enable_Project_Load_Log = true);
+    program.open(&one).unwrap();
+    assert!(path.is_dir());
+    fs::rename(&path, folder.0.join("folder")).unwrap();
+    let program = start(&folder);
+    program.host.shared.update(|s: &mut Settings| s.program.Logger_Enable_Project_Load_Log = true);
+    assert!(program.open(&bad).is_err());
+    program.behaviour.load_fails.store(true, SeqCst);
+    program.open(&one).unwrap();
+    let log = fs::read_to_string(path).unwrap();
+    assert!(log.contains("bad: project: failed") && log.contains("one: test: failed"), "{log}");
+}
+
+#[test]
 fn a_project_that_cannot_be_opened_changes_nothing() {
     let folder = TempFolder::new();
     let a = folder.project(1, "a", json!({}));

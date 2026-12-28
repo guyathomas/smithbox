@@ -1326,7 +1326,18 @@ fn the_capture_mode_of_a_user(prefers_loose: bool) {
     });
     assert!(!is_reachable(port));
     let log = fs::read_to_string(folder.0.join("capture/mcp-capture.log")).unwrap();
-    assert!(log.contains("SDT: ready in 00:0") && log.trim_end().ends_with("Done"), "{log}");
+    let ready = log.lines().find_map(|line| line.split_once("SDT: ready in ").map(|(_, t)| t));
+    assert!(
+        ready.is_some_and(|t| t.split_once(':').is_some_and(|(minutes, seconds)| {
+            // Check the duration format independently of how fast the runner is.
+            minutes.len() >= 2
+                && minutes.bytes().all(|b| b.is_ascii_digit())
+                && seconds.len() == 2
+                && seconds.bytes().all(|b| b.is_ascii_digit())
+                && seconds.parse::<u8>().is_ok_and(|n| n < 60)
+        })) && log.trim_end().ends_with("Done"),
+        "{log}"
+    );
     // Also for a crash log
     assert_eq!(sb_settings::AppData::root(), folder.0.join("capture/.app"));
 }

@@ -4,9 +4,9 @@ import { userEvent } from 'vitest/browser'
 import { lua } from '..'
 import { doc, keys, open } from './drive'
 
-const ctrl = (key: string) => `{Control>}${key}{/Control}`
+const ctrl = (key: string) => `{ControlOrMeta>}${key}{/ControlOrMeta}`
 const shift = (key: string) => `{Shift>}${key}{/Shift}`
-const both = (key: string) => `{Control>}{Shift>}${key}{/Shift}{/Control}`
+const both = (key: string) => `{ControlOrMeta>}{Shift>}${key}{/Shift}{/ControlOrMeta}`
 
 // How much time has passed between two keys counts for undo, and here that is none, however slow the machine is
 beforeEach(() => void vi.useFakeTimers({ toFake: ['Date'] }))

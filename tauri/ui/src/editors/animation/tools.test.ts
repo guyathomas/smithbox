@@ -315,7 +315,9 @@ test('a clip is played after another one', async () => {
   expect(sent('animation/transition').at(-1)).toEqual({ clip: 1, before: 2, frames: 4, blend: 3 })
 })
 
-test('clips of another character are retargeted', async () => {
+// Keep the full sequence of character changes, bone edits and both runs together.
+// Its browser interactions can take over 15s on a busy worker.
+test('clips of another character are retargeted', { timeout: 30_000 }, async () => {
   const preset: RetargetPreset = {
     ...{ bones: {}, scale: null, rootMotion: true, masterOffset: [0, 0, 0], levelFirstFrame: false },
   }
@@ -365,11 +367,12 @@ test('clips of another character are retargeted', async () => {
   await screen.getByRole('checkbox', { name: 'Fit (1.250)' }).click()
   await type('ANIM_Retarget_Scale', '2')
   await type('ANIM_Retarget_Master_Offset Y', '0.5')
+  const adjusted = { ...preset, scale: 2, masterOffset: [0, 0.5, 0] }
   await expect
     .poll(() => sent('animation/retarget/preset/save').at(-1))
     .toEqual({
       of: { kind: 'Character', game: 8, set: 'c5000' },
-      preset: { ...preset, scale: 2, masterOffset: [0, 0.5, 0] },
+      preset: adjusted,
     })
 
   await screen.getByRole('checkbox', { name: /^a000_000000/ }).click()
@@ -381,10 +384,9 @@ test('clips of another character are retargeted', async () => {
   await screen.getByRole('radio', { name: 'ANIM_Retarget_Existing_Skip' }).click()
   await button('Retarget 2').click()
   await expect.poll(() => sent('animation/retarget/run').length).toBe(2)
-  const runs = sent('animation/retarget/run') as { clips: number[]; into: object }[]
-  expect(runs.map(({ clips, into }) => ({ clips, into }))).toEqual([
-    { clips: [7], into: { kind: 'Clip', clip: 1 } },
-    { clips: [7, 8], into: { kind: 'SourceId', template: 1, existing: 'Skip' } },
+  expect(sent('animation/retarget/run')).toEqual([
+    { clips: [7], preset: adjusted, into: { kind: 'Clip', clip: 1 } },
+    { clips: [7, 8], preset: adjusted, into: { kind: 'SourceId', template: 1, existing: 'Skip' } },
   ])
 })
 

@@ -80,14 +80,17 @@ async function start() {
 
 /** Loads the page. */
 async function show() {
+  const before = calls('game-read/saves').length
   const kit = await startKit()
   stops = [kit.stop, await startShell()]
   const { container, unmount } = await render(Shell)
   Object.assign((container as HTMLElement).style, { width: '1200px', height: '700px' })
   stops.push(() => void unmount())
   shell.activate('param')
-  await vi.waitFor(() => expect(panel()?.childElementCount).toBeGreaterThan(0))
-  await vi.waitFor(() => expect(calls('game-read/saves')).not.toHaveLength(0))
+  // The dock exists before its panel has loaded. A previous mount's reads do not count.
+  await vi.waitFor(() => expect(panel()?.childElementCount).toBeGreaterThan(0), { timeout: 10_000 })
+  await vi.waitFor(() => expect(calls('game-read/saves').length).toBeGreaterThan(before), { timeout: 10_000 })
+  await vi.waitFor(() => expect(known.has(1)).toBe(true), { timeout: 10_000 })
 }
 
 const answer = (): GameReadSaves => ({ version, docs: [lists.doc], ...saves })
@@ -301,15 +304,18 @@ test('files that are held when the page is loaded again are asked about', async 
 
   // Not each time the project is shown
   await button('Close').click()
-  const asked = (project: number) => vi.waitFor(() => expect(calls('game-read/saves').at(-1)!.project).toBe(project))
+  const asked = (project: number) =>
+    vi.waitFor(() => expect(calls('game-read/saves').at(-1)!.project).toBe(project), { timeout: 10_000 })
   known.add(program.addProject('Two').id)
   program.changed()
   await asked(2)
+  // The effect records the project when it has processed this answer, even on a return visit.
+  const processed = vi.spyOn(known, 'add')
+  stops.push(() => processed.mockRestore())
   program.selected = 1
   program.changed()
   await asked(1)
-  // Time for the answer
-  await new Promise((resolve) => setTimeout(resolve, 100))
+  await vi.waitFor(() => expect(processed).toHaveBeenCalledWith(1), { timeout: 10_000 })
   await expect.element(dialog()).not.toBeInTheDocument()
 
   saves = { ...saves, held: [] }

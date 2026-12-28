@@ -1,6 +1,6 @@
 # The plan for what is left
 
-The port has 48 packages left, including 31 in wave 5 and 17 in wave 6. See [PROGRESS.md](PROGRESS.md) for completed packages and outstanding checks.
+The port has 47 packages left, including 31 in wave 5 and 16 in wave 6. See [PROGRESS.md](PROGRESS.md) for completed packages and outstanding checks.
 
 The size in the tables is in lines of C#. What each package has to do is in the table or list of its area (`map-<area>.md` or `map-<area>-2.md`), and what it needs in
 [packages.tsv](packages.tsv). [HANDOVER.md](HANDOVER.md) says how to work on one.
@@ -63,11 +63,9 @@ Then what builds on them:
 
 Implemented in this step so far
 
-[param-merge](packages/param-merge.md), [script-gparam-merge](packages/script-gparam-merge.md), [visual-material-merge](packages/visual-material-merge.md), [script-emevd-merge](packages/script-emevd-merge.md), [script-esd-merge](packages/script-esd-merge.md), [script-tae-merge](packages/script-tae-merge.md), [visual-fx-merge](packages/visual-fx-merge.md), [havok-behavior-merge](packages/havok-behavior-merge.md).
+[param-merge](packages/param-merge.md), [script-gparam-merge](packages/script-gparam-merge.md), [visual-material-merge](packages/visual-material-merge.md), [script-emevd-merge](packages/script-emevd-merge.md), [script-esd-merge](packages/script-esd-merge.md), [script-tae-merge](packages/script-tae-merge.md), [visual-fx-merge](packages/visual-fx-merge.md), [havok-behavior-merge](packages/havok-behavior-merge.md), [param-merge-full-mod](packages/param-merge-full-mod.md).
 
-Still to implement
-
-- param-merge-full-mod
+All nine merge packages are implemented. See [the native checks](PROGRESS/to-verify.md) for work on real project copies.
 
 ## Step 4: the running game, other programs, ports (wave 6)
 

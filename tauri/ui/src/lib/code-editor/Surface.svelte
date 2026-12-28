@@ -3,6 +3,7 @@
   import { onDestroy, untrack } from 'svelte'
   import { look } from '$lib/kit'
   import { newId } from '$lib/kit/focus'
+  import { menuKey } from '$lib/kit/menu'
   import MenuList from '$lib/kit/MenuList.svelte'
   import CompletionList from './CompletionList.svelte'
   import type { Core, Given } from './core.svelte'
@@ -59,7 +60,8 @@
   }
 
   function key(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || !core.menu) return
+    if (!core.menu) return menuKey(event)
+    if (event.key !== 'Escape') return
     event.preventDefault()
     event.stopPropagation()
     core.closeMenu()

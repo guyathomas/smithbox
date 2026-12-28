@@ -334,6 +334,63 @@ fn more_tasks_than_cores_all_run() {
 }
 
 #[test]
+fn only_work_cancelled_in_the_queue_runs_its_cleanup() {
+    let limit = std::thread::available_parallelism().unwrap().get().max(2);
+    let gate = Arc::new(std::sync::Barrier::new(limit + 1));
+    let entered = gate.clone();
+    let (ready, running) = channel();
+    let (release, released) = channel();
+    let mut registry = Registry::default();
+    registry.module("sb-contract/queue", move |r| {
+        r.task_with_queued_cancel(
+            "test/hold",
+            move |cx, held: bool| {
+                if held {
+                    ready.send(()).unwrap();
+                    entered.wait();
+                }
+                cx.check()
+            },
+            move |cx, held| {
+                assert_eq!(cx.check().unwrap_err().code, ErrorCode::Cancelled);
+                cx.uncancellable().edit(|_| {
+                    release.send(held).unwrap();
+                    Ok(())
+                })
+            },
+        );
+    });
+    let host = Host::new(Shared::default(), registry);
+    let project = host.add_project(|_| Ok(())).unwrap();
+    let start = |project, held: bool| {
+        let call = Call { name: "test/hold".into(), project: Some(project), args: json!(held) };
+        serde_json::from_value::<TaskId>(json_of(host.call(call).unwrap())).unwrap()
+    };
+    let held = (0..limit).map(|_| start(project, true)).collect::<Vec<_>>();
+    for _ in &held {
+        running.recv().unwrap();
+    }
+    let pending = start(project, false);
+    let closing = host.add_project(|_| Ok(())).unwrap();
+    let gone = start(closing, false);
+    host.close_project(closing, |_| Ok(())).unwrap();
+    let tasks = host.shared.tasks();
+    tasks.cancel(held[0]).unwrap();
+    tasks.cancel(pending).unwrap();
+    gate.wait();
+    assert_eq!(tasks.wait(pending).unwrap_err().code, ErrorCode::Cancelled);
+    // Cleanup cannot enter the closed project, even uncancellable. The
+    // task still reports cancellation, as for a running task at close.
+    assert_eq!(tasks.wait(gone).unwrap_err().code, ErrorCode::Cancelled);
+    assert_eq!(released.try_recv(), Ok(false));
+    assert_eq!(tasks.wait(held[0]).unwrap_err().code, ErrorCode::Cancelled);
+    for &id in &held[1..] {
+        tasks.wait(id).unwrap();
+    }
+    assert!(released.try_recv().is_err());
+}
+
+#[test]
 fn an_uncancellable_part_goes_on() {
     let t = setup();
     let (sender, receiver) = channel();
@@ -362,6 +419,21 @@ fn closing_can_be_refused() {
     t.host.close_project(t.project, |_| Ok(())).unwrap();
     assert_eq!(t.code("test/get", Value::Null), ErrorCode::NotFound);
     assert_eq!(t.host.projects(), []);
+}
+
+#[test]
+fn a_service_can_cancel_nested_loads_and_still_release_their_resources() {
+    let t = setup();
+    let disconnected = Arc::new(AtomicBool::new(false));
+    let signal = disconnected.clone();
+    let cx = TaskContext::detached_with_cancel(&t.host, None, move || signal.load(SeqCst));
+    let load = cx.for_project(t.project).part(0.1, 0.9);
+    load.read(|_| Ok(())).unwrap();
+    disconnected.store(true, SeqCst);
+    assert_eq!(load.progress(1, 2).unwrap_err().code, ErrorCode::Cancelled);
+    assert_eq!(load.edit::<()>(|_| panic!("cancelled edit")).unwrap_err().code, ErrorCode::Cancelled);
+    load.uncancellable().edit(|_| Ok(())).unwrap();
+    assert_eq!(cx.check().unwrap_err().code, ErrorCode::Cancelled);
 }
 
 #[test]

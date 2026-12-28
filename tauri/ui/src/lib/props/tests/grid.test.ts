@@ -108,7 +108,7 @@ test('several objects: a hint where they differ, and only the part that was type
 test('steps by keyboard, and a drag that is given up', async () => {
   const { page, field, fake } = await setup([{ path: 'HP', widget: number, value: ['10'] }])
   await field('HP').click()
-  await userEvent.keyboard('{Control>}{ArrowUp}{/Control}')
+  await userEvent.keyboard('{ControlOrMeta>}{ArrowUp}{/ControlOrMeta}')
   await vi.waitFor(() => expect(fake.sent.at(-1)?.edit).toEqual({ kind: 'Step', path: 'HP', part: 0, steps: 1 }))
   const grip = page.container.querySelector('.handle')!
   // A pointer that only exists in the test can't be captured
@@ -405,10 +405,10 @@ test('what a value leads to: labels, links, and entries of the menu', async () =
 
   // The link, and the value itself with Ctrl
   await page.getByRole('button', { name: 'Row 5' }).click()
-  await page.getByRole('button', { name: 'Row 5' }).click({ modifiers: ['Control', 'Shift'] })
-  await field('Ref').click({ modifiers: ['Control'] })
-  await field('Ref').click({ modifiers: ['Control', 'Shift'] })
-  await field('Lost').click({ modifiers: ['Control'] })
+  await page.getByRole('button', { name: 'Row 5' }).click({ modifiers: ['ControlOrMeta', 'Shift'] })
+  await field('Ref').click({ modifiers: ['ControlOrMeta'] })
+  await field('Ref').click({ modifiers: ['ControlOrMeta', 'Shift'] })
+  await field('Lost').click({ modifiers: ['ControlOrMeta'] })
   await field('Ref').click()
   const [here, there] = ['param/select/-1/Npc/5', 'param/select/new/Npc/5']
   expect(onnavigate.mock.calls.flat()).toEqual([here, there, here, there])
@@ -615,7 +615,7 @@ test('Ctrl+click in the list of a field chooses from it', async () => {
   const row: FakeRow = { path: 'Kind', widget: { kind: 'Enum', options }, value: ['1'], decorations }
   const { page, edits } = await setup([row], { onnavigate })
   await page.getByRole('combobox', { name: 'Kind: Option 1' }).click()
-  await page.getByRole('option', { name: 'Option 2' }).click({ modifiers: ['Control'] })
+  await page.getByRole('option', { name: 'Option 2' }).click({ modifiers: ['ControlOrMeta'] })
   await vi.waitFor(() => expect(edits().at(-1)?.edit).toEqual({ kind: 'Set', path: 'Kind', text: ['2'] }))
   expect(onnavigate).not.toHaveBeenCalled()
 })

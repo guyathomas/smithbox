@@ -443,7 +443,7 @@ fn new_project_files_refuse_linked_parents_at_staging_and_publication() {
     let files = open(&folder);
     let outside = folder.path("outside");
     symlink(&outside, folder.path("project/map/link")).unwrap();
-    assert!(files.stage_new(&path("MAP/LINK/new.bin"), b"new").is_err());
+    assert!(files.write_new(&path("MAP/LINK/new.bin"), b"new").is_err());
     assert!(files.stage_new(&path("map/link/sub/new.bin"), b"new").is_err());
     let staged = files.stage_new(&path("map/real/new.bin"), b"new").unwrap();
     let original = folder.path("project/map/real");
@@ -452,6 +452,32 @@ fn new_project_files_refuse_linked_parents_at_staging_and_publication() {
     assert!(staged.commit().is_err());
     assert_eq!(fs::read_dir(&outside).unwrap().count(), 1);
     assert_eq!(folder.text("outside/sentinel").as_deref(), Some("untouched"));
+}
+
+#[test]
+fn create_only_saves_keep_the_first_file_including_a_plain_twin_or_a_racing_creator() {
+    let folder = empty();
+    folder.put("game/a.bin", "game");
+    folder.put("project/b.bin", "plain");
+    let files = open_with(&folder, ProjectType::DES, true).0;
+    let target = path("c.bin");
+    let reservation = files.reserve(&[target.clone(), path("a.bin"), path("b.bin.dcx")]);
+    reservation.run(|| {
+        files.write_new(&target, b"first").unwrap();
+        for name in ["A.bin", "B.BIN.dcx", "C.bin"] {
+            assert_eq!(files.write_new(&path(name), b"second").unwrap_err().code, ErrorCode::Conflict);
+        }
+    });
+    drop(reservation);
+    assert_eq!(folder.text("project/c.bin").as_deref(), Some("first"));
+    assert_eq!(folder.text("project/b.bin").as_deref(), Some("plain"));
+    let other = folder.path("project/d.bin");
+    files.before_write(move |_| {
+        fs::write(&other, b"created during save")?;
+        Ok(())
+    });
+    assert_eq!(files.write_new(&path("d.bin"), b"stale").unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(folder.text("project/d.bin").as_deref(), Some("created during save"));
 }
 
 #[test]

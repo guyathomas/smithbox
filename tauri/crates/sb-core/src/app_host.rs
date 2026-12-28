@@ -17,6 +17,7 @@ pub mod crash;
 mod files;
 mod housekeeping;
 mod keep;
+mod load_trace;
 pub mod log;
 pub mod page;
 mod projects;
@@ -48,6 +49,7 @@ pub fn start(host: &Arc<Host>, version: &str) {
     host.shared.update(|current: &mut Version| current.0 = version.to_owned());
     log::attach(host);
     log::open_file(&AppData::root().join("Logs"));
+    load_trace::configure(&host.shared, load_trace::folders(std::env::current_exe().ok(), AppData::root()));
     crash::attach(host);
     tracing::info!("Smithbox {version}");
     keep::load(&host.shared, &AppData::configuration());

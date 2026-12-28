@@ -3,7 +3,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import { isTextEntry } from './focus'
-  import type { MenuItem } from './menu'
+  import { menuKey, type MenuItem } from './menu'
   import MenuList from './MenuList.svelte'
   import { pointAnchor, type Anchor } from './place'
   import Popup from './Popup.svelte'
@@ -37,7 +37,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="area" oncontextmenu={show}>{@render children()}</div>
+<div class="area" oncontextmenu={show} onkeydown={menuKey}>{@render children()}</div>
 <Popup bind:open {anchor}>
   <MenuList items={entries} {label} onclose={() => (open = false)} />
 </Popup>

@@ -1,0 +1,487 @@
+{
+  "Paths": [
+    "project.json",
+    "mod/project.json",
+    "readme.txt",
+    "map/m10.msb.dcx",
+    "map/m10.msb.dcx.json",
+    "map/m11.msb.JSON",
+    "map/real.xml",
+    "Script/quest.emevd",
+    "Script/quest.emevd.js",
+    "a/item.fmg.xml",
+    "chr/c0000.chrbnd.dcx",
+    "chr/c0000-chrbnd-dcx/model.flver",
+    "chr/c0000-chrbnd-dcx/sub/texture.tpf",
+    "one/two.a.b.c",
+    "one/two-a-b-c/sample.bin",
+    "one/two.a.b.c.d",
+    "one/two-a-b-c-d/sample.bin",
+    "odd/_witchy-bnd4.xml",
+    "odd/items/a",
+    "other/_yabber-bnd3.xml",
+    "_witchy-bnd3.xml",
+    "keep/_witchy-.xml",
+    "keep/_yabber.bnd3.xml",
+    "ds2/weapon.PARAM.csv",
+    "plain.yaml",
+    "nested/.config",
+    ".smithbox/Project/Release.json",
+    ".cache/a",
+    ".cache/b",
+    "a.prev",
+    "b.bak",
+    "c.temp",
+    "d.tmp",
+    "e.OLD",
+    "F.Backup",
+    "g.partial",
+    "thumbs.db",
+    "desktop.ini",
+    "notes.log",
+    "copy.zip",
+    "copy.rar",
+    "copy.7Z",
+    "bin/ignored.bin",
+    "bin/one/ignored.bin",
+    "bin/one/two/IGNORED.BIN",
+    "ignored.bin",
+    "mods/temp/a",
+    "temp",
+    "temp2/abc",
+    "notes/file1.md",
+    "notes/deep/file2.md",
+    "notes/file11.md",
+    "Test+3!(abc).md",
+    "files/_secret",
+    "files/NPC.xml",
+    "files/NPC",
+    "nested/file.ext",
+    "overlap.ext"
+  ],
+  "Patterns": [
+    "   # Comment",
+    "",
+    " bin/**/ignored.bin  ",
+    "temp/",
+    "notes/file?.md",
+    "Test+3!(abc).md",
+    "files/_*",
+    "**/*.ext",
+    "overlap.*",
+    "*.prev",
+    "nested/.config",
+    "notes/deep/"
+  ],
+  "Entries": [
+    {
+      "RelativePath": "chr/c0000.chrbnd.dcx",
+      "FileCount": 1,
+      "Size": 20,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "files/NPC",
+      "FileCount": 1,
+      "Size": 9,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "ignored.bin",
+      "FileCount": 1,
+      "Size": 11,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "keep/_witchy-.xml",
+      "FileCount": 1,
+      "Size": 17,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "keep/_yabber.bnd3.xml",
+      "FileCount": 1,
+      "Size": 21,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "map/m10.msb.dcx",
+      "FileCount": 1,
+      "Size": 15,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "map/real.xml",
+      "FileCount": 1,
+      "Size": 12,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "mod/project.json",
+      "FileCount": 1,
+      "Size": 16,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "notes/file11.md",
+      "FileCount": 1,
+      "Size": 15,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "one/two-a-b-c-d/sample.bin",
+      "FileCount": 1,
+      "Size": 26,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "one/two.a.b.c",
+      "FileCount": 1,
+      "Size": 13,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "one/two.a.b.c.d",
+      "FileCount": 1,
+      "Size": 15,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "plain.yaml",
+      "FileCount": 1,
+      "Size": 10,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "readme.txt",
+      "FileCount": 1,
+      "Size": 10,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "Script/quest.emevd",
+      "FileCount": 1,
+      "Size": 18,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "temp",
+      "FileCount": 1,
+      "Size": 4,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "temp2/abc",
+      "FileCount": 1,
+      "Size": 9,
+      "Reason": "None",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": ".cache/",
+      "FileCount": 2,
+      "Size": 16,
+      "Reason": "HiddenData",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": ".smithbox/",
+      "FileCount": 1,
+      "Size": 30,
+      "Reason": "HiddenData",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "a.prev",
+      "FileCount": 1,
+      "Size": 6,
+      "Reason": "Backup",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "a/item.fmg.xml",
+      "FileCount": 1,
+      "Size": 14,
+      "Reason": "SerializedCopy",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "b.bak",
+      "FileCount": 1,
+      "Size": 5,
+      "Reason": "Backup",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "bin/ignored.bin",
+      "FileCount": 1,
+      "Size": 15,
+      "Reason": "UserPattern",
+      "Pattern": "bin/**/ignored.bin"
+    },
+    {
+      "RelativePath": "bin/one/ignored.bin",
+      "FileCount": 1,
+      "Size": 19,
+      "Reason": "UserPattern",
+      "Pattern": "bin/**/ignored.bin"
+    },
+    {
+      "RelativePath": "bin/one/two/IGNORED.BIN",
+      "FileCount": 1,
+      "Size": 23,
+      "Reason": "UserPattern",
+      "Pattern": "bin/**/ignored.bin"
+    },
+    {
+      "RelativePath": "c.temp",
+      "FileCount": 1,
+      "Size": 6,
+      "Reason": "Backup",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "chr/c0000-chrbnd-dcx/",
+      "FileCount": 2,
+      "Size": 68,
+      "Reason": "UnpackedFolder",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "copy.7Z",
+      "FileCount": 1,
+      "Size": 7,
+      "Reason": "Archive",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "copy.rar",
+      "FileCount": 1,
+      "Size": 8,
+      "Reason": "Archive",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "copy.zip",
+      "FileCount": 1,
+      "Size": 8,
+      "Reason": "Archive",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "d.tmp",
+      "FileCount": 1,
+      "Size": 5,
+      "Reason": "Backup",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "desktop.ini",
+      "FileCount": 1,
+      "Size": 11,
+      "Reason": "SystemFile",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "ds2/weapon.PARAM.csv",
+      "FileCount": 1,
+      "Size": 20,
+      "Reason": "SerializedCopy",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "e.OLD",
+      "FileCount": 1,
+      "Size": 5,
+      "Reason": "Backup",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "F.Backup",
+      "FileCount": 1,
+      "Size": 8,
+      "Reason": "Backup",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "files/NPC.xml",
+      "FileCount": 1,
+      "Size": 13,
+      "Reason": "SerializedCopy",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "files/_secret",
+      "FileCount": 1,
+      "Size": 13,
+      "Reason": "UserPattern",
+      "Pattern": "files/_*"
+    },
+    {
+      "RelativePath": "g.partial",
+      "FileCount": 1,
+      "Size": 9,
+      "Reason": "Backup",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "map/m10.msb.dcx.json",
+      "FileCount": 1,
+      "Size": 20,
+      "Reason": "SerializedCopy",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "map/m11.msb.JSON",
+      "FileCount": 1,
+      "Size": 16,
+      "Reason": "SerializedCopy",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "mods/temp/",
+      "FileCount": 1,
+      "Size": 11,
+      "Reason": "UserPattern",
+      "Pattern": "temp/"
+    },
+    {
+      "RelativePath": "nested/.config",
+      "FileCount": 1,
+      "Size": 14,
+      "Reason": "HiddenData",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "nested/file.ext",
+      "FileCount": 1,
+      "Size": 15,
+      "Reason": "UserPattern",
+      "Pattern": "**/*.ext"
+    },
+    {
+      "RelativePath": "notes.log",
+      "FileCount": 1,
+      "Size": 9,
+      "Reason": "SystemFile",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "notes/deep/",
+      "FileCount": 1,
+      "Size": 19,
+      "Reason": "UserPattern",
+      "Pattern": "notes/deep/"
+    },
+    {
+      "RelativePath": "notes/file1.md",
+      "FileCount": 1,
+      "Size": 14,
+      "Reason": "UserPattern",
+      "Pattern": "notes/file?.md"
+    },
+    {
+      "RelativePath": "odd/",
+      "FileCount": 2,
+      "Size": 31,
+      "Reason": "UnpackedFolder",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "one/two-a-b-c/",
+      "FileCount": 1,
+      "Size": 24,
+      "Reason": "UnpackedFolder",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "other/",
+      "FileCount": 1,
+      "Size": 22,
+      "Reason": "UnpackedFolder",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "overlap.ext",
+      "FileCount": 1,
+      "Size": 11,
+      "Reason": "UserPattern",
+      "Pattern": "**/*.ext"
+    },
+    {
+      "RelativePath": "project.json",
+      "FileCount": 1,
+      "Size": 12,
+      "Reason": "ProjectFile",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "Script/quest.emevd.js",
+      "FileCount": 1,
+      "Size": 21,
+      "Reason": "SerializedCopy",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "Test+3!(abc).md",
+      "FileCount": 1,
+      "Size": 15,
+      "Reason": "UserPattern",
+      "Pattern": "Test+3!(abc).md"
+    },
+    {
+      "RelativePath": "thumbs.db",
+      "FileCount": 1,
+      "Size": 9,
+      "Reason": "SystemFile",
+      "Pattern": ""
+    },
+    {
+      "RelativePath": "_witchy-bnd3.xml",
+      "FileCount": 1,
+      "Size": 16,
+      "Reason": "UnpackedFolder",
+      "Pattern": ""
+    }
+  ],
+  "IncludedSize": 241,
+  "ExcludedSize": 588,
+  "ExcludedFileCount": 41,
+  "Name": "One.zip",
+  "Root": "pack/data",
+  "Zip": [
+    "pack/data/chr/c0000.chrbnd.dcx",
+    "pack/data/files/NPC",
+    "pack/data/ignored.bin",
+    "pack/data/keep/_witchy-.xml",
+    "pack/data/keep/_yabber.bnd3.xml",
+    "pack/data/map/m10.msb.dcx",
+    "pack/data/map/real.xml",
+    "pack/data/mod/project.json",
+    "pack/data/notes/file11.md",
+    "pack/data/one/two-a-b-c-d/sample.bin",
+    "pack/data/one/two.a.b.c",
+    "pack/data/one/two.a.b.c.d",
+    "pack/data/plain.yaml",
+    "pack/data/readme.txt",
+    "pack/data/Script/quest.emevd",
+    "pack/data/temp",
+    "pack/data/temp2/abc"
+  ]
+}

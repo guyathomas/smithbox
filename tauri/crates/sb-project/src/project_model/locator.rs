@@ -3,15 +3,15 @@ use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::hash::{Hash, Hasher};
 use std::ops::Deref;
-use std::path::Path;
 use std::sync::Arc;
 
+use parking_lot::Mutex;
 use sb_contract::{AppError, Descriptor, InFile, ProjectType, Result};
 use sb_settings::settings::{json, ProjectSettings};
 use sb_settings::Assets;
 use serde::Deserialize;
 
-use super::names::culture_key;
+use super::names::{culture_key, culture_order};
 use super::profile::{AssetLayout, GameProfile, MapCollision, MapNavmesh};
 use super::{scan, Step};
 use crate::vfs::{ProjectFiles, Text, VfsPath, Warning};
@@ -197,30 +197,31 @@ impl Locator {
 
         on_step(Step::Dictionary)?;
         let name = GameProfile::of(project_type).file_dictionary;
-        let mut entries = Vec::new();
-        if !name.is_empty() {
+        let scan = settings.Project_Scan_Directory_For_Additions;
+        let empty = || Self::new(project_type, Vec::new(), Vec::new());
+        let mut locator = if name.is_empty() {
+            empty()
+        } else {
             let path = Assets::path("File Dictionaries").join(name);
-            entries = read_dictionary(&path).unwrap_or_else(|error| {
+            static LAST: Mutex<Vec<Indexed>> = Mutex::new(Vec::new());
+            let read = || Indexed::load(&LAST, fs::read(&path)?, project_type, scan, |path| files.fs().exists(path));
+            read().in_file(&path).unwrap_or_else(|error| {
                 let message = text("PROJECT_Setup_File_Directory_Read_FAIL", &[&path.display().to_string()]);
                 warnings.push(Warning { message, error: Some(error) });
-                Vec::new()
-            });
-        }
-        if project_type == ProjectType::DS1 {
-            use_unpacked_names(&mut entries, |path| files.fs().exists(path));
-        }
-        let (valid, unvalidated): (Vec<_>, Vec<_>) = entries.into_iter().partition(|entry| entry.is_valid);
-        let into_entries = |entries: Vec<Listed>| entries.into_iter().map(|entry| entry.data.into()).collect();
-
-        let mut locator = Self::new(project_type, into_entries(valid), into_entries(unvalidated));
-        if settings.Project_Scan_Directory_For_Additions {
+                empty()
+            })
+        };
+        if scan {
             on_step(Step::Scan)?;
             let (added, failures) = locator.find_new(files, settings, text);
             warnings.extend(failures);
-            let lists = Arc::make_mut(&mut locator.0);
-            lists.insert(added);
-            // Sorted only here, as in C#: the dictionaries are in the order of their paths
-            lists.files.sort_by_cached_key(|entry| culture_key(&entry.name));
+            if !added.is_empty() {
+                let lists = Arc::make_mut(&mut locator.0);
+                lists.insert(added);
+                // The dictionary is already in name order. A stable sort keeps
+                // its entries ahead of additions with the same name.
+                lists.files.sort_by(|a, b| culture_order(&a.name, &b.name));
+            }
         }
 
         on_step(Step::Lists)?;
@@ -515,9 +516,57 @@ struct Listed {
     is_valid: bool,
 }
 
-fn read_dictionary(path: &Path) -> Result<Vec<Listed>> {
-    let read = || -> Result<Option<Dictionary>> { json::from_str(&json::decode(&fs::read(path)?)) };
-    let entries = read().in_file(path)?.unwrap_or_default().entries;
+/// Reuse the source and target dictionaries across project switches. No project files,
+/// aliases or per-project choices are kept. Compare the complete contents
+/// so replacing a dictionary in place also takes effect on the next open.
+struct Indexed {
+    bytes: Vec<u8>,
+    by_name: bool,
+    locator: Locator,
+}
+
+impl Indexed {
+    fn load(
+        last: &Mutex<Vec<Self>>,
+        bytes: Vec<u8>,
+        game: ProjectType,
+        by_name: bool,
+        exists: impl Fn(&VfsPath) -> bool,
+    ) -> Result<Locator> {
+        // DS1 resolves names against each installation, even for a byte-identical dictionary.
+        if game != ProjectType::DS1 {
+            let mut recent = last.lock();
+            if let Some(at) = recent
+                .iter()
+                .position(|old| old.locator.0.project_type == game && old.by_name == by_name && old.bytes == bytes)
+            {
+                recent.swap(0, at);
+                return Ok(recent[0].locator.clone());
+            }
+        }
+        let mut entries = read_dictionary(&bytes)?;
+        if game == ProjectType::DS1 {
+            use_unpacked_names(&mut entries, exists);
+        }
+        let (valid, unvalidated): (Vec<_>, Vec<_>) = entries.into_iter().partition(|entry| entry.is_valid);
+        let into_entries = |entries: Vec<Listed>| entries.into_iter().map(|entry| entry.data.into()).collect();
+        let mut locator = Locator::new(game, into_entries(valid), into_entries(unvalidated));
+        // As in C#, keep dictionary order when the project scan is disabled.
+        if by_name {
+            Arc::make_mut(&mut locator.0).files.sort_by_cached_key(|entry| culture_key(&entry.name));
+        }
+        if game != ProjectType::DS1 {
+            let mut recent = last.lock();
+            recent.retain(|old| old.locator.0.project_type != game);
+            recent.truncate(1);
+            recent.insert(0, Self { bytes, by_name, locator: locator.clone() });
+        }
+        Ok(locator)
+    }
+}
+
+fn read_dictionary(bytes: &[u8]) -> Result<Vec<Listed>> {
+    let entries = json::from_str::<Option<Dictionary>>(&json::decode(bytes))?.unwrap_or_default().entries;
 
     let mut texts: HashMap<String, Arc<str>> = HashMap::new();
     let mut shared = move |text: String| texts.entry(text).or_insert_with_key(|text| text.as_str().into()).clone();

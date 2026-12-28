@@ -3,7 +3,7 @@ import { expect, test, vi } from 'vitest'
 import type { CompletionItem, EditStatus } from '../types'
 import { doc, keys, later, open } from './drive'
 
-const ctrl = (key: string) => `{Control>}${key}{/Control}`
+const ctrl = (key: string) => `{ControlOrMeta>}${key}{/ControlOrMeta}`
 const shift = (key: string) => `{Shift>}${key}{/Shift}`
 
 async function openFound(text: string, props: Parameters<typeof open>[0] = {}) {

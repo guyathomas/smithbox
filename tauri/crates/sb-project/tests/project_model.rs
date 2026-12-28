@@ -296,6 +296,35 @@ fn the_lists_of_every_game_are_those_of_the_reference() {
 }
 
 #[test]
+fn projects_of_one_game_keep_separate_additions_aliases_and_scan_modes() {
+    let (first, a) = project(ProjectType::DS3);
+    let (second, b) = project(ProjectType::DS3);
+    let alias = "project/.smithbox/Assets/Aliases/Characters.json";
+    first.put(alias, r#"[{"ID":"c0000","Name":"First"}]"#);
+    second.put(alias, r#"[{"ID":"c0000","Name":"Second"}]"#);
+    first.put("project/map/mapstudio/c0000.msb.dcx", "");
+    let added = VfsPath::new("/map/mapstudio/c0000.msb.dcx").unwrap();
+    let known = VfsPath::new("/chr/c0000.chrbnd.dcx").unwrap();
+    let loose = VfsPath::new("/outside-the-dictionary/x.dcx").unwrap();
+    first.put("project/outside-the-dictionary/x.dcx", "");
+    second.put("project/outside-the-dictionary/x.dcx", "");
+
+    let mut one = open(&a, &settings("scan"));
+    assert_eq!(one.aliases.name(AliasType::Characters, "c0000"), Some("First"));
+    assert!(one.locator.find(&loose).is_some());
+    let files = one.locator.files();
+    let position = |path: &VfsPath| files.iter().position(|file| file.path == *path).unwrap();
+    assert!(position(&known) < position(&added));
+    one.locator.remove(&known);
+    let two = open(&b, &settings("strict"));
+    assert_eq!(two.aliases.name(AliasType::Characters, "c0000"), Some("Second"));
+    assert!(two.locator.find(&loose).is_none());
+    assert!(two.locator.find(&added).is_none());
+    assert!(two.locator.find(&known).is_some());
+    assert!(one.locator.find(&known).is_none());
+}
+
+#[test]
 fn files_that_come_later_can_be_added() {
     let (folder, mut descriptor) = project(ProjectType::DB);
     // C# takes the files of a folder with this name for copies in low detail

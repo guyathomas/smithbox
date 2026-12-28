@@ -3,6 +3,7 @@ use std::fs;
 use std::path::Path;
 use std::sync::Arc;
 
+use parking_lot::Mutex;
 use sb_contract::{AppError, InFile, ProjectType, Result};
 use sb_io::encoding::to_lower_invariant;
 use sb_settings::settings::{json, ProjectSettings};
@@ -135,15 +136,15 @@ impl Aliases {
         let mut warn = |key, name: &str, error| {
             warnings.push(Warning { message: text(key, &[name]), error: Some(error) });
         };
-        let mut lists: BTreeMap<AliasType, Vec<AliasEntry>> = BTreeMap::new();
+        let mut by_type = BTreeMap::new();
         let mut protected = Vec::new();
 
         if settings.Project_Alias_Editor_Use_Base_Source {
             let folder = Assets::path("Aliases").join(project_type.folder());
             for alias_type in AliasType::ALL {
                 let path = folder.join(format!("{}.json", alias_type.name()));
-                match read_base(&path) {
-                    Ok(Some(entries)) => drop(lists.insert(*alias_type, entries)),
+                match read_base(&path, *alias_type) {
+                    Ok(Some(list)) => drop(by_type.insert(*alias_type, list)),
                     Ok(None) => {}
                     Err(error) => warn("PROJECT_Data_Read_Alias_FAIL", &path.display().to_string(), error),
                 }
@@ -165,8 +166,8 @@ impl Aliases {
                 };
                 match parse(&data).in_file(&name) {
                     Ok(own) => {
-                        let base = lists.remove(alias_type).unwrap_or_default();
-                        lists.insert(*alias_type, join(own, base));
+                        let base = by_type.get(alias_type).map_or(&[][..], |list| list.entries.as_slice());
+                        by_type.insert(*alias_type, Arc::new(List::new(join(own, base))));
                     }
                     Err(error) => {
                         warn("PROJECT_Data_Deseralize_Alias_FAIL", &name, error);
@@ -179,8 +180,6 @@ impl Aliases {
             }
         }
 
-        let by_type =
-            lists.into_iter().map(|(alias_type, entries)| (alias_type, Arc::new(List::new(entries)))).collect();
         (Self(Arc::new(Lists { by_type, protected })), warnings)
     }
 
@@ -299,14 +298,40 @@ impl List {
 }
 
 /// The project's entries win over those with the same id.
-fn join(own: Vec<AliasEntry>, base: Vec<AliasEntry>) -> Vec<AliasEntry> {
+fn join(own: Vec<AliasEntry>, base: &[AliasEntry]) -> Vec<AliasEntry> {
     let mut ids = HashSet::new();
-    own.into_iter().chain(base).filter(|entry| ids.insert(entry.id.clone())).collect()
+    own.into_iter().chain(base.iter().cloned()).filter(|entry| ids.insert(entry.id.clone())).collect()
 }
 
-fn read_base(path: &Path) -> Result<Option<Vec<AliasEntry>>> {
+// Keep at most the source and destination versions of each bundled alias list.
+// Project overrides, warnings and protection flags are always read separately.
+struct Base {
+    data: Vec<u8>,
+    list: Arc<List>,
+}
+
+impl Base {
+    fn load(cache: &Mutex<BTreeMap<AliasType, Vec<Self>>>, kind: AliasType, data: Vec<u8>) -> Result<Arc<List>> {
+        if let Some(recent) = cache.lock().get_mut(&kind) {
+            if let Some(at) = recent.iter().position(|old| old.data == data) {
+                recent.swap(0, at);
+                return Ok(recent[0].list.clone());
+            }
+        }
+        let list = Arc::new(List::new(parse(&data)?));
+        let mut cache = cache.lock();
+        let recent = cache.entry(kind).or_default();
+        recent.retain(|old| old.data != data);
+        recent.truncate(1);
+        recent.insert(0, Self { data, list: list.clone() });
+        Ok(list)
+    }
+}
+
+fn read_base(path: &Path, kind: AliasType) -> Result<Option<Arc<List>>> {
+    static RECENT: Mutex<BTreeMap<AliasType, Vec<Base>>> = Mutex::new(BTreeMap::new());
     match fs::read(path) {
-        Ok(data) => parse(&data).in_file(path).map(Some),
+        Ok(data) => Base::load(&RECENT, kind, data).in_file(path).map(Some),
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
         Err(error) => Err(error).in_file(path),
     }
@@ -331,6 +356,32 @@ fn keep_unreadable(files: &ProjectFiles, path: &VfsPath, data: &[u8]) -> Result<
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reusable_base_lists_are_separate_from_project_aliases() {
+        let cache = Mutex::new(BTreeMap::new());
+        let load = |kind, data: &str| Base::load(&cache, kind, data.as_bytes().to_vec());
+        let kind = AliasType::Characters;
+        let source = r#"[{"ID":"z","Name":"First"},{"ID":"a"},{"ID":"z","Name":"Second"}]"#;
+        let first = load(kind, source).unwrap();
+        let target = load(kind, r#"[{"ID":"s"}]"#).unwrap();
+        let again = load(kind, source).unwrap();
+        assert!(Arc::ptr_eq(&first, &again));
+        assert!(!Arc::ptr_eq(&first, &target));
+        let own = vec![AliasEntry { id: "a".into(), name: "Edited".into(), ..AliasEntry::default() }];
+        let list = List::new(join(own, &first.entries));
+        assert_eq!(list.entries.len(), 2);
+        assert_eq!(list.entries[0].name, "Edited");
+        assert_eq!(list.entries[1].name, "First");
+        assert!(again.entries[0].name.is_empty());
+        assert_eq!(again.entries.len(), 3);
+        assert!(load(kind, "{").is_err());
+        let different = load(kind, &source.replace("First", "Third")).unwrap();
+        assert_eq!(different.entries[1].name, "Third");
+        assert_eq!(cache.lock()[&kind].len(), 2);
+        assert!(Arc::ptr_eq(&first, &load(kind, source).unwrap()));
+        assert!(!Arc::ptr_eq(&target, &load(kind, r#"[{"ID":"s"}]"#).unwrap()));
+    }
 
     #[test]
     fn one_list_is_replaced() {

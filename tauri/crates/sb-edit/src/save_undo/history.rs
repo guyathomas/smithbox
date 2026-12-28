@@ -27,6 +27,11 @@ pub trait Edit {
     /// `None` when there is nothing to undo.
     fn undo(&mut self, history: HistoryId) -> Result<Option<Changes>>;
 
+    /// Undoes the most recent individual edit of this object, crossing only
+    /// edits explicitly declared independent. A group or any other action
+    /// stops the search. Neither ordinary undo nor redo skips any steps.
+    fn undo_independent(&mut self, history: HistoryId, object: u32) -> Result<Option<Changes>>;
+
     /// `None` when there is nothing to redo.
     fn redo(&mut self, history: HistoryId) -> Result<Option<Changes>>;
 
@@ -90,6 +95,10 @@ pub trait Edit {
 
     /// Drops a history, when its view is closed.
     fn forget(&mut self, history: HistoryId) -> Result<()>;
+
+    /// Discard old undo steps after a new edit in a size-limited history.
+    /// This does not change documents, their save points or pending redo steps.
+    fn trim_undo(&mut self, history: HistoryId, keep: usize) -> Result<()>;
 
     /// The history list and what the menu needs.
     fn steps(&self, history: HistoryId) -> Steps;
@@ -425,14 +434,28 @@ impl Way {
 }
 
 /// Undoes or redoes one step, without telling anyone. A step that fails stays where it was, so that the user can try again.
-fn move_step(project: &mut Project, history: HistoryId, way: Way) -> Result<Option<Changes>, Failure> {
+fn move_step(
+    project: &mut Project,
+    history: HistoryId,
+    way: Way,
+    object: Option<u32>,
+) -> Result<Option<Changes>, Failure> {
     let stack = histories(project).histories.entry(history).or_default();
-    if way.stacks(stack).0.is_empty() {
-        return Ok(None);
-    }
+    let from = way.stacks(stack).0;
+    let index = match object {
+        None => from.len().checked_sub(1),
+        Some(id) => from
+            .iter()
+            .enumerate()
+            .rev()
+            .map_while(|(i, step)| Some((i, step.action.independent_object()?)))
+            .find(|(_, key)| *key == id)
+            .map(|(i, _)| i),
+    };
+    let Some(index) = index else { return Ok(None) };
     check_allowed(project, history)?;
     let stack = histories(project).histories.entry(history).or_default();
-    let Some(mut step) = way.stacks(stack).0.pop() else { return Ok(None) };
+    let mut step = way.stacks(stack).0.remove(index);
     let result = run_action(project, |project| match way {
         Way::Undo => step.action.undo(project),
         Way::Redo => step.action.apply(project, true),
@@ -440,7 +463,14 @@ fn move_step(project: &mut Project, history: HistoryId, way: Way) -> Result<Opti
     let result = result.map(|changes| {
         step.docs.extend(&changes.docs);
         for doc in &step.docs {
+            let later = if object.is_some() {
+                let stack = histories(project).histories.entry(history).or_default();
+                stack.undo[index..].iter().filter(|s| s.touches(*doc)).map(|s| s.id).collect::<Vec<_>>()
+            } else {
+                Vec::new()
+            };
             match docs(project).state(*doc) {
+                Some(state) if !later.is_empty() => state.undone_before(step.id, &later),
                 Some(state) if way == Way::Undo => state.undone(step.id),
                 Some(state) => state.done(step.id),
                 None => {}
@@ -451,16 +481,20 @@ fn move_step(project: &mut Project, history: HistoryId, way: Way) -> Result<Opti
     });
     let touched: Vec<_> = step.docs.iter().copied().collect();
     let (from, to) = way.stacks(histories(project).histories.entry(history).or_default());
-    if result.is_ok() { to } else { from }.push(step);
+    if result.is_ok() {
+        to.push(step);
+    } else {
+        from.insert(index, step);
+    }
     if let Err(Failure::Panic(_)) = &result {
         broke(project, touched);
     }
     result.map(Some)
 }
 
-fn move_one(project: &mut Project, history: HistoryId, way: Way) -> Result<Option<Changes>> {
+fn move_one(project: &mut Project, history: HistoryId, way: Way, object: Option<u32>) -> Result<Option<Changes>> {
     begin(project)?;
-    let changes = raise(move_step(project, history, way))?;
+    let changes = raise(move_step(project, history, way, object))?;
     if let Some(changes) = &changes {
         if let Some(owner) = project.shared.editor(history.editor).cloned() {
             owner.show_step(project, history.view, &changes.docs);
@@ -481,7 +515,7 @@ fn move_to(project: &mut Project, history: HistoryId, step: StepId, way: Way) ->
         if moved == count {
             break Ok(());
         }
-        match move_step(project, history, way) {
+        match move_step(project, history, way, None) {
             Ok(Some(changes)) => all.add_step(changes),
             Ok(None) => break Ok(()),
             Err(failure) => break Err(failure),
@@ -538,11 +572,15 @@ impl Edit for Project {
     }
 
     fn undo(&mut self, history: HistoryId) -> Result<Option<Changes>> {
-        move_one(self, history, Way::Undo)
+        move_one(self, history, Way::Undo, None)
+    }
+
+    fn undo_independent(&mut self, history: HistoryId, object: u32) -> Result<Option<Changes>> {
+        move_one(self, history, Way::Undo, Some(object))
     }
 
     fn redo(&mut self, history: HistoryId) -> Result<Option<Changes>> {
-        move_one(self, history, Way::Redo)
+        move_one(self, history, Way::Redo, None)
     }
 
     fn undo_to(&mut self, history: HistoryId, step: StepId) -> Result<Changes> {
@@ -742,6 +780,18 @@ impl Edit for Project {
         begin(self)?;
         histories(self).histories.remove(&history);
         emit_view(self, history, ViewChange::History);
+        Ok(())
+    }
+
+    fn trim_undo(&mut self, history: HistoryId, keep: usize) -> Result<()> {
+        begin(self)?;
+        if let Some(stack) = histories(self).histories.get_mut(&history) {
+            let excess = stack.undo.len().saturating_sub(keep);
+            if excess > 0 {
+                stack.undo.drain(..excess);
+                emit_view(self, history, ViewChange::History);
+            }
+        }
         Ok(())
     }
 

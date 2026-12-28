@@ -6,7 +6,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
 **Current progress**
 
-214 of 262 packages are implemented. The merge tools have 8 of their nine planned packages.
+215 of 262 packages are implemented, including all nine merge tools.
 
 **Next:** [plan-remaining.md](plan-remaining.md) has what is left, in order. The maintainer's checks on Windows come later and hold up nothing
 (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
@@ -24,7 +24,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | 3 | Editor backends, param tools, first viewport | 59 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 66 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 5 of 36 | |
-| 6 | Merges, running game, servers, game ports, release | 8 of 25 | |
+| 6 | Merges, running game, servers, game ports, release | 9 of 25 | |
 
 ## Wave 1
 
@@ -55,7 +55,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
 | Area | Merged | Ready or unfinished, see below | Page |
 |---|---|---|---|
-| Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66, param-ui-mass-edit #75, param-weapon-generator #104, param-reloader #105, param-row-name-generator and param-map-links #138, param-merge | | [weapon generator](packages/param-weapon-generator.md), [row name generator](packages/param-row-name-generator.md), [map links](packages/param-map-links.md), [reloader](packages/param-reloader.md), [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md), [patch and regulation merges](packages/param-merge.md) |
+| Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66, param-ui-mass-edit #75, param-weapon-generator #104, param-reloader #105, param-row-name-generator and param-map-links #138, param-merge, param-merge-full-mod | | [weapon generator](packages/param-weapon-generator.md), [row name generator](packages/param-row-name-generator.md), [map links](packages/param-map-links.md), [reloader](packages/param-reloader.md), [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md), [patch and regulation merges](packages/param-merge.md), [mod folders](packages/param-merge-full-mod.md) |
 | Shared interface | core-preferences-ui #16, core-metadata-ui #27, core-reference-helpers #32, core-code-editor and core-timeline #43, core-composition #92, core-file-browser #137, core-preview-tools #142 | | [code editor and timeline](handover/code-editor-and-timeline.md), [File Browser](packages/core-file-browser.md), [previews and recorded cameras](formats/core-preview-tools.md) |
 | Running game, file checks | core-game-link #47, core-event-flags #112, core-game-read-formats and core-game-read-havok #60 | | [game link](handover/game-link-and-file-checks.md), [event flags](packages/core-event-flags.md) |
 | Text, MCP server | script-text-core #31, script-text-ui #110, script-text-tools #111, script-text-merge #111, core-mcp-host #49 | | [page](packages/script-text-ui.md), [tools](packages/script-text-tools.md), [merge](packages/script-text-merge.md) |
@@ -79,6 +79,113 @@ Shared by several areas:
 - The arithmetic of .NET's `System.Numerics`, `sb_io::numerics`: merged, #9
 - Additions of a crate without an editor to each project, the mark of automatic saves, and overlays above the editors: merged, #12
 - How every editor reads and compresses the games' files: `containers_game`, `read_options`, `save_compression` and `compress_for_save` in `sb_project::project_model`
+
+## Opening projects
+
+A map port switches between a source and a destination. Smithbox keeps their two most recent game dictionaries
+and the last two bundled versions of each alias list. Reuse requires identical contents. The file dictionary must
+also match the game and scan mode. Dark Souls checks unpacked names on each open. Each project still scans for
+additions when enabled, reads its own aliases and handles damaged overrides independently.
+The project tests cover two different Dark Souls III roots, equal names, changes to the dictionary and strict scanning.
+
+## Saving and undo
+
+Grouped writes record which documents reached disk. A failed sidecar keeps the affected document dirty.
+Reads of a split binder can reserve both files. Creating a new map model checks both regular and compressed names.
+Independent undo applies only to actions that explicitly support it. Structural edits still undo in order.
+The save tests cover concurrent reloads, backup path collisions and rollback on failure.
+
+## Saving several new files together
+
+The project now checks each file it has just installed before moving it to the backup folder during rollback.
+If another program has edited or replaced one of the files, the project keeps that version in place and reports it.
+The other companions can still be recovered. The same checks protect a temporary file between writing it and
+renaming it. Saving to a busy folder on Windows repeats the destination checks before each retry.
+
+Five staging tests and 21 project file tests passed on Linux. Sharing violations on a Windows drive still need
+a native check.
+
+## Confirming project files before publication
+
+Grouped creates recheck the destination of every file immediately before publishing it, including links and
+compressed companions. Project settings have a guarded write for rechecking both the previous values and
+the selected project. A failed Windows rollback leaves the source file's attributes alone.
+
+The VFS tests now cover a moved parent and a late plain companion. All 23 passed on Linux. Windows checks
+use the full file ID on filesystems that supply it and the legacy file index on older volumes.
+Native Windows file replacement and sharing checks remain in the manual verification list.
+
+## Wrapped rows in file lists
+
+Lists with long paths can measure wrapped rows while keeping the visible item in place. Fixed-height lists keep
+the existing path. Browser tests cover measuring, updating and finding rows by their position.
+
+## Project Release
+
+The Projects page can now build a ZIP from the selected project, including one that is closed. Review the
+included files, sizes and exclusions, choose the output folder and archive name and confirm any replacement.
+Settings are stored per project. If an input, the project selection or the destination changes, refresh the
+review before releasing. See [Project Release](packages/core-project-release.md) and W61.
+
+The scanner and archive layout match the C# fixture. The 23 Rust tests passed on Linux, including settings
+edits during publication, cancellation and folder replacements. The browser test created and replaced a ZIP
+and selected a different closed project without changing the first archive.
+
+## Optional project load log
+
+With the project load log enabled the application records editor timings, memory samples and errors
+in `project_load_log.txt`. The log is flushed during loading. Opening a project still works when neither
+the program folder nor the application data folder accepts the log. The application host tests exercise
+those cases and check that the option can be turned off. See W57.
+
+## Changes while switching documents
+
+When a panel is switching from one set of documents to another, a change to the new set can arrive before the
+selection query finishes. The resource now checks those events against the answer as well. The browser tests
+cover both filters and a burst of events that should require just one new request.
+
+## List selection and keyboard menus
+
+Lists can keep the cursor visible when long rows wrap. Editors that extend a range from the active item can
+now retain that anchor when another item is toggled. Shift+F10 opens a menu even if a WebView only sends the
+key event. The browser tests exercise resizing, scrolling, compact mode and menu focus.
+
+## Code Editor clipboard
+
+If a WebView cannot perform the requested clipboard operation directly, the editor uses the system clipboard.
+A cut removes text only after the copy succeeds and the same document and selection are still active.
+The tests also cover whole lines, multiple selections, delayed replies and the menu at the caret.
+
+## Reloading parameters and text
+
+A reload can overlap a save in another editor. The Param and Text Editors now repeat the read when the file
+changed during the load, so the bank receives the saved version. The save tests exercise the retry and the case
+where the original read can be kept.
+
+## Duskbloods project files
+
+When the main binder is absent, the Param Editor can open an older project saved under the network-test file name.
+Saving uses the full game's file name and leaves the original copy in place. A regression test covers loading,
+editing, saving and opening the result.
+
+## Property navigation and help
+
+The grid can reveal a field when the matching target and rows are ready, distinguish the field label from its value
+in a context menu, and show help from an icon. Panels may choose whether to highlight modified fields. The shared
+search can include a translated name while retaining the internal name for exact searches.
+
+## Local checks
+
+The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
+The capture-mode test validates the elapsed time in the log, including runs taking ten seconds or more.
+The viewport test counts the frames the browser delivers during the measured interval, even when it skips a refresh.
+A Vulkan driver supplied through the environment enables the same required graphics tests as a system installation.
+The timeline drag test advances animation frames until the scroll limit and checks that scrolling stops on release.
+Game File Check waits for a fresh reply after a reload. The code editor checks nested folds, shortcuts and the menu
+separately and verifies the document remains unchanged after each.
+
+Editing long event scripts reuses the input size for repeated calls in a single check and preserves the
+selection order when duplicating blocks. The original time limits and C# parity assertions still apply.
 
 ## Not merged
 

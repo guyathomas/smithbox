@@ -387,7 +387,15 @@ fn file_job(save: &Arc<Save>, file: ParamFile, docs: Vec<Doc>, game: ProjectType
         }
         let project = files.files();
         let is_upgrade = save.from_vanilla && file.kind == Kind::Regulation;
-        let fs = if is_upgrade { project.vanilla() } else { project.fs() };
+        let fs = if is_upgrade {
+            project.vanilla()
+        } else if game == ProjectType::DB && file.write_to.is_some() {
+            // While recovering an old DB project, the canonical binder from the game would
+            // take precedence over the project's old one, losing its unedited members.
+            project.project()
+        } else {
+            project.fs()
+        };
         let target = file.write_to.as_ref().unwrap_or(&file.path);
         let base = if fs.exists(target) { target } else { &file.path };
         let data = fs.try_read(base)?.ok_or_else(|| save.missing(file.role))?;

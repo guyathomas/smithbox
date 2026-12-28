@@ -85,10 +85,23 @@ pub fn check<'e>(
         }
     }
     if let Some(find_event) = find_event {
+        // A constructor can initialize the same event thousands of times. Its input size is
+        // fixed for this check, even when each call provides a different number of arguments.
+        let mut sizes = HashMap::new();
         for line in &script.lines {
-            let Some((passed, needed)) = line.starts().and_then(|id| passed_and_needed(line, find_event(id)?)) else {
+            let Some(target) = line.starts().and_then(find_event) else { continue };
+            let Some(offset) = line.flow_offset else { continue };
+            let size = sizes.entry(std::ptr::from_ref(target)).or_insert_with(|| {
+                target
+                    .parameters
+                    .iter()
+                    .map(|param| param.source_start_byte.saturating_add(param.byte_count.into()))
+                    .max()
+            });
+            let Some(needed) = *size else {
                 continue;
             };
+            let passed = line.instruction.arg_data.len() as i64 - (offset as i64 + 4);
             if passed < needed {
                 add(ProblemKind::CallTooFewArgs, Some(line.index), format!("{passed}/{needed}"));
             }
@@ -110,13 +123,6 @@ pub fn check<'e>(
         }
     }
     problems
-}
-
-/// How many bytes a call passes to the event, and how many the event's parameters read.
-fn passed_and_needed(call: &Line, target: &Event) -> Option<(i64, i64)> {
-    let ends = target.parameters.iter().map(|param| param.source_start_byte.saturating_add(param.byte_count.into()));
-    let passed = call.instruction.arg_data.len() as i64 - (call.flow_offset? as i64 + 4);
-    Some((passed, ends.max()?))
 }
 
 /// What the event flags of a line are, by its argument Target Event Flag Type.

@@ -117,6 +117,55 @@ fn files_of_dark_souls_take_the_names_they_have_unpacked() {
 }
 
 #[test]
+fn reopening_reuses_only_the_unchanged_game_dictionary() {
+    let cache = Mutex::new(Vec::new());
+    let dictionary = r#"{"Entries":[
+        {"Filename":"z","Path":"/chr/z.bnd","Validated":true},
+        {"Filename":"a","Path":"/chr/a.bnd","Validated":true},
+        {"Filename":"x","Path":"/chr/x.bnd","Validated":false}
+    ]}"#;
+    let load = |text: &str, game, scan| Indexed::load(&cache, text.as_bytes().to_vec(), game, scan, |_| unreachable!());
+    let mut first = load(dictionary, ProjectType::ER, true).unwrap();
+    assert_eq!(first.files()[0].name, "a");
+    assert_eq!(first.unvalidated()[0].name, "x");
+    let again = load(dictionary, ProjectType::ER, true).unwrap();
+    assert!(Arc::ptr_eq(&first.0, &again.0));
+    first.remove(&VfsPath::new("/chr/z.bnd").unwrap());
+    first.add(vec![entry("project", "/chr/m.bnd")]);
+    let next = load(dictionary, ProjectType::ER, true).unwrap();
+    assert_eq!(next.files()[1].name, "z");
+    assert!(next.find(&VfsPath::new("/chr/m.bnd").unwrap()).is_none());
+    let unsorted = load(dictionary, ProjectType::ER, false).unwrap();
+    assert_eq!(unsorted.files()[0].name, "z");
+    let other = load(dictionary, ProjectType::DS3, false).unwrap();
+    assert_eq!(other.0.project_type, ProjectType::DS3);
+    let back = load(dictionary, ProjectType::ER, false).unwrap();
+    assert!(Arc::ptr_eq(&unsorted.0, &back.0));
+    load(dictionary, ProjectType::NR, false).unwrap();
+    assert_eq!(cache.lock().len(), 2);
+    assert!(!Arc::ptr_eq(&other.0, &load(dictionary, ProjectType::DS3, false).unwrap().0));
+    let replaced = load(&dictionary.replace('z', "b"), ProjectType::DS3, false).unwrap();
+    assert_eq!(replaced.files()[0].name, "b");
+    assert!(load("{", ProjectType::DS3, false).is_err());
+}
+
+#[test]
+fn the_same_dictionary_can_match_different_dark_souls_installations() {
+    let cache = Mutex::new(Vec::new());
+    let bytes = br#"{"Entries":[{"Filename":"a","Path":"/chr/a.bnd.dcx","Validated":false}]}"#;
+    let load = |plain| {
+        Indexed::load(&cache, bytes.to_vec(), ProjectType::DS1, true, |path| plain && path.as_str() == "/chr/a.bnd")
+            .unwrap()
+    };
+    let unpacked = load(true);
+    assert_eq!(unpacked.files()[0].path.as_str(), "/chr/a.bnd");
+    let missing = load(false);
+    assert!(missing.files().is_empty());
+    assert_eq!(missing.unvalidated()[0].path.as_str(), "/chr/a.bnd.dcx");
+    assert!(cache.lock().is_empty());
+}
+
+#[test]
 fn the_copy_in_full_detail_is_found_and_twins_go() {
     let files = ["sd", "data0", "sd"].map(|archive| entry(archive, "/chr/a.bnd")).to_vec();
     let locator = Locator::new(ProjectType::AC6, files, Vec::new());

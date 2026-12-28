@@ -1,17 +1,16 @@
 use std::collections::HashSet;
 
+use crate::filter::{Candidate, Filter};
+use crate::props::FieldOfRow;
 use sb_contract::PropertyRow;
 
-use super::FieldOfRow;
-use crate::filter::{Candidate, Filter};
-
-/// The search above the fields of the Model and the Map Editor: for their names, or for values after `val:`.
-pub struct RowSearch {
+/// The search above the properties: for the names of fields, or for values after `val:`.
+pub struct PropertySearch {
     filter: Filter,
     is_for_values: bool,
 }
 
-impl RowSearch {
+impl PropertySearch {
     /// `None` when nothing is searched for.
     pub fn new(text: &str, exact: bool) -> Option<Self> {
         if text.trim().is_empty() {
@@ -24,11 +23,18 @@ impl RowSearch {
 
     /// Whether a row is found by itself.
     pub fn finds(&self, of: &FieldOfRow, row: &PropertyRow) -> bool {
+        self.finds_with_name(of, row, None)
+    }
+
+    /// Search the alternative name too, even if the setting hides it.
+    pub fn finds_with_name(&self, of: &FieldOfRow, row: &PropertyRow, alternate: Option<&str>) -> bool {
         let matches = |text: &str| self.filter.matches(&Candidate::new(text));
         match self.is_for_values {
             true => of.value.is_some() && matches(&row.cells[0].text.join(", ")),
             // An entry is found with its list
-            false => of.index.is_none() && (matches(&of.field.name) || matches(&row.label)),
+            false => {
+                of.index.is_none() && (matches(&of.field.name) || matches(&row.label) || alternate.is_some_and(matches))
+            }
         }
     }
 

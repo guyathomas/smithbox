@@ -87,7 +87,7 @@ impl Archives {
         progress?;
 
         let file = dictionaries.join(format!("{name}Dictionary.txt"));
-        let dictionary = BhdDictionary::new(&std::fs::read_to_string(&file).in_file(&file)?, bhd_game);
+        let names = std::fs::read_to_string(&file).in_file(&file)?;
         let (mut archives, mut failures) = (Vec::new(), Vec::new());
         for (path, result) in headers.into_iter().zip(opened) {
             match result {
@@ -96,6 +96,9 @@ impl Archives {
                 None => {}
             }
         }
+        // An unpacked game can have no archives. Still report a missing or
+        // unreadable dictionary, but there are no archived names to look up.
+        let dictionary = BhdDictionary::new(if archives.is_empty() { "" } else { &names }, bhd_game);
         Ok(Some((Self { archives, dictionary, folders: OnceLock::new(), text }, failures)))
     }
 

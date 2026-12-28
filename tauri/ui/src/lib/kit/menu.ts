@@ -26,3 +26,15 @@ export interface MenuFields {
 export type MenuItem = MenuAction | MenuFields | { heading: string } | '-'
 
 export const isAction = (item: MenuItem): item is MenuAction => item !== '-' && 'label' in item
+
+/** A Mac browser may send Shift+F10 without a contextmenu event. Target the
+ * focused element and leave native handling alone if no menu answers. */
+export function menuKey(event: KeyboardEvent) {
+  if (event.key !== 'F10' || !event.shiftKey || !(event.target instanceof Element)) return
+  if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return
+  const menu = new MouseEvent('contextmenu', { bubbles: true, cancelable: true })
+  if (!event.target.dispatchEvent(menu)) {
+    event.preventDefault()
+    event.stopPropagation()
+  }
+}

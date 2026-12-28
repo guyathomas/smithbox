@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import type { FrameRequest } from '../../../../bindings/sb-render/presenter'
 import { mockBackend } from '$lib/api/mock'
-import { measure, middle, setups } from '../measure/measure'
+import { measure, setups } from '../measure/measure'
 import { isFastEnough, write, type Report } from '../measure/report'
 import { FakeSocket } from './samples'
 
 /** Draws as Rust does: when the page can take a picture and something has moved. Each takes 5 ms. */
 class Quick extends FakeSocket {
+  dragStart = NaN
   #given = 0
   #allowed = 0
   #input = 0
@@ -17,6 +18,8 @@ class Quick extends FakeSocket {
     super.send(text)
     const { pictures, input, events } = JSON.parse(text) as FrameRequest
     if (pictures === undefined) return
+    // The down event is sent in the frame that starts the warm-up.
+    if (events.some((event) => event.kind === 'down')) this.dragStart = Number(document.timeline.currentTime)
     this.#allowed = pictures
     this.#input = input
     this.#changed ||= events.length > 0
@@ -55,10 +58,19 @@ test('pictures that come quickly are as many as the frames of the screen', async
     frames.push(now)
     counting = requestAnimationFrame(count)
   })
-  const result = await measure(1, canvas, setup, { warmUp: 200, duration: 1500 })
-  cancelAnimationFrame(counting)
-  canvas.remove()
-  const refresh = 1000 / middle(frames.slice(1).map((time, i) => time - frames[i]!))
+  const timing = { warmUp: 200, duration: 1500 }
+  const result = await measure(1, canvas, setup, timing).finally(() => {
+    cancelAnimationFrame(counting)
+    canvas.remove()
+  })
+  // Count the frames the browser actually delivered over the same interval.
+  // A median interval of 16.7 ms can hide many missed frames on a busy runner.
+  const begin = (FakeSocket.last as Quick).dragStart + timing.warmUp
+  const first = frames.findIndex((time) => time >= begin)
+  expect(first).toBeGreaterThanOrEqual(0)
+  const last = frames.findIndex((time) => time - frames[first]! >= timing.duration)
+  expect(last).toBeGreaterThan(first)
+  const refresh = ((last - first) * 1000) / (frames[last]! - frames[first]!)
   // Half as many if a move of the mouse went with the picture before
   expect(result.fps).toBeGreaterThan(refresh * 0.7)
   expect(result.fps).toBeLessThan(refresh * 1.1)

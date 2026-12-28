@@ -17,6 +17,8 @@ use crate::shared::{Registered, Services};
 use crate::task::TaskContext;
 use crate::{AppError, Result};
 
+type QueuedCancel<A> = Arc<dyn Fn(TaskContext, A) -> Result<()> + Send + Sync>;
+
 /// A command call as the page, a test or MCP sends it.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Call {
@@ -151,13 +153,35 @@ impl Registry {
         name: &'static str,
         run: impl Fn(TaskContext, A) -> Result<R> + Send + Sync + 'static,
     ) {
+        self.project_task(name, run, None);
+    }
+
+    /// Like [`Self::task`], with cleanup for work cancelled before it starts.
+    /// On the worker, exactly one of `run` and `cancelled` receives the arguments.
+    /// The latter runs before the task reports completion, with a cancelled
+    /// context. Use [`TaskContext::uncancellable`] to release reservations.
+    pub fn task_with_queued_cancel<A: Args, R: Output>(
+        &mut self,
+        name: &'static str,
+        run: impl Fn(TaskContext, A) -> Result<R> + Send + Sync + 'static,
+        cancelled: impl Fn(TaskContext, A) -> Result<()> + Send + Sync + 'static,
+    ) {
+        self.project_task(name, run, Some(Arc::new(cancelled)));
+    }
+
+    fn project_task<A: Args, R: Output>(
+        &mut self,
+        name: &'static str,
+        run: impl Fn(TaskContext, A) -> Result<R> + Send + Sync + 'static,
+        cancelled: Option<QueuedCancel<A>>,
+    ) {
         let run = Arc::new(run);
         self.add::<A, R>(name, CommandKind::Task, move |host, project, args| {
             let project = needed(project)?;
             if !host.is_open(project) {
                 return Err(AppError::not_found("The project is closed"));
             }
-            start(host, name, Some(project), args, &run)
+            start(host, name, Some(project), args, &run, cancelled.clone())
         });
     }
 
@@ -190,7 +214,7 @@ impl Registry {
         run: impl Fn(TaskContext, A) -> Result<R> + Send + Sync + 'static,
     ) {
         let run = Arc::new(run);
-        self.add::<A, R>(name, CommandKind::AppTask, move |host, _, args| start(host, name, None, args, &run));
+        self.add::<A, R>(name, CommandKind::AppTask, move |host, _, args| start(host, name, None, args, &run, None));
     }
 
     pub fn editor(&mut self, editor: Arc<dyn Editor>) {
@@ -294,12 +318,21 @@ fn start<A: Args, R: Output>(
     project: Option<ProjectId>,
     args: serde_json::Value,
     run: &Arc<impl Fn(TaskContext, A) -> Result<R> + Send + Sync + 'static>,
+    cancelled: Option<QueuedCancel<A>>,
 ) -> Result<Answer> {
     let args = parse(args)?;
     let run = run.clone();
-    answer(TaskContext::start(host, name, project, move |cx| {
+    answer(TaskContext::start(host, name, project, move |cx, ready| {
         let _inside = InCommand::enter(name);
-        catch(|| answer(run(cx, args)?))
+        catch(|| match ready {
+            Ok(()) => answer(run(cx, args)?),
+            Err(error) => {
+                if let Some(cancelled) = cancelled {
+                    cancelled(cx, args)?;
+                }
+                Err(error)
+            }
+        })
     }))
 }
 

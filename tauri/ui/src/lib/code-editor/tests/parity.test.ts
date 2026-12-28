@@ -8,17 +8,17 @@ import { lua } from '../lua'
 import { doc, keys, open } from './drive'
 
 const settled = () => new Promise((done) => setTimeout(done, 60))
-const F = '{Control>}{Shift>}[BracketLeft]{/Shift}{/Control}'
+const F = '{ControlOrMeta>}{Shift>}[BracketLeft]{/Shift}{/ControlOrMeta}'
 
 test('redo puts the caret after what it brings back', async () => {
   const { click, shown } = await open({ doc: doc('one two three') })
   await click(4, { clickCount: 2 })
-  await keys('new{Control>}zy{/Control}')
+  await keys('new{ControlOrMeta>}zy{/ControlOrMeta}')
   expect(shown()).toBe('one new| three')
   // However often, and whatever was selected meanwhile
-  await keys('{Control>}z{/Control}')
+  await keys('{ControlOrMeta>}z{/ControlOrMeta}')
   expect(shown()).toBe('one <<two>> three')
-  await keys('{Home}{Control>}y{/Control}!')
+  await keys('{Home}{ControlOrMeta>}y{/ControlOrMeta}!')
   expect(shown()).toBe('one new!| three')
 })
 
@@ -81,8 +81,8 @@ test('dragging after a third click goes on by lines, and folds open for it', asy
 })
 
 test.each([
-  ['{Control>}{Shift>}{Backspace}{/Shift}{/Control}', 'ab |ef gh'],
-  ['{Control>}{Shift>}{Delete}{/Shift}{/Control}', 'ab cd| gh'],
+  ['{ControlOrMeta>}{Shift>}{Backspace}{/Shift}{/ControlOrMeta}', 'ab |ef gh'],
+  ['{ControlOrMeta>}{Shift>}{Delete}{/Shift}{/ControlOrMeta}', 'ab cd| gh'],
 ])('%s deletes a word', async (combination, expected) => {
   const { view, click, shown } = await open({ doc: doc('ab cdef gh') })
   await click(5)
@@ -120,7 +120,7 @@ test('shift+click drops the other carets', async () => {
 test('shift+click goes on from the match while the find bar has the keyboard', async () => {
   const { click, shown } = await open({ doc: doc('one two three four') })
   await click(0)
-  await keys('{Control>}f{/Control}two')
+  await keys('{ControlOrMeta>}f{/ControlOrMeta}two')
   await settled()
   await click(14, { modifiers: ['Shift'] })
   expect(shown()).toBe('one <<two three >>four')
@@ -129,7 +129,7 @@ test('shift+click goes on from the match while the find bar has the keyboard', a
 test('a held Enter replaces one match', async () => {
   const { click, screen, view } = await open({ doc: doc('a a a a a a') })
   await click(0)
-  await keys('{Control>}h{/Control}')
+  await keys('{ControlOrMeta>}h{/ControlOrMeta}')
   await screen.getByPlaceholder('CODE_Find_Hint').fill('a')
   await screen.getByPlaceholder('CODE_Replace_Hint').fill('b')
   await keys('{Enter>4/}')
@@ -138,8 +138,8 @@ test('a held Enter replaces one match', async () => {
 })
 
 test.each([
-  ['{Control>}{ArrowRight}{/Control}', 4, 7, 'one two| three'],
-  ['{Control>}{ArrowLeft}{/Control}', 7, 4, 'one |two three'],
+  ['{ControlOrMeta>}{ArrowRight}{/ControlOrMeta}', 4, 7, 'one two| three'],
+  ['{ControlOrMeta>}{ArrowLeft}{/ControlOrMeta}', 7, 4, 'one |two three'],
 ])('%s only drops a selection', async (combination, anchor, head, expected) => {
   const { click, shown, view } = await open({ doc: doc('one two three') })
   await click(5)
@@ -151,7 +151,7 @@ test.each([
 test('the caret never comes to stand inside a character', async () => {
   const { click, view } = await open({ doc: doc('abcde\nab\u{1F600}cd') })
   await click(3)
-  await keys('{Control>}{Shift>}k{/Shift}{/Control}{Enter}')
+  await keys('{ControlOrMeta>}{Shift>}k{/Shift}{/ControlOrMeta}{Enter}')
   expect(view().state.doc.toString()).toBe('ab\n\u{1F600}cd')
 })
 
@@ -172,7 +172,7 @@ test.each(['{Alt>}', '{Control>}{Alt>}'])('keys while %s is still held', async (
 test('a Backspace over a selection and those after it are one step', async () => {
   const { click, shown } = await open({ doc: doc('one two three') })
   await click(4, { clickCount: 2 })
-  await keys('{Backspace}{Backspace}{Control>}z{/Control}')
+  await keys('{Backspace}{Backspace}{ControlOrMeta>}z{/ControlOrMeta}')
   expect(shown()).toBe('one <<two>> three')
 })
 

@@ -1,6 +1,8 @@
 //! The rules of tauri/docs/architecture/backend.md §6.
 
 mod common;
+#[path = "saving/independent.rs"]
+mod independent;
 
 use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
 use std::sync::mpsc::{channel, Receiver, Sender};
@@ -199,6 +201,67 @@ fn a_file_that_fails_doesnt_hold_the_others() {
 }
 
 #[test]
+fn a_group_can_finish_one_document_while_reporting_its_other_failures() {
+    let world = World::new();
+    let [a, b, c, unrelated] = ["a", "b", "c", "other"].map(|name| world.open(name, &[1]));
+    for doc in [a, b, c, unrelated] {
+        edit(&world, doc, 5);
+    }
+    let noted = Arc::new(Mutex::new(Vec::new()));
+    let copy = noted.clone();
+    let report = save(&world.cx(), |_| {
+        let binder = PendingFile::group("models", vec![a, b, c], vec![path("models")], move |files, completed| {
+            files.write(&path("models"), b"new a; old b; new c")?;
+            completed.extend([c, a, unrelated]);
+            Err(AppError::invalid("b could not be serialized"))
+        })
+        .on_saved_documents(move |_, docs| copy.lock().extend_from_slice(docs));
+        let layer = PendingFile::failed("collision", vec![c], AppError::invalid("c has another file"));
+        Ok(vec![binder, layer])
+    })
+    .unwrap();
+    assert!(report.saved.is_empty());
+    assert_eq!(report.failed.len(), 2);
+    assert_eq!(*noted.lock(), [a, c]);
+    assert_eq!([a, b, c, unrelated].map(|doc| world.is_unsaved(doc)), [false, true, true, true]);
+    assert_eq!(world.text("models").as_deref(), Some("new a; old b; new c"));
+}
+
+#[test]
+fn partial_acknowledgments_require_a_write_and_a_normal_return() {
+    let world = World::new();
+    let a = world.open("a", &[1]);
+    edit(&world, a, 5);
+    for panic in [false, true] {
+        let report = save(&world.cx(), |_| {
+            Ok(vec![PendingFile::group("group", vec![a], vec![path("group")], move |files, completed| {
+                completed.insert(a);
+                if panic {
+                    files.write(&path("group"), b"unknown")?;
+                    panic!("unable to finish the group");
+                }
+                Err(AppError::invalid("no write"))
+            })
+            .on_saved_documents(|_, _| panic!("nothing can be acknowledged"))])
+        })
+        .unwrap();
+        assert_eq!(report.failed.len(), 1);
+        assert!(world.is_unsaved(a));
+    }
+    let report = save(&world.cx(), |_| {
+        Ok(vec![PendingFile::group("group", vec![a], vec![path("group")], move |files, completed| {
+            files.write(&path("group"), b"new a")?;
+            completed.insert(a);
+            Err(AppError::invalid("another file failed"))
+        })
+        .on_saved(|_| panic!("on_saved is only for a fully successful group"))])
+    })
+    .unwrap();
+    assert_eq!(report.failed.len(), 1);
+    assert!(!world.is_unsaved(a));
+}
+
+#[test]
 fn a_document_in_two_files_is_saved_when_both_are() {
     let world = World::new();
     let a = world.open("a", &[1]);
@@ -298,6 +361,56 @@ fn an_error_while_preparing_changes_nothing() {
     assert_eq!(world.save().saved, ["a"]);
 }
 
+#[test]
+fn a_complete_save_during_a_read_cannot_install_old_contents() {
+    let world = World::new();
+    let a = world.open("a", &[1]);
+    let path = world.folder.join("project/a.txt");
+    std::fs::write(&path, "[1]").unwrap();
+    let mut reads = 0;
+    let got = load_current(
+        &world.cx(),
+        || {
+            reads += 1;
+            let contents = std::fs::read_to_string(&path)?;
+            if reads < 3 {
+                edit(&world, a, reads + 1);
+                assert_eq!(world.save().saved, ["a"]);
+            }
+            if reads == 2 {
+                return Err(AppError::invalid("two halves of a file from different saves"));
+            }
+            Ok(contents)
+        },
+        |project, value| {
+            assert!(!project.is_saving());
+            Ok(value)
+        },
+    )
+    .unwrap();
+    assert_eq!(got, "[3]");
+    assert_eq!(reads, 3);
+}
+
+#[test]
+fn waiting_for_saves_and_a_clean_save_do_not_force_a_second_read() {
+    let world = World::new();
+    let _ = world.open("a", &[1]);
+    let mut reads = 0;
+    load_current(
+        &world.cx(),
+        || {
+            reads += 1;
+            assert_eq!(reads, 1);
+            wait_for_saves(&world.cx())?;
+            assert!(world.save().saved.is_empty());
+            Ok(())
+        },
+        |_, ()| Ok(()),
+    )
+    .unwrap();
+}
+
 /// Two editors can save one document. The later content must be what the file has when it counts as saved.
 #[test]
 fn saves_of_one_document_take_turns() {
@@ -328,15 +441,18 @@ fn saves_of_one_document_take_turns() {
 fn an_edit_that_is_saved_with_its_turn_counts_as_saving() {
     let world = World::new();
     let a = world.open("a", &[1]);
+    world.take_events();
     let file = path("a.txt");
     let edit_and_look = |project: &mut Project| {
         assert!(project.is_saving(), "a reload now would put the old value back");
         project.execute(MAIN, set("edit", &[a], 5)).map(drop)
     };
     let report = edit_and_save(&world.cx(), edit_and_look, |project| {
+        assert!(world.take_events().is_empty(), "the edit must stay locked until its save snapshot is complete");
         Ok(vec![PendingFile::bytes("a", vec![a], file, format!("{:?}", values(project, a)).into_bytes())])
     });
     assert_eq!(report.unwrap().saved, ["a"]);
+    assert!(!world.take_events().is_empty(), "the edit should now be visible to other clients");
     assert_eq!(world.text("a.txt").as_deref(), Some("[5]"));
     assert!(!world.is_unsaved(a) && !world.read(|project| project.is_saving()));
 

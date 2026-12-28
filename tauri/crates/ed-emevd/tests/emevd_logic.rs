@@ -927,6 +927,23 @@ fn with_params(mut event: Event) -> Event {
 }
 
 #[test]
+fn repeated_condition_copies_keep_their_line_numbers_and_parameters() {
+    let catalog = catalog("ER");
+    let layouts = Layouts::new(&catalog, false);
+    let leads = [10, 9, 8, 0, 0, 3, 11, 5, 4];
+    let event = with_params(long_events(10).into_iter().find(|(name, _)| *name == "conditions").unwrap().1);
+    let script = Script::new(layouts, &event);
+    let mut together = TreeEdit::new(&script);
+    let mut separate = TreeEdit::new(&script);
+    assert!(together.duplicate(&leads));
+    for lead in leads {
+        assert!(separate.duplicate(&[lead]));
+    }
+    assert_eq!(together.added, separate.added);
+    assert_eq!(together.finish(), separate.finish());
+}
+
+#[test]
 fn long_events_are_read_in_time() {
     let catalog = catalog("ER");
     for (name, event) in long_events(60_000) {

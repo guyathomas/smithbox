@@ -48,6 +48,14 @@ pub trait Action: Send + Sync {
     fn undo(&mut self, project: &mut Project) -> Result<Changes>;
 
     fn describe(&self) -> Description;
+
+    /// Opts this action into selective undo. Actions with distinct IDs in
+    /// the same history must commute in either direction. Use only for
+    /// edits of one stable object that have no effect on other objects.
+    /// A group, structural edit or any other action is a barrier by default.
+    fn independent_object(&self) -> Option<u32> {
+        None
+    }
 }
 
 /// What an action changed.
