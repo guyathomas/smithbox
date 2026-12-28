@@ -267,6 +267,9 @@ tests passed. The editor uses the original delays.
 Collision creation also checks layers missing from the preview. The test cases cover
 an external addition and a previously saved member removed by undo.
 
+All 26 app host tests passed. The crash test compares the reported recovery path with
+the folder on disk and checks the original and recovered copies separately.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
