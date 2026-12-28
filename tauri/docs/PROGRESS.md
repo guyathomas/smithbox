@@ -430,6 +430,13 @@ external copy should survive both a change and a removal. Restore the
 original and retry. Distinct damaged files keep separate recovery copies.
 Three regression cases reproduced the earlier losses and passed after the fix.
 
+## FX changes during publication
+
+During W51 replace an FX binder after its entries have been read. The save
+should stop with the import still pending. If the project has compressed and
+plain copies, check that a mismatch leaves both untouched. Eleven saving
+and four merge cases passed.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

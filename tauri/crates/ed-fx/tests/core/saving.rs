@@ -604,6 +604,69 @@ fn a_binder_and_its_plain_twin_are_written_together() {
     assert_eq!(bytes(TABLES), saved(&world, main));
 }
 
+#[test]
+fn a_pending_resource_does_not_replace_an_independent_plain_twin() {
+    for (game, path) in [(ProjectType::DS2, TABLES), (ProjectType::DES, "/sfx/ds_sfxbnd_main.ffxbnd.dcx")] {
+        let target = format!("project{path}");
+        let twin = target.strip_suffix(".dcx").unwrap();
+        let plain = bnd4(&[(0, "keep.bin", b"original")]);
+        let compressed = sb_containers::compress(&plain, sb_containers::DcxType::DcxDflt10000_24_9).unwrap();
+        let files = [(target.clone(), compressed.clone()), (twin.to_owned(), plain.clone())].into();
+        let world = World::new(game, &files);
+        let binder = world.binder(path);
+        world.edit(|project| {
+            project.parts.get_mut::<FxBank>()?.stage_file(
+                ResourceKind::Texture,
+                "s1",
+                "s1.tpf",
+                b"new".to_vec(),
+                &[binder],
+                None,
+            )?;
+            project.update_unsaved();
+            Ok(())
+        });
+
+        let independent = bnd4(&[(0, "keep.bin", b"edited plain copy")]);
+        world.write(twin, &independent);
+        assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(world.file(&target), compressed);
+        assert_eq!(world.file(twin), independent);
+        assert_eq!(world.read(|bank| bank.pending_resources().len()), 1);
+
+        world.write(twin, &plain);
+        assert_eq!(world.save_all(), [path]);
+        assert_eq!(world.bytes_in(twin, "s1.tpf"), b"new");
+        assert_eq!(world.bytes_in(&target, "keep.bin"), b"original");
+        assert_eq!(sb_containers::decompress(&world.file(&target)).unwrap().0, world.file(twin));
+    }
+}
+
+#[test]
+fn an_import_must_be_reapplied_when_the_binder_changes_during_publication() {
+    let path = format!("project{COMMON}");
+    let effect = sample("small_ER.fxr");
+    let original = bnd4(&[(0, "f000000300.fxr", &effect)]);
+    let world = World::new(ProjectType::ER, &[(path.clone(), original)].into());
+    let imported = world.stage(world.main(300), 1, ResourceKind::Texture, None, b"new".to_vec());
+    let external = bnd4(&[(0, "f000000300.fxr", &effect), (1, "other.bin", b"outside edit")]);
+    let target = world.folder.join(&path);
+    let changed = external.clone();
+    world.project_files().before_checked_write(move |_, check| {
+        assert!(matches!(check, sb_project::vfs::WriteCheck::Edit));
+        std::fs::write(&target, &changed).unwrap();
+        Ok(())
+    });
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.file(&path), external);
+    assert_eq!(world.read(|bank| bank.pending_resources().len()), 1);
+
+    world.before_write(|_| Ok(()));
+    assert_eq!(world.save_all(), [COMMON]);
+    assert_eq!(world.bytes_in(&path, "other.bin"), b"outside edit");
+    assert_eq!(world.bytes_in(&path, &imported.file_name), b"new");
+}
+
 // ---- What the check found ----
 
 /// C# would call the effect saved, and one binder would keep what was dropped.

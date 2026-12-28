@@ -52,8 +52,30 @@ impl Save {
             job.removals.iter().partition(|removal| self.has_to_stay(job, removal));
         outcome.not_removed = stays.into_iter().map(|removal| removal.doc).collect();
 
-        let data = files.files().fs().read(path)?;
-        let (mut binder, compression) = SfxBinder::read(&data, self.is_ffx, &self.options).in_file(path.as_str())?;
+        let project = files.files();
+        let twin = twin.filter(|twin| project.fs().exists(twin));
+        // Cover the read as well as publication. ProjectFiles includes the implicit DES twin.
+        let review = if job.resources.is_empty() {
+            None
+        } else {
+            let paths: Vec<_> = std::iter::once(path.clone()).chain(twin.cloned()).collect();
+            Some(project.review_write(&paths)?)
+        };
+        let data = project.fs().read(path)?;
+        let (plain, compression) = sb_containers::unwrap_dcx(&data, &self.options).in_file(path.as_str())?;
+        if review.is_some() {
+            let implicit = self.is_ffx && !self.has_plain_twins && compression != sb_containers::DcxType::None;
+            let des_twin = implicit.then(|| super::twin(path)).flatten();
+            if let Some(other) = twin.or(des_twin.as_ref()) {
+                // Only a project copy can hold independent changes. A vanilla twin is mirrored as usual.
+                if project.project().try_read(other)?.is_some_and(|copy| *copy != *plain) {
+                    let message = (self.text)("FX_Data_Resource_Twin_Conflict", &[other.as_str(), path.as_str()]);
+                    return Err(AppError::conflict(message));
+                }
+            }
+        }
+        let mut binder = SfxBinder::read_plain(&plain, self.is_ffx, &self.options).in_file(path.as_str())?;
+        drop(plain);
         drop(data);
         self.check_resources(job, binder.files())?;
         let missing = match self.is_ffx {
@@ -69,12 +91,13 @@ impl Save {
 
         let plain = binder.to_bytes()?;
         drop(binder);
-        let twin = twin.filter(|twin| files.files().fs().exists(twin));
         let plain_twin = twin.map(|twin| (twin, plain.clone()));
         let data = compress_for_save(plain, compression, &self.text)?;
-        let is_written = match &plain_twin {
-            Some((twin, plain)) => files.write_pair((path, &data), (twin, plain)),
-            None => files.write(path, &data),
+        let is_written = match (review, &plain_twin) {
+            (Some(review), Some((twin, plain))) => files.write_reviewed(review, &[(path, &data), (twin, plain)]),
+            (Some(review), None) => files.write_reviewed(review, &[(path, &data)]),
+            (None, Some((twin, plain))) => files.write_pair((path, &data), (twin, plain)),
+            (None, None) => files.write(path, &data),
         };
         // One of a pair may be written when the other fails
         if is_written.is_ok() || plain_twin.is_some() {

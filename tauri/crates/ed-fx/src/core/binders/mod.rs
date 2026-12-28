@@ -148,11 +148,14 @@ impl SfxBinder {
     /// Gives the compression too. For `is_ffx` see [`SfxReader::open`].
     pub fn read(data: &[u8], is_ffx: bool, options: &ReadOptions) -> Result<(Self, DcxType)> {
         let (plain, compression) = sb_containers::unwrap_dcx(data, options)?;
-        let binder = match is_ffx && plain.starts_with(b"BND3") {
-            true => Self::Bnd3(sb_containers::read_file_with(&plain, options)?.0),
-            false => Self::Bnd4(sb_containers::read_file_with(&plain, options)?.0),
-        };
-        Ok((binder, compression))
+        Ok((Self::read_plain(&plain, is_ffx, options)?, compression))
+    }
+
+    pub(super) fn read_plain(plain: &[u8], is_ffx: bool, options: &ReadOptions) -> Result<Self> {
+        Ok(match is_ffx && plain.starts_with(b"BND3") {
+            true => Self::Bnd3(sb_containers::read_file_with(plain, options)?.0),
+            false => Self::Bnd4(sb_containers::read_file_with(plain, options)?.0),
+        })
     }
 
     pub fn files(&self) -> &[BinderFile] {
