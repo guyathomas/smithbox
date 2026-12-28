@@ -6,6 +6,16 @@ The equipment picker accepts a CharaInitParam loadout and six independent overri
 
 The mask picker follows the original NPC row filter, declaration order of the model display mask fields and the material name tags. Applying or clearing a mask changes mesh visibility in the model tree. Manual visibility adjustments survive ordinary viewport refreshes. Changing the NPC table reapplies the selected mask.
 
+## Asset Browser
+
+Under Preview, open Asset Browser. Use the list or thumbnails and double-click a model or press Enter.
+The browser opens the asset in its own view and respects the file list's setting for loading the
+first model. A character, alias or partial match cannot take its place. Search operators such as
+`+` in the asset name are literal when opening it.
+
+In Contents, click the eye beside an object. Holding the configured Apply to All key sets every
+object of its kind to the same visibility. Shift-click remains available.
+
 ## Verification
 
 The original panels are `ModelCharacterPreview.cs` and `ModelMaskToggler.cs`. The shared composition tests compare the appearance, weapon anchors and slot choices with C# fixtures. Tests in `ed-preview/src/wardrobe` cover the material tags and identifier filters. The model and map scene suites exercise the Vulkan viewport, including composite parts on an empty model, visibility resets, invalid assignments, animation and selection.

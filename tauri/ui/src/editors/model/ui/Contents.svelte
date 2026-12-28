@@ -8,6 +8,8 @@
     EmptyState,
     ErrorPanel,
     IconButton,
+    isDialogOpen,
+    isTextEntry,
     MenuList,
     pointAnchor,
     Popup,
@@ -17,7 +19,8 @@
     type Anchor,
     type MenuItem,
   } from '$lib/kit'
-  import { defineMenus, defineShortcuts, navigate, openTool, saveCurrent } from '$lib/shell'
+  import { defineMenus, defineShortcuts, keyText, navigate, openTool, saveCurrent } from '$lib/shell'
+  import { boundTo } from '$lib/shell/shortcuts.svelte'
   import { linkedView } from '$lib/shell/linked-view'
   import type { ModelJump } from '../../../bindings/ed-model/ui_lists'
   import { checkNow } from '../check-diff/save-check.svelte'
@@ -130,6 +133,26 @@
   }
   const show = (visible: boolean, object: number | null = null, sameKind = false) =>
     run(api.call('model/contents/set-visible', { view: view.view, object, sameKind, visible }))
+  // Keep Shift+click, and also honor the user's Apply to All key while it is held.
+  const allKeys = new Set<string>()
+  const allText = $derived(keyText('Apply_to_All'))
+  const eyeTip = $derived(allText ? t('MODEL_Contents_Visibility_Key_TT', allText) : t('MODEL_Contents_Visibility_TT'))
+  function hold(event: KeyboardEvent) {
+    if (event.isComposing || event.repeat || isDialogOpen()) return
+    if (event.target instanceof Element && isTextEntry(event.target)) return
+    if (boundTo('Apply_to_All', event)) allKeys.add(event.code)
+  }
+  function release(event: KeyboardEvent) {
+    if (event.key === 'Meta' && navigator.platform.startsWith('Mac')) allKeys.clear()
+    else allKeys.delete(event.code)
+  }
+  function byKind({ ctrlKey, metaKey, shiftKey, altKey }: MouseEvent) {
+    if (shiftKey) return true
+    for (const code of allKeys) {
+      if (boundTo('Apply_to_All', { code, ctrlKey, metaKey, shiftKey, altKey })) return true
+    }
+    return false
+  }
   const viewport = $derived(shared.viewports[view.view])
   const frameViewport = (selection: boolean) => {
     const id = viewport?.id
@@ -349,7 +372,12 @@
   }
 </script>
 
-<svelte:window onpointerupcapture={(event) => (pointer = { x: event.clientX, y: event.clientY })} />
+<svelte:window
+  onpointerupcapture={(event) => (pointer = { x: event.clientX, y: event.clientY })}
+  onkeydowncapture={hold}
+  onkeyupcapture={release}
+  onblur={() => allKeys.clear()}
+/>
 
 {#snippet entry(row: ListRow)}
   {const [label, kind, hidden, unsaved] = $derived(row.cells)}
@@ -361,8 +389,8 @@
       <IconButton
         icon={hidden ? 'EyeSlash' : 'Eye'}
         label={t('MODEL_Contents_Visibility', label ?? '')}
-        tip={t('MODEL_Contents_Visibility_TT')}
-        onclick={(event) => show(!!hidden, objectOf(row), event.shiftKey)}
+        tip={eyeTip}
+        onclick={(event) => show(!!hidden, objectOf(row), byKind(event))}
       />
     </span>
   {/if}

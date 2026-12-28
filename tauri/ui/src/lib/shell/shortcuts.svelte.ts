@@ -19,10 +19,11 @@ export function keyText(id: KeybindId): string | undefined {
 }
 
 const mac = navigator.platform.startsWith('Mac')
-const ctrl = (event: KeyboardEvent | WheelEvent) => event.ctrlKey || (mac && event.metaKey)
+type Chord = Pick<KeyboardEvent, 'code' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'altKey'>
+const ctrl = (event: Pick<Chord, 'ctrlKey' | 'metaKey'>) => event.ctrlKey || (mac && event.metaKey)
 
 /** As in the C#: a key that the action doesn't ask for doesn't stop it. */
-function matches(binding: BindingInfo, event: KeyboardEvent): boolean {
+function matches(binding: BindingInfo, event: Chord): boolean {
   return (
     binding.code !== null &&
     binding.code === event.code &&
@@ -33,7 +34,7 @@ function matches(binding: BindingInfo, event: KeyboardEvent): boolean {
 }
 
 /** For an input owner which needs to consume a key before it reaches editor shortcuts. */
-export function boundTo(id: KeybindId, event: KeyboardEvent): boolean {
+export function boundTo(id: KeybindId, event: Chord): boolean {
   return bindings[id]?.some((binding) => matches(binding, event)) ?? false
 }
 

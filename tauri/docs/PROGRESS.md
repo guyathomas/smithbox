@@ -272,6 +272,9 @@ The Model Browser can open an asset by its literal name, including names that lo
 filter expressions. All 20 list checks passed. The browser test filters the list, opens the
 asset, checks the mesh tree and waits for a rendered picture in Chromium and WebKit.
 
+Model Contents honors the configured Apply to All key while clicking an eye. The tree also
+handles Space. Tests check that releasing the key or switching windows ends the gesture.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
