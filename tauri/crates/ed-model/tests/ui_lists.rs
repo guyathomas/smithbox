@@ -230,6 +230,9 @@ fn links_name_a_file_and_a_model() {
     assert_eq!(asked(), ask("c1010", "c1010", false));
     // It waits for the model
     follow(&["select", "mesh", "1"]).unwrap();
+    // Recreating the rest of a saved layout leaves the linked model as the active view.
+    assert_eq!(world.call::<u32>("model/view/restore", Json::Null).unwrap(), 1);
+    assert_eq!(world.call::<Json>("model/views", Json::Null).unwrap()[0]["active"], true);
     let model = world.task::<Option<DocId>>("model/view/choose", asked()).unwrap().unwrap();
     assert_eq!(asked(), Json::Null);
     let meshes = world.objects(model, ObjectKind::Mesh);

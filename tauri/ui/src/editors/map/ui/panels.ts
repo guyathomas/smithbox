@@ -8,6 +8,7 @@ import { checkBeforeSave } from './save-check.svelte'
 defineViews('map', {
   list: async (api) => (await api.call('map/views')).map(({ view }) => view),
   open: (api) => api.call('map/open-view'),
+  restore: (api) => api.call('map/restore-view'),
   close: async (api, view) => {
     const isClosed = await withAnswer((answer) => api.startTask('map/close-view', { view, answer }).done)
     // The view stays, and nobody has to be told

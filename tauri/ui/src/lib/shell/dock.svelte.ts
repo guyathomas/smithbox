@@ -118,7 +118,8 @@ export class EditorDock {
     for (let slot = 0; slots.length < there.length; slot++) if (!slots.includes(slot)) slots.push(slot)
     const views: DockView[] = []
     for (const [at, slot] of slots.entries()) {
-      views.push({ slot, view: there[at] ?? (await how.open(this.api)), text: '' })
+      const open = at > 0 && how.restore ? how.restore : how.open
+      views.push({ slot, view: there[at] ?? (await open(this.api)), text: '' })
     }
     return views
   }

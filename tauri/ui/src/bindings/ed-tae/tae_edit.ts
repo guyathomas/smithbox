@@ -401,6 +401,7 @@ export const kinds = {
   'tae/views': 'query',
   'tae/view/state': 'query',
   'tae/view/open': 'edit',
+  'tae/view/restore': 'edit',
   'tae/view/close': 'edit',
   'tae/view/activate': 'edit',
   'tae/view/select-source': 'edit',
@@ -444,6 +445,7 @@ declare module '$lib/api' {
     'tae/views': { args: null; result: Array<TimeActViewInfo> }
     'tae/view/state': { args: OfView; result: TimeActViewState }
     'tae/view/open': { args: null; result: number }
+    'tae/view/restore': { args: null; result: number }
     'tae/view/close': { args: OfView; result: null }
     'tae/view/activate': { args: OfView; result: null }
     'tae/view/select-source': { args: SelectSource; result: number }

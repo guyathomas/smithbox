@@ -281,6 +281,11 @@ menus share the Model Editor preference. Truncation still takes precedence. See 
 The viewport identifies the destination for new objects with its map ID and localized alias. The existing
 indicator switch hides both. See G169.
 
+## Restoring extra views
+
+Restoring extra slots in a saved layout preserves the active view and any pending navigation when
+entering Map, Model or Time Act. Opening a view by hand still activates it. See G170.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

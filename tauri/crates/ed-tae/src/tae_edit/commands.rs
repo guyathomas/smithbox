@@ -20,6 +20,7 @@ pub fn register(r: &mut Registry) {
     r.query("tae/views", views);
     r.query("tae/view/state", state);
     r.edit("tae/view/open", |project, (): ()| TimeActViews::open(project));
+    r.edit("tae/view/restore", |project, (): ()| TimeActViews::restore(project));
     r.edit("tae/view/close", |project, args: OfView| {
         TimeActViews::close(project, args.view)?;
         TimeActFinds::close(project, args.view);

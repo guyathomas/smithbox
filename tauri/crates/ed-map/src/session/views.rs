@@ -196,14 +196,25 @@ impl MapViews {
 
     /// The new view is the active one.
     pub fn open(project: &mut Project) -> Result<u32> {
+        Self::add_view(project, true)
+    }
+
+    /// A link may have selected a target before the shell restores the remaining tabs.
+    pub(crate) fn restore(project: &mut Project) -> Result<u32> {
+        Self::add_view(project, false)
+    }
+
+    fn add_view(project: &mut Project, activate: bool) -> Result<u32> {
         let views = project.parts.get_mut::<Self>()?;
         let free = views.views.iter().position(Option::is_none).unwrap_or(views.views.len());
         if free == views.views.len() {
             views.views.push(None);
         }
         views.views[free] = Some(MapView::default());
-        views.cancel_jump();
-        views.active = free as u32;
+        if activate {
+            views.cancel_jump();
+            views.active = free as u32;
+        }
         emit(project, free as u32, ViewChange::Opened);
         Ok(free as u32)
     }

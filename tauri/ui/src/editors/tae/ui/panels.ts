@@ -6,6 +6,7 @@ import { checkBeforeSave } from './save-check'
 defineViews('tae', {
   list: async (api) => (await api.call('tae/views')).map(({ view }) => view),
   open: (api) => api.call('tae/view/open'),
+  restore: (api) => api.call('tae/view/restore'),
   close: (api, view) => api.call('tae/view/close', { view }),
   onactive: (api, view) => api.call('tae/view/activate', { view }),
 })

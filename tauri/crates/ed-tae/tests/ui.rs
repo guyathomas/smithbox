@@ -127,6 +127,9 @@ fn a_time_act_link_focuses_the_existing_owner_without_replacing_the_other_source
     world.edit(|p| TimeActEditor.navigate(p, &["select", "c3000", "3000"]));
     let selected = world.panels();
     let request = selected["focusRequest"].as_u64().unwrap();
+    assert_eq!(world.call("tae/view/restore", Value::Null).unwrap(), 2);
+    assert_eq!(world.call("tae/views", Value::Null).unwrap()[0]["active"], true);
+    assert_eq!(world.panels()["focusRequest"], request);
     assert_eq!(selected["animation"], animation);
     assert_eq!(second()["source"], player);
     assert_eq!(second()["focusRequest"], Value::Null);

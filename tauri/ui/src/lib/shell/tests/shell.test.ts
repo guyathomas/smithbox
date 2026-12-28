@@ -234,6 +234,42 @@ test('the layout survives a restart', async () => {
   await vi.waitFor(() => expect(panel('param/params@0')).not.toBeNull())
 })
 
+test.each([
+  { existing: [8], restore: true, expected: ['restore'] },
+  { existing: [], restore: true, expected: ['open', 'restore'] },
+  { existing: [8], restore: false, expected: ['open'] },
+])(
+  'a saved slot can preserve a link during layout restoration ($existing, $restore)',
+  async ({ existing, restore, expected }) => {
+    const calls: string[] = []
+    let next = 8 + existing.length
+    const add = (action: string) => async () => {
+      calls.push(action)
+      return next++
+    }
+    await start((program) => {
+      program.addProject('One')
+      program.layout = JSON.stringify({ version: 1, editors: { param: { slots: [0, 3] } } })
+      const how = views.get('param')!
+      how.list = async () => existing
+      how.open = add('open')
+      if (restore) how.restore = add('restore')
+    })
+    await navigate('param/select/0/NpcParam/100')
+    await show('param', 'param/rows@0')
+    const dock = shell.dock!
+    expect(dock.views.map(({ slot, view }) => [slot, view])).toEqual([
+      [0, 8],
+      [3, 9],
+    ])
+    expect(dock.view).toBe(8)
+    expect(calls).toEqual(expected)
+    await dock.addView()
+    expect(dock.view).toBe(10)
+    expect(calls).toEqual([...expected, 'open'])
+  },
+)
+
 test('the views of an editor can share a history', async () => {
   await start((program) => program.addProject('One'))
   await show('param', 'param/rows@0')

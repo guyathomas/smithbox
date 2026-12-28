@@ -152,6 +152,7 @@ pub(super) fn register(r: &mut Registry) {
 
     r.query("map/views", |project, (): ()| views(project));
     r.edit("map/open-view", |project, (): ()| MapViews::open(project));
+    r.edit("map/restore-view", |project, (): ()| MapViews::restore(project));
     r.edit("map/activate-view", |project, args: InView| MapViews::activate(project, args.view));
     r.task("map/close-view", |cx, args: CloseArgs| close_view(&cx, args.view, args.answer));
     r.edit("map/pick", |project, args: PickArgs| {

@@ -107,6 +107,7 @@ export const kinds = {
   'model/views': 'query',
   'model/view/state': 'query',
   'model/view/open': 'edit',
+  'model/view/restore': 'edit',
   'model/view/close': 'edit',
   'model/view/activate': 'edit',
   'model/view/select': 'edit',
@@ -133,6 +134,7 @@ declare module '$lib/api' {
     'model/views': { args: null; result: Array<ModelViewInfo> }
     'model/view/state': { args: OfModelView; result: ModelViewState }
     'model/view/open': { args: null; result: number }
+    'model/view/restore': { args: null; result: number }
     'model/view/close': { args: OfModelView; result: null }
     'model/view/activate': { args: OfModelView; result: null }
     'model/view/select': { args: SelectModelObjects; result: null }

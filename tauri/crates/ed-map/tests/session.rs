@@ -2016,6 +2016,33 @@ fn a_link_waits_until_nothing_loads() {
 }
 
 #[test]
+fn restoring_a_saved_slot_preserves_an_incoming_map_jump() {
+    let world = World::small();
+    world.gate.hold(&[A, B]);
+    let active = || world.read(|p| p.parts.get::<MapViews>().unwrap().active());
+    world.edit(|p| navigate(p, &["select", A, "first"]));
+    world.gate.wait_for(A);
+    let restored = world.call("map/restore-view", json!(null)).unwrap();
+    world.gate.release(A);
+    world.finish_loads();
+    assert_eq!(restored, 1);
+    assert_eq!(active(), 0);
+    let first = world.object(A, "first");
+    assert_eq!(world.selected(0), [first]);
+    assert!(world.selected(1).is_empty());
+
+    // A view added by hand still takes focus and supersedes the pending jump.
+    world.edit(|p| navigate(p, &["idselect", "region", B, "700"]));
+    world.gate.wait_for(B);
+    let opened = world.call("map/open-view", json!(null)).unwrap();
+    world.gate.release(B);
+    world.finish_loads();
+    assert_eq!(opened, 2);
+    assert_eq!(active(), 2);
+    assert_eq!(world.selected(0), [first]);
+}
+
+#[test]
 fn a_queued_jump_survives_an_automatic_load_but_yields_to_a_new_selection() {
     let world = World::small();
     world.gate.hold(&[A, B]);

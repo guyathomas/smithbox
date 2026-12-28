@@ -88,6 +88,8 @@ export interface Views {
   /** Those that are open, as after the page was loaded again. */
   list?: (api: ProjectApi) => Promise<number[]>
   open: (api: ProjectApi) => Promise<number>
+  /** Recreate an extra saved slot without activating it over an incoming link. */
+  restore?: (api: ProjectApi) => Promise<number>
   close: (api: ProjectApi, view: number) => Promise<unknown>
   /** The user went to another view. */
   onactive?: (api: ProjectApi, view: number) => unknown

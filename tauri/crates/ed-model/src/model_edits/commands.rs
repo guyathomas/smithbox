@@ -19,6 +19,7 @@ pub fn register(r: &mut Registry) {
     r.query("model/views", views);
     r.query("model/view/state", state);
     r.edit("model/view/open", |project, (): ()| ModelViews::open(project));
+    r.edit("model/view/restore", |project, (): ()| ModelViews::restore(project));
     r.edit("model/view/close", |project, args: OfView| ModelViews::close(project, args.view));
     r.edit("model/view/activate", |project, args: OfView| ModelViews::activate(project, args.view));
     r.edit("model/view/select", |project, args: SelectObjects| {

@@ -140,6 +140,7 @@ export const kinds = {
   'map/save': 'task',
   'map/views': 'query',
   'map/open-view': 'edit',
+  'map/restore-view': 'edit',
   'map/activate-view': 'edit',
   'map/close-view': 'task',
   'map/pick': 'edit',
@@ -154,6 +155,7 @@ declare module '$lib/api' {
     'map/load-all': { args: LoadAllArgs; result: null }
     'map/views': { args: null; result: Array<ViewInfo> }
     'map/open-view': { args: null; result: number }
+    'map/restore-view': { args: null; result: number }
     'map/activate-view': { args: InView; result: null }
     'map/pick': { args: PickArgs; result: null }
     'map/select': { args: SelectArgs; result: null }
