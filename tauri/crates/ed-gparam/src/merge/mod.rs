@@ -96,7 +96,7 @@ impl Driver for Gparams {
             .any(|file| file.name.eq_ignore_ascii_case(name) && file.extension.eq_ignore_ascii_case(ext)))
     }
 
-    fn files_added(project: &mut Project) -> Result<()> {
+    fn file_added(project: &mut Project, _path: &VfsPath) -> Result<()> {
         GparamViews::files_changed(project, None)
     }
 }

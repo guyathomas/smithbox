@@ -249,7 +249,7 @@ impl Operation<'_> {
     }
 
     /// Deletes the value of a variable from the list that it is in, and corrects the indexes of the variables with a later one.
-    fn delete_listed_value(&mut self, variable: i32, value: &Place, words: &Place) -> Result<()> {
+    pub(super) fn delete_listed_value(&mut self, variable: i32, value: &Place, words: &Place) -> Result<()> {
         let behavior = self.behavior;
         let Some((values, Step::Item(index))) = value.split_last() else { return Ok(()) };
         let list_of = |variable| Some(behavior.variable_type(variable)?.value_list()?.0);

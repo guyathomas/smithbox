@@ -133,8 +133,8 @@ impl HavokBank {
         let in_history = project.docs_in_history();
         let mut needed: BTreeSet<_> = documents.ids().filter(|doc| documents.is_unsaved(*doc)).collect();
         for binder in self.binders.values().filter(|binder| !in_history.contains(&binder.id)) {
-            for (_, doc) in binder.open.iter().filter(|(file, _)| binder.file(**file).is_none()) {
-                needed.remove(doc);
+            for (_, open) in binder.open.iter().filter(|(file, _)| binder.file(**file).is_none()) {
+                needed.remove(&open.doc);
             }
         }
         needed.extend(in_history);

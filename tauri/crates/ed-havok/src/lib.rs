@@ -20,6 +20,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-havok/behavior_editor", behavior_editor::register);
     r.module("ed-havok/behavior_core", behavior_core::register);
     r.module("ed-havok/behavior_ops", behavior_ops::register);
+    r.module("ed-havok/merge", behavior_ops::merge::register);
     r.module("ed-havok/behavior_tools", behavior_tools::register);
     r.module("ed-havok/behavior_ui", behavior_ui::register);
     r.module("ed-havok/bhv_backend", bhv_backend::register);

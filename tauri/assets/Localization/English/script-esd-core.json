@@ -1,6 +1,8 @@
 {
   "Entries": [
     { "Key": "ESD_Core_Being_Saved", "Text": "The ESD files are being saved. Try again when that is done." },
+    { "Key": "ESD_Core_Changed_On_Disk", "Text": "The scripts in {0} changed outside Smithbox. Your edits are still open. Check the file on disk before saving again." },
+    { "Key": "ESD_Core_Unsupported_Name", "Text": "A script name cannot be stored in {0} without changing it. Choose a name supported by the binder's text encoding." },
     { "Key": "ESD_Text_Too_Deep", "Text": "The expression has too many levels of brackets or operators." }
   ]
 }

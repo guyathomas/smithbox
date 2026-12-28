@@ -431,6 +431,281 @@ fn names_with_folders() {
     assert_eq!(saved.iter().map(|file| file.id).collect::<Vec<_>>(), [0, 1, 2, 3, 4, 5, 6]);
 }
 
+#[test]
+fn a_completed_compression_does_not_make_that_member_part_of_an_unrelated_rename() {
+    let path = format!("project{CHARACTERS}");
+    let data = binder(&[("a.hkx", vanilla()), ("b.hkx", vanilla())]);
+    let world = World::new(&[(path.clone(), data)].into());
+    let target = world.folder.join(path);
+    world.open(CHARACTERS);
+    let [a, b] = ["a.hkx", "b.hkx"].map(|name| world.uid(CHARACTERS, name));
+    world.change(CHARACTERS, FileChange::Compress(vec![a])).unwrap();
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    world.change(CHARACTERS, FileChange::Rename { file: b, name: "renamed".to_owned() }).unwrap();
+    let mut outside = Bnd4::from_bytes(&fs::read(&target).unwrap()).unwrap();
+    let compression = sb_containers::decompress(&outside.files[0].bytes).unwrap().1;
+    let newer = sb_containers::compress(b"newer", compression).unwrap();
+    outside.files[0].bytes.clone_from(&newer);
+    fs::write(&target, outside.to_bytes().unwrap()).unwrap();
+    let report = world.save(SaveScope::All);
+    assert_eq!((report.saved.len(), report.failed.len()), (1, 0), "{report:?}");
+    let saved = world.saved(CHARACTERS);
+    assert_eq!(saved[0].bytes, newer);
+    assert_eq!(saved[1].name.as_deref(), Some("renamed.hkx"));
+}
+
+#[test]
+fn a_later_list_action_cannot_adopt_a_competing_file_while_a_rename_is_pending() {
+    let path = format!("project{CHARACTERS}");
+    let original = binder(&[("a.hkx", vanilla()), ("b.hkx", vanilla())]);
+    let world = World::new(&[(path.clone(), original.clone())].into());
+    let target = world.folder.join(path);
+    world.open(CHARACTERS);
+    let id = world.uid(CHARACTERS, "a.hkx");
+    world.change(CHARACTERS, FileChange::Rename { file: id, name: "renamed".to_owned() }).unwrap();
+    let outside = binder(&[("a.hkx", b"replacement".to_vec()), ("b.hkx", vanilla())]);
+    fs::write(&target, &outside).unwrap();
+    world.change(CHARACTERS, FileChange::Delete(vec![id])).unwrap();
+    let report = world.save(SaveScope::All);
+    assert_eq!((report.saved.len(), report.failed.len()), (0, 1), "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&target).unwrap(), outside);
+    fs::write(&target, original).unwrap();
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    assert_eq!(world.saved(CHARACTERS).len(), 1);
+}
+
+#[test]
+fn a_changed_unopened_member_is_never_deleted_renamed_or_recompressed() {
+    let original = vanilla();
+    for kind in ["delete", "rename", "compress"] {
+        let files = |member: &[u8], other: &[u8]| binder(&[("a.hkx", member.to_vec()), ("notes", other.to_vec())]);
+        let path = format!("project{CHARACTERS}");
+        let world = World::new(&[(path.clone(), files(&original, b"old"))].into());
+        let target = world.folder.join(path);
+        world.open(CHARACTERS);
+        let id = world.uid(CHARACTERS, "a.hkx");
+        let action = match kind {
+            "delete" => FileChange::Delete(vec![id]),
+            "rename" => FileChange::Rename { file: id, name: "b".to_owned() },
+            _ => FileChange::Compress(vec![id]),
+        };
+        world.change(CHARACTERS, action).unwrap();
+        let mut replacement = original.clone();
+        replacement[0] ^= 1;
+        let conflict = || {
+            let outside = files(&replacement, b"new");
+            fs::write(&target, &outside).unwrap();
+            let report = world.save(SaveScope::All);
+            assert_eq!((report.saved.len(), report.failed.len()), (0, 1), "{kind}: {report:?}");
+            assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+            assert_eq!(fs::read(&target).unwrap(), outside);
+            assert_eq!(world.unsaved().len(), 1);
+        };
+        conflict();
+        fs::write(&target, files(&original, b"new")).unwrap();
+        assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+        assert_eq!(world.saved(CHARACTERS).last().unwrap().bytes, b"new");
+        world.undo();
+        assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+        let restored = world.saved(CHARACTERS);
+        assert_eq!(restored[0].name.as_deref(), Some("a.hkx"));
+        assert_eq!(restored[0].bytes, original);
+        world.redo();
+        conflict();
+    }
+}
+
+#[test]
+fn undo_of_a_saved_insert_cannot_delete_a_newer_unopened_file() {
+    let path = format!("project{CHARACTERS}");
+    let world = World::new(&[(path.clone(), binder(&[("a.hkx", vanilla())]))].into());
+    let target = world.folder.join(path);
+    world.open(CHARACTERS);
+    world.change(CHARACTERS, FileChange::Insert(vec![("added.hkx".to_owned(), vanilla())])).unwrap();
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    let original = fs::read(&target).unwrap();
+    world.undo();
+    let outside = binder(&[("a.hkx", vanilla()), ("added.hkx", b"replacement".to_vec())]);
+    fs::write(&target, &outside).unwrap();
+    let report = world.save(SaveScope::All);
+    assert_eq!((report.saved.len(), report.failed.len()), (0, 1), "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&target).unwrap(), outside);
+    fs::write(&target, original).unwrap();
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    assert_eq!(world.saved(CHARACTERS).len(), 1);
+}
+
+#[test]
+fn an_unopened_file_cannot_be_deleted_or_renamed_through_a_new_duplicate() {
+    for deleting in [true, false] {
+        let path = format!("project{CHARACTERS}");
+        let original = binder(&[("a.hkx", vanilla()), ("b.hkx", vanilla())]);
+        let world = World::new(&[(path.clone(), original.clone())].into());
+        world.open(CHARACTERS);
+        let id = world.uid(CHARACTERS, "a.hkx");
+        let change = if deleting {
+            FileChange::Delete(vec![id])
+        } else {
+            FileChange::Rename { file: id, name: "renamed".to_owned() }
+        };
+        world.change(CHARACTERS, change).unwrap();
+        let target = world.folder.join(path);
+        let mut current = Bnd4::from_bytes(&original).unwrap();
+        let added = BinderFile::new(FileFlags::FLAG1, 9, Some("a.hkx".to_owned()), b"outside".to_vec());
+        current.files.insert(0, added);
+        let outside = current.to_bytes().unwrap();
+        fs::write(&target, &outside).unwrap();
+        let report = world.save(SaveScope::All);
+        assert_eq!((report.saved.len(), report.failed.len()), (0, 1), "{report:?}");
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(fs::read(&target).unwrap(), outside);
+        assert_eq!(world.unsaved().len(), 1);
+
+        fs::write(&target, original).unwrap();
+        assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+        world.undo();
+        assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+        let restored = world.saved(CHARACTERS);
+        assert_eq!(restored.len(), 2);
+        assert_eq!(restored[0].name.as_deref(), Some("a.hkx"));
+        assert_eq!(restored[0].bytes, vanilla());
+    }
+}
+
+#[test]
+fn a_pending_insert_respects_an_existing_members_new_id_and_flags() {
+    let path = format!("project{CHARACTERS}");
+    let original = binder(&[("a.hkx", vanilla()), ("b.hkx", vanilla())]);
+    let world = World::new(&[(path.clone(), original.clone())].into());
+    world.open(CHARACTERS);
+    world.change(CHARACTERS, FileChange::Insert(vec![("new.hkx".to_owned(), vanilla())])).unwrap();
+    let target = world.folder.join(path);
+    let mut current = Bnd4::from_bytes(&original).unwrap();
+    current.files[0].id = 2;
+    current.files[0].flags = FileFlags::FLAG2;
+    let outside = current.to_bytes().unwrap();
+    fs::write(&target, &outside).unwrap();
+    let report = world.save(SaveScope::All);
+    assert_eq!((report.saved.len(), report.failed.len()), (0, 1), "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&target).unwrap(), outside);
+
+    current.files[0].id = 9;
+    fs::write(&target, current.to_bytes().unwrap()).unwrap();
+    for step in 0..3 {
+        match step {
+            1 => world.undo(),
+            2 => world.redo(),
+            _ => {}
+        }
+        assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+        let saved = world.saved(CHARACTERS);
+        assert_eq!(saved[0].id, 9);
+        assert_eq!(saved[0].flags, FileFlags::FLAG2);
+    }
+    world.change(CHARACTERS, FileChange::Insert(vec![("next.hkx".to_owned(), vanilla())])).unwrap();
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    assert_eq!(world.saved(CHARACTERS).last().unwrap().id, 10);
+}
+
+#[test]
+fn an_external_addition_cannot_take_a_pending_insert_id_or_name() {
+    let mut initial = Bnd4::from_bytes(&binder(&[("a.hkx", vanilla()), ("b.hkx", vanilla())])).unwrap();
+    // Duplicate IDs already in the binder should remain as they are.
+    initial.files[1].id = 0;
+    let path = format!("project{CHARACTERS}");
+    let world = World::new(&[(path.clone(), initial.to_bytes().unwrap())].into());
+    let path = world.folder.join(path);
+    world.open(CHARACTERS);
+    world.change(CHARACTERS, FileChange::Insert(vec![("new.hkx".to_owned(), vanilla())])).unwrap();
+    let outside = |id, name: &str| {
+        let mut changed = initial.clone();
+        changed.files.push(BinderFile::new(FileFlags::FLAG1, id, Some(name.to_owned()), b"outside".to_vec()));
+        let data = changed.to_bytes().unwrap();
+        fs::write(&path, &data).unwrap();
+        data
+    };
+    for (id, name) in [(1, "other.hkx"), (99, "NEW.hkx")] {
+        let before = outside(id, name);
+        let report = world.save(SaveScope::All);
+        assert_eq!((report.saved.len(), report.failed.len()), (0, 1), "{report:?}");
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(fs::read(&path).unwrap(), before);
+        assert_eq!(world.unsaved().len(), 1);
+    }
+
+    outside(99, "other.hkx");
+    for step in 0..3 {
+        match step {
+            1 => world.undo(),
+            2 => world.redo(),
+            _ => {}
+        }
+        assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+        let saved = world.saved(CHARACTERS);
+        let ids: Vec<_> = saved.iter().map(|file| file.id).collect();
+        assert_eq!(ids, if step == 1 { vec![0, 0, 99] } else { vec![0, 0, 1, 99] });
+        assert_eq!(saved.last().unwrap().bytes, b"outside");
+    }
+}
+
+#[test]
+fn a_rename_cannot_shadow_an_entry_added_after_the_edit() {
+    let path = format!("project{CHARACTERS}");
+    let world = World::new(&[(path.clone(), binder(&[("a.hkx", vanilla())]))].into());
+    world.open(CHARACTERS);
+    let file = world.uid(CHARACTERS, "a.hkx");
+    world.change(CHARACTERS, FileChange::Rename { file, name: "new".to_owned() }).unwrap();
+    let target = world.folder.join(path);
+    let outside = binder(&[("a.hkx", vanilla()), ("NEW.hkx", b"outside".to_vec())]);
+    fs::write(&target, &outside).unwrap();
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&target).unwrap(), outside);
+    world.undo();
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    let saved = world.saved(CHARACTERS);
+    assert_eq!(saved[0].name.as_deref(), Some("a.hkx"));
+    assert_eq!(saved[1].bytes, b"outside");
+}
+
+#[test]
+fn an_insert_cannot_reuse_the_maximum_id_when_the_next_id_would_overflow() {
+    let mut initial = Bnd4::from_bytes(&binder(&[("a.hkx", vanilla())])).unwrap();
+    initial.files[0].id = i32::MAX;
+    let world = World::new(&[(format!("project{CHARACTERS}"), initial.to_bytes().unwrap())].into());
+    world.open(CHARACTERS);
+    let insert = FileChange::Insert(vec![("new.hkx".to_owned(), vanilla())]);
+    assert_eq!(world.change(CHARACTERS, insert).unwrap_err().code, ErrorCode::Refused);
+    assert!(world.unsaved().is_empty());
+    assert_eq!(world.names(CHARACTERS), ["a.hkx"]);
+}
+
+#[test]
+fn restoring_a_file_in_a_names_only_binder_keeps_an_unrelated_addition() {
+    let mut initial = Bnd4::from_bytes(&binder(&[("a.hkx", vanilla()), ("b.hkx", vanilla())])).unwrap();
+    initial.format = sb_containers::binder::Format::NAMES2;
+    let path = format!("project{CHARACTERS}");
+    let world = World::new(&[(path.clone(), initial.to_bytes().unwrap())].into());
+    world.open(CHARACTERS);
+    let first = world.uid(CHARACTERS, "a.hkx");
+    world.change(CHARACTERS, FileChange::Delete(vec![first])).unwrap();
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    let path = world.folder.join(path);
+    let mut outside = Bnd4::from_bytes(&fs::read(&path).unwrap()).unwrap();
+    outside.files.push(BinderFile::new(FileFlags::FLAG1, -1, Some("notes".to_owned()), b"outside".to_vec()));
+    fs::write(&path, outside.to_bytes().unwrap()).unwrap();
+    world.undo();
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    let saved = world.saved(CHARACTERS);
+    assert_eq!(saved.len(), 3);
+    assert!(saved.iter().all(|file| file.id == -1));
+    assert_eq!(saved[0].name.as_deref(), Some("a.hkx"));
+    assert_eq!(saved[2].bytes, b"outside");
+}
+
 /// All files with the name of a chosen one are changed with it, except by a deletion.
 #[test]
 fn files_with_the_same_name() {
@@ -892,6 +1167,67 @@ fn closes_what_nothing_needs() {
 }
 
 #[test]
+fn opening_a_surviving_duplicate_during_deletion_keeps_it_editable() {
+    let data = binder(&[("a.hkx", vanilla()), ("a.hkx", vanilla())]);
+    let world = World::new(&[(format!("project{CHARACTERS}"), data)].into());
+    world.open(CHARACTERS);
+    let first = world.uid(CHARACTERS, "a.hkx");
+    world.change(CHARACTERS, FileChange::Delete(vec![first])).unwrap();
+    let survivor = world.uid(CHARACTERS, "a.hkx");
+    assert_ne!(first, survivor);
+    let files = world.read_files();
+    let cx = world.cx();
+    files.before_write(move |_| open_file(&cx, None, survivor).map(drop));
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    files.before_write(|_| Ok(()));
+    world.rename_variant(survivor, "survivor");
+    let next = world.save(SaveScope::All);
+    assert_eq!(next.saved.len(), 1, "{next:?}");
+    assert_eq!(saved_name(&world, CHARACTERS, "a.hkx"), "survivor");
+}
+
+#[test]
+fn opening_a_file_during_insertion_or_compression_keeps_it_editable() {
+    for insert in [true, false] {
+        let data = binder(&[("a.hkx", vanilla())]);
+        let world = World::new(&[(format!("project{CHARACTERS}"), data)].into());
+        world.open(CHARACTERS);
+        let uid = if insert {
+            world.change(CHARACTERS, FileChange::Insert(vec![("new.hkx".to_owned(), vanilla())])).unwrap()[0]
+        } else {
+            let uid = world.uid(CHARACTERS, "a.hkx");
+            world.change(CHARACTERS, FileChange::Compress(vec![uid])).unwrap();
+            uid
+        };
+        let files = world.read_files();
+        let cx = world.cx();
+        files.before_write(move |_| open_file(&cx, None, uid).map(drop));
+        let first = world.save(SaveScope::All);
+        assert_eq!(first.saved.len(), 1, "{first:?}");
+        files.before_write(|_| Ok(()));
+        world.rename_variant(uid, "changed");
+        let next = world.save(SaveScope::All);
+        assert_eq!(next.saved.len(), 1, "insert={insert}: {next:?}");
+        let name = if insert { "new.hkx" } else { "a.hkx.dcx" };
+        assert_eq!(saved_name(&world, CHARACTERS, name), "changed");
+    }
+}
+
+#[test]
+fn a_changed_game_member_cannot_redirect_the_first_project_save() {
+    let source = format!("game{CHARACTERS}");
+    let data = binder(&[("a.hkx", vanilla())]);
+    let world = World::new(&[(source.clone(), data)].into());
+    world.open(CHARACTERS);
+    world.rename_variant(world.uid(CHARACTERS, "a.hkx"), "changed");
+    fs::write(world.folder.join(source), binder(&[("a.hkx", b"replacement".to_vec())])).unwrap();
+    let report = world.save(SaveScope::All);
+    assert_eq!((report.saved.len(), report.failed.len()), (0, 1), "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert!(!world.folder.join(format!("project{CHARACTERS}")).exists());
+}
+
+#[test]
 fn saves_of_a_view() {
     let world = World::of_fixture();
     let current = SaveScope::Current { view: LIST.view };
@@ -920,6 +1256,7 @@ fn saves_of_a_view() {
     world.host.shared.update::<Settings, _>(|all| all.havok_editor.HavokEditor_Allow_Unmodified_Save = true);
     world.save(current);
     assert!(on_disk.exists());
+    assert_eq!(saved_name(&world, BEHAVIORS, "c0000.hkx"), "y");
     world.edit(|project| {
         HavokEditor::Havok.mark_unsaved(project);
         Ok(())

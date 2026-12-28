@@ -3,11 +3,12 @@
 use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
+use parking_lot::Mutex;
 use sb_contract::{AppError, DocId, Part, Result, VanillaStatus};
 use sb_edit::IdBlocks;
 use sb_project::vfs::VfsPath;
 
-use super::model::{Animation, Event, Ids, TimeActEntry};
+use super::model::{Animation, Event, Ids, TimeActEntry, TimeActFile};
 use super::objects::Removed;
 use super::rules::{SourceKind, SourceRules};
 use super::vanilla::{AnimationDiff, DiffCache, EntryDiff, VanillaSource};
@@ -65,6 +66,10 @@ pub struct OpenSource {
     pub doc: DocId,
     /// By binder ID.
     pub(super) entries: Vec<TimeActEntry>,
+    /// The members this editor loaded or last wrote, including those since taken out for deletion.
+    pub(super) stored: StoredActs,
+    /// Each binder's copy of a clip as seen when its merge was reviewed.
+    pub(super) reviewed: HashMap<i64, StoredClips>,
     /// Animation files that were imported, by their full IDs. The next save writes them.
     pub(super) pending: BTreeMap<i64, Arc<PendingAnimationFile>>,
     /// Time acts were added, removed or renamed.
@@ -87,6 +92,19 @@ pub struct PendingAnimationFile {
     pub bytes: Vec<u8>,
     /// The binders it goes into.
     pub binders: Vec<VfsPath>,
+}
+
+/// A save writes binders independently. A successful write advances that binder's baseline
+/// immediately, even if a later binder fails and the document stays unsaved.
+pub(super) type StoredActs = Arc<Mutex<Vec<TimeActFile>>>;
+pub(super) type StoredClips = Arc<Mutex<Vec<ReviewedClip>>>;
+
+#[derive(Debug, Clone)]
+pub(crate) struct ReviewedClip {
+    pub binder: VfsPath,
+    pub name: Option<String>,
+    /// None when the merge would add this member.
+    pub bytes: Option<Arc<[u8]>>,
 }
 
 /// Whether something changed since it was saved.
@@ -235,6 +253,8 @@ impl OpenSource {
     pub(super) fn new(doc: DocId, entries: Vec<TimeActEntry>) -> Self {
         Self {
             doc,
+            stored: Arc::new(Mutex::new(entries.iter().map(|entry| entry.file.clone()).collect())),
+            reviewed: HashMap::new(),
             entries,
             pending: BTreeMap::new(),
             structure: Mark::default(),
@@ -306,6 +326,21 @@ impl OpenSource {
 }
 
 impl TimeActBanks {
+    pub(crate) fn remember_clip(
+        &mut self,
+        source: u32,
+        id: i64,
+        copies: &[ReviewedClip],
+        was_pending: bool,
+    ) -> Result<()> {
+        let open = self.open_mut(source).ok_or_else(gone)?;
+        // When a pending import was compared, the newer bytes on disk were never reviewed.
+        if !was_pending || !open.reviewed.contains_key(&id) {
+            open.reviewed.insert(id, Arc::new(Mutex::new(copies.to_vec())));
+        }
+        Ok(())
+    }
+
     pub(super) fn new(scan: Scan) -> Self {
         Self { scan, ..Self::default() }
     }

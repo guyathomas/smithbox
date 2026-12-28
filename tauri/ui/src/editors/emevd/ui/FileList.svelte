@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { ListRow } from '$lib/api'
   import { Alias, EmptyState, ErrorPanel, Icon, IconButton, t, tooltip, VanillaMark, VirtualList } from '$lib/kit'
+  import { mergeFromFile } from '$lib/merge/from-file'
   import { defineMenus, settingsOf } from '$lib/shell'
   import AliasField from './AliasField.svelte'
   import Header from './Header.svelte'
@@ -25,7 +26,14 @@
     const file = panel?.file?.file
     return file === undefined ? undefined : () => run(list!.reveal(file))
   })
-  defineMenus({ editor: 'emevd', file: () => saveSettings(settings) })
+  defineMenus({
+    editor: 'emevd',
+    file: () => [
+      mergeFromFile(api, view, 'emevd', 'EmevdEditor', 'EMEVD_Merge_From_File_Action', ['emevd', 'dcx']),
+      '-',
+      ...saveSettings(settings),
+    ],
+  })
 
   let named = $state.raw<ListRow>()
 </script>

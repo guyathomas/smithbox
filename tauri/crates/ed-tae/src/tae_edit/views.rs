@@ -214,6 +214,7 @@ impl TimeActViews {
         }
         // A live value of it is taken back while the view is still there
         project.forget(history(view))?;
+        crate::merge::forget(project, view);
         show(project, view, None)?;
         let views = project.parts.get_mut::<Self>()?;
         views.views[view as usize] = None;
@@ -352,7 +353,7 @@ impl TimeActViews {
     }
 
     /// Drops what isn't there any more from every selection. Every action that takes something out calls it.
-    pub(super) fn prune(project: &mut Project) -> Result<()> {
+    pub(crate) fn prune(project: &mut Project) -> Result<()> {
         Self::update_all(project, |banks, view| {
             let is_shown = |uid| banks.find_entry(uid).ok().map(|(source, _)| source.uid) == view.source;
             let Some(uid) = view.entry.filter(|uid| is_shown(*uid)) else {

@@ -64,7 +64,7 @@ fn add<D: Driver>(cx: &TaskContext, args: &Add, path: &str) -> Result<()> {
             }
         }
         project.update_unsaved();
-        D::files_added(project)
+        D::file_added(project, target)
     })
 }
 
@@ -74,7 +74,13 @@ pub(super) fn add_files<D: Driver>(cx: TaskContext, args: Add) -> Result<Applied
     for (i, path) in args.paths.iter().enumerate() {
         cx.progress(i, args.paths.len())?;
         match add::<D>(&cx, &args, path) {
-            Ok(()) => count += 1,
+            Ok(()) => {
+                count += 1;
+                match VfsPath::new(path).and_then(|file| D::index_added(&cx, &file)) {
+                    Ok(notes) => messages.extend(notes),
+                    Err(error) => messages.push(format!("{path}: {}", error.message)),
+                }
+            }
             Err(error) => messages.push(format!("{path}: {}", error.message)),
         }
     }

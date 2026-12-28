@@ -86,11 +86,15 @@ pub struct World {
 
 impl World {
     pub fn new() -> Self {
+        Self::with_files(files())
+    }
+
+    pub fn with_files(entries: Vec<(String, Vec<u8>)>) -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let name = format!("esd-ui-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
         let folder = std::env::temp_dir().join(name);
         fs::create_dir_all(folder.join("project")).unwrap();
-        for (path, data) in files() {
+        for (path, data) in entries {
             fs::create_dir_all(folder.join(&path).parent().unwrap()).unwrap();
             fs::write(folder.join(path), data).unwrap();
         }

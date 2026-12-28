@@ -15,7 +15,7 @@ mod templates;
 
 use sb_contract::{HistoryId, Registry};
 
-pub(crate) use show::show_target;
+pub(crate) use show::{show_object, show_target};
 
 use crate::bank::BEHAVIOR;
 use crate::behavior_core::KeptTarget;
@@ -35,6 +35,7 @@ pub fn register(r: &mut Registry) {
 /// What the tools keep for a view. It stays when the view shows another file.
 #[derive(Debug, Default)]
 pub(crate) struct ToolState {
+    pub merge: crate::behavior_ops::merge::Work,
     /// What to show once the file that is asked for is read.
     pub target: Option<(ShowHavok, KeptTarget)>,
     scans: scans::Scans,

@@ -205,13 +205,13 @@ impl AnyBinder {
         format: &BinderFormat,
         deflate: bool,
         damaged: &dyn Fn() -> AppError,
-        change: impl FnOnce(&mut Vec<BinderFile>),
+        change: impl FnOnce(&mut Vec<BinderFile>) -> Result<()>,
     ) -> Result<()> {
         match self.files().iter().position(|file| is_anibnd(file.name.as_deref())) {
-            None => change(self.files()),
+            None => change(self.files())?,
             Some(at) => {
                 let mut nested = Self::new(&self.files()[at].bytes, format)?;
-                change(nested.files());
+                change(nested.files())?;
                 if deflate {
                     nested.replace_krak();
                 }
@@ -302,10 +302,13 @@ mod tests {
         };
         let damaged = || AppError::internal("");
         // New files take the type of those beside them
-        let add = |files: &mut Vec<BinderFile>| files.push(file(3, "c.hkx", DcxType::DcxKrak));
+        let add = |files: &mut Vec<BinderFile>| {
+            files.push(file(3, "c.hkx", DcxType::DcxKrak));
+            Ok(())
+        };
         binder.change(&format, false, &damaged, add).unwrap();
         assert_eq!(types(&mut binder), (DcxType::DcxKrakMax, vec![DcxType::DcxKrak, DcxType::Zlib, DcxType::DcxKrak]));
-        binder.change(&format, true, &damaged, |_| ()).unwrap();
+        binder.change(&format, true, &damaged, |_| Ok(())).unwrap();
         let deflate = DcxType::DcxDflt11000_44_9_15;
         assert_eq!(types(&mut binder), (deflate, vec![deflate, DcxType::Zlib, deflate]));
     }

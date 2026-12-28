@@ -1,6 +1,6 @@
 //! Which event files a project has, and the editor as the host knows it (`Data/EmevdData.cs`, `Data/EmevdBank.cs`).
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::fs;
 use std::sync::Arc;
 
@@ -18,7 +18,7 @@ use sb_scripts::emevd::EmevdCatalog;
 use sb_settings::settings::json;
 use sb_settings::{Assets, Settings};
 
-use super::data::{EmevdData, EventFile, GameCopy, InRegulation, Source};
+use super::data::{EmevdData, EventFile, GameCopy, InRegulation, RegulationMember, Source};
 use super::reading::{ids_for, in_parallel, open, options_of, Job};
 use super::{saving, text_of, words};
 use crate::ui::EmevdViews;
@@ -27,7 +27,7 @@ use crate::ui::EmevdViews;
 pub(super) const EDITOR: &str = "emevd";
 
 /// Dark Souls II has its event files in here.
-pub(super) const REGULATION: &str = "enc_regulation.bnd.dcx";
+pub(crate) const REGULATION: &str = "enc_regulation.bnd.dcx";
 
 /// Finds the event files and reads the shared ones, so that links to their events work at once. The others are read by
 /// [`read_files`](super::read_files). A second call replaces everything, also what is unsaved.
@@ -109,10 +109,11 @@ pub fn unload(project: &mut Project) -> Result<()> {
     project.parts.remove::<EmevdData>();
     project.parts.remove::<EmevdViews>();
     crate::tools::forget_all(project);
+    crate::merge::unload(project);
     Ok(())
 }
 
-fn load_catalog(game: ProjectType, text: &Text) -> Result<EmevdCatalog> {
+pub(crate) fn load_catalog(game: ProjectType, text: &Text) -> Result<EmevdCatalog> {
     let path = Assets::path(&format!("EMEVD/Layouts/{game:?}.json"));
     let read = || -> Result<_> { Ok(EmevdCatalog::from_json(&json::decode(&fs::read(&path)?))?) };
     read().map_err(|error| {
@@ -182,12 +183,27 @@ fn ordinal_key(name: &str) -> Vec<u16> {
 }
 
 /// A regulation of Dark Souls II with its event files: their names, and what is in them.
-fn read_regulation(
+pub(crate) fn read_regulation(
     fs: &dyn FileSystem,
     game: ProjectType,
     options: &ReadOptions,
     text: &Text,
 ) -> Result<Vec<(String, Arc<[u8]>)>> {
+    Ok(selected_entries(fs, game, options, text)?.into_iter().map(|file| (file.name, file.data)).collect())
+}
+
+struct Selected {
+    name: String,
+    data: Arc<[u8]>,
+    member: RegulationMember,
+}
+
+fn selected_entries(
+    fs: &dyn FileSystem,
+    game: ProjectType,
+    options: &ReadOptions,
+    text: &Text,
+) -> Result<Vec<Selected>> {
     let path = VfsPath::new(REGULATION)?;
     let read = || -> Result<_> {
         let data = fs.try_read(&path)?;
@@ -198,12 +214,22 @@ fn read_regulation(
     let binder = read().inspect_err(|error| {
         tracing::error!("{} {error}", text("EMEVD_Data_Log_Failed_to_Read_File", &[path.as_str()]));
     })?;
-    let mut seen = HashSet::new();
-    let entries = binder.files.into_iter().filter_map(|entry| {
-        let name = entry_name(entry.name.as_deref()?)?;
-        seen.insert(to_lower_invariant(name)).then(|| (name.to_owned(), entry.bytes.into()))
-    });
-    Ok(entries.collect())
+    let mut seen = HashMap::<String, usize>::new();
+    let mut entries = Vec::<Selected>::new();
+    for entry in binder.files {
+        let Some(path) = entry.name else { continue };
+        let Some(name) = entry_name(&path) else { continue };
+        let key = to_lower_invariant(name);
+        if let Some(&first) = seen.get(&key) {
+            entries[first].member.occurrences += 1;
+            continue;
+        }
+        seen.insert(key, entries.len());
+        let name = name.to_owned();
+        let member = RegulationMember { path, id: entry.id, occurrences: 1 };
+        entries.push(Selected { name, data: entry.bytes.into(), member });
+    }
+    Ok(entries)
 }
 
 /// The name of an event file in the regulation, without its folder. `None` for other files.
@@ -218,13 +244,13 @@ fn in_regulation(
     text: &Text,
 ) -> Result<Vec<EventFile>> {
     let path = VfsPath::new(REGULATION)?;
-    let mut entries = read_regulation(files.fs(), game, options, text)?;
+    let mut entries = selected_entries(files.fs(), game, options, text)?;
     // Without a regulation of the project all are the game's
     let vanilla = files.project().exists(&path).then(|| read_regulation(files.vanilla(), game, options, text));
     let vanilla: Option<Result<HashMap<_, _>>> =
         vanilla.map(|entries| Ok(entries?.into_iter().map(|(name, data)| (to_lower_invariant(&name), data)).collect()));
-    entries.sort_by_cached_key(|(name, _)| ordinal_key(stem_of(name)));
-    let file = |(index, (name, data)): (usize, (String, Arc<[u8]>))| {
+    entries.sort_by_cached_key(|entry| ordinal_key(stem_of(&entry.name)));
+    let file = |(index, Selected { name, data, member }): (usize, Selected)| {
         let vanilla = match &vanilla {
             None => GameCopy::Found(data.clone()),
             Some(Err(_)) => GameCopy::Unreadable,
@@ -242,7 +268,7 @@ fn in_regulation(
         };
         let path = path.join(&name)?;
         let stem = stem_of(&name).to_owned();
-        Ok(new_file(index, &stem, path, Source::Regulation(InRegulation { data, vanilla }), is_ours))
+        Ok(new_file(index, &stem, path, Source::Regulation(InRegulation { data, vanilla, member }), is_ours))
     };
     entries.into_iter().enumerate().map(file).collect()
 }
@@ -306,4 +332,51 @@ impl Editor for EmevdEditor {
     fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
         EmevdViews::navigate(project, command)
     }
+}
+
+/// The source of one event file, including the game's copy where this is a binder entry. Cloned
+/// under the project lock. Unopened files are then read without holding up other editors.
+#[derive(Clone)]
+pub(crate) struct Input {
+    path: VfsPath,
+    source: Source,
+}
+
+impl Input {
+    pub fn of(file: &EventFile) -> Self {
+        Self { path: file.path.clone(), source: file.source.clone() }
+    }
+
+    /// The game locator may list a file from its manifest which is absent in this installation.
+    pub fn exists(&self, files: &ProjectFiles) -> bool {
+        matches!(&self.source, Source::Regulation(_)) || files.fs().exists(&self.path)
+    }
+
+    pub fn stored(&self, files: &ProjectFiles) -> Result<Arc<[u8]>> {
+        match &self.source {
+            Source::Loose { .. } => files.fs().read(&self.path),
+            Source::Regulation(entry) => Ok(entry.data.clone()),
+        }
+    }
+
+    pub fn vanilla(&self, files: &ProjectFiles) -> Result<Option<Arc<[u8]>>> {
+        match &self.source {
+            Source::Loose { .. } => files.vanilla().try_read(&self.path),
+            Source::Regulation(entry) => match &entry.vanilla {
+                GameCopy::Found(bytes) => Ok(Some(bytes.clone())),
+                GameCopy::Missing => Ok(None),
+                GameCopy::Unreadable => Err(AppError::invalid("Could not read the game's regulation")),
+            },
+        }
+    }
+}
+
+/// Adds only this file. Reloading the editor would lose changes in its other documents.
+pub(crate) fn add_loose(project: &mut Project, path: &VfsPath) -> Result<()> {
+    let (name, _) = sb_core::merge::source::parts(path.file_name());
+    let file = new_file(project.new_id() as usize, name, path.clone(), Source::Loose { names: None }, true);
+    let data = project.parts.get_mut::<EmevdData>()?;
+    data.files.push(file);
+    data.files.sort_by_cached_key(|file| (group_of(&to_lower_invariant(&file.name)), ordinal_key(&file.name)));
+    EmevdViews::files_changed(project)
 }

@@ -180,6 +180,7 @@ impl FxViews {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
         project.forget(history(view))?;
+        crate::merge::forget(project, view);
         crate::core::close_unused(project)?;
         emit(project, view, ViewChange::Closed);
         Ok(())
@@ -222,7 +223,7 @@ impl FxViews {
         Ok(())
     }
 
-    fn select_version(project: &mut Project, view: u32, doc: DocId) -> Result<()> {
+    pub(crate) fn select_version(project: &mut Project, view: u32, doc: DocId) -> Result<()> {
         project.parts.get::<FxBank>()?.entry(doc)?;
         project.take_back()?;
         Self::show(project, view, Some(doc))?;

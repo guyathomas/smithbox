@@ -280,6 +280,7 @@ impl EmevdViews {
         }
         project.parts.get_mut::<EmevdData>()?.show(view, None);
         crate::tools::forget(project, view);
+        crate::merge::forget(project, view);
         project.forget(history(view))?;
         emit(project, view, ViewChange::Closed);
         Ok(())
@@ -473,6 +474,24 @@ impl EmevdViews {
             true => Self::change(project, view, ViewChange::Active, |view| view.link = Some(link)),
             false => Ok(()),
         }
+    }
+
+    pub(crate) fn files_changed(project: &Project) -> Result<()> {
+        for (view, _) in project.parts.get::<Self>()?.open_views() {
+            emit(project, view, ViewChange::Filter);
+        }
+        Ok(())
+    }
+
+    pub(crate) fn show_link(project: &mut Project, view: u32, file: u32, event: Option<i64>) -> Result<()> {
+        let target = EmevdData::of(project)?.file(file)?;
+        let Some(event) = event else { return Self::select_file(project, view, file) };
+        let link = Link { event, line: None };
+        if target.content().is_some() {
+            return Self::follow(project, view, file, link);
+        }
+        Self::select_file(project, view, file)?;
+        Self::change(project, view, ViewChange::Active, |view| view.link = Some(link))
     }
 
     fn follow(project: &mut Project, view: u32, file: u32, link: Link) -> Result<()> {

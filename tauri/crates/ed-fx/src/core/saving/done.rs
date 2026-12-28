@@ -98,8 +98,10 @@ impl Save {
     }
 
     fn note_resources(&self, bank: &mut FxBank, job: &Job, outcome: &Outcome) {
-        for (resource, name) in &outcome.resources {
-            bank.resource_written(resource, &job.binder, name);
+        for (resource, stored) in &outcome.resources {
+            bank.resource_written(resource, &job.binder, &stored.name);
+            let files = bank.resource_files.entry(job.binder.path.key().to_owned()).or_default();
+            files.insert(crate::core::text::fold(&resource.file_name), stored.clone());
             if count_down(self.progress.lock().resources.get_mut(&address(resource))) {
                 bank.pending.retain(|waiting| !Arc::ptr_eq(&waiting.resource, resource));
             }

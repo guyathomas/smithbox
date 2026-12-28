@@ -9,7 +9,7 @@ use sb_havok::HavokDocument;
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::VfsPath;
 
-use super::binder::{gone, places, read_entries, BinderEntry, Original, Stored};
+use super::binder::{gone, places, read_entries, BinderEntry, OpenFile, Original, Revision, Stored};
 use super::container::{compendium, is_compendium, read_document, Container};
 use super::names::stem;
 use super::source::{From, Source};
@@ -145,12 +145,12 @@ pub fn open_file(cx: &TaskContext, view: Option<HistoryId>, file: u32) -> Result
             show(project)?;
             return Ok(doc);
         }
-        let document = document.ok_or_else(|| AppError::conflict(format!("{path} was closed")))?;
+        let (document, seen) = document.ok_or_else(|| AppError::conflict(format!("{path} was closed")))?;
         let editor = project.parts.get::<HavokBank>()?.file(file)?.0.category.editor();
         // Not its name, which can change
         let key = DocKey::new(editor, format!("{path}|{file}"));
         let doc = HavokDocs::open(project, key, UnsavedRule::AnyEdit, document)?;
-        project.parts.get_mut::<HavokBank>()?.binder_mut(&path)?.open.insert(file, doc);
+        project.parts.get_mut::<HavokBank>()?.binder_mut(&path)?.open.insert(file, OpenFile { doc, seen });
         show(project)?;
         Ok(doc)
     })
@@ -180,7 +180,7 @@ impl Contents {
         })
     }
 
-    fn read(&self) -> Result<HavokDocument> {
+    fn read(&self) -> Result<(HavokDocument, Option<Revision>)> {
         let source = &self.source;
         let container = source.existing_container(From::Project, &self.binder)?;
         let bytes = |stored| content(&container, stored).ok_or_else(|| missing(source, &self.name));
@@ -188,8 +188,18 @@ impl Contents {
             let data = self.compendium.as_ref().map(bytes).transpose()?;
             data.map(|data| compendium(data, source.profile, &source.options)).transpose()
         };
-        read_document(bytes(&self.stored)?, source.profile, &source.options, compendium)
-            .map_err(|error| source.explain(self.category.read_error(), stem(&self.name), error))
+        let data = bytes(&self.stored)?;
+        let document = read_document(data, source.profile, &source.options, compendium)
+            .map_err(|error| source.explain(self.category.read_error(), stem(&self.name), error))?;
+        let seen = match &self.stored {
+            Stored::Disk { name, .. } => {
+                let matches = |file: &&BinderFile| file.name.as_deref().unwrap_or_default() == &**name;
+                let from_project = source.files().project().exists(&self.binder);
+                Some(Revision::of(data, container.files().iter().filter(matches).count(), from_project))
+            }
+            Stored::Memory(_) => None,
+        };
+        Ok((document, seen))
     }
 }
 
@@ -283,6 +293,7 @@ impl HavokBank {
                     entries: Arc::default(),
                     hidden: HashMap::new(),
                     stored: HashMap::new(),
+                    list_seen: HashMap::new(),
                     open: BTreeMap::new(),
                     version: 0,
                     writes: Arc::new(AtomicU64::new(0)),
@@ -306,7 +317,7 @@ impl HavokBank {
         let binder = self.binder_mut(path)?;
         binder.editors.insert(category.editor());
         let unneeded: Vec<_> =
-            binder.open.iter().filter(|(_, doc)| !needed.contains(doc)).map(|(uid, _)| *uid).collect();
+            binder.open.iter().filter(|(_, file)| !needed.contains(&file.doc)).map(|(uid, _)| *uid).collect();
         for uid in unneeded {
             binder.close_file(project, uid)?;
         }
@@ -320,7 +331,7 @@ impl HavokBank {
             Some(&binder.path) != except
                 && binder.is_in(editor)
                 && !needed.contains(&binder.id)
-                && !binder.open.values().any(|doc| needed.contains(doc))
+                && !binder.open.values().any(|file| needed.contains(&file.doc))
                 && !self.shown.values().any(|shown| shown.binder == binder.path)
         };
         let unneeded: Vec<_> = self.binders().filter(is_unneeded).map(|binder| binder.path.clone()).collect();
@@ -375,7 +386,7 @@ impl HavokBinder {
     fn close_file(&mut self, project: &mut Project, uid: u32) -> Result<()> {
         self.originals.remove(&uid);
         match self.open.remove(&uid) {
-            Some(doc) => HavokDocs::close(project, doc).map(drop),
+            Some(file) => HavokDocs::close(project, file.doc).map(drop),
             None => Ok(()),
         }
     }
@@ -404,13 +415,14 @@ impl HavokBinder {
             entries.push(entry);
         }
         // Another program took a file away that has changes here. C# forgets those, here the old list stays
-        let is_lost = |(uid, doc): (&u32, &DocId)| needed.contains(doc) && !stored.contains_key(uid);
+        let is_lost = |(uid, file): (&u32, &OpenFile)| needed.contains(&file.doc) && !stored.contains_key(uid);
         if self.open.iter().any(is_lost) {
             return Vec::new();
         }
         if *self.entries != entries {
             self.version += 1;
         }
+        self.list_seen.clear();
         (self.entries, self.stored) = (Arc::new(entries), stored);
         new
     }

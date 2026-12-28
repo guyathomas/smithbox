@@ -13,7 +13,7 @@ use sb_scripts::emevd::{Emevd, Event};
 use sb_settings::Settings;
 
 use super::comments::{self, CommentFile};
-use super::data::{Content, EmevdData, EventFile, Source};
+use super::data::{Content, EmevdData, EventFile, RegulationMember, Source};
 use super::loading::{entry_name, REGULATION};
 use super::reading::options_of;
 use super::{text_of, words};
@@ -23,6 +23,8 @@ struct Save {
     file: u32,
     doc: DocId,
     path: VfsPath,
+    stored: Arc<[u8]>,
+    member: Option<RegulationMember>,
     compression: DcxType,
     head: Emevd,
     events: Vec<Arc<Event>>,
@@ -38,6 +40,11 @@ impl Save {
             file: file.id,
             doc: content.doc,
             path: file.path.clone(),
+            stored: content.stored.clone(),
+            member: match &file.source {
+                Source::Regulation(entry) => Some(entry.member.clone()),
+                Source::Loose { .. } => None,
+            },
             compression: content.compression,
             head: content.head.clone(),
             events: content.events().iter().map(|event| event.event.clone()).collect(),
@@ -56,6 +63,19 @@ impl Save {
         Ok(Emevd { events, ..self.head.clone() }.to_bytes()?)
     }
 
+    fn changed(&self) -> AppError {
+        AppError::conflict((self.text)("EMEVD_Save_Changed", &[self.path.as_str()]))
+    }
+
+    /// A retry may already have put the exact requested bytes on disk.
+    /// Otherwise the file must still match the document we edited.
+    fn check(&self, current: &[u8], intended: &[u8]) -> Result<()> {
+        if current != self.stored.as_ref() && current != intended {
+            return Err(self.changed());
+        }
+        Ok(())
+    }
+
     /// After the event file was written, as the comments have the places of its lines.
     fn finish(&self, files: &SaveFiles) {
         tracing::info!("{}", (self.text)("EDITOR_Data_Save_File", &[self.path.as_str()]));
@@ -64,18 +84,19 @@ impl Save {
         }
     }
 
-    /// `data`: what the regulation has now.
-    fn note(&self, project: &mut Project, data: Option<&Arc<[u8]>>) {
+    /// Keep the exact output of this save even if another edit arrived in the meantime.
+    fn note(&self, project: &mut Project, data: &Arc<[u8]>) {
         let file = project.parts.get_mut::<EmevdData>().ok().and_then(|data| data.file_mut(self.file));
-        if let Some(file) = file {
-            match (&mut file.source, data) {
-                (Source::Regulation(entry), Some(data)) => {
-                    entry.data = data.clone();
-                    // In C# it is "modified" after any save
-                    file.in_project = entry.status() != VanillaStatus::Unchanged;
-                }
-                _ => file.in_project = true,
+        let Some(file) = file else { return };
+        let Some(content) = file.content.as_mut().filter(|content| content.doc == self.doc) else { return };
+        content.stored = data.clone();
+        match &mut file.source {
+            Source::Regulation(entry) => {
+                entry.data = data.clone();
+                // In C# it is "modified" after any save
+                file.in_project = entry.status() != VanillaStatus::Unchanged;
             }
+            Source::Loose { .. } => file.in_project = true,
         }
         if let Some(comments) = self.comments.as_ref().filter(|_| self.has_comments.get().is_some()) {
             comments.note(project);
@@ -115,12 +136,22 @@ fn loose(save: Save) -> PendingFile {
     let (name, docs, paths) = (save.path.as_str().to_owned(), vec![save.doc], save.paths());
     let save = Arc::new(save);
     let saved = save.clone();
+    let written = Arc::new(OnceLock::new());
+    let saved_data = written.clone();
     let write = move |files: &SaveFiles| {
-        files.write(&save.path, &compress_for_save(save.to_bytes()?, save.compression, &save.text)?)?;
+        let data = compress_for_save(save.to_bytes()?, save.compression, &save.text)?;
+        let current = files.files().fs().try_read(&save.path)?.ok_or_else(|| save.changed())?;
+        save.check(&current, &data)?;
+        files.write(&save.path, &data)?;
+        written.set(Arc::<[u8]>::from(data)).map_err(|_| AppError::internal("The event file was saved twice"))?;
         save.finish(files);
         Ok(())
     };
-    PendingFile::new(name, docs, paths, write).on_saved(move |project| saved.note(project, None))
+    PendingFile::new(name, docs, paths, write).on_saved(move |project| {
+        if let Some(data) = saved_data.get() {
+            saved.note(project, data);
+        }
+    })
 }
 
 /// Dark Souls II: all of them go into the regulation. It is read again, so that the params that the Param Editor has saved stay, and
@@ -148,12 +179,21 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
         for save in saves.iter() {
             let wanted = to_lower_invariant(save.path.file_name());
             let is_wanted = |name: &str| entry_name(name).is_some_and(|name| to_lower_invariant(name) == wanted);
-            let entry = binder.files.iter_mut().find(|entry| entry.name.as_deref().is_some_and(is_wanted));
-            let Some(entry) = entry else {
+            let mut matching = binder.files.iter_mut().filter(|entry| entry.name.as_deref().is_some_and(is_wanted));
+            let Some(entry) = matching.next() else {
                 replaced.push(None);
                 continue;
             };
-            entry.bytes = save.to_bytes()?;
+            let member = save.member.as_ref().ok_or_else(|| save.changed())?;
+            if matching.count() + 1 != member.occurrences
+                || entry.name.as_ref() != Some(&member.path)
+                || member.occurrences > 1 && entry.id != member.id
+            {
+                return Err(save.changed());
+            }
+            let data = save.to_bytes()?;
+            save.check(&entry.bytes, &data)?;
+            entry.bytes = data;
             replaced.push(Some(Arc::<[u8]>::from(entry.bytes.as_slice())));
         }
         let missing: Vec<_> = saves.iter().zip(&replaced).filter(|(_, data)| data.is_none()).collect();
@@ -178,7 +218,7 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
     let note = move |project: &mut Project| {
         for (save, data) in saved.iter().zip(saved_data.get().into_iter().flatten()) {
             match data {
-                Some(data) => save.note(project, Some(data)),
+                Some(data) => save.note(project, data),
                 // The others are in the file
                 None => project.mark_unsaved(save.doc),
             }

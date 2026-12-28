@@ -1,5 +1,6 @@
 /** What the user wrote and chose in the tools of a view. It is there as long as the view is, also while no tool shows it. */
 import { onEvent, type ProjectId } from '$lib/api'
+import { MergeForm } from '../merge/form.svelte'
 import { Job } from '$lib/shell'
 import type {
   BehaviorAssignChoices,
@@ -247,6 +248,7 @@ class Forms {
   readonly search = new SearchForm('Search', 'Binder')
   readonly problems = new ProblemsForm('Problems', 'File')
   readonly changes = new ChangesForm()
+  readonly merge = new MergeForm()
   readonly templates = new TemplatesForm()
   readonly assign = new AssignForm()
   readonly massEdit = new MassEditForm()

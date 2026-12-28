@@ -9,9 +9,9 @@ mod aliases;
 mod commands;
 mod comments;
 mod containers;
-mod files;
+pub(crate) mod files;
 mod links;
-mod loading;
+pub(crate) mod loading;
 mod saving;
 
 use std::sync::Arc;

@@ -21,6 +21,7 @@
     VirtualList,
     type MenuItem,
   } from '$lib/kit'
+  import { mergeFromFile } from '$lib/merge/from-file'
   import { defineMenus, defineShortcuts, report } from '$lib/shell'
   import type { FxListFilter, FxRow } from '../../../bindings/ed-fx/ui_list'
   import AliasDialog from './AliasDialog.svelte'
@@ -217,7 +218,10 @@
   const shownRow = $derived(info?.picked.find(({ id }) => id === info.shown?.id))
   defineMenus({
     editor: 'fx',
-    file: () => fileMenu(settings, shownRow, () => shownRow && run(reload(shownRow))),
+    file: () => [
+      mergeFromFile(api, view, 'fx', 'FxEditor', 'FX_Merge_From_File_Action', ['fxr', 'ffx', 'ffxbnd', 'dcx']),
+      ...fileMenu(settings, shownRow, () => shownRow && run(reload(shownRow))),
+    ],
   })
 </script>
 

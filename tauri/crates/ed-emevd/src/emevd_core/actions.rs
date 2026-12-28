@@ -5,6 +5,8 @@
 //! never fails for that, or nobody could get to the steps before it: it sets what it has to set, also in an event or a line that is
 //! taken out, and leaves out what isn't possible.
 
+mod merge;
+
 use std::collections::HashSet;
 use std::sync::Arc;
 
@@ -19,6 +21,15 @@ use super::structure_edit::{ClipParam, EditResult, Origin};
 /// One of the changes of a step. Lines and events are named by their ids, so it finds them wherever they are by then.
 #[derive(Debug, Clone)]
 enum Op {
+    Properties {
+        file: u32,
+        links: Vec<i64>,
+        strings: Vec<u8>,
+    },
+    EmptyOffset {
+        event: u32,
+        offset: i64,
+    },
     Args {
         line: u32,
         offset: usize,
@@ -63,6 +74,17 @@ impl EmevdData {
     /// Does a change and gives the one that takes it back. `None`, with nothing changed, when it isn't possible.
     fn run(&mut self, op: &Op) -> Option<Op> {
         Some(match op {
+            Op::Properties { file, links, strings } => {
+                let head = &mut self.file_mut(*file)?.content.as_mut()?.head;
+                let links = std::mem::replace(&mut head.linked_file_offsets, links.clone());
+                let strings = std::mem::replace(&mut head.string_data, strings.clone());
+                Op::Properties { file: *file, links, strings }
+            }
+            Op::EmptyOffset { event, offset } => {
+                let doc = self.owner_mut(*event)?.1.event_mut(*event)?;
+                let offset = std::mem::replace(&mut Arc::make_mut(&mut doc.event).empty_parameters_offset, *offset);
+                Op::EmptyOffset { event: *event, offset }
+            }
             Op::Args { line, offset, bytes } => {
                 let (event, content) = self.owner_mut(*line)?;
                 let args = &mut content.instruction_mut(event, *line)?.arg_data;

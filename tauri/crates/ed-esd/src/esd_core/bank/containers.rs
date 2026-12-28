@@ -4,8 +4,10 @@ use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use sb_containers::BinderFile;
 use sb_contract::{AppError, DocId, Part, Result};
 use sb_edit::Edit;
+use sb_fx::esd::binder::is_esd;
 use sb_io::encoding::to_lower_invariant;
 use sb_project::vfs::VfsPath;
 
@@ -14,6 +16,7 @@ use super::links::{Opener, TalkFiles};
 use super::loading::EddNames;
 use crate::esd_core::catalog::Catalog;
 use crate::esd_core::{Block, EsdModel, ScriptKind};
+use sha2::{Digest, Sha256};
 
 /// The ESD files of an open project.
 #[derive(Default)]
@@ -51,9 +54,35 @@ pub struct Container {
     /// The next save moves the project's file into the backup folder, and the game's is used again.
     pub is_reverting: bool,
     pub contents: Contents,
+    /// What was read or last saved. Undo only changes the editor's copy.
+    pub(super) disk: Option<Scripts>,
     /// Dark Souls II: the file with the names of the machines and states.
     pub edd: Option<VfsPath>,
     pub(super) comments: Sidecar,
+}
+
+/// The binder rebuild replaces the entire set of ESDs, including removals.
+/// Other entries and the binder header come from the latest file on disk.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) struct Scripts([u8; 32]);
+
+impl Scripts {
+    pub(super) fn loose(bytes: &[u8]) -> Self {
+        Self(Sha256::digest(bytes).into())
+    }
+
+    pub(super) fn binder(files: &[BinderFile]) -> Self {
+        let mut digest = Sha256::new();
+        for file in files.iter().filter(|file| is_esd(file)) {
+            let name = file.name.as_deref().unwrap_or_default();
+            digest.update(file.id.to_le_bytes());
+            for field in [name.as_bytes(), file.bytes.as_slice()] {
+                digest.update((field.len() as u64).to_le_bytes());
+                digest.update(field);
+            }
+        }
+        Self(digest.finalize().into())
+    }
 }
 
 /// Where a container comes from.

@@ -12,6 +12,7 @@ mod deletion;
 mod duplicate;
 mod edit;
 mod events;
+pub mod merge;
 mod modifiers;
 mod name_deletion;
 mod paste;

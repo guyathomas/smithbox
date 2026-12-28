@@ -3,6 +3,7 @@
   import { tick } from 'svelte'
   import type { ListRow } from '$lib/api'
   import { Alias, confirm, EmptyState, ErrorPanel, IconButton, t, Tabs, tooltip, VirtualList } from '$lib/kit'
+  import { mergeFromFile } from '$lib/merge/from-file'
   import { defineMenus, openTool, settingsOf } from '$lib/shell'
   import type { SourceKind } from '../../../bindings/ed-tae/ui'
   import Header from './Header.svelte'
@@ -49,7 +50,17 @@
   }
   defineMenus({
     editor: 'tae',
-    file: () => saveSettings(settings, panel?.canSaveDeflate ?? false),
+    file: () => [
+      mergeFromFile(api, view, 'tae', 'TimeActEditor', 'TAE_Merge_From_File_Action', [
+        'tae',
+        'anibnd',
+        'objbnd',
+        'geombnd',
+        'behbnd',
+        'dcx',
+      ]),
+      ...saveSettings(settings, panel?.canSaveDeflate ?? false),
+    ],
     edit: () => [
       { label: `${t('EDITOR_Menubar_Action_Undo_All')}...`, onselect: () => run(undoAll()) },
       '-',

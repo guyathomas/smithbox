@@ -12,7 +12,7 @@ use sb_project::vfs::{FileSystem, VfsPath};
 
 use super::binders::{folder_of, BinderFormat, Reader};
 use super::rules::{contains_ignoring_case, SourceRules};
-use super::sources::{PendingAnimationFile, TimeActSource};
+use super::sources::{PendingAnimationFile, ReviewedClip, TimeActSource};
 
 /// What a source's animation files are found with. It is taken from the source under a lock, and the search needs none.
 #[derive(Debug, Clone)]
@@ -151,6 +151,24 @@ impl AnimationFiles {
 
     pub fn is_stored(&self, id: i64) -> bool {
         self.files.contains_key(&id)
+    }
+
+    /// A split animation can have different contents in each binder. Only read the clips in the merge.
+    pub(crate) fn review_clip(&self, id: i64, binders: &[VfsPath]) -> Result<Arc<[ReviewedClip]>> {
+        let locations = self.files.get(&id).into_iter().flatten();
+        binders
+            .iter()
+            .map(|binder| {
+                let stored = locations.clone().find(|&&(i, _)| self.binders[i].0 == *binder);
+                let Some(&(i, at)) = stored else {
+                    return Ok(ReviewedClip { binder: binder.clone(), name: None, bytes: None });
+                };
+                let reader = &self.binders[i].1;
+                let header = &reader.files()[at];
+                let bytes = reader.read(header)?.into_owned().into();
+                Ok(ReviewedClip { binder: binder.clone(), name: header.name.clone(), bytes: Some(bytes) })
+            })
+            .collect()
     }
 
     /// The full IDs of the stored files, in no order.

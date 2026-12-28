@@ -72,7 +72,7 @@ fn find_and_show(project: &mut Project, view: u32, target: &KeptTarget) -> Resul
 }
 
 /// In the outline.
-pub(super) fn show_object(project: &mut Project, view: u32, object: &Place) -> Result<()> {
+pub(crate) fn show_object(project: &mut Project, view: u32, object: &Place) -> Result<()> {
     let is_modifier = Shown::need(project, view)?.behavior().record(object).is_some_and(is_modifier);
     // One that nothing has is found by the node above it, as other objects are
     if is_modifier && show_modifier(project, view, object).is_ok() {

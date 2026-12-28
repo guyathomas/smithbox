@@ -68,6 +68,15 @@ pub(super) struct InRegulation {
     /// As it was when the editor was loaded, or as it was saved since.
     pub data: Arc<[u8]>,
     pub vanilla: GameCopy,
+    pub member: RegulationMember,
+}
+
+/// C# takes the first of several entries with the same basename, including in the original DS2 regulation.
+#[derive(Debug, Clone)]
+pub(super) struct RegulationMember {
+    pub path: String,
+    pub id: i32,
+    pub occurrences: usize,
 }
 
 /// The game's copy of a file.
@@ -94,6 +103,9 @@ impl InRegulation {
 #[derive(Debug)]
 pub struct Content {
     pub doc: DocId,
+    /// The loose script or regulation member as read or last saved. For
+    /// DS2 this shares the original allocation with InRegulation.
+    pub(super) stored: Arc<[u8]>,
     pub(super) compression: DcxType,
     /// The file without its events.
     pub(super) head: Emevd,
@@ -218,7 +230,7 @@ impl EmevdData {
     }
 
     /// The files with the events that others start. They are read when the editor is loaded.
-    pub(super) fn shared_files(game: ProjectType) -> &'static [&'static str] {
+    pub(crate) fn shared_files(game: ProjectType) -> &'static [&'static str] {
         match game {
             ProjectType::DS2 | ProjectType::DS2S => &["SpEffectMustSub"],
             _ => &["common_func", "common"],
@@ -318,9 +330,10 @@ impl EventFile {
 }
 
 impl Content {
-    pub(super) fn new(doc: DocId, compression: DcxType, head: Emevd, events: Vec<EventDoc>) -> Self {
+    pub(super) fn new(doc: DocId, stored: Arc<[u8]>, compression: DcxType, head: Emevd, events: Vec<EventDoc>) -> Self {
         let mut content = Self {
             doc,
+            stored,
             compression,
             head,
             events,

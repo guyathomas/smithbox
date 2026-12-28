@@ -21,7 +21,7 @@ use sb_project::vfs::{Text, VfsPath};
 use sb_scripts::{Edd, Esd};
 use sb_settings::{Assets, Localization, Settings};
 
-use super::containers::{kind_of, no_container, unsaved, Contents};
+use super::containers::{kind_of, no_container, unsaved, Contents, Scripts};
 use super::links::Opener;
 use super::{comments, explained, text, text_of, Container, EsdBank, EsdFile, Origin, EDITOR};
 use crate::esd_core::catalog::Catalog;
@@ -101,6 +101,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
     project.parts.remove::<EsdBank>();
     project.parts.remove::<EsdViews>();
     crate::tools::forget_all(project);
+    crate::merge::unload(project);
     Ok(())
 }
 
@@ -140,6 +141,7 @@ fn find_containers(cx: &TaskContext, reading: &Reading) -> Result<Vec<Container>
             in_game: files.vanilla().exists(&entry.path),
             is_reverting: false,
             contents: Contents::NotRead,
+            disk: None,
             edd: edds.get(&sb_io::encoding::to_lower_invariant(&entry.name)).map(|path| (*path).clone()),
             comments: Default::default(),
         });
@@ -237,7 +239,7 @@ impl EddNames {
 }
 
 /// The entries of a BND3 or BND4, whichever it is.
-pub(super) enum AnyBinder {
+pub(crate) enum AnyBinder {
     Bnd3(Bnd3),
     Bnd4(Bnd4),
 }
@@ -283,7 +285,7 @@ impl Wanted {
         Self { path: path.clone(), name: name.clone(), is_binder: *is_binder, edd: edd.clone(), version }
     }
 
-    fn read(&self, reading: &Reading) -> Result<Vec<ReadFile>> {
+    fn read(&self, reading: &Reading) -> Result<(Vec<ReadFile>, Scripts)> {
         let text = &reading.text;
         let failed = |error| explained(text("ESD_Data_Log_Failed_to_Read_File", &[self.path.as_str()]), error);
         let missing = || AppError::not_found(text("ESD_Data_Log_Failed_to_Find_File", &[self.path.as_str()]));
@@ -295,11 +297,17 @@ impl Wanted {
         if !self.is_binder {
             let names = self.edd.as_ref().map(|edd| EddNames::read(reading, edd)).unwrap_or_default();
             let content = content(&self.name, &data);
-            return Ok(vec![ReadFile { name: self.name.clone(), entry_name: None, content, names }]);
+            return Ok((
+                vec![ReadFile { name: self.name.clone(), entry_name: None, content, names }],
+                Scripts::loose(&data),
+            ));
         }
         let (mut binder, _) = AnyBinder::read(&data, &reading.options).map_err(failed)?;
-        let esds = binder.files_mut().iter().filter(|entry| is_esd(entry));
-        Ok(esds
+        let disk = Scripts::binder(binder.files_mut());
+        let files = binder
+            .files_mut()
+            .iter()
+            .filter(|entry| is_esd(entry))
             .map(|entry| {
                 let entry_name = entry_name(entry);
                 let name = entry_name.rsplit_once('.').map_or(entry_name, |(name, _)| name);
@@ -310,7 +318,8 @@ impl Wanted {
                     names: EddNames::default(),
                 }
             })
-            .collect())
+            .collect();
+        Ok((files, disk))
     }
 }
 
@@ -330,7 +339,7 @@ pub fn open(cx: &TaskContext, doc: DocId) -> Result<()> {
         let Some((wanted, reading)) = wanted else { return Ok(()) };
         let read = wanted.read(&reading);
         let failed = match &read {
-            Ok(files) => files.iter().filter_map(|file| file.content.as_ref().err()).collect(),
+            Ok((files, _)) => files.iter().filter_map(|file| file.content.as_ref().err()).collect(),
             Err(error) => vec![error],
         };
         for error in failed {
@@ -342,7 +351,7 @@ pub fn open(cx: &TaskContext, doc: DocId) -> Result<()> {
         let is_des = reading.is_des();
         let read = cx.read(|project| {
             let give_ids = |file: ReadFile| file.into_file(project, doc, is_des);
-            Ok(read.map(|files| files.into_iter().map(give_ids).collect::<Vec<_>>()))
+            Ok(read.map(|(files, disk)| (files.into_iter().map(give_ids).collect::<Vec<_>>(), disk)))
         })?;
         let result = cx.edit(|project| {
             let version = project.documents().version(doc);
@@ -352,7 +361,8 @@ pub fn open(cx: &TaskContext, doc: DocId) -> Result<()> {
                 return Ok(None);
             }
             let result = match read {
-                Ok(files) => {
+                Ok((files, disk)) => {
+                    container.disk = Some(disk);
                     container.contents = Contents::Read(files.iter().map(|file| file.id).collect());
                     bank.files.extend(files.into_iter().map(|file| (file.id, file)));
                     bank.attach_comments(doc, &comments)
@@ -432,4 +442,43 @@ impl Editor for EsdEditor {
 
     // `refuse` isn't there on purpose: a save has its own copy of what it writes, so everything can be edited meanwhile.
     // Only what makes and removes whole files waits for it, and does so itself.
+}
+
+/// A worker-side snapshot with local object IDs. Opening an editor document is unnecessary for
+/// analysis, and binding it to the project would populate every binder in a mod.
+pub(crate) fn parse_model(data: &[u8], options: &ReadOptions) -> Result<EsdModel> {
+    let mut id = 0;
+    let mut next = || {
+        id += 1;
+        id
+    };
+    Ok(match Parsed::read(data, options)? {
+        Parsed::Esd(esd, compression) => EsdModel::from_esd(&esd, compression, &mut next),
+        Parsed::Dlse(esd, origin, compression) => EsdModel::from_dlse(&esd, *origin, compression, &mut next),
+    })
+}
+
+/// A container copied from another mod. Existing documents and their history must survive.
+pub(crate) fn added(project: &mut Project, path: &VfsPath, name: String, is_binder: bool) -> Result<()> {
+    let doc = project.open_doc(DocKey::new(EDITOR, path.as_str()), UnsavedRule::Differs)?;
+    let container = Container {
+        doc,
+        path: path.clone(),
+        name,
+        is_binder,
+        kind: kind_of(path),
+        origin: Origin::Project,
+        in_game: false,
+        is_reverting: false,
+        contents: Contents::NotRead,
+        disk: None,
+        edd: None,
+        comments: Default::default(),
+    };
+    let bank = project.parts.get_mut::<EsdBank>()?;
+    let at = bank.listed.partition_point(|listed| Container::order(&bank.containers[listed], &container).is_le());
+    bank.containers.insert(doc, container);
+    bank.listed.insert(at, doc);
+    announce_read(project, vec![doc]);
+    Ok(())
 }

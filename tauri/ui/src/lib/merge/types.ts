@@ -1,5 +1,5 @@
 /** The editors with commands `<editor>/merge/…`. */
-export type FileMergeEditor = 'gparam' | 'material'
+export type FileMergeEditor = 'gparam' | 'material' | 'emevd' | 'esd' | 'tae' | 'fx'
 export type MergeEditor = 'text' | FileMergeEditor
 export type SourceKind = 'Project' | 'Folder' | 'File' | 'Transfer'
 

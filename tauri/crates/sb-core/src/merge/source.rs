@@ -87,6 +87,35 @@ impl Source {
         Ok(Self { name, paths, origin: Origin::Folder(files) })
     }
 
+    /// All loose files in an explicitly selected folder. Unlike a mod search, never
+    /// consider an ancestor or assume game-relative paths for exported files.
+    pub fn loose_folder(cx: &TaskContext, folder: &Path, takes: impl Fn(&VfsPath) -> bool) -> Result<Self> {
+        let text = crate::app_host::text(cx.shared());
+        let (path, files) = mod_folder(folder, &text, |_| true)?
+            .ok_or_else(|| AppError::not_found("The selected folder is unavailable"))?;
+        let paths = scan(cx, files.project(), &["/"], &takes)?;
+        if paths.is_empty() {
+            return Err(AppError::not_found("No matching files in the selected folder"));
+        }
+        Ok(Self { name: path.display().to_string(), paths, origin: Origin::Folder(files) })
+    }
+
+    /// Some formats read neighbouring files, e.g. the split anibnds of a character.
+    /// Always use the project-only layer. The selected project's game isn't part of its mod.
+    pub fn folder_files(&self, cx: &TaskContext) -> Result<ProjectFiles> {
+        match &self.origin {
+            Origin::Folder(files) => Ok(files.clone()),
+            Origin::Loose(file) => {
+                let path = file.canonicalize().in_file(file)?;
+                let folder = path.parent().ok_or_else(|| AppError::invalid("The selected file has no folder"))?;
+                let text = crate::app_host::text(cx.shared());
+                mod_folder(folder, &text, |_| true)?
+                    .map(|(_, files)| files)
+                    .ok_or_else(|| AppError::not_found("The selected folder is unavailable"))
+            }
+        }
+    }
+
     pub fn relative(&self) -> bool {
         matches!(self.origin, Origin::Folder(_))
     }

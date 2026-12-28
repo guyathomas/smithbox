@@ -37,6 +37,10 @@
     onchanged()
   }
   function key(kind: SourceKind, part: 'Source' | 'Browse') {
+    if (prefix === 'FX_Merge') {
+      if (kind === 'File') return part === 'Source' ? 'FX_Merge_Source_Binder' : 'FX_Merge_Browse_Binder'
+      if (kind === 'Transfer') return part === 'Source' ? 'FX_Merge_Source_Loose' : 'FX_Merge_Browse_Loose_File'
+    }
     if (prefix === 'MAT_Merge' && kind === 'File') {
       return part === 'Source' ? 'MAT_Merge_Source_MaterialFile' : 'MAT_Merge_Browse_Material'
     }
@@ -48,16 +52,16 @@
   const button = $derived(key(kind, 'Browse'))
   const path = $derived(kind === 'Folder' ? form.folder : kind === 'Transfer' ? form.transfer : form.file)
   const kinds = $derived(sources.map((value) => ({ value, key: key(value, 'Source') })))
-  const pick = async () => {
+  const pick = async (looseFolder = false) => {
     const origin = form
     const source = kind
-    const title = t(button)
-    if (kind === 'Folder') {
+    const title = t(looseFolder ? 'FX_Merge_Browse_Loose_Folder' : button)
+    if (kind === 'Folder' || looseFolder) {
       const folder = await platform.pickFolder({ title, place: `${place}-folder` })
-      if (origin === form && source === kind) choose('folder', folder)
+      if (origin === form && source === kind) choose(looseFolder ? 'transfer' : 'folder', folder)
     } else {
       const selected = kind === 'Transfer' ? 'transfer' : 'file'
-      const allowed = selected === 'transfer' ? ['json'] : extensions
+      const allowed = selected === 'transfer' ? (prefix === 'FX_Merge' ? ['fxr', 'ffx', 'dcx'] : ['json']) : extensions
       const filters = [{ name: allowed.join(', ').toUpperCase(), extensions: allowed }]
       const file = await platform.pickFile({ title, filters, place: `${place}-${selected}` })
       if (origin === form && source === kind) choose(selected, file)
@@ -75,6 +79,11 @@
   {#if kind !== 'Project'}
     <div class="path">
       <Button tip={t(`${button}_TT`)} onclick={() => void pick().catch(report)}>{t(button)}</Button>
+      {#if prefix === 'FX_Merge' && kind === 'Transfer'}
+        <Button tip={t('FX_Merge_Browse_Loose_Folder_TT')} onclick={() => void pick(true).catch(report)}>
+          {t('FX_Merge_Browse_Loose_Folder')}
+        </Button>
+      {/if}
       <span class="kit-cut" title={path}>{path || t('TEXT_TextMerge_No_Path')}</span>
     </div>
   {:else if list.error}

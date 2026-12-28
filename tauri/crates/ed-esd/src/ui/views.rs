@@ -408,6 +408,7 @@ impl EsdViews {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
         crate::tools::forget(project, view);
+        crate::merge::forget(project, view);
         project.forget(history(view))?;
         emit(project, view, ViewChange::Closed);
         Ok(())
@@ -589,6 +590,27 @@ impl EsdViews {
             Some(link) if is_waiting => Self::change(project, view, ViewChange::Active, |view| view.link = Some(link)),
             Some(link) => Self::follow(project, view, doc, &link),
             None => Ok(()),
+        }
+    }
+
+    pub(crate) fn show_script(
+        project: &mut Project,
+        view: u32,
+        doc: DocId,
+        name: Option<&str>,
+        machine: Option<i64>,
+    ) -> Result<()> {
+        let waiting = matches!(project.parts.get::<EsdBank>()?.container(doc)?.contents, Contents::NotRead);
+        Self::select_container(project, view, doc)?;
+        Self::change(project, view, ViewChange::Filter, |view| {
+            view.unfolded.insert(doc);
+        })?;
+        let Some(name) = name else { return Ok(()) };
+        let link = Link { file: name.to_owned(), machine };
+        if waiting {
+            Self::change(project, view, ViewChange::Active, |view| view.link = Some(link))
+        } else {
+            Self::follow(project, view, doc, &link)
         }
     }
 

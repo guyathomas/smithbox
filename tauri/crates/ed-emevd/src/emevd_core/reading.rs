@@ -26,6 +26,7 @@ use super::{text_of, words};
 
 /// What a file had in it.
 pub(super) struct ReadFile {
+    stored: Arc<[u8]>,
     compression: DcxType,
     head: Emevd,
     events: Vec<Arc<Event>>,
@@ -98,7 +99,7 @@ impl Job {
             None
         });
         let comments = comments::read(&self.files, &self.name, &self.text);
-        Ok(ReadFile { compression, head: emevd, events, vanilla, comments })
+        Ok(ReadFile { stored: bytes, compression, head: emevd, events, vanilla, comments })
     }
 
     fn failed(&self, error: AppError) -> AppError {
@@ -166,14 +167,14 @@ fn by_id(events: impl Iterator<Item = Arc<Event>>) -> GameEvents {
 impl EmevdData {
     /// Opens a file that was read as a document. `ids` are the project's, for each event with its lines.
     pub(super) fn fill(&mut self, file: u32, doc: DocId, read: ReadFile, ids: &[std::ops::Range<u32>]) {
-        let ReadFile { compression, head, events, vanilla, comments } = read;
+        let ReadFile { stored, compression, head, events, vanilla, comments } = read;
         let mut docs = Vec::with_capacity(events.len());
         for (event, ids) in events.into_iter().zip(ids) {
             self.own(file, ids.start, ids.clone());
             docs.push(EventDoc { uid: ids.start, event, lines: (ids.start + 1..ids.end).collect() });
         }
         let Some(file) = self.file_mut(file) else { return };
-        let mut content = Content::new(doc, compression, head, docs);
+        let mut content = Content::new(doc, stored, compression, head, docs);
         content.vanilla = vanilla;
         content.attach(comments);
         file.problem = None;

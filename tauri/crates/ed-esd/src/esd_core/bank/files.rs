@@ -402,6 +402,7 @@ fn make_container(cx: &TaskContext, view: u32, source: DocId, stem: &str, first:
             kind,
             is_binder,
             origin: Origin::New(template),
+            disk: None,
             in_game: false,
             is_reverting: false,
             contents: Contents::Read(files.iter().map(|file| file.id).collect()),
@@ -438,4 +439,32 @@ pub fn delete_container(cx: &TaskContext, view: u32, container: DocId) -> Result
         };
         run(project, view, history, change, false)
     })
+}
+
+/// Insert a whole imported script into an open binder, preserving its internal name,
+/// compression and DLSE origin while assigning fresh project IDs.
+pub(crate) fn insert_merged(project: &mut Project, view: u32, doc: DocId, name: &str, source: &EsdModel) -> Result<()> {
+    let bank = project.parts.get::<EsdBank>()?;
+    let container = bank.container(doc)?;
+    if !container.is_binder
+        || !container.is_read()
+        || bank.files_of(container).any(|file| is_same_name(&file.name, name))
+    {
+        return Err(AppError::conflict("The ESD binder changed"));
+    }
+    let index = container.files().len();
+    let (esd, origin) = source.to_dlse_parts();
+    let model = match origin {
+        Some(origin) => {
+            let compression = source.dlse.as_ref().map_or(DcxType::None, |d| d.compression);
+            EsdModel::from_dlse(&esd, origin, compression, &mut || project.new_id())
+        }
+        None => new_model(project, &esd, source.compression),
+    };
+    let id = project.new_id();
+    let bank = project.parts.get_mut::<EsdBank>()?;
+    let is_dlse = bank.is_des || model.dlse.is_some();
+    bank.files.insert(id, EsdFile::new(id, doc, name, true, model, is_dlse));
+    run(project, view, "ESD_Merge_Header", Change::File { file: id, index }, true)?;
+    Ok(())
 }

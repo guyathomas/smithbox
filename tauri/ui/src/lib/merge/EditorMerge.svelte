@@ -30,6 +30,9 @@
     conflictKey,
     removeKey,
     'TimeActEditor_Merge_Include_Clips',
+    'EmevdEditor_Merge_Lines',
+    'EsdEditor_Merge_Lists',
+    'FxEditor_Merge_Bring_Resources',
     'MaterialEditor_Merge_Include_Additions',
   ] as const
   const saved = settingsOf(keys)
@@ -76,15 +79,53 @@
       {t(prefix === 'MaterialEditor' ? 'MAT_Merge_Include_Removals' : 'MERGE_Include_Removals')}
     </Checkbox>
   {/if}
+  {#if prefix === 'EmevdEditor'}
+    <Checkbox
+      checked={saved.values.EmevdEditor_Merge_Lines ?? true}
+      tip={t('EMEVD_Merge_Lines_TT')}
+      onchange={(on) => {
+        saved.set({ EmevdEditor_Merge_Lines: on })
+        panel.clear()
+      }}
+    >
+      {t('EMEVD_Merge_Lines')}
+    </Checkbox>
+  {/if}
+  {#if prefix === 'EsdEditor'}
+    <Checkbox
+      checked={saved.values.EsdEditor_Merge_Lists ?? true}
+      tip={t('ESD_Merge_Lists_TT')}
+      onchange={(on) => {
+        saved.set({ EsdEditor_Merge_Lists: on })
+        panel.clear()
+      }}
+    >
+      {t('ESD_Merge_Lists')}
+    </Checkbox>
+  {/if}
+  {#if prefix === 'FxEditor'}
+    <Checkbox
+      checked={saved.values.FxEditor_Merge_Bring_Resources ?? true}
+      tip={t('FX_Merge_Bring_Resources_TT')}
+      onchange={(on) => {
+        saved.set({ FxEditor_Merge_Bring_Resources: on })
+        panel.clear()
+      }}
+    >
+      {t('FX_Merge_Bring_Resources')}
+    </Checkbox>
+    <p>{t('FX_Merge_Apply_TT')}</p>
+  {/if}
   {#if prefix === 'TimeActEditor'}
     <Checkbox
       checked={clips}
+      tip={t('TAE_Merge_Include_Clips_TT')}
       onchange={(on) => {
         saved.set({ TimeActEditor_Merge_Include_Clips: on })
         panel.clear()
       }}
     >
-      {t('MERGE_Include_Clips')}
+      {t('TAE_Merge_Include_Clips')}
     </Checkbox>
   {/if}
 {/snippet}
