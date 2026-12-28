@@ -1046,6 +1046,62 @@ fn a_regulation_refuses_changed_or_ambiguous_scripts_and_keeps_new_members() {
     assert!(world.unsaved().is_empty());
 }
 
+#[test]
+fn a_regulation_keeps_a_racing_backup_of_the_encrypted_original() {
+    let world = World::of(&case("DS2"));
+    world.read_all();
+    let path = "project/enc_regulation.bnd.dcx";
+    let backup = format!("{path}.bak");
+    let target = world.path(&backup);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    do_edit(&world, &EditOf::new(&format!("Rest|{MAP}|0||1||0"))).unwrap();
+    files.before_write(move |given| {
+        if given.iter().any(|(path, _)| path.as_str().ends_with(".dcx.bak")) {
+            fs::write(&target, b"another backup").unwrap();
+        }
+        Ok(())
+    });
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.unsaved().len(), 1);
+    assert_eq!(world.bytes(&backup), b"another backup");
+    assert!(!world.path(path).exists());
+    files.before_write(|_| Ok(()));
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    assert_eq!(world.bytes(&backup), b"another backup");
+    assert!(sb_containers::read_file::<Bnd4>(&world.bytes(path)).is_ok());
+}
+
+#[test]
+fn a_regulation_changed_during_save_is_rechecked_on_retry() {
+    let world = World::of(&case("DS2S_own"));
+    world.read_all();
+    let path = "project/enc_regulation.bnd.dcx";
+    let (mut binder, _) = sb_containers::read_file::<Bnd4>(&world.bytes(path)).unwrap();
+    let other = binder.files.iter_mut().find(|file| file.name.as_deref() == Some("Other.param")).unwrap();
+    other.bytes = b"a competing param edit".to_vec();
+    let competing = binder.to_bytes().unwrap();
+    do_edit(&world, &EditOf::new(&format!("Rest|{MAP}|0||1||0"))).unwrap();
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let (target, bytes) = (world.path(path), competing.clone());
+    files.before_write(move |_| {
+        fs::write(&target, &bytes).unwrap();
+        Ok(())
+    });
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert!(report.saved.is_empty());
+    assert_eq!(world.unsaved().len(), 1);
+    assert_eq!(world.bytes(path), competing);
+
+    files.before_write(|_| Ok(()));
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    let (saved, _) = sb_containers::read_file::<Bnd4>(&world.bytes(path)).unwrap();
+    let other = saved.files.iter().find(|file| file.name.as_deref() == Some("Other.param")).unwrap();
+    assert_eq!(other.bytes, b"a competing param edit");
+    assert!(world.unsaved().is_empty());
+}
+
 /// Another program changed the regulation in the meantime.
 #[test]
 fn a_regulation_keeps_what_others_saved() {
@@ -1653,6 +1709,72 @@ fn comments_that_could_not_be_opened_are_not_lost() {
     world.put(&path, &old);
     set_comment(&world.cx(), world.event(MAP, 0), "new").unwrap();
     assert_eq!(world.bytes(&format!("{path}.bak")), old);
+}
+
+#[test]
+fn comments_changed_while_making_the_backup_are_kept_for_a_retry() {
+    let world = World::edited();
+    let path = format!("{COMMENTS}/{MAP}.json");
+    let first = br#"{ "0": { "event": "first external edit" } }"#;
+    let second = br#"{ "0": { "event": "next external edit" } }"#;
+    world.put(&path, first);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let target = world.path(&path);
+    files.before_write(move |given| {
+        if given.iter().any(|(path, _)| path.as_str().ends_with(".json.bak")) {
+            fs::write(&target, second).unwrap();
+        }
+        Ok(())
+    });
+    let failed = set_comment(&world.cx(), world.event(MAP, 0), "mine").unwrap_err();
+    assert_eq!(failed.code, ErrorCode::Conflict);
+    assert_eq!(world.bytes(&path), second);
+    assert_eq!(world.bytes(&format!("{path}.bak")), first);
+
+    files.before_write(|_| Ok(()));
+    assert!(world.save(SaveScope::All).failed.is_empty());
+    assert_eq!(world.bytes(&format!("{path}.bak")), first);
+    assert_eq!(world.bytes(&format!("{path}.bak.1")), second);
+    assert!(String::from_utf8(world.bytes(&path)).unwrap().contains("mine"));
+
+    // An identical earlier copy is sufficient.
+    world.put(&path, first);
+    set_comment(&world.cx(), world.event(MAP, 0), "mine again").unwrap();
+    assert_eq!(world.bytes(&format!("{path}.bak")), first);
+    assert_eq!(world.bytes(&format!("{path}.bak.1")), second);
+    assert!(!world.path(&format!("{path}.bak.2")).exists());
+}
+
+#[test]
+fn removing_the_last_comment_requires_the_version_that_was_read() {
+    let world = World::edited();
+    let uid = world.event("common", 0);
+    let path = format!("{COMMENTS}/common.json");
+    set_comment(&world.cx(), uid, "mine").unwrap();
+    let saved = world.bytes(&path);
+    let other = br#"{ "0": { "event": "external" } }"#;
+    world.put(&path, other);
+    let error = set_comment(&world.cx(), uid, "").unwrap_err();
+    assert_eq!(error.code, ErrorCode::Conflict);
+    assert_eq!(world.bytes(&path), other);
+    world.put(&path, &saved);
+    assert!(world.save(SaveScope::All).failed.is_empty());
+    assert!(!world.path(&path).exists());
+}
+
+#[cfg(unix)]
+#[test]
+fn a_link_to_the_comment_file_is_not_an_independent_backup() {
+    let world = World::edited();
+    let path = format!("{COMMENTS}/{MAP}.json");
+    let backup = world.path(&format!("{path}.bak"));
+    let external = br#"{ "0": { "event": "from another program" } }"#;
+    world.put(&path, external);
+    std::os::unix::fs::symlink(world.path(&path), &backup).unwrap();
+    set_comment(&world.cx(), world.event(MAP, 0), "mine").unwrap();
+    assert!(backup.is_symlink());
+    assert_eq!(world.bytes(&format!("{path}.bak.1")), external);
+    assert!(String::from_utf8(world.bytes(&path)).unwrap().contains("mine"));
 }
 
 /// Those that another program wrote stay as long as no comment and no place of one is another.

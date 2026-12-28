@@ -1,5 +1,6 @@
 {
   "Entries": [
+    { "Key": "EMEVD_Comments_Changed", "Text": "The comments in {0} changed outside Smithbox. Review the file before removing it." },
     { "Key": "EMEVD_Save_Changed", "Text": "Cannot safely replace {0}. The script changed on disk or its name is ambiguous. Keep a copy of your edits and check the file before reloading." },
     { "Key": "EMEVD_History_Edit_Argument", "Text": "Edit Argument" },
     { "Key": "EMEVD_History_Change_Parameter", "Text": "Change Parameter" },

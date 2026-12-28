@@ -11,7 +11,7 @@ use std::fmt::Display;
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use sb_contract::{Project, Result, TaskContext};
+use sb_contract::{AppError, Project, Result, TaskContext};
 use sb_edit::{Edit, PendingFile, SaveFiles};
 use sb_project::vfs::{ProjectFiles, Text, VfsPath, WriteOptions};
 use sb_settings::{json, Localization};
@@ -222,20 +222,40 @@ impl CommentFile {
         [&self.path, &self.copy]
     }
 
+    /// A retry can find the same copy again. Keep all distinct outside revisions.
+    fn keep_copy(&self, files: &ProjectFiles, old: &[u8]) -> Result<()> {
+        for index in 0.. {
+            let copy = if index == 0 { self.copy.clone() } else { self.copy.with_suffix(&format!(".{index}"))? };
+            match files.project().try_read(&copy)? {
+                // A link back to the JSON would track the replacement instead of keeping these bytes.
+                Some(existing) if &*existing != old || files.check_unlinked(&copy).is_err() => continue,
+                Some(_) => {}
+                None => files.write_new(&copy, old)?,
+            }
+            let message = (self.text)("EMEVD_Comments_Others_Kept", &[self.path.as_str(), copy.as_str()]);
+            tracing::warn!("{message}");
+            break;
+        }
+        Ok(())
+    }
+
     /// Writes it if it is different. An old file without comments isn't deleted, but moved to the project's backups.
     fn write(&self, files: &ProjectFiles) -> Result<()> {
+        let review = files.review_write(std::slice::from_ref(&self.path))?;
         let old = files.project().try_read(&self.path)?;
+        let changed = old.as_ref().filter(|old| !matches!(&self.on_disk, OnDisk::Found(known) if known == *old));
         match &self.json {
             Some(json) if old.as_deref() != Some(json.as_bytes()) => {
                 // Nobody has seen those that couldn't be read, or that another program wrote meanwhile
-                if let Some(old) = old.filter(|old| !matches!(&self.on_disk, OnDisk::Found(known) if *known == *old)) {
-                    files.write(&self.copy, &old, &WriteOptions::NO_COPIES)?;
-                    let message = (self.text)("EMEVD_Comments_Others_Kept", &[self.path.as_str(), self.copy.as_str()]);
-                    tracing::warn!("{message}");
+                if let Some(old) = changed {
+                    self.keep_copy(files, old)?;
                 }
-                files.write(&self.path, json.as_bytes(), &WriteOptions::NO_COPIES)
+                files.write_reviewed(review, &[(&self.path, json.as_bytes())], &WriteOptions::NO_COPIES)
             }
-            None if old.is_some() => files.remove(&self.path).map(drop),
+            None if changed.is_some() => {
+                Err(AppError::conflict((self.text)("EMEVD_Comments_Changed", &[self.path.as_str()])))
+            }
+            None if old.is_some() => files.remove_reviewed(review, &self.path).map(drop),
             _ => Ok(()),
         }
     }

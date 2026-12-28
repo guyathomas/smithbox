@@ -140,9 +140,10 @@ fn loose(save: Save) -> PendingFile {
     let saved_data = written.clone();
     let write = move |files: &SaveFiles| {
         let data = compress_for_save(save.to_bytes()?, save.compression, &save.text)?;
+        let review = files.files().review_write(std::slice::from_ref(&save.path))?;
         let current = files.files().fs().try_read(&save.path)?.ok_or_else(|| save.changed())?;
         save.check(&current, &data)?;
-        files.write(&save.path, &data)?;
+        files.write_reviewed(review, &[(&save.path, &data)])?;
         written.set(Arc::<[u8]>::from(data)).map_err(|_| AppError::internal("The event file was saved twice"))?;
         save.finish(files);
         Ok(())
@@ -171,6 +172,7 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
     let name = path.as_str().to_owned();
     let write = move |files: &SaveFiles| {
         let find_failed = |path: &VfsPath| text("EMEVD_Data_Log_Failed_to_Find_File", &[path.as_str()]);
+        let review = files.files().review_write(std::slice::from_ref(&path))?;
         let data = files.files().fs().try_read(&path)?.ok_or_else(|| AppError::not_found(find_failed(&path)))?;
         let is_encrypted = !sb_containers::is_dcx(&data) && !Bnd4::is(&data);
         let (mut binder, compression) = sb_containers::decrypt_regulation(&data, game, &options)?;
@@ -203,10 +205,14 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
             ));
         }
 
-        if is_encrypted && files.options().prev && !files.files().project().exists(&copy) {
-            files.files().write(&copy, &data, &WriteOptions::NO_COPIES)?;
+        if is_encrypted && files.options().prev {
+            let backup = files.files().review_write(std::slice::from_ref(&copy))?;
+            if !files.files().project().exists(&copy) {
+                files.files().write_reviewed(backup, &[(&copy, &data)], &WriteOptions::NO_COPIES)?;
+            }
         }
-        files.write(&path, &compress_for_save(binder.to_bytes()?, compression, &text)?)?;
+        let rebuilt = compress_for_save(binder.to_bytes()?, compression, &text)?;
+        files.write_reviewed(review, &[(&path, &rebuilt)])?;
         for (save, _) in missing {
             let message = find_failed(&save.path);
             tracing::error!("{message}");

@@ -113,6 +113,11 @@ Check the destination of each transition and the variables used in bindings.
 For W46 save a loose GPARAM and a legacy binder, then repeat with an external change.
 A new file created by another program after Copy As opens must survive the copy attempt.
 
+## Event scripts and comment backups
+
+For W48 change an event or its comments while saving. Check that an external event edit blocks
+the save. Each replaced comment revision must remain available in an independent backup.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
