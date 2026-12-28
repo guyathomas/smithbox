@@ -218,6 +218,10 @@ File checks in the Text, GPARAM, Material, FX and Texture editors inspect the se
 
 The Material Editor’s Data Transfer menu opens its Merge panel. A menu test checks the item and destination.
 
+## Refresh transferred materials
+
+The Material Editor refreshes a saved MATBIN binder and its name index without reloading other binders. The revision check guards an in-flight bank load. The project exposes material definitions to preview and map loaders, and TPF name scans share the reader in sb-assets.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

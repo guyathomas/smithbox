@@ -4,6 +4,7 @@ mod astc;
 mod dds;
 mod headerizer;
 mod layout;
+pub mod names;
 mod switch2;
 mod swizzle;
 

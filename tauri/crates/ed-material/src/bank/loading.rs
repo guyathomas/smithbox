@@ -46,9 +46,10 @@ pub fn load(cx: &TaskContext) -> Result<()> {
 }
 
 /// Which binders are open, and how many times each was saved.
-fn saves(project: &Project) -> Vec<(DocId, u32)> {
+fn saves(project: &Project) -> (u64, Vec<(DocId, u32)>) {
     let bank = project.parts.get::<MaterialBank>();
-    bank.into_iter().flat_map(|bank| bank.binders()).map(|binder| (binder.doc, binder.saves())).collect()
+    let revision = project.parts.get::<super::refresh::Revision>().map_or(0, |r| r.0);
+    (revision, bank.into_iter().flat_map(|bank| bank.binders()).map(|binder| (binder.doc, binder.saves())).collect())
 }
 
 /// `false` when the open materials were saved meanwhile. What was read can be older than that, and the next save would write

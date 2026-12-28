@@ -55,3 +55,14 @@ pub use surface::Surface;
 pub use table::{Deformer, ShaderEntry, ShaderKeys, ShaderTable};
 pub use values::Params;
 pub use water::{ResolvedWater, WaterLayer, WaterRecipe};
+
+/// The definitions of an open project, provided by the Material Editor. A resource worker can ask for
+/// a short name without knowing how the editor stores unsaved changes.
+pub trait Definitions: Send + Sync {
+    fn find(&self, project: &sb_contract::Project, name: &str) -> Option<MaterialDefinition>;
+
+    /// Parts can hide meshes whose materials are undefined once the game binders are available.
+    fn available(&self, _project: &sb_contract::Project) -> bool {
+        false
+    }
+}

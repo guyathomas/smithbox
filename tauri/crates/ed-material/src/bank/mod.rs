@@ -7,6 +7,7 @@
 mod binder;
 mod entries;
 mod loading;
+mod refresh;
 mod saving;
 mod vanilla;
 
@@ -25,6 +26,7 @@ use crate::material::{name_key, short_name, Change, Material, MaterialSource};
 pub use binder::{Binder, Content, MaterialFile};
 pub(crate) use entries::Touched;
 pub use loading::{load, unload, MaterialEditor};
+pub use refresh::SavedMatbins;
 pub use vanilla::VanillaMaterials;
 
 /// The editor's id, also for the keys of its documents.
@@ -33,6 +35,7 @@ pub const EDITOR: &str = "material";
 /// There are no commands: those are in `edit`, `analysis` and `scans`.
 pub fn register(r: &mut Registry) {
     r.editor(Arc::new(MaterialEditor));
+    r.service::<dyn sb_resources::material_definitions::Definitions>(Arc::new(MaterialEditor));
 }
 
 /// The materials of an open project.
@@ -221,4 +224,14 @@ pub(crate) fn text_of(localization: Arc<Localization>) -> Text {
 /// expansion come after the base game's, and at the end the `devpatch` ones.
 fn load_order(path: &str) -> (bool, Vec<u16>) {
     (to_lower_invariant(path).contains("devpatch"), name_key(path))
+}
+
+impl sb_resources::material_definitions::Definitions for MaterialEditor {
+    fn find(&self, project: &sb_contract::Project, name: &str) -> Option<MaterialDefinition> {
+        project.parts.get::<MaterialBank>().ok()?.definition(name)
+    }
+
+    fn available(&self, project: &sb_contract::Project) -> bool {
+        project.parts.get::<MaterialBank>().is_ok_and(|bank| !bank.binders.is_empty())
+    }
 }
