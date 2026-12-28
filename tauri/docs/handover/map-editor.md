@@ -19,6 +19,7 @@ the design that all editors share is in `architecture.md`.
 | map-havok-banks | `crates/ed-map/src/havok_banks` | merged, #98. Collision and nav mesh files, and the NVA files that place them. [Its own page](../packages/map-havok-banks.md) |
 | map-ds2-generators | `crates/ed-map/src/generators` | merged, #99. Generators, events and object instances of Dark Souls II. [Its own page](../packages/map-ds2-generators.md) |
 | havok-break-data | `crates/ed-map/src/break_data` | What the objects of a map break into. [Its own page](../packages/havok-break-data.md) |
+| map-companion-banks | `crates/ed-map/src/companion_banks` | The other files of a map: invade points, fog volumes, walls, light, older nav meshes. [Its own page](../packages/map-companion-banks.md) |
 | map-shell-ui, map-list-ui, map-content-ui | `crates/ed-map/src/page`, `ui/src/editors/map` | The list of maps, the contents, the check before a save. [Their own page](../packages/map-page.md) |
 | map-properties-ui | `crates/ed-map/src/props`, `ui/src/editors/map/ui` | The properties of an object and what it is connected to. [Its own page](../packages/map-properties-ui.md) |
 | map-data-ui | `crates/ed-map/src/page/data`, `ui/src/editors/map/ui/data` | The entries of a type as a table. [Its own page](../packages/map-data-ui.md) |
@@ -27,10 +28,11 @@ the design that all editors share is in `architecture.md`.
 | maptools-list-files | `crates/ed-maptools/src/list_files`, `ui/src/editors/map/list-files` | Load lists, entry file lists, part tokens, AI threads. [Its own page](../packages/maptools-list-files.md) |
 | maptools-obj-export | `crates/ed-maptools/src/obj_export`, `ui/src/editors/map/obj-export` | Selected parts as an OBJ with textures. [Its own page](../packages/maptools-obj-export.md) |
 | maptools-asset-transfer | `crates/ed-maptools/src/asset_transfer`, `ui/src/editors/map/asset-transfer` | Parts, map piece models and textures from another map. [Its own page](../packages/maptools-asset-transfer.md) |
+| maptools-collision-world | `crates/ed-maptools/src/collision_world` | The collision of the open maps to walk on. [Its own page](../packages/maptools-collision-world.md) |
 | maptools-world-map | `crates/ed-maptools/src/world_map`, `ui/src/editors/map/world-map` | The world map with its maps, and painting map information. [Its own page](../packages/maptools-world-map.md) |
 
 A second agent checked those up to map-actions against the C#. Commands and types are in `ui/src/bindings/ed-map/`.
-`packages.tsv` has the next ones: map-companion-banks and the map tools.
+`packages.tsv` has the next ones: map-scene and the map tools.
 
 ## map-actions
 
