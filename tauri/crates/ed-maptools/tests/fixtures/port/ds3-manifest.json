@@ -1,0 +1,12 @@
+{
+  "AetGroup": 100,
+  "AegGroup": -1,
+  "AetIds": {
+    "stone": 100000
+  },
+  "Matbins": {
+    "m12_01|N:\\GR\\data\\Material\\sat\\OutputData\\SPX\\M[AMSN_V].spx|true|false|false|0|false|0|65535|0|false|false|false|false|0|0,0|1,1,1|1,1|0|N:\\GR\\data\\Asset\\Environment\\texture\\AET100\\AET100_000_a.tif@0,0|N:\\GR\\data\\Asset\\Environment\\texture\\AET100\\AET100_000_n.tif@0,0": "m12_01_port_001"
+  },
+  "Models": {},
+  "Cleared": {}
+}

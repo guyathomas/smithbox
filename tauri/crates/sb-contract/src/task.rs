@@ -258,6 +258,11 @@ impl TaskContext {
         Self { host: host.clone(), project, entry: Arc::new(entry), span: (0.0, 1.0), uncancellable: false }
     }
 
+    /// The ID shown in progress events, or zero for a detached context.
+    pub fn id(&self) -> TaskId {
+        self.entry.info.lock().id
+    }
+
     pub fn host(&self) -> &Arc<Host> {
         &self.host
     }

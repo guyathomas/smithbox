@@ -1,0 +1,17 @@
+{
+  "AetGroup": 100,
+  "AegGroup": -1,
+  "AetIds": {
+    "stone8": 100000,
+    "stone5": 100001,
+    "stone12": 100002,
+    "stone3": 100003,
+    "stone4": 100004,
+    "stone9|1,0.125,0.75|k3": 100005
+  },
+  "Matbins": {
+    "m12_01|N:\\GR\\data\\Material\\sat\\OutputData\\SPX\\M[AMSN_V][Mb3].spx|true|false|false|0|false|0|65535|0|false|false|false|false|0|0,0|1,1,1|2|2|1,1|1,1|1,1|0|N:\\GR\\data\\Asset\\Environment\\texture\\AET100\\AET100_000_a.tif@8,1|N:\\GR\\data\\Asset\\Environment\\texture\\AET100\\AET100_001_a.tif@5,1|N:\\GR\\data\\Asset\\Environment\\texture\\AET100\\AET100_002_a.tif@12,1|N:\\GR\\data\\Asset\\Environment\\texture\\AET100\\AET100_003_n.tif@3,1|N:\\GR\\data\\Asset\\Environment\\texture\\AET100\\AET100_004_n.tif@4,1|N:\\GR\\data\\Asset\\Environment\\texture\\AET100\\AET100_003_n.tif@3,1|N:\\GR\\data\\Asset\\Environment\\texture\\AET100\\AET100_005_1m.tif@9,1": "m12_01_sdt_001"
+  },
+  "Models": {},
+  "Cleared": {}
+}

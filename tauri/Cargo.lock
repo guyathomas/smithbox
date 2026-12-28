@@ -1466,6 +1466,7 @@ dependencies = [
  "base64 0.22.1",
  "chrono",
  "ed-fx",
+ "ed-havok",
  "ed-map",
  "ed-material",
  "ed-model",

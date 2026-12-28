@@ -17,6 +17,7 @@ pub mod nav;
 pub mod obj_export;
 pub mod overlays;
 pub mod point_shape;
+pub mod port;
 pub mod prefab;
 pub mod query;
 pub mod selection;
@@ -46,6 +47,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-maptools/obj_export", obj_export::register);
     r.module("ed-maptools/overlays", overlays::register);
     r.module("ed-maptools/point-shape", point_shape::register);
+    r.module("ed-maptools/port", port::register);
     r.module("ed-maptools/prefab", prefab::register);
     r.module("ed-maptools/query", query::register);
     r.module("ed-maptools/selection", selection::register);

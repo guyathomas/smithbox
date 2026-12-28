@@ -6,7 +6,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
 **Current progress**
 
-This revision includes implementations for 250 of 262 packages. Native and installed-game checks are tracked separately.
+This revision includes implementations for 253 of 262 packages. Native and installed-game checks are tracked separately.
 
 **Next:** [plan-remaining.md](plan-remaining.md) has what is left, in order. The maintainer's checks on Windows come later and hold up nothing
 (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
@@ -24,7 +24,7 @@ This revision includes implementations for 250 of 262 packages. Native and insta
 | 3 | Editor backends, param tools, first viewport | 59 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 66 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 35 of 36 | |
-| 6 | Merges, running game, servers, game ports, release | 14 of 25 | |
+| 6 | Merges, running game, servers, game ports, release | 17 of 25 | |
 
 ## Wave 1
 
@@ -91,6 +91,13 @@ A held save now carries its original file checks and the revision shown in the w
 their companion files. Where writing also changes editor state, Approve Retry lets the original tool perform
 the whole operation. [Game File Check](packages/core-game-read.md) describes both cases. See G147.
 
+## Porting maps between games
+
+[Map Port](packages/maptools-port-core.md) stages the destination map, geometry, collision, materials,
+textures, allocation manifest and report together. Compare imported objects in the Param Editor before saving.
+G114 and G143 cover first and repeated imports, including edits made after a port. The package notes cover the
+[legacy games](packages/maptools-port-ds3.md) and [modern assets](packages/maptools-port-ernr.md).
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
@@ -106,7 +113,7 @@ selection order when duplicating blocks. The original time limits and C# parity 
 
 ## Still to integrate
 
-Map ports, character scaling, model snapshots and release packaging are tracked separately.
+Character scaling, model snapshots and release packaging are tracked separately.
 Windows live reloads remain unavailable. The decision on a native viewport depends on W13.
 
 ## To verify by the maintainer
