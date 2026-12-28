@@ -311,6 +311,12 @@ installations and device-specific behavior. Software Vulkan results do not estab
 Map pieces can generate geometry for shadow shells and break data. The converter uses the map's own naming and texture rules.
 Compare the converted geometry against the C# fixtures and try the lighting and destruction checks in G118.
 
+## Map prefabs
+
+The Map Editor can export selected objects to a project preset, inspect saved presets and insert a copy as an undoable
+edit. The linked C# generator and browser test cover the file format and editor workflow. Check placement and references
+across two loaded maps in G112.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
