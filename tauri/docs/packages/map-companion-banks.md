@@ -34,6 +34,8 @@ the session. Copy the external version before deciding how to reconcile the two 
 
 The same checks cover MFR and NVC files, Sekiro markings and older navigation data. Undo of a new
 file checks that the file still belongs to this edit before moving it to the deleted-file backup.
+For a save that writes several physical files, each successful write updates its own record.
+If a later file conflicts, undo can restore the successful writes while leaving the conflicting file alone.
 See [collision and navigation banks](map-havok-banks.md) for the Havok files.
 
 ## Checks

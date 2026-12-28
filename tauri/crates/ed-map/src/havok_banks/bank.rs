@@ -55,7 +55,11 @@ impl MapBank for HavokBank {
             return Ok(Vec::new());
         }
         let reading = reading(project)?;
-        Ok(due.iter().filter_map(|doc| pending_file(*doc, archives.get(doc)?, &reading)).collect())
+        Ok(due
+            .iter()
+            .filter_map(|doc| Some((*doc, archives.get(doc)?)))
+            .flat_map(|(doc, archive)| pending_files(doc, archive, &reading))
+            .collect())
     }
 
     fn unload(&self, project: &mut Project, map: DocId) {
@@ -352,8 +356,9 @@ struct Changed {
 /// The files that were written, by their place among those that changed, with their IDs.
 type Written = Vec<(usize, Option<i32>)>;
 
-/// `None` when everything is on the disk already.
-fn pending_file(doc: DocId, archive: &Archive, reading: &Reading) -> Option<PendingFile> {
+/// Loose files share a document but are published independently. Give each
+/// success its own saved snapshot even if another write in the folder fails.
+fn pending_files(doc: DocId, archive: &Archive, reading: &Reading) -> Vec<PendingFile> {
     let changed = archive.files.iter().filter(|file| file.is_unsaved());
     let changed: Vec<_> = changed
         .map(|file| Changed {
@@ -363,16 +368,23 @@ fn pending_file(doc: DocId, archive: &Archive, reading: &Reading) -> Option<Pend
             disk: file.disk.clone(),
         })
         .collect();
+    if matches!(archive.place, Place::Folder(_)) && !changed.is_empty() {
+        return changed.into_iter().map(|file| pending_file(doc, archive, reading, vec![file])).collect();
+    }
+    vec![pending_file(doc, archive, reading, changed)]
+}
+
+fn pending_file(doc: DocId, archive: &Archive, reading: &Reading, changed: Vec<Changed>) -> PendingFile {
     let (place, kind, reading) = (archive.place.clone(), archive.kind, reading.clone());
-    let paths = match &place {
+    let paths: Vec<_> = match &place {
         Place::Binder(path) => [path.clone()].into_iter().chain(data_path(path)).collect(),
         Place::Folder(folder) => changed.iter().filter_map(|file| loose_path(folder, &file.name).ok()).collect(),
     };
     let (Place::Binder(path) | Place::Folder(path)) = &place;
-    let name = path.as_str().to_owned();
+    let name = paths.first().unwrap_or(path).as_str().to_owned();
     if changed.is_empty() {
         // Edits that were taken back one by one, for example. It counts as saved
-        return Some(PendingFile::new(name, vec![doc], Vec::new(), |_| Ok(())));
+        return PendingFile::new(name, vec![doc], Vec::new(), |_| Ok(()));
     }
     let changed = Arc::new(changed);
     let written: Arc<Mutex<Written>> = Arc::default();
@@ -384,7 +396,7 @@ fn pending_file(doc: DocId, archive: &Archive, reading: &Reading) -> Option<Pend
         };
         Ok(())
     });
-    Some(file.on_saved(move |project| {
+    file.on_saved(move |project| {
         let Ok(files) = project.parts.get_mut::<HavokFiles>() else { return };
         let Some(archive) = files.archives.get_mut(&doc) else { return };
         for (index, id) in written.lock().drain(..) {
@@ -395,7 +407,7 @@ fn pending_file(doc: DocId, archive: &Archive, reading: &Reading) -> Option<Pend
                 file.id = id.or(file.id);
             }
         }
-    }))
+    })
 }
 
 /// Puts the files into the binder as it is now, since another editor can have saved into it. Nothing is written when one of
@@ -455,7 +467,7 @@ fn write_loose(files: &SaveFiles, folder: &VfsPath, changed: &[Changed], reading
                     *disk.lock() = Fingerprint::of(&data);
                 }
                 None => {
-                    if files.files().remove_reviewed(review, &path)?.is_some() {
+                    if files.remove_reviewed(review, &path)?.is_some() {
                         *disk.lock() = Fingerprint::default();
                     }
                 }

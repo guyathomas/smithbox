@@ -86,7 +86,7 @@ impl Created {
     pub fn remove(&mut self, files: &SaveFiles, path: &VfsPath) -> Result<()> {
         let review = files.files().review_write(std::slice::from_ref(path))?;
         self.can_remove(files, path)?;
-        if files.files().remove_reviewed(review, path)?.is_some() {
+        if files.remove_reviewed(review, path)?.is_some() {
             self.0.remove(path);
         }
         Ok(())

@@ -196,6 +196,12 @@ also signals its workers to stop polling without stopping the other views on the
 W13 requires the desktop webview to stay visible and focused for the whole run. External browsers still
 produce a diagnostic report. The 73 focused Chromium tests passed. Hardware measurements are pending.
 
+## Recover after saving only part of a map
+
+A save records each completed write to a loose collision or navigation file. If another program changes
+a later file, undo can back up the new files owned by the edit and restore a changed binder. The other
+program's files stay untouched. See G158 for the project-copy check.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

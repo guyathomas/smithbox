@@ -291,6 +291,33 @@ fn a_document_in_two_files_is_saved_when_both_are() {
     assert_eq!((world.text("h").as_deref(), world.text("d").as_deref()), (Some("h"), Some("d")));
 }
 
+#[test]
+fn undo_after_a_backup_removal_and_a_later_failure_needs_a_save_to_restore_the_file() {
+    let world = World::new();
+    let doc = world.open("a", &[1]);
+    edit(&world, doc, 5);
+    assert!(world.save().failed.is_empty());
+    edit(&world, doc, 9);
+    let report = save(&world.cx(), |_| {
+        Ok(vec![PendingFile::new("a", vec![doc], vec![path("a.txt")], |files| {
+            let path = path("a.txt");
+            let review = files.files().review_write(std::slice::from_ref(&path))?;
+            let backup = files.remove_reviewed(review, &path)?.unwrap();
+            assert_eq!(std::fs::read(backup).unwrap(), b"[5]");
+            Err(AppError::conflict("The next file changed"))
+        })])
+    })
+    .unwrap();
+    assert_eq!(report.failed.len(), 1);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.text("a.txt"), None);
+    world.edit(|project| project.undo(MAIN));
+    assert!(world.is_unsaved(doc));
+    assert!(world.save().failed.is_empty());
+    assert_eq!(world.text("a.txt").as_deref(), Some("[5]"));
+    assert!(!world.is_unsaved(doc));
+}
+
 /// One of its files has the new state then, so the state of the last save is in none of them.
 #[test]
 fn undoing_after_half_a_save_isnt_clean() {

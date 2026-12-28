@@ -124,6 +124,39 @@ fn a_changed_nvm_member_blocks_only_the_edits_that_touch_it() {
 }
 
 #[test]
+fn undo_after_a_failed_graph_save_restores_the_binder_and_backs_up_the_new_companion() {
+    let profile = Profile::Ds1;
+    let path = profile.binder_path(MAP);
+    let original = binder(profile).to_bytes().unwrap();
+    let world = World::new(ProjectType::DS1, &[MAP], vec![(path.clone(), original.clone())]);
+    let snapshot = capture(&world);
+    let Data::Nvm(mut next) = snapshot.placed() else { panic!() };
+    next.files["n0000B0A10"].vertices.push(Vector3::UNIT_Y);
+    next.mcp = Some(Mcp::default());
+    next.mcg = Some(Mcg::default());
+    world.edit(|p| {
+        p.parts.get::<ProjectModel>()?.files.before_write(|files| {
+            if files[0].0.has_extension(".mcg") {
+                return Err(AppError::conflict("The second graph changed"));
+            }
+            Ok(())
+        });
+        snapshot.replace(p, Data::Nvm(next), Description::new("create graphs"))
+    });
+    let report = save_maps(&world.cx(), None).unwrap();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    let graph = |name: String| world.folder.join("project").join(name.trim_start_matches('/'));
+    assert_ne!(world.bytes(&path), original);
+    assert!(graph(profile.mcp_path(MAP)).is_file());
+    assert!(!graph(profile.mcg_path(MAP)).exists());
+    world.undo();
+    world.save();
+    assert_eq!(world.bytes(&path), original);
+    assert!(!graph(profile.mcp_path(MAP)).exists());
+    assert!(!graph(profile.mcg_path(MAP)).exists());
+}
+
+#[test]
 fn changing_either_new_graph_file_blocks_both_removals_and_binder_changes() {
     let profile = Profile::Ds1;
     let binder = profile.binder_path(MAP);

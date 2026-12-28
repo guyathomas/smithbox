@@ -592,6 +592,31 @@ fn a_new_collision_in_a_binder_must_be_visible_after_a_reload() {
 }
 
 #[test]
+fn undo_after_a_partial_loose_save_removes_only_the_file_that_succeeded() {
+    let world = World::of(&case("des"));
+    let names = ["h0005B0A10.hkx", "h0006B0A10.hkx"];
+    let document = world.document(FileKind::Collision, "h0000B0A10.hkx");
+    world.edit(|project| {
+        let files =
+            names.into_iter().map(|name| NewContent { name: name.into(), document: Some(document.clone()) }).collect();
+        replace_files(project, world.map, FileKind::Collision, files, describe_collision(project))?
+            .unwrap()
+            .run(project)
+    });
+    let [own, other] = names.map(|name| world.folder.join("project/map").join(MAP).join(name));
+    fs::write(&other, b"competing file").unwrap();
+    let report = save_maps(&world.cx(), None).unwrap();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&own).unwrap(), document.write().unwrap());
+    assert_eq!(fs::read(&other).unwrap(), b"competing file");
+    assert!(world.undo());
+    world.save();
+    assert!(!own.exists());
+    assert_eq!(fs::read(other).unwrap(), b"competing file");
+}
+
+#[test]
 fn undo_of_a_new_loose_collision_refuses_a_replaced_file_and_can_be_retried() {
     let world = World::of(&case("des"));
     let name = "h0005B0A10.hkx";

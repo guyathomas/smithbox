@@ -37,6 +37,10 @@ impl Part for Opened {}
 struct Sources {
     members: HashMap<String, Fingerprint>,
     loose: HashMap<VfsPath, Fingerprint>,
+    // A failed save can leave the binder or one graph at a newer revision
+    // than the slot. Include those files even after undo returns to the slot.
+    partial_members: HashSet<String>,
+    partial_graphs: HashSet<VfsPath>,
 }
 
 impl Sources {
@@ -267,13 +271,27 @@ fn write_nvm(
     let mut edited = Vec::new();
     let mut added = Vec::new();
     for (name, file) in &new.files {
-        match old.files.get(name) {
-            None => added.push(name.clone()),
-            Some(first) if first != file => edited.push(name.clone()),
-            _ => {}
+        if sources.partial_members.contains(name) {
+            if sources.members.get(&name.to_ascii_lowercase()).is_some_and(|f| !f.is_missing()) {
+                edited.push(name.clone());
+            } else {
+                added.push(name.clone());
+            }
+        } else {
+            match old.files.get(name) {
+                None => added.push(name.clone()),
+                Some(first) if first != file => edited.push(name.clone()),
+                _ => {}
+            }
         }
     }
-    let removed: Vec<_> = old.files.keys().filter(|n| !new.files.contains_key(*n)).cloned().collect();
+    let removed: Vec<_> = old
+        .files
+        .keys()
+        .chain(sources.partial_members.iter().filter(|n| !old.files.contains_key(*n)))
+        .filter(|n| !new.files.contains_key(*n))
+        .cloned()
+        .collect();
     let fs = files.files().fs();
     if !edited.is_empty() || !added.is_empty() || !removed.is_empty() {
         let review = files.files().review_write(std::slice::from_ref(path))?;
@@ -293,7 +311,7 @@ fn write_nvm(
                 let review = files.files().review_write(std::slice::from_ref(&path))?;
                 let current = fs.try_read(&path)?;
                 sources.verify(&path, current.as_deref(), writing)?;
-                if added.contains(name) || current.is_some() {
+                if !old.files.contains_key(name) || added.contains(name) || current.is_some() {
                     let data = new.files[name].to_bytes()?;
                     if current.as_deref() != Some(data.as_slice()) {
                         loose.push((path, review, data, current.is_none()));
@@ -309,6 +327,7 @@ fn write_nvm(
         for name in touched {
             let fingerprint = member(&binder, name, writing)?.map(Fingerprint::of).unwrap_or_default();
             sources.members.insert(name.to_ascii_lowercase(), fingerprint);
+            sources.partial_members.insert(name.clone());
         }
         for (path, review, data, absent) in loose {
             if absent {
@@ -322,8 +341,11 @@ fn write_nvm(
     for (path, change) in [(&mcp, change_mcp), (&mcg, change_mcg)] {
         if let Some(change) = change {
             change.apply(files, path, created, sources)?;
+            sources.partial_graphs.insert(path.clone());
         }
     }
+    sources.partial_members.clear();
+    sources.partial_graphs.clear();
     Ok(())
 }
 
@@ -356,23 +378,21 @@ fn document<T: SoulsFile + PartialEq>(
     new: Option<&T>,
     sources: &Sources,
 ) -> Result<Option<Change>> {
-    created.check(files, path, old.is_none() && new.is_some())?;
-    if old == new {
+    let exists = created.contains(path) || !sources.expected(path).is_missing();
+    created.check(files, path, !exists && new.is_some())?;
+    if old == new && !sources.partial_graphs.contains(path) {
         return Ok(None);
     }
     let Some(value) = new else {
         // A previous attempt may already have removed the first graph file
         // before a conflict on the second one. Never remove a replacement.
-        if !created.contains(path)
-            && sources.expected(path).is_missing()
-            && files.files().fs().try_read(path)?.is_none()
-        {
+        if !exists && files.files().fs().try_read(path)?.is_none() {
             return Ok(None);
         }
         created.can_remove(files, path)?;
         return Ok(Some(Change::Remove));
     };
-    if old.is_none() || created.contains(path) {
+    if !exists || created.contains(path) {
         return Ok(Some(Change::Create(value.to_bytes()?)));
     }
     let review = files.files().review_write(std::slice::from_ref(path))?;
