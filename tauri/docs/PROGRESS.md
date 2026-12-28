@@ -400,6 +400,12 @@ Deleting or reverting a project script checks the whole file before moving it to
 backup. Unopened binders can still be removed without parsing. For W49, replace a
 project file after marking it for removal and check that the new copy survives.
 
+## Script name encoding
+
+If a binder cannot store a name exactly, the ESD Editor keeps the edits open.
+For W49, try names containing characters absent from Shift-JIS in a non-Unicode
+binder. Check that no entry is renamed or combined on disk.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
