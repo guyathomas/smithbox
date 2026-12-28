@@ -7,6 +7,7 @@ import type { Problem } from '../../bindings/ed-map/check-search'
 import type { ChosenMaps, MapContentsInfo, MapListFilter, MapListInfo } from '../../bindings/ed-map/page'
 import type { MapItem, SaveError, Unloaded } from '../../bindings/ed-map/session'
 import { openPanel, shell } from '$lib/shell'
+import { EditorDock } from '$lib/shell/dock.svelte'
 import { projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
@@ -361,10 +362,15 @@ test('a cross-editor jump opens the owner tabs and reveals the row once, through
   }
 })
 
-test.each(['selection', 'project', 'editor'])('a later %s supersedes a slow object jump', async (what) => {
+const interruptions = ['selection', 'project', 'editor', 'tab', 'closure']
+test.each(interruptions)('a later %s supersedes a slow object jump', async (what) => {
   const { mock, sent, id } = await setup(Contents)
   const old = shell.selected
   const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('map')
+  const dock = new EditorDock('map', projectApi(id))
+  dock.views = [0, 1].map((view) => ({ slot: view, view, text: '' }))
+  dock.ready = true
+  const visible = vi.spyOn(shell, 'dock', 'get').mockReturnValue(dock)
   const tabs = vi.mocked(openPanel).mockClear()
   let resolve!: (value: number) => void
   const promise = new Promise<number>((done) => (resolve = done))
@@ -383,11 +389,14 @@ test.each(['selection', 'project', 'editor'])('a later %s supersedes a slow obje
       mock.use({ 'map/selection': () => ({ objects: [20], hasLights: false, hasOrder: true }) })
       changed()
     } else if (what === 'project') shell.selected = id + 1
+    else if (what === 'tab') dock.slot = 1
+    else if (what === 'closure') dock.views.shift()
     else editor.mockReturnValue('model')
     resolve(21)
     await userEvent.tab()
     expect(tabs).not.toHaveBeenCalled()
   } finally {
+    visible.mockRestore()
     editor.mockRestore()
     shell.selected = old
   }

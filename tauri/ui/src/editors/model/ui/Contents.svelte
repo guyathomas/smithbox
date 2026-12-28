@@ -1,7 +1,7 @@
 <!-- What is in the model of the view (`ModelContentsView.cs`). -->
 <script lang="ts">
-  import { onDestroy, untrack } from 'svelte'
-  import { onEvent, resource, type ListRow } from '$lib/api'
+  import { untrack } from 'svelte'
+  import { resource, type ListRow } from '$lib/api'
   import {
     afterSelecting,
     confirm,
@@ -17,8 +17,8 @@
     type Anchor,
     type MenuItem,
   } from '$lib/kit'
-  import { defineMenus, defineShortcuts, navigate, openTool, saveCurrent, shell } from '$lib/shell'
-  import { showLinkedView } from '$lib/shell/linked-view'
+  import { defineMenus, defineShortcuts, navigate, openTool, saveCurrent } from '$lib/shell'
+  import { linkedView } from '$lib/shell/linked-view'
   import type { ModelJump } from '../../../bindings/ed-model/ui_lists'
   import { checkNow } from '../check-diff/save-check.svelte'
   import type { CharacterScaleModel } from '../../../bindings/ed-model/character_scale'
@@ -85,26 +85,19 @@
   const jump = $derived(info?.jump)
   let opened = $state<number>()
   const active = $derived(jump && jump.request === opened ? jump.object : undefined)
-  let round = 0
-  const stop = onEvent('view-changed', (event) => {
-    if (event.project === api.id && event.editor === 'model' && ['Selection', 'Closed'].includes(event.change)) round++
-  })
-  onDestroy(() => {
-    round++
-    stop()
-  })
+  const showLink = linkedView(
+    api.id,
+    () => view.view,
+    'model/contents',
+    ['model/files', 'model/models', 'model/viewport', 'model/properties'],
+    shared,
+  )
   async function follow({ request }: ModelJump) {
-    if (request <= shared.lastJump) return
-    shared.lastJump = request
-    const owner = view.view
-    const mine = ++round
-    if (shell.selected !== api.id || shell.editor !== 'model') return
-    const before = shell.dock?.view
-    const current = await api.call('model/contents/info', { view: owner })
-    if (mine !== round || owner !== view.view || before !== shell.dock?.view || shared.lastJump !== request) return
-    if (current?.jump?.request !== request || jump?.request !== request) return
-    const tabs = ['model/files', 'model/models', 'model/viewport', 'model/properties']
-    if (!showLinkedView(api.id, owner, 'model/contents', tabs)) return
+    const shown = await showLink(request, async (view) => {
+      const current = await api.call('model/contents/info', { view })
+      return current?.jump?.request === request && jump?.request === request
+    })
+    if (!shown) return
     if (search.text) search = { ...search, text: '' }
     opened = request
   }

@@ -254,6 +254,11 @@ Results from closed maps still support lookup by name. See G164.
 Model links expand folded parents and reveal the requested node, dummy or material in the contents
 list. See G165 for a check with a long model hierarchy.
 
+## Following an editor link across views
+
+Map, Time Act and Model use one check for the original project, open tabs and current selection.
+If any of them changes while the editor is locating a row, the old link cannot take focus back.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
