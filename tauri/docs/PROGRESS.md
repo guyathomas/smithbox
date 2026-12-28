@@ -315,6 +315,9 @@ available while a build runs. The six focused Rust tests and the browser control
 The Time Act command test now restores a closed tab. It checks the reused slot and the
 active animation. All 33 Time Act editing tests passed.
 
+Backup searches can be cancelled. Changing either saved folder invalidates the search
+and its confirmation. The UI tests include a path change with the same project ID.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

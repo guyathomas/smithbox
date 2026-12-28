@@ -41,6 +41,10 @@
       "Text": "This project has a profile already:\n{0}"
     },
     {
+      "Key": "PROJECT_Backups_Searching",
+      "Text": "Searching for backups…"
+    },
+    {
       "Key": "PROJECT_Backups_Deleted",
       "Text": "{0} deleted."
     },

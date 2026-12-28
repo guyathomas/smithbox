@@ -46,12 +46,17 @@ pub struct BackupFolder {
 
 /// Finds the `.prev` and `.bak` files of a project, for the question before they are deleted.
 pub fn find_backup_files(descriptor: &Descriptor, text: &Text) -> Result<BackupFiles> {
+    scan_backup_files(descriptor, text, &|| false)
+}
+
+/// Like [`find_backup_files`], with cancellation while walking folders or reading a large backup.
+pub fn scan_backup_files(descriptor: &Descriptor, text: &Text, cancelled: &dyn Fn() -> bool) -> Result<BackupFiles> {
     let root = project_folder(descriptor, text)?;
     let game = Path::new(&descriptor.data_path);
     let has_game = !descriptor.data_path.trim().is_empty();
     let mut found = BackupFiles::default();
     let start = Directory::project(root).in_file(root)?;
-    review::walk(start, false, |folder, path, meta| {
+    let scan = review::walk(start, false, cancelled, |folder, path, meta| {
         let extension = split_extension(path.file_name().and_then(|name| name.to_str()).unwrap_or_default()).1;
         let is_bak = extension.eq_ignore_ascii_case("bak");
         if !is_bak && !extension.eq_ignore_ascii_case("prev") {
@@ -62,11 +67,14 @@ pub fn find_backup_files(descriptor: &Descriptor, text: &Text) -> Result<BackupF
             return Ok(());
         }
         let name = path.strip_prefix(root).unwrap_or(path).display().to_string();
-        let version = Arc::new(Version::read(folder, path, meta)?);
+        let version = Arc::new(Version::read(folder, path, meta, cancelled)?);
         found.files.push(BackupFile { path: path.to_owned(), version, name, size: meta.len(), is_bak });
         Ok(())
-    })
-    .in_file(root)?;
+    });
+    if cancelled() {
+        return Err(AppError::cancelled());
+    }
+    scan.in_file(root)?;
     found.files.sort_by(|a, b| a.path.cmp(&b.path));
     Ok(found)
 }
@@ -78,6 +86,18 @@ pub fn delete_backup_files(files: &[BackupFile], text: &Text) -> Vec<Warning> {
 
 /// The folders that saves make when `Project_Enable_Comprehensive_Backups` is on, the oldest first.
 pub fn find_backup_folders(descriptor: &Descriptor, text: &Text) -> Result<Vec<BackupFolder>> {
+    scan_backup_folders(descriptor, text, &|| false)
+}
+
+/// Like [`find_backup_folders`], but a cancelled search returns no partial inventory.
+pub fn scan_backup_folders(
+    descriptor: &Descriptor,
+    text: &Text,
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Vec<BackupFolder>> {
+    if cancelled() {
+        return Err(AppError::cancelled());
+    }
     let root = project_folder(descriptor, text)?;
     let project = Directory::project(root).in_file(root)?;
     let folder = root.join(".backup");
@@ -87,12 +107,19 @@ pub fn find_backup_folders(descriptor: &Descriptor, text: &Text) -> Result<Vec<B
     };
     let mut found = Vec::new();
     for entry in fs::read_dir(&folder).in_file(&folder)? {
+        if cancelled() {
+            return Err(AppError::cancelled());
+        }
         let entry = entry.in_file(&folder)?;
         let path = entry.path();
         let meta = entry.metadata().in_file(&path)?;
         if meta.is_dir() && !linked(&meta) && entry.file_name() != ".git" {
             let save = backup.child(&path).in_file(&path)?;
-            let inventory = Arc::new(Inventory::read(save).in_file(&path)?);
+            let inventory = Inventory::read(save, cancelled);
+            if cancelled() {
+                return Err(AppError::cancelled());
+            }
+            let inventory = Arc::new(inventory.in_file(&path)?);
             let size = inventory.size;
             found.push(BackupFolder { path, inventory, name: entry.file_name().display().to_string(), size });
         }

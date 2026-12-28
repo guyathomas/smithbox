@@ -26,8 +26,8 @@ use crate::vfs::{OpenOptions, ProjectFiles, Text, Warning};
 
 pub use aliases::{animation_sets, AliasEntry, AliasType, Aliases, TextureOwner};
 pub use backups::{
-    delete_backup_files, delete_backup_folders, find_backup_files, find_backup_folders, BackupFile, BackupFiles,
-    BackupFolder,
+    delete_backup_files, delete_backup_folders, find_backup_files, find_backup_folders, scan_backup_files,
+    scan_backup_folders, BackupFile, BackupFiles, BackupFolder,
 };
 pub use conditions::{
     available, behavior_registration_refusal, supports, supports_fx_playback, uses_bhv_behaviors, uses_wwise,

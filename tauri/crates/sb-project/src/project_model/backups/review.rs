@@ -75,7 +75,12 @@ pub(super) struct Version {
 }
 
 impl Version {
-    pub(super) fn read(folder: &Arc<Directory>, path: &Path, meta: &Metadata) -> io::Result<Self> {
+    pub(super) fn read(
+        folder: &Arc<Directory>,
+        path: &Path,
+        meta: &Metadata,
+        cancelled: &dyn Fn() -> bool,
+    ) -> io::Result<Self> {
         if !meta.is_file() || linked(meta) {
             return Err(changed(path));
         }
@@ -93,6 +98,7 @@ impl Version {
             let mut digest = Sha256::new();
             let mut bytes = [0; 64 * 1024];
             loop {
+                check_cancelled(cancelled)?;
                 let n = input.read(&mut bytes)?;
                 if n == 0 {
                     break;
@@ -109,7 +115,7 @@ impl Version {
 
     pub(super) fn remove(&self, path: &Path) -> io::Result<()> {
         self.folder.check()?;
-        if &Self::read(&self.folder, path, &path.symlink_metadata()?)? != self {
+        if &Self::read(&self.folder, path, &path.symlink_metadata()?, &|| false)? != self {
             return Err(changed(path));
         }
         self.remove_reviewed(path)
@@ -127,24 +133,41 @@ impl Version {
     }
 }
 
-/// Ignore links and Git metadata when looking for loose backups. Refuse them
-/// inside a complete save, where a partial list would misrepresent the folder.
+fn check_cancelled(cancelled: &dyn Fn() -> bool) -> io::Result<()> {
+    if cancelled() {
+        return Err(io::ErrorKind::Interrupted.into());
+    }
+    Ok(())
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+pub(super) struct Tree {
+    directories: BTreeMap<PathBuf, Arc<Directory>>,
+    blocked: Option<PathBuf>,
+}
+
+/// Ignore links and Git metadata when looking for loose backups. A complete save
+/// can contain a dangling link moved there by the editor. Keep that save intact
+/// and let the user clean up the other saves.
 pub(super) fn walk(
     start: Arc<Directory>,
     complete: bool,
+    cancelled: &dyn Fn() -> bool,
     mut file: impl FnMut(&Arc<Directory>, &Path, &Metadata) -> io::Result<()>,
-) -> io::Result<BTreeMap<PathBuf, Arc<Directory>>> {
-    let mut directories = BTreeMap::new();
+) -> io::Result<Tree> {
+    let mut tree = Tree::default();
     let mut pending = vec![start];
     while let Some(folder) = pending.pop() {
+        check_cancelled(cancelled)?;
         folder.check()?;
         for entry in fs::read_dir(&folder.path)? {
+            check_cancelled(cancelled)?;
             let entry = entry?;
             let path = entry.path();
             let meta = entry.metadata()?;
             if linked(&meta) || entry.file_name() == ".git" || !(meta.is_file() || meta.is_dir()) {
                 if complete {
-                    return Err(changed(&path));
+                    tree.blocked.get_or_insert(path);
                 }
             } else if meta.is_dir() {
                 pending.push(folder.child(&path)?);
@@ -153,34 +176,37 @@ pub(super) fn walk(
             }
         }
         if complete {
-            directories.insert(folder.path.clone(), folder);
+            tree.directories.insert(folder.path.clone(), folder);
         }
     }
-    Ok(directories)
+    Ok(tree)
 }
 
 #[derive(Debug, PartialEq, Eq)]
 pub(super) struct Inventory {
     save: Arc<Directory>,
-    directories: BTreeMap<PathBuf, Arc<Directory>>,
+    tree: Tree,
     files: BTreeMap<PathBuf, Version>,
     pub size: u64,
 }
 
 impl Inventory {
-    pub(super) fn read(save: Arc<Directory>) -> io::Result<Self> {
+    pub(super) fn read(save: Arc<Directory>, cancelled: &dyn Fn() -> bool) -> io::Result<Self> {
         let mut files = BTreeMap::new();
         let mut size = 0;
-        let directories = walk(save.clone(), true, |folder, path, meta| {
-            files.insert(path.to_owned(), Version::read(folder, path, meta)?);
+        let tree = walk(save.clone(), true, cancelled, |folder, path, meta| {
+            files.insert(path.to_owned(), Version::read(folder, path, meta, cancelled)?);
             size += meta.len();
             Ok(())
         })?;
-        Ok(Self { save, directories, files, size })
+        Ok(Self { save, tree, files, size })
     }
 
     pub(super) fn remove(&self) -> io::Result<()> {
-        if &Self::read(self.save.clone())? != self {
+        if let Some(path) = &self.tree.blocked {
+            return Err(changed(path));
+        }
+        if &Self::read(self.save.clone(), &|| false)? != self {
             return Err(changed(&self.save.path));
         }
         for (path, file) in &self.files {
@@ -188,7 +214,7 @@ impl Inventory {
         }
         // Children before parents. A file created in the meantime prevents
         // removing its parent and is never included in this deletion.
-        for folder in self.directories.values().rev() {
+        for folder in self.tree.directories.values().rev() {
             folder.check()?;
             fs::remove_dir(&folder.path)?;
         }
@@ -203,7 +229,7 @@ fn recheck_the_name_after_reading_the_reviewed_file() {
     let folder = Directory::project(&root).unwrap();
     let path = root.join("copy.prev");
     fs::write(&path, b"old").unwrap();
-    let version = Version::read(&folder, &path, &path.symlink_metadata().unwrap()).unwrap();
+    let version = Version::read(&folder, &path, &path.symlink_metadata().unwrap(), &|| false).unwrap();
     fs::rename(&path, root.join("previous")).unwrap();
     fs::write(&path, b"new").unwrap();
     assert!(version.remove_reviewed(&path).is_err());
