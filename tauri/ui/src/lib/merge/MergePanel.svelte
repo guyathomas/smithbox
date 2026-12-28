@@ -133,7 +133,10 @@
     }}
     onchanged={clear}
   />
-  <Section title={t('TEXT_TextMerge_Header_Options')} tip={t('TEXT_TextMerge_Header_Options_TT')}>
+  <Section
+    title={t('TEXT_TextMerge_Header_Options')}
+    tip={t(editor === 'text' ? 'TEXT_TextMerge_Header_Options_TT' : 'MERGE_Header_Options_TT')}
+  >
     {@render options?.(kind === 'Transfer' ? 'File' : kind)}
     <p>{t('TEXT_TextMerge_Conflict_Label')}</p>
     <Choice

@@ -18,6 +18,8 @@
   {/key}
 {:else if state?.kind === 'Failed'}
   <ErrorPanel error={state.error} title={t('PROJECT_Tab_No_Data_Title')} />
+{:else if !shell.editorStates.has(shell.selected)}
+  <EmptyState title={t('PROJECT_Tab_Loading_Title', shell.project?.name ?? '')} />
 {:else if !state}
   <EmptyState title={t('PROJECT_Tools_Project_Merge_Requires_Param_Editor')} />
 {:else}

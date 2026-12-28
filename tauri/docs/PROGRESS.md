@@ -123,6 +123,11 @@ the save. Each replaced comment revision must remain available in an independent
 For W50 add a time act to an empty binder entry with its expected full name and ID. Emptying
 an existing time act from outside the editor should still cause a conflict when saving.
 
+## Merge help and project readiness
+
+The options help describes the current editor. Full Mod Merge waits for the editor list to arrive
+before reporting a disabled Param Editor. Check the loading message while switching projects.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -1,6 +1,7 @@
 {
   "Entries": [
     { "Key": "MERGE_Header_Target_Project_TT", "Text": "Choose where to read the changes you want to merge." },
+    { "Key": "MERGE_Header_Options_TT", "Text": "Choose how to handle changes and conflicts before comparing the files." },
     { "Key": "MERGE_Header_Plan_TT", "Text": "Select the files and changes to apply. Choose a version for each conflict." },
     { "Key": "MERGE_Plan_Empty", "Text": "No changes to merge in matching files." },
     { "Key": "MERGE_Action_Keep_All_Mine_TT", "Text": "Keep your version of every conflicting item." },
