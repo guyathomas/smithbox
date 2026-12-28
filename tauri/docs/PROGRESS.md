@@ -418,6 +418,11 @@ The row count can arrive before the first page. The browser test waits for the
 specific row and selection before inspecting the second occurrence. Both repeat
 runs passed with all selection checks enabled. See G179.
 
+## Talk script encoding fixture
+
+The non-Unicode binder test now starts with a game directory like a new
+project. All 18 ESD merge tests passed with the corrected fixture.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
