@@ -61,7 +61,7 @@ test.describe('Animation Editor', () => {
     await expect(tools.getByText('As in the anibnd')).toBeVisible()
 
     // Several are picked for the Batch tool
-    await clip('a000_000000').click({ modifiers: ['Control'] })
+    await clip('a000_000000').click({ modifiers: ['ControlOrMeta'] })
     await expect(clips.getByText('3 clips, 2 picked')).toBeVisible()
     await clip('a000_000000').click()
     await expect(clips.getByText('3 clips', { exact: true })).toBeVisible()

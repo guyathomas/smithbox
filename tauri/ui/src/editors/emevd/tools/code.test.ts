@@ -76,7 +76,7 @@ async function setup(more: MockHandlers = {}) {
     mock,
     sent: (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args),
     /** Clicks before a word, or its first letter. */
-    async click(word: string, options: { modifiers?: ['Control'] } = {}) {
+    async click(word: string, options: { modifiers?: ['ControlOrMeta'] } = {}) {
       const at = editor.state.doc.toString().indexOf(word)
       const box = editor.coordsForChar(at)!
       const { left, top } = editor.contentDOM.getBoundingClientRect()
@@ -191,10 +191,10 @@ test('links, suggestions and explanations', async () => {
       unverified: false,
     }),
   })
-  await click('5000, 71', { modifiers: ['Control'] })
+  await click('5000, 71', { modifiers: ['ControlOrMeta'] })
   await vi.waitFor(() => expect(sent('emevd/code/follow')).toEqual([{ view: 0, file: 3, id: 5000 }]))
   // The value that is passed is no event
-  await click('71)', { modifiers: ['Control'] })
+  await click('71)', { modifiers: ['ControlOrMeta'] })
   expect(sent('emevd/code/follow')).toHaveLength(1)
 
   const box = editor.coordsForChar(code.text.indexOf('X0_4') + 1)!

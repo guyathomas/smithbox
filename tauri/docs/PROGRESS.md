@@ -242,6 +242,10 @@ The map name table supports restoring a complete saved file, including duplicate
 
 A grouped save refuses an output routed through another member’s backup path before it creates directories. Tests cover case differences, .prev, game-folder .bak and saves that disable backups.
 
+## Test the platform’s primary shortcut key
+
+The script, animation, preferences and timeline tests use Command on macOS for editor shortcuts and modified clicks. Timeline pointer events use the same physical modifier as the keyboard.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

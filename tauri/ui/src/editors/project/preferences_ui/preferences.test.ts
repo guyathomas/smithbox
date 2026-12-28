@@ -194,7 +194,7 @@ test('the MCP server tells by itself how it is, and what assistants need can be 
 test('Ctrl and an arrow key count from what was typed', async () => {
   await start()
   await field('PREF_Mcp_Port').fill('7000')
-  await userEvent.keyboard('{Control>}{ArrowUp}{ArrowUp}{/Control}')
+  await userEvent.keyboard('{ControlOrMeta>}{ArrowUp}{ArrowUp}{/ControlOrMeta}')
   await vi.waitFor(() => expect(program.settings.Mcp_Port).toBe(7002))
   expect(changes()[0]).toEqual({ Mcp_Port: 7000 })
 })
@@ -223,7 +223,7 @@ test('an answer from before the last change doesn’t take it back', async () =>
   })
   const port = field('PREF_Mcp_Port')
   await port.click()
-  const up = () => userEvent.keyboard('{Control>}{ArrowUp}{/Control}')
+  const up = () => userEvent.keyboard('{ControlOrMeta>}{ArrowUp}{/ControlOrMeta}')
   await up()
   await vi.waitFor(() => expect(waiting.length).toBeGreaterThan(0))
   await up()

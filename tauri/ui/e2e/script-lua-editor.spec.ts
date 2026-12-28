@@ -61,7 +61,7 @@ test('from a project to the saved script', async ({ page }) => {
   await expect(script.getByText('COMMON_Initialize')).toBeHidden()
   await panel.getByRole('button', { name: 'Edit', exact: true }).click()
   await script.getByText('AddSubGoal').first().click()
-  await page.keyboard.press('Control+End')
+  await page.keyboard.press('ControlOrMeta+End')
   await page.keyboard.type('KNIGHT = 7')
   await page.keyboard.press('Control+s')
   await expect(file('430000_battle')).not.toContainText('*')

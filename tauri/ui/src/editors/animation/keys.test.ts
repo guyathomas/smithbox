@@ -273,7 +273,7 @@ test('bones are hidden, and sets of them selected and renamed', async () => {
       { bone: 1, below: true, hidden: true },
       { bone: null, below: false, hidden: true },
     ])
-  await button('Legs').click({ modifiers: ['Control'] })
+  await button('Legs').click({ modifiers: ['ControlOrMeta'] })
   await expect.poll(() => sent('animation/bone-sets/select')).toEqual([{ set: 0, add: true }])
   await button('Legs').click({ button: 'right' })
   await screen.getByRole('menuitem', { name: 'ANIM_Sets_Rename' }).click()
