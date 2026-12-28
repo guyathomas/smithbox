@@ -343,8 +343,9 @@ The lists W (on Windows, with the program), G (with real game files) and O (with
 
 ## What the local checks can't show
 
-Pull requests are checked on Linux only. The code for Windows and macOS is type-checked there, but its tests don't run, so a run of
-`tauri.yml` comes before every build that the maintainer gets. Earlier runs found faults that Linux didn't show:
+On Linux the Windows and macOS cross-checks exclude the desktop app. W13 needs the desktop
+release and a C# run with matching frame limits. Run `tauri.yml` before distributing a build.
+Native builds have caught issues that passed the Linux checks.
 
 - names of files that differ only in case, and files that are in use or just being removed
 - line endings and `\` in paths that tests compare
