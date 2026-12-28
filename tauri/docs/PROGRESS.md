@@ -287,6 +287,10 @@ installation and an actual save. Synthetic DS3 samples passed in all five editor
 saved one file. The ten checks with missing or empty folders failed as expected. See G227 for
 checks on installations.
 
+Apple’s `lipo` reads all arguments after `-verify_arch` as CPU names. The decoder build now puts
+the path first. LLVM’s `lipo` accepted arm64 and universal Mach-O samples and rejected x86_64
+alone. W56 still needs the packaged Mac build.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
