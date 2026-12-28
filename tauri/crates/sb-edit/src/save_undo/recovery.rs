@@ -5,10 +5,10 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
 use std::sync::{mpsc, Arc};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use chrono::Local;
-use sb_contract::{Host, ProjectId, Result, SaveScope, TaskContext, UnsavedFile};
+use sb_contract::{AppError, Host, ProjectId, Result, SaveScope, TaskContext, UnsavedFile};
 use sb_project::vfs::ProjectFiles;
 use sb_settings::settings::AppData;
 
@@ -55,25 +55,27 @@ fn recover_with(
     let (send, receive) = mpsc::channel();
     let count = projects.len();
     let mut open = BTreeMap::new();
+    let end = Instant::now() + running_save + saves;
     for (index, project) in projects.into_iter().enumerate() {
         open.insert(index, project.name.clone());
         let (send, cx) = (send.clone(), TaskContext::detached(host, Some(project.id)));
         let fallback = fallback.to_owned();
         std::thread::spawn(move || {
-            let result = catch_unwind(AssertUnwindSafe(|| recover_one(&cx, &project.name, &fallback, running_save)));
+            let result =
+                catch_unwind(AssertUnwindSafe(|| recover_one(&cx, &project.name, &fallback, running_save, end)));
             let _ = send.send((index, result));
         });
     }
     let failed =
         |name: &str, reason: &str| vec![format!("The unsaved changes of \"{name}\" couldn't be recovered: {reason}")];
     let mut notices = BTreeMap::new();
-    let end = std::time::Instant::now() + running_save + saves;
     while notices.len() < count {
-        let left = end.saturating_duration_since(std::time::Instant::now());
+        let left = end.saturating_duration_since(Instant::now());
         let Ok((index, result)) = receive.recv_timeout(left) else { break };
         let name = open.remove(&index).unwrap_or_default();
         let lines = match result {
             Ok(Ok(lines)) => lines,
+            Ok(Err(_)) if Instant::now() >= end => failed(&name, "it took too long"),
             Ok(Err(error)) => failed(&name, &error.to_string()),
             Err(_) => failed(&name, "another error came up"),
         };
@@ -86,25 +88,46 @@ fn recover_with(
     notices.into_values().flatten().collect()
 }
 
-fn recover_one(cx: &TaskContext, name: &str, fallback: &Path, running_save: Duration) -> Result<Vec<String>> {
-    let turn = cx.edit(|project| Ok(histories(project).turn.clone()))?;
+fn recover_one(
+    cx: &TaskContext,
+    name: &str,
+    fallback: &Path,
+    running_save: Duration,
+    end: Instant,
+) -> Result<Vec<String>> {
+    // The crashing thread can own a project lock until after recover_with
+    // returns. Such a worker must not resume and start a save at that point.
+    // ACTIVE could already describe a subsequent recovery.
+    let check = || if Instant::now() < end { Ok(()) } else { Err(AppError::cancelled()) };
+    let turn = cx.edit(|project| {
+        check()?;
+        Ok(histories(project).turn.clone())
+    })?;
     // It writes to the project, as the user asked. One that doesn't finish keeps its changes marked as unsaved
     if !turn.wait(running_save) {
+        check()?;
         turn.open();
     }
     // When it can't be taken back, it is saved like an edit
-    if let Err(error) = cx.edit(|project| project.take_back()) {
+    if let Err(error) = cx.edit(|project| {
+        check()?;
+        Ok(project.take_back())
+    })? {
         tracing::error!("A live value couldn't be taken back: {error}");
     }
+    check()?;
     let unsaved = unsaved(cx)?;
     if unsaved.is_empty() {
         return Ok(Vec::new());
     }
     let files = cx.read(|project| Ok(project.parts.get::<ProjectFiles>()?.clone()))?;
+    check()?;
     let folder = make_folder(files.root(), name, fallback)?;
+    check()?;
     files.redirect_writes(&folder)?;
 
     for editor in cx.shared().editors().iter().filter(|editor| unsaved.contains_key(editor.id())) {
+        check()?;
         // What failed is still unsaved, and listed below
         match catch_unwind(AssertUnwindSafe(|| editor.save(cx, SaveScope::All))) {
             Ok(Ok(_)) => {}

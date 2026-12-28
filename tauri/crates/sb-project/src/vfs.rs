@@ -184,6 +184,24 @@ impl ProjectFiles {
     pub fn open(
         descriptor: &Descriptor,
         options: &OpenOptions,
+        on_progress: impl FnMut(usize, usize) -> Result<()>,
+    ) -> Result<(Self, Vec<Warning>)> {
+        Self::open_inner(descriptor, options, true, on_progress)
+    }
+
+    /// Access saved files of a closed project without opening its game or
+    /// recovering an interrupted editor save as a side effect of browsing.
+    pub fn project_folder(path: &str, text: Text) -> Result<Self> {
+        let descriptor =
+            Descriptor { project_type: ProjectType::Undefined, project_path: path.to_owned(), ..Descriptor::default() };
+        let options = OpenOptions { prefer_loose: false, dictionaries: PathBuf::new(), text };
+        Self::open_inner(&descriptor, &options, false, |_, _| Ok(())).map(|(files, _)| files)
+    }
+
+    fn open_inner(
+        descriptor: &Descriptor,
+        options: &OpenOptions,
+        recover_saves: bool,
         mut on_progress: impl FnMut(usize, usize) -> Result<()>,
     ) -> Result<(Self, Vec<Warning>)> {
         let text = options.text.clone();
@@ -201,7 +219,9 @@ impl ProjectFiles {
         let mut warnings = Vec::new();
 
         let project = Arc::new(folder(project_path, true).map_err(|error| missing(project_path, error))?);
-        warnings.extend(recover(&project, &text));
+        if recover_saves {
+            warnings.extend(recover(&project, &text));
+        }
 
         let merged = |order| Merged { order, text: text.clone() };
         let nothing = || Arc::new(merged(Vec::new())) as Arc<dyn FileSystem>;
@@ -316,11 +336,41 @@ impl ProjectFiles {
         Ok(())
     }
 
+    /// The emergency save path is active. Tools that also write project
+    /// metadata outside of the VFS must leave the live folder untouched.
+    pub fn writes_redirected(&self) -> bool {
+        self.0.project.target().1
+    }
+
     /// Makes everyone else who uses these files wait until the reservation is dropped. Waits itself while another save has one
     /// of them. Reserve all files of a save at once: a second reservation could wait for a save that waits for the first.
     pub fn reserve(&self, paths: &[VfsPath]) -> Reservation {
         let paths: Vec<_> = paths.iter().cloned().chain(paths.iter().filter_map(|path| self.twin(path))).collect();
         Reservation::wait_for(self.reserved_as(&paths))
+    }
+
+    /// Capture the two halves of a split binder before a save can replace
+    /// either of them. Read on this thread and parse the buffers afterwards.
+    /// As with a normal read, call this on a worker outside the project lock.
+    pub fn read_pair<T>(
+        &self,
+        header: &VfsPath,
+        data: &VfsPath,
+        read: impl Fn(&VfsPath) -> Result<T>,
+    ) -> Result<[T; 2]> {
+        let paths = [header.clone(), data.clone()];
+        // A save may be reading back the pair that it already reserved.
+        let reservation = Reservation::for_write(self.reserved_as(&paths))
+            .ok_or_else(|| AppError::conflict((self.0.text)("VFS_File_Is_Being_Saved", &[header.as_str()])))?;
+        reservation.run(|| Ok([read(header)?, read(data)?]))
+    }
+
+    /// Acquires all paths or returns immediately. Use when committing a prepared
+    /// change under a project lock. Revalidate the inputs and save the files
+    /// inside [Reservation::run], then drop the reservation before releasing the lock.
+    pub fn try_reserve(&self, paths: &[VfsPath]) -> Option<Reservation> {
+        let paths: Vec<_> = paths.iter().cloned().chain(paths.iter().filter_map(|path| self.twin(path))).collect();
+        Reservation::try_for_write(self.reserved_as(&paths))
     }
 
     fn reserved_as(&self, paths: &[VfsPath]) -> Vec<String> {
@@ -341,14 +391,33 @@ impl ProjectFiles {
         self.write_all(&[header, data], options)
     }
 
-    fn write_all(&self, given: &[(&VfsPath, &[u8])], options: &WriteOptions) -> Result<()> {
-        for (i, (path, _)) in given.iter().enumerate() {
-            if path.file_name().is_empty() || given[..i].iter().any(|(other, _)| other == path) {
-                return Err(AppError::internal(format!("{path} can't be written in this way")));
-            }
+    /// Saves a set of related files in a single transaction. For example, a map port's
+    /// collision layers, asset binders and MSB must agree. The whole set shares a recovery
+    /// journal. As with [Self::write_pair], call inside [Reservation::run] when reserved.
+    ///
+    /// A path may appear only once, including any plain twins and backup names. Comparisons
+    /// use the same case-insensitive keys as the VFS. An empty set has nothing to save.
+    pub fn write_all(&self, given: &[(&VfsPath, &[u8])], options: &WriteOptions) -> Result<()> {
+        if given.is_empty() {
+            return Ok(());
         }
         let twins: Vec<_> = given.iter().map(|(path, _)| self.twin(path)).collect();
         let paths: Vec<_> = given.iter().map(|(path, _)| *path).chain(twins.iter().flatten()).cloned().collect();
+        let mut keys = std::collections::HashSet::with_capacity(paths.len());
+        for path in &paths {
+            if path.file_name().is_empty() || !keys.insert(path.key()) {
+                return Err(AppError::internal(format!("{path} can't be written in this way")));
+            }
+        }
+        for path in &paths {
+            let key = path.key();
+            let collides = |suffix| key.strip_suffix(suffix).is_some_and(|file| keys.contains(file));
+            if key.match_indices('/').any(|(at, _)| keys.contains(&key[..at]))
+                || options.prev && (collides(".prev") || self.0.is_game_folder && collides(".bak"))
+            {
+                return Err(AppError::conflict(format!("{path} would overlap another file in the same save.")));
+            }
+        }
         let reservation = Reservation::for_write(self.reserved_as(&paths)).ok_or_else(|| {
             AppError::new(ErrorCode::Conflict, (self.0.text)("VFS_File_Is_Being_Saved", &[given[0].0.as_str()]))
         })?;

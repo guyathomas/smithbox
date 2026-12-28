@@ -112,8 +112,23 @@ fn saves_beside_the_project() {
 
     // The crashed thread still holds the project
     let (host, id) = open(&root.join("d"), &["good"]);
-    let lines = host.edit_project(id, |_| Ok(run(&host, id, Duration::ZERO))).unwrap();
+    struct Alive {
+        _until_drop: mpsc::Sender<()>,
+    }
+    impl Part for Alive {}
+    let (alive, finished) = mpsc::channel::<()>();
+    let lines = host
+        .edit_project(id, |project| {
+            project.parts.insert(Alive { _until_drop: alive });
+            Ok(run(&host, id, Duration::ZERO))
+        })
+        .unwrap();
     assert_eq!(lines, ["The unsaved changes of \"My: mod\" couldn't be recovered: it took too long"]);
+    // The remaining owner of the project is the worker blocked on that
+    // lock. Wait for it to exit before checking that it didn't write.
+    drop(host);
+    assert_eq!(finished.recv_timeout(second), Err(mpsc::RecvTimeoutError::Disconnected));
+    assert!(!root.join("d/.recovery").exists());
 
     fs::remove_dir_all(&root).unwrap();
 }

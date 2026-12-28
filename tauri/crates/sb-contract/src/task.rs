@@ -93,13 +93,14 @@ struct Entry {
     info: Mutex<TaskInfo>,
     sent: Mutex<Option<Instant>>,
     cancelled: AtomicBool,
+    cancel_if: Option<Box<dyn Fn() -> bool + Send + Sync>>,
     result: Mutex<Option<Result<Answer>>>,
     finished: Condvar,
 }
 
 impl Entry {
-    fn new(id: TaskId, project: Option<ProjectId>, command: &str) -> Arc<Self> {
-        Arc::new(Self {
+    fn new(id: TaskId, project: Option<ProjectId>, command: &str) -> Self {
+        Self {
             info: Mutex::new(TaskInfo {
                 id,
                 project,
@@ -111,9 +112,10 @@ impl Entry {
             }),
             sent: Mutex::default(),
             cancelled: AtomicBool::new(false),
+            cancel_if: None,
             result: Mutex::default(),
             finished: Condvar::new(),
-        })
+        }
     }
 }
 
@@ -166,7 +168,7 @@ impl Tasks {
 
     fn add(&self, project: Option<ProjectId>, command: &str) -> (TaskId, Arc<Entry>) {
         let id = TaskId(self.next.fetch_add(1, Relaxed) + 1);
-        let entry = Entry::new(id, project, command);
+        let entry = Arc::new(Entry::new(id, project, command));
         let mut entries = self.entries.lock();
         entries.insert(id, entry.clone());
         let finished: Vec<_> =
@@ -223,14 +225,16 @@ impl TaskContext {
         host: &Arc<Host>,
         command: &'static str,
         project: Option<ProjectId>,
-        run: impl FnOnce(Self) -> Result<Answer> + Send + 'static,
+        dispatch: impl FnOnce(Self, Result<()>) -> Result<Answer> + Send + 'static,
     ) -> TaskId {
         let tasks = host.shared.tasks();
         let (id, entry) = tasks.add(project, command);
         let cx = Self { host: host.clone(), project, entry, span: (0.0, 1.0), uncancellable: false };
         tasks.run(Box::new(move || {
             cx.set(true, |info| info.state = TaskState::Running);
-            let result = cx.check().and_then(|()| run(cx.clone()));
+            // Pick exactly one branch on this worker. Once the command has
+            // started it owns its cancellation and cleanup, as before.
+            let result = dispatch(cx.clone(), cx.check());
             cx.finish(result);
         }));
         id
@@ -238,8 +242,20 @@ impl TaskContext {
 
     /// A context that belongs to no started task, for work on a thread of its own (autosave) and for tests.
     pub fn detached(host: &Arc<Host>, project: Option<ProjectId>) -> Self {
-        let entry = Entry::new(TaskId(0), project, "");
+        let entry = Arc::new(Entry::new(TaskId(0), project, ""));
         Self { host: host.clone(), project, entry, span: (0.0, 1.0), uncancellable: false }
+    }
+
+    /// For requests owned by another service. Its cancellation check also runs
+    /// in nested loads and workers, so it must never acquire a project lock.
+    pub fn detached_with_cancel(
+        host: &Arc<Host>,
+        project: Option<ProjectId>,
+        cancel_if: impl Fn() -> bool + Send + Sync + 'static,
+    ) -> Self {
+        let mut entry = Entry::new(TaskId(0), project, "");
+        entry.cancel_if = Some(Box::new(cancel_if));
+        Self { host: host.clone(), project, entry: Arc::new(entry), span: (0.0, 1.0), uncancellable: false }
     }
 
     pub fn host(&self) -> &Arc<Host> {
@@ -281,7 +297,11 @@ impl TaskContext {
     /// too.
     pub fn check(&self) -> Result<()> {
         // Also asked of the host: a task can start while its project closes, and one that opened a project isn't in its list
-        let is_over = || self.entry.cancelled.load(Relaxed) || self.is_project_closed();
+        let is_over = || {
+            self.entry.cancelled.load(Relaxed)
+                || self.is_project_closed()
+                || self.entry.cancel_if.as_ref().is_some_and(|cancel_if| cancel_if())
+        };
         match !self.uncancellable && is_over() {
             true => Err(AppError::cancelled()),
             false => Ok(()),

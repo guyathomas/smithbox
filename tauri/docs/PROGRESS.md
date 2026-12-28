@@ -88,6 +88,13 @@ also match the game and scan mode. Dark Souls checks unpacked names on each open
 additions when enabled, reads its own aliases and handles damaged overrides independently.
 The project tests cover two different Dark Souls III roots, equal names, changes to the dictionary and strict scanning.
 
+## Saving and undo
+
+Grouped writes record which documents reached disk. A failed sidecar keeps the affected document dirty.
+Reads of a split binder can reserve both files. Creating a new map model checks both regular and compressed names.
+Independent undo applies only to actions that explicitly support it. Structural edits still undo in order.
+The save tests cover concurrent reloads, backup path collisions and rollback on failure.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

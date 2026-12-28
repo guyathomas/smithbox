@@ -44,6 +44,23 @@ fn write(files: &ProjectFiles, options: &WriteOptions) -> Result<()> {
     files.write_pair((&path("/map/a.bhd"), b"new header"), (&path("/map/a.bdt"), b"new data"), options)
 }
 
+#[cfg(unix)]
+#[test]
+fn project_libraries_reject_links_even_with_different_case_or_a_missing_leaf() {
+    let folder = project();
+    let (files, _) = open(&folder);
+    use std::os::unix::fs::symlink;
+    symlink(folder.path("game"), folder.path("project/map/External")).unwrap();
+    symlink(folder.path(HEADER), folder.path("project/map/link.json")).unwrap();
+    symlink(folder.path("project/map"), folder.path("project/map/Self")).unwrap();
+    for name in ["MAP/external", "map/EXTERNAL/foo.json", "map/link.json", "map/self"] {
+        assert!(files.check_unlinked(&path(name)).is_err(), "{name}");
+    }
+    files.check_unlinked(&path("map")).unwrap();
+    files.check_unlinked(&path("MAP/A.BHD")).unwrap();
+    files.check_unlinked(&path("MAP/New/Sub/Name.json")).unwrap();
+}
+
 /// The first word of both files, which has to be the same.
 fn state(folder: &TempFolder) -> (String, String) {
     let first = |file| folder.text(file).unwrap().split(' ').next().unwrap().to_owned();
@@ -321,4 +338,154 @@ fn publish_new_never_waits_or_replaces_an_existing_file() {
     let other = path("/Map/sub/other.bdt");
     files.stage_new(&other, b"added").unwrap().commit().unwrap();
     assert_eq!(folder.text("project/map/sub/other.bdt").unwrap(), "added");
+}
+
+#[test]
+fn new_map_pieces_reserve_both_forms_without_changing_ordinary_ds3_saves() {
+    let folder = project();
+    folder.put("none/DarkSouls3Dictionary.txt", "");
+    let descriptor = Descriptor {
+        project_path: folder.path("project").display().to_string(),
+        data_path: folder.path("game").display().to_string(),
+        project_type: ProjectType::DS3,
+        ..Descriptor::default()
+    };
+    let options = OpenOptions { prefer_loose: true, dictionaries: folder.path("none"), text: english() };
+    let (files, _) = ProjectFiles::open(&descriptor, &options, |_, _| Ok(())).unwrap();
+    let plain = path("/map/m10_00_00_00/m10_00_00_00_000001.mapbnd");
+    let packed = plain.with_suffix(".dcx").unwrap();
+    let staged = files.stage_new(&packed, b"packed").unwrap();
+    let other = files.reserve(std::slice::from_ref(&plain));
+    assert!(staged.commit().is_err());
+    drop(other);
+    let staged = files.stage_new(&packed, b"packed").unwrap();
+    files.write_new(&plain, b"plain").unwrap();
+    assert!(staged.commit().is_err());
+    assert!(files.write_new(&packed, b"packed").is_err());
+    assert!(!files.fs().exists(&packed));
+    assert_eq!(&*files.fs().read(&plain).unwrap(), b"plain");
+    let model = path("/MAP/sub/M00001.FLVER");
+    let compressed = model.with_suffix(".DCX").unwrap();
+    files.write(&compressed, b"model", &EVERYTHING).unwrap();
+    assert!(!files.fs().exists(&model));
+    assert!(files.stage_new(&model, b"other").is_err());
+}
+
+#[test]
+fn new_companions_revalidate_the_whole_set_and_back_out_if_lineage_fails() {
+    let folder = project();
+    let (files, _) = open(&folder);
+    let a = path("/map/model.objbnd.dcx");
+    let b = path("/map/other.tpf.dcx");
+    let stage = || vec![files.stage_new(&a, b"model").unwrap(), files.stage_new(&b, b"texture").unwrap()];
+    let set = stage();
+    let reservation = files.reserve(std::slice::from_ref(&b));
+    assert!(NewProjectFile::commit_group(set, || panic!()).is_err());
+    assert!(!files.fs().exists(&a));
+    drop(reservation);
+    let lost = NewProjectFile::commit_group(stage(), || {
+        assert!(files.fs().exists(&a) && files.fs().exists(&b));
+        Err(sb_contract::AppError::conflict("Simulated metadata write failure"))
+    });
+    assert!(lost.is_err());
+    assert!(!files.fs().exists(&a) && !files.fs().exists(&b));
+    let panic = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let _ = NewProjectFile::commit_group(stage(), || panic!("metadata step panicked"));
+    }));
+    assert_eq!(panic.unwrap_err().downcast_ref::<&str>(), Some(&"metadata step panicked"));
+    assert!(!files.fs().exists(&a) && !files.fs().exists(&b));
+    let set = stage();
+    folder.put("project/map/Other.tpf.dcx", "existing");
+    assert!(NewProjectFile::commit_group(set, || panic!()).is_err());
+    assert!(!files.fs().exists(&a));
+    assert_eq!(&*files.fs().read(&b).unwrap(), b"existing");
+}
+
+#[test]
+fn grouped_writes_reject_duplicate_names_before_touching_the_project() {
+    let folder = project();
+    let (files, _) = open(&folder);
+    files.write_all(&[], &EVERYTHING).unwrap();
+    let first = path("/map/a.bhd");
+    let extra = path("/map/extra");
+    for other in [r"MAP\A.BHD", "/map/a.bhd.prev", "/map/A.Bhd.dcx", "/map/a.bhd/sub"] {
+        let other = path(other);
+        let result = files.write_all(&[(&first, b"new header"), (&extra, b"extra"), (&other, b"other")], &EVERYTHING);
+        assert!(result.is_err(), "{other}");
+        assert_eq!(folder.text(HEADER).as_deref(), Some("old header"));
+        assert_eq!(folder.text("project/map/a.bhd.prev").as_deref(), Some("older header"));
+        assert!(!files.project().exists(&extra));
+    }
+    assert!(leftovers(&folder).is_empty());
+}
+
+#[test]
+fn a_group_of_new_and_existing_files_shares_a_recovery_journal() {
+    for step in 0.. {
+        let folder = project();
+        let (files, _) = open(&folder);
+        let header = path("/map/a.bhd");
+        let data = path("/map/a.bdt");
+        let extra = path("/mesh/b");
+        let manifest = path("/.smithbox/port/DS3_ER.json");
+        let values: &[(&VfsPath, &[u8])] =
+            &[(&header, b"new header"), (&extra, b"model"), (&data, b"new data"), (&manifest, b"{}")];
+        set(Fault::Error(step));
+        let result = files.write_all(values, &EVERYTHING);
+        let was_hit = !is_ahead();
+        set(Fault::None);
+        let (files, warnings) = open(&folder);
+        assert_eq!(warnings, [], "step {step}");
+        let expected = if result.is_ok() { "new" } else { "old" };
+        assert_eq!(state(&folder), (expected.into(), expected.into()), "step {step}");
+        assert_eq!(files.project().exists(&extra), result.is_ok(), "step {step}");
+        assert_eq!(files.project().exists(&manifest), result.is_ok(), "step {step}");
+        if !was_hit {
+            assert!(result.is_ok());
+            break;
+        }
+    }
+}
+
+#[test]
+fn split_reads_hold_both_files_and_reuse_a_saves_reservation() {
+    let folder = project();
+    let (files, _) = open(&folder);
+    let header = path("/map/a.bhd");
+    let data = path("/map/a.bdt");
+    let read = || {
+        files.read_pair(&header, &data, |file| {
+            assert!(files.try_reserve(std::slice::from_ref(&header)).is_none());
+            assert!(files.try_reserve(std::slice::from_ref(&data)).is_none());
+            files.fs().read(file)
+        })
+    };
+    let [first, second] = read().unwrap();
+    assert_eq!(&*first, b"old header");
+    assert_eq!(&*second, b"old data");
+    let save = files.reserve(std::slice::from_ref(&header));
+    let other = files.reserve(std::slice::from_ref(&data));
+    // A nested reader can't wait for another save that may need the header.
+    assert!(save.run(read).is_err());
+    drop(other);
+    assert_eq!(save.run(read).unwrap(), [first, second]);
+    drop(save);
+    assert!(files.try_reserve(&[header, data]).is_some());
+}
+
+#[test]
+fn reserving_a_group_under_a_project_lock_never_waits_or_partially_acquires() {
+    let folder = project();
+    let (files, _) = open(&folder);
+    let paths = [path("/map/b"), path("/map/A.BHD.dcx")];
+    let header = files.reserve(&[path("/map/a.bhd")]);
+    assert!(files.try_reserve(&paths).is_none());
+    assert!(files.try_reserve(&paths[..1]).is_some());
+    drop(header);
+    let group = files.try_reserve(&paths).unwrap();
+    assert!(files.try_reserve(&[path("/map/a.bhd")]).is_none());
+    let values: &[(&VfsPath, &[u8])] = &[(&paths[0], b"x"), (&paths[1], b"new")];
+    group.run(|| files.write_all(values, &EVERYTHING)).unwrap();
+    drop(group);
+    assert_eq!(&*files.fs().read(&paths[1]).unwrap(), b"new");
 }

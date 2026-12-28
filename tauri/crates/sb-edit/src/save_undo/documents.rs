@@ -83,6 +83,25 @@ impl DocState {
         }
     }
 
+    /// Independent edits can share a file, e.g. two scripts in one binder.
+    /// Keep the state before the skipped sequence, then record each new
+    /// combination of values with a fresh mark. If another history, save
+    /// reset or dropped step intervened we must conservatively stay dirty.
+    pub fn undone_before(&mut self, step: StepId, later: &[StepId]) {
+        let Some(index) = self.undo.len().checked_sub(later.len() + 1) else {
+            return self.changed();
+        };
+        let recorded = self.undo[index..].iter().map(|(id, _)| *id);
+        if !recorded.eq(std::iter::once(step).chain(later.iter().copied())) {
+            return self.changed();
+        }
+        self.current = self.undo[index].1;
+        self.undo.truncate(index);
+        for next in later {
+            self.done(*next);
+        }
+    }
+
     /// Changed by something that is no step.
     pub fn changed(&mut self) {
         self.undo.clear();
