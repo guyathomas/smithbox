@@ -274,6 +274,10 @@ Param Merge protects the game and project binders used for comparison and export
 tests passed, including the first loose save without reopening. The Elden Ring regression
 also passed for both system binders.
 
+The browser workflow for project maintenance cancels cleanup and repeats it while two
+backup files change. It checks the result on disk. Separately, all 749 tests in the Linux
+WebKit selection passed across 40 files. Chromium covers the cases that need its developer tools.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

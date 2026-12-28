@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type APIRequestContext } from '@playwright/test'
@@ -46,6 +46,31 @@ test('a project is created, opened and removed', async ({ page, request }) => {
   await expect(page.locator('header strong')).toHaveText('From the browser')
 
   await page.getByRole('button', { name: 'Maintenance' }).click()
+  const previous = join(root, 'Mod', 'note.txt.prev')
+  const changed = join(root, 'Mod', 'map.bak')
+  const newer = join(root, 'Mod', 'new.prev')
+  writeFileSync(previous, 'previous')
+  writeFileSync(changed, 'first')
+  const cleanup = page.getByRole('button', { name: 'Delete Backup Files', exact: true })
+  const question = page.getByRole('dialog')
+  await cleanup.click()
+  await expect(question).toContainText('note.txt.prev')
+  await expect(question.getByRole('button', { name: 'Cancel' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(question).toHaveCount(0)
+  expect(readFileSync(previous, 'utf8')).toBe('previous')
+
+  await cleanup.click()
+  await expect(question).toContainText('map.bak')
+  // A save elsewhere replaces one file with another of the same length while the question is open.
+  writeFileSync(changed, 'other')
+  writeFileSync(newer, 'new')
+  await question.getByRole('button', { name: 'Delete Backup Files' }).click()
+  await expect(page.getByText('1 deleted.', { exact: true })).toBeVisible()
+  expect(existsSync(previous)).toBe(false)
+  expect(readFileSync(changed, 'utf8')).toBe('other')
+  expect(readFileSync(newer, 'utf8')).toBe('new')
+
   await page.getByRole('button', { name: 'Remove Project' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Remove Project' }).click()
   await expect(page.getByText('From the browser', { exact: true })).toHaveCount(0)
