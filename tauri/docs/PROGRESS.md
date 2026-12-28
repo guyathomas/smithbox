@@ -288,6 +288,10 @@ The combined run found five fixture issues. Focused reruns passed 5 Lua battle t
 11 map link tests, 7 collision world tests, the first-person walk and 15 asset transfers.
 The walk uses the recorded binder version. The piece picker includes the game dictionary.
 
+Backup cleanup checks the reviewed folders and file versions again. A changed save stays
+intact when confirmed. The 31 project model tests include four new cleanup regressions.
+The focused unit test checks for a replacement after reading the reviewed file.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
