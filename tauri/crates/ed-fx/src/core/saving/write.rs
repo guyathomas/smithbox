@@ -63,8 +63,11 @@ impl Save {
         };
         let data = project.fs().read(path)?;
         let (plain, compression) = sb_containers::unwrap_dcx(&data, &self.options).in_file(path.as_str())?;
-        if review.is_some() {
-            let implicit = self.is_ffx && !self.has_plain_twins && compression != sb_containers::DcxType::None;
+        let recovering = project.writes_redirected();
+        let compressed = compression != sb_containers::DcxType::None;
+        // A recovery pair can be rebuilt from the compressed file without replacing either live copy.
+        if review.is_some() && (!recovering || !compressed) {
+            let implicit = self.is_ffx && !self.has_plain_twins && compressed;
             let des_twin = implicit.then(|| super::twin(path)).flatten();
             if let Some(other) = twin.or(des_twin.as_ref()) {
                 // Only a project copy can hold independent changes. A vanilla twin is mirrored as usual.
@@ -77,7 +80,7 @@ impl Save {
         let mut binder = SfxBinder::read_plain(&plain, self.is_ffx, &self.options).in_file(path.as_str())?;
         drop(plain);
         drop(data);
-        self.check_resources(job, binder.files())?;
+        self.check_resources(job, binder.files(), recovering)?;
         let missing = match self.is_ffx {
             true => self.edit_ffx(job, &removals, &ready, binder.files_mut(), &mut outcome, files),
             false => edit_fxr3(&removals, &ready, binder.files_mut()),
@@ -197,18 +200,20 @@ impl Save {
 
     /// add_resource replaces every matching basename. A merge only reviews one resource of each name,
     /// so a second match in another folder is never safe to replace, even with the same bytes.
-    fn check_resources(&self, job: &Job, files: &[BinderFile]) -> Result<()> {
+    fn check_resources(&self, job: &Job, files: &[BinderFile], recovering: bool) -> Result<()> {
         for ResourceWrite { resource, previous } in &job.resources {
             let mut matches = files.iter().filter_map(|file| {
                 let name = file.name.as_deref()?;
                 text::is_same(text::file_name(name), &resource.file_name).then_some((name, &file.bytes))
             });
-            let unchanged = match (previous, matches.next()) {
+            let safe = match (previous, matches.next()) {
                 (None, None) => true,
-                (Some(known), Some((name, bytes))) => known.matches(name, bytes) && matches.next().is_none(),
+                (Some(known), Some((name, bytes))) => {
+                    known.can_replace(name, bytes, recovering) && matches.next().is_none()
+                }
                 _ => false,
             };
-            if !unchanged {
+            if !safe {
                 let path = job.binder.path.as_str();
                 return Err(AppError::conflict((self.text)("FX_Data_Resource_Conflict", &[&resource.file_name, path])));
             }

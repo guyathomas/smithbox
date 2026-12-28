@@ -192,6 +192,43 @@ fn duplicate_names_at_index_time_are_not_a_review_of_both_files() {
         assert_eq!(world.file(&path), current);
         assert_eq!(world.read(|bank| bank.pending_resources().len()), 1);
     }
+    // Even a single remaining occurrence cannot identify which one the user meant.
+    world.project_files().redirect_writes(&world.folder.join("recovery")).unwrap();
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+    assert!(!world.folder.join(format!("recovery{COMMON}")).exists());
+}
+
+#[test]
+fn recovery_requires_the_same_unique_fx_resource_but_allows_a_newer_payload() {
+    let effect = sample("small_ER.fxr");
+    let path = format!("project{COMMON}");
+    let name = "sfx/tex/s00001_a.tpf";
+    let other = "other/S00001_A.TPF";
+    let member = (0, "f000000300.fxr", effect.as_slice());
+    let initial = bnd4(&[member, (100_000, name, b"original")]);
+    let world = World::new(ProjectType::ER, &[(path.clone(), initial)].into());
+    world.stage(world.main(300), 1, ResourceKind::Texture, None, b"pending".to_vec());
+    let changed = bnd4(&[member, (100_000, name, b"newer"), (100_001, "other.bin", b"also newer")]);
+    world.write(&path, &changed);
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+
+    let copy = format!("recovery{COMMON}");
+    world.project_files().redirect_writes(&world.folder.join("recovery")).unwrap();
+    for unsafe_binder in [
+        bnd4(&[member]),
+        bnd4(&[member, (100_000, other, b"newer")]),
+        bnd4(&[member, (100_000, name, b"newer"), (100_001, other, b"duplicate")]),
+    ] {
+        world.write(&path, &unsafe_binder);
+        assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(world.file(&path), unsafe_binder);
+        assert!(!world.folder.join(&copy).exists());
+    }
+    world.write(&path, &changed);
+    assert_eq!(world.save_all(), [COMMON]);
+    assert_eq!(world.file(&path), changed);
+    assert_eq!(world.bytes_in(&copy, "s00001_a.tpf"), b"pending");
+    assert_eq!(world.bytes_in(&copy, "other.bin"), b"also newer");
 }
 
 #[test]
@@ -612,23 +649,26 @@ fn a_pending_resource_does_not_replace_an_independent_plain_twin() {
         let plain = bnd4(&[(0, "keep.bin", b"original")]);
         let compressed = sb_containers::compress(&plain, sb_containers::DcxType::DcxDflt10000_24_9).unwrap();
         let files = [(target.clone(), compressed.clone()), (twin.to_owned(), plain.clone())].into();
-        let world = World::new(game, &files);
-        let binder = world.binder(path);
-        world.edit(|project| {
-            project.parts.get_mut::<FxBank>()?.stage_file(
-                ResourceKind::Texture,
-                "s1",
-                "s1.tpf",
-                b"new".to_vec(),
-                &[binder],
-                None,
-            )?;
-            project.update_unsaved();
-            Ok(())
-        });
-
         let independent = bnd4(&[(0, "keep.bin", b"edited plain copy")]);
-        world.write(twin, &independent);
+        let pending = || {
+            let world = World::new(game, &files);
+            let binder = world.binder(path);
+            world.edit(|project| {
+                project.parts.get_mut::<FxBank>()?.stage_file(
+                    ResourceKind::Texture,
+                    "s1",
+                    "s1.tpf",
+                    b"new".to_vec(),
+                    &[binder],
+                    None,
+                )?;
+                project.update_unsaved();
+                Ok(())
+            });
+            world.write(twin, &independent);
+            world
+        };
+        let world = pending();
         assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
         assert_eq!(world.file(&target), compressed);
         assert_eq!(world.file(twin), independent);
@@ -639,6 +679,17 @@ fn a_pending_resource_does_not_replace_an_independent_plain_twin() {
         assert_eq!(world.bytes_in(twin, "s1.tpf"), b"new");
         assert_eq!(world.bytes_in(&target, "keep.bin"), b"original");
         assert_eq!(sb_containers::decompress(&world.file(&target)).unwrap().0, world.file(twin));
+
+        let world = pending();
+        world.project_files().redirect_writes(&world.folder.join("recovery")).unwrap();
+        assert_eq!(world.save_all(), [path]);
+        assert_eq!(world.file(&target), compressed);
+        assert_eq!(world.file(twin), independent);
+        let copy = format!("recovery{path}");
+        let plain_copy = copy.strip_suffix(".dcx").unwrap();
+        assert_eq!(world.bytes_in(&copy, "s1.tpf"), b"new");
+        assert_eq!(world.bytes_in(plain_copy, "keep.bin"), b"original");
+        assert_eq!(sb_containers::decompress(&world.file(&copy)).unwrap().0, world.file(plain_copy));
     }
 }
 

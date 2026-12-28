@@ -179,6 +179,11 @@ saved. Removing the last comment writes an empty object in the recovery folder.
 The event file list and file queries use the same unsaved mark as the close dialog. A backup of an
 encrypted DS2 regulation must remain independent until the new regulation has been written.
 
+## FX resource recovery
+
+For W51 change a resource in a binder externally. Recovery can write a separate copy of a change
+to the same resource. Renamed or repeated members should stop it.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
