@@ -202,6 +202,10 @@ field menu, tooltip, compact layout and long-name checks.
 
 A file or folder picked for an editor’s merge becomes its starting directory for subsequent choices. Switching views or changing the source kind during a native dialog leaves the new form alone. The file menu and panel share the choice.
 
+## Apply desktop preferences
+
+Use configured font slots with size and type checks, and respect display scaling, dialog and panel movement, title bars and search controls. Reuse one localization dictionary per locale with English fallback. The preferences describe the project load log and font fallback. Monitor changes and native font choices are tracked in W59.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -22,6 +22,8 @@
     oncancel?: () => void
     apply?: string
     cancel?: string
+    applyTip?: string
+    cancelTip?: string
     /** Why it can't be applied. */
     blocked?: string | false
     /** For Apply that destroys something: Cancel has the focus at first. */
@@ -40,6 +42,8 @@
     oncancel,
     apply,
     cancel,
+    applyTip,
+    cancelTip,
     blocked = false,
     danger = false,
     width = 32,
@@ -136,9 +140,11 @@
     <footer class="kit-dialog-buttons">
       {#if buttons}<span class="more">{@render buttons()}</span>{/if}
       {#if onapply}
-        <Button primary data-apply disabled={busy || blocked} onclick={run}>{apply ?? t('KIT_Apply')}</Button>
+        <Button primary data-apply tip={applyTip} disabled={busy || blocked} onclick={run}>
+          {apply ?? t('KIT_Apply')}
+        </Button>
       {/if}
-      <Button data-cancel disabled={busy} onclick={dismiss}>
+      <Button data-cancel tip={cancelTip} disabled={busy} onclick={dismiss}>
         {cancel ?? t(onapply ? 'INTERFACE_Message_Box_Cancel' : 'KIT_Close')}
       </Button>
     </footer>

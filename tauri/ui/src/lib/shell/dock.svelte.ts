@@ -8,7 +8,7 @@ import {
 } from 'dockview-core'
 import { mount, unmount, untrack } from 'svelte'
 import type { HistoryId, ProjectApi } from '$lib/api'
-import { finishEdits } from '$lib/kit'
+import { finishEdits, look } from '$lib/kit'
 import { histories, panels, panelsOf, views as viewsOf, type Context, type Panel } from './define'
 import { layoutOf, saveLayout, type EditorLayout } from './layout'
 import PanelFrame from './PanelFrame.svelte'
@@ -146,7 +146,17 @@ export class EditorDock {
       this.#seen()
       if (!this.#quiet && !this.#gone) this.#save()
     })
+    // The movement preference leaves splitters and opening, closing and selecting tabs alone.
+    const guard = ({ nativeEvent }: { nativeEvent: Event }) => {
+      if (!look.Interface_Allow_Window_Movement) nativeEvent.preventDefault()
+    }
+    dock.onWillDragGroup(guard)
+    dock.onWillDragPanel(guard)
+    dock.onWillShowOverlay((event) => {
+      if (!look.Interface_Allow_Window_Movement) event.preventDefault()
+    })
     dock.onWillDrop((event) => {
+      if (!look.Interface_Allow_Window_Movement) return event.preventDefault()
       const before = this.#widths()
       // A group that is moved gets its width from its new place
       const moved = event.getData()

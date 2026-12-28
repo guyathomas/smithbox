@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-svelte'
 import { tick } from 'svelte'
 import { ApiError } from '$lib/api'
 import { fakeLists } from '$lib/kit/testing'
-import { setTexts, startKit } from '$lib/kit'
+import { setLook, setTexts, startKit } from '$lib/kit'
 import type { KeybindId } from '../../../bindings/sb-settings/settings'
 import {
   asksAboutHeld,
@@ -82,7 +82,7 @@ const panel = (id: string) => shown()?.querySelector<HTMLElement>(`[data-panel="
 const rail = () => [...document.querySelectorAll<HTMLElement>('[data-rail]')].map((one) => one.dataset.rail)
 const show = async (editor: string, first: string) => {
   shell.activate(editor)
-  // Activating the editor mounts its dock before the panel's module has loaded.
+  // The panel loads its component on demand, just like the overlays below.
   await vi.waitFor(() => expect(panel(first)?.childElementCount).toBeGreaterThan(0), { timeout: 10_000 })
 }
 const button = (name: string) => page.getByRole('button', { name, exact: true })
@@ -130,7 +130,7 @@ test('while a text has the focus, no key of an edit leaves it but Save and the t
   input.focus()
   input.select()
   await userEvent.keyboard('Radahn')
-  await userEvent.keyboard('{Control>}s{/Control}')
+  await userEvent.keyboard('{ControlOrMeta>}s{/ControlOrMeta}')
   await vi.waitFor(() =>
     expect(program.saved).toEqual([{ project: 1, editor: 'param', scope: { kind: 'Current', view: 1 } }]),
   )
@@ -169,6 +169,26 @@ test('a key goes to the closest of its actions, in the active view', async () =>
   expect(press(rows, 'F5').defaultPrevented).toBe(true)
   expect(press(rows, 'KeyF', { ctrlKey: true }).defaultPrevented).toBe(true)
   expect(press(rows, 'KeyX').defaultPrevented).toBe(false)
+})
+
+test('each open panel follows the title setting without remounting its editor', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/fields@0')
+  const box = panel('param/fields@0')!
+  await vi.waitFor(() => expect(box.querySelector('input')).not.toBeNull())
+  const input = box.querySelector('input')
+  const header = () => box.querySelector(':scope > h2')
+  expect(header()).toBeNull()
+  try {
+    setLook({ Interface_Display_Title_Headers: true })
+    await tick()
+    expect(header()?.textContent).toBe(box.getAttribute('aria-label'))
+  } finally {
+    setLook({ Interface_Display_Title_Headers: false })
+  }
+  await tick()
+  expect(header()).toBeNull()
+  expect(box.querySelector('input')).toBe(input)
 })
 
 test('the layout survives a restart', async () => {
@@ -338,6 +358,26 @@ test('it asks about unsaved files before a project is closed and before it ends'
   await button('Save All').click()
   await vi.waitFor(() => expect(program.exited).toBe(true))
   expect(program.unsaved[one!.id]).toEqual([])
+})
+
+test('the unsaved question explains both saving and cancelling', async () => {
+  await start((program) => program.addProject('One'))
+  program.unsaved[1] = [{ editor: 'param', name: 'NpcParam', doc: 1 }]
+  const done = exitProgram()
+  const dialog = page.getByRole('dialog', { name: 'Unsaved Changes' })
+  await contains(dialog, 'NpcParam')
+  for (const key of ['Save_All', 'Cancel']) {
+    const action = dialog.getByRole('button', { name: texts[`UNSAVED_Action_${key}`], exact: true })
+    await action.hover()
+    await vi.waitFor(() => {
+      const tip = document.getElementById(action.element().getAttribute('aria-describedby') ?? '')
+      expect(tip?.matches(':popover-open')).toBe(true)
+      expect(tip?.textContent).toBe(texts[`UNSAVED_Action_${key}_TT`])
+    })
+  }
+  await button('Cancel').click()
+  expect(await done).toBe(false)
+  expect(program.unsaved[1]).toHaveLength(1)
 })
 
 test('nothing unsaved needs no question, and an edit between question and answer isn’t lost', async () => {

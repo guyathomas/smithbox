@@ -2,7 +2,7 @@
 <script lang="ts">
   import { setContext, untrack } from 'svelte'
   import { platform, provideProject } from '$lib/api'
-  import { Button, ErrorPanel, t } from '$lib/kit'
+  import { Button, ErrorPanel, look, t } from '$lib/kit'
   import { PANEL, panels } from './define'
   import type { EditorDock } from './dock.svelte'
   import { editorInfo } from './editors'
@@ -87,6 +87,9 @@
   role="group"
   aria-label={t(panels.get(id)?.title ?? id)}
 >
+  {#if look.Interface_Display_Title_Headers}
+    <h2 class="kit-cut">{t(panels.get(id)?.title ?? id)}</h2>
+  {/if}
   <svelte:boundary onerror={crashed}>
     {#await component then { default: Content }}
       <Content />
@@ -108,6 +111,14 @@
     overflow: auto;
     outline: none;
     background: var(--ImGui_ChildBg);
+  }
+
+  h2 {
+    flex: none;
+    font: inherit;
+    padding: 0.15rem 0.45rem;
+    margin: 0;
+    border: 1px solid var(--kit-line);
   }
 
   .fault {

@@ -3,6 +3,7 @@
  * kit knows about those commands is in this file.
  */
 import { ApiError, callApp, onEvent, onMissedEvents } from '$lib/api'
+import { fontPreferences, fontSlots } from './fonts'
 import { format } from './format'
 
 /** As `settings/theme` gives it: red, green, blue and opacity from 0 to 1, by the C# name. */
@@ -14,6 +15,11 @@ export interface Look {
   Interface_Alias_Wordwrap_General: boolean
   Interface_UI_Scale: number
   Interface_Font_Size: number
+  Interface_Scale_by_DPI: boolean
+  Interface_Display_Searchbar_Minimize: boolean
+  Interface_Searchbar_Fixed_Width: boolean
+  Interface_Display_Title_Headers: boolean
+  Interface_Allow_Window_Movement: boolean
 }
 
 let texts = $state.raw<Record<string, string>>({})
@@ -23,6 +29,11 @@ const state = $state<Look>({
   Interface_Alias_Wordwrap_General: true,
   Interface_UI_Scale: 1,
   Interface_Font_Size: 14,
+  Interface_Scale_by_DPI: true,
+  Interface_Display_Searchbar_Minimize: true,
+  Interface_Searchbar_Fixed_Width: true,
+  Interface_Display_Title_Headers: false,
+  Interface_Allow_Window_Movement: true,
 })
 export const look: Readonly<Look> = state
 
@@ -41,9 +52,30 @@ export function setTexts(table: Record<string, string>) {
 
 export function setLook(values: Partial<Look>) {
   Object.assign(state, values)
-  const size = state.Interface_Font_Size * state.Interface_UI_Scale
+  applyScale()
+}
+
+function applyScale() {
+  // The webview already scales CSS pixels. Cancel that factor only when the user disables it.
+  const ratio = window.devicePixelRatio
+  const scale =
+    state.Interface_UI_Scale / (!state.Interface_Scale_by_DPI && Number.isFinite(ratio) && ratio > 0 ? ratio : 1)
+  const size = state.Interface_Font_Size * scale
   // A broken file must not make the program unreadable
   document.documentElement.style.fontSize = `${Math.min(Math.max(size || 14, 6), 60)}px`
+  document.documentElement.style.setProperty('--kit-search-width', `${80 * scale}px`)
+}
+
+/** A move between monitors can change the ratio even if the window stays the same size. */
+function trackScale() {
+  let current: MediaQueryList
+  function watch() {
+    applyScale()
+    current = matchMedia(`(resolution: ${devicePixelRatio}dppx)`)
+    current.addEventListener('change', watch, { once: true })
+  }
+  watch()
+  return () => current.removeEventListener('change', watch)
 }
 
 const applied = new Set<string>()
@@ -72,16 +104,22 @@ async function loadTexts() {
   setTexts((await callApp('settings/localization')).texts)
 }
 
-async function loadLook() {
-  setLook(await callApp('settings/get', { keys: Object.keys(state) as (keyof Look)[] }))
-}
-
 /**
  * Loads the theme and the texts, and again when they change. Call it once before the first component is shown. What can't
  * be loaded keeps its default, and `failed` gets the reasons.
  */
 export async function startKit(): Promise<{ failed: ApiError[]; stop: () => void }> {
   const failed: ApiError[] = []
+  const fonts = fontPreferences()
+  const keys = Object.keys(state) as (keyof Look)[]
+  let latest = 0
+  async function loadLook() {
+    const request = ++latest
+    const values = await callApp('settings/get', { keys: [...keys, ...fontSlots] })
+    if (latest !== request) return
+    setLook(Object.fromEntries(keys.filter((key) => values[key] !== undefined).map((key) => [key, values[key]])))
+    fonts.apply(values)
+  }
   const load = async (what: () => Promise<void>) => {
     try {
       await what()
@@ -91,6 +129,11 @@ export async function startKit(): Promise<{ failed: ApiError[]; stop: () => void
   }
   const all = () => Promise.all([load(loadTheme), load(loadTexts), load(loadLook)])
   const stops = [
+    () => {
+      latest++
+      fonts.stop()
+    },
+    trackScale(),
     onEvent('settings-changed', () => void Promise.all([load(loadTheme), load(loadLook)])),
     onEvent('locale-changed', () => void load(loadTexts)),
     onMissedEvents(() => void all()),

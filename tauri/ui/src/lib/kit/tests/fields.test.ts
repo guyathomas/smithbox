@@ -166,9 +166,10 @@ test('TextArea: Enter makes a line, Ctrl+Enter applies, and CRLF stays CRLF', as
   page.component.set(1, 'a\r\nb')
   await expect.element(field).toHaveValue('a\nb')
   await field.click()
-  await userEvent.keyboard('{Control>}{End}{/Control}{Enter}c')
+  const end = navigator.platform.startsWith('Mac') ? '{Meta>}{ArrowDown}{/Meta}' : '{Control>}{End}{/Control}'
+  await userEvent.keyboard(end + '{Enter}c')
   expect(oncommit).not.toHaveBeenCalled()
-  await userEvent.keyboard('{Control>}{Enter}{/Control}')
+  await userEvent.keyboard('{ControlOrMeta>}{Enter}{/ControlOrMeta}')
   expect(oncommit).toHaveBeenCalledExactlyOnceWith('a\r\nb\r\nc', { id: 1 })
 })
 
@@ -208,7 +209,7 @@ test('NumberField counts the steps of a drag', async () => {
 test('Ctrl with an arrow steps, after what was typed', async () => {
   const { field, oncommit, onstep } = await setup({ kind: 'number' })
   await field.fill('12')
-  await userEvent.keyboard('{Control>}{ArrowUp}{/Control}')
+  await userEvent.keyboard('{ControlOrMeta>}{ArrowUp}{/ControlOrMeta}')
   expect(oncommit).toHaveBeenCalledExactlyOnceWith('12', { id: 1 })
   expect(onstep).toHaveBeenCalledExactlyOnceWith(1, { id: 1 }, 'done')
   expect(oncommit.mock.invocationCallOrder[0]).toBeLessThan(onstep.mock.invocationCallOrder[0]!)

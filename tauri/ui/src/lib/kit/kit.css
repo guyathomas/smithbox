@@ -8,12 +8,36 @@
   src: url('$fonts/RobotoMono-Light.ttf');
 }
 
+/* The English slot covers ImGui's default range. Keep other scripts available
+   to the additional fonts, even when Roboto also has those characters. */
+@font-face {
+  font-family: 'Smithbox English';
+  src: url('$fonts/RobotoMono-Light.ttf');
+  unicode-range: U+0020-00FF;
+}
+
+@font-face {
+  font-family: 'Smithbox Arabic';
+  src: url('$fonts/Vazirmatn-Regular.ttf');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
+@font-face {
+  font-family: 'Smithbox CJK';
+  src: url('$fonts/NotoSansCJKtc-Light.otf');
+  unicode-range:
+    U+0100-024F, U+0300-036F, U+0400-052F, U+0E00-0E7F, U+1100-11FF, U+1EA0-1EF9, U+2DE0-2DFF, U+2E80-9FFF, U+A640-A69F,
+    U+A960-A97F, U+AC00-D7FF, U+F900-FAFF, U+FF00-FFEF;
+}
+
 :root {
   /* UI scale: everything is in rem. startKit() sets it */
   font-size: 14px;
 
-  --kit-font: 'Segoe UI', system-ui, sans-serif;
-  --kit-mono: Consolas, 'Roboto Mono Light', ui-monospace, monospace;
+  --kit-default-font: 'Segoe UI', system-ui, sans-serif;
+  --kit-default-mono: Consolas, 'Roboto Mono Light', ui-monospace, monospace;
+  --kit-font: var(--kit-default-font);
+  --kit-mono: var(--kit-default-mono);
   --kit-size: 0.93rem;
   --kit-small: 0.857rem;
   --kit-row: 1.5rem;

@@ -14,7 +14,7 @@
 
 <script lang="ts">
   import type { Snippet } from 'svelte'
-  import { drag, IconButton, t, type DragMove } from '$lib/kit'
+  import { drag, IconButton, look, t, type DragMove } from '$lib/kit'
   import { shell } from './state.svelte'
 
   interface Props {
@@ -89,7 +89,7 @@
   style:--height={px(place?.height)}
   onpointerdowncapture={toFront}
 >
-  <header {@attach moving}>
+  <header {@attach look.Interface_Allow_Window_Movement ? moving : undefined}>
     <h2 {id} class="kit-cut">{title}</h2>
     <IconButton plain icon="Times" label={t('KIT_Close')} onclick={close} />
   </header>
