@@ -15,7 +15,7 @@ use sb_scripts::emevd::{arg_offsets, ArgDef, ArgValue, Event, InstrDef, Instruct
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::checks::{check, ProblemKind};
+use super::checks::{check, Problem, ProblemKind};
 use super::control_flow::Flow;
 use super::script::{range_of, BlockKind, Layouts, Line, Script};
 use super::structure::{
@@ -662,6 +662,26 @@ pub fn finish_checked<'e>(
     edit: &TreeEdit,
     find_event: &dyn Fn(i64) -> Option<&'e Event>,
 ) -> std::result::Result<EditResult, Refusal> {
+    let reviewed = review(edit, find_event)?;
+    if reviewed.worse.is_empty() {
+        Ok(reviewed.result)
+    } else {
+        Err(Refusal::Problems(reviewed.worse.into_iter().map(|(kind, _)| kind).collect()))
+    }
+}
+
+/// Problems added to old lines block the edit. Those on new lines are advisory.
+pub struct Review {
+    pub result: EditResult,
+    pub worse: Vec<(ProblemKind, Vec<Problem>)>,
+    pub warnings: Vec<Problem>,
+}
+
+/// As [`finish_checked`], retaining line numbers and details for the caller.
+pub fn review<'e>(
+    edit: &TreeEdit,
+    find_event: &dyn Fn(i64) -> Option<&'e Event>,
+) -> std::result::Result<Review, Refusal> {
     let mut result = edit.finish();
     if let Some((line, count)) = result.overflows.first() {
         return Err(Refusal::Overflow { line: *line, count: *count });
@@ -681,18 +701,20 @@ pub fn finish_checked<'e>(
     result.instructions = event.instructions;
     result.parameters = event.parameters;
     let count = |kind| before.iter().filter(|problem| problem.kind == kind).count();
-    let mut worse: Vec<(ProblemKind, usize)> = Vec::new();
-    for problem in after.iter().filter(|problem| !is_new(problem.line)) {
+    let mut warnings = Vec::new();
+    let mut worse: Vec<(ProblemKind, Vec<Problem>)> = Vec::new();
+    for problem in after {
+        if is_new(problem.line) {
+            warnings.push(problem);
+            continue;
+        }
         match worse.iter_mut().find(|(kind, _)| *kind == problem.kind) {
-            Some((_, count)) => *count += 1,
-            None => worse.push((problem.kind, 1)),
+            Some((_, problems)) => problems.push(problem),
+            None => worse.push((problem.kind, vec![problem])),
         }
     }
-    worse.retain(|(kind, after)| *after > count(*kind));
-    match worse.is_empty() {
-        true => Ok(result),
-        false => Err(Refusal::Problems(worse.into_iter().map(|(kind, _)| kind).collect())),
-    }
+    worse.retain(|(kind, after)| after.len() > count(*kind));
+    Ok(Review { result, worse, warnings })
 }
 
 /// The place that a row of the nested view stands for when something is dropped on it: before its block, or at the end of the

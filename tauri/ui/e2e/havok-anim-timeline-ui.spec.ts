@@ -106,7 +106,7 @@ test.describe('Animation Editor', () => {
     await tree
       .getByRole('treeitem')
       .nth(2)
-      .click({ modifiers: ['Control'] })
+      .click({ modifiers: ['ControlOrMeta'] })
     await expect(tools.getByText(/^\s*2 bones selected/)).toBeVisible()
     await tools.getByRole('button', { name: 'Reset to Defaults' }).click()
     await tree.getByRole('treeitem').first().click()

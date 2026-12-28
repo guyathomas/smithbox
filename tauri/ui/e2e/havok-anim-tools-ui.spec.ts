@@ -99,7 +99,7 @@ test.describe('Animation Editor', () => {
     // Two clips at once
     await tool('Batch')
     await expect(tools.getByText(/^\s*Ctrl\+click or Shift\+click/)).toBeVisible()
-    await clips.getByRole('option', { name: 'a000_003000' }).click({ modifiers: ['Control'] })
+    await clips.getByRole('option', { name: 'a000_003000' }).click({ modifiers: ['ControlOrMeta'] })
     await type('Speed', '2')
     await button('Set Speed x2 on 2 Clips').click()
     await expect(clips.getByRole('option', { name: 'a000_003000' })).toHaveAccessibleName(/\*|\+/)

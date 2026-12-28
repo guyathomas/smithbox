@@ -466,7 +466,7 @@ fn lighting_types() -> Vec<(i32, String)> {
 }
 
 /// Whether a param holds a colour: an input of a shader, `..snp_0_color_3`, or one of the engine, `g_DiffuseMapColor`.
-fn is_color(name: &str) -> bool {
+pub fn is_color(name: &str) -> bool {
     if name.ends_with("Color") {
         return true;
     }

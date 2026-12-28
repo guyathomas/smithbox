@@ -13,7 +13,9 @@ use std::sync::Arc;
 
 use sb_contract::{HistoryId, Registry};
 
+pub use lists::actions;
 pub use panels::{BankStateName, OpenSoundViews, SoundBankInfo, SoundPanel, SoundSearches};
+pub use properties::format_text;
 pub use properties::{SoundAlias, SoundFact, SoundLink, SoundProperties};
 pub use views::{FindSounds, Search, Searched, SoundTab, SoundView, SoundViews};
 

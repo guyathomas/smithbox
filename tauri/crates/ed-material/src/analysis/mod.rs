@@ -18,7 +18,7 @@ use crate::edit::{removed_entries, OfFile};
 use crate::material::{short_name, EntryList, MaterialKinds, MaterialSource, Templates};
 use crate::scans::MaterialUsage;
 
-pub use checks::{check_file, CheckMaterials, CheckResults, CheckScope, FileProblem, MaterialProblem};
+pub use checks::{check_file, findings, CheckMaterials, CheckResults, CheckScope, FileProblem, MaterialProblem};
 pub use preview::{MaterialPreview, OfPath, PreviewedMaterial};
 pub use search::{MassEdit, ReplacePaths, ReplaceValues, SearchHit, SearchMaterials, SearchResults};
 pub use shader::{MaterialShader, MaterialSlot};

@@ -54,7 +54,7 @@ pub fn asset_map_id(project: &ProjectModel, map: &str) -> Option<String> {
 }
 
 /// `mAA_BB_CC_DD`, or the three digits and more of older Armored Core maps. Digits of other scripts count in C#.
-fn is_map_id(text: &str) -> bool {
+pub fn is_map_id(text: &str) -> bool {
     matches!(text.as_bytes(), [b'm', b'0'..=b'9', b'0'..=b'9', b'0'..=b'9', ..]) || is_souls_map_id(text)
 }
 

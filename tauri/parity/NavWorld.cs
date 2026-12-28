@@ -67,7 +67,7 @@ public sealed class NavWorld
     /// <summary>A hash of the files that hold a map's navmesh list and connections.</summary>
     public static string State(NavigationMap map)
     {
-        var hash = new Hash().Add(map.Nva.Write(DCX.Type.None));
+        var hash = new Scripts.Hash().Add(map.Nva.Write(DCX.Type.None));
         foreach (var nvc in map.Nvcs)
             hash.Add(Encoding.UTF8.GetBytes(nvc.Name)).Add(nvc.Nvc.Write(DCX.Type.None));
         return hash.ToString();
@@ -481,4 +481,116 @@ public sealed record NavWorldKind(string Name, HavokProfile Profile, string MapI
 
     /// <summary>Whether the last navmesh is split into quarters.</summary>
     public bool Quarters { get; init; }
+}
+
+/// <summary>Compact reference data for the linked Navigation tool generators, usable with -p:Only.</summary>
+public static class NavOracle
+{
+    public static HavokDocument WithInitialCaches(HavokDocument document)
+    {
+        var copy = NavModelEdit.Clone(document);
+        var mesh = copy.ObjectsOf<IHavokNavMeshEdit>().First();
+        var concrete = (Havok.hk2018.hkaiNavMesh)mesh;
+        concrete.m_clearanceCacheSeedingDataSet = new();
+        foreach (float ceiling in new[] { 1f, 3.25f, 9f })
+        {
+            var cache = new Havok.hk2018.hkaiNavMeshClearanceCache { m_clearanceCeiling = ceiling, m_clearanceRealToIntMultiplier = 254f / ceiling };
+            concrete.m_clearanceCacheSeedingDataSet.m_cacheDatas.Add(new() { m_initialCache = cache });
+            for (int k = 0; k < mesh.m_edges.Count; k++)
+                cache.m_mcpData.Add(new() { m_interpolant = (byte)(k % 127), m_clearance = (byte)(k % 245) });
+            cache.m_vertexClearances.AddRange(Enumerable.Repeat((byte)89, mesh.m_vertices.Count));
+            for (int f = 0; f < mesh.m_faces.Count; f++)
+            {
+                cache.m_faceOffsets.Add((uint)cache.m_edgePairClearances.Count);
+                int n = NavUserEdges.LinkedEdges(mesh, f).Count;
+                cache.m_edgePairClearances.AddRange(Enumerable.Repeat((byte)23, n * (n - 1) / 2));
+                cache.m_edgePairClearances.Add(255);
+            }
+        }
+        return copy;
+    }
+
+    public static string Hash(ReadOnlySpan<byte> bytes)
+    {
+        ulong value = 0xcbf29ce484222325;
+        foreach (byte b in bytes) value = (value ^ b) * 0x100000001b3;
+        return value.ToString("x16");
+    }
+
+    public static string Hash(HavokDocument document) => Hash(HavokFile.Write(document));
+
+    public static string Points(IEnumerable<Vector3> points)
+    {
+        using var stream = new MemoryStream();
+        using var writer = new BinaryWriter(stream);
+        foreach (var p in points) { writer.Write(p.X); writer.Write(p.Y); writer.Write(p.Z); }
+        return Hash(stream.ToArray());
+    }
+
+    public static NavigationMap Read(Fixtures fixtures, NavWorldKind kind)
+    {
+        var path = Path.Join(fixtures.Directory, "maps", kind.Name);
+        if (!Directory.Exists(path)) path = NavWorld.Write(fixtures, kind);
+        var fs = new Andre.IO.VFS.RealVirtualFileSystem(path, true);
+        return NavigationReader.Read(fs, kind.MapId, kind.Profile, kind.Neighbours);
+    }
+
+    public static string Issues(IEnumerable<NavIssue> issues) => Hash(Encoding.UTF8.GetBytes(string.Join("\n", issues.Select(i =>
+        $"{i.Severity}|{i.Key}|{i.MapId}|{i.NameID}|{i.Face}|{i.Gate}|{i.Room}"))));
+
+    public static void Save(Fixtures fixtures, string name, object value) =>
+        fixtures.Bytes(name, System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(value));
+}
+
+/// <summary>A pair of adjoining rooms, an external room and a mesh with awkward quadtree boundaries.</summary>
+public static class LegacyNavWorld
+{
+    public static NVM Mesh(bool big, float padding = 0.5f)
+    {
+        var polygons = new List<IReadOnlyList<Vector3>>();
+        Vector3 V(int x, int z) => new(x * 1.375f - 0.3f, z * 0.17f, z * 1.1f - 0.6f);
+        for (int x = 0; x < 5; x++)
+        for (int z = 0; z < 4; z++)
+            polygons.Add([V(x,z), V(x+1,z), V(x+1,z), V(x+1,z+1), V(x,z+1)]);
+        return NvmModelEdit.FromPolygons(polygons, big, padding);
+    }
+
+    public static NvmMap Map(bool big)
+    {
+        const string id = "m12_03_00_00";
+        var profile = big ? NvmGameProfile.DES : NvmGameProfile.DS1R;
+        uint uid = NvmMap.UidOf(id);
+        var a = Mesh(big);
+        var b = Mesh(big, 0);
+        var world = Matrix4x4.CreateTranslation(6.875f, 0, 0);
+        var mcp = new MCP { BigEndian = big, Unk04 = 77 };
+        var (lo, hi) = NvmGeometry.RoomBox(a, Matrix4x4.Identity, 0.25f, 2);
+        mcp.Rooms.Add(new() { MapID = uid, LocalIndex = 0, BoundingBoxMin = lo, BoundingBoxMax = hi, ConnectedRoomIndices = [2] });
+        (lo, hi) = NvmGeometry.RoomBox(b, world);
+        mcp.Rooms.Add(new() { MapID = uid, LocalIndex = 1, BoundingBoxMin = lo, BoundingBoxMax = hi, ConnectedRoomIndices = [] });
+        mcp.Rooms.Add(new() { MapID = uid+1, LocalIndex = 0, BoundingBoxMin = lo, BoundingBoxMax = hi, ConnectedRoomIndices = [0] });
+        var mcg = new MCG { BigEndian = big, Unk04 = 123 };
+        for (int i = 0; i < 4; i++)
+            mcg = NvmModelEdit.WithNode(mcg, new Vector3(6.56f, 0.18f*i, 1.12f*i));
+        mcg = NvmModelEdit.WithNode(mcg, new Vector3(46, 3, -20));
+        string suffix = big ? "" : "A12";
+        NvmMap Build() => NvmReader.Build(id, profile, [("n0001B3" + suffix, a), ("n0002B3" + suffix, b)],
+            [(new("first", "n0001B3", default, default, default, null), Matrix4x4.Identity),
+             (new("second", "N0002b3", default, default, default, null), world)], mcp, mcg);
+        var map = Build();
+        var flags = NvmModelEdit.MarkGates(map, map.Rooms[0], 0.02f, out _);
+        a = NvmEdit.WithEntity(flags["n0001B3" + suffix], -1, 3914, [9, 10, 2, 9, 3]);
+        b = flags["n0002B3" + suffix];
+        map = Build();
+        mcg = NvmEdit.WithEdge(map, mcg, 1, 0, 0, 9);
+        mcg = NvmEdit.WithEdge(map, mcg, 0, 3, 1, 11);
+        mcg = NvmEdit.WithEdge(map, mcg, 4, 2, 2, 50);
+        return Build();
+    }
+
+    public static object Overlay(NavOverlay overlay) => overlay.Batches.Values.Select(b => new {
+        Layer = b.Layer.ToString(), b.Key, b.FaceCount,
+        Lines = NavOracle.Points(b.Lines.SelectMany(l => new[] { l.A, l.B })),
+        Triangles = NavOracle.Points(b.Triangles.SelectMany(t => new[] { t.A, t.B, t.C })),
+    });
 }

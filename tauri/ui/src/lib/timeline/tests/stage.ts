@@ -74,12 +74,17 @@ export async function stage(props: Partial<TimelineProps<string>> = {}, onfield?
   let last = { x: 0, y: 0 }
   let buttons = 0
   const down = new Set<Keys>()
+  // A Control-click opens a context menu on macOS. Match the modifier
+  // passed through the real keyboard and the injected pointer events.
+  const mac = navigator.platform.startsWith('Mac')
+  const primary = mac ? 4 : 2
+  const physicalKey = (key: Keys) => (mac && key === 'Control' ? 'Meta' : key)
   const mouse = (type: string, more: object = {}) =>
     send('Input.dispatchMouseEvent', {
       type,
       ...last,
       buttons,
-      modifiers: (down.has('Alt') ? 1 : 0) + (down.has('Control') ? 2 : 0) + (down.has('Shift') ? 8 : 0),
+      modifiers: (down.has('Alt') ? 1 : 0) + (down.has('Control') ? primary : 0) + (down.has('Shift') ? 8 : 0),
       ...more,
     })
   const bits = { left: 1, right: 2, middle: 4 }
@@ -117,11 +122,11 @@ export async function stage(props: Partial<TimelineProps<string>> = {}, onfield?
     },
     async hold(key: Keys) {
       down.add(key)
-      await userEvent.keyboard(`{${key}>}`)
+      await userEvent.keyboard(`{${physicalKey(key)}>}`)
     },
     async letGo(key: Keys) {
       down.delete(key)
-      await userEvent.keyboard(`{/${key}}`)
+      await userEvent.keyboard(`{/${physicalKey(key)}}`)
     },
     wheel: (deltaY: number, deltaX = 0) => mouse('mouseWheel', { deltaX, deltaY }),
     /** Keys as in `userEvent.keyboard`. */

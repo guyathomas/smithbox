@@ -332,7 +332,9 @@ test('blocks by the keyboard', async () => {
   const list = page.getByRole('listbox')
   await expect.element(page.getByText('Skip It')).toBeVisible()
   ;(list.element() as HTMLElement).focus()
-  await userEvent.keyboard('{ArrowDown}{ArrowUp}{Shift>}{ArrowDown}{/Shift}{Backspace}{Control>}a{/Control}')
+  await userEvent.keyboard(
+    '{ArrowDown}{ArrowUp}{Shift>}{ArrowDown}{/Shift}{Backspace}{ControlOrMeta>}a{/ControlOrMeta}',
+  )
   await vi.waitFor(() =>
     expect(sent('emevd/view/select-line')).toEqual([
       { view: 0, line: 101, how: 'One' },

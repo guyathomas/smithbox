@@ -1,8 +1,8 @@
-import { spawn, type ChildProcess } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { startHeadless } from './headless'
 
 // Out to CSV and back in, by the tool, the menus and the dialogs. The files are made by
 // crates/ed-param/tests/param_fields.rs
@@ -11,19 +11,11 @@ const guid = '6f0d2c54-1b7e-4b1f-9a55-0c3f7d9e2a10'
 let folder: string
 let out: string
 let address: string
-let program: ChildProcess | undefined
+let server: ReturnType<typeof startHeadless> | undefined
 
 async function start(): Promise<string> {
-  const args = ['run', '--locked', '-p', 'headless', '--', '--port', '0', '--ui', 'dist-e2e', '--demo', '--data']
-  const started = spawn('cargo', [...args, join(folder, 'data')], { stdio: ['ignore', 'pipe', 'inherit'] })
-  program = started
-  return new Promise((resolve, reject) => {
-    started.on('exit', (code) => reject(new Error(`headless ended with ${code}`)))
-    started.stdout.on('data', (data: Buffer) => {
-      const found = /http:\/\/\S+/.exec(String(data))
-      if (found) resolve(found[0])
-    })
-  })
+  server = startHeadless(join(folder, 'data'))
+  return server.address
 }
 
 test.beforeAll(async () => {
@@ -46,12 +38,7 @@ test.beforeAll(async () => {
 })
 
 test.afterAll(async () => {
-  if (program && program.exitCode === null) {
-    await new Promise((resolve) => {
-      program!.on('exit', resolve)
-      program!.kill()
-    })
-  }
+  await server?.stop()
   if (folder) rmSync(folder, { recursive: true, force: true })
 })
 
@@ -129,7 +116,7 @@ test('with the tools beside the lists', async ({ page }) => {
   await row('Kusabimaru').click()
   await row('Mortal Blade')
     .first()
-    .click({ modifiers: ['Control'] })
+    .click({ modifiers: ['ControlOrMeta'] })
   await expect(tools.getByText('2 rows selected.')).toBeVisible()
   await box('Text to Add').fill('Old ')
   await button('Add Text to Start of Row Name').click()
@@ -256,7 +243,7 @@ test('with the menus and the dialogs', async ({ page }) => {
 
   // The names of rows, by their menu
   await row('Mortal Blade (second)').click()
-  await row('3000').click({ modifiers: ['Control'] })
+  await row('3000').click({ modifiers: ['ControlOrMeta'] })
   await row('3000').click({ button: 'right' })
   await page.getByRole('menuitem', { name: 'Name Manipulation' }).click()
   await page.getByRole('menuitem', { name: 'Adjust' }).click()

@@ -216,7 +216,7 @@ pub(crate) fn event_label(project: &Project, file: &EventFile, event: &Event) ->
 }
 
 /// `01000000 0A000000`
-pub(super) fn hex(bytes: &[u8]) -> String {
+pub fn hex(bytes: &[u8]) -> String {
     let words = bytes.chunks(4).map(|word| word.iter().map(|byte| format!("{byte:02X}")).collect::<String>());
     words.collect::<Vec<_>>().join(" ")
 }

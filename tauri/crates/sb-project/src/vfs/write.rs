@@ -10,8 +10,9 @@ use chrono::Local;
 use parking_lot::Mutex;
 
 use super::disk::Disk;
+use super::guard::{changed, Directory, Watched};
 use super::journal::{self, Journal, Stamp};
-use super::operations::{copy_new, remove, replace, sync_folder, write_new};
+use super::operations::{copy_new, sync_folder, write_new};
 use super::VfsPath;
 
 const HOUR: Duration = Duration::from_secs(3600);
@@ -19,6 +20,7 @@ const HOUR: Duration = Duration::from_secs(3600);
 pub(super) struct NewFile<'a> {
     pub path: &'a VfsPath,
     pub data: &'a [u8],
+    pub target: &'a Watched,
 }
 
 pub(super) struct Copies {
@@ -37,23 +39,41 @@ pub(super) enum Failure<'a> {
 
 struct Planned<'a> {
     new: &'a NewFile<'a>,
-    file: PathBuf,
-    is_there: bool,
-    temporary: PathBuf,
-    old: PathBuf,
+    target: Watched,
+    temporary: Watched,
+    old: Option<Watched>,
+    previous: Option<Watched>,
     before: Option<Stamp>,
-    after: Option<Stamp>,
+    after: Stamp,
 }
 
 /// Removed when the save is over, however it ends.
 #[derive(Default)]
-struct Leftovers(Vec<PathBuf>);
+struct Leftovers(Vec<Watched>);
+
+impl Leftovers {
+    fn create(&mut self, path: &Path, write: impl FnOnce(&mut fs::File) -> io::Result<()>) -> io::Result<Watched> {
+        let folder = Directory::at(path.parent().ok_or_else(|| changed(path))?)?;
+        let mut file = fs::File::create_new(path)?;
+        let identity = sb_settings::settings::FileIdentity::of(&file)?;
+        let result = write(&mut file);
+        drop(file);
+        folder.check()?;
+        let staged = Watched::at(path)?;
+        if !staged.is_file() || !staged.belongs_to(&identity) {
+            return Err(changed(path));
+        }
+        self.0.push(staged.clone());
+        result?;
+        Ok(staged)
+    }
+}
 
 impl Drop for Leftovers {
     fn drop(&mut self) {
-        for path in self.0.drain(..) {
+        for file in self.0.drain(..) {
             // Most are gone already. One that stays does no harm
-            let _ = remove(&path);
+            let _ = file.remove();
         }
     }
 }
@@ -72,32 +92,37 @@ pub(super) fn write_all<'a>(
     // The new files first: they are what may not fit on the disk
     for new in files {
         let plan = (|| {
-            disk.check_root()?;
-            let (file, there) = disk.place(new.path)?;
-            fs::create_dir_all(file.parent().unwrap_or(&disk.root))?;
-            let (temporary, old) = (journal::temporary(&file, &id), journal::old(&file, &id));
-            leftovers.0.push(temporary.clone());
-            write_new(&temporary, new.data)?;
-            let after = Some(Stamp::new(&fs::metadata(&temporary)?)?);
-            let before = there.as_ref().map(Stamp::new).transpose()?;
-            io::Result::Ok(Planned { new, file, is_there: there.is_some(), temporary, old, before, after })
+            disk.opened.check()?;
+            new.target.check_project(disk, new.path)?;
+            let target = new.target.prepare()?;
+            let before = target.is_file().then(|| Stamp::new(&target.path.metadata()?)).transpose()?;
+            let previous = (copies.prev && before.is_some())
+                .then(|| Watched::at(&journal::with_suffix(&target.path, ".prev")))
+                .transpose()?;
+            let name = journal::temporary(&target.path, &id);
+            let temporary = leftovers.create(&name, |out| write_new(out, new.data))?;
+            let after = Stamp::new(&temporary.path.metadata()?)?;
+            io::Result::Ok(Planned { new, target, temporary, old: None, previous, before, after })
         })();
         planned.push(plan.map_err(|error| Failure::Unchanged(new.path, error))?);
     }
 
-    for (i, plan) in planned.iter().enumerate().filter(|(_, plan)| plan.is_there) {
+    let count = planned.len();
+    for (i, plan) in planned.iter_mut().enumerate().filter(|(_, plan)| plan.before.is_some()) {
         let result = (|| {
+            let file = &plan.target.path;
+            plan.target.check()?;
             if copies.backup {
-                back_up(&disk.root, &plan.file, &id)?;
+                back_up(disk, file, &id)?;
             }
             if copies.original {
-                keep_original(&plan.file, &id)?;
+                keep_original(file, &id)?;
             }
             // Becomes the .prev at the end, so that a save that fails leaves the last .prev too. The last file needs none
             // to be put back
-            if copies.prev || i + 1 < planned.len() {
-                leftovers.0.push(plan.old.clone());
-                copy_new(&plan.file, &plan.old)?;
+            if copies.prev || i + 1 < count {
+                let old = journal::old(file, &id);
+                plan.old = Some(leftovers.create(&old, |out| copy_new(file, out))?);
             }
             io::Result::Ok(())
         })();
@@ -110,14 +135,31 @@ pub(super) fn write_all<'a>(
         journal = Some(result.map_err(|error| Failure::Unchanged(planned[0].new.path, error))?);
     }
 
+    let mut installed = Vec::with_capacity(count);
     for (i, plan) in planned.iter().enumerate() {
-        let Err(error) = replace(&plan.temporary, &plan.file) else { continue };
-        let put_back = planned[..i].iter().rev().try_for_each(|done| match done.is_there {
-            true => replace(&done.old, &done.file),
-            false => remove(&done.file),
-        });
-        if let Err(second) = put_back {
-            tracing::error!("Couldn't put the files of a save back: {second}");
+        let publish =
+            plan.target.check_project(disk, plan.new.path).and_then(|()| plan.temporary.install(&plan.target));
+        let (error, mut incomplete) = match publish {
+            Err(error) => (error, false),
+            Ok(()) => match plan.temporary.moved_to(&plan.target) {
+                Ok(receipt) => {
+                    installed.push(receipt);
+                    continue;
+                }
+                Err(error) => (error, true),
+            },
+        };
+        for (done, receipt) in planned[..i].iter().zip(&installed).rev() {
+            let result = match &done.old {
+                Some(old) => done.target.restore(receipt, old, &done.temporary),
+                None => receipt.remove(),
+            };
+            if let Err(second) = result {
+                tracing::error!("Couldn't put {} back: {second}", receipt.path.display());
+                incomplete = true;
+            }
+        }
+        if incomplete {
             leftovers.0.clear();
             return Err(Failure::Half { id, error });
         }
@@ -129,31 +171,45 @@ pub(super) fn write_all<'a>(
         return Err(Failure::Unchanged(plan.new.path, error));
     }
 
-    let mut folders: Vec<_> = planned.iter().filter_map(|plan| plan.file.parent()).collect();
+    let mut folders: Vec<_> = planned.iter().filter_map(|plan| plan.target.path.parent()).collect();
     folders.dedup();
     folders.into_iter().for_each(sync_folder);
     if let Some(journal) = journal {
         journal.remove();
     }
-    for plan in planned.iter().filter(|plan| copies.prev && plan.is_there) {
-        if let Err(error) = replace(&plan.old, &journal::with_suffix(&plan.file, ".prev")) {
+    for plan in &planned {
+        let (Some(old), Some(previous)) = (&plan.old, &plan.previous) else { continue };
+        if let Err(error) = old.install(previous) {
             // The save itself is done. The old file stays under its other name
-            tracing::warn!("Couldn't rename {} to .prev: {error}", plan.old.display());
-            leftovers.0.retain(|path| *path != plan.old);
+            tracing::warn!("Couldn't rename {} to .prev: {error}", old.path.display());
+            leftovers.0.retain(|item| item.path != old.path);
         }
     }
     drop(leftovers);
-    planned.iter().for_each(|plan| journal::remove_leftovers(&plan.file, HOUR));
+    for plan in planned {
+        if plan.target.folder.check().is_ok() {
+            journal::remove_leftovers(&plan.target.path, HOUR);
+        }
+    }
     Ok(())
 }
 
 fn write_journal(disk: &Disk, id: &str, planned: &[Planned]) -> io::Result<Journal> {
     let entries = planned.iter().map(|plan| {
-        let path = plan.file.strip_prefix(&disk.root).map_err(io::Error::other)?;
+        let path = plan.target.path.strip_prefix(&disk.root).map_err(io::Error::other)?;
         let path = path.to_str().and_then(|path| VfsPath::new(path).ok());
         let path = path.ok_or_else(|| io::Error::other("The name of a folder isn't allowed"))?;
-        let after = plan.after.ok_or_else(|| io::Error::other("The new file wasn't written"))?;
-        Ok(journal::Entry { path, before: plan.before, after })
+        Ok(journal::Entry {
+            path,
+            before: plan.before,
+            after: plan.after,
+            folder: Some(plan.target.folder.version()),
+            // An obstructing directory can be removed before recovery. Only a file
+            // that would have been overwritten needs to match its previous revision.
+            original: plan.before.and_then(|_| plan.target.version()),
+            pending: plan.temporary.version(),
+            copy: plan.old.as_ref().and_then(Watched::version),
+        })
     });
     Journal::write(&disk.root, id, &entries.collect::<io::Result<Vec<_>>>()?)
 }
@@ -173,10 +229,13 @@ fn free_name(make: impl Fn(&str) -> PathBuf) -> PathBuf {
 }
 
 /// `.backup/<time>/<name>`, as the C# program. There, two files with the same name in one second overwrite each other.
-fn back_up(root: &Path, file: &Path, id: &str) -> io::Result<()> {
+fn back_up(disk: &Disk, file: &Path, id: &str) -> io::Result<()> {
     let name = file.file_name().unwrap_or_default();
     let _naming = NAMING.lock();
-    copy_whole(file, &free_name(|time| root.join(".backup").join(time).join(name)), id)
+    let backup = free_name(|time| disk.root.join(".backup").join(time).join(name));
+    disk.opened.check()?;
+    Directory::internal(&disk.root, backup.parent().unwrap_or(&disk.root))?.create()?;
+    copy_whole(file, &backup, id)
 }
 
 /// `.bak`, which is never written again.
@@ -184,18 +243,20 @@ fn keep_original(file: &Path, id: &str) -> io::Result<()> {
     let copy = journal::with_suffix(file, ".bak");
     let _naming = NAMING.lock();
     if copy.try_exists()? {
-        return Ok(());
+        return if copy.is_file() { Ok(()) } else { Err(io::ErrorKind::AlreadyExists.into()) };
     }
     copy_whole(file, &copy, id)
 }
 
 /// The copy gets its name when it is complete.
 fn copy_whole(from: &Path, to: &Path, id: &str) -> io::Result<()> {
-    fs::create_dir_all(to.parent().unwrap_or(to))?;
+    let target = Watched::at(to)?;
+    if target.present() {
+        return Err(io::ErrorKind::AlreadyExists.into());
+    }
     let temporary = journal::temporary(to, id);
-    let _leftovers = Leftovers(vec![temporary.clone()]);
-    copy_new(from, &temporary)?;
-    replace(&temporary, to)
+    let mut leftovers = Leftovers::default();
+    leftovers.create(&temporary, |out| copy_new(from, out))?.install(&target)
 }
 
 fn deleted_path(disk: &Disk, file: &Path) -> io::Result<PathBuf> {
@@ -233,26 +294,41 @@ pub(super) fn back_up_new(
 
 /// Moves the files to `.backup/<time>_deleted/<path>`, all or none, and gives their new places. Those that aren't there
 /// are left out.
-pub(super) fn move_to_backup(disk: &Disk, paths: &[VfsPath]) -> io::Result<Vec<PathBuf>> {
-    disk.check_root()?;
+pub(super) fn move_to_backup(disk: &Disk, paths: &[VfsPath], game: Option<&Path>) -> io::Result<Vec<PathBuf>> {
+    disk.opened.check()?;
     let _naming = NAMING.lock();
-    let mut moved: Vec<(PathBuf, PathBuf)> = Vec::new();
-    for path in paths {
-        let Some((file, _)) = disk.named_file(path)? else { continue };
-        let to = deleted_path(disk, &file)?;
-        let result = fs::create_dir_all(to.parent().unwrap_or(&to)).and_then(|()| replace(&file, &to));
-        if let Err(error) = result {
-            for (file, to) in moved.iter().rev() {
-                if let Err(second) = replace(to, file) {
-                    tracing::error!("Couldn't move {} back to {}: {second}", to.display(), file.display());
-                }
+    let wanted = paths.iter().map(|path| Watched::project(disk, path, game)).collect::<io::Result<Vec<_>>>()?;
+    let mut moved: Vec<(Watched, Watched)> = Vec::new();
+    for file in wanted.into_iter().filter(Watched::is_file) {
+        let move_one = || {
+            let to = deleted_path(disk, &file.path)?;
+            disk.opened.check()?;
+            Directory::internal(&disk.root, to.parent().unwrap_or(&disk.root))?.create()?;
+            let target = Watched::at(&to)?;
+            if target.present() {
+                return Err(io::ErrorKind::AlreadyExists.into());
             }
-            return Err(error);
+            file.install(&target)?;
+            file.moved_to(&target)
+        };
+        match move_one() {
+            Ok(receipt) => moved.push((file.vacant(), receipt)),
+            Err(error) => {
+                for (original, backup) in moved.iter().rev() {
+                    if let Err(second) = backup.install(original) {
+                        tracing::error!(
+                            "Couldn't move {} back to {}: {second}",
+                            backup.path.display(),
+                            original.path.display()
+                        );
+                    }
+                }
+                return Err(error);
+            }
         }
-        moved.push((file, to));
     }
     for (file, to) in &moved {
-        [file, to].into_iter().filter_map(|path| path.parent()).for_each(sync_folder);
+        [file, to].into_iter().filter_map(|item| item.path.parent()).for_each(sync_folder);
     }
-    Ok(moved.into_iter().map(|(_, to)| to).collect())
+    Ok(moved.into_iter().map(|(_, to)| to.path).collect())
 }

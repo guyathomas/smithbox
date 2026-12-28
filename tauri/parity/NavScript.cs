@@ -4,7 +4,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Smithbox.Parity.Nav;
+namespace Smithbox.Parity.Nav.Scripts;
 
 /// <summary>FNV-1a over little-endian values.</summary>
 internal sealed class Hash

@@ -18,7 +18,7 @@ use sb_navmesh::nav_ngp::{self, models, overlay, rebuild, validator, NgpGameProf
 use serde_json::{json, Value};
 
 fn file(world: &str) -> Vec<u8> {
-    std::fs::read(path(&format!("nav_ngp/{world}.ngp"))).unwrap()
+    std::fs::read(path(&format!("nav_ngp/{world}.script.ngp"))).unwrap()
 }
 
 fn hash_of(points: impl IntoIterator<Item = Vector3>) -> String {

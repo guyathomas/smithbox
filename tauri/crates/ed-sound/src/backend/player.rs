@@ -163,6 +163,12 @@ impl Player {
         &self.0.decoder
     }
 
+    /// An independent voice for overlapping events on a preview timeline.
+    /// It uses the project's audio output without taking over the editor.
+    pub fn voice(&self) -> Self {
+        Self::new(self.0.decoder.clone(), self.0.output.clone(), || {})
+    }
+
     /// Plays a sound from its start, in place of any other. Doesn't wait for anything.
     pub fn play(&self, sound: u32, source: Source) {
         let mut playing = self.0.playing.lock();
@@ -257,6 +263,14 @@ impl Player {
 
     pub fn is_active(&self) -> bool {
         matches!(self.0.playing.lock().state, PlayerState::Loading | PlayerState::Playing | PlayerState::Paused)
+    }
+
+    /// An idle voice can replay its last source from memory. Include
+    /// the subsong when several sounds share one file.
+    pub fn idle_for(&self, source: &Source) -> bool {
+        let playing = self.0.playing.lock();
+        !matches!(playing.state, PlayerState::Loading | PlayerState::Playing | PlayerState::Paused)
+            && playing.source.as_ref().is_some_and(|(_, previous)| is_same(previous, source))
     }
 
     /// Whether it plays, or will play or go on with, a sound that this is true for.

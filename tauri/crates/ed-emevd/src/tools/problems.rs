@@ -68,6 +68,20 @@ fn found(project: &Project, view: u32) -> Result<Option<(&EventFile, FoundInFile
     Ok(Some((file, found)))
 }
 
+/// Problems in a loaded file, including event-flag checks when the allocation is known.
+/// Event IDs here are the ones in the file, independent of the selected view.
+pub fn file_problems(project: &Project, id: u32) -> Result<Vec<(i64, Problem)>> {
+    let data = EmevdData::of(project)?;
+    let file = data.file(id)?;
+    let flags = project.parts.get::<EventFlags>().ok().and_then(EventFlags::allocation);
+    let stored = flags.map(|flags| move |flag: i64| flags.is_stored(flag));
+    let stored = stored.as_ref().map(|s| s as &dyn Fn(i64) -> bool);
+    check_file(data, file, file.read()?, stored)
+        .into_iter()
+        .map(|found| Ok((data.find_event(found.event)?.event.event().id, found.problem)))
+        .collect()
+}
+
 fn check_file(
     data: &EmevdData,
     file: &EventFile,

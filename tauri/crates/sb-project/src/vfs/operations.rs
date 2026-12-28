@@ -1,14 +1,13 @@
 //! The single steps of a save. In tests each can be made to fail, or the program to end there.
 
-use std::fs::{self, File, OpenOptions};
+use std::fs::{self, File};
 use std::io::{self, Write};
 use std::path::Path;
 use std::time::Duration;
 
 /// Makes a new file and returns when it is on the disk, not only in memory: a rename could otherwise get there first, and
 /// a power cut leave an empty file.
-pub fn write_new(path: &Path, data: &[u8]) -> io::Result<()> {
-    let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
+pub fn write_new(file: &mut File, data: &[u8]) -> io::Result<()> {
     if let Err(error) = fault::step() {
         let _ = file.write_all(&data[..data.len() / 2]);
         return Err(error);
@@ -18,12 +17,11 @@ pub fn write_new(path: &Path, data: &[u8]) -> io::Result<()> {
 }
 
 /// As [`write_new`], with the contents and the time of another file.
-pub fn copy_new(from: &Path, to: &Path) -> io::Result<()> {
+pub fn copy_new(from: &Path, file: &mut File) -> io::Result<()> {
     let mut source = File::open(from)?;
-    let mut file = OpenOptions::new().write(true).create_new(true).open(to)?;
     fault::step()?;
     let expected = source.metadata()?;
-    if io::copy(&mut source, &mut file)? != expected.len() {
+    if io::copy(&mut source, file)? != expected.len() {
         return Err(io::Error::other("The file changed while it was copied"));
     }
     // Not every network drive can
@@ -31,17 +29,22 @@ pub fn copy_new(from: &Path, to: &Path) -> io::Result<()> {
     file.sync_all()
 }
 
-/// Replaces `to` in one step: there is always either the old file or the new one.
-pub fn replace(from: &Path, to: &Path) -> io::Result<()> {
+/// A sharing violation can give another writer time to change either path.
+pub fn replace_if(from: &Path, to: &Path, overwrite: bool, check: impl Fn() -> io::Result<()>) -> io::Result<()> {
+    let publish = || if overwrite { fs::rename(from, to) } else { sb_settings::settings::move_exclusive(from, to) };
     // A virus scanner opens files that were just written, for a moment
     for wait in [10, 20, 50, 100, 200, 400] {
         fault::step()?;
-        match fs::rename(from, to) {
+        #[cfg(test)]
+        fault::before_replace(to);
+        check()?;
+        match publish() {
             Err(error) if is_in_use(&error) => std::thread::sleep(Duration::from_millis(wait)),
             result => return result,
         }
     }
-    fs::rename(from, to)
+    check()?;
+    publish()
 }
 
 pub fn remove(path: &Path) -> io::Result<()> {
@@ -83,8 +86,27 @@ pub mod fault {
 
 #[cfg(test)]
 pub mod fault {
-    use std::cell::Cell;
+    use std::cell::{Cell, RefCell};
     use std::io;
+    use std::path::Path;
+
+    type OnReplace = Box<dyn FnMut(&Path)>;
+
+    thread_local! {
+        static BEFORE_REPLACE: RefCell<Option<OnReplace>> = const { RefCell::new(None) };
+    }
+
+    pub fn on_replace(hook: impl FnMut(&Path) + 'static) {
+        BEFORE_REPLACE.with_borrow_mut(|slot| *slot = Some(Box::new(hook)));
+    }
+
+    pub fn before_replace(target: &Path) {
+        BEFORE_REPLACE.with_borrow_mut(|slot| {
+            if let Some(hook) = slot {
+                hook(target);
+            }
+        });
+    }
 
     #[derive(Clone, Copy, PartialEq, Debug)]
     pub enum Fault {
@@ -100,6 +122,7 @@ pub mod fault {
     }
 
     pub fn set(fault: Fault) {
+        BEFORE_REPLACE.with_borrow_mut(|slot| *slot = None);
         FAULT.set(fault);
     }
 

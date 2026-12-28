@@ -7,6 +7,7 @@ use parking_lot::RwLock;
 use sb_contract::{AppError, Result};
 use sb_io::encoding::to_lower_invariant;
 
+use super::guard::Directory;
 use super::reserve::wait_until_written;
 use super::text::{explain, missing, Text};
 use super::{FileSystem, Listed, Source, VfsPath};
@@ -15,6 +16,7 @@ use super::{FileSystem, Listed, Source, VfsPath};
 #[derive(Debug)]
 pub(super) struct Disk {
     pub root: PathBuf,
+    pub opened: Directory,
     /// The start of the names under which its files are reserved.
     reserved_as: String,
 }
@@ -23,8 +25,9 @@ impl Disk {
     pub fn new(root: &Path) -> io::Result<Self> {
         let root = std::path::absolute(root)?;
         // Links are followed, so that two ways to the same folder count as one
-        let real = root.canonicalize().unwrap_or_else(|_| root.clone());
-        Ok(Self { root, reserved_as: to_lower_invariant(&real.to_string_lossy()) })
+        let opened = Directory::at(&root)?;
+        let reserved_as = to_lower_invariant(&opened.resolved.to_string_lossy());
+        Ok(Self { root, opened, reserved_as })
     }
 
     pub fn reserved_as(&self, path: &VfsPath) -> String {

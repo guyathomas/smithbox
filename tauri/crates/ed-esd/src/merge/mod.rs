@@ -7,6 +7,7 @@ mod links;
 mod lists;
 mod slots;
 mod source;
+pub use source::{game_scripts, GameScripts};
 
 use std::collections::HashSet;
 use std::sync::Arc;

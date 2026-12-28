@@ -182,7 +182,7 @@ fn bank_facts(words: &Localization, aliases: &Aliases, bank: &ShownBank) -> Vec<
     facts.1
 }
 
-fn format_text(words: &Localization, format: &BankFormat) -> String {
+pub fn format_text(words: &Localization, format: &BankFormat) -> String {
     match format {
         BankFormat::Fmod { version, codec, encrypted: true } => {
             format!("{version} {codec} ({})", words.get("SOUND_Label_Encrypted"))

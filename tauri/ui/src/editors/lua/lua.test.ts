@@ -194,7 +194,7 @@ async function setupScript(more: MockHandlers = {}) {
   const box = all.page.getByRole('textbox', { name: 'LUA_Window_Script' })
   await expect.element(box).toBeVisible()
   const editor = EditorView.findFromDOM(all.page.container.querySelector<HTMLElement>('.cm-editor')!)!
-  const click = async (word: string, options: { modifiers?: ['Control']; button?: 'right' } = {}) => {
+  const click = async (word: string, options: { modifiers?: ['ControlOrMeta']; button?: 'right' } = {}) => {
     const place = editor.coordsForChar(editor.state.doc.toString().indexOf(word))!
     const { left, top } = editor.contentDOM.getBoundingClientRect()
     const position = { x: place.left - left + 2, y: (place.top + place.bottom) / 2 - top }
@@ -252,7 +252,7 @@ test('links, jumps and the search for a word', async () => {
     'lua/definition/go': () => null,
     'lua/search/run': () => null,
   })
-  await click('GOAL_COMMON', { modifiers: ['Control'] })
+  await click('GOAL_COMMON', { modifiers: ['ControlOrMeta'] })
   await vi.waitFor(() => expect(sent('lua/definition/go')).toEqual([{ script: 20, name: 'GOAL_COMMON_Attack' }]))
   shown = { ...panel, version: 2, jump: { script: 20, line: 3, number: 1 } }
   mock.emit({ kind: 'view-changed', project, editor: 'lua', view: 0, change: 'Selection' })

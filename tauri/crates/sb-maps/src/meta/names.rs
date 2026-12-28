@@ -86,19 +86,21 @@ impl ObjectNames {
         self.maps.get(map).map(|names| &names.file)
     }
 
+    /// Restore one map's saved list and rebuild its index, preserving duplicate IDs and unknown fields.
+    pub fn restore(&mut self, file: MapObjectNames) {
+        self.maps.insert(file.name.clone(), NamesOfMap::new(file));
+    }
+
     /// Changes the name of an object; an empty one removes it. Gives the file of the map, to be
     /// [saved](MapObjectNames::save).
     pub fn set(&mut self, map: &str, object: &str, name: &str) -> &MapObjectNames {
         let new = || NamesOfMap::new(MapObjectNames { name: map.to_owned(), ..MapObjectNames::default() });
         let names = self.maps.entry(map.to_owned()).or_insert_with(new);
         if names.last.contains_key(object) {
-            for entry in names.file.entries.iter_mut().filter(|entry| entry.id == object) {
-                name.clone_into(&mut entry.name);
-            }
+            names.file.set(object, name);
         } else {
             names.last.insert(object.to_owned(), names.file.entries.len());
-            let (id, name) = (object.to_owned(), name.to_owned());
-            names.file.entries.push(MapObjectName { id, name, unknown: Map::new() });
+            names.file.append(object, name);
         }
         &names.file
     }
@@ -122,6 +124,23 @@ impl NamesOfMap {
 }
 
 impl MapObjectNames {
+    /// Update every entry with this ID, or append one when the object has no name yet.
+    pub fn set(&mut self, object: &str, name: &str) {
+        let mut found = false;
+        for entry in self.entries.iter_mut().filter(|entry| entry.id == object) {
+            name.clone_into(&mut entry.name);
+            found = true;
+        }
+        if !found {
+            self.append(object, name);
+        }
+    }
+
+    fn append(&mut self, object: &str, name: &str) {
+        let (id, name) = (object.to_owned(), name.to_owned());
+        self.entries.push(MapObjectName { id, name, unknown: Map::new() });
+    }
+
     /// The file in the project.
     pub fn path(&self) -> Result<VfsPath> {
         VfsPath::new(&format!("{PROJECT_FOLDER}/{}.json", self.name))

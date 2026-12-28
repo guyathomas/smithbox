@@ -41,7 +41,7 @@ test('from a project to changed fields', async ({ page }) => {
   await entry(/^Dummy \(3\)/).click()
   const dummies = contents.getByRole('treeitem', { name: /\[10\d\]/ })
   await dummies.first().click()
-  await dummies.nth(1).click({ modifiers: ['Control'] })
+  await dummies.nth(1).click({ modifiers: ['ControlOrMeta'] })
   await expect(properties.getByText('Editing multiple objects.')).toBeVisible()
   const id = row('ReferenceID').getByRole('textbox')
   await id.fill('220')

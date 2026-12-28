@@ -10,6 +10,7 @@ pub mod breakobj2;
 pub mod btpb;
 pub mod clm2;
 pub mod edge;
+pub mod edge_edit;
 mod fields;
 pub mod fvb;
 pub mod grass;

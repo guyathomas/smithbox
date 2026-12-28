@@ -226,6 +226,80 @@ The Material Editor refreshes a saved MATBIN binder and its name index without r
 
 Keep the texture browser and documents in sync after saving a transfer. Preserve open edits to other textures, retain binder details when copying entries, and guard saves against concurrent source changes.
 
+## Edit Sekiro edge data
+
+The shared EDGE editor checks chain structure and edits grapple and hang points, handles, links and wall flags. Binary fixtures cover extension, splitting, joining, broken chains and repairs.
+
+## Collision picking and first-person movement
+
+The collision reader gathers placed mesh triangles and their material keys for the brush and first-person controller. The controller checks capsule sweeps, steps, clearance and ground contact against the C# fixtures.
+
+## Keep existing map name data
+
+The map name table supports restoring a complete saved file, including duplicate IDs and unknown data. Updating one object changes each matching entry. Editor importers can reuse the project locator’s map ID check.
+
+## Reserve backup names before writing
+
+A grouped save refuses an output routed through another member’s backup path before it creates directories. Tests cover case differences, .prev, game-folder .bak and saves that disable backups.
+
+## Test the platform’s primary shortcut key
+
+The script, animation, preferences and timeline tests use Command on macOS for editor shortcuts and modified clicks. Timeline pointer events use the same physical modifier as the keyboard.
+
+## Exercise Param and preferences workflows with isolated browser projects
+
+The core and Param workflows share the headless test launcher. Each project keeps a separate settings folder and port. Browser checks cover the custom English font, a combined ID and name edit, wrapped rows and undo. The prebuilt binary and port overrides are optional.
+
+## Keep the editor dependencies in use
+
+The code editors import CodeMirror commands, state and view directly. The UI no longer installs the unused aggregate package and the extra extensions it brought in.
+
+## Guard saves and recovery against redirected paths
+
+The project checks file identity and parent paths before ordinary writes, backup moves, rollback and journal replay.
+This includes hard links to game files and project folders opened through a stable alias. Failed exclusive moves leave
+the other writer's file in place. The virtual file system suite passed all 54 tests, including repeated concurrent saves.
+
+## Property grid menus follow the selection
+
+When the next selection is still loading, editor actions wait for the fields they belong to. An open menu
+closes on a selection change. An in-progress field edit still applies to its original object. Both menu cases have
+browser regressions, alongside the existing edit test.
+
+## Script comparisons and edit review
+
+Event scripts and talk binders can load the original game version for comparison. EMEVD edit review reports
+problems with their line numbers and handles repeated copies of a conditional instruction with distinct parameters.
+Unreadable talk entries retain their names so that the comparison can distinguish an error from a deletion.
+
+## Material copies for asset variants
+
+Sampler replacements belong to the inserted material. Undo removes the copy without touching the source.
+The Material Editor also exposes shader use counts, colour fields and stable identifiers for analysis findings.
+
+## Independent audio for previews
+
+Timeline playback can resolve a numeric event ID using the Sound Editor's index and play overlapping sounds.
+An idle voice checks the file and subsong before reusing a source. Preview voices do not take over the editor's player.
+
+## Restore relative links on rollback
+
+A project opened through an alias may use the same folder throughout a save. If the original path starts
+pointing elsewhere, file creation stops. A relative link moved to backup keeps its identity even when its target
+cannot be reached from the backup folder. Rollback puts back the link with its original spelling.
+
+## Map searches retain object identity
+
+Search results keep the map entry's type, ID when available, and the number of matching names in the file.
+Before applying a change or deletion the query engine checks that the requested entry still matches, including
+duplicate entries excluded by the filter. Open map edits carry that identity through to the editor.
+
+## Navigation fixtures and C# reference cases
+
+The navigation generator writes different filenames for the DS2 script and mesh cases,
+including on a volume that ignores case. The tests use the corresponding world. Compare
+geometry, links and strip endpoints when regenerating the cases.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

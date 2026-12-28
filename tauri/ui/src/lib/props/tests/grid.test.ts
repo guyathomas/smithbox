@@ -27,7 +27,15 @@ async function setup(
   const change = () => fake.changed(mock)
   change()
   const field = (name: string) => page.getByRole('textbox', { name, exact: true })
-  return { fake, mock, page, field, change, edits: () => fake.sent.map(({ objects, edit }) => ({ objects, edit })) }
+  function holdRows() {
+    let release = () => {}
+    const wait = new Promise<void>((resolve) => (release = resolve))
+    const rows = fake.handlers['props/rows']!
+    mock.use({ 'props/rows': async (args, context) => (await wait, rows(args, context)) })
+    return release
+  }
+  const edits = () => fake.sent.map(({ objects, edit }) => ({ objects, edit }))
+  return { fake, mock, page, field, change, edits, holdRows }
 }
 
 test('an edit goes to Rust as text and the answer is shown', async () => {
@@ -60,17 +68,55 @@ test('a list that selects on pointer down: the edit reaches the first object', a
 })
 
 test('until the rows of the new target are there, fields belong to the old one', async () => {
-  const { page, mock, fake, field, edits } = await setup([{ path: 'HP', widget: number, value: ['10'] }])
+  const { page, field, edits, holdRows } = await setup([{ path: 'HP', widget: number, value: ['10'] }])
   await expect.element(field('HP')).toHaveValue('10')
-  let answer = () => {}
-  const wait = new Promise<void>((resolve) => (answer = resolve))
-  const rows = fake.handlers['props/rows']!
-  mock.use({ 'props/rows': async (args, context) => (await wait, rows(args, context)) })
+  const answer = holdRows()
   page.component.select(2)
   await field('HP').fill('11')
   answer()
   await userEvent.keyboard('{Enter}')
   await vi.waitFor(() => expect(edits().map(({ objects }) => objects)).toEqual([[1]]))
+  await expect.element(field('HP')).toHaveValue('100')
+})
+
+test('the editor menu waits for the rows of the new selection', async () => {
+  const menu = vi.fn(() => [{ label: 'Paste saved transform' }])
+  const { page, field, holdRows } = await setup([{ path: 'HP', widget: number, value: ['10'] }], { menu })
+  await expect.element(field('HP')).toHaveValue('10')
+  const answer = holdRows()
+  page.component.select(2)
+  const open = () => page.getByText('HP', { exact: true }).click({ button: 'right' })
+  const editor = page.getByRole('menuitem', { name: 'Paste saved transform' })
+  const copy = page.getByRole('menuitem', { name: 'PROPS_Copy_Value' })
+  try {
+    await open()
+    await expect.element(copy).toBeVisible()
+    await expect.element(editor).not.toBeInTheDocument()
+    expect(menu).not.toHaveBeenCalled()
+  } finally {
+    answer()
+  }
+  await expect.element(field('HP')).toHaveValue('100')
+  await expect.element(copy).not.toBeInTheDocument()
+  await open()
+  await expect.element(editor).toBeVisible()
+})
+
+test('an open editor menu closes as soon as the selection changes', async () => {
+  const menu = () => [{ label: 'Paste saved transform' }]
+  const { page, field, holdRows } = await setup([{ path: 'HP', widget: number, value: ['10'] }], { menu })
+  await expect.element(field('HP')).toHaveValue('10')
+  const answer = holdRows()
+  await page.getByText('HP', { exact: true }).click({ button: 'right' })
+  const editor = page.getByRole('menuitem', { name: 'Paste saved transform' })
+  await expect.element(editor).toBeVisible()
+  page.component.select(2)
+  try {
+    await expect.element(editor).not.toBeInTheDocument()
+    await expect.element(field('HP')).toHaveValue('10')
+  } finally {
+    answer()
+  }
   await expect.element(field('HP')).toHaveValue('100')
 })
 

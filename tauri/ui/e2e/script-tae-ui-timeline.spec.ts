@@ -64,9 +64,9 @@ test('the events of an animation', async ({ page }) => {
 
   // Two of a type are edited together
   await click(10, 1)
-  await page.keyboard.down('Control')
+  await page.keyboard.down('ControlOrMeta')
   await click(45, 2)
-  await page.keyboard.up('Control')
+  await page.keyboard.up('ControlOrMeta')
   await expect(properties).toContainText('2 events of the same type')
   await project.picture(page, '2-two-events')
 

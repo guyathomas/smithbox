@@ -1,15 +1,15 @@
-import { spawn, type ChildProcess } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { startHeadless } from './headless'
 
 // The Aliases and Enums pages with the real data of Sekiro, from an edit to the saved file. A program of its own: the
 // others have no project with files, and the settings are for all of a program
 const files = join(import.meta.dirname, '../../crates/ed-param/tests/fixtures/param_fields_project')
 const guid = '6a0c1f5e-2f0d-4a83-9d39-5b8e6f3a7c21'
 let folder: string
-let program: ChildProcess
+let server: ReturnType<typeof startHeadless> | undefined
 let url: string
 
 test.beforeAll(async () => {
@@ -26,19 +26,12 @@ test.beforeAll(async () => {
     EnableParamEditor: true,
   }
   writeFileSync(join(folder, `data/Projects/${guid}.json`), JSON.stringify(project))
-  const args = ['run', '--locked', '-p', 'headless', '--', '--port', '0', '--ui', 'dist-e2e', '--data']
-  program = spawn('cargo', [...args, join(folder, 'data')], { stdio: ['ignore', 'pipe', 'inherit'] })
-  url = await new Promise((resolve, reject) => {
-    program.on('exit', (code) => reject(new Error(`headless ended with ${code}`)))
-    program.stdout!.on('data', (data: Buffer) => {
-      const found = /http:\/\/\S+/.exec(String(data))
-      if (found) resolve(found[0])
-    })
-  })
+  server = startHeadless(join(folder, 'data'), false)
+  url = await server.address
 })
 
-test.afterAll(() => {
-  program?.kill()
+test.afterAll(async () => {
+  await server?.stop()
   if (folder) rmSync(folder, { recursive: true, force: true })
 })
 

@@ -78,7 +78,7 @@ async function setup(more: MockHandlers = {}) {
     mock,
     sent: (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args),
     /** Clicks before a word, or its first letter. */
-    async click(word: string, options: { modifiers?: ['Control'] } = {}) {
+    async click(word: string, options: { modifiers?: ['ControlOrMeta'] } = {}) {
       const at = editor.state.doc.toString().indexOf(word)
       const box = editor.coordsForChar(at)!
       const { left, top } = editor.contentDOM.getBoundingClientRect()
@@ -186,14 +186,14 @@ test('links, suggestions and explanations', async () => {
       unverified: false,
     }),
   })
-  await click('5\n        else', { modifiers: ['Control'] })
+  await click('5\n        else', { modifiers: ['ControlOrMeta'] })
   await vi.waitFor(() => expect(sent('esd/code/follow')).toEqual([{ view: 0, machine: 'm1', state: '5' }]))
   await vi.waitFor(() => expect(caretLine(editor)).toBe(8))
-  await click('x0()', { modifiers: ['Control'] })
+  await click('x0()', { modifiers: ['ControlOrMeta'] })
   await vi.waitFor(() => expect(sent('esd/code/follow')[1]).toEqual({ view: 0, machine: 'x0', state: null }))
   await vi.waitFor(() => expect(caretLine(editor)).toBe(11))
   // No number after a goto
-  await click('71, 1', { modifiers: ['Control'] })
+  await click('71, 1', { modifiers: ['ControlOrMeta'] })
   expect(sent('esd/code/follow')).toHaveLength(2)
 
   const box = editor.coordsForChar(text.indexOf('SetFlag') + 1)!

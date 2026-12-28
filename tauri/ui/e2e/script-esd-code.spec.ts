@@ -76,7 +76,7 @@ test('a talk script is edited as text', async ({ page }) => {
   await script
     .getByText('x0', { exact: true })
     .first()
-    .click({ modifiers: ['Control'] })
+    .click({ modifiers: ['ControlOrMeta'] })
   await expect(machine('x0')).toHaveAttribute('aria-selected', 'true')
   await page.getByRole('tab', { name: 'States' }).click()
   await machine('4 states').click()
