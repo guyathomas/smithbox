@@ -5,7 +5,7 @@
   import { defineMenus, defineShortcuts, openTool, settingsOf } from '$lib/shell'
   import type { NameUse } from '../../../bindings/ed-material/edit'
   import Header from './Header.svelte'
-  import { exportMenu, fileCog, fileMenu, saveMenu, settingKeys, type FileActions } from './menus'
+  import { exportMenu, fileCog, fileMenu, onOff, saveMenu, settingKeys, type FileActions } from './menus'
   import NameDialog from './NameDialog.svelte'
   import { refuse, run, useMaterials } from './shared.svelte'
   import { copyMaterial, exportMaterial, exportModified, importMaterial, pasteMaterial } from './transfer'
@@ -80,6 +80,7 @@
   defineMenus({
     editor: 'material',
     file: () => saveMenu(settings),
+    view: () => [onOff(settings, 'MaterialEditor_Live_Preview', 'MAT_View_Toggle_Live_Preview')],
     edit: () => [{ label: `${t('EDITOR_Menubar_Action_Undo_All')}...`, onselect: () => run(undoAll()) }],
     more: [
       {

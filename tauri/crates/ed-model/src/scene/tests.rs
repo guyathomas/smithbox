@@ -107,6 +107,49 @@ fn close_to(a: Vector3, b: Vector3) {
 }
 
 #[test]
+fn mounted_capture_refreshes_matching_materials_without_replacing_unsaved_models() {
+    use sb_resources::material_definitions::MaterialPreview;
+    use std::collections::BTreeSet;
+
+    let Some(b) = Bench::new() else { return };
+    let file = DocId(12345);
+    let mesh = b.objects(ObjectKind::Mesh)[0];
+    let shown = || b.scene.drawn.read().objects[&mesh].mesh_proxy();
+    let capture = |name: &str| {
+        b.world.edit(|p| {
+            MaterialPreview::queue(p, BTreeSet::from([(file, name.to_owned())]));
+            Ok(())
+        });
+        super::synchronize(&b.world.cx(), 0).unwrap().unwrap();
+    };
+    let initial = shown();
+    capture("Unrelated");
+    assert!(Arc::ptr_eq(&initial, &shown()));
+    capture("sKiN");
+    let refreshed = shown();
+    assert!(!Arc::ptr_eq(&initial, &refreshed));
+    b.world.host.shared.update::<Settings, _>(|s| s.material_editor.MaterialEditor_Live_Preview = false);
+    capture("Skin");
+    assert!(Arc::ptr_eq(&refreshed, &shown()));
+    b.world.edit(|p| {
+        MaterialPreview::saved(p, file);
+        Ok(())
+    });
+    b.sync(false);
+    let saved = shown();
+    assert!(!Arc::ptr_eq(&refreshed, &saved));
+
+    b.world.host.shared.update::<Settings, _>(|s| s.material_editor.MaterialEditor_Live_Preview = true);
+    b.world.edit(|p| {
+        p.mark_unsaved(b.model);
+        Ok(())
+    });
+    capture("Skin");
+    assert!(Arc::ptr_eq(&saved, &shown()));
+    assert!(b.world.is_unsaved(b.model));
+}
+
+#[test]
 fn switches_models_and_picks_only_visible_objects() {
     let Some(mut b) = Bench::new() else { return };
     let meshes = b.objects(ObjectKind::Mesh);

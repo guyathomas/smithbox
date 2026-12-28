@@ -9,18 +9,20 @@ pub use history::{clear_usage, usage, Consumption, Usage};
 use std::any::Any;
 use std::collections::HashMap;
 use std::sync::{Arc, Weak};
+use std::time::Duration;
 
 use parking_lot::Mutex;
 use sb_contract::{AppError, Host, Part, Project, Result, TaskContext};
+use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::ProjectModel;
-use sb_resources::material_definitions::Definitions;
+use sb_resources::material_definitions::{Definitions, MaterialPreview};
 use sb_settings::{Localization, Settings, ViewportSettings};
 use sb_viewport::BoundingBox;
 
 use crate::collision::with_collision;
-use crate::flver_model::ModelLoader;
+use crate::flver_model::{reload_models_using, ModelLoader};
 use crate::presenter::ViewportId;
-use crate::resources::{LoadSettings, Loaders, Resources};
+use crate::resources::{Load, LoadSettings, Loaders, Resources};
 use crate::viewport_host::{self, Card, Graphics, Stage, ViewportHandle, ViewportOptions, ViewportOwner};
 
 /// A single set of resource workers and texture pools for a project on the current graphics card.
@@ -29,6 +31,7 @@ pub struct Assets {
     pub resources: Arc<Resources>,
     pub models: Arc<ModelLoader>,
     settings: Arc<Mutex<ViewportSettings>>,
+    material_refresh: Mutex<Load>,
 }
 
 impl Assets {
@@ -59,7 +62,13 @@ impl Assets {
         let loaders = with_collision(loaders, &card.resources, &settings);
         let resources = Resources::new(project, card.gpu.clone(), card.resources.textures.clone(), loaders, load)
             .map_err(|error| AppError::internal(error.to_string()))?;
-        let assets = Arc::new(Self { card, resources: Arc::new(resources), models, settings });
+        let assets = Arc::new(Self {
+            card,
+            resources: Arc::new(resources),
+            models,
+            settings,
+            material_refresh: Mutex::new(Load::finished()),
+        });
         cx.edit(|project| {
             let scenes = project.parts.get_or_default::<Scenes>();
             // A second viewport of this project may have opened while the workers started.
@@ -76,6 +85,37 @@ impl Assets {
     pub fn settings(&self, settings: &ViewportSettings) {
         self.models.set_settings(settings.clone());
         *self.settings.lock() = settings.clone();
+    }
+
+    /// All map and model canvases share these pools. Publish a batch once
+    /// and finish the previous reload before inspecting its handles again.
+    /// Never wait for the resource workers while holding the project lock.
+    pub fn refresh_materials(&self, cx: &TaskContext, capture: bool) -> Result<()> {
+        let mut refresh = self.material_refresh.lock();
+        while !refresh.wait(Duration::from_millis(50)) {
+            cx.check()?;
+        }
+        let batch = cx.edit(|project| {
+            let names = MaterialPreview::flush(project, capture);
+            if names.is_empty() {
+                return Ok(None);
+            }
+            let unsaved = project.shared.editor("model").map(|editor| editor.unsaved(project)).unwrap_or_default();
+            Ok(Some((names, unsaved)))
+        })?;
+        let Some((names, unsaved)) = batch else { return Ok(()) };
+        let unsaved: Vec<_> = unsaved.iter().map(|file| to_lower_invariant(&file.name)).collect();
+        let skip = |name: &str| {
+            let name = to_lower_invariant(name);
+            unsaved.iter().any(|model| name.contains(model))
+        };
+        let (count, load) = reload_models_using(&self.resources, names.iter().map(String::as_str), skip);
+        *refresh = load;
+        if count > 0 {
+            let words = cx.shared().get::<Localization>();
+            tracing::info!("{}", words.format("MAT_Preview_Refreshed", &[&count, &names.len()]));
+        }
+        Ok(())
     }
 }
 

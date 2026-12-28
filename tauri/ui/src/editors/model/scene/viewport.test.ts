@@ -113,6 +113,33 @@ test('a view has a viewport as long as its panel is open', async () => {
   expect(viewports).toEqual({})
 })
 
+test('material edits settle together, saves refresh immediately, and closed views stay closed', async () => {
+  const { screen } = await setup()
+  await expect.element(quick('MODEL_Framework_Filter_Mesh')).toBeVisible()
+  const syncs = () => sent('model/viewport/sync')
+  const changed = (saved: boolean, id = project) => program.mock.emit({ kind: 'materials-changed', project: id, saved })
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  try {
+    changed(true, project + 1)
+    changed(false)
+    await vi.advanceTimersByTimeAsync(300)
+    changed(false)
+    await vi.advanceTimersByTimeAsync(349)
+    expect(syncs()).toHaveLength(1)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(syncs()).toHaveLength(2)
+    changed(true)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(syncs()).toEqual(Array(3).fill({ viewport: 7, reload: false }))
+    changed(false)
+    await screen.unmount()
+    await vi.advanceTimersByTimeAsync(400)
+    expect(syncs()).toHaveLength(3)
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
 test('rendering can start disabled and be enabled again without reopening the document', async () => {
   settings.Viewport_Enable_Rendering = false
   const { viewports } = await setup()

@@ -16,6 +16,7 @@
   const scene = editorViewport<ModelPicture>({
     api,
     settings,
+    materials: true,
     open: () => api.startTask('model/viewport/open', { view: view.view }).done,
     draw: (viewport, reload) => api.startTask('model/viewport/sync', { viewport, reload }).done,
     outdated: (event, last) => {

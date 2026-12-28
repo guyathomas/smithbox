@@ -78,6 +78,7 @@ impl SavedMatbins {
             bank.binders[at] = next;
             bank.gone.retain(|_, (id, _)| *id != doc);
             bank.lookup.take();
+            bank.preview.get_mut().clear();
             let templates = Templates::new(bank.binders.iter().flat_map(|b| b.files()).filter_map(|f| f.material()));
             if let Some(views) = p.parts.remove::<MaterialViews>() {
                 let moved = views.moved(&snapshot, p.parts.get::<MaterialBank>()?);

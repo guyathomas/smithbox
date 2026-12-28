@@ -151,6 +151,7 @@ fn sync(cx: TaskContext, args: DrawModel) -> Result<ModelPicture> {
 
 fn draw(cx: TaskContext, args: DrawModel, from_panel: bool) -> Result<ModelPicture> {
     let scene = cx.read(|project| editor::state::<Scene>(project, args.viewport))?;
+    scene.assets.refresh_materials(&cx, !from_panel)?;
     let _sync = scene.loading.lock();
     cx.check()?;
     let (snapshot, pulled) = cx.edit(|project| {

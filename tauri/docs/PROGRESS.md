@@ -151,6 +151,12 @@ visibility on open. All 17 panel tests passed in Chromium. G150 covers reopening
 The Texture Editor offers alias truncation in the container list and displays the full name on hover when a
 shortened alias does not fit. All 23 Texture Editor panel tests passed in Chromium. G151 covers a narrow list.
 
+## Material live preview
+
+The [Material Editor](packages/visual-material-ui.md) batches edits and refreshes matching models after the last
+edit settles. With Live Preview off, a successful save publishes the changes. Unsaved models are excluded from
+the disk reload. G152 checks the result in open map and model views.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

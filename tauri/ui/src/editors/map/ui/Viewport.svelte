@@ -56,6 +56,7 @@
   const scene = editorViewport<MapPicture>({
     api,
     settings,
+    materials: true,
     active: () => active,
     beforeRelease: (id) => releaseRecorder(api, id),
     open: () => api.startTask('map/viewport/open', { view: view.view }).done,

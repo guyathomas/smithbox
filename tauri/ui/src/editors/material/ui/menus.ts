@@ -10,6 +10,7 @@ export const settingKeys = [
   'MaterialEditor_Textures_Display_Preview',
   'MaterialEditor_Allow_Unmodified_Save',
   'MaterialEditor_Allow_Automatic_Save',
+  'MaterialEditor_Live_Preview',
 ] as const satisfies readonly (keyof Settings)[]
 type Key = (typeof settingKeys)[number]
 export interface Switches {

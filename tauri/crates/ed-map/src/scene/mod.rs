@@ -240,7 +240,12 @@ fn clip_placement(project: &Project, viewport: ViewportId, wanted: Option<&str>)
 }
 
 fn sync(cx: TaskContext, args: DrawMap) -> Result<MapPicture> {
+    synchronize_scene(cx, args, false)
+}
+
+fn synchronize_scene(cx: TaskContext, args: DrawMap, capture: bool) -> Result<MapPicture> {
     let scene = cx.read(|project| editor::state::<Scene>(project, args.viewport))?;
+    scene.assets.refresh_materials(&cx, capture)?;
     let mut loader = scene.loading.lock();
     cx.check()?;
     let settings = cx.shared().get::<Settings>();
@@ -283,7 +288,7 @@ fn sync(cx: TaskContext, args: DrawMap) -> Result<MapPicture> {
 /// finished by the viewport's capture queue.
 pub fn synchronize(cx: &TaskContext, view: u32) -> Result<Option<sb_viewport::BoundingBox>> {
     let viewport = cx.read(|p| editor::lookup(p, EDITOR, view))?;
-    sync(cx.clone(), DrawMap { viewport, reload: false })?;
+    synchronize_scene(cx.clone(), DrawMap { viewport, reload: false }, true)?;
     cx.read(|p| {
         let scene = editor::state::<Scene>(p, viewport)?;
         let bounds = scene.drawn.read().bounds(None, &[]);
