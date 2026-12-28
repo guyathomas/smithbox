@@ -88,11 +88,28 @@ impl World {
         params: &[(&str, Vec<Row>)],
         more: fn(&mut Registry),
     ) -> Self {
+        Self::with_game_files(game, &[], files, params, more)
+    }
+
+    /// Put captured game files in the base game tree verbatim. A .dcx extension
+    /// alone does not imply an uncompressed fixture needs a new DCX header.
+    pub fn with_game_files(
+        game: ProjectType,
+        game_files: &[(String, Vec<u8>)],
+        files: &[(String, Vec<u8>)],
+        params: &[(&str, Vec<Row>)],
+        more: fn(&mut Registry),
+    ) -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let name = format!("ed-map-param-links-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
         let folder = std::env::temp_dir().join(name);
         fs::create_dir_all(folder.join("game")).unwrap();
         fs::write(folder.join("game/regulation.bin"), regulation(game, params)).unwrap();
+        for (path, data) in game_files {
+            let path = folder.join("game").join(path);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, data).unwrap();
+        }
         if matches!(game, ProjectType::ER | ProjectType::AC6) {
             for name in ["systemparam", "graphicsconfig", "eventparam"] {
                 let folder = folder.join("project/param").join(name);

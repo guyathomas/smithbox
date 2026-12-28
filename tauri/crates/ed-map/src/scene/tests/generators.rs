@@ -23,8 +23,8 @@ fn generators(case: &str) -> (World, Vec<String>) {
         files.push((path, BASE64_STANDARD.decode(bytes.as_str().unwrap()).unwrap()));
     }
     let msb = MapFile::new(ProjectType::DS2S).unwrap().to_bytes().unwrap();
-    files.push((format!("map/{MAP}/{MAP}.msb"), msb));
-    let world = World::new(ProjectType::DS2S, &files, &[]);
+    let project = [(format!("map/{MAP}/{MAP}.msb"), msb)];
+    let world = World::with_game_files(ProjectType::DS2S, &files, &project, &[], |_| {});
     let cx = TaskContext::detached(&world.host, Some(world.id));
     world.host.shared.editor("param").unwrap().clone().load(&cx).unwrap();
     load(&world, MAP);

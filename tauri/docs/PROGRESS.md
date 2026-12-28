@@ -291,6 +291,11 @@ entering Map, Model or Time Act. Opening a view by hand still activates it. See 
 Model and Time Act use each marker's kind to apply the corresponding label color. A numeric bone
 name stays a bone label. See G171.
 
+## Dark Souls II generator fixtures
+
+The viewport tests now load the C# fixture bytes under the game directory with the MSB in the
+project. The helper preserves the original regulation file without adding a second compression wrapper.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
