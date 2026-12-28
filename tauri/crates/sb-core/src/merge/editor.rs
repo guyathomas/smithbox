@@ -197,14 +197,20 @@ pub trait Driver: Sized + Send + Sync + 'static {
     }
     fn entry_chosen(_group: &mut EditorGroup<Self>, _all: bool, _choice: MergeChoice) {}
 
+    /// Cross-file dependencies and choices which affect more than one row.
+    fn after_choice(_plan: &mut EditorPlan<Self>, _items: Option<&[u32]>, _choice: MergeChoice) {}
+    fn notices(_plan: &EditorPlan<Self>) -> Vec<MergeNotice> {
+        Vec::new()
+    }
+
     fn can_add(_project: &Project, _path: &sb_project::vfs::VfsPath) -> Result<bool> {
         Ok(true)
     }
-    fn files_added(_project: &mut Project) -> Result<()> {
+    fn file_added(_project: &mut Project, _path: &sb_project::vfs::VfsPath) -> Result<()> {
         Ok(())
     }
 
-    fn new_id(_file: &Self::Target, _item: &Self::Change, _value: &str) -> Result<String> {
+    fn new_id(_plan: &EditorPlan<Self>, _item: u32, _value: &str) -> Result<String> {
         Err(AppError::unsupported("This item cannot be renumbered"))
     }
 }
@@ -307,7 +313,9 @@ fn state<D: Driver>(project: &Project, args: View) -> Result<Option<State>> {
     let group = |file: &File<D::Target>, counts: &super::MergeCounts| {
         Ok(format!("{}  (+{} ~{} !{} −{})", file.name, counts.added, counts.changed, counts.conflicts, counts.removed))
     };
-    let plan = plan.state(summary, session.notices.clone(), group)?;
+    let mut notices = session.notices.clone();
+    notices.extend(D::notices(plan));
+    let plan = plan.state(summary, notices, group)?;
     let extras = session.extras.iter().map(|extra| extra.path.to_string()).collect();
     Ok(Some(State { plan, extras }))
 }
@@ -330,15 +338,18 @@ fn choose<D: Driver>(project: &mut Project, args: ChooseMerge) -> Result<()> {
             D::entry_chosen(group, items.is_none(), args.choice);
         }
     }
+    D::after_choice(plan, items, args.choice);
     Ok(())
 }
 
 fn rename<D: Driver>(project: &mut Project, args: Rename) -> Result<()> {
     let plan = mutable::<D>(project, args.view, args.run)?;
+    let value = D::new_id(plan, args.item, &args.value)?;
     for group in &mut plan.groups {
         if let Some(item) = group.items.iter_mut().find(|item| item.id == args.item && item.of.new_id.is_some()) {
-            item.of.new_id = Some(D::new_id(&group.of.target, &item.of.change, &args.value)?);
+            item.of.new_id = Some(value);
             item.choice = MergeChoice::Theirs;
+            D::after_choice(plan, Some(&[args.item]), MergeChoice::Theirs);
             return Ok(());
         }
     }

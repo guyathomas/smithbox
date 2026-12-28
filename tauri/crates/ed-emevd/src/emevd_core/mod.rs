@@ -20,7 +20,7 @@ pub mod edits;
 mod event_ops;
 mod inline;
 mod links;
-mod loading;
+pub(crate) mod loading;
 mod map_entities;
 mod mass_edit;
 mod names;

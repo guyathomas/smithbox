@@ -30,6 +30,7 @@
     conflictKey,
     removeKey,
     'TimeActEditor_Merge_Include_Clips',
+    'EmevdEditor_Merge_Lines',
     'MaterialEditor_Merge_Include_Additions',
   ] as const
   const saved = settingsOf(keys)
@@ -74,6 +75,18 @@
       }}
     >
       {t(prefix === 'MaterialEditor' ? 'MAT_Merge_Include_Removals' : 'MERGE_Include_Removals')}
+    </Checkbox>
+  {/if}
+  {#if prefix === 'EmevdEditor'}
+    <Checkbox
+      checked={saved.values.EmevdEditor_Merge_Lines ?? true}
+      tip={t('EMEVD_Merge_Lines_TT')}
+      onchange={(on) => {
+        saved.set({ EmevdEditor_Merge_Lines: on })
+        panel.clear()
+      }}
+    >
+      {t('EMEVD_Merge_Lines')}
     </Checkbox>
   {/if}
   {#if prefix === 'TimeActEditor'}

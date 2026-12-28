@@ -14,6 +14,7 @@
     VirtualList,
   } from '$lib/kit'
   import { defineMenus, defineShortcuts } from '$lib/shell'
+  import { mergeFromFile } from '$lib/merge/from-file'
   import { targetMenu } from '../search_massedit/targets'
   import { pasteItems, transferMenu, transferShortcuts, useTransfer } from '../transfer/actions.svelte'
   import Buttons from '../transfer/Buttons.svelte'
@@ -86,6 +87,13 @@
     edit: () => [
       { label: `${t('EDITOR_Menubar_Action_Undo_All')}...`, onselect: () => run(undoAll()) },
       ...pasteItems(transfer),
+      mergeFromFile(api, view, 'gparam', 'GparamEditor', 'GPARAM_Merge_From_File_Action', [
+        'gparam',
+        'gparambnd',
+        'fltparam',
+        'dcx',
+        'json',
+      ]),
     ],
   })
 </script>

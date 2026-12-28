@@ -405,5 +405,6 @@ pub fn is_outdated(project: &Project) -> AppError {
     AppError::refused(project.shared.get::<Localization>().get("MERGE_Outdated"))
 }
 
+pub mod alignment;
 pub mod editor;
 pub mod source;

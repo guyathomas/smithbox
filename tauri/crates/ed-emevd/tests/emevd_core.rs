@@ -975,6 +975,77 @@ fn a_view_can_save_what_it_shows_without_changes() {
     assert_eq!(world.unsaved().len(), world.all().len() - 1);
 }
 
+#[test]
+fn a_regulation_with_existing_duplicates_keeps_the_original_first_member() {
+    let world = World::of(&case("DS2"));
+    world.read_all();
+    let path = "project/enc_regulation.bnd.dcx";
+    do_edit(&world, &EditOf::new(&format!("Rest|{MAP}|0||1||0"))).unwrap();
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.saved.len(), 1, "{report:?}");
+    let (mut saved, _) = sb_containers::read_file::<Bnd4>(&world.bytes(path)).unwrap();
+    let selected = saved.files.iter().position(|file| file.name.as_deref() == Some("m10_00_00_00.emevd")).unwrap();
+    let other = saved.files.iter().position(|file| file.name.as_deref() == Some("folder/M10_00_00_00.emevd")).unwrap();
+    let untouched = saved.files[other].clone();
+    assert_ne!(saved.files[selected].bytes, untouched.bytes);
+    world.undo().unwrap();
+    // Even a byte-identical sibling cannot take the place of the entry the editor opened.
+    let original = world.bytes(path);
+    saved.files[other].bytes = saved.files[selected].bytes.clone();
+    saved.files.swap(other, selected);
+    let changed = saved.to_bytes().unwrap();
+    world.put(path, &changed);
+    assert_eq!(world.save(SaveScope::All).failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.bytes(path), changed);
+    world.put(path, &original);
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    let (restored, _) = sb_containers::read_file::<Bnd4>(&world.bytes(path)).unwrap();
+    assert_eq!(restored.files[other], untouched);
+}
+
+#[test]
+fn a_regulation_refuses_changed_or_ambiguous_scripts_and_keeps_new_members() {
+    let world = World::of(&case("DS2S_own"));
+    world.read_all();
+    let path = "project/enc_regulation.bnd.dcx";
+    let (binder, _) = sb_containers::read_file::<Bnd4>(&world.bytes(path)).unwrap();
+    let index = binder.files.iter().position(|file| file.name.as_deref() == Some("m10_00_00_00.emevd")).unwrap();
+    for file in ["SpEffectRing", MAP] {
+        do_edit(&world, &EditOf::new(&format!("Rest|{file}|0||1||0"))).unwrap();
+        do_edit(&world, &EditOf::new(&format!("Rest|{file}|1||1||0"))).unwrap();
+    }
+    let refuse = |bytes: Vec<u8>| {
+        world.put(path, &bytes);
+        let report = world.save(SaveScope::All);
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert!(report.saved.is_empty());
+        assert_eq!(world.unsaved().len(), 2);
+        assert_eq!(world.bytes(path), bytes);
+    };
+    let mut changed = binder.clone();
+    changed.files[index].bytes = b"competing edit".to_vec();
+    refuse(changed.to_bytes().unwrap());
+
+    let mut duplicate = binder.clone();
+    let mut added = binder.files[index].clone();
+    added.name = Some(format!(r"other\{MAP}.emevd"));
+    added.id = 10001;
+    duplicate.files.insert(0, added.clone());
+    refuse(duplicate.to_bytes().unwrap());
+
+    let mut current = binder;
+    added.name = Some("new.emevd".to_owned());
+    current.files.push(added.clone());
+    world.put(path, &current.to_bytes().unwrap());
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    assert!(world.unsaved().is_empty());
+    let (saved, _) = sb_containers::read_file::<Bnd4>(&world.bytes(path)).unwrap();
+    assert_eq!(saved.files.last(), Some(&added));
+    world.undo().unwrap();
+    assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+    assert!(world.unsaved().is_empty());
+}
+
 /// Another program changed the regulation in the meantime.
 #[test]
 fn a_regulation_keeps_what_others_saved() {

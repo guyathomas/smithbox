@@ -64,7 +64,7 @@ fn add<D: Driver>(cx: &TaskContext, args: &Add, path: &str) -> Result<()> {
             }
         }
         project.update_unsaved();
-        D::files_added(project)
+        D::file_added(project, target)
     })
 }
 
