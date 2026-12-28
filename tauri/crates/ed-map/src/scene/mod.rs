@@ -107,6 +107,9 @@ struct ShowRegion {
 pub struct MapPicture {
     pub docs: Vec<DocId>,
     pub active: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub alias: Option<String>,
     pub maps: u32,
     pub objects: u32,
     pub visible: u32,

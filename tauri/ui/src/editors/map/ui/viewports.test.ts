@@ -170,6 +170,44 @@ test('placement and framing follow the last canvas used, and closing it returns 
   expect(shared.activeViewport[0]).toBeUndefined()
 })
 
+test('the active map overlay names the destination of edits, with its alias when available', async () => {
+  settings.Viewport_DisplayActiveMap = true
+  let active: string | null = 'm10_00_00_00'
+  let alias: string | undefined = 'High Wall'
+  await setup({
+    'map/viewport/sync': () => ({
+      maps: 1,
+      active,
+      alias,
+      visible: 3,
+      objects: 4,
+      meshes: 7,
+      labels: [],
+      docs: [1],
+      regions: [],
+    }),
+  })
+  const title = (name: string) =>
+    page.getByText(text('VIEWPORT_Overlay_Active_Map').replace('{0}', name), { exact: true })
+  const refresh = () => program.mock.emit({ kind: 'view-changed', project, view: 0, editor: 'map', change: 'Active' })
+  await expect.element(title('m10_00_00_00: High Wall')).toBeVisible()
+  active = 'm11_00_00_00'
+  alias = undefined
+  refresh()
+  await expect.element(title(active)).toBeVisible()
+  await expect.element(title('m10_00_00_00: High Wall')).not.toBeInTheDocument()
+  settings.Viewport_DisplayActiveMap = false
+  program.mock.emit({ kind: 'settings-changed', keys: ['Viewport_DisplayActiveMap'] })
+  await expect.element(title(active)).not.toBeInTheDocument()
+  active = null
+  refresh()
+  await vi.waitFor(() => expect(sent('map/viewport/sync')).toHaveLength(3))
+  settings.Viewport_DisplayActiveMap = true
+  program.mock.emit({ kind: 'settings-changed', keys: ['Viewport_DisplayActiveMap'] })
+  await expect.element(title('m11_00_00_00')).not.toBeInTheDocument()
+  expect(sent('map/viewport/open')).toEqual([{ view: 0 }])
+})
+
 test('the map overlay follows the active transform increments and toggles each hint independently', async () => {
   settings.Toolbar_Rotate_IncrementType = 2
   settings.Toolbar_Rotate_Increment_2 = 12.5

@@ -276,6 +276,11 @@ Long names follow the corresponding setting for map names, model sources or gene
 In Map Contents, a map name and an object alias can wrap independently. The two Time Act list
 menus share the Model Editor preference. Truncation still takes precedence. See G167.
 
+## Active map
+
+The viewport identifies the destination for new objects with its map ID and localized alias. The existing
+indicator switch hides both. See G169.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

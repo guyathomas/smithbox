@@ -366,7 +366,9 @@
         {/each}
       {/snippet}
       {#snippet lines()}
-        {#if shown?.active && settings.value?.Viewport_DisplayActiveMap}<p>{shown.active}</p>{/if}
+        {#if shown?.active && settings.value?.Viewport_DisplayActiveMap}
+          <p>{t('VIEWPORT_Overlay_Active_Map', shown.alias ? `${shown.active}: ${shown.alias}` : shown.active)}</p>
+        {/if}
         {#if settings.value?.Viewport_DisplayRotationIncrement}
           <p>{t('VIEWPORT_Menubar_Toggle_Rotation_Increment')} {increment(settings.value, rotation)}°</p>
         {/if}

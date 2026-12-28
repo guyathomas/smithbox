@@ -462,6 +462,7 @@ impl Changes {
         }
         let mut picture = drawn.picture();
         picture.docs = snapshot.docs;
+        picture.alias = snapshot.alias;
         picture.labels.extend(scene.overlays.read().values().flat_map(|layer| layer.labels.iter().cloned()));
         scene.stage.viewport.changed();
         Ok(picture)
