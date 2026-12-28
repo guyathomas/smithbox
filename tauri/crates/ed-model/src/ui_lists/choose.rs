@@ -174,6 +174,10 @@ pub(crate) fn go_to(project: &mut Project, view: u32, (file, name): (u32, &str),
     let open = bank.find(file, name).map(|model| model.id);
     let showing = open.and_then(|model| views.showing(model));
     let view = showing.or_else(|| views.keeping(open?)).unwrap_or(view);
+    if target.is_some() {
+        ModelViews::activate(project, view)?;
+    }
+    let views = project.parts.get::<ModelViews>()?;
     let shown = views.get(view)?;
     if showing.is_some() && shown.loading().is_none() && shown.page.asked.is_none() {
         list_file(project, view, file)?;
@@ -189,13 +193,14 @@ fn select(project: &mut Project, view: u32, target: Target) -> Result<()> {
     let Target::Object { kind, index, id } = target else {
         let root = model.id.0;
         ModelViews::page_mut(project, view)?.clicked = Some(root);
-        return ModelViews::select(project, view, &[root], SelectMode::Replace);
+        return ModelViews::select_link(project, view, root);
     };
     let same = id.filter(|id| model.index(kind, *id).is_some());
     let object = same.or_else(|| model.objects(kind).get(index).copied());
     let missing = || AppError::not_found(text(project, "MODEL_Link_No_Object", &[&index]));
     let object = object.ok_or_else(missing)?;
-    ModelViews::select(project, view, &[object], SelectMode::Replace)?;
+    ModelViews::page_mut(project, view)?.clicked = Some(object);
+    ModelViews::select_link(project, view, object)?;
     reveal(project, view, Some(object)).map(drop)
 }
 

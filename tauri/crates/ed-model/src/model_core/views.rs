@@ -11,7 +11,7 @@ use sb_settings::Settings;
 
 use super::reading::is_same;
 use super::{text, ModelBank, EDITOR};
-use crate::ui_lists::Page;
+use crate::ui_lists::{ModelJump, Page};
 
 /// There is always one view. A closed one leaves its place empty for the next, so that the numbers of the others stay.
 pub struct ModelViews {
@@ -127,6 +127,7 @@ impl ModelView {
     }
 
     fn set_selection(&mut self, objects: impl IntoIterator<Item = u32>) {
+        self.page.jump = None;
         self.root_selected = false;
         self.selection.clear();
         self.selected.clear();
@@ -230,12 +231,30 @@ impl ModelViews {
     pub fn activate(project: &mut Project, view: u32) -> Result<()> {
         let views = project.parts.get_mut::<Self>()?;
         views.get(view)?;
+        if views.active != view {
+            views.get_mut(view)?.page.jump = None;
+        }
         views.active = view;
         Ok(())
     }
 
     /// Selects objects of the model that the view shows. Others are left out.
     pub fn select(project: &mut Project, view: u32, objects: &[u32], mode: SelectMode) -> Result<()> {
+        Self::select_in(project, view, objects, mode, None)
+    }
+
+    pub(crate) fn select_link(project: &mut Project, view: u32, object: u32) -> Result<()> {
+        let jump = ModelJump { request: project.new_id(), object };
+        Self::select_in(project, view, &[object], SelectMode::Replace, Some(jump))
+    }
+
+    fn select_in(
+        project: &mut Project,
+        view: u32,
+        objects: &[u32],
+        mode: SelectMode,
+        jump: Option<ModelJump>,
+    ) -> Result<()> {
         let shown = project.parts.get::<Self>()?.get(view)?;
         let doc = shown.model.and_then(|model| project.parts.get::<ModelBank>().ok()?.doc(model));
         let known: Vec<u32> =
@@ -243,6 +262,7 @@ impl ModelViews {
         let shown = project.parts.get_mut::<Self>()?.get_mut(view)?;
         let before = shown.selection.clone();
         let was_root = shown.root_selected;
+        let was_jump = shown.page.jump.take();
         let root = shown.model.is_some_and(|model| objects.contains(&model.0));
         let select_root = match mode {
             SelectMode::Replace => root,
@@ -259,7 +279,8 @@ impl ModelViews {
             }
         }
         shown.root_selected = select_root && shown.selection.is_empty();
-        if shown.selection != before || shown.root_selected != was_root {
+        shown.page.jump = jump;
+        if shown.selection != before || shown.root_selected != was_root || jump != was_jump {
             emit(project, view, ViewChange::Selection);
         }
         Ok(())
@@ -273,6 +294,7 @@ impl ModelViews {
         for (number, view) in (0..).zip(&mut views.views) {
             let Some(view) = view else { continue };
             if view.remove(&objects) {
+                view.page.jump = None;
                 changed.push(number);
             }
         }

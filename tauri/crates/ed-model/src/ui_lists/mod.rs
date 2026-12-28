@@ -37,6 +37,8 @@ pub struct Page {
     asked: Option<ChooseModel>,
     /// What a link selects once the model is there.
     target: Option<choose::Target>,
+    /// The row that Contents should scroll to once the link has selected its object.
+    pub(crate) jump: Option<ModelJump>,
     /// Rows of the contents that the user opened or closed. The others are as the settings say.
     folds: HashMap<u32, bool>,
     /// The row of the contents that was clicked last. An object can have two.

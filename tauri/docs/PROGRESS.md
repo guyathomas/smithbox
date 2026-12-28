@@ -249,6 +249,11 @@ the positions of the following rows. The 23 Chromium checks include toggling the
 A jump to a live map result keeps the selected object even when a second object has the same name.
 Results from closed maps still support lookup by name. See G164.
 
+## Reveal linked model elements
+
+Model links expand folded parents and reveal the requested node, dummy or material in the contents
+list. See G165 for a check with a long model hierarchy.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

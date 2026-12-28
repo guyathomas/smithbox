@@ -384,6 +384,13 @@ fn set_visible(project: &mut Project, args: SetVisible) -> Result<()> {
     Ok(())
 }
 
+/// GotoTreeTarget for a model link. Following the same link twice requests a second scroll.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+pub struct ModelJump {
+    pub request: u32,
+    pub object: u32,
+}
+
 /// The model of a view, for its menu.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -396,13 +403,18 @@ pub struct ContentsInfo {
     pub has_changes: bool,
     /// The settings show how it differs from the game's, and `model/vanilla/read` wasn't called for it yet.
     pub needs_vanilla: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub jump: Option<ModelJump>,
 }
 
 fn info(project: &Project, args: OfView) -> Result<Option<ContentsInfo>> {
     let Some(doc) = shown(project, args.view)? else { return Ok(None) };
     let file = project.parts.get::<ModelBank>()?.container(doc.container)?;
+    let views = project.parts.get::<ModelViews>()?;
     let steps = project.steps(history(args.view));
     Ok(Some(ContentsInfo {
+        jump: views.get(args.view)?.page.jump.filter(|_| views.active() == args.view),
         name: doc.name.clone(),
         path: file.path.as_str().to_owned(),
         has_collision: doc.collision().is_some(),

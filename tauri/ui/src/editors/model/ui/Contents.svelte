@@ -1,7 +1,7 @@
 <!-- What is in the model of the view (`ModelContentsView.cs`). -->
 <script lang="ts">
-  import { untrack } from 'svelte'
-  import { resource, type ListRow } from '$lib/api'
+  import { onDestroy, untrack } from 'svelte'
+  import { onEvent, resource, type ListRow } from '$lib/api'
   import {
     afterSelecting,
     confirm,
@@ -17,7 +17,9 @@
     type Anchor,
     type MenuItem,
   } from '$lib/kit'
-  import { defineMenus, defineShortcuts, navigate, openTool, saveCurrent } from '$lib/shell'
+  import { defineMenus, defineShortcuts, navigate, openTool, saveCurrent, shell } from '$lib/shell'
+  import { showLinkedView } from '$lib/shell/linked-view'
+  import type { ModelJump } from '../../../bindings/ed-model/ui_lists'
   import { checkNow } from '../check-diff/save-check.svelte'
   import type { CharacterScaleModel } from '../../../bindings/ed-model/character_scale'
   import Scale from '../character-scale/Scale.svelte'
@@ -79,6 +81,37 @@
     const row = await api.call('model/contents/reveal', { view: view.view })
     if (row !== null) await list?.reveal(row)
   }
+  // The backend has already opened the linked object's ancestors. The rebuilt list may still be on its way.
+  const jump = $derived(info?.jump)
+  let opened = $state<number>()
+  const active = $derived(jump && jump.request === opened ? jump.object : undefined)
+  let round = 0
+  const stop = onEvent('view-changed', (event) => {
+    if (event.project === api.id && event.editor === 'model' && ['Selection', 'Closed'].includes(event.change)) round++
+  })
+  onDestroy(() => {
+    round++
+    stop()
+  })
+  async function follow({ request }: ModelJump) {
+    if (request <= shared.lastJump) return
+    shared.lastJump = request
+    const owner = view.view
+    const mine = ++round
+    if (shell.selected !== api.id || shell.editor !== 'model') return
+    const before = shell.dock?.view
+    const current = await api.call('model/contents/info', { view: owner })
+    if (mine !== round || owner !== view.view || before !== shell.dock?.view || shared.lastJump !== request) return
+    if (current?.jump?.request !== request || jump?.request !== request) return
+    const tabs = ['model/files', 'model/models', 'model/viewport', 'model/properties']
+    if (!showLinkedView(api.id, owner, 'model/contents', tabs)) return
+    if (search.text) search = { ...search, text: '' }
+    opened = request
+  }
+  $effect(() => {
+    const target = jump
+    if (target && !answer.loading) untrack(() => run(follow(target)))
+  })
   $effect(() => {
     if (!shared.wanted[view.view]) return
     shared.wanted[view.view] = false
@@ -376,6 +409,7 @@
     <Tree
       bind:this={list}
       source="model/contents"
+      {active}
       args={{ view: view.view, ...search }}
       label={title}
       typing={false}

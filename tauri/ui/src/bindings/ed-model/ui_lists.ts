@@ -22,7 +22,7 @@ hasChanges: boolean,
 /**
  * The settings show how it differs from the game's, and `model/vanilla/read` wasn't called for it yet.
  */
-needsVanilla: boolean, };
+needsVanilla: boolean, jump?: ModelJump, };
 
 /**
  * Opens or closes a row of the contents of a view.
@@ -34,6 +34,11 @@ export type ModelFileInfo = { id: number, name: string, path: string,
  * The first list that has it.
  */
 list: ModelList | null, };
+
+/**
+ * GotoTreeTarget for a model link. Following the same link twice requests a second scroll.
+ */
+export type ModelJump = { request: number, object: number, };
 
 /**
  * The lists of files with models. A file is in the first one that has it.
