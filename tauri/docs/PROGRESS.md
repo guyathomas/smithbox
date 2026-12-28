@@ -437,6 +437,12 @@ should stop with the import still pending. If the project has compressed and
 plain copies, check that a mismatch leaves both untouched. Eleven saving
 and four merge cases passed.
 
+## Event script destinations
+
+An event script save checks the bytes loaded from a loose file or DS2
+regulation. A changed or ambiguous destination keeps the edit pending.
+Twelve merge and seven core cases passed. See W48.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
