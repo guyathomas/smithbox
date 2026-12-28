@@ -402,6 +402,60 @@ fn new_companions_revalidate_the_whole_set_and_back_out_if_lineage_fails() {
 }
 
 #[test]
+fn grouped_rollback_keeps_another_writers_file_but_backs_up_our_companion() {
+    for panics in [false, true] {
+        let folder = project();
+        let (files, _) = open(&folder);
+        let new = path("/map/thing.bin");
+        let companion = path("/map/other.bin");
+        let group = vec![files.stage_new(&companion, b"own").unwrap(), files.stage_new(&new, b"one").unwrap()];
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            NewProjectFile::commit_group(group, || {
+                // Same length and name, different file. Leave the original alongside it.
+                fs::rename(folder.path("project/map/thing.bin"), folder.path("project/map/previous.bin"))?;
+                folder.put("project/map/thing.bin", "two");
+                assert!(!panics, "metadata failed");
+                Err(sb_contract::AppError::conflict("metadata failed"))
+            })
+        }));
+        assert_eq!(result.is_err(), panics);
+        if let Ok(error) = result {
+            assert_eq!(error.unwrap_err().code, sb_contract::ErrorCode::Conflict);
+        }
+        assert_eq!(folder.text("project/map/thing.bin").as_deref(), Some("two"));
+        assert_eq!(folder.text("project/map/previous.bin").as_deref(), Some("one"));
+        assert!(!files.fs().exists(&companion));
+        assert!(files.try_reserve(&[new, companion]).is_some());
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn grouped_rollback_leaves_a_replaced_folder_or_backup_link_alone() {
+    use std::os::unix::fs::symlink;
+    for entry in ["project/map/nested", "project/.backup"] {
+        let folder = project();
+        let (files, _) = open(&folder);
+        let file = path("/map/nested/thing.bin");
+        let staged = files.stage_new(&file, b"model").unwrap();
+        folder.put("outside/thing.bin", "other");
+        let result = NewProjectFile::commit_group(vec![staged], || {
+            let original = folder.path(entry);
+            if original.exists() {
+                fs::rename(&original, folder.path("previous"))?;
+            }
+            symlink(folder.path("outside"), &original)?;
+            Err(sb_contract::AppError::conflict("metadata failed"))
+        });
+        assert!(result.is_err());
+        assert_eq!(folder.text("outside/thing.bin").as_deref(), Some("other"));
+        assert_eq!(fs::read_dir(folder.path("outside")).unwrap().count(), 1);
+        let model = if entry == "project/.backup" { "project/map/nested/thing.bin" } else { "previous/thing.bin" };
+        assert_eq!(folder.text(model).as_deref(), Some("model"));
+    }
+}
+
+#[test]
 fn grouped_writes_reject_duplicate_names_before_touching_the_project() {
     let folder = project();
     let (files, _) = open(&folder);

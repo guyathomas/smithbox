@@ -95,6 +95,16 @@ Reads of a split binder can reserve both files. Creating a new map model checks 
 Independent undo applies only to actions that explicitly support it. Structural edits still undo in order.
 The save tests cover concurrent reloads, backup path collisions and rollback on failure.
 
+## Saving several new files together
+
+The project now checks each file it has just installed before moving it to the backup folder during rollback.
+If another program has edited or replaced one of the files, the project keeps that version in place and reports it.
+The other companions can still be recovered. The same checks protect a temporary file between writing it and
+renaming it. Saving to a busy folder on Windows repeats the destination checks before each retry.
+
+Five staging tests and 21 project file tests passed on Linux. Sharing violations on a Windows drive still need
+a native check.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

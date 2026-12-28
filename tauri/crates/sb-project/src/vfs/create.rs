@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use sb_contract::{AppError, InFile, Result};
-use sb_settings::settings::{stage_file, StagedFile};
+use sb_settings::settings::{stage_file, PublishedFile, StagedFile};
 
 use super::{Disk, ProjectFiles, Reservation, VfsPath};
 
@@ -118,9 +118,9 @@ impl NewProjectFile {
             let mut installed = Vec::new();
             let result = catch_unwind(AssertUnwindSafe(|| {
                 for item in items {
-                    item.staged.commit(false)?;
+                    let created = item.staged.publish_new()?;
                     files.0.statuses.forget(&item.path);
-                    installed.push(item.path);
+                    installed.push((item.path, created));
                 }
                 finish()
             }));
@@ -129,7 +129,7 @@ impl NewProjectFile {
             match result {
                 Ok(Ok(())) => Ok(()),
                 Ok(Err(error)) => {
-                    if let Err(rollback) = super::write::move_to_backup(&disk, &installed) {
+                    if let Err(rollback) = rollback(&files, &disk, &installed) {
                         return Err(AppError::conflict(format!(
                             "{error}. Could not back up the new files: {rollback}"
                         )));
@@ -137,7 +137,7 @@ impl NewProjectFile {
                     Err(error)
                 }
                 Err(panic) => {
-                    if let Err(rollback) = super::write::move_to_backup(&disk, &installed) {
+                    if let Err(rollback) = rollback(&files, &disk, &installed) {
                         tracing::error!("Could not back up the new files while unwinding: {rollback}");
                     }
                     resume_unwind(panic)
@@ -161,5 +161,29 @@ impl NewProjectFile {
         staged.commit(false)?;
         files.0.statuses.forget(&path);
         Ok(())
+    }
+}
+
+/// Only undo our own publications. If another tool has replaced one of them,
+/// preserve its work and still recover the other companions.
+fn rollback(files: &ProjectFiles, disk: &Arc<Disk>, installed: &[(VfsPath, PublishedFile)]) -> Result<()> {
+    let mut problems = Vec::new();
+    for (path, published) in installed.iter().rev() {
+        let move_one = || {
+            if !Arc::ptr_eq(disk, &files.0.project.target().0) {
+                return Err(AppError::conflict(format!("Project folder changed for {path}")));
+            }
+            files.check_unlinked(path)?;
+            super::write::back_up_new(files, disk, published)
+        };
+        if let Err(problem) = move_one() {
+            problems.push(problem.to_string());
+        }
+        files.0.statuses.forget(path);
+    }
+    if problems.is_empty() {
+        Ok(())
+    } else {
+        Err(AppError::conflict(problems.join("\n")))
     }
 }
