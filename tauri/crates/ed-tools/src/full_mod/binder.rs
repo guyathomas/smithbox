@@ -39,6 +39,31 @@ impl Binder {
         Self::open(bytes, options)?.map(|(b, _)| b).ok_or_else(|| AppError::invalid("Expected a binder"))
     }
 
+    // ParamFullModAutoMerge.BinderDocument.Signature. The earlier header is used for all entries.
+    // A different format can silently discard incoming names or IDs.
+    fn same_signature(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Three(a), Self::Three(b)) => {
+                a.version == b.version
+                    && a.format == b.format
+                    && a.big_endian == b.big_endian
+                    && a.bit_big_endian == b.bit_big_endian
+                    && a.unk18 == b.unk18
+            }
+            (Self::Four(a), Self::Four(b)) => {
+                a.version == b.version
+                    && a.format == b.format
+                    && a.big_endian == b.big_endian
+                    && a.bit_big_endian == b.bit_big_endian
+                    && a.unicode == b.unicode
+                    && a.extended == b.extended
+                    && a.unk04 == b.unk04
+                    && a.unk05 == b.unk05
+            }
+            _ => false,
+        }
+    }
+
     fn files(&self) -> &[BinderFile] {
         match self {
             Self::Three(b) => &b.files,
@@ -178,8 +203,8 @@ impl Layer<'_> {
         stats: &mut BinderSummary,
         choices: &mut Recorder,
     ) -> Result<()> {
-        if std::mem::discriminant(current) != std::mem::discriminant(&other) {
-            return Err(AppError::invalid("Binder versions differ"));
+        if !current.same_signature(&other) {
+            return Err(AppError::invalid("Binder headers differ"));
         }
         let files = current.files_mut();
         let previous: HashMap<_, _> = keys(files).into_iter().zip(0usize..).collect();

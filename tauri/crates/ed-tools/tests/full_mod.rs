@@ -158,15 +158,75 @@ fn sorted_inventory_conflicts_report_and_stale_review() {
 }
 
 use sb_assets::matbin::{Matbin, Param as MaterialParam, ParamValue, Sampler};
-use sb_containers::{binder::FileFlags, read_file, write_file, BinderFile, Bnd3, Bnd4, DcxType};
+use sb_containers::{
+    binder::{FileFlags, Format},
+    read_file, write_file, BinderFile, Bnd3, Bnd4, DcxType,
+};
 use sb_io::SoulsFile;
+
+// The default version is a timestamp. Compatible fixtures need matching headers even across a clock tick.
+const BINDER_VERSION: &str = "07D7R6";
 
 fn entry(id: i32, name: &str, bytes: Vec<u8>) -> BinderFile {
     BinderFile::new(FileFlags::FLAG1, id, Some(name.into()), bytes)
 }
 
 fn bnd(files: Vec<BinderFile>) -> Vec<u8> {
-    Bnd4 { files, ..Default::default() }.to_bytes().unwrap()
+    Bnd4 { files, version: BINDER_VERSION.into(), ..Default::default() }.to_bytes().unwrap()
+}
+
+#[test]
+fn incompatible_bnd4_formats_require_a_whole_file_choice() {
+    let w = World::new();
+    let first = Bnd4 {
+        version: BINDER_VERSION.into(),
+        format: Format::IDS,
+        extended: 0,
+        files: vec![BinderFile::new(FileFlags::FLAG1, 1, None, vec![1])],
+        ..Default::default()
+    };
+    w.put("first/m.bnd", &first.to_bytes().unwrap());
+    let named =
+        Bnd4 { format: Format::IDS | Format::NAMES1, files: vec![entry(2, "keep-this-name.bin", vec![2])], ..first }
+            .to_bytes()
+            .unwrap();
+    w.put("second/m.bnd", &named);
+    let id = w.analyse("StopOnConflict").unwrap();
+    let state = w.state(&id).unwrap();
+    assert_eq!(state["summary"]["conflict"], 1, "{state}");
+    let row = &state["rows"][0];
+    assert_eq!(row["choice"]["problem"]["kind"], "File");
+    assert_eq!(w.output(&id, "out", false).unwrap_err().code, ErrorCode::Conflict);
+    let id = w.choose(&id, row, json!({"kind":"UseLater"})).unwrap();
+    w.output(&id, "out", false).unwrap();
+    assert_eq!(w.read("out/m.bnd"), named);
+}
+
+#[test]
+fn incompatible_nested_bnd3_versions_keep_a_choice_only_for_the_inner_binder() {
+    let w = World::new();
+    let inner = |version: &str, name: &str| {
+        Bnd3 { version: version.into(), files: vec![entry(1, name, vec![1])], ..Default::default() }.to_bytes().unwrap()
+    };
+    let earlier = inner(BINDER_VERSION, "first.bin");
+    let later = inner("07D7R7", "second.bin");
+    let outer = |bytes| bnd(vec![entry(3, "inner.bnd", bytes), entry(4, "first.dat", vec![4])]);
+    w.put("first/m.bnd", &outer(earlier));
+    w.put("second/m.bnd", &bnd(vec![entry(3, "inner.bnd", later.clone()), entry(5, "second.dat", vec![5])]));
+    let id = w.analyse("StopOnConflict").unwrap();
+    let state = w.state(&id).unwrap();
+    assert_eq!(state["summary"]["binder"], 1, "{state}");
+    assert_eq!(state["summary"]["unresolved"], 1, "{state}");
+    let row = &state["rows"][0];
+    assert_eq!(row["choice"]["problem"]["kind"], "BinderEntry");
+    assert_eq!(row["choice"]["problem"]["path"], "inner.bnd");
+    let id = w.choose(&id, row, json!({"kind":"UseLater"})).unwrap();
+    w.output(&id, "out", false).unwrap();
+    let merged = Bnd4::from_bytes(&w.read("out/m.bnd")).unwrap();
+    assert_eq!(
+        merged.files,
+        [entry(3, "inner.bnd", later), entry(4, "first.dat", vec![4]), entry(5, "second.dat", vec![5])]
+    );
 }
 
 #[test]
@@ -174,6 +234,7 @@ fn nested_binders_keep_compression_match_duplicate_names_and_apply_filtered_choi
     let w = World::new();
     let binder = |value: u8| {
         let inner = Bnd3 {
+            version: BINDER_VERSION.into(),
             files: vec![
                 entry(1, "same.bin", vec![0]),
                 entry(2, "same.bin", vec![value]),
@@ -187,7 +248,8 @@ fn nested_binders_keep_compression_match_duplicate_names_and_apply_filtered_choi
         if value == 2 {
             files.push(entry(10, "unique.dat", vec![77]));
         }
-        write_file(&Bnd4 { files, ..Default::default() }, DcxType::DcxDflt10000_24_9).unwrap()
+        write_file(&Bnd4 { files, version: BINDER_VERSION.into(), ..Default::default() }, DcxType::DcxDflt10000_24_9)
+            .unwrap()
     };
     w.put("first/model.bnd.dcx", &binder(1));
     w.put("second/model.bnd.dcx", &binder(2));

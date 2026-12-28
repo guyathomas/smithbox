@@ -254,63 +254,13 @@ may contain duplicate names on first load. The five regulation cases include sel
 member and reporting a change to its identity. The ESD comments checks cover an external edit,
 a deletion, separate copies for damaged data and a backup path that is a symbolic link.
 
-### File recovery and Param tools
+See [File recovery and Param tools](PROGRESS/integration-checks.md#file-recovery-and-param-tools)
+for the earlier editor checks, including external changes during a save.
 
-The [editor checks](PROGRESS/editor-checks.md) include undo after approval. The nine merge
-workflows passed together in headless Chromium. In the file system tests, a changed target
-can stop a group of writes or a restore, and the backup keeps the original data.
-Recovery tests check that only edited maps and Param binders are copied, that both
-animation clips needed by a work folder reopen, and that a missing WEM remains unsaved.
-An edited model sidecar that disappeared stays unsaved with an error. This differs from
-the C# save loop, which skips the missing member.
+### Merge and editor checks
 
-Param tools read and write named pin groups in the three C# folders. The category editor
-writes one file per category to the folder the loader reads. It can import the C# single-file
-export without removing the original. Removing a bundled category creates an empty
-project override so that restoring the base list can bring it back. An open list updates
-after a change. A param can appear in several categories, all referring to the same
-document. Arrow keys keep their place across these occurrences and stop at collapsible
-headings. Hidden rows stay selected until the user narrows the selection. Filters on
-the selection also work inside a semijoin. Edits in another view of the same project
-refresh joins, references and saved filter results. The 26 list and category tests include
-retaining additional fields on translated names and duplicate languages.
-
-A drag in the Param or FX editor stays with the view and document where it began.
-The browser checks reproduce the earlier failures with overlapping IDs in two views
-and with a different effect opened before the drop.
-
-The first language choice follows the system locale, including the fallback from
-`zh-CN` to `zh`. An existing choice stays in effect. Preferences filter incompatible
-compression formats for the selected game. A stored override is shared, and the page
-warns when the active game cannot use it. In that case the writer keeps the file's
-original compression. The choice still applies to other compatible games.
-
-Script recovery keeps the original script after deleting it, saving a different script with
-the same name and undoing both operations. All 19 targeted ESD tests passed, including the
-C# project fixture, along with 18 Lua editor tests. All 39 sound tests passed, including the
-real vgmstream decoder on synthetic sound banks.
-
-Texture saves check both halves of a split binder. Restore a missing half before retrying.
-If both halves are missing, the editor needs every original member to reconstruct the file.
-Changed ID tables and name collisions are reported before replacing the target.
-
-After approving a held FX save, save again in the editor. Undo can then remove a merged effect.
-Smithbox checks for new IDs and changes to resource lists before writing. Dark Souls II undo
-keeps unrelated table rows. FX shows separate tools for effect resources and viewport resources.
-The 19 FX merge tests and the three focused Chromium workflows passed.
-
-AC Assembly, Model and Animation also repeat the original save or export after
-approval. The AC Assembly workflow passed with eight captures. Collision tests wait for the
-four remapped faces. Grass, collision and animation work folder checks passed in Chromium.
-
-The file checker rechecks the destination before repeating an independent save.
-
-Text saves preserve unrelated FMGs. Repeated IDs follow full paths. Identical paths also need
-the last saved bytes to match. Approve a retry and save again for those binders.
-Demon's Souls saves check for independent changes to the plain binder. The Text suite passed 45 tests.
-
-Param saves preserve changed siblings in packed and loose files. Tests cover normalization,
-repairs to row sizes and loose extraction in Dark Souls II. The five Dark Souls II save checks passed.
+Full Mod Merge compares binder headers before combining entries. The 13 focused tests passed,
+including mismatched BND4 name flags and a version change in a nested BND3.
 
 ## Integration and release
 
