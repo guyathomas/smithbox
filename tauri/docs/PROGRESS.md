@@ -135,6 +135,11 @@ placements. G149 covers table edits and undo in a real project.
 audio decoder. Help checks for a compatible release, verifies its digest and installs into a new folder beside
 the current one. W56 covers installation, playback and client checks on each host. Publication is a separate step.
 
+## Dependency checks
+
+Eight more crates now report unused dependencies. Their manifests drop the temporary allowances, remove
+the unused entries and keep test-only dependencies with the tests.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
