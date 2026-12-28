@@ -93,6 +93,11 @@ For W52 open a file while its binder is being saved. Confirm you can keep editin
 that removed a project override and compare it with the base game. A competing member with a reserved
 ID or name should stop an insertion. Earlier integration notes are in the linked checks above.
 
+## Checking the Behavior destination before saving
+
+For W52 change the binder externally while a save is waiting for Game File Check.
+Confirm that Smithbox leaves the external edit in place and the graph pending.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

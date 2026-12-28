@@ -231,6 +231,9 @@ impl Job {
     }
 
     fn write(&self, files: &SaveFiles) -> Result<Written> {
+        // Even unrelated members come from this read. If the project changes
+        // before publication, retry by rebuilding from the new container.
+        let review = files.files().review_write(&paths(&self.path))?;
         let mut container = self.source.existing_container(From::Project, &self.path)?;
         self.validate(&container)?;
         let mut written = Written::default();
@@ -270,7 +273,7 @@ impl Job {
             _ => {}
         }
         written.revisions = self.revisions(&container, &places);
-        let write = container.write(files, &self.path, &self.source.text);
+        let write = container.write(files, review, &self.path, &self.source.text);
         write.map_err(|error| self.source.explain("EDITOR_Data_Failed_Write_Container", self.path.as_str(), error))?;
         tracing::info!("{}", (self.source.text)("EDITOR_Data_Save_File", &[&self.name]));
         let is_checked = |file: &&ChangedFile| file.is_checked && !written.failed.contains(&file.doc);

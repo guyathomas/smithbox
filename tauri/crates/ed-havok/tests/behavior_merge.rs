@@ -12,7 +12,7 @@ use sb_contract::{assert_bindings, Editor, ErrorCode, HistoryId, Result, SaveRep
 use sb_edit::Edit;
 use sb_havok::{profile, HavokDocument, Value as Hk};
 use sb_io::SoulsFile;
-use sb_project::vfs::VfsPath;
+use sb_project::vfs::{ProjectFiles, VfsPath};
 use serde_json::{json, Value};
 
 const FILE: &str = "chr/c2010.behbnd.dcx";
@@ -122,6 +122,11 @@ fn refuses_changed_graph(page: &Page, bytes: &[u8]) {
     // belongs to the version that was open when the user reviewed the merge.
     let cx = TaskContext::detached(&page.0.host, Some(page.0.id));
     open_binder(&cx, None, Category::Behavior, &VfsPath::new(&format!("/{FILE}")).unwrap()).unwrap();
+    assert_save_conflict(page, bytes);
+}
+
+fn assert_save_conflict(page: &Page, bytes: &[u8]) {
+    let path = page.0.folder.join("project").join(FILE);
     let report = save(page);
     assert_eq!((report.saved.len(), report.failed.len()), (0, 1), "{report:?}");
     assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
@@ -324,6 +329,38 @@ fn a_new_occurrence_cannot_redirect_a_merge_even_when_the_first_graph_is_identic
     for first in [&graph(2), &original] {
         refuses_changed_graph(&page, &binder(&[(NAME, first), (NAME, &original)]));
     }
+}
+
+#[test]
+fn publishing_a_graph_cannot_overwrite_an_unrelated_late_addition() {
+    let original = sample("er.hkx");
+    let page = project(&original, &graph(3));
+    take(&page, &analyse(&page).unwrap());
+    let outside = binder(&[(NAME, &original), ("notes", b"late")]);
+    let target = page.0.folder.join("project").join(FILE);
+    page.0
+        .host
+        .read_project(page.0.id, |p| {
+            let (path, incoming) = (target.clone(), outside.clone());
+            p.parts.get::<ProjectFiles>()?.before_write(move |_| {
+                std::fs::write(&path, &incoming).unwrap();
+                Ok(())
+            });
+            Ok(())
+        })
+        .unwrap();
+    assert_save_conflict(&page, &outside);
+    page.0
+        .host
+        .read_project(page.0.id, |p| {
+            p.parts.get::<ProjectFiles>()?.before_write(|_| Ok(()));
+            Ok(())
+        })
+        .unwrap();
+    assert_eq!(save(&page).saved.len(), 1);
+    let written = Bnd4::from_bytes(&std::fs::read(target).unwrap()).unwrap();
+    assert_eq!(saved_value(&written.files[0].bytes), 3);
+    assert_eq!(written.files[1].bytes, b"late");
 }
 
 #[test]
