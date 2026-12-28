@@ -13,7 +13,7 @@ use sb_project::project_model::{compress_for_save, containers_game, read_options
 use sb_project::vfs::{Text, VfsPath};
 use sb_settings::{Localization, Settings};
 
-use super::containers::{unsaved, Contents, DiskImage, Scripts, Template};
+use super::containers::{unsaved, BinderImage, Contents, DiskImage, Scripts, Template};
 use super::loading::AnyBinder;
 use super::{explained, text_of, Container, EsdBank, EsdFile, Origin};
 use crate::esd_core::EsdModel;
@@ -127,18 +127,23 @@ struct EsdToSave {
     entry_name: Option<String>,
     /// `None` for one that couldn't be read.
     model: Option<Arc<EsdModel>>,
+    unchanged: bool,
     is_dlse: bool,
 }
 
 impl EsdToSave {
     fn new(file: &EsdFile) -> Self {
         let (entry_name, model) = (file.entry_name.clone(), file.content.as_ref().ok().cloned());
-        Self { entry_name, model, is_dlse: file.is_dlse }
+        let unchanged = file.saved == Some(file.revision);
+        Self { entry_name, model, unchanged, is_dlse: file.is_dlse }
     }
 
-    fn into_wanted(self) -> Result<Option<WantedEsd>> {
+    fn into_wanted(self, recovering: bool) -> Result<Option<WantedEsd>> {
         let Some(entry_name) = self.entry_name else { return Ok(None) };
         let bytes = match self.model {
+            // Only recovery can rebuild from a changed binder. Keep external
+            // changes to scripts that weren't edited in this session.
+            Some(_) if recovering && self.unchanged => None,
             Some(model) if self.is_dlse => Some(model.to_dlse()?.to_bytes()?),
             Some(model) => Some(write_file(&model.to_esd(), model.compression)?),
             None => None,
@@ -154,6 +159,7 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
         return Ok(PendingFile::new(path.as_str(), vec![doc], Vec::new(), |_| Ok(())));
     }
     let files: Vec<_> = bank.files_of(container).map(EsdToSave::new).collect();
+    let snapshots: Vec<_> = bank.files_of(container).map(|file| (file.id, file.revision)).collect();
     let template = match &container.origin {
         Origin::New(template) => template.clone(),
         _ => None,
@@ -164,7 +170,7 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
     paths.extend(comments.iter().map(|comments| comments.path.clone()));
 
     let (save, is_binder) = (save.clone(), container.is_binder);
-    let expected = container.disk.map(|disk| disk.members.unwrap_or(disk.whole));
+    let expected = container.disk;
     let saved = Arc::new(OnceLock::new());
     let on_disk = saved.clone();
     let (name, are_comments_written) = (path.to_string(), Arc::new(AtomicBool::new(false)));
@@ -177,9 +183,9 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
             let (data, compression, scripts) = save.binder(out, &path, template.as_ref(), files, expected)?;
             (data, compression, Some(scripts))
         } else {
-            if let Some(expected) = expected {
+            if let Some(expected) = expected.filter(|_| !out.files().writes_redirected()) {
                 let current = out.files().fs().try_read(&path)?;
-                if current.as_deref().map(Scripts::file) != Some(expected) {
+                if current.as_deref().map(Scripts::file) != Some(expected.whole) {
                     return Err(save.changed(&path));
                 }
             }
@@ -208,8 +214,13 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
         Ok(())
     });
     Ok(job.on_saved(move |project| {
-        let bank = project.parts.get_mut::<EsdBank>();
-        let Some(container) = bank.ok().and_then(|bank| bank.containers.get_mut(&doc)) else { return };
+        let Ok(bank) = project.parts.get_mut::<EsdBank>() else { return };
+        let Some(container) = bank.containers.get_mut(&doc) else { return };
+        for (id, saved) in snapshots {
+            if let Some(file) = bank.files.get_mut(&id) {
+                file.saved = Some(saved);
+            }
+        }
         container.origin = Origin::Project;
         container.disk = saved.get().copied();
         match comments {
@@ -233,18 +244,22 @@ impl Save {
         path: &VfsPath,
         template: Option<&Template>,
         files: Vec<EsdToSave>,
-        expected: Option<Scripts>,
-    ) -> Result<(Vec<u8>, DcxType, Scripts)> {
+        expected: Option<DiskImage>,
+    ) -> Result<(Vec<u8>, DcxType, BinderImage)> {
         let text = &self.text;
         let source = template.map_or(path, |template| &template.path);
         let missing = || AppError::not_found(text("ESD_Data_Log_Failed_to_Find_File", &[source.as_str()]));
         let failed = |error| explained(text("ESD_Data_Log_Failed_to_Write_File", &[path.as_str()]), error);
         let data = out.files().fs().try_read(source)?.ok_or_else(missing)?;
         let (mut binder, compression) = AnyBinder::read(&data, &self.options).map_err(failed)?;
-        if expected.is_some_and(|old| old != Scripts::binder(binder.files_mut())) {
-            return Err(self.changed(path));
+        if let Some(expected) = expected {
+            let current = Scripts::binder(binder.files_mut());
+            if !expected.members.is_some_and(|old| old.matches(current, out.files().writes_redirected())) {
+                return Err(self.changed(path));
+            }
         }
-        let wanted = files.into_iter().filter_map(|file| file.into_wanted().transpose());
+        let recovering = expected.is_some() && out.files().writes_redirected();
+        let wanted = files.into_iter().filter_map(|file| file.into_wanted(recovering).transpose());
         let wanted = wanted.collect::<Result<_>>().map_err(failed)?;
         let retarget = template.map(|template| (&*template.stem, &*template.new_stem));
         apply(binder.files_mut(), wanted, retarget).map_err(|error| {

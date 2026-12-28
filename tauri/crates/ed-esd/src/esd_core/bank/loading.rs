@@ -179,6 +179,8 @@ impl ReadFile {
             entry_name: self.entry_name,
             is_dlse: is_des || matches!(self.content, Ok(Parsed::Dlse(..))),
             content: self.content.map(|parsed| Arc::new(parsed.into_model(project))),
+            revision: 0,
+            saved: Some(0),
             names: self.names,
             comments: Default::default(),
         }

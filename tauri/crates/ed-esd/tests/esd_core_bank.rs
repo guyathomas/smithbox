@@ -732,6 +732,178 @@ fn hook(world: &World, run: impl Fn(&str) -> Result<()> + Send + Sync + 'static)
     });
 }
 
+fn redirect(world: &World) -> std::path::PathBuf {
+    let folder = world.folder.join("recovered");
+    world.read(|project, _| project.parts.get::<ProjectModel>().unwrap().files.redirect_writes(&folder).unwrap());
+    folder
+}
+
+#[test]
+fn recovery_keeps_pending_comments_even_if_the_live_file_changed_or_is_damaged() {
+    for (live, replacement) in [(b"{ broken".as_slice(), "mine"), (b"{}", "")] {
+        let world = World::named("binders");
+        let path = world.folder.join(COMMENTS);
+        fs::write(&path, br#"{"t300010":{"1":{"0":"one"}}}"#).unwrap();
+        let file = world.open(M30, "t300010");
+        let block = world.block(file, "1", "0");
+        world.edit(|project| change_comment(project, block, replacement)).unwrap().unwrap();
+        fs::write(&path, live).unwrap();
+        let folder = redirect(&world);
+        assert!(world.save().failed.is_empty());
+        assert!(world.unsaved().is_empty());
+        let recovered = folder.join(COMMENTS.strip_prefix("project/").unwrap());
+        let json: Value = serde_json::from_slice(&fs::read(&recovered).unwrap()).unwrap();
+        let expected = if replacement.is_empty() { json!({}) } else { json!({"t300010":{"1":{"0":"mine"}}}) };
+        assert_eq!(json, expected);
+        assert_eq!(fs::read(path).unwrap(), live);
+        assert!(!recovered.with_extension("json.bak").exists());
+    }
+}
+
+#[test]
+fn recovery_can_create_a_new_script_without_replacing_a_live_copy() {
+    let world = World::named("containers");
+    world.run("duplicate c0000 c0001");
+    let path = world.folder.join("project/chr/c0001.esd.dcx");
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    fs::write(&path, b"external").unwrap();
+    let folder = redirect(&world);
+    assert!(world.save().failed.is_empty());
+    let copy = fs::read(folder.join("chr/c0001.esd.dcx")).unwrap();
+    assert!(!copy.is_empty());
+    assert_ne!(copy, b"external");
+    assert_eq!(fs::read(path).unwrap(), b"external");
+}
+
+#[test]
+fn recovery_saves_edited_loose_scripts_even_if_the_project_changed() {
+    let world = World::named("containers");
+    world.run("duplicate c0000 c0001");
+    assert!(world.save().failed.is_empty());
+    let path = world.folder.join("project/chr/c0001.esd.dcx");
+    let initial = fs::read(&path).unwrap();
+    let file = world.open("c0001", "c0001");
+    world.change(file, |esd| esd.header_mut().unk70 = 87).unwrap().unwrap();
+    fs::write(&path, b"external").unwrap();
+    let folder = redirect(&world);
+    assert!(world.save().failed.is_empty());
+    assert_ne!(fs::read(folder.join("chr/c0001.esd.dcx")).unwrap(), initial);
+    assert_eq!(fs::read(path).unwrap(), b"external");
+}
+
+#[test]
+fn recovery_of_changed_script_bytes_requires_the_original_member_identities() {
+    for renamed in [true, false] {
+        let world = World::named("binders");
+        let mut binder = read_file::<Bnd4>(&world.files()[&format!("game/{TALK}")]).unwrap().0;
+        let path = world.folder.join("project").join(TALK);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        binder.files.truncate(1);
+        fs::write(&path, binder.to_bytes().unwrap()).unwrap();
+        let file = world.open(M30, "t300010");
+        world.change(file, |esd| esd.header_mut().unk70 = 5).unwrap().unwrap();
+        if renamed {
+            binder.files[0].name = Some("t300011.esd".to_owned());
+        }
+        let mut other = read_file::<Esd>(&binder.files[0].bytes).unwrap().0;
+        other.unk70 = 8;
+        binder.files[0].bytes = other.to_bytes().unwrap();
+        let external = binder.to_bytes().unwrap();
+        fs::write(&path, &external).unwrap();
+        let copy = redirect(&world).join(TALK);
+        let report = world.save();
+        assert_eq!(fs::read(&path).unwrap(), external);
+        if renamed {
+            assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+            assert!(!copy.exists());
+        } else {
+            assert!(report.failed.is_empty());
+            let entries = entries_of(&fs::read(copy).unwrap());
+            assert_eq!(read_file::<Esd>(&entries[0].bytes).unwrap().0.unk70, 5);
+        }
+    }
+}
+
+#[test]
+fn recovery_preserves_a_newer_sibling_that_has_no_local_changes() {
+    for (after_save, undo) in [(false, false), (true, false), (false, true), (true, true)] {
+        let world = World::named("binders");
+        let path = world.folder.join("project").join(TALK);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        let mut binder = read_file::<Bnd4>(&world.files()[&format!("game/{TALK}")]).unwrap().0;
+        binder.files.truncate(1);
+        let mut sibling = binder.files[0].clone();
+        sibling.id += 1;
+        sibling.name = Some("t300012.esd".to_owned());
+        binder.files.push(sibling);
+        fs::write(&path, binder.to_bytes().unwrap()).unwrap();
+        let file = world.open(M30, "t300010");
+        let sibling = world.open(M30, "t300012");
+        if after_save || undo {
+            world.change(sibling, |esd| esd.header_mut().unk70 = 4).unwrap().unwrap();
+        }
+        if after_save {
+            assert!(world.save().failed.is_empty());
+        }
+        if undo {
+            world.edit(|project| project.undo(HISTORY)).unwrap().unwrap();
+            if after_save {
+                world.edit(|project| project.redo(HISTORY)).unwrap().unwrap();
+            }
+        }
+        world.change(file, |esd| esd.header_mut().unk70 = 5).unwrap().unwrap();
+        let mut binder = read_file::<Bnd4>(&fs::read(&path).unwrap()).unwrap().0;
+        let mut other = read_file::<Esd>(&binder.files[1].bytes).unwrap().0;
+        other.unk70 = 8;
+        let newer = other.to_bytes().unwrap();
+        binder.files[1].bytes.clone_from(&newer);
+        let live = binder.to_bytes().unwrap();
+        fs::write(&path, &live).unwrap();
+        let copy = redirect(&world).join(TALK);
+        assert!(world.save().failed.is_empty());
+        assert_eq!(fs::read(&path).unwrap(), live);
+        let recovered = entries_of(&fs::read(copy).unwrap());
+        assert_eq!(read_file::<Esd>(&recovered[0].bytes).unwrap().0.unk70, 5);
+        assert_eq!(recovered[1].bytes, newer);
+    }
+}
+
+#[test]
+fn recovery_wont_claim_a_planned_deletion_was_safely_copied() {
+    let world = World::named("containers");
+    let doc = world.container("m99_00_00_00.talkesdbnd");
+    let path = world.folder.join("project/script/talk/m99_00_00_00.talkesdbnd.dcx");
+    let before = fs::read(&path).unwrap();
+    delete_container(&world.cx(), 0, doc).unwrap();
+    let _folder = redirect(&world);
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1);
+    assert!(!world.unsaved().is_empty());
+    assert_eq!(fs::read(path).unwrap(), before);
+}
+
+#[cfg(unix)]
+#[test]
+fn recovery_copy_of_damaged_comments_is_rechecked_before_publication() {
+    let world = World::named("binders");
+    let path = world.folder.join(COMMENTS);
+    let copy = world.folder.join(format!("{COMMENTS}.bak"));
+    fs::write(&path, b"{ broken").unwrap();
+    let file = world.open(M30, "t300010");
+    let block = world.block(file, "1", "0");
+    let original = path.clone();
+    hook(&world, move |written| {
+        if written.ends_with(".json") {
+            fs::rename(&copy, copy.with_extension("old")).unwrap();
+            std::os::unix::fs::symlink(&original, &copy).unwrap();
+        }
+        Ok(())
+    });
+    assert!(set_comment(&world.cx(), block, "mine").is_err());
+    assert_eq!(fs::read(&path).unwrap(), b"{ broken");
+    assert!(!world.unsaved().is_empty());
+}
+
 #[test]
 fn delete_and_revert_leave_replaced_project_files_in_place() {
     for (map, already_open) in [("m31_00_00_00.talkesdbnd", true), ("m99_00_00_00.talkesdbnd", false)] {
@@ -1038,6 +1210,31 @@ fn a_link_to_the_damaged_comments_is_not_a_recovery_copy() {
 }
 
 #[test]
+fn a_damaged_comments_file_waits_if_its_copy_is_replaced_during_save() {
+    let world = World::named("binders");
+    let path = world.folder.join(COMMENTS);
+    fs::write(&path, b"{ broken").unwrap();
+    let file = world.open(M30, "t300010");
+    let block = world.block(file, "1", "0");
+    let backup = world.folder.join(format!("{COMMENTS}.bak"));
+    hook(&world, move |written| {
+        if written.ends_with(".json") {
+            fs::write(&backup, b"another copy").unwrap();
+        }
+        Ok(())
+    });
+    assert_eq!(set_comment(&world.cx(), block, "new").unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&path).unwrap(), b"{ broken");
+    assert!(!world.unsaved().is_empty());
+    hook(&world, |_| Ok(()));
+    assert!(world.save().failed.is_empty());
+    assert_eq!(world.files()[&format!("{COMMENTS}.bak")], b"another copy");
+    assert_eq!(world.files()[&format!("{COMMENTS}.bak.1")], b"{ broken");
+    let json: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    assert_eq!(json["t300010"]["1"]["0"], "new");
+}
+
+#[test]
 fn a_later_comments_file_survives_an_edit_and_a_retry_uses_the_original_anchors() {
     let world = World::named("binders");
     let file = world.open(M30, "t300010");
@@ -1056,6 +1253,54 @@ fn a_later_comments_file_survives_an_edit_and_a_retry_uses_the_original_anchors(
     let json: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
     assert_eq!(json["t300010"]["1"]["0"], "mine");
     assert!(world.unsaved().is_empty());
+}
+
+fn assert_comment_status(world: &World, changed: bool) {
+    let doc = world.container(M30);
+    let list = world.call("esd/containers", Value::Null);
+    let container = list["containers"].as_array().unwrap().iter().find(|info| info["container"] == doc.0).unwrap();
+    assert_eq!(container["isUnsaved"], changed);
+    world.read(|project, _| {
+        let files = project.shared.list_source("esd/view-files").unwrap();
+        let rows = files.rows(project, &json!({ "view": 0 }), &[doc.0]).unwrap();
+        assert_eq!(rows[0].cells[4], if changed { "*" } else { "" });
+    });
+    let expected: Vec<_> = changed.then(|| format!("/{TALK}")).into_iter().collect();
+    assert_eq!(world.unsaved(), expected);
+}
+
+#[test]
+fn reverting_a_failed_comment_edit_clears_the_conflict_without_replacing_the_external_file() {
+    let world = World::named("binders");
+    let file = world.open(M30, "t300010");
+    let block = world.block(file, "1", "0");
+    let original = world.comment(block).unwrap();
+    let external = br#"{"t300010":{"1":{"0":"their change"}}}"#;
+    let path = world.folder.join(COMMENTS);
+    fs::write(&path, external).unwrap();
+    assert_eq!(set_comment(&world.cx(), block, "mine").unwrap_err().code, ErrorCode::Conflict);
+    assert_comment_status(&world, true);
+    set_comment(&world.cx(), block, &original).unwrap();
+    assert_comment_status(&world, false);
+    assert_eq!(world.save(), SaveReport::default());
+    assert_eq!(fs::read(path).unwrap(), external);
+}
+
+#[test]
+fn reverting_a_failed_comment_edit_leaves_a_damaged_file_in_place() {
+    let world = World::named("binders");
+    fs::write(world.folder.join(COMMENTS), "{ damaged").unwrap();
+    let file = world.open(M30, "t300010");
+    let block = world.block(file, "1", "0");
+    let before = world.files();
+    hook(&world, |_| Err(AppError::refused("no backup")));
+    assert_eq!(set_comment(&world.cx(), block, "mine").unwrap_err().code, ErrorCode::Refused);
+    assert_comment_status(&world, true);
+    hook(&world, |_| Ok(()));
+    set_comment(&world.cx(), block, "").unwrap();
+    assert_comment_status(&world, false);
+    assert_eq!(world.save(), SaveReport::default());
+    assert_eq!(world.files(), before);
 }
 
 #[test]

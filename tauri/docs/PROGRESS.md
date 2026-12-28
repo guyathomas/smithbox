@@ -189,6 +189,11 @@ to the same resource. Renamed or repeated members should stop it.
 Try W51 with a raw BND3 or BND4 under a compressed filename. A checked save keeps the plain
 companion in sync. An independent project copy must block a conflicting save.
 
+## Undo and recovery in Talk Script
+
+For G184, try undoing a script edit after another program changes the same binder. Check the
+saved contents, comment markers and the list of unsaved files. All 41 bank tests passed.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

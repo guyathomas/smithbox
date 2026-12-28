@@ -244,11 +244,6 @@ pub(super) fn read(reading: &Reading, container: &str) -> ReadComments {
 }
 
 impl Sidecar {
-    /// A comment was set that isn't in the file yet.
-    pub fn is_unsaved(&self) -> bool {
-        self.changes != self.saved
-    }
-
     pub fn mark_unsaved(&mut self) {
         self.changes += 1;
     }
@@ -257,7 +252,13 @@ impl Sidecar {
 impl CommentsFile {
     pub fn write(&self, files: &SaveFiles) -> Result<()> {
         let files = files.files();
-        let review = files.review_write(std::slice::from_ref(&self.path))?;
+        let mut review = files.review_write(std::slice::from_ref(&self.path))?;
+        if files.writes_redirected() {
+            // Recovery is restored by copying files. An empty object carries
+            // a pending removal without touching the original comments.
+            let json = if self.json.is_empty() { "{}" } else { &self.json };
+            return files.write_reviewed(review, &[(&self.path, json.as_bytes())], &WriteOptions::NO_COPIES);
+        }
         let old = files.project().try_read(&self.path)?;
         let damaged = old.as_deref().filter(|bytes| parse(bytes).is_err());
         if old.as_deref().map(Scripts::file) != self.expected && (damaged.is_none() || self.json.is_empty()) {
@@ -276,12 +277,11 @@ impl CommentsFile {
                 files.check_unlinked(&copy)?;
                 match files.project().try_read(&copy)? {
                     Some(existing) if &*existing != old => continue,
-                    Some(_) => break,
-                    None => {
-                        files.write_new(&copy, old)?;
-                        break;
-                    }
+                    Some(_) => {}
+                    None => files.write_new(&copy, old)?,
                 }
+                files.protect_copy(&mut review, &copy, old)?;
+                break;
             }
         }
         files.write_reviewed(review, &[(&self.path, self.json.as_bytes())], &WriteOptions::NO_COPIES)
@@ -325,12 +325,19 @@ impl EsdBank {
         }
     }
 
+    /// Only compare a clean script's comments if an edit or a failed write could have left them pending.
+    /// Setting the old text back cancels the pending write, including after an external change.
+    pub(super) fn pending_comments(&self, container: &Container) -> bool {
+        let sidecar = &container.comments;
+        sidecar.changes != sidecar.saved && !matches!(self.comments_to_save(container), Ok(None))
+    }
+
     /// The comments of a container when its file with them isn't up to date. That is also so when a block was moved or an
     /// ESD renamed; C# only looks whether a comment was set, and the others are then at the wrong places.
     pub(super) fn comments_to_save(&self, container: &Container) -> Result<Option<CommentsFile>> {
         let Sidecar { json: old, changes, .. } = &container.comments;
         let json = self.comments_json(container)?;
-        if json == *old && !container.comments.is_unsaved() {
+        if json == *old {
             return Ok(None);
         }
         Ok(Some(CommentsFile {

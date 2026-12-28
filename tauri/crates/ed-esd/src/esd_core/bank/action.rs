@@ -8,7 +8,7 @@ use sb_edit::Edit;
 use sb_fx::esd::{problems, DlseProblem};
 use sb_fx::esddlse::MAX_EVENT_ARGS;
 
-use super::containers::no_file;
+use super::containers::{no_file, ScriptChange};
 use super::{text, EsdBank, EDITOR};
 use crate::esd_core::{Editing, EsdModel, Step};
 
@@ -20,6 +20,7 @@ pub struct EsdAction {
     /// What to put in place the first time, and what it was made from.
     made: Option<(Arc<EsdModel>, Arc<EsdModel>)>,
     step: Step,
+    revision: ScriptChange,
     /// The view that it was made in. It shows what an undo or redo changes.
     view: Option<u32>,
 }
@@ -95,7 +96,8 @@ impl EsdAction {
             return Err(AppError::refused(text(project, "ESD_Des_Edit_Refused", &[&problem])));
         }
         let made = Some((Arc::new(model), old));
-        Ok(Some((Self { name, doc: file.container, file: file.id, made, step, view: None }, answer)))
+        let revision = ScriptChange::default();
+        Ok(Some((Self { name, doc: file.container, file: file.id, made, step, revision, view: None }, answer)))
     }
 
     fn swap(&mut self, project: &mut Project) -> Result<Changes> {
@@ -108,6 +110,7 @@ impl EsdAction {
             Some((mut new, _)) => swap(model, &mut new),
             None => self.step.swap(Arc::make_mut(model)),
         }
+        self.revision.swap(file);
         let mut ids = self.step.uids();
         ids.push(self.file);
         Ok(Changes { docs: vec![self.doc], ids: ChangedIds::These(ids), reveal: None })

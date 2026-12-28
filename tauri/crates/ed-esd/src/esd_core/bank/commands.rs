@@ -5,7 +5,6 @@ use std::sync::Arc;
 use ed_project::metadata_ui::alias_doc;
 use sb_contract::list::VanillaStatus;
 use sb_contract::{AppError, DocId, Project, Registry, Result};
-use sb_edit::Edit;
 use sb_project::project_model::{AliasType, ProjectModel};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -160,7 +159,7 @@ fn containers(project: &Project, (): ()) -> Result<ContainerList> {
         is_new: container.is_new(),
         in_project: container.origin == Origin::Project,
         is_reverting: container.is_reverting,
-        is_unsaved: project.documents().is_unsaved(container.doc),
+        is_unsaved: bank.is_unsaved(project, container),
     };
     Ok(ContainerList { containers: bank.containers().map(info).collect(), version: project.version() })
 }
