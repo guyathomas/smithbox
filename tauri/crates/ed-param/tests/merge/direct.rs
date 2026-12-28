@@ -109,6 +109,17 @@ fn a_direct_regulation_export_cannot_inherit_an_unreviewed_binder_entry() {
     world.run("param/merge/export", delta).unwrap();
     let patch = DeltaPatch::read(&world.file("patches/reviewed.json")).unwrap();
     assert_eq!(patch.params[0].name, "EquipParamAccessory");
+
+    // A regulation built from two delta patches also relies on the game's param bank.
+    fs::copy(world.folder.join("patches/reviewed.json"), world.folder.join("patches/copy.json")).unwrap();
+    let args = json!({"kind":"Deltas","patches":["reviewed","copy"],"strategy":"StopOnConflict"});
+    let id = world.run("param/merge/analyse", args).unwrap();
+    let review = |name: &str| {
+        world.run("param/merge/review-export", json!({"id":id,"name":world.folder.join(name),"regulation":true}))
+    };
+    review("out.bin").unwrap();
+    let system = "game/param/systemparam/systemparam.parambnd.dcx";
+    assert_eq!(review(system).unwrap_err().code, ErrorCode::Invalid);
 }
 
 #[test]

@@ -10,7 +10,10 @@ The input list for regulation export includes the files used by the original gam
 participating project. This covers system, graphics and event binders as well as the loose
 Dark Souls III gameparam binder. A first loose save is protected immediately, before reopening
 the project. For project inputs the merger keeps the name of the selected regulation before
-loading the other files and checks the files found in the loaded bank.
+loading the other files and checks the files found in the loaded bank. When a game
+archive provides a file, both the header and the data file are protected. The review
+and the final write check the current project paths again. This includes a first loose
+save after analysis. An export built from delta patches also protects the game's binders.
 
 The Param Editor's merge panel analyses two or more delta patches, or regulations from projects and files. The current project's unsaved edits can take the first place in a direct merge. A source project is read from disk. The source order and output path are shared with C#.
 

@@ -142,6 +142,15 @@ fn neither_loose_source_can_be_the_reviewed_output() {
 
 #[test]
 fn the_first_loose_save_is_a_project_source_without_reopening() {
+    first_loose_save(false);
+}
+
+#[test]
+fn a_first_loose_save_after_analysis_cannot_be_replaced_by_a_regulation() {
+    first_loose_save(true);
+}
+
+fn first_loose_save(save_after_analysis: bool) {
     let world = world_of("ds3_first_loose", |_| ());
     let (mut game, compression) = regulation(&world, GAME);
     game.version = "13010000".into();
@@ -152,14 +161,22 @@ fn the_first_loose_save_is_a_project_source_without_reopening() {
     let source = format!("project/{LOOSE}");
     assert!(!world.folder.join(&source).exists());
     world.change("GameProgressParam");
-    assert!(world.save().failed.is_empty());
-    assert!(world.unsaved().is_empty());
-    assert!(world.folder.join(&source).is_file());
+    let save = || {
+        assert!(world.save().failed.is_empty());
+        assert!(world.unsaved().is_empty());
+        assert!(world.folder.join(&source).is_file());
+    };
+    if !save_after_analysis {
+        save();
+    }
 
     // The open bank was loaded from Data0.bdt. Its own first save created the loose binder.
     let args = json!({"kind":"Direct","sources":[{"kind":"File","path":other}],
         "includeProject":true,"autoUpgrade":false,"strategy":"StopOnConflict"});
     let id = task(&world, "analyse", args).unwrap();
+    if save_after_analysis {
+        save();
+    }
     let before = world.files();
     assert_eq!(review(&world, &id, OUTPUT).unwrap()["question"], Json::Null);
     assert_eq!(review(&world, &id, &source).unwrap_err().code, ErrorCode::Invalid);

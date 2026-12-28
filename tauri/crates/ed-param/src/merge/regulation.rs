@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use sb_containers::{decrypt_regulation, encrypt_regulation};
-use sb_contract::{AppError, InFile, ProjectType, Result, TaskContext};
+use sb_contract::{AppError, InFile, Project, ProjectType, Result, TaskContext};
 use sb_core::merge::other_project;
 use sb_io::SoulsFile;
 use sb_params::{parse_integer, Param};
@@ -166,6 +166,20 @@ pub(super) fn remember_input(inputs: &mut Vec<PathBuf>, path: &Path) -> Result<P
     Ok(real)
 }
 
+fn remember_source(inputs: &mut Vec<PathBuf>, source: FileSource) -> Result<()> {
+    match source {
+        FileSource::Project(file) | FileSource::GameFolder(file) => {
+            remember_input(inputs, &file)?;
+        }
+        FileSource::Archive(header) => {
+            // The VFS identifies the archive by its header. The actual param bytes are in the paired data file.
+            remember_input(inputs, &header)?;
+            remember_input(inputs, &header.with_extension("bdt"))?;
+        }
+    }
+    Ok(())
+}
+
 /// Keep all backing files, even when the project overrides only one of the game's binders.
 /// Resolve names outside the project lock as the folders can be on a network drive.
 fn protect_inputs<'a>(
@@ -174,8 +188,8 @@ fn protect_inputs<'a>(
     paths: impl IntoIterator<Item = &'a VfsPath>,
 ) -> Result<()> {
     for path in paths {
-        if let Some(FileSource::Project(file) | FileSource::GameFolder(file)) = files.source(path) {
-            remember_input(inputs, &file)?;
+        if let Some(source) = files.source(path) {
+            remember_source(inputs, source)?;
         }
     }
     Ok(())
@@ -410,9 +424,10 @@ pub fn build(cx: &TaskContext, patch: &DeltaPatch) -> Result<Vec<u8>> {
 }
 
 pub(super) fn check_output(
-    model: Option<&ProjectModel>,
+    project: Option<&Project>,
+    include_project: bool,
     words: &Localization,
-    analysis: &Analysis,
+    inputs: &[PathBuf],
     output: &Target,
 ) -> Result<()> {
     // C# protects the source names case-insensitively, even when the
@@ -428,14 +443,50 @@ pub(super) fn check_output(
         }
         Ok(())
     };
-    for input in &analysis.inputs {
+    for input in inputs {
         guard(input)?;
     }
-    if let Some(model) = model {
+    if let Some(project) = project {
+        let model = project.parts.get::<ProjectModel>()?;
         let path = VfsPath::new(regulation_path(model.descriptor.project_type))?;
         if let Some(FileSource::GameFolder(path)) = model.files.game_folder().source(&path) {
             guard(&std::path::absolute(&path).in_file(&path)?)?;
         }
+        if supports_files(model.descriptor.project_type) {
+            let banks = project.parts.get::<ParamBanks>()?;
+            let mut current = Vec::new();
+            // A regulation built from delta patches uses the game's bank too.
+            protect_inputs(&mut current, model.files.vanilla(), &banks.vanilla.source_paths())?;
+            // Saving can create an override without advancing the document versions checked by the merge.
+            if include_project {
+                protect_inputs(&mut current, model.files.project(), &banks.primary.source_paths())?;
+            }
+            for file in current {
+                if !inputs.contains(&file) {
+                    guard(&file)?;
+                }
+            }
+        }
     }
     Ok(())
+}
+
+#[test]
+fn a_game_archive_protects_both_the_header_and_the_data_file() {
+    use std::fs;
+    let folder = std::env::temp_dir().join(format!("param-merge-archive-{}", std::process::id()));
+    fs::create_dir(&folder).unwrap();
+    let header = folder.join("Data0.bhd");
+    let payload = folder.join("Data0.bdt");
+    fs::write(&header, b"index").unwrap();
+    fs::write(&payload, b"data").unwrap();
+    let mut inputs = Vec::new();
+    remember_source(&mut inputs, FileSource::Archive(header.clone())).unwrap();
+    let words = Localization::default();
+    let check = |name: &Path| check_output(None, false, &words, &inputs, &Target::at(name, &words)?);
+    check(&folder.join("merged.bdt")).unwrap();
+    for path in [header, payload] {
+        assert_eq!(check(&path).unwrap_err().code, sb_contract::ErrorCode::Invalid);
+    }
+    fs::remove_dir_all(folder).unwrap();
 }

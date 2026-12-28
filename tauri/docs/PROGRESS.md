@@ -278,6 +278,10 @@ The browser workflow for project maintenance cancels cleanup and repeats it whil
 backup files change. It checks the result on disk. Separately, all 749 tests in the Linux
 WebKit selection passed across 40 files. Chromium covers the cases that need its developer tools.
 
+A first DS3 loose save after analysis now blocks overwriting its binder. Both archive files
+are protected. Regulations built from delta patches also check the game’s active binders.
+Five DS3 tests, two Elden Ring tests and the archive pair test passed.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
