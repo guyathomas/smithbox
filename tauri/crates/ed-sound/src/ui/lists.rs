@@ -361,7 +361,7 @@ impl ListSource for SoundList {
 pub(super) struct EventList;
 
 /// `Play x2, Stop`
-pub(super) fn actions(words: &Localization, event: &Event) -> String {
+pub fn actions(words: &Localization, event: &Event) -> String {
     let (play, stop, other) = match &event.kind {
         EventKind::Fmod { is_unread: true, .. } => return "?".to_owned(),
         EventKind::Fmod { layers: 1, .. } => return words.get("SOUND_Event_Layer").to_owned(),

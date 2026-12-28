@@ -277,6 +277,11 @@ Unreadable talk entries retain their names so that the comparison can distinguis
 Sampler replacements belong to the inserted material. Undo removes the copy without touching the source.
 The Material Editor also exposes shader use counts, colour fields and stable identifiers for analysis findings.
 
+## Independent audio for previews
+
+Timeline playback can resolve a numeric event ID using the Sound Editor's index and play overlapping sounds.
+An idle voice checks the file and subsong before reusing a source. Preview voices do not take over the editor's player.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

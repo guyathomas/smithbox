@@ -31,6 +31,34 @@ pub struct SoundMatch {
 const LETTERS: &str = "abcdefgimopsvwxyz";
 
 impl SoundFiles {
+    /// Resolve the numeric ID from a Time Act or cutscene on a worker.
+    /// Prefer its category when present, then try the other categories.
+    pub fn find_event_number(
+        &self,
+        check: &dyn Fn() -> Result<()>,
+        number: u64,
+        letter: Option<char>,
+    ) -> Result<Option<SoundMatch>> {
+        let index = self.index(check)?;
+        let preferred = index.find(number, letter).into_iter().next();
+        Ok(if preferred.is_none() && letter.is_some() {
+            index.find(number, None).into_iter().next()
+        } else {
+            preferred
+        })
+    }
+
+    /// Searches the same lazily built index as the Sound Editor, outside the project lock.
+    pub fn search(
+        &self,
+        check: &dyn Fn() -> Result<()>,
+        text: &str,
+        aliases: &Aliases,
+        limit: usize,
+    ) -> Result<Vec<SoundMatch>> {
+        Ok(self.index(check)?.search(text, self, aliases, limit))
+    }
+
     pub(super) fn index(&self, check: &dyn Fn() -> Result<()>) -> Result<&SoundIndex> {
         self.index.get_or_build(check, || match self.is_wwise() {
             true => self.wwise_index(),
