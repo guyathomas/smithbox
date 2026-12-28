@@ -4,6 +4,8 @@
 list. C#: `GparamEditorScreen.cs`, `Framework/` and `GUI/` of the GPARAM Editor, without the viewport. What the edits do is in
 [script-gparam-core](script-gparam-core.md).
 
+The file list remembers whether to truncate long aliases. Hiding aliases disables the truncation control and keeps the previous choice.
+
 ## Where
 
 - `views`: `GparamViews`, a part of the project. A view has a file, a group, a field, the selected values, a search for each list
@@ -37,11 +39,12 @@ Other editors open a file with `gparam/view/<file>[/<group key>[/<field key>[/<v
 - Values have no colour for what differs from the game, as in C#. Files, groups and fields have.
 - When a panel is too narrow for a colour or vector, the list of values scrolls sideways.
 
-## Left to others
+## Related tools
 
 - The search in all files, Mass Edit and its targets in the menus: [script-gparam-search-massedit](script-gparam-search-massedit.md).
 - Copy, paste, import and export of groups, fields and values: [script-gparam-transfer](script-gparam-transfer.md).
-- The viewport, and the marks of fields that it shows: script-gparam-viewport.
+- [Viewport Preview](script-gparam-viewport.md) displays the selected GPARAM on a map. The field list menu
+  can enable tooltip notes on groups and fields used by the renderer.
 
 ## Tests
 

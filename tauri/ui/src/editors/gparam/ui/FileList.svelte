@@ -101,7 +101,7 @@
 {#snippet file(row: ListRow)}
   <span class="file">
     <VanillaMark status={row.vanilla}>{row.cells[0]}</VanillaMark>
-    <Alias text={row.cells[1] ?? ''} mode="cut" />
+    <Alias text={row.cells[1] ?? ''} mode={settings.values.GparamEditor_File_List_Truncate_Aliases ? 'cut' : 'full'} />
   </span>
 {/snippet}
 

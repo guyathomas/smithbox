@@ -56,6 +56,7 @@ async function setup(which: Which, change: Partial<GparamPanel> = {}, more: Mock
   const mock = mockBackend({
     ...lists.handlers,
     'gparam/view': () => ({ ...shown, ...change }),
+    'gparam/viewport/fields': () => [['fog', 'color']],
     'gparam/field/info': () => info,
     'gparam/files/status-version': () => 1,
     'gparam/view/search': () => null,
@@ -111,6 +112,33 @@ test('searching with the box for whole texts', async () => {
   await vi.waitFor(() =>
     expect(sent('gparam/view/search')).toEqual([{ view: 0, list: 'Files', search: { text: 'm1', exact: false } }]),
   )
+})
+
+test('the file list keeps the alias length preference while aliases are hidden', async () => {
+  const settings = { GparamEditor_File_List_Display_Aliases: true, GparamEditor_File_List_Truncate_Aliases: false }
+  const { mock, page, sent } = await setup(
+    'files',
+    {},
+    {
+      'settings/get': () => ({ ...settings }),
+      'settings/set': ({ values }) => {
+        Object.assign(settings, values)
+        mock.emit({ kind: 'settings-changed', keys: Object.keys(values) })
+        return null
+      },
+    },
+  )
+  const alias = page.getByText('Estate')
+  const options = page.getByRole('button', { name: /GPARAM_List_Options/ })
+  const toggle = screen.getByRole('menuitemcheckbox', { name: 'EDITOR_Alias_Truncate' })
+  await expect.element(alias).toHaveClass('full')
+  await options.click()
+  await toggle.click()
+  await expect.element(alias).toHaveClass('cut')
+  expect(sent('settings/set')).toEqual([{ values: { GparamEditor_File_List_Truncate_Aliases: true } }])
+  await screen.getByRole('menuitemcheckbox', { name: 'GPARAM_FileList_Alias_Toggle_Show' }).click()
+  await expect.element(toggle).toHaveAttribute('aria-disabled', 'true')
+  await expect.element(toggle).toHaveAttribute('aria-checked', 'true')
 })
 
 test('copying a file under another name', async () => {

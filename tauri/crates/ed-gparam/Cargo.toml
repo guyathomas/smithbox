@@ -17,6 +17,9 @@ sb-fields.workspace = true
 sb-containers.workspace = true
 sb-io.workspace = true
 sb-scripts.workspace = true
+ed-map.workspace = true
+sb-render.workspace = true
+sb-viewport = { path = "../sb-viewport" }
 indexmap.workspace = true
 parking_lot.workspace = true
 serde.workspace = true

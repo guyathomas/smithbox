@@ -1327,6 +1327,7 @@ name = "ed-gparam"
 version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
+ "ed-map",
  "indexmap",
  "parking_lot",
  "sb-containers",
@@ -1336,8 +1337,10 @@ dependencies = [
  "sb-fields",
  "sb-io",
  "sb-project",
+ "sb-render",
  "sb-scripts",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "tracing",

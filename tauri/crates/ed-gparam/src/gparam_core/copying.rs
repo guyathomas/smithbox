@@ -106,6 +106,7 @@ pub fn copy_as(cx: &TaskContext, path: &VfsPath, name: &str) -> Result<VfsPath> 
             is_added: true,
         };
         project.parts.get_mut::<ProjectModel>()?.locator.add(vec![entry.into()]);
+        ed_map::scene::rendering::invalidate(project);
         Ok(())
     })?;
     tracing::info!("{}", words.format("GPARAM_FileList_CopyAs_Done", &[&source.name.as_str(), &new.as_str()]));
@@ -142,6 +143,10 @@ pub fn delete_copy(cx: &TaskContext, path: &VfsPath) -> Result<bool> {
     let has_vanilla = files.vanilla().exists(path);
     let open = cx.read(|project| Ok(find_open(project, path)))?;
     if has_vanilla {
+        cx.uncancellable().edit(|project| {
+            ed_map::scene::rendering::invalidate(project);
+            Ok(())
+        })?;
         if let Some(doc) = open {
             reload(cx, doc)?;
         }
@@ -151,6 +156,7 @@ pub fn delete_copy(cx: &TaskContext, path: &VfsPath) -> Result<bool> {
                 close(project, doc)?;
             }
             project.parts.get_mut::<ProjectModel>()?.locator.remove(path);
+            ed_map::scene::rendering::invalidate(project);
             project.update_unsaved();
             Ok(())
         })?;

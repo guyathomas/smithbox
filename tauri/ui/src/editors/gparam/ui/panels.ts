@@ -1,5 +1,6 @@
 import { defineParts } from '$lib/props'
-import { definePanels, defineViews } from '$lib/shell'
+import { definePanels, defineTools, defineViews } from '$lib/shell'
+import { viewportTools } from '$lib/viewport/panels/tools'
 
 defineViews('gparam', {
   list: async (api) => (await api.call('gparam/views')).views,
@@ -10,7 +11,24 @@ defineViews('gparam', {
 
 defineParts({ 'gparam-hsv': () => import('./HsvColor.svelte') })
 
+viewportTools('gparam')
+
+defineTools({
+  'gparam/preview': {
+    title: 'GPARAM_ToolWindow_View_Toggle_ViewportPreview',
+    category: 'EDITOR_ToolCategory_Viewport',
+    load: () => import('../viewport/Preview.svelte'),
+  },
+})
+
 export default definePanels({
+  'gparam/viewport': {
+    title: 'VIEWPORT_Editor_Panel',
+    dock: 'bottom',
+    size: 0.4,
+    closable: false,
+    load: () => import('../viewport/Viewport.svelte'),
+  },
   'gparam/files': {
     title: 'GPARAM_Editor_File_List',
     dock: 'left',

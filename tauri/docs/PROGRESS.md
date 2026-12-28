@@ -347,6 +347,11 @@ retrying an unavailable clip keep the requested position consistent with the act
 [Behavior viewer](packages/havok-behavior-viewer.md) resolves a selected generator to a playable character clip.
 An external collision save invalidates a pending binder load. Compare both editors on the same character in G129.
 
+## GPARAM preview
+
+[Viewport Preview](packages/script-gparam-viewport.md) shows a map with the edited lighting and weather before saving.
+Use G132 to compare values at different times of day and verify capture and undo.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

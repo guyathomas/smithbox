@@ -1,7 +1,7 @@
 # Handover: GPARAM
 
-Written on 2026-12-23 for an agent that knows nothing of the sessions before. GPARAM files hold a map's light, fog, weather and
-the like: groups of fields, each with rows of an ID, a time of day and a value.
+GPARAM files describe map lighting, fog, weather and other graphics settings. Each group contains fields with rows
+for an ID, a time of day and a value.
 
 ## State
 
@@ -11,17 +11,13 @@ the like: groups of fields, each with rows of an ID, a time of day and a value.
 | script-gparam-ui | `crates/ed-gparam`, `ui/src/editors/gparam` | written, in pull request 107 |
 | script-gparam-search-massedit | `crates/ed-gparam`, `ui/src/editors/gparam` | written, in pull request 108 |
 | script-gparam-transfer | `crates/ed-gparam`, `ui/src/editors/gparam` | written, in pull request 109 |
-| script-gparam-merge, script-gparam-reloader | `crates/ed-gparam` | not started (wave 6) |
-| script-gparam-viewport | `crates/ed-map` | not started (wave 5) |
+| script-gparam-merge | `crates/ed-gparam/src/merge` | [Merge plans and editor tools](../packages/script-gparam-merge.md) |
+| script-gparam-viewport | `crates/ed-gparam/src/viewport`, `crates/ed-map/src/scene/gparam`, `ui/src/editors/gparam/viewport` | [Map preview and lighting](../packages/script-gparam-viewport.md) |
+| script-gparam-reloader | `crates/ed-gparam` | Windows live reload remains unavailable |
 
 There is no unfinished branch. Read `docs/packages/script-gparam-core.md` for the files and edits and
 `docs/packages/script-gparam-ui.md` for the page and its commands first; the tools have files of their own there. The C# original is
 `src/Smithbox.Program/Editors/Gparam Editor/`, and `docs/map-script-2.md` says which folder belongs to which package.
-
-## Next step
-
-Nothing of wave 4 is left. script-gparam-viewport (wave 5) needs the map viewport; script-gparam-merge and script-gparam-reloader are in
-wave 6. Their tools and menu entries go into the page that is there: `ui/src/editors/gparam/ui/menus.ts` and a `panels.ts` of their own.
 
 ## What other packages have to know
 
@@ -29,9 +25,8 @@ wave 6. Their tools and menu entries go into the page that is there: `ui/src/edi
   `Tools/Merge/GparamMerge.cs`. A merge is one `project.group(..)` of `insert_*` and `set_*` edits between
   `GparamEdit::begin_merge` and `GparamEdit::end_merge`. Without those two the game ignores some merged values. The Full Mod merge
   works on files that aren't open and needs the same rule (`gparam_core/extras.rs`) for a plain `Gparam`.
-- **script-gparam-viewport, map-lighting, renderer-rendering-tool**: after a save of a GPARAM file, C# empties three caches
-  (`FogVolumeBank.ClearSettingsCache`, `GparamLightingBank.ClearCache`, `ExistingViewportEnvironment.Invalidate`). Nothing here does
-  that. Watch the documents, or use `PendingFile::on_saved`.
+- **Viewport lighting** uses unsaved documents in the GPARAM Editor. Saving, copying, deleting or merging files
+  calls `ed_map::scene::rendering::invalidate` to refresh the other views. The next worker request rebuilds the lighting bank.
 - **script-gparam-reloader** has `JSON/GparamReloaderOffsets.cs`, which isn't ported.
 
 ## Traps
@@ -43,7 +38,8 @@ wave 6. Their tools and menu entries go into the page that is there: `ui/src/edi
   `170ca5db`) have tests, but no other agent has looked at them.
 - The reference data comes from the C# classes: `parity-app/Generators/ScriptGparamCore.cs`. For a larger comparison raise the number
   of seeds there for a moment, and put the fixtures back afterwards.
-- Bloodborne has `x.gparam` and `x.gparambnd` with the same name in its list.
+- Bloodborne can have both `x.gparam` and `x.gparambnd`. Keep the selected document ID in the preview cache key
+  so changing between these files updates the light.
 - In `ed-param/src/bank/loading.rs` and `ed-text/src/text_core/loading.rs`, `load` reads the files and then puts them in place if
   no save runs at that moment. A save that begins and ends while it reads goes unnoticed, and the old content would be shown as
   saved. Found by reading, not by a test, and not fixed. `gparam_core/files.rs` and `ed-model` (`model_core/loading.rs`,
@@ -58,3 +54,5 @@ No real game file and no real Oodle library was tried. For the maintainer:
   Needs real game files, and the real Oodle library for those with Kraken. Every later GPARAM package rests on it.
 - A project whose GPARAM files were saved here opens in the C# program, and the game shows the change: one each of Bloodborne
   (`gparambnd`), Dark Souls II (`.fltparam`), and Sekiro or Elden Ring.
+- Compare the GPARAM Editor in Game mode against the Map Editor on a real map at the same time and weather.
+  Edit a light, undo it, then save a second edit and check the other view refreshes.
