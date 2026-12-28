@@ -118,7 +118,7 @@ async function setup(which: 'params' | 'rows' | 'history', change: object = {}, 
 test('selecting a row can change membership in a compound search without changing the result count', async () => {
   const { mock, row, lists } = await setup('rows', { search: 'id 1 && !selected' })
   await expect.element(row('Wolf')).toBeVisible()
-  lists.rows['param/rows'] = [{ id: 18, cells: ['1', 'Fox'] }, ...lists.rows['param/rows'].slice(1)]
+  lists.rows['param/rows'] = [{ id: 18, cells: ['1', 'Fox'] }, ...(lists.rows['param/rows'] ?? []).slice(1)]
   mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view: 0, change: 'Selection' })
   await expect.element(row('Fox')).toBeVisible()
   await expect.element(row('Wolf')).not.toBeInTheDocument()
@@ -271,7 +271,7 @@ test('changing categories refreshes an open list and actions on a repeated param
   })
   await expect.element(row('Bullet')).toBeVisible()
   lists.rows['param/params'] = [
-    ...lists.rows['param/params'],
+    ...(lists.rows['param/params'] ?? []),
     { id: 14, cells: ['Characters'], heading: true, open: true },
     { id: 15, cells: ['NpcParam*', 'NpcParam', 'NPC_PARAM_ST', '', '7'] },
   ]

@@ -286,6 +286,11 @@ The Game File Check fixture now starts with a deliberately incompatible file.
 
 The projectile navigation test now follows the repository formatter. Its workflow is unchanged.
 
+## Param browser test types
+
+All 37 Param list browser tests passed, including a change of membership with an unchanged
+search count. The UI build, formatter and type check passed after the fixture update.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
