@@ -233,7 +233,7 @@ impl<'a> Line<'a> {
         }
     }
 
-    fn new(layouts: Layouts<'a>, index: usize, instruction: &'a Instruction) -> Self {
+    pub(super) fn new(layouts: Layouts<'a>, index: usize, instruction: &'a Instruction) -> Self {
         let def = layouts.catalog.find(instruction.bank, instruction.id);
         let args = def.and_then(|def| decode(def, &instruction.arg_data, layouts.big_endian).ok());
         let flow = layouts.flow(instruction.bank, instruction.id);

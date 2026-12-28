@@ -381,13 +381,17 @@ pub struct Compiled {
 
 /// Flattens a tree of the script's lines.
 pub fn compile(script: &Script, nodes: &[Node]) -> Compiled {
-    let mut compiler = Compiler { script, compiled: Compiled::default(), exits: Vec::new() };
+    compile_with(nodes, &|index| script.lines.get(index).is_some_and(|line| line.kind == BlockKind::Skip))
+}
+
+pub(super) fn compile_with(nodes: &[Node], is_skip: &dyn Fn(usize) -> bool) -> Compiled {
+    let mut compiler = Compiler { is_skip, compiled: Compiled::default(), exits: Vec::new() };
     compiler.range(|compiler| compiler.flatten(nodes));
     compiler.compiled
 }
 
 struct Compiler<'a> {
-    script: &'a Script<'a>,
+    is_skip: &'a dyn Fn(usize) -> bool,
     compiled: Compiled,
     /// For each range that is open, the skips that leave it and where they are in the order.
     exits: Vec<Vec<(usize, usize)>>,
@@ -426,8 +430,7 @@ impl Compiler<'_> {
     }
 
     fn exit(&mut self, node: &Node) {
-        let is_skip = self.script.lines.get(node.line).is_some_and(|line| line.kind == BlockKind::Skip);
-        let Some(level) = node.exit_level.filter(|_| is_skip) else { return };
+        let Some(level) = node.exit_level.filter(|_| (self.is_skip)(node.line)) else { return };
         let at = self.position() - 1;
         // Moved to where fewer blocks are around it than it leaves, it goes to the end of the event
         let outermost = self.exits.len() - 1;

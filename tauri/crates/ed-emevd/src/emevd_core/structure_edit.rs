@@ -18,7 +18,9 @@ use ts_rs::TS;
 use super::checks::{check, ProblemKind};
 use super::control_flow::Flow;
 use super::script::{range_of, BlockKind, Layouts, Line, Script};
-use super::structure::{compile, decompile, lines_of, structured_lines, Compiled, Node, NodeKind, Part, Row, RowKind};
+use super::structure::{
+    compile_with, decompile, lines_of, structured_lines, Compiled, Node, NodeKind, Part, Row, RowKind,
+};
 
 /// One of the lists of nodes in a tree: a part of the block that a line heads, or the event itself. It stays the same when nodes
 /// before it are moved.
@@ -343,10 +345,35 @@ impl<'a> TreeEdit<'a> {
     /// Puts a copy of each unit right after it.
     pub fn duplicate(&mut self, leads: &[usize]) -> bool {
         let params = params_of(self.script.event);
-        for lead in leads {
+        let mut leads = leads.iter().peekable();
+        while let Some(lead) = leads.next() {
             let Some(unit) = self.unit(*lead) else { continue };
-            let lines = lines_of(unit.of(&self.tree)).into_iter();
-            let nodes = self.add(lines.filter_map(|line| ClipLine::of(self.script, &params, line)).collect());
+            let source = unit.of(&self.tree);
+            let Some(head) = source.first() else { continue };
+            // Several selected conditions can belong to the same block. Every copy
+            // would be spliced into the very same gap, shifting all previous copies.
+            // Keep their line numbers and last-copy-first order with a single splice.
+            let belongs =
+                |line: &&usize| head.line == **line || head.else_line == Some(**line) || head.conditions.contains(line);
+            let mut copies = 1;
+            while leads.next_if(belongs).is_some() {
+                copies += 1;
+            }
+            let lines = lines_of(source).into_iter();
+            let clip: Vec<_> = lines.filter_map(|line| ClipLine::of(self.script, &params, line)).collect();
+            let first = self.script.lines.len() + self.added.len();
+            let width = clip.len();
+            for _ in 1..copies {
+                self.added.extend_from_slice(&clip);
+            }
+            self.added.extend(clip);
+            let nodes = (0..copies)
+                .rev()
+                .flat_map(|copy| {
+                    let start = first + width * copy;
+                    (start..start + width).map(Node::line)
+                })
+                .collect();
             insert(&mut self.tree, unit.list, Some(unit.index + unit.count), nodes);
         }
         !self.added.is_empty()
@@ -502,27 +529,33 @@ impl<'a> TreeEdit<'a> {
     pub fn finish(&self) -> EditResult {
         let old = self.script.event;
         let count = old.instructions.len();
-        // All lines, for the kinds of the new ones
-        let all = Event {
-            instructions: old
-                .instructions
-                .iter()
-                .cloned()
-                .chain(self.added.iter().map(ClipLine::instruction))
-                .collect(),
-            // One that points past the end must not belong to a new line now
-            parameters: old.parameters.iter().filter(|param| line_of(param, count).is_some()).cloned().collect(),
-            ..Event::default()
-        };
-        let all = Script::new(self.script.layouts, &all);
-        let Compiled { order, skip_counts } = compile(&all, &self.tree);
-        let positions: HashMap<usize, usize> = order.iter().enumerate().map(|(at, line)| (*line, at)).collect();
+        // Only a skip needs its arguments decoded to flatten the tree. Reuse the original lines
+        // and keep the new ones separate, beyond the reach of old, out-of-range parameters.
+        let layouts = self.script.layouts;
+        let added: Vec<_> = self.added.iter().map(ClipLine::instruction).collect();
+        let skips: HashMap<_, _> = added
+            .iter()
+            .enumerate()
+            .filter(|(_, item)| matches!(layouts.flow(item.bank, item.id), Flow::Skip(_)))
+            .map(|(index, item)| (count + index, Line::new(layouts, count + index, item)))
+            .collect();
+        let line_at = |index| self.script.lines.get(index).or_else(|| skips.get(&index));
+        let Compiled { order, skip_counts } =
+            compile_with(&self.tree, &|index| line_at(index).is_some_and(|line| line.kind == BlockKind::Skip));
+        let mut positions = vec![None; count + added.len()];
+        for (at, &index) in order.iter().enumerate() {
+            positions[index] = Some(at);
+        }
 
         let mut result = EditResult {
-            instructions: order.iter().map(|line| all.lines[*line].instruction.clone()).collect(),
+            instructions: order
+                .iter()
+                .map(|&line| old.instructions.get(line).unwrap_or_else(|| &added[line - count]).clone())
+                .collect(),
             ..EditResult::default()
         };
-        for (at, line) in order.iter().map(|line| &all.lines[*line]).enumerate() {
+        for (at, &index) in order.iter().enumerate() {
+            let Some(line) = line_at(index) else { continue };
             if line.kind != BlockKind::Skip || line.flow_is_param() {
                 continue;
             }
@@ -531,7 +564,7 @@ impl<'a> TreeEdit<'a> {
                 // To the same line as before, or the next one that is left
                 (None, Some(old)) if line.index < count => {
                     let targets = line.index.saturating_add(1).saturating_add(old)..count;
-                    let target = targets.filter_map(|target| positions.get(&target)).next().copied();
+                    let target = targets.filter_map(|target| positions[target]).next();
                     target.unwrap_or(order.len()).checked_sub(at + 1)
                 }
                 _ => None,
@@ -553,11 +586,11 @@ impl<'a> TreeEdit<'a> {
         }
 
         let kept = old.parameters.iter().filter_map(|param| {
-            let at = positions.get(&line_of(param, count)?)?;
-            Some(Parameter { instruction_index: *at as i64, ..param.clone() })
+            let at = positions[line_of(param, count)?]?;
+            Some(Parameter { instruction_index: at as i64, ..param.clone() })
         });
         let added = self.added.iter().enumerate().flat_map(|(index, line)| {
-            let at = positions.get(&(count + index)).copied();
+            let at = positions[count + index];
             line.params.iter().filter_map(move |param| Some(param.at(at?)))
         });
         result.parameters = kept.chain(added).collect();
@@ -629,15 +662,15 @@ pub fn finish_checked<'e>(
     edit: &TreeEdit,
     find_event: &dyn Fn(i64) -> Option<&'e Event>,
 ) -> std::result::Result<EditResult, Refusal> {
-    let result = edit.finish();
+    let mut result = edit.finish();
     if let Some((line, count)) = result.overflows.first() {
         return Err(Refusal::Overflow { line: *line, count: *count });
     }
     let script = edit.script;
     let event = Event {
         id: script.event.id,
-        instructions: result.instructions.clone(),
-        parameters: result.parameters.clone(),
+        instructions: result.instructions,
+        parameters: result.parameters,
         ..Event::default()
     };
     let is_new = |line: Option<usize>| {
@@ -645,6 +678,8 @@ pub fn finish_checked<'e>(
     };
     let before = check(script, Some(find_event), None);
     let after = check(&Script::new(script.layouts, &event), Some(find_event), None);
+    result.instructions = event.instructions;
+    result.parameters = event.parameters;
     let count = |kind| before.iter().filter(|problem| problem.kind == kind).count();
     let mut worse: Vec<(ProblemKind, usize)> = Vec::new();
     for problem in after.iter().filter(|problem| !is_new(problem.line)) {

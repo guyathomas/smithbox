@@ -98,6 +98,9 @@ The timeline drag test advances animation frames until the scroll limit and chec
 Game File Check waits for a fresh reply after a reload. The code editor checks nested folds, shortcuts and the menu
 separately and verifies the document remains unchanged after each.
 
+Editing long event scripts reuses the input size for repeated calls in a single check and preserves the
+selection order when duplicating blocks. The original time limits and C# parity assertions still apply.
+
 ## Not merged
 
 Nothing is waiting: every package that was started is merged.
