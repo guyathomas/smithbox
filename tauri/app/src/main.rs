@@ -25,6 +25,9 @@ fn main() {
     if let Some(code) = mcp_host::capture(env::args_os().skip(1), version, headless::host) {
         process::exit(code.into());
     }
+    if let Some(code) = headless::capture_models(env::args_os().skip(1), headless::host) {
+        process::exit(code.into());
+    }
 
     let shared = Shared::default();
     sb_settings::load_all(&shared);

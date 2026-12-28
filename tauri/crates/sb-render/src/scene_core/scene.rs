@@ -150,6 +150,10 @@ impl RenderScene {
         self.set(id.set).entry(id).map(|entry| &entry.renderable)
     }
 
+    pub(crate) fn has_wireframe(&self, id: RenderableId) -> bool {
+        self.set(id.set).entry(id).is_some_and(|entry| entry.wireframe.is_some())
+    }
+
     /// Lets `change` change it. False if it is gone.
     pub fn update(&mut self, id: RenderableId, change: impl FnOnce(&mut Renderable)) -> bool {
         let set = &mut self.sets[id.set as usize];

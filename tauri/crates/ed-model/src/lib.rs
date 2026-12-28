@@ -13,6 +13,7 @@ pub mod model_edits;
 pub mod preview;
 pub mod scene;
 pub mod search_massedit;
+pub mod snapshots;
 pub mod transfer_export;
 pub mod ui_lists;
 pub mod ui_props;
@@ -25,6 +26,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-model/edge", edge::register);
     r.module("ed-model/grass", grass::register);
     r.module("ed-model/scene", scene::register);
+    r.module("ed-model/snapshots", snapshots::register);
     r.module("ed-model/preview", preview::register);
     r.module("ed-model/model_edits", model_edits::register);
     r.module("ed-model/check_diff", check_diff::register);
