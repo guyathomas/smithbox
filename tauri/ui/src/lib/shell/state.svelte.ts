@@ -198,14 +198,14 @@ class Shell {
     return true
   }
 
-  #selecting: { editor: string | undefined } | undefined
+  #selecting: { project: ProjectId; editor: string | undefined; confirmed: boolean } | undefined
 
   select(project: ProjectId) {
     return this.#show(project)
   }
 
   async #show(project: ProjectId, editor?: string) {
-    const request = { editor }
+    const request = { project, editor, confirmed: false }
     // A later choice of editor cancels the link's focus. A later choice of project
     // replaces the whole request, even when returning to the project still on screen.
     if (project !== this.selected || this.#selecting) {
@@ -242,6 +242,14 @@ class Shell {
   }
 
   #setOpen(open: OpenProjectInfo[], selected: ProjectId | null) {
+    const pending = this.#selecting
+    if (pending) {
+      // Events can arrive before project/select returns. Once its selection has been seen,
+      // a different selection supersedes it even when the original project stays open.
+      const loaded = open.some(({ id, state }) => id === pending.project && state === 'Loaded')
+      if (!loaded || (pending.confirmed && selected !== pending.project)) this.#selecting = undefined
+      else if (selected === pending.project) pending.confirmed = true
+    }
     this.open = open
     this.selected = selected
     const there = new Set(open.map((project) => project.id))

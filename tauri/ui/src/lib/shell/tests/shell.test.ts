@@ -513,6 +513,47 @@ test.each(['settings', 'another project', 'the current project'])(
   },
 )
 
+test.each(['closed', 'reloading', 'replaced'])(
+  'a late project selection cannot bring a %s project back to the front',
+  async (change) => {
+    await start((program) => {
+      program.addProject('One')
+      program.addProject('Two')
+    })
+    const [one, two] = shell.open
+    let release!: () => void
+    const gate = new Promise<void>((resolve) => (release = resolve))
+    program.mock.use({
+      'project/select': async ({ project }) => {
+        program.selected = project
+        // A reply can arrive after newer project events, even if the original event was missed.
+        if (change === 'replaced') program.changed()
+        await gate
+        return null
+      },
+    })
+    const pending = shell.select(one!.id)
+    try {
+      await vi.waitFor(() => expect(program.selected).toBe(one!.id))
+      if (change === 'replaced') {
+        await vi.waitFor(() => expect(shell.selected).toBe(one!.id))
+        program.addProject('Three')
+      } else {
+        program.open = change === 'closed' ? [two!] : [{ ...one!, state: 'Loading' }, two!]
+        program.selected = two!.id
+      }
+      program.changed()
+      // The automatic project/list refresh waits on the in-flight edit, while events arrive directly.
+      expect(shell.selected).toBe(program.selected)
+    } finally {
+      release()
+    }
+    await pending
+    expect(shell.selected).toBe(program.selected)
+    expect(shell.open.some(({ id, state }) => id === shell.selected && state === 'Loaded')).toBe(true)
+  },
+)
+
 test('two projects are open at once, each with its own panels', async () => {
   await start((program) => {
     program.addProject('One', ['param', 'text'])

@@ -346,6 +346,12 @@ The browser test now checks both rows with ID 100. The first is selected and
 the second remains unselected after opening Param. The Projectile and FaceGen
 workflows passed with the headless backend on Linux. See G179.
 
+## Project replies after close and reload
+
+A reply to an older project selection is ignored if that project has closed,
+is loading again, or has been replaced. All 40 shell tests passed, including
+these three cases. See G180.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
