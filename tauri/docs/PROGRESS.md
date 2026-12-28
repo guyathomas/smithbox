@@ -6,7 +6,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
 **Current progress**
 
-215 of 262 packages are implemented. The merge tools have 9 of their nine planned packages.
+215 of 262 packages are implemented, including all nine merge tools.
 
 **Next:** [plan-remaining.md](plan-remaining.md) has what is left, in order. The maintainer's checks on Windows come later and hold up nothing
 (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
@@ -79,6 +79,12 @@ Shared by several areas:
 - The arithmetic of .NET's `System.Numerics`, `sb_io::numerics`: merged, #9
 - Additions of a crate without an editor to each project, the mark of automatic saves, and overlays above the editors: merged, #12
 - How every editor reads and compresses the games' files: `containers_game`, `read_options`, `save_compression` and `compress_for_save` in `sb_project::project_model`
+
+## Local checks
+
+The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
+The capture-mode test validates the elapsed time in the log, including runs taking ten seconds or more.
+A Vulkan driver supplied through the environment enables the same required graphics tests as a system installation.
 
 ## Not merged
 

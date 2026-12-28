@@ -82,13 +82,14 @@ const panel = (id: string) => shown()?.querySelector<HTMLElement>(`[data-panel="
 const rail = () => [...document.querySelectorAll<HTMLElement>('[data-rail]')].map((one) => one.dataset.rail)
 const show = async (editor: string, first: string) => {
   shell.activate(editor)
-  await vi.waitFor(() => expect(panel(first)?.childElementCount).toBeGreaterThan(0))
+  // Activating the editor mounts its dock before the panel's module has loaded.
+  await vi.waitFor(() => expect(panel(first)?.childElementCount).toBeGreaterThan(0), { timeout: 10_000 })
 }
 const button = (name: string) => page.getByRole('button', { name, exact: true })
 
 const contains = (locator: Locator, text: string) =>
-  // The component may still be loading, which takes long beside a build
-  vi.waitFor(() => expect(locator.element().textContent).toContain(text), { timeout: 10_000 })
+  // Avoid formatting the entire shell as a missing-element error while the module loads.
+  vi.waitFor(() => expect(locator.query()?.textContent ?? '').toContain(text), { timeout: 10_000 })
 
 function press(target: EventTarget, code: string, how: KeyboardEventInit = {}) {
   const event = new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true, composed: true, ...how })
@@ -290,6 +291,7 @@ test('panels begin under others', async () => {
     await vi.waitFor(() => expect(box('second').top).toBeGreaterThan(box('first').top))
     expect(box('second').left).toBe(box('first').left)
   } finally {
+    stop()
     for (const id of ['first', 'second', 'third', 'main']) panels.delete(`text/${id}`)
   }
 })
@@ -470,6 +472,8 @@ test('an editor has other pages for some games', async () => {
     expect(shell.toolsOf('text', one!.id)).toEqual([])
     await vi.waitFor(() => expect(Object.keys(JSON.parse(program.layout!).editors)).toContain('words'))
   } finally {
+    // The other project's hidden panels still depend on this registration.
+    stop()
     pages.clear()
     tools.delete('words/count')
     for (const id of ['words/all', 'words/tools']) panels.delete(id)
