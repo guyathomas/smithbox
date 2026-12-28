@@ -1363,6 +1363,86 @@ fn the_time_act_of_a_behavior_file_stays() {
 }
 
 #[test]
+fn a_delayed_copy_keeps_the_users_newer_animation_selection() {
+    let world = unread();
+    world.show("c3000");
+    world.select(world.animation("c3000", 3000).uid, &[]);
+    world.edit(|project| TimeActEditor.navigate(project, &["copyanim", "c3001", "3000", "3900"]));
+    let chosen = world.animation("c3000", 3001);
+    world.select(chosen.uid, &[chosen.events[0].uid]);
+    let before = world.selected(VIEW);
+    read(&world.cx(), VIEW).unwrap();
+    assert_eq!(world.animation("c3001", 3900).data.id, 3900, "the requested edit still runs");
+    assert_eq!(world.selected(VIEW), before);
+}
+
+#[test]
+fn copying_into_an_open_source_focuses_its_owner_after_success() {
+    let world = unread();
+    world.show("c3001");
+    let second = world.edit(TimeActViews::open);
+    let active = || world.read(|project, _| project.parts.get::<TimeActViews>().unwrap().active());
+    let copy = |id| {
+        world.host.edit_project(world.id, |project| TimeActEditor.navigate(project, &["copyanim", "c3001", "3000", id]))
+    };
+    assert!(copy("777003000").is_err(), "there is no such time act");
+    assert_eq!(active(), second);
+    copy("3900").unwrap();
+    assert_eq!(active(), VIEW);
+    assert_eq!(world.selected(VIEW).animation, Some(world.animation("c3001", 3900).uid));
+    assert_eq!(world.selected(second).source, None);
+}
+
+#[test]
+fn a_delayed_copy_does_not_redirect_a_new_owner_of_its_source() {
+    let world = unread();
+    world.edit(|project| TimeActEditor.navigate(project, &["copyanim", "c3001", "3000", "3900"]));
+    let second = world.edit(TimeActViews::open);
+    let source = world.source("c3001");
+    world.edit(|project| TimeActViews::select_source(project, second, source));
+    tae_data::open_source(&world.cx(), source).unwrap();
+    let chosen = world.animation("c3001", 3000);
+    world.edit(|project| TimeActViews::select_animation(project, second, Some(chosen.uid)));
+    let before = world.selected(second);
+    read(&world.cx(), VIEW).unwrap();
+    let added = world.animation("c3001", 3900);
+    assert_eq!(added.data.id, 3900);
+    assert_eq!(world.selected(second), before);
+    world.edit(|project| project.undo(history(second))).unwrap();
+    world.edit(|project| project.redo(history(second))).unwrap();
+    assert_eq!(world.selected(second).animation, Some(added.uid));
+}
+
+#[test]
+fn a_newer_link_can_keep_the_same_source_and_selection() {
+    let world = unread();
+    let select = |id| world.edit(|project| TimeActEditor.navigate(project, &["select", "c3000", id]));
+    select("3000");
+    select("3001");
+    read(&world.cx(), VIEW).unwrap();
+    let before = world.selected(VIEW);
+    assert_eq!(before.animation, Some(world.animation("c3000", 3001).uid));
+
+    world.edit(|project| TimeActEditor.navigate(project, &["copyanim", "c3001", "3000", "3900"]));
+    select("3001");
+    read(&world.cx(), VIEW).unwrap();
+    assert_eq!(world.animation("c3001", 3900).data.id, 3900);
+    assert_eq!(world.selected(VIEW), before);
+}
+
+#[test]
+fn a_closed_view_does_not_redirect_its_delayed_copy_to_an_empty_tab() {
+    let world = unread();
+    let second = world.edit(TimeActViews::open);
+    world.edit(|project| TimeActEditor.navigate(project, &["copyanim", "c3001", "3000", "3900"]));
+    world.edit(|project| TimeActViews::close(project, second));
+    let before = world.selected(VIEW);
+    read(&world.cx(), VIEW).unwrap();
+    assert_eq!(world.animation("c3001", 3900).data.id, 3900, "the requested edit still runs");
+    assert_eq!(world.selected(VIEW), before);
+}
+
+#[test]
 fn links_are_followed_in_order() {
     let world = unread();
     let follow = |link: &str| {

@@ -479,6 +479,12 @@ A link to the original damaged file cannot preserve its contents. The editor
 keeps the edit available until an independent backup can be made. The regression
 failed before this change and passed with the other four comment cases.
 
+## Time Act copies across tabs
+
+A delayed copy completes without redirecting a different selection. A new link
+can retry a read while the displayed source stays the same. Seven edit tests,
+three command tests and 21 Chromium tests passed. See G181 and G182.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

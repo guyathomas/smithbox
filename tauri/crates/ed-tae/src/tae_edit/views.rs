@@ -38,6 +38,8 @@ impl Default for TimeActViews {
 #[derive(Debug, Clone, Default)]
 pub struct TimeActView {
     pub(crate) combos: crate::viewport::combo::Plans,
+    /// Only the latest link may move the selection when its source finishes loading.
+    pub(super) pending_link: Option<u32>,
     source: Option<u32>,
     entry: Option<u32>,
     animation: Option<u32>,
@@ -119,6 +121,8 @@ impl TimeActView {
     }
 
     fn set_events(&mut self, events: Vec<u32>) {
+        // Selecting an entry or animation comes through here too.
+        self.pending_link = None;
         self.events = events;
         self.changed.selection = true;
     }
@@ -270,10 +274,12 @@ impl TimeActViews {
         let name = project.parts.get::<TimeActBanks>()?.source(source)?.name.clone();
         let views = project.parts.get::<Self>()?;
         if views.get(view)?.source == Some(source) {
+            Self::view_mut(project, view)?.pending_link = None;
             return Ok(view);
         }
         if let Some(other) = views.view_of(source) {
             let request = project.new_id();
+            Self::view_mut(project, other)?.pending_link = None;
             let views = project.parts.get_mut::<Self>()?;
             views.active = other;
             views.focus = Some((source, request));
@@ -457,11 +463,15 @@ impl TimeActViews {
         Self::prune(project)
     }
 
-    /// All of them start over.
+    /// A queued edit still needs a read when its view is closed or its reveal is superseded.
+    pub(crate) fn read_request(&self, view: u32) -> Option<u32> {
+        self.waiting.iter().rev().find(|link| link.view == view)?.pending
+    }
+
     /// Whether `tae/view/read` has something to do for the view.
     pub(crate) fn is_waiting(&self, view: u32, banks: &TimeActBanks) -> bool {
         let source = self.get(view).ok().and_then(|view| banks.source(view.source?).ok());
-        source.is_some_and(|source| source.open().is_none()) || self.waiting.iter().any(|link| link.view == view)
+        source.is_some_and(|source| source.open().is_none()) || self.read_request(view).is_some()
     }
 
     /// Frame rate, graph extent or weapon-dependent links changed after

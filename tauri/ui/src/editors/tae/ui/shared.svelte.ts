@@ -48,24 +48,39 @@ export const sourcesOutdated =
     return 'rows'
   }
 
-/** The views that read, so that not every panel of one does it. */
-const reading = new Set<string>()
-/** What a view couldn't read. It isn't tried again until something else is selected. */
-const failed = new Map<string, number | null>()
+type ReadTarget = Pick<TimeActPanels, 'source' | 'readRequest'>
+
+/** A pending copy can require a read even while the same unrelated source remains visible. */
+const changed = (before: ReadTarget, now: ReadTarget) =>
+  before.source !== now.source || (now.readRequest !== undefined && now.readRequest !== before.readRequest)
+
+/** All panels of a view share one read. Repeated updates for a failed source must not start a retry loop. */
+const reading = new Map<string, ReadTarget & { refresh: Set<() => void> }>()
+const failed = new Map<string, ReadTarget>()
 
 /** Reads the source that a view shows, and follows the links that waited for it. */
-async function readShown(api: ProjectApi, view: number, { isWaiting, source }: TimeActPanels) {
+async function readShown(api: ProjectApi, view: number, panel: TimeActPanels, refresh: () => void) {
   const key = `${api.id}/${view}`
-  if (failed.get(key) !== source) failed.delete(key)
-  if (!isWaiting || reading.has(key) || failed.has(key)) return
-  reading.add(key)
+  const previous = failed.get(key)
+  if (previous && (!panel.isWaiting || changed(previous, panel))) failed.delete(key)
+  if (!panel.isWaiting || failed.has(key)) return
+  const active = reading.get(key)
+  if (active) {
+    // The backend may already have picked up the new link, so check again before starting another read.
+    if (changed(active, panel)) active.refresh.add(refresh)
+    return
+  }
+  const target = { source: panel.source, readRequest: panel.readRequest }
+  const next = new Set<() => void>()
+  reading.set(key, { ...target, refresh: next })
   try {
     await api.startTask('tae/view/read', { view }).done
   } catch (error) {
-    failed.set(key, source)
+    failed.set(key, target)
     report(error)
   } finally {
     reading.delete(key)
+    for (const update of next) update()
   }
 }
 
@@ -77,7 +92,7 @@ export function useTimeActs() {
     outdated: panelOutdated(api.id, () => view.view),
   })
   $effect(() => {
-    if (answer.value) void readShown(api, view.view, answer.value)
+    if (answer.value) void readShown(api, view.view, answer.value, answer.refresh)
   })
   return {
     api,

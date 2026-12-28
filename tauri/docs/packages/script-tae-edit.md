@@ -54,6 +54,7 @@ Rows of `tae/found` are given by an id that no later find uses again, not by the
   nothing. In C# the edit goes to the old header, which nothing shows.
 - A mass edit refuses times and byte counts that the file can't store.
 - A link that can't be followed gives an error and leaves the view as it was. C# writes some of them to the log and ignores others.
+- While a source loads, queued edits run in order. A new selection, a newer link or closing the original view prevents the older request from moving the selection when it finishes.
 - Delaying the load of a new animation isn't offered for Demon's Souls, whose files have no such flag.
 - The time act of a behbnd (Armored Core VI) can't be renamed, deleted or replaced, and no other added, by the backend too, not only by the page.
 

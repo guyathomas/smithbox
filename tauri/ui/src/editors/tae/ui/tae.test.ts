@@ -240,6 +240,44 @@ test('a source is read once, and not again when that fails', async () => {
   expect(sent('tae/view/read')).toHaveLength(1)
 })
 
+test('a new link can retry a failed read with the same source still visible', async () => {
+  const state = { isWaiting: true, readRequest: 71 }
+  const { mock, sent } = await setup(TimeActList, state, { 'tae/view/read': refuse('Missing time act') })
+  await vi.waitFor(() => expect(sent('tae/view/read')).toHaveLength(1))
+  mock.emit({ kind: 'view-changed', project: 1, editor: 'tae', view, change: 'Selection' })
+  await vi.waitFor(() => expect(sent('tae/view/panels').length).toBeGreaterThan(1))
+  expect(sent('tae/view/read')).toHaveLength(1)
+  state.readRequest++
+  mock.emit({ kind: 'view-changed', project: 1, editor: 'tae', view, change: 'Selection' })
+  await vi.waitFor(() => expect(sent('tae/view/read')).toEqual([{ view }, { view }]))
+})
+
+test.each([true, false])('a new link during a read is checked again when still waiting is %s', async (waiting) => {
+  const state = { isWaiting: true, readRequest: 81 }
+  let release!: () => void
+  const pending = new Promise<void>((resolve) => (release = resolve))
+  try {
+    const { mock, sent } = await setup(TimeActList, state, { 'tae/view/read': () => pending.then(() => null) })
+    await vi.waitFor(() => expect(sent('tae/view/read')).toHaveLength(1))
+    state.readRequest++
+    mock.emit({ kind: 'view-changed', project: 1, editor: 'tae', view, change: 'Selection' })
+    await vi.waitFor(() => expect(sent('tae/view/panels').length).toBeGreaterThan(1))
+    await userEvent.tab()
+    expect(sent('tae/view/read')).toHaveLength(1)
+    const before = sent('tae/view/panels').length
+    state.isWaiting = waiting
+    release()
+    await vi.waitFor(() => expect(sent('tae/view/panels').length).toBeGreaterThan(before))
+    if (waiting) await vi.waitFor(() => expect(sent('tae/view/read')).toHaveLength(2))
+    else {
+      await userEvent.tab()
+      expect(sent('tae/view/read')).toHaveLength(1)
+    }
+  } finally {
+    release()
+  }
+})
+
 test('the menu of a time act', async () => {
   const { row, sent } = await setup(TimeActList, {}, { 'tae/time-act/restore-animations': () => null })
   await row('a000').click({ button: 'right' })
