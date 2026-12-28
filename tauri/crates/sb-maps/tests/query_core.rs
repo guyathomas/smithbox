@@ -1159,6 +1159,35 @@ fn an_edit_finds_entries_that_moved() {
 }
 
 #[test]
+fn a_missing_duplicate_does_not_redirect_a_deletion_to_its_sibling() {
+    let game = ProjectType::BB;
+    let mut map = read(game, &map_bytes("bb/patrols"));
+    for at in 0..5 {
+        sb_fields::set(map.parts_mut().entry_mut(at).unwrap(), "PatrolInfoName", Value::Null).unwrap();
+    }
+    let world = World::new(game, &[(FIRST, &map.to_bytes().unwrap())], &[]);
+    let access = world.access(&(), None);
+    let filter = MassEditFilter { category: QueryCategory::Events, ..Default::default() };
+    let (found, _) = find(&access, &*filter.filter(None), &sources(&world, None), 0);
+    let last = found.iter().find(|entry| entry.entry.index == 5).unwrap();
+    assert_eq!(last.entry.name, "path");
+    // A different duplicate can also occupy the original position, even with the same total count.
+    sb_fields::set(map.events_mut().entry_mut(5).unwrap(), "EventID", Value::I32(50001)).unwrap();
+    let replaced = map.to_bytes().unwrap();
+    world.save(FIRST, &replaced);
+    let applied = apply_delete(&access, [last], &WriteOptions::default(), &());
+    assert_eq!((applied.applied, applied.stale, applied.written.len()), (0, 1, 0));
+    assert!(world.saved(FIRST) == replaced);
+
+    map.events_mut().remove(5);
+    let changed = map.to_bytes().unwrap();
+    world.save(FIRST, &changed);
+    let applied = apply_delete(&access, [last], &WriteOptions::default(), &());
+    assert_eq!((applied.applied, applied.stale, applied.written.len()), (0, 1, 0));
+    assert!(world.saved(FIRST) == changed);
+}
+
+#[test]
 fn an_entry_that_moved_is_the_first_with_its_name_and_type() {
     let game = ProjectType::BB;
     let map = map_bytes("bb/patrols");

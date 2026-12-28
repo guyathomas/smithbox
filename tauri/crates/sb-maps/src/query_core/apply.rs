@@ -7,7 +7,7 @@ use sb_msb::MsbEntry;
 use sb_project::project_model::names::culture_key;
 use sb_project::vfs::WriteOptions;
 
-use super::entry::{EntryKey, OpenEntry, Resolver};
+use super::entry::{EntryKey, OpenEntry, Resolved, Resolver};
 use super::plan::{Plan, PlannedChange};
 use super::references::{explain, keep_references, Place};
 use super::run::{MapAccess, MapFailure, Monitor, QueryMatch};
@@ -39,6 +39,8 @@ pub struct Applied {
 pub struct OpenEdit {
     pub map: String,
     pub entity: u32,
+    /// What the user reviewed, for checking again after taking the editor lock.
+    pub expected: EntryKey,
     pub changes: Vec<FieldChange>,
 }
 
@@ -55,6 +57,8 @@ pub struct FieldChange {
 pub struct OpenDeletion {
     pub map: String,
     pub entity: u32,
+    /// What the user reviewed, for checking again after taking the editor lock.
+    pub expected: EntryKey,
 }
 
 /// The maps of matches that aren't open, which an edit writes straight to the project, in the order of their names
@@ -84,7 +88,7 @@ pub fn apply_edit(
     }
     let edits = by_match.into_iter().filter_map(|(found, changes)| {
         let found = matches.get(found)?;
-        Some((found.map.name.as_str(), Work { key: &found.entry, changes }))
+        Some((found.map.name.as_str(), Work { found, changes }))
     });
     Applier { access, write, monitor, result: Applied::default() }.run(edits, false)
 }
@@ -97,16 +101,31 @@ pub fn apply_delete<'a>(
     write: &WriteOptions,
     monitor: &dyn Monitor,
 ) -> Applied {
-    let deletions =
-        matches.into_iter().map(|found| (found.map.name.as_str(), Work { key: &found.entry, changes: Vec::new() }));
+    let deletions = matches.into_iter().map(|found| (found.map.name.as_str(), Work { found, changes: Vec::new() }));
     Applier { access, write, monitor, result: Applied::default() }.run(deletions, true)
 }
 
 /// What to do with one entry.
 struct Work<'a> {
-    key: &'a EntryKey,
+    found: &'a QueryMatch,
     /// None to delete it.
     changes: Vec<&'a PlannedChange>,
+}
+
+impl Work<'_> {
+    fn resolve<'a>(&self, resolver: &mut Resolver<'a>) -> Option<Resolved<'a>> {
+        let key = &self.found.entry;
+        let row = resolver.for_write(key)?;
+        if key.occurrences.is_some_and(|count| count > 1) {
+            // Two duplicates can swap positions without changing their names or the size of
+            // the group. The review already holds the original fields for a mass edit.
+            let mut fields = self.found.fields.as_ref()?.iter();
+            if !fields.all(|(field, old)| sb_fields::get(row.object, &field.path).is_ok_and(|value| value == *old)) {
+                return None;
+            }
+        }
+        Some(row)
+    }
 }
 
 struct Applier<'a> {
@@ -197,18 +216,23 @@ fn state(editor: Option<&dyn EditorMaps>, map: &str) -> OpenState {
 
 fn edit_open(map: &str, open: &[OpenEntry], work: &[Work], result: &mut Applied) {
     let mut resolver = Resolver::of_open(open);
-    for Work { key, changes } in work {
-        let found = resolver.resolve(key).filter(|found| is_as_planned(found.object, changes));
+    for item in work {
+        let found = item.resolve(&mut resolver).filter(|found| is_as_planned(found.object, &item.changes));
         let Some(entity) = found.and_then(|found| found.id) else {
             result.stale += 1;
             continue;
         };
-        let changes = changes.iter().map(|change| FieldChange {
+        let changes = item.changes.iter().map(|change| FieldChange {
             path: change.field.path.clone(),
             old: change.old.clone(),
             new: change.new.clone(),
         });
-        result.edits.push(OpenEdit { map: map.to_owned(), entity, changes: changes.collect() });
+        result.edits.push(OpenEdit {
+            map: map.to_owned(),
+            expected: item.found.entry.clone(),
+            entity,
+            changes: changes.collect(),
+        });
         result.applied += 1;
     }
 }
@@ -216,10 +240,10 @@ fn edit_open(map: &str, open: &[OpenEntry], work: &[Work], result: &mut Applied)
 fn delete_from_open(map: &str, open: &[OpenEntry], work: &[Work], result: &mut Applied) {
     let mut resolver = Resolver::of_open(open);
     let mut taken = HashSet::new();
-    for Work { key, .. } in work {
-        match resolver.resolve(key).and_then(|found| found.id).filter(|id| taken.insert(*id)) {
+    for item in work {
+        match item.resolve(&mut resolver).and_then(|found| found.id).filter(|id| taken.insert(*id)) {
             Some(entity) => {
-                result.deletions.push(OpenDeletion { map: map.to_owned(), entity });
+                result.deletions.push(OpenDeletion { map: map.to_owned(), expected: item.found.entry.clone(), entity });
                 result.applied += 1;
             }
             None => result.stale += 1,
@@ -230,7 +254,7 @@ fn delete_from_open(map: &str, open: &[OpenEntry], work: &[Work], result: &mut A
 /// Where the entries are now. `None` for those that are gone.
 fn resolve_all(file: &MapFile, work: &[Work]) -> Vec<Option<Place>> {
     let mut resolver = Resolver::new(file);
-    work.iter().map(|work| Some((work.key.category, resolver.resolve(work.key)?.index))).collect()
+    work.iter().map(|item| Some((item.found.entry.category, item.resolve(&mut resolver)?.index))).collect()
 }
 
 /// Whether the fields still have the values that the changes were planned from.

@@ -83,6 +83,9 @@ pub struct EntryKey {
     pub name: String,
     pub alias: Arc<str>,
     pub id: Option<u32>,
+    /// Number of same-type, same-name entries in a saved map reviewed for mass editing.
+    /// A live entry has its own ID and an ordinary navigation result needs no count.
+    pub occurrences: Option<usize>,
 }
 
 impl EntryKey {
@@ -173,12 +176,14 @@ impl Titles {
     }
 }
 
+/// First position and number of occurrences for each name.
+type Names<'a> = HashMap<(Category, &'static str, &'a str), (usize, usize)>;
+
 /// Finds entries again in a map that may have changed since. Made once for many of them.
 pub struct Resolver<'a> {
     lists: [Vec<(Option<u32>, &'a dyn MsbEntry)>; 3],
     by_id: HashMap<u32, (Category, usize)>,
-    /// The first entry of a type with a name. Made when an entry isn't where it was.
-    by_name: Option<HashMap<(Category, &'static str, &'a str), usize>>,
+    by_name: Option<Names<'a>>,
 }
 
 /// An entry that was found again.
@@ -226,9 +231,28 @@ impl<'a> Resolver<'a> {
         }
         let is_same = |found: &Resolved| found.object.name() == key.name && found.object.kind().name == key.type_name;
         self.at(key.category, key.index).filter(is_same).or_else(|| {
-            let index = *self.names().get(&(key.category, key.type_name, key.name.as_str()))?;
+            let (index, _) = *self.names().get(&(key.category, key.type_name, key.name.as_str()))?;
             self.at(key.category, index)
         })
+    }
+
+    /// A write may follow a unique entry that moved. Never let navigation's first-name
+    /// fallback turn a missing live ID or a changed group of duplicates into another target.
+    pub(super) fn for_write(&mut self, key: &EntryKey) -> Option<Resolved<'a>> {
+        let row = self.resolve(key)?;
+        if row.object.name() != key.name || row.object.kind().name != key.type_name {
+            return None;
+        }
+        if let Some(id) = key.id {
+            return (row.id == Some(id)).then_some(row);
+        }
+        if let Some(reviewed) = key.occurrences {
+            let (_, count) = *self.names().get(&(key.category, key.type_name, key.name.as_str()))?;
+            if count != reviewed || (count > 1 && row.index != key.index) {
+                return None;
+            }
+        }
+        Some(row)
     }
 
     fn at(&self, category: Category, index: usize) -> Option<Resolved<'a>> {
@@ -236,12 +260,12 @@ impl<'a> Resolver<'a> {
         Some(Resolved { index, id, object })
     }
 
-    fn names(&mut self) -> &HashMap<(Category, &'static str, &'a str), usize> {
+    fn names(&mut self) -> &Names<'a> {
         self.by_name.get_or_insert_with(|| {
             let mut names = HashMap::new();
             for (category, list) in Category::ALL.into_iter().zip(&self.lists) {
                 for (index, (_, object)) in list.iter().enumerate() {
-                    names.entry((category, object.kind().name, object.name())).or_insert(index);
+                    names.entry((category, object.kind().name, object.name())).or_insert((index, 0)).1 += 1;
                 }
             }
             names

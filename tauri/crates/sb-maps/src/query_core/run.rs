@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::num::NonZeroUsize;
 use std::ops::ControlFlow;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed};
@@ -303,6 +303,10 @@ impl<'a> Worker<'a> {
         entries: impl Iterator<Item = Listed<'e>>,
         matches: &mut Vec<QueryMatch>,
     ) -> Result<()> {
+        // Count every sibling, including those excluded by the filter. A saved file has
+        // no persistent object IDs to distinguish entries with the same type and name.
+        let keep_counts = self.shared.filter.keep_fields();
+        let mut counts = HashMap::new();
         for (count, entry) in entries.enumerate() {
             if count % CHECK_INTERVAL == 0 {
                 self.shared.monitor.check()?;
@@ -310,10 +314,23 @@ impl<'a> Worker<'a> {
                     return Ok(());
                 }
             }
-            self.search_entry(map, entry, matches);
+            if keep_counts && entry.id.is_none() {
+                *counts.entry((entry.category, entry.object.kind().name, entry.object.name())).or_insert(0) += 1;
+            }
+            if matches.len() < self.shared.limit {
+                self.search_entry(map, entry, matches);
+            }
             if matches.len() >= self.shared.limit {
                 matches.truncate(self.shared.limit);
-                return Ok(());
+                if !keep_counts {
+                    break;
+                }
+            }
+        }
+        if !counts.is_empty() {
+            for found in matches {
+                let key = &mut found.entry;
+                key.occurrences = counts.get(&(key.category, key.type_name, key.name.as_str())).copied();
             }
         }
         Ok(())
@@ -328,7 +345,15 @@ impl<'a> Worker<'a> {
         if !filter.match_entry(&entry) {
             return;
         }
-        let key = || EntryKey { category, index, type_name, name: name.to_owned(), alias: alias.clone(), id };
+        let key = || EntryKey {
+            category,
+            index,
+            type_name,
+            name: name.to_owned(),
+            alias: alias.clone(),
+            id,
+            occurrences: None,
+        };
         let mut fields = EntryFields { entry: object, layouts: &mut self.layouts };
 
         if filter.level() == QueryLevel::Entry {

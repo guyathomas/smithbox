@@ -288,6 +288,12 @@ A project opened through an alias may use the same folder throughout a save. If 
 pointing elsewhere, file creation stops. A relative link moved to backup keeps its identity even when its target
 cannot be reached from the backup folder. Rollback puts back the link with its original spelling.
 
+## Map searches retain object identity
+
+Search results keep the map entry's type, ID when available, and the number of matching names in the file.
+Before applying a change or deletion the query engine checks that the requested entry still matches, including
+duplicate entries excluded by the filter. Open map edits carry that identity through to the editor.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
