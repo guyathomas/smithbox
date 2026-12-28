@@ -224,6 +224,11 @@ Check that each operation stops on conflict and keeps the unsaved edit.
 Try deleting one cutscene and editing a second. Recovery should keep the edit and report the
 pending removal. Four focused cases passed, including a comparison with C#.
 
+## Model save and recovery
+
+A missing edited CLM2 must leave its model unsaved even if the C# editor skipped it. All seven
+bank cases passed, including the byte comparisons for all eleven game fixture sets.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

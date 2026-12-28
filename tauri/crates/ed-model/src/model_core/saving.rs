@@ -134,6 +134,9 @@ impl Model {
         // and, for an external layer, copy the entire GEOMBND. An explicit
         // "save unmodified" still publishes the requested model.
         let attached = doc.collision_files.is_some()
+            || doc.clm2().is_some_and(Sidecar::is_changed)
+            || doc.hkxpwv().is_some_and(Sidecar::is_changed)
+            || doc.acb().is_some_and(Sidecar::is_changed)
             || edge.is_some_and(Sidecar::is_changed)
             || grass.is_some_and(Sidecar::is_changed);
         let write_flver = !edited || !attached || !doc.stored_flver.lock().ptr_eq(&Arc::downgrade(doc.flver()));
@@ -297,7 +300,7 @@ impl<'m> Entries<'_, 'm> {
     fn put(&mut self, model: &'m Model, files: &SaveFiles) {
         let game = self.source.game();
         if model.write_flver {
-            self.put_flver(model);
+            self.put_flver(model, files.files().writes_redirected());
         }
         self.put_file(&model.clm2, "CLM2", files);
         self.put_file(&model.hkxpwv, "HKXPWV", files);
@@ -312,8 +315,9 @@ impl<'m> Entries<'_, 'm> {
         self.add_grass(model);
     }
 
-    /// Goes where the model was read from. When that is gone, to every file with its name, or the only one there is.
-    fn put_flver(&mut self, model: &'m Model) {
+    /// A normal save falls back to matching basenames or the only model. A recovery
+    /// copy must not put a stale model in place of an unrelated one on disk.
+    fn put_flver(&mut self, model: &'m Model, recovering: bool) {
         let bytes = match model.flver_bytes(self.source, self.path) {
             Ok(bytes) => bytes,
             Err(error) => return self.errors.push(error),
@@ -323,6 +327,10 @@ impl<'m> Entries<'_, 'm> {
             Some(name) => self.files.iter_mut().filter(|file| is_named(file, name)).collect(),
             None => Vec::new(),
         };
+        if recovering && places.len() != 1 {
+            let problem = AppError::conflict(format!("No unique entry for model {} in the binder", model.name));
+            return self.errors.push(self.source.failed("MODEL_Data_Failed_To_Write_FLVER", self.path, problem));
+        }
         if places.is_empty() {
             let has_name = |file: &BinderFile| {
                 is_model(&name_of(file).to_lowercase()) && is_same(pure_file_name(name_of(file)), &model.name)
@@ -354,7 +362,15 @@ impl<'m> Entries<'_, 'm> {
             Ok(bytes) => bytes,
             Err(error) => return self.errors.push(self.source.failed(&key, &name, error)),
         };
-        let places = self.files.iter_mut().filter(|file| name_of(file).to_lowercase() == name);
+        let matches = |file: &BinderFile| name_of(file).to_lowercase() == name;
+        if bytes.is_some()
+            && files.files().writes_redirected()
+            && self.files.iter().filter(|file| matches(file)).nth(1).is_some()
+        {
+            let problem = AppError::conflict(format!("More than one {kind} file named {name} in the binder"));
+            return self.errors.push(self.source.failed(&key, &name, problem));
+        }
+        let places = self.files.iter_mut().filter(|file| matches(file));
         let mut is_there = false;
         for place in places {
             is_there = true;
