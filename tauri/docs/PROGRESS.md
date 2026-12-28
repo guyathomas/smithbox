@@ -314,6 +314,9 @@ later deletions. C# reopened all six row samples again and matched all 113 recor
 The display group test starts with the C# default, shows unused groups, then checks
 that automatic assignment sets group 0 on the collision and Undo clears it.
 
+Forbidden region actions wait for the edit and the updated page. Chromium verified
+that a resized box duplicates with its new size and a deletion can be undone.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
