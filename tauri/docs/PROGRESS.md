@@ -144,6 +144,12 @@ When a panel is switching from one set of documents to another, a change to the 
 selection query finishes. The resource now checks those events against the answer as well. The browser tests
 cover both filters and a burst of events that should require just one new request.
 
+## List selection and keyboard menus
+
+Lists can keep the cursor visible when long rows wrap. Editors that extend a range from the active item can
+now retain that anchor when another item is toggled. Shift+F10 opens a menu even if a WebView only sends the
+key event. The browser tests exercise resizing, scrolling, compact mode and menu focus.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

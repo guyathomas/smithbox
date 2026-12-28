@@ -41,13 +41,78 @@ test('100,000 rows: only those on screen exist, and End goes to the last', async
   for (const call of calls('list/window')) expect((call.args as { count: number }).count).toBeLessThan(200)
 })
 
+test('narrowing a wrapped list at the end keeps the last row in view', async () => {
+  const rows = names(405).map((r) => ({ ...r, cells: [`Mortal Blade (second) ${r.id}`] }))
+  const { box, row } = await setup(rows, { wrap: true })
+  const end = row('Mortal Blade (second) 405')
+  await expect.element(row('Mortal Blade (second) 1')).toBeVisible()
+  const list = box.element() as HTMLElement
+  list.scrollTop = list.scrollHeight
+  await expect.element(end).toBeVisible()
+  const height = end.element().getBoundingClientRect().height
+  list.style.width = '80px'
+  list.style.maxWidth = '80px'
+  await vi.waitFor(() => {
+    const last = end.element().getBoundingClientRect()
+    expect(last.height).toBeGreaterThan(height)
+    expect(last.bottom).toBeLessThanOrEqual(list.getBoundingClientRect().bottom + 1)
+    expect(list.scrollHeight - list.scrollTop - list.clientHeight).toBeLessThanOrEqual(1)
+  })
+  list.scrollTop = 0
+  await expect.element(row('Mortal Blade (second) 1')).toBeVisible()
+  expect(list.scrollTop).toBe(0)
+})
+
+test('the cursor stays in view above the last row when a new column narrows the list', async () => {
+  const rows = names(406).map((r) => ({ ...r, cells: [`Mortal Blade (second) ${r.id}`] }))
+  const { box, row } = await setup(rows, { wrap: true, active: 405 })
+  const current = row('Mortal Blade (second) 405')
+  await expect.element(current).toBeVisible()
+  const list = box.element() as HTMLElement
+  list.scrollTop = list.scrollHeight
+  await current.click()
+  const height = current.element().getBoundingClientRect().height
+  list.scrollTop -= height
+  await vi.waitFor(() => expect(list.scrollHeight - list.scrollTop - list.clientHeight).toBeGreaterThan(1))
+  list.style.maxWidth = '80px'
+  list.style.maxHeight = '220px'
+  await vi.waitFor(() => {
+    const selected = current.element().getBoundingClientRect()
+    const panel = list.getBoundingClientRect()
+    expect(selected.height).toBeGreaterThan(height)
+    expect(selected.top).toBeGreaterThanOrEqual(panel.top - 1)
+    expect(selected.bottom).toBeLessThanOrEqual(panel.bottom + 1)
+  })
+  list.scrollTop = 0
+  await expect.element(row('Mortal Blade (second) 1')).toBeVisible()
+  list.style.maxWidth = '140px'
+  await expect.element(current).not.toBeInTheDocument()
+})
+
+test('compact mode preserves the first visible row of a deep list', async () => {
+  const { box, page, row } = await setup(names(10000), { wrap: true, rowHeight: 2 })
+  await expect.element(row('row 0 name 0')).toBeVisible()
+  const list = box.element() as HTMLElement
+  const line = row('row 0 name 0').element().getBoundingClientRect().height
+  list.scrollTop = line * 8000
+  const anchor = row('row 8000 name 8000')
+  await expect.element(anchor).toBeVisible()
+  const top = anchor.element().getBoundingClientRect().top
+  await page.rerender({ rowHeight: 1.4 })
+  await vi.waitFor(() => {
+    const rect = anchor.element().getBoundingClientRect()
+    expect(rect.height).toBeLessThan(line)
+    expect(Math.abs(rect.top - top)).toBeLessThan(1)
+  })
+})
+
 test('pointer: click, Ctrl and Shift', async () => {
   const { row, lists } = await setup(names(50))
   await row('row 2 name 2').click()
   await vi.waitFor(() => expect([...lists.selected]).toEqual([3]))
   await row('row 5 name 5').click({ modifiers: ['Shift'] })
   await vi.waitFor(() => expect([...lists.selected]).toEqual([3, 4, 5, 6]))
-  await row('row 4 name 4').click({ modifiers: ['Control'] })
+  await row('row 4 name 4').click({ modifiers: ['ControlOrMeta'] })
   await vi.waitFor(() => expect([...lists.selected]).toEqual([3, 4, 6]))
   await expect.element(row('row 3 name 3')).toHaveAttribute('aria-selected', 'true')
   await expect.element(row('row 4 name 4')).toHaveAttribute('aria-selected', 'false')
@@ -65,7 +130,7 @@ test('keys move, extend, toggle and select all', async () => {
   await vi.waitFor(() => expect([...lists.selected]).toEqual([4, 5]))
   await userEvent.keyboard('{Home}')
   await vi.waitFor(() => expect([...lists.selected]).toEqual([1]))
-  await userEvent.keyboard('{Control>}a{/Control}')
+  await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}')
   await vi.waitFor(() => expect(lists.selected.size).toBe(50))
   await userEvent.keyboard('{End}{Enter}')
   await vi.waitFor(() => expect(active()).toBe('row 49 name 49'))
@@ -267,7 +332,11 @@ test('the menu of a row selects it first', async () => {
   await userEvent.keyboard('{Enter}')
   expect(run).toHaveBeenCalledOnce()
   await expect.element(page.getByRole('menuitem')).not.toBeInTheDocument()
-  void box
+  await expect.element(box).toHaveFocus()
+  await userEvent.keyboard('{Shift>}{F10}{/Shift}')
+  await expect.element(page.getByRole('menuitem', { name: 'Open 3' })).toHaveFocus()
+  await userEvent.keyboard('{Escape}')
+  expect(run).toHaveBeenCalledOnce()
 })
 
 test('a menu that has to be asked for opens when it is there', async () => {
@@ -495,7 +564,9 @@ test('keys right after a filter are for what the filter finds, one after another
   await row('row 3 name 3').click()
   await vi.waitFor(() => expect([...lists.selected]).toEqual([4]))
   const release = await searching(all, 'row 77')
-  await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}{ArrowDown}{Shift>}{ArrowDown}{/Shift}{Control>} {/Control}')
+  await userEvent.keyboard(
+    '{ArrowDown}{ArrowDown}{Enter}{ArrowDown}{Shift>}{ArrowDown}{/Shift}{ControlOrMeta>} {/ControlOrMeta}',
+  )
   expect(onactivate).not.toHaveBeenCalled()
   release()
   await afterSelecting(async () => {})
@@ -517,7 +588,7 @@ test('a click and a menu are newer than the keys that still wait', async () => {
   expect(onactivate).not.toHaveBeenCalled()
 
   release = await searching(all, 'ro')
-  await userEvent.keyboard('{Control>}a{/Control}')
+  await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}')
   await row('row 6 name 6').click({ button: 'right' })
   await expect.element(page.getByText('Delete')).toBeVisible()
   release()
@@ -548,8 +619,8 @@ test('keys that wait are for nothing when the search fails or the list is gone',
 })
 
 test.for([
-  ['Ctrl+A', '{Control>}a{/Control}'],
-  ['Ctrl+Space', '{Control>} {/Control}'],
+  ['Ctrl+A', '{ControlOrMeta>}a{/ControlOrMeta}'],
+  ['Ctrl+Space', '{ControlOrMeta>} {/ControlOrMeta}'],
   ['an arrow', '{ArrowDown}'],
 ] as const)('what waits for the selection is not for a later key: %s', async ([, later]) => {
   const all = await setup(names(1000))

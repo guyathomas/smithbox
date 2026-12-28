@@ -14,7 +14,7 @@
   import Icon from './Icon.svelte'
   import { heldBack, listOf, type Outdated } from './list.svelte'
   import MenuList from './MenuList.svelte'
-  import type { MenuItem } from './menu'
+  import { menuKey, type MenuItem } from './menu'
   import { pointAnchor, type Anchor } from './place'
   import Popup from './Popup.svelte'
   import Rows from './Rows.svelte'
@@ -33,12 +33,16 @@
     empty?: Snippet
     /** In rem. */
     rowHeight?: number
+    /** The rendered rows may wrap onto more lines. */
+    wrap?: boolean
     /** Whose `view-changed` events count. Without it, those of every view of the project. */
     view?: HistoryId
     /** Which events make the list or its rows outdated, instead of `docs` and `view`. */
     outdated?: (event: RustEvent, docs: number[]) => Outdated | undefined
     selectable?: boolean
     multiple?: boolean
+    /** Ctrl toggles selection without moving the active row. Shift extends from that active row. */
+    rangeFromActive?: boolean
     /** False: letters are the shortcuts of the editor, not the beginning of a row to go to. */
     typing?: boolean
     /** The active row, if the panel knows it. The list scrolls there when it changes. */
@@ -70,10 +74,12 @@
     row: content,
     empty,
     rowHeight,
+    wrap = false,
     view,
     outdated,
     selectable = true,
     multiple = true,
+    rangeFromActive = false,
     typing = true,
     active,
     onactivate,
@@ -87,6 +93,7 @@
     count = $bindable(),
   }: Props = $props()
 
+  let layout = $state.raw({})
   const list = listOf({
     api: useProject(),
     source: () => source,
@@ -94,6 +101,7 @@
     view: () => view,
     outdated: () => outdated,
     onrebuilt: (because) => {
+      if (wrap) layout = {}
       const mine = follow(because).finally(() => {
         if (following === mine) following = undefined
       })
@@ -227,9 +235,10 @@
   function choose(row: ListRow, index: number, how: Extend) {
     cursor = { index, id: row.id }
     if (!selectable || row.heading) return
-    if (how === 'range' && multiple && anchor !== undefined && anchor !== row.id) {
+    const from = rangeFromActive ? active : anchor
+    if (how === 'range' && multiple && from !== undefined && from !== row.id) {
       ranged = row.id
-      void list.select({ kind: 'Range', from: anchor, to: row.id }, 'Replace')
+      void list.select({ kind: 'Range', from, to: row.id }, 'Replace')
       return
     }
     anchor = row.id
@@ -328,7 +337,7 @@
     if (handle(event)) {
       event.preventDefault()
       event.stopPropagation()
-    }
+    } else if (menu) menuKey(event)
   }
 
   function handle(event: KeyboardEvent): boolean {
@@ -542,6 +551,7 @@
     <div
       class={[
         'item',
+        wrap && 'wrap',
         row.heading && 'heading',
         row.selected && 'selected',
         row.active && 'active',
@@ -589,6 +599,8 @@
       key={keyOf}
       {keep}
       {rowHeight}
+      variable={wrap ? layout : undefined}
+      cursorIndex={wrap ? cursor?.index : undefined}
       onrange={list.setRange}
       role={tree ? 'tree' : 'listbox'}
       tabindex={0}
@@ -657,6 +669,12 @@
     height: 100%;
     padding-right: 0.4rem;
     white-space: nowrap;
+  }
+
+  .item.wrap {
+    min-height: var(--row);
+    height: auto;
+    white-space: normal;
   }
 
   .main {

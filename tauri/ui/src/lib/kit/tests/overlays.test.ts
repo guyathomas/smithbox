@@ -147,6 +147,16 @@ test('context menu', async () => {
   await expect.element(page.getByRole('menu')).not.toBeInTheDocument()
 })
 
+test('Shift+F10 opens one menu even when the browser supplies only a key event', async () => {
+  const { page, onselect } = await setup()
+  const target = page.getByText('Place').element()
+  const key = new KeyboardEvent('keydown', { key: 'F10', shiftKey: true, bubbles: true, cancelable: true })
+  target.dispatchEvent(key)
+  expect(key.defaultPrevented).toBe(true)
+  await page.getByRole('menuitem', { name: 'Copy' }).click()
+  expect(onselect).toHaveBeenCalledExactlyOnceWith('Copy')
+})
+
 test('a disabled button says why and does nothing', async () => {
   const { page, button, onselect } = await setup()
   await button('Blocked').click({ force: true })
