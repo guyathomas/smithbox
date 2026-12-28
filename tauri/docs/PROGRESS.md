@@ -80,6 +80,12 @@ Shared by several areas:
 - Additions of a crate without an editor to each project, the mark of automatic saves, and overlays above the editors: merged, #12
 - How every editor reads and compresses the games' files: `containers_game`, `read_options`, `save_compression` and `compress_for_save` in `sb_project::project_model`
 
+## Opening projects
+
+Reopening a game can reuse its last bundled file dictionary if the game, scan mode and all dictionary bytes match.
+Each project still loads its own files and aliases. Dark Souls checks unpacked names on each open.
+The project tests cover two different Dark Souls III roots, equal names, changes to the dictionary and strict scanning.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
