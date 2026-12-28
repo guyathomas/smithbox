@@ -320,6 +320,11 @@ Selection changes rebuild search results even inside a semijoin. Edits to a refe
 refresh other views of the same project. A row drag belongs to the view that started it. The browser
 checks cover saved pins, duplicate category entries and filtered selections. See W62 and W63.
 
+## Moving effect nodes
+
+The drag source includes its tree and effect. A drop after switching effects or onto another view
+leaves both trees unchanged. All 18 FX tree tests passed in Chromium.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
