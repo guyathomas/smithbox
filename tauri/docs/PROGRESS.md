@@ -204,6 +204,11 @@ covered mixed sets of edited and untouched files, including retries after a fail
 Check G186 and try undoing an insertion after another editor changes it. The 40 bank tests include
 a C# comparison, conflicting renames and retries with unchanged data.
 
+## Effect binder mirrors
+
+For G188, keep matching raw and compressed files. Check both after recovery, including a native
+DS2 binder stored under a DCX name. An independent copy should block an ordinary save.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

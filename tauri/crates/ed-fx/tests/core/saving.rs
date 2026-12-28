@@ -642,8 +642,102 @@ fn a_binder_and_its_plain_twin_are_written_together() {
 }
 
 #[test]
+fn an_effect_edit_alone_protects_an_independent_or_racing_plain_twin() {
+    for (case, path, other, id, example) in [
+        ("ds2_tables", TABLES, "sfx9999res", 20, "ds2_random8.bin"),
+        ("des_files", DES_MAIN, "ds_sfxbnd_commoneffects", 700, "des_random8.bin"),
+    ] {
+        let world = World::of(case);
+        let main = world.main(id);
+        world.put(main, &sample(example));
+        assert_eq!(world.read(|bank| bank.pending_resources().len()), 0);
+        let packed = world.file(&format!("game{path}"));
+        let plain = sb_containers::decompress(&packed).unwrap().0;
+        let independent = world.file(&format!("game/sfx/{other}.ffxbnd"));
+        let target = format!("project{path}");
+        let twin = target.strip_suffix(".dcx").unwrap();
+        std::fs::create_dir_all(world.folder.join("project/sfx")).unwrap();
+        world.write(&target, &packed);
+        world.write(twin, &independent);
+        let conflict = || {
+            let report = world.save();
+            assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+            assert!(world.is_unsaved(main));
+            assert_eq!(world.file(&target), packed);
+            assert_eq!(world.file(twin), independent);
+        };
+        conflict();
+        world.write(twin, &plain);
+        let (changed, destination) = (independent.clone(), world.folder.join(twin));
+        world.before_write(move |name| {
+            if name == path {
+                std::fs::write(&destination, &changed).unwrap();
+            }
+            Ok(())
+        });
+        conflict();
+        world.before_write(|_| Ok(()));
+        world.write(twin, &plain);
+        assert_eq!(world.save_all(), [path]);
+        assert_eq!(sb_containers::decompress(&world.file(&target)).unwrap().0, world.file(twin));
+        assert_eq!(world.bytes_in(twin, &format!("f{id:07}.ffx")), saved(&world, main));
+    }
+}
+
+const DES_MAIN: &str = "/sfx/ds_sfxbnd_main.ffxbnd.dcx";
+
+fn stage_texture(world: &World, path: &str) {
+    let binder = world.binder(path);
+    world.edit(|project| {
+        project.parts.get_mut::<FxBank>()?.stage_file(
+            ResourceKind::Texture,
+            "s1",
+            "s1.tpf",
+            b"new".to_vec(),
+            &[binder],
+            None,
+        )?;
+        project.update_unsaved();
+        Ok(())
+    });
+}
+
+fn recover_native_twin(case: &str, path: &str, other: &str) {
+    let world = World::of(case);
+    let target = format!("project{path}");
+    let twin = target.strip_suffix(".dcx").unwrap();
+    let original = world.file(&format!("game{}", path.strip_suffix(".dcx").unwrap()));
+    let independent = world.file(&format!("game/sfx/{other}.ffxbnd"));
+    std::fs::create_dir_all(world.folder.join("project/sfx")).unwrap();
+    // A tool has repacked the .dcx as a native BND3 (DES) or BND4 (DS2).
+    world.write(&target, &original);
+    world.write(twin, &independent);
+    stage_texture(&world, path);
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+    world.project_files().redirect_writes(&world.folder.join("recovery")).unwrap();
+    assert_eq!(world.save_all(), [path]);
+    assert_eq!(world.file(&target), original);
+    assert_eq!(world.file(twin), independent);
+    let copy = format!("recovery{path}");
+    let mirror = copy.strip_suffix(".dcx").unwrap();
+    assert_eq!(world.file(&copy), world.file(mirror));
+    assert!(!sb_containers::is_dcx(&world.file(&copy)));
+    assert_eq!(world.bytes_in(mirror, "s1.tpf"), b"new");
+}
+
+#[test]
+fn a_native_ds2_binder_under_a_dcx_name_recovers_both_files() {
+    recover_native_twin("ds2_tables", TABLES, "sfx9999res");
+}
+
+#[test]
+fn a_native_des_binder_under_a_dcx_name_recovers_both_files() {
+    recover_native_twin("des_files", DES_MAIN, "ds_sfxbnd_commoneffects");
+}
+
+#[test]
 fn a_pending_resource_does_not_replace_an_independent_plain_twin() {
-    for (game, path) in [(ProjectType::DS2, TABLES), (ProjectType::DES, "/sfx/ds_sfxbnd_main.ffxbnd.dcx")] {
+    for (game, path) in [(ProjectType::DS2, TABLES), (ProjectType::DES, DES_MAIN)] {
         let target = format!("project{path}");
         let twin = target.strip_suffix(".dcx").unwrap();
         let plain = bnd4(&[(0, "keep.bin", b"original")]);
@@ -652,19 +746,7 @@ fn a_pending_resource_does_not_replace_an_independent_plain_twin() {
         let independent = bnd4(&[(0, "keep.bin", b"edited plain copy")]);
         let pending = || {
             let world = World::new(game, &files);
-            let binder = world.binder(path);
-            world.edit(|project| {
-                project.parts.get_mut::<FxBank>()?.stage_file(
-                    ResourceKind::Texture,
-                    "s1",
-                    "s1.tpf",
-                    b"new".to_vec(),
-                    &[binder],
-                    None,
-                )?;
-                project.update_unsaved();
-                Ok(())
-            });
+            stage_texture(&world, path);
             world.write(twin, &independent);
             world
         };

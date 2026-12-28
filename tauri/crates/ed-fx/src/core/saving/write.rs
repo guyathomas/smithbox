@@ -54,8 +54,13 @@ impl Save {
 
         let project = files.files();
         let twin = twin.filter(|twin| project.fs().exists(twin));
-        // Cover the read as well as publication. ProjectFiles includes the implicit DES twin.
-        let review = if job.resources.is_empty() {
+        // DS2 supplies its twin explicitly. DES reserves and publishes the
+        // plain path through ProjectFiles, even for a native .ffxbnd.dcx.
+        let des = self.is_ffx && !self.has_plain_twins;
+        let implicit = des.then(|| super::twin(path)).flatten();
+        let other = twin.or(implicit.as_ref());
+        // An effect or table edit can overwrite a plain binder just as a resource import can.
+        let review = if job.resources.is_empty() && other.is_none() {
             None
         } else {
             let paths: Vec<_> = std::iter::once(path.clone()).chain(twin.cloned()).collect();
@@ -64,12 +69,10 @@ impl Save {
         let data = project.fs().read(path)?;
         let (plain, compression) = sb_containers::unwrap_dcx(&data, &self.options).in_file(path.as_str())?;
         let recovering = project.writes_redirected();
-        let compressed = compression != sb_containers::DcxType::None;
-        // A recovery pair can be rebuilt from the compressed file without replacing either live copy.
-        if review.is_some() && (!recovering || !compressed) {
-            let implicit = self.is_ffx && !self.has_plain_twins && compressed;
-            let des_twin = implicit.then(|| super::twin(path)).flatten();
-            if let Some(other) = twin.or(des_twin.as_ref()) {
+        // Recovery writes both copies in a separate folder, regardless of how
+        // the primary binder was packed.
+        if !recovering {
+            if let Some(other) = other {
                 // Only a project copy can hold independent changes. A vanilla twin is mirrored as usual.
                 if project.project().try_read(other)?.is_some_and(|copy| *copy != *plain) {
                     let message = (self.text)("FX_Data_Resource_Twin_Conflict", &[other.as_str(), path.as_str()]);
@@ -99,8 +102,7 @@ impl Save {
         let is_written = match (review, &plain_twin) {
             (Some(review), Some((twin, plain))) => files.write_reviewed(review, &[(path, &data), (twin, plain)]),
             (Some(review), None) => files.write_reviewed(review, &[(path, &data)]),
-            (None, Some((twin, plain))) => files.write_pair((path, &data), (twin, plain)),
-            (None, None) => files.write(path, &data),
+            (None, _) => files.write(path, &data),
         };
         // One of a pair may be written when the other fails
         if is_written.is_ok() || plain_twin.is_some() {
