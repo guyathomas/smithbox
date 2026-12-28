@@ -259,6 +259,12 @@ list. See G165 for a check with a long model hierarchy.
 Map, Time Act and Model use one check for the original project, open tabs and current selection.
 If any of them changes while the editor is locating a row, the old link cannot take focus back.
 
+## Create a map object from the keyboard
+
+The creation shortcut uses the current view's active or chosen map. A named button can create the first
+subtype. The shortcut needs a deliberate subtype choice or a previous creation. Light stays selected
+on a map with no light file, and multiple light files require an explicit choice. See G166.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

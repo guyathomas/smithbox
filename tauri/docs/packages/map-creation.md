@@ -8,8 +8,16 @@ The Map Editor offers three ways to create new objects. Pick the destination map
 
 The Create panel restores the last Part, Region, Event or Light choice. When old settings select more
 than one category, the editor looks for Light first, then Region, Event and Part, as in `CreateAction.cs`.
-If the target has no entries of that type, the first available category is shown. Selecting a file-specific
-category such as a fog volume keeps the preference for the next map.
+The type stays selected if the map has no suitable destination. A light goes into the map’s only loaded
+BTL file automatically. With more than one, choose a file first. Selecting a file-specific category such
+as a fog volume keeps the preference for the next map.
+
+The **Create Map Object** key binding works from the viewport, map contents or map data without a
+selected object, even with another tool open. It uses this view’s target map and subtype.
+**Active Map** follows the contents tree. Choose a named map
+to keep targeting it. An unloaded target requires a new choice. The named Create button still offers the
+first subtype for one-click creation. The shortcut requires a deliberate subtype choice or a successful
+creation with that button, except for a light with a single BTL file.
 
 ## Prefabs
 
