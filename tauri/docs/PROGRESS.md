@@ -303,6 +303,10 @@ Loose lights and DS2 lighting pairs check the original light data and keep other
 members. Eleven tests passed, including a sibling edit, occupied recovery destinations and
 reopening the map.
 
+The Text Editor checks loose DS2 and Scholar FMGs against the files it opened or saved.
+Six tests cover external changes, approved retries, undo and recovery. Forced saves of
+unchanged FMGs now return to the editor after approval.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

@@ -1,5 +1,6 @@
 {
   "Entries": [
+    { "Key": "TEXT_Save_Loose_Changed", "Text": "{0} changed or was removed outside Smithbox. Review the file on disk and reload it before saving." },
     { "Key": "TEXT_Save_Twin_Conflict", "Text": "The uncompressed binder {0} differs from {1}. Review both files and reconcile the differences before saving." },
     { "Key": "TEXT_Save_FMG_Ambiguous", "Text": "Multiple entries match {0} in {1}. Check the file for changes before saving." },
     { "Key": "TEXT_Save_FMG_Gone", "Text": "{0} isn't in the file any more, so its changes can't be saved. The file was changed since it was loaded." }

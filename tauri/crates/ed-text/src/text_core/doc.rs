@@ -12,6 +12,16 @@ use super::no_entry;
 /// Only repeated (ID, path) pairs need the last saved bytes to identify an occurrence.
 pub(super) type SavedOccurrence = Arc<Mutex<Vec<u8>>>;
 
+/// A clean loose FMG can be explicitly saved. Remember its source too, so a
+/// deleted project copy cannot silently fall back to an identical game file.
+#[derive(Debug, Clone)]
+pub(super) struct LooseFile {
+    pub in_project: bool,
+    pub bytes: Arc<[u8]>,
+}
+
+pub(super) type SavedLoose = Arc<Mutex<LooseFile>>;
+
 /// An FMG of a [`TextBank`](super::TextBank), with an id for each entry. Cheap to clone: a copy is what a save or a
 /// comparison works with outside of any lock.
 #[derive(Debug, Clone)]
@@ -25,6 +35,7 @@ pub struct FmgDoc {
     /// Exact name inside the binder, including its folders. Loose FMGs use their display name.
     pub(super) member_path: String,
     pub(super) occurrence: Option<SavedOccurrence>,
+    pub(super) loose: Option<SavedLoose>,
     pub naming: Naming,
     fmg: Arc<Fmg>,
     /// The id of each entry, in their order.
@@ -47,6 +58,7 @@ impl FmgDoc {
             name: member_path.rsplit(['/', '\\']).next().unwrap_or_default().to_owned(),
             member_path,
             occurrence: None,
+            loose: None,
             naming,
             fmg,
             entries: Arc::default(),
