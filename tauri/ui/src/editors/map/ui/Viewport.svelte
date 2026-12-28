@@ -12,7 +12,7 @@
   import RegionIcons from './RegionIcons.svelte'
   import Dressing from './Dressing.svelte'
   import { isOf, run, sharedOf } from './shared.svelte'
-  import { filtersOf, presetFilters, regionName } from './viewport-filters'
+  import { collisionChoices, filtersOf, presetFilters, regionName, supportedLayers } from './viewport-filters'
   import WalkOverlay from '../../maptools/first-person/WalkOverlay.svelte'
   import { navigationFilter } from '../../maptools/nav/filter'
   import Compass from '../../maptools/overlays/Compass.svelte'
@@ -195,11 +195,6 @@
   const recorder = $derived(transport.current)
   const game = $derived(shell.gameOf(api.id))
   const types = $derived(filtersOf(game))
-  const layers = [
-    ['Low', 'MapEditor_Display_Low_Collision'],
-    ['High', 'MapEditor_Display_High_Collision'],
-    ['Fall', 'MapEditor_Display_FallProtection_Collision'],
-  ] as const
 
   function region(name: string | null, shown: boolean) {
     if (scene.id !== undefined) run(api.call('map/viewport/region', { viewport: scene.id, name, shown }))
@@ -243,17 +238,13 @@
       const preset = config[`Viewport_Filter_Preset_${index}`]
       return { label: preset.Name, onselect: () => run(settings.change(presetFilters(preset.Filters))) }
     })
-    const layersShown = layers.filter(([, key]) => config[key]).length
-    const collision = layers.map(([text, key]) => {
-      const disabled = layersShown === 1 && config[key]
-      return {
-        label: t(`VIEWPORT_Editor_Map_${text}`),
-        checked: config[key],
-        disabled,
-        tip: disabled ? t('VIEWPORT_Editor_Map_Layer_Tip') : undefined,
-        onselect: () => run(settings.change({ [key]: !config[key] })),
-      }
-    })
+    const collision = collisionChoices(supportedLayers(game), config).map(({ layer, checked, change }) => ({
+      label: t(`VIEWPORT_Editor_Map_${layer === 'FallProtection' ? 'Fall' : layer}`),
+      checked,
+      disabled: !change,
+      tip: change ? undefined : t('VIEWPORT_Editor_Map_Layer_Tip'),
+      onselect: () => change && run(settings.change(change)),
+    }))
     const regions =
       shown?.regions.map(({ name, count, shown }) => {
         const label = regionName(game, name)
@@ -267,7 +258,7 @@
     return [
       { label: t('VIEWPORT_Editor_Map_Filters'), items: buttons },
       { label: t('VIEWPORT_Editor_Map_Presets'), items: presets },
-      { label: t('VIEWPORT_Editor_Map_Layers'), items: collision },
+      ...(collision.length ? [{ label: t('VIEWPORT_Editor_Map_Layers'), items: collision }] : []),
       { label: t('MAP_ToolWindow_Viewport_Filters'), onselect: () => openTool('map/overlays') },
       ...(guide.value?.patrol == null
         ? []

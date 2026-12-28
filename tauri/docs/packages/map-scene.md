@@ -4,6 +4,8 @@ The commands in `crates/ed-map/src/scene` attach one viewport to each Map Editor
 
 The map snapshot reuses each open map's derived object data. Selection changes can update display state without reloading its geometry. The hierarchy and gizmo use the map's existing transform actions and history. MSB group inheritance and direct draw masks are in `scene/groups.rs`. Marker categories are also used by the viewport's box-selection settings.
 
+The **Collision layers** menu follows the game format, even before a map is loaded. Games with map collision offer Low and High. Elden Ring, Armored Core VI, Nightreign and The Duskbloods also support Fall Protection. The menu keeps at least one supported layer selected and falls back to Low when necessary. Switching games preserves preferences for unsupported layers. When opening an asset, the Model Editor prefers the first selected layer in Low, High, Fall Protection order. Assets with just Low and High use Low for Fall Protection and try the other detail level if the preferred binder is missing.
+
 ## Integration points
 
 - `scene::stage`, `cursor` and `frame` give other tools the live camera, world-space hit and framing controls.

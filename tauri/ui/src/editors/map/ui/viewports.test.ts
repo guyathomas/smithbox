@@ -16,7 +16,7 @@ import Panel from '../Panel.test.svelte'
 import { recorderFor } from '../recording/recorder.svelte'
 import Contents from './Contents.svelte'
 import { sharedOf } from './shared.svelte'
-import { filtersOf, presetFilters, regionName } from './viewport-filters'
+import { collisionChoices, filtersOf, presetFilters, regionName, supportedLayers } from './viewport-filters'
 import Viewports from './Viewports.svelte'
 
 const text = (key: string) => texts[key]!
@@ -43,7 +43,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function setup(more: MockHandlers = {}) {
+async function setup(more: MockHandlers = {}, game?: number) {
   program = fakeProgram({
     'settings/get': ({ keys }) =>
       Object.fromEntries((keys ?? Object.keys(settings)).map((key) => [key, settings[key as keyof Settings]])),
@@ -126,10 +126,10 @@ async function setup(more: MockHandlers = {}) {
     'preview/clips/start': nothing,
     ...more,
   } as MockHandlers)
+  const id = game === undefined ? ++project : program.addProject('Layers', ['map'], game).id
   const kit = await startKit()
   setTexts(texts)
   stops = [await startShell(), kit.stop]
-  const id = ++project
   const screen = await render(Panel, { of: Viewports as Component<Record<string, never>>, project: id })
   return { screen, shared: sharedOf(id) }
 }
@@ -203,6 +203,102 @@ test('the map overlay follows the active transform increments and toggles each h
   await toggle(rotation)
   await expect.element(degree).toBeVisible()
   await expect.element(distance).not.toBeInTheDocument()
+})
+
+const layer = (name: string) =>
+  page.getByRole('menuitemcheckbox', { name: text('VIEWPORT_Editor_Map_' + name), exact: true })
+
+async function openLayers() {
+  await expect.element(pieces()).toBeVisible()
+  await page.getByRole('button', { name: text('VIEWPORT_Menubar_Header_Settings'), exact: true }).click()
+  await page.getByRole('menuitem', { name: text('VIEWPORT_Editor_Map_Layers'), exact: true }).click()
+}
+
+test('a saved fall layer cannot hide the last DS3 layer, and the Model Editor follows the primary layer', async () => {
+  settings.MapEditor_Display_Low_Collision = true
+  settings.MapEditor_Display_High_Collision = false
+  settings.MapEditor_Display_FallProtection_Collision = true
+  await setup({}, 5)
+  await openLayers()
+  await expect.element(layer('Fall')).not.toBeInTheDocument()
+  await expect.element(layer('Low')).toHaveAttribute('aria-disabled', 'true')
+  await layer('High').click()
+  await expect.element(layer('Low')).not.toHaveAttribute('aria-disabled')
+  await layer('Low').click()
+  await expect.element(layer('High')).toHaveAttribute('aria-disabled', 'true')
+  await vi.waitFor(() =>
+    expect(sent('settings/set')).toEqual([
+      { values: { MapEditor_Display_High_Collision: true, CurrentHavokCollisionType: 0 } },
+      { values: { MapEditor_Display_Low_Collision: false, CurrentHavokCollisionType: 1 } },
+    ]),
+  )
+  expect(settings.MapEditor_Display_FallProtection_Collision).toBe(true)
+})
+
+test('ER can prepare collision layer preferences before any map files are loaded', async () => {
+  settings.MapEditor_Display_Low_Collision = false
+  settings.MapEditor_Display_High_Collision = true
+  settings.MapEditor_Display_FallProtection_Collision = false
+  await setup(
+    {
+      'map/viewport/sync': () => ({
+        maps: 0,
+        active: null,
+        visible: 0,
+        objects: 0,
+        meshes: 0,
+        labels: [],
+        docs: [],
+        regions: [],
+      }),
+    },
+    8,
+  )
+  await openLayers()
+  await layer('Fall').click()
+  await expect.element(layer('High')).not.toHaveAttribute('aria-disabled')
+  await layer('High').click()
+  await expect.element(layer('Fall')).toHaveAttribute('aria-disabled', 'true')
+  await vi.waitFor(() => expect(settings.CurrentHavokCollisionType).toBe(2))
+  await layer('Low').click()
+  await vi.waitFor(() => expect(settings.CurrentHavokCollisionType).toBe(0))
+  expect(sent('map/havok/files')).toEqual([])
+})
+
+test('a game without supported map collision files has no collision layers menu', async () => {
+  await setup({}, 0)
+  await expect.element(pieces()).toBeVisible()
+  await page.getByRole('button', { name: text('VIEWPORT_Menubar_Header_Settings'), exact: true }).click()
+  await expect
+    .element(page.getByRole('menuitem', { name: text('VIEWPORT_Editor_Map_Filters'), exact: true }))
+    .toBeVisible()
+  await expect
+    .element(page.getByRole('menuitem', { name: text('VIEWPORT_Editor_Map_Layers'), exact: true }))
+    .not.toBeInTheDocument()
+  expect(sent('settings/set')).toEqual([])
+})
+
+test('unsupported games have no collision choices, and unsupported saved layers use the visible Low fallback', () => {
+  for (const game of [undefined, 0, 11, 14]) expect(collisionChoices(supportedLayers(game), settings)).toEqual([])
+  for (const game of [8, 9, 15, 16, 17]) expect(supportedLayers(game)).toEqual(['Low', 'High', 'FallProtection'])
+  settings.MapEditor_Display_Low_Collision = false
+  settings.MapEditor_Display_High_Collision = false
+  settings.MapEditor_Display_FallProtection_Collision = true
+  for (const game of [1, 2, 3, 4, 5, 6, 7, 10]) {
+    const choices = collisionChoices(supportedLayers(game), settings)
+    expect(choices).toEqual([
+      { layer: 'Low', checked: true, change: undefined },
+      {
+        layer: 'High',
+        checked: false,
+        change: {
+          MapEditor_Display_Low_Collision: true,
+          MapEditor_Display_High_Collision: true,
+          CurrentHavokCollisionType: 0,
+        },
+      },
+    ])
+  }
 })
 
 test('regions are shown by their types', async () => {

@@ -202,6 +202,12 @@ A save records each completed write to a loose collision or navigation file. If 
 a later file, undo can back up the new files owned by the edit and restore a changed binder. The other
 program's files stay untouched. See G158 for the project-copy check.
 
+## Map collision layers
+
+The map viewport lists the collision layers supported by the game. Changing layers also updates the
+preferred collision detail level for the Model Editor. All 16 viewport filter checks passed in Chromium.
+See G159 for a check across games.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

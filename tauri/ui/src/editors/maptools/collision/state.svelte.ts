@@ -3,6 +3,7 @@ import { ApiError, onEvent, resource, type Task } from '$lib/api'
 import { hasText, t } from '$lib/kit'
 import { settingsOf } from '$lib/shell'
 import { isOf, run, useMaps } from '../../map/ui/shared.svelte'
+import { collisionChoices } from '../../map/ui/viewport-filters'
 import type { Action, Created, CreatePreview, Display, Layer, Page, Tab } from '../../../bindings/ed-maptools/collision'
 
 const key = (id: string) => 'MAP_CollisionEditor_' + id
@@ -31,6 +32,7 @@ export function useCollision() {
     'MapEditor_Display_High_Collision',
     'MapEditor_Display_Low_Collision',
     'MapEditor_Display_FallProtection_Collision',
+    'CurrentHavokCollisionType',
     'MapEditor_BasicFilter_Collision',
     'MapEditor_ModelLoad_Collisions',
     'MapEditor_SkipHavokLoad',
@@ -250,12 +252,9 @@ export function useCollision() {
       return prefs.set({ MapEditor_BasicFilter_Collision: value })
     },
     showLayer(layer: Layer) {
-      return prefs.set({
-        [('MapEditor_Display_' + layer + '_Collision') as
-          | 'MapEditor_Display_Low_Collision'
-          | 'MapEditor_Display_High_Collision'
-          | 'MapEditor_Display_FallProtection_Collision']: true,
-      })
+      if (!page) return
+      const choice = collisionChoices(page.layers, config).find((item) => item.layer === layer)
+      if (choice?.change && !choice.checked) prefs.set(choice.change)
     },
     load() {
       return prefs.set({ MapEditor_ModelLoad_Collisions: true, MapEditor_SkipHavokLoad: false })
