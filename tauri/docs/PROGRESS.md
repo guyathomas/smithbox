@@ -84,6 +84,7 @@ Shared by several areas:
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
 The capture-mode test validates the elapsed time in the log, including runs taking ten seconds or more.
+The viewport test counts the frames the browser delivers during the measured interval, even when it skips a refresh.
 A Vulkan driver supplied through the environment enables the same required graphics tests as a system installation.
 
 ## Not merged
