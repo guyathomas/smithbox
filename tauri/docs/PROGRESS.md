@@ -239,6 +239,11 @@ editor rechecks the link under the project lock. A link to the playing projectil
 to its table without interrupting playback. Older links that only specify a numeric ID still work.
 See G156. The 33 Param and four Projectile browser checks passed.
 
+## Long texture aliases
+
+With truncation off, a long alias follows the general word wrap setting and the container list adjusts
+the positions of the following rows. The 23 Chromium checks include toggling the preference. See G151.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

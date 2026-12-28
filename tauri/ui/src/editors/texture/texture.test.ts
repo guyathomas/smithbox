@@ -6,7 +6,7 @@ import type { TextureContainerState, TextureEntry, TpfInfo } from '../../binding
 import type { TextureViewState } from '../../bindings/ed-texture/edit'
 import type { TexturePart } from '../../bindings/ed-texture/pictures'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
-import { setTexts } from '$lib/kit'
+import { look, setLook, setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import { fakeProps } from '$lib/props/testing'
 import type { CellInfo, CellUses, LayoutState, LowSheet } from '../../bindings/ed-texture/layouts'
@@ -160,7 +160,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
   const page = await render(Panel, { of, project: id })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
   const changed = () => mock.emit({ kind: 'view-changed', project: id, editor: 'texture', view: 0, change: 'Active' })
-  return { page, mock, sent, changed, id }
+  return { page, mock, sent, changed, id, lists }
 }
 const item = (name: string | RegExp) => screen.getByRole('menuitem', { name })
 
@@ -182,9 +182,12 @@ test('the containers of a category', async () => {
   await expect.element(item('TEXVIEW_ContainerList_Context_Copy_As')).toBeDisabled()
 })
 
-test('the container menu restores alias truncation and can show full names', async () => {
+test('the container menu can shorten aliases or follow the general wrapping setting', async ({ onTestFinished }) => {
+  const wrap = look.Interface_Alias_Wordwrap_General
+  onTestFinished(() => setLook({ Interface_Alias_Wordwrap_General: wrap }))
+  setLook({ Interface_Alias_Wordwrap_General: true })
   const settings = { TextureViewer_File_List_Truncate_Aliases: true }
-  const { page, mock, sent } = await setup(FileList, {
+  const { page, mock, sent, lists } = await setup(FileList, {
     'settings/get': () => ({ ...settings }),
     'settings/set': ({ values }) => {
       Object.assign(settings, values)
@@ -192,14 +195,29 @@ test('the container menu restores alias truncation and can show full names', asy
       return null
     },
   })
-  const alias = page.getByText('Giant', { exact: true })
+  const long = 'Giant'.repeat(120)
+  lists.rows['texture/files'] = [
+    { id: 1, cells: [PATH, long, 'c2010', '1', '1', ''] },
+    { id: 2, cells: ['/chr/c3000.texbnd.dcx', '', 'c3000', '', '', ''] },
+  ]
+  lists.changed(mock)
+  const alias = page.getByText(long, { exact: true })
+  const first = () => page.getByRole('option', { name: /Giant/ }).element().getBoundingClientRect()
+  const next = () => page.getByRole('option', { name: /c3000/ }).element().getBoundingClientRect()
   await expect.element(alias).toHaveClass('cut')
   await page.getByRole('button', { name: /: options/ }).click()
   await item('TEXVIEW_Cog_Container_Aliases').click()
   const toggle = screen.getByRole('menuitemcheckbox', { name: 'EDITOR_Alias_Truncate' })
   await expect.element(toggle).toBeChecked()
   await toggle.click()
+  await expect.element(alias).toHaveClass('wrap')
+  await vi.waitFor(() => {
+    expect(first().height).toBeGreaterThan(next().height)
+    expect(next().top).toBeGreaterThanOrEqual(first().bottom - 1)
+  })
+  setLook({ Interface_Alias_Wordwrap_General: false })
   await expect.element(alias).toHaveClass('full')
+  await vi.waitFor(() => expect(first().height).toEqual(next().height))
   await vi.waitFor(() =>
     expect(sent('settings/set')).toEqual([{ values: { TextureViewer_File_List_Truncate_Aliases: false } }]),
   )
