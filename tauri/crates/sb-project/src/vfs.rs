@@ -178,8 +178,16 @@ pub struct WriteReview {
     targets: Vec<(VfsPath, guard::Watched)>,
     /// Independent copies needed to recover the contents being replaced.
     copies: Vec<guard::ProtectedCopy>,
-    /// Only independent, unconditional saves can be retried by the file checker.
-    replayable: bool,
+    kind: ReviewKind,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ReviewKind {
+    Edit,
+    /// First attempt, even when we captured its destination before reading the file.
+    Save,
+    /// Only the file checker gets a review that can accept a removed obstruction.
+    Replay,
 }
 
 impl WriteReview {
@@ -455,7 +463,16 @@ impl ProjectFiles {
                 Ok((path, target))
             })
             .collect::<Result<_>>()?;
-        Ok(WriteReview { disk, targets, copies: Vec::new(), replayable: false })
+        Ok(WriteReview { disk, targets, copies: Vec::new(), kind: ReviewKind::Edit })
+    }
+
+    /// Capture a single independent save destination, including any plain twin, before reading its binder.
+    /// Pass this to [Self::write_reviewed]. The file checker can retry the same bytes after approval.
+    /// For conditional edits that must run again in their editor, use [Self::review_write] instead.
+    pub fn review_save(&self, path: &VfsPath) -> Result<WriteReview> {
+        let mut review = self.review_write(std::slice::from_ref(path))?;
+        review.kind = ReviewKind::Save;
+        Ok(review)
     }
 
     /// Require a recovery copy to keep these bytes until the reviewed write
@@ -548,15 +565,15 @@ impl ProjectFiles {
             } else {
                 disk.opened.check().in_file(&disk.root)?;
             }
-            let retry = review.as_ref().is_some_and(|review| review.replayable);
-            let review = match review {
+            let retry = review.as_ref().is_some_and(|review| review.kind == ReviewKind::Replay);
+            let mut review = match review {
                 Some(mut review) => {
                     review.check(&disk, &paths, retry)?;
                     review
                 }
                 None => WriteReview {
                     disk: disk.clone(),
-                    replayable: true,
+                    kind: ReviewKind::Save,
                     copies: Vec::new(),
                     targets: paths
                         .iter()
@@ -568,7 +585,13 @@ impl ProjectFiles {
                 },
             };
             if let Some(hook) = hook {
-                hook(given, if review.replayable { WriteCheck::Save(&review) } else { WriteCheck::Edit })?;
+                let check = if review.kind == ReviewKind::Edit {
+                    WriteCheck::Edit
+                } else {
+                    review.kind = ReviewKind::Replay;
+                    WriteCheck::Save(&review)
+                };
+                hook(given, check)?;
                 if !Arc::ptr_eq(&disk, &self.0.project.target().0) {
                     return Err(AppError::conflict("The project save location changed"));
                 }

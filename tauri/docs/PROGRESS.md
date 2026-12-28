@@ -317,6 +317,8 @@ The 19 FX merge tests and the three focused Chromium workflows passed.
 AC Assembly, Model and Animation also repeat the original save or export after
 approval. Tests check design undo, grass and collision edits, and the animation work folder.
 
+The file checker rechecks the destination before repeating an independent save.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

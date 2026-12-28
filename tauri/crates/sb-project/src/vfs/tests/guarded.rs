@@ -3,6 +3,84 @@ use super::operations::fault::on_replace;
 use super::*;
 
 #[test]
+fn a_save_captures_the_destination_and_plain_twin_before_reading() {
+    let folder = project();
+    let files = open(&folder).0;
+    let target = path("map/a.bhd");
+    let review = files.review_save(&target).unwrap();
+    folder.put(HEADER, "changed after the initial read");
+    let before = folder.tree("project");
+    files.before_checked_write(|_, _| panic!("a stale save must not reach the checker"));
+    let result = files.write_reviewed(review, &[(&target, b"stale")], &EVERYTHING);
+    assert_eq!(result.unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(folder.tree("project"), before);
+
+    let packed = path("map/m.bin.dcx");
+    let data = sb_containers::compress(b"new", sb_containers::DcxType::DcxDflt10000_24_9).unwrap();
+    let review = files.review_save(&packed).unwrap();
+    folder.put("project/map/m.bin", "external");
+    let result = files.write_reviewed(review, &[(&packed, &data)], &EVERYTHING);
+    assert_eq!(result.unwrap_err().code, ErrorCode::Conflict);
+    assert!(!folder.path("project/map/m.bin.dcx").exists());
+    assert_eq!(folder.text("project/map/m.bin").as_deref(), Some("external"));
+}
+
+#[test]
+fn only_the_held_save_can_retry_after_an_obstruction_is_removed() {
+    for early in [false, true] {
+        let folder = project();
+        let files = open(&folder).0;
+        let target = path("map/blocked");
+        let blocked = folder.path("project/map/blocked");
+        fs::create_dir(&blocked).unwrap();
+        let original = files.review_save(&target).unwrap();
+        let (send, receive) = std::sync::mpsc::channel();
+        files.before_checked_write(move |_, check| {
+            let WriteCheck::Save(review) = check else { panic!("expected an independent save") };
+            send.send(review.clone()).unwrap();
+            Err(AppError::new(ErrorCode::Held, "awaiting approval"))
+        });
+        let publish = |review| files.write_reviewed(review, &[(&target, b"approved")], &EVERYTHING);
+        let held = if early { publish(original.clone()) } else { files.write(&target, b"approved", &EVERYTHING) };
+        assert_eq!(held.unwrap_err().code, ErrorCode::Held);
+        let retry = receive.try_recv().unwrap();
+        fs::remove_dir(&blocked).unwrap();
+        files.before_checked_write(|_, check| {
+            assert!(matches!(check, WriteCheck::Save(_)));
+            Ok(())
+        });
+        assert_eq!(publish(original).unwrap_err().code, ErrorCode::Conflict);
+        assert!(!blocked.exists());
+        publish(retry.clone()).unwrap();
+        assert_eq!(fs::read(&blocked).unwrap(), b"approved");
+        assert_eq!(publish(retry).unwrap_err().code, ErrorCode::Conflict);
+    }
+}
+
+#[test]
+fn an_early_save_preserves_backups_and_redirects_without_making_edits_replayable() {
+    let folder = project();
+    let files = open(&folder).0;
+    let target = path("map/a.bhd");
+    let review = || files.review_save(&target).unwrap();
+    let write = |review| files.write_reviewed(review, &[(&target, b"saved")], &EVERYTHING);
+    files.before_checked_write(|_, check| {
+        assert!(matches!(check, WriteCheck::Edit));
+        Ok(())
+    });
+    write(files.review_write(std::slice::from_ref(&target)).unwrap()).unwrap();
+    assert_eq!(folder.text("project/map/a.bhd.prev").as_deref(), Some("old header"));
+    let live = review();
+    files.redirect_writes(&folder.path("recovery")).unwrap();
+    assert_eq!(write(live).unwrap_err().code, ErrorCode::Conflict);
+    let before = folder.tree("project");
+    write(review()).unwrap();
+    assert_eq!(folder.text("recovery/map/a.bhd").as_deref(), Some("saved"));
+    assert_eq!(folder.tree("project"), before);
+    assert!(!folder.path("recovery/map/a.bhd.prev").exists());
+}
+
+#[test]
 fn restoring_a_set_requires_every_reviewed_file_and_keeps_the_originals() {
     let folder = project();
     let (files, _) = open(&folder);
