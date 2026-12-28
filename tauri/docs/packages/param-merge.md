@@ -1,0 +1,18 @@
+# Param patch and regulation merge
+
+The Param Editor's merge panel analyses two or more delta patches, or regulations from projects and files. The current project's unsaved edits can take the first place in a direct merge. A source project is read from disk. The source order and output path are shared with C#.
+
+The Rust implementation is in `ed-param/src/merge`. Its references are `ParamDeltaAutoMerge.cs`, `ParamRegulationAutoMerge.cs`, the delta patcher and the regulation upgrader.
+
+- The unit of comparison is a field of an ID and occurrence, or an entire group for table params. Exports of all rows are reduced against vanilla. Legacy table positions are converted using the game's order.
+- Matching values share one choice. The earliest and latest strategies follow source order, including repeated agreement with an earlier value. A deletion overrides the individual field choices, which remain available if the row is kept again. Manual field values use the PARAMDEF.
+- Direct files are supported for DS3, ER, NR and AC6. Older regulations can be upgraded in memory in ER, NR and AC6 if the necessary diffs exist. Other games can use project banks and deltas.
+- The result can be imported in one undo step, saved as a delta or used to rebuild the game's regulation. Export preserves unedited entries. It refuses incompatible versions, missing target params, the game's regulation and all input names, even if a source has moved. This also protects delta patch inputs.
+- Both exports review the destination before saving. Existing files require confirmation for that particular file and merge plan. Changing a resolution or strategy invalidates the review. Before publishing, the writer rechecks the project, merge, destination folder and file. A new output cannot replace a file created by another writer. A conflict requires a fresh review.
+- If a kept row is missing from the project, import restores the matching game row by ID and occurrence before applying its changed fields. This also restores a row kept against a deletion when every field matches the game. A merge into an empty param needs a known row layout. Ordinary conditional delta imports keep their existing behavior.
+- The patch list shows the source version and flags mismatches. Patches for other games appear only when the delta import setting for all entries is on. The existing compatibility checks still apply during analysis.
+- Whole-mod merging is a separate package, `param-merge-full-mod`.
+
+## Verification
+
+Run `cargo test -p ed-param --test merge --test delta_patcher --test upgrader`, `cargo test -p sb-settings --test settings`, and in `ui`, `pnpm exec vitest run src/editors/param/merge`. These cover the engine, source ordering, resolution, upgrade, export, reload, undo, stale plans, competing writers and panel interactions. The integration tests reuse the delta and upgrader fixtures. A live game installation and an independent C# run of the merge itself have yet to be checked.

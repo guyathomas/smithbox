@@ -100,6 +100,20 @@ pub fn load(cx: &TaskContext) -> Result<()> {
 /// Reads the params of another project of the same game, to compare with. One with the same name is replaced. The answer is
 /// what couldn't be read.
 pub fn load_other(cx: &TaskContext, name: &str, files: &ProjectFiles) -> Result<Vec<Warning>> {
+    let (mut bank, warnings) = read_other(cx, name, files)?;
+    cx.edit(|project| {
+        bank.assign_ids(project, false)?;
+        let banks = project.parts.get_mut::<ParamBanks>()?;
+        banks.remove_other(name);
+        banks.others.push(std::mem::take(&mut bank));
+        banks.add_places(Which::Other(banks.others.len() - 1));
+        Ok(())
+    })?;
+    Ok(warnings)
+}
+
+/// Read a source in isolation. A merge must not alter the banks the user is comparing.
+pub(crate) fn read_other(cx: &TaskContext, name: &str, files: &ProjectFiles) -> Result<(Bank, Vec<Warning>)> {
     let (game, defs, type_info, settings, text) = cx.read(|project| {
         let (parts, shared) = (&project.parts, &project.shared);
         let assets = parts.get::<ParamAssets>()?;
@@ -116,20 +130,12 @@ pub fn load_other(cx: &TaskContext, name: &str, files: &ProjectFiles) -> Result<
         text: &text,
         check: &check,
     };
-    let (mut bank, warnings) = read_bank(name, files.fs(), &reading)?;
+    let (bank, warnings) = read_bank(name, files.fs(), &reading)?;
     log(&warnings);
     if bank.is_empty() {
         return Err(reason(warnings, &text));
     }
-    cx.edit(|project| {
-        bank.assign_ids(project, false)?;
-        let banks = project.parts.get_mut::<ParamBanks>()?;
-        banks.remove_other(name);
-        banks.others.push(std::mem::take(&mut bank));
-        banks.add_places(Which::Other(banks.others.len() - 1));
-        Ok(())
-    })?;
-    Ok(warnings)
+    Ok((bank, warnings))
 }
 
 /// Closes the params with all that is unsaved in them, the views and the copied rows. Undo steps that touched them are

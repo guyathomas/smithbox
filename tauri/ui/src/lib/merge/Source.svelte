@@ -3,23 +3,25 @@
   import { callApp, platform, resource, useProject } from '$lib/api'
   import { Button, ErrorPanel, Section, t } from '$lib/kit'
   import { report } from '$lib/shell'
-  import type { MergeFrom } from '../../bindings/ed-text/tools'
+  import type { SourceKind } from './types'
   import Choice from './Choice.svelte'
   import type { MergeForm } from './state.svelte'
 
   interface Props {
     form: MergeForm
-    kind: MergeFrom['kind']
+    kind: SourceKind
+    sources: SourceKind[]
+    prefix?: string
     /** What can be chosen in the dialog for a file. */
     extensions: string[]
     /** Where the dialogs open: they remember it by this name. */
     place: string
-    onkind: (kind: MergeFrom['kind']) => void
+    onkind: (kind: SourceKind) => void
     /** Something else was chosen, so the plan is one of the past. */
     onchanged: () => void
   }
 
-  let { form, kind, extensions, place, onkind, onchanged }: Props = $props()
+  let { form, kind, extensions, place, onkind, onchanged, sources, prefix }: Props = $props()
 
   const api = useProject()
   const list = resource(() => callApp('project/list'), { outdated: ({ kind }) => kind === 'projects-changed' })
@@ -29,33 +31,38 @@
   })
   const others = $derived(list.value?.projects.filter((other) => own && other !== own && other.game === own.game) ?? [])
 
-  function choose(what: 'project' | 'folder' | 'file', value: string | null) {
+  function choose(what: 'project' | 'folder' | 'file' | 'transfer', value: string | null) {
     if (value === null || form[what] === value) return
     form[what] = value
     onchanged()
   }
+  function key(kind: SourceKind, part: 'Source' | 'Browse') {
+    if (prefix === 'MAT_Merge' && kind === 'File') {
+      return part === 'Source' ? 'MAT_Merge_Source_MaterialFile' : 'MAT_Merge_Browse_Material'
+    }
+    if (prefix === 'MAT_Merge' && kind === 'Transfer') {
+      return part === 'Source' ? 'MAT_Merge_Source_JsonExport' : 'MAT_Merge_Browse_Json'
+    }
+    return `${prefix ?? 'TEXT_TextMerge'}_${part}_${!prefix && kind === 'File' ? 'Json' : kind}`
+  }
+  const button = $derived(key(kind, 'Browse'))
+  const path = $derived(kind === 'Folder' ? form.folder : kind === 'Transfer' ? form.transfer : form.file)
+  const kinds = $derived(sources.map((value) => ({ value, key: key(value, 'Source') })))
   const pick = async () => {
+    const origin = form
+    const source = kind
+    const title = t(button)
     if (kind === 'Folder') {
-      choose(
-        'folder',
-        await platform.pickFolder({ title: t('TEXT_TextMerge_Browse_Folder'), place: `${place}-folder` }),
-      )
+      const folder = await platform.pickFolder({ title, place: `${place}-folder` })
+      if (origin === form && source === kind) choose('folder', folder)
     } else {
-      const filters = [{ name: extensions.join(', ').toUpperCase(), extensions }]
-      choose(
-        'file',
-        await platform.pickFile({ title: t('TEXT_TextMerge_Browse_Json'), filters, place: `${place}-file` }),
-      )
+      const selected = kind === 'Transfer' ? 'transfer' : 'file'
+      const allowed = selected === 'transfer' ? ['json'] : extensions
+      const filters = [{ name: allowed.join(', ').toUpperCase(), extensions: allowed }]
+      const file = await platform.pickFile({ title, filters, place: `${place}-${selected}` })
+      if (origin === form && source === kind) choose(selected, file)
     }
   }
-  const button = $derived(kind === 'Folder' ? 'TEXT_TextMerge_Browse_Folder' : 'TEXT_TextMerge_Browse_Json')
-  const path = $derived(kind === 'Folder' ? form.folder : form.file)
-
-  const kinds = [
-    { value: 'Project', key: 'TEXT_TextMerge_Source_Project' },
-    { value: 'Folder', key: 'TEXT_TextMerge_Source_Folder' },
-    { value: 'File', key: 'TEXT_TextMerge_Source_Json' },
-  ] as const
 </script>
 
 <Section title={t('TEXT_TextMerge_Header_Target_Project')} tip={t('TEXT_TextMerge_Header_Target_Project_TT')}>

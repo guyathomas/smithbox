@@ -93,7 +93,7 @@ impl ParamDoc {
         &self.param
     }
 
-    pub(super) fn shared(&self) -> &Arc<Param> {
+    pub(crate) fn shared(&self) -> &Arc<Param> {
         &self.param
     }
 
@@ -352,5 +352,17 @@ impl StayParam {
         let old = self.value(column)?;
         column.write(&mut self.data, false, value)?;
         Ok(old)
+    }
+}
+
+impl ParamDoc {
+    /// A single param outside a bank, for building a merged regulation in isolation.
+    /// Its row IDs are local to this copy and are never passed to a project.
+    pub(crate) fn detached(name: &str, param: Param) -> Result<Self> {
+        let end = u32::try_from(param.rows().len()).map_err(|_| AppError::invalid("Too many rows"))?;
+        let origin = Origin { file: 0, file_type: None, compression: DcxType::None };
+        let mut doc = Self::new(name.to_owned(), param, origin);
+        doc.set_ids(DocId(0), 0..end);
+        Ok(doc)
     }
 }

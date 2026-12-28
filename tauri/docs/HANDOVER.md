@@ -5,11 +5,7 @@ Start here. This page is for somebody who knows nothing of the work so far; ever
 The goal is the whole of Smithbox (about 690,000 lines of C# besides the format libraries) rewritten in Rust with a web interface on Tauri 3,
 with no .NET at the end. The C# application in `src/` stays unchanged as the reference for behaviour. Everything new is in `tauri/`.
 
-**In one paragraph:** 206 of 262 packages are done. All file formats are ported. The program starts, opens projects, and every editor has its
-pages. The Map Editor and the Model Editor show their maps and models in 3D, with the light of the game. What is missing are the tools that work in
-the 3D view, the 3D views of the other editors, the merges of mods, the connection with the running game, game ports and the release. Nothing has
-been tried with a real game file, a real Oodle library or a real graphics card. On 2026-12-28 the maintainer asked to wrap up; no package was begun
-after that. **[plan-remaining.md](plan-remaining.md) says what is left, in which order.**
+209 of 262 packages are implemented. The Map and Model Editors render game lighting. Merge tools are in progress. See [the remaining work](plan-remaining.md) and [the checks on real hardware and game files](PROGRESS/to-verify.md).
 
 ## Read in this order
 
@@ -43,7 +39,7 @@ after that. **[plan-remaining.md](plan-remaining.md) says what is left, in which
    Oodle or saving (G1 to G4, O1, O2) goes before everything else. The speed of the 3D view (W13) decides whether
    `renderer-native-surface` is needed.
 2. **The rest of wave 5**: the tools of the Map and Model Editor in 3D, then the 3D views of the other editors.
-3. **Wave 6**: merges of mods, the running game, the MCP server, game ports and the release.
+3. **Wave 6**: the remaining merges, the running game, the MCP server, game ports and the release.
 
 No branch is unfinished.
 

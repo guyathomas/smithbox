@@ -1,0 +1,402 @@
+//! Three-way direct regulation merges. The inputs are read in isolation. Only the user's own project
+//! participates with unsaved edits. Rebuilds start with the game, keeping untouched entries byte for byte.
+use std::collections::{HashMap, HashSet};
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+
+use sb_containers::{decrypt_regulation, encrypt_regulation};
+use sb_contract::{AppError, InFile, ProjectType, Result, TaskContext};
+use sb_core::merge::other_project;
+use sb_io::SoulsFile;
+use sb_params::{parse_integer, Param};
+use sb_project::project_model::{containers_game, ProjectModel};
+use sb_project::vfs::{ProjectFiles, Source as FileSource, VfsPath};
+use sb_settings::Localization;
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
+use super::output::Target;
+use super::{Base, Plan, Strategy};
+use crate::bank::{param_name, read_other, version_text, Bank, ParamBanks, ParamDoc};
+use crate::delta_patcher::{changed_rows, diff_groups, import_merged, DeltaPatch, ImportTarget, ParamDelta};
+use crate::upgrader::{rebuild_from, upgrade, Context, Params, Regulation};
+
+pub fn supports_files(game: ProjectType) -> bool {
+    matches!(game, ProjectType::ER | ProjectType::AC6 | ProjectType::NR | ProjectType::DS3)
+}
+
+fn regulation_path(game: ProjectType) -> &'static str {
+    if game == ProjectType::DS3 {
+        "Data0.bdt"
+    } else {
+        "regulation.bin"
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, TS)]
+#[serde(tag = "kind")]
+#[ts(rename = "DirectMergeSource")]
+pub enum Source {
+    Project { guid: String },
+    File { path: String },
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(rename = "ParamMergeSourceInfo")]
+pub struct SourceInfo {
+    pub name: String,
+    pub original_version: String,
+    pub upgraded: bool,
+    pub params: usize,
+    pub changed: usize,
+}
+
+#[derive(Debug, Clone)]
+pub struct Analysis {
+    pub plan: Plan,
+    pub sources: Vec<SourceInfo>,
+    pub warnings: Vec<String>,
+    pub inputs: Vec<PathBuf>,
+}
+
+fn version(v: u64) -> String {
+    version_text(v).unwrap_or_else(|| v.to_string())
+}
+
+/// Compare a copy of any regulation with the loaded project's base. The upgrader reconstructs both
+/// sides of each step. It is possible for the loaded project to be behind the game itself.
+fn delta(
+    cx: &TaskContext,
+    base: &Base,
+    name: &str,
+    from: u64,
+    params: Params,
+    auto_upgrade: bool,
+    warnings: &mut Vec<String>,
+) -> Result<DeltaPatch> {
+    let words = &base.words;
+    let mut patch = base.patch(format!("Regulation: {name}"));
+    let (params, baseline) =
+        if from == base.version {
+            (params, None)
+        } else {
+            let label = |key| words.format(key, &[&version(from), &version(base.version)]);
+            if !auto_upgrade {
+                return Err(AppError::invalid(label("PARAM_AutoMerge_Error_Mismatched_Param_Version")));
+            }
+            if !matches!(base.game, ProjectType::ER | ProjectType::AC6 | ProjectType::NR) {
+                return Err(AppError::unsupported(label("PARAM_AutoMerge_Error_Auto_Reg_Upgrade_Not_Available")));
+            }
+            if from > base.version {
+                return Err(AppError::invalid(label("PARAM_AutoMerge_Error_Auto_Reg_Upgrade_Not_Supported")));
+            }
+            let rebuilt = rebuild_from(&cx.part(0., 0.5), from)?
+                .map_err(|v| AppError::not_found(format!("Missing regulation upgrade to {}", version(v))))?;
+            let count = rebuilt
+                .diffs
+                .iter()
+                .position(|step| step.to_version == base.version)
+                .ok_or_else(|| AppError::invalid(label("PARAM_AutoMerge_Error_Mismatched_Param_Version")))?
+                + 1;
+            let (params, conflicts) =
+                upgrade(params, &rebuilt.diffs[..count], &rebuilt.versions[..=count], &cx.part(0.5, 1.))?;
+            let n: usize = conflicts.iter().map(|c| c.fields.len().max(1)).sum();
+            if n > 0 {
+                warnings.push(words.format("PARAM_AutoMerge_Warning_Auto_Upgrade_Conflicts", &[&name, &n]));
+            }
+            warnings.push(words.format(
+                "PARAM_AutoMerge_Warning_Auto_Upgrade_Complete",
+                &[&name, &version(from), &version(base.version)],
+            ));
+            (params, Some(rebuilt.versions[count].clone()))
+        };
+    for (key, param) in params {
+        cx.check()?;
+        let old = baseline
+            .as_ref()
+            .and_then(|params| params.get(&key))
+            .map(Arc::as_ref)
+            .or_else(|| base.vanilla.get(&key).map(ParamDoc::param));
+        let Some(old) = old else {
+            warnings.push(words.format("PARAM_AutoMerge_Error_Build_Delta_Skipped_Param", &[&key]));
+            continue;
+        };
+        let mut delta = ParamDelta { name: key, ..Default::default() };
+        if base.tables.contains(&delta.name) {
+            delta.groups = diff_groups(&param, old)?
+        } else {
+            delta.rows = changed_rows(&param, old)?
+        }
+        if !delta.rows.is_empty() || !delta.groups.is_empty() {
+            patch.params.push(delta)
+        }
+    }
+    patch.params.sort_by(|a, b| a.name.cmp(&b.name));
+    Ok(patch)
+}
+
+fn params_of(bank: &Bank) -> (u64, Params) {
+    (bank.version(), bank.docs().map(|doc| (doc.name.clone(), doc.shared().clone())).collect())
+}
+
+fn read_regulation(bytes: &[u8], context: &Context) -> Result<Regulation> {
+    if context.game == ProjectType::DS3 {
+        let (binder, _) = decrypt_regulation(bytes, containers_game(context.game)?, &context.options)?;
+        let version = parse_integer(&binder.version).map_err(|_| AppError::invalid("Invalid Data0.bdt version"))?;
+        Regulation::from_binder(binder, version, context)
+    } else {
+        Regulation::read(bytes, context)
+    }
+}
+
+pub(crate) fn path(text: &str) -> PathBuf {
+    PathBuf::from(text.trim().trim_matches('"').trim())
+}
+
+/// Keep both the user's name and its original target. The source can be
+/// moved or its parent redirected before the merge is exported.
+pub(super) fn remember_input(inputs: &mut Vec<PathBuf>, path: &Path) -> Result<PathBuf> {
+    let selected = std::path::absolute(path).in_file(path)?;
+    let real = path.canonicalize().in_file(path)?;
+    if selected != real {
+        inputs.push(selected);
+    }
+    inputs.push(real.clone());
+    Ok(real)
+}
+
+fn protect_regulation(inputs: &mut Vec<PathBuf>, files: &ProjectFiles, game: ProjectType) -> Result<()> {
+    if !supports_files(game) {
+        return Ok(());
+    }
+    let path = VfsPath::new(regulation_path(game))?;
+    if let Some(FileSource::Project(file) | FileSource::GameFolder(file)) = files.fs().source(&path) {
+        remember_input(inputs, &file)?;
+    }
+    Ok(())
+}
+
+/// Shared by the direct and full mod tools. Deduplicate sources while retaining the user's precedence.
+pub fn analyse(
+    cx: &TaskContext,
+    sources: &[Source],
+    include_project: bool,
+    auto_upgrade: bool,
+    strategy: Strategy,
+) -> Result<Analysis> {
+    let (base, context, own, files, own_params) = cx.read(|project| {
+        let model = project.parts.get::<ProjectModel>()?;
+        let own = model.descriptor.project_guid.clone();
+        let banks = project.parts.get::<ParamBanks>()?;
+        Ok((
+            Base::of(project)?,
+            Context::of(project)?,
+            own,
+            model.files.clone(),
+            include_project.then(|| params_of(&banks.primary)),
+        ))
+    })?;
+    let words = &base.words;
+    let mut seen = HashSet::new();
+    let mut names = HashMap::new();
+    let mut inputs = Vec::new();
+    if include_project {
+        protect_regulation(&mut inputs, &files, base.game)?;
+    }
+    let mut specs = Vec::new();
+    for source in sources {
+        match source {
+            Source::File { path: text } if !text.trim().is_empty() => {
+                if !supports_files(base.game) {
+                    return Err(AppError::unsupported(
+                        words.format("PARAM_AutoMerge_Error_Direct_Merge_Not_Supported", &[&base.game.to_string()]),
+                    ));
+                }
+                let path = path(text);
+                let real = remember_input(&mut inputs, &path)?;
+                if !seen.insert(format!("file:{}", real.display()).to_lowercase()) {
+                    continue;
+                }
+                let file = path.file_name().unwrap_or_default().to_string_lossy().to_lowercase();
+                *names.entry(file).or_insert(0) += 1;
+            }
+            Source::Project { guid } if *guid != own && !guid.is_empty() && seen.insert(format!("project:{guid}")) => {}
+            _ => continue,
+        }
+        specs.push(source);
+    }
+    let total = specs.len() + usize::from(include_project);
+    if total < 2 {
+        return Err(AppError::invalid(words.get(if include_project {
+            "PARAM_AutoMerge_Error_Select_One_Regulation"
+        } else {
+            "PARAM_AutoMerge_Error_Select_Two_Regulations"
+        })));
+    }
+    let mut entries = Vec::new();
+    let mut warnings = Vec::new();
+    let mut info = Vec::new();
+    for (i, source) in own_params.into_iter().map(Ok).chain(specs.into_iter().map(Err)).enumerate() {
+        cx.progress(i, total + 1)?;
+        let (name, version_number, params) = match source {
+            Ok((v, params)) => (words.get("PARAM_DirectMerge_Project_Source").to_owned(), v, params),
+            Err(Source::Project { guid }) => {
+                let model = other_project(cx, guid)?;
+                protect_regulation(&mut inputs, &model.files, base.game)?;
+                let name = model.descriptor.project_name.clone();
+                cx.message(&name);
+                let (bank, notes) = read_other(cx, &name, &model.files)?;
+                warnings.extend(notes.into_iter().map(|note| note.message));
+                let (v, params) = params_of(&bank);
+                (name, v, params)
+            }
+            Err(Source::File { path: text }) => {
+                let path = path(text);
+                let mut name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
+                if names[&name.to_lowercase()] > 1 {
+                    let parent = path.parent().and_then(Path::file_name).unwrap_or_default().to_string_lossy();
+                    name = format!("{parent}/{name}");
+                }
+                cx.message(&name);
+                let regulation = read_regulation(&std::fs::read(&path).in_file(&path)?, &context)?;
+                warnings.extend(regulation.warnings);
+                (name, regulation.version, regulation.params)
+            }
+        };
+        let n = params.len();
+        if n == 0 {
+            return Err(AppError::invalid(format!("{name} has no readable params")));
+        }
+        let part = cx.part(i as f32 / (total + 1) as f32, (i + 1) as f32 / (total + 1) as f32);
+        let patch = delta(&part, &base, &name, version_number, params, auto_upgrade, &mut warnings)?;
+        info.push(SourceInfo {
+            name: name.clone(),
+            original_version: version(version_number),
+            upgraded: version_number != base.version,
+            params: n,
+            changed: patch.params.len(),
+        });
+        entries.push((name, patch));
+    }
+    cx.message(words.get("PARAM_DirectMerge_Progress_Merge"));
+    cx.progress(total, total + 1)?;
+    let plan = base.analyse(entries, strategy)?;
+    Ok(Analysis { plan, sources: info, warnings, inputs })
+}
+
+/// Apply the same operations the undoable importer uses, with temporary row IDs. Retain uninterpreted
+/// bytes and row names of unedited rows. This never mutates a live document.
+fn apply(name: &str, param: Param, delta: &ParamDelta, is_table: bool, words: &Localization) -> Result<Option<Param>> {
+    let doc = ParamDoc::detached(name, param)?;
+    let modified = HashSet::new();
+    let target = ImportTarget { doc: &doc, vanilla: Some(doc.param()), is_table, modified: &modified };
+    let change = import_merged(&target, delta, words)?;
+    if change.is_empty() {
+        return Ok(None);
+    }
+    let mut result = Param::new_like(doc.param());
+    let mut replacements: HashMap<_, _> =
+        change.changed.into_iter().map(|(id, data, name)| (id, (data, name))).collect();
+    let deleted: HashSet<_> = change.removed.into_iter().collect();
+    let mut added = change.added.into_iter().peekable();
+    for (index, uid) in doc.rows().iter().enumerate() {
+        if deleted.contains(uid) {
+            continue;
+        }
+        while added.peek().is_some_and(|(pos, _)| *pos == result.rows().len()) {
+            if let Some((_, row)) = added.next() {
+                result.add_row(row)?
+            }
+        }
+        let mut row = doc.param().copy_row(index)?;
+        if let Some((data, name)) = replacements.remove(uid) {
+            row.data = data;
+            row.name = name
+        }
+        result.add_row(row)?;
+    }
+    for (index, row) in added {
+        if index != result.rows().len() {
+            return Err(AppError::internal("Invalid row order in merge"));
+        }
+        result.add_row(row)?;
+    }
+    Ok(Some(result))
+}
+
+/// Build on the game's unmodified regulation. Never serialize the loaded project bank into an export.
+pub fn build(cx: &TaskContext, patch: &DeltaPatch) -> Result<Vec<u8>> {
+    let (context, files, tables, version) = cx.read(|project| {
+        Ok((
+            Context::of(project)?,
+            project.parts.get::<ProjectModel>()?.files.clone(),
+            project.parts.get::<crate::assets::ParamAssets>()?.table_params.clone(),
+            project.parts.get::<ParamBanks>()?.primary.version(),
+        ))
+    })?;
+    if !supports_files(context.game) {
+        return Err(AppError::unsupported("No regulation for this game"));
+    }
+    let game = containers_game(context.game)?;
+    let path = regulation_path(context.game);
+    let bytes = files.vanilla().try_read(&VfsPath::new(path)?)?.ok_or_else(|| {
+        AppError::not_found(context.words.format("PARAM_AutoMerge_Error_Current_Vanilla_Reg_Not_Found", &[&path]))
+    })?;
+    let (mut binder, compression) = decrypt_regulation(&bytes, game, &context.options)?;
+    if parse_integer::<u64>(&binder.version).ok() != Some(version)
+        || patch.param_version != version
+        || context.game as i32 != patch.project_type
+    {
+        return Err(AppError::conflict("The merge and the current game regulation have different versions"));
+    }
+    let mut params: HashMap<_, _> = patch.params.iter().map(|delta| (delta.name.as_str(), delta)).collect();
+    for file in &mut binder.files {
+        cx.check()?;
+        let Some(name) = file.name.as_deref().and_then(param_name) else { continue };
+        let Some(delta) = params.remove(name) else { continue };
+        let original = Param::from_bytes_with(&file.bytes, context.options.ignore_asserts)?.param_type;
+        let parsed = context.read_param(name, &file.bytes, version).map_err(AppError::invalid)?;
+        if let Some(mut param) = apply(name, parsed, delta, tables.contains(name), &context.words)? {
+            param.param_type = original;
+            file.bytes = param.to_bytes()?;
+        }
+    }
+    if !params.is_empty() {
+        let mut missing: Vec<_> = params.into_keys().collect();
+        missing.sort();
+        return Err(AppError::invalid(format!("Params missing from the regulation: {}", missing.join(", "))));
+    }
+    Ok(encrypt_regulation(&binder, compression, game, Some([0; 16]))?)
+}
+
+pub(super) fn check_output(
+    model: Option<&ProjectModel>,
+    words: &Localization,
+    analysis: &Analysis,
+    output: &Target,
+) -> Result<()> {
+    // C# protects the source names case-insensitively, even when the
+    // destination does not exist. Also check redirected parent folders.
+    let key = |path: &Path| sb_io::encoding::to_lower_invariant(&path.to_string_lossy());
+    let selected = key(&output.selected);
+    let resolved = key(&output.resolved);
+    let collision = || AppError::invalid(words.get("PARAM_Merge_Input_Collision"));
+    let guard = |input: &Path| {
+        let name = key(input);
+        if name == selected || name == resolved || input.canonicalize().is_ok_and(|path| key(&path) == resolved) {
+            return Err(collision());
+        }
+        Ok(())
+    };
+    for input in &analysis.inputs {
+        guard(input)?;
+    }
+    if let Some(model) = model {
+        let path = VfsPath::new(regulation_path(model.descriptor.project_type))?;
+        if let Some(FileSource::GameFolder(path)) = model.files.game_folder().source(&path) {
+            guard(&std::path::absolute(&path).in_file(&path)?)?;
+        }
+    }
+    Ok(())
+}

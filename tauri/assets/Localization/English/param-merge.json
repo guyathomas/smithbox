@@ -1,0 +1,22 @@
+{
+  "Entries": [
+    { "Key": "PARAM_Merge_Stale", "Text": "Params changed after analysis. Analyse the sources again before importing or exporting." },
+    { "Key": "PARAM_Merge_Need_Two", "Text": "Choose at least two different sources." },
+    { "Key": "PARAM_Merge_Output_Changed", "Text": "The merge or its destination changed. Check the file and export again." },
+    { "Key": "PARAM_Merge_Input_Collision", "Text": "Choose an output path separate from the merge inputs and game files." },
+    { "Key": "PARAM_Merge_Ordinary_File", "Text": "Choose a regular output file. Links and folders cannot be replaced." },
+    { "Key": "PARAM_Merge_Overwrite", "Text": "Replace this file with the merged result? {0}" },
+    { "Key": "PARAM_Merge_Pick_Project", "Text": "Add project" },
+    { "Key": "PARAM_Merge_Pick_Files", "Text": "Add regulations" },
+    { "Key": "PARAM_Merge_Refresh", "Text": "Refresh sources" },
+    { "Key": "PARAM_Merge_Remove", "Text": "Remove {0}" },
+    { "Key": "PARAM_Merge_Move_Up", "Text": "Move {0} earlier" },
+    { "Key": "PARAM_Merge_Move_Down", "Text": "Move {0} later" },
+    { "Key": "PARAM_Merge_Analyzed", "Text": "{0} · {1} · {2} of {3} params changed" },
+    { "Key": "PARAM_Merge_Patches_Empty", "Text": "There are no readable delta patches for this game. Use Delta Patcher to export changes first." },
+    { "Key": "PARAM_Merge_Next_Page", "Text": "Next page" },
+    { "Key": "PARAM_Merge_Previous_Page", "Text": "Previous page" },
+    { "Key": "PARAM_Merge_Written", "Text": "Saved {0}" },
+    { "Key": "PARAM_Merge_Unknown_Source", "Text": "Project unavailable" }
+  ]
+}

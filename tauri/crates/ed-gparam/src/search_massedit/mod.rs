@@ -12,7 +12,7 @@ mod query;
 mod rows;
 mod run;
 mod search;
-mod target;
+pub(crate) mod target;
 
 use sb_contract::{AppError, Project, Registry, Result};
 use sb_settings::Localization;

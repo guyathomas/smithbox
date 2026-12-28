@@ -434,6 +434,27 @@ fn a_hook_can_stop_a_write() {
 }
 
 #[test]
+#[cfg(unix)]
+fn new_project_files_refuse_linked_parents_at_staging_and_publication() {
+    use std::os::unix::fs::symlink;
+    let folder = empty();
+    folder.put("outside/sentinel", "untouched");
+    folder.put("project/map/real/old.bin", "old");
+    let files = open(&folder);
+    let outside = folder.path("outside");
+    symlink(&outside, folder.path("project/map/link")).unwrap();
+    assert!(files.stage_new(&path("MAP/LINK/new.bin"), b"new").is_err());
+    assert!(files.stage_new(&path("map/link/sub/new.bin"), b"new").is_err());
+    let staged = files.stage_new(&path("map/real/new.bin"), b"new").unwrap();
+    let original = folder.path("project/map/real");
+    fs::rename(&original, folder.path("project/map/moved")).unwrap();
+    symlink(&outside, &original).unwrap();
+    assert!(staged.commit().is_err());
+    assert_eq!(fs::read_dir(&outside).unwrap().count(), 1);
+    assert_eq!(folder.text("outside/sentinel").as_deref(), Some("untouched"));
+}
+
+#[test]
 fn readers_wait_for_a_reserved_file() {
     let folder = empty();
     folder.put("project/a.bin", "old");

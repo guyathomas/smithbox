@@ -4893,6 +4893,7 @@ dependencies = [
  "sb-params",
  "serde",
  "serde_json",
+ "tempfile",
  "tracing",
  "ts-rs",
  "windows",

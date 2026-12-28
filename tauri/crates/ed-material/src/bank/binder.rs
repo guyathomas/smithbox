@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use sb_contract::DocId;
@@ -18,8 +18,8 @@ pub struct Binder {
     /// Whether it was read from the project, or saved to it, and not only from the game.
     pub(super) is_own: bool,
     files: Vec<MaterialFile>,
-    /// The files that were in the binder when it was last read or saved, by name.
-    names_on_disk: Arc<HashSet<Arc<str>>>,
+    /// The original occurrences, including ones removed or renamed in the editor.
+    on_disk: Arc<HashMap<Place, Content>>,
     /// How many times it was saved. A file that wasn't in the binder at the last save has an older number.
     saves: u32,
 }
@@ -67,6 +67,10 @@ pub(super) struct Place {
 pub(super) struct Places(HashMap<Arc<str>, usize>);
 
 impl Places {
+    pub fn contains(&self, key: &str) -> bool {
+        self.0.contains_key(key)
+    }
+
     pub fn next(&mut self, key: &Arc<str>) -> Place {
         let count = self.0.entry(key.clone()).or_default();
         *count += 1;
@@ -127,6 +131,10 @@ impl MaterialFile {
 }
 
 impl Binder {
+    fn snapshot<'a>(saved: impl Iterator<Item = &'a Saved>) -> Arc<HashMap<Place, Content>> {
+        Arc::new(saved.map(|item| (item.place.clone(), item.content.clone())).collect())
+    }
+
     /// As it was read. The ids are 0 until it is a document.
     pub(super) fn new(source: MaterialSource, path: VfsPath, name: String, files: Vec<(Arc<str>, Content)>) -> Self {
         let mut places = Places::default();
@@ -135,8 +143,8 @@ impl Binder {
             MaterialFile { id: 0, key, content, saved: Some(saved), is_modified: false, entries: None }
         };
         let files: Vec<_> = files.into_iter().map(file).collect();
-        let names_on_disk = Arc::new(files.iter().map(|file| file.key.clone()).collect());
-        Self { doc: DocId(0), source, path, name, is_own: false, files, names_on_disk, saves: 0 }
+        let on_disk = Self::snapshot(files.iter().filter_map(|file| file.saved.as_ref()));
+        Self { doc: DocId(0), source, path, name, is_own: false, files, on_disk, saves: 0 }
     }
 
     pub(super) fn set_ids(&mut self, doc: DocId, ids: std::ops::Range<u32>) {
@@ -154,9 +162,8 @@ impl Binder {
         &self.files
     }
 
-    /// The names the binder on the disk had when it was last read or saved.
-    pub(super) fn names_on_disk(&self) -> &Arc<HashSet<Arc<str>>> {
-        &self.names_on_disk
+    pub(super) fn on_disk(&self) -> &HashMap<Place, Content> {
+        &self.on_disk
     }
 
     pub(super) fn change(&mut self, index: usize, change: &mut Change, touched: &mut Touched) -> Option<Change> {
@@ -200,12 +207,12 @@ impl Binder {
         self.saves += 1;
         self.is_own = true;
         let mut places = Places::default();
-        self.names_on_disk = Arc::new(written.files.iter().map(|file| file.key.clone()).collect());
         let on_disk = |file: &MaterialFile| {
             let saved = Saved { place: places.next(&file.key), content: file.content.clone(), saves: self.saves };
             (file.id, saved)
         };
         let mut saved: HashMap<_, _> = written.files.iter().map(on_disk).collect();
+        self.on_disk = Self::snapshot(saved.values());
         for file in self.files.iter_mut().chain(gone) {
             file.saved = saved.remove(&file.id);
             file.update(self.saves);

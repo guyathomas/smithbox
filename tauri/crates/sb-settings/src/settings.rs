@@ -24,7 +24,10 @@ pub use app_data::AppData;
 pub use assets::Assets;
 pub use bindings::{Category, KeybindId, MousebindId};
 pub use commands::register;
-pub use files::{load_all, load_from, save_changed, write_file};
+pub use files::{
+    load_all, load_from, move_exclusive, save_changed, stage_file, stage_with, write_file, FileIdentity, FileStamp,
+    PublishedFile, StagedFile,
+};
 pub use keybinds::{Action, Binding, Bindings, Keybinds};
 pub use localization::{select_language, Language, Localization};
 pub use sections::*;

@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use super::convert::{given_groups, whole_groups, GroupRow, WholeGroup};
-use super::export::positions;
+use super::export::{position_map, positions};
 use super::patch::{DeltaState, FieldDelta, ParamDelta, RowDelta};
 use crate::bank::ParamDoc;
 use crate::edit_core::row_groups;
@@ -104,13 +104,35 @@ pub fn import_param(
     options: ImportOptions,
     words: &Localization,
 ) -> Result<ParamChange> {
+    apply(target, delta, options, words, false)
+}
+
+/// Merge rows are deltas against the game. A modification can explicitly win over the
+/// project's deletion, unlike a conditional patch that edits only existing rows.
+pub(crate) fn import_merged(target: &ImportTarget, delta: &ParamDelta, words: &Localization) -> Result<ParamChange> {
+    apply(target, delta, ImportOptions::MERGE, words, true)
+}
+
+fn apply(
+    target: &ImportTarget,
+    delta: &ParamDelta,
+    options: ImportOptions,
+    words: &Localization,
+    merge: bool,
+) -> Result<ParamChange> {
     let doc = target.doc;
     let check = |count: usize| match count > MOST_ROWS.max(doc.rows().len()) {
         true => Err(AppError::refused(words.format("PARAM_Edit_Too_Many_Rows", &[&doc.name, &count, &MOST_ROWS]))),
         false => Ok(()),
     };
     let mut work = Work::new(target, options);
-    if !doc.rows().is_empty() {
+    if !doc.rows().is_empty() || merge {
+        if doc.rows().is_empty()
+            && doc.param().row_size().unwrap_or_default() == 0
+            && (delta.rows.iter().any(|r| r.state != DeltaState::Deleted) || delta.groups.iter().any(|g| !g.deletes()))
+        {
+            return Err(AppError::invalid(format!("Missing row layout for {}", doc.name)));
+        }
         let (groups, rows) = match target.is_table {
             true => (whole_groups(delta, doc.param())?, &[][..]),
             false => (given_groups(delta), &*delta.rows),
@@ -119,7 +141,7 @@ pub fn import_param(
         let in_groups: usize = groups.iter().map(|group| group.rows.len()).sum();
         check(in_groups + rows.iter().filter(|row| row.state != DeltaState::Deleted).count())?;
         work.import_groups(&groups)?;
-        work.import_rows(rows)?;
+        work.import_rows(rows, merge)?;
     }
     check(work.order.len())?;
     Ok(work.finish())
@@ -239,8 +261,16 @@ impl<'a> Work<'a> {
                 .collect(),
         };
         let any = if vanilla.rows().is_empty() { param } else { vanilla };
-        let first = old.first().map_or_else(|| any.row_data(0), |(data, _)| Ok(*data))?;
         let size = param.row_size().unwrap_or(0) as usize;
+        let blank;
+        let first = if let Some((data, _)) = old.first() {
+            *data
+        } else if any.rows().is_empty() {
+            blank = vec![0; size];
+            &blank
+        } else {
+            any.row_data(0)?
+        };
         let row = |(at, row): (usize, &GroupRow)| {
             let delta = row.delta();
             let (data, name) = old.get(at).copied().unwrap_or((first, None));
@@ -269,7 +299,7 @@ impl<'a> Work<'a> {
         self.order.splice(start..start + together, new);
     }
 
-    fn import_rows(&mut self, deltas: &[RowDelta]) -> Result<()> {
+    fn import_rows(&mut self, deltas: &[RowDelta], merge: bool) -> Result<()> {
         if deltas.is_empty() {
             return Ok(());
         }
@@ -278,6 +308,7 @@ impl<'a> Work<'a> {
         let find = |delta: &RowDelta| places.get(&(delta.id, delta.index)).map(|place| self.order[*place]);
         let targets: Vec<_> = deltas.iter().map(find).collect();
         let mut template = self.order.first().copied();
+        let mut original = None;
         let mut deleted = HashSet::new();
         for (delta, target) in deltas.iter().zip(targets) {
             let state = match (options.mode, delta.state) {
@@ -299,6 +330,29 @@ impl<'a> Work<'a> {
                     if !(options.restrict_modify && is_modified) {
                         self.fields.write(row.data.to_mut(), &delta.fields)?;
                     }
+                }
+                (DeltaState::Modified, None) if merge => {
+                    let param = self.target.doc.param();
+                    let Some(base) = self
+                        .target
+                        .vanilla
+                        .filter(|base| base.row_size() == param.row_size() && base.big_endian == param.big_endian)
+                    else {
+                        return Err(AppError::invalid(format!("No compatible base for {}", self.target.doc.name)));
+                    };
+                    let positions = original.get_or_insert_with(|| position_map(base));
+                    let at = positions.get(&(delta.id, delta.index)).ok_or_else(|| {
+                        AppError::invalid(format!(
+                            "Missing vanilla row {}[{}] in {}",
+                            delta.id, delta.index, self.target.doc.name
+                        ))
+                    })?;
+                    let mut row = base.copy_row(*at)?;
+                    self.fields.write(&mut row.data, &delta.fields)?;
+                    self.insert_row(
+                        delta,
+                        WorkRow { uid: None, id: row.id, name: row.name.map(Cow::Owned), data: row.data.into() },
+                    );
                 }
                 (DeltaState::Deleted, Some(row)) if options.delete_rows => {
                     deleted.insert(row);
@@ -327,12 +381,16 @@ impl<'a> Work<'a> {
             }
             return Ok(());
         }
+        self.insert_row(delta, new);
+        Ok(())
+    }
+
+    fn insert_row(&mut self, delta: &RowDelta, new: WorkRow<'a>) {
         let last = self.places(delta.id).next_back();
         if last.is_none() || !self.options.restrict_add {
             self.order.insert(self.place_for(delta, last), self.rows.len());
             self.rows.push(new);
         }
-        Ok(())
     }
 
     /// Before the row that has this index now, or behind the last one with the ID, or by the order of a new ID

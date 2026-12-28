@@ -92,7 +92,7 @@ impl Context {
         let own = param.param_type.as_deref().and_then(|own| self.defs.get(own));
         let is_exception =
             name == "EquipParamWeapon_Npc" || self.type_info.exceptions.iter().any(|exception| exception == name);
-        if self.game == ProjectType::AC6 && (own.is_none() || is_exception) {
+        if matches!(self.game, ProjectType::AC6 | ProjectType::DS3) && (own.is_none() || is_exception) {
             let mapped = self.type_info.mapping.get(name)?;
             param.param_type = Some(mapped.clone());
             return self.defs.get(mapped).cloned();
@@ -104,6 +104,10 @@ impl Context {
 impl Regulation {
     pub fn read(data: &[u8], context: &Context) -> Result<Self> {
         let (binder, version) = context.read_binder(data)?;
+        Self::from_binder(binder, version, context)
+    }
+
+    pub(crate) fn from_binder(binder: Bnd4, version: u64, context: &Context) -> Result<Self> {
         let mut files: IndexMap<String, Vec<Vec<u8>>> = IndexMap::new();
         for file in binder.files {
             if let Some(name) = file.name.as_deref().and_then(param_name) {

@@ -60,6 +60,7 @@ test('from a project to the saved materials', async ({ page }) => {
   await project.picture(page, '3-textures')
 
   // What else is like it
+  await tools.getByRole('button', { name: 'Search', exact: true }).first().click()
   await tools.getByRole('textbox', { name: 'Material Name' }).fill('rock')
   await tools.getByRole('button', { name: 'Search', exact: true }).last().click()
   await expect(tools.getByText('3 results in 3 materials.')).toBeVisible()

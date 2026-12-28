@@ -59,7 +59,7 @@ impl PatchFolder {
     }
 
     /// The file of a new patch. Fails when the name is no name for one.
-    fn new_file(&self, name: &str, words: &Localization) -> Result<PathBuf> {
+    pub(crate) fn new_file(&self, name: &str, words: &Localization) -> Result<PathBuf> {
         if name.trim().is_empty() {
             return Err(AppError::invalid(words.get("PARAM_DeltaPatcher_Exporter_Filename_Empty")));
         }

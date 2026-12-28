@@ -139,7 +139,7 @@ fn whole_groups(param: &Param, vanilla: &Param, ids: Option<&HashSet<i32>>) -> R
 }
 
 /// The rows that differ from the game's row with the same ID and index, and those that only one of the two has.
-fn changed_rows(param: &Param, vanilla: &Param) -> Result<Vec<RowDelta>> {
+pub(crate) fn changed_rows(param: &Param, vanilla: &Param) -> Result<Vec<RowDelta>> {
     let (writer, columns) = (RowWriter::new(param), VanillaRows::new(vanilla));
     let (ours, theirs) = (position_map(param), position_map(vanilla));
     let mut rows = Vec::new();

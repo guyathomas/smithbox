@@ -193,6 +193,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
 }
 
 fn close(project: &mut Project) -> Result<Option<MaterialBank>> {
+    sb_core::merge::editor::unload::<crate::merge::Materials>(project);
     let bank = project.parts.get::<MaterialBank>();
     let open: Vec<_> = bank.into_iter().flat_map(|bank| bank.binders()).map(|binder| binder.doc).collect();
     for doc in open {

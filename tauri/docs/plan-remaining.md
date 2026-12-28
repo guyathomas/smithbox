@@ -1,7 +1,6 @@
 # The plan for what is left
 
-Written on 2026-12-28, when the maintainer asked to wrap up. 206 of 262 packages are on main: waves 0 to 4 and five of wave 5. No package is
-half done, and no branch waits. What is left are 31 packages of wave 5 and 25 of wave 6, about 170,000 lines of C#.
+The port has 53 packages left, including 31 in wave 5 and 22 in wave 6. See [PROGRESS.md](PROGRESS.md) for completed packages and outstanding checks.
 
 The size in the tables is in lines of C#. What each package has to do is in the table or list of its area (`map-<area>.md` or `map-<area>-2.md`), and what it needs in
 [packages.tsv](packages.tsv). [HANDOVER.md](HANDOVER.md) says how to work on one.
@@ -62,15 +61,18 @@ Then what builds on them:
 
 ## Step 3: merging mods (wave 6)
 
-The seven merges of single editors depend only on what is there, and `script-text-merge` is the example for all of them.
+Implemented in this step so far
 
-| Package | Size | After |
-|---|---|---|
-| script-emevd-merge, script-esd-merge, script-tae-merge, script-gparam-merge | 15,169 | nothing more |
-| visual-fx-merge, visual-material-merge | 4,761 | nothing more |
-| havok-behavior-merge | 3,040 | nothing more |
-| param-merge | 3,211 | nothing more |
-| param-merge-full-mod | 2,913 | all of the above but havok-behavior-merge |
+[param-merge](packages/param-merge.md), [script-gparam-merge](packages/script-gparam-merge.md), [visual-material-merge](packages/visual-material-merge.md).
+
+Still to implement
+
+- script-emevd-merge
+- script-esd-merge
+- script-tae-merge
+- visual-fx-merge
+- havok-behavior-merge
+- param-merge-full-mod
 
 ## Step 4: the running game, other programs, ports (wave 6)
 

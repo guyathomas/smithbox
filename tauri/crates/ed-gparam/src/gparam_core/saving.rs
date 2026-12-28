@@ -11,7 +11,7 @@ use sb_scripts::gparam::{Gparam, GparamVersion};
 use sb_settings::localization::Argument;
 use sb_settings::{Localization, Settings};
 
-use super::files::{find_entry, is_binder, is_named, GparamFiles, Reader};
+use super::files::{find_entry, is_binder, is_gparam, is_named, GparamFiles, Member, Reader};
 
 /// Which files a save is for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -41,6 +41,7 @@ pub fn pending_files(project: &Project, which: Which) -> Result<Vec<PendingFile>
             file: doc.file.clone(),
             gparam: doc.to_gparam(),
             compression: doc.origin.compression,
+            member: doc.origin.member.clone(),
             reader: Reader::new(project)?,
             words: project.shared.get::<Localization>(),
         };
@@ -54,6 +55,7 @@ struct Save {
     file: FileEntry,
     gparam: Gparam,
     compression: DcxType,
+    member: Option<Member>,
     reader: Reader,
     words: Arc<Localization>,
 }
@@ -80,12 +82,20 @@ impl Save {
 
         let (mut binder, compression) = self.reader.read_binder(&self.file, &current)?;
         let name = &self.file.name;
-        let entry = find_entry(&binder, name).ok_or_else(|| {
-            AppError::invalid(self.words.format("EDITOR_Data_Failed_Locate_Internal_File", &[&name.as_str()]))
-        })?;
+        let entry = find_entry(&binder, name)
+            .filter(|&index| self.member.as_ref().is_some_and(|loaded| loaded.matches(&binder, index)))
+            .ok_or_else(|| {
+                AppError::invalid(self.words.format("EDITOR_Data_Failed_Locate_Internal_File", &[&name.as_str()]))
+            })?;
+        // A legacy entry without the GPARAM extension has to still contain
+        // GPARAM data. A text file at the same path cannot serve as a target.
+        if !is_gparam(&binder.files[entry]) {
+            self.reader.read_member(&binder.files[entry])?;
+        }
         // The one that was loaded, and copies of it. C# replaces every file with its name before the extension
         let old = std::mem::take(&mut binder.files[entry].bytes);
-        for copy in binder.files.iter_mut().filter(|file| is_named(file, name) && file.bytes == old) {
+        for copy in binder.files.iter_mut().filter(|file| !old.is_empty() && is_named(file, name) && file.bytes == old)
+        {
             copy.bytes.clone_from(&data);
         }
         binder.files[entry].bytes = data;
