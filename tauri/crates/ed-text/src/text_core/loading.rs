@@ -8,7 +8,7 @@ use sb_contract::{
     AppError, Availability, Call, Descriptor, Editor, Project, ProjectType, Result, SaveReport, SaveScope, TaskContext,
     UnsavedFile,
 };
-use sb_edit::{wait_for_saves, Edit};
+use sb_edit::{load_current, Edit};
 use sb_project::project_model::names::culture_key;
 use sb_project::project_model::{self, FileEntry, FileKind, ProjectModel};
 use sb_project::vfs::{ProjectFiles, Text, Warning};
@@ -27,65 +27,64 @@ pub(super) const EDITOR: &str = "text";
 ///
 /// [`preload`] then reads the other languages. The editor starts it by itself; who calls this function does it.
 pub fn load(cx: &TaskContext) -> Result<()> {
-    wait_for_saves(cx)?;
-    let (model, settings, text) = cx.read(|project| {
-        let shared = &project.shared;
-        let model = project.parts.get::<ProjectModel>()?.clone();
-        Ok((model, shared.get::<Settings>(), text_of(shared.get::<Localization>())))
-    })?;
-    let game = model.descriptor.project_type;
-    let (assets, warnings) = TextAssets::load(&Assets::path("FMG"), game, &text);
-    log(&warnings);
-    cx.progress(1, 10)?;
+    load_current(
+        cx,
+        || {
+            let (model, settings, text) = cx.read(|project| {
+                let shared = &project.shared;
+                let model = project.parts.get::<ProjectModel>()?.clone();
+                Ok((model, shared.get::<Settings>(), text_of(shared.get::<Localization>())))
+            })?;
+            let game = model.descriptor.project_type;
+            let (assets, warnings) = TextAssets::load(&Assets::path("FMG"), game, &text);
+            log(&warnings);
+            cx.progress(1, 10)?;
 
-    let list = model.locator.list(FileKind::Texts);
-    let mut primary = TextBank::find("Primary", list, &model.files, false, game, &settings, &text);
-    let vanilla = TextBank::find("Vanilla", list, &model.files, true, game, &settings, &text);
-    cx.progress(2, 10)?;
+            let list = model.locator.list(FileKind::Texts);
+            let mut primary = TextBank::find("Primary", list, &model.files, false, game, &settings, &text);
+            let vanilla = TextBank::find("Vanilla", list, &model.files, true, game, &settings, &text);
+            cx.progress(2, 10)?;
 
-    let language = primary_language(game, &settings.text_editor, &assets);
-    let reader = Reader::new(game, &settings)?;
-    let (ours, theirs) = (primary.origin.clone(), vanilla.origin.clone());
-    let wanted: Vec<_> = primary.of_language(language).map(|container| container.file.clone()).collect();
-    let read = in_parallel(&wanted, 1, |file| -> Result<_> {
-        cx.check()?;
-        let ours = ours.as_ref().ok_or_else(|| AppError::internal("The texts have no files"))?;
-        Ok(reader.read_pair(file, ours, theirs.as_ref()))
-    });
-    let mut files = Vec::with_capacity(wanted.len());
-    for (file, read) in wanted.into_iter().zip(read) {
-        let (read, vanilla) = read?;
-        log_failure(&text, &file, "Primary", read.as_ref().err());
-        log_failure(&text, &file, "Vanilla", vanilla.as_ref().and_then(|read| read.as_ref().err()));
-        files.push((file, read, vanilla));
-    }
-    // Left out as in C#, where a container without texts would look like an empty one
-    primary
-        .containers
-        .retain(|container| !files.iter().any(|(file, read, _)| file.path == container.file.path && read.is_err()));
-    cx.progress(8, 10)?;
+            let language = primary_language(game, &settings.text_editor, &assets);
+            let reader = Reader::new(game, &settings)?;
+            let (ours, theirs) = (primary.origin.clone(), vanilla.origin.clone());
+            let wanted: Vec<_> = primary.of_language(language).map(|container| container.file.clone()).collect();
+            let read = in_parallel(&wanted, 1, |file| -> Result<_> {
+                cx.check()?;
+                let ours = ours.as_ref().ok_or_else(|| AppError::internal("The texts have no files"))?;
+                Ok(reader.read_pair(file, ours, theirs.as_ref()))
+            });
+            let mut files = Vec::with_capacity(wanted.len());
+            for (file, read) in wanted.into_iter().zip(read) {
+                let (read, vanilla) = read?;
+                log_failure(&text, &file, "Primary", read.as_ref().err());
+                log_failure(&text, &file, "Vanilla", vanilla.as_ref().and_then(|read| read.as_ref().err()));
+                files.push((file, read, vanilla));
+            }
+            // Left out as in C#, where a container without texts would look like an empty one
+            primary.containers.retain(|container| {
+                !files.iter().any(|(file, read, _)| file.path == container.file.path && read.is_err())
+            });
+            cx.progress(8, 10)?;
 
-    let mut read = Some((assets, primary, vanilla, files));
-    cx.edit(|project| {
-        if project.is_saving() {
-            return Err(AppError::conflict("The project is being saved"));
-        }
-        let (assets, primary, mut vanilla, files) =
-            read.take().ok_or_else(|| AppError::internal("Texts were loaded twice"))?;
-        unload(project)?;
-        vanilla.set_ids(project);
-        let mut banks = TextBanks { primary, vanilla, ..TextBanks::default() };
-        banks.primary.set_ids(project);
-        for (file, read, vanilla) in files {
-            banks.add(project, game, Which::Primary, &file, Some(read))?;
-            banks.add(project, game, Which::Vanilla, &file, vanilla)?;
-        }
-        banks.log_unknown(game, &text);
-        project.parts.insert(assets);
-        project.parts.insert(banks);
-        project.parts.insert(TextViews::default());
-        Ok(())
-    })?;
+            Ok((game, text, assets, primary, vanilla, files))
+        },
+        |project, (game, text, assets, primary, mut vanilla, files)| {
+            unload(project)?;
+            vanilla.set_ids(project);
+            let mut banks = TextBanks { primary, vanilla, ..TextBanks::default() };
+            banks.primary.set_ids(project);
+            for (file, read, vanilla) in files {
+                banks.add(project, game, Which::Primary, &file, Some(read))?;
+                banks.add(project, game, Which::Vanilla, &file, vanilla)?;
+            }
+            banks.log_unknown(game, &text);
+            project.parts.insert(assets);
+            project.parts.insert(banks);
+            project.parts.insert(TextViews::default());
+            Ok(())
+        },
+    )?;
     compare_ahead(cx, None);
     cx.progress(10, 10)
 }

@@ -156,6 +156,12 @@ If a WebView cannot perform the requested clipboard operation directly, the edit
 A cut removes text only after the copy succeeds and the same document and selection are still active.
 The tests also cover whole lines, multiple selections, delayed replies and the menu at the caret.
 
+## Reloading parameters and text
+
+A reload can overlap a save in another editor. The Param and Text Editors now repeat the read when the file
+changed during the load, so the bank receives the saved version. The save tests exercise the retry and the case
+where the original read can be kept.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

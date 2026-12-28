@@ -6,7 +6,7 @@ use sb_contract::{
     AppError, Availability, Descriptor, Editor, ErrorCode, Project, Result, SaveReport, SaveScope, TaskContext,
     UnsavedFile,
 };
-use sb_edit::{wait_for_saves, DocKey, Edit, UnsavedRule};
+use sb_edit::{load_current, DocKey, Edit, UnsavedRule};
 use sb_project::project_model::{self, ProjectModel};
 use sb_project::vfs::{ProjectFiles, Text, Warning};
 use sb_settings::{Localization, Settings};
@@ -26,69 +26,71 @@ const EDITOR: &str = "param";
 /// Reads the params of the project and the game, and [`ParamAssets`] with them. What can't be read is in the log; it fails
 /// when the project's main file can't be. A second call replaces everything, also what is unsaved.
 pub fn load(cx: &TaskContext) -> Result<()> {
-    wait_for_saves(cx)?;
-    let (model, settings, text) = cx.read(|project| {
-        let shared = &project.shared;
-        let model = project.parts.get::<ProjectModel>()?.clone();
-        Ok((model, shared.get::<Settings>(), text_of(shared.get::<Localization>())))
-    })?;
-    let (assets, warnings) = ParamAssets::load(&model, &settings, &text);
-    log(&warnings);
-    cx.progress(1, 4)?;
+    let docs = load_current(
+        cx,
+        || {
+            let (model, settings, text) = cx.read(|project| {
+                let shared = &project.shared;
+                let model = project.parts.get::<ProjectModel>()?.clone();
+                Ok((model, shared.get::<Settings>(), text_of(shared.get::<Localization>())))
+            })?;
+            let (assets, warnings) = ParamAssets::load(&model, &settings, &text);
+            log(&warnings);
+            cx.progress(1, 4)?;
 
-    let game = model.descriptor.project_type;
-    let check = || cx.check();
-    let reading = Reading {
-        project_type: game,
-        defs: &assets.defs,
-        type_info: &assets.type_info,
-        settings: &settings,
-        text: &text,
-        check: &check,
-    };
-    let (primary, vanilla) = thread::scope(|scope| {
-        let vanilla = scope.spawn(|| read_bank("Vanilla", model.files.vanilla(), &reading));
-        let primary = read_bank("Primary", model.files.fs(), &reading);
-        (primary, vanilla.join().unwrap_or_else(|_| Err(AppError::internal("Reading the game's params broke off"))))
-    });
-    let ((mut primary, warnings), (vanilla, vanilla_warnings)) = (primary?, vanilla?);
-    log(&vanilla_warnings);
-    log(&warnings);
-    if !primary.has_main_params() {
-        return Err(reason(warnings, &text));
-    }
-    if names::are_restored(game, &settings) {
-        let warnings = names::restore(&mut primary, model.files.project(), &text);
-        primary.has_restored_names = warnings.is_empty();
-        log(&warnings);
-    }
-    cx.progress(3, 4)?;
+            let game = model.descriptor.project_type;
+            let check = || cx.check();
+            let reading = Reading {
+                project_type: game,
+                defs: &assets.defs,
+                type_info: &assets.type_info,
+                settings: &settings,
+                text: &text,
+                check: &check,
+            };
+            let (primary, vanilla) = thread::scope(|scope| {
+                let vanilla = scope.spawn(|| read_bank("Vanilla", model.files.vanilla(), &reading));
+                let primary = read_bank("Primary", model.files.fs(), &reading);
+                (
+                    primary,
+                    vanilla.join().unwrap_or_else(|_| Err(AppError::internal("Reading the game's params broke off"))),
+                )
+            });
+            let ((mut primary, warnings), (vanilla, vanilla_warnings)) = (primary?, vanilla?);
+            log(&vanilla_warnings);
+            log(&warnings);
+            if !primary.has_main_params() {
+                return Err(reason(warnings, &text));
+            }
+            if names::are_restored(game, &settings) {
+                let warnings = names::restore(&mut primary, model.files.project(), &text);
+                primary.has_restored_names = warnings.is_empty();
+                log(&warnings);
+            }
+            cx.progress(3, 4)?;
 
-    let mut read = Some((assets, primary, vanilla));
-    let docs = cx.edit(|project| {
-        if project.is_saving() {
-            return Err(AppError::conflict("The project is being saved"));
-        }
-        let (assets, mut primary, mut vanilla) =
-            read.take().ok_or_else(|| AppError::internal("Params were loaded twice"))?;
-        let views = project.parts.remove::<ParamViews>();
-        let old = close(project)?;
-        primary.assign_ids(project, true)?;
-        vanilla.assign_ids(project, false)?;
-        let docs: Vec<_> = primary.docs().map(|doc| doc.id).collect();
-        let mut banks = ParamBanks { primary, vanilla, ..ParamBanks::default() };
-        banks.add_places(Which::Primary);
-        banks.add_places(Which::Vanilla);
-        let views = match (views, &old) {
-            (Some(views), Some(old)) => views.moved(old, &banks),
-            _ => ParamViews::default(),
-        };
-        project.parts.insert(assets);
-        project.parts.insert(banks);
-        project.parts.insert(views);
-        ParamViews::announce(project);
-        Ok(docs)
-    })?;
+            Ok((assets, primary, vanilla))
+        },
+        |project, (assets, mut primary, mut vanilla)| {
+            let views = project.parts.remove::<ParamViews>();
+            let old = close(project)?;
+            primary.assign_ids(project, true)?;
+            vanilla.assign_ids(project, false)?;
+            let docs: Vec<_> = primary.docs().map(|doc| doc.id).collect();
+            let mut banks = ParamBanks { primary, vanilla, ..ParamBanks::default() };
+            banks.add_places(Which::Primary);
+            banks.add_places(Which::Vanilla);
+            let views = match (views, &old) {
+                (Some(views), Some(old)) => views.moved(old, &banks),
+                _ => ParamViews::default(),
+            };
+            project.parts.insert(assets);
+            project.parts.insert(banks);
+            project.parts.insert(views);
+            ParamViews::announce(project);
+            Ok(docs)
+        },
+    )?;
     // Only so that the first list doesn't wait for it
     if let Err(error) = ParamBanks::refresh_diffs(cx, &docs) {
         tracing::debug!("Params weren't compared: {error}");
