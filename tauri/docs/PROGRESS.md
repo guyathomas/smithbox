@@ -87,8 +87,8 @@ Shared by several areas:
 
 These checks include runs before #140 through #145 merged.
 
-At `5285a76cf`, 119 navigation and geometry tests, 46 Model browser tests and eight Mesa scene tests passed. The recorded animation sessions matched exactly using
-Debian 12's math library. Debian 13 rounded one value differently at step 27. File lists and the world map now use one document owner each. Their component and browser workflows passed with synthetic projects.
+At `5285a76cf`, 119 navigation and geometry tests, 46 Model browser tests and eight Mesa scene tests passed. The [animation tests](packages/renderer-animation.md#linux-animation-samples) match one complete C# recording on Linux.
+All 44 pose and playback checks passed with both glibc 2.36 and 2.41. File lists and the world map now use one document owner each. Their component and browser workflows passed with synthetic projects.
 
 The nine merge tools passed 89 focused Rust integration tests before #146.
 The browser checks wait for panels and count the frames delivered in the measured interval.

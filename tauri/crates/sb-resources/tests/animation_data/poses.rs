@@ -1,7 +1,11 @@
 //! Models posed by clips and layers.
 
+#[path = "../inputs/animation_matrices.rs"]
+mod animation_matrices;
+
 use crate::models::rig;
-use crate::{file, floats, game, integer, json, list, reader, text, Match, Values};
+use crate::{file, floats, game, integer, json, list, reader, text};
+use animation_matrices::AnimationMatrices;
 use sb_contract::ProjectType;
 use sb_io::Vector3;
 use sb_resources::animation_data::{Bone, Clip, ModelPose, PoseLayer, QsTransform, SceneTrack, SkeletonData};
@@ -16,10 +20,22 @@ fn clips(scene: &[SceneTrack]) -> Vec<Arc<Clip>> {
 }
 
 #[test]
+#[should_panic(expected = "second pose at byte 64")]
+fn a_sequence_cannot_take_poses_from_different_recordings() {
+    let mut first = vec![0; 128];
+    let mut second = first.clone();
+    first[64..68].copy_from_slice(&1f32.to_le_bytes());
+    second[..4].copy_from_slice(&1f32.to_le_bytes());
+    let mut values = AnimationMatrices::new(first, second, 1e-4);
+    values.check(&sb_io::Matrix4x4::ZERO, || "first pose".into());
+    values.check(&sb_io::Matrix4x4::ZERO, || "second pose".into());
+}
+
+#[test]
 fn poses_with_layers() {
     let scene = scene();
     let clips = clips(&scene);
-    let mut values = Values::read("poses.bin");
+    let mut values = AnimationMatrices::new(file("poses.bin"), file("poses.glibc241.bin"), 1e-4);
     for model in list(&json("poses.json")) {
         let name = text(&model["Model"]);
         let rig = Arc::new(rig(name, game(&model["Game"]), text(&model["Name"])).unwrap());
@@ -27,7 +43,7 @@ fn poses_with_layers() {
         let mut pose = ModelPose::new(Arc::clone(&rig), &scene[0].skeleton, retarget);
         assert_eq!(pose.mapped_node_count() as i64, integer(&model["MappedNodeCount"]));
         for (index, world) in pose.node_world().iter().enumerate() {
-            values.check_matrix(world, Match::Sines, || format!("{name}: reference pose of node {index}"));
+            values.check(world, || format!("{name}: reference pose of node {index}"));
         }
 
         for (number, expected) in list(&model["Poses"]).iter().enumerate() {
@@ -45,8 +61,7 @@ fn poses_with_layers() {
                 .collect();
             pose.apply(clip, floats(&expected["Frame"])[0], &layers);
             for (index, world) in pose.node_world().iter().enumerate() {
-                values
-                    .check_matrix(world, Match::Sines, || format!("{name}: node {index} of pose {number}, {expected}"));
+                values.check(world, || format!("{name}: node {index} of pose {number}, {expected}"));
             }
         }
     }

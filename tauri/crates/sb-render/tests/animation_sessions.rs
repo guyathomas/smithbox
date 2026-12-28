@@ -1,7 +1,11 @@
 //! Replay the four C# sessions in parity-app/Generators/RendererAnimation.cs, including outfit attachments.
+#[path = "../../sb-resources/tests/inputs/animation_matrices.rs"]
+mod animation_matrices;
+
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use animation_matrices::AnimationMatrices;
 use sb_containers::ReadOptions;
 use sb_contract::ProjectType;
 use sb_io::{Matrix4x4, Vector3, Vector4};
@@ -92,13 +96,9 @@ fn act(animator: &mut ModelAnimator, clips: &[Arc<Clip>], what: &str, value: &Va
 #[test]
 fn playback_and_attached_parts_match_the_csharp_sessions() {
     let expected: Value = serde_json::from_slice(&file("sessions.json")).unwrap();
-    let data = file("sessions.bin");
-    let mut values = data.as_chunks().0.iter().map(|bytes| f32::from_le_bytes(*bytes));
+    let mut values = AnimationMatrices::new(file("sessions.bin"), file("sessions.glibc241.bin"), 1e-3);
     let mut check = |matrix: Matrix4x4, what: &str| {
-        for number in matrix.rows().iter().flat_map(|row| [row.x, row.y, row.z, row.w]) {
-            let expected = values.next().unwrap();
-            assert!(same(number, expected), "{what}: {number} is not {expected}");
-        }
+        values.check(&matrix, || what.to_owned());
     };
     let scene = scene();
     let clips = clips(&scene, &expected["Roots"]);
@@ -129,7 +129,7 @@ fn playback_and_attached_parts_match_the_csharp_sessions() {
             }
         }
     }
-    assert!(values.next().is_none());
+    values.finish();
 }
 
 #[test]
