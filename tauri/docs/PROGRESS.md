@@ -214,6 +214,12 @@ Opening a map object from another editor brings the owning view forward. The con
 blocking filter, scrolls to the object and frames it in the focused viewport. A newer selection cancels
 a pending link. Chromium covered a filtered, offscreen destination. See G160 for checks across views.
 
+## Camera movement and shortcuts
+
+Holding the camera look button reserves keystrokes for movement. This keeps Ctrl+S and Ctrl+D from
+saving a project or duplicating objects during slow movement. The 29 Chromium input and viewport
+checks include the fallback when pointer lock fails. See G161.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

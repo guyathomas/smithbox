@@ -95,6 +95,12 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [], look }
   })
   on('keydown', (event) => {
     if (look?.key(event) || (look?.active && !look.captured)) return
+    // Ctrl slows the camera. Keep Ctrl+S and Ctrl+D away from Save and Duplicate,
+    // including repeats and captured drags when the webview denies pointer lock.
+    if (looksAround()) {
+      event.preventDefault()
+      event.stopPropagation()
+    }
     // The space bar and the arrows would scroll, tab and alt would go elsewhere, also while they are held
     if (['Space', 'Tab', 'AltLeft'].includes(event.code) || event.code.startsWith('Arrow')) event.preventDefault()
     if (event.repeat || held.has(event.code)) return

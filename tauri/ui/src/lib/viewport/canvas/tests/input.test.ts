@@ -60,6 +60,45 @@ test('the pointer is locked while the user looks around', async () => {
   expect(events[3]).toMatchObject({ at: [50, 50] })
 })
 
+test.each(['locked', 'denied'])('camera movement cannot save or duplicate while pointer lock is %s', async (mode) => {
+  if (mode === 'denied') vi.spyOn(canvas, 'requestPointerLock').mockRejectedValue(new DOMException('Denied'))
+  const prevented: boolean[] = []
+  canvas.addEventListener('keydown', (event) => prevented.push(event.defaultPrevented))
+  const shortcuts: string[] = []
+  const shell = (event: KeyboardEvent) => {
+    if (event.ctrlKey && !event.defaultPrevented) shortcuts.push(event.code)
+    event.preventDefault()
+  }
+  window.addEventListener('keydown', shell)
+  try {
+    await mouse('mousePressed', [50, 50], 'right')
+    await vi.waitFor(() => expect(document.pointerLockElement).toBe(mode === 'locked' ? canvas : null))
+    for (const code of ['KeyS', 'KeyD']) {
+      await key('keyDown', code, { modifiers: 2 })
+      await key('keyDown', code, { modifiers: 2, autoRepeat: true })
+      await key('keyUp', code, { modifiers: 2 })
+    }
+    await mouse('mouseReleased', [50, 50], 'right')
+    expect(short().filter((event) => event.startsWith('key'))).toEqual([
+      'keyDown KeyS',
+      'keyUp KeyS',
+      'keyDown KeyD',
+      'keyUp KeyD',
+    ])
+    expect(events.filter((event) => event.kind === 'keyDown').map((event) => event.modifiers.ctrl)).toEqual([
+      true,
+      true,
+    ])
+    expect(shortcuts).toEqual([])
+    expect(prevented).toEqual([true, true, true, true])
+    await key('keyDown', 'KeyS', { modifiers: 2 })
+    await key('keyUp', 'KeyS', { modifiers: 2 })
+    expect(shortcuts).toEqual(['KeyS'])
+  } finally {
+    window.removeEventListener('keydown', shell)
+  }
+})
+
 test.each(['throws', 'rejects'])('a captured drag continues outside when pointer lock %s', async (how) => {
   const lock = vi.spyOn(canvas, 'requestPointerLock').mockImplementation(() => {
     const error = new DOMException('Denied', 'NotAllowedError')

@@ -48,6 +48,12 @@ wait for the graphics card, it goes on without a pause.
 
 A viewport that isn't shown does nothing at all. Changes that were sent to its scene, and loads, wait until it is shown.
 
+## Camera controls
+
+While the right mouse button is held to look around, keys go to the camera. Ctrl slows movement, so Ctrl+S moves backward
+and Ctrl+D moves right without saving or duplicating an object. Editor shortcuts work again when the button is released.
+This also applies when the webview denies pointer lock and the camera uses a captured drag.
+
 ## Different from the C#
 
 - A click whose down and up arrive together counts. The C# loses it, when a frame takes longer than the click.
