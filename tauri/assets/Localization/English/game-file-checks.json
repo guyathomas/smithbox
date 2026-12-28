@@ -1,5 +1,11 @@
 {
   "Entries": [
+    { "Key": "PROJECT_GameRead_Companions", "Text": "Saving also writes these related files together with their main file. {0}" },
+    { "Key": "PROJECT_GameRead_Retry", "Text": "These files require the complete tool action. Approval lets you repeat it once with the same checked input. {0}" },
+    { "Key": "PROJECT_GameRead_Approved", "Text": "Run the original tool action again to save these files and their related changes. Approval alone left them unsaved. {0}" },
+    { "Key": "PROJECT_GameRead_Approve", "Text": "Approve Retry" },
+    { "Key": "PROJECT_GameRead_Approve_Others", "Text": "Approve Retry and Save Others" },
+    { "Key": "PROJECT_GameRead_Approve_TT", "Text": "Approve one retry from the original tool. Any other held saves will be written now." },
     { "Key": "GAMELINK_Files_Hint", "Text": "Live game reload is unavailable. Check the files the editor can prepare without saving changes or connecting to the game." },
     { "Key": "GAMELINK_Files_Selected", "Text": "Check selection" },
     { "Key": "GAMELINK_Files_Modified", "Text": "Check unsaved files" },

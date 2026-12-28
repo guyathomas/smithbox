@@ -7,7 +7,18 @@ use std::sync::Arc;
 use sb_contract::{AppError, InFile, Result};
 use sb_settings::settings::{stage_file, PublishedFile, StagedFile};
 
-use super::{Disk, ProjectFiles, Reservation, VfsPath};
+use super::{Disk, ProjectFiles, Reservation, VfsPath, WriteCheck};
+
+/// Staging a new file may succeed while its companions still need review.
+/// Notify the checker only when the whole operation has committed.
+#[derive(Default)]
+pub struct CreationCheck(Option<Box<dyn FnOnce() + Send + Sync>>);
+
+impl CreationCheck {
+    pub fn after_commit(&mut self, notify: impl FnOnce() + Send + Sync + 'static) {
+        self.0 = Some(Box::new(notify));
+    }
+}
 
 pub struct NewProjectFile {
     files: ProjectFiles,
@@ -16,6 +27,7 @@ pub struct NewProjectFile {
     disk: Arc<Disk>,
     destination: PathBuf,
     staged: StagedFile,
+    check: CreationCheck,
 }
 
 impl ProjectFiles {
@@ -48,7 +60,7 @@ impl ProjectFiles {
             };
             let hook = self.0.before_write.read().clone();
             if let Some(hook) = hook {
-                hook(&[(path, bytes)])?;
+                hook(&[(path, bytes)], WriteCheck::Edit)?;
                 unchanged()?;
             }
             let staged = stage_file(&original.0, bytes)?;
@@ -99,14 +111,15 @@ impl ProjectFiles {
         }
         let (disk, _) = self.0.project.target();
         let destination = self.new_destination(&disk, &paths)?;
+        let mut check = CreationCheck::default();
         if let Some(hook) = self.0.before_write.read().clone() {
-            hook(&[(path, bytes)])?;
+            hook(&[(path, bytes)], WriteCheck::Create(&mut check))?;
             if self.new_destination(&disk, &paths)? != destination {
                 return Err(AppError::conflict(format!("Destination changed for {path}")));
             }
         }
         let staged = stage_file(&destination, bytes)?;
-        Ok(NewProjectFile { files: self.clone(), path: path.clone(), paths, disk, destination, staged })
+        Ok(NewProjectFile { files: self.clone(), path: path.clone(), paths, disk, destination, staged, check })
     }
 
     fn new_destination(&self, disk: &Disk, paths: &[VfsPath]) -> Result<PathBuf> {
@@ -159,6 +172,7 @@ impl NewProjectFile {
                 item.check_destination()?;
             }
             let mut installed = Vec::new();
+            let mut notifications = Vec::new();
             let result = catch_unwind(AssertUnwindSafe(|| {
                 for item in items {
                     before_publish(&item.path)?;
@@ -168,13 +182,21 @@ impl NewProjectFile {
                     let created = item.staged.publish_new()?;
                     files.0.statuses.forget(&item.path);
                     installed.push((item.path, created));
+                    if let Some(notify) = item.check.0 {
+                        notifications.push(notify);
+                    }
                 }
                 finish()
             }));
             // A grouped edit restores the history and resumes unwinding when
             // a step panics. Restore the filesystem before releasing its paths.
             match result {
-                Ok(Ok(())) => Ok(()),
+                Ok(Ok(())) => {
+                    for notify in notifications {
+                        notify();
+                    }
+                    Ok(())
+                }
                 Ok(Err(error)) => {
                     if let Err(rollback) = rollback(&files, &disk, &installed) {
                         return Err(AppError::conflict(format!(
@@ -213,6 +235,9 @@ impl NewProjectFile {
         self.check_destination()?;
         self.staged.commit(false)?;
         self.files.0.statuses.forget(&self.path);
+        if let Some(notify) = self.check.0 {
+            notify();
+        }
         Ok(())
     }
 }

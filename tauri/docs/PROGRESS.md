@@ -85,6 +85,12 @@ Shared by several areas:
 The [integration notes](PROGRESS/port-notes.md) cover project loading and saves, editor and viewport changes,
 the MCP bridge and Soapstone. [Editor checks](PROGRESS/editor-checks.md) list steps to try with game files.
 
+## Saving after Game File Check
+
+A held save now carries its original file checks and the revision shown in the window. Ordinary saves include
+their companion files. Where writing also changes editor state, Approve Retry lets the original tool perform
+the whole operation. [Game File Check](packages/core-game-read.md) describes both cases. See G147.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

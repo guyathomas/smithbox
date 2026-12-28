@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 
 use parking_lot::{Condvar, Mutex};
 use sb_contract::{AppError, DocId, ErrorCode, FailedFile, Project, Result, SaveReport, TaskContext};
-use sb_project::vfs::{ProjectFiles, Reservation, VfsPath, WriteOptions};
+use sb_project::vfs::{ProjectFiles, Reservation, VfsPath, WriteOptions, WriteReview};
 use sb_settings::settings::Settings;
 
 use super::history::{has_live, histories, Edit};
@@ -115,6 +115,11 @@ impl SaveFiles {
 
     pub fn write_pair(&self, header: (&VfsPath, &[u8]), data: (&VfsPath, &[u8])) -> Result<()> {
         self.note(self.files.write_pair(header, data, &self.options), &[header, data])
+    }
+
+    /// Retry an independent held save with its original targets and one journal for the whole group.
+    pub fn write_reviewed(&self, review: WriteReview, given: &[(&VfsPath, &[u8])]) -> Result<()> {
+        self.note(self.files.write_reviewed(review, given, &self.options), given)
     }
 
     /// A pair that failed can be half written, so look.

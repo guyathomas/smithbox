@@ -4,7 +4,7 @@ use std::collections::HashSet;
 use std::sync::Arc;
 
 use sb_contract::list::ListContent;
-use sb_contract::{DocId, ListRow, ListSource, Project, Registry, Result, TaskContext};
+use sb_contract::{AppError, DocId, ErrorCode, ListRow, ListSource, Project, Registry, Result, TaskContext};
 use sb_edit::{save, PendingFile};
 use sb_project::vfs::VfsPath;
 use sb_settings::Localization;
@@ -25,14 +25,14 @@ pub fn register(r: &mut Registry) {
         Ok(())
     });
     // Both take the files that the user was shown. One that was held since then stays held
-    r.edit("game-read/drop-held", |project, files: Vec<String>| {
-        let files = paths(&files)?;
+    r.edit("game-read/drop-held", |project, decision: GameReadDecision| {
+        let (files, revision) = decision.selection()?;
         let Some(guard) = guard(project) else { return Ok(GameReadSaves::default()) };
-        guard.drop_held(&files);
+        guard.drop_held(&files, revision)?;
         guard.changed(project);
         Ok(guard.saves())
     });
-    r.task("game-read/save-held", |cx, files: Vec<String>| save_held(&cx, &files));
+    r.task("game-read/save-held", |cx, decision: GameReadDecision| save_held(&cx, decision));
     r.list("game-read/findings", Arc::new(Findings));
 }
 
@@ -40,8 +40,22 @@ fn guard(project: &Project) -> Option<Arc<Guard>> {
     project.parts.get::<GuardPart>().ok().map(|part| part.0.clone())
 }
 
-fn paths(files: &[String]) -> Result<HashSet<VfsPath>> {
-    files.iter().map(|file| VfsPath::new(file)).collect()
+/// Include the held revision displayed by the window. Older callers send just paths.
+#[derive(Deserialize, TS)]
+#[serde(untagged)]
+enum GameReadDecision {
+    Reviewed { files: Vec<String>, review: u32 },
+    Paths(Vec<String>),
+}
+
+impl GameReadDecision {
+    fn selection(self) -> Result<(HashSet<VfsPath>, Option<u32>)> {
+        let (files, revision) = match self {
+            Self::Reviewed { files, review } => (files, Some(review)),
+            Self::Paths(files) => (files, None),
+        };
+        Ok((files.iter().map(|file| VfsPath::new(file)).collect::<Result<_>>()?, revision))
+    }
 }
 
 /// What the last save of each file found. The findings are the list `game-read/findings`.
@@ -56,6 +70,22 @@ pub struct GameReadSaves {
     pub count: usize,
     /// Those of them that weren't written.
     pub held: Vec<String>,
+    /// Revision of the exact held saves, including any replacement at the same path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub review: Option<u32>,
+    /// Additional files in the same independent transactions.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub companions: Option<Vec<String>>,
+    /// Approving these files requires repeating the originating tool action.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub retry: Option<Vec<String>>,
+    /// Approved for a single recheck by their originating tools.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub approved: Option<Vec<String>>,
     /// Not null when a save found something new that the user should see. The page then shows its window and gives the number to
     /// `game-read/noticed`.
     pub attention: Option<u32>,
@@ -64,39 +94,72 @@ pub struct GameReadSaves {
 impl Guard {
     fn saves(&self) -> GameReadSaves {
         let state = self.state.lock();
-        let held = state.sorted().into_iter().filter(|save| save.is_held());
+        let mut held = Vec::new();
+        let mut companions = Vec::new();
+        let mut retry = Vec::new();
+        for save in state.sorted() {
+            let Some(pending) = &save.held else { continue };
+            held.push(save.path.relative().to_owned());
+            if pending.review.is_some() {
+                companions.extend(pending.files.iter().skip(1).map(|(path, _)| path.relative().to_owned()));
+            } else {
+                retry.push(save.path.relative().to_owned());
+            }
+        }
+        let mut approved: Vec<_> = state
+            .retry
+            .iter()
+            .filter(|(_, held)| held.review.is_none())
+            .map(|(path, _)| path.relative().to_owned())
+            .collect();
+        approved.sort();
         GameReadSaves {
             version: state.version,
             docs: vec![self.doc],
             is_checked: true,
             count: state.saves.len(),
-            held: held.map(|save| save.path.relative().to_owned()).collect(),
+            review: (!held.is_empty()).then_some(state.revision),
+            held,
+            companions: (!companions.is_empty()).then_some(companions),
+            retry: (!retry.is_empty()).then_some(retry),
+            approved: (!approved.is_empty()).then_some(approved),
             attention: Some(state.attention).filter(|attention| *attention > state.noticed),
         }
     }
 }
 
-/// Writes these files as they were when the save was stopped. One that can't be written is held again.
-fn save_held(cx: &TaskContext, files: &[String]) -> Result<GameReadSaves> {
-    let files = paths(files)?;
+/// Retry independent saves with their original destinations. Conditional writes
+/// receive one approval for a matching run of the complete operation.
+fn save_held(cx: &TaskContext, decision: GameReadDecision) -> Result<GameReadSaves> {
+    let (files, revision) = decision.selection()?;
     let localization = cx.shared().get::<Localization>();
     let Some(guard) = cx.read(|project| Ok(guard(project)))? else { return Ok(GameReadSaves::default()) };
+    let selected = guard.selected(&files, revision)?;
     cx.title(localization.get("UNSAVED_Saving"));
     // The documents stay unsaved: they may have changed since
     let report = save(cx, |_| {
-        let files = guard.allow_held(&files).into_iter().map(|held| {
+        let files = selected.into_iter().map(|(path, held)| {
             let guard = guard.clone();
-            let name = held.first().map(|(path, _)| path.relative().to_owned()).unwrap_or_default();
-            let paths = held.iter().map(|(path, _)| path.clone()).collect();
-            PendingFile::new(name, Vec::new(), paths, move |files| {
-                // The check runs again, and lists the file as written
-                let written = match &held[..] {
-                    [(header, header_bytes), (data, data_bytes)] => {
-                        files.write_pair((header, header_bytes), (data, data_bytes))
-                    }
-                    held => held.iter().try_for_each(|(path, data)| files.write(path, data)),
-                };
-                written.inspect_err(|_| guard.hold_again(&held))
+            let paths = held.files.iter().map(|(path, _)| path.clone()).collect();
+            PendingFile::new(path.relative().to_owned(), Vec::new(), paths, move |files| {
+                if !guard.approve(&path, &held) {
+                    return if revision.is_some() { Err(super::review_again()) } else { Ok(()) };
+                }
+                let Some(review) = &held.review else { return Ok(()) };
+                let given: Vec<_> = held.files.iter().map(|(path, data)| (path, data.as_ref())).collect();
+                let written = files.write_reviewed(review.clone(), &given);
+                if written.is_err() {
+                    guard.hold_again(&path, &held);
+                } else {
+                    guard.state.lock().allowed.insert(path);
+                }
+                written.map_err(|error| match error.code {
+                    ErrorCode::Conflict => AppError::conflict(format!(
+                        "The destination for {} or a related file changed. Review the project files and save again from the editor.",
+                        given[0].0
+                    )).with_details(error.to_string()),
+                    _ => error,
+                })
             })
         });
         Ok(files.collect())
@@ -111,7 +174,10 @@ fn save_held(cx: &TaskContext, files: &[String]) -> Result<GameReadSaves> {
         guard.changed(project);
         Ok(guard.saves())
     })?;
-    report.map(|_| saves)
+    if let Some(failed) = report?.failed.into_iter().find(|failed| failed.error.code == ErrorCode::Conflict) {
+        return Err(failed.error);
+    }
+    Ok(saves)
 }
 
 /// The findings of all files. The cells of a row are the file, the problem, its severity as in [`GameReadSeverity`], and the

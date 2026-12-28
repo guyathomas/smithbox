@@ -33,7 +33,7 @@ use status::Statuses;
 use text::explain;
 use write::{Copies, Failure, NewFile};
 
-pub use create::NewProjectFile;
+pub use create::{CreationCheck, NewProjectFile};
 pub use path::VfsPath;
 pub use reserve::Reservation;
 pub use text::{english, Text, Warning};
@@ -154,6 +154,17 @@ impl WriteOptions {
 
 /// Looks at the files of one write before anything is changed. An error stops it.
 pub type BeforeWrite = dyn Fn(&[(&VfsPath, &[u8])]) -> Result<()> + Send + Sync;
+type CheckedWrite = dyn Fn(&[(&VfsPath, &[u8])], WriteCheck<'_>) -> Result<()> + Send + Sync;
+
+/// What the originating operation needs in addition to a successful file check.
+pub enum WriteCheck<'a> {
+    /// A standalone save can be retried with exactly these destinations.
+    Save(&'a WriteReview),
+    /// The editor must reapply a checked operation, including any in-memory effects.
+    Edit,
+    /// A new file can be one member of a group that has yet to be published.
+    Create(&'a mut CreationCheck),
+}
 
 /// The files of a project and its game. Clones share everything, so a save can take one to its worker.
 #[derive(Clone)]
@@ -161,9 +172,12 @@ pub struct ProjectFiles(Arc<Inner>);
 
 /// The exact project destinations selected before reading files for an edit.
 /// Includes any plain Demon's Souls companions, even when they don't yet exist.
+#[derive(Clone)]
 pub struct WriteReview {
     disk: Arc<Disk>,
     targets: Vec<(VfsPath, guard::Watched)>,
+    /// Only independent, unconditional saves can be retried by the file checker.
+    replayable: bool,
 }
 
 /// Whoever opens a project puts one in, for saves (`sb-edit`).
@@ -177,7 +191,7 @@ struct Inner {
     merged: Merged,
     vanilla: Arc<dyn FileSystem>,
     statuses: Statuses,
-    before_write: RwLock<Option<Arc<BeforeWrite>>>,
+    before_write: RwLock<Option<Arc<CheckedWrite>>>,
     /// Demon's Souls has most files twice, as `X` and `X.dcx`.
     has_twins: bool,
     /// The project is the game's own folder, so a write replaces original files.
@@ -415,7 +429,7 @@ impl ProjectFiles {
                 Ok((path, target))
             })
             .collect::<Result<_>>()?;
-        Ok(WriteReview { disk, targets })
+        Ok(WriteReview { disk, targets, replayable: false })
     }
 
     /// Like [Self::write_all], requiring the same destinations in the same order as
@@ -486,33 +500,43 @@ impl ProjectFiles {
             let hook = self.0.before_write.read().clone().filter(|_| !is_redirected);
             let game = self.0.game_root.as_deref();
             disk.opened.check().in_file(&disk.root)?;
-            let reviewed = match &review {
-                Some(review) => {
+            let retry = review.as_ref().is_some_and(|review| review.replayable);
+            let review = match review {
+                Some(mut review) => {
                     if !Arc::ptr_eq(&disk, &review.disk) || !paths.iter().eq(review.targets.iter().map(|(p, _)| p)) {
                         return Err(changed());
                     }
-                    let mut checked = std::collections::HashMap::new();
-                    for (path, target) in &review.targets {
+                    for (path, target) in &mut review.targets {
+                        if review.replayable {
+                            target.allow_removed_obstruction();
+                        }
                         target.check_project(&disk, path).map_err(|error| changed().with_details(error.to_string()))?;
-                        checked.insert(path, target.clone());
                     }
-                    checked
+                    review
                 }
-                None => paths
-                    .iter()
-                    .map(|path| {
-                        let target = guard::Watched::project(&disk, path, game).in_file(path.as_str())?;
-                        Ok((path, target))
-                    })
-                    .collect::<Result<std::collections::HashMap<_, _>>>()?,
+                None => WriteReview {
+                    disk: disk.clone(),
+                    replayable: true,
+                    targets: paths
+                        .iter()
+                        .map(|path| {
+                            let target = guard::Watched::project(&disk, path, game).in_file(path.as_str())?;
+                            Ok((path.clone(), target))
+                        })
+                        .collect::<Result<_>>()?,
+                },
             };
             if let Some(hook) = hook {
-                hook(given)?;
+                hook(given, if review.replayable { WriteCheck::Save(&review) } else { WriteCheck::Edit })?;
                 if !Arc::ptr_eq(&disk, &self.0.project.target().0) {
                     return Err(AppError::conflict("The project save location changed"));
                 }
-                for (path, target) in &reviewed {
-                    target.check_project(&disk, path).in_file(path.as_str())?;
+                for (path, target) in &review.targets {
+                    if retry {
+                        target.check_project(&disk, path).map_err(|error| changed().with_details(error.to_string()))?;
+                    } else {
+                        target.check_project(&disk, path).in_file(path.as_str())?;
+                    }
                 }
             }
             let mut files: Vec<(&VfsPath, Cow<[u8]>)> =
@@ -527,8 +551,17 @@ impl ProjectFiles {
                     }
                 }
             }
+            let reviewed: std::collections::HashMap<_, _> = review.targets.into_iter().collect();
             let files: Vec<_> =
-                files.iter().map(|(path, data)| NewFile { path, data, target: &reviewed[path] }).collect();
+                files.iter().map(|(path, data)| NewFile { path, data, target: &reviewed[*path] }).collect();
+            if retry {
+                // An obstruction would force a rollback, replacing earlier
+                // identities and invalidating a later retry after it is cleared.
+                if let Some(file) = files.iter().find(|file| file.target.present() && !file.target.is_file()) {
+                    let error = std::io::Error::other("The destination is not a regular file");
+                    return Err(explain(&self.0.text, "VFS_Write_Failed", file.path.as_str(), error));
+                }
+            }
             // After a crash the project's own files aren't touched, so there is nothing to copy
             let copies = Copies {
                 prev: options.prev && !is_redirected,
@@ -596,6 +629,16 @@ impl ProjectFiles {
 
     /// Sets what looks at every write before it is made. There is only one. It can run on any thread.
     pub fn before_write(&self, hook: impl Fn(&[(&VfsPath, &[u8])]) -> Result<()> + Send + Sync + 'static) {
+        self.before_checked_write(move |files, _| hook(files));
+    }
+
+    /// Like [Self::before_write], providing the destinations captured before the check
+    /// of an independent save for a later retry through [Self::write_reviewed].
+    /// Only the originating tool can repeat a conditional or create-only write.
+    pub fn before_checked_write(
+        &self,
+        hook: impl Fn(&[(&VfsPath, &[u8])], WriteCheck<'_>) -> Result<()> + Send + Sync + 'static,
+    ) {
         *self.0.before_write.write() = Some(Arc::new(hook));
     }
 

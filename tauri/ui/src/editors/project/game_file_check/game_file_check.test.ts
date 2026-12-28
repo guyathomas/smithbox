@@ -12,11 +12,15 @@ import { unsaved } from '$lib/shell/state.svelte'
 import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
 import type { GameReadSaves } from '../../../bindings/sb-gameread/guard'
 import own from '../../../../../../src/Smithbox.Data/Assets/Localization/English/Project-GUI-Game-File-Check.json'
+import editor from '../../../../../assets/Localization/English/game-file-checks.json'
 import './panels'
 import { gameFileCheck, known } from './state.svelte'
 
 const SOURCE = 'game-read/findings'
-const words = { ...texts, ...Object.fromEntries(own.Entries.map(({ Key, Text }) => [Key, Text])) }
+const words = {
+  ...texts,
+  ...Object.fromEntries([...own.Entries, ...editor.Entries].map(({ Key, Text }) => [Key, Text])),
+}
 
 let program: FakeProgram
 let lists: FakeLists
@@ -63,13 +67,13 @@ async function start() {
       return null
     },
     'game-read/drop-held': (files) => {
-      const held = without(files)
+      const held = without(Array.isArray(files) ? files : files.files)
       saves = { ...saves, count: saves.count - (saves.held.length - held.length), held }
       tell()
       return answer()
     },
     'game-read/save-held': async (files) => {
-      await write(files)
+      await write(Array.isArray(files) ? files : files.files)
       tell()
       return answer()
     },
@@ -233,6 +237,44 @@ test('a file counts as held until it is really written, and the editor gets the 
   end()
   await expect.element(dialog()).not.toBeInTheDocument()
   expect(document.activeElement).toBe(panel())
+})
+
+test('a tool retry stays visible and related files are shown before approval', async () => {
+  found({
+    count: 2,
+    held: ['map.bhd', 'model'],
+    review: 17,
+    companions: ['map.bdt'],
+    retry: ['model'],
+    attention: 1,
+  })
+  await expect.element(button('Approve Retry and Save Others')).toBeVisible()
+  expect(dialog().element().textContent).toContain('map.bdt')
+  expect(dialog().element().textContent).toContain('complete tool action')
+  write = () => {
+    saves = { ...saves, count: 1, held: [], retry: [], approved: ['model'] }
+  }
+  await button('Approve Retry and Save Others').click()
+  const notice = dialog().getByRole('status')
+  await expect.element(notice).toBeVisible()
+  expect(notice.element().textContent).toContain('Run the original tool action again')
+  expect(calls('game-read/save-held').at(-1)?.args).toEqual({ files: ['map.bhd', 'model'], review: 17 })
+  expect(notice.element().textContent).toContain('model')
+  await expect.element(button('Save Anyway')).not.toBeInTheDocument()
+})
+
+test('an outdated decision refreshes the held revision before a rejection', async () => {
+  found({ count: 1, held: ['map'], retry: ['map'], review: 1, attention: 1 })
+  write = () => {
+    saves = { ...saves, review: 2, retry: [] }
+    throw new ApiError({ code: 'Conflict', message: 'Review the new map', details: null })
+  }
+  await button('Approve Retry').click()
+  await expect.element(button('Save Anyway')).toBeVisible()
+  expect(calls('game-read/save-held').at(-1)?.args).toEqual({ files: ['map'], review: 1 })
+  await button("Don't Save").click()
+  await expect.element(dialog()).not.toBeInTheDocument()
+  expect(calls('game-read/drop-held').at(-1)?.args).toEqual({ files: ['map'], review: 2 })
 })
 
 test('the window comes back when a file could not be written after all', async () => {
