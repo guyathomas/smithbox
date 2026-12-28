@@ -473,6 +473,12 @@ The first successful read of a previously missing binder records its resources.
 Only imports reviewed after that read can use those destinations. Six focused
 cases passed. See W51.
 
+## ESD recovery copies
+
+A link to the original damaged file cannot preserve its contents. The editor
+keeps the edit available until an independent backup can be made. The regression
+failed before this change and passed with the other four comment cases.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

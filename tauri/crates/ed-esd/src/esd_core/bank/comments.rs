@@ -272,6 +272,8 @@ impl CommentsFile {
             for index in 0.. {
                 let suffix = if index == 0 { ".bak".to_owned() } else { format!(".bak.{index}") };
                 let copy = self.path.with_suffix(&suffix)?;
+                // A link to the damaged file would also point at its replacement.
+                files.check_unlinked(&copy)?;
                 match files.project().try_read(&copy)? {
                     Some(existing) if &*existing != old => continue,
                     Some(_) => break,

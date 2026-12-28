@@ -1017,6 +1017,26 @@ fn damaged_comments_are_kept_beside_the_new_ones() {
     assert_eq!(world.files()[&format!("{COMMENTS}.bak.1")], b"{ again");
 }
 
+#[cfg(unix)]
+#[test]
+fn a_link_to_the_damaged_comments_is_not_a_recovery_copy() {
+    let world = World::named("binders");
+    let path = world.folder.join(COMMENTS);
+    fs::write(&path, "{ broken").unwrap();
+    let copy = world.folder.join(format!("{COMMENTS}.bak"));
+    std::os::unix::fs::symlink(&path, &copy).unwrap();
+    let file = world.open(M30, "t300010");
+    let block = world.block(file, "1", "0");
+    assert!(set_comment(&world.cx(), block, "new").is_err());
+    assert_eq!(fs::read(&path).unwrap(), b"{ broken");
+    assert!(!world.unsaved().is_empty());
+    fs::rename(&copy, world.folder.join("link")).unwrap();
+    assert!(world.save().failed.is_empty());
+    assert_eq!(fs::read(copy).unwrap(), b"{ broken");
+    let json: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    assert_eq!(json["t300010"]["1"]["0"], "new");
+}
+
 #[test]
 fn a_later_comments_file_survives_an_edit_and_a_retry_uses_the_original_anchors() {
     let world = World::named("binders");
