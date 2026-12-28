@@ -23,7 +23,7 @@ import {
   pagesOf,
   panelsOf,
   saveChecks,
-  tools as allTools,
+  toolId,
   toolsOf,
   toolsPanel,
   type Context,
@@ -365,9 +365,10 @@ export const openTools = new SvelteMap<string, string>()
  * Shows a tool. False when there is none with this id, or the shown project has said that it doesn't have it. It is asked when
  * the editor is shown for the first time: before that this is true, and if the answer is no, the first tool is there.
  */
-export function openTool(id: string): boolean {
+export function openTool(link: string): boolean {
+  const id = toolId(link)
+  if (!id) return false
   const editor = editorOfPanel(id)
-  if (!allTools.has(id)) return false
   if (shell.selected !== null && shell.hasTool.get(shell.selected)?.get(id) === false) return false
   openTools.set(editor, id)
   return openPanel(toolsPanel(shell.pagesOf(editor, shell.selected)))

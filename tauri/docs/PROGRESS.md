@@ -206,6 +206,10 @@ A file or folder picked for an editor’s merge becomes its starting directory f
 
 Use configured font slots with size and type checks, and respect display scaling, dialog and panel movement, title bars and search controls. Reuse one localization dictionary per locale with English fallback. The preferences describe the project load log and font fallback. Monitor changes and native font choices are tracked in W59.
 
+## Preserve tool links and shortcut behavior
+
+Old links can open a renamed tool without adding a duplicate entry in the list. A command can read its repeat preference on a held key.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
