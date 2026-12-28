@@ -109,7 +109,7 @@ impl Behavior<'_> {
     }
 
     /// What a field of an object is an index of. A binding has one field for variables and character properties.
-    pub(super) fn role_in(&self, object: &Place, role: IndexRole) -> IndexRole {
+    pub(crate) fn role_in(&self, object: &Place, role: IndexRole) -> IndexRole {
         match role {
             IndexRole::Variable if self.is_character_property(object) => IndexRole::CharacterProperty,
             role => role,

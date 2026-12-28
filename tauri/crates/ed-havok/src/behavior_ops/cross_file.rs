@@ -289,7 +289,7 @@ impl Operation<'_> {
     }
 
     /// Takes bindings out of a copy, and sets that have none left, because the game's files have no empty ones (`DropBindings`).
-    fn leave_out_bindings(&mut self, copier: &Copier, lost: &HashSet<Place>) -> Result<()> {
+    pub(super) fn leave_out_bindings(&mut self, copier: &Copier, lost: &HashSet<Place>) -> Result<()> {
         let copies: Vec<Place> = copier.copies().map(|(_, copy)| copy.into()).collect();
         let mut empty = HashSet::new();
         for set in &copies {

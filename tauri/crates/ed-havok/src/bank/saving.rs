@@ -2,12 +2,13 @@
 //! editors of events, params and textures save into the same ones.
 
 use std::borrow::Cow;
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::mem;
 use std::sync::atomic::{AtomicU64, Ordering::SeqCst};
 use std::sync::Arc;
 
 use parking_lot::Mutex;
+use sb_containers::binder::FileFlags;
 use sb_containers::{unwrap_dcx, BinderFile, DcxType};
 use sb_contract::{AppError, DocId, HistoryId, Project, Result, SaveReport, SaveScope, Shared, TaskContext};
 use sb_core::app_host::crash::guarded;
@@ -17,11 +18,11 @@ use sb_project::project_model::compress_for_save;
 use sb_project::vfs::VfsPath;
 use sb_settings::{Localization, Settings};
 
-use super::binder::{gone, BinderEntry, Stored};
+use super::binder::{gone, places, BinderEntry, OpenFile, Revision, Stored};
 use super::category::is_behavior_graph;
 use super::container::{paths, Container};
 use super::loading::{find_places, missing};
-use super::names::file_name;
+use super::names::{file_name, Names};
 use super::source::{From, Source};
 use super::{HavokBank, HavokBinder, BEHAVIOR};
 use crate::behavior_core::{Behavior, SavedNames, Symbols};
@@ -108,6 +109,9 @@ struct Job {
     id: DocId,
     entries: Arc<Vec<BinderEntry>>,
     stored: HashMap<u32, Stored>,
+    list_seen: HashMap<u32, Revision>,
+    /// The documents being replaced, including those affected by file actions.
+    open: BTreeMap<u32, OpenFile>,
     /// Files were added, removed, renamed or compressed in another way.
     is_list_changed: bool,
     files: Vec<ChangedFile>,
@@ -127,6 +131,8 @@ struct ChangedFile {
 /// What the bank has to know after a save.
 #[derive(Default)]
 struct Written {
+    /// Baselines for a later save or undo. Installed only after a successful write.
+    revisions: Vec<(u32, Option<DocId>, Revision)>,
     /// The files as they are in the binder now, when its list was written.
     list: Option<Vec<WrittenFile>>,
     /// The contents of files that are no longer in the binder.
@@ -139,6 +145,10 @@ struct WrittenFile {
     uid: u32,
     /// `None` for one that couldn't be written, because another program took it away.
     name: Option<Arc<str>>,
+    /// Refreshed metadata from another editor, independent of our name and contents.
+    header: Option<(i32, FileFlags, DcxType)>,
+    /// Clear only the compression request that was actually written.
+    compression: Option<DcxType>,
 }
 
 impl Job {
@@ -162,6 +172,11 @@ impl Job {
         if files.is_empty() && !is_list_changed {
             return Ok(None);
         }
+        let open = if is_list_changed {
+            binder.open.clone()
+        } else {
+            files.iter().map(|file| (file.uid, binder.open[&file.uid])).collect()
+        };
         Ok(Some(Self {
             source: source.clone(),
             path: binder.path.clone(),
@@ -169,6 +184,8 @@ impl Job {
             id: binder.id,
             entries: binder.entries.clone(),
             stored: binder.stored.clone(),
+            list_seen: if is_list_changed { binder.list_seen.clone() } else { HashMap::new() },
+            open,
             is_list_changed,
             files,
             writes: binder.writes.clone(),
@@ -193,7 +210,18 @@ impl Job {
             let mut written = mem::take(&mut *result.lock());
             if let Ok(bank) = project.parts.get_mut::<HavokBank>() {
                 if let Some(binder) = bank.binders.get_mut(&path).filter(|binder| binder.id == id) {
+                    let list_written = written.list.is_some();
                     binder.saved(written.list.take(), mem::take(&mut written.deleted));
+                    for (uid, doc, saved) in written.revisions {
+                        // Undo can remove a saved insertion without ever opening it.
+                        if list_written || binder.list_seen.contains_key(&uid) {
+                            binder.list_seen.insert(uid, saved);
+                        }
+                        if let Some(open) = binder.open.get_mut(&uid).filter(|file| doc.is_none_or(|id| file.doc == id))
+                        {
+                            open.seen = Some(saved);
+                        }
+                    }
                     bank.statuses.remove(&path);
                     bank.hide_deleted(&path);
                 }
@@ -204,6 +232,7 @@ impl Job {
 
     fn write(&self, files: &SaveFiles) -> Result<Written> {
         let mut container = self.source.existing_container(From::Project, &self.path)?;
+        self.validate(&container)?;
         let mut written = Written::default();
         let stored = |entry: &BinderEntry| self.stored.get(&entry.uid).ok_or_else(gone);
         let places = match self.is_list_changed {
@@ -240,6 +269,7 @@ impl Job {
             Some(error) if !self.is_list_changed && written.failed.len() == self.files.len() => return Err(error),
             _ => {}
         }
+        written.revisions = self.revisions(&container, &places);
         let write = container.write(files, &self.path, &self.source.text);
         write.map_err(|error| self.source.explain("EDITOR_Data_Failed_Write_Container", self.path.as_str(), error))?;
         tracing::info!("{}", (self.source.text)("EDITOR_Data_Save_File", &[&self.name]));
@@ -249,6 +279,101 @@ impl Job {
             guarded(|| self.check(file, files));
         }
         Ok(written)
+    }
+
+    /// A name and occurrence locate a candidate, but a new duplicate can shift
+    /// all the old positions. A missing group retains the normal missing-file handling.
+    fn validate(&self, container: &Container) -> Result<()> {
+        let known = places(container);
+        let game_only = paths(&self.path).iter().all(|path| !self.source.files().project().exists(path));
+        if self.is_list_changed {
+            // A deletion or rename can target a file that was never opened.
+            // Inserting a duplicate ahead of it would redirect that action.
+            let entries: HashMap<_, _> = self.entries.iter().map(|entry| (entry.uid, entry)).collect();
+            let mut groups = HashMap::<_, (usize, bool)>::new();
+            for (uid, stored) in &self.stored {
+                let Stored::Disk { name, nth } = stored else { continue };
+                let (count, edited) = groups.entry(&**name).or_default();
+                *count += 1;
+                if entries.get(uid).is_some_and(|entry| {
+                    entry.compression.is_none() && container.written_name(&entry.name).as_ref() == &**name
+                }) {
+                    continue;
+                }
+                *edited = true;
+                let Some(seen) = self.list_seen.get(uid) else { continue };
+                let found = known.get(&**name).map(Vec::as_slice).unwrap_or_default();
+                // Only an actual document write can recover a newer graph.
+                // A deletion or rename alone must never consume a replacement.
+                let writing = self.files.iter().any(|file| file.uid == *uid);
+                let matched = found.get(*nth).is_some_and(|&index| {
+                    seen.matches(&container.files()[index].bytes, found.len(), game_only && writing)
+                });
+                if !matched {
+                    return Err(self.changed(name));
+                }
+            }
+            for (name, (count, edited)) in groups {
+                if edited && known.get(name).is_some_and(|group| group.len() != count) {
+                    return Err(self.changed(name));
+                }
+            }
+        }
+        for (uid, open) in &self.open {
+            let Some(Stored::Disk { name, nth }) = self.stored.get(uid) else { continue };
+            let Some(found) = known.get(&**name) else { continue };
+            let matches = found.get(*nth).is_some_and(|&index| {
+                open.seen.is_some_and(|seen| seen.matches(&container.files()[index].bytes, found.len(), game_only))
+            });
+            if !matches {
+                return Err(self.changed(name));
+            }
+        }
+        Ok(())
+    }
+
+    fn changed(&self, name: &str) -> AppError {
+        AppError::conflict(format!("{} changed on disk at {name}. Review the binder before saving.", self.path))
+    }
+
+    fn revisions(&self, container: &Container, positions: &[Option<usize>]) -> Vec<(u32, Option<DocId>, Revision)> {
+        let mut copies = HashMap::new();
+        for file in container.files() {
+            let name = container.written_name(file.name.as_deref().unwrap_or_default());
+            *copies.entry(name).or_default() += 1;
+        }
+        // Removing or renaming a duplicate changes its siblings' occurrence
+        // count, including any sibling first opened while this save runs.
+        let mut duplicates = HashSet::new();
+        if self.is_list_changed {
+            for stored in self.stored.values() {
+                if let Stored::Disk { name, nth: 1 } = stored {
+                    duplicates.insert(name);
+                }
+            }
+        }
+        let mut revisions = Vec::with_capacity(self.open.len());
+        for (entry, position) in self.entries.iter().zip(positions) {
+            let Some(index) = position else { continue };
+            // A view can first open an inserted or recompressed file while
+            // this save is writing it. Its previous bytes may exist only in memory.
+            let doc = self.open.get(&entry.uid).map(|file| file.doc);
+            let changed = self.is_list_changed
+                && match self.stored.get(&entry.uid) {
+                    Some(Stored::Memory(_)) => true,
+                    Some(Stored::Disk { name, .. }) => {
+                        *name != entry.name || entry.compression.is_some() || duplicates.contains(name)
+                    }
+                    None => false,
+                };
+            if doc.is_none() && !changed {
+                continue;
+            }
+            let member = &container.files()[*index];
+            let name = container.written_name(member.name.as_deref().unwrap_or_default());
+            revisions.push((entry.uid, doc, Revision::of(&member.bytes, copies[&name], true)));
+        }
+        revisions
     }
 
     /// Warns about the problems of a behavior that was written, and notes its names for the name tables.
@@ -288,20 +413,43 @@ impl Job {
             }
         }
 
+        // Insert and paste select unused IDs and names when the action is
+        // staged. Recheck outside additions and IDs reassigned on disk, so
+        // duplicate IDs already in the source remain valid. -1 means no ID.
+        let outside = old.iter().flatten();
+        let names = Names::new(outside.clone().filter_map(|file| file.name.as_deref()));
+        let reassigned = self.entries.iter().filter_map(|entry| {
+            let member = on_disk.get(&entry.uid)?;
+            (member.id != entry.id).then_some(member.id)
+        });
+        let ids: HashSet<_> = outside.map(|file| file.id).chain(reassigned).filter(|id| *id != -1).collect();
+        for entry in self.entries.iter() {
+            let taken = match self.stored.get(&entry.uid) {
+                Some(Stored::Memory(_)) => ids.contains(&entry.id) || names.has(&container.written_name(&entry.name)),
+                Some(Stored::Disk { name, .. }) if *name != entry.name => {
+                    names.has(&container.written_name(&entry.name))
+                }
+                _ => false,
+            };
+            if taken {
+                return Err(AppError::conflict(format!(
+                    "{} changed on disk. Review the name and ID of {} before saving.",
+                    self.path, entry.name
+                )));
+            }
+        }
+
         let mut new = Vec::with_capacity(self.entries.len());
         let mut list = Vec::with_capacity(self.entries.len());
         for entry in self.entries.iter() {
             let mut file = match self.stored.get(&entry.uid) {
-                Some(Stored::Memory(data)) => {
-                    let name = Some(String::new());
-                    BinderFile::new(entry.flags, entry.id, name, data.to_vec())
-                }
+                Some(Stored::Memory(data)) => new_member(entry, data.to_vec()),
                 _ => match on_disk.remove(&entry.uid).or_else(|| self.open_file(entry)) {
                     Some(file) => file,
                     // The others are saved all the same
                     None => {
                         files.warn(missing(&self.source, &entry.name).message);
-                        list.push(WrittenFile { uid: entry.uid, name: None });
+                        list.push(WrittenFile { uid: entry.uid, name: None, header: None, compression: None });
                         continue;
                     }
                 },
@@ -309,7 +457,8 @@ impl Job {
             if file.name.as_deref().unwrap_or_default() != &*entry.name {
                 file.name = Some(entry.name.to_string());
             }
-            (file.id, file.flags, file.compression_type) = (entry.id, entry.flags, entry.binder_compression);
+            let current = (file.id, file.flags, file.compression_type);
+            let header = (current != (entry.id, entry.flags, entry.binder_compression)).then_some(current);
             if let Cow::Owned(data) = compressed(&self.source, &file.bytes, entry.compression)
                 .map_err(|error| self.source.explain("EDITOR_Data_Failed_Write_File", &entry.name, error))?
             {
@@ -319,7 +468,7 @@ impl Job {
                 name if name == *entry.name => entry.name.clone(),
                 name => name.into(),
             };
-            list.push(WrittenFile { uid: entry.uid, name: Some(name) });
+            list.push(WrittenFile { uid: entry.uid, name: Some(name), header, compression: entry.compression });
             new.push(file);
         }
         new.extend(old.into_iter().flatten());
@@ -331,7 +480,17 @@ impl Job {
     fn open_file(&self, entry: &BinderEntry) -> Option<BinderFile> {
         let file = self.files.iter().find(|file| file.uid == entry.uid)?;
         let data = self.file_bytes(file, entry, &[]).ok()?;
-        Some(BinderFile::new(entry.flags, entry.id, Some(entry.name.to_string()), data))
+        Some(new_member(entry, data))
+    }
+}
+
+fn new_member(entry: &BinderEntry, bytes: Vec<u8>) -> BinderFile {
+    BinderFile {
+        flags: entry.flags,
+        id: entry.id,
+        name: Some(entry.name.to_string()),
+        bytes,
+        compression_type: entry.binder_compression,
     }
 }
 
@@ -352,20 +511,35 @@ impl HavokBinder {
     fn saved(&mut self, list: Option<Vec<WrittenFile>>, deleted: Deleted) {
         let mut seen: HashMap<Arc<str>, usize> = HashMap::new();
         let mut lost = HashSet::new();
-        for WrittenFile { uid, name } in list.into_iter().flatten() {
+        let mut refreshed = HashMap::new();
+        for WrittenFile { uid, name, header, compression } in list.into_iter().flatten() {
             let Some(name) = name else {
                 self.stored.remove(&uid);
                 lost.insert(uid);
                 continue;
             };
+            if header.is_some() || compression.is_some() {
+                refreshed.insert(uid, (header, compression));
+            }
             let count = seen.entry(name.clone()).or_default();
             self.stored.insert(uid, Stored::Disk { name, nth: *count });
             *count += 1;
         }
-        if !lost.is_empty() {
-            Arc::make_mut(&mut self.entries).retain(|entry| !lost.contains(&entry.uid));
+        if !lost.is_empty() || !refreshed.is_empty() {
+            Arc::make_mut(&mut self.entries).retain_mut(|entry| {
+                if let Some(&(header, compression)) = refreshed.get(&entry.uid) {
+                    if let Some(header) = header {
+                        (entry.id, entry.flags, entry.binder_compression) = header;
+                    }
+                    if entry.compression == compression {
+                        entry.compression = None;
+                    }
+                }
+                !lost.contains(&entry.uid)
+            });
         }
         self.stored.extend(deleted.into_iter().map(|(uid, data)| (uid, Stored::Memory(data))));
+        self.list_seen.retain(|uid, _| matches!(self.stored.get(uid), Some(Stored::Disk { .. })));
         self.version += 1;
         self.known_writes = self.writes.load(SeqCst);
     }

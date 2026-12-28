@@ -5,7 +5,7 @@ Start here. This page is for somebody who knows nothing of the work so far; ever
 The goal is the whole of Smithbox (about 690,000 lines of C# besides the format libraries) rewritten in Rust with a web interface on Tauri 3,
 with no .NET at the end. The C# application in `src/` stays unchanged as the reference for behaviour. Everything new is in `tauri/`.
 
-213 of 262 packages are implemented. The Map and Model Editors render game lighting. Merge tools are in progress. See [the remaining work](plan-remaining.md) and [the checks on real hardware and game files](PROGRESS/to-verify.md).
+214 of 262 packages are implemented. The Map and Model Editors render game lighting. Merge tools are in progress. See [the remaining work](plan-remaining.md) and [the checks on real hardware and game files](PROGRESS/to-verify.md).
 
 ## Read in this order
 

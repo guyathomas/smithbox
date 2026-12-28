@@ -5,7 +5,7 @@ use sb_io::Vector4;
 use sb_params::{format_f32, format_f32_short, format_f64};
 
 /// A value as `ToString` of .NET writes it, but floats with five decimals at most. `None` for null.
-pub(super) fn value_text(ty: Type<'static>, value: &Value) -> Option<String> {
+pub(crate) fn value_text(ty: Type<'static>, value: &Value) -> Option<String> {
     let row = |row: usize, v: &Vector4| {
         let columns = [v.x, v.y, v.z, v.w].map(format_f32);
         let columns = columns.iter().zip(1..).map(|(value, column)| format!("M{row}{column}:{value}"));

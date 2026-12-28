@@ -8,6 +8,7 @@ use sb_containers::{BinderFile, DcxType};
 use sb_contract::{AppError, DocId, Result};
 use sb_havok::HavokDocument;
 use sb_project::vfs::VfsPath;
+use sha2::{Digest, Sha256};
 
 use super::container::{is_loose, Container};
 use super::names::is_dcx_name;
@@ -33,7 +34,9 @@ pub struct HavokBinder {
     pub(super) hidden: HashMap<u32, u32>,
     /// Where the contents of the files are, also of files that were deleted.
     pub(super) stored: HashMap<u32, Stored>,
-    pub(super) open: BTreeMap<u32, DocId>,
+    /// Only files touched by list actions need baselines independent of an open document.
+    pub(super) list_seen: HashMap<u32, Revision>,
+    pub(super) open: BTreeMap<u32, OpenFile>,
     pub(super) version: u64,
     /// How often it was written, which a save counts before others can read the file again.
     pub(super) writes: Arc<AtomicU64>,
@@ -64,6 +67,34 @@ pub(super) enum Stored {
     Disk { name: Arc<str>, nth: usize },
     /// Added, or deleted and that was saved. It may not be compressed yet, although it has to be.
     Memory(Arc<[u8]>),
+}
+
+/// The list can be refreshed while a document and its undo history stay open.
+/// Only opening or successfully saving that document changes its disk baseline.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct OpenFile {
+    pub doc: DocId,
+    /// A newly added file has no on-disk version before its first save.
+    pub seen: Option<Revision>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) struct Revision {
+    digest: [u8; 32],
+    /// An identical new occurrence could have displaced the selected one.
+    copies: usize,
+    /// When this entire project override disappears, the game is a template for restoring it.
+    from_project: bool,
+}
+
+impl Revision {
+    pub fn of(data: &[u8], copies: usize, from_project: bool) -> Self {
+        Self { digest: Sha256::digest(data).into(), copies, from_project }
+    }
+
+    pub fn matches(self, data: &[u8], copies: usize, game_only: bool) -> bool {
+        self.copies == copies && (self.from_project && game_only || self.digest[..] == Sha256::digest(data)[..])
+    }
 }
 
 /// The game's copy of an open file.
@@ -149,7 +180,7 @@ impl HavokBinder {
 
     /// The document of a file, if it is open.
     pub fn doc(&self, file: u32) -> Option<DocId> {
-        self.open.get(&file).copied()
+        self.open.get(&file).map(|file| file.doc)
     }
 
     /// Goes up when the list of files changes.

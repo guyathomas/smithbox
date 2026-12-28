@@ -17,7 +17,7 @@ use sb_havok::HavokDocument;
 use sb_io::encoding::to_lower_invariant;
 use sb_project::vfs::{Text, VfsPath};
 
-use super::binder::{gone, read_entries, BinderEntry, Stored};
+use super::binder::{gone, places, read_entries, BinderEntry, Revision, Stored};
 use super::container::Container;
 use super::loading::{content, missing, read_steadily, retry};
 use super::names::{beside, file_name, is_dcx_name, is_file_name, renamed, stem, Names};
@@ -102,6 +102,7 @@ impl FileChange {
 
     fn plan(&self, cx: &TaskContext, files: Files) -> Result<Plan> {
         let mut plan = Plan::new(self, &files);
+        let mut read = None;
         let (source, text) = (&files.source, &files.source.text);
         let log = |key: &str, arguments: &[&str]| text(&format!("HAVOK_FileView_ContextAction_{key}"), arguments);
         match self {
@@ -156,13 +157,13 @@ impl FileChange {
                 }
             }
             Self::Compress(compressed) => {
-                let container = source.existing_container(From::Project, &files.path)?;
-                let compression = files.usual_compression(&container);
+                let container = read.insert(source.existing_container(From::Project, &files.path)?);
+                let compression = files.usual_compression(container);
                 let names = Names::new(files.entries.iter().map(|entry| &*entry.name));
                 for entry in files.with_names_of(compressed)? {
                     let is_compressed = match entry.compression {
                         Some(compression) => compression != DcxType::None,
-                        None => is_dcx(files.content(&container, entry)?),
+                        None => is_dcx(files.content(container, entry)?),
                     };
                     if entry.is_compressed() || is_compressed {
                         plan.log.push(log("Compress_Skipped_Log", &[stem(&entry.name)]));
@@ -186,7 +187,7 @@ impl FileChange {
                 }
             }
             Self::Recompress(changed, compression) => {
-                let container = source.existing_container(From::Project, &files.path)?;
+                let container = read.insert(source.existing_container(From::Project, &files.path)?);
                 for entry in files.with_names_of(changed)? {
                     let name = stem(&entry.name);
                     if !entry.is_compressed() {
@@ -194,9 +195,9 @@ impl FileChange {
                         continue;
                     }
                     // The save compresses it anew, and must be able to
-                    let content = files.content(&container, entry)?;
+                    let content = files.content(container, entry)?;
                     let old = unwrap_dcx(content, &source.options).map_err(AppError::from).and_then(|_| {
-                        let old = files.compression(&container, entry)?;
+                        let old = files.compression(container, entry)?;
                         if old != *compression {
                             check_compression(*compression)?;
                         }
@@ -218,6 +219,7 @@ impl FileChange {
                 }
             }
         }
+        plan.action.seen = files.revisions(&plan.action.changed, read)?;
         plan.action.after = Arc::new(plan.after.split_off(0));
         Ok(plan)
     }
@@ -242,12 +244,19 @@ struct Files {
     is_loose: bool,
     entries: Arc<Vec<BinderEntry>>,
     stored: HashMap<u32, Stored>,
+    seen: HashMap<u32, Revision>,
 }
 
 impl Files {
     fn of(project: &Project, path: &VfsPath) -> Result<Self> {
         let bank = project.parts.get::<HavokBank>()?;
         let binder = bank.binder(path).ok_or_else(|| AppError::not_loaded(format!("{path} isn't open")))?;
+        let mut seen = binder.list_seen.clone();
+        for (uid, file) in &binder.open {
+            if let Some(revision) = file.seen {
+                seen.entry(*uid).or_insert(revision);
+            }
+        }
         Ok(Self {
             source: Source::of(project)?,
             path: path.clone(),
@@ -256,11 +265,41 @@ impl Files {
             is_loose: binder.is_loose(),
             entries: binder.entries.clone(),
             stored: binder.stored.clone(),
+            seen,
         })
     }
 
     fn entry(&self, file: u32) -> Result<&BinderEntry> {
         self.entries.iter().find(|entry| entry.uid == file).ok_or_else(gone)
+    }
+
+    /// Capture just the affected disk members before the action is installed.
+    /// This runs outside the project lock and reuses a compression action's read.
+    fn revisions(&self, changed: &[u32], read: Option<Container>) -> Result<Vec<(u32, Revision)>> {
+        let mut seen = Vec::new();
+        let mut members = Vec::new();
+        for uid in changed {
+            let Some(Stored::Disk { name, nth }) = self.stored.get(uid) else { continue };
+            match self.seen.get(uid) {
+                Some(revision) => seen.push((*uid, *revision)),
+                None => members.push((*uid, name, *nth)),
+            }
+        }
+        if members.is_empty() {
+            return Ok(seen);
+        }
+        let container = match read {
+            Some(container) => container,
+            None => self.source.existing_container(From::Project, &self.path)?,
+        };
+        let known = places(&container);
+        let from_project = self.source.files().project().exists(&self.path);
+        for (uid, name, nth) in members {
+            let group = known.get(&**name).ok_or_else(|| missing(&self.source, name))?;
+            let index = *group.get(nth).ok_or_else(|| missing(&self.source, name))?;
+            seen.push((uid, Revision::of(&container.files()[index].bytes, group.len(), from_project)));
+        }
+        Ok(seen)
     }
 
     /// These files and all others with their names, in the order of the binder.
@@ -387,6 +426,7 @@ impl Plan {
             before: files.entries.clone(),
             after: Arc::default(),
             added: Vec::new(),
+            seen: Vec::new(),
             changed: Vec::new(),
         };
         Self { action, after: files.entries.to_vec(), log: Vec::new(), failed: Vec::new() }
@@ -394,8 +434,9 @@ impl Plan {
 
     /// Adds a file at the end, with an ID above all others.
     fn add(&mut self, cx: &TaskContext, entry: BinderEntry, data: Arc<[u8]>) -> Result<()> {
+        let last = self.after.iter().map(|entry| entry.id).max().unwrap_or(-1);
+        let id = last.checked_add(1).ok_or_else(|| AppError::refused("The binder has no higher file ID."))?;
         let uid = cx.read(|project| Ok(project.new_id()))?;
-        let id = self.after.iter().map(|entry| entry.id).max().map_or(0, |id| id.saturating_add(1));
         self.after.push(BinderEntry { uid, id, ..entry });
         self.action.added.push((uid, data));
         self.action.changed.push(uid);
@@ -430,6 +471,7 @@ struct ListChange {
     after: Arc<Vec<BinderEntry>>,
     /// The contents of new files, until they are in the bank.
     added: Vec<(u32, Arc<[u8]>)>,
+    seen: Vec<(u32, Revision)>,
     changed: Vec<u32>,
 }
 
@@ -447,6 +489,7 @@ impl ListChange {
             binder.stored.insert(uid, Stored::Memory(data));
             bank.blocks.insert(uid..uid + 1, self.path.clone());
         }
+        binder.list_seen.extend(self.seen.drain(..));
         bank.hide_deleted(&self.path);
         Ok(Changes { docs: vec![self.doc], ids: ChangedIds::These(self.changed.clone()), reveal: None })
     }

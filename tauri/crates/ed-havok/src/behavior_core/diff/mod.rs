@@ -1,7 +1,7 @@
 mod compare;
 mod value_text;
 
-pub(crate) use value_text::enum_names;
+pub(crate) use value_text::{enum_names, value_text};
 
 use sb_contract::Result;
 use sb_havok::Value;
