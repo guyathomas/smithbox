@@ -262,6 +262,9 @@ for the earlier editor checks, including external changes during a save.
 Full Mod Merge compares binder headers before combining entries. The 13 focused tests passed,
 including mismatched BND4 name flags and a version change in a nested BND3.
 
+Text Merge checks that a reviewed change still points at the first matching FMG entry. The 12
+focused checks include a renamed ID and removing or reordering entries with a duplicate ID.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
