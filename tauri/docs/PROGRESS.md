@@ -423,6 +423,13 @@ runs passed with all selection checks enabled. See G179.
 The non-Unicode binder test now starts with a game directory like a new
 project. All 18 ESD merge tests passed with the corrected fixture.
 
+## Comment file conflicts in ESD
+
+Edit a comment, then replace the file outside Smithbox before saving. The
+external copy should survive both a change and a removal. Restore the
+original and retry. Distinct damaged files keep separate recovery copies.
+Three regression cases reproduced the earlier losses and passed after the fix.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

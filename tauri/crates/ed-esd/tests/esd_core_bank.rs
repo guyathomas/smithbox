@@ -1014,6 +1014,46 @@ fn damaged_comments_are_kept_beside_the_new_ones() {
     fs::write(world.folder.join(COMMENTS), "{ again").unwrap();
     set_comment(&world.cx(), block, "newer").unwrap();
     assert_eq!(world.files()[&format!("{COMMENTS}.bak")], b"{ \"t300010\": ");
+    assert_eq!(world.files()[&format!("{COMMENTS}.bak.1")], b"{ again");
+}
+
+#[test]
+fn a_later_comments_file_survives_an_edit_and_a_retry_uses_the_original_anchors() {
+    let world = World::named("binders");
+    let file = world.open(M30, "t300010");
+    let block = world.block(file, "1", "0");
+    let path = world.folder.join(COMMENTS);
+    let before = fs::read(&path).unwrap();
+    let external = br#"{"t300010":{"1":{"0":"their change"}}}"#;
+    fs::write(&path, external).unwrap();
+    let error = set_comment(&world.cx(), block, "mine").unwrap_err();
+    assert_eq!(error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&path).unwrap(), external);
+    assert_eq!(world.comment(block).as_deref(), Some("mine"));
+    assert!(!world.unsaved().is_empty());
+    fs::write(&path, before).unwrap();
+    assert!(world.save().failed.is_empty());
+    let json: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    assert_eq!(json["t300010"]["1"]["0"], "mine");
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn removing_the_last_comment_does_not_remove_an_external_edit() {
+    let world = World::named("binders");
+    let path = world.folder.join(COMMENTS);
+    let one = br#"{"t300010":{"1":{"0":"one"}}}"#;
+    fs::write(&path, one).unwrap();
+    let file = world.open(M30, "t300010");
+    let block = world.block(file, "1", "0");
+    let external = br#"{"t300010":{"1":{"0":"two"}}}"#;
+    fs::write(&path, external).unwrap();
+    let error = set_comment(&world.cx(), block, "").unwrap_err();
+    assert_eq!(error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&path).unwrap(), external);
+    fs::write(&path, one).unwrap();
+    assert!(world.save().failed.is_empty());
+    assert!(!path.exists() && world.unsaved().is_empty());
 }
 
 /// They were moved, so the file is wrong until it is written.
