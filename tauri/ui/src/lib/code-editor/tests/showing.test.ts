@@ -20,8 +20,15 @@ const gutter = (container: Element, line: number) => {
   return all.filter((element) => element.style.visibility !== 'hidden')[line]!
 }
 
-test('folds by the gutter, the dots, the keys and the menu', async () => {
-  const { click, shown, screen, view, other, oncommit } = await open({ doc: doc(SCRIPT), language: lua })
+async function unchanged({ other, oncommit, view }: Awaited<ReturnType<typeof open>>) {
+  await other()
+  expect(oncommit).not.toHaveBeenCalled()
+  expect(view().state.doc.toString()).toBe(SCRIPT)
+}
+
+test('the gutter folds nested blocks and the dots reopen only the outer block', async () => {
+  const editor = await open({ doc: doc(SCRIPT), language: lua })
+  const { click, shown, screen } = editor
   const { container } = screen
   await click(27)
   await userEvent.click(gutter(container, 1))
@@ -33,11 +40,31 @@ test('folds by the gutter, the dots, the keys and the menu', async () => {
   await userEvent.click(container.querySelector('.code-dots')!)
   // The one in it is still closed
   expect(lines(container)).toHaveLength(5)
+  await unchanged(editor)
+})
+
+test('the fold keys unfold the inner block and fold the outer block', async () => {
+  const editor = await open({ doc: doc(SCRIPT), language: lua })
+  const {
+    click,
+    screen: { container },
+  } = editor
+  await userEvent.click(gutter(container, 1))
+  expect(lines(container)).toHaveLength(5)
   await click(16)
   await keys('{Control>}{Shift>}[BracketRight]{/Shift}{/Control}')
   expect(lines(container)).toHaveLength(6)
   await click(1)
   await keys('{Control>}{Shift>}[BracketLeft]{/Shift}{/Control}')
+  expect(lines(container)).toHaveLength(3)
+  await unchanged(editor)
+})
+
+test('the menu unfolds and folds all blocks', async () => {
+  const editor = await open({ doc: doc(SCRIPT), language: lua })
+  const { click, screen } = editor
+  const { container } = screen
+  await userEvent.click(gutter(container, 0))
   expect(lines(container)).toHaveLength(3)
   await click(1, { button: 'right' })
   await screen.getByRole('menuitem', { name: 'CODE_Menu_Unfold_All' }).click()
@@ -45,10 +72,7 @@ test('folds by the gutter, the dots, the keys and the menu', async () => {
   await click(1, { button: 'right' })
   await screen.getByRole('menuitem', { name: 'CODE_Menu_Fold_All' }).click()
   expect(lines(container)).toHaveLength(3)
-  // Nothing of it is an edit
-  await other()
-  expect(oncommit).not.toHaveBeenCalled()
-  expect(view().state.doc.toString()).toBe(SCRIPT)
+  await unchanged(editor)
 })
 
 test('typing, finding and going into what is folded open it', async () => {

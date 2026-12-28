@@ -94,6 +94,9 @@ The overlay test waits for the first editor panel to mount. The animation retarg
 The capture-mode test validates the elapsed time in the log, including runs taking ten seconds or more.
 The viewport test counts the frames the browser delivers during the measured interval, even when it skips a refresh.
 A Vulkan driver supplied through the environment enables the same required graphics tests as a system installation.
+The timeline drag test advances animation frames until the scroll limit and checks that scrolling stops on release.
+Game File Check waits for a fresh reply after a reload. The code editor checks nested folds, shortcuts and the menu
+separately and verifies the document remains unchanged after each.
 
 ## Not merged
 

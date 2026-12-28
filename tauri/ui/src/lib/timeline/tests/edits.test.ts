@@ -1,4 +1,5 @@
 import { expect, onTestFinished, test, vi } from 'vitest'
+import { tick } from 'svelte'
 import { clampGroup, type Before, type Drag } from '..'
 import { bar, BLUE, GREEN, mark, promised, RED, refused, rows, shell, soon, stage, stopClock, unhandled } from './stage'
 
@@ -363,10 +364,26 @@ test('held at the edge it goes on, as far as there is something', async () => {
     oncommit,
     limit: (drag) => (drag.kind === 'move' ? { ...drag, by: Math.min(drag.by, 80) } : drag),
   })
+  // The pan is capped per animation frame, so exercise the full journey even on a busy browser.
+  vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] })
+  onTestFinished(() => void vi.useRealTimers())
+  const advance = async (frames: number) => {
+    for (let i = 0; i < frames; i++) vi.advanceTimersToNextFrame()
+    await tick()
+  }
   // 50 pixels a frame, and the track shows the first 20 of them. To its very edge
   await it.user.take([75, 0], [99.9, 0])
-  await expect.poll(() => it.drawn(RED), { timeout: 10_000 }).toEqual([[50, 100]])
+  await advance(10)
+  expect(it.drawn(RED)).not.toEqual([[50, 100]])
+  // The view has 4000 pixels to travel, at about 13 pixels per animation frame here.
+  await advance(320)
+  expect(it.drawn(RED)).toEqual([[50, 100]])
+  expect(oncommit).not.toHaveBeenCalled()
   await it.user.release()
+  expect(vi.getTimerCount()).toBe(0)
+  const released = it.drawn(RED)
+  await advance(10)
+  expect(it.drawn(RED)).toEqual(released)
   expect(oncommit).toHaveBeenCalledExactlyOnceWith(move('x', 80), 'one')
 })
 
