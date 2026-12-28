@@ -229,7 +229,10 @@ impl Save {
                     // An interrupted save can have put the exact requested bytes on disk.
                     let written = file.name == target.path && file.bytes == **bytes;
                     let original = before.is_some_and(|old| file.name == old.path && file.bytes == *old.bytes);
-                    if matching.next().is_some() || !(original || written) {
+                    // The game also reserves named, zero-byte slots omitted from the time act list.
+                    let slot =
+                        before.is_none() && file.name.is_some() && file.name == target.path && file.bytes.is_empty();
+                    if matching.next().is_some() || !(original || written || slot) {
                         return Err(conflict());
                     }
                     file.name.clone_from(&target.path);

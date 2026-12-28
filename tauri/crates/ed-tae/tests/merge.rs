@@ -130,6 +130,9 @@ fn saving_a_merge_checks_only_the_time_acts_it_changes_and_tracks_undo() {
     let mut unrelated = archive(&added);
     unrelated.files[0].name = Some("other.bin".into());
     must_conflict(&w, &unrelated.to_bytes().unwrap());
+    let mut emptied = archive(&added);
+    emptied.files[0].bytes.clear();
+    must_conflict(&w, &emptied.to_bytes().unwrap());
 
     fs::write(&path, added).unwrap();
     let check = |act: &Tae| {
@@ -262,6 +265,34 @@ fn merged_clips_check_each_split_copy_and_retry_after_a_partial_save() {
     assert!(w.save(SaveScope::All).failed.is_empty());
     assert!(w.unsaved().is_empty());
     assert_eq!(archive(&fs::read(&split).unwrap()).files[0].bytes, b"new");
+}
+
+#[test]
+fn a_new_time_act_can_fill_its_own_empty_slot() {
+    let base = tae(vec![event(1, 1)]);
+    let added = tae(vec![event(2, 2)]);
+    let incoming = binder(&[(0, &base), (1, &added)], &[]);
+    let mut slot = archive(&incoming);
+    slot.files[1].bytes.clear();
+    let local = slot.to_bytes().unwrap();
+    let files = [
+        (format!("game/{ROOT}"), local.clone()),
+        (format!("project/{ROOT}"), local.clone()),
+        (format!("mod/{ROOT}"), incoming),
+    ];
+    let w = World::new(ProjectType::DS3, &files.into_iter().collect()).opened();
+    apply(&w, &analyse(&w, false, false));
+    source(&w, |s| assert_eq!(s.entries().len(), 2));
+    slot.files[1].name = Some("other.bin".into());
+    must_conflict(&w, &slot.to_bytes().unwrap());
+    must_conflict(&w, &binder(&[(0, &base), (1, &base)], &[]));
+
+    let path = w.folder.join(format!("project/{ROOT}"));
+    fs::write(&path, &local).unwrap();
+    assert!(w.save(SaveScope::All).failed.is_empty());
+    let saved = archive(&fs::read(&path).unwrap());
+    assert_eq!(saved.files.len(), 2);
+    assert_eq!(saved.files[1].bytes, added.to_bytes().unwrap());
 }
 
 #[test]
