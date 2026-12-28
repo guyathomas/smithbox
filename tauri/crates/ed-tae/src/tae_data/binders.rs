@@ -12,7 +12,7 @@ use sb_contract::{AppError, ProjectType, Result};
 use sb_edit::SaveFiles;
 use sb_io::SoulsFile;
 use sb_project::project_model::{containers_game, is_kraken, read_options};
-use sb_project::vfs::{FileSystem, VfsPath};
+use sb_project::vfs::{FileSystem, VfsPath, WriteReview};
 use sb_settings::Settings;
 
 use super::rules::contains_ignoring_case;
@@ -246,13 +246,21 @@ impl AnyBinder {
         }
     }
 
-    pub fn write(&self, files: &SaveFiles, path: &VfsPath, damaged: &dyn Fn() -> AppError) -> Result<()> {
+    pub fn write(
+        &self,
+        files: &SaveFiles,
+        path: &VfsPath,
+        review: WriteReview,
+        damaged: &dyn Fn() -> AppError,
+    ) -> Result<()> {
         let (header, data) = match self {
-            Self::Bnd3(..) | Self::Bnd4(..) => return files.write(path, &self.to_bytes(damaged)?),
+            Self::Bnd3(..) | Self::Bnd4(..) => {
+                return files.write_reviewed(review, &[(path, &self.to_bytes(damaged)?)])
+            }
             Self::Bxf3(binder) => binder.write()?,
             Self::Bxf4(binder) => binder.write()?,
         };
-        files.write_pair((path, &header), (&data_path(path)?, &data))
+        files.write_reviewed(review, &[(path, &header), (&data_path(path)?, &data)])
     }
 }
 

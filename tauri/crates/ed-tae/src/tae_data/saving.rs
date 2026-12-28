@@ -150,6 +150,7 @@ impl Save {
 
     fn write_binder(&self, files: &SaveFiles, path: &VfsPath, bytes: &[Arc<[u8]>]) -> Result<()> {
         let missing = || AppError::not_found((self.text)("MODEL_Data_Failed_To_Find_Binder", &[path.as_str()]));
+        let review = files.files().review_write(&paths_of(path)?)?;
         let mut binder = AnyBinder::open(files.files().fs(), path, &self.format)?.ok_or_else(missing)?;
         let damaged = || AppError::internal((self.text)("TAE_Save_Compression_Failed", &[]));
         binder.change(&self.format, self.deflate, &damaged, |stored| {
@@ -161,7 +162,7 @@ impl Save {
             }
             Ok(())
         })?;
-        binder.write(files, path, &damaged)?;
+        binder.write(files, path, review, &damaged)?;
         if self.writes_time_acts && *path == self.path {
             *self.stored.lock() = self
                 .entries
@@ -297,6 +298,10 @@ impl Save {
     /// Only this very state counts as saved: there can be edits since.
     fn note(&self, banks: &mut TimeActBanks, bytes: &[Arc<[u8]>]) {
         let Some(open) = banks.open_mut(self.source) else { return };
+        // The source can have closed and been opened again while an unmodified save was running.
+        if !Arc::ptr_eq(&open.stored, &self.stored) {
+            return;
+        }
         if self.writes_time_acts {
             for (entry, bytes) in self.entries.iter().zip(bytes) {
                 if let Some(now) = open.entry_mut(entry.uid) {

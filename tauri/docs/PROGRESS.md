@@ -461,6 +461,12 @@ For W48 include the same script name in different folders of an existing
 regulation. The first stays selected, as in C#. Reordering those entries
 before saving must produce a conflict. Five regulation cases passed.
 
+## Time Act saves during an external change
+
+Time Act checks the binder before publishing it. When a different program adds
+an entry, the save stops. A retry keeps the new member. The 13 focused merge
+tests passed, including this case. See W50.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

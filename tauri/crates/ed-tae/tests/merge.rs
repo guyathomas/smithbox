@@ -16,6 +16,7 @@ use sb_contract::services::full_mod_merger::{FullModMerger, MergeInput, ModFile}
 use sb_contract::{ErrorCode, ProjectType, SaveScope};
 use sb_edit::Edit;
 use sb_io::SoulsFile;
+use sb_project::vfs::ProjectFiles;
 use sb_scripts::tae::{Animation, Event, EventGroup, Tae, TaeFormat};
 use serde_json::{json, Value};
 
@@ -143,6 +144,33 @@ fn saving_a_merge_checks_only_the_time_acts_it_changes_and_tracks_undo() {
     check(&base);
     redo(&w);
     check(&incoming);
+}
+
+#[test]
+fn a_competing_save_is_preserved_and_the_retry_keeps_its_added_members() {
+    let base = tae(vec![event(1, 1)]);
+    let incoming = tae(vec![event(1, 2)]);
+    let external = tae(vec![event(1, 3)]);
+    let w = world(&base, &base, &incoming);
+    apply(&w, &analyse(&w, false, false));
+    let path = w.folder.join(format!("project/{ROOT}"));
+    let competing = binder(&[(0, &base), (1, &external)], &[]);
+    let files = w.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let (target, bytes) = (path.clone(), competing.clone());
+    files.before_write(move |_| {
+        fs::write(&target, &bytes).unwrap();
+        Ok(())
+    });
+    let report = w.save(SaveScope::All);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(w.unsaved(), [NAME]);
+    assert_eq!(fs::read(&path).unwrap(), competing);
+
+    files.before_write(|_| Ok(()));
+    assert!(w.save(SaveScope::All).failed.is_empty());
+    let saved = archive(&fs::read(&path).unwrap());
+    assert_eq!(saved.files[0].bytes, incoming.to_bytes().unwrap());
+    assert_eq!(saved.files[1].bytes, external.to_bytes().unwrap());
 }
 
 #[test]

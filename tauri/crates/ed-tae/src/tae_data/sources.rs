@@ -66,7 +66,7 @@ pub struct OpenSource {
     pub doc: DocId,
     /// By binder ID.
     pub(super) entries: Vec<TimeActEntry>,
-    /// The members this editor loaded or last wrote, including those since taken out for deletion.
+    /// The members this open document loaded or last wrote, including those since taken out for deletion.
     pub(super) stored: StoredActs,
     /// Each binder's copy of a clip as seen when its merge was reviewed.
     pub(super) reviewed: HashMap<i64, StoredClips>,
