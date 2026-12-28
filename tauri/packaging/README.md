@@ -77,8 +77,10 @@ C toolchain, CMake, pkg-config, NASM and the Autotools prerequisites.
 Build the stand-alone benchmark after building the UI. Use `cargo build --locked --release -p app --example frame_speed`.
 The benchmark uses a synthetic scene. It requires no game installation.
 
-Run `Smithbox-Frame-Speed` on the physical graphics adapter used for editing. Keep the window in
-front until the run completes and keep the resulting `Smithbox-Frame-Speed.txt`. The report includes
+Run `Smithbox-Frame-Speed` on the physical graphics adapter used for editing. Keep the window visible
+and focused until the run completes and keep the resulting `Smithbox-Frame-Speed.txt`. Check for
+`Window    desktop webview`. External browser runs and runs that lost focus provide diagnostics only.
+The [measurement guide](../docs/packages/renderer-native-surface.md) explains how to compare runs. The report includes
 the graphics backend, frame delivery and the texture indexing check. Use a C# input timing measured
 on the same machine for the comparison in [W13](../docs/PROGRESS/to-verify.md). The report leaves
 the latency comparison open if that timing is missing.

@@ -191,6 +191,11 @@ cursor uses the configured hover color. G157 covers camera movement and captures
 and identifies the failing step in the log. Turning the setting off releases the diagnostic wait. Closing a view
 also signals its workers to stop polling without stopping the other views on the same device.
 
+## Viewport measurements
+
+W13 requires the desktop webview to stay visible and focused for the whole run. External browsers still
+produce a diagnostic report. The 73 focused Chromium tests passed. Hardware measurements are pending.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

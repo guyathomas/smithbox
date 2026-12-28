@@ -96,7 +96,15 @@ test('an interrupted stream does not count as a slow orbit', async () => {
   await broken
 })
 
-const report: Report = { refresh: 60, results: [], tables: [], strict: null, wasHidden: false }
+const report: Report = {
+  refresh: 60,
+  results: [],
+  tables: [],
+  strict: null,
+  webview: true,
+  wasHidden: false,
+  lostFocus: false,
+}
 const speed = {
   latency: 20,
   latencySlow: 30,
@@ -204,4 +212,18 @@ test('diagnostic, interrupted and unpaired samples cannot approve or reject the 
   ])
     expect(assess({ ...full, ...change }).status).toBe('unverified')
   expect(write({ ...full, baseline: undefined })).toContain('C# median delay   not supplied')
+})
+
+test.each([45, 38])('only the focused desktop webview can settle W13 at %i fps', (fps) => {
+  const measured = { ...full, results: [{ ...orbit, fps }] }
+  expect(assess(measured).status).toBe(fps >= 45 ? 'pass' : 'fail')
+  const external = write({ ...measured, webview: false })
+  expect(external).toContain('Window    external browser')
+  expect(external).toContain('1080p delivery    unverified')
+  expect(external).toContain('Repeat in the Frame Speed desktop program')
+  const background = write({ ...measured, lostFocus: true })
+  expect(background).toContain('Window    desktop webview')
+  expect(background).toContain('1080p delivery    unverified')
+  expect(background).toContain('Keep the window focused')
+  expect(background).toContain(`Delivered         ${fps}.00 fps`)
 })

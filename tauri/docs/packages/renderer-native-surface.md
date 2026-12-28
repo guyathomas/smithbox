@@ -17,7 +17,7 @@ The [delivery gate](../map-renderer.md#13-how-to-build-c) decides whether a plat
    }
    ```
 
-3. Enter the C# median in milliseconds if available. Leave the box empty otherwise. Select **Start** and keep the window visible in front through the orbit, texture and socket tests. The benchmark turns 4,000 objects with 4,096,000 triangles. The full run tests 15 configurations.
+3. Enter the C# median in milliseconds if available. Leave the box empty otherwise. Select **Start** and keep the window visible and focused through the orbit, texture and socket tests. Switching to another window invalidates the run even if the scene stays visible. The benchmark turns 4,000 objects with 4,096,000 triangles. The full run tests 15 configurations.
 4. When it finishes, try the pointer checks below. Save a copy of `Smithbox-Frame-Speed.txt` under a unique name before the next run overwrites it. The window displays the exact location, usually beside the executable, with the system temporary directory as fallback. The program updates the file after each step, so an interrupted run can still explain a problem.
 5. Repeat with `'vulkan'` in place of `'dx12'`. Check the backend and physical device on each report's `Card` line. Keep both reports with the commit, driver, screen scale and C# reference timing. If the hardware cannot run one backend, record the error and use a machine supporting it for that measurement.
 
@@ -41,7 +41,7 @@ The decision uses the editor's full-size **1080p, planes, 2 ahead** socket row. 
 | fail | Below 45 fps, or more than 35 ms of added median delay. Confirm on the affected platform before implementing a native presenter there. |
 | unverified | Follow the reason printed in the report. A qualifying frame rate still needs a C# timing for approval. |
 
-A foreground full run on a physical discrete or integrated GPU in a release build needs a display that can reach 45 Hz. Debug, shortened, hidden, software and incomplete production runs are diagnostic only. A broken stream invalidates its orbit.
+Check that the report says `Window    desktop webview`. Running with `--serve` in an external browser still records the measurements for diagnostics. Only a full, focused desktop run in a release build on a physical discrete or integrated GPU can settle W13. The display must reach 45 Hz. A broken stream invalidates its orbit.
 
 - `Many textures in one draw` must say `right`. Resolve a texture indexing failure before interpreting the delivery result.
 - A second WebView2 instance runs with local network access checks enabled. Check the socket line for the connection result and whether the browser requested permission. A blocked connection needs separate WebView2 investigation.
