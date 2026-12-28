@@ -1,36 +1,24 @@
-import { spawn, type ChildProcess } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { startHeadless } from './headless'
 
 // The table groups, in a project of param-ui-shell-lists.spec.ts that makes the weapons a table param
 const files = join(import.meta.dirname, '../../crates/ed-param/tests/fixtures/param_fields_project')
 const guid = '6c1b9a52-0c53-4a0e-9d39-0f0c5d4a7b21'
 let folder: string
-let program: ChildProcess | undefined
+let server: ReturnType<typeof startHeadless> | undefined
 
 async function start(): Promise<string> {
-  const args = ['run', '--locked', '-p', 'headless', '--', '--port', '0', '--ui', 'dist-e2e', '--demo', '--data']
-  const started = spawn('cargo', [...args, join(folder, 'data')], { stdio: ['ignore', 'pipe', 'inherit'] })
-  program = started
-  return new Promise((resolve, reject) => {
-    started.on('exit', (code) => reject(new Error(`headless ended with ${code}`)))
-    started.stdout.on('data', (data: Buffer) => {
-      const found = /http:\/\/\S+/.exec(String(data))
-      if (found) resolve(found[0])
-    })
-  })
+  server = startHeadless(join(folder, 'data'))
+  return server.address
 }
 
 async function stop() {
-  const old = program
-  program = undefined
-  if (!old || old.exitCode !== null) return
-  await new Promise((resolve) => {
-    old.on('exit', resolve)
-    old.kill()
-  })
+  const old = server
+  server = undefined
+  await old?.stop()
 }
 
 test.beforeAll(() => {

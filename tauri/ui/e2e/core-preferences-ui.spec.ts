@@ -1,30 +1,23 @@
-import { spawn, type ChildProcess } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
+import { startHeadless } from './headless'
 
 // A program of its own: the settings are for all of it, and the other tests must not see them change
 let folder: string
-let program: ChildProcess
+let server: ReturnType<typeof startHeadless> | undefined
 let url: string
 
 test.beforeAll(async () => {
   test.setTimeout(600_000)
   folder = mkdtempSync(join(tmpdir(), 'core-preferences-ui-'))
-  const args = ['run', '--locked', '-p', 'headless', '--', '--port', '0', '--ui', 'dist-e2e', '--data', folder]
-  program = spawn('cargo', args, { stdio: ['ignore', 'pipe', 'inherit'] })
-  url = await new Promise((resolve, reject) => {
-    program.on('exit', (code) => reject(new Error(`headless ended with ${code}`)))
-    program.stdout!.on('data', (data: Buffer) => {
-      const found = /http:\/\/\S+/.exec(String(data))
-      if (found) resolve(found[0])
-    })
-  })
+  server = startHeadless(folder, false)
+  url = await server.address
 })
 
-test.afterAll(() => {
-  program?.kill()
+test.afterAll(async () => {
+  await server?.stop()
   if (folder) rmSync(folder, { recursive: true, force: true })
 })
 
@@ -41,6 +34,7 @@ const saved = (name: string) => {
 }
 
 test('settings, themes and shortcuts are changed, and kept', async ({ page }) => {
+  test.setTimeout(180_000)
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
   await page.goto(`${url}/index.html`)
@@ -61,6 +55,17 @@ test('settings, themes and shortcuts are changed, and kept', async ({ page }) =>
   await page.getByRole('textbox', { name: 'Interface Scale', exact: true }).fill('1')
   await page.keyboard.press('Enter')
   await expect.poll(async () => parseFloat(await size())).toBeCloseTo(before, 1)
+  // An absolute font path goes through the settings service, even for a face bundled with the app.
+  const font = join(import.meta.dirname, '../../../src/Smithbox.Data/Assets/Fonts/RobotoMono-Light.ttf')
+  const customFace = () =>
+    page.evaluate(() =>
+      [...document.fonts].some((face) => face.family.includes('Smithbox English_Font') && face.status === 'loaded'),
+    )
+  const english = page.getByRole('textbox', { name: 'English Font', exact: true })
+  await english.fill(font)
+  await english.press('Enter')
+  await expect.poll(() => saved('Configuration.json').English_Font).toBe(font)
+  await expect.poll(customFace, { timeout: 30_000 }).toBe(true)
   await picture(page, 'preferences-interface')
 
   // So does its theme
@@ -93,6 +98,7 @@ test('settings, themes and shortcuts are changed, and kept', async ({ page }) =>
   await openSettings(page)
   await expect(action.getByRole('button', { name: '...', exact: true })).toBeVisible()
   await expect(page.getByRole('checkbox', { name: 'Ignore Read Asserts', exact: true })).toBeChecked()
+  await expect.poll(customFace, { timeout: 30_000 }).toBe(true)
   expect(await background()).toContain('6.')
   await action.getByRole('button', { name: 'Reset the binding to its default.' }).click()
   await expect(action.getByRole('button', { name: 'Ctrl+S', exact: true })).toBeVisible()
@@ -102,6 +108,7 @@ test('settings, themes and shortcuts are changed, and kept', async ({ page }) =>
   await page.getByRole('menuitem', { name: 'Revert Preferences' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'OK', exact: true }).click()
   await expect(page.getByRole('checkbox', { name: 'Ignore Read Asserts', exact: true })).not.toBeChecked()
+  await expect.poll(customFace).toBe(false)
   await expect(page.getByText('Smithbox Version: 3.0.0')).toBeVisible()
   expect(problems).toEqual([])
 })

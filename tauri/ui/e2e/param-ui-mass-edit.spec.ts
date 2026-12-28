@@ -1,26 +1,18 @@
-import { spawn, type ChildProcess } from 'node:child_process'
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { startHeadless } from './headless'
 
 // Mass edit with and without scripts, in a project of param-ui-shell-lists.spec.ts
 const files = join(import.meta.dirname, '../../crates/ed-param/tests/fixtures/param_fields_project')
 const guid = 'b1f0c1de-6a57-4a53-8a0c-7f3d3f0e5c42'
 let folder: string
-let program: ChildProcess | undefined
+let server: ReturnType<typeof startHeadless> | undefined
 
 async function start(): Promise<string> {
-  const args = ['run', '--locked', '-p', 'headless', '--', '--port', '0', '--ui', 'dist-e2e', '--demo', '--data']
-  const started = spawn('cargo', [...args, join(folder, 'data')], { stdio: ['ignore', 'pipe', 'inherit'] })
-  program = started
-  return new Promise((resolve, reject) => {
-    started.on('exit', (code) => reject(new Error(`headless ended with ${code}`)))
-    started.stdout.on('data', (data: Buffer) => {
-      const found = /http:\/\/\S+/.exec(String(data))
-      if (found) resolve(found[0])
-    })
-  })
+  server = startHeadless(join(folder, 'data'))
+  return server.address
 }
 
 test.beforeAll(() => {
@@ -39,13 +31,7 @@ test.beforeAll(() => {
 })
 
 test.afterAll(async () => {
-  if (program && program.exitCode === null) {
-    const old = program
-    await new Promise((resolve) => {
-      old.on('exit', resolve)
-      old.kill()
-    })
-  }
+  await server?.stop()
   if (folder) rmSync(folder, { recursive: true, force: true })
 })
 
@@ -160,7 +146,7 @@ test('many rows at once, with a script and without', async ({ page }) => {
 
   // The menu of the rows, with a menu that writes the command
   await row('Kusabimaru').click()
-  await row('Shuriken Wheel').click({ modifiers: ['Control'] })
+  await row('Shuriken Wheel').click({ modifiers: ['ControlOrMeta'] })
   await row('Shuriken Wheel').click({ button: 'right' })
   await page.getByRole('menuitem', { name: 'Mass Edit' }).click()
   await picture(page, 'mass-edit-5-menu')

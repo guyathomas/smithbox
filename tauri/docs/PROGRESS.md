@@ -246,6 +246,10 @@ A grouped save refuses an output routed through another member’s backup path b
 
 The script, animation, preferences and timeline tests use Command on macOS for editor shortcuts and modified clicks. Timeline pointer events use the same physical modifier as the keyboard.
 
+## Exercise Param and preferences workflows with isolated browser projects
+
+The core and Param workflows share the headless test launcher. Each project keeps a separate settings folder and port. Browser checks cover the custom English font, a combined ID and name edit, wrapped rows and undo. The prebuilt binary and port overrides are optional.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

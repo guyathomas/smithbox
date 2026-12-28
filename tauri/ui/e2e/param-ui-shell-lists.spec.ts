@@ -1,37 +1,25 @@
-import { spawn, type ChildProcess } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { startHeadless } from './headless'
 
 // The path of a user through the Param Editor, from the project to the saved file. A program of its own: the others have
 // no project with files. The files are made by crates/ed-param/tests/param_fields.rs
 const files = join(import.meta.dirname, '../../crates/ed-param/tests/fixtures/param_fields_project')
 const guid = '3d0f6f0a-9f0b-4a54-8f5e-2f9a5c0d7e11'
 let folder: string
-let program: ChildProcess | undefined
+let server: ReturnType<typeof startHeadless> | undefined
 
 async function start(): Promise<string> {
-  const args = ['run', '--locked', '-p', 'headless', '--', '--port', '0', '--ui', 'dist-e2e', '--demo', '--data']
-  const started = spawn('cargo', [...args, join(folder, 'data')], { stdio: ['ignore', 'pipe', 'inherit'] })
-  program = started
-  return new Promise((resolve, reject) => {
-    started.on('exit', (code) => reject(new Error(`headless ended with ${code}`)))
-    started.stdout.on('data', (data: Buffer) => {
-      const found = /http:\/\/\S+/.exec(String(data))
-      if (found) resolve(found[0])
-    })
-  })
+  server = startHeadless(join(folder, 'data'))
+  return server.address
 }
 
 async function stop() {
-  const old = program
-  program = undefined
-  if (!old || old.exitCode !== null) return
-  await new Promise((resolve) => {
-    old.on('exit', resolve)
-    old.kill()
-  })
+  const old = server
+  server = undefined
+  await old?.stop()
 }
 
 test.beforeAll(() => {
@@ -119,9 +107,34 @@ test('from a project to the saved file', async ({ page }) => {
   const field = (path: string) => fields.locator(`[data-path="${path}"]`).last().getByRole('textbox')
   await row('Kusabimaru').click()
   await expect(field('Name')).toHaveValue('Kusabimaru')
+
+  // Changing both fields is a single edit. Subsequent rows follow the measured height.
+  const dialog = page.getByRole('dialog')
+  const longName = 'Kusabimaru with an unusually long name that must wrap within the list column'
+  await row('Kusabimaru').click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'Edit ID and Name' }).click()
+  await dialog.getByRole('textbox', { name: 'ID' }).fill('1001')
+  await dialog.getByRole('textbox', { name: 'Name' }).fill(longName)
+  await dialog.getByRole('button', { name: 'Apply' }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(field('ID')).toHaveValue('1001')
+  await expect(field('Name')).toHaveValue(longName)
+  const layout = () =>
+    list.getByRole('option').evaluateAll(([first, next]) => {
+      if (!first || !next) return false
+      const a = first.getBoundingClientRect()
+      const b = next.getBoundingClientRect()
+      return a.height > b.height + 1 && Math.abs(b.top - a.bottom) < 1
+    })
+  await expect.poll(layout).toBe(true)
+  await page.keyboard.press('Control+z')
+  await expect.poll(() => shown(list)).toEqual(original)
+  await expect.poll(layout).toBe(false)
+  await expect(field('ID')).toHaveValue('1000')
+  await expect(field('Name')).toHaveValue('Kusabimaru')
   await row('Shuriken Wheel').click({ modifiers: ['Shift'] })
   await expect(list.getByRole('option', { selected: true })).toHaveCount(4)
-  await row('Mortal Blade (second)').click({ modifiers: ['Control'] })
+  await row('Mortal Blade (second)').click({ modifiers: ['ControlOrMeta'] })
   await expect(list.getByRole('option', { selected: true })).toHaveCount(3)
   await field('iconId').fill('77')
   await field('iconId').press('Tab')
@@ -153,7 +166,7 @@ test('from a project to the saved file', async ({ page }) => {
 
   // Delete two
   await row('New').click()
-  await row('2002').click({ modifiers: ['Control'] })
+  await row('2002').click({ modifiers: ['ControlOrMeta'] })
   await page.keyboard.press('Delete')
   await expect(row('2002')).toHaveCount(0)
   await expect(row('New')).toHaveCount(0)
@@ -185,7 +198,6 @@ test('from a project to the saved file', async ({ page }) => {
   await row('Kusabimaru').click({ button: 'right' })
   await picture(page, '5-menu')
   await page.getByRole('menuitem', { name: 'Paste' }).click()
-  const dialog = page.getByRole('dialog')
   await dialog.getByRole('textbox', { name: 'Row' }).fill('5000')
   await page.keyboard.press('Tab')
   await expect(dialog.getByRole('textbox', { name: 'Offset' })).toHaveValue('4000')
@@ -345,7 +357,7 @@ test('keys and dialogs reach the rows that were meant', async ({ page }) => {
 
   // Keys in a field are for its text
   await search.fill('Blade')
-  await search.press('Home')
+  await search.press(process.platform === 'darwin' ? 'Meta+ArrowLeft' : 'Home')
   await search.press('Delete')
   await expect(search).toHaveValue('lade')
   await search.press('Escape')
