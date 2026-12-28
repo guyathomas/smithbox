@@ -491,6 +491,13 @@ The file merge tools describe conflicts, choices and empty reviews in terms
 of the items being edited. Text Merge keeps its instructions for FMG files.
 Thirteen tests across seven browser suites passed.
 
+## Merging folders in the Project Editor
+
+Project Merge shows the name of the project being opened. In Chromium two
+source folders shared a conflicting file. The output kept the chosen version
+and both unique files. The report recorded the choice and both sources stayed
+unchanged. The two panel tests also passed. See W53.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
