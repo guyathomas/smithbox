@@ -455,6 +455,12 @@ A merge records the time acts, animation clips and split copies it reviewed.
 After a partial save, a retry checks the new versions of the files that were
 saved. Twelve merge and nine save cases passed. See W50.
 
+## Duplicate DS2 event names
+
+For W48 include the same script name in different folders of an existing
+regulation. The first stays selected, as in C#. Reordering those entries
+before saving must produce a conflict. Five regulation cases passed.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
