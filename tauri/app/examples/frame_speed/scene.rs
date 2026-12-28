@@ -34,7 +34,7 @@ pub struct Stones {
     /// They keep their places in the pools
     _stone_slot: BufferSlot,
     draw_slot: BufferSlot,
-    shapes: Vec<GeometrySlot>,
+    geometry: GeometryBuffers,
     count: u32,
     depth: Option<(wgpu::TextureView, [u32; 2])>,
     turn: [f32; 2],
@@ -46,6 +46,16 @@ pub struct Stones {
 /// The triangles of a picture in which all objects are in view
 pub fn triangles(objects: u32) -> u32 {
     objects * AROUND * UP * 2
+}
+
+/// The indirect draw binds one pair of buffers. A flush can leave a failed
+/// batch, in which case measuring only the background would give a false pass.
+fn uploaded_shapes(shapes: &[GeometrySlot]) -> Result<GeometryBuffers, String> {
+    let first = shapes.first().ok_or("The benchmark has no geometry")?;
+    if shapes.iter().any(|shape| shape.batch() != first.batch()) {
+        return Err("The benchmark geometry needs more than one draw batch".to_owned());
+    }
+    first.buffers().ok_or_else(|| "The benchmark geometry could not be uploaded".to_owned())
 }
 
 impl Stones {
@@ -60,6 +70,7 @@ impl Stones {
             .collect();
         let shapes = shapes.map_err(text)?;
         geometry.flush();
+        let geometry = uploaded_shapes(&shapes)?;
 
         let stones = BufferPool::new(gpu, "stones", u64::from(count) * STONE, BufferUsages::STORAGE).map_err(text)?;
         let stone_slot = stones.allocate(u64::from(count) * STONE, STONE).map_err(text)?;
@@ -87,6 +98,15 @@ impl Stones {
             })
             .collect();
         draw_slot.write(&list);
+
+        // These tables never change. Record their pending copies now so a
+        // staging failure cannot leave empty indirect draws during the orbit.
+        let mut upload = gpu.device.create_command_encoder(&Default::default());
+        stones.update(&mut upload);
+        draws.update(&mut upload);
+        if gpu.queue.submit([upload.finish()]).is_none() || stones.has_changes() || draws.has_changes() {
+            return Err("The benchmark objects and draws could not be uploaded".to_owned());
+        }
 
         let entry = |ty, visibility| wgpu::BindGroupLayoutEntry { binding: 0, visibility, ty, count: None };
         let buffer = |ty| wgpu::BindingType::Buffer { ty, has_dynamic_offset: false, min_binding_size: None };
@@ -133,7 +153,7 @@ impl Stones {
             draws,
             _stone_slot: stone_slot,
             draw_slot,
-            shapes,
+            geometry,
             count,
             depth: None,
             turn: [0.6, 0.5],
@@ -213,8 +233,6 @@ impl Scene for Stones {
 
     fn draw(&mut self, encoder: &mut wgpu::CommandEncoder, target: &wgpu::TextureView, size: [u32; 2]) -> Camera {
         let camera = self.camera(size);
-        self.stones.update(encoder);
-        self.draws.update(encoder);
         self.gpu.queue.write_buffer(&self.camera_buffer, 0, &bytes([camera.view, camera.projection].concat()));
         let depth = self.depth(size);
         let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
@@ -235,15 +253,12 @@ impl Scene for Stones {
             }),
             ..Default::default()
         });
-        // All are in one buffer, as they were added together
-        if let Some(buffers) = self.shapes[0].buffers() {
-            pass.set_pipeline(&self.pipeline);
-            pass.set_bind_group(0, &self.camera_group, &[]);
-            pass.set_bind_group(1, &self.stones.bind_group(&self.stone_layout), &[]);
-            pass.set_vertex_buffer(0, buffers.vertices.slice(..));
-            pass.set_index_buffer(buffers.indices.slice(..), IndexFormat::Uint16);
-            pass.multi_draw_indexed_indirect(&self.draws.buffer(), self.draw_slot.offset(), self.count);
-        }
+        pass.set_pipeline(&self.pipeline);
+        pass.set_bind_group(0, &self.camera_group, &[]);
+        pass.set_bind_group(1, &self.stones.bind_group(&self.stone_layout), &[]);
+        pass.set_vertex_buffer(0, self.geometry.vertices.slice(..));
+        pass.set_index_buffer(self.geometry.indices.slice(..), IndexFormat::Uint16);
+        pass.multi_draw_indexed_indirect(&self.draws.buffer(), self.draw_slot.offset(), self.count);
         camera
     }
 }
@@ -280,4 +295,29 @@ fn noise(number: u32) -> f32 {
 
 fn bytes(numbers: impl IntoIterator<Item = f32>) -> Vec<u8> {
     numbers.into_iter().flat_map(f32::to_le_bytes).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_stones_require_one_resident_geometry_batch() {
+        let gpu = match Gpu::open(GpuOptions { validation: false, ..Default::default() }) {
+            Ok(gpu) => gpu,
+            Err(error) => {
+                assert!(std::env::var("SMITHBOX_REQUIRE_GPU").is_err(), "{error}");
+                return;
+            }
+        };
+        let pool = GeometryPool::new(&gpu);
+        let add = || pool.add(vec![0; VERTEX as usize], VERTEX, vec![0; 6]).unwrap();
+        let mut shapes = vec![add(), add()];
+        assert!(uploaded_shapes(&shapes).is_err());
+        pool.flush();
+        assert!(uploaded_shapes(&shapes).is_ok());
+        shapes.push(add());
+        pool.flush();
+        assert!(uploaded_shapes(&shapes).is_err());
+    }
 }

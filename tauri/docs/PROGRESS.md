@@ -275,6 +275,9 @@ asset, checks the mesh tree and waits for a rendered picture in Chromium and Web
 Model Contents honors the configured Apply to All key while clicking an eye. The tree also
 handles Space. Tests check that releasing the key or switching windows ends the gesture.
 
+Frame Speed checks scene uploads and the dimensions, format and order of displayed frames.
+The upload test and 22 measurement checks passed locally. W13 still needs timing on a physical GPU.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
