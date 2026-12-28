@@ -1,3 +1,4 @@
+import { untrack } from 'svelte'
 import { SvelteMap } from 'svelte/reactivity'
 import { ApiError, useProject, type ProjectApi } from '$lib/api'
 import { useViewport } from '$lib/viewport/panels/active.svelte'
@@ -10,8 +11,11 @@ const players = new SvelteMap<string, Playback>()
 export class Playback {
   picture = $state.raw<FxPicture>()
   status = $state.raw<FxStatus>()
-  error = $state.raw<ApiError>()
+  statusError = $state.raw<ApiError>()
+  private commandError = $state.raw<ApiError>()
+  readonly error = $derived(this.statusError ?? this.commandError)
   private version = 0
+  private selection = 0
   private seeking = false
   private next: number | undefined
 
@@ -20,24 +24,42 @@ export class Playback {
     readonly viewport: ViewportId,
   ) {}
 
+  attach(picture: FxPicture | undefined) {
+    if (this.picture?.doc !== picture?.doc) {
+      // The viewport survives a change of effect. A scrub queued while
+      // drawing its predecessor must never seek or pause the new effect.
+      this.selection++
+      this.version++
+      this.next = undefined
+      this.status = undefined
+      this.statusError = undefined
+      this.commandError = undefined
+    }
+    this.picture = picture
+  }
+
   async refresh() {
     const version = ++this.version
     try {
       const status = await this.api.call('fx/viewport/status', this.viewport)
-      if (version === this.version) this.status = status
+      if (version === this.version) {
+        this.status = status
+        this.statusError = undefined
+      }
     } catch (error) {
-      if (version === this.version) this.error = ApiError.from(error)
+      if (version === this.version) this.statusError = ApiError.from(error)
     }
   }
 
   async send(action: FxControl) {
-    this.error = undefined
+    const selection = this.selection
+    this.commandError = undefined
     if (action.kind !== 'seek') this.next = undefined
     try {
       await this.api.call('fx/viewport/control', { viewport: this.viewport, action })
-      await this.refresh()
+      if (selection === this.selection) await this.refresh()
     } catch (error) {
-      this.error = ApiError.from(error)
+      if (selection === this.selection) this.commandError = ApiError.from(error)
     }
   }
 
@@ -84,9 +106,11 @@ export function mountPlayback(api: ProjectApi, id: () => ViewportId | undefined,
     }
   })
   $effect(() => {
-    if (!player) return
-    player.picture = read()
-    void player.refresh()
+    const p = player
+    if (!p) return
+    const picture = read()
+    untrack(() => p.attach(picture))
+    void p.refresh()
   })
   $effect(() => {
     const p = player

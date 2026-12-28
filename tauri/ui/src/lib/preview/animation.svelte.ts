@@ -12,7 +12,9 @@ function key(api: ProjectApi, id: ViewportId) {
  * is requested only by a visible browser and when the target, package or decode status changes. */
 export class Transport {
   status = $state.raw<AnimationStatus>()
-  error = $state.raw<ApiError>()
+  statusError = $state.raw<ApiError>()
+  private commandError = $state.raw<ApiError>()
+  readonly error = $derived(this.statusError ?? this.commandError)
   catalogRevision = $state(0)
   private starts = new SvelteMap<Task<unknown>, number | undefined>()
   stopping = $state(false)
@@ -33,9 +35,12 @@ export class Transport {
     const id = ++this.latest
     try {
       const status = await this.api.call('preview/animation/status', this.viewport)
-      if (id === this.latest) this.status = status
+      if (id === this.latest) {
+        this.status = status
+        this.statusError = undefined
+      }
     } catch (reason) {
-      if (id === this.latest) this.error = ApiError.from(reason)
+      if (id === this.latest) this.statusError = ApiError.from(reason)
     }
   }
 
@@ -47,14 +52,14 @@ export class Transport {
   // choice replace one member of the batch while other characters continue loading.
   async start(task: Task<unknown>, target?: number) {
     this.starts.set(task, target)
-    this.error = undefined
+    this.commandError = undefined
     try {
       await task.done
       // A map batch skips bad clips and returns the number it could start.
       if (target === undefined && this.starts.has(task)) this.catalogRevision++
     } catch (reason) {
       if (this.starts.has(task) && (target === undefined || target === this.selected)) {
-        this.error = ApiError.from(reason)
+        this.commandError = ApiError.from(reason)
         this.catalogRevision++
       }
     } finally {
@@ -68,7 +73,7 @@ export class Transport {
   }
 
   private async command(send: () => Promise<unknown>, stopping = false, target?: number) {
-    this.error = undefined
+    this.commandError = undefined
     try {
       if (stopping) {
         this.stopping = true
@@ -85,7 +90,7 @@ export class Transport {
       await send()
       if (stopping) this.catalogRevision++
     } catch (reason) {
-      this.error = ApiError.from(reason)
+      this.commandError = ApiError.from(reason)
     } finally {
       await this.refresh()
       if (stopping) this.stopping = false

@@ -336,6 +336,11 @@ In DS3 and Bloodborne, Map Properties can add a [light atlas entry](packages/map
 and reveal it in Map Contents. It checks the selected model, region and texture again before applying. The four picker
 tests passed in Chromium. See G144 for checks with two bakes.
 
+## Effect and animation playback
+
+The FX viewport menu and preview controls share playback state. Switching animations, scrubbing during preparation and
+retrying an unavailable clip keep the requested position consistent with the active clip.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

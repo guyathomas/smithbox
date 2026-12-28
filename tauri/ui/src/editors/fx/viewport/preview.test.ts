@@ -3,11 +3,14 @@ import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { mockBackend } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
-import type { FxStatus } from '../../../bindings/ed-fx/viewport'
+import { isAction } from '$lib/kit/menu'
+import type { Settings } from '../../../bindings/sb-settings/settings'
+import type { FxPicture, FxStatus } from '../../../bindings/ed-fx/viewport'
 import Panel from '../Panel.test.svelte'
 import TestPreview from './TestPreview.svelte'
+import { previewMenu } from './controls'
 import { Playback } from './playback.svelte'
-import { projectApi } from '$lib/api'
+import { ApiError, projectApi } from '$lib/api'
 
 setTexts({
   FX_PreviewTool_Status_Counts: '{0} particles, {1} nodes',
@@ -72,6 +75,44 @@ test('controls target their viewport and external IDs, and disabling live edits 
   expect(sent('settings/set')).toEqual([{ values: { FxEditor_Live_Preview: false } }])
 })
 
+test('the viewport menu edits the display, forces and playback settings and reverts live edits in its own view', async () => {
+  const mock = mockBackend({ 'live/cancel': () => null })
+  const change = vi.fn(async () => {})
+  const menu = previewMenu(projectApi(707), 3, {
+    value: {
+      FxEditor_Live_Preview: true,
+      FxEditor_Preview_Wind: true,
+      FxEditor_Viewport_Display_Lights: true,
+    } as Settings,
+    error: undefined,
+    change,
+  }).filter(isAction)
+  const actions = menu.flatMap((item) => item.items?.filter(isAction) ?? [item])
+  const click = (label: string) => {
+    const action = actions.find((item) => item.label === label)
+    expect(action?.onselect, label).toBeDefined()
+    action?.onselect?.()
+  }
+  click('FX_Cog_Auto_Frame')
+  click('FX_PreviewTool_Loop')
+  click('FX_PreviewTool_Display_Lights')
+  click('FX_PreviewTool_Effect_Forces')
+  click('FX_PreviewTool_Wind')
+  expect(mock.calls).toHaveLength(0)
+  click('FX_PreviewTool_Live_Preview')
+  await vi.waitFor(() =>
+    expect(mock.calls).toEqual([{ project: 707, name: 'live/cancel', args: { editor: 'fx', view: 3 } }]),
+  )
+  expect(change.mock.calls).toEqual([
+    [{ FxEditor_Viewport_Auto_Frame: true }],
+    [{ FxEditor_Playback_Loop: true }],
+    [{ FxEditor_Viewport_Display_Lights: false }],
+    [{ FxEditor_Preview_Effect_Forces: true }],
+    [{ FxEditor_Preview_Wind: false }],
+    [{ FxEditor_Live_Preview: false }],
+  ])
+})
+
 test('scrubbing to a new time skips intermediate seeks while a frame is pending', async () => {
   let release!: () => void
   const waiting = new Promise<void>((resolve) => {
@@ -96,4 +137,62 @@ test('scrubbing to a new time skips intermediate seeks while a frame is pending'
       { viewport: 7, action: { kind: 'seek', time: 0.3 } },
     ]),
   )
+})
+
+test('a queued scrub cannot pause the newly selected effect or report its predecessor’s error', async () => {
+  const picture = (doc: number): FxPicture => ({
+    doc,
+    effect: 1000 + doc,
+    nodes: 1,
+    shapes: 0,
+    state: 0,
+    states: 1,
+    untyped: 0,
+    unmapped: [],
+    missing: [],
+    previewParams: [],
+  })
+  let release!: () => void
+  const waiting = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  const mock = mockBackend({
+    'fx/viewport/status': () => status,
+    'fx/viewport/control': async () => {
+      await waiting
+      throw new ApiError({ code: 'Conflict', message: 'Previous effect', details: null })
+    },
+  })
+  const player = new Playback(projectApi(708), 7)
+  player.attach(picture(1))
+  const seek = player.seek(0.1)
+  await player.seek(0.2)
+  await vi.waitFor(() => expect(mock.calls.some((call) => call.name === 'fx/viewport/control')).toBe(true))
+  player.attach(picture(2))
+  const refresh = player.refresh()
+  release()
+  await Promise.all([seek, refresh])
+  expect(mock.calls.filter((call) => call.name === 'fx/viewport/control')).toHaveLength(1)
+  expect(player.error).toBeUndefined()
+  expect(player.status?.playing).toBe(true)
+})
+
+test('a good poll clears a status failure and keeps a failed control visible', async () => {
+  const mock = mockBackend({
+    'fx/viewport/status': () => {
+      throw new ApiError({ code: 'Conflict', message: 'Reading', details: null })
+    },
+    'fx/viewport/control': () => {
+      throw new ApiError({ code: 'Invalid', message: 'Control', details: null })
+    },
+  })
+  const player = new Playback(projectApi(709), 7)
+  await player.refresh()
+  expect(player.error?.message).toBe('Reading')
+  mock.use({ 'fx/viewport/status': () => status })
+  await player.refresh()
+  expect(player.error).toBeUndefined()
+  await player.send({ kind: 'restart' })
+  await player.refresh()
+  expect(player.error?.message).toBe('Control')
 })

@@ -6,8 +6,7 @@
   import { editorViewport, Viewport } from '$lib/viewport/panels'
   import { controlMenu } from '$lib/viewport/panels/tools'
   import type { FxPicture } from '../../../bindings/ed-fx/viewport'
-  import { run } from '../ui/shared.svelte'
-  import { filters, l } from './controls'
+  import { l, previewMenu } from './controls'
   import { mountPlayback } from './playback.svelte'
 
   const api = useProject()
@@ -81,15 +80,9 @@
         disabled: !active,
         onselect: () => void player?.send({ kind: 'frame', selected: true }),
       },
+      '-',
+      ...previewMenu(api, view.view, settings),
     ]
-  }
-  function displays(): MenuItem[] {
-    return Object.entries(filters).map(([label, key]) => ({
-      label: l('Display_' + label),
-      tip: l('Display_' + label + '_TT'),
-      checked: settings.value?.[key] ?? false,
-      onselect: () => run(settings.change({ [key]: !settings.value?.[key] })),
-    }))
   }
 </script>
 
@@ -99,11 +92,7 @@
     />{/if}
 {:else}
   {#key scene.id}
-    <Viewport
-      viewport={scene.id}
-      menus={{ first: actions, filters: displays, settings: () => controlMenu('fx') }}
-      onended={scene.reopen}
-    >
+    <Viewport viewport={scene.id} menus={{ first: actions, settings: () => controlMenu('fx') }} onended={scene.reopen}>
       {#snippet quick()}
         <IconButton
           plain
@@ -135,7 +124,12 @@
       {/snippet}
       {#snippet children()}
         {#if scene.error}<ErrorPanel compact error={scene.error} onretry={scene.refresh} />
-        {:else if player?.error}<ErrorPanel compact error={player.error} onretry={scene.refresh} />
+        {:else if player?.error}
+          <ErrorPanel
+            compact
+            error={player.error}
+            onretry={player.statusError ? () => void player?.refresh() : undefined}
+          />
         {:else if status?.error}<ErrorPanel compact error={status.error} onretry={scene.refresh} />{/if}
       {/snippet}
     </Viewport>
