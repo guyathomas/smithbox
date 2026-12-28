@@ -1,12 +1,13 @@
 use super::{
     spawn::{Player, Spawn, Validity},
     walk::Session,
+    State,
 };
 use sb_collision::world::{CollisionSet, Kind, Mesh, TriangleTree, Triangles};
 use sb_io::{Matrix4x4, Vector2, Vector3};
 use sb_render::viewport_host::{CameraOrder, Walk};
 use sb_settings::{keybinds::key_from_code, MapEditorSettings, ViewportSettings};
-use sb_viewport::{Input, InputChange, InputFrame, ViewMode, ViewportCamera, ViewportRect};
+use sb_viewport::{Input, InputChange, InputFrame, Ray, ViewMode, ViewportCamera, ViewportRect};
 use std::sync::Arc;
 
 #[test]
@@ -35,6 +36,46 @@ fn floors(at: &[f32], material: u32) -> CollisionSet {
         tree: Arc::new(TriangleTree::new(&triangles)),
     });
     set
+}
+
+#[test]
+fn disabling_collision_loading_releases_picking_even_mid_build() {
+    let mut config = MapEditorSettings { MapEditor_ModelLoad_Collisions: true, ..Default::default() };
+    let set = Arc::new(floors(&[0.], 2));
+    let ray = Some(Ray::new(Vector3::UNIT_Y * 3., -Vector3::UNIT_Y));
+    let mut state = State { picking: true, ..Default::default() };
+    assert!(state.pick_frame(&config, false, Some(&set), ray, false));
+    assert_eq!(state.hover.unwrap().state, Validity::Ready);
+    config.MapEditor_ModelLoad_Collisions = false;
+    assert!(!state.pick_frame(&config, true, None, ray, true));
+    assert!(!state.picking && !state.swallow);
+    assert!(state.spawn.is_none() && state.hover.is_none());
+    config.MapEditor_ModelLoad_Collisions = true;
+    assert!(!state.pick_frame(&config, false, Some(&set), ray, true));
+    assert!(state.spawn.is_none());
+}
+
+#[test]
+fn a_forced_build_ignores_the_old_floor_and_cancellation_survives_completion() {
+    let config = MapEditorSettings { MapEditor_ModelLoad_Collisions: true, ..Default::default() };
+    let old = Arc::new(floors(&[0.], 2));
+    let fresh = Arc::new(floors(&[1.], 2));
+    let ray = Some(Ray::new(Vector3::UNIT_Y * 3., -Vector3::UNIT_Y));
+    let mut state = State { picking: true, ..Default::default() };
+    assert!(state.pick_frame(&config, false, Some(&old), ray, false));
+    assert!(state.hover.is_some());
+    assert!(state.pick_frame(&config, true, Some(&old), ray, true));
+    assert!(state.hover.is_none() && state.spawn.is_none());
+    assert!(state.picking && state.swallow);
+    assert_eq!(state.message, Some("Wait_Build"));
+    state.cancel_pick();
+    assert!(!state.pick_frame(&config, false, Some(&fresh), ray, true));
+    assert!(!state.picking && !state.swallow && state.message.is_none());
+    assert!(state.spawn.is_none());
+    state.picking = true;
+    assert!(state.pick_frame(&config, false, Some(&fresh), ray, true));
+    assert!(!state.picking && state.swallow);
+    assert!((state.spawn.unwrap().feet.y - 1.01).abs() < 0.001);
 }
 
 #[test]

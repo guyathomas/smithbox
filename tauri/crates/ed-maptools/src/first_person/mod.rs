@@ -170,7 +170,7 @@ impl State {
         let settings = project.shared.get::<Settings>();
         let config = &settings.map_editor;
         let mut overlay = scene::Overlay::default();
-        if self.shown && self.session.is_none() {
+        if self.shown && self.session.is_none() && config.MapEditor_ModelLoad_Collisions {
             let capsule = Player::new(config).capsule;
             for spot in [self.spawn, self.hover].into_iter().flatten() {
                 spot.draw(&mut overlay, config, capsule);
@@ -196,11 +196,15 @@ impl State {
         self.player = Some(player);
     }
 
-    fn stop(&mut self, project: &Project, view: u32) {
+    fn cancel_pick(&mut self) {
         self.picking = false;
         self.swallow = false;
         self.hover = None;
         self.message = None;
+    }
+
+    fn stop(&mut self, project: &Project, view: u32) {
+        self.cancel_pick();
         if let Some(session) = self.session.take() {
             if let Ok(stage) = scene::stage(project, view) {
                 let settings = project.shared.get::<Settings>();
@@ -232,7 +236,7 @@ fn action(p: &mut Project, request: Request) -> Result<Info> {
         .or_insert_with(|| Arc::new(Hook { index: view, state: Mutex::new(State::default()) }))
         .clone();
     let key = format!("{TOOL}/{view}");
-    let world = collision_world::current(p, view);
+    let (world, building) = collision_world::current_and_building(p, view);
     let settings = p.shared.get::<Settings>();
     let player = Player::new(&settings.map_editor);
     let mut state = instance.state.lock();
@@ -252,10 +256,14 @@ fn action(p: &mut Project, request: Request) -> Result<Info> {
             state.stop(p, view);
         }
         Action::Refresh => {
-            if state.session.is_some()
-                && (scene::stage(p, view).is_err() || world.as_ref().is_some_and(|s| s.meshes().is_empty()))
-            {
+            let enabled = settings.map_editor.MapEditor_ModelLoad_Collisions;
+            let active = state.session.is_some() || state.picking || state.swallow;
+            let lost_view = active && (!enabled || scene::stage(p, view).is_err());
+            let no_ground = state.session.is_some() && world.as_ref().is_some_and(|s| s.meshes().is_empty());
+            if lost_view || no_ground {
                 state.stop(p, view);
+            } else if state.picking {
+                state.refresh_pick(enabled, building, world.as_ref());
             }
         }
         Action::Capture { active, serial } => {
@@ -281,6 +289,9 @@ fn action(p: &mut Project, request: Request) -> Result<Info> {
             match action {
                 Action::Pick => {
                     scene::stage(p, view)?;
+                    if building {
+                        return Err(AppError::refused("Wait for collision to finish building"));
+                    }
                     state.picking = true;
                 }
                 Action::FromCamera | Action::FromSelection => {

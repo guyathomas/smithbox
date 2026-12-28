@@ -309,6 +309,9 @@ unopened member or a field under the same version requires a fresh review.
 Collision creation checks the target member and compendium before overwriting. The 16 Havok
 bank tests and 15 collision tests passed, including a new preview after an external edit.
 
+First-person picking releases the mouse if the map stops loading collisions. Cancel stays
+available while a build runs. The six focused Rust tests and the browser control test passed.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

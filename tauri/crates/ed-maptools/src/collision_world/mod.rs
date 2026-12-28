@@ -112,8 +112,18 @@ fn slot(project: &Project, view: u32) -> Option<&Arc<Mutex<Slot>>> {
 /// Cheap enough for the camera's input hook. The first stale frame must stop using the old collision,
 /// including after Undo, a map placement change or switching between low and high collision.
 pub fn current(project: &Project, view: u32) -> Option<Arc<ViewCollisionSet>> {
-    let last = slot(project, view)?.lock().last.clone()?;
-    last.stamp.matches(project, view).then(|| last.set.clone())
+    current_and_building(project, view).0
+}
+
+/// Take one snapshot so a completed build cannot pair its ready flag with
+/// the previous set. Picking checks this every frame without cloning errors.
+pub(crate) fn current_and_building(project: &Project, view: u32) -> (Option<Arc<ViewCollisionSet>>, bool) {
+    let Some(slot) = slot(project, view) else { return (None, false) };
+    let (last, building) = {
+        let slot = slot.lock();
+        (slot.last.clone(), slot.status.building)
+    };
+    (last.filter(|last| last.stamp.matches(project, view)).map(|last| last.set.clone()), building)
 }
 
 pub fn status(project: &Project, view: u32) -> Status {

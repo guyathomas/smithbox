@@ -211,8 +211,8 @@
   {/if}
   <div class="buttons">
     <Button
-      disabled={disabled || !!walking || busy || !info?.viewport}
-      onclick={() => perform({ kind: 'Pick' }, !info?.picking)}
+      disabled={info?.picking ? working : disabled || !!walking || busy || !info?.viewport}
+      onclick={() => (info?.picking ? perform({ kind: 'Exit' }) : perform({ kind: 'Pick' }, true))}
     >
       {l(info?.picking ? 'Pick_Cancel' : 'Pick')}
     </Button>
