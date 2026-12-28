@@ -332,6 +332,9 @@ The Material to Create regression checks the version sent when requesting meshes
 The ledge editor waits for both the mode change and the new selection before enabling
 point actions. A browser test checks that Pick End uses the current selection.
 
+The map and model ledge pickers remember the original entry and revision. A component test
+changes the selection while the picker is open and checks the target sent to Rust.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

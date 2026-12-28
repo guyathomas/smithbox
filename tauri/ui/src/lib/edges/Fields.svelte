@@ -81,8 +81,9 @@
       disabled={readOnly}
       label={l('Field_Type')}
       value={row.kind}
+      target={{ entry: row, stamp }}
       options={kinds.map((value) => ({ value, label: l('Type_' + value) }))}
-      onselect={(kind) => edit({ kind: 'Set', row: { ...row, kind: kind as Kind } })}
+      onselect={(kind, held) => edit({ kind: 'Set', row: { ...held.entry, kind: kind as Kind } }, held.stamp)}
     />
   </div>
   {#each vectors as field (field)}
