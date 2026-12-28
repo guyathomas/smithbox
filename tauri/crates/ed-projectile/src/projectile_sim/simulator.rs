@@ -1,3 +1,5 @@
+pub mod capture;
+
 use std::collections::HashSet;
 use std::sync::Arc;
 
@@ -5,7 +7,7 @@ use ed_param::bank::ParamDoc;
 use parking_lot::Mutex;
 use sb_contract::event::{ViewChange, ViewChanged};
 use sb_contract::{AppError, DocId, Event, Part, Project, Result};
-use sb_settings::Settings;
+use sb_settings::{ProjectileEditorSettings, Settings};
 
 use super::definition::{spell_bullets, BulletDefinition, SpellSlot};
 use super::editor::EDITOR;
@@ -18,9 +20,9 @@ use super::settings::SimulationSettings;
 ///
 /// It needs only a shared lock. Whoever asks for something gets it for the params and the settings of that moment: the
 /// simulation runs again when something that it read has changed since.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Simulator {
-    state: Mutex<State>,
+    state: Arc<Mutex<State>>,
 }
 
 impl Part for Simulator {}
@@ -64,7 +66,11 @@ struct Inputs {
 
 #[derive(Debug, Default)]
 struct State {
+    capture: Option<Arc<()>>,
     shown: Playback,
+    /// Additional selection is independent of the row being simulated. The
+    /// active row remains the anchor even after toggling it off with Ctrl.
+    rows: HashSet<u32>,
     /// Of `shown.result`.
     inputs: Option<Inputs>,
 }
@@ -73,7 +79,7 @@ impl State {
     /// `ProjectileSimulator.Clear`
     fn clear(&mut self) {
         let simulation = self.shown.simulation.wrapping_add(1);
-        *self = Self { shown: Playback { simulation, ..Playback::default() }, inputs: None };
+        *self = Self { shown: Playback { simulation, ..Playback::default() }, ..Self::default() };
     }
 
     /// Follows the selected row. If its param no longer has it, the row with its ID takes its place, as the params were read
@@ -88,7 +94,12 @@ impl State {
             self.clear();
             return None;
         };
-        (selected.row, selected.id) = (doc.row_uid(index), row.id());
+        let uid = doc.row_uid(index);
+        if uid != selected.row {
+            self.rows.clear();
+            self.rows.insert(uid);
+        }
+        (selected.row, selected.id) = (uid, row.id());
         Some((doc, selected.row, row))
     }
 
@@ -168,6 +179,25 @@ impl Simulator {
         Ok(state.shown.clone())
     }
 
+    /// Reconnects the anchor on param reload without running a simulation just to draw the row list.
+    pub(crate) fn rows(&self, project: &Project, doc: &ParamDoc) -> Result<(Option<u32>, HashSet<u32>)> {
+        let mut state = self.state.lock();
+        let active = state
+            .keep_row(&ProjectileParams::of(project)?)
+            .and_then(|(other, uid, _)| (other.id == doc.id).then_some(uid));
+        let rows = state.rows.iter().copied().filter(|uid| doc.index(*uid).is_some()).collect();
+        Ok((active, rows))
+    }
+
+    pub(crate) fn set_rows(&self, project: &Project, rows: HashSet<u32>) {
+        let mut state = self.state.lock();
+        if state.rows != rows {
+            state.rows = rows;
+            drop(state);
+            announce(project, ViewChange::Selection);
+        }
+    }
+
     /// Shows another row, by its id in the project, starting its playback from the beginning.
     pub fn select(&self, project: &Project, row: u32) -> Result<()> {
         let params = ProjectileParams::of(project)?;
@@ -180,9 +210,12 @@ impl Simulator {
         let settings = project.shared.get::<Settings>();
         let mut state = self.state.lock();
         if state.shown.selected.as_ref().is_some_and(|selected| selected.row == row) {
+            drop(state);
+            self.set_rows(project, HashSet::from([row]));
             return Ok(());
         }
         state.clear();
+        state.rows.insert(row);
         state.shown.disabled = disabled_at_first(doc, fields);
         // The simulation runs when something asks for it, and not here, where nothing else can use the project
         let can_play = !roots(doc, fields, &state.shown.disabled).is_empty()
@@ -204,6 +237,7 @@ impl Simulator {
     fn change(&self, project: &Project, change: impl FnOnce(&mut Playback)) -> Result<()> {
         let mut state = self.state.lock();
         state.refresh(project)?;
+        state.capture = None;
         change(&mut state.shown);
         drop(state);
         announce(project, ViewChange::Active);
@@ -220,6 +254,7 @@ impl Simulator {
         if !spell.is_some_and(|(.., fields)| spell_bullets(fields).iter().any(|slot| slot.id == bullet)) {
             return Err(AppError::not_found("The bullet isn't one of the selected spell"));
         }
+        state.capture = None;
         let shown = &mut state.shown;
         if enabled {
             shown.disabled.remove(&bullet);
@@ -245,7 +280,10 @@ impl Simulator {
 
     /// Pauses, as when the editor is hidden. Unlike [`toggle_play`](Self::toggle_play) it never starts anything.
     pub fn pause(&self, project: &Project) -> Result<()> {
-        if std::mem::take(&mut self.state.lock().shown.playing) {
+        let mut state = self.state.lock();
+        state.capture = None;
+        if std::mem::take(&mut state.shown.playing) {
+            drop(state);
             announce(project, ViewChange::Active);
         }
         Ok(())
@@ -270,19 +308,33 @@ impl Simulator {
         let settings = &settings.projectile_editor;
         let mut state = self.state.lock();
         state.refresh(project)?;
-        let shown = &mut state.shown;
-        let Some(result) = shown.result.as_ref().filter(|_| shown.playing) else { return Ok(shown.clone()) };
-
-        shown.time += seconds * settings.ProjectileEditor_Speed;
-        if shown.time >= result.duration {
-            shown.playing = settings.ProjectileEditor_Loop;
-            shown.time = if shown.playing { 0.0 } else { result.duration };
-        }
-        let shown = shown.clone();
+        let (shown, finished) = advance(&mut state.shown, settings, seconds);
         drop(state);
-        if !shown.playing {
+        if finished {
             announce(project, ViewChange::Active);
         }
         Ok(shown)
     }
+
+    /// Advance only the simulation for which the viewport has finished
+    /// loading its effects. Never rebuild a simulation on the draw thread.
+    pub(crate) fn frame(
+        &self,
+        simulation: u32,
+        settings: &ProjectileEditorSettings,
+        seconds: f32,
+    ) -> Option<(Playback, bool)> {
+        let mut state = self.state.lock();
+        (state.shown.simulation == simulation).then(|| advance(&mut state.shown, settings, seconds))
+    }
+}
+
+fn advance(shown: &mut Playback, settings: &ProjectileEditorSettings, seconds: f32) -> (Playback, bool) {
+    let Some(result) = shown.result.as_ref().filter(|_| shown.playing) else { return (shown.clone(), false) };
+    shown.time += seconds * settings.ProjectileEditor_Speed;
+    if shown.time >= result.duration {
+        shown.playing = settings.ProjectileEditor_Loop;
+        shown.time = if shown.playing { 0.0 } else { result.duration };
+    }
+    (shown.clone(), !shown.playing)
 }

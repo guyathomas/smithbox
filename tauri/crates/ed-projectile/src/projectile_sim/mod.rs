@@ -43,6 +43,7 @@ pub use result::{DamageEvent, End, Origin, ProjectileTrack, Sample, SimulationRe
 pub use row::{label, ParamRow};
 pub use settings::SimulationSettings;
 pub use simulation::{run, DURATION_LIMIT, PROJECTILE_LIMIT, SAMPLE_TIME};
+pub use simulator::capture::Still;
 pub use simulator::{Playback, Selected, Simulator};
 
 pub fn register(r: &mut Registry) {

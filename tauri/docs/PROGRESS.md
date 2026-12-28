@@ -352,6 +352,11 @@ An external collision save invalidates a pending binder load. Compare both edito
 [Viewport Preview](packages/script-gparam-viewport.md) shows a map with the edited lighting and weather before saving.
 Use G132 to compare values at different times of day and verify capture and undo.
 
+## Projectile Editor
+
+The [Projectile Editor](packages/visual-projectile-ui.md) edits the selected projectile or spell and previews its
+trajectory, trail and impact. G121 covers live changes to effects and Param rows.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -1653,6 +1653,7 @@ dependencies = [
 name = "ed-projectile"
 version = "3.0.0"
 dependencies = [
+ "ed-map",
  "ed-param",
  "parking_lot",
  "sb-contract",
@@ -1661,7 +1662,9 @@ dependencies = [
  "sb-io",
  "sb-params",
  "sb-project",
+ "sb-render",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "ts-rs",
