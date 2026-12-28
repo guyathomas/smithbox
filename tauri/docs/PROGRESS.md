@@ -138,6 +138,12 @@ in `project_load_log.txt`. The log is flushed during loading. Opening a project 
 the program folder nor the application data folder accepts the log. The application host tests exercise
 those cases and check that the option can be turned off. See W57.
 
+## Changes while switching documents
+
+When a panel is switching from one set of documents to another, a change to the new set can arrive before the
+selection query finishes. The resource now checks those events against the answer as well. The browser tests
+cover both filters and a burst of events that should require just one new request.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

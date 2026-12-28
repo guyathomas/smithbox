@@ -159,6 +159,54 @@ test('a resource drops an answer that is older than an event', async () => {
   await expect.element(output).toHaveTextContent('new+0')
 })
 
+test.each([false, true])('a document can change while switching to it, with a custom filter %s', async (custom) => {
+  const mock = mockBackend({ 'test/number': () => ({ text: 'first', version: 1, docs: [1] }) })
+  const page = await render(ResourceTestScope, { project: 1, custom })
+  const output = page.getByRole('status')
+  await expect.element(output).toHaveTextContent('first+0')
+  let reply: (() => void) | undefined
+  mock.use({
+    'test/number': () =>
+      new Promise((resolve) => {
+        reply = () => resolve({ text: 'stale', version: 2, docs: [2] })
+      }),
+  })
+  await page.rerender({ add: 1 })
+  await vi.waitFor(() => expect(reply).toBeDefined())
+  mock.use({ 'test/number': () => ({ text: 'updated', version: 5, docs: [2] }) })
+  const before = mock.calls.length
+  mock.emit(docChanged(1, 3, [2]))
+  mock.emit(docChanged(1, 5, [2]))
+  mock.emit(docChanged(1, 9, [7]))
+  mock.emit(docChanged(2, 10, [2]))
+  reply!()
+  await expect.element(output).toHaveTextContent('updated+1')
+  expect(mock.calls).toHaveLength(before + 1)
+})
+
+test('a burst of changes during a slow switch leads to just one more request', async () => {
+  const mock = mockBackend({ 'test/number': () => ({ text: 'first', version: 1, docs: [1] }) })
+  const page = await render(ResourceTestScope, { project: 1 })
+  const output = page.getByRole('status')
+  await expect.element(output).toHaveTextContent('first+0')
+  let reply: (() => void) | undefined
+  mock.use({
+    'test/number': () =>
+      new Promise((resolve) => {
+        reply = () => resolve({ text: 'stale', version: 2, docs: [2] })
+      }),
+  })
+  await page.rerender({ add: 2 })
+  await vi.waitFor(() => expect(reply).toBeDefined())
+  mock.use({ 'test/number': () => ({ text: 'updated', version: 400, docs: [2] }) })
+  const before = mock.calls.length
+  for (let i = 0; i < 300; i++) mock.emit(docChanged(1, 3 + i, [7]))
+  mock.emit(docChanged(1, 400, [2]))
+  reply!()
+  await expect.element(output).toHaveTextContent('updated+2')
+  expect(mock.calls).toHaveLength(before + 1)
+})
+
 test('a resource shows why it failed, then the next answer', async () => {
   const mock = mockBackend({
     'test/number': () => {
