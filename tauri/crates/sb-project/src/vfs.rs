@@ -308,6 +308,11 @@ impl ProjectFiles {
             return Err(AppError::conflict("The project is saving to a recovery folder"));
         }
         disk.check_root().in_file(&disk.root)?;
+        // The selected root itself may be an intentional alias. It must still point
+        // to the folder that was opened, even if a move took the temporary along.
+        disk.opened.check().map_err(|error| {
+            AppError::conflict("The project folder changed. Reopen the project.").with_details(error.to_string())
+        })?;
         let check = |mut location: PathBuf| -> Result<()> {
             while location != disk.root {
                 match location.symlink_metadata() {

@@ -95,10 +95,11 @@ impl Directory {
     }
 }
 
-#[derive(Debug, PartialEq, Eq, Hash)]
+#[derive(Debug, PartialEq, Eq)]
 struct Entry {
     identity: FileIdentity,
     stamp: Option<FileStamp>,
+    link: Option<PathBuf>,
 }
 
 fn entry(path: &Path) -> io::Result<Option<Entry>> {
@@ -109,14 +110,22 @@ fn entry(path: &Path) -> io::Result<Option<Entry>> {
     let identity = FileIdentity::at(path, &meta)?;
     // Renaming over a leaf link replaces the local link, leaving its target alone.
     // For a copy we must also know whether the file behind that link changed.
-    let stamp = if meta.is_symlink() {
-        let target = path.canonicalize()?;
-        let file = target.metadata()?;
-        file.is_file().then(|| FileStamp::at(&target, &file)).transpose()?
+    let link = meta.is_symlink().then(|| path.read_link()).transpose()?;
+    let stamp = if link.is_some() {
+        // A relative link can become dangling under .backup. Its name and identity
+        // still let us check that it is the one we moved if we need to put it back.
+        match path.canonicalize() {
+            Err(error) if super::disk::is_missing(&error) => None,
+            result => {
+                let target = result?;
+                let file = target.metadata()?;
+                file.is_file().then(|| FileStamp::at(&target, &file)).transpose()?
+            }
+        }
     } else {
         meta.is_file().then(|| FileStamp::at(path, &meta)).transpose()?
     };
-    Ok(Some(Entry { identity, stamp }))
+    Ok(Some(Entry { identity, stamp, link }))
 }
 
 #[derive(Debug, Clone)]
@@ -135,6 +144,9 @@ impl Watched {
     pub fn project(disk: &Disk, file: &VfsPath, game: Option<&Path>) -> io::Result<Self> {
         let (path, _) = disk.place(file)?;
         let target = Self::at(&path)?;
+        if target.link().is_some() && !target.is_file() {
+            return Err(changed(&path));
+        }
         let folder = &target.folder.resolved;
         let project = &disk.opened.resolved;
         if game
@@ -169,6 +181,10 @@ impl Watched {
         self.entry.as_ref().is_some_and(|entry| entry.stamp.is_some())
     }
 
+    fn link(&self) -> Option<&Path> {
+        self.entry.as_ref()?.link.as_deref()
+    }
+
     pub fn belongs_to(&self, identity: &FileIdentity) -> bool {
         self.entry.as_ref().is_some_and(|entry| &entry.identity == identity)
     }
@@ -176,7 +192,9 @@ impl Watched {
     pub fn version(&self) -> Option<u64> {
         let entry = self.entry.as_ref()?;
         let mut hash = DefaultHasher::new();
-        entry.hash(&mut hash);
+        // Preserve the journal format. The link spelling is only needed for rollback.
+        entry.identity.hash(&mut hash);
+        entry.stamp.hash(&mut hash);
         Some(hash.finish())
     }
 
@@ -196,6 +214,28 @@ impl Watched {
             self.check()?;
             target.check()
         })
+    }
+
+    /// The .old copy contains the bytes for .prev. A failed group must restore
+    /// a leaf link itself, including the original spelling of a relative link.
+    pub fn restore(&self, receipt: &Self, old: &Self, temporary: &Self) -> io::Result<()> {
+        let Some(link) = self.link() else { return old.install(receipt) };
+        receipt.check()?;
+        self.folder.check()?;
+        let name = &temporary.path;
+        #[cfg(unix)]
+        std::os::unix::fs::symlink(link, name)?;
+        #[cfg(windows)]
+        std::os::windows::fs::symlink_file(link, name)?;
+        let restored = Self::at(name)?;
+        if restored.link() != Some(link) {
+            return Err(changed(name));
+        }
+        let result = restored.install(receipt);
+        if result.is_err() {
+            let _ = restored.remove();
+        }
+        result
     }
 
     pub fn remove(&self) -> io::Result<()> {

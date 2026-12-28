@@ -282,6 +282,12 @@ The Material Editor also exposes shader use counts, colour fields and stable ide
 Timeline playback can resolve a numeric event ID using the Sound Editor's index and play overlapping sounds.
 An idle voice checks the file and subsong before reusing a source. Preview voices do not take over the editor's player.
 
+## Restore relative links on rollback
+
+A project opened through an alias may use the same folder throughout a save. If the original path starts
+pointing elsewhere, file creation stops. A relative link moved to backup keeps its identity even when its target
+cannot be reached from the backup folder. Rollback puts back the link with its original spelling.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

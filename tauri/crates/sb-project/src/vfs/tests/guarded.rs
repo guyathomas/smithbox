@@ -3,6 +3,79 @@ use super::operations::fault::on_replace;
 use super::*;
 
 #[test]
+fn new_files_do_not_switch_to_a_replacement_project_folder() {
+    let folder = project();
+    let (files, _) = open(&folder);
+    let root = folder.path("project");
+    fs::rename(&root, folder.path("former")).unwrap();
+    fs::create_dir(&root).unwrap();
+    let error = files.write_new(&path("map/new.bin"), b"data").unwrap_err();
+    assert_eq!(error.code, ErrorCode::Conflict);
+    assert!(folder.names("project").is_empty());
+}
+
+#[cfg(unix)]
+#[test]
+fn a_stable_project_alias_is_valid_but_moving_the_root_with_its_temporary_is_not() {
+    use std::os::unix::fs::symlink;
+
+    let folder = project();
+    let root = folder.path("project");
+    let real = folder.path("real");
+    fs::rename(&root, &real).unwrap();
+    symlink(&real, &root).unwrap();
+    let (files, _) = open(&folder);
+    files.write_new(&path("map/first.bin"), b"first").unwrap();
+    let staged = files.stage_new(&path("map/second.bin"), b"second").unwrap();
+    let moved = folder.path("moved");
+    fs::rename(&real, &moved).unwrap();
+    symlink(&moved, &real).unwrap();
+    assert_eq!(staged.commit().unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(folder.text("moved/map/first.bin").as_deref(), Some("first"));
+    assert!(!folder.path("moved/map/second.bin").exists());
+}
+
+#[test]
+#[cfg(unix)]
+fn stable_project_alias_removal_keeps_a_relative_link_in_backup() {
+    use std::os::unix::fs::symlink;
+
+    let folder = project();
+    let (files, _) = open(&folder);
+    folder.put("game/model", "game");
+    let link = folder.path("project/model");
+    symlink("../game/model", &link).unwrap();
+    let backup = files.remove(&path("model")).unwrap().unwrap();
+    assert!(!link.is_symlink());
+    assert_eq!(fs::read_link(&backup).unwrap(), std::path::Path::new("../game/model"));
+    assert_eq!(folder.text("game/model").as_deref(), Some("game"));
+}
+
+#[test]
+#[cfg(unix)]
+fn stable_project_alias_is_restored_as_a_link_on_failed_group_save() {
+    use std::os::unix::fs::symlink;
+
+    let folder = project();
+    let (files, _) = open(&folder);
+    folder.put("game/model", "game");
+    let link = folder.path("project/model");
+    symlink("../game/model", &link).unwrap();
+    let last = folder.path("project/last");
+    on_replace(move |target| {
+        if target == last {
+            fs::write(&last, b"other").unwrap();
+        }
+    });
+    let result = files.write_all(&[(&path("model"), b"new"), (&path("last"), b"last")], &WriteOptions::NO_COPIES);
+    set(Fault::None);
+    assert!(result.is_err());
+    assert_eq!(fs::read_link(&link).unwrap(), std::path::Path::new("../game/model"));
+    assert_eq!(folder.text("game/model").as_deref(), Some("game"));
+    assert_eq!(folder.text("project/last").as_deref(), Some("other"));
+}
+
+#[test]
 fn writes_recheck_the_selected_file_and_parent_after_validation() {
     for existing in [true, false] {
         let folder = project();

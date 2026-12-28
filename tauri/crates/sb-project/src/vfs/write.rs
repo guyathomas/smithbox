@@ -151,7 +151,7 @@ pub(super) fn write_all<'a>(
         };
         for (done, receipt) in planned[..i].iter().zip(&installed).rev() {
             let result = match &done.old {
-                Some(old) => old.install(receipt),
+                Some(old) => done.target.restore(receipt, old, &done.temporary),
                 None => receipt.remove(),
             };
             if let Err(second) = result {
