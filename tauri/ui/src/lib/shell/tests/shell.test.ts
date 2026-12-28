@@ -31,7 +31,7 @@ import Notice from './Notice.test.svelte'
 import { demoViews, defineDemo } from '../demo/panels'
 import { inOrder, moved, editors } from '../editors'
 import { defaultKeys, fakeProgram, type FakeProgram } from '../testing'
-import { unsaved } from '../state.svelte'
+import { setSetting, unsaved } from '../state.svelte'
 import { answerPrompt, closeProject, exitProgram, prompt } from '../unsaved.svelte'
 
 let program: FakeProgram
@@ -757,6 +757,30 @@ test('the rail follows the order, the state and the unsaved files', async () => 
   at('pointermove', second!.top + 5, command)
   at('pointerup', second!.top + 5, command)
   await vi.waitFor(() => expect(rail()).toEqual(['param', 'text']))
+})
+
+test('file dictionary warnings can be hidden and restored without losing archive errors', async () => {
+  const source = 'sb_project::vfs::file_dictionary'
+  await start((program) => {
+    program.log({ level: 'Error', source, text: 'Cannot open Data2' })
+    program.log({ level: 'Warning', source: 'other', text: 'Duplicate' })
+    program.log({ level: 'Warning', source, text: 'Duplicate' })
+    program.log({ level: 'Warning', source, text: 'An unlisted file' })
+  })
+  await vi.waitFor(() => expect(log.warnings).toHaveLength(4))
+  await expect.element(page.getByText('Duplicate', { exact: true })).toBeVisible()
+  await expect.element(page.getByText('An unlisted file')).not.toBeInTheDocument()
+  await page.getByRole('button', { name: /Error Log/ }).click()
+  const rows = page.getByRole('log')
+  await contains(rows, 'Cannot open Data2')
+  await contains(rows, 'Duplicate')
+  expect(rows.element().textContent).not.toContain('An unlisted file')
+  setSetting({ Logger_Hide_File_Dictionary_Warnings: false })
+  await contains(rows, 'An unlisted file')
+  expect(rows.element().textContent?.match(/Duplicate/g)).toHaveLength(2)
+  setSetting({ Logger_Hide_File_Dictionary_Warnings: true })
+  await vi.waitFor(() => expect(rows.element().textContent).not.toContain('An unlisted file'))
+  expect(log.warnings).toHaveLength(4)
 })
 
 test('the log', async () => {

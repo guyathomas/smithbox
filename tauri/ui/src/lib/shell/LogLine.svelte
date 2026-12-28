@@ -1,7 +1,7 @@
 <!-- The newest line of a log in the menu bar, until it has faded, with the arrow that opens the log. -->
 <script lang="ts">
   import { Icon, t, tooltip } from '$lib/kit'
-  import { log, type Entry, type LogName } from './log.svelte'
+  import { fileDictionaryWarning, log, type Entry, type LogName } from './log.svelte'
   import { settings, shell } from './state.svelte'
 
   let { name }: { name: LogName } = $props()
@@ -11,7 +11,11 @@
   const time = $derived(
     ((name === 'actions' ? settings.Logger_Action_Fade_Time : settings.Logger_Warning_Fade_Time) * 1000) / 60,
   )
-  const last = $derived(log[name].at(-1))
+  const last = $derived(
+    name === 'warnings' && settings.Logger_Hide_File_Dictionary_Warnings
+      ? log.warnings.findLast((entry) => !fileDictionaryWarning(entry))
+      : log[name].at(-1),
+  )
   let over = $state.raw<Entry>()
 
   $effect(() => {

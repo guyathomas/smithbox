@@ -322,6 +322,13 @@ changed output file or revised resolution needs a new review. Exporting over an
 input is refused. W45 includes a replacement during the dialog. Six focused
 merge tests and six Chromium tests passed in isolation.
 
+## File dictionary warnings in the shell
+
+In a debug build, the archive reader reports missing and duplicate file names with
+counts and examples. The log preference hides dictionary warnings in the status
+line and Error Log. Turning it off restores the messages. Archive errors stay
+visible. The focused Rust test and 38 browser tests passed. See G176.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

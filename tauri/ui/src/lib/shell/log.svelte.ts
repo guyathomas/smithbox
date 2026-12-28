@@ -24,6 +24,11 @@ const SPARE = 1000
 const lists = $state<Record<LogName, Entry[]>>({ actions: [], warnings: [] })
 export const log: Readonly<Record<LogName, readonly Entry[]>> = lists
 
+/** Only dictionary warnings are optional. Archive errors and unrelated warnings must stay visible. */
+export function fileDictionaryWarning(entry: Entry) {
+  return entry.level === 'Warning' && entry.source === 'sb_project::vfs::file_dictionary'
+}
+
 /** Lines that ask for a message box. The shell takes them away. */
 export const loud = $state<LogLine[]>([])
 
@@ -51,7 +56,8 @@ function put(level: LogLevel, time: string, source: string, text: string, detail
   const list = lists[level === 'Warning' || level === 'Error' ? 'warnings' : 'actions']
   const last = list.at(-1)
   const entry = { key: nextKey++, time, level, source, text, details, count: 1, at: Date.now() }
-  if (last && last.text === text && last.level === level) list[list.length - 1] = { ...entry, count: last.count + 1 }
+  if (last && last.text === text && last.level === level && last.source === source)
+    list[list.length - 1] = { ...entry, count: last.count + 1 }
   else list.push(entry)
   if (list.length > MOST + SPARE) list.splice(0, list.length - MOST)
 }

@@ -49,6 +49,7 @@ const followed = {
   Logger_Enable_Color_Fade: true,
   Logger_Enable_Log_Popups: true,
   Logger_Enable_Scope_Logging: false,
+  Logger_Hide_File_Dictionary_Warnings: true,
 }
 type Followed = typeof followed
 export const settings = $state<Followed>({ ...followed })

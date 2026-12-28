@@ -44,6 +44,41 @@ fn game(project_type: ProjectType) -> Option<(Game, &'static str)> {
 /// Most of the time goes into decrypting the headers, one thread each.
 const THREADS: usize = 4;
 
+// As in ArchiveBinderVirtualFileSystem, dictionary diagnostics are for debug builds.
+// Keep them separate from failures opening an archive. The log can hide these warnings.
+#[cfg(debug_assertions)]
+const DICTIONARY: &str = "sb_project::vfs::file_dictionary";
+
+/// A game update can add thousands of files. Report a count and one example of
+/// each problem so the log still has room for warnings about the project.
+#[cfg(debug_assertions)]
+fn dictionary_warnings(dictionary: &BhdDictionary, files: impl Iterator<Item = u64>) -> Vec<String> {
+    let mut known = HashSet::new();
+    let (mut missing, mut repeated) = (0usize, 0usize);
+    let (mut first_missing, mut first_repeated) = (None, None);
+    for id in files {
+        match dictionary.path(id) {
+            None => {
+                missing += 1;
+                first_missing.get_or_insert(id);
+            }
+            Some(path) if !known.insert(id) => {
+                repeated += 1;
+                first_repeated.get_or_insert(path);
+            }
+            Some(_) => {}
+        }
+    }
+    let mut warnings = Vec::new();
+    if let Some(id) = first_missing {
+        warnings.push(format!("Archive files missing from the dictionary: {missing}. First file hash: {id}"));
+    }
+    if let Some(path) = first_repeated {
+        warnings.push(format!("Duplicate archive file names: {repeated}. The first duplicate is {path}"));
+    }
+    warnings
+}
+
 impl Archives {
     /// Opens those that are in the game's folder. `None` for a game without archives.
     pub fn open(
@@ -99,13 +134,28 @@ impl Archives {
         // An unpacked game can have no archives. Still report a missing or
         // unreadable dictionary, but there are no archived names to look up.
         let dictionary = BhdDictionary::new(if archives.is_empty() { "" } else { &names }, bhd_game);
+        #[cfg(debug_assertions)]
+        {
+            let files = archives.iter().flat_map(|(_, archive)| archive.files()).map(|f| f.file_name_hash);
+            for message in dictionary_warnings(&dictionary, files) {
+                tracing::warn!(target: DICTIONARY, "{message}");
+            }
+        }
         Ok(Some((Self { archives, dictionary, folders: OnceLock::new(), text }, failures)))
     }
 
     /// Works for files that the dictionary doesn't have too. The first archive wins.
     fn find(&self, path: &VfsPath) -> Option<(&Path, &BinderArchive, &FileHeader)> {
         let hash = self.dictionary.hash(path.as_str());
-        self.archives.iter().find_map(|(name, archive)| Some((name.as_path(), archive, archive.file_from_hash(hash)?)))
+        let found = self
+            .archives
+            .iter()
+            .find_map(|(name, archive)| Some((name.as_path(), archive, archive.file_from_hash(hash)?)))?;
+        #[cfg(debug_assertions)]
+        if self.dictionary.path(hash).is_none() {
+            tracing::warn!(target: DICTIONARY, "Found {} in the archive without a dictionary entry ({hash})", path.as_str());
+        }
+        Some(found)
     }
 
     fn folders(&self) -> &HashMap<String, Vec<Listed>> {
@@ -179,5 +229,22 @@ impl FileSystem for Archives {
             size: size.try_into().unwrap_or_default(),
             offset: file.file_offset.try_into().unwrap_or_default(),
         })
+    }
+}
+
+#[cfg(all(test, debug_assertions))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dictionary_warnings_summarize_only_unknown_and_repeated_names() {
+        let dictionary = BhdDictionary::new("/a.bin\n/b.bin", sb_containers::bhd5::Game::EldenRing);
+        let [a, b, c, d] = ["/a.bin", "/b.bin", "/c.bin", "/d.bin"].map(|name| dictionary.hash(name));
+        assert!(dictionary_warnings(&dictionary, [a, b].into_iter()).is_empty());
+        assert_eq!(dictionary_warnings(&dictionary, std::iter::empty()), Vec::<String>::new());
+        let warnings = dictionary_warnings(&dictionary, [a, c, b, a, d, a].into_iter());
+        assert_eq!(warnings.len(), 2);
+        assert!(warnings[0].contains("dictionary: 2") && warnings[0].ends_with(&c.to_string()));
+        assert!(warnings[1].contains("names: 2") && warnings[1].ends_with("/a.bin"));
     }
 }
