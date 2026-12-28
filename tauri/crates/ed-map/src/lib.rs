@@ -3,7 +3,11 @@
 pub mod actions;
 pub mod break_data;
 pub mod check_search;
+#[cfg(test)]
+#[path = "../tests/common/mod.rs"]
+mod common;
 pub mod companion_banks;
+pub mod dressing;
 pub mod entities;
 pub mod generators;
 pub mod havok_banks;
@@ -32,4 +36,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-map/param-links", param_links::register);
     r.module("ed-map/props", props::register);
     r.module("ed-map/scene", scene::register);
+    r.module("ed-map/dressing", dressing::register);
 }

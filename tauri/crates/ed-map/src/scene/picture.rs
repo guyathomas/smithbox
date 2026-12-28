@@ -11,6 +11,7 @@ use sb_settings::Settings;
 use sb_viewport::{without_children, Transform};
 
 use super::drawn::{file_stem, read_drawn, Drawn, FindPrefab};
+use super::dress::{DressFiles, Wanted};
 use crate::entities::{self, Places};
 use crate::havok_banks::{HavokFile, HavokFiles};
 use crate::page;
@@ -26,6 +27,8 @@ pub(super) struct Picture {
     pub movable: Vec<(u32, Transform)>,
     /// Maps are being loaded, and until then the user can't edit
     pub is_loading: bool,
+    /// What the objects should show beside themselves
+    pub wanted: Wanted,
     settings: Option<Arc<Settings>>,
 }
 
@@ -55,7 +58,13 @@ impl PartialEq for CollisionFile {
 
 impl Picture {
     /// Only what has changed is read again of `before`
-    pub fn read(project: &Project, view: u32, before: &mut Self, prefab: FindPrefab) -> Result<Self> {
+    pub fn read(
+        project: &Project,
+        view: u32,
+        before: &mut Self,
+        prefab: FindPrefab,
+        dressing: &DressFiles,
+    ) -> Result<Self> {
         let session = project.parts.get::<MapSession>()?;
         let shown = project.parts.get::<MapViews>()?.get(view)?;
         let settings = project.shared.get::<Settings>();
@@ -82,6 +91,7 @@ impl Picture {
                 },
             });
         }
+        let wanted = Wanted::read(project, &maps, &settings, dressing)?;
         let progress = project.parts.get::<MapLoads>()?.progress(&project.shared, view);
         Ok(Self {
             maps,
@@ -89,6 +99,7 @@ impl Picture {
             hidden: page::hidden_objects(project).clone(),
             movable: movable(project, shown.objects())?,
             is_loading: progress.total > progress.done,
+            wanted,
             settings: Some(settings),
         })
     }

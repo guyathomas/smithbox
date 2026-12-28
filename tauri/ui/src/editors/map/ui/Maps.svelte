@@ -98,7 +98,7 @@
       save: (maps) => run(saveMaps(api, maps)),
       unload: (maps) => run(unloadMaps(api, maps)),
       unloadAll: () => run(unloadAll(api, view.view)),
-      paste: (map) => run(api.call('map/object/paste', { map, at: null })),
+      paste: (map) => run(shared.placement(api, view.view).then((at) => api.call('map/object/paste', { map, at }))),
       loadRelated: (maps) => run(loadRelated(maps, row)),
       loadMaps: (maps) => run(loadMaps(maps)),
       pin: (maps, pinned) => run(api.call('map/list/pin', { maps, pinned })),

@@ -7,24 +7,30 @@ use ed_preview::composition::Appearance;
 use parking_lot::Mutex;
 use sb_contract::ProjectType;
 use sb_io::{Matrix4x4, Vector3};
+use sb_project::locators::ResourceDescriptor;
 use sb_render::collision::{hit_filter_color, CollisionResource, NavmeshResource};
-use sb_render::debug_primitives::{Marker, Markers, PrimitiveProxy};
+use sb_render::debug_primitives::{Marker, Markers, Primitive, PrimitiveProxy};
 use sb_render::flver_model::ModelResource;
+use sb_render::fog::FogBox;
 use sb_render::mesh_proxies::{MeshLook, MeshProxy, MeshScene, MeshSource, ModelFilter};
 use sb_render::resources::Resources;
-use sb_render::scene_core::{RenderSet, SelectableId};
+use sb_render::scene_core::{RenderSet, SceneResources, SelectableId};
 use sb_render::viewport_host::{Stage, ViewportHandle};
 use sb_settings::{RenderFilter, Settings};
 use sb_viewport::{BoundingBox, DrawGroups, ObjectKind};
 
 use super::drawn::{Drawn, MarkerShape, Shadow, Shape};
+use super::dress::{Asked, Made, Maker, Wanted, Worn};
 
 pub(super) struct Shown {
     scene: Arc<MeshScene>,
     overlay: Arc<MeshScene>,
+    card: Arc<SceneResources>,
     markers: Markers,
     game: ProjectType,
     things: HashMap<u32, Thing>,
+    /// That of all boxes of fog
+    fog: Option<Arc<Primitive>>,
     /// The objects whose models were loaded or unloaded
     arrived: Arc<Arrived>,
 }
@@ -42,6 +48,7 @@ struct Thing {
     lines: Vec<Line>,
     /// In place of a model that has nothing to show
     instead: Vec<Line>,
+    dress: Worn,
     seen: Seen,
 }
 
@@ -64,11 +71,11 @@ enum LineSeen {
 
 /// How an object is seen now, but for its shape
 #[derive(Debug, Clone, PartialEq)]
-struct Seen {
-    world: Matrix4x4,
-    is_visible: bool,
-    is_selected: bool,
-    groups: Option<Arc<DrawGroups>>,
+pub(super) struct Seen {
+    pub world: Matrix4x4,
+    pub is_visible: bool,
+    pub is_selected: bool,
+    pub groups: Option<Arc<DrawGroups>>,
     shadow: Shadow,
     color: Option<[f32; 4]>,
 }
@@ -144,6 +151,7 @@ impl Thing {
         if self.seen != seen {
             self.meshes.iter().for_each(|piece| piece.show(&seen));
             self.lines.iter().chain(&self.instead).for_each(|line| line.show(&seen));
+            self.dress.show(&seen);
             self.seen = seen;
         }
     }
@@ -160,9 +168,11 @@ impl Shown {
         Self {
             scene: stage.scene.clone(),
             overlay: stage.overlay.clone(),
+            card: stage.card.resources.clone(),
             markers: Markers::new(&stage.card.resources),
             game: stage.options.game,
             things: HashMap::new(),
+            fog: None,
             arrived: Arc::new(Arrived { objects: Mutex::default(), viewport: stage.viewport.clone() }),
         }
     }
@@ -184,6 +194,10 @@ impl Shown {
             match self.things.get_mut(id) {
                 Some(thing) if thing.drawn.shape == drawn.shape && thing.drawn.filter == drawn.filter => {
                     if thing.drawn != *drawn {
+                        if thing.drawn.dress.fog != drawn.dress.fog {
+                            thing.dress.set_fog(drawn.dress.fog.as_ref(), resources);
+                            new.push(*id);
+                        }
                         thing.drawn = drawn.clone();
                     }
                     thing.show(seen);
@@ -203,9 +217,24 @@ impl Shown {
         (new, composites)
     }
 
-    fn make(&self, id: u32, drawn: &Drawn, seen: Seen, settings: &Settings, resources: &Resources) -> Thing {
-        let mut thing =
-            Thing { drawn: drawn.clone(), meshes: Vec::new(), lines: Vec::new(), instead: Vec::new(), seen };
+    fn make(&mut self, id: u32, drawn: &Drawn, seen: Seen, settings: &Settings, resources: &Resources) -> Thing {
+        let mut thing = Thing {
+            drawn: drawn.clone(),
+            meshes: Vec::new(),
+            lines: Vec::new(),
+            instead: Vec::new(),
+            dress: Worn::default(),
+            seen,
+        };
+        if drawn.dress.fog.is_some() {
+            if self.fog.is_none() {
+                self.fog = FogBox::shape(&self.card).ok();
+            }
+            if let Some(shape) = &self.fog {
+                thing.dress.add_fog(id, &self.scene, shape, &thing.seen);
+                thing.dress.set_fog(drawn.dress.fog.as_ref(), resources);
+            }
+        }
         let pool = resources.default_pool();
         let model = |name: &str| MeshSource::resource(&pool.find::<ModelResource>(name));
         let collision = |name: &str| MeshSource::resource(&pool.find::<CollisionResource>(name));
@@ -274,6 +303,29 @@ impl Shown {
             Some(line)
         };
         parts.into_iter().flatten().filter_map(line).collect()
+    }
+
+    /// Changes what the objects show beside themselves. Returns what has to be worked out for that.
+    pub fn dress(&mut self, wanted: &Wanted) -> Vec<Asked> {
+        self.things.iter_mut().flat_map(|(id, thing)| thing.dress.ask(*id, wanted)).collect()
+    }
+
+    /// Shows what was worked out, if it still is wanted. Returns the models of grass, which have to be loaded.
+    pub fn put_dress(
+        &mut self,
+        made: Vec<Made>,
+        settings: &Settings,
+        resources: &Resources,
+    ) -> Vec<ResourceDescriptor> {
+        let maker = Maker { card: &self.card, scene: &self.scene, markers: &self.markers, settings, resources };
+        let mut models = Vec::new();
+        for made in made {
+            if let Some(thing) = self.things.get_mut(&made.object) {
+                thing.dress.put(made, &maker, &mut models);
+                thing.dress.show(&thing.seen);
+            }
+        }
+        models
     }
 
     /// Gives a character its meshes, if it still is the same
@@ -352,6 +404,18 @@ impl Shown {
     pub fn look_at(&self, object: u32) -> Option<(usize, usize, bool)> {
         let thing = self.things.get(&object)?;
         Some((thing.meshes.len(), thing.lines.len() + thing.instead.len(), thing.seen.is_visible))
+    }
+
+    #[cfg(test)]
+    pub fn dress_of(&self, object: u32) -> Option<&Worn> {
+        Some(&self.things.get(&object)?.dress)
+    }
+
+    /// How many lines of an object are seen
+    #[cfg(test)]
+    pub fn seen_lines(&self, object: u32) -> usize {
+        let thing = &self.things[&object];
+        thing.lines.iter().chain(&thing.instead).filter(|line| line.proxy.look().visible).count()
     }
 }
 

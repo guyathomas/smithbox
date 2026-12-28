@@ -20,8 +20,10 @@ use sb_render::viewport_host::Card;
 use sb_settings::{Localization, MapEditorSettings, Settings};
 
 use super::drawn::{file_stem, Drawn, Shape};
+use super::dress::DressFiles;
 use super::picture::MapPicture;
 use crate::companion_banks::{prefab_members, PrefabMember};
+use crate::dressing::fog::texture_binder;
 
 /// What the viewports of a project draw from
 pub(super) struct MapResources {
@@ -33,6 +35,7 @@ pub(super) struct MapResources {
     prefabs: Mutex<HashMap<String, Arc<[PrefabMember]>>>,
     /// The document that a collision resource was made of last, if that isn't its file
     edited: Mutex<HashMap<String, Arc<HavokDocument>>>,
+    pub dressing: Arc<DressFiles>,
 }
 
 impl MapResources {
@@ -54,7 +57,16 @@ impl MapResources {
         let options = load_settings(&settings, project.descriptor.project_type, &texts);
         let tables = card.resources.textures.clone();
         let resources = Arc::new(Resources::new(project, card.gpu.clone(), tables, loaders, options)?);
-        Ok(Self { resources, card, texts, models, collision, prefabs: Mutex::default(), edited: Mutex::default() })
+        Ok(Self {
+            resources,
+            card,
+            texts,
+            models,
+            collision,
+            prefabs: Mutex::default(),
+            edited: Mutex::default(),
+            dressing: Arc::default(),
+        })
     }
 
     /// For what is loaded from now on
@@ -118,10 +130,6 @@ impl MapResources {
         objects: &[&Drawn],
         then: impl FnOnce() + Send + 'static,
     ) {
-        if !settings.viewport.Viewport_Enable_Rendering {
-            return then();
-        }
-        let session = self.resources.session(title);
         let mut lists: BTreeMap<Class, Vec<ResourceDescriptor>> = BTreeMap::new();
         let mut listed = HashSet::new();
         for (class, asset) in objects.iter().flat_map(|drawn| assets(drawn)) {
@@ -129,6 +137,34 @@ impl MapResources {
                 lists.entry(class).or_default().push(asset);
             }
         }
+        let has_composite = objects.iter().any(|drawn| matches!(drawn.shape, Shape::Composite { .. }));
+        // The textures of fog are in the binders of assets
+        let fog = objects.iter().filter_map(|drawn| drawn.dress.fog.as_ref());
+        let textures =
+            fog.flat_map(|fog| [&fog.height_map, &fog.color_map]).flatten().filter_map(|name| texture_binder(name));
+        let more = textures.chain(has_composite.then(|| COMPOSITE_MODEL.to_owned())).collect();
+        self.load_lists(settings, title, map, lists, more, then);
+    }
+
+    /// Loads the models of grass, whatever else is loaded
+    pub fn load_grass(self: &Arc<Self>, settings: &Arc<Settings>, map: &str, models: Vec<ResourceDescriptor>) {
+        self.load_lists(settings, map, map, BTreeMap::from([(Class::Object, models)]), Vec::new(), || {});
+    }
+
+    /// `more` names what only its textures are loaded of
+    fn load_lists(
+        self: &Arc<Self>,
+        settings: &Arc<Settings>,
+        title: &str,
+        map: &str,
+        lists: BTreeMap<Class, Vec<ResourceDescriptor>>,
+        more: Vec<String>,
+        then: impl FnOnce() + Send + 'static,
+    ) {
+        if !settings.viewport.Viewport_Enable_Rendering {
+            return then();
+        }
+        let session = self.resources.session(title);
         let texts = &self.texts;
         let jobs: Vec<_> =
             lists.into_iter().map(|(class, assets)| (class, texts.get(class.job(self.game())), assets)).collect();
@@ -138,13 +174,12 @@ impl MapResources {
             self.resources.mark_requested(job);
             load
         }));
-        let has_composite = objects.iter().any(|drawn| matches!(drawn.shape, Shape::Composite { .. }));
         let (all, settings) = (self.clone(), settings.clone());
         let models: Vec<String> = jobs
             .iter()
             .filter(|(class, ..)| matches!(class, Class::Character | Class::Object))
             .flat_map(|(_, _, assets)| assets.iter().filter_map(|asset| asset.asset_name.clone()))
-            .chain(has_composite.then(|| COMPOSITE_MODEL.to_owned()))
+            .chain(more)
             .collect();
         let map = map.to_owned();
         load.when_finished(move || {

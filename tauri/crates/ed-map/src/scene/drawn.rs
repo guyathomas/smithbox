@@ -19,6 +19,8 @@ use sb_viewport::{DrawGroups, ObjectKind};
 
 use super::groups::groups_of;
 use crate::companion_banks::PrefabMember;
+use crate::dressing::fog::{fog_of, FogOfBox};
+use crate::dressing::grass::{grass_of, has_grass, GrassOfPart};
 use crate::entities::{find_field, Places, Role};
 use crate::generators::generator_model;
 use crate::havok_banks::{visible_layers, HavokFiles, Layer};
@@ -37,6 +39,16 @@ pub struct Drawn {
     pub hit_filter: Option<i32>,
     /// For boxes that select only some kinds
     pub kind: ObjectKind,
+    pub dress: Dress,
+}
+
+/// What an object can show beside itself
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Dress {
+    pub grass: Option<GrassOfPart>,
+    /// The model of a collision or an object of Sekiro, which can have ledges and walls
+    pub model: Option<String>,
+    pub fog: Option<FogOfBox>,
 }
 
 /// It needs other meshes when this changes, and otherwise the ones it has can be changed.
@@ -177,7 +189,19 @@ impl Reader<'_> {
             EntityKind::Part if self.settings.viewport.Viewport_Shadows_Use_Msb_Flags => shadow_of(self.map, id),
             _ => Shadow { casts: true, receives: true },
         };
-        Ok(Some(Drawn { shape, world, filter, groups, shadow, hit_filter, kind: seen_as }))
+        let dress = self.dress(id, kind, role);
+        Ok(Some(Drawn { shape, world, filter, groups, shadow, hit_filter, kind: seen_as, dress }))
+    }
+
+    fn dress(&self, id: u32, kind: EntityKind, role: Option<Role>) -> Dress {
+        let is_part = kind == EntityKind::Part && has_grass(self.game());
+        let has_ledges =
+            self.game() == ProjectType::SDT && matches!(role, Some(Role::Collision | Role::Asset | Role::DummyAsset));
+        Dress {
+            grass: is_part.then(|| grass_of(&self.places, self.model, self.map, id)).flatten(),
+            model: has_ledges.then(|| self.map_model(id)).flatten(),
+            fog: (kind == EntityKind::FogVolume).then(|| fog_of(&self.places, id)).flatten(),
+        }
     }
 
     fn shape(&self, id: u32, kind: EntityKind, role: Option<Role>, map: &str) -> Option<(Shape, RenderFilter)> {

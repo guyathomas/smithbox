@@ -1,4 +1,5 @@
 import { onEvent, platform, resource, useProject, type Event, type ProjectApi, type ProjectId } from '$lib/api'
+import type { MenuItem } from '$lib/kit'
 import { report, settingsOf, useView } from '$lib/shell'
 import type { Clipboard } from '../../../bindings/ed-map/actions'
 import type { Settings } from '../../../bindings/sb-settings/settings'
@@ -66,10 +67,29 @@ export class Shared {
   /** The objects that the contents of a view are to show, once. Null: the last one that is selected. */
   readonly wanted = $state<Record<number, { object: number | null } | undefined>>({})
 
-  /** Selects an object as a click in the contents does. */
+  /** Selects an object as a click in the contents does, and shows it in the viewport. */
   async select(api: ProjectApi, view: number, object: number) {
     await api.call('map/select', { view, objects: [object], mode: 'Replace' })
     this.wanted[view] = { object }
+    await this.frame(api, view)
+  }
+
+  /** The viewport of each view that was used last. Its `key` is its own while it is opened again. */
+  readonly scenes = $state<Record<number, { key: number; viewport: number | undefined } | undefined>>({})
+  /** The menus that a viewport shows, too. The contents have them. */
+  readonly menus: Record<number, { object: () => Promise<MenuItem[]>; empty: () => MenuItem[] } | undefined> = {}
+
+  /** Moves the camera of the view to objects, or to what is selected. */
+  async frame(api: ProjectApi, view: number, objects: number[] | null = null) {
+    const viewport = this.scenes[view]?.viewport
+    if (viewport !== undefined) await api.call('map/viewport/frame', { viewport, objects })
+  }
+
+  /** Where new objects of the view go: before its camera. Null without a viewport. */
+  async placement(api: ProjectApi, view: number) {
+    const viewport = this.scenes[view]?.viewport
+    if (viewport === undefined) return null
+    return (await api.call('map/viewport/placement', { viewport })).position
   }
 
   readonly #reading = new Set<number>()

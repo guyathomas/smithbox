@@ -7,11 +7,13 @@
 //! - [`picture`]: what the viewport has to know of the project, read in one go.
 //! - [`resources`]: which files a map needs, and the loads that all viewports of a project share.
 //! - [`shown`]: what is in the scene.
+//! - [`dress`]: what else the objects show, such as grass.
 //! - [`owner`]: the editor's side of the viewport, which keeps the scene as the maps are.
 //! - [`commands`]: what the page can ask.
 
 mod commands;
 mod drawn;
+mod dress;
 mod groups;
 mod owner;
 mod picture;
@@ -25,6 +27,7 @@ use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::{Arc, OnceLock, Weak};
 
 use parking_lot::Mutex;
+use sb_contract::event::ViewChange;
 use sb_contract::services::ProjectExtension;
 use sb_contract::{AppError, Event, EventSink, Host, Part, Project, ProjectId, Registry, Result, TaskContext};
 use sb_render::presenter::ViewportId;
@@ -37,7 +40,7 @@ use owner::Owner;
 use resources::MapResources;
 use shown::Shown;
 
-pub use drawn::{read_drawn, Drawn, MarkerShape, Member, Shadow, Shape};
+pub use drawn::{read_drawn, Drawn, Dress, MarkerShape, Member, Shadow, Shape};
 pub use groups::{groups_of, Grouped, Groups};
 
 pub fn register(r: &mut Registry) {
@@ -87,6 +90,8 @@ struct Open {
     is_stale: AtomicBool,
     /// The objects whose files were loaded since the last picture
     loaded: Mutex<Vec<u32>>,
+    /// What was worked out for them since then
+    dressed: Mutex<Vec<dress::Made>>,
     shown: Mutex<Shown>,
 }
 
@@ -137,6 +142,7 @@ impl MapScenes {
                 handle: stage.viewport.clone(),
                 is_stale: true.into(),
                 loaded: Mutex::default(),
+                dressed: Mutex::default(),
                 shown: Mutex::new(Shown::new(stage)),
             });
             opened = Some(open.clone());
@@ -175,13 +181,24 @@ impl EventSink for Listener {
         let Some(scenes) = self.0.upgrade() else { return };
         let is_ours = match event {
             Event::DocChanged(change) => change.project == scenes.project,
-            Event::ViewChanged(change) => change.project == scenes.project && change.editor == EDITOR,
+            Event::ViewChanged(change) => {
+                // Loaded params say so with this, and grass is in them
+                let has_params = change.editor == "param" && change.change == ViewChange::Active;
+                change.project == scenes.project && (change.editor == EDITOR || has_params)
+            }
             Event::SettingsChanged(_) => {
                 let resources = scenes.resources.lock().clone();
                 if let Some((resources, host)) = resources.zip(scenes.host.upgrade()) {
                     resources.set_settings(&host.shared.get::<Settings>());
                 }
                 true
+            }
+            Event::FilesChanged(change) => {
+                let is_ours = change.project == scenes.project;
+                if let (true, Some(resources)) = (is_ours, scenes.resources.lock().as_ref()) {
+                    resources.dressing.forget_saved();
+                }
+                is_ours
             }
             _ => false,
         };

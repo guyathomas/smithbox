@@ -1,24 +1,27 @@
 //! With a graphics card. The map has a map piece, two objects, an enemy without a model, two collision parts and a region.
 
-#[path = "../../tests/common/mod.rs"]
-mod common;
-
 use std::fs;
 use std::path::Path;
 use std::sync::{Mutex as StdMutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
+use base64::prelude::{Engine, BASE64_STANDARD};
 use sb_assets::flver::flver2::*;
 use sb_assets::flver::*;
 use sb_containers::binder::{Bnd4, FileFlags};
 use sb_containers::{BinderFile, Bxf4};
 use sb_contract::list::SelectMode;
-use sb_contract::{DocId, ProjectType};
+use sb_contract::{Description, DocId, ProjectType};
 use sb_edit::Edit;
 use sb_fields::Value;
 use sb_io::{SoulsFile, Vector3};
+use sb_mapfiles::fvb::{Fvb, Volume};
+use sb_mapfiles::{Edge, Grass};
 use sb_maps::read::MapFile;
+use sb_render::debug_primitives::PrimitiveLook;
+use sb_render::fog::FogBoxLook;
 use sb_render::gpu_core::{Gpu, GpuError, GpuOptions};
+use sb_render::mesh_proxies::MeshLook;
 use sb_render::presenter::protocol::{FrameRequest, InputEvent, Modifiers};
 use sb_render::presenter::{FramePresenter, Viewports};
 use sb_render::scene_core::{ChangeQueue, RenderScene, SceneSizes, SelectableId};
@@ -28,11 +31,15 @@ use sb_settings::{GizmosMode, MapEditorSettings, RenderFilter, ViewportSettings}
 use sb_viewport::{Drag, ObjectKind, Transform, ViewportCamera, ViewportRect};
 use serde_json::json;
 
+use super::dress::DressFiles;
 use super::owner::filters;
+use super::picture::Picture;
 use super::*;
+use crate::common::{add, msb, World};
+use crate::companion_banks::{replace_companions, Companion, CompanionFiles};
+use crate::dressing::edges::edge_markers;
 use crate::havok_banks::{read_files, replace_files, NewContent};
 use crate::session::{self, history, load_map, FileKind, LoadOptions, MapSession, MapViews};
-use common::{add, msb, World};
 
 const MAP: &str = "m10_00_00_00";
 
@@ -86,10 +93,13 @@ fn triangle() -> Flver2 {
     }
 }
 
-fn model_file(folder: &str, name: &str) -> Vec<u8> {
+/// `more` has what else is in the binder.
+fn model_file(folder: &str, name: &str, more: Option<(&str, Vec<u8>)>) -> Vec<u8> {
     let path = format!("N:\\NTC\\data\\Target\\INTERROOT_win64\\{folder}\\{name}\\{name}.flver");
     let file = BinderFile::new(FileFlags::FLAG1, 200, Some(path), triangle().to_bytes().unwrap());
-    Bnd4 { files: vec![file], version: "07D7R6".to_owned(), ..Bnd4::default() }.to_bytes().unwrap()
+    let more = more.map(|(end, bytes)| BinderFile::new(FileFlags::FLAG1, 400, Some(format!("{name}.{end}")), bytes));
+    let files = [file].into_iter().chain(more).collect();
+    Bnd4 { files, version: "07D7R6".to_owned(), ..Bnd4::default() }.to_bytes().unwrap()
 }
 
 fn shape(name: &str) -> Vec<u8> {
@@ -112,6 +122,51 @@ fn collision_files() -> Vec<(String, Vec<u8>)> {
     [layer('l', &["000100", "000300"]), layer('h', &["000100"])].concat()
 }
 
+/// A square of ten metres
+fn grass() -> Grass {
+    let vertex = |x: f32, z: f32| {
+        let grass_densities = [0.0, 0.0, 1.0, 0.0, 0.0, 0.0];
+        sb_mapfiles::grass::Vertex { position: Vector3::new(x, 0.0, z), grass_densities }
+    };
+    let face = |[a, b, c]: [i32; 3]| sb_mapfiles::grass::Face {
+        vertex_index_a: a,
+        vertex_index_b: b,
+        vertex_index_c: c,
+        normal: Vector3::UNIT_Y,
+    };
+    Grass {
+        vertices: vec![vertex(0.0, 0.0), vertex(10.0, 0.0), vertex(0.0, 10.0), vertex(10.0, 10.0)],
+        faces: vec![face([0, 1, 2]), face([2, 1, 3])],
+        ..Grass::default()
+    }
+}
+
+fn of_csharp(file: &str, field: &str) -> Vec<u8> {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/dressing").join(file);
+    let values: serde_json::Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
+    BASE64_STANDARD.decode(values[field].as_str().unwrap()).unwrap()
+}
+
+fn edge() -> Vec<u8> {
+    of_csharp("edges.json", "File")
+}
+
+/// The marks on the collision, and the edges of it
+fn sekiro_files() -> Vec<(String, Vec<u8>)> {
+    let pair = |kind: &str, files: Vec<(String, Vec<u8>)>| {
+        let file = |(id, (name, bytes))| BinderFile::new(FileFlags::FLAG1, id, Some(name), bytes);
+        let files = (0..).zip(files).map(file).collect();
+        let (header, data) = Bxf4 { files, ..Bxf4::default() }.write().unwrap();
+        let path = format!("map/{MAP}/{MAP}.{kind}");
+        [(format!("{path}bhd"), header), (format!("{path}bdt"), data)]
+    };
+    let walls = vec![
+        ("h000100.wall.dcx".to_owned(), of_csharp("walls.json", "Wall")),
+        ("h000100.nojumpwall.dcx".to_owned(), of_csharp("walls.json", "NoJump")),
+    ];
+    [pair("wall", walls), pair("edge", vec![(format!("{MAP}_000100.edge.dcx"), edge())])].concat()
+}
+
 fn with_card(gpu: &TestGpu) -> (World, DocId) {
     let mut map = MapFile::new(ProjectType::SDT).unwrap();
     let at = |x: f32| ("Position", Vector3::new(x, 0.0, 0.0).into());
@@ -123,17 +178,29 @@ fn with_card(gpu: &TestGpu) -> (World, DocId) {
         ("Collision", "h000100", "h000100", 0.0),
         ("Collision", "h000300", "h000300", 0.0),
     ] {
-        add(map.parts_mut(), kind, name, vec![("ModelName", Value::String(model.to_owned())), at(x)]);
+        let mut values = vec![("ModelName", Value::String(model.to_owned())), at(x)];
+        if kind == "MapPiece" {
+            values.push(("GrassConfigStruct.GrassTypeParamID2", Value::I32(7)));
+        }
+        add(map.parts_mut(), kind, name, values);
     }
     add(map.regions_mut(), "Other", "Place", vec![at(50.0)]);
     map.rebuild_models(MAP);
     let mut files = vec![
         msb(MAP, &map),
-        (format!("map/{MAP}/{MAP}_000100.mapbnd.dcx"), model_file("map", &format!("{MAP}_000100"))),
-        ("obj/o000100.objbnd.dcx".to_owned(), model_file("obj", "o000100")),
+        (
+            format!("map/{MAP}/{MAP}_000100.mapbnd.dcx"),
+            model_file("map", &format!("{MAP}_000100"), Some(("grass", grass().to_bytes().unwrap()))),
+        ),
+        ("obj/o000100.objbnd.dcx".to_owned(), model_file("obj", "o000100", Some(("edge", edge())))),
     ];
     files.extend(collision_files());
-    let world = World::with(ProjectType::SDT, &files, &[], |r| {
+    files.extend(sekiro_files());
+    world_with(gpu, ProjectType::SDT, &files)
+}
+
+fn world_with(gpu: &TestGpu, game: ProjectType, files: &[(String, Vec<u8>)]) -> (World, DocId) {
+    let world = World::with(game, files, &[], |r| {
         ed_material::register(r);
         ed_preview::register(r);
         sb_render::register(r);
@@ -213,20 +280,23 @@ impl Bench {
     fn new() -> Option<Self> {
         let gpu = gpu()?;
         let (world, map) = with_card(&gpu);
+        let mut bench = Self::of(gpu, world, map, ProjectType::SDT);
+        bench.settle();
+        Some(bench)
+    }
+
+    fn of(gpu: TestGpu, world: World, map: DocId, game: ProjectType) -> Self {
         let scenes = read(&world, |project| MapScenes::of(project).unwrap());
         let resources = scenes.resources(&TaskContext::detached(&world.host, Some(world.id))).unwrap();
-        let options = ViewportOptions {
-            editor: EDITOR,
-            game: ProjectType::SDT,
-            grids: Some(GridEditor::Map),
-            lights: Default::default(),
-        };
+        let options =
+            ViewportOptions { editor: EDITOR, game, grids: Some(GridEditor::Map), lights: Default::default() };
         let (stage, queue) = Stage::new(&world.host, &resources.card, options);
         let open = Arc::new(Open {
             view: 0,
             handle: stage.viewport.clone(),
             is_stale: true.into(),
             loaded: Mutex::default(),
+            dressed: Default::default(),
             shown: Mutex::new(Shown::new(&stage)),
         });
         scenes.0.is_listening.get_or_init(|| world.host.subscribe(Arc::new(Listener(Arc::downgrade(&scenes.0)))));
@@ -235,9 +305,7 @@ impl Bench {
         let owner = Owner::new(&stage, world.id, open.clone(), &resources);
         let camera = ViewportCamera::new(ViewportRect::new(0, 0, 200, 200), &ViewportSettings::default());
         let scene = RenderScene::new();
-        let mut bench = Self { owner, open, queue, scene, stage, camera, world, map, _gpu: gpu };
-        bench.settle();
-        Some(bench)
+        Self { owner, open, queue, scene, stage, camera, world, map, _gpu: gpu }
     }
 
     fn advance(&mut self) {
@@ -325,6 +393,11 @@ fn the_maps_of_the_view_are_drawn() {
         .unwrap();
     bench.advance();
     assert_eq!(object(&bench, piece), None);
+    // A marker is hidden too
+    assert_eq!(bench.open.shown.lock().seen_lines(region), 1);
+    bench.see(region, false);
+    assert_eq!(bench.open.shown.lock().seen_lines(region), 0);
+    bench.see(region, true);
     assert_eq!(object(&bench, first), Some((first, ObjectKind::Asset)));
 
     bench.owner.select(sb_viewport::SelectMode::Replace, &[first]);
@@ -336,6 +409,13 @@ fn the_maps_of_the_view_are_drawn() {
     // The other layer has no file for the second one, which is still there
     bench.set(|settings| settings.MapEditor_Display_High_Collision = true);
     assert_eq!([collision, low].map(|object| bench.look_at(object).unwrap().0), [2, 1]);
+
+    // Another view has maps of its own
+    let view = edit(&bench.world, MapViews::open);
+    let other = |project: &Project| {
+        Picture::read(project, view, &mut Picture::default(), &|_, _| Arc::default(), &DressFiles::default()).unwrap()
+    };
+    assert_eq!(read(&bench.world, other).maps.len(), 0);
 
     let cx = TaskContext::detached(&bench.world.host, Some(bench.world.id));
     session::unload_all(&cx, 0, Some(session::UnsavedAnswer::Discard)).unwrap();
@@ -392,8 +472,7 @@ fn edited_collision_is_shown() {
     let document = sb_havok::HavokDocument::read(&shape("sdt_new.hkx"), &sb_havok::profile::SDT, None).unwrap();
     edit(&bench.world, |project| {
         let new = NewContent { name: "l10_00_00_00_000100".into(), document: Some(Arc::new(document)) };
-        let step =
-            replace_files(project, bench.map, FileKind::Collision, vec![new], sb_contract::Description::new("Edit"))?;
+        let step = replace_files(project, bench.map, FileKind::Collision, vec![new], Description::new("Edit"))?;
         project.execute(history(0), Box::new(step.unwrap())).map(drop)
     });
     until("the new shape is there", || {
@@ -405,6 +484,172 @@ fn edited_collision_is_shown() {
         bench.advance();
         bench.open.shown.lock().bounds([collision]).unwrap() == before
     });
+}
+
+type Looks = (Vec<MeshLook>, [Vec<PrimitiveLook>; 2], Option<FogBoxLook>);
+
+impl Bench {
+    fn dress_of(&self, object: u32) -> Looks {
+        self.open.shown.lock().dress_of(object).unwrap().looks()
+    }
+
+    fn counts(&self, object: u32) -> [usize; 3] {
+        let (grass, [walls, edges], _) = self.dress_of(object);
+        [grass.len(), walls.len(), edges.len()]
+    }
+
+    #[track_caller]
+    fn until_it_wears(&mut self, object: u32, wanted: impl Fn([usize; 3]) -> bool) {
+        until("the object shows it", || {
+            self.advance();
+            wanted(self.counts(object))
+        });
+    }
+
+    fn see(&mut self, object: u32, visible: bool) {
+        let args = json!({ "view": 0, "object": object, "sameType": false, "visible": visible });
+        self.world.call("map/contents/set-visible", args).unwrap();
+        self.open.tell();
+        self.advance();
+    }
+}
+
+#[test]
+fn walls_and_ledges_are_shown() {
+    let Some(mut bench) = Bench::new() else { return };
+    let [piece, first, collision, low] =
+        ["m000100", "o000100_0000", "h000100", "h000300"].map(|name| bench.object(name));
+    assert_eq!(bench.counts(collision), [0, 0, 0]);
+    bench.set(|settings| {
+        (settings.MapEditor_BasicFilter_EdgePoint, settings.MapEditor_BasicFilter_Wall) = (true, true);
+    });
+    // Each marker is a frame and what is in it. All kinds of walls are in the file.
+    let markers = 2 * edge_markers(&Edge::from_bytes(&edge()).unwrap(), None).len();
+    bench.until_it_wears(collision, |[_, walls, edges]| walls == 4 && edges == markers);
+    bench.until_it_wears(first, |[_, walls, edges]| walls == 0 && edges == markers);
+    assert_eq!([piece, low].map(|object| bench.counts(object)), [[0; 3]; 2]);
+    let (_, [walls, edges], fog) = bench.dress_of(first);
+    assert!(walls.is_empty() && fog.is_none());
+    assert!(edges.iter().all(|look| look.visible && look.world.translation() == x(20.0)));
+
+    // They go where the object does
+    bench.select(&[first]);
+    bench.drag(x(3.0), false);
+    assert!(bench.dress_of(first).1[1].iter().all(|look| look.world.translation() == x(23.0)));
+    bench.see(first, false);
+    assert!(bench.dress_of(first).1[1].iter().all(|look| !look.visible));
+    bench.see(first, true);
+
+    // Without cells there only are those where nobody can jump
+    bench.set(|settings| settings.MapEditor_Wall_Display_Cells = false);
+    bench.until_it_wears(collision, |[_, walls, _]| walls == 1);
+    bench.set(|settings| settings.MapEditor_BasicFilter_Wall = false);
+    assert_eq!(bench.counts(collision), [0, 0, markers]);
+
+    // Edits are seen, and those of the collision the walls are on too
+    bench.set(|settings| settings.MapEditor_BasicFilter_Wall = true);
+    let (doc, files) = read(&bench.world, |project| {
+        let files = project.parts.get::<CompanionFiles>().unwrap();
+        let (doc, content) = files.find(bench.map, FileKind::Edge).unwrap();
+        (doc, content.clone())
+    });
+    let Companion::Edges(mut files) = files else { panic!() };
+    files.set(MAP, "h000100", None);
+    edit(&bench.world, |project| {
+        let step =
+            replace_companions(project, bench.map, vec![(doc, Companion::Edges(files))], Description::new("Edit"))?;
+        project.execute(history(0), Box::new(step.unwrap())).map(drop)
+    });
+    bench.until_it_wears(collision, |[_, walls, edges]| walls == 1 && edges == 0);
+}
+
+#[test]
+fn grass_grows_on_a_map_piece() {
+    let Some(mut bench) = Bench::new() else { return };
+    let [piece, first] = ["m000100", "o000100_0000"].map(|name| bench.object(name));
+    bench.set(|settings| settings.MapEditor_BasicFilter_Grass = true);
+    assert_eq!(bench.counts(piece), [0; 3]);
+    // The params can be loaded later
+    let path = bench.world.folder.join("project/param/gameparam/gameparam.parambnd.dcx");
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    let mut row = crate::common::row(7, "Grass", &[("baseDensity", 1)]);
+    row.values.push(("modelName", "o000100".to_owned()));
+    fs::write(path, crate::common::regulation(ProjectType::SDT, &[("GrassTypeParam", vec![row])])).unwrap();
+    let cx = TaskContext::detached(&bench.world.host, Some(bench.world.id));
+    bench.world.host.shared.editor("param").unwrap().clone().load(&cx).unwrap();
+    bench.until_it_wears(piece, |[grass, ..]| grass == 1);
+    assert_eq!(bench.counts(first), [0; 3]);
+    let plants = |bench: &Bench| {
+        let (grass, ..) = bench.dress_of(piece);
+        assert_eq!((grass[0].world.translation(), grass[0].visible), (x(10.0), true));
+        grass[0].instances.as_ref().unwrap().len()
+    };
+    let before = plants(&bench);
+    assert!(before > 20, "{before}");
+    until("the model of the grass is loaded", || {
+        bench.advance();
+        bench.open.shown.lock().dress_of(piece).unwrap().has_grass_model()
+    });
+    bench.set(|settings| settings.MapEditor_Grass_Density *= 0.5);
+    until("there is less", || {
+        bench.advance();
+        plants(&bench) < before
+    });
+    bench.set(|settings| settings.MapEditor_BasicFilter_Grass = false);
+    assert_eq!(bench.counts(piece), [0; 3]);
+}
+
+#[test]
+fn fog_is_in_its_box() {
+    let Some(gpu) = gpu() else { return };
+    let volume = Volume {
+        guid: [0; 16],
+        name: "Fog".to_owned(),
+        unk1c: 1,
+        fog_id: 1,
+        height_map_name: Some("AET822_009_1m".to_owned()),
+        color_map_name: None,
+        texture_name3: None,
+        position: x(10.0),
+        rotation: Vector3::ZERO,
+        scale: Vector3::ONE,
+        properties: Vec::new(),
+    };
+    let boxes = Fvb { version: 2, volumes: vec![volume] }.to_bytes().unwrap();
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/dressing/gparams");
+    let gparam = |name: &str| {
+        (format!("param/drawparam/{name}.gparam.dcx"), fs::read(folder.join(format!("{name}.gparam"))).unwrap())
+    };
+    let map = MapFile::new(ProjectType::NR).unwrap();
+    let files = [
+        msb(MAP, &map),
+        (format!("map/m10/{MAP}/{MAP}_0200.fvb.dcx"), boxes),
+        gparam("m10_00_0000"),
+        gparam("default"),
+    ];
+    let (world, map) = world_with(&gpu, ProjectType::NR, &files);
+    let mut bench = Bench::of(gpu, world, map, ProjectType::NR);
+    bench.advance();
+    let fog = bench.object("Fog");
+    let look = |bench: &Bench| bench.dress_of(fog).2.unwrap();
+    let before = look(&bench);
+    assert_eq!((before.world.translation(), before.visible), (x(10.0), true));
+    assert_ne!(before.settings, Default::default());
+    assert!(before.height_map.is_some() && before.color_map.is_none());
+
+    // Another hour of the day
+    bench.world.host.shared.update(|settings: &mut Settings| {
+        settings.viewport.Viewport_Map_Lighting_Hours += 7.0;
+    });
+    bench.open.tell();
+    bench.advance();
+    assert_ne!(look(&bench).settings, before.settings);
+    edit(&bench.world, |project| {
+        let mut map = project.parts.get_mut::<MapSession>()?.edit(bench.map)?;
+        map.set(fog, &"HeightMapName".parse().unwrap(), Value::String(String::new())).map(drop)
+    });
+    bench.see(fog, false);
+    assert!(look(&bench).height_map.is_none() && !look(&bench).visible);
 }
 
 struct Nowhere;

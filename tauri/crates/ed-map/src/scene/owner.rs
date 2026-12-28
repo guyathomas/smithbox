@@ -8,7 +8,7 @@ use std::time::Instant;
 use ed_material::bank::MaterialBank;
 use ed_preview::composition::Characters;
 use sb_contract::list::SelectMode;
-use sb_contract::{DocId, ProjectId};
+use sb_contract::{DocId, ProjectId, TaskContext};
 use sb_io::{Matrix4x4, Vector3};
 use sb_render::debug_primitives::{Marker, Markers, PrimitiveProxy};
 use sb_render::mesh_proxies::MeshProxy;
@@ -61,7 +61,8 @@ impl Owner {
         let prefab = |project: &_, asset: &str| self.resources.prefab(project, &settings, asset);
         let before = &mut self.picture;
         let had: Vec<DocId> = before.maps.iter().map(|map| map.map).collect();
-        let read = |project: &_| Picture::read(project, self.open.view, before, &prefab);
+        let dressing = &self.resources.dressing;
+        let read = |project: &_| Picture::read(project, self.open.view, before, &prefab, dressing);
         match self.stage.host.read_project(self.project, read) {
             Ok(picture) => self.picture = picture,
             // The view or the project is being closed
@@ -71,8 +72,10 @@ impl Owner {
             }
         }
         self.show(&settings);
+        self.dress();
         if had.iter().any(|map| !self.picture.maps.iter().any(|now| now.map == *map)) {
             self.resources.resources.unload_unused();
+            self.resources.dressing.clear();
         }
         self.resources.show_edits(&self.picture.maps);
     }
@@ -99,6 +102,32 @@ impl Owner {
                 open.handle.changed();
             };
             self.resources.load(settings, &map.name, &map.name, &drawn, then);
+        }
+    }
+
+    /// Has worked out what the objects should show and don't yet
+    fn dress(&self) {
+        let asked = self.open.shown.lock().dress(&self.picture.wanted);
+        if asked.is_empty() {
+            return;
+        }
+        let open = self.open.clone();
+        let cx = TaskContext::detached(&self.stage.host, Some(self.project));
+        self.resources.dressing.make(cx, asked, move |made| {
+            open.dressed.lock().push(made);
+            open.handle.changed();
+        });
+    }
+
+    fn take_dressed(&self, settings: &Arc<Settings>) {
+        let made = std::mem::take(&mut *self.open.dressed.lock());
+        if made.is_empty() {
+            return;
+        }
+        let resources = &self.resources.resources;
+        let models = self.open.shown.lock().put_dress(made, settings, resources);
+        if let (false, Some(map)) = (models.is_empty(), self.picture.maps.first()) {
+            self.resources.load_grass(settings, &map.name, models);
         }
     }
 
@@ -262,6 +291,7 @@ impl ViewportOwner for Owner {
         }
         let settings = self.settings();
         self.take_loaded(&settings);
+        self.take_dressed(&settings);
         self.filter(&settings.map_editor);
         self.place_orb(camera, &settings);
         Change::None

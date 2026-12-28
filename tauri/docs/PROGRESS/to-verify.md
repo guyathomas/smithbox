@@ -151,6 +151,8 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G93 | Map Editor, View > Map Information, in Elden Ring and Nightreign: the image of the world map appears quickly and sharp when enlarged, a right-click offers the maps that are there, and in Elden Ring a painted weather is there in the game after saving | maptools-world-map |
 | G94 | Model Editor or Map Editor, render mode Game: edges are smooth after about a second without a movement, corners are darker, glossy floors reflect what is near, and nothing drags behind while the camera moves. The settings for exposure, curve and bloom of the viewport change the picture, and the computer comes to rest when nothing moves and material animation is off | renderer-post-tonemap, renderer-post-screenspace |
 | G95 | The Model Editor shows a character of each game with its textures, bones and dummies as the C# program does; dragging a mesh, a bone and a dummy of a big character is smooth, and undo puts them back | the 3D view of the Model Editor |
+| G96 | The Map Editor shows a map of each game as the C# program does: models, textures, collision, regions and lights; a large map of Elden Ring stays smooth while objects are dragged; edited collision is drawn at once | the 3D view of the Map Editor |
+| G97 | In the Map Editor, grass (Elden Ring, Sekiro), walls and ledges (Sekiro) and fog in boxes (Elden Ring) are where the C# program has them; types of regions can be hidden | what the 3D view shows beside the objects |
 
 ## With the real Oodle library
 
