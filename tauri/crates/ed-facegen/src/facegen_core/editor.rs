@@ -75,10 +75,7 @@ impl Editor for FaceGenEditor {
         let ["select", param, id, ..] = command else {
             return Err(AppError::unsupported(format!("There is no \"{EDITOR}/{}\"", command.join("/"))));
         };
-        let row = FaceParams::of(project)?.named(param).and_then(|doc| {
-            let index = doc.rows_with_id(sb_params::parse_integer(id).ok()?).next()?;
-            Some(doc.row_uid(index))
-        });
+        let row = RowJump::resolve(project, self, command, FaceParams::of(project)?.named(param))?;
         let Some(row) = row else {
             let words = project.shared.get::<Localization>();
             return Err(AppError::not_found(words.format("FACEGEN_Select_Missing_Row", &[param, id])));

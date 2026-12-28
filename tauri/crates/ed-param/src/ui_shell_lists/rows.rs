@@ -5,7 +5,7 @@ use std::fmt::Write;
 use std::sync::Arc;
 
 use sb_contract::list::{ListContent, ListSelection, SelectMode};
-use sb_contract::{Availability, Changes, DocId, Editor, ListRow, ListSource, Project, Registry, Result};
+use sb_contract::{AppError, Availability, Changes, DocId, Editor, ListRow, ListSource, Project, Registry, Result};
 use sb_core::app_host;
 use sb_edit::Edit;
 use sb_settings::{Localization, Settings};
@@ -113,7 +113,43 @@ fn jumps(project: &Project, row: u32) -> Result<Vec<RowJump>> {
     Ok(links(project, &banks.primary, doc)?
         .iter()
         .filter_map(|editor| editor.target(&banks.primary, doc, index))
+        .map(|mut jump| {
+            write!(jump.command, "/from-param/{row}").unwrap();
+            jump
+        })
         .collect())
+}
+
+impl RowJump {
+    /// Resolve a selection while the project is locked for navigation. A menu link
+    /// may already be stale when the last field edit reaches the backend. A direct
+    /// link from another editor can still use just the param name and numeric ID.
+    pub fn resolve(
+        project: &Project,
+        editor: &dyn RowLink,
+        command: &[&str],
+        doc: Option<&ParamDoc>,
+    ) -> Result<Option<u32>> {
+        let ["select", _, id, rest @ ..] = command else { return Ok(None) };
+        if let ["from-param", ..] = rest {
+            let stale = || AppError::conflict(project.shared.get::<Localization>().get("PROPS_Gone"));
+            let [_, uid] = rest else { return Err(stale()) };
+            let source = uid.parse().map_err(|_| stale())?;
+            let current = format!("{}/{}", editor.id(), command.join("/"));
+            if !jumps(project, source)?.iter().any(|jump| jump.command == current) {
+                return Err(stale());
+            }
+            // Duplicate numeric IDs are legal. Only references to another param,
+            // such as a character's face, should look up the first matching ID.
+            if doc.is_some_and(|doc| doc.index(source).is_some()) {
+                return Ok(Some(source));
+            }
+        }
+        Ok(doc.and_then(|doc| {
+            let index = doc.rows_with_id(sb_params::parse_integer(id).ok()?).next()?;
+            Some(doc.row_uid(index))
+        }))
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]

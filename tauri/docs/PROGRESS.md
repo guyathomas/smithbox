@@ -232,6 +232,13 @@ Following an animation link brings the view that owns its source forward and pre
 the other view. Map and Time Act use the same dock focus helper. A browser check exercises the
 two-view case. See G163.
 
+## Keep the clicked Param row
+
+When multiple rows share a numeric ID, the Jump menu uses the exact row selected in Param. The receiving
+editor rechecks the link under the project lock. A link to the playing projectile returns the dropdown
+to its table without interrupting playback. Older links that only specify a numeric ID still work.
+See G156. The 33 Param and four Projectile browser checks passed.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

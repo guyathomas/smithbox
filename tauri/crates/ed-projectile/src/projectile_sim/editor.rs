@@ -64,10 +64,8 @@ impl Editor for ProjectileEditor {
             return Err(AppError::unsupported(format!("There is no \"{EDITOR}/{}\"", command.join("/"))));
         };
         let params = ProjectileParams::of(project)?;
-        let row = params.shown().into_iter().find(|doc| doc.name.eq_ignore_ascii_case(param)).and_then(|doc| {
-            let index = doc.rows_with_id(sb_params::parse_integer(id).ok()?).next()?;
-            Some(doc.row_uid(index))
-        });
+        let doc = params.shown().into_iter().find(|doc| doc.name.eq_ignore_ascii_case(param));
+        let row = RowJump::resolve(project, self, command, doc)?;
         let Some(row) = row else {
             let words = project.shared.get::<Localization>();
             return Err(AppError::not_found(words.format("PROJECTILE_Select_Missing_Row", &[param, id])));

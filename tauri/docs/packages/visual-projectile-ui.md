@@ -5,8 +5,9 @@ The project owns the selected bullet or spell, the editable Param rows and the s
 Follow a bullet from the list to its spell and attack rows to edit the source data. The editor uses the same Param documents and undo history as the Param Editor. When a selected row disappears, the list picks a remaining row from the current filter.
 
 The Param Editor offers **Jump → Open in Projectile Editor** on bullet and spell rows when the editor
-is enabled. It recognizes the param type, including games with different table names. It checks the row
-again before sending the command.
+is enabled. It recognizes the param type, including games with different table names. Opening a menu
+item rechecks the exact row under the project lock, even if another row shares its ID. A link to the
+playing row brings its table back into view after a manual switch without restarting playback.
 
 ## Checks
 

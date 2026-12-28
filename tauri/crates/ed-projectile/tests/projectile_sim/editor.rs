@@ -468,7 +468,7 @@ fn param_row_jumps_offer_bullets_and_spells_only_while_the_editor_is_enabled() {
             links(name, id),
             json!([{
                 "label": "PARAM_RowWindow_Context_Action_Open_In_Projectile_Editor",
-                "command": format!("projectile/select/{name}/{id}")
+                "command": format!("projectile/select/{name}/{id}/from-param/{}", world.row(name, id).unwrap())
             }])
         );
     }
@@ -478,6 +478,25 @@ fn param_row_jumps_offer_bullets_and_spells_only_while_the_editor_is_enabled() {
         Ok(())
     });
     assert_eq!(links("Bullet", 100), json!([]));
+}
+
+#[test]
+fn param_row_jumps_keep_the_clicked_occurrence_and_reject_a_replacement() {
+    let world = World::loaded();
+    let other = world.row("Bullet", 200).unwrap();
+    world.set_field("Bullet", other, "ID", &json!(100));
+    let rows = world.rows("Bullet", 100);
+    assert!(rows.len() > 1);
+    let last = *rows.last().unwrap();
+    let links = world.call("param/rows/jumps", json!(last)).unwrap();
+    let command: Vec<_> = links[0]["command"].as_str().unwrap().split('/').skip(1).collect();
+    world.navigate(&command).unwrap();
+    assert_eq!(world.shown()["row"]["row"], last);
+    world.navigate(&["select", "Bullet", "100"]).unwrap();
+    assert_eq!(world.shown()["row"]["row"], rows[0]);
+    world.replace("Bullet", last, None);
+    assert_eq!(world.navigate(&command).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(world.shown()["row"]["row"], rows[0]);
 }
 
 #[test]

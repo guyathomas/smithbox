@@ -319,17 +319,25 @@ fn param_row_jumps_follow_the_current_face_and_hide_negative_references() {
     let world = World::new();
     let links = |row| world.call("param/rows/jumps", json!(row)).unwrap();
     let face = world.row("FaceParam", 200);
-    let expected = json!([{
-        "label": "PARAM_RowWindow_Context_Action_Open_In_FaceGen_Editor",
-        "command": "facegen/select/FaceParam/200"
-    }]);
-    assert_eq!(links(face), expected);
+    let expected = |row: u32| {
+        json!([{
+            "label": "PARAM_RowWindow_Context_Action_Open_In_FaceGen_Editor",
+            "command": format!("facegen/select/FaceParam/200/from-param/{row}")
+        }])
+    };
+    assert_eq!(links(face), expected(face));
     let character = world.row("CharaInitParam", 0);
     let previous = links(character);
     world.call("facegen/assign", json!({ "face": 200, "rows": [character] })).unwrap();
-    assert_eq!(links(character), expected);
+    let linked = links(character);
+    assert_eq!(linked, expected(character));
+    let command: Vec<_> = linked[0]["command"].as_str().unwrap().split('/').skip(1).collect();
+    let navigate = || world.host.edit_project(world.id, |project| FaceGenEditor.navigate(project, &command));
+    navigate().unwrap();
+    assert_eq!(world.call("facegen/shown", Json::Null).unwrap()["face"]["row"], face);
     world.undo();
     assert_eq!(links(character), previous);
+    assert_eq!(navigate().unwrap_err().code, ErrorCode::Conflict);
     let without_face = world.read(|banks| {
         let doc = banks.primary.get("CharaInitParam").unwrap();
         let param = doc.param();

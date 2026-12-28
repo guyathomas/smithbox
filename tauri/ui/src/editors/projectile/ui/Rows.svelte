@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { platform, resource, type ListRow } from '$lib/api'
+  import { onEvent, platform, resource, type ListRow } from '$lib/api'
   import {
     afterSelecting,
     EmptyState,
@@ -24,6 +24,20 @@
   const sim = useSimulation()
   const { api } = sim
   let pick = $state.raw<Pick>()
+  let request = 0
+  // A link to the same playing row also returns to its param. Retire a pending
+  // dropdown choice even if the backend has no change of playback to announce.
+  $effect(() =>
+    onEvent('navigate', (event) => {
+      if (event.project === api.id && event.command.startsWith('projectile/select/')) {
+        request++
+        pick = undefined
+      }
+    }),
+  )
+  $effect(() => {
+    if (pick && pick.active !== sim.shown?.row?.row) pick = undefined
+  })
   const params = resource(() => api.call('projectile/params'), {
     outdated: (event) => event.kind === 'view-changed' && event.project === api.id && event.editor === 'param',
   })
@@ -36,8 +50,10 @@
   const panel = $derived(selection.value?.docs[0] === doc ? selection.value : undefined)
   async function show(next: number) {
     if (doc === next) return
+    const current = ++request
+    const active = sim.shown?.row?.row
     await api.call('projectile/rows/list', { param: next })
-    pick = { doc: next, active: sim.shown?.row?.row }
+    if (current === request && active === sim.shown?.row?.row) pick = { doc: next, active }
   }
   let search = $state({ text: '', exact: false })
   let list = $state<ReturnType<typeof VirtualList>>()
